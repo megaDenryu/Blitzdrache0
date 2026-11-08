@@ -1,0 +1,1075 @@
+{
+  "置き換え": [
+    {
+      "場所": "crates/blitz_asset_compiler/examples/ソースアセットの生成/目視見本の世界/遠景の地面.rs:3",
+      "旧": "帯の角度の幅",
+      "新": "隙間の角度の幅",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/examples/ソースアセットの生成/目視見本の世界/遠景の地面.rs:5",
+      "旧": "残る帯は",
+      "新": "残る隙間は",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/vegetation/個体詳細段の検収の配置.rs:23",
+      "旧": "帯の内側",
+      "新": "ヒステリシス範囲の内側",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/テストツール/法則/縁の一致の隣り合う格子の一致.rs:41",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/テストツール/法則/縁の一致の隣り合う格子の一致.rs:42",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致.rs:1",
+      "旧": "重なる帯",
+      "新": "重なり",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致.rs:4",
+      "旧": "帯1組",
+      "新": "重なり1組",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:1",
+      "旧": "重なる帯",
+      "新": "重なり",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:4",
+      "旧": "帯が法線の計算に使われるためである",
+      "新": "重なりが法線の計算に使われるためである",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:4",
+      "旧": "帯の中で",
+      "新": "重なりの中で",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:6",
+      "旧": "帯の値",
+      "新": "重なりの値",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:13",
+      "旧": "帯を横切る向き",
+      "新": "重なりを横切る向き",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:13",
+      "旧": "帯に沿う向き",
+      "新": "重なりに沿う向き",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:16",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:17",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:20",
+      "旧": "帯の格子添字",
+      "新": "重なりの格子添字",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:40",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:41",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:42",
+      "旧": "帯の位置",
+      "新": "重なりの位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:42",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:42",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:43",
+      "旧": "帯の位置",
+      "新": "重なりの位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:51",
+      "旧": "帯の位置",
+      "新": "重なりの位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:57",
+      "旧": "手前の格子の帯",
+      "新": "手前の格子の重なり",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:57",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:58",
+      "旧": "帯の位置",
+      "新": "重なりの位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:59",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:59",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:59",
+      "旧": "帯の位置",
+      "新": "重なりの位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:61",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:61",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:62",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:62",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:67",
+      "旧": "帯の位置",
+      "新": "重なりの位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:74",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:74",
+      "旧": "帯の位置",
+      "新": "重なりの位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:75",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/band.rs:75",
+      "旧": "帯の位置",
+      "新": "重なりの位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/error.rs:13",
+      "旧": "重なる帯",
+      "新": "重なり",
+      "種類": "文字列"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/error.rs:13",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "文字列"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/error.rs:13",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "文字列"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/error.rs:19",
+      "旧": "帯を横切る位置",
+      "新": "重なりを横切る位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/error.rs:20",
+      "旧": "帯に沿う位置",
+      "新": "重なりに沿う位置",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_asset_compiler/src/縁の一致/pairwise.rs:7",
+      "旧": "帯の全体",
+      "新": "重なりの全体",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/チャンクの北西の角から測った水平の位置def.rs:2",
+      "旧": "帯",
+      "新": "道路のメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:46",
+      "旧": "帯の外",
+      "新": "道路の外",
+      "種類": "文字列"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:17",
+      "旧": "帯を張る",
+      "新": "メッシュを張る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:22",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:23",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:36",
+      "旧": "帯を張る",
+      "新": "メッシュを張る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:43",
+      "旧": "帯を張る",
+      "新": "メッシュを張る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:43",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:44",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:45",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:46",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:57",
+      "旧": "帯を張る",
+      "新": "メッシュを張る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:81",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:82",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:89",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:90",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:91",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:94",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:96",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:113",
+      "旧": "帯を張る",
+      "新": "メッシュを張る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/世界/世界の格子点ごとの値def.rs:78",
+      "旧": "帯",
+      "新": "重なり幅",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/世界/世界の格子点ごとの値def.rs:79",
+      "旧": "帯",
+      "新": "重なり幅",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/世界/世界の格子点ごとの値def.rs:81",
+      "旧": "帯",
+      "新": "重なり幅",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/世界/世界の高さの格子def.rs:66",
+      "旧": "帯の幅",
+      "新": "重なり幅",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路.rs:2",
+      "旧": "帯",
+      "新": "道路のメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/チャンクの道路def.rs:1",
+      "旧": "帯も曲線も持たない",
+      "新": "道路のメッシュも曲線も持たない",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/チャンクの道路def.rs:47",
+      "旧": "帯のメッシュ",
+      "新": "メッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/チャンクの道路def.rs:48",
+      "旧": "帯のメッシュを張る",
+      "新": "メッシュを張る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:4",
+      "旧": "帯の外",
+      "新": "道路の泥の範囲の外",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:103",
+      "旧": "帯の並び",
+      "新": "泥の範囲の並び",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:108",
+      "旧": "帯の並び",
+      "新": "泥の範囲の並び",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:108",
+      "旧": "帯",
+      "新": "泥の範囲",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/道路の泥の被覆def.rs:2",
+      "旧": "古い帯",
+      "新": "古い道路の泥の範囲",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/道路の泥の被覆def.rs:2",
+      "旧": "帯の外",
+      "新": "道路の泥の範囲の外",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路/道路点の挿入先def.rs:2",
+      "旧": "帯は",
+      "新": "道路のメッシュは",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算.rs:1",
+      "旧": "帯のメッシュ",
+      "新": "メッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算.rs:3",
+      "旧": "帯の生成",
+      "新": "道路メッシュの生成",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/帯の一行の横距離def.rs:1",
+      "旧": "帯の1つの標本",
+      "新": "道路のメッシュの1つの標本",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/帯の一行の横距離def.rs:9",
+      "旧": "帯を横方向へ",
+      "新": "道路を横方向へ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/帯の一行の横距離def.rs:12",
+      "旧": "帯の1つの行",
+      "新": "道路の1つの行",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/帯の一行の横距離def.rs:76",
+      "旧": "帯の左右",
+      "新": "道路の左右",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/曲線を区切る数def.rs:23",
+      "旧": "帯のメッシュの標本",
+      "新": "道路のメッシュの標本",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/曲線を区切る数def.rs:24",
+      "旧": "帯が崩れる",
+      "新": "道路のメッシュが崩れる",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/曲線を区切る数def.rs:25",
+      "旧": "帯の標本のための弧長の表の区切る数",
+      "新": "道路メッシュの標本のための弧長の表の区切る数",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/水平の向きdef.rs:51",
+      "旧": "帯の列",
+      "新": "道路の列",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の中心線の標本def.rs:1",
+      "旧": "帯のメッシュ",
+      "新": "道路のメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の全幅def.rs:1",
+      "旧": "帯のメッシュ",
+      "新": "道路のメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の帯のメッシュdef.rs:27",
+      "旧": "帯のメッシュの区切る数",
+      "新": "道路メッシュの区切る数",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の曲線def.rs:45",
+      "旧": "帯のメッシュの標本",
+      "新": "道路のメッシュの標本",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の曲線def.rs:47",
+      "旧": "帯の標本のための弧長の表の区切る数",
+      "新": "道路メッシュの標本のための弧長の表の区切る数",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の細分割数def.rs:8",
+      "旧": "帯のメッシュ",
+      "新": "道路のメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の細分割数def.rs:9",
+      "旧": "帯の制御点の間あたりの区切る数の下限",
+      "新": "道路メッシュの制御点の間あたりの区切る数の下限",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の細分割数def.rs:42",
+      "旧": "帯のメッシュ",
+      "新": "道路のメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の細分割数def.rs:43",
+      "旧": "帯の形が崩れる",
+      "新": "道路のメッシュの形が崩れる",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の細分割数def.rs:44",
+      "旧": "帯のメッシュの区切る数",
+      "新": "道路メッシュの区切る数",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の細分割数def.rs:46",
+      "旧": "帯の制御点の間あたりの区切る数の下限",
+      "新": "道路メッシュの制御点の間あたりの区切る数の下限",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_export/src/チャンクの変換元def/格子の変換.rs:3",
+      "旧": "帯は隣のチャンクの格子点から取る",
+      "新": "重なりは隣のチャンクの格子点から取る",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/テストツール/法則/道路の帯の再計算.rs:38",
+      "旧": "帯を求めて作る",
+      "新": "メッシュを求めて作る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/テストツール/法則/道路の帯の再計算.rs:40",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/地面の三角形def.rs:5",
+      "旧": "垂らした帯",
+      "新": "スカートのメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef/重なり帯の添字の寄せ規則def.rs:34",
+      "旧": "帯の点",
+      "新": "重なりの点",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/筆の範囲の輪def.rs:6",
+      "旧": "帯が",
+      "新": "円環が",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/筆の範囲の輪def.rs:24",
+      "旧": "帯の色",
+      "新": "円環の色",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/筆の範囲の輪def.rs:25",
+      "旧": "帯と同じシアン",
+      "新": "円環と同じシアン",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/筆の範囲の輪def.rs:53",
+      "旧": "帯の色",
+      "新": "円環の色",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/筆の範囲の輪def.rs:54",
+      "旧": "帯の色",
+      "新": "円環の色",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集.rs:3",
+      "旧": "帯と目印",
+      "新": "道路のメッシュと目印",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/つかんでいる道路点def.rs:1",
+      "旧": "帯の求め直し",
+      "新": "道路のメッシュの求め直し",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:1",
+      "旧": "帯と目印",
+      "新": "道路のメッシュと目印",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:2",
+      "旧": "帯の三角形",
+      "新": "道路の三角形",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:3",
+      "旧": "帯は描く前に1回だけ",
+      "新": "道路のメッシュは描く前に1回だけ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:4",
+      "旧": "出来事ごとに帯を求め直さない",
+      "新": "出来事ごとに道路のメッシュを求め直さない",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:4",
+      "旧": "帯が古いあいだも",
+      "新": "道路のメッシュが古いあいだも",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:5",
+      "旧": "帯と目印",
+      "新": "道路のメッシュと目印",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:32",
+      "旧": "帯は描く前に求め直す",
+      "新": "道路のメッシュは描く前に求め直す",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:50",
+      "旧": "帯を求めて作る",
+      "新": "メッシュを求めて作る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:56",
+      "旧": "1本だけの帯を求め直す",
+      "新": "1本だけのメッシュを求め直す",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:71",
+      "旧": "帯と、",
+      "新": "道路のメッシュと、",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:74",
+      "旧": "帯を足せるか",
+      "新": "メッシュを足せるか",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:74",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:75",
+      "旧": "帯を足せるか",
+      "新": "メッシュを足せるか",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:76",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:78",
+      "旧": "帯を足せるか",
+      "新": "メッシュを足せるか",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:83",
+      "旧": "帯を足せるか",
+      "新": "メッシュを足せるか",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:1",
+      "旧": "帯の三角形",
+      "新": "道路の三角形",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:2",
+      "旧": "帯の三角形",
+      "新": "道路の三角形",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:3",
+      "旧": "道路1本の帯だけを求め直す",
+      "新": "道路1本のメッシュだけを求め直す",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:20",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:27",
+      "旧": "帯の三角形",
+      "新": "道路の三角形",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:28",
+      "旧": "帯を求めて作る",
+      "新": "メッシュを求めて作る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:29",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:30",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:33",
+      "旧": "道路1本だけの帯を求め直した値",
+      "新": "道路1本だけのメッシュを求め直した値",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:40",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:41",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:42",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:44",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:57",
+      "旧": "帯の頂点の数",
+      "新": "道路メッシュの頂点の数",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:57",
+      "旧": "帯そのもの",
+      "新": "メッシュそのもの",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:58",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:59",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:97",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路ごとの帯def.rs:1",
+      "旧": "帯の三角形",
+      "新": "道路の三角形",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路ごとの帯def.rs:1",
+      "旧": "帯の頂点の数",
+      "新": "メッシュの頂点の数",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路ごとの帯def.rs:1",
+      "旧": "全ての帯",
+      "新": "全てのメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路ごとの帯def.rs:2",
+      "旧": "道路1本の帯だけを求め直した値",
+      "新": "道路1本のメッシュだけを求め直した値",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路ごとの帯def.rs:34",
+      "旧": "全ての帯",
+      "新": "全てのメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路ごとの帯def.rs:39",
+      "旧": "全ての帯",
+      "新": "全てのメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路ごとの帯def.rs:41",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路ごとの帯def.rs:42",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路ごとの帯def.rs:51",
+      "旧": "帯",
+      "新": "メッシュ",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路のパネルが求める操作def.rs:3",
+      "旧": "目印も帯も無い道",
+      "新": "目印もメッシュも無い道",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の帯の三角形def.rs:2",
+      "旧": "帯の格子",
+      "新": "道路メッシュの格子",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の帯の三角形def.rs:6",
+      "旧": "帯を作ったとき",
+      "新": "メッシュを作ったとき",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の帯の三角形def.rs:6",
+      "旧": "帯を作り直すのは",
+      "新": "メッシュを作り直すのは",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の帯の三角形def.rs:35",
+      "旧": "道路は帯を持たない",
+      "新": "道路はメッシュを持たない",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の帯の三角形def.rs:37",
+      "旧": "帯のメッシュを張る",
+      "新": "メッシュを張る",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の帯の三角形def.rs:66",
+      "旧": "帯のメッシュの三角形",
+      "新": "道路の三角形",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の操作の種類def.rs:12",
+      "旧": "道の帯",
+      "新": "道のメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の編集def.rs:5",
+      "旧": "帯の三角形",
+      "新": "道路の三角形",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の編集def.rs:6",
+      "旧": "道路1本の帯は",
+      "新": "道路1本のメッシュは",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の編集def.rs:48",
+      "旧": "道路1本だけの帯を求め直す",
+      "新": "道路1本だけのメッシュを求め直す",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の編集def.rs:73",
+      "旧": "帯は描く前に求め直させる",
+      "新": "メッシュは描く前に求め直させる",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_terrain_bake/src/terrain/skirt.rs:1",
+      "旧": "外周を1周する帯の三角形",
+      "新": "外周を1周するスカートの三角形",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_terrain_bake/src/terrain/skirt.rs:2",
+      "旧": "帯の三角形",
+      "新": "スカートの三角形",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_terrain_bake/src/terrain/skirt.rs:15",
+      "旧": "帯の三角形を並べる",
+      "新": "スカートの三角形を並べる",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_terrain_bake/src/terrain/skirt.rs:32",
+      "旧": "帯を1周ぶん張る",
+      "新": "スカートを1周ぶん張る",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_terrain_bake/src/terrain/skirt.rs:33",
+      "旧": "帯の三角形を並べる",
+      "新": "スカートの三角形を並べる",
+      "種類": "識別子"
+    },
+    {
+      "場所": "crates/blitz_terrain_bake/src/terrain/地形段諸元def.rs:10",
+      "旧": "外周スカートの帯",
+      "新": "外周スカートのメッシュ",
+      "種類": "コメント"
+    },
+    {
+      "場所": "crates/blitz_terrain_bake/src/terrain/詳細段の焼き.rs:12",
+      "旧": "深い側の帯",
+      "新": "深い側のスカート",
+      "種類": "コメント"
+    }
+  ],
+  "残す": [
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:1",
+      "旧": "道路帯ジオメトリ生成.test.ts",
+      "理由": "ブラウザ版のTypeScriptファイル名のリテラル引用であるため"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/帯の一行の横距離def.rs:3",
+      "旧": "道路帯オフセット横距離.ts",
+      "理由": "ブラウザ版のTypeScriptファイル名のリテラル引用であるため"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の帯のメッシュdef.rs:2",
+      "旧": "道路帯ジオメトリ生成.ts`・`道路帯オフセット点列.ts`・`道路帯頂点配列組み立て.ts",
+      "理由": "ブラウザ版のTypeScriptファイル名のリテラル引用であるため"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_core/src/道路の形の計算/道路の泥の帯def.rs:2",
+      "旧": "泥に塗る帯を作る` と `帯のどれかの下にあるか",
+      "理由": "ブラウザ版のTypeScript関数名のリテラル引用であるため"
+    },
+    {
+      "場所": "crates/blitz_chunk_editing_view/src/道路の編集/道路の帯の三角形def.rs:2",
+      "旧": "道路1本の帯メッシュ部品.ts",
+      "理由": "ブラウザ版のTypeScriptファイル名のリテラル引用であるため"
+    }
+  ]
+}
