@@ -91,9 +91,9 @@ pub struct 布プリセット {
     pub(super) 掴みの目標拘束添字: blitz_sim::拘束グラフ::目標拘束添字,
 }
 
-/// 前提: 帯数は上端行の粒子数(高々数百)でu16に収まる。
-fn to帯数の実数(帯数: usize) -> f32 {
-    f32::from(u16::try_from(帯数).unwrap_or_else(|_| panic!("帯数がu16に収まらない: {帯数}")))
+/// 前提: 区間数は上端行の粒子数(高々数百)でu16に収まる。
+fn to区間数の実数(区間数: usize) -> f32 {
+    f32::from(u16::try_from(区間数).unwrap_or_else(|_| panic!("区間数がu16に収まらない: {区間数}")))
 }
 
 fn to添字のusize(値: u32) -> usize {

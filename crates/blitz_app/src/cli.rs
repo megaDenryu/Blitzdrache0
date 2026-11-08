@@ -50,10 +50,10 @@ mod 影を落とす灯の件数の引数;
 mod 時刻の引数;
 #[path = "cli/時間再構成の設定.rs"]
 pub(crate) mod 時間再構成の設定;
-#[path = "cli/時間帯のフラグ.rs"]
-mod 時間帯のフラグ;
-#[path = "cli/時間帯の設定.rs"]
-mod 時間帯の設定;
+#[path = "cli/時刻と天空のフラグ.rs"]
+mod 時刻と天空のフラグ;
+#[path = "cli/時刻と天空の設定.rs"]
+mod 時刻と天空の設定;
 #[path = "cli/検証計画.rs"]
 mod 検証計画;
 #[path = "cli/画面の画素の引数.rs"]
@@ -93,7 +93,7 @@ pub(crate) use ホストの上書きの起動設定def::ホストの上書きの
 pub(crate) use 参照比較の題材の形の引数::to参照比較の題材の形の引数の文字列;
 pub(crate) use 報告の起動設定def::報告の起動設定;
 pub(crate) use 影の引数::シャドウ計測起動設定;
-pub(crate) use 時間帯の設定::{太陽円盤指定, 時間帯起動設定, 空の起動指定, 空中遠近合成指定, 自動露出の起動指定};
+pub(crate) use 時刻と天空の設定::{太陽円盤指定, 時刻と天空起動設定, 空の起動指定, 空中遠近合成指定, 自動露出の起動指定};
 pub(crate) use 検証計画::検証計画指定;
 pub(crate) use 画面の画素の引数::画面画素位置;
 pub(crate) use 起動引数の解析error::{

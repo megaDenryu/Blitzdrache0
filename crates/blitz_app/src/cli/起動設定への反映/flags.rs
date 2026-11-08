@@ -37,7 +37,7 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
         "--dev-ui" => 設定.起動時シーン.開発ui初期有効 = true,
         "--debug-cascade-bands" => 設定.計測つまみ.画素診断 = blitz_render::cascade::画素診断::距離区分の可視化,
         "--debug-shadow-loss" => 設定.計測つまみ.画素診断 = blitz_render::cascade::画素診断::影可視度の診断,
-        _ if super::super::時間帯のフラグ::apply引数値(&mut 設定.ホストの上書き.時間帯, 引数値) => {}
+        _ if super::super::時刻と天空のフラグ::apply引数値(&mut 設定.ホストの上書き.時刻と天空, 引数値) => {}
         "--no-post" => 設定.ホストの上書き.ポスト処理 = 除外の上書き::外す,
         "--cloth" => 設定.布の作り方 = 布の作り方::吊るし布,
         "--cloth-cape" => 設定.布の作り方 = 布の作り方::マント,

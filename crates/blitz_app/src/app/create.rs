@@ -11,7 +11,7 @@ mod 遊ぶゲームに応じて選んだ世界実行と中心の既定の取り�
 use super::アプリ;
 use super::アプリの段階def::アプリの段階;
 use super::イベントループの終わり方の記録def::イベントループの終わり方の記録;
-use super::時間帯::段差走査の有無;
+use super::時刻と天空::段差走査の有無;
 use crate::cli::起動設定;
 use crate::error::起動Error;
 use crate::ホットリロード::ホットリローダー;

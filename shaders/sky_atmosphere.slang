@@ -8,7 +8,7 @@
 // 正本は`crates/blitz_render/src/atmosphere/integration/太陽の見え方.rs`である。
 // ベイク済み画像の参照の仕方は`sky_atmosphere_lookup`が、入力の並びと視線の復元は`sky_frame`が持つ。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
-// 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「大気のベイク済み画像方式の設計(第7段で実装する)」
+// 参照: `_doc/設計/空と日照と遠距離シャドウ.md`「大気のベイク済み画像方式の設計(第7段で実装する)」
 
 import atmosphere_medium;
 import atmosphere_skyview_mapping;

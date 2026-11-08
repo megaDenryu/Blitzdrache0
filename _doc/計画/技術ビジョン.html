@@ -543,7 +543,7 @@ a.term:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
 
 <div class="box now">
 <span class="label">このエンジンの現状</span>
-<p>間接光は<strong>環境光係数1つ(定数環境光)</strong>のみ。IBL・AO・SSR・GIはいずれも未実装。空はOW5第7段(2026-07-30)でHillaire系<a class="term" href="#term-lut">ベイク済み画像</a>+Bruneton系参照検証を本番方式として確定し、<a class="term" href="#term-vertical-slice">縦切り</a>だったHosek-Wilkie解析式は資産ごと削除した(正本: <code>_doc/設計/空と時間帯と遠距離シャドウ.md</code>)。つまり<strong>光の輸送の観点では、大気散乱は本番方式に達したがIBL・AO・SSR・GIは未着手であり、ここが野心と現状の最大のギャップである。</strong></p>
+<p>間接光は<strong>環境光係数1つ(定数環境光)</strong>のみ。IBL・AO・SSR・GIはいずれも未実装。空はOW5第7段(2026-07-30)でHillaire系<a class="term" href="#term-lut">ベイク済み画像</a>+Bruneton系参照検証を本番方式として確定し、<a class="term" href="#term-vertical-slice">縦切り</a>だったHosek-Wilkie解析式は資産ごと削除した(正本: <code>_doc/設計/空と日照と遠距離シャドウ.md</code>)。つまり<strong>光の輸送の観点では、大気散乱は本番方式に達したがIBL・AO・SSR・GIは未着手であり、ここが野心と現状の最大のギャップである。</strong></p>
 </div>
 
 <div class="box goal">
@@ -1580,7 +1580,7 @@ a.term:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
 
 <p>この表は逆向きにも読める: <strong>第4章の技法の大半は、この表のどれかの「繕い」である。</strong>技法を1つ学ぶたびに「これはどの歪みの繕いか」を探すと、知識が孤立せずこの表につながっていく。そして「AAA級」とは、この表の繕いをどこまで揃えたかの水準だと言い直せる。</p>
 
-<p style="color: var(--fg-dim);">参照: 放射計測と輸送理論の標準文献としてはChandrasekhar "Radiative Transfer"(1950)が古典、グラフィックス側の正確な教科書はPharr他 "Physically Based Rendering"(pbr-book.org、無料公開)がある。大気はHillaire (EGSR 2020)とBruneton (2017)が本エンジンの直接の参照である(設計正本: `_doc/設計/空と時間帯と遠距離シャドウ.md`)。</p>
+<p style="color: var(--fg-dim);">参照: 放射計測と輸送理論の標準文献としてはChandrasekhar "Radiative Transfer"(1950)が古典、グラフィックス側の正確な教科書はPharr他 "Physically Based Rendering"(pbr-book.org、無料公開)がある。大気はHillaire (EGSR 2020)とBruneton (2017)が本エンジンの直接の参照である(設計正本: `_doc/設計/空と日照と遠距離シャドウ.md`)。</p>
 
 <hr style="border-color: var(--line); margin-top: 80px;">
 <p style="color: var(--fg-dim); font-size: 0.88rem;">

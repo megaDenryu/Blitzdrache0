@@ -38,8 +38,8 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
         "--caster-margin" => 設定.ホストの上書き.シャドウ計測.キャスター余白 = Some(影の引数::try_caster_margin引数を処理する(残り)?),
         "--max-shadow-distance" => 設定.ホストの上書き.シャドウ計測.最大影距離 = Some(影の引数::try_max_shadow_distance引数を処理する(残り)?),
         "--shadow-caster-range" => 設定.ホストの上書き.シャドウ計測.影の視距離 = Some(影の引数::try_shadow_caster_range引数を処理する(残り)?),
-        "--time-of-day" => 設定.ホストの上書き.時間帯.一日内時刻の秒 = Some(時刻の引数::try_time_of_day引数を処理する(残り)?),
-        "--time-scale" => 設定.ホストの上書き.時間帯.時間倍率 = Some(時刻の引数::try_time_scale引数を処理する(残り)?),
+        "--time-of-day" => 設定.ホストの上書き.時刻と天空.一日内時刻の秒 = Some(時刻の引数::try_time_of_day引数を処理する(残り)?),
+        "--time-scale" => 設定.ホストの上書き.時刻と天空.時間倍率 = Some(時刻の引数::try_time_scale引数を処理する(残り)?),
         "--lod-crack-pair" => 設定.ストリーミング.詳細段継ぎ目検査 = Some(地形詳細段の継ぎ目検査の引数::try_引数を処理する(残り)?),
         "--lod-crack-missing" => {
             let 欠落座標 = 地形詳細段の継ぎ目検査の引数::try_欠落引数を処理する(残り)?;

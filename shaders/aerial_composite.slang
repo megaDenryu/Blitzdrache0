@@ -5,7 +5,7 @@
 // 視線の向きも最遠距離も焼く側と同じ写像を通す。写像の正本は`crates/blitz_render/src/atmosphere/mapping/空中遠近ボリュームの写像.rs`であり、
 // 写しは`atmosphere_aerial_mapping`が持つ。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
-// 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「空中遠近ボリュームの刻みと積分」
+// 参照: `_doc/設計/空と日照と遠距離シャドウ.md`「空中遠近ボリュームの刻みと積分」
 
 import atmosphere_aerial_mapping;
 import sky_frame;

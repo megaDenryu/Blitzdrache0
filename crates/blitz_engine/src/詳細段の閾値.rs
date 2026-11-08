@@ -8,5 +8,5 @@ mod band;
 #[path = "詳細段の閾値/error.rs"]
 mod error;
 
-pub use band::詳細段の閾値帯;
-pub use error::詳細段の閾値帯の生成Error;
+pub use band::詳細段の閾値;
+pub use error::詳細段の閾値の生成Error;

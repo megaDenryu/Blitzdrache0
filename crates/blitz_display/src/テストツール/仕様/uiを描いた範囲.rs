@@ -89,7 +89,7 @@ fn uiを描いた範囲は形ごとに切り抜きの中で描いた画素だけ
     let mut 失敗 = Vec::new();
     let 欄 = Rect::from_min_max(pos2(10.0, 10.0), pos2(110.0, 90.0));
     let 縁 = Shape::Rect(RectShape::stroke(欄, CornerRadius::same(2), Stroke::new(1.0, Color32::WHITE), StrokeKind::Inside));
-    覆いを確かめる("A2 縁だけの矩形は縁の帯だけを覆う", &範囲を取り出す(vec![縁], Rect::EVERYTHING, 2.0), &[(20, 20, true), (120, 100, false)], &mut 失敗);
+    覆いを確かめる("A2 縁だけの矩形は枠線の矩形だけを覆う", &範囲を取り出す(vec![縁], Rect::EVERYTHING, 2.0), &[(20, 20, true), (120, 100, false)], &mut 失敗);
     let 空 = Shape::Rect(RectShape::filled(欄, CornerRadius::ZERO, Color32::TRANSPARENT));
     let 空の範囲 = 範囲を取り出す(vec![空], Rect::EVERYTHING, 2.0);
     if 空の範囲 != Some(UIを描いた範囲::default()) {

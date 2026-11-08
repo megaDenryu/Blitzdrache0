@@ -17,7 +17,7 @@ pub(crate) struct 報告の起動設定 {
     pub(crate) フレーム時間: bool,               // --report-frame-times。最初の120フレームを除いたCPU側フレーム間隔分布を終了時に出す
     pub(crate) gpuメモリ: bool,                  // --report-memory。Vulkan専用メモリ確保の現在数・上限・用途別量を終了時に出す
     pub(crate) 描画発行: bool,                   // --report-draw-issue。最終フレームのパス別描画発行数・候補数・可視数・個体数を終了時に出す
-    pub(crate) キャスター距離分布: bool,         // --report-caster-distance。最終フレームのキャスター候補をカメラからの距離帯へ振り分けた分布を終了時に出す
+    pub(crate) キャスター距離分布: bool,         // --report-caster-distance。最終フレームのキャスター候補をカメラからの階級へ振り分けた分布を終了時に出す
     pub(crate) インスタンス区間: bool,           // --report-instance-sections
     pub(crate) 実表示時間: bool,                 // --report-display-timing
 }

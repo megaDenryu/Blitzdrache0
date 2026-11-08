@@ -13,7 +13,7 @@
 
 use blitz_math::{カメラ相対位置, メートル};
 
-use super::band_visibility_mode::距離区分別の可視判定;
+use super::距離区分別の可視判定def::距離区分別の可視判定;
 use super::count::可視判定計数;
 use super::selector::可視個体と段の選別係;
 use super::カメラからの距離::{カメラからの距離, 基点にする};
