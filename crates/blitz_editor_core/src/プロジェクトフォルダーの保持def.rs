@@ -8,12 +8,12 @@ pub(crate) struct プロジェクトフォルダーの保持 {
 }
 impl プロジェクトフォルダーの保持 {
     pub(crate) fn new(プロジェクトフォルダー: Option<プロジェクトフォルダー>, 使い方: 自動保存の使い方) -> Self {
-        let mut 受け付け = Self {
+        let mut 保持 = Self {
             今のプロジェクトフォルダー: None,
             起動時の失敗: None,
         };
-        受け付け.起動時の失敗 = 受け付け.try_setプロジェクトフォルダー(プロジェクトフォルダー, 使い方).err();
-        受け付け
+        保持.起動時の失敗 = 保持.try_setプロジェクトフォルダー(プロジェクトフォルダー, 使い方).err();
+        保持
     }
     pub(crate) fn 起動時の結果(&self) -> Result<(), プロジェクトフォルダーの書き換えError> {
         self.起動時の失敗.clone().map_or(Ok(()), Err)
