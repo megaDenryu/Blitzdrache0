@@ -1,0 +1,220 @@
+ファイル:行	行
+crates/blitz_app/src/app.rs:37	#[path = "app/時間帯.rs"]
+crates/blitz_app/src/app/時間帯.rs:10	#[path = "時間帯/ゲームとエディターの描画入力の一致tests.rs"]
+crates/blitz_app/src/app/時間帯.rs:13	#[path = "時間帯/テストの起動設定の作成.rs"]
+crates/blitz_app/src/app/時間帯.rs:15	#[path = "時間帯/段差走査def.rs"]
+crates/blitz_app/src/app/時間帯.rs:18	#[path = "時間帯/見え方の方式の組の決定tests.rs"]
+crates/blitz_app/src/app/時間帯.rs:20	#[path = "時間帯/起動設定から見え方の上書きへの変換.rs"]
+crates/blitz_app/src/app/時間帯.rs:23	#[path = "時間帯/間接照明の連鎖tests.rs"]
+crates/blitz_app/src/cli.rs:53	#[path = "cli/時間帯のフラグ.rs"]
+crates/blitz_app/src/cli.rs:55	#[path = "cli/時間帯の設定.rs"]
+crates/blitz_app/src/reports/実表示間隔.rs:15	println!("  注意: 素の条件と比べるときは交互に実行すること。同一コードでも時間帯によって25ms超過が0回から156回まで動く実測がある。");
+crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:15	println!("  キャスター距離帯の幅メートル: {}", キャスター距離分布::帯の幅メートル);
+crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:16	println!("  キャスター距離帯数: {}", キャスター距離分布::帯数);
+crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:17	println!("  キャスター距離帯別の候補数: {}", 帯別を並べる(&分布.帯別の候補数()));
+crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:18	println!("  キャスター距離帯別の和集合の可視数: {}", 帯別を並べる(&分布.帯別の和集合の可視数()));
+crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:20	println!("  キャスター距離帯別の距離区分{番号}の可視数: {}", 帯別を並べる(帯別));
+crates/blitz_app/src/テストツール/契約/フラグの値の届き先.rs:43	届き先の見本 { 名前: "一日内時刻と時間倍率", 引数一覧: &["--time-of-day", "43200", "--time-scale", "60"], 食い違い: |設定: &起動設定| if 設定.ホストの上書き.時間帯.
+crates/blitz_appearance/src/lib.rs:51	#[path = "時間帯と大気.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:11	#[path = "時間帯と大気/aerial_distance_record.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:13	#[path = "時間帯と大気/clock.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:15	#[path = "時間帯と大気/thinning.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:17	#[path = "時間帯と大気/大気の物理定数と散乱媒体def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:19	#[path = "時間帯と大気/大気入力の材料def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:21	#[path = "時間帯と大気/大気更新判定def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:24	#[path = "時間帯と大気/大気更新判定tests.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:26	#[path = "時間帯と大気/天空からの焼き上げ入力の組み立て.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:28	#[path = "時間帯と大気/天空の時刻と照明def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:30	#[path = "時間帯と大気/天空の見え方の構成def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:32	#[path = "時間帯と大気/太陽天頂区間の上書きdef.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:34	#[path = "時間帯と大気/太陽天頂区間の記録def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:36	#[path = "時間帯と大気/時間帯と大気def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:38	#[path = "時間帯と大気/焼き上げの判定def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:40	#[path = "時間帯と大気/焼き上げの判定の世代def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:42	#[path = "時間帯と大気/焼き上げの判定の発行元def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:45	#[path = "時間帯と大気/焼き上げの判断の世代tests.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:47	#[path = "時間帯と大気/焼き上げ入力の組def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:49	#[path = "時間帯と大気/確定を待つ焼き上げの判断def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:51	#[path = "時間帯と大気/確定を待つ遠方環境の判断def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:53	#[path = "時間帯と大気/空の再現条件def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:55	#[path = "時間帯と大気/空中遠近の入力def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:57	#[path = "時間帯と大気/空中遠近を組む視点def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:59	#[path = "時間帯と大気/空中遠近更新判定def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:61	#[path = "時間帯と大気/空入力の組み立て.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:63	#[path = "時間帯と大気/自動露出の経過秒の作り方def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:65	#[path = "時間帯と大気/自動露出の経過秒源def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:67	#[path = "時間帯と大気/視錐台の向きと最遠距離def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:70	#[path = "時間帯と大気/視錐台の向きと最遠距離tests.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:72	#[path = "時間帯と大気/遠方環境の鍵の記録def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:74	#[path = "時間帯と大気/遠方環境入力の材料def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:76	#[path = "時間帯と大気/遠方環境更新判定def.rs"]
+crates/blitz_asset_compiler/src/テストツール/法則/縁の一致の隣り合う格子の一致.rs:33	let 結果 = checkソースの高さ格子の重なり帯が一致すること(目録の一辺(), &格子をファイルへ書いたソース一覧("重なり帯", &一覧));
+crates/blitz_asset_compiler/src/縁の一致/error.rs:13	#[error("チャンク(東{東}、南{南})とチャンク(東{隣の東}、南{隣の南})が重なる帯の格子点(帯を横切る位置{帯を横切る位置}、帯に沿う位置{帯に沿う位置})で高さが食い違う({高さ}メートルと{隣の高さ}メートル)")]
+crates/blitz_chunk_editing_core/src/テストツール/法則.rs:43	#[path = "法則/道路の切土盛土と泥の帯.rs"]
+crates/blitz_chunk_editing_core/src/テストツール/法則.rs:45	#[path = "法則/道路の帯のメッシュ.rs"]
+crates/blitz_chunk_editing_core/src/テストツール/法則.rs:53	#[path = "法則/重なり帯と隣のチャンクの高さ.rs"]
+crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:40	中央の列の見本 { 名前: "なじみの帯の南5メートル", 道路からの南の格子の数: 5, 高さ: 9.5703125 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:41	中央の列の見本 { 名前: "なじみの帯の南6メートル", 道路からの南の格子の数: 6, 高さ: 8.4375 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:42	中央の列の見本 { 名前: "なじみの帯の中ほどの南8メートル", 道路からの南の格子の数: 8, 高さ: 5.0 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:43	中央の列の見本 { 名前: "なじみの帯の南10メートル", 道路からの南の格子の数: 10, 高さ: 1.5625 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:44	中央の列の見本 { 名前: "なじみの帯の南11メートル", 道路からの南の格子の数: 11, 高さ: 0.4296875 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:45	中央の列の見本 { 名前: "なじみの帯の外縁の南12メートル", 道路からの南の格子の数: 12, 高さ: 0.0 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:46	中央の列の見本 { 名前: "帯の外の南20メートル", 道路からの南の格子の数: 20, 高さ: 0.0 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:112	失敗一覧.push(format!("見本「{}」: 泥の帯の下にあるかが {} のはずが {実際} になった", 見本.名前, 見本.下にあるか));
+crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:40	重なり帯の見本 { 名前: "西の範囲の東の重なり帯は隣のチャンクの格子点を写す", 範囲の東: 0, 範囲の南: 0, 行: 3, 列: 6, 東の添字: 5, 南の添字: 2 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:41	重なり帯の見本 { 名前: "世界の西の端の重なり帯は端の格子点で埋める", 範囲の東: 0, 範囲の南: 0, 行: 3, 列: 0, 東の添字: 0, 南の添字: 2 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:42	重なり帯の見本 { 名前: "世界の北西の角の重なり帯は角の格子点で埋める", 範囲の東: 0, 範囲の南: 0, 行: 0, 列: 0, 東の添字: 0, 南の添字: 0 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:43	重なり帯の見本 { 名前: "西の範囲の南東の重なり帯の角は隣のチャンクの格子点を写す", 範囲の東: 0, 範囲の南: 0, 行: 6, 列: 6, 東の添字: 5, 南の添字: 5 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:44	重なり帯の見本 { 名前: "南東の範囲の西の重なり帯は隣のチャンクの格子点を写す", 範囲の東: 1, 範囲の南: 1, 行: 3, 列: 0, 東の添字: 3, 南の添字: 6 },
+crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:45	重なり帯の見本 { 名前: "世界の南東の角の重なり帯は角の格子点で埋める", 範囲の東: 1, 範囲の南: 1, 行: 6, 列: 6, 東の添字: 8, 南の添字: 8 },
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:8	#[path = "道路の形の計算/帯の一行の横距離def.rs"]
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:10	#[path = "道路の形の計算/帯の中心線の標本def.rs"]
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:30	#[path = "道路の形の計算/道路の帯のメッシュdef.rs"]
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:34	#[path = "道路の形の計算/道路の泥の帯def.rs"]
+crates/blitz_chunk_editing_view/src/テストツール/法則.rs:49	#[path = "法則/道路の帯の再計算.rs"]
+crates/blitz_chunk_editing_view/src/テストツール/法則/焼き直した地面の頂点.rs:49	名前: "重なり帯が四方の隣の高さを読む内側のチャンク",
+crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:15	#[path = "焼く対象のチャンクdef/重なり帯の添字の寄せ規則def.rs"]
+crates/blitz_chunk_editing_view/src/道路の編集.rs:18	#[path = "道路の編集/道路ごとの帯def.rs"]
+crates/blitz_chunk_editing_view/src/道路の編集.rs:32	#[path = "道路の編集/道路の帯の三角形def.rs"]
+crates/blitz_display/src/テストツール/仕様/uiを描いた範囲.rs:92	覆いを確かめる("A2 縁だけの矩形は縁の帯だけを覆う", &範囲を取り出す(vec![縁], Rect::EVERYTHING, 2.0), &[(20, 20, true), (120, 100, false)], &mut 失敗);
+crates/blitz_editor/src/main.rs:90	#[path = "帯へ出す失敗def.rs"]
+crates/blitz_editor/src/main.rs:92	#[path = "帯へ出す知らせdef.rs"]
+crates/blitz_editor/src/エディターdef/ファイルに揃える表示def.rs:136	eprintln!("[blitz_editor] 道路の帯と目印が重ね描きの1フレームの容量に収まらず、一部を描かなかった");
+crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:6	#[path = "世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs"]
+crates/blitz_editor/src/再描画の予定def/自動露出の収束を待つ時間def.rs:31	let 長さ = Duration::try_from_secs_f32(幅 / 遅い方の速さ).unwrap_or_else(|エラー| panic!("自動露出の帯の幅と速さが有限で正という不変条件が破れ、収束の秒数を求められない: {
+crates/blitz_editor_view/src/lib.rs:20	#[path = "お知らせの帯def.rs"]
+crates/blitz_editor_view/src/お知らせの帯def.rs:99	パネル("お知らせの帯", パネルの位置::上, 子![文字表示(出している.文()).装飾(装飾).折り返さない()]).装飾(画面の装飾::お知らせの帯の外枠).into()
+crates/blitz_editor_view/src/エディターの操作の宣言def/ヘルプとメニューの条件.rs:10	画面から求めた操作::履歴(_) | 画面から求めた操作::道具(道具へ渡す操作::編集モードを選ぶ(_)) => format!("{メニュー}、操作帯の「{}」", self.文言().ボタンの表示名(道具)),
+crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:38	パネル("操作帯", パネルの位置::上, 子![self.操作帯の木を組む()]).装飾(画面の装飾::操作帯の外枠),
+crates/blitz_engine/src/sky/昼夜の移り方の係数def.rs:46	return Err(天空状態の計算Error::値域外("薄明帯の幅", 薄明帯の幅.値()));
+crates/blitz_engine/src/テストツール/法則.rs:7	#[path = "法則/キャスター距離分布の帯.rs"]
+crates/blitz_engine/src/テストツール/法則/キャスター距離分布の帯.rs:13	panic!("積んだ個体がどの帯にも入らなかった");
+crates/blitz_engine/src/テストツール/法則/キャスター距離分布の帯.rs:29	(実際 != 見本.期待する帯の番号).then(|| format!("見本「{}」: 帯{}へ入るはずが帯{実際}へ入った", 見本.名前, 見本.期待する帯の番号))
+crates/blitz_engine/src/テストツール/法則/キャスター距離分布の帯.rs:39	帯の振り分けの見本 { 名前: "帯0の上限の少し手前", 距離のメートル: 帯の幅 - 0.001, 期待する帯の番号: 0 },
+crates/blitz_engine/src/テストツール/法則/キャスター距離分布の帯.rs:40	帯の振り分けの見本 { 名前: "帯0の上限ちょうど", 距離のメートル: 帯の幅, 期待する帯の番号: 1 },
+crates/blitz_engine/src/テストツール/法則/キャスター距離分布の帯.rs:41	帯の振り分けの見本 { 名前: "帯1の上限ちょうど", 距離のメートル: 帯の幅 * 2.0, 期待する帯の番号: 2 },
+crates/blitz_engine/src/テストツール/法則/キャスター距離分布の帯.rs:55	帯の振り分けの見本 { 名前: "帯の幅の16倍", 距離のメートル: キャスター距離分布::帯の幅メートル * 16.0, 期待する帯の番号: 最終番号 },
+crates/blitz_engine/src/テストツール/法則/個体詳細段の選択のヒステリシス.rs:14	assert_eq!(状態.切替回数(), 0, "帯の内側の往復で段が入れ替わった");
+crates/blitz_engine/src/テストツール/法則/露出の時間適応.rs:94	失敗一覧.push(format!("見本「{}」: 帯を出た: {値}", 見本.名前));
+crates/blitz_engine/src/自動露出/clamp.rs:51	露出補正段::try_new(収めた).unwrap_or_else(|誤り| panic!("有限の段を有限の帯へ収めた結果が値域を外れた: {誤り}"))
+crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:112	.expect("始まりが終わりより前の時間帯は検証を通るべきである");
+crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:113	経路の開閉の予定::try_new(経路の開閉::開いている, vec![時間帯]).expect("時間帯1つの予定は検証を通るべきである")
+crates/blitz_esca/src/テストツール/仕様/経路の開閉の出来事と予定.rs:32	.expect("始まりが終わりより前の時間帯は検証を通るべきである")
+crates/blitz_esca/src/地点と経路.rs:28	#[path = "地点と経路/時間帯.rs"]
+crates/blitz_esca/src/地点と経路/地図の失敗.rs:16	#[error("封鎖できない種類({種類:?})の経路{経路:?}が、はじめから閉じているか閉じている時間帯を持つ(閉じる予定を持てるのは幹線道路・橋・門だけである)")]
+crates/blitz_esca/src/地点と経路/時間帯.rs:69	#[error("閉じている時間帯の始まり{始まり:?}が終わり{終わり:?}より前でない(始まりは終わりより前でなければならない)")]
+crates/blitz_esca/src/地点と経路/開閉の予定.rs:80	#[error("前の時間帯の終わり{前の終わり:?}が次の時間帯の始まり{次の始まり:?}より後である(閉じている時間帯は時刻の順に並び、互いに重なってはならない)")]
+crates/blitz_render/src/cascade.rs:22	#[path = "cascade/平行投影の奥行きの帯def.rs"]
+crates/blitz_render/src/テストツール/法則/平行投影の入口の多段.rs:53	assert!(視点.距離.値() < calc断面の半対角(), "このテストは帯の手前が近クリップより手前になる視点を要る");
+crates/blitz_render/src/テストツール/法則/平行投影の入口の多段.rs:60	assert!(差 <= 許容差, "帯が近クリップを越えるとき距離区分0は下限の1メートルである(差{差}、許容差{許容差})");
+crates/blitz_running_world/src/布の構築.rs:96	f32::from(u16::try_from(帯数).unwrap_or_else(|_| panic!("帯数がu16に収まらない: {帯数}")))
+crates/blitz_timeline_editing_view/src/lib.rs:40	#[path = "上の帯の操作def.rs"]
+crates/blitz_timeline_editing_view/src/木の組み方.rs:8	#[path = "木の組み方/上の帯の木.rs"]
+crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs:25	return 文字表示("上の帯の「新しく作る」か「開く」で、タイムラインを映してください。").into();
+editor_browser/src/シェル/ファイルタブの帯/style.css.ts:21	globalStyle(`${ファイルタブの帯のクラス}[${向きの状態.attribute}="${向きの状態.value.縦}"]`, {
+editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:16	private readonly _配線 = new 配線ポート<Iファイルタブ帯の接続>('ファイルタブの帯')
+editor_browser/src/シェル/接続の帯/style.css.ts:15	globalStyle(`${接続の帯のクラス}[${接続の表示状態.attribute}="${接続の表示状態.value.接続している}"]`, { display: 'none' })
+editor_browser/src/シェル/接続の帯/style.css.ts:17	globalStyle(`${接続の帯のクラス}[${接続の表示状態.attribute}="${接続の表示状態.value.切れた}"]`, {
+editor_browser/src/シェル/接続の帯/style.css.ts:22	globalStyle(`${接続の帯のクラス}[${接続の表示状態.attribute}="${接続の表示状態.value.再接続している}"]`, {
+editor_browser/src/シェル/操作の帯/操作の帯.ts:15	private readonly _配線 = new 配線ポート<I操作の帯配線>('操作の帯')
+editor_browser/src/シェル/画面/シェルの部品.ts:5	import { 接続の帯 } from '../接続の帯/接続の帯.ts'
+editor_browser/src/シェル/画面/シェルの部品.ts:6	import { 操作の帯 } from '../操作の帯/操作の帯.ts'
+editor_browser/src/シェル/画面/シェルの部品.ts:7	import { ファイルタブの帯 } from '../ファイルタブの帯/ファイルタブの帯.ts'
+editor_browser/src/シェル/画面/シェルの部品.ts:9	import { 知らせの帯 } from '../知らせの帯/知らせの帯.ts'
+editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:7	import { プレビューのタブ帯 } from './プレビューのタブ帯.ts'
+editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:4	import { シートのタブ帯 } from './シート/シートのタブ帯.ts'
+editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts:37	globalStyle(`${下書きの状態の帯のクラス}[${下書きの印.attribute}]`, { display: 'flex' })
+editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts:39	globalStyle(`${下書きの状態の帯のクラス}[${下書きの印.attribute}="${下書きの印.value.未送信}"]`, {
+editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts:44	globalStyle(`${下書きの状態の帯のクラス}[${下書きの印.attribute}="${下書きの印.value.食い違った}"]`, {
+editor_browser/src/道具のページ/仕様編集/文字の欄/文字の欄.ts:5	import { 下書きの状態の帯 } from './下書きの状態の帯.ts'
+editor_browser/src/道具のページ/仕様編集/文字の欄/選択の欄.ts:5	import { 下書きの状態の帯 } from './下書きの状態の帯.ts'
+editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:4	import { シートの選択帯 } from './シート/シートの選択帯.ts'
+editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:30	globalStyle(`${送れなかった理由の帯のクラス}[hidden]`, { display: 'none' })
+editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:2	import { シートの操作帯 } from '../シート/シートの操作帯.ts'
+editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:7	import { JSONの読み込み帯 } from '../道具の帯/JSONの読み込み帯.ts'
+editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:8	import { 宛先の無くなった下書きの帯 } from '../道具の帯/宛先の無くなった下書きの帯.ts'
+editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:9	import { 送れなかった理由の帯 } from '../道具の帯/送れなかった理由の帯.ts'
+editor_browser/src/道具のページ/物語編集/広い画面の配置.ts:10	import { 道具の帯 } from './道具の帯/道具の帯.ts'
+editor_browser/src/道具のページ/物語編集/文字の欄/style.css.ts:19	globalStyle(`${下書きの状態の帯のクラス}[${下書きの状態の属性.attribute}]`, { display: 'flex' })
+editor_browser/src/道具のページ/物語編集/文字の欄/style.css.ts:21	globalStyle(`${下書きの状態の帯のクラス}[${下書きの状態の属性.attribute}="${下書きの状態の属性.value.未送信}"]`, {
+editor_browser/src/道具のページ/物語編集/文字の欄/style.css.ts:26	globalStyle(`${下書きの状態の帯のクラス}[${下書きの状態の属性.attribute}="${下書きの状態の属性.value.食い違った}"]`, {
+editor_browser/src/道具のページ/物語編集/本文/style.css.ts:26	globalStyle(`${章が無い時の本文} ${末尾の操作帯のクラス}`, { display: 'none' })
+editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:5	import { 下書きの状態の帯 } from '../../文字の欄/下書きの状態の帯.ts'
+editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:7	import { ブロックの操作帯 } from './ブロックの操作帯.ts'
+editor_browser/src/道具のページ/物語編集/本文/本文.ts:7	import { 宛先の無くなった下書きの帯 } from './宛先の無くなった下書きの帯.ts'
+editor_browser/src/道具のページ/物語編集/狭い画面の配置.ts:5	import { 章の選択帯 } from './章の一覧/章の選択帯.ts'
+editor_browser/src/道具のページ/物語編集/登場人物の区画/登場人物の行.ts:5	import { 下書きの状態の帯 } from '../文字の欄/下書きの状態の帯.ts'
+editor_browser/src/道具のページ/物語編集/章の設定/章の設定.ts:5	import { 下書きの状態の帯 } from '../文字の欄/下書きの状態の帯.ts'
+editor_web/src/ツール/チャンク編集/チャンク編集状態.ts:5	import { 初期の表示面 } from './画面/操作帯/表示面.ts'
+editor_web/src/ツール/チャンク編集/操作コマンド/道路の変更への泥の追従.test.ts:30	it('道路点を動かすと泥の帯が新しい位置へ移り、古い位置が焼く前の材質へ戻ること', () => {
+editor_web/src/ツール/チャンク編集/操作コマンド/道路の変更への泥の追従.test.ts:43	'古い帯の画素が泥を焼く前の材質へ戻るべき',
+editor_web/src/ツール/チャンク編集/操作コマンド/道路の変更への泥の追従.test.ts:47	it('道路点の移動を差し戻すと泥の帯も動かす前へ戻ること', () => {
+editor_web/src/ツール/チャンク編集/操作コマンド/道路の変更への泥の追従.test.ts:62	it('帯の外へ塗った手塗りが焼き直しで消えないこと', () => {
+editor_web/src/ツール/チャンク編集/操作コマンド/道路の変更への泥の追従.test.ts:79	assert.deepStrictEqual(焼き直し後の画素, 手塗り直後の画素, '帯の外の手塗りは焼き直しで触られないべき')
+editor_web/src/ツール/チャンク編集/操作コマンド/道路の変更への泥の追従.test.ts:92	assert.strictEqual(泥の重みを読む(地表材質.材質データ, 旧帯の上の点), 255, '手動で焼いた古い帯の泥が残るべき')
+editor_web/src/ツール/チャンク編集/画面/index.ts:3	export { チャンクぜんたいの操作帯 } from './操作帯/チャンクぜんたいの操作帯.ts'
+editor_web/src/ツール/チャンク編集/画面/index.ts:7	export type { 表示面 } from './操作帯/表示面.ts'
+editor_web/src/ツール/チャンク編集/画面/チャンク編集画面部品.ts:4	import { チャンクぜんたいの操作帯 } from './操作帯/チャンクぜんたいの操作帯.ts'
+editor_web/src/ツール/チャンク編集/画面/チャンク編集画面部品.ts:5	import { お知らせの帯 } from './操作帯/お知らせの帯.ts'
+editor_web/src/ツール/チャンク編集/画面/チャンク編集画面部品.ts:10	import type { 表示面 } from './操作帯/表示面.ts'
+editor_web/src/ツール/チャンク編集/画面/パネル/共通/取り消しボタン.ts:2	import { 操作ボタン } from './操作帯.css.ts'
+editor_web/src/ツール/チャンク編集/画面/パネル/共通/道路の泥の追従切替.ts:5	const 説明文 = 'オンのとき、道路の点を動かす・足す・消すたびに道路下の泥の帯を焼き直し、古い位置の泥を焼く前の材質へ戻します。オフのときは下の焼き直しボタンを押したときだけ泥が変わります。'
+editor_web/src/ツール/チャンク編集/画面/三次元/三次元ビュー部品.ts:34	public readonly 道路帯: チャンクシーン部品束['道路帯']
+editor_web/src/ツール/チャンク編集/画面/三次元/三次元ビュー部品/シーン構築.ts:5	import { 道路帯メッシュ部品 } from '../道路/道路帯メッシュ部品.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路1本の帯メッシュ部品.ts:4	import { 道路帯幾何データを生成する } from './道路帯ジオメトリ生成.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯オフセット点列.ts:2	import { calc前進を保つ横距離, 列の順に単調な横距離へ整える } from './道路帯オフセット横距離.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.test.ts:4	import { 道路帯幾何データを生成する } from './道路帯ジオメトリ生成.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.test.ts:5	import { 裏返った三角形の枚数を数える, 面積を持つ三角形があるか, 非数を含まないか } from './道路帯幾何データ検査.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.test.ts:27	describe('道路帯ジオメトリ生成', () => {
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.ts:3	import { 道路帯の列ごとの点列 } from './道路帯オフセット点列.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.ts:4	import { 帯の格子を幾何データへ組み立てる, type 道路帯幾何データ } from './道路帯頂点配列組み立て.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.ts:6	export type { 道路帯幾何データ } from './道路帯頂点配列組み立て.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯メッシュ部品.ts:4	import { 道路1本の帯メッシュ部品 } from './道路1本の帯メッシュ部品.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯幾何データ検査.ts:1	import type { 道路帯幾何データ } from './道路帯頂点配列組み立て.ts'
+editor_web/src/ツール/チャンク編集/画面/操作帯/お知らせの帯.ts:2	import { お知らせの帯の枠 } from './お知らせの帯.css.ts'
+editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:7	import { 操作帯の枠, 対象の名前, 対象の大きさの札 } from '../パネル/共通/操作帯.css.ts'
+editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:26	private readonly _配線: 配線ポート<Iチャンクぜんたいの操作帯配線> = new 配線ポート<Iチャンクぜんたいの操作帯配線>('チャンクぜんたいの操作帯')
+editor_web/src/ツール/チャンク編集/編集モデル/道路スプライン.test.ts:25	it('切土盛土で道路半幅内が道路高さになりなじみ帯が単調に補間されること', () => {
+editor_web/src/ツール/チャンク編集/編集モデル/道路スプライン.test.ts:56	`なじみ帯は道路高さから元の地面高さ(0)へ単調減少するべき: z=${z}, 前=${前の高さ}, 現=${現在の標高}`,
+editor_web/src/ツール/チャンク編集/編集モデル/道路スプライン.test.ts:63	assert.strictEqual(外側高さ, 0, 'なじみ帯外は元の高さ0のままであるべき')
+editor_web/src/ツール/大域編集/画面/index.ts:3	export { 大域ぜんたいの操作帯 } from './操作帯/大域ぜんたいの操作帯.ts'
+editor_web/src/ツール/大域編集/画面/三次元/大域三次元ビュー部品.ts:35	public readonly 道路帯: 大域シーン部品束['道路帯']
+editor_web/src/ツール/大域編集/画面/三次元/大域三次元ビュー部品/シーン構築.ts:5	import { 道路帯メッシュ部品 } from '../../../../チャンク編集/画面/三次元/道路/道路帯メッシュ部品.ts'
+editor_web/src/ツール/大域編集/画面/大域編集画面部品.ts:3	import { 大域ぜんたいの操作帯 } from './操作帯/大域ぜんたいの操作帯.ts'
+editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:6	import { 操作帯の枠, 対象の名前, 対象の大きさの札 } from '../../../チャンク編集/画面/パネル/共通/操作帯.css.ts'
+editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:22	private readonly _配線: 配線ポート<I大域ぜんたいの操作帯配線> = new 配線ポート<I大域ぜんたいの操作帯配線>('大域ぜんたいの操作帯')
+editor_web/src/ツール/建物編集/画面/index.ts:5	export { 建物ぜんたいの操作帯 } from './建物ぜんたいの操作帯.ts'
+editor_web/src/ツール/建物編集/画面/index.ts:6	export type { I建物ぜんたいの操作帯配線 } from './建物ぜんたいの操作帯.ts'
+editor_web/src/ツール/建物編集/画面/下パネル/部品の棚.ts:23	text: '棚から筆を選び、平面図を触って置く。升目の中央が升目への筆、周りの帯が面への筆に効く。右クリックで消す。',
+editor_web/src/ツール/建物編集/画面/建物ぜんたいの操作帯.ts:18	private readonly _配線: 配線ポート<I建物ぜんたいの操作帯配線> = new 配線ポート<I建物ぜんたいの操作帯配線>('建物ぜんたいの操作帯')
+editor_web/src/ツール/建物編集/画面/建物編集画面部品.ts:6	import { 建物ぜんたいの操作帯 } from './建物ぜんたいの操作帯.ts'
+editor_web/src/ツール/建物編集/画面/筆パネル.ts:30	div({ class: セクション見出し, text: '面への筆(升目の周りの帯を触る)' }),
+editor_web/src/ツール/楽曲編集/楽曲編集配線.ts:11	import { 演奏の操作帯ハンドラ } from './演奏の操作帯ハンドラ.ts'
+editor_web/src/ツール/楽曲編集/画面/index.ts:3	export { 進行の帯部品 } from './進行の帯部品.ts'
+editor_web/src/ツール/楽曲編集/画面/index.ts:17	export * from './演奏の操作帯/index.ts'
+editor_web/src/ツール/楽曲編集/画面/スタイル.css.ts:4	export * from './スタイル/進行の帯.css.ts'
+editor_web/src/ツール/楽曲編集/画面/楽曲編集画面.ts:14	import { 演奏の操作帯 } from './演奏の操作帯/index.ts'
+editor_web/src/ツール/楽曲編集/画面/楽曲編集画面.ts:19	import { 進行の帯部品 } from './進行の帯部品.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏/打楽器の音源を組み立てる.ts:12	import { 通す帯域を濾波の種類へ写す } from './波と帯域の写し.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏/波と帯域の写し.ts:24	case '帯域通過':
+editor_web/src/ツール/楽曲編集/画面/演奏/音高の音源を組み立てる.ts:14	import { 波の形を発振の波形へ写す } from './波と帯域の写し.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/index.ts:1	export { 演奏の操作帯, type I演奏の操作帯配線 } from './演奏の操作帯.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/演奏の操作帯.ts:29	private readonly _配線: 配線ポート<I演奏の操作帯配線> = new 配線ポート<I演奏の操作帯配線>('演奏の操作帯')
+editor_web/src/ツール/楽曲編集/編集モデル/楽器の音色/打楽器の音色.ts:20	通す帯域: '帯域通過',
+editor_web/src/ツール/楽曲編集/編集モデル/楽器の音色/音色の作り方.ts:7	export type 通す帯域 = '低音通過' | '高音通過' | '帯域通過'
+editor_web/src/ツール/楽曲編集/編集モデル/音楽理論.test.ts:44	it('進行の帯の区切り一覧が渡した格子のステップ数を埋め周回フラグを正しく設定すること', () => {
+xtask/src/conform/深度の契約/table/camera.rs:51	パス: "crates/blitz_appearance/src/時間帯と大気/視錐台の向きと最遠距離def.rs",
+xtask/src/lodのひび割れ/画像の確認.rs:19	const 固定投影帯の画素: 判定の名前 = 判定の名前::from定数("固定投影帯の画素");
+xtask/src/lodのひび割れ/画像の確認.rs:49	判定の名前::from組み立てた文字列(format!("固定投影帯の{roi画素数}画素中の番兵背景の露出画素"))
+xtask/src/main.rs:155	#[path = "破綻防止帯.rs"]
+xtask/src/コマンドui/コマンドカタログ/editor.rs:55	"  editor-smoke  ネイティブ版エディター(crates/blitz_editor)をデバッグ版で起こして決まった回数だけ描かせ、シーンビューの矩形の中に3Dの絵があること・矩形の上の操作帯と下の棚と右のインスペクターの3つの
+xtask/src/コマンドui/コマンドカタログ/描画の確認.rs:37	"  instance-lod     段を2つ持つ原型の植生シーンを描き、同じ群で2段が同時に立つこと・段の違いが遠景の画素に出て近景は変わらないこと・ヒステリシス帯の内側の往復で段が振動しないこと・段の切替でGPU確保とディスク読込が動
+xtask/src/コマンドui/コマンドカタログ/空と環境.rs:22	"  sky-time         空を持つ地形世界を4時刻で描き、同一時刻のバイト一致・隣り合う時刻の空色と明部と暗部が変わること・夜明けと夕方の空平均色のバイト一致・夜に3成分すべて0の画素が無いことと夜の明部p95がほかの3時刻よ
+xtask/src/個体のlod.rs:67	"観測したシーンの段別個体数{段別:?}、遠景の非背景画素は段ありで{}・段なしで{}、近景はバイト一致、帯の内側の段切替0回・外側{}回、GPU確保数{}で不変、起動後のシーン読込0件",
+xtask/src/個体のlod/judgment/tier.rs:10	const 帯の内側での段の入れ替わり: 判定の名前 = 判定の名前::from定数("ヒステリシス帯の内側の往復で段が入れ替わった回数");
+xtask/src/個体のlod/judgment/tier.rs:11	const 帯を超える往復での段の入れ替わり: 判定の名前 = 判定の名前::from定数("帯を超える往復での段の入れ替わり(これが無いと帯の内側の判定は空振りである)");
+xtask/src/個体の描画/画素の確認.rs:16	const 縦の分離帯に残った非背景画素: 判定の名前 = 判定の名前::from定数("中央の縦の分離帯に残った非背景画素");
+xtask/src/個体の描画/画素の確認.rs:17	const 横の分離帯に残った非背景画素: 判定の名前 = 判定の名前::from定数("中央の横の分離帯に残った非背景画素");
+xtask/src/空の描画/gradient.rs:44	判定の名前::from組み立てた文字列(format!("行{y開始}から{y終端}の帯の中の空画素の件数"))
+xtask/src/間接照明の探針/band.rs:13	const 破綻防止帯の判定領域の画素: 判定の名前 = 判定の名前::from定数("破綻防止帯の判定領域の画素");
+xtask/src/間接照明の探針/summary.rs:16	pub(super) 帯: &'a 帯の実測,

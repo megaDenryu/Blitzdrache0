@@ -1,0 +1,248 @@
+ファイル:行	種類	行
+_doc/設計/エンジンのAPIの説明書とテストの仕分けの実装の設計/仕分けの実行/報告_E1.md:9	path	- `app/時間帯/試験の起動設定の作成.rs` -> `app/時間帯/テストの起動設定の作成.rs`(`時間帯.rs` の `#[path]` も追随)
+_doc/設計/エンジンのAPIの説明書とテストの仕分けの実装の設計/束ねと許容差/報告_B7B8_直し.md:8	mod	- blitz_chunk_editing_core `src/テストツール/`: ブラウザ版との照合test準備・契約/仮の地形と確定の一致・法則.rs(mod を1つ足した)・法則/ の地表材質のブラウザ版との一致・座標の向きと位置・押し当てを繰り返した高さ・散布の個体の位置・等高線から高さ場を生成する計算・粗マスと高さ場の相互の計算・見下ろし図test準備・造成の押し当て・道路の切土盛土と泥の帯・道路の帯のメッシュ・道路の形test準備・道路の曲線の標本・高さ場から等高線を導く計算
+crates/blitz_app/src/app.rs:37	path	#[path = "app/時間帯.rs"]
+crates/blitz_app/src/app.rs:38	mod	pub(crate) mod 時間帯;
+crates/blitz_app/src/app/時間帯.rs:10	path	#[path = "時間帯/ゲームとエディターの描画入力の一致tests.rs"]
+crates/blitz_app/src/app/時間帯.rs:13	path	#[path = "時間帯/テストの起動設定の作成.rs"]
+crates/blitz_app/src/app/時間帯.rs:15	path	#[path = "時間帯/段差走査def.rs"]
+crates/blitz_app/src/app/時間帯.rs:18	path	#[path = "時間帯/見え方の方式の組の決定tests.rs"]
+crates/blitz_app/src/app/時間帯.rs:20	path	#[path = "時間帯/起動設定から見え方の上書きへの変換.rs"]
+crates/blitz_app/src/app/時間帯.rs:23	path	#[path = "時間帯/間接照明の連鎖tests.rs"]
+crates/blitz_app/src/cli.rs:53	path	#[path = "cli/時間帯のフラグ.rs"]
+crates/blitz_app/src/cli.rs:54	mod	mod 時間帯のフラグ;
+crates/blitz_app/src/cli.rs:55	path	#[path = "cli/時間帯の設定.rs"]
+crates/blitz_app/src/cli.rs:56	mod	mod 時間帯の設定;
+crates/blitz_appearance/src/lib.rs:51	path	#[path = "時間帯と大気.rs"]
+crates/blitz_appearance/src/lib.rs:52	mod	mod 時間帯と大気;
+crates/blitz_appearance/src/時間帯と大気.rs:11	path	#[path = "時間帯と大気/aerial_distance_record.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:13	path	#[path = "時間帯と大気/clock.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:15	path	#[path = "時間帯と大気/thinning.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:17	path	#[path = "時間帯と大気/大気の物理定数と散乱媒体def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:19	path	#[path = "時間帯と大気/大気入力の材料def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:21	path	#[path = "時間帯と大気/大気更新判定def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:24	path	#[path = "時間帯と大気/大気更新判定tests.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:26	path	#[path = "時間帯と大気/天空からの焼き上げ入力の組み立て.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:28	path	#[path = "時間帯と大気/天空の時刻と照明def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:30	path	#[path = "時間帯と大気/天空の見え方の構成def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:32	path	#[path = "時間帯と大気/太陽天頂区間の上書きdef.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:34	path	#[path = "時間帯と大気/太陽天頂区間の記録def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:36	path	#[path = "時間帯と大気/時間帯と大気def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:37	mod	mod 時間帯と大気def;
+crates/blitz_appearance/src/時間帯と大気.rs:38	path	#[path = "時間帯と大気/焼き上げの判定def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:40	path	#[path = "時間帯と大気/焼き上げの判定の世代def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:42	path	#[path = "時間帯と大気/焼き上げの判定の発行元def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:45	path	#[path = "時間帯と大気/焼き上げの判断の世代tests.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:47	path	#[path = "時間帯と大気/焼き上げ入力の組def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:49	path	#[path = "時間帯と大気/確定を待つ焼き上げの判断def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:51	path	#[path = "時間帯と大気/確定を待つ遠方環境の判断def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:53	path	#[path = "時間帯と大気/空の再現条件def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:55	path	#[path = "時間帯と大気/空中遠近の入力def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:57	path	#[path = "時間帯と大気/空中遠近を組む視点def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:59	path	#[path = "時間帯と大気/空中遠近更新判定def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:61	path	#[path = "時間帯と大気/空入力の組み立て.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:63	path	#[path = "時間帯と大気/自動露出の経過秒の作り方def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:65	path	#[path = "時間帯と大気/自動露出の経過秒源def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:67	path	#[path = "時間帯と大気/視錐台の向きと最遠距離def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:70	path	#[path = "時間帯と大気/視錐台の向きと最遠距離tests.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:72	path	#[path = "時間帯と大気/遠方環境の鍵の記録def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:74	path	#[path = "時間帯と大気/遠方環境入力の材料def.rs"]
+crates/blitz_appearance/src/時間帯と大気.rs:76	path	#[path = "時間帯と大気/遠方環境更新判定def.rs"]
+crates/blitz_chunk_editing_core/src/テストツール/法則.rs:43	path	#[path = "法則/道路の切土盛土と泥の帯.rs"]
+crates/blitz_chunk_editing_core/src/テストツール/法則.rs:44	mod	mod 道路の切土盛土と泥の帯;
+crates/blitz_chunk_editing_core/src/テストツール/法則.rs:45	path	#[path = "法則/道路の帯のメッシュ.rs"]
+crates/blitz_chunk_editing_core/src/テストツール/法則.rs:46	mod	mod 道路の帯のメッシュ;
+crates/blitz_chunk_editing_core/src/テストツール/法則.rs:53	path	#[path = "法則/重なり帯と隣のチャンクの高さ.rs"]
+crates/blitz_chunk_editing_core/src/テストツール/法則.rs:54	mod	mod 重なり帯と隣のチャンクの高さ;
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:8	path	#[path = "道路の形の計算/帯の一行の横距離def.rs"]
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:9	mod	mod 帯の一行の横距離def;
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:10	path	#[path = "道路の形の計算/帯の中心線の標本def.rs"]
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:11	mod	mod 帯の中心線の標本def;
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:30	path	#[path = "道路の形の計算/道路の帯のメッシュdef.rs"]
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:31	mod	mod 道路の帯のメッシュdef;
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:34	path	#[path = "道路の形の計算/道路の泥の帯def.rs"]
+crates/blitz_chunk_editing_core/src/道路の形の計算.rs:35	mod	mod 道路の泥の帯def;
+crates/blitz_chunk_editing_view/src/テストツール/法則.rs:49	path	#[path = "法則/道路の帯の再計算.rs"]
+crates/blitz_chunk_editing_view/src/テストツール/法則.rs:50	mod	mod 道路の帯の再計算;
+crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:15	path	#[path = "焼く対象のチャンクdef/重なり帯の添字の寄せ規則def.rs"]
+crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:16	mod	mod 重なり帯の添字の寄せ規則def;
+crates/blitz_chunk_editing_view/src/道路の編集.rs:18	path	#[path = "道路の編集/道路ごとの帯def.rs"]
+crates/blitz_chunk_editing_view/src/道路の編集.rs:19	mod	mod 道路ごとの帯def;
+crates/blitz_chunk_editing_view/src/道路の編集.rs:32	path	#[path = "道路の編集/道路の帯の三角形def.rs"]
+crates/blitz_chunk_editing_view/src/道路の編集.rs:33	mod	mod 道路の帯の三角形def;
+crates/blitz_editor/src/main.rs:90	path	#[path = "帯へ出す失敗def.rs"]
+crates/blitz_editor/src/main.rs:91	mod	mod 帯へ出す失敗def;
+crates/blitz_editor/src/main.rs:92	path	#[path = "帯へ出す知らせdef.rs"]
+crates/blitz_editor/src/main.rs:93	mod	mod 帯へ出す知らせdef;
+crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:6	path	#[path = "世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs"]
+crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:7	mod	mod 帯へ知らせたファイルの操作の結果def;
+crates/blitz_editor_view/src/lib.rs:20	path	#[path = "お知らせの帯def.rs"]
+crates/blitz_editor_view/src/lib.rs:21	mod	mod お知らせの帯def;
+crates/blitz_engine/src/テストツール/法則.rs:7	path	#[path = "法則/キャスター距離分布の帯.rs"]
+crates/blitz_engine/src/テストツール/法則.rs:8	mod	mod キャスター距離分布の帯;
+crates/blitz_esca/src/地点と経路.rs:28	path	#[path = "地点と経路/時間帯.rs"]
+crates/blitz_esca/src/地点と経路.rs:29	mod	pub(crate) mod 時間帯;
+crates/blitz_render/src/cascade.rs:22	path	#[path = "cascade/平行投影の奥行きの帯def.rs"]
+crates/blitz_render/src/cascade.rs:23	mod	mod 平行投影の奥行きの帯def;
+crates/blitz_timeline_editing_view/src/lib.rs:40	path	#[path = "上の帯の操作def.rs"]
+crates/blitz_timeline_editing_view/src/lib.rs:41	mod	mod 上の帯の操作def;
+crates/blitz_timeline_editing_view/src/木の組み方.rs:8	path	#[path = "木の組み方/上の帯の木.rs"]
+crates/blitz_timeline_editing_view/src/木の組み方.rs:9	mod	mod 上の帯の木;
+editor_browser/src/シェル/ファイルタブの帯/style.css.ts:14	import	export const ファイルタブの帯のクラス = style({
+editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:4	import	import { 向きの状態, ファイルタブの帯のクラス } from './style.css.ts'
+editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:6	import	export interface Iファイルタブ帯の接続 {
+editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:11	import	export type ファイルタブの帯の向き = '横' | '縦'
+editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:14	import	export class ファイルタブの帯 extends LV2HtmlComponentBase implements I配線可能<Iファイルタブ帯の接続> {
+editor_browser/src/シェル/接続の帯/style.css.ts:9	import	export const 接続の帯のクラス = style({
+editor_browser/src/シェル/接続の帯/接続の帯.ts:3	import	import { 接続の帯のクラス, 接続の表示状態 } from './style.css.ts'
+editor_browser/src/シェル/接続の帯/接続の帯.ts:12	import	export class 接続の帯 extends DivC {
+editor_browser/src/シェル/操作の帯/style.css.ts:9	import	export const 操作の帯のクラス = style({ display: 'flex', gap: '4px', flex: '0 0 auto' })
+editor_browser/src/シェル/操作の帯/操作の帯.ts:3	import	import { 操作の帯のクラス, 未保存の状態, 保存のボタンのクラス } from './style.css.ts'
+editor_browser/src/シェル/操作の帯/操作の帯.ts:5	import	export interface I操作の帯配線 {
+editor_browser/src/シェル/操作の帯/操作の帯.ts:13	import	export class 操作の帯 extends LV2HtmlComponentBase implements I配線可能<I操作の帯配線> {
+editor_browser/src/シェル/画面/style.css.ts:32	import	export const 上の帯のクラス = style({
+editor_browser/src/シェル/画面/シェルの部品.ts:5	import	import { 接続の帯 } from '../接続の帯/接続の帯.ts'
+editor_browser/src/シェル/画面/シェルの部品.ts:6	import	import { 操作の帯 } from '../操作の帯/操作の帯.ts'
+editor_browser/src/シェル/画面/シェルの部品.ts:7	import	import { ファイルタブの帯 } from '../ファイルタブの帯/ファイルタブの帯.ts'
+editor_browser/src/シェル/画面/シェルの部品.ts:9	import	import { 知らせの帯 } from '../知らせの帯/知らせの帯.ts'
+editor_browser/src/シェル/画面/狭い画面の組み立て.ts:3	import	import { 上の帯のクラス, 狭い画面のクラス } from './style.css.ts'
+editor_browser/src/シェル/知らせの帯/style.css.ts:4	import	export const 知らせの帯のクラス = style({
+editor_browser/src/シェル/知らせの帯/知らせの帯.ts:2	import	import { 知らせの帯のクラス } from './style.css.ts'
+editor_browser/src/シェル/知らせの帯/知らせの帯.ts:5	import	export class 知らせの帯 extends DivC {
+editor_browser/src/道具のページ/仕様編集/シート/style.css.ts:6	import	export const シートのタブ帯のクラス = style({
+editor_browser/src/道具のページ/仕様編集/シート/style.css.ts:24	import	export const シートの選択帯のクラス = style({ display: 'flex', alignItems: 'center', gap: '8px' })
+editor_browser/src/道具のページ/仕様編集/シート/style.css.ts:38	import	export const シートの操作帯のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '8px' })
+editor_browser/src/道具のページ/仕様編集/シート/シートのタブ帯.ts:7	import	import { シートのタブ帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/仕様編集/シート/シートのタブ帯.ts:11	import	export class シートのタブ帯 extends DivC {
+editor_browser/src/道具のページ/仕様編集/シート/シートの操作帯.ts:9	import	import { シートの操作帯のクラス, シート名の枠のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/仕様編集/シート/シートの操作帯.ts:13	import	export class シートの操作帯 extends DivC {
+editor_browser/src/道具のページ/仕様編集/シート/シートの選択帯.ts:7	import	import { シートの選択帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/仕様編集/シート/シートの選択帯.ts:10	import	export class シートの選択帯 extends DivC {
+editor_browser/src/道具のページ/仕様編集/右区画/style.css.ts:32	import	export const プレビューのタブ帯のクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px' })
+editor_browser/src/道具のページ/仕様編集/右区画/プレビューのタブ帯.ts:6	import	import { プレビューのタブの行のクラス, プレビューのタブのクラス, プレビューのタブ帯のクラス, プレビューの選択の印 } from './style.css.ts'
+editor_browser/src/道具のページ/仕様編集/右区画/プレビューのタブ帯.ts:12	import	export class プレビューのタブ帯 extends DivC {
+editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:7	import	import { プレビューのタブ帯 } from './プレビューのタブ帯.ts'
+editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:4	import	import { シートのタブ帯 } from './シート/シートのタブ帯.ts'
+editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts:27	import	export const 下書きの状態の帯のクラス = style({
+editor_browser/src/道具のページ/仕様編集/文字の欄/下書きの状態の帯.ts:5	import	import { 下書きの印, 下書きの状態の帯のクラス, 相手の今の値のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/仕様編集/文字の欄/下書きの状態の帯.ts:10	import	export class 下書きの状態の帯 extends DivC {
+editor_browser/src/道具のページ/仕様編集/文字の欄/文字の欄.ts:5	import	import { 下書きの状態の帯 } from './下書きの状態の帯.ts'
+editor_browser/src/道具のページ/仕様編集/文字の欄/選択の欄.ts:5	import	import { 下書きの状態の帯 } from './下書きの状態の帯.ts'
+editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:4	import	import { シートの選択帯 } from './シート/シートの選択帯.ts'
+editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:7	import	import { ファイル入力のクラス, 結果の印, 結果の文のクラス, 道具の帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:11	import	export class JSONの読み込み帯 extends DivC {
+editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:6	import	export const 道具の帯のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
+editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:19	import	export const 送れなかった理由の帯のクラス = style({
+editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:32	import	export const 宛先の無くなった下書きの帯のクラス = style({
+editor_browser/src/道具のページ/仕様編集/道具の帯/宛先の無くなった下書きの帯.ts:4	import	import { 宛先の無くなった下書きの帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/仕様編集/道具の帯/宛先の無くなった下書きの帯.ts:8	import	export class 宛先の無くなった下書きの帯 extends DivC {
+editor_browser/src/道具のページ/仕様編集/道具の帯/送れなかった理由の帯.ts:4	import	import { 送れなかった理由の帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/仕様編集/道具の帯/送れなかった理由の帯.ts:7	import	export class 送れなかった理由の帯 extends DivC {
+editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:2	import	import { シートの操作帯 } from '../シート/シートの操作帯.ts'
+editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:7	import	import { JSONの読み込み帯 } from '../道具の帯/JSONの読み込み帯.ts'
+editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:8	import	import { 宛先の無くなった下書きの帯 } from '../道具の帯/宛先の無くなった下書きの帯.ts'
+editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:9	import	import { 送れなかった理由の帯 } from '../道具の帯/送れなかった理由の帯.ts'
+editor_browser/src/道具のページ/物語編集/広い画面の配置.ts:10	import	import { 道具の帯 } from './道具の帯/道具の帯.ts'
+editor_browser/src/道具のページ/物語編集/文字の欄/style.css.ts:9	import	export const 下書きの状態の帯のクラス = style({
+editor_browser/src/道具のページ/物語編集/文字の欄/下書きの状態の帯.ts:5	import	import { 下書きの状態の属性, 下書きの状態の帯のクラス, 相手の今の値のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/物語編集/文字の欄/下書きの状態の帯.ts:10	import	export class 下書きの状態の帯 extends DivC {
+editor_browser/src/道具のページ/物語編集/本文/style.css.ts:20	import	export const 末尾の操作帯のクラス = style({ display: 'flex', justifyContent: 'center' })
+editor_browser/src/道具のページ/物語編集/本文/style.css.ts:30	import	export const 宛先の無くなった下書きの帯のクラス = style({
+editor_browser/src/道具のページ/物語編集/本文/ブロック/style.css.ts:28	import	export const ブロックの操作帯のクラス = style({ display: 'flex', flexWrap: 'wrap', gap: '8px' })
+editor_browser/src/道具のページ/物語編集/本文/ブロック/ブロックの操作帯.ts:5	import	import { ブロックの操作帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/物語編集/本文/ブロック/ブロックの操作帯.ts:10	import	export class ブロックの操作帯 extends DivC {
+editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:5	import	import { 下書きの状態の帯 } from '../../文字の欄/下書きの状態の帯.ts'
+editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:7	import	import { ブロックの操作帯 } from './ブロックの操作帯.ts'
+editor_browser/src/道具のページ/物語編集/本文/宛先の無くなった下書きの帯.ts:5	import	import { 宛先の無くなった下書きの帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/物語編集/本文/宛先の無くなった下書きの帯.ts:9	import	export class 宛先の無くなった下書きの帯 extends DivC {
+editor_browser/src/道具のページ/物語編集/本文/本文.ts:7	import	import { 宛先の無くなった下書きの帯 } from './宛先の無くなった下書きの帯.ts'
+editor_browser/src/道具のページ/物語編集/本文/本文.ts:9	import	import { 案内のクラス, 章が無い属性, 本文区画のクラス, 末尾の操作帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/物語編集/狭い画面の配置.ts:5	import	import { 章の選択帯 } from './章の一覧/章の選択帯.ts'
+editor_browser/src/道具のページ/物語編集/登場人物の区画/登場人物の行.ts:5	import	import { 下書きの状態の帯 } from '../文字の欄/下書きの状態の帯.ts'
+editor_browser/src/道具のページ/物語編集/章の一覧/style.css.ts:27	import	export const 章の選択帯のクラス = style({ display: 'flex', alignItems: 'center', gap: '8px' })
+editor_browser/src/道具のページ/物語編集/章の一覧/章の選択帯.ts:6	import	import { 章の選択帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/物語編集/章の一覧/章の選択帯.ts:9	import	export class 章の選択帯 extends DivC {
+editor_browser/src/道具のページ/物語編集/章の設定/章の設定.ts:5	import	import { 下書きの状態の帯 } from '../文字の欄/下書きの状態の帯.ts'
+editor_browser/src/道具のページ/物語編集/道具の帯/style.css.ts:3	import	export const 道具の帯のクラス = style({ display: 'flex', flexWrap: 'wrap', gap: '8px' })
+editor_browser/src/道具のページ/物語編集/道具の帯/道具の帯.ts:4	import	import { 道具の帯のクラス } from './style.css.ts'
+editor_browser/src/道具のページ/物語編集/道具の帯/道具の帯.ts:8	import	export class 道具の帯 extends DivC {
+editor_web/src/ツール/チャンク編集/チャンク編集状態.ts:5	import	import { 初期の表示面 } from './画面/操作帯/表示面.ts'
+editor_web/src/ツール/チャンク編集/画面/index.ts:3	import	export { チャンクぜんたいの操作帯 } from './操作帯/チャンクぜんたいの操作帯.ts'
+editor_web/src/ツール/チャンク編集/画面/index.ts:7	import	export type { 表示面 } from './操作帯/表示面.ts'
+editor_web/src/ツール/チャンク編集/画面/チャンク編集画面部品.ts:4	import	import { チャンクぜんたいの操作帯 } from './操作帯/チャンクぜんたいの操作帯.ts'
+editor_web/src/ツール/チャンク編集/画面/チャンク編集画面部品.ts:5	import	import { お知らせの帯 } from './操作帯/お知らせの帯.ts'
+editor_web/src/ツール/チャンク編集/画面/チャンク編集画面部品.ts:10	import	import type { 表示面 } from './操作帯/表示面.ts'
+editor_web/src/ツール/チャンク編集/画面/パネル/共通/取り消しボタン.ts:2	import	import { 操作ボタン } from './操作帯.css.ts'
+editor_web/src/ツール/チャンク編集/画面/パネル/共通/操作帯.css.ts:6	import	export const 操作帯の枠 = style({
+editor_web/src/ツール/チャンク編集/画面/三次元/三次元ビュー部品/シーン構築.ts:5	import	import { 道路帯メッシュ部品 } from '../道路/道路帯メッシュ部品.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路1本の帯メッシュ部品.ts:4	import	import { 道路帯幾何データを生成する } from './道路帯ジオメトリ生成.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路1本の帯メッシュ部品.ts:8	import	export class 道路1本の帯メッシュ部品 extends グループ {
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯オフセット点列.ts:2	import	import { calc前進を保つ横距離, 列の順に単調な横距離へ整える } from './道路帯オフセット横距離.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯オフセット点列.ts:7	import	export class 道路帯の列ごとの点列 {
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.test.ts:4	import	import { 道路帯幾何データを生成する } from './道路帯ジオメトリ生成.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.test.ts:5	import	import { 裏返った三角形の枚数を数える, 面積を持つ三角形があるか, 非数を含まないか } from './道路帯幾何データ検査.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.ts:3	import	import { 道路帯の列ごとの点列 } from './道路帯オフセット点列.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.ts:4	import	import { 帯の格子を幾何データへ組み立てる, type 道路帯幾何データ } from './道路帯頂点配列組み立て.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.ts:6	import	export type { 道路帯幾何データ } from './道路帯頂点配列組み立て.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯ジオメトリ生成.ts:22	import	export function 道路帯幾何データを生成する(
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯メッシュ部品.ts:4	import	import { 道路1本の帯メッシュ部品 } from './道路1本の帯メッシュ部品.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯メッシュ部品.ts:8	import	export class 道路帯メッシュ部品 extends グループ {
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯幾何データ検査.ts:1	import	import type { 道路帯幾何データ } from './道路帯頂点配列組み立て.ts'
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯幾何データ検査.ts:6	import	export function 裏返った三角形の枚数を数える(幾何: 道路帯幾何データ, 許容面積: number): number {
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯幾何データ検査.ts:14	import	export function 面積を持つ三角形があるか(幾何: 道路帯幾何データ, 許容面積: number): boolean {
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯幾何データ検査.ts:21	import	export function 非数を含まないか(幾何: 道路帯幾何データ): boolean {
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯頂点配列組み立て.ts:4	import	export interface 道路帯幾何データ {
+editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯頂点配列組み立て.ts:35	import	export function 帯の格子を幾何データへ組み立てる(
+editor_web/src/ツール/チャンク編集/画面/操作帯/お知らせの帯.css.ts:5	import	export const お知らせの帯の枠 = style({
+editor_web/src/ツール/チャンク編集/画面/操作帯/お知らせの帯.ts:2	import	import { お知らせの帯の枠 } from './お知らせの帯.css.ts'
+editor_web/src/ツール/チャンク編集/画面/操作帯/お知らせの帯.ts:6	import	export class お知らせの帯 extends DivC {
+editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:7	import	import { 操作帯の枠, 対象の名前, 対象の大きさの札 } from '../パネル/共通/操作帯.css.ts'
+editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:13	import	export interface Iチャンクぜんたいの操作帯配線 {
+editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:24	import	export class チャンクぜんたいの操作帯 extends LV2部品集約Base<モード切替パネル> implements I配線可能<Iチャンクぜんたいの操作帯配線> {
+editor_web/src/ツール/チャンク編集/編集モデル/地表材質.ts:6	import	import { 道路下の泥の帯を焼き直す処理 } from './道路下の泥ベイク.ts'
+editor_web/src/ツール/チャンク編集/編集モデル/道路下の泥ベイク.ts:50	import	export function 道路下の泥の帯を焼き直す処理(
+editor_web/src/ツール/チャンク編集/見下ろし図のコマンドを積む.ts:9	import	export function 例外を帯へ出してコマンドを積む(部品: チャンク編集画面部品, 操作: チャンク編集操作サービス): コマンドを積む関数 {
+editor_web/src/ツール/チャンク編集/見下ろし図を配線する.ts:11	import	import { 例外を帯へ出してコマンドを積む } from './見下ろし図のコマンドを積む.ts'
+editor_web/src/ツール/大域編集/画面/index.ts:3	import	export { 大域ぜんたいの操作帯 } from './操作帯/大域ぜんたいの操作帯.ts'
+editor_web/src/ツール/大域編集/画面/三次元/大域三次元ビュー部品/シーン構築.ts:5	import	import { 道路帯メッシュ部品 } from '../../../../チャンク編集/画面/三次元/道路/道路帯メッシュ部品.ts'
+editor_web/src/ツール/大域編集/画面/大域編集画面部品.ts:3	import	import { 大域ぜんたいの操作帯 } from './操作帯/大域ぜんたいの操作帯.ts'
+editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:6	import	import { 操作帯の枠, 対象の名前, 対象の大きさの札 } from '../../../チャンク編集/画面/パネル/共通/操作帯.css.ts'
+editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:10	import	export interface I大域ぜんたいの操作帯配線 {
+editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:20	import	export class 大域ぜんたいの操作帯 extends LV2部品集約Base<大域モード切替パネル> implements I配線可能<I大域ぜんたいの操作帯配線> {
+editor_web/src/ツール/建物編集/画面/index.ts:5	import	export { 建物ぜんたいの操作帯 } from './建物ぜんたいの操作帯.ts'
+editor_web/src/ツール/建物編集/画面/index.ts:6	import	export type { I建物ぜんたいの操作帯配線 } from './建物ぜんたいの操作帯.ts'
+editor_web/src/ツール/建物編集/画面/建物ぜんたいの操作帯.ts:5	import	export interface I建物ぜんたいの操作帯配線 {
+editor_web/src/ツール/建物編集/画面/建物ぜんたいの操作帯.ts:16	import	export class 建物ぜんたいの操作帯 extends LV2HtmlComponentBase implements I配線可能<I建物ぜんたいの操作帯配線> {
+editor_web/src/ツール/建物編集/画面/建物編集画面部品.ts:6	import	import { 建物ぜんたいの操作帯 } from './建物ぜんたいの操作帯.ts'
+editor_web/src/ツール/楽曲編集/楽曲編集配線.ts:11	import	import { 演奏の操作帯ハンドラ } from './演奏の操作帯ハンドラ.ts'
+editor_web/src/ツール/楽曲編集/演奏の操作帯ハンドラ.ts:5	import	import type { I演奏の操作帯配線, 演奏サービス, 楽曲編集画面 } from './画面/index.ts'
+editor_web/src/ツール/楽曲編集/演奏の操作帯ハンドラ.ts:9	import	export class 演奏の操作帯ハンドラ implements I演奏の操作帯配線 {
+editor_web/src/ツール/楽曲編集/画面/index.ts:3	import	export { 進行の帯部品 } from './進行の帯部品.ts'
+editor_web/src/ツール/楽曲編集/画面/index.ts:17	import	export * from './演奏の操作帯/index.ts'
+editor_web/src/ツール/楽曲編集/画面/スタイル.css.ts:4	import	export * from './スタイル/進行の帯.css.ts'
+editor_web/src/ツール/楽曲編集/画面/スタイル/進行の帯.css.ts:4	import	export const 進行の帯枠 = style({
+editor_web/src/ツール/楽曲編集/画面/パネル/コード進行/独自進行行部品.ts:5	import	import { 副ボタン, 危険ボタン, 警告の帯 } from '../共通/スタイル.css.ts'
+editor_web/src/ツール/楽曲編集/画面/パネル/共通/スタイル/報せ.css.ts:6	import	export const 警告の帯 = style({
+editor_web/src/ツール/楽曲編集/画面/パネル/共通/スタイル/報せ.css.ts:15	import	export const 案内の帯 = style({
+editor_web/src/ツール/楽曲編集/画面/パネル/曲構成/曲構成の概要表示.ts:3	import	import { 案内の帯 } from '../共通/スタイル.css.ts'
+editor_web/src/ツール/楽曲編集/画面/楽曲編集画面.ts:14	import	import { 演奏の操作帯 } from './演奏の操作帯/index.ts'
+editor_web/src/ツール/楽曲編集/画面/楽曲編集画面.ts:19	import	import { 進行の帯部品 } from './進行の帯部品.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏/打楽器の音源を組み立てる.ts:12	import	import { 通す帯域を濾波の種類へ写す } from './波と帯域の写し.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏/波と帯域の写し.ts:2	import	import type { 波の形, 通す帯域 } from '../../編集モデル/index.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏/波と帯域の写し.ts:18	import	export function 通す帯域を濾波の種類へ写す(帯域: 通す帯域): 濾波の種類 {
+editor_web/src/ツール/楽曲編集/画面/演奏/音高の音源を組み立てる.ts:14	import	import { 波の形を発振の波形へ写す } from './波と帯域の写し.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/index.ts:1	import	export { 演奏の操作帯, type I演奏の操作帯配線 } from './演奏の操作帯.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/スタイル.css.ts:5	import	export const 操作帯枠 = style({
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/スタイル.css.ts:15	import	export const 操作帯の行 = style({
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/スタイル.css.ts:74	import	export const 知らせの帯 = style({
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/演奏の操作帯.ts:13	import	import { 操作帯の行, 操作帯枠 } from './スタイル.css.ts'
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/演奏の操作帯.ts:15	import	export interface I演奏の操作帯配線 {
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/演奏の操作帯.ts:27	import	export class 演奏の操作帯 extends LV2HtmlComponentBase implements I配線可能<I演奏の操作帯配線> {
+editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/演奏の知らせの表示.ts:3	import	import { 知らせの帯 } from './スタイル.css.ts'
+editor_web/src/ツール/楽曲編集/画面/進行の帯部品.ts:15	import	export class 進行の帯部品 extends LV2HtmlComponentBase {
+editor_web/src/ツール/楽曲編集/編集モデル/ステップから和音への写像.test.ts:5	import	import { あるステップの和音を取得する, calc進行の帯の区切り一覧 } from './音楽理論.ts'
+editor_web/src/ツール/楽曲編集/編集モデル/楽器の音色/音色の作り方.ts:7	import	export type 通す帯域 = '低音通過' | '高音通過' | '帯域通過'
+editor_web/src/ツール/楽曲編集/編集モデル/音楽理論.ts:73	import	export type 進行の帯の区切り = {
+editor_web/src/ツール/楽曲編集/編集モデル/音楽理論.ts:81	import	export function calc進行の帯の区切り一覧(
+xtask/src/main.rs:155	path	#[path = "破綻防止帯.rs"]
+xtask/src/main.rs:156	mod	mod 破綻防止帯;

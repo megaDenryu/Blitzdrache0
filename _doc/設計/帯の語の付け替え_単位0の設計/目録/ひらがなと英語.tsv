@@ -1,0 +1,44 @@
+ファイル:行	種類	行
+_doc/計画/仕事の候補の一覧.md:105	おび	| 121 | 「帯」の語の付け替え(オーナーの指摘、2026-11-09)。画面の部品(操作帯・お知らせの帯・知らせの帯・上の帯)と、コードの名前(時間帯・道路の帯・薄明帯・重なり帯・閾値帯など、約788ファイル)に「帯」が使われている。
+_doc/計画/技術ビジョン.html:415	band	<figcaption>図3-1: 現エンジンの1フレーム。<a class="term" href="#term-shadow-map">シャドウマップ</a>を先に描き、それを参照してシーンを照らし、空を足し、<a class="ter
+_doc/計画/技術ビジョン.html:448	band	<li><strong><a class="term" href="#term-csm">CSM</a></strong>(Cascaded Shadow Maps。多段シャドウマップ。意訳すると「段々重ねの影地図」— cascadeの原義
+_doc/計画/技術ビジョン.html:767	band	<p>CPUは<strong>単一スレッド</strong>(<a class="term" href="#term-world-update">世界更新</a>・<a class="term" href="#term-command-re
+_doc/計画/技術ビジョン.html:804	band	<td>影(拡張)</td><td><a class="term" href="#term-cascade-band">4距離区分</a><a class="term" href="#term-csm">CSM</a>+布専用経路+点光源の
+_doc/計画/技術ビジョン.html:926	band	<tr><td>0</td><td><strong>OW5完走</strong>(第6段 <a class="term" href="#term-cascade-band">距離区分別</a><a class="term" href="#t
+_doc/計画/技術ビジョン.html:1014	band	<tr id="term-cascade-band"><td>距離区分<span class="etym">cascade band の訳。本文書では「距離区分」と訳す</span><span class="mean">意訳: CSMの1段
+_doc/設計/ネイティブ版エディター基盤.md:171	band	シャドウマップ資源の一辺のための新しい型も作らず、エディターは `多段設定().解像度()` を読む。資源の一辺と多段の構築の一辺が同じ値から出る不変条件は、多段設定が解像度のフィールドを1つだけ持つことで成り立っており、ゲームが起動時に作
+_doc/設計/ネイティブ版エディター基盤.md:1297	band	3. 世界級の遠景の有無は、部分木の `世界級の遠景の有無の定義.rs` が持つ。天空の見え方はこの値を受け、遠景があるときだけ距離区分の割り当てを差し替える(`set世界級の遠景があるとき距離区分の割り当て`)。ゲームでこれを呼べるのは天
+_doc/設計/放射輝度問い合わせ階層.md:282	band	- **破綻防止帯の台帳**は`xtask/src/破綻防止帯.rs`が持つ1つの台帳であり、黒潰れ(3成分すべてが2以下)と飽和(254以上)の階調と、割合の上限0.20と0.02を置く。`xtask/src/間接照明の探針/band.r
+_doc/設計/空と時間帯と遠距離シャドウ.md:117	band	- **実装の形**: 4距離区分の正射影は同じ方向光を同じ上方向で見下ろすため、回転(光基底)を共有して平行移動と寸法だけが違う。この共有を使い、コンポジションルートが毎フレーム、距離区分ごとのライトビュー射影4つから`距離区分別の光空間
+_doc/設計/空と時間帯と遠距離シャドウ.md:119	band	- **共有基底の丸めと保守性**: 共有基底には距離区分0の軸を採る。4距離区分の行列は距離区分ごとに別々の注視から組み立てられるため、正規化の丸めで軸が最下位ビットの桁だけ食い違う。距離区分1から距離区分3の直方体は共有基底で見た軸平行
+assets/props/banded_chest.glb	bandのパス	
+assets/props/banded_chest.py	bandのパス	
+crates/blitz_asset_compiler/src/縁の一致.rs:4	band	//! 帯1組の突き合わせは`band`、チャンクの集まり全体の走査は`pairwise`、ソースファイルから読んで検査する入口は
+crates/blitz_asset_compiler/src/縁の一致.rs:8	band	#[path = "縁の一致/band.rs"]
+crates/blitz_asset_compiler/src/縁の一致.rs:9	band	mod band;
+crates/blitz_asset_compiler/src/縁の一致/band.rs	bandのパス	
+crates/blitz_asset_compiler/src/縁の一致/pairwise.rs:17	band	use super::band::{try_一組の重なり帯を突き合わせる, 隣り合う向き};
+crates/blitz_engine/src/visibility/band_visibility_mode.rs	bandのパス	
+crates/blitz_engine/src/visibility/距離区分別の判定def.rs:16	band	use super::band_visibility_mode::距離区分別の可視判定;
+crates/blitz_engine/src/詳細段の閾値.rs:6	band	#[path = "詳細段の閾値/band.rs"]
+crates/blitz_engine/src/詳細段の閾値.rs:7	band	mod band;
+crates/blitz_engine/src/詳細段の閾値.rs:11	band	pub use band::詳細段の閾値帯;
+crates/blitz_engine/src/詳細段の閾値/band.rs	bandのパス	
+crates/blitz_render/src/cascade.rs:6	band	mod band;
+crates/blitz_render/src/cascade.rs:48	band	pub use band::{距離区分の区間, 距離区分番号};
+crates/blitz_render/src/cascade/band.rs	bandのパス	
+crates/blitz_render/src/cascade/split.rs:7	band	use super::band::距離区分の区間;
+crates/blitz_render/src/cascade/平行投影の視野の直方体def.rs:15	band	use super::band::距離区分の区間;
+xtask/src/ibl_step/picture/代表点def.rs:31	band	呼び名: "band_edge",
+xtask/src/ibl_step/picture/代表点def.rs:35	band	呼び名: "outside_band",
+xtask/src/個体のlod.rs:59	band	let 帯の内側 = try_描く(&実行環境, "band_inside", &シェーダー入口, &["--lod-probe-step", 帯の内側の刻み])?;
+xtask/src/個体のlod.rs:60	band	let 帯の外側 = try_描く(&実行環境, "band_outside", &シェーダー入口, &["--lod-probe-step", 帯の外側の刻み])?;
+xtask/src/間接照明の探針.rs:21	band	#[path = "間接照明の探針/band.rs"]
+xtask/src/間接照明の探針.rs:22	band	mod band;
+xtask/src/間接照明の探針/band.rs	bandのパス	
+xtask/src/間接照明の探針/conditions.rs:5	band	use super::{band, judgment, parse};
+xtask/src/間接照明の探針/conditions.rs:9	band	const 破綻防止帯の実行名: 検収の実行名 = 検収の実行名::from定数("band");
+xtask/src/間接照明の探針/conditions.rs:29	band	pub(super) fn try_破綻防止帯を測る(実行環境: &描画検収の実行環境, 昼の一日内秒: &str) -> Result<band::帯の実測, 検収Error> {
+xtask/src/間接照明の探針/conditions.rs:31	band	Ok(band::check破綻防止帯(結果.画像())?)
+xtask/src/間接照明の探針/summary.rs:2	band	//! 判定そのものは`judgment`と`band`が済ませており、この工程は数を並べるだけを担う。
+xtask/src/間接照明の探針/summary.rs:4	band	use super::band::帯の実測;
