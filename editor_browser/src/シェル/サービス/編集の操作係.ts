@@ -1,4 +1,4 @@
-import type { 基準, 取り消しとやり直しの返事, 置き場からの相対パスの表記 } from '../../生成/Webの契約.ts'
+import type { 基準, 取り消しとやり直しの返事, プロジェクトフォルダーからの相対パスの表記 } from '../../生成/Webの契約.ts'
 import type { Web通信, 通信の結果 } from '../../通信/index.ts'
 import type { ファイルタブ } from '../モデル/ファイルタブ.ts'
 import type { シェルのモデル } from '../モデル/シェルのモデル.ts'
@@ -40,7 +40,7 @@ export class 編集の操作係 {
     }
 
     // 名前を付けて保存した編集ファイルは、版を進めずに保存先が替わる。返事の保存先をタブへ写し、保存先の一覧を取り直す。古い保存先のファイルは残る。
-    async 名前を付けて保存する(保存先: 置き場からの相対パスの表記): Promise<void> {
+    async 名前を付けて保存する(保存先: プロジェクトフォルダーからの相対パスの表記): Promise<void> {
         const タブ = this.送れるタブ()
         if (タブ === null) return
         if (!(await this.待った後も選んでいるか(タブ))) return

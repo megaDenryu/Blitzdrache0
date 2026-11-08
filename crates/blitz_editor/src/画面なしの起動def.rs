@@ -14,7 +14,7 @@ use std::iter::Peekable;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{ルートの生成Error, 絶対ディレクトリパス, 開いているファイルの管理};
 use blitz_editor_gateway::{Webの画面の置き場, ポートの方式, ポート番号, 待ち受けの設定, 待ち受け範囲};
-use blitz_editor_web_core::{プロジェクト置き場, 道具の通信の変換の登録簿のビルダー};
+use blitz_editor_web_core::{プロジェクトフォルダー, 道具の通信の変換の登録簿のビルダー};
 use winit::event_loop::EventLoopProxy;
 
 use crate::イベントループの受け手def::web配信def::Web配信;
@@ -29,7 +29,7 @@ const 配信のURLの行の前置き: &str = "[blitz_editor] 配信のURL ";
 /// 画面なしの起動で自動保存のファイルを使う引数。置き場の後ろに、番号があればその後ろに付ける。`cargo xtask editor-web-check` がこの語を渡す。
 const 自動保存の語: &str = "--autosave";
 
-/// 画面なしの起動の指定とは、道具の編集ファイルを置くプロジェクト置き場と、ゲートウェイが待ち受けるポートの方式と、自動保存の復旧の仕方(`--autosave` を付けたときだけ有る)の組のことである。
+/// 画面なしの起動の指定とは、道具の編集ファイルを置くプロジェクトフォルダーと、ゲートウェイが待ち受けるポートの方式と、自動保存の復旧の仕方(`--autosave` を付けたときだけ有る)の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 画面なしの起動の指定 {
     置き場: 絶対ディレクトリパス,
@@ -44,8 +44,8 @@ impl 画面なしの起動の指定 {
     /// 画面なしの語の後の引数を読む。置き場を1つ読み、続けて番号があれば固定の番号に、無ければランダムにする。続けて `--autosave` があれば自動保存のファイルを使う。余りは拒む。
     pub(crate) fn try_from語の後の引数(mut 引数: Peekable<impl Iterator<Item = String>>) -> Result<Self, 起動の指定の読み込みError> {
         let 置き場 = match 引数.next().map(絶対ディレクトリパス::try_from起動引数) {
-            None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定の読み込みError::プロジェクト置き場が無い),
-            Some(Err(理由)) => return Err(起動の指定の読み込みError::プロジェクト置き場を作れない(理由)),
+            None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定の読み込みError::プロジェクトフォルダーが無い),
+            Some(Err(理由)) => return Err(起動の指定の読み込みError::プロジェクトフォルダーを作れない(理由)),
             Some(Ok(置き場)) => 置き場,
         };
         let ポートの方式 = match 引数.next_if(|語| 語 != 自動保存の語) {
@@ -74,11 +74,11 @@ impl 画面なしの起動の指定 {
     ) -> Result<(Web配信, 開いているファイルの管理), エディターの起動Error> {
         let 設定 = 待ち受けの設定::new(待ち受け範囲::このPCだけ, self.ポートの方式());
         let 登録簿 = 本物の道具を足す(道具の通信の変換の登録簿のビルダー::default()).try_into登録簿()?;
-        let (mut web配信, mut 開いているファイルの管理) = Web配信::new(登録簿, Some(プロジェクト置き場::new(self.置き場)), 出来事の送り手.clone(), None, Ok(画面の置き場), self.自動保存);
+        let (mut web配信, mut 開いているファイルの管理) = Web配信::new(登録簿, Some(プロジェクトフォルダー::new(self.置き場)), 出来事の送り手.clone(), None, Ok(画面の置き場), self.自動保存);
         開いているファイルの管理
-            .種類の登録簿とプロジェクト置き場()
-            .起動時の置き場の結果()
-            .map_err(エディターの起動Error::プロジェクト置き場を当てられなかった)?;
+            .種類の登録簿とプロジェクトフォルダー()
+            .起動時のプロジェクトフォルダーの適用結果()
+            .map_err(エディターの起動Error::プロジェクトフォルダーを当てられなかった)?;
         web配信.自動保存を復旧する(&mut 開いているファイルの管理);
         let 配信のurl = web配信.try_ゲートウェイを起動する(設定)?;
         標準入力の見張りdef::標準入力が閉じたら終えるよう知らせる(出来事の送り手).map_err(エディターの起動Error::標準入力の見張りを始められなかった)?;

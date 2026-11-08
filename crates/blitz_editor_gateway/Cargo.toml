@@ -20,6 +20,6 @@ thiserror = { workspace = true }
 tokio = { workspace = true, features = ["time"] }
 tower-http = { workspace = true }
 
-# 試験の準備のダミーの道具が、層3の編集できるファイルと保存できるファイルを実装し、OS の一時ディレクトリにプロジェクト置き場を作るために使う。製品のビルドには入らない
+# 試験の準備のダミーの道具が、層3の編集できるファイルと保存できるファイルを実装し、OS の一時ディレクトリにプロジェクトフォルダーを作るために使う。製品のビルドには入らない
 [dev-dependencies]
 blitz_editor_core = { path = "../blitz_editor_core" }

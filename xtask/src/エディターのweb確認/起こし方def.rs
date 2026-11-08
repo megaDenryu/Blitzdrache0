@@ -11,7 +11,7 @@ pub(super) enum 起こし方 {
 }
 
 impl 起こし方 {
-    /// 画面なしの引数とプロジェクト置き場の後ろへ足す引数。
+    /// 画面なしの引数とプロジェクトフォルダーの後ろへ足す引数。
     pub(super) fn 追加の引数(self) -> &'static [&'static str] {
         match self {
             Self::自動保存を使わない => &[],

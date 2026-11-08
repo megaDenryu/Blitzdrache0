@@ -1,15 +1,15 @@
 import { div, LV2HtmlComponentBase, 配線ポート, type DivC, type I配線可能 } from 'sengen-ui'
-import type { 置き場からの相対パスの表記, 道具の種類の名前 } from '../../生成/Webの契約.ts'
+import type { プロジェクトフォルダーからの相対パスの表記, 道具の種類の名前 } from '../../生成/Webの契約.ts'
 import type { 保存先の一覧の状態 } from '../モデル/保存先の一覧の状態.ts'
 import type { 道具のページの登録簿 } from '../登録簿/道具のページの登録簿.ts'
 import { 道具の節 } from './道具の節.ts'
 import { 案内のクラス, 領域のクラス } from './style.css.ts'
 
 export interface I保存先の一覧の領域配線 {
-    on開く(道具: 道具の種類の名前, 保存先: 置き場からの相対パスの表記): void
+    on開く(道具: 道具の種類の名前, 保存先: プロジェクトフォルダーからの相対パスの表記): void
 }
 
-// 保存先の一覧の領域とは、エクスプローラーのうち、道具ごとの保存先を並べる所のことである。取得中・置き場が決まっていない・取得に失敗した、のときは案内の文を出す。
+// 保存先の一覧の領域とは、エクスプローラーのうち、道具ごとの保存先を並べる所のことである。取得中・プロジェクトフォルダーが決まっていない・取得に失敗した、のときは案内の文を出す。
 export class 保存先の一覧の領域 extends LV2HtmlComponentBase implements I配線可能<I保存先の一覧の領域配線> {
     protected _componentRoot: DivC
     private readonly _配線 = new 配線ポート<I保存先の一覧の領域配線>('保存先の一覧の領域')
@@ -29,8 +29,8 @@ export class 保存先の一覧の領域 extends LV2HtmlComponentBase implements
             case '取得中':
                 this.案内を映す('保存先の一覧を取得している')
                 break
-            case '置き場が決まっていない':
-                this.案内を映す('プロジェクトの置き場が決まっていない。エディターで置き場を選ぶと、保存先が出る')
+            case 'プロジェクトフォルダーが決まっていない':
+                this.案内を映す('プロジェクトフォルダーが決まっていない。エディターで置き場を選ぶと、保存先が出る')
                 break
             case '取得に失敗した':
                 this.案内を映す(一覧.理由)

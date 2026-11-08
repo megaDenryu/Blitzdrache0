@@ -5,23 +5,23 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::置き場の下の保存先;
+use crate::プロジェクトフォルダーの下の保存先;
 
 /// 確かめた新しい保存先とは、開いているファイルのどれの保存先とも実体が重ならず、ファイルが無いか上書きを認められていると開いているファイルの管理が確かめた、置き場の下の保存先のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 確かめた新しい保存先 {
-    保存先: 置き場の下の保存先,
+    保存先: プロジェクトフォルダーの下の保存先,
 }
 
 impl M不変Data for 確かめた新しい保存先 {}
 impl MValueObject for 確かめた新しい保存先 {}
 
 impl 確かめた新しい保存先 {
-    pub(crate) fn from確かめた保存先(保存先: 置き場の下の保存先) -> Self {
+    pub(crate) fn from確かめた保存先(保存先: プロジェクトフォルダーの下の保存先) -> Self {
         Self { 保存先 }
     }
 
-    pub(crate) fn into保存先(self) -> 置き場の下の保存先 {
+    pub(crate) fn into保存先(self) -> プロジェクトフォルダーの下の保存先 {
         self.保存先
     }
 }
