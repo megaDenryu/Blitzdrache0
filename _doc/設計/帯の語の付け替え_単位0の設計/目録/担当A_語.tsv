@@ -1,0 +1,662 @@
+出どころ	種類	語または鍵	出現数	ファイル数	宣言の候補	例
+語_コード	識別子	帯へ出す失敗	68	16	crates/blitz_editor/src/main.rs:90	crates/blitz_editor/src/イベントループの受け手def.rs:53;crates/blitz_editor/src/イベントループの受け手def.rs:68;crates/blitz_editor/src/イベントループの受け手def.rs:135
+語_コード	識別子	帯へ出す知らせ	44	12	crates/blitz_editor/src/main.rs:92	crates/blitz_editor/src/イベントループの受け手def.rs:54;crates/blitz_editor/src/イベントループの受け手def.rs:125;crates/blitz_editor/src/イベントループの受け手def/web画面の受け渡しdef.rs:14
+語_コード	識別子	お知らせの帯	25	7	crates/blitz_editor_view/src/lib.rs:20	crates/blitz_editor_view/src/lib.rs:149;crates/blitz_editor_view/src/お知らせの帯def.rs:21;crates/blitz_editor_view/src/お知らせの帯def.rs:25
+語_コード	識別子	操作帯	24	16		editor_web/src/ツール/チャンク編集/チャンク編集同期サービス.ts:62;editor_web/src/ツール/チャンク編集/チャンク編集配線.ts:19;editor_web/src/ツール/チャンク編集/画面/チャンク編集画面.ts:42
+語_コード	識別子	下書きの状態の帯	19	7	editor_browser/src/道具のページ/仕様編集/文字の欄/下書きの状態の帯.ts:10	editor_browser/src/道具のページ/仕様編集/文字の欄/下書きの状態の帯.ts:10;editor_browser/src/道具のページ/仕様編集/文字の欄/文字の欄.ts:5;editor_browser/src/道具のページ/仕様編集/文字の欄/文字の欄.ts:13
+語_コード	識別子	帯へ出す失敗def	16	16	crates/blitz_editor/src/main.rs:90	crates/blitz_editor/src/main.rs:91;crates/blitz_editor/src/イベントループの受け手def.rs:53;crates/blitz_editor/src/イベントループの受け手def/web画面の受け渡しdef.rs:13
+語_コード	識別子	上の帯の操作	14	3	crates/blitz_timeline_editing_view/src/lib.rs:40	crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs:10;crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs:21;crates/blitz_timeline_editing_view/src/上の帯の操作def.rs:15
+語_コード	識別子	宛先の無くなった下書きの帯	12	4	editor_browser/src/道具のページ/仕様編集/道具の帯/宛先の無くなった下書きの帯.ts:8	editor_browser/src/道具のページ/仕様編集/道具の帯/宛先の無くなった下書きの帯.ts:8;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:8;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:34
+語_コード	識別子	帯へ出す知らせdef	12	12	crates/blitz_editor/src/main.rs:92	crates/blitz_editor/src/main.rs:93;crates/blitz_editor/src/イベントループの受け手def.rs:54;crates/blitz_editor/src/イベントループの受け手def/web画面の受け渡しdef.rs:14
+語_コード	識別子	帯へ知らせる	12	7	crates/blitz_editor/src/エディターdef.rs:489	crates/blitz_editor/src/イベントループの受け手def.rs:125;crates/blitz_editor/src/イベントループの受け手def/web画面の受け渡しdef.rs:45;crates/blitz_editor/src/イベントループの受け手def/再生を始める前の手順def.rs:75
+語_コード	識別子	ファイルタブの帯	11	5	editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:14	editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:14;editor_browser/src/シェル/画面/シェルの画面.ts:38;editor_browser/src/シェル/画面/シェルの画面.ts:65
+語_コード	識別子	帯へ知らせたファイルの操作の結果	11	5	crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:6	crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:41;crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:82;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの編集が受けた操作の結果def.rs:8
+語_コード	識別子	知らせの帯	11	5	crates/blitz_editor_view/src/lib.rs:20	editor_browser/src/シェル/画面/シェルの画面.ts:32;editor_browser/src/シェル/画面/シェルの画面.ts:62;editor_browser/src/シェル/画面/シェルの画面.ts:74
+語_コード	識別子	シートの操作帯	9	4	editor_browser/src/道具のページ/仕様編集/シート/シートの操作帯.ts:13	editor_browser/src/道具のページ/仕様編集/シート/シートの操作帯.ts:13;editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:25;editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:18
+語_コード	識別子	帯が変わったか	9	4	crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:74	crates/blitz_editor/src/エディターdef.rs:423;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:74;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:75
+語_コード	識別子	操作の帯	9	5	editor_browser/src/シェル/操作の帯/操作の帯.ts:13	editor_browser/src/シェル/操作の帯/操作の帯.ts:13;editor_browser/src/シェル/画面/シェルの画面.ts:46;editor_browser/src/シェル/画面/シェルの画面.ts:66
+語_コード	識別子	送れなかった理由の帯	8	2	editor_browser/src/道具のページ/仕様編集/道具の帯/送れなかった理由の帯.ts:7	editor_browser/src/道具のページ/仕様編集/道具の帯/送れなかった理由の帯.ts:7;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:9;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:33
+語_コード	識別子	タブ帯	7	2	editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:21	editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:22;editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:31;editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:35
+語_コード	識別子	接続の帯	7	3	editor_browser/src/シェル/接続の帯/接続の帯.ts:12	editor_browser/src/シェル/接続の帯/接続の帯.ts:12;editor_browser/src/シェル/画面/シェルの画面.ts:61;editor_browser/src/シェル/画面/シェルの画面.ts:74
+語_コード	識別子	ファイルの操作を行って帯へ知らせる	6	3	crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:82	crates/blitz_editor/src/エディターdef.rs:423;crates/blitz_editor/src/エディターdef.rs:440;crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:82
+語_コード	識別子	下書きの状態の帯のクラス	6	4	editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts:27	editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts:27;editor_browser/src/道具のページ/仕様編集/文字の欄/下書きの状態の帯.ts:5;editor_browser/src/道具のページ/仕様編集/文字の欄/下書きの状態の帯.ts:21
+語_コード	識別子	宛先の無くなった下書きの帯のクラス	6	4	editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:32	editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:32;editor_browser/src/道具のページ/仕様編集/道具の帯/宛先の無くなった下書きの帯.ts:4;editor_browser/src/道具のページ/仕様編集/道具の帯/宛先の無くなった下書きの帯.ts:12
+語_コード	識別子	道具の帯のクラス	6	4	editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:6	editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:7;editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:16;editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:6
+語_コード	識別子	選択帯	6	2	editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:14	editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:14;editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:17;editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:26
+語_コード	識別子	進行の帯	5	1		editor_web/src/ツール/楽曲編集/画面/楽曲編集画面.ts:32;editor_web/src/ツール/楽曲編集/画面/楽曲編集画面.ts:53;editor_web/src/ツール/楽曲編集/画面/楽曲編集画面.ts:81
+語_コード	識別子	Iファイルタブ帯の接続	4	1	editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:6	editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:6;editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:14;editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:16
+語_コード	識別子	I操作の帯配線	4	1	editor_browser/src/シェル/操作の帯/操作の帯.ts:5	editor_browser/src/シェル/操作の帯/操作の帯.ts:5;editor_browser/src/シェル/操作の帯/操作の帯.ts:13;editor_browser/src/シェル/操作の帯/操作の帯.ts:15
+語_コード	識別子	プレビューのタブ帯	4	2	editor_browser/src/道具のページ/仕様編集/右区画/プレビューのタブ帯.ts:12	editor_browser/src/道具のページ/仕様編集/右区画/プレビューのタブ帯.ts:12;editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:7;editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:22
+語_コード	識別子	上の帯	4	2	crates/blitz_timeline_editing_view/src/lib.rs:40	crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs:21;crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs:46;crates/blitz_timeline_editing_view/src/木の組み方/上の帯の木.rs:32
+語_コード	識別子	下書きの帯	4	1		editor_browser/src/道具のページ/物語編集/本文/本文.ts:14;editor_browser/src/道具のページ/物語編集/本文/本文.ts:20;editor_browser/src/道具のページ/物語編集/本文/本文.ts:23
+語_コード	識別子	意図メモの帯	4	1		editor_browser/src/道具のページ/物語編集/章の設定/章の設定.ts:19;editor_browser/src/道具のページ/物語編集/章の設定/章の設定.ts:28;editor_browser/src/道具のページ/物語編集/章の設定/章の設定.ts:40
+語_コード	識別子	操作帯の並び	4	3	crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:22	crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:107;crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:111;crates/blitz_editor_view/src/画面の装飾.rs:16
+語_コード	識別子	表題の帯	4	1		editor_browser/src/道具のページ/物語編集/章の設定/章の設定.ts:17;editor_browser/src/道具のページ/物語編集/章の設定/章の設定.ts:26;editor_browser/src/道具のページ/物語編集/章の設定/章の設定.ts:37
+語_コード	識別子	道具の帯の場所	4	3		editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:23;editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:16;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:25
+語_コード	識別子	JSONの読み込み帯	3	2	editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:11	editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:11;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:7;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:45
+語_コード	識別子	from帯へ知らせたファイルの操作の結果	3	3	crates/blitz_editor/src/エディターdef/部品が求める後始末listdef.rs:49	crates/blitz_editor/src/エディターdef.rs:441;crates/blitz_editor/src/エディターdef/世界のファイルの編集が受けた操作の振り分けdef.rs:22;crates/blitz_editor/src/エディターdef/部品が求める後始末listdef.rs:49
+語_コード	識別子	お知らせの帯の外枠	3	3	crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:60	crates/blitz_editor_view/src/お知らせの帯def.rs:99;crates/blitz_editor_view/src/画面の装飾.rs:16;crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:60
+語_コード	識別子	シートのタブ帯	3	2	editor_browser/src/道具のページ/仕様編集/シート/シートのタブ帯.ts:11	editor_browser/src/道具のページ/仕様編集/シート/シートのタブ帯.ts:11;editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:4;editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:21
+語_コード	識別子	シートのタブ帯のクラス	3	2	editor_browser/src/道具のページ/仕様編集/シート/style.css.ts:6	editor_browser/src/道具のページ/仕様編集/シート/style.css.ts:6;editor_browser/src/道具のページ/仕様編集/シート/シートのタブ帯.ts:7;editor_browser/src/道具のページ/仕様編集/シート/シートのタブ帯.ts:18
+語_コード	識別子	シートの操作帯のクラス	3	2	editor_browser/src/道具のページ/仕様編集/シート/style.css.ts:38	editor_browser/src/道具のページ/仕様編集/シート/style.css.ts:38;editor_browser/src/道具のページ/仕様編集/シート/シートの操作帯.ts:9;editor_browser/src/道具のページ/仕様編集/シート/シートの操作帯.ts:21
+語_コード	識別子	シートの選択帯	3	2	editor_browser/src/道具のページ/仕様編集/シート/シートの選択帯.ts:10	editor_browser/src/道具のページ/仕様編集/シート/シートの選択帯.ts:10;editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:4;editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:14
+語_コード	識別子	シートの選択帯のクラス	3	2	editor_browser/src/道具のページ/仕様編集/シート/style.css.ts:24	editor_browser/src/道具のページ/仕様編集/シート/style.css.ts:24;editor_browser/src/道具のページ/仕様編集/シート/シートの選択帯.ts:7;editor_browser/src/道具のページ/仕様編集/シート/シートの選択帯.ts:17
+語_コード	識別子	ファイルタブの帯のクラス	3	2	editor_browser/src/シェル/ファイルタブの帯/style.css.ts:14	editor_browser/src/シェル/ファイルタブの帯/style.css.ts:14;editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:4;editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:21
+語_コード	識別子	ブロックの操作帯	3	2	editor_browser/src/道具のページ/物語編集/本文/ブロック/ブロックの操作帯.ts:10	editor_browser/src/道具のページ/物語編集/本文/ブロック/ブロックの操作帯.ts:10;editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:7;editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:26
+語_コード	識別子	ブロックの操作帯のクラス	3	2	editor_browser/src/道具のページ/物語編集/本文/ブロック/style.css.ts:28	editor_browser/src/道具のページ/物語編集/本文/ブロック/style.css.ts:28;editor_browser/src/道具のページ/物語編集/本文/ブロック/ブロックの操作帯.ts:5;editor_browser/src/道具のページ/物語編集/本文/ブロック/ブロックの操作帯.ts:12
+語_コード	識別子	プレビューのタブ帯のクラス	3	2	editor_browser/src/道具のページ/仕様編集/右区画/style.css.ts:32	editor_browser/src/道具のページ/仕様編集/右区画/style.css.ts:32;editor_browser/src/道具のページ/仕様編集/右区画/プレビューのタブ帯.ts:6;editor_browser/src/道具のページ/仕様編集/右区画/プレビューのタブ帯.ts:19
+語_コード	識別子	上の帯のクラス	3	2	editor_browser/src/シェル/画面/style.css.ts:32	editor_browser/src/シェル/画面/style.css.ts:32;editor_browser/src/シェル/画面/狭い画面の組み立て.ts:3;editor_browser/src/シェル/画面/狭い画面の組み立て.ts:12
+語_コード	識別子	上の帯の操作def	3	3	crates/blitz_timeline_editing_view/src/lib.rs:40	crates/blitz_timeline_editing_view/src/lib.rs:41;crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs:10;crates/blitz_timeline_editing_view/src/木の組み方/上の帯の木.rs:9
+語_コード	識別子	帯の失敗	3	1		crates/blitz_editor/src/イベントループの受け手def/要求を受けて返す係def.rs:131;crates/blitz_editor/src/イベントループの受け手def/要求を受けて返す係def.rs:133;crates/blitz_editor/src/イベントループの受け手def/要求を受けて返す係def.rs:140
+語_コード	識別子	接続の帯のクラス	3	2	editor_browser/src/シェル/接続の帯/style.css.ts:9	editor_browser/src/シェル/接続の帯/style.css.ts:9;editor_browser/src/シェル/接続の帯/接続の帯.ts:3;editor_browser/src/シェル/接続の帯/接続の帯.ts:14
+語_コード	識別子	操作の帯のクラス	3	2	editor_browser/src/シェル/操作の帯/style.css.ts:9	editor_browser/src/シェル/操作の帯/style.css.ts:9;editor_browser/src/シェル/操作の帯/操作の帯.ts:3;editor_browser/src/シェル/操作の帯/操作の帯.ts:23
+語_コード	識別子	操作帯の外枠	3	3	crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:17	crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:38;crates/blitz_editor_view/src/画面の装飾.rs:16;crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:17
+語_コード	識別子	末尾の操作帯のクラス	3	2	editor_browser/src/道具のページ/物語編集/本文/style.css.ts:20	editor_browser/src/道具のページ/物語編集/本文/style.css.ts:20;editor_browser/src/道具のページ/物語編集/本文/本文.ts:9;editor_browser/src/道具のページ/物語編集/本文/本文.ts:26
+語_コード	識別子	知らせた帯	3	1	crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:50	crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:50;crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:51;crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:52
+語_コード	識別子	知らせの帯のクラス	3	2	editor_browser/src/シェル/知らせの帯/style.css.ts:4	editor_browser/src/シェル/知らせの帯/style.css.ts:4;editor_browser/src/シェル/知らせの帯/知らせの帯.ts:2;editor_browser/src/シェル/知らせの帯/知らせの帯.ts:7
+語_コード	識別子	章の選択帯	3	2	editor_browser/src/道具のページ/物語編集/章の一覧/章の選択帯.ts:9	editor_browser/src/道具のページ/物語編集/狭い画面の配置.ts:5;editor_browser/src/道具のページ/物語編集/狭い画面の配置.ts:16;editor_browser/src/道具のページ/物語編集/章の一覧/章の選択帯.ts:9
+語_コード	識別子	章の選択帯のクラス	3	2	editor_browser/src/道具のページ/物語編集/章の一覧/style.css.ts:27	editor_browser/src/道具のページ/物語編集/章の一覧/style.css.ts:27;editor_browser/src/道具のページ/物語編集/章の一覧/章の選択帯.ts:6;editor_browser/src/道具のページ/物語編集/章の一覧/章の選択帯.ts:13
+語_コード	識別子	送れなかった理由の帯のクラス	3	2	editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:19	editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:19;editor_browser/src/道具のページ/仕様編集/道具の帯/送れなかった理由の帯.ts:4;editor_browser/src/道具のページ/仕様編集/道具の帯/送れなかった理由の帯.ts:12
+語_コード	識別子	道具の帯	3	2	editor_browser/src/道具のページ/物語編集/道具の帯/道具の帯.ts:8	editor_browser/src/道具のページ/物語編集/広い画面の配置.ts:10;editor_browser/src/道具のページ/物語編集/広い画面の配置.ts:26;editor_browser/src/道具のページ/物語編集/道具の帯/道具の帯.ts:8
+語_コード	識別子	apply画面のお知らせの帯へ	2	2	crates/blitz_editor/src/帯へ出す知らせdef.rs:32	crates/blitz_editor/src/エディターdef.rs:490;crates/blitz_editor/src/帯へ出す知らせdef.rs:32
+語_コード	識別子	from結果と帯が変わったか	2	2	crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:16	crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:75;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:16
+語_コード	識別子	into帯へ出す失敗	2	2	crates/blitz_editor/src/イベントループの受け手def/web配信def/起動し直せるゲートウェイdef/ゲートウェイの起動resultdef.rs:19	crates/blitz_editor/src/イベントループの受け手def/web配信def/利用者ごとのプロジェクトフォルダーと待ち受けの設定def.rs:112;crates/blitz_editor/src/イベントループの受け手def/web配信def/起動し直せるゲートウェイdef/ゲートウェイの起動resultdef.rs:19
+語_コード	識別子	お知らせの帯def	2	1	crates/blitz_editor_view/src/lib.rs:20	crates/blitz_editor_view/src/lib.rs:21;crates/blitz_editor_view/src/lib.rs:149
+語_コード	識別子	ファイルタブの帯の向き	2	1	editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:11	editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:11;editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:30
+語_コード	識別子	上の帯とタブ	2	1	crates/blitz_editor/src/画面の自動テストdef/提示画像の画素の判定.rs:72	crates/blitz_editor/src/画面の自動テストdef/提示画像の画素の判定.rs:72;crates/blitz_editor/src/画面の自動テストdef/提示画像の画素の判定.rs:80
+語_コード	識別子	上の帯の木	2	1	crates/blitz_timeline_editing_view/src/木の組み方.rs:8	crates/blitz_timeline_editing_view/src/木の組み方.rs:9;crates/blitz_timeline_editing_view/src/木の組み方.rs:22
+語_コード	識別子	上の帯の高さの見込み	2	1	crates/blitz_editor/src/エディターdef/パネルを並べる領域の見込み.rs:8	crates/blitz_editor/src/エディターdef/パネルを並べる領域の見込み.rs:8;crates/blitz_editor/src/エディターdef/パネルを並べる領域の見込み.rs:13
+語_コード	識別子	上の帯を組む	2	2	crates/blitz_timeline_editing_view/src/木の組み方/上の帯の木.rs:13	crates/blitz_timeline_editing_view/src/木の組み方.rs:22;crates/blitz_timeline_editing_view/src/木の組み方/上の帯の木.rs:13
+語_コード	識別子	帯の木を組む	2	2	crates/blitz_editor_view/src/お知らせの帯def.rs:91	crates/blitz_editor_view/src/お知らせの帯def.rs:91;crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:39
+語_コード	識別子	帯へ知らせたファイルの操作の結果def	2	1	crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:6	crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:7;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:19
+語_コード	識別子	操作帯のボタンを組む	2	2	crates/blitz_editor_view/src/操作の入口def/操作のボタン.rs:46	crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:107;crates/blitz_editor_view/src/操作の入口def/操作のボタン.rs:46
+語_コード	識別子	操作帯の木を組む	2	1	crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:105	crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:38;crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:105
+語_文	コメント	何も出していない帯	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:29
+語_文	コメント	お知らせを出した帯	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:34
+語_文	コメント	していれば消した帯	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:42
+語_文	コメント	お知らせを消した帯	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:49
+語_文	コメント	の結果を知らせた帯	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:56
+語_文	本文	のボタンを持つ帯	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1015
+語_文	コメント	くなった下書きの帯	1	1		editor_browser/src/道具のページ/物語編集/本文/本文.ts:11
+語_文	文字列	くなった下書きの帯	2	2		editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:8;editor_browser/src/道具のページ/物語編集/本文/本文.ts:7
+語_文	本文	くなった下書きの帯	2	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:160;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:194
+語_文	本文のコード片	宛先の無くなった下書きの帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:194
+語_文	文字列	知らせの帯	2	1		editor_browser/src/シェル/画面/シェルの部品.ts:9;editor_browser/src/シェル/画面/シェルの部品.ts:9
+語_文	本文	知らせの帯	3	3		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/エディターのWeb配信基盤.md:26;_doc/計画/仕事の候補の一覧.md:105
+語_文	コメント	お知らせの帯	12	10		crates/blitz_editor/src/main.rs:3;crates/blitz_editor/src/エディターdef/パネルを並べる領域の見込み.rs:7;crates/blitz_editor_view/src/lib.rs:1
+語_文	文字列	お知らせの帯	3	3		crates/blitz_editor_view/src/お知らせの帯def.rs:99;editor_web/src/ツール/チャンク編集/画面/チャンク編集画面部品.ts:5;editor_web/src/ツール/チャンク編集/画面/操作帯/お知らせの帯.ts:2
+語_文	本文	お知らせの帯	18	9		README.md:44;_doc/計画/ゲーム開発用エディター計画.md:100;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:199
+語_文	本文のコード片	お知らせの帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/お知らせの帯def.md:10
+語_文	見出し	お知らせの帯	1	1		_doc/設計/ネイティブ版エディターの使い方.md:772
+語_文	コメント	ぐ下のお知らせの帯	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:1
+語_文	本文	ぐ下のお知らせの帯	2	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/エディターの画面def.md:11;_doc/設計/ネイティブ版エディターの使い方.md:857
+語_文	本文	画面のお知らせの帯	1	1		_doc/設計/ネイティブ版エディターの使い方.md:953
+語_文	コメント	上の3つの帯	2	2		crates/blitz_editor/src/main.rs:3;crates/blitz_editor/src/エディターdef/パネルを並べる領域の見込み.rs:7
+語_文	本文	上の3つの帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:199
+語_文	コメント	で組む上の3つの帯	1	1		crates/blitz_editor_view/src/lib.rs:1
+語_文	本文	で組む上の3つの帯	1	1		README.md:44
+語_文	本文	による上の3つの帯	1	1		_doc/設計/ネイティブ版エディター基盤.md:17
+語_文	コメント	に固定する3つの帯	2	2		crates/blitz_editor_view/src/エディターの画面def.rs:1;crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:3
+語_文	コメント	目盛りの帯	1	1		crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs:33
+語_文	文字列	ファイルタブの帯	3	2		editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:16;editor_browser/src/シェル/画面/シェルの部品.ts:7;editor_browser/src/シェル/画面/シェルの部品.ts:7
+語_文	本文	ファイルタブの帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32
+語_文	本文	文書タブの帯	1	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:471
+語_文	本文	の上に文書タブの帯	1	1		_doc/設計/ネイティブ版エディターの使い方.md:959
+語_文	コメント	上の帯	2	2		crates/blitz_timeline_editing_view/src/木の組み方.rs:1;editor_browser/src/シェル/画面/狭い画面の組み立て.ts:6
+語_文	本文	上の帯	6	5		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:10;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:10;_doc/計画/仕事の候補の一覧.md:105
+語_文	本文	並べる本文の上の帯	1	1		_doc/設計/エディターのWeb配信基盤の第3段後半の実装の設計.md:183
+語_文	コメント	操作の帯	1	1		editor_browser/src/シェル/画面/シェルの画面.ts:10
+語_文	文字列	操作の帯	3	2		editor_browser/src/シェル/操作の帯/操作の帯.ts:15;editor_browser/src/シェル/画面/シェルの部品.ts:6;editor_browser/src/シェル/画面/シェルの部品.ts:6
+語_文	本文	操作の帯	8	5		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/エディターのWeb配信基盤.md:23;_doc/計画/仕事の候補の一覧.md:105
+語_文	本文	と操作の帯	1	1		_doc/設計/ネイティブ版エディターの使い方.md:959
+語_文	本文	イルタブの操作の帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32
+語_文	本文	文書タブの操作の帯	1	1		_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:54
+語_文	文字列	道具の帯	5	2		editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:7;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:8;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:9
+語_文	本文	道具の帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:173
+語_文	本文のコード片	道具の帯	7	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:117;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:173;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:187
+語_文	コメント	上に道具の帯	1	1		editor_browser/src/道具のページ/物語編集/広い画面の配置.ts:20
+語_文	本文	上に道具の帯	1	1		_doc/設計/ネイティブ版エディターの使い方.md:983
+語_文	コメント	固定の帯	1	1		crates/blitz_editor_view/src/道具のパネルdef.rs:3
+語_文	コメント	下書きの状態の帯	1	1		editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:12
+語_文	文字列	下書きの状態の帯	5	5		editor_browser/src/道具のページ/仕様編集/文字の欄/文字の欄.ts:5;editor_browser/src/道具のページ/仕様編集/文字の欄/選択の欄.ts:5;editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:5
+語_文	本文	下書きの状態の帯	2	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:73;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:162
+語_文	本文のコード片	下書きの状態の帯	3	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:73;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:162;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:200
+語_文	本文	再接続と失敗の帯	2	1		_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:116;_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:197
+語_文	文字列	れなかった理由の帯	1	1		editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:9
+語_文	本文のコード片	送れなかった理由の帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:192
+語_文	文字列	接続の帯	2	1		editor_browser/src/シェル/画面/シェルの部品.ts:5;editor_browser/src/シェル/画面/シェルの部品.ts:5
+語_文	本文	接続の帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32
+語_文	本文	再接続の帯	2	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32;_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:13
+語_文	文字列	進行の帯	1	1		editor_web/src/ツール/楽曲編集/画面/スタイル.css.ts:4
+語_文	本文	進行の帯	1	1		_doc/計画/ゲーム開発用エディター計画.md:48
+語_文	文字列	SONの読み込み帯	1	1		editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:7
+語_文	本文	SONの読み込み帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:117
+語_文	本文のコード片	JSONの読み込み帯	2	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:117;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:193
+語_文	文字列	シートのタブ帯	1	1		editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:4
+語_文	本文	シートのタブ帯	2	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:102;_doc/設計/ネイティブ版エディターの使い方.md:1015
+語_文	本文のコード片	シートのタブ帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:102
+語_文	文字列	プレビューのタブ帯	1	1		editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:7
+語_文	本文	プレビューのタブ帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:115
+語_文	本文のコード片	プレビューのタブ帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:115
+語_文	コメント	操作帯	13	13		crates/blitz_editor/src/main.rs:3;crates/blitz_editor/src/エディターdef/パネルを並べる領域の見込み.rs:7;crates/blitz_editor/src/画面の自動テストdef/提示画像の画素の判定.rs:4
+語_文	文字列	操作帯	12	9		crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:38;editor_web/src/ツール/チャンク編集/チャンク編集状態.ts:5;editor_web/src/ツール/チャンク編集/画面/index.ts:3
+語_文	本文	操作帯	25	11		.claude/agents/画面実装員.md:3;.claude/agents/画面実装員.md:21;README.md:44
+語_文	本文のコード片	操作帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/お知らせの帯def.md:10
+語_文	コメント	として操作帯	1	1		crates/blitz_editor_view/src/エディターの画面def.rs:7
+語_文	本文	べての機能と操作帯	1	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:38
+語_文	コメント	の操作帯	1	1		crates/blitz_editor_view/src/編集対象の見出しdef.rs:5
+語_文	本文	層4の操作帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/道具のパネルdef.md:10
+語_文	文字列	ブロックの操作帯	1	1		editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:7
+語_文	本文	ブロックの操作帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:158
+語_文	コメント	シートの操作帯	1	1		editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:10
+語_文	文字列	シートの操作帯	1	1		editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:2
+語_文	本文	シートの操作帯	3	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:103;_doc/設計/ネイティブ版エディターの使い方.md:1015;_doc/設計/ネイティブ版エディターの使い方.md:1029
+語_文	本文のコード片	シートの操作帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:103
+語_文	コメント	上の操作帯	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:1
+語_文	本文	上の操作帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/エディターの画面def.md:11
+語_文	本文	形の外の上の操作帯	1	1		README.md:363
+語_文	コメント	演奏の操作帯	1	1		editor_web/src/ツール/楽曲編集/楽曲編集配線.ts:30
+語_文	文字列	演奏の操作帯	4	4		editor_web/src/ツール/楽曲編集/画面/index.ts:17;editor_web/src/ツール/楽曲編集/画面/楽曲編集画面.ts:14;editor_web/src/ツール/楽曲編集/画面/演奏の操作帯/index.ts:1
+語_文	本文	今ある操作帯	1	1		_doc/設計/エディターの起動とメニューの設計.md:38
+語_文	文字列	シートの選択帯	1	1		editor_browser/src/道具のページ/仕様編集/狭い画面の配置.ts:4
+語_文	本文	シートの選択帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:104
+語_文	本文のコード片	シートの選択帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:104
+語_文	文字列	章の選択帯	1	1		editor_browser/src/道具のページ/物語編集/狭い画面の配置.ts:5
+語_文	本文	章の選択帯	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:156
+語_文	コメント	操作帯12	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:4
+語_文	文字列	お知らせの帯def	1	1		crates/blitz_editor_view/src/lib.rs:20
+語_文	本文のコード片	お知らせの帯def	2	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/お知らせの帯def.md:10;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/エディターの画面def.md:18
+語_文	見出し	お知らせの帯def	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/お知らせの帯def.md:1
+語_文	コメント	人が操作帯か棚かイ	1	1		crates/blitz_editor/src/画面の自動テストdef/通しの自動テストdef/通しの自動テストの操作def.rs:36
+語_文	本文	人が操作帯か棚かイ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/画面の自動テストdef.md:41
+語_文	コメント	メニューか操作帯か視点の	1	1		crates/blitz_editor_view/src/エディターの画面def/画面の操作def.rs:22
+語_文	コメント	くなった下書きの帯が	1	1		editor_browser/src/道具のページ/仕様編集/ページの状態/文字の欄の宛先.ts:12
+語_文	本文	くなった下書きの帯が	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:187
+語_文	本文	たときは知らせる帯がまだ無	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/再生の層の実装def.md:42
+語_文	本文	知らせはシェルの帯が出す	2	2		_doc/設計/エディターのWeb配信基盤の第3段後半の実装の設計.md:28;_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md:30
+語_文	コメント	知らせはシェルの帯が出すた	1	1		editor_browser/src/道具のページ/仕様編集/ページの状態/送れなかった理由置き場.ts:2
+語_文	本文	知らせはシェルの帯が出すた	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:191
+語_文	本文	ザの画面の上端に帯が出る	1	1		_doc/設計/ネイティブ版エディターの使い方.md:947
+語_文	コメント	帯が変わっ	4	3		crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:15;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:30;crates/blitz_editor/src/エディターdef/部品が求める後始末listdef.rs:48
+語_文	コメント	結果と帯が変わっ	2	2		crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:81;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:63
+語_文	コメント	操作の結果と帯が変わっ	1	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:2
+語_文	本文	操作の結果と帯が変わっ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:178
+語_文	本文	下書きの状態の帯が宛先を	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:162
+語_文	コメント	はシェルの操作の帯が持ち	1	1		editor_browser/src/道具のページ/物語編集/ページの状態/キー割り当て.ts:3
+語_文	本文	はシェルの操作の帯が持ち	1	1		_doc/設計/エディターのWeb配信基盤の第3段後半の実装の設計.md:43
+語_文	本文	はシェルの操作の帯が持つ	2	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:173;_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md:81
+語_文	本文	割を送れなかった帯が次の1	1	1		_doc/設計/エディターのWeb配信基盤.md:257
+語_文	コメント	用者が気づく前に帯が消え	1	1		editor_browser/src/道具のページ/物語編集/ページの状態/下書き帳.ts:5
+語_文	コメント	お知らせの帯が無いと	1	1		crates/blitz_editor/src/帯へ出す失敗def.rs:39
+語_文	コメント	境目に沿った帯が画面の	1	1		xtask/src/材質の確認/地表の層の描画/judgment.rs:22
+語_文	コメント	画面のお知らせの帯が知らせ	1	1		crates/blitz_editor_view/src/ファイルの選び方def.rs:2
+語_文	コメント	下書きの状態の帯が送り直	1	1		editor_browser/src/道具のページ/物語編集/ページの状態/送信結果の反映.ts:36
+語_文	コメント	ものが無いときは帯ごと隠す	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:3
+語_文	本文	つにする今の操作帯だけであ	1	1		_doc/設計/エディターの起動とメニューの設計.md:64
+語_文	本文	ンのパネルの中の帯である	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:10
+語_文	コメント	起動した直後の帯である	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:29
+語_文	本文	お知らせの帯では知ら	2	1		_doc/設計/ネイティブ版エディターの使い方.md:154;_doc/設計/ネイティブ版エディターの使い方.md:1070
+語_文	本文	お知らせの帯でも知ら	2	2		_doc/設計/ネイティブ版エディターのログ.md:128;_doc/設計/試遊のホストの部品の実装の設計.md:130
+語_文	コメント	動ではお知らせの帯でも知ら	1	1		crates/blitz_editor/src/イベントループの受け手def/自動保存の復旧の仕方def.rs:5
+語_文	本文	お知らせの帯で並べ方	1	1		_doc/設計/エディターの配置の整理とタブの追加の実装の設計.md:83
+語_文	本文	理由をお知らせの帯で出す	1	1		_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md:108
+語_文	本文	ターがお知らせの帯で利用者	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/お知らせdef.md:10
+語_文	本文	お知らせの帯で理由を	1	1		_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md:104
+語_文	コメント	帯で知らせ	4	4		crates/blitz_editor/src/エディターdef/起動のときの設定def.rs:57;editor_browser/src/シェル/サービス/ファイルタブの同期係.ts:19;editor_browser/src/シェル/サービス/送信の失敗を扱う係.ts:10
+語_文	本文	帯で知らせ	3	1		_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:71;_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:74;_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:75
+語_文	本文	タブを消して帯で知らせ	1	1		_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:76
+語_文	本文	子のタブを消して帯で知らせ	1	1		_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:76
+語_文	コメント	お知らせの帯で知らせ	4	4		crates/blitz_editor/src/イベントループの受け手def/web画面の受け渡しdef.rs:19;crates/blitz_editor/src/イベントループの受け手def/web配信def/起動し直せるゲートウェイdef/ゲートウェイの起動resultdef.rs:18;crates/blitz_editor/src/エディターの利用者ごとの設定def.rs:5
+語_文	本文	お知らせの帯で知らせ	5	3		_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md:105;_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md:107;_doc/設計/ネイティブ版エディターの使い方.md:154
+語_文	コメント	し側がお知らせの帯で知らせ	2	2		crates/blitz_editor/src/イベントループの受け手def/web配信def/利用者ごとのプロジェクトフォルダーと待ち受けの設定def.rs:6;crates/blitz_editor_view/src/ファイルの開閉def.rs:5
+語_文	本文	動してお知らせの帯で知らせ	1	1		_doc/設計/エディターのWeb配信基盤の第5段の実装の設計.md:101
+語_文	コメント	た後にお知らせの帯で知らせ	1	1		crates/blitz_editor/src/イベントループの受け手def.rs:74
+語_文	コメント	ことをお知らせの帯で知らせ	1	1		crates/blitz_editor/src/エディターdef/起動のときの設定def.rs:2
+語_文	本文	ことをお知らせの帯で知らせ	2	2		_doc/設計/エディターのWeb配信基盤.md:125;_doc/設計/エディターのWeb配信基盤の第3段後半の実装の設計.md:49
+語_文	コメント	結果をお知らせの帯で知らせ	1	1		crates/blitz_editor/src/イベントループの受け手def/web配信def/起動し直せるゲートウェイdef/ゲートウェイの起動resultdef.rs:1
+語_文	コメント	理由をお知らせの帯で知らせ	1	1		crates/blitz_editor/src/イベントループの受け手def/web配信def.rs:6
+語_文	本文	理由をお知らせの帯で知らせ	1	1		_doc/設計/エディターのWeb配信基盤.md:155
+語_文	コメント	きなかったものを帯で知らせ	2	2		crates/blitz_editor/src/イベントループの受け手def/再生を始める前の未保存の問い.rs:42;crates/blitz_editor/src/イベントループの受け手def/閉じる前に未保存のファイルの保存を問う流れ.rs:7
+語_文	コメント	ブロックの操作帯で組んだ	1	1		editor_browser/src/道具のページ/物語編集/本文/ブロック/文のブロック.ts:12
+語_文	コメント	お知らせの帯と	1	1		crates/blitz_editor/src/画面の自動テストdef/提示画像の画素の判定.rs:4
+語_文	コメント	らせるお知らせの帯と	1	1		crates/blitz_editor_view/src/lib.rs:2
+語_文	コメント	目盛りの帯と	1	1		crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs:1
+語_文	コメント	下書きの状態の帯と	1	1		editor_browser/src/道具のページ/物語編集/登場人物の区画/登場人物の行.ts:9
+語_文	コメント	れなかった理由の帯と	1	1		editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:19
+語_文	本文	操作帯と	2	2		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:402;_doc/設計/ネイティブ版エディターの使い方.md:838
+語_文	本文	上の帯と1列の	1	1		_doc/設計/ネイティブ版エディターの使い方.md:959
+語_文	コメント	狭い画面は上の帯と1列の	1	1		editor_browser/src/シェル/幅の区分/幅の区分.ts:1
+語_文	コメント	くなった下書きの帯とは	2	2		editor_browser/src/道具のページ/仕様編集/道具の帯/宛先の無くなった下書きの帯.ts:6;editor_browser/src/道具のページ/物語編集/本文/宛先の無くなった下書きの帯.ts:7
+語_文	本文	くなった下書きの帯とは	2	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:160;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:194
+語_文	コメント	知らせの帯とは	1	1		editor_browser/src/シェル/知らせの帯/知らせの帯.ts:4
+語_文	本文	知らせの帯とは	3	3		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/エディターのWeb配信基盤.md:26;_doc/設計/ネイティブ版エディターの使い方.md:953
+語_文	コメント	お知らせの帯とは	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:19
+語_文	本文	お知らせの帯とは	4	3		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/お知らせの帯def.md:10;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:84;_doc/設計/ネイティブ版エディターの使い方.md:53
+語_文	コメント	ファイルタブの帯とは	1	1		editor_browser/src/シェル/ファイルタブの帯/ファイルタブの帯.ts:13
+語_文	本文	ファイルタブの帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32
+語_文	本文	上の帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:10
+語_文	コメント	操作の帯とは	1	1		editor_browser/src/シェル/操作の帯/操作の帯.ts:11
+語_文	本文	操作の帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32
+語_文	コメント	道具の帯とは	1	1		editor_browser/src/道具のページ/物語編集/道具の帯/道具の帯.ts:6
+語_文	本文	道具の帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:173
+語_文	コメント	下書きの状態の帯とは	2	2		editor_browser/src/道具のページ/仕様編集/文字の欄/下書きの状態の帯.ts:7;editor_browser/src/道具のページ/物語編集/文字の欄/下書きの状態の帯.ts:7
+語_文	本文	下書きの状態の帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:73
+語_文	コメント	れなかった理由の帯とは	1	1		editor_browser/src/道具のページ/仕様編集/道具の帯/送れなかった理由の帯.ts:6
+語_文	コメント	接続の帯とは	1	1		editor_browser/src/シェル/接続の帯/接続の帯.ts:11
+語_文	本文	接続の帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32
+語_文	コメント	SONの読み込み帯とは	1	1		editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:9
+語_文	本文	SONの読み込み帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:117
+語_文	コメント	シートのタブ帯とは	1	1		editor_browser/src/道具のページ/仕様編集/シート/シートのタブ帯.ts:9
+語_文	本文	シートのタブ帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:102
+語_文	コメント	プレビューのタブ帯とは	1	1		editor_browser/src/道具のページ/仕様編集/右区画/プレビューのタブ帯.ts:10
+語_文	本文	プレビューのタブ帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:115
+語_文	本文	操作帯とは	5	3		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/文書.md:50;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:76;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:461
+語_文	コメント	ブロックの操作帯とは	1	1		editor_browser/src/道具のページ/物語編集/本文/ブロック/ブロックの操作帯.ts:7
+語_文	本文	ブロックの操作帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:158
+語_文	コメント	シートの操作帯とは	1	1		editor_browser/src/道具のページ/仕様編集/シート/シートの操作帯.ts:11
+語_文	本文	シートの操作帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:103
+語_文	コメント	シートの選択帯とは	1	1		editor_browser/src/道具のページ/仕様編集/シート/シートの選択帯.ts:9
+語_文	本文	シートの選択帯とは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:104
+語_文	コメント	章の選択帯とは	1	1		editor_browser/src/道具のページ/物語編集/章の一覧/章の選択帯.ts:8
+語_文	本文	画面のお知らせの帯とは別の	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/エディターのWeb配信基盤.md:26
+語_文	コメント	道具の帯とキー割	2	2		editor_browser/src/道具のページ/物語編集/広い画面の配置.ts:21;editor_browser/src/道具のページ/物語編集/配置/物語編集の部品群.ts:13
+語_文	本文	道具の帯とキー割	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1009
+語_文	コメント	上にシートのタブ帯とシート	1	1		editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:18
+語_文	コメント	帯とシートの操作帯	1	1		editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:18
+語_文	コメント	上の3つの帯とシーン	1	1		crates/blitz_editor/src/画面の自動テストdef/提示画像の画素の判定.rs:1
+語_文	コメント	題名の帯とタスク	1	1		crates/blitz_editor/src/アプリのアイコンdef.rs:19
+語_文	コメント	ィンドウの題名の帯とタスク	3	3		crates/blitz_editor/build.rs:3;crates/blitz_editor/src/アイコンのリソースの番号の定義.rs:3;crates/blitz_editor/src/アプリのアイコンdef.rs:1
+語_文	本文	ィンドウの題名の帯とタスク	2	2		README.md:304;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/アプリのアイコンdef.md:10
+語_文	コメント	帯とタブと	1	1		crates/blitz_editor/src/画面の自動テストdef/提示画像の画素の判定.rs:4
+語_文	コメント	帯とネイテ	1	1		crates/blitz_editor/src/イベントループの受け手def/再生を始める前の未保存の問い.rs:5
+語_文	コメント	上の帯とパネル	1	1		crates/blitz_editor/src/画面の自動テストdef/提示画像の画素の判定.rs:5
+語_文	本文	層6が帯とボタン	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/エディターの画面def.md:18
+語_文	本文	操作帯とメニュ	1	1		_doc/設計/ネイティブ版エディター基盤.md:476
+語_文	コメント	ルはそれから操作帯とメニュ	1	1		crates/blitz_chunk_editing_view/src/チャンク編集のパネルdef.rs:3
+語_文	コメント	帯とログへ	2	2		crates/blitz_editor/src/再生の層の実装def/再生中の状態def/再生中の世界との受け渡しdef/再生中の世界への書き込みの変換errordef.rs:9;crates/blitz_editor/src/再生の層の実装def/編集中の世界の書き出しdef/編集中の世界の書き出しerrordef.rs:8
+語_文	コメント	お知らせの帯とログへ	1	1		crates/blitz_editor/src/再生の層の実装def/再生の層のお知らせ.rs:39
+語_文	本文	お知らせの帯とログへ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/再生の層の実装def.md:89
+語_文	コメント	いればお知らせの帯とログへ	1	1		crates/blitz_editor/src/帯へ出す失敗def.rs:1
+語_文	コメント	矩形の上の操作帯と下の棚	1	1		xtask/src/エディターの画面の自動テスト.rs:3
+語_文	文字列	矩形の上の操作帯と下の棚	1	1		xtask/src/コマンドui/コマンドカタログ/editor.rs:55
+語_文	本文	と矩形の上の操作帯と下の棚	1	1		_doc/設計/ネイティブ版エディター基盤.md:1284
+語_文	本文	盤の高輝度画素の帯と円盤の	1	1		README.md:377
+語_文	本文	ィブのお知らせの帯と区別し	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/エディターのWeb配信基盤.md:26
+語_文	見出し	ターのお知らせの帯と取り消	4	4		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/お知らせdef.md:6;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/お知らせの帯def.md:6;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/エディターの画面def.md:13
+語_文	コメント	ザ版のお知らせの帯と同じく	2	2		crates/blitz_editor_view/src/お知らせdef.rs:4;crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:70
+語_文	本文	名前は操作の帯と同じ行	1	1		_doc/設計/ゲーム開発用エディター基盤.md:226
+語_文	コメント	名前を操作帯と同じ行	1	1		crates/blitz_editor_view/src/編集対象の見出しdef.rs:4
+語_文	本文	帯と宛先と	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:152
+語_文	コメント	持ち主は帯と宛先の	1	1		crates/blitz_editor/src/エディターdef/パネルの層/タイムラインのパネルの変更を当てた結果def.rs:2
+語_文	コメント	この型は帯と宛先の	1	1		crates/blitz_editor/src/エディターdef/パネルの層/タイムラインのパネルの持ち主def.rs:7
+語_文	本文	狭い画面の上の帯と引き出	1	1		_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:197
+語_文	本文	狭い画面の帯と引き出	1	1		_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:116
+語_文	本文	お知らせの帯と操作の	1	1		_doc/設計/ネイティブ版エディター基盤.md:670
+語_文	コメント	にファイルタブの帯と操作の	1	1		editor_browser/src/シェル/画面/広い画面の組み立て.ts:5
+語_文	コメント	タブの帯と操作の帯と開いて	1	1		editor_browser/src/シェル/画面/広い画面の組み立て.ts:5
+語_文	本文	人が操作帯と棚とイ	1	1		_doc/設計/ネイティブ版エディター基盤.md:1286
+語_文	本文	の帯と演奏の操作帯	1	1		_doc/設計/楽曲エディター.md:218
+語_文	コメント	お知らせの帯と編集中	1	1		crates/blitz_editor/src/エディターdef/取り消しとやり直しを行う流れ/履歴を戻した結果def.rs:3
+語_文	コメント	目盛りの帯と行の領	2	2		crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs:22;crates/blitz_timeline_editing_view/src/画面の寸法.rs:19
+語_文	コメント	お知らせの帯と誤りの	3	3		crates/blitz_editor/src/イベントループの受け手def/再生を始める前の手順def.rs:113;crates/blitz_editor/src/再生の層def/編集中の世界を書き出した結果def.rs:6;crates/blitz_editor/src/再生の層の実装def/再生の選択肢の選び方def.rs:94
+語_文	本文	お知らせの帯と誤りの	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/再生の層def.md:56
+語_文	コメント	ルの操作の結果を帯と道具へ	1	1		crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:37
+語_文	本文	知らせの帯に	6	1		_doc/設計/ネイティブ版エディターの使い方.md:947;_doc/設計/ネイティブ版エディターの使い方.md:969;_doc/設計/ネイティブ版エディターの使い方.md:971
+語_文	コメント	お知らせの帯に	6	6		crates/blitz_editor/src/エディターdef/取り消しとやり直しを行う流れ/履歴を戻した結果def.rs:38;crates/blitz_editor/src/再生の層def.rs:99;crates/blitz_editor/src/再生の層def/遊ぶ世界の生成エラーdef.rs:11
+語_文	本文	お知らせの帯に	14	3		_doc/設計/ネイティブ版エディターの使い方.md:427;_doc/設計/ネイティブ版エディターの使い方.md:442;_doc/設計/ネイティブ版エディターの使い方.md:676
+語_文	本文	の層がお知らせの帯に	2	2		_doc/設計/試遊の再生中の世界のインスペクターの実装の設計.md:65;_doc/設計/試遊の編集した世界の再生の実装の設計.md:68
+語_文	コメント	ったらお知らせの帯に	1	1		crates/blitz_editor/src/再生の層def.rs:127
+語_文	本文	本文の上の帯に	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1044
+語_文	本文	操作帯に	1	1		_doc/設計/楽曲エディター.md:263
+語_文	本文	お知らせの帯に1回だ	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1052
+語_文	本文	操作帯にある	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1141
+語_文	本文	のメニューと操作帯にある操	2	2		_doc/設計/エディターの起動とメニューの設計.md:72;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:190
+語_文	本文	と3が画面の細い帯になり	1	1		_doc/設計/空と時間帯と遠距離シャドウ.md:266
+語_文	コメント	帯には	1	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:4
+語_文	本文	お知らせの帯にも	1	1		_doc/設計/ネイティブ版エディターの使い方.md:934
+語_文	本文	お知らせの帯にも失敗	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1355
+語_文	コメント	メニューにも操作帯にも操作	1	1		crates/blitz_editor_view/src/道具の操作の表示def.rs:9
+語_文	コメント	画面の部品が帯に並べて	1	1		editor_browser/src/道具のページ/仕様編集/ページの状態/仕様編集のページの状態.ts:51
+語_文	本文	本文の上の帯に並べて	1	1		_doc/設計/エディターのWeb配信基盤の第3段後半の実装の設計.md:26
+語_文	コメント	部品が本文の上の帯に並べて	1	1		editor_browser/src/道具のページ/物語編集/ページの状態/物語編集のページの状態.ts:48
+語_文	本文	書きは本文の上の帯に並べて	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:160
+語_文	コメント	1つの帯に並べる	1	1		crates/blitz_timeline_editing_view/src/目盛りの図形def.rs:14
+語_文	コメント	道具の画面が操作帯に並べる	1	1		crates/blitz_editor_view/src/編集モードの番号def.rs:4
+語_文	コメント	帯に何が出	1	1		crates/blitz_editor/src/帯へ出す知らせdef.rs:3
+語_文	本文	お知らせの帯に何を戻	1	1		_doc/設計/ネイティブ版エディターの使い方.md:848
+語_文	本文	移してお知らせの帯に何を戻	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:61
+語_文	コメント	に知らせることを帯に出した	1	1		crates/blitz_editor/src/エディターdef.rs:120
+語_文	コメント	帯に出して	2	2		crates/blitz_editor_view/src/お知らせの帯def.rs:19;crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:55
+語_文	本文	知らせの帯に出す	1	1		_doc/設計/ネイティブ版エディターの使い方.md:971
+語_文	本文	ューとお知らせの帯に出す	2	2		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:341;_doc/設計/ネイティブ版エディターの使い方.md:725
+語_文	本文	の行とお知らせの帯に出す	1	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:343
+語_文	コメント	ときのお知らせの帯に出す	1	1		crates/blitz_chunk_editing_core/src/世界/操作の名前def.rs:1
+語_文	本文	理由をお知らせの帯に出す	1	1		_doc/設計/試遊の編集した世界の再生の実装の設計.md:136
+語_文	コメント	狭い画面の上の帯に出す	1	1		editor_browser/src/シェル/画面/ファイル名の表示.ts:5
+語_文	本文	狭い画面の上の帯に出す	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32
+語_文	コメント	に知らせることを帯に出す	1	1		crates/blitz_editor/src/エディターdef/起動のときの設定def.rs:83
+語_文	コメント	お知らせの帯に出す失	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:64
+語_文	コメント	お知らせの帯に出す完	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:70
+語_文	コメント	お知らせの帯に出せる	1	1		crates/blitz_chunk_editing_export/src/世界のファイルの書き出しerrordef.rs:3
+語_文	本文	理由がお知らせの帯に出て	2	1		_doc/設計/配置情報とエディターの道具の実装の設計.md:67;_doc/設計/配置情報とエディターの道具の実装の設計.md:70
+語_文	コメント	帯に出てい	2	1		crates/blitz_editor/src/イベントループの受け手def/web画面の受け渡しdef.rs:4;crates/blitz_editor/src/イベントループの受け手def/web画面の受け渡しdef.rs:39
+語_文	本文	お知らせの帯に出てい	1	1		_doc/設計/ネイティブ版エディターの使い方.md:924
+語_文	コメント	シェルの帯に出る	1	1		editor_browser/src/道具のページ/物語編集/登場人物の区画/登場人物の行.ts:10
+語_文	コメント	その文はシェルの帯に出る	1	1		editor_browser/src/道具のページ/物語編集/操作/章と登場人物の列.ts:50
+語_文	本文	タッチ先の選択が帯に分ける	1	1		_doc/計画/ユビキタス言語/物理/裁定待ちの語/blitz_app/app.md:19
+語_文	本文	お知らせの帯に同じ文	1	1		_doc/設計/ネイティブ版エディターの使い方.md:548
+語_文	本文	お知らせの帯に失敗の	13	4		_doc/設計/ネイティブ版エディターの使い方.md:1319;_doc/設計/ネイティブ版エディターの使い方.md:1345;_doc/設計/ネイティブ版エディターの使い方.md:1347
+語_文	本文	操作帯に左から	2	2		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:298;_doc/設計/ネイティブ版エディターの使い方.md:323
+語_文	本文	お知らせの帯に理由	1	1		_doc/設計/ネイティブ版エディターの使い方.md:496
+語_文	本文	知らせの帯に理由が	3	1		_doc/設計/ネイティブ版エディターの使い方.md:949;_doc/設計/ネイティブ版エディターの使い方.md:969;_doc/設計/ネイティブ版エディターの使い方.md:994
+語_文	本文	お知らせの帯に理由が	1	1		_doc/設計/ネイティブ版エディターの使い方.md:928
+語_文	本文	ターはお知らせの帯に理由と	1	1		_doc/設計/ネイティブ版エディターの使い方.md:697
+語_文	本文	お知らせの帯に理由を	2	1		_doc/設計/ネイティブ版エディターの使い方.md:687;_doc/設計/ネイティブ版エディターの使い方.md:1337
+語_文	本文	らずにお知らせの帯に理由を	1	1		_doc/設計/ネイティブ版エディターの使い方.md:691
+語_文	本文	ターはお知らせの帯に理由を	1	1		_doc/設計/ネイティブ版エディターの使い方.md:706
+語_文	コメント	しのボタンは操作帯に置き	1	1		crates/blitz_editor_view/src/エディターの画面def.rs:12
+語_文	コメント	狭い画面では上の帯に置く	1	1		editor_browser/src/シェル/操作の帯/操作の帯.ts:12
+語_文	コメント	操作帯に置く	1	1		editor_web/src/ツール/チャンク編集/画面/操作帯/表示面の切替.ts:23
+語_文	本文	ーとの切替は操作帯に置く	1	1		_doc/設計/見下ろし図による地形編集.md:81
+語_文	本文	のタブの帯の	1	1		_doc/設計/エディターの配置の整理とタブの追加の実装の設計.md:119
+語_文	コメント	枠のタブの帯の	2	2		crates/blitz_editor_view/src/エディターのパネルの並べ方def/枠へパネルを足す.rs:1;crates/blitz_editor_view/src/エディターの画面def/画面の操作def.rs:16
+語_文	本文	各枠のタブの帯の	2	1		_doc/設計/ネイティブ版エディター基盤.md:36;_doc/設計/ネイティブ版エディター基盤.md:100
+語_文	文字列	上の帯の	1	1		crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs:25
+語_文	本文	操作の帯の	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1007
+語_文	本文	道具の帯の	2	1		_doc/設計/ネイティブ版エディターの使い方.md:994;_doc/設計/ネイティブ版エディターの使い方.md:996
+語_文	コメント	操作帯の	1	1		crates/blitz_editor/src/エディターdef/宛先のファイルdef.rs:1
+語_文	文字列	操作帯の	1	1		crates/blitz_editor_view/src/エディターの操作の宣言def/ヘルプとメニューの条件.rs:10
+語_文	本文	操作帯の	19	5		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:245;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:341;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:341
+語_文	コメント	ブロックの操作帯の	1	1		editor_browser/src/道具のページ/物語編集/本文/ブロック/文の入力欄.ts:9
+語_文	本文	演奏の操作帯の	3	1		_doc/設計/楽曲エディター.md:267;_doc/設計/楽曲エディター.md:278;_doc/設計/楽曲エディター.md:279
+語_文	コメント	ャンク編集の操作帯の	1	1		crates/blitz_editor_view/src/編集対象の見出しdef.rs:3
+語_文	コメント	ファイルタブの帯の1項目	1	1		editor_browser/src/シェル/ファイルタブの帯/タブの見出し.ts:10
+語_文	本文	お知らせの帯の2つの	1	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:56
+語_文	本文	お知らせの帯の3つの	2	2		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:54;_doc/設計/ネイティブ版エディターの使い方.md:25
+語_文	本文	操作帯の8つの	2	2		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:403;_doc/設計/ネイティブ版エディターの使い方.md:839
+語_文	コメント	帯のお知ら	1	1		crates/blitz_editor/src/エディターdef/描画を1回行う途中の値def.rs:37
+語_文	コメント	を画面の上に示す帯のことで	1	1		editor_browser/src/シェル/接続の帯/接続の帯.ts:11
+語_文	本文	を画面の上に示す帯のことで	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32
+語_文	コメント	足す操作を置いた帯のことで	1	1		editor_browser/src/道具のページ/仕様編集/シート/シートのタブ帯.ts:9
+語_文	本文	足す操作を置いた帯のことで	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:102
+語_文	コメント	作を1行に並べた帯のことで	2	2		editor_browser/src/道具のページ/仕様編集/シート/シートの選択帯.ts:9;editor_browser/src/道具のページ/物語編集/章の一覧/章の選択帯.ts:8
+語_文	コメント	のボタンを並べた帯のことで	1	1		editor_browser/src/道具のページ/物語編集/本文/ブロック/ブロックの操作帯.ts:7
+語_文	本文	のボタンを並べた帯のことで	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:158
+語_文	コメント	るボタンを並べた帯のことで	1	1		editor_browser/src/道具のページ/物語編集/道具の帯/道具の帯.ts:6
+語_文	本文	るボタンを並べた帯のことで	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:173
+語_文	コメント	する操作を並べた帯のことで	1	1		editor_browser/src/道具のページ/仕様編集/シート/シートの操作帯.ts:11
+語_文	本文	する操作を並べた帯のことで	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:103
+語_文	コメント	お知らせの帯のことで	1	1		crates/blitz_editor_view/src/エディターの画面def.rs:45
+語_文	本文	並べる本文の上の帯のことで	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:160
+語_文	コメント	として送る操作の帯のことで	1	1		editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:9
+語_文	本文	として送る操作の帯のことで	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:117
+語_文	本文	ちばん上の1行の帯のことで	2	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:78;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:463
+語_文	本文	を並べて知らせる帯のことで	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:32
+語_文	本文	の結果を知らせる帯のことで	2	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/エディターのWeb配信基盤.md:26;_doc/設計/ネイティブ版エディターの使い方.md:953
+語_文	コメント	文を見せて並べる帯のことで	2	2		editor_browser/src/道具のページ/仕様編集/道具の帯/宛先の無くなった下書きの帯.ts:6;editor_browser/src/道具のページ/物語編集/本文/宛先の無くなった下書きの帯.ts:7
+語_文	コメント	を並べる帯のことで	1	1		editor_browser/src/シェル/知らせの帯/知らせの帯.ts:4
+語_文	本文	のボタンを並べる帯のことで	1	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:102
+語_文	コメント	操作帯のすぐ下	5	2		crates/blitz_editor_view/src/お知らせの帯def.rs:1;crates/blitz_editor_view/src/お知らせの帯def.rs:5;crates/blitz_editor_view/src/お知らせの帯def.rs:5
+語_文	本文	操作帯のすぐ下	6	2		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:62;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:84;_doc/設計/ネイティブ版エディターの使い方.md:31
+語_文	本文	演奏の操作帯のつまみ	1	1		_doc/設計/楽曲エディター.md:265
+語_文	本文	の名前は今の操作帯のまま	1	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:153
+語_文	本文	今の操作帯のものを	1	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:195
+語_文	コメント	題名の帯のアイコ	1	1		crates/blitz_editor/src/アプリのアイコンdef.rs:30
+語_文	文字列	ファイルタブの帯のクラス	1	1		editor_browser/src/シェル/ファイルタブの帯/style.css.ts:21
+語_文	文字列	下書きの状態の帯のクラス	6	2		editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts:37;editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts:39;editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts:44
+語_文	文字列	れなかった理由の帯のクラス	1	1		editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:30
+語_文	文字列	接続の帯のクラス	3	1		editor_browser/src/シェル/接続の帯/style.css.ts:15;editor_browser/src/シェル/接続の帯/style.css.ts:17;editor_browser/src/シェル/接続の帯/style.css.ts:22
+語_文	文字列	末尾の操作帯のクラス	1	1		editor_browser/src/道具のページ/物語編集/本文/style.css.ts:26
+語_文	コメント	に置く帯のパネル	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:89
+語_文	コメント	上の帯のボタン	2	2		crates/blitz_timeline_editing_view/src/木の組み方/上の帯の木.rs:30;crates/blitz_timeline_editing_view/src/追加と配置の操作def.rs:2
+語_文	本文	上の帯のボタン	3	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/追加と配置の操作def.md:10;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/追加と配置の操作def.md:10;_doc/設計/演出のタイムラインの実装の設計/タイムラインのパネルの操作契約.md:75
+語_文	コメント	パネルの上の帯のボタン	1	1		crates/blitz_timeline_editing_view/src/上の帯の操作def.rs:1
+語_文	本文	操作の帯のボタン	1	1		_doc/設計/ネイティブ版エディターの使い方.md:959
+語_文	コメント	道具の帯のボタン	2	2		editor_browser/src/道具のページ/物語編集/広い画面の配置.ts:22;editor_browser/src/道具のページ/物語編集/登場人物の区画/登場人物の区画.ts:12
+語_文	コメント	操作帯のボタン	4	4		crates/blitz_editor_view/src/道具の操作の表示def.rs:2;crates/blitz_editor_view/src/道具の識別子def.rs:28;editor_web/src/ツール/チャンク編集/画面/パネル/モード切替/モード定義.ts:14
+語_文	本文	操作帯のボタン	8	5		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/操作の入口def.md:34;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/操作の入口def.md:36;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/操作の入口def.md:36
+語_文	本文	と操作帯のボタン	1	1		_doc/設計/試遊のホストの部品の実装の設計.md:127
+語_文	本文	の数字キーと操作帯のボタン	1	1		_doc/設計/配置情報とエディターの道具の実装の設計.md:179
+語_文	本文	今の操作帯のボタン	3	2		_doc/設計/エディターの起動とメニューの設計.md:37;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:72;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:169
+語_文	コメント	名前は操作帯のボタン	1	1		crates/blitz_editor_view/src/道具の識別子def.rs:23
+語_文	本文	し図の切替は操作帯のボタン	1	1		_doc/設計/見下ろし図による地形編集.md:123
+語_文	コメント	操作帯のモード	11	11		crates/blitz_chunk_editing_view/src/動物の編集/動物の道具の名乗りdef.rs:1;crates/blitz_chunk_editing_view/src/建物と散布/建物の道具の名乗りdef.rs:1;crates/blitz_chunk_editing_view/src/筆の道具の名乗りdef.rs:1
+語_文	本文	操作帯のモード	6	3		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:298;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:445;_doc/設計/エディターの配置の整理とタブの追加の実装の設計.md:70
+語_文	コメント	ャンク編集の操作帯の下の	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:3
+語_文	コメント	操作帯の下の帯	1	1		editor_web/src/ツール/チャンク編集/見下ろし図のコマンドを積む.ts:8
+語_文	コメント	ときは理由を操作帯の下の帯	1	1		editor_web/src/ツール/チャンク編集/画面/操作帯/お知らせの帯.ts:5
+語_文	本文	ときは理由を操作帯の下の帯	1	1		_doc/設計/見下ろし図による地形編集.md:124
+語_文	コメント	操作帯の下の帯へ出す	1	1		editor_web/src/ツール/チャンク編集/見下ろし図のコマンドを積む.ts:8
+語_文	コメント	由を操作帯の下の帯へ出す	1	1		editor_web/src/ツール/チャンク編集/画面/操作帯/お知らせの帯.ts:5
+語_文	本文	由を操作帯の下の帯へ出す	1	1		_doc/設計/見下ろし図による地形編集.md:124
+語_文	本文	操作帯の並び	2	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/画面の装飾.md:17;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/画面の装飾.md:17
+語_文	コメント	理由をこの帯の中に示	1	1		editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:10
+語_文	コメント	操作帯の中の	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:21
+語_文	本文	操作の帯の保存と	1	1		_doc/設計/エディターのWeb配信基盤の第5段の実装の設計.md:103
+語_文	コメント	操作帯の先頭の	1	1		crates/blitz_editor_view/src/画面の装飾/部品の装飾.rs:68
+語_文	コメント	操作帯の先頭へ	6	4		crates/blitz_chunk_editing_view/src/世界のパネルdef.rs:5;crates/blitz_chunk_editing_view/src/世界のパネルdef.rs:42;crates/blitz_editor_view/src/lib.rs:2
+語_文	本文	操作帯の先頭へ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/編集対象の見出しdef.md:10
+語_文	コメント	道具の画面が操作帯の先頭へ	1	1		crates/blitz_editor_view/src/編集対象の見出しdef.rs:1
+語_文	見出し	ターの再生の操作帯の入口	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/操作の入口def.md:30
+語_文	コメント	操作帯の再生の	1	1		crates/blitz_editor_view/src/操作の入口def/再生の行.rs:20
+語_文	本文	演奏の操作帯の再生を	1	1		_doc/設計/楽曲エディター.md:262
+語_文	本文	操作帯の切替	1	1		_doc/設計/見下ろし図による地形編集.md:134
+語_文	本文	操作帯の取り消	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/道具のパネルdef.md:16
+語_文	本文	とメニューと操作帯の取り消	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:127
+語_文	本文	操作帯の右端	3	3		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:414;_doc/設計/ネイティブ版エディターの使い方.md:1165;_doc/設計/試遊のエディターの再生の実装の設計.md:235
+語_文	本文	各枠のタブの帯の右端に	1	1		_doc/設計/エディターの配置の整理とタブの追加の実装の設計.md:91
+語_文	本文	器は各枠のタブの帯の右端に	1	1		_doc/設計/エディターの配置の整理とタブの追加の実装の設計.md:100
+語_文	コメント	操作帯の右端に	2	1		crates/blitz_editor_view/src/操作の入口def/再生の行.rs:1;crates/blitz_editor_view/src/操作の入口def/再生の行.rs:41
+語_文	本文	操作帯の右端に	6	5		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/操作の入口def.md:34;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:453;_doc/設計/ネイティブ版エディターの使い方.md:1379
+語_文	本文	タブの帯の右端の	1	1		_doc/設計/エディターの配置の整理とタブの追加の実装の設計.md:89
+語_文	本文	各枠のタブの帯の右端の	3	2		_doc/設計/ネイティブ版エディターの使い方.md:116;_doc/設計/ネイティブ版エディターの使い方.md:824;_doc/設計/演出のタイムラインの実装の設計/説明書の変更案2.md:83
+語_文	本文	操作帯の右端の	2	2		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:405;_doc/設計/ネイティブ版エディターの使い方.md:863
+語_文	本文	操作帯の名前	2	2		_doc/計画/仕事の候補の一覧.md:105;_doc/設計/ネイティブ版エディターの使い方.md:536
+語_文	コメント	目盛りの帯の図形	1	1		crates/blitz_timeline_editing_view/src/目盛りの図形def.rs:1
+語_文	コメント	道具の帯の場所	1	1		editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:19
+語_文	コメント	お知らせの帯の外枠	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:59
+語_文	本文	操作帯の外枠	1	1		_doc/設計/ネイティブ版エディター基盤.md:639
+語_文	コメント	上の操作帯の外枠	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:16
+語_文	コメント	操作帯の大きさ	2	1		crates/blitz_editor_view/src/画面の装飾/部品の装飾.rs:74;crates/blitz_editor_view/src/画面の装飾/部品の装飾.rs:81
+語_文	コメント	ログと帯の失敗の	1	1		crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:18
+語_文	見出し	お知らせの帯の定義	1	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:82
+語_文	コメント	帯の実際の	1	1		crates/blitz_editor/src/エディターdef/パネルを並べる領域の見込み.rs:7
+語_文	コメント	上の帯の操作	1	1		crates/blitz_timeline_editing_view/src/上の帯の操作def.rs:1
+語_文	本文	上の帯の操作	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:10
+語_文	文字列	上の帯の操作d	1	1		crates/blitz_timeline_editing_view/src/lib.rs:40
+語_文	見出し	上の帯の操作d	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:1
+語_文	本文のコード片	上の帯の操作def	3	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:10;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:16;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:17
+語_文	コメント	上の帯の操作か	1	1		crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs:17
+語_文	本文	上の帯の操作か	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/タイムラインのパネルの変更def.md:10
+語_文	コメント	上の帯の操作と	1	1		crates/blitz_timeline_editing_view/src/上の帯の操作def.rs:13
+語_文	本文	上の帯の操作と	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:10
+語_文	コメント	上の帯の操作の	1	1		crates/blitz_timeline_editing_view/src/木の組み方/上の帯の木.rs:30
+語_文	本文	のメニューと操作帯の操作を	1	1		_doc/設計/エディターの起動とメニューの設計.md:77
+語_文	コメント	操作帯の操作ボ	1	1		crates/blitz_editor_view/src/画面の装飾/部品の装飾.rs:62
+語_文	コメント	上の帯の操作以	1	1		crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs:41
+語_文	コメント	お知らせの帯の文	1	1		crates/blitz_editor/src/エディターdef/取り消しとやり直しを行う流れ/履歴の次の操作def.rs:45
+語_文	本文	お知らせの帯の文と別	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/再生の操作の表示def.md:13
+語_文	コメント	帯の文は	1	1		crates/blitz_editor/src/再生の層の実装def/再生の層のお知らせ.rs:23
+語_文	コメント	ンクとお知らせの帯の文を求	1	1		crates/blitz_chunk_editing_core/src/世界/世界のファイルのコマンドの操作の名前.rs:2
+語_文	コメント	上の帯の木	1	1		crates/blitz_timeline_editing_view/src/木の組み方/上の帯の木.rs:1
+語_文	文字列	上の帯の木	1	1		crates/blitz_timeline_editing_view/src/木の組み方.rs:8
+語_文	本文のコード片	上の帯の木	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_view/上の帯の操作def.md:10
+語_文	コメント	上の帯の木を組	1	1		crates/blitz_timeline_editing_view/src/木の組み方/上の帯の木.rs:12
+語_文	本文	操作帯の木を組	2	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/道具のパネルdef.md:16;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/道具のパネルdef.md:16
+語_文	本文	操作帯の末尾	1	1		_doc/設計/試遊のエディターの再生の実装の設計.md:235
+語_文	本文	ドのボタンを操作帯の枠に収	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/道具の画面が組む部品.md:10
+語_文	コメント	上の帯の残りの	2	2		crates/blitz_timeline_editing_view/src/木の組み方.rs:2;crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs:1
+語_文	本文	帯の知らせ	1	1		_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md:76
+語_文	コメント	操作帯の編集モ	4	4		crates/blitz_chunk_editing_view/src/チャンク編集のパネルdef/チャンク編集のパネルの木.rs:4;crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:7;crates/blitz_editor_view/src/画面の装飾/部品の装飾.rs:32
+語_文	本文	操作帯の編集モ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/道具の画面が組む部品.md:16
+語_文	本文	棚と操作帯の編集モ	1	1		_doc/設計/エディターの配置の整理とタブの追加の実装の設計.md:70
+語_文	本文	操作帯の編集対	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/編集対象の見出しdef.md:16
+語_文	コメント	お知らせの帯の縦4	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:3
+語_文	コメント	操作帯の縦8	1	1		crates/blitz_editor_view/src/画面の装飾/区画の装飾.rs:3
+語_文	コメント	目盛りの帯の背景の	1	1		crates/blitz_timeline_editing_view/src/画面の色.rs:11
+語_文	コメント	操作帯の行の直	1	1		editor_web/src/ツール/楽曲編集/画面/スタイル.css.ts:39
+語_文	本文	曲名と演奏の操作帯の行の直	1	1		_doc/設計/楽曲エディター.md:160
+語_文	本文	操作帯の見出し	2	1		_doc/設計/ネイティブ版エディター基盤.md:692;_doc/設計/ネイティブ版エディター基盤.md:1164
+語_文	コメント	操作帯の造成の	1	1		crates/blitz_editor/src/画面の自動テストdef/通しの自動テストdef/通しの自動テストの操作def.rs:37
+語_文	コメント	層4は操作帯の道具の	1	1		crates/blitz_editor_view/src/道具のパネルdef.rs:6
+語_文	コメント	上の帯の選び箱	2	1		crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs:1;crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs:20
+語_文	コメント	パネルの上の帯の選び箱	1	1		crates/blitz_timeline_editing_view/src/上の帯の操作def.rs:13
+語_文	本文	操作帯の選び箱	5	3		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:406;_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:429;_doc/設計/ネイティブ版エディターの使い方.md:865
+語_文	本文	エディターの操作帯の選び箱	2	2		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:36;_doc/設計/ネイティブ版エディターの使い方.md:17
+語_文	コメント	はファイルタブの帯の隣	1	1		editor_browser/src/シェル/操作の帯/操作の帯.ts:12
+語_文	コメント	目盛りの帯の高さ	1	1		crates/blitz_timeline_editing_view/src/画面の寸法.rs:16
+語_文	コメント	上の3つの帯の高さの	1	1		crates/blitz_editor/src/エディターdef/パネルを並べる領域の見込み.rs:10
+語_文	本文	上の帯の高さの	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:199
+語_文	コメント	帯は	1	1		crates/blitz_editor/src/エディターdef.rs:5
+語_文	本文	い違った下書きの帯は	1	1		_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md:29
+語_文	本文	知らせの帯は	2	1		_doc/設計/ネイティブ版エディターの使い方.md:977;_doc/設計/ネイティブ版エディターの使い方.md:1426
+語_文	本文	お知らせの帯は	1	1		_doc/設計/ネイティブ版エディターの使い方.md:774
+語_文	本文	シェルの知らせの帯は	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:192
+語_文	コメント	目盛りの帯は	1	1		crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs:3
+語_文	本文	タブの帯は	1	1		_doc/設計/エディターの配置の整理とタブの追加の実装の設計.md:96
+語_文	本文	上の帯は	1	1		_doc/設計/ネイティブ版エディターの使い方.md:959
+語_文	本文	操作の帯は	1	1		_doc/設計/ネイティブ版エディターの使い方.md:973
+語_文	コメント	上の帯は固定し	1	1		crates/blitz_timeline_editing_view/src/木の組み方.rs:2
+語_文	本文	操作帯は左から	1	1		_doc/設計/ネイティブ版エディターの使い方.md:863
+語_文	本文	ザ版のお知らせの帯は文言だ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/お知らせdef.md:10
+語_文	本文	お知らせの帯は最後の	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1095
+語_文	本文	章の選択帯は狭い画	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:156
+語_文	コメント	ての区画と道具の帯は置かな	1	1		editor_browser/src/道具のページ/物語編集/狭い画面の配置.ts:12
+語_文	本文	知らせの帯は表示す	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:10
+語_文	コメント	お知らせの帯は見えな	1	1		crates/blitz_editor/src/エディターの動作の種類def.rs:78
+語_文	コメント	お知らせの帯は誤りの	1	1		crates/blitz_editor/src/シーンビューdef/シーンビューの描画資源def/シーンビューの描き方の変更errordef.rs:3
+語_文	本文	お知らせの帯は開いて	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/イベントループの受け手def.md:23
+語_文	コメント	お知らせの帯へ	1	1		crates/blitz_chunk_editing_view/src/道路の編集/道路を放した結果def.rs:25
+語_文	本文	層6がお知らせの帯へ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_chunk_editing_view/道路の編集.md:20
+語_文	コメント	画面のお知らせの帯へ	2	1		crates/blitz_editor/src/帯へ出す知らせdef.rs:2;crates/blitz_editor/src/帯へ出す知らせdef.rs:14
+語_文	本文	画面のお知らせの帯へ	2	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/帯へ出す知らせdef.md:9;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/帯へ出す知らせdef.md:9
+語_文	本文	動ではお知らせの帯へ	1	1		_doc/設計/エディターのWeb配信基盤の第5段の実装の設計.md:16
+語_文	本文	いればお知らせの帯へ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/帯へ出す失敗def.md:10
+語_文	コメント	行目をお知らせの帯へ	1	1		crates/blitz_editor/src/再生の層の実装def/再生の層のお知らせ.rs:31
+語_文	本文	行目をお知らせの帯へ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/再生の層の実装def.md:77
+語_文	コメント	ウのある起動なら帯へ	1	1		crates/blitz_editor_core/src/自動保存の失敗def.rs:3
+語_文	本文	お知らせの帯へ1回だ	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1064
+語_文	本文	起動のお知らせの帯へ1回出	1	1		_doc/設計/エディターのWeb配信基盤.md:141
+語_文	コメント	お知らせの帯へそのこ	1	1		crates/blitz_editor/src/エディターdef/ファイルに揃える表示def/建物と散布の揃え.rs:42
+語_文	本文	画面のお知らせの帯へとは	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/帯へ出す知らせdef.md:9
+語_文	コメント	ファイルの操作と帯への知ら	2	2		crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:6;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:1
+語_文	本文	ファイルの操作と帯への知ら	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:177
+語_文	コメント	帯へ出さず	1	1		crates/blitz_editor/src/帯へ出す失敗def.rs:44
+語_文	コメント	のお知らせとして帯へ出し	1	1		crates/blitz_editor/src/再生の層def/再生の層が借りるものdef.rs:45
+語_文	コメント	ときはお知らせの帯へ出し	1	1		crates/blitz_editor/src/再生の層の実装def/再生中の状態def/ゲームを手放した結果def.rs:2
+語_文	コメント	いればお知らせの帯へ出し	1	1		crates/blitz_editor/src/イベントループの受け手def.rs:5
+語_文	コメント	の文をお知らせの帯へ出し	5	5		crates/blitz_chunk_editing_core/src/動物/動物の確認errordef.rs:1;crates/blitz_chunk_editing_core/src/建物/建物を確かめられない理由def.rs:1;crates/blitz_chunk_editing_core/src/配置情報/配置情報のコマンドの生成errordef.rs:1
+語_文	本文	結果をお知らせの帯へ出し	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/エディターの画面def.md:18
+語_文	コメント	理由をお知らせの帯へ出し	4	4		crates/blitz_editor/src/エディターdef/道具の層/ギズモの道具def.rs:76;crates/blitz_editor/src/エディターdef/道具の層/建物の道具def/動かした建物の適用.rs:3;crates/blitz_editor/src/エディターdef/道具の層/筆の道具def.rs:59
+語_文	本文	理由をお知らせの帯へ出し	4	3		_doc/設計/エディターのWeb配信基盤.md:139;_doc/設計/エディターのWeb配信基盤の第5段の実装の設計.md:15;_doc/設計/ネイティブ版エディター基盤.md:766
+語_文	コメント	お知らせを帯へ出し	1	1		crates/blitz_editor/src/再生の層def/再生の層が借りるものdef.rs:39
+語_文	本文	お知らせを帯へ出し	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/再生の層def.md:49
+語_文	コメント	出た順に知らせを帯へ出し	1	1		crates/blitz_editor/src/エディターdef/部品が求める後始末listdef.rs:66
+語_文	コメント	帯へ出した	1	1		crates/blitz_editor/src/帯へ出す失敗def.rs:3
+語_文	コメント	画面のお知らせの帯へ出した	1	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:1
+語_文	コメント	結果をお知らせの帯へ出した	2	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:7;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:30
+語_文	本文	結果をお知らせの帯へ出した	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:178
+語_文	コメント	理由は帯へ出した	1	1		crates/blitz_editor/src/エディターdef/ネイティブの保存resultdef.rs:12
+語_文	コメント	せの帯へ出したら帯が変わっ	1	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:7
+語_文	コメント	まだお知らせの帯へ出して	2	1		crates/blitz_editor/src/イベントループの受け手def.rs:1;crates/blitz_editor/src/イベントループの受け手def.rs:62
+語_文	本文	まだお知らせの帯へ出して	3	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/イベントループの受け手def.md:10;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/イベントループの受け手def.md:23;_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md:96
+語_文	コメント	画面のお知らせの帯へ出して	1	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:63
+語_文	コメント	結果をお知らせの帯へ出して	1	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:81
+語_文	コメント	理由をお知らせの帯へ出して	1	1		crates/blitz_editor/src/エディターdef/道具の層/ギズモの道具def.rs:4
+語_文	コメント	行目をお知らせの帯へ出して	2	1		crates/blitz_editor/src/再生の層の実装def/再生の層のお知らせ.rs:17;crates/blitz_editor/src/再生の層の実装def/再生の層のお知らせ.rs:23
+語_文	本文	お知らせを帯へ出して	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/イベントループの受け手def.md:68
+語_文	コメント	きなかった理由を帯へ出して	1	1		crates/blitz_editor/src/イベントループの受け手def/再生を始める前の未保存の問い.rs:4
+語_文	コメント	理由は帯へ出し済	1	1		crates/blitz_editor/src/エディターdef/ネイティブの保存resultdef.rs:7
+語_文	コメント	開いた後に帯へ出す	1	1		crates/blitz_editor/src/イベントループの受け手def.rs:68
+語_文	コメント	お知らせの帯へ出す	5	5		crates/blitz_chunk_editing_core/src/見下ろし図/等高線の間隔def.rs:28;crates/blitz_chunk_editing_view/src/建物と散布/コマンドにするための入力def.rs:62;crates/blitz_chunk_editing_view/src/道路の編集/道路を放した結果def.rs:13
+語_文	コメント	ログとお知らせの帯へ出す	1	1		crates/blitz_editor/src/再生の層の実装def/再生の層のお知らせ.rs:47
+語_文	コメント	失敗はお知らせの帯へ出す	1	1		crates/blitz_editor/src/エディターdef.rs:421
+語_文	コメント	いればお知らせの帯へ出す	1	1		crates/blitz_editor/src/イベントループの受け手def.rs:121
+語_文	本文	ければお知らせの帯へ出す	1	1		_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md:120
+語_文	コメント	をお知らせの帯へ出す	1	1		crates/blitz_editor/src/イベントループの受け手def/イベントループの出来事の受け取り.rs:4
+語_文	コメント	ことをお知らせの帯へ出す	1	1		crates/blitz_editor/src/エディターdef/ファイルに揃える表示def/建物と散布の揃え.rs:6
+語_文	コメント	理由をお知らせの帯へ出す	1	1		crates/blitz_timeline_editing_view/src/タイムラインのパネルが求める操作def.rs:14
+語_文	本文	理由をお知らせの帯へ出す	3	2		_doc/設計/ネイティブ版エディター基盤.md:1078;_doc/設計/ネイティブ版エディター基盤.md:1120;_doc/設計/演出のタイムラインの実装の設計/タイムラインのパネルの操作契約.md:59
+語_文	コメント	お知らせを帯へ出す	1	1		crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:10
+語_文	コメント	帯へ出すお	1	1		crates/blitz_editor/src/エディターdef/起動のときの設定def.rs:78
+語_文	コメント	ことをお知らせの帯へ出すか	1	1		crates/blitz_chunk_editing_view/src/道路の編集/道路を放した結果def.rs:16
+語_文	本文	としてお知らせの帯へ出すこ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/再生の層の実装def.md:58
+語_文	本文	ら消して知らせの帯へ出すこ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:210
+語_文	本文	ことをお知らせの帯へ出すた	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_chunk_editing_view/建物と散布.md:31
+語_文	コメント	失敗をお知らせの帯へ出すた	1	1		crates/blitz_editor/src/エディターのウィンドウdef.rs:94
+語_文	コメント	の文をお知らせの帯へ出すだ	1	1		crates/blitz_chunk_editing_core/src/配置情報/配置情報の値の生成errordef.rs:2
+語_文	コメント	帯へ出すと	2	1		crates/blitz_editor/src/帯へ出す失敗def.rs:3;crates/blitz_editor/src/帯へ出す失敗def.rs:39
+語_文	コメント	画面のお知らせの帯へ出すよ	1	1		crates/blitz_editor/src/帯へ出す知らせdef.rs:1
+語_文	コメント	帯へ出す失	11	5		crates/blitz_editor/src/イベントループの受け手def/web配信def.rs:78;crates/blitz_editor/src/イベントループの受け手def/web配信def.rs:90;crates/blitz_editor/src/イベントループの受け手def/web配信def.rs:98
+語_文	文字列	帯へ出す失	1	1		crates/blitz_editor/src/main.rs:90
+語_文	コメント	けなかったときの帯へ出す失	1	1		crates/blitz_editor/src/イベントループの受け手def/web配信def/ブラウザで開くdef.rs:4
+語_文	本文	お知らせの帯へ出す失	1	1		_doc/設計/ネイティブ版エディターのログ.md:102
+語_文	コメント	きなかったものは帯へ出す失	2	2		crates/blitz_editor/src/イベントループの受け手def/web配信def.rs:121;crates/blitz_editor/src/イベントループの受け手def/要求を受けて返す係def.rs:87
+語_文	本文	失敗を知らせるは帯へ出す失	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/再生の層def.md:49
+語_文	コメント	自動保存の失敗は帯へ出す失	1	1		crates/blitz_editor/src/イベントループの受け手def/要求を受けて返す係def.rs:5
+語_文	コメント	めなかったことを帯へ出す失	1	1		crates/blitz_editor/src/イベントループの受け手def/web配信def/利用者ごとのプロジェクトフォルダーと待ち受けの設定def.rs:70
+語_文	コメント	自動保存の失敗を帯へ出す失	2	2		crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def.rs:168;crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def/問うファイルの範囲def.rs:32
+語_文	コメント	ままにして理由を帯へ出す失	1	1		crates/blitz_editor/src/イベントループの受け手def/web配信def/利用者ごとのプロジェクトフォルダーと待ち受けの設定def.rs:4
+語_文	コメント	お知らせの帯へ出す文	4	4		crates/blitz_chunk_editing_core/src/見下ろし図/等高線から高さ場を生成できない理由def.rs:1;crates/blitz_chunk_editing_core/src/見下ろし図/粗マスの計算の失敗def.rs:1;crates/blitz_chunk_editing_core/src/見下ろし図/見下ろし図のコマンドを確かめられない理由def.rs:1
+語_文	本文	お知らせの帯へ出す文	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/再生の層の実装def.md:22
+語_文	コメント	帯へ出す知	13	8		crates/blitz_editor/src/エディターdef.rs:488;crates/blitz_editor/src/エディターdef/パネルの層/タイムラインのパネルの変更を当てた結果def.rs:2;crates/blitz_editor/src/エディターdef/パネルの層/タイムラインのパネルの変更を当てた結果def.rs:33
+語_文	文字列	帯へ出す知	1	1		crates/blitz_editor/src/main.rs:92
+語_文	コメント	この型が帯へ出す知	1	1		crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def.rs:8
+語_文	本文	操作を行って出た帯へ出す知	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:189
+語_文	コメント	てるあいだに出た帯へ出す知	1	1		crates/blitz_editor/src/エディターdef/パネルの層/タイムラインのパネルの変更を当てた結果def.rs:11
+語_文	コメント	を帯へ出す知	1	1		crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def.rs:106
+語_文	本文のコード片	帯へ出す知らせdef	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/帯へ出す知らせdef.md:9
+語_文	本文	出力とお知らせの帯へ出す組	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/エディターの画面def.md:48
+語_文	コメント	帯へ出せな	1	1		crates/blitz_editor/src/イベントループの受け手def.rs:131
+語_文	本文	お知らせの帯へ出せる	1	1		_doc/設計/演出のタイムラインの実装の設計/エディターへの配線の境目.md:41
+語_文	本文	理由がお知らせの帯へ出る	1	1		_doc/設計/配置情報とエディターの道具の実装の設計.md:173
+語_文	コメント	お知らせの帯へ失敗を	2	1		crates/blitz_editor/src/エディターdef/パネルの層/入力を受けるパネルの組def.rs:63;crates/blitz_editor/src/エディターdef/パネルの層/入力を受けるパネルの組def.rs:74
+語_文	本文	お知らせの帯へ失敗を	1	1		_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md:117
+語_文	本文	ければお知らせの帯へ失敗を	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:99
+語_文	本文	ったらお知らせの帯へ失敗を	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:187
+語_文	コメント	画面のお知らせの帯へ当て	1	1		crates/blitz_editor/src/エディターdef.rs:488
+語_文	本文	画面のお知らせの帯へ当て	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:153
+語_文	コメント	帯へ当てる	1	1		crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def.rs:8
+語_文	コメント	画面のお知らせの帯へ当てる	1	1		crates/blitz_editor/src/帯へ出す知らせdef.rs:31
+語_文	本文	画面のお知らせの帯へ当てる	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/帯へ出す知らせdef.md:9
+語_文	本文	お知らせの帯へ理由を	4	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_chunk_editing_view/道路の編集.md:14;_doc/設計/ネイティブ版エディターの使い方.md:553;_doc/設計/ネイティブ版エディターの使い方.md:641
+語_文	コメント	帯へ直接書	1	1		crates/blitz_editor/src/帯へ出す知らせdef.rs:2
+語_文	コメント	した画面を通して帯へ直接書	1	1		crates/blitz_editor/src/帯へ出す知らせdef.rs:2
+語_文	コメント	帯へ知らせ	7	6		crates/blitz_editor/src/エディターdef.rs:5;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの編集が受けた操作の結果def.rs:11;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:1
+語_文	文字列	帯へ知らせ	1	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:6
+語_文	本文	帯へ知らせ	10	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:153;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:153;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:163
+語_文	コメント	from帯へ知らせ	1	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def/帯へ知らせたファイルの操作の結果def.rs:2
+語_文	本文	from帯へ知らせ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:164
+語_文	コメント	ルの操作を行って帯へ知らせ	2	2		crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:81;crates/blitz_editor/src/エディターdef/部品が求める後始末listdef.rs:48
+語_文	本文	ルの操作を行って帯へ知らせ	2	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:177;_doc/設計/エディターの部品の型の実装の設計.md:30
+語_文	コメント	失敗をすべて帯へ知らせ	1	1		crates/blitz_editor/src/イベントループの受け手def/未保存のファイルの保存.rs:11
+語_文	コメント	作の結果を道具と帯へ知らせ	1	1		crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:1
+語_文	コメント	イルで行った後に帯へ知らせ	1	1		crates/blitz_editor/src/エディターdef/宛先のファイルの持ち主def.rs:3
+語_文	コメント	出た順に帯へ知らせ	1	1		crates/blitz_editor/src/エディターdef/部品が求める後始末listdef.rs:77
+語_文	本文	出た順に帯へ知らせ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:189
+語_文	コメント	お知らせの帯へ知らせ	1	1		crates/blitz_editor_view/src/画面から求めた操作def.rs:49
+語_文	本文	起動でお知らせの帯へ知らせ	1	1		_doc/設計/ネイティブ版エディターのログ.md:127
+語_文	コメント	結果を帯へ知らせ	1	1		crates/blitz_editor/src/エディターdef.rs:438
+語_文	コメント	か適用した結果を帯へ知らせ	1	1		crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:24
+語_文	コメント	操作の結果を帯へ知らせ	1	1		crates/blitz_editor_view/src/エディターの画面def.rs:13
+語_文	コメント	ルの操作は結果を帯へ知らせ	1	1		crates/blitz_editor/src/エディターdef/世界のファイルの編集def.rs:87
+語_文	本文のコード片	帯へ知らせたファイルの操作の結果def	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターdef.md:178
+語_文	本文のコード片	帯へ知らせる	1	1		_doc/設計/エディターの部品の型の実装の設計.md:50
+語_文	見出し	ボタンと操作帯へ置き換	1	1		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:1
+語_文	コメント	操作帯へ置く編	3	1		crates/blitz_editor_view/src/道具の画面が組む部品.rs:1;crates/blitz_editor_view/src/道具の画面が組む部品.rs:30;crates/blitz_editor_view/src/道具の画面が組む部品.rs:35
+語_文	コメント	ブラウザ版の帯も1行で	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:90
+語_文	コメント	帯を	1	1		editor_browser/src/シェル/画面/シェルの画面.ts:10
+語_文	コメント	の下書きの状態の帯を1組に	2	2		editor_browser/src/道具のページ/仕様編集/文字の欄/文字の欄.ts:9;editor_browser/src/道具のページ/仕様編集/文字の欄/選択の欄.ts:9
+語_文	本文	の下書きの状態の帯を1組に	2	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:77;_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:80
+語_文	コメント	帯をシーン	1	1		crates/blitz_editor_view/src/お知らせの帯def.rs:5
+語_文	本文	操作の帯を並べる	1	1		_doc/設計/ネイティブ版エディターの使い方.md:959
+語_文	コメント	くなった下書きの帯を入れる	1	1		editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:19
+語_文	本文	文字の欄の近くに帯を出す	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1035
+語_文	コメント	お知らせの帯を受け持	1	1		crates/blitz_editor_view/src/道具のパネルdef.rs:3
+語_文	本文	知らせの帯を持つ	3	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/エディターのWeb配信基盤.md:23;_doc/設計/ネイティブ版エディターの使い方.md:953;_doc/設計/ネイティブ版エディターの使い方.md:1463
+語_文	本文	お知らせの帯を持つ	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/文書.md:69
+語_文	コメント	帯を持つエ	1	1		crates/blitz_editor/src/イベントループの受け手def/閉じる前に未保存のファイルの保存を問う流れ.rs:8
+語_文	本文	画面の同じ役目の帯を指す語	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/文書/エディターのWeb配信基盤.md:26
+語_文	コメント	帯を描き直	5	5		crates/blitz_editor/src/エディターdef.rs:488;crates/blitz_editor/src/エディターdef/部品が求める後始末def.rs:17;crates/blitz_editor/src/再生の層def/再生の層が借りるものdef.rs:39
+語_文	コメント	次に帯を消す時	1	1		crates/blitz_editor_view/src/エディターの画面def/お知らせの受け取り.rs:1
+語_文	コメント	上の3つの帯を除いた	1	1		crates/blitz_editor/src/エディターdef/パネルを並べる領域の見込み.rs:1

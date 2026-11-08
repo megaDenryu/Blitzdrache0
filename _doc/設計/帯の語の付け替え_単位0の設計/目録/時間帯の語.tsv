@@ -1,0 +1,19 @@
+語	出現数	ファイル数	宣言の候補	例
+時間帯と大気	127	18	crates/blitz_appearance/src/lib.rs:51	crates/blitz_appearance/src/lib.rs:52;crates/blitz_appearance/src/lib.rs:59;crates/blitz_appearance/src/lib.rs:62
+時間帯	105	44	crates/blitz_app/src/app.rs:37	crates/blitz_app/src/app.rs:38;crates/blitz_app/src/app.rs:77;crates/blitz_app/src/app/create.rs:14
+空と時間帯と遠距離シャドウ	24	10		_doc/計画/エンジンフェーズ1完了報告とフェーズ2計画.md:200;_doc/計画/ユビキタス言語/資産ストリーミング/オープンワールド/確定した語.md:52;_doc/計画/ユビキタス言語/資産ストリーミング/オープンワールド/確定した語.md:69
+閉じている時間帯Parameter	12	6	crates/blitz_esca/src/テストツール/仕様/経路の開閉の出来事と予定.rs:30	crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:19;crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:110;crates/blitz_esca/src/テストツール/仕様/経路の開閉の出来事と予定.rs:17
+閉じている時間帯	10	3	crates/blitz_esca/src/地点と経路/時間帯.rs:48	crates/blitz_esca/src/地点と経路.rs:62;crates/blitz_esca/src/地点と経路/時間帯.rs:34;crates/blitz_esca/src/地点と経路/時間帯.rs:40
+時刻帯ごとの空の検収Error	9	3	xtask/src/時刻別の空/error.rs:18	xtask/src/時刻別の空.rs:41;xtask/src/時刻別の空.rs:56;xtask/src/時刻別の空.rs:58
+時間帯起動設定	8	4	crates/blitz_app/src/cli/時間帯の設定.rs:54	crates/blitz_app/src/cli.rs:96;crates/blitz_app/src/cli/ホストの上書きの起動設定def.rs:15;crates/blitz_app/src/cli/ホストの上書きの起動設定def.rs:31
+閉じている時間帯一覧	8	1	crates/blitz_esca/src/地点と経路/開閉の予定.rs:26	crates/blitz_esca/src/地点と経路/開閉の予定.rs:26;crates/blitz_esca/src/地点と経路/開閉の予定.rs:35;crates/blitz_esca/src/地点と経路/開閉の予定.rs:36
+時間帯を持たない	7	4	crates/blitz_esca/src/地点と経路/開閉の予定.rs:50	crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:49;crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:57;crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:79
+閉じている時間帯の生成Error	7	3	crates/blitz_esca/src/地点と経路/時間帯.rs:68	crates/blitz_esca/src/地点と経路.rs:62;crates/blitz_esca/src/地点と経路/時間帯.rs:34;crates/blitz_esca/src/地点と経路/時間帯.rs:36
+時間帯と大気def	5	4	crates/blitz_appearance/src/時間帯と大気.rs:36	crates/blitz_appearance/src/時間帯と大気.rs:37;crates/blitz_appearance/src/時間帯と大気/天空の時刻と照明def.rs:19;crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs:17
+時間帯の空と太陽の設定	5	3	crates/blitz_app/src/app/時間帯/段差走査def/段差走査の有無def.rs:23	crates/blitz_app/src/app/時間帯/段差走査def/段差走査の有無def.rs:23;crates/blitz_app/src/app/時間帯/段差走査def/段差走査の有無def.rs:24;crates/blitz_app/src/app/時間帯/段差走査def/段差走査の有無def.rs:27
+try_into閉じている時間帯	4	4	crates/blitz_esca/src/地点と経路/時間帯.rs:34	crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:111;crates/blitz_esca/src/テストツール/仕様/経路の開閉の出来事と予定.rs:31;crates/blitz_esca/src/地点と経路/時間帯.rs:34
+時間帯の設定	4	3	crates/blitz_app/src/cli.rs:55	crates/blitz_app/src/cli.rs:56;crates/blitz_app/src/cli.rs:96;_doc/設計/エンジンのAPIの説明書とテストの仕分けの実装の設計/決まった変更/new の呼び出しの分類.md:58
+時間帯が時刻の順に並んでいない	2	1		crates/blitz_esca/src/地点と経路/開閉の予定.rs:38;crates/blitz_esca/src/地点と経路/開閉の予定.rs:81
+時間帯のフラグ	2	2	crates/blitz_app/src/cli.rs:53	crates/blitz_app/src/cli.rs:54;crates/blitz_app/src/cli/起動設定への反映/flags.rs:40
+時間帯を持つか	2	2	crates/blitz_esca/src/地点と経路/開閉の予定.rs:62	crates/blitz_esca/src/地点と経路/地図の検証.rs:56;crates/blitz_esca/src/地点と経路/開閉の予定.rs:62
+閉じている時間帯の指定	2	1		_doc/計画/ユビキタス言語/ゲーム実行/裁定待ちの語/blitz_esca/地点と経路.md:31;_doc/計画/ユビキタス言語/ゲーム実行/裁定待ちの語/blitz_esca/地点と経路.md:37
