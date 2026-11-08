@@ -87,8 +87,8 @@ mod 要求を受けた結果def;
 mod 起動の印def;
 #[path = "道具と保存先の指定def.rs"]
 mod 道具と保存先の指定def;
-#[path = "道具と置き場def.rs"]
-mod 道具と置き場def;
+#[path = "道具と開いているファイルの管理def.rs"]
+mod 道具と開いているファイルの管理def;
 #[path = "道具の種類の名前def.rs"]
 mod 道具の種類の名前def;
 #[path = "道具の種類の名前の生成errordef.rs"]
