@@ -87,6 +87,8 @@ mod 履歴の操作def;
 mod 押された順の画面から求めた操作の列def;
 #[path = "押せる条件def.rs"]
 mod 押せる条件def;
+#[path = "操作の一覧の絞り込み文字列def.rs"]
+mod 操作の一覧の絞り込み文字列def;
 #[path = "操作の入口def.rs"]
 mod 操作の入口def;
 #[path = "操作の区分def.rs"]
@@ -186,6 +188,7 @@ pub use 再生の有無def::再生の有無;
 pub use 宛先のファイルの情報def::{宛先のファイルの名前, 宛先のファイルの情報};
 pub use 履歴の操作def::履歴の操作;
 pub use 押せる条件def::{押せない理由, 押せる条件};
+pub use 操作の一覧の絞り込み文字列def::操作の一覧の絞り込み文字列;
 pub use 操作の入口def::操作の入口;
 pub use 操作の区分def::操作の区分;
 pub use 操作の対象def::操作の対象;
