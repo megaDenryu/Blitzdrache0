@@ -1,10 +1,6 @@
 //! CLI引数の解析。CLIはプロセス境界のため、引数名はASCIIのまま扱う。
 //! 型定義は`types`、値を伴う引数の個別処理は`値の引数`、引数一覧から起動要求を組み立てる工程は`parse`に委ねる。
 
-#[path = "cli/深度先行パス引数.rs"]
-mod 深度先行パス引数;
-#[path = "cli/段差走査引数.rs"]
-mod 段差走査引数;
 mod modes;
 mod parse;
 mod types;
@@ -46,16 +42,20 @@ mod 布の参照比較の引数;
 mod 影の引数;
 #[path = "cli/影を落とす灯の件数の引数.rs"]
 mod 影を落とす灯の件数の引数;
-#[path = "cli/時刻の引数.rs"]
-mod 時刻の引数;
-#[path = "cli/時間再構成の設定.rs"]
-pub(crate) mod 時間再構成の設定;
 #[path = "cli/時刻と天空のフラグ.rs"]
 mod 時刻と天空のフラグ;
 #[path = "cli/時刻と天空の設定.rs"]
 mod 時刻と天空の設定;
+#[path = "cli/時刻の引数.rs"]
+mod 時刻の引数;
+#[path = "cli/時間再構成の設定.rs"]
+pub(crate) mod 時間再構成の設定;
 #[path = "cli/検証計画.rs"]
 mod 検証計画;
+#[path = "cli/段差走査引数.rs"]
+mod 段差走査引数;
+#[path = "cli/深度先行パス引数.rs"]
+mod 深度先行パス引数;
 #[path = "cli/画面の画素の引数.rs"]
 mod 画面の画素の引数;
 #[path = "cli/自動露出の探針の引数.rs"]

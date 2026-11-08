@@ -28,7 +28,7 @@ pub(crate) struct ホストの上書きの起動設定 {
     pub(crate) シャドウ計測: シャドウ計測起動設定,         // 多段シャドウの費用計測用の起動指定
     pub(crate) 平行移動: 平行移動起動設定,                 // 世界全体とカメラへ加える大域平行移動
     pub(crate) 選別: 選別の起動設定,                       // --no-instance-cull / --no-instance-lod / --no-instance-shadow / --no-distant-shadow
-    pub(crate) 時刻と天空: 時刻と天空起動設定,                     // 空を描くかどうかの世界の空の宣言への上書きと、時刻の指定
+    pub(crate) 時刻と天空: 時刻と天空起動設定,             // 空を描くかどうかの世界の空の宣言への上書きと、時刻の指定
     pub(crate) 局所可視性: 局所可視性の起動指定,           // --local-visibility-fixed / --no-ssao
     pub(crate) 時間再構成: 時間再構成方式の起動上書き,     // --no-taa
     pub(crate) ポスト処理: 除外の上書き,                   // --no-post で外す

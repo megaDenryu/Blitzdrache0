@@ -5,8 +5,8 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::道路の一行の横距離def::{道路の一行の横距離, 道路の列の数};
 use super::道路のメッシュの中心線の標本def::道路のメッシュの中心線の標本;
+use super::道路の一行の横距離def::{道路の一行の横距離, 道路の列の数};
 use super::道路の全幅def::道路の全幅;
 use super::道路の曲線def::道路の曲線;
 use super::道路の細分割数def::道路の細分割数;

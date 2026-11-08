@@ -13,10 +13,10 @@
 use blitz_math::メートル;
 use blitz_render::cascade::{距離区分マスク, 距離区分番号};
 
-use super::距離区分別の可視判定def::距離区分別の可視判定;
 use super::パス判定def::平行移動する;
 use super::影の視距離def::影の視距離;
 use super::距離区分別の光空間直方体def::距離区分別の光空間直方体;
+use super::距離区分別の可視判定def::距離区分別の可視判定;
 use crate::軸平行包囲領域;
 
 pub(super) struct 距離区分別の判定<'a> {

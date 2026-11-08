@@ -5,10 +5,6 @@
 
 #[path = "道路の形の計算/区間の三次式def.rs"]
 mod 区間の三次式def;
-#[path = "道路の形の計算/道路の一行の横距離def.rs"]
-mod 道路の一行の横距離def;
-#[path = "道路の形の計算/道路のメッシュの中心線の標本def.rs"]
-mod 道路のメッシュの中心線の標本def;
 #[path = "道路の形の計算/弧長の表def.rs"]
 mod 弧長の表def;
 #[path = "道路の形の計算/散布除外バッファdef.rs"]
@@ -21,14 +17,18 @@ mod 曲線を区切る数def;
 mod 水平の向きdef;
 #[path = "道路の形の計算/道路に合わせた切土盛土def.rs"]
 mod 道路に合わせた切土盛土def;
+#[path = "道路の形の計算/道路のメッシュdef.rs"]
+mod 道路のメッシュdef;
+#[path = "道路の形の計算/道路のメッシュの中心線の標本def.rs"]
+mod 道路のメッシュの中心線の標本def;
+#[path = "道路の形の計算/道路の一行の横距離def.rs"]
+mod 道路の一行の横距離def;
 #[path = "道路の形の計算/道路の中心線の標本def.rs"]
 mod 道路の中心線の標本def;
 #[path = "道路の形の計算/道路の全幅def.rs"]
 mod 道路の全幅def;
 #[path = "道路の形の計算/道路の制御点def.rs"]
 mod 道路の制御点def;
-#[path = "道路の形の計算/道路のメッシュdef.rs"]
-mod 道路のメッシュdef;
 #[path = "道路の形の計算/道路の曲線def.rs"]
 mod 道路の曲線def;
 #[path = "道路の形の計算/道路の泥の範囲def.rs"]
@@ -39,10 +39,10 @@ mod 道路の細分割数def;
 pub use 散布除外バッファdef::{散布除外バッファ, 散布除外バッファの生成Error};
 pub use 曲線を区切る数def::曲線を区切る数;
 pub use 道路に合わせた切土盛土def::道路に合わせた切土盛土;
+pub use 道路のメッシュdef::道路のメッシュ;
 pub use 道路の中心線の標本def::道路の中心線の標本;
 pub use 道路の全幅def::{道路の全幅, 道路の全幅の生成Error};
 pub use 道路の制御点def::{道路の制御点, 道路の制御点の生成Error};
-pub use 道路のメッシュdef::道路のメッシュ;
 pub use 道路の曲線def::道路の曲線;
 pub use 道路の泥の範囲def::道路の泥の範囲;
 pub use 道路の細分割数def::{道路の細分割数, 道路の細分割数の生成Error};

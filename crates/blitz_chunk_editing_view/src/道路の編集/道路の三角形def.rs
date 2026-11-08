@@ -7,7 +7,7 @@
 
 use blitz_chunk_editing_core::世界の高さの格子;
 use blitz_chunk_editing_core::道路::チャンクの道路;
-use blitz_chunk_editing_core::道路の形の計算::{道路の全幅, 道路のメッシュ};
+use blitz_chunk_editing_core::道路の形の計算::{道路のメッシュ, 道路の全幅};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ワールド};
 use blitz_render::{重ね描きの色, 重ね描きの頂点};
