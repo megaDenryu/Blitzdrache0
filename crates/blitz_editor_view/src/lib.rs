@@ -51,6 +51,8 @@ mod シーンビューへ重ねる線def;
 mod シーンビューへ重ねる線を描く;
 #[path = "シーンビュー欄の前回の状態def.rs"]
 mod シーンビュー欄の前回の状態def;
+#[path = "ツールバーの構成def.rs"]
+mod ツールバーの構成def;
 #[path = "パネルの操作def.rs"]
 mod パネルの操作def;
 #[path = "パネルの番号def.rs"]
@@ -65,10 +67,10 @@ mod ファイルの開閉def;
 mod ファイルを映すパネルdef;
 #[path = "ファイルを映すパネルの変更def.rs"]
 mod ファイルを映すパネルの変更def;
-#[path = "メニューの見出しdef.rs"]
-mod メニューの見出しdef;
 #[path = "並べ方の見本def.rs"]
 mod 並べ方の見本def;
+#[path = "保存キーdef.rs"]
+mod 保存キーdef;
 #[path = "再生の操作def.rs"]
 mod 再生の操作def;
 #[path = "再生の操作の表示def.rs"]
@@ -83,6 +85,8 @@ mod 押された順の画面から求めた操作の列def;
 mod 押せる条件def;
 #[path = "操作の入口def.rs"]
 mod 操作の入口def;
+#[path = "操作の区分def.rs"]
+mod 操作の区分def;
 #[path = "操作の対象def.rs"]
 mod 操作の対象def;
 #[path = "操作の表示に使う値def.rs"]
@@ -161,21 +165,23 @@ pub use シーンビューの描き方def::シーンビューの描き方Kind;
 pub use シーンビューの映し方def::シーンビューの映し方Kind;
 pub use シーンビューへ重ねる線def::{シーンビューへ重ねる線, 重ねる折れ線, 重ねる点, 重ねる色};
 pub use シーンビュー欄の前回の状態def::{シーンビューを描く欄, シーンビュー欄の前回の状態};
+pub use ツールバーの構成def::{ツールバーの構成, ツールバーの構成の変更};
 pub use パネルの操作def::パネルの操作;
 pub use パネルの番号def::{シーンビューの番号, パネルの番号, パネルの種類};
-pub use ファイルの操作def::ファイルの操作;
+pub use ファイルの操作def::{ファイルの操作, 開くファイルKind};
 pub use ファイルの選び方def::{ダイアログへの決め打ちの答え, ファイルの選び方, 未保存のファイルの名前List, 未保存の確認の文言, 未保存の確認の答え, 異常終了からの復旧の答え};
 pub use ファイルの開閉def::{ファイルの操作Error, ファイルの操作Result, ファイルの開閉};
 pub use ファイルを映すパネルdef::ファイルを映すパネル;
 pub use ファイルを映すパネルの変更def::ファイルを映すパネルの変更;
-pub use メニューの見出しdef::メニューの見出し;
 pub use 並べ方の見本def::並べ方の見本;
+pub use 保存キーdef::保存キー;
 pub use 再生の操作def::{再生の操作, 再生の選択肢の位置};
 pub use 再生の操作の表示def::{再生の局面, 再生の操作の表示, 再生の選択肢の名前, 再生の選択肢の説明, 再生の選択肢の項目, 押せない理由の文};
 pub use 再生の有無def::再生の有無;
 pub use 履歴の操作def::履歴の操作;
-pub use 押せる条件def::押せる条件;
+pub use 押せる条件def::{押せない理由, 押せる条件};
 pub use 操作の入口def::操作の入口;
+pub use 操作の区分def::操作の区分;
 pub use 操作の対象def::操作の対象;
 pub use 操作の表示に使う値def::操作の表示に使う値;
 pub use 操作の表示の文言def::操作の表示の文言;
