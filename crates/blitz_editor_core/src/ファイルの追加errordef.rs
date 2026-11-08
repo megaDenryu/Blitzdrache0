@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{ファイルの種類の名前, 保存先の入出力Error, プロジェクトフォルダーからの相対パス};
+use crate::{ファイルの種類の名前, プロジェクトフォルダーからの相対パス, 保存先の入出力Error};
 
 /// ファイルの追加Errorとは、開いているファイルの管理へ開いているファイルを足せなかった理由のことである。この失敗を返したとき、開いているファイルの管理は変わっていない。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

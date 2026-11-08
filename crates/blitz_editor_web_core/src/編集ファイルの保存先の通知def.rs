@@ -1,5 +1,5 @@
 //! 版を進めない保存先の変更を運ぶ通知。
-use crate::{基準と保存の状態, プロジェクトフォルダーからの相対パスの表記};
+use crate::{プロジェクトフォルダーからの相対パスの表記, 基準と保存の状態};
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 

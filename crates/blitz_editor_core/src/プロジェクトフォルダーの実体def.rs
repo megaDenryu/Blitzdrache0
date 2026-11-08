@@ -8,8 +8,8 @@ use std::path::{Path, PathBuf};
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-use crate::実体の表記def::実体の表記;
 use crate::プロジェクトフォルダーからの相対パスの変換Error;
+use crate::実体の表記def::実体の表記;
 
 // 在るプロジェクトフォルダーのディレクトリを正規化した実体の表記。
 pub(crate) struct プロジェクトフォルダーの実体 {

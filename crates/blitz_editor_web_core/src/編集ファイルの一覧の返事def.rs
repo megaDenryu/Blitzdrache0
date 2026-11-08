@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
-use crate::{編集ファイルの版の番号, プロジェクトフォルダーからの相対パスの表記, 起動の印, 道具の種類の名前, 開いている編集ファイルの識別子の番号};
+use crate::{プロジェクトフォルダーからの相対パスの表記, 編集ファイルの版の番号, 起動の印, 道具の種類の名前, 開いている編集ファイルの識別子の番号};
 
 /// 編集ファイルの一覧の返事とは、今の起動の印と、Web の道具の開いている編集ファイルを開いた順に並べたもののことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

@@ -50,7 +50,9 @@ impl プロジェクトフォルダーと待ち受けの設定の保存の形 {
             None => None,
             Some(プロジェクトフォルダー) => {
                 let パス = プロジェクトフォルダー.外部の道具へ渡すパス();
-                let 文字列 = パス.to_str().ok_or_else(|| プロジェクトフォルダーと待ち受けの設定のwriteError::プロジェクトフォルダーを文字列で書けない(パス.display().to_string()))?;
+                let 文字列 = パス
+                    .to_str()
+                    .ok_or_else(|| プロジェクトフォルダーと待ち受けの設定のwriteError::プロジェクトフォルダーを文字列で書けない(パス.display().to_string()))?;
                 Some(文字列.to_string())
             }
         };

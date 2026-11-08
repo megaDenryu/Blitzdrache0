@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
-use crate::{基準と保存の状態, プロジェクトフォルダーからの相対パスの表記, 道具の種類の名前};
+use crate::{プロジェクトフォルダーからの相対パスの表記, 基準と保存の状態, 道具の種類の名前};
 
 /// 編集ファイルの取得の返事とは、開いている編集ファイル1つの、基準と保存の状態・道具の種類・保存先・道具の通信の変換が作った表示用の素データの組のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{保存先の入出力Error, プロジェクトフォルダーからの相対パス, 開いている編集ファイルの識別子};
+use crate::{プロジェクトフォルダーからの相対パス, 保存先の入出力Error, 開いている編集ファイルの識別子};
 
 /// ファイルの名前を付けて保存Errorとは、開いているファイルの管理が、その識別子の開いているファイルを新しい保存先へ名前を付けて保存できなかった理由のことである。この失敗を返したとき、開いているファイルの管理は変わっていない。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

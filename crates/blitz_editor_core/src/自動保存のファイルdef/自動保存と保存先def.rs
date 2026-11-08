@@ -1,7 +1,7 @@
 //! 元の保存先と、対応する自動保存の場所を揃えて運ぶ値。
 use super::保存先と自動保存の更新順def::保存先と自動保存の更新順;
 use crate::自動保存のファイルdef::自動保存のファイル;
-use crate::{保存先, プロジェクトフォルダーからの相対パス, プロジェクトフォルダーの下の保存先};
+use crate::{プロジェクトフォルダーからの相対パス, プロジェクトフォルダーの下の保存先, 保存先};
 use blitz_design::{MValueObject, M不変Data};
 
 #[derive(Debug, Clone, PartialEq, Eq)]

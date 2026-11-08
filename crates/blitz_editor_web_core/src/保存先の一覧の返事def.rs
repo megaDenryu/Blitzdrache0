@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
-use crate::{拡張子の表記, プロジェクトフォルダーからの相対パスの表記, 道具の種類の名前};
+use crate::{プロジェクトフォルダーからの相対パスの表記, 拡張子の表記, 道具の種類の名前};
 
 /// 保存先の一覧の返事とは、プロジェクトフォルダーが決まっていないことか、登録した道具ごとの保存先の並びと読めずに飛ばした項目の数のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
