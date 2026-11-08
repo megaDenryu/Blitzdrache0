@@ -3,14 +3,14 @@
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
-use crate::{置き場からの相対パスの表記, 道具の種類の名前};
+use crate::{プロジェクトフォルダーからの相対パスの表記, 道具の種類の名前};
 
-/// 道具と保存先の指定とは、開く・新しく作るの要求が送る、道具の種類の名前と、プロジェクト置き場からの相対パスの表記の組のことである。
+/// 道具と保存先の指定とは、開く・新しく作るの要求が送る、道具の種類の名前と、プロジェクトフォルダーからの相対パスの表記の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 道具と保存先の指定 {
     道具の種類: 道具の種類の名前,
-    保存先: 置き場からの相対パスの表記,
+    保存先: プロジェクトフォルダーからの相対パスの表記,
 }
 
 impl M不変Data for 道具と保存先の指定 {}
@@ -18,7 +18,7 @@ impl MValueObject for 道具と保存先の指定 {}
 
 impl 道具と保存先の指定 {
     /// 道具の種類の名前と保存先の表記から作る。
-    pub fn new(道具の種類: 道具の種類の名前, 保存先: 置き場からの相対パスの表記) -> Self {
+    pub fn new(道具の種類: 道具の種類の名前, 保存先: プロジェクトフォルダーからの相対パスの表記) -> Self {
         Self { 道具の種類, 保存先 }
     }
 
@@ -26,7 +26,7 @@ impl 道具と保存先の指定 {
         &self.道具の種類
     }
 
-    pub(crate) fn 保存先(&self) -> &置き場からの相対パスの表記 {
+    pub(crate) fn 保存先(&self) -> &プロジェクトフォルダーからの相対パスの表記 {
         &self.保存先
     }
 }

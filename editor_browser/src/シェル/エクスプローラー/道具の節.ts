@@ -1,10 +1,10 @@
 import { button, div, LV2HtmlComponentBase, 配線ポート, type DivC, type I配線可能 } from 'sengen-ui'
-import type { 置き場からの相対パスの表記, 道具の保存先List } from '../../生成/Webの契約.ts'
+import type { プロジェクトフォルダーからの相対パスの表記, 道具の保存先List } from '../../生成/Webの契約.ts'
 import { ボタンのクラス } from '../道具のページの契約/index.ts'
 import { 案内のクラス, 小見出しのクラス, 道具の節のクラス, 保存先のボタンのクラス } from './style.css.ts'
 
 export interface I道具の節配線 {
-    on開く(保存先: 置き場からの相対パスの表記): void
+    on開く(保存先: プロジェクトフォルダーからの相対パスの表記): void
 }
 
 // 道具の節とは、1つの道具の保存先を並べた、エクスプローラーの区切りのことである。ページの無い道具も保存先を出し、見出しで示す。

@@ -1,4 +1,4 @@
-//! 自動保存のファイルをこの起動が消せるかの区別。置き場の排他とは別の値である。
+//! 自動保存のファイルをこの起動が消せるかの区別。プロジェクトフォルダーの排他とは別の値である。
 use blitz_design::{MValueObject, M不変Data};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

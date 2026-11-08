@@ -1,11 +1,11 @@
 import { div, LV2HtmlComponentBase, textInput, 配線ポート, type DivC, type I配線可能 } from 'sengen-ui'
-import type { 拡張子の表記, 置き場からの相対パスの表記 } from '../../生成/Webの契約.ts'
+import type { 拡張子の表記, プロジェクトフォルダーからの相対パスの表記 } from '../../生成/Webの契約.ts'
 import { 入力欄のクラス, 押せるボタン } from '../道具のページの契約/index.ts'
 import { フォームのクラス, 小見出しのクラス } from './style.css.ts'
 import { 保存先の表記 } from './保存先の表記.ts'
 
 export interface I名前を付けて保存するフォーム配線 {
-    on保存する(保存先: 置き場からの相対パスの表記): void
+    on保存する(保存先: プロジェクトフォルダーからの相対パスの表記): void
 }
 
 // 名前を付けて保存するフォームとは、選んでいるファイルの新しい保存先の名前を打って、その名前で保存する入力のことである。拡張子は、選んでいるファイルの道具の拡張子になる。

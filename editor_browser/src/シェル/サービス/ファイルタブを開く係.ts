@@ -1,4 +1,4 @@
-import type { 基準, 置き場からの相対パスの表記, 道具の種類の名前 } from '../../生成/Webの契約.ts'
+import type { 基準, プロジェクトフォルダーからの相対パスの表記, 道具の種類の名前 } from '../../生成/Webの契約.ts'
 import type { Web通信, 通信の結果 } from '../../通信/index.ts'
 import { ファイルタブ } from '../モデル/ファイルタブ.ts'
 import type { シェルのモデル } from '../モデル/シェルのモデル.ts'
@@ -12,12 +12,12 @@ export class ファイルタブを開く係 {
         private readonly モデル: シェルのモデル,
     ) {}
 
-    async 開く(道具: 道具の種類の名前, 保存先: 置き場からの相対パスの表記): Promise<void> {
+    async 開く(道具: 道具の種類の名前, 保存先: プロジェクトフォルダーからの相対パスの表記): Promise<void> {
         if (!this.ページがあるか確かめる(道具)) return
         await this.取り込む(`「${保存先}」を開くこと`, await this.通信.開く({ 道具の種類: 道具, 保存先 }))
     }
 
-    async 新しく作る(道具: 道具の種類の名前, 保存先: 置き場からの相対パスの表記): Promise<void> {
+    async 新しく作る(道具: 道具の種類の名前, 保存先: プロジェクトフォルダーからの相対パスの表記): Promise<void> {
         if (!this.ページがあるか確かめる(道具)) return
         await this.取り込む(`「${保存先}」を新しく作ること`, await this.通信.新しく作る({ 道具の種類: 道具, 保存先 }))
     }

@@ -1,5 +1,5 @@
 //! 基準と新しい保存先を運ぶ要求。
-use crate::{基準, 置き場からの相対パスの表記};
+use crate::{プロジェクトフォルダーからの相対パスの表記, 基準};
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
@@ -8,13 +8,13 @@ use serde::{Deserialize, Serialize};
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 名前を付けて保存する要求 {
     基準: 基準,
-    保存先: 置き場からの相対パスの表記,
+    保存先: プロジェクトフォルダーからの相対パスの表記,
 }
 impl M不変Data for 名前を付けて保存する要求 {}
 impl MValueObject for 名前を付けて保存する要求 {}
 impl 名前を付けて保存する要求 {
     /// 基準と新しい保存先から作る。
-    pub fn new(基準: 基準, 保存先: 置き場からの相対パスの表記) -> Self {
+    pub fn new(基準: 基準, 保存先: プロジェクトフォルダーからの相対パスの表記) -> Self {
         Self { 基準, 保存先 }
     }
     /// 照合する基準。
@@ -22,7 +22,7 @@ impl 名前を付けて保存する要求 {
         &self.基準
     }
     /// 新しい保存先。
-    pub fn 保存先(&self) -> &置き場からの相対パスの表記 {
+    pub fn 保存先(&self) -> &プロジェクトフォルダーからの相対パスの表記 {
         &self.保存先
     }
 }
