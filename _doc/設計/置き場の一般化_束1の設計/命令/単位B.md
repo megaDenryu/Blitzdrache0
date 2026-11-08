@@ -9,7 +9,7 @@
 3. `C:/devs/Blitzdrache0/CLAUDE.md` と、それが指す `.claude/リポジトリ固有の事情/兵士.md`
 4. `C:/devs/Blitzdrache0/.claude/規約/命名と語彙.md` の「命名」の節
 5. `~/.claude/規約/文章と語.md` の「文章規範」の節
-6. `~/.claude/規約/コード/分割とコメント.md` のコメントの書き方の節
+6. `~/.claude/規約/コード/分割とコメント.md` の「コメント」の節
 
 ## 範囲
 
