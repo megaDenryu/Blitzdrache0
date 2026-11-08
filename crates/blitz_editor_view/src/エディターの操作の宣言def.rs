@@ -2,8 +2,8 @@
 use crate::{保存キー, 押せる条件, 操作の区分, 操作の表示の文言, 画面から求めた操作, 近道の組, 道具のパネル};
 use blitz_design::{MValueObject, M不変Data};
 use std::borrow::Cow;
-#[path = "エディターの操作の宣言def/ヘルプとメニューの条件.rs"]
-mod ヘルプとメニューの条件;
+#[path = "エディターの操作の宣言def/すべての機能とツールバーの条件.rs"]
+mod すべての機能とツールバーの条件;
 #[path = "エディターの操作の宣言def/操作の固定の表記def.rs"]
 mod 操作の固定の表記def;
 use 操作の固定の表記def::操作の固定の表記;
