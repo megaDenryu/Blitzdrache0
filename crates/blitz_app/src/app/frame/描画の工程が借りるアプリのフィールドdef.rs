@@ -8,7 +8,7 @@ use blitz_render::{UI描画データ, クリアカラー};
 
 use super::描画の計測つまみ;
 use crate::app::ゲームのウインドウdef::ゲームのウインドウ;
-use crate::app::時間帯::段差走査の有無;
+use crate::app::時刻と天空::段差走査の有無;
 use crate::app::検収の観測def::{uiだけの描画との交互の判定, 検収の観測};
 use crate::app::検収の起動設定def::検収の起動設定;
 use crate::app::自己操作の配線def::自己操作の配線;

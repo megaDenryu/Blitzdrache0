@@ -14,7 +14,7 @@ mod 書き出しの経路;
 pub(in crate::app) use route::{時間再構成の観測の局面, 検収の経路};
 
 use super::報告要求def::報告要求;
-use super::時間帯::撮影の有無;
+use super::時刻と天空::撮影の有無;
 use crate::cli::{フレームダンプ指定, 読み戻し検収起動設定, 起動モード};
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;

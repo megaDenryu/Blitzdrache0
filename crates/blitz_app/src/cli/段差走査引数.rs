@@ -9,7 +9,7 @@ use std::slice::Iter;
 
 use super::値の引数::try_次の値を読む;
 use super::{実行の指定の解析Error, 起動モード};
-use crate::app::時間帯::段差走査の指定;
+use crate::app::時刻と天空::段差走査の指定;
 
 /// 引数名で範囲と対照を分ける。どちらも起動モードを返すため、値の読み方だけが違う。
 pub(super) fn try_引数を処理する(引数: &mut Iter<String>, 引数名: &str) -> Result<起動モード, 実行の指定の解析Error> {

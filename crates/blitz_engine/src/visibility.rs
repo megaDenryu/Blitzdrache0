@@ -6,7 +6,6 @@
 //! 判定は保守的である。誤って描くこと(偽陽性)は許すが、誤って消すこと(偽陰性)は許さない。
 //! 参照: `_doc/設計/植生インスタンスと物量計測.md`「可視判定」「個体別LOD」
 
-mod band_visibility_mode;
 mod count;
 mod error;
 mod frustum;
@@ -46,8 +45,9 @@ mod 詳細段別の受け皿;
 mod 距離区分別の光空間直方体def;
 #[path = "visibility/距離区分別の判定def.rs"]
 mod 距離区分別の判定def;
+#[path = "visibility/距離区分別の可視判定def.rs"]
+mod 距離区分別の可視判定def;
 
-pub use band_visibility_mode::距離区分別の可視判定;
 pub use count::可視判定計数;
 pub use error::可視判定材料の生成Error;
 pub use frustum::視錐台;
@@ -60,3 +60,4 @@ pub use 可視判定と詳細段の選択::{個体選択材料, 詳細段選択�
 pub use 影の視距離def::影の視距離;
 pub use 群可視材料def::群可視材料;
 pub use 距離区分別の光空間直方体def::距離区分別の光空間直方体;
+pub use 距離区分別の可視判定def::距離区分別の可視判定;

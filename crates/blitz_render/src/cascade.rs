@@ -1,7 +1,7 @@
 //! 多段影(CSM)の数学。カメラ視錐台を距離区分へ分け、距離区分ごとに光空間の正射影を組み立てる。
 //! ここにあるのは純粋な計算だけであり、Vulkanの資源も描画の順序も知らない。
 //! ashに触れないため、平坦な再エクスポートへ混ぜずモジュールごと公開し、型を`cascade::`で辿れるようにする。
-//! 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「多段シャドウ(CSM)」
+//! 参照: `_doc/設計/空と日照と遠距離シャドウ.md`「多段シャドウ(CSM)」
 
 mod band;
 mod blend;
@@ -19,8 +19,8 @@ pub(crate) mod split;
 mod 多段def;
 #[path = "cascade/奥行きの範囲def.rs"]
 pub(crate) mod 奥行きの範囲def;
-#[path = "cascade/平行投影の奥行きの帯def.rs"]
-mod 平行投影の奥行きの帯def;
+#[path = "cascade/平行投影の中央の奥行き範囲def.rs"]
+mod 平行投影の中央の奥行き範囲def;
 #[path = "cascade/平行投影の視野の直方体def.rs"]
 mod 平行投影の視野の直方体def;
 #[path = "cascade/平行投影への対応def.rs"]

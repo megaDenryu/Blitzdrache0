@@ -3,7 +3,7 @@
 // 動きベクトルの材料もこの頂点段が作る。書くのは空パスだけであり、空中遠近の合成は色だけを書く。
 // 定数そのものは`sky_pass_uniform.slang`(空専用の値)と`view_uniform.slang`(カメラ相対位置)が宣言する。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
-// 参照: `_doc/設計/空と時間帯と遠距離シャドウ.md`「空パスの配置」
+// 参照: `_doc/設計/空と日照と遠距離シャドウ.md`「空パスの配置」
 
 import motion_vector;
 import sky_pass_uniform;

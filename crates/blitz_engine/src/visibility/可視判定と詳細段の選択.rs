@@ -13,7 +13,6 @@
 
 use blitz_math::{カメラ相対位置, メートル};
 
-use super::band_visibility_mode::距離区分別の可視判定;
 use super::count::可視判定計数;
 use super::selector::可視個体と段の選別係;
 use super::カメラからの距離::{カメラからの距離, 基点にする};
@@ -21,6 +20,7 @@ use super::パス判定def::{パス判定, 可視判定方式, 平行移動す�
 use super::可視パス集合def::可視パス集合;
 use super::群可視材料def::群可視材料;
 use super::距離区分別の判定def::距離区分別の判定;
+use super::距離区分別の可視判定def::距離区分別の可視判定;
 use crate::{個体詳細段状態, 個体詳細段選択設定};
 
 /// そのフレームに個体の段をどう決めるか。

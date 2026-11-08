@@ -48,7 +48,7 @@ pub(super) const 接点一覧: [接点; 11] = [
     接点 {
         契約: &カメラ深度,
         項目: "空中遠近の視錐台の端点",
-        パス: "crates/blitz_appearance/src/時間帯と大気/視錐台の向きと最遠距離def.rs",
+        パス: "crates/blitz_appearance/src/時刻と天空と大気/視錐台の向きと最遠距離def.rs",
         期待する文字列: "const 遠面の深度: f32 = 0.0; const 近面の深度: f32 = 1.0;",
     },
     接点 {

@@ -17,7 +17,7 @@ pub(crate) struct 報告要求 {
     pub(crate) 大気のベイク済み画像生成パス数: bool, // --report-atmosphere-passes。フレームごとの生成パス本数を出す
     pub(crate) gpuメモリ: bool,                      // --report-memory。Vulkan専用メモリの確保数と用途別量を出す
     pub(crate) 描画発行: bool,                       // --report-draw-issue。最終フレームのパス別描画発行数を出す
-    pub(crate) キャスター距離分布: bool,             // --report-caster-distance。最終フレームのキャスター候補の距離帯別分布を出す
+    pub(crate) キャスター距離分布: bool,             // --report-caster-distance。最終フレームのキャスター候補の距離階級別分布を出す
     pub(crate) 実表示時間: bool,                     // --report-display-timing。提示待機で測った実表示間隔を出す
     pub(crate) ストリーミング要約: bool,             // --report-streaming-summary。ストリーミング無効時も指定の有無を保つ
 }
