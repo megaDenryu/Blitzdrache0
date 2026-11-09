@@ -10,6 +10,9 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{ファイルの拡張子, 保存先};
 use rfd::{FileDialog, MessageButtons, MessageDialog, MessageDialogResult, MessageLevel};
 
+#[path = "ファイルの選び方def/新しいプロジェクトの問い.rs"]
+mod 新しいプロジェクトの問い;
+
 #[path = "ファイルの選び方def/ダイアログへの決め打ちの答えdef.rs"]
 mod ダイアログへの決め打ちの答えdef;
 #[path = "ファイルの選び方def/プロジェクトフォルダーの選び方def.rs"]

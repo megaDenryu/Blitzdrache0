@@ -9,6 +9,9 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "ブリッツランチャーの画面def.rs"]
+pub mod ブリッツランチャーの画面def;
+
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;

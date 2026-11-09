@@ -13,6 +13,11 @@
 #![forbid(unsafe_code)]
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[path = "ブリッツランチャーdef.rs"]
+mod ブリッツランチャーdef;
+#[path = "osの既定の画面で開く.rs"]
+mod osの既定の画面で開く;
+
 // 開発中のビルドで、エンジンをエンジンの共有DLLから使うために、リンクを強いる宣言である。
 // 使わない依存を rustc はリンクしないため、この1行が無いと共有DLLの側に寄らない。
 #[cfg(feature = "試遊")]

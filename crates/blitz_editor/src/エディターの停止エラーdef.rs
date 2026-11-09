@@ -9,6 +9,8 @@ use super::エディターの起動エラーdef::エディターの起動Error;
 #[derive(Debug, Error)]
 pub(crate) enum エディターの停止Error {
     #[error(transparent)]
+    ランチャーが失敗した(#[from] crate::ブリッツランチャーdef::ランチャーError),
+    #[error(transparent)]
     開けなかった(#[from] エディターの起動Error),
     #[error(transparent)]
     描画が失敗した(#[from] エディターの描画Error),

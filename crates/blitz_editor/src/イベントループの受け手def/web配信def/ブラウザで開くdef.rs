@@ -4,19 +4,10 @@
 //! 切り出した根拠は、呼び出し連鎖の中の独立した工程であること(`.claude/規約/コード/分割.md`「切り出しの根拠義務」の5)である。受け取るものは起動し直せるゲートウェイであり、返すものは開けなかったときのお知らせ欄へ出す失敗である。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md`「単位の分け方」の U4。
 
-use std::process::Command;
-
 use blitz_editor_gateway::配信のURL;
 
 use super::起動し直せるゲートウェイdef::起動し直せるゲートウェイ;
 use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
-
-#[cfg(windows)]
-const ブラウザを開く命令: &str = "explorer.exe";
-#[cfg(target_os = "macos")]
-const ブラウザを開く命令: &str = "open";
-#[cfg(all(not(windows), not(target_os = "macos")))]
-const ブラウザを開く命令: &str = "xdg-open";
 
 /// 動いているゲートウェイの配信の URL を、OS の既定のブラウザで開く。開けなかったこと(ゲートウェイが動いていないことを含む)は、お知らせ欄へ出す失敗で返す。
 pub(super) fn ゲートウェイの配信のurlを開く(ゲートウェイ: &起動し直せるゲートウェイ) -> Option<お知らせ欄へ出す失敗> {
@@ -28,5 +19,5 @@ pub(super) fn ゲートウェイの配信のurlを開く(ゲートウェイ: &�
 
 // 配信の URL を OS の既定のブラウザで開く命令を起動する。命令を起動できなければ理由を返す。
 fn try_既定のブラウザで開く(配信のurl: &配信のURL) -> std::io::Result<()> {
-    Command::new(ブラウザを開く命令).arg(配信のurl.to_string()).spawn().map(|_| ())
+    crate::osの既定の画面で開く::try_開く(配信のurl.to_string())
 }
