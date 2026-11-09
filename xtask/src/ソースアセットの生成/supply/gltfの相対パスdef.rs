@@ -20,9 +20,9 @@ const 揃える前の区切り: char = '\\';
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 #[repr(transparent)]
-pub(crate) struct gltfの相対パス(PathBuf);
+pub(crate) struct Gltfの相対パス(PathBuf);
 
-impl gltfの相対パス {
+impl Gltfの相対パス {
     /// 前置きを落とせない文字列はそのまま収める。落とせないのは走査の起点の外を指す文字列だけであり、
     /// 落とせなかったことを黙って捨てると、そのglTFが写しから消えて食い違いを見逃す。
     pub(super) fn from走査の起点からの相対(走査の起点: &絶対ディレクトリパス, 絶対のパス: &絶対ファイルパス) -> Self {
