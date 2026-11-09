@@ -10,13 +10,19 @@ use std::collections::HashMap;
 
 use ash::vk;
 
-use super::パス時間の直近の標本def::パス時間の直近の標本;
 use super::パスのクエリの対応;
+use super::パス時間の直近の標本def::パス時間の直近の標本;
 use super::フレーム別の標本def::フレーム別の記録;
 use super::合成区間の宣言def::{self, 合成区間の宣言};
 
 pub(super) fn 読み取る(
-    device: &ash::Device, pool: vk::QueryPool, マッピング: &[パスのクエリの対応], タイムスタンプ周期ns: f32, 合成区間一覧: &[合成区間の宣言], パスごとの直近の標本map: &mut HashMap<&'static str, パス時間の直近の標本>, フレーム別: &mut フレーム別の記録
+    device: &ash::Device,
+    pool: vk::QueryPool,
+    マッピング: &[パスのクエリの対応],
+    タイムスタンプ周期ns: f32,
+    合成区間一覧: &[合成区間の宣言],
+    パスごとの直近の標本map: &mut HashMap<&'static str, パス時間の直近の標本>,
+    フレーム別: &mut フレーム別の記録,
 ) {
     let 読み値一覧: Vec<(&'static str, Option<f64>)> = マッピング.iter().map(|対応| (対応.パス名(), 一組を読み取る(device, pool, 対応.クエリの組の開始添字(), タイムスタンプ周期ns))).collect();
     let フレーム内の合計 = フレーム内で合算する(&読み値一覧);

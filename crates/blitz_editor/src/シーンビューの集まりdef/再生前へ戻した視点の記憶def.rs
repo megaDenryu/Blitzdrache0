@@ -3,8 +3,8 @@
 
 use super::シーンビューが映す地面def::シーンビューが映す地面;
 use super::再生前のシーンビューの視点def::再生前のシーンビューの視点;
-use crate::開いているシーンビューの管理def::開いているシーンビューの管理;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
+use crate::開いているシーンビューの管理def::開いているシーンビューの管理;
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_chunk_editing_view::地面の表示Error;
 use blitz_editor_view::シーンビューの番号;

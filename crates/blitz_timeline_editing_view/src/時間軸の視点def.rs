@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_timeline::タイムラインの時刻;
 
 use crate::フリックと倍精度の変換::{toフリック数, to倍精度の小数};
-use crate::時刻の計算::{calc時刻の減算, calc時刻の加算};
+use crate::時刻の計算::{calc時刻の加算, calc時刻の減算};
 
 /// 1秒あたりの論理画素の既定の値。
 const 既定の毎秒の画素: f64 = 100.0;

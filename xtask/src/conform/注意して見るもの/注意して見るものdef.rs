@@ -4,9 +4,9 @@
 use std::fmt;
 
 use super::並び順の鍵def::並び順の鍵;
+use super::参照先のない記録def::参照先のない記録;
 use super::型の分量の注意def::型の分量の注意;
 use super::行数の注意def::行数の注意;
-use super::参照先のない記録def::参照先のない記録;
 use crate::conform::記録の状態def::記録の状態;
 
 pub enum 注意して見るもの {

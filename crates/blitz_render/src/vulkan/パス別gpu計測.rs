@@ -7,8 +7,6 @@
 
 #[path = "パス別gpu計測/create.rs"]
 mod create;
-#[path = "パス別gpu計測/パス時間の直近の標本def.rs"]
-mod パス時間の直近の標本def;
 #[path = "パス別gpu計測/readback.rs"]
 mod readback;
 #[path = "パス別gpu計測/クエリプールdef.rs"]
@@ -19,6 +17,8 @@ mod パスのクエリの割り当てdef;
 mod パスのクエリの対応def;
 #[path = "パス別gpu計測/パス別gpu計測def.rs"]
 mod パス別gpu計測def;
+#[path = "パス別gpu計測/パス時間の直近の標本def.rs"]
+mod パス時間の直近の標本def;
 #[path = "パス別gpu計測/フレームのgpu時間の標本def.rs"]
 mod フレームのgpu時間の標本def;
 #[path = "パス別gpu計測/フレームのgpu時間の記録def.rs"]

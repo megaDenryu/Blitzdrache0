@@ -4,11 +4,11 @@ use std::collections::HashMap;
 
 use ash::vk;
 
-use super::パス時間の直近の標本def::パス時間の直近の標本;
 use super::readback;
 use super::クエリプールdef::{フレームの始まりのクエリの添字, 積み始めに書く計測のクエリ};
 use super::パスのクエリの割り当てdef::積んだパスのクエリ;
 use super::パスのクエリの対応def::パスのクエリの対応;
+use super::パス時間の直近の標本def::パス時間の直近の標本;
 use super::フレームのgpu時間の標本def::{フレームのGPU時間の読み出し, 共有の焼き上げの有無};
 use super::フレームのgpu時間の記録def::フレームのGPU時間の記録;
 use super::フレーム別の標本def::フレーム別の記録;

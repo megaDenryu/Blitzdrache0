@@ -6,7 +6,7 @@
 //! 実行時の分岐でなく別のシェーダーにする(参照: `_doc/設計/マルチマテリアルと材質境界.md`「材質の3軸」)。
 
 use crate::vulkan::材質変種::材質変種キー;
-use crate::シェーダーの組::{シェーダーError, シェーダー};
+use crate::シェーダーの組::{シェーダー, シェーダーError};
 
 #[derive(Debug, Clone)]
 pub(crate) struct 材質変種別の画素段 {

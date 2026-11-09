@@ -10,7 +10,7 @@ use std::collections::HashSet;
 
 use super::判定の閾値def::判定の閾値;
 use super::判定付きの数def::判定付きの数;
-use super::注意して見るもの::{注意して見るもの, 注意して見るものList, 行数の注意, 参照先のない記録};
+use super::注意して見るもの::{参照先のない記録, 注意して見るもの, 注意して見るものList, 行数の注意};
 use super::経過観察の記録::{行数の記録, 行数の記録List};
 use super::行数::行数の計測;
 use super::行数の記録の区分def::行数の記録の区分;
