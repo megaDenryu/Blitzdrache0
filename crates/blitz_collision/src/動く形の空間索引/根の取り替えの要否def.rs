@@ -6,6 +6,7 @@
 
 use super::node::動く形の木のノードの位置;
 
+#[must_use]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 根の取り替えの要否 {
     不要,
