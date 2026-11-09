@@ -1,11 +1,11 @@
-//! コマンド型のダミーの道具の準備。編集ファイルは整数List(`数Listtest準備`)であり、このファイルは、その道具の通信の変換と層3のファイルの種類を持つ。
+//! コマンド型のダミーの道具の準備。編集ファイルは整数List(`数listtest準備`)であり、このファイルは、その道具の通信の変換と層3のファイルの種類を持つ。
 //! 道具の通信の変換の trait と層3のファイルの種類の形が、コマンド型の道具で実装できることを確かめるための最小の道具である。製品のコードには入らない。
 #![allow(clippy::unwrap_used)]
 
 use blitz_editor_core::{ファイルの拡張子, ファイルの種類, ファイルの種類の名前, 操作の名前};
 use serde::Deserialize;
 
-use super::数Listtest準備::{数List, 数Listのコマンド};
+use super::数listtest準備::{数List, 数Listのコマンド};
 use crate::{道具の種類の名前, 道具の通信の変換};
 
 pub(crate) const 拡張子: ファイルの拡張子 = ファイルの拡張子::new("dummycmd");
