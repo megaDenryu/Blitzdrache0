@@ -34,8 +34,8 @@ mod 一フレームの描画;
 mod 任意入力の材料;
 #[path = "renderer/借りたuiテクスチャdef.rs"]
 mod 借りたuiテクスチャdef;
-#[path = "renderer/借りた視点ごとの描画資源置き場def.rs"]
-mod 借りた視点ごとの描画資源置き場def;
+#[path = "renderer/借りた視点ごとの描画資源格納先def.rs"]
+mod 借りた視点ごとの描画資源格納先def;
 #[path = "renderer/全視点で共有する描画資源def.rs"]
 mod 全視点で共有する描画資源def;
 #[path = "renderer/出どころを名指したレンダラーdef.rs"]
@@ -50,8 +50,8 @@ mod 描画の計測def;
 mod 描画先構成def;
 #[path = "renderer/描画対象の書き換えの受け取り.rs"]
 mod 描画対象の書き換えの受け取り;
-#[path = "renderer/描画束置き場def.rs"]
-pub(crate) mod 描画束置き場def;
+#[path = "renderer/描画束一覧def.rs"]
+pub(crate) mod 描画束一覧def;
 #[path = "renderer/描画段階資源def.rs"]
 mod 描画段階資源def;
 #[path = "renderer/描画発行内訳def.rs"]
@@ -64,8 +64,8 @@ mod 検収用注入レンダラーdef;
 mod 検収用読み戻しレンダラーdef;
 #[path = "renderer/視点ごとの描画資源def.rs"]
 mod 視点ごとの描画資源def;
-#[path = "renderer/視点ごとの描画資源置き場def.rs"]
-mod 視点ごとの描画資源置き場def;
+#[path = "renderer/視点ごとの描画資源格納先def.rs"]
+mod 視点ごとの描画資源格納先def;
 #[path = "renderer/視点ごとの描画資源の表def.rs"]
 mod 視点ごとの描画資源の表def;
 #[path = "renderer/読み戻すフレームのバッファdef.rs"]
@@ -80,11 +80,11 @@ use シーンの描画寸法の中間画像def::シーンの描画寸法の中�
 pub use レンダラーdef::レンダラー;
 pub use レンダラーの観測def::レンダラーの観測;
 pub use 借りたuiテクスチャdef::借りたUIテクスチャ;
-pub use 借りた視点ごとの描画資源置き場def::借りた視点ごとの描画資源置き場;
+pub use 借りた視点ごとの描画資源格納先def::借りた視点ごとの描画資源格納先;
 pub use 出どころを名指したレンダラーdef::出どころを名指したレンダラー;
 pub use 描画の計測def::{CPU区間時間, 大気のベイク済み画像生成パス数の記録, 描画の計測, 暖機の状態, 間接照明生成パス数の記録};
 use 描画先構成def::描画先構成;
-pub use 描画束置き場def::描画束と材質の世代;
+pub use 描画束一覧def::描画束と材質の世代;
 pub use 描画発行内訳def::{パス別描画発行, 描画発行内訳, 段別個体数, 点光源の影の記録内訳, 記録側の計数};
 pub use 検収用注入レンダラーdef::検収用注入レンダラー;
 pub use 検収用読み戻しレンダラーdef::検収用読み戻しレンダラー;

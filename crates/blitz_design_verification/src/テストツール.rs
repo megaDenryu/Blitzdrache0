@@ -1,4 +1,4 @@
-//! blitz_design_verificationの回帰テストの置き場。
+//! blitz_design_verificationの回帰テスト。
 //!
 //! 回帰テストは、`lib.rs` が `pub use` で公開した項目と、その項目の公開のメソッドと公開のトレイトだけを、次の境界として通す。クレートの中の私有の項目を境界として宣言しない。
 //!

@@ -69,11 +69,11 @@ fn モジュールの名前(行: &str) -> Option<&str> {
 
 /// 宣言が取り込むファイルの表記。パスの指定は宣言したファイルのディレクトリからの相対であり、指定が無ければ、`lib.rs`・`main.rs`・`mod.rs` は同じディレクトリの `名前.rs` を、それ以外は自分の名前のディレクトリの下の `名前.rs` を取り込む。
 fn 取り込む先(宣言した側: &Path, 名前: &str, パスの指定: Option<&str>) -> PathBuf {
-    let 置き場 = 宣言した側.parent().unwrap_or(Path::new(""));
+    let 親ディレクトリ = 宣言した側.parent().unwrap_or(Path::new(""));
     match (パスの指定, 宣言した側.file_name().and_then(|ファイル名| ファイル名.to_str())) {
-        (Some(指定), _) => 字句で正規化する(&置き場.join(指定)),
-        (None, Some("lib.rs" | "main.rs" | "mod.rs")) => 置き場.join(名前).with_extension("rs"),
-        (None, _) => 置き場.join(宣言した側.file_stem().unwrap_or_default()).join(名前).with_extension("rs"),
+        (Some(指定), _) => 字句で正規化する(&親ディレクトリ.join(指定)),
+        (None, Some("lib.rs" | "main.rs" | "mod.rs")) => 親ディレクトリ.join(名前).with_extension("rs"),
+        (None, _) => 親ディレクトリ.join(宣言した側.file_stem().unwrap_or_default()).join(名前).with_extension("rs"),
     }
 }
 

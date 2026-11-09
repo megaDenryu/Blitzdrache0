@@ -10,9 +10,9 @@ use super::描画段階の発行;
 use super::{作業領域更新入力, 描画発行受け皿};
 use crate::draw_bundle_id::{描画対象の添字, 描画束の中の対象};
 use crate::error::{フレーム入力不一致Error, レンダラーError};
-use crate::renderer::描画束置き場def::シーン描画資源def::チャンク描画資源def::{チャンク描画資源, 対象のディスクリプタ選択};
-use crate::renderer::描画束置き場def::シーン描画資源def::描画対象資源def::描画対象資源;
-use crate::renderer::描画束置き場def::シーン描画資源def::束の可視id列def::束の可視ID列;
+use crate::renderer::描画束一覧def::シーン描画資源def::チャンク描画資源def::{チャンク描画資源, 対象のディスクリプタ選択};
+use crate::renderer::描画束一覧def::シーン描画資源def::描画対象資源def::描画対象資源;
+use crate::renderer::描画束一覧def::シーン描画資源def::束の可視id列def::束の可視ID列;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 use crate::フレーム描画入力def::プリミティブ描画発行;
 use crate::可視個体の選別::段別描画範囲;
@@ -24,7 +24,7 @@ use blitz_math::カメラ相対位置;
 /// `可視id列`はその視点のその束の可視ID列であり、`ディスクリプタ選択`もその可視ID列を結んだセットから選ぶ。
 /// `プリミティブ発行`はこの描画対象が全詳細段にわたって描くプリミティブの並びであり、段ごとの絞り込みは
 /// 発行を積む工程が行う。
-pub(in crate::renderer::描画束置き場def::シーン描画資源def) struct 描画対象の材料<'a> {
+pub(in crate::renderer::描画束一覧def::シーン描画資源def) struct 描画対象の材料<'a> {
     pub(super) 入力: &'a 作業領域更新入力<'a>,
     pub(super) 対象: 描画束の中の対象,
     pub(super) 影の出し方: crate::描画束の影の出し方,
@@ -37,7 +37,7 @@ pub(in crate::renderer::描画束置き場def::シーン描画資源def) struct 
 
 impl<'a> 描画対象の材料<'a> {
     /// 束と束の中の添字から材料を組む。プリミティブ発行がこの対象を持たないなら、描くインデックス区間を決められないため型付きエラーにする。
-    pub(in crate::renderer::描画束置き場def::シーン描画資源def) fn try_new(
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_new(
         入力: &'a 作業領域更新入力<'a>,
         チャンク: &'a チャンク描画資源,
         対象添字: usize,
@@ -72,7 +72,7 @@ impl<'a> 描画対象の材料<'a> {
 }
 
 /// 1つの視点の作業領域へ、この描画対象の発行を積む。その視点の可視個体選択を持つ対象は、その視点の可視ID列を書いてから段ごとに積む。
-pub(in crate::renderer::描画束置き場def::シーン描画資源def) fn try_積む(材料: &描画対象の材料<'_>, 受け皿: &mut 描画発行受け皿<'_>) -> Result<(), レンダラーError> {
+pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_積む(材料: &描画対象の材料<'_>, 受け皿: &mut 描画発行受け皿<'_>) -> Result<(), レンダラーError> {
     let 相対の基準原点 = カメラ相対の基準原点::from相対位置(材料.try_calc基準原点のカメラ相対位置()?);
     受け皿.集計.対象の個体数を加える(u64::from(材料.資源.個体数()));
     let Some(計画) = 材料.入力.可視個体選択一覧.参照する(材料.対象.描画束の番号(), 材料.対象.描画対象の添字().並び順を返す()) else {

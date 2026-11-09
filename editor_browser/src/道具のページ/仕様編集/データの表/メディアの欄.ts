@@ -5,7 +5,7 @@ import { 文字の欄 } from '../文字の欄/文字の欄.ts'
 import type { 仕様編集の操作係 } from '../操作/仕様編集の操作係.ts'
 import type { 仕様編集のページの状態 } from '../ページの状態/index.ts'
 import type { メディア種別 } from '../編集モデル/メディア種別.ts'
-import { メディアの音声置き場 } from './メディアの音声置き場.ts'
+import { メディアの音声表示 } from './メディアの音声表示.ts'
 import { メディアの見本, type Iメディアの見本の受け手 } from './メディアの見本.ts'
 import { メディアの欄のクラス } from './style.css.ts'
 
@@ -14,7 +14,7 @@ import { メディアの欄のクラス } from './style.css.ts'
 export class メディアの欄 extends DivC implements Iメディアの見本の受け手 {
     private readonly 見本: メディアの見本
     private readonly 入力: 文字の欄
-    private readonly 音声 = new メディアの音声置き場()
+    private readonly 音声 = new メディアの音声表示()
     private 値の今 = ''
 
     constructor(

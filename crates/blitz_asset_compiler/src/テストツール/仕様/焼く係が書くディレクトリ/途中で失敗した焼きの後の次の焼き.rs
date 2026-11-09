@@ -7,7 +7,7 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::地形の世界test準備::{地形の世界のソースを書く, 地形の世界を焼く};
-use crate::テストツール::テスト置き場test準備::作り直す;
+use crate::テストツール::テストディレクトリtest準備::作り直す;
 use crate::{ソースルート, 地表層テクスチャ集の焼き方, 地表材質の層割当};
 
 #[test]

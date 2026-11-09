@@ -9,9 +9,9 @@
 //! 直し漏れた入口だけが静かに壊れる。
 //!
 //! 誤りの型は`error`、読み戻した絵は`読み戻し画像def`、明るさの圧縮を通す前の絵は`圧縮前のhdr画像def`、
-//! その置き場は`読み戻し置き場def`、
+//! その出力先は`読み戻し先def`、
 //! 書き出された寸法の読み取りは`読み戻しの寸法`、報告の1行と区画は`報告の行def`と`報告の区画def`、
-//! アプリが読む実行時形式置き場は`実行時アセットルートdef`、アプリの終了時報告は`終了時報告def`、
+//! アプリが読む実行時形式フォルダーは`実行時アセットルートdef`、アプリの終了時報告は`終了時報告def`、
 //! 起こし方の文字列は`アプリの起こし方def`、1回ぶんの起動の組み立てと実行は`アプリの起動def`、
 //! 起動へ渡すシーンは`検収シーン名def`、枚数は`描画フレーム数def`、それらと選択肢を束ねた指定は`アプリの起動指定def`、
 //! 判定を名指す名前とその名前が課す比べは`判定の名前def`が、判定が比べる値は`判定が比べる値def`が、
@@ -34,8 +34,8 @@ mod 世界を読ませて報告を採る実行環境def;
 #[path = "acceptance/予約済みの選択肢.rs"]
 mod 予約済みの選択肢;
 #[cfg(test)]
-#[path = "acceptance/出力置き場test準備.rs"]
-pub(crate) mod 出力置き場test準備;
+#[path = "acceptance/出力先test準備.rs"]
+pub(crate) mod 出力先test準備;
 #[path = "acceptance/判定が比べる値def.rs"]
 mod 判定が比べる値def;
 #[path = "acceptance/判定の名前def.rs"]
@@ -74,8 +74,8 @@ mod 終了時報告def;
 mod 読み戻しの寸法;
 #[path = "acceptance/読み戻し画像def.rs"]
 mod 読み戻し画像def;
-#[path = "acceptance/読み戻し置き場def.rs"]
-pub(crate) mod 読み戻し置き場def;
+#[path = "acceptance/読み戻し先def.rs"]
+pub(crate) mod 読み戻し先def;
 
 pub use error::{判定Error, 判定ErrorKind, 検収Error};
 pub use アプリの起こし方def::アプリの起こし方;

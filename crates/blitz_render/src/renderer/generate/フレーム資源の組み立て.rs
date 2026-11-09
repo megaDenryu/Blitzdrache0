@@ -16,7 +16,7 @@ use super::フレーム資源::フレーム資源;
 use crate::error::レンダラーError;
 use crate::renderer::フレーム進行def::フレーム進行;
 use crate::renderer::描画先構成;
-use crate::renderer::描画束置き場def::描画対象に付けたスキンと布;
+use crate::renderer::描画束一覧def::描画対象に付けたスキンと布;
 use crate::renderer::描画段階資源def::{描画段階資源, 描画段階資源の生成要求};
 use crate::renderer::視点ごとの描画資源の表def::視点ごとの描画資源の生成材料;
 use crate::vulkan;

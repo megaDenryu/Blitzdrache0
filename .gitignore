@@ -29,10 +29,10 @@ target-agent*/
 # vscode-lsp-mcpのポート番号もワークツリーごとに異なるローカル環境設定であり、コミットしない
 .vscode/settings.json
 
-# Blender が生成スクリプトの共通モジュールを読むときに作るバイトコード置き場。成果物ではない。
+# Blender が生成スクリプトの共通モジュールを読むときに作るバイトコードフォルダー。成果物ではない。
 __pycache__/
 
-# Codex の報告と依頼文の一時置き場(PR のマージの後に将軍が消す。CLAUDE.md「ツールとドキュメントの配置」)
+# Codex の報告と依頼文の一時フォルダー(PR のマージの後に将軍が消す。CLAUDE.md「ツールとドキュメントの配置」)
 _codex/
 
 # ブラウザのページが使う型の TypeScript。Rust の型から cargo xtask browser-contract-export が書く生成物であり、

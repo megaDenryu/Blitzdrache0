@@ -1,7 +1,7 @@
 //! ビルドの環境: 開発中のビルドを組む前に、親のプロセスの環境に、子の cargo の rustc の指定か出力先を食い違わせる環境変数が残っていないかを調べた結果。
 //!
 //! 開発中のビルドは `RUSTFLAGS` で `-C prefer-dynamic -C panic=unwind` を渡す。`CARGO_ENCODED_RUSTFLAGS` は `RUSTFLAGS` より優先され、`CARGO_BUILD_RUSTFLAGS` と合わさって指定が食い違う。
-//! `CARGO_TARGET_DIR` は出力先を動かし、置き場の作り方の前提(`target` の下)が崩れる。黙って外すと、人が付けた指定を気づかず捨てるため、外すよう出して断る。
+//! `CARGO_TARGET_DIR` は出力先を動かし、フォルダーの作り方の前提(`target` の下)が崩れる。黙って外すと、人が付けた指定を気づかず捨てるため、外すよう出して断る。
 //! 環境変数を読むのはこの型を作る1回だけである。
 
 use super::試遊のビルドerrordef::試遊のビルドError;

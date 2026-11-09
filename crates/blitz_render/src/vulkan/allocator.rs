@@ -21,8 +21,8 @@ mod シェーダーモジュールの生成;
 mod フレームのコマンドバッファ;
 #[path = "allocator/フレームスロットごとのバッファdef.rs"]
 mod フレームスロットごとのバッファdef;
-#[path = "allocator/メモリ置き場.rs"]
-mod メモリ置き場;
+#[path = "allocator/メモリ区分.rs"]
+mod メモリ区分;
 #[path = "allocator/専用メモリの確保.rs"]
 mod 専用メモリの確保;
 #[path = "allocator/専用メモリ付きバッファdef.rs"]

@@ -1,8 +1,8 @@
-//! `playtest-build` コマンド: エディター・エンジンの共有DLL・ゲームのDLLを同じ指定の1回の cargo の起動で組み、取り込みの表を確かめ、開発中のビルド置き場へ並べ、ビルドの記録を書き、再生が遊ぶ場所巡りの世界の実行時形式を焼く。
+//! `playtest-build` コマンド: エディター・エンジンの共有DLL・ゲームのDLLを同じ指定の1回の cargo の起動で組み、取り込みの表を確かめ、開発中のビルドフォルダーへ並べ、ビルドの記録を書き、再生が遊ぶ場所巡りの世界の実行時形式を焼く。
 //!
 //! 流れは `試遊のビルドの工程` が持つ。環境変数 `RUSTFLAGS`・`CARGO_ENCODED_RUSTFLAGS`・`CARGO_BUILD_RUSTFLAGS`・`CARGO_TARGET_DIR` が残っていれば、外すよう出して断る。
 //! 成功の行は `[xtask] playtest-build成功`、失敗の行は `[xtask] playtest-build失敗: <理由>` である(コード健康診断員がログの末尾で照らす)。
-//! 置き場は `target` の下の1つのディレクトリであり、エディターの実行ファイルは PATH を足さずに起動できる。
+//! フォルダーは `target` の下の1つのディレクトリであり、エディターの実行ファイルは PATH を足さずに起動できる。
 //! 参照: `_doc/設計/試遊のDLLの実装の設計.md` の3.4と判断6、`_doc/設計/試遊のDLLの実装の設計/命令/U2b.md`。
 
 #[path = "試遊のビルド/cargoの出力def.rs"]
@@ -13,8 +13,8 @@ mod コンパイラの成果物def;
 mod ビルドの環境def;
 #[path = "試遊のビルド/ホストのターゲット名def.rs"]
 mod ホストのターゲット名def;
-#[path = "試遊のビルド/並べた置き場def.rs"]
-mod 並べた置き場def;
+#[path = "試遊のビルド/並べたフォルダーdef.rs"]
+mod 並べたフォルダーdef;
 #[path = "試遊のビルド/公開名の数の報告def.rs"]
 mod 公開名の数の報告def;
 #[path = "試遊のビルド/取り込みの確認def.rs"]
@@ -25,14 +25,14 @@ mod 取り込みの確認errordef;
 mod 外部の道具の呼び出しdef;
 #[path = "試遊のビルド/外部の道具の呼び出しerrordef.rs"]
 mod 外部の道具の呼び出しerrordef;
-#[path = "試遊のビルド/標準ライブラリ置き場def.rs"]
-mod 標準ライブラリ置き場def;
+#[path = "試遊のビルド/標準ライブラリフォルダーdef.rs"]
+mod 標準ライブラリフォルダーdef;
 #[path = "試遊のビルド/組んだ成果物def.rs"]
 mod 組んだ成果物def;
-#[path = "試遊のビルド/置き場に置いたファイルdef.rs"]
-mod 置き場に置いたファイルdef;
-#[path = "試遊のビルド/置き場への配置errordef.rs"]
-mod 置き場への配置errordef;
+#[path = "試遊のビルド/フォルダーに置いたファイルdef.rs"]
+mod フォルダーに置いたファイルdef;
+#[path = "試遊のビルド/フォルダーへの配置errordef.rs"]
+mod フォルダーへの配置errordef;
 #[path = "試遊のビルド/表を読んだ成果物def.rs"]
 mod 表を読んだ成果物def;
 #[path = "試遊のビルド/試遊のビルドerrordef.rs"]
@@ -41,8 +41,8 @@ mod 試遊のビルドerrordef;
 mod 試遊のビルドの工程def;
 #[path = "試遊のビルド/開発中のビルドの起動def.rs"]
 mod 開発中のビルドの起動def;
-#[path = "試遊のビルド/開発中のビルド置き場def.rs"]
-mod 開発中のビルド置き場def;
+#[path = "試遊のビルド/開発中のビルドフォルダーdef.rs"]
+mod 開発中のビルドフォルダーdef;
 
 use std::process::ExitCode;
 
@@ -52,7 +52,7 @@ pub(crate) use 試遊のビルドの工程def::試遊のビルドの工程;
 
 /// `playtest-build` の入口。成功の行と失敗の行は、コード健康診断員がログの末尾で照らす形に固定する。
 pub(crate) fn 試遊のビルドを走らせる() -> ExitCode {
-    match 試遊のビルドの工程::try_new().and_then(|工程| 工程.try_組んで置き場へ並べる()) {
+    match 試遊のビルドの工程::try_new().and_then(|工程| 工程.try_組んでフォルダーへ並べる()) {
         Ok(_) => {
             println!("[xtask] playtest-build成功");
             ExitCode::SUCCESS

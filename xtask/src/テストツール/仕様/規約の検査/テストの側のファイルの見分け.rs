@@ -3,27 +3,27 @@
 
 use std::path::Path;
 
-use crate::conform::テストのファイル::{テストのためのファイルか, 回帰テストの置き場の下か};
+use crate::conform::テストのファイル::{テストのためのファイルか, 回帰テストディレクトリの下か};
 
 #[test]
-fn クレートのsrc直下のテストツールの種類の下と宣言のファイルだけが回帰テストの置き場でありテストの側として検査から外れる() {
+fn クレートのsrc直下のテストツールの種類の下と宣言のファイルだけが回帰テストのフォルダーでありテストの側として検査から外れる() {
     for パス in [
         "crates/blitz_sim/src/テストツール/法則/円の交差.rs",
         "crates/blitz_sim/src/テストツール/仕様.rs",
         "crates/blitz_sim/src/テストツール.rs",
         "xtask/src/テストツール/仕様/テストの側のファイルの見分け.rs",
     ] {
-        assert!(回帰テストの置き場の下か(Path::new(パス)) && テストのためのファイルか(Path::new(パス)), "{パス}");
+        assert!(回帰テストディレクトリの下か(Path::new(パス)) && テストのためのファイルか(Path::new(パス)), "{パス}");
     }
     for パス in [
-        "crates/blitz_sim/src/テストツールの置き場.rs",
+        "crates/blitz_sim/src/テストツールのフォルダー.rs",
         "crates/blitz_sim/src/接触.rs",
         "crates/blitz_sim/src/接触/テストツール/x.rs",
         "crates/blitz_sim/tests/テストツール/x.rs",
         "crates/blitz_sim/src/テストツール/x.rs",
         "crates/blitz_ecs/src/テストツール/構造変更tests.rs",
     ] {
-        assert!(!回帰テストの置き場の下か(Path::new(パス)), "{パス}");
+        assert!(!回帰テストディレクトリの下か(Path::new(パス)), "{パス}");
     }
 }
 

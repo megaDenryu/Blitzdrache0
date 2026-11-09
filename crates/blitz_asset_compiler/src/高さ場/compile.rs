@@ -11,7 +11,7 @@ use blitz_engine::{アセットメタデータ, 高さ場の標本数};
 
 use super::assemble::try_チャンクごとの高さ格子から高さ場を組み立てる;
 use super::error::高さ場のコンパイルError;
-use crate::アセット置き場::チャンクの高さ格子ソース;
+use crate::アセットディレクトリ::チャンクの高さ格子ソース;
 
 pub struct コンパイル済み高さ場 {
     pub 実行時バイト列: Vec<u8>,

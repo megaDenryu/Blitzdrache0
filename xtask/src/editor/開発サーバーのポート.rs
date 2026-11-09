@@ -10,7 +10,7 @@ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, TcpListener};
 /// 掴む場合がある。IPv4側だけを試すと、塞がっているのに空いていると読み違えて案内が出ない。
 const 自分宛ての住所一覧: [IpAddr; 2] = [IpAddr::V4(Ipv4Addr::LOCALHOST), IpAddr::V6(Ipv6Addr::LOCALHOST)];
 
-use super::エディター画面置き場def::エディター画面置き場;
+use super::エディター画面フォルダーdef::エディター画面フォルダー;
 
 pub(crate) struct 開発サーバーの待ち受け口 {
     番号: u16,
@@ -19,8 +19,8 @@ pub(crate) struct 開発サーバーの待ち受け口 {
 impl 開発サーバーの待ち受け口 {
     /// 設定の中の`port:`で始まる行から番号を読む。読めなければ`None`を返し、案内を諦める。
     /// 読めないことを既定値で埋めないのは、当てずっぽうの番号で案内を出すほうが有害なためである。
-    pub(crate) fn vite設定から読み取る(置き場: &エディター画面置き場) -> Option<Self> {
-        let 設定 = 置き場.vite設定のパス().try_文字列として読む().ok()?;
+    pub(crate) fn vite設定から読み取る(画面フォルダー: &エディター画面フォルダー) -> Option<Self> {
+        let 設定 = 画面フォルダー.vite設定のパス().try_文字列として読む().ok()?;
         let 行 = 設定.lines().find(|行| 行.trim_start().starts_with("port:"))?;
         let 数字の並び: String = 行.trim_start().trim_start_matches("port:").trim_start().chars().take_while(char::is_ascii_digit).collect();
         数字の並び.parse().ok().map(|番号| Self { 番号 })

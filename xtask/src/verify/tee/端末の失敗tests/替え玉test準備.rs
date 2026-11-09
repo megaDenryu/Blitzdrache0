@@ -61,7 +61,7 @@ pub struct 必ず失敗するログ;
 
 impl Write for 必ず失敗するログ {
     fn write(&mut self, _塊: &[u8]) -> std::io::Result<usize> {
-        Err(std::io::Error::other("ログ置き場が壊れた"))
+        Err(std::io::Error::other("ログ保存先が壊れた"))
     }
 
     fn flush(&mut self) -> std::io::Result<()> {

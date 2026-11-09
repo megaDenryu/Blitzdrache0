@@ -11,18 +11,18 @@ use super::掃除の候補;
 use crate::verify::ビルドのキャッシュの整理::role::掃除の対象の役割;
 use crate::verify::ビルドのキャッシュの整理::subject::掃除の対象;
 
-/// 同じテストの実行の中で置き場の名前がぶつからないようにする番号。
-static 使い捨て置き場の通し番号: AtomicU32 = AtomicU32::new(0);
+/// 同じテストの実行の中でフォルダーの名前がぶつからないようにする番号。
+static 使い捨てフォルダーの通し番号: AtomicU32 = AtomicU32::new(0);
 
 fn 使い捨ての出力の木を作る() -> PathBuf {
-    let 番号 = 使い捨て置き場の通し番号.fetch_add(1, Ordering::Relaxed);
+    let 番号 = 使い捨てフォルダーの通し番号.fetch_add(1, Ordering::Relaxed);
     let 木 = std::env::temp_dir().join(format!("blitzdrache0-掃除の候補の検査-{}-{番号}", std::process::id()));
     std::fs::create_dir_all(&木).unwrap();
     木
 }
 
-fn 残す選択肢か(役割: 掃除の対象の役割, 置き場: &Path, いま使っている木: &Path) -> bool {
-    let 対象 = 掃除の対象::new(役割, 置き場.to_path_buf());
+fn 残す選択肢か(役割: 掃除の対象の役割, 対象のパス: &Path, いま使っている木: &Path) -> bool {
+    let 対象 = 掃除の対象::new(役割, 対象のパス.to_path_buf());
     matches!(掃除の候補::from対象(対象, いま使っている木), 掃除の候補::いま使っているため残す(_))
 }
 

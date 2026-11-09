@@ -6,8 +6,8 @@
 mod compile;
 #[path = "地表層テクスチャ集/error.rs"]
 mod error;
-#[path = "地表層テクスチャ集/地表層タイル置き場def.rs"]
-mod 地表層タイル置き場def;
+#[path = "地表層テクスチャ集/地表層タイルディレクトリdef.rs"]
+mod 地表層タイルディレクトリdef;
 #[path = "地表層テクスチャ集/地表層テクスチャ集の焼き方def.rs"]
 mod 地表層テクスチャ集の焼き方def;
 #[path = "地表層テクスチャ集/地表材質の層割当def.rs"]
@@ -15,6 +15,6 @@ mod 地表材質の層割当def;
 
 pub use compile::{try_地表層テクスチャ集アセットをコンパイルする, コンパイル済み地表層テクスチャ集};
 pub use error::地表層テクスチャ集のコンパイルError;
-pub use 地表層タイル置き場def::地表層タイル置き場;
+pub use 地表層タイルディレクトリdef::地表層タイルディレクトリ;
 pub use 地表層テクスチャ集の焼き方def::地表層テクスチャ集の焼き方;
 pub use 地表材質の層割当def::地表材質の層割当;

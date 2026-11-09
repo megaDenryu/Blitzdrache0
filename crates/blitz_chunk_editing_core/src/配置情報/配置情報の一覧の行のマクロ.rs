@@ -7,7 +7,7 @@
 #[doc(hidden)]
 #[macro_export]
 macro_rules! 配置情報の一覧の行を作る [
-    ($($種類:ident => $置き場:ident),+) => [
+    ($($種類:ident => $格納先:ident),+) => [
         /// 配置情報の一覧の行とは、一覧のパネルの1行が指す配置情報と、その種類の表示名と、画面に出す名前の組のことである。`配置情報の種類の一覧!` が生成する。
         #[derive(Debug, Clone, PartialEq)]
         pub struct 配置情報の一覧の行 {
@@ -47,11 +47,11 @@ macro_rules! 配置情報の一覧の行を作る [
             /// 世界のファイルの全部の配置情報から行の並びを作る。
             pub fn from世界のファイル(ファイル: &$crate::世界のファイル) -> Self {
                 use $crate::配置情報::配置情報 as _;
-                use $crate::配置情報置き場の共通手順 as _;
+                use $crate::配置情報格納先の共通手順 as _;
                 let mut 行の並び = Vec::new();
                 $(
-                    let 種類の表示名 = <$crate::$置き場 as $crate::配置情報置き場>::種類の表示名;
-                    行の並び.extend(<$crate::$置き場 as $crate::配置情報置き場>::from世界のファイル(ファイル).名前の順の配置情報の並び().into_iter().map(|配置情報| 配置情報の一覧の行 {
+                    let 種類の表示名 = <$crate::$格納先 as $crate::配置情報格納先>::種類の表示名;
+                    行の並び.extend(<$crate::$格納先 as $crate::配置情報格納先>::from世界のファイル(ファイル).名前の順の配置情報の並び().into_iter().map(|配置情報| 配置情報の一覧の行 {
                         対象: 選んでいる配置情報::$種類(blitz_design::MEntity::識別子(&配置情報).clone()),
                         種類の表示名,
                         名前: 配置情報.画面に出す名前().clone(),

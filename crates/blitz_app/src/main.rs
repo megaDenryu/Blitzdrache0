@@ -10,8 +10,8 @@ mod cli;
 mod error;
 mod reports;
 mod smoke;
-#[path = "ゲームの既定置き場def.rs"]
-mod ゲームの既定置き場def;
+#[path = "ゲームの既定パスdef.rs"]
+mod ゲームの既定パスdef;
 #[path = "チェックアウトのパスの宣言.rs"]
 mod チェックアウトのパスの宣言;
 #[cfg(test)]
@@ -21,8 +21,8 @@ mod テストツール;
 mod ホットリロード;
 #[path = "埋め込みのxpbdシェーダー.rs"]
 mod 埋め込みのxpbdシェーダー;
-#[path = "実行時アセット置き場def.rs"]
-mod 実行時アセット置き場def;
+#[path = "実行時アセットディレクトリdef.rs"]
+mod 実行時アセットディレクトリdef;
 #[path = "画面へ重ねるui.rs"]
 mod 画面へ重ねるui;
 

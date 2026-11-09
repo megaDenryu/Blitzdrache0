@@ -7,12 +7,12 @@ use crate::error::レンダラーError;
 
 /// ホストから書けることを求めるか、GPUからの読み書きの速さだけを求めるかの区分。
 #[derive(Clone, Copy)]
-pub(super) enum メモリ置き場 {
+pub(super) enum メモリ区分 {
     ホスト可視,       // ホストから写像して書き込める場所。ステージングとシェーダー定数が使う
     デバイスローカル, // GPUの中だけで読み書きする場所。頂点・索引・記憶バッファと画像が使う
 }
 
-impl メモリ置き場 {
+impl メモリ区分 {
     pub(super) fn try_適合する型の添字を選ぶ(self, プロパティ一覧: &vk::PhysicalDeviceMemoryProperties, 要求メモリ型ビット: u32) -> Result<u32, レンダラーError> {
         match self {
             Self::ホスト可視 => 選ぶ(プロパティ一覧, 要求メモリ型ビット, vk::MemoryPropertyFlags::HOST_VISIBLE | vk::MemoryPropertyFlags::HOST_COHERENT).ok_or(レンダラーError::ホスト可視メモリ型なし),

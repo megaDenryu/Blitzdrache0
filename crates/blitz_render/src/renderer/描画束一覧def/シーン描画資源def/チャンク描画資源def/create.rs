@@ -12,7 +12,7 @@ use crate::描画対象素材def::描画対象素材;
 
 impl チャンク描画資源 {
     /// 失敗したときは生成途中のGPU資源をすべて解放してからエラーを返すため、呼び出し元は自分が保持中の束をそのまま使い続けられる。
-    pub(in crate::renderer::描画束置き場def::シーン描画資源def) fn try_new(
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_new(
         確保係: &GPU資源の確保係<'_>, 材料: チャンク描画資源生成材料<'_>, id: 描画束ID, 版: u64, 描画対象一覧: &[描画対象素材]
     ) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();

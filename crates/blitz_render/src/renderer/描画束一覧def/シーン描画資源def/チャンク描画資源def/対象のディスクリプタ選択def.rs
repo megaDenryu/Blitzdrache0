@@ -11,21 +11,21 @@ use crate::vulkan::descriptor::描画対象ディスクリプタプール;
 use crate::vulkan::sync::フレームスロット添字;
 
 #[derive(Clone, Copy)]
-pub(in crate::renderer::描画束置き場def::シーン描画資源def) struct 対象のディスクリプタ選択<'a> {
+pub(in crate::renderer::描画束一覧def::シーン描画資源def) struct 対象のディスクリプタ選択<'a> {
     プール: &'a 描画対象ディスクリプタプール,
     描画対象添字: usize,
     フレーム添字: フレームスロット添字,
 }
 
 impl<'a> 対象のディスクリプタ選択<'a> {
-    pub(in crate::renderer::描画束置き場def::シーン描画資源def) fn new(プール: &'a 描画対象ディスクリプタプール, 描画対象添字: usize, フレーム添字: フレームスロット添字) -> Self {
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn new(プール: &'a 描画対象ディスクリプタプール, 描画対象添字: usize, フレーム添字: フレームスロット添字) -> Self {
         Self {
             プール, 描画対象添字, フレーム添字
         }
     }
 
     /// この対象のそのフレームのジオメトリのセット(set1)。材質スロットによらず1つである。
-    pub(in crate::renderer::描画束置き場def::シーン描画資源def) fn ジオメトリ(self) -> vk::DescriptorSet {
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn ジオメトリ(self) -> vk::DescriptorSet {
         self.プール.ジオメトリセット(self.描画対象添字, self.フレーム添字)
     }
 }

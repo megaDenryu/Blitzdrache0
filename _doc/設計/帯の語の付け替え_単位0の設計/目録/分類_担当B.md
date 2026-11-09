@@ -163,7 +163,7 @@
 | 帯の三角形を並べる | スカートの三角形を並べる | 関数 | B20 | 帯を1周ぶん張る。 | crates/blitz_terrain_bake/src/terrain/skirt.rs:33 | 2 |  |
 | 原点から20メートルの帯の刻み | 原点から20メートルの座標の刻み幅 | 関数 | B21 | 原点から20メートル離れた座標(y = 20.5)の表現の刻み幅。 | crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/基準原点test準備.rs:25 | 9 |  |
 | 帯の粗い横位置 | 同じ刻みの範囲の粗い横位置 | 定数 | B21 | 粗い位置のx成分。 | crates/blitz_sim/src/contact/衝突の問い合わせの基準原点def/基準原点test準備.rs:21 | 2 |  |
-| 帯の付いた櫃の小物 | 鉄板付きの櫃の小物 | 欄 | B22 | 帯の付いた櫃の小物の実行時形式。 | xtask/src/verify/output/置き場の宣言.rs:159 | 2 |  |
+| 帯の付いた櫃の小物 | 鉄板付きの櫃の小物 | 欄 | B22 | 帯の付いた櫃の小物の実行時形式。 | xtask/src/verify/output/出力先の宣言.rs:159 | 2 |  |
 | 帯の厚みメートル | 鉄板の厚みメートル | 不明 | B22 | (宣言に説明が無い。名前のとおり) | assets/props/banded_chest.py:36: | 2 |  |
 | 帯の奥行メートル | 鉄板の奥行メートル | 不明 | B22 | (宣言に説明が無い。名前のとおり) | assets/props/banded_chest.py:35: | 2 |  |
 | 帯の高さ一覧メートル | 鉄板の高さ一覧メートル | 不明 | B22 | (宣言に説明が無い。名前のとおり) | assets/props/banded_chest.py:37: | 2 |  |
@@ -211,7 +211,7 @@
 | band.rs(4か所)・band_visibility_mode.rs | 縁の一致の重なり部分.rs・詳細段の閾値.rs・距離区分.rs・破綻の許容範囲.rs・距離区分別の可視判定.rs | モジュールとファイル名 | B4・B7・B9・距離区分 | 英語bandを使うファイル。cascade/band.rsは距離区分の型を持つ(日本語の帯と対でなく距離区分の英訳) | crates/blitz_asset_compiler/src/縁の一致/band.rs ほか | 約25 |  |
 | --debug-cascade-bands・--no-explicit-shadow-bands・実行名 "bands"/"band"/"band_inside"/"band_outside"/"band_edge" | --debug-distance-bands など(距離区分に合わせる) | 文字列(起動引数・実行名) | 距離区分・B6・B9 | 起動引数と検収の出力名 | crates/blitz_app/src/cli/起動設定への反映/flags.rs:29,38 ほか | 約15 | 文字列でつながる約束 |
 | キャスター距離帯の幅メートル:・キャスター距離帯数:・キャスター距離帯別の…: | キャスター距離階級の… | 出力の文言 | B5 | 検収の報告に出る行 | crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:15-20 | 5 |  |
-| banded_chest.py/.glb・prop_banded_chest | (Gemini 判定後) | モジュールとファイル名・文字列 | B22 | 金具付き木箱のアセット | assets/props/banded_chest.py、xtask/src/verify/output/置き場の宣言.rs:159 | 約8 |  |
+| banded_chest.py/.glb・prop_banded_chest | (Gemini 判定後) | モジュールとファイル名・文字列 | B22 | 金具付き木箱のアセット | assets/props/banded_chest.py、xtask/src/verify/output/出力先の宣言.rs:159 | 約8 |  |
 | 帯域・付帯・帯状・帯び・分離帯・料金帯 | (標準語) | 説明の語 | B35 | 辞書にある語 | _doc/計画/技術ビジョン.html:730 ほか | 約120 |  |
 
 ### 説明の語(コメントと設計書の地の文)

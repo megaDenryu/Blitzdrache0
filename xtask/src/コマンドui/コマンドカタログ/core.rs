@@ -40,7 +40,7 @@ pub(super) const 一覧: &[コマンド項目] = &[
     ),
     コマンド項目::new(
         "足場テストの検査",
-        "  scaffold-check   回帰テストの置き場 (src/テストツール/) の外にあるテストの関数 (#[test]・#[tokio::test]) を全部列挙し、1つでもあれば非0で終わる。足場テストの消し忘れ (ファイル名が足場tests) は分けて示す。verify --before-merge の段として走る",
+        "  scaffold-check   回帰テストのフォルダー (src/テストツール/) の外にあるテストの関数 (#[test]・#[tokio::test]) を全部列挙し、1つでもあれば非0で終わる。足場テストの消し忘れ (ファイル名が足場tests) は分けて示す。verify --before-merge の段として走る",
     ),
     コマンド項目::new(
         "Graphiteの生成物の照合",

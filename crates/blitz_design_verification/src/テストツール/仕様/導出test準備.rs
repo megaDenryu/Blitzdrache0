@@ -7,14 +7,14 @@ use std::path::PathBuf;
 use crate::{フィールドの型の表記の宣言, プリミティブな宣言, 型の名前の定義の探索, 型の表記, 定義の式, 導出の欠けの理由};
 use crate::{宣言の出どころ, 設計概念の識別用情報, 設計解釈マーカーの宣言の一覧};
 
-pub(crate) const 置き場: &str = "blitz_esca::traveler";
+pub(crate) const モジュールパス: &str = "blitz_esca::traveler";
 
 /// 名前の一覧に載った型だけを `blitz_esca::traveler` に在ると答える定義の探索の口。
 pub(crate) struct 表で答える定義の探索(pub(crate) &'static [&'static str]);
 
 impl 型の名前の定義の探索 for 表で答える定義の探索 {
     fn find型の定義のモジュールパス(&self, 型名: &str, _参照元: &宣言の出どころ) -> Option<String> {
-        self.0.contains(&型名).then(|| 置き場.to_string())
+        self.0.contains(&型名).then(|| モジュールパス.to_string())
     }
 }
 
@@ -32,7 +32,7 @@ pub(crate) fn 出どころ(行番号: usize) -> 宣言の出どころ {
 }
 
 pub(crate) fn 型(名前: &str) -> 設計概念の識別用情報 {
-    設計概念の識別用情報::from型のモジュールパスと名前(置き場, 名前)
+    設計概念の識別用情報::from型のモジュールパスと名前(モジュールパス, 名前)
 }
 
 pub(crate) fn フィールド(持ち主: &str, 書かれた文字列: &str, 型引数名一覧: &[&str], 行番号: usize) -> フィールドの型の表記の宣言 {

@@ -24,9 +24,9 @@ pub(super) enum 段別ジオメトリ {
 
 /// 1つの段を描くときに結ぶ頂点バッファとインデックスバッファの組。同じ型の2つのハンドルを取り違えないよう名前で持つ。
 #[derive(Clone, Copy)]
-pub(in crate::renderer::描画束置き場def::シーン描画資源def) struct 段の頂点とインデックス {
-    pub(in crate::renderer::描画束置き場def::シーン描画資源def) 頂点バッファ: vk::Buffer,
-    pub(in crate::renderer::描画束置き場def::シーン描画資源def) インデックスバッファ: vk::Buffer,
+pub(in crate::renderer::描画束一覧def::シーン描画資源def) struct 段の頂点とインデックス {
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) 頂点バッファ: vk::Buffer,
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) インデックスバッファ: vk::Buffer,
 }
 
 impl 段別ジオメトリ {

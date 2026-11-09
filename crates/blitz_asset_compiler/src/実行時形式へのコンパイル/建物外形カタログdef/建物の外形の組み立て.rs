@@ -23,7 +23,7 @@ use super::catalog::{建物の外接箱, 建物外形カタログ, 建物定義}
 use super::error::建物外形カタログの構築Error;
 use super::建物定義の材料def::建物定義の材料;
 use super::建物定義の正本def::全定義;
-use crate::アセット置き場::ソースルート;
+use crate::アセットディレクトリ::ソースルート;
 use crate::建物の格子のソース::建物の格子の台帳;
 
 impl 建物外形カタログ {

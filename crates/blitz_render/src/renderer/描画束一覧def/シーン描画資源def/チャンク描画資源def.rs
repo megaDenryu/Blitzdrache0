@@ -22,7 +22,7 @@ use crate::vulkan::材質資源表::{材質資源表, 資源表世代ID};
 use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
 use 重みの画像を書き換える資源def::重みの画像を書き換える資源;
 
-pub(in crate::renderer::描画束置き場def::シーン描画資源def) use 対象のディスクリプタ選択def::対象のディスクリプタ選択;
+pub(in crate::renderer::描画束一覧def::シーン描画資源def) use 対象のディスクリプタ選択def::対象のディスクリプタ選択;
 
 pub(in crate::renderer) struct チャンク描画資源 {
     id: 描画束ID, // 呼び出し元が与えた識別子。解除するときはこの値で対象を特定する

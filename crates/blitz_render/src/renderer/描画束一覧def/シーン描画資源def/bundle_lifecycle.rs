@@ -17,7 +17,7 @@ use super::シーン描画資源;
 use super::チャンク描画資源def::チャンク描画資源;
 use crate::draw_bundle_id::{描画束ID, 描画束の出どころID};
 use crate::error::{レンダラーError, 描画束の追加Error};
-use crate::renderer::描画束置き場def::描画対象に付けたスキンと布def::スキンと布の資源;
+use crate::renderer::描画束一覧def::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::描画対象素材def::描画対象素材;

@@ -14,14 +14,14 @@
 use super::シーン描画資源def::束追加材料;
 use super::描画対象に付けたスキンと布def::付ける資源の材料;
 use super::描画束の追加の指定def::描画束の追加の指定;
-use super::描画束置き場;
+use super::描画束一覧;
 use crate::draw_bundle_id::{描画束ID, 描画束の出どころID};
 use crate::error::{シーンの差し替えError, レンダラーError};
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::フレーム構成def::フレーム構成;
 use crate::描画シーン素材def::描画シーン素材;
 
-impl 描画束置き場 {
+impl 描画束一覧 {
     /// 新しい描画束の出どころを開き、そのIDを返す。
     pub(in crate::renderer) fn 描画束の出どころを開く(&mut self) -> 描画束の出どころID {
         self.シーン描画資源.出どころを開く()

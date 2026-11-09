@@ -18,7 +18,7 @@ pub(super) fn 属性の値か(断片一覧: &[字句の断片], 添字: usize) -
     直前が属性の始まり && 直後が属性の終わり
 }
 
-/// 宣言元のファイル置き場から値を繋ぎ、`.` と `..` を字面のまま畳んだファイル。
+/// 宣言元のファイルのディレクトリから値を繋ぎ、`.` と `..` を字面のまま畳んだファイル。
 pub(super) fn 指すファイルを解く(宣言元: &Path, 値: &str) -> PathBuf {
     let mut 解いたファイル = PathBuf::new();
     for 部品 in 宣言元.parent().unwrap_or(Path::new("")).join(値).components() {

@@ -7,7 +7,7 @@
 
 use super::super::チャンク描画資源def::チャンク描画資源;
 use super::super::描画束の出どころmapdef::描画束の出どころMap;
-use crate::renderer::描画束置き場def::描画対象に付けたスキンと布def::スキンと布の資源;
+use crate::renderer::描画束一覧def::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::進行中フレーム数;
 

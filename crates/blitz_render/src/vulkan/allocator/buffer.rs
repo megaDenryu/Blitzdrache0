@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use super::メモリ置き場::メモリ置き場;
+use super::メモリ区分::メモリ区分;
 use super::{GPU資源の確保係, 専用メモリ付きバッファ};
 use crate::error::レンダラーError;
 use crate::gpuメモリ統計::GPUメモリ用途;
@@ -11,13 +11,13 @@ use crate::gpuメモリ統計::GPUメモリ用途;
 impl GPU資源の確保係<'_> {
     /// GPUの中だけで読み書きするバッファを確保する。中身は呼び出し側が転送で書くまで未定義である。
     pub(crate) fn try_デバイスローカルバッファを確保する(&self, バイト数: u64, 用途: vk::BufferUsageFlags) -> Result<専用メモリ付きバッファ, レンダラーError> {
-        self.try_バッファを作って専用メモリを結び付ける(バイト数, 用途, メモリ置き場::デバイスローカル, GPUメモリ用途::デバイスバッファ)
+        self.try_バッファを作って専用メモリを結び付ける(バイト数, 用途, メモリ区分::デバイスローカル, GPUメモリ用途::デバイスバッファ)
     }
 
     /// ホストから書けるバッファを確保し、渡したバイト列で初期化する。ステージングとシェーダー定数が使う。
     pub(crate) fn try_ホスト可視バッファを確保して書き込む(&self, データ: &[u8], 用途: vk::BufferUsageFlags) -> Result<専用メモリ付きバッファ, レンダラーError> {
         let バイト数 = u64::try_from(データ.len()).unwrap_or_else(|_| panic!("バッファサイズがu64に収まらない"));
-        let 確保済み = self.try_バッファを作って専用メモリを結び付ける(バイト数, 用途, メモリ置き場::ホスト可視, GPUメモリ用途::ホストバッファ)?;
+        let 確保済み = self.try_バッファを作って専用メモリを結び付ける(バイト数, 用途, メモリ区分::ホスト可視, GPUメモリ用途::ホストバッファ)?;
         if let Err(誤り) = 確保済み.try_ホスト可視の中身を書き換える(self.device, データ) {
             確保済み.破棄する(self.device);
             return Err(誤り);
@@ -27,18 +27,18 @@ impl GPU資源の確保係<'_> {
 
     /// GPUが書いた結果をホストへ持ち帰るためのバッファを確保する。中身は転送で埋まるため初期化しない。
     pub(crate) fn try_読み戻し先のホスト可視バッファを確保する(&self, バイト数: u64, 用途: vk::BufferUsageFlags) -> Result<専用メモリ付きバッファ, レンダラーError> {
-        self.try_バッファを作って専用メモリを結び付ける(バイト数, 用途, メモリ置き場::ホスト可視, GPUメモリ用途::読み戻しバッファ)
+        self.try_バッファを作って専用メモリを結び付ける(バイト数, 用途, メモリ区分::ホスト可視, GPUメモリ用途::読み戻しバッファ)
     }
 
     fn try_バッファを作って専用メモリを結び付ける(
-        &self, バイト数: u64, 用途: vk::BufferUsageFlags, 置き場: メモリ置き場, メモリ用途: GPUメモリ用途
+        &self, バイト数: u64, 用途: vk::BufferUsageFlags, 区分: メモリ区分, メモリ用途: GPUメモリ用途
     ) -> Result<専用メモリ付きバッファ, レンダラーError> {
         let create_info = vk::BufferCreateInfo::default().size(バイト数).usage(用途).sharing_mode(vk::SharingMode::EXCLUSIVE);
         // 安全性: deviceは生成済みで有効。
         let buffer = unsafe { self.device.create_buffer(&create_info, None)? };
         // 安全性: bufferは直前に生成済み。
         let 要件 = unsafe { self.device.get_buffer_memory_requirements(buffer) };
-        let memory = match self.try_要件に合う専用メモリを確保する(要件, 置き場, メモリ用途) {
+        let memory = match self.try_要件に合う専用メモリを確保する(要件, 区分, メモリ用途) {
             Ok(memory) => memory,
             Err(誤り) => {
                 // 安全性: bufferはこのスコープの唯一の所有者で、以降使用しない。

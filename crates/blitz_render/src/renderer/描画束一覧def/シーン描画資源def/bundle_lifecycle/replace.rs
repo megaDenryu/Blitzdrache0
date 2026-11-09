@@ -11,7 +11,7 @@ use super::super::シーン描画資源;
 use super::super::チャンク描画資源def::チャンク描画資源;
 use crate::draw_bundle_id::描画束ID;
 use crate::error::{シーンの差し替えError, レンダラーError};
-use crate::renderer::描画束置き場def::描画対象に付けたスキンと布def::スキンと布の資源;
+use crate::renderer::描画束一覧def::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::描画対象素材def::描画対象素材;
 

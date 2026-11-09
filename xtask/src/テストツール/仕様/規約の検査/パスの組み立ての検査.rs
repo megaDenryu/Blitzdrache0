@@ -7,7 +7,7 @@ use crate::conform::パスの組み立ての検査::{findパスを組み立て�
 
 #[test]
 fn path_newとpathbuf_fromとjoinのどれかへ文字列リテラルを渡す書き方とconcatでcargo_manifest_dirからパスを作る書き方をパスの宣言の外の違反として行ごとに報告する() {
-    let 原文 = "let a = Path::new(\"assets\");\nlet b = PathBuf::from(\"target\").join(\"x.log\");\nlet c = 置き場.join(format!(\"{名前}.txt\"));\nconst D: &str = concat!(env!(\"CARGO_MANIFEST_DIR\"), \"/../../assets\");\n";
+    let 原文 = "let a = Path::new(\"assets\");\nlet b = PathBuf::from(\"target\").join(\"x.log\");\nlet c = フォルダー.join(format!(\"{名前}.txt\"));\nconst D: &str = concat!(env!(\"CARGO_MANIFEST_DIR\"), \"/../../assets\");\n";
     assert_eq!(findパスを組み立てる行(原文), vec![1, 2, 2, 3, 4]);
 }
 

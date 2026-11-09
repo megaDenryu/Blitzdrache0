@@ -23,7 +23,7 @@ pub(in crate::renderer) struct 描画計数集計 {
 }
 
 impl 描画計数集計 {
-    pub(in crate::renderer::描画束置き場def::シーン描画資源def) fn 集計を始める(&mut self) {
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn 集計を始める(&mut self) {
         self.全個体数 = 0;
         for 集計 in &mut self.パス別 {
             集計.可視数 = 0;
