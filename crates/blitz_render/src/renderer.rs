@@ -20,8 +20,18 @@ mod ウインドウの描画先の表def;
 mod シェーダーの差し替え;
 #[path = "renderer/シェーダー定数の書き込み.rs"]
 pub(crate) mod シェーダー定数の書き込み;
+#[path = "renderer/シーンの側def.rs"]
+mod シーンの側def;
+#[path = "renderer/シーンの側に依らない1フレームの描画.rs"]
+mod シーンの側に依らない1フレームの描画;
+#[path = "renderer/シーンの側へ貸す装置def.rs"]
+mod シーンの側へ貸す装置def;
 #[path = "renderer/シーンの描画寸法の中間画像def.rs"]
 mod シーンの描画寸法の中間画像def;
+#[path = "renderer/シーンを描く資源def.rs"]
+mod シーンを描く資源def;
+#[path = "renderer/シーン無しdef.rs"]
+mod シーン無しdef;
 #[path = "renderer/フレーム進行def.rs"]
 pub(crate) mod フレーム進行def;
 #[path = "renderer/レンダラーdef.rs"]
