@@ -17,6 +17,7 @@
 //! 引いた変位」だけ1回で進めて作る。一般の三角形と直方体の求解は2回に分けて進めるため、丸めの経路が違う。
 //! 参照: `crates/blitz_collision/src/高さ場/升目の中の線分の交差.rs`
 
+use crate::solver::求解が扱う変位;
 use super::super::地表の単位向きdef::地表の単位向き;
 use super::super::高さ場の中の変位def::高さ場の中の変位;
 use super::super::高さ場の格子原点からの位置def::高さ場の格子原点からの位置;

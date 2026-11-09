@@ -6,6 +6,7 @@
 //! 答えを組む側が法線に選ぶ向きと同じである。
 //! 参照: `crates/blitz_collision/src/solver/approach.rs`
 
+use crate::solver::求解が扱う変位;
 use crate::shape::形の局所座標の変位;
 use crate::solver::掃引が面へ向かうかの判定;
 
