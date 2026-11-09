@@ -3,7 +3,7 @@
 use super::一覧の保存の形def::一覧の保存の形;
 use super::登録したプロジェクトlistdef::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError};
-use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻した結果, 絶対ファイルパス, 自動で書き戻すファイル};
+use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻した結果, 理由を分類できる読み込みError, 絶対ファイルパス, 自動で書き戻すファイル};
 
 /// 一覧のファイルとは、一覧を保存するファイルのことである。読んだ結果で書き戻しの可否が決まる。
 pub(super) struct 一覧のファイル {
@@ -18,7 +18,7 @@ impl 一覧のファイル {
             Ok(行) => (行, None),
             Err(理由) => (登録したプロジェクトList::default(), Some(理由)),
         };
-        let ファイル = 自動で書き戻すファイル::from読んだ結果(パス, 失敗.as_ref().and_then(一覧のreadError::版で断った理由));
+        let ファイル = 自動で書き戻すファイル::from読んだ結果(パス, 失敗.as_ref().map(一覧のreadError::to読めなかった理由kind));
         (Self { ファイル }, 行, 失敗)
     }
 
