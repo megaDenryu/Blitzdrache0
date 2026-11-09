@@ -86,13 +86,13 @@
 
 ### 3.2 スカート
 
-スカートとは、表面の外周頂点を下げたコピーと、その上下の外周を結ぶ三角形の帯のことである。根拠: `terrain/skirt.rs:12`、`terrain/skirt.rs:19`、`terrain/skirt.rs:24`、`terrain/skirt.rs:40`。
+スカートとは、表面の外周頂点を下げたコピーと、その上下の外周を結ぶスカートのメッシュのことである。根拠: `terrain/skirt.rs:12`、`terrain/skirt.rs:19`、`terrain/skirt.rs:24`、`terrain/skirt.rs:40`。
 
 外周の順は、Z最小の辺をX昇順、X最大の辺をZ昇順、Z最大の辺をX降順、X最小の辺をZ降順とし、角を1度ずつ含む。根拠: `terrain/skirt.rs:45`、`terrain/skirt.rs:48`、`terrain/skirt.rs:51`、`terrain/skirt.rs:54`、`terrain/skirt.rs:57`。
 
-帯は外周の最後と先頭も結び、下げた頂点は元の頂点の法線・接線・テクスチャ座標を保つ。根拠: `terrain/skirt.rs:3`、`terrain/skirt.rs:24`、`terrain/skirt.rs:36`、`terrain/skirt.rs:40`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:30`。
+スカートは外周の最後と先頭も結び、下げた頂点は元の頂点の法線・接線・テクスチャ座標を保つ。根拠: `terrain/skirt.rs:3`、`terrain/skirt.rs:24`、`terrain/skirt.rs:36`、`terrain/skirt.rs:40`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:30`。
 
-1段の辺分割数をnとすると、表面頂点は `(n+1)²` 個、追加のスカート頂点は `4n` 個、三角形は表面の `2n²` 枚と帯の `8n` 枚である。根拠: `terrain/surface.rs:23`、`terrain/surface.rs:38`、`terrain/surface.rs:44`、`terrain/skirt.rs:35`、`terrain/skirt.rs:40`、`terrain/skirt.rs:48`。
+1段の辺分割数をnとすると、表面頂点は `(n+1)²` 個、追加のスカート頂点は `4n` 個、三角形は表面の `2n²` 枚とスカートの `8n` 枚である。根拠: `terrain/surface.rs:23`、`terrain/surface.rs:38`、`terrain/surface.rs:44`、`terrain/skirt.rs:35`、`terrain/skirt.rs:40`、`terrain/skirt.rs:48`。
 
 全段は同じ深さを使い、その深さは、隣接する各段の四辺で細かい段の高さが粗い段の線形補間から離れる最大の絶対値に安全幅を足した値である。安全幅は今は0.5メートルであり、作りの都合で決めた値として約束しない(Issue #261 の J6)。根拠: `terrain/詳細段の焼き.rs:15`、`terrain/詳細段の焼き.rs:19`、`terrain/詳細段の焼き.rs:22`、`terrain/スカートの深さ.rs:13`、`terrain/スカートの深さ.rs:29`、`terrain/スカートの深さ.rs:51`、`terrain/スカートの深さ.rs:52`。
 

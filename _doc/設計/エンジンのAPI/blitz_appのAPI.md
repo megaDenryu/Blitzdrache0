@@ -225,7 +225,7 @@
   - `--report-atmosphere-passes`: 大気のベイク済み画像生成パス数、間接照明生成パス数・見込み、空中遠近の最遠距離、遠方環境の鍵、太陽天頂区間の記録を出力する。
   - `--report-memory`: Vulkanメモリ用途別確保量・上限。
   - `--report-draw-issue`: 最終フレームのパス別描画発行数・候補数・可視個体数。
-  - `--report-caster-distance`: キャスター候補のカメラ距離帯分布。
+  - `--report-caster-distance`: キャスター候補のカメラ距離階級分布。
   - `--report-frame-times`: ウォームアップ後(最初の120フレーム除外)のCPU側フレーム間隔統計とレンダラーCPU区間時間。
   - `--report-instance-sections`: 可視個体の選別区間統計とレンダラーCPU区間時間。
   - `--report-display-timing`: 実表示間隔の統計。毎フレーム表示完了まで待機するため描画ループが止まる旨の注意文が3行出力される(判断 J5)。
