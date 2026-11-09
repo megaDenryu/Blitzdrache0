@@ -6,4 +6,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 |
 |---|---|---|---|---|
-| ビルドの記録のファイル | 開発基盤 | ビルドの記録のファイルとは、開発中のビルドの置き場の中の、ビルドの記録を書いた1つのファイルのことである。ファイル名はこのクレートの `パスの木!` に1つだけ宣言し、読み書きは一時ファイル経由で行う | `crates/blitz_dev_build_record/src/ビルドの記録のファイルdef.rs`・`crates/blitz_dev_build_record/src/ビルドの記録のreaderrordef.rs`・`crates/blitz_dev_build_record/src/ビルドの記録のwriteerrordef.rs` | 記録の値(ビルドの記録)と、それを置き場の1つのファイルとして読み書きする役を分けるために、読み書きを持つ型の名前が要る。読み書きの失敗を表す誤りの型 `ビルドの記録のreadError`・`ビルドの記録のwriteError` もこの語に含める |
+| ビルドの記録のファイル | 開発基盤 | ビルドの記録のファイルとは、開発中のビルドのフォルダーの中の、ビルドの記録を書いた1つのファイルのことである。ファイル名はこのクレートの `パスの木!` に1つだけ宣言し、読み書きは一時ファイル経由で行う | `crates/blitz_dev_build_record/src/ビルドの記録のファイルdef.rs`・`crates/blitz_dev_build_record/src/ビルドの記録のreaderrordef.rs`・`crates/blitz_dev_build_record/src/ビルドの記録のwriteerrordef.rs` | 記録の値(ビルドの記録)と、それをフォルダーの1つのファイルとして読み書きする役を分けるために、読み書きを持つ型の名前が要る。読み書きの失敗を表す誤りの型 `ビルドの記録のreadError`・`ビルドの記録のwriteError` もこの語に含める |

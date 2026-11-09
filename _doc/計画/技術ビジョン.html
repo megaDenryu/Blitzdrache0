@@ -963,7 +963,7 @@ a.term:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
 <tr id="term-color-bleeding"><td>カラーブリーディング<span class="etym">color bleeding = 直訳「色のにじみ出し」(bleedは血がにじむ、の意)</span><span class="mean">意訳: 色移り。赤い壁のそばの物がほんのり赤く染まる現象</span></td><td>間接光により、近くの面の色が別の面へ移る現象。赤い壁のそばの灰色の球が赤みを帯びる。</td></tr>
 <tr id="term-frustum"><td>視錐台(しすいだい)<span class="etym">frustum = (数学用語)錐体の頭を切り落とした立体</span><span class="mean">意訳: カメラの視界の形。四角錐の先端を切った箱で、この中だけが画面に映る</span></td><td>カメラまたは光源から見える範囲を表す四角錐台。この外にある物を描画から外す判定が視錐台カリングである。</td></tr>
 <tr id="term-projection"><td>射影 / 正射影<span class="etym">projection = 投影(影を投げる) / orthographic projection = 直訳「まっすぐ描く投影」</span><span class="mean">意訳: 3次元を2次元へ写す変換 / 遠近を付けずに平行に写す版(設計図の描き方と同じ)</span></td><td>3次元の位置を2次元の画面座標へ写す変換 / 遠近を付けず平行に写す射影。方向光のシャドウマップは正射影を使う。</td></tr>
-<tr id="term-depth"><td>深度 / 深度バッファ<span class="etym">depth = 奥行き / depth buffer = 奥行きの記録紙(bufferは緩衝・一時置き場)</span><span class="mean">意訳: カメラからの遠さ / 画素ごとの遠さのメモ帳。手前の物が奥の物を隠す判定に使う</span></td><td>カメラから面までの奥行き / 画素ごとの奥行きを記録し、手前の面が奥の面を隠すことを保証する画像。</td></tr>
+<tr id="term-depth"><td>深度 / 深度バッファ<span class="etym">depth = 奥行き / depth buffer = 奥行きの記録紙(bufferは緩衝・一時フォルダー)</span><span class="mean">意訳: カメラからの遠さ / 画素ごとの遠さのメモ帳。手前の物が奥の物を隠す判定に使う</span></td><td>カメラから面までの奥行き / 画素ごとの奥行きを記録し、手前の面が奥の面を隠すことを保証する画像。</td></tr>
 </table>
 </div>
 
@@ -1031,7 +1031,7 @@ a.term:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
 <tr id="term-screen-space"><td>スクリーン空間法<span class="etym">screen space = 画面空間(3次元の世界でなく、描き上がった2次元の画面の上で考えること)</span><span class="mean">意訳: 描いた絵の使い回し。画面をそのまま「世界の簡易模型」として遮蔽や反射の推定に流用する。画面の外は原理的に見えない</span></td><td>いま描いた画面自体を世界の近似として使い、画面内の情報だけで遮蔽・反射・跳ね返りを推定する方式の総称(SSAO・SSR・SSGI)。安価だが、画面の外と遮蔽の裏の情報は原理的に得られない。</td></tr>
 <tr id="term-radiance-query"><td>radiance query(放射輝度問い合わせ)</td><td>「この点からこの方向を見たとき、どれだけの光が来るか」という統一の問い。本文書がGI・反射・RT影の設計目標に置く抽象である。</td></tr>
 <tr id="term-probe"><td>プローブ<br><span style="color:var(--fg-dim);font-size:0.86em;">意訳: 探針・観測点。世界に差し込んだ光の温度計のようなもの</span></td><td>世界に置いた光の測定点。周囲の表面はプローブから補間して間接光を得る。DDGIは動的に更新するプローブ方式である。</td></tr>
-<tr id="term-surface-cache"><td>表面キャッシュ<span class="etym">surface cache(cache = 隠し置き場・貯蔵庫)</span><span class="mean">意訳: 壁に書き溜める光の帳簿。一度計算した表面の明るさを貯めて使い回す</span></td><td>世界の表面に光の計算結果を貯めて再利用する方式。Lumen級のGIの部品である。</td></tr>
+<tr id="term-surface-cache"><td>表面キャッシュ<span class="etym">surface cache(cache = 隠しフォルダー・貯蔵庫)</span><span class="mean">意訳: 壁に書き溜める光の帳簿。一度計算した表面の明るさを貯めて使い回す</span></td><td>世界の表面に光の計算結果を貯めて再利用する方式。Lumen級のGIの部品である。</td></tr>
 <tr id="term-path-tracing"><td>パストレーシング<span class="etym">path tracing = 直訳「(光の)道筋の追跡」</span><span class="mean">意訳: 光の道のくじ引き総当たり。跳ね返りの道筋をランダムに1本ずつ引いて平均すると正解に収束する(数理は第10.3節)</span></td><td>光の跳ね返りを確率的に全部追う計算。理論上の正解(参照解)を出すため、検証の物差しに使える。</td></tr>
 <tr id="term-rendering-equation"><td>レンダリング方程式<span class="etym">rendering equation(render = 描画する。原義は「差し出す・表現する」)</span><span class="mean">意訳: 絵作りの大元の1本の式。「出る光=自ら光る分+入ってくる光×跳ね返し」。丁寧な導出は第10.3節</span></td><td>「表面の明るさ=直接光+跳ね返って届く光の合計」を1行にした式。グラフィックスの全技術はこの式の近似解法である。</td></tr>
 <tr id="term-environment-map"><td>環境マップ<span class="etym">environment map = 直訳「環境の地図」</span><span class="mean">意訳: 周囲の風景の全方位写真。箱(キューブマップ)や球に貼って使う</span></td><td>周囲の風景を1枚の画像(立方体または球)へ収めたもの。IBLではこれを光源として使う。</td></tr>
@@ -1062,7 +1062,7 @@ a.term:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
 <tr id="term-temporal-upscaler"><td>時間的アップスケーラ(TSR級)<span class="etym">temporal upscaler = 直訳「時間を使う拡大器」。TSR = Temporal Super Resolution(時間的超解像)。DLSS = Deep Learning Super Sampling(深層学習超サンプリング)。FSR = FidelityFX Super Resolution</span><span class="mean">意訳: 過去フレームの貯金で解像度を水増しする仕組み。小さく描いて大きくきれいに見せる</span></td><td>低い解像度で描き、時間方向の情報から高い解像度を復元する方式。DLSS・FSRが商用の同系である。</td></tr>
 <tr id="term-jitter"><td>ジッタ<br><span style="color:var(--fg-dim);font-size:0.86em;">意訳: 小刻み揺らし。狙いをわざと毎回少しずらすこと</span></td><td>毎フレーム、画素の中のサンプル位置を微小にずらすこと。時間方向にサンプルを散らし、混合によって画素あたりのサンプル数を稼ぐ。</td></tr>
 <tr id="term-motion-vector"><td>モーションベクタ<span class="etym">motion vector = 直訳「動きの矢印」</span><span class="mean">意訳: 各画素の「前はどこにいたか」メモ。過去フレームから対応点を探すための矢印</span></td><td>各画素が前フレームで画面上のどこにいたかを表すベクトル場。時間再構成の必須部品である。</td></tr>
-<tr id="term-history-buffer"><td>履歴バッファ<span class="etym">history buffer = 履歴の一時置き場</span><span class="mean">意訳: 前フレームの絵の貯金箱</span></td><td>前フレームの結果を保持しておく画像。カメラが切り替わったときなどに無効化する規律が要る。</td></tr>
+<tr id="term-history-buffer"><td>履歴バッファ<span class="etym">history buffer = 履歴の一時フォルダー</span><span class="mean">意訳: 前フレームの絵の貯金箱</span></td><td>前フレームの結果を保持しておく画像。カメラが切り替わったときなどに無効化する規律が要る。</td></tr>
 <tr id="term-disocclusion"><td>disocclusion<span class="etym">dis-(解除) + occlusion(遮蔽) = 直訳「遮蔽の解除」</span><span class="mean">意訳: 物陰から現れたばかりの領域。前フレームには映っていないので過去の貯金が使えない</span></td><td>前フレームでは隠れていた領域が、今フレームで露出すること。履歴が無いためゴーストの主因になる。</td></tr>
 <tr id="term-ghosting"><td>ゴースト(残像)<span class="etym">ghosting = 直訳「幽霊化」</span><span class="mean">意訳: 動く物の後ろに残る半透明の尾。古い絵を間違って混ぜた痕跡</span></td><td>前フレームの情報を誤って混ぜたために、動く物の後ろへ尾を参照する欠陥。</td></tr>
 <tr id="term-reactive-mask"><td>反応性マスク</td><td>履歴を信用してはいけない画素(半透明・急変する発光等)を、描画側が申告する仕組み。</td></tr>
