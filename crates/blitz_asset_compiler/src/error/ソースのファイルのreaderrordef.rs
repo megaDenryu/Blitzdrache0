@@ -9,7 +9,7 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub enum ソースのファイルのreadError {
     #[error("{gltfのディレクトリ} の glTF の uri {uri} を相対ファイルパスとして読めない: {原因}")]
-    uriが相対ファイルパスでない {
+    Uriが相対ファイルパスでない {
         gltfのディレクトリ: 絶対ディレクトリパス,
         uri: String,
         #[source]

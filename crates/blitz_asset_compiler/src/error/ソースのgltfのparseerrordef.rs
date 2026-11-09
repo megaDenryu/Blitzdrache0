@@ -6,7 +6,7 @@ use thiserror::Error;
 
 #[derive(Debug, Error)]
 #[error(transparent)]
-pub struct ソースのglTFのparseError(#[source] gltf::Error);
+pub struct ソースのglTFのparseError(gltf::Error);
 
 impl ソースのglTFのparseError {
     pub(crate) fn from解析の原因(原因: gltf::Error) -> Self {

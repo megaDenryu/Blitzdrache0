@@ -16,7 +16,7 @@ use crate::error::{ソースのglTFのreadError, ソースのファイルのread
 /// 前提: `uri`は`data:`スキームでないことを呼び出し側が確認済み
 /// (data URIは未対応として個別の型付きエラーで扱う)。
 pub(super) fn try_外部ファイルを読む(gltfのディレクトリ: &絶対ディレクトリパス, uri: &str) -> Result<(Vec<u8>, PathBuf), ソースのglTFのreadError> {
-    let 相対 = 相対ファイルパス::try_from斜線で区切った表記(uri).map_err(|原因| ソースのファイルのreadError::uriが相対ファイルパスでない {
+    let 相対 = 相対ファイルパス::try_from斜線で区切った表記(uri).map_err(|原因| ソースのファイルのreadError::Uriが相対ファイルパスでない {
         gltfのディレクトリ: gltfのディレクトリ.clone(),
         uri: uri.to_string(),
         原因,
