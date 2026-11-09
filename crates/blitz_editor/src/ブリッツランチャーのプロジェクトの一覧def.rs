@@ -15,15 +15,15 @@ mod 登録したプロジェクトdef;
 #[path = "ブリッツランチャーのプロジェクトの一覧def/登録したプロジェクトlistdef.rs"]
 mod 登録したプロジェクトlistdef;
 
-use blitz_editor_core::エディターの利用者ごとの設定のパス;
+use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻した結果};
 use 一覧のファイルdef::一覧のファイル;
 pub(crate) use 一覧の変更commanddef::一覧の変更Command;
-pub(crate) use 一覧の読み書きの誤りdef::{一覧のreadError, 一覧のwriteError, 一覧の操作Error, 一覧を書いた結果};
+pub(crate) use 一覧の読み書きの誤りdef::{一覧のreadError, 一覧のwriteError, 一覧の操作Error};
 pub(crate) use 最後に開いた時刻def::最後に開いた時刻;
 pub(crate) use 登録したプロジェクトdef::登録したプロジェクト;
 use 登録したプロジェクトlistdef::登録したプロジェクトList;
 
-/// ブリッツランチャーのプロジェクトの一覧とは、登録行と、保存先と、書き戻しの可否の組のことである。
+/// ブリッツランチャーのプロジェクトの一覧とは、登録行と、一覧を保存するファイル(読んだ結果で書き戻しの可否が決まる)の組のことである。
 pub(crate) struct ブリッツランチャーのプロジェクトの一覧 {
     行: 登録したプロジェクトList,
     ファイル: 一覧のファイル,
@@ -36,7 +36,7 @@ impl ブリッツランチャーのプロジェクトの一覧 {
         (Self { 行, ファイル }, 失敗)
     }
 
-    /// ファイルを読み直して、行と書き戻しの可否を読み直したときのものに替える。ほかのランチャーが書いた登録を取り込むためである。読めなかったときは、行も可否も替えずに理由を返す。
+    /// ファイルを読み直して、読めたときだけ、行と書き戻しの可否を読み直したときのものに替える。ほかのランチャーが書いた登録を取り込むためである。読めなかったときは、行も可否も替えずに理由を返す。
     pub(crate) fn try_readし直す(&mut self) -> Result<(), 一覧のreadError> {
         self.行 = self.ファイル.try_readし直す()?;
         Ok(())
@@ -46,7 +46,7 @@ impl ブリッツランチャーのプロジェクトの一覧 {
         変更.try_実行する(&mut self.行)
     }
 
-    pub(crate) fn try_write(&self) -> Result<一覧を書いた結果, 一覧のwriteError> {
+    pub(crate) fn try_write(&self) -> Result<書き戻した結果, 一覧のwriteError> {
         self.ファイル.try_write(&self.行)
     }
 

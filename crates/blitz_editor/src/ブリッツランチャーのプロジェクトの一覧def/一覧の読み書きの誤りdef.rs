@@ -1,6 +1,6 @@
-//! 一覧の入出力と操作の失敗、および書き戻さなかった結果。
+//! 一覧の入出力と操作の失敗。
 
-use blitz_editor_core::{ルートの生成Error, 保存の形の版の確認Error, 書き戻しの可否};
+use blitz_editor_core::{ルートの生成Error, 保存の形の版の確認Error};
 
 /// 一覧のreadErrorとは、一覧のファイルを読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
@@ -18,10 +18,11 @@ pub(crate) enum 一覧のreadError {
 }
 
 impl 一覧のreadError {
-    pub(super) fn 書き戻しの可否(&self) -> 書き戻しの可否 {
+    /// 読めなかった理由が、版で断ったものなら、その理由。ほかの理由で読めなかったときは無い。
+    pub(super) fn 版で断った理由(&self) -> Option<&保存の形の版の確認Error> {
         match self {
-            Self::版が読める範囲外(理由) => 理由.書き戻しの可否(),
-            Self::ファイルを読めない(_) | Self::内容が壊れている(_) | Self::絶対パスでない(_) | Self::パスにできない(_) => 書き戻しの可否::書き戻してよい,
+            Self::版が読める範囲外(理由) => Some(理由),
+            Self::ファイルを読めない(_) | Self::内容が壊れている(_) | Self::絶対パスでない(_) | Self::パスにできない(_) => None,
         }
     }
 }
@@ -42,11 +43,4 @@ pub(crate) enum 一覧のwriteError {
 pub(crate) enum 一覧の操作Error {
     #[error("現在の時刻を協定世界時の経過秒にできない: {0}")]
     時刻を読めない(#[from] std::time::SystemTimeError),
-}
-
-/// 一覧を書いた結果とは、保存したか、版の理由で書き戻さなかったかの区別のことである。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 一覧を書いた結果 {
-    書いた,
-    書き戻さなかった,
 }
