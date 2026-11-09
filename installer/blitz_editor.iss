@@ -80,7 +80,8 @@ Source: "{#NoticesFile}"; DestDir: "{app}"; DestName: "THIRD-PARTY-NOTICES.html"
 
 [Icons]
 Name: "{autoprograms}\Blitzdrache0 エディター"; Filename: "{app}\{#ExeName}"
+Name: "{autoprograms}\ブリッツランチャー"; Filename: "{app}\{#ExeName}"; Parameters: "--launcher"
 Name: "{autodesktop}\Blitzdrache0 エディター"; Filename: "{app}\{#ExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#ExeName}"; Description: "{cm:LaunchProgram,Blitzdrache0 エディター}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#ExeName}"; Parameters: "--launcher"; Description: "{cm:LaunchProgram,ブリッツランチャー}"; Flags: nowait postinstall skipifsilent
