@@ -29,6 +29,7 @@ def load(files):
             path, ln = (m.group(1), int(m.group(2))) if m else (loc, 0)
             path = path.replace('\\', '/').removeprefix('./')
             if not old or old == new: continue
+            if path in ov.get('飛ばすファイル', []): continue
             if f'{path}:{ln}|{old}' in drop or f'{path}|{old}' in drop: continue
             if e.get('種類') == '識別子' and re.fullmatch(r"'?[\w]+", old) and re.fullmatch(r"'?[\w]+", new):
                 ident[path][old] = new
