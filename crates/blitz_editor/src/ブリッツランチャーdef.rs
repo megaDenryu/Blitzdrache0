@@ -26,7 +26,7 @@ use blitz_editor_view::ファイルの選び方;
 use winit::event_loop::{ControlFlow, EventLoop};
 pub(crate) use ランチャーerrordef::ランチャーError;
 
-/// ランチャーを開いて閉じられるまで待つ。フォルダーの選び方は起動を分ける側が作って渡し、ランチャーの中では作らない。
+/// ランチャーを開いて閉じられるまで待つ。ファイルの選び方は起動を分ける側が作って渡し、ランチャーの中では作らない。
 pub(crate) fn try_開いて閉じられるまで待つ(選び方: ファイルの選び方) -> Result<閉じた後の終わり方, エディターの停止Error> {
     let イベントループ = EventLoop::new().map_err(エディターの起動Error::from)?;
     イベントループ.set_control_flow(ControlFlow::Wait);
