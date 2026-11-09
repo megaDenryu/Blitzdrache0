@@ -5,7 +5,7 @@
 #   python okiba_apply.py apply <結果.json> [...]      中身を書き換える(git mv の後のパスへ)
 # 上書きの表 overrides.json(あれば): {"全体": {旧識別子: 新}, "ファイル": {"パス|旧": 新}, "捨てる": ["パス:行|旧", ...]}
 import sys, json, re, subprocess, collections, pathlib, os
-ROOT = pathlib.Path('C:/devs/Blitzdrache0')
+ROOT = pathlib.Path(__file__).resolve().parents[4]  # 道具 → 置き場の一般化2 → 日本語研究 → _doc → リポジトリの根
 HERE = pathlib.Path(__file__).parent
 W = r'[\w]'
 KEEP = ['ビルド専用置き場', '観点の候補置き場', '観点の候補の置き場', '"プロジェクト置き場"']

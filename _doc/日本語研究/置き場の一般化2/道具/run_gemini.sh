@@ -4,7 +4,7 @@
 set -uo pipefail
 G="$1"; D=_doc/日本語研究/置き場の一般化2
 S="${OKIBA_WORK:-$(cd "$(dirname "$0")" && pwd)}"
-cd /c/devs/Blitzdrache0
+cd "$(dirname "$0")/../../../.." || exit 1  # リポジトリの根(道具の4つ上)
 if [ $# -ge 3 ]; then
   agy -p "$3" --conversation "$2" --print-timeout 7200s --model gemini-3.8-flash-high > "$S/gemini_${G}_cont.log" 2>&1
   echo "exit=$?" >> "$S/gemini_${G}_cont.log"; exit 0

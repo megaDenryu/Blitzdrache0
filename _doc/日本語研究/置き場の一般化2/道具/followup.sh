@@ -3,7 +3,7 @@
 set -uo pipefail
 G="$1"; N="$2"
 S="${OKIBA_WORK:-$(cd "$(dirname "$0")" && pwd)}"
-D=_doc/日本語研究/置き場の一般化2; R=/c/devs/Blitzdrache0
+D=_doc/日本語研究/置き場の一般化2; R="$(cd "$(dirname "$0")/../../../.." && pwd)"  # リポジトリの根(道具の4つ上)
 CONV=$(grep -oP '^conversation=\K.*' $S/gemini_${G}.log)
 files=$(ls $R/$D/結果_${G}*.json)
 cd $S && PYTHONIOENCODING=utf-8 OKIBA_ALL=1 python okiba_apply.py plan $files > $S/plan_${G}.txt 2>&1
