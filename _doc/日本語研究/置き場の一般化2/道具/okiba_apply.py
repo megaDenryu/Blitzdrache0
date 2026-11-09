@@ -59,7 +59,7 @@ def filter_defer(ident, lines):
     if os.environ.get('OKIBA_ALL'): return ident, lines, set()
     ovp = HERE / 'overrides.json'
     ov = json.loads(ovp.read_text(encoding='utf-8')) if ovp.exists() else {}
-    keep = ov.get('残す識別子', []) + ['try_osの利用者の状態の置き場', 'try_実行ファイル置き場', 'WEBの画面の置き場の名前']
+    keep = ov.get('残す識別子', [])
     glob_keep = {k for k in keep if '@' not in k}
     loc_keep = [k.split('@') for k in keep if '@' in k]
     def kept(p, t):
