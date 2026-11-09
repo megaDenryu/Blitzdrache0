@@ -90,6 +90,8 @@ mod 履歴の操作def;
 mod 押された順の画面から求めた操作の列def;
 #[path = "押せる条件def.rs"]
 mod 押せる条件def;
+#[path = "押せる部品の上のカーソル.rs"]
+mod 押せる部品の上のカーソル;
 #[path = "操作の一覧の絞り込み文字列def.rs"]
 mod 操作の一覧の絞り込み文字列def;
 #[path = "操作の入口def.rs"]
