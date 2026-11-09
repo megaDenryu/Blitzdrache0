@@ -207,6 +207,7 @@ pub use プロジェクトフォルダーの書き換えerrordef::プロジェ�
 pub use 保存した時点def::保存した時点;
 pub use 保存できるファイルdef::保存できるファイル;
 pub use 保存の内容def::保存の内容;
+pub use プロジェクトフォルダーの実体def::try_同じプロジェクトフォルダーか;
 pub use 保存の形の版の番号def::保存の形の版の番号;
 pub use 保存の形の版の確認errordef::保存の形の版の確認Error;
 pub use 保存先def::{保存先, 保存先の入出力Error};
