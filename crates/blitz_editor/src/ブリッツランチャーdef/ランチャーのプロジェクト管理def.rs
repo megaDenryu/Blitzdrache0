@@ -6,21 +6,24 @@ use crate::ブリッツランチャーのプロジェクトの一覧def::{ブリ
 use crate::起動の指定def::プロジェクトを指定する語;
 use blitz_editor_core::エディターの利用者ごとの設定のパス;
 use blitz_editor_view::ブリッツランチャーの画面def::{ブリッツランチャーの画面, ランチャーCommand, ランチャーの表示文};
+use blitz_editor_view::ファイルの選び方;
 use std::ffi::OsStr;
 
 pub(super) struct ランチャーのプロジェクト管理 {
     一覧: ブリッツランチャーのプロジェクトの一覧,
     行: ランチャーの登録行List,
     知らせ: Option<ランチャーの表示文>,
+    選び方: ファイルの選び方,
 }
 impl ランチャーのプロジェクト管理 {
-    pub(super) fn read(保存先: エディターの利用者ごとの設定のパス) -> Self {
+    pub(super) fn read(保存先: エディターの利用者ごとの設定のパス, 選び方: ファイルの選び方) -> Self {
         let (一覧, 理由) = ブリッツランチャーのプロジェクトの一覧::read(保存先);
         let 行 = ランチャーの登録行List::from一覧(&一覧);
         Self {
             一覧,
             行,
             知らせ: 理由.map(|理由| ランチャーの表示文::from文字列(理由.to_string())),
+            選び方,
         }
     }
     pub(super) fn 画面(&self) -> ブリッツランチャーの画面<'_> {
@@ -73,7 +76,7 @@ impl ランチャーのプロジェクト管理 {
         Ok(一覧を変えたか)
     }
     fn try_登録する(&mut self, 種類: ランチャーへの登録Kind) -> Result<bool, ランチャーの操作Error> {
-        let Some(フォルダー) = ランチャーへの登録::try_登録するフォルダーを選ぶ(種類)? else {
+        let Some(フォルダー) = ランチャーへの登録::try_登録するフォルダーを選ぶ(&self.選び方, 種類)? else {
             return Ok(false);
         };
         self.try_変更を当てて保存する(一覧の変更Command::登録する(フォルダー))?;
