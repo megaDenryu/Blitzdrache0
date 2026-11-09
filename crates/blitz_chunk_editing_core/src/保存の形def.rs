@@ -101,7 +101,7 @@ impl 保存の形の書き出し {
             panic!("区画の内容の長さが u32 に収まるという不変条件が破られた");
         };
         self.バイト列.extend(種類.番号().to_le_bytes());
-        self.バイト列.extend(種類.最新の内容の版().to_le_bytes());
+        self.バイト列.extend(種類.最新の内容の版().番号().to_le_bytes());
         self.バイト列.extend(長さ.to_le_bytes());
         self.バイト列.extend(内容);
     }
