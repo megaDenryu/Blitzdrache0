@@ -39,6 +39,8 @@ mod ドラッグ中def;
 mod フリックと倍精度の変換;
 #[path = "上部ツールバーの操作def.rs"]
 mod 上部ツールバーの操作def;
+#[path = "図の欄の時間軸def.rs"]
+mod 図の欄の時間軸def;
 #[path = "図の行の出来事def.rs"]
 mod 図の行の出来事def;
 #[path = "図の見える範囲def.rs"]
@@ -67,6 +69,8 @@ mod 目盛りの図形def;
 mod 縦のずれdef;
 #[path = "見出しの操作def.rs"]
 mod 見出しの操作def;
+#[path = "論理画素から図の点.rs"]
+mod 論理画素から図の点;
 #[path = "追加と配置の操作def.rs"]
 mod 追加と配置の操作def;
 #[path = "選択対象def.rs"]
