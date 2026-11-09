@@ -19,16 +19,13 @@
   "crates/blitz_ecs/src/本体/置き場": "格納先"
  },
  "残す識別子": [
-  "Webの画面の置き場",
-  "from材料のソースルートとチャンクのソースのパスと出力置き場",
-  "try_osの利用者の状態の置き場から組み立てる",
-  "再生の世界の実行時アセット置き場",
-  "視点ごとの描画資源の置き場mut",
-  "開発中のビルド置き場のパス",
-  "実行時アセット置き場@crates/blitz_chunk_editing_export",
   "建物の格子置き場",
   "置き場を読めない",
-  "try_from置き場@crates/blitz_asset_compiler",
-  "try_from格子フォルダー@xtask/src/editor"
+  "try_from置き場"
+ ],
+ "飛ばすファイル": [
+  "_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_server/storage.md",
+  "_doc/設計/PR246の改名の対応表.md",
+  "_doc/計画/日本語の観点の候補.md"
  ]
 }
