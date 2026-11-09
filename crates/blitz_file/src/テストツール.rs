@@ -1,4 +1,4 @@
-//! blitz_fileの回帰テストの置き場。
+//! blitz_fileの回帰テスト。
 
 #[path = "テストツール/仕様.rs"]
 mod 仕様;

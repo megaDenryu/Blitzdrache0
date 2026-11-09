@@ -51,5 +51,5 @@ pub use 内容の識別値def::内容の識別値;
 pub use 材料のソースルートのreaderrordef::材料のソースルートのreadError;
 pub use 材料のソースルートのwriteerrordef::材料のソースルートのwriteError;
 pub use 材料のソースルートのファイルdef::材料のソースルートのファイル;
-pub use 出力先のパスの宣言::開発中のビルド置き場のパス;
+pub use 出力先のパスの宣言::開発中のビルド出力先のパス;
 pub use 記録されるファイルの役割def::記録されるファイルの役割Kind;

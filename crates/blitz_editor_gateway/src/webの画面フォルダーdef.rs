@@ -32,11 +32,11 @@ blitz_file::パスの木! {
 
 /// Webの画面フォルダーとは、ブラウザのシェルとページのビルド結果を置くディレクトリのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Webの画面の置き場 {
+pub struct Webの画面フォルダー {
     パス: WEBの画面フォルダーのパス,
 }
 
-impl Webの画面の置き場 {
+impl Webの画面フォルダー {
     /// 画面フォルダーのディレクトリから作る。ディレクトリが無くても作れる(そのときは `/` に案内のページを返す)。
     pub fn new(画面フォルダー: 絶対ディレクトリパス) -> Self {
         Self {
@@ -76,10 +76,10 @@ impl Webの画面の置き場 {
 }
 
 // axum の入口。署名は axum が決め、中身は画面フォルダーのメソッドが持つ。
-async fn 最初のページを返す(State(画面フォルダー): State<Arc<Webの画面の置き場>>, 要求: Request) -> Response {
+async fn 最初のページを返す(State(画面フォルダー): State<Arc<Webの画面フォルダー>>, 要求: Request) -> Response {
     画面フォルダー.最初のページの応答(要求).await
 }
 
-async fn 画面フォルダーのファイルを返す(State(画面フォルダー): State<Arc<Webの画面の置き場>>, 要求: Request) -> Response {
+async fn 画面フォルダーのファイルを返す(State(画面フォルダー): State<Arc<Webの画面フォルダー>>, 要求: Request) -> Response {
     画面フォルダー.画面フォルダーのファイルの応答(要求).await
 }

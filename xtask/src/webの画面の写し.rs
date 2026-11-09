@@ -14,7 +14,7 @@ use crate::ブラウザ側の取り揃え::ブラウザ側def::{ブラウザ側,
 use crate::リポジトリのパス::{リポジトリのルート, リポジトリの中の木を組み立てる};
 
 /// Web の画面のフォルダーの名前。エディターは、実行ファイルと同じフォルダの下の、この名前のフォルダから画面を配る。
-pub(crate) const WEBの画面の置き場の名前: &str = "editor_browser";
+pub(crate) const WEBの画面のフォルダーの名前: &str = "editor_browser";
 
 pub(crate) fn webの画面をビルドして写す() -> ExitCode {
     match try_ビルドして写す() {

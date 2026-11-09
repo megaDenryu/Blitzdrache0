@@ -6,17 +6,17 @@ use winit::event::ElementState;
 use winit::keyboard::{KeyCode, PhysicalKey};
 
 use super::シーンビューのイベント;
-use crate::シーンビューdef::{移動キー, 移動キーの出来事, 移動キー置き場};
+use crate::シーンビューdef::{移動キー, 移動キーの出来事, 移動キーの場所};
 
 impl シーンビューのイベント<'_> {
     /// 移動キーを押したか放したなら、その出来事。シフトキーが変わったなら、その状態。フォーカスを失ったなら、全部を放した出来事。ほかの出来事とほかのキーは無い。
     pub(crate) fn to移動キーの出来事(&self) -> Option<移動キーの出来事> {
         match self {
             Self::キー(キー) => {
-                let (押したキー, 置き場) = 物理キーを読む(キー.physical_key)?;
+                let (押したキー, 場所) = 物理キーを読む(キー.physical_key)?;
                 Some(match キー.state {
-                    ElementState::Pressed => 移動キーの出来事::押した(押したキー, 置き場),
-                    ElementState::Released => 移動キーの出来事::放した(押したキー, 置き場),
+                    ElementState::Pressed => 移動キーの出来事::押した(押したキー, 場所),
+                    ElementState::Released => 移動キーの出来事::放した(押したキー, 場所),
                 })
             }
             Self::シフトキーの変化(状態) => Some(移動キーの出来事::シフトキーの変化(*状態)),
@@ -29,9 +29,9 @@ impl シーンビューのイベント<'_> {
 }
 
 // W で前、S で後ろ、D で右、A で左、E で上、Q で下(ブラウザ版の `キー移動割り当て.ts` と同じ割り当て)。矢印キーは W・A・S・D と同じ向きである。
-fn 物理キーを読む(キー: PhysicalKey) -> Option<(移動キー, 移動キー置き場)> {
-    let 文字キー = |向き| Some((向き, 移動キー置き場::文字キー));
-    let 矢印キー = |向き| Some((向き, 移動キー置き場::矢印キー));
+fn 物理キーを読む(キー: PhysicalKey) -> Option<(移動キー, 移動キーの場所)> {
+    let 文字キー = |向き| Some((向き, 移動キーの場所::文字キー));
+    let 矢印キー = |向き| Some((向き, 移動キーの場所::矢印キー));
     match キー {
         PhysicalKey::Code(KeyCode::KeyW) => 文字キー(移動キー::前へ),
         PhysicalKey::Code(KeyCode::KeyS) => 文字キー(移動キー::後ろへ),

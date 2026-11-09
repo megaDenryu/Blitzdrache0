@@ -11,7 +11,7 @@ use super::ビルドの出力先def::ビルドの出力先;
 use super::リポジトリルートdef::リポジトリルート;
 use super::作ったライセンス表示def::作ったライセンス表示;
 use super::組んだエディターの実行ファイルdef::組んだエディターの実行ファイル;
-use crate::webの画面の写し::WEBの画面の置き場の名前;
+use crate::webの画面の写し::WEBの画面のフォルダーの名前;
 use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側のビルド結果;
 
 blitz_file::パスの木! {
@@ -89,7 +89,7 @@ impl InnoSetupのコンパイラ {
             .arg(format!("/DSourceExe={}", 実行ファイル.パス()))
             .arg(format!("/DNoticesFile={}", ライセンス表示.パス()))
             .arg(format!("/DWebScreenDir={}", 画面.ディレクトリ()))
-            .arg(format!("/DWebScreenDirName={WEBの画面の置き場の名前}"))
+            .arg(format!("/DWebScreenDirName={WEBの画面のフォルダーの名前}"))
             .arg(format!("/DOutputDir={保存先}"))
             .arg(self.定義ファイル.外部の道具へ渡すパス())
             .status()

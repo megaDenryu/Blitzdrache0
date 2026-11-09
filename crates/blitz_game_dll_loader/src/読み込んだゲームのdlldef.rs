@@ -6,7 +6,7 @@ use crate::dllの持ち主def::DLLの持ち主;
 use crate::ゲームのDLLの操作Error;
 use crate::ビルドの記録の識別def::ビルドの記録の識別;
 use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
-use blitz_dev_build_record::開発中のビルド置き場のパス;
+use blitz_dev_build_record::開発中のビルド出力先のパス;
 use blitz_file::絶対ファイルパス;
 use blitz_world_execution::ホストが使う名前::{ゲームのDLLの入口, ゲーム操作の適用の方式, 世界実行の入口, 再生の選択肢List, 再生の選択肢の名前, 動く個体の描画先};
 
@@ -19,7 +19,7 @@ pub struct 読み込んだゲームのDLL {
 
 impl 読み込んだゲームのDLL {
     /// 動いているエディターの実行ファイルと、そのディレクトリから組んだ出力先を受け、出力先の記録でファイルを照合してからゲームの DLL を読み込む。
-    pub fn try_from置き場(実行ファイル: &絶対ファイルパス, 出力先: &開発中のビルド置き場のパス) -> Result<Self, ゲームのDLLの操作Error> {
+    pub fn try_from出力先(実行ファイル: &絶対ファイルパス, 出力先: &開発中のビルド出力先のパス) -> Result<Self, ゲームのDLLの操作Error> {
         DLLの持ち主::check読み込めること()?;
         let 照合済み = 照合済みのゲームDLL::try_new(実行ファイル, 出力先)?;
         let 記録の識別 = 照合済み.記録の識別().clone();

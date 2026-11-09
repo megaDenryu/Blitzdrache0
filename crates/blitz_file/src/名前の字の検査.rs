@@ -67,7 +67,7 @@ pub(crate) const fn checkファイル名(名前: &str) -> Result<(), 名前の�
 }
 
 /// `{}` が最初に現れる位置。ファイル名の雛形が鍵を入れる場所を探す。
-pub(crate) const fn 鍵置き場の位置(雛形: &str) -> Option<usize> {
+pub(crate) const fn 鍵の位置(雛形: &str) -> Option<usize> {
     let バイト列 = 雛形.as_bytes();
     let mut 位置 = 0;
     while 位置 + 1 < バイト列.len() {

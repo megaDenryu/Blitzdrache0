@@ -5,7 +5,7 @@ use crate::ビルドのファイルdef::ビルドのファイル;
 use crate::ビルドの照合Error;
 use crate::ビルドの記録の識別def::ビルドの記録の識別;
 use crate::動いているビルドの記載def::動いているビルドの記載;
-use blitz_dev_build_record::{ビルドの記録のファイル, 内容の識別値, 記録されるファイルの役割Kind, 開発中のビルド置き場のパス};
+use blitz_dev_build_record::{ビルドの記録のファイル, 内容の識別値, 記録されるファイルの役割Kind, 開発中のビルド出力先のパス};
 use blitz_file::絶対ファイルパス;
 use std::fs::{File, OpenOptions};
 #[cfg(windows)]
@@ -19,7 +19,7 @@ pub(crate) struct 照合済みのゲームDLL {
 
 impl 照合済みのゲームDLL {
     /// 出力先は、動いているエディターの実行ファイルのディレクトリから組んだものに限る。ほかのディレクトリを渡されたら、記録を読まずに断る。
-    pub(crate) fn try_new(実行ファイル: &絶対ファイルパス, 出力先: &開発中のビルド置き場のパス) -> Result<Self, ビルドの照合Error> {
+    pub(crate) fn try_new(実行ファイル: &絶対ファイルパス, 出力先: &開発中のビルド出力先のパス) -> Result<Self, ビルドの照合Error> {
         if !cfg!(windows) {
             return Err(ビルドの照合Error::未対応のOS);
         }

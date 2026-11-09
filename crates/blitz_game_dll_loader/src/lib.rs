@@ -37,7 +37,7 @@ mod 照合済みのゲームdlldef;
 #[path = "読み込んだゲームのdlldef.rs"]
 mod 読み込んだゲームのdlldef;
 
-pub use blitz_dev_build_record::開発中のビルド置き場のパス;
+pub use blitz_dev_build_record::開発中のビルド出力先のパス;
 pub use ゲームのdllの操作errordef::ゲームのDLLの操作Error;
 pub use ゲームのdllの操作kinddef::ゲームのDLLの操作Kind;
 pub use ゲームのpanicの本文def::ゲームのpanicの本文;

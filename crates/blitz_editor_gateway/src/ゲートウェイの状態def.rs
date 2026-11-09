@@ -10,7 +10,7 @@ use blitz_editor_web_core::{Webの要求, Webの返事, 変更の通知, 起動�
 use tokio::sync::{broadcast, oneshot};
 
 use crate::{
-    Webの画面の置き場, webの要求の入口,
+    Webの画面フォルダー, webの要求の入口,
     入口の処理errordef::入口の処理Error,
     変更の通知の入口::{変更の通知の経路, 変更の通知を送り続ける},
     届ける要求,
@@ -28,11 +28,11 @@ pub(crate) struct ゲートウェイの状態 {
     起動の印: 起動の印,
     届け先: Arc<dyn 要求の届け先>,
     通知: broadcast::Sender<変更の通知>,
-    画面フォルダー: Arc<Webの画面の置き場>, // 要求ごとに複製されるため、パスを複製しないよう共有する
+    画面フォルダー: Arc<Webの画面フォルダー>, // 要求ごとに複製されるため、パスを複製しないよう共有する
 }
 
 impl ゲートウェイの状態 {
-    pub(crate) fn new(起動の印: 起動の印, 届け先: Arc<dyn 要求の届け先>, 通知: broadcast::Sender<変更の通知>, 画面フォルダー: Webの画面の置き場) -> Self {
+    pub(crate) fn new(起動の印: 起動の印, 届け先: Arc<dyn 要求の届け先>, 通知: broadcast::Sender<変更の通知>, 画面フォルダー: Webの画面フォルダー) -> Self {
         Self {
             起動の印,
             届け先,

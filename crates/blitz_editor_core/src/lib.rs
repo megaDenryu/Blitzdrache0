@@ -46,8 +46,8 @@ mod ファイルの種類の登録簿def;
 mod ファイルの追加errordef;
 #[path = "ファイルを開く係def.rs"]
 mod ファイルを開く係def;
-#[path = "ファイル置き場def.rs"]
-mod ファイル置き場def;
+#[path = "ファイル格納先def.rs"]
+mod ファイル格納先def;
 #[path = "プロジェクトフォルダーdef.rs"]
 mod プロジェクトフォルダーdef;
 #[path = "プロジェクトフォルダーからの相対パスdef.rs"]

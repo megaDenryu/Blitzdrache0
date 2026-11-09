@@ -13,7 +13,7 @@ pub(super) struct ランチャーの受け手 {
 }
 impl ランチャーの受け手 {
     pub(super) fn try_new() -> Result<Self, ランチャーError> {
-        let 保存先 = エディターの利用者ごとの設定のパス::try_osの利用者の設定の置き場から組み立てる()?;
+        let 保存先 = エディターの利用者ごとの設定のパス::try_osの利用者の設定フォルダーから組み立てる()?;
         Ok(Self { プロジェクト: ランチャーのプロジェクト管理::read(保存先), ウインドウ: None, 失敗: None })
     }
     pub(super) fn try_into結果(self) -> Result<(), ランチャーError> { self.失敗.map_or(Ok(()), Err) }

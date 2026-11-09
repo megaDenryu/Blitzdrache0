@@ -1,6 +1,6 @@
 //! 照合の失敗を、ファイルの役割と所有する値だけで読み込み器の外へ返す。
 
-use blitz_dev_build_record::{ビルドの記録との一致の確認Error, 記録されるファイルの役割Kind, 開発中のビルド置き場のパス};
+use blitz_dev_build_record::{ビルドの記録との一致の確認Error, 記録されるファイルの役割Kind, 開発中のビルド出力先のパス};
 use blitz_file::絶対ファイルパス;
 use thiserror::Error;
 
@@ -58,7 +58,7 @@ impl ビルドの照合Error {
         }
     }
 
-    pub(crate) fn from実行ファイルの隣でない出力先(実行ファイル: &絶対ファイルパス, 出力先: &開発中のビルド置き場のパス) -> Self {
+    pub(crate) fn from実行ファイルの隣でない出力先(実行ファイル: &絶対ファイルパス, 出力先: &開発中のビルド出力先のパス) -> Self {
         Self::実行ファイルの隣でない出力先 {
             出力先: 出力先.このディレクトリ().to_string(),
             実行ファイル: 実行ファイル.to_string(),
