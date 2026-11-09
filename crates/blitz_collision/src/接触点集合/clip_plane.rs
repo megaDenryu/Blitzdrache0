@@ -20,6 +20,7 @@
 //! 特徴の対をそのまま引き継ぐ。
 
 use crate::shape::{形の局所座標の位置, 形の局所座標の変位};
+use crate::solver::求解が扱う変位;
 
 use super::clip_feature_pair::切り抜きの特徴の対;
 use super::clip_polygon::{切り抜き中の多角形, 多角形の頂点};

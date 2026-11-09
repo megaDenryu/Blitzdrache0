@@ -8,6 +8,7 @@
 
 use crate::shape::形の局所座標の変位;
 use crate::solver::掃引が面へ向かうかの判定;
+use crate::solver::求解が扱う変位;
 
 use super::カプセルと直方体の接触の求解def::カプセルと直方体の接触の求解;
 use super::直方体で触れた場所def::直方体で触れた場所;

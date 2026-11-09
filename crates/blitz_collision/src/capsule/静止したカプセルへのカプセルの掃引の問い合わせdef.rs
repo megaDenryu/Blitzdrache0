@@ -10,6 +10,7 @@
 //! 単位法線を返す側である。
 
 use crate::shape::{カプセル, 形を掃引するカプセル};
+use crate::solver::求解が扱う変位;
 use crate::solver::{掃引で動けた割合, 最初に触れる特徴の探索};
 
 use super::error::カプセルの問い合わせError;

@@ -118,6 +118,8 @@ mod 操作の名前def;
 mod 操作の履歴def;
 #[path = "是正方法def.rs"]
 mod 是正方法def;
+#[path = "書き戻した結果def.rs"]
+mod 書き戻した結果def;
 #[path = "書き戻しの可否def.rs"]
 mod 書き戻しの可否def;
 #[path = "検査した件数def.rs"]
@@ -154,6 +156,8 @@ mod 種類付き開いているファイルdef;
 mod 編集できるファイルdef;
 #[path = "編集ファイルの版def.rs"]
 mod 編集ファイルの版def;
+#[path = "自動で書き戻すファイルdef.rs"]
+mod 自動で書き戻すファイルdef;
 #[path = "自動保存のファイルdef.rs"]
 mod 自動保存のファイルdef;
 #[path = "自動保存のファイルと失敗の通知状態def.rs"]
@@ -227,7 +231,8 @@ pub use 戻した結果def::戻した結果;
 pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
 pub use 操作の名前def::操作の名前;
 pub use 是正方法def::{是正方法, 是正方法の生成Error};
-pub use 書き戻しの可否def::書き戻しの可否;
+pub use 書き戻した結果def::書き戻した結果;
+pub(crate) use 書き戻しの可否def::書き戻しの可否;
 pub use 検査した件数def::検査した件数;
 pub use 検査できるファイルdef::検査できるファイル;
 pub use 検査の指摘def::検査の指摘;
@@ -244,6 +249,7 @@ pub use 種類の拡張子とプロジェクトフォルダーdef::種類の拡�
 pub use 種類の登録簿とプロジェクトフォルダーdef::種類の登録簿とプロジェクトフォルダー;
 pub use 編集できるファイルdef::編集できるファイル;
 pub use 編集ファイルの版def::編集ファイルの版;
+pub use 自動で書き戻すファイルdef::自動で書き戻すファイル;
 pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
 pub use 自動保存の失敗def::自動保存の失敗;

@@ -1,18 +1,30 @@
 //! glTF読込と画像デコードの型付きエラー。
 mod scatter;
+#[path = "error/ソースのgltfのparseerrordef.rs"]
+mod ソースのgltfのparseerrordef;
 #[path = "error/ソースのgltfのreaderrordef.rs"]
 mod ソースのgltfのreaderrordef;
+#[path = "error/ソースのgltfの値の確認errordef.rs"]
+mod ソースのgltfの値の確認errordef;
+#[path = "error/ソースのファイルのreaderrordef.rs"]
+mod ソースのファイルのreaderrordef;
 #[path = "error/チャンク目録.rs"]
 mod チャンク目録;
 #[path = "error/テクスチャの格納errordef.rs"]
 mod テクスチャの格納errordef;
 #[path = "error/植生の配置errordef.rs"]
 mod 植生の配置errordef;
+#[path = "error/画像の復号errordef.rs"]
+mod 画像の復号errordef;
 pub use scatter::散布のコンパイルError;
+pub use ソースのgltfのparseerrordef::ソースのglTFのparseError;
 pub use ソースのgltfのreaderrordef::ソースのglTFのreadError;
+pub use ソースのgltfの値の確認errordef::ソースのglTFの値の確認Error;
+pub use ソースのファイルのreaderrordef::ソースのファイルのreadError;
 pub(crate) use チャンク目録::チャンク目録のコンパイルError;
 pub use テクスチャの格納errordef::テクスチャの格納のコンパイルError;
 pub use 植生の配置errordef::植生の配置のコンパイルError;
+pub use 画像の復号errordef::画像の復号Error;
 #[derive(Debug, thiserror::Error)]
 pub enum アセットのコンパイルError {
     #[error("アセット実行時形式への変換に失敗した: {0}")]

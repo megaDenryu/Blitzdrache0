@@ -17,7 +17,9 @@ pub(super) fn try_デコードする(gltf: &読み込んだGltf, テクスチャ
     let 画像 = テクスチャ.source();
     let (バイト列, 参照パス) = try_画像バイト列を取り出す(gltf, &画像)?;
 
-    let 復号済み = try_画像のバイト列をrgba8へ復号する(&バイト列).map_err(|誤り| ソースのglTFのreadError::画像デコード失敗(誤り.to_string()))?;
+    let 復号済み = try_画像のバイト列をrgba8へ復号する(&バイト列).map_err(|原因| ソースのglTFのreadError::画像デコード失敗 {
+        テクスチャ番号: テクスチャ.index(), 原因
+    })?;
     Ok((復号済み, 参照パス))
 }
 

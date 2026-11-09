@@ -18,6 +18,7 @@
 //! この3つ分けを写した面積でなく両端の平面までの隔たりで判ずる理由は
 //! `crates/blitz_collision/src/triangle/線分と平面の関わりdef.rs` にある。
 
+use crate::solver::求解が扱う変位;
 use blitz_math::{ローカル, 方向};
 
 use crate::shape::{三角形の頂点の番号, 局所座標の三角形, 形の局所座標の位置, 形の局所座標の変位, 形を貫く線分, 面の向きを備えた三角形};

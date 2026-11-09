@@ -13,6 +13,7 @@ use blitz_editor_view::{ゲームビューの欄へ重ねるもの, 再生の操
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
+use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューの集まりdef::この描画の描く対象;
 use crate::再生の層def::{
@@ -55,6 +56,10 @@ impl 再生の層 for 再生を持たない層 {
 
     fn readビルドの記録に合わせた再生の選択肢list(&mut self) -> 再生の選択肢Listを読み直した結果Result {
         再生の選択肢Listを読み直した結果Result::続ける
+    }
+
+    fn take前回の再生の選択肢を版で断った失敗(&mut self) -> Option<お知らせ欄へ出す失敗> {
+        None
     }
 
     fn 描画の生成条件がゲームと合うかを判定する(&mut self, _表示: &アプリのウインドウ) -> 描画の生成条件がゲームと合うかの答えResult {

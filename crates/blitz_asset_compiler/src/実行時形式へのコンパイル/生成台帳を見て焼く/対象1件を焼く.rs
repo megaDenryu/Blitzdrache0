@@ -23,8 +23,7 @@ pub(super) struct 焼き上がり {
 impl 対象1件の仕上げ係<'_> {
     pub(super) fn try_対象を焼いて書き出す(&self, 対象: &コンパイル対象) -> Result<焼き上がり, crate::実行時アセットのコンパイルError> {
         let 結果 = self.try_対象をコンパイルする(対象).map_err(crate::実行時アセットのコンパイルError::ソースが不正)?;
-        let 実行時パス = 対象.try_write生成物(&結果.実行時バイト列)?;
-        self.書き込みの有無.書いたことを知らせる();
+        let 実行時パス = self.対象1件の書き出し係.try_write生成物して知らせる(対象, &結果.実行時バイト列)?;
         let 宣言 = self
             .コンパイル係
             .try_安定idが指すソースのファイルを参照する(&対象.id)

@@ -32,6 +32,7 @@
 
 use crate::shape::{形の局所座標の位置, 形の局所座標の変位, 形の局所座標の生成Error};
 use crate::solver::掃引で動けた割合;
+use crate::solver::求解が扱う変位;
 
 /// 動く形の対を、片方を静止させた片側の掃引へ写す還元。静止させる側の変位と、掃引する側へ与える相対変位を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -10,8 +10,12 @@
 pub(crate) trait 求解が扱う変位: Copy {
     fn 内積(self, 相手: Self) -> f64;
     fn 外積(self, 相手: Self) -> Self;
-    fn 長さの二乗(self) -> f64;
     fn 加える(self, 相手: Self) -> Self;
     fn 引く(self, 相手: Self) -> Self;
     fn 実数倍する(self, 倍率: f64) -> Self;
+
+    // 長さの二乗は自分との内積であり、2つの変位の型で式が同じなので、能力の既定の実装に置く。
+    fn 長さの二乗(self) -> f64 {
+        self.内積(self)
+    }
 }

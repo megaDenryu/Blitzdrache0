@@ -13,8 +13,7 @@ pub(super) enum ランチャーへの登録Kind {
 impl M不変Data for ランチャーへの登録Kind {}
 impl MValueObject for ランチャーへの登録Kind {}
 
-pub(super) fn try_登録するフォルダーを選ぶ(種類: ランチャーへの登録Kind) -> Result<Option<絶対ディレクトリパス>, ランチャーの操作Error> {
-    let 選び方 = ファイルの選び方::OS標準の画面で選ぶ;
+pub(super) fn try_登録するフォルダーを選ぶ(選び方: &ファイルの選び方, 種類: ランチャーへの登録Kind) -> Result<Option<絶対ディレクトリパス>, ランチャーの操作Error> {
     let Some(フォルダー) = 選び方.プロジェクトフォルダーを選ぶ() else { return Ok(None) };
     match プロジェクトの目印::try_read(&フォルダー) {
         Ok(_) => {}

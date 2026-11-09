@@ -13,6 +13,7 @@
 
 use crate::shape::{三角形の頂点の番号, 形の局所座標の変位, 形を掃引するカプセル, 形を貫く線分};
 use crate::solver::最初に触れる特徴の探索;
+use crate::solver::求解が扱う変位;
 
 use super::error::三角形の問い合わせError;
 use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;

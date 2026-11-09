@@ -19,6 +19,7 @@ use super::candidate::接触の特徴の候補;
 use super::capsule::高さ場を掃引するカプセル;
 use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;
 use super::升目の地表の三角形def::升目の地表の三角形;
+use crate::solver::求解が扱う変位;
 use crate::solver::{特徴の候補ごとの求解, 軸の端};
 
 const 長さの上限メートル: f64 = 高さ場の問い合わせが受け付ける長さの絶対値の上限メートル;

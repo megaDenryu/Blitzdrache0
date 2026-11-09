@@ -12,6 +12,7 @@
 
 use crate::shape::{形の局所座標の位置, 形の局所座標の変位};
 use crate::solver::二つの直線の最近接の媒介変数;
+use crate::solver::求解が扱う変位;
 
 pub(super) struct 二つの線分の最近接の点 {
     第1の線分の上の点: 形の局所座標の位置,

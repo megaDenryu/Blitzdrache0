@@ -13,6 +13,7 @@
 //! (`_doc/設計/世界の形と衝突基盤.md`「判断10: 衝突形状が宣言できる属性」)。
 
 use crate::shape::{三角形の頂点の番号, 形の局所座標の変位, 面の向きを備えた三角形};
+use crate::solver::求解が扱う変位;
 use crate::triangle::三角形で当たった特徴;
 
 use super::clip_feature_pair::切り抜きの特徴の対;

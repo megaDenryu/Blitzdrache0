@@ -8,7 +8,7 @@ use std::path::PathBuf;
 
 use blitz_file::{相対ファイルパス, 絶対ディレクトリパス};
 
-use crate::error::ソースのglTFのreadError;
+use crate::error::{ソースのglTFのreadError, ソースのファイルのreadError};
 
 /// glTFファイルの入っているディレクトリからの相対ファイルパスとしてバイト列を読む。戻り値は読んだバイト列と、
 /// 実際に読んだファイルの生のパス(参照ファイル一覧・ホットリロード監視用。シーンの参照ファイル一覧が生のパスで持つ)。
@@ -16,8 +16,12 @@ use crate::error::ソースのglTFのreadError;
 /// 前提: `uri`は`data:`スキームでないことを呼び出し側が確認済み
 /// (data URIは未対応として個別の型付きエラーで扱う)。
 pub(super) fn try_外部ファイルを読む(gltfのディレクトリ: &絶対ディレクトリパス, uri: &str) -> Result<(Vec<u8>, PathBuf), ソースのglTFのreadError> {
-    let 相対 = 相対ファイルパス::try_from斜線で区切った表記(uri).map_err(|理由| ソースのglTFのreadError::ファイル読込失敗(format!("{gltfのディレクトリ} の glTF の uri {uri} を相対ファイルパスとして読めない: {理由}")))?;
+    let 相対 = 相対ファイルパス::try_from斜線で区切った表記(uri).map_err(|原因| ソースのファイルのreadError::Uriが相対ファイルパスでない {
+        gltfのディレクトリ: gltfのディレクトリ.clone(),
+        uri: uri.to_string(),
+        原因,
+    })?;
     let ファイル = gltfのディレクトリ.相対ファイルパスを繋ぐ(&相対);
-    let バイト列 = ファイル.try_読む().map_err(|誤り| ソースのglTFのreadError::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
+    let バイト列 = ファイル.try_読む().map_err(|原因| ソースのファイルのreadError::読めない { ファイル: ファイル.clone(), 原因 })?;
     Ok((バイト列, ファイル.外部の道具へ渡すパス().to_path_buf()))
 }

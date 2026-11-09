@@ -6,6 +6,7 @@
 
 use super::super::高さ場の格子原点からの位置def::高さ場の格子原点からの位置;
 use super::升目の地表の三角形def::升目の地表の三角形;
+use crate::solver::求解が扱う変位;
 
 impl 升目の地表の三角形 {
     pub(super) fn 面の上の点が内側にあるか(&self, 点: 高さ場の格子原点からの位置) -> bool {

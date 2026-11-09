@@ -4,7 +4,7 @@
 use blitz_engine::{TRSの成分の生成Error, ジョイントアニメーションチャンネル, チャンネル, 補間Kind};
 use blitz_math::{クォータニオン, 位置, 軸ごとの倍率};
 
-use crate::error::ソースのglTFのreadError;
+use crate::error::{ソースのglTFのreadError, ソースのglTFの値の確認Error};
 
 use super::keyframe;
 use super::output::{try_スケール出力を読む, try_回転出力を読む, try_平行移動出力を読む};
@@ -59,5 +59,5 @@ fn try_時刻列を読む<'a, 's, F>(読み取り器: &gltf::animation::util::Re
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
-    読み取り器.read_inputs().map(Iterator::collect).ok_or_else(|| ソースのglTFのreadError::解析失敗("アニメーション入力の読み取りに失敗した".to_string()))
+    読み取り器.read_inputs().map(Iterator::collect).ok_or(ソースのglTFの値の確認Error::アニメーション入力を読めない.into())
 }

@@ -26,12 +26,12 @@ use std::collections::BTreeMap;
 use blitz_asset_compiler::{ソースルート, 内容ハッシュ};
 
 use super::error::生成物のソースアセットの取り揃えError;
-use super::gltfの相対パスdef::gltfの相対パス;
+use super::gltfの相対パスdef::Gltfの相対パス;
 use crate::ファイルの走査;
 
-const gltfの拡張子: &str = "gltf";
+const GLTFの拡張子: &str = "gltf";
 
-pub(super) struct 生成の直前のgltfのコピー(BTreeMap<gltfの相対パス, 内容ハッシュ>);
+pub(super) struct 生成の直前のgltfのコピー(BTreeMap<Gltfの相対パス, 内容ハッシュ>);
 
 impl 生成の直前のgltfのコピー {
     pub(super) fn try_ソースルートの下でいま撮る(ソースルート: &ソースルート) -> Result<Self, 生成物のソースアセットの取り揃えError> {
@@ -48,7 +48,7 @@ impl 生成の直前のgltfのコピー {
     /// 返すのは、台帳へ書く指紋が生成の後の状態を材料にするためである。
     pub(super) fn check生成の後の食い違い(&self, ソースルート: &ソースルート) -> Result<内容ハッシュ, 生成物のソースアセットの取り揃えError> {
         let 生成の後 = try_gltfごとの内容ハッシュを集める(ソースルート)?;
-        let 食い違ったパス一覧: Vec<gltfの相対パス> = self
+        let 食い違ったパス一覧: Vec<Gltfの相対パス> = self
             .0
             .iter()
             .filter(|(パス, 生成の前のハッシュ)| 生成の後.get(*パス).is_some_and(|生成の後のハッシュ| 生成の後のハッシュ != *生成の前のハッシュ))
@@ -62,18 +62,18 @@ impl 生成の直前のgltfのコピー {
     }
 }
 
-fn try_gltfごとの内容ハッシュを集める(ソースルート: &ソースルート) -> Result<BTreeMap<gltfの相対パス, 内容ハッシュ>, 生成物のソースアセットの取り揃えError> {
-    let 一覧 = ファイルの走査::try_宣言したディレクトリの下を集める(&[ソースルート.このディレクトリ()], &[gltfの拡張子]).map_err(生成物のソースアセットの取り揃えError::gltfの走査に失敗した)?;
+fn try_gltfごとの内容ハッシュを集める(ソースルート: &ソースルート) -> Result<BTreeMap<Gltfの相対パス, 内容ハッシュ>, 生成物のソースアセットの取り揃えError> {
+    let 一覧 = ファイルの走査::try_宣言したディレクトリの下を集める(&[ソースルート.このディレクトリ()], &[GLTFの拡張子]).map_err(生成物のソースアセットの取り揃えError::Gltfの走査に失敗した)?;
     let mut 表 = BTreeMap::new();
     for パス in 一覧 {
-        let ハッシュ = 内容ハッシュ::try_fromファイルの中身(パス.外部の道具へ渡すパス()).map_err(生成物のソースアセットの取り揃えError::gltfの中身を読めなかった)?;
-        表.insert(gltfの相対パス::from走査の起点からの相対(ソースルート.このディレクトリ(), &パス), ハッシュ);
+        let ハッシュ = 内容ハッシュ::try_fromファイルの中身(パス.外部の道具へ渡すパス()).map_err(生成物のソースアセットの取り揃えError::Gltfの中身を読めなかった)?;
+        表.insert(Gltfの相対パス::from走査の起点からの相対(ソースルート.このディレクトリ(), &パス), ハッシュ);
     }
     Ok(表)
 }
 
 /// 写しの1件を畳むための文字列。パスと中身のハッシュを並べるのは、中身が同じでも名前や並びが変われば
 /// 生成の材料が変わったことになるためである。
-fn 写しの1件の文字列を作る(パス: &gltfの相対パス, ハッシュ: 内容ハッシュ) -> String {
+fn 写しの1件の文字列を作る(パス: &Gltfの相対パス, ハッシュ: 内容ハッシュ) -> String {
     format!("{} {}\n", パス.文字列を見せる(), ハッシュ.to十六進の文字列())
 }

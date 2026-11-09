@@ -11,6 +11,7 @@
 //! `crates/blitz_collision/src/接触点集合/接触生成の余白メートルdef.rs` にある。
 
 use crate::shape::任意姿勢の直方体の倍精度の幾何;
+use crate::solver::求解が扱う変位;
 use crate::任意姿勢の直方体への詳細判定::直方体で当たった特徴;
 
 use super::error::接触点集合の問い合わせError;

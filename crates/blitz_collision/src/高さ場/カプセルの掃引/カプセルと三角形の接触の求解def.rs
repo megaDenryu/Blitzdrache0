@@ -26,6 +26,7 @@ use super::feature::地表に触れた特徴;
 use super::升目の地表の三角形def::升目の地表の三角形;
 use super::触れた場所def::触れた場所;
 use super::触れた場所def::軸と特徴の最近接;
+use crate::solver::求解が扱う変位;
 use crate::solver::{接触の隔たりを備えた掃引する軸, 最初に触れる特徴の探索, 特徴の候補ごとの求解, 線分の上の最近接, 軸の端};
 
 pub(super) struct カプセルと三角形の接触の求解<'掃引> {

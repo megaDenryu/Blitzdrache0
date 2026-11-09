@@ -13,6 +13,7 @@
 //! `crates/blitz_collision/src/三角形網/覆いに触れる三角形の走査def.rs`にある。
 
 use crate::shape::{全方向へ広げる長さ, 局所座標の軸平行の直方体, 形を掃引するカプセル};
+use crate::solver::求解が扱う変位;
 use crate::solver::{掃引で動けた割合, 最も小さい量の候補だけを覚える器};
 use crate::triangle::{カプセルが三角形に最初に触れる点, 三角形のカプセルの掃引の問い合わせ};
 

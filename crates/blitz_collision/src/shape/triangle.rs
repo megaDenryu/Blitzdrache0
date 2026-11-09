@@ -14,6 +14,7 @@
 use super::三角形の頂点の番号def::三角形の頂点の番号;
 use super::形の局所座標の位置def::形の局所座標の位置;
 use super::形の局所座標の変位def::形の局所座標の変位;
+use crate::solver::求解が扱う変位;
 
 /// 3つの頂点の位置で表す三角形。頂点の並びが面に垂直な向きを決める。
 #[derive(Debug, Clone, Copy, PartialEq)]

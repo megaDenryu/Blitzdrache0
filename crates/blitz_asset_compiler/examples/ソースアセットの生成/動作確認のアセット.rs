@@ -11,8 +11,8 @@ use super::{材質境界の検収シーンのgltfのjson, 材質境界の検収�
 use crate::try_ファイルへ書き込む;
 
 pub(super) fn try_write動作確認のアセット(動作確認: &動作確認のソースのパス) -> Result<(), String> {
-    try_ファイルへ書き込む(動作確認.板(), 四角形のgltfのjson::gltfのJSON文字列.as_bytes())?;
-    let 代替のgltfのjson = 四角形のgltfのjson::gltfのJSON文字列.replace(&動作確認.板のベースカラー().名前の表記(), &動作確認.代替板のベースカラー().名前の表記());
+    try_ファイルへ書き込む(動作確認.板(), 四角形のgltfのjson::GLTFのJSON文字列.as_bytes())?;
+    let 代替のgltfのjson = 四角形のgltfのjson::GLTFのJSON文字列.replace(&動作確認.板のベースカラー().名前の表記(), &動作確認.代替板のベースカラー().名前の表記());
     try_ファイルへ書き込む(動作確認.代替板(), 代替のgltfのjson.as_bytes())?;
     try_ファイルへ書き込む(動作確認.板の共有バッファ(), &geometry::バッファバイト列を作る())?;
     textures::try_quad用の単色画像2枚を保存する(動作確認)?;
@@ -39,7 +39,7 @@ fn try_write遠方環境の検収アセット(動作確認: &動作確認のソ�
 }
 
 fn try_writeシャドウ検証アセット(動作確認: &動作確認のソースのパス) -> Result<(), String> {
-    try_ファイルへ書き込む(動作確認.影のシーン(), 影の確認シーンのgltfのjson::gltfのJSON文字列.as_bytes())?;
+    try_ファイルへ書き込む(動作確認.影のシーン(), 影の確認シーンのgltfのjson::GLTFのJSON文字列.as_bytes())?;
     try_ファイルへ書き込む(動作確認.影のシーンの共有バッファ(), &影の確認シーンの幾何::バッファバイト列を作る())?;
     影の確認シーンのテクスチャ::try_影の確認シーンの白画像を保存する(動作確認)
 }
