@@ -37,11 +37,9 @@ pub(crate) enum 一覧のwriteError {
     パスを文字列にできない(String),
 }
 
-/// 一覧の操作Errorとは、フォルダーの実体または現在の時刻を読めなかった理由のことである。
+/// 一覧の操作Errorとは、一覧の変更に使う現在の時刻を読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 一覧の操作Error {
-    #[error("フォルダーの実体を読めない: {0}")]
-    実体を読めない(#[from] std::io::Error),
     #[error("現在の時刻を協定世界時の経過秒にできない: {0}")]
     時刻を読めない(#[from] std::time::SystemTimeError),
 }

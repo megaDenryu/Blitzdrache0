@@ -31,7 +31,7 @@ impl MValueObject for 操作の表示に使う値 {}
 impl 操作の表示に使う値 {
     /// 層6が描画ごとに層3から読んだ、プロジェクトフォルダーの有無を受けた値を返す。
     #[must_use]
-    pub fn withプロジェクトフォルダーがあるか(self, プロジェクトフォルダーがあるか: bool) -> Self {
+    pub fn withプロジェクトフォルダーの有無(self, プロジェクトフォルダーがあるか: bool) -> Self {
         Self { プロジェクトフォルダーがあるか, ..self }
     }
 

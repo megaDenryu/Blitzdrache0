@@ -11,7 +11,7 @@ impl M不変Data for 最後に開いた時刻 {}
 impl MValueObject for 最後に開いた時刻 {}
 
 impl 最後に開いた時刻 {
-    pub(crate) fn try_今() -> Result<Self, SystemTimeError> {
+    pub(crate) fn try_new() -> Result<Self, SystemTimeError> {
         Ok(Self(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs()))
     }
 

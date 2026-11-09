@@ -5,6 +5,10 @@ mod ランチャーerrordef;
 mod ランチャーの操作errordef;
 #[path = "ブリッツランチャーdef/ランチャーへの登録.rs"]
 mod ランチャーへの登録;
+#[path = "ブリッツランチャーdef/一覧を保存した後の知らせ.rs"]
+mod 一覧を保存した後の知らせ;
+#[path = "ブリッツランチャーdef/ランチャーの登録行def.rs"]
+mod ランチャーの登録行def;
 #[path = "ブリッツランチャーdef/ランチャーの登録行listdef.rs"]
 mod ランチャーの登録行listdef;
 #[path = "ブリッツランチャーdef/ランチャーのプロジェクト管理def.rs"]

@@ -1,38 +1,48 @@
-//! 一覧の保存先と、起動時に読んだ結果で決める書き戻しの可否。
+//! 一覧の保存先と、最後に読んだ結果で決める書き戻しの可否。
 
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻しの可否};
 use super::一覧の保存の形def::一覧の保存の形;
-use super::登録したプロジェクトの行def::登録したプロジェクトの行;
+use super::登録したプロジェクトlistdef::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError, 一覧を書いた結果};
 
-/// 一覧のファイルとは、保存先と、その起動のあいだ変えない書き戻しの可否の組のことである。
+/// 一覧のファイルとは、保存先と、最後に読んだときに決めた書き戻しの可否の組のことである。
 pub(super) struct 一覧のファイル {
     保存先: エディターの利用者ごとの設定のパス,
     書き戻しの可否: 書き戻しの可否,
 }
 
 impl 一覧のファイル {
-    pub(super) fn read(保存先: エディターの利用者ごとの設定のパス) -> (Self, 登録したプロジェクトの行, Option<一覧のreadError>) {
-        let 結果 = Self::try_read行(&保存先);
-        let (行, 失敗, 書き戻しの可否) = match 結果 {
+    pub(super) fn read(保存先: エディターの利用者ごとの設定のパス) -> (Self, 登録したプロジェクトList, Option<一覧のreadError>) {
+        let (行, 失敗, 可否) = Self::read保存先(&保存先);
+        (Self { 保存先, 書き戻しの可否: 可否 }, 行, 失敗)
+    }
+
+    /// 保存先を読み直し、書き戻しの可否も今読んだときのものに替える。
+    pub(super) fn readし直す(&mut self) -> (登録したプロジェクトList, Option<一覧のreadError>) {
+        let (行, 失敗, 可否) = Self::read保存先(&self.保存先);
+        self.書き戻しの可否 = 可否;
+        (行, 失敗)
+    }
+
+    fn read保存先(保存先: &エディターの利用者ごとの設定のパス) -> (登録したプロジェクトList, Option<一覧のreadError>, 書き戻しの可否) {
+        match Self::try_read行(保存先) {
             Ok(行) => (行, None, 書き戻しの可否::書き戻してよい),
             Err(理由) => {
                 let 可否 = 理由.書き戻しの可否();
-                (登録したプロジェクトの行::default(), Some(理由), 可否)
+                (登録したプロジェクトList::default(), Some(理由), 可否)
             }
-        };
-        (Self { 保存先, 書き戻しの可否 }, 行, 失敗)
+        }
     }
 
-    fn try_read行(保存先: &エディターの利用者ごとの設定のパス) -> Result<登録したプロジェクトの行, 一覧のreadError> {
+    fn try_read行(保存先: &エディターの利用者ごとの設定のパス) -> Result<登録したプロジェクトList, 一覧のreadError> {
         match 保存先.エディターの設定().ブリッツランチャーのプロジェクトの一覧().try_読む() {
             Ok(内容) => 一覧の保存の形::try_from内容(&内容)?.try_into行(),
-            Err(理由) if 理由.kind() == std::io::ErrorKind::NotFound => Ok(登録したプロジェクトの行::default()),
+            Err(理由) if 理由.kind() == std::io::ErrorKind::NotFound => Ok(登録したプロジェクトList::default()),
             Err(理由) => Err(理由.into()),
         }
     }
 
-    pub(super) fn try_write(&self, 行: &登録したプロジェクトの行) -> Result<一覧を書いた結果, 一覧のwriteError> {
+    pub(super) fn try_write(&self, 行: &登録したプロジェクトList) -> Result<一覧を書いた結果, 一覧のwriteError> {
         if !self.書き戻しの可否.書いてよいか() {
             return Ok(一覧を書いた結果::書き戻さなかった);
         }

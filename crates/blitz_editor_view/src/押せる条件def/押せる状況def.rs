@@ -15,7 +15,7 @@ pub(crate) struct 押せる状況<'履歴> {
 
 impl<'履歴> 押せる状況<'履歴> {
     #[must_use]
-    pub(crate) fn withプロジェクトフォルダーがあるか(self, プロジェクトフォルダーがあるか: bool) -> Self {
+    pub(crate) fn withプロジェクトフォルダーの有無(self, プロジェクトフォルダーがあるか: bool) -> Self {
         Self { プロジェクトフォルダーがあるか, ..self }
     }
 

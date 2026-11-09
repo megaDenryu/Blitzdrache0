@@ -3,7 +3,7 @@
 use std::path::Path;
 use blitz_editor_core::{保存の形の版の番号, 絶対ディレクトリパス, 読める保存の形の版の範囲};
 use crate::エディターの利用者ごとの設定def::版確認用の保存の形;
-use super::登録したプロジェクトの行def::登録したプロジェクトの行;
+use super::登録したプロジェクトlistdef::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError, 最後に開いた時刻, 登録したプロジェクト};
 
 const 読める版: 読める保存の形の版の範囲 = 読める保存の形の版の範囲::new(保存の形の版の番号::new(1), 保存の形の版の番号::new(1));
@@ -32,20 +32,20 @@ impl 一覧の保存の形 {
         Ok(serde_json::from_slice(内容)?)
     }
 
-    pub(super) fn try_into行(self) -> Result<登録したプロジェクトの行, 一覧のreadError> {
-        let mut 行 = 登録したプロジェクトの行::default();
+    pub(super) fn try_into行(self) -> Result<登録したプロジェクトList, 一覧のreadError> {
+        let mut 行 = 登録したプロジェクトList::default();
         for 保存した行 in self.プロジェクト {
             if !Path::new(&保存した行.フォルダー).is_absolute() {
                 return Err(一覧のreadError::絶対パスでない(保存した行.フォルダー));
             }
             let フォルダー = 絶対ディレクトリパス::try_fromダイアログで選ばれたもの(保存した行.フォルダー)?;
             let 時刻 = 最後に開いた時刻::from保存した経過秒(保存した行.最後に開いた時刻);
-            行.try_追加する(登録したプロジェクト::new(フォルダー, 時刻))?;
+            行.追加する(登録したプロジェクト::new(フォルダー, 時刻));
         }
         Ok(行)
     }
 
-    pub(super) fn try_from行(行: &登録したプロジェクトの行) -> Result<Self, 一覧のwriteError> {
+    pub(super) fn try_from行(行: &登録したプロジェクトList) -> Result<Self, 一覧のwriteError> {
         let プロジェクト = 行.新しい順の行().into_iter().map(|行| {
             let フォルダー = 行.フォルダー().外部の道具へ渡すパス().to_str().ok_or_else(|| 一覧のwriteError::パスを文字列にできない(行.フォルダー().to_string()))?;
             Ok(行の保存の形 { フォルダー: フォルダー.to_owned(), 最後に開いた時刻: 行.最後に開いた時刻().保存する経過秒() })

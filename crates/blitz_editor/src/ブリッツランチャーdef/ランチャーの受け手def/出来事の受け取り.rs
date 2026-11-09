@@ -17,11 +17,11 @@ impl ApplicationHandler for ランチャーの受け手 {
         ウインドウ.出来事を渡す(&出来事);
         match 出来事 {
             WindowEvent::CloseRequested => { self.ウインドウ = None; イベントループ.exit(); }
-            WindowEvent::Focused(true) => { self.プロジェクト.行を読み直す(); ウインドウ.再描画を求める(); }
+            WindowEvent::Focused(true) => { self.プロジェクト.readし直す(); ウインドウ.再描画を求める(); }
             WindowEvent::RedrawRequested => match ウインドウ.try_描く(self.プロジェクト.画面()) {
                 Ok(操作list) => {
                     if !操作list.is_empty() {
-                        self.プロジェクト.操作を行う(操作list);
+                        self.プロジェクト.apply操作list(操作list);
                         ウインドウ.再描画を求める();
                     }
                 }
