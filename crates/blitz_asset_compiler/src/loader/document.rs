@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-use crate::error::{ソースのglTFのreadError, ソースのファイルのreadError};
+use crate::error::{ソースのglTFのparseError, ソースのglTFのreadError, ソースのファイルのreadError};
 
 use super::buffer::try_バッファ一覧を解決する;
 
@@ -25,7 +25,7 @@ pub(super) struct 読み込んだGltf {
 /// 前提: glTFが `uri` で指すバッファと画像はglTFの決め事に従ってglTFファイルの入っているディレクトリからの相対で読むため、基準ディレクトリにそのディレクトリを持つ。
 pub(super) fn try_gltfを開く(ファイル: &絶対ファイルパス) -> Result<読み込んだGltf, ソースのglTFのreadError> {
     let バイト列 = ファイル.try_読む().map_err(|原因| ソースのファイルのreadError::読めない { ファイル: ファイル.clone(), 原因 })?;
-    let gltf::Gltf { document, blob } = gltf::Gltf::from_slice(&バイト列)?;
+    let gltf::Gltf { document, blob } = gltf::Gltf::from_slice(&バイト列).map_err(ソースのglTFのparseError::from解析の誤り)?;
 
     let 基準ディレクトリ = ファイル.親のディレクトリ();
     let (バッファ一覧, バッファ参照パス一覧) = try_バッファ一覧を解決する(&document, &基準ディレクトリ, blob)?;

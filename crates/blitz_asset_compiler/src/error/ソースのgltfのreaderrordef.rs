@@ -5,7 +5,7 @@
 
 use thiserror::Error;
 
-use super::{ソースのglTFの値の確認Error, ソースのファイルのreadError, テクスチャの格納のコンパイルError, 植生の配置のコンパイルError};
+use super::{ソースのglTFのparseError, ソースのglTFの値の確認Error, ソースのファイルのreadError, テクスチャの格納のコンパイルError, 植生の配置のコンパイルError};
 use crate::loader::画像の復号::画像の復号Error;
 use blitz_engine::アセットID;
 
@@ -16,7 +16,7 @@ pub enum ソースのglTFのreadError {
     #[error("ファイル読込に失敗した: {0}")]
     ファイル読込失敗(#[from] ソースのファイルのreadError),
     #[error("glTFの解析に失敗した: {0}")]
-    解析失敗(#[from] gltf::Error),
+    解析失敗(#[from] ソースのglTFのparseError),
     #[error("テクスチャ{テクスチャ番号}の画像デコードに失敗した: {原因}")]
     画像デコード失敗 {
         テクスチャ番号: usize,
