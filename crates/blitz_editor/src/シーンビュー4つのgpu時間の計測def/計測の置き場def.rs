@@ -25,6 +25,10 @@ impl M不変Data for 計測の置き場 {}
 impl MValueObject for 計測の置き場 {}
 
 impl 計測の置き場 {
+    pub(crate) fn ディレクトリ(&self) -> &絶対ディレクトリパス {
+        self.パス.このディレクトリ()
+    }
+
     /// 起動の引数の語をディレクトリとして、作業ディレクトリを基準に絶対パスへ直して包む。空の語は置き場にならない。
     pub(crate) fn from起動の引数(語: String) -> Result<Self, ルートの生成Error> {
         Ok(Self {
