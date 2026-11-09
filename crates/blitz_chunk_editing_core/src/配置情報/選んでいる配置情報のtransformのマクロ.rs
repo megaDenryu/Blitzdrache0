@@ -8,15 +8,15 @@
 #[doc(hidden)]
 #[macro_export]
 macro_rules! 選んでいる配置情報のTransformを作る [
-    ($($種類:ident => $置き場:ident),+) => [
+    ($($種類:ident => $格納先:ident),+) => [
         /// 選んでいる配置情報のTransformとは、選んでいる配置情報の識別子と、その種類の型のままの `配置情報のTransform` の組のことである。`配置情報の種類の一覧!` が生成する。
         #[derive(Debug, Clone, PartialEq)]
         pub enum 選んでいる配置情報のTransform {
             $(
                 #[doc = concat!("種類「", stringify!($種類), "」の配置情報の識別子とTransform。")]
                 $種類(
-                    <$crate::$置き場<'static> as $crate::配置情報置き場<'static>>::識別子,
-                    $crate::配置情報のTransform<<$crate::$置き場<'static> as $crate::配置情報置き場<'static>>::回転, <$crate::$置き場<'static> as $crate::配置情報置き場<'static>>::大きさ>,
+                    <$crate::$格納先<'static> as $crate::配置情報格納先<'static>>::識別子,
+                    $crate::配置情報のTransform<<$crate::$格納先<'static> as $crate::配置情報格納先<'static>>::回転, <$crate::$格納先<'static> as $crate::配置情報格納先<'static>>::大きさ>,
                 ),
             )+
         }
@@ -49,13 +49,13 @@ macro_rules! 選んでいる配置情報のTransformを作る [
 
             /// この値のTransformで、対象の配置情報のTransformを置き換えるコマンド。対象が世界のファイルに無ければ `選んでいる配置情報が無い` を返す。
             pub fn try_transformを置き換えるコマンドを作る(&self, ファイル: &$crate::世界のファイル) -> Result<$crate::世界のファイルCommand, $crate::配置情報のコマンドの生成Error> {
-                use $crate::配置情報置き場 as _;
-                use $crate::配置情報置き場の共通手順 as _;
+                use $crate::配置情報格納先 as _;
+                use $crate::配置情報格納先の共通手順 as _;
                 match self {
                     $(Self::$種類(識別子, transform) => {
-                        let 置き場 = <$crate::$置き場 as $crate::配置情報置き場>::from世界のファイル(ファイル);
-                        置き場.try_find配置情報(識別子)?;
-                        Ok(置き場.try_transformを置き換えるコマンドを作る(識別子, *transform)?)
+                        let 格納先 = <$crate::$格納先 as $crate::配置情報格納先>::from世界のファイル(ファイル);
+                        格納先.try_find配置情報(識別子)?;
+                        Ok(格納先.try_transformを置き換えるコマンドを作る(識別子, *transform)?)
                     })+
                 }
             }
@@ -65,9 +65,9 @@ macro_rules! 選んでいる配置情報のTransformを作る [
             /// 選んでいる配置情報の、今の世界のファイルでのTransform。世界のファイルに無ければ無い。
             pub fn find_transform(&self, ファイル: &$crate::世界のファイル) -> Option<選んでいる配置情報のTransform> {
                 use $crate::配置情報::配置情報 as _;
-                use $crate::配置情報置き場 as _;
+                use $crate::配置情報格納先 as _;
                 match self {
-                    $(Self::$種類(識別子) => <$crate::$置き場 as $crate::配置情報置き場>::from世界のファイル(ファイル)
+                    $(Self::$種類(識別子) => <$crate::$格納先 as $crate::配置情報格納先>::from世界のファイル(ファイル)
                         .find配置情報(識別子)
                         .map(|配置情報| 選んでいる配置情報のTransform::$種類(識別子.clone(), 配置情報.transform())),)+
                 }

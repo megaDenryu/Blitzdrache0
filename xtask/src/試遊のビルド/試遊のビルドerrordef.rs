@@ -1,12 +1,12 @@
-//! 試遊のビルドError: `cargo xtask playtest-build` が失敗した理由。環境・外部の道具・取り込みの確認・置き場への配置・場所巡りの世界を焼く工程のどれで失敗したかを、選択肢で言う。
+//! 試遊のビルドError: `cargo xtask playtest-build` が失敗した理由。環境・外部の道具・取り込みの確認・フォルダーへの配置・場所巡りの世界を焼く工程のどれで失敗したかを、選択肢で言う。
 //!
 //! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く。工程のエラーは、工程ごとの型付きエラーを`From`で包む。
 
 use std::fmt;
 
+use super::フォルダーへの配置errordef::フォルダーへの配置Error;
 use super::取り込みの確認errordef::取り込みの確認Error;
 use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
-use super::置き場への配置errordef::置き場への配置Error;
 
 #[derive(Debug)]
 pub(crate) enum 試遊のビルドError {
@@ -15,7 +15,7 @@ pub(crate) enum 試遊のビルドError {
     },
     外部の道具(外部の道具の呼び出しError),
     取り込み(取り込みの確認Error),
-    置き場への配置(置き場への配置Error),
+    フォルダーへの配置(フォルダーへの配置Error),
     材料のソースルートのwrite(blitz_dev_build_record::材料のソースルートのwriteError),
     /// 場所巡りの世界の実行時形式を焼けなかった。焼く処理が失敗の理由を標準エラー出力へ出している。
     場所巡りの世界を焼けなかった,
@@ -31,7 +31,7 @@ impl fmt::Display for 試遊のビルドError {
             }
             Self::外部の道具(理由) => write!(書き手, "{理由}"),
             Self::取り込み(理由) => write!(書き手, "{理由}"),
-            Self::置き場への配置(理由) => write!(書き手, "{理由}"),
+            Self::フォルダーへの配置(理由) => write!(書き手, "{理由}"),
             Self::材料のソースルートのwrite(理由) => write!(書き手, "{理由}。リポジトリのルートで cargo xtask playtest-build を走らせ直す"),
             Self::場所巡りの世界を焼けなかった => write!(書き手, "場所巡りの世界の実行時形式を焼けなかった(理由は上に出した焼く処理の失敗の行)"),
         }
@@ -50,8 +50,8 @@ impl From<取り込みの確認Error> for 試遊のビルドError {
     }
 }
 
-impl From<置き場への配置Error> for 試遊のビルドError {
-    fn from(理由: 置き場への配置Error) -> Self {
-        Self::置き場への配置(理由)
+impl From<フォルダーへの配置Error> for 試遊のビルドError {
+    fn from(理由: フォルダーへの配置Error) -> Self {
+        Self::フォルダーへの配置(理由)
     }
 }

@@ -1,8 +1,8 @@
 //! 入れた生成器の確かめとは、Cargo.lock と cargo が入れた道具の記録の2つのファイルの場所を保持し、それを読んで、入れた生成器が Cargo.lock の固定した
 //! graphite のコミットから作られているかを確かめる係のことである。本文の読み方と比べ方は `xtask/src/graphiteの生成物の照合/生成器の版.rs` が持ち、ここはファイルを読む境界だけを持つ。
-//! cargo 置き場は環境変数 `CARGO_HOME` を、無ければ利用者のホームの `.cargo` を使う(cargo 自身と同じ決め方である)。環境変数を読むのはここだけである。
+//! cargo フォルダーは環境変数 `CARGO_HOME` を、無ければ利用者のホームの `.cargo` を使う(cargo 自身と同じ決め方である)。環境変数を読むのはここだけである。
 //! 注意: この確かめ方には3つの限界がある。cargo の内部ファイル `.crates.toml` を読むため、cargo がその書式を変えると読めなくなる。
-//! `CARGO_INSTALL_ROOT` で別の置き場へ入れた生成器は記録が見つからず、食い違いとして落ちる。実際に走る実行ファイルそのものは確かめていない。
+//! `CARGO_INSTALL_ROOT` で別の場所へ入れた生成器は記録が見つからず、食い違いとして落ちる。実際に走る実行ファイルそのものは確かめていない。
 //! 前の2つは正しい生成器を落とす向きに働く。3つ目は、cargo を通さずに実行ファイルを置き換えた場合に限り、記録と違う生成器を通しうる。
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
@@ -12,18 +12,18 @@ use super::生成器の版::Graphiteの固定の版;
 use crate::リポジトリのパス::リポジトリの中のパス;
 
 blitz_file::パスの木! {
-    /// cargo が入れた道具を置く cargo 置き場の中身。
-    Cargo置き場のパス {
+    /// cargo が入れた道具を置く cargo フォルダーの中身。
+    Cargoフォルダーのパス {
         /// cargo が入れた道具の出どころを書き残すファイル。
         入れた道具の記録: ファイル = ".crates.toml",
     }
 }
 
 blitz_file::パスの木! {
-    /// 利用者のホームの中で、cargo が既定置き場にするもの。
+    /// 利用者のホームの中で、cargo が既定フォルダーにするもの。
     利用者のホームのパス {
-        /// 環境変数 `CARGO_HOME` が無いときの cargo 置き場。
-        cargo置き場: ディレクトリ(Cargo置き場のパス) = ".cargo",
+        /// 環境変数 `CARGO_HOME` が無いときの cargo フォルダー。
+        cargoフォルダー: ディレクトリ(Cargoフォルダーのパス) = ".cargo",
     }
 }
 
@@ -34,18 +34,18 @@ pub(super) struct 入れた生成器の確かめ {
 
 impl 入れた生成器の確かめ {
     pub(super) fn try_リポジトリと環境から組む(リポジトリ: &リポジトリの中のパス) -> Result<Self, Graphiteの生成物の照合Error> {
-        let ホームのcargo置き場 = || {
+        let ホームのcargoフォルダー = || {
             let ホーム = 絶対ディレクトリパス::try_from環境変数("USERPROFILE").or_else(|_| 絶対ディレクトリパス::try_from環境変数("HOME")).ok()?;
-            Some(利用者のホームのパス::ルートから組み立てる(ホーム).cargo置き場().clone())
+            Some(利用者のホームのパス::ルートから組み立てる(ホーム).cargoフォルダー().clone())
         };
-        let cargo置き場 = 絶対ディレクトリパス::try_from環境変数("CARGO_HOME")
+        let cargoフォルダー = 絶対ディレクトリパス::try_from環境変数("CARGO_HOME")
             .ok()
-            .map(Cargo置き場のパス::ルートから組み立てる)
-            .or_else(ホームのcargo置き場)
-            .ok_or(Graphiteの生成物の照合Error::Cargo置き場が分からない)?;
+            .map(Cargoフォルダーのパス::ルートから組み立てる)
+            .or_else(ホームのcargoフォルダー)
+            .ok_or(Graphiteの生成物の照合Error::Cargoフォルダーが分からない)?;
         Ok(Self {
             依存の版を固定したファイル: リポジトリ.依存の版を固定したファイル().clone(),
-            入れた道具の記録: cargo置き場.入れた道具の記録().clone(),
+            入れた道具の記録: cargoフォルダー.入れた道具の記録().clone(),
         })
     }
 

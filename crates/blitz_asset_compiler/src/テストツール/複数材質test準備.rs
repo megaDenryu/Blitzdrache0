@@ -20,9 +20,9 @@ static 通し番号: AtomicU64 = AtomicU64::new(0);
 /// 固定のファイル名にすると、片方が上書きしている最中にもう片方が読み、glTFの解析が途中のバイト列で失敗する。
 pub(crate) fn write複数材質のglb(名前: &str) -> 絶対ファイルパス {
     let バイト列 = glbバイト列を組み立てる(&gltfのjson::calc_gltfのjson(), &バッファ実体::二三角形のバイナリ());
-    let 置き場 = crate::テストツール::テスト置き場test準備::消さずに用意する("multi_material_fixture");
+    let ディレクトリ = crate::テストツール::テストディレクトリtest準備::消さずに用意する("multi_material_fixture");
     let 番号 = 通し番号.fetch_add(1, Ordering::Relaxed);
-    let ファイル = crate::テストツール::テスト置き場test準備::直下のファイル(&置き場, &format!("{名前}_{番号}.glb"));
+    let ファイル = crate::テストツール::テストディレクトリtest準備::直下のファイル(&ディレクトリ, &format!("{名前}_{番号}.glb"));
     match ファイル.try_一時ファイル経由で書き込む(&バイト列) {
         Ok(()) => ファイル,
         Err(誤り) => panic!("テスト材料のGLBを書き出せなかった: {誤り}"),

@@ -38,10 +38,10 @@ pub(crate) mod 検収の入口def;
 pub(crate) mod 照合errordef;
 #[path = "描画の出力の照合/照合の集計def.rs"]
 pub(crate) mod 照合の集計def;
+#[path = "描画の出力の照合/照合フォルダーdef.rs"]
+pub(crate) mod 照合フォルダーdef;
 #[path = "描画の出力の照合/照合係def.rs"]
 mod 照合係def;
-#[path = "描画の出力の照合/照合置き場def.rs"]
-pub(crate) mod 照合置き場def;
 #[path = "描画の出力の照合/走査の範囲def.rs"]
 pub(crate) mod 走査の範囲def;
 

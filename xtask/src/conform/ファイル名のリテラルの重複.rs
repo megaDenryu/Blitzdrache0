@@ -55,7 +55,7 @@ pub(super) struct 出現箇所 {
     pub(super) パス: PathBuf,
     pub(super) 行番号: usize,
     pub(super) 取り込みの引数か: bool,                          // `include_bytes!`の引数の中に在るか。ビルド時に焼いた成果物の取り込みかの判定に使う
-    pub(super) モジュールの宣言が指すファイル: Option<PathBuf>, // `#[path]`の値なら、宣言元置き場から解いたファイル
+    pub(super) モジュールの宣言が指すファイル: Option<PathBuf>, // `#[path]`の値なら、宣言元のディレクトリから解いたファイル
 }
 
 fn try_出現箇所を集める(読み手: &リポジトリの中のソースの読み手, ファイル一覧: &[PathBuf]) -> Result<BTreeMap<String, Vec<出現箇所>>, 規約検査Error> {

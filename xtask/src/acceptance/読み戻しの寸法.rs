@@ -9,7 +9,7 @@
 mod 解析tests;
 
 use super::error::{検収Error, 読み戻しError};
-use super::読み戻し置き場def::読み戻しの書き出し先;
+use super::読み戻し先def::読み戻しの書き出し先;
 
 /// 寸法のファイルは「幅 高さ」の2数だけを持つ。
 ///

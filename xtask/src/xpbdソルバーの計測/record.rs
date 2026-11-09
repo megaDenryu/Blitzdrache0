@@ -18,7 +18,7 @@ mod 資源の観測def;
 mod 題材の観測def;
 
 pub(super) use cpu参照との差の観測def::CPU参照との差の観測;
-pub(super) use write::{try_生値を書く, try_write直近の標本の集約};
+pub(super) use write::{try_write直近の標本の集約, try_生値を書く};
 pub(super) use 再現性の観測def::再現性の観測;
 pub(super) use 収束の観測def::収束の観測;
 pub(super) use 検証層の観測def::検証層の観測;

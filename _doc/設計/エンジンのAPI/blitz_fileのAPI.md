@@ -13,7 +13,7 @@
 
 ゲームと資産のコンパイラが共有する実行時アセットの宣言には、カタログ・チャンク目録・鍵を受ける生成物・生成台帳がある。根拠: `crates/blitz_engine/src/asset/実行時アセットのパスの宣言.rs:18`、`crates/blitz_engine/src/asset/実行時アセットのパスの宣言.rs:22`、`crates/blitz_engine/src/asset/実行時アセットのパスの宣言.rs:24`、`crates/blitz_engine/src/asset/実行時アセットのパスの宣言.rs:26`、`crates/blitz_engine/src/asset/実行時アセットのパスの宣言.rs:28`。
 
-エディター基盤は利用者ごとの設定のパスを宣言し、ゲームはフォントの候補のパスを宣言し、シェーダーを組み立てる道具はシェーダーのディレクトリを宣言し、編集サーバーは編集データの階層を宣言して使う。根拠: `crates/blitz_editor_core/src/エディターの利用者ごとの設定のパスの宣言.rs:9`、`crates/blitz_app/src/画面へ重ねるui/フォントの準備.rs:9`、`crates/blitz_shader_spirv/シェーダーのビルド/シェーダー置き場.rs:16`、`crates/editor_server/src/storage/ファイル保管庫def/編集データディレクトリdef.rs:14`。
+エディター基盤は利用者ごとの設定のパスを宣言し、ゲームはフォントの候補のパスを宣言し、シェーダーを組み立てる道具はシェーダーのディレクトリを宣言し、編集サーバーは編集データの階層を宣言して使う。根拠: `crates/blitz_editor_core/src/エディターの利用者ごとの設定のパスの宣言.rs:9`、`crates/blitz_app/src/画面へ重ねるui/フォントの準備.rs:9`、`crates/blitz_shader_spirv/シェーダーのビルド/シェーダーディレクトリ.rs:16`、`crates/editor_server/src/storage/ファイル保管庫def/編集データディレクトリdef.rs:14`。
 
 使い手は、絶対ファイルパスの `try_読む`・`try_文字列として読む` で内容を読み、`try_一時ファイル経由で書き込む`・`try_親のディレクトリを作って一時ファイル経由で書き込む` で親のディレクトリの扱いを選んで保存できる。根拠: `絶対ファイルパスdef.rs:28`、`絶対ファイルパスdef.rs:33`、`絶対ファイルパスdef.rs:38`、`絶対ファイルパスdef.rs:43`。
 

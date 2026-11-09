@@ -4,12 +4,12 @@ use blitz_chunk_editing_core::世界のファイルの読み込みError;
 use blitz_design::{MResult, MValueObject, M不変Data};
 use blitz_editor_view::ファイルの操作Result;
 
-/// ネイティブの保存Resultとは、再生を始める前に保存を求めたネイティブの世界のファイルが、保存できたか(保存する必要が無かったときを含む)、保存できなかった(理由は帯へ出し済み)かのことである。
+/// ネイティブの保存Resultとは、再生を始める前に保存を求めたネイティブの世界のファイルが、保存できたか(保存する必要が無かったときを含む)、保存できなかった(理由はお知らせ欄へ出し済み)かのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum ネイティブの保存Result {
     /// 保存できたか、保存するファイルが無かった。
     保存できた,
-    /// 保存できなかった。未保存の印は残り、理由は帯へ出した。
+    /// 保存できなかった。未保存の印は残り、理由はお知らせ欄へ出した。
     保存できなかった,
 }
 impl M不変Data for ネイティブの保存Result {}

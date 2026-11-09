@@ -16,7 +16,7 @@ mod 画素の読み出し;
 
 use super::error::{検収Error, 読み戻しError};
 use super::画素の幾何::{画像の幅, 画像の高さ};
-use super::読み戻し置き場def::読み戻しの書き出し先;
+use super::読み戻し先def::読み戻しの書き出し先;
 
 /// 1画素あたりの成分数。RGBAの4つである。
 const 画素あたりの成分数: usize = 4;

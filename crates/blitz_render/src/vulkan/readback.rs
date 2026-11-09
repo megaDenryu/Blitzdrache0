@@ -10,10 +10,10 @@ mod read;
 mod target;
 #[path = "readback/読み戻しの書き込み先def.rs"]
 mod 読み戻しの書き込み先def;
-#[path = "readback/読み戻しバッファ置き場def.rs"]
-mod 読み戻しバッファ置き場def;
+#[path = "readback/読み戻しバッファ格納先def.rs"]
+mod 読み戻しバッファ格納先def;
 
 pub(crate) use read::読み戻し画像の読み出し元;
 pub(crate) use target::{読み戻しの転送元Kind, 読み戻し対象, 読み戻す3Dのパスの画像};
 pub(crate) use 読み戻しの書き込み先def::読み戻しの書き込み先;
-pub(crate) use 読み戻しバッファ置き場def::読み戻しバッファ置き場;
+pub(crate) use 読み戻しバッファ格納先def::読み戻しバッファ格納先;

@@ -2,8 +2,8 @@
 //!
 //! どの関連関数も作る時点で `std::path::absolute` で絶対パスへ直す。作業ディレクトリへの依存は、この1回に閉じる。
 //! OSのフォントのディレクトリは、Windowsでは環境変数 `WINDIR` の下の `Fonts` を、それ以外ではOSが決めた場所を指す。
-//! OSの利用者の設定の置き場は、Windowsでは環境変数 `APPDATA` が指すディレクトリを、それ以外では環境変数 `XDG_CONFIG_HOME` を、無ければ `HOME` の下の `.config` を指す。
-//! 実行ファイル置き場は、いま動いている実行ファイルが置かれたディレクトリであり、作業ディレクトリに依らない既定置き場を導く起点になる。
+//! OSの利用者の設定ディレクトリは、Windowsでは環境変数 `APPDATA` が指すディレクトリを、それ以外では環境変数 `XDG_CONFIG_HOME` を、無ければ `HOME` の下の `.config` を指す。
+//! 実行ファイルのディレクトリは、いま動いている実行ファイルが置かれたディレクトリであり、作業ディレクトリに依らない既定の出力先を導く起点になる。
 
 use std::path::PathBuf;
 
@@ -14,7 +14,7 @@ use super::絶対ディレクトリパス;
 #[cfg(windows)]
 const フォントを置くディレクトリの名前: &str = "Fonts";
 #[cfg(not(windows))]
-const ホームの下の設定の置き場の名前: &str = ".config";
+const ホームの下の設定ディレクトリの名前: &str = ".config";
 #[cfg(target_os = "macos")]
 const フォントのディレクトリ: &str = "/System/Library/Fonts";
 #[cfg(all(unix, not(target_os = "macos")))]
@@ -49,67 +49,67 @@ impl 絶対ディレクトリパス {
         Self::try_fromパス(PathBuf::from(フォントのディレクトリ))
     }
 
-    /// OSが利用者ごとに用意する設定の置き場。
+    /// OSが利用者ごとに用意する設定ディレクトリ。
     #[cfg(windows)]
-    pub fn try_osの利用者の設定の置き場() -> Result<Self, ルートの生成Error> {
-        let 置き場 = std::env::var_os("APPDATA").ok_or(ルートの生成Error::利用者の設定の置き場が分からない)?;
-        Self::try_fromパス(PathBuf::from(置き場))
+    pub fn try_osの利用者の設定ディレクトリ() -> Result<Self, ルートの生成Error> {
+        let ディレクトリ = std::env::var_os("APPDATA").ok_or(ルートの生成Error::利用者の設定ディレクトリが分からない)?;
+        Self::try_fromパス(PathBuf::from(ディレクトリ))
     }
 
-    /// OSが利用者ごとに用意する設定の置き場。
+    /// OSが利用者ごとに用意する設定ディレクトリ。
     #[cfg(not(windows))]
-    pub fn try_osの利用者の設定の置き場() -> Result<Self, ルートの生成Error> {
-        let 置き場 = match std::env::var_os("XDG_CONFIG_HOME").filter(|値| !値.is_empty()) {
+    pub fn try_osの利用者の設定ディレクトリ() -> Result<Self, ルートの生成Error> {
+        let ディレクトリ = match std::env::var_os("XDG_CONFIG_HOME").filter(|値| !値.is_empty()) {
             Some(値) => PathBuf::from(値),
-            None => PathBuf::from(std::env::var_os("HOME").ok_or(ルートの生成Error::利用者の設定の置き場が分からない)?).join(ホームの下の設定の置き場の名前),
+            None => PathBuf::from(std::env::var_os("HOME").ok_or(ルートの生成Error::利用者の設定ディレクトリが分からない)?).join(ホームの下の設定ディレクトリの名前),
         };
-        Self::try_fromパス(置き場)
+        Self::try_fromパス(ディレクトリ)
     }
 
     /// OSが利用者ごとに用意する状態保存先。ログだけに使い、Roamingへ同期しない。
     #[cfg(windows)]
-    pub fn try_osの利用者の状態の置き場() -> Result<Self, ルートの生成Error> {
-        let 置き場 = std::env::var_os("LOCALAPPDATA").filter(|値| !値.is_empty()).ok_or(ルートの生成Error::利用者の状態の置き場が分からない)?;
-        Self::try_fromパス(PathBuf::from(置き場))
+    pub fn try_osの利用者の状態ディレクトリ() -> Result<Self, ルートの生成Error> {
+        let ディレクトリ = std::env::var_os("LOCALAPPDATA").filter(|値| !値.is_empty()).ok_or(ルートの生成Error::利用者の状態ディレクトリが分からない)?;
+        Self::try_fromパス(PathBuf::from(ディレクトリ))
     }
 
     /// OSが利用者ごとに用意する状態保存先。XDG_STATE_HOMEが空か無ければHOMEの下の.local/stateを使う。
     #[cfg(not(windows))]
-    pub fn try_osの利用者の状態の置き場() -> Result<Self, ルートの生成Error> {
-        let 置き場 = match std::env::var_os("XDG_STATE_HOME").filter(|値| !値.is_empty()) {
+    pub fn try_osの利用者の状態ディレクトリ() -> Result<Self, ルートの生成Error> {
+        let ディレクトリ = match std::env::var_os("XDG_STATE_HOME").filter(|値| !値.is_empty()) {
             Some(値) => PathBuf::from(値),
-            None => PathBuf::from(std::env::var_os("HOME").filter(|値| !値.is_empty()).ok_or(ルートの生成Error::利用者の状態の置き場が分からない)?)
+            None => PathBuf::from(std::env::var_os("HOME").filter(|値| !値.is_empty()).ok_or(ルートの生成Error::利用者の状態ディレクトリが分からない)?)
                 .join(".local")
                 .join("state"),
         };
-        Self::try_fromパス(置き場)
+        Self::try_fromパス(ディレクトリ)
     }
 
-    /// 環境変数が名指したディレクトリ(`VULKAN_SDK` など、外の道具置き場を利用者の環境が教えるもの)。相対パスなら作業ディレクトリを基準に絶対パスへ直す。
+    /// 環境変数が名指したディレクトリ(`VULKAN_SDK` など、外部ツールのフォルダーを利用者の環境が教えるもの)。相対パスなら作業ディレクトリを基準に絶対パスへ直す。
     pub fn try_from環境変数(変数名: &str) -> Result<Self, ルートの生成Error> {
         let 値 = std::env::var_os(変数名).ok_or_else(|| ルートの生成Error::環境変数が無い { 変数名: 変数名.to_string() })?;
         Self::try_fromパス(PathBuf::from(値))
     }
 
-    /// ビルドのときに cargo が埋め込んだ絶対パス(`env!("CARGO_MANIFEST_DIR")`)が指すディレクトリ。ソースのチェックアウトの中の場所を、作業ディレクトリにも実行ファイル置き場にも依らずに指す。
+    /// ビルドのときに cargo が埋め込んだ絶対パス(`env!("CARGO_MANIFEST_DIR")`)が指すディレクトリ。ソースのチェックアウトの中の場所を、作業ディレクトリにも実行ファイルのディレクトリにも依らずに指す。
     pub fn try_fromビルド時に埋め込んだパス(埋め込んだパス: &'static str) -> Result<Self, ルートの生成Error> {
         Self::try_fromパス(PathBuf::from(埋め込んだパス))
     }
 
-    /// 開発中のビルドの置き場に `cargo xtask playtest-build` が記した、リポジトリの `assets` の絶対パス。呼び手が絶対パスと確かめてから渡す(読む側は相対パスを先に断る)。相対パスが渡されたときは作業ディレクトリを基準に絶対パスへ直すが、この作り方はそれを前提にしない。
+    /// 開発中のビルド出力先に `cargo xtask playtest-build` が記した、リポジトリの `assets` の絶対パス。呼び手が絶対パスと確かめてから渡す(読む側は相対パスを先に断る)。相対パスが渡されたときは作業ディレクトリを基準に絶対パスへ直すが、この作り方はそれを前提にしない。
     /// 使うのは、再生のための書き出し(編集した世界を焼く)が、材料のソースルートを得るときだけである。
-    /// 記したのは同じ作業ツリーから組んだ置き場であり(試遊の設計の判断7: 置き場は作業ツリーから組んだものに限る)、パスはその PC で正しい。ほかの用途へ流用しない。
+    /// 記したのは同じ作業ツリーから組んだ出力先であり(試遊の設計の判断7: 置き場は作業ツリーから組んだものに限る)、パスはその PC で正しい。ほかの用途へ流用しない。
     pub fn try_from開発中のビルドに記されたパス(記されたパス: &str) -> Result<Self, ルートの生成Error> {
         Self::try_fromパス(PathBuf::from(記されたパス))
     }
 
     /// いま動いている実行ファイルが置かれたディレクトリ。
-    pub fn try_実行ファイル置き場() -> Result<Self, ルートの生成Error> {
+    pub fn try_実行ファイルのディレクトリ() -> Result<Self, ルートの生成Error> {
         let 実行ファイル = std::env::current_exe().map_err(|誤り| ルートの生成Error::実行ファイルの場所が分からない { 事由: 誤り.to_string() })?;
-        let 置き場 = 実行ファイル.parent().ok_or_else(|| ルートの生成Error::実行ファイルの場所が分からない {
+        let ディレクトリ = 実行ファイル.parent().ok_or_else(|| ルートの生成Error::実行ファイルの場所が分からない {
             事由: format!("{} に親のディレクトリが無い", 実行ファイル.display()),
         })?;
-        Self::try_fromパス(置き場.to_path_buf())
+        Self::try_fromパス(ディレクトリ.to_path_buf())
     }
 
     // 環境変数が並べたディレクトリの並びも、1件ずつこれで絶対パスへ直す。

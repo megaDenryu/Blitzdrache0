@@ -165,7 +165,7 @@
 - 絵を残す設定の視点は、残した3Dの色と深度を使って描ける。絵が未作成か、必要な3D画像を読み戻すか、完全な描き方で共有の焼き上げを更新する場合、レンダラーは3Dを描き直して報告する。提示画像の読み戻しだけでは、描き直しを強制しない。
 - `try_uiだけを描いて提示する` は、3Dとその更新を進めずに UI を提示する。フレームスロットは、提示まで到達したときだけ進む。描かなかった視点と残した絵をコピーした視点の履歴は交代しない。
 
-根拠: `crates/blitz_render/src/renderer/借りた視点ごとの描画資源置き場def.rs`・`crates/blitz_render/src/renderer/ウインドウの描画先の表def/借りたウインドウの描画先の表def.rs`・`crates/blitz_render/src/renderer/一フレームの描画.rs`・`crates/blitz_render/src/フレーム描画入力def.rs`。
+根拠: `crates/blitz_render/src/renderer/借りた視点ごとの描画資源格納先def.rs`・`crates/blitz_render/src/renderer/ウインドウの描画先の表def/借りたウインドウの描画先の表def.rs`・`crates/blitz_render/src/renderer/一フレームの描画.rs`・`crates/blitz_render/src/フレーム描画入力def.rs`。
 
 ## 12. 読み戻しと計測
 

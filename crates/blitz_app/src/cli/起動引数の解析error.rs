@@ -11,6 +11,8 @@ use thiserror::Error;
 
 #[path = "起動引数の解析error/ストリーミングの指定の解析error.rs"]
 mod ストリーミングの指定の解析error;
+#[path = "起動引数の解析error/パスの指定の解析error.rs"]
+mod パスの指定の解析error;
 #[path = "起動引数の解析error/実行の指定の解析error.rs"]
 mod 実行の指定の解析error;
 #[path = "起動引数の解析error/布の参照比較の指定の解析error.rs"]
@@ -21,23 +23,21 @@ mod 描画の指定の解析error;
 mod 時刻と配置の指定の解析error;
 #[path = "起動引数の解析error/検収の指定の解析error.rs"]
 mod 検収の指定の解析error;
-#[path = "起動引数の解析error/置き場の指定の解析error.rs"]
-mod 置き場の指定の解析error;
 
 pub(crate) use ストリーミングの指定の解析error::ストリーミングの指定の解析Error;
+pub(crate) use パスの指定の解析error::パスの指定の解析Error;
 pub(crate) use 実行の指定の解析error::実行の指定の解析Error;
 pub(crate) use 布の参照比較の指定の解析error::布の参照比較の指定の解析Error;
 pub(crate) use 描画の指定の解析error::描画の指定の解析Error;
 pub(crate) use 時刻と配置の指定の解析error::時刻と配置の指定の解析Error;
 pub(crate) use 検収の指定の解析error::検収の指定の解析Error;
-pub(crate) use 置き場の指定の解析error::置き場の指定の解析Error;
 
 #[derive(Debug, Error)]
 pub(crate) enum 起動引数の解析Error {
     #[error(transparent)]
     実行の指定(#[from] 実行の指定の解析Error),
     #[error(transparent)]
-    置き場の指定(#[from] 置き場の指定の解析Error),
+    パスの指定(#[from] パスの指定の解析Error),
     #[error(transparent)]
     描画の指定(#[from] 描画の指定の解析Error),
     #[error(transparent)]

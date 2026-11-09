@@ -2,7 +2,7 @@ import { div, DivC } from 'sengen-ui'
 import type { 章の表示用の素データ } from '../../../生成/物語編集.ts'
 import type { 文字の欄の宛先 } from '../操作/index.ts'
 import type { 物語編集のページの状態 } from '../ページの状態/index.ts'
-import { 下書きの状態の帯 } from '../文字の欄/下書きの状態の帯.ts'
+import { 下書き状態欄 } from '../文字の欄/下書き状態欄.ts'
 import { 一行の入力欄 } from '../文字の欄/一行の入力欄.ts'
 import { 意図メモの枠のクラス } from '../文字の欄/style.css.ts'
 import { 複数行の入力欄 } from '../文字の欄/複数行の入力欄.ts'
@@ -14,18 +14,18 @@ import { 欄の見出しのクラス, 章が選ばれていない属性, 章の�
 // 章を消すのは確認つきである。消した後に選び直す章は、ページの状態が決める。
 export class 章の設定 extends DivC {
     private readonly 表題の欄: 一行の入力欄
-    private readonly 表題の帯: 下書きの状態の帯
+    private readonly 表題の下書き状態欄: 下書き状態欄
     private readonly 意図メモの欄: 複数行の入力欄
-    private readonly 意図メモの帯: 下書きの状態の帯
+    private readonly 意図メモの下書き状態欄: 下書き状態欄
     private readonly 消すボタン: 確認つきの章を消すボタン
     private 章の識別子: string | undefined
 
     constructor(状態: 物語編集のページの状態) {
         super({ class: 章の設定のクラス })
         this.表題の欄 = new 一行の入力欄(状態, '章の表題')
-        this.表題の帯 = new 下書きの状態の帯(状態)
+        this.表題の下書き状態欄 = new 下書き状態欄(状態)
         this.意図メモの欄 = new 複数行の入力欄(状態, '作者だけが読む意図メモ。本文には出ない', 意図メモの枠のクラス)
-        this.意図メモの帯 = new 下書きの状態の帯(状態)
+        this.意図メモの下書き状態欄 = new 下書き状態欄(状態)
         this.消すボタン = new 確認つきの章を消すボタン(() => {
             if (this.章の識別子 !== undefined) 状態.操作を渡す({ 種類: '章を消す', 章: this.章の識別子 })
         })
@@ -34,10 +34,10 @@ export class 章の設定 extends DivC {
             div({ class: 章の設定の内容のクラス }).childs([
                 div({ class: 欄の見出しのクラス, text: '表題' }),
                 this.表題の欄,
-                this.表題の帯,
+                this.表題の下書き状態欄,
                 div({ class: 欄の見出しのクラス, text: '意図メモ' }),
                 this.意図メモの欄,
-                this.意図メモの帯,
+                this.意図メモの下書き状態欄,
                 this.消すボタン,
             ]),
         ])
@@ -53,9 +53,9 @@ export class 章の設定 extends DivC {
         const 表題の宛先: 文字の欄の宛先 = { 種類: '章の表題', 章: 章.識別子 }
         const 意図メモの宛先: 文字の欄の宛先 = { 種類: '章の意図メモ', 章: 章.識別子 }
         this.表題の欄.映す(表題の宛先)
-        this.表題の帯.映す(表題の宛先)
+        this.表題の下書き状態欄.映す(表題の宛先)
         this.意図メモの欄.映す(意図メモの宛先)
-        this.意図メモの帯.映す(意図メモの宛先)
+        this.意図メモの下書き状態欄.映す(意図メモの宛先)
     }
 
     片付ける(): void {

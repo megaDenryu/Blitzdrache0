@@ -17,17 +17,17 @@ export const 案内のクラス = style({ display: 'none', color: 見た目.色.
 
 export const ブロックの並びのクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px' })
 
-export const 末尾の操作帯のクラス = style({ display: 'flex', justifyContent: 'center' })
+export const 末尾のツールバーのクラス = style({ display: 'flex', justifyContent: 'center' })
 
 const 章が無い時の本文 = `${本文区画のクラス}[${章が無い属性.attribute}="${章が無い属性.value.無い}"]`
 
 globalStyle(`${章が無い時の本文} ${ブロックの並びのクラス}`, { display: 'none' })
 
-globalStyle(`${章が無い時の本文} ${末尾の操作帯のクラス}`, { display: 'none' })
+globalStyle(`${章が無い時の本文} ${末尾のツールバーのクラス}`, { display: 'none' })
 
 globalStyle(`${章が無い時の本文} ${案内のクラス}`, { display: 'block' })
 
-export const 宛先の無くなった下書きの帯のクラス = style({
+export const 宛先の無くなった下書きの通知欄のクラス = style({
     display: 'flex',
     flexDirection: 'column',
     gap: '8px',

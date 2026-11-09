@@ -33,10 +33,10 @@ mod 計測の局面def;
 mod 計測の操作def;
 #[path = "シーンビュー4つのgpu時間の計測def/計測の終わり方def.rs"]
 mod 計測の終わり方def;
-#[path = "シーンビュー4つのgpu時間の計測def/計測の置き場def.rs"]
-mod 計測の置き場def;
 #[path = "シーンビュー4つのgpu時間の計測def/計測の進みdef.rs"]
 mod 計測の進みdef;
+#[path = "シーンビュー4つのgpu時間の計測def/計測フォルダーdef.rs"]
+mod 計測フォルダーdef;
 #[path = "シーンビュー4つのgpu時間の計測def/計画def.rs"]
 mod 計画def;
 
@@ -49,7 +49,7 @@ use 計測の進みdef::計測の進み;
 
 pub(crate) use シーンビュー4つのgpu時間の観測結果def::シーンビュー4つのGPU時間の観測結果;
 pub(crate) use 計測の操作def::計測の操作;
-pub(crate) use 計測の置き場def::計測の置き場;
+pub(crate) use 計測フォルダーdef::計測フォルダー;
 pub(crate) use 計画def::シーンビュー4つのGPU時間の計測の計画;
 
 /// シーンビュー4つのGPU時間の計測とは、計画と、計測の進みの組のことである。

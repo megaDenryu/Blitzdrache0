@@ -16,7 +16,7 @@
 //! (参照: `crates/blitz_render/src/シェーダーの組/位置の不変装飾.rs`)。
 
 use crate::vulkan::パイプライン台帳::照明束縛レイアウト;
-use crate::シェーダーの組::{try_位置の不変装飾を付ける, シェーダーError, シェーダー};
+use crate::シェーダーの組::{try_位置の不変装飾を付ける, シェーダー, シェーダーError};
 
 #[derive(Debug, Clone)]
 pub struct 契約別の描画シェーダー {

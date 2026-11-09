@@ -11,7 +11,7 @@ use super::ビルドの出力先def::ビルドの出力先;
 use super::リポジトリルートdef::リポジトリルート;
 use super::作ったライセンス表示def::作ったライセンス表示;
 use super::組んだエディターの実行ファイルdef::組んだエディターの実行ファイル;
-use crate::webの画面の写し::WEBの画面の置き場の名前;
+use crate::webの画面の写し::WEBの画面のフォルダーの名前;
 use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側のビルド結果;
 
 blitz_file::パスの木! {
@@ -68,11 +68,11 @@ impl InnoSetupのコンパイラ {
             .ok_or(インストーラーの組み立てError::InnoSetupのコンパイラが無い)?;
         Ok(Self {
             コンパイラ,
-            定義ファイル: ルート.インストーラーの材料置き場().エディターのインストーラーの定義().clone(),
+            定義ファイル: ルート.インストーラーの材料フォルダー().エディターのインストーラーの定義().clone(),
         })
     }
 
-    /// 定義ファイルへ版・実行ファイル・ライセンス表示・Web の画面のビルド結果とその置き場の名前・出力先を渡して setup.exe を組み立て、置いたフォルダを返す。
+    /// 定義ファイルへ版・実行ファイル・ライセンス表示・Web の画面のビルド結果とそのフォルダーの名前・出力先を渡して setup.exe を組み立て、置いたフォルダを返す。
     pub(super) fn try_インストーラーを組み立てる(
         &self,
         版: &エディターの版,
@@ -81,7 +81,7 @@ impl InnoSetupのコンパイラ {
         画面: &ブラウザ側のビルド結果,
         出力先: &ビルドの出力先,
     ) -> Result<絶対ディレクトリパス, インストーラーの組み立てError> {
-        let 置き場所 = 出力先.インストーラーの置き場所().clone();
+        let 保存先 = 出力先.インストーラーの保存先().clone();
         println!("> {} {}", self.コンパイラ, self.定義ファイル);
         let 終了状態 = Command::new(self.コンパイラ.外部の道具へ渡すパス())
             .arg(format!("/DAppVersion={}", 版.文字列()))
@@ -89,13 +89,13 @@ impl InnoSetupのコンパイラ {
             .arg(format!("/DSourceExe={}", 実行ファイル.パス()))
             .arg(format!("/DNoticesFile={}", ライセンス表示.パス()))
             .arg(format!("/DWebScreenDir={}", 画面.ディレクトリ()))
-            .arg(format!("/DWebScreenDirName={WEBの画面の置き場の名前}"))
-            .arg(format!("/DOutputDir={置き場所}"))
+            .arg(format!("/DWebScreenDirName={WEBの画面のフォルダーの名前}"))
+            .arg(format!("/DOutputDir={保存先}"))
             .arg(self.定義ファイル.外部の道具へ渡すパス())
             .status()
             .map_err(|誤り| インストーラーの組み立てError::InnoSetupのコンパイラを起こせなかった { 誤り })?;
         if 終了状態.success() {
-            Ok(置き場所)
+            Ok(保存先)
         } else {
             Err(インストーラーの組み立てError::InnoSetupのコンパイラが失敗した { 終了状態 })
         }

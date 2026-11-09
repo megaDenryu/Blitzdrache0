@@ -24,7 +24,7 @@ export const 文字の入力欄のクラス = style(入力の見た目)
 
 export const 選択の入力欄のクラス = style(入力の見た目)
 
-export const 下書きの状態の帯のクラス = style({
+export const 下書き状態欄のクラス = style({
     display: 'none',
     flexWrap: 'wrap',
     alignItems: 'center',
@@ -34,14 +34,14 @@ export const 下書きの状態の帯のクラス = style({
     fontSize: 見た目.文字.小さい,
 })
 
-globalStyle(`${下書きの状態の帯のクラス}[${下書きの印.attribute}]`, { display: 'flex' })
+globalStyle(`${下書き状態欄のクラス}[${下書きの印.attribute}]`, { display: 'flex' })
 
-globalStyle(`${下書きの状態の帯のクラス}[${下書きの印.attribute}="${下書きの印.value.未送信}"]`, {
+globalStyle(`${下書き状態欄のクラス}[${下書きの印.attribute}="${下書きの印.value.未送信}"]`, {
     backgroundColor: 見た目.色.注意の面,
     color: 見た目.色.注意の文字,
 })
 
-globalStyle(`${下書きの状態の帯のクラス}[${下書きの印.attribute}="${下書きの印.value.食い違った}"]`, {
+globalStyle(`${下書き状態欄のクラス}[${下書きの印.attribute}="${下書きの印.value.食い違った}"]`, {
     backgroundColor: 見た目.色.危険の面,
     color: 見た目.色.危険の文字,
 })

@@ -34,7 +34,7 @@ use std::path::PathBuf;
 use blitz_math::メートル;
 
 use crate::compile::コンパイル済みシーン;
-use crate::アセット置き場::チャンクの高さ格子ソース;
+use crate::アセットディレクトリ::チャンクの高さ格子ソース;
 use crate::組み立てたシーンdef::組み立てたシーン;
 
 pub use error::遠景のコンパイルError;

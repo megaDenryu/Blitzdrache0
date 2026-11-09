@@ -18,7 +18,7 @@
 | atmosphere/integration/多重散乱の等比級数.rs | 公比の上限 | pub(crate) → pub(in crate::atmosphere) |
 | renderer/描画の計測def/パスの名前listの記録def.rs | パスの名前listの記録::new | pub(crate) → pub(super) |
 | renderer/描画の計測def/暖機の進みdef.rs | 暖機の進み::new | pub(crate) → pub(super) |
-| renderer/描画束置き場def/シーン描画資源def/描画発行受け皿/sort.rs | シーン発行の整列鍵::new | pub(crate) → pub(in crate::renderer) |
+| renderer/描画束一覧def/シーン描画資源def/描画発行受け皿/sort.rs | シーン発行の整列鍵::new | pub(crate) → pub(in crate::renderer) |
 | renderer/視点ごとの描画資源の表def/番号で指す位置の並びdef.rs | 位置と世代.位置・古い番号.位置 | pub(crate) → pub(in crate::renderer) |
 | vulkan/パス別gpu計測/フレームのgpu時間の記録def.rs | フレームのGPU時間の記録::new | pub(crate) → pub(super) |
 | vulkan/パス別gpu計測/合成区間の宣言def.rs | 適用する | pub(crate) → pub(super) |
@@ -44,7 +44,7 @@
 ### 3.2 本番のコードが使うため戻さない
 
 - `この描画での3dの絵def::残しておいた絵を使えるフレームか`(`vulkan/frame/record/…/読み戻しの工程.rs` が使う)
-- `書き換える頂点の最新の内容::try_set頂点`(`renderer/描画束置き場def/シーン描画資源def/描画対象の頂点の書き換え.rs` が使う)
+- `書き換える頂点の最新の内容::try_set頂点`(`renderer/描画束一覧def/シーン描画資源def/描画対象の頂点の書き換え.rs` が使う)
 - `分割結果` の分割深度・ブレンド幅(`renderer/…/多段影定数の書き込み.rs` が使う可能性あり)。型 `分割結果` は、回帰テストが使う関数 `視錐台の深度区間を距離区分へ分割する` の戻り値の型なので、戻すと `private_interfaces` の警告になる。戻さない
 - `時間再構成の登録`(型)。回帰テストが組む `基本画像ハンドル` のフィールド `時間再構成: Option<時間再構成の登録>` の型なので、戻すと同じ警告になる。戻さない
 

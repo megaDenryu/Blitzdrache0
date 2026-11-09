@@ -11,8 +11,8 @@ mod compilation;
 mod error;
 #[path = "実行時形式へのコンパイル/world.rs"]
 mod world;
-#[path = "実行時形式へのコンパイル/エディターチャンクのソース置き場kinddef.rs"]
-mod エディターチャンクのソース置き場kinddef;
+#[path = "実行時形式へのコンパイル/エディターチャンクのソースディレクトリkinddef.rs"]
+mod エディターチャンクのソースディレクトリkinddef;
 #[path = "実行時形式へのコンパイル/コンパイル対象.rs"]
 mod コンパイル対象;
 #[path = "実行時形式へのコンパイル/ソースの形式.rs"]

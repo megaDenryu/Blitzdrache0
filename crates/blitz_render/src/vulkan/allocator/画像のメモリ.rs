@@ -4,7 +4,7 @@
 use ash::vk;
 
 use super::GPU資源の確保係;
-use super::メモリ置き場::メモリ置き場;
+use super::メモリ区分::メモリ区分;
 use crate::error::レンダラーError;
 use crate::gpuメモリ統計::GPUメモリ用途;
 
@@ -14,7 +14,7 @@ impl GPU資源の確保係<'_> {
     pub(crate) fn try_画像へデバイスローカルメモリを結び付ける(&self, 画像: vk::Image, メモリ用途: GPUメモリ用途) -> Result<vk::DeviceMemory, レンダラーError> {
         // 安全性: 画像は呼び出し元が直前に生成済み。
         let 要件 = unsafe { self.device.get_image_memory_requirements(画像) };
-        let memory = self.try_要件に合う専用メモリを確保する(要件, メモリ置き場::デバイスローカル, メモリ用途)?;
+        let memory = self.try_要件に合う専用メモリを確保する(要件, メモリ区分::デバイスローカル, メモリ用途)?;
         // 安全性: 画像とmemoryはともに生成済みで、offsetは0(専用確保のため衝突しない)。
         if let Err(誤り) = unsafe { self.device.bind_image_memory(画像, memory, 0) } {
             self.device.メモリを解放する(memory);

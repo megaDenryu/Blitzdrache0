@@ -34,9 +34,6 @@ mod solution;
 #[path = "normal_tangential_system/system.rs"]
 mod system;
 #[cfg(test)]
-#[path = "normal_tangential_system/連立方程式test準備.rs"]
-pub(crate) mod 連立方程式test準備;
-#[cfg(test)]
 #[path = "normal_tangential_system/tolerance_scale.rs"]
 mod tolerance_scale;
 #[cfg(test)]
@@ -68,6 +65,9 @@ mod 許容差の候補;
 #[cfg(test)]
 #[path = "normal_tangential_system/許容差の適用.rs"]
 mod 許容差の適用;
+#[cfg(test)]
+#[path = "normal_tangential_system/連立方程式test準備.rs"]
+pub(crate) mod 連立方程式test準備;
 #[path = "normal_tangential_system/部分集合の探索.rs"]
 mod 部分集合の探索;
 #[path = "normal_tangential_system/錨の接線変位を零へ戻す一行def.rs"]

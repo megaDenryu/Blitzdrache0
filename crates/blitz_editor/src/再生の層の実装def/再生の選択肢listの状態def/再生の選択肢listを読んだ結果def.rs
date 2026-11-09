@@ -2,7 +2,7 @@
 
 use super::再生の選択肢Listの状態;
 use crate::再生の層def::再生の選択肢Listを読み直した結果Result;
-use crate::再生の層の実装def::ゲーム置き場def::ゲーム置き場;
+use crate::再生の層の実装def::ゲームの場所def::ゲームの場所;
 use blitz_editor_core::ルートの生成Error;
 use blitz_world_execution::ホストが使う名前::再生の選択肢の名前;
 
@@ -13,8 +13,8 @@ pub(in crate::再生の層の実装def) struct 再生の選択肢Listを読ん�
 }
 
 impl 再生の選択肢Listを読んだ結果 {
-    pub(in crate::再生の層の実装def) fn from置き場と覚えていた名前(置き場: Result<&ゲーム置き場, &ルートの生成Error>, 名前: Option<再生の選択肢の名前>) -> Self {
-        let 一覧 = 再生の選択肢Listの状態::read再生の選択肢list(置き場, 名前.as_ref());
+    pub(in crate::再生の層の実装def) fn from場所と覚えていた名前(場所: Result<&ゲームの場所, &ルートの生成Error>, 名前: Option<再生の選択肢の名前>) -> Self {
+        let 一覧 = 再生の選択肢Listの状態::read再生の選択肢list(場所, 名前.as_ref());
         let 結果 = 一覧.選んでいた名前で読み直しの結果を判定する(名前);
         Self { 一覧, 結果 }
     }

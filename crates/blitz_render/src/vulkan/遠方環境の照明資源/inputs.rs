@@ -10,7 +10,7 @@
 
 use ash::vk;
 
-use super::{遠方環境焼き付け注入材料, 解析入力の注入};
+use super::{解析入力の注入, 遠方環境焼き付け注入材料};
 use crate::vulkan::sync::フレームスロット添字;
 use crate::vulkan::大気のベイク済み画像の資源::大気のベイク済み画像の生成入力;
 use crate::vulkan::派生表現の資源::派生表現の生成入力;

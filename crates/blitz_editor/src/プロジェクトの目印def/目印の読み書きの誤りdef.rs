@@ -1,0 +1,30 @@
+//! 目印の入出力の失敗を、無い・壊れている・版が読めないに分ける型。
+
+use super::プロジェクトの名前の生成Error;
+use blitz_editor_core::保存の形の版の確認Error;
+
+/// 目印のreadErrorとは、プロジェクトの目印を読めなかった理由のことである。
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum 目印のreadError {
+    #[error("プロジェクト.blitzproject が無い")]
+    目印が無い,
+    #[error("プロジェクト.blitzproject を読めない: {0}")]
+    ファイルを読めない(std::io::Error),
+    #[error("プロジェクト.blitzproject の内容が壊れている: {0}")]
+    内容が壊れている(#[from] serde_json::Error),
+    #[error("プロジェクト.blitzproject の名前が使えない: {0}")]
+    名前が使えない(#[from] プロジェクトの名前の生成Error),
+    #[error("プロジェクト.blitzproject の版を読めない: {0}")]
+    版が読める範囲外(#[from] 保存の形の版の確認Error),
+}
+
+/// 目印のwriteErrorとは、目印を新しく保存できなかった理由のことである。
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum 目印のwriteError {
+    #[error(transparent)]
+    名前が使えない(#[from] プロジェクトの名前の生成Error),
+    #[error("目印のJSONを書けない: {0}")]
+    内容を書けない(#[from] serde_json::Error),
+    #[error("目印を保存できない: {0}")]
+    ファイルを書けない(#[from] std::io::Error),
+}

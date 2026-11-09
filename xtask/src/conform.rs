@@ -27,8 +27,8 @@ pub(crate) mod エディターがリポジトリを読まないことの検査;
 pub(crate) mod エディターのコアの描画依存の検査;
 #[path = "conform/クレート依存の一覧def.rs"]
 pub(crate) mod クレート依存の一覧def;
-#[path = "conform/コード健康診断の出力置き場.rs"]
-mod コード健康診断の出力置き場;
+#[path = "conform/コード健康診断の出力先.rs"]
+mod コード健康診断の出力先;
 #[path = "conform/シェーダーの定数.rs"]
 mod シェーダーの定数;
 #[path = "conform/シェーダーの形.rs"]

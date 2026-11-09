@@ -17,7 +17,7 @@ use ash::vk;
 use super::視点のシェーダー定数の資源;
 use crate::error::{レンダラーError, 視点ごとの描画資源Error};
 use crate::extent::シーンの描画寸法;
-use crate::renderer::描画束置き場def::視点の描画命令の作業領域;
+use crate::renderer::描画束一覧def::視点の描画命令の作業領域;
 use crate::renderer::描画段階資源def::描画段階資源;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;

@@ -16,7 +16,7 @@ use blitz_engine::チャンク座標;
 
 use super::band::{try_一組の重なりを突き合わせる, 隣り合う向き};
 use super::error::縁の一致の確認Error;
-use crate::アセット置き場::チャンクの高さ格子;
+use crate::アセットディレクトリ::チャンクの高さ格子;
 use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 
 pub fn check隣り合うチャンクの重なりが一致すること(格子一覧: &[チャンクの高さ格子]) -> Result<(), 縁の一致の確認Error> {

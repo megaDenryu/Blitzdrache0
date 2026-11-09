@@ -79,7 +79,7 @@
   - CLI解析時(`try_引数を解析する`): 段差走査実行におけるフレームダンプ先指定の必須検査、`--local-visibility-shape` とフレームダンプの排他検査、固定経路の有限性および正値検査と、`--smoke` と描画機会の数を決めるほかの指定の同時指定の拒否を行い、違反時は `起動引数の解析Error` を返す。`--lod-crack-missing` を `--lod-crack-pair` より前に書いた場合も、解析中にエラーになる。空の代表画素(`--report-sky-pixel`)と自動露出(`--report-auto-exposure`)の検収は、逆にフレームダンプの指定を要る。
   - フレーム組み立ての整合確認時: `アプリ::try_new` の中で行われ、イベントループを回す前、ウィンドウを作る前に起きる。局所可視性補正を宣言した世界へ `--depth-prepass none` を指定した場合は `局所可視性補正に深度プリパスが必要` エラーになり、時間再構成を宣言した世界へ `--no-post` を指定した場合は `時間再構成に後処理が必要` エラーになる。
 
-根拠: `crates/blitz_app/src/cli/types.rs`・`crates/blitz_app/src/cli/parse.rs`・`crates/blitz_app/src/cli/起動設定への反映.rs`・`crates/blitz_app/src/cli/起動設定への反映/flags.rs`・`crates/blitz_app/src/cli/値の引数.rs`・`crates/blitz_app/src/cli/シーンの選択/シーンの名前.rs`・`crates/blitz_app/src/cli/遊ぶゲームの指定def.rs`・`crates/blitz_app/src/cli/ストリーミング起動設定def.rs`・`crates/blitz_app/src/ゲームの既定置き場def.rs`・`crates/blitz_app/src/error/フレームの組み立ての不整合からの変換.rs`。
+根拠: `crates/blitz_app/src/cli/types.rs`・`crates/blitz_app/src/cli/parse.rs`・`crates/blitz_app/src/cli/起動設定への反映.rs`・`crates/blitz_app/src/cli/起動設定への反映/flags.rs`・`crates/blitz_app/src/cli/値の引数.rs`・`crates/blitz_app/src/cli/シーンの選択/シーンの名前.rs`・`crates/blitz_app/src/cli/遊ぶゲームの指定def.rs`・`crates/blitz_app/src/cli/ストリーミング起動設定def.rs`・`crates/blitz_app/src/ゲームの既定パスdef.rs`・`crates/blitz_app/src/error/フレームの組み立ての不整合からの変換.rs`。
 
 ## 3. アプリのライフサイクルとイベントループ
 
@@ -187,7 +187,7 @@
   - シェーダーの監視: 入口ファイルのディレクトリ全体の更新時刻(mtime)を監視し、変化を検知すると `slangc` を実行してSPIR-Vを再コンパイルし、レンダラーのシェーダーを差し替える。失敗時は標準エラー出力へ表示して実行を継続する。
   - アセットの監視: 生成台帳(`generation_ledger.txt`)の公開完了を確認し、カタログと起動時シーンを再読み込みしてレンダラーの描画束を差し替える。失敗時は標準エラー出力へ表示して実行を継続する。
 
-根拠: `crates/blitz_running_world/src/streaming.rs`・`crates/blitz_running_world/src/資源の配線def.rs`・`crates/blitz_app/src/cli/ストリーミング起動設定def.rs`・`crates/blitz_app/src/cli/ストリーミングの値付きの引数.rs`・`crates/blitz_app/src/実行時アセット置き場def.rs`・`crates/blitz_app/src/ホットリロード.rs`・`crates/blitz_app/src/ホットリロード/シェーダーの監視.rs`・`crates/blitz_app/src/ホットリロード/アセットの監視.rs`。
+根拠: `crates/blitz_running_world/src/streaming.rs`・`crates/blitz_running_world/src/資源の配線def.rs`・`crates/blitz_app/src/cli/ストリーミング起動設定def.rs`・`crates/blitz_app/src/cli/ストリーミングの値付きの引数.rs`・`crates/blitz_app/src/実行時アセットディレクトリdef.rs`・`crates/blitz_app/src/ホットリロード.rs`・`crates/blitz_app/src/ホットリロード/シェーダーの監視.rs`・`crates/blitz_app/src/ホットリロード/アセットの監視.rs`。
 
 ## 8. 画面へ重ねるUIと表示設定
 
@@ -225,7 +225,7 @@
   - `--report-atmosphere-passes`: 大気のベイク済み画像生成パス数、間接照明生成パス数・見込み、空中遠近の最遠距離、遠方環境の鍵、太陽天頂区間の記録を出力する。
   - `--report-memory`: Vulkanメモリ用途別確保量・上限。
   - `--report-draw-issue`: 最終フレームのパス別描画発行数・候補数・可視個体数。
-  - `--report-caster-distance`: キャスター候補のカメラ距離帯分布。
+  - `--report-caster-distance`: キャスター候補のカメラ距離階級分布。
   - `--report-frame-times`: ウォームアップ後(最初の120フレーム除外)のCPU側フレーム間隔統計とレンダラーCPU区間時間。
   - `--report-instance-sections`: 可視個体の選別区間統計とレンダラーCPU区間時間。
   - `--report-display-timing`: 実表示間隔の統計。毎フレーム表示完了まで待機するため描画ループが止まる旨の注意文が3行出力される(判断 J5)。

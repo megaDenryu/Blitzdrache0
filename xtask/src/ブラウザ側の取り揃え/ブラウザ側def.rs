@@ -59,7 +59,7 @@ impl ブラウザ側 {
     fn サブモジュールを初期化する(&self) -> Result<(), ブラウザ側の取り揃えError> {
         let 終了状態 = Command::new("git")
             .args(["submodule", "update", "--init", "--"])
-            .arg(self.パッケージ.サブモジュール置き場().sengen_ui().このディレクトリ().外部の道具へ渡すパス())
+            .arg(self.パッケージ.サブモジュールフォルダー().sengen_ui().このディレクトリ().外部の道具へ渡すパス())
             .current_dir(self.リポジトリのルート.外部の道具へ渡すパス())
             .status()
             .map_err(ブラウザ側の取り揃えError::起動できなかった)?;

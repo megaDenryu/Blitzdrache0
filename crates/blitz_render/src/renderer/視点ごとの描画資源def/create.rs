@@ -7,7 +7,7 @@ use super::スロットごとに結んだビューdef::スロットごとに結�
 use super::{空中遠近の視点ごとの資源, 視点ごとの描画資源, 視点の3Dの絵の残し方, 視点のシェーダー定数の資源, 視点の照明の資源, 視点の照明の資源の生成要求};
 use crate::error::レンダラーError;
 use crate::renderer::シーンの描画寸法の中間画像def::{シーンの描画寸法の中間画像, 中間画像の材料};
-use crate::renderer::描画束置き場def::視点の描画命令の作業領域;
+use crate::renderer::描画束一覧def::視点の描画命令の作業領域;
 use crate::renderer::描画段階資源def::描画段階資源;
 use crate::renderer::視点ごとの描画資源の表def::{型を消した視点ごとの描画資源の作り方, 視点ごとの描画資源の生成材料};
 use crate::vulkan::{

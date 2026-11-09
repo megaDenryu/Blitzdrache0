@@ -8,7 +8,7 @@ pub(crate) fn ログの書き手を作ってフックと受け手を登録する
         std::time::SystemTime::now(),
         プロセス番号::from_osの値(std::process::id()),
         ログの出力元::new(ログを出した場所::from文字列(module_path!()), std::time::SystemTime::now),
-        エディターのログのパス::try_osの利用者の状態の置き場から組み立てる,
+        エディターのログのパス::try_osの利用者の状態保存先から組み立てる,
     ));
     let panic用 = Arc::clone(&ログ);
     let 前のフック = std::panic::take_hook();

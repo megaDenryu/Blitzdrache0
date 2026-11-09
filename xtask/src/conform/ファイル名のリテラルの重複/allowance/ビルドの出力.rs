@@ -14,7 +14,7 @@ use std::path::Path;
 use crate::conform::ファイル名のリテラルの重複::出現箇所;
 
 const 取り込む成果物の拡張子: &str = ".spv";
-const ビルドスクリプト置き場: &str = "シェーダーのビルド";
+const ビルドスクリプトディレクトリ: &str = "シェーダーのビルド";
 
 pub(in crate::conform::ファイル名のリテラルの重複) fn 焼いてそのまま取り込む対か(文字列: &str, 出現一覧: &[&出現箇所]) -> bool {
     if !文字列.ends_with(取り込む成果物の拡張子) {
@@ -25,5 +25,5 @@ pub(in crate::conform::ファイル名のリテラルの重複) fn 焼いてそ�
 }
 
 fn ビルドスクリプトの中か(パス: &Path) -> bool {
-    パス.components().any(|部品| 部品.as_os_str() == ビルドスクリプト置き場)
+    パス.components().any(|部品| 部品.as_os_str() == ビルドスクリプトディレクトリ)
 }

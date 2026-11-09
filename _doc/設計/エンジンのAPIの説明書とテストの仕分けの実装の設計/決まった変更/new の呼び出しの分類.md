@@ -55,7 +55,7 @@
 | `blitz_app/src/cli/影の引数.rs:48` | メートル | `長さ` | 起動引数の文字列を parse した値 |
 | `blitz_app/src/cli/影の引数.rs:55` | メートル | `長さ` | 起動引数の文字列を parse した値 |
 | `blitz_app/src/cli/影の引数.rs:65` | メートル | `長さ` | 起動引数の文字列を parse した値 |
-| `blitz_app/src/cli/時間帯の設定.rs:81` | 大域秒 | `秒` | 起動引数の文字列を parse した値 |
+| `blitz_app/src/cli/時刻と天空の設定.rs:81` | 大域秒 | `秒` | 起動引数の文字列を parse した値 |
 | `blitz_app/src/cli/配置の引数.rs:77` | メートル | `ずれ` | 起動引数の文字列を parse した値 |
 | `blitz_app/src/input/confirm.rs:31` | ラジアン | `ヨー差分` | OSのポインタとキーの入力から計算した角 |
 | `blitz_app/src/input/confirm.rs:32` | ラジアン | `ピッチ差分` | OSのポインタとキーの入力から計算した角 |
@@ -100,7 +100,7 @@
 | `blitz_render/src/atmosphere/medium/密度分布.rs:46` | 逆メートル | `1.0 / 上り幅` | その場で非有限になりうる計算: 変数での割り算 |
 | `blitz_render/src/atmosphere/medium/密度分布.rs:47` | 逆メートル | `-1.0 / 下り幅` | その場で非有限になりうる計算: 変数での割り算 |
 | `blitz_render/src/cascade/build.rs:51` | メートル | `半幅.値() * 2.0 / 解像度.実数のテクセル数()` | その場で非有限になりうる計算: 変数での割り算 |
-| `blitz_render/src/cascade/平行投影の奥行きの帯def.rs:63` | メートル | `2.0_f32.powf(長さ.log2().ceil())` | その場で非有限になりうる計算: .powf( が非有限になりうる計算 |
+| `blitz_render/src/cascade/平行投影の中央の奥行き範囲def.rs:63` | メートル | `2.0_f32.powf(長さ.log2().ceil())` | その場で非有限になりうる計算: .powf( が非有限になりうる計算 |
 | `blitz_render/src/クラスタ多光源/奥行きの薄切り.rs:42` | メートル | `単精度へ狭める(近 * (遠 / 近).powf(境界の番号 / f64::from(分割数)))` | その場で非有限になりうる計算: 変数での割り算 |
 | `blitz_render/src/クラスタ多光源/平行投影の奥行きの薄切り.rs:40` | メートル | `単精度へ狭める(近 + (遠 - 近) * f64::from(境界の番号) / f64::from(分割数))` | その場で非有限になりうる計算: 変数での割り算 |
 | `blitz_render/src/局所可視性補正/位置を戻す射影の量def/平行投影の位置の戻し方.rs:56` | メートル | `self.縦の長さ().値() / 画面の縦の画素数` | その場で非有限になりうる計算: 変数での割り算 |
@@ -208,7 +208,7 @@
 - `blitz_app/src/app/シーンの初期ライティング/屋内の多光源の検収世界.rs`: 60
 - `blitz_app/src/app/シーンの初期ライティング/植生の検収世界.rs`: 47
 - `blitz_app/src/reports/遠方環境の消費の照合/projection.rs`: 20
-- `blitz_appearance/src/時間帯と大気/視錐台の向きと最遠距離def.rs`: 49
+- `blitz_appearance/src/時刻と天空と大気/視錐台の向きと最遠距離def.rs`: 49
 - `blitz_asset_compiler/examples/部品の組み立て/tavern_recipe.rs`: 35,36
 - `blitz_asset_compiler/src/vegetation/bounds.rs`: 26
 - `blitz_asset_compiler/src/実行時形式へのコンパイル/world/組み立て規則の選択肢/酒場宿屋の規則.rs`: 78,79
@@ -250,7 +250,7 @@
 | blitz_engine | `src/静的物理形状/index/選別の縁tests.rs:70` | 大域メートル | 補助関数 `大域の位置([0.0, f64::NAN, 0.0])`。同じ `new` | 同上 |
 | blitz_engine | `src/高さ場/線分の問い合わせtests.rs:40` | 大域メートル | 補助関数 `大域位置(11.0, f64::NAN, -19.0)`。`new` は `src/テストツール/高さ場の問い合わせtest準備.rs:14` | `find線分が最初に当たる地表` が非有限の端を拒む |
 | blitz_render | `src/cascade/多段tests/明示の境界tests.rs:13` | メートル | `f32::INFINITY` | `明示の距離区分境界::try_new` が非有限の境界を拒む |
-| blitz_render | `src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/書き換える頂点の最新の内容def/書き換える頂点の最新の内容tests.rs:12` | メートル | ループ変数 `値` が `f32::NAN`・`f32::INFINITY` を含む | `頂点の原点からの距離の上限::try_new` が正の有限値でない値を拒む |
+| blitz_render | `src/renderer/描画束一覧def/シーン描画資源def/描画対象資源def/書き換える頂点の最新の内容def/書き換える頂点の最新の内容tests.rs:12` | メートル | ループ変数 `値` が `f32::NAN`・`f32::INFINITY` を含む | `頂点の原点からの距離の上限::try_new` が正の有限値でない値を拒む |
 | blitz_render | `src/クラスタ多光源/減衰tests.rs:13` | メートル | `f32::INFINITY` | `影響半径::try_new` が非有限を拒む |
 | blitz_render | `src/クラスタ多光源/減衰tests.rs:14` | メートル | `f32::NAN` | 同上 |
 | blitz_render | `src/テストツール/法則/クラスタ写像.rs:20` | メートル | `奥行き一覧` が `f32::NAN` を含む(法則のテスト) | どの画素と奥行きも格子の内側のセルへ落ちること。非数の奥行きの扱いも確かめている |
@@ -271,7 +271,7 @@
 | blitz_sim | `src/テストツール/法則/静止長の定義域.rs:29` | メートル | 見本表の `長さ`(`f32::NAN`・`f32::INFINITY`・`f32::NEG_INFINITY`。19〜21行目) | `静止長::try_new` が負と非有限の静止長を、見本ごとに決まった理由のErrorで拒む(法則のテスト) |
 | blitz_sim | `src/剛体の状態と作用/質量特性tests.rs:33` | キログラム平方メートル | `主慣性::from三成分の値(f32::NAN, 2.0, 3.0)` が内部で `new` を呼ぶ(同じファイルの15行目) | `質量特性::try_from質量の値と主慣性` が主慣性の非有限を軸番号つきで拒む。ファイル冒頭に「`主慣性::new` が非有限を拒む決まった変更で期待が変わる」と書いてある |
 | blitz_chunk_editing_core | `src/テストツール/法則/水平の位置の高さの補間.rs:25` | メートル | 見本表の `東`(`f32::NAN`。49行目、名前「有限でない位置」) | `水平の位置の高さを補間する` が非有限の位置で高さなし(`None`)を返す(法則のテスト) |
-| blitz_chunk_editing_core | `src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:22` | メートル | 見本表の `東`(`f32::NAN`。99行目、名前「有限でない位置」) | 世界の中の補間が非有限の位置で高さなしを返す(法則のテスト) |
+| blitz_chunk_editing_core | `src/テストツール/法則/重なりと隣のチャンクの高さ.rs:22` | メートル | 見本表の `東`(`f32::NAN`。99行目、名前「有限でない位置」) | 世界の中の補間が非有限の位置で高さなしを返す(法則のテスト) |
 | blitz_editor | `src/テストツール/法則/映す範囲の縦の長さに作れない値.rs:27` | メートル | 見本表の `長さ`(`f32::INFINITY`・`f32::NAN`。17〜18行目) | `映す範囲の縦の長さ::try_new` が無限大と数でない値を拒む(法則のテスト) |
 
 ## 迷った呼び出しと、大佐への知らせ

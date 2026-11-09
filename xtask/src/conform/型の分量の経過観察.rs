@@ -27,7 +27,7 @@ use super::graphiteのコード::対象外にした生成物;
 use super::report::検査の報告;
 use super::violation::違反;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
-use super::注意して見るもの::{型の分量の注意, 注意して見るもの, 注意して見るものList, 参照先のない記録};
+use super::注意して見るもの::{参照先のない記録, 型の分量の注意, 注意して見るもの, 注意して見るものList};
 use super::経過観察の記録::{型の分量の記録, 型の分量の記録Map};
 use super::記録の状態def::記録の状態;
 

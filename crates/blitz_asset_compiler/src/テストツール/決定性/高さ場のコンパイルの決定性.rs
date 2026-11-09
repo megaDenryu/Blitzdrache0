@@ -2,7 +2,7 @@
 //! 前提: `cargo xtask gen-source-assets`で生成済みのassets/terrain_world/の25チャンクを読む。
 
 use crate::try_高さ場アセットをコンパイルする;
-use crate::テストツール::テスト置き場test準備::地形の世界の高さ格子ソース一覧;
+use crate::テストツール::テストディレクトリtest準備::地形の世界の高さ格子ソース一覧;
 
 #[test]
 fn 同じソースから同じバイト列を焼く() {

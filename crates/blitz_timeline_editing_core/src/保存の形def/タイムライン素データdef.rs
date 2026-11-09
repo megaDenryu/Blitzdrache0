@@ -3,14 +3,14 @@
 //! 読むときは、まず版だけを読み、読める版でなければ断る。書くときは、常に今の版で書く。
 //! 保存の形の素データはこのクレートの中に閉じる。版を上げるときに書き換えるのは、この素データの型と変換だけである。
 
-use blitz_editor_core::保存の内容;
+use blitz_editor_core::{保存の内容, 保存の形の版の番号, 読める保存の形の版の範囲};
 use blitz_timeline::{タイムライン, トラックの番号};
 use serde::{Deserialize, Serialize};
 
 use super::{タイムラインの検証Error, タイムラインの読み込みError, トラック素データ};
 
-// このクレートが読める保存の形の版。保存は常にこの版で書く。
-const 読める版: u32 = 1;
+// このクレートが読める保存の形の版の範囲。保存は常に最新の版で書く。
+const 読める版: 読める保存の形の版の範囲 = 読める保存の形の版の範囲::new(保存の形の版の番号::new(1), 保存の形の版の番号::new(1));
 
 #[derive(Serialize, Deserialize)]
 pub(super) struct タイムライン素データ {
@@ -32,7 +32,7 @@ struct 版の見出し {
 impl タイムライン素データ {
     pub(super) fn fromタイムライン(タイムライン: &タイムライン) -> Self {
         Self {
-            版: 読める版,
+            版: 読める版.最新の版().番号(),
             中身: 中身素データ {
                 トラックlist: タイムライン.トラックlist().iter().map(トラック素データ::fromトラック).collect(),
             },
@@ -58,9 +58,7 @@ impl タイムライン素データ {
 
     pub(super) fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, タイムラインの読み込みError> {
         let 見出し: 版の見出し = serde_json::from_slice(バイト列).map_err(jsonとして読めない失敗)?;
-        if 見出し.版 != 読める版 {
-            return Err(タイムラインの読み込みError::読めない版 { 版: 見出し.版, 読める版 });
-        }
+        読める版.check読める版(保存の形の版の番号::new(見出し.版))?;
         serde_json::from_slice(バイト列).map_err(jsonとして読めない失敗)
     }
 }

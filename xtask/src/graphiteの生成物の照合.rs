@@ -59,7 +59,7 @@ impl Graphiteの生成物の照合 {
     }
 
     fn check全部のパッケージ(&self) -> Result<(), Graphiteの生成物の照合Error> {
-        let パッケージ一覧 = Graphiteに依存するパッケージ::try_クレート置き場から集める(&self.リポジトリ)?;
+        let パッケージ一覧 = Graphiteに依存するパッケージ::try_クレートフォルダーから集める(&self.リポジトリ)?;
         let 原文一覧 = try_走査対象の原文を集める(&self.リポジトリ).map_err(|破れ| Graphiteの生成物の照合Error::原文を読めなかった { 破れ: 破れ.to_string() })?;
         let 生成物を持つ = 生成物を持つパッケージList::from原文一覧(&走査した原文List::new(原文一覧));
         println!(
@@ -83,7 +83,7 @@ impl Graphiteの生成物の照合 {
         Ok(())
     }
 
-    // パッケージ置き場で生成器の照合を1回走らせる。
+    // パッケージフォルダーで生成器の照合を1回走らせる。
     fn checkパッケージ1つ(&self, パッケージ: &絶対ディレクトリパス) -> Result<(), Graphiteの生成物の照合Error> {
         println!("[xtask] graphite-check: {パッケージ} で cargo graphite generate --check を実行");
         let 終了状態 = Command::new("cargo")

@@ -5,7 +5,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::テストツール::テスト置き場test準備::{作り直す, 直下のファイル};
+use crate::テストツール::テストディレクトリtest準備::{作り直す, 直下のファイル};
 use crate::{try_チャンク目録ソースを読み込む, アセットのコンパイルError};
 
 const 不正な行一覧: [(&str, &str); 7] = [
@@ -19,11 +19,11 @@ const 不正な行一覧: [(&str, &str); 7] = [
 ];
 
 fn 目録を読む(見本の番号: usize, 行: &str) -> Result<(), アセットのコンパイルError> {
-    let 置き場 = 作り直す(&format!("目録の行の不正_{見本の番号}"));
-    let ファイル = 直下のファイル(&置き場, "目録.txt");
+    let ディレクトリ = 作り直す(&format!("目録の行の不正_{見本の番号}"));
+    let ファイル = 直下のファイル(&ディレクトリ, "目録.txt");
     ファイル.try_一時ファイル経由で書き込む(format!("blitz_chunk_directory 2 256\n{行}\n").as_bytes()).unwrap();
     let 結果 = try_チャンク目録ソースを読み込む(&ファイル).map(|_| ());
-    置き場.try_中身ごと消す().unwrap();
+    ディレクトリ.try_中身ごと消す().unwrap();
     結果
 }
 

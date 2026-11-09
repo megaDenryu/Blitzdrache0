@@ -10,7 +10,7 @@ use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 
 use super::error::縁の一致の確認Error;
 use super::pairwise::check隣り合うチャンクの重なりが一致すること;
-use crate::アセット置き場::{チャンクの高さ格子, チャンクの高さ格子ソース};
+use crate::アセットディレクトリ::{チャンクの高さ格子, チャンクの高さ格子ソース};
 
 pub fn checkソースの高さ格子の重なりが一致すること(目録の一辺: チャンク一辺, チャンクごとのソース一覧: &[チャンクの高さ格子ソース]) -> Result<(), 縁の一致の確認Error> {
     let 格子一覧 = チャンクごとのソース一覧.par_iter().map(チャンクの高さ格子ソース::try_読み込む).collect::<Result<Vec<チャンクの高さ格子>, _>>()?;

@@ -27,20 +27,20 @@ impl ソースアセットの読み込み係<'_> {
     ) -> Result<シーンデータ, ソースのglTFのreadError> {
         let パス = self.try_安定idが指すソースのファイルを参照する(id)?;
 
-        let 読み込んだGltf = document::try_gltfを開く(パス)?;
-        let 対象メッシュ = document::try_先頭メッシュ(&読み込んだGltf.document)?;
+        let 読み込んだgltf = document::try_gltfを開く(パス)?;
+        let 対象メッシュ = document::try_先頭メッシュ(&読み込んだgltf.document)?;
 
-        let スキン読込結果 = skin::try_スキンを取り出す(&読み込んだGltf, 対象メッシュ.index())?;
+        let スキン読込結果 = skin::try_スキンを取り出す(&読み込んだgltf, 対象メッシュ.index())?;
 
-        let 材質スロット = 材質スロット::try_解決する(&読み込んだGltf, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式)?;
-        let メッシュ実体 = mesh::try_メッシュデータを取り出す(&読み込んだGltf, &対象メッシュ, スキン読込結果.as_ref().map(|(_, 関節解決)| 関節解決), &材質スロット.語彙)?;
+        let 材質スロット = 材質スロット::try_解決する(&読み込んだgltf, std::iter::once(対象メッシュ.clone()), self.テクスチャ格納の方式)?;
+        let メッシュ実体 = mesh::try_メッシュデータを取り出す(&読み込んだgltf, &対象メッシュ, スキン読込結果.as_ref().map(|(_, 関節解決)| 関節解決), &材質スロット.語彙)?;
 
         let アニメーション一覧 = match &スキン読込結果 {
-            Some((データ, 関節解決)) => animation::try_アニメーション一覧を取り出す(&読み込んだGltf, 関節解決, データ.ジョイント一覧.len())?,
+            Some((データ, 関節解決)) => animation::try_アニメーション一覧を取り出す(&読み込んだgltf, 関節解決, データ.ジョイント一覧.len())?,
             None => Vec::new(),
         };
 
-        let mut 参照ファイル一覧 = 読み込んだGltf.参照ファイル一覧;
+        let mut 参照ファイル一覧 = 読み込んだgltf.参照ファイル一覧;
         参照ファイル一覧.extend(材質スロット.参照ファイル一覧);
 
         let 描画対象 = 描画対象データ::new(描画対象ID::new(単一アセット描画対象番号), 所有チャンク, 倍率.into変換(), 描画形状::通常メッシュ(メッシュ実体), 材質スロット.材質集合);

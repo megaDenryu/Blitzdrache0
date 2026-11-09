@@ -47,19 +47,19 @@ impl シーンビューの出来事の分け方 {
 
     fn 押したボタンに役目を割り当てる(&mut self, ボタン: MouseButton) -> 押したボタン {
         let 役目 = ボタンの役目を判定する(ボタン, self.修飾キー.altを押しているか());
-        if let Some(置き場) = self.役目置き場(ボタン) {
-            *置き場 = Some(役目);
+        if let Some(格納先) = self.役目の格納先(ボタン) {
+            *格納先 = Some(役目);
         }
         役目
     }
 
     // 押した時点で割り当てた役目を外して返す。押したことが届かなかったボタン(ウィンドウの外で押したボタン)は、今の修飾キーで役目を決める。
     fn 放したボタンの役目を外す(&mut self, ボタン: MouseButton) -> 押したボタン {
-        let 割り当てた役目 = self.役目置き場(ボタン).and_then(Option::take);
+        let 割り当てた役目 = self.役目の格納先(ボタン).and_then(Option::take);
         割り当てた役目.unwrap_or_else(|| ボタンの役目を判定する(ボタン, self.修飾キー.altを押しているか()))
     }
 
-    fn 役目置き場(&mut self, ボタン: MouseButton) -> Option<&mut Option<押したボタン>> {
+    fn 役目の格納先(&mut self, ボタン: MouseButton) -> Option<&mut Option<押したボタン>> {
         match ボタン {
             MouseButton::Left => Some(&mut self.左ボタンの役目),
             MouseButton::Middle => Some(&mut self.中ボタンの役目),

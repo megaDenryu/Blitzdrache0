@@ -1,4 +1,4 @@
-//! blitz_asset_compilerの回帰テストの置き場。
+//! blitz_asset_compilerの回帰テストの場所。
 //!
 //! 変わらない境界として宣言したクレートの中の項目(クレートの外から呼べる公開のAPIに加えて、次の項目の約束を変えない):
 //! - 散布の配置の計算(`placement` の `try_calc配置列`・`orientation::calc天頂まわりの回転`・`orientation::calc地表法線へ倒した回転`、`出現割合の範囲::calc出現の割合`・`大きさの範囲::calc大きさ`): 同じ入力から同じ配置列を返し、個体をチャンクの内側の地表へ、範囲の両端を下限と上限とする線形の写しで置き、回転は単位クォータニオンで天頂を法線へ写す
@@ -28,8 +28,8 @@ pub(crate) mod bc1の参照の復号器test準備;
 pub(crate) mod bc1の符号化test準備;
 #[path = "テストツール/エディターチャンクソースtest準備.rs"]
 pub(crate) mod エディターチャンクソースtest準備;
-#[path = "テストツール/テスト置き場test準備.rs"]
-pub(crate) mod テスト置き場test準備;
+#[path = "テストツール/テストディレクトリtest準備.rs"]
+pub(crate) mod テストディレクトリtest準備;
 #[path = "テストツール/依存の内容ハッシュtest準備.rs"]
 pub(crate) mod 依存の内容ハッシュtest準備;
 #[path = "テストツール/地表層テクスチャ集test準備.rs"]

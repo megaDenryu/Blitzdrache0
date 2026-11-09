@@ -9,9 +9,9 @@
 use super::super::一フレームの描画::描くウインドウdef::この描画での3dの絵def::{この描画での3Dの絵, 残しておく絵への書き込み};
 use super::super::一フレームの描画::描くウインドウdef::描く視点;
 use super::super::任意入力の材料::簡単な描き方の視点の任意入力の材料;
-use super::視点の材料の集め方def::描き直す視点の組と位置;
 use super::視点の命令を積む共有材料def::視点の命令を積む共有材料;
-use crate::vulkan::frame::record::簡単な描き方の視点の命令を積む材料def::{簡単な描き方の視点の画像, 簡単な描き方の視点の命令を積む材料};
+use super::視点の材料の集め方def::描き直す視点の組と位置;
+use crate::vulkan::frame::record::簡単な描き方の視点の命令を積む材料def::{簡単な描き方の視点の命令を積む材料, 簡単な描き方の視点の画像};
 use crate::フレーム描画入力def::背景の色;
 use crate::映し方と描き方def::簡単な描き方;
 
