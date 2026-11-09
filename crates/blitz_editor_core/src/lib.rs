@@ -68,10 +68,10 @@ mod 保存した時点def;
 mod 保存できるファイルdef;
 #[path = "保存の内容def.rs"]
 mod 保存の内容def;
-#[path = "保存の形の版で断る理由def.rs"]
-mod 保存の形の版で断る理由def;
 #[path = "保存の形の版の番号def.rs"]
 mod 保存の形の版の番号def;
+#[path = "保存の形の版の確認errordef.rs"]
+mod 保存の形の版の確認errordef;
 #[path = "保存先def.rs"]
 mod 保存先def;
 #[path = "保存先と保存した時点def.rs"]
@@ -170,8 +170,8 @@ mod 自動保存の失敗def;
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
 mod 自動保存の復旧def;
-#[path = "読める保存の形の版def.rs"]
-mod 読める保存の形の版def;
+#[path = "読める保存の形の版の範囲def.rs"]
+mod 読める保存の形の版の範囲def;
 #[path = "適用したコマンドの列def.rs"]
 mod 適用したコマンドの列def;
 #[path = "適用した結果def.rs"]
@@ -207,8 +207,8 @@ pub use プロジェクトフォルダーの書き換えerrordef::プロジェ�
 pub use 保存した時点def::保存した時点;
 pub use 保存できるファイルdef::保存できるファイル;
 pub use 保存の内容def::保存の内容;
-pub use 保存の形の版で断る理由def::保存の形の版で断る理由;
 pub use 保存の形の版の番号def::保存の形の版の番号;
+pub use 保存の形の版の確認errordef::保存の形の版の確認Error;
 pub use 保存先def::{保存先, 保存先の入出力Error};
 pub use 保存先の検索結果def::保存先の検索結果;
 pub use 入出力の向きdef::入出力の向き;
@@ -247,7 +247,7 @@ pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
 pub use 自動保存の失敗def::自動保存の失敗;
 pub use 自動保存の復旧def::自動保存の復旧;
-pub use 読める保存の形の版def::読める保存の形の版;
+pub use 読める保存の形の版の範囲def::読める保存の形の版の範囲;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;
 pub use 開いているファイルlistdef::開いているファイルList;

@@ -24,7 +24,7 @@ impl 区画の内容の版 {
     }
 
     // 保存の形の版の枠が数える番号。読める版の範囲を、この列挙の選択肢から導くために使う。
-    pub(super) const fn 枠の版の番号(self) -> 保存の形の版の番号 {
+    pub(super) const fn to保存の形の版の番号(self) -> 保存の形の版の番号 {
         let [下位, 上位] = self.番号().to_le_bytes();
         保存の形の版の番号::new(u32::from_le_bytes([下位, 上位, 0, 0]))
     }

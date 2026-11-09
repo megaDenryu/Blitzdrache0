@@ -1,7 +1,7 @@
 //! 保存の内容をタイムラインのファイルとして読めない理由。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::保存の形の版で断る理由;
+use blitz_editor_core::保存の形の版の確認Error;
 
 use super::タイムラインの検証errordef::タイムラインの検証Error;
 
@@ -16,7 +16,7 @@ pub enum タイムラインの読み込みError {
     },
     /// 版が、読める範囲の外にある。古すぎる版と新しすぎる版のどちらかは、断る理由が持つ。
     #[error("タイムラインの版で断った: {0}")]
-    版で断った(#[from] 保存の形の版で断る理由),
+    版が読める範囲外(#[from] 保存の形の版の確認Error),
     /// JSON として読めたが、タイムラインの不変条件を満たさない。
     #[error("タイムラインの検証に落ちた: {0}")]
     検証に落ちた(#[from] タイムラインの検証Error),
