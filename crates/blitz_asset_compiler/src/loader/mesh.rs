@@ -17,7 +17,7 @@ pub(crate) mod 法線を埋める;
 
 use blitz_engine::{メッシュデータ, メッシュプリミティブ};
 
-use crate::error::ソースのglTFのreadError;
+use crate::error::{ソースのglTFのreadError, ソースのglTFの値の確認Error};
 
 use super::document::読み込んだGltf;
 use super::skin::関節解決;
@@ -37,7 +37,9 @@ pub(super) fn try_メッシュデータを取り出す(gltf: &読み込んだGlt
     for プリミティブ in メッシュ.primitives() {
         let 材質スロット = 語彙.スロットを参照する(&プリミティブ).ok_or(ソースのglTFのreadError::材質スロット未登録)?;
         let プリミティブデータ = primitive::try_プリミティブから取り出す(gltf, &プリミティブ)?;
-        let 頂点ずらし量 = u32::try_from(未確定頂点一覧.len()).map_err(|誤り| ソースのglTFのreadError::解析失敗(format!("頂点ずらし量がu32の範囲を超えている: {誤り}")))?;
+        let 頂点ずらし量 = u32::try_from(未確定頂点一覧.len()).map_err(|原因| ソースのglTFの値の確認Error::頂点数がu32に収まらない {
+            頂点数: 未確定頂点一覧.len(), 原因
+        })?;
         let インデックス開始 = インデックス一覧.len();
         インデックス一覧.extend(プリミティブデータ.インデックス一覧.into_iter().map(|添字| 添字 + 頂点ずらし量));
         プリミティブ列.push(メッシュプリミティブ {

@@ -2,7 +2,7 @@
 //! 欠如することがあるため未確定のまま返す。計算充填はメッシュ全体連結後に
 //! `attribute_resolve`が行う(判断46)。
 
-use crate::error::ソースのglTFのreadError;
+use crate::error::{ソースのglTFのreadError, ソースのglTFの値の確認Error};
 
 use super::super::document::読み込んだGltf;
 
@@ -40,7 +40,7 @@ pub(super) fn try_プリミティブから取り出す(gltf: &読み込んだGlt
     let インデックス一覧: Vec<u32> = match 読み取り器.read_indices() {
         Some(読み取り) => 読み取り.into_u32().collect(),
         None => {
-            let 頂点数u32 = u32::try_from(頂点数).map_err(|誤り| ソースのglTFのreadError::解析失敗(format!("頂点数がu32の範囲を超えている: {誤り}")))?;
+            let 頂点数u32 = u32::try_from(頂点数).map_err(|原因| ソースのglTFの値の確認Error::頂点数がu32に収まらない { 頂点数, 原因 })?;
             (0..頂点数u32).collect()
         }
     };

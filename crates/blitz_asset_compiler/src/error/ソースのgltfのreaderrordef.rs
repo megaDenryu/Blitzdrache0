@@ -5,7 +5,8 @@
 
 use thiserror::Error;
 
-use super::{テクスチャの格納のコンパイルError, 植生の配置のコンパイルError};
+use super::{ソースのglTFの値の確認Error, ソースのファイルのreadError, テクスチャの格納のコンパイルError, 植生の配置のコンパイルError};
+use crate::loader::画像の復号::画像の復号Error;
 use blitz_engine::アセットID;
 
 #[derive(Debug, Error)]
@@ -13,11 +14,17 @@ pub enum ソースのglTFのreadError {
     #[error("カタログに未登録のアセットID: {0}")]
     カタログ未登録(アセットID),
     #[error("ファイル読込に失敗した: {0}")]
-    ファイル読込失敗(String),
+    ファイル読込失敗(#[from] ソースのファイルのreadError),
     #[error("glTFの解析に失敗した: {0}")]
-    解析失敗(String),
-    #[error("画像デコードに失敗した: {0}")]
-    画像デコード失敗(String),
+    解析失敗(#[from] gltf::Error),
+    #[error("テクスチャ{テクスチャ番号}の画像デコードに失敗した: {原因}")]
+    画像デコード失敗 {
+        テクスチャ番号: usize,
+        #[source]
+        原因: 画像の復号Error,
+    },
+    #[error(transparent)]
+    値の確認不正(#[from] ソースのglTFの値の確認Error),
     #[error("glTFにメッシュが無い")]
     メッシュなし,
     #[error("メッシュにプリミティブが無い")]
