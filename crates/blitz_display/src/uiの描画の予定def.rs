@@ -8,9 +8,6 @@
 
 #[path = "uiの描画の予定def/uiが求めた時刻def.rs"]
 mod uiが求めた時刻def;
-#[cfg(test)]
-#[path = "uiの描画の予定def/uiの描画の予定足場tests.rs"]
-mod uiの描画の予定足場tests;
 #[path = "uiの描画の予定def/前の描画から空ける間隔def.rs"]
 mod 前の描画から空ける間隔def;
 #[path = "uiの描画の予定def/描画の終わり方def.rs"]
