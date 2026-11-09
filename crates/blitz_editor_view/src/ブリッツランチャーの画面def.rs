@@ -83,7 +83,11 @@ impl UIへ描く画面 for ブリッツランチャーの画面<'_> {
             次の記憶.一時記憶へ置く(コンテキスト);
         }
         let 操作list: Vec<_> = 応答list.into_iter().filter_map(ランチャーの画面の応答::into命令).collect();
-        let 要求 = if 操作list.is_empty() && !記憶が変わったか { 再描画の要求::要求なし } else { 再描画の要求::直ちに };
+        let 要求 = if 操作list.is_empty() && !記憶が変わったか {
+            再描画の要求::要求なし
+        } else {
+            再描画の要求::直ちに
+        };
         画面の応答::new(操作list, 要求)
     }
 }

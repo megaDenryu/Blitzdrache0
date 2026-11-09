@@ -1,5 +1,5 @@
 use blitz_design::{MValueObject, M不変Data};
-use sengen_egui::{スタイル, 枠線の色, 角丸画素, 色};
+use sengen_egui::{スタイル, 枠線の色, 色, 角丸画素};
 
 const 通常の下地: スタイル = スタイル {
     背景色: Some(色::from_gray(36)),
@@ -8,8 +8,7 @@ const 通常の下地: スタイル = スタイル {
     ..スタイル::無指定
 };
 const 乗せた下地: スタイル = スタイル {
-    背景色: Some(色::from_gray(56)),
-    ..通常の下地
+    背景色: Some(色::from_gray(56)), ..通常の下地
 };
 const 選んだ下地: スタイル = スタイル {
     背景色: Some(色::from_rgb(38, 79, 120)),
