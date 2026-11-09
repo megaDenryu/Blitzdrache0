@@ -15,3 +15,4 @@
 |---|---|---|---|---|
 | ソースのglTFの値の確認Error | 資産ストリーミング | ソースのglTFの値の確認Errorとは、glTFの形式は読めたが、読んだ値が別の値や型の範囲と食い違っていた失敗(件数の食い違い・参照添字の範囲外・整数の範囲の超過・チャンネルの出力型の食い違い)を、比べた数や原因の値つきで数え上げた型のことである | `crates/blitz_asset_compiler/src/error/ソースのgltfの値の確認errordef.rs` | ソースのglTFのreadErrorの選択肢の数を増やさず、同じ種類の失敗を1つの選択肢の下へ置く名前が要った。「確認」は操作の言葉の表の check の名詞にした語である |
 | ソースのファイルのreadError | 資産ストリーミング | ソースのファイルのreadErrorとは、glTFのファイルと、glTFがuriで指すバッファ・画像の外部ファイルを読むときの失敗(uriを相対ファイルパスとして読めない・ファイルを読めない)を、原因の値つきで数え上げた型のことである | `crates/blitz_asset_compiler/src/error/ソースのファイルのreaderrordef.rs` | 主のglTFファイルと外部ファイルの読み取りの失敗を、文字列でなく原因の型で運ぶ名前が要った |
+| ソースのglTFのparseError | 資産ストリーミング | ソースのglTFのparseErrorとは、gltfクレートがglTFのバイト列を解析できなかった失敗を、私有のフィールドで運ぶ型のことである | `crates/blitz_asset_compiler/src/error/ソースのgltfのparseerrordef.rs` | gltfクレートの型を公開の列挙の選択肢へ直接置かないための包みの名前が要った。parse は操作の言葉の表の語である |

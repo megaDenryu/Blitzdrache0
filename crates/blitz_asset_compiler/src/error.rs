@@ -2,6 +2,8 @@
 mod scatter;
 #[path = "error/ソースのgltfのreaderrordef.rs"]
 mod ソースのgltfのreaderrordef;
+#[path = "error/ソースのgltfのparseerrordef.rs"]
+mod ソースのgltfのparseerrordef;
 #[path = "error/ソースのgltfの値の確認errordef.rs"]
 mod ソースのgltfの値の確認errordef;
 #[path = "error/ソースのファイルのreaderrordef.rs"]
@@ -14,8 +16,9 @@ mod テクスチャの格納errordef;
 mod 植生の配置errordef;
 pub use scatter::散布のコンパイルError;
 pub use ソースのgltfのreaderrordef::ソースのglTFのreadError;
-pub(crate) use ソースのgltfの値の確認errordef::ソースのglTFの値の確認Error;
-pub(crate) use ソースのファイルのreaderrordef::ソースのファイルのreadError;
+pub use ソースのgltfのparseerrordef::ソースのglTFのparseError;
+pub use ソースのgltfの値の確認errordef::ソースのglTFの値の確認Error;
+pub use ソースのファイルのreaderrordef::ソースのファイルのreadError;
 pub(crate) use チャンク目録::チャンク目録のコンパイルError;
 pub use テクスチャの格納errordef::テクスチャの格納のコンパイルError;
 pub use 植生の配置errordef::植生の配置のコンパイルError;
