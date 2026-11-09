@@ -31,7 +31,7 @@ const 対象一覧: [検査の対象; 2] = [
         範囲: 検査の範囲::関数の本体("try_setシーン"),
     },
     検査の対象 {
-        ファイル: "crates/blitz_render/src/renderer/描画束格納先def/描画束の出し入れ.rs",
+        ファイル: "crates/blitz_render/src/renderer/描画束一覧def/描画束の出し入れ.rs",
         範囲: 検査の範囲::関数の本体("try_束を差し替える"),
     },
 ];
