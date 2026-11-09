@@ -24,3 +24,17 @@ pub enum 保存の形の版の確認Error {
         最新の版: 保存の形の版の番号,
     },
 }
+
+impl 保存の形の版の確認Error {
+    /// 読めなかった理由の原因(`std::error::Error::source` の連なり)から、版で断った理由を探す。読み込みの Error が、この Error を `#[from]` か `#[source]` で原因に持っていれば見つかる。原因に無ければ無い。読めなかった理由そのものがこの Error であっても、連なりの先頭は数えない。
+    pub(crate) fn find原因の連なりから(読めなかった理由: &dyn std::error::Error) -> Option<Self> {
+        let mut 原因 = 読めなかった理由.source();
+        while let Some(今の原因) = 原因 {
+            if let Some(版で断った理由) = 今の原因.downcast_ref::<Self>() {
+                return Some(*版で断った理由);
+            }
+            原因 = 今の原因.source();
+        }
+        None
+    }
+}
