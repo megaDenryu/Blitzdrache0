@@ -1,6 +1,6 @@
 // ランチャーのウインドウ。UIだけを提示するアプリのウインドウと、UIの描画の予定を持つ。描くかを決める規則は予定が持ち、ここは出来事と描画の結果を予定へ渡し、予定の答えをイベントループへ伝える。
 use super::ランチャーerrordef::ランチャーError;
-use blitz_display::uiの描画の予定def::{UIの描画の予定, 前の描画から空ける間隔, 次の描画の時期Result, 描画の終わり方, 表示の周期, 今の時刻};
+use blitz_display::uiの描画の予定def::{UIの描画の予定, 今の時刻, 前の描画から空ける間隔, 描画の終わり方, 次の描画の時期Result, 表示の周期};
 use blitz_display::アプリのウインドウdef::{UI入力の扱い, アプリのウインドウ};
 use blitz_editor_view::ブリッツランチャーの画面def::{ブリッツランチャーの画面, ランチャーCommand};
 use winit::{event::WindowEvent, event_loop::ActiveEventLoop, window::WindowId};
@@ -13,7 +13,9 @@ impl ランチャーのウインドウ {
     pub(super) fn try_開く(イベントループ: &ActiveEventLoop) -> Result<Self, ランチャーError> {
         let 表示 = super::ランチャー用の表示を作る::try_表示を作る(イベントループ)?;
         let 間隔 = 前の描画から空ける間隔::from表示の周期(表示の周期::fromウィンドウのモニタ(表示.メインのウインドウ()));
-        Ok(Self { 表示, 予定: UIの描画の予定::on起動した(間隔) })
+        Ok(Self {
+            表示, 予定: UIの描画の予定::on起動した(間隔)
+        })
     }
     pub(super) fn 識別子(&self) -> WindowId {
         self.表示.メインのウインドウ().id()

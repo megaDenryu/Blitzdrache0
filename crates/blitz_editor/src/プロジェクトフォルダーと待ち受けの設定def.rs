@@ -10,7 +10,7 @@ mod プロジェクトフォルダーと待ち受けの設定の保存の形def;
 mod 画面の設定との変換def;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{ルートの生成Error, 保存の形の版の確認Error, 絶対ディレクトリパス, 絶対ファイルパス, 自動で書き戻すファイル, 書き戻した結果};
+use blitz_editor_core::{ルートの生成Error, 保存の形の版の確認Error, 書き戻した結果, 絶対ディレクトリパス, 絶対ファイルパス, 自動で書き戻すファイル};
 use blitz_editor_gateway::{ポートの方式, ポート番号, ポート番号の生成Error, 待ち受けの設定, 待ち受け範囲};
 use blitz_editor_web_core::プロジェクトフォルダー;
 use thiserror::Error;
@@ -67,7 +67,9 @@ impl プロジェクトフォルダーと待ち受けの設定のreadError {
     pub(crate) fn 版で断った理由(&self) -> Option<&保存の形の版の確認Error> {
         match self {
             Self::版が読める範囲外(理由) => Some(理由),
-            Self::ファイルを読めなかった(_) | Self::内容を読めなかった(_) | Self::ポート番号を使えない(_) | Self::プロジェクトフォルダーが絶対パスでない(_) | Self::プロジェクトフォルダーをパスにできない(_) => None,
+            Self::ファイルを読めなかった(_) | Self::内容を読めなかった(_) | Self::ポート番号を使えない(_) | Self::プロジェクトフォルダーが絶対パスでない(_) | Self::プロジェクトフォルダーをパスにできない(_) => {
+                None
+            }
         }
     }
 }

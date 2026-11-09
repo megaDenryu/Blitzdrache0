@@ -40,7 +40,8 @@ impl 宣言を取り込む係<'_> {
             let id = アセットID::try_new(定義.名前).map_err(|誤り| 誤り.to_string())?;
             self.コンパイル時カタログ.登録する(id.clone(), ソースのファイル);
             if 定義.実行時へ焼く {
-                self.対象一覧.push(コンパイル対象::try_new(id, 原点チャンク, 定義.種別, self.出力ルート, 台帳での扱いKind::毎回焼く).map_err(|誤り| 誤り.to_string())?);
+                self.対象一覧
+                    .push(コンパイル対象::try_new(id, 原点チャンク, 定義.種別, self.出力ルート, 台帳での扱いKind::毎回焼く).map_err(|誤り| 誤り.to_string())?);
             }
         }
         Ok(())

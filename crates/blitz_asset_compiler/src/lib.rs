@@ -47,12 +47,12 @@ mod 格子雑音;
 mod 生成台帳def;
 #[path = "目視見本.rs"]
 mod 目視見本;
-#[path = "組み立て中のシーンdef.rs"]
-mod 組み立て中のシーンdef;
 #[path = "組み立てたシーンdef.rs"]
 mod 組み立てたシーンdef;
 #[path = "組み立てに使う部品.rs"]
 mod 組み立てに使う部品;
+#[path = "組み立て中のシーンdef.rs"]
+mod 組み立て中のシーンdef;
 #[path = "縁の一致.rs"]
 mod 縁の一致;
 #[path = "置いた個体の数def.rs"]

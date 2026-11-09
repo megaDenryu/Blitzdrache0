@@ -4,7 +4,7 @@
 
 use std::time::{Duration, Instant};
 
-use super::{UIの描画の予定, 前の描画から空ける間隔, 次の描画の時期Result, 描画の終わり方, 表示の周期};
+use super::{UIの描画の予定, 前の描画から空ける間隔, 描画の終わり方, 次の描画の時期Result, 表示の周期};
 use crate::アプリのウインドウdef::{再描画の要求, 有限の待ち時間};
 
 const 最短間隔: Duration = Duration::from_millis(50);

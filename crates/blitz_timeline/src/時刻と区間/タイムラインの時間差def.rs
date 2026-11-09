@@ -23,6 +23,7 @@ impl タイムラインの時間差 {
     }
 
     /// 時間差に時間差を足した時間差を計算する。整数の範囲を超える分は端へ寄せる。
+    #[must_use]
     pub fn calc時間差を足した時間差(self, 差: Self) -> Self {
         Self(self.0.saturating_add(差.0))
     }

@@ -13,8 +13,8 @@ use super::目視見本の指定;
 use crate::error::アセットのコンパイルError;
 use crate::placement::配置の混合の通し番号;
 use crate::地面へ置く係def::地面へ置く係;
-use crate::組み立て中のシーンdef::組み立て中のシーン;
 use crate::組み立てたシーンdef::組み立てたシーン;
+use crate::組み立て中のシーンdef::組み立て中のシーン;
 use blitz_terrain_bake::try_段別メッシュを焼く;
 
 impl 目視見本の指定 {

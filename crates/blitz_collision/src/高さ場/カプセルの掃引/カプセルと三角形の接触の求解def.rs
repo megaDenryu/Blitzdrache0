@@ -17,7 +17,6 @@
 //! 引いた変位」だけ1回で進めて作る。一般の三角形と直方体の求解は2回に分けて進めるため、丸めの経路が違う。
 //! 参照: `crates/blitz_collision/src/高さ場/升目の中の線分の交差.rs`
 
-use crate::solver::求解が扱う変位;
 use super::super::地表の単位向きdef::地表の単位向き;
 use super::super::高さ場の中の変位def::高さ場の中の変位;
 use super::super::高さ場の格子原点からの位置def::高さ場の格子原点からの位置;
@@ -27,6 +26,7 @@ use super::feature::地表に触れた特徴;
 use super::升目の地表の三角形def::升目の地表の三角形;
 use super::触れた場所def::触れた場所;
 use super::触れた場所def::軸と特徴の最近接;
+use crate::solver::求解が扱う変位;
 use crate::solver::{接触の隔たりを備えた掃引する軸, 最初に触れる特徴の探索, 特徴の候補ごとの求解, 線分の上の最近接, 軸の端};
 
 pub(super) struct カプセルと三角形の接触の求解<'掃引> {

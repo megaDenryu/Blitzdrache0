@@ -67,7 +67,9 @@ impl 押せる条件 {
     pub(crate) fn 渡す前に止める条件か(self) -> bool {
         match self {
             Self::プロジェクトフォルダーがあるとき => true,
-            Self::いつでも | Self::宛先のファイルがあるとき | Self::ファイルを開いているとき | Self::取り消せるとき | Self::やり直せるとき | Self::道具が受け付けるとき(_) | Self::再生できるとき => false,
+            Self::いつでも | Self::宛先のファイルがあるとき | Self::ファイルを開いているとき | Self::取り消せるとき | Self::やり直せるとき | Self::道具が受け付けるとき(_) | Self::再生できるとき => {
+                false
+            }
         }
     }
 

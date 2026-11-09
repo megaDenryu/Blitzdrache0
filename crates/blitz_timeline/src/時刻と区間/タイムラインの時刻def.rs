@@ -31,11 +31,13 @@ impl タイムラインの時刻 {
     }
 
     /// この時刻に時間差を足した時刻を計算する。整数の範囲を超える分は端へ寄せる。
+    #[must_use]
     pub fn calc時間差を足した時刻(self, 差: タイムラインの時間差) -> Self {
         Self(self.0.saturating_add(差.フリック数()))
     }
 
     /// この時刻から時間差を引いた時刻を計算する。整数の範囲を超える分は端へ寄せる。
+    #[must_use]
     pub fn calc時間差を引いた時刻(self, 差: タイムラインの時間差) -> Self {
         Self(self.0.saturating_sub(差.フリック数()))
     }

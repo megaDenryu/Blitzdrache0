@@ -52,8 +52,8 @@ impl 組み立て中のシーン {
     /// 描画対象番号を件数ぶん配り、先頭を返す。作る群の数が展開の結果で決まる工程が、群を作る前にまとめて取る。
     pub(crate) fn try_描画対象番号を件数ぶん配る(&mut self, 件数: usize) -> Result<u64, アセットのコンパイルError> {
         let 先頭 = self.次の描画対象番号;
-        let 件数 = u64::try_from(件数).map_err(|_| 番号を表せないError())?;
-        self.次の描画対象番号 = 先頭.checked_add(件数).ok_or_else(番号を表せないError)?;
+        let 件数 = u64::try_from(件数).map_err(|_| 番号を表せないerror())?;
+        self.次の描画対象番号 = 先頭.checked_add(件数).ok_or_else(番号を表せないerror)?;
         Ok(先頭)
     }
 
@@ -64,9 +64,7 @@ impl 組み立て中のシーン {
     }
 
     /// 群の描画対象の列と、そこへ置いた個体の数と、群の原型が読んだファイルを積む。
-    pub(crate) fn try_群を積む(
-        &mut self, 描画対象list: impl IntoIterator<Item = 描画対象データ>, 置いた個体の数: 置いた個体の数, 参照ファイルlist: Vec<PathBuf>
-    ) -> Result<(), アセットのコンパイルError> {
+    pub(crate) fn try_群を積む(&mut self, 描画対象list: impl IntoIterator<Item = 描画対象データ>, 置いた個体の数: 置いた個体の数, 参照ファイルlist: Vec<PathBuf>) -> Result<(), アセットのコンパイルError> {
         self.置いた個体の数 = self.置いた個体の数.try_足す(置いた個体の数)?;
         self.参照ファイルlist.extend(参照ファイルlist);
         self.残りの描画対象list.extend(描画対象list);
@@ -75,7 +73,11 @@ impl 組み立て中のシーン {
 
     /// 散らした種類1つの群を積み、種類ごとの内訳にもその種類の数を載せる。
     pub(crate) fn try_散らした種類の群を積む(
-        &mut self, 種類の名前: 散らした種類の名前, 描画対象list: impl IntoIterator<Item = 描画対象データ>, 置いた個体の数: 置いた個体の数, 参照ファイルlist: Vec<PathBuf>
+        &mut self,
+        種類の名前: 散らした種類の名前,
+        描画対象list: impl IntoIterator<Item = 描画対象データ>,
+        置いた個体の数: 置いた個体の数,
+        参照ファイルlist: Vec<PathBuf>,
     ) -> Result<(), アセットのコンパイルError> {
         self.種類ごとの内訳.try_一種類ぶんを積む(種類の名前, 置いた個体の数)?;
         self.try_群を積む(描画対象list, 置いた個体の数, 参照ファイルlist)
@@ -93,6 +95,6 @@ impl 組み立て中のシーン {
 }
 
 /// 番号の件数か加算の結果がu64で表せないときの失敗。置いた個体の数の長さの変換と同じ形で返す。
-fn 番号を表せないError() -> アセットのコンパイルError {
+fn 番号を表せないerror() -> アセットのコンパイルError {
     blitz_engine::アセットの実行時形式の読み書きError::バイト列(blitz_engine::バイト列の読み書きError::長さ表現不能).into()
 }

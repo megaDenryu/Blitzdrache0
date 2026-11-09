@@ -5,8 +5,8 @@ use super::一覧を保存した後の知らせ;
 use crate::ブリッツランチャーのプロジェクトの一覧def::{ブリッツランチャーのプロジェクトの一覧, 一覧の変更Command};
 use crate::起動の指定def::プロジェクトを指定する語;
 use blitz_editor_core::エディターの利用者ごとの設定のパス;
-use blitz_editor_view::ブリッツランチャーの画面def::{ブリッツランチャーの画面, ランチャーCommand, ランチャーの表示文};
 use blitz_editor_view::ファイルの選び方;
+use blitz_editor_view::ブリッツランチャーの画面def::{ブリッツランチャーの画面, ランチャーCommand, ランチャーの表示文};
 use std::ffi::OsStr;
 
 pub(super) struct ランチャーのプロジェクト管理 {

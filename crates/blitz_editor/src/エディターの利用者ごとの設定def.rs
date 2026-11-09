@@ -20,7 +20,7 @@ mod 設定の保存の形def;
 
 use std::collections::BTreeMap;
 
-use blitz_editor_core::{エディターの利用者ごとの設定のパス, 保存の形の版の確認Error, 自動で書き戻すファイル, 書き戻した結果};
+use blitz_editor_core::{エディターの利用者ごとの設定のパス, 保存の形の版の確認Error, 書き戻した結果, 自動で書き戻すファイル};
 use blitz_editor_view::{エディターのパネルの並べ方, シーンビューの番号};
 use thiserror::Error;
 use winit::window::Window;

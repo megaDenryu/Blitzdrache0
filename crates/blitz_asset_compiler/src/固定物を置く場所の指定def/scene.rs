@@ -13,17 +13,15 @@ use super::numbering::固定物を置いたシーンの採番;
 use super::固定物を置いた地形の指定;
 use crate::error::アセットのコンパイルError;
 use crate::地面へ置く係def::地面へ置く係;
-use crate::組み立て中のシーンdef::組み立て中のシーン;
 use crate::組み立てたシーンdef::組み立てたシーン;
+use crate::組み立て中のシーンdef::組み立て中のシーン;
 use crate::置いた個体の数def::散らした種類の名前;
 use blitz_terrain_bake::{calc地形の単色材質, try_calc高さ格子の地面の描画対象};
 
 impl 固定物を置いた地形の指定 {
     pub(super) fn try_シーンを組み立てる(&self, 置く係: &地面へ置く係<'_>, ソースパス: PathBuf) -> Result<組み立てたシーン, アセットのコンパイルError> {
         let 所有チャンク = 置く係.所有チャンク();
-        let 地面 = try_calc高さ格子の地面の描画対象(
-            置く係.格子(), 所有チャンク, 組み立て中のシーン::地面の描画対象番号, calc地形の単色材質(blitz_terrain_bake::草地のベースカラー係数)
-        )?;
+        let 地面 = try_calc高さ格子の地面の描画対象(置く係.格子(), 所有チャンク, 組み立て中のシーン::地面の描画対象番号, calc地形の単色材質(blitz_terrain_bake::草地のベースカラー係数))?;
         let mut シーン = 組み立て中のシーン::from地面とソースの参照(地面, vec![ソースパス]);
         let mut 採番 = 固定物を置いたシーンの採番::new();
         for 置く場所の指定 in &self.固定物を置く場所list {

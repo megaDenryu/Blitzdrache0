@@ -3,7 +3,7 @@
 use super::一覧の保存の形def::一覧の保存の形;
 use super::登録したプロジェクトlistdef::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError};
-use blitz_editor_core::{エディターの利用者ごとの設定のパス, 絶対ファイルパス, 自動で書き戻すファイル, 書き戻した結果};
+use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻した結果, 絶対ファイルパス, 自動で書き戻すファイル};
 
 /// 一覧のファイルとは、一覧を保存するファイルのことである。読んだ結果で書き戻しの可否が決まる。
 pub(super) struct 一覧のファイル {

@@ -18,12 +18,12 @@ mod 視点が求める描画def;
 
 use std::time::Instant;
 
-use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_display::uiの描画の予定def::UIの描画の予定;
+use blitz_display::アプリのウインドウdef::再描画の要求;
 
 use crate::シーンビューdef::ウィンドウイベントの結果;
 
-pub(crate) use blitz_display::uiの描画の予定def::{前の描画から空ける間隔, 次の描画の時期Result, 描画の終わり方, 表示の周期};
+pub(crate) use blitz_display::uiの描画の予定def::{前の描画から空ける間隔, 描画の終わり方, 次の描画の時期Result, 表示の周期};
 pub(crate) use 描画を終えた報告def::描画を終えた報告;
 pub(crate) use 自動露出の収束を待つ時間def::自動露出の収束を待つ時間;
 pub(crate) use 視点が求める描画def::視点が求める描画;
@@ -32,7 +32,7 @@ pub(crate) use 視点が求める描画def::視点が求める描画;
 pub(crate) struct 再描画の予定 {
     収束を待つ時間: 自動露出の収束を待つ時間,
     収束を待つ期限: Option<Instant>, // 直近の描画でシーンビューが知らせた、収束を待つ期限のうち最も遅いもの。過ぎた後は描き続ける理由にならない
-    視点の求め: 視点が求める描画,  // 直近の描画で視点が求めた描画。UIだけを描いた描画は求めないを渡す
+    視点の求め: 視点が求める描画,    // 直近の描画で視点が求めた描画。UIだけを描いた描画は求めないを渡す
     uiの描画の予定: UIの描画の予定,
 }
 

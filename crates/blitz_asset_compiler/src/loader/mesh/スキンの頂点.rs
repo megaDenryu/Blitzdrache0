@@ -31,7 +31,7 @@ fn try_新添字組へ変換する(旧添字組: [u16; 4], ウェイト: [f32; 4
     let mut 新添字組 = [0u16; 4];
     for (出力, &旧添字) in 新添字組.iter_mut().zip(旧添字組.iter()) {
         let 旧添字usize = usize::from(旧添字);
-        let 新添字usize = *関節解決.旧添字から新添字.get(旧添字usize).ok_or_else(|| ソースのglTFの値の確認Error::スキン頂点の参照添字がジョイント数を超える {
+        let 新添字usize = *関節解決.旧添字から新添字.get(旧添字usize).ok_or(ソースのglTFの値の確認Error::スキン頂点の参照添字がジョイント数を超える {
             参照添字: 旧添字usize,
             ジョイント数: 関節解決.旧添字から新添字.len(),
         })?;

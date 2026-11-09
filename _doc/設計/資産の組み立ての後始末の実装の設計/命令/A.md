@@ -15,7 +15,7 @@ Blitzdrache0 は Rust のゲームエンジンとエディターのリポジト�
 - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/コード/共通.md`・`分割.md`・`型と誤り.md`・`依存とパス.md`(同じフォルダー)
 - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/命名と語彙.md`
 - `C:/Users/t-yamanaka/.claude-personal/規約/コード/設計.md` の「設計」「サービスの依存保持とコールバックの限定」「デザインパターンの既定」「Rustの書き方の選択」
-- `C:/Users/t-yamanaka/.claude-personal/規約/コード/分割とコメント.md` の「1ファイル100行の原則と分割の質」とコメントの節
+- `C:/Users/t-yamanaka/.claude-personal/規約/コード/分割とコメント.md` のうち、「1ファイル100行の原則と分割の質」とコメントを定める部分
 - `C:/Users/t-yamanaka/.claude-personal/規約/命名.md`
 - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/テストの方針.md`(試験の呼び出しを合わせるとき)
 - `C:/Users/t-yamanaka/.claude-personal/規約/文章と語.md`(コメントと語の登録の文)
@@ -26,7 +26,7 @@ Blitzdrache0 は Rust のゲームエンジンとエディターのリポジト�
 
 ## 3. 触ってよい範囲と触らない範囲
 
-- 触ってよい: 上の「現物」のファイルと、新しく作る組み立て中のシーンのファイル(クレートの直下。`組み立てたシーンdef.rs` の隣)と、その `mod` の宣言(`lib.rs`)。呼び方が変わる試験(`src/テストツール/` の下)の呼び出しの行。裁定待ちの語のファイル(新しい語の案の行を足す)
+- 触ってよい: 現物として挙げたファイルと、新しく作る組み立て中のシーンのファイル(クレートの直下。`組み立てたシーンdef.rs` の隣)と、その `mod` の宣言(`lib.rs`)。呼び方が変わる試験(`src/テストツール/` の下)の呼び出しの行。裁定待ちの語のファイル(新しい語の案の行を足す)
 - 触らない: `実行時形式へのコンパイル/` の下(並列の兵士B が候補78 で触る)。`error/` と `loader/` の下(大佐X3a の持ち場)。`xtask/`(ツールを直さない決まり)。`README.md` の索引と仕事の候補の一覧のファイル(共有ファイル。統合員と将軍が書く)。`editor_web/`・`crates/editor_server/`
 - 同じ作業ツリーで、ほかの大佐と兵士が並行して書いています(兵士B は同じクレートの `実行時形式へのコンパイル/` の下)。ファイルを書く直前に `git diff -- <ファイル>` が空であることを確かめ、他人の変更を消さないでください
 

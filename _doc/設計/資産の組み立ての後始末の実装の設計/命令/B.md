@@ -15,7 +15,7 @@ Blitzdrache0 は Rust のゲームエンジンとエディターのリポジト�
 - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/コード/共通.md`・`分割.md`・`型と誤り.md`・`依存とパス.md`(同じフォルダー)
 - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/命名と語彙.md`
 - `C:/Users/t-yamanaka/.claude-personal/規約/コード/設計.md` の「設計」「サービスの依存保持とコールバックの限定」「デザインパターンの既定」「Rustの書き方の選択」
-- `C:/Users/t-yamanaka/.claude-personal/規約/コード/分割とコメント.md` の「1ファイル100行の原則と分割の質」とコメントの節
+- `C:/Users/t-yamanaka/.claude-personal/規約/コード/分割とコメント.md` のうち、「1ファイル100行の原則と分割の質」とコメントを定める部分
 - `C:/Users/t-yamanaka/.claude-personal/規約/命名.md`
 - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/テストの方針.md`(試験の呼び出しを合わせるとき)
 - `C:/Users/t-yamanaka/.claude-personal/規約/文章と語.md`(コメントと語の登録の文)
@@ -26,7 +26,7 @@ Blitzdrache0 は Rust のゲームエンジンとエディターのリポジト�
 
 ## 3. 触ってよい範囲と触らない範囲
 
-- 触ってよい: `crates/blitz_asset_compiler/src/実行時形式へのコンパイル.rs` と、その下のファイル(上の「現物」と、新しく作る取り込みの型のファイル)。`生成台帳を見て焼く.rs` は、大佐X3a の候補80 がコミット済み(2e81fdb40)なので書いてよい。呼び方が変わる試験(`src/テストツール/` の下)の呼び出しの行。裁定待ちの語のファイル(案の行を足す)
+- 触ってよい: `crates/blitz_asset_compiler/src/実行時形式へのコンパイル.rs` と、その下のファイル(現物として挙げたファイルと、新しく作る取り込みの型のファイル)。`生成台帳を見て焼く.rs` は、大佐X3a の候補80 がコミット済み(2e81fdb40)なので書いてよい。呼び方が変わる試験(`src/テストツール/` の下)の呼び出しの行。裁定待ちの語のファイル(案の行を足す)
 - 触らない: 組み立て(`terrain.rs`・`エディターチャンク*`・`固定物を置く場所の指定def*`・`目視見本*`・`地面へ置く係def*`・`部品で組む散布*`。並列の兵士A が触る)。`実行時形式の書き出し係def.rs`・`対象1件の仕上げ係def.rs`・`対象1件を焼く.rs`・`error/`・`loader/`(大佐X3a の持ち場)。`xtask/`。`README.md` の索引と仕事の候補の一覧のファイル。`editor_web/`・`crates/editor_server/`
 - 同じ作業ツリーで、ほかの大佐と兵士が並行して書いています。ファイルを書く直前に `git diff -- <ファイル>` が空であることを確かめ、他人の変更を消さないでください
 

@@ -10,9 +10,9 @@
 //! 上限とその算術は `crates/blitz_collision/src/高さ場/長さの上限.rs` にある。
 
 use super::地表の単位向きdef::地表の単位向き;
-use crate::solver::求解が扱う変位;
 use super::長さの上限::高さ場の問い合わせが受け付ける長さの絶対値の上限メートル;
 use super::高さ場の位置の生成errordef::高さ場の位置の生成Error;
+use crate::solver::求解が扱う変位;
 
 /// 高さ場の格子原点を基準にした2つの位置の差。成分の並びは東・天頂・南であり、単位はメートルである。
 #[derive(Debug, Clone, Copy, PartialEq)]

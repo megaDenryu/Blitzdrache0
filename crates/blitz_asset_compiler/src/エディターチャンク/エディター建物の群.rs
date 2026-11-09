@@ -22,8 +22,8 @@ use crate::placement::calc天頂まわりの回転;
 use crate::地面へ置く係def::地面へ置く係;
 use crate::実行時形式へのコンパイル::try_骨格方式の役割ごとの部品の識別子を組む;
 use crate::建物の静的物理形状::{建物の静的物理形状の組み手, 部品ごとの境界箱List, 静的物理形状のコンパイルError};
-use crate::組み立て中のシーンdef::組み立て中のシーン;
 use crate::組み立てに使う部品::部品と原型の対応List;
+use crate::組み立て中のシーンdef::組み立て中のシーン;
 use crate::部品で組む散布::groups;
 use blitz_terrain_bake::高さ格子;
 

@@ -17,7 +17,7 @@ use blitz_terrain_bake::高さ格子;
 
 use crate::error::アセットのコンパイルError;
 use crate::loader::ソースアセットの読み込み係;
-use crate::placement::{try_根の配置列を散らす, 密度場の散布, 配置の種, 配置の混合の通し番号};
+use crate::placement::{try_根の配置列を散らす, 密度場の散布, 配置の混合の通し番号, 配置の種};
 
 pub(crate) struct 地面へ置く係<'借用> {
     読み込み係: &'借用 ソースアセットの読み込み係<'借用>,
