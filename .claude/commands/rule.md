@@ -37,6 +37,7 @@
 - 新しい機能や大きな作り直しを、オーナーが承認する仕様から始める: `.claude/skills/仕様からの開発/SKILL.md`
 - 長い文書を書く、または直す: `~/.claude/skills/doc-writing/SKILL.md`
 - インターフェースの文書(利用者向けの説明書・層の API の説明書)を作る、または振る舞いを変える依頼を受ける: `~/.claude/skills/interface-documents/SKILL.md`
+- エディターが保存するファイルの保存の形を作る、または変える: `.claude/規約/保存の形の版.md` と `~/.claude/規約/保存するデータの形式の版.md`
 - 仕組み・問題・判断の理由をユーザーへ説明する、報告を書く: `~/.claude/skills/explanation-structure/SKILL.md`
 - 英語の語を日本語の識別子・文章へ訳す: `~/.claude/skills/translation-choice/SKILL.md`
 - スキルを作る、または直す: `~/.claude/skills/skill-writing/SKILL.md`
