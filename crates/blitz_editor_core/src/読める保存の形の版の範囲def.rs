@@ -5,7 +5,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{保存の形の版の確認Error, 保存の形の版の番号};
+use crate::{保存の形の版の番号, 保存の形の版の確認Error};
 
 /// 読める保存の形の版の範囲とは、1つの保存の形について、このエディターが読める最古の版と、書く最新の版の組のことである。最古の版より古い版は移行を打ち切った版である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
