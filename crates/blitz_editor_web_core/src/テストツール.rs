@@ -15,5 +15,5 @@ pub(crate) mod コマンド型のダミーの道具test準備;
 pub(crate) mod テストの受け手test準備;
 #[path = "テストツール/全体置換型のダミーの道具test準備.rs"]
 pub(crate) mod 全体置換型のダミーの道具test準備;
-#[path = "テストツール/数の並びtest準備.rs"]
-pub(crate) mod 数の並びtest準備;
+#[path = "テストツール/数Listtest準備.rs"]
+pub(crate) mod 数Listtest準備;

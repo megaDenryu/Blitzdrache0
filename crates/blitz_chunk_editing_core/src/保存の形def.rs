@@ -41,12 +41,12 @@ mod 散布の区画の内容def;
 mod 泥の被覆の区画の内容def;
 #[path = "保存の形def/版一の本体def.rs"]
 mod 版一の本体def;
-#[path = "保存の形def/理由を分類できる読み込みerrorの実装.rs"]
-mod 理由を分類できる読み込みerrorの実装;
 #[path = "保存の形def/見下ろし図の下書きの区画の内容def.rs"]
 mod 見下ろし図の下書きの区画の内容def;
 #[path = "保存の形def/見下ろし図の下書きの区画を読めない理由def.rs"]
 mod 見下ろし図の下書きの区画を読めない理由def;
+#[path = "保存の形def/読めなかった理由を判定できるの実装.rs"]
+mod 読めなかった理由を判定できるの実装;
 #[path = "保存の形def/読んだ区画の集まりdef.rs"]
 mod 読んだ区画の集まりdef;
 #[path = "保存の形def/道路の区画の内容def.rs"]

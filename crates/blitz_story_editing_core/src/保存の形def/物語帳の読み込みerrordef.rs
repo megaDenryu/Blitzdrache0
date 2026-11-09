@@ -1,6 +1,6 @@
 //! 保存の内容を物語帳として読めない理由。
 
-use blitz_editor_core::{保存の形の版の確認Error, 理由を分類できる読み込みError, 読めなかった理由Kind};
+use blitz_editor_core::{保存の形の版の確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
 
 use crate::物語帳の検証Error;
 
@@ -18,7 +18,7 @@ pub enum 物語帳の読み込みError {
     検証に落ちた(#[from] 物語帳の検証Error),
 }
 
-impl 理由を分類できる読み込みError for 物語帳の読み込みError {
+impl 読めなかった理由を判定できる for 物語帳の読み込みError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),

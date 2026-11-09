@@ -1,6 +1,6 @@
 //! 一覧の入出力と操作の失敗。
 
-use blitz_editor_core::{ルートの生成Error, 保存の形の版の確認Error, 理由を分類できる読み込みError, 読めなかった理由Kind};
+use blitz_editor_core::{ルートの生成Error, 保存の形の版の確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
 
 /// 一覧のreadErrorとは、一覧のファイルを読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
@@ -17,11 +17,11 @@ pub(crate) enum 一覧のreadError {
     パスにできない(#[from] ルートの生成Error),
 }
 
-impl 理由を分類できる読み込みError for 一覧のreadError {
+impl 読めなかった理由を判定できる for 一覧のreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),
-            Self::ファイルを読めない(_) => 読めなかった理由Kind::入出力の失敗,
+            Self::ファイルを読めない(_) => 読めなかった理由Kind::入出力に失敗した,
             Self::内容が壊れている(_) | Self::絶対パスでない(_) | Self::パスにできない(_) => 読めなかった理由Kind::内容が壊れていた,
         }
     }

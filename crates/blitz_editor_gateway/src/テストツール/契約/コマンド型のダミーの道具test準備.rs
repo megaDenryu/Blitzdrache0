@@ -1,22 +1,22 @@
-//! コマンド型のダミーの道具の準備。編集ファイルは整数の並びであり、コマンドの素データは末尾へ足す整数1つである。取り消しは末尾を除く。
+//! コマンド型のダミーの道具の準備。編集ファイルは整数Listであり、コマンドの素データは末尾へ足す整数1つである。取り消しは末尾を除く。
 //! ゲートウェイの試験が、コマンド型の道具を HTTP で読み書きするための最小の道具である。Web の契約のクレートの試験の準備はクレートをまたいで使えないため、同じ形の最小のものをここに持つ。製品のコードには入らない。
 #![allow(clippy::unwrap_used)]
 
 use std::convert::Infallible;
 
 use blitz_editor_core::{
-    ファイルの拡張子, ファイルの種類, ファイルの種類の名前, 保存できるファイル, 保存の内容, 戻した結果, 操作の名前, 理由を分類できる読み込みError, 編集できるファイル, 読めなかった理由Kind, 適用した結果
+    ファイルの拡張子, ファイルの種類, ファイルの種類の名前, 保存できるファイル, 保存の内容, 戻した結果, 操作の名前, 編集できるファイル, 読めなかった理由Kind, 読めなかった理由を判定できる, 適用した結果
 };
 use blitz_editor_web_core::{道具の種類の名前, 道具の通信の変換};
 
 pub(crate) const 道具の種類: &str = "ダミーのコマンド型";
 const コマンド型のダミーの道具の種類の名前: 道具の種類の名前 = 道具の種類の名前::new(道具の種類);
 
-pub(crate) struct 数の並び {
+pub(crate) struct 数List {
     数list: Vec<i64>,
 }
 
-impl 編集できるファイル for 数の並び {
+impl 編集できるファイル for 数List {
     type コマンド = i64;
     type 確かめた適用 = i64;
     type 取り消しの材料 = ();
@@ -40,30 +40,30 @@ impl 編集できるファイル for 数の並び {
 
 #[derive(Debug, thiserror::Error)]
 #[error("{0}")]
-pub(crate) struct 数の並びの読み込みError(serde_json::Error);
+pub(crate) struct 数Listの読み込みError(serde_json::Error);
 
-impl 理由を分類できる読み込みError for 数の並びの読み込みError {
+impl 読めなかった理由を判定できる for 数Listの読み込みError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         読めなかった理由Kind::内容が壊れていた
     }
 }
 
-impl 保存できるファイル for 数の並び {
-    type 保存の内容の読み込みError = 数の並びの読み込みError;
+impl 保存できるファイル for 数List {
+    type 保存の内容の読み込みError = 数Listの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(serde_json::to_vec(&self.数list).unwrap())
     }
 
-    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 数の並びの読み込みError> {
-        serde_json::from_slice(内容.バイト列()).map(|数list| Self { 数list }).map_err(数の並びの読み込みError)
+    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 数Listの読み込みError> {
+        serde_json::from_slice(内容.バイト列()).map(|数list| Self { 数list }).map_err(数Listの読み込みError)
     }
 }
 
 pub(crate) struct コマンド型のダミーのファイルの種類;
 
 impl ファイルの種類 for コマンド型のダミーのファイルの種類 {
-    type 編集ファイル = 数の並び;
+    type 編集ファイル = 数List;
 
     fn 種類の名前(&self) -> ファイルの種類の名前 {
         ファイルの種類の名前::from定数(道具の種類)
@@ -73,8 +73,8 @@ impl ファイルの種類 for コマンド型のダミーのファイルの種�
         ファイルの拡張子::new("dummycmd")
     }
 
-    fn 新しい編集ファイル(&self) -> 数の並び {
-        数の並び { 数list: Vec::new() }
+    fn 新しい編集ファイル(&self) -> 数List {
+        数List { 数list: Vec::new() }
     }
 
     fn 操作の名前(&self, _コマンド: &i64) -> 操作の名前 {
@@ -85,7 +85,7 @@ impl ファイルの種類 for コマンド型のダミーのファイルの種�
 pub(crate) struct コマンド型のダミーの道具;
 
 impl 道具の通信の変換 for コマンド型のダミーの道具 {
-    type 編集ファイル = 数の並び;
+    type 編集ファイル = 数List;
     type 表示用の素データ = Vec<i64>;
     type コマンドの素データ = i64;
     type コマンドの素データの変換Error = Infallible;
@@ -94,7 +94,7 @@ impl 道具の通信の変換 for コマンド型のダミーの道具 {
         コマンド型のダミーの道具の種類の名前
     }
 
-    fn to表示用の素データ(&self, ファイル: &数の並び) -> Vec<i64> {
+    fn to表示用の素データ(&self, ファイル: &数List) -> Vec<i64> {
         ファイル.数list.clone()
     }
 
