@@ -36,11 +36,10 @@ impl ブリッツランチャーのプロジェクトの一覧 {
         (Self { 行, ファイル }, 失敗)
     }
 
-    /// ファイルを読み直して、行と書き戻しの可否を読み直したときのものに替える。ほかのランチャーが書いた登録を取り込むためである。
-    pub(crate) fn readし直す(&mut self) -> Option<一覧のreadError> {
-        let (行, 失敗) = self.ファイル.readし直す();
-        self.行 = 行;
-        失敗
+    /// ファイルを読み直して、行と書き戻しの可否を読み直したときのものに替える。ほかのランチャーが書いた登録を取り込むためである。読めなかったときは、行も可否も替えずに理由を返す。
+    pub(crate) fn try_readし直す(&mut self) -> Result<(), 一覧のreadError> {
+        self.行 = self.ファイル.try_readし直す()?;
+        Ok(())
     }
 
     pub(crate) fn try_apply一覧の変更(&mut self, 変更: 一覧の変更Command) -> Result<(), 一覧の操作Error> {

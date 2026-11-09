@@ -1,4 +1,4 @@
-use crate::ブリッツランチャーのプロジェクトの一覧def::{一覧のwriteError, 一覧の操作Error};
+use crate::ブリッツランチャーのプロジェクトの一覧def::{一覧のreadError, 一覧のwriteError, 一覧の操作Error};
 use crate::プロジェクトの目印def::{目印のreadError, 目印のwriteError};
 use crate::自分の実行ファイルの起動def::自分の実行ファイルの起動Error;
 
@@ -8,6 +8,8 @@ pub(super) enum ランチャーの操作Error {
     目印を読めない(#[from] 目印のreadError),
     #[error("プロジェクトの目印を作れない: {0}")]
     目印を作れない(#[from] 目印のwriteError),
+    #[error("プロジェクトの一覧を読み直せないため、操作を当てていない: {0}")]
+    一覧を読み直せない(#[from] 一覧のreadError),
     #[error("プロジェクトの一覧を変えられない: {0}")]
     一覧を変えられない(#[from] 一覧の操作Error),
     #[error("プロジェクトの一覧を保存できない: {0}")]
