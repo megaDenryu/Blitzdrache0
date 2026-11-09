@@ -1,33 +1,33 @@
 import { div, LV2HtmlComponentBase, 配線ポート, type DivC, type I配線可能 } from 'sengen-ui'
 import type { ファイルタブの表示 } from '../モデル/ファイルタブの表示.ts'
 import { タブの見出し } from './タブの見出し.ts'
-import { 向きの状態, ファイルタブの帯のクラス } from './style.css.ts'
+import { 向きの状態, ファイルタブバーのクラス } from './style.css.ts'
 
-export interface Iファイルタブ帯の接続 {
+export interface Iファイルタブバーの接続 {
     on選ぶ(番号: number): void
     on閉じる(番号: number): void
 }
 
-export type ファイルタブの帯の向き = '横' | '縦'
+export type ファイルタブバーの向き = '横' | '縦'
 
-// ファイルタブの帯とは、開いているファイルタブの見出しを並べる部品のことである。広い画面では右の上に横へ並べ、狭い画面では引き出しの中に縦へ並べる。
-export class ファイルタブの帯 extends LV2HtmlComponentBase implements I配線可能<Iファイルタブ帯の接続> {
+// ファイルタブバーとは、開いているファイルタブの見出しを並べる部品のことである。広い画面では右の上に横へ並べ、狭い画面では引き出しの中に縦へ並べる。
+export class ファイルタブバー extends LV2HtmlComponentBase implements I配線可能<Iファイルタブバーの接続> {
     protected _componentRoot: DivC
-    private readonly _配線 = new 配線ポート<Iファイルタブ帯の接続>('ファイルタブの帯')
+    private readonly _配線 = new 配線ポート<Iファイルタブバーの接続>('ファイルタブバー')
     private 前の署名 = ''
 
     constructor() {
         super()
-        this._componentRoot = div({ class: ファイルタブの帯のクラス })
+        this._componentRoot = div({ class: ファイルタブバーのクラス })
         this.向きを置く('横')
     }
 
-    配線する(配線: Iファイルタブ帯の接続): this {
+    配線する(配線: Iファイルタブバーの接続): this {
         this._配線.配線する(配線)
         return this
     }
 
-    向きを置く(向き: ファイルタブの帯の向き): void {
+    向きを置く(向き: ファイルタブバーの向き): void {
         this._componentRoot.setAttribute(向きの状態.attribute, 向きの状態.value[向き])
     }
 

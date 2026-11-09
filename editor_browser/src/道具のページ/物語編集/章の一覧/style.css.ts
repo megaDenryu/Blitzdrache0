@@ -24,7 +24,7 @@ globalStyle(`${章項目のクラス}[${章の選択の属性.attribute}="${章�
     fontWeight: 'bold',
 })
 
-export const 章の選択帯のクラス = style({ display: 'flex', alignItems: 'center', gap: '8px' })
+export const 章の選択行のクラス = style({ display: 'flex', alignItems: 'center', gap: '8px' })
 
 export const 章の選択欄のクラス = style({
     flex: '1 1 0',

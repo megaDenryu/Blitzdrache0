@@ -25,7 +25,7 @@ export const 話者の選択欄のクラス = style({
     fontWeight: 'bold',
 })
 
-export const ブロックの操作帯のクラス = style({ display: 'flex', flexWrap: 'wrap', gap: '8px' })
+export const ブロックのツールバーのクラス = style({ display: 'flex', flexWrap: 'wrap', gap: '8px' })
 
 export const 場面区切りの行のクラス = style({
     display: 'flex',

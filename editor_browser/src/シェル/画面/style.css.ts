@@ -29,7 +29,7 @@ export const 広い画面の見出しのクラス = style({
 
 export const 狭い画面のクラス = style({ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0 })
 
-export const 上の帯のクラス = style({
+export const 上部バーのクラス = style({
     display: 'flex',
     flexWrap: 'wrap',
     alignItems: 'center',

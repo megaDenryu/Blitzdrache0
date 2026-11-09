@@ -2,12 +2,12 @@ import { DivC, SpanC } from 'sengen-ui'
 import { 押せるボタン } from '../../../シェル/道具のページの契約/index.ts'
 import type { 文字の欄の宛先 } from '../操作/index.ts'
 import type { 下書きの状態, 物語編集のページの状態 } from '../ページの状態/index.ts'
-import { 下書きの状態の属性, 下書きの状態の帯のクラス, 相手の今の値のクラス } from './style.css.ts'
+import { 下書きの状態の属性, 下書き状態欄のクラス, 相手の今の値のクラス } from './style.css.ts'
 
-// 下書きの状態の帯とは、文字の欄の下書きが未送信か食い違ったときだけ、その旨と選べる操作を欄の近くに出す部品のことである。
+// 下書き状態欄とは、文字の欄の下書きが未送信か食い違ったときだけ、その旨と選べる操作を欄の近くに出す部品のことである。
 // 未送信は送り直すか捨てるかを、食い違ったは今の値へ付け替えるか捨てるかを選ぶ。入力中と下書きが無いときは何も出さない。
 // 食い違ったときは、相手が書いた今の値も出す(付け替える前に、相手の文を読めるようにするため)。
-export class 下書きの状態の帯 extends DivC {
+export class 下書き状態欄 extends DivC {
     private 宛先: 文字の欄の宛先 | undefined
     private 状態の今: 下書きの状態 | undefined
     private 相手の今の値の今: string | undefined
@@ -18,7 +18,7 @@ export class 下書きの状態の帯 extends DivC {
     private readonly 捨てるボタン = new 押せるボタン('捨てる')
 
     constructor(private readonly 状態: 物語編集のページの状態) {
-        super({ class: 下書きの状態の帯のクラス })
+        super({ class: 下書き状態欄のクラス })
         this.送り直すボタン.onClick(() => this.宛先があれば((宛先) => 状態.確定する(宛先)))
         this.付け替えるボタン.onClick(() => this.宛先があれば((宛先) => 状態.下書きを今の値へ付け替える(宛先)))
         this.捨てるボタン.onClick(() => this.宛先があれば((宛先) => 状態.下書きを捨てる(宛先)))

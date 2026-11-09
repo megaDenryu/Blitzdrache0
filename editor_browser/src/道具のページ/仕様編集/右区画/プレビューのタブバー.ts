@@ -3,20 +3,20 @@ import { 押せるボタン } from '../../../シェル/道具のページの契�
 import type { 仕様編集の操作係 } from '../操作/仕様編集の操作係.ts'
 import { コード生成の言語一覧, type コード生成の言語 } from '../編集モデル/コード生成/コード生成.ts'
 import type { プレビューの種類 } from '../ページの状態/index.ts'
-import { プレビューのタブの行のクラス, プレビューのタブのクラス, プレビューのタブ帯のクラス, プレビューの選択の印 } from './style.css.ts'
+import { プレビューのタブの行のクラス, プレビューのタブのクラス, プレビューのタブバーのクラス, プレビューの選択の印 } from './style.css.ts'
 
 const 言語の表示名: Readonly<Record<コード生成の言語, string>> = { ts: 'TypeScript', rust: 'Rust', csharp: 'C#', python: 'Python' }
 
-// プレビューのタブ帯とは、プレビューの種類(JSON・コード生成)を選ぶタブの行と、種類がコード生成のときだけ出す言語を選ぶタブの行を縦に並べた部品のことである。
+// プレビューのタブバーとは、プレビューの種類(JSON・コード生成)を選ぶタブの行と、種類がコード生成のときだけ出す言語を選ぶタブの行を縦に並べた部品のことである。
 // 選ぶのは見せ方だけを変える操作であり、ファイルは送らない。
-export class プレビューのタブ帯 extends DivC {
+export class プレビューのタブバー extends DivC {
     private readonly JSONのタブ: 押せるボタン
     private readonly コード生成のタブ: 押せるボタン
     private readonly 言語の行 = div({ class: プレビューのタブの行のクラス })
     private readonly 言語のタブ = new Map<コード生成の言語, 押せるボタン>()
 
     constructor(操作: 仕様編集の操作係) {
-        super({ class: プレビューのタブ帯のクラス })
+        super({ class: プレビューのタブバーのクラス })
         this.JSONのタブ = this.タブを作る('JSON', () => 操作.プレビューの種類を置く('json'))
         this.コード生成のタブ = this.タブを作る('型定義とクライアントのコード', () => 操作.プレビューの種類を置く('コード生成'))
         for (const 言語 of コード生成の言語一覧) {

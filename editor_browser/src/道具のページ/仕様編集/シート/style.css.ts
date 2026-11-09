@@ -3,7 +3,7 @@ import { 見た目 } from '../../../シェル/道具のページの契約/共通
 
 export const タブの選択の印 = { attribute: 'data-tab-active', value: { 選択中: 'true' } } as const
 
-export const シートのタブ帯のクラス = style({
+export const シートのタブバーのクラス = style({
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
@@ -21,7 +21,7 @@ globalStyle(`${シートタブのクラス}[${タブの選択の印.attribute}="
     color: 見た目.色.強調の文字,
 })
 
-export const シートの選択帯のクラス = style({ display: 'flex', alignItems: 'center', gap: '8px' })
+export const シートの選択行のクラス = style({ display: 'flex', alignItems: 'center', gap: '8px' })
 
 export const シートの選択欄のクラス = style({
     flex: '1 1 0',
@@ -35,6 +35,6 @@ export const シートの選択欄のクラス = style({
     fontSize: '16px',
 })
 
-export const シートの操作帯のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '8px' })
+export const シートのツールバーのクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '8px' })
 
 export const シート名の枠のクラス = style({ flex: '1 1 14em', minWidth: 0 })

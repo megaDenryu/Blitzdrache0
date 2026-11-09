@@ -6,11 +6,11 @@ import type { 仕様編集のページの状態 } from '../ページの状態/in
 import { シート名の欄 } from '../文字の欄/シート名の欄.ts'
 import { 文字の欄 } from '../文字の欄/文字の欄.ts'
 import { ラベルのクラス } from '../style.css.ts'
-import { シートの操作帯のクラス, シート名の枠のクラス } from './style.css.ts'
+import { シートのツールバーのクラス, シート名の枠のクラス } from './style.css.ts'
 
-// シートの操作帯とは、選んでいるシートの名前を書き換える欄と、そのシートを削除する操作を並べた帯のことである。
+// シートのツールバーとは、選んでいるシートの名前を書き換える欄と、そのシートを削除する操作を並べたツールバーのことである。
 // 名前の欄は文字の欄であり、打つたびに送らず、確定で送る。シートが1枚のときは削除できない(編集モデルが最後の1枚を消さないため)。
-export class シートの操作帯 extends DivC {
+export class シートのツールバー extends DivC {
     private readonly 名前の欄: 文字の欄
     private readonly 削除のボタン = new 押せるボタン('このシートを削除')
 
@@ -18,7 +18,7 @@ export class シートの操作帯 extends DivC {
         private readonly 状態: 仕様編集のページの状態,
         操作: 仕様編集の操作係,
     ) {
-        super({ class: シートの操作帯のクラス })
+        super({ class: シートのツールバーのクラス })
         this.名前の欄 = new 文字の欄(状態)
         this.削除のボタン.onClick(() => {
             const シート = 状態.選んでいるシート()

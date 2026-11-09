@@ -3,7 +3,7 @@ import { 見た目 } from '../../../シェル/道具のページの契約/共通
 
 export const 結果の印 = { attribute: 'data-result', value: { 失敗: 'failed', 成功: 'done' } } as const
 
-export const 道具の帯のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
+export const 上端の欄のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
 
 export const ファイル入力のクラス = style({ display: 'none' })
 
@@ -16,7 +16,7 @@ globalStyle(`${結果の文のクラス}[${結果の印.attribute}="${結果の�
 
 globalStyle(`${結果の文のクラス}[${結果の印.attribute}="${結果の印.value.成功}"]`, { color: 見た目.色.弱い文字 })
 
-export const 送れなかった理由の帯のクラス = style({
+export const 送れなかった理由欄のクラス = style({
     display: 'flex',
     flexWrap: 'wrap',
     alignItems: 'center',
@@ -27,9 +27,9 @@ export const 送れなかった理由の帯のクラス = style({
     color: 見た目.色.危険の文字,
 })
 
-globalStyle(`${送れなかった理由の帯のクラス}[hidden]`, { display: 'none' })
+globalStyle(`${送れなかった理由欄のクラス}[hidden]`, { display: 'none' })
 
-export const 宛先の無くなった下書きの帯のクラス = style({
+export const 宛先の無くなった下書きの通知欄のクラス = style({
     display: 'flex',
     flexDirection: 'column',
     gap: '8px',

@@ -11,14 +11,14 @@ export const 選択の状態 = {
     value: { 選択中: 'true' },
 } as const
 
-export const ファイルタブの帯のクラス = style({
+export const ファイルタブバーのクラス = style({
     display: 'flex',
     gap: '4px',
     minWidth: 0,
     overflowX: 'auto',
 })
 
-globalStyle(`${ファイルタブの帯のクラス}[${向きの状態.attribute}="${向きの状態.value.縦}"]`, {
+globalStyle(`${ファイルタブバーのクラス}[${向きの状態.attribute}="${向きの状態.value.縦}"]`, {
     flexDirection: 'column',
     overflowX: 'visible',
 })

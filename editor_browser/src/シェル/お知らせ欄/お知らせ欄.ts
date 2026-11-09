@@ -1,10 +1,10 @@
 import { div, DivC, 表示切替 } from 'sengen-ui'
-import { 知らせの帯のクラス } from './style.css.ts'
+import { お知らせ欄のクラス } from './style.css.ts'
 
-// 知らせの帯とは、操作の結果(基準が古くて断られた・保存した・開けなかったなど)を並べる帯のことである。押すと全部消える。
-export class 知らせの帯 extends DivC {
+// お知らせ欄とは、操作の結果(基準が古くて断られた・保存した・開けなかったなど)を並べる欄のことである。押すと全部消える。
+export class お知らせ欄 extends DivC {
     constructor() {
-        super({ class: 知らせの帯のクラス })
+        super({ class: お知らせ欄のクラス })
         this.映す([])
     }
 

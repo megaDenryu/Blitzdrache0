@@ -7,7 +7,7 @@ export interface Iタブの見出し配線 {
     on閉じる(): void
 }
 
-// タブの見出しとは、ファイルタブ1つの名前と閉じるボタンを並べた、ファイルタブの帯の1項目のことである。選んでいるタブは枠の色で示す。
+// タブの見出しとは、ファイルタブ1つの名前と閉じるボタンを並べた、ファイルタブバーの1項目のことである。選んでいるタブは枠の色で示す。
 export class タブの見出し extends LV2HtmlComponentBase implements I配線可能<Iタブの見出し配線> {
     protected _componentRoot: DivC
     private readonly _配線 = new 配線ポート<Iタブの見出し配線>('タブの見出し')

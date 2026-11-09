@@ -6,7 +6,7 @@ export const 未保存の状態 = {
     value: { 未保存: 'true' },
 } as const
 
-export const 操作の帯のクラス = style({ display: 'flex', gap: '4px', flex: '0 0 auto' })
+export const ツールバーのクラス = style({ display: 'flex', gap: '4px', flex: '0 0 auto' })
 
 export const 保存のボタンのクラス = style({})
 

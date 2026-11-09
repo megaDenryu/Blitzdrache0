@@ -29,7 +29,7 @@ export const 右区画の本体のクラス = style({ display: 'flex', flexDirec
 
 globalStyle(`${右区画のクラス}[${畳んだ印.attribute}="${畳んだ印.value.畳んだ}"] ${右区画の本体のクラス}`, { display: 'none' })
 
-export const プレビューのタブ帯のクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px' })
+export const プレビューのタブバーのクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px' })
 
 export const プレビューのタブの行のクラス = style({ display: 'flex', flexWrap: 'wrap', gap: '4px' })
 

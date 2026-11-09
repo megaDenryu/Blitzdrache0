@@ -4,16 +4,16 @@ import type { 仕様編集の操作係 } from '../操作/仕様編集の操作�
 import { 本文が大きすぎる理由 } from '../ページの状態/index.ts'
 import { ファイルを素データにする } from '../編集モデル/素データ変換.ts'
 import { JSONを読み込む } from '../編集モデル/読み込みの検査/JSONの読み込み.ts'
-import { ファイル入力のクラス, 結果の印, 結果の文のクラス, 道具の帯のクラス } from './style.css.ts'
+import { ファイル入力のクラス, 結果の印, 結果の文のクラス, 上端の欄のクラス } from './style.css.ts'
 
-// JSONの読み込み帯とは、選んだ JSON のファイルを仕様データとして読み込み、ファイルの置き換えとして送る操作の帯のことである。
-// 読めなかったとき・空のとき・形が合わないとき・送る本文が上限を超えるときは、何も送らず、理由をこの帯の中に示す。
-export class JSONの読み込み帯 extends DivC {
+// JSONの読み込み欄とは、選んだ JSON のファイルを仕様データとして読み込み、ファイルの置き換えとして送るツールバーのことである。
+// 読めなかったとき・空のとき・形が合わないとき・送る本文が上限を超えるときは、何も送らず、理由をこの欄の中に示す。
+export class JSONの読み込み欄 extends DivC {
     private readonly ファイル入力 = fileInput({ class: ファイル入力のクラス, accept: '.json' })
     private readonly 結果の文 = new SpanC({ class: 結果の文のクラス })
 
     constructor(private readonly 操作: 仕様編集の操作係) {
-        super({ class: 道具の帯のクラス })
+        super({ class: 上端の欄のクラス })
         this.ファイル入力.onFileSelected((ファイル) => this.読む(ファイル))
         const 読み込むボタン = new 押せるボタン('JSON を読み込む').onClick(() => this.ファイル入力.click())
         this.childs([読み込むボタン, this.ファイル入力, this.結果の文])
