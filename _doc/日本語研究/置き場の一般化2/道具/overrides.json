@@ -25,6 +25,7 @@
  ],
  "飛ばすファイル": [
   "_doc/設計/ネイティブ版エディターの使い方.md",
-  "_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_server/storage.md"
+  "_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_server/storage.md",
+  "_doc/設計/PR246の改名の対応表.md"
  ]
 }
