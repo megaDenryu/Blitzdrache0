@@ -45,7 +45,7 @@ impl MValueObject for ファイルの追加Error {}
 
 impl ファイルの追加Error {
     /// 種類が保存の内容を編集ファイルとして読めなかった失敗から作る。説明は失敗の文であり、版で断った理由は、失敗の原因の連なりから探す。
-    pub(crate) fn from内容を読めなかった失敗<読み込みError: std::error::Error>(失敗: &読み込みError) -> Self {
+    pub(crate) fn from内容を読めなかった失敗<readError: std::error::Error>(失敗: &readError) -> Self {
         Self::内容を読めない {
             説明: 失敗.to_string(),
             版で断った理由: 保存の形の版の確認Error::find原因の連なりから(失敗),
