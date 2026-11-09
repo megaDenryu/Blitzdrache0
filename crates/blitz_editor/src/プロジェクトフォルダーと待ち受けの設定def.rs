@@ -10,7 +10,9 @@ mod プロジェクトフォルダーと待ち受けの設定の保存の形def;
 mod 画面の設定との変換def;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{ルートの生成Error, 保存の形の版の確認Error, 書き戻した結果, 理由を分類できる読み込みError, 絶対ディレクトリパス, 絶対ファイルパス, 自動で書き戻すファイル, 読めなかった理由Kind};
+use blitz_editor_core::{
+    ルートの生成Error, 保存の形の版の確認Error, 書き戻した結果, 理由を分類できる読み込みError, 絶対ディレクトリパス, 絶対ファイルパス, 自動で書き戻すファイル, 読めなかった理由Kind
+};
 use blitz_editor_gateway::{ポートの方式, ポート番号, ポート番号の生成Error, 待ち受けの設定, 待ち受け範囲};
 use blitz_editor_web_core::プロジェクトフォルダー;
 use thiserror::Error;
