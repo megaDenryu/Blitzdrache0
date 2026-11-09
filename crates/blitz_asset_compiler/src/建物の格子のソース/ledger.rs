@@ -9,7 +9,7 @@
 
 use std::collections::BTreeMap;
 
-use super::directory::建物の格子ディレクトリ;
+use super::directory::建物の格子置き場;
 use super::error::建物の格子のソースエラー;
 use super::source::建物の格子ソース;
 use super::台帳に載る建物def::台帳に載る建物;
@@ -23,7 +23,7 @@ pub struct 建物の格子の台帳 {
 
 impl 建物の格子の台帳 {
     /// ディレクトリの全建物を解いて台帳にする。1件でも解けなければ型付きエラーで拒み、残りを黙って読み飛ばさない。
-    pub fn try_ディレクトリから読む(ディレクトリ: &建物の格子ディレクトリ) -> Result<Self, 建物の格子のソースエラー> {
+    pub fn try_ディレクトリから読む(ディレクトリ: &建物の格子置き場) -> Result<Self, 建物の格子のソースエラー> {
         let mut 台帳 = Self::default();
         for 識別子 in ディレクトリ.try_保存されている建物定義の識別子を昇順に数え上げる()? {
             let 建物 = 台帳に載る建物::try_fromソース(ディレクトリ.try_建物定義の格子ファイル(&識別子)?.try_読んで最新の形にする()?)?;
