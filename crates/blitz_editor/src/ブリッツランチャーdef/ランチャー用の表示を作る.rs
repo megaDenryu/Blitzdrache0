@@ -8,7 +8,7 @@ pub(super) fn try_表示を作る(イベントループ: &ActiveEventLoop) -> Re
     let 属性 = Window::default_attributes().with_title("ブリッツランチャー");
     #[cfg(windows)]
     let 属性 = crate::アプリのアイコンdef::アプリのアイコン::from実行ファイル().ウィンドウの属性へ付ける(属性);
-    let 条件 = 表示の生成条件::fromuiだけを描くレンダラーの生成条件(見え方の方式の組::uiだけを描くレンダラーの生成条件を作る());
+    let 条件 = 表示の生成条件::from_uiだけを描くレンダラーの生成条件(見え方の方式の組::uiだけを描くレンダラーの生成条件を作る());
     let 表示 = アプリのウインドウ::try_new(イベントループ, 属性, 条件)?;
     blitz_editor_view::画面のテーマ.適用する(表示.eguiの本体());
     if let Err(理由) = sengen_egui::日本語フォントの候補::標準で入っている候補().最初に読めたものを設定する(表示.eguiの本体()) {
