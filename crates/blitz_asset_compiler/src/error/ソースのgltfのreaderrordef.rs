@@ -5,8 +5,7 @@
 
 use thiserror::Error;
 
-use super::{ソースのglTFのparseError, ソースのglTFの値の確認Error, ソースのファイルのreadError, テクスチャの格納のコンパイルError, 植生の配置のコンパイルError};
-use crate::loader::画像の復号::画像の復号Error;
+use super::{ソースのglTFのparseError, ソースのglTFの値の確認Error, ソースのファイルのreadError, テクスチャの格納のコンパイルError, 植生の配置のコンパイルError, 画像の復号Error};
 use blitz_engine::アセットID;
 
 #[derive(Debug, Error)]

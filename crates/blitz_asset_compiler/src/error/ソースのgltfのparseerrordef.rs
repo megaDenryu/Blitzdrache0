@@ -5,11 +5,11 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-#[error("{0}")]
+#[error(transparent)]
 pub struct ソースのglTFのparseError(#[source] gltf::Error);
 
 impl ソースのglTFのparseError {
-    pub(crate) fn from解析の誤り(誤り: gltf::Error) -> Self {
-        Self(誤り)
+    pub(crate) fn from解析の原因(原因: gltf::Error) -> Self {
+        Self(原因)
     }
 }

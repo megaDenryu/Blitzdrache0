@@ -2,6 +2,8 @@
 mod scatter;
 #[path = "error/ソースのgltfのreaderrordef.rs"]
 mod ソースのgltfのreaderrordef;
+#[path = "error/画像の復号errordef.rs"]
+mod 画像の復号errordef;
 #[path = "error/ソースのgltfのparseerrordef.rs"]
 mod ソースのgltfのparseerrordef;
 #[path = "error/ソースのgltfの値の確認errordef.rs"]
@@ -16,6 +18,7 @@ mod テクスチャの格納errordef;
 mod 植生の配置errordef;
 pub use scatter::散布のコンパイルError;
 pub use ソースのgltfのreaderrordef::ソースのglTFのreadError;
+pub use 画像の復号errordef::画像の復号Error;
 pub use ソースのgltfのparseerrordef::ソースのglTFのparseError;
 pub use ソースのgltfの値の確認errordef::ソースのglTFの値の確認Error;
 pub use ソースのファイルのreaderrordef::ソースのファイルのreadError;
