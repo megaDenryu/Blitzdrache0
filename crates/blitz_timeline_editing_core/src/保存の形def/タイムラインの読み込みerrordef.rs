@@ -1,7 +1,7 @@
 //! 保存の内容をタイムラインのファイルとして読めない理由。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::保存の形の版の確認Error;
+use blitz_editor_core::{保存の形の版の確認Error, 理由を分類できる読み込みError, 読めなかった理由Kind};
 
 use super::タイムラインの検証errordef::タイムラインの検証Error;
 
@@ -24,3 +24,12 @@ pub enum タイムラインの読み込みError {
 
 impl M不変Data for タイムラインの読み込みError {}
 impl MValueObject for タイムラインの読み込みError {}
+
+impl 理由を分類できる読み込みError for タイムラインの読み込みError {
+    fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
+        match self {
+            Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),
+            Self::JSONとして読めない { .. } | Self::検証に落ちた(_) => 読めなかった理由Kind::内容が壊れていた,
+        }
+    }
+}

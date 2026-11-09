@@ -1,6 +1,6 @@
 //! 保存の内容を物語帳として読めない理由。
 
-use blitz_editor_core::保存の形の版の確認Error;
+use blitz_editor_core::{保存の形の版の確認Error, 理由を分類できる読み込みError, 読めなかった理由Kind};
 
 use crate::物語帳の検証Error;
 
@@ -16,4 +16,13 @@ pub enum 物語帳の読み込みError {
     /// RON として読めたが、物語帳の不変条件を満たさない。
     #[error("物語帳の検証に落ちた: {0}")]
     検証に落ちた(#[from] 物語帳の検証Error),
+}
+
+impl 理由を分類できる読み込みError for 物語帳の読み込みError {
+    fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
+        match self {
+            Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),
+            Self::RONとして読めない(_) | Self::検証に落ちた(_) => 読めなかった理由Kind::内容が壊れていた,
+        }
+    }
 }

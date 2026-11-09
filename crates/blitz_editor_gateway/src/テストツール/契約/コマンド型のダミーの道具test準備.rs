@@ -4,7 +4,9 @@
 
 use std::convert::Infallible;
 
-use blitz_editor_core::{ファイルの拡張子, ファイルの種類, ファイルの種類の名前, 保存できるファイル, 保存の内容, 戻した結果, 操作の名前, 編集できるファイル, 適用した結果};
+use blitz_editor_core::{
+    ファイルの拡張子, ファイルの種類, ファイルの種類の名前, 保存できるファイル, 保存の内容, 戻した結果, 操作の名前, 理由を分類できる読み込みError, 編集できるファイル, 読めなかった理由Kind, 適用した結果
+};
 use blitz_editor_web_core::{道具の種類の名前, 道具の通信の変換};
 
 pub(crate) const 道具の種類: &str = "ダミーのコマンド型";
@@ -36,15 +38,25 @@ impl 編集できるファイル for 数の並び {
     }
 }
 
+#[derive(Debug, thiserror::Error)]
+#[error("{0}")]
+pub(crate) struct 数の並びの読み込みError(serde_json::Error);
+
+impl 理由を分類できる読み込みError for 数の並びの読み込みError {
+    fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
+        読めなかった理由Kind::内容が壊れていた
+    }
+}
+
 impl 保存できるファイル for 数の並び {
-    type 保存の内容の読み込みError = serde_json::Error;
+    type 保存の内容の読み込みError = 数の並びの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(serde_json::to_vec(&self.数list).unwrap())
     }
 
-    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, serde_json::Error> {
-        serde_json::from_slice(内容.バイト列()).map(|数list| Self { 数list })
+    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 数の並びの読み込みError> {
+        serde_json::from_slice(内容.バイト列()).map(|数list| Self { 数list }).map_err(数の並びの読み込みError)
     }
 }
 
