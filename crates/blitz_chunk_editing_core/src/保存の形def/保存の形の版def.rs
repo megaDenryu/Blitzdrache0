@@ -1,7 +1,7 @@
 //! 保存の形の版。版の番号を版の型へ読む規則を、保存の形の見出しの約束として1か所に持つ。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{保存の形の版の確認Error, 保存の形の版の番号, 読める保存の形の版の範囲};
+use blitz_editor_core::{保存の形の版の番号, 保存の形の版の確認Error, 読める保存の形の版の範囲};
 
 use super::世界のファイルの読み込みError;
 

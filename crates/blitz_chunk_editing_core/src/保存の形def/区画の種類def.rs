@@ -2,7 +2,7 @@
 //! 機能を足す実装員は、自分の区画の選択肢と番号と内容の版をここへ足し、内容の読み書きを `区画の内容の定義` へ足す。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{保存の形の版の確認Error, 保存の形の版の番号, 読める保存の形の版の範囲};
+use blitz_editor_core::{保存の形の版の番号, 保存の形の版の確認Error, 読める保存の形の版の範囲};
 
 use super::世界のファイルの読み込みError;
 use super::区画の内容の版def::区画の内容の版;

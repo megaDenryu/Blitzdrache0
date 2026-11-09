@@ -8,7 +8,7 @@
 
 use std::time::Instant;
 
-use blitz_editor_core::{保存の形の版の確認Error, 保存の形の版の番号, 書き戻しの可否, 読める保存の形の版の範囲};
+use blitz_editor_core::{保存の形の版の番号, 保存の形の版の確認Error, 書き戻しの可否, 読める保存の形の版の範囲};
 use blitz_editor_view::{お知らせ, ツールバーの構成};
 use thiserror::Error;
 
