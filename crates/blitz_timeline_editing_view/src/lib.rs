@@ -37,8 +37,8 @@ mod ドラッグの対象def;
 mod ドラッグ中def;
 #[path = "フリックと倍精度の変換.rs"]
 mod フリックと倍精度の変換;
-#[path = "上の帯の操作def.rs"]
-mod 上の帯の操作def;
+#[path = "上部ツールバーの操作def.rs"]
+mod 上部ツールバーの操作def;
 #[path = "図の行の出来事def.rs"]
 mod 図の行の出来事def;
 #[path = "図の見える範囲def.rs"]

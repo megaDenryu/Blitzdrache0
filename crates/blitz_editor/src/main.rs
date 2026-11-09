@@ -87,10 +87,10 @@ mod 再生を持たない層def;
 use 再生の層の実装def::再生の層を作る;
 #[cfg(not(feature = "試遊"))]
 use 再生を持たない層def::再生の層を作る;
-#[path = "帯へ出す失敗def.rs"]
-mod 帯へ出す失敗def;
-#[path = "帯へ出す知らせdef.rs"]
-mod 帯へ出す知らせdef;
+#[path = "お知らせ欄へ出す失敗def.rs"]
+mod お知らせ欄へ出す失敗def;
+#[path = "お知らせ欄へ出す知らせdef.rs"]
+mod お知らせ欄へ出す知らせdef;
 #[path = "描く回数def.rs"]
 mod 描く回数def;
 #[path = "書き換えのために借りた開いているファイルの管理def.rs"]
