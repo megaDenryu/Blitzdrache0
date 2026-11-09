@@ -8,7 +8,7 @@ use super::設計オントロジーの適用範囲::適用範囲のクレート�
 use super::{保証範囲の外の構文, 抽出できなかった行, 設計関係の抽出Error};
 use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
 use crate::conform::設計オントロジーの規約検査::モジュールパスdef::ソースのファイルの末尾;
-use crate::conform::設計オントロジーの規約検査::モジュール宣言def::{モジュール宣言, パスの指定};
+use crate::conform::設計オントロジーの規約検査::モジュール宣言def::{パスの指定, モジュール宣言};
 use crate::conform::設計オントロジーの規約検査::モジュール宣言の抽出def::モジュール宣言の抽出;
 use crate::conform::走査した原文の一覧::{斜線で揃えたパス, 走査した原文List};
 use std::collections::HashSet;

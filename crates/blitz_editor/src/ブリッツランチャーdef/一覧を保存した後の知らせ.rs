@@ -1,7 +1,7 @@
 // 一覧を変えて保存した結果から、知らせの行の文を作る工程。
-use blitz_editor_view::ブリッツランチャーの画面def::ランチャーの表示文;
-use crate::ブリッツランチャーのプロジェクトの一覧def::{一覧のwriteError, 一覧を書いた結果};
 use super::ランチャーの操作errordef::ランチャーの操作Error;
+use crate::ブリッツランチャーのプロジェクトの一覧def::{一覧のwriteError, 一覧を書いた結果};
+use blitz_editor_view::ブリッツランチャーの画面def::ランチャーの表示文;
 
 pub(super) fn to知らせの文(保存の結果: Result<一覧を書いた結果, 一覧のwriteError>) -> ランチャーの表示文 {
     let 文 = match 保存の結果 {

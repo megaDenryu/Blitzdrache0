@@ -1,5 +1,5 @@
-use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use super::ランチャーの表示行def::ランチャーの行の番号;
+use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 /// ランチャーの画面から層6へ求める操作。
 #[derive(Debug, Clone, PartialEq, Eq)]

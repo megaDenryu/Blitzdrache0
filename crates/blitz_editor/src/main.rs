@@ -13,10 +13,10 @@
 #![forbid(unsafe_code)]
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-#[path = "ブリッツランチャーdef.rs"]
-mod ブリッツランチャーdef;
 #[path = "osの既定の画面で開く.rs"]
 mod osの既定の画面で開く;
+#[path = "ブリッツランチャーdef.rs"]
+mod ブリッツランチャーdef;
 
 // 開発中のビルドで、エンジンをエンジンの共有DLLから使うために、リンクを強いる宣言である。
 // 使わない依存を rustc はリンクしないため、この1行が無いと共有DLLの側に寄らない。
@@ -96,30 +96,30 @@ use 再生を持たない層def::再生の層を作る;
 mod お知らせ欄へ出す失敗def;
 #[path = "お知らせ欄へ出す知らせdef.rs"]
 mod お知らせ欄へ出す知らせdef;
+#[path = "ブリッツランチャーのプロジェクトの一覧def.rs"]
+mod ブリッツランチャーのプロジェクトの一覧def;
+#[path = "プロジェクトの目印def.rs"]
+mod プロジェクトの目印def;
 #[path = "描く回数def.rs"]
 mod 描く回数def;
 #[path = "書き換えのために借りた開いているファイルの管理def.rs"]
 mod 書き換えのために借りた開いているファイルの管理def;
 #[path = "本物の道具を足す工程.rs"]
 mod 本物の道具を足す工程;
+#[path = "機械で確かめる起動のプロジェクトフォルダー.rs"]
+mod 機械で確かめる起動のプロジェクトフォルダー;
 #[path = "決まった回数を描き終えた結果def.rs"]
 mod 決まった回数を描き終えた結果def;
 #[path = "画面なしの起動def.rs"]
 mod 画面なしの起動def;
 #[path = "画面の自動テストdef.rs"]
 mod 画面の自動テストdef;
+#[path = "自分の実行ファイルの起動def.rs"]
+mod 自分の実行ファイルの起動def;
 #[path = "見下ろし図の下地のテクスチャdef.rs"]
 mod 見下ろし図の下地のテクスチャdef;
 #[path = "起動の指定def.rs"]
 mod 起動の指定def;
-#[path = "プロジェクトの目印def.rs"]
-mod プロジェクトの目印def;
-#[path = "ブリッツランチャーのプロジェクトの一覧def.rs"]
-mod ブリッツランチャーのプロジェクトの一覧def;
-#[path = "自分の実行ファイルの起動def.rs"]
-mod 自分の実行ファイルの起動def;
-#[path = "機械で確かめる起動のプロジェクトフォルダー.rs"]
-mod 機械で確かめる起動のプロジェクトフォルダー;
 #[path = "配置情報と散布の表示.rs"]
 mod 配置情報と散布の表示;
 #[path = "閉じた後の終わり方def.rs"]

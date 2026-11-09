@@ -54,7 +54,9 @@ impl エディターの起動の仕方 {
     pub(crate) fn try_from起動の引数(引数: impl IntoIterator<Item = String>) -> Result<Self, 起動の指定の読み込みError> {
         let mut 引数 = 引数.into_iter().peekable();
         if 引数.next_if(|語| 語 == ブリッツランチャーの語).is_some() {
-            if let Some(語) = 引数.next() { return Err(起動の指定の読み込みError::知らない引数(語)); }
+            if let Some(語) = 引数.next() {
+                return Err(起動の指定の読み込みError::知らない引数(語));
+            }
             return Ok(Self::ブリッツランチャーを開く);
         }
         if 引数.next_if(|語| 語 == 画面なしの語).is_some() {

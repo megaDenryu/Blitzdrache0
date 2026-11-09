@@ -1,27 +1,27 @@
 //! ランチャーに登録したプロジェクトと、利用者ごとの設定への読み書き。
 
+#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧のファイルdef.rs"]
+mod 一覧のファイルdef;
+#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧の保存の形def.rs"]
+mod 一覧の保存の形def;
+#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧の変更commanddef.rs"]
+mod 一覧の変更commanddef;
+#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧の読み書きの誤りdef.rs"]
+mod 一覧の読み書きの誤りdef;
 #[path = "ブリッツランチャーのプロジェクトの一覧def/最後に開いた時刻def.rs"]
 mod 最後に開いた時刻def;
 #[path = "ブリッツランチャーのプロジェクトの一覧def/登録したプロジェクトdef.rs"]
 mod 登録したプロジェクトdef;
 #[path = "ブリッツランチャーのプロジェクトの一覧def/登録したプロジェクトlistdef.rs"]
 mod 登録したプロジェクトlistdef;
-#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧の保存の形def.rs"]
-mod 一覧の保存の形def;
-#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧のファイルdef.rs"]
-mod 一覧のファイルdef;
-#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧の変更commanddef.rs"]
-mod 一覧の変更commanddef;
-#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧の読み書きの誤りdef.rs"]
-mod 一覧の読み書きの誤りdef;
 
 use blitz_editor_core::エディターの利用者ごとの設定のパス;
 use 一覧のファイルdef::一覧のファイル;
-use 登録したプロジェクトlistdef::登録したプロジェクトList;
 pub(crate) use 一覧の変更commanddef::一覧の変更Command;
 pub(crate) use 一覧の読み書きの誤りdef::{一覧のreadError, 一覧のwriteError, 一覧の操作Error, 一覧を書いた結果};
 pub(crate) use 最後に開いた時刻def::最後に開いた時刻;
 pub(crate) use 登録したプロジェクトdef::登録したプロジェクト;
+use 登録したプロジェクトlistdef::登録したプロジェクトList;
 
 /// ブリッツランチャーのプロジェクトの一覧とは、登録行と、保存先と、書き戻しの可否の組のことである。
 pub(crate) struct ブリッツランチャーのプロジェクトの一覧 {

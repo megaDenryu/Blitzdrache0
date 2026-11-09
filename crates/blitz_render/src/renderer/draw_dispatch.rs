@@ -18,6 +18,8 @@ mod ウインドウの命令を積む材料;
 pub(super) mod フレームで共有する書き込み;
 #[path = "draw_dispatch/フレームに1回の材料.rs"]
 mod フレームに1回の材料;
+#[path = "draw_dispatch/命令を積む材料が読む資源def.rs"]
+mod 命令を積む材料が読む資源def;
 #[path = "draw_dispatch/描き方に依らない視点の資源def.rs"]
 mod 描き方に依らない視点の資源def;
 #[path = "draw_dispatch/描く視点の材料集めdef.rs"]
@@ -28,16 +30,14 @@ mod 簡単な描き方の視点の命令を積む材料;
 mod 置いた視点の材料;
 #[path = "draw_dispatch/置いた視点の材料def.rs"]
 mod 置いた視点の材料def;
-#[path = "draw_dispatch/視点の材料.rs"]
-mod 視点の材料;
-#[path = "draw_dispatch/視点の材料の集め方def.rs"]
-mod 視点の材料の集め方def;
 #[path = "draw_dispatch/視点の命令を積む共有材料def.rs"]
 mod 視点の命令を積む共有材料def;
 #[path = "draw_dispatch/視点の命令を積む材料.rs"]
 mod 視点の命令を積む材料;
-#[path = "draw_dispatch/命令を積む材料が読む資源def.rs"]
-mod 命令を積む材料が読む資源def;
+#[path = "draw_dispatch/視点の材料.rs"]
+mod 視点の材料;
+#[path = "draw_dispatch/視点の材料の集め方def.rs"]
+mod 視点の材料の集め方def;
 #[path = "draw_dispatch/重ね描きの1フレームの入力の作り方.rs"]
 mod 重ね描きの1フレームの入力の作り方;
 

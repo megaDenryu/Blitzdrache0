@@ -7,10 +7,10 @@
 use blitz_dev_build_record::{ビルドの記録, ビルドの記録のファイル, 記録されるファイルの役割Kind, 開発中のビルド出力先のパス};
 use blitz_file::{拡張子, 相対ディレクトリパス, 絶対ファイルパス};
 
-use super::並べたフォルダーdef::並べたフォルダー;
-use super::組んだ成果物def::組んだ成果物;
 use super::フォルダーに置いたファイルdef::フォルダーに置いたファイル;
 use super::フォルダーへの配置errordef::フォルダーへの配置Error;
+use super::並べたフォルダーdef::並べたフォルダー;
+use super::組んだ成果物def::組んだ成果物;
 
 pub(super) struct 開発中のビルドフォルダー(開発中のビルド出力先のパス);
 

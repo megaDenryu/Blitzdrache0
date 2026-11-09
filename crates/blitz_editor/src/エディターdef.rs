@@ -73,6 +73,7 @@ use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
 
+use crate::お知らせ欄へ出す知らせdef::お知らせ欄へ出す知らせ;
 use crate::この描画のウインドウdef::この描画のウインドウ;
 use crate::アプリのウインドウの作り方def::アプリのウインドウの作り方;
 use crate::エディターの描画エラーdef::エディターの描画Error;
@@ -80,7 +81,6 @@ use crate::シーンビューdef::{この描画の3dの絵の材料, ウィン�
 use crate::シーンビューの集まりdef::{この描画の描く対象, シーンビューの集まり};
 use crate::再描画の予定def::{再描画の予定, 前の描画から空ける間隔, 描画を終えた報告, 自動露出の収束を待つ時間, 表示の周期, 視点が求める描画};
 use crate::再生の層def::{再生の層, 再生の層が借りるもの, 再生の開始Result, 再生を始める前の手順に貸した再生の層, 再生を始める準備, 出来事の振り分けResult};
-use crate::お知らせ欄へ出す知らせdef::お知らせ欄へ出す知らせ;
 use crate::書き換えのために借りた開いているファイルの管理def::書き換えのために借りた開いているファイルの管理;
 use crate::画面の自動テストdef::自動テストが行わせる操作;
 use crate::{エディターの動作の種類def::エディターの動作Kind, エディターの起動エラーdef::エディターの起動Error, 再生の層を作る, 起動の指定def::起動の指定};

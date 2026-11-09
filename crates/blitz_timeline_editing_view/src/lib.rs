@@ -65,10 +65,10 @@ mod 番号を指した時点の版def;
 mod 目盛りの図形def;
 #[path = "縦のずれdef.rs"]
 mod 縦のずれdef;
-#[path = "追加と配置の操作def.rs"]
-mod 追加と配置の操作def;
 #[path = "見出しの操作def.rs"]
 mod 見出しの操作def;
+#[path = "追加と配置の操作def.rs"]
+mod 追加と配置の操作def;
 #[path = "選択対象def.rs"]
 mod 選択対象def;
 

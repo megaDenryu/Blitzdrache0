@@ -1,8 +1,8 @@
-use blitz_design::M不変Data;
-use blitz_editor_core::絶対ディレクトリパス;
-use blitz_editor_view::ブリッツランチャーの画面def::{ランチャーの表示文, ランチャーの表示行, ランチャーの行の状態, ランチャーの行の番号};
 use crate::ブリッツランチャーのプロジェクトの一覧def::登録したプロジェクト;
 use crate::プロジェクトの目印def::プロジェクトの目印;
+use blitz_design::M不変Data;
+use blitz_editor_core::絶対ディレクトリパス;
+use blitz_editor_view::ブリッツランチャーの画面def::{ランチャーの行の状態, ランチャーの行の番号, ランチャーの表示文, ランチャーの表示行};
 
 /// ランチャーの登録行とは、一覧の1行のフォルダーと、そのフォルダーと目印を確かめて作った画面へ渡す行の組のことである。
 #[derive(Clone)]
@@ -17,10 +17,16 @@ impl ランチャーの登録行 {
         let フォルダー = 行.フォルダー();
         let 時刻の表記 = format!("{} 協定世界時", 行.最後に開いた時刻().to協定世界時の時刻().文字列());
         let 表示行 = ランチャーの表示行::from表示(番号, ランチャーの表示文::from文字列(フォルダー.to_string()), ランチャーの表示文::from文字列(時刻の表記), read行の状態(フォルダー));
-        Self { フォルダー: フォルダー.clone(), 表示行 }
+        Self {
+            フォルダー: フォルダー.clone(), 表示行
+        }
     }
-    pub(super) fn フォルダー(&self) -> &絶対ディレクトリパス { &self.フォルダー }
-    pub(super) fn 表示行(&self) -> &ランチャーの表示行 { &self.表示行 }
+    pub(super) fn フォルダー(&self) -> &絶対ディレクトリパス {
+        &self.フォルダー
+    }
+    pub(super) fn 表示行(&self) -> &ランチャーの表示行 {
+        &self.表示行
+    }
 }
 fn read行の状態(フォルダー: &絶対ディレクトリパス) -> ランチャーの行の状態 {
     match std::fs::metadata(フォルダー.外部の道具へ渡すパス()) {

@@ -7,9 +7,9 @@ use blitz_editor_view::お知らせ;
 use blitz_game_dll_loader::{ゲームのDLLの操作Error, ゲームのpanicの本文, 読み込んだゲームのDLL};
 
 use super::編集中の世界の書き出しdef::編集中の世界の書き出しError;
+use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::シーンビューの集まりdef::再生前のシーンビューの視点def::再生前のシーンビューの視点;
 use crate::再生の層def::{再生の層が借りるもの, 遊ぶ世界の生成Error};
-use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 
 /// DLL を外せなかったときに、押せない理由とお知らせへ出す文(説明書「11.9」)。
 pub(super) const 外せなかったときの文: &str = "ゲームを外せなかったため、再生できない。エディターを起動し直す";

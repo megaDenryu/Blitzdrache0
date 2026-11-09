@@ -4,8 +4,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いているファイルの管理;
 
-use crate::イベントループの受け手def::web配信def::Web配信;
 use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
+use crate::イベントループの受け手def::web配信def::Web配信;
 
 /// 問うファイルの範囲とは、保存していない編集中のファイルを問うときに、開いているファイルの管理の全部を問うか、道具の通信の変換を持つ種類のファイルだけを問うかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

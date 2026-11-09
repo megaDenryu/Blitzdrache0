@@ -22,7 +22,9 @@ impl MValueObject for タイムラインのパネルの変更を当てた結果 
 
 impl タイムラインのパネルの変更を当てた結果 {
     /// 知らせの列と宛先にするファイルと描画を求めるかから作る。
-    pub(in super::super) fn from知らせと宛先と描画を求めるか(知らせlist: Vec<お知らせ欄へ出す知らせ>, 宛先にするファイル: Option<開いている編集ファイルの識別子>, 描画を求めるか: bool) -> Self {
+    pub(in super::super) fn from知らせと宛先と描画を求めるか(
+        知らせlist: Vec<お知らせ欄へ出す知らせ>, 宛先にするファイル: Option<開いている編集ファイルの識別子>, 描画を求めるか: bool
+    ) -> Self {
         Self {
             知らせlist,
             宛先にするファイル,

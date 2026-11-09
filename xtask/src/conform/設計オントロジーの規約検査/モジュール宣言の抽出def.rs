@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use super::super::原文の字句解析::{コードだけの行一覧, 文字列リテラル一覧};
-use super::モジュール宣言def::{モジュール宣言, 宣言を囲む波括弧, 本体の形, パスの指定};
+use super::モジュール宣言def::{パスの指定, モジュール宣言, 宣言を囲む波括弧, 本体の形};
 use super::行の照合::先頭の識別子;
 
 pub struct モジュール宣言の抽出 {

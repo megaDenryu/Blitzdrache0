@@ -1,8 +1,8 @@
 //! 一覧の1行。名前は持たず、フォルダーと最後に開いた時刻だけを持つ。
 
+use super::最後に開いた時刻;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::絶対ディレクトリパス;
-use super::最後に開いた時刻;
 
 /// 登録したプロジェクトとは、一覧の1行にあるフォルダーと最後に開いた時刻の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

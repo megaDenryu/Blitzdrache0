@@ -1,9 +1,9 @@
 //! 一覧の保存先と、最後に読んだ結果で決める書き戻しの可否。
 
-use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻しの可否};
 use super::一覧の保存の形def::一覧の保存の形;
 use super::登録したプロジェクトlistdef::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError, 一覧を書いた結果};
+use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻しの可否};
 
 /// 一覧のファイルとは、保存先と、最後に読んだときに決めた書き戻しの可否の組のことである。
 pub(super) struct 一覧のファイル {

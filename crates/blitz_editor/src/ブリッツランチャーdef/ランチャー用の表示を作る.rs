@@ -1,9 +1,9 @@
 // ランチャーの生成条件から、テーマと日本語フォントを備えたUI専用の表示を作る工程。
+use super::ランチャーerrordef::ランチャーError;
 use blitz_appearance::{既定の見え方, 自動露出の経過秒の作り方};
 use blitz_display::アプリのウインドウdef::{アプリのウインドウ, 粒子の描画の指定, 表示の生成条件, 重ね描きの描画の指定};
 use blitz_render::{フレームの処理位置, フレーム構成, レンダラーの生成条件, 実表示計測要求, 提示の方式, 深度プリパス方式, 空中遠近合成の有無, 簡単な描き方の有無};
 use winit::{event_loop::ActiveEventLoop, window::Window};
-use super::ランチャーerrordef::ランチャーError;
 
 pub(super) fn try_表示を作る(イベントループ: &ActiveEventLoop) -> Result<アプリのウインドウ, ランチャーError> {
     let 属性 = Window::default_attributes().with_title("ブリッツランチャー");
@@ -32,8 +32,13 @@ fn try_表示の生成条件を作る() -> Result<表示の生成条件, ラン�
     let mut 時間再構成 = 既定.時間再構成の描画設定();
     時間再構成.方式 = blitz_render::時間再構成::時間再構成方式::使わない;
     let 影の一辺 = blitz_render::cascade::影の一辺解像度::try_new(256).map_err(blitz_render::レンダラーError::from)?;
-    let 条件 = レンダラーの生成条件::try_new(
-        blitz_render::間接照明::照明問い合わせ契約::定数近似, 影の一辺, 露出, 構成, 可視性, 時間再構成, 空中遠近合成の有無::合成しない,
-    ).map_err(blitz_render::レンダラーError::from)?;
-    Ok(表示の生成条件::new(条件, 粒子の描画の指定::使わない, 重ね描きの描画の指定::使わない, 簡単な描き方の有無::使わない, 実表示計測要求::要求しない, 提示の方式::待たずに最新を出す))
+    let 条件 = レンダラーの生成条件::try_new(blitz_render::間接照明::照明問い合わせ契約::定数近似, 影の一辺, 露出, 構成, 可視性, 時間再構成, 空中遠近合成の有無::合成しない).map_err(blitz_render::レンダラーError::from)?;
+    Ok(表示の生成条件::new(
+        条件,
+        粒子の描画の指定::使わない,
+        重ね描きの描画の指定::使わない,
+        簡単な描き方の有無::使わない,
+        実表示計測要求::要求しない,
+        提示の方式::待たずに最新を出す,
+    ))
 }

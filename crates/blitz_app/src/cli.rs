@@ -97,7 +97,7 @@ pub(crate) use 時刻と天空の設定::{太陽円盤指定, 時刻と天空起
 pub(crate) use 検証計画::検証計画指定;
 pub(crate) use 画面の画素の引数::画面画素位置;
 pub(crate) use 起動引数の解析error::{
-    ストリーミングの指定の解析Error, 実行の指定の解析Error, 布の参照比較の指定の解析Error, 描画の指定の解析Error, 時刻と配置の指定の解析Error, 検収の指定の解析Error, パスの指定の解析Error, 起動引数の解析Error,
+    ストリーミングの指定の解析Error, パスの指定の解析Error, 実行の指定の解析Error, 布の参照比較の指定の解析Error, 描画の指定の解析Error, 時刻と配置の指定の解析Error, 検収の指定の解析Error, 起動引数の解析Error,
 };
 pub(crate) use 起動要求def::起動要求;
 pub(crate) use 遊ぶゲームの指定def::遊ぶゲームの指定;

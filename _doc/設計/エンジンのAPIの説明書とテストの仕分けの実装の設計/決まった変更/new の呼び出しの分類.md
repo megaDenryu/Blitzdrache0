@@ -250,7 +250,7 @@
 | blitz_engine | `src/静的物理形状/index/選別の縁tests.rs:70` | 大域メートル | 補助関数 `大域の位置([0.0, f64::NAN, 0.0])`。同じ `new` | 同上 |
 | blitz_engine | `src/高さ場/線分の問い合わせtests.rs:40` | 大域メートル | 補助関数 `大域位置(11.0, f64::NAN, -19.0)`。`new` は `src/テストツール/高さ場の問い合わせtest準備.rs:14` | `find線分が最初に当たる地表` が非有限の端を拒む |
 | blitz_render | `src/cascade/多段tests/明示の境界tests.rs:13` | メートル | `f32::INFINITY` | `明示の距離区分境界::try_new` が非有限の境界を拒む |
-| blitz_render | `src/renderer/描画束置き場def/シーン描画資源def/描画対象資源def/書き換える頂点の最新の内容def/書き換える頂点の最新の内容tests.rs:12` | メートル | ループ変数 `値` が `f32::NAN`・`f32::INFINITY` を含む | `頂点の原点からの距離の上限::try_new` が正の有限値でない値を拒む |
+| blitz_render | `src/renderer/描画束一覧def/シーン描画資源def/描画対象資源def/書き換える頂点の最新の内容def/書き換える頂点の最新の内容tests.rs:12` | メートル | ループ変数 `値` が `f32::NAN`・`f32::INFINITY` を含む | `頂点の原点からの距離の上限::try_new` が正の有限値でない値を拒む |
 | blitz_render | `src/クラスタ多光源/減衰tests.rs:13` | メートル | `f32::INFINITY` | `影響半径::try_new` が非有限を拒む |
 | blitz_render | `src/クラスタ多光源/減衰tests.rs:14` | メートル | `f32::NAN` | 同上 |
 | blitz_render | `src/テストツール/法則/クラスタ写像.rs:20` | メートル | `奥行き一覧` が `f32::NAN` を含む(法則のテスト) | どの画素と奥行きも格子の内側のセルへ落ちること。非数の奥行きの扱いも確かめている |

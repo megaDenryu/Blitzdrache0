@@ -1,8 +1,8 @@
 //! 人が編集する起動で使うフォルダーの選択。引数のフォルダーでは、設定を当てる前に目印を読む。
 
+use crate::プロジェクトの目印def::{プロジェクトの目印, 目印のreadError};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::絶対ディレクトリパス;
-use crate::プロジェクトの目印def::{プロジェクトの目印, 目印のreadError};
 
 /// 編集する起動のプロジェクトとは、前回のフォルダーか、引数のフォルダーかの区別のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

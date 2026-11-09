@@ -4,7 +4,7 @@ use winit::event_loop::{ControlFlow, EventLoop};
 use crate::イベントループの受け手def::イベントループの受け手;
 use crate::エディターのウィンドウdef::{エディターの停止Error, 閉じた後の終わり方};
 use crate::エディターの利用者の出来事def::エディターの利用者の出来事;
-use crate::エディターの起動の仕方def::{エディターの起動の仕方, エディターの実行指定};
+use crate::エディターの起動の仕方def::{エディターの実行指定, エディターの起動の仕方};
 use crate::エディターの起動エラーdef::エディターの起動Error;
 
 pub(crate) fn try_エディターを開いて閉じられるまで待つ(仕方: エディターの起動の仕方) -> Result<閉じた後の終わり方, エディターの停止Error> {

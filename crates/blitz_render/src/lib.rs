@@ -145,7 +145,7 @@ pub use vertex::頂点;
 pub use vulkan::パス別gpu計測::{フレームのGPU時間の標本, フレームのGPU時間の読み出し, 共有の焼き上げの有無};
 pub use vulkan失敗コード::Vulkan失敗コード;
 pub use クリアカラーdef::{クリアカラー, クリアカラーの生成Error};
-pub use シェーダーの組::{try_位置の不変装飾を付ける, シェーダーError, シェーダー, 位置の不変装飾Error};
+pub use シェーダーの組::{try_位置の不変装飾を付ける, シェーダー, シェーダーError, 位置の不変装飾Error};
 pub use スキンメッシュ素材def::{スキンメッシュ素材, スキンメッシュ素材の生成Error, スキン頂点属性};
 pub use テクスチャ素材def::{テクスチャ格納形式, テクスチャ用途, テクスチャ素材, テクスチャ素材の生成Error};
 pub use フレーム描画入力def::{

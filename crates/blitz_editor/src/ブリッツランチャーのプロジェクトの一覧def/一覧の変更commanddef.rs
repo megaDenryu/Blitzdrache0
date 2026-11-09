@@ -1,9 +1,9 @@
 //! 一覧のファイルを読み直した直後の内容へ当てる、一覧の変更。
 
-use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
-use blitz_editor_core::絶対ディレクトリパス;
 use super::登録したプロジェクトlistdef::登録したプロジェクトList;
 use super::{一覧の操作Error, 最後に開いた時刻, 登録したプロジェクト};
+use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
+use blitz_editor_core::絶対ディレクトリパス;
 
 /// 一覧の変更Commandとは、一覧に当てる登録・解除・最後に開いた時刻の更新のどれかのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

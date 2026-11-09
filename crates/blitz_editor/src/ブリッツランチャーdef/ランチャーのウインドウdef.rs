@@ -1,8 +1,12 @@
-use std::time::Instant;
-use blitz_display::アプリのウインドウdef::{アプリのウインドウ, UI入力の扱い, 再描画の要求};
-use blitz_editor_view::ブリッツランチャーの画面def::{ブリッツランチャーの画面, ランチャーCommand};
-use winit::{event::WindowEvent, event_loop::{ActiveEventLoop, ControlFlow}, window::WindowId};
 use super::ランチャーerrordef::ランチャーError;
+use blitz_display::アプリのウインドウdef::{UI入力の扱い, アプリのウインドウ, 再描画の要求};
+use blitz_editor_view::ブリッツランチャーの画面def::{ブリッツランチャーの画面, ランチャーCommand};
+use std::time::Instant;
+use winit::{
+    event::WindowEvent,
+    event_loop::{ActiveEventLoop, ControlFlow},
+    window::WindowId,
+};
 
 pub(super) struct ランチャーのウインドウ {
     表示: アプリのウインドウ,
@@ -14,8 +18,12 @@ impl ランチャーのウインドウ {
         表示.メインのウインドウ().request_redraw();
         Ok(Self { 表示, 次の描画: None })
     }
-    pub(super) fn 識別子(&self) -> WindowId { self.表示.メインのウインドウ().id() }
-    pub(super) fn 再描画を求める(&self) { self.表示.メインのウインドウ().request_redraw(); }
+    pub(super) fn 識別子(&self) -> WindowId {
+        self.表示.メインのウインドウ().id()
+    }
+    pub(super) fn 再描画を求める(&self) {
+        self.表示.メインのウインドウ().request_redraw();
+    }
 
     pub(super) fn 出来事を渡す(&mut self, 出来事: &WindowEvent) {
         let 応答 = self.表示.uiへイベントを渡す(出来事, UI入力の扱い::渡す);
@@ -52,7 +60,11 @@ impl ランチャーのウインドウ {
     }
     pub(super) fn 待機する(&mut self, イベントループ: &ActiveEventLoop) {
         match self.次の描画 {
-            Some(期限) if 期限 <= Instant::now() => { self.次の描画 = None; self.再描画を求める(); イベントループ.set_control_flow(ControlFlow::Wait); }
+            Some(期限) if 期限 <= Instant::now() => {
+                self.次の描画 = None;
+                self.再描画を求める();
+                イベントループ.set_control_flow(ControlFlow::Wait);
+            }
             Some(期限) => イベントループ.set_control_flow(ControlFlow::WaitUntil(期限)),
             None => イベントループ.set_control_flow(ControlFlow::Wait),
         }

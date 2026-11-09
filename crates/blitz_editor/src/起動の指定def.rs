@@ -14,8 +14,8 @@ use blitz_editor_view::{ダイアログへの決め打ちの答え, ファイル
 mod 編集する起動のプロジェクトdef;
 #[path = "起動の指定def/起動の指定の読み込みerrordef.rs"]
 mod 起動の指定の読み込みerrordef;
-pub(crate) use 起動の指定の読み込みerrordef::起動の指定の読み込みError;
 pub(crate) use 編集する起動のプロジェクトdef::編集する起動のプロジェクト;
+pub(crate) use 起動の指定の読み込みerrordef::起動の指定の読み込みError;
 
 /// 編集する起動のプロジェクトフォルダーを指定する引数の語。
 pub(crate) const プロジェクトを指定する語: &str = "--project";

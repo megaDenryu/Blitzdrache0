@@ -1,7 +1,7 @@
 //! 目印の入出力の失敗を、無い・壊れている・版が読めないに分ける型。
 
-use blitz_editor_core::保存の形の版の確認Error;
 use super::プロジェクトの名前の生成Error;
+use blitz_editor_core::保存の形の版の確認Error;
 
 /// 目印のreadErrorとは、プロジェクトの目印を読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]

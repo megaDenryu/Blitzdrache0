@@ -28,14 +28,14 @@ mod ビルドの記録の生成errordef;
 mod ファイルの記載def;
 #[path = "内容の識別値def.rs"]
 mod 内容の識別値def;
+#[path = "出力先のパスの宣言.rs"]
+mod 出力先のパスの宣言;
 #[path = "材料のソースルートのreaderrordef.rs"]
 mod 材料のソースルートのreaderrordef;
 #[path = "材料のソースルートのwriteerrordef.rs"]
 mod 材料のソースルートのwriteerrordef;
 #[path = "材料のソースルートのファイルdef.rs"]
 mod 材料のソースルートのファイルdef;
-#[path = "出力先のパスの宣言.rs"]
-mod 出力先のパスの宣言;
 #[path = "記録されるファイルの役割def.rs"]
 mod 記録されるファイルの役割def;
 
@@ -48,8 +48,8 @@ pub use ビルドの記録のファイルdef::ビルドの記録のファイル;
 pub use ビルドの記録の生成errordef::ビルドの記録の生成Error;
 pub use ファイルの記載def::ファイルの記載;
 pub use 内容の識別値def::内容の識別値;
+pub use 出力先のパスの宣言::開発中のビルド出力先のパス;
 pub use 材料のソースルートのreaderrordef::材料のソースルートのreadError;
 pub use 材料のソースルートのwriteerrordef::材料のソースルートのwriteError;
 pub use 材料のソースルートのファイルdef::材料のソースルートのファイル;
-pub use 出力先のパスの宣言::開発中のビルド出力先のパス;
 pub use 記録されるファイルの役割def::記録されるファイルの役割Kind;

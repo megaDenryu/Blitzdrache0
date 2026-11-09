@@ -238,10 +238,7 @@ impl ウインドウの描画先とUI {
 
     /// UIだけの描画で、メインのウインドウの提示画像を取得してUIを組み立てる。取得できなければ`None`を返す。
     pub(in crate::renderer) fn try_メインの画像を取得してuiを組む(
-        &mut self,
-        装置: &GPUの装置,
-        スロット: フレームスロット添字,
-        ui描画: &UI描画データ,
+        &mut self, 装置: &GPUの装置, スロット: フレームスロット添字, ui描画: &UI描画データ
     ) -> Result<Option<UI単独描画ウインドウ>, レンダラーError> {
         self.ウインドウの描画先の表.try_メインの画像を取得してuiを組む(装置, &mut self.uiリソース, スロット, ui描画)
     }

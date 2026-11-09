@@ -4,8 +4,8 @@
 //! ものであることを前提にするためである。別々に返すと、別の実行の報告と絵を突き合わせる呼び方が書ける。
 
 use super::super::終了時報告def::終了時報告;
-use super::super::読み戻し画像def::読み戻し画像;
 use super::super::読み戻し先def::読み戻しの書き出し先;
+use super::super::読み戻し画像def::読み戻し画像;
 
 pub struct 検収の1回の実行 {
     報告: 終了時報告,

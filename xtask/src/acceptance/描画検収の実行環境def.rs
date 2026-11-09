@@ -27,8 +27,8 @@ use super::実行時アセットルートdef::実行時アセットルート;
 use super::書き出しの形式def::書き出しの形式;
 use super::検収の実行名def::検収の実行名;
 use super::終了時報告def::終了時報告;
-use super::読み戻し画像def::読み戻し画像;
 use super::読み戻し先def::読み戻し先;
+use super::読み戻し画像def::読み戻し画像;
 
 pub struct 描画検収の実行環境 {
     報告の採取: 世界を読ませて報告を採る実行環境,

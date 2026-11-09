@@ -1,10 +1,10 @@
 //! 一覧の版1のJSONと、型で持つ登録行との変換。
 
-use std::path::Path;
-use blitz_editor_core::{保存の形の版の番号, 絶対ディレクトリパス, 読める保存の形の版の範囲};
-use crate::エディターの利用者ごとの設定def::版確認用の保存の形;
 use super::登録したプロジェクトlistdef::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError, 最後に開いた時刻, 登録したプロジェクト};
+use crate::エディターの利用者ごとの設定def::版確認用の保存の形;
+use blitz_editor_core::{保存の形の版の番号, 絶対ディレクトリパス, 読める保存の形の版の範囲};
+use std::path::Path;
 
 const 読める版: 読める保存の形の版の範囲 = 読める保存の形の版の範囲::new(保存の形の版の番号::new(1), 保存の形の版の番号::new(1));
 
@@ -46,11 +46,20 @@ impl 一覧の保存の形 {
     }
 
     pub(super) fn try_from行(行: &登録したプロジェクトList) -> Result<Self, 一覧のwriteError> {
-        let プロジェクト = 行.新しい順の行().into_iter().map(|行| {
-            let フォルダー = 行.フォルダー().外部の道具へ渡すパス().to_str().ok_or_else(|| 一覧のwriteError::パスを文字列にできない(行.フォルダー().to_string()))?;
-            Ok(行の保存の形 { フォルダー: フォルダー.to_owned(), 最後に開いた時刻: 行.最後に開いた時刻().保存する経過秒() })
-        }).collect::<Result<_, 一覧のwriteError>>()?;
-        Ok(Self { 版: 読める版.最新の版().番号(), プロジェクト })
+        let プロジェクト = 行
+            .新しい順の行()
+            .into_iter()
+            .map(|行| {
+                let フォルダー = 行.フォルダー().外部の道具へ渡すパス().to_str().ok_or_else(|| 一覧のwriteError::パスを文字列にできない(行.フォルダー().to_string()))?;
+                Ok(行の保存の形 {
+                    フォルダー: フォルダー.to_owned(),
+                    最後に開いた時刻: 行.最後に開いた時刻().保存する経過秒(),
+                })
+            })
+            .collect::<Result<_, 一覧のwriteError>>()?;
+        Ok(Self {
+            版: 読める版.最新の版().番号(), プロジェクト
+        })
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {

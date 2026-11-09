@@ -33,10 +33,10 @@ mod 計測の局面def;
 mod 計測の操作def;
 #[path = "シーンビュー4つのgpu時間の計測def/計測の終わり方def.rs"]
 mod 計測の終わり方def;
-#[path = "シーンビュー4つのgpu時間の計測def/計測フォルダーdef.rs"]
-mod 計測フォルダーdef;
 #[path = "シーンビュー4つのgpu時間の計測def/計測の進みdef.rs"]
 mod 計測の進みdef;
+#[path = "シーンビュー4つのgpu時間の計測def/計測フォルダーdef.rs"]
+mod 計測フォルダーdef;
 #[path = "シーンビュー4つのgpu時間の計測def/計画def.rs"]
 mod 計画def;
 

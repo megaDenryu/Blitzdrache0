@@ -4,9 +4,9 @@
 
 use std::fmt;
 
+use super::フォルダーへの配置errordef::フォルダーへの配置Error;
 use super::取り込みの確認errordef::取り込みの確認Error;
 use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
-use super::フォルダーへの配置errordef::フォルダーへの配置Error;
 
 #[derive(Debug)]
 pub(crate) enum 試遊のビルドError {

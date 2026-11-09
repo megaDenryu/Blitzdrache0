@@ -9,7 +9,7 @@ use std::path::PathBuf;
 
 use super::super::violation::違反;
 use super::モジュールパスdef::モジュールパス;
-use super::モジュール宣言def::{モジュール宣言, 宣言を囲む波括弧, 本体の形, パスの指定};
+use super::モジュール宣言def::{パスの指定, モジュール宣言, 宣言を囲む波括弧, 本体の形};
 use super::モジュール宣言の抽出def::モジュール宣言の抽出;
 
 /// 一致が破れる形。

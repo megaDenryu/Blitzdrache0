@@ -11,6 +11,10 @@ mod cargoの出力def;
 mod コンパイラの成果物def;
 #[path = "試遊のビルド/ビルドの環境def.rs"]
 mod ビルドの環境def;
+#[path = "試遊のビルド/フォルダーに置いたファイルdef.rs"]
+mod フォルダーに置いたファイルdef;
+#[path = "試遊のビルド/フォルダーへの配置errordef.rs"]
+mod フォルダーへの配置errordef;
 #[path = "試遊のビルド/ホストのターゲット名def.rs"]
 mod ホストのターゲット名def;
 #[path = "試遊のビルド/並べたフォルダーdef.rs"]
@@ -29,10 +33,6 @@ mod 外部の道具の呼び出しerrordef;
 mod 標準ライブラリフォルダーdef;
 #[path = "試遊のビルド/組んだ成果物def.rs"]
 mod 組んだ成果物def;
-#[path = "試遊のビルド/フォルダーに置いたファイルdef.rs"]
-mod フォルダーに置いたファイルdef;
-#[path = "試遊のビルド/フォルダーへの配置errordef.rs"]
-mod フォルダーへの配置errordef;
 #[path = "試遊のビルド/表を読んだ成果物def.rs"]
 mod 表を読んだ成果物def;
 #[path = "試遊のビルド/試遊のビルドerrordef.rs"]

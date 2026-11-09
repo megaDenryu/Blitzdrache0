@@ -64,10 +64,10 @@ mod 検収用注入レンダラーdef;
 mod 検収用読み戻しレンダラーdef;
 #[path = "renderer/視点ごとの描画資源def.rs"]
 mod 視点ごとの描画資源def;
-#[path = "renderer/視点ごとの描画資源格納先def.rs"]
-mod 視点ごとの描画資源格納先def;
 #[path = "renderer/視点ごとの描画資源の表def.rs"]
 mod 視点ごとの描画資源の表def;
+#[path = "renderer/視点ごとの描画資源格納先def.rs"]
+mod 視点ごとの描画資源格納先def;
 #[path = "renderer/読み戻すフレームのバッファdef.rs"]
 mod 読み戻すフレームのバッファdef;
 #[path = "renderer/読み戻す画像の種類def.rs"]

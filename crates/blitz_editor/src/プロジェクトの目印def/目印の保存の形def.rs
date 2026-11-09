@@ -1,8 +1,8 @@
 //! 目印の版1のJSONと、目印の型との変換。
 
-use blitz_editor_core::{保存の形の版の番号, 読める保存の形の版の範囲};
-use crate::エディターの利用者ごとの設定def::版確認用の保存の形;
 use super::{プロジェクトの名前, プロジェクトの目印, 目印のreadError};
+use crate::エディターの利用者ごとの設定def::版確認用の保存の形;
+use blitz_editor_core::{保存の形の版の番号, 読める保存の形の版の範囲};
 
 const 読める版: 読める保存の形の版の範囲 = 読める保存の形の版の範囲::new(保存の形の版の番号::new(1), 保存の形の版の番号::new(1));
 
@@ -23,11 +23,16 @@ impl 目印の保存の形 {
     }
 
     pub(super) fn try_into目印(self) -> Result<プロジェクトの目印, 目印のreadError> {
-        Ok(プロジェクトの目印 { 名前: プロジェクトの名前::try_from文字列(self.名前)? })
+        Ok(プロジェクトの目印 {
+            名前: プロジェクトの名前::try_from文字列(self.名前)?,
+        })
     }
 
     pub(super) fn from目印(目印: &プロジェクトの目印) -> Self {
-        Self { 版: 読める版.最新の版().番号(), 名前: 目印.名前().文字列().to_owned() }
+        Self {
+            版: 読める版.最新の版().番号(),
+            名前: 目印.名前().文字列().to_owned(),
+        }
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {

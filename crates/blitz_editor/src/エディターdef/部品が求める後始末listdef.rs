@@ -11,9 +11,9 @@ use super::パネルの層::{タイムラインのパネルの変更を当てた
 use super::世界のファイルの編集def::お知らせ欄へ知らせたファイルの操作の結果;
 use super::道具の層::道具の操作Result;
 use super::部品が求める後始末def::部品が求める後始末;
+use crate::お知らせ欄へ出す知らせdef::お知らせ欄へ出す知らせ;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
 use crate::再生の層def::再生の停止の答え;
-use crate::お知らせ欄へ出す知らせdef::お知らせ欄へ出す知らせ;
 
 /// 部品が求める後始末Listとは、部品の操作の結果1つを受けてエディターが続けて行う後始末の命令を、行う順に並べたもののことである。何もしないなら空である。
 #[derive(Debug, Clone, PartialEq, Default)]

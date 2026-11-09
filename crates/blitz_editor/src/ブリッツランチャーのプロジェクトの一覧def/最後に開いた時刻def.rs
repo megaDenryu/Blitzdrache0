@@ -1,7 +1,7 @@
 //! 一覧の並べ替えと保存に使う、協定世界時の経過秒。
 
-use std::time::{SystemTime, SystemTimeError, UNIX_EPOCH};
 use blitz_design::{MValueObject, M不変Data};
+use std::time::{SystemTime, SystemTimeError, UNIX_EPOCH};
 
 /// 最後に開いた時刻とは、1970年1月1日からの経過秒で表した協定世界時のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

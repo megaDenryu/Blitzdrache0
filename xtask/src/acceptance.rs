@@ -72,10 +72,10 @@ mod 直近の標本がそろった分布の中央値;
 mod 終了時報告def;
 #[path = "acceptance/読み戻しの寸法.rs"]
 mod 読み戻しの寸法;
-#[path = "acceptance/読み戻し画像def.rs"]
-mod 読み戻し画像def;
 #[path = "acceptance/読み戻し先def.rs"]
 pub(crate) mod 読み戻し先def;
+#[path = "acceptance/読み戻し画像def.rs"]
+mod 読み戻し画像def;
 
 pub use error::{判定Error, 判定ErrorKind, 検収Error};
 pub use アプリの起こし方def::アプリの起こし方;

@@ -7,9 +7,9 @@ pub(crate) mod 個体の識別と生存;
 mod 個体構成要素def;
 #[path = "本体/問い合わせ.rs"]
 pub(crate) mod 問い合わせ;
-#[path = "本体/構造変更.rs"]
-pub(crate) mod 構造変更;
 #[path = "本体/格納先.rs"]
 pub(crate) mod 格納先;
+#[path = "本体/構造変更.rs"]
+pub(crate) mod 構造変更;
 
 pub use 個体構成要素def::個体構成要素;
