@@ -59,6 +59,14 @@ impl 目印の保存の形 {
         Self::from名前と識別子(見分け.名前().文字列().to_owned(), *見分け.識別子())
     }
 
+    /// 名前はそのまま、識別子だけを替えた形。
+    pub(super) fn with識別子(self, 識別子: プロジェクトの識別子) -> Self {
+        Self {
+            識別子: 識別子.to表記(),
+            ..self
+        }
+    }
+
     /// 識別子の表記と名前を確かめて、プロジェクトの見分けへ変える。
     pub(super) fn try_to見分け(&self) -> Result<プロジェクトの見分け, 目印のreadError> {
         let 識別子 = プロジェクトの識別子::try_from表記(&self.識別子)?;

@@ -31,13 +31,15 @@ pub(crate) enum 目印のwriteError {
     ファイルを書けない(#[from] std::io::Error),
 }
 
-/// 目印の識別子のwriteErrorとは、版1の目印へ識別子を書き足せなかった理由のことである。
+/// 目印の識別子のwriteErrorとは、版1の目印へ識別子を書き足せなかったか、版2の目印の識別子を振り直せなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 目印の識別子のwriteError {
     #[error("識別子を書き足す目印を読めない: {0}")]
     読めない(#[from] 目印のreadError),
     #[error("プロジェクト.blitzproject は識別子を既に持つため、書き足さない")]
     識別子が既にある,
+    #[error("プロジェクト.blitzproject は識別子をまだ持たないため、振り直さない")]
+    識別子がまだ無い,
     #[error("目印のJSONを書けない: {0}")]
     内容を書けない(#[from] serde_json::Error),
     #[error("目印を保存できない: {0}")]
