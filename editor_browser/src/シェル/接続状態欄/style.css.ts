@@ -19,18 +19,18 @@ export const 接続状態欄のクラス = style({
 })
 
 // 欄は、接続している間は出さない。つながった先を確かめている途中は、再接続している間と同じく注意の色にし、切れたときと別のプロジェクトにつながったときは危険の色にする。
-function 状態の選択子(...状態List: (keyof typeof 接続の表示状態.value)[]): string {
+function 状態に当たる欄の指定(...状態List: (keyof typeof 接続の表示状態.value)[]): string {
     return 状態List.map((状態) => `${接続状態欄のクラス}[${接続の表示状態.attribute}="${接続の表示状態.value[状態]}"]`).join(', ')
 }
 
-globalStyle(状態の選択子('接続している'), { display: 'none' })
+globalStyle(状態に当たる欄の指定('接続している'), { display: 'none' })
 
-globalStyle(状態の選択子('切れた', '別のプロジェクトにつながっている'), {
+globalStyle(状態に当たる欄の指定('切れた', '別のプロジェクトにつながっている'), {
     backgroundColor: 見た目.色.危険の面,
     color: 見た目.色.危険の文字,
 })
 
-globalStyle(状態の選択子('再接続している', '確かめていない'), {
+globalStyle(状態に当たる欄の指定('再接続している', '確かめていない'), {
     backgroundColor: 見た目.色.注意の面,
     color: 見た目.色.注意の文字,
 })
