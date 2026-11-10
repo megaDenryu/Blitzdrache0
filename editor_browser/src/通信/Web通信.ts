@@ -10,15 +10,23 @@ import type {
     名前を付けて保存する要求,
     閉じる要求,
 } from '../生成/Webの契約.ts'
-import { 経路, type 失敗の本文 } from './経路と失敗の本文.ts'
+import { プロジェクトの見出し, 経路, type 失敗の本文 } from './経路と失敗の本文.ts'
 import { 届かなかった, 成功, 状態の番号から失敗を作る, type 通信の結果 } from './通信の結果.ts'
 
 const 通信の時間の上限 = 30_000
 
 // Web の入口を、生成した型で呼ぶ。fetch は外から受け取り、グローバルの fetch を直に呼ばない。
 // 失敗は例外にせず、通信の結果の値として返す。呼ぶ側が失敗の分類(409 と 503 など)で分岐するため。
+// このページのプロジェクトを知った後の要求には、すべて見出し `Blitz-Project-Id` を付ける。ポートを持つ別のプロジェクトのエディターが断る(421)ための印であり、送る経路を1つずつ数えずに済むよう、付ける所はここ1か所にしている。
+// 識別子の持ち主はシェルである。通信の層はシェルを知らないため、識別子は取得元の関数を後から受け取って読む。
 export class Web通信 {
+    private プロジェクトの識別子を返す: () => string | null = () => null
+
     constructor(private readonly fetch実装: typeof fetch) {}
+
+    プロジェクトの識別子の取得元を置く(取得元: () => string | null): void {
+        this.プロジェクトの識別子を返す = 取得元
+    }
 
     保存先を一覧する(): Promise<通信の結果<保存先の一覧の返事>> {
         return this.呼ぶ(経路.保存先の一覧, { method: 'GET' })
@@ -74,7 +82,7 @@ export class Web通信 {
         const 中止 = new AbortController()
         const 予約 = setTimeout(() => 中止.abort(), 通信の時間の上限)
         try {
-            const 応答 = await this.fetch実装(経路の文, { ...設定, signal: 中止.signal })
+            const 応答 = await this.fetch実装(経路の文, { ...設定, headers: this.見出しを作る(設定), signal: 中止.signal })
             if (応答.ok) {
                 const 本文: 値 = await 応答.json()
                 return 成功<値>(本文)
@@ -87,6 +95,13 @@ export class Web通信 {
         } finally {
             clearTimeout(予約)
         }
+    }
+
+    private 見出しを作る(設定: RequestInit): Headers {
+        const 見出し = new Headers(設定.headers)
+        const 識別子 = this.プロジェクトの識別子を返す()
+        if (識別子 !== null) 見出し.set(プロジェクトの見出し, 識別子)
+        return 見出し
     }
 
     private async 失敗の理由を読む(応答: Response): Promise<string> {

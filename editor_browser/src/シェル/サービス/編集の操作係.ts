@@ -2,6 +2,7 @@ import type { 基準, 取り消しとやり直しの返事, プロジェクト�
 import type { Web通信, 通信の結果 } from '../../通信/index.ts'
 import type { ファイルタブ } from '../モデル/ファイルタブ.ts'
 import type { シェルのモデル } from '../モデル/シェルのモデル.ts'
+import { 送れない理由 } from '../モデル/シェルの接続の状態.ts'
 import type { 保存先の一覧の取得係 } from './保存先の一覧の取得係.ts'
 import type { ファイルタブの同期係 } from './ファイルタブの同期係.ts'
 import type { 送信の失敗を扱う係 } from './送信の失敗を扱う係.ts'
@@ -90,8 +91,9 @@ export class 編集の操作係 {
     private 送れるタブ(): ファイルタブ | null {
         const タブ = this.モデル.タブ.選んでいるタブ()
         if (タブ === null) return null
-        if (this.モデル.接続の状態() !== '接続している') {
-            this.モデル.知らせる('切れているため、送れなかった。つながってから操作する')
+        const 接続 = this.モデル.接続の状態()
+        if (接続.種類 !== '接続している') {
+            this.モデル.知らせる(`${送れない理由(接続)}ため、送れなかった。このページのプロジェクトのエディターにつながってから操作する`)
             return null
         }
         return タブ

@@ -15,6 +15,12 @@ export class 知らせの集まり {
         this.変化の知らせ先()
     }
 
+    // 同じ文が表示中なら足さない。つなぎ直しのたびに同じ知らせが積まれないようにするためである。
+    重ねずに追加する(文: string): void {
+        if ([...this.知らせ.values()].some((知らせ) => 知らせ.文 === 文)) return
+        this.追加する(文)
+    }
+
     全部を消す(): void {
         if (this.知らせ.size === 0) return
         this.知らせ.forEach(({ 予約 }) => clearTimeout(予約))
