@@ -1,8 +1,8 @@
-use std::sync::Arc;
+use winit::event_loop::EventLoopProxy;
 
+use crate::エディターの利用者の出来事def::エディターの利用者の出来事;
 use crate::エディターの起動エラーdef::エディターの起動Error;
-use crate::プロジェクトを使い始めるResultdef::プロジェクトを使い始めるResult;
-use crate::前に出す頼みの届け先def::前に出す頼みの届け先;
+use crate::プロジェクトの使い始めresultdef::プロジェクトの使い始めResult;
 use crate::画面なしの起動def::画面なしの起動の指定;
 use crate::起動の指定def::起動の指定;
 
@@ -13,11 +13,11 @@ pub(crate) enum エディターの実行指定 {
 }
 
 impl エディターの実行指定 {
-    /// この指定の起動が使うプロジェクトを使い始める。画面なしの起動は、前に出す頼みを受けないため、届け先を使わない。
-    pub(crate) fn try_プロジェクトを使い始める(&self, 届け先: Arc<dyn 前に出す頼みの届け先>) -> Result<プロジェクトを使い始めるResult, エディターの起動Error> {
+    /// この指定の起動が使うプロジェクトを使い始める。出来事の送り手は、前に出す頼みを受ける人が編集する起動だけが使う。
+    pub(crate) fn try_プロジェクトを使い始める(&self, 出来事の送り手: &EventLoopProxy<エディターの利用者の出来事>) -> Result<プロジェクトの使い始めResult, エディターの起動Error> {
         match self {
-            Self::ウィンドウを開く(指定) => 指定.try_プロジェクトを使い始める(届け先),
-            Self::画面なしで動かす(指定) => 指定.try_プロジェクトを使い始める().map(プロジェクトを使い始めるResult::使い始めた),
+            Self::ウィンドウを開く(指定) => 指定.try_プロジェクトを使い始める(出来事の送り手),
+            Self::画面なしで動かす(指定) => 指定.try_プロジェクトを使い始める().map(プロジェクトの使い始めResult::from使い始めたプロジェクト),
         }
     }
 }

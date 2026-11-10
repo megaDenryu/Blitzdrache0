@@ -5,6 +5,7 @@ use super::ランチャーのイベントループの届け先def::ランチャ�
 use super::ランチャーの操作errordef::ランチャーの操作Error;
 use super::ランチャーの利用者の出来事def::ランチャーの利用者の出来事;
 use crate::エディターの連絡先def::エディターへの前に出す頼みの送信errordef::エディターへの前に出す頼みの送信Error;
+use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::エディターの連絡先def::エディターの連絡先;
 use crate::起動の指定def::プロジェクトを指定する語;
 use blitz_design::{MResult, MValueObject, M不変Data};
@@ -57,5 +58,5 @@ fn 前に出す頼みを送って結果をイベントループへ届ける(フ�
 pub(super) fn to前に出せなかった知らせ(結果: Result<(), エディターへの前に出す頼みの送信Error>) -> Option<ランチャーの表示文> {
     let 理由 = 結果.err()?;
     log::warn!("[blitz_launcher] 開いているエディターを前に出せなかった: {理由}");
-    Some(ランチャーの表示文::from文字列("このプロジェクトは別のエディターで開いている。前に出せなかった".to_owned()))
+    Some(ランチャーの表示文::from文字列(エディターの起動Error::別のエディターを前に出せなかったときの文.to_owned()))
 }

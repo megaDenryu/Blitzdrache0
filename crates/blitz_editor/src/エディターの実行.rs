@@ -1,16 +1,13 @@
 // 起動の仕方を受け、イベントループの生成・プロジェクトの使い始め・実行・終了後の結果の読み取りを行い、閉じた後の終わり方を返す工程を持つ。別のエディターが開いているプロジェクトを指定されたときは、そのエディターを前に出し、ウインドウを作らずに終わる。ランチャーの起動のファイルの選び方は、起動の仕方を分ける match のランチャーの選択肢の枝が作る。
-use std::sync::Arc;
-
 use blitz_editor_view::ファイルの選び方;
 use winit::event_loop::{ControlFlow, EventLoop};
 
-use crate::イベントループの受け手def::イベントループの届け先def::イベントループの届け先;
 use crate::イベントループの受け手def::イベントループの受け手;
 use crate::エディターのウィンドウdef::{エディターの停止Error, 閉じた後の終わり方};
 use crate::エディターの利用者の出来事def::エディターの利用者の出来事;
 use crate::エディターの起動の仕方def::{エディターの実行指定, エディターの起動の仕方};
 use crate::エディターの起動エラーdef::エディターの起動Error;
-use crate::プロジェクトを使い始めるResultdef::プロジェクトを使い始めるResult;
+use crate::プロジェクトの使い始めresultdef::プロジェクトの使い始めResult;
 
 pub(crate) fn try_エディターを開いて閉じられるまで待つ(仕方: エディターの起動の仕方) -> Result<閉じた後の終わり方, エディターの停止Error> {
     match 仕方 {
@@ -22,9 +19,12 @@ pub(crate) fn try_エディターを開いて閉じられるまで待つ(仕方:
 fn try_エディターの指定で待つ(仕方: エディターの実行指定) -> Result<閉じた後の終わり方, エディターの停止Error> {
     let イベントループ = EventLoop::<エディターの利用者の出来事>::with_user_event().build().map_err(エディターの起動Error::from)?;
     イベントループ.set_control_flow(ControlFlow::Wait);
-    let プロジェクト = match 仕方.try_プロジェクトを使い始める(Arc::new(イベントループの届け先::new(イベントループ.create_proxy())))? {
-        プロジェクトを使い始めるResult::使い始めた(プロジェクト) => プロジェクト,
-        プロジェクトを使い始めるResult::別のエディターを前に出して終わる => return Ok(閉じた後の終わり方::別のエディターを前に出して終わった),
+    let プロジェクト = match 仕方.try_プロジェクトを使い始める(&イベントループ.create_proxy())? {
+        プロジェクトの使い始めResult::使い始めた(プロジェクト) => *プロジェクト,
+        プロジェクトの使い始めResult::別のエディターを前に出して終わった => {
+            log::info!("[blitz_editor] 別のエディターが同じプロジェクトを開いているため、そのエディターを前に出して、ウインドウを作らずに終わる");
+            return Ok(閉じた後の終わり方::別のエディターを前に出して終わった);
+        }
     };
     let mut 受け手 = イベントループの受け手::try_from起動の仕方(仕方, プロジェクト, イベントループ.create_proxy())?;
     イベントループ.run_app(&mut 受け手).map_err(エディターの起動Error::from)?;

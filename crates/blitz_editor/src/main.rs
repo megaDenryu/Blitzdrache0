@@ -124,8 +124,8 @@ mod 書き換えのために借りた開いているファイルの管理def;
 mod 本物の道具を足す工程;
 #[path = "機械で確かめる起動のプロジェクト.rs"]
 mod 機械で確かめる起動のプロジェクト;
-#[path = "プロジェクトを使い始めるResultdef.rs"]
-mod プロジェクトを使い始めるResultdef;
+#[path = "プロジェクトの使い始めresultdef.rs"]
+mod プロジェクトの使い始めresultdef;
 #[path = "決まった回数を描き終えた結果def.rs"]
 mod 決まった回数を描き終えた結果def;
 #[path = "画面なしの起動def.rs"]
