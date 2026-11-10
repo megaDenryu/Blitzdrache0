@@ -7,7 +7,7 @@ use std::path::PathBuf;
 
 use crate::一時ファイル経由の書き込み;
 
-// テストごとに別のディレクトリを、プロセスの番号を名前に入れてOSの一時ディレクトリの下へ作り直す。
+// テストごとに別のディレクトリを、プロセス番号を名前に入れてOSの一時ディレクトリの下へ作り直す。
 fn テストディレクトリを作り直す(テストの名前: &str) -> PathBuf {
     let ディレクトリ = std::env::temp_dir().join(format!("blitz_file_{}_{テストの名前}", std::process::id()));
     if ディレクトリ.exists() {
@@ -25,39 +25,40 @@ fn 書いた内容が保存先に残り一時ファイルは残らない() {
     書き込み.try_書き込む(&保存先, b"first").unwrap();
     書き込み.try_書き込む(&保存先, b"second").unwrap();
     assert_eq!(std::fs::read(&保存先).unwrap(), b"second");
-    assert_eq!(ディレクトリの中の名前の一覧(&ディレクトリ), ["ファイル.bin"]);
+    assert_eq!(ディレクトリの中の名前list(&ディレクトリ), ["ファイル.bin"]);
 }
 
-// 一時ファイルの名前は書き込みごとに違うため、名前に頼らず、保存先を共有を許さない開き方で開いたままにして、改名を失敗させる。
+// 一時ファイルの名前に頼らず、保存先を共有を許さない開き方で開いたままにして、改名を失敗させる。
 // 改名は保存先を置き換えるので、保存先を開いている間は置き換えられない。失敗の後に、保存先の前の内容が残り、一時ファイルが残らない。
+// このテストは、保存先を共有を許さずに開いているので、一時ファイルを介さず保存先へ直接書く作りでも失敗する。一時ファイルを介して置き換えることは守らない。
 #[cfg(windows)]
 #[test]
-fn 一時ファイルへ書けずに失敗すると保存先の前の内容が残る() {
+fn 改名に失敗すると保存先の前の内容が残り一時ファイルも残らない() {
     let ディレクトリ = テストディレクトリを作り直す("前の内容");
     let 保存先 = ディレクトリ.join("ファイル.bin");
     let 書き込み = 一時ファイル経由の書き込み::親のディレクトリを作らない書き込み;
     書き込み.try_書き込む(&保存先, b"first").unwrap();
-    let 共有を許さない保存先 = 共有を許さずに開く(&保存先);
+    let 共有を許さずに開いた保存先のファイル = 保存先を共有を許さずに開く(&保存先);
 
     assert!(書き込み.try_書き込む(&保存先, b"second").is_err());
 
-    drop(共有を許さない保存先);
+    drop(共有を許さずに開いた保存先のファイル);
     assert_eq!(std::fs::read(&保存先).unwrap(), b"first");
-    assert_eq!(ディレクトリの中の名前の一覧(&ディレクトリ), ["ファイル.bin"]);
+    assert_eq!(ディレクトリの中の名前list(&ディレクトリ), ["ファイル.bin"]);
 }
 
 // 保存先を、ほかのどんな開き方も許さずに読み取りで開く。開いている間、保存先は置き換えも削除もできない。
 #[cfg(windows)]
-fn 共有を許さずに開く(保存先: &std::path::Path) -> std::fs::File {
+fn 保存先を共有を許さずに開く(保存先: &std::path::Path) -> std::fs::File {
     use std::os::windows::fs::OpenOptionsExt;
     std::fs::OpenOptions::new().read(true).share_mode(0).open(保存先).unwrap()
 }
 
 // ディレクトリの直下の名前を並べ替えて返す。
-fn ディレクトリの中の名前の一覧(ディレクトリ: &std::path::Path) -> Vec<String> {
-    let mut 名前の一覧: Vec<String> = std::fs::read_dir(ディレクトリ).unwrap().map(|項目| 項目.unwrap().file_name().to_string_lossy().into_owned()).collect();
-    名前の一覧.sort();
-    名前の一覧
+fn ディレクトリの中の名前list(ディレクトリ: &std::path::Path) -> Vec<String> {
+    let mut 名前list: Vec<String> = std::fs::read_dir(ディレクトリ).unwrap().map(|項目| 項目.unwrap().file_name().to_string_lossy().into_owned()).collect();
+    名前list.sort();
+    名前list
 }
 
 #[test]
