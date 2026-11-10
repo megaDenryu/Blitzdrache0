@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::アプリのウインドウdef::再描画の要求;
 
-/// UIが求めた時刻とは、eguiが時間を置いて求めた再描画の時刻のうち最も早いもの、または求めていないことのことである。
+/// UIが求めた時刻とは、eguiが時間を置いて求めた再描画の時刻のうち最も早いもの、または求めていないという状態のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct UIが求めた時刻(Option<Instant>);
 

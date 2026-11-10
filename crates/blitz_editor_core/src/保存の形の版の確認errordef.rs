@@ -2,6 +2,8 @@
 //! 文は、画面のお知らせ欄と記録へそのまま出す。どのファイルかは、呼び出し側が文の前に添える。
 //! 参照: `_doc/設計/ファイル形式の版の設計.md`「決まり」の4と6。
 
+use blitz_design::{MValueObject, M不変Data};
+
 use crate::保存の形の版の番号;
 
 /// 保存の形の版の確認Errorとは、読んだ版が、移行を打ち切った版か、このエディターより新しい版であるために、ファイルを読まない理由のことである。
@@ -25,16 +27,5 @@ pub enum 保存の形の版の確認Error {
     },
 }
 
-impl 保存の形の版の確認Error {
-    /// 読めなかった理由の原因(`std::error::Error::source` の連なり)から、版で断った理由を探す。読み込みの Error が、この Error を `#[from]` か `#[source]` で原因に持っていれば見つかる。原因に無ければ無い。読めなかった理由そのものがこの Error であっても、連なりの先頭は数えない。
-    pub(crate) fn find原因の連なりから(読めなかった理由: &dyn std::error::Error) -> Option<Self> {
-        let mut 原因 = 読めなかった理由.source();
-        while let Some(今の原因) = 原因 {
-            if let Some(版で断った理由) = 今の原因.downcast_ref::<Self>() {
-                return Some(*版で断った理由);
-            }
-            原因 = 今の原因.source();
-        }
-        None
-    }
-}
+impl M不変Data for 保存の形の版の確認Error {}
+impl MValueObject for 保存の形の版の確認Error {}

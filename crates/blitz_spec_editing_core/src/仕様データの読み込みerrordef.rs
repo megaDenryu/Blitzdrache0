@@ -1,7 +1,7 @@
 //! 仕様データの読み込みError: 保存の内容か通信の値を、仕様データとして読めない理由。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::保存の形の版の確認Error;
+use blitz_editor_core::{保存の形の版の確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
 
 /// 仕様データの読み込みErrorとは、保存の内容か通信の値を仕様データとして読めない理由のことである。形の検証だけを行い、形のほかの不変条件は見ない。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -25,3 +25,12 @@ pub enum 仕様データの読み込みError {
 
 impl M不変Data for 仕様データの読み込みError {}
 impl MValueObject for 仕様データの読み込みError {}
+
+impl 読めなかった理由を判定できる for 仕様データの読み込みError {
+    fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
+        match self {
+            Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),
+            Self::JSONとして読めない { .. } | Self::形に合わない { .. } => 読めなかった理由Kind::内容が壊れていた,
+        }
+    }
+}

@@ -20,8 +20,18 @@ mod ウインドウの描画先の表def;
 mod シェーダーの差し替え;
 #[path = "renderer/シェーダー定数の書き込み.rs"]
 pub(crate) mod シェーダー定数の書き込み;
+#[path = "renderer/シーンの側def.rs"]
+mod シーンの側def;
+#[path = "renderer/シーンの側に依らない1フレームの描画.rs"]
+mod シーンの側に依らない1フレームの描画;
+#[path = "renderer/シーンの側へ貸す装置def.rs"]
+mod シーンの側へ貸す装置def;
 #[path = "renderer/シーンの描画寸法の中間画像def.rs"]
 mod シーンの描画寸法の中間画像def;
+#[path = "renderer/シーンを描く資源def.rs"]
+mod シーンを描く資源def;
+#[path = "renderer/シーン無しdef.rs"]
+mod シーン無しdef;
 #[path = "renderer/フレーム進行def.rs"]
 pub(crate) mod フレーム進行def;
 #[path = "renderer/レンダラーdef.rs"]
@@ -76,8 +86,11 @@ mod 読み戻す画像の種類def;
 pub use generate::{レンダラーの作り方, レンダラーの生成条件, 空中遠近合成の有無, 簡単な描き方の有無};
 pub use ウィンドウのハンドルの元def::ウィンドウのハンドルの元;
 pub use ウインドウの描画先の表def::{ウインドウの描画先の番号, 借りたウインドウの描画先の表};
+pub use シーンの側def::シーンの側;
 use シーンの描画寸法の中間画像def::シーンの描画寸法の中間画像;
-pub use レンダラーdef::レンダラー;
+pub use シーンを描く資源def::シーンを描く資源;
+pub use シーン無しdef::シーン無し;
+pub use レンダラーdef::{UIだけを描くレンダラー, レンダラー};
 pub use レンダラーの観測def::レンダラーの観測;
 pub use 借りたuiテクスチャdef::借りたUIテクスチャ;
 pub use 借りた視点ごとの描画資源格納先def::借りた視点ごとの描画資源格納先;

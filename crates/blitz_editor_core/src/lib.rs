@@ -174,6 +174,10 @@ mod 自動保存の失敗def;
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
 mod 自動保存の復旧def;
+#[path = "読めなかった理由kinddef.rs"]
+mod 読めなかった理由kinddef;
+#[path = "読めなかった理由を判定できるdef.rs"]
+mod 読めなかった理由を判定できるdef;
 #[path = "読める保存の形の版の範囲def.rs"]
 mod 読める保存の形の版の範囲def;
 #[path = "適用したコマンドの列def.rs"]
@@ -254,6 +258,8 @@ pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
 pub use 自動保存の失敗def::自動保存の失敗;
 pub use 自動保存の復旧def::自動保存の復旧;
+pub use 読めなかった理由kinddef::読めなかった理由Kind;
+pub use 読めなかった理由を判定できるdef::読めなかった理由を判定できる;
 pub use 読める保存の形の版の範囲def::読める保存の形の版の範囲;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;

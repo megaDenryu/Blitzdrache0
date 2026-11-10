@@ -1,49 +1,51 @@
-// ランチャーのウインドウ。UIだけを提示するアプリのウインドウと、UIの描画の予定を持つ。描くかを決める規則は予定が持ち、ここは出来事と描画の結果を予定へ渡し、予定の答えをイベントループへ伝える。
+// ランチャーのウインドウ。UIだけを提示するアプリのウインドウと、UIの描画の予定を持つ。描くかを決める規則は `UIの描画の予定` が持ち、ここは出来事と描画の結果を `UIの描画の予定` へ渡し、その答えをイベントループへ伝える。
 use super::ランチャーerrordef::ランチャーError;
-use blitz_display::uiの描画の予定def::{UIの描画の予定, 今の時刻, 前の描画から空ける間隔, 描画の終わり方, 次の描画の時期Result, 表示の周期};
-use blitz_display::アプリのウインドウdef::{UI入力の扱い, アプリのウインドウ};
+use blitz_display::uiの描画の予定def::{UIの描画の予定, 前の描画から空ける間隔, 描画の終わり方, 次の描画の時期Result, 表示の周期};
+use blitz_display::アプリのウインドウdef::{UIだけを描くアプリのウインドウ, UI入力の扱い};
 use blitz_editor_view::ブリッツランチャーの画面def::{ブリッツランチャーの画面, ランチャーCommand};
+use std::time::Instant;
 use winit::{event::WindowEvent, event_loop::ActiveEventLoop, window::WindowId};
 
 pub(super) struct ランチャーのウインドウ {
-    表示: アプリのウインドウ,
-    予定: UIの描画の予定,
+    表示: UIだけを描くアプリのウインドウ,
+    uiの描画の予定: UIの描画の予定,
 }
 impl ランチャーのウインドウ {
     pub(super) fn try_開く(イベントループ: &ActiveEventLoop) -> Result<Self, ランチャーError> {
         let 表示 = super::ランチャー用の表示を作る::try_表示を作る(イベントループ)?;
         let 間隔 = 前の描画から空ける間隔::from表示の周期(表示の周期::fromウィンドウのモニタ(表示.メインのウインドウ()));
         Ok(Self {
-            表示, 予定: UIの描画の予定::on起動した(間隔)
+            表示,
+            uiの描画の予定: UIの描画の予定::from前の描画から空ける間隔(間隔),
         })
     }
     pub(super) fn 識別子(&self) -> WindowId {
         self.表示.メインのウインドウ().id()
     }
     pub(super) fn 再描画を求める(&mut self) {
-        self.予定.on描画を求められた();
+        self.uiの描画の予定.on描画を求められた();
     }
 
     pub(super) fn 出来事を渡す(&mut self, 出来事: &WindowEvent) {
         let 応答 = self.表示.uiへイベントを渡す(出来事, UI入力の扱い::渡す);
         if matches!(出来事, WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. }) {
             self.表示.提示寸法の変更を通知する();
-            self.予定.on寸法か倍率が変わった();
+            self.uiの描画の予定.on寸法か倍率が変わった();
         }
-        self.予定.onuiの再描画の要求を受けた(応答.再描画の要求(), 今の時刻());
+        self.uiの描画の予定.on_uiの再描画の要求を受けた(応答.再描画の要求(), Instant::now());
     }
     pub(super) fn try_描く(&mut self, mut 画面: ブリッツランチャーの画面<'_>) -> Result<Vec<ランチャーCommand>, ランチャーError> {
-        let 描き始めた時刻 = 今の時刻();
-        self.予定.on描画を始めた();
+        let 描き始めた時刻 = Instant::now();
+        self.uiの描画の予定.on描画を始めた();
         let 成果 = self.表示.try_ui描画データを作る(&mut 画面).map_err(|理由| 理由.into応答と原因().1)?;
         let uiの要求 = 成果.再描画の要求();
         let (応答, データ) = 成果.into応答と描画データ();
         let 結果 = self.表示.レンダラーmut().try_uiだけを描いて提示する(&データ, &[])?;
-        self.予定.on描画を終えた(描画の終わり方::fromuiだけの描画の結果(&結果), uiの要求, 描き始めた時刻);
+        self.uiの描画の予定.on描画を終えた(描画の終わり方::from_uiだけの描画の結果(&結果), uiの要求, 描き始めた時刻);
         Ok(応答.into操作())
     }
     pub(super) fn 待機する(&mut self, イベントループ: &ActiveEventLoop) {
-        let 時期 = self.予定.次の描画の時期(次の描画の時期Result::求めない, 今の時刻());
+        let 時期 = self.uiの描画の予定.次の描画の時期(次の描画の時期Result::求めない, Instant::now());
         if 時期.直ちに描くか() {
             self.表示.メインのウインドウ().request_redraw();
         }

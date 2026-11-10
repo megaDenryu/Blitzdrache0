@@ -1,5 +1,5 @@
 use blitz_design::{MValueObject, M不変Data};
-use blitz_render::レンダラー;
+use blitz_render::{シーンの側, レンダラー};
 use winit::event::WindowEvent;
 use winit::window::{Window, WindowId};
 
@@ -31,12 +31,12 @@ impl 出来事が来たウインドウ {
     }
 
     /// OS の出来事を、来たウインドウの入力へ渡して UI の応答にする。メインのウインドウならメインの UI へ、メインでないウインドウならそのビューポートの入力へ(メインの入力へも渡すものはメインの UI へも)渡し、知らないウインドウなら何も渡さない。来たウインドウごとの渡し方の規則は、この関数の1か所にある。
-    pub(in crate::アプリのウインドウdef) fn try_出来事を渡して応答にする(
+    pub(in crate::アプリのウインドウdef) fn try_出来事を渡して応答にする<S: シーンの側>(
         self,
         出来事: &WindowEvent,
         メインのui: &mut UI描画の入力と変換,
         メインでない: &mut メインでないウインドウの集まり,
-        レンダラー: &mut レンダラー,
+        レンダラー: &mut レンダラー<S>,
     ) -> Result<UIイベントの応答, アプリのウインドウError> {
         let 応答 = match self {
             Self::メイン => メインのui.uiへイベントを渡す(出来事, UI入力の扱い::渡す),

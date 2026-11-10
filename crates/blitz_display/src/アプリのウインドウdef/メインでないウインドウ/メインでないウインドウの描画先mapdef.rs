@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use blitz_render::{ウィンドウのハンドルの元, ウィンドウ寸法, ウインドウの描画先の番号, レンダラー};
+use blitz_render::{ウィンドウのハンドルの元, ウィンドウ寸法, ウインドウの描画先の番号, シーンの側, レンダラー};
 
 use super::super::アプリのウインドウError;
 use super::メインでないビューポートの表def::開いたビューポート;
@@ -21,7 +21,7 @@ impl メインでないウインドウの描画先Map {
     }
 
     // ビューポートの描画先があれば、ウインドウの寸法の変更を知らせる。まだ OS のウインドウを作っていなければ何もしない。
-    pub(super) fn try_寸法の変更を知らせる(&self, 識別子: egui::ViewportId, 寸法: ウィンドウ寸法, レンダラー: &mut レンダラー) -> Result<(), アプリのウインドウError> {
+    pub(super) fn try_寸法の変更を知らせる<S: シーンの側>(&self, 識別子: egui::ViewportId, 寸法: ウィンドウ寸法, レンダラー: &mut レンダラー<S>) -> Result<(), アプリのウインドウError> {
         if let Some(番号) = self.描画先番号map.get(&識別子) {
             レンダラー.ウインドウの描画先の表mut().try_ウインドウの描画先の寸法変更を通知する(番号, 寸法)?;
         }
@@ -29,14 +29,14 @@ impl メインでないウインドウの描画先Map {
     }
 
     // 開いたビューポートのウインドウの描画先をレンダラーに作らせ、番号を持つ。
-    pub(super) fn try_作る(&mut self, 識別子: egui::ViewportId, 開いた: &開いたビューポート, レンダラー: &mut レンダラー) -> Result<(), アプリのウインドウError> {
+    pub(super) fn try_作る<S: シーンの側>(&mut self, 識別子: egui::ViewportId, 開いた: &開いたビューポート, レンダラー: &mut レンダラー<S>) -> Result<(), アプリのウインドウError> {
         let ハンドルの元: Arc<dyn ウィンドウのハンドルの元> = 開いた.ウインドウ().clone();
         self.描画先番号map.insert(識別子, レンダラー.ウインドウの描画先の表mut().try_ウインドウの描画先を作る(ハンドルの元, 開いた.物理寸法())?);
         Ok(())
     }
 
     // egui が外したビューポートの描画先をレンダラーへ返す(GPU の完了を待たない)。
-    pub(super) fn try_外した分を返す(&mut self, 外した: Vec<egui::ViewportId>, レンダラー: &mut レンダラー) -> Result<(), アプリのウインドウError> {
+    pub(super) fn try_外した分を返す<S: シーンの側>(&mut self, 外した: Vec<egui::ViewportId>, レンダラー: &mut レンダラー<S>) -> Result<(), アプリのウインドウError> {
         for 識別子 in 外した {
             if let Some(番号) = self.描画先番号map.remove(&識別子) {
                 レンダラー.ウインドウの描画先の表mut().try_ウインドウの描画先を消す(番号)?;
@@ -46,7 +46,7 @@ impl メインでないウインドウの描画先Map {
     }
 
     // 失敗を返す先が無いため、失敗したときはレンダラーの破棄の検査が残った番号を報告する。
-    pub(super) fn 全部をレンダラーへ返す(&mut self, レンダラー: &mut レンダラー) {
+    pub(super) fn 全部をレンダラーへ返す<S: シーンの側>(&mut self, レンダラー: &mut レンダラー<S>) {
         for (_, 番号) in self.描画先番号map.drain() {
             let _ = レンダラー.ウインドウの描画先の表mut().try_ウインドウの描画先を消す(番号);
         }

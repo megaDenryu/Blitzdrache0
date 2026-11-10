@@ -5,7 +5,9 @@
 
 use std::convert::Infallible;
 
-use blitz_editor_core::{ファイルの拡張子, ファイルの種類, ファイルの種類の名前, 保存できるファイル, 保存の内容, 戻した結果, 操作の名前, 編集できるファイル, 適用した結果};
+use blitz_editor_core::{
+    ファイルの拡張子, ファイルの種類, ファイルの種類の名前, 保存できるファイル, 保存の内容, 戻した結果, 操作の名前, 編集できるファイル, 読めなかった理由Kind, 読めなかった理由を判定できる, 適用した結果
+};
 use serde::{Deserialize, Serialize};
 
 use crate::{道具の種類の名前, 道具の通信の変換};
@@ -56,16 +58,26 @@ impl 編集できるファイル for メモ {
     }
 }
 
+#[derive(Debug, thiserror::Error)]
+#[error("{0}")]
+pub(crate) struct メモの読み込みError(serde_json::Error);
+
+impl 読めなかった理由を判定できる for メモの読み込みError {
+    fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
+        読めなかった理由Kind::内容が壊れていた
+    }
+}
+
 impl 保存できるファイル for メモ {
-    type 保存の内容の読み込みError = serde_json::Error;
+    type 保存の内容の読み込みError = メモの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(serde_json::to_vec(&self.素データ).unwrap())
     }
 
-    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, serde_json::Error> {
+    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, メモの読み込みError> {
         Ok(Self {
-            素データ: serde_json::from_slice(内容.バイト列())?,
+            素データ: serde_json::from_slice(内容.バイト列()).map_err(メモの読み込みError)?,
         })
     }
 }

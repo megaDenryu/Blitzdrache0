@@ -2,7 +2,6 @@
 
 use super::super::フレーム資源::フレーム資源;
 use super::基礎資源::基礎資源;
-use crate::renderer::フレーム進行def::フレーム進行;
 use crate::renderer::全視点で共有する描画資源def::全視点で共有する描画資源;
 use crate::renderer::描画束一覧def::描画束一覧;
 use crate::renderer::描画段階資源def::描画段階資源;
@@ -12,12 +11,9 @@ use crate::vulkan;
 /// `束ねる`が受け取る材料を段ごとの名前で持つ。位置引数で並べると段の対応を目で追う必要が出るため、名前付きで渡す。
 pub(super) struct 段別資源 {
     pub(super) 基礎: 基礎資源,
-    pub(super) フレーム進行: フレーム進行,
     pub(super) 描画段階: 描画段階資源,
     pub(super) パイプライン台帳: vulkan::パイプライン台帳::材質描画族パイプライン台帳,
     pub(super) 粒子: Option<vulkan::particles::粒子リソース>,
-    pub(super) gpu計測: Option<vulkan::パス別gpu計測::パス別GPU計測>,
-    pub(super) uiリソース: vulkan::ui::UIリソース,
     pub(super) スキンと布: crate::renderer::描画束一覧def::描画対象に付けたスキンと布,
     pub(super) 視点の生成材料: 視点ごとの描画資源の生成材料, // 生成の後に視点を作るためのシェーダーと設定
 }
@@ -29,10 +25,6 @@ pub(super) fn 段別資源をフレーム資源へ束ねる(段別: 段別資源
     let 描画束一覧 = 描画束一覧::new(基礎.シーン描画資源, 基礎.材質資源表, 段別.スキンと布, 基礎.セットレイアウト);
     フレーム資源 {
         共有の描画資源: 全視点で共有する描画資源::new(基礎.点光源の影, 描画束一覧, 段別.描画段階, 段別.パイプライン台帳, 段別.粒子),
-        転送環境: 基礎.転送環境,
-        フレーム進行: 段別.フレーム進行,
-        gpu計測: 段別.gpu計測,
-        uiリソース: 段別.uiリソース,
         視点の生成材料: 段別.視点の生成材料,
     }
 }
