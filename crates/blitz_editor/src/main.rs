@@ -57,6 +57,8 @@ mod エディターの起動;
 mod エディターの起動の仕方def;
 #[path = "エディターの起動エラーdef.rs"]
 mod エディターの起動エラーdef;
+#[path = "エディターの連絡先def.rs"]
+mod エディターの連絡先def;
 #[path = "シーンビュー4つのgpu時間の計測def.rs"]
 mod シーンビュー4つのgpu時間の計測def;
 #[path = "シーンビューdef.rs"]
@@ -104,6 +106,8 @@ mod プロジェクトの目印def;
 mod 仮のプロジェクトの見分け足場;
 #[path = "前に出す頼みの届け先def.rs"]
 mod 前に出す頼みの届け先def;
+#[path = "前に出す頼みの通信.rs"]
+mod 前に出す頼みの通信;
 #[path = "描く回数def.rs"]
 mod 描く回数def;
 #[path = "書き換えのために借りた開いているファイルの管理def.rs"]
