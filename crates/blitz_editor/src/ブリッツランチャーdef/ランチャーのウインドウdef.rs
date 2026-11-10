@@ -25,6 +25,12 @@ impl ランチャーのウインドウ {
     pub(super) fn 再描画を求める(&mut self) {
         self.uiの描画の予定.on描画を求められた();
     }
+    /// 別のランチャーの頼みで、ウインドウを最小化から戻して前に出す。最小化したままでは `focus_window` が何もしないため、先に最小化を解く。
+    pub(super) fn 前に出す(&self) {
+        let ウインドウ = self.表示.メインのウインドウ();
+        ウインドウ.set_minimized(false);
+        ウインドウ.focus_window();
+    }
 
     pub(super) fn 出来事を渡す(&mut self, 出来事: &WindowEvent) {
         let 応答 = self.表示.uiへイベントを渡す(出来事, UI入力の扱い::渡す);
