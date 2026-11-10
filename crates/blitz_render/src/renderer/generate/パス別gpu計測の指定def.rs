@@ -17,7 +17,7 @@ impl パス別GPU計測の指定 {
     pub(super) fn try_intoパス別gpu計測(self, コア: &コア資源) -> Result<Option<パス別GPU計測>, レンダラーError> {
         match self {
             Self::作らない => Ok(None),
-            Self::作る(合成区間List) => パス別GPU計測::try_new(コア.装置.device(), コア.タイムスタンプ対応か, コア.タイムスタンプ周期ns, 合成区間List),
+            Self::作る(合成区間list) => パス別GPU計測::try_new(コア.装置.device(), コア.タイムスタンプ対応か, コア.タイムスタンプ周期ns, 合成区間list),
         }
     }
 }
