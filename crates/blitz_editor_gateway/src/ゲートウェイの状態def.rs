@@ -27,7 +27,7 @@ const 返事を待つ時間: Duration = Duration::from_secs(5);
 #[derive(Clone)]
 pub(crate) struct ゲートウェイの状態 {
     起動の印: 起動の印,
-    プロジェクト: 接続先のプロジェクト,
+    プロジェクト: Arc<接続先のプロジェクト>, // 要求ごとに複製されるため、文字列を複製しないよう共有する
     届け先: Arc<dyn 要求の届け先>,
     通知: broadcast::Sender<変更の通知>,
     画面フォルダー: Arc<Webの画面フォルダー>, // 要求ごとに複製されるため、パスを複製しないよう共有する
@@ -37,7 +37,7 @@ impl ゲートウェイの状態 {
     pub(crate) fn new(起動の印: 起動の印, プロジェクト: 接続先のプロジェクト, 届け先: Arc<dyn 要求の届け先>, 通知: broadcast::Sender<変更の通知>, 画面フォルダー: Webの画面フォルダー) -> Self {
         Self {
             起動の印,
-            プロジェクト,
+            プロジェクト: Arc::new(プロジェクト),
             届け先,
             通知,
             画面フォルダー: Arc::new(画面フォルダー),
@@ -74,7 +74,7 @@ impl ゲートウェイの状態 {
     /// 外側の層は経路の照合より前に走るため、内側のルーターは符号を解いた経路で照合する。最も外側の層(最後の `.layer`)が最初に走る。
     pub(crate) fn into_ルーター(self) -> Router {
         let 画面のルーター = Arc::clone(&self.画面フォルダー).into画面のルーター();
-        let 接続先 = self.プロジェクト.clone();
+        let 接続先のプロジェクト = Arc::clone(&self.プロジェクト);
         let 入口を並べたルーター = Router::new()
             .route("/api/保存先の一覧", get(webの要求の入口::保存先を一覧する))
             .route("/api/開く", post(webの要求の入口::開く))
@@ -92,7 +92,7 @@ impl ゲートウェイの状態 {
             .merge(画面のルーター);
         Router::new()
             .fallback_service(入口を並べたルーター)
-            .layer(middleware::from_fn_with_state(接続先, プロジェクトを検査する))
+            .layer(middleware::from_fn_with_state(接続先のプロジェクト, プロジェクトを検査する))
             .layer(middleware::from_fn(接続を検査する))
             .layer(middleware::from_fn(経路の符号を解く))
     }

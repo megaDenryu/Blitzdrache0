@@ -28,8 +28,8 @@ mod ゲートウェイの状態def;
 mod ゲートウェイの起動errordef;
 #[path = "プロジェクトの検査の層.rs"]
 mod プロジェクトの検査の層;
-#[path = "プロジェクトを断る理由def.rs"]
-mod プロジェクトを断る理由def;
+#[path = "プロジェクトの確認errordef.rs"]
+mod プロジェクトの確認errordef;
 #[path = "ポートの方式def.rs"]
 mod ポートの方式def;
 #[path = "ポート番号def.rs"]

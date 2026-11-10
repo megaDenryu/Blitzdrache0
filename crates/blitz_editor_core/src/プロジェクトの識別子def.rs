@@ -2,7 +2,7 @@
 //!
 //! 名前は重なり、フォルダーは移すと変わるため、識別子は名前とフォルダーの場所から作らない。
 //! 新しい依存を足さずに、時刻とプロセスの番号を、プロセスごとに乱数で種を決める標準ライブラリのハッシュに通して作る。独立した2つのハッシュで128ビットにする。1人の利用者が持つプロジェクトの数で重なる見込みは無視できる。
-//! 時刻と乱数を読むのは `from乱数` の1か所だけであり、呼ぶのはコンポジションルート(層6)が起動のときとプロジェクトを作るときである。通信と保存では32桁の16進の小文字で書く(`to表記`・`try_from表記`)。層3は serde を持たないため、保存と通信の形は使う側が持つ。
+//! 時刻と乱数を読むのは `new` の1か所だけであり、呼ぶのはコンポジションルート(層6)が起動のときとプロジェクトを作るときである。通信と保存では32桁の16進の小文字で書く(`to表記`・`try_from表記`)。層3は serde を持たないため、保存と通信の形は使う側が持つ。
 //! 参照: `_doc/設計/起動と複数プロジェクトの実装の設計.md`「判断1」。
 
 use std::collections::hash_map::RandomState;
@@ -10,7 +10,7 @@ use std::hash::{BuildHasher, Hash, Hasher};
 use std::num::NonZeroU16;
 use std::time::SystemTime;
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
 /// 表記の桁数。128ビットを16進で書くと32桁になる。
 const 表記の桁数: usize = 32;
@@ -21,6 +21,7 @@ pub struct プロジェクトの識別子(u128);
 
 impl M不変Data for プロジェクトの識別子 {}
 impl MValueObject for プロジェクトの識別子 {}
+impl MEntityIdentifier for プロジェクトの識別子 {}
 
 /// プロジェクトの識別子の生成Errorとは、表記から識別子を作れなかった理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -36,9 +37,16 @@ pub enum プロジェクトの識別子の生成Error {
 impl M不変Data for プロジェクトの識別子の生成Error {}
 impl MValueObject for プロジェクトの識別子の生成Error {}
 
+impl Default for プロジェクトの識別子 {
+    /// `new` と同じく、新しい識別子を作る(clippy の `new_without_default` を満たすために置く)。
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl プロジェクトの識別子 {
     /// 今の時刻とプロセスの番号を、乱数で種を決めた2つのハッシュに通して、新しい識別子を作る。同じプロセスの中で何回呼んでも、ハッシュの種が変わるため別の識別子になる。
-    pub fn from乱数() -> Self {
+    pub fn new() -> Self {
         let 上位 = Self::乱数の64ビット();
         let 下位 = Self::乱数の64ビット();
         Self((u128::from(上位) << 64) | u128::from(下位))
@@ -49,10 +57,9 @@ impl プロジェクトの識別子 {
         if 表記.chars().count() != 表記の桁数 {
             return Err(プロジェクトの識別子の生成Error::桁数が違う);
         }
-        if !表記.chars().all(|字| matches!(字, '0'..='9' | 'a'..='f')) {
-            return Err(プロジェクトの識別子の生成Error::使えない字を含む);
-        }
-        u128::from_str_radix(表記, 16).map(Self).map_err(|_| プロジェクトの識別子の生成Error::使えない字を含む)
+        表記.chars()
+            .try_fold(0_u128, |値, 字| 小文字の16進の桁の値(字).map(|桁| (値 << 4) | u128::from(桁)).ok_or(プロジェクトの識別子の生成Error::使えない字を含む))
+            .map(Self)
     }
 
     /// 32桁の16進の小文字の表記。通信と保存で書く形である。
@@ -75,4 +82,12 @@ impl プロジェクトの識別子 {
         std::process::id().hash(&mut ハッシュ);
         ハッシュ.finish()
     }
+}
+
+// 0から9とaからfの字が表す値。大文字と16進でない字は None を返す。
+fn 小文字の16進の桁の値(字: char) -> Option<u32> {
+    if 字.is_ascii_uppercase() {
+        return None;
+    }
+    字.to_digit(16)
 }
