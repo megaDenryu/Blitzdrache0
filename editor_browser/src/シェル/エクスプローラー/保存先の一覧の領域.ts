@@ -9,7 +9,7 @@ export interface I保存先の一覧の領域配線 {
     on開く(道具: 道具の種類の名前, 保存先: プロジェクトフォルダーからの相対パスの表記): void
 }
 
-// 保存先の一覧の領域とは、エクスプローラーのうち、道具ごとの保存先を並べる所のことである。取得中・プロジェクトフォルダーが決まっていない・取得に失敗した、のときは案内の文を出す。
+// 保存先の一覧の領域とは、エクスプローラーのうち、道具ごとの保存先を並べる所のことである。取得中・取得に失敗した、のときは案内の文を出す。
 export class 保存先の一覧の領域 extends LV2HtmlComponentBase implements I配線可能<I保存先の一覧の領域配線> {
     protected _componentRoot: DivC
     private readonly _配線 = new 配線ポート<I保存先の一覧の領域配線>('保存先の一覧の領域')
@@ -28,9 +28,6 @@ export class 保存先の一覧の領域 extends LV2HtmlComponentBase implements
         switch (一覧.種類) {
             case '取得中':
                 this.案内を映す('保存先の一覧を取得している')
-                break
-            case 'プロジェクトフォルダーが決まっていない':
-                this.案内を映す('プロジェクトフォルダーが決まっていない。エディターでプロジェクトフォルダーを選ぶと、保存先が出る')
                 break
             case '取得に失敗した':
                 this.案内を映す(一覧.理由)
