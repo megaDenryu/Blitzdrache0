@@ -5,7 +5,7 @@ use std::sync::Mutex;
 
 use winit::event_loop::EventLoopProxy;
 
-use super::ランチャーのイベントループが終わったerrordef::ランチャーのイベントループが終わったError;
+use super::ランチャーのイベントループへの出来事の送信errordef::ランチャーのイベントループへの出来事の送信Error;
 use super::ランチャーの利用者の出来事def::ランチャーの利用者の出来事;
 use crate::前に出す頼みの届け先def::{前に出す頼みの届け先, 前に出す頼みの届け先が閉じたError};
 
@@ -24,9 +24,9 @@ impl ランチャーのイベントループの届け先 {
     }
 
     /// 出来事をイベントループへ送る。イベントループが終わっていれば失敗する。
-    pub(super) fn try_出来事を送る(&self, 出来事: ランチャーの利用者の出来事) -> Result<(), ランチャーのイベントループが終わったError> {
-        let 送り手 = self.出来事の送り手.lock().map_err(|_| ランチャーのイベントループが終わったError)?;
-        送り手.send_event(出来事).map_err(|_| ランチャーのイベントループが終わったError)
+    pub(super) fn try_出来事を送る(&self, 出来事: ランチャーの利用者の出来事) -> Result<(), ランチャーのイベントループへの出来事の送信Error> {
+        let 送り手 = self.出来事の送り手.lock().map_err(|_| ランチャーのイベントループへの出来事の送信Error)?;
+        送り手.send_event(出来事).map_err(|_| ランチャーのイベントループへの出来事の送信Error)
     }
 }
 

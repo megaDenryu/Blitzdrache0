@@ -1,7 +1,7 @@
 use crate::ブリッツランチャーのプロジェクトの一覧def::{一覧のreadError, 一覧のwriteError, 一覧の操作Error};
-use crate::プロジェクトの目印def::{目印のreadError, 目印のwriteError, 目印の識別子のwriteError};
+use crate::プロジェクトの目印def::{目印のreadError, 目印のwriteError, 目印の識別子の振り直しwriteError};
 use crate::自分の実行ファイルの起動def::自分の実行ファイルの起動Error;
-use blitz_editor_core::{エディターでの使用状況の判定Error, 使用中のプロジェクトフォルダーの生成Error};
+use blitz_editor_core::エディターでの使用状況の判定Error;
 
 #[derive(Debug, thiserror::Error)]
 pub(super) enum ランチャーの操作Error {
@@ -21,10 +21,10 @@ pub(super) enum ランチャーの操作Error {
     開いているかを確かめられない(#[from] エディターでの使用状況の判定Error),
     #[error("開いているエディターへ前に出す頼みを送るスレッドを始められない: {0}")]
     頼みのスレッドを始められない(std::io::Error),
-    #[error("複製されたフォルダーの識別子を振り直す前に、プロジェクトのロックを取れなかったため、登録しなかった: {0}")]
-    識別子を振り直すロックを取れない(使用中のプロジェクトフォルダーの生成Error),
+    #[error("複製されたフォルダーの識別子を振り直す前に、プロジェクトのロックを取れなかったため、登録しなかった: {説明}")]
+    識別子を振り直すロックを取れない { 説明: String },
     #[error("複製されたフォルダーの識別子を振り直せないため、登録しなかった: {0}")]
-    識別子を振り直せない(#[from] 目印の識別子のwriteError),
+    識別子を振り直せない(#[from] 目印の識別子の振り直しwriteError),
     #[error("フォルダーをOSのファイルの画面で開けない: {0}")]
     フォルダーを開けない(std::io::Error),
     #[error("この表示の行は一覧に無い")]

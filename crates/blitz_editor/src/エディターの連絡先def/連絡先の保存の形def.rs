@@ -4,11 +4,11 @@ use blitz_editor_core::{プロジェクトの識別子, 保存の形の版の番
 use blitz_editor_gateway::ポート番号;
 
 use super::エディターの連絡先;
-use super::プロセスの番号def::プロセスの番号;
 use super::連絡先のreaderrordef::連絡先のreadError;
 use crate::エディターの利用者ごとの設定def::版確認用の保存の形;
+use crate::連絡先のファイルdef::プロセスの番号;
 
-const 読める版: 読める保存の形の版の範囲 = 読める保存の形の版の範囲::new(保存の形の版の番号::new(1), 保存の形の版の番号::new(1));
+pub(super) const 読める版: 読める保存の形の版の範囲 = 読める保存の形の版の範囲::new(保存の形の版の番号::new(1), 保存の形の版の番号::new(1));
 
 /// 連絡先の保存の形とは、版と識別子とプロセスの番号と前に出す頼みのポートを持つ、連絡先のJSONの形のことである。
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -46,11 +46,6 @@ impl 連絡先の保存の形 {
             プロセスの番号: 連絡先.プロセスの番号.番号(),
             前に出す頼みのポート: 連絡先.前に出す頼みのポート.番号(),
         }
-    }
-
-    /// 内容に書かれていたプロセスの番号。
-    pub(super) fn プロセスの番号(&self) -> プロセスの番号 {
-        プロセスの番号::from保存した番号(self.プロセスの番号)
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
