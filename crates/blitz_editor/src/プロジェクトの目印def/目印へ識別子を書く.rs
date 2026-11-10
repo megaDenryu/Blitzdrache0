@@ -6,8 +6,8 @@ use super::目印の保存の形def::版ごとの目印の保存の形;
 use super::{目印の識別子のwriteError, 目印を読む};
 use blitz_editor_core::{プロジェクトの識別子, プロジェクトの見分け};
 
-pub(super) fn try_書く(パス: &プロジェクトの目印のパス, 識別子: プロジェクトの識別子) -> Result<プロジェクトの見分け, 目印の識別子のwriteError> {
-    let 版2の形 = match 版ごとの目印の保存の形::try_from内容(&目印を読む::try_読む(パス)?)? {
+pub(super) fn try_write(パス: &プロジェクトの目印のパス, 識別子: プロジェクトの識別子) -> Result<プロジェクトの見分け, 目印の識別子のwriteError> {
+    let 版2の形 = match 版ごとの目印の保存の形::try_from内容(&目印を読む::try_read(パス)?)? {
         版ごとの目印の保存の形::版1(版1の形) => 版1の形.into版2(識別子),
         版ごとの目印の保存の形::版2(_) => return Err(目印の識別子のwriteError::識別子が既にある),
     };

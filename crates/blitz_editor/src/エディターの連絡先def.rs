@@ -8,8 +8,8 @@
 mod エディターの連絡先の足場tests;
 #[path = "エディターの連絡先def/エディターの連絡先のパスの宣言.rs"]
 mod エディターの連絡先のパスの宣言;
-#[path = "エディターの連絡先def/エディターへ前に出すよう頼むerrordef.rs"]
-pub(crate) mod エディターへ前に出すよう頼むerrordef;
+#[path = "エディターの連絡先def/エディターへの前に出す頼みの送信errordef.rs"]
+pub(crate) mod エディターへの前に出す頼みの送信errordef;
 #[path = "エディターの連絡先def/プロセスの番号def.rs"]
 mod プロセスの番号def;
 #[path = "エディターの連絡先def/書いた連絡先のファイルdef.rs"]
@@ -22,8 +22,6 @@ pub(crate) mod 連絡先のwriteerrordef;
 mod 連絡先の保存の形def;
 #[path = "エディターの連絡先def/連絡先を待って読む.rs"]
 mod 連絡先を待って読む;
-#[path = "エディターの連絡先def/連絡先を待って読んで前に出すよう頼む.rs"]
-mod 連絡先を待って読んで前に出すよう頼む;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{プロジェクトの識別子, 絶対ディレクトリパス};
@@ -60,7 +58,7 @@ impl エディターの連絡先 {
     }
 
     /// この連絡先のエディターへ前に出す頼みを送る宛先。頼みの識別子は、この連絡先の識別子である。
-    pub(crate) fn 前に出す頼みの宛先(&self) -> 前に出す頼みの宛先 {
+    pub(crate) fn to前に出す頼みの宛先(&self) -> 前に出す頼みの宛先 {
         前に出す頼みの宛先::fromポートと識別子(self.前に出す頼みのポート, Some(self.識別子))
     }
 
@@ -78,6 +76,6 @@ impl エディターの連絡先 {
     pub(crate) fn try_write(&self, フォルダー: &絶対ディレクトリパス) -> Result<書いた連絡先のファイル, 連絡先のwriteError> {
         let ファイル = エディターの連絡先のパス::ルートから組み立てる(フォルダー.clone()).連絡先().clone();
         ファイル.try_一時ファイル経由で書き込む(&連絡先の保存の形::from連絡先(self).try_to内容()?)?;
-        Ok(書いた連絡先のファイル::from連絡先のファイルのパス(ファイル))
+        Ok(書いた連絡先のファイル::from連絡先のファイルのパスとプロセスの番号(ファイル, self.プロセスの番号))
     }
 }

@@ -48,6 +48,11 @@ impl 連絡先の保存の形 {
         }
     }
 
+    /// 内容に書かれていたプロセスの番号。
+    pub(super) fn プロセスの番号(&self) -> プロセスの番号 {
+        プロセスの番号::from保存した番号(self.プロセスの番号)
+    }
+
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
         serde_json::to_vec_pretty(self)
     }
