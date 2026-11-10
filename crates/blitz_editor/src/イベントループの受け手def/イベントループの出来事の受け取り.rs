@@ -16,7 +16,7 @@ use crate::書き換えのために借りた開いているファイルの管理
 impl ApplicationHandler<エディターの利用者の出来事> for イベントループの受け手 {
     fn resumed(&mut self, イベントループ: &ActiveEventLoop) {
         if let (Some(ウィンドウ), Some(選び方)) = (&mut self.ウィンドウ, &self.選び方) {
-            ウィンドウ.on再開(イベントループ, 選び方);
+            ウィンドウ.on再開(イベントループ, 選び方, self.プロジェクトの見分け.名前());
         }
         self.出していない失敗を出す();
     }
