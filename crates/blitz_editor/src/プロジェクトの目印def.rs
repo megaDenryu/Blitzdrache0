@@ -1,7 +1,5 @@
 //! プロジェクトの名前を持つ目印と、プロジェクトフォルダーの直下への読み書き。
 
-#[path = "プロジェクトの目印def/プロジェクトの名前def.rs"]
-mod プロジェクトの名前def;
 #[path = "プロジェクトの目印def/プロジェクトの目印のパスの宣言.rs"]
 mod プロジェクトの目印のパスの宣言;
 #[path = "プロジェクトの目印def/目印の保存の形def.rs"]
@@ -12,8 +10,8 @@ mod 目印の読み書きの誤りdef;
 mod 目印を新しく書く;
 
 use blitz_design::{MValueObject, M不変Data};
+pub(crate) use blitz_editor_core::{プロジェクトの名前, プロジェクトの名前の生成Error};
 use blitz_editor_core::絶対ディレクトリパス;
-pub(crate) use プロジェクトの名前def::{プロジェクトの名前, プロジェクトの名前の生成Error};
 use プロジェクトの目印のパスの宣言::プロジェクトの目印のパス;
 use 目印の保存の形def::目印の保存の形;
 pub(crate) use 目印の読み書きの誤りdef::{目印のreadError, 目印のwriteError};
