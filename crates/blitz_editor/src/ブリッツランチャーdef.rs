@@ -10,10 +10,10 @@ mod ランチャーのイベントループへの出来事の送信errordef;
 mod ランチャーのウインドウdef;
 #[path = "ブリッツランチャーdef/ランチャーのプロジェクト管理def.rs"]
 mod ランチャーのプロジェクト管理def;
+#[path = "ブリッツランチャーdef/ランチャーの利用者の出来事def.rs"]
+mod ランチャーの利用者の出来事def;
 #[path = "ブリッツランチャーdef/ランチャーの受け手def.rs"]
 mod ランチャーの受け手def;
-#[path = "ブリッツランチャーdef/ランチャーの行を開く.rs"]
-mod ランチャーの行を開く;
 #[path = "ブリッツランチャーdef/ランチャーの排他ロックdef.rs"]
 mod ランチャーの排他ロックdef;
 #[path = "ブリッツランチャーdef/ランチャーの操作errordef.rs"]
@@ -22,8 +22,8 @@ mod ランチャーの操作errordef;
 mod ランチャーの登録行def;
 #[path = "ブリッツランチャーdef/ランチャーの登録行listdef.rs"]
 mod ランチャーの登録行listdef;
-#[path = "ブリッツランチャーdef/ランチャーの利用者の出来事def.rs"]
-mod ランチャーの利用者の出来事def;
+#[path = "ブリッツランチャーdef/ランチャーの行を開く.rs"]
+mod ランチャーの行を開く;
 #[path = "ブリッツランチャーdef/ランチャーの連絡先def.rs"]
 mod ランチャーの連絡先def;
 #[path = "ブリッツランチャーdef/ランチャーへの登録.rs"]

@@ -12,7 +12,12 @@ impl ファイルの選び方 {
     pub fn 起動できなかったことを知らせる(&self, 理由の文: &str) {
         match self {
             Self::OS標準の画面で選ぶ => {
-                MessageDialog::new().set_level(MessageLevel::Error).set_title("エディターを起動できない").set_description(理由の文).set_buttons(MessageButtons::Ok).show();
+                MessageDialog::new()
+                    .set_level(MessageLevel::Error)
+                    .set_title("エディターを起動できない")
+                    .set_description(理由の文)
+                    .set_buttons(MessageButtons::Ok)
+                    .show();
             }
             Self::ダイアログへの決め打ちの答えを使う(_) => {}
         }

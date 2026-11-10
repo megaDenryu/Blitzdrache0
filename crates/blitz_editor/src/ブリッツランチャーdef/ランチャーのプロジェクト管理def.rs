@@ -1,7 +1,7 @@
 use super::ランチャーのイベントループの届け先def::ランチャーのイベントループの届け先;
-use super::ランチャーの行を開く::{self, ランチャーの行を開くResult};
 use super::ランチャーの操作errordef::ランチャーの操作Error;
 use super::ランチャーの登録行listdef::ランチャーの登録行List;
+use super::ランチャーの行を開く::{self, ランチャーの行を開くResult};
 use super::ランチャーへの登録::{self, ランチャーへの登録Kind};
 use super::一覧を保存した後の知らせ;
 use super::複製の識別子を振り直す;

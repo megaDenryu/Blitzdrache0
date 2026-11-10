@@ -15,10 +15,10 @@ mod 設定の効いているゲートウェイdef;
 
 use std::sync::Arc;
 
-use blitz_editor_core::{ルートの生成Error, プロジェクトの見分け};
+use blitz_editor_core::{プロジェクトの見分け, ルートの生成Error};
 use blitz_editor_gateway::{Webの画面フォルダー, ゲートウェイの起動Error, 動いているゲートウェイ, 待ち受けの設定, 待ち受け範囲, 要求の届け先, 配信のURL};
 use blitz_editor_view::{Web画面の表示, Web配信の動き};
-use blitz_editor_web_core::{接続先のプロジェクト, 変更の通知, 起動の印};
+use blitz_editor_web_core::{変更の通知, 接続先のプロジェクト, 起動の印};
 use tokio::sync::broadcast;
 
 use crate::プロジェクトフォルダーと待ち受けの設定def::プロジェクトフォルダーと待ち受けの設定;

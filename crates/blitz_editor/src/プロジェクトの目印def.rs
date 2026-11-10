@@ -27,12 +27,12 @@ mod 目印を読む;
 
 use blitz_design::M不変Data;
 pub(crate) use blitz_editor_core::{プロジェクトの名前, プロジェクトの名前の生成Error};
-use blitz_editor_core::{プロジェクトの識別子, プロジェクトの見分け, 絶対ディレクトリパス};
+use blitz_editor_core::{プロジェクトの見分け, プロジェクトの識別子, 絶対ディレクトリパス};
 use プロジェクトの目印のパスの宣言::プロジェクトの目印のパス;
 use 目印の保存の形def::{版ごとの目印の保存の形, 目印の保存の形};
+pub(crate) use 目印の読み書きの誤りdef::{目印のreadError, 目印のwriteError};
 pub(crate) use 目印の識別子のwriteerrordef::目印の識別子のwriteError;
 pub(crate) use 目印の識別子の振り直しwriteerrordef::目印の識別子の振り直しwriteError;
-pub(crate) use 目印の読み書きの誤りdef::{目印のreadError, 目印のwriteError};
 pub(crate) use 目印への識別子の書き足しwriteerrordef::目印への識別子の書き足しwriteError;
 
 /// プロジェクトの目印とは、プロジェクトフォルダーの直下のファイルに保存する、プロジェクトの名前と、プロジェクトを見分ける識別子のことである。識別子を持たない版1の目印は、識別子なしとして区別する。
@@ -40,7 +40,7 @@ pub(crate) use 目印への識別子の書き足しwriteerrordef::目印への�
 #[derive(Debug, Clone)]
 pub(crate) enum プロジェクトの目印 {
     識別子あり(プロジェクトの見分け), // 版2。識別子と名前を持つ
-    識別子なし(プロジェクトの名前), // 版1。名前だけを持つ
+    識別子なし(プロジェクトの名前),   // 版1。名前だけを持つ
 }
 
 impl M不変Data for プロジェクトの目印 {}

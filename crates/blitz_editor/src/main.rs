@@ -102,6 +102,8 @@ mod お知らせ欄へ出す失敗def;
 mod お知らせ欄へ出す知らせdef;
 #[path = "ブリッツランチャーのプロジェクトの一覧def.rs"]
 mod ブリッツランチャーのプロジェクトの一覧def;
+#[path = "プロジェクトの使い始めresultdef.rs"]
+mod プロジェクトの使い始めresultdef;
 #[path = "プロジェクトの目印def.rs"]
 mod プロジェクトの目印def;
 #[path = "人が編集する起動のプロジェクト.rs"]
@@ -114,8 +116,6 @@ mod 使い始めたプロジェクトフォルダーdef;
 mod 前に出す頼みの届け先def;
 #[path = "前に出す頼みの通信.rs"]
 mod 前に出す頼みの通信;
-#[path = "連絡先のファイルdef.rs"]
-mod 連絡先のファイルdef;
 #[path = "描く回数def.rs"]
 mod 描く回数def;
 #[path = "書き換えのために借りた開いているファイルの管理def.rs"]
@@ -124,8 +124,6 @@ mod 書き換えのために借りた開いているファイルの管理def;
 mod 本物の道具を足す工程;
 #[path = "機械で確かめる起動のプロジェクト.rs"]
 mod 機械で確かめる起動のプロジェクト;
-#[path = "プロジェクトの使い始めresultdef.rs"]
-mod プロジェクトの使い始めresultdef;
 #[path = "決まった回数を描き終えた結果def.rs"]
 mod 決まった回数を描き終えた結果def;
 #[path = "画面なしの起動def.rs"]
@@ -140,6 +138,8 @@ mod 自動保存の扱いdef;
 mod 見下ろし図の下地のテクスチャdef;
 #[path = "起動の指定def.rs"]
 mod 起動の指定def;
+#[path = "連絡先のファイルdef.rs"]
+mod 連絡先のファイルdef;
 #[path = "配置情報と散布の表示.rs"]
 mod 配置情報と散布の表示;
 #[path = "閉じた後の終わり方def.rs"]

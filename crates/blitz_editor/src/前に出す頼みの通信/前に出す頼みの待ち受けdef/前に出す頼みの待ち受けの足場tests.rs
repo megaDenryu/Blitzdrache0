@@ -9,9 +9,9 @@ use std::time::Duration;
 use blitz_editor_core::プロジェクトの識別子;
 
 use super::前に出す頼みの待ち受け;
+use crate::前に出す頼みの届け先def::{前に出す頼みの届け先, 前に出す頼みの届け先が閉じたError};
 use crate::前に出す頼みの通信::前に出す頼みの宛先def::前に出す頼みの宛先;
 use crate::前に出す頼みの通信::前に出す頼みの送信errordef::前に出す頼みの送信Error;
-use crate::前に出す頼みの届け先def::{前に出す頼みの届け先, 前に出す頼みの届け先が閉じたError};
 
 // 届いた頼みの数を数えるだけの届け先。
 struct 数えるだけの届け先 {

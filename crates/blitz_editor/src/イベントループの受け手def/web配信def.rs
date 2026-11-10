@@ -19,7 +19,7 @@ mod 起動し直せるゲートウェイdef;
 
 use std::sync::Arc;
 
-use blitz_editor_core::{ルートの生成Error, プロジェクトの見分け, 型を消したファイル, 開いているファイルの管理};
+use blitz_editor_core::{プロジェクトの見分け, ルートの生成Error, 型を消したファイル, 開いているファイルの管理};
 use blitz_editor_gateway::{Webの画面フォルダー, 届ける要求, 待ち受けの設定, 配信のURL};
 use blitz_editor_view::Web画面の表示;
 use blitz_editor_web_core::{プロジェクトフォルダーからの相対パスの表記, 起動の印, 道具の通信の変換の登録簿};

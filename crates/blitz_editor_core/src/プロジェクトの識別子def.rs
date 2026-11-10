@@ -57,7 +57,8 @@ impl プロジェクトの識別子 {
         if 表記.chars().count() != 表記の桁数 {
             return Err(プロジェクトの識別子の生成Error::桁数が違う);
         }
-        表記.chars()
+        表記
+            .chars()
             .try_fold(0_u128, |値, 字| 小文字の16進の桁の値(字).map(|桁| (値 << 4) | u128::from(桁)).ok_or(プロジェクトの識別子の生成Error::使えない字を含む))
             .map(Self)
     }

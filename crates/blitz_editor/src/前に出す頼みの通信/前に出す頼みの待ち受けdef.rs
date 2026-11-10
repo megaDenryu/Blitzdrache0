@@ -24,10 +24,7 @@ impl 前に出す頼みの待ち受け {
     /// 待ち受けを開き、頼みを受けるスレッドを始める。識別子は、頼みの識別子と比べる自分の識別子であり、識別子を持たないランチャーは無しを渡す。頼みを受けて識別子が同じなら、届け先へ届ける。
     pub(crate) fn try_始める(識別子: Option<プロジェクトの識別子>, 届け先: Arc<dyn 前に出す頼みの届け先>) -> Result<Self, 前に出す頼みの待ち受けの開始Error> {
         let 待ち受け = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).map_err(|失敗| 前に出す頼みの待ち受けの開始Error::待ち受けを開けない { 説明: 失敗.to_string() })?;
-        let 選ばれた番号 = 待ち受け
-            .local_addr()
-            .map_err(|失敗| 前に出す頼みの待ち受けの開始Error::待ち受けを開けない { 説明: 失敗.to_string() })?
-            .port();
+        let 選ばれた番号 = 待ち受け.local_addr().map_err(|失敗| 前に出す頼みの待ち受けの開始Error::待ち受けを開けない { 説明: 失敗.to_string() })?.port();
         let ポート = ポート番号::try_new(選ばれた番号).map_err(|失敗| 前に出す頼みの待ち受けの開始Error::待ち受けを開けない { 説明: 失敗.to_string() })?;
         let 受け手 = 前に出す頼みの受け手::from待ち受けと識別子と届け先(待ち受け, 識別子, 届け先);
         std::thread::Builder::new()

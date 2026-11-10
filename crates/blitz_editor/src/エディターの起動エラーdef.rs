@@ -1,15 +1,15 @@
 //! エディターの起動エラー: エディターが起動の引数を読み、プロジェクトを開き、ウィンドウを開き、シーンビューを作るまでに起こる失敗と、イベントループの失敗。
 
 use blitz_display::アプリのウインドウdef::アプリのウインドウError;
-use blitz_editor_core::{ルートの生成Error, プロジェクトの名前の生成Error, 使用中のプロジェクトフォルダーの生成Error};
+use blitz_editor_core::{プロジェクトの名前の生成Error, ルートの生成Error, 使用中のプロジェクトフォルダーの生成Error};
 use blitz_editor_web_core::道具の登録Error;
 use blitz_math::大域ワールド位置の変換Error;
 use thiserror::Error;
 
 use crate::イベントループの受け手def::web配信def::ゲートウェイの起動し直しError;
 use crate::エディターの連絡先def::エディターへの前に出す頼みの送信errordef::エディターへの前に出す頼みの送信Error;
-use crate::開いたプロジェクトdef::開いたプロジェクトの生成errordef::開いたプロジェクトの生成Error;
 use crate::起動の指定def::起動の指定の読み込みError;
+use crate::開いたプロジェクトdef::開いたプロジェクトの生成errordef::開いたプロジェクトの生成Error;
 
 /// エディターの起動エラーとは、起動の引数・プロジェクトの名前・開いたプロジェクト(目印・ロック・連絡先)・別のエディターへの前に出す頼み・プロジェクトフォルダーのロック・イベントループ・天空の見え方・アプリのウインドウ・シーンビューの描画資源・カメラの注視点・道具の登録簿・Web の画面フォルダー・ゲートウェイ・標準入力の見張りのどれかを作れなかったか、イベントループが失敗したことである。
 #[derive(Debug, Error)]

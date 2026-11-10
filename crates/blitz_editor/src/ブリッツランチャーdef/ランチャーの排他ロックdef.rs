@@ -35,7 +35,10 @@ impl ランチャーの排他ロック {
         // 注意: プロジェクトフォルダーのロックと同じく、読み書きの権限で開く。追記だけで開くと、Windows でロックの取得が拒まれうる。中身は使わないため、切り詰めない。
         let ファイル = OpenOptions::new().create(true).truncate(false).read(true).write(true).open(パス.ロック().外部の道具へ渡すパス())?;
         match ファイル.try_lock() {
-            Ok(()) => Ok(ランチャーの排他ロックの取得Result::取れた(Self { ファイル, 連絡先のファイル: ランチャーの連絡先::連絡先を保存するファイル(パス) })),
+            Ok(()) => Ok(ランチャーの排他ロックの取得Result::取れた(Self {
+                ファイル,
+                連絡先のファイル: ランチャーの連絡先::連絡先を保存するファイル(パス),
+            })),
             Err(TryLockError::WouldBlock) => Ok(ランチャーの排他ロックの取得Result::別のランチャーが持っている),
             Err(TryLockError::Error(失敗)) => Err(失敗),
         }

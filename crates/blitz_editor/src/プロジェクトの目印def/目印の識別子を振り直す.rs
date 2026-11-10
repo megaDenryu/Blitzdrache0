@@ -3,9 +3,9 @@
 
 use super::プロジェクトの目印のパスの宣言::プロジェクトの目印のパス;
 use super::目印の保存の形def::版ごとの目印の保存の形;
-use super::目印を読み直して置き換える;
 use super::目印の識別子の振り直しwriteError;
-use blitz_editor_core::{プロジェクトの識別子, プロジェクトの見分け};
+use super::目印を読み直して置き換える;
+use blitz_editor_core::{プロジェクトの見分け, プロジェクトの識別子};
 
 pub(super) fn try_write(パス: &プロジェクトの目印のパス, 識別子: プロジェクトの識別子) -> Result<プロジェクトの見分け, 目印の識別子の振り直しwriteError> {
     let 振り直した形 = match 目印を読み直して置き換える::try_read版ごとの形(パス)? {

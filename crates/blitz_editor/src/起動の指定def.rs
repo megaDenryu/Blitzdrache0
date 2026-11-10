@@ -26,10 +26,10 @@ use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::シーンビュー4つのgpu時間の計測def::{シーンビュー4つのGPU時間の計測の計画, 計測フォルダー};
 use crate::プロジェクトの使い始めresultdef::プロジェクトの使い始めResult;
 use crate::人が編集する起動のプロジェクト;
-use crate::機械で確かめる起動のプロジェクト;
-use crate::自動保存の扱いdef::自動保存の扱い;
 use crate::描く回数def::描く回数;
+use crate::機械で確かめる起動のプロジェクト;
 use crate::画面の自動テストdef::{シーンビュー4つの自動テストに要る描画の数, 通しの自動テストフォルダー};
+use crate::自動保存の扱いdef::自動保存の扱い;
 pub(crate) use 画面の自動テストの計画def::画面の自動テストの計画;
 
 #[path = "起動の指定def/画面の自動テストの計画def.rs"]

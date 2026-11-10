@@ -8,8 +8,8 @@ use std::time::Duration;
 
 use blitz_editor_core::プロジェクトの識別子;
 
-use super::前に出す頼みの通信の形def::前に出す頼みの通信の形;
 use super::前に出す返事の通信の形def::{前に出す返事の種類, 前に出す返事の通信の形};
+use super::前に出す頼みの通信の形def::前に出す頼みの通信の形;
 use super::行を読む;
 use crate::前に出す頼みの届け先def::前に出す頼みの届け先;
 
