@@ -1,7 +1,7 @@
 //! エディターの起動エラー: エディターが起動の引数を読み、ウィンドウを開き、シーンビューを作るまでに起こる失敗と、イベントループの失敗。
 
 use blitz_display::アプリのウインドウdef::アプリのウインドウError;
-use blitz_editor_core::ルートの生成Error;
+use blitz_editor_core::{ルートの生成Error, プロジェクトの名前の生成Error};
 use blitz_editor_web_core::道具の登録Error;
 use blitz_math::大域ワールド位置の変換Error;
 use thiserror::Error;
@@ -18,6 +18,8 @@ pub(crate) enum エディターの起動Error {
         #[source]
         理由: std::io::Error,
     },
+    #[error("プロジェクトの名前を作れなかった: {0}")]
+    プロジェクトの名前を作れなかった(#[from] プロジェクトの名前の生成Error),
     #[error("プロジェクトフォルダーを当てられなかった: {0}")]
     プロジェクトフォルダーを当てられなかった(blitz_editor_web_core::プロジェクトフォルダーの書き換えError),
     #[error("起動の引数を読めなかった: {0}")]
