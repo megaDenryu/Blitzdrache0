@@ -8,7 +8,7 @@ use std::time::Instant;
 use super::行のreaderrordef::行のreadError;
 use super::{行の長さの上限, 通信の時間の上限};
 
-/// 接続から改行までの1行をreadする。時間の上限は、1行を読み終えるまでの全体に掛ける通信の時間の上限である。長さの上限は、改行を除いた行の長さの上限である。改行より後ろに届いたバイトは捨てる。
+/// 接続から改行までの1行を読む。時間の上限は、1行を読み終えるまでの全体に掛ける通信の時間の上限である。長さの上限は、改行を除いた行の長さの上限である。改行より後ろに届いたバイトは捨てる。
 pub(super) fn try_read1行(接続: &mut TcpStream) -> Result<Vec<u8>, 行のreadError> {
     let 期限 = Instant::now() + 通信の時間の上限;
     let mut 行 = Vec::new();
