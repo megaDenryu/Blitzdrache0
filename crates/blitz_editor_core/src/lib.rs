@@ -72,6 +72,8 @@ mod プロジェクトフォルダーの実体def;
 mod プロジェクトフォルダーの書き換えerrordef;
 #[path = "使用中のプロジェクトフォルダーdef.rs"]
 mod 使用中のプロジェクトフォルダーdef;
+#[path = "使用中のプロジェクトフォルダーの生成errordef.rs"]
+mod 使用中のプロジェクトフォルダーの生成errordef;
 #[path = "保存した時点def.rs"]
 mod 保存した時点def;
 #[path = "保存できるファイルdef.rs"]

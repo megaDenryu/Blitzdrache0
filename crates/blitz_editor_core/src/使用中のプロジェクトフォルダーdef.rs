@@ -7,7 +7,8 @@ mod 使用中のプロジェクトフォルダーの足場tests;
 use crate::エディターでの使用状況def::エディターでの使用状況;
 use crate::エディターでの使用状況の判定errordef::エディターでの使用状況の判定Error;
 use crate::プロジェクトフォルダーの実体def::プロジェクトフォルダーの実体;
-use crate::{プロジェクトフォルダー, プロジェクトフォルダーの書き換えError, 自動保存の使い方};
+use crate::使用中のプロジェクトフォルダーの生成errordef::使用中のプロジェクトフォルダーの生成Error;
+use crate::{プロジェクトフォルダー, 自動保存の使い方};
 use std::fs::{File, OpenOptions, TryLockError};
 use std::io::ErrorKind;
 use std::time::{Duration, Instant};
@@ -31,20 +32,20 @@ pub struct 使用中のプロジェクトフォルダー {
 
 impl 使用中のプロジェクトフォルダー {
     /// プロジェクトフォルダーを使い始める。自動保存を使う起動なら、排他ロックを2秒まで 50ミリ秒ごとに試し直して取り、取れなければ別のエディターが開いているとして断る。
-    pub fn try_new(プロジェクトフォルダー: プロジェクトフォルダー, 使い方: 自動保存の使い方) -> Result<Self, プロジェクトフォルダーの書き換えError> {
+    pub fn try_new(プロジェクトフォルダー: プロジェクトフォルダー, 使い方: 自動保存の使い方) -> Result<Self, 使用中のプロジェクトフォルダーの生成Error> {
         let ロック = match 使い方 {
             自動保存の使い方::使わない => None,
             自動保存の使い方::使う => {
                 let パス = プロジェクトの自動保存のパス::ルートから組み立てる(プロジェクトフォルダー.ディレクトリ().clone());
                 let 正規化したプロジェクトフォルダー =
-                    プロジェクトフォルダーの実体::try_fromプロジェクトフォルダー(パス.このディレクトリ()).map_err(|失敗| プロジェクトフォルダーの書き換えError::ロックの入出力 { 説明: 失敗.to_string() })?;
+                    プロジェクトフォルダーの実体::try_fromプロジェクトフォルダー(パス.このディレクトリ()).map_err(|失敗| 使用中のプロジェクトフォルダーの生成Error::ロックの入出力 { 説明: 失敗.to_string() })?;
                 let ファイル = OpenOptions::new()
                     .create(true)
                     .truncate(false)
                     .read(true)
                     .write(true)
                     .open(パス.ロック().外部の道具へ渡すパス())
-                    .map_err(|失敗| プロジェクトフォルダーの書き換えError::ロックの入出力 { 説明: 失敗.to_string() })?;
+                    .map_err(|失敗| 使用中のプロジェクトフォルダーの生成Error::ロックの入出力 { 説明: 失敗.to_string() })?;
                 try_ロックを取る(&ファイル)?;
                 Some((ファイル, 正規化したプロジェクトフォルダー))
             }
@@ -88,16 +89,16 @@ impl 使用中のプロジェクトフォルダー {
 }
 
 // 開いたファイルを受け取り、排他ロックを取得する。競合だけは解放の遅れを待ち、それ以外の入出力の失敗はすぐに返す。
-fn try_ロックを取る(ファイル: &File) -> Result<(), プロジェクトフォルダーの書き換えError> {
+fn try_ロックを取る(ファイル: &File) -> Result<(), 使用中のプロジェクトフォルダーの生成Error> {
     let 期限 = Instant::now() + ロックを待つ時間;
     loop {
         match ファイル.try_lock() {
             Ok(()) => return Ok(()),
-            Err(TryLockError::Error(失敗)) => return Err(プロジェクトフォルダーの書き換えError::ロックの入出力 { 説明: 失敗.to_string() }),
+            Err(TryLockError::Error(失敗)) => return Err(使用中のプロジェクトフォルダーの生成Error::ロックの入出力 { 説明: 失敗.to_string() }),
             Err(TryLockError::WouldBlock) => {
                 let 残り = 期限.saturating_duration_since(Instant::now());
                 if 残り.is_zero() {
-                    return Err(プロジェクトフォルダーの書き換えError::別のエディターが開いている);
+                    return Err(使用中のプロジェクトフォルダーの生成Error::別のエディターが開いている);
                 }
                 std::thread::sleep(ロックを試し直す間隔.min(残り));
             }
