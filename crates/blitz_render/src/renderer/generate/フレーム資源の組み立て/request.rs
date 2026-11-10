@@ -15,7 +15,7 @@ use crate::粒子素材def::粒子素材;
 pub(in crate::renderer::generate) struct 生成要求<'a> {
     pub(in crate::renderer::generate) 装置: &'a GPUの装置,
     pub(in crate::renderer::generate) メインのウインドウの描画先: &'a ウインドウの描画先, // 色の形式と最初の寸法を読む
-    pub(in crate::renderer::generate) 転送環境: &'a 転送実行環境,                     // 点光源の影のレイアウトを整え、粒子の材料を送る
+    pub(in crate::renderer::generate) 転送環境: &'a 転送実行環境,                         // 点光源の影のレイアウトを整え、粒子の材料を送る
     pub(in crate::renderer::generate) シェーダー: &'a シェーダー束,
     pub(in crate::renderer::generate) 粒子素材: Option<&'a 粒子素材>,
     pub(in crate::renderer::generate) 生成条件: レンダラーの生成条件,

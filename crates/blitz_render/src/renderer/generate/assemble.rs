@@ -4,8 +4,8 @@
 
 use super::コア資源::コア資源;
 use super::シーンの側に依らない資源def::シーンの側に依らない資源;
-use crate::renderer::レンダラー;
 use crate::renderer::シーンの側def::シーンの側;
+use crate::renderer::レンダラー;
 
 impl コア資源 {
     pub(super) fn intoレンダラー<S: シーンの側>(self, 共通: シーンの側に依らない資源, シーンの側: S) -> レンダラー<S> {
