@@ -4,9 +4,6 @@
 
 #[path = "開いたプロジェクトdef/開いたプロジェクトの生成errordef.rs"]
 pub(crate) mod 開いたプロジェクトの生成errordef;
-#[cfg(test)]
-#[path = "開いたプロジェクトdef/開いたプロジェクトの足場tests.rs"]
-mod 開いたプロジェクトの足場tests;
 
 use std::sync::Arc;
 

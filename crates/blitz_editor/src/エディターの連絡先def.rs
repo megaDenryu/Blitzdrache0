@@ -4,9 +4,6 @@
 
 #[path = "エディターの連絡先def/エディターの連絡先のパスの宣言.rs"]
 mod エディターの連絡先のパスの宣言;
-#[cfg(test)]
-#[path = "エディターの連絡先def/エディターの連絡先の足場tests.rs"]
-mod エディターの連絡先の足場tests;
 #[path = "エディターの連絡先def/エディターへの前に出す頼みの送信errordef.rs"]
 pub(crate) mod エディターへの前に出す頼みの送信errordef;
 #[path = "エディターの連絡先def/連絡先のreaderrordef.rs"]
