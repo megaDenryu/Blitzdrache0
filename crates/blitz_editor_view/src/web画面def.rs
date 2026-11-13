@@ -34,7 +34,7 @@ pub(crate) struct Web画面 {
     表示: Option<Web画面の表示>,                           // 層6がまだ渡していなければ無い
     qr: Option<Result<Rc<QRの升目>, QRの升目の生成Error>>, // ゲートウェイが動いていなければ無い。描画のたびに複製しないよう共有する
     下書き: Option<Web設定の下書き>,                       // 設定を変えられない起動では無い。「設定を当てる」を求めた後は、次の表示まで無い
-    操作list: Vec<Web配信の操作>, // 描画の後に層6へ渡す
+    web配信の操作list: Vec<Web配信の操作>, // 描画の後に層6へ渡す
 }
 
 impl Web画面 {
@@ -44,7 +44,7 @@ impl Web画面 {
             表示: None,
             qr: None,
             下書き: None,
-            操作list: Vec::new(),
+            web配信の操作list: Vec::new(),
         }
     }
 
@@ -71,10 +71,10 @@ impl Web画面 {
                     下書き.範囲を選ぶ(範囲);
                 }
             }
-            Web画面の変更::ブラウザで開くを押した => self.操作list.push(Web配信の操作::ブラウザで開く),
+            Web画面の変更::ブラウザで開くを押した => self.web配信の操作list.push(Web配信の操作::ブラウザで開く),
             Web画面の変更::設定を当てるを押した => {
                 let 操作 = self.設定を当てる操作を作る();
-                self.操作list.extend(操作);
+                self.web配信の操作list.extend(操作);
             }
             Web画面の変更::QRの欄が知らせた => {}
         }
@@ -82,7 +82,7 @@ impl Web画面 {
 
     /// 層6へまだ渡していない操作を、求めた順に渡す。渡した操作は残さない。
     pub(crate) fn 操作を渡す(&mut self) -> Vec<Web配信の操作> {
-        std::mem::take(&mut self.操作list)
+        std::mem::take(&mut self.web配信の操作list)
     }
 
     // 下書きから設定を当てる操作を作り、下書きを手放す。下書きを持たない起動では無い。
