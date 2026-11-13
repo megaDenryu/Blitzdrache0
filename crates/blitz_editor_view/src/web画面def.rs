@@ -34,7 +34,7 @@ pub(crate) struct Web画面 {
     表示: Option<Web画面の表示>,                           // 層6がまだ渡していなければ無い
     qr: Option<Result<Rc<QRの升目>, QRの升目の生成Error>>, // ゲートウェイが動いていなければ無い。描画のたびに複製しないよう共有する
     下書き: Option<Web設定の下書き>,                       // 設定を変えられない起動では無い。「設定を当てる」を求めた後は、次の表示まで無い
-    web配信の操作list: Vec<Web配信の操作>, // 描画の後に層6へ渡す
+    web配信の操作list: Vec<Web配信の操作>,                 // 描画の後に層6へ渡す
 }
 
 impl Web画面 {

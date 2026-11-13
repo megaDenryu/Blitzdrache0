@@ -16,8 +16,8 @@ use blitz_editor_core::{保存の形の版の確認Error, 書き戻した結果,
 use blitz_editor_gateway::{ポートの方式, 待ち受けの設定, 待ち受け範囲};
 use thiserror::Error;
 
-pub(crate) use 画面の設定との変換def::to画面の待ち受け範囲;
 use 待ち受け範囲の設定の保存の形def::{待ち受け範囲の設定の保存の形, 版ごとの待ち受け範囲の設定の保存の形};
+pub(crate) use 画面の設定との変換def::to画面の待ち受け範囲;
 
 /// 待ち受け範囲の設定とは、利用者が選んで保存する、Web ゲートウェイの待ち受け範囲のことである。ゲートウェイへ渡す `待ち受けの設定` は、この範囲にプロジェクトのポートの方式を組んで作る。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

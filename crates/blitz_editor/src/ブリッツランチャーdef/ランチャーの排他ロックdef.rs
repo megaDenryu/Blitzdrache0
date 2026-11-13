@@ -7,8 +7,8 @@ use std::fs::{File, OpenOptions, TryLockError};
 use blitz_design::MResult;
 
 use super::ランチャーの連絡先def::ランチャーの連絡先;
-use blitz_editor_core::エディターの設定のディレクトリのパス;
 use crate::連絡先のファイルdef::{書いた連絡先のファイル, 連絡先のwriteError, 連絡先のファイル};
+use blitz_editor_core::エディターの設定のディレクトリのパス;
 
 /// ランチャーの排他ロックとは、動いているランチャーが持つ、ロックのファイルの排他ロックと、そのランチャーの連絡先を保存するファイルの組のことである。値が消えるとロックを外す。
 pub(super) struct ランチャーの排他ロック {
