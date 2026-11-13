@@ -5,22 +5,22 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::web配信の設定def::Web配信の設定;
 
-/// Web配信が動いている様子とは、ブラウザが開く配信の URL の文と、今効いている待ち受けの文と、希望の待ち受け範囲から代えて起動したときのその理由の文の組のことである。
+/// Web配信が動いている様子とは、ブラウザが開く配信の URL の文と、今効いている待ち受けの文と、希望と違う待ち受けで起動したときのその理由の文の並びの組のことである。理由は、待ち受け範囲を代えたことと、ポート番号を代えたことが同時に起きうるため、並びで持つ。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Web配信が動いている様子 {
     配信のurlの文: String,
     待ち受けの文: String,
-    代えた理由の文: Option<String>, // 希望のまま起動したときは無い
+    代えた理由の文list: Vec<String>, // 希望のまま起動したときは空
 }
 
 impl M不変Data for Web配信が動いている様子 {}
 impl MValueObject for Web配信が動いている様子 {}
 
 impl Web配信が動いている様子 {
-    /// 配信の URL の文と、今効いている待ち受けの文と、代えて起動した理由の文(希望のまま起動したなら無い)から作る。
-    pub fn new(配信のurlの文: String, 待ち受けの文: String, 代えた理由の文: Option<String>) -> Self {
+    /// 配信の URL の文と、今効いている待ち受けの文と、代えて起動した理由の文の並び(希望のまま起動したなら空)から作る。
+    pub fn new(配信のurlの文: String, 待ち受けの文: String, 代えた理由の文list: Vec<String>) -> Self {
         Self {
-            配信のurlの文, 待ち受けの文, 代えた理由の文
+            配信のurlの文, 待ち受けの文, 代えた理由の文list
         }
     }
 
@@ -34,9 +34,9 @@ impl Web配信が動いている様子 {
         &self.待ち受けの文
     }
 
-    /// 希望の待ち受け範囲から代えて起動した理由の文。希望のまま起動したなら無い。
-    pub fn 代えた理由の文(&self) -> Option<&str> {
-        self.代えた理由の文.as_deref()
+    /// 希望と違う待ち受けで起動した理由の文の並び。希望のまま起動したなら空。
+    pub fn 代えた理由の文list(&self) -> &[String] {
+        &self.代えた理由の文list
     }
 }
 

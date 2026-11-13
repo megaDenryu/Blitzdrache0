@@ -30,10 +30,6 @@ impl 設定のファイル {
         }
     }
 
-    pub(super) fn setプロジェクトフォルダー(&mut self, フォルダー: Option<絶対ディレクトリパス>) {
-        self.保存するプロジェクトフォルダー = フォルダー;
-    }
-
     /// 設定のファイルを読み、読んだ結果で書き戻しの可否を決める。保存先が無ければ読まず、既定の設定を返す。
     pub(super) fn try_read(&mut self) -> Result<プロジェクトフォルダーと待ち受けの設定, プロジェクトフォルダーと待ち受けの設定のreadError> {
         let Some(パス) = self.パス().cloned() else {
