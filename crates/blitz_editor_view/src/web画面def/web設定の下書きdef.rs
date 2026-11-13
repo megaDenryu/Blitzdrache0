@@ -25,7 +25,7 @@ impl Web設定の下書き {
 
     /// 下書きを設定にする。
     pub(super) fn to設定(&self) -> Web配信の設定 {
-        Web配信の設定::new(self.範囲)
+        Web配信の設定::from範囲(self.範囲)
     }
 
     /// 待ち受け範囲を選び直す。

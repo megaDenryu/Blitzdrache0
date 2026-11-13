@@ -39,7 +39,7 @@ impl MValueObject for Web配信の設定 {}
 
 impl Web配信の設定 {
     /// 待ち受け範囲から作る。
-    pub fn new(範囲: Web配信の待ち受け範囲) -> Self {
+    pub fn from範囲(範囲: Web配信の待ち受け範囲) -> Self {
         Self { 範囲 }
     }
 

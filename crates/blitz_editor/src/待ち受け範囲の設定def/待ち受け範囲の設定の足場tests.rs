@@ -13,7 +13,7 @@ fn 読む(内容: &str) -> Result<待ち受け範囲の設定, 待ち受け範�
 #[test]
 fn 版2を書いて読むと同じ範囲に戻る() -> Result<(), String> {
     for 範囲 in 全部の範囲 {
-        let 設定 = 待ち受け範囲の設定::new(範囲);
+        let 設定 = 待ち受け範囲の設定::from範囲(範囲);
         let 内容 = 設定.to保存する内容();
         let 版 = serde_json::from_slice::<serde_json::Value>(&内容).map_err(|理由| 理由.to_string())?;
         assert_eq!(版.get("版").and_then(serde_json::Value::as_u64), Some(2), "{範囲:?} を書いた内容の版が2でない");
@@ -33,7 +33,7 @@ fn 版1の内容からプロジェクトフォルダーとポートの方式を�
     ];
     for (内容, 範囲) in 版1の内容と範囲 {
         let 読んだ = 読む(内容).map_err(|理由| format!("版1の内容を読めなかった: {理由}"))?;
-        assert_eq!(読んだ, 待ち受け範囲の設定::new(範囲), "版1の内容 {内容} の範囲が残っていない");
+        assert_eq!(読んだ, 待ち受け範囲の設定::from範囲(範囲), "版1の内容 {内容} の範囲が残っていない");
     }
     Ok(())
 }

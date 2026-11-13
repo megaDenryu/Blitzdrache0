@@ -18,7 +18,7 @@ impl MValueObject for Web配信が動いている様子 {}
 
 impl Web配信が動いている様子 {
     /// 配信の URL の文と、今効いている待ち受けの文と、代えて起動した理由の文の並び(希望のまま起動したなら空)から作る。
-    pub fn new(配信のurlの文: String, 待ち受けの文: String, 代えた理由の文list: Vec<String>) -> Self {
+    pub fn from配信のurlの文と待ち受けの文と代えた理由の文list(配信のurlの文: String, 待ち受けの文: String, 代えた理由の文list: Vec<String>) -> Self {
         Self {
             配信のurlの文, 待ち受けの文, 代えた理由の文list
         }
