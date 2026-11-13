@@ -155,9 +155,7 @@ mod 欄の上に重ねたものdef;
 mod 道具の操作の表示def;
 pub use 道具の操作の表示def::道具の操作の表示;
 
-pub use web画面def::{
-    Web画面の変更, Web画面の求め, Web画面の表示, Web配信が動いている様子, Web配信のポートの方式, Web配信のポートの方式の種類, Web配信のポート番号, Web配信のポート番号の生成Error, Web配信の動き, Web配信の待ち受け範囲, Web配信の操作, Web配信の設定,
-};
+pub use web画面def::{Web画面の変更, Web画面の表示, Web配信が動いている様子, Web配信の動き, Web配信の待ち受け範囲, Web配信の操作, Web配信の設定};
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせ欄def::お知らせ欄;
 pub use ウィンドウの題名def::ウィンドウの題名;

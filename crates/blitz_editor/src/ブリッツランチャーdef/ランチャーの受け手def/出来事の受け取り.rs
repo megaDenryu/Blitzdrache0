@@ -1,9 +1,10 @@
 // winitのトレイト実装を分離する。ランチャー専用の出来事だけを受け、エディターとWeb配信を作らない。
 use super::super::ランチャーのウインドウdef::ランチャーのウインドウ;
+use super::super::ランチャーの利用者の出来事def::ランチャーの利用者の出来事;
 use super::ランチャーの受け手;
 use winit::{application::ApplicationHandler, event::WindowEvent, event_loop::ActiveEventLoop, window::WindowId};
 
-impl ApplicationHandler for ランチャーの受け手 {
+impl ApplicationHandler<ランチャーの利用者の出来事> for ランチャーの受け手 {
     fn resumed(&mut self, イベントループ: &ActiveEventLoop) {
         if self.ウインドウ.is_some() {
             return;
@@ -38,6 +39,17 @@ impl ApplicationHandler for ランチャーの受け手 {
                 Err(理由) => self.失敗して終える(イベントループ, 理由),
             },
             _ => {}
+        }
+    }
+    fn user_event(&mut self, _イベントループ: &ActiveEventLoop, 出来事: ランチャーの利用者の出来事) {
+        // ウインドウを開く前(resumed の前)の出来事は、前に出すウインドウが無いため何もしない。開いたウインドウは前面に出る。
+        let Some(ウインドウ) = self.ウインドウ.as_mut() else { return };
+        match 出来事 {
+            ランチャーの利用者の出来事::前に出すよう頼まれた => ウインドウ.前に出す(),
+            ランチャーの利用者の出来事::開いているエディターへの頼みが終わった(結果) => {
+                self.プロジェクト.on開いているエディターへの頼みが終わった(結果);
+                ウインドウ.再描画を求める();
+            }
         }
     }
     fn about_to_wait(&mut self, イベントループ: &ActiveEventLoop) {

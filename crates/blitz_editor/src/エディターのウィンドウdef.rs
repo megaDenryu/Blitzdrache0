@@ -10,7 +10,7 @@
 
 use std::time::Instant;
 
-use blitz_editor_core::エディターの利用者ごとの設定のパス;
+use blitz_editor_core::{エディターの利用者ごとの設定のパス, プロジェクトの名前};
 use blitz_editor_view::{Web画面の表示, Web配信の操作, ファイルの選び方};
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
@@ -61,12 +61,12 @@ impl エディターのウィンドウ {
         Vec::new()
     }
 
-    /// イベントループが再開を知らせたときに呼ぶ。開く前なら、エディターを開く。ファイルの選び方は、イベントループの受け手が持つものを借り、エディターには複製を渡す。
-    pub(crate) fn on再開(&mut self, イベントループ: &ActiveEventLoop, 選び方: &ファイルの選び方) {
+    /// イベントループが再開を知らせたときに呼ぶ。開く前なら、エディターを開く。ファイルの選び方とプロジェクトの名前は、イベントループの受け手が持つものを借り、エディターには複製を渡す。
+    pub(crate) fn on再開(&mut self, イベントループ: &ActiveEventLoop, 選び方: &ファイルの選び方, プロジェクトの名前: &プロジェクトの名前) {
         let Self::開く前(指定, 保存先) = self else {
             return;
         };
-        match エディター::try_開く(イベントループ, (**指定).clone(), 保存先.clone(), 選び方.clone(), Instant::now()) {
+        match エディター::try_開く(イベントループ, (**指定).clone(), 保存先.clone(), 選び方.clone(), プロジェクトの名前.clone(), Instant::now()) {
             Ok(エディター) => {
                 *self = Self::開いている {
                     エディター: Box::new(エディター),
