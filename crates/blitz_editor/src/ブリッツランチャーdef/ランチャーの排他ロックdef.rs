@@ -11,7 +11,7 @@ use std::fs::{File, OpenOptions, TryLockError};
 use blitz_design::MResult;
 
 use super::ランチャーの連絡先def::ランチャーの連絡先;
-use super::ランチャーを1つにするファイルのパスの宣言::ランチャーを1つにするファイルのパス;
+use blitz_editor_core::エディターの設定のディレクトリのパス;
 use crate::連絡先のファイルdef::{書いた連絡先のファイル, 連絡先のwriteError, 連絡先のファイル};
 
 /// ランチャーの排他ロックとは、動いているランチャーが持つ、ロックのファイルの排他ロックと、そのランチャーの連絡先を保存するファイルの組のことである。値が消えるとロックを外す。
@@ -30,10 +30,10 @@ impl MResult for ランチャーの排他ロックの取得Result {}
 
 impl ランチャーの排他ロック {
     /// ロックのファイルを(無ければディレクトリごと)作って開き、待たずに排他ロックを試す。取れなければ、先に動いているランチャーがあるとして断る。
-    pub(super) fn try_取る(パス: &ランチャーを1つにするファイルのパス) -> std::io::Result<ランチャーの排他ロックの取得Result> {
+    pub(super) fn try_取る(パス: &エディターの設定のディレクトリのパス) -> std::io::Result<ランチャーの排他ロックの取得Result> {
         パス.このディレクトリ().try_ディレクトリを作る()?;
         // 注意: プロジェクトフォルダーのロックと同じく、読み書きの権限で開く。追記だけで開くと、Windows でロックの取得が拒まれうる。中身は使わないため、切り詰めない。
-        let ファイル = OpenOptions::new().create(true).truncate(false).read(true).write(true).open(パス.ロック().外部の道具へ渡すパス())?;
+        let ファイル = OpenOptions::new().create(true).truncate(false).read(true).write(true).open(パス.ブリッツランチャーのロック().外部の道具へ渡すパス())?;
         match ファイル.try_lock() {
             Ok(()) => Ok(ランチャーの排他ロックの取得Result::取れた(Self {
                 ファイル,
