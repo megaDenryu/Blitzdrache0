@@ -22,16 +22,6 @@ impl 占める容量 {
         Self(0)
     }
 
-    /// 上限のように、人が決めたGB単位の値から作る。
-    pub(super) const fn fromギガバイト数(ギガバイト数: u64) -> Self {
-        Self(ギガバイト数.saturating_mul(単位の刻み * 単位の刻み * 単位の刻み))
-    }
-
-    /// 基準と同じか、それより大きいか。
-    pub(super) fn 以上か(self, 基準: Self) -> bool {
-        self.0 >= 基準.0
-    }
-
     /// ディレクトリの下にあるファイルのバイト数を全部足す。辿れないファイルは0として数えず、読み取りの破れを返す。
     pub(super) fn try_ディレクトリを測る(ディレクトリ: &Path) -> Result<Self, 掃除Error> {
         if !ディレクトリ.is_dir() {

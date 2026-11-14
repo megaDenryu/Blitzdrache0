@@ -367,7 +367,7 @@ cargo xtask conform     # 規約適合の機械検査（行数・禁止文字列
 cargo xtask conform-docs  # 文書だけを直したときに効く検査（_doc/ と README.md の節参照の実在）だけを走らせる。ソースを直したときは conform を走らせる
 cargo xtask type-metrics  # 型ごとの宣言の件数（構造体はフィールド数、列挙は枝数）・impl分散ファイル数・メソッド数を多い順に表示（違反判定はしない計測専用）
 cargo xtask smoke       # DoD自動検証: 17ステージの自己操作つき実行 + validation件数 + ピクセル読み戻し判定。標準サンプル(ヘルメットとキツネ。`cargo xtask fetch-assets` で取る)を取得していないときは、ステージを飛ばして成功にせず、走らせる前に未取得の名前を挙げて失敗にする
-cargo xtask clean-build-cache [--dry-run] [--if-large]  # 差分ビルドの中間データ・codexレビュー用のビルドの出力先・作業ツリーごとのビルドの出力先を、実在するものだけ消して解放した容量を1行ずつ表示（--dry-runで消さずに一覧だけ出す。--if-largeを付けると、差分ビルドの中間データは決まった上限を超えているときだけ消す。いま使っている出力先は消さない。消して失うのは次の1回のビルドが差分でなくなることだけ）
+cargo xtask clean-build-cache [--dry-run]  # 差分ビルドの中間データ・codexレビュー用のビルドの出力先・作業ツリーごとのビルドの出力先を、実在するものだけ消して解放した容量を1行ずつ表示（--dry-runで消さずに一覧だけ出す。いま使っている出力先は消さない。消して失うのは次の1回のビルドが差分でなくなることだけ）
 cargo xtask bench       # リリース版固定シーンのベンチマーク（GPU時間 + CPU側フレーム間隔 + GPUメモリ確保統計）
 cargo xtask bench-display-timing  # benchに実表示間隔の計測を追加（計測が描画ループを止めるためbenchの時系列とは比較不可）
 cargo xtask streaming-bench [フレーム数]  # 固定経路のチャンク読込: 予算を十分に取った反復のRAM・VRAM推移（人が読む）と、縮退させた読込・解除順の再現（2回の実行のそれぞれで縮退が起きたことも判定する）
