@@ -86,7 +86,7 @@ egui = "0.32"
 egui-winit = { version = "0.32", default-features = false }
 # 参照: README「利用ライブラリ」sengen_egui の採用審査。エディターの画面を宣言的に組む専用、blitz_editor(エディターの実行ファイル)とblitz_editor_view(エディター基盤の画面)とblitz_chunk_editing_view(チャンク編集の道具の画面)とblitz_timeline_editing_view(タイムライン編集の道具の画面)のみが依存する
 # crates.ioへ未公開のためgit依存であり、rev を固定する。eguiのマイナー版は上の egui と揃える(揃わないとeguiが2つ入る)
-sengen_egui = { git = "https://github.com/megaDenryu/SengenEgui", rev = "1641a192c0c05afd58d2629bb6107db504977153" }
+sengen_egui = { git = "https://github.com/megaDenryu/SengenEgui", rev = "c24d6de5a7af9c35a837dbaaa59b3ea996186405" }
 # 参照: README「利用ライブラリ」rfd の採用審査。OS 標準のファイル選択と確認の画面専用、blitz_editor_view(エディター基盤の画面)のみが依存する(判断19)
 rfd = "0.15"
 # 参照: README「利用ライブラリ」qrcode の採用審査。Web の画面のパネルの QR コードの升目を作る専用、blitz_editor_view(エディター基盤の画面)のみが依存する。既定機能(image と svg)を切り、画像のクレートを引かない
