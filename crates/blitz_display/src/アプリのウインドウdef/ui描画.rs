@@ -27,6 +27,8 @@ mod テクスチャ識別子の変換;
 mod 再描画の要求def;
 #[path = "ui描画/図形一覧の描画データへの変換.rs"]
 mod 図形一覧の描画データへの変換;
+#[path = "ui描画/実行のテクスチャの差分def.rs"]
+mod 実行のテクスチャの差分def;
 #[path = "ui描画/有限の待ち時間def.rs"]
 mod 有限の待ち時間def;
 #[path = "ui描画/点あたり画素数def.rs"]
@@ -43,6 +45,8 @@ mod 画面の描画失敗def;
 mod 論理座標の実数def;
 #[path = "ui描画/論理座標の矩形def.rs"]
 mod 論理座標の矩形def;
+#[path = "ui描画/鏡像def.rs"]
+mod 鏡像def;
 
 pub use uiの描画成果def::UIの描画成果;
 pub use uiを描いた範囲def::{UIが覆う物理画素の矩形, UIを描いた範囲, UIを描いた範囲の計算の有無};
@@ -53,6 +57,7 @@ pub(super) use ui描画の入力と変換def::UI描画の入力と変換;
 pub use ui描画の変換の成果def::UI描画の変換の成果;
 pub use ui描画の変換器def::{UIへ描く画面, UI描画の変換器};
 pub use 再描画の要求def::再描画の要求;
+pub(in crate::アプリのウインドウdef) use 実行のテクスチャの差分def::実行のテクスチャの差分;
 pub use 有限の待ち時間def::{有限の待ち時間, 有限の待ち時間Error};
 pub use 点あたり画素数def::点あたり画素数;
 pub use 物理画素の実数def::物理画素の実数;

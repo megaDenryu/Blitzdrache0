@@ -17,6 +17,7 @@ mod メインでないビューポートの表tests;
 #[path = "メインでないビューポートの表def/開いたビューポートdef.rs"]
 mod 開いたビューポートdef;
 
+use super::super::ui描画::{実行のテクスチャの差分, 点あたり画素数};
 use blitz_render::ウィンドウ寸法;
 use winit::event::WindowEvent;
 use winit::window::WindowId;
@@ -88,7 +89,8 @@ impl メインでないビューポートの表 {
 
     /// 入れ子の実行の出力を受ける。テクスチャの差分は OS のウインドウの有無に関わらず順に残し、OS への出力と図形は OS のウインドウを開いたビューポートの分だけ使う。
     pub(super) fn 入れ子の実行の出力を受ける(&mut self, 識別子: egui::ViewportId, 出力: egui::FullOutput) {
-        self.描いたもの.テクスチャの差分を足す(出力.textures_delta);
+        let 倍率 = 点あたり画素数::from_eguiの実行の倍率(出力.pixels_per_point);
+        self.描いたもの.テクスチャの差分を足す(実行のテクスチャの差分::new(出力.textures_delta, 倍率));
         let Some(開いた) = self.ビューポート.get_mut(&識別子).and_then(メインでないビューポート::開いたmut) else {
             return;
         };
@@ -96,14 +98,13 @@ impl メインでないビューポートの表 {
         self.描いたもの.図形を足す(
             識別子,
             入れ子の描画の図形 {
-                図形: 出力.shapes,
-                点あたり画素数: 出力.pixels_per_point,
+                図形: 出力.shapes, 点あたり画素数: 倍率
             },
         );
     }
 
     /// 入れ子の実行が出したテクスチャの差分を、出した順に引き取る。メインのウインドウの実行の差分より先にレンダラーへ当てる。
-    pub(in crate::アプリのウインドウdef) fn テクスチャの差分を引き取る(&mut self) -> Vec<egui::TexturesDelta> {
+    pub(in crate::アプリのウインドウdef) fn テクスチャの差分を引き取る(&mut self) -> Vec<実行のテクスチャの差分> {
         self.描いたもの.テクスチャの差分を引き取る()
     }
 

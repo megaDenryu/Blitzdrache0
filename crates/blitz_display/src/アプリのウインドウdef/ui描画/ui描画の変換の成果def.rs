@@ -1,3 +1,5 @@
+//! GPU と OS へ渡す UI の変換成果。メインとメインでないビューポートの命令を分けて保持し、OS を持つ入力と変換へ渡す。
+
 use super::super::{UIの描画成果, 再描画の要求, 画面の応答};
 use super::uiテクスチャの更新def::UIテクスチャの更新;
 use super::{UIを描いた範囲, 点あたり画素数, 論理座標の矩形};
@@ -7,6 +9,7 @@ use blitz_render::ウィンドウ寸法;
 // OSへの出力はUIの入力と変換がウィンドウへ反映して取り出し、UIテクスチャの更新はアプリのウインドウがレンダラーへ反映して取り出す。
 pub struct UI描画の変換の成果<操作> {
     pub(super) osへの出力: egui::PlatformOutput,
+    pub(super) メインのウインドウへの命令: Vec<egui::ViewportCommand>,
     pub(super) メインでないビューポートへの命令: egui::ViewportIdMap<Vec<egui::ViewportCommand>>, // 命令の無いビューポートは入れない
     pub(super) テクスチャの更新一覧: Vec<UIテクスチャの更新>,
     pub(super) ui描画データ: blitz_render::UI描画データ,
@@ -17,6 +20,11 @@ pub struct UI描画の変換の成果<操作> {
 }
 
 impl<操作> UI描画の変換の成果<操作> {
+    // OS を持つ層が命令を当てるために取り出す。固定入力の変換では OS を持たず、成果に命令を残す。
+    pub(super) fn メインのウインドウへの命令を引き取る(&mut self) -> Vec<egui::ViewportCommand> {
+        std::mem::take(&mut self.メインのウインドウへの命令)
+    }
+
     // OSへの出力をウィンドウへ反映するために取り出し、成果には空の出力を残す。
     pub(super) fn osへの出力を引き取る(&mut self) -> egui::PlatformOutput {
         std::mem::take(&mut self.osへの出力)
@@ -38,7 +46,7 @@ impl<操作> UI描画の変換の成果<操作> {
         UIの描画成果::new(self.ui描画データ, self.点あたり画素数, self.再描画の要求, self.画面の応答, 範囲)
     }
 
-    /// eguiの差分の順序のまま登録を先、削除を後に並べた更新を観測する。
+    /// 各実行の差分の順序を保った更新と、使われなくなった倍率のアトラスの削除を観測する。
     pub fn テクスチャの更新を見る(&self) -> &[UIテクスチャの更新] {
         &self.テクスチャの更新一覧
     }

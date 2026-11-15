@@ -15,6 +15,16 @@ impl M不変Data for 点あたり画素数 {}
 impl MValueObject for 点あたり画素数 {}
 
 impl 点あたり画素数 {
+    // 正の有限値では、ビット列の一致と egui の OrderedFloat<f32> の一致は同じである。丸めずに倍率別のアトラスの識別子へ写す。
+    pub(super) fn toフォントのアトラスの識別子(self) -> blitz_render::UIテクスチャID {
+        blitz_render::UIテクスチャID::new(u64::from(self.倍率.to_bits()) * 4 + 2)
+    }
+
+    // egui のテッセレーションへ、その実行の倍率を戻す境界。
+    pub(super) fn eguiへ渡す値(self) -> f32 {
+        self.倍率
+    }
+
     /// eguiの実行の出力が持つ`pixels_per_point`から作る。
     ///
     /// 前提: eguiは正の有限の倍率だけを出力する。外れた値はeguiの側の不変条件が破れたことを表す。
