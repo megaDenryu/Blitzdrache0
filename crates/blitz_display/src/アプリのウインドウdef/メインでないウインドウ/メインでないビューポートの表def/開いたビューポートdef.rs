@@ -79,8 +79,8 @@ impl 開いたビューポート {
         self.winit統合.on_window_event(&self.ウインドウ, 出来事).repaint
     }
 
-    /// 積み重ねた設定が変わったときに egui が求めた命令(題名・最小の大きさなど)を、このウインドウへ当てる。
-    pub(in crate::アプリのウインドウdef) fn 設定の命令を当てる(&mut self, 本体: &egui::Context, 命令: Vec<egui::ViewportCommand>) {
+    /// egui がこのウインドウへ求めた命令(積み重ねた設定の変化から出た題名・最小の大きさや、中身を組む関数が送った位置・最大化など)を、このウインドウへ当てる。
+    pub(in crate::アプリのウインドウdef) fn 命令を当てる(&mut self, 本体: &egui::Context, 命令: Vec<egui::ViewportCommand>) {
         if 命令.is_empty() {
             return;
         }
