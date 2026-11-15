@@ -23,8 +23,8 @@ mod テクスチャの補間の変換;
 mod テクスチャミラーdef;
 #[path = "ui描画/再描画の要求def.rs"]
 mod 再描画の要求def;
-#[path = "ui描画/図形一覧の描画データへの変換.rs"]
-mod 図形一覧の描画データへの変換;
+#[path = "ui描画/図形listの描画データへの変換.rs"]
+mod 図形listの描画データへの変換;
 #[path = "ui描画/実行のテクスチャの差分def.rs"]
 mod 実行のテクスチャの差分def;
 #[path = "ui描画/描画用のテクスチャ識別子def.rs"]

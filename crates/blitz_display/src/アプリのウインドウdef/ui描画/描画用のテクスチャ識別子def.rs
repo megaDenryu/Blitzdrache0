@@ -43,7 +43,7 @@ impl 描画用のテクスチャ識別子 {
         let (番号, 系列) = match self.種類 {
             テクスチャKind::共有(egui::TextureId::Managed(番号)) => (番号, 0),
             テクスチャKind::共有(egui::TextureId::User(番号)) => (番号, 1),
-            テクスチャKind::グリフアトラス(倍率) => (u64::from(倍率.eguiへ渡す値().to_bits()), 2),
+            テクスチャKind::グリフアトラス(倍率) => (u64::from(倍率.toビット列()), 2),
         };
         let 値 = 番号.checked_mul(4).and_then(|値| 値.checked_add(系列)).unwrap_or_else(|| panic!("eguiのテクスチャの番号が描画用IDの系列へ収まらない: {番号}"));
         blitz_render::UIテクスチャID::new(値)

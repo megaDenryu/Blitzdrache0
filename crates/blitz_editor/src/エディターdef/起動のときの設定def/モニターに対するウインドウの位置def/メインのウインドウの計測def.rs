@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{拡大率, 物理画素の大きさ, 物理画素の矩形, 縦横の論理画素};
 use winit::dpi::PhysicalSize;
 
-use super::winitの寸法の受け渡し::{to拡大率, to物理画素の大きさ};
+use super::winitの寸法の境界::{to拡大率, to物理画素の大きさ};
 
 /// メインのウインドウの計測とは、メインのウインドウの表示倍率と、その倍率で論理画素に直した枠の余白(外側と中の大きさの差)の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

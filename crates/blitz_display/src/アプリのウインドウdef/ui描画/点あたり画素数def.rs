@@ -21,6 +21,11 @@ impl 点あたり画素数 {
         self.倍率.into_inner()
     }
 
+    // egui のキー(OrderedFloat<f32>)と同じ同一性を持つビット列。描画用の ID の符号化に使う。
+    pub(super) fn toビット列(self) -> u32 {
+        self.倍率.into_inner().to_bits()
+    }
+
     /// eguiの実行の出力が持つ`pixels_per_point`から作る。
     ///
     /// 前提: eguiは正の有限の倍率だけを出力する。外れた値はeguiの側の不変条件が破れたことを表す。

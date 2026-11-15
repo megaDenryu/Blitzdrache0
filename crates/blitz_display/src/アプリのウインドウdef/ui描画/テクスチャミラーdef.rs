@@ -21,23 +21,23 @@ impl テクスチャミラー {
     }
 
     // 全体差分は寸法が同じなら画像を作り直さず、全領域の書き換えにする。
-    fn try_反映して更新を作る(&mut self, 識別子: 描画用のテクスチャ識別子, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, blitz_render::UIテクスチャ素材の生成Error> {
+    fn try_差分を鏡像へ反映して更新を作る(&mut self, 識別子: 描画用のテクスチャ識別子, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, blitz_render::UIテクスチャ素材の生成Error> {
         let パッチ = 画像の部分更新::try_new(差分.image.size(), to_rgba8の画像データ(&差分.image)).unwrap_or_else(|誤り| panic!("eguiの画像の画素数が寸法と合わない(eguiのColorImageの不変条件が破れた): {誤り}"));
         let 書き込み位置 = match (差分.pos, self.鏡像map.get(&識別子)) {
             (Some(位置), Some(_)) => Some(位置),
-            (None, Some(鏡)) if 鏡.寸法() == パッチ.寸法() => Some([0, 0]),
+            (None, Some(対象の鏡像)) if 対象の鏡像.寸法() == パッチ.寸法() => Some([0, 0]),
             _ => None,
         };
         let Some(位置) = 書き込み位置 else {
-            let 鏡 = 鏡像::from全体の画像(パッチ);
-            let 素材 = 鏡.try_uiテクスチャ素材を作る()?;
-            self.鏡像map.insert(識別子, 鏡);
+            let 対象の鏡像 = 鏡像::from全体の画像(パッチ);
+            let 素材 = 対象の鏡像.try_uiテクスチャ素材を作る()?;
+            self.鏡像map.insert(識別子, 対象の鏡像);
             let 補間 = テクスチャの補間の変換::to_uiテクスチャの補間(差分.options);
             return Ok(UIテクスチャの更新::登録(識別子.to_uiテクスチャid(), 素材, 補間));
         };
         let 位置 = 画像の書き込み位置::new(位置);
-        if let Some(鏡) = self.鏡像map.get_mut(&識別子) {
-            鏡.部分を書き込む(位置, &パッチ);
+        if let Some(対象の鏡像) = self.鏡像map.get_mut(&識別子) {
+            対象の鏡像.部分を書き込む(位置, &パッチ);
         }
         let 素材 = パッチ.寸法().try_画素からuiテクスチャ素材を作る(パッチ.into画素())?;
         Ok(UIテクスチャの更新::部分の書き換え(識別子.to_uiテクスチャid(), 位置.to_uiテクスチャの書き込み位置(), 素材))
@@ -50,7 +50,7 @@ impl テクスチャミラー {
             let 倍率 = 実行.倍率();
             for (id, 差分) in &実行.差分().set {
                 let 識別子 = 描画用のテクスチャ識別子::from_eguiの識別子と倍率(*id, 倍率);
-                テクスチャの更新list.push(self.try_反映して更新を作る(識別子, 差分)?);
+                テクスチャの更新list.push(self.try_差分を鏡像へ反映して更新を作る(識別子, 差分)?);
             }
             for id in &実行.差分().free {
                 let 識別子 = 描画用のテクスチャ識別子::from_eguiの識別子と倍率(*id, 倍率);
