@@ -39,7 +39,7 @@ impl 描画用のテクスチャ識別子 {
         }
     }
 
-    pub(super) fn to_uiテクスチャid(&self) -> blitz_render::UIテクスチャID {
+    pub(super) fn to_uiテクスチャid(self) -> blitz_render::UIテクスチャID {
         let (番号, 系列) = match self.種類 {
             テクスチャKind::共有(egui::TextureId::Managed(番号)) => (番号, 0),
             テクスチャKind::共有(egui::TextureId::User(番号)) => (番号, 1),

@@ -5,12 +5,12 @@
 
 #[path = "設定の保存の形def/シーンビューの状態の保存の形def.rs"]
 mod シーンビューの状態の保存の形def;
-#[path = "設定の保存の形def/第4版以前のウインドウの意味.rs"]
-mod 第4版以前のウインドウの意味;
 #[path = "設定の保存の形def/版1の設定の保存の形def.rs"]
 mod 版1の設定の保存の形def;
 #[path = "設定の保存の形def/版2の設定の保存の形def.rs"]
 mod 版2の設定の保存の形def;
+#[path = "設定の保存の形def/第4版以前のウインドウの意味.rs"]
+mod 第4版以前のウインドウの意味;
 
 use blitz_editor_core::{保存の形の版の番号, 読める保存の形の版の範囲};
 use blitz_editor_view::{エディターのパネルの並べ方, パネルの番号};
@@ -19,9 +19,9 @@ use winit::dpi::{PhysicalPosition, PhysicalSize};
 
 use super::{エディターの利用者ごとの設定, メインのウインドウの位置と大きさ, 版確認用の保存の形, 設定から戻す並べ方, 設定の読み込みError};
 use シーンビューの状態の保存の形def::シーンビューの状態の保存の形;
-use 第4版以前のウインドウの意味::with第4版以前の意味のウインドウ;
 use 版1の設定の保存の形def::版1の設定の保存の形;
 use 版2の設定の保存の形def::版2の設定の保存の形;
+use 第4版以前のウインドウの意味::with第4版以前の意味のウインドウ;
 
 /// ゲームビューを含まない並べ方を読むときの版。書くことは無い。
 const 第3版: 保存の形の版の番号 = 保存の形の版の番号::new(3);
@@ -99,7 +99,10 @@ impl 設定の保存の形 {
         match 確認済みの版 {
             第3版 | 第4版 => serde_json::from_slice::<Self>(内容)
                 .map_err(設定の読み込みError::内容を読めなかった)
-                .map(|読んだ| Self { 並べ方: with第4版以前の意味のウインドウ(読んだ.並べ方), ..読んだ })
+                .map(|読んだ| Self {
+                    並べ方: with第4版以前の意味のウインドウ(読んだ.並べ方),
+                    ..読んだ
+                })
                 .and_then(Self::try_into設定),
             第5版 => serde_json::from_slice::<Self>(内容).map_err(設定の読み込みError::内容を読めなかった).and_then(Self::try_into設定),
             版2 => serde_json::from_slice::<版2の設定の保存の形>(内容)
