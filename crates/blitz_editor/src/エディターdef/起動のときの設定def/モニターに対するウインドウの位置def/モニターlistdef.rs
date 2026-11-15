@@ -28,9 +28,9 @@ impl MValueObject for モニターList {}
 
 impl モニターList {
     /// OS が答えたモニターと主のモニターから作る。表示倍率を答えられないモニターは含めない。
-    pub(super) fn fromモニター(OSが答えたモニター: impl Iterator<Item = MonitorHandle>, 主のモニター: Option<MonitorHandle>) -> Self {
+    pub(super) fn fromモニター(osが答えたモニター: impl Iterator<Item = MonitorHandle>, 主のモニター: Option<MonitorHandle>) -> Self {
         Self {
-            モニターの範囲list: OSが答えたモニター.filter_map(|モニター| モニターの範囲::fromモニター(&モニター)).collect(),
+            モニターの範囲list: osが答えたモニター.filter_map(|モニター| モニターの範囲::fromモニター(&モニター)).collect(),
             主のモニターの範囲: 主のモニター.and_then(|モニター| モニターの範囲::fromモニター(&モニター)),
         }
     }
