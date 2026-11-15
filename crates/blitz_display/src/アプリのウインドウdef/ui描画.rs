@@ -21,20 +21,22 @@ mod ui描画の変換器def;
 mod テクスチャの補間の変換;
 #[path = "ui描画/テクスチャミラーdef.rs"]
 mod テクスチャミラーdef;
-#[path = "ui描画/テクスチャ識別子の変換.rs"]
-mod テクスチャ識別子の変換;
 #[path = "ui描画/再描画の要求def.rs"]
 mod 再描画の要求def;
 #[path = "ui描画/図形一覧の描画データへの変換.rs"]
 mod 図形一覧の描画データへの変換;
 #[path = "ui描画/実行のテクスチャの差分def.rs"]
 mod 実行のテクスチャの差分def;
+#[path = "ui描画/描画用のテクスチャ識別子def.rs"]
+mod 描画用のテクスチャ識別子def;
 #[path = "ui描画/有限の待ち時間def.rs"]
 mod 有限の待ち時間def;
 #[path = "ui描画/点あたり画素数def.rs"]
 mod 点あたり画素数def;
 #[path = "ui描画/物理画素の実数def.rs"]
 mod 物理画素の実数def;
+#[path = "ui描画/画像の寸法def.rs"]
+mod 画像の寸法def;
 #[path = "ui描画/画像の部分更新def.rs"]
 mod 画像の部分更新def;
 #[path = "ui描画/画面の応答def.rs"]

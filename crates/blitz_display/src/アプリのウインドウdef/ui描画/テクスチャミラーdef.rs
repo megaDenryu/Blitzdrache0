@@ -1,36 +1,29 @@
-//! eguiのテクスチャの差分を、レンダラーのUIテクスチャの登録・部分の書き換え・削除へ写す。CPU側にテクスチャの全体像を鏡として保持する。
-//! 部分の差分(`pos: Some`)は部分の書き換えのまま渡し、全体へ畳んだ登録へ変えない。登録はレンダラーがテクスチャを作り直し、転送の完了を待つためである。
-//! 寸法の変わらない全体の差分(`pos: None`)も、全体を覆う部分の書き換えとして渡す。見下ろし図の下地の差し替えは、SengenEgui が寸法の同じ差し替えを部分の差分(`pos: Some`)で送るため、部分の差分として届く。
-//! 登録は、eguiがテクスチャごとに指定した補間(拡大と縮小のそれぞれが最近傍か線形か)を運ぶ。部分の書き換えは補間を運ばず、登録のときの補間で描く。
-//! 鏡は描画用の ID ごとに保持する。フォントのアトラスは実行の点あたり画素数ごとに別の ID と鏡を持ち、ほかの画像は全部のウインドウで共有する。
-//! どの実行にも使われなくなった倍率の鏡と画像は削除する。空の差分の実行も使用中の倍率に数えるため、字形の追加が無いときにも画像が残る。
+//! egui の差分を、UI テクスチャの登録・部分の書き換え・削除へ変換する。鏡像map のキーは共有画像か倍率別グリフアトラスかを区別する値である。
+//! 部分の差分と同寸法の全体差分は部分の書き換えにする。登録ではレンダラーが画像を作り直し、転送の完了を待つためである。
+//! 登録は拡大と縮小の補間を運び、部分の書き換えは登録時の補間を使う。使われなくなったグリフアトラスの倍率はキーから調べ、空の差分の実行も使用中に数える。
 
 use std::collections::HashMap;
 
 use super::uiテクスチャの更新def::UIテクスチャの更新;
 use super::テクスチャの補間の変換;
-use super::テクスチャ識別子の変換;
+use super::実行のテクスチャの差分;
+use super::描画用のテクスチャ識別子def::描画用のテクスチャ識別子;
 use super::画像の部分更新def::{画像の書き込み位置, 画像の部分更新};
-use super::鏡像def::{to_u32の画素数, 鏡像};
-use super::{実行のテクスチャの差分, 点あたり画素数};
+use super::鏡像def::鏡像;
 
 pub(super) struct テクスチャミラー {
-    表: HashMap<blitz_render::UIテクスチャID, 鏡像>,
-    フォントの倍率: Vec<点あたり画素数>,
+    鏡像map: HashMap<描画用のテクスチャ識別子, 鏡像>,
 }
 
 impl テクスチャミラー {
     pub(super) fn new() -> Self {
-        Self {
-            表: HashMap::new(),
-            フォントの倍率: Vec::new(),
-        }
+        Self { 鏡像map: HashMap::new() }
     }
 
-    // 差分1件を鏡へ反映し、レンダラーへ送る更新を作る。鏡の寸法と同じ全体の差分と、鏡のある画像への部分の差分は部分の書き換えになり、それ以外は登録になる。
-    fn try_反映して更新を作る(&mut self, 識別子: blitz_render::UIテクスチャID, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, blitz_render::UIテクスチャ素材の生成Error> {
+    // 全体差分は寸法が同じなら画像を作り直さず、全領域の書き換えにする。
+    fn try_反映して更新を作る(&mut self, 識別子: 描画用のテクスチャ識別子, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, blitz_render::UIテクスチャ素材の生成Error> {
         let パッチ = 画像の部分更新::try_new(差分.image.size(), to_rgba8の画像データ(&差分.image)).unwrap_or_else(|誤り| panic!("eguiの画像の画素数が寸法と合わない(eguiのColorImageの不変条件が破れた): {誤り}"));
-        let 書き込み位置 = match (差分.pos, self.表.get(&識別子)) {
+        let 書き込み位置 = match (差分.pos, self.鏡像map.get(&識別子)) {
             (Some(位置), Some(_)) => Some(位置),
             (None, Some(鏡)) if 鏡.寸法() == パッチ.寸法() => Some([0, 0]),
             _ => None,
@@ -38,47 +31,50 @@ impl テクスチャミラー {
         let Some(位置) = 書き込み位置 else {
             let 鏡 = 鏡像::from全体の画像(パッチ);
             let 素材 = 鏡.try_uiテクスチャ素材を作る()?;
-            self.表.insert(識別子, 鏡);
+            self.鏡像map.insert(識別子, 鏡);
             let 補間 = テクスチャの補間の変換::to_uiテクスチャの補間(差分.options);
-            return Ok(UIテクスチャの更新::登録(識別子, 素材, 補間));
+            return Ok(UIテクスチャの更新::登録(識別子.to_uiテクスチャid(), 素材, 補間));
         };
-        if let Some(鏡) = self.表.get_mut(&識別子) {
-            鏡.部分を書き込む(画像の書き込み位置::new(位置), &パッチ);
+        let 位置 = 画像の書き込み位置::new(位置);
+        if let Some(鏡) = self.鏡像map.get_mut(&識別子) {
+            鏡.部分を書き込む(位置, &パッチ);
         }
-        let [幅, 高さ] = パッチ.寸法();
-        let 素材 = blitz_render::UIテクスチャ素材::try_new(to_u32の画素数(幅), to_u32の画素数(高さ), パッチ.into画素())?;
-        let 位置 = blitz_render::UIテクスチャの書き込み位置::new(to_u32の画素数(位置[0]), to_u32の画素数(位置[1]));
-        Ok(UIテクスチャの更新::部分の書き換え(識別子, 位置, 素材))
+        let 素材 = パッチ.寸法().try_画素からuiテクスチャ素材を作る(パッチ.into画素())?;
+        Ok(UIテクスチャの更新::部分の書き換え(識別子.to_uiテクスチャid(), 位置.to_uiテクスチャの書き込み位置(), 素材))
     }
 
-    // 実行順に差分を反映する。同じ倍率のアトラスは同じ鏡を使い、ほかの画像は倍率によらず共有する。
-    pub(super) fn try_実行の差分を反映する(&mut self, 実行の差分: &[実行のテクスチャの差分]) -> Result<Vec<UIテクスチャの更新>, blitz_render::UIテクスチャ素材の生成Error> {
-        let mut 更新の列 = Vec::new();
-        for 実行 in 実行の差分 {
+    // 実行順に差分を反映する。同じ倍率のグリフアトラスは同じ鏡像を使い、ほかの画像は倍率によらず共有する。
+    pub(super) fn try_実行の差分を反映する(&mut self, 実行のテクスチャの差分list: &[実行のテクスチャの差分]) -> Result<Vec<UIテクスチャの更新>, blitz_render::UIテクスチャ素材の生成Error> {
+        let mut テクスチャの更新list = Vec::new();
+        for 実行 in 実行のテクスチャの差分list {
             let 倍率 = 実行.倍率();
             for (id, 差分) in &実行.差分().set {
-                let 識別子 = テクスチャ識別子の変換::to_uiテクスチャid(*id, 倍率);
-                更新の列.push(self.try_反映して更新を作る(識別子, 差分)?);
-                if *id == egui::TextureId::Managed(0) && !self.フォントの倍率.contains(&倍率) {
-                    self.フォントの倍率.push(倍率);
-                }
+                let 識別子 = 描画用のテクスチャ識別子::from_eguiの識別子と倍率(*id, 倍率);
+                テクスチャの更新list.push(self.try_反映して更新を作る(識別子, 差分)?);
             }
             for id in &実行.差分().free {
-                let 識別子 = テクスチャ識別子の変換::to_uiテクスチャid(*id, 倍率);
-                self.表.remove(&識別子);
-                更新の列.push(UIテクスチャの更新::削除(識別子));
+                let 識別子 = 描画用のテクスチャ識別子::from_eguiの識別子と倍率(*id, 倍率);
+                self.鏡像map.remove(&識別子);
+                テクスチャの更新list.push(UIテクスチャの更新::削除(識別子.to_uiテクスチャid()));
             }
         }
-        self.フォントの倍率.retain(|倍率| {
-            if 実行の差分.iter().any(|実行| 実行.倍率() == *倍率) {
-                return true;
-            }
-            let 識別子 = 倍率.toフォントのアトラスの識別子();
-            self.表.remove(&識別子);
-            更新の列.push(UIテクスチャの更新::削除(識別子));
-            false
-        });
-        Ok(更新の列)
+        テクスチャの更新list.extend(self.使われなくなったグリフアトラスを削除する(実行のテクスチャの差分list));
+        Ok(テクスチャの更新list)
+    }
+
+    fn 使われなくなったグリフアトラスを削除する(&mut self, 実行のテクスチャの差分list: &[実行のテクスチャの差分]) -> Vec<UIテクスチャの更新> {
+        let 削除する識別子list: Vec<_> = self
+            .鏡像map
+            .keys()
+            .copied()
+            .filter(|識別子| 識別子.グリフアトラスの倍率().is_some_and(|倍率| !実行のテクスチャの差分list.iter().any(|実行| 実行.倍率() == 倍率)))
+            .collect();
+        let mut テクスチャの更新list = Vec::with_capacity(削除する識別子list.len());
+        for 識別子 in 削除する識別子list {
+            self.鏡像map.remove(&識別子);
+            テクスチャの更新list.push(UIテクスチャの更新::削除(識別子.to_uiテクスチャid()));
+        }
+        テクスチャの更新list
     }
 }
 

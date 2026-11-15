@@ -1,12 +1,12 @@
 //! `egui::ClippedPrimitive`列をblitz_render::UI描画データへ変換する。
 //! `Primitive::Callback`(カスタム描画コールバック)は開発用UIでは使用しないため対象外。
-//! Managed(0) を使う全メッシュ(文字・白い画素・円)は、図形を分割した実行の倍率に対応するフォントのアトラスを参照する。
+//! Managed(0) を使う全メッシュ(文字・白い画素・円)は、図形を分割した実行の倍率に対応するグリフアトラスを参照する。
 
-use super::テクスチャ識別子の変換;
+use super::描画用のテクスチャ識別子def::描画用のテクスチャ識別子;
 use super::{点あたり画素数, 論理座標の実数, 論理座標の矩形};
 
-pub(super) fn to_ui描画データ(一覧: &[egui::ClippedPrimitive], 倍率: 点あたり画素数) -> blitz_render::UI描画データ {
-    let メッシュ一覧 = 一覧.iter().filter_map(|項目| toメッシュ(項目, 倍率)).collect();
+pub(super) fn to_ui描画データ(図形list: &[egui::ClippedPrimitive], 倍率: 点あたり画素数) -> blitz_render::UI描画データ {
+    let メッシュ一覧 = 図形list.iter().filter_map(|項目| toメッシュ(項目, 倍率)).collect();
     blitz_render::UI描画データ { メッシュ一覧 }
 }
 
@@ -31,7 +31,7 @@ fn toメッシュ(項目: &egui::ClippedPrimitive, 倍率: 点あたり画素数
     Some(blitz_render::UIメッシュ {
         頂点一覧,
         インデックス一覧: mesh.indices.clone(),
-        テクスチャ識別子: テクスチャ識別子の変換::to_uiテクスチャid(mesh.texture_id, 倍率),
+        テクスチャ識別子: 描画用のテクスチャ識別子::from_eguiの識別子と倍率(mesh.texture_id, 倍率).to_uiテクスチャid(),
         シザー矩形px: クリップ矩形.to_uiシザー矩形px(倍率),
     })
 }

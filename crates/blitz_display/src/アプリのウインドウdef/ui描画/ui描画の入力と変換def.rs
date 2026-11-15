@@ -1,6 +1,6 @@
 //! UI描画の入力と変換: メインのウインドウの egui-winit の状態と、egui へ渡すメインのウインドウの位置と大きさの情報と、UI描画の変換器を持ち、メインのウインドウの出来事を egui の入力へ書き留め、全部のビューポートの情報を入れた入力で画面を描いて変換する型。
 //! メインでないビューポートの入れ子の実行は画面の描画の途中で起きるため、その実行が出したテクスチャの差分は、メインのウインドウの実行の差分より先に変換する。
-//! メインのウインドウ宛ての命令は、そのウインドウとメインの情報へ当てる。画面の写しと切り取り・写し・貼り付けの求めは、受け取る先が無いため捨てる。Close はメインの情報にイベントを積み、次の入力へ渡す。
+//! メインのウインドウ宛ての命令は、そのウインドウとメインの情報へ当てる。スクリーンショットと切り取り・コピー・貼り付けの求めは、受け取る先が無いため捨てる。Close はメインの情報にイベントを積み、次の入力へ渡す。
 
 use super::{UIへ描く画面, UIを描いた範囲の計算の有無, UIイベントの応答, UI入力の扱い, UI描画の変換の成果, UI描画の変換器, 点あたり画素数};
 use std::cell::RefCell;
@@ -63,7 +63,7 @@ impl UI描画の入力と変換 {
         let mut 包んだ画面 = 表の始めを知らせる画面 { 画面, 表 };
         let mut 成果 = self.変換器.try_入れ子の差分と画面を描いて変換する(&mut 包んだ画面, 入力, || 表.borrow_mut().テクスチャの差分を引き取る())?;
         self.winit統合.handle_platform_output(&self.ウィンドウ, 成果.osへの出力を引き取る());
-        egui_winit::process_viewport_commands(self.winit統合.egui_ctx(), &mut self.メインの情報, 成果.メインのウインドウへの命令を引き取る(), &self.ウィンドウ, &mut egui::ahash::HashSet::default());
+        egui_winit::process_viewport_commands(self.winit統合.egui_ctx(), &mut self.メインの情報, 成果.takeメインのウインドウへの命令list(), &self.ウィンドウ, &mut egui::ahash::HashSet::default());
         表.borrow_mut().命令を渡す(self.winit統合.egui_ctx(), 成果.メインでないビューポートへの命令を引き取る());
         Ok(成果)
     }

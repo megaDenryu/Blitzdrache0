@@ -1,3 +1,6 @@
+//! 部分画像の画素と寸法、および画像内の書き込み位置を保持する。寸法と位置は、それぞれの型がレンダラーへ渡す値へ変換する。
+
+use super::画像の寸法def::画像の寸法;
 use blitz_design::M不変Data;
 
 // eguiの画像内の画素で表す書き込み位置。ウィンドウの座標とは別の値である。
@@ -16,13 +19,18 @@ impl 画像の書き込み位置 {
     pub(super) fn 位置(&self) -> [usize; 2] {
         self.位置
     }
+
+    pub(super) fn to_uiテクスチャの書き込み位置(self) -> blitz_render::UIテクスチャの書き込み位置 {
+        let [横, 縦] = self.位置.map(|値| u32::try_from(値).unwrap_or_else(|_| panic!("UIテクスチャの書き込み位置がu32に収まらない: {値}")));
+        blitz_render::UIテクスチャの書き込み位置::new(横, 縦)
+    }
 }
 
 // 部分更新する画像の寸法と画素を所有する。変換済みの画素を移して受け取り、画素を余分に複製しない。
 // 注意: CloneはM不変Dataの上位トレイトが要求するため導出している。この部分木の中で複製する箇所は無い。
 #[derive(Clone)]
 pub(super) struct 画像の部分更新 {
-    寸法: [usize; 2],
+    寸法: 画像の寸法,
     rgba8: Vec<u8>,
 }
 
@@ -41,10 +49,13 @@ impl 画像の部分更新 {
         if 期待する長さ != Some(rgba8.len()) {
             return Err(画像の部分更新Error::画素の長さが寸法と合わない { 寸法, 実際の長さ: rgba8.len() });
         }
-        Ok(Self { 寸法, rgba8 })
+        Ok(Self {
+            寸法: 画像の寸法::from_eguiの寸法(寸法),
+            rgba8,
+        })
     }
 
-    pub(super) fn 寸法(&self) -> [usize; 2] {
+    pub(super) fn 寸法(&self) -> 画像の寸法 {
         self.寸法
     }
 
