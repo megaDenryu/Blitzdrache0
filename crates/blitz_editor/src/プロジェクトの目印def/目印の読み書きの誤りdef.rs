@@ -1,7 +1,7 @@
-//! 目印の入出力の失敗を、無い・壊れている・版が読めない、保存できないに分ける型。
+//! 目印の入出力の失敗を、無い・壊れている・バージョンが違う、保存できないに分ける型。
 
 use super::プロジェクトの名前の生成Error;
-use blitz_editor_core::{プロジェクトの識別子の生成Error, 保存の形の版の確認Error};
+use blitz_editor_core::{プロジェクトの識別子の生成Error, 保存の形のバージョンの確認Error};
 
 /// 目印のreadErrorとは、プロジェクトの目印を読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
@@ -16,8 +16,8 @@ pub(crate) enum 目印のreadError {
     名前が使えない(#[from] プロジェクトの名前の生成Error),
     #[error("プロジェクト.blitzproject の識別子が使えない: {0}")]
     識別子が使えない(#[from] プロジェクトの識別子の生成Error),
-    #[error("プロジェクト.blitzproject の版を読めない: {0}")]
-    版が読める範囲外(#[from] 保存の形の版の確認Error),
+    #[error("プロジェクト.blitzproject のバージョンを読めない: {0}")]
+    バージョンが違う(#[from] 保存の形のバージョンの確認Error),
 }
 
 /// 目印のwriteErrorとは、目印を新しく保存できなかった理由のことである。
