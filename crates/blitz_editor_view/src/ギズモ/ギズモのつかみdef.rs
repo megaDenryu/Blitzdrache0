@@ -4,11 +4,10 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「ギズモ」の6。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::ギズモの操作Kind;
 use blitz_math::{try_to単精度の無次元量, メートル, ラジアン};
 
 use super::{ギズモの原点と取っ手の長さ, ギズモの取っ手, ギズモの図形, ギズモの移り};
-use crate::視線の光線;
+use crate::{ギズモの操作Kind, 視線の光線};
 
 /// 光線が軸の直線か輪の面と平行とみなす、向きの積の下限。これ未満の光線では軸の上の位置も輪の上の角度も不安定になる。
 const 平行とみなす限界: f64 = 1.0e-6;

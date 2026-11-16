@@ -3,10 +3,11 @@
 //! 注意: `macro_rules!` の本体と規則の展開を角括弧で囲む。`cargo xtask conform` の検査は波括弧の入れ子で項目の位置を数えるため、層5のコアの種類の一覧のマクロと同じ書き方にそろえる。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「種類ごとの配置情報格納先と拡張」の4と「ギズモ」の3。
 
-use blitz_chunk_editing_core::選んでいる配置情報のTransform;
-use blitz_editor_view::ギズモの操作Kind;
+use blitz_chunk_editing_core::{配置情報のTransform, 選んでいる配置情報のTransform};
+use blitz_editor_core::座標軸;
+use blitz_editor_view::{ギズモの取っ手, ギズモの操作Kind, ギズモの移り};
 
-use super::{ギズモの取っ手, ギズモの移り};
+use super::{ギズモで回せる回転, ギズモで変えられる大きさ, 配置情報のTransformへ当てられるギズモの移り};
 
 /// ギズモで動かせる選んでいる配置情報のTransformとは、ギズモの操作の種類の取っ手の並びと、移りを当てた新しいTransformを答える、選んでいる配置情報のTransformのことである。
 pub trait ギズモで動かせる選んでいる配置情報のTransform: Sized {
@@ -23,7 +24,7 @@ macro_rules! ギズモで動かせる選んでいる配置情報のtransformを�
         impl ギズモで動かせる選んでいる配置情報のTransform for 選んでいる配置情報のTransform {
             fn calcギズモの取っ手の並び(&self, 種類: ギズモの操作Kind) -> Vec<ギズモの取っ手> {
                 match self {
-                    $(Self::$種類(_, transform) => ギズモの取っ手::calc取っ手の並び(種類, transform),)+
+                    $(Self::$種類(_, transform) => calc取っ手の並び(種類, transform),)+
                 }
             }
 
@@ -37,3 +38,13 @@ macro_rules! ギズモで動かせる選んでいる配置情報のtransformを�
 ];
 
 blitz_chunk_editing_core::配置情報の種類の一覧を渡す!(ギズモで動かせる選んでいる配置情報のtransformを実装する);
+
+// Transformの回転と大きさの型が決める、ギズモの操作の種類の取っ手の並び。動かすは3つの軸の矢印、回すは回転の型の輪、大きさを変えるは大きさの型の線である。
+fn calc取っ手の並び<回転: ギズモで回せる回転, 大きさ: ギズモで変えられる大きさ>(種類: ギズモの操作Kind, transform: &配置情報のTransform<回転, 大きさ>) -> Vec<ギズモの取っ手> {
+    let 軸の並び: &[座標軸] = match 種類 {
+        ギズモの操作Kind::動かす => &座標軸::全部,
+        ギズモの操作Kind::回す => transform.回転().輪の軸の並び(),
+        ギズモの操作Kind::大きさを変える => transform.大きさ().線の軸の並び(),
+    };
+    軸の並び.iter().map(|軸| ギズモの取っ手::new(種類, *軸)).collect()
+}
