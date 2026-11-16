@@ -540,6 +540,8 @@ dependencies = [
  "blitz_game_host",
  "blitz_log",
  "blitz_math",
+ "blitz_model_editing_core",
+ "blitz_model_editing_view",
  "blitz_render",
  "blitz_running_world",
  "blitz_scene_conversion",
@@ -738,6 +740,34 @@ name = "blitz_math"
 version = "0.1.0"
 dependencies = [
  "glam",
+]
+
+[[package]]
+name = "blitz_model_editing_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_math",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_model_editing_view"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_editor_view",
+ "blitz_engine",
+ "blitz_math",
+ "blitz_model_editing_core",
+ "blitz_render",
+ "blitz_scene_conversion",
+ "sengen_egui",
+ "thiserror 2.0.19",
 ]
 
 [[package]]
