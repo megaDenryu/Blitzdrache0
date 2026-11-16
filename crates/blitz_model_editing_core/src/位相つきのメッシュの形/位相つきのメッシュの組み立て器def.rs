@@ -36,33 +36,33 @@ impl 位相つきのメッシュの組み立て器 {
 
     /// 不変条件を確かめて、メッシュを完成させる。
     pub fn try_組み上げる(self) -> Result<位相つきのメッシュ, 位相つきのメッシュの生成Error> {
-        let 番号Map = self.try_頂点の番号Mapを作る()?;
+        let 番号map = self.try_頂点の番号mapを作る()?;
         let mut 現れた面set = HashSet::new();
         let mut 面list = Vec::with_capacity(self.組み立て中の面list.len());
         for 組み立て中 in self.組み立て中の面list {
             if !現れた面set.insert(組み立て中.識別子.clone()) {
                 return Err(位相つきのメッシュの生成Error::面の識別子が重なった { 識別子: 組み立て中.識別子 });
             }
-            let 角list = try_to角の番号list(&組み立て中, &番号Map)?;
+            let 角list = try_to角の番号list(&組み立て中, &番号map)?;
             面list.push(メッシュの面::from識別子と角(組み立て中.識別子, 角list));
         }
         Ok(位相つきのメッシュ::from検めた頂点と面(self.頂点list, 面list))
     }
 
     // 頂点の識別子から頂点の番号を引く Map を作る。同じ識別子の頂点が2つあれば拒む。
-    fn try_頂点の番号Mapを作る(&self) -> Result<HashMap<頂点の識別子, 頂点の番号>, 位相つきのメッシュの生成Error> {
-        let mut 番号Map = HashMap::with_capacity(self.頂点list.len());
+    fn try_頂点の番号mapを作る(&self) -> Result<HashMap<頂点の識別子, 頂点の番号>, 位相つきのメッシュの生成Error> {
+        let mut 番号map = HashMap::with_capacity(self.頂点list.len());
         for (添字, 頂点) in self.頂点list.iter().enumerate() {
-            if 番号Map.insert(頂点.識別子().clone(), 頂点の番号::from添字(添字)).is_some() {
+            if 番号map.insert(頂点.識別子().clone(), 頂点の番号::from添字(添字)).is_some() {
                 return Err(位相つきのメッシュの生成Error::頂点の識別子が重なった { 識別子: 頂点.識別子().clone() });
             }
         }
-        Ok(番号Map)
+        Ok(番号map)
     }
 }
 
 // 面の角を頂点の番号へ引く。角が3つに満たないか、頂点が実在しないか、同じ頂点を2回使うなら拒む。
-fn try_to角の番号list(面: &組み立て中の面, 番号Map: &HashMap<頂点の識別子, 頂点の番号>) -> Result<Vec<頂点の番号>, 位相つきのメッシュの生成Error> {
+fn try_to角の番号list(面: &組み立て中の面, 番号map: &HashMap<頂点の識別子, 頂点の番号>) -> Result<Vec<頂点の番号>, 位相つきのメッシュの生成Error> {
     if 面.角の頂点list.len() < 3 {
         return Err(位相つきのメッシュの生成Error::面の角が3つに満たない {
             面: 面.識別子.clone(),
@@ -72,7 +72,7 @@ fn try_to角の番号list(面: &組み立て中の面, 番号Map: &HashMap<頂�
     let mut 使った頂点set = HashSet::new();
     let mut 角list = Vec::with_capacity(面.角の頂点list.len());
     for 頂点 in &面.角の頂点list {
-        let Some(番号) = 番号Map.get(頂点) else {
+        let Some(番号) = 番号map.get(頂点) else {
             return Err(位相つきのメッシュの生成Error::面が実在しない頂点を指している {
                 面: 面.識別子.clone(), 頂点: 頂点.clone()
             });
