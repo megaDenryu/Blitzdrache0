@@ -42,7 +42,7 @@ impl MValueObject for 開くファイルKind {}
 
 impl 開くファイルKind {
     /// この種類のファイルを映すパネルの番号。世界のファイルは、ファイルを映すパネルが映さないため無い。
-    pub fn ファイルを映すパネルの番号(self) -> Option<ファイルを映すパネルの番号> {
+    pub fn intoファイルを映すパネルの番号(self) -> Option<ファイルを映すパネルの番号> {
         match self {
             Self::世界のファイル => None,
             Self::タイムラインのファイル => Some(ファイルを映すパネルの番号::タイムライン),
