@@ -4,6 +4,7 @@
 
 use std::fmt;
 use std::marker::PhantomData;
+use std::ops::Add;
 
 use glam::Vec3;
 
@@ -32,6 +33,15 @@ impl<空間種: 空間> 面積ベクトル<空間種> {
 
     pub(crate) fn from内部(内部: Vec3) -> Self {
         Self { 内部, _空間: PhantomData }
+    }
+}
+
+/// 面積ベクトルどうしの和。同じ平面に張る面積ベクトルを足すと符号付きの面積の和になり、多角形の面積ベクトルを三角形の面積ベクトルの和として求められる。
+impl<空間種: 空間> Add for 面積ベクトル<空間種> {
+    type Output = Self;
+
+    fn add(self, 右辺: Self) -> Self {
+        Self::from内部(self.内部 + 右辺.内部)
     }
 }
 
