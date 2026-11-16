@@ -3,8 +3,8 @@
 //! 書き換えを適用すると、逆の書き換えが得られる。取り消しは逆の書き換えを当てるだけであり、コマンドの種類を知らない。
 //! 参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md` の判断A4・A6。
 
-#[path = "モデルのコマンド/モデルCommanddef.rs"]
-mod モデルCommanddef;
+#[path = "モデルのコマンド/モデルcommanddef.rs"]
+mod モデルcommanddef;
 #[path = "モデルのコマンド/モデルのコマンドの確認errordef.rs"]
 mod モデルのコマンドの確認errordef;
 #[path = "モデルのコマンド/層の積み重ねのコマンドの確認.rs"]
@@ -12,6 +12,6 @@ mod 層の積み重ねのコマンドの確認;
 #[path = "モデルのコマンド/積み重ねの書き換えdef.rs"]
 mod 積み重ねの書き換えdef;
 
-pub use モデルCommanddef::モデルCommand;
+pub use モデルcommanddef::モデルCommand;
 pub use モデルのコマンドの確認errordef::モデルのコマンドの確認Error;
 pub use 積み重ねの書き換えdef::積み重ねの書き換え;

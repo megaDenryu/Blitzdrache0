@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{操作の層の位置, 層の識別子};
+use crate::{層の識別子, 操作の層の位置};
 
 /// モデルのコマンドの確認Errorとは、モデルCommandを今の層の積み重ねへ適用できない理由のことである。確認に落ちたコマンドは積み重ねを変えない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]

@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{元の要素, 要素を作った者, 箱の頂点の位置, 頂点の由来, 頂点の役};
+use crate::{元の要素, 箱の頂点の位置, 要素を作った者, 頂点の役, 頂点の由来};
 
 /// 頂点の識別子とは、頂点を、作った者・元の要素の並び・役の組(由来)で指す値のことである。面の識別子とは別の型であり、取り違えを型が止める。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]

@@ -8,25 +8,25 @@ mod 元の要素def;
 mod 要素を作った者def;
 #[path = "要素の識別子/辺の両端def.rs"]
 mod 辺の両端def;
-#[path = "要素の識別子/面の由来def.rs"]
-mod 面の由来def;
 #[path = "要素の識別子/面の役def.rs"]
 mod 面の役def;
+#[path = "要素の識別子/面の由来def.rs"]
+mod 面の由来def;
 #[path = "要素の識別子/面の識別子def.rs"]
 mod 面の識別子def;
-#[path = "要素の識別子/頂点の由来def.rs"]
-mod 頂点の由来def;
 #[path = "要素の識別子/頂点の役def.rs"]
 mod 頂点の役def;
+#[path = "要素の識別子/頂点の由来def.rs"]
+mod 頂点の由来def;
 #[path = "要素の識別子/頂点の識別子def.rs"]
 mod 頂点の識別子def;
 
 pub use 元の要素def::元の要素;
 pub use 要素を作った者def::要素を作った者;
 pub use 辺の両端def::辺の両端;
-pub use 面の由来def::面の由来;
 pub use 面の役def::面の役;
+pub use 面の由来def::面の由来;
 pub use 面の識別子def::面の識別子;
-pub use 頂点の由来def::頂点の由来;
 pub use 頂点の役def::頂点の役;
+pub use 頂点の由来def::頂点の由来;
 pub use 頂点の識別子def::頂点の識別子;

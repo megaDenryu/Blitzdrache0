@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::{モデルの値の確認Error, 操作の層の中身素データ};
-use crate::{操作の層, 層の識別子};
+use crate::{層の識別子, 操作の層};
 
 #[derive(Serialize, Deserialize)]
 pub(super) struct 操作の層素データ {
@@ -13,7 +13,10 @@ pub(super) struct 操作の層素データ {
 
 impl 操作の層素データ {
     pub(super) fn from操作の層(層: &操作の層) -> Self {
-        Self { 識別子: 層.識別子().番号(), 中身: 操作の層の中身素データ::from操作の層の中身(層.中身()) }
+        Self {
+            識別子: 層.識別子().番号(),
+            中身: 操作の層の中身素データ::from操作の層の中身(層.中身()),
+        }
     }
 
     pub(super) fn try_into操作の層(self) -> Result<操作の層, モデルの値の確認Error> {

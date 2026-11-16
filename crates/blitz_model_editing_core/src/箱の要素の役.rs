@@ -5,15 +5,15 @@
 mod 既約分数def;
 #[path = "箱の要素の役/既約分数の区間def.rs"]
 mod 既約分数の区間def;
-#[path = "箱の要素の役/箱の頂点の位置def.rs"]
-mod 箱の頂点の位置def;
-#[path = "箱の要素の役/箱の面の向きdef.rs"]
-mod 箱の面の向きdef;
 #[path = "箱の要素の役/箱の面の升目def.rs"]
 mod 箱の面の升目def;
+#[path = "箱の要素の役/箱の面の向きdef.rs"]
+mod 箱の面の向きdef;
+#[path = "箱の要素の役/箱の頂点の位置def.rs"]
+mod 箱の頂点の位置def;
 
 pub use 既約分数def::既約分数;
 pub use 既約分数の区間def::既約分数の区間;
-pub use 箱の頂点の位置def::箱の頂点の位置;
-pub use 箱の面の向きdef::箱の面の向き;
 pub use 箱の面の升目def::箱の面の升目;
+pub use 箱の面の向きdef::箱の面の向き;
+pub use 箱の頂点の位置def::箱の頂点の位置;

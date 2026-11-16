@@ -5,7 +5,7 @@ use std::num::NonZeroU8;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
-use crate::{箱の寸法の材料, 箱の寸法の項目, 箱の寸法の生成Error};
+use crate::{箱の寸法の材料, 箱の寸法の生成Error, 箱の寸法の項目};
 
 const 長さの上限: メートル = メートル::new(10000.0);
 const 分割数の上限: u8 = 64;
@@ -29,7 +29,14 @@ impl MValueObject for 箱の寸法 {}
 impl Default for 箱の寸法 {
     fn default() -> Self {
         let 一メートル = メートル::new(1.0);
-        Self { 幅: 一メートル, 奥行き: 一メートル, 高さ: 一メートル, 幅の分割数: NonZeroU8::MIN, 奥行きの分割数: NonZeroU8::MIN, 高さの分割数: NonZeroU8::MIN }
+        Self {
+            幅: 一メートル,
+            奥行き: 一メートル,
+            高さ: 一メートル,
+            幅の分割数: NonZeroU8::MIN,
+            奥行きの分割数: NonZeroU8::MIN,
+            高さの分割数: NonZeroU8::MIN,
+        }
     }
 }
 

@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{操作の層の中身, 層の識別子};
+use crate::{層の識別子, 操作の層の中身};
 
 /// 操作の層とは、層の識別子と、下の層の結果へ当てる操作の層の中身の組のことである。識別子が積み重ねの中で重ならないことは、積み重ねが守る。
 #[derive(Debug, Clone, PartialEq)]
