@@ -7,7 +7,7 @@ use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルの操作Result;
 
-use super::パネルの層::{ファイルを映す結果Result, ファイルを映すパネルの変更を当てた結果};
+use super::パネルの層::{ファイルを映すパネルの変更を当てた結果, ファイルを映す結果Result};
 use super::世界のファイルの編集def::お知らせ欄へ知らせたファイルの操作の結果;
 use super::道具の層::道具の操作Result;
 use super::部品が求める後始末def::部品が求める後始末;

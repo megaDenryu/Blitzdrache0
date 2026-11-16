@@ -74,14 +74,12 @@ fn try_to角の番号list(対象の面: &面の識別子, 角の頂点list: &[�
     for 頂点 in 角の頂点list {
         let Some(番号) = 番号map.get(頂点) else {
             return Err(位相つきのメッシュの生成Error::面が実在しない頂点を指している {
-                面: 対象の面.clone(),
-                頂点: 頂点.clone(),
+                面: 対象の面.clone(), 頂点: 頂点.clone()
             });
         };
         if !使った頂点set.insert(*番号) {
             return Err(位相つきのメッシュの生成Error::面が同じ頂点を2回使っている {
-                面: 対象の面.clone(),
-                頂点: 頂点.clone(),
+                面: 対象の面.clone(), 頂点: 頂点.clone()
             });
         }
         角list.push(*番号);

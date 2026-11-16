@@ -3,11 +3,11 @@
 //! 欄の識別子は層の識別子を含む(`形の層の欄::鏡に写す`)ため、欄の記述を作るときに、どの層の欄かを受け取る。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{インスペクターの欄, 座標軸, 欄の数値, 欄の値, 欄の見出し, 欄の選択肢};
+use blitz_editor_core::{インスペクターの欄, 座標軸, 欄の値, 欄の数値, 欄の見出し, 欄の選択肢};
 use blitz_model_editing_core::{層の識別子, 鏡に写す設定};
 
-use crate::欄の値の変換::{try_to座標軸, try_to長さ};
 use crate::形の層の欄def::形の層の欄;
+use crate::欄の値の変換::{try_to座標軸, try_to長さ};
 use crate::欄の確定errordef::欄の確定Error;
 
 /// 鏡に写す項目とは、鏡に写す設定の欄1つ分の区別(軸・面の位置)のことである。
@@ -51,10 +51,7 @@ impl 鏡に写す項目 {
     // 鏡に写す設定のこの項目の今の値を、欄の値にする。軸は X・Y・Z から選ぶ選択肢にする。
     fn 欄の今の値(self, 設定: &鏡に写す設定) -> 欄の値 {
         match self {
-            Self::軸 => 欄の値::選択肢(欄の選択肢::from今の名前と選べる名前list(
-                設定.軸().表記().to_owned(),
-                座標軸::全部.iter().map(|軸| 軸.表記().to_owned()).collect(),
-            )),
+            Self::軸 => 欄の値::選択肢(欄の選択肢::from今の名前と選べる名前list(設定.軸().表記().to_owned(), 座標軸::全部.iter().map(|軸| 軸.表記().to_owned()).collect())),
             Self::面の位置 => 欄の値::メートル(欄の数値::new(f64::from(設定.面の位置().値()))),
         }
     }

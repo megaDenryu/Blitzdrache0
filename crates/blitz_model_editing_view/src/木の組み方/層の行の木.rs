@@ -7,8 +7,8 @@ use blitz_editor_view::ファイルを映すパネルの操作;
 use sengen_egui::{ノード, 縦スクロール, 論理画素, 選択ボタン};
 
 use crate::層の行def::層の行;
-use crate::形の層の一覧の描画材料def::映しているモデルの描画材料;
 use crate::形の層の一覧のパネルの変更def::形の層の一覧のパネルの変更;
+use crate::形の層の一覧の描画材料def::映しているモデルの描画材料;
 use crate::選んだ層def::選んだ層;
 
 impl 映しているモデルの描画材料 {

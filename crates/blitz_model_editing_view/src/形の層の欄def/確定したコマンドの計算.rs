@@ -4,7 +4,7 @@
 
 use blitz_design::MEntity;
 use blitz_editor_core::欄の値;
-use blitz_model_editing_core::{モデルCommand, 元の形の層, 操作の層の中身, 単独の操作};
+use blitz_model_editing_core::{モデルCommand, 元の形の層, 単独の操作, 操作の層の中身};
 
 use super::形の層の欄;
 use crate::映しているファイルdef::映しているファイル;
@@ -17,7 +17,9 @@ impl 形の層の欄 {
             Self::箱(項目) => {
                 let 元の形の層::箱(寸法) = ファイル.積み重ね().元の形の層();
                 let 新しい寸法 = 項目.try_calc置き換えた寸法(寸法, 新しい値)?;
-                Ok((新しい寸法 != *寸法).then(|| モデルCommand::元の形の層を変える { 元の形の層: 元の形の層::箱(新しい寸法) }))
+                Ok((新しい寸法 != *寸法).then(|| モデルCommand::元の形の層を変える {
+                    元の形の層: 元の形の層::箱(新しい寸法)
+                }))
             }
             Self::鏡に写す { 層, 項目 } => {
                 let Some(操作の層) = ファイル.find操作の層(*層) else {

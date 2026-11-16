@@ -85,7 +85,9 @@ impl パネルの番号 {
     pub fn 題名(self) -> String {
         match self {
             Self::シーンビュー(番号) => 番号.題名(),
-            Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::タイムライン | Self::形の層の一覧 => self.種類().表示名().to_string(),
+            Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::タイムライン | Self::形の層の一覧 => {
+                self.種類().表示名().to_string()
+            }
         }
     }
 }

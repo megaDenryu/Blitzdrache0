@@ -3,12 +3,12 @@
 //! 欄の記述(見出しと値)と、確定した値からの置き換え(置き換えた寸法)が同じ項目から作られるため、1つの項目の見出し・値・置き換えをこのファイルが持つ。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{インスペクターの欄, 欄の数値, 欄の番号, 欄の値, 欄の見出し};
+use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の数値, 欄の番号, 欄の見出し};
 use blitz_math::メートル;
 use blitz_model_editing_core::{箱の寸法, 箱の寸法の材料};
 
-use crate::欄の値の変換::{try_to箱の分割数, try_to長さ};
 use crate::形の層の欄def::形の層の欄;
+use crate::欄の値の変換::{try_to箱の分割数, try_to長さ};
 use crate::欄の確定errordef::欄の確定Error;
 
 /// 箱の項目とは、箱の寸法の欄1つ分の区別(幅・奥行き・高さ・X の分割数・Y の分割数・Z の分割数)のことである。
