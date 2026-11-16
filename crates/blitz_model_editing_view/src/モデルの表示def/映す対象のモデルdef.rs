@@ -1,6 +1,6 @@
 //! 映す対象のモデル: モデルの表示を揃える入力。モデルの識別子と版と、計算したメッシュの組。
 
-use blitz_editor_core::{開いている編集ファイルの識別子, 編集ファイルの版};
+use blitz_editor_core::{編集ファイルの版, 開いている編集ファイルの識別子};
 use blitz_model_editing_core::位相つきのメッシュ;
 
 use super::モデルの識別子と版;

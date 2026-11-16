@@ -24,10 +24,7 @@ impl MValueObject for 映した形 {}
 impl 映した形 {
     /// 何も映していない形。
     pub(super) fn empty() -> Self {
-        Self {
-            辺の線list: Vec::new(),
-            境界箱: None,
-        }
+        Self { 辺の線list: Vec::new(), 境界箱: None }
     }
 
     /// 計算したメッシュの辺の線と、全頂点の境界箱を求める。

@@ -10,7 +10,7 @@ use blitz_math::{ローカル, 位置};
 use blitz_model_editing_core::位相つきのメッシュ;
 
 use super::{モデルの表示Error, 面の法線と接線};
-use crate::モデルの配置::{to描画対象のローカル位置, toモデルのワールド位置};
+use crate::モデルの配置::{toモデルのワールド位置, to描画対象のローカル位置};
 
 // UV は、テクスチャを持たない材質なので使わない。
 const 使わないテクスチャ座標: [f32; 2] = [0.0, 0.0];
