@@ -22,8 +22,8 @@ mod ファイルを映すパネルの変更を当てた結果def;
 mod ファイルを映すパネルの持ち主def;
 #[path = "パネルの層/ファイルを映すパネルの持ち主の集まりdef.rs"]
 mod ファイルを映すパネルの持ち主の集まりdef;
-#[path = "パネルの層/ファイルを映せたかの結果def.rs"]
-mod ファイルを映せたかの結果def;
+#[path = "パネルの層/ファイルを映す結果def.rs"]
+mod ファイルを映す結果def;
 #[path = "パネルの層/借りたパネルdef.rs"]
 mod 借りたパネルdef;
 #[path = "パネルの層/入力を受けるパネルdef.rs"]
@@ -42,9 +42,9 @@ pub(super) use パネルの層が受けた出来事の結果def::パネルの層
 pub(super) use パネルの層で行った操作の結果def::パネルの層で行った操作Result;
 pub(super) use パネルの集まりdef::パネルの集まり;
 pub(super) use ファイルを映すパネルの変更を当てた結果def::ファイルを映すパネルの変更を当てた結果;
-pub(super) use ファイルを映すパネルの持ち主def::{find開いている編集ファイル, ファイルを映すパネルの持ち主};
+pub(super) use ファイルを映すパネルの持ち主def::{find開いている編集ファイルの識別子, ファイルを映すパネルの持ち主};
 pub(super) use ファイルを映すパネルの持ち主の集まりdef::ファイルを映すパネルの持ち主の集まり;
-pub(super) use ファイルを映せたかの結果def::ファイルを映せたかResult;
+pub(super) use ファイルを映す結果def::ファイルを映す結果Result;
 pub(super) use 借りたパネルdef::借りたパネル;
 pub(super) use 入力を受けるパネルdef::{入力を受けるパネル, 見下ろし図という入力を受けるパネル};
 pub(super) use 入力を受けるパネルの組def::入力を受けるパネルの組;
