@@ -43,7 +43,7 @@ impl 位相つきのメッシュの組み立て器 {
             if !現れた面set.insert(組み立て中.識別子.clone()) {
                 return Err(位相つきのメッシュの生成Error::面の識別子が重なった { 識別子: 組み立て中.識別子 });
             }
-            let 角list = try_to角の番号list(&組み立て中, &番号map)?;
+            let 角list = try_to角の番号list(&組み立て中.識別子, &組み立て中.角の頂点list, &番号map)?;
             面list.push(メッシュの面::from識別子と角(組み立て中.識別子, 角list));
         }
         Ok(位相つきのメッシュ::from検めた頂点と面(self.頂点list, 面list))
@@ -62,24 +62,26 @@ impl 位相つきのメッシュの組み立て器 {
 }
 
 // 面の角を頂点の番号へ引く。角が3つに満たないか、頂点が実在しないか、同じ頂点を2回使うなら拒む。
-fn try_to角の番号list(面: &組み立て中の面, 番号map: &HashMap<頂点の識別子, 頂点の番号>) -> Result<Vec<頂点の番号>, 位相つきのメッシュの生成Error> {
-    if 面.角の頂点list.len() < 3 {
+fn try_to角の番号list(対象の面: &面の識別子, 角の頂点list: &[頂点の識別子], 番号map: &HashMap<頂点の識別子, 頂点の番号>) -> Result<Vec<頂点の番号>, 位相つきのメッシュの生成Error> {
+    if 角の頂点list.len() < 3 {
         return Err(位相つきのメッシュの生成Error::面の角が3つに満たない {
-            面: 面.識別子.clone(),
-            角の数: 面.角の頂点list.len(),
+            面: 対象の面.clone(),
+            角の数: 角の頂点list.len(),
         });
     }
     let mut 使った頂点set = HashSet::new();
-    let mut 角list = Vec::with_capacity(面.角の頂点list.len());
-    for 頂点 in &面.角の頂点list {
+    let mut 角list = Vec::with_capacity(角の頂点list.len());
+    for 頂点 in 角の頂点list {
         let Some(番号) = 番号map.get(頂点) else {
             return Err(位相つきのメッシュの生成Error::面が実在しない頂点を指している {
-                面: 面.識別子.clone(), 頂点: 頂点.clone()
+                面: 対象の面.clone(),
+                頂点: 頂点.clone(),
             });
         };
         if !使った頂点set.insert(*番号) {
             return Err(位相つきのメッシュの生成Error::面が同じ頂点を2回使っている {
-                面: 面.識別子.clone(), 頂点: 頂点.clone()
+                面: 対象の面.clone(),
+                頂点: 頂点.clone(),
             });
         }
         角list.push(*番号);

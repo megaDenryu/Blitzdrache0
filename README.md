@@ -51,6 +51,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_game_rules` | ゲームの規則の実装。具体のゲーム「キツネの場所巡り」「歩くだけ」の `ゲームの規則` の実装と、2つのゲームに固有の状態(キツネの場所巡りの進行・歩くだけの状態)と、2つが共有するプレイヤーのエンティティID・読込時の向き・決定的な操作の台本・ゲーム操作の出どころ・再生の選択肢。世界実行のクレートの上に載り、動いている世界のクレートを知らない(参照: `_doc/設計/世界実行のクレートの切り出しの実装の設計.md`) | unsafe禁止。blitz_design・blitz_world_execution・blitz_game・blitz_engine・blitz_math・blitz_render 以外に依存しない。winit・egui・blitz_display・blitz_app を知らない |
 | `crates/blitz_game_rules_dll` | ゲームのDLL(dylib)を組むクレート。ゲームのクレート `blitz_game_rules` を、入口の関数 `blitz_game_dll_entry` 1つで外へ公開する。開発中のビルドだけに入る | 入口の関数1つだけが unsafe を許す(`#[unsafe(no_mangle)]`)。blitz_game_rules と共有DLLのクレート以外に依存しない。本番のビルドに入らない |
 | `crates/blitz_math` | 座標系フレームと単位を区別する数学型 | unsafe禁止。glam型を公開APIへ露出しない |
+| `crates/blitz_model_editing_view` | モデル編集の道具の画面(ネイティブ版エディターの層5のうち画面を持つ側。クレート名は裁定待ちの語)。層4の「ファイルを映すパネル」を実装し、形の層の一覧のパネル(層の行・選んだ層の欄・鏡に写す層の足し引き)の木を SengenEgui で組む。確定した欄の変更は、モデル編集の道具のコアの操作コマンドにして返し、層の積み重ねを直に書き換えない | blitz_design・blitz_editor_core・blitz_editor_view・blitz_math・blitz_model_editing_core・sengen_egui 以外に依存しない |
 | `crates/blitz_render` | レンダーグラフ + リソースシステム。Vulkan の unsafe をここに封じ込め | 公開APIに ash の型を露出しない |
 | `crates/blitz_running_world` | 動いている世界のクレート。ウインドウとイベントループを持たずに、1つのゲームの世界を、ストリーミング調停を含む資源の配線・描画束の台帳・時間進行の固定刻みの部分・視点の配線(カメラの追従)・天空・布とアニメーション時刻と一緒に1描画ずつ進め、描画の材料を貸す。ゲームの操作入力の蓄積(トレイト)と、起動引数の値の型(布の作り方・参照比較の題材の形・アニメーションのブレンド係数など)も持つ。ホスト(blitz_app。試遊ではエディターの再生)から呼ばれる(参照: `_doc/設計/試遊の境目の下ごしらえの実装の設計.md`) | unsafe禁止。blitz_appearance・blitz_engine・blitz_game・blitz_math・blitz_render・blitz_scene_conversion・blitz_sim・blitz_world_execution・thiserror 以外に依存しない。winit・egui・blitz_display・blitz_app・具体のゲームのクレート・起動引数の読み取りを知らない |
 | `crates/blitz_scene_conversion` | 描画の形式への変換(裁定待ちの語)。エンジンのシーンデータを、レンダラーの描画シーン素材と、アプリの台帳が受け取る登録(可視判定の材料とプリミティブ描画項目)へ写す。ゲームとエディターが同じ変換の関数を呼ぶ | unsafe禁止。blitz_design・blitz_engine・blitz_math・blitz_render・thiserror 以外に依存しない。カタログもファイルも起動引数も知らない。白リストは blitz_app の行に含まれる依存だけを書く |
@@ -284,7 +285,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: ネイティブ版エディターの画面を、エンジンのウィンドウとVulkanの描画の上に宣言的に組むため（`_doc/設計/ゲーム制作アーキテクチャ.md` の判断8）。導入の手順は SengenEgui の `docs/他のリポジトリで使う.md` に従う
 - 再構築判定: (a) 導出可能な仕組み。ただし価値の本体はこのリポジトリの外で育てる宣言的UIの部品集そのものであり、Blitzdrache0の中へ写す利益が無い
 - 差し替えコスト: 低〜中。使うのはエディターの実行ファイルとエディター基盤の画面のクレート(blitz_editor_view)であり、道具の画面がパネルを持つときに道具の画面も使う。ゲームの実行ファイルと共有の層は知らない
-- 制約: 依存の白リストは`blitz_editor`・`blitz_editor_view`・`blitz_chunk_editing_view`・`blitz_timeline_editing_view`の4つだけに許す。共有の層（`blitz_display` など）の白リストには書かない（`_doc/設計/ネイティブ版エディター基盤.md`「判断10」）
+- 制約: 依存の白リストは`blitz_editor`・`blitz_editor_view`・`blitz_chunk_editing_view`・`blitz_timeline_editing_view`・`blitz_model_editing_view`の5つだけに許す。共有の層（`blitz_display` など）の白リストには書かない（`_doc/設計/ネイティブ版エディター基盤.md`「判断10」）
 
 ### rfd — OS 標準のファイル選択と確認の画面（ネイティブ版エディターの PR #223 のタスク3で採用）
 
