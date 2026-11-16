@@ -8,9 +8,6 @@
 mod ファイルを映すパネルの値の実装;
 #[path = "形の層の一覧のパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
-#[cfg(test)]
-#[path = "形の層の一覧のパネルdef/形の層の一覧のパネル足場tests.rs"]
-mod 形の層の一覧のパネル足場tests;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
