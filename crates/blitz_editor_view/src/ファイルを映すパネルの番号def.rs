@@ -5,6 +5,8 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
+use crate::パネルの番号;
+
 /// ファイルを映すパネルの番号とは、ファイルを映すパネルがタイムラインか形の層の一覧かのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ファイルを映すパネルの番号 {
@@ -16,3 +18,21 @@ pub enum ファイルを映すパネルの番号 {
 
 impl M不変Data for ファイルを映すパネルの番号 {}
 impl MValueObject for ファイルを映すパネルの番号 {}
+
+impl ファイルを映すパネルの番号 {
+    /// ファイルを映すパネルの全部の番号。借りたパネルを探す・ポインタの位置を測るなど、番号ごとに調べる処理が順に読む。
+    pub const 全部: [Self; 2] = [Self::タイムライン, Self::形の層の一覧];
+
+    /// 並べ方が指すパネルの番号。
+    pub fn パネルの番号(self) -> パネルの番号 {
+        match self {
+            Self::タイムライン => パネルの番号::タイムライン,
+            Self::形の層の一覧 => パネルの番号::形の層の一覧,
+        }
+    }
+
+    /// タブに出す題名。
+    pub fn 題名(self) -> String {
+        self.パネルの番号().題名()
+    }
+}
