@@ -50,3 +50,8 @@ mod 選んだ層def;
 mod 鏡に写す欄def;
 
 pub use 形の層の一覧のパネルdef::形の層の一覧のパネル;
+pub use モデルの表示def::モデルの表示;
+pub use モデルの表示def::映す対象のモデル;
+pub use モデルの表示def::モデルの識別子と版;
+pub use モデルの表示def::モデルの表示Error;
+pub use モデルの配置::toモデルのワールド位置;
