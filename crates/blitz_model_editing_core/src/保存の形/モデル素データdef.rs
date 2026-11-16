@@ -47,7 +47,7 @@ impl モデル素データ {
     pub(crate) fn try_into積み重ね(self) -> Result<層の積み重ね, モデルの値の確認Error> {
         let 元の形 = self.中身.元の形の層.try_into元の形の層()?;
         let 操作の層list = self.中身.操作の層list.into_iter().map(操作の層素データ::try_into操作の層).collect::<Result<Vec<_>, _>>()?;
-        Ok(層の積み重ね::try_new(元の形, 操作の層list, 層の識別子::from番号(self.中身.次に発行する層の識別子))?)
+        Ok(層の積み重ね::try_from元の形の層と操作の層listと次に発行する層の識別子(元の形, 操作の層list, 層の識別子::from番号(self.中身.次に発行する層の識別子))?)
     }
 
     pub(crate) fn to保存の内容(&self) -> 保存の内容 {

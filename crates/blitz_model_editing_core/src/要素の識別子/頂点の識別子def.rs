@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
 use crate::{元の要素, 箱の頂点の位置, 要素を作った者, 頂点の役, 頂点の由来};
 
@@ -14,6 +14,7 @@ pub struct 頂点の識別子 {
 
 impl M不変Data for 頂点の識別子 {}
 impl MValueObject for 頂点の識別子 {}
+impl MEntityIdentifier for 頂点の識別子 {}
 
 impl 頂点の識別子 {
     /// 由来から、頂点の識別子を作る。

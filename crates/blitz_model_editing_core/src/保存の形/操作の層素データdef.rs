@@ -1,5 +1,6 @@
 //! 操作の層の保存の形。層の識別子と中身の組である。
 
+use blitz_design::MEntity;
 use serde::{Deserialize, Serialize};
 
 use super::{モデルの値の確認Error, 操作の層の中身素データ};
@@ -20,6 +21,6 @@ impl 操作の層素データ {
     }
 
     pub(super) fn try_into操作の層(self) -> Result<操作の層, モデルの値の確認Error> {
-        Ok(操作の層::new(層の識別子::from番号(self.識別子), self.中身.try_into操作の層の中身()?))
+        Ok(操作の層::from識別子と中身(層の識別子::from番号(self.識別子), self.中身.try_into操作の層の中身()?))
     }
 }
