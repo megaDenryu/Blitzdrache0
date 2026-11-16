@@ -5,10 +5,10 @@
 //! ファイルの側の点は、映すチャンク(編集中のチャンクと隣)を、焼く対象のチャンクがレンダラーへ載せるときと同じ焼きで作った地面の三角形から、最も近い当たりで求める。焼きは GPU を使わない。
 
 use blitz_chunk_editing_core::{チャンク座標, ファイルの中の編集中のチャンク, 世界のファイル};
-use blitz_chunk_editing_view::{地面の上の点, 地面の表示Error, 映している地面の三角形, 映すチャンクの集まり, 視線の光線};
+use blitz_chunk_editing_view::{地面の上の点, 地面の表示Error, 映している地面の三角形, 映すチャンクの集まり};
 use blitz_design::{M不変Data, M観測結果};
 use blitz_display::アプリのウインドウdef::物理画素の実数;
-use blitz_editor_view::シーンビューの番号;
+use blitz_editor_view::{シーンビューの番号, 視線の光線};
 
 use crate::シーンビューの集まりdef::シーンビューの集まり;
 

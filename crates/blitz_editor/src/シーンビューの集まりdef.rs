@@ -10,9 +10,9 @@
 use std::time::Instant;
 
 use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 世界のファイル, 編集中のチャンク};
-use blitz_chunk_editing_view::{チャンク編集のパネル, 地形の表示, 地面の上の点, 地面の表示Error, 視線の光線};
+use blitz_chunk_editing_view::{チャンク編集のパネル, 地形の表示, 地面の上の点, 地面の表示Error};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
-use blitz_editor_view::{シーンビューの番号, シーンビュー欄の前回の状態};
+use blitz_editor_view::{シーンビューの番号, シーンビュー欄の前回の状態, 視線の光線};
 use blitz_math::{ワールド, 位置};
 use blitz_render::{レンダラー, レンダラーError};
 

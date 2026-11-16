@@ -3,10 +3,10 @@
 use blitz_chunk_editing_core::{
     チャンクあたりの格子解像度, ファイルの中の編集中のチャンク, 一軸あたりのチャンク数, 世界のファイル, 世界の区画割り, 動物Command, 動物定義, 建物Command, 建物外形定義, 編集中のチャンク, 選んでいる配置情報, 選んでいる配置情報のTransform,
 };
-use blitz_chunk_editing_view::{ギズモで動かせる選んでいる配置情報のTransform, ギズモの取っ手, ギズモの図形, シーンビューの投影, 倍精度の位置, 視線の光線};
+use blitz_chunk_editing_view::{ギズモで動かせる選んでいる配置情報のTransform, シーンビューの投影};
 use blitz_display::アプリのウインドウdef::点あたり画素数;
 use blitz_editor_core::{保存先, 座標軸, 履歴の上限の件数, 絶対ディレクトリパス, 開いている編集ファイル, 開いている編集ファイルの識別子の発行元};
-use blitz_editor_view::{ギズモの操作Kind, シーンビューの番号};
+use blitz_editor_view::{ギズモの取っ手, ギズモの図形, ギズモの操作Kind, シーンビューの番号, 世界の点を映せる投影, 倍精度の位置, 視線の光線};
 use blitz_engine::{カメラ, ピッチの範囲, 世界の境界箱, 平行投影の視野};
 use blitz_math::{メートル, ラジアン, 大域メートル, 大域ワールド位置};
 use blitz_render::シーンの描画寸法;

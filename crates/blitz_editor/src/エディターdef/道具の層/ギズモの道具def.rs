@@ -8,9 +8,9 @@
 pub(crate) mod ギズモのドラッグdef;
 
 use blitz_chunk_editing_core::{世界のファイル, 選んでいる配置情報のTransform};
-use blitz_chunk_editing_view::{ギズモで動かせる選んでいる配置情報のTransform, ギズモの図形, チャンク編集のパネル, 倍精度の位置, 配置情報の表示の組};
+use blitz_chunk_editing_view::{ギズモで動かせる選んでいる配置情報のTransform, チャンク編集のパネル, 配置情報の表示の組};
 use blitz_editor_core::開いている編集ファイル;
-use blitz_editor_view::{エディターの画面, ギズモの操作Kind, 道具の識別子};
+use blitz_editor_view::{エディターの画面, ギズモの図形, ギズモの操作Kind, 倍精度の位置, 道具の識別子};
 
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;
 use super::{道具が借りるもの, 道具の操作Result};
