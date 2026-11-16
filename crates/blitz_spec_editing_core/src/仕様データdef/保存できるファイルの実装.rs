@@ -6,14 +6,14 @@ use serde_json::Value;
 
 use super::仕様データ;
 use crate::仕様データの読み込みerrordef::仕様データの読み込みError;
-use crate::保存の形def::{to版1の値, try_from保存の形の値};
+use crate::保存の形def::{to保存の形の値, try_from保存の形の値};
 
 impl 保存できるファイル for 仕様データ {
     type 保存の内容の読み込みError = 仕様データの読み込みError;
 
-    // `{:#}` は `serde_json::to_string_pretty` と同じ整形器で書く。失敗する型を挟まないため、移植元のサーバーと同じバイト列を、失敗の経路を作らずに得られる。
+    // `{:#}` は `serde_json::to_string_pretty` と同じ整形器で書く。失敗する型を挟まないため、整形したバイト列を、失敗の経路を作らずに得られる。
     fn to保存の内容(&self) -> 保存の内容 {
-        保存の内容::new(format!("{:#}", to版1の値(self)).into_bytes())
+        保存の内容::new(format!("{:#}", to保存の形の値(self)).into_bytes())
     }
 
     fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 仕様データの読み込みError> {

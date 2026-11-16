@@ -1,1 +1,5 @@
-[{"id":"sheet_1","name":"欄が足りない","unionName":"Missing","description":"","valueObjects":[]}]
+{
+  "リリースバージョン": 0,
+  "開発バージョン": 0,
+  "中身": [{"id":"sheet_1","name":"欄が足りない","unionName":"Missing","description":"","valueObjects":[]}]
+}

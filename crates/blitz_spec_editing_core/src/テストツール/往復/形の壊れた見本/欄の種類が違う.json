@@ -1,1 +1,5 @@
-[{"id":1,"name":"番号が数","unionName":"WrongType","description":"","valueObjects":[],"variants":[]}]
+{
+  "リリースバージョン": 0,
+  "開発バージョン": 0,
+  "中身": [{"id":1,"name":"番号が数","unionName":"WrongType","description":"","valueObjects":[],"variants":[]}]
+}

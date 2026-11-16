@@ -19,8 +19,8 @@ fn 道路と泥の被覆は保存の形を往復し同じチャンクの区画�
     let バイト列 = 追加した.to保存の内容().バイト列().to_vec();
     assert_eq!(世界のファイル::try_from保存の内容(&保存の内容::new(バイト列.clone())).unwrap(), 追加した);
 
-    // 種類3・内容の版1・長さ12の外枠と、チャンク (東西, 0) の道路0本の内容。
-    let 空の道路の区画 = |東西: i32| [3u16.to_le_bytes().to_vec(), 1u16.to_le_bytes().to_vec(), 12u32.to_le_bytes().to_vec(), 東西.to_le_bytes().to_vec(), vec![0; 8]].concat();
+    // 種類3・内容のバージョン0・0・長さ12の外枠と、チャンク (東西, 0) の道路0本の内容。
+    let 空の道路の区画 = |東西: i32| [3u16.to_le_bytes().to_vec(), vec![0; 4], 12u32.to_le_bytes().to_vec(), 東西.to_le_bytes().to_vec(), vec![0; 8]].concat();
     let 読む = |追記: Vec<u8>| 世界のファイル::try_from保存の内容(&保存の内容::new([バイト列.clone(), 追記].concat()));
     assert_eq!(
         読む(空の道路の区画(0)).unwrap_err(),
