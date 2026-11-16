@@ -13,6 +13,7 @@ workspace = true
 blitz_design = { path = "../blitz_design" }
 blitz_display = { path = "../blitz_display" }
 blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_math = { path = "../blitz_math" }
 egui = { workspace = true }
 log = { workspace = true }
 qrcode = { workspace = true }

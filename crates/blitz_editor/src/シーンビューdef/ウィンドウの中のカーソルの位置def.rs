@@ -1,9 +1,9 @@
 //! ウィンドウの中のカーソルの位置: OSが知らせるカーソルの位置を、ウィンドウの内容の左上を原点とし、右と下へ物理画素の実数で測って持つ値。
 //! winit の倍精度の位置を受けて物理画素の実数へ狭めるのは、この型の `from_winitの位置` の1か所だけであり、ほかの場所はこの型で受け渡す。
 
-use blitz_chunk_editing_view::シーンビューの中の画素の位置;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::物理画素の実数;
+use blitz_editor_view::シーンビューの中の画素の位置;
 use blitz_render::シーンを描く矩形;
 use winit::dpi::PhysicalPosition;
 

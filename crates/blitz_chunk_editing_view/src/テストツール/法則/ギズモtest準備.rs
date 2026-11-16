@@ -1,11 +1,12 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use blitz_display::アプリのウインドウdef::点あたり画素数;
+use blitz_editor_view::{ギズモの取っ手, ギズモの図形, 世界の点を映せる投影};
 use blitz_engine::{カメラ, ピッチの範囲, 世界の境界箱, 平行投影の視野};
 use blitz_math::{メートル, ラジアン, ワールド, 位置, 大域メートル, 大域ワールド位置};
 use blitz_render::シーンの描画寸法;
 
-use crate::{ギズモの取っ手, ギズモの図形, シーンビューの投影, 倍精度の位置, 視線の光線};
+use crate::{シーンビューの投影, 倍精度の位置, 視線の光線};
 
 pub(super) fn 等倍() -> 点あたり画素数 {
     点あたり画素数::from_eguiの実行の倍率(1.0)

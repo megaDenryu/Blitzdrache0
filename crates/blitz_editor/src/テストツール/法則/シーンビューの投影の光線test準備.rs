@@ -1,8 +1,9 @@
 //! シーンビューの投影の光線の法則の回帰テストの準備。幅200・高さ100の描画寸法と、注視点(150, 5, 150)と、東西と南北に300メートル・高さ-10から60メートルの世界の境界箱と、映し方と見下ろす角を決めたカメラと、画素の位置と、境界箱から計算した視野の投影を作る。
 #![allow(clippy::unwrap_used)]
 
-use blitz_chunk_editing_view::{シーンビューの中の画素の位置, シーンビューの投影};
+use blitz_chunk_editing_view::シーンビューの投影;
 use blitz_display::アプリのウインドウdef::物理画素の実数;
+use blitz_editor_view::シーンビューの中の画素の位置;
 use blitz_engine::世界の境界箱;
 use blitz_math::{メートル, ラジアン, ワールド, 位置};
 use blitz_render::{シーンの描画寸法, 映し方Kind};

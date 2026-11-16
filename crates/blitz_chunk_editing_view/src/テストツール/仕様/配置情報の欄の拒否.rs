@@ -2,9 +2,9 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_chunk_editing_core::{
-    世界のファイルのコマンドの確認Error, 動物の確認Error, 座標軸, 配置情報のコマンドの生成Error, 配置情報の値の生成Error, 配置情報の既定の欄, 配置情報の欄, 配置情報の欄の適用Error
+    世界のファイルのコマンドの確認Error, 動物の確認Error, 配置情報のコマンドの生成Error, 配置情報の値の生成Error, 配置情報の既定の欄, 配置情報の欄, 配置情報の欄の適用Error
 };
-use blitz_editor_core::{欄の値, 欄の数値};
+use blitz_editor_core::{座標軸, 欄の値, 欄の数値};
 
 use super::家とキツネを置いた編集ファイルと選択test準備::家とキツネを置いた編集ファイルと選択;
 use crate::チャンク編集のパネルが求める操作の変換Error;

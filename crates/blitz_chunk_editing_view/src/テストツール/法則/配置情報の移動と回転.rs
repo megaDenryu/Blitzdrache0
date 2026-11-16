@@ -1,11 +1,13 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use super::誤差の集計test準備::calc最大の単精度の誤差;
-use blitz_chunk_editing_core::{三次元の回転, 大きさを持たない, 座標軸, 縦の軸まわりの回転, 軸ごとの大きさ, 配置情報のTransform};
+use blitz_chunk_editing_core::{三次元の回転, 大きさを持たない, 縦の軸まわりの回転, 軸ごとの大きさ, 配置情報のTransform};
+use blitz_editor_core::座標軸;
+use blitz_editor_view::ギズモの移り;
 use blitz_math::{ラジアン, 大域メートル, 大域ワールド位置};
 
-use crate::ギズモの移り;
 use crate::倍精度の変位;
+use crate::配置情報のTransformへ当てられるギズモの移り;
 
 /// 縦の軸まわりに90度回した角度の許容差(度)。境界の入力は単精度の90度で、度からラジアンへ(定数の丸めと積の丸めの2刻み)、ラジアンから度へ(同じく2刻み)の4回の丸めを通り、畳む処理は半周以内の角度をそのまま返すため、相対誤差の上限は2×f32::EPSILONである。上限は90×2×f32::EPSILONで、その4倍にする。
 const 縦の軸まわりに回した角度の許容差: f32 = 4.0 * 90.0 * 2.0 * f32::EPSILON;

@@ -20,7 +20,7 @@
 
 エディターは、UIの描画成果からメインとメインでないウインドウの描画データ・倍率・範囲を分けて受け取り、`レンダラーmutとメインでないウインドウ` から借りた描画先とレンダラーで提示できる。根拠: `アプリのウインドウdef/ui描画/uiの描画成果def.rs:36`、`アプリのウインドウdef/ui描画/uiの描画成果def.rs:41`、`アプリのウインドウdef/ui描画/uiの描画成果def.rs:46`、`アプリのウインドウdef/ui描画/uiの描画成果def.rs:56`、`アプリのウインドウdef.rs:79`、`crates/blitz_editor/src/この描画のウインドウdef.rs:56`、`crates/blitz_editor/src/この描画のウインドウdef.rs:115`。
 
-画面の部品は `画面の応答` で操作と再描画の要求を返し、道具の画面は `点あたり画素数` で論理点の長さを物理画素へ変換できる。根拠: `アプリのウインドウdef/ui描画/画面の応答def.rs:11`、`アプリのウインドウdef/ui描画/点あたり画素数def.rs:32`、`crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:116`、`crates/blitz_chunk_editing_view/src/ギズモ/ギズモの線def.rs:77`。
+画面の部品は `画面の応答` で操作と再描画の要求を返し、道具の画面は `点あたり画素数` で論理点の長さを物理画素へ変換できる。根拠: `アプリのウインドウdef/ui描画/画面の応答def.rs:11`、`アプリのウインドウdef/ui描画/点あたり画素数def.rs:32`、`crates/blitz_editor_view/src/エディターの画面def/画面の描き方.rs:116`、`crates/blitz_editor_view/src/ギズモ/ギズモの線def.rs:77`。
 
 ## 2. 表示を作り、借りる
 

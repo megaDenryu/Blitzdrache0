@@ -1,0 +1,23 @@
+[package]
+name = "blitz_model_editing_view"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# モデル編集の道具の画面(層5のうち画面を持つ側)。クレート名は裁定待ちの語である。モデル編集の道具のコア(blitz_model_editing_core)の操作コマンドだけを作り、層の積み重ねを直に書き換えない。
+# 層4(blitz_editor_view)の「ファイルを映すパネル」と「ファイルを映すパネルの値」を実装する。egui は名指さず、SengenEgui の口だけで木を組む。
+# モデルの表示(モデルの計算したメッシュをシーンビューへ映す値)のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。道具の画面だけが描画のクレートを知ってよい。
+# 参照: _doc/設計/モデル編集の道具の第1段の実装の設計.md の判断C2とC3とD2〜D4
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_editor_view = { path = "../blitz_editor_view" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_math = { path = "../blitz_math" }
+blitz_model_editing_core = { path = "../blitz_model_editing_core" }
+blitz_render = { path = "../blitz_render" }
+blitz_scene_conversion = { path = "../blitz_scene_conversion" }
+sengen_egui = { workspace = true }
+thiserror = { workspace = true }

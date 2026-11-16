@@ -2,7 +2,7 @@
 //! 世界の境界箱は、平行投影の光線の始点が注視点から遠い箱の外に来るよう、東西と南北に300メートル、高さ-10から60メートルにする。
 #![allow(clippy::unwrap_used)]
 
-use blitz_chunk_editing_view::視線の光線;
+use blitz_editor_view::視線の光線;
 use blitz_engine::世界の境界箱;
 use blitz_math::{メートル, ラジアン, ワールド, 位置};
 use blitz_render::{シーンの描画寸法, シーンを描く矩形, 提示画像の中の物理画素の位置, 映し方Kind};
