@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{操作の層の位置, 層の識別子};
 
-/// モデルのコマンドの確認Errorとは、モデルCommandを今の層の積み重ねへ適用できない理由のことである。確かめに落ちたコマンドは積み重ねを変えない。
+/// モデルのコマンドの確認Errorとは、モデルCommandを今の層の積み重ねへ適用できない理由のことである。確認に落ちたコマンドは積み重ねを変えない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum モデルのコマンドの確認Error {
     /// 足す層の識別子が、次に発行する層の識別子と違う。使用済みの識別子と、先の識別子のどちらもこれに当たる。
