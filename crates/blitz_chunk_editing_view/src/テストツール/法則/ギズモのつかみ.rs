@@ -2,7 +2,7 @@
 //! ギズモの取っ手をつかんで光線を動かしたときの移り(動かす・回す・大きさを変える)の法則。取っ手をつかめるかどうかは`ギズモをつかめるか.rs`が見る。
 
 use super::誤差の集計test準備::calc最大の誤差;
-use blitz_chunk_editing_core::座標軸;
+use blitz_editor_core::座標軸;
 use blitz_editor_view::ギズモの操作Kind;
 
 use super::ギズモtest準備::{世界の点, 原点のギズモの図形を作る, 平行投影, 点を通る光線, 透視投影};

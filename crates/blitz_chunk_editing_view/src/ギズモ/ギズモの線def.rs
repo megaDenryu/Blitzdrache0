@@ -3,7 +3,7 @@
 //! 描く線と当たりは、この1つの折れ線から作る(`画素の折れ線`)。矢印の先の三角と大きさの線の先の立方体は、折れ線の一部であり、その大きさは論理点で決めて、その描画の点あたり画素数で物理画素へ直す。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「ギズモ」の2・4・8。
 
-use blitz_chunk_editing_core::座標軸;
+use blitz_editor_core::座標軸;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::{点あたり画素数, 物理画素の実数};
 use blitz_editor_view::{ギズモの操作Kind, 重ねる折れ線, 重ねる点, 重ねる色};

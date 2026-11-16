@@ -1,7 +1,8 @@
 //! ギズモの取っ手: つかんで動かせる矢印・輪・線の1つを、ギズモの操作の種類とワールドの軸の組で名指す値と、Transformの回転と大きさの型が決める取っ手の並び。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「ギズモ」の3。
 
-use blitz_chunk_editing_core::{座標軸, 配置情報のTransform};
+use blitz_chunk_editing_core::配置情報のTransform;
+use blitz_editor_core::座標軸;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ギズモの操作Kind;
 use blitz_math::ワールド;

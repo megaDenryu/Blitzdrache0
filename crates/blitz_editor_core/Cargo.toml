@@ -9,4 +9,5 @@ workspace = true
 [dependencies]
 blitz_file = { path = "../blitz_file" }
 blitz_design = { path = "../blitz_design" }
+blitz_math = { path = "../blitz_math" }
 thiserror = { workspace = true }

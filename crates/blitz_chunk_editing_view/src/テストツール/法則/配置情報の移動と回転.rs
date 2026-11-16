@@ -1,7 +1,8 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use super::誤差の集計test準備::calc最大の単精度の誤差;
-use blitz_chunk_editing_core::{三次元の回転, 大きさを持たない, 座標軸, 縦の軸まわりの回転, 軸ごとの大きさ, 配置情報のTransform};
+use blitz_chunk_editing_core::{三次元の回転, 大きさを持たない, 縦の軸まわりの回転, 軸ごとの大きさ, 配置情報のTransform};
+use blitz_editor_core::座標軸;
 use blitz_math::{ラジアン, 大域メートル, 大域ワールド位置};
 
 use crate::ギズモの移り;

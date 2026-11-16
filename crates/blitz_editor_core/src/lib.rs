@@ -32,6 +32,8 @@ mod エディターでの使用状況の判定errordef;
 mod エディターの利用者ごとの設定のパスの宣言;
 #[path = "コマンドの列をファイルへ適用する工程.rs"]
 mod コマンドの列をファイルへ適用する工程;
+#[path = "座標軸def.rs"]
+mod 座標軸def;
 #[path = "ファイルと操作の履歴def.rs"]
 mod ファイルと操作の履歴def;
 #[path = "ファイルの保存先の変換errordef.rs"]
@@ -245,6 +247,7 @@ pub use 型を消したファイルdef::型を消したファイル;
 pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限の件数の生成Error};
 pub use 履歴の位置def::履歴の位置;
 pub use 履歴の通し番号def::履歴の通し番号;
+pub use 座標軸def::座標軸;
 pub use 戻した結果def::戻した結果;
 pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
 pub use 操作の名前def::操作の名前;

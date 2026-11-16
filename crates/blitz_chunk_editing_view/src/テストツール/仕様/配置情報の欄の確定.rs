@@ -1,8 +1,8 @@
 //! 配置情報の欄の確定の仕様は、インスペクターの配置情報の欄が、確定したときだけ1つの操作としてファイルへ入り、1回の取り消しで戻ることを守る。
 #![allow(clippy::unwrap_used)]
 
-use blitz_chunk_editing_core::{座標軸, 建物の固有の欄, 配置情報の固有の欄, 配置情報の既定の欄, 配置情報の欄};
-use blitz_editor_core::{欄の値, 欄の変更, 欄の数値};
+use blitz_chunk_editing_core::{建物の固有の欄, 配置情報の固有の欄, 配置情報の既定の欄, 配置情報の欄};
+use blitz_editor_core::{座標軸, 欄の値, 欄の変更, 欄の数値};
 use blitz_editor_view::欄の操作;
 
 use super::家とキツネを置いた編集ファイルと選択test準備::家とキツネを置いた編集ファイルと選択;

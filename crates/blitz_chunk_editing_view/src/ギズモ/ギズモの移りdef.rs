@@ -3,7 +3,8 @@
 //! 取っ手の並びは回転と大きさの型が決める(`ギズモで回せる回転`・`ギズモで変えられる大きさ`)。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「ギズモ」の3・6。
 
-use blitz_chunk_editing_core::{座標軸, 配置情報のTransform};
+use blitz_chunk_editing_core::配置情報のTransform;
+use blitz_editor_core::座標軸;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ラジアン, ワールド};
 
