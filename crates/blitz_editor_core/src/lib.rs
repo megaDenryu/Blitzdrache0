@@ -32,8 +32,6 @@ mod エディターでの使用状況の判定errordef;
 mod エディターの利用者ごとの設定のパスの宣言;
 #[path = "コマンドの列をファイルへ適用する工程.rs"]
 mod コマンドの列をファイルへ適用する工程;
-#[path = "座標軸def.rs"]
-mod 座標軸def;
 #[path = "ファイルと操作の履歴def.rs"]
 mod ファイルと操作の履歴def;
 #[path = "ファイルの保存先の変換errordef.rs"]
@@ -118,6 +116,8 @@ mod 履歴の位置def;
 mod 履歴の通し番号def;
 #[path = "履歴の項目def.rs"]
 mod 履歴の項目def;
+#[path = "座標軸def.rs"]
+mod 座標軸def;
 #[path = "戻した結果def.rs"]
 mod 戻した結果def;
 #[path = "指摘の内容def.rs"]

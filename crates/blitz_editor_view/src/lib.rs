@@ -45,10 +45,10 @@ mod ゲームビューの欄へ重ねるものdef;
 mod ゲームビュー欄の前回の状態def;
 #[path = "シーンビューが受け取りうる入力def.rs"]
 mod シーンビューが受け取りうる入力def;
-#[path = "シーンビューの中の画素の位置def.rs"]
-mod シーンビューの中の画素の位置def;
 #[path = "シーンビューごとの描画の知らせmapdef.rs"]
 mod シーンビューごとの描画の知らせmapdef;
+#[path = "シーンビューの中の画素の位置def.rs"]
+mod シーンビューの中の画素の位置def;
 #[path = "シーンビューの描き方def.rs"]
 mod シーンビューの描き方def;
 #[path = "シーンビューの映し方def.rs"]
@@ -77,18 +77,16 @@ mod ファイルを映すパネルdef;
 mod ファイルを映すパネルの変更def;
 #[path = "ファイルを映すパネルの操作def.rs"]
 mod ファイルを映すパネルの操作def;
-#[path = "並べ方の見本def.rs"]
-mod 並べ方の見本def;
 #[path = "世界の点の映りdef.rs"]
 mod 世界の点の映りdef;
 #[path = "世界の点を映せる投影def.rs"]
 mod 世界の点を映せる投影def;
-#[path = "倍精度の幾何def.rs"]
-mod 倍精度の幾何def;
-#[path = "視線の光線def.rs"]
-mod 視線の光線def;
+#[path = "並べ方の見本def.rs"]
+mod 並べ方の見本def;
 #[path = "保存キーdef.rs"]
 mod 保存キーdef;
+#[path = "倍精度の幾何def.rs"]
+mod 倍精度の幾何def;
 #[path = "再生の操作def.rs"]
 mod 再生の操作def;
 #[path = "再生の操作の表示def.rs"]
@@ -143,6 +141,8 @@ mod 編集モードの番号def;
 mod 編集対象の見出しdef;
 #[path = "視点の操作def.rs"]
 mod 視点の操作def;
+#[path = "視線の光線def.rs"]
+mod 視線の光線def;
 #[path = "近道のキーdef.rs"]
 mod 近道のキーdef;
 #[path = "道具のパネルdef.rs"]
@@ -199,9 +199,8 @@ pub use ファイルを映すパネルの操作def::ファイルを映すパネ�
 pub use 世界の点の映りdef::{世界の点の映り, 世界の点の映りの生成Error};
 pub use 世界の点を映せる投影def::世界の点を映せる投影;
 pub use 並べ方の見本def::並べ方の見本;
-pub use 倍精度の幾何def::{倍精度の位置, 倍精度の向き, 倍精度の変位};
-pub use 視線の光線def::視線の光線;
 pub use 保存キーdef::保存キー;
+pub use 倍精度の幾何def::{倍精度の位置, 倍精度の向き, 倍精度の変位};
 pub use 再生の操作def::{再生の操作, 再生の選択肢の位置};
 pub use 再生の操作の表示def::{再生の局面, 再生の操作の表示, 再生の選択肢の名前, 再生の選択肢の説明, 再生の選択肢の項目, 押せない理由の文};
 pub use 再生の有無def::再生の有無;
@@ -228,6 +227,7 @@ pub use 編集の受け付けdef::編集の受け付け;
 pub use 編集モードの番号def::編集モードの番号;
 pub use 編集対象の見出しdef::編集対象の見出し;
 pub use 視点の操作def::{視点の向き, 視点の操作};
+pub use 視線の光線def::視線の光線;
 pub use 近道のキーdef::{キーの読み方, 近道のキー, 近道の組};
 pub use 道具のパネルdef::道具のパネル;
 pub use 道具のパネルの新しい値と求める操作def::道具のパネルの新しい値と求める操作;

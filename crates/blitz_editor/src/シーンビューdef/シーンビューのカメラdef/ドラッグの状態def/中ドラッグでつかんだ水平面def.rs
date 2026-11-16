@@ -4,8 +4,8 @@
 //! 使わないときは、注視点を通り視線に垂直な画面の面へ2つの光線を当てて同じ計算をする。面の向きはカメラの方位と見下ろす角から求めるため、真上から見る平行投影のカメラでも決まる。平行投影の光線の始点は世界の境界箱の外にあるため、面が始点より後ろにあっても当てる。
 
 use blitz_chunk_editing_view::画面の面の向き;
-use blitz_editor_view::{倍精度の位置, 倍精度の変位, 視線の光線};
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::{倍精度の位置, 倍精度の変位, 視線の光線};
 use blitz_engine::カメラ;
 use blitz_math::{メートル, ワールド};
 use blitz_render::映し方Kind;

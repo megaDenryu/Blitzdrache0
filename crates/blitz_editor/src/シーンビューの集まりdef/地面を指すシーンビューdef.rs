@@ -2,8 +2,9 @@
 //! 光線はシーンビューごとに違い、地面はすべてのシーンビューで同じであるため、問いの主語を、どのシーンビューから見たかと何を見たかの組にする。当たった点を筆・建物・道路・画面の自動テストが何に使うかは、呼び出し側が持つ。
 
 use blitz_chunk_editing_view::道路の編集::カーソルが指すもの;
-use blitz_chunk_editing_view::{倍精度の位置, 地形の表示, 地面の上の点, 重ね描きの集め先};
+use blitz_chunk_editing_view::{地形の表示, 地面の上の点, 重ね描きの集め先};
 use blitz_display::アプリのウインドウdef::物理画素の実数;
+use blitz_editor_view::倍精度の位置;
 use blitz_math::ワールド;
 
 use crate::シーンビューdef::シーンビュー;

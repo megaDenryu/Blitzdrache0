@@ -3,7 +3,7 @@
 //! 注意: `macro_rules!` の本体と規則の展開を角括弧で囲む。`cargo xtask conform` の検査は波括弧の入れ子で項目の位置を数えるため、層5のコアの種類の一覧のマクロと同じ書き方にそろえる。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「種類ごとの配置情報格納先と拡張」の4と「ギズモ」の3。
 
-use blitz_chunk_editing_core::{配置情報のTransform, 選んでいる配置情報のTransform};
+use blitz_chunk_editing_core::{選んでいる配置情報のTransform, 配置情報のTransform};
 use blitz_editor_core::座標軸;
 use blitz_editor_view::{ギズモの取っ手, ギズモの操作Kind, ギズモの移り};
 
