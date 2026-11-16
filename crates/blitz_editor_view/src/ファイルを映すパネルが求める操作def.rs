@@ -82,5 +82,5 @@ where
     }
 }
 
-impl<種類: ファイルの種類> M不変Data for ファイルを映すパネルが求める操作<種類> where <<種類 as ファイルの種類>::編集ファイル as 編集できるファイル>::コマンド: Clone {}
-impl<種類: ファイルの種類> MValueObject for ファイルを映すパネルが求める操作<種類> where <<種類 as ファイルの種類>::編集ファイル as 編集できるファイル>::コマンド: Clone + PartialEq {}
+impl<種類: ファイルの種類> M不変Data for ファイルを映すパネルが求める操作<種類> where <<種類 as ファイルの種類>::編集ファイル as 編集できるファイル>::コマンド: M不変Data {}
+impl<種類: ファイルの種類> MValueObject for ファイルを映すパネルが求める操作<種類> where <<種類 as ファイルの種類>::編集ファイル as 編集できるファイル>::コマンド: M不変Data + PartialEq {}
