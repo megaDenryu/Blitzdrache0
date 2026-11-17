@@ -774,7 +774,7 @@ code 0)
       /55c1e635-e5a9-40c0-9576-d247b56e3918/scratchpad" && cp
       target/sky_time/region_mask.raw…)
   ⎿  1280 720
-     -rw-r--r-- 1 pokr301qup 197121 3686400  8月  4 08:10 ~
+     -rw-r--r-- 1 <利用者の名前> 197121 3686400  8月  4 08:10 ~
      /AppData/Local/Temp/claude/C--devs-Blitzdrache0/55c1e635-e5a9-40c0-957
      6-d247b56e3918/scratchpad/region_mask.raw
 

@@ -22,13 +22,13 @@
      … +106 lines (ctrl+o to expand)
   ⎿  Read _doc\開発スレッド\2026-09-18-ECS基盤とアプリの所有束-遺言.md (51 
      lines)
-  ⎿  Read ..\..\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\29
+  ⎿  Read ..\..\Users\<利用者の名前>\AppData\Local\Temp\claude\C--devs-Blitzdrache0\29
      15c046-a3e0-4ef7-8a84-149de9e29f0b\scratchpad\pr_c_body_final.md (81 lines)
-  ⎿  Read ..\..\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\29
+  ⎿  Read ..\..\Users\<利用者の名前>\AppData\Local\Temp\claude\C--devs-Blitzdrache0\29
      15c046-a3e0-4ef7-8a84-149de9e29f0b\scratchpad\issue45_done.md (34 lines)
-  ⎿  Read ..\..\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\29
+  ⎿  Read ..\..\Users\<利用者の名前>\AppData\Local\Temp\claude\C--devs-Blitzdrache0\29
      15c046-a3e0-4ef7-8a84-149de9e29f0b\scratchpad\pr_b_body_final.md (62 lines)
-  ⎿  Read ..\..\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\29
+  ⎿  Read ..\..\Users\<利用者の名前>\AppData\Local\Temp\claude\C--devs-Blitzdrache0\29
      15c046-a3e0-4ef7-8a84-149de9e29f0b\scratchpad\pr_a_body_final.md (73 lines)
   ⎿  Skills restored (スレッド終了, rule)
 

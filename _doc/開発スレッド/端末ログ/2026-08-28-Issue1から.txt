@@ -2448,7 +2448,7 @@
 ● Bash(for f in ~/.codex/sessions/2026/08/28/rollout-2026-08-28T08-55-41-*.jsonl
       ~/.codex/sessions/2026/08/28/rollout-2026-08-28T08-57-17-*.jsonl; do echo
       "== $f"; ls…)
-  ⎿  == /c/Users/pokr301qup/.codex/sessions/2026/08/28/rollout-2026-08-28T0
+  ⎿  == ~/.codex/sessions/2026/08/28/rollout-2026-08-28T0
      8-55-41-01a045a6-8894-7ec0-b88e-8f6e70997e6c.jsonl
      134155 8月 28 08:56
      … +12 lines (ctrl+o to expand)
@@ -2623,19 +2623,19 @@
 
 ● Bash(git status --short | grep "^??"; echo ===集計; git status --short | awk
       '{print $1}' | sort | uniq -c)
-  ⎿  ?? CUsersPOKR30~1AppDataLocalTempclaudeC--devs-Blitzdrache04570df28-a
+  ⎿  ?? CUsers<利用者の名前>AppDataLocalTempclaudeC--devs-Blitzdrache04570df28-a
      837-42d3-906e-df61888c4095scratchpadjp_identifiers.txt
-     ?? CUsersPOKR30~1AppDataLocalTempclaudeC--devs-Blitzdrache04570df28-a
+     ?? CUsers<利用者の名前>AppDataLocalTempclaudeC--devs-Blitzdrache04570df28-a
      … +19 lines (ctrl+o to expand)
 
-● Bash(rm "CUsersPOKR30~1AppDataLocalTempclaudeC--devs-Blitzdrache04570df28-a837
+● Bash(rm "CUsers<利用者の名前>AppDataLocalTempclaudeC--devs-Blitzdrache04570df28-a837
       -42d3-906e-df61888c4095scratchpadjp_identifiers.txt"
-      "CUsersPOKR30~1AppDataLocalTempcla…)
+      "CUsers<利用者の名前>AppDataLocalTempcla…)
   ⎿  Error: Exit code 1
-     rm: cannot remove 'CUsersPOKR30~1AppDataLocalTempclaudeC--devs-Blitzdrache0
+     rm: cannot remove 'CUsers<利用者の名前>AppDataLocalTempclaudeC--devs-Blitzdrache0
      4570df28-a837-42d3-906e-df61888c4095scratchpadjp_identifiers.txt': No such 
      file or directory
-     rm: cannot remove 'CUsersPOKR30~1AppDataLocalTempclaudeC--devs-Blitzdrache0
+     rm: cannot remove 'CUsers<利用者の名前>AppDataLocalTempclaudeC--devs-Blitzdrache0
      4570df28-a837-42d3-906e-df61888c4095scratchpadrenderer_files.txt': No such 
      file or directory
 
@@ -2643,9 +2643,9 @@
 
   Listed 1 directory (ctrl+o to expand)
 
-● Bash(rm "C:UsersPOKR30~1AppDataLocalTempclaudeC--devs-Blitzdrache04570df28-a83
+● Bash(rm "C:Users<利用者の名前>AppDataLocalTempclaudeC--devs-Blitzdrache04570df28-a83
       7-42d3-906e-df61888c4095scratchpadjp_identifiers.txt"
-      "C:UsersPOKR30~1AppDataLocalTempc…)
+      "C:Users<利用者の名前>AppDataLocalTempc…)
   ⎿  [main ecae9d1d] chore:
      検証用のtargetディレクトリをどの階層でも無視する
 

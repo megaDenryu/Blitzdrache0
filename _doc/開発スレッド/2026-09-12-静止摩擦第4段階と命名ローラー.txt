@@ -18,20 +18,20 @@
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_tol_4f8985bf_
   20260912-033000.log
   計器2本すべて終了コード0。詳細は物理実装員へ送信済み。
-  ⎿  Read ..\..\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61
+  ⎿  Read ..\..\Users\<利用者の名前>\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61
      2e37aa-a38d-4d29-a7a3-b0e9508d9f15\scratchpad\stage_c_findings.md (24 
      lines)
-  ⎿  Read ..\..\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61
+  ⎿  Read ..\..\Users\<利用者の名前>\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61
      2e37aa-a38d-4d29-a7a3-b0e9508d9f15\scratchpad\issue_substep_convergence.md 
      (33 lines)
-  ⎿  Read ..\..\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61
+  ⎿  Read ..\..\Users\<利用者の名前>\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61
      2e37aa-a38d-4d29-a7a3-b0e9508d9f15\scratchpad\prompt_59_stage_c.md (56 
      lines)
-  ⎿  Read ..\..\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61
+  ⎿  Read ..\..\Users\<利用者の名前>\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61
      2e37aa-a38d-4d29-a7a3-b0e9508d9f15\scratchpad\issue_fallback_branch.md (35 
      lines)
   ⎿  Read 
-     ..\..\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\612e37a
+     ..\..\Users\<利用者の名前>\AppData\Local\Temp\claude\C--devs-Blitzdrache0\612e37a
      a-a38d-4d29-a7a3-b0e9508d9f15\scratchpad\issue59_stage_b_ruling_draft.md 
      (53 lines)
 

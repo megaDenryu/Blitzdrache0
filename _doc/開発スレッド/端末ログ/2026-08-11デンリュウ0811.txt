@@ -18,9 +18,9 @@
   Read 1 file (ctrl+o to expand)
 
 ● Bash(cd "C:/devs/Blitzdrache0" && ls -la _doc/開発スレッド/ | tail -20)
-  ⎿  -rw-r--r-- 1 pokr301qup 197121  68938  7月 29 00:35 開発スレッド_2026-
+  ⎿  -rw-r--r-- 1 <利用者の名前> 197121  68938  7月 29 00:35 開発スレッド_2026-
      07-28_セッション救出とOW3完走.md
-     -rw-r--r-- 1 pokr301qup 197121 164159  7月 28 23:00 開発スレッド_2026-
+     -rw-r--r-- 1 <利用者の名前> 197121 164159  7月 28 23:00 開発スレッド_2026-
      … +24 lines (ctrl+o to expand)
 
   Read 1 file (ctrl+o to expand)

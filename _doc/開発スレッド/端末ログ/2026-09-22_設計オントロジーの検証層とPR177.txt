@@ -66,7 +66,7 @@
   丈夫です。                                                                    
   」と言っていました。                                                          
 
-● Bash(cd /c/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 2>/dev/null;
+● Bash(cd ~/ripository/megaDenryu/Blitzdrache0 2>/dev/null;
       for n in 170 171 172 173; do echo "=============== ISSUE $n
       ==============="; gh issue vi…)
   ⎿  =============== ISSUE 170 ===============
@@ -110,7 +110,7 @@
 ● 大量のスコープだ。依存順(#170 → #173、#171は独立、#172は#170の結論に依る)を守
   りつつ並列化する。まず現状を調べ、同時に調査系のエージェントを走らせる。
 
-● Bash(cd /c/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0; echo "===
+● Bash(cd ~/ripository/megaDenryu/Blitzdrache0; echo "===
       blitz_design ==="; find crates/blitz_design -type f | head -50; echo; echo
       "=== xtask confo…)
   ⎿  === blitz_design ===
@@ -122,7 +122,7 @@
    ├ Survey 仕様/方針 types
    └ Survey M要求 candidates
 
-● Bash(cd /c/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0; echo "===
+● Bash(cd ~/ripository/megaDenryu/Blitzdrache0; echo "===
       lib.rs ==="; cat crates/blitz_design/src/lib.rs; echo; echo "=== marker.rs
       ==="; cat crates…)
   ⎿  === lib.rs ===
@@ -131,7 +131,7 @@
      工程。存在の分
      … +156 lines (ctrl+o to expand)
 
-● Bash(cd /c/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0; echo "===
+● Bash(cd ~/ripository/megaDenryu/Blitzdrache0; echo "===
       design_ontology.rs ==="; cat xtask/src/conform/design_ontology.rs; echo;
       echo "=== design_o…)
   ⎿  === design_ontology.rs ===
@@ -142,7 +142,7 @@
   ⎿  (another command ran in this repository at the same time; a change 
      made by either may show under either result)
 
-● Bash(cd /c/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0; ls -1
+● Bash(cd ~/ripository/megaDenryu/Blitzdrache0; ls -1
       xtask/src/conform/design_ontology/; echo "=== wc ==="; wc -l
       xtask/src/conform/design_ontology/…)
   ⎿  exclusive_classification_assertion.rs
@@ -150,7 +150,7 @@
      existence_marker_form_tests.rs
      … +90 lines (ctrl+o to expand)
 
-● Bash(cd /c/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0; for f in
+● Bash(cd ~/ripository/megaDenryu/Blitzdrache0; for f in
       type_definition trait_implementation syntax_checker module_path; do echo
       "=== $f.rs ==="; ca…)
   ⎿  === type_definition.rs ===
@@ -161,7 +161,7 @@
 ● 基盤は既に xtask/src/conform/design_ontology/ に構文解析器がある。これを土台に
   載せる。共通の契約を私が先に書き、そこから並列に分ける。
 
-● Bash(cd /c/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0; git checkout
+● Bash(cd ~/ripository/megaDenryu/Blitzdrache0; git checkout
       -b feat/issue-170-design-relation-proposition 2>&1 | tail -2; echo "===
       esca files ===";…)
   ⎿  Switched to a new branch 'feat/issue-170-design-relation-proposition'
@@ -3356,7 +3356,7 @@
   ⎿  Message queued for delivery to a37c9df20057ab023 at its next tool 
      round.
 
-● Bash(cd /c/Users/t-yamanaka/.claude/projects/C--Users-t-yamanaka-ripository-me
+● Bash(cd ~/.claude/projects/C--Users-t-yamanaka-ripository-me
       gaDenryu-Blitzdrache0/memory && cat >
       feedback-parallel-agents-shared-index.md <<'EOF'…)
   ⎿  - [語彙は区切られたドメインごとに区分する](feedback-bounded-context-vo

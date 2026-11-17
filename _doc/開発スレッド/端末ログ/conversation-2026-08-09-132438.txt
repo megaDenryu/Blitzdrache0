@@ -2969,7 +2969,7 @@
 
 ● Write(~\.claude\agents\命名チェック員.md)
   ⎿  Wrote 26 lines to
-     ..\..\Users\pokr301qup\.claude\agents\命名チェック員.md
+     ..\..\Users\<利用者の名前>\.claude\agents\命名チェック員.md
        1 ---
        3 description: 差分・指定領域の日本語識別子を「日本語命名の受理条
          件」(グローバルCLAUDE.md、2026-08-09制定)で検査し、違反を列挙す
@@ -2983,7 +2983,7 @@
      … +34 lines (ctrl+o to expand)
 
 ● Write(~\.claude\agents\リネーム員.md)
-  ⎿  Wrote 27 lines to ..\..\Users\pokr301qup\.claude\agents\リネーム員.md
+  ⎿  Wrote 27 lines to ..\..\Users\<利用者の名前>\.claude\agents\リネーム員.md
        1 ---
        3 description: 命名チェック員が検出した日本語識別子の違反を、受理
          条件を満たす名前へリネームする専任実装員(sonnet)。機能変更と別コ

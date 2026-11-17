@@ -2460,7 +2460,7 @@
 
 ● Bash(ls -l --time-style=full-iso target/release/blitz_app.exe | head -1; git
       log -1 --format="%h %ci" HEAD)
-  ⎿  -rwxr-xr-x 2 pokr301qup 197121 5510144 2026-08-06 01:05:38.635135000 +
+  ⎿  -rwxr-xr-x 2 <利用者の名前> 197121 5510144 2026-08-06 01:05:38.635135000 +
      0900 target/release/blitz_app.exe
      bb3cac3 2026-08-06 00:12:28 +0900
 
