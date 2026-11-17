@@ -39,30 +39,30 @@ impl 編集できるファイル for メモ {
         適用した結果::new(Self { 本文: 確かめた適用 }, self.本文, ())
     }
 
-    fn 取り消しの材料で戻す(self, 材料: String) -> 戻した結果<Self> {
+    fn apply取り消しの材料(self, 材料: String) -> 戻した結果<Self> {
         戻した結果::new(Self { 本文: 材料 }, ())
     }
 }
 
 #[derive(Debug, thiserror::Error)]
 #[error("{0}")]
-pub(crate) struct メモの読み込みError(serde_json::Error);
+pub(crate) struct メモのreadError(serde_json::Error);
 
-impl 読めなかった理由を判定できる for メモの読み込みError {
+impl 読めなかった理由を判定できる for メモのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         読めなかった理由Kind::内容が壊れていた
     }
 }
 
 impl 保存できるファイル for メモ {
-    type 保存の内容の読み込みError = メモの読み込みError;
+    type 保存の内容のreadError = メモのreadError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(serde_json::to_vec(&self.本文).unwrap())
     }
 
-    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, メモの読み込みError> {
-        serde_json::from_slice(内容.バイト列()).map(|本文| Self { 本文 }).map_err(メモの読み込みError)
+    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, メモのreadError> {
+        serde_json::from_slice(内容.バイト列()).map(|本文| Self { 本文 }).map_err(メモのreadError)
     }
 }
 

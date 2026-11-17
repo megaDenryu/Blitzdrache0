@@ -10,49 +10,49 @@ use crate::error::重ね描きError;
 /// 1フレームぶんの重ね描きの線と三角形。`何も描かない`の値はパスを1本も積ませない。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 重ね描きの線と面<'a> {
-    線の頂点一覧: &'a [重ね描きの頂点],     // 2つずつで1本の線
-    三角形の頂点一覧: &'a [重ね描きの頂点], // 3つずつで1つの三角形
+    線の頂点list: &'a [重ね描きの頂点],     // 2つずつで1本の線
+    三角形の頂点list: &'a [重ね描きの頂点], // 3つずつで1つの三角形
 }
 
 impl<'a> 重ね描きの線と面<'a> {
     /// 線も三角形も持たない値。ゲームはこの値を渡し、レンダラーは重ね描きのパスを積まない。
     pub const fn empty() -> Self {
         Self {
-            線の頂点一覧: &[], 三角形の頂点一覧: &[]
+            線の頂点list: &[], 三角形の頂点list: &[]
         }
     }
 
     /// 線の頂点の並びを置き換えた値を返す。頂点の数が2の倍数でなければ拒む。
-    pub fn try_線を置き換える(self, 線の頂点一覧: &'a [重ね描きの頂点]) -> Result<Self, 重ね描きError> {
-        if !線の頂点一覧.len().is_multiple_of(2) {
-            return Err(重ね描きError::線の頂点の数が2の倍数でない(線の頂点一覧.len()));
+    pub fn try_線を置き換える(self, 線の頂点list: &'a [重ね描きの頂点]) -> Result<Self, 重ね描きError> {
+        if !線の頂点list.len().is_multiple_of(2) {
+            return Err(重ね描きError::線の頂点の数が2の倍数でない(線の頂点list.len()));
         }
-        Ok(Self { 線の頂点一覧, ..self })
+        Ok(Self { 線の頂点list, ..self })
     }
 
     /// 三角形の頂点の並びを置き換えた値を返す。頂点の数が3の倍数でなければ拒む。
-    pub fn try_三角形を置き換える(self, 三角形の頂点一覧: &'a [重ね描きの頂点]) -> Result<Self, 重ね描きError> {
-        if !三角形の頂点一覧.len().is_multiple_of(3) {
-            return Err(重ね描きError::三角形の頂点の数が3の倍数でない(三角形の頂点一覧.len()));
+    pub fn try_三角形を置き換える(self, 三角形の頂点list: &'a [重ね描きの頂点]) -> Result<Self, 重ね描きError> {
+        if !三角形の頂点list.len().is_multiple_of(3) {
+            return Err(重ね描きError::三角形の頂点の数が3の倍数でない(三角形の頂点list.len()));
         }
-        Ok(Self { 三角形の頂点一覧, ..self })
+        Ok(Self { 三角形の頂点list, ..self })
     }
 
-    pub fn 線の頂点一覧(&self) -> &'a [重ね描きの頂点] {
-        self.線の頂点一覧
+    pub fn 線の頂点list(&self) -> &'a [重ね描きの頂点] {
+        self.線の頂点list
     }
 
-    pub fn 三角形の頂点一覧(&self) -> &'a [重ね描きの頂点] {
-        self.三角形の頂点一覧
+    pub fn 三角形の頂点list(&self) -> &'a [重ね描きの頂点] {
+        self.三角形の頂点list
     }
 
     /// 線も三角形も持たないか。持たないフレームはパスを積まない。
     pub fn 何も描かないか(&self) -> bool {
-        self.線の頂点一覧.is_empty() && self.三角形の頂点一覧.is_empty()
+        self.線の頂点list.is_empty() && self.三角形の頂点list.is_empty()
     }
 
     /// 線と三角形の頂点の合計。レンダラーの容量と比べる数である。
     pub fn 頂点の総数(&self) -> usize {
-        self.線の頂点一覧.len() + self.三角形の頂点一覧.len()
+        self.線の頂点list.len() + self.三角形の頂点list.len()
     }
 }

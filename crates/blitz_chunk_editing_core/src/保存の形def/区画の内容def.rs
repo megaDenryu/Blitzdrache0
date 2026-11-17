@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::世界のファイルの読み込みError;
+use super::世界のファイルのreadError;
 use super::動物の区画の内容def::try_動物の区画を読む;
 use super::区画の外枠def::区画の外枠;
 use super::区画の種類def::区画Kind;
@@ -40,7 +40,7 @@ impl MValueObject for 区画の内容 {}
 
 impl 区画の内容 {
     // 区画の種類の内容を読む。格子の区画は長さが区画割りの格子点の数と合わなければ、どの区画も内容が検査を通らなければ、読めない理由を返す。
-    pub(super) fn try_読む(外枠: &区画の外枠<'_>, 区画割り: 世界の区画割り) -> Result<Self, 世界のファイルの読み込みError> {
+    pub(super) fn try_読む(外枠: &区画の外枠<'_>, 区画割り: 世界の区画割り) -> Result<Self, 世界のファイルのreadError> {
         let (種類, 内容) = (外枠.種類(), 外枠.内容());
         match 種類 {
             区画Kind::高さ => {
@@ -48,14 +48,14 @@ impl 区画の内容 {
                     .iter()
                     .map(|四バイト| blitz_math::メートル::try_new(f32::from_le_bytes(*四バイト)))
                     .collect::<Result<Vec<_>, _>>()?;
-                Ok(Self::高さ(世界の高さの格子::try_from高さの並び(区画割り, 高さの並び).map_err(世界のファイルの読み込みError::高さの並びが不正)?))
+                Ok(Self::高さ(世界の高さの格子::try_from高さの並び(区画割り, 高さの並び).map_err(世界のファイルのreadError::高さの並びが不正)?))
             }
             区画Kind::材質 => {
                 let 重みの並び = try_格子点ごとの4バイト(種類, 区画割り, 内容)?
                     .iter()
                     .map(|四バイト| 層の重み::try_from草と泥と岩と砂の順の4バイト(*四バイト))
                     .collect::<Result<Vec<_>, _>>()
-                    .map_err(世界のファイルの読み込みError::材質の重みが不正)?;
+                    .map_err(世界のファイルのreadError::材質の重みが不正)?;
                 let 格子 = 世界の材質の格子::try_from重みの並び(区画割り, 重みの並び);
                 Ok(Self::材質(格子.unwrap_or_else(|誤り| panic!("長さを確かめた重みの並びが区画割りの格子点の数を持つという前提が破られた: {誤り}"))))
             }
@@ -80,10 +80,10 @@ impl 区画の内容 {
 }
 
 // 世界の格子の区画(高さ・材質)の内容を、格子点ごとの4バイトに分ける。長さが区画割りの格子点の数と合わなければ読めない理由を返す。
-fn try_格子点ごとの4バイト(種類: 区画Kind, 区画割り: 世界の区画割り, 内容: &[u8]) -> Result<&[[u8; 格子点1つのバイト数]], 世界のファイルの読み込みError> {
+fn try_格子点ごとの4バイト(種類: 区画Kind, 区画割り: 世界の区画割り, 内容: &[u8]) -> Result<&[[u8; 格子点1つのバイト数]], 世界のファイルのreadError> {
     let 期待する長さ = 区画割り.世界の格子点の総数() * 格子点1つのバイト数;
     if 内容.len() != 期待する長さ {
-        return Err(世界のファイルの読み込みError::区画の内容の長さが合わない {
+        return Err(世界のファイルのreadError::区画の内容の長さが合わない {
             区画の種類の番号: 種類.番号(),
             内容の長さ: 内容.len(),
             期待する長さ,

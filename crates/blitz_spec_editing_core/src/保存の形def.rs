@@ -9,7 +9,7 @@ use serde_json::Value;
 
 use crate::仕様シートdef::仕様シート;
 use crate::仕様データ;
-use crate::仕様データの読み込みerrordef::仕様データの読み込みError;
+use crate::仕様データのreaderrordef::仕様データのreadError;
 
 /// 仕様データのファイルの、点を除いた拡張子。
 pub(crate) const 仕様データの点を除いた拡張子: &str = "blitzspec";
@@ -24,13 +24,13 @@ pub(crate) fn to版1の値(ファイル: &仕様データ) -> Value {
 }
 
 /// 保存の形の版1(仕様シートの配列)の JSON の値から、仕様データを読む。形に合わなければ断る。
-fn try_from版1の値(値: Value) -> Result<仕様データ, 仕様データの読み込みError> {
-    let シートlist = serde_json::from_value::<Vec<仕様シート>>(値).map_err(|理由| 仕様データの読み込みError::形に合わない { 説明: 理由.to_string() })?;
+fn try_from版1の値(値: Value) -> Result<仕様データ, 仕様データのreadError> {
+    let シートlist = serde_json::from_value::<Vec<仕様シート>>(値).map_err(|理由| 仕様データのreadError::形に合わない { 説明: 理由.to_string() })?;
     Ok(仕様データ::new(シートlist))
 }
 
 /// 保存の形の JSON の値から、仕様データを読む。配列は版1として読み、オブジェクトは版の欄の版で読む。どちらでもない値は、版1の形に合わないとして断る。
-pub(crate) fn try_from保存の形の値(値: Value) -> Result<仕様データ, 仕様データの読み込みError> {
+pub(crate) fn try_from保存の形の値(値: Value) -> Result<仕様データ, 仕様データのreadError> {
     match 値 {
         Value::Object(欄) => try_from版の欄を持つオブジェクト(&欄),
         その他の値 => try_from版1の値(その他の値),
@@ -39,17 +39,17 @@ pub(crate) fn try_from保存の形の値(値: Value) -> Result<仕様データ, 
 
 // 版の欄を持つオブジェクトを読む。読める範囲は版1だけで、版1は配列であり、版の欄を持つオブジェクトにはまだ読める版が無い。
 // 版2以降を足すときは、判定を通った版で読み込みを振り分ける。
-fn try_from版の欄を持つオブジェクト(欄: &serde_json::Map<String, Value>) -> Result<仕様データ, 仕様データの読み込みError> {
+fn try_from版の欄を持つオブジェクト(欄: &serde_json::Map<String, Value>) -> Result<仕様データ, 仕様データのreadError> {
     let 読んだ版 = 欄
         .get("版")
         .and_then(Value::as_u64)
         .and_then(|番号| u32::try_from(番号).ok())
         .map(保存の形の版の番号::new)
-        .ok_or_else(|| 仕様データの読み込みError::形に合わない {
+        .ok_or_else(|| 仕様データのreadError::形に合わない {
             説明: "配列でも、非負の整数の版の欄を持つオブジェクトでもない".to_string(),
         })?;
     let 確認済みの版 = 読める版.check読める版(読んだ版)?;
-    Err(仕様データの読み込みError::形に合わない {
+    Err(仕様データのreadError::形に合わない {
         説明: format!("版{確認済みの版}は配列で書く版であり、版の欄を持つオブジェクトでは書かない"),
     })
 }

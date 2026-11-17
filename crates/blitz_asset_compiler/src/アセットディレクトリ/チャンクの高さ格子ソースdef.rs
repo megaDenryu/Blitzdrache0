@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use blitz_engine::チャンク座標;
 
 use super::高さ格子のファイルdef::高さ格子のファイル;
-use crate::高さ格子のソース形式::高さ格子ファイルの読み込みError;
+use crate::高さ格子のソース形式::高さ格子ファイルのreadError;
 use blitz_terrain_bake::高さ格子;
 
 /// 焼く前のチャンク1つ。どの座標のどのファイルかを持ち、読み込むと中身を持つ形へ変わる。
@@ -27,7 +27,7 @@ impl チャンクの高さ格子ソース {
         self.座標
     }
 
-    pub fn try_読み込む(&self) -> Result<チャンクの高さ格子, 高さ格子ファイルの読み込みError> {
+    pub fn try_読み込む(&self) -> Result<チャンクの高さ格子, 高さ格子ファイルのreadError> {
         Ok(チャンクの高さ格子 {
             座標: self.座標,
             格子: self.ファイル.try_読み込む()?,

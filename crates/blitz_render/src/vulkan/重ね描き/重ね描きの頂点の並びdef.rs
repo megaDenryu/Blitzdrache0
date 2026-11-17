@@ -35,7 +35,7 @@ impl 重ね描きの頂点List {
             });
         }
         self.バイト列.clear();
-        for 頂点 in 線と面.線の頂点一覧().iter().chain(線と面.三角形の頂点一覧()) {
+        for 頂点 in 線と面.線の頂点list().iter().chain(線と面.三角形の頂点list()) {
             self.try_頂点を1つ足す(頂点, カメラ大域原点)?;
         }
         Ok(())

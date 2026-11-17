@@ -20,20 +20,20 @@ mod エンジン材質名の生成errordef;
 mod 地表層ごとの材質索引def;
 #[path = "地表層テクスチャ集/地表層テクスチャ集def.rs"]
 mod 地表層テクスチャ集def;
+#[path = "地表層テクスチャ集/地表層テクスチャ集のreaderrordef.rs"]
+mod 地表層テクスチャ集のreaderrordef;
 #[path = "地表層テクスチャ集/地表層テクスチャ集の安定id.rs"]
 mod 地表層テクスチャ集の安定id;
-#[path = "地表層テクスチャ集/地表層テクスチャ集の読み込みerrordef.rs"]
-mod 地表層テクスチャ集の読み込みerrordef;
 
 pub use error::地表層テクスチャ集の生成Error;
-pub use reader::地表層テクスチャ集の読み口;
+pub use reader::地表層テクスチャ集の読み取り器;
 pub use tile::地表層のタイル;
 pub use エンジン材質名def::エンジン材質名;
 pub use エンジン材質名の生成errordef::エンジン材質名の生成Error;
 pub use 地表層ごとの材質索引def::地表層ごとの材質索引;
 pub use 地表層テクスチャ集def::地表層テクスチャ集;
+pub use 地表層テクスチャ集のreaderrordef::地表層テクスチャ集のreadError;
 pub use 地表層テクスチャ集の安定id::世界の地表層テクスチャ集の安定IDの文字列;
-pub use 地表層テクスチャ集の読み込みerrordef::地表層テクスチャ集の読み込みError;
 
 /// 実行時形式との往復は`asset/実行時形式/地表層テクスチャ集の版1`が実装し、その入口をここから見せ直す。
 pub use crate::asset::実行時形式::{try_地表層テクスチャ集を実行時形式へ格納する, try_実行時形式から地表層テクスチャ集を読む, 地表層テクスチャ集の実行時形式の読み書きError};

@@ -30,7 +30,7 @@ use serde_json::Value;
 use declaration::接合点の宣言;
 use ノードの追加情報の走査::try_接合点の宣言の並びを取り出す;
 
-pub use error::{接合点の読み取りError, 部品の読み取りError, 部品カタログの読み込みError};
+pub use error::{接合点の読み取りError, 部品の読み取りError, 部品カタログのreadError};
 pub use outcome::接合点の読み取りの成否;
 pub use 部品のファイルdef::部品のglTFのファイル;
 pub use 部品カタログの読み込み係def::部品カタログの読み込み係;

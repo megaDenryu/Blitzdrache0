@@ -12,7 +12,7 @@ mod 高さ格子ファイルの読み込みエラーdef;
 
 pub use read::try_高さ格子を読み込む;
 pub use write::高さ格子を格納する;
-pub use 高さ格子ファイルの読み込みエラーdef::高さ格子ファイルの読み込みError;
+pub use 高さ格子ファイルの読み込みエラーdef::高さ格子ファイルのreadError;
 
 /// ファイル先頭の固定識別値。別形式のバイト列を高さの並びとして読み進めないための識別子である。
 pub(crate) const 固定識別値: [u8; 8] = *b"BLITZHGT";

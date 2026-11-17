@@ -2,12 +2,12 @@
 
 use std::collections::HashSet;
 
-use super::{建物外形カタログ, 建物外形カタログの現在の形式版, 建物外形カタログ読み込みError, 建物外形定義};
+use super::{建物外形カタログ, 建物外形カタログreadError, 建物外形カタログの現在の形式版, 建物外形定義};
 
 impl 建物外形カタログ {
-    pub(super) fn check(&self) -> Result<(), 建物外形カタログ読み込みError> {
+    pub(super) fn check(&self) -> Result<(), 建物外形カタログreadError> {
         if self.形式版 != 建物外形カタログの現在の形式版 {
-            return Err(建物外形カタログ読み込みError::未対応の形式版 {
+            return Err(建物外形カタログreadError::未対応の形式版 {
                 実際: self.形式版,
                 対応: 建物外形カタログの現在の形式版,
             });
@@ -20,24 +20,24 @@ impl 建物外形カタログ {
     }
 }
 
-fn check定義(定義: &建物外形定義, 識別子一覧: &mut HashSet<String>) -> Result<(), 建物外形カタログ読み込みError> {
+fn check定義(定義: &建物外形定義, 識別子一覧: &mut HashSet<String>) -> Result<(), 建物外形カタログreadError> {
     if !識別子一覧.insert(定義.識別子.文字列().to_string()) {
-        return Err(建物外形カタログ読み込みError::内容が不正(format!("建物識別子が重複している: {:?}", 定義.識別子)));
+        return Err(建物外形カタログreadError::内容が不正(format!("建物識別子が重複している: {:?}", 定義.識別子)));
     }
     if 定義.表示名.is_empty() || 定義.部品の識別子一覧.is_empty() {
-        return Err(建物外形カタログ読み込みError::内容が不正(format!("{}の表示名または部品一覧が空である", 定義.識別子)));
+        return Err(建物外形カタログreadError::内容が不正(format!("{}の表示名または部品一覧が空である", 定義.識別子)));
     }
     if 定義.ベイ.横 == 0 || 定義.ベイ.奥 == 0 || 定義.ベイ.階 == 0 {
-        return Err(建物外形カタログ読み込みError::内容が不正(format!("{}のベイ構造に0が含まれる", 定義.識別子)));
+        return Err(建物外形カタログreadError::内容が不正(format!("{}のベイ構造に0が含まれる", 定義.識別子)));
     }
     if !入口方向を利用できるか(定義) {
-        return Err(建物外形カタログ読み込みError::内容が不正(format!("{}の入口方向が不正である", 定義.識別子)));
+        return Err(建物外形カタログreadError::内容が不正(format!("{}の入口方向が不正である", 定義.識別子)));
     }
     for 軸 in 0..3 {
         let 最小 = 定義.外接箱.最小[軸];
         let 最大 = 定義.外接箱.最大[軸];
         if !最小.is_finite() || !最大.is_finite() || 最小 > 最大 {
-            return Err(建物外形カタログ読み込みError::内容が不正(format!("{}の外接箱が不正である", 定義.識別子)));
+            return Err(建物外形カタログreadError::内容が不正(format!("{}の外接箱が不正である", 定義.識別子)));
         }
     }
     Ok(())

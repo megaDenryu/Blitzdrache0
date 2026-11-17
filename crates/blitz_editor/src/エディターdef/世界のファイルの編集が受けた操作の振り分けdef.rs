@@ -1,7 +1,7 @@
 //! 世界のファイルの編集が受けた操作の振り分け: 世界のファイルの編集が受けて行った画面の操作の結果1つを使い切って分けた、エディターが続けて行う後始末の並びと、ファイルの操作の結果。
 //! 参照: `_doc/設計/エディターの部品の型の実装の設計.md`「持ち主」。
 
-use blitz_chunk_editing_core::世界のファイルの読み込みError;
+use blitz_chunk_editing_core::世界のファイルのreadError;
 use blitz_editor_view::ファイルの操作Result;
 
 use super::世界のファイルの編集def::世界のファイルの編集が受けた操作Result;
@@ -11,7 +11,7 @@ use super::部品が求める後始末listdef::部品が求める後始末List;
 #[derive(Debug)]
 pub(super) struct 世界のファイルの編集が受けた操作の振り分け {
     pub(super) 後始末list: 部品が求める後始末List,
-    pub(super) ファイルの操作の結果: Option<ファイルの操作Result<世界のファイルの読み込みError>>,
+    pub(super) ファイルの操作の結果: Option<ファイルの操作Result<世界のファイルのreadError>>,
 }
 
 impl 世界のファイルの編集が受けた操作の振り分け {
@@ -24,7 +24,7 @@ impl 世界のファイルの編集が受けた操作の振り分け {
             },
             世界のファイルの編集が受けた操作Result::履歴を戻した(変更の種類) => Self::from後始末list(部品が求める後始末List::from履歴を戻した変更(変更の種類)),
             世界のファイルの編集が受けた操作Result::選んでいるものの操作を行った(結果) => Self::from後始末list(部品が求める後始末List::from道具の操作の結果(結果)),
-            世界のファイルの編集が受けた操作Result::視点の操作を行った { 動いたか } => Self::from後始末list(部品が求める後始末List::from絵が変わるか(動いたか)),
+            世界のファイルの編集が受けた操作Result::視点の操作を行った { 動いたか } => Self::from後始末list(部品が求める後始末List::from絵の変化の有無(動いたか)),
         }
     }
 

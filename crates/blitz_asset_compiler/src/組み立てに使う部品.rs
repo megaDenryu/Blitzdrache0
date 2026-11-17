@@ -70,7 +70,7 @@ impl 部品と原型の対応List {
 }
 
 fn 読めなかった(ソースのファイル: &絶対ファイルパス, 誤り: crate::loader::部品の読み取りError) -> アセットのコンパイルError {
-    組み立てに使う部品の組み上げError::部品カタログを組めない(crate::loader::部品カタログの読み込みError::部品を読めない {
+    組み立てに使う部品の組み上げError::部品カタログを組めない(crate::loader::部品カタログのreadError::部品を読めない {
         パス: ソースのファイル.to_string(), 誤り
     })
     .into()

@@ -10,7 +10,7 @@ mod 決まった回数を描く起動def;
 
 use std::time::Instant;
 
-use blitz_chunk_editing_core::{世界のファイル, 世界のファイルの読み込みError};
+use blitz_chunk_editing_core::{世界のファイル, 世界のファイルのreadError};
 use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の表示Error};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_view::{エディターのパネルの並べ方, エディターの画面, シーンビューの番号, ファイルの操作Result, ファイルの開閉};
@@ -102,7 +102,7 @@ impl エディターの動作Kind {
     }
 
     /// 画面の自動テストの起動なら、エディターが命令を行い終えた後に、画面から求めたファイルの操作の結果と操作の後のファイルを確かめさせる。ほかの起動では何もしない。
-    pub(crate) fn 行わせた操作の後を確かめる(&mut self, 結果: Option<&ファイルの操作Result<世界のファイルの読み込みError>>, ファイル: &ファイルの開閉<世界のファイル>) {
+    pub(crate) fn 行わせた操作の後を確かめる(&mut self, 結果: Option<&ファイルの操作Result<世界のファイルのreadError>>, ファイル: &ファイルの開閉<世界のファイル>) {
         if let Some(自動テスト) = self.画面の自動テストmut() {
             自動テスト.行わせた操作の後を確かめる(結果, ファイル);
         }

@@ -7,7 +7,7 @@ use std::ops::RangeInclusive;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::チャンクの格子点の範囲def::to実数;
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の切り捨ての計算::calc切り捨てた整数;
 use crate::{チャンクの格子点の範囲, 押し当てた場所, 筆の半径, 造成の押し当て};
 
 /// 世界の格子点とは、世界の格子の格子点1つを、東の添字と南の添字で指す値のことである。矩形の走査だけが作る。
@@ -104,7 +104,7 @@ impl 格子点の矩形 {
 
 // 0以上で世界の最後の添字以下の整数の値の実数を、添字にする。
 fn 格子位置の添字(格子位置: f64) -> usize {
-    calc実数の整数の床(格子位置)
+    calc切り捨てた整数(格子位置)
         .and_then(|整数| usize::try_from(整数).ok())
         .unwrap_or_else(|| panic!("0以上で世界の最後の添字以下の整数の値は添字になるという不変条件が破られた"))
 }

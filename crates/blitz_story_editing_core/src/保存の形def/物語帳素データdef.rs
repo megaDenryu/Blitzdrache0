@@ -8,7 +8,7 @@ use ron::ser::PrettyConfig;
 use serde::{Deserialize, Serialize};
 
 use super::{登場人物素データ, 章素データ};
-use crate::{改訂, 物語帳, 物語帳の検証Error, 物語帳の読み込みError};
+use crate::{改訂, 物語帳, 物語帳のreadError, 物語帳の確認Error};
 
 // このクレートが読める保存の形の版の範囲。保存は常に最新の版で書く。版2は移植元の版の番号であり、振り直さない。
 const 読める版: 読める保存の形の版の範囲 = 読める保存の形の版の範囲::new(保存の形の版の番号::new(2), 保存の形の版の番号::new(2));
@@ -40,7 +40,7 @@ impl 物語帳素データ {
         }
     }
 
-    pub(super) fn try_into物語帳(self) -> Result<物語帳, 物語帳の検証Error> {
+    pub(super) fn try_into物語帳(self) -> Result<物語帳, 物語帳の確認Error> {
         let 登場人物list = self.登場人物list.into_iter().map(登場人物素データ::try_into登場人物).collect::<Result<Vec<_>, _>>()?;
         let 章list = self.章list.into_iter().map(章素データ::try_into章).collect::<Result<Vec<_>, _>>()?;
         物語帳::try_new(改訂::new(self.改訂), 登場人物list, 章list)
@@ -56,7 +56,7 @@ impl 物語帳素データ {
         保存の内容::new(本文.into_bytes())
     }
 
-    pub(super) fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, 物語帳の読み込みError> {
+    pub(super) fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, 物語帳のreadError> {
         let 見出し: 版の見出し = ron::de::from_bytes(バイト列)?;
         読める版.check読める版(保存の形の版の番号::new(見出し.版))?;
         Ok(ron::de::from_bytes(バイト列)?)

@@ -42,9 +42,9 @@ pub(crate) struct エディターの利用者ごとの設定<並べ方 = 設定�
     シーンビューの状態: BTreeMap<シーンビューの番号, 保存したシーンビューの状態>,
 }
 
-/// 設定の読み込みErrorとは、保存した設定のファイルがあるのに読めなかった理由のことである。
+/// 設定のreadErrorとは、保存した設定のファイルがあるのに読めなかった理由のことである。
 #[derive(Debug, Error)]
-pub(crate) enum 設定の読み込みError {
+pub(crate) enum 設定のreadError {
     #[error("保存したカメラの量を作れなかった: {0}")]
     カメラの量不正(#[from] blitz_math::単位の量の生成Error),
     #[error("保存した設定のファイルを読めなかった: {0}")]
@@ -55,7 +55,7 @@ pub(crate) enum 設定の読み込みError {
     版が読める範囲外(#[from] 保存の形の版の確認Error),
 }
 
-impl 読めなかった理由を判定できる for 設定の読み込みError {
+impl 読めなかった理由を判定できる for 設定のreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),
@@ -129,17 +129,17 @@ impl エディターの利用者ごとの設定 {
     }
 
     /// 保存先のファイルから読む。ファイルが無ければ、まだ保存していないとして無いを返す。ファイルがあるのに読めなければ理由を返す。
-    pub(crate) fn try_読む(パス: &エディターの利用者ごとの設定のパス) -> Result<Option<Self>, 設定の読み込みError> {
+    pub(crate) fn try_読む(パス: &エディターの利用者ごとの設定のパス) -> Result<Option<Self>, 設定のreadError> {
         let ファイル = パス.エディターの設定().パネルの並べ方();
         match ファイル.try_読む() {
             Ok(内容) => Self::try_from保存した内容(&内容).map(Some),
             Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => Ok(None),
-            Err(エラー) => Err(設定の読み込みError::ファイルを読めなかった(エラー)),
+            Err(エラー) => Err(設定のreadError::ファイルを読めなかった(エラー)),
         }
     }
 
     /// 保存した内容から読む。旧い版の内容は今の版の形へ変えて読む。内容が壊れているか、読める版の範囲の外なら理由を返す。
-    pub(crate) fn try_from保存した内容(内容: &[u8]) -> Result<Self, 設定の読み込みError> {
+    pub(crate) fn try_from保存した内容(内容: &[u8]) -> Result<Self, 設定のreadError> {
         設定の保存の形::try_from内容(内容)
     }
 }

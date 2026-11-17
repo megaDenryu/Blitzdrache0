@@ -18,10 +18,10 @@ pub enum 動いている世界Error {
     シーン名不正(#[from] blitz_engine::アセットIDの生成Error),
     /// シーンを読み込めなかった。
     #[error("シーンの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
-    シーン読込失敗(blitz_engine::実行時シーンの読み込みError),
+    シーン読込失敗(blitz_engine::実行時シーンのreadError),
     /// 高さ場を読み込めなかった。
     #[error("高さ場の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
-    高さ場読込失敗(#[from] blitz_engine::高さ場::高さ場の読み込みError),
+    高さ場読込失敗(#[from] blitz_engine::高さ場::高さ場のreadError),
     /// チャンク目録を差し替えられなかった。
     #[error("チャンク目録の差し替えに失敗した: {0}")]
     チャンク目録差し替え失敗(#[from] blitz_engine::チャンク目録の差し替えError),
@@ -45,7 +45,7 @@ pub enum 動いている世界Error {
     描画入力不正(#[from] blitz_scene_conversion::描画入力の変換Error),
     /// 地表層テクスチャ集を読み込めなかった。
     #[error("地表層テクスチャ集の読み込みに失敗した: {0}")]
-    地表層テクスチャ集読込失敗(#[from] blitz_engine::地表層テクスチャ集::地表層テクスチャ集の読み込みError),
+    地表層テクスチャ集読込失敗(#[from] blitz_engine::地表層テクスチャ集::地表層テクスチャ集のreadError),
     /// 布を構築できなかった。
     #[error("布の構築に失敗した: {0}")]
     布の構築失敗(#[from] crate::布の構築Error),

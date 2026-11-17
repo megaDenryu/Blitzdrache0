@@ -45,7 +45,7 @@ struct 版1のシーンビューの視点の保存の形 {
 
 impl 版1の設定の保存の形 {
     /// 初めの並べ方へ戻す設定へ変える。シーンビューの映し方と描き方は透視投影の完全な描き方とする。
-    pub(super) fn try_into初めの並べ方へ戻す設定(self) -> Result<エディターの利用者ごとの設定, super::設定の読み込みError> {
+    pub(super) fn try_into初めの並べ方へ戻す設定(self) -> Result<エディターの利用者ごとの設定, super::設定のreadError> {
         Ok(エディターの利用者ごとの設定::from初めの並べ方へ戻す設定(
             self.メインのウインドウ.and_then(版1のウインドウの保存の形::intoメインのウインドウの位置と大きさ),
             self.シーンビューの視点list
@@ -55,7 +55,7 @@ impl 版1の設定の保存の形 {
                     let 向きと距離 = カメラの向きと距離::new(ラジアン::try_new(視点.方位)?, ラジアン::try_new(視点.見下ろす角)?, メートル::try_new(視点.注視点までの距離)?);
                     Ok((視点.番号, 保存したシーンビューの状態::from透視投影の完全な描き方の向きと距離(向きと距離)))
                 })
-                .collect::<Result<_, super::設定の読み込みError>>()?,
+                .collect::<Result<_, super::設定のreadError>>()?,
         ))
     }
 }

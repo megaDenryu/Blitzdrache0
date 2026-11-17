@@ -4,16 +4,16 @@
 //! 位置と変位と向きを別の型にし、どれも空間の幻影型(ワールドかローカル)を持つ。位置どうしを足す誤りと、ワールドの位置をローカルの座標系の原点からの位置として渡す誤りを型で落とすためである。
 //! 参照: blitz_math の `frame/displacement.rs`(位置と変位と方向を分ける同じ考え方)。
 
-#[path = "倍精度の幾何def/三つの成分def.rs"]
-mod 三つの成分def;
 #[path = "倍精度の幾何def/倍精度の位置def.rs"]
 mod 倍精度の位置def;
 #[path = "倍精度の幾何def/倍精度の向きdef.rs"]
 mod 倍精度の向きdef;
 #[path = "倍精度の幾何def/倍精度の変位def.rs"]
 mod 倍精度の変位def;
+#[path = "倍精度の幾何def/成分の3つ組def.rs"]
+mod 成分の3つ組def;
 
-use 三つの成分def::三つの成分;
 pub use 倍精度の位置def::倍精度の位置;
 pub use 倍精度の向きdef::倍精度の向き;
 pub use 倍精度の変位def::倍精度の変位;
+use 成分の3つ組def::成分の3つ組;

@@ -9,7 +9,7 @@
 use std::time::Duration;
 
 use blitz_engine::カタログ;
-use blitz_engine::高さ場::高さ場の読み込みError;
+use blitz_engine::高さ場::高さ場のreadError;
 use blitz_game::確定済みの操作入力;
 use blitz_math::{ラジアン, 大域ワールド位置, 秒};
 use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
@@ -65,7 +65,7 @@ pub trait 世界実行の入口 {
     fn to進行の要約(&self, 終了時の固定刻みの番号: 固定刻みの番号) -> Option<ゲーム進行の要約>;
 
     /// カタログから高さ場を読む。遊ばない起動はカタログを読まず、遊ばない世界を返す。
-    fn try_カタログから高さ場を読み込む(&self, カタログ: &カタログ) -> Result<ゲーム用高さ場, 高さ場の読み込みError>;
+    fn try_カタログから高さ場を読み込む(&self, カタログ: &カタログ) -> Result<ゲーム用高さ場, 高さ場のreadError>;
 
     /// 読んだ高さ場を渡す。ゲーム固有の状態は、その高さ場の地表へ置き直される。
     fn set高さ場(&mut self, 高さ場: ゲーム用高さ場);

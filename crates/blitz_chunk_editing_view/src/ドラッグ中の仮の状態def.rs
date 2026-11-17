@@ -5,7 +5,7 @@
 
 use blitz_chunk_editing_core::地表材質::ドラッグ中の仮の材質;
 use blitz_chunk_editing_core::{
-    チャンクの格子点の範囲, チャンク編集の変更の範囲, ドラッグ中の仮の地形, 世界のファイル, 世界のファイルCommand, 世界の材質の格子, 世界の高さの格子, 書き換えた資源Kind, 筆のドラッグを確定できない理由
+    チャンクの格子点の範囲, チャンク編集の変更の範囲, ドラッグ中の仮の地形, 世界のファイル, 世界のファイルCommand, 世界の材質の格子, 世界の高さの格子, 書き換えた資源Kind, 筆のドラッグの確定Error
 };
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイル;
@@ -86,7 +86,7 @@ impl ドラッグ中の仮の状態 {
     }
 
     /// 離したときの世界のファイルのコマンド。押し当てが無ければ無く、押した時点からファイルか履歴の位置が変わっていれば確定できない理由を返す。
-    pub fn try_離して世界のファイルのコマンドにする(self, 開いた: &開いている編集ファイル<世界のファイル>) -> Result<Option<世界のファイルCommand>, 筆のドラッグを確定できない理由> {
+    pub fn try_離して世界のファイルのコマンドにする(self, 開いた: &開いている編集ファイル<世界のファイル>) -> Result<Option<世界のファイルCommand>, 筆のドラッグの確定Error> {
         match self {
             Self::造成(仮の地形) => Ok(仮の地形.try_into造成command(開いた)?.map(世界のファイルCommand::from)),
             Self::材質(仮の材質) => Ok(仮の材質.try_into材質command(開いた)?.map(世界のファイルCommand::from)),

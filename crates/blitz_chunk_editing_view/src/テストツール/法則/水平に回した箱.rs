@@ -5,7 +5,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use super::誤差の集計test準備::{calc最小の値, 単精度の丸めの単位};
-use blitz_chunk_editing_core::{大きさを持たない, 縦の軸まわりの回転, 配置情報のTransform};
+use blitz_chunk_editing_core::{大きさなし, 縦の軸まわりの回転, 配置情報のTransform};
 use blitz_math::{メートル, ラジアン, ローカル, 位置, 大域メートル, 大域ワールド位置, 方向};
 
 use crate::光線と形の交差::水平に回した箱;
@@ -36,7 +36,7 @@ fn 原点() -> 大域ワールド位置 {
 
 // 原点(東10・高さ0・南20)に回しの角で置いた、局所の東 -1..1・上 0..3・南 -2..2 の箱。
 fn 置いた箱(回しの角: f32) -> 水平に回した箱 {
-    let transform = 配置情報のTransform::new(原点(), 縦の軸まわりの回転::try_new(ラジアン::new(回しの角)).unwrap(), 大きさを持たない);
+    let transform = 配置情報のTransform::new(原点(), 縦の軸まわりの回転::try_new(ラジアン::new(回しの角)).unwrap(), 大きさなし);
     let 角 = |東: f32, 上: f32, 南: f32| 位置::<ローカル>::new(メートル::new(東), メートル::new(上), メートル::new(南));
     水平に回した箱::from_transformと外接箱(transform, 角(-1.0, 0.0, -2.0), 角(1.0, 3.0, 2.0))
 }

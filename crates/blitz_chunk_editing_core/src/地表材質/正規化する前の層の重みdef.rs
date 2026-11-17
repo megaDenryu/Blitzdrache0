@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::地表材質の層def::地表材質の層;
 use super::層の重みdef::層の重み;
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の切り捨ての計算::calc切り捨てた整数;
 
 // 正規化する前の層の重みとは、筆の加算や岩の比率を掛けた後の、合計が255とは限らない4層の0以上の有限の実数の重みのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -42,7 +42,7 @@ impl 正規化する前の層の重み {
             return 層の重み::草だけの重み();
         }
         let 比率 = self.0.map(|値| 値 / 合計 * 255.0);
-        let mut 整数部 = 比率.map(|値| match calc実数の整数の床(値).and_then(|整数| u16::try_from(整数).ok()) {
+        let mut 整数部 = 比率.map(|値| match calc切り捨てた整数(値).and_then(|整数| u16::try_from(整数).ok()) {
             Some(整数) => 整数,
             None => panic!("正規化する前の重みが0以上の有限値であるという前提が破られた"),
         });

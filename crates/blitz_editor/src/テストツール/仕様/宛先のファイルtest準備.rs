@@ -28,29 +28,29 @@ impl 編集できるファイル for 空のファイル {
         適用した結果::new(self, (), ())
     }
 
-    fn 取り消しの材料で戻す(self, _材料: ()) -> 戻した結果<Self> {
+    fn apply取り消しの材料(self, _材料: ()) -> 戻した結果<Self> {
         戻した結果::new(self, ())
     }
 }
 
 // 値を持たない読み込みの Error。読み込みが失敗しないことを型で表し、読めなかった理由の種類は呼ばれない。
 #[derive(Debug, thiserror::Error)]
-enum 失敗しない読み込みError {}
+enum 失敗しないreadError {}
 
-impl 読めなかった理由を判定できる for 失敗しない読み込みError {
+impl 読めなかった理由を判定できる for 失敗しないreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match *self {}
     }
 }
 
 impl 保存できるファイル for 空のファイル {
-    type 保存の内容の読み込みError = 失敗しない読み込みError;
+    type 保存の内容のreadError = 失敗しないreadError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(Vec::new())
     }
 
-    fn try_from保存の内容(_内容: &保存の内容) -> Result<Self, 失敗しない読み込みError> {
+    fn try_from保存の内容(_内容: &保存の内容) -> Result<Self, 失敗しないreadError> {
         Ok(Self)
     }
 }

@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::世界::to実数;
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の切り捨ての計算::calc切り捨てた整数;
 
 // 実数の格子位置とは、格子の北西の格子点から東と南へ、格子間隔を1として数えた実数の位置のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -54,7 +54,7 @@ impl 端へ寄せて補間する格子 {
         let 最後の升目 = to実数(self.最後の升目);
         let 寄せる = |格子位置: f64| 格子位置.clamp(0.0, 最後の升目 + 1.0);
         let (東の格子位置, 南の格子位置) = (寄せる(位置.東), 寄せる(位置.南));
-        let 升目の添字 = |格子位置: f64| match calc実数の整数の床(格子位置.min(最後の升目)).and_then(|整数| usize::try_from(整数).ok()) {
+        let 升目の添字 = |格子位置: f64| match calc切り捨てた整数(格子位置.min(最後の升目)).and_then(|整数| usize::try_from(整数).ok()) {
             Some(添字) => 添字,
             None => panic!("格子の内側へ寄せた位置の升目は添字になるという不変条件が破られた"),
         };

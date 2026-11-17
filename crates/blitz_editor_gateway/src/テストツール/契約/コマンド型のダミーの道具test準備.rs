@@ -32,7 +32,7 @@ impl 編集できるファイル for 数List {
         適用した結果::new(self, (), ())
     }
 
-    fn 取り消しの材料で戻す(mut self, _材料: ()) -> 戻した結果<Self> {
+    fn apply取り消しの材料(mut self, _材料: ()) -> 戻した結果<Self> {
         self.数list.pop();
         戻した結果::new(self, ())
     }
@@ -40,23 +40,23 @@ impl 編集できるファイル for 数List {
 
 #[derive(Debug, thiserror::Error)]
 #[error("{0}")]
-pub(crate) struct 数Listの読み込みError(serde_json::Error);
+pub(crate) struct 数ListのreadError(serde_json::Error);
 
-impl 読めなかった理由を判定できる for 数Listの読み込みError {
+impl 読めなかった理由を判定できる for 数ListのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         読めなかった理由Kind::内容が壊れていた
     }
 }
 
 impl 保存できるファイル for 数List {
-    type 保存の内容の読み込みError = 数Listの読み込みError;
+    type 保存の内容のreadError = 数ListのreadError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(serde_json::to_vec(&self.数list).unwrap())
     }
 
-    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 数Listの読み込みError> {
-        serde_json::from_slice(内容.バイト列()).map(|数list| Self { 数list }).map_err(数Listの読み込みError)
+    fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 数ListのreadError> {
+        serde_json::from_slice(内容.バイト列()).map(|数list| Self { 数list }).map_err(数ListのreadError)
     }
 }
 

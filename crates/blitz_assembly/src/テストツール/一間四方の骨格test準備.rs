@@ -64,5 +64,5 @@ pub(crate) fn 一間四方の骨格のカタログ() -> 部品カタログ {
     組み立て器.try_部品を1つ積む(床板の部品(), 部品定義::try_new(vec![床の外枠()]).unwrap()).unwrap();
     組み立て器.try_部品を1つ積む(出窓の部品(), 部品定義::try_new(vec![出窓の壁面差込口()]).unwrap()).unwrap();
     組み立て器.try_部品を1つ積む(煙突の部品(), 部品定義::try_new(煙突の接合点一覧()).unwrap()).unwrap();
-    組み立て器.try_組み上げる().unwrap()
+    組み立て器.try_into部品カタログ().unwrap()
 }

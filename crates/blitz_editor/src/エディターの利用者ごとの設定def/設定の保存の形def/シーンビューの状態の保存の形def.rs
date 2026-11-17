@@ -56,7 +56,7 @@ impl シーンビューの状態の保存の形 {
     }
 
     /// 番号と保存したシーンビューの状態へ変える。
-    pub(super) fn try_into番号と保存した状態(self) -> Result<(シーンビューの番号, 保存したシーンビューの状態), super::設定の読み込みError> {
+    pub(super) fn try_into番号と保存した状態(self) -> Result<(シーンビューの番号, 保存したシーンビューの状態), super::設定のreadError> {
         let 映し方 = match self.映し方 {
             映し方の保存の形::透視投影 => 映し方Kind::透視投影,
             映し方の保存の形::平行投影 => 映し方Kind::平行投影,

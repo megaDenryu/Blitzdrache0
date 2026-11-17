@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::{try_位置と向きと基礎の半径を読む, try_定義を読む, try_必須の文字列を読む};
 use crate::保存の形def::チャンクの区画の読み進めdef::チャンクの区画の読み進め;
-use crate::保存の形def::世界のファイルの読み込みError;
+use crate::保存の形def::世界のファイルのreadError;
 use crate::{チャンクの格子点の範囲, 建物の位置, 建物の基礎の半径, 建物の確認Error, 建物の識別子, 建物の配置, 建物定義の識別子, 画面に出す名前};
 use blitz_math::ラジアン;
 
@@ -24,7 +24,7 @@ impl MValueObject for 版1の建物 {}
 
 impl 版1の建物 {
     // 内容の版1の建物を1件読む。
-    pub(super) fn try_読む(読み進め: &mut チャンクの区画の読み進め<'_>, 範囲: &チャンクの格子点の範囲, 建物の番号: u32) -> Result<Self, 世界のファイルの読み込みError> {
+    pub(super) fn try_読む(読み進め: &mut チャンクの区画の読み進め<'_>, 範囲: &チャンクの格子点の範囲, 建物の番号: u32) -> Result<Self, 世界のファイルのreadError> {
         let 旧い識別子 = try_必須の文字列を読む(読み進め, 範囲, 建物の番号)?;
         let 定義 = try_定義を読む(読み進め, 範囲, 建物の番号)?.識別子();
         let (位置, 向き, 基礎) = try_位置と向きと基礎の半径を読む(読み進め)?;

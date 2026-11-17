@@ -5,7 +5,7 @@ use blitz_file::絶対ファイルパス;
 use super::jsonの入出力::{try_json構造体を保存する, try_json構造体を読む};
 use super::編集データディレクトリdef::編集データディレクトリ;
 use crate::resource::マテリアル台帳;
-use crate::storage::{保存要求Error, 読み込みError};
+use crate::storage::{保存要求Error, 正本ファイルのreadError};
 
 /// マテリアル台帳の保管係とは、マテリアル台帳の正本のファイルを読み書きする係のことである。
 #[derive(Clone)]
@@ -20,7 +20,7 @@ impl マテリアル台帳の保管係 {
         }
     }
 
-    pub(super) fn try_読む(&self) -> Result<Option<マテリアル台帳>, 読み込みError> {
+    pub(super) fn try_読む(&self) -> Result<Option<マテリアル台帳>, 正本ファイルのreadError> {
         try_json構造体を読む(&self.ファイル)
     }
 

@@ -34,7 +34,7 @@ impl イベントループの受け手 {
         if 失敗list.is_empty()
             && let Some(エディター) = self.ウィンドウ.as_mut().and_then(エディターのウィンドウ::開いているエディターmut)
         {
-            エディター.お知らせ欄へ知らせる(お知らせ欄へ出す知らせ::失敗のお知らせを消す, std::time::Instant::now());
+            エディター.お知らせ欄へ通知する(お知らせ欄へ出す知らせ::失敗のお知らせを消す, std::time::Instant::now());
         }
         self.出していない失敗.extend(失敗list);
     }

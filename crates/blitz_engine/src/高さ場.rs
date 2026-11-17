@@ -38,6 +38,8 @@ mod 線分が最初に当たる地表の問い合わせ結果def;
 mod 線分と地表の当たりdef;
 #[path = "高さ場/遠景地形の安定id.rs"]
 mod 遠景地形の安定id;
+#[path = "高さ場/高さ場のreaderrordef.rs"]
+mod 高さ場のreaderrordef;
 #[path = "高さ場/高さ場のカプセルの掃引.rs"]
 mod 高さ場のカプセルの掃引;
 #[path = "高さ場/高さ場の升目の四隅の供給元.rs"]
@@ -48,8 +50,6 @@ mod 高さ場の地表の面の問い合わせ;
 mod 高さ場の安定id;
 #[path = "高さ場/高さ場の線分の問い合わせ.rs"]
 mod 高さ場の線分の問い合わせ;
-#[path = "高さ場/高さ場の読み込みerrordef.rs"]
-mod 高さ場の読み込みerrordef;
 
 pub use blitz_collision::高さ場::{カプセルの掃引の問い合わせError, 升目の三角形, 升目の隅, 地表に触れた特徴, 掃引で動けた割合, 線分の問い合わせError, 線分の媒介変数};
 pub use error::{格子点の高さの読み出しError, 高さ場の生成Error};
@@ -66,7 +66,7 @@ pub use 格子点の添字def::格子点の添字;
 pub use 線分が最初に当たる地表の問い合わせ結果def::線分が最初に当たる地表の問い合わせ結果;
 pub use 線分と地表の当たりdef::{線分が最初に当たる地表, 線分と地表の当たり};
 pub use 遠景地形の安定id::世界の遠景地形の安定IDの文字列;
+pub use 高さ場のreaderrordef::高さ場のreadError;
 pub use 高さ場の安定id::世界の高さ場の安定IDの文字列;
-pub use 高さ場の読み込みerrordef::高さ場の読み込みError;
 
 pub use crate::asset::{try_実行時形式から高さ場を読む, try_高さ場を実行時形式へ格納する, 高さ場の実行時形式の読み書きError};

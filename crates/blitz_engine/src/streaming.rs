@@ -48,10 +48,10 @@ mod リセット世代def;
 mod 固定経路def;
 #[path = "streaming/固定経路の生成errordef.rs"]
 mod 固定経路の生成errordef;
+#[path = "streaming/実行時チャンク目録のreaderrordef.rs"]
+mod 実行時チャンク目録のreaderrordef;
 #[path = "streaming/実行時チャンク目録のファイルdef.rs"]
 mod 実行時チャンク目録のファイルdef;
-#[path = "streaming/実行時チャンク目録の読み込みerrordef.rs"]
-mod 実行時チャンク目録の読み込みerrordef;
 #[path = "streaming/観測済み読込量def.rs"]
 mod 観測済み読込量def;
 #[path = "streaming/退避優位計数def.rs"]
@@ -64,7 +64,7 @@ pub use coordinator_error::ストリーミング調停Error;
 pub use coordinator_progress::ストリーミング進行;
 pub use coordinator_settings::ストリーミング調停設定;
 pub use error::チャンク格子の計算Error;
-pub use loader::{チャンクの読み込みError, チャンク読込器, チャンク読込完了, チャンク読込成果};
+pub use loader::{チャンクのreadError, チャンク読込器, チャンク読込完了, チャンク読込成果};
 pub use ストリーミングメモリ量def::ストリーミングメモリ量;
 pub use ストリーミング予算def::{ストリーミング予算, ストリーミング予算の確認Error};
 pub use ストリーミング予算結果def::{ストリーミング予算結果, 予算判定};
@@ -85,7 +85,7 @@ pub use メモリの見積::{try_calcチャンクメモリ量の見積, スト�
 pub use リセット世代def::リセット世代;
 pub use 固定経路def::固定経路;
 pub use 固定経路の生成errordef::固定経路の生成Error;
+pub use 実行時チャンク目録のreaderrordef::実行時チャンク目録のreadError;
 pub use 実行時チャンク目録のファイルdef::実行時チャンク目録のファイル;
-pub use 実行時チャンク目録の読み込みerrordef::実行時チャンク目録の読み込みError;
 pub use 観測済み読込量def::観測済み読込量;
 pub use 退避結果def::退避結果;

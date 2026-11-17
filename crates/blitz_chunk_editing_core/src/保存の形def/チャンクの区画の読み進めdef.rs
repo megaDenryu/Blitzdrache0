@@ -4,7 +4,7 @@
 
 use blitz_math::{メートル, ラジアン, 大域メートル};
 
-use super::世界のファイルの読み込みError;
+use super::世界のファイルのreadError;
 use super::保存の内容の読み進めdef::保存の内容の読み進め;
 use super::区画の種類def::区画Kind;
 use crate::{チャンクの格子点の範囲, チャンク座標, 世界の区画割り};
@@ -26,50 +26,50 @@ impl<'内容> チャンクの区画の読み進め<'内容> {
     }
 
     // 先頭の N バイトを読む。足りなければ、区画の内容が足りない理由を返す。
-    pub(super) fn try_固定の長さを読む<const N: usize>(&mut self) -> Result<[u8; N], 世界のファイルの読み込みError> {
-        self.読み進め.固定の長さを読む::<N>().ok_or(世界のファイルの読み込みError::区画の内容が足りない {
+    pub(super) fn try_固定の長さを読む<const N: usize>(&mut self) -> Result<[u8; N], 世界のファイルのreadError> {
+        self.読み進め.固定の長さを読む::<N>().ok_or(世界のファイルのreadError::区画の内容が足りない {
             区画の種類の番号: self.種類.番号()
         })
     }
 
     // 件数(u32)を読む。
-    pub(super) fn try_件数を読む(&mut self) -> Result<u32, 世界のファイルの読み込みError> {
+    pub(super) fn try_件数を読む(&mut self) -> Result<u32, 世界のファイルのreadError> {
         Ok(u32::from_le_bytes(self.try_固定の長さを読む()?))
     }
 
     // 単精度の値を読む。
-    pub(super) fn try_単精度の値を読む(&mut self) -> Result<f32, 世界のファイルの読み込みError> {
+    pub(super) fn try_単精度の値を読む(&mut self) -> Result<f32, 世界のファイルのreadError> {
         Ok(f32::from_le_bytes(self.try_固定の長さを読む()?))
     }
 
     // 単精度の値を読み、メートルにする。有限でなければ、単位の量が不正な理由を返す。
-    pub(super) fn try_メートルを読む(&mut self) -> Result<メートル, 世界のファイルの読み込みError> {
+    pub(super) fn try_メートルを読む(&mut self) -> Result<メートル, 世界のファイルのreadError> {
         Ok(メートル::try_new(self.try_単精度の値を読む()?)?)
     }
 
     // 単精度の値を読み、ラジアンにする。有限でなければ、単位の量が不正な理由を返す。
-    pub(super) fn try_ラジアンを読む(&mut self) -> Result<ラジアン, 世界のファイルの読み込みError> {
+    pub(super) fn try_ラジアンを読む(&mut self) -> Result<ラジアン, 世界のファイルのreadError> {
         Ok(ラジアン::try_new(self.try_単精度の値を読む()?)?)
     }
 
     // 倍精度の値を読み、大域メートルにする。有限でなければ、単位の量が不正な理由を返す。
-    pub(super) fn try_大域メートルを読む(&mut self) -> Result<大域メートル, 世界のファイルの読み込みError> {
+    pub(super) fn try_大域メートルを読む(&mut self) -> Result<大域メートル, 世界のファイルのreadError> {
         Ok(大域メートル::try_new(f64::from_le_bytes(self.try_固定の長さを読む()?))?)
     }
 
     // u16 のバイト数と UTF-8 のバイト列を読む。バイト列が UTF-8 でなければ無い。
-    pub(super) fn try_文字列を読む(&mut self) -> Result<Option<String>, 世界のファイルの読み込みError> {
+    pub(super) fn try_文字列を読む(&mut self) -> Result<Option<String>, 世界のファイルのreadError> {
         let 長さ = u16::from_le_bytes(self.try_固定の長さを読む()?);
         let バイト列 = (0..長さ).map(|_| self.try_固定の長さを読む::<1>().map(|[バイト]| バイト)).collect::<Result<Vec<u8>, _>>()?;
         Ok(String::from_utf8(バイト列).ok())
     }
 
     // 先頭のチャンク座標を読み、区画割りの範囲にする。区画割りの外の座標は読めない理由を返す。
-    pub(super) fn try_範囲を読む(&mut self, 区画割り: 世界の区画割り) -> Result<チャンクの格子点の範囲, 世界のファイルの読み込みError> {
+    pub(super) fn try_範囲を読む(&mut self, 区画割り: 世界の区画割り) -> Result<チャンクの格子点の範囲, 世界のファイルのreadError> {
         let 東西の番号 = i32::from_le_bytes(self.try_固定の長さを読む()?);
         let 南北の番号 = i32::from_le_bytes(self.try_固定の長さを読む()?);
         let 座標 = チャンク座標::原点().with東西の番号(東西の番号).with南北の番号(南北の番号);
-        区画割り.チャンクの格子点の範囲(座標).ok_or(世界のファイルの読み込みError::区画のチャンク座標が世界の外 {
+        区画割り.チャンクの格子点の範囲(座標).ok_or(世界のファイルのreadError::区画のチャンク座標が世界の外 {
             区画の種類の番号: self.種類.番号(),
             東西の番号,
             南北の番号,
@@ -77,11 +77,11 @@ impl<'内容> チャンクの区画の読み進め<'内容> {
     }
 
     // 内容を全部読み終えたことを確かめる。余りがあれば、読んだ長さを期待する長さとして、長さが合わない理由を返す。
-    pub(super) fn check読み終えたこと(&self) -> Result<(), 世界のファイルの読み込みError> {
+    pub(super) fn check読み終えたこと(&self) -> Result<(), 世界のファイルのreadError> {
         if self.読み進め.読み終えたか() {
             return Ok(());
         }
-        Err(世界のファイルの読み込みError::区画の内容の長さが合わない {
+        Err(世界のファイルのreadError::区画の内容の長さが合わない {
             区画の種類の番号: self.種類.番号(),
             内容の長さ: self.内容の長さ,
             期待する長さ: self.内容の長さ - self.読み進め.残りの長さ(),

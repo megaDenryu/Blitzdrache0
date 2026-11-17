@@ -11,7 +11,7 @@ use crate::asset::実行時シーンのファイル;
 use crate::streaming::リセット世代def::リセット世代;
 use crate::チャンク座標;
 
-use super::{result::チャンク読込成果, チャンクの読み込みError, チャンク読込器, チャンク読込完了};
+use super::{result::チャンク読込成果, チャンクのreadError, チャンク読込器, チャンク読込完了};
 use crate::streaming::チャンク読込設定def::チャンク読込設定;
 
 pub(super) struct 読込ジョブ {
@@ -20,7 +20,7 @@ pub(super) struct 読込ジョブ {
     pub(super) 世代: リセット世代, // 投入した時点のリセット世代
 }
 
-pub(super) fn try_起動する(設定: チャンク読込設定) -> Result<チャンク読込器, チャンクの読み込みError> {
+pub(super) fn try_起動する(設定: チャンク読込設定) -> Result<チャンク読込器, チャンクのreadError> {
     let (要求送信, 要求受信) = mpsc::sync_channel::<読込ジョブ>(設定.要求キュー容量());
     let (完了送信, 完了受信) = mpsc::sync_channel(設定.完了キュー容量());
     let 停止 = Arc::new(AtomicBool::new(false));
@@ -39,11 +39,11 @@ pub(super) fn try_起動する(設定: チャンク読込設定) -> Result<チ�
 
 fn try_ワーカーを起動する(
     番号: usize, 要求受信: Arc<Mutex<mpsc::Receiver<読込ジョブ>>>, 完了送信: mpsc::SyncSender<チャンク読込完了>, 停止: Arc<AtomicBool>
-) -> Result<std::thread::JoinHandle<()>, チャンクの読み込みError> {
+) -> Result<std::thread::JoinHandle<()>, チャンクのreadError> {
     std::thread::Builder::new()
         .name(format!("blitz-chunk-loader-{番号}"))
         .spawn(move || ワーカーを走らせる(&要求受信, &完了送信, &停止))
-        .map_err(|誤り| チャンクの読み込みError::ワーカー起動失敗(誤り.to_string()))
+        .map_err(|誤り| チャンクのreadError::ワーカー起動失敗(誤り.to_string()))
 }
 
 fn ワーカーを走らせる(要求受信: &Mutex<mpsc::Receiver<読込ジョブ>>, 完了送信: &mpsc::SyncSender<チャンク読込完了>, 停止: &AtomicBool) {

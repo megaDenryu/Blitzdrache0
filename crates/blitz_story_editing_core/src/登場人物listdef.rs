@@ -6,7 +6,7 @@
 
 use std::collections::HashSet;
 
-use crate::{物語帳のコマンドの確認Error, 物語帳の検証Error, 登場人物, 登場人物名, 登場人物識別子};
+use crate::{物語帳のコマンドの確認Error, 物語帳の確認Error, 登場人物, 登場人物名, 登場人物識別子};
 
 /// 登場人物Listとは、物語帳の登場人物を登録した順に並べたもののことである。登場人物の識別子は重ならない。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -16,11 +16,11 @@ pub(crate) struct 登場人物List {
 
 impl 登場人物List {
     // 登場人物の並びから、識別子が重ならないことを確かめて登場人物Listを作る。
-    pub(crate) fn try_new(登場人物list: Vec<登場人物>) -> Result<Self, 物語帳の検証Error> {
+    pub(crate) fn try_new(登場人物list: Vec<登場人物>) -> Result<Self, 物語帳の確認Error> {
         let mut 使用済み = HashSet::new();
         for 登場人物 in &登場人物list {
             if !使用済み.insert(登場人物.識別子()) {
-                return Err(物語帳の検証Error::登場人物識別子が重複 { 識別子: 登場人物.識別子().clone() });
+                return Err(物語帳の確認Error::登場人物識別子が重複 { 識別子: 登場人物.識別子().clone() });
             }
         }
         Ok(Self { 登場人物list })

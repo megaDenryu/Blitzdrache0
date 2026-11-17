@@ -3,7 +3,7 @@
 use crate::アセットID;
 
 #[derive(Debug, thiserror::Error)]
-pub enum チャンクの読み込みError {
+pub enum チャンクのreadError {
     #[error("カタログに未登録のアセットID: {0}")]
     カタログ未登録(アセットID),
     #[error("チャンク読込要求キューが満杯である")]

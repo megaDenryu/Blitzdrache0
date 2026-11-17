@@ -41,5 +41,5 @@ pub(crate) fn 樫の木のカタログ() -> 部品カタログ {
     for (識別子, 接合点一覧) in 部品一覧 {
         組み立て器.try_部品を1つ積む(識別子, 部品定義::try_new(接合点一覧).unwrap()).unwrap();
     }
-    組み立て器.try_組み上げる().unwrap()
+    組み立て器.try_into部品カタログ().unwrap()
 }

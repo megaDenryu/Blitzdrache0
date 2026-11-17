@@ -9,9 +9,9 @@ impl M不変Data for 造成の筆跡 {}
 impl MValueObject for 造成の筆跡 {}
 impl 造成の筆跡 {
     /// 押し当てが1つ以上あることを確かめる。
-    pub fn try_new(押し当ての列: Vec<造成の押し当て>) -> Result<Self, 筆跡の失敗> {
+    pub fn try_new(押し当ての列: Vec<造成の押し当て>) -> Result<Self, 造成の筆跡の生成Error> {
         if 押し当ての列.is_empty() {
-            return Err(筆跡の失敗::押し当てが1つも無い);
+            return Err(造成の筆跡の生成Error::押し当てが1つも無い);
         }
         Ok(Self(押し当ての列))
     }
@@ -20,12 +20,12 @@ impl 造成の筆跡 {
         &self.0
     }
 }
-/// 筆跡の失敗とは、ドラッグで受け付けた押し当てが無い理由である。
+/// 造成の筆跡の生成Errorとは、ドラッグで受け付けた押し当てが無い理由である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 筆跡の失敗 {
+pub enum 造成の筆跡の生成Error {
     /// 押し当てが1つも無い。
     #[error("筆跡の押し当てが1つも無い")]
     押し当てが1つも無い,
 }
-impl M不変Data for 筆跡の失敗 {}
-impl MValueObject for 筆跡の失敗 {}
+impl M不変Data for 造成の筆跡の生成Error {}
+impl MValueObject for 造成の筆跡の生成Error {}

@@ -6,7 +6,7 @@
 use std::time::Duration;
 
 use blitz_engine::カタログ;
-use blitz_engine::高さ場::高さ場の読み込みError;
+use blitz_engine::高さ場::高さ場のreadError;
 use blitz_game::確定済みの操作入力;
 use blitz_math::{ラジアン, 大域ワールド位置, 秒};
 use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
@@ -76,7 +76,7 @@ impl 世界実行の入口 for 遊ばない起動の世界実行 {
         None
     }
 
-    fn try_カタログから高さ場を読み込む(&self, _カタログ: &カタログ) -> Result<ゲーム用高さ場, 高さ場の読み込みError> {
+    fn try_カタログから高さ場を読み込む(&self, _カタログ: &カタログ) -> Result<ゲーム用高さ場, 高さ場のreadError> {
         Ok(ゲーム用高さ場::遊ばない世界)
     }
 

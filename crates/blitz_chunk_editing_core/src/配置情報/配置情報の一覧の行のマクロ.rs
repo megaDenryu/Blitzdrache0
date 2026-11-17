@@ -48,20 +48,20 @@ macro_rules! 配置情報の一覧の行を作る [
             pub fn from世界のファイル(ファイル: &$crate::世界のファイル) -> Self {
                 use $crate::配置情報::配置情報 as _;
                 use $crate::配置情報格納先の共通手順 as _;
-                let mut 行の並び = Vec::new();
+                let mut 行list = Vec::new();
                 $(
                     let 種類の表示名 = <$crate::$格納先 as $crate::配置情報格納先>::種類の表示名;
-                    行の並び.extend(<$crate::$格納先 as $crate::配置情報格納先>::from世界のファイル(ファイル).名前の順の配置情報の並び().into_iter().map(|配置情報| 配置情報の一覧の行 {
+                    行list.extend(<$crate::$格納先 as $crate::配置情報格納先>::from世界のファイル(ファイル).名前の順の配置情報の並び().into_iter().map(|配置情報| 配置情報の一覧の行 {
                         対象: 選んでいる配置情報::$種類(blitz_design::MEntity::識別子(&配置情報).clone()),
                         種類の表示名,
                         名前: 配置情報.画面に出す名前().clone(),
                     }));
                 )+
-                Self(行の並び)
+                Self(行list)
             }
 
             /// 行の並び。
-            pub fn 行の並び(&self) -> &[配置情報の一覧の行] {
+            pub fn 行list(&self) -> &[配置情報の一覧の行] {
                 &self.0
             }
         }

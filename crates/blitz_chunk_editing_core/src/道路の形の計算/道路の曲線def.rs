@@ -10,7 +10,7 @@ use super::曲線の点def::曲線の点;
 use super::曲線を区切る数def::{弧長の表の既定の区切る数, 曲線を区切る数};
 use super::道路の中心線の標本def::道路の中心線の標本;
 use super::道路の制御点def::道路の制御点;
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の切り捨ての計算::calc切り捨てた整数;
 
 /// 道路の曲線とは、2つ以上の制御点を順に通る、閉じない向心 Catmull-Rom 曲線のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -60,7 +60,9 @@ impl 道路の曲線 {
     fn calc媒介変数の点(&self, 媒介変数: f64) -> 曲線の点 {
         let 最後の区間 = self.制御点.len() - 2;
         let 伸ばした位置 = to実数(最後の区間 + 1) * 媒介変数;
-        let 区間 = calc実数の整数の床(伸ばした位置).and_then(|床| usize::try_from(床).ok()).unwrap_or_else(|| panic!("媒介変数{媒介変数}は0以上1以下のはずである"));
+        let 区間 = calc切り捨てた整数(伸ばした位置)
+            .and_then(|切り捨てた値| usize::try_from(切り捨てた値).ok())
+            .unwrap_or_else(|| panic!("媒介変数{媒介変数}は0以上1以下のはずである"));
         let (区間, 区間の中の位置) = if 区間 > 最後の区間 { (最後の区間, 1.0) } else { (区間, 伸ばした位置 - to実数(区間)) };
         区間の三次式::from四つの点(self.区間の四つの点(区間)).calc点(区間の中の位置)
     }

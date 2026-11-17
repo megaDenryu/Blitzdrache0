@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::区画の種類def::区画Kind;
-use super::{動物の区画の読み込みError, 建物の区画の読み込みError, 見下ろし図の下書きの区画の読み込みError};
+use super::{動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
 use blitz_editor_core::保存の形の版の確認Error;
 use blitz_math::単位の量の生成Error;
 
@@ -14,7 +14,7 @@ use crate::{世界の区画割りの生成Error, 高さ場の格子の寸法の�
 
 /// 世界のファイルを読めない理由とは、保存の内容が世界のファイルの保存の形に合わない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 世界のファイルの読み込みError {
+pub enum 世界のファイルのreadError {
     /// 先頭の8バイトが固定識別値 `BLITZCHK` でない。
     #[error("チャンクのファイルではない(先頭が固定識別値 BLITZCHK でない)")]
     チャンクのファイルではない,
@@ -130,20 +130,20 @@ pub enum 世界のファイルの読み込みError {
     },
     /// 建物の区画の中の建物1件を読めない。
     #[error("{0}")]
-    建物の区画が不正(建物の区画の読み込みError),
+    建物の区画が不正(建物の区画のreadError),
     /// 散布の区画の最小間隔が正の有限値でない。
     #[error("散布の区画の最小間隔が不正である: {0}")]
     散布の最小間隔が不正(散布の最小間隔の生成Error),
     /// 見下ろし図の下書きの区画の値が、下書きの検査を通らない。
     #[error("{0}")]
-    見下ろし図の下書きの区画が不正(見下ろし図の下書きの区画の読み込みError),
+    見下ろし図の下書きの区画が不正(見下ろし図の下書きの区画のreadError),
     /// 動物の区画の中の動物を読めない。
     #[error("{0}")]
-    動物の区画が不正(動物の区画の読み込みError),
+    動物の区画が不正(動物の区画のreadError),
     /// 保存の内容の数値が、単位の量として有限でない。
     #[error("{0}")]
     単位の量が不正(#[from] 単位の量の生成Error),
 }
 
-impl M不変Data for 世界のファイルの読み込みError {}
-impl MValueObject for 世界のファイルの読み込みError {}
+impl M不変Data for 世界のファイルのreadError {}
+impl MValueObject for 世界のファイルのreadError {}

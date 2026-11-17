@@ -4,7 +4,7 @@
 //! 散布の個体は、ファイルが替わったら位置から求め直し、範囲を変えたなら編集中のチャンクを触った範囲の資源の種類で決める(`散布の個体の求め直し方`)。筆の仮の地形どおりに変わったときは、筆が離して適用した範囲で決めるため、何も適用しなかった離し(選択と建物のモードの左ボタンを放したときを含む)は求め直さない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「散布の約束」の規則9。
 
-use blitz_chunk_editing_core::{チャンク座標, チャンク編集の変更の範囲, 世界のファイルの読み込みError, 散布の個体の求め直し方};
+use blitz_chunk_editing_core::{チャンク座標, チャンク編集の変更の範囲, 世界のファイルのreadError, 散布の個体の求め直し方};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルの操作Result;
 
@@ -23,7 +23,7 @@ impl MValueObject for ファイルの変更Kind {}
 
 impl ファイルの変更Kind {
     /// ファイルを開いたか閉じたならファイルが替わり、ほかの結果では絵は変わらない。
-    pub(crate) fn fromファイルの操作の結果(結果: &ファイルの操作Result<世界のファイルの読み込みError>) -> Self {
+    pub(crate) fn fromファイルの操作の結果(結果: &ファイルの操作Result<世界のファイルのreadError>) -> Self {
         match 結果 {
             ファイルの操作Result::ファイルを開いた | ファイルの操作Result::ファイルを閉じた => Self::ファイルが替わった,
             ファイルの操作Result::保存した | ファイルの操作Result::何も変えなかった | ファイルの操作Result::失敗した(_) => Self::絵は変わらない,
