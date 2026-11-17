@@ -461,6 +461,7 @@ dependencies = [
  "blitz_design",
  "blitz_display",
  "blitz_editor_core",
+ "blitz_editor_draw_bundle",
  "blitz_editor_view",
  "blitz_engine",
  "blitz_math",
@@ -567,6 +568,16 @@ dependencies = [
  "blitz_design",
  "blitz_file",
  "blitz_math",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_editor_draw_bundle"
+version = "0.1.0"
+dependencies = [
+ "blitz_engine",
+ "blitz_render",
+ "blitz_scene_conversion",
  "thiserror 2.0.19",
 ]
 
@@ -760,6 +771,7 @@ version = "0.1.0"
 dependencies = [
  "blitz_design",
  "blitz_editor_core",
+ "blitz_editor_draw_bundle",
  "blitz_editor_view",
  "blitz_engine",
  "blitz_math",
