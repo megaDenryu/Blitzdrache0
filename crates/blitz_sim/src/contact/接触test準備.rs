@@ -40,8 +40,7 @@ pub(super) fn 局所の変位を作る(x: f32, y: f32, z: f32) -> 変位<ロー�
 
 pub(super) fn 直方体を作る(中心: 位置<ローカル>, 姿勢: 姿勢, 半分の長さ: f32) -> 任意姿勢の直方体 {
     let 半分 = 直方体の軸ごとの半分の長さ::try_new([メートル::new(半分の長さ); 3]).unwrap();
-    let [x, y, z, w] = 姿勢.境界用xyzw配列();
-    任意姿勢の直方体::try_new(中心, クォータニオン::try_new(x, y, z, w).unwrap(), 半分).unwrap()
+    任意姿勢の直方体::try_new(中心, クォータニオン::try_fromxyzw配列(姿勢.境界用xyzw配列()).unwrap(), 半分).unwrap()
 }
 
 pub(crate) fn 単一の材質の混合則() -> 混合則 {

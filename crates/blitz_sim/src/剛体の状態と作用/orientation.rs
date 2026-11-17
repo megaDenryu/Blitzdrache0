@@ -15,16 +15,17 @@ pub(crate) const 単位長の許容差: f32 = 1.0e-4;
 pub struct 姿勢(クォータニオン<ローカル, ワールド>);
 
 impl 姿勢 {
-    /// x・y・z・wの成分から生成する。非有限と、長さが1から`1e-4`以上ずれた値を型付きエラーで拒む(無言の正規化はしない)。
-    pub fn try_new(x: f32, y: f32, z: f32, w: f32) -> Result<Self, 姿勢の生成Error> {
-        if ![x, y, z, w].iter().all(|成分| 成分.is_finite()) {
+    /// x・y・z・w の順の配列から生成する。非有限と、長さが1から許容差を超えてずれた値を型付きエラーで拒み、許容差の中の値は長さ1へ正規化して受け入れる。
+    pub fn try_fromxyzw配列(成分: [f32; 4]) -> Result<Self, 姿勢の生成Error> {
+        let [x, y, z, w] = 成分;
+        if ![x, y, z, w].iter().all(|値| 値.is_finite()) {
             return Err(姿勢の生成Error::非有限成分 { x, y, z, w });
         }
         let 長さ = (x * x + y * y + z * z + w * w).sqrt();
         if (長さ - 1.0).abs() > 単位長の許容差 {
             return Err(姿勢の生成Error::単位長でない { 長さ });
         }
-        クォータニオン::try_new(x, y, z, w).map(Self).map_err(|_| 姿勢の生成Error::単位長でない { 長さ })
+        クォータニオン::try_fromxyzw配列(成分).map(Self).map_err(|_| 姿勢の生成Error::単位長でない { 長さ })
     }
 
     /// 重心局所座標がワールド座標と一致する姿勢。
@@ -68,7 +69,7 @@ impl 姿勢 {
         self.0.長さの1からのずれ()
     }
 
-    /// 境界向けの唯一の生値を返すメソッド。x・y・z・wの順であり、`try_new`の引数の順と対になる。
+    /// 境界向けの唯一の生値を返すメソッド。x・y・z・wの順であり、`try_fromxyzw配列`の配列の順と対になる。
     pub fn 境界用xyzw配列(&self) -> [f32; 4] {
         self.0.境界用xyzw配列()
     }

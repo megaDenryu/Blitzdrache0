@@ -10,7 +10,7 @@ use blitz_math::{クォータニオン, ローカル, 方向};
 
 pub(crate) fn 天頂まわりの8分の1回転() -> クォータニオン<ローカル, ローカル> {
     let 半角 = std::f32::consts::FRAC_PI_8;
-    match クォータニオン::try_new(0.0, 半角.sin(), 0.0, 半角.cos()) {
+    match クォータニオン::try_fromxyzw配列([0.0, 半角.sin(), 0.0, 半角.cos()]) {
         Ok(回転) => 回転,
         Err(誤り) => panic!("テスト用の回転を作れなかった: {誤り}"),
     }

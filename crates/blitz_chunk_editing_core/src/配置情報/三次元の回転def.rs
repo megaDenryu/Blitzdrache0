@@ -40,8 +40,7 @@ impl 三次元の回転 {
         if (長さ - 1.0).abs() > 長さの許容差 {
             return Err(配置情報の値の生成Error::回転の長さが1でない);
         }
-        let [x, y, z, w] = 成分;
-        クォータニオン::try_new(x, y, z, w).map(Self).map_err(|_| 配置情報の値の生成Error::回転の長さが1でない)
+        クォータニオン::try_fromxyzw配列(成分).map(Self).map_err(|_| 配置情報の値の生成Error::回転の長さが1でない)
     }
 
     /// z・x・y の軸の順に回す角度の組から作る。角度が有限でなければ拒む。

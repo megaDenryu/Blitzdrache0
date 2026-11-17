@@ -33,7 +33,7 @@ impl 坂の上の二段の箱の幾何 {
     // 床と箱が共有する、x軸まわりに傾けた姿勢。
     pub(super) fn 姿勢(&self) -> 姿勢 {
         let 半角 = self.傾きの正接.atan() / 2.0;
-        let Ok(姿勢) = 姿勢::try_new(半角.sin(), 0.0, 0.0, 半角.cos()) else {
+        let Ok(姿勢) = 姿勢::try_fromxyzw配列([半角.sin(), 0.0, 0.0, 半角.cos()]) else {
             panic!("傾きの姿勢を作れない");
         };
         姿勢
