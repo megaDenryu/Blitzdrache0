@@ -184,8 +184,8 @@ mod 自動保存の使い方def;
 mod 自動保存の候補def;
 #[path = "自動保存の候補listdef.rs"]
 mod 自動保存の候補listdef;
-#[path = "自動保存の失敗def.rs"]
-mod 自動保存の失敗def;
+#[path = "自動保存errordef.rs"]
+mod 自動保存errordef;
 #[path = "自動保存の失敗の通知状態def.rs"]
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
@@ -194,8 +194,8 @@ mod 自動保存の復旧def;
 mod 読み書きする保存の形のバージョンdef;
 #[path = "読めなかった理由kinddef.rs"]
 mod 読めなかった理由kinddef;
-#[path = "読めなかった理由を判定できるdef.rs"]
-mod 読めなかった理由を判定できるdef;
+#[path = "読めなかった理由の判定def.rs"]
+mod 読めなかった理由の判定def;
 #[path = "読める保存の形の版の範囲def.rs"]
 mod 読める保存の形の版の範囲def;
 #[path = "適用したコマンドの列def.rs"]
@@ -288,11 +288,11 @@ pub use 編集ファイルの更新番号def::編集ファイルの更新番号;
 pub use 自動で書き戻すファイルdef::自動で書き戻すファイル;
 pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
-pub use 自動保存の失敗def::自動保存の失敗;
+pub use 自動保存errordef::自動保存Error;
 pub use 自動保存の復旧def::自動保存の復旧;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
 pub use 読めなかった理由kinddef::読めなかった理由Kind;
-pub use 読めなかった理由を判定できるdef::読めなかった理由を判定できる;
+pub use 読めなかった理由の判定def::読めなかった理由の判定;
 pub use 読める保存の形の版の範囲def::読める保存の形の版の範囲;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;

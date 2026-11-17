@@ -1,9 +1,9 @@
 //! 仕様データのreadError: 保存の内容か通信の値を、仕様データとして読めない理由。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
+use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
 
-/// 仕様データのreadErrorとは、保存の内容か通信の値を仕様データとして読めない理由のことである。形の検証だけを行い、形のほかの不変条件は見ない。
+/// 仕様データのreadErrorとは、保存の内容か通信の値を仕様データとして読めない理由のことである。形の確認だけを行い、形のほかの不変条件は見ない。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 仕様データのreadError {
     /// JSON として読めない。空の内容もここに入る。
@@ -26,7 +26,7 @@ pub enum 仕様データのreadError {
 impl M不変Data for 仕様データのreadError {}
 impl MValueObject for 仕様データのreadError {}
 
-impl 読めなかった理由を判定できる for 仕様データのreadError {
+impl 読めなかった理由の判定 for 仕様データのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::バージョン不一致(理由) => 読めなかった理由Kind::バージョン不一致(*理由),

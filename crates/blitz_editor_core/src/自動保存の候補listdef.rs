@@ -3,13 +3,13 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::自動保存の候補def::自動保存の候補;
-use crate::自動保存の失敗;
+use crate::自動保存Error;
 
 /// 自動保存の候補Listとは、プロジェクトフォルダーの下で見つけた自動保存のファイルのうち、元の保存先を開くファイルの種類が登録されていて戻せるものの並びと、見つけたが戻せないと分かったものの並びと、読めずに飛ばした項目の数の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 自動保存の候補List {
     候補list: Vec<自動保存の候補>,
-    戻せなかったlist: Vec<自動保存の失敗>,
+    戻せなかったlist: Vec<自動保存Error>,
     読めずに飛ばした項目の数: usize,
 }
 
@@ -17,7 +17,7 @@ impl M不変Data for 自動保存の候補List {}
 impl MValueObject for 自動保存の候補List {}
 
 impl 自動保存の候補List {
-    pub(crate) fn new(候補list: Vec<自動保存の候補>, 戻せなかったlist: Vec<自動保存の失敗>, 読めずに飛ばした項目の数: usize) -> Self {
+    pub(crate) fn new(候補list: Vec<自動保存の候補>, 戻せなかったlist: Vec<自動保存Error>, 読めずに飛ばした項目の数: usize) -> Self {
         Self {
             候補list,
             戻せなかったlist,
@@ -35,7 +35,7 @@ impl 自動保存の候補List {
     }
 
     /// 見つけたが戻せないと分かったもの(元の保存先の拡張子に当たるファイルの種類が無い・元の保存先をプロジェクトフォルダーの下にできない・更新時刻を読めない)。自動保存のファイルは残す。
-    pub fn 戻せなかったもの(&self) -> &[自動保存の失敗] {
+    pub fn 戻せなかったもの(&self) -> &[自動保存Error] {
         &self.戻せなかったlist
     }
 

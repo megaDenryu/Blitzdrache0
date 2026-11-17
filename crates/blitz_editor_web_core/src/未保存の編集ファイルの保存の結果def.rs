@@ -5,20 +5,20 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{プロジェクトフォルダーからの相対パスの表記, 編集ファイルの変更の通知, 自動保存の失敗, 要求の処理Error};
+use crate::{プロジェクトフォルダーからの相対パスの表記, 編集ファイルの変更の通知, 自動保存Error, 要求の処理Error};
 
 /// 未保存の編集ファイルの保存の結果とは、未保存だった編集ファイル1つの保存先と、保存できたときの変更の通知か保存できなかった理由と、保存できたときに自動保存のファイルを消せなかったことのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 未保存の編集ファイルの保存の結果 {
     保存先: プロジェクトフォルダーからの相対パスの表記,
-    結果: Result<(編集ファイルの変更の通知, Option<自動保存の失敗>), 要求の処理Error>,
+    結果: Result<(編集ファイルの変更の通知, Option<自動保存Error>), 要求の処理Error>,
 }
 
 impl M不変Data for 未保存の編集ファイルの保存の結果 {}
 impl MValueObject for 未保存の編集ファイルの保存の結果 {}
 
 impl 未保存の編集ファイルの保存の結果 {
-    pub(crate) fn new(保存先: プロジェクトフォルダーからの相対パスの表記, 結果: Result<(編集ファイルの変更の通知, Option<自動保存の失敗>), 要求の処理Error>) -> Self {
+    pub(crate) fn new(保存先: プロジェクトフォルダーからの相対パスの表記, 結果: Result<(編集ファイルの変更の通知, Option<自動保存Error>), 要求の処理Error>) -> Self {
         Self { 保存先, 結果 }
     }
 
@@ -33,7 +33,7 @@ impl 未保存の編集ファイルの保存の結果 {
     }
 
     /// 保存できたときに、自動保存のファイルを消せなかったこと。自動保存を使わない起動と、消せたときと、保存できなかったときは無い。
-    pub fn 自動保存の失敗(&self) -> Option<&自動保存の失敗> {
+    pub fn 自動保存の失敗(&self) -> Option<&自動保存Error> {
         self.結果.as_ref().ok().and_then(|(_, 失敗)| 失敗.as_ref())
     }
 }

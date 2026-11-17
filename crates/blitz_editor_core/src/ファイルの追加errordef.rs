@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{ファイルの種類の名前, プロジェクトフォルダーからの相対パス, 保存の形のバージョンの確認Error, 保存先の入出力Error, 読めなかった理由を判定できる};
+use crate::{ファイルの種類の名前, プロジェクトフォルダーからの相対パス, 保存の形のバージョンの確認Error, 保存先の入出力Error, 読めなかった理由の判定};
 
 /// ファイルの追加Errorとは、開いているファイルの管理へ開いているファイルを足せなかった理由のことである。この失敗を返したとき、開いているファイルの管理は変わっていない。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -45,7 +45,7 @@ impl MValueObject for ファイルの追加Error {}
 
 impl ファイルの追加Error {
     /// 種類が保存の内容を編集ファイルとして読めなかった失敗から作る。説明は失敗の文であり、バージョン不一致の理由は、失敗が答える。
-    pub(crate) fn from内容を読めなかった失敗<ReadError: 読めなかった理由を判定できる>(失敗: &ReadError) -> Self {
+    pub(crate) fn from読み込み失敗<ReadError: 読めなかった理由の判定>(失敗: &ReadError) -> Self {
         Self::内容を読めない {
             説明: 失敗.to_string(),
             バージョン不一致の理由: 失敗.バージョン不一致の理由(),

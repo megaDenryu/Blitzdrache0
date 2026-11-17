@@ -10,7 +10,7 @@ mod 待ち受け範囲の設定の保存の形def;
 mod 画面の設定との変換def;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{保存の形のバージョンの確認Error, 書き戻した結果, 絶対ファイルパス, 自動で書き戻すファイル, 読めなかった理由Kind, 読めなかった理由を判定できる};
+use blitz_editor_core::{保存の形のバージョンの確認Error, 書き戻した結果, 絶対ファイルパス, 自動で書き戻すファイル, 読めなかった理由Kind, 読めなかった理由の判定};
 use blitz_editor_gateway::{ポートの方式, 待ち受けの設定, 待ち受け範囲};
 use thiserror::Error;
 
@@ -52,7 +52,7 @@ pub(crate) enum 待ち受け範囲の設定のwriteError {
     入出力に失敗したため書き戻さない,
 }
 
-impl 読めなかった理由を判定できる for 待ち受け範囲の設定のreadError {
+impl 読めなかった理由の判定 for 待ち受け範囲の設定のreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::バージョン不一致(理由) => 読めなかった理由Kind::バージョン不一致(*理由),

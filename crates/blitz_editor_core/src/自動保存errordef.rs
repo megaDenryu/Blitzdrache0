@@ -6,39 +6,39 @@ use std::fmt::Display;
 
 use blitz_design::{MValueObject, M不変Data};
 
-#[path = "自動保存の失敗def/自動保存の操作def.rs"]
+#[path = "自動保存errordef/自動保存の操作def.rs"]
 mod 自動保存の操作def;
 
 use crate::{ファイルの追加Error, プロジェクトフォルダーからの相対パス, 保存の形のバージョンの確認Error};
 use 自動保存の操作def::自動保存の操作;
 
-/// 自動保存の失敗とは、開いているファイル1つの自動保存のファイルを、書けなかったか消せなかったか戻せなかったことの、開いているファイルの保存先と理由の組のことである。戻せなかった理由が保存の形のバージョンの不一致なら、その理由も持つ。
+/// 自動保存Errorとは、開いているファイル1つの自動保存のファイルを、書けなかったか消せなかったか戻せなかったことの、開いているファイルの保存先と理由の組のことである。戻せなかった理由が保存の形のバージョンの不一致なら、その理由も持つ。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct 自動保存の失敗 {
+pub struct 自動保存Error {
     保存先: プロジェクトフォルダーからの相対パス,
     操作: 自動保存の操作,
     説明: String,
     バージョン不一致の理由: Option<保存の形のバージョンの確認Error>,
 }
 
-impl M不変Data for 自動保存の失敗 {}
-impl MValueObject for 自動保存の失敗 {}
+impl M不変Data for 自動保存Error {}
+impl MValueObject for 自動保存Error {}
 
-impl 自動保存の失敗 {
-    pub(crate) fn 書けなかった(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
+impl 自動保存Error {
+    pub(crate) fn from書き込み失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
         Self::from操作と保存先と理由(保存先, 自動保存の操作::書く, 理由)
     }
 
-    pub(crate) fn 消せなかった(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
+    pub(crate) fn from削除失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
         Self::from操作と保存先と理由(保存先, 自動保存の操作::消す, 理由)
     }
 
-    pub(crate) fn 戻せなかった(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
+    pub(crate) fn from復元失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
         Self::from操作と保存先と理由(保存先, 自動保存の操作::戻す, 理由)
     }
 
     /// 自動保存のファイルの中身から開いているファイルを足せなかった理由から作る。理由が保存の形のバージョンの不一致なら、その理由を持つ。
-    pub(crate) fn from戻せなかったファイルの追加error(保存先: プロジェクトフォルダーからの相対パス, 理由: &ファイルの追加Error) -> Self {
+    pub(crate) fn from復元時のファイルの追加error(保存先: プロジェクトフォルダーからの相対パス, 理由: &ファイルの追加Error) -> Self {
         Self {
             保存先,
             操作: 自動保存の操作::戻す,
@@ -62,7 +62,7 @@ impl 自動保存の失敗 {
     }
 
     /// 何ができなかったかを言う文。理由は含まない。
-    pub fn できなかったこと(&self) -> String {
+    pub fn 失敗した操作の文(&self) -> String {
         format!("編集ファイル {} の自動保存のファイルを{}", self.保存先, self.操作.できなかった文())
     }
 

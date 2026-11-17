@@ -5,7 +5,7 @@
 use std::fmt::Display;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_web_core::自動保存の失敗;
+use blitz_editor_web_core::自動保存Error;
 
 /// お知らせ欄へ出す失敗とは、できなかったことの文と、その理由の文の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -42,12 +42,12 @@ impl お知らせ欄へ出す失敗 {
     }
 
     /// 自動保存の失敗から作る。できなかったことは自動保存の失敗の文、理由は自動保存の失敗の説明である。
-    pub(crate) fn from自動保存の失敗(失敗: &自動保存の失敗) -> Self {
-        Self::new(&失敗.できなかったこと(), 失敗.説明())
+    pub(crate) fn from自動保存の失敗(失敗: &自動保存Error) -> Self {
+        Self::new(&失敗.失敗した操作の文(), 失敗.説明())
     }
 
     /// 自動保存の失敗をログへ残す。お知らせ欄へ出さず、編集は止めない。
-    pub(crate) fn print自動保存の失敗の行(失敗: &自動保存の失敗) {
+    pub(crate) fn print自動保存の失敗の行(失敗: &自動保存Error) {
         Self::from自動保存の失敗(失敗).print失敗の行();
     }
 }

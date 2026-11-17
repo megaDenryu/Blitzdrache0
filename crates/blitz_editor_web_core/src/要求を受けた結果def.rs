@@ -2,13 +2,13 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{Webの返事, 編集ファイルの変更の通知, 自動保存の失敗};
+use crate::{Webの返事, 編集ファイルの変更の通知, 自動保存Error};
 
 /// 要求を受けた結果とは、Web の要求1つへの返事と、その要求が編集ファイルを開いたか作ったか変えたか保存したときの変更の通知と、その要求で自動保存のファイルを書けなかったか消せなかったことの組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 要求を受けた結果 {
     返事: Webの返事,
-    通知: Option<(crate::変更の通知, Option<自動保存の失敗>)>,
+    通知: Option<(crate::変更の通知, Option<自動保存Error>)>,
 }
 
 impl M不変Data for 要求を受けた結果 {}
@@ -22,14 +22,14 @@ impl 要求を受けた結果 {
         }
     }
 
-    pub(crate) fn 変更した(返事: Webの返事, 通知: 編集ファイルの変更の通知, 自動保存の失敗: Option<自動保存の失敗>) -> Self {
+    pub(crate) fn 変更した(返事: Webの返事, 通知: 編集ファイルの変更の通知, 自動保存の失敗: Option<自動保存Error>) -> Self {
         Self {
             返事,
             通知: Some((crate::変更の通知::編集ファイルが変わった(通知), 自動保存の失敗)),
         }
     }
     // 編集ファイルを閉じたことか保存先の変更を、成功した返事と自動保存の失敗と組にする。
-    pub(crate) fn 通知した(返事: Webの返事, 通知: crate::変更の通知, 失敗: Option<自動保存の失敗>) -> Self {
+    pub(crate) fn 通知した(返事: Webの返事, 通知: crate::変更の通知, 失敗: Option<自動保存Error>) -> Self {
         Self { 返事, 通知: Some((通知, 失敗)) }
     }
 
@@ -52,7 +52,7 @@ impl 要求を受けた結果 {
     }
 
     /// 自動保存のファイルを書けなかったか消せなかったこと。自動保存を使わない起動と、うまくいった要求では無い。
-    pub fn 自動保存の失敗(&self) -> Option<&自動保存の失敗> {
+    pub fn 自動保存の失敗(&self) -> Option<&自動保存Error> {
         self.通知.as_ref().and_then(|(_, 失敗)| 失敗.as_ref())
     }
 

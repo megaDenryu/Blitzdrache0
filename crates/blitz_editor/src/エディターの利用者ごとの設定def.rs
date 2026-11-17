@@ -17,7 +17,7 @@ mod 設定の保存の形def;
 
 use std::collections::BTreeMap;
 
-use blitz_editor_core::{エディターの利用者ごとの設定のパス, 保存の形のバージョンの確認Error, 書き戻した結果, 自動で書き戻すファイル, 読めなかった理由Kind, 読めなかった理由を判定できる};
+use blitz_editor_core::{エディターの利用者ごとの設定のパス, 保存の形のバージョンの確認Error, 書き戻した結果, 自動で書き戻すファイル, 読めなかった理由Kind, 読めなかった理由の判定};
 use blitz_editor_view::{エディターのパネルの並べ方, シーンビューの番号};
 use thiserror::Error;
 use winit::window::Window;
@@ -50,7 +50,7 @@ pub(crate) enum 設定のreadError {
     バージョン不一致(#[from] 保存の形のバージョンの確認Error),
 }
 
-impl 読めなかった理由を判定できる for 設定のreadError {
+impl 読めなかった理由の判定 for 設定のreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::バージョン不一致(理由) => 読めなかった理由Kind::バージョン不一致(*理由),

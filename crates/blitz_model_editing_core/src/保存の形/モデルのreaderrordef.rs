@@ -1,7 +1,7 @@
 //! 保存の内容をモデルのファイルとして読めない理由。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
+use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
 
 use super::モデルの値の確認errordef::モデルの値の確認Error;
 
@@ -25,7 +25,7 @@ pub enum モデルのreadError {
 impl M不変Data for モデルのreadError {}
 impl MValueObject for モデルのreadError {}
 
-impl 読めなかった理由を判定できる for モデルのreadError {
+impl 読めなかった理由の判定 for モデルのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::バージョン不一致(理由) => 読めなかった理由Kind::バージョン不一致(*理由),

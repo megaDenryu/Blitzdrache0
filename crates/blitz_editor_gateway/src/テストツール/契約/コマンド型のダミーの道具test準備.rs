@@ -5,7 +5,7 @@
 use std::convert::Infallible;
 
 use blitz_editor_core::{
-    ファイルの拡張子, ファイルの種類, ファイルの種類の名前, 保存できるファイル, 保存の内容, 戻した結果, 操作の名前, 編集できるファイル, 読めなかった理由Kind, 読めなかった理由を判定できる, 適用した結果
+    ファイルの拡張子, ファイルの種類, ファイルの種類の名前, 保存できるファイル, 保存の内容, 戻した結果, 操作の名前, 編集できるファイル, 読めなかった理由Kind, 読めなかった理由の判定, 適用した結果
 };
 use blitz_editor_web_core::{道具の種類の名前, 道具の通信の変換};
 
@@ -42,7 +42,7 @@ impl 編集できるファイル for 数List {
 #[error("{0}")]
 pub(crate) struct 数ListのreadError(serde_json::Error);
 
-impl 読めなかった理由を判定できる for 数ListのreadError {
+impl 読めなかった理由の判定 for 数ListのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         読めなかった理由Kind::内容破損
     }

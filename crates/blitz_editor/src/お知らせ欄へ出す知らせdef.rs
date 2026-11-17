@@ -7,7 +7,7 @@ use std::time::Instant;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{お知らせ, エディターの画面};
-use blitz_editor_web_core::自動保存の失敗;
+use blitz_editor_web_core::自動保存Error;
 
 use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 
@@ -24,8 +24,8 @@ impl MValueObject for お知らせ欄へ出す知らせ {}
 
 impl お知らせ欄へ出す知らせ {
     /// 自動保存のファイルを書けなかったか消せなかったことを知らせる命令。失敗が無ければ無い。編集は止めない。
-    pub(crate) fn from自動保存の失敗(失敗: Option<自動保存の失敗>) -> Option<Self> {
-        失敗.map(|失敗| Self::失敗を知らせる(お知らせ欄へ出す失敗::new(&失敗.できなかったこと(), 失敗.説明())))
+    pub(crate) fn from自動保存の失敗(失敗: Option<自動保存Error>) -> Option<Self> {
+        失敗.map(|失敗| Self::失敗を知らせる(お知らせ欄へ出す失敗::new(&失敗.失敗した操作の文(), 失敗.説明())))
     }
 
     /// この命令を画面のお知らせ欄へ当てる。描画を求めるのは呼び出し側である。

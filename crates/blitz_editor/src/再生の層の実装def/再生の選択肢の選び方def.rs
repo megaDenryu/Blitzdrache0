@@ -6,7 +6,7 @@
 use std::time::Instant;
 
 use blitz_chunk_editing_core::世界のファイル;
-use blitz_editor_core::{エディターの利用者ごとの設定のパス, ルートの生成Error, 読めなかった理由を判定できる};
+use blitz_editor_core::{エディターの利用者ごとの設定のパス, ルートの生成Error, 読めなかった理由の判定};
 use blitz_editor_view::{再生の局面, 再生の操作の表示, 再生の選択肢の位置, 押せない理由の文};
 use blitz_game_dll_loader::読み込んだゲームのDLL;
 use blitz_world_execution::ホストが使う名前::遊べる世界Kind;
