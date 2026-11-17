@@ -39,11 +39,6 @@ impl 重ね描きの集め先 {
         self.線の頂点list.extend(線);
     }
 
-    /// 線のlistを、1回の写しでまとめて足す。容量の確認は `線を足す` と同じく呼び出し側が行い、足す頂点の数(線の数の2倍)が `容量の残りの頂点の数` に収まるときだけ呼ぶ。
-    pub fn 線listを足す(&mut self, 線list: &[[重ね描きの頂点; 2]]) {
-        self.線の頂点list.extend_from_slice(線list.as_flattened());
-    }
-
     /// 三角形を1つ足す。
     pub fn 三角形を足す(&mut self, 三角形: [重ね描きの頂点; 3]) {
         self.三角形の頂点list.extend(三角形);
