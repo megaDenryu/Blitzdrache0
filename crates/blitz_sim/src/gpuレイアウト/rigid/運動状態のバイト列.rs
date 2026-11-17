@@ -39,7 +39,7 @@ pub fn try_剛体運動状態をバイト列から読む(バイト列: &[u8]) ->
             if ![x, y, z].iter().all(|値| 値.is_finite()) {
                 return Err(剛体レイアウトの読み取りError::位置が非有限 { 添字 });
             }
-            let 姿勢 = 姿勢::try_fromxyzw配列(読み手.単精度4つ(添字, 4)).map_err(|誤り| 剛体レイアウトの読み取りError::姿勢を作れない { 添字, 誤り })?;
+            let 姿勢 = 姿勢::try_from_xyzw配列(読み手.単精度4つ(添字, 4)).map_err(|誤り| 剛体レイアウトの読み取りError::姿勢を作れない { 添字, 誤り })?;
             let [vx, vy, vz] = 読み手.単精度3つ(添字, 8);
             let [角速度x, 角速度y, 角速度z] = 読み手.単精度3つ(添字, 12);
             if ![vx, vy, vz, 角速度x, 角速度y, 角速度z].iter().all(|値| 値.is_finite()) {

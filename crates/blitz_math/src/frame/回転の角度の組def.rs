@@ -72,6 +72,6 @@ impl 回転の角度の組 {
     /// z・x・y の軸の順に回したクォータニオン。角度が有限でなければ拒む。
     pub fn try_toクォータニオン<入力空間: 空間, 出力空間: 空間>(&self) -> Result<クォータニオン<入力空間, 出力空間>, クォータニオンの生成Error> {
         let 内部 = Quat::from_rotation_y(self.y軸まわりの角度.値()) * Quat::from_rotation_x(self.x軸まわりの角度.値()) * Quat::from_rotation_z(self.z軸まわりの角度.値());
-        クォータニオン::try_fromxyzw配列(内部.to_array())
+        クォータニオン::try_from_xyzw配列(内部.to_array())
     }
 }
