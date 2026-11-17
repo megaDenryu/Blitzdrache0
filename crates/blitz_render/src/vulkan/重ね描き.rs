@@ -11,6 +11,8 @@
 //! プッシュ定数の並びは`重ね描きのプッシュ定数の定義`にある。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断20: エディター用の表示は、照明も露出も受けない重ね描きの層で描く」
 
+#[path = "重ね描き/残る線の集まりdef.rs"]
+mod 残る線の集まりdef;
 #[path = "重ね描き/深度を読むディスクリプタdef.rs"]
 mod 深度を読むディスクリプタdef;
 #[path = "重ね描き/重ね描きのパイプラインdef.rs"]
@@ -21,15 +23,13 @@ mod 重ね描きのプッシュ定数def;
 mod 重ね描きの視点ごとの資源def;
 #[path = "重ね描き/重ね描きの頂点の並びdef.rs"]
 mod 重ね描きの頂点の並びdef;
-#[path = "重ね描き/残る線の集まりdef.rs"]
-mod 残る線の集まりdef;
 
 use ash::vk;
 use blitz_math::大域ワールド位置;
 
+pub(crate) use 残る線の集まりdef::{残る線の集まり, 残る線の集まりの描画入力};
 pub(crate) use 重ね描きのプッシュ定数def::重ね描きのプッシュ定数;
 pub(crate) use 重ね描きの視点ごとの資源def::重ね描きの視点ごとの資源;
-pub(crate) use 残る線の集まりdef::{残る線の集まり, 残る線の集まりの描画入力};
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;

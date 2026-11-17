@@ -10,9 +10,9 @@ use crate::draw_bundle_id::{描画束ID, 描画束の出どころID};
 use crate::error::レンダラーError;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::フレーム描画入力def::重ね描きの頂点;
-use crate::残る線の集まりの番号;
 use crate::描画シーン素材def::描画シーン素材;
 use crate::描画束の影の出し方;
+use crate::残る線の集まりの番号;
 
 /// 描画束の出どころを1つ名指して借りたレンダラー。借りている間だけ、その出どころの描画束を出し入れする。
 pub struct 出どころを名指したレンダラー<'a> {
