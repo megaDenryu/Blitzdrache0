@@ -17,6 +17,7 @@ mod 設定の保存の形def;
 
 use std::collections::BTreeMap;
 
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 保存の形のバージョンの確認Error, 書き戻した結果, 自動で書き戻すファイル, 読めなかった理由Kind, 読めなかった理由の判定};
 use blitz_editor_view::{エディターのパネルの並べ方, シーンビューの番号};
 use thiserror::Error;
@@ -36,6 +37,9 @@ pub(crate) struct エディターの利用者ごとの設定 {
     並べ方: エディターのパネルの並べ方,
     シーンビューの状態: BTreeMap<シーンビューの番号, 保存したシーンビューの状態>,
 }
+
+impl M不変Data for エディターの利用者ごとの設定 {}
+impl MValueObject for エディターの利用者ごとの設定 {}
 
 /// 設定のreadErrorとは、保存した設定のファイルがあるのに読めなかった理由のことである。
 #[derive(Debug, Error)]

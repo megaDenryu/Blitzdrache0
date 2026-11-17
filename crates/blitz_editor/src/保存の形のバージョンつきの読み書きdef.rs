@@ -3,6 +3,7 @@
 //! 読むときは、組の欄だけを先に読み、`check読み込み可能` を通った内容だけを本体として読む。書くときは、組の欄と本体を同じ最上位の JSON に並べる。
 //! 参照: `.claude/規約/保存の形の版.md`、`_doc/設計/保存の形のバージョンの組への移し替えの実装の設計.md` の2.4。
 
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{リリースバージョンの番号, 保存の形のバージョン, 保存の形のバージョンの確認Error, 読み書きする保存の形のバージョン, 開発バージョンの番号};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
@@ -15,6 +16,9 @@ pub(crate) enum JSONの書き方 {
     /// 末尾に改行を付けた、改行を含まない1行の JSON。前に出す頼みの通信で送る。
     改行つき1行,
 }
+
+impl M不変Data for JSONの書き方 {}
+impl MValueObject for JSONの書き方 {}
 
 /// 組の欄とは、JSON の最上位に書く、リリースバージョンと開発バージョンの2つの欄のことである。`開発バージョン` の別名 `版` と、`リリースバージョン` の既定値0は、前の書き方のファイル `{"版": N, ...}` を (0, N) として読むためにあり、移行ではない。
 #[derive(Serialize, Deserialize)]

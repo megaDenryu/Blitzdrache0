@@ -19,6 +19,7 @@ mod 連絡先のファイルのreaderrordef;
 
 use std::time::{Duration, Instant};
 
+use blitz_design::M不変Data;
 use blitz_editor_core::{絶対ファイルパス, 読み書きする保存の形のバージョン};
 
 pub(crate) use プロセスの番号def::プロセスの番号;
@@ -35,6 +36,8 @@ pub(crate) struct 連絡先のファイル {
     ファイル: 絶対ファイルパス,
     読み書きするバージョン: 読み書きする保存の形のバージョン,
 }
+
+impl M不変Data for 連絡先のファイル {}
 
 impl 連絡先のファイル {
     /// 連絡先を保存するファイルと、その保存の形が読み書きする保存の形のバージョンから作る。
