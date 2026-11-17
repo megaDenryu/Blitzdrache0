@@ -6,14 +6,14 @@ use serde_json::Value;
 
 use super::仕様データ;
 use crate::仕様データのreaderrordef::仕様データのreadError;
-use crate::保存の形def::{to配列の値, try_from保存の形の値};
+use crate::保存の形def::{to仕様シート配列のjson値, try_from保存の形の値};
 
 impl 保存できるファイル for 仕様データ {
     type 保存の内容のreadError = 仕様データのreadError;
 
     // `{:#}` は `serde_json::to_string_pretty` と同じ整形器で書く。失敗する型を挟まないため、移植元のサーバーと同じバイト列を、失敗の経路を作らずに得られる。
     fn to保存の内容(&self) -> 保存の内容 {
-        保存の内容::new(format!("{:#}", to配列の値(self)).into_bytes())
+        保存の内容::new(format!("{:#}", to仕様シート配列のjson値(self)).into_bytes())
     }
 
     fn try_from保存の内容(内容: &保存の内容) -> Result<Self, 仕様データのreadError> {

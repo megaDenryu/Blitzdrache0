@@ -10,10 +10,10 @@ impl 保存できるファイル for モデルのファイル {
     type 保存の内容のreadError = モデルのreadError;
 
     fn to保存の内容(&self) -> 保存の内容 {
-        モデル素データ::from積み重ね(self.積み重ね()).to保存の内容()
+        モデル素データ::from層の積み重ね(self.積み重ね()).to保存の内容()
     }
 
     fn try_from保存の内容(内容: &保存の内容) -> Result<Self, モデルのreadError> {
-        Ok(Self::from積み重ね(モデル素データ::try_parseバイト列(内容.バイト列())?.try_into積み重ね()?))
+        Ok(Self::from積み重ね(モデル素データ::try_parseバイト列(内容.バイト列())?.try_into層の積み重ね()?))
     }
 }
