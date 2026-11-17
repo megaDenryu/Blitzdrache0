@@ -499,7 +499,7 @@
 ● Bash(echo "- [狐オープンワールドの企画意向](fox-open-world-vision.md) —
       マップ手抜き感への不満→侵食による地形品質・宣言的区域グラフ・相転移の遊び(
       2026-08-10、正本はレビュー.md)" >>
-      "C:\Users\pokr301qup\.claude\projects\C--d…)
+      "~\.claude\projects\C--d…)
   ⎿  (No output)
 
 ● メモリへ固定しました。整理した進行の列はこうなります(依存順):
@@ -728,7 +728,7 @@
 
 ● Bash(echo "- [codexレビューはjimbo経由](codex-review-via-jimbo.md) —
       検収はルームでcodexへ名指し依頼(2026-08-10復帰指示)。レビュー員は一時代替
-      だった。監視はjimbo-watch" >> "C:\Users\pokr301qup\.claude\projec…)
+      だった。監視はjimbo-watch" >> "~\.claude\projec…)
   ⎿  (No output)
 
 ● Monitor event: "ゲームエンジン開発室の新着(codexの返信)監視"
@@ -972,7 +972,7 @@
   ⎿  Agent "a188d564b9f4edb00" had no active task; resumed from transcript
      in the background with your message. You'll be notified when it
      finishes. Output:
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
      109-0758-4d46-8fea-8fed99cec390\tasks\a188d564b9f4edb00.output
 
   Called jimbo (ctrl+o to expand)
@@ -1216,7 +1216,7 @@
   ⎿  Agent "aed1116b4f8783011" had no active task; resumed from transcript
      in the background with your message. You'll be notified when it
      finishes. Output:
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
      109-0758-4d46-8fea-8fed99cec390\tasks\aed1116b4f8783011.output
 
   Called jimbo (ctrl+o to expand)
@@ -1279,7 +1279,7 @@
   ⎿  Agent "aed1116b4f8783011" had no active task; resumed from transcript
      in the background with your message. You'll be notified when it
      finishes. Output:
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
      109-0758-4d46-8fea-8fed99cec390\tasks\aed1116b4f8783011.output
 
   Called jimbo (ctrl+o to expand)
@@ -1331,7 +1331,7 @@
   Called jimbo (ctrl+o to expand)  ⎿  Agent "aed1116b4f8783011" had no active task; resumed from transcript
      in the background with your message. You'll be notified when it
      finishes. Output:
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
      109-0758-4d46-8fea-8fed99cec390\tasks\aed1116b4f8783011.output
 
 ●  補遺3(importの機械検査のconform追加+新規差分のコメント整え)を同じ実装員へ委譲
@@ -1442,7 +1442,7 @@
   ⎿  Agent "a971b9f71b35117dc" had no active task; resumed from transcript
      in the background with your message. You'll be notified when it
      finishes. Output:
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\09141
      109-0758-4d46-8fea-8fed99cec390\tasks\a971b9f71b35117dc.output
 
   Called jimbo (ctrl+o to expand)

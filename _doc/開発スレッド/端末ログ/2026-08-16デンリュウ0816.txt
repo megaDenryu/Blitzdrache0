@@ -2730,7 +2730,7 @@ code 0)
 
 ● 凍結手順を実行します。まず逐語スレッドの生成対象を特定します。
 
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --list 2>&1 | head -8)
   ⎿  2026-08-16 03:19:15  45742a43-1c30-47cc-9523-49b7455a97a4
      なんであなた
@@ -2739,7 +2739,7 @@ code 0)
      では順番にや
      … +14 lines (ctrl+o to expand)
 
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --session 45742a43 --out
       "C:\devs\Blitzdrache0\_doc\開発スレッド\開発スレッド_…)
   ⎿  774
@@ -2750,9 +2750,9 @@ code 0)
 
 ● 生成物は途中(2段階閉塞時点)からしか含んでいません——PC再起動でセッションが分か
   れている疑いがあります。全セッション一覧を確認します。
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --list 2>&1 | head -16; ls
-      "C:\Users\pokr301qup\.claude\projects\C…)
+      "~\.claude\projects\C…)
   ⎿  2026-08-16 03:19:46  45742a43-1c30-47cc-9523-49b7455a97a4
      なんであなた
      が止まってるの？

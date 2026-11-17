@@ -45,7 +45,7 @@ PR #245 の段階Cで、レンダラーと表示の据え付けは API の説明
 1つの WIP PR の仕上げであり、書き手はこの単位1体である。あなたは cargo を走らせない(fmt も要らない)。検証(`cargo xtask conform-docs`)は大佐が後で検証員に回す。書き終えたら、触った2つのファイルだけをコミットする。
 
 ```
-git -C C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 commit --only <2つのファイルの絶対パス> -m "<日本語の件名>"
+git -C ~/ripository/megaDenryu/Blitzdrache0 commit --only <2つのファイルの絶対パス> -m "<日本語の件名>"
 ```
 
 コミットメッセージの最後には次の2行を付ける。

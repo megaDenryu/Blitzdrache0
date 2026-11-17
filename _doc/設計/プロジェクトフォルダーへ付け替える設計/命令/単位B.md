@@ -29,9 +29,9 @@
 
 ## 書くファイル
 
-- 報告: `C:/Users/POKR30~1/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位B_報告.md`
-- 監査: `C:/Users/POKR30~1/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位B_監査.md`。範囲のファイルに残した「置き場」を、1行ずつ `パス:行|S か O|理由(宣言の型か、指す物)` で書く。S と O の件数の合計を先頭に書く
-- 引き継ぎ: `C:/Users/POKR30~1/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位B_公開の名前.md`。この単位で名前を替えた公開の項目を、旧名・新名・宣言のファイル・種類の表で書く。単位C がこの表で呼び手を確認する
+- 報告: `~/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位B_報告.md`
+- 監査: `~/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位B_監査.md`。範囲のファイルに残した「置き場」を、1行ずつ `パス:行|S か O|理由(宣言の型か、指す物)` で書く。S と O の件数の合計を先頭に書く
+- 引き継ぎ: `~/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位B_公開の名前.md`。この単位で名前を替えた公開の項目を、旧名・新名・宣言のファイル・種類の表で書く。単位C がこの表で呼び手を確認する
 
 ## 完了の条件
 

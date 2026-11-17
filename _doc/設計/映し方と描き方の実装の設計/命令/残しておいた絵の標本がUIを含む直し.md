@@ -1,6 +1,6 @@
 # 残しておいた絵の標本が UI を含む直し
 
-担当: 兵士(Opus 5.5・medium)。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐6。今の先端は f9da15aa3 以降である。
+担当: 兵士(Opus 5.5・medium)。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐6。今の先端は f9da15aa3 以降である。
 
 先に読むもの: `命令/共通.md`・`命令/エディターの単位に共通.md`・`命令/残しておいた絵の画素が違う直し.md`(前の単位。作業の型と検証はこれと同じ)、報告 `報告/報告_残しておいた絵の画素が違う直し.md`。ファイルは行の範囲を指定して読む。
 

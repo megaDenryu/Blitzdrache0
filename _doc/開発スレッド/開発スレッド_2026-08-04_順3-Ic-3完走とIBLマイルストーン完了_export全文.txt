@@ -615,7 +615,7 @@ code 0)
   ⎿  Agent "a7e6135a069518781" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\a7e6135a069518781.output
 
 ● Ic-3bのcodexレビューが返り、補遺の是正が動き出しました。現在地です。
@@ -766,19 +766,19 @@ code 0)
   ⎿  HEAD is now at 39ef9d9 順3-Ic-3a: 完全交換の実装を生存型文書へ書き戻す
 
 ● Bash(cargo xtask sky-time 2>&1 | tail -2 &&
-      SCRATCH="C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/
+      SCRATCH="~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/
       55c1e635-e5a9-40c0-9576-d247b56e3918/scratchpad…)
   ⎿  Running in the background (↓ to manage)
 
-● Bash(SCRATCH="C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0
+● Bash(SCRATCH="~/AppData/Local/Temp/claude/C--devs-Blitzdrache0
       /55c1e635-e5a9-40c0-9576-d247b56e3918/scratchpad" && cp
       target/sky_time/region_mask.raw…)
   ⎿  1280 720
-     -rw-r--r-- 1 pokr301qup 197121 3686400  8月  4 08:10 C:/Users/POKR30~1
+     -rw-r--r-- 1 pokr301qup 197121 3686400  8月  4 08:10 ~
      /AppData/Local/Temp/claude/C--devs-Blitzdrache0/55c1e635-e5a9-40c0-957
      6-d247b56e3918/scratchpad/region_mask.raw
 
-● Bash(SCRATCH="C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0
+● Bash(SCRATCH="~/AppData/Local/Temp/claude/C--devs-Blitzdrache0
       /55c1e635-e5a9-40c0-9576-d247b56e3918/scratchpad" && python -c "
       from PIL import Image…)
   ⎿  �n��(640,600): (255, 255, 255, 255)
@@ -788,7 +788,7 @@ code 0)
 ● ライティング無し(unlit)のベースカラーそのまま:
   立方体=中緑(97,206,124)、地面=真っ白(255,255,255)
 
-  ›       C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache (13.6K
+  ›       ~\AppData\Local\Temp\claude\C--devs-Blitzdrache (13.6K
   [image] 0\55c1e635-e5a9-40c0-9576-d247b56e3918\scratchpad\unlit_base_coB)
           lor.png
 
@@ -820,7 +820,7 @@ completed (exit code 0)
 
 ● 切替前の撮り直しが完了し、mainへ戻りました。before/afterの比較画像を組みます。
 
-● Bash(SCRATCH="C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0
+● Bash(SCRATCH="~/AppData/Local/Temp/claude/C--devs-Blitzdrache0
       /55c1e635-e5a9-40c0-9576-d247b56e3918/scratchpad" && python -c "
       from PIL import Image,…)
   ⎿  done
@@ -833,16 +833,16 @@ completed (exit code 0)
 
 ● 4時刻のbefore(上=旧・定数環境光)/after(下=IBL)比較。同じアセット・同じ露出です
 
-  ›       C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrach (268.5K
+  ›       ~\AppData\Local\Temp\claude\C--devs-Blitzdrach (268.5K
   [image] e0\55c1e635-e5a9-40c0-9576-d247b56e3918\scratchpad\compare_dawB)
           n.png
-  ›       C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrach (682.6K
+  ›       ~\AppData\Local\Temp\claude\C--devs-Blitzdrach (682.6K
   [image] e0\55c1e635-e5a9-40c0-9576-d247b56e3918\scratchpad\compare_nooB)
           n.png
-  ›       C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrach (372.6K
+  ›       ~\AppData\Local\Temp\claude\C--devs-Blitzdrach (372.6K
   [image] e0\55c1e635-e5a9-40c0-9576-d247b56e3918\scratchpad\compare_eveB)
           ning.png
-  ›       C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache (47.4K
+  ›       ~\AppData\Local\Temp\claude\C--devs-Blitzdrache (47.4K
   [image] 0\55c1e635-e5a9-40c0-9576-d247b56e3918\scratchpad\compare_nightB)
           .png
 
@@ -1112,7 +1112,7 @@ completed (exit code 0)
   ⎿  Agent "aee42c24d75ce8a4e" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\aee42c24d75ce8a4e.output
 
 ● codexレビューで見本世界に阻害2件が出たため、先ほどの4枚での目視裁定は保留して
@@ -1194,7 +1194,7 @@ completed (exit code 0)
   ⎿  Agent "aee42c24d75ce8a4e" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\aee42c24d75ce8a4e.output
 
 ●  見本世界の2巡目レビューの結果、地面マスク方式は受理され、残る指摘は1件だけに
@@ -1663,7 +1663,7 @@ completed (exit code 0)
   ⎿  Agent "a08acc03cd86b165f" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\a08acc03cd86b165f.output
 
 ●  計測入口に阻害1件が出ました。「全更新合計のp50/p95」が4区間の分位を足した値に
@@ -1805,7 +1805,7 @@ completed (exit code 0)
   ⎿  Agent "a08acc03cd86b165f" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\a08acc03cd86b165f.output
 
 ● 順3-I(IBL)の実装と計測がすべて閉塞しました(計測もcodex 2巡で承認、札#145コメン
@@ -2141,7 +2141,7 @@ completed (exit code 0)
   ⎿  Successfully loaded skill
 
 ● Bash(echo "REMOTE=$CLAUDE_CODE_REMOTE" && python
-      "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+      "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --list 2>&1 | head -12)
   ⎿  REMOTE=
      2026-08-04 12:52:11  55c1e635-e5a9-40c0-9576-d247b56e3918
@@ -2149,7 +2149,7 @@ completed (exit code 0)
      明るいというか一瞬だめなんじゃねと思いましたが、もとからそういう緑なん
      … +22 lines (ctrl+o to expand)
 
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --session 55c1e635 --out
       "C:\devs\Blitzdrache0\_doc\開発スレッド\開発スレッド_…)
   ⎿  # 開発スレッド（自動生成）

@@ -1,6 +1,6 @@
 # U9c の直し
 
-担当: 兵士(Sonnet 5.5・medium。最初の兵士と同じモデルの新しい兵士)。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である。
+担当: 兵士(Sonnet 5.5・medium。最初の兵士と同じモデルの新しい兵士)。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である。
 
 先に読むもの: `命令/共通.md`、`命令/U9c.md`、最初の兵士の報告 `報告/報告_U9c.md`、設計の文書 `_doc/設計/映し方と描き方の実装の設計.md` の4章の表の U9c の行(164行。触る範囲に「ゲームのパスの並びの照合」がある)と5章の U9c の行。U9c のコミットは 8ec4e76e1 である。先例は `xtask/src/ゲームのパスの並びの照合/二つの視点の並びの照合.rs`(`--two-views --report-pass-order` を地形の世界で走らせる)。行の範囲を指定して読む。
 

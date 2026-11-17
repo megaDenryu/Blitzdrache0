@@ -686,7 +686,7 @@ stream ended
   報告まで完走させます。
   ⎿  Agent "a1c010b48a0a7d89c" was stopped (completed); resumed it in the 
      background with your message. You'll be notified when it finishes. 
-     Output: C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrach
+     Output: ~\AppData\Local\Temp\claude\C--devs-Blitzdrach
      e0\89823076-75e9-4a1f-85ed-7eb8d1af83df\tasks\a1c010b48a0a7d89c.output
 ● リネーム実装員を再開させました(検証結果の回収と最終報告の完走を指示)。完了通知
   を待ちます。
@@ -796,7 +796,7 @@ results before assuming it completed.
      … +24 lines (ctrl+o to expand)  ⎿  Agent "a1c010b48a0a7d89c" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\pokr301qup\AppData\Local\Temp\claude\C--devs-Blitzdrache0\722
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\722
      77d15-b610-4fa2-b47c-259255074182\tasks\a1c010b48a0a7d89c.output
 
 ● Monitor(ゲームエンジン開発室の新着監視(jimbo-watch常駐、再起動))
@@ -884,7 +884,7 @@ results before assuming it completed.
   ⎿  Agent "a1c010b48a0a7d89c" was stopped (completed); resumed it in the 
      background with your message. You'll be notified when it finishes. 
      Output: 
-     C:\Users\pokr301qup\AppData\Local\Temp\claude\C--devs-Blitzdrache0\722
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\722
      77d15-b610-4fa2-b47c-259255074182\tasks\a1c010b48a0a7d89c.output
 
 ● Sonnet実装員へ状態確認を送りました(何が走っているか・「環境起因の障害」の中身
@@ -1006,7 +1006,7 @@ results before assuming it completed.
   ⎿  Agent "a1c010b48a0a7d89c" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\pokr301qup\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61b
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61b
      7d6d1-b090-4a7c-a3ac-4dd8853f6c2b\tasks\a1c010b48a0a7d89c.output
 
 ● Monitor(ゲームエンジン開発室の新着監視(jimbo-watch常駐、再々起動))
@@ -1455,7 +1455,7 @@ results before assuming it completed.
   ⎿  Agent "a2bdb9ed600eec0e8" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\pokr301qup\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61b
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\61b
      7d6d1-b090-4a7c-a3ac-4dd8853f6c2b\tasks\a2bdb9ed600eec0e8.output
 
 ● Monitor event: "ゲームエンジン開発室の新着監視(jimbo-watch常駐、再々起動)"
@@ -1751,7 +1751,7 @@ results before assuming it completed.
   ⎿  Agent "a498baa7bb014cc8b" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
      4fc-7310-4b28-8655-68b9b8bd6832\tasks\a498baa7bb014cc8b.output
 
 ●  復旧状況をまとめます。
@@ -1941,7 +1941,7 @@ results before assuming it completed.
   ⎿  Agent "a498baa7bb014cc8b" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
      4fc-7310-4b28-8655-68b9b8bd6832\tasks\a498baa7bb014cc8b.output
 
 ● PowerShell($body = @{
@@ -3178,7 +3178,7 @@ code 0)
   ⎿  Successfully loaded skill
 
 ● PowerShell(python
-            "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+            "~\.claude\skills\dev-thread-gen\generate.py"
             "C:\devs\Blitzdrache0" --list 2>&1 | Select-Object -First 15)
   ⎿  2026-08-02 01:58:31  89823076-75e9-4a1f-85ed-7eb8d1af83df  codex rescu
      e?場所間違えてるよ？
@@ -3189,7 +3189,7 @@ code 0)
 ● 対象は 89823076(本セッション)です。逐語スレッドを生成します。
 
 ● PowerShell(python
-            "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+            "~\.claude\skills\dev-thread-gen\generate.py"
             "C:\devs\Blitzdrache0" --session 89823076 --out
             "C:\devs\Blitzdrache0\_doc\開発スレッド\開発スレッド_…)
   ⎿  (No output)

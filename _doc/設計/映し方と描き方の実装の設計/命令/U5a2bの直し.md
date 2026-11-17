@@ -1,6 +1,6 @@
 # U5a2b の直し
 
-担当: 兵士(Sonnet 5.5・medium。U5a2b と同じモデルの系統の新しい兵士)。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐4であり、SendMessage の宛先は起動元に限る。先に読むもの: `命令/U5a2b.md`、報告 `報告/報告_U5a2b.md`、コミット 8edd7af1f の差分。先端は 2595eebc7(U5a1 の印の直し2が失敗の文に観測を足した。8edd7af1f が取り込んだ `印の失敗の説明` の定義はここでそろった)。行の範囲を指定して読む。
+担当: 兵士(Sonnet 5.5・medium。U5a2b と同じモデルの系統の新しい兵士)。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐4であり、SendMessage の宛先は起動元に限る。先に読むもの: `命令/U5a2b.md`、報告 `報告/報告_U5a2b.md`、コミット 8edd7af1f の差分。先端は 2595eebc7(U5a1 の印の直し2が失敗の文に観測を足した。8edd7af1f が取り込んだ `印の失敗の説明` の定義はここでそろった)。行の範囲を指定して読む。
 
 U5a2b を総合レビュー員と構造チェック員で検収し、次を差し戻す。大佐が吟味して採ったものだけを書いた。
 

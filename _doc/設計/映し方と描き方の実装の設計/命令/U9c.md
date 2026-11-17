@@ -1,6 +1,6 @@
 # U9c 平行投影の完全な描き方の GPU の確かめ
 
-担当: 兵士(Sonnet 5.5・medium)。難易度: 中。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。
+担当: 兵士(Sonnet 5.5・medium)。難易度: 中。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。
 
 先に読むもの: `命令/共通.md`、設計の文書 `_doc/設計/映し方と描き方の実装の設計.md` の 2.4・2.5・4章の表の U9c の行・4.6・5章の U9c の行、U9b の報告 `報告/報告_U9b.md` の節3。先例は二つの視点の検証計画である: `crates/blitz_app/src/smoke/二つの視点の計画.rs`・`crates/blitz_app/src/app/draw_dispatch/二つ目の視点.rs`・`crates/blitz_app/src/smoke/画素の判定/二つの視点の画素の判定.rs`・`crates/blitz_app/src/app/検収の観測def/スモークアクションごとの画素の判定/二つの視点の判定.rs`・`crates/blitz_app/src/cli/検証計画.rs`・`crates/blitz_app/src/cli/起動設定への反映/flags.rs`・`xtask/src/smoke.rs`。どれも行の範囲を指定して読み、ディレクトリを丸ごと読まない。
 

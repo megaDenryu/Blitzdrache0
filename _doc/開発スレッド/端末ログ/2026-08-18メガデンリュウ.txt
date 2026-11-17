@@ -190,7 +190,7 @@ script failed (exit 2)
 
 ● PowerShell(Get-ChildItem C:\devs\Blitzdrache0Assets -ErrorAction
             SilentlyContinue | Select-Object Name; Get-ChildItem
-            C:\Users\pokr301qup\python_dev\BlenderPython\..\ -Dir…)
+            ~\python_dev\BlenderPython\..\ -Dir…)
   ⎿  Name
      ----
      props
@@ -622,7 +622,7 @@ completed (exit code 0)
   Read 1 file (ctrl+o to expand)
 ● PowerShell(python -c "
             from PIL import Image…)
-  ⎿  C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\5fcaf
+  ⎿  ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\5fcaf
      130-4b99-4ef8-a08c-89a259e40a78\scratchpad\horizon_crop.png
 
   Read 1 file, called jimbo (ctrl+o to expand)
@@ -1146,7 +1146,7 @@ completed (exit code 0)
 
 ● Bash(cargo xtask verify > /dev/null 2>&1; echo "verify exit=$?"; cargo xtask
       part-assembly --reference
-      "C:/Users/pokr301qup/python_dev/BlenderPython/exports/modular_…)
+      "~/python_dev/BlenderPython/exports/modular_…)
   ⎿  Running in the background (↓ to manage)
 
   Called jimbo (ctrl+o to expand)
@@ -1160,12 +1160,12 @@ completed (exit code 0)
 ● verify全緑ですが、part-assemblyは私の呼び出し方が違いました(旗ではなく位置引数
   )。正しい形で再実行します。
 
-● Bash(cargo xtask part-assembly "C:/Users/pokr301qup/python_dev/BlenderPython/e
+● Bash(cargo xtask part-assembly "~/python_dev/BlenderPython/e
       xports/modular_parts/assembly_reference.json"
       C:/devs/Blitzdrache0Assets/parts/*.glb 2>…)
   ⎿      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14
      s
-          Running `target\debug\xtask.exe part-assembly 'C:/Users/pokr301qu
+          Running `target\debug\xtask.exe part-assembly '~
      … +24 lines (ctrl+o to expand)
 
   Called jimbo (ctrl+o to expand)
@@ -1400,7 +1400,7 @@ completed (exit code 0)
 
 ● Rust側の突き合わせを回します。
 
-● Bash(cargo xtask part-assembly "C:/Users/pokr301qup/python_dev/BlenderPython/e
+● Bash(cargo xtask part-assembly "~/python_dev/BlenderPython/e
       xports/modular_parts/assembly_reference.json"
       C:/devs/Blitzdrache0Assets/parts/*.glb 2>…)
   ⎿  === 組み立ての突き合わせ: Building_TavernInn ===
@@ -1526,7 +1526,7 @@ completed (exit code 0)
   親検収一式(verify+突き合わせ+GPU+絵)を回します。
 
 ● Bash(cargo xtask verify > /dev/null 2>&1; echo "verify exit=$?"; cargo xtask
-      part-assembly "C:/Users/pokr301qup/python_dev/BlenderPython/exports/modula
+      part-assembly "~/python_dev/BlenderPython/exports/modula
       r_parts/assemb…)
   ⎿  Running in the background (↓ to manage)
 
@@ -1822,7 +1822,7 @@ completed (exit code 0)
 ● Skill(スレッド終了)
   ⎿  Successfully loaded skill
 
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --list 2>&1 | head -6)
   ⎿  2026-08-16 22:03:46  5fcaf130-4b99-4ef8-a08c-89a259e40a78
      8/13のやつじ
@@ -1830,7 +1830,7 @@ completed (exit code 0)
      2026-08-16 06:28:42  9aabf787-71a8-4974-8c40-86b078683ad3  clear
      … +11 lines (ctrl+o to expand)
 
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --session 5fcaf130 --out
       "C:\devs\Blitzdrache0\_doc\開発スレッド\開発スレッド_…)
   ⎿  (No output)
@@ -2284,7 +2284,7 @@ completed (exit code 0)
             ProcessId=70248" | Select-Object ProcessId, CommandLine |
             Format-List)
   ⎿  ProcessId   : 70248
-     CommandLine : "C:\Users\pokr301qup\.cargo\bin\cargo.exe" run -p editor
+     CommandLine : "~\.cargo\bin\cargo.exe" run -p editor
      _server
      … +4 lines (ctrl+o to expand)
 
@@ -2423,7 +2423,7 @@ completed (exit code 0)
   大きな区切りなので凍結を更新します(前回の凍結以降に木の差し替え全部と壁+骨格の
   接続が積まれたため)。
 
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --session 5fcaf130 --out
       "C:\devs\Blitzdrache0\_doc\開発スレッド\開発スレッド_…)
   ⎿  (No output)

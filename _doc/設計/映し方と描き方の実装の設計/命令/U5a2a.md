@@ -1,6 +1,6 @@
 # U5a2a 完全な描き方を4つ並べたフレームの確かめ
 
-担当: 兵士(Opus 5.5・medium)。難易度: 中から高。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。起動元は仕上げの大佐4であり、SendMessage の宛先は起動元に限る(報告や命令に残った古い大佐の宛先へ送らない)。
+担当: 兵士(Opus 5.5・medium)。難易度: 中から高。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。起動元は仕上げの大佐4であり、SendMessage の宛先は起動元に限る(報告や命令に残った古い大佐の宛先へ送らない)。
 
 U5a2 は2つに分けた。この U5a2a が先に走り、U5a2b(組1の配線の項目)はこの単位の後に別の兵士が同じファイルへ書く。
 

@@ -75,7 +75,7 @@
      … +1084 lines (ctrl+o to expand)
 
 ● Bash(sed -n '1,400p'
-      "C:\Users\t-yamanaka\.claude\projects\C--Users-t-yamanaka-ripository-megaD
+      "~\.claude\projects\C--Users-t-yamanaka-ripository-megaD
       enryu-Blitzdrache0\2e210162-63ad-40ac-b6e1-f5e038b551f5\tool-results\b…)
   ⎿  =============== ISSUE 170 ===============
      #170 [OPEN] 設計オントロジーの関係(Relation)の最小語彙を設計し、機械検
@@ -83,7 +83,7 @@
      … +397 lines (ctrl+o to expand)
 
 ● Bash(sed -n '400,800p'
-      "C:\Users\t-yamanaka\.claude\projects\C--Users-t-yamanaka-ripository-megaD
+      "~\.claude\projects\C--Users-t-yamanaka-ripository-megaD
       enryu-Blitzdrache0\2e210162-63ad-40ac-b6e1-f5e038b551f5\tool-results…)
   ⎿  - slop語・意味の薄い上位語・曖昧な抽象化を避ける
      - Marker / Role / Relation / Law
@@ -92,7 +92,7 @@
      … +397 lines (ctrl+o to expand)
 
 ● Bash(sed -n '800,1400p'
-      "C:\Users\t-yamanaka\.claude\projects\C--Users-t-yamanaka-ripository-megaD
+      "~\.claude\projects\C--Users-t-yamanaka-ripository-megaD
       enryu-Blitzdrache0\2e210162-63ad-40ac-b6e1-f5e038b551f5\tool-result…)
   ⎿  ---
 
@@ -100,7 +100,7 @@
      … +597 lines (ctrl+o to expand)
 
 ● Bash(sed -n '1400,2100p'
-      "C:\Users\t-yamanaka\.claude\projects\C--Users-t-yamanaka-ripository-megaD
+      "~\.claude\projects\C--Users-t-yamanaka-ripository-megaD
       enryu-Blitzdrache0\2e210162-63ad-40ac-b6e1-f5e038b551f5\tool-resul…)
   ⎿  - どの命題断片を対象にするか
      - symbolic executionを自作するか
@@ -2086,7 +2086,7 @@
   `feat/issue-170-design-relation-proposition`)
 
     新規(抽出器の本体。すべて
-  `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/` 配下):
+  `~/ripository/megaDenryu/Blitzdrache0/` 配下):
     -
   `xtask/src/design_model/extract.rs`(入口。走査を1度だけ行い5規則を順に当てる)
     - `xtask/src/design_model/extract/source_group.rs`(`抽出対象のソース群`)
@@ -2788,7 +2788,7 @@
   親がメッセージを直す判断をしてほしい。
 
     | ファイル(絶対パスは
-  `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/` + 下の相対パス) |
+  `~/ripository/megaDenryu/Blitzdrache0/` + 下の相対パス) |
   コードの行 |
     |---|---|
     | `xtask/src/design_transition.rs`(根。再公開を実装した名前へ合わせた) | 11
@@ -3244,7 +3244,7 @@
 ✻ Crunched for 2m 25s · done 23:57 (月曜日)
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0
+  検証: ~/ripository/megaDenryu/Blitzdrache0
   14b8496bc51a770c1b63d5162a0a1d7e194ae8d1 終了コード 101
   コマンド: (cd C:/devs/Blitzdrache0_build &&
   CARGO_TARGET_DIR=C:/devs/Blitzdrache0_build/target cargo xtask verify)
@@ -3365,7 +3365,7 @@
      に区切られたドメインの違いを疑う
      … +5 lines (ctrl+o to expand)
   ⎿  Shell cwd was reset to 
-     C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0
+     ~\ripository\megaDenryu\Blitzdrache0
 
 › Message from ビルド員
   検証: C:/devs/Blitzdrache0_build 5680a20155ebba85d58f1021d735c1ef7b67d4fb
@@ -4996,19 +4996,19 @@
 
     | 絶対パス | コードの行 |
     |---|---|
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
+    | `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
   src\tests\behavior_naming.rs` | 51 |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
+    | `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
   src\tests\behavior_domain.rs` | 71 |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
+    | `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
   src\tests\behavior_domain\enumeration.rs` | 47 |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
+    | `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
   src\tests\behavior_proposition.rs` | 73 |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
+    | `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
   src\tests\behavior_coverage_tests.rs` | 63 |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
+    | `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
   src\tests\behavior_inference_tests.rs` | 27 |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
+    | `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\
   src\tests\mod.rs` | `mod` を5行足しただけ |
 
     指示された範囲の外は1つも触っていない。`git add`
@@ -5017,7 +5017,7 @@
 
     ## 2. 実物の遷移関数を呼んでいる場所
 
-    `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\sr
+    `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_esca\sr
   c\tests\behavior_domain\enumeration.rs` の46行目である。
 
     ```rust
@@ -6794,7 +6794,7 @@
 
   **2. 作業ツリーのチェックアウトが切り替わった**
 
-  `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0` は、いま
+  `~/ripository/megaDenryu/Blitzdrache0` は、いま
   `feat/issue-178-japanese-module-path`(`1e630bb9`)を指している。別の体がIssue
   #178の作業を始めたものと見える。私の成果は失われていない。ブランチ
   `feat/issue-170-design-relation-proposition` は `bfa4053c` を指し、`origin` に
@@ -7006,7 +7006,7 @@
      fatal: assets/editor_world/editor_terrain_x0_z0.heightgrid: smudge filter 
      lfs failed
      === 作業ツリーの一覧 ===
-     C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0  f7dc7ad2 
+     ~/ripository/megaDenryu/Blitzdrache0  f7dc7ad2 
      [feat/issue-170-design-relation-proposition]
      C:/devs/Blitzdrache0_build                              f7dc7ad2 (detached 
      HEAD)
@@ -10730,7 +10730,7 @@ model sent to the API: claude-sonnet-5)
 
     ### 穴1: 入口の法則が経路の原子を使っていること
 
-    置き場: `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\xtask\src\de
+    置き場: `~\ripository\megaDenryu\Blitzdrache0\xtask\src\de
   sign_verify\structural_law\structural_law_tests.rs`(新規)。`structural_law.rs`
   へ `#[cfg(test)] mod structural_law_tests;` の1行を足しました。
 
@@ -10759,7 +10759,7 @@ model sent to the API: claude-sonnet-5)
     ### 穴2: `命題の集合` の集計
 
     置き場:
-  `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_design_ve
+  `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_design_ve
   rification\src\specification\specification_tests.rs`(新規)。`specification.rs`
   へ `#[cfg(test)] mod specification_tests;` の1行を足しました。
 
@@ -10784,7 +10784,7 @@ model sent to the API: claude-sonnet-5)
 
     ### 穴3: `design-verify` の終了コードを決める分岐
 
-    置き場: `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\xtask\src\de
+    置き場: `~\ripository\megaDenryu\Blitzdrache0\xtask\src\de
   sign_verify\outcome_count_tests.rs`(新規)。
 
     - `反証済みが1件でもあれば不合格を答える`(証明済み3・反証済み1・未決定0)
@@ -10819,18 +10819,18 @@ model sent to the API: claude-sonnet-5)
 
     | ファイル(絶対パス) | 行数 | 変更 |
     |---|---|---|
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\xtask\src\design_v
+    | `~\ripository\megaDenryu\Blitzdrache0\xtask\src\design_v
   erify.rs` | 64 | `設計の検証の合否` の追加、`合否を答える`・`終了コードへ写す`
   への分離、試験のモジュールの宣言 |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\xtask\src\design_v
+    | `~\ripository\megaDenryu\Blitzdrache0\xtask\src\design_v
   erify\outcome_count_tests.rs` | 19 | 新規 |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\xtask\src\design_v
+    | `~\ripository\megaDenryu\Blitzdrache0\xtask\src\design_v
   erify\structural_law.rs` | 34 | 試験のモジュールの宣言の1行だけ |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\xtask\src\design_v
+    | `~\ripository\megaDenryu\Blitzdrache0\xtask\src\design_v
   erify\structural_law\structural_law_tests.rs` | 73 | 新規 |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_desig
+    | `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_desig
   n_verification\src\specification.rs` | 68 | 試験のモジュールの宣言の1行だけ |
-    | `C:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\crates\blitz_desig
+    | `~\ripository\megaDenryu\Blitzdrache0\crates\blitz_desig
   n_verification\src\specification\specification_tests.rs` | 62 | 新規 |
 
     ## 4. 検証の結果

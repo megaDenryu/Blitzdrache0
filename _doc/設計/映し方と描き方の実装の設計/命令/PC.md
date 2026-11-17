@@ -1,6 +1,6 @@
 # PC ゲームの1フレームの CPU を作り変えの前へ戻す
 
-担当: 兵士(Opus 5.5・effort medium。レンダラーの記録と送信の単位)。起動元は仕上げの大佐である。作業ツリーは本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ work/editor-panels-and-windows)である。
+担当: 兵士(Opus 5.5・effort medium。レンダラーの記録と送信の単位)。起動元は仕上げの大佐である。作業ツリーは本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ work/editor-panels-and-windows)である。
 
 ## 意図と終わりの状態
 

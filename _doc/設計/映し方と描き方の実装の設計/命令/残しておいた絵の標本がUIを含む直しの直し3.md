@@ -1,6 +1,6 @@
 # 残しておいた絵の標本が UI を含む直しの直し3
 
-担当: 兵士(Opus 5.5・medium。最初の兵士と同じモデルの新しい兵士)。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐。直す差分は `git diff 0cfaf2f3b 2ab2ad622`。
+担当: 兵士(Opus 5.5・medium。最初の兵士と同じモデルの新しい兵士)。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐。直す差分は `git diff 0cfaf2f3b 2ab2ad622`。
 
 先に読むもの: `命令/残しておいた絵の標本がUIを含む直しの直し2.md`(作業の型と検証・触ってよい範囲はこれと同じ)、報告 `報告/報告_残しておいた絵の画素が違う直し.md` の節「UI を含む標本の直しの直し2」。ファイルは行の範囲を指定して読む。
 

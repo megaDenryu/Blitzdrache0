@@ -1392,7 +1392,7 @@
 
 ● Bash(echo "- [圧縮呼称の禁止](no-bare-ordinal-jargon.md) —
       「順4」「段2」の一文字語+番号を使わず内容名で呼ぶ(2026-08-09是正)" >>
-      "C:\Users\pokr301qup\.claude\projects\C--devs-Blitzdrache0\memory\ME…)
+      "~\.claude\projects\C--devs-Blitzdrache0\memory\ME…)
   ⎿  - [命名は単独読み5W1H](naming-5w1h-standalone.md) —
      記録/生成する不合格
      の経緯と受理条件。委譲プロンプトへ命名規範.mdを必読で渡す
@@ -1692,7 +1692,7 @@
       57  - **幹 → 葉の順で説明する。** 新しい概念・仕組みは、まず層と位
           置づけ（それは何で、
 
-● Bash(cd "C:\Users\pokr301qup\.claude" && git status --short | head -8 && git
+● Bash(cd "~\.claude" && git status --short | head -8 && git
       add CLAUDE.md && git commit -m "呼称と語の選択を制定する(2026-08-09、Blitz
       drache0のオーナー裁定から全プロジェクトへ)…)
   ⎿   M .last-update-result.json

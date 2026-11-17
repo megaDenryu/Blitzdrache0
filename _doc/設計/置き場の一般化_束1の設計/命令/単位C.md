@@ -29,4 +29,4 @@
 
 ## 報告
 
-`C:/Users/POKR30~1/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束1/単位C_報告.md` に、共通の部分の「報告」の形で書く。ファイルごとの件数(直したもの・残した S の引用・P・O)を表で添える。
+`~/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束1/単位C_報告.md` に、共通の部分の「報告」の形で書く。ファイルごとの件数(直したもの・残した S の引用・P・O)を表で添える。

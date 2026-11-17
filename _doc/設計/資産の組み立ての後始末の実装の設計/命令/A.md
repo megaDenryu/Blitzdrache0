@@ -6,22 +6,22 @@
 
 Blitzdrache0 は Rust のゲームエンジンとエディターのリポジトリです。PR #301(ブランチ `work/code-leftovers`)で、仕事の候補の一覧の残りを直しています。この単位は、`crates/blitz_asset_compiler` の、チャンク1つ分のシーンを組み立てる4つの工程(地形・固定物を置いた地形・目視見本・エディターチャンク)が手書きで繰り返している積み上げ(描画対象一覧・参照ファイル一覧・置いた個体の数・種類ごとの内訳)と描画対象番号の採番を、1つの型「組み立て中のシーン」へ移します。目的は、組み立てる世界の種類を足すたびに積み上げと採番を書き写す形をやめ、番号の重なりや数え落としを型の口で止めることです。最終目標は、資産のコンパイルの組み立ての形を、重複や曲がった形のまま増やさないことです。命令が目的に合わないと気づいたら、書く前に大佐X3b へ聞いてください。
 
-候補の行は `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/計画/仕事の候補の一覧.md` の行頭 `| 76 |`・`| 77 |`・`| 81 |`、出どころは `_doc/設計/型の分量のD判定の分解の実装の設計/分析/U2.md` の 2.2(重複の (d))・2.6・8.1・8.4 です。
+候補の行は `~/ripository/megaDenryu/Blitzdrache0/_doc/計画/仕事の候補の一覧.md` の行頭 `| 76 |`・`| 77 |`・`| 81 |`、出どころは `_doc/設計/型の分量のD判定の分解の実装の設計/分析/U2.md` の 2.2(重複の (d))・2.6・8.1・8.4 です。
 
 ## 2. 必読(絶対パス)
 
-- 設計の文書(この単位の境目と契約。最初に全部読む): `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/設計/資産の組み立ての後始末の実装の設計.md`
-- リポジトリの `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/CLAUDE.md`
-- `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/コード/共通.md`・`分割.md`・`型と誤り.md`・`依存とパス.md`(同じフォルダー)
-- `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/命名と語彙.md`
-- `C:/Users/t-yamanaka/.claude-personal/規約/コード/設計.md` の「設計」「サービスの依存保持とコールバックの限定」「デザインパターンの既定」「Rustの書き方の選択」
-- `C:/Users/t-yamanaka/.claude-personal/規約/コード/分割とコメント.md` のうち、「1ファイル100行の原則と分割の質」とコメントを定める部分
-- `C:/Users/t-yamanaka/.claude-personal/規約/命名.md`
-- `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/テストの方針.md`(試験の呼び出しを合わせるとき)
-- `C:/Users/t-yamanaka/.claude-personal/規約/文章と語.md`(コメントと語の登録の文)
-- `C:/Users/t-yamanaka/.claude-personal/skills/rust/SKILL.md` の9節(ファイルを分けるとき)
-- `C:/Users/t-yamanaka/.claude-personal/skills/translation-choice/SKILL.md`(新しい語を足すとき)
-- 語彙: `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/計画/ユビキタス言語/README.md` の読み方に従い、`資産ストリーミング/データ/確定した語.md` と、`資産ストリーミング/裁定待ちの語/blitz_asset_compiler/` の `地面へ置く係def.md`・`固定物を置く場所の指定def.md`・`エディターチャンク.md`・`vegetation.md`
+- 設計の文書(この単位の境目と契約。最初に全部読む): `~/ripository/megaDenryu/Blitzdrache0/_doc/設計/資産の組み立ての後始末の実装の設計.md`
+- リポジトリの `~/ripository/megaDenryu/Blitzdrache0/CLAUDE.md`
+- `~/ripository/megaDenryu/Blitzdrache0/.claude/規約/コード/共通.md`・`分割.md`・`型と誤り.md`・`依存とパス.md`(同じフォルダー)
+- `~/ripository/megaDenryu/Blitzdrache0/.claude/規約/命名と語彙.md`
+- `~/.claude-personal/規約/コード/設計.md` の「設計」「サービスの依存保持とコールバックの限定」「デザインパターンの既定」「Rustの書き方の選択」
+- `~/.claude-personal/規約/コード/分割とコメント.md` のうち、「1ファイル100行の原則と分割の質」とコメントを定める部分
+- `~/.claude-personal/規約/命名.md`
+- `~/ripository/megaDenryu/Blitzdrache0/.claude/規約/テストの方針.md`(試験の呼び出しを合わせるとき)
+- `~/.claude-personal/規約/文章と語.md`(コメントと語の登録の文)
+- `~/.claude-personal/skills/rust/SKILL.md` の9節(ファイルを分けるとき)
+- `~/.claude-personal/skills/translation-choice/SKILL.md`(新しい語を足すとき)
+- 語彙: `~/ripository/megaDenryu/Blitzdrache0/_doc/計画/ユビキタス言語/README.md` の読み方に従い、`資産ストリーミング/データ/確定した語.md` と、`資産ストリーミング/裁定待ちの語/blitz_asset_compiler/` の `地面へ置く係def.md`・`固定物を置く場所の指定def.md`・`エディターチャンク.md`・`vegetation.md`
 - 現物: `crates/blitz_asset_compiler/src/` の `terrain.rs`・`エディターチャンク.rs`・`エディターチャンク/散布の群.rs`・`エディターチャンク/エディター建物の群.rs`・`固定物を置く場所の指定def.rs`・`固定物を置く場所の指定def/scene.rs`・`固定物を置く場所の指定def/numbering.rs`・`目視見本.rs`・`目視見本/scene.rs`・`目視見本/固定物の組み立て.rs`・`地面へ置く係def.rs` とその下・`部品で組む散布.rs`・`部品で組む散布/groups.rs`・`組み立てたシーンdef.rs`・`置いた個体の数def.rs`・`placement/原型1つ分の群def.rs`(あれば。無ければ `原型1つ分の群` の定義の場所を探す)
 
 ## 3. 触ってよい範囲と触らない範囲
@@ -78,4 +78,4 @@ worktree を使いません。push しません。パスを付けない `git res
 
 ## 12. 報告
 
-報告の全文を `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c8a800a0c3509aa2/59964fed-612b-4f29-8211-23eff621997e/scratchpad/X3b_報告_A.md` に書き、返信には要約(20行以内)を書いてください。報告に書くもの: コミットのハッシュと変更ファイル一覧 / コード健康診断の結果(回していないと書く) / 足した回帰テストと足場テスト(無いと書く) / 設計判断(名前・口の形・選ばなかった形) / 4つの組み立ての番号の取り方が今のままであることの、組み立てごとの説明(変更の前後の行) / 確かめていない点の正直な申告(組めるかを読みで確かめた範囲) / 走行中に受けた指摘とその処理 / 見込む変更との照合 / 登録した語 / この命令について、要らない・別のやり方がよいと考えた点(無ければ無いと書く)。
+報告の全文を `~/AppData/Local/Temp/claude/c8a800a0c3509aa2/59964fed-612b-4f29-8211-23eff621997e/scratchpad/X3b_報告_A.md` に書き、返信には要約(20行以内)を書いてください。報告に書くもの: コミットのハッシュと変更ファイル一覧 / コード健康診断の結果(回していないと書く) / 足した回帰テストと足場テスト(無いと書く) / 設計判断(名前・口の形・選ばなかった形) / 4つの組み立ての番号の取り方が今のままであることの、組み立てごとの説明(変更の前後の行) / 確かめていない点の正直な申告(組めるかを読みで確かめた範囲) / 走行中に受けた指摘とその処理 / 見込む変更との照合 / 登録した語 / この命令について、要らない・別のやり方がよいと考えた点(無ければ無いと書く)。

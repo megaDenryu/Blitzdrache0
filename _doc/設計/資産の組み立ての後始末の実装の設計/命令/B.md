@@ -6,21 +6,21 @@
 
 Blitzdrache0 は Rust のゲームエンジンとエディターのリポジトリです。PR #301(ブランチ `work/code-leftovers`)で、仕事の候補の一覧の残りを直しています。この単位は、`crates/blitz_asset_compiler` の `実行時アセットのコンパイル`(1回の焼きのサービス型)が持つ宣言の取り込みの工程(`実行時形式へのコンパイル/catalog.rs` の `try_アセット宣言をカタログへ写す`・`try_宣言のソースを開ける形で参照する`、`チャンク世界の取り込み.rs` の `try_チャンク世界を取り込む`・`check縁の一致`)を、取り込みのあいだだけ生きる型へ切り出します。目的は、コンパイル時カタログを書く期間(取り込み)と読む期間(焼く)を型で分け、焼く間にカタログへ書く道を無くすことです。`実行時アセットのコンパイル` はフィールド `コンパイル時カタログ` を持たなくなります。命令が目的に合わないと気づいたら、書く前に大佐X3b へ聞いてください。
 
-候補の行は `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/計画/仕事の候補の一覧.md` の行頭 `| 78 |`、出どころは `_doc/設計/型の分量のD判定の分解の実装の設計/分析/U2.md` の 3.1・3.3・3.4・8.3 です。
+候補の行は `~/ripository/megaDenryu/Blitzdrache0/_doc/計画/仕事の候補の一覧.md` の行頭 `| 78 |`、出どころは `_doc/設計/型の分量のD判定の分解の実装の設計/分析/U2.md` の 3.1・3.3・3.4・8.3 です。
 
 ## 2. 必読(絶対パス)
 
-- 設計の文書(最初に全部読む。特に「持ち主と依存の向き」の「宣言の取り込み(78)」と「境目の契約」): `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/設計/資産の組み立ての後始末の実装の設計.md`
-- リポジトリの `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/CLAUDE.md`
-- `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/コード/共通.md`・`分割.md`・`型と誤り.md`・`依存とパス.md`(同じフォルダー)
-- `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/命名と語彙.md`
-- `C:/Users/t-yamanaka/.claude-personal/規約/コード/設計.md` の「設計」「サービスの依存保持とコールバックの限定」「デザインパターンの既定」「Rustの書き方の選択」
-- `C:/Users/t-yamanaka/.claude-personal/規約/コード/分割とコメント.md` のうち、「1ファイル100行の原則と分割の質」とコメントを定める部分
-- `C:/Users/t-yamanaka/.claude-personal/規約/命名.md`
-- `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/.claude/規約/テストの方針.md`(試験の呼び出しを合わせるとき)
-- `C:/Users/t-yamanaka/.claude-personal/規約/文章と語.md`(コメントと語の登録の文)
-- `C:/Users/t-yamanaka/.claude-personal/skills/rust/SKILL.md` の9節
-- `C:/Users/t-yamanaka/.claude-personal/skills/translation-choice/SKILL.md`(新しい語を足すとき)
+- 設計の文書(最初に全部読む。特に「持ち主と依存の向き」の「宣言の取り込み(78)」と「境目の契約」): `~/ripository/megaDenryu/Blitzdrache0/_doc/設計/資産の組み立ての後始末の実装の設計.md`
+- リポジトリの `~/ripository/megaDenryu/Blitzdrache0/CLAUDE.md`
+- `~/ripository/megaDenryu/Blitzdrache0/.claude/規約/コード/共通.md`・`分割.md`・`型と誤り.md`・`依存とパス.md`(同じフォルダー)
+- `~/ripository/megaDenryu/Blitzdrache0/.claude/規約/命名と語彙.md`
+- `~/.claude-personal/規約/コード/設計.md` の「設計」「サービスの依存保持とコールバックの限定」「デザインパターンの既定」「Rustの書き方の選択」
+- `~/.claude-personal/規約/コード/分割とコメント.md` のうち、「1ファイル100行の原則と分割の質」とコメントを定める部分
+- `~/.claude-personal/規約/命名.md`
+- `~/ripository/megaDenryu/Blitzdrache0/.claude/規約/テストの方針.md`(試験の呼び出しを合わせるとき)
+- `~/.claude-personal/規約/文章と語.md`(コメントと語の登録の文)
+- `~/.claude-personal/skills/rust/SKILL.md` の9節
+- `~/.claude-personal/skills/translation-choice/SKILL.md`(新しい語を足すとき)
 - 語彙: `_doc/計画/ユビキタス言語/README.md` の読み方に従い、`資産ストリーミング/データ/確定した語.md` と `資産ストリーミング/裁定待ちの語/blitz_asset_compiler/実行時形式へのコンパイル.md`
 - 現物: `crates/blitz_asset_compiler/src/実行時形式へのコンパイル.rs` と、その下の `compilation.rs`・`compilation/construction.rs`・`compilation/wiring.rs`・`catalog.rs`・`チャンク世界の取り込み.rs`・`生成台帳を見て焼く.rs`・`世界に1つ置くアセット.rs`・`コンパイル対象.rs`。設計正本 `_doc/設計/大規模世界の生成と遠景.md` の「判断j」(依存の配線)
 
@@ -75,4 +75,4 @@ worktree を使いません。push しません。パスを付けない `git res
 
 ## 12. 報告
 
-報告の全文を `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c8a800a0c3509aa2/59964fed-612b-4f29-8211-23eff621997e/scratchpad/X3b_報告_B.md` に書き、返信には要約(20行以内)を書いてください。報告に書くもの: コミットのハッシュと変更ファイル一覧 / コード健康診断の結果(回していないと書く) / 足した回帰テストと足場テスト(無いと書く) / 設計判断(名前・メソッドの形・縁の一致を含めたか・選ばなかった形) / 登録の順が変わらないことの説明 / 確かめていない点の正直な申告(借用と寿命を読みで確かめた範囲) / 走行中に受けた指摘とその処理 / 見込む変更との照合 / 登録した語 / この命令について、要らない・別のやり方がよいと考えた点(無ければ無いと書く)。
+報告の全文を `~/AppData/Local/Temp/claude/c8a800a0c3509aa2/59964fed-612b-4f29-8211-23eff621997e/scratchpad/X3b_報告_B.md` に書き、返信には要約(20行以内)を書いてください。報告に書くもの: コミットのハッシュと変更ファイル一覧 / コード健康診断の結果(回していないと書く) / 足した回帰テストと足場テスト(無いと書く) / 設計判断(名前・メソッドの形・縁の一致を含めたか・選ばなかった形) / 登録の順が変わらないことの説明 / 確かめていない点の正直な申告(借用と寿命を読みで確かめた範囲) / 走行中に受けた指摘とその処理 / 見込む変更との照合 / 登録した語 / この命令について、要らない・別のやり方がよいと考えた点(無ければ無いと書く)。

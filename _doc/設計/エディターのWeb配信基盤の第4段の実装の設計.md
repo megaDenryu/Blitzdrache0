@@ -134,7 +134,7 @@
 
 ## 単位ごとの命令に共通する事項
 
-- 作業ツリーは本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`、ブランチは `work/editor-web-gateway` である。作業ツリーを分けない(worktree を使わない)。push はしない
+- 作業ツリーは本体 `~/ripository/megaDenryu/Blitzdrache0`、ブランチは `work/editor-web-gateway` である。作業ツリーを分けない(worktree を使わない)。push はしない
 - 作業の型は1つの WIP PR・並列である。第4段のほかの兵士と、第3段前半(物語編集の道具のコア `blitz_story_editing_core` と道具の通信の変換 `blitz_story_editing_web`。Rust だけ)の兵士が、同じ作業ツリーで同時に動く。ほかの兵士の範囲のファイルを書き換えない。パスを付けない `git reset --hard`・`git checkout .`・`git stash` をしない。`git add` は自分が書いたファイルだけをパスで指定する
 - 兵士は `cargo`(`fmt` を含む)と `npm run` を走らせず、検証を頼まない。書き終えたらコミットして大佐へ報告する
 - 新しく作ったファイルの `mod` の宣言と、新しいクレートのワークスペースへの登録は兵士が足す。上の「共有するファイルと持ち主」の統合員と大佐の行のファイルは書き換えない

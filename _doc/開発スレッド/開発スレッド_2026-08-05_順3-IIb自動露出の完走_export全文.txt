@@ -922,7 +922,7 @@ results before assuming it completed.
   ⎿  Agent "a7ff131f41ab21b5b" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\a7ff131f41ab21b5b.output
 
 ● 補遺を同じ実装員へ委譲しました(コンテキスト保持のまま再開)。codexへ裁定を返し
@@ -1078,7 +1078,7 @@ results before assuming it completed.
 
 ● Background command "親のverify再実行" completed (exit code 0)
 
-● Bash(tail -2 "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0
+● Bash(tail -2 "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0
       /01b1d475-e08d-4004-a4e0-ccc1aee85fd1/tasks/bgp3nvuiy.output" && echo "===
       lib.rs/frame…)
   ⎿  [xtask] 検証列すべて成功
@@ -1123,7 +1123,7 @@ results before assuming it completed.
   ⎿  Agent "ad6adc476d5493fe4" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\ad6adc476d5493fe4.output
 
   Called jimbo (ctrl+o to expand)
@@ -1176,7 +1176,7 @@ results before assuming it completed.
 ● 正本の変更がcd155a9に見当たりません。コミット構成とverify結果を確認します。
 
 ● Bash(git log --oneline -4 && git status --short | head -5 && tail -2
-      "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/01b1d475
+      "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/01b1d475
       -e08d-4004-a4e0-ccc1ae…)
   ⎿  cd155a9 補遺IIb-g:
      自動露出のEVの量を型で閉じ、ビンの境界を線形の比較へ
@@ -1214,7 +1214,7 @@ results before assuming it completed.
   ⎿  Agent "ad6adc476d5493fe4" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\ad6adc476d5493fe4.output
 
   Called jimbo (ctrl+o to expand)
@@ -1571,7 +1571,7 @@ results before assuming it completed.
   ⎿  Agent "a6e9c469ba699dc24" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\a6e9c469ba699dc24.output
 
   Called jimbo (ctrl+o to expand)
@@ -1644,7 +1644,7 @@ results before assuming it completed.
   ⎿  Agent "a6e9c469ba699dc24" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\a6e9c469ba699dc24.output
 
   Called jimbo (ctrl+o to expand)
@@ -1697,10 +1697,10 @@ results before assuming it completed.
      +
      … +21 lines (ctrl+o to expand)
 
-● Bash(sleep 60; tail -3 "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Bl
+● Bash(sleep 60; tail -3 "~/AppData/Local/Temp/claude/C--devs-Bl
       itzdrache0/01b1d475-e08d-4004-a4e0-ccc1aee85fd1/tasks/b043szhvw.output"
       2>/dev/null ||…)  ⎿  Error: Blocked: sleep 60 followed by: tail -3 
-     "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/01b1d475-
+     "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/01b1d475-
      e08d-4004-a4e0-ccc1aee85fd1/tasks/b043szhvw.output" echo "(まだ出力なし)". 
      To wait for a condition, use Monitor with an until-loop (e.g. `until 
      <check>; do sleep 2; done`). To wait for a command you started, use 
@@ -1722,7 +1722,7 @@ results before assuming it completed.
   ⎿  Agent "a6e9c469ba699dc24" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\a6e9c469ba699dc24.output
 
   Called jimbo (ctrl+o to expand)

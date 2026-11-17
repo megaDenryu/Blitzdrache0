@@ -38,24 +38,24 @@
   委譲の内容は、上の規約1つを入れることと、type
   の読み口を複数行にすること、検収の Minor 3件です
 
-● Bash(git -C "C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0" log
+● Bash(git -C "~/ripository/megaDenryu/Blitzdrache0" log
       --oneline -15; gh pr list --head
       feat/issue-170-design-relation-proposition --json number,ti…)
   ⎿  (No output)
 
-● Bash(cd "C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripos
+● Bash(cd "~/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripos
       itory-megaDenryu-Blitzdrache0/" && for d in
       34eb07ba-6eda-40b0-9b77-d44428deb6da 4bec98…)
   ⎿  (No output)
 
   Searched for 1 pattern (ctrl+o to expand)
 
-● Bash(S="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(S="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/d0c00305-6c86-410f-9cc8-86ba026e9707/scratchp
       ad"; ls -la "…)
   ⎿  (No output)
 
-● Bash(S="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(S="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/d0c00305-6c86-410f-9cc8-86ba026e9707/scratchp
       ad"; cat "$S/…)
   ⎿  (No output)
@@ -63,7 +63,7 @@
 ● 前セッションのスクラッチパッドと設計、退避した2ファイルを確認し終えたので、次
   は引き継ぎの「検収のMinor 3件」とPRの現状をチェックします。
 
-● Bash(S="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(S="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/d0c00305-6c86-410f-9cc8-86ba026e9707/scratchp
       ad"; cat "$S/…)
   ⎿  (No output)
@@ -76,7 +76,7 @@
       {author: .author.login,…)
   ⎿  (No output)
 
-● Bash(S="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(S="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/d0c00305-6c86-410f-9cc8-86ba026e9707"; grep
       -rl "Minor" "$…)
   ⎿  (No output)
@@ -160,7 +160,7 @@
   し、PRへの返信と本文の更新をします。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 532ea752
+  検証: ~/ripository/megaDenryu/Blitzdrache0 532ea752
   終了コード
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_532ea752_2026
@@ -367,7 +367,7 @@
   33982686の検証は残り3コマンドが未完了のうちに打ち切り、ef11f194へ切り替えて実
   行した。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 ef11f194
+  検証: ~/ripository/megaDenryu/Blitzdrache0 ef11f194
   終了コード
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_ef11f194_veri
@@ -427,7 +427,7 @@
   おり)。
 
   ef11f194の結果:
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 ef11f194
+  検証: ~/ripository/megaDenryu/Blitzdrache0 ef11f194
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_ef11f194_veri
   fy_20260924-014122.log
@@ -523,7 +523,7 @@
   ・`use_resolution`・`marker_name_closure` と、それらが依存するものと
   `source_lexing` である。これらはリポジトリのファイルの複製であり、`violation`
   だけ差し替えた。この試験台で、反例を実物の読み口へ通した。
-    - 置き場: `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-r
+    - 置き場: `~/AppData/Local/Temp/claude/c--Users-t-yamanaka-r
   ipository-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratch
   pad/probe3/`(`h/main.rs`・`h/main2.rs`・`p/*.rs`)
   - 反例のファイルはすべて `rustc --edition 2024 --crate-type lib`
@@ -908,7 +908,7 @@
   るため、この3つを黙って落とす。落ちるのは実装の本体の関数の検査と、`use ...
   as` が作る名前の辺である。
     - 加えて、走査範囲に `#[rustfmt::skip]`
-  が1件ある(`C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/crates/blitz
+  が1件ある(`~/ripository/megaDenryu/Blitzdrache0/crates/blitz
   _engine/src/auto_exposure/histogram_boundary.rs`
   の14行目。データの表に付けたもの)。「整形済みである」という前提には、すでに例
   外がある。そして、この前提を機械で確かめる検査は無い。
@@ -1035,7 +1035,7 @@
   - 正本には「整形済みであること」を前提として書かない。書くのは「整形は偽陽性を
   減らすだけであり、健全性は字句の集合が保証する」である。
 
-  確かめるのに使った試しのファイルと走査の台本は `C:/Users/T-YAMA~1/AppData/Loca
+  確かめるのに使った試しのファイルと走査の台本は `~/AppData/Loca
   l/Temp/claude/c--Users-t-yamanaka-ripository-megaDenryu-Blitzdrache0/e71e451f-
   e54c-47ac-879f-ca6e99b43557/scratchpad/fukukan/` にある。`a_orig.rs` と `c.rs`
   と `e.rs` が rustfmt の反例で、`scan.py`
@@ -1118,7 +1118,7 @@
   届いたら、もう一度差分の検収にかけます。そのあとで push とPRへの返信をします。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 da03e8ef
+  検証: ~/ripository/megaDenryu/Blitzdrache0 da03e8ef
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_da03e8ef_veri
   fy_20260924-022114.log
@@ -1143,7 +1143,7 @@
 › Message from aa0fd8860519c27d4
   da03e8efの検証を実行し、依頼者(a6d4fec1cfe1a3f9a)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 da03e8ef
+  検証: ~/ripository/megaDenryu/Blitzdrache0 da03e8ef
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_da03e8ef_veri
   fy_20260924-022114.log
@@ -1182,7 +1182,7 @@
   告が届いたら、差分をもう一度検収にかけてから push します。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 1db8f4b6
+  検証: ~/ripository/megaDenryu/Blitzdrache0 1db8f4b6
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_1db8f4b6_veri
   fy_20260924-022413.log
@@ -1465,7 +1465,7 @@
   このPRでは直していません。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 1d2afb4a
+  検証: ~/ripository/megaDenryu/Blitzdrache0 1d2afb4a
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_1d2afb4a_veri
   fy_20260924-022711.log
@@ -1892,28 +1892,28 @@
   - `cargo xtask verify` は指示に従って走らせていない
 
   参照したファイル(絶対パス)
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/item_keyword_lexer.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/token_tree_nesting.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/item_keyword_position.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/marker_name_closure.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/type_alias_scan.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/use_resolution.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/line_matching.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/sou
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/sou
   rce_lexing/code_lines.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
+  - ~/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
   ロジー.md
   - 試験台と反例:
-  C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-meg
+  ~/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-meg
   aDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchpad/probe4/
 
 ● 検収で Blocker が3件出ました。どれも rustc でコンパイルが通り、rustfmt
@@ -2188,7 +2188,7 @@
 
   ## 試しのファイル
 
-  置き場は `C:/Users/t-yamanaka/AppData/Local/Temp/claude/c--Users-t-yamanaka-ri
+  置き場は `~/AppData/Local/Temp/claude/c--Users-t-yamanaka-ri
   pository-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchp
   ad/fukukan2/` である。
   - `probe.rs`: 字句の木を走査する小さな試験
@@ -2271,7 +2271,7 @@
   にかけてから push します。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 c7da47a8
+  検証: ~/ripository/megaDenryu/Blitzdrache0 c7da47a8
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_c7da47a8_veri
   fy_20260924-034640.log
@@ -2300,7 +2300,7 @@
 › Message from aa0fd8860519c27d4
   c7da47a8の検証を実行し、依頼者(aa1425d3e08a8f33c)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 c7da47a8
+  検証: ~/ripository/megaDenryu/Blitzdrache0 c7da47a8
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_c7da47a8_veri
   fy_20260924-034640.log
@@ -2407,7 +2407,7 @@
   実装員は、段階2から段階5を続けています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 26cd098b
+  検証: ~/ripository/megaDenryu/Blitzdrache0 26cd098b
   コマンド: cargo xtask verify →
   終了コード1(conform段で中断。ログ30行目に該当行)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_26cd098b_veri
@@ -2439,7 +2439,7 @@
 › Message from aa0fd8860519c27d4
   26cd098bの検証を実行し、依頼者(aa1425d3e08a8f33c)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 26cd098b
+  検証: ~/ripository/megaDenryu/Blitzdrache0 26cd098b
   コマンド: cargo xtask verify → 終了コード1(conform段で中断。ログ30行目に
   "[xtask] conform が失敗した。ここで中断する")
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_26cd098b_veri
@@ -2469,7 +2469,7 @@
   実装員はまだ段階4と段階5を進めています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 0e85b452
+  検証: ~/ripository/megaDenryu/Blitzdrache0 0e85b452
   コマンド: cargo xtask verify →
   終了コード1(clippy段で中断。ログ116行目に該当行、2・14・44・56行目にwarning)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_0e85b452_veri
@@ -2511,7 +2511,7 @@
 › Message from aa0fd8860519c27d4
   0e85b452の検証を実行し、依頼者(aa1425d3e08a8f33c)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 0e85b452
+  検証: ~/ripository/megaDenryu/Blitzdrache0 0e85b452
   コマンド: cargo xtask verify → 終了コード1(clippy段で中断。ログ116行目に
   "[xtask] clippy が失敗した。ここで中断する"、2・14・44・56行目にwarning行)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_0e85b452_veri
@@ -2533,7 +2533,7 @@
   っています。実装員が段階4と段階5で直すのを待っています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 0597dac9
+  検証: ~/ripository/megaDenryu/Blitzdrache0 0597dac9
   コマンド: cargo xtask verify → 終了コード1(conform段で中断。ログ8行目に該当行)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_0597dac9_veri
   fy_20260924-040539.log
@@ -2564,7 +2564,7 @@
   0597dac9の検証を実行し、依頼者(aa1425d3e08a8f33c)とmainへ結果を送信済み。cargo
   test -p xtaskが終了コード101で失敗している点に注意。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 0597dac9
+  検証: ~/ripository/megaDenryu/Blitzdrache0 0597dac9
   コマンド: cargo xtask verify → 終了コード1(conform段で中断。ログ8行目に
   "[xtask] conform が失敗した。ここで中断する")
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_0597dac9_veri
@@ -2599,7 +2599,7 @@
   実装員は、この2件と段階5の作業を進めています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 ff5069ec
+  検証: ~/ripository/megaDenryu/Blitzdrache0 ff5069ec
   コマンド: cargo xtask verify → 終了コード1(clippy段で中断。ログ30行目に該当行)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_ff5069ec_veri
   fy_20260924-041000.log
@@ -2639,7 +2639,7 @@
 › Message from ビルド員
   eb8fe103は未検証のまま打ち切り、0d221a90を検証した(依頼者の指示による)。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 0d221a90
+  検証: ~/ripository/megaDenryu/Blitzdrache0 0d221a90
   コマンド: cargo xtask verify → 終了コード1(test段で中断。ログ2846行目に該当行
   。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_0d221a90_veri
@@ -3229,22 +3229,22 @@
   全体(依頼に従い走らせていない)と、走査範囲の実物に対する conform の結果
 
   ## 関連するファイル
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/token_tree_gate/item_keyword_reconciliation.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/token_tree_gate/token_tree_scan.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/line_matching.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/syntax_checker.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/impl_syntax.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/type_alias_scan.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
+  - `~/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
   ロジー.md`
   - 反例:
-  `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
+  `~/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
   gaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchpad/probe5/`
   の中にある。
     - 反例1: `d4_local_trait.rs`
@@ -3478,7 +3478,7 @@
   - `ident2.rs`
   - `kdot.rs`
 
-  反例の置き場は `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanak
+  反例の置き場は `~/AppData/Local/Temp/claude/c--Users-t-yamanak
   a-ripository-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scra
   tchpad/fukukan3/` である。
 
@@ -3552,7 +3552,7 @@
   一度差分を検収にかけてから push します。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 b2838a2e
+  検証: ~/ripository/megaDenryu/Blitzdrache0 b2838a2e
   コマンド: cargo xtask verify →
   終了コード1(test段で中断。ログ2866行目。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_b2838a2e_veri
@@ -3600,7 +3600,7 @@
 › Message from aa0fd8860519c27d4
   b2838a2eの検証を実行し、依頼者(aa3514a5066d17156)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 b2838a2e
+  検証: ~/ripository/megaDenryu/Blitzdrache0 b2838a2e
   コマンド: cargo xtask verify → 終了コード1(test段で中断。ログ2866行目に
   "[xtask] test が失敗した。ここで中断する"。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_b2838a2e_veri
@@ -3630,7 +3630,7 @@
   実装員は段階2から段階5を続けています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 8bb71a13
+  検証: ~/ripository/megaDenryu/Blitzdrache0 8bb71a13
   コマンド: cargo xtask verify →
   終了コード1(test段で中断。ログ2866行目。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_8bb71a13_veri
@@ -3666,7 +3666,7 @@
   実装員は、段階3(突き合わせの双方向化とシバンの禁止)から先を続けています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 057c3f33
+  検証: ~/ripository/megaDenryu/Blitzdrache0 057c3f33
   コマンド: cargo xtask verify →
   終了コード1(test段で中断。ログ2866行目。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_057c3f33_veri
@@ -3745,7 +3745,7 @@
   の見出しの中身の突き合わせで、段階5は正本の書き直しです。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 1348171b
+  検証: ~/ripository/megaDenryu/Blitzdrache0 1348171b
   コマンド: cargo xtask verify →
   終了コード1(test段で中断。ログ2866行目。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_1348171b_veri
@@ -3783,7 +3783,7 @@
 › Message from aa0fd8860519c27d4
   1348171bの検証を実行し、依頼者(aa3514a5066d17156)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 1348171b
+  検証: ~/ripository/megaDenryu/Blitzdrache0 1348171b
   コマンド: cargo xtask verify → 終了コード1(test段で中断。ログ2866行目に
   "[xtask] test が失敗した。ここで中断する"。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_1348171b_veri
@@ -3813,7 +3813,7 @@
   してきます。私のほうでは、その報告を待っています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 6a24a05e
+  検証: ~/ripository/megaDenryu/Blitzdrache0 6a24a05e
   コマンド: cargo xtask verify → 終了コード1(test段で中断。ログ2864行目。conform
   ・fmt・check・clippyは通過、conform違反0件)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_6a24a05e_veri
@@ -3860,7 +3860,7 @@
 › Message from aa0fd8860519c27d4
   6a24a05eの検証を実行し、依頼者(aa3514a5066d17156)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 6a24a05e
+  検証: ~/ripository/megaDenryu/Blitzdrache0 6a24a05e
   コマンド: cargo xtask verify → 終了コード1(test段で中断。ログ2864行目に
   "[xtask] test が失敗した。ここで中断する"。conform・fmt・check・clippyは通過、
   conform違反0件〔ログ5行目 "[xtask] conform成功: 違反0件"〕)
@@ -4114,7 +4114,7 @@
 
   ## 検証の方法
   - 試験台は
-  `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
+  `~/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
   gaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchpad/probe6/`
   に置いた。
     - `git archive 6a24a05e xtask rustfmt.toml` で `copy/` へ写した。
@@ -4392,28 +4392,28 @@
   の結果とワークスペース全体の試験の件数は、ビルド員の報告を採った。
 
   ## 関係するパス
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/impl_syntax.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/line_matching.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/token_tree_gate/header_tokens.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/token_tree_gate/header_content.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/token_tree_gate/header_content_reconciliation.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/impl_syntax/target_form.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/token_tree_gate/token_tree_scan.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/declaration_brackets.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/design_mod
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/design_mod
   el/extract/wrapped_function_path.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
+  - `~/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
   ロジー.md`
   - 試験台と反例:
-  `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
+  `~/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
   gaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchpad/probe6/`
     - 反例: `n/`・`n2/`・`n3/`・`n4/`・`n5/`・`n6/`
     - 対照: `ctl/`
@@ -4490,7 +4490,7 @@
   #179(syn の構文木への移行)へ回す判断を、あなたに提案するつもりです。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 6270ac27
+  検証: ~/ripository/megaDenryu/Blitzdrache0 6270ac27
   コマンド: cargo xtask verify →
   終了コード1(test段で中断。ログ2866行目。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_6270ac27_veri
@@ -4709,7 +4709,7 @@
   e78f9e58と5e3a1d8fは未着手のまま打ち切り(依頼者の指示による)、73f1a9d4を検証し
   た。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 73f1a9d4
+  検証: ~/ripository/megaDenryu/Blitzdrache0 73f1a9d4
   コマンド: cargo xtask verify →
   終了コード1(clippy段で中断。ログ49行目。conform・fmt・checkは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_73f1a9d4_veri
@@ -4899,7 +4899,7 @@
   ーが検証した先端と一致することも、私が確かめます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 802d200c
+  検証: ~/ripository/megaDenryu/Blitzdrache0 802d200c
   コマンド: cargo xtask verify →
   終了コード1(test段で中断。ログ2844行目。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_802d200c_veri
@@ -4925,7 +4925,7 @@
 › Message from aa0fd8860519c27d4
   802d200cの検証を実行し、依頼者(a043385d35f631886)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 802d200c
+  検証: ~/ripository/megaDenryu/Blitzdrache0 802d200c
   コマンド: cargo xtask verify → 終了コード1(test段で中断。ログ2844行目に
   "[xtask] test が失敗した。ここで中断する"。conform・fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_802d200c_veri
@@ -5453,21 +5453,21 @@
   の定義が実装と一致することを確かめた。
 
   関連するパス:
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/token_tree_gate/independent_reading_counterexample_tests.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/impl_syntax/target_type.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/impl_syntax/target_form.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/impl_syntax.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/function_signature.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
+  - `~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/de
   sign_ontology/type_head_form.rs`
-  - `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
+  - `~/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
   ロジー.md`
-  - 反例: `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripos
+  - 反例: `~/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripos
   itory-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchpad/
   probe7/`(`q`・`q2`・`q3`・`q4`・`fp`)
 
@@ -5543,7 +5543,7 @@
   - B4 を扱う新しい issue を立てる。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 205bb1cc
+  検証: ~/ripository/megaDenryu/Blitzdrache0 205bb1cc
   コマンド: cargo xtask verify → 終了コード1(test段で中断。ログ2866行目。conform
   違反0件、fmt・check・clippyは通過)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_205bb1cc_veri
@@ -5774,7 +5774,7 @@
   - 通っていれば、書いた保証の範囲の中に穴が無いかだけを確かめる検収にかける。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 de1e6af0
+  検証: ~/ripository/megaDenryu/Blitzdrache0 de1e6af0
   コマンド: cargo xtask verify → 終了コード1(test段で中断。conform違反0件)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_de1e6af0_veri
   fy_20260924-084626.log
@@ -5878,7 +5878,7 @@
   両方が届いたら、push するかどうかを決めます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 3866c490
+  検証: ~/ripository/megaDenryu/Blitzdrache0 3866c490
   コマンド: cargo xtask verify → 終了コード1(conform段で中断。ログ7行目。前2先端
   はtest段だったのに対しconformで落ちている点に注意)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_3866c490_veri
@@ -6008,7 +6008,7 @@
 
 ● Bash(git show 3866c490:_doc/設計/設計オントロジー.md > /tmp/onto.md
       2>/dev/null || git show 3866c490:_doc/設計/設計オントロジー.md >
-      "C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--User…)
+      "~/AppData/Local/Temp/claude/c--User…)
   ⎿  (another command ran in this repository at the same time; a change
      made by either may show under either result)
 
@@ -6090,7 +6090,7 @@
   - 並行して、保証の範囲の中だけを見る検収も走っています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 931e4056
+  検証: ~/ripository/megaDenryu/Blitzdrache0 931e4056
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、test段で中断。ログ2862行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_931e4056_veri
@@ -6117,7 +6117,7 @@
 › Message from aa0fd8860519c27d4
   931e4056の検証を実行し、依頼者(ad524c93e29c0292a)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 931e4056
+  検証: ~/ripository/megaDenryu/Blitzdrache0 931e4056
   コマンド: cargo xtask verify → 終了コード1(conform違反0件〔3866c490で出ていた
   違反は解消〕、test段で中断。ログ2862行目に "[xtask] test
   が失敗した。ここで中断する"、5行目に "[xtask] conform成功: 違反0件")
@@ -6323,7 +6323,7 @@
   `正規形の説明関数を連ねた違反の説明一覧` と
   `全部の説明関数を連ねた違反の説明一覧`
   へ流しています。試しのファイルの置き場は
-  `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
+  `~/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
   gaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchpad/probe8/`
   の `r/`・`r2/`・`r3/`・`r4/`・`fp8/` です。以下のコードの共通部分は、`pub
   trait M不変データ {}`・`pub struct 規則(pub u8);`・`impl M不変データ for 規則
@@ -6634,7 +6634,7 @@
   たに判断してもらうことになります。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 8385f154
+  検証: ~/ripository/megaDenryu/Blitzdrache0 8385f154
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、test段で中断。ログ2866行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_8385f154_veri
@@ -6674,7 +6674,7 @@
 › Message from aa0fd8860519c27d4
   8385f154の検証を実行し、依頼者(a39216702347416fb)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 8385f154
+  検証: ~/ripository/megaDenryu/Blitzdrache0 8385f154
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、test段で中断。ログ2866行目に "[xtask] test
   が失敗した。ここで中断する")
@@ -6699,7 +6699,7 @@
   実装員が段階2と段階3を進めているので、その報告を待っています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 62191a07
+  検証: ~/ripository/megaDenryu/Blitzdrache0 62191a07
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、clippy段で中断。ログ90行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_62191a07_veri
@@ -6738,7 +6738,7 @@
 › Message from aa0fd8860519c27d4
   62191a07の検証を実行し、依頼者(a39216702347416fb)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 62191a07
+  検証: ~/ripository/megaDenryu/Blitzdrache0 62191a07
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、clippy段で中断。ログ90行目に "[xtask] clippy
   が失敗した。ここで中断する")
@@ -6955,7 +6955,7 @@
   み、ツリーのハッシュが検証した先端と一致するかを確かめます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 eb10191f
+  検証: ~/ripository/megaDenryu/Blitzdrache0 eb10191f
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、clippy通過、test段で中断。ログ2846行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_eb10191f_veri
@@ -6981,7 +6981,7 @@
 › Message from aa0fd8860519c27d4
   eb10191fの検証を実行し、依頼者(a39216702347416fb)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 eb10191f
+  検証: ~/ripository/megaDenryu/Blitzdrache0 eb10191f
   コマンド: cargo xtask verify → 終了コード1(conform違反0件、clippy通過〔前先端6
   2191a07の違反は解消〕、test段で中断。ログ2846行目に "[xtask] test
   が失敗した。ここで中断する")
@@ -7215,7 +7215,7 @@
   に置いた2項(第四と第五)を扱う新しい issue を立てます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 c7512f4b
+  検証: ~/ripository/megaDenryu/Blitzdrache0 c7512f4b
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_c7512f4b_veri
   fy_20260924-093132.log
@@ -7249,7 +7249,7 @@
 › Message from aa0fd8860519c27d4
   c7512f4bの検証を実行し、mainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 c7512f4b
+  検証: ~/ripository/megaDenryu/Blitzdrache0 c7512f4b
   コマンド: cargo xtask verify → 終了コード1(conform違反0件、fmt・check・clippy
   は通過、test段で中断。ログ2862行目に "[xtask] test
   が失敗した。ここで中断する")
@@ -7287,7 +7287,7 @@
   PR #177 最新の是正(cee41b81..c7512f4b)の検収報告
 
   cargo は走らせていない。試験台は
-  `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
+  `~/AppData/Local/Temp/claude/c--Users-t-yamanaka-ripository-me
   gaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchpad/probe9/`
   に組んだ(`copy/` は `git archive c7512f4b`、`xtp.exe`
   は試験の実行ファイル、新しい反例は `s/`・`t/`・`u/`)。
@@ -7603,7 +7603,7 @@
   実装員の報告が届いたら、保証の範囲の中だけを見る検収を、もう一度かけます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 9919e723
+  検証: ~/ripository/megaDenryu/Blitzdrache0 9919e723
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、test段で中断。ログ2866行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_9919e723_veri
@@ -7640,7 +7640,7 @@
 › Message from aa0fd8860519c27d4
   9919e723の検証を実行し、依頼者(aecb18f60af2825c3)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 9919e723
+  検証: ~/ripository/megaDenryu/Blitzdrache0 9919e723
   コマンド: cargo xtask verify → 終了コード1(conform違反0件、fmt・check・clippy
   は通過、test段で中断。ログ2866行目に "[xtask] test
   が失敗した。ここで中断する")
@@ -7836,7 +7836,7 @@
   検証と検収の結果がそろったら、次にどうするかを決めます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 f45a426e
+  検証: ~/ripository/megaDenryu/Blitzdrache0 f45a426e
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、test段で中断。ログ2866行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_f45a426e_veri
@@ -7890,7 +7890,7 @@
   指摘は、直した後の先端にもそのまま当てはまるので、結果は使えます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 426a4b56
+  検証: ~/ripository/megaDenryu/Blitzdrache0 426a4b56
   コマンド: cargo xtask verify → 終了コード101(xtask自体のコンパイルエラー)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_426a4b56_veri
   fy_20260924-212436.log
@@ -7982,7 +7982,7 @@
   報告してくるのを待っています。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 4da957bc
+  検証: ~/ripository/megaDenryu/Blitzdrache0 4da957bc
   コマンド: cargo xtask verify → 終了コード1(conform違反0件、test段で中断。前回4
   26a4b56のコンパイルエラーは解消)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_4da957bc_veri
@@ -8036,7 +8036,7 @@
   4da957bcの検証を実行し、依頼者(aecb18f60af2825c3)とmainへ結果を送信済み。426a4
   b56で出ていたxtaskのコンパイルエラーは解消していた。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 4da957bc
+  検証: ~/ripository/megaDenryu/Blitzdrache0 4da957bc
   コマンド: cargo xtask verify → 終了コード1(conform違反0件、fmt・check・clippy
   は通過、test段で中断。ログ2866行目に "[xtask] test
   が失敗した。ここで中断する")
@@ -8410,19 +8410,19 @@
   conform の実行。どちらも指示により走らせていない。
 
   ## 関係するファイル
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/mutable_impl_scan.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/mutable_impl_scan/signature_bound_question.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/function_signature/signature_bounds.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/parameter_form/mutable_reference_in_type.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
+  - ~/ripository/megaDenryu/Blitzdrache0/xtask/src/conform/des
   ign_ontology/self_modification_tests/trait_argument_exclusion_tests.rs
-  - C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
+  - ~/ripository/megaDenryu/Blitzdrache0/_doc/設計/設計オント
   ロジー.md
-  - 試しのファイル: C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yaman
+  - 試しのファイル: ~/AppData/Local/Temp/claude/c--Users-t-yaman
   aka-ripository-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/sc
   ratchpad/probe10/(h/・h2/・h3/・check.sh・run.sh・res.txt・next/)
 
@@ -8483,7 +8483,7 @@
   報告が届いたら、保証の範囲の中だけを見る検収をもう一度かけます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 de083595
+  検証: ~/ripository/megaDenryu/Blitzdrache0 de083595
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、test段で中断。ログ2866行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_de083595_veri
@@ -8527,7 +8527,7 @@
 › Message from aa0fd8860519c27d4
   de083595の検証を実行し、依頼者(aa4a088206dffde4f)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 de083595
+  検証: ~/ripository/megaDenryu/Blitzdrache0 de083595
   コマンド: cargo xtask verify → 終了コード1(conform違反0件、fmt・check・clippy
   は通過、test段で中断。ログ2866行目に "[xtask] test
   が失敗した。ここで中断する")
@@ -8700,7 +8700,7 @@
   収を、もう一度かけます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 3d4a02d4
+  検証: ~/ripository/megaDenryu/Blitzdrache0 3d4a02d4
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、test段で中断。ログ2866行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_3d4a02d4_veri
@@ -8796,7 +8796,7 @@
   す。結果が届いたら、保証の範囲の中だけを見る検収をもう一度かけます。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 1704bade
+  検証: ~/ripository/megaDenryu/Blitzdrache0 1704bade
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、test段で中断。ログ2862行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_1704bade_veri
@@ -9205,7 +9205,7 @@
   の食い違い(167行と189行)と、M1 の理由の書き方である。
   - 変更された12ファイルは rustfmt --check を通る。
 
-  試しのファイルは `C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yaman
+  試しのファイルは `~/AppData/Local/Temp/claude/c--Users-t-yaman
   aka-ripository-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/sc
   ratchpad/probe11/` の下にある。置き場は次のとおり。
   - `p/`: a・b・c・d・e・g・i の各系列
@@ -9366,7 +9366,7 @@
   えと、主語の省略2か所です。本文の「名前解決」も同じ非推奨語に当たるので、あわ
   せて言い換えます。
 
-● Bash(F="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(F="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchp
       ad/issue_type…)
   ⎿  (No output)
@@ -9375,7 +9375,7 @@
 
 ● 直した文面を確かめたうえで、issue を立てます。
 
-● Bash(F="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(F="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchp
       ad/issue_type…)
   ⎿  (No output)
@@ -9592,7 +9592,7 @@
 › Message from ビルド員
   404897dbの検証は途中(verifyのみ完了)で打ち切り、168bf72fへ切り替えて実行した。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 168bf72f
+  検証: ~/ripository/megaDenryu/Blitzdrache0 168bf72f
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_168bf72f_veri
   fy_20260924-225200.log
@@ -9744,7 +9744,7 @@
   4. PR へ返信し、本文を更新する
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 2313975a
+  検証: ~/ripository/megaDenryu/Blitzdrache0 2313975a
   コマンド: cargo xtask verify →
   終了コード1(conform違反0件、test段で中断。ログ2866行目)
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_2313975a_veri
@@ -9770,7 +9770,7 @@
 › Message from aa0fd8860519c27d4
   2313975aの検証を実行し、依頼者(aebba299fa5d8649a)とmainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 2313975a
+  検証: ~/ripository/megaDenryu/Blitzdrache0 2313975a
   コマンド: cargo xtask verify → 終了コード1(conform違反0件、fmt・check・clippy
   は通過、test段で中断。ログ2866行目に "[xtask] test
   が失敗した。ここで中断する")
@@ -9897,19 +9897,19 @@
 
 ● 文章チェック員の結果を待つあいだに、PR の本文の更新を用意します。
 
-● Bash(S="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(S="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchp
       ad"; gh pr vi…)
   ⎿  (No output)
 
-● Bash(S="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(S="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchp
       ad"; PYTHONIO…)  ⎿  (No output)
 
 ● 本文の検証の節を書き換えたとき、元にあった抽出の件数の記述(抽出できなかった行2
   7件など)を落としていました。その記述を戻します。
 
-● Bash(S="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(S="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchp
       ad"; grep -o…)
   ⎿  (No output)
@@ -9966,7 +9966,7 @@
 
 ● 主語の省略4件を直してから投稿します。
 
-● Bash(S="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(S="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchp
       ad"; PYTHONIO…)
   ⎿  (No output)
@@ -9976,7 +9976,7 @@
 ● 返信を投稿しました。続けて、PR の本文の返信へのリンクを実際の URL
   に置き換えて、本文を更新します。
 
-● Bash(S="C:/Users/T-YAMA~1/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
+● Bash(S="~/AppData/Local/Temp/claude/c--Users-t-yamanaka-riposi
       tory-megaDenryu-Blitzdrache0/e71e451f-e54c-47ac-879f-ca6e99b43557/scratchp
       ad"; sed -i '…)
   ⎿  (No output)
@@ -10220,7 +10220,7 @@
   どちらから掘りますか。
 
 > <ide_selection>The user selected the lines 53 to 53 from
-  c:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\xtask\src\conform\desi
+  ~\ripository\megaDenryu\Blitzdrache0\xtask\src\conform\desi
   gn_ontology\syntax_assertion.rs:
   生成する
 
@@ -10351,9 +10351,9 @@
      … +114 lines (ctrl+o to expand)
 
 ● Bash(mkdir -p ".claude/skills/説明の組み立て" && cp
-      "C:/Users/t-yamanaka/.claude/skills/説明の組み立て/SKILL.md"
+      "~/.claude/skills/説明の組み立て/SKILL.md"
       ".claude/skills/説明の組み立て/SKILL.md" && diff -q
-      "C:/Users/t-yamanaka/…)
+      "~/…)
   ⎿  Created ~\ripository\megaDenryu\Blitzdrache0\.claude\skills\説明の組み
      立て\SKILL.md (+79 -0)
        1 +---                                                            
@@ -10455,7 +10455,7 @@
 
 ● スキル「説明の組み立て」を、2か所に同じ内容で作りました。
 
-  - 全リポジトリ共通: C:\Users\t-yamanaka\.claude\skills\説明の組み立て\SKILL.md
+  - 全リポジトリ共通: ~\.claude\skills\説明の組み立て\SKILL.md
   - このリポジトリ: .claude/skills/説明の組み立て/SKILL.md
 
   中身は次の4つです。
@@ -10485,7 +10485,7 @@
     のもので、スキルの追加はこの PR と関係がないためです。main
     から切った別のブランチでコミットするか、この PR に含めるかを決めてください。
 
-> <ide_selection>The user selected the lines 54 to 54 from c:\Users\t-yamanaka\
+> <ide_selection>The user selected the lines 54 to 54 from ~\
   ripository\megaDenryu\Blitzdrache0\.claude\skills\説明の組み立て\SKILL.md:
   要点を1つの対比で運ぶ
 
@@ -10709,9 +10709,9 @@
          +であり、本スキルは、長い作業の後に起きやすい失敗の側からそれを 
          +書いている                                                     
 
-● Bash(cp "C:/Users/t-yamanaka/.claude/skills/説明の組み立て/SKILL.md"
+● Bash(cp "~/.claude/skills/説明の組み立て/SKILL.md"
       ".claude/skills/説明の組み立て/SKILL.md" && diff -q
-      "C:/Users/t-yamanaka/.claude/skills/説明の組み立て/SKILL.md" ".cl…)
+      "~/.claude/skills/説明の組み立て/SKILL.md" ".cl…)
   ⎿  Updated ~\ripository\megaDenryu\Blitzdrache0\.claude\skills\説明の組み
      立て\SKILL.md (+19 -58)
        1  ---
@@ -10836,7 +10836,7 @@
 
   ファイルはどちらもまだコミットしていません。理由は前回と同じです。
 
-> <ide_opened_file>The user opened the file c:\Users\t-yamanaka\ripository\mega
+> <ide_opened_file>The user opened the file ~\ripository\mega
   Denryu\Blitzdrache0\.claude\skills\説明の組み立て\SKILL.md in the IDE. This
   may or may not be related to the current task.</ide_opened_file>
 
@@ -10929,9 +10929,9 @@
          -書いている                                                     
       11 +「わからない」と返されたら、言い換えるな。1段上の目的へ戻れ。  
 
-● Bash(cp "C:/Users/t-yamanaka/.claude/skills/説明の組み立て/SKILL.md"
+● Bash(cp "~/.claude/skills/説明の組み立て/SKILL.md"
       ".claude/skills/説明の組み立て/SKILL.md" && diff -q
-      "C:/Users/t-yamanaka/.claude/skills/説明の組み立て/SKILL.md" ".cl…)
+      "~/.claude/skills/説明の組み立て/SKILL.md" ".cl…)
   ⎿  Updated ~\ripository\megaDenryu\Blitzdrache0\.claude\skills\説明の組み
      立て\SKILL.md (+4 -33)
        1  ---
@@ -11022,7 +11022,7 @@
   同じ話を言い換えて説明し続けても通じず、目的から話し直したところで初めて通じま
   した。その経験から足した行です。不要なら消します。
 
-> <ide_opened_file>The user opened the file c:\Users\t-yamanaka\ripository\mega
+> <ide_opened_file>The user opened the file ~\ripository\mega
   Denryu\Blitzdrache0\.claude\skills\説明の組み立て\SKILL.md in the IDE. This
   may or may not be related to the current task.</ide_opened_file>
 
@@ -11122,7 +11122,7 @@
 
 ● Bash(sed -n 302p .claude/global-reference/全プロジェクト共通CLAUDE.md; grep -n
       "解決" .claude/agents/命名チェック員.md | cut -c1-300; grep -n "resolve"
-      C:/Users/t-yamanaka/.claude/CLA…)
+      ~/.claude/CLA…)
   ⎿  (No output)
 
 ● _doc/計画/非推奨語.csv
@@ -11143,7 +11143,7 @@
   きだけ更新する」ことになっています。そのため、指示をもらうまでは触りません。
 
 > <ide_opened_file>The user opened the file
-  c:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\_doc\計画\非推奨語.csv
+  ~\ripository\megaDenryu\Blitzdrache0\_doc\計画\非推奨語.csv
   in the IDE. This may or may not be related to the current
   task.</ide_opened_file>
 
@@ -11226,7 +11226,7 @@
 
   直しますか。全プロジェクト共通CLAUDE.md
   の複製も対象に含めるかどうかも、あわせて教えてください。
-> <ide_opened_file>The user opened the file c:\Users\t-yamanaka\ripository\mega
+> <ide_opened_file>The user opened the file ~\ripository\mega
   Denryu\Blitzdrache0\.claude\skills\説明の組み立て\SKILL.md in the IDE. This
   may or may not be related to the current task.</ide_opened_file>
 
@@ -11504,7 +11504,7 @@
   から別のブランチを切ってコミットしてよいですか。
 
 > <ide_opened_file>The user opened the file
-  c:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\_doc\計画\非推奨語.csv
+  ~\ripository\megaDenryu\Blitzdrache0\_doc\計画\非推奨語.csv
   in the IDE. This may or may not be related to the current
   task.</ide_opened_file>
 
@@ -11601,9 +11601,9 @@
      … +12 lines (ctrl+o to expand)
 
 ● Bash(mkdir -p ".claude/skills/訳語の選び方" && cp
-      "C:/Users/t-yamanaka/.claude/skills/訳語の選び方/SKILL.md"
+      "~/.claude/skills/訳語の選び方/SKILL.md"
       ".claude/skills/訳語の選び方/SKILL.md" && diff -q
-      "C:/Users/t-yamanaka/.cl…)
+      "~/.cl…)
   ⎿  Created ~\ripository\megaDenryu\Blitzdrache0\.claude\skills\訳語の選び
      方\SKILL.md (+13 -0)
        1 +---                                                            
@@ -11667,7 +11667,7 @@
   スキル「訳語の選び方」
   あなたの書き方に合わせて、手順ではなく、AI
   の振る舞いの問題を書きました。置き場は2か所です。
-  - C:\Users\t-yamanaka\.claude\skills\訳語の選び方\SKILL.md
+  - ~\.claude\skills\訳語の選び方\SKILL.md
   - .claude/skills/訳語の選び方/SKILL.md
 
   AIは英単語を見ると、辞書の訳語を1つ当てはめて済ませる。日本語の訳語は英語より
@@ -11708,9 +11708,9 @@
      … +11 lines (ctrl+o to expand)
 
 ● Bash(mkdir -p ".claude/skills/スキルの書き方" && cp
-      "C:/Users/t-yamanaka/.claude/skills/スキルの書き方/SKILL.md"
+      "~/.claude/skills/スキルの書き方/SKILL.md"
       ".claude/skills/スキルの書き方/SKILL.md" && diff -q
-      "C:/Users/t-yamanaka/…)
+      "~/…)
   ⎿  Created ~\ripository\megaDenryu\Blitzdrache0\.claude\skills\スキルの書
      き方\SKILL.md (+13 -0)
        1 +---                                                            
@@ -11759,7 +11759,7 @@
 ● スキル「スキルの書き方」を作りました。前の2つと同じく、AI
   の振る舞いの問題を書く形にしています。置き場は次の2か所です。
 
-  - C:\Users\t-yamanaka\.claude\skills\スキルの書き方\SKILL.md
+  - ~\.claude\skills\スキルの書き方\SKILL.md
   - .claude/skills/スキルの書き方/SKILL.md
 
   AIはスキルを書くと、何でも番号付きの手順と確認項目にする。さらに、1回の失敗や
@@ -11786,7 +11786,7 @@
   のものなので、main から別のブランチを切ってコミットしてよいですか。
 
 > <ide_opened_file>The user opened the file
-  c:\Users\t-yamanaka\ripository\megaDenryu\Blitzdrache0\_doc\計画\非推奨語.csv
+  ~\ripository\megaDenryu\Blitzdrache0\_doc\計画\非推奨語.csv
   in the IDE. This may or may not be related to the current
   task.</ide_opened_file>
 
@@ -11815,7 +11815,7 @@
   は古いままなので、リポジトリの版で上書きして揃えます。
 
 ● Bash(git show HEAD:".claude/skills/説明の組み立て/SKILL.md" >
-      "C:/Users/t-yamanaka/.claude/skills/説明の組み立て/SKILL.md" && diff <(git
+      "~/.claude/skills/説明の組み立て/SKILL.md" && diff <(git
       show HEAD:".claude/skills/説明の組み立て/SKILL.md…)
   ⎿  (No output)
 
@@ -11842,7 +11842,7 @@
   は文書の中の参照パスと節の参照も検査するので、結果を確かめてから push します。
 
 › Message from ビルド員
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 36323f50
+  検証: ~/ripository/megaDenryu/Blitzdrache0 36323f50
   コマンド: cargo xtask verify → 終了コード1
   ログ: C:/devs/Blitzdrache0_build/target/verify-logs/Blitzdrache0_36323f50_veri
   fy_20260925-012859.log
@@ -11871,7 +11871,7 @@
 › Message from aa0fd8860519c27d4
   36323f50の検証を実行し、mainへ結果を送信済み。
 
-  検証: C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0 36323f50
+  検証: ~/ripository/megaDenryu/Blitzdrache0 36323f50
   コマンド: cargo xtask verify → 終了コード1(conform違反0件、fmt・check・clippy
   は通過、test段で中断。ログ2862行目に "[xtask] test
   が失敗した。ここで中断する")
@@ -12184,7 +12184,7 @@
 
   Read 1 file (ctrl+o to expand)
 
-● Bash(R=C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/xtask/src/confor
+● Bash(R=~/ripository/megaDenryu/Blitzdrache0/xtask/src/confor
       m/design_ontology; grep -n "fn \|自己変更\|mutable_impl"
       $R/syntax_assertion.rs | head -30)
   ⎿  (No output)
@@ -12277,7 +12277,7 @@
 ● Bash(echo '-
       [小さな手順の誤りを報告しない](feedback-no-trivial-self-corrections.md) —
       cd を付けた等の影響の無い誤りは、お詫びも報告も書かない' >>
-      "C:/Users/t-yamanaka/.claude/projects/c--Users-t-yamanaka-…)
+      "~/.claude/projects/c--Users-t-yamanaka-…)
   ⎿  (No output)
 
 ● 不変性の違反を、完璧には検知できません。
@@ -12341,11 +12341,11 @@
   の中で足したファイルの総数」として数えた値です。1本ずつ中身を確かめてはいませ
   ん。各ファイルの冒頭の説明を読んで、自己変更の検査に属するかを分けます。
 
-● Bash(R=C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0; git -C $R show
+● Bash(R=~/ripository/megaDenryu/Blitzdrache0; git -C $R show
       --stat --format="%h %an %s" 13898e9c | head -20)
   ⎿  (No output)
 
-● Bash(R=C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0;
+● Bash(R=~/ripository/megaDenryu/Blitzdrache0;
       D=$R/xtask/src/conform/design_ontology; git -C $R diff --name-status
       --find-renames 13898e9c^ HEAD --…)
   ⎿  (No output)
@@ -12356,7 +12356,7 @@
   字句木の照合が約40本、他規則と共有可能な土台が約7本です。次はこの共有可能な7本
   が実際に他の規則からも使われているか確認します。
 
-● Bash(R=C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0; S=$R/xtask/src;
+● Bash(R=~/ripository/megaDenryu/Blitzdrache0; S=$R/xtask/src;
       for m in "type_definition::" "enclosing_module" "identifier_boundary"
       "impl_header" "s…)  ⎿  (No output)
 
@@ -12409,7 +12409,7 @@
   のスキルが見つからず、移し忘れたようです。代わりに既存の開発スレッドの形式に合
   わせて_doc/開発スレッド/に記録を書くため、まず形式を確認します。
 
-● Bash(R=C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0/_doc/開発スレッ
+● Bash(R=~/ripository/megaDenryu/Blitzdrache0/_doc/開発スレッ
       ド; ls -t $R | head -5; f=$(ls -t $R/*.md | head -1); echo "== $f"; head
       -40 "$f"; grep -n "^#…)
   ⎿  開発スレッド_2026-09-22_PR177の第1回と第2回のレビューへの是正.md
