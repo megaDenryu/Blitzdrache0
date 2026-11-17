@@ -54,7 +54,7 @@ use crate::draw_bundle_id::描画束の中の対象;
 use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use instance_record_storage::個体レコード格納領域;
 use スロット別材質id::スロット別材質ID;
 use 可視id列の内容検査::可視ID列の内容検査;
@@ -85,9 +85,8 @@ impl 描画対象資源 {
         self.段別ジオメトリ.try_set頂点(対象, 段ごとの頂点)
     }
 
-    /// 前提: このスロットの描画完了フェンスは待機済みである。
-    pub(super) fn try_要なら頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
-        self.段別ジオメトリ.try_要なら頂点をスロットへ写す(device, スロット)
+    pub(super) fn try_要なら頂点をスロットへ写す(&mut self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット) -> Result<(), レンダラーError> {
+        self.段別ジオメトリ.try_要なら頂点をスロットへ写す(device, 描画完了を待ち終えたスロット)
     }
 
     /// 焼かれた段数の内側へ収めた段番号。超える番号を最も粗い段へ丸める規則をここが1箇所で持つため、

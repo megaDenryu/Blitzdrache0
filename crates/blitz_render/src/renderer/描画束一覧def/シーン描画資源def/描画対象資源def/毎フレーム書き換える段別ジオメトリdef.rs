@@ -16,7 +16,7 @@ use crate::vertex::頂点;
 use crate::vulkan::allocator::{フレームスロットごとのバッファ, 専用メモリ付きバッファ};
 use crate::vulkan::geometry::bytes;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::描画シーン素材def::頂点の原点からの距離の上限;
 use crate::詳細段のメッシュ::メッシュ素材;
@@ -80,13 +80,13 @@ impl 毎フレーム書き換える段別ジオメトリ {
     }
 
     /// そのスロットのバッファが最後に受け取った頂点を持っていなければ、全段へ写す。持っていれば何も書かない。
-    /// 前提: このスロットの描画完了フェンスは待機済みであり、GPUはこのスロットの頂点バッファを読んでいない。
-    pub(super) fn try_要ならスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
+    pub(super) fn try_要ならスロットへ写す(&mut self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット) -> Result<(), レンダラーError> {
+        let スロット = 描画完了を待ち終えたスロット.添字();
         let Some(段ごとの頂点) = self.最新の内容.スロットへ写す頂点(スロット) else {
             return Ok(());
         };
         for (バッファ, 頂点一覧) in self.段ごとの頂点.iter().zip(段ごとの頂点) {
-            バッファ.try_スロットのバッファへ頂点列を書き込む(device, スロット, 頂点一覧)?;
+            バッファ.try_スロットのバッファへ頂点列を書き込む(device, 描画完了を待ち終えたスロット, 頂点一覧)?;
         }
         self.最新の内容.スロットへ写したことを記す(スロット);
         Ok(())

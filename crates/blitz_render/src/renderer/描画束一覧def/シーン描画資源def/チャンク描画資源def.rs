@@ -16,7 +16,7 @@ use super::描画対象資源def::描画対象資源;
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象, 描画束の出どころID};
 use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::vulkan::可視id列バッファ::可視ID列バッファ;
 use crate::vulkan::材質資源表::{材質資源表, 資源表世代ID};
 use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
@@ -79,10 +79,9 @@ impl チャンク描画資源 {
     }
 
     /// この束の描画対象のうち、最後に受け取った頂点をこのスロットへまだ写していないものだけへ写す。
-    /// 前提: このスロットの描画完了フェンスは待機済みである。
-    pub(super) fn try_要なら書き換えた頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
+    pub(super) fn try_要なら書き換えた頂点をスロットへ写す(&mut self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット) -> Result<(), レンダラーError> {
         for 資源 in &mut self.描画対象資源一覧 {
-            資源.try_要なら頂点をスロットへ写す(device, スロット)?;
+            資源.try_要なら頂点をスロットへ写す(device, 描画完了を待ち終えたスロット)?;
         }
         Ok(())
     }
@@ -99,17 +98,17 @@ impl チャンク描画資源 {
     }
 
     /// この束の描画対象のうち、このフレームが束縛する世代の画像へ最新の重みをまだ写していないものだけ、控えをスロットの書き込み元へ写し、
-    /// その描画対象の全部の重みの画像への転送を受け皿へ積む。前提: このスロットの描画完了フェンスは待機済みである。
+    /// その描画対象の全部の重みの画像への転送を受け皿へ積む。
     pub(super) fn try_書き換えた重みをスロットへ写す(
         &mut self,
         device: &ash::Device,
-        スロット: フレームスロット添字,
+        描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
         材質資源表: &材質資源表,
         世代id: 資源表世代ID,
         転送の受け皿: &mut Vec<重みの画像の転送>,
     ) -> Result<(), レンダラーError> {
         for 資源 in &mut self.重みの画像を書き換える資源一覧 {
-            let Some(元のバッファ) = 資源.try_要ならスロットへ写す(device, スロット, 世代id)? else {
+            let Some(元のバッファ) = 資源.try_要ならスロットへ写す(device, 描画完了を待ち終えたスロット, 世代id)? else {
                 continue;
             };
             let 対象 = 描画束の中の対象::new(self.id, 資源.描画対象の添字());

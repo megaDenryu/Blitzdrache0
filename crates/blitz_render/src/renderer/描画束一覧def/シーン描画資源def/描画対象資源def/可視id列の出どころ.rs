@@ -9,7 +9,7 @@ use super::共有の単一の列;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::vulkan::可視id列バッファ::{可視ID列バッファ, 可視ID列参照};
 
 /// `束の単一個体列`は個体が1体だけの対象であり、束が共有する値0だけの列を読む。可視ID列は全個体の並べ替えであり、
@@ -36,10 +36,10 @@ impl 可視ID列の出どころ {
 
     /// 個体が1体だけの対象は共有列を読むため、書き込みは行わない。共有列の内容と矛盾しない選択(唯一の個体を並べた
     /// 値0だけの列)だけを書き込み省略で受理し、それ以外は型付きエラーにする。判定は`共有の単一の列`が持つ。
-    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 可視id列: &[u32]) -> Result<(), レンダラーError> {
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 可視id列: &[u32]) -> Result<(), レンダラーError> {
         match self {
             Self::束の単一個体列 => 共有の単一の列::try_書き込み要求を受理する(可視id列).map_err(Into::into),
-            Self::専用バッファ(バッファ) => バッファ.try_書き込む(device, フレーム添字, 可視id列),
+            Self::専用バッファ(バッファ) => バッファ.try_書き込む(device, 描画完了を待ち終えたスロット, 可視id列),
         }
     }
 
