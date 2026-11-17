@@ -3,12 +3,12 @@
 //!
 //! 上限の拒否をここで確かめるのは、越えた件数をレンダラーの奥の失敗として受け取ると、直すべき場所が起動引数であることが読み取れないためである。
 
-use crate::cli::{try_引数を解析する, 局所光の件数の起動指定, 起動要求};
+use crate::cli::{try_parse引数, 局所光の件数の起動指定, 起動要求};
 
 fn 解析する(語一覧: &[&str]) -> Result<局所光の件数の起動指定, String> {
     let mut 引数一覧 = vec!["--local-light-count".to_string()];
     引数一覧.extend(語一覧.iter().map(|語| (*語).to_string()));
-    match try_引数を解析する(&引数一覧) {
+    match try_parse引数(&引数一覧) {
         Ok(起動要求::ゲーム実行(設定)) => Ok(設定.ホストの上書き.ライティング.局所光の件数),
         Ok(他) => Err(format!("ゲーム実行にならなかった: {}", 他.呼び名())),
         Err(誤り) => Err(誤り.to_string()),

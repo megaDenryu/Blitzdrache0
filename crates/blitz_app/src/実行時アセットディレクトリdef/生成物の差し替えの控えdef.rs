@@ -4,7 +4,7 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::書き換えたファイルの控えdef::{書き換えたファイルの控え, 戻しの結果Kind};
+use super::書き換えたファイルの控えdef::{書き換えたファイルの控え, 書き換えを戻した結果Kind};
 use crate::error::起動Error;
 
 pub(crate) struct 生成物の差し替えの控え {
@@ -13,7 +13,7 @@ pub(crate) struct 生成物の差し替えの控え {
 }
 
 impl 生成物の差し替えの控え {
-    pub(super) fn new(生成物: 書き換えたファイルの控え, 生成台帳: Option<書き換えたファイルの控え>) -> Self {
+    pub(super) fn from生成物と生成台帳(生成物: 書き換えたファイルの控え, 生成台帳: Option<書き換えたファイルの控え>) -> Self {
         Self { 生成物, 生成台帳 }
     }
 
@@ -24,12 +24,12 @@ impl 生成物の差し替えの控え {
 
     /// 差し替えが書き換えたファイルを、書く前の内容へ戻す。前のファイルの戻しが失敗しても残りのファイルを戻し、最初の誤りを返す。今の中身が差し替えの書いた中身と違うファイルは戻さず、戻さなかったファイルを返す。
     pub(crate) fn try_戻す(self) -> Result<Vec<絶対ファイルパス>, 起動Error> {
-        let mut 戻さなかったファイルList = Vec::new();
+        let mut 戻さなかったファイルlist = Vec::new();
         let mut 最初の誤り = None;
         for 控え in std::iter::once(&self.生成物).chain(self.生成台帳.as_ref()) {
             match 控え.try_戻す() {
-                Ok(戻しの結果Kind::戻した) => {}
-                Ok(戻しの結果Kind::今の中身が書いた中身と違うため戻さなかった) => 戻さなかったファイルList.push(控え.場所().clone()),
+                Ok(書き換えを戻した結果Kind::戻し済み) => {}
+                Ok(書き換えを戻した結果Kind::変更競合のため未復元) => 戻さなかったファイルlist.push(控え.場所().clone()),
                 Err(誤り) => {
                     最初の誤り.get_or_insert(誤り);
                 }
@@ -37,7 +37,7 @@ impl 生成物の差し替えの控え {
         }
         match 最初の誤り {
             Some(誤り) => Err(誤り),
-            None => Ok(戻さなかったファイルList),
+            None => Ok(戻さなかったファイルlist),
         }
     }
 }

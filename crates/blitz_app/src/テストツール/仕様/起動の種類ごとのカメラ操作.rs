@@ -5,13 +5,13 @@
 //!
 //! 参照: `_doc/設計/エンジンのAPI/blitz_appのAPI.md`「6. カメラ・視点と入力の確定」
 
-use crate::cli::{try_引数を解析する, 起動モード, 起動要求};
+use crate::cli::{try_parse引数, 起動モード, 起動要求};
 use blitz_game_host::カメラ操作の適用の方式;
 
 /// 段差走査実行の起動モードを、起動引数の解析から得る。ゲーム実行にならなかったときは、その旨を失敗の文にする。
 fn 段差走査実行の起動モード() -> Result<起動モード, String> {
     let 引数一覧: Vec<String> = ["--ibl-step-scan", "81,2", "--dump-hdr-frame", "target/ibl_step/shot"].iter().map(|語| (*語).to_string()).collect();
-    match try_引数を解析する(&引数一覧) {
+    match try_parse引数(&引数一覧) {
         Ok(起動要求::ゲーム実行(設定)) => Ok(設定.モード),
         Ok(他) => Err(format!("ゲーム実行にならなかった: {}", 他.呼び名())),
         Err(誤り) => Err(誤り.to_string()),

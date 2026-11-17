@@ -2,7 +2,7 @@
 //! 布の参照比較の方式より前に置いた指定の拒否は、値が読めても並びで落ちる別の約束なので、別のテストにする。
 //! 種類を見本ごとに比べるのは、`is_err` だけでは別の理由で落ちた見本も通ってしまうためである。
 
-use crate::cli::{try_引数を解析する, 実行の指定の解析Error, 布の参照比較の指定の解析Error, 検収の指定の解析Error, 起動引数の解析Error};
+use crate::cli::{try_parse引数, 実行の指定の解析Error, 布の参照比較の指定の解析Error, 検収の指定の解析Error, 起動引数の解析Error};
 use crate::error::起動Error;
 
 struct 拒否の見本 {
@@ -24,7 +24,7 @@ fn 見本一覧() -> [拒否の見本; 5] {
 
 fn 見本の失敗を確かめる(見本: &拒否の見本) -> Option<String> {
     let 引数一覧: Vec<String> = 見本.引数一覧.iter().map(|語| (*語).to_string()).collect();
-    match try_引数を解析する(&引数一覧) {
+    match try_parse引数(&引数一覧) {
         Err(起動Error::起動引数不正(誤り)) if (見本.期待する種類)(&誤り) => None,
         Err(起動Error::起動引数不正(誤り)) => Some(format!("失敗の種類が違う: {誤り}")),
         Err(他) => Some(format!("引数の失敗ではない: {他}")),

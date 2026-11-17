@@ -12,19 +12,19 @@ use crate::ゲームの既定パスdef::ゲームの既定パス;
 
 /// CLI引数から起動要求を解析する。粒子系の検証対象は`--particles`で選ぶ。
 /// `--shader-source`は監視・再コンパイル対象のエントリファイルを指す。`import`先の他ファイルは常にエントリと同じディレクトリから解決するため個別指定は不要。
-pub(crate) fn try_引数を解析する(引数一覧: &[String]) -> Result<起動要求, 起動Error> {
-    try_parse引数一覧(引数一覧).map_err(起動Error::from)
+pub(crate) fn try_parse引数(引数list: &[String]) -> Result<起動要求, 起動Error> {
+    try_parse引数一覧(引数list).map_err(起動Error::from)
 }
 
 /// 領域ごとの引数の失敗を`起動引数の解析Error`へ包んで返す内側の入口。`?`が領域の列挙を親へ変える。
-fn try_parse引数一覧(引数一覧: &[String]) -> Result<起動要求, 起動引数の解析Error> {
-    if let Some(指定) = xpbd並列方式の計測の要求::計測の要求を見分ける(引数一覧) {
+fn try_parse引数一覧(引数list: &[String]) -> Result<起動要求, 起動引数の解析Error> {
+    if let Some(指定) = xpbd並列方式の計測の要求::計測の要求を見分ける(引数list) {
         return Ok(起動要求::XPBD並列方式計測(指定?));
     }
-    if let Some(要求) = 報告だけの要求::報告だけの要求を見分ける(引数一覧) {
+    if let Some(要求) = 報告だけの要求::報告だけの要求を見分ける(引数list) {
         return Ok(要求);
     }
-    try_parseゲーム実行の引数(引数一覧)
+    try_parseゲーム実行の引数(引数list)
 }
 
 /// 引数を全部読み終えてから、組み合わせの成立を確かめる。走査の途中で確かめられないのは、どの検査も
@@ -33,22 +33,22 @@ fn try_parse引数一覧(引数一覧: &[String]) -> Result<起動要求, 起動
 ///
 /// `--smoke`を付けた起動は、描画機会の数を決めないまま`スモークの計画の長さでゲーム実行`として返す。計画の長さを知っているのは、解析の側でなくスモークだからである。
 /// `--smoke`の有無で分かれるのは最後の`if`の1か所だけであり、そこで`--smoke`の検査を組み合わせの検査より先に行い、返す要求の選択肢を選ぶ。
-fn try_parseゲーム実行の引数(引数一覧: &[String]) -> Result<起動要求, 起動引数の解析Error> {
-    let mut 起動設定 = 起動設定::try_既定値(引数一覧, &ゲームの既定パス::from実行ファイルディレクトリ())?;
+fn try_parseゲーム実行の引数(引数list: &[String]) -> Result<起動要求, 起動引数の解析Error> {
+    let mut 起動設定 = 起動設定::try_既定値(引数list, &ゲームの既定パス::from実行ファイルディレクトリ())?;
 
-    let mut 引数 = 引数一覧.iter();
+    let mut 引数 = 引数list.iter();
     let mut スモークで起動するか = false;
-    while let Some(引数値) = 引数.next() {
-        if 引数値.as_str() == スモークの引数::スモークの引数の文字列 {
+    while let Some(引数の値) = 引数.next() {
+        if 引数の値.as_str() == スモークの引数::スモークの引数の文字列 {
             スモークで起動するか = true;
         } else {
-            起動設定への反映::try_apply引数値(&mut 起動設定, 引数値, &mut 引数)?;
+            起動設定への反映::try_apply引数値(&mut 起動設定, 引数の値, &mut 引数)?;
         }
     }
     if スモークで起動するか {
         スモークの引数::check描画機会の数を決めるほかの指定と重ならない(起動設定.モード)?;
         起動設定.check組み合わせの成立()?;
-        Ok(起動要求::スモークの計画の長さでゲーム実行(描画機会の数を決める前の起動設定::new(起動設定)))
+        Ok(起動要求::スモークの計画の長さでゲーム実行(描画機会の数を決める前の起動設定::from起動設定(起動設定)))
     } else {
         起動設定.check組み合わせの成立()?;
         Ok(起動要求::ゲーム実行(Box::new(起動設定)))

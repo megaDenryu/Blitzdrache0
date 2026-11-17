@@ -6,15 +6,15 @@ mod launch_mode;
 mod フレームの書き出しの指定;
 #[path = "types/フレームダンプの書き出し先def.rs"]
 mod フレームダンプの書き出し先def;
-#[path = "types/フレーム数の引数.rs"]
-mod フレーム数の引数;
+#[path = "types/描画機会の数の引数.rs"]
+mod 描画機会の数の引数;
 #[path = "types/終わり方による合否def.rs"]
 mod 終わり方による合否def;
 #[path = "types/読み戻しの検証.rs"]
 mod 読み戻しの検証;
 pub(in crate::cli) use フレームの書き出しの指定::check走査の書き出し先;
 pub(crate) use フレームダンプの書き出し先def::フレームダンプの書き出し先;
-pub(in crate::cli) use フレーム数の引数::{try_benchmark_frames引数を処理する, try_frames引数を処理する};
+pub(in crate::cli) use 描画機会の数の引数::{try_parseベンチ実行の描画機会の数, try_parseスモーク実行の描画機会の数};
 pub(crate) use 終わり方による合否def::終わり方による合否;
 pub(crate) use 読み戻しの検証::読み戻し検収起動設定;
 pub(crate) use {launch_mode::起動モード, フレームの書き出しの指定::フレームダンプ指定, フレームの書き出しの指定::書き出す画像};

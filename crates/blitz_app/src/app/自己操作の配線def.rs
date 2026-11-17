@@ -33,7 +33,7 @@ pub(in crate::app) struct 自己操作の配線 {
 
 impl 自己操作の配線 {
     /// `--frames`か`--smoke`で起動したときだけスモーク実行を受け取り、`--lod-probe-step`を指定したときだけ探査の刻みを受け取る。
-    pub(in crate::app) fn new(スモーク実行: Option<スモーク実行>, 個体詳細段探査刻み: Option<メートル>) -> Self {
+    pub(in crate::app) fn fromスモーク実行と個体詳細段探査刻み(スモーク実行: Option<スモーク実行>, 個体詳細段探査刻み: Option<メートル>) -> Self {
         Self {
             スモーク実行,
             個体詳細段探査: 個体詳細段探査::new(個体詳細段探査刻み),

@@ -49,7 +49,7 @@ fn main() -> ExitCode {
 
 fn try_引数を解析して起動要求を実行する() -> Result<ExitCode, 起動Error> {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
-    match cli::try_引数を解析する(&引数一覧)? {
+    match cli::try_parse引数(&引数一覧)? {
         cli::起動要求::大気のベイク済み画像報告 => Ok(reports::大気のベイク済み画像::print大気のベイク済み画像の表()),
         cli::起動要求::遠方環境報告 => Ok(reports::遠方環境::print遠方環境の表()),
         cli::起動要求::派生表現報告 => Ok(reports::遠方環境の派生表現::print遠方環境の派生表現の表()),
@@ -103,8 +103,8 @@ fn try_ゲームを実行する(起動設定: cli::起動設定) -> Result<ExitC
 // 書き換えを戻した結果を標準エラーへ出す。戻さなかったファイルは、今の中身がスモークの書いた中身と違い、走行中に人や道具が書いた内容を消さないために残したものである。
 fn print書き換えの戻しの結果(結果: &Result<Vec<絶対ファイルパス>, 起動Error>) {
     match 結果 {
-        Ok(戻さなかったファイルList) => {
-            for ファイル in 戻さなかったファイルList {
+        Ok(戻さなかったファイルlist) => {
+            for ファイル in 戻さなかったファイルlist {
                 eprintln!("スモークが書き換えたファイルを戻さなかった。今の中身がスモークの書いた中身と違う: {ファイル}");
             }
         }

@@ -42,7 +42,7 @@ pub(super) fn try_apply読込引数(現在: チャンク読込設定, 引数: &m
 }
 
 /// `--streaming-ram-limit` `--streaming-vram-limit`のバイト数を読む。予算は1バイト以上でなければ生成できないため0を拒否する。
-pub(super) fn try_ストリーミング上限引数を処理する(引数: &mut Iter<String>, 引数名: &str) -> Result<u64, ストリーミングの指定の解析Error> {
+pub(super) fn try_parseストリーミングの上限(引数: &mut Iter<String>, 引数名: &str) -> Result<u64, ストリーミングの指定の解析Error> {
     let 値 = try_次の値を読む(引数, 引数名, ストリーミングの指定の解析Error::ストリーミング上限不正)?;
     let バイト数 = 値.parse::<u64>().map_err(|_| ストリーミングの指定の解析Error::ストリーミング上限不正(format!("{引数名}: {値}")))?;
     if バイト数 == 0 {
@@ -51,7 +51,7 @@ pub(super) fn try_ストリーミング上限引数を処理する(引数: &mut 
     Ok(バイト数)
 }
 
-pub(super) fn try_先読み半径引数を処理する(引数: &mut Iter<String>) -> Result<u8, ストリーミングの指定の解析Error> {
+pub(super) fn try_parse先読み半径(引数: &mut Iter<String>) -> Result<u8, ストリーミングの指定の解析Error> {
     let 値 = try_次の値を読む(引数, "--streaming-preload-radius", ストリーミングの指定の解析Error::先読み半径不正)?;
     let 半径 = 値.parse::<u8>().map_err(|_| ストリーミングの指定の解析Error::先読み半径不正(値.clone()))?;
     if 半径 > 16 {

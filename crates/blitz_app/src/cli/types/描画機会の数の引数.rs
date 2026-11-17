@@ -6,18 +6,18 @@ use std::slice::Iter;
 use crate::cli::{実行の指定の解析Error, 値の引数::try_次の値を読む, 起動モード};
 
 /// `--frames`の値から、その描画機会の数を描いたら自動終了するスモーク実行を選ぶ。
-pub(in crate::cli) fn try_frames引数を処理する(引数: &mut Iter<String>) -> Result<起動モード, 実行の指定の解析Error> {
-    let 描画機会の数 = try_描画機会の数を読む(引数, "--frames")?;
+pub(in crate::cli) fn try_parseスモーク実行の描画機会の数(引数: &mut Iter<String>) -> Result<起動モード, 実行の指定の解析Error> {
+    let 描画機会の数 = try_parse描画機会の数(引数, "--frames")?;
     Ok(起動モード::スモーク実行 { 描画機会の数 })
 }
 
 /// `--benchmark-frames`の値から、その描画機会の数を描いて計測するベンチ実行を選ぶ。
-pub(in crate::cli) fn try_benchmark_frames引数を処理する(引数: &mut Iter<String>) -> Result<起動モード, 実行の指定の解析Error> {
-    let 描画機会の数 = try_描画機会の数を読む(引数, "--benchmark-frames")?;
+pub(in crate::cli) fn try_parseベンチ実行の描画機会の数(引数: &mut Iter<String>) -> Result<起動モード, 実行の指定の解析Error> {
+    let 描画機会の数 = try_parse描画機会の数(引数, "--benchmark-frames")?;
     Ok(起動モード::ベンチ実行 { 描画機会の数 })
 }
 
-fn try_描画機会の数を読む(引数: &mut Iter<String>, 引数名: &str) -> Result<u32, 実行の指定の解析Error> {
+fn try_parse描画機会の数(引数: &mut Iter<String>, 引数名: &str) -> Result<u32, 実行の指定の解析Error> {
     let 値 = try_次の値を読む(引数, 引数名, 実行の指定の解析Error::フレーム数不正)?;
     値.parse::<u32>().map_err(|_| 実行の指定の解析Error::フレーム数不正(値.clone()))
 }
