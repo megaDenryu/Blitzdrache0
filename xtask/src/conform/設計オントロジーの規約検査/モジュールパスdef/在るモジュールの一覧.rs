@@ -9,7 +9,7 @@
 
 use std::collections::HashSet;
 
-use super::super::走査したソース群def::走査したソース;
+use super::super::走査したソースdef::走査したソース;
 use super::モジュールパス;
 
 /// 走査したソースのファイルから推定したモジュールパスの集まり。

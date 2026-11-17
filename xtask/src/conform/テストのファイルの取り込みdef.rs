@@ -6,13 +6,13 @@ use std::path::{Path, PathBuf};
 
 use blitz_file::絶対ファイルパス;
 
-use super::super::error::規約検査Error;
-use super::super::report::検査の報告;
-use super::super::violation::違反;
-use super::super::テストのファイル::テストの側からだけ取り込まれているべきファイルか;
-use super::super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
-use super::super::走査した原文の一覧::走査した原文List;
-use super::super::検査した件数の報告::検査した件数;
+use super::error::規約検査Error;
+use super::report::検査の報告;
+use super::violation::違反;
+use super::テストのファイル::テストの側からだけ取り込まれているべきファイルか;
+use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
+use super::走査した原文の一覧::走査した原文List;
+use super::検査した件数の報告::検査した件数;
 use super::モジュールの宣言def::モジュールの宣言;
 
 const 違反の説明: &str =
@@ -27,22 +27,22 @@ pub(crate) struct テストのファイルの取り込み {
 impl テストのファイルの取り込み {
     /// クレートの全ソースから `mod` の宣言を読む。
     pub(super) fn try_読む(読み手: &リポジトリの中のソースの読み手, 全ファイル: &[絶対ファイルパス]) -> Result<Self, 規約検査Error> {
-        let mut 宣言一覧 = Vec::new();
+        let mut 宣言list = Vec::new();
         for ファイル in 全ファイル {
             let 原文 = 読み手.try_宣言したファイルを読む(ファイル)?;
-            宣言一覧.extend(モジュールの宣言::原文から読む(&読み手.表記(ファイル), &原文));
+            宣言list.extend(モジュールの宣言::原文から読む(&読み手.表記(ファイル), &原文));
         }
-        Ok(Self::from宣言一覧(宣言一覧))
+        Ok(Self::from宣言list(宣言list))
     }
 
     /// 走査した原文の全ファイルから `mod` の宣言を読む。パスは、走査した原文の一覧が持つパスのままの表記で持つ。
-    pub(crate) fn from原文一覧(原文一覧: &走査した原文List) -> Self {
-        Self::from宣言一覧(原文一覧.並び().flat_map(|(パス, 原文)| モジュールの宣言::原文から読む(パス, 原文)).collect())
+    pub(crate) fn from原文list(原文list: &走査した原文List) -> Self {
+        Self::from宣言list(原文list.並び().flat_map(|(パス, 原文)| モジュールの宣言::原文から読む(パス, 原文)).collect())
     }
 
-    fn from宣言一覧(宣言一覧: Vec<モジュールの宣言>) -> Self {
+    fn from宣言list(宣言list: Vec<モジュールの宣言>) -> Self {
         let mut 取り込み先ごとの宣言map: HashMap<PathBuf, Vec<モジュールの宣言>> = HashMap::new();
-        for 宣言 in 宣言一覧 {
+        for 宣言 in 宣言list {
             取り込み先ごとの宣言map.entry(宣言.取り込む先.clone()).or_default().push(宣言);
         }
         Self { 取り込み先ごとの宣言map }
@@ -66,12 +66,12 @@ impl テストのファイルの取り込み {
     }
 
     fn 辿ってテストの側だけから取り込まれているか<'a>(&'a self, ファイル: &'a Path, 辿った先: &[&'a Path]) -> bool {
-        let Some(取り込む宣言一覧) = self.取り込み先ごとの宣言map.get(ファイル) else {
+        let Some(取り込む宣言list) = self.取り込み先ごとの宣言map.get(ファイル) else {
             return false;
         };
         let mut 辿った先 = 辿った先.to_vec();
         辿った先.push(ファイル);
-        取り込む宣言一覧
+        取り込む宣言list
             .iter()
             .all(|宣言| 宣言.テストの側か || (!辿った先.contains(&宣言.宣言した側.as_path()) && self.辿ってテストの側だけから取り込まれているか(&宣言.宣言した側, &辿った先)))
     }

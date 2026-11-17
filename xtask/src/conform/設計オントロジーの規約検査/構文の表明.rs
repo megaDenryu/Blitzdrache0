@@ -12,19 +12,19 @@ use super::設計解釈マーカーの実装def::設計解釈マーカーの実�
 use super::走査したソース群def::走査したソース群;
 
 pub(super) fn findコマンドが列挙型でない違反(ソース群: &走査したソース群) -> Vec<違反> {
-    let 型list = ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommand);
+    let 型list = ソース群.設計解釈マーカーの実装list(設計解釈マーカー::MCommand);
     find型種別を満たさない型の違反(ソース群, Rust型Kind::Enum, 型list.iter())
 }
 
 pub(super) fn find規則が構造体でない違反(ソース群: &走査したソース群) -> Vec<違反> {
-    let 型list = ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MStateMachineReadOnlyInput);
+    let 型list = ソース群.設計解釈マーカーの実装list(設計解釈マーカー::MStateMachineReadOnlyInput);
     find型種別を満たさない型の違反(ソース群, Rust型Kind::Struct, 型list.iter())
 }
 
 /// `MResult` を実装する型が `enum` であること(結果は排他的な帰結を表す判別型であり、結果の値を束ねた `struct` は `MResult` になれない)。
 /// 正本 `blitz_design` の `設計解釈マーカー.rs` が持つ完全に修飾した `std::result::Result` への包括の実装だけを定義をたどらない特例として飛ばし、他の実装は対象の型名が `Result` でも定義をたどる。`enum` が処理の帰結を表しているかという意味の法則はここでは判定しない。
 pub(super) fn find結果が列挙型でない違反(ソース群: &走査したソース群) -> Vec<違反> {
-    let 型list = ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MResult).iter().filter(|型| !型.正本の標準resultへの包括の実装か());
+    let 型list = ソース群.設計解釈マーカーの実装list(設計解釈マーカー::MResult).iter().filter(|型| !型.正本の標準resultへの包括の実装か());
     find型種別を満たさない型の違反(ソース群, Rust型Kind::Enum, 型list)
 }
 
@@ -32,7 +32,7 @@ pub(super) fn find結果が列挙型でない違反(ソース群: &走査した�
 /// 役割の実装から型の定義をたどって当てるため、`impl M不変Data for` の置き場所を問わない。同じ型が複数の役割を持っても違反は1回だけ報告する。
 pub(super) fn find参照か内部可変性を持つ純粋データの違反(ソース群: &走査したソース群) -> Vec<違反> {
     let mut 違反list = Vec::new();
-    for 型 in ソース群.純粋データ規約の対象一覧() {
+    for 型 in ソース群.純粋データ規約の対象list() {
         if let Some(違反) = find型の定義を特定できない違反(ソース群, 型) {
             違反list.push(違反);
             continue;

@@ -7,7 +7,7 @@ use super::並び順の鍵def::並び順の鍵;
 use super::参照先のない記録def::参照先のない記録;
 use super::型の分量の注意def::型の分量の注意;
 use super::行数の注意def::行数の注意;
-use crate::conform::記録の状態def::記録の状態の種類;
+use crate::conform::記録の状態def::記録の状態Kind;
 
 pub enum 注意して見るもの {
     行数(行数の注意),
@@ -16,11 +16,11 @@ pub enum 注意して見るもの {
 }
 
 impl 注意して見るもの {
-    /// 記録の状態の種類。参照先のない記録は、状態を持たない。
-    pub const fn 状態の種類(&self) -> Option<記録の状態の種類> {
+    /// 記録の状態Kind。参照先のない記録は、状態を持たない。
+    pub const fn 状態kind(&self) -> Option<記録の状態Kind> {
         match self {
-            Self::行数(注意) => Some(注意.状態の種類()),
-            Self::型の分量(注意) => Some(注意.状態の種類()),
+            Self::行数(注意) => Some(注意.状態kind()),
+            Self::型の分量(注意) => Some(注意.状態kind()),
             Self::記録の指す先が無い(_) => None,
         }
     }

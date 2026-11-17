@@ -43,8 +43,10 @@ pub(crate) mod ソースごとの判定;
 pub(crate) mod テストのディレクトリのレイアウト;
 #[path = "conform/テストのファイル.rs"]
 pub(crate) mod テストのファイル;
-#[path = "conform/テストの項目の読み飛ばし.rs"]
-pub(crate) mod テストの項目の読み飛ばし;
+#[path = "conform/テストのファイルの取り込みdef.rs"]
+pub(crate) mod テストのファイルの取り込みdef;
+#[path = "conform/テストの項目の範囲.rs"]
+pub(crate) mod テストの項目の範囲;
 #[path = "conform/デバイスを待たない再読み込み.rs"]
 pub(crate) mod デバイスを待たない再読み込み;
 #[path = "conform/ドキュメントの参照.rs"]
@@ -61,6 +63,8 @@ pub(crate) mod ファイル単位;
 pub(crate) mod ファイル名のリテラルの重複;
 #[path = "conform/モジュールの取り込みの境界.rs"]
 pub(crate) mod モジュールの取り込みの境界;
+#[path = "conform/モジュールの宣言def.rs"]
+mod モジュールの宣言def;
 #[path = "conform/リポジトリの中のソースの読み手def.rs"]
 pub(crate) mod リポジトリの中のソースの読み手def;
 #[path = "conform/ワークスペースの依存の機能.rs"]

@@ -6,7 +6,7 @@ use std::fmt;
 
 use super::並び順の鍵def::並び順の鍵;
 use crate::conform::判定付きの数def::判定付きの数;
-use crate::conform::記録の状態def::{記録の状態, 記録の状態の種類};
+use crate::conform::記録の状態def::{記録の状態, 記録の状態Kind};
 use crate::conform::走査した原文の一覧::斜線で揃えたパス;
 
 /// 数えた行数の持ち方。判定の対象は閾値に当てた判定を持ち、宣言的データリテラルは判定を持たない。
@@ -41,7 +41,7 @@ impl 行数の注意 {
         }
     }
 
-    pub const fn 状態の種類(&self) -> 記録の状態の種類 {
+    pub const fn 状態kind(&self) -> 記録の状態Kind {
         self.状態.種類()
     }
 
@@ -64,7 +64,7 @@ impl fmt::Display for 行数の注意 {
         } else {
             String::new()
         };
-        let 状態 = self.状態.to記録した数付きの文字列(|行数| format!("{行数}行"));
+        let 状態 = self.状態.to記録数付き文字列(|行数| format!("{行数}行"));
         write!(f, "注意 行数 {判定} {行数}行{除いた行} {状態}: {}", self.パス)
     }
 }

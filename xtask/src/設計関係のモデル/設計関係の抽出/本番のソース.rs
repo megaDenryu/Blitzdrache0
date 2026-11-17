@@ -10,7 +10,7 @@ use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
 use crate::conform::設計オントロジーの規約検査::モジュールパスdef::ソースのファイルの末尾;
 use crate::conform::設計オントロジーの規約検査::モジュール宣言def::{パスの指定, モジュール宣言};
 use crate::conform::設計オントロジーの規約検査::モジュール宣言の抽出def::モジュール宣言の抽出;
-use crate::conform::設計オントロジーの規約検査::走査したソース群def::走査したソース;
+use crate::conform::設計オントロジーの規約検査::走査したソースdef::走査したソース;
 use crate::conform::走査した原文の一覧::{斜線で揃えたパス, 走査した原文List};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};

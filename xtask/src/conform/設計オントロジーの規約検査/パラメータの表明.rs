@@ -16,7 +16,7 @@ const 任意の値を持つ違反: &str =
 /// `MParameter` を実装する型の定義に `Option<` のフィールドが無いこと。定義が見つからない実装は別の違反にする。
 pub(super) fn find任意の値を持つ引数オブジェクトの違反(ソース群: &走査したソース群) -> Vec<違反> {
     let mut 違反list = Vec::new();
-    for 型 in ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MParameter) {
+    for 型 in ソース群.設計解釈マーカーの実装list(設計解釈マーカー::MParameter) {
         if let Some(違反) = find型の定義を特定できない違反(ソース群, 型) {
             違反list.push(違反);
             continue;

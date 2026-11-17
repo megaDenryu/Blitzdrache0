@@ -6,7 +6,7 @@ use std::fmt;
 
 use super::並び順の鍵def::並び順の鍵;
 use crate::conform::健康診断の判定def::健康診断の判定;
-use crate::conform::記録の状態def::{記録の状態, 記録の状態の種類};
+use crate::conform::記録の状態def::{記録の状態, 記録の状態Kind};
 use crate::型の分量::型の所在;
 
 pub struct 型の分量の注意 {
@@ -28,7 +28,7 @@ impl 型の分量の注意 {
         }
     }
 
-    pub const fn 状態の種類(&self) -> 記録の状態の種類 {
+    pub const fn 状態kind(&self) -> 記録の状態Kind {
         self.状態.種類()
     }
 
@@ -39,7 +39,7 @@ impl 型の分量の注意 {
 
 impl fmt::Display for 型の分量の注意 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let 状態 = self.状態.to記録した数付きの文字列(|数| 数.clone());
+        let 状態 = self.状態.to記録数付き文字列(|数| 数.clone());
         let 注記 = if self.宣言が走査に現れないか { "・宣言が走査に現れない" } else { "" };
         write!(f, "注意 型の分量 {} {} {状態}{注記}: {} の型「{}」", self.型の判定, self.内訳, self.所在.定義ファイルの文字列(), self.所在.型名())
     }

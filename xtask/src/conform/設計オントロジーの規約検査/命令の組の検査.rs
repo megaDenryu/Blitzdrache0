@@ -17,7 +17,7 @@ const 命令の組の形: &str = "命令の組は `MCommand` を名乗る型だ�
 pub(super) fn find形の崩れた命令の組の違反(ソース群: &走査したソース群) -> Vec<違反> {
     let mut 違反list = Vec::new();
     let mut 構造体の組list = Vec::new();
-    for 組 in ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommandTuple) {
+    for 組 in ソース群.設計解釈マーカーの実装list(設計解釈マーカー::MCommandTuple) {
         if let Some(違反) = find型の定義を特定できない違反(ソース群, 組) {
             違反list.push(違反);
             continue;
