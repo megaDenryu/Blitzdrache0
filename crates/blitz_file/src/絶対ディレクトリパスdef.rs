@@ -8,6 +8,7 @@ mod ビルドの出力先の探し方;
 #[path = "絶対ディレクトリパスdef/ルートの作り方.rs"]
 mod ルートの作り方;
 
+use std::ffi::OsStr;
 use std::fmt;
 use std::path::{Path, PathBuf};
 
@@ -65,8 +66,14 @@ impl 絶対ディレクトリパス {
         self.0.file_name().map_or_else(|| self.0.display().to_string(), |名前| 名前.to_string_lossy().into_owned())
     }
 
-    pub(crate) fn 直下のパス(&self, 名前: &str) -> PathBuf {
+    pub(crate) fn 直下のパス(&self, 名前: impl AsRef<OsStr>) -> PathBuf {
+        let 名前: &OsStr = 名前.as_ref();
         self.0.join(名前)
+    }
+
+    // OS の表記のままの名前。文字列へ置き換えないので、文字列で表せない名前の成分も同じ名前のまま別の場所へ移せる。ルートそのものなら全体を返す。
+    pub(crate) fn osの表記のままの名前(&self) -> &OsStr {
+        self.0.file_name().unwrap_or(self.0.as_os_str())
     }
 
     /// このディレクトリと、無ければその親のディレクトリを作る。

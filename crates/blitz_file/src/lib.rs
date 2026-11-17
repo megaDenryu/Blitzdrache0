@@ -16,6 +16,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "コピー先を拒む理由def.rs"]
+mod コピー先を拒む理由def;
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
@@ -66,6 +68,7 @@ mod 絶対ファイルパスの雛形def;
 #[path = "親のディレクトリの扱いdef.rs"]
 mod 親のディレクトリの扱いdef;
 
+pub use コピー先を拒む理由def::コピー先の確認Error;
 pub use ディレクトリの並びdef::ディレクトリList;
 pub use ディレクトリの中の項目def::ディレクトリの中の項目;
 pub use ディレクトリの中身をコピーする操作def::ディレクトリの中身をコピーする操作;
