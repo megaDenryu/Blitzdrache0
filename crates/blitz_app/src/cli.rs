@@ -14,6 +14,8 @@ mod ストリーミングの値付きの引数;
 mod ストリーミング起動設定def;
 #[path = "cli/スモークの引数.rs"]
 mod スモークの引数;
+#[path = "cli/スモークの計画を選ぶ材料def.rs"]
+mod スモークの計画を選ぶ材料def;
 #[path = "cli/パスの引数.rs"]
 mod パスの引数;
 #[path = "cli/ホストの上書きの起動設定def.rs"]
@@ -44,6 +46,8 @@ mod 影の引数;
 mod 影を落とす灯の件数の引数;
 #[path = "cli/描画の値付きの引数.rs"]
 mod 描画の値付きの引数;
+#[path = "cli/描画機会の数を決める前の起動設定def.rs"]
+mod 描画機会の数を決める前の起動設定def;
 #[path = "cli/時刻と天空のフラグ.rs"]
 mod 時刻と天空のフラグ;
 #[path = "cli/時刻と天空の設定.rs"]
@@ -91,10 +95,12 @@ pub(crate) use シーンの選択::{
 };
 pub(crate) use ストリーミング起動設定def::ストリーミング起動設定;
 pub(crate) use スモークの引数::スモークの引数の文字列;
+pub(crate) use スモークの計画を選ぶ材料def::スモークの計画を選ぶ材料;
 pub(crate) use ホストの上書きの起動設定def::ホストの上書きの起動設定;
 pub(crate) use 参照比較の題材の形の引数::to参照比較の題材の形の引数の文字列;
 pub(crate) use 報告の起動設定def::報告の起動設定;
 pub(crate) use 影の引数::シャドウ計測起動設定;
+pub(crate) use 描画機会の数を決める前の起動設定def::描画機会の数を決める前の起動設定;
 pub(crate) use 時刻と天空の設定::{太陽円盤指定, 時刻と天空起動設定, 空の起動指定, 空中遠近合成指定, 自動露出の起動指定};
 pub(crate) use 検証計画::検証計画指定;
 pub(crate) use 画面の画素の引数::画面画素位置;
