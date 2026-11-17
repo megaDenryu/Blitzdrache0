@@ -23,6 +23,8 @@ mod 動物の区画のreaderrordef;
 mod 動物の区画の内容def;
 #[path = "保存の形def/区画の内容def.rs"]
 mod 区画の内容def;
+#[path = "保存の形def/区画の内容の読み書きするバージョンdef.rs"]
+mod 区画の内容の読み書きするバージョンdef;
 #[path = "保存の形def/見出しの読み書きするバージョンdef.rs"]
 mod 見出しの読み書きするバージョンdef;
 #[path = "保存の形def/詰めたバージョンdef.rs"]
