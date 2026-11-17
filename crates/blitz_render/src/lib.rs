@@ -99,7 +99,7 @@ mod 残る線の集まりの番号def;
 #[path = "点光源の影.rs"]
 pub mod 点光源の影;
 #[path = "積むパスの名前.rs"]
-pub mod 積むパスの名前;
+pub(crate) mod 積むパスの名前;
 #[path = "立方体画像.rs"]
 pub mod 立方体画像;
 #[path = "粒子シェーダーdef.rs"]
