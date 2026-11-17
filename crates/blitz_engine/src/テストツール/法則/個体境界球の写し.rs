@@ -13,7 +13,7 @@ use crate::テストツール::可視判定test準備::単位球;
 use crate::個体境界球;
 
 fn 写す(平行移動: [f32; 3], 回転: [f32; 4], スケール: [f32; 3]) -> 個体境界球 {
-    let 回転 = クォータニオン::<ローカル, ワールド>::try_fromxyzw配列([回転[0], 回転[1], 回転[2], 回転[3]]).unwrap();
+    let 回転 = クォータニオン::<ローカル, ワールド>::try_fromxyzw配列(回転).unwrap();
     let 変換 = 変換::from_trs(位置::try_fromxyz配列(平行移動).unwrap(), 回転, 軸ごとの倍率::try_fromxyz配列(スケール).unwrap());
     個体境界球::try_from原型の境界球と変換(単位球(), 変換).unwrap()
 }
