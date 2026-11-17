@@ -16,7 +16,7 @@ pub(crate) enum 目印のreadError {
     名前が使えない(#[from] プロジェクトの名前の生成Error),
     #[error("プロジェクト.blitzproject の識別子が使えない: {0}")]
     識別子が使えない(#[from] プロジェクトの識別子の生成Error),
-    #[error("プロジェクト.blitzproject を読み込まなかった: {0}{}", 登録し直す案内(.0))]
+    #[error("プロジェクト.blitzproject を読み込まなかった: {}{}", .0, 登録し直す案内(.0))]
     バージョン不一致(#[from] 保存の形のバージョンの確認Error),
 }
 
