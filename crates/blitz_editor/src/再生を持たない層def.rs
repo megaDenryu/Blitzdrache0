@@ -58,7 +58,7 @@ impl 再生の層 for 再生を持たない層 {
         再生の選択肢Listを読み直した結果Result::続ける
     }
 
-    fn take前回の再生の選択肢をバージョン不一致で断った失敗(&mut self) -> Option<お知らせ欄へ出す失敗> {
+    fn take前回の再生の選択肢のバージョン不一致の失敗(&mut self) -> Option<お知らせ欄へ出す失敗> {
         None
     }
 

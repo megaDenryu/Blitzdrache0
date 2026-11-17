@@ -6,7 +6,7 @@ use super::目印のreadError;
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 目印の識別子の振り直しwriteError {
     #[error("識別子を振り直す目印を読めない: {0}")]
-    読めない(#[from] 目印のreadError),
+    目印のreadError(#[from] 目印のreadError),
     #[error("目印のJSONを書けない: {0}")]
     内容を書けない(#[from] serde_json::Error),
     #[error("目印を保存できない: {0}")]
