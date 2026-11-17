@@ -531,6 +531,7 @@ dependencies = [
  "blitz_dev_build_record",
  "blitz_display",
  "blitz_editor_core",
+ "blitz_editor_draw_bundle",
  "blitz_editor_gateway",
  "blitz_editor_view",
  "blitz_editor_web_core",
