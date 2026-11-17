@@ -6,13 +6,18 @@
 
 #[path = "実行時アセットディレクトリdef/replacement.rs"]
 mod replacement;
+#[path = "実行時アセットディレクトリdef/書き換えたファイルの控えdef.rs"]
+mod 書き換えたファイルの控えdef;
 #[path = "実行時アセットディレクトリdef/生成台帳の公開内容def.rs"]
 mod 生成台帳の公開内容def;
+#[path = "実行時アセットディレクトリdef/生成物の差し替えの控えdef.rs"]
+mod 生成物の差し替えの控えdef;
 
 use blitz_engine::{アセットID, 実行時アセットのパス, 実行時カタログのファイル, 実行時チャンク目録のファイル};
 use blitz_file::{ルートの生成Error, 名前の生成Error, 絶対ディレクトリパス, 絶対ファイルパス};
 
 pub(crate) use 生成台帳の公開内容def::生成台帳の公開内容;
+pub(crate) use 生成物の差し替えの控えdef::生成物の差し替えの控え;
 
 /// `--asset-root`が指す実行時アセットのディレクトリ。
 #[derive(Debug, Clone)]

@@ -17,6 +17,7 @@ mod 描画束の往復;
 use winit::window::Window;
 
 use blitz_engine::カメラ;
+use blitz_file::絶対ファイルパス;
 use blitz_math::メートル;
 
 use crate::error::起動Error;
@@ -85,7 +86,12 @@ impl 自己操作の配線 {
     }
 
     /// 決めた自己操作のうちシェーダーまたはアセットの書き換えを適用する。
-    pub(in crate::app) fn try_apply書き換え(&self, アクション: スモークアクション) -> Result<(), 起動Error> {
-        self.スモーク実行.as_ref().map_or(Ok(()), |実行| 実行.try_apply書き換え(アクション))
+    pub(in crate::app) fn try_apply書き換え(&mut self, アクション: スモークアクション) -> Result<(), 起動Error> {
+        self.スモーク実行.as_mut().map_or(Ok(()), |実行| 実行.try_apply書き換え(アクション))
+    }
+
+    /// 書き換えたファイルを書き換える前の内容へ戻す。スモーク実行を持たない起動は何も書き換えないため、何も戻さない。戻さなかったファイルを返す。
+    pub(in crate::app) fn try_書き換えを戻す(&mut self) -> Result<Vec<絶対ファイルパス>, 起動Error> {
+        self.スモーク実行.as_mut().map_or(Ok(Vec::new()), スモーク実行::try_書き換えを戻す)
     }
 }
