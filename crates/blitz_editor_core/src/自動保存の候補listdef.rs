@@ -2,8 +2,8 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::自動保存の候補def::自動保存の候補;
 use crate::自動保存Error;
+use crate::自動保存の候補def::自動保存の候補;
 
 /// 自動保存の候補Listとは、プロジェクトフォルダーの下で見つけた自動保存のファイルのうち、元の保存先を開くファイルの種類が登録されていて戻せるものの並びと、見つけたが戻せないと分かったものの並びと、読めずに飛ばした項目の数の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

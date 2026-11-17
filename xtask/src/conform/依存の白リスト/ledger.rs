@@ -155,10 +155,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 48] = [
             "thiserror",
         ],
     ), // モデル編集の道具の画面(層5)。形の層の一覧のパネルの木を SengenEgui で組み、モデル編集の道具のコアの操作コマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`)
-    ("blitz_shader_spirv", &[]),                                                                                                  // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
-    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                           // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
-    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]),       // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
-    ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                     // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
+    ("blitz_shader_spirv", &[]),                                                                                            // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
+    ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                     // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
+    ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
+    ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),               // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
     ("blitz_editor_draw_bundle", &["blitz_engine", "blitz_render", "blitz_scene_conversion", "thiserror"]),
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
@@ -293,7 +293,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 48] = [
             "blitz_design",
             "blitz_dev_build_record", // feature 試遊のときだけ入る任意の依存。開発中のビルドの記録の形と識別値を使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_display",
-            "blitz_editor_core",    // 開くファイルの履歴の上限の件数と、画面の自動テストの保存先を層3の型で作る
+            "blitz_editor_core", // 開くファイルの履歴の上限の件数と、画面の自動テストの保存先を層3の型で作る
             "blitz_editor_draw_bundle",
             "blitz_editor_gateway", // Web ゲートウェイを画面なしの起動で起動し、要求の届け先を実装して配線する
             "blitz_editor_view",

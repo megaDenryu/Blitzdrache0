@@ -174,6 +174,8 @@ mod 編集できるファイルdef;
 mod 編集ファイルの更新番号def;
 #[path = "自動で書き戻すファイルdef.rs"]
 mod 自動で書き戻すファイルdef;
+#[path = "自動保存errordef.rs"]
+mod 自動保存errordef;
 #[path = "自動保存のファイルdef.rs"]
 mod 自動保存のファイルdef;
 #[path = "自動保存のファイルと失敗の通知状態def.rs"]
@@ -184,8 +186,6 @@ mod 自動保存の使い方def;
 mod 自動保存の候補def;
 #[path = "自動保存の候補listdef.rs"]
 mod 自動保存の候補listdef;
-#[path = "自動保存errordef.rs"]
-mod 自動保存errordef;
 #[path = "自動保存の失敗の通知状態def.rs"]
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
@@ -286,9 +286,9 @@ pub use 種類の登録簿とプロジェクトフォルダーdef::種類の登�
 pub use 編集できるファイルdef::編集できるファイル;
 pub use 編集ファイルの更新番号def::編集ファイルの更新番号;
 pub use 自動で書き戻すファイルdef::自動で書き戻すファイル;
+pub use 自動保存errordef::自動保存Error;
 pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
-pub use 自動保存errordef::自動保存Error;
 pub use 自動保存の復旧def::自動保存の復旧;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
 pub use 読めなかった理由kinddef::読めなかった理由Kind;
