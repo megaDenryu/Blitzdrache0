@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_timeline::{クリップの区間の生成Error, クリップの番号, シグナルの番号, トラックの番号, 種類の名前の生成Error};
 
-/// タイムラインの検証Errorとは、保存の内容から読んだ値がタイムラインとして使えない理由のことである。番号は保存の内容での並びの位置(0から数える)である。
+/// タイムラインの確認Errorとは、保存の内容から読んだ値がタイムラインとして使えない理由のことである。番号は保存の内容での並びの位置(0から数える)である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum タイムラインの確認Error {
     /// トラックの種類の名前が空である。

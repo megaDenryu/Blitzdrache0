@@ -5,7 +5,7 @@ use blitz_editor_core::{保存の形の版の確認Error, 読めなかった理�
 
 use super::タイムラインの確認errordef::タイムラインの確認Error;
 
-/// タイムラインのreadErrorとは、保存の内容をタイムラインのファイルとして読めない理由のことである。JSON として読めない・版で断った・検証に落ちたの3つに分かれる。
+/// タイムラインのreadErrorとは、保存の内容をタイムラインのファイルとして読めない理由のことである。JSON として読めない・版で断った・確認に落ちたの3つに分かれる。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum タイムラインのreadError {
     /// JSON として読めない。UTF-8 でない保存の内容と、保存の形の欄に合わない保存の内容を含む。

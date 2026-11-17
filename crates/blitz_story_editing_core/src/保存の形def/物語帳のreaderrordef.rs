@@ -4,7 +4,7 @@ use blitz_editor_core::{保存の形の版の確認Error, 読めなかった理�
 
 use crate::物語帳の確認Error;
 
-/// 物語帳のreadErrorとは、保存の内容を物語帳として読めない理由のことである。RON として読めない・版で断った・検証に落ちたの3つに分かれる。
+/// 物語帳のreadErrorとは、保存の内容を物語帳として読めない理由のことである。RON として読めない・版で断った・確認に落ちたの3つに分かれる。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 物語帳のreadError {
     /// RON として読めない。UTF-8 でない保存の内容と、物語帳の欄の形に合わない保存の内容を含む。
