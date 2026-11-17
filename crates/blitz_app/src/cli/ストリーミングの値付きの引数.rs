@@ -1,4 +1,4 @@
-//! 固定経路とチャンク読込器の値付き引数を、型付きの起動設定へ反映する。
+//! ストリーミングの指定の値付き引数(固定経路・チャンク読込器・容量上限・先読み半径)を、型付きの起動設定へ反映する。
 
 use std::slice::Iter;
 
@@ -39,4 +39,23 @@ pub(super) fn try_apply読込引数(現在: チャンク読込設定, 引数: &m
         }
     };
     チャンク読込設定::try_new(ワーカー, 要求, 完了).map_err(|誤り| ストリーミングの指定の解析Error::チャンク読込設定不正(誤り.to_string()))
+}
+
+/// `--streaming-ram-limit` `--streaming-vram-limit`のバイト数を読む。予算は1バイト以上でなければ生成できないため0を拒否する。
+pub(super) fn try_ストリーミング上限引数を処理する(引数: &mut Iter<String>, 引数名: &str) -> Result<u64, ストリーミングの指定の解析Error> {
+    let 値 = try_次の値を読む(引数, 引数名, ストリーミングの指定の解析Error::ストリーミング上限不正)?;
+    let バイト数 = 値.parse::<u64>().map_err(|_| ストリーミングの指定の解析Error::ストリーミング上限不正(format!("{引数名}: {値}")))?;
+    if バイト数 == 0 {
+        return Err(ストリーミングの指定の解析Error::ストリーミング上限不正(format!("{引数名}は1以上でなければならない")));
+    }
+    Ok(バイト数)
+}
+
+pub(super) fn try_先読み半径引数を処理する(引数: &mut Iter<String>) -> Result<u8, ストリーミングの指定の解析Error> {
+    let 値 = try_次の値を読む(引数, "--streaming-preload-radius", ストリーミングの指定の解析Error::先読み半径不正)?;
+    let 半径 = 値.parse::<u8>().map_err(|_| ストリーミングの指定の解析Error::先読み半径不正(値.clone()))?;
+    if 半径 > 16 {
+        return Err(ストリーミングの指定の解析Error::先読み半径不正(format!("上限16を超える: {半径}")));
+    }
+    Ok(半径)
 }
