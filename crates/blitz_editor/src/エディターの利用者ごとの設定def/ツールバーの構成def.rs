@@ -79,7 +79,7 @@ fn try_read構成(パス: &絶対ファイルパス) -> Result<Option<ツール�
         Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(エラー) => return Err(ツールバーの構成のreadError::ファイルを読めなかった(エラー)),
     };
-    let 形: 保存の形 = 保存の形のバージョンの欄::try_読む(読み書きするバージョン, &内容)?;
+    let 形: 保存の形 = 保存の形のバージョンの欄::try_読む::<保存の形, ツールバーの構成のreadError>(読み書きするバージョン, &内容)?;
     let 読んだ = ツールバーの構成::from保存キーlist(形.保存キー.iter().map(String::as_str));
     let 知らない保存キー: Vec<&str> = 読んだ.iter知らない保存キー().collect();
     if !知らない保存キー.is_empty() {
