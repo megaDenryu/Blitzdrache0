@@ -58,7 +58,7 @@ fn find行単位の違反(ソース群: &走査したソース群, 行を選ぶ:
     ソース群
         .ソース一覧()
         .iter()
-        .flat_map(|(パス, 行一覧)| 行を選ぶ(パス, 行一覧).into_iter().map(move |行番号| 違反::行単位(パス.clone(), 行番号, 説明.to_string())))
+        .flat_map(|ソース| 行を選ぶ(ソース.パス(), ソース.行list()).into_iter().map(move |行番号| 違反::行単位(ソース.パス().to_path_buf(), 行番号, 説明.to_string())))
         .collect()
 }
 

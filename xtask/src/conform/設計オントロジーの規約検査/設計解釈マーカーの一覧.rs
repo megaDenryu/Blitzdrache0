@@ -4,7 +4,7 @@
 //! 関数の役割(`M射影関数`・`M解釈関数`・`M状態遷移関数` など。全部は `_doc/設計/設計オントロジー.md` 第3節が並べる)は境界付きの newtype であってトレイトのマーカーではないため、この一覧に現れない。
 
 /// 設計解釈マーカーの一覧。`blitz_design` の `設計解釈マーカー.rs` が宣言するマーカーのうち、検査が照合するものを並べる。選択肢の名前はマーカーの名前をそのまま写す。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum 設計解釈マーカー {
     M不変Data,
     M共有される不変Data,

@@ -35,8 +35,8 @@ pub(super) fn find標準の外から持ち込まれた共有の指し先の名�
     ソース群
         .ソース一覧()
         .iter()
-        .filter(|(パス, _)| 対象のクレートset.contains(クレート名(パス)))
-        .flat_map(|(パス, 行一覧)| 標準の外から名前を持ち込む行一覧(行一覧).into_iter().map(move |(行番号, 説明)| 違反::行単位(パス.clone(), 行番号, 説明.to_string())))
+        .filter(|ソース| 対象のクレートset.contains(クレート名(ソース.パス())))
+        .flat_map(|ソース| 標準の外から名前を持ち込む行一覧(ソース.行list()).into_iter().map(move |(行番号, 説明)| 違反::行単位(ソース.パス().to_path_buf(), 行番号, 説明.to_string())))
         .collect()
 }
 

@@ -12,11 +12,12 @@ use std::path::{Path, PathBuf};
 use super::super::モジュールパスdef::モジュールパス;
 use super::super::モジュールパスdef::囲むモジュール::行の字句位置;
 use super::super::モジュールパスdef::在るモジュールの一覧::在るモジュールSet;
+use super::super::走査したソース群def::走査したソース;
 use super::型名ごとの定義の位置mapdef::{型名ごとの定義の位置Map, 定義の行の位置};
 use super::{型の在り処の問い, 定義ブロックの結果};
 
 pub struct 定義の探索の材料 {
-    ソース一覧: Vec<(PathBuf, Vec<String>)>,
+    ソース一覧: Vec<走査したソース>,
     字句位置の一覧: Vec<Vec<行の字句位置>>,                    // ソース一覧と同じ並びの、ファイルごとの行ごとの字句位置
     ファイルのモジュール一覧: Vec<モジュールパス>,             // ソース一覧と同じ並びの、ファイルから推定したモジュールパス
     パスごとのファイルの添字map: HashMap<PathBuf, Vec<usize>>, // 同じパスが複数あれば添字は昇順に並ぶ
@@ -35,15 +36,15 @@ pub struct 走査したファイル<'a> {
 
 impl 定義の探索の材料 {
     /// 走査したソースの一覧から、行ごとの字句位置の一覧と在るモジュールの一覧などを1度だけ組んで持つ。
-    pub fn new(ソース一覧: Vec<(PathBuf, Vec<String>)>) -> Self {
+    pub fn new(ソース一覧: Vec<走査したソース>) -> Self {
         let 在るモジュール一覧 = 在るモジュールSet::fromソース一覧(&ソース一覧);
-        let ファイルのモジュール一覧: Vec<モジュールパス> = ソース一覧.iter().map(|(パス, _)| モジュールパス::fromファイルのパス(パス)).collect();
-        let 字句位置の一覧 = ソース一覧.iter().zip(&ファイルのモジュール一覧).map(|((_, 行一覧), モジュール)| モジュール.行ごとの字句位置一覧(行一覧)).collect();
+        let ファイルのモジュール一覧: Vec<モジュールパス> = ソース一覧.iter().map(|ソース| モジュールパス::fromファイルのパス(ソース.パス())).collect();
+        let 字句位置の一覧 = ソース一覧.iter().zip(&ファイルのモジュール一覧).map(|(ソース, モジュール)| モジュール.行ごとの字句位置一覧(ソース.行list())).collect();
         let mut パスごとのファイルの添字map: HashMap<PathBuf, Vec<usize>> = HashMap::new();
-        for (添字, (パス, _)) in ソース一覧.iter().enumerate() {
-            パスごとのファイルの添字map.entry(パス.clone()).or_default().push(添字);
+        for (添字, ソース) in ソース一覧.iter().enumerate() {
+            パスごとのファイルの添字map.entry(ソース.パス().to_path_buf()).or_default().push(添字);
         }
-        let 型名ごとの定義の位置map = 型名ごとの定義の位置Map::fromソース一覧(ソース一覧.iter().map(|(_, 行一覧)| 行一覧.as_slice()));
+        let 型名ごとの定義の位置map = 型名ごとの定義の位置Map::fromソース一覧(ソース一覧.iter().map(走査したソース::行list));
         Self {
             ソース一覧,
             字句位置の一覧,
@@ -55,7 +56,7 @@ impl 定義の探索の材料 {
     }
 
     /// 走査したソースのパスとコードだけの行の一覧。
-    pub fn ソース一覧(&self) -> &[(PathBuf, Vec<String>)] {
+    pub fn ソース一覧(&self) -> &[走査したソース] {
         &self.ソース一覧
     }
 
@@ -82,10 +83,10 @@ impl 定義の探索の材料 {
 
     /// ファイルの添字が指す走査したファイル。添字は構築時に組んだ表から得たものだけを渡す。
     pub(super) fn 添字のファイル(&self, 添字: usize) -> 走査したファイル<'_> {
-        let (パス, 行一覧) = &self.ソース一覧[添字];
+        let ソース = &self.ソース一覧[添字];
         走査したファイル {
-            パス,
-            行一覧,
+            パス: ソース.パス(),
+            行一覧: ソース.行list(),
             字句位置一覧: &self.字句位置の一覧[添字],
             モジュール: &self.ファイルのモジュール一覧[添字],
         }

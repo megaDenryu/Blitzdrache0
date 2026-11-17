@@ -13,18 +13,18 @@ use super::走査したソース群def::走査したソース群;
 
 pub(super) fn findコマンドが列挙型でない違反(ソース群: &走査したソース群) -> Vec<違反> {
     let 型list = ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommand);
-    find型種別を満たさない型の違反(ソース群, Rust型Kind::Enum, 型list)
+    find型種別を満たさない型の違反(ソース群, Rust型Kind::Enum, 型list.iter())
 }
 
 pub(super) fn find規則が構造体でない違反(ソース群: &走査したソース群) -> Vec<違反> {
     let 型list = ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MStateMachineReadOnlyInput);
-    find型種別を満たさない型の違反(ソース群, Rust型Kind::Struct, 型list)
+    find型種別を満たさない型の違反(ソース群, Rust型Kind::Struct, 型list.iter())
 }
 
 /// `MResult` を実装する型が `enum` であること(結果は排他的な帰結を表す判別型であり、結果の値を束ねた `struct` は `MResult` になれない)。
 /// 正本 `blitz_design` の `設計解釈マーカー.rs` が持つ完全に修飾した `std::result::Result` への包括の実装だけを定義をたどらない特例として飛ばし、他の実装は対象の型名が `Result` でも定義をたどる。`enum` が処理の帰結を表しているかという意味の法則はここでは判定しない。
 pub(super) fn find結果が列挙型でない違反(ソース群: &走査したソース群) -> Vec<違反> {
-    let 型list = ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MResult).into_iter().filter(|型| !型.正本の標準resultへの包括の実装か()).collect();
+    let 型list = ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MResult).iter().filter(|型| !型.正本の標準resultへの包括の実装か());
     find型種別を満たさない型の違反(ソース群, Rust型Kind::Enum, 型list)
 }
 
@@ -33,11 +33,11 @@ pub(super) fn find結果が列挙型でない違反(ソース群: &走査した�
 pub(super) fn find参照か内部可変性を持つ純粋データの違反(ソース群: &走査したソース群) -> Vec<違反> {
     let mut 違反list = Vec::new();
     for 型 in ソース群.純粋データ規約の対象一覧() {
-        if let Some(違反) = find型の定義を特定できない違反(ソース群, &型) {
+        if let Some(違反) = find型の定義を特定できない違反(ソース群, 型) {
             違反list.push(違反);
             continue;
         }
-        for 説明 in 純粋データの規約の説明list(ソース群, &型) {
+        for 説明 in 純粋データの規約の説明list(ソース群, 型) {
             違反list.push(型.to違反(説明));
         }
     }
@@ -53,14 +53,14 @@ fn 純粋データの規約の説明list(ソース群: &走査したソース群
 }
 
 // 型一覧を引数で受けるのは、`MResult` が正本の包括の実装を除いた一覧を渡すためである。
-fn find型種別を満たさない型の違反(ソース群: &走査したソース群, 種別: Rust型Kind, 型list: Vec<設計解釈マーカーの実装>) -> Vec<違反> {
+fn find型種別を満たさない型の違反<'a>(ソース群: &走査したソース群, 種別: Rust型Kind, 型list: impl IntoIterator<Item = &'a 設計解釈マーカーの実装>) -> Vec<違反> {
     let mut 違反list = Vec::new();
     for 型 in 型list {
-        if let Some(違反) = find型の定義を特定できない違反(ソース群, &型) {
+        if let Some(違反) = find型の定義を特定できない違反(ソース群, 型) {
             違反list.push(違反);
             continue;
         }
-        if !ソース群.型種別を満たしているか(種別, &型) {
+        if !ソース群.型種別を満たしているか(種別, 型) {
             違反list.push(型.to違反(format!("は {} 定義が必要です", 種別.キーワード())));
         }
     }

@@ -15,7 +15,7 @@ use super::super::走査した原文の一覧::走査した原文List;
 use super::マーカーの実装の配置::find定義のファイルの外にある実装の警告;
 use super::モジュール構造の表明::モジュール構造の一致検査;
 use super::検査のlist::find全検査の違反;
-use super::走査したソース群def::走査したソース群;
+use super::走査したソース群def::{走査したソース, 走査したソース群};
 use crate::ファイルの走査;
 
 /// Graphiteの生成物から外す警告の名前。報告の行がこの名前で外した検査を名乗る。
@@ -42,7 +42,7 @@ pub(crate) fn 原文一覧を検査する(原文一覧: Vec<(PathBuf, String)>) 
     let mut ソース一覧 = Vec::new();
     for (パス, 内容) in 原文一覧.並び() {
         モジュール構造の違反list.extend(モジュール構造の一致検査::new(パス.to_path_buf(), 内容).違反一覧());
-        ソース一覧.push((パス.to_path_buf(), コードだけの行一覧(内容)));
+        ソース一覧.push(走査したソース::fromパスと行list(パス.to_path_buf(), コードだけの行一覧(内容)));
     }
     let ソース群 = 走査したソース群::new(ソース一覧);
     let mut 警告list = find定義のファイルの外にある実装の警告(&ソース群);

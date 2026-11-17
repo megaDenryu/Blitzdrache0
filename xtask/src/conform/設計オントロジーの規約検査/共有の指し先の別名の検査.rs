@@ -32,8 +32,8 @@ pub(super) fn find別名にされた共有の指し先の違反(ソース群: &�
     ソース群
         .ソース一覧()
         .iter()
-        .filter(|(パス, _)| 対象のクレートset.contains(クレート名(パス)))
-        .flat_map(|(パス, 行一覧)| 共有の指し先の別名の行一覧(行一覧).into_iter().map(move |行番号| 違反::行単位(パス.clone(), 行番号, 別名の説明.to_string())))
+        .filter(|ソース| 対象のクレートset.contains(クレート名(ソース.パス())))
+        .flat_map(|ソース| 共有の指し先の別名の行一覧(ソース.行list()).into_iter().map(move |行番号| 違反::行単位(ソース.パス().to_path_buf(), 行番号, 別名の説明.to_string())))
         .collect()
 }
 
