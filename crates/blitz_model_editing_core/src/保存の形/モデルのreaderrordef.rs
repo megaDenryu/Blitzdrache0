@@ -5,9 +5,9 @@ use blitz_editor_core::{保存の形の版の確認Error, 読めなかった理�
 
 use super::モデルの値の確認errordef::モデルの値の確認Error;
 
-/// モデルの読み込みErrorとは、保存の内容をモデルのファイルとして読めない理由のことである。JSON として読めない・版で断った・値の確認に落ちたの3つに分かれる。
+/// モデルのreadErrorとは、保存の内容をモデルのファイルとして読めない理由のことである。JSON として読めない・版で断った・値の確認に落ちたの3つに分かれる。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
-pub enum モデルの読み込みError {
+pub enum モデルのreadError {
     /// JSON として読めない。UTF-8 でない保存の内容と、保存の形の欄に合わない保存の内容を含む。
     #[error("JSON として読めない: {説明}")]
     JSONとして読めない {
@@ -22,10 +22,10 @@ pub enum モデルの読み込みError {
     値の確認に落ちた(#[from] モデルの値の確認Error),
 }
 
-impl M不変Data for モデルの読み込みError {}
-impl MValueObject for モデルの読み込みError {}
+impl M不変Data for モデルのreadError {}
+impl MValueObject for モデルのreadError {}
 
-impl 読めなかった理由を判定できる for モデルの読み込みError {
+impl 読めなかった理由を判定できる for モデルのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),

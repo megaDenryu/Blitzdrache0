@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の数値, 欄の番号, 欄の見出し};
 use blitz_math::メートル;
-use blitz_model_editing_core::{箱の寸法, 箱の寸法の材料};
+use blitz_model_editing_core::{箱の寸法, 箱の寸法Parameter};
 
 use crate::形の層の欄def::形の層の欄;
 use crate::欄の値の変換::{try_to箱の分割数, try_to長さ};
@@ -54,7 +54,7 @@ impl 箱の項目 {
 
     /// 確定した欄の値で、この項目だけを置き換えた箱の寸法。長さと分割数の範囲は、箱の寸法を作る口が検める。
     pub(crate) fn try_calc置き換えた寸法(self, 寸法: &箱の寸法, 新しい値: &欄の値) -> Result<箱の寸法, 欄の確定Error> {
-        let 材料 = 箱の寸法の材料::default()
+        let 材料 = 箱の寸法Parameter::default()
             .with幅(寸法.幅())
             .with奥行き(寸法.奥行き())
             .with高さ(寸法.高さ())

@@ -30,7 +30,7 @@ use crate::物語帳;
 pub use 物語帳の読み込みerrordef::物語帳の読み込みError;
 
 impl 保存できるファイル for 物語帳 {
-    type 保存の内容の読み込みError = 物語帳の読み込みError;
+    type 保存の内容のreadError = 物語帳の読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         物語帳素データ::from物語帳(self).to保存の内容()

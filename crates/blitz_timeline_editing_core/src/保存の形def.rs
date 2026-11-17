@@ -29,7 +29,7 @@ pub use タイムラインの検証errordef::タイムラインの検証Error;
 pub use タイムラインの読み込みerrordef::タイムラインの読み込みError;
 
 impl 保存できるファイル for タイムラインのファイル {
-    type 保存の内容の読み込みError = タイムラインの読み込みError;
+    type 保存の内容のreadError = タイムラインの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         タイムライン素データ::fromタイムライン(self.タイムライン()).to保存の内容()

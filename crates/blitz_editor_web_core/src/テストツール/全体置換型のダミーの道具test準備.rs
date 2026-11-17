@@ -53,7 +53,7 @@ impl 編集できるファイル for メモ {
         適用した結果::new(Self { 素データ: 確かめた適用 }, self.素データ, ())
     }
 
-    fn 取り消しの材料で戻す(self, 材料: メモの素データ) -> 戻した結果<Self> {
+    fn apply取り消しの材料(self, 材料: メモの素データ) -> 戻した結果<Self> {
         戻した結果::new(Self { 素データ: 材料 }, ())
     }
 }
@@ -69,7 +69,7 @@ impl 読めなかった理由を判定できる for メモの読み込みError {
 }
 
 impl 保存できるファイル for メモ {
-    type 保存の内容の読み込みError = メモの読み込みError;
+    type 保存の内容のreadError = メモの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(serde_json::to_vec(&self.素データ).unwrap())

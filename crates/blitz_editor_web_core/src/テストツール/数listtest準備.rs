@@ -57,7 +57,7 @@ impl 編集できるファイル for 数List {
         }
     }
 
-    fn 取り消しの材料で戻す(mut self, 材料: 数Listの戻し) -> 戻した結果<Self> {
+    fn apply取り消しの材料(mut self, 材料: 数Listの戻し) -> 戻した結果<Self> {
         match 材料 {
             数Listの戻し::末尾を除く => self.数list.truncate(self.数list.len().saturating_sub(1)),
             数Listの戻し::元の値へ戻す { 位置, 値 } => self.数list[位置] = 値,
@@ -77,7 +77,7 @@ impl 読めなかった理由を判定できる for 数Listの読み込みError 
 }
 
 impl 保存できるファイル for 数List {
-    type 保存の内容の読み込みError = 数Listの読み込みError;
+    type 保存の内容のreadError = 数Listの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(serde_json::to_vec(&self.数list).unwrap())

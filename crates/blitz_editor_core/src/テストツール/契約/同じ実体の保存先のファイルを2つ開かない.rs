@@ -30,7 +30,7 @@ impl 編集できるファイル for 空のファイル {
         適用した結果::new(self, (), ())
     }
 
-    fn 取り消しの材料で戻す(self, _材料: ()) -> 戻した結果<Self> {
+    fn apply取り消しの材料(self, _材料: ()) -> 戻した結果<Self> {
         戻した結果::new(self, ())
     }
 }
@@ -46,7 +46,7 @@ impl 読めなかった理由を判定できる for 失敗しない読み込みE
 }
 
 impl 保存できるファイル for 空のファイル {
-    type 保存の内容の読み込みError = 失敗しない読み込みError;
+    type 保存の内容のreadError = 失敗しない読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(Vec::new())

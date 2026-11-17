@@ -1,14 +1,14 @@
-//! 箱の寸法の材料: 箱の寸法を作る前の、長さを検めていない値の組。
+//! 箱の寸法Parameter: 箱の寸法を作る前の、長さを検めていない値の組。
 
 use blitz_design::{MParameter, MValueObject, M不変Data};
 use blitz_math::メートル;
 
 use crate::箱の分割数;
 
-/// 箱の寸法の材料とは、箱の寸法を作るために渡す、幅・奥行き・高さと軸ごとの分割数の組のことである。長さはまだ検めておらず、箱の寸法の生成で検める。分割数は、箱の分割数の型が1以上64以下を保証する。画面の欄の値を集めて作る。
+/// 箱の寸法Parameterとは、箱の寸法を作るために渡す、幅・奥行き・高さと軸ごとの分割数の組のことである。長さはまだ検めておらず、箱の寸法の生成で検める。分割数は、箱の分割数の型が1以上64以下を保証する。画面の欄の値を集めて作る。
 /// 既定の値は、幅・奥行き・高さが1メートルで、分割数が1である。`with〜` で1項目ずつ置き換える。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct 箱の寸法の材料 {
+pub struct 箱の寸法Parameter {
     幅: メートル,
     奥行き: メートル,
     高さ: メートル,
@@ -17,11 +17,11 @@ pub struct 箱の寸法の材料 {
     高さの分割数: 箱の分割数,
 }
 
-impl M不変Data for 箱の寸法の材料 {}
-impl MValueObject for 箱の寸法の材料 {}
-impl MParameter for 箱の寸法の材料 {}
+impl M不変Data for 箱の寸法Parameter {}
+impl MValueObject for 箱の寸法Parameter {}
+impl MParameter for 箱の寸法Parameter {}
 
-impl Default for 箱の寸法の材料 {
+impl Default for 箱の寸法Parameter {
     fn default() -> Self {
         let 一メートル = メートル::new(1.0);
         Self {
@@ -35,7 +35,7 @@ impl Default for 箱の寸法の材料 {
     }
 }
 
-impl 箱の寸法の材料 {
+impl 箱の寸法Parameter {
     /// 幅を置き換えた材料。
     #[must_use]
     pub fn with幅(self, 幅: メートル) -> Self {

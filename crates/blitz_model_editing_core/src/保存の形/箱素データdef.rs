@@ -4,7 +4,7 @@ use blitz_math::メートル;
 use serde::{Deserialize, Serialize};
 
 use super::モデルの値の確認Error;
-use crate::{箱の分割数, 箱の寸法, 箱の寸法の材料};
+use crate::{箱の分割数, 箱の寸法, 箱の寸法Parameter};
 
 #[derive(Serialize, Deserialize)]
 pub(super) struct 箱素データ {
@@ -30,7 +30,7 @@ impl 箱素データ {
 
     // 長さが有限か、分割数が箱の分割数の範囲の中か、長さが箱の寸法の範囲の中かを検めて、箱の寸法を作る。
     pub(super) fn try_into箱の寸法(self) -> Result<箱の寸法, モデルの値の確認Error> {
-        let 材料 = 箱の寸法の材料::default()
+        let 材料 = 箱の寸法Parameter::default()
             .with幅(メートル::try_new(self.幅)?)
             .with奥行き(メートル::try_new(self.奥行き)?)
             .with高さ(メートル::try_new(self.高さ)?)

@@ -8,7 +8,7 @@ use crate::世界のファイルの読み込みError;
 use crate::保存の形def::{保存の形の書き出し, 保存の形の読み取り};
 
 impl 保存できるファイル for 世界のファイル {
-    type 保存の内容の読み込みError = 世界のファイルの読み込みError;
+    type 保存の内容のreadError = 世界のファイルの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(保存の形の書き出し::世界のファイルを書く(self))

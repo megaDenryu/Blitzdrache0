@@ -32,7 +32,7 @@ impl<ファイル: 編集できるファイル> 適用したコマンドList<フ
         let mut 範囲の列 = Vec::with_capacity(self.0.len());
         let mut コマンドの列 = Vec::with_capacity(self.0.len());
         for 対 in self.0.into_iter().rev() {
-            let (戻したファイル, 変更の範囲) = 今のファイル.取り消しの材料で戻す(対.取り消しの材料).分解する();
+            let (戻したファイル, 変更の範囲) = 今のファイル.apply取り消しの材料(対.取り消しの材料).分解する();
             今のファイル = 戻したファイル;
             範囲の列.push(変更の範囲);
             コマンドの列.push(対.コマンド);

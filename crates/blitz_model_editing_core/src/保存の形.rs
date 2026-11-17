@@ -5,8 +5,8 @@
 
 #[path = "保存の形/モデルの値の確認errordef.rs"]
 mod モデルの値の確認errordef;
-#[path = "保存の形/モデルの読み込みerrordef.rs"]
-mod モデルの読み込みerrordef;
+#[path = "保存の形/モデルのreaderrordef.rs"]
+mod モデルのreaderrordef;
 #[path = "保存の形/モデル素データdef.rs"]
 mod モデル素データdef;
 #[path = "保存の形/元の形の層素データdef.rs"]
@@ -30,5 +30,5 @@ use 操作の層素データdef::操作の層素データ;
 use 箱素データdef::箱素データ;
 
 pub use モデルの値の確認errordef::モデルの値の確認Error;
-pub use モデルの読み込みerrordef::モデルの読み込みError;
+pub use モデルのreaderrordef::モデルのreadError;
 pub(crate) use モデル素データdef::モデル素データ;

@@ -6,7 +6,7 @@
 use blitz_editor_core::{保存の内容, 保存の形の版の番号, 読める保存の形の版の範囲};
 use serde::{Deserialize, Serialize};
 
-use super::{モデルの値の確認Error, モデルの読み込みError, 元の形の層素データ, 操作の層素データ};
+use super::{モデルの値の確認Error, モデルのreadError, 元の形の層素データ, 操作の層素データ};
 use crate::{層の積み重ね, 層の識別子};
 
 // このクレートが読める保存の形の版の範囲。版1だけであり、保存は常に最新の版で書く。
@@ -43,7 +43,7 @@ impl モデル素データ {
         }
     }
 
-    // 値を検めて積み重ねを作る。積み重ねを作る道は検めて作る口だけであり、不変条件を破る内容は断る。
+    // 値を検めて積み重ねを作る。積み重ねを作る手段は検めて作る関数だけであり、不変条件を破る内容は断る。
     pub(crate) fn try_into積み重ね(self) -> Result<層の積み重ね, モデルの値の確認Error> {
         let 元の形 = self.中身.元の形の層.try_into元の形の層()?;
         let 操作の層list = self.中身.操作の層list.into_iter().map(操作の層素データ::try_into操作の層).collect::<Result<Vec<_>, _>>()?;
@@ -60,13 +60,13 @@ impl モデル素データ {
         保存の内容::new(バイト列)
     }
 
-    pub(crate) fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, モデルの読み込みError> {
+    pub(crate) fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, モデルのreadError> {
         let 見出し: 版の見出し = serde_json::from_slice(バイト列).map_err(jsonとして読めない失敗)?;
         読める版.check読める版(保存の形の版の番号::new(見出し.版))?;
         serde_json::from_slice(バイト列).map_err(jsonとして読めない失敗)
     }
 }
 
-fn jsonとして読めない失敗(理由: serde_json::Error) -> モデルの読み込みError {
-    モデルの読み込みError::JSONとして読めない { 説明: 理由.to_string() }
+fn jsonとして読めない失敗(理由: serde_json::Error) -> モデルのreadError {
+    モデルのreadError::JSONとして読めない { 説明: 理由.to_string() }
 }

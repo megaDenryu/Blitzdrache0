@@ -18,7 +18,7 @@ impl MValueObject for 箱の頂点の位置 {}
 
 impl 箱の頂点の位置 {
     /// x・y・z の順の比から、箱の頂点の位置を作る。各軸の比は既約分数なので、0以上1以下である。
-    pub fn from三軸の比(x: 既約分数, y: 既約分数, z: 既約分数) -> Self {
+    pub fn from3軸の比(x: 既約分数, y: 既約分数, z: 既約分数) -> Self {
         Self { x, y, z }
     }
 

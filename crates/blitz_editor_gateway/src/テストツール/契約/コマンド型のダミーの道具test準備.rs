@@ -32,7 +32,7 @@ impl 編集できるファイル for 数List {
         適用した結果::new(self, (), ())
     }
 
-    fn 取り消しの材料で戻す(mut self, _材料: ()) -> 戻した結果<Self> {
+    fn apply取り消しの材料(mut self, _材料: ()) -> 戻した結果<Self> {
         self.数list.pop();
         戻した結果::new(self, ())
     }
@@ -49,7 +49,7 @@ impl 読めなかった理由を判定できる for 数Listの読み込みError 
 }
 
 impl 保存できるファイル for 数List {
-    type 保存の内容の読み込みError = 数Listの読み込みError;
+    type 保存の内容のreadError = 数Listの読み込みError;
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(serde_json::to_vec(&self.数list).unwrap())
