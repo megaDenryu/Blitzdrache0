@@ -8,10 +8,10 @@
 mod クリップ素データdef;
 #[path = "保存の形def/シグナル素データdef.rs"]
 mod シグナル素データdef;
-#[path = "保存の形def/タイムラインの検証errordef.rs"]
-mod タイムラインの検証errordef;
 #[path = "保存の形def/タイムラインのreaderrordef.rs"]
 mod タイムラインのreaderrordef;
+#[path = "保存の形def/タイムラインの検証errordef.rs"]
+mod タイムラインの検証errordef;
 #[path = "保存の形def/タイムライン素データdef.rs"]
 mod タイムライン素データdef;
 #[path = "保存の形def/トラック素データdef.rs"]
@@ -25,8 +25,8 @@ use トラック素データdef::トラック素データ;
 
 use crate::タイムラインのファイル;
 
-pub use タイムラインの検証errordef::タイムラインの検証Error;
 pub use タイムラインのreaderrordef::タイムラインのreadError;
+pub use タイムラインの検証errordef::タイムラインの検証Error;
 
 impl 保存できるファイル for タイムラインのファイル {
     type 保存の内容のreadError = タイムラインのreadError;

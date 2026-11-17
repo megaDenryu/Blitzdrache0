@@ -3,7 +3,7 @@
 use crate::テストの一時ファイルのパスの宣言::テストの一時ファイルのパス;
 use crate::テストツール::高さ場の問い合わせtest準備::calc検査用の高さ場;
 use crate::高さ場::try_高さ場を実行時形式へ格納する;
-use crate::高さ場::{世界の高さ場の安定IDの文字列, 高さ場の読み取り器, 高さ場のreadError};
+use crate::高さ場::{世界の高さ場の安定IDの文字列, 高さ場のreadError, 高さ場の読み取り器};
 use crate::{アセットID, カタログ};
 
 #[test]

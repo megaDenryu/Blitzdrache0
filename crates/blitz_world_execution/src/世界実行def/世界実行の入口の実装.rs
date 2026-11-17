@@ -21,7 +21,7 @@ use std::time::Duration;
 
 use blitz_engine::{
     カタログ,
-    高さ場::{高さ場の読み取り器, 高さ場のreadError},
+    高さ場::{高さ場のreadError, 高さ場の読み取り器},
 };
 use blitz_game::確定済みの操作入力;
 use blitz_math::{ラジアン, 大域ワールド位置, 秒};

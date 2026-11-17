@@ -4,7 +4,7 @@
 use blitz_editor_core::{保存できるファイル, 保存の内容};
 
 use crate::保存の形::モデル素データ;
-use crate::{モデルのファイル, モデルのreadError};
+use crate::{モデルのreadError, モデルのファイル};
 
 impl 保存できるファイル for モデルのファイル {
     type 保存の内容のreadError = モデルのreadError;

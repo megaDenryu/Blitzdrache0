@@ -3,10 +3,10 @@
 //! 保存の形の素データはこのクレートの中に閉じ、通信に使わない。読むときは、値を検めて層の積み重ねを作る。読めない理由は、JSON として読めない・版で断った・値の確認に落ちたの3つを、型付きの `モデルのreadError` で分ける。
 //! 参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md` の判断A1・A7。
 
-#[path = "保存の形/モデルの値の確認errordef.rs"]
-mod モデルの値の確認errordef;
 #[path = "保存の形/モデルのreaderrordef.rs"]
 mod モデルのreaderrordef;
+#[path = "保存の形/モデルの値の確認errordef.rs"]
+mod モデルの値の確認errordef;
 #[path = "保存の形/モデル素データdef.rs"]
 mod モデル素データdef;
 #[path = "保存の形/元の形の層素データdef.rs"]
@@ -29,6 +29,6 @@ use 操作の層の中身素データdef::操作の層の中身素データ;
 use 操作の層素データdef::操作の層素データ;
 use 箱素データdef::箱素データ;
 
-pub use モデルの値の確認errordef::モデルの値の確認Error;
 pub use モデルのreaderrordef::モデルのreadError;
+pub use モデルの値の確認errordef::モデルの値の確認Error;
 pub(crate) use モデル素データdef::モデル素データ;

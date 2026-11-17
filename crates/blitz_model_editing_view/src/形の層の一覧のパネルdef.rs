@@ -51,7 +51,7 @@ impl 形の層の一覧のパネル {
             return self.clone();
         }
         Self {
-            選んだ層: 選んだ層,
+            選んだ層,
             確定前: 確定前の欄の変更::default(),
             ..self.clone()
         }

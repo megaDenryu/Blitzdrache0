@@ -5,14 +5,14 @@
 //! ギズモを守るテストは、投影を作れるのが層5より上であり、このクレートでは動かせないため、層5(`blitz_chunk_editing_view/src/テストツール/法則/`)と層6(`blitz_editor/src/テストツール/仕様/ギズモ.rs`)に残る。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「ギズモ」。
 
-#[path = "ギズモ/ギズモの操作開始状態def.rs"]
-mod ギズモの操作開始状態def;
 #[path = "ギズモ/ギズモの原点と取っ手の長さdef.rs"]
 mod ギズモの原点と取っ手の長さdef;
 #[path = "ギズモ/ギズモの取っ手def.rs"]
 mod ギズモの取っ手def;
 #[path = "ギズモ/ギズモの図形def.rs"]
 mod ギズモの図形def;
+#[path = "ギズモ/ギズモの操作開始状態def.rs"]
+mod ギズモの操作開始状態def;
 #[path = "ギズモ/ギズモの移りdef.rs"]
 mod ギズモの移りdef;
 #[path = "ギズモ/ギズモの線def.rs"]
@@ -20,10 +20,10 @@ mod ギズモの線def;
 #[path = "ギズモ/画素の折れ線def.rs"]
 mod 画素の折れ線def;
 
-pub use ギズモの操作開始状態def::ギズモの操作開始状態;
 pub use ギズモの原点と取っ手の長さdef::ギズモの原点と取っ手の長さ;
 pub use ギズモの取っ手def::ギズモの取っ手;
 pub use ギズモの図形def::ギズモの図形;
+pub use ギズモの操作開始状態def::ギズモの操作開始状態;
 pub use ギズモの移りdef::ギズモの移り;
 pub use ギズモの線def::ギズモの線;
 pub use 画素の折れ線def::画素の折れ線;

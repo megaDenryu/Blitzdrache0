@@ -7,7 +7,7 @@ mod distant;
 
 pub(crate) use distant::try_遠景を読み込んで変換する;
 
-use blitz_engine::{アセットID, カタログ, シーンデータ, チャンク座標, 実行時シーンのファイル, 実行時シーンのreadError};
+use blitz_engine::{アセットID, カタログ, シーンデータ, チャンク座標, 実行時シーンのreadError, 実行時シーンのファイル};
 
 use crate::動いている世界Error;
 use blitz_render::描画束の中の対象;

@@ -33,11 +33,7 @@ impl 配置情報の欄のパネル {
     /// 欄の並びを、層6が作り直した並びへ替えた値。対象が替わったなら確定前の値を捨て、同じ物なら残す。
     #[must_use]
     pub fn with欄の並び(&self, 欄の並び: Arc<配置情報の欄List>) -> Self {
-        let 確定前 = if 欄の並び.対象() == self.欄list.対象() {
-            self.確定前.clone()
-        } else {
-            確定前の欄の変更::default()
-        };
+        let 確定前 = if 欄の並び.対象() == self.欄list.対象() { self.確定前.clone() } else { 確定前の欄の変更::default() };
         Self { 欄list: 欄の並び, 確定前 }
     }
 

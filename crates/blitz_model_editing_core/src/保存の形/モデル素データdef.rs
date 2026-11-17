@@ -6,7 +6,7 @@
 use blitz_editor_core::{保存の内容, 保存の形の版の番号, 読める保存の形の版の範囲};
 use serde::{Deserialize, Serialize};
 
-use super::{モデルの値の確認Error, モデルのreadError, 元の形の層素データ, 操作の層素データ};
+use super::{モデルのreadError, モデルの値の確認Error, 元の形の層素データ, 操作の層素データ};
 use crate::{層の積み重ね, 層の識別子};
 
 // このクレートが読める保存の形の版の範囲。版1だけであり、保存は常に最新の版で書く。

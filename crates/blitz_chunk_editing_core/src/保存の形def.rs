@@ -19,10 +19,10 @@ mod 保存の内容の読み進めdef;
 mod 保存の形の版def;
 #[path = "保存の形def/保存の形の読み取りdef.rs"]
 mod 保存の形の読み取りdef;
-#[path = "保存の形def/動物の区画の内容def.rs"]
-mod 動物の区画の内容def;
 #[path = "保存の形def/動物の区画のreaderrordef.rs"]
 mod 動物の区画のreaderrordef;
+#[path = "保存の形def/動物の区画の内容def.rs"]
+mod 動物の区画の内容def;
 #[path = "保存の形def/区画の内容def.rs"]
 mod 区画の内容def;
 #[path = "保存の形def/区画の内容の版def.rs"]

@@ -7,7 +7,7 @@ use blitz_editor_core::{保存の内容, 保存の形の版の番号, 読める�
 use blitz_timeline::{タイムライン, トラックの番号};
 use serde::{Deserialize, Serialize};
 
-use super::{タイムラインの検証Error, タイムラインのreadError, トラック素データ};
+use super::{タイムラインのreadError, タイムラインの検証Error, トラック素データ};
 
 // このクレートが読める保存の形の版の範囲。保存は常に最新の版で書く。
 const 読める版: 読める保存の形の版の範囲 = 読める保存の形の版の範囲::new(保存の形の版の番号::new(1), 保存の形の版の番号::new(1));

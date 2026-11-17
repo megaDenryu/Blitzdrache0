@@ -4,7 +4,7 @@
 
 use blitz_editor_core::{保存できるファイル, 保存の内容};
 
-use crate::{物語帳, 物語帳の検証Error, 物語帳のreadError};
+use crate::{物語帳, 物語帳のreadError, 物語帳の検証Error};
 
 // 読めない保存の内容の見本。どの理由になるべきかを、理由の型で確かめる関数で持つ。
 struct 読めない見本 {

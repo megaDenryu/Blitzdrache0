@@ -10,8 +10,8 @@ use super::地表の面の問い合わせ結果def::地表の面の問い合わ�
 use super::地表高さの問い合わせ結果def::地表高さの問い合わせ結果;
 use super::掃引したカプセルが最初に触れる地表の問い合わせ結果def::掃引したカプセルが最初に触れる地表の問い合わせ結果;
 use super::線分が最初に当たる地表の問い合わせ結果def::線分が最初に当たる地表の問い合わせ結果;
-use super::高さ場の安定id::世界の高さ場の安定IDの文字列;
 use super::高さ場のreaderrordef::高さ場のreadError;
+use super::高さ場の安定id::世界の高さ場の安定IDの文字列;
 use crate::asset::{try_実行時形式から高さ場を読む, アセットID, カタログ, 実行時形式のファイル};
 
 #[derive(Debug, Clone, PartialEq)]

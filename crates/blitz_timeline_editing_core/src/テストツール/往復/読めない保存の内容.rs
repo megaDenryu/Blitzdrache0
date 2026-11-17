@@ -5,7 +5,7 @@
 
 use blitz_editor_core::{保存できるファイル, 保存の内容};
 
-use crate::{タイムラインのファイル, タイムラインの検証Error, タイムラインのreadError};
+use crate::{タイムラインのreadError, タイムラインのファイル, タイムラインの検証Error};
 
 fn 読む(本文: &str) -> Result<タイムラインのファイル, タイムラインのreadError> {
     タイムラインのファイル::try_from保存の内容(&保存の内容::new(本文.as_bytes().to_vec()))

@@ -2,7 +2,7 @@
 
 use std::collections::HashSet;
 
-use super::{建物外形カタログ, 建物外形カタログの現在の形式版, 建物外形カタログreadError, 建物外形定義};
+use super::{建物外形カタログ, 建物外形カタログreadError, 建物外形カタログの現在の形式版, 建物外形定義};
 
 impl 建物外形カタログ {
     pub(super) fn check(&self) -> Result<(), 建物外形カタログreadError> {

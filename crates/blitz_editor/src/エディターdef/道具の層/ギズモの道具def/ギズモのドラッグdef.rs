@@ -4,7 +4,7 @@
 
 use blitz_chunk_editing_core::{世界のファイル, 世界のファイルCommand, 選んでいる配置情報のTransform, 配置情報のコマンドの生成Error};
 use blitz_chunk_editing_view::ギズモで動かせる選んでいる配置情報のTransform;
-use blitz_editor_view::{ギズモの操作開始状態, ギズモの取っ手, ギズモの図形, シーンビューの番号, 視線の光線};
+use blitz_editor_view::{ギズモの取っ手, ギズモの図形, ギズモの操作開始状態, シーンビューの番号, 視線の光線};
 
 /// ギズモのドラッグとは、つかんだシーンビューの番号と、ギズモの操作開始状態と、つかんだ時点のTransformと、動かした今のTransformの組のことである。
 pub(crate) struct ギズモのドラッグ {
@@ -16,7 +16,9 @@ pub(crate) struct ギズモのドラッグ {
 
 impl ギズモのドラッグ {
     /// つかんだシーンビューと取っ手と、その時点の図形とつかんだときの光線とTransformから作る。つかんだ光線が軸の直線か輪の面と平行に近く、操作開始状態の基準が決まらなければ無い。
-    pub(crate) fn fromつかんだ取っ手と光線(番号: シーンビューの番号, 取っ手: ギズモの取っ手, 図形: &ギズモの図形, つかんだ光線: &視線の光線, transform: 選んでいる配置情報のTransform) -> Option<Self> {
+    pub(crate) fn fromつかんだ取っ手と光線(
+        番号: シーンビューの番号, 取っ手: ギズモの取っ手, 図形: &ギズモの図形, つかんだ光線: &視線の光線, transform: 選んでいる配置情報のTransform
+    ) -> Option<Self> {
         Some(Self {
             番号,
             操作開始状態: ギズモの操作開始状態::try_new(取っ手, 図形, つかんだ光線)?,

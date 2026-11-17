@@ -2,9 +2,9 @@
 //! 光線が取っ手の軸か輪の面と平行なときはギズモの取っ手をつかめないという法則。つかんだ後の移りは`ギズモのつかみ.rs`が見る。
 
 use blitz_editor_core::座標軸;
-use blitz_editor_view::{ギズモの操作開始状態, ギズモの取っ手, ギズモの操作Kind};
+use blitz_editor_view::{ギズモの取っ手, ギズモの操作Kind, ギズモの操作開始状態};
 
-use super::ギズモtest準備::{世界の点, 原点のギズモの図形を作る, 平行投影, calc点を通る光線};
+use super::ギズモtest準備::{calc点を通る光線, 世界の点, 原点のギズモの図形を作る, 平行投影};
 use crate::シーンビューの投影;
 
 struct つかめるかの見本 {
