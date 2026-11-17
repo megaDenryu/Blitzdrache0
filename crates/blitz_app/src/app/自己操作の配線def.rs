@@ -17,8 +17,8 @@ mod 描画束の往復;
 use winit::window::Window;
 
 use blitz_engine::カメラ;
+use blitz_math::メートル;
 
-use crate::cli::起動設定;
 use crate::error::起動Error;
 use crate::smoke::平行投影の完全な描き方の計画::平行投影の自動テストの世界;
 use crate::smoke::{スモークアクション, スモーク実行, 書き換えの適用の待ち合わせ};
@@ -31,10 +31,11 @@ pub(in crate::app) struct 自己操作の配線 {
 }
 
 impl 自己操作の配線 {
-    pub(in crate::app) fn from起動設定(設定: &起動設定) -> Self {
+    /// `--frames`か`--smoke`で起動したときだけスモーク実行を受け取り、`--lod-probe-step`を指定したときだけ探査の刻みを受け取る。
+    pub(in crate::app) fn new(スモーク実行: Option<スモーク実行>, 個体詳細段探査刻み: Option<メートル>) -> Self {
         Self {
-            スモーク実行: スモーク実行::try_from起動設定(設定),
-            個体詳細段探査: 個体詳細段探査::new(設定.個体詳細段探査刻み),
+            スモーク実行,
+            個体詳細段探査: 個体詳細段探査::new(個体詳細段探査刻み),
         }
     }
 
