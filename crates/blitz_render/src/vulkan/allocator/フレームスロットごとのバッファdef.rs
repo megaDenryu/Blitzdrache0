@@ -33,21 +33,30 @@ impl フレームスロットごとのバッファ {
         self.一覧[描画完了を待ち終えたスロット.添字().配列添字()].try_ホスト可視の中身を書き換える(device, データ)
     }
 
-    pub(crate) fn try_スロットの一部を書き換える(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 開始位置: usize, データ: &[u8]) -> Result<(), レンダラーError> {
+    pub(crate) fn try_スロットの一部を書き換える(
+        &self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 開始位置: usize, データ: &[u8]
+    ) -> Result<(), レンダラーError> {
         self.一覧[描画完了を待ち終えたスロット.添字().配列添字()].try_ホスト可視の一部を書き換える(device, 開始位置, データ)
     }
 
-    pub(crate) fn try_スロットのバッファへ32ビット整数列を書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 値一覧: &[u32]) -> Result<(), レンダラーError> {
+    pub(crate) fn try_スロットのバッファへ32ビット整数列を書き込む(
+        &self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 値一覧: &[u32]
+    ) -> Result<(), レンダラーError> {
         self.一覧[描画完了を待ち終えたスロット.添字().配列添字()].try_ホスト可視の先頭へ32ビット整数列を書き込む(device, 値一覧)
     }
 
     pub(crate) fn try_スロットのバッファへ32ビット実数列を書き込む<const 成分数: usize>(
-        &self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 値一覧: &[[f32; 成分数]]
+        &self,
+        device: &ash::Device,
+        描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
+        値一覧: &[[f32; 成分数]],
     ) -> Result<(), レンダラーError> {
         self.一覧[描画完了を待ち終えたスロット.添字().配列添字()].try_ホスト可視の先頭へ32ビット実数列を書き込む(device, 値一覧)
     }
 
-    pub(crate) fn try_スロットのバッファへ頂点列を書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 頂点一覧: &[crate::vertex::頂点]) -> Result<(), レンダラーError> {
+    pub(crate) fn try_スロットのバッファへ頂点列を書き込む(
+        &self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 頂点一覧: &[crate::vertex::頂点]
+    ) -> Result<(), レンダラーError> {
         self.一覧[描画完了を待ち終えたスロット.添字().配列添字()].try_ホスト可視の先頭へ頂点列を書き込む(device, 頂点一覧)
     }
 

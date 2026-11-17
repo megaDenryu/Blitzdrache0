@@ -29,7 +29,11 @@ impl シーン描画資源 {
     }
 
     /// 最後に受け取った頂点を、このフレームスロットのバッファへまだ写していない描画対象だけへ写す。頂点を書き換える描画対象を持たない束では何も書かない。
-    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_書き換えた頂点をスロットへ写す(&mut self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット) -> Result<(), レンダラーError> {
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_書き換えた頂点をスロットへ写す(
+        &mut self,
+        device: &ash::Device,
+        描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
+    ) -> Result<(), レンダラーError> {
         for チャンク in &mut self.チャンク一覧 {
             チャンク.try_要なら書き換えた頂点をスロットへ写す(device, 描画完了を待ち終えたスロット)?;
         }

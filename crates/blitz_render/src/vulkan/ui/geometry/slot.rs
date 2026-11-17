@@ -26,7 +26,11 @@ impl バッファスロット {
 }
 
 pub(super) fn try_データをスロットへ確保して書き込む(
-    スロットlist: &mut [Option<バッファスロット>; 進行中フレーム数], 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 確保係: &GPU資源の確保係<'_>, データ: &[u8], 用途: vk::BufferUsageFlags
+    スロットlist: &mut [Option<バッファスロット>; 進行中フレーム数],
+    描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
+    確保係: &GPU資源の確保係<'_>,
+    データ: &[u8],
+    用途: vk::BufferUsageFlags,
 ) -> Result<vk::Buffer, レンダラーError> {
     let 対象のバッファスロット = &mut スロットlist[描画完了を待ち終えたスロット.添字().配列添字()];
     let 必要バイト数 = u64::try_from(データ.len()).unwrap_or_else(|_| panic!("UIジオメトリのバイト長がu64に収まらない"));

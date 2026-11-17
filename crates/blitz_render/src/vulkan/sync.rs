@@ -14,8 +14,8 @@ mod 提示同期def;
 
 pub(crate) use フレームスロット添字def::フレームスロット添字;
 pub(crate) use フレーム同期def::フレーム同期;
-pub(crate) use 取得同期def::取得同期;
 pub(crate) use フレーム同期def::描画完了を待ち終えたスロット;
+pub(crate) use 取得同期def::取得同期;
 pub(crate) use 提示同期def::提示同期;
 
 /// 同時に処理を進めるフレーム数。CPUが次フレームを準備する間にGPUが前フレームを描く。

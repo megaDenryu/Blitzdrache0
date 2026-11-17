@@ -36,7 +36,9 @@ impl 可視ID列の出どころ {
 
     /// 個体が1体だけの対象は共有列を読むため、書き込みは行わない。共有列の内容と矛盾しない選択(唯一の個体を並べた
     /// 値0だけの列)だけを書き込み省略で受理し、それ以外は型付きエラーにする。判定は`共有の単一の列`が持つ。
-    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 可視id列: &[u32]) -> Result<(), レンダラーError> {
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_書き込む(
+        &self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 可視id列: &[u32]
+    ) -> Result<(), レンダラーError> {
         match self {
             Self::束の単一個体列 => 共有の単一の列::try_書き込み要求を受理する(可視id列).map_err(Into::into),
             Self::専用バッファ(バッファ) => バッファ.try_書き込む(device, 描画完了を待ち終えたスロット, 可視id列),
