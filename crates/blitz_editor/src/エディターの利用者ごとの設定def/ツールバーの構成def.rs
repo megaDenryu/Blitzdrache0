@@ -12,7 +12,7 @@ use blitz_editor_core::{
     エディターの利用者ごとの設定のパス, リリースバージョンの番号, 保存の形のバージョンの確認Error, 書き戻した結果, 絶対ファイルパス, 自動で書き戻すファイル, 読み書きする保存の形のバージョン, 読めなかった理由Kind, 読めなかった理由の判定,
     開発バージョンの番号,
 };
-use blitz_editor_view::{お知らせ, ツールバーの構成};
+use blitz_editor_view::{お知らせ, エディターの操作の宣言List, ツールバーの構成};
 use thiserror::Error;
 
 use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
@@ -58,28 +58,30 @@ pub(crate) enum ツールバーの構成のwriteError {
     ファイルへ書けなかった(#[from] std::io::Error),
 }
 
-/// 起動のときの構成と、読めなかったときのお知らせ(出さないなら無い)と、読めなかったときの理由(読めたときと、ファイルが無いときと、保存先が無いときは無い)を返す。保存先が無ければ、読まず、初めの構成で始める。
-pub(crate) fn read起動のときの構成(保存先: Option<&エディターの利用者ごとの設定のパス>, 今: Instant) -> (ツールバーの構成, Option<お知らせ>, Option<ツールバーの構成のreadError>) {
-    let Some(保存先) = 保存先 else { return (ツールバーの構成::初めの構成(), None, None) };
-    match try_read構成(保存先.エディターの設定().ツールバーの構成()) {
-        Ok(構成) => (構成.unwrap_or_else(ツールバーの構成::初めの構成), None, None),
+/// 起動のときの構成と、読めなかったときのお知らせ(出さないなら無い)と、読めなかったときの理由(読めたときと、ファイルが無いときと、保存先が無いときは無い)を返す。保存先が無ければ、読まず、初めの構成で始める。保存キーが指す行は、画面が持つ宣言List(組み込みの行と名乗りから作る行を合わせたもの)で参照する。
+pub(crate) fn read起動のときの構成(
+    保存先: Option<&エディターの利用者ごとの設定のパス>, 宣言list: &エディターの操作の宣言List, 今: Instant
+) -> (ツールバーの構成, Option<お知らせ>, Option<ツールバーの構成のreadError>) {
+    let Some(保存先) = 保存先 else { return (ツールバーの構成::初めの構成(宣言list), None, None) };
+    match try_read構成(保存先.エディターの設定().ツールバーの構成(), 宣言list) {
+        Ok(構成) => (構成.unwrap_or_else(|| ツールバーの構成::初めの構成(宣言list)), None, None),
         Err(理由) => {
             log::warn!("[blitz_editor] 保存したツールバーの構成を読めなかった: {理由}");
             let 文 = format!("保存したツールバーの構成を読めなかったため、初めの構成で始めた: {理由}");
-            (ツールバーの構成::初めの構成(), Some(お知らせ::失敗を知らせる(文, 今)), Some(理由))
+            (ツールバーの構成::初めの構成(宣言list), Some(お知らせ::失敗を知らせる(文, 今)), Some(理由))
         }
     }
 }
 
 // ファイルが無ければ無い。
-fn try_read構成(パス: &絶対ファイルパス) -> Result<Option<ツールバーの構成>, ツールバーの構成のreadError> {
+fn try_read構成(パス: &絶対ファイルパス, 宣言list: &エディターの操作の宣言List) -> Result<Option<ツールバーの構成>, ツールバーの構成のreadError> {
     let 内容 = match パス.try_読む() {
         Ok(内容) => 内容,
         Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(エラー) => return Err(ツールバーの構成のreadError::ファイルを読めなかった(エラー)),
     };
     let 形: 保存の形 = 保存の形のバージョンつきの読み書きdef::try_parse内容::<保存の形, ツールバーの構成のreadError>(読み書きするバージョン, &内容)?;
-    let 読んだ = ツールバーの構成::from保存キーlist(形.保存キー.iter().map(String::as_str));
+    let 読んだ = ツールバーの構成::from保存キーlist(宣言list, 形.保存キー.iter().map(String::as_str));
     let 知らない保存キー: Vec<&str> = 読んだ.iter知らない保存キー().collect();
     if !知らない保存キー.is_empty() {
         log::warn!("[blitz_editor] 保存したツールバーの構成の保存キー {知らない保存キー:?} はこのエディターが知らないため、そのボタンを出さず、構成には残す");
