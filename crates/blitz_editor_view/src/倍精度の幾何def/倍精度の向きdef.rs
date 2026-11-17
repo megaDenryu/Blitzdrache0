@@ -7,7 +7,7 @@ use std::marker::PhantomData;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{方向, 空間};
 
-use super::{成分の3つ組, 倍精度の変位};
+use super::{倍精度の変位, 成分の3つ組};
 
 /// 倍精度の向きとは、空間種の座標系で測った長さ1の向きの、倍精度のx・y・zのことである。
 #[repr(transparent)]

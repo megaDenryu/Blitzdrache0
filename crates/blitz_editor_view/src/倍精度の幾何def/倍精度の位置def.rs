@@ -7,7 +7,7 @@ use std::marker::PhantomData;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, ワールド, 位置, 大域メートル, 大域ワールド位置, 空間};
 
-use super::{成分の3つ組, 倍精度の変位};
+use super::{倍精度の変位, 成分の3つ組};
 
 /// 倍精度の位置とは、空間種の座標系で測った点の、倍精度のx・y・z(メートル)のことである。
 #[repr(transparent)]

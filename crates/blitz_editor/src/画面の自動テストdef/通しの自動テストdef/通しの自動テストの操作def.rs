@@ -7,7 +7,7 @@ use blitz_chunk_editing_core::地表材質::地表材質の層;
 use blitz_chunk_editing_core::建物外形定義;
 use blitz_chunk_editing_view::{チャンク編集のパネルの変更, 建物と散布のパネルの変更, 材質の筆の設定の変更, 造成の名乗り};
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::{ファイルの操作, 履歴の操作, 画面から求めた操作, 対象ファイルKind};
+use blitz_editor_view::{ファイルの操作, 対象ファイルKind, 履歴の操作, 画面から求めた操作};
 
 use super::地面を映す処理の完了待ちの自動テストdef::完了待ちの区間;
 

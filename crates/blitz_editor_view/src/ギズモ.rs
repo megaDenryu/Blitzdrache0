@@ -11,10 +11,10 @@ mod ギズモの原点と取っ手の長さdef;
 mod ギズモの取っ手def;
 #[path = "ギズモ/ギズモの図形def.rs"]
 mod ギズモの図形def;
-#[path = "ギズモ/ギズモの操作開始状態def.rs"]
-mod ギズモの操作開始状態def;
 #[path = "ギズモ/ギズモの操作量def.rs"]
 mod ギズモの操作量def;
+#[path = "ギズモ/ギズモの操作開始状態def.rs"]
+mod ギズモの操作開始状態def;
 #[path = "ギズモ/ギズモの線def.rs"]
 mod ギズモの線def;
 #[path = "ギズモ/画素の折れ線def.rs"]
@@ -23,7 +23,7 @@ mod 画素の折れ線def;
 pub use ギズモの原点と取っ手の長さdef::ギズモの原点と取っ手の長さ;
 pub use ギズモの取っ手def::ギズモの取っ手;
 pub use ギズモの図形def::ギズモの図形;
-pub use ギズモの操作開始状態def::ギズモの操作開始状態;
 pub use ギズモの操作量def::ギズモの操作量;
+pub use ギズモの操作開始状態def::ギズモの操作開始状態;
 pub use ギズモの線def::ギズモの線;
 pub use 画素の折れ線def::画素の折れ線;

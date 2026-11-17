@@ -52,11 +52,7 @@ impl 配置情報の欄のパネル {
             return None;
         }
         let 欄list = Arc::clone(&self.欄list);
-        let 写す = move |操作| {
-            チャンク編集のパネルの変更::配置情報(配置情報のパネルの変更::欄の操作 {
-                欄list: Arc::clone(&欄list), 操作
-            })
-        };
+        let 写す = move |操作| チャンク編集のパネルの変更::配置情報(配置情報のパネルの変更::欄の操作 { 欄list: Arc::clone(&欄list), 操作 });
         let 欄 = self.確定前.欄listの木を組む(self.欄list.欄()).into_iter().map(|木| 木.写す(写す.clone())).collect();
         Some(インスペクターの項目を組む("配置情報", 欄))
     }

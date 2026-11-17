@@ -90,8 +90,6 @@ impl 配置情報の一覧のパネル {
                 .collect()
         });
         let 残る行の添字 = Arc::new(共有される残る行の添字List::new(添字list));
-        Self {
-            行list, 絞り込み, 残る行の添字
-        }
+        Self { 行list, 絞り込み, 残る行の添字 }
     }
 }

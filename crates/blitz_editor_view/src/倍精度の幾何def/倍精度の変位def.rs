@@ -6,7 +6,7 @@ use std::marker::PhantomData;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 空間};
 
-use super::{成分の3つ組, 倍精度の向き};
+use super::{倍精度の向き, 成分の3つ組};
 
 /// 倍精度の変位とは、空間種の座標系で測った、長さと向きを持つ量の倍精度のx・y・z(メートル)のことである。
 #[repr(transparent)]

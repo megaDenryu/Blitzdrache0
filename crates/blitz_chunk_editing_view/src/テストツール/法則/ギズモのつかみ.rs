@@ -3,7 +3,7 @@
 
 use super::誤差の集計test準備::calc最大の誤差;
 use blitz_editor_core::座標軸;
-use blitz_editor_view::{ギズモの取っ手, ギズモの操作Kind, ギズモの操作開始状態, ギズモの操作量};
+use blitz_editor_view::{ギズモの取っ手, ギズモの操作Kind, ギズモの操作量, ギズモの操作開始状態};
 
 use super::ギズモtest準備::{calc点を通る光線, 世界の点, 原点のギズモの図形を作る, 平行投影, 透視投影};
 use crate::シーンビューの投影;
