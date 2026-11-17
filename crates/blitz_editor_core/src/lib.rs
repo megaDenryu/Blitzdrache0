@@ -82,10 +82,6 @@ mod 保存の内容def;
 mod 保存の形のバージョンdef;
 #[path = "保存の形のバージョンの確認errordef.rs"]
 mod 保存の形のバージョンの確認errordef;
-#[path = "保存の形の版の番号def.rs"]
-mod 保存の形の版の番号def;
-#[path = "保存の形の版の確認errordef.rs"]
-mod 保存の形の版の確認errordef;
 #[path = "保存先def.rs"]
 mod 保存先def;
 #[path = "保存先と保存した時点def.rs"]
@@ -196,8 +192,6 @@ mod 読み書きする保存の形のバージョンdef;
 mod 読めなかった理由kinddef;
 #[path = "読めなかった理由の判定def.rs"]
 mod 読めなかった理由の判定def;
-#[path = "読める保存の形の版の範囲def.rs"]
-mod 読める保存の形の版の範囲def;
 #[path = "適用したコマンドの列def.rs"]
 mod 適用したコマンドの列def;
 #[path = "適用した結果def.rs"]
@@ -247,8 +241,6 @@ pub use 保存できるファイルdef::保存できるファイル;
 pub use 保存の内容def::保存の内容;
 pub use 保存の形のバージョンdef::保存の形のバージョン;
 pub use 保存の形のバージョンの確認errordef::保存の形のバージョンの確認Error;
-pub use 保存の形の版の番号def::保存の形の版の番号;
-pub use 保存の形の版の確認errordef::保存の形の版の確認Error;
 pub use 保存先def::{保存先, 保存先の入出力Error};
 pub use 保存先の検索結果def::保存先の検索結果;
 pub use 入出力の向きdef::入出力の向き;
@@ -293,7 +285,6 @@ pub use 自動保存の復旧def::自動保存の復旧;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
 pub use 読めなかった理由kinddef::読めなかった理由Kind;
 pub use 読めなかった理由の判定def::読めなかった理由の判定;
-pub use 読める保存の形の版の範囲def::読める保存の形の版の範囲;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;
 pub use 開いているファイルlistdef::開いているファイルList;
