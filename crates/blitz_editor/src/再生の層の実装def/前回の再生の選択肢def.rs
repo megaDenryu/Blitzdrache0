@@ -64,7 +64,7 @@ impl 前回の再生の選択肢 {
             Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => return Ok(None),
             Err(エラー) => return Err(前回の再生の選択肢のreadError::ファイルを読めなかった(エラー)),
         };
-        let 形: 保存の形 = 保存の形のバージョンつきの読み書きdef::try_parse内容(読み書きするバージョン, &内容)?;
+        let 形: 保存の形 = 保存の形のバージョンつきの読み書きdef::try_parse内容::<保存の形, 前回の再生の選択肢のreadError>(読み書きするバージョン, &内容)?;
         Ok(再生の選択肢の名前::try_new(形.名前).ok())
     }
 
