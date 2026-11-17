@@ -21,7 +21,7 @@ impl 編集ファイルの更新番号 {
 
     // 1つ進めた版。
     #[must_use]
-    pub(crate) fn 次の版(self) -> Self {
+    pub(crate) fn 次の更新番号(self) -> Self {
         match self.0.checked_add(1) {
             Some(次) => Self(次),
             None => panic!("編集ファイルの版の番号が u64 の上限に達した。1つの開いている編集ファイルを 2 の 64 乗回書き換えることは起きないという前提が破れた"),
