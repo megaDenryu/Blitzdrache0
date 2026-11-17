@@ -46,8 +46,8 @@ mod ドラッグ中の仮の地形def;
 mod 保存の形def;
 #[path = "升目の中の位置def.rs"]
 mod 升目の中の位置def;
-#[path = "実数の切り下げの計算.rs"]
-mod 実数の切り下げの計算;
+#[path = "実数の切り捨ての計算.rs"]
+mod 実数の切り捨ての計算;
 #[path = "押した時点のファイルdef.rs"]
 mod 押した時点のファイルdef;
 #[path = "押し当てた場所def.rs"]
