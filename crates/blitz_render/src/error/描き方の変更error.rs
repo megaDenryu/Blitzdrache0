@@ -34,4 +34,11 @@ impl<番号: std::fmt::Debug> 描き方の変更Error<番号> {
     pub fn into番号と原因(self) -> (番号, レンダラーError) {
         (self.番号, self.原因)
     }
+
+    /// 返す番号を別の番号の型へ写した失敗。3Dの絵を残しておく視点の番号で変えるときに、中身の番号の失敗をその番号の失敗へ包み直す。
+    pub(crate) fn map番号<別の番号: std::fmt::Debug>(self, 写す: impl FnOnce(番号) -> 別の番号) -> 描き方の変更Error<別の番号> {
+        描き方の変更Error {
+            番号: 写す(self.番号), 原因: self.原因
+        }
+    }
 }
