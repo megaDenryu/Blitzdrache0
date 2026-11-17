@@ -1,0 +1,17 @@
+[package]
+name = "blitz_editor_draw_bundle"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# エディターの道具の画面(層5)が共有する、レンダラーへ描画束を登録する部品。クレート名は裁定待ちの語である。エディターだけが使うため、ゲームの実行ファイル(blitz_app)は依存しない。
+# 描画束の出どころの持ち主とプリミティブ描画項目の台帳を対で持ち、描画束の追加・差し替え・解除を台帳と同じ番号で対にして行う。エディターが使う描画束の番号の範囲も、このクレートの1か所で宣言する。
+# 層4(blitz_editor_view)・層5のコア・道具の画面・ゲームのクレートは知らない。
+# 参照: _doc/設計/ネイティブ版エディター基盤.md の層の表
+[dependencies]
+blitz_engine = { path = "../blitz_engine" }
+blitz_render = { path = "../blitz_render" }
+blitz_scene_conversion = { path = "../blitz_scene_conversion" }
+thiserror = { workspace = true }
