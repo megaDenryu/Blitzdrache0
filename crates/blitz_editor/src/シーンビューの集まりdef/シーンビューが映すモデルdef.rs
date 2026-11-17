@@ -9,7 +9,7 @@ use blitz_chunk_editing_view::重ね描きの集め先;
 use blitz_editor_core::{ファイルの種類, 開いているファイルの管理, 開いている編集ファイル, 開いている編集ファイルの識別子};
 use blitz_engine::世界の境界箱;
 use blitz_model_editing_core::{モデルのファイル, モデルのファイルの種類};
-use blitz_model_editing_view::{モデルの表示, モデルの表示Error, モデルの識別子と版, 映す対象のモデル};
+use blitz_model_editing_view::{モデルの表示, モデルの表示Error, モデルの識別子と更新番号, 映す対象のモデル};
 use blitz_render::レンダラー;
 
 use super::モデルの表示を揃える結果resultdef::モデルの表示を揃える結果Result;
@@ -20,8 +20,8 @@ pub(super) struct シーンビューが映すモデル {
     表示: モデルの表示,
     寄せたモデルの識別子: Option<開いている編集ファイルの識別子>, // 前に視点を寄せたモデル。映していないあいだは無い
     描画できなかった線の数: Option<usize>,                        // 辺の線を足せなかった描画があれば、その本数。知らせるときに取り上げる
-    揃えの失敗を知らせたモデル: Option<モデルの識別子と版>,
-    辺の線の失敗を知らせたモデル: Option<モデルの識別子と版>,
+    揃えの失敗を知らせたモデル: Option<モデルの識別子と更新番号>,
+    辺の線の失敗を知らせたモデル: Option<モデルの識別子と更新番号>,
 }
 
 impl シーンビューが映すモデル {

@@ -5,7 +5,7 @@ use blitz_timeline::{クリップの区間の生成Error, クリップの番号,
 
 /// タイムラインの検証Errorとは、保存の内容から読んだ値がタイムラインとして使えない理由のことである。番号は保存の内容での並びの位置(0から数える)である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum タイムラインの検証Error {
+pub enum タイムラインの確認Error {
     /// トラックの種類の名前が空である。
     #[error("トラック{}の種類の名前が使えない: {}", .トラック.位置(), .理由)]
     トラックの種類の名前が使えない {
@@ -60,5 +60,5 @@ pub enum タイムラインの検証Error {
     },
 }
 
-impl M不変Data for タイムラインの検証Error {}
-impl MValueObject for タイムラインの検証Error {}
+impl M不変Data for タイムラインの確認Error {}
+impl MValueObject for タイムラインの確認Error {}

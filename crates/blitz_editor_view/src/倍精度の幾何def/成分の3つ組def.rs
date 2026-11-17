@@ -31,24 +31,24 @@ impl 成分の3つ組 {
         self.z
     }
 
-    pub(super) fn 足す(self, 相手: Self) -> Self {
-        Self::new(self.x + 相手.x, self.y + 相手.y, self.z + 相手.z)
+    pub(super) fn 足す(self, 右辺: Self) -> Self {
+        Self::new(self.x + 右辺.x, self.y + 右辺.y, self.z + 右辺.z)
     }
 
-    pub(super) fn 引く(self, 相手: Self) -> Self {
-        Self::new(self.x - 相手.x, self.y - 相手.y, self.z - 相手.z)
+    pub(super) fn 引く(self, 右辺: Self) -> Self {
+        Self::new(self.x - 右辺.x, self.y - 右辺.y, self.z - 右辺.z)
     }
 
     pub(super) fn 倍にする(self, 倍率: f64) -> Self {
         Self::new(self.x * 倍率, self.y * 倍率, self.z * 倍率)
     }
 
-    pub(super) fn 内積(self, 相手: Self) -> f64 {
-        self.x * 相手.x + self.y * 相手.y + self.z * 相手.z
+    pub(super) fn 内積(self, 右辺: Self) -> f64 {
+        self.x * 右辺.x + self.y * 右辺.y + self.z * 右辺.z
     }
 
-    pub(super) fn 外積(self, 相手: Self) -> Self {
-        Self::new(self.y * 相手.z - self.z * 相手.y, self.z * 相手.x - self.x * 相手.z, self.x * 相手.y - self.y * 相手.x)
+    pub(super) fn 外積(self, 右辺: Self) -> Self {
+        Self::new(self.y * 右辺.z - self.z * 右辺.y, self.z * 右辺.x - self.x * 右辺.z, self.x * 右辺.y - self.y * 右辺.x)
     }
 
     // 単精度へ狭めた3つの成分。単精度の範囲を外れるか有限でない成分があれば無い。

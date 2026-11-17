@@ -45,7 +45,7 @@ impl 押された順の画面から求めた操作List {
             入力.events.retain(|出来事| match 出来事 {
                 egui::Event::Key { key: Key::Escape, .. } if プルダウンが開いているか => true,
                 _ => match Self::出来事を照合する(出来事, 文字の入力, ファイルを開いているか, 再生の有無, 編集の受け付け) {
-                    照合Result::操作を求めた(操作) => {
+                    照合Result::操作あり(操作) => {
                         操作list.push(操作);
                         false
                     }
@@ -83,7 +83,7 @@ impl 押された順の画面から求めた操作List {
     }
 
     /// 積んだ操作を押された順に渡し、列を空にする。
-    pub(crate) fn 渡す(&mut self) -> Vec<画面から求めた操作> {
+    pub(crate) fn take操作list(&mut self) -> Vec<画面から求めた操作> {
         self.操作の一覧を閉じるキーを受けたか = false;
         std::mem::take(&mut self.操作list)
     }
@@ -98,7 +98,7 @@ impl 押された順の画面から求めた操作List {
         match (当たった宣言, 出来事) {
             (Some(宣言), _) if !編集の受け付け.受け付けるか(宣言.操作().操作の対象()) => 照合Result::入力から消す,
             (Some(宣言), egui::Event::Key { repeat: true, .. }) if !宣言.操作().押し続けると繰り返すか() => 照合Result::入力から消す,
-            (Some(宣言), _) => 照合Result::操作を求めた(宣言.操作()),
+            (Some(宣言), _) => 照合Result::操作あり(宣言.操作()),
             (None, _) if !打っている最中 && Self::視点を動かすキーか数字キーか(出来事) => 照合Result::入力から消す,
             (None, _) => 照合Result::入力へ残す,
         }

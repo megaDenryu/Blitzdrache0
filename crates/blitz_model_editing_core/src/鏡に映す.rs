@@ -3,12 +3,12 @@
 //! 継ぎ目をつなぐこと・反対側を切り落とすことは、許容の幅と一緒に第2段で決める。
 //! 参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md` の判断A5。
 
-#[path = "鏡に写す/鏡に写す計算.rs"]
-mod 鏡に写す計算;
-#[path = "鏡に写す/鏡に写す設定def.rs"]
-mod 鏡に写す設定def;
-#[path = "鏡に写す/鏡に写す設定の生成errordef.rs"]
-mod 鏡に写す設定の生成errordef;
+#[path = "鏡に映す/鏡に映す計算.rs"]
+mod 鏡に映す計算;
+#[path = "鏡に映す/鏡に映す設定def.rs"]
+mod 鏡に映す設定def;
+#[path = "鏡に映す/鏡に映す設定の生成errordef.rs"]
+mod 鏡に映す設定の生成errordef;
 
-pub use 鏡に写す設定def::鏡に写す設定;
-pub use 鏡に写す設定の生成errordef::鏡に写す設定の生成Error;
+pub use 鏡に映す設定def::鏡に映す設定;
+pub use 鏡に映す設定の生成errordef::鏡に映す設定の生成Error;

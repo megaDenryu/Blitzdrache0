@@ -5,7 +5,7 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{単位の量の生成Error, 単位変換Error};
-use blitz_model_editing_core::{箱の分割数の生成Error, 箱の寸法の生成Error, 鏡に写す設定の生成Error};
+use blitz_model_editing_core::{箱の分割数の生成Error, 箱の寸法の生成Error, 鏡に映す設定の生成Error};
 
 /// 欄の確定Errorとは、利用者が欄で確定した値を、箱の寸法か鏡に写す設定にできない理由のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -19,7 +19,7 @@ pub(crate) enum 欄の確定Error {
     /// 箱の寸法が範囲の外である。
     箱の寸法が範囲の外(箱の寸法の生成Error),
     /// 鏡に写す設定が範囲の外である。
-    鏡に写す設定が範囲の外(鏡に写す設定の生成Error),
+    鏡に写す設定が範囲の外(鏡に映す設定の生成Error),
     /// 選んだ軸の名前が、選べる名前に無い。
     軸の名前が選べる名前に無い { 名前: String },
 }
@@ -52,8 +52,8 @@ impl From<箱の寸法の生成Error> for 欄の確定Error {
     }
 }
 
-impl From<鏡に写す設定の生成Error> for 欄の確定Error {
-    fn from(誤り: 鏡に写す設定の生成Error) -> Self {
+impl From<鏡に映す設定の生成Error> for 欄の確定Error {
+    fn from(誤り: 鏡に映す設定の生成Error) -> Self {
         Self::鏡に写す設定が範囲の外(誤り)
     }
 }

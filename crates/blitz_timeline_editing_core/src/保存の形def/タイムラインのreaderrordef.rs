@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{保存の形の版の確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
 
-use super::タイムラインの検証errordef::タイムラインの検証Error;
+use super::タイムラインの確認errordef::タイムラインの確認Error;
 
 /// タイムラインのreadErrorとは、保存の内容をタイムラインのファイルとして読めない理由のことである。JSON として読めない・版で断った・検証に落ちたの3つに分かれる。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -18,8 +18,8 @@ pub enum タイムラインのreadError {
     #[error("タイムラインの版で断った: {0}")]
     版が読める範囲外(#[from] 保存の形の版の確認Error),
     /// JSON として読めたが、タイムラインの不変条件を満たさない。
-    #[error("タイムラインの検証に落ちた: {0}")]
-    検証に落ちた(#[from] タイムラインの検証Error),
+    #[error("タイムラインの確認に落ちた: {0}")]
+    確認に落ちた(#[from] タイムラインの確認Error),
 }
 
 impl M不変Data for タイムラインのreadError {}
@@ -29,7 +29,7 @@ impl 読めなかった理由を判定できる for タイムラインのreadErr
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),
-            Self::JSONとして読めない { .. } | Self::検証に落ちた(_) => 読めなかった理由Kind::内容が壊れていた,
+            Self::JSONとして読めない { .. } | Self::確認に落ちた(_) => 読めなかった理由Kind::内容が壊れていた,
         }
     }
 }

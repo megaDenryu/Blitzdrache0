@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 座標軸, 欄の値, 欄の数値, 欄の見出し, 欄の選択肢};
-use blitz_model_editing_core::{層の識別子, 鏡に写す設定};
+use blitz_model_editing_core::{層の識別子, 鏡に映す設定};
 
 use crate::形の層の欄def::形の層の欄;
 use crate::欄の値の変換::{try_to座標軸, try_to長さ};
@@ -12,17 +12,17 @@ use crate::欄の確定errordef::欄の確定Error;
 
 /// 鏡に写す項目とは、鏡に写す設定の欄1つ分の区別(軸・面の位置)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 鏡に写す項目 {
+pub(crate) enum 鏡に映す項目 {
     /// 鏡の面の法線の軸。
     軸,
     /// 軸の上での鏡の面の位置。
     面の位置,
 }
 
-impl M不変Data for 鏡に写す項目 {}
-impl MValueObject for 鏡に写す項目 {}
+impl M不変Data for 鏡に映す項目 {}
+impl MValueObject for 鏡に映す項目 {}
 
-impl 鏡に写す項目 {
+impl 鏡に映す項目 {
     /// 欄に並べる順の、2つの項目。
     pub(crate) const 全部: [Self; 2] = [Self::軸, Self::面の位置];
 
@@ -35,21 +35,21 @@ impl 鏡に写す項目 {
     }
 
     /// この項目の、層の鏡に写す設定の今の値を出す欄。利用者が書き換えられる。
-    pub(crate) fn 欄(self, 層: 層の識別子, 設定: &鏡に写す設定) -> インスペクターの欄<形の層の欄> {
-        インスペクターの欄::from書き換えられる値(欄の見出し::new(self.見出し()), 形の層の欄::鏡に写す { 層, 項目: self }, self.欄の今の値(設定))
+    pub(crate) fn 欄(self, 層: 層の識別子, 設定: &鏡に映す設定) -> インスペクターの欄<形の層の欄> {
+        インスペクターの欄::from書き換えられる値(欄の見出し::new(self.見出し()), 形の層の欄::鏡に映す { 層, 項目: self }, self.欄の今の値(設定))
     }
 
     /// 確定した欄の値で、この項目だけを置き換えた鏡に写す設定。面の位置の範囲は、鏡に写す設定を作る関数が検める。
-    pub(crate) fn try_calc置き換えた設定(self, 設定: &鏡に写す設定, 新しい値: &欄の値) -> Result<鏡に写す設定, 欄の確定Error> {
+    pub(crate) fn try_calc置き換えた設定(self, 設定: &鏡に映す設定, 新しい値: &欄の値) -> Result<鏡に映す設定, 欄の確定Error> {
         let (軸, 面の位置) = match self {
             Self::軸 => (try_to座標軸(新しい値)?, 設定.面の位置()),
             Self::面の位置 => (設定.軸(), try_to長さ(新しい値)?),
         };
-        Ok(鏡に写す設定::try_from軸と面の位置(軸, 面の位置)?)
+        Ok(鏡に映す設定::try_from軸と面の位置(軸, 面の位置)?)
     }
 
     // 鏡に写す設定のこの項目の今の値を、欄の値にする。軸は X・Y・Z から選ぶ選択肢にする。
-    fn 欄の今の値(self, 設定: &鏡に写す設定) -> 欄の値 {
+    fn 欄の今の値(self, 設定: &鏡に映す設定) -> 欄の値 {
         match self {
             Self::軸 => 欄の値::選択肢(欄の選択肢::from今の名前と選べる名前list(設定.軸().表記().to_owned(), 座標軸::全部.iter().map(|軸| 軸.表記().to_owned()).collect())),
             Self::面の位置 => 欄の値::メートル(欄の数値::new(f64::from(設定.面の位置().値()))),

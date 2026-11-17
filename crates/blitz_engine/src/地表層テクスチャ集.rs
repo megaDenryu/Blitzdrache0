@@ -26,7 +26,7 @@ mod 地表層テクスチャ集のreaderrordef;
 mod 地表層テクスチャ集の安定id;
 
 pub use error::地表層テクスチャ集の生成Error;
-pub use reader::地表層テクスチャ集の読み口;
+pub use reader::地表層テクスチャ集の読み取り器;
 pub use tile::地表層のタイル;
 pub use エンジン材質名def::エンジン材質名;
 pub use エンジン材質名の生成errordef::エンジン材質名の生成Error;

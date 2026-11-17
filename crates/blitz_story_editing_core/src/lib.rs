@@ -43,8 +43,8 @@ mod 物語帳def;
 mod 物語帳のコマンドdef;
 #[path = "物語帳のコマンドの確認errordef.rs"]
 mod 物語帳のコマンドの確認errordef;
-#[path = "物語帳の検証errordef.rs"]
-mod 物語帳の検証errordef;
+#[path = "物語帳の確認errordef.rs"]
+mod 物語帳の確認errordef;
 #[path = "物語帳の編集def.rs"]
 mod 物語帳の編集def;
 #[path = "登場人物def.rs"]
@@ -76,7 +76,7 @@ pub use 本文def::本文;
 pub use 物語帳def::{物語帳, 物語帳の書き換え};
 pub use 物語帳のコマンドdef::物語帳Command;
 pub use 物語帳のコマンドの確認errordef::物語帳のコマンドの確認Error;
-pub use 物語帳の検証errordef::物語帳の検証Error;
+pub use 物語帳の確認errordef::物語帳の確認Error;
 pub use 登場人物def::登場人物;
 pub use 登場人物名def::登場人物名;
 pub use 登場人物識別子def::{登場人物識別子, 登場人物識別子の生成Error};

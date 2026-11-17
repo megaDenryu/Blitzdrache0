@@ -4,7 +4,7 @@ use blitz_design::{MResult, MValueObject, M不変Data};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 照合Result {
-    操作を求めた(画面から求めた操作),
+    操作あり(画面から求めた操作),
     入力から消す,
     入力へ残す,
 }

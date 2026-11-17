@@ -11,12 +11,12 @@ use crate::asset::実行時形式::try_実行時形式から地表層テクス�
 use crate::asset::{アセットID, カタログ, 実行時形式のファイル};
 
 #[derive(Debug, Clone, PartialEq)]
-pub enum 地表層テクスチャ集の読み口 {
+pub enum 地表層テクスチャ集の読み取り器 {
     テクスチャ集を持たない世界, // 検収用の世界と、地形を持たない起動がここへ落ちる
     テクスチャ集を持つ世界(地表層テクスチャ集),
 }
 
-impl 地表層テクスチャ集の読み口 {
+impl 地表層テクスチャ集の読み取り器 {
     pub fn try_カタログから読み込む(カタログ: &カタログ) -> Result<Self, 地表層テクスチャ集のreadError> {
         let id = アセットID::try_new(世界の地表層テクスチャ集の安定IDの文字列)?;
         let Some(パス) = カタログ.パスを参照する(&id) else {

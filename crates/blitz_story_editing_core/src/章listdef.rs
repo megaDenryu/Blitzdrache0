@@ -21,7 +21,7 @@ pub(crate) use 章listの書き換えdef::章Listの書き換え;
 use 章の位置def::章の位置;
 use 章の所在def::章の所在;
 
-use crate::{ブロック識別子, 意図メモ, 新しいブロック識別子, 物語帳のコマンドの確認Error, 物語帳の検証Error, 章, 章識別子, 表題};
+use crate::{ブロック識別子, 意図メモ, 新しいブロック識別子, 物語帳のコマンドの確認Error, 物語帳の確認Error, 章, 章識別子, 表題};
 
 /// 章Listとは、物語帳の章を読む順に並べたもののことである。章の識別子は重ならず、ブロックの識別子は全部の章を通して重ならない。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -31,15 +31,15 @@ pub(crate) struct 章List {
 
 impl 章List {
     // 章の並びから、識別子が重ならないことを確かめて章Listを作る。章ごとに、章の識別子、その章のブロックの識別子の順に見る。
-    pub(crate) fn try_new(章list: Vec<章>) -> Result<Self, 物語帳の検証Error> {
+    pub(crate) fn try_new(章list: Vec<章>) -> Result<Self, 物語帳の確認Error> {
         let (mut 使用済みの章, mut 使用済みのブロック) = (HashSet::new(), HashSet::new());
         for 章 in &章list {
             if !使用済みの章.insert(章.識別子()) {
-                return Err(物語帳の検証Error::章識別子が重複 { 識別子: 章.識別子().clone() });
+                return Err(物語帳の確認Error::章識別子が重複 { 識別子: 章.識別子().clone() });
             }
             for ブロック in 章.本文().ブロックlist() {
                 if !使用済みのブロック.insert(ブロック.識別子()) {
-                    return Err(物語帳の検証Error::ブロック識別子が重複 {
+                    return Err(物語帳の確認Error::ブロック識別子が重複 {
                         章識別子: 章.識別子().clone(),
                         識別子: ブロック.識別子().clone(),
                     });

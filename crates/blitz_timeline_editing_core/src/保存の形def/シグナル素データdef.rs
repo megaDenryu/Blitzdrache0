@@ -3,7 +3,7 @@
 use blitz_timeline::{シグナル, シグナルの番号, タイムラインの時刻, トラックの番号, 種類のデータ, 種類の名前};
 use serde::{Deserialize, Serialize};
 
-use super::タイムラインの検証Error;
+use super::タイムラインの確認Error;
 
 // 種類の名前は、登録されているかを問わず文字列のまま運ぶ。データは1バイトも変えずに運ぶ(判断5)。
 #[derive(Serialize, Deserialize)]
@@ -22,8 +22,8 @@ impl シグナル素データ {
         }
     }
 
-    pub(super) fn try_intoシグナル(self, トラック: トラックの番号, シグナル番号: シグナルの番号) -> Result<シグナル, タイムラインの検証Error> {
-        let 種類 = self.種類.map(種類の名前::try_from文字列).transpose().map_err(|理由| タイムラインの検証Error::シグナルの種類の名前が使えない {
+    pub(super) fn try_intoシグナル(self, トラック: トラックの番号, シグナル番号: シグナルの番号) -> Result<シグナル, タイムラインの確認Error> {
+        let 種類 = self.種類.map(種類の名前::try_from文字列).transpose().map_err(|理由| タイムラインの確認Error::シグナルの種類の名前が使えない {
             トラック, シグナル: シグナル番号, 理由
         })?;
         Ok(シグナル::from時刻と種類とデータ(タイムラインの時刻::fromフリック数(self.時刻), 種類, 種類のデータ::fromバイト列(self.データ)))

@@ -9,7 +9,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::層の識別子;
 
 use crate::箱の欄def::箱の項目;
-use crate::鏡に写す欄def::鏡に写す項目;
+use crate::鏡に映す欄def::鏡に映す項目;
 
 /// 形の層の欄とは、形の層の一覧のパネルが選んだ層に出す欄1つを見分ける、箱の項目か、層の識別子と鏡に写す項目の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -17,11 +17,11 @@ pub(crate) enum 形の層の欄 {
     /// 元の形の層の箱の欄。
     箱(箱の項目),
     /// 操作の層の鏡に写す層の欄。
-    鏡に写す {
+    鏡に映す {
         /// 欄が属する操作の層の識別子。
         層: 層の識別子,
         /// 鏡に写す設定のどの項目の欄か。
-        項目: 鏡に写す項目,
+        項目: 鏡に映す項目,
     },
 }
 
@@ -33,7 +33,7 @@ impl 形の層の欄 {
     pub(crate) fn 見出し(&self) -> &'static str {
         match self {
             Self::箱(項目) => 項目.見出し(),
-            Self::鏡に写す { 項目, .. } => 項目.見出し(),
+            Self::鏡に映す { 項目, .. } => 項目.見出し(),
         }
     }
 

@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{物語帳の検証Error, 登場人物, 登場人物名, 登場人物識別子};
+use crate::{物語帳の確認Error, 登場人物, 登場人物名, 登場人物識別子};
 
 // 欄の名前と並びは移植元の保存の形と同じである。変えると移植元のデータを読めなくなる。
 #[derive(Serialize, Deserialize)]
@@ -19,9 +19,9 @@ impl 登場人物素データ {
         }
     }
 
-    pub(super) fn try_into登場人物(self) -> Result<登場人物, 物語帳の検証Error> {
+    pub(super) fn try_into登場人物(self) -> Result<登場人物, 物語帳の確認Error> {
         let 名前 = 登場人物名::new(self.名前);
-        let 識別子 = 登場人物識別子::try_new(self.識別子).map_err(|_| 物語帳の検証Error::登場人物識別子が空 { 名前: 名前.clone() })?;
+        let 識別子 = 登場人物識別子::try_new(self.識別子).map_err(|_| 物語帳の確認Error::登場人物識別子が空 { 名前: 名前.clone() })?;
         Ok(登場人物::new(識別子, 名前))
     }
 }
