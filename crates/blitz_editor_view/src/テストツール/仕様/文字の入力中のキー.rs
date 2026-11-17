@@ -1,9 +1,11 @@
 //! 文字の入力中のキーの仕様は、文字か数を打っている最中の単独のキーと Ctrl を伴うショートカットの効き方を守る。
 
+use std::sync::Arc;
+
 use egui::{Event, Key, Modifiers};
 
 use crate::押された順の画面から求めた操作listdef::押された順の画面から求めた操作List;
-use crate::{再生の有無, 履歴の操作, 画面から求めた操作, 編集の受け付け};
+use crate::{エディターの操作の宣言List, ファイルを映すパネルの名乗りList, 再生の有無, 履歴の操作, 画面から求めた操作, 編集の受け付け};
 
 fn キーを押した出来事を作る(修飾キー: Modifiers, キー: Key) -> Event {
     Event::Key {
@@ -19,6 +21,9 @@ fn キーを押した出来事を作る(修飾キー: Modifiers, キー: Key) ->
 fn 文字を打っている最中に押す(出来事の列: Vec<Event>) -> (Vec<画面から求めた操作>, usize) {
     let eguiの本体 = egui::Context::default();
     let mut 押された順の操作の列 = 押された順の画面から求めた操作List::empty();
+    let 宣言list = エディターの操作の宣言List::from名乗りlist(Arc::new(
+        ファイルを映すパネルの名乗りList::try_from名乗りlist(Vec::new()).unwrap_or_else(|エラー| panic!("名乗りを1つも登録しないListを作れなかった: {エラー}")),
+    ));
     let mut 入力欄の文字列 = String::new();
     let mut 残ったキーの数 = 0;
     for 何回目 in 0..3 {
@@ -29,7 +34,7 @@ fn 文字を打っている最中に押す(出来事の列: Vec<Event>) -> (Vec<
                 ..egui::RawInput::default()
             },
             |eguiの本体| {
-                押された順の操作の列.この描画のキーを照合して操作を積む(eguiの本体, true, 再生の有無::持たない, 編集の受け付け::いつでも受け付ける);
+                押された順の操作の列.この描画のキーを照合して操作を積む(eguiの本体, &宣言list, true, 再生の有無::持たない, 編集の受け付け::いつでも受け付ける);
                 残ったキーの数 += eguiの本体.input(|入力| 入力.events.iter().filter(|出来事| matches!(出来事, Event::Key { pressed: true, .. })).count());
                 let _ = egui::CentralPanel::default().show(eguiの本体, |ui| {
                     let 反応 = ui.text_edit_singleline(&mut 入力欄の文字列);
