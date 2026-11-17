@@ -4,6 +4,7 @@ use blitz_editor_core::プロジェクトの識別子;
 
 use super::前に出す頼みのreaderrordef::前に出す頼みのreadError;
 use super::通信の取り決め;
+use crate::保存の形のバージョンの欄::{self, JSONの書き方};
 
 // 頼みの種類。今は「前に出す」だけであり、知らない種類の頼みは読めない頼みとして断る。
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -34,7 +35,7 @@ impl 前に出す頼みの通信の形 {
 
     /// 改行を含まない1行の内容から読む。版を先に確かめ、読める範囲の外なら残りを読まない。
     pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 前に出す頼みのreadError> {
-        通信の取り決め::try_parse版つきの内容(内容)
+        保存の形のバージョンの欄::try_読む(通信の取り決め::読める版, 内容)
     }
 
     /// 頼む相手として書かれたプロジェクトの識別子。書かれていなければ無し。
@@ -44,6 +45,6 @@ impl 前に出す頼みの通信の形 {
 
     /// 送る1行。JSONの末尾に改行を付ける。
     pub(super) fn try_to1行(&self) -> serde_json::Result<Vec<u8>> {
-        通信の取り決め::try_to1行(self)
+        保存の形のバージョンの欄::to内容(通信の取り決め::読める版, self, JSONの書き方::改行つき1行)
     }
 }
