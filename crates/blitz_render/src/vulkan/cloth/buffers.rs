@@ -10,7 +10,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::{フレームスロットごとのバッファ, 専用メモリ付きバッファ};
 use crate::vulkan::frame::布のシミュレーションのバッファ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::描画完了を待ち終えたスロット;
 
 pub(super) struct 布バッファ {
     pub(super) シミュレーション: 布のシミュレーションのバッファ<専用メモリ付きバッファ>,
@@ -21,14 +21,12 @@ pub(super) struct 布バッファ {
 }
 
 impl 布バッファ {
-    /// 前提: 呼び出しはフェンス待ち後(このスロットの前回GPU使用の完了後。判断24と同じ規律)。
-    pub(super) fn try_介入を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, バイト列: &[u8]) -> Result<(), レンダラーError> {
-        self.介入一覧.try_スロットの中身を書き換える(device, フレーム添字, バイト列)
+    pub(super) fn try_介入を書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, バイト列: &[u8]) -> Result<(), レンダラーError> {
+        self.介入一覧.try_スロットの中身を書き換える(device, 描画完了を待ち終えたスロット, バイト列)
     }
 
-    /// 前提: 同上。
-    pub(super) fn try_定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, バイト列: &[u8]) -> Result<(), レンダラーError> {
-        self.定数一覧.try_スロットの中身を書き換える(device, フレーム添字, バイト列)
+    pub(super) fn try_定数を書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, バイト列: &[u8]) -> Result<(), レンダラーError> {
+        self.定数一覧.try_スロットの中身を書き換える(device, 描画完了を待ち終えたスロット, バイト列)
     }
 
     /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。

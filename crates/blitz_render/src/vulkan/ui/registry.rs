@@ -22,7 +22,7 @@ use crate::uiテクスチャの補間def::UIテクスチャの補間;
 use crate::uiテクスチャ素材::UIテクスチャ素材;
 use crate::uiテクスチャ識別子::UIテクスチャID;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use uiテクスチャの破棄待ちdef::UIテクスチャの破棄待ち;
 
@@ -71,9 +71,9 @@ impl UIテクスチャレジストリ {
     }
 
     /// 待っている部分の書き換えをこのスロットの書き込み元へ写し、そのフレームのUIの描画パスより前に積む転送を返す。
-    /// 前提: このスロットの描画完了フェンスは待機済みである。返した転送は同じフレームで必ず積む。
-    pub(crate) fn try_待っている書き換えをスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<Vec<UIテクスチャの部分の転送>, レンダラーError> {
-        self.書き込み元.try_スロットへ写す(device, スロット, &self.表)
+    /// 前提: 返した転送は同じフレームで必ず積む。
+    pub(crate) fn try_待っている書き換えをスロットへ写す(&mut self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット) -> Result<Vec<UIテクスチャの部分の転送>, レンダラーError> {
+        self.書き込み元.try_スロットへ写す(device, 描画完了を待ち終えたスロット, &self.表)
     }
 
     /// `id`に対応するディスクリプタセットを返す。未登録IDの解決は呼び出し側

@@ -24,7 +24,7 @@ mod 読み戻しの受け皿;
 use crate::error::レンダラーError;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::pipeline::パイプライン;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::フレーム描画入力def::布フレーム入力;
 
 pub(crate) struct 布の資源 {
@@ -37,8 +37,8 @@ pub(crate) struct 布の資源 {
 }
 
 impl 布の資源 {
-    /// 前提: 呼び出しはフェンス待ち後(判断24と同じ規律)。介入バイト列の長さも検証する。
-    pub(crate) fn try_フレーム入力を書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 入力: &布フレーム入力) -> Result<(), レンダラーError> {
+    /// 介入バイト列の長さも検証する。
+    pub(crate) fn try_フレーム入力を書き込む(&self, device: &GPUデバイス, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 入力: &布フレーム入力) -> Result<(), レンダラーError> {
         if 入力.介入件数 > params::介入上限件数 || 入力.介入バイト列.len() != usize::try_from(入力.介入件数 * 32).unwrap_or_else(|_| panic!("介入バイト長がusizeに収まらない")) {
             return Err(crate::error::布Error::介入不正 {
                 件数: 入力.介入件数,
@@ -47,9 +47,9 @@ impl 布の資源 {
             .into());
         }
         if !入力.介入バイト列.is_empty() {
-            self.バッファ.try_介入を書き込む(device, フレーム添字, &入力.介入バイト列)?;
+            self.バッファ.try_介入を書き込む(device, 描画完了を待ち終えたスロット, &入力.介入バイト列)?;
         }
-        self.バッファ.try_定数を書き込む(device, フレーム添字, &params::toバイト列(&self.固定部, 入力))
+        self.バッファ.try_定数を書き込む(device, 描画完了を待ち終えたスロット, &params::toバイト列(&self.固定部, 入力))
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {

@@ -56,7 +56,7 @@ use crate::error::レンダラーError;
 use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::描画完了を待ち終えたスロット;
 pub(crate) use distant_skyview::遠方環境用スカイビューの焼く条件;
 pub(crate) use inputs::{大気のベイク済み画像の描画入力, 大気のベイク済み画像の生成入力, 大気のベイク済み画像の画像入力, 生成する組, 生成の即時定数};
 pub(crate) use probe::{try_大気のベイク済み画像をgpuで焼いて読み戻す, 焼く条件};
@@ -94,9 +94,8 @@ impl 大気のベイク済み画像の資源 {
             スカイビュービュー: self.基盤.スカイビュー.画像ビュー,
         }
     }
-    /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`一フレームの描画.rs`)。
-    pub(crate) fn try_媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
-        self.基盤.try_媒体を書き込む(device, フレーム添字, 媒体)
+    pub(crate) fn try_媒体を書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
+        self.基盤.try_媒体を書き込む(device, 描画完了を待ち終えたスロット, 媒体)
     }
     /// 束縛する側を先に、GPUメモリを占める側を後に破棄する。生成の逆順で片付ける。
     /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この一式は`描画段階資源`の1段として呼ばれる(GPU待機済み)。

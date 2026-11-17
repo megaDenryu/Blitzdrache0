@@ -2,7 +2,7 @@
 //! 3本を1つの型が持つのは、どれも寿命がフレーム×ビューであり、進行中フレームごとの多重化の規律が同じためである。
 //! 3本はビューとパスのセット(set0)へまとまる(参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「束縛頻度による4セット」)。
 //!
-//! 書き込みタイミングは呼び出し元(renderer/シェーダー定数の書き込み.rs)がフェンス待ち後に行う。
+//! 書き込みの口は、描画完了を待ち終えたスロットで書くスロットを受ける(呼び出し元は renderer/シェーダー定数の書き込み.rs)。
 //! 空パス定数は空の処理位置を持つフレーム構成でだけ書き、持たない構成では1度も書かない。
 
 #[path = "uniform/create.rs"]
@@ -30,7 +30,7 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use 定数バッファdef::定数バッファ;
 
 pub(crate) use ビュー定数内容def::ビュー定数内容;
@@ -56,16 +56,16 @@ impl フレームシェーダー定数 {
         self.空パス.フレームスロットのバッファ(フレーム添字)
     }
 
-    pub(crate) fn try_ビュー定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &ビュー定数内容) -> Result<(), レンダラーError> {
-        self.ビュー.try_書き込む(device, フレーム添字, &ビュー定数のバイト列::toバイト列(内容))
+    pub(crate) fn try_ビュー定数を書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 内容: &ビュー定数内容) -> Result<(), レンダラーError> {
+        self.ビュー.try_書き込む(device, 描画完了を待ち終えたスロット, &ビュー定数のバイト列::toバイト列(内容))
     }
 
-    pub(crate) fn try_多段影の定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &多段影定数内容) -> Result<(), レンダラーError> {
-        self.多段影.try_書き込む(device, フレーム添字, &多段影定数のバイト列::toバイト列(内容))
+    pub(crate) fn try_多段影の定数を書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 内容: &多段影定数内容) -> Result<(), レンダラーError> {
+        self.多段影.try_書き込む(device, 描画完了を待ち終えたスロット, &多段影定数のバイト列::toバイト列(内容))
     }
 
-    pub(crate) fn try_空パスの定数を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 内容: &空パス定数内容) -> Result<(), レンダラーError> {
-        self.空パス.try_書き込む(device, フレーム添字, &空パス定数のバイト列::toバイト列(内容))
+    pub(crate) fn try_空パスの定数を書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 内容: &空パス定数内容) -> Result<(), レンダラーError> {
+        self.空パス.try_書き込む(device, 描画完了を待ち終えたスロット, &空パス定数のバイト列::toバイト列(内容))
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
