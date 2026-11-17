@@ -35,7 +35,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
+use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::シェーダーの組::シェーダー;
 use crate::フレーム描画入力def::重ね描きの線と面;
 use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
@@ -48,7 +48,6 @@ pub(crate) struct 重ね描きの資源 {
 
 /// そのフレームの線と三角形を描くために、重ね描きの資源の外から受け取る値。
 pub(crate) struct 重ね描きの1フレームの入力 {
-    pub(crate) スロット: フレームスロット添字,
     pub(crate) カメラ大域原点: 大域ワールド位置,
     pub(crate) ずらし無しのビュー射影: [[f32; 4]; 4], // GPU境界: カメラ相対の位置からクリップ空間への列優先の行列
     pub(crate) 深度ビュー: vk::ImageView,
@@ -104,8 +103,8 @@ impl 重ね描きの資源 {
             線のpipeline: self.パイプライン.線,
             三角形のpipeline: self.パイプライン.三角形,
             layout: self.パイプライン.layout,
-            ディスクリプタセット: 視点.深度を読むセット(フレームの入力.スロット),
-            頂点バッファ: 視点.頂点バッファ(フレームの入力.スロット),
+            ディスクリプタセット: 視点.深度を読むセット(描画完了を待ち終えたスロット.添字()),
+            頂点バッファ: 視点.頂点バッファ(描画完了を待ち終えたスロット.添字()),
             線の頂点の数: to頂点の数のu32(線と面.線の頂点list().len()),
             三角形の頂点の数: to頂点の数のu32(線と面.三角形の頂点list().len()),
             ずらし無しのビュー射影: フレームの入力.ずらし無しのビュー射影,
