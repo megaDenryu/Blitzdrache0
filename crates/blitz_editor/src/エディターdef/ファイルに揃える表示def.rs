@@ -67,7 +67,7 @@ impl ファイルに揃える表示 {
         &self.配置情報
     }
 
-    /// 配置情報の表示の組の、ギズモのドラッグの間の仮の Transform を置き換える。ギズモの道具が、setドラッグのと同じ地点で呼ぶ。
+    /// 配置情報の表示の組の、ギズモのドラッグの間の仮の Transform を置き換える。ギズモの道具が、ドラッグを置き換えるのと同じ地点で呼ぶ。
     pub(super) fn setギズモの仮のtransform(&mut self, 仮のtransform: Option<選んでいる配置情報のTransform>) {
         self.配置情報.set仮のtransform(仮のtransform);
     }
