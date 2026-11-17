@@ -14,11 +14,11 @@
 mod エディターの描画束の出どころと台帳def;
 #[path = "描画束の番号の割り当て.rs"]
 pub mod 描画束の番号の割り当て;
-#[path = "描画束の登録Errordef.rs"]
-mod 描画束の登録Errordef;
+#[path = "描画束の登録errordef.rs"]
+mod 描画束の登録errordef;
 #[path = "描画束の登録先def.rs"]
 mod 描画束の登録先def;
 
 pub use エディターの描画束の出どころと台帳def::エディターの描画束の出どころと台帳;
-pub use 描画束の登録Errordef::描画束の登録Error;
+pub use 描画束の登録errordef::描画束の登録Error;
 pub use 描画束の登録先def::描画束の登録先;
