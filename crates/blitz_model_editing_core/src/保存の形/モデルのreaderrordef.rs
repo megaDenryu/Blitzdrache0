@@ -28,8 +28,8 @@ impl MValueObject for モデルのreadError {}
 impl 読めなかった理由を判定できる for モデルのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
-            Self::版が読める範囲外(理由) => 読めなかった理由Kind::バージョンで断った((*理由).into()),
-            Self::JSONとして読めない { .. } | Self::値の確認に落ちた(_) => 読めなかった理由Kind::内容が壊れていた,
+            Self::版が読める範囲外(理由) => 読めなかった理由Kind::バージョン不一致((*理由).into()),
+            Self::JSONとして読めない { .. } | Self::値の確認に落ちた(_) => 読めなかった理由Kind::内容破損,
         }
     }
 }

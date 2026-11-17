@@ -42,7 +42,7 @@ impl 自動保存の復旧の仕方 {
             異常終了からの復旧の答え::戻す => 復旧.戻す(&候補),
             異常終了からの復旧の答え::捨てる => 自動保存の復旧::捨てる(&候補),
         };
-        let (バージョンで断った失敗list, ほかの失敗list): (Vec<_>, Vec<_>) = 失敗list.iter().partition(|失敗| 失敗.バージョンで断った理由().is_some());
+        let (バージョンで断った失敗list, ほかの失敗list): (Vec<_>, Vec<_>) = 失敗list.iter().partition(|失敗| 失敗.バージョン不一致の理由().is_some());
         ほかの失敗list.into_iter().for_each(お知らせ欄へ出す失敗::print自動保存の失敗の行);
         バージョンで断った失敗list.into_iter().map(お知らせ欄へ出す失敗::from自動保存の失敗).collect()
     }

@@ -50,7 +50,7 @@ pub(crate) struct メモのreadError(serde_json::Error);
 
 impl 読めなかった理由を判定できる for メモのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
-        読めなかった理由Kind::内容が壊れていた
+        読めなかった理由Kind::内容破損
     }
 }
 
