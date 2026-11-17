@@ -20,7 +20,7 @@ impl 配置情報のTransformへ当てられるギズモの移り for ギズモ�
         match *self {
             Self::移動(変位) => Some(transform.with位置(倍精度の位置::from大域ワールド位置(transform.位置()).変位を足す(変位).to大域ワールド位置())),
             Self::回転(軸, 角度) => Some(transform.with回転(transform.回転().apply軸のまわりの回転(軸, 角度)?)),
-            Self::倍率の乗算(軸, 比) => Some(transform.with大きさ(transform.大きさ().apply軸の倍率への比(軸, 比)?)),
+            Self::倍率の乗算(軸, 比) => Some(transform.with大きさ(transform.大きさ().apply軸の倍率比(軸, 比)?)),
         }
     }
 }

@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::地表材質の層def::地表材質の層;
 use super::層の重みdef::層の重み;
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の床の計算::calc実数の整数の床;
 
 // 正規化する前の層の重みとは、筆の加算や岩の比率を掛けた後の、合計が255とは限らない4層の0以上の有限の実数の重みのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -10,7 +10,7 @@ use super::粗マスの分割def::粗マスの分割;
 use super::粗マスの塗りdef::粗マスの塗り;
 use super::粗マスの計算の失敗def::粗マスの計算Error;
 use crate::地表材質::{地表材質の層, 地表材質の重み, 正規化する前の層の重み};
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の床の計算::calc実数の整数の床;
 use crate::格子点の番号def::格子点の番号;
 use crate::高さ場;
 

@@ -7,7 +7,7 @@ use std::ops::RangeInclusive;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::チャンクの格子点の範囲def::to実数;
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の床の計算::calc実数の整数の床;
 use crate::{チャンクの格子点の範囲, 押し当てた場所, 筆の半径, 造成の押し当て};
 
 /// 世界の格子点とは、世界の格子の格子点1つを、東の添字と南の添字で指す値のことである。矩形の走査だけが作る。

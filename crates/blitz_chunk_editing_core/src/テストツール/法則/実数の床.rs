@@ -1,6 +1,6 @@
 //! 倍精度の実数の床を整数で求める計算が、ブラウザ版の `Math.floor` と同じ整数を返す。
 
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の床の計算::calc実数の整数の床;
 
 struct 床の見本 {
     名前: &'static str,

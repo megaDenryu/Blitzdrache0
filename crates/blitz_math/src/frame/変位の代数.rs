@@ -22,7 +22,7 @@ impl<空間種: 空間> 変位<空間種> {
     }
 
     /// この変位の向き。零の変位は正規化で非有限になるため型付きエラーで拒む。
-    pub fn try_単位方向(&self) -> Result<方向<空間種>, 方向の生成Error> {
+    pub fn try_calc単位方向(&self) -> Result<方向<空間種>, 方向の生成Error> {
         let 正規化 = self.内部ベクトル() / self.内部ベクトル().length();
         方向::try_new(正規化.x, 正規化.y, 正規化.z)
     }

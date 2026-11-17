@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::世界::to実数;
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の床の計算::calc実数の整数の床;
 
 // 実数の格子位置とは、格子の北西の格子点から東と南へ、格子間隔を1として数えた実数の位置のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

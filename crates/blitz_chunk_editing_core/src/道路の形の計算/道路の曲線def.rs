@@ -10,7 +10,7 @@ use super::曲線の点def::曲線の点;
 use super::曲線を区切る数def::{弧長の表の既定の区切る数, 曲線を区切る数};
 use super::道路の中心線の標本def::道路の中心線の標本;
 use super::道路の制御点def::道路の制御点;
-use crate::実数の床を求める計算::calc実数の整数の床;
+use crate::実数の床の計算::calc実数の整数の床;
 
 /// 道路の曲線とは、2つ以上の制御点を順に通る、閉じない向心 Catmull-Rom 曲線のことである。
 #[derive(Debug, Clone, PartialEq)]

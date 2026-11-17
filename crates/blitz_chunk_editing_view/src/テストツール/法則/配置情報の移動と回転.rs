@@ -1,7 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use super::誤差の集計test準備::calc最大の単精度の誤差;
-use blitz_chunk_editing_core::{三次元の回転, 大きさを持たない, 縦の軸まわりの回転, 軸ごとの大きさ, 配置情報のTransform};
+use blitz_chunk_editing_core::{三次元の回転, 大きさなし, 縦の軸まわりの回転, 軸ごとの大きさ, 配置情報のTransform};
 use blitz_editor_core::座標軸;
 use blitz_editor_view::ギズモの移り;
 use blitz_math::{ラジアン, 大域メートル, 大域ワールド位置};
@@ -18,8 +18,8 @@ fn 位置() -> 大域ワールド位置 {
     大域ワールド位置::new(大域メートル::new(1.0), 大域メートル::new(2.0), 大域メートル::new(3.0))
 }
 
-fn 建物のtransform() -> 配置情報のTransform<縦の軸まわりの回転, 大きさを持たない> {
-    配置情報のTransform::new(位置(), 縦の軸まわりの回転::default(), 大きさを持たない)
+fn 建物のtransform() -> 配置情報のTransform<縦の軸まわりの回転, 大きさなし> {
+    配置情報のTransform::new(位置(), 縦の軸まわりの回転::default(), 大きさなし)
 }
 
 fn 動物のtransform() -> 配置情報のTransform<三次元の回転, 軸ごとの大きさ> {
@@ -29,14 +29,14 @@ fn 動物のtransform() -> 配置情報のTransform<三次元の回転, 軸ご�
 // 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」
 #[test]
 fn 動かした変位は位置へ足される() {
-    let 動かした = ギズモの移り::移動(倍精度の変位::from東と上と南(1.5, -0.5, 2.0)).apply移り(動物のtransform()).unwrap();
-    let 位置 = 動かした.位置();
+    let 移動後 = ギズモの移り::移動(倍精度の変位::from東と上と南(1.5, -0.5, 2.0)).apply移り(動物のtransform()).unwrap();
+    let 位置 = 移動後.位置();
     assert_eq!((位置.x().値(), 位置.y().値(), 位置.z().値()), (2.5, 1.5, 5.0));
 }
 
 fn calc縦の軸まわりに90度回した角度の誤差() -> f32 {
-    let 回した = ギズモの移り::回転(座標軸::Y, ラジアン::度から(90.0)).apply移り(建物のtransform()).unwrap();
-    (回した.回転().角度().to度() - 90.0).abs()
+    let 回転後 = ギズモの移り::回転(座標軸::Y, ラジアン::度から(90.0)).apply移り(建物のtransform()).unwrap();
+    (回転後.回転().角度().to度() - 90.0).abs()
 }
 
 fn calc_xの軸まわりに90度回したクォータニオンの誤差() -> f32 {
@@ -76,6 +76,6 @@ fn 大きさの倍率の下限は0点01である() {
 
 // 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」
 #[test]
-fn 大きさを持たない型は倍率を持たない() {
-    assert!(ギズモの移り::倍率の乗算(座標軸::X, 2.0).apply移り(建物のtransform()).is_none(), "大きさを持たない型は倍率を持たない");
+fn 大きさなし型は倍率を持たない() {
+    assert!(ギズモの移り::倍率の乗算(座標軸::X, 2.0).apply移り(建物のtransform()).is_none(), "大きさなし型は倍率を持たない");
 }

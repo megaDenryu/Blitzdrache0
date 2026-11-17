@@ -41,7 +41,7 @@ impl 線の折れ角と勾配 {
         if 正弦 < 曲げの面が定まる最小の正弦 {
             return Err(線の曲げ拘束の一回の射影の結果::曲げの面が定まらない);
         }
-        let (Ok(法線), Ok(向きa), Ok(向きb)) = (外積.try_単位方向(), a.try_単位方向(), b.try_単位方向()) else {
+        let (Ok(法線), Ok(向きa), Ok(向きb)) = (外積.try_calc単位方向(), a.try_calc単位方向(), b.try_calc単位方向()) else {
             return Err(線の曲げ拘束の一回の射影の結果::曲げの面が定まらない);
         };
         let (Ok(直交a), Ok(直交b)) = (法線.try_calc直交する方向(&向きa), 法線.try_calc直交する方向(&向きb)) else {

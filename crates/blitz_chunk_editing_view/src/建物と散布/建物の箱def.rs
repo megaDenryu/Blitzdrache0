@@ -3,7 +3,7 @@
 //! 箱を、ファイルの配置からも、ギズモのドラッグの間の仮の Transform からも同じ1つの関数(`from_transformと定義`)で作る。ファイルの位置の箱と仮の位置の箱の置き方が食い違わないためである。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「5.1 選んでいるもの」と`_doc/設計/ネイティブ版エディター基盤.md`「建物の約束」の規則7・8。
 
-use blitz_chunk_editing_core::{大きさを持たない, 建物外形定義, 建物定義の識別子, 縦の軸まわりの回転, 配置情報のTransform};
+use blitz_chunk_editing_core::{大きさなし, 建物外形定義, 建物定義の識別子, 縦の軸まわりの回転, 配置情報のTransform};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::大域メートル;
 
@@ -27,12 +27,12 @@ impl 建物の箱 {
 impl 配置情報の箱 for 建物の箱 {
     type 定義 = 建物定義の識別子;
     type 回転 = 縦の軸まわりの回転;
-    type 大きさ = 大きさを持たない;
+    type 大きさ = 大きさなし;
 
     /// sRGBの `#ca8a04` を不透明度0.78(8ビットで199)で重ねる。
     const 面の色: 箱の面の色 = 箱の面の色::from上面の赤緑青と不透明度([202, 138, 4, 199]);
 
-    fn from_transformと定義(transform: 配置情報のTransform<縦の軸まわりの回転, 大きさを持たない>, 定義: 建物定義の識別子) -> Self {
+    fn from_transformと定義(transform: 配置情報のTransform<縦の軸まわりの回転, 大きさなし>, 定義: 建物定義の識別子) -> Self {
         let 外接箱 = 建物外形定義::識別子の定義を返す(定義).外接箱();
         Self(水平に回した箱::from_transformと外接箱(transform, 外接箱.最小の角(), 外接箱.最大の角()))
     }
