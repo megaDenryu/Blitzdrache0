@@ -52,7 +52,7 @@ impl 三つの成分 {
     }
 
     // 単精度へ狭めた3つの成分。単精度の範囲を外れるか有限でない成分があれば無い。
-    pub(super) fn 単精度へ狭める(self) -> Option<[f32; 3]> {
+    pub(super) fn to単精度(self) -> Option<[f32; 3]> {
         let 狭める = |成分: f64| blitz_math::try_to単精度の無次元量(成分).ok();
         Some([狭める(self.x)?, 狭める(self.y)?, 狭める(self.z)?])
     }

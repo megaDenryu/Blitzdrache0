@@ -18,9 +18,9 @@ pub trait 配置情報のTransformへ当てられるギズモの移り {
 impl 配置情報のTransformへ当てられるギズモの移り for ギズモの移り {
     fn apply移り<回転: ギズモで回せる回転, 大きさ: ギズモで変えられる大きさ>(&self, transform: 配置情報のTransform<回転, 大きさ>) -> Option<配置情報のTransform<回転, 大きさ>> {
         match *self {
-            Self::動かした(変位) => Some(transform.with位置(倍精度の位置::from大域ワールド位置(transform.位置()).変位を足す(変位).to大域ワールド位置())),
-            Self::回した(軸, 角度) => Some(transform.with回転(transform.回転().apply軸のまわりの回転(軸, 角度)?)),
-            Self::大きさを掛けた(軸, 比) => Some(transform.with大きさ(transform.大きさ().apply軸の倍率への比(軸, 比)?)),
+            Self::移動(変位) => Some(transform.with位置(倍精度の位置::from大域ワールド位置(transform.位置()).変位を足す(変位).to大域ワールド位置())),
+            Self::回転(軸, 角度) => Some(transform.with回転(transform.回転().apply軸のまわりの回転(軸, 角度)?)),
+            Self::倍率の乗算(軸, 比) => Some(transform.with大きさ(transform.大きさ().apply軸の倍率への比(軸, 比)?)),
         }
     }
 }

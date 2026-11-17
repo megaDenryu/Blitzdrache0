@@ -12,7 +12,7 @@ use super::{ギズモで回せる回転, ギズモで変えられる大きさ, �
 /// ギズモで動かせる選んでいる配置情報のTransformとは、ギズモの操作の種類の取っ手の並びと、移りを当てた新しいTransformを答える、選んでいる配置情報のTransformのことである。
 pub trait ギズモで動かせる選んでいる配置情報のTransform: Sized {
     /// ギズモの操作の種類の取っ手の並び。回転と大きさの型が決める。
-    fn calcギズモの取っ手の並び(&self, 種類: ギズモの操作Kind) -> Vec<ギズモの取っ手>;
+    fn calcギズモの取っ手list(&self, 種類: ギズモの操作Kind) -> Vec<ギズモの取っ手>;
 
     /// ギズモの移りを当てた新しいTransform。回転や大きさの型がその軸の取っ手を持たないか、結果が値にならなければ無い。
     fn applyギズモの移り(&self, 移り: &ギズモの移り) -> Option<Self>;
@@ -22,7 +22,7 @@ pub trait ギズモで動かせる選んでいる配置情報のTransform: Sized
 macro_rules! ギズモで動かせる選んでいる配置情報のtransformを実装する [
     ($($種類:ident => { 識別子: $識別子:ty, 回転: $回転:ty, 大きさ: $大きさ:ty, 格納先: $格納先:path, 格納先の型: $格納先の型:ty })+) => [
         impl ギズモで動かせる選んでいる配置情報のTransform for 選んでいる配置情報のTransform {
-            fn calcギズモの取っ手の並び(&self, 種類: ギズモの操作Kind) -> Vec<ギズモの取っ手> {
+            fn calcギズモの取っ手list(&self, 種類: ギズモの操作Kind) -> Vec<ギズモの取っ手> {
                 match self {
                     $(Self::$種類(_, transform) => calc取っ手の並び(種類, transform),)+
                 }

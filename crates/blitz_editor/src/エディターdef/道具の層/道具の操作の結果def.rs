@@ -48,7 +48,7 @@ impl MResult for 道具の操作Result {}
 
 impl 道具の操作Result {
     /// 絵が変わるかの真偽から作る。
-    pub(in super::super) fn from絵が変わるか(絵が変わる: bool) -> Self {
+    pub(in super::super) fn from絵の変化の有無(絵が変わる: bool) -> Self {
         if 絵が変わる { Self::絵が変わる } else { Self::絵は変わらない }
     }
 }

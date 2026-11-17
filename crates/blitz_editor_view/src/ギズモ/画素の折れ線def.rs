@@ -9,33 +9,33 @@ use crate::シーンビューの中の画素の位置;
 /// 画素の折れ線とは、シーンビューの矩形の中の画素の位置を順につないだ折れ線のことである。点は1つ以上ある。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 画素の折れ線 {
-    点の並び: Vec<シーンビューの中の画素の位置>,
+    点list: Vec<シーンビューの中の画素の位置>,
 }
 
 impl M不変Data for 画素の折れ線 {}
 impl MValueObject for 画素の折れ線 {}
 
 impl 画素の折れ線 {
-    /// 点の並びから作る。空の並びは折れ線にならないため無い。
-    pub fn try_new(点の並び: Vec<シーンビューの中の画素の位置>) -> Option<Self> {
-        (!点の並び.is_empty()).then_some(Self { 点の並び })
+    /// 点listから作る。空の並びは折れ線にならないため無い。
+    pub fn try_new(点list: Vec<シーンビューの中の画素の位置>) -> Option<Self> {
+        (!点list.is_empty()).then_some(Self { 点list })
     }
 
-    /// 順につなぐ点の並び。
-    pub fn 点の並び(&self) -> &[シーンビューの中の画素の位置] {
-        &self.点の並び
+    /// 順につなぐ点list。
+    pub fn 点list(&self) -> &[シーンビューの中の画素の位置] {
+        &self.点list
     }
 
-    /// 順につなぐ点の並びを取り出す。描くための線へ、点の並びを写さずに渡すために使う。
-    pub fn into点の並び(self) -> Vec<シーンビューの中の画素の位置> {
-        self.点の並び
+    /// 順につなぐ点listを取り出す。描くための線へ、点listを写さずに渡すために使う。
+    pub fn into点list(self) -> Vec<シーンビューの中の画素の位置> {
+        self.点list
     }
 
     /// カーソルの画素から折れ線までの最短の距離(物理画素の数)。点が1つなら、その点までの距離である。
     pub fn 最短の距離(&self, カーソル: シーンビューの中の画素の位置) -> f32 {
-        match self.点の並び.as_slice() {
+        match self.点list.as_slice() {
             [点] => カーソル.相手までの画素の数(*点),
-            点の並び => 点の並び.windows(2).map(|組| カーソル.線分までの画素の数(組[0], 組[1])).fold(f32::INFINITY, f32::min),
+            点list => 点list.windows(2).map(|組| カーソル.線分までの画素の数(組[0], 組[1])).fold(f32::INFINITY, f32::min),
         }
     }
 }

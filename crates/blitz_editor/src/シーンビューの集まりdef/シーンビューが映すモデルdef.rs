@@ -75,7 +75,7 @@ impl シーンビューが映すモデル {
     }
 
     /// 辺の線を描画できなかったことを、映しているモデルの識別子と版で1回だけ知らせるために取り上げる。描画できなかった描画が無いか、同じ識別子と版で前に知らせていれば無い。
-    pub(super) fn take辺の線の描画の失敗(&mut self) -> Option<辺の線の描画Error> {
+    pub(super) fn take辺の線の描画error(&mut self) -> Option<辺の線の描画Error> {
         let 線の数 = self.描画できなかった線の数.take()?;
         let モデル = self.表示.揃えたモデルの識別子と版()?;
         if self.辺の線の失敗を知らせたモデル == Some(モデル) {
