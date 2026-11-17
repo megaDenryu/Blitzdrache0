@@ -6,8 +6,8 @@ use blitz_editor_view::{ファイルを映すパネルの値, ファイルを映
 use blitz_model_editing_core::モデルのファイルの種類;
 
 use super::形の層の一覧のパネル;
-use crate::形の層の一覧のパネルの変更def::形の層の一覧のパネルの変更;
 use crate::形の層の一覧のパネルの名乗り::形の層の一覧のパネルの名乗り;
+use crate::形の層の一覧のパネルの変更def::形の層の一覧のパネルの変更;
 use crate::映しているファイルdef::映しているファイル;
 
 impl ファイルを映すパネルの値 for 形の層の一覧のパネル {

@@ -68,7 +68,9 @@ impl エディターの操作の宣言List {
 
 // 直前の組み込みの行の位置が条件に当たる種類の行を、名乗りを登録した順に作る。
 fn 名乗りから作る行<'a>(
-    名乗りlist: &'a ファイルを映すパネルの名乗りList, 種類と直前の組み込みの行の位置list: &'a [(名乗りの行Kind, Option<usize>); 3], 当たるか: impl Fn(Option<usize>) -> bool + 'a
+    名乗りlist: &'a ファイルを映すパネルの名乗りList,
+    種類と直前の組み込みの行の位置list: &'a [(名乗りの行Kind, Option<usize>); 3],
+    当たるか: impl Fn(Option<usize>) -> bool + 'a,
 ) -> impl Iterator<Item = エディターの操作の宣言> + 'a {
     種類と直前の組み込みの行の位置list
         .iter()

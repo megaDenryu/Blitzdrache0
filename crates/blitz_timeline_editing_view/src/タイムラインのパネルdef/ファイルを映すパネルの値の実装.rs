@@ -6,8 +6,8 @@ use blitz_editor_view::{ファイルを映すパネルの値, ファイルを映
 use blitz_timeline_editing_core::タイムラインのファイルの種類;
 
 use super::タイムラインのパネル;
-use crate::タイムラインのパネルの変更def::タイムラインのパネルの変更;
 use crate::タイムラインのパネルの名乗り::タイムラインのパネルの名乗り;
+use crate::タイムラインのパネルの変更def::タイムラインのパネルの変更;
 use crate::映しているファイルdef::映しているファイル;
 
 impl ファイルを映すパネルの値 for タイムラインのパネル {

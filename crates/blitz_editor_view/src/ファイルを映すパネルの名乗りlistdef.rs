@@ -7,7 +7,7 @@
 
 use std::borrow::Cow;
 
-use blitz_design::{MValueObject, M共有される不変Data, M不変Data};
+use blitz_design::{MValueObject, M不変Data, M共有される不変Data};
 
 use crate::{エディターの操作の一覧, パネルの番号, ファイルを映すパネルの名乗り, ファイルを映すパネルの識別子, 保存キー};
 

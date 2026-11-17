@@ -91,7 +91,9 @@ impl ツールバーの構成 {
                 None => 構成,
             },
             ツールバーの構成の変更::外す(操作) => match 宣言list.find操作の行(操作) {
-                Some(行) => Self { 項目list: 構成.項目list.into_iter().filter(|項目| *項目 != ツールバーの項目::行(行.保存キー())).collect() },
+                Some(行) => Self {
+                    項目list: 構成.項目list.into_iter().filter(|項目| *項目 != ツールバーの項目::行(行.保存キー())).collect(),
+                },
                 None => 構成,
             },
             ツールバーの構成の変更::左へ動かす(操作) => 構成.with出している隣と入れ替えた行(宣言list, 操作, &出すか, 移す向き::左),
