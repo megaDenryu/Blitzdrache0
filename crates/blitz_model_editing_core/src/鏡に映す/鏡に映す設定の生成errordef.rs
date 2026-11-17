@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
-/// 鏡に写す設定の生成Errorとは、渡した軸と鏡の面の位置が鏡に写す設定として使えない理由のことである。
+/// 鏡に映す設定の生成Errorとは、渡した軸と鏡の面の位置が鏡に映す設定として使えない理由のことである。
 /// 鏡の面の位置は、写した位置が単精度の範囲を超えないために、絶対値を10000メートル以下にする。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum 鏡に映す設定の生成Error {
