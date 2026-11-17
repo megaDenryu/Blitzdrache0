@@ -4,10 +4,10 @@ use blitz_editor_core::{保存できるファイル, 保存の内容};
 
 use crate::{世界のファイル, 世界のファイルのreadError};
 
-// 保存の形の見出し。固定識別値 BLITZCHK と、版の番号のリトルエンディアンの2バイト。
-pub(super) fn 見出し(版の番号: u16) -> Vec<u8> {
+// 保存の形の見出し。固定識別値 BLITZCHK と、詰めたバージョン(上位8ビットがリリースバージョン、下位8ビットが開発バージョン)のリトルエンディアンの2バイト。
+pub(super) fn 見出し(詰めたバージョン: u16) -> Vec<u8> {
     let mut バイト列 = b"BLITZCHK".to_vec();
-    バイト列.extend(版の番号.to_le_bytes());
+    バイト列.extend(詰めたバージョン.to_le_bytes());
     バイト列
 }
 

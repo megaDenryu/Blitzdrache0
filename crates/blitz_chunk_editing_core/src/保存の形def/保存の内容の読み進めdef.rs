@@ -24,11 +24,6 @@ impl<'内容> 保存の内容の読み進め<'内容> {
         Some(先頭)
     }
 
-    // まだ読んでいない残りを全部読む。
-    pub(super) fn 残りを全部読む(&mut self) -> &'内容 [u8] {
-        std::mem::take(&mut self.残り)
-    }
-
     pub(super) fn 読み終えたか(&self) -> bool {
         self.残り.is_empty()
     }
