@@ -1,6 +1,6 @@
 //! 一覧の入出力と操作の失敗。
 
-use blitz_editor_core::{ルートの生成Error, 保存の形の版の確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
+use blitz_editor_core::{ルートの生成Error, 保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
 
 /// 一覧のreadErrorとは、一覧のファイルを読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
@@ -9,8 +9,8 @@ pub(crate) enum 一覧のreadError {
     ファイルを読めない(#[from] std::io::Error),
     #[error("一覧の内容が壊れている: {0}")]
     内容が壊れている(#[from] serde_json::Error),
-    #[error("一覧の版を読めない: {0}")]
-    版が読める範囲外(#[from] 保存の形の版の確認Error),
+    #[error("一覧の保存の形のバージョンが合わない: {0}")]
+    バージョン不一致(#[from] 保存の形のバージョンの確認Error),
     #[error("一覧のフォルダーが絶対パスでない: {0}")]
     絶対パスでない(String),
     #[error("一覧のフォルダーをパスにできない: {0}")]
@@ -20,7 +20,7 @@ pub(crate) enum 一覧のreadError {
 impl 読めなかった理由を判定できる for 一覧のreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
-            Self::版が読める範囲外(理由) => 読めなかった理由Kind::バージョン不一致((*理由).into()),
+            Self::バージョン不一致(理由) => 読めなかった理由Kind::バージョン不一致(*理由),
             Self::ファイルを読めない(_) => 読めなかった理由Kind::入出力失敗,
             Self::内容が壊れている(_) | Self::絶対パスでない(_) | Self::パスにできない(_) => 読めなかった理由Kind::内容破損,
         }
