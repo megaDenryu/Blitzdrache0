@@ -51,7 +51,6 @@ mod 鏡に映す欄def;
 
 pub use モデルの表示def::モデルの表示;
 pub use モデルの表示def::モデルの表示Error;
-pub use モデルの表示def::モデルの識別子と更新番号;
 pub use モデルの表示def::映す対象のモデル;
 pub use モデルの配置::toモデルのワールド位置;
 pub use 形の層の一覧のパネルdef::形の層の一覧のパネル;
