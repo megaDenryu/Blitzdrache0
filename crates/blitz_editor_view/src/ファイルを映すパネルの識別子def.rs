@@ -24,6 +24,9 @@ pub enum ファイルを映すパネルの識別子の生成Error {
     使えない文字がある(usize),
 }
 
+impl M不変Data for ファイルを映すパネルの識別子の生成Error {}
+impl MValueObject for ファイルを映すパネルの識別子の生成Error {}
+
 /// ファイルを映すパネルの識別子とは、ファイルを映すパネルの種類を1つ見分ける、英小文字・数字・下線だけの32バイト以下のキーのことである。
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct ファイルを映すパネルの識別子 {
@@ -36,7 +39,7 @@ impl MValueObject for ファイルを映すパネルの識別子 {}
 
 impl ファイルを映すパネルの識別子 {
     /// 定数のキーから作る。形に合わなければ、定数の評価でコンパイルが止まる。
-    pub const fn new(キー: &'static str) -> Self {
+    pub const fn fromキー(キー: &'static str) -> Self {
         match Self::try_from表記(キー) {
             Ok(識別子) => 識別子,
             Err(ファイルを映すパネルの識別子の生成Error::空である) => panic!("ファイルを映すパネルの識別子が空である"),

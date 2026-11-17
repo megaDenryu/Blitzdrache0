@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 use blitz_design::M不変Data;
 
-use crate::{エディターの操作の一覧, エディターの操作の宣言, ファイルを映すパネルの名乗りList, 画面から求めた操作};
+use crate::{エディターの操作の一覧, エディターの操作の宣言, ファイルを映すパネルの名乗りList, 保存キー, 画面から求めた操作};
 pub(crate) use 名乗りの行kinddef::名乗りの行Kind;
 
 /// エディターの操作の宣言Listとは、組み込みの行と、ファイルを映すパネルの名乗りから作る行を、区分の中で並べる順に合わせた、エディターの全部の操作の宣言のことである。
@@ -24,15 +24,15 @@ impl M不変Data for エディターの操作の宣言List {}
 
 impl エディターの操作の宣言List {
     /// 組み込みの行に、登録した名乗りから作る行を差し込んで作る。
-    pub fn from名乗りlist(名乗りlist: Arc<ファイルを映すパネルの名乗りList>) -> Self {
+    pub(crate) fn from名乗りlist(名乗りlist: Arc<ファイルを映すパネルの名乗りList>) -> Self {
         let 組み込み = &エディターの操作の一覧[..];
-        let 直前の組み込みの行の位置list = 名乗りの行Kind::全部.map(|種類| 種類.直前の組み込みの行の位置(組み込み));
+        let 種類と直前の組み込みの行の位置list = 名乗りの行Kind::全部.map(|種類| (種類, 種類.直前の組み込みの行の位置(組み込み)));
         let mut 全部 = Vec::with_capacity(組み込み.len() + 名乗りlist.全部の名乗り().len() * 名乗りの行Kind::全部.len());
         for (位置, 行) in 組み込み.iter().enumerate() {
             全部.push(*行);
-            全部.extend(名乗りから作る行(&名乗りlist, &直前の組み込みの行の位置list, move |直前| 直前 == Some(位置)));
+            全部.extend(名乗りから作る行(&名乗りlist, &種類と直前の組み込みの行の位置list, move |直前| 直前 == Some(位置)));
         }
-        全部.extend(名乗りから作る行(&名乗りlist, &直前の組み込みの行の位置list, |直前| 直前.is_none()));
+        全部.extend(名乗りから作る行(&名乗りlist, &種類と直前の組み込みの行の位置list, |直前| 直前.is_none()));
         Self { 全部, 名乗りlist }
     }
 
@@ -46,8 +46,13 @@ impl エディターの操作の宣言List {
         self.全部.iter().find(|行| 行.操作() == 操作)
     }
 
-    /// 保存キーの表記の宣言。その保存キーの行が無ければ無い。
-    pub fn find保存キーの行(&self, 表記: &str) -> Option<&エディターの操作の宣言> {
+    /// 保存キーの宣言。その保存キーの行が無ければ無い。
+    pub fn find保存キーの行(&self, キー: 保存キー) -> Option<&エディターの操作の宣言> {
+        self.全部.iter().find(|行| 行.保存キー() == キー)
+    }
+
+    /// 保存したファイルから読んだ保存キーの文字列の宣言。その保存キーの行が無ければ無い。保存したファイルを読む境界だけが使う。
+    pub fn find保存キーの表記の行(&self, 表記: &str) -> Option<&エディターの操作の宣言> {
         self.全部.iter().find(|行| 行.保存キー().表記() == 表記)
     }
 
@@ -61,13 +66,13 @@ impl エディターの操作の宣言List {
     }
 }
 
-// 直前の組み込みの行の位置が条件に当たる種類の行を、名乗りを登録した順に作る。直前の組み込みの行の位置は、名乗りの行Kindの全部と同じ順に並ぶ。
+// 直前の組み込みの行の位置が条件に当たる種類の行を、名乗りを登録した順に作る。
 fn 名乗りから作る行<'a>(
-    名乗りlist: &'a ファイルを映すパネルの名乗りList, 直前の組み込みの行の位置list: &'a [Option<usize>; 3], 当たるか: impl Fn(Option<usize>) -> bool + 'a
+    名乗りlist: &'a ファイルを映すパネルの名乗りList, 種類と直前の組み込みの行の位置list: &'a [(名乗りの行Kind, Option<usize>); 3], 当たるか: impl Fn(Option<usize>) -> bool + 'a
 ) -> impl Iterator<Item = エディターの操作の宣言> + 'a {
-    名乗りの行Kind::全部
-        .into_iter()
-        .zip(直前の組み込みの行の位置list.iter().copied())
+    種類と直前の組み込みの行の位置list
+        .iter()
+        .copied()
         .filter(move |(_, 直前)| 当たるか(*直前))
         .flat_map(move |(種類, _)| 名乗りlist.全部の名乗り().iter().map(move |名乗り| 種類.to宣言(名乗り)))
 }
