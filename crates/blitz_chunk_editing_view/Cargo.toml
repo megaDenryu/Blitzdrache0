@@ -7,12 +7,14 @@ version.workspace = true
 workspace = true
 
 # チャンク編集の道具の画面(層5のうち画面を持つ側)。クレート名は裁定待ちの語である。道具のコアのファイルを、地形の焼きと描画の形式への変換を通してレンダラーへ渡す。
+# 描画束の出どころとプリミティブ描画項目の台帳は持たず、道具の画面が共有する blitz_editor_draw_bundle の値を操作のたびに借りる。
 # 参照: _doc/設計/ネイティブ版エディター基盤.md の層の表と判断18
 [dependencies]
 blitz_chunk_editing_core = { path = "../blitz_chunk_editing_core" }
 blitz_design = { path = "../blitz_design" }
 blitz_display = { path = "../blitz_display" }
 blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_editor_draw_bundle = { path = "../blitz_editor_draw_bundle" }
 blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }

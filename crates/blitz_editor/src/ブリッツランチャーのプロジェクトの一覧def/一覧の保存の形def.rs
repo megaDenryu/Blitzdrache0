@@ -1,18 +1,17 @@
-//! 一覧の版1のJSONと、型で持つ登録行との変換。
+//! 一覧のJSONと、型で持つ登録行との変換。
 
 use super::登録したプロジェクトlistdef::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError, 最後に開いた時刻, 登録したプロジェクト};
-use crate::エディターの利用者ごとの設定def::版確認用の保存の形;
-use blitz_editor_core::{保存の形の版の番号, 絶対ディレクトリパス, 読める保存の形の版の範囲};
+use crate::保存の形のバージョンつきの読み書きdef::{self, JSONの書き方};
+use blitz_editor_core::{リリースバージョンの番号, 絶対ディレクトリパス, 読み書きする保存の形のバージョン, 開発バージョンの番号};
 use std::path::Path;
 
-const 読める版: 読める保存の形の版の範囲 = 読める保存の形の版の範囲::new(保存の形の版の番号::new(1), 保存の形の版の番号::new(1));
+/// 一覧が読み書きする保存の形のバージョン。
+const 読み書きするバージョン: 読み書きする保存の形のバージョン = 読み書きする保存の形のバージョン::fromリリースバージョンと開発バージョン(リリースバージョンの番号::from番号(0), 開発バージョンの番号::from番号(1));
 
-/// 一覧の保存の形とは、版と登録行をJSONへ写す形のことである。
+/// 一覧の保存の形とは、登録行をJSONへ写す形のことである。
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct 一覧の保存の形 {
-    #[serde(rename = "版")]
-    版: u32,
     #[serde(rename = "プロジェクト")]
     プロジェクト: Vec<行の保存の形>,
 }
@@ -27,9 +26,7 @@ struct 行の保存の形 {
 
 impl 一覧の保存の形 {
     pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 一覧のreadError> {
-        let 版だけ = 版確認用の保存の形::try_from内容(内容)?;
-        読める版.check読める版(版だけ.版())?;
-        Ok(serde_json::from_slice(内容)?)
+        保存の形のバージョンつきの読み書きdef::try_parse内容(読み書きするバージョン, 内容)
     }
 
     pub(super) fn try_into行(self) -> Result<登録したプロジェクトList, 一覧のreadError> {
@@ -57,12 +54,10 @@ impl 一覧の保存の形 {
                 })
             })
             .collect::<Result<_, 一覧のwriteError>>()?;
-        Ok(Self {
-            版: 読める版.最新の版().番号(), プロジェクト
-        })
+        Ok(Self { プロジェクト })
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
-        serde_json::to_vec_pretty(self)
+        保存の形のバージョンつきの読み書きdef::to内容(読み書きするバージョン, self, JSONの書き方::整形)
     }
 }

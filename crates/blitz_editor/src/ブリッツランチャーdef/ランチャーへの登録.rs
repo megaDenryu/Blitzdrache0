@@ -15,7 +15,8 @@ impl MValueObject for ランチャーへの登録Kind {}
 
 pub(super) fn try_登録するフォルダーを選ぶ(選び方: &ファイルの選び方, 種類: ランチャーへの登録Kind) -> Result<Option<絶対ディレクトリパス>, ランチャーの操作Error> {
     let Some(フォルダー) = 選び方.プロジェクトフォルダーを選ぶ() else { return Ok(None) };
-    match プロジェクトの目印::try_read(&フォルダー) {
+    let 目印 = プロジェクトの目印::fromプロジェクトフォルダー(&フォルダー);
+    match 目印.try_read() {
         Ok(_) => {}
         Err(目印のreadError::目印が無い) => {
             let 作るか = match 種類 {
@@ -25,11 +26,13 @@ pub(super) fn try_登録するフォルダーを選ぶ(選び方: &ファイル�
             if !作るか {
                 return Ok(None);
             }
-            プロジェクトの目印::try_作る(&フォルダー)?;
+            目印.try_write新しい目印()?;
             // 作成と競合した既存の目印も、読める場合だけ登録する。
-            プロジェクトの目印::try_read(&フォルダー)?;
+            目印.try_read().map_err(|理由| ランチャーの操作Error::目印を読めない {
+                フォルダー: フォルダー.clone(), 理由
+            })?;
         }
-        Err(理由) => return Err(理由.into()),
+        Err(理由) => return Err(ランチャーの操作Error::目印を読めない { フォルダー, 理由 }),
     }
     Ok(Some(フォルダー))
 }

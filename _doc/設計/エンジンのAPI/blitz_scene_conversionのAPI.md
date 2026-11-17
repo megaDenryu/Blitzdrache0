@@ -18,7 +18,7 @@
 
 `blitz_chunk_editing_view` は、識別色のタイルで `写す材料を組む` を呼び、ゲームと同じ `try_to束の描画入力` に、そのまま読む並べ方と編集対象のチャンク座標を渡す。根拠: `crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:102`、`crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:103`、`crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:104`。
 
-`blitz_chunk_editing_view` は、高さの変更で焼き直した頂点にも `toレンダラーの頂点` を使い、描画項目の発行には `プリミティブ描画項目台帳::try_発行受け皿を詰め直して借りる` を使う。根拠: `crates/blitz_chunk_editing_view/src/焼き直した地面の頂点def.rs:39`、`crates/blitz_chunk_editing_view/src/地形の表示def.rs:136`。
+`blitz_chunk_editing_view` は、高さの変更で焼き直した頂点にも `toレンダラーの頂点` を使う。描画項目の発行に使う `プリミティブ描画項目台帳::try_発行受け皿を詰め直して借りる` は、`blitz_editor_draw_bundle` の `エディターの描画束の出どころと台帳::try_発行の受け皿を詰め直して借りる` が呼ぶ(`blitz_chunk_editing_view` は呼ばない)。根拠: `crates/blitz_chunk_editing_view/src/焼き直した地面の頂点def.rs:39`、`crates/blitz_editor_draw_bundle/src/エディターの描画束の出どころと台帳def.rs:43`、`crates/blitz_editor_draw_bundle/src/エディターの描画束の出どころと台帳def.rs:44`。
 
 `blitz_app` は変換の失敗を `起動Error::描画入力不正` で受け取り、`blitz_editor` は発行受け皿の詰め直しの失敗を `エディターの描画Error::描画項目を詰め直せなかった` で受け取る。根拠: `crates/blitz_app/src/error.rs:66`、`crates/blitz_editor/src/エディターの描画エラーdef.rs:18`。
 

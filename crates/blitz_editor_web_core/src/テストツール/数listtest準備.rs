@@ -2,7 +2,7 @@
 //! 層5の道具のコアに当たる部分であり、道具の通信の変換と層3のファイルの種類は持たない(コマンド型のダミーの道具の準備が、この編集ファイルを使って持つ)。製品のコードには入らない。
 #![allow(clippy::unwrap_used)]
 
-use blitz_editor_core::{保存できるファイル, 保存の内容, 戻した結果, 編集できるファイル, 読めなかった理由Kind, 読めなかった理由を判定できる, 適用した結果};
+use blitz_editor_core::{保存できるファイル, 保存の内容, 戻した結果, 編集できるファイル, 読めなかった理由Kind, 読めなかった理由の判定, 適用した結果};
 
 #[derive(Default)]
 pub(crate) struct 数List {
@@ -70,9 +70,9 @@ impl 編集できるファイル for 数List {
 #[error("{0}")]
 pub(crate) struct 数ListのreadError(serde_json::Error);
 
-impl 読めなかった理由を判定できる for 数ListのreadError {
+impl 読めなかった理由の判定 for 数ListのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
-        読めなかった理由Kind::内容が壊れていた
+        読めなかった理由Kind::内容破損
     }
 }
 

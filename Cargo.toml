@@ -43,6 +43,7 @@ members = [
     "crates/blitz_game_host",
     "crates/blitz_app",
     "crates/blitz_editor_view",
+    "crates/blitz_editor_draw_bundle",
     "crates/blitz_chunk_editing_view",
     "crates/blitz_chunk_editing_export",
     "crates/blitz_editor",
