@@ -9,18 +9,13 @@
 pub struct 残る線の集まりの番号(u64);
 
 impl 残る線の集まりの番号 {
-    /// 最初に置く集まりの番号。
-    pub(crate) const fn 最初の番号() -> Self {
+    /// 最初の番号(0)を返す。最初に置く集まりの番号である。
+    pub(crate) const fn new() -> Self {
         Self(0)
     }
 
     /// 次に置く集まりの番号。
     pub(crate) const fn 次の番号(self) -> Self {
         Self(self.0 + 1)
-    }
-
-    /// ログと呼び出し元との突き合わせに使う番号を返す。
-    pub fn 番号を返す(self) -> u64 {
-        self.0
     }
 }

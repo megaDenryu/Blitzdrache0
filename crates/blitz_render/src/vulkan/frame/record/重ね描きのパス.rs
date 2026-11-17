@@ -72,13 +72,13 @@ fn 残る線の集まりを描く(積み先: GPU命令の積み先<'_>, 入力: 
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let プッシュ定数 = 重ね描きのプッシュ定数::new(集まり.ずらし無しのビュー射影, 矩形の原点).toバイト列();
-    let 頂点バッファ一覧 = [集まり.頂点バッファ];
+    let 頂点バッファlist = [集まり.頂点バッファ];
     // 安全性: command_bufferは記録中であり、線のpipeline・layout・集まりの頂点バッファは生成済みで互換の組である。頂点バッファは置いたときの転送の完了を待って書き終えており、
     // 外した集まりのバッファは破棄待ちの列でこのフレームの送信がGPUで終わるまで破棄されない。プッシュ定数のバイト長はlayoutの範囲宣言と同じ`プッシュ定数のバイト長`である。
     unsafe {
         device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.線のpipeline);
         device.cmd_push_constants(command_buffer, 入力.layout, vk::ShaderStageFlags::VERTEX | vk::ShaderStageFlags::FRAGMENT, 0, &プッシュ定数);
-        device.cmd_bind_vertex_buffers(command_buffer, 0, &頂点バッファ一覧, &[0]);
+        device.cmd_bind_vertex_buffers(command_buffer, 0, &頂点バッファlist, &[0]);
         device.cmd_draw(command_buffer, 集まり.頂点の数, 1, 0, 0);
     }
 }
@@ -91,12 +91,12 @@ fn そのフレームの線と三角形を描く(積み先: GPU命令の積み�
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let プッシュ定数 = 重ね描きのプッシュ定数::new(入力.ずらし無しのビュー射影, 矩形の原点).toバイト列();
-    let 頂点バッファ一覧 = [入力.頂点バッファ];
+    let 頂点バッファlist = [入力.頂点バッファ];
     // 安全性: command_bufferは記録中であり、pipeline・layout・頂点バッファは生成済みで互換の組である。
     // プッシュ定数のバイト長はlayoutの範囲宣言と同じ`プッシュ定数のバイト長`である。
     unsafe {
         device.cmd_push_constants(command_buffer, 入力.layout, vk::ShaderStageFlags::VERTEX | vk::ShaderStageFlags::FRAGMENT, 0, &プッシュ定数);
-        device.cmd_bind_vertex_buffers(command_buffer, 0, &頂点バッファ一覧, &[0]);
+        device.cmd_bind_vertex_buffers(command_buffer, 0, &頂点バッファlist, &[0]);
         if 入力.線の頂点の数 > 0 {
             device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.線のpipeline);
             device.cmd_draw(command_buffer, 入力.線の頂点の数, 1, 0, 0);
