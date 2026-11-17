@@ -5,9 +5,9 @@ use blitz_editor_core::{保存の形の版の確認Error, 読めなかった理�
 
 use super::タイムラインの検証errordef::タイムラインの検証Error;
 
-/// タイムラインの読み込みErrorとは、保存の内容をタイムラインのファイルとして読めない理由のことである。JSON として読めない・版で断った・検証に落ちたの3つに分かれる。
+/// タイムラインのreadErrorとは、保存の内容をタイムラインのファイルとして読めない理由のことである。JSON として読めない・版で断った・検証に落ちたの3つに分かれる。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum タイムラインの読み込みError {
+pub enum タイムラインのreadError {
     /// JSON として読めない。UTF-8 でない保存の内容と、保存の形の欄に合わない保存の内容を含む。
     #[error("JSON として読めない: {説明}")]
     JSONとして読めない {
@@ -22,10 +22,10 @@ pub enum タイムラインの読み込みError {
     検証に落ちた(#[from] タイムラインの検証Error),
 }
 
-impl M不変Data for タイムラインの読み込みError {}
-impl MValueObject for タイムラインの読み込みError {}
+impl M不変Data for タイムラインのreadError {}
+impl MValueObject for タイムラインのreadError {}
 
-impl 読めなかった理由を判定できる for タイムラインの読み込みError {
+impl 読めなかった理由を判定できる for タイムラインのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),

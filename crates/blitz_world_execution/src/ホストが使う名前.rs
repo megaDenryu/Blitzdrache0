@@ -2,7 +2,7 @@
 
 // 世界実行の入口の全メソッドを実装するホスト側の包みが、下位のクレートへ直接依存せず署名を書けるようにする。
 pub use blitz_engine::カタログ;
-pub use blitz_engine::高さ場::高さ場の読み込みError;
+pub use blitz_engine::高さ場::高さ場のreadError;
 pub use blitz_game::確定済みの操作入力;
 pub use blitz_math::{ラジアン, 大域ワールド位置, 秒};
 pub use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;

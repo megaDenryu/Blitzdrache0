@@ -6,7 +6,7 @@
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md`「画面なしの起動(U3a)」。
 
 use crate::画面なしの起動def::画面なしの起動の指定;
-use crate::起動の指定def::{起動の指定, 起動の指定の読み込みError};
+use crate::起動の指定def::{起動の指定, 起動の指定のreadError};
 use crate::閉じられたときの扱いdef::閉じられたときの扱いKind;
 
 #[path = "エディターの起動の仕方def/エディターの実行指定def.rs"]
@@ -52,14 +52,14 @@ impl エディターの起動の仕方 {
     }
 
     /// 実行ファイルの名前を除いた起動の引数を読む。引数が無いか `--launcher` だけならブリッツランチャーを開き、画面なしの起動を先に区別し、残りは起動の指定へ渡す。
-    pub(crate) fn try_from起動の引数(引数: impl IntoIterator<Item = String>) -> Result<Self, 起動の指定の読み込みError> {
+    pub(crate) fn try_from起動の引数(引数: impl IntoIterator<Item = String>) -> Result<Self, 起動の指定のreadError> {
         let mut 引数 = 引数.into_iter().peekable();
         let Some(最初の語) = 引数.next() else {
             return Ok(Self::ブリッツランチャーを開く);
         };
         match 最初の語.as_str() {
             ブリッツランチャーの語 => match 引数.next() {
-                Some(語) => Err(起動の指定の読み込みError::知らない引数(語)),
+                Some(語) => Err(起動の指定のreadError::知らない引数(語)),
                 None => Ok(Self::ブリッツランチャーを開く),
             },
             画面なしの語 => 画面なしの起動の指定::try_from語の後の引数(引数).map(Self::画面なしで動かす),

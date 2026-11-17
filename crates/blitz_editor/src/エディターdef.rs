@@ -68,7 +68,7 @@ mod 部品が求める後始末listdef;
 use std::{sync::Arc, time::Instant};
 
 use crate::エディターの利用者ごとの設定def::{ツールバーの構成def, 利用者ごとの設定の書き戻し設定};
-use blitz_chunk_editing_core::世界のファイルの読み込みError;
+use blitz_chunk_editing_core::世界のファイルのreadError;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_display::アプリのウインドウdef::{アプリのウインドウ, 再描画の要求, 出来事が来たウインドウ};
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, プロジェクトの名前, 開いているファイルの管理};
@@ -434,7 +434,7 @@ impl エディター {
         操作: 自動テストが行わせる操作,
         開いているファイルの管理: &mut 書き換えのために借りた開いているファイルの管理<'_>,
         今: Instant,
-    ) -> Result<Option<ファイルの操作Result<世界のファイルの読み込みError>>, エディターの描画Error> {
+    ) -> Result<Option<ファイルの操作Result<世界のファイルのreadError>>, エディターの描画Error> {
         match 操作 {
             自動テストが行わせる操作::画面から求めた操作(画面の操作) => return Ok(self.try_画面から求めた操作を行う(画面の操作, 開いているファイルの管理, 今)?.into求める再描画を捨てたファイルの操作の結果()),
             自動テストが行わせる操作::メインのウインドウの出来事(出来事) => self.try_onウィンドウの出来事(self.表示.メインのウインドウ().id(), &出来事, 今)?,

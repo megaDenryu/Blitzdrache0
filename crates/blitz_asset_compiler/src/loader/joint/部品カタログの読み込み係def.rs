@@ -9,7 +9,7 @@
 use blitz_assembly::{部品カタログ, 部品カタログ組み立て器};
 use blitz_file::絶対ファイルパス;
 
-use super::error::部品カタログの読み込みError;
+use super::error::部品カタログのreadError;
 use super::部品のファイルdef::部品のglTFのファイル;
 
 pub struct 部品カタログの読み込み係 {
@@ -24,19 +24,19 @@ impl 部品カタログの読み込み係 {
     }
 
     /// 1件でも読めなければ、どのパスのどの破れかを添えて型付きエラーで返す。半端なカタログを返さない。
-    pub fn try_組み上げる(&self) -> Result<部品カタログ, 部品カタログの読み込みError> {
+    pub fn try_組み上げる(&self) -> Result<部品カタログ, 部品カタログのreadError> {
         let mut 組み立て器 = 部品カタログ組み立て器::empty();
         for ファイル in &self.ファイル一覧 {
             self.try_部品1件を積む(&mut 組み立て器, ファイル)?;
         }
-        組み立て器.try_into部品カタログ().map_err(部品カタログの読み込みError::カタログを組めない)
+        組み立て器.try_into部品カタログ().map_err(部品カタログのreadError::カタログを組めない)
     }
 
-    fn try_部品1件を積む(&self, 組み立て器: &mut 部品カタログ組み立て器, ファイル: &絶対ファイルパス) -> Result<(), 部品カタログの読み込みError> {
-        let 読めない = |誤り| 部品カタログの読み込みError::部品を読めない { パス: ファイル.to_string(), 誤り };
+    fn try_部品1件を積む(&self, 組み立て器: &mut 部品カタログ組み立て器, ファイル: &絶対ファイルパス) -> Result<(), 部品カタログのreadError> {
+        let 読めない = |誤り| 部品カタログのreadError::部品を読めない { パス: ファイル.to_string(), 誤り };
         let ファイル = 部品のglTFのファイル::new(ファイル);
         let 識別子 = ファイル.try_to部品id().map_err(読めない)?;
         let 定義 = ファイル.try_部品定義を読み取る().map_err(読めない)?;
-        組み立て器.try_部品を1つ積む(識別子, 定義).map_err(部品カタログの読み込みError::カタログを組めない)
+        組み立て器.try_部品を1つ積む(識別子, 定義).map_err(部品カタログのreadError::カタログを組めない)
     }
 }

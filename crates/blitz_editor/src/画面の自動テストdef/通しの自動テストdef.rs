@@ -28,7 +28,7 @@ mod 通しの自動テストフォルダーdef;
 #[path = "通しの自動テストdef/道具の画面の操作の後の期待.rs"]
 mod 道具の画面の操作の後の期待;
 
-use blitz_chunk_editing_core::{世界のファイル, 世界のファイルの読み込みError};
+use blitz_chunk_editing_core::{世界のファイル, 世界のファイルのreadError};
 use blitz_editor_view::{ファイルの操作Result, ファイルの開閉};
 use blitz_render::描画束と材質の世代;
 
@@ -82,7 +82,7 @@ impl 通しの自動テスト {
     }
 
     /// 操作の結果(ファイルの操作なら有り、道具の画面の操作と履歴の操作なら無い)と、操作の後のファイルの中身を期待と比べ、手順を1つ進める。
-    pub(crate) fn 操作の後を確かめる(&mut self, 操作: 通しの自動テストの操作, 結果: Option<&ファイルの操作Result<世界のファイルの読み込みError>>, 開閉: &ファイルの開閉<世界のファイル>) {
+    pub(crate) fn 操作の後を確かめる(&mut self, 操作: 通しの自動テストの操作, 結果: Option<&ファイルの操作Result<世界のファイルのreadError>>, 開閉: &ファイルの開閉<世界のファイル>) {
         self.ファイルの中身で操作の後を確かめる(操作, 結果, &ファイルの中身の状態::fromファイルの開閉(開閉));
     }
 

@@ -6,16 +6,16 @@ use blitz_editor_core::保存できるファイル;
 use blitz_math::メートル;
 
 use super::保存の形test準備::{保存の形として読む, 見出し};
-use crate::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界のファイル, 世界のファイルの読み込みError, 世界の区画割り, 世界の高さの格子};
+use crate::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界のファイル, 世界のファイルのreadError, 世界の区画割り, 世界の高さの格子};
 
 #[test]
 fn 固定識別値の無い保存の内容はチャンクのファイルでなく版の無い内容は版が無く区画割りが途中までなら足りない() {
-    assert_eq!(保存の形として読む(vec![0; 40]).unwrap_err(), 世界のファイルの読み込みError::チャンクのファイルではない);
-    assert_eq!(保存の形として読む(b"BLITZCH".to_vec()).unwrap_err(), 世界のファイルの読み込みError::チャンクのファイルではない);
-    assert_eq!(保存の形として読む(b"BLITZCHK".to_vec()).unwrap_err(), 世界のファイルの読み込みError::保存の形の版が無い);
+    assert_eq!(保存の形として読む(vec![0; 40]).unwrap_err(), 世界のファイルのreadError::チャンクのファイルではない);
+    assert_eq!(保存の形として読む(b"BLITZCH".to_vec()).unwrap_err(), 世界のファイルのreadError::チャンクのファイルではない);
+    assert_eq!(保存の形として読む(b"BLITZCHK".to_vec()).unwrap_err(), 世界のファイルのreadError::保存の形の版が無い);
     let mut 区画割りの途中まで = 見出し(2);
     区画割りの途中まで.extend([0; 7]);
-    assert_eq!(保存の形として読む(区画割りの途中まで).unwrap_err(), 世界のファイルの読み込みError::区画割りが足りない);
+    assert_eq!(保存の形として読む(区画割りの途中まで).unwrap_err(), 世界のファイルのreadError::区画割りが足りない);
 }
 
 #[test]

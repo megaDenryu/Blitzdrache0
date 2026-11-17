@@ -1,12 +1,12 @@
-//! 動物の区画の読み込みError: 動物の区画(種類8)の内容の中の動物1匹を読めない理由。区画の中の動物の番号(先頭が0)を持つ理由と、並び全体の検査の理由がある。
+//! 動物の区画のreadError: 動物の区画(種類8)の内容の中の動物1匹を読めない理由。区画の中の動物の番号(先頭が0)を持つ理由と、並び全体の検査の理由がある。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::動物の確認Error;
 
-/// 動物の区画の読み込みErrorとは、動物の区画の中の動物が、置ける動物の表に無い定義を指すか、識別子か名前が UTF-8 でないか、値が配置の検査を通らない理由のことである。
+/// 動物の区画のreadErrorとは、動物の区画の中の動物が、置ける動物の表に無い定義を指すか、識別子か名前が UTF-8 でないか、値が配置の検査を通らない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 動物の区画の読み込みError {
+pub enum 動物の区画のreadError {
     /// 動物定義の識別子が、置ける動物の表に無い。
     #[error("動物の区画の{動物の番号}番目の動物は、置ける動物の表に無い未知の動物定義を指す")]
     未知の動物定義 {
@@ -24,5 +24,5 @@ pub enum 動物の区画の読み込みError {
     値が不正(動物の確認Error),
 }
 
-impl M不変Data for 動物の区画の読み込みError {}
-impl MValueObject for 動物の区画の読み込みError {}
+impl M不変Data for 動物の区画のreadError {}
+impl MValueObject for 動物の区画のreadError {}

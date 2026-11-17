@@ -45,7 +45,7 @@ impl アセット監視状態 {
         let チャンク目録 = self.アセットディレクトリ.チャンク目録のファイル().try_読み込む()?;
         let 地表層テクスチャ集 = 地表層テクスチャ集の読み口::try_カタログから読み込む(&カタログ)?;
         let 内容 = 実行時シーンのファイル::fromカタログの安定id(&カタログ, &self.id)
-            .ok_or_else(|| blitz_engine::実行時シーンの読み込みError::カタログ未登録(self.id.clone()))?
+            .ok_or_else(|| blitz_engine::実行時シーンのreadError::カタログ未登録(self.id.clone()))?
             .try_内容を読み込む()?;
         let 起動時シーン = if self.確認済みの起動時シーン.as_ref().is_some_and(|確認済み| 確認済み.格納バイト列が同じか(&内容)) {
             起動時シーンの更新::同じ内容 { 内容 }

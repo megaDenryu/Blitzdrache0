@@ -10,7 +10,7 @@ use blitz_file::絶対ファイルパス;
 
 use super::error::アセットの配置Error;
 use crate::生成台帳def::{内容ハッシュ, 生成台帳の読み書きError};
-use crate::高さ格子のソース形式::{try_高さ格子を読み込む, 高さ格子ファイルの読み込みError};
+use crate::高さ格子のソース形式::{try_高さ格子を読み込む, 高さ格子ファイルのreadError};
 use blitz_terrain_bake::高さ格子;
 
 #[repr(transparent)]
@@ -31,7 +31,7 @@ impl 高さ格子のファイル {
         内容ハッシュ::try_from存在するファイルの中身(self.0.外部の道具へ渡すパス())
     }
 
-    pub fn try_読み込む(&self) -> Result<高さ格子, 高さ格子ファイルの読み込みError> {
+    pub fn try_読み込む(&self) -> Result<高さ格子, 高さ格子ファイルのreadError> {
         try_高さ格子を読み込む(&self.0)
     }
 

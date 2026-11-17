@@ -3,7 +3,7 @@
 #[derive(Debug, thiserror::Error)]
 pub enum 遠景のコンパイルError {
     #[error("高さ格子ファイルを読めなかった: {0}")]
-    高さ格子ファイル(#[from] crate::高さ格子のソース形式::高さ格子ファイルの読み込みError),
+    高さ格子ファイル(#[from] crate::高さ格子のソース形式::高さ格子ファイルのreadError),
     #[error("高さ場の組み立てに失敗した: {0}")]
     高さ場(#[from] crate::高さ場::高さ場のコンパイルError),
     #[error("高さ場の参照に失敗した: {0}")]

@@ -6,7 +6,7 @@
 
 use super::地表層テクスチャ集def::地表層テクスチャ集;
 use super::地表層テクスチャ集の安定id::世界の地表層テクスチャ集の安定IDの文字列;
-use super::地表層テクスチャ集の読み込みerrordef::地表層テクスチャ集の読み込みError;
+use super::地表層テクスチャ集のreaderrordef::地表層テクスチャ集のreadError;
 use crate::asset::実行時形式::try_実行時形式から地表層テクスチャ集を読む;
 use crate::asset::{アセットID, カタログ, 実行時形式のファイル};
 
@@ -17,7 +17,7 @@ pub enum 地表層テクスチャ集の読み口 {
 }
 
 impl 地表層テクスチャ集の読み口 {
-    pub fn try_カタログから読み込む(カタログ: &カタログ) -> Result<Self, 地表層テクスチャ集の読み込みError> {
+    pub fn try_カタログから読み込む(カタログ: &カタログ) -> Result<Self, 地表層テクスチャ集のreadError> {
         let id = アセットID::try_new(世界の地表層テクスチャ集の安定IDの文字列)?;
         let Some(パス) = カタログ.パスを参照する(&id) else {
             return Ok(Self::テクスチャ集を持たない世界);

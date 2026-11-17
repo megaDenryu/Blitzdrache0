@@ -9,7 +9,7 @@ use blitz_file::{ディレクトリの中の項目, 拡張子, 絶対ファイ�
 use super::jsonの入出力::{try_json構造体を保存する, try_json構造体を読む};
 use super::編集データディレクトリdef::{楽曲置き場のパス, 編集データディレクトリ};
 use crate::resource::{楽曲, 楽曲ID, 読み込んだ楽曲の版};
-use crate::storage::{保存要求Error, 読み込みError};
+use crate::storage::{保存要求Error, readError};
 
 /// 楽曲の正本のファイルの拡張子。置き場の宣言の雛形(`{}.json`)と同じ拡張子である。
 const 楽曲の正本の拡張子: 拡張子 = 拡張子::new("json");
@@ -27,7 +27,7 @@ impl 楽曲の保管係 {
         }
     }
 
-    pub(super) fn try_楽曲の一覧を読む(&self) -> Result<Vec<楽曲ID>, 読み込みError> {
+    pub(super) fn try_楽曲の一覧を読む(&self) -> Result<Vec<楽曲ID>, readError> {
         let 置き場 = self.楽曲置き場.このディレクトリ();
         if !置き場.在るか() {
             return Ok(Vec::new());
@@ -46,11 +46,11 @@ impl 楽曲の保管係 {
 
     /// 保存済みのJSONは形式版の欄を持たない旧版のこともあるため、版を判別してから現在の形へ変換する
     /// (参照: `resource/music/version/mod.rs`)。
-    pub(super) fn try_楽曲を読む(&self, 名乗り: &楽曲ID) -> Result<Option<楽曲>, 読み込みError> {
-        let ファイル = self.楽曲置き場.楽曲(名乗り).map_err(読み込みError::名乗りからファイル名を作れない)?;
+    pub(super) fn try_楽曲を読む(&self, 名乗り: &楽曲ID) -> Result<Option<楽曲>, readError> {
+        let ファイル = self.楽曲置き場.楽曲(名乗り).map_err(readError::名乗りからファイル名を作れない)?;
         let 読み込んだ版: Option<読み込んだ楽曲の版> = try_json構造体を読む(&ファイル)?;
         match 読み込んだ版.map(読み込んだ楽曲の版::try_into現在の形).transpose()? {
-            Some(読んだ楽曲) if &読んだ楽曲.名乗り != 名乗り => Err(読み込みError::名乗りとファイル名が食い違う {
+            Some(読んだ楽曲) if &読んだ楽曲.名乗り != 名乗り => Err(readError::名乗りとファイル名が食い違う {
                 ファイル名: 名乗り.文字列().to_string(),
                 名乗り: 読んだ楽曲.名乗り.文字列().to_string(),
             }),
@@ -66,9 +66,9 @@ impl 楽曲の保管係 {
 
     /// 正本のファイル名が名乗りとして成り立たないときは飛ばさず拒む。飛ばすと、置き場に在る楽曲が一覧から
     /// 黙って消え、同じ名乗りで保存し直したときに既存の正本を上書きする。置き場に混ざったディレクトリと別の拡張子のファイルは、呼び出し側が先に飛ばす。
-    fn try_ファイル名を名乗りとして解く(ファイル: &絶対ファイルパス) -> Result<楽曲ID, 読み込みError> {
+    fn try_ファイル名を名乗りとして解く(ファイル: &絶対ファイルパス) -> Result<楽曲ID, readError> {
         let 名乗りの文字列 = ファイル.拡張子を除いたファイル().名前の表記();
-        楽曲ID::try_new(名乗りの文字列).map_err(|error| 読み込みError::ファイル名を名乗りとして読めない {
+        楽曲ID::try_new(名乗りの文字列).map_err(|error| readError::ファイル名を名乗りとして読めない {
             ファイル名: ファイル.名前の表記(),
             説明: error.to_string(),
         })

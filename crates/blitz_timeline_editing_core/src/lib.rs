@@ -51,4 +51,4 @@ pub use タイムラインのファイルdef::タイムラインのファイル;
 pub use タイムラインのファイルの種類def::タイムラインのファイルの種類;
 pub use タイムラインの書き換えdef::タイムラインの書き換え;
 pub use トラックのコマンドdef::トラックCommand;
-pub use 保存の形def::{タイムラインの検証Error, タイムラインの読み込みError};
+pub use 保存の形def::{タイムラインの検証Error, タイムラインのreadError};

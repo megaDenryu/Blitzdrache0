@@ -3,7 +3,7 @@
 use super::jsonの入出力::{try_json構造体を保存する, try_json構造体を読む, try_バイナリを保存する, try_バイナリを読む};
 use super::編集データディレクトリdef::{チャンク置き場のパス, 編集データディレクトリ};
 use crate::resource::{チャンクの高さ編集, チャンク座標, チャンク構造, 地表材質の重み, 読み込んだチャンク構造の版};
-use crate::storage::{保存要求Error, 読み込みError};
+use crate::storage::{保存要求Error, readError};
 
 /// チャンクの保管係とは、チャンク置き場の下のチャンク1つごとの構造・高さ格子・材質重みの正本のファイルを読み書きする係のことである。
 #[derive(Clone)]
@@ -20,7 +20,7 @@ impl チャンクの保管係 {
 
     /// 保存済みのJSONは道路が1本だけだった頃の形のこともあるため、版を判別してから最新の形へ変換する
     /// (参照: `resource/チャンクの構造の版.rs`)。
-    pub(super) fn try_構造を読む(&self, 座標: チャンク座標) -> Result<Option<チャンク構造>, 読み込みError> {
+    pub(super) fn try_構造を読む(&self, 座標: チャンク座標) -> Result<Option<チャンク構造>, readError> {
         let 読み込んだ版: Option<読み込んだチャンク構造の版> = try_json構造体を読む(self.チャンク置き場.チャンク(座標).構造())?;
         読み込んだ版.map(読み込んだチャンク構造の版::try_into最新の形).transpose().map_err(Into::into)
     }
@@ -33,7 +33,7 @@ impl チャンクの保管係 {
         try_json構造体を保存する(self.チャンク置き場.チャンク(座標).構造(), &データ)
     }
 
-    pub(super) fn try_高さ格子を読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError> {
+    pub(super) fn try_高さ格子を読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, readError> {
         try_バイナリを読む(self.チャンク置き場.チャンク(座標).高さ格子())
     }
 
@@ -41,7 +41,7 @@ impl チャンクの保管係 {
         try_バイナリを保存する(self.チャンク置き場.チャンク(座標).高さ格子(), 格子.バイト列())
     }
 
-    pub(super) fn try_材質重みを読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 読み込みError> {
+    pub(super) fn try_材質重みを読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, readError> {
         try_バイナリを読む(self.チャンク置き場.チャンク(座標).材質重み())
     }
 

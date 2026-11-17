@@ -7,7 +7,7 @@ mod distant;
 
 pub(crate) use distant::try_遠景を読み込んで変換する;
 
-use blitz_engine::{アセットID, カタログ, シーンデータ, チャンク座標, 実行時シーンのファイル, 実行時シーンの読み込みError};
+use blitz_engine::{アセットID, カタログ, シーンデータ, チャンク座標, 実行時シーンのファイル, 実行時シーンのreadError};
 
 use crate::動いている世界Error;
 use blitz_render::描画束の中の対象;
@@ -64,7 +64,7 @@ pub(crate) fn try_シーンを読み込んで変換する(
     カタログ: &カタログ, 安定id: &アセットID, 並べ方: 描画対象の並べ方, 材料: シーンを描画入力へ写す材料<'_>
 ) -> Result<(シーンデータ, 束の描画入力), 動いている世界Error> {
     let シーン = 実行時シーンのファイル::fromカタログの安定id(カタログ, 安定id)
-        .ok_or_else(|| 実行時シーンの読み込みError::カタログ未登録(安定id.clone()))
+        .ok_or_else(|| 実行時シーンのreadError::カタログ未登録(安定id.clone()))
         .and_then(|ファイル| ファイル.try_読み込む())
         .map_err(動いている世界Error::シーン読込失敗)?;
     let 描画入力 = try_to束の描画入力(&シーン, 並べ方, 起動時シーンの所有チャンク, 材料)?;

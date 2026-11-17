@@ -17,7 +17,7 @@ use blitz_editor_view::{エディターのパネルの並べ方, パネルの番
 use sengen_egui::パネルの並べ方;
 use winit::dpi::{PhysicalPosition, PhysicalSize};
 
-use super::{エディターの利用者ごとの設定, メインのウインドウの位置と大きさ, 版確認用の保存の形, 設定から戻す並べ方, 設定の読み込みError};
+use super::{エディターの利用者ごとの設定, メインのウインドウの位置と大きさ, 版確認用の保存の形, 設定から戻す並べ方, 設定のreadError};
 use シーンビューの状態の保存の形def::シーンビューの状態の保存の形;
 use 版1の設定の保存の形def::版1の設定の保存の形;
 use 版2の設定の保存の形def::版2の設定の保存の形;
@@ -96,30 +96,30 @@ impl 設定の保存の形 {
     }
 
     /// 内容の版が読める範囲か確認し、版を見分けて設定を読む。第3版から第6版は保存した並べ方を戻し(第3版と第4版は、メインでないウインドウの位置と大きさを置き換えてから戻し)、版1と版2だけが初めの並べ方へ戻す選択を返す。読める範囲の外の版なら、版で断った理由を返す。
-    pub(super) fn try_from内容(内容: &[u8]) -> Result<エディターの利用者ごとの設定, 設定の読み込みError> {
-        let 版だけ = 版確認用の保存の形::try_from内容(内容).map_err(設定の読み込みError::内容を読めなかった)?;
+    pub(super) fn try_from内容(内容: &[u8]) -> Result<エディターの利用者ごとの設定, 設定のreadError> {
+        let 版だけ = 版確認用の保存の形::try_from内容(内容).map_err(設定のreadError::内容を読めなかった)?;
         let 確認済みの版 = 読める版.check読める版(版だけ.版())?;
         match 確認済みの版 {
             第3版 | 第4版 => serde_json::from_slice::<Self>(内容)
-                .map_err(設定の読み込みError::内容を読めなかった)
+                .map_err(設定のreadError::内容を読めなかった)
                 .map(|読んだ| Self {
                     並べ方: with第4版以前の意味のウインドウ(読んだ.並べ方),
                     ..読んだ
                 })
                 .and_then(Self::try_into設定),
-            第5版 | 第6版 => serde_json::from_slice::<Self>(内容).map_err(設定の読み込みError::内容を読めなかった).and_then(Self::try_into設定),
+            第5版 | 第6版 => serde_json::from_slice::<Self>(内容).map_err(設定のreadError::内容を読めなかった).and_then(Self::try_into設定),
             版2 => serde_json::from_slice::<版2の設定の保存の形>(内容)
-                .map_err(設定の読み込みError::内容を読めなかった)
+                .map_err(設定のreadError::内容を読めなかった)
                 .and_then(版2の設定の保存の形::try_into初めの並べ方へ戻す設定),
             版1 => serde_json::from_slice::<版1の設定の保存の形>(内容)
-                .map_err(設定の読み込みError::内容を読めなかった)
+                .map_err(設定のreadError::内容を読めなかった)
                 .and_then(版1の設定の保存の形::try_into初めの並べ方へ戻す設定),
             _ => panic!("読める保存の形の版の範囲が受け入れた版 {確認済みの版} を、版ごとの型へ振り分ける腕が無い。読める版の定数と振り分けの腕を合わせる"),
         }
     }
 
     /// 設定へ変える。
-    pub(super) fn try_into設定(self) -> Result<エディターの利用者ごとの設定, 設定の読み込みError> {
+    pub(super) fn try_into設定(self) -> Result<エディターの利用者ごとの設定, 設定のreadError> {
         let 並べ方 = 設定から戻す並べ方::保存した並べ方(エディターのパネルの並べ方::from保存した並べ方(self.並べ方));
         let シーンビューの状態 = self.シーンビューの状態list.into_iter().map(シーンビューの状態の保存の形::try_into番号と保存した状態).collect::<Result<_, _>>()?;
         Ok(エディターの利用者ごとの設定 {

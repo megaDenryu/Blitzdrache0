@@ -4,9 +4,9 @@ use blitz_editor_core::{保存の形の版の確認Error, 読めなかった理�
 
 use crate::物語帳の検証Error;
 
-/// 物語帳の読み込みErrorとは、保存の内容を物語帳として読めない理由のことである。RON として読めない・版で断った・検証に落ちたの3つに分かれる。
+/// 物語帳のreadErrorとは、保存の内容を物語帳として読めない理由のことである。RON として読めない・版で断った・検証に落ちたの3つに分かれる。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum 物語帳の読み込みError {
+pub enum 物語帳のreadError {
     /// RON として読めない。UTF-8 でない保存の内容と、物語帳の欄の形に合わない保存の内容を含む。
     #[error("RON として読めない: {0}")]
     RONとして読めない(#[from] ron::error::SpannedError),
@@ -18,7 +18,7 @@ pub enum 物語帳の読み込みError {
     検証に落ちた(#[from] 物語帳の検証Error),
 }
 
-impl 読めなかった理由を判定できる for 物語帳の読み込みError {
+impl 読めなかった理由を判定できる for 物語帳のreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
             Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),

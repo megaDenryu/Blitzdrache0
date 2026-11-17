@@ -5,7 +5,7 @@
 //! 覚える形にすると、一時ディレクトリを移した実行でカタログだけが見つかって生成物が見つからない。
 
 use super::catalog::カタログ;
-use super::実行時カタログの読み込みerrordef::実行時カタログの読み込みError;
+use super::実行時カタログのreaderrordef::実行時カタログのreadError;
 use super::実行時形式::try_実行時形式からカタログを読む;
 use super::実行時形式のファイルdef::実行時形式のファイル;
 
@@ -19,7 +19,7 @@ impl 実行時カタログのファイル {
         Self(実行時形式のファイル::fromファイル(ファイル))
     }
 
-    pub fn try_読み込む(&self) -> Result<カタログ, 実行時カタログの読み込みError> {
+    pub fn try_読み込む(&self) -> Result<カタログ, 実行時カタログのreadError> {
         let 書いたカタログ = try_実行時形式からカタログを読む(&self.0.try_バイト列を読む()?)?;
         let 基準 = self.0.入っているディレクトリ();
         let mut 読んだカタログ = カタログ::empty();

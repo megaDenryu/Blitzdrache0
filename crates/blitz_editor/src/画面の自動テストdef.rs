@@ -28,7 +28,7 @@ mod 通しの自動テストdef;
 
 use std::time::Instant;
 
-use blitz_chunk_editing_core::{世界のファイル, 世界のファイルの読み込みError};
+use blitz_chunk_editing_core::{世界のファイル, 世界のファイルのreadError};
 use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の表示Error};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_view::{エディターの画面, シーンビューの番号, ファイルの操作Result, ファイルの開閉};
@@ -99,7 +99,7 @@ impl 画面の自動テスト {
     }
 
     /// エディターが命令を行い終えた後に、この描画の通しの自動テストの操作があれば、画面から求めたファイルの操作の結果と操作の後のファイルの状態を確かめる。
-    pub(crate) fn 行わせた操作の後を確かめる(&mut self, 結果: Option<&ファイルの操作Result<世界のファイルの読み込みError>>, ファイル: &ファイルの開閉<世界のファイル>) {
+    pub(crate) fn 行わせた操作の後を確かめる(&mut self, 結果: Option<&ファイルの操作Result<世界のファイルのreadError>>, ファイル: &ファイルの開閉<世界のファイル>) {
         if let Some(操作) = self.通しの自動テスト.この描画で行う操作(self.進み.済んだ描画の数()) {
             self.通しの自動テスト.操作の後を確かめる(操作, 結果, ファイル);
         }

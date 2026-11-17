@@ -6,12 +6,12 @@
 
 use thiserror::Error;
 
-use crate::loader::部品カタログの読み込みError;
+use crate::loader::部品カタログのreadError;
 
 #[derive(Debug, Error)]
 pub enum 組み立てに使う部品の組み上げError {
     #[error("部品カタログを組み上げられない: {0}")]
-    部品カタログを組めない(#[from] 部品カタログの読み込みError),
+    部品カタログを組めない(#[from] 部品カタログのreadError),
 
     #[error("展開が置いた部品{部品の識別子}の原型が宣言した部品に無い")]
     置いた部品が宣言に無い { 部品の識別子: String }, // 規則が宣言していない部品を指している

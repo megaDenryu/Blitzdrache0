@@ -8,7 +8,7 @@ use thiserror::Error;
 use blitz_terrain_bake::高さ格子エラー;
 
 #[derive(Debug, Error)]
-pub enum 高さ格子ファイルの読み込みError {
+pub enum 高さ格子ファイルのreadError {
     #[error("高さ格子ファイルの読込に失敗した: {0}")]
     ファイル読込失敗(String),
     #[error("高さ格子のヘッダーが足りない: 実長{実長}バイト")]

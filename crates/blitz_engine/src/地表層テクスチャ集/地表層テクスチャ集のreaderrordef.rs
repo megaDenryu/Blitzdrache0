@@ -7,7 +7,7 @@ use crate::asset::実行時形式::地表層テクスチャ集の実行時形式
 use crate::asset::{アセットIDの生成Error, 実行時形式のファイルの読み取りError};
 
 #[derive(Debug, thiserror::Error)]
-pub enum 地表層テクスチャ集の読み込みError {
+pub enum 地表層テクスチャ集のreadError {
     #[error("地表層テクスチャ集の安定IDを組み立てられない: {0}")]
     安定IDが不正(#[from] アセットIDの生成Error),
     #[error("地表層テクスチャ集アセットのファイル読込に失敗した: {0}")]

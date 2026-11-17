@@ -5,7 +5,7 @@ use blitz_editor_view::エディターのパネルの並べ方;
 use winit::dpi::{PhysicalPosition, PhysicalSize};
 
 use super::シーンビューの状態の保存の形def::シーンビューの状態の保存の形;
-use super::設定の読み込みError;
+use super::設定のreadError;
 use crate::エディターの利用者ごとの設定def::{エディターの利用者ごとの設定, メインのウインドウの位置と大きさ};
 
 /// 版2の設定の保存の形とは、版2のメインのウインドウとシーンビューの状態だけを読む項目の組のことである。並べ方の項目は持たずに読み捨てる。
@@ -33,7 +33,7 @@ impl 版2のウインドウの保存の形 {
 }
 
 impl 版2の設定の保存の形 {
-    pub(super) fn try_into初めの並べ方へ戻す設定(self) -> Result<エディターの利用者ごとの設定, 設定の読み込みError> {
+    pub(super) fn try_into初めの並べ方へ戻す設定(self) -> Result<エディターの利用者ごとの設定, 設定のreadError> {
         let 残す番号 = serde_json::json!(エディターのパネルの並べ方::初めのシーンビューの番号());
         let シーンビューの状態: Vec<シーンビューの状態の保存の形> = self
             .シーンビューの状態list
@@ -41,7 +41,7 @@ impl 版2の設定の保存の形 {
             .filter(|状態| 状態.get("番号") == Some(&残す番号))
             .map(serde_json::from_value::<シーンビューの状態の保存の形>)
             .collect::<Result<_, _>>()
-            .map_err(設定の読み込みError::内容を読めなかった)?;
+            .map_err(設定のreadError::内容を読めなかった)?;
         Ok(エディターの利用者ごとの設定::from初めの並べ方へ戻す設定(
             self.メインのウインドウ.and_then(版2のウインドウの保存の形::intoメインのウインドウの位置と大きさ),
             シーンビューの状態.into_iter().map(シーンビューの状態の保存の形::try_into番号と保存した状態).collect::<Result<_, _>>()?,

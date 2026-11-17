@@ -98,7 +98,7 @@ pub use チャンク座標def::チャンク座標;
 pub use チャンク編集の変更の範囲def::チャンク編集の変更の範囲;
 pub use ドラッグ中の仮の地形def::{ドラッグ中の仮の地形, 筆のドラッグを確定できない理由};
 pub use 世界::*;
-pub use 保存の形def::{世界のファイルの読み込みError, 動物の区画の読み込みError, 建物の区画の読み込みError, 見下ろし図の下書きの区画の読み込みError};
+pub use 保存の形def::{世界のファイルのreadError, 動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
 pub use 動物::*;
 pub use 建物::*;
 pub use 押し当てた場所def::押し当てた場所;

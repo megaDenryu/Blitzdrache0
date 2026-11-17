@@ -32,7 +32,7 @@ pub enum 建物の格子の保存Error {
     カタログを組み直せない(#[from] blitz_asset_compiler::建物外形カタログの構築Error),
 
     #[error("組み直した建物外形カタログを読み戻せない: {0}")]
-    カタログを読み戻せない(#[from] crate::resource::建物外形カタログ読み込みError),
+    カタログを読み戻せない(#[from] crate::resource::建物外形カタログreadError),
 }
 
 impl IntoResponse for 建物の格子の保存Error {

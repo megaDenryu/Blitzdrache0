@@ -6,7 +6,7 @@
 #![allow(clippy::unwrap_used)]
 
 use crate::テストツール::テストディレクトリtest準備::{作り直す, 直下のファイル};
-use crate::{部品カタログの読み込みError, 部品カタログの読み込み係};
+use crate::{部品カタログのreadError, 部品カタログの読み込み係};
 
 enum 部品のファイルの状態 {
     無い,
@@ -25,7 +25,7 @@ fn 読めない部品が1件でもあるとき部品カタログはパスを添�
             ファイル.try_一時ファイル経由で書き込む(b"not a glb").unwrap();
         }
         match 部品カタログの読み込み係::fromファイルの並び(std::slice::from_ref(&ファイル)).try_組み上げる() {
-            Err(部品カタログの読み込みError::部品を読めない { パス, .. }) if パス == ファイル.to_string() => {}
+            Err(部品カタログのreadError::部品を読めない { パス, .. }) if パス == ファイル.to_string() => {}
             結果 => 失敗一覧.push(format!("{名前}: {:?}", 結果.map(|_| ()))),
         }
         ディレクトリ.try_中身ごと消す().unwrap();

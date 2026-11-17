@@ -6,7 +6,7 @@
 use crate::asset::{アセットIDの生成Error, 実行時形式のファイルの読み取りError, 高さ場の実行時形式の読み書きError};
 
 #[derive(Debug, thiserror::Error)]
-pub enum 高さ場の読み込みError {
+pub enum 高さ場のreadError {
     #[error("高さ場の安定IDを組み立てられない: {0}")]
     安定IDが不正(#[from] アセットIDの生成Error),
     #[error("高さ場アセットのファイル読込に失敗した: {0}")]

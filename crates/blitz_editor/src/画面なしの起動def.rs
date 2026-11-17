@@ -27,7 +27,7 @@ use crate::使い始めたプロジェクトフォルダーdef::使い始めた�
 use crate::本物の道具を足す工程::本物の道具を足す;
 use crate::機械で確かめる起動のプロジェクト;
 use crate::自動保存の扱いdef::自動保存の扱い;
-use crate::起動の指定def::起動の指定の読み込みError;
+use crate::起動の指定def::起動の指定のreadError;
 
 /// 標準出力へ出す、配信の URL の行の前置き。続けて配信の URL を書く。`cargo xtask editor-web-check` が同じ前置きでこの行を見つける。xtask が持つ同じ前置きとの一致は `cargo xtask conform` が確かめる。
 const 配信のURLの行の前置き: &str = "[blitz_editor] 配信のURL ";
@@ -47,22 +47,22 @@ impl MValueObject for 画面なしの起動の指定 {}
 
 impl 画面なしの起動の指定 {
     /// 画面なしの語の後の引数を読む。プロジェクトフォルダーを1つ読み、続けて番号があれば固定の番号に、無ければランダムにする。続けて `--autosave` があれば自動保存のファイルを使う。余りは拒む。
-    pub(crate) fn try_from語の後の引数(mut 引数: Peekable<impl Iterator<Item = String>>) -> Result<Self, 起動の指定の読み込みError> {
+    pub(crate) fn try_from語の後の引数(mut 引数: Peekable<impl Iterator<Item = String>>) -> Result<Self, 起動の指定のreadError> {
         let プロジェクトフォルダー = match 引数.next().map(絶対ディレクトリパス::try_from起動引数) {
-            None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定の読み込みError::プロジェクトフォルダーが無い),
-            Some(Err(理由)) => return Err(起動の指定の読み込みError::プロジェクトフォルダーを作れない(理由)),
+            None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定のreadError::プロジェクトフォルダーが無い),
+            Some(Err(理由)) => return Err(起動の指定のreadError::プロジェクトフォルダーを作れない(理由)),
             Some(Ok(プロジェクトフォルダー)) => プロジェクトフォルダー,
         };
         let ポートの方式 = match 引数.next_if(|語| 語 != 自動保存の語) {
             None => ポートの方式::ランダム,
             Some(語) => {
-                let 番号 = 語.parse::<u16>().map_err(|_| 起動の指定の読み込みError::ポート番号を読めない(語.clone()))?;
+                let 番号 = 語.parse::<u16>().map_err(|_| 起動の指定のreadError::ポート番号を読めない(語.clone()))?;
                 ポートの方式::固定(ポート番号::try_new(番号)?)
             }
         };
         let 自動保存 = 引数.next_if(|語| 語 == 自動保存の語).map_or(自動保存の扱い::使わない, |_| 自動保存の扱い::使う(自動保存の復旧の仕方::全部戻す));
         match 引数.next() {
-            Some(余り) => Err(起動の指定の読み込みError::知らない引数(余り)),
+            Some(余り) => Err(起動の指定のreadError::知らない引数(余り)),
             None => Ok(Self {
                 プロジェクトフォルダー,
                 ポートの方式,

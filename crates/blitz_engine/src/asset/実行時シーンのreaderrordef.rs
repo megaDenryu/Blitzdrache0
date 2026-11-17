@@ -4,7 +4,7 @@ use super::実行時形式のファイルdef::実行時形式のファイルの�
 use super::{id::アセットID, 実行時形式::アセットの実行時形式の読み書きError};
 
 #[derive(Debug, thiserror::Error)]
-pub enum 実行時シーンの読み込みError {
+pub enum 実行時シーンのreadError {
     #[error("カタログに未登録のアセットID: {0}")]
     カタログ未登録(アセットID),
     #[error("実行時アセットのファイル読込に失敗した: {0}")]

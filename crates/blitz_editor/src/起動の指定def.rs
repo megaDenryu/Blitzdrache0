@@ -13,9 +13,9 @@ use blitz_editor_core::{ルートの生成Error, 絶対ディレクトリパス}
 use blitz_editor_view::{ダイアログへの決め打ちの答え, ファイルの選び方};
 use winit::event_loop::EventLoopProxy;
 
-#[path = "起動の指定def/起動の指定の読み込みerrordef.rs"]
-mod 起動の指定の読み込みerrordef;
-pub(crate) use 起動の指定の読み込みerrordef::起動の指定の読み込みError;
+#[path = "起動の指定def/起動の指定のreaderrordef.rs"]
+mod 起動の指定のreaderrordef;
+pub(crate) use 起動の指定のreaderrordef::起動の指定のreadError;
 
 /// 編集する起動のプロジェクトフォルダーを指定する引数の語。
 pub(crate) const プロジェクトを指定する語: &str = "--project";
@@ -54,32 +54,32 @@ impl M不変Data for 起動の指定 {}
 impl MValueObject for 起動の指定 {}
 
 // 画面の自動テストの語の次の語を通しの自動テストフォルダーとして読む。語が無いか空ならフォルダーが無く、絶対パスへ直せなければその理由で拒む。
-fn try_通しの自動テストフォルダーを読む(語: Option<String>) -> Result<通しの自動テストフォルダー, 起動の指定の読み込みError> {
+fn try_通しの自動テストフォルダーを読む(語: Option<String>) -> Result<通しの自動テストフォルダー, 起動の指定のreadError> {
     match 語.map(通しの自動テストフォルダー::from起動の引数) {
-        None | Some(Err(ルートの生成Error::空である)) => Err(起動の指定の読み込みError::通しの自動テストフォルダーが無い),
-        Some(Err(理由)) => Err(起動の指定の読み込みError::通しの自動テストフォルダーを作れない(理由)),
+        None | Some(Err(ルートの生成Error::空である)) => Err(起動の指定のreadError::通しの自動テストフォルダーが無い),
+        Some(Err(理由)) => Err(起動の指定のreadError::通しの自動テストフォルダーを作れない(理由)),
         Some(Ok(フォルダー)) => Ok(フォルダー),
     }
 }
 
 // シーンビュー4つのGPU時間の計測の語の次の語を計測フォルダーとして読む。語が無いか空ならフォルダーが無く、絶対パスへ直せなければその理由で拒む。
-fn try_計測フォルダーを読む(語: Option<String>) -> Result<計測フォルダー, 起動の指定の読み込みError> {
+fn try_計測フォルダーを読む(語: Option<String>) -> Result<計測フォルダー, 起動の指定のreadError> {
     match 語.map(計測フォルダー::from起動の引数) {
-        None | Some(Err(ルートの生成Error::空である)) => Err(起動の指定の読み込みError::計測フォルダーが無い),
-        Some(Err(理由)) => Err(起動の指定の読み込みError::計測フォルダーを作れない(理由)),
+        None | Some(Err(ルートの生成Error::空である)) => Err(起動の指定のreadError::計測フォルダーが無い),
+        Some(Err(理由)) => Err(起動の指定のreadError::計測フォルダーを作れない(理由)),
         Some(Ok(フォルダー)) => Ok(フォルダー),
     }
 }
 
 impl 起動の指定 {
     /// 実行ファイルの名前を除いた起動の引数を、最初の語と残りに分けて読む。起動の語の後に描く回数が無ければその起動の既定の描く回数で描く。
-    pub(crate) fn try_from最初の語と残りの引数(語: String, 残り: impl IntoIterator<Item = String>) -> Result<Self, 起動の指定の読み込みError> {
+    pub(crate) fn try_from最初の語と残りの引数(語: String, 残り: impl IntoIterator<Item = String>) -> Result<Self, 起動の指定のreadError> {
         let mut 引数 = 残り.into_iter();
         let 指定 = match 語.as_str() {
             プロジェクトを指定する語 => {
                 let フォルダー = match 引数.next().map(絶対ディレクトリパス::try_from起動引数) {
-                    None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定の読み込みError::引数のプロジェクトフォルダーが無い),
-                    Some(Err(理由)) => return Err(起動の指定の読み込みError::プロジェクトフォルダーを作れない(理由)),
+                    None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定のreadError::引数のプロジェクトフォルダーが無い),
+                    Some(Err(理由)) => return Err(起動の指定のreadError::プロジェクトフォルダーを作れない(理由)),
                     Some(Ok(フォルダー)) => フォルダー,
                 };
                 Self::編集する(フォルダー)
@@ -90,10 +90,10 @@ impl 起動の指定 {
                 Self::画面を自動テストする(計画, フォルダー)
             }
             シーンビュー4つのGPU時間の計測の語 => Self::シーンビュー4つのGPU時間を計測する(シーンビュー4つのGPU時間の計測の計画::default(), try_計測フォルダーを読む(引数.next())?),
-            _ => return Err(起動の指定の読み込みError::知らない引数(語)),
+            _ => return Err(起動の指定のreadError::知らない引数(語)),
         };
         match 引数.next() {
-            Some(余り) => Err(起動の指定の読み込みError::知らない引数(余り)),
+            Some(余り) => Err(起動の指定のreadError::知らない引数(余り)),
             None => Ok(指定),
         }
     }
@@ -120,10 +120,10 @@ impl 起動の指定 {
 }
 
 // 起動の語の後の回数の語を描く回数として読む。回数の語が無ければ既定の描く回数であり、最小より少ない回数は拒む。
-fn try_描く回数を読む(回数の語: Option<String>, 既定: 描く回数) -> Result<描く回数, 起動の指定の読み込みError> {
+fn try_描く回数を読む(回数の語: Option<String>, 既定: 描く回数) -> Result<描く回数, 起動の指定のreadError> {
     let Some(回数の語) = 回数の語 else {
         return Ok(既定);
     };
-    let 数 = 回数の語.parse::<u32>().map_err(|_| 起動の指定の読み込みError::描く回数を読めない(回数の語.clone()))?;
+    let 数 = 回数の語.parse::<u32>().map_err(|_| 起動の指定のreadError::描く回数を読めない(回数の語.clone()))?;
     Ok(描く回数::try_new(数)?)
 }

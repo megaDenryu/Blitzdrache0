@@ -67,7 +67,7 @@ mod 表題def;
 pub use ブロックdef::ブロック;
 pub use ブロックの中身def::ブロックの中身;
 pub use ブロック識別子def::{ブロック識別子, ブロック識別子の生成Error};
-pub use 保存の形def::物語帳の読み込みError;
+pub use 保存の形def::物語帳のreadError;
 pub use 意図メモdef::意図メモ;
 pub use 改訂def::改訂;
 pub use 文def::文;

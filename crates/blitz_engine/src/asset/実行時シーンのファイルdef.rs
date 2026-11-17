@@ -6,7 +6,7 @@
 use super::catalog::カタログ;
 use super::id::アセットID;
 use super::シーンデータdef::シーンデータ;
-use super::実行時シーンの読み込みerrordef::実行時シーンの読み込みError;
+use super::実行時シーンのreaderrordef::実行時シーンのreadError;
 use super::実行時形式::try_実行時形式からシーンを読む;
 use super::実行時形式のファイルdef::実行時形式のファイル;
 
@@ -22,22 +22,22 @@ impl 実行時シーンのファイル {
     /// カタログが安定IDへ対応付けたファイル。登録が無ければ値なしを返す。
     ///
     /// 登録の不在をここで失敗にしないのは、不在が何を意味するかを呼び出し側の語彙が決めるためである。
-    /// 起動時とホットリロードは`実行時シーンの読み込みError`の未登録として、ストリーミングは`チャンクの読み込みError`の
+    /// 起動時とホットリロードは`実行時シーンのreadError`の未登録として、ストリーミングは`チャンクのreadError`の
     /// 未登録として、それぞれ自分の語彙で言う。
     pub fn fromカタログの安定id(カタログ: &カタログ, id: &アセットID) -> Option<Self> {
         カタログ.パスを参照する(id).map(|ファイル| Self(実行時形式のファイル::fromファイル(ファイル)))
     }
 
-    pub fn try_読み込む(&self) -> Result<シーンデータ, 実行時シーンの読み込みError> {
+    pub fn try_読み込む(&self) -> Result<シーンデータ, 実行時シーンのreadError> {
         self.try_内容を読み込む()?.try_シーンデータへ読む()
     }
 
-    pub fn try_内容を読み込む(&self) -> Result<実行時シーンの内容, 実行時シーンの読み込みError> {
+    pub fn try_内容を読み込む(&self) -> Result<実行時シーンの内容, 実行時シーンのreadError> {
         実行時シーンの内容::try_ファイルから読み込む(self.0.clone())
     }
 
     /// 読み込みと同時に、読んだバイト数を返す。ストリーミングの計器が1チャンクあたりの読込量を数える。
-    pub(crate) fn try_読み込んで読み込んだバイト数も返す(&self) -> Result<(シーンデータ, usize), 実行時シーンの読み込みError> {
+    pub(crate) fn try_読み込んで読み込んだバイト数も返す(&self) -> Result<(シーンデータ, usize), 実行時シーンのreadError> {
         let 内容 = self.try_内容を読み込む()?;
         let 読込バイト数 = 内容.バイト数();
         let シーン = 内容.try_シーンデータへ読む()?;

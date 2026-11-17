@@ -21,8 +21,8 @@ mod 保存の形の版def;
 mod 保存の形の読み取りdef;
 #[path = "保存の形def/動物の区画の内容def.rs"]
 mod 動物の区画の内容def;
-#[path = "保存の形def/動物の区画の読み込みerrordef.rs"]
-mod 動物の区画の読み込みerrordef;
+#[path = "保存の形def/動物の区画のreaderrordef.rs"]
+mod 動物の区画のreaderrordef;
 #[path = "保存の形def/区画の内容def.rs"]
 mod 区画の内容def;
 #[path = "保存の形def/区画の内容の版def.rs"]
@@ -56,12 +56,12 @@ use crate::{世界のファイル, 世界の区画割り};
 use 区画の内容def::区画の内容;
 use 区画の種類def::区画Kind;
 
-pub use 世界のファイルを読めない理由def::世界のファイルの読み込みError;
+pub use 世界のファイルを読めない理由def::世界のファイルのreadError;
 pub(crate) use 保存の形の版def::保存の形の版;
 pub(crate) use 保存の形の読み取りdef::保存の形の読み取り;
-pub use 動物の区画の読み込みerrordef::動物の区画の読み込みError;
-pub use 建物の区画を読めない理由def::建物の区画の読み込みError;
-pub use 見下ろし図の下書きの区画を読めない理由def::見下ろし図の下書きの区画の読み込みError;
+pub use 動物の区画のreaderrordef::動物の区画のreadError;
+pub use 建物の区画を読めない理由def::建物の区画のreadError;
+pub use 見下ろし図の下書きの区画を読めない理由def::見下ろし図の下書きの区画のreadError;
 
 /// 世界のファイルの、点を除いた拡張子。
 pub(crate) const 世界のファイルの点を除いた拡張子: &str = "blitzchunk";

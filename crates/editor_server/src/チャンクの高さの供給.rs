@@ -12,7 +12,7 @@ use axum::{
 };
 
 use crate::resource::チャンク座標;
-use crate::storage::{プロジェクト保管庫, 読み込みError};
+use crate::storage::{プロジェクト保管庫, readError};
 use crate::サーバー状態def::サーバー状態;
 use crate::マザーハイトマップの切り抜き::{try_マザーからチャンクの高さ編集を切り出す, 高さの切り出しError};
 use crate::失敗の応答::失敗応答を組み立てる;
@@ -21,7 +21,7 @@ use crate::失敗の応答::失敗応答を組み立てる;
 #[derive(thiserror::Error, Debug)]
 pub(crate) enum チャンク高さ格子の取り出しError {
     #[error("保管庫の読み込みに失敗した: {0}")]
-    読み込みに失敗(#[from] 読み込みError),
+    読み込みに失敗(#[from] readError),
 
     #[error("マザーハイトマップからの切り出しに失敗した: {0}")]
     切り出しに失敗(#[from] 高さの切り出しError),
