@@ -76,6 +76,10 @@ mod 保存した時点def;
 mod 保存できるファイルdef;
 #[path = "保存の内容def.rs"]
 mod 保存の内容def;
+#[path = "保存の形のバージョンdef.rs"]
+mod 保存の形のバージョンdef;
+#[path = "保存の形のバージョンの確認errordef.rs"]
+mod 保存の形のバージョンの確認errordef;
 #[path = "保存の形の版の番号def.rs"]
 mod 保存の形の版の番号def;
 #[path = "保存の形の版の確認errordef.rs"]
@@ -184,6 +188,8 @@ mod 自動保存の失敗def;
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
 mod 自動保存の復旧def;
+#[path = "読み書きする保存の形のバージョンdef.rs"]
+mod 読み書きする保存の形のバージョンdef;
 #[path = "読めなかった理由kinddef.rs"]
 mod 読めなかった理由kinddef;
 #[path = "読めなかった理由を判定できるdef.rs"]
@@ -232,6 +238,8 @@ pub use 使用中のプロジェクトフォルダーの生成errordef::使用�
 pub use 保存した時点def::保存した時点;
 pub use 保存できるファイルdef::保存できるファイル;
 pub use 保存の内容def::保存の内容;
+pub use 保存の形のバージョンdef::保存の形のバージョン;
+pub use 保存の形のバージョンの確認errordef::保存の形のバージョンの確認Error;
 pub use 保存の形の版の番号def::保存の形の版の番号;
 pub use 保存の形の版の確認errordef::保存の形の版の確認Error;
 pub use 保存先def::{保存先, 保存先の入出力Error};
@@ -275,6 +283,7 @@ pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
 pub use 自動保存の失敗def::自動保存の失敗;
 pub use 自動保存の復旧def::自動保存の復旧;
+pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
 pub use 読めなかった理由kinddef::読めなかった理由Kind;
 pub use 読めなかった理由を判定できるdef::読めなかった理由を判定できる;
 pub use 読める保存の形の版の範囲def::読める保存の形の版の範囲;
