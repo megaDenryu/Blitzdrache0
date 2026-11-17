@@ -7,7 +7,7 @@
 
 use blitz_chunk_editing_view::重ね描きの集め先;
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子, 開いている編集ファイルの識別子と更新番号};
-use blitz_editor_draw_bundle::描画束の貸し出し;
+use blitz_editor_draw_bundle::描画束の借用;
 use blitz_engine::世界の境界箱;
 use blitz_model_editing_core::モデルのファイル;
 use blitz_model_editing_view::{モデルの表示, モデルの表示Error, 映す対象のモデル};
@@ -46,11 +46,11 @@ impl シーンビューが映すモデル {
         &mut self,
         開いているファイル: &開いているファイルの管理,
         識別子: Option<開いている編集ファイルの識別子>,
-        貸し出し: &mut 描画束の貸し出し<'_>,
+        借用: &mut 描画束の借用<'_>,
     ) -> モデルの表示を揃える結果Result {
         let 映す対象のファイル = 識別子.and_then(|識別子| 開いているファイル.開いているファイルlist().find型付きのファイル::<モデルのファイル>(識別子));
         let 揃える入力 = 映す対象のファイル.map(映す対象のモデル::from開いているモデルのファイル);
-        match self.表示.try_set映す対象のモデル(揃える入力, 貸し出し) {
+        match self.表示.try_set映す対象のモデル(揃える入力, 借用) {
             Err(理由) => self.初めての揃えの失敗なら返す(理由),
             Ok(()) => match self.takeまだ寄せていないモデルの境界箱() {
                 Some(境界箱) => モデルの表示を揃える結果Result::視点を寄せる(境界箱),
