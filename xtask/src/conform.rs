@@ -43,6 +43,8 @@ pub(crate) mod ソースごとの判定;
 pub(crate) mod テストのディレクトリのレイアウト;
 #[path = "conform/テストのファイル.rs"]
 pub(crate) mod テストのファイル;
+#[path = "conform/テストの項目の読み飛ばし.rs"]
+pub(crate) mod テストの項目の読み飛ばし;
 #[path = "conform/デバイスを待たない再読み込み.rs"]
 pub(crate) mod デバイスを待たない再読み込み;
 #[path = "conform/ドキュメントの参照.rs"]

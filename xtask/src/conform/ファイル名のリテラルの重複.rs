@@ -16,8 +16,6 @@ mod allowance;
 mod extract;
 #[path = "ファイル名のリテラルの重複/tally.rs"]
 mod tally;
-#[path = "ファイル名のリテラルの重複/テストの項目の読み飛ばし.rs"]
-mod テストの項目の読み飛ばし;
 #[path = "ファイル名のリテラルの重複/バイト列の取り込みの引数.rs"]
 mod バイト列の取り込みの引数;
 #[path = "ファイル名のリテラルの重複/モジュールのファイルを指す属性.rs"]
@@ -35,6 +33,7 @@ use std::path::PathBuf;
 
 use super::error::規約検査Error;
 use super::violation::違反;
+use super::テストの項目の読み飛ばし;
 use super::原文の字句解析;
 use tally::検査の集計;
 
