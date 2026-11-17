@@ -36,8 +36,14 @@ impl 読み書きする保存の形のバージョン {
     pub fn check読み込み可能(&self, 読んだバージョン: 保存の形のバージョン) -> Result<(), 保存の形のバージョンの確認Error> {
         match 読んだバージョン.cmp(&self.0) {
             Ordering::Equal => Ok(()),
-            Ordering::Less => Err(保存の形のバージョンの確認Error::古いバージョン { 読んだバージョン, 読み書きするバージョン: self.0 }),
-            Ordering::Greater => Err(保存の形のバージョンの確認Error::新しいバージョン { 読んだバージョン, 読み書きするバージョン: self.0 }),
+            Ordering::Less => Err(保存の形のバージョンの確認Error::古いバージョン {
+                読んだバージョン,
+                読み書きするバージョン: self.0,
+            }),
+            Ordering::Greater => Err(保存の形のバージョンの確認Error::新しいバージョン {
+                読んだバージョン,
+                読み書きするバージョン: self.0,
+            }),
         }
     }
 }

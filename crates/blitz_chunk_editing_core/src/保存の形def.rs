@@ -25,10 +25,6 @@ mod 動物の区画の内容def;
 mod 区画の内容def;
 #[path = "保存の形def/区画の内容の読み書きするバージョンdef.rs"]
 mod 区画の内容の読み書きするバージョンdef;
-#[path = "保存の形def/見出しの読み書きするバージョンdef.rs"]
-mod 見出しの読み書きするバージョンdef;
-#[path = "保存の形def/詰めたバージョンdef.rs"]
-mod 詰めたバージョンdef;
 #[path = "保存の形def/区画の外枠def.rs"]
 mod 区画の外枠def;
 #[path = "保存の形def/区画の種類def.rs"]
@@ -45,6 +41,10 @@ mod 泥の被覆の区画の内容def;
 mod 見下ろし図の下書きの区画の内容def;
 #[path = "保存の形def/見下ろし図の下書きの区画を読めない理由def.rs"]
 mod 見下ろし図の下書きの区画を読めない理由def;
+#[path = "保存の形def/見出しの読み書きするバージョンdef.rs"]
+mod 見出しの読み書きするバージョンdef;
+#[path = "保存の形def/詰めたバージョンdef.rs"]
+mod 詰めたバージョンdef;
 #[path = "保存の形def/読めなかった理由を判定できるの実装.rs"]
 mod 読めなかった理由を判定できるの実装;
 #[path = "保存の形def/読んだ区画の集まりdef.rs"]
