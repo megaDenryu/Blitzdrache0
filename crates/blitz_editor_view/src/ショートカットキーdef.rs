@@ -91,12 +91,12 @@ impl MValueObject for ショートカットの組 {}
 
 impl ショートカットの組 {
     /// ショートカットキーを、表記に出す順に並べる。
-    pub fn 並べる(self) -> impl Iterator<Item = ショートカットキー> {
-        let 並び = match self {
+    pub fn iterショートカットキー(self) -> impl Iterator<Item = ショートカットキー> {
+        let キー配列 = match self {
             Self::無い => [None, None],
             Self::一つ(キー) => [Some(キー), None],
             Self::二つ(一つめ, 二つめ) => [Some(一つめ), Some(二つめ)],
         };
-        並び.into_iter().flatten()
+        キー配列.into_iter().flatten()
     }
 }

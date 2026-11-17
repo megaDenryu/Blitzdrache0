@@ -6,12 +6,12 @@ use std::marker::PhantomData;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 空間};
 
-use super::{三つの成分, 倍精度の向き};
+use super::{成分の3つ組, 倍精度の向き};
 
 /// 倍精度の変位とは、空間種の座標系で測った、長さと向きを持つ量の倍精度のx・y・z(メートル)のことである。
 #[repr(transparent)]
 pub struct 倍精度の変位<空間種> {
-    成分: 三つの成分,
+    成分: 成分の3つ組,
     _空間: PhantomData<空間種>,
 }
 
@@ -19,17 +19,17 @@ impl<空間種: 空間> M不変Data for 倍精度の変位<空間種> {}
 impl<空間種: 空間> MValueObject for 倍精度の変位<空間種> {}
 
 impl<空間種: 空間> 倍精度の変位<空間種> {
-    pub(super) const fn from成分(成分: 三つの成分) -> Self {
+    pub(super) const fn from成分(成分: 成分の3つ組) -> Self {
         Self { 成分, _空間: PhantomData }
     }
 
-    pub(super) fn 成分(self) -> 三つの成分 {
+    pub(super) fn 成分(self) -> 成分の3つ組 {
         self.成分
     }
 
     /// 東(Xの正)と上(Yの正)と南(Zの正)へ測った長さ(メートル)から作る。
     pub fn from東と上と南(東: f64, 上: f64, 南: f64) -> Self {
-        Self::from成分(三つの成分::new(東, 上, 南))
+        Self::from成分(成分の3つ組::new(東, 上, 南))
     }
 
     /// 2つの変位の和。

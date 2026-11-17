@@ -12,9 +12,9 @@ use crate::ファイルを映すパネルの番号;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ファイルの操作 {
     /// 保存先を選んで、その種類の新しいファイルを開く。世界のファイルは Ctrl+N。
-    新しく作る(開くファイルKind),
+    新しく作る(対象ファイルKind),
     /// その種類の保存したファイルを選んで開く。世界のファイルは Ctrl+O。
-    開く(開くファイルKind),
+    開く(対象ファイルKind),
     /// Ctrl+S。宛先のファイルを保存先へ書く。
     保存する,
     /// Ctrl+Shift+S。保存先を選び、選んだ先へ保存して、宛先のファイルの保存先をそこへ替える。
@@ -26,9 +26,9 @@ pub enum ファイルの操作 {
 impl M不変Data for ファイルの操作 {}
 impl MValueObject for ファイルの操作 {}
 
-/// 開くファイルKindとは、新しく作るか開くファイルが、世界のファイルかタイムラインかモデルのファイルかのことである。
+/// 対象ファイルKindとは、新しく作るか開くファイルが、世界のファイルかタイムラインかモデルのファイルかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 開くファイルKind {
+pub enum 対象ファイルKind {
     /// 世界のファイル(`.blitzchunk`)。
     世界のファイル,
     /// タイムラインのファイル。
@@ -37,10 +37,10 @@ pub enum 開くファイルKind {
     モデルのファイル,
 }
 
-impl M不変Data for 開くファイルKind {}
-impl MValueObject for 開くファイルKind {}
+impl M不変Data for 対象ファイルKind {}
+impl MValueObject for 対象ファイルKind {}
 
-impl 開くファイルKind {
+impl 対象ファイルKind {
     /// この種類のファイルを映すパネルの番号。世界のファイルは、ファイルを映すパネルが映さないため無い。
     pub fn intoファイルを映すパネルの番号(self) -> Option<ファイルを映すパネルの番号> {
         match self {

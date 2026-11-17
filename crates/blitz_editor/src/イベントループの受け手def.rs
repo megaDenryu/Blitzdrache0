@@ -134,7 +134,7 @@ impl イベントループの受け手 {
     fn 出していない失敗を出す(&mut self) {
         let 今 = Instant::now();
         match self.ウィンドウ.as_mut().map(エディターのウィンドウ::開いているエディターmut) {
-            Some(Some(エディター)) => self.出していない失敗.drain(..).for_each(|失敗| エディター.お知らせ欄へ知らせる(お知らせ欄へ出す知らせ::失敗を知らせる(失敗), 今)),
+            Some(Some(エディター)) => self.出していない失敗.drain(..).for_each(|失敗| エディター.お知らせ欄へ通知する(お知らせ欄へ出す知らせ::失敗を知らせる(失敗), 今)),
             Some(None) => {}
             None => self.出していない失敗.drain(..).for_each(|失敗| 失敗.print失敗の行()),
         }

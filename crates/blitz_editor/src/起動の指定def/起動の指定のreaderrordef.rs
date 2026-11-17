@@ -1,4 +1,4 @@
-//! 起動の引数を読めない理由の型。引数の解釈から、誤りの表示を分ける。
+//! 起動の引数を読めない理由の型。引数の解釈から、エラーの表示を分ける。
 
 use super::{シーンビュー4つのGPU時間の計測の語, プロジェクトを指定する語, 画面の自動テストの語};
 use crate::エディターの起動の仕方def::ブリッツランチャーの語;
@@ -7,7 +7,7 @@ use blitz_editor_core::ルートの生成Error;
 use blitz_editor_gateway::ポート番号の生成Error;
 use thiserror::Error;
 
-/// 起動の指定の誤りとは、起動の引数をエディターが読めなかった理由のことである。
+/// 起動の指定のreadErrorとは、起動の引数をエディターが読めなかった理由のことである。
 #[derive(Debug, Error)]
 pub(crate) enum 起動の指定のreadError {
     #[error(

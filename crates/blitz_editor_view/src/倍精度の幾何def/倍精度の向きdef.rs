@@ -7,12 +7,12 @@ use std::marker::PhantomData;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{方向, 空間};
 
-use super::{三つの成分, 倍精度の変位};
+use super::{成分の3つ組, 倍精度の変位};
 
 /// 倍精度の向きとは、空間種の座標系で測った長さ1の向きの、倍精度のx・y・zのことである。
 #[repr(transparent)]
 pub struct 倍精度の向き<空間種> {
-    成分: 三つの成分,
+    成分: 成分の3つ組,
     _空間: PhantomData<空間種>,
 }
 
@@ -21,23 +21,23 @@ impl<空間種: 空間> MValueObject for 倍精度の向き<空間種> {}
 
 impl<空間種: 空間> 倍精度の向き<空間種> {
     // 前提: 成分の長さは1である。
-    pub(super) const fn from長さ1の成分(成分: 三つの成分) -> Self {
+    pub(super) const fn from長さ1の成分(成分: 成分の3つ組) -> Self {
         Self { 成分, _空間: PhantomData }
     }
 
     /// 鉛直に上を向く向き。
     pub const fn 真上() -> Self {
-        Self::from長さ1の成分(三つの成分::new(0.0, 1.0, 0.0))
+        Self::from長さ1の成分(成分の3つ組::new(0.0, 1.0, 0.0))
     }
 
     /// 鉛直に下を向く向き。
     pub const fn 真下() -> Self {
-        Self::from長さ1の成分(三つの成分::new(0.0, -1.0, 0.0))
+        Self::from長さ1の成分(成分の3つ組::new(0.0, -1.0, 0.0))
     }
 
     /// 単精度の方向を倍精度へ広げ、長さ1へ正規化し直す。正規化できなければ無い。
     pub fn from単精度の方向(方向: 方向<空間種>) -> Option<Self> {
-        倍精度の変位::from成分(三つの成分::new(f64::from(方向.x()), f64::from(方向.y()), f64::from(方向.z()))).正規化する()
+        倍精度の変位::from成分(成分の3つ組::new(f64::from(方向.x()), f64::from(方向.y()), f64::from(方向.z()))).正規化する()
     }
 
     /// 長さ1の変位。外積と内積を変位の計算へ渡すために使う。

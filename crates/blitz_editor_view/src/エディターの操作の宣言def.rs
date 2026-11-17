@@ -61,7 +61,7 @@ impl エディターの操作の宣言 {
     pub fn ショートカットの表記(&self) -> Cow<'static, str> {
         match 操作の固定の表記::宣言から読む(self) {
             Some(表記) => Cow::Borrowed(表記.ショートカットの表記()),
-            None => Cow::Owned(self.ショートカット.並べる().map(|キー| キー.表記()).collect::<Vec<_>>().join(" / ")),
+            None => Cow::Owned(self.ショートカット.iterショートカットキー().map(|キー| キー.表記()).collect::<Vec<_>>().join(" / ")),
         }
     }
     /// 操作の説明にショートカットを添える。ショートカットが無ければ説明だけを返す。
