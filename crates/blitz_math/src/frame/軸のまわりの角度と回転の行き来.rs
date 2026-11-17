@@ -13,7 +13,6 @@ use crate::units::ラジアン;
 impl<入力空間: 空間, 出力空間: 空間> クォータニオン<入力空間, 出力空間> {
     /// 座標軸のまわりに角度だけ回す回転。角度が有限でなければ拒む。
     pub fn try_from座標軸のまわりの角度(軸: 符号付きの座標軸, 角度: ラジアン) -> Result<Self, クォータニオンの生成Error> {
-        let [x, y, z, w] = Quat::from_axis_angle(方向::<入力空間>::from符号付きの座標軸(軸).内部ベクトル(), 角度.値()).to_array();
-        Self::try_from_xyzw配列([x, y, z, w])
+        Self::try_from_xyzw配列(Quat::from_axis_angle(方向::<入力空間>::from符号付きの座標軸(軸).内部ベクトル(), 角度.値()).to_array())
     }
 }

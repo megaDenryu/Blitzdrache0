@@ -30,13 +30,14 @@ pub(crate) fn 光空間の格子へ寄せる(位置: 大域ワールド位置, �
         return 位置;
     }
     let 基底 = 光空間の基底(光の向き);
-    let ずれ = DVec3::from_array(位置.境界用xyz配列()) - DVec3::from_array(基準.境界用xyz配列());
+    let 基準の成分 = DVec3::from_array(基準.境界用xyz配列());
+    let ずれ = DVec3::from_array(位置.境界用xyz配列()) - 基準の成分;
     let mut 寄せたずれ = DVec3::ZERO;
     for 軸 in 基底 {
         let 成分 = ずれ.dot(軸);
         寄せたずれ += 軸 * ((成分 / 刻み).round() * 刻み);
     }
-    大域ワールド位置::from_xyz配列((DVec3::from_array(基準.境界用xyz配列()) + 寄せたずれ).to_array())
+    大域ワールド位置::from_xyz配列((基準の成分 + 寄せたずれ).to_array())
 }
 
 /// 光の向きを1軸に取る直交基底。上向きの手掛かりは+Yを既定とし、光が真上または真下に近いときだけ+Zへ替える。

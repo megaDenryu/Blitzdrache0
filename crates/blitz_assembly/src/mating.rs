@@ -18,8 +18,8 @@ mod 子の原点;
 mod 寸法の一致の確認;
 #[path = "mating/接合def.rs"]
 mod 接合def;
-#[path = "mating/接合面の伸びdef.rs"]
-mod 接合面の伸びdef;
+#[path = "mating/接合面の伸び率def.rs"]
+mod 接合面の伸び率def;
 #[path = "mating/接合面の実寸def.rs"]
 mod 接合面の実寸def;
 #[path = "mating/親の変換.rs"]
