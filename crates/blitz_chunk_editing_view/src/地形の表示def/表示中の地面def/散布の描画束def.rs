@@ -7,7 +7,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「散布の約束」の「層ごとに新しく要るもの」のレンダラー(層1)に要るもの。
 
 use blitz_chunk_editing_core::{チャンクの格子点の範囲, 世界の高さの格子, 散布の個体List};
-use blitz_editor_draw_bundle::{描画束の番号の割り当て, 描画束の借用};
+use blitz_editor_draw_bundle::{描画束の借用, 描画束の番号の割り当て};
 use blitz_engine::{シーンデータ, メッシュデータ, メッシュ頂点属性, メッシュ頂点属性の生成Error, 描画対象ID, 描画対象データ, 描画形状, 材質集合, 頂点の接線};
 use blitz_math::{メートル, 位置, 方向};
 use blitz_render::{レンダラーError, 描画対象の添字, 描画束の中の対象, 頂点の原点からの距離の上限, 頂点を書き換える描画対象の宣言};

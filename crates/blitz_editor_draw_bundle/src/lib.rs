@@ -12,12 +12,12 @@
 
 #[path = "エディターの描画束の出どころと台帳def.rs"]
 mod エディターの描画束の出どころと台帳def;
+#[path = "描画束の借用def.rs"]
+mod 描画束の借用def;
 #[path = "描画束の番号の割り当て.rs"]
 pub mod 描画束の番号の割り当て;
 #[path = "描画束の登録errordef.rs"]
 mod 描画束の登録errordef;
-#[path = "描画束の借用def.rs"]
-mod 描画束の借用def;
 #[path = "描画束の登録先def.rs"]
 mod 描画束の登録先def;
 
