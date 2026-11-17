@@ -8,12 +8,12 @@ use blitz_design::{MValueObject, M不変Data};
 
 /// 編集ファイルの版とは、開いている編集ファイルが、適用・取り消し・やり直しのたびに1つ進める、増える一方の番号のことである。同じ開いている編集ファイルの中でだけ比べる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct 編集ファイルの版(u64);
+pub struct 編集ファイルの更新番号(u64);
 
-impl M不変Data for 編集ファイルの版 {}
-impl MValueObject for 編集ファイルの版 {}
+impl M不変Data for 編集ファイルの更新番号 {}
+impl MValueObject for 編集ファイルの更新番号 {}
 
-impl 編集ファイルの版 {
+impl 編集ファイルの更新番号 {
     // 開いた時点の版。
     pub(crate) const fn new() -> Self {
         Self(0)

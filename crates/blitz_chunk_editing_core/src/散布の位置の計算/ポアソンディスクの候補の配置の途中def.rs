@@ -5,7 +5,7 @@
 use super::中心から測った候補の位置def::中心から測った候補の位置;
 use super::候補のセルの格子def::候補のセルの格子;
 use super::種から決まる乱数def::種から決まる乱数;
-use crate::実数の床の計算::calc実数の整数の床;
+use crate::実数の切り下げの計算::calc切り下げた整数;
 
 /// 生成待ちの点1つから候補を置こうとする回数。
 const 一つの点から試す回数: u32 = 30;
@@ -57,8 +57,8 @@ impl ポアソンディスクの候補の配置の途中 {
     fn 生成待ちから選ぶ(&mut self) -> usize {
         let 長さ = self.生成待ち.len();
         let 長さの実数 = u32::try_from(長さ).map_or(f64::from(u32::MAX), f64::from);
-        calc実数の整数の床(self.乱数.calc次の実数() * 長さの実数)
-            .and_then(|床| usize::try_from(床).ok())
+        calc切り下げた整数(self.乱数.calc次の実数() * 長さの実数)
+            .and_then(|切り下げた値| usize::try_from(切り下げた値).ok())
             .filter(|添字| *添字 < 長さ)
             .unwrap_or_else(|| panic!("0以上1未満の乱数に一覧の長さ{長さ}を掛けた床は、一覧の添字のはずである"))
     }

@@ -4,7 +4,7 @@
 //! 版を進める計算はしない。版を進めるのは層3の開いている編集ファイルだけであり、ここは層3が出す識別子と版を持って等しさを比べるだけである。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{編集ファイルの版, 開いている編集ファイルの識別子};
+use blitz_editor_core::{編集ファイルの更新番号, 開いている編集ファイルの識別子};
 
 use crate::映しているファイルdef::映しているファイル;
 
@@ -12,7 +12,7 @@ use crate::映しているファイルdef::映しているファイル;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 番号を指した時点のファイル {
     識別子: 開いている編集ファイルの識別子,
-    版: 編集ファイルの版,
+    版: 編集ファイルの更新番号,
 }
 
 impl M不変Data for 番号を指した時点のファイル {}
@@ -20,7 +20,7 @@ impl MValueObject for 番号を指した時点のファイル {}
 
 impl 番号を指した時点のファイル {
     /// 番号を読んだときのファイルの識別子と版から作る。
-    pub(crate) fn from識別子と版(識別子: 開いている編集ファイルの識別子, 版: 編集ファイルの版) -> Self {
+    pub(crate) fn from識別子と版(識別子: 開いている編集ファイルの識別子, 版: 編集ファイルの更新番号) -> Self {
         Self { 識別子, 版 }
     }
 
@@ -45,7 +45,7 @@ impl 番号を指した時点のファイル {
     }
 
     /// 番号を読んだときのファイルの版。
-    pub(crate) fn 版(&self) -> 編集ファイルの版 {
+    pub(crate) fn 版(&self) -> 編集ファイルの更新番号 {
         self.版
     }
 }
