@@ -6,7 +6,7 @@
 use std::cmp::Reverse;
 
 use crate::conform::健康診断の判定def::健康診断の判定;
-use crate::conform::記録の状態def::記録の状態;
+use crate::conform::記録の状態def::記録の状態の種類;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum 表示の塊 {
@@ -30,7 +30,7 @@ pub enum 並び順の鍵 {
 }
 
 impl 並び順の鍵 {
-    pub fn from行数の判定と状態と名前(判定: 健康診断の判定, 状態: 記録の状態, 名前: String) -> Self {
+    pub fn from行数の判定と状態と名前(判定: 健康診断の判定, 状態: 記録の状態の種類, 名前: String) -> Self {
         Self::from状態と群ごとの鍵(
             状態,
             群ごとの鍵::行数 {
@@ -41,7 +41,7 @@ impl 並び順の鍵 {
         )
     }
 
-    pub fn from宣言的データリテラルの状態と名前(状態: 記録の状態, 名前: String) -> Self {
+    pub fn from宣言的データリテラルの状態と名前(状態: 記録の状態の種類, 名前: String) -> Self {
         Self::from状態と群ごとの鍵(
             状態,
             群ごとの鍵::宣言的データリテラル {
@@ -50,7 +50,7 @@ impl 並び順の鍵 {
         )
     }
 
-    pub fn from型の分量の判定と状態と名前(判定: 健康診断の判定, 状態: 記録の状態, 名前: String) -> Self {
+    pub fn from型の分量の判定と状態と名前(判定: 健康診断の判定, 状態: 記録の状態の種類, 名前: String) -> Self {
         Self::from状態と群ごとの鍵(
             状態,
             群ごとの鍵::型の分量 {
@@ -65,7 +65,7 @@ impl 並び順の鍵 {
         Self::参照先のない記録 { 名前 }
     }
 
-    fn from状態と群ごとの鍵(状態: 記録の状態, 群ごとの鍵: 群ごとの鍵) -> Self {
+    fn from状態と群ごとの鍵(状態: 記録の状態の種類, 群ごとの鍵: 群ごとの鍵) -> Self {
         let 塊 = if 状態.見直しが要るか() { 表示の塊::見直しが要るもの } else { 表示の塊::経過観察中 };
         Self::計測に現れたもの { 塊, 群ごとの鍵 }
     }

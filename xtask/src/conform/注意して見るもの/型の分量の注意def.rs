@@ -6,42 +6,40 @@ use std::fmt;
 
 use super::並び順の鍵def::並び順の鍵;
 use crate::conform::健康診断の判定def::健康診断の判定;
-use crate::conform::記録の状態def::記録の状態;
+use crate::conform::記録の状態def::{記録の状態, 記録の状態の種類};
 use crate::型の分量::型の所在;
 
 pub struct 型の分量の注意 {
     所在: 型の所在,
     型の判定: 健康診断の判定,
     内訳: String, // 指標ごとの数と判定を並べた表示。型の分量の判定が組む
-    状態: 記録の状態,
-    記録した数: Option<String>,   // 記録した3つの数を表示の形へ写した文字列。型の分量の経過観察が組む
+    状態: 記録の状態<String>, // 持つ記録した数は、記録した3つの数を表示の形へ写した文字列。型の分量の経過観察が組む
     宣言が走査に現れないか: bool, // 記録に宣言の数があるのに、今の計測に宣言が現れない
 }
 
 impl 型の分量の注意 {
-    pub fn from判定と状態(所在: &型の所在, 型の判定: 健康診断の判定, 内訳: String, 状態: 記録の状態, 記録した数: Option<String>, 宣言が走査に現れないか: bool) -> Self {
+    pub fn from判定と状態(所在: &型の所在, 型の判定: 健康診断の判定, 内訳: String, 状態: 記録の状態<String>, 宣言が走査に現れないか: bool) -> Self {
         Self {
             所在: 所在.clone(),
             型の判定,
             内訳,
             状態,
-            記録した数,
             宣言が走査に現れないか,
         }
     }
 
-    pub const fn 状態(&self) -> 記録の状態 {
-        self.状態
+    pub const fn 状態の種類(&self) -> 記録の状態の種類 {
+        self.状態.種類()
     }
 
     pub fn 並び順の鍵(&self) -> 並び順の鍵 {
-        並び順の鍵::from型の分量の判定と状態と名前(self.型の判定, self.状態, self.所在.to_string())
+        並び順の鍵::from型の分量の判定と状態と名前(self.型の判定, self.状態.種類(), self.所在.to_string())
     }
 }
 
 impl fmt::Display for 型の分量の注意 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let 状態 = self.状態.to記録した数付きの文字列(self.記録した数.as_deref());
+        let 状態 = self.状態.to記録した数付きの文字列(|数| 数.clone());
         let 注記 = if self.宣言が走査に現れないか { "・宣言が走査に現れない" } else { "" };
         write!(f, "注意 型の分量 {} {} {状態}{注記}: {} の型「{}」", self.型の判定, self.内訳, self.所在.定義ファイルの文字列(), self.所在.型名())
     }
