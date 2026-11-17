@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::前に出す返事のreaderrordef::前に出す返事のreadError;
 use super::通信の取り決め;
-use crate::保存の形のバージョンの欄::{self, JSONの書き方};
+use crate::保存の形のバージョンつきの読み書き::{self, JSONの書き方};
 
 /// 前に出す返事の種類とは、前に出す頼みを受けたエディターが返す答えのことである。頼みの識別子が自分の識別子と同じなら届け先へ届けて「前に出す」を、違えば「識別子が違う」を返す。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -32,7 +32,7 @@ impl 前に出す返事の通信の形 {
 
     /// 改行を含まない1行の内容から読む。保存の形のバージョンを先に確かめ、読み書きするバージョンと違えば残りを読まない。
     pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 前に出す返事のreadError> {
-        保存の形のバージョンの欄::try_読む(通信の取り決め::読み書きするバージョン, 内容)
+        保存の形のバージョンつきの読み書き::try_parse内容(通信の取り決め::読み書きするバージョン, 内容)
     }
 
     pub(super) fn 返事(&self) -> 前に出す返事の種類 {
@@ -41,6 +41,6 @@ impl 前に出す返事の通信の形 {
 
     /// 送る1行。JSONの末尾に改行を付ける。
     pub(super) fn try_to1行(&self) -> serde_json::Result<Vec<u8>> {
-        保存の形のバージョンの欄::to内容(通信の取り決め::読み書きするバージョン, self, JSONの書き方::改行つき1行)
+        保存の形のバージョンつきの読み書き::to内容(通信の取り決め::読み書きするバージョン, self, JSONの書き方::改行つき1行)
     }
 }
