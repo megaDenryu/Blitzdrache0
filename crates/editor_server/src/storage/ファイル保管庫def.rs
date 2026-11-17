@@ -24,7 +24,7 @@ use 編集データディレクトリdef::編集データディレクトリ;
 pub use 編集データディレクトリdef::{チャンクのパス, プロジェクトの中のパス};
 
 use crate::resource::{チャンクの高さ編集, チャンク座標, チャンク構造, マザーハイトマップ, マテリアル台帳, 地表材質の重み, 大域世界構造, 楽曲, 楽曲ID};
-use crate::storage::{プロジェクト保管庫, 保存要求Error, readError};
+use crate::storage::{プロジェクト保管庫, 保存要求Error, 正本ファイルのreadError};
 use crate::プロジェクトのルート::プロジェクトルート;
 
 /// ファイル保管庫とは、`プロジェクト保管庫`をプロジェクトルート配下のファイルへ読み書きする
@@ -51,7 +51,7 @@ impl ファイル保管庫 {
 }
 
 impl プロジェクト保管庫 for ファイル保管庫 {
-    fn try_大域世界の構造を読む(&self) -> Result<Option<大域世界構造>, readError> {
+    fn try_大域世界の構造を読む(&self) -> Result<Option<大域世界構造>, 正本ファイルのreadError> {
         self.大域世界.try_構造を読む()
     }
 
@@ -59,7 +59,7 @@ impl プロジェクト保管庫 for ファイル保管庫 {
         self.大域世界.try_構造を検証して保存する(データ)
     }
 
-    fn try_大域世界の高さ格子を読む(&self) -> Result<Option<Vec<u8>>, readError> {
+    fn try_大域世界の高さ格子を読む(&self) -> Result<Option<Vec<u8>>, 正本ファイルのreadError> {
         self.大域世界.try_高さ格子を読む()
     }
 
@@ -67,7 +67,7 @@ impl プロジェクト保管庫 for ファイル保管庫 {
         self.大域世界.try_高さ格子を検証して保存する(格子)
     }
 
-    fn try_チャンクの構造を読む(&self, 座標: チャンク座標) -> Result<Option<チャンク構造>, readError> {
+    fn try_チャンクの構造を読む(&self, 座標: チャンク座標) -> Result<Option<チャンク構造>, 正本ファイルのreadError> {
         self.チャンク.try_構造を読む(座標)
     }
 
@@ -75,7 +75,7 @@ impl プロジェクト保管庫 for ファイル保管庫 {
         self.チャンク.try_構造を検証して保存する(座標, データ)
     }
 
-    fn try_チャンクの高さ格子を読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, readError> {
+    fn try_チャンクの高さ格子を読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 正本ファイルのreadError> {
         self.チャンク.try_高さ格子を読む(座標)
     }
 
@@ -83,7 +83,7 @@ impl プロジェクト保管庫 for ファイル保管庫 {
         self.チャンク.try_高さ格子を検証して保存する(座標, 格子)
     }
 
-    fn try_チャンクの材質重みを読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, readError> {
+    fn try_チャンクの材質重みを読む(&self, 座標: チャンク座標) -> Result<Option<Vec<u8>>, 正本ファイルのreadError> {
         self.チャンク.try_材質重みを読む(座標)
     }
 
@@ -91,7 +91,7 @@ impl プロジェクト保管庫 for ファイル保管庫 {
         self.チャンク.try_材質重みを検証して保存する(座標, 重み)
     }
 
-    fn try_マテリアル台帳を読む(&self) -> Result<Option<マテリアル台帳>, readError> {
+    fn try_マテリアル台帳を読む(&self) -> Result<Option<マテリアル台帳>, 正本ファイルのreadError> {
         self.マテリアル台帳.try_読む()
     }
 
@@ -99,11 +99,11 @@ impl プロジェクト保管庫 for ファイル保管庫 {
         self.マテリアル台帳.try_検証して保存する(データ)
     }
 
-    fn try_楽曲の一覧を読む(&self) -> Result<Vec<楽曲ID>, readError> {
+    fn try_楽曲の一覧を読む(&self) -> Result<Vec<楽曲ID>, 正本ファイルのreadError> {
         self.楽曲.try_楽曲の一覧を読む()
     }
 
-    fn try_楽曲を読む(&self, 名乗り: &楽曲ID) -> Result<Option<楽曲>, readError> {
+    fn try_楽曲を読む(&self, 名乗り: &楽曲ID) -> Result<Option<楽曲>, 正本ファイルのreadError> {
         self.楽曲.try_楽曲を読む(名乗り)
     }
 

@@ -1,23 +1,23 @@
-//! `readError`・`保存要求Error`のIntoResponse実装。参照: `失敗の応答`。
+//! `正本ファイルのreadError`・`保存要求Error`のIntoResponse実装。参照: `失敗の応答`。
 
 use axum::{
     http::StatusCode,
     response::{IntoResponse, Response},
 };
 
-use super::{保存要求Error, readError};
+use super::{保存要求Error, 正本ファイルのreadError};
 use crate::失敗の応答::失敗応答を組み立てる;
 
-impl IntoResponse for readError {
+impl IntoResponse for 正本ファイルのreadError {
     fn into_response(self) -> Response {
         let 種別 = match &self {
-            readError::ファイル読み込みに失敗(_) => "読み込みエラー",
-            readError::Json解釈に失敗(_) => "JSON解析エラー",
-            readError::旧版移行に失敗(_) => "旧版移行エラー",
-            readError::楽曲の版を移行できない(_) => "楽曲の版エラー",
-            readError::ファイル名を名乗りとして読めない { .. } => "置き場の名前エラー",
-            readError::名乗りとファイル名が食い違う { .. } => "名乗り不一致エラー",
-            readError::名乗りからファイル名を作れない(_) => "置き場の名前エラー",
+            正本ファイルのreadError::ファイル読み込みに失敗(_) => "読み込みエラー",
+            正本ファイルのreadError::Json解釈に失敗(_) => "JSON解析エラー",
+            正本ファイルのreadError::旧版移行に失敗(_) => "旧版移行エラー",
+            正本ファイルのreadError::楽曲の版を移行できない(_) => "楽曲の版エラー",
+            正本ファイルのreadError::ファイル名を名乗りとして読めない { .. } => "置き場の名前エラー",
+            正本ファイルのreadError::名乗りとファイル名が食い違う { .. } => "名乗り不一致エラー",
+            正本ファイルのreadError::名乗りからファイル名を作れない(_) => "置き場の名前エラー",
         };
         失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, 種別, self.to_string())
     }

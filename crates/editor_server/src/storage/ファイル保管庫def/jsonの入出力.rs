@@ -5,9 +5,9 @@
 use blitz_file::絶対ファイルパス;
 use serde::{Serialize, de::DeserializeOwned};
 
-use crate::storage::{保存要求Error, readError};
+use crate::storage::{保存要求Error, 正本ファイルのreadError};
 
-pub(super) fn try_json構造体を読む<T: DeserializeOwned>(ファイル: &絶対ファイルパス) -> Result<Option<T>, readError> {
+pub(super) fn try_json構造体を読む<T: DeserializeOwned>(ファイル: &絶対ファイルパス) -> Result<Option<T>, 正本ファイルのreadError> {
     if !ファイル.在るか() {
         return Ok(None);
     }
@@ -22,7 +22,7 @@ pub(super) fn try_json構造体を保存する<T: Serialize>(ファイル: &絶�
     Ok(())
 }
 
-pub(super) fn try_バイナリを読む(ファイル: &絶対ファイルパス) -> Result<Option<Vec<u8>>, readError> {
+pub(super) fn try_バイナリを読む(ファイル: &絶対ファイルパス) -> Result<Option<Vec<u8>>, 正本ファイルのreadError> {
     if !ファイル.在るか() {
         return Ok(None);
     }

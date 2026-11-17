@@ -2,7 +2,7 @@
 //! 保存は最新の形だけで行うため、往復ではなく「旧版を書いて最新で読む」向きだけを固定する。
 
 use crate::resource::チャンク構造移行Error;
-use crate::storage::readError;
+use crate::storage::正本ファイルのreadError;
 use crate::{チャンク座標, プロジェクト保管庫};
 
 fn 旧版のチャンク構造の保存の文字列() -> serde_json::Value {
@@ -62,7 +62,7 @@ fn 対応定義の無い旧版の塔は明示的に拒否する() {
     let エラー = 保管庫.try_チャンクの構造を読む(座標).unwrap_err();
     assert!(matches!(
         &エラー,
-        readError::旧版移行に失敗(チャンク構造移行Error::対応する建物定義が無い { 建物識別子, .. }) if 建物識別子 == "old-building-1"
+        正本ファイルのreadError::旧版移行に失敗(チャンク構造移行Error::対応する建物定義が無い { 建物識別子, .. }) if 建物識別子 == "old-building-1"
     ));
 }
 

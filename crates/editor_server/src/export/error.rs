@@ -38,7 +38,7 @@ pub enum 書き出しError {
     散布の個体数が上限を越えている { 件数: usize, 上限: usize },
 
     #[error("保管庫の読み込みに失敗した: {0}")]
-    読み込みに失敗(#[from] crate::storage::readError),
+    読み込みに失敗(#[from] crate::storage::正本ファイルのreadError),
 
     #[error("出力先ファイルへの書き込みに失敗した: {0}")]
     書き込みに失敗(#[from] std::io::Error),
