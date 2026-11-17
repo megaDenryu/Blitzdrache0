@@ -58,7 +58,7 @@ pub(crate) enum 設定のreadError {
 impl 読めなかった理由を判定できる for 設定のreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
-            Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),
+            Self::版が読める範囲外(理由) => 読めなかった理由Kind::バージョンで断った((*理由).into()),
             Self::ファイルを読めなかった(_) => 読めなかった理由Kind::入出力に失敗した,
             Self::カメラの量不正(_) | Self::内容を読めなかった(_) => 読めなかった理由Kind::内容が壊れていた,
         }

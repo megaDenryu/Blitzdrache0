@@ -21,7 +21,7 @@ pub enum 物語帳のreadError {
 impl 読めなかった理由を判定できる for 物語帳のreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
-            Self::版が読める範囲外(理由) => 読めなかった理由Kind::版で断った(*理由),
+            Self::版が読める範囲外(理由) => 読めなかった理由Kind::バージョンで断った((*理由).into()),
             Self::RONとして読めない(_) | Self::確認に落ちた(_) => 読めなかった理由Kind::内容が壊れていた,
         }
     }
