@@ -1,7 +1,7 @@
 //! 仕様データのreadError: 保存の内容か通信の値を、仕様データとして読めない理由。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{保存の形の版の確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
+use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由を判定できる};
 
 /// 仕様データのreadErrorとは、保存の内容か通信の値を仕様データとして読めない理由のことである。形の検証だけを行い、形のほかの不変条件は見ない。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -18,9 +18,9 @@ pub enum 仕様データのreadError {
         /// 合わなかった理由の文。
         説明: String,
     },
-    /// 版の欄を持つオブジェクトの版が、読める範囲の外にある。古すぎる版と新しすぎる版のどちらかは、断る理由が持つ。
-    #[error("仕様データの版で断った: {0}")]
-    版が読める範囲外(#[from] 保存の形の版の確認Error),
+    /// バージョンの欄を持つオブジェクトのバージョンが、読み書きするバージョンと違う。古いバージョンと新しいバージョンのどちらかは、断る理由が持つ。
+    #[error("仕様データのバージョン不一致: {0}")]
+    バージョン不一致(#[from] 保存の形のバージョンの確認Error),
 }
 
 impl M不変Data for 仕様データのreadError {}
@@ -29,7 +29,7 @@ impl MValueObject for 仕様データのreadError {}
 impl 読めなかった理由を判定できる for 仕様データのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {
-            Self::版が読める範囲外(理由) => 読めなかった理由Kind::バージョン不一致((*理由).into()),
+            Self::バージョン不一致(理由) => 読めなかった理由Kind::バージョン不一致(*理由),
             Self::JSONとして読めない { .. } | Self::形に合わない { .. } => 読めなかった理由Kind::内容破損,
         }
     }
