@@ -61,12 +61,12 @@ impl モデル素データ {
     }
 
     pub(crate) fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, モデルのreadError> {
-        let 見出し: 版の見出し = serde_json::from_slice(バイト列).map_err(jsonとして読めない失敗)?;
+        let 見出し: 版の見出し = serde_json::from_slice(バイト列).map_err(toモデルのreaderror)?;
         読める版.check読める版(保存の形の版の番号::new(見出し.版))?;
-        serde_json::from_slice(バイト列).map_err(jsonとして読めない失敗)
+        serde_json::from_slice(バイト列).map_err(toモデルのreaderror)
     }
 }
 
-fn jsonとして読めない失敗(理由: serde_json::Error) -> モデルのreadError {
+fn toモデルのreaderror(理由: serde_json::Error) -> モデルのreadError {
     モデルのreadError::JSONとして読めない { 説明: 理由.to_string() }
 }
