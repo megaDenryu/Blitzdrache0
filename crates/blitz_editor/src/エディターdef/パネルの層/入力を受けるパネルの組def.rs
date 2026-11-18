@@ -15,9 +15,9 @@ use blitz_editor_view::{エディターの画面, 宛先のファイルの情報
 use winit::event::{ElementState, MouseButton, WindowEvent};
 
 use super::super::道具の層::登録した道具List;
-use super::{シーンビューの番号, パネルの番号, 借りたパネル, 入力を受けるパネル, 寄せる対象, 寄せる対象の判定材料, 押したパネルの状態};
+use super::{シーンビューの番号, パネルの番号, 借りたパネル, 入力を受けるパネル, 押したパネルの状態};
 use crate::シーンビューdef::{シーンビューのイベント, 押したボタン};
-use crate::シーンビューの集まりdef::シーンビューの集まり;
+use crate::シーンビューの集まりdef::{シーンビューの集まり, 寄せる対象, 寄せる対象の判定材料};
 use crate::再生の層def::操作の表示に使う再生の値;
 use crate::画面の自動テストdef::シーンビュー4つの自動テストの操作;
 
