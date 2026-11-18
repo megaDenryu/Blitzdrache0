@@ -39,7 +39,7 @@ use super::視点ごとの描画資源の表def::視点ごとの描画資源の�
 use crate::error::レンダラーError;
 use crate::ui描画データ::UI描画データ;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::frame::UI描画入力;
+use crate::vulkan::frame::{UI描画入力, 提示する画像};
 use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::readback::読み戻し対象;
@@ -247,13 +247,26 @@ impl ウインドウの描画先とUI {
     }
 
     /// UIだけの描画で、メインでないウインドウごとに描画を始め、提示画像を取得し、UIを組み立てる。飛ばしたウインドウは並びに入れない。
+    /// 返す並びは作業領域から借りたものであり、提示した後に`uiだけの描画の並びを返す`で返す。失敗したフレームでは返さずに捨てる。
     pub(in crate::renderer) fn try_uiだけを描くメインでないウインドウを取得してuiを組む(
         &mut self,
         装置: &GPUの装置,
         描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
         一覧: &[UIだけを描くメインでないウインドウ<'_>],
     ) -> Result<Vec<UI単独描画ウインドウ>, レンダラーError> {
-        self.ウインドウの描画先の表.try_uiだけを描くメインでないウインドウを取得してuiを組む(装置, &mut self.uiリソース, 描画完了を待ち終えたスロット, 一覧)
+        let mut 描く = self.描くウインドウの作業領域.uiだけを描くウインドウlistを借りる();
+        self.ウインドウの描画先の表.try_uiだけを描くメインでないウインドウを取得してuiを組む(装置, &mut self.uiリソース, 描画完了を待ち終えたスロット, 一覧, &mut 描く)?;
+        Ok(描く)
+    }
+
+    /// UIだけの描画で、送信と提示へ渡す提示する画像を積む空の並びを、作業領域から借りる。
+    pub(in crate::renderer) fn 提示する画像listを借りる(&mut self) -> Vec<提示する画像> {
+        self.描くウインドウの作業領域.提示する画像listを借りる()
+    }
+
+    /// UIだけの描画で提示し終えたメインでないウインドウの並びと提示する画像の並びを、作業領域へ返す。
+    pub(in crate::renderer) fn uiだけの描画の並びを返す(&mut self, ウインドウlist: Vec<UI単独描画ウインドウ>, 提示する画像list: Vec<提示する画像>) {
+        self.描くウインドウの作業領域.uiだけの描画の並びを返す(ウインドウlist, 提示する画像list);
     }
 
     /// 提示が報告したウインドウごとの劣化を、そのウインドウの描画先へ反映する。
