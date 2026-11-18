@@ -1,12 +1,23 @@
 //! 章の本文を構成するブロック。
 
 use crate::{ブロックの中身, ブロック識別子, 文, 文の中の位置, 新しいブロック識別子, 物語帳のコマンドの確認Error, 登場人物識別子};
+use blitz_design::{MEntity, M不変Data, M不変Entity};
 
 /// ブロックとは、章の本文を構成する1単位のことである。識別子と中身を持つ。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ブロック {
     識別子: ブロック識別子,
     中身: ブロックの中身,
+}
+
+impl M不変Data for ブロック {}
+impl M不変Entity for ブロック {}
+impl MEntity for ブロック {
+    type 識別子 = ブロック識別子;
+
+    fn 識別子(&self) -> &ブロック識別子 {
+        &self.識別子
+    }
 }
 
 impl ブロック {

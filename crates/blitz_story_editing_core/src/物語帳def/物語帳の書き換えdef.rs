@@ -5,12 +5,16 @@
 //! 注意: 作れるのは物語帳の章の編集セッションの終了と、登場人物の並びの確かめ(`check登場人物listの置き換え`)だけであり、確かめは作るときに台詞の話者が登録されていることを確かめる。物語帳を部品へ分けて組み直す経路は無い。
 
 use crate::{物語帳, 登場人物List, 章Listの書き換え};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 物語帳の書き換えとは、物語帳の章の並びの一部を書き換える操作か、登場人物の並びを置き換える操作を値で表したもののことである。適用すると、適用の前へ戻す逆の書き換えが得られる。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 物語帳の書き換え {
     内容: 書き換えの内容,
 }
+
+impl M不変Data for 物語帳の書き換え {}
+impl MValueObject for 物語帳の書き換え {}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum 書き換えの内容 {

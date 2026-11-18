@@ -4,6 +4,7 @@
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第3段前半の実装の設計.md` の「編集ファイルの型と値の型」。
 
 use crate::{ブロック, 意図メモ, 新しいブロック識別子, 本文, 章識別子, 表題};
+use blitz_design::{MEntity, M不変Data, M不変Entity};
 
 /// 章とは、物語のひとまとまりのことである。識別子・表題・意図メモ・本文を持つ。本文はブロックを1つも持たないこともある。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -12,6 +13,16 @@ pub struct 章 {
     表題: 表題,
     意図メモ: 意図メモ,
     本文: 本文,
+}
+
+impl M不変Data for 章 {}
+impl M不変Entity for 章 {}
+impl MEntity for 章 {
+    type 識別子 = 章識別子;
+
+    fn 識別子(&self) -> &章識別子 {
+        &self.識別子
+    }
 }
 
 impl 章 {

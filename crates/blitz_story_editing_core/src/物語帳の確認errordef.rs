@@ -1,6 +1,7 @@
 //! 物語帳の確認の失敗の理由。どの値がどの条件を破ったかを文に書く。
 
 use crate::{ブロック識別子, 登場人物名, 登場人物識別子, 章識別子, 表題};
+use blitz_design::{MValueObject, M不変Data};
 
 /// 物語帳の確認Errorとは、物語帳の不変条件を満たさなかった理由のことである。空の識別子の3つと台詞の話者の識別子が空の選択肢は、保存の形の素データを物語帳へ変換するときだけ起きる。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -58,3 +59,6 @@ pub enum 物語帳の確認Error {
         話者: 登場人物識別子,
     },
 }
+
+impl M不変Data for 物語帳の確認Error {}
+impl MValueObject for 物語帳の確認Error {}

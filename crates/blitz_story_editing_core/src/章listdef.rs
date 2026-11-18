@@ -14,6 +14,7 @@ mod 章の位置def;
 #[path = "章listdef/章の所在def.rs"]
 mod 章の所在def;
 
+use blitz_design::{MValueObject, M不変Data};
 use std::collections::HashSet;
 
 use 入る章の重なりの確認::check入る章の重なり;
@@ -28,6 +29,9 @@ use crate::{ブロック識別子, 意図メモ, 新しいブロック識別子,
 pub(crate) struct 章List {
     章list: Vec<章>,
 }
+
+impl M不変Data for 章List {}
+impl MValueObject for 章List {}
 
 impl 章List {
     // 章の並びから、識別子が重ならないことを確かめて章Listを作る。章ごとに、章の識別子、その章のブロックの識別子の順に見る。

@@ -4,6 +4,7 @@
 //! 台詞の話者が並びに在ることは、この型では確かめず、物語帳が確かめる。
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第3段前半の実装の設計.md` の「編集ファイルの型と値の型」。
 
+use blitz_design::{MValueObject, M不変Data};
 use std::collections::HashSet;
 
 use crate::{物語帳のコマンドの確認Error, 物語帳の確認Error, 登場人物, 登場人物名, 登場人物識別子};
@@ -13,6 +14,9 @@ use crate::{物語帳のコマンドの確認Error, 物語帳の確認Error, 登
 pub(crate) struct 登場人物List {
     登場人物list: Vec<登場人物>,
 }
+
+impl M不変Data for 登場人物List {}
+impl MValueObject for 登場人物List {}
 
 impl 登場人物List {
     // 登場人物の並びから、識別子が重ならないことを確かめて登場人物Listを作る。

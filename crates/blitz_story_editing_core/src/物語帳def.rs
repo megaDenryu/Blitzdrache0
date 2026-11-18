@@ -11,6 +11,7 @@ pub use 物語帳の書き換えdef::物語帳の書き換え;
 
 #[path = "物語帳def/物語帳の章の編集def.rs"]
 mod 物語帳の章の編集def;
+use blitz_design::{MModelState, M不変Data};
 use 物語帳の章の編集def::物語帳の章の編集;
 
 use blitz_editor_core::ファイルの拡張子;
@@ -24,6 +25,9 @@ pub struct 物語帳 {
     登場人物: 登場人物List,
     章: 章List,
 }
+
+impl M不変Data for 物語帳 {}
+impl MModelState for 物語帳 {}
 
 impl 物語帳 {
     /// 物語帳に付ける拡張子。保存先の選択の画面の絞り込みと、保存先へ拡張子を補うときに使う。
