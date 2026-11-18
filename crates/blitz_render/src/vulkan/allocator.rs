@@ -12,6 +12,8 @@
 mod buffer;
 #[path = "allocator/image.rs"]
 mod image;
+#[path = "allocator/ウィンドウなしの環境で書き換えるホスト可視バッファdef.rs"]
+mod ウィンドウなしの環境で書き換えるホスト可視バッファdef;
 #[path = "allocator/sampler.rs"]
 mod sampler;
 #[path = "allocator/コンピュートパイプラインの生成.rs"]
@@ -24,6 +26,8 @@ mod フレームのコマンドバッファ;
 mod フレームスロットごとのバッファdef;
 #[path = "allocator/メモリ区分.rs"]
 mod メモリ区分;
+#[path = "allocator/容量を広げるフレームスロットごとのバッファdef.rs"]
+mod 容量を広げるフレームスロットごとのバッファdef;
 #[path = "allocator/専用メモリの確保.rs"]
 mod 専用メモリの確保;
 #[path = "allocator/専用メモリ付きバッファdef.rs"]
@@ -37,8 +41,10 @@ use ash::vk;
 
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
+pub(crate) use ウィンドウなしの環境で書き換えるホスト可視バッファdef::ウィンドウなしの環境で書き換えるホスト可視バッファ;
 pub(crate) use フレームのコマンドバッファ::フレーム記録のコマンド一式;
 pub(crate) use フレームスロットごとのバッファdef::フレームスロットごとのバッファ;
+pub(crate) use 容量を広げるフレームスロットごとのバッファdef::容量を広げるフレームスロットごとのバッファ;
 pub(crate) use 専用メモリ付きバッファdef::専用メモリ付きバッファ;
 pub(crate) use 巻き戻せる確保の台帳def::巻き戻せる確保の台帳;
 
