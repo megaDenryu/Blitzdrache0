@@ -39,7 +39,7 @@ pub(super) fn 空パスを宣言する<'a>(
                 offset: vk::Offset2D { x: 0, y: 0 },
                 extent: 寸法,
             }];
-            // 安全性: command_bufferは記録中で、pipelineとディスクリプタセットは互換の組として生成済み。
+            // 安全性: command_bufferは命令を積んでいる途中で、pipelineとディスクリプタセットは互換の組として生成済み。
             // 同期とレイアウト切り替えはグラフ実行器が担う。
             unsafe {
                 device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.pipeline);
@@ -58,7 +58,7 @@ fn セットを束縛する(積み先: GPU命令の積み先<'_>, 入力: &空�
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let セット一覧 = [入力.ディスクリプタセット, 入力.標本セット];
-    // 安全性: command_bufferは記録中で、layoutとセットは互換の組として生成済みである。
+    // 安全性: command_bufferは命令を積んでいる途中で、layoutとセットは互換の組として生成済みである。
     unsafe {
         device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.layout, 0, &セット一覧, &[]);
     }

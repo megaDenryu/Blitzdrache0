@@ -74,7 +74,7 @@ fn 布を積む(積み先: GPU命令の積み先<'_>, 布: &布ドロー<'_>, �
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let 入力 = 布.入力;
-    // 安全性: command_bufferは記録中で、布のパイプライン・バッファは生成済み。
+    // 安全性: command_bufferは命令を積んでいる途中で、布のパイプライン・バッファは生成済み。
     // 布の描画layoutは頂点ステージの16バイト範囲(カメラ相対の基準原点)を宣言済みである。
     unsafe {
         device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.描画パイプライン);
@@ -82,7 +82,7 @@ fn 布を積む(積み先: GPU命令の積み先<'_>, 布: &布ドロー<'_>, �
     }
     共有.計器.描画切替().パイプライン束縛を数える(可視パス::シーン);
     共有セットの束縛::布の共有セットを束縛する(積み先, 入力.描画レイアウト, 共有);
-    // 安全性: command_bufferは記録中で、布の頂点・インデックスバッファは生成済み。
+    // 安全性: command_bufferは命令を積んでいる途中で、布の頂点・インデックスバッファは生成済み。
     unsafe {
         device.cmd_bind_vertex_buffers(command_buffer, 0, &[入力.布頂点バッファ], &[0]);
         device.cmd_bind_index_buffer(command_buffer, 入力.インデックスバッファ, 0, vk::IndexType::UINT32);

@@ -54,7 +54,7 @@ fn 積む(積み先: GPU命令の積み先<'_>, ui入力: &UI描画入力, 寸�
     let 頂点バッファ一覧 = [ui入力.頂点バッファ];
     let 頂点ずらし量一覧 = [0u64];
 
-    // 安全性: command_bufferは記録中で、pipeline・layout・両バッファは生成済み。
+    // 安全性: command_bufferは命令を積んでいる途中で、pipeline・layout・両バッファは生成済み。
     // 頂点/インデックスバッファの束縛はここで1回だけ行い、メッシュごとの範囲は
     // 後続ループのfirst_index/vertex_offsetで指定する。
     unsafe {
@@ -68,7 +68,7 @@ fn 積む(積み先: GPU命令の積み先<'_>, ui入力: &UI描画入力, 寸�
     for 項目 in &ui入力.項目一覧 {
         let シザー一覧 = [項目.シザー];
         let ディスクリプタセット一覧 = [項目.ディスクリプタセット];
-        // 安全性: command_bufferは記録中で、ディスクリプタセットは呼び出し元が
+        // 安全性: command_bufferは命令を積んでいる途中で、ディスクリプタセットは呼び出し元が
         // 今フレームぶん生成済み。
         unsafe {
             device.cmd_set_scissor(command_buffer, 0, &シザー一覧);

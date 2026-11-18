@@ -1,4 +1,4 @@
-//! 深度プリパスの描画コマンドの記録。受け取るのは色パスと同じ描画発行の並び、積むのは同じ順・同じ個体数の深度だけの描画である。
+//! 深度プリパスの描画コマンドを積む工程。受け取るのは色パスと同じ描画発行の並び、積むのは同じ順・同じ個体数の深度だけの描画である。
 //!
 //! 色パスと同じ並びをそのまま描くのが要点である。並びを絞ったり並べ替えたりすると、色パスの深度比較を等値にしたときに、
 //! プリパスが書かなかった画素の色が丸ごと落ちる。束縛するのはビューとパスのセット(set0)とジオメトリのセット(set1)だけであり、
@@ -18,7 +18,7 @@ pub(super) fn 描画コマンドを積む(積み先: GPU命令の積み先<'_>, 
     let command_buffer = 積み先.コマンドバッファ();
     let viewport = vk::Viewport::default().width(to_f32丸めず(寸法.width)).height(to_f32丸めず(寸法.height)).min_depth(0.0).max_depth(1.0);
     let シザー = vk::Rect2D::default().extent(寸法);
-    // 安全性: command_bufferは記録中で、pipelineと全対象のバッファ・ディスクリプタセットは生成済み。
+    // 安全性: command_bufferは命令を積んでいる途中で、pipelineと全対象のバッファ・ディスクリプタセットは生成済み。
     unsafe {
         device.cmd_set_viewport(command_buffer, 0, &[viewport]);
         device.cmd_set_scissor(command_buffer, 0, &[シザー]);
@@ -30,7 +30,7 @@ pub(super) fn 描画コマンドを積む(積み先: GPU命令の積み先<'_>, 
     let mut 直前のpipeline = None;
     for 入力 in ジオメトリ一覧 {
         if 直前のpipeline != Some(入力.深度プリパスpipeline) {
-            // 安全性: command_bufferは記録中で、pipelineは台帳が起動時に作った実体である。
+            // 安全性: command_bufferは命令を積んでいる途中で、pipelineは台帳が起動時に作った実体である。
             unsafe { device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.深度プリパスpipeline) };
             直前のpipeline = Some(入力.深度プリパスpipeline);
         }
@@ -40,7 +40,7 @@ pub(super) fn 描画コマンドを積む(積み先: GPU命令の積み先<'_>, 
 
 /// プッシュ定数も色パスと同じ値を積む。頂点段が読むのは基準原点だけであるが、値を変えると同じ頂点段でも位置が変わりうる。
 fn 一件を積む(積み先: GPU命令の積み先<'_>, 入力: &ジオメトリ入力) {
-    // 安全性: 積み先は記録中で、layoutは頂点ステージと画素段ステージの16バイト範囲(シーン描画定数)を宣言済みである。
+    // 安全性: 積み先は命令を積んでいる途中で、layoutは頂点ステージと画素段ステージの16バイト範囲(シーン描画定数)を宣言済みである。
     unsafe {
         入力.描画定数.プッシュ定数として積む(積み先, 入力.layout);
     }

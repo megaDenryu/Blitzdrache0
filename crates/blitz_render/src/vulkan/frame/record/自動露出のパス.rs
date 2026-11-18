@@ -21,7 +21,7 @@ pub(super) fn ヒストグラム消去パスを宣言する<'a>(ヒストグラ�
         パス種別::転送,
         move |積み先と取り出し口| {
             let バッファ = 積み先と取り出し口.宣言済みのバッファを参照する(ヒストグラム);
-            // 安全性: コマンドバッファは記録中で、埋める長さは確保長ぴったりである。
+            // 安全性: コマンドバッファは命令を積んでいる途中で、埋める長さは確保長ぴったりである。
             unsafe { 積み先と取り出し口.積み先().論理デバイス().cmd_fill_buffer(積み先と取り出し口.積み先().コマンドバッファ(), バッファ, 0, ヒストグラムのバイト数(), 0) };
         },
     )
@@ -70,7 +70,7 @@ fn コンピュートを積む(積み先と取り出し口: &GPU命令の積み�
     let device = 積み先と取り出し口.積み先().論理デバイス();
     let command_buffer = 積み先と取り出し口.積み先().コマンドバッファ();
     let セット一覧 = [セット];
-    // 安全性: command_bufferは記録中で、pipeline・layout・セットは生成済み。定数の長さはレイアウトが宣言した範囲と一致する。
+    // 安全性: command_bufferは命令を積んでいる途中で、pipeline・layout・セットは生成済み。定数の長さはレイアウトが宣言した範囲と一致する。
     unsafe {
         device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, pipeline);
         device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, layout, 0, &セット一覧, &[]);

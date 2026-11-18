@@ -15,7 +15,7 @@ use crate::vulkan::graph;
 use crate::vulkan::readback::{読み戻しの書き込み先, 読み戻し対象};
 use crate::vulkan::パス別gpu計測::{パスのクエリの割り当て, パスのクエリの対応};
 
-/// 3Dのパスを積まないフレームの記録が読む材料の組。
+/// 3Dのパスを積まないフレームの命令を積む工程が読む材料の組。
 #[derive(Clone, Copy)]
 pub(crate) struct UIだけのフレームの命令を積む材料<'材料> {
     提示画像: 画像とビュー,

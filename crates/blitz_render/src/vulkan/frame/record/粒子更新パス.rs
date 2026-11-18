@@ -26,7 +26,7 @@ pub(super) fn 粒子更新パスを宣言する<'a>(粒子ハンドル: バッ�
             let set一覧 = [粒子入力.ディスクリプタセット];
             let 計算の班数 = 粒子入力.更新スレッド数.div_ceil(64);
 
-            // 安全性: command_bufferは記録中で、pipeline・ディスクリプタセットは生成済み。
+            // 安全性: command_bufferは命令を積んでいる途中で、pipeline・ディスクリプタセットは生成済み。
             unsafe {
                 device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, 粒子入力.コンピュートパイプライン);
                 device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, 粒子入力.コンピュートlayout, 0, &set一覧, &[]);
