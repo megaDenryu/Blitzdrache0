@@ -14,8 +14,8 @@ use crate::joint::{接合の様式, 接合点, 接合面上の位置};
 use super::child_scale::子の倍率;
 use super::error::接合の生成Error;
 use super::包含の確認::check収まること;
-use super::接合面の実寸def::接合面の実寸;
 use super::接合面の伸び率def::接合面の伸び率;
+use super::接合面の実寸def::接合面の実寸;
 use super::面上の位置が中心かの確認::check一致の面上の位置が中心であること;
 
 pub(super) fn try_噛み合いを確かめて子の倍率を決める(親の配置: &個体配置, 親の接合点: &接合点, 子の接合点: &接合点, 面上の位置: 接合面上の位置) -> Result<子の倍率, 接合の生成Error> {
