@@ -82,7 +82,7 @@
 
 表面頂点の位置はチャンク原点基準の局所メートルであり、テクスチャ座標は `[X/辺分割数, 1-Z/辺分割数]` である。根拠: `terrain/vertex.rs:12`、`terrain/vertex.rs:19`、`terrain/vertex.rs:20`。
 
-法線と接線は最詳細の格子の隣接標本による中央差分から作るため、粗い段も、同じ格子点では細かい段と同じ法線・接線・テクスチャ座標を持つ。根拠: `terrain/surface.rs:25`、`terrain/vertex.rs:14`、`terrain/vertex.rs:15`、`terrain/vertex.rs:21`、`terrain/vertex.rs:26`。
+法線と接線は最詳細の格子の隣接標本による中央差分から作るため、粗い詳細段も、同じ格子点では細かい詳細段と同じ法線・接線・テクスチャ座標を持つ。根拠: `terrain/surface.rs:25`、`terrain/vertex.rs:14`、`terrain/vertex.rs:15`、`terrain/vertex.rs:21`、`terrain/vertex.rs:26`。
 
 ### 3.2 スカート
 
