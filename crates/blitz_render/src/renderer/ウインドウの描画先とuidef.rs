@@ -34,6 +34,7 @@ use super::一フレームの描画::描くウインドウdef::この描画で�
 use super::一フレームの描画::描くウインドウdef::{取得したウインドウ, 描くウインドウ, 描くウインドウの予定};
 use super::借りたuiテクスチャdef::借りたUIテクスチャ;
 use super::借りた視点ごとの描画資源格納先def::借りた視点ごとの描画資源格納先;
+use super::装置と転送環境def::装置と転送環境;
 use super::視点ごとの描画資源の表def::視点ごとの描画資源の表;
 use crate::error::レンダラーError;
 use crate::ui描画データ::UI描画データ;
@@ -43,7 +44,6 @@ use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::readback::読み戻し対象;
 use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
-use crate::vulkan::transfer::転送実行環境;
 use crate::vulkan::ui::UIリソース;
 use crate::フレーム描画入力def::{UIだけを描くメインでないウインドウ, フレーム描画入力};
 use crate::フレーム構成def::フレーム構成;
@@ -77,9 +77,9 @@ impl ウインドウの描画先とUI {
     }
 
     /// 開発用UIテクスチャを登録・部分の書き換え・削除するために、UIの描画資源を借りた値を作る。
-    pub(in crate::renderer) fn uiテクスチャmut<'a>(&'a mut self, 装置: &'a GPUの装置, 転送環境: &'a 転送実行環境) -> 借りたUIテクスチャ<'a> {
+    pub(in crate::renderer) fn uiテクスチャmut<'a>(&'a mut self, 装置と転送環境: 装置と転送環境<'a>) -> 借りたUIテクスチャ<'a> {
         let uiリソース = &mut self.uiリソース;
-        借りたUIテクスチャ { 装置, 転送環境, uiリソース }
+        借りたUIテクスチャ { 装置と転送環境, uiリソース }
     }
 
     pub(in crate::renderer) fn メインの画像形式(&self) -> ash::vk::Format {
