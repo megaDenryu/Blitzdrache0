@@ -42,7 +42,6 @@ impl<'a> 視点の命令を積む共有材料<'a> {
                     シーンを描く矩形: 描く視点.矩形.矩形(),
                     #[cfg(feature = "重ね描き")]
                     重ね描き: 重ね描き.as_ref(),
-                    #[cfg(not(feature = "重ね描き"))]
                     材料の寿命: std::marker::PhantomData,
                 }),
             })
