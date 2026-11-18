@@ -28,7 +28,7 @@ where
         gltf::animation::Property::Translation => {
             let 値列 = try_平行移動出力を読む(&読み取り器)?
                 .into_iter()
-                .map(|成分| 位置::try_fromxyz配列(成分).map_err(|_| TRSの成分の生成Error::平行移動が非有限))
+                .map(|成分| 位置::try_from_xyz配列(成分).map_err(|_| TRSの成分の生成Error::平行移動が非有限))
                 .collect::<Result<Vec<_>, _>>();
             格納先.平行移動 = Some(try_チャンネルを組み立てる(時刻列, 値列.map_err(ソースのglTFのreadError::キーフレームの値不正)?, 補間)?);
         }
@@ -42,7 +42,7 @@ where
         gltf::animation::Property::Scale => {
             let 値列 = try_スケール出力を読む(&読み取り器)?
                 .into_iter()
-                .map(|成分| 軸ごとの倍率::try_fromxyz配列(成分).map_err(|_| TRSの成分の生成Error::スケールが非有限))
+                .map(|成分| 軸ごとの倍率::try_from_xyz配列(成分).map_err(|_| TRSの成分の生成Error::スケールが非有限))
                 .collect::<Result<Vec<_>, _>>();
             格納先.スケール = Some(try_チャンネルを組み立てる(時刻列, 値列.map_err(ソースのglTFのreadError::キーフレームの値不正)?, 補間)?);
         }

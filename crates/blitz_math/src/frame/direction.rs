@@ -44,7 +44,7 @@ impl<空間種: 空間> 方向<空間種> {
     }
 
     /// x・y・zの順に並べた成分から作る。外から読んだ向きを受け入れるときに使い、`try_new` と同じ入力を拒む。
-    pub fn try_fromxyz配列(成分: [f32; 3]) -> Result<Self, 方向の生成Error> {
+    pub fn try_from_xyz配列(成分: [f32; 3]) -> Result<Self, 方向の生成Error> {
         let [x, y, z] = 成分;
         Self::try_new(x, y, z)
     }

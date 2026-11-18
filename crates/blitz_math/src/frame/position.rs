@@ -26,7 +26,7 @@ impl<空間種: 空間> 位置<空間種> {
     }
 
     /// x・y・zの順に並べたメートルの成分から位置を作る。外から読んだ成分(ファイル・外部のライブラリ)を受け入れるときに使い、非有限の成分を拒む。
-    pub fn try_fromxyz配列(成分: [f32; 3]) -> Result<Self, 単位の量の生成Error> {
+    pub fn try_from_xyz配列(成分: [f32; 3]) -> Result<Self, 単位の量の生成Error> {
         let [x, y, z] = 成分;
         Ok(Self::new(メートル::try_new(x)?, メートル::try_new(y)?, メートル::try_new(z)?))
     }

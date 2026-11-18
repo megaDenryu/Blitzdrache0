@@ -18,17 +18,17 @@ impl 軸ごとの倍率 {
         Self { 成分: [1.0; 3] }
     }
 
-    /// x・y・zの順に並べた比から作る。非有限の成分を渡すと panic する。有限であることを呼び出し側が保証できる比(リテラル・定数・検査を通した値)だけに使い、外から来た比は `try_fromxyz配列` で作る。
-    pub const fn fromxyz配列(成分: [f32; 3]) -> Self {
+    /// x・y・zの順に並べた比から作る。非有限の成分を渡すと panic する。有限であることを呼び出し側が保証できる比(リテラル・定数・検査を通した値)だけに使い、外から来た比は `try_from_xyz配列` で作る。
+    pub const fn from_xyz配列(成分: [f32; 3]) -> Self {
         assert!(
             成分[0].is_finite() && 成分[1].is_finite() && 成分[2].is_finite(),
-            "軸ごとの倍率::fromxyz配列 に渡す成分は有限でなければならない。外から来た比は try_fromxyz配列 で作る"
+            "軸ごとの倍率::from_xyz配列 に渡す成分は有限でなければならない。外から来た比は try_from_xyz配列 で作る"
         );
         Self { 成分 }
     }
 
     /// x・y・zの順に並べた比から作る。外から読んだ比を受け入れるときに使い、非有限の成分を拒む。
-    pub fn try_fromxyz配列(成分: [f32; 3]) -> Result<Self, 軸ごとの倍率の生成Error> {
+    pub fn try_from_xyz配列(成分: [f32; 3]) -> Result<Self, 軸ごとの倍率の生成Error> {
         if let Some(添字) = 成分.iter().position(|値| !値.is_finite()) {
             return Err(軸ごとの倍率の生成Error::非有限の成分 { 添字 });
         }
