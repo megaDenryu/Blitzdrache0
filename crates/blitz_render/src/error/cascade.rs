@@ -7,7 +7,7 @@
 use blitz_design::M不変Data;
 use thiserror::Error;
 
-/// `多段設定`とその部品(混合率・重なり率・最大影距離・明示の距離区分境界・距離区分の割り当て・影の一辺解像度・キャスター余白)を作る口の失敗。
+/// `多段設定`とその部品(混合率・重なり率・最大影距離・明示の距離区分境界・距離区分の割り当て・影の一辺解像度・キャスター余白)を生成する関数の失敗。
 #[derive(Debug, Clone, Copy, Error, PartialEq)]
 pub enum 多段設定の生成Error {
     #[error("実用分割の混合率は有限かつ0以上1以下でなければならない")]
@@ -28,7 +28,7 @@ pub enum 多段設定の生成Error {
 
 impl M不変Data for 多段設定の生成Error {}
 
-/// 多段を求める口(`try_calc多段`・`try_calc平行投影の多段`・`try_calc視点の多段`)の失敗。
+/// 多段を計算する関数(`try_calc多段`・`try_calc平行投影の多段`・`try_calc視点の多段`)の失敗。
 #[derive(Debug, Clone, Copy, Error, PartialEq)]
 pub enum 多段の計算Error {
     #[error("多段の構築に使うカメラ視錐台が退化している")]

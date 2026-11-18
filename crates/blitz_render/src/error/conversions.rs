@@ -15,7 +15,7 @@ impl From<ash::vk::Result> for レンダラーError {
     }
 }
 
-/// 多段を求める口が返す失敗を、層の`多段Error`を経てレンダラーの失敗へ写す。
+/// 多段を計算する関数が返す失敗を、層の`多段Error`を経てレンダラーの失敗へ写す。
 /// 2段の`#[from]`は連鎖しないため、`?`で直接伝播できるようここで明示する。
 impl From<super::多段の計算Error> for レンダラーError {
     fn from(誤り: super::多段の計算Error) -> Self {
