@@ -4,8 +4,8 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断22」
 
 use super::super::ウインドウの描画先の表def::ウインドウの在りか;
-use super::super::一フレームの描画::描くウインドウdef::取得したウインドウ;
 use super::super::描画の計測def::描画の計測;
+use super::描くウインドウdef::取得したウインドウ;
 use crate::extent::{シーンを描く矩形, 提示の寸法とシーンを描く矩形};
 use crate::vulkan::frame::{UI描画入力, ウインドウに置いた視点の命令を積む材料, ウインドウの命令を積む材料, 提示する画像, 画像とビュー};
 use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;

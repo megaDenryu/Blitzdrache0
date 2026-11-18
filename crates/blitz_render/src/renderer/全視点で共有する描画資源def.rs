@@ -9,8 +9,8 @@
 
 use crate::draw_bundle_id::描画束の出どころID;
 use crate::error::{レンダラーError, 重ね描きError};
-use crate::renderer::draw_dispatch::フレームで共有する書き込み::フレームで共有する値;
 use crate::renderer::シェーダー定数の書き込み::視点のシェーダー定数の書き込み方;
+use crate::renderer::シーンを描く資源def::フレームで共有する書き込み::フレームで共有する値;
 use crate::renderer::一フレームの描画::描くウインドウdef::描くウインドウ;
 use crate::renderer::任意入力の材料::フレームに1回の任意入力の材料;
 use crate::renderer::描画の計測def::CPU区間時計;
@@ -24,7 +24,7 @@ use crate::vulkan::frame::記録の計器;
 use crate::vulkan::gpuの装置::物理デバイス問い合わせ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
-use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
+use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 use crate::フレーム描画入力def::フレーム描画入力;
 

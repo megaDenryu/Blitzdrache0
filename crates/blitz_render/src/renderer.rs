@@ -1,7 +1,5 @@
 //! blitz_render の公開ファサード。Vulkanの全リソースをここに集約し、生成から破棄までのライフサイクルを一元管理する。参照: `.claude/規約/コード/型と誤り.md` の「unsafe の規律」。ash型は一切ここから公開しない。
 
-#[path = "renderer/draw_dispatch.rs"]
-mod draw_dispatch;
 #[path = "renderer/generate.rs"]
 mod generate;
 #[path = "renderer/presentation.rs"]
