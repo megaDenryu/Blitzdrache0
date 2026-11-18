@@ -32,7 +32,7 @@ impl 書き換えたファイルの控え {
         if !self.場所.在るか() {
             return Ok(書き換えを戻した結果Kind::変更競合のため未復元);
         }
-        let 今の中身 = self.場所.try_読む().map_err(|誤り| self.to戻せなかった起動Error(誤り))?;
+        let 今の中身 = self.場所.try_読む().map_err(|誤り| self.to戻せなかった起動error(誤り))?;
         if 今の中身 != self.書いた中身 {
             return Ok(書き換えを戻した結果Kind::変更競合のため未復元);
         }
@@ -40,11 +40,11 @@ impl 書き換えたファイルの控え {
             Some(中身) => self.場所.try_一時ファイル経由で書き込む(中身),
             None => self.場所.try_消す(),
         };
-        書き戻した結果.map_err(|誤り| self.to戻せなかった起動Error(誤り))?;
+        書き戻した結果.map_err(|誤り| self.to戻せなかった起動error(誤り))?;
         Ok(書き換えを戻した結果Kind::戻し済み)
     }
 
-    fn to戻せなかった起動Error(&self, 誤り: std::io::Error) -> 起動Error {
+    fn to戻せなかった起動error(&self, 誤り: std::io::Error) -> 起動Error {
         起動Error::アセット書き換え失敗(format!("{}: 戻せなかった: {誤り}", self.場所))
     }
 }
