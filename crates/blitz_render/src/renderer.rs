@@ -1,7 +1,5 @@
 //! blitz_render の公開ファサード。Vulkanの全リソースをここに集約し、生成から破棄までのライフサイクルを一元管理する。参照: `.claude/規約/コード/型と誤り.md` の「unsafe の規律」。ash型は一切ここから公開しない。
 
-#[path = "renderer/chunk_bundle.rs"]
-mod chunk_bundle;
 #[path = "renderer/draw_dispatch.rs"]
 mod draw_dispatch;
 #[path = "renderer/generate.rs"]
@@ -16,8 +14,6 @@ mod ウインドウの描画先def;
 mod ウインドウの描画先とuidef;
 #[path = "renderer/ウインドウの描画先の表def.rs"]
 mod ウインドウの描画先の表def;
-#[path = "renderer/シェーダーの差し替え.rs"]
-mod シェーダーの差し替え;
 #[path = "renderer/シェーダー定数の書き込み.rs"]
 pub(crate) mod シェーダー定数の書き込み;
 #[path = "renderer/シーンの側def.rs"]
