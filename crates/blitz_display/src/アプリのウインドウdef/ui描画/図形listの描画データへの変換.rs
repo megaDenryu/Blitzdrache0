@@ -26,7 +26,7 @@ fn toメッシュ(項目: &egui::ClippedPrimitive, 倍率: 点あたり画素数
             色rgba8: 頂点.color.to_array(),
         })
         .collect();
-    // 前提: eguiのクリップ矩形は非数の座標を持たない。クリップしないことを表す`Rect::EVERYTHING`の無限大は受け、丸めがウィンドウの端へ収める。
+    // 前提: eguiのクリップ矩形は非数の座標を持たない。クリップしないことを表す `Rect::EVERYTHING` の無限大は受け入れ、丸めの際にウィンドウの端へ収める。
     let クリップ矩形 = 論理座標の矩形::try_from_eguiの矩形(項目.clip_rect).unwrap_or_else(|誤り| panic!("eguiのクリップ矩形を論理座標の矩形にできない(eguiの不変条件が破れている): {誤り}"));
     Some(blitz_render::UIメッシュ {
         頂点一覧,

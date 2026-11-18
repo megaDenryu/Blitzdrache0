@@ -8,10 +8,10 @@ use std::sync::Arc;
 use winit::event::WindowEvent;
 use winit::window::Window;
 
-use super::super::メインでないウインドウ::{メインでないビューポートの表, 入れ子の描画の図形, 表の始めを知らせる画面};
+use super::super::メインでないウインドウ::{メインでないビューポートの表, 入れ子の描画の図形, 表へ始めを知らせる画面};
 use super::super::画面の描画Error;
 
-// UIの入力と変換は、egui-winitが入力とOSへの出力に使うメインのウインドウの複製と、egui へ渡すメインのウインドウの位置と大きさの情報を保持する。UIテクスチャの更新をレンダラーへ反映するのは、レンダラーを持つアプリのウインドウである。
+// UI描画の入力と変換は、egui-winitが入力とOSへの出力に使うメインのウインドウへの共有参照と、egui へ渡すメインのウインドウの位置と大きさの情報を保持する。UIテクスチャの更新をレンダラーへ反映するのは、レンダラーを持つアプリのウインドウである。
 pub(in crate::アプリのウインドウdef) struct UI描画の入力と変換 {
     変換器: UI描画の変換器,
     winit統合: egui_winit::State,
@@ -42,9 +42,9 @@ impl UI描画の入力と変換 {
         self.winit統合.egui_ctx()
     }
 
-    pub(in crate::アプリのウインドウdef) fn uiへイベントを渡す(&mut self, event: &WindowEvent, 扱い: UI入力の扱い) -> UIイベントの応答 {
+    pub(in crate::アプリのウインドウdef) fn uiへイベントを渡す(&mut self, イベント: &WindowEvent, 扱い: UI入力の扱い) -> UIイベントの応答 {
         match 扱い {
-            UI入力の扱い::渡す => UIイベントの応答::from_eguiの応答(self.winit統合.on_window_event(&self.ウィンドウ, event)),
+            UI入力の扱い::渡す => UIイベントの応答::from_eguiの応答(self.winit統合.on_window_event(&self.ウィンドウ, イベント)),
             UI入力の扱い::渡さない => UIイベントの応答::渡さなかった(),
         }
     }
@@ -60,11 +60,11 @@ impl UI描画の入力と変換 {
         let mut 入力 = self.winit統合.take_egui_input(&self.ウィンドウ);
         入力.viewports = 表.borrow_mut().メインの情報を受けて全部の情報を返す(self.メインの情報.clone());
         self.メインの情報.events.clear();
-        let mut 包んだ画面 = 表の始めを知らせる画面 { 画面, 表 };
-        let mut 成果 = self.変換器.try_入れ子の差分と画面を描いて変換する(&mut 包んだ画面, 入力, || 表.borrow_mut().テクスチャの差分を引き取る())?;
-        self.winit統合.handle_platform_output(&self.ウィンドウ, 成果.osへの出力を引き取る());
+        let mut 包んだ画面 = 表へ始めを知らせる画面 { 画面, 表 };
+        let mut 成果 = self.変換器.try_入れ子の差分と画面を描いて変換する(&mut 包んだ画面, 入力, || 表.borrow_mut().takeテクスチャの差分list())?;
+        self.winit統合.handle_platform_output(&self.ウィンドウ, 成果.take_osへの出力());
         egui_winit::process_viewport_commands(self.winit統合.egui_ctx(), &mut self.メインの情報, 成果.takeメインのウインドウへの命令list(), &self.ウィンドウ, &mut egui::ahash::HashSet::default());
-        表.borrow_mut().命令を渡す(self.winit統合.egui_ctx(), 成果.メインでないビューポートへの命令を引き取る());
+        表.borrow_mut().命令を渡す(self.winit統合.egui_ctx(), 成果.takeメインでないビューポートへの命令());
         Ok(成果)
     }
 
