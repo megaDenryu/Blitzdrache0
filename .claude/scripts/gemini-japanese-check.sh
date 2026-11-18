@@ -9,6 +9,8 @@
 # 要るもの: agy(Antigravity CLI)が PATH にあること。
 # 前の回が時間切れで終わったときは、表示された会話の ID を GEMINI_CONVERSATION に入れて走らせると、その会話の続きから始める。
 # 環境変数(省略可): GEMINI_MODEL(既定 gemini-4-hydrogen-high)、GEMINI_TIMEOUT(1回の呼び出しで応答を待つ秒数。既定 7200)
+#   JAPANESE_CHECK_PROMPT_FILE: 依頼文をこのファイルから読む(中の ${OUT} を結果の JSON のパスへ置き換える)。既定は下の検査の依頼文
+#   JAPANESE_CHECK_NO_NEW_CONVERSATION=1: 結果が得られないとき、新しい会話でやり直さずに終了コード 1 で返す(時間切れの続きは同じ会話でする)
 #
 # 時間切れで結果のファイルが無いときは、同じ会話の続きで残りを終えさせる。フィルタに止められたときと、結果のファイルが無いときは、新しい会話で1回だけやり直す。やり直しは合わせて1回まで。
 # PowerShell から agy を起動すると止まるため、このスクリプトは bash から起動する。
@@ -69,6 +71,17 @@ ${TARGETS}
   \"不自然なものが無かったか\": true または false
 }"
 
+# 依頼文をファイルから読む指定(名前を直接書き換えさせる実験などに使う)。ファイルの中の ${OUT} を結果の JSON のパスへ置き換え、対象の並びを後ろに足す。
+if [ -n "${JAPANESE_CHECK_PROMPT_FILE:-}" ]; then
+  [ -f "$JAPANESE_CHECK_PROMPT_FILE" ] || { echo "[gemini-japanese-check] 依頼文のファイルが無い: $JAPANESE_CHECK_PROMPT_FILE" >&2; exit 2; }
+  PROMPT="$(cat "$JAPANESE_CHECK_PROMPT_FILE")"
+  PROMPT="${PROMPT//'${OUT}'/$OUT}"
+  PROMPT="${PROMPT}
+
+対象(ディレクトリなら、その下の全部のソースファイル):
+${TARGETS}"
+fi
+
 BRAIN="$HOME/.gemini/antigravity-cli/brain"
 NONCE="GEMINI-JAPANESE-CHECK-$(date +%s%N)-$$-$RANDOM"
 TAGGED="<<${NONCE}>>
@@ -112,6 +125,12 @@ if reason="$(needs_retry "$output")"; then
   if [ "$reason" = "時間切れ" ] && [ -n "$conversation" ]; then
     echo "[gemini-japanese-check] 時間切れで、結果のファイルも無い。同じ会話 ${conversation} で続けさせる"
     output="$(run_continue "$conversation")"
+  elif [ "${JAPANESE_CHECK_NO_NEW_CONVERSATION:-}" = "1" ]; then
+    # 書き換えをさせる依頼では、書き換え済みの木の上で新しい会話をやり直すと、名前が二重に変わり結果の JSON と差分が食い違う。やり直さずに返す。
+    echo "[gemini-japanese-check] ${reason}。新しい会話でのやり直しはしない指定なので、ここで止める" >&2
+    [ -n "$conversation" ] && echo "[gemini-japanese-check] 会話: ${conversation}" >&2
+    echo "$output" | tail -30 >&2
+    exit 1
   else
     echo "[gemini-japanese-check] ${reason}。同じ依頼文で、新しい会話で1回やり直す"
     output="$(run_new)"
