@@ -9,7 +9,7 @@ mod 集まりの置き換え先def;
 
 use 集まりの置き換え先def::集まりの置き換え先;
 
-use std::collections::{btree_map, BTreeMap};
+use std::collections::{BTreeMap, btree_map};
 
 use crate::draw_bundle_id::描画束の出どころID;
 use crate::renderer::視点ごとの描画資源の表def::{破棄を待つ資源, 破棄待ちの列};
@@ -26,7 +26,7 @@ struct 出どころが置いた集まり {
 pub(super) struct 残る線の集まりMap {
     次の番号: 残る線の集まりの番号,
     集まりmap: BTreeMap<残る線の集まりの番号, 出どころが置いた集まり>, // 番号の昇順は置いた順であり、描く順にもなる
-    破棄待ちの列: 破棄待ちの列<残る線の集まり>,                       // 外すと置き換えると出どころの分を全部外すで外し、GPUが使い終えるのを待つ集まり
+    破棄待ちの列: 破棄待ちの列<残る線の集まり>,                        // 外すと置き換えると出どころの分を全部外すで外し、GPUが使い終えるのを待つ集まり
 }
 
 impl 破棄を待つ資源 for 残る線の集まり {

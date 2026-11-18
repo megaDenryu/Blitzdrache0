@@ -20,7 +20,7 @@ use std::time::Instant;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 保存の形のバージョンの確認Error, 書き戻した結果, 自動で書き戻すファイル, 読めなかった理由Kind, 読めなかった理由の判定};
-use blitz_editor_view::{エディターのパネルの並べ方, シーンビューの番号, お知らせ};
+use blitz_editor_view::{お知らせ, エディターのパネルの並べ方, シーンビューの番号};
 use thiserror::Error;
 use winit::window::Window;
 

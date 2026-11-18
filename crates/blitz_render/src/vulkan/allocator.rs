@@ -12,10 +12,10 @@
 mod buffer;
 #[path = "allocator/image.rs"]
 mod image;
-#[path = "allocator/ウィンドウなしの環境で書き換えるホスト可視バッファdef.rs"]
-mod ウィンドウなしの環境で書き換えるホスト可視バッファdef;
 #[path = "allocator/sampler.rs"]
 mod sampler;
+#[path = "allocator/ウィンドウなしの環境で書き換えるホスト可視バッファdef.rs"]
+mod ウィンドウなしの環境で書き換えるホスト可視バッファdef;
 #[path = "allocator/コンピュートパイプラインの生成.rs"]
 mod コンピュートパイプラインの生成;
 #[path = "allocator/シェーダーモジュールの生成.rs"]

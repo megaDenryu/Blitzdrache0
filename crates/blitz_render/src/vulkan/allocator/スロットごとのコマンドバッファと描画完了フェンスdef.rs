@@ -39,12 +39,16 @@ impl スロットごとのコマンドバッファと描画完了フェンス {
 }
 
 impl GPU資源の確保係<'_> {
-    pub(crate) fn try_スロットごとのコマンドバッファと描画完了フェンスを確保する(&self, キューファミリ添字: u32) -> Result<スロットごとのコマンドバッファと描画完了フェンス, レンダラーError> {
+    pub(crate) fn try_スロットごとのコマンドバッファと描画完了フェンスを確保する(
+        &self, キューファミリ添字: u32
+    ) -> Result<スロットごとのコマンドバッファと描画完了フェンス, レンダラーError> {
         let プール生成情報 = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER).queue_family_index(キューファミリ添字);
         // 安全性: deviceは生成済みで有効。キューファミリ添字は選定済みの正当な値。
         let command_pool = unsafe { self.device.create_command_pool(&プール生成情報, None)? };
 
-        let 割り当てと同期 = self.try_進行中フレーム数ぶんのコマンドバッファを割り当てる(command_pool).and_then(|command_buffer一覧| Ok((command_buffer一覧, フレーム同期::try_new(self.device)?)));
+        let 割り当てと同期 = self
+            .try_進行中フレーム数ぶんのコマンドバッファを割り当てる(command_pool)
+            .and_then(|command_buffer一覧| Ok((command_buffer一覧, フレーム同期::try_new(self.device)?)));
         match 割り当てと同期 {
             Ok((command_buffer一覧, フレーム同期)) => Ok(スロットごとのコマンドバッファと描画完了フェンス {
                 command_pool,

@@ -79,7 +79,7 @@ pub(super) struct 選んだ物理デバイスと作った論理デバイス {
     pub(super) device: GPUデバイス,
     pub(super) queue: vk::Queue,
     pub(super) 実表示計測状況: 実表示計測状況,
-    pub(super) gpuの名前: GPUの名前, // 選んだ物理デバイスのドライバが報告する名前
+    pub(super) gpuの名前: GPUの名前,                                 // 選んだ物理デバイスのドライバが報告する名前
     pub(super) メモリプロパティ: vk::PhysicalDeviceMemoryProperties, // 選んだ物理デバイスのメモリの性質。装置の寿命のあいだ変わらないので、ここで1回だけ読む
 }
 

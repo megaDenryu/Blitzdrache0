@@ -23,9 +23,9 @@ use crate::extent::ウィンドウ寸法;
 use crate::renderer::装置と転送環境def::装置と転送環境;
 use crate::renderer::{ウィンドウのハンドルの元, レンダラー};
 use crate::shader_bundle::シェーダー束;
+use crate::vulkan;
 #[cfg(feature = "重ね描き")]
 use crate::シェーダーの組::シェーダー;
-use crate::vulkan;
 use crate::フレーム構成def::フレームの処理位置;
 use crate::実表示時刻計測::実表示計測要求;
 use crate::提示の方式def::提示の方式;

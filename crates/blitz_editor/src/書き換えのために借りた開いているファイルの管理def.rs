@@ -32,7 +32,9 @@ mod 編集中のファイルを閉じたかresultdef;
 
 use std::time::Instant;
 
-use blitz_editor_core::{ファイルを閉じたかResult, 保存できるファイル, 保存先の入出力Error, 型を消したファイル, 編集できるファイル, 自動保存Error, 開いているファイルの管理, 開いている編集ファイルの識別子};
+use blitz_editor_core::{
+    ファイルを閉じたかResult, 保存できるファイル, 保存先の入出力Error, 型を消したファイル, 編集できるファイル, 自動保存Error, 開いているファイルの管理, 開いている編集ファイルの識別子
+};
 use blitz_editor_view::{お知らせ, ファイルの選び方, 履歴の操作, 未保存のファイルの名前List, 未保存の確認の文言, 未保存の確認の答え};
 
 use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;

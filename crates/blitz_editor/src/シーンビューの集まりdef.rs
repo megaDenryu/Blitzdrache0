@@ -27,8 +27,8 @@ pub(crate) use この描画の描く対象def::この描画の描く対象;
 pub(crate) use シーンビューを描く工程::シーンビューの背景の色;
 pub(crate) use モデルの表示を揃える結果resultdef::モデルの表示を揃える結果Result;
 pub(crate) use 地面を指すシーンビューdef::{地面を指すシーンビュー, 重ね描きを集めるシーンビュー};
-pub(crate) use 揃える先def::揃える先;
 pub(crate) use 寄せる対象の判定def::{寄せる対象, 寄せる対象の判定材料};
+pub(crate) use 揃える先def::揃える先;
 
 #[path = "シーンビューの集まりdef/この描画の描く対象def.rs"]
 mod この描画の描く対象def;
@@ -52,10 +52,10 @@ pub(crate) mod 再生前のシーンビューの視点def;
 mod 再生前へ戻した視点の記憶def;
 #[path = "シーンビューの集まりdef/地面を指すシーンビューdef.rs"]
 mod 地面を指すシーンビューdef;
-#[path = "シーンビューの集まりdef/揃える先def.rs"]
-mod 揃える先def;
 #[path = "シーンビューの集まりdef/寄せる対象の判定def.rs"]
 mod 寄せる対象の判定def;
+#[path = "シーンビューの集まりdef/揃える先def.rs"]
+mod 揃える先def;
 #[path = "シーンビューの集まりdef/描画が借りるものdef.rs"]
 mod 描画が借りるものdef;
 

@@ -34,11 +34,17 @@ impl テクスチャミラー {
         let 部分の書き換え先 = match (差分.pos.map(画像の書き込み位置::new), self.鏡像map.get_mut(&識別子)) {
             (Some(位置), Some(識別子の鏡像)) => Some((位置, 識別子の鏡像)),
             (None, Some(識別子の鏡像)) if 識別子の鏡像.寸法() == パッチ.寸法() => Some((画像の書き込み位置::new([0, 0]), 識別子の鏡像)),
-            (Some(位置), None) => return Err(UIテクスチャの更新の生成Error::元の画像が無い部分更新 { 識別子: 識別子.to_uiテクスチャid(), 位置 }),
+            (Some(位置), None) => {
+                return Err(UIテクスチャの更新の生成Error::元の画像が無い部分更新 {
+                    識別子: 識別子.to_uiテクスチャid(), 位置
+                });
+            }
             (None, _) => None,
         };
         if let Some((位置, 識別子の鏡像)) = 部分の書き換え先 {
-            識別子の鏡像.try_部分更新を書き込む(位置, &パッチ).map_err(|原因| UIテクスチャの更新の生成Error::from部分更新の書き込みerror(識別子.to_uiテクスチャid(), 原因))?;
+            識別子の鏡像
+                .try_部分更新を書き込む(位置, &パッチ)
+                .map_err(|原因| UIテクスチャの更新の生成Error::from部分更新の書き込みerror(識別子.to_uiテクスチャid(), 原因))?;
             let 素材 = パッチ.寸法().try_画素からuiテクスチャ素材を作る(パッチ.into画素())?;
             return Ok(UIテクスチャの更新::部分の書き換え(識別子.to_uiテクスチャid(), 位置.to_uiテクスチャの書き込み位置(), 素材));
         }
@@ -63,7 +69,9 @@ impl テクスチャミラー {
         }
     }
 
-    fn try_差分を更新listへ積む(&mut self, 実行のテクスチャの差分list: &[実行のテクスチャの差分], テクスチャの更新list: &mut Vec<UIテクスチャの更新>) -> Result<(), UIテクスチャの更新の生成Error> {
+    fn try_差分を更新listへ積む(
+        &mut self, 実行のテクスチャの差分list: &[実行のテクスチャの差分], テクスチャの更新list: &mut Vec<UIテクスチャの更新>
+    ) -> Result<(), UIテクスチャの更新の生成Error> {
         for 実行 in 実行のテクスチャの差分list {
             let 倍率 = 実行.倍率();
             for (id, 差分) in &実行.差分().set {
