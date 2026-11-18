@@ -12,12 +12,16 @@ mod 原型の群を置く;
 #[path = "地面へ置く係def/固定物を置く.rs"]
 mod 固定物を置く;
 
+use blitz_assembly::部品ごとの配置の集約;
 use blitz_engine::{チャンク座標, 個体配置};
 use blitz_terrain_bake::高さ格子;
 
 use crate::error::アセットのコンパイルError;
 use crate::loader::ソースアセットの読み込み係;
 use crate::placement::{try_根の配置列を散らす, 密度場の散布, 配置の混合の通し番号, 配置の種};
+use crate::組み立てに使う部品::部品と原型の対応List;
+use crate::組み立て中のシーンdef::組み立て中のシーン;
+use crate::部品で組む散布::{groups, 部品ごとの群List};
 
 pub(crate) struct 地面へ置く係<'借用> {
     読み込み係: &'借用 ソースアセットの読み込み係<'借用>,
@@ -40,6 +44,14 @@ impl<'借用> 地面へ置く係<'借用> {
     /// 部品で組む個体の根の配置列を、密度場の散布で散らす。原型の群を置くときと同じ走査を通す。
     pub(crate) fn try_根の配置列を散らす(&self, 通し番号: 配置の混合の通し番号, 指定: 密度場の散布) -> Result<Vec<個体配置>, アセットのコンパイルError> {
         try_根の配置列を散らす(self.格子, self.所有チャンク, 通し番号, self.配置の種, 指定)
+    }
+
+    /// 集約の部品の種類数だけシーンから番号を配り、この地面の所有チャンクの群を組む。
+    pub(crate) fn try_部品ごとの群を組む(
+        &self, シーン: &mut 組み立て中のシーン, 部品一式: &部品と原型の対応List, 集約: &部品ごとの配置の集約
+    ) -> Result<部品ごとの群List, アセットのコンパイルError> {
+        let 先頭の描画対象番号 = シーン.try_描画対象番号を件数ぶん配る(集約.部品の種類数())?;
+        groups::try_calc集約の群(self.読み込み係, self.所有チャンク, 先頭の描画対象番号, 部品一式, 集約)
     }
 
     pub(crate) fn 格子(&self) -> &'借用 高さ格子 {

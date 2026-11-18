@@ -25,14 +25,10 @@ pub(crate) struct 部品ごとの群List {
     参照ファイル一覧: Vec<PathBuf>,
 }
 
-impl 部品ごとの群List {
-    pub(crate) fn 置いた個体の数(&self) -> 置いた個体の数 {
-        self.置いた個体の数
-    }
-
-    /// 群と参照ファイルを取り出して閉じる。以降この一覧は使えない。
-    pub(crate) fn 描画対象と参照ファイルへ畳む(self) -> (Vec<描画対象データ>, Vec<PathBuf>) {
-        (self.描画対象一覧, self.参照ファイル一覧)
+impl crate::組み立て中のシーンdef::シーンへ積む群 for 部品ごとの群List {
+    type 描画対象の並び = Vec<描画対象データ>;
+    fn into描画対象と個体数と参照ファイル(self) -> (Self::描画対象の並び, 置いた個体の数, Vec<PathBuf>) {
+        (self.描画対象一覧, self.置いた個体の数, self.参照ファイル一覧)
     }
 }
 
