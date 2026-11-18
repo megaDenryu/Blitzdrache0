@@ -9,13 +9,13 @@ use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
 
 use super::イベントループの受け手;
-use crate::エディターのウィンドウdef::エディターのウィンドウ;
 use crate::エディターの利用者の出来事def::エディターの利用者の出来事;
 use crate::書き換えのために借りた開いているファイルの管理def::書き換えのために借りた開いているファイルの管理;
 
 impl ApplicationHandler<エディターの利用者の出来事> for イベントループの受け手 {
     fn resumed(&mut self, イベントループ: &ActiveEventLoop) {
-        if let (Some(ウィンドウ), Some(選び方)) = (&mut self.ウィンドウ, &self.選び方) {
+        if let Some(組) = &mut self.ウィンドウと選び方 {
+            let (ウィンドウ, 選び方) = 組.ウィンドウmutと選び方();
             ウィンドウ.on再開(イベントループ, 選び方, self.プロジェクトの見分け.名前());
         }
         self.出していない失敗を出す();
@@ -28,8 +28,9 @@ impl ApplicationHandler<エディターの利用者の出来事> for イベン�
         // 開いているファイルの管理は、この出来事のあいだだけエディターへ貸す。描画には、Web配信が組んだ Web の画面のパネルの表示も渡す。
         let mut web配信の操作list = Vec::new();
         if self.ウィンドウの出来事を配ってよいか(ウィンドウの識別子, &ウィンドウの出来事)
-            && let Some(ウィンドウ) = &mut self.ウィンドウ
+            && let Some(組) = &mut self.ウィンドウと選び方
         {
+            let ウィンドウ = 組.ウィンドウmut();
             let mut 開いているファイルの管理 = 書き換えのために借りた開いているファイルの管理::from開いているファイルの管理とweb配信(&mut self.開いているファイルの管理, &self.web配信);
             web配信の操作list = ウィンドウ.onウィンドウの出来事(イベントループ, ウィンドウの識別子, ウィンドウの出来事, &mut 開いているファイルの管理, self.web配信.画面の表示());
         }
@@ -43,8 +44,8 @@ impl ApplicationHandler<エディターの利用者の出来事> for イベン�
         self.閉じる要求.on待機に入る();
         self.メニューの終了を進める(イベントループ);
         self.再生を始める求めがあれば手順を順に行う(イベントループ);
-        if let Some(ウィンドウ) = &mut self.ウィンドウ {
-            ウィンドウ.on待機に入る前(イベントループ);
+        if let Some(組) = &mut self.ウィンドウと選び方 {
+            組.ウィンドウmut().on待機に入る前(イベントループ);
         }
     }
 
@@ -57,7 +58,7 @@ impl ApplicationHandler<エディターの利用者の出来事> for イベン�
             }
             // 別のプロセスの頼みで、最小化を解いてから前に出す。エディターが開いていない間(開く前・閉じた後・画面なしの起動)は、前に出すウインドウが無いため何もしない。
             エディターの利用者の出来事::前に出すよう頼まれた => {
-                if let Some(Some(エディター)) = self.ウィンドウ.as_mut().map(エディターのウィンドウ::開いているエディターmut) {
+                if let Some(Some(エディター)) = self.ウィンドウと選び方.as_mut().map(|組| 組.ウィンドウmut().開いているエディターmut()) {
                     エディター.メインのウインドウを前に出す();
                 }
             }
