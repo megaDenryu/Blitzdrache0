@@ -4,6 +4,8 @@ use crate::renderer::ウインドウの描画先def::ウインドウの描画先
 use crate::renderer::装置と転送環境def::装置と転送環境;
 use crate::renderer::{レンダラーの生成条件, 簡単な描き方の有無};
 use crate::shader_bundle::シェーダー束;
+#[cfg(feature = "重ね描き")]
+use crate::シェーダーの組::シェーダー;
 use crate::粒子素材def::粒子素材;
 
 /// シーンの側に依らない資源の生成後に走る、シーンを描く資源の生成に必要な借用値の集まり。
@@ -18,4 +20,6 @@ pub(in crate::renderer::generate) struct 生成要求<'a> {
     pub(in crate::renderer::generate) 粒子素材: Option<&'a 粒子素材>,
     pub(in crate::renderer::generate) 生成条件: レンダラーの生成条件,
     pub(in crate::renderer::generate) 簡単な描き方: 簡単な描き方の有無, // ゲームから決まる指定であり、見え方から決まる生成条件には入れない
+    #[cfg(feature = "重ね描き")]
+    pub(in crate::renderer::generate) 重ね描きのシェーダー: Option<&'a シェーダー>, // レンダラーの作り方が重ね描きを使うと指定したときだけ値を持つ
 }

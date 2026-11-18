@@ -10,13 +10,18 @@ mod 必ず作る段階の資源;
 
 use ash::vk;
 
-use super::{描画段階資源, 重ね描きの共有の資源};
+use super::描画段階資源;
+#[cfg(feature = "重ね描き")]
+use super::重ね描きの共有の資源;
 use crate::error::レンダラーError;
 use crate::renderer::{空中遠近合成の有無, 簡単な描き方の有無};
 use crate::shader_bundle::シェーダー束;
-use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::シーンセットレイアウト;
+#[cfg(feature = "重ね描き")]
+use crate::vulkan::重ね描き::重ね描きの資源;
+#[cfg(feature = "重ね描き")]
+use crate::シェーダーの組::シェーダー;
 use crate::フレーム構成def::フレーム構成;
 use crate::間接照明::照明問い合わせ契約;
 
@@ -26,16 +31,19 @@ use crate::間接照明::照明問い合わせ契約;
 /// スワップチェーン)であり、影の処理位置は深度だけへ書くため色形式を要らない。`照明問い合わせ契約`は世界の
 /// 間接照明の方式から起動時に決まる契約で、遠方環境の選択肢だけが遠方環境と派生表現の資源を作る。
 /// 選別の生成側のセットは視点ごとの照明問い合わせ資源束のバッファを結ぶため、ここでは作らず、視点ごとの描画資源を作るときに作る。`空中遠近合成`はレンダラーの生成条件の値であり、空の処理位置の資源が合成の一式を作るかをこれだけが決める。
+/// `重ね描きのシェーダー`は、レンダラーの作り方が重ね描きを使うと指定したときだけ値を持ち、重ね描きの資源を作るかをこれだけが決める。同じ指定がフレーム構成へ重ね描きの処理位置を足すため、2つの有無は一致する。
 pub(in crate::renderer) struct 描画段階資源の生成要求<'a> {
     pub(in crate::renderer) 確保係: &'a GPU資源の確保係<'a>,
     pub(in crate::renderer) シーンカラー形式: vk::Format,
-    pub(in crate::renderer) 提示の色形式: vk::Format, // 提示画像の形式。重ね描きは明るさの圧縮の後の提示画像へ描く
+    pub(in crate::renderer) 提示の色形式: vk::Format, // 提示画像の形式。後処理と重ね描きは明るさの圧縮の後の提示画像へ描く
     pub(in crate::renderer) セットレイアウト: &'a シーンセットレイアウト,
     pub(in crate::renderer) シェーダー: &'a シェーダー束,
     pub(in crate::renderer) 構成: フレーム構成,
     pub(in crate::renderer) 照明問い合わせ契約: 照明問い合わせ契約,
     pub(in crate::renderer) 空中遠近合成: 空中遠近合成の有無,
     pub(in crate::renderer) 簡単な描き方: 簡単な描き方の有無, // レンダラーの作り方の指定。使うときだけ簡単な描き方の共有の資源を作る
+    #[cfg(feature = "重ね描き")]
+    pub(in crate::renderer) 重ね描きのシェーダー: Option<&'a シェーダー>,
 }
 
 impl 描画段階資源の生成要求<'_> {
@@ -44,6 +52,7 @@ impl 描画段階資源の生成要求<'_> {
     /// 描画段階資源の関連関数にせず生成要求のメソッドにするのは、描画段階資源が型の分量の経過観察の記録に載る型であり、生成の入口をこれ以上足さないためである。
     pub(super) fn try_into描画段階資源(self) -> Result<描画段階資源, レンダラーError> {
         let 必須資源 = 必ず作る段階の資源::必ず作る段階の資源::try_from生成要求(&self)?;
+        #[cfg(feature = "重ね描き")]
         let 重ね描き = match self.try_to重ね描きの資源() {
             Ok(値) => 値,
             Err(誤り) => {
@@ -54,6 +63,7 @@ impl 描画段階資源の生成要求<'_> {
         let 任意資源 = match 任意段階の資源::任意段階の資源::try_from生成要求(&self) {
             Ok(値) => 値,
             Err(誤り) => {
+                #[cfg(feature = "重ね描き")]
                 if let Some(重ね描き) = &重ね描き {
                     重ね描き.破棄する(self.確保係.論理デバイス());
                 }
@@ -72,15 +82,14 @@ impl 描画段階資源の生成要求<'_> {
             点光源の影: 必須資源.点光源の影,
             局所可視性: 必須資源.局所可視性,
             時間再構成: 必須資源.時間再構成,
+            #[cfg(feature = "重ね描き")]
             重ね描き: 重ね描き.map(重ね描きの共有の資源::from重ね描きの資源),
         })
     }
 
-    /// 重ね描きの資源はフレーム構成に重ね描きの処理位置があるときだけ作る。無い構成では`None`が「重ね描きのパスを積まない」ことを型で表す。
-    fn try_to重ね描きの資源(&self) -> Result<Option<vulkan::重ね描き::重ね描きの資源>, レンダラーError> {
-        if !self.構成.含むか(crate::フレーム構成def::フレームの処理位置::重ね描き) {
-            return Ok(None);
-        }
-        Ok(Some(vulkan::重ね描き::重ね描きの資源::try_new(self.確保係, self.提示の色形式, &self.シェーダー.重ね描き)?))
+    /// 重ね描きの資源は、レンダラーの作り方が重ね描きを使うと指定し、重ね描きのシェーダーを渡したときだけ作る。渡していない起動では`None`が「重ね描きのパスを積まない」ことを型で表す。
+    #[cfg(feature = "重ね描き")]
+    fn try_to重ね描きの資源(&self) -> Result<Option<重ね描きの資源>, レンダラーError> {
+        self.重ね描きのシェーダー.map(|シェーダー| 重ね描きの資源::try_new(self.確保係, self.提示の色形式, シェーダー)).transpose()
     }
 }

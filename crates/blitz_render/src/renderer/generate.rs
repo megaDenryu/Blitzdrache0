@@ -23,8 +23,8 @@ mod レンダラーの生成条件def;
 mod 空中遠近合成の有無def;
 #[path = "generate/簡単な描き方の有無def.rs"]
 mod 簡単な描き方の有無def;
-#[path = "generate/粒子と重ね描きの指定def.rs"]
-mod 粒子と重ね描きの指定def;
+#[path = "generate/粒子の素材の指定def.rs"]
+mod 粒子の素材の指定def;
 
 pub use レンダラーの作り方def::レンダラーの作り方;
 pub use レンダラーの生成条件def::レンダラーの生成条件;

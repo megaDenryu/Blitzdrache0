@@ -142,6 +142,7 @@ pub(crate) mod 自動露出の資源;
 pub(crate) mod 遠方環境の照明資源;
 #[path = "vulkan/遠方環境の資源.rs"]
 pub(crate) mod 遠方環境の資源;
+#[cfg(feature = "重ね描き")]
 #[path = "vulkan/重ね描き.rs"]
 pub(crate) mod 重ね描き;
 #[path = "vulkan/重みの画像の書き換え.rs"]
