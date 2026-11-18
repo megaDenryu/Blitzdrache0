@@ -1,9 +1,5 @@
 //! blitz_render の公開ファサード。Vulkanの全リソースをここに集約し、生成から破棄までのライフサイクルを一元管理する。参照: `.claude/規約/コード/型と誤り.md` の「unsafe の規律」。ash型は一切ここから公開しない。
 
-#[path = "renderer/chunk_bundle.rs"]
-mod chunk_bundle;
-#[path = "renderer/draw_dispatch.rs"]
-mod draw_dispatch;
 #[path = "renderer/generate.rs"]
 mod generate;
 #[path = "renderer/presentation.rs"]
@@ -16,16 +12,12 @@ mod ウインドウの描画先def;
 mod ウインドウの描画先とuidef;
 #[path = "renderer/ウインドウの描画先の表def.rs"]
 mod ウインドウの描画先の表def;
-#[path = "renderer/シェーダーの差し替え.rs"]
-mod シェーダーの差し替え;
 #[path = "renderer/シェーダー定数の書き込み.rs"]
 pub(crate) mod シェーダー定数の書き込み;
 #[path = "renderer/シーンの側def.rs"]
 mod シーンの側def;
 #[path = "renderer/シーンの側に依らない1フレームの描画.rs"]
 mod シーンの側に依らない1フレームの描画;
-#[path = "renderer/シーンの側へ貸す装置def.rs"]
-mod シーンの側へ貸す装置def;
 #[path = "renderer/シーンの描画寸法の中間画像def.rs"]
 mod シーンの描画寸法の中間画像def;
 #[path = "renderer/シーンを描く資源def.rs"]
@@ -52,8 +44,8 @@ mod 全視点で共有する描画資源def;
 mod 出どころを名指したレンダラーdef;
 #[path = "renderer/完全な描き方で描く映し方def.rs"]
 mod 完全な描き方で描く映し方def;
-#[path = "renderer/持ち主ごとに貸す.rs"]
-mod 持ち主ごとに貸す;
+#[path = "renderer/持ち主へ委ねる公開の操作.rs"]
+mod 持ち主へ委ねる公開の操作;
 #[path = "renderer/描画の計測def.rs"]
 mod 描画の計測def;
 #[path = "renderer/描画先構成def.rs"]
@@ -72,6 +64,8 @@ mod 提示資源;
 mod 検収用注入レンダラーdef;
 #[path = "renderer/検収用読み戻しレンダラーdef.rs"]
 mod 検収用読み戻しレンダラーdef;
+#[path = "renderer/装置と転送環境def.rs"]
+mod 装置と転送環境def;
 #[path = "renderer/視点ごとの描画資源def.rs"]
 mod 視点ごとの描画資源def;
 #[path = "renderer/視点ごとの描画資源の表def.rs"]

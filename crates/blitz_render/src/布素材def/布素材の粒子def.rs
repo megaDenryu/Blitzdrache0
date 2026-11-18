@@ -4,6 +4,7 @@
 mod 逆質量の確認;
 
 use super::error::布素材の生成Error;
+use super::布素材の粒子の材料def::布素材の粒子の材料;
 use super::長さと添字の確認::check長さ;
 
 /// 布1枚の粒子の並び。粒子数は一辺粒子数の2乗であり、粒子バイト列は粒子数ぶんの粒子を持つ。
@@ -16,7 +17,8 @@ pub(crate) struct 布素材の粒子 {
 
 impl 布素材の粒子 {
     /// 一辺粒子数が2以上であること、バイト列の長さ、逆質量をこの順に確かめる。
-    pub(super) fn try_new(バイト列: Vec<u8>, 一辺粒子数: u32) -> Result<Self, 布素材の生成Error> {
+    pub(super) fn try_new(材料: 布素材の粒子の材料) -> Result<Self, 布素材の生成Error> {
+        let (バイト列, 一辺粒子数) = 材料.into粒子バイト列と一辺粒子数();
         if 一辺粒子数 < 2 {
             return Err(布素材の生成Error::一辺粒子数不足(一辺粒子数));
         }

@@ -1,6 +1,7 @@
 //! ブロックの中身。地の文・台詞・場面区切りの3つである。
 
 use crate::{文, 登場人物識別子};
+use blitz_design::{MValueObject, M不変Data};
 
 /// ブロックの中身とは、本文の1ブロックが何であるかと、その文のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -20,6 +21,9 @@ pub enum ブロックの中身 {
     /// 場面の区切り。文を持たない。
     場面区切り,
 }
+
+impl M不変Data for ブロックの中身 {}
+impl MValueObject for ブロックの中身 {}
 
 impl ブロックの中身 {
     /// 地の文と台詞が持つ文。場面区切りは文を持たない。

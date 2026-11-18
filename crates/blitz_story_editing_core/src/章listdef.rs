@@ -14,6 +14,7 @@ mod 章の位置def;
 #[path = "章listdef/章の所在def.rs"]
 mod 章の所在def;
 
+use blitz_design::{MValueObject, M不変Data};
 use std::collections::HashSet;
 
 use 入る章の重なりの確認::check入る章の重なり;
@@ -28,6 +29,9 @@ use crate::{ブロック識別子, 意図メモ, 新しいブロック識別子,
 pub(crate) struct 章List {
     章list: Vec<章>,
 }
+
+impl M不変Data for 章List {}
+impl MValueObject for 章List {}
 
 impl 章List {
     // 章の並びから、識別子が重ならないことを確かめて章Listを作る。章ごとに、章の識別子、その章のブロックの識別子の順に見る。
@@ -90,9 +94,11 @@ impl 章List {
         self.try_置き換える(&self.try_find章の所在(対象)?, 新しい章)
     }
 
-    // 並びへ書き換えを当て、書き換えの前へ戻す逆の書き換えを返す。
-    pub(crate) fn apply(&mut self, 書き換え: 章Listの書き換え) -> 章Listの書き換え {
-        書き換え.apply(&mut self.章list)
+    // 並びへ書き換えを当てた新しい並びと、書き換えの前へ戻す逆の書き換えを返す。値をその場で書き換えない。
+    pub(crate) fn apply(self, 書き換え: 章Listの書き換え) -> (Self, 章Listの書き換え) {
+        let mut 章list = self.章list;
+        let 逆の書き換え = 書き換え.apply(&mut 章list);
+        (Self { 章list }, 逆の書き換え)
     }
 
     // 識別子が合う章の所在。無ければ章が無い失敗にする。

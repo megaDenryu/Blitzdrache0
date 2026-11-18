@@ -4,6 +4,7 @@
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第3段前半の実装の設計.md` の「コマンド」。
 
 use crate::{ブロック識別子, 意図メモ, 文, 文の中の位置, 登場人物名, 登場人物識別子, 章識別子, 表題};
+use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 /// 物語帳Commandとは、物語帳を変える1回の操作を、名前と欄を持つ値で表したもののことである。名指した章・ブロック・登場人物が無いときと、新しく作る識別子が帳の中の識別子と重なるときは、確かめで断る。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -110,3 +111,7 @@ pub enum 物語帳Command {
         登場人物: 登場人物識別子,
     },
 }
+
+impl M不変Data for 物語帳Command {}
+impl MStateMachineCommandInput for 物語帳Command {}
+impl MCommand for 物語帳Command {}

@@ -6,6 +6,7 @@
 #[path = "本文def/ブロックの位置def.rs"]
 mod ブロックの位置def;
 
+use blitz_design::{MValueObject, M不変Data};
 use ブロックの位置def::ブロックの位置;
 
 use crate::{ブロック, ブロックの中身, ブロック識別子, 場面区切りの新しいブロック, 文, 文の中の位置, 新しいブロック識別子, 物語帳のコマンドの確認Error, 登場人物識別子, 章識別子};
@@ -15,6 +16,9 @@ use crate::{ブロック, ブロックの中身, ブロック識別子, 場面�
 pub struct 本文 {
     ブロックlist: Vec<ブロック>,
 }
+
+impl M不変Data for 本文 {}
+impl MValueObject for 本文 {}
 
 impl 本文 {
     /// 読む順に並べたブロックから本文を作る。ブロックの識別子が帳の中で重ならないことは物語帳が確かめる。

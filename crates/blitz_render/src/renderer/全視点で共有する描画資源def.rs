@@ -9,21 +9,22 @@
 
 use crate::draw_bundle_id::描画束の出どころID;
 use crate::error::{レンダラーError, 重ね描きError};
-use crate::renderer::draw_dispatch::フレームで共有する書き込み::フレームで共有する値;
 use crate::renderer::シェーダー定数の書き込み::視点のシェーダー定数の書き込み方;
+use crate::renderer::シーンを描く資源def::フレームで共有する値def::フレームで共有する値;
 use crate::renderer::一フレームの描画::描くウインドウdef::描くウインドウ;
 use crate::renderer::任意入力の材料::フレームに1回の任意入力の材料;
 use crate::renderer::描画の計測def::CPU区間時計;
 use crate::renderer::描画束一覧def::{描画束一覧, 束の可視ID列, 視点の充填の材料, 視点の描画命令の作業領域};
 use crate::renderer::描画段階資源def::{描画段階資源, 重ね描きの共有の資源};
+use crate::renderer::装置と転送環境def::装置と転送環境;
 use crate::renderer::視点ごとの描画資源の表def::視点ごとの描画資源の表;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::記録の計器;
-use crate::vulkan::gpuの装置::{GPUの装置, 物理デバイス問い合わせ};
+use crate::vulkan::gpuの装置::物理デバイス問い合わせ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
-use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
+use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 use crate::フレーム描画入力def::フレーム描画入力;
 
@@ -118,18 +119,14 @@ impl 全視点で共有する描画資源 {
     /// 描画束一覧と描画段階資源の2つを順に書き換える。記録の計器を受けるのは、数え直す順を資源表世代の後に保つためである。
     pub(super) fn try_フレームで共有する書き込みを済ませる(
         &mut self,
-        装置: &GPUの装置,
-        転送環境: &転送実行環境,
+        装置と転送環境: &装置と転送環境<'_>,
         記録の計器: &記録の計器,
         描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
         入力: &フレーム描画入力<'_>,
     ) -> Result<フレームで共有する値, レンダラーError> {
         let フレーム添字 = 描画完了を待ち終えたスロット.添字();
-        let 資源表世代の束縛 = {
-            let 確保係 = 装置.資源の確保係を貸す();
-            let 転送係 = ステージング経由の転送係::new(&確保係, 転送環境);
-            self.描画束一覧.try_資源表世代を最新にして束縛を借りる(装置.物理デバイス問い合わせ(), 転送係)?
-        };
+        let 装置 = 装置と転送環境.装置();
+        let 資源表世代の束縛 = self.描画束一覧.try_資源表世代を最新にして束縛を借りる(装置.物理デバイス問い合わせ(), 装置と転送環境.転送係())?;
         記録の計器.数え直す();
         self.描画束一覧
             .try_フレームに1回の書き込みを済ませる(装置.device(), 描画完了を待ち終えたスロット, 資源表世代の束縛, 入力.動く個体の大域の位置と向きの指定一覧)?;

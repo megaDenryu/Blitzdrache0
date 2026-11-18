@@ -75,7 +75,7 @@ impl 頂点の素材 {
         let 位置 = 位置::try_fromxyz配列([self.東座標.値(), self.高さ.値(), self.南座標.値()]).map_err(|_| メッシュ頂点属性の生成Error::位置が非有限)?;
         let 法線 = 方向::try_fromxyz配列(法線).map_err(|_| メッシュ頂点属性の生成Error::法線が不正)?;
         let 接線 = 方向::try_fromxyz配列(接線).map_err(|_| メッシュ頂点属性の生成Error::接線が不正)?;
-        Ok(メッシュ頂点属性::new(位置, 法線, 頂点の接線::new(接線, 掌の向きKind::右手), self.面上のテクスチャ座標))
+        メッシュ頂点属性::try_from位置と法線と接線とuv(位置, 法線, 頂点の接線::new(接線, 掌の向きKind::右手), self.面上のテクスチャ座標)
     }
 }
 

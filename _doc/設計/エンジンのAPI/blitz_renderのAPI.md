@@ -32,7 +32,7 @@
 - UI だけを描くレンダラーで呼べるのは、`try_uiだけを描いて提示する`・`ウインドウの描画先の表mut`・`uiテクスチャmut` である。3D の描画・読み戻し・描画束・視点・シェーダーの差し替え・検収・観測・計測の入口は、シーンも描くレンダラーにだけあり、UI だけを描くレンダラーからは型の上で呼べない。
 - 破棄の約束は、シーンも描くレンダラーと同じである。UI だけを描くレンダラーは視点の番号を持たないので、呼び出し側が返すのはウインドウの描画先の番号だけである。
 
-根拠: `crates/blitz_render/src/renderer/レンダラーdef.rs`・`crates/blitz_render/src/renderer/シーンの側def.rs`・`crates/blitz_render/src/renderer/シーン無しdef.rs`・`crates/blitz_render/src/renderer/generate/uiだけを描くレンダラーの生成.rs`・`crates/blitz_render/src/renderer/シーンの側に依らない1フレームの描画.rs`・`crates/blitz_render/src/renderer/持ち主ごとに貸す.rs`。
+根拠: `crates/blitz_render/src/renderer/レンダラーdef.rs`・`crates/blitz_render/src/renderer/シーンの側def.rs`・`crates/blitz_render/src/renderer/シーン無しdef.rs`・`crates/blitz_render/src/renderer/generate/uiだけを描くレンダラーの生成.rs`・`crates/blitz_render/src/renderer/シーンの側に依らない1フレームの描画.rs`・`crates/blitz_render/src/renderer/持ち主へ委ねる公開の操作.rs`。
 
 ## 2. 描画の素材と描画束
 
@@ -53,7 +53,7 @@
 - 重ね描きの層の残る線の集まりも、`出どころを名指したレンダラー` のメソッドで置く・置き換える・外す。集まりは出どころが持ち、出どころを閉じると全部外れる。メソッドと番号と失敗は10節に書く。
 - `描画束と材質の世代`(`レンダラー::観測` が返す値のメソッド)は、登録内容の変化を呼び出し側が検知する値である。呼び出し側は、具体的な増分の数を仕様にしない。`実破棄済み描画束を引き取る` は、名指した出どころの束のうち実際に GPU 資源を破棄し終えた ID を、渡された受け皿へ移して空にする。破棄待ちの束は自分の出どころを覚えており、実破棄した ID はその出どころの列へ積まれるため、前の再生の束の知らせが次の再生へ届かない。閉じた出どころからは何も引き取れない。
 
-根拠: `crates/blitz_render/src/pbr_material.rs`・`crates/blitz_render/src/テクスチャ素材def.rs`・`crates/blitz_render/src/描画シーン素材def.rs`・`crates/blitz_render/src/renderer/chunk_bundle.rs`・`crates/blitz_render/src/renderer/出どころを名指したレンダラーdef.rs`・`crates/blitz_render/src/renderer/全視点で共有する描画資源def.rs`・`crates/blitz_render/src/draw_bundle_id/`・`crates/blitz_render/src/error/描画束の追加error.rs`。
+根拠: `crates/blitz_render/src/pbr_material.rs`・`crates/blitz_render/src/テクスチャ素材def.rs`・`crates/blitz_render/src/描画シーン素材def.rs`・`crates/blitz_render/src/renderer/持ち主へ委ねる公開の操作.rs`・`crates/blitz_render/src/renderer/出どころを名指したレンダラーdef.rs`・`crates/blitz_render/src/renderer/全視点で共有する描画資源def.rs`・`crates/blitz_render/src/draw_bundle_id/`・`crates/blitz_render/src/error/描画束の追加error.rs`。
 
 ## 3. 頂点と地表の重みを替える
 
@@ -201,7 +201,7 @@
 - `パス時間の分布` と `xpbdソルバーの計測` は、採取済みの時間や計算量を報告するための公開の型である。呼び出し側は、これらの値の存在だけから性能予算の合格を判断しない。
 - `パス時間の分布::足し合わせる` は、平均・中央値・95パーセンタイルをそれぞれ足し、標本数には小さい方を使う。この結果は、元の標本をフレームごとに合成して計算し直した分布とは限らない。`フレーム別の標本` の読み取り順は、読み取ったフレームの順であり、GPU が時間を刻んだのは進行中フレーム数だけ前のフレームである。
 
-根拠: `crates/blitz_render/src/renderer/一フレームの描画.rs`・`crates/blitz_render/src/renderer/持ち主ごとに貸す.rs`・`crates/blitz_render/src/renderer/レンダラーの観測def.rs`・`crates/blitz_render/src/renderer/描画の計測def.rs`・`crates/blitz_render/src/読み戻し画像def.rs`。
+根拠: `crates/blitz_render/src/renderer/一フレームの描画.rs`・`crates/blitz_render/src/renderer/持ち主へ委ねる公開の操作.rs`・`crates/blitz_render/src/renderer/レンダラーの観測def.rs`・`crates/blitz_render/src/renderer/描画の計測def.rs`・`crates/blitz_render/src/読み戻し画像def.rs`。
 
 ## 13. 宣言済みの内部境界
 

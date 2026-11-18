@@ -12,14 +12,14 @@ use super::settings::多段設定;
 use super::split::{self, 分割結果};
 use super::奥行きの範囲def::奥行きの範囲;
 use super::距離区分へ分ける視野def::距離区分へ分ける視野;
-use crate::ライティング入力def::ライティング入力Error;
+use crate::error::多段の計算Error;
 
 impl 距離区分へ分ける視野 for カメラ視錐台 {
     fn 前方(&self) -> Vec3 {
         self.軸().前方
     }
 
-    fn try_分割する(&self, 設定: 多段設定) -> Result<分割結果, ライティング入力Error> {
+    fn try_分割する(&self, 設定: 多段設定) -> Result<分割結果, 多段の計算Error> {
         let 軸 = self.軸();
         let 遠深度 = if 設定.最大影距離() < 軸.遠深度 { 設定.最大影距離() } else { 軸.遠深度 };
         Ok(split::視錐台の深度区間を距離区分へ分割する(奥行きの範囲::try_new(軸.近深度, 遠深度)?, 設定))

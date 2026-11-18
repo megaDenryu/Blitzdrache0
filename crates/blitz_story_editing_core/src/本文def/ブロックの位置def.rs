@@ -1,10 +1,15 @@
 //! 本文の中のブロックの位置。本文の親モジュールで、検索で見つかったブロックの位置と、先頭・末尾へブロックを挿す位置から作る。見つかった位置の `次()`(分割の後半や直前のブロックの後ろへ挿す位置)も同じモジュールで作る。位置は本文の外へ公開しない。
 
+use blitz_design::{MValueObject, M不変Data};
+
 /// ブロックの位置とは、本文の中のブロックの、先頭から0で数えた位置のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct ブロックの位置 {
     添字: usize,
 }
+
+impl M不変Data for ブロックの位置 {}
+impl MValueObject for ブロックの位置 {}
 
 impl ブロックの位置 {
     pub(super) fn new(添字: usize) -> Self {

@@ -1,10 +1,9 @@
 //! シーンの側に依らない資源の生成後に走る、シーンを描く資源の生成に必要な借用値をまとめる。
 
 use crate::renderer::ウインドウの描画先def::ウインドウの描画先;
+use crate::renderer::装置と転送環境def::装置と転送環境;
 use crate::renderer::{レンダラーの生成条件, 簡単な描き方の有無};
 use crate::shader_bundle::シェーダー束;
-use crate::vulkan::gpuの装置::GPUの装置;
-use crate::vulkan::transfer::転送実行環境;
 use crate::粒子素材def::粒子素材;
 
 /// シーンの側に依らない資源の生成後に走る、シーンを描く資源の生成に必要な借用値の集まり。
@@ -13,9 +12,8 @@ use crate::粒子素材def::粒子素材;
 /// 7つをばらして持たないのは、空中遠近合成の有無のように1つの値から決まる選択を、この値の中で別のコピーに分けないためである。
 /// 自動露出の設定はポスト処理を組む構成でだけ資源になり、局所可視性の描画設定と時間再構成の描画設定は方式に関わらず資源を作る。
 pub(in crate::renderer::generate) struct 生成要求<'a> {
-    pub(in crate::renderer::generate) 装置: &'a GPUの装置,
+    pub(in crate::renderer::generate) 装置と転送環境: 装置と転送環境<'a>,                 // 資源を確保し、点光源の影のレイアウトを整え、粒子の材料を送る
     pub(in crate::renderer::generate) メインのウインドウの描画先: &'a ウインドウの描画先, // 色の形式と最初の寸法を読む
-    pub(in crate::renderer::generate) 転送環境: &'a 転送実行環境,                         // 点光源の影のレイアウトを整え、粒子の材料を送る
     pub(in crate::renderer::generate) シェーダー: &'a シェーダー束,
     pub(in crate::renderer::generate) 粒子素材: Option<&'a 粒子素材>,
     pub(in crate::renderer::generate) 生成条件: レンダラーの生成条件,

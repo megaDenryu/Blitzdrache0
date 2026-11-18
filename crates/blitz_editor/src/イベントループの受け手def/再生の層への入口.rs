@@ -14,7 +14,8 @@ use crate::書き換えのために借りた開いているファイルの管理
 impl イベントループの受け手 {
     /// 再生を始める要求があれば取り出し、再生を始める前の手順を順に行う。手順がエディターの描画の失敗と同じ誤りを返したら、エディターを止める。待機に入る前に呼ぶ。
     pub(super) fn 再生を始める求めがあれば手順を順に行う(&mut self, イベントループ: &ActiveEventLoop) {
-        let (Some(ウィンドウ), Some(選び方)) = (self.ウィンドウ.as_mut(), self.選び方.as_ref()) else { return };
+        let Some(組) = self.ウィンドウと選び方.as_mut() else { return };
+        let (ウィンドウ, 選び方) = 組.ウィンドウmutと選び方();
         let Some(エディター) = ウィンドウ.開いているエディターmut() else { return };
         if !エディター.再生を始める前の手順に再生の層を貸す().take再生を始める求め() {
             return;

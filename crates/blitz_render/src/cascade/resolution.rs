@@ -7,7 +7,7 @@
 //! 範囲が黙ってずれる。もう1つは、2の冪であることがテクセル尺度(逆数)をf32で誤差なく表せる根拠だからである。
 //! 参照: `_doc/設計/空と日照と遠距離シャドウ.md`「多段シャドウ(CSM)」
 
-use crate::ライティング入力def::ライティング入力Error;
+use crate::error::多段設定の生成Error;
 
 /// 本番の既定値。設計正本が品質要件として置いた距離区分あたり2048である。
 const 既定のテクセル数: u16 = 2048;
@@ -21,10 +21,10 @@ const 上限のテクセル数: u16 = 4096;
 pub struct 影の一辺解像度(u16);
 
 impl 影の一辺解像度 {
-    pub fn try_new(テクセル数: u32) -> Result<Self, ライティング入力Error> {
-        let 収まる値 = u16::try_from(テクセル数).map_err(|_| ライティング入力Error::影の一辺解像度不正)?;
+    pub fn try_new(テクセル数: u32) -> Result<Self, 多段設定の生成Error> {
+        let 収まる値 = u16::try_from(テクセル数).map_err(|_| 多段設定の生成Error::影の一辺解像度不正)?;
         if !収まる値.is_power_of_two() || !(下限のテクセル数..=上限のテクセル数).contains(&収まる値) {
-            return Err(ライティング入力Error::影の一辺解像度不正);
+            return Err(多段設定の生成Error::影の一辺解像度不正);
         }
         Ok(Self(収まる値))
     }

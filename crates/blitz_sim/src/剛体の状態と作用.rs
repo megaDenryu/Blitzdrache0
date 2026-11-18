@@ -59,7 +59,7 @@ pub use body::剛体;
 pub use body_transition::剛体の状態の変更;
 pub use ledger::剛体の台帳;
 pub(crate) use orientation::単位長の許容差;
-pub use orientation::{姿勢, 姿勢の生成Error};
+pub use orientation::姿勢;
 pub use placement::配置;
 pub use transition_error::運動種別の状態遷移Error;
 pub use transition_reservation::運動種別の状態遷移の予約;

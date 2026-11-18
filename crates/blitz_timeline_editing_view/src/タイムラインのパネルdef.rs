@@ -9,6 +9,8 @@
 mod ファイルを映すパネルの値の実装;
 #[path = "タイムラインのパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
+#[path = "タイムラインのパネルdef/左ボタンのドラッグの結果の実装.rs"]
+mod 左ボタンのドラッグの結果の実装;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;

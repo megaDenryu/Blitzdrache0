@@ -1,0 +1,16 @@
+[package]
+name = "blitz_form_version_json"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 保存の形のバージョン(リリースバージョンと開発バージョンの組)を JSON で読み書きする規則を持つクレート(層3の上。層5の核と層6が使う)。
+# 層3のクレートは書き方を問わないので serde を持たず、JSON の鍵と読み方はこのクレートの1か所だけが持つ。
+# 参照: _doc/設計/ファイル形式の版の設計.md の「組の書き方」
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_editor_core = { path = "../blitz_editor_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }

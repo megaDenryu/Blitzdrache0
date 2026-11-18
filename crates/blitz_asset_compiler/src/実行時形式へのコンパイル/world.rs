@@ -53,3 +53,8 @@ pub(super) mod 部品で組む散布の宣言def;
 mod 対象世界def;
 
 pub use 対象世界def::対象世界;
+
+#[path = "world/アセット定義def.rs"]
+mod アセット定義def;
+pub(super) use super::ソースの形式::{ソースKind, 同居植生宣言};
+pub(super) use アセット定義def::アセット定義;

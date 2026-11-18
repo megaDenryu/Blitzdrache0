@@ -23,6 +23,7 @@ blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_editor_web_core = { path = "../blitz_editor_web_core" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_engine_shared = { path = "../blitz_engine_shared", optional = true }
+blitz_form_version_json = { path = "../blitz_form_version_json" }
 blitz_game_dll_loader = { path = "../blitz_game_dll_loader", optional = true }
 blitz_game_host = { path = "../blitz_game_host", optional = true }
 blitz_log = { path = "../blitz_log" }

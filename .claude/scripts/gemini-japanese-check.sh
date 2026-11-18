@@ -25,8 +25,8 @@ OUT="$1"; shift
 MODEL="${GEMINI_MODEL:-gemini-4-hydrogen-high}"
 TIMEOUT="${GEMINI_TIMEOUT:-7200}"
 # この PC で同時に動かす agy は1台だけにする(オーナーの決定。GlobalAI の scripts/agy-one-at-a-time.sh)。
-source "$(git rev-parse --show-toplevel)/.claude/GlobalAI/scripts/agy-one-at-a-time.sh"
-agy_lock_acquire "gemini-japanese-check $(git rev-parse --show-toplevel)"
+source "${ROOT}/.claude/GlobalAI/scripts/agy-one-at-a-time.sh"
+agy_lock_acquire "gemini-japanese-check ${ROOT}"
 
 TARGETS=""
 for t in "$@"; do TARGETS="${TARGETS}- ${t}"$'\n'; done

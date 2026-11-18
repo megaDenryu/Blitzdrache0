@@ -5,8 +5,8 @@ use blitz_editor_gateway::ポート番号;
 
 use super::エディターの連絡先;
 use super::連絡先のreaderrordef::連絡先のreadError;
-use crate::保存の形のバージョンつきの読み書きdef::{self, JSONの書き方};
 use crate::連絡先のファイルdef::プロセスの番号;
+use blitz_form_version_json::JSONの書き方;
 
 /// エディターの連絡先が読み書きする保存の形のバージョン。
 pub(super) const 読み書きするバージョン: 読み書きする保存の形のバージョン =
@@ -26,7 +26,7 @@ pub(super) struct 連絡先の保存の形 {
 impl 連絡先の保存の形 {
     /// 保存した内容から読む。保存の形のバージョンを先に確かめ、読み書きするバージョンと違えば残りを読まない。
     pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 連絡先のreadError> {
-        保存の形のバージョンつきの読み書きdef::try_parse内容(読み書きするバージョン, 内容)
+        blitz_form_version_json::try_parse内容(読み書きするバージョン, 内容)
     }
 
     pub(super) fn try_into連絡先(self) -> Result<エディターの連絡先, 連絡先のreadError> {
@@ -46,6 +46,6 @@ impl 連絡先の保存の形 {
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
-        保存の形のバージョンつきの読み書きdef::to内容(読み書きするバージョン, self, JSONの書き方::整形)
+        blitz_form_version_json::try_to内容(読み書きするバージョン, self, JSONの書き方::整形)
     }
 }

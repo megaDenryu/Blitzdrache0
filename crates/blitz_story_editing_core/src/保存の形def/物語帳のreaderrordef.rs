@@ -1,5 +1,6 @@
 //! 保存の内容を物語帳として読めない理由。
 
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
 
 use crate::物語帳の確認Error;
@@ -17,6 +18,9 @@ pub enum 物語帳のreadError {
     #[error("物語帳の確認に落ちた: {0}")]
     確認に落ちた(#[from] 物語帳の確認Error),
 }
+
+impl M不変Data for 物語帳のreadError {}
+impl MValueObject for 物語帳のreadError {}
 
 impl 読めなかった理由の判定 for 物語帳のreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {

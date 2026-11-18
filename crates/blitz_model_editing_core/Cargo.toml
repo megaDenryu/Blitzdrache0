@@ -6,11 +6,12 @@ version.workspace = true
 [lints]
 workspace = true
 
-# モデル編集の道具のコア(層5のうち画面を持たない側)。形の正本である層の積み重ねと、要素の識別子・位相つきのメッシュ・操作コマンド・保存の形を持つ。層3のコアと blitz_math と、保存の形の serde と serde_json と、thiserror だけを知る。ゲームのクレートはこのクレートを知らない。
+# モデル編集の道具のコア(層5のうち画面を持たない側)。形の正本である層の積み重ねと、要素の識別子・位相つきのメッシュ・操作コマンド・保存の形を持つ。層3のコアと blitz_math と、保存の形のバージョンの JSON のクレート(blitz_form_version_json)と、保存の形の serde と serde_json と、thiserror だけを知る。ゲームのクレートはこのクレートを知らない。
 # 参照: _doc/設計/モデル編集の道具.md の判断4、_doc/設計/モデル編集の道具の第1段の実装の設計.md の「層と持ち主」
 [dependencies]
 blitz_design = { path = "../blitz_design" }
 blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_form_version_json = { path = "../blitz_form_version_json" }
 blitz_math = { path = "../blitz_math" }
 serde = { workspace = true }
 serde_json = { workspace = true }

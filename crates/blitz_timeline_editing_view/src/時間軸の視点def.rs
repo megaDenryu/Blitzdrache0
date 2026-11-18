@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_timeline::{タイムラインの時刻, タイムラインの時間差};
 use sengen_egui::論理画素;
 
-use crate::フリックと倍精度の変換::{toフリック数, to倍精度の小数};
+use crate::フリックと倍精度の変換::{toフリック数, to倍精度の小数, to秒の小数};
 
 /// 1秒あたりの論理画素の既定の値。
 const 既定の毎秒の画素: f64 = 100.0;
@@ -56,7 +56,7 @@ impl 時間軸の視点 {
 
     /// 左端の時刻(秒)。目盛りの位置を求めるために読む。
     pub(crate) fn 左端の秒(&self) -> f64 {
-        to倍精度の小数(self.左端.フリック数()) / Self::毎秒のフリック()
+        to秒の小数(self.左端)
     }
 
     /// 1秒を映す論理画素の数。目盛りの間隔を選ぶために読む。

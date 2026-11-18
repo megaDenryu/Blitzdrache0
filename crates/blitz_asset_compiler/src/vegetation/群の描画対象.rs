@@ -53,3 +53,10 @@ impl 原型1つ分の群 {
         })
     }
 }
+
+impl crate::組み立て中のシーンdef::シーンへ積む群 for 原型1つ分の群 {
+    type 描画対象List = [描画対象データ; 1];
+    fn into描画対象と置いた個体の数と参照ファイル(self) -> (Self::描画対象List, 置いた個体の数, Vec<PathBuf>) {
+        ([self.描画対象], self.置いた個体の数, self.参照ファイル一覧)
+    }
+}

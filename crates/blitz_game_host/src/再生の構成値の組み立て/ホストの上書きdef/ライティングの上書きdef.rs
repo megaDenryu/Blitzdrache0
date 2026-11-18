@@ -5,7 +5,7 @@
 
 use blitz_math::{メートル, 大域ワールド位置};
 use blitz_render::cascade::{多段設定, 影の一辺解像度};
-use blitz_render::{ライティング入力, ライティング入力Error};
+use blitz_render::{ライティング入力, ライティング入力Error, 多段設定の生成Error};
 
 use super::super::基準ライティングの作り方;
 use super::入り切りの上書き;
@@ -73,7 +73,7 @@ impl ライティングの上書き {
     }
 
     // 3つの値はどれも別の欄を差し替えるため、当てる順は結果を変えない。
-    fn try_apply多段設定の上書き(&self, 設定: 多段設定) -> Result<多段設定, ライティング入力Error> {
+    fn try_apply多段設定の上書き(&self, 設定: 多段設定) -> Result<多段設定, 多段設定の生成Error> {
         let 設定 = match self.影の一辺解像度 {
             Some(解像度) => 設定.with解像度(解像度),
             None => 設定,

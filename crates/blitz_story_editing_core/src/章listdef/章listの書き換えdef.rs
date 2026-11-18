@@ -3,12 +3,16 @@
 
 use super::章の位置def::章の位置;
 use crate::章;
+use blitz_design::{MValueObject, M不変Data};
 
 /// 章Listの書き換えとは、章の並びの一部を、位置を指して挿す・除く・置き換える操作を値で表したもののことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 章Listの書き換え {
     内容: 書き換えの内容,
 }
+
+impl M不変Data for 章Listの書き換え {}
+impl MValueObject for 章Listの書き換え {}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum 書き換えの内容 {

@@ -5,6 +5,7 @@ mod 曲げ拘束の確認;
 
 use super::coloring::布の彩色の区間;
 use super::error::布素材の生成Error;
+use super::布素材の曲げ拘束の材料def::布素材の曲げ拘束の材料;
 use 曲げ拘束の確認::曲げ拘束の数;
 
 pub use 曲げ拘束の確認::布の曲げの彩色の色数上限;
@@ -19,7 +20,8 @@ pub(crate) struct 布素材の曲げ拘束 {
 
 impl 布素材の曲げ拘束 {
     /// 長さ・端点の範囲・端点が互いに別の粒子・同じ色で端点を共有しない・定義域を確かめる。
-    pub(super) fn try_new(引数バイト列: Vec<u8>, 色の区間一覧: Vec<布の彩色の区間>, 粒子数: u32) -> Result<Self, 布素材の生成Error> {
+    pub(super) fn try_new(材料: 布素材の曲げ拘束の材料, 粒子数: u32) -> Result<Self, 布素材の生成Error> {
+        let (引数バイト列, 色の区間一覧) = 材料.into引数バイト列と色の区間一覧();
         let 本数 = 曲げ拘束の確認::check曲げ拘束の内容(&引数バイト列, 粒子数, &色の区間一覧)?;
         Ok(Self {
             引数バイト列, 色の区間一覧, 本数
