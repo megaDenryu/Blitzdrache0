@@ -42,9 +42,9 @@ impl UI描画の入力と変換 {
         self.winit統合.egui_ctx()
     }
 
-    pub(in crate::アプリのウインドウdef) fn uiへイベントを渡す(&mut self, イベント: &WindowEvent, 扱い: UI入力の扱い) -> UIイベントの応答 {
+    pub(in crate::アプリのウインドウdef) fn uiへイベントを渡す(&mut self, 出来事: &WindowEvent, 扱い: UI入力の扱い) -> UIイベントの応答 {
         match 扱い {
-            UI入力の扱い::渡す => UIイベントの応答::from_eguiの応答(self.winit統合.on_window_event(&self.ウィンドウ, イベント)),
+            UI入力の扱い::渡す => UIイベントの応答::from_eguiの応答(self.winit統合.on_window_event(&self.ウィンドウ, 出来事)),
             UI入力の扱い::渡さない => UIイベントの応答::渡さなかった(),
         }
     }
