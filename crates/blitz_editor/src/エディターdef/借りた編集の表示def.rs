@@ -16,7 +16,6 @@ use super::パネルの層::パネルの集まり;
 use super::モデルを映す流れ;
 use super::世界のファイルの編集def::世界のファイルの編集;
 use super::地面を映す前の完了待ちの累計def::地面を映す前の完了待ちの累計;
-use crate::お知らせ欄へ出す知らせdef::お知らせ欄へ出す知らせ;
 use crate::エディターの動作の種類def::エディターの動作Kind;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューdef::この描画の3dの絵の材料;
