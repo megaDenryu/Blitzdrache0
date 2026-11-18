@@ -49,8 +49,7 @@ impl モデル素データ {
     }
 
     pub(crate) fn to保存の内容(&self) -> 保存の内容 {
-        let mut バイト列 = serde_json::to_vec(self).unwrap_or_else(|理由| panic!("モデル素データは JSON へ書ける(書けなかったのはバグである): {理由}"));
-        バイト列.push(b'\n');
+        let バイト列 = blitz_form_version_json::to内容(読み書きするバージョン, self, JSONの書き方::改行つき1行).unwrap_or_else(|理由| panic!("モデル素データは JSON へ書ける(書けなかったのはバグである): {理由}"));
         保存の内容::new(バイト列)
     }
 
