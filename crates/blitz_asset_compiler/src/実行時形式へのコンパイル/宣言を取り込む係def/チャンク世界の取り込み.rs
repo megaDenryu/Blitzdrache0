@@ -9,15 +9,9 @@
 use crate::{checkソースの高さ格子の重なりが一致すること, チャンクの高さ格子ソース, 高さ格子のファイル};
 use blitz_engine::チャンク目録;
 
-use super::コンパイル対象::コンパイル対象;
-use super::宣言を取り込む係def::宣言を取り込む係;
-use super::生成台帳を見て焼く::台帳での扱いKind;
-
-/// チャンク世界を取り込んだ結果。実行時の目録と、チャンクごとの高さ格子等のソースのファイルを持つ。
-pub(super) struct チャンク世界の取り込み結果 {
-    pub(super) 目録: チャンク目録,
-    pub(super) チャンクごとのソース一覧: Vec<チャンクの高さ格子ソース>,
-}
+use super::super::コンパイル対象::コンパイル対象;
+use super::super::生成台帳を見て焼く::台帳での扱いKind;
+use super::{チャンク世界の取り込み結果, 宣言を取り込む係};
 
 impl 宣言を取り込む係<'_> {
     pub(super) fn try_チャンク世界を取り込む(&mut self) -> Result<チャンク世界の取り込み結果, String> {
@@ -30,7 +24,7 @@ impl 宣言を取り込む係<'_> {
         let mut チャンクごとのソース一覧 = Vec::with_capacity(項目一覧.len());
         for 項目 in 項目一覧 {
             let ソースのファイル = 目録ソース格納先.try_目録が指すチャンクのソース(項目.ソース相対パス()).map_err(|誤り| 誤り.to_string())?;
-            let 高さ格子 = if matches!(チャンクのソース種別, super::ソースの形式::ソースKind::エディターチャンク) {
+            let 高さ格子 = if matches!(チャンクのソース種別, super::super::ソースの形式::ソースKind::エディターチャンク) {
                 crate::エディターチャンク::エディターチャンクソース::try_ファイルから読む(&ソースのファイル)
                     .map_err(|誤り| 誤り.to_string())?
                     .高さ格子のファイル()

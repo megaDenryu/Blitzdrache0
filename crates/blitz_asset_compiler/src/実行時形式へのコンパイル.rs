@@ -3,8 +3,6 @@
 
 #[path = "実行時形式へのコンパイル/archetype_identity.rs"]
 mod archetype_identity;
-#[path = "実行時形式へのコンパイル/catalog.rs"]
-mod catalog;
 #[path = "実行時形式へのコンパイル/compilation.rs"]
 mod compilation;
 #[path = "実行時形式へのコンパイル/error.rs"]
@@ -17,8 +15,6 @@ mod エディターチャンクのソースディレクトリkinddef;
 mod コンパイル対象;
 #[path = "実行時形式へのコンパイル/ソースの形式.rs"]
 mod ソースの形式;
-#[path = "実行時形式へのコンパイル/チャンク世界の取り込み.rs"]
-mod チャンク世界の取り込み;
 #[path = "実行時形式へのコンパイル/世界に1つ置くアセット.rs"]
 mod 世界に1つ置くアセット;
 #[path = "実行時形式へのコンパイル/個体数の勘定def.rs"]

@@ -10,8 +10,8 @@
 //! (`crates/blitz_app/src/app/シーンの初期カメラ/屋内の多光源の検収世界の視点.rs`)。
 //! 参照: `_doc/設計/Blenderアセット運用.md`「本体からの参照の仕組み」
 
-use super::super::catalog::アセット定義;
 use super::super::ソースの形式::{ソースKind, 固定物を置く場所の宣言};
+use super::アセット定義;
 use super::アセット定義の種類::ソース専用定義;
 use crate::{宣言したソース, 小物のソース};
 

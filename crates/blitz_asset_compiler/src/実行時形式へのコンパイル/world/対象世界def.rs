@@ -18,7 +18,7 @@
 
 use crate::{地表層テクスチャ集の焼き方, 散布の焼き方};
 
-use super::super::catalog::{アセット定義, ソースKind};
+use super::{アセット定義, ソースKind};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 対象世界 {

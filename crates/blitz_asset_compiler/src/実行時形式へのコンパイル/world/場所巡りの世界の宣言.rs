@@ -11,8 +11,8 @@
 use crate::散布の焼き方;
 
 use super::super::archetype_identity::原型の識別;
-use super::super::catalog::アセット定義;
 use super::super::ソースの形式::{ソースKind, 原型と置き方の宣言, 固定物を置く場所の宣言};
+use super::アセット定義;
 use super::アセット定義の種類::ソース専用定義;
 use super::キツネの宣言::キツネのシーン定義を作る;
 use super::場所巡りの世界の散布の宣言::散らす原型の一覧;

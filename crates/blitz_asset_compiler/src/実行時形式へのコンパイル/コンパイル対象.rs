@@ -67,7 +67,7 @@ impl 対象1件の仕上げ係<'_> {
 /// 宣言が持つ安定IDの文字列を検証済みのアセットIDへ写す。宣言側が`Copy`のまま安定IDを文字列で持つのは、
 /// `ソースKind`を`Copy`に保つためである。
 impl 同居植生の指定 {
-    fn try_from同居植生宣言(宣言: super::catalog::同居植生宣言) -> Result<Self, String> {
+    fn try_from同居植生宣言(宣言: super::world::同居植生宣言) -> Result<Self, String> {
         Ok(Self {
             原型識別子: アセットID::try_new(宣言.原型の安定id).map_err(|誤り| 誤り.to_string())?,
             個体数: 宣言.個体数,

@@ -9,8 +9,8 @@
 use crate::{世界に置くソース, 宣言したソース, 小物のソース, 目視見本の指定};
 use blitz_engine::アセットID;
 
-use super::super::catalog::アセット定義;
 use super::super::ソースの形式::原型と置き方の宣言;
+use super::アセット定義;
 use super::アセット定義の種類::ソース専用定義;
 use super::小道具の群の宣言::{try_原型と置き方の指定一覧を作る, 小物, 輪, 集まり};
 
