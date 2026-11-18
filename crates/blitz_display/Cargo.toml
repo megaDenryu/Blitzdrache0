@@ -6,6 +6,10 @@ version.workspace = true
 [lints]
 workspace = true
 
+[features]
+# エディターが重ね描きの層を使うための機能。有効にすると重ね描きのレンダラー側の層と、埋め込みの重ね描きシェーダーを含める。ゲームは有効にしない。
+重ね描き = ["blitz_render/重ね描き", "blitz_shader_spirv/重ね描き"]
+
 [dependencies]
 blitz_design = { path = "../blitz_design" }
 blitz_render = { path = "../blitz_render" }
