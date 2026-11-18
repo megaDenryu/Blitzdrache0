@@ -41,7 +41,7 @@ mod 押したパネルの状態def;
 #[path = "パネルの層/登録するファイルを映すパネル.rs"]
 mod 登録するファイルを映すパネル;
 
-pub(super) use blitz_editor_view::{シーンビューの番号, パネルの番号, ファイルを映すパネルの識別子};
+pub(super) use blitz_editor_view::{シーンビューの番号, パネルの番号};
 pub(super) use エディターが振り分けるファイルの操作def::エディターが振り分けるファイルの操作;
 pub(super) use エディターが振り分ける画面の操作def::エディターが振り分ける画面の操作;
 pub(super) use パネルの層が受けた出来事の結果def::パネルの層が受けた出来事Result;
