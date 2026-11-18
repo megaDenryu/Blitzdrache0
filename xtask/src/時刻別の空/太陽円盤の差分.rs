@@ -23,7 +23,7 @@ pub(super) struct 円盤差分 {
 }
 
 pub(super) fn try_calc円盤差分(円盤あり: &読み戻し画像, 対照: &読み戻し画像) -> Result<円盤差分, 判定Error> {
-    円盤ありと対照の絵の寸法.try_文字列の一致を課す(&円盤あり.寸法の文字列(), &対照.寸法の文字列())?;
+    円盤ありと対照の絵の寸法.check文字列の一致(&円盤あり.寸法の文字列(), &対照.寸法の文字列())?;
     let mut 差分画素数 = 0_u64;
     let (mut 最小行, mut 最大行, mut 最小列, mut 最大列) = (usize::MAX, 0_usize, usize::MAX, 0_usize);
     for 添字 in 0..円盤あり.画素数() {

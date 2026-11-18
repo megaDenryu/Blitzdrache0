@@ -65,7 +65,7 @@ fn try_区間群の合計(表: &[(String, f64)], 名前一覧: &[&str]) -> Resul
     if 立った本数 == 0 {
         return Ok(None);
     }
-    一括で立つ区間の判定名(名前一覧).try_一致を課す(立った本数, 名前一覧.len())?;
+    一括で立つ区間の判定名(名前一覧).check一致(立った本数, 名前一覧.len())?;
     Ok(Some(値一覧.into_iter().flatten().sum()))
 }
 

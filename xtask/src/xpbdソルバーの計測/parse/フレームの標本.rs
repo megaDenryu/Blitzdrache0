@@ -42,7 +42,7 @@ pub(super) fn try_読む(報告: &終了時報告, 条件名: &str) -> Result<�
 fn try_一行を読む(行: &報告の行) -> Result<フレーム別の生値, 検収Error> {
     let 判定名 = 生値の1行の判定名(行);
     let 語一覧: Vec<&str> = 行.原文().trim_start().split('\t').collect();
-    判定名.try_一致を課す(語一覧.len(), 生値の行の語の数)?;
+    判定名.check一致(語一覧.len(), 生値の行の語の数)?;
     Ok(フレーム別の生値 {
         読み取り順: 判定名.try_材料を数として読む(語一覧[1])?,
         区間名: 語一覧[2].to_string(),

@@ -9,7 +9,7 @@ use crate::acceptance::判定が比べる値def::{判定が比べる値, 判定�
 
 impl 判定の名前 {
     /// 実測が期待と等しいことを課す。
-    pub fn try_一致を課す<値: 判定で比べられる値>(&self, 実測: 値, 期待: 値) -> Result<(), 判定Error> {
+    pub fn check一致<値: 判定で比べられる値>(&self, 実測: 値, 期待: 値) -> Result<(), 判定Error> {
         if 実測 == 期待 {
             return Ok(());
         }
@@ -20,7 +20,7 @@ impl 判定の名前 {
     }
 
     /// 実測の文字列が期待の文字列と等しいことを課す。行の文言や段の表示のように大小を持たない値がこの口を通る。
-    pub fn try_文字列の一致を課す(&self, 実測: &str, 期待: &str) -> Result<(), 判定Error> {
+    pub fn check文字列の一致(&self, 実測: &str, 期待: &str) -> Result<(), 判定Error> {
         if 実測 == 期待 {
             return Ok(());
         }
@@ -31,15 +31,15 @@ impl 判定の名前 {
     }
 
     /// 報告が真偽で答えた一致が真であることを課す。何と何が一致したかは名前が言う。
-    pub fn try_真であることを課す(&self, 実測: bool) -> Result<(), 判定Error> {
+    pub fn check真であること(&self, 実測: bool) -> Result<(), 判定Error> {
         if 実測 {
             return Ok(());
         }
-        self.try_文字列の一致を課す("偽", "真")
+        self.check文字列の一致("偽", "真")
     }
 
     /// 件数が零であることを課す。
-    pub fn try_零件であることを課す<値: 判定で比べられる値>(&self, 件数: 値) -> Result<(), 判定Error> {
+    pub fn check零件であること<値: 判定で比べられる値>(&self, 件数: 値) -> Result<(), 判定Error> {
         if 件数 == 値::零 {
             return Ok(());
         }

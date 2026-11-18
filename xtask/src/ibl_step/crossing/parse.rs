@@ -30,10 +30,10 @@ pub(in super::super) fn try_一覧を読む(報告: &終了時報告) -> Result<
     let mut 一覧 = Vec::with_capacity(総数);
     for 行 in 報告.見出しで始まる行の一覧(&行の前置き) {
         let 番号: usize = 行.try_等号で結ばれた数("番号")?;
-        境目通過の行の番号.try_一致を課す(番号, 一覧.len())?;
+        境目通過の行の番号.check一致(番号, 一覧.len())?;
         一覧.push(try_境目通過を読む(&行)?);
     }
-    境目通過の行数.try_一致を課す(一覧.len(), 総数)?;
+    境目通過の行数.check一致(一覧.len(), 総数)?;
     Ok(一覧)
 }
 
