@@ -11,7 +11,7 @@ use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::{Window, WindowId};
 
-use super::super::{アプリのウインドウError, 点あたり画素数};
+use super::super::アプリのウインドウError;
 use super::メインでないウインドウのUI;
 use super::メインでないウインドウの描画先mapdef::メインでないウインドウの描画先Map;
 use super::メインでないビューポートの表def::{ビューポートが受けた出来事, メインでないビューポートの表, 入れ子の描画の図形, 開いたビューポート};
@@ -87,14 +87,15 @@ impl メインでないウインドウの集まり {
     pub(in crate::アプリのウインドウdef) fn try_描画を終えてuiを作る<S: シーンの側>(
         &mut self,
         レンダラー: &mut レンダラー<S>,
-        描画データにする: impl Fn(入れ子の描画の図形) -> (UI描画データ, 点あたり画素数),
+        描画データにする: impl Fn(入れ子の描画の図形) -> UI描画データ,
     ) -> Result<Vec<メインでないウインドウのUI>, アプリのウインドウError> {
         self.描画先.try_外した分を返す(self.表.borrow_mut().描かれなかったビューポートを外す(), レンダラー)?;
         let 描いた = self.表.borrow_mut().描いた順の図形を引き取る();
         Ok(描いた
             .into_iter()
             .map(|(識別子, 図形, 寸法)| {
-                let (描画データ, 倍率) = 描画データにする(図形);
+                let 倍率 = 図形.点あたり画素数;
+                let 描画データ = 描画データにする(図形);
                 メインでないウインドウのUI::new(識別子, 描画データ, 倍率, 寸法)
             })
             .collect())
