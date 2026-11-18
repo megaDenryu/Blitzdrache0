@@ -53,7 +53,7 @@
 - 重ね描きの層の残る線の集まりも、`出どころを名指したレンダラー` のメソッドで置く・置き換える・外す。集まりは出どころが持ち、出どころを閉じると全部外れる。メソッドと番号と失敗は10節に書く。
 - `描画束と材質の世代`(`レンダラー::観測` が返す値のメソッド)は、登録内容の変化を呼び出し側が検知する値である。呼び出し側は、具体的な増分の数を仕様にしない。`実破棄済み描画束を引き取る` は、名指した出どころの束のうち実際に GPU 資源を破棄し終えた ID を、渡された受け皿へ移して空にする。破棄待ちの束は自分の出どころを覚えており、実破棄した ID はその出どころの列へ積まれるため、前の再生の束の知らせが次の再生へ届かない。閉じた出どころからは何も引き取れない。
 
-根拠: `crates/blitz_render/src/pbr_material.rs`・`crates/blitz_render/src/テクスチャ素材def.rs`・`crates/blitz_render/src/描画シーン素材def.rs`・`crates/blitz_render/src/renderer/chunk_bundle.rs`・`crates/blitz_render/src/renderer/出どころを名指したレンダラーdef.rs`・`crates/blitz_render/src/renderer/全視点で共有する描画資源def.rs`・`crates/blitz_render/src/draw_bundle_id/`・`crates/blitz_render/src/error/描画束の追加error.rs`。
+根拠: `crates/blitz_render/src/pbr_material.rs`・`crates/blitz_render/src/テクスチャ素材def.rs`・`crates/blitz_render/src/描画シーン素材def.rs`・`crates/blitz_render/src/renderer/持ち主ごとに貸す.rs`・`crates/blitz_render/src/renderer/出どころを名指したレンダラーdef.rs`・`crates/blitz_render/src/renderer/全視点で共有する描画資源def.rs`・`crates/blitz_render/src/draw_bundle_id/`・`crates/blitz_render/src/error/描画束の追加error.rs`。
 
 ## 3. 頂点と地表の重みを替える
 
