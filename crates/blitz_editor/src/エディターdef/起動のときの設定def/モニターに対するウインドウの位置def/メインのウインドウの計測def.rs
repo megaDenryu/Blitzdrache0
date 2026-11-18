@@ -18,7 +18,7 @@ impl M不変Data for メインのウインドウの計測 {}
 impl MValueObject for メインのウインドウの計測 {}
 
 impl メインのウインドウの計測 {
-    /// winit が答えた表示倍率と、外側と中の大きさから作る。表示倍率が正の有限の値でなければ無い。
+    /// winit が答えた表示倍率と、外側と中の大きさから作る。表示倍率が正の有限の値でなければ None を返す。
     pub(super) fn fromウインドウの値(倍率: f64, 外側の大きさ: PhysicalSize<u32>, 中の大きさ: PhysicalSize<u32>) -> Option<Self> {
         let 倍率 = to拡大率(倍率)?;
         let 余白: 物理画素の大きさ = 物理画素の矩形::calc枠の余白(to物理画素の大きさ(外側の大きさ), to物理画素の大きさ(中の大きさ));

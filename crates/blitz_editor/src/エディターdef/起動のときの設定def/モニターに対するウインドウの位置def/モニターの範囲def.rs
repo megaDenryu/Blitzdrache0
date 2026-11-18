@@ -17,7 +17,7 @@ impl M不変Data for モニターの範囲 {}
 impl MValueObject for モニターの範囲 {}
 
 impl モニターの範囲 {
-    /// OS が答えたモニターから作る。表示倍率が正の有限の値でなければ無い。
+    /// OS が答えたモニターから作る。表示倍率が正の有限の値でなければ None を返す。
     pub(super) fn fromモニター(モニター: &MonitorHandle) -> Option<Self> {
         let 範囲 = 物理画素の矩形::from左上と大きさ(to物理画素の位置(モニター.position()), to物理画素の大きさ(モニター.size()));
         Some(Self {

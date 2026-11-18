@@ -21,7 +21,7 @@ pub(super) fn toウインドウの位置(位置: 物理画素の位置) -> Physi
     PhysicalPosition::new(位置.横.osへ渡す値(), 位置.縦.osへ渡す値()).cast::<i32>()
 }
 
-/// winit が答えた表示倍率を、拡大率へ包む。単精度の正の有限の値に収まらなければ無い。
+/// winit が答えた表示倍率を、拡大率へ包む。単精度の正の有限の値に収まらなければ None を返す。
 pub(super) fn to拡大率(倍率: f64) -> Option<拡大率> {
     拡大率::生成する(blitz_math::try_to単精度の無次元量(倍率).ok()?).ok()
 }
