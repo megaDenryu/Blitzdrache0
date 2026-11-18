@@ -27,9 +27,7 @@ impl 布素材の距離拘束 {
         let (引数バイト列, 色の区間list) = 材料.into引数バイト列と色の区間list();
         coloring::check色の区間(&色の区間list, 本数)?;
         拘束の確認::check拘束の内容(&引数バイト列, 粒子数, &色の区間list)?;
-        Ok(Self {
-            引数バイト列, 色の区間list, 本数
-        })
+        Ok(Self { 引数バイト列, 色の区間list, 本数 })
     }
 
     pub(crate) fn 引数バイト列(&self) -> &[u8] {
