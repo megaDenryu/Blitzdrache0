@@ -33,7 +33,7 @@ impl<'借用> 読むだけの開いているファイル<'借用> {
     }
 
     /// 開いているファイルの版(3Dの描き直しを省くかを決める入力)。
-    pub(in super::super) fn 版(self) -> Option<開いているファイルの版> {
+    pub(in super::super) fn 更新番号(self) -> Option<開いているファイルの版> {
         self.開いた.map(開いているファイルの版::from開いている編集ファイル)
     }
 
