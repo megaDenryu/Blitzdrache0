@@ -8,6 +8,7 @@ members = [
     "crates/blitz_log",
     "crates/blitz_timeline",
     "crates/blitz_editor_core",
+    "crates/blitz_form_version_json",
     "crates/blitz_editor_web_core",
     "crates/blitz_editor_gateway",
     "crates/blitz_chunk_editing_core",
