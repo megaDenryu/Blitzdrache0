@@ -27,9 +27,9 @@ impl 絶対ファイルパス {
         self.0.file_name().map_or_else(|| self.0.display().to_string(), |名前| 名前.to_string_lossy().into_owned())
     }
 
-    // OS の表記のままの名前。文字列へ置き換えないので、文字列で表せない名前の成分も同じ名前のまま別の場所へ移せる。名前が無ければパス全体を返す。
-    pub(crate) fn osの表記のままの名前(&self) -> &OsStr {
-        self.0.file_name().unwrap_or(self.0.as_os_str())
+    // OS の表記のままの名前。文字列へ置き換えないので、文字列で表せない名前の成分も同じ名前のまま別の場所へ移せる。名前を持たないパスなら無い。
+    pub(crate) fn osの表記のままの名前(&self) -> Option<&OsStr> {
+        self.0.file_name()
     }
 
     /// ディレクトリを除いたファイルの名前。OS がファイルの名前に許しても `ファイル名` の規則を破る名前なら、作れない理由を返す。
