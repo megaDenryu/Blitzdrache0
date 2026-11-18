@@ -6,11 +6,12 @@
 use std::collections::HashMap;
 
 use super::uiテクスチャの更新def::UIテクスチャの更新;
+use super::uiテクスチャの更新の生成errordef::UIテクスチャの更新の生成Error;
 use super::テクスチャの補間の変換;
 use super::実行のテクスチャの差分;
 use super::描画用のテクスチャ識別子def::描画用のテクスチャ識別子;
 use super::画像の部分更新def::{画像の書き込み位置, 画像の部分更新};
-use super::鏡像def::鏡像;
+use super::鏡像def::{部分の書き込みError, 鏡像};
 
 pub(super) struct テクスチャミラー {
     鏡像map: HashMap<描画用のテクスチャ識別子, 鏡像>,
@@ -26,16 +27,23 @@ impl テクスチャミラー {
     }
 
     // 全体差分は寸法が同じなら画像を作り直さず、全領域の書き換えにする。
-    fn try_差分を鏡像へ反映して更新を作る(&mut self, 識別子: 描画用のテクスチャ識別子, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, blitz_render::UIテクスチャ素材の生成Error> {
+    // 位置を持つ部分の差分は、元の画像が鏡像にあって画像の中に収まるときだけ受ける。受けられない差分は、登録に作り替えず誤りにする。
+    fn try_差分を鏡像へ反映して更新を作る(&mut self, 識別子: 描画用のテクスチャ識別子, 差分: &egui::epaint::ImageDelta) -> Result<UIテクスチャの更新, UIテクスチャの更新の生成Error> {
         let パッチ = 画像の部分更新::try_new(差分.image.size(), to_rgba8の画像データ(&差分.image)).unwrap_or_else(|誤り| panic!("eguiの画像の画素数が寸法と合わない(eguiのColorImageの不変条件が破れた): {誤り}"));
         let 部分の書き換え先 = match (差分.pos, self.鏡像map.get_mut(&識別子)) {
             (Some(位置), Some(識別子の鏡像)) => Some((位置, 識別子の鏡像)),
             (None, Some(識別子の鏡像)) if 識別子の鏡像.寸法() == パッチ.寸法() => Some(([0, 0], 識別子の鏡像)),
-            _ => None,
+            (Some(位置), None) => return Err(UIテクスチャの更新の生成Error::元の画像が無い部分更新 { 識別子: 識別子.to_uiテクスチャid(), 位置 }),
+            (None, _) => None,
         };
         if let Some((位置, 識別子の鏡像)) = 部分の書き換え先 {
             let 位置 = 画像の書き込み位置::new(位置);
-            識別子の鏡像.部分を書き込む(位置, &パッチ);
+            識別子の鏡像.try_部分を書き込む(位置, &パッチ).map_err(|部分の書き込みError::画像の外へはみ出す| UIテクスチャの更新の生成Error::元の画像の外へはみ出す部分更新 {
+                識別子: 識別子.to_uiテクスチャid(),
+                位置: 位置.位置(),
+                部分の寸法: パッチ.寸法().画素数(),
+                元の寸法: 識別子の鏡像.寸法().画素数(),
+            })?;
             let 素材 = パッチ.寸法().try_画素からuiテクスチャ素材を作る(パッチ.into画素())?;
             return Ok(UIテクスチャの更新::部分の書き換え(識別子.to_uiテクスチャid(), 位置.to_uiテクスチャの書き込み位置(), 素材));
         }
@@ -48,7 +56,7 @@ impl テクスチャミラー {
 
     // 実行順に差分を反映する。同じ倍率のグリフアトラスは同じ鏡像を使い、ほかの画像は倍率によらず共有する。
     // 前の反映が残した削除を先頭に置き、この反映の解放は次の反映へ回す。途中で失敗したときは、前の削除を残して次の反映が出し直す。
-    pub(super) fn try_実行の差分を反映する(&mut self, 実行のテクスチャの差分list: &[実行のテクスチャの差分]) -> Result<Vec<UIテクスチャの更新>, blitz_render::UIテクスチャ素材の生成Error> {
+    pub(super) fn try_実行の差分を反映する(&mut self, 実行のテクスチャの差分list: &[実行のテクスチャの差分]) -> Result<Vec<UIテクスチャの更新>, UIテクスチャの更新の生成Error> {
         let 前から残る件数 = self.描いた後に当てる削除list.len();
         let mut テクスチャの更新list: Vec<_> = self.描いた後に当てる削除list.iter().map(|識別子| UIテクスチャの更新::削除(識別子.to_uiテクスチャid())).collect();
         for 実行 in 実行のテクスチャの差分list {

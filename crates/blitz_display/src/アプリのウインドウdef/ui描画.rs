@@ -9,6 +9,8 @@ mod uiを描いた範囲def;
 mod uiイベントの応答def;
 #[path = "ui描画/uiテクスチャの更新def.rs"]
 mod uiテクスチャの更新def;
+#[path = "ui描画/uiテクスチャの更新の生成errordef.rs"]
+mod uiテクスチャの更新の生成errordef;
 #[path = "ui描画/ui入力の扱いdef.rs"]
 mod ui入力の扱いdef;
 #[path = "ui描画/ui描画の入力と変換def.rs"]
@@ -54,6 +56,7 @@ pub use uiの描画成果def::UIの描画成果;
 pub use uiを描いた範囲def::{UIが覆う物理画素の矩形, UIを描いた範囲, UIを描いた範囲の計算の有無};
 pub use uiイベントの応答def::UIイベントの応答;
 pub use uiテクスチャの更新def::UIテクスチャの更新;
+pub use uiテクスチャの更新の生成errordef::UIテクスチャの更新の生成Error;
 pub use ui入力の扱いdef::UI入力の扱い;
 pub(super) use ui描画の入力と変換def::UI描画の入力と変換;
 pub use ui描画の変換の成果def::UI描画の変換の成果;

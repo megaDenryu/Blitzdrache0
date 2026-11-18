@@ -3,6 +3,12 @@
 use super::画像の寸法def::画像の寸法;
 use super::画像の部分更新def::{画像の書き込み位置, 画像の部分更新};
 
+// 部分の差分を鏡像へ書き込めなかった理由。
+#[derive(Debug)]
+pub(super) enum 部分の書き込みError {
+    画像の外へはみ出す, // 位置から部分の寸法の領域が、鏡像の画像の外へはみ出す
+}
+
 pub(super) struct 鏡像 {
     寸法: 画像の寸法,
     rgba8: Vec<u8>,
@@ -19,15 +25,22 @@ impl 鏡像 {
         self.寸法
     }
 
-    pub(super) fn 部分を書き込む(&mut self, 位置: 画像の書き込み位置, 部分更新: &画像の部分更新) {
+    // 位置から部分の寸法の領域が鏡像の画像に収まるときだけ、画素を書き込む。収まらなければ、鏡像を変えない。
+    pub(super) fn try_部分を書き込む(&mut self, 位置: 画像の書き込み位置, 部分更新: &画像の部分更新) -> Result<(), 部分の書き込みError> {
         let [パッチ幅, パッチ高さ] = 部分更新.寸法().画素数();
-        let [幅, _] = self.寸法.画素数();
+        let [幅, 高さ] = self.寸法.画素数();
         let [x, y] = 位置.位置();
+        let 横に収まる = x.checked_add(パッチ幅).is_some_and(|右端| 右端 <= 幅);
+        let 縦に収まる = y.checked_add(パッチ高さ).is_some_and(|下端| 下端 <= 高さ);
+        if !(横に収まる && 縦に収まる) {
+            return Err(部分の書き込みError::画像の外へはみ出す);
+        }
         for 行 in 0..パッチ高さ {
             let 全体開始位置 = ((y + 行) * 幅 + x) * 4;
             let パッチ開始位置 = 行 * パッチ幅 * 4;
             self.rgba8[全体開始位置..全体開始位置 + パッチ幅 * 4].copy_from_slice(&部分更新.rgba8()[パッチ開始位置..パッチ開始位置 + パッチ幅 * 4]);
         }
+        Ok(())
     }
 
     pub(super) fn try_uiテクスチャ素材を作る(&self) -> Result<blitz_render::UIテクスチャ素材, blitz_render::UIテクスチャ素材の生成Error> {
