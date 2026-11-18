@@ -11,7 +11,7 @@
 
 ## 1. 起動要求と実行モード
 
-- `cli::try_引数を解析する` は、コマンドライン引数の並びから `起動要求` を組み立てる。
+- `cli::try_parse引数` は、コマンドライン引数の並びから `起動要求` を組み立てる。
 - `起動要求` とは、ウィンドウとレンダラーを生成して描画するか、描画を行わずに報告だけを出して終了するかを分ける判別共用体のことである。
 - `起動要求` は次の7つの選択肢を持つ。
   - `ゲーム実行(Box<起動設定>)`: 通常の起動であり、OSのウィンドウを生成して描画ループを実行する。
@@ -76,10 +76,10 @@
 - 検証計画: `--window-rebuild`、`--shader-reload`、`--bundle-roundtrip`、`--scene-rect`、`--ui-only-alternation`、`--parallel-full-view`、`--two-windows` は直に検証計画を指定する。
 - 未知の引数: 未知のオプションやフラグはエラーにならず黙って無視される(判断 J2)。
 - 組み合わせの検査と時点の区別:
-  - CLI解析時(`try_引数を解析する`): 段差走査実行におけるフレームダンプ先指定の必須検査、`--local-visibility-shape` とフレームダンプの排他検査、固定経路の有限性および正値検査と、`--smoke` と描画機会の数を決めるほかの指定の同時指定の拒否を行い、違反時は `起動引数の解析Error` を返す。`--lod-crack-missing` を `--lod-crack-pair` より前に書いた場合も、解析中にエラーになる。空の代表画素(`--report-sky-pixel`)と自動露出(`--report-auto-exposure`)の検収は、逆にフレームダンプの指定を要る。
+  - CLI解析時(`try_parse引数`): 段差走査実行におけるフレームダンプ先指定の必須検査、`--local-visibility-shape` とフレームダンプの排他検査、固定経路の有限性および正値検査と、`--smoke` と描画機会の数を決めるほかの指定の同時指定の拒否を行い、違反時は `起動引数の解析Error` を返す。`--lod-crack-missing` を `--lod-crack-pair` より前に書いた場合も、解析中にエラーになる。空の代表画素(`--report-sky-pixel`)と自動露出(`--report-auto-exposure`)の検収は、逆にフレームダンプの指定を要る。
   - フレーム組み立ての整合確認時: `アプリ::try_new` の中で行われ、イベントループを回す前、ウィンドウを作る前に起きる。局所可視性補正を宣言した世界へ `--depth-prepass none` を指定した場合は `局所可視性補正に深度プリパスが必要` エラーになり、時間再構成を宣言した世界へ `--no-post` を指定した場合は `時間再構成に後処理が必要` エラーになる。
 
-根拠: `crates/blitz_app/src/cli/types.rs`・`crates/blitz_app/src/cli/parse.rs`・`crates/blitz_app/src/cli/起動設定への反映.rs`・`crates/blitz_app/src/cli/起動設定への反映/flags.rs`・`crates/blitz_app/src/cli/値の引数.rs`・`crates/blitz_app/src/cli/シーンの選択/シーンの名前.rs`・`crates/blitz_app/src/cli/遊ぶゲームの指定def.rs`・`crates/blitz_app/src/cli/ストリーミング起動設定def.rs`・`crates/blitz_app/src/ゲームの既定パスdef.rs`・`crates/blitz_app/src/error/フレームの組み立ての不整合からの変換.rs`。
+根拠: `crates/blitz_app/src/cli/types.rs`・`crates/blitz_app/src/cli/parse.rs`・`crates/blitz_app/src/cli/起動設定への反映.rs`・`crates/blitz_app/src/cli/起動設定への反映/flags.rs`・`crates/blitz_app/src/cli/値の引数.rs`・`crates/blitz_app/src/cli/types/描画機会の数の引数.rs`・`crates/blitz_app/src/cli/描画の値付きの引数.rs`・`crates/blitz_app/src/cli/ストリーミングの値付きの引数.rs`・`crates/blitz_app/src/cli/シーンの選択/シーンの名前.rs`・`crates/blitz_app/src/cli/遊ぶゲームの指定def.rs`・`crates/blitz_app/src/cli/ストリーミング起動設定def.rs`・`crates/blitz_app/src/ゲームの既定パスdef.rs`・`crates/blitz_app/src/error/フレームの組み立ての不整合からの変換.rs`。
 
 ## 3. アプリのライフサイクルとイベントループ
 
@@ -256,7 +256,7 @@
 
 | 境界の項目 | 守る振る舞い |
 |---|---|
-| `cli::try_引数を解析する` | 引数の並びから `起動要求` か型付きのエラーを返し、クレート外(`xtask`)との構文の約束を守る。 |
+| `cli::try_parse引数` | 引数の並びから `起動要求` か型付きのエラーを返し、クレート外(`xtask`)との構文の約束を守る。 |
 | `smoke::画素の判定` | 提示画像を受け取って合否を返す判定において、判定条件と合否の基準を変えない。 |
 | `cli::起動モード::to刻みの進め方の上書き` と、その結果を固定刻みの進め方へ解く `blitz_game_host::刻みの進め方の上書き::to固定刻みの進め方` | 検収(フレーム数の決まった実行)では実時間を読まず1描画につき1刻みだけ進め、無期限実行では最初の描画を0刻みとする。 |
 | `blitz_game_host` の入力層 (`入力状態` と、起動モードから選ぶ `起動モード::toカメラ操作の適用の方式`) | 同じ入力の列から同じ操作意図を作り、カメラ操作を起動の種類ごとに通すか遮断する。 |
