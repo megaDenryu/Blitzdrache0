@@ -16,10 +16,18 @@ impl ディレクトリの中身のコピー<'_> {
         let コピー元の正規の形 = self.コピー元.外部の道具へ渡すパス().canonicalize()?;
         let コピー先の正規の形 = self.コピー先.try_正規化する()?;
         if コピー先の正規の形 == コピー元の正規の形 {
-            return Err(コピー先の確認Error::コピー元と同じである { コピー元: self.コピー元.to_string(), コピー先: self.コピー先.to_string() }.into());
+            return Err(コピー先の確認Error::コピー元と同じである {
+                コピー元: self.コピー元.to_string(),
+                コピー先: self.コピー先.to_string(),
+            }
+            .into());
         }
         if コピー先の正規の形.starts_with(&コピー元の正規の形) {
-            return Err(コピー先の確認Error::コピー元の内側にある { コピー元: self.コピー元.to_string(), コピー先: self.コピー先.to_string() }.into());
+            return Err(コピー先の確認Error::コピー元の内側にある {
+                コピー元: self.コピー元.to_string(),
+                コピー先: self.コピー先.to_string(),
+            }
+            .into());
         }
         Ok(())
     }

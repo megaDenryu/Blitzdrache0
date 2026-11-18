@@ -16,8 +16,8 @@ use super::error::型計測Error;
 use super::try_走査対象の原文を集める;
 use super::ファイルの観測def::ファイルの観測;
 use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
-use crate::conform::テストのファイルの取り込みdef::テストのファイルの取り込み;
 use crate::conform::テストのファイル::テストのためのファイルか;
+use crate::conform::テストのファイルの取り込みdef::テストのファイルの取り込み;
 use crate::conform::走査した原文の一覧::走査した原文List;
 use crate::リポジトリのパス::リポジトリの中のパス;
 

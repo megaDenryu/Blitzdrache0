@@ -22,7 +22,7 @@ use std::slice::Iter;
 
 use blitz_engine::アセットID;
 
-use super::{実行の指定の解析Error, 値の引数::try_次の値を読む};
+use super::{値の引数::try_次の値を読む, 実行の指定の解析Error};
 
 /// 起動時に読むシーン。安定idは実行時アセットの論理名そのものであり、どの世界かの判別は種別が持つ。
 pub(crate) struct 起動時シーン {

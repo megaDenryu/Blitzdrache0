@@ -10,7 +10,7 @@
 use std::slice::Iter;
 
 use super::フレームダンプの書き出し先;
-use crate::cli::{実行の指定の解析Error, 値の引数::try_次の値を読む, 検収の指定の解析Error, 起動モード};
+use crate::cli::{値の引数::try_次の値を読む, 実行の指定の解析Error, 検収の指定の解析Error, 起動モード};
 
 /// フレームダンプで書き出す画像の別。ベース名を持たない側であり、検収の経路が書き出し先と対にして運ぶ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

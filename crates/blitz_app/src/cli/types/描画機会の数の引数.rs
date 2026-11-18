@@ -3,7 +3,7 @@
 
 use std::slice::Iter;
 
-use crate::cli::{実行の指定の解析Error, 値の引数::try_次の値を読む, 起動モード};
+use crate::cli::{値の引数::try_次の値を読む, 実行の指定の解析Error, 起動モード};
 
 /// `--frames`の値から、その描画機会の数を描いたら自動終了するスモーク実行を選ぶ。
 pub(in crate::cli) fn try_parseスモーク実行の描画機会の数(引数: &mut Iter<String>) -> Result<起動モード, 実行の指定の解析Error> {

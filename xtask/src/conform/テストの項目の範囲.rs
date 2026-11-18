@@ -51,13 +51,18 @@ impl テストの項目の範囲List {
 struct 範囲の探索状態 {
     深さ: usize,
     属性の行: Option<usize>, // 項目の終わりを探している間の、属性の行
-    波括弧を開いた: bool,   // 探している項目が、波括弧を1度でも開いたか
+    波括弧を開いた: bool,    // 探している項目が、波括弧を1度でも開いたか
     範囲list: Vec<RangeInclusive<usize>>,
 }
 
 impl 範囲の探索状態 {
     fn new() -> Self {
-        Self { 深さ: 0, 属性の行: None, 波括弧を開いた: false, 範囲list: Vec::new() }
+        Self {
+            深さ: 0,
+            属性の行: None,
+            波括弧を開いた: false,
+            範囲list: Vec::new(),
+        }
     }
 
     fn step行(&mut self, 行番号: usize, 行: &str) {

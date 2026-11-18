@@ -53,12 +53,16 @@ impl<'パス> ディレクトリの中身のコピー<'パス> {
     fn try_項目をコピーする(&self, 項目: ディレクトリの中の項目) -> std::io::Result<()> {
         match 項目 {
             ディレクトリの中の項目::ディレクトリ(子) => {
-                let 名前 = 子.osの表記のままの名前().ok_or_else(|| std::io::Error::new(std::io::ErrorKind::InvalidData, format!("{子} は名前を持たないため、コピー先の名前を作れない")))?;
+                let 名前 = 子
+                    .osの表記のままの名前()
+                    .ok_or_else(|| std::io::Error::new(std::io::ErrorKind::InvalidData, format!("{子} は名前を持たないため、コピー先の名前を作れない")))?;
                 let 子のコピー先 = 絶対ディレクトリパス::from絶対のパス(self.コピー先.直下のパス(名前));
                 ディレクトリの中身のコピー::fromコピー元とコピー先(&子, &子のコピー先).try_すべてコピーする()
             }
             ディレクトリの中の項目::ファイル(ファイル) => {
-                let 名前 = ファイル.osの表記のままの名前().ok_or_else(|| std::io::Error::new(std::io::ErrorKind::InvalidData, format!("{ファイル} は名前を持たないため、コピー先の名前を作れない")))?;
+                let 名前 = ファイル
+                    .osの表記のままの名前()
+                    .ok_or_else(|| std::io::Error::new(std::io::ErrorKind::InvalidData, format!("{ファイル} は名前を持たないため、コピー先の名前を作れない")))?;
                 let ファイルのコピー先 = 絶対ファイルパス::from絶対のパス(self.コピー先.直下のパス(名前));
                 ファイル.try_別のファイルへ写す(&ファイルのコピー先).map(|_| ())
             }
