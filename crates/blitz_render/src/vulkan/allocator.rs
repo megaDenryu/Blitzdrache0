@@ -20,8 +20,8 @@ mod sampler;
 mod コンピュートパイプラインの生成;
 #[path = "allocator/シェーダーモジュールの生成.rs"]
 mod シェーダーモジュールの生成;
-#[path = "allocator/フレームのコマンドバッファ.rs"]
-mod フレームのコマンドバッファ;
+#[path = "allocator/スロットごとのコマンドバッファと描画完了フェンスdef.rs"]
+mod スロットごとのコマンドバッファと描画完了フェンスdef;
 #[path = "allocator/フレームスロットごとのバッファdef.rs"]
 mod フレームスロットごとのバッファdef;
 #[path = "allocator/メモリ区分.rs"]
@@ -42,7 +42,7 @@ use ash::vk;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(crate) use ウィンドウなしの環境で書き換えるホスト可視バッファdef::ウィンドウなしの環境で書き換えるホスト可視バッファ;
-pub(crate) use フレームのコマンドバッファ::フレーム記録のコマンド一式;
+pub(crate) use スロットごとのコマンドバッファと描画完了フェンスdef::スロットごとのコマンドバッファと描画完了フェンス;
 pub(crate) use フレームスロットごとのバッファdef::フレームスロットごとのバッファ;
 pub(crate) use 容量を広げるフレームスロットごとのバッファdef::容量を広げるフレームスロットごとのバッファ;
 pub(crate) use 専用メモリ付きバッファdef::専用メモリ付きバッファ;
