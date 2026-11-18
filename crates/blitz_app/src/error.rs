@@ -37,7 +37,7 @@ pub(crate) enum 起動Error {
     #[error("粒子素材の生成に失敗した: {0}")]
     粒子素材不正(#[from] blitz_render::粒子素材の生成Error),
     #[error("UIテクスチャの更新の生成に失敗した: {0}")]
-    UIテクスチャの更新不正(#[from] blitz_display::アプリのウインドウdef::UIテクスチャの更新の生成Error),
+    UIテクスチャの更新の生成失敗(#[from] blitz_display::アプリのウインドウdef::UIテクスチャの更新の生成Error),
     #[error("アセットカタログの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]
     カタログ読込失敗(#[from] blitz_engine::実行時カタログのreadError),
     #[error("シーンの読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]

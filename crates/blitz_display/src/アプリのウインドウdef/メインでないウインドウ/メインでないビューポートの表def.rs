@@ -89,7 +89,7 @@ impl メインでないビューポートの表 {
 
     /// 入れ子の実行の出力を受ける。テクスチャの差分は OS のウインドウの有無に関わらず順に残し、OS への出力と図形は OS のウインドウを開いたビューポートの分だけ使う。
     pub(super) fn 入れ子の実行の出力を受ける(&mut self, 識別子: egui::ViewportId, 出力: egui::FullOutput) {
-        let テクスチャの差分 = 実行のテクスチャの差分::from_eguiの実行の出力(出力.textures_delta, 出力.pixels_per_point);
+        let テクスチャの差分 = 実行のテクスチャの差分::from_eguiのテクスチャ差分と実行時の点あたり画素数(出力.textures_delta, 出力.pixels_per_point);
         let 倍率 = テクスチャの差分.倍率();
         self.描いたもの.テクスチャの差分を足す(テクスチャの差分);
         let Some(開いた) = self.ビューポート.get_mut(&識別子).and_then(メインでないビューポート::開いたmut) else {

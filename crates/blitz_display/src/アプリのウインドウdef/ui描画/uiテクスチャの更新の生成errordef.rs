@@ -2,7 +2,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::画像の寸法def::画像の寸法;
 use super::画像の部分更新def::画像の書き込み位置;
-use super::鏡像def::部分の書き込みError;
+use super::鏡像def::部分更新の書き込みError;
 
 /// eguiのテクスチャの差分から、UIテクスチャの更新を作れなかった理由。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -29,7 +29,7 @@ pub enum UIテクスチャの更新の生成Error {
     },
     /// 画素データのバイト長がレンダラーの素材の寸法と合わない。
     #[error("UIテクスチャ素材の生成に失敗した: {0}")]
-    素材不正(#[from] blitz_render::UIテクスチャ素材の生成Error),
+    UIテクスチャ素材の生成失敗(#[from] blitz_render::UIテクスチャ素材の生成Error),
 }
 
 impl M不変Data for UIテクスチャの更新の生成Error {}
@@ -37,9 +37,9 @@ impl MValueObject for UIテクスチャの更新の生成Error {}
 
 impl UIテクスチャの更新の生成Error {
     // 鏡像が返した書き込みの失敗に、失敗した画像の識別子を足して、公開する誤りにする。
-    pub(super) fn from部分の書き込みError(識別子: blitz_render::UIテクスチャID, 原因: 部分の書き込みError) -> Self {
+    pub(super) fn from部分更新の書き込みError(識別子: blitz_render::UIテクスチャID, 原因: 部分更新の書き込みError) -> Self {
         match 原因 {
-            部分の書き込みError::画像の外へはみ出す { 位置, 部分の寸法, 元の寸法 } => Self::元の画像の外へはみ出す部分更新 { 識別子, 位置, 部分の寸法, 元の寸法 },
+            部分更新の書き込みError::画像の外へはみ出す { 位置, 部分の寸法, 元の寸法 } => Self::元の画像の外へはみ出す部分更新 { 識別子, 位置, 部分の寸法, 元の寸法 },
         }
     }
 }
