@@ -27,10 +27,10 @@ mod 布素材の曲げ拘束def;
 mod 布素材の曲げ拘束の材料def;
 #[path = "布素材def/布素材の材料def.rs"]
 mod 布素材の材料def;
-#[path = "布素材def/布素材の目標拘束の材料def.rs"]
-mod 布素材の目標拘束の材料def;
 #[path = "布素材def/布素材の目標拘束def.rs"]
 mod 布素材の目標拘束def;
+#[path = "布素材def/布素材の目標拘束の材料def.rs"]
+mod 布素材の目標拘束の材料def;
 #[path = "布素材def/布素材の粒子def.rs"]
 mod 布素材の粒子def;
 #[path = "布素材def/布素材の粒子の材料def.rs"]

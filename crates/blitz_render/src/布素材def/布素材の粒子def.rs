@@ -4,8 +4,8 @@
 mod 逆質量の確認;
 
 use super::error::布素材の生成Error;
-use super::長さと添字の確認::check長さ;
 use super::布素材の粒子の材料def::布素材の粒子の材料;
+use super::長さと添字の確認::check長さ;
 
 /// 布1枚の粒子の並び。粒子数は一辺粒子数の2乗であり、粒子バイト列は粒子数ぶんの粒子を持つ。
 #[derive(Debug, Clone)]
