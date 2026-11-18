@@ -47,8 +47,8 @@ mod 図の行の出来事def;
 mod 図の見える範囲def;
 #[path = "左ボタンのドラッグの状態def.rs"]
 mod 左ボタンのドラッグの状態def;
-#[path = "描くトラックdef.rs"]
-mod 描くトラックdef;
+#[path = "描画用のトラックdef.rs"]
+mod 描画用のトラックdef;
 #[path = "映しているタイムラインのコピーdef.rs"]
 mod 映しているタイムラインのコピーdef;
 #[path = "映しているファイルdef.rs"]

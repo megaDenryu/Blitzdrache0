@@ -41,6 +41,6 @@ impl 前に出す返事の通信の形 {
 
     /// 送る1行。JSONの末尾に改行を付ける。
     pub(super) fn try_to1行(&self) -> serde_json::Result<Vec<u8>> {
-        blitz_form_version_json::to内容(通信の取り決め::読み書きするバージョン, self, JSONの書き方::改行つき1行)
+        blitz_form_version_json::try_to内容(通信の取り決め::読み書きするバージョン, self, JSONの書き方::改行つき1行)
     }
 }

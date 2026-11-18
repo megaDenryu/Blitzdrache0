@@ -110,6 +110,6 @@ pub(crate) fn try_write構成(ファイル: &自動で書き戻すファイル, 
     let 形 = 保存の形 {
         保存キー: 構成.iter保存キー().map(str::to_string).collect(),
     };
-    let 内容 = blitz_form_version_json::to内容(読み書きするバージョン, &形, JSONの書き方::整形)?;
+    let 内容 = blitz_form_version_json::try_to内容(読み書きするバージョン, &形, JSONの書き方::整形)?;
     Ok(ファイル.try_write(&内容)?)
 }

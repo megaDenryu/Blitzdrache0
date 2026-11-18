@@ -46,6 +46,6 @@ impl 連絡先の保存の形 {
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
-        blitz_form_version_json::to内容(読み書きするバージョン, self, JSONの書き方::整形)
+        blitz_form_version_json::try_to内容(読み書きするバージョン, self, JSONの書き方::整形)
     }
 }

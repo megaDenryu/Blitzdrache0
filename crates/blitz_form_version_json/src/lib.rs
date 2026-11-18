@@ -12,18 +12,18 @@
 
 #[path = "jsonの書き方def.rs"]
 mod jsonの書き方def;
-#[path = "値の組を読む.rs"]
-mod 値の組を読む;
-#[path = "内容を書く.rs"]
-mod 内容を書く;
-#[path = "内容を読む.rs"]
-mod 内容を読む;
+#[path = "parse値.rs"]
+mod parse値;
+#[path = "parse内容.rs"]
+mod parse内容;
+#[path = "to内容.rs"]
+mod to内容;
 #[path = "組つきで書く形def.rs"]
 mod 組つきで書く形def;
 #[path = "組の欄def.rs"]
 mod 組の欄def;
 
 pub use jsonの書き方def::JSONの書き方;
-pub use 値の組を読む::try_parse値の保存の形のバージョン;
-pub use 内容を書く::to内容;
-pub use 内容を読む::try_parse内容;
+pub use parse値::try_parse値;
+pub use parse内容::try_parse内容;
+pub use to内容::try_to内容;

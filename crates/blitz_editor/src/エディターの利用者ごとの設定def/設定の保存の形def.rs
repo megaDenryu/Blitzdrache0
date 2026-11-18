@@ -65,7 +65,7 @@ impl 設定の保存の形 {
     }
 
     pub(super) fn to内容(&self) -> Vec<u8> {
-        blitz_form_version_json::to内容(設定の読み書きするバージョン, self, JSONの書き方::整形).unwrap_or_else(|エラー| panic!("設定の保存の形は文字列のキーと有限の数だけを持ち、JSON へ書けないことは無い: {エラー}"))
+        blitz_form_version_json::try_to内容(設定の読み書きするバージョン, self, JSONの書き方::整形).unwrap_or_else(|エラー| panic!("設定の保存の形は文字列のキーと有限の数だけを持ち、JSON へ書けないことは無い: {エラー}"))
     }
 
     /// 内容の保存の形のバージョンが読み書きするバージョンと同じか確かめ、同じなら設定を読む。違えば、古いか新しいかの理由を返し、本体を読まない。

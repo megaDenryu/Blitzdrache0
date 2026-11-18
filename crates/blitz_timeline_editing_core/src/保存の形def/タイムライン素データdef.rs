@@ -45,7 +45,7 @@ impl タイムライン素データ {
     }
 
     pub(super) fn to保存の内容(&self) -> 保存の内容 {
-        let バイト列 = blitz_form_version_json::to内容(読み書きするバージョン, self, JSONの書き方::改行つき1行).unwrap_or_else(|理由| panic!("タイムライン素データは JSON へ書ける(書けなかったのはバグである): {理由}"));
+        let バイト列 = blitz_form_version_json::try_to内容(読み書きするバージョン, self, JSONの書き方::改行つき1行).unwrap_or_else(|理由| panic!("タイムライン素データは JSON へ書ける(書けなかったのはバグである): {理由}"));
         保存の内容::new(バイト列)
     }
 
