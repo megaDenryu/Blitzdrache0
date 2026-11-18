@@ -24,14 +24,14 @@ const パスの基底ディレクトリ: &str = "crates/blitz_file/";
 pub fn findパスを組み立てる行(原文: &str) -> Vec<usize> {
     let mut 行番号一覧 = Vec::new();
     let mut 直前のコード = String::new();
-    let テストの範囲list = テストの項目の範囲List::from原文(原文);
+    let テストの項目の範囲list = テストの項目の範囲List::from原文(原文);
     for 断片 in 字句へ分ける(原文) {
         match 断片.区分 {
             字句の区分::コード => {
                 直前のコード = 断片.中身.split_whitespace().collect();
             }
             字句の区分::文字列リテラル => {
-                if !テストの範囲list.行が範囲の中か(断片.開始行) && パスを組み立てるリテラルか(&直前のコード, &断片.中身) {
+                if !テストの項目の範囲list.行が範囲の中か(断片.開始行) && パスを組み立てるリテラルか(&直前のコード, &断片.中身) {
                     行番号一覧.push(断片.開始行);
                 }
                 直前のコード.clear();
