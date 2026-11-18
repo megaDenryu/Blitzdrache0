@@ -14,7 +14,7 @@ pub(crate) struct 向きの見本 {
     pub(crate) 俯角: f32,
 }
 
-/// 画素の番号(横, 縦)で言う、画素の見本。
+/// 画素の番号(横, 縦。縦は下へ数える)で言う、画素の見本。
 pub(crate) struct 画素の見本 {
     pub(crate) 名前: &'static str,
     pub(crate) 横: u32,
