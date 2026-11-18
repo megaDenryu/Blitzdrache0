@@ -19,3 +19,5 @@ glam = { workspace = true }
 thiserror = { workspace = true }
 # 数学DDDのフレーム型を公開APIで受け、生値への変換(GPU境界)をこのクレート内部で行うため。
 blitz_math = { path = "../blitz_math" }
+# 設計解釈マーカー(M不変Data など)を型に付け、設計オントロジーの検査の対象にするため。blitz_design は依存を持たない葉のクレートである。
+blitz_design = { path = "../blitz_design" }

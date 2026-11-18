@@ -4,6 +4,8 @@
 
 use std::ffi::CStr;
 
+use blitz_design::M不変Data;
+
 /// 布シミュレーションのコンピュートの工程の種類。選択肢の並びは`布の工程::全部`の並びであり、パイプラインを作る順と破棄する順もこの並びである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 布の工程 {
@@ -21,6 +23,8 @@ pub enum 布の工程 {
     仕上げ,                 // 速度を作り直す
     頂点生成,               // 粒子から描画用の頂点を作る
 }
+
+impl M不変Data for 布の工程 {}
 
 /// 布の工程の数。
 pub(super) const 工程の数: usize = 13;

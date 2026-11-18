@@ -7,6 +7,8 @@
 //! 参照: crates/blitz_render/src/vulkan/swapchain/スワップチェーン画像添字def.rs がもう一方の添字型を持つ。
 //! 型を`pub`と書くのは、クレートの外へ見えるレンダラーの型引数の境界(`シーンの側`)の上位のトレイトの署名に現れるためである。`pub`と書いても、値を作るメソッドはクレートの中だけに見えるため、クレートの外では値を作れない。
 
+use blitz_design::M不変Data;
+
 use super::進行中フレーム数;
 
 #[derive(Clone, Copy)]
@@ -14,6 +16,8 @@ use super::進行中フレーム数;
 pub struct フレームスロット添字 {
     値: usize,
 }
+
+impl M不変Data for フレームスロット添字 {}
 
 impl フレームスロット添字 {
     /// 巡回の開始位置。フレーム進行の巡回だけがここから始める。
