@@ -56,7 +56,7 @@ impl 重ね描きの共有の資源 {
             return Ok(None);
         }
         let Some(視点の重ね描き) = 視点の重ね描き else {
-            return Err(重ね描きError::フレーム構成に重ね描きの処理位置が無い.into());
+            return Err(重ね描きError::重ね描きを使うと指定していない.into());
         };
         let (原点, ビュー射影) = (フレームの入力.カメラ大域原点, フレームの入力.ずらし無しのビュー射影);
         let 集まりlist: 要素が1つなら確保しないList<_> = self.線の集まりmap.iter集まり().filter_map(|集まり| 集まり.try_to描画入力(原点, ビュー射影).transpose()).collect::<Result<_, _>>()?;
