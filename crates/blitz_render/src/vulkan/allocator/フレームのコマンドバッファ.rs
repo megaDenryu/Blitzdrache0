@@ -1,6 +1,8 @@
-//! フレームの記録に使うコマンドプールと、進行中フレーム数ぶんのプライマリコマンドバッファ。
+//! フレームの記録に使うコマンドプールと、進行中フレーム数ぶんのプライマリコマンドバッファと、それぞれのスロットの描画完了フェンス(`フレーム同期`)。
 //! プールとバッファ列を1つの資源型にするのは、バッファがプールの破棄で暗黙に解放されるため、
 //! 2つを別々に持ち回るとバッファだけが生き残った参照を作れてしまうためである。
+//! フレーム同期も同じ型に持つのは、フェンスが同じスロットのコマンドバッファの描画の完了を表し、同じ寿命で作って消すためである。
+//! フレーム同期を作るのはここだけである。`フレーム同期::try_new`は`vulkan`の外から呼べないので、レンダラーはフレーム同期を自分で作って描画完了を待ち終えた証しを得られない。
 //!
 //! 参照: _doc/計画/ユビキタス言語/開発基盤/開発思想/確定した語.md「資源型」
 
@@ -9,11 +11,12 @@ use ash::vk;
 use super::GPU資源の確保係;
 use crate::error::レンダラーError;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::進行中フレーム数;
+use crate::vulkan::sync::{フレーム同期, 進行中フレーム数};
 
 pub(crate) struct フレーム記録のコマンド一式 {
     command_pool: vk::CommandPool,
     command_buffer一覧: [vk::CommandBuffer; 進行中フレーム数],
+    フレーム同期: フレーム同期, // スロットごとの描画完了フェンス。同じ添字のコマンドバッファの描画の完了を表す
 }
 
 impl フレーム記録のコマンド一式 {
@@ -21,9 +24,14 @@ impl フレーム記録のコマンド一式 {
         self.command_buffer一覧[配列添字]
     }
 
+    pub(crate) fn フレーム同期(&self) -> &フレーム同期 {
+        &self.フレーム同期
+    }
+
     /// 注意: コマンドバッファはコマンドプールの破棄で暗黙に解放されるため、個別のfree_command_buffersは不要。
     /// 前提: 呼び出し元はGPU側の使用完了を保証している。
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
+        self.フレーム同期.破棄する(device);
         // 安全性: command_poolはSelfが唯一の所有者で、破棄時点でGPU側の使用完了を呼び出し元が保証する。
         unsafe { device.destroy_command_pool(self.command_pool, None) };
     }
@@ -35,10 +43,15 @@ impl GPU資源の確保係<'_> {
         // 安全性: deviceは生成済みで有効。キューファミリ添字は選定済みの正当な値。
         let command_pool = unsafe { self.device.create_command_pool(&プール生成情報, None)? };
 
-        match self.try_進行中フレーム数ぶんのコマンドバッファを割り当てる(command_pool) {
-            Ok(command_buffer一覧) => Ok(フレーム記録のコマンド一式 { command_pool, command_buffer一覧 }),
+        let 割り当てと同期 = self.try_進行中フレーム数ぶんのコマンドバッファを割り当てる(command_pool).and_then(|command_buffer一覧| Ok((command_buffer一覧, フレーム同期::try_new(self.device)?)));
+        match 割り当てと同期 {
+            Ok((command_buffer一覧, フレーム同期)) => Ok(フレーム記録のコマンド一式 {
+                command_pool,
+                command_buffer一覧,
+                フレーム同期,
+            }),
             Err(誤り) => {
-                // 安全性: command_poolは直前に生成したばかりで、まだどこにも渡していないためGPUは使用していない。
+                // 安全性: command_poolは直前に生成したばかりで、まだどこにも渡していないためGPUは使用していない。割り当てたバッファはプールの破棄で解放される。
                 unsafe { self.device.destroy_command_pool(command_pool, None) };
                 Err(誤り)
             }

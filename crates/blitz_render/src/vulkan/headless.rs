@@ -18,6 +18,8 @@ mod select;
 mod session;
 #[path = "headless/validation.rs"]
 mod validation;
+#[path = "headless/送信の完了を待ち終えたウィンドウなしの環境def.rs"]
+pub(in crate::vulkan) mod 送信の完了を待ち終えたウィンドウなしの環境def;
 
 use ash::vk;
 
@@ -26,6 +28,7 @@ pub(crate) use session::GPU命令を積む一時コマンドバッファ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
 use crate::検証カウンタdef::{検証カウンタ, 検証層の状況};
+use 送信の完了を待ち終えたウィンドウなしの環境def::送信の完了を待ち終えたウィンドウなしの環境;
 
 pub(crate) struct ウィンドウなし実行GPU環境 {
     #[allow(dead_code)]
@@ -83,6 +86,12 @@ impl ウィンドウなし実行GPU環境 {
     /// 返る値は`try_送信して完了を待つ`で必ず閉じる。閉じないまま捨てると`破棄する`が止める。
     pub(crate) fn try_gpu命令を積み始める(&self) -> Result<GPU命令を積む一時コマンドバッファ<'_>, crate::error::レンダラーError> {
         GPU命令を積む一時コマンドバッファ::try_積み始める(self)
+    }
+
+    /// この環境を、送信の外でGPUがこの環境の資源を読んでいないことを示す値として見る。送信のたびに完了を待つこの環境だけが、この値を作れる。
+    /// ホスト可視のメモリへ書く口はこの値を引数に取る。`try_送信して完了を待つ`が Err を返した後は呼ばない(GPU がまだ動いていることがある)。
+    pub(crate) fn as送信の完了を待ち終えた環境(&self) -> 送信の完了を待ち終えたウィンドウなしの環境<'_> {
+        送信の完了を待ち終えたウィンドウなしの環境::new()
     }
 
     /// 前提: 呼び出し元はGPUの全作業の完了を待っており(`try_送信して完了を待つ`が送信ごとに待つ)、
