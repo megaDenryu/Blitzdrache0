@@ -10,7 +10,8 @@
         /// UIの画素段。
         UI画素段SPIRV: 画素段のSPIRV { ソース: "ui.slang", エントリ: "fragmentMain", 出力: "ui_fragment.spv" },
     }
-    /// エディター用の重ね描きの層の線と三角形の頂点段と画素段のSPIR-V。
+    /// エディター用の重ね描きの層の線と三角形の頂点段と画素段のSPIR-V。ゲームの実行ファイルへ埋め込まないため、feature `重ね描き` を有効にしたときだけ公開する。
+    #[cfg(feature = "重ね描き")]
     mod 重ね描き {
         /// 重ね描きの頂点段。
         重ね描きの頂点SPIRV: 頂点段のSPIRV { ソース: "overlay.slang", エントリ: "vertexMain", 出力: "overlay_vertex.spv" },
