@@ -60,7 +60,7 @@ impl 布の資源 {
             一辺粒子数: 素材.粒子.一辺粒子数(),
             規模: Arc::new(布の工程の規模::from布素材(素材)),
         };
-        let インデックス数 = u32::try_from(素材.インデックス一覧.len()).unwrap_or_else(|_| panic!("インデックス数がu32に収まらない"));
+        let インデックス数 = u32::try_from(素材.インデックスlist.len()).unwrap_or_else(|_| panic!("インデックス数がu32に収まらない"));
         Ok(Self {
             バッファ,
             ディスクリプタ,

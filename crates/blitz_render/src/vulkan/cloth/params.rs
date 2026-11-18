@@ -36,8 +36,8 @@ pub(super) fn toバイト列(固定: &固定部, 入力: &布フレーム入力)
     バイト列
 }
 
-fn f32列を積む(バイト列: &mut Vec<u8>, 値一覧: &[f32]) {
-    for 値 in 値一覧 {
+fn f32列を積む(バイト列: &mut Vec<u8>, 値list: &[f32]) {
+    for 値 in 値list {
         バイト列.extend_from_slice(&値.to_le_bytes());
     }
 }
