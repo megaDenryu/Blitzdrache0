@@ -129,7 +129,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 48] = [
         "blitz_chunk_editing_export",
         &["blitz_asset_compiler", "blitz_chunk_editing_core", "blitz_design", "blitz_engine", "blitz_file", "blitz_math", "thiserror"],
     ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へ焼く。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)
-    ("blitz_story_editing_core", &["blitz_editor_core", "ron", "serde", "thiserror"]),                                            // 物語編集の道具のコア(層5)。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
+    ("blitz_story_editing_core", &["blitz_design", "blitz_editor_core", "ron", "serde", "thiserror"]),                                            // 物語編集の道具のコア(層5)。blitz_design は型に設計解釈マーカーを付けるため。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "serde", "serde_json", "thiserror"]),                      // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
