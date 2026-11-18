@@ -11,7 +11,7 @@ const 台帳: [(&str, usize); 16] = [
     ("blitz_collision", 5),
     ("blitz_design_verification", 1),
     ("blitz_display", 2),
-    ("blitz_ecs", 6),
+    ("blitz_ecs", 5),
     ("blitz_engine", 2),
     ("blitz_game_host", 3), // blitz_app の input/ から移した3件
     ("blitz_game_rules", 5),
