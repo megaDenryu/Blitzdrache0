@@ -14,15 +14,19 @@ pub(in crate::アプリのウインドウdef) struct 実行のテクスチャの
 impl M不変Data for 実行のテクスチャの差分 {}
 
 impl 実行のテクスチャの差分 {
-    pub(in crate::アプリのウインドウdef) fn from差分と倍率(差分: egui::TexturesDelta, 倍率: 点あたり画素数) -> Self {
-        Self { 差分, 倍率 }
+    // egui の1回の実行の出力から、差分とその実行の点あたり画素数を取り出して組にする。
+    pub(in crate::アプリのウインドウdef) fn from_eguiのテクスチャ差分と実行時の点あたり画素数(差分: egui::TexturesDelta, 実行時の点あたり画素数: f32) -> Self {
+        Self {
+            差分,
+            倍率: 点あたり画素数::from_eguiの実行の倍率(実行時の点あたり画素数),
+        }
     }
 
     pub(super) fn 差分(&self) -> &egui::TexturesDelta {
         &self.差分
     }
 
-    pub(super) fn 倍率(&self) -> 点あたり画素数 {
+    pub(in crate::アプリのウインドウdef) fn 倍率(&self) -> 点あたり画素数 {
         self.倍率
     }
 }

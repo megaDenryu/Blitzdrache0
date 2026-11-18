@@ -6,6 +6,8 @@
 
 #[path = "連絡先のファイルdef/プロセスの番号def.rs"]
 mod プロセスの番号def;
+#[path = "連絡先のファイルdef/プロセスの番号の欄def.rs"]
+mod プロセスの番号の欄def;
 #[path = "連絡先のファイルdef/書いた連絡先のファイルdef.rs"]
 mod 書いた連絡先のファイルdef;
 #[path = "連絡先のファイルdef/書かれたプロセスの番号のreaderrordef.rs"]
@@ -23,6 +25,7 @@ use blitz_design::M不変Data;
 use blitz_editor_core::{絶対ファイルパス, 読み書きする保存の形のバージョン};
 
 pub(crate) use プロセスの番号def::プロセスの番号;
+pub(crate) use プロセスの番号の欄def::プロセスの番号の欄;
 pub(crate) use 書いた連絡先のファイルdef::書いた連絡先のファイル;
 pub(crate) use 連絡先のwriteerrordef::連絡先のwriteError;
 pub(crate) use 連絡先のファイルのreaderrordef::連絡先のファイルのreadError;

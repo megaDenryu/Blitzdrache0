@@ -36,14 +36,12 @@ mod 入力を受けるパネルdef;
 mod 入力を受けるパネルの組def;
 #[path = "パネルの層/型を消したファイルを映すパネルの持ち主def.rs"]
 mod 型を消したファイルを映すパネルの持ち主def;
-#[path = "パネルの層/寄せる対象の判定def.rs"]
-mod 寄せる対象の判定def;
 #[path = "パネルの層/押したパネルの状態def.rs"]
 mod 押したパネルの状態def;
 #[path = "パネルの層/登録するファイルを映すパネル.rs"]
 mod 登録するファイルを映すパネル;
 
-pub(super) use blitz_editor_view::{シーンビューの番号, パネルの番号, ファイルを映すパネルの識別子};
+pub(super) use blitz_editor_view::{シーンビューの番号, パネルの番号};
 pub(super) use エディターが振り分けるファイルの操作def::エディターが振り分けるファイルの操作;
 pub(super) use エディターが振り分ける画面の操作def::エディターが振り分ける画面の操作;
 pub(super) use パネルの層が受けた出来事の結果def::パネルの層が受けた出来事Result;
@@ -59,6 +57,5 @@ pub(super) use 借りたパネルdef::借りたパネル;
 pub(super) use 入力を受けるパネルdef::{入力を受けるパネル, 見下ろし図という入力を受けるパネル};
 pub(super) use 入力を受けるパネルの組def::入力を受けるパネルの組;
 pub(super) use 型を消したファイルを映すパネルの持ち主def::型を消したファイルを映すパネルの持ち主;
-pub(super) use 寄せる対象の判定def::{寄せる対象, 寄せる対象の判定材料};
 pub(super) use 押したパネルの状態def::押したパネルの状態;
 pub(super) use 登録するファイルを映すパネル::ファイルを映すパネルを登録する;

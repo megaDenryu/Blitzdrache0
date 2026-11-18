@@ -11,7 +11,7 @@ use crate::gpuメモリ統計::GPUメモリ用途;
 impl GPU資源の確保係<'_> {
     /// メモリ要件を満たす型を選んで専用メモリを確保する。確保量は要件が求める量そのものである。
     pub(super) fn try_要件に合う専用メモリを確保する(&self, 要件: vk::MemoryRequirements, 区分: メモリ区分, メモリ用途: GPUメモリ用途) -> Result<vk::DeviceMemory, レンダラーError> {
-        let メモリ型添字 = 区分.try_適合する型の添字を選ぶ(&self.メモリプロパティ, 要件.memory_type_bits)?;
+        let メモリ型添字 = 区分.try_適合する型の添字を選ぶ(self.メモリプロパティ, 要件.memory_type_bits)?;
         let alloc_info = vk::MemoryAllocateInfo::default().allocation_size(要件.size).memory_type_index(メモリ型添字);
         // 安全性: deviceは生成済みで有効。alloc_infoはこの関数内の値だけを参照する。
         let memory = unsafe { self.device.allocate_memory(&alloc_info, None)? };

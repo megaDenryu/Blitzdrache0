@@ -7,12 +7,13 @@
 mod create;
 
 use crate::error::レンダラーError;
-use crate::vulkan::allocator::専用メモリ付きバッファ;
+use crate::vulkan::allocator::{ウィンドウなしの環境で書き換えるホスト可視バッファ, 専用メモリ付きバッファ};
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::headless::送信の完了を待ち終えたウィンドウなしの環境def::送信の完了を待ち終えたウィンドウなしの環境;
 use crate::xpbdソルバーの計測::XPBD並列方式;
 
 pub(super) struct XPBD計測バッファ {
-    pub(super) 定数: 専用メモリ付きバッファ,
+    pub(super) 定数: ウィンドウなしの環境で書き換えるホスト可視バッファ,
     pub(super) 点: 専用メモリ付きバッファ,
     pub(super) 前の位置: 専用メモリ付きバッファ,
     pub(super) 拘束の引数: 専用メモリ付きバッファ,
@@ -24,9 +25,9 @@ pub(super) struct XPBD計測バッファ {
 }
 
 impl XPBD計測バッファ {
-    /// 前提: 呼び出しは直前の送信の完了後(刻みごとにフェンスで待つ)。
-    pub(super) fn try_定数を書き込む(&self, device: &ash::Device, バイト列: &[u8]) -> Result<(), レンダラーError> {
-        self.定数.try_ホスト可視の中身を書き換える(device, バイト列)
+    /// 刻みごとに送信の完了を待つ環境の上で、送信の合間に書く。
+    pub(super) fn try_定数を書き込む(&self, device: &ash::Device, 待機済み環境: &送信の完了を待ち終えたウィンドウなしの環境<'_>, バイト列: &[u8]) -> Result<(), レンダラーError> {
+        self.定数.try_中身を書き換える(device, 待機済み環境, バイト列)
     }
 
     /// その方式が読み書きするバッファの確保量の合計。定数UBOは含めない(方式で変わらない)。
@@ -42,7 +43,8 @@ impl XPBD計測バッファ {
 
     /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。
     pub(super) fn 破棄する(&self, device: &GPUデバイス) {
-        for バッファ in [&self.定数, &self.点, &self.前の位置, &self.拘束の引数, &self.ラグランジュ乗数, &self.補正の累積, &self.補正の候補, &self.隣接の区間, &self.隣接の項目] {
+        self.定数.破棄する(device);
+        for バッファ in [&self.点, &self.前の位置, &self.拘束の引数, &self.ラグランジュ乗数, &self.補正の累積, &self.補正の候補, &self.隣接の区間, &self.隣接の項目] {
             バッファ.破棄する(device);
         }
     }

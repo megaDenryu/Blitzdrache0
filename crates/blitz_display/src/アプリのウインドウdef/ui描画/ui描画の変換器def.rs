@@ -36,7 +36,7 @@ impl UI描画の変換器 {
         }
     }
 
-    /// 固定入力でも本番の入力でも同じ変換を行い、失敗時も最後の画面の応答を返す。
+    /// 固定入力でも本番の入力でも同じ変換を行い、失敗時も最後の画面の応答を返す。前の変換の成果のメッシュは、次の変換の更新を反映する前に描き終えるか捨てる。egui が解放を知らせた画像の削除は、その変換の次の変換の更新の先頭に出るためである。
     pub fn try_画面を描いて変換する<画面: UIへ描く画面 + ?Sized>(&mut self, 画面: &mut 画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
         self.try_入れ子の差分と画面を描いて変換する(画面, 入力, Vec::new)
     }
@@ -63,15 +63,16 @@ impl UI描画の変換器 {
             .collect();
         let eguiの要求 = 最も短い待ち時間.map_or(再描画の要求::要求なし, 再描画の要求::from_eguiの待ち時間);
         let 再描画の要求 = eguiの要求.早い方を選ぶ(応答.再描画の要求());
-        let 倍率 = 点あたり画素数::from_eguiの実行の倍率(出力.pixels_per_point);
+        let メインのウインドウの実行のテクスチャの差分 = 実行のテクスチャの差分::from_eguiのテクスチャ差分と実行時の点あたり画素数(出力.textures_delta, 出力.pixels_per_point);
+        let 倍率 = メインのウインドウの実行のテクスチャの差分.倍率();
         let mut 実行のテクスチャの差分list = take入れ子の差分();
-        実行のテクスチャの差分list.push(実行のテクスチャの差分::from差分と倍率(出力.textures_delta, 倍率));
-        let テクスチャの更新list = match self.ミラー.try_実行の差分を反映する(&実行のテクスチャの差分list) {
+        実行のテクスチャの差分list.push(メインのウインドウの実行のテクスチャの差分);
+        let テクスチャの更新list = match self.ミラー.try_実行ごとのテクスチャ差分を反映する(&実行のテクスチャの差分list) {
             Ok(テクスチャの更新list) => テクスチャの更新list,
             Err(原因) => return Err(画面の描画Error::new(応答, 原因.into())),
         };
         let uiを描いた矩形 = self.uiを描いた範囲の計算.calc図形が描く範囲(&出力.shapes);
-        let (ui描画データ, 倍率) = self.図形を描画データにする(出力.shapes, 倍率);
+        let ui描画データ = self.図形を描画データにする(出力.shapes, 倍率);
         Ok(UI描画の変換の成果 {
             osへの出力: 出力.platform_output,
             メインのウインドウへの命令list,
@@ -86,8 +87,8 @@ impl UI描画の変換器 {
     }
 
     /// 1回の実行が描いた図形を、その実行の点あたり画素数で分割してUI描画データにする。メインでないビューポートの図形も同じ分割を通す。
-    pub(in crate::アプリのウインドウdef) fn 図形を描画データにする(&self, 図形: Vec<egui::epaint::ClippedShape>, 倍率: 点あたり画素数) -> (blitz_render::UI描画データ, 点あたり画素数) {
-        let 図形list = self.コンテキスト.tessellate(図形, 倍率.eguiへ渡す値());
-        (図形listの描画データへの変換::to_ui描画データ(&図形list, 倍率), 倍率)
+    pub(in crate::アプリのウインドウdef) fn 図形を描画データにする(&self, 分割前の図形list: Vec<egui::epaint::ClippedShape>, 倍率: 点あたり画素数) -> blitz_render::UI描画データ {
+        let 図形list = self.コンテキスト.tessellate(分割前の図形list, 倍率.eguiへ渡す値());
+        図形listの描画データへの変換::to_ui描画データ(&図形list, 倍率)
     }
 }

@@ -18,14 +18,18 @@ mod select;
 mod session;
 #[path = "headless/validation.rs"]
 mod validation;
+#[path = "headless/送信の完了を待ち終えたウィンドウなしの環境def.rs"]
+pub(in crate::vulkan) mod 送信の完了を待ち終えたウィンドウなしの環境def;
 
 use ash::vk;
 
 pub(crate) use session::GPU命令を積む一時コマンドバッファ;
 
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
 use crate::検証カウンタdef::{検証カウンタ, 検証層の状況};
+use 送信の完了を待ち終えたウィンドウなしの環境def::送信の完了を待ち終えたウィンドウなしの環境;
 
 pub(crate) struct ウィンドウなし実行GPU環境 {
     #[allow(dead_code)]
@@ -33,6 +37,7 @@ pub(crate) struct ウィンドウなし実行GPU環境 {
     検証: validation::検証つきインスタンス,
     検証カウンタ: 検証カウンタ,
     physical_device: vk::PhysicalDevice,
+    メモリプロパティ: vk::PhysicalDeviceMemoryProperties, // 作るときに1回だけ読んだメモリの性質。資源の確保係が借りる
     device: GPUデバイス,
     queue: vk::Queue,
     キューファミリ添字: u32,
@@ -55,11 +60,9 @@ impl ウィンドウなし実行GPU環境 {
         self.検証カウンタ.clone()
     }
 
-    /// GPU資源を確保する道具を貸す。ウィンドウのある実行と同じ形で確保を頼めるようにするためである。
+    /// GPU資源を確保する道具を貸す。ウィンドウのある実行と同じ形で確保を頼めるようにするためである。メモリの性質は作るときに読んだものを貸すだけであり、Vulkanへ問い合わせない。
     pub(crate) fn 資源の確保係を貸す(&self) -> crate::vulkan::allocator::GPU資源の確保係<'_> {
-        // 安全性: instance・physical_deviceは生成済みで有効。
-        let メモリプロパティ = unsafe { self.検証.instance.get_physical_device_memory_properties(self.physical_device) };
-        crate::vulkan::allocator::GPU資源の確保係::new(&self.device, メモリプロパティ)
+        crate::vulkan::allocator::GPU資源の確保係::new(&self.device, &self.メモリプロパティ)
     }
 
     /// GPUタイムスタンプ計測の前提。戻り値は、選んだキューファミリでタイムスタンプが有効かと、1tickあたりのナノ秒である。
@@ -84,6 +87,18 @@ impl ウィンドウなし実行GPU環境 {
     /// 返る値は`try_送信して完了を待つ`で必ず閉じる。閉じないまま捨てると`破棄する`が止める。
     pub(crate) fn try_gpu命令を積み始める(&self) -> Result<GPU命令を積む一時コマンドバッファ<'_>, crate::error::レンダラーError> {
         GPU命令を積む一時コマンドバッファ::try_積み始める(self)
+    }
+
+    /// この環境を、送信の外でGPUがこの環境の資源を読んでいないことを示す値として見る。送信のたびに完了を待つこの環境だけが、この値を作れる。
+    /// ホスト可視のメモリへ書き込む関数はこの値を引数に取る。`try_送信して完了を待つ`が Err を返した後は呼ばない(GPU がまだ動いていることがある)。
+    pub(crate) fn as送信の完了を待ち終えた環境(&self) -> 送信の完了を待ち終えたウィンドウなしの環境<'_> {
+        送信の完了を待ち終えたウィンドウなしの環境::new()
+    }
+
+    /// スロットの添字から`描画完了を待ち終えたスロット`を作る。この環境は送信のたびに完了を待つので、送信していない間はどのスロットもGPUに読まれていない。
+    /// `try_送信して完了を待つ`が Err を返した後は呼ばない(GPU がまだ動いていることがある)。
+    pub(in crate::vulkan) fn to描画完了を待ち終えたスロット(&self, 添字: フレームスロット添字) -> 描画完了を待ち終えたスロット {
+        描画完了を待ち終えたスロット::from送信の完了を待ち終えたウィンドウなしの環境とスロットの添字(&self.as送信の完了を待ち終えた環境(), 添字)
     }
 
     /// 前提: 呼び出し元はGPUの全作業の完了を待っており(`try_送信して完了を待つ`が送信ごとに待つ)、

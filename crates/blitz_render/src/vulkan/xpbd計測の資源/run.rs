@@ -37,7 +37,7 @@ impl XPBD計測の資源 {
         let device = 環境.device();
         let mut 刻みごとの計算の発行数 = 0;
         for 刻み in &条件.刻みの定数一覧 {
-            self.バッファ.try_定数を書き込む(device, &params::toバイト列(self.点の数, self.拘束の数, 刻み))?;
+            self.バッファ.try_定数を書き込む(device, &環境.as送信の完了を待ち終えた環境(), &params::toバイト列(self.点の数, self.拘束の数, 刻み))?;
             let 一時 = 環境.try_gpu命令を積み始める()?;
             let パスのクエリ = 計測.積み始める(一時.積み先());
             let mut グラフ = graph::グラフ::new();

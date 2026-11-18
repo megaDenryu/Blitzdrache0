@@ -15,7 +15,7 @@ blitz_chunk_editing_export = { path = "../blitz_chunk_editing_export", optional 
 blitz_chunk_editing_view = { path = "../blitz_chunk_editing_view" }
 blitz_design = { path = "../blitz_design" }
 blitz_dev_build_record = { path = "../blitz_dev_build_record", optional = true }
-blitz_display = { path = "../blitz_display" }
+blitz_display = { path = "../blitz_display", features = ["重ね描き"] }
 blitz_editor_core = { path = "../blitz_editor_core" }
 blitz_editor_draw_bundle = { path = "../blitz_editor_draw_bundle" }
 blitz_editor_gateway = { path = "../blitz_editor_gateway" }
@@ -30,7 +30,7 @@ blitz_log = { path = "../blitz_log" }
 blitz_math = { path = "../blitz_math" }
 blitz_model_editing_core = { path = "../blitz_model_editing_core" }
 blitz_model_editing_view = { path = "../blitz_model_editing_view" }
-blitz_render = { path = "../blitz_render" }
+blitz_render = { path = "../blitz_render", features = ["重ね描き"] }
 blitz_running_world = { path = "../blitz_running_world", optional = true }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_spec_editing_web = { path = "../blitz_spec_editing_web" }

@@ -3,25 +3,33 @@
 use super::画像の寸法def::画像の寸法;
 use blitz_design::M不変Data;
 
-// eguiの画像内の画素で表す書き込み位置。ウィンドウの座標とは別の値である。
-#[derive(Clone, Copy)]
-pub(super) struct 画像の書き込み位置 {
+/// eguiの画像内の画素で表す書き込み位置。ウィンドウの座標とは別の値である。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct 画像の書き込み位置 {
     位置: [usize; 2],
 }
 
 impl M不変Data for 画像の書き込み位置 {}
+
+impl std::fmt::Display for 画像の書き込み位置 {
+    fn fmt(&self, フォーマッタ: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(フォーマッタ, "横{}・縦{}", self.位置[0], self.位置[1])
+    }
+}
 
 impl 画像の書き込み位置 {
     pub(super) fn new(位置: [usize; 2]) -> Self {
         Self { 位置 }
     }
 
-    pub(super) fn 位置(&self) -> [usize; 2] {
+    /// 画像の左上の角から数えた、横と縦の画素数。
+    pub fn 位置(&self) -> [usize; 2] {
         self.位置
     }
 
+    // 収まらないのは、位置を含む画像の寸法がGPUの最大寸法に収まるはずのeguiの画像の不変条件が破れたときである。
     pub(super) fn to_uiテクスチャの書き込み位置(self) -> blitz_render::UIテクスチャの書き込み位置 {
-        let [横, 縦] = self.位置.map(|値| u32::try_from(値).unwrap_or_else(|_| panic!("UIテクスチャの書き込み位置がu32に収まらない: {値}")));
+        let [横, 縦] = self.位置.map(|値| u32::try_from(値).unwrap_or_else(|_| panic!("UIテクスチャの書き込み位置がu32に収まらない(eguiの画像の不変条件が破れた): {値}")));
         blitz_render::UIテクスチャの書き込み位置::new(横, 縦)
     }
 }

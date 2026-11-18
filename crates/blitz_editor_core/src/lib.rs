@@ -48,6 +48,8 @@ mod ファイルの種類の名前def;
 mod ファイルの種類の登録簿def;
 #[path = "ファイルの追加errordef.rs"]
 mod ファイルの追加errordef;
+#[path = "ファイルを閉じたかresultdef.rs"]
+mod ファイルを閉じたかresultdef;
 #[path = "ファイルを開く係def.rs"]
 mod ファイルを開く係def;
 #[path = "ファイル格納先def.rs"]
@@ -108,6 +110,8 @@ mod 再生中の物の名前def;
 mod 型を消したファイルdef;
 #[path = "型を消したファイルの種類def.rs"]
 mod 型を消したファイルの種類def;
+#[path = "壊れていたファイルの退避errordef.rs"]
+mod 壊れていたファイルの退避errordef;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
 #[path = "履歴の上限の件数def.rs"]
@@ -226,6 +230,7 @@ pub use ファイルの種類def::ファイルの種類;
 pub use ファイルの種類の名前def::ファイルの種類の名前;
 pub use ファイルの種類の登録簿def::{ファイルの種類の登録Error, ファイルの種類の登録簿, ファイルの種類の登録簿のビルダー};
 pub use ファイルの追加errordef::ファイルの追加Error;
+pub use ファイルを閉じたかresultdef::ファイルを閉じたかResult;
 pub use プロジェクトの名前def::{プロジェクトの名前, プロジェクトの名前の生成Error};
 pub use プロジェクトの見分けdef::プロジェクトの見分け;
 pub use プロジェクトの識別子def::{プロジェクトの識別子, プロジェクトの識別子の生成Error};
@@ -251,6 +256,7 @@ pub use 再生中の欄の識別子def::再生中の欄の識別子;
 pub use 再生中の物def::再生中の物;
 pub use 再生中の物の名前def::再生中の物の名前;
 pub use 型を消したファイルdef::型を消したファイル;
+pub use 壊れていたファイルの退避errordef::壊れていたファイルの退避Error;
 pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限の件数の生成Error};
 pub use 履歴の位置def::履歴の位置;
 pub use 履歴の通し番号def::履歴の通し番号;

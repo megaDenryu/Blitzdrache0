@@ -3,7 +3,8 @@
 //! するため、材料を保持する型を1つ立ててメソッドで公開する。
 //!
 //! 論理デバイスとメモリ性質を確保のたびに引数で受け取らないのは、確保を頼む側の署名にGPUの依存を運ばせないためである。
-//! 借用で保持するのは、論理デバイスの所有者が`GPUの装置`ただ1つであり、確保係はその装置が生きている構築の局面だけ立てる道具だからである。
+//! 借用で保持するのは、論理デバイスとメモリ性質の持ち主が`GPUの装置`(ウインドウの無い検査では`ウィンドウなし実行GPU環境`)であり、確保係はその持ち主が生きている構築の局面だけ立てる道具だからである。
+//! メモリ性質は持ち主が作るときに1回だけ読んで持つ。確保係を作ることは参照2つを並べるだけであり、Vulkanへ問い合わせない。
 //!
 //! 参照: _doc/計画/ユビキタス言語/開発基盤/開発思想/確定した語.md「操作サービス」「資源型」
 
@@ -13,16 +14,20 @@ mod buffer;
 mod image;
 #[path = "allocator/sampler.rs"]
 mod sampler;
+#[path = "allocator/ウィンドウなしの環境で書き換えるホスト可視バッファdef.rs"]
+mod ウィンドウなしの環境で書き換えるホスト可視バッファdef;
 #[path = "allocator/コンピュートパイプラインの生成.rs"]
 mod コンピュートパイプラインの生成;
 #[path = "allocator/シェーダーモジュールの生成.rs"]
 mod シェーダーモジュールの生成;
-#[path = "allocator/フレームのコマンドバッファ.rs"]
-mod フレームのコマンドバッファ;
+#[path = "allocator/スロットごとのコマンドバッファと描画完了フェンスdef.rs"]
+mod スロットごとのコマンドバッファと描画完了フェンスdef;
 #[path = "allocator/フレームスロットごとのバッファdef.rs"]
 mod フレームスロットごとのバッファdef;
 #[path = "allocator/メモリ区分.rs"]
 mod メモリ区分;
+#[path = "allocator/容量を広げるフレームスロットごとのバッファdef.rs"]
+mod 容量を広げるフレームスロットごとのバッファdef;
 #[path = "allocator/専用メモリの確保.rs"]
 mod 専用メモリの確保;
 #[path = "allocator/専用メモリ付きバッファdef.rs"]
@@ -36,18 +41,20 @@ use ash::vk;
 
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
-pub(crate) use フレームのコマンドバッファ::フレーム記録のコマンド一式;
+pub(crate) use ウィンドウなしの環境で書き換えるホスト可視バッファdef::ウィンドウなしの環境で書き換えるホスト可視バッファ;
+pub(crate) use スロットごとのコマンドバッファと描画完了フェンスdef::スロットごとのコマンドバッファと描画完了フェンス;
 pub(crate) use フレームスロットごとのバッファdef::フレームスロットごとのバッファ;
+pub(crate) use 容量を広げるフレームスロットごとのバッファdef::容量を広げるフレームスロットごとのバッファ;
 pub(crate) use 専用メモリ付きバッファdef::専用メモリ付きバッファ;
 pub(crate) use 巻き戻せる確保の台帳def::巻き戻せる確保の台帳;
 
 pub(crate) struct GPU資源の確保係<'デバイス> {
     device: &'デバイス GPUデバイス,
-    メモリプロパティ: vk::PhysicalDeviceMemoryProperties,
+    メモリプロパティ: &'デバイス vk::PhysicalDeviceMemoryProperties,
 }
 
 impl<'デバイス> GPU資源の確保係<'デバイス> {
-    pub(crate) fn new(device: &'デバイス GPUデバイス, メモリプロパティ: vk::PhysicalDeviceMemoryProperties) -> Self {
+    pub(crate) fn new(device: &'デバイス GPUデバイス, メモリプロパティ: &'デバイス vk::PhysicalDeviceMemoryProperties) -> Self {
         Self { device, メモリプロパティ }
     }
 

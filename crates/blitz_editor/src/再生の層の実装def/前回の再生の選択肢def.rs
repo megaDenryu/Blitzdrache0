@@ -10,6 +10,8 @@ use blitz_editor_core::{
 use blitz_world_execution::ホストが使う名前::再生の選択肢の名前;
 use thiserror::Error;
 
+use crate::自動で書き戻すファイルを作る工程;
+
 use blitz_form_version_json::JSONの書き方;
 
 /// 前回の再生の選択肢が読み書きする保存の形のバージョン。
@@ -53,7 +55,7 @@ impl 前回の再生の選択肢 {
         let Some(保存先) = 保存先 else { return (Self { ファイル: None }, Ok(None)) };
         let パス = 保存先.エディターの設定().前回の再生の選択肢().clone();
         let 読んだ名前 = Self::try_read名前(&パス);
-        let ファイル = 自動で書き戻すファイル::fromパスと読めなかった理由(パス, 読んだ名前.as_ref().err().map(前回の再生の選択肢のreadError::to読めなかった理由kind));
+        let ファイル = 自動で書き戻すファイルを作る工程::作って退避の失敗をログへ書く(パス, 読んだ名前.as_ref().err());
         (Self { ファイル: Some(ファイル) }, 読んだ名前)
     }
 

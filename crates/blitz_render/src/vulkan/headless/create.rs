@@ -17,6 +17,7 @@ use crate::検証カウンタdef::検証カウンタ;
 /// インスタンスとは別の組で返す。
 struct デバイスの生成結果 {
     physical_device: vk::PhysicalDevice,
+    メモリプロパティ: vk::PhysicalDeviceMemoryProperties, // 選んだ物理デバイスのメモリの性質。環境の寿命のあいだ変わらないので、ここで1回だけ読む
     device: GPUデバイス,
     queue: vk::Queue,
     キューファミリ添字: u32,
@@ -35,6 +36,7 @@ impl ウィンドウなし実行GPU環境 {
                 検証,
                 検証カウンタ,
                 physical_device: 一式.physical_device,
+                メモリプロパティ: 一式.メモリプロパティ,
                 device: 一式.device,
                 queue: 一式.queue,
                 キューファミリ添字: 一式.キューファミリ添字,
@@ -52,6 +54,8 @@ impl ウィンドウなし実行GPU環境 {
 impl デバイスの生成結果 {
     fn try_fromインスタンス(instance: &ash::Instance) -> Result<Self, レンダラーError> {
         let (physical_device, キューファミリ添字) = super::select::try_物理デバイスとキューファミリを選定する(instance)?;
+        // 安全性: physical_deviceは選定済みで、instanceは呼び出し元が破棄せず有効に保っている。
+        let メモリプロパティ = unsafe { instance.get_physical_device_memory_properties(physical_device) };
         let (device, queue) = try_論理デバイスを作る(instance, physical_device, キューファミリ添字)?;
         let プール生成情報 = vk::CommandPoolCreateInfo::default().flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER).queue_family_index(キューファミリ添字);
         // 安全性: deviceは直前に生成済みで、キューファミリ添字は選定済みの正当な値。
@@ -65,6 +69,7 @@ impl デバイスの生成結果 {
         };
         Ok(Self {
             physical_device,
+            メモリプロパティ,
             device,
             queue,
             キューファミリ添字,

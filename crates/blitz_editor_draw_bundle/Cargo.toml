@@ -12,6 +12,6 @@ workspace = true
 # 参照: _doc/設計/ネイティブ版エディター基盤.md の層の表
 [dependencies]
 blitz_engine = { path = "../blitz_engine" }
-blitz_render = { path = "../blitz_render" }
+blitz_render = { path = "../blitz_render", features = ["重ね描き"] }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 thiserror = { workspace = true }

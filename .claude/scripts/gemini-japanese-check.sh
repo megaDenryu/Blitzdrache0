@@ -4,7 +4,7 @@
 #
 # 使い方(どこから起動してもよい):
 #   bash .claude/scripts/gemini-japanese-check.sh <結果の JSON のパス> <対象> [<対象> ...]
-#   パスはすべてリポジトリのルートからの相対パス。対象はファイルかディレクトリで、差分のファイルを並べてもよい。
+#   対象はリポジトリのルートからの相対パス。結果の JSON のパスは、相対パスか絶対パス。対象はファイルかディレクトリで、差分のファイルを並べてもよい。
 #
 # 要るもの: agy(Antigravity CLI)が PATH にあること。
 # 前の回が時間切れで終わったときは、表示された会話の ID を GEMINI_CONVERSATION に入れて走らせると、その会話の続きから始める。
@@ -22,6 +22,7 @@ fi
 
 ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
 OUT="$1"; shift
+case "$OUT" in /*|[A-Za-z]:*) OUT_PATH="$OUT" ;; *) OUT_PATH="$ROOT/$OUT" ;; esac
 MODEL="${GEMINI_MODEL:-gemini-4-hydrogen-high}"
 TIMEOUT="${GEMINI_TIMEOUT:-7200}"
 # この PC で同時に動かす agy は1台だけにする(オーナーの決定。GlobalAI の scripts/agy-one-at-a-time.sh)。
@@ -84,7 +85,7 @@ find_conversation() {
 }
 
 run_new() {
-  rm -f "$ROOT/$OUT"
+  rm -f "$OUT_PATH"
   (cd "$ROOT" && agy -p "$TAGGED" --print-timeout "${TIMEOUT}s" --model "$MODEL" 2>&1)
 }
 
@@ -95,7 +96,7 @@ run_continue() {
 needs_retry() {
   local output="$1"
   [[ "$output" == *"This request was blocked by Gemini's filters"* ]] && { echo "フィルタ"; return 0; }
-  [ -f "$ROOT/$OUT" ] && return 1
+  [ -f "$OUT_PATH" ] && return 1
   [[ "$output" == *timeout* ]] && { echo "時間切れ"; return 0; }
   echo "結果のファイルが無い"; return 0
 }

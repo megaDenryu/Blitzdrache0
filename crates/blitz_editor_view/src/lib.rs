@@ -119,6 +119,8 @@ mod 宛先のファイルの情報def;
 mod 履歴の操作def;
 #[path = "押された順の画面から求めた操作listdef.rs"]
 mod 押された順の画面から求めた操作listdef;
+#[path = "押すと決まる宛先def.rs"]
+mod 押すと決まる宛先def;
 #[path = "押せる条件def.rs"]
 mod 押せる条件def;
 #[path = "操作の一覧の絞り込み文字列def.rs"]
@@ -234,6 +236,7 @@ pub use 再生の有無def::再生の有無;
 pub use 名乗りの行の文言と保存キーdef::名乗りの行の文言と保存キー;
 pub use 宛先のファイルの情報def::{宛先のファイルの名前, 宛先のファイルの情報};
 pub use 履歴の操作def::履歴の操作;
+pub use 押すと決まる宛先def::押すと決まる宛先;
 pub use 押せる条件def::{押せない理由, 押せる条件};
 pub use 操作の一覧の絞り込み文字列def::操作の一覧の絞り込み文字列;
 pub use 操作の入口def::操作の入口;

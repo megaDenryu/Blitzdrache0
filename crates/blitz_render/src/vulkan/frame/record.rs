@@ -74,6 +74,7 @@ mod 粒子更新パス;
 mod 自動露出のパス;
 #[path = "record/読み戻しパス.rs"]
 mod 読み戻しパス;
+#[cfg(feature = "重ね描き")]
 #[path = "record/重ね描きのパス.rs"]
 mod 重ね描きのパス;
 

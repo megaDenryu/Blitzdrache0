@@ -6,6 +6,9 @@ version.workspace = true
 [lints]
 workspace = true
 
+[features]
+# エディター用の重ね描きの層のシェーダーを埋め込む機能。有効にしたときだけ分野`重ね描き`の静的値を公開する。ゲームの実行ファイルは有効にしない。
+"重ね描き" = []
 
 [build-dependencies]
 blitz_file = { path = "../blitz_file" }

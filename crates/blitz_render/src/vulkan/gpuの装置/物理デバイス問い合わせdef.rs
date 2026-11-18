@@ -18,7 +18,8 @@ impl<'a> 物理デバイス問い合わせ<'a> {
         Self { instance, physical_device }
     }
 
-    pub(crate) fn メモリプロパティを取得する(&self) -> vk::PhysicalDeviceMemoryProperties {
+    /// 装置を作るときに1回だけ呼ぶ。装置はこの値を欄に持ち、資源の確保係へ貸す。`gpuの装置`の外から呼べなくするのは、確保のたびに問い合わせる形へ戻せないようにするためである。
+    pub(super) fn メモリプロパティを取得する(&self) -> vk::PhysicalDeviceMemoryProperties {
         // 安全性: physical_deviceは選定済みで、instanceは借用により問い合わせの間有効である。
         unsafe { self.instance.get_physical_device_memory_properties(self.physical_device) }
     }
