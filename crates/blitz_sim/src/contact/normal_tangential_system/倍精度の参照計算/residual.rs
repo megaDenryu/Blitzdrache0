@@ -38,7 +38,7 @@ impl 倍精度の抜き出した連立方程式 {
         let mut 残差の2乗和 = 0.0;
         let mut 補正の2乗 = 0.0;
         let mut 全部の行が許容差の内側 = true;
-        for k in 0..self.並び.行の数() {
+        for k in 0..self.抜き出した行list.行の数() {
             let 積 = self.第k行と解の積(増分, k);
             let 残差 = 積 - self.定数項[k];
             残差の2乗和 += 残差 * 残差;
@@ -54,6 +54,6 @@ impl 倍精度の抜き出した連立方程式 {
 
     // 第k行と解の積 (A Δλ)_k。
     fn 第k行と解の積(&self, 解: &[f64; 法線と接線の連立方程式の行の上限], k: usize) -> f64 {
-        self.対称行列[k].iter().zip(解.iter()).take(self.並び.行の数()).map(|(成分, 増分)| 成分 * 増分).sum()
+        self.対称行列[k].iter().zip(解.iter()).take(self.抜き出した行list.行の数()).map(|(成分, 増分)| 成分 * 増分).sum()
     }
 }
