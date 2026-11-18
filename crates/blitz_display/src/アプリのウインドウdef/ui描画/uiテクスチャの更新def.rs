@@ -11,6 +11,6 @@ pub enum UIテクスチャの更新 {
     登録(blitz_render::UIテクスチャID, blitz_render::UIテクスチャ素材, blitz_render::UIテクスチャの補間),
     /// 登録した画像の、位置から素材の寸法の領域を素材の画素で書き換える。
     部分の書き換え(blitz_render::UIテクスチャID, blitz_render::UIテクスチャの書き込み位置, blitz_render::UIテクスチャ素材),
-    /// 指定した識別子の画像を削除する。
+    /// 指定した識別子の画像を削除する。egui が解放を知らせた実行のメッシュを描いた後に当てるため、解放を知らせた実行の次の実行の更新の先頭に出る。
     削除(blitz_render::UIテクスチャID),
 }
