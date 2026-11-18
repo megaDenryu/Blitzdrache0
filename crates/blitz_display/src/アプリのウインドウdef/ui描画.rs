@@ -25,6 +25,8 @@ mod テクスチャの補間の変換;
 mod テクスチャミラーdef;
 #[path = "ui描画/再描画の要求def.rs"]
 mod 再描画の要求def;
+#[path = "ui描画/削除の待ち行列def.rs"]
+mod 削除の待ち行列def;
 #[path = "ui描画/図形listの描画データへの変換.rs"]
 mod 図形listの描画データへの変換;
 #[path = "ui描画/実行のテクスチャの差分def.rs"]
@@ -66,6 +68,8 @@ pub(in crate::アプリのウインドウdef) use 実行のテクスチャの差
 pub use 有限の待ち時間def::{有限の待ち時間, 有限の待ち時間Error};
 pub use 点あたり画素数def::点あたり画素数;
 pub use 物理画素の実数def::物理画素の実数;
+pub use 画像の寸法def::画像の寸法;
+pub use 画像の部分更新def::画像の書き込み位置;
 pub use 画面の応答def::画面の応答;
 pub use 画面の描画失敗def::画面の描画Error;
 use 論理座標の実数def::論理座標の実数;
