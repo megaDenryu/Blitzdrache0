@@ -24,7 +24,7 @@ pub(super) struct ランチャーの連絡先の保存の形 {
 impl ランチャーの連絡先の保存の形 {
     /// 保存した内容から読む。保存の形のバージョンを先に確かめ、読み書きするバージョンと違えば残りを読まない。
     pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, ランチャーの連絡先のreadError> {
-        blitz_form_version_json::try_parse内容(読み書きするバージョン, 内容)
+        blitz_form_version_json::try_parse_jsonバイト列(読み書きするバージョン, 内容)
     }
 
     pub(super) fn try_into連絡先(self) -> Result<ランチャーの連絡先, ランチャーの連絡先のreadError> {
@@ -42,6 +42,6 @@ impl ランチャーの連絡先の保存の形 {
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
-        blitz_form_version_json::try_to内容(読み書きするバージョン, self, JSONの書き方::整形)
+        blitz_form_version_json::try_to_jsonバイト列(読み書きするバージョン, self, JSONの書き方::整形)
     }
 }

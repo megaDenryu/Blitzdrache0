@@ -21,7 +21,7 @@ pub(super) struct 目印の保存の形 {
 impl 目印の保存の形 {
     /// 内容の保存の形のバージョンを確かめ、読み書きするバージョンと同じときだけ、目印の形として読む。
     pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 目印のreadError> {
-        blitz_form_version_json::try_parse内容(目印の読み書きするバージョン, 内容)
+        blitz_form_version_json::try_parse_jsonバイト列(目印の読み書きするバージョン, 内容)
     }
 
     pub(super) fn from見分け(見分け: &プロジェクトの見分け) -> Self {
@@ -44,6 +44,6 @@ impl 目印の保存の形 {
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
-        blitz_form_version_json::try_to内容(目印の読み書きするバージョン, self, JSONの書き方::整形)
+        blitz_form_version_json::try_to_jsonバイト列(目印の読み書きするバージョン, self, JSONの書き方::整形)
     }
 }

@@ -10,7 +10,7 @@ impl 連絡先のファイル {
     /// ファイルに書かれていたプロセスの番号を読む。保存の形のバージョンを先に確かめ、読み書きするバージョンと違えば残りを読まない。
     pub(super) fn try_read書かれたプロセスの番号(&self) -> Result<プロセスの番号, 書かれたプロセスの番号のreadError> {
         let 内容 = self.try_read内容()?;
-        let 欄 = blitz_form_version_json::try_parse内容::<プロセスの番号の欄, 書かれたプロセスの番号のreadError>(self.読み書きするバージョン, &内容)?;
+        let 欄 = blitz_form_version_json::try_parse_jsonバイト列::<プロセスの番号の欄, 書かれたプロセスの番号のreadError>(self.読み書きするバージョン, &内容)?;
         Ok(欄.toプロセスの番号())
     }
 }

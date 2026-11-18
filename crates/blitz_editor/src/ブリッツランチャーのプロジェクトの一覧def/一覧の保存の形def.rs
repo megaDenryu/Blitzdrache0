@@ -26,7 +26,7 @@ struct 行の保存の形 {
 
 impl 一覧の保存の形 {
     pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 一覧のreadError> {
-        blitz_form_version_json::try_parse内容(読み書きするバージョン, 内容)
+        blitz_form_version_json::try_parse_jsonバイト列(読み書きするバージョン, 内容)
     }
 
     pub(super) fn try_into行(self) -> Result<登録したプロジェクトList, 一覧のreadError> {
@@ -58,6 +58,6 @@ impl 一覧の保存の形 {
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
-        blitz_form_version_json::try_to内容(読み書きするバージョン, self, JSONの書き方::整形)
+        blitz_form_version_json::try_to_jsonバイト列(読み書きするバージョン, self, JSONの書き方::整形)
     }
 }
