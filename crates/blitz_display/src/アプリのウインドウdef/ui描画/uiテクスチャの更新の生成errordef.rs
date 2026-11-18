@@ -37,7 +37,7 @@ impl MValueObject for UIテクスチャの更新の生成Error {}
 
 impl UIテクスチャの更新の生成Error {
     // 鏡像が返した書き込みの失敗に、失敗した画像の識別子を足して、公開する誤りにする。
-    pub(super) fn from部分更新の書き込みError(識別子: blitz_render::UIテクスチャID, 原因: 部分更新の書き込みError) -> Self {
+    pub(super) fn from部分更新の書き込みerror(識別子: blitz_render::UIテクスチャID, 原因: 部分更新の書き込みError) -> Self {
         match 原因 {
             部分更新の書き込みError::画像の外へはみ出す { 位置, 部分の寸法, 元の寸法 } => Self::元の画像の外へはみ出す部分更新 { 識別子, 位置, 部分の寸法, 元の寸法 },
         }
