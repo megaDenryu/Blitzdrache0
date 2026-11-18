@@ -14,9 +14,7 @@ use crate::vulkan::材質資源表::テクスチャ表レイアウト容量;
 use crate::vulkan::点光源の影の立方体配列::点光源の影の立方体配列;
 
 impl 共有資源 {
-    pub(in crate::renderer::generate) fn try_new(
-        転送係: ステージング経由の転送係<'_>, 表容量: テクスチャ表レイアウト容量, 照明束縛: 照明束縛レイアウト
-    ) -> Result<Self, レンダラーError> {
+    pub(in crate::renderer::generate) fn try_new(転送係: ステージング経由の転送係<'_>, 表容量: テクスチャ表レイアウト容量, 照明束縛: 照明束縛レイアウト) -> Result<Self, レンダラーError> {
         let 確保係 = 転送係.確保係();
         let device = 確保係.論理デバイス();
         let 点光源の影 = 点光源の影の立方体配列::try_new(確保係)?;

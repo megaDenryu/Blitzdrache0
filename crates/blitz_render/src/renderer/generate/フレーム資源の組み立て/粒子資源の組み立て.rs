@@ -14,13 +14,7 @@ impl 生成要求<'_> {
     /// 生成要求が粒子のシェーダーと素材の両方を持つときだけ作る。両方とも無いなら`None`を返す。
     pub(super) fn try_to粒子リソース(&self, 転送係: ステージング経由の転送係<'_>, シーンカラー形式: vk::Format) -> Result<Option<vulkan::particles::粒子リソース>, レンダラーError> {
         match (self.シェーダー.粒子.as_ref(), self.粒子素材) {
-            (Some(シェーダー), Some(素材)) => Ok(Some(vulkan::particles::粒子リソース::try_new(
-                転送係,
-                シーンカラー形式,
-                深度形式,
-                シェーダー,
-                素材,
-            )?)),
+            (Some(シェーダー), Some(素材)) => Ok(Some(vulkan::particles::粒子リソース::try_new(転送係, シーンカラー形式, 深度形式, シェーダー, 素材)?)),
             (None, None) => Ok(None),
             (Some(_), None) | (None, Some(_)) => Err(crate::error::生成要求不一致Error::粒子入力不一致.into()),
         }

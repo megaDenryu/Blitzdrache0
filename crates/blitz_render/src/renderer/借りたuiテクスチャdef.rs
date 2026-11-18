@@ -13,7 +13,7 @@ use crate::vulkan::ui::UIリソース;
 /// 開発用UIテクスチャを登録・部分の書き換え・削除する間だけ、レンダラーの要るフィールドだけを借りた値。
 pub struct 借りたUIテクスチャ<'a> {
     pub(in crate::renderer) 装置と転送環境: 装置と転送環境<'a>, // テクスチャを作り、画素を写す転送係を作る
-    pub(in crate::renderer) uiリソース: &'a mut UIリソース, // 開発用UI(egui)の描画資源(判断33・34)
+    pub(in crate::renderer) uiリソース: &'a mut UIリソース,     // 開発用UI(egui)の描画資源(判断33・34)
 }
 
 impl 借りたUIテクスチャ<'_> {

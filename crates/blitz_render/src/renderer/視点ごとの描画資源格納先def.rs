@@ -11,8 +11,8 @@ use crate::error::視点ごとの描画資源Error;
 use crate::extent::{シーンを描く矩形, 確保した中間画像の扱い};
 use crate::renderer::一フレームの描画::描くウインドウdef::取得したウインドウ;
 use crate::renderer::描画段階資源def::描画段階資源;
-use crate::renderer::視点ごとの描画資源def::束の可視ID列;
 use crate::renderer::装置と転送環境def::装置と転送環境;
+use crate::renderer::視点ごとの描画資源def::束の可視ID列;
 use crate::renderer::視点ごとの描画資源の表def::{
     描き方ごとの確かめた位置, 描き方ごとの視点の資源, 確かめた視点の位置, 視点ごとの描画資源の生成材料, 視点ごとの描画資源の番号, 視点ごとの描画資源の表, 視点の破棄待ち, 資源を持つ描き方
 };
