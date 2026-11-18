@@ -13,7 +13,7 @@ impl 検証層の観測 {
     pub(in super::super) fn try_parse報告の行(行: &報告の行) -> Result<Self, 検収Error> {
         Ok(Self {
             検証層の状況: 行.try_等号で結ばれた文字列("状況")?,
-            検証件数: 行.try_等号で結ばれた数("件数")?,
+            検証件数: 行.try_parse等号で結ばれた語("件数")?,
         })
     }
 

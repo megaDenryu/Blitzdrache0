@@ -13,14 +13,14 @@ use crate::報告の見出しdef::報告の見出し;
 const 項なしを表す文字列: &str = "なし";
 
 impl 報告の行 {
-    pub fn try_見出しに続く添字順の数一覧<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収Error> {
+    pub fn try_parse見出しに続く添字順の数list<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収Error> {
         let 本文 = 見出し.見出しに続く本文(self.原文());
         if 本文 == 項なしを表す文字列 {
             return Ok(Vec::new());
         }
         let mut 一覧 = Vec::new();
         for 項 in 本文.split_whitespace() {
-            let (添字, 値) = self.try_項を添字と値へ分ける(見出し, 項)?;
+            let (添字, 値) = self.try_parse項(見出し, 項)?;
             if 一覧.len() != 添字 {
                 return Err(self.検収エラーにする(報告の読み取りError::見出しに続く添字が0から昇順に並んでいない {
                     見出し: 見出し.clone(),
@@ -32,7 +32,7 @@ impl 報告の行 {
         Ok(一覧)
     }
 
-    fn try_項を添字と値へ分ける<数: std::str::FromStr>(&self, 見出し: &報告の見出し, 項: &str) -> Result<(usize, 数), 検収Error> {
+    fn try_parse項<数: std::str::FromStr>(&self, 見出し: &報告の見出し, 項: &str) -> Result<(usize, 数), 検収Error> {
         let 形式違いのエラー = || {
             self.検収エラーにする(報告の読み取りError::見出しに続く項が添字と値の対でない {
                 見出し: 見出し.clone(), 項: 項.to_string()

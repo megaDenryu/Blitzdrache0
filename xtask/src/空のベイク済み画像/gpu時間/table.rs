@@ -18,7 +18,7 @@ pub(super) fn try_読む(報告: &終了時報告) -> Result<Vec<(String, f64)>,
             continue;
         };
         let 鍵 = 報告の行の鍵::from組み立てた文字列(format!("{名前}:"));
-        表.push((名前.to_string(), 行.try_鍵に結ばれた数(&鍵, 鍵に値が結ばれる形::次の語が値である)?));
+        表.push((名前.to_string(), 行.try_parse鍵に結ばれた語(&鍵, 鍵に値が結ばれる形::次の語が値である)?));
     }
     Ok(表)
 }

@@ -55,8 +55,8 @@ impl 終了時報告 {
     }
 
     /// 「見出し: 0=9 1=6」の形で見出しに続く、添字順に並ぶ数の一覧。
-    pub fn try_見出しに続く添字順の数一覧<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収Error> {
-        self.try_見出しの1行(見出し)?.try_見出しに続く添字順の数一覧(見出し)
+    pub fn try_parse見出しに続く添字順の数list<数: std::str::FromStr>(&self, 見出し: &報告の見出し) -> Result<Vec<数>, 検収Error> {
+        self.try_見出しの1行(見出し)?.try_parse見出しに続く添字順の数list(見出し)
     }
 
     /// 見出しに続く本文。数でも添字の並びでもない形で並ぶ値を読む工程がこの口を通る。
