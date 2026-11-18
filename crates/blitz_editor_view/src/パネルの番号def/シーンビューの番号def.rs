@@ -24,9 +24,9 @@ impl シーンビューの番号 {
     }
 
     /// 使っている番号のどれとも重ならない、いちばん小さい番号。
-    pub fn find最初の空いた番号(使っている番号: &[Self]) -> Self {
+    pub fn find最初の空いた番号(使っている番号list: &[Self]) -> Self {
         let mut 番号 = Self::最初の番号;
-        while 使っている番号.contains(&番号) {
+        while 使っている番号list.contains(&番号) {
             番号 = 番号.次の番号();
         }
         番号
