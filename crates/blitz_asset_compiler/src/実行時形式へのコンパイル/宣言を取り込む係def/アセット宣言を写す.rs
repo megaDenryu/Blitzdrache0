@@ -25,7 +25,7 @@ impl 宣言を取り込む係<'_> {
             };
             let id = アセットID::try_new(定義.名前).map_err(|誤り| 誤り.to_string())?;
             self.コンパイル時カタログ.登録する(id.clone(), ソースのファイル);
-            if 定義.実行時へ焼く {
+            if 定義.実行時へ焼くか {
                 self.対象list
                     .push(コンパイル対象::try_new(id, 原点チャンク, 定義.種別, self.出力ルート, 台帳での扱いKind::毎回焼く).map_err(|誤り| 誤り.to_string())?);
             }
@@ -39,7 +39,7 @@ impl 宣言を取り込む係<'_> {
         if ソースのファイル.在るか() {
             return Ok(Some(ソースのファイル));
         }
-        if 定義.必須 {
+        if 定義.必須か {
             return Err(format!("必須ソースアセットが存在しない: {ソースのファイル}"));
         }
         println!("[compile_assets] 未取得のためスキップ: {ソースのファイル}");

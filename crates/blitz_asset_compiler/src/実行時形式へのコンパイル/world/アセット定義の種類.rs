@@ -9,8 +9,8 @@ pub(super) fn 必須定義(名前: &'static str, ソース: 宣言したソー�
     アセット定義 {
         名前,
         ソース,
-        必須: true,
-        実行時へ焼く: true,
+        必須か: true,
+        実行時へ焼くか: true,
         種別,
     }
 }
@@ -21,8 +21,8 @@ pub(super) fn ソース専用定義(名前: &'static str, ソース: 宣言し�
     アセット定義 {
         名前,
         ソース,
-        必須: true,
-        実行時へ焼く: false,
+        必須か: true,
+        実行時へ焼くか: false,
         種別: ソースKind::Gltfシーン,
     }
 }
@@ -32,8 +32,8 @@ pub(super) fn 任意定義(名前: &'static str, ソース: 宣言したソー�
     アセット定義 {
         名前,
         ソース,
-        必須: false,
-        実行時へ焼く: true,
+        必須か: false,
+        実行時へ焼くか: true,
         種別: ソースKind::Gltfシーン,
     }
 }
