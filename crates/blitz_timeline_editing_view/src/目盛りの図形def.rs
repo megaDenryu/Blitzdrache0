@@ -36,7 +36,7 @@ impl 目盛りList {
     pub(crate) fn from図の欄の時間軸(欄: &図の欄の時間軸) -> Self {
         let 視点 = 欄.視点();
         let 刻み幅 = 刻み幅の候補.iter().copied().find(|刻み| *刻み * 視点.毎秒の画素() >= 目盛りの最小の間隔.倍精度の小数にする()).unwrap_or(最大の刻み幅);
-        let 左端 = 視点.左端の秒();
+        let 左端 = 視点.左端の時刻の秒数();
         let 右端 = to秒の小数(欄.右端の時刻());
         let mut 目盛りlist = Vec::new();
         let mut 秒 = (左端 / 刻み幅).ceil() * 刻み幅;
