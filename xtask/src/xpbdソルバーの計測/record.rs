@@ -70,7 +70,7 @@ pub(super) struct 区間の分布 {
 }
 
 impl 区間の分布 {
-    pub(super) fn to標本数usize(self) -> usize {
+    pub(super) fn 標本数を数へ(self) -> usize {
         usize::try_from(self.標本数).unwrap_or(usize::MAX)
     }
 }
