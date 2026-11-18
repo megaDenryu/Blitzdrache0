@@ -13,8 +13,8 @@ pub(super) enum 粒子の素材の指定 {
 }
 
 impl 粒子の素材の指定 {
-    /// 使う粒子の素材。使わないなら無い。指定していなければ、指定し忘れとして返す。
-    pub(super) fn try_使う粒子の素材(self) -> Result<Option<粒子素材>, 生成要求不一致Error> {
+    /// 使う粒子の素材を取り出す。使わない指定なら`None`を返し、指定していなければ指定し忘れとしてエラーを返す。
+    pub(super) fn try_into粒子の素材(self) -> Result<Option<粒子素材>, 生成要求不一致Error> {
         match self {
             Self::未指定 => Err(生成要求不一致Error::粒子の素材を指定していない),
             Self::使わない => Ok(None),

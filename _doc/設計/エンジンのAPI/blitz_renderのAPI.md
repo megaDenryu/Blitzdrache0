@@ -168,7 +168,7 @@
 - `try_位置の不変装飾を付ける` は、位置の宣言の直後へ不変の装飾を1本追加し、既に装飾があれば同じ命令列を返す。語の並びとして読めない入力、識別用の先頭値の不一致、位置の宣言の欠落は、それぞれ型付きのエラーになる。
 - `try_setシェーダー` は、契約に合うシーン描画のシェーダーを差し替える。パイプラインの構築に失敗すると旧表を残し、成功すると全視点の時間再構成の履歴を無効にする。
 
-根拠: `crates/blitz_render/src/renderer/出どころを名指したレンダラーdef/残る線の集まりの出し入れ.rs`・`crates/blitz_render/src/renderer/借りたuiテクスチャdef.rs`・`crates/blitz_render/src/フレーム描画入力def/重ね描きの入力.rs`・`crates/blitz_render/src/renderer/出どころを名指したレンダラーdef.rs`・`crates/blitz_render/src/renderer/描画段階資源def/重ね描きの共有の資源def.rs`・`crates/blitz_render/src/vulkan/重ね描き/残る線の集まりdef.rs`・`crates/blitz_render/src/残る線の集まりの番号def.rs`・`crates/blitz_render/src/error/重ね描きの失敗.rs`・`crates/blitz_render/src/シェーダーの組.rs`。
+根拠: `crates/blitz_render/src/renderer/出どころを名指したレンダラーdef/残る線の集まりの出し入れ.rs`・`crates/blitz_render/src/renderer/借りたuiテクスチャdef.rs`・`crates/blitz_render/src/フレーム描画入力def/重ね描きの入力.rs`・`crates/blitz_render/src/renderer/出どころを名指したレンダラーdef.rs`・`crates/blitz_render/src/renderer/描画段階資源def/重ね描きの共有の資源def.rs`・`crates/blitz_render/src/vulkan/重ね描き/残る線の集まりdef.rs`・`crates/blitz_render/src/残る線の集まりの番号def.rs`・`crates/blitz_render/src/error/重ね描きerror.rs`・`crates/blitz_render/src/シェーダーの組.rs`。
 
 ## 11. ウインドウ・視点・フレーム
 
