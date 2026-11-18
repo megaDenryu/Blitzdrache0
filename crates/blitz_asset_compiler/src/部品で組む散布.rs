@@ -13,8 +13,8 @@
 
 #[path = "部品で組む散布/error.rs"]
 mod error;
-#[path = "部品で組む散布/部品ごとの群Listdef.rs"]
-mod 部品ごとの群Listdef;
+#[path = "部品で組む散布/部品ごとの群listdef.rs"]
+mod 部品ごとの群listdef;
 #[path = "部品で組む散布/部品で組む散布の展開係def.rs"]
 mod 部品で組む散布の展開係def;
 
@@ -28,7 +28,7 @@ use crate::組み立て中のシーンdef::組み立て中のシーン;
 use crate::置いた個体の数def::散らした種類の名前;
 
 pub use error::部品で組んだ散布のコンパイルError;
-pub(crate) use 部品ごとの群Listdef::部品ごとの群List;
+pub(crate) use 部品ごとの群listdef::部品ごとの群List;
 use 部品で組む散布の展開係def::部品で組む散布の展開係;
 
 /// 散らして展開し終えた1つの種。置く係が集約の部品の種類数ぶんの描画対象番号を配って群にする。
