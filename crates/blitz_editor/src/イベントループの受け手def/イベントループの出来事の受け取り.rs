@@ -9,6 +9,7 @@ use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
 
 use super::イベントループの受け手;
+use super::ウィンドウと選び方def::ウィンドウと選び方;
 use crate::エディターの利用者の出来事def::エディターの利用者の出来事;
 use crate::書き換えのために借りた開いているファイルの管理def::書き換えのために借りた開いているファイルの管理;
 
@@ -58,7 +59,7 @@ impl ApplicationHandler<エディターの利用者の出来事> for イベン�
             }
             // 別のプロセスの頼みで、最小化を解いてから前に出す。エディターが開いていない間(開く前・閉じた後・画面なしの起動)は、前に出すウインドウが無いため何もしない。
             エディターの利用者の出来事::前に出すよう頼まれた => {
-                if let Some(Some(エディター)) = self.ウィンドウと選び方.as_mut().map(|組| 組.ウィンドウmut().開いているエディターmut()) {
+                if let Some(Some(エディター)) = self.ウィンドウと選び方.as_mut().map(ウィンドウと選び方::開いているエディターmut) {
                     エディター.メインのウインドウを前に出す();
                 }
             }
