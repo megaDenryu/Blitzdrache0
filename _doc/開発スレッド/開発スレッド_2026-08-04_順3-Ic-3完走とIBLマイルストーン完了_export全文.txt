@@ -312,7 +312,7 @@
       crates/blitz_render/src/vulkan/pipeline_ledger/reload.rs
       crates/blitz_render/s…)
   ⎿  commit 4d04d8d6a6d2f2ff754f38fc5b6b98a584c100cf
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Mon Aug 3 23:24:43 2026 +0900
      … +234 lines (ctrl+o to expand)
 
@@ -320,7 +320,7 @@
       crates/blitz_app/src/cli/verification_plan.rs
       crates/blitz_app/src/smoke/verification_plan.rs crate…)
   ⎿  commit 4d04d8d6a6d2f2ff754f38fc5b6b98a584c100cf
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Mon Aug 3 23:24:43 2026 +0900
      … +217 lines (ctrl+o to expand)
 
@@ -1856,7 +1856,7 @@ completed (exit code 0)
 ● Bash(git show 8268ed2 --stat | head -8 && grep -rn "3つの扉" _doc/計画/*.md |
       head -5)
   ⎿  commit 8268ed2e16006978d0bd3931c06a6f24365eb9c5
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Sun Aug 2 01:09:17 2026 +0900
      … +15 lines (ctrl+o to expand)
 

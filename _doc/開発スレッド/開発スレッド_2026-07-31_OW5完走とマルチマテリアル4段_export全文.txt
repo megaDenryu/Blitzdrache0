@@ -61,7 +61,7 @@
 ● PowerShell(git show --stat 91bb66d | Select-Object -First 20; git show --stat
             78fb55d | Select-Object -First 8)
   ⎿  commit 91bb66d8b34147c8fe3c800f2bb0c71c2a634572
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Fri Jul 31 09:12:00 2026 +0900
      … +30 lines (ctrl+o to expand)
 
@@ -275,7 +275,7 @@ stream ended
 
 ● PowerShell(git show 1d033b2 --stat | Select-Object -First 30)
   ⎿  commit 1d033b23d2f6f497964851c32a628157ef9f26bf
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Fri Jul 31 09:48:53 2026 +0900
      … +29 lines (ctrl+o to expand)
 

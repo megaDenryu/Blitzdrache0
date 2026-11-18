@@ -268,7 +268,7 @@
 
 ● Bash(git show f28727c --stat && git show f28727c | head -120)
   ⎿  commit f28727c042ad6a53701308bfaa71071dbcbd19f1
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Sat Aug 8 07:05:13 2026 +0900
      … +87 lines (ctrl+o to expand)
 
@@ -823,7 +823,7 @@
       \03cf975b-668a-4587-8688-a812a7ebdb a0\tasks\bwysqwdx4.output"
       2>/dev/null; git show 95…)
   ⎿  commit 95fcd4fb568727361457c2a84673ad0149ae1db7
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Sat Aug 8 08:07:44 2026 +0900
      … +118 lines (ctrl+o to expand)
 
@@ -967,7 +967,7 @@
 ● Bash(git show 70d0397 -- "crates/blitz_engine/src/lib.rs" && wc -l
       crates/blitz_engine/src/lib.rs)
   ⎿  commit 70d0397d0ed4cae738e5906e5120b89f68e11f4c
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Sat Aug 8 08:38:35 2026 +0900
      … +36 lines (ctrl+o to expand)
 
@@ -1899,7 +1899,7 @@
       xtask/src/terrain_visual/run.rs | head -40)
   ⎿  [xtask] 検証列すべて成功
      commit e08cd61cebe58b9ee0a35483d68b20cfe5ece647
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      … +38 lines (ctrl+o to expand)
 
 ● diffは契約適合、verify全緑です。レビュー員へ最終確認を出します。

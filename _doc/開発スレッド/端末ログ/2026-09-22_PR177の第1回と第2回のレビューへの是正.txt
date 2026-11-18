@@ -63,7 +63,7 @@
 ● Bash(cd "~/ripository/megaDenryu/Blitzdrache0" && git show
       --stat d0d389f5)
   ⎿  commit d0d389f568b89db2e1dd820157b2c6e9a6b6bacd
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Tue Sep 22 05:28:05 2026 +0900
      … +19 lines (ctrl+o to expand)
 

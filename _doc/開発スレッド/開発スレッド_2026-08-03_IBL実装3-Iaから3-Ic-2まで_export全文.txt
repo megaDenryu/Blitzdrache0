@@ -139,7 +139,7 @@
       crates/blitz_render/src/atmosphere/supply/radiance_scale.rs
       crates/blitz_render/sr…)
   ⎿  commit 947566cbd31558a0d8bf0c34a38594df215acf2c
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Mon Aug 3 14:28:56 2026 +0900
      … +201 lines (ctrl+o to expand)
 
@@ -157,7 +157,7 @@ completed (exit code 0)
       crates/blitz_render/src/atmosphere/mapping/cube_face_mapping.rs
       crates/blitz_render/…)
   ⎿  commit 947566cbd31558a0d8bf0c34a38594df215acf2c
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Mon Aug 3 14:28:56 2026 +0900
      … +247 lines (ctrl+o to expand)
 

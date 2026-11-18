@@ -989,7 +989,7 @@
       crates/blitz_game/src/horizontal_unit_vector.rs
       crates/blitz_game/src/stage_transition.rs |…)
   ⎿  commit 1b3dfe1190c2d3ea3e6ea237af6aa0ebd126cd71
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Fri Aug 28 04:29:11 2026 +0900
      … +125 lines (ctrl+o to expand)
 ● 差分は健全です。親として検証を再実行します。
@@ -1178,7 +1178,7 @@
       crates/blitz_collision/src/height_field/cell_corner_heights.rs
       xtask/src/conform/de…)
   ⎿  commit 7879392cdd1f2e56c81e047e73982fb57a6866ca
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Fri Aug 28 04:43:05 2026 +0900
      … +147 lines (ctrl+o to expand)
   ⎿  Found 28 new diagnostic issues in 6 files (ctrl+o to expand)
