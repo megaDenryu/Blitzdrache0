@@ -4,7 +4,7 @@
 use super::super::任意入力の材料::フレームに1回の任意入力の材料;
 use super::super::完全な描き方で描く映し方def::完全な描き方の視点の入力def::完全な描き方の視点の入力;
 use super::super::視点ごとの描画資源def::{簡単な描き方の視点ごとの描画資源, 視点ごとの描画資源};
-use super::フレームに1回の材料::フレーム共有材料;
+use super::フレームに1回の材料の出どころdef::フレーム共有材料;
 use super::命令を積む材料が読む資源def::命令を積む材料が読む資源;
 use crate::vulkan::frame::record::簡単な描き方の視点の命令を積む材料def::簡単な描き方の描画対象;
 use crate::vulkan::frame::record::簡単な陰影の共有セット束縛def::簡単な陰影の共有セット束縛;

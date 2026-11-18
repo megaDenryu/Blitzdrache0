@@ -9,19 +9,19 @@ use crate::フレーム描画入力def::フレーム描画入力;
 #[derive(Clone, Copy)]
 pub(in crate::renderer) struct 入力と取得したウインドウ<'b, 'a> {
     入力: &'b フレーム描画入力<'a>,
-    取得一覧: &'b [取得したウインドウ],
+    取得したウインドウlist: &'b [取得したウインドウ],
 }
 
 impl<'b, 'a> 入力と取得したウインドウ<'b, 'a> {
-    pub(in crate::renderer) fn from入力と取得一覧(入力: &'b フレーム描画入力<'a>, 取得一覧: &'b [取得したウインドウ]) -> Self {
-        Self { 入力, 取得一覧 }
+    pub(in crate::renderer) fn from入力と取得したウインドウlist(入力: &'b フレーム描画入力<'a>, 取得したウインドウlist: &'b [取得したウインドウ]) -> Self {
+        Self { 入力, 取得したウインドウlist }
     }
 
     pub(in crate::renderer) fn 入力(&self) -> &'b フレーム描画入力<'a> {
         self.入力
     }
 
-    pub(in crate::renderer) fn 取得一覧(&self) -> &'b [取得したウインドウ] {
-        self.取得一覧
+    pub(in crate::renderer) fn 取得したウインドウlist(&self) -> &'b [取得したウインドウ] {
+        self.取得したウインドウlist
     }
 }

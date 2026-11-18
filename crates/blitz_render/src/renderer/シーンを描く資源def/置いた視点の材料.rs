@@ -10,7 +10,7 @@ use super::super::一フレームの描画::描くウインドウdef::{iter描�
 use super::super::完全な描き方で描く映し方def::完全な描き方で描く映し方;
 use super::super::描画の計測def::CPU区間時計;
 use super::super::視点ごとの描画資源の表def::資源を持つ描き方;
-use super::フレームで共有する書き込み::フレームで共有する値;
+use super::フレームで共有する値def::フレームで共有する値;
 use super::描き方に依らない視点の資源def::描き方に依らない視点の資源;
 use super::描く視点の材料集めdef::描く視点の材料集め;
 use super::置いた視点の材料def::置いた視点の材料;

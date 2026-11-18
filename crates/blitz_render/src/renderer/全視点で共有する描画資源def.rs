@@ -10,7 +10,7 @@
 use crate::draw_bundle_id::描画束の出どころID;
 use crate::error::{レンダラーError, 重ね描きError};
 use crate::renderer::シェーダー定数の書き込み::視点のシェーダー定数の書き込み方;
-use crate::renderer::シーンを描く資源def::フレームで共有する書き込み::フレームで共有する値;
+use crate::renderer::シーンを描く資源def::フレームで共有する値def::フレームで共有する値;
 use crate::renderer::一フレームの描画::描くウインドウdef::描くウインドウ;
 use crate::renderer::任意入力の材料::フレームに1回の任意入力の材料;
 use crate::renderer::描画の計測def::CPU区間時計;
