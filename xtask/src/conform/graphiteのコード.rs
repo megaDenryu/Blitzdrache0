@@ -19,8 +19,8 @@ mod マクロの本体;
 mod 対象外にした生成物の報告;
 #[path = "graphiteのコード/手書きの宣言.rs"]
 mod 手書きの宣言;
-#[path = "graphiteのコード/生成物の一覧.rs"]
-mod 生成物の一覧;
+#[path = "graphiteのコード/生成物の振り分け.rs"]
+mod 生成物の振り分け;
 #[path = "graphiteのコード/生成物の取り込み.rs"]
 mod 生成物の取り込み;
 #[path = "graphiteのコード/生成物の見出し.rs"]
@@ -28,4 +28,4 @@ mod 生成物の見出し;
 
 pub use マクロの本体::Graphiteのマクロの本体の行;
 pub use 対象外にした生成物の報告::対象外にした生成物;
-pub use 生成物の一覧::Graphiteの生成物の一覧;
+pub use 生成物の振り分け::Graphiteの生成物の振り分け;
