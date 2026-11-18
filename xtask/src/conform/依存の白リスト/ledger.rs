@@ -118,11 +118,11 @@ pub(super) const 白リスト: [(&str, &[&str]); 49] = [
     ),
     ("blitz_terrain_bake", &["blitz_collision", "blitz_engine", "blitz_math", "thiserror"]), // 地形の焼き。ファイルも安定IDもコンパイル係も知らない
     ("blitz_render", &["arrayvec", "ash", "ash-window", "raw-window-handle", "glam", "thiserror", "blitz_math", "blitz_design"]), // blitz_design は変わらない値の型に設計解釈マーカーを付けるため
-    ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]),    // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
-    ("blitz_ecs", &["thiserror"]),                                                     // 個体群の基盤。具体ゲームも物理も描画も知らない
-    ("blitz_game", &["blitz_design", "blitz_math"]),                                   // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
-    ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),          // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
-    ("blitz_editor_core", &["blitz_file", "blitz_design", "blitz_math", "thiserror"]), // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない。座標軸と幾何の型のため(任務B のギズモの共有)
+    ("blitz_sim", &["blitz_collision", "blitz_design", "blitz_math", "thiserror"]),          // 判断51: 手法の数学のみ。接触点集合を読むためだけにblitz_collisionを許す
+    ("blitz_ecs", &["thiserror"]),                                                           // 個体群の基盤。具体ゲームも物理も描画も知らない
+    ("blitz_game", &["blitz_design", "blitz_math"]),                                         // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
+    ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),                // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
+    ("blitz_editor_core", &["blitz_file", "blitz_design", "blitz_math", "thiserror"]),       // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない。座標軸と幾何の型のため(任務B のギズモの共有)
     ("blitz_form_version_json", &["blitz_design", "blitz_editor_core", "serde", "serde_json"]), // 保存の形のバージョンの組を JSON で読み書きする規則(層3の上。層5の核と層6が使う)
     ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面フォルダーを配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
@@ -131,9 +131,9 @@ pub(super) const 白リスト: [(&str, &[&str]); 49] = [
         "blitz_chunk_editing_export",
         &["blitz_asset_compiler", "blitz_chunk_editing_core", "blitz_design", "blitz_engine", "blitz_file", "blitz_math", "thiserror"],
     ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へ焼く。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)
-    ("blitz_story_editing_core", &["blitz_design", "blitz_editor_core", "ron", "serde", "thiserror"]),                                            // 物語編集の道具のコア(層5)。blitz_design は型に設計解釈マーカーを付けるため。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
+    ("blitz_story_editing_core", &["blitz_design", "blitz_editor_core", "ron", "serde", "thiserror"]), // 物語編集の道具のコア(層5)。blitz_design は型に設計解釈マーカーを付けるため。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
-    ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "serde", "serde_json", "thiserror"]),                      // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
+    ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "serde", "serde_json", "thiserror"]), // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
     ("blitz_model_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_math", "serde", "serde_json", "thiserror"]), // モデル編集の道具のコア(層5)。画面もゲームも知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`)
@@ -301,7 +301,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 49] = [
             "blitz_editor_view",
             "blitz_editor_web_core", // 要求の受け手・起動の印・登録簿を作る
             "blitz_engine",
-            "blitz_engine_shared",   // feature 試遊のときだけ入る任意の依存。ゲームのDLLと同じエンジンの共有DLLを読み込む側のリンクに使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
+            "blitz_engine_shared", // feature 試遊のときだけ入る任意の依存。ゲームのDLLと同じエンジンの共有DLLを読み込む側のリンクに使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_form_version_json",
             "blitz_game_dll_loader", // feature 試遊のときだけ入る任意の依存。ゲームのDLLを読み込む(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_game_host",       // feature 試遊のときだけ入る任意の依存。再生のホストの部品(入力の確定・ゲーム画面の板の描画)を使う(参照: `_doc/設計/試遊のホストの部品の実装の設計.md` の2節)
