@@ -24,8 +24,6 @@ pub(crate) mod シェーダー定数の書き込み;
 mod シーンの側def;
 #[path = "renderer/シーンの側に依らない1フレームの描画.rs"]
 mod シーンの側に依らない1フレームの描画;
-#[path = "renderer/シーンの側へ貸す装置def.rs"]
-mod シーンの側へ貸す装置def;
 #[path = "renderer/シーンの描画寸法の中間画像def.rs"]
 mod シーンの描画寸法の中間画像def;
 #[path = "renderer/シーンを描く資源def.rs"]
@@ -72,6 +70,8 @@ mod 提示資源;
 mod 検収用注入レンダラーdef;
 #[path = "renderer/検収用読み戻しレンダラーdef.rs"]
 mod 検収用読み戻しレンダラーdef;
+#[path = "renderer/装置と転送環境def.rs"]
+mod 装置と転送環境def;
 #[path = "renderer/視点ごとの描画資源def.rs"]
 mod 視点ごとの描画資源def;
 #[path = "renderer/視点ごとの描画資源の表def.rs"]
