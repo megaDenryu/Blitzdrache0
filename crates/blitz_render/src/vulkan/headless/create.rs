@@ -13,7 +13,7 @@ use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
 use crate::検証カウンタdef::検証カウンタ;
 
-/// インスタンスから作る論理デバイス側の一式。生成の途中で失敗したときにインスタンスを別に片付けられるよう、
+/// インスタンスから作る論理デバイス側の組。生成の途中で失敗したときにインスタンスを別に片付けられるよう、
 /// インスタンスとは別の組で返す。
 struct デバイスの生成結果 {
     physical_device: vk::PhysicalDevice,
@@ -31,21 +31,21 @@ impl ウィンドウなし実行GPU環境 {
         let 検証カウンタ = 検証カウンタ::new();
         let 検証 = validation::検証つきインスタンス::try_new(&entry, &検証カウンタ)?;
         match デバイスの生成結果::try_fromインスタンス(&検証.instance) {
-            Ok(一式) => Ok(Self {
+            Ok(生成結果) => Ok(Self {
                 entry,
                 検証,
                 検証カウンタ,
-                physical_device: 一式.physical_device,
-                メモリプロパティ: 一式.メモリプロパティ,
-                device: 一式.device,
-                queue: 一式.queue,
-                キューファミリ添字: 一式.キューファミリ添字,
-                command_pool: 一式.command_pool,
+                physical_device: 生成結果.physical_device,
+                メモリプロパティ: 生成結果.メモリプロパティ,
+                device: 生成結果.device,
+                queue: 生成結果.queue,
+                キューファミリ添字: 生成結果.キューファミリ添字,
+                command_pool: 生成結果.command_pool,
                 未送信のコマンドバッファ数: 未送信のコマンドバッファ数::default(),
             }),
-            Err(誤り) => {
+            Err(エラー) => {
                 検証.破棄する();
-                Err(誤り)
+                Err(エラー)
             }
         }
     }
@@ -61,10 +61,10 @@ impl デバイスの生成結果 {
         // 安全性: deviceは直前に生成済みで、キューファミリ添字は選定済みの正当な値。
         let command_pool = match unsafe { device.create_command_pool(&プール生成情報, None) } {
             Ok(pool) => pool,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: deviceはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_device(None) };
-                return Err(誤り.into());
+                return Err(エラー.into());
             }
         };
         Ok(Self {

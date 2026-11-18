@@ -104,7 +104,7 @@ impl 重ね描きの共有の資源 {
         self.線の集まりmap.update破棄待ち(device);
     }
 
-    /// 外した集まりを全て破棄する。前提: 呼び手はGPUの全作業の完了を待った。
+    /// 外した集まりを全て破棄する。前提: GPUの全作業の完了を待ってから呼ぶ。
     pub(in crate::renderer) fn 破棄待ちを全て破棄する(&mut self, device: &GPUデバイス) {
         self.線の集まりmap.破棄待ちを全て破棄する(device);
     }

@@ -18,9 +18,9 @@ impl GPU資源の確保係<'_> {
     pub(crate) fn try_ホスト可視バッファを確保して書き込む(&self, データ: &[u8], 用途: vk::BufferUsageFlags) -> Result<専用メモリ付きバッファ, レンダラーError> {
         let バイト数 = u64::try_from(データ.len()).unwrap_or_else(|_| panic!("バッファサイズがu64に収まらない"));
         let 確保済み = self.try_バッファを作って専用メモリを結び付ける(バイト数, 用途, メモリ区分::ホスト可視, GPUメモリ用途::ホストバッファ)?;
-        if let Err(誤り) = 確保済み.try_ホスト可視の中身を書き換える(self.device, データ) {
+        if let Err(エラー) = 確保済み.try_ホスト可視メモリの中身を書き換える(self.device, データ) {
             確保済み.破棄する(self.device);
-            return Err(誤り);
+            return Err(エラー);
         }
         Ok(確保済み)
     }
