@@ -16,7 +16,7 @@ impl MValueObject for 縦のずれ {}
 
 impl 縦のずれ {
     /// 映し始めるトラックの位置(0から数える)。トラックの数を超えていることがある(トラックが消えた直後など)ため、映す側がトラックの数に収める。
-    pub(crate) fn 最初のトラック(&self) -> usize {
+    pub(crate) fn 映し始めるトラック(&self) -> usize {
         self.映し始めるトラック
     }
 
