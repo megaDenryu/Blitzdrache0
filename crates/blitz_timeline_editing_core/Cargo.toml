@@ -6,11 +6,12 @@ version.workspace = true
 [lints]
 workspace = true
 
-# タイムライン編集の道具のコア(層5のうち画面を持たない側)。タイムラインの形(blitz_timeline)と層3のコアと、保存の形の serde と serde_json と、thiserror だけを知る。
+# タイムライン編集の道具のコア(層5のうち画面を持たない側)。タイムラインの形(blitz_timeline)と層3のコアと、保存の形のバージョンの JSON のクレート(blitz_form_version_json)と、保存の形の serde と serde_json と、thiserror だけを知る。
 # 参照: _doc/設計/演出のタイムラインの実装の設計.md の「層と持ち主」「判断9」
 [dependencies]
 blitz_design = { path = "../blitz_design" }
 blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_form_version_json = { path = "../blitz_form_version_json" }
 blitz_timeline = { path = "../blitz_timeline" }
 serde = { workspace = true }
 serde_json = { workspace = true }

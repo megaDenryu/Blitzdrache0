@@ -2,8 +2,8 @@
 
 use super::登録したプロジェクトlistdef::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError, 最後に開いた時刻, 登録したプロジェクト};
-use crate::保存の形のバージョンつきの読み書きdef::{self, JSONの書き方};
 use blitz_editor_core::{リリースバージョンの番号, 絶対ディレクトリパス, 読み書きする保存の形のバージョン, 開発バージョンの番号};
+use blitz_form_version_json::JSONの書き方;
 use std::path::Path;
 
 /// 一覧が読み書きする保存の形のバージョン。
@@ -26,7 +26,7 @@ struct 行の保存の形 {
 
 impl 一覧の保存の形 {
     pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 一覧のreadError> {
-        保存の形のバージョンつきの読み書きdef::try_parse内容(読み書きするバージョン, 内容)
+        blitz_form_version_json::try_parse内容(読み書きするバージョン, 内容)
     }
 
     pub(super) fn try_into行(self) -> Result<登録したプロジェクトList, 一覧のreadError> {
@@ -58,6 +58,6 @@ impl 一覧の保存の形 {
     }
 
     pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
-        保存の形のバージョンつきの読み書きdef::to内容(読み書きするバージョン, self, JSONの書き方::整形)
+        blitz_form_version_json::to内容(読み書きするバージョン, self, JSONの書き方::整形)
     }
 }

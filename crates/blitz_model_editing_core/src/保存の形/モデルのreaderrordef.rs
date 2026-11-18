@@ -25,6 +25,12 @@ pub enum モデルのreadError {
 impl M不変Data for モデルのreadError {}
 impl MValueObject for モデルのreadError {}
 
+impl From<serde_json::Error> for モデルのreadError {
+    fn from(理由: serde_json::Error) -> Self {
+        Self::JSONとして読めない { 説明: 理由.to_string() }
+    }
+}
+
 impl 読めなかった理由の判定 for モデルのreadError {
     fn to読めなかった理由kind(&self) -> 読めなかった理由Kind {
         match self {

@@ -1,0 +1,17 @@
+//! 内容(JSON)から、組を先に確かめて本体を読む手続き。
+
+use blitz_editor_core::{保存の形のバージョンの確認Error, 読み書きする保存の形のバージョン};
+use serde::de::DeserializeOwned;
+
+use crate::組の欄def::組の欄;
+
+/// 内容(JSON)から、組を先に確かめて本体を読む。読み書きする組と違うなら、本体を読まずに組で断る。組の欄は本体の型にとって知らない欄であり、読み飛ばされる。
+pub fn try_parse内容<形, 失敗>(読み書きするバージョン: 読み書きする保存の形のバージョン, 内容: &[u8]) -> Result<形, 失敗>
+where
+    形: DeserializeOwned,
+    失敗: From<serde_json::Error> + From<保存の形のバージョンの確認Error>,
+{
+    let 読んだ組 = serde_json::from_slice::<組の欄>(内容)?.to保存の形のバージョン();
+    読み書きするバージョン.check読み込み可能(読んだ組)?;
+    Ok(serde_json::from_slice(内容)?)
+}
