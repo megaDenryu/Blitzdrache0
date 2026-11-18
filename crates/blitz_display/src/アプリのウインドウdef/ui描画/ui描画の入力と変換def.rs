@@ -8,7 +8,7 @@ use std::sync::Arc;
 use winit::event::WindowEvent;
 use winit::window::Window;
 
-use super::super::メインでないウインドウ::{メインでないビューポートの表, 入れ子の描画の図形, 表へ始めを知らせる画面};
+use super::super::メインでないウインドウ::{メインでないビューポートの表, 入れ子の描画の図形, 表へ実行の開始を知らせる画面};
 use super::super::画面の描画Error;
 
 // UI描画の入力と変換は、egui-winitが入力とOSへの出力に使うメインのウインドウの複製と、egui へ渡すメインのウインドウの位置と大きさの情報を保持する。UIテクスチャの更新をレンダラーへ反映するのは、レンダラーを持つアプリのウインドウである。
@@ -60,7 +60,7 @@ impl UI描画の入力と変換 {
         let mut 入力 = self.winit統合.take_egui_input(&self.ウィンドウ);
         入力.viewports = 表.borrow_mut().メインの情報を受けて全部の情報を返す(self.メインの情報.clone());
         self.メインの情報.events.clear();
-        let mut 包んだ画面 = 表へ始めを知らせる画面 { 画面, 表 };
+        let mut 包んだ画面 = 表へ実行の開始を知らせる画面 { 画面, 表 };
         let mut 成果 = self.変換器.try_入れ子の差分と画面を描いて変換する(&mut 包んだ画面, 入力, || 表.borrow_mut().takeテクスチャの差分list())?;
         self.winit統合.handle_platform_output(&self.ウィンドウ, 成果.take_osへの出力());
         egui_winit::process_viewport_commands(self.winit統合.egui_ctx(), &mut self.メインの情報, 成果.takeメインのウインドウへの命令list(), &self.ウィンドウ, &mut egui::ahash::HashSet::default());
