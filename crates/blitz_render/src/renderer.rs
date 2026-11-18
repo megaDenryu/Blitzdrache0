@@ -44,8 +44,8 @@ mod 全視点で共有する描画資源def;
 mod 出どころを名指したレンダラーdef;
 #[path = "renderer/完全な描き方で描く映し方def.rs"]
 mod 完全な描き方で描く映し方def;
-#[path = "renderer/持ち主ごとに貸す.rs"]
-mod 持ち主ごとに貸す;
+#[path = "renderer/持ち主へ委ねる公開の操作.rs"]
+mod 持ち主へ委ねる公開の操作;
 #[path = "renderer/描画の計測def.rs"]
 mod 描画の計測def;
 #[path = "renderer/描画先構成def.rs"]
