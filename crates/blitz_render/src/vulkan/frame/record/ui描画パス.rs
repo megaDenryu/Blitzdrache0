@@ -39,13 +39,13 @@ fn パスを積む<'a>(グラフ: &mut グラフ<'a>, 名前: &'static str, カ�
         },
         move |積み先と取り出し口| {
             if let Some(入力) = ui入力 {
-                記録する(積み先と取り出し口.積み先(), 入力, 寸法);
+                積む(積み先と取り出し口.積み先(), 入力, 寸法);
             }
         },
     ));
 }
 
-fn 記録する(積み先: GPU命令の積み先<'_>, ui入力: &UI描画入力, 寸法: vk::Extent2D) {
+fn 積む(積み先: GPU命令の積み先<'_>, ui入力: &UI描画入力, 寸法: vk::Extent2D) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let viewport = vk::Viewport::default().x(0.0).y(0.0).width(to_f32の寸法幅(寸法.width)).height(to_f32の寸法幅(寸法.height)).min_depth(0.0).max_depth(1.0);
