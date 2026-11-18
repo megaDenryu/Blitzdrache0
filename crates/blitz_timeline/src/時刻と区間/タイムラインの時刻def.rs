@@ -36,6 +36,11 @@ impl タイムラインの時刻 {
         Self(self.0.saturating_add(差.フリック数()))
     }
 
+    /// この時刻に時間差を足した時刻を、端へ寄せずに計算する。整数の範囲を超えるなら断る。
+    pub fn try_calc時間差を足した時刻(self, 差: タイムラインの時間差) -> Result<Self, タイムラインの時刻の計算Error> {
+        self.0.checked_add(差.フリック数()).map(Self).ok_or(タイムラインの時刻の計算Error::整数に収まらない { 時刻: self, 差 })
+    }
+
     /// この時刻から時間差を引いた時刻を計算する。整数の範囲を超える分は端へ寄せる。
     #[must_use]
     pub fn calc時間差を引いた時刻(self, 差: タイムラインの時間差) -> Self {
@@ -48,3 +53,19 @@ impl タイムラインの時刻 {
         タイムラインの時間差::fromフリック数(self.0.saturating_sub(始点.0))
     }
 }
+
+/// タイムラインの時刻の計算Errorとは、時刻に時間差を足した結果を、端へ寄せずに時刻として使えなかった理由のことである。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum タイムラインの時刻の計算Error {
+    /// 足した結果が時刻の整数に収まらない。
+    #[error("時刻({時刻:?})に時間差({差:?})を足すと、時刻の整数に収まらない")]
+    整数に収まらない {
+        /// 足される側の時刻。
+        時刻: タイムラインの時刻,
+        /// 足した時間差。
+        差: タイムラインの時間差,
+    },
+}
+
+impl M不変Data for タイムラインの時刻の計算Error {}
+impl MValueObject for タイムラインの時刻の計算Error {}
