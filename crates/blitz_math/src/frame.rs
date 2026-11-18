@@ -64,6 +64,8 @@ mod 射影の量の値域の検査;
 mod 射影の量の生成errordef;
 #[path = "frame/平行投影の量def.rs"]
 mod 平行投影の量def;
+#[path = "frame/横縦比def.rs"]
+mod 横縦比def;
 #[path = "frame/慣性テンソルdef.rs"]
 mod 慣性テンソルdef;
 #[path = "frame/方向の代数.rs"]
@@ -124,5 +126,6 @@ pub use 角速度def::角速度;
 pub use 軸ごとの倍率def::軸ごとの倍率;
 pub use 軸ごとの倍率の生成errordef::軸ごとの倍率の生成Error;
 pub use 逆慣性テンソルdef::逆慣性テンソル;
+pub use 横縦比def::横縦比;
 pub use 透視投影の量def::透視投影の量;
 pub use 面積ベクトルdef::面積ベクトル;
