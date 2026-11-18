@@ -14,16 +14,19 @@ pub struct 布素材の目標拘束の材料 {
 }
 
 impl 布素材の目標拘束の材料 {
+    #[must_use]
     pub fn with目標拘束の引数バイト列(self, 目標拘束の引数バイト列: Vec<u8>) -> Self {
         Self {
             引数バイト列: 目標拘束の引数バイト列, ..self
         }
     }
 
+    #[must_use]
     pub fn with目標位置の初期バイト列(self, 目標位置の初期バイト列: Vec<u8>) -> Self {
         Self { 目標位置の初期バイト列, ..self }
     }
 
+    #[must_use]
     pub fn with目標の更新対応一覧(self, 目標の更新対応一覧: Vec<目標の更新対応>) -> Self {
         Self {
             更新対応一覧: 目標の更新対応一覧, ..self
