@@ -8,7 +8,7 @@
 #
 # 要るもの: agy(Antigravity CLI)が PATH にあること。
 # 前の回が時間切れで終わったときは、表示された会話の ID を GEMINI_CONVERSATION に入れて走らせると、その会話の続きから始める。
-# 環境変数(省略可): GEMINI_MODEL(既定 gemini-3.8-flash-high)、GEMINI_TIMEOUT(1回の呼び出しで応答を待つ秒数。既定 7200)
+# 環境変数(省略可): GEMINI_MODEL(既定 gemini-4-hydrogen-high)、GEMINI_TIMEOUT(1回の呼び出しで応答を待つ秒数。既定 7200)
 #
 # 時間切れで結果のファイルが無いときは、同じ会話の続きで残りを終えさせる。フィルタに止められたときと、結果のファイルが無いときは、新しい会話で1回だけやり直す。やり直しは合わせて1回まで。
 # PowerShell から agy を起動すると止まるため、このスクリプトは bash から起動する。
@@ -22,7 +22,7 @@ fi
 
 ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
 OUT="$1"; shift
-MODEL="${GEMINI_MODEL:-gemini-3.8-flash-high}"
+MODEL="${GEMINI_MODEL:-gemini-4-hydrogen-high}"
 TIMEOUT="${GEMINI_TIMEOUT:-7200}"
 
 TARGETS=""
