@@ -18,7 +18,8 @@ workspace = true
 blitz_appearance = { path = "../blitz_appearance" }
 blitz_collision = { path = "../blitz_collision" }
 blitz_design = { path = "../blitz_design" }
-blitz_display = { path = "../blitz_display" }
+# エディターが重ね描きの層を使うため、共有DLLはいつも重ね描きの層を含む。共有DLLを組む起動によって中身が変わらないためである。
+blitz_display = { path = "../blitz_display", features = ["重ね描き"] }
 blitz_engine = { path = "../blitz_engine" }
 blitz_file = { path = "../blitz_file" }
 blitz_game = { path = "../blitz_game" }

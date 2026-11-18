@@ -19,7 +19,7 @@ blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
 blitz_model_editing_core = { path = "../blitz_model_editing_core" }
-blitz_render = { path = "../blitz_render" }
+blitz_render = { path = "../blitz_render", features = ["重ね描き"] }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 sengen_egui = { workspace = true }
 thiserror = { workspace = true }

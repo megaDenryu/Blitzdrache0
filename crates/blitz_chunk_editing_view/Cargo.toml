@@ -18,7 +18,7 @@ blitz_editor_draw_bundle = { path = "../blitz_editor_draw_bundle" }
 blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
-blitz_render = { path = "../blitz_render" }
+blitz_render = { path = "../blitz_render", features = ["重ね描き"] }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_terrain_bake = { path = "../blitz_terrain_bake" }
 rayon = { workspace = true }
