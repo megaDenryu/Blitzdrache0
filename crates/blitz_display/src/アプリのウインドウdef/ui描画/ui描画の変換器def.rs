@@ -71,7 +71,7 @@ impl UI描画の変換器 {
             Ok(テクスチャの更新list) => テクスチャの更新list,
             Err(原因) => return Err(画面の描画Error::new(応答, 原因.into())),
         };
-        let uiを描いた矩形 = self.uiを描いた範囲の計算.calc図形が描く範囲(&出力.shapes);
+        let uiを描いた矩形list = self.uiを描いた範囲の計算.calc図形が描く範囲(&出力.shapes);
         let ui描画データ = self.図形を描画データにする(出力.shapes, 倍率);
         Ok(UI描画の変換の成果 {
             osへの出力: 出力.platform_output,
@@ -80,7 +80,7 @@ impl UI描画の変換器 {
             テクスチャの更新list,
             ui描画データ,
             点あたり画素数: 倍率,
-            uiを描いた矩形,
+            uiを描いた矩形list,
             再描画の要求,
             画面の応答: 応答,
         })

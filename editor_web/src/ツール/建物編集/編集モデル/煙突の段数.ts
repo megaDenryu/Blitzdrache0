@@ -1,6 +1,6 @@
 // 壁の外面へ立てる煙突が何段積むか。零段の煙突は「壁の外面へ立てるのに1段も無い」という半端な状態に
 // なるため、生成の時点で拒む。判定の正本はサーバーの`煙突の段数`であり、この型はその条件を画面の側で先に守る。
-// 参照: `crates/blitz_assembly/src/ベイ格子def/ornament.rs`
+// 参照: `crates/blitz_assembly/src/ベイ格子def/壁の外面へ付ける飾りdef.rs`
 export class 煙突の段数 {
     private constructor(public readonly 段数: number) {}
 

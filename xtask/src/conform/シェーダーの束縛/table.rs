@@ -24,8 +24,8 @@ mod 重ね描きのセット;
 pub(super) struct 束縛番号の組 {
     pub(super) 正本パス: &'static str,
     pub(super) 正本の前置き: &'static str,
-    pub(super) 写しパス: &'static str,
-    pub(super) 写しの変数名: &'static str,
+    pub(super) コピーのパス: &'static str,
+    pub(super) コピーの変数名: &'static str,
     pub(super) セット番号: u32,
 }
 

@@ -30,6 +30,6 @@ pub(crate) fn try_停止点を判定する(合成なしの報告: &終了時報�
 }
 
 fn try_差分を数える(左: &[u8], 右: &[u8]) -> Result<usize, 判定Error> {
-    二条件の読み戻しのバイト長.try_一致を課す(左.len(), 右.len())?;
+    二条件の読み戻しのバイト長.check一致(左.len(), 右.len())?;
     Ok(左.iter().zip(右.iter()).filter(|(左値, 右値)| 左値 != 右値).count())
 }

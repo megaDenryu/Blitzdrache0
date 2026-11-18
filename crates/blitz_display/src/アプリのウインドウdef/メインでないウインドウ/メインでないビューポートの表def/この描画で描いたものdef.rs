@@ -1,5 +1,5 @@
-//! この描画で描いたもの: メインのウインドウの画面の1回の実行のあいだに、即時のビューポートを描く役が描いたビューポートの順と、OS のウインドウへ描いた図形と、入れ子の実行が出したテクスチャの差分を保持する型。
-//! 描いた順と図形は画面の実行のたびに始め直し、egui が1回の描画で画面を複数回実行したとき最後の実行の分だけを残す。テクスチャの差分は、どの実行の分も egui が1度しか渡さないため、引き取るまで溜める。
+//! この描画で描いたもの: メインのウインドウの画面の1回の実行のあいだに、即時のビューポートを描く役が描いたビューポートの順番と、OS のウインドウへ描いた図形と、入れ子の実行が出したテクスチャの差分を保持する型。
+//! 描いた順と図形は画面の実行のたびに始め直し、egui が1回の描画で画面を複数回実行したとき最後の実行の分だけを残す。テクスチャの差分は、どの実行の分も egui が1度しか渡さないため、取り出すまで溜める。
 //! テクスチャの差分は実行の点あたり画素数と組で残す。同じ倍率のグリフアトラスを共有し、異なる倍率のアトラスを上書きしないためである。
 
 use crate::アプリのウインドウdef::ui描画::{実行のテクスチャの差分, 点あたり画素数};
@@ -14,14 +14,14 @@ pub(in crate::アプリのウインドウdef) struct 入れ子の描画の図形
 #[derive(Default)]
 pub(super) struct この描画で描いたもの {
     描いた順: Vec<egui::ViewportId>,
-    図形: egui::ViewportIdMap<入れ子の描画の図形>,
+    図形map: egui::ViewportIdMap<入れ子の描画の図形>,
     テクスチャの差分list: Vec<実行のテクスチャの差分>,
 }
 
 impl この描画で描いたもの {
     pub(super) fn 画面の実行を始める(&mut self) {
         self.描いた順.clear();
-        self.図形.clear();
+        self.図形map.clear();
     }
 
     pub(super) fn 描いた(&mut self, 識別子: egui::ViewportId) {
@@ -39,16 +39,16 @@ impl この描画で描いたもの {
     }
 
     pub(super) fn 図形を足す(&mut self, 識別子: egui::ViewportId, 図形: 入れ子の描画の図形) {
-        self.図形.insert(識別子, 図形);
+        self.図形map.insert(識別子, 図形);
     }
 
-    pub(super) fn テクスチャの差分を引き取る(&mut self) -> Vec<実行のテクスチャの差分> {
+    pub(super) fn takeテクスチャの差分list(&mut self) -> Vec<実行のテクスチャの差分> {
         std::mem::take(&mut self.テクスチャの差分list)
     }
 
-    // OS のウインドウへ描いたビューポートの図形を、描いた順に引き取る。
-    pub(super) fn 描いた順の図形を引き取る(&mut self) -> Vec<(egui::ViewportId, 入れ子の描画の図形)> {
-        let mut 図形 = std::mem::take(&mut self.図形);
+    // OS のウインドウへ描いたビューポートの図形を、描いた順に手元を空にして取り出す。
+    pub(super) fn take描いた順の図形(&mut self) -> Vec<(egui::ViewportId, 入れ子の描画の図形)> {
+        let mut 図形 = std::mem::take(&mut self.図形map);
         self.描いた順.iter().filter_map(|識別子| 図形.remove(識別子).map(|描いた| (*識別子, 描いた))).collect()
     }
 }

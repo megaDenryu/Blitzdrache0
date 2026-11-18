@@ -18,8 +18,8 @@ mod ow4_bench;
 mod peの表の読み取り;
 mod smoke;
 mod verify;
-#[path = "webの画面の写し.rs"]
-mod webの画面の写し;
+#[path = "webの画面のコピー.rs"]
+mod webの画面のコピー;
 #[path = "xpbdソルバーの計測.rs"]
 mod xpbdソルバーの計測;
 #[path = "アセットのコンパイル.rs"]

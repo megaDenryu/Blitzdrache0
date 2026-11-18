@@ -26,7 +26,7 @@ pub(super) enum 待ち受け範囲の保存の形 {
 impl 待ち受け範囲の設定の保存の形 {
     /// 内容の保存の形のバージョンが読み書きするバージョンと同じか確かめ、同じなら本体を読んで設定にする。違えば、本体を読まずにバージョン不一致の理由を返す。新しいバージョンのファイルを今の形で読んで壊れた内容と取り違えない。
     pub(super) fn try_from内容(内容: &[u8]) -> Result<待ち受け範囲の設定, 待ち受け範囲の設定のreadError> {
-        Ok(blitz_form_version_json::try_parse内容::<Self, 待ち受け範囲の設定のreadError>(読み書きするバージョン, 内容)?.into設定())
+        Ok(blitz_form_version_json::try_parse_jsonバイト列::<Self, 待ち受け範囲の設定のreadError>(読み書きするバージョン, 内容)?.into設定())
     }
 
     /// 設定から、保存の形を作る。
@@ -41,7 +41,7 @@ impl 待ち受け範囲の設定の保存の形 {
 
     /// バージョンの欄を付けた JSON のバイト列。
     pub(super) fn to内容(&self) -> Vec<u8> {
-        blitz_form_version_json::try_to内容(読み書きするバージョン, self, JSONの書き方::整形).unwrap_or_else(|エラー| panic!("待ち受け範囲の設定の保存の形は文字列のキーと文字列と整数だけを持ち、JSON へ書けないことは無い: {エラー}"))
+        blitz_form_version_json::try_to_jsonバイト列(読み書きするバージョン, self, JSONの書き方::整形).unwrap_or_else(|エラー| panic!("待ち受け範囲の設定の保存の形は文字列のキーと文字列と整数だけを持ち、JSON へ書けないことは無い: {エラー}"))
     }
 
     fn into設定(self) -> 待ち受け範囲の設定 {

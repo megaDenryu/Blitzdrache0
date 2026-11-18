@@ -7,6 +7,6 @@ use super::定数の組;
 pub(super) const 定数一覧: [定数の組; 1] = [定数の組 {
     正本パス: "crates/blitz_asset_compiler/src/エディターチャンク/source.rs",
     正本の前置き: "pub(super) const エディターチャンクソースの現在の形式版: u32 = ",
-    写しパス: "crates/editor_server/src/export/エディターチャンクのソース.rs",
-    写しの前置き: "pub(super) const エディターチャンクソースの形式版: u32 = ",
+    コピーのパス: "crates/editor_server/src/export/エディターチャンクのソース.rs",
+    コピーの前置き: "pub(super) const エディターチャンクソースの形式版: u32 = ",
 }];

@@ -14,7 +14,7 @@
 use std::path::{Path, PathBuf};
 
 use super::error::規約検査Error;
-use super::graphiteのコード::{Graphiteの生成物の一覧, 対象外にした生成物};
+use super::graphiteのコード::{Graphiteの生成物の振り分け, 対象外にした生成物};
 use super::report::検査の報告;
 use super::テストのファイル::行数を数えないテストのファイルか;
 use super::パスの組み立ての検査;
@@ -36,8 +36,8 @@ pub fn try_ファイル単位の検査を行う(読み手: &リポジトリの�
         並び.push((パス.clone(), 内容));
     }
     let 原文一覧 = 走査した原文List::new(並び);
-    let 生成物 = Graphiteの生成物の一覧::from原文一覧(&原文一覧);
-    let mut 違反list = 生成物.結び付かない見出しの違反一覧();
+    let 生成物 = Graphiteの生成物の振り分け::from原文一覧(&原文一覧);
+    let mut 違反list = 生成物.結び付かない見出しの違反list();
     let mut 計測list = Vec::new();
     for (パス, 内容) in 原文一覧.並び() {
         let 結果 = 一ファイルの違反を集める(読み手, パス, 内容, &生成物);
@@ -48,7 +48,7 @@ pub fn try_ファイル単位の検査を行う(読み手: &リポジトリの�
     Ok((検査の報告::new(違反list, Vec::new()).対象外にした生成物を足す(外した生成物), 計測list))
 }
 
-pub(crate) fn 一ファイルの違反を集める(読み手: &リポジトリの中のソースの読み手, パス: &Path, 内容: &str, 生成物: &Graphiteの生成物の一覧) -> 一ファイルの検査結果 {
+pub(crate) fn 一ファイルの違反を集める(読み手: &リポジトリの中のソースの読み手, パス: &Path, 内容: &str, 生成物: &Graphiteの生成物の振り分け) -> 一ファイルの検査結果 {
     let graphiteの生成物か = 生成物.生成物か(パス);
     let mut 違反list = Vec::new();
     let mut 行数の計測 = None;

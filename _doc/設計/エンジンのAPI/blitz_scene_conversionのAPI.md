@@ -176,7 +176,7 @@
 
 ## 10. 頂点を変換する
 
-`toレンダラーの頂点` は、`&blitz_engine::メッシュ頂点属性` を受け取り、位置・法線・接線を配列へ戻し、元の `uv` を持つ `blitz_render::頂点` を返す。根拠: `convert.rs:56`、`convert.rs:58`、`convert.rs:59`、`convert.rs:60`、`convert.rs:61`。
+`toレンダラーの頂点` は、`&blitz_engine::メッシュ頂点属性` を受け取り、位置・法線・接線を配列へ戻し、元の `テクスチャ座標` を持つ `blitz_render::頂点` を返す。根拠: `convert.rs:56`、`convert.rs:58`、`convert.rs:59`、`convert.rs:60`、`convert.rs:61`。
 
 `toレンダラーの頂点` は、型付きのエラーを返さず、この層で明示的なパニックの分岐を設けていない。根拠: `convert.rs:56`、`convert.rs:57`、`convert.rs:62`。
 

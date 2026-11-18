@@ -72,7 +72,7 @@ impl 境界球 {
     }
 
     fn to中心の位置(self) -> 位置<ローカル> {
-        match 位置::try_fromxyz配列(self.中心()) {
+        match 位置::try_from_xyz配列(self.中心()) {
             Ok(中心) => 中心,
             Err(原因) => panic!("境界球の中心は有限であること: {原因}"),
         }

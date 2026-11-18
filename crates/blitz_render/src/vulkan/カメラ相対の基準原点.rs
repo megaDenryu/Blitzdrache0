@@ -43,9 +43,9 @@ impl カメラ相対の基準原点 {
         vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::VERTEX).offset(0).size(バイト長)
     }
 
-    /// 注意: 呼び出し元がコマンド記録中であることと、layoutがこの範囲を宣言済みであることを保証する。
+    /// 注意: 呼び出し元がコマンドを積んでいる途中であることと、layoutがこの範囲を宣言済みであることを保証する。
     pub(crate) unsafe fn プッシュ定数として積む(self, 積み先: GPU命令の積み先<'_>, layout: vk::PipelineLayout) {
-        // 安全性: 呼び出し元がコマンド記録中と、layoutが頂点ステージの16バイト範囲を宣言済みであることを保証する。
+        // 安全性: 呼び出し元がコマンドを積んでいる途中と、layoutが頂点ステージの16バイト範囲を宣言済みであることを保証する。
         unsafe {
             積み先.論理デバイス().cmd_push_constants(積み先.コマンドバッファ(), layout, vk::ShaderStageFlags::VERTEX, 0, &self.バイト列());
         }

@@ -6,8 +6,8 @@
 
 #[path = "再生中のインスペクターdef/木を組む.rs"]
 mod 木を組む;
-#[path = "再生中のインスペクターdef/画面の口.rs"]
-mod 画面の口;
+#[path = "再生中のインスペクターdef/画面の入口.rs"]
+mod 画面の入口;
 
 use blitz_editor_core::{再生中の世界の見せ方, 再生中の世界への書き込み, 再生中の欄の識別子, 再生中の物, 再生中の物の名前};
 
@@ -43,8 +43,8 @@ impl 再生中のインスペクター {
 
     // 見せ方に在る物を選ぶ。見せ方に無い名前と、今選んでいる名前は何もしない。
     fn 物を選ぶ(&mut self, 名前: 再生中の物の名前) {
-        let 在る = self.見せ方.as_ref().is_some_and(|見せ方| 見せ方.find物(&名前).is_some());
-        if 在る && self.選んでいる物の名前.as_ref() != Some(&名前) {
+        let あるか = self.見せ方.as_ref().is_some_and(|見せ方| 見せ方.find物(&名前).is_some());
+        if あるか && self.選んでいる物の名前.as_ref() != Some(&名前) {
             self.選んでいる物の名前 = Some(名前);
             self.確定前 = 確定前の欄の変更::default();
         }

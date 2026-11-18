@@ -22,7 +22,7 @@ impl 頂点の接線 {
 
     /// glTF と実行時形式の接線の並び(x・y・zの向きと、掌の向きの w 成分)から作る。外から読んだ接線を受け入れるときに使う。
     /// 単位長でない向きと、+1か-1から離れた w 成分を拒み、黙って正規化しない。
-    pub fn try_fromxyzw配列(成分: [f32; 4]) -> Result<Self, 頂点の接線の生成Error> {
+    pub fn try_from_xyzw配列(成分: [f32; 4]) -> Result<Self, 頂点の接線の生成Error> {
         let [x, y, z, w] = 成分;
         let 向き = 方向::try_new(x, y, z)?;
         let 掌の向き = if (w - 1.0).abs() <= 掌の向きの許容差 {
@@ -43,7 +43,7 @@ impl 頂点の接線 {
         self.掌の向き
     }
 
-    /// glTF と実行時形式の接線の並び(x・y・zの向きと、掌の向きの符号の w 成分)。`try_fromxyzw配列` の逆であり、書き出しと GPU へ渡す境界で使う。
+    /// glTF と実行時形式の接線の並び(x・y・zの向きと、掌の向きの符号の w 成分)。`try_from_xyzw配列` の逆であり、書き出しと GPU へ渡す境界で使う。
     pub fn 境界用xyzw配列(&self) -> [f32; 4] {
         let [x, y, z] = self.向き.境界用xyz配列();
         [x, y, z, self.掌の向き.符号()]

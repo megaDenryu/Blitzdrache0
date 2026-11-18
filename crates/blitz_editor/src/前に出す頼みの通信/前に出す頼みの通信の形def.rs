@@ -32,7 +32,7 @@ impl 前に出す頼みの通信の形 {
 
     /// 改行を含まない1行の内容から読む。保存の形のバージョンを先に確かめ、読み書きするバージョンと違えば残りを読まない。
     pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 前に出す頼みのreadError> {
-        blitz_form_version_json::try_parse内容(通信の取り決め::読み書きするバージョン, 内容)
+        blitz_form_version_json::try_parse_jsonバイト列(通信の取り決め::読み書きするバージョン, 内容)
     }
 
     /// 頼む相手として書かれたプロジェクトの識別子。書かれていなければ無し。
@@ -42,6 +42,6 @@ impl 前に出す頼みの通信の形 {
 
     /// 送る1行。JSONの末尾に改行を付ける。
     pub(super) fn try_to1行(&self) -> serde_json::Result<Vec<u8>> {
-        blitz_form_version_json::try_to内容(通信の取り決め::読み書きするバージョン, self, JSONの書き方::改行つき1行)
+        blitz_form_version_json::try_to_jsonバイト列(通信の取り決め::読み書きするバージョン, self, JSONの書き方::改行つき1行)
     }
 }

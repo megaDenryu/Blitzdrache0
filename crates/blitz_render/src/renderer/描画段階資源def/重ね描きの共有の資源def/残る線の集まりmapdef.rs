@@ -100,13 +100,13 @@ impl 残る線の集まりMap {
         self.破棄待ちの列.update提示した後(device);
     }
 
-    /// 外した集まりを全て破棄する。前提: 呼び手はGPUの全作業の完了を待った。
+    /// 外した集まりを全て破棄する。前提: GPUの全作業の完了を待ってから呼ぶ。
     pub(super) fn 破棄待ちを全て破棄する(&mut self, device: &GPUデバイス) {
         self.破棄待ちの列.全て破棄する(device);
     }
 
     /// 破棄待ちの列の中身 → 置いている集まりの順に全部破棄して空にする。
-    /// 前提: 呼び出し元はGPUの全作業の完了を待った(レンダラーの破棄)。
+    /// 前提: レンダラーの破棄時など、GPUの全作業の完了を待ってから呼ぶ。
     pub(super) fn 全て破棄する(&mut self, device: &GPUデバイス) {
         self.破棄待ちの列.全て破棄する(device);
         for 置いた in std::mem::take(&mut self.集まりmap).into_values() {

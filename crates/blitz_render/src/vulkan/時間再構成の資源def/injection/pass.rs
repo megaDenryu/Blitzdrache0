@@ -71,7 +71,7 @@ fn バッファから画像へ一枚をコピーする(
             depth: 1,
         });
     let 領域一覧 = [領域];
-    // 安全性: command_bufferは記録中、対象の画像はグラフの導いたバリアでTRANSFER_DST_OPTIMALへ切り替え済み、
+    // 安全性: command_bufferは命令を積んでいる途中、対象の画像はグラフの導いたバリアでTRANSFER_DST_OPTIMALへ切り替え済み、
     // バッファは同じ寸法の成分列で確保済みである(`合成入力の注入::try_new`が同じ寸法から作る)。
     unsafe {
         積み先と取り出し口

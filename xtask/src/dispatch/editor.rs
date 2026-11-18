@@ -4,7 +4,7 @@
 use std::process::ExitCode;
 
 use crate::editor::{self, 建物外形カタログ};
-use crate::webの画面の写し;
+use crate::webの画面のコピー;
 use crate::インストーラーの組み立て::インストーラーの組み立ての材料;
 use crate::エディターのweb確認;
 use crate::エディターのシーンビュー4つのgpu時間の計測;
@@ -23,7 +23,7 @@ pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数
         "editor-smoke" => Some(エディターの画面の自動テスト::checkエディターの画面()),
         "editor-four-views-gpu-time" => Some(エディターのシーンビュー4つのgpu時間の計測::エディターのシーンビュー4つのgpu時間を計測する(引数一覧)),
         "editor-web-check" => Some(エディターのweb確認::エディターのwebを確認する(引数一覧)),
-        "editor-browser" => Some(webの画面の写し::webの画面をビルドして写す()),
+        "editor-browser" => Some(webの画面のコピー::webの画面をビルドしてコピーする()),
         "playtest-build" => Some(試遊のビルド::試遊のビルドを走らせる()),
         _ => None,
     }

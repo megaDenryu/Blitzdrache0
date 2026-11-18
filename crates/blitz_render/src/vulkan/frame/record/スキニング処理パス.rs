@@ -25,7 +25,7 @@ pub(super) fn スキニング処理パスを宣言する<'a>(出力ハンドル:
             let 頂点数バイト列 = 入力.頂点数.to_le_bytes();
             let 計算の班数 = 入力.頂点数.div_ceil(64);
 
-            // 安全性: command_bufferは記録中で、pipeline・ディスクリプタセットは生成済み。
+            // 安全性: command_bufferは命令を積んでいる途中で、pipeline・ディスクリプタセットは生成済み。
             // プッシュ定数の範囲(COMPUTE・4バイト)はパイプラインlayoutの宣言と一致する。
             unsafe {
                 device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, 入力.pipeline);

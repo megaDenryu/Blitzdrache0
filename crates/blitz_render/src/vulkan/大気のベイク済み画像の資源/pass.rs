@@ -1,5 +1,5 @@
 //! 大気のベイク済み画像生成パスの宣言。コンピュートでベイク済み画像のストレージ画像を焼く。
-//! 本番のフレーム記録と読み戻し検査の両方がこの1つの宣言を使うため、検査は本番と同じバリア導出を通る。
+//! 本番のフレームの命令を積む工程と読み戻し検査の両方がこの1つの宣言を使うため、検査は本番と同じバリア導出を通る。
 //! begin/end renderingは無く、GPU命令をコマンドバッファへ積むクロージャはバインドと計算の発行だけを書く(粒子更新パスと同じ様式)。
 //!
 //! 書き込み先を「書き画像」として宣言することで、後続パスがこのベイク済み画像を読むときのバリアをグラフが導く。
@@ -31,7 +31,7 @@ impl 大気のベイク済み画像の生成入力 {
                 let set一覧 = [self.ディスクリプタセット];
                 let [横の計算の班数, 縦の計算の班数, 奥の計算の班数] = self.計算の班数;
 
-                // 安全性: command_bufferは記録中で、pipeline・ディスクリプタセットは生成済み。
+                // 安全性: command_bufferは命令を積んでいる途中で、pipeline・ディスクリプタセットは生成済み。
                 unsafe {
                     device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, self.pipeline);
                     device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, self.layout, 0, &set一覧, &[]);
@@ -55,7 +55,7 @@ fn 押し込む(積み先: GPU命令の積み先<'_>, 入力: &大気のベイ�
     if バイト列.is_empty() {
         return;
     }
-    // 安全性: command_bufferは記録中で、layoutはこの入力のパイプラインのものである。
+    // 安全性: command_bufferは命令を積んでいる途中で、layoutはこの入力のパイプラインのものである。
     // バイト列の長さはパイプラインレイアウトが宣言した即時定数の範囲と、シェーダー側の宣言の両方に一致する。
     unsafe {
         device.cmd_push_constants(command_buffer, 入力.layout, vk::ShaderStageFlags::COMPUTE, 0, &バイト列);

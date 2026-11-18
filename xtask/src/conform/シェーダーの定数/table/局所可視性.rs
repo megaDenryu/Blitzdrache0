@@ -12,13 +12,13 @@ pub(super) const 定数一覧: [定数の組; 2] = [
     定数の組 {
         正本パス: 映し方の番号の正本,
         正本の前置き: "const 透視投影のシェーダーの番号: u32 = ",
-        写しパス: 映し方の番号の写し,
-        写しの前置き: "static const uint localVisibilityPerspectiveProjection = ",
+        コピーのパス: 映し方の番号の写し,
+        コピーの前置き: "static const uint localVisibilityPerspectiveProjection = ",
     },
     定数の組 {
         正本パス: 映し方の番号の正本,
         正本の前置き: "const 平行投影のシェーダーの番号: u32 = ",
-        写しパス: 映し方の番号の写し,
-        写しの前置き: "static const uint localVisibilityOrthographicProjection = ",
+        コピーのパス: 映し方の番号の写し,
+        コピーの前置き: "static const uint localVisibilityOrthographicProjection = ",
     },
 ];

@@ -41,7 +41,7 @@ pub(crate) fn try_from保存の形の値(値: Value) -> Result<仕様データ, 
 // バージョンの欄を持つオブジェクトを読む。読み書きするバージョンは配列で書くバージョンだけで、バージョンの欄を持つオブジェクトにはまだ読めるバージョンが無い。
 // 読めるバージョンを足すときは、判定を通ったバージョンで読み込みを振り分ける。
 fn try_fromバージョンの欄を持つオブジェクト(オブジェクト: &Value) -> Result<仕様データ, 仕様データのreadError> {
-    let 読んだバージョン = blitz_form_version_json::try_parse値(オブジェクト).map_err(|理由| 仕様データのreadError::形に合わない { 説明: 理由.to_string() })?;
+    let 読んだバージョン = blitz_form_version_json::try_parse_json値(オブジェクト).map_err(|理由| 仕様データのreadError::形に合わない { 説明: 理由.to_string() })?;
     読み書きするバージョン.check読み込み可能(読んだバージョン)?;
     Err(仕様データのreadError::形に合わない {
         説明: format!("{読んだバージョン}は配列で書くバージョンであり、バージョンの欄を持つオブジェクトでは書かない"),

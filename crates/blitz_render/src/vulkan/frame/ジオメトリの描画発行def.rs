@@ -28,7 +28,7 @@ impl ジオメトリの描画発行 {
     pub(crate) fn ジオメトリを束縛して描画命令を積む(&self, 積み先: GPU命令の積み先<'_>, layout: vk::PipelineLayout) {
         let device = 積み先.論理デバイス();
         let command_buffer = 積み先.コマンドバッファ();
-        // 安全性: command_bufferは記録中で、この発行のバッファとディスクリプタセットは生成済みであり、layoutはジオメトリのセットの位置を宣言している。
+        // 安全性: command_bufferは命令を積んでいる途中で、この発行のバッファとディスクリプタセットは生成済みであり、layoutはジオメトリのセットの位置を宣言している。
         unsafe {
             device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::GRAPHICS, layout, 共有セットの束縛::ジオメトリのセット番号, &[self.ジオメトリセット], &[]);
             device.cmd_bind_vertex_buffers(command_buffer, 0, &[self.頂点バッファ], &[0]);

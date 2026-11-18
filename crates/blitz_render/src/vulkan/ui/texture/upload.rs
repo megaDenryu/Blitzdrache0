@@ -36,7 +36,7 @@ fn ステージングバッファから画像へコピーする(積み先: GPU�
     let 領域 = vk::BufferImageCopy::default()
         .image_subresource(vk::ImageSubresourceLayers::default().aspect_mask(vk::ImageAspectFlags::COLOR).mip_level(0).base_array_layer(0).layer_count(1))
         .image_extent(vk::Extent3D { width: 幅, height: 高さ, depth: 1 });
-    // 安全性: command_bufferは記録中。imageはTRANSFER_DST_OPTIMALへ切り替え済み。
+    // 安全性: command_bufferは命令を積んでいる途中。imageはTRANSFER_DST_OPTIMALへ切り替え済み。
     unsafe {
         device.cmd_copy_buffer_to_image(command_buffer, ステージングバッファ, image, vk::ImageLayout::TRANSFER_DST_OPTIMAL, &[領域]);
     }

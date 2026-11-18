@@ -18,12 +18,12 @@ pub(super) fn try_作る<画面: UIへ描く画面 + ?Sized, S: シーンの側>
     メインの寸法: ウィンドウ寸法,
 ) -> Result<UIの描画成果<画面::操作>, 画面の描画Error<画面::操作>> {
     let mut 成果 = ui.try_画面を描いて変換する(画面, メインでない.表())?;
-    if let Err(原因) = try_apply_uiテクスチャの更新list(レンダラー, 成果.テクスチャの更新一覧を引き取る()) {
+    if let Err(原因) = try_apply_uiテクスチャの更新list(レンダラー, 成果.takeテクスチャの更新list()) {
         return Err(画面の描画Error::new(成果.into画面の応答(), 原因.into()));
     }
     let ui = &*ui;
     match メインでない.try_描画を終えてuiを作る(レンダラー, |図形| ui.入れ子の図形を描画データにする(図形)) {
-        Ok(メインでない) => Ok(成果.into_uiの描画成果(メインの寸法).withメインでないウインドウ(メインでない)),
+        Ok(メインでない) => Ok(成果.into_uiの描画成果(メインの寸法).withメインでないウインドウのuiのlist(メインでない)),
         Err(原因) => Err(画面の描画Error::new(成果.into画面の応答(), 原因)),
     }
 }

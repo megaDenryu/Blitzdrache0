@@ -42,5 +42,5 @@ fn try_検証を読む(終了時の報告: &終了時報告) -> Result<Option<(S
     let Some(行) = 行一覧.first() else {
         return Ok(None);
     };
-    Ok(Some((行.try_等号で結ばれた文字列("状況")?, 行.try_等号で結ばれた数::<usize>("件数")?)))
+    Ok(Some((行.try_等号で結ばれた文字列("状況")?, 行.try_parse等号で結ばれた語::<usize>("件数")?)))
 }

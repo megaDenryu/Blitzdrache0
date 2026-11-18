@@ -32,9 +32,9 @@ impl 刻みごとのGPU計測 {
     }
 
     /// 送信の完了後に呼び、この刻みのクエリを読んで標本にする。
-    pub(super) fn 刻みを読み取る(&mut self, device: &ash::Device, マッピング: Vec<パスのクエリの対応>) {
+    pub(super) fn 刻みを読み取る(&mut self, device: &ash::Device, 対応list: Vec<パスのクエリの対応>) {
         if let Some(計測) = self.計測.as_mut() {
-            計測.直近マッピングを記録する(フレームスロット添字::先頭(), マッピング);
+            計測.set直近のクエリ対応(フレームスロット添字::先頭(), 対応list);
             計測.読み取る(device, フレームスロット添字::先頭());
         }
     }

@@ -6,7 +6,7 @@
 use super::本番の行::本番の行を選ぶ;
 use super::設計オントロジーの適用範囲::適用範囲のクレートのパスか;
 use super::{保証範囲の外の構文, 抽出できなかった行, 設計関係の抽出Error};
-use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
+use crate::conform::graphiteのコード::Graphiteの生成物の振り分け;
 use crate::conform::設計オントロジーの規約検査::モジュールパスdef::ソースのファイルの末尾;
 use crate::conform::設計オントロジーの規約検査::モジュール宣言def::{パスの指定, モジュール宣言};
 use crate::conform::設計オントロジーの規約検査::モジュール宣言の抽出def::モジュール宣言の抽出;
@@ -20,10 +20,10 @@ pub struct 本番のソース {
     欠落一覧: Vec<抽出できなかった行>,
 }
 
-/// 適用範囲のクレートの原文と、その中のGraphiteの生成物の一覧。モジュールの宣言1つがどこへ辿れるかを答える。
+/// 適用範囲のクレートの原文と、その中のGraphiteの生成物の振り分け。モジュールの宣言1つがどこへ辿れるかを答える。
 struct 適用範囲の原文 {
     原文一覧: 走査した原文List,
-    生成物: Graphiteの生成物の一覧,
+    生成物: Graphiteの生成物の振り分け,
 }
 
 /// モジュールの宣言1つを辿った先。
@@ -82,7 +82,7 @@ impl 本番のソース {
 impl 適用範囲の原文 {
     fn new(原文一覧: Vec<(PathBuf, String)>) -> Self {
         let 原文一覧 = 走査した原文List::new(原文一覧.into_iter().filter(|(パス, _)| 適用範囲のクレートのパスか(パス)).collect());
-        let 生成物 = Graphiteの生成物の一覧::from原文一覧(&原文一覧);
+        let 生成物 = Graphiteの生成物の振り分け::from原文一覧(&原文一覧);
         Self { 原文一覧, 生成物 }
     }
 

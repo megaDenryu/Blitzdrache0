@@ -47,7 +47,7 @@ pub(super) fn 動的レンダリングを開始する(積み先: GPU命令の積
         rendering_info = rendering_info.depth_attachment(深度アタッチメント);
     }
 
-    // 安全性: command_bufferは記録中で、各画像は直前のバリア発行でOPTIMALレイアウトへ
+    // 安全性: command_bufferは命令を積んでいる途中で、各画像は直前のバリア発行でOPTIMALレイアウトへ
     // 切り替え済み。
     unsafe { 積み先.論理デバイス().cmd_begin_rendering(積み先.コマンドバッファ(), &rendering_info) };
 }
@@ -65,6 +65,6 @@ fn クリア指定からロード操作とクリア値を導出する(クリア�
 }
 
 pub(super) fn 動的レンダリングを終了する(積み先: GPU命令の積み先<'_>) {
-    // 安全性: 対応する動的レンダリングを開始する呼び出しで記録中のrenderingを閉じる。
+    // 安全性: 対応する動的レンダリングを開始する呼び出しで命令を積んでいる途中のrenderingを閉じる。
     unsafe { 積み先.論理デバイス().cmd_end_rendering(積み先.コマンドバッファ()) };
 }

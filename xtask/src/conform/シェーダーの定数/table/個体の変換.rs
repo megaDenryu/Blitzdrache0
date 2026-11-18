@@ -7,6 +7,6 @@ use super::定数の組;
 pub(super) const 定数一覧: [定数の組; 1] = [定数の組 {
     正本パス: "crates/blitz_render/src/vulkan/個体変換バッファ/bytes.rs",
     正本の前置き: "pub(crate) const バイト長: usize = ",
-    写しパス: "crates/blitz_engine/src/asset/実行時形式/scene/メッシュ要素のバイト長.rs",
-    写しの前置き: "pub(crate) const 個体変換長: usize = ",
+    コピーのパス: "crates/blitz_engine/src/asset/実行時形式/scene/メッシュ要素のバイト長.rs",
+    コピーの前置き: "pub(crate) const 個体変換長: usize = ",
 }];

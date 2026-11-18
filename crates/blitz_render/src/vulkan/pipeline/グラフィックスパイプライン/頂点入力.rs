@@ -8,24 +8,24 @@ pub(super) fn 記述する() -> (vk::VertexInputBindingDescription, [vk::VertexI
     let stride = u32::try_from(std::mem::size_of::<頂点>()).unwrap_or_else(|_| panic!("頂点のサイズがu32に収まらない"));
     let 法線開始位置 = u32::try_from(std::mem::offset_of!(頂点, 法線)).unwrap_or_else(|_| panic!("頂点の法線開始位置がu32に収まらない"));
     let 接線開始位置 = u32::try_from(std::mem::offset_of!(頂点, 接線)).unwrap_or_else(|_| panic!("頂点の接線開始位置がu32に収まらない"));
-    let uv開始位置 = u32::try_from(std::mem::offset_of!(頂点, uv)).unwrap_or_else(|_| panic!("頂点のuv開始位置がu32に収まらない"));
+    let テクスチャ座標の開始位置 = u32::try_from(std::mem::offset_of!(頂点, テクスチャ座標)).unwrap_or_else(|_| panic!("頂点のテクスチャ座標の開始位置がu32に収まらない"));
 
     let バインド記述 = vk::VertexInputBindingDescription::default().binding(0).stride(stride).input_rate(vk::VertexInputRate::VERTEX);
     let 属性記述一覧 = [
         vk::VertexInputAttributeDescription::default().location(0).binding(0).format(vk::Format::R32G32B32_SFLOAT).offset(0),
         vk::VertexInputAttributeDescription::default().location(1).binding(0).format(vk::Format::R32G32B32_SFLOAT).offset(法線開始位置),
         vk::VertexInputAttributeDescription::default().location(2).binding(0).format(vk::Format::R32G32B32A32_SFLOAT).offset(接線開始位置),
-        vk::VertexInputAttributeDescription::default().location(3).binding(0).format(vk::Format::R32G32_SFLOAT).offset(uv開始位置),
+        vk::VertexInputAttributeDescription::default().location(3).binding(0).format(vk::Format::R32G32_SFLOAT).offset(テクスチャ座標の開始位置),
     ];
     (バインド記述, 属性記述一覧)
 }
 
-/// 布描画用: 同じ48バイトレイアウトから位置・法線・uvの3属性だけを宣言する(判断54)。
+/// 布描画用: 同じ48バイトレイアウトから位置・法線・テクスチャ座標の3属性だけを宣言する(判断54)。
 /// 布シェーダーは接線を消費しないため、宣言すると未消費属性の検証層の警告になる。
 pub(super) fn 布用記述する() -> (vk::VertexInputBindingDescription, Vec<vk::VertexInputAttributeDescription>) {
     let (バインド記述, 全属性) = 記述する();
-    let uv = 全属性[3].location(2);
-    (バインド記述, vec![全属性[0], 全属性[1], uv])
+    let テクスチャ座標 = 全属性[3].location(2);
+    (バインド記述, vec![全属性[0], 全属性[1], テクスチャ座標])
 }
 
 /// 属性選択に応じたバインド・属性記述を返す。

@@ -18,8 +18,8 @@
 mod error;
 #[path = "静的物理形状/index.rs"]
 pub mod index;
-#[path = "静的物理形状/storage.rs"]
-mod storage;
+#[path = "静的物理形状/チャンクごとの静的物理形状の保管def.rs"]
+mod チャンクごとの静的物理形状の保管def;
 #[path = "静的物理形状/チャンクの静的物理形状def.rs"]
 mod チャンクの静的物理形状def;
 #[path = "静的物理形状/子形状識別子def.rs"]
@@ -35,7 +35,7 @@ mod 静的な衝突対象def;
 
 pub use blitz_collision::shape::{任意姿勢の直方体, 大域の軸平行の直方体, 形状の座標の絶対値の上限メートル, 直方体の生成Error, 直方体の軸ごとの半分の長さ, 軸平行の直方体};
 pub use error::静的物理形状の生成Error;
-pub use storage::チャンクごとの静的物理形状の保管;
+pub use チャンクごとの静的物理形状の保管def::チャンクごとの静的物理形状の保管;
 pub use チャンクの静的物理形状def::チャンクの静的物理形状;
 pub use 子形状識別子def::子形状識別子;
 pub use 衝突対象の子形状def::衝突対象の子形状;

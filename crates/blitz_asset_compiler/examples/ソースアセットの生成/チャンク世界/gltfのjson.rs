@@ -25,7 +25,7 @@ pub(super) fn gltfを作る(添字: usize, 共有バッファ: &絶対ファイ�
     {{ "buffer": 0, "byteOffset": {位置区間}, "byteLength": 48, "target": 34962 }},
     {{ "buffer": 0, "byteOffset": {法線区間}, "byteLength": 48, "target": 34962 }},
     {{ "buffer": 0, "byteOffset": {接線区間}, "byteLength": 64, "target": 34962 }},
-    {{ "buffer": 0, "byteOffset": {uv区間}, "byteLength": 32, "target": 34962 }},
+    {{ "buffer": 0, "byteOffset": {テクスチャ座標区間}, "byteLength": 32, "target": 34962 }},
     {{ "buffer": 0, "byteOffset": {インデックス区間}, "byteLength": 12, "target": 34963 }}
   ],
   "accessors": [
@@ -53,7 +53,7 @@ pub(super) fn gltfを作る(添字: usize, 共有バッファ: &絶対ファイ�
         位置区間 = 基点,
         法線区間 = 基点 + 48,
         接線区間 = 基点 + 96,
-        uv区間 = 基点 + 160,
+        テクスチャ座標区間 = 基点 + 160,
         インデックス区間 = 基点 + 192,
     )
 }

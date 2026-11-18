@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
+use crate::conform::graphiteのコード::Graphiteの生成物の振り分け;
 use crate::conform::ファイル単位::一ファイルの違反を集める;
 use crate::conform::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use crate::conform::行数の経過観察::行数の閾値;
@@ -26,7 +26,7 @@ fn 本文() -> String {
 }
 
 /// 違反の(行番号, 説明)の並びと、行数の計測があればその数えた行数を返す。
-fn 検査する(パス: &str, 原文: &str, 生成物: &Graphiteの生成物の一覧) -> (Vec<(Option<usize>, String)>, Option<usize>) {
+fn 検査する(パス: &str, 原文: &str, 生成物: &Graphiteの生成物の振り分け) -> (Vec<(Option<usize>, String)>, Option<usize>) {
     let リポジトリ = リポジトリの中の木を組み立てる();
     let 読み手 = リポジトリの中のソースの読み手::new(&リポジトリ);
     let 結果 = 一ファイルの違反を集める(&読み手, Path::new(パス), 原文, 生成物);
@@ -38,7 +38,7 @@ fn 検査する(パス: &str, 原文: &str, 生成物: &Graphiteの生成物の�
 fn graphiteの生成物には宣言の間のコメントだけの行の検査だけを当て行数の計測と説明の注釈の行数の検査は当てない() {
     let 生成物の原文 = format!("// このファイルは Graphite が生成したため手編集しないこと。\n// 生成元: src/仮の区域網の宣言.rs:5\n\n{}", 本文());
     let 一覧 = 走査した原文List::new(vec![(PathBuf::from(生成元のパス), 宣言の原文.to_string()), (PathBuf::from(生成物のパス), 生成物の原文.clone())]);
-    let 生成物 = Graphiteの生成物の一覧::from原文一覧(&一覧);
+    let 生成物 = Graphiteの生成物の振り分け::from原文一覧(&一覧);
     assert!(生成物.生成物か(Path::new(生成物のパス)));
     let (違反一覧, 数えた行数) = 検査する(生成物のパス, &生成物の原文, &生成物);
     assert_eq!(違反一覧.len(), 1, "{違反一覧:?}");
@@ -49,7 +49,7 @@ fn graphiteの生成物には宣言の間のコメントだけの行の検査だ
 #[test]
 fn 生成物でない手書きのファイルには行数の計測と説明の注釈の行数と宣言の間のコメントだけの行の全部の検査を当て行数は違反にしない() {
     let 一覧 = 走査した原文List::new(vec![(PathBuf::from(手書きのパス), 本文())]);
-    let 生成物 = Graphiteの生成物の一覧::from原文一覧(&一覧);
+    let 生成物 = Graphiteの生成物の振り分け::from原文一覧(&一覧);
     let (違反一覧, 数えた行数) = 検査する(手書きのパス, &本文(), &生成物);
     let 行番号一覧: Vec<Option<usize>> = 違反一覧.iter().map(|(行番号, _)| *行番号).collect();
     assert!(行番号一覧.contains(&Some(3)), "2行目の説明の注釈を違反とする: {違反一覧:?}");

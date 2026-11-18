@@ -6,7 +6,7 @@ use super::束縛番号の組;
 pub(super) const 束縛番号の組の一覧: [束縛番号の組; 1] = [束縛番号の組 {
     正本パス: "crates/blitz_render/src/vulkan/簡単な描き方の資源/仕上げのセットdef.rs",
     正本の前置き: "pub(super) const 仕上げが読む色の束縛番号: 束縛番号 = 束縛番号::new",
-    写しパス: "shaders/simple_finish.slang",
-    写しの変数名: "simpleColor",
+    コピーのパス: "shaders/simple_finish.slang",
+    コピーの変数名: "simpleColor",
     セット番号: 0,
 }];

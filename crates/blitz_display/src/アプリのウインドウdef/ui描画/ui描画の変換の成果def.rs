@@ -1,4 +1,4 @@
-//! GPU と OS へ渡す UI の変換成果。メインとメインでないビューポートの命令を分けて保持し、OS を持つ入力と変換へ渡す。
+//! GPU と OS へ渡す UI の変換成果。メインとメインでないビューポートの命令を分けて保持し、OS のウインドウを扱う `UI描画の入力と変換` へ渡す。
 
 use super::super::{UIの描画成果, 再描画の要求, 画面の応答};
 use super::uiテクスチャの更新def::UIテクスチャの更新;
@@ -6,7 +6,7 @@ use super::{UIを描いた範囲, 点あたり画素数, 論理座標の矩形};
 use blitz_render::ウィンドウ寸法;
 
 /// GPUへ反映する前のUI描画データ、画像の更新、OSへの出力、図形の分割に使った点あたり画素数、形が画素を描いた論理座標の矩形(計算しない変換器では無い)、再描画の要求、最後の画面の応答。
-// OSへの出力はUIの入力と変換がウィンドウへ反映して取り出し、UIテクスチャの更新はアプリのウインドウがレンダラーへ反映して取り出す。
+// OSへの出力はUI描画の入力と変換がウィンドウへ反映するために取り出し、UIテクスチャの更新はアプリのウインドウがレンダラーへ反映するために取り出す。
 pub struct UI描画の変換の成果<操作> {
     pub(super) osへの出力: egui::PlatformOutput,
     pub(super) メインのウインドウへの命令list: Vec<egui::ViewportCommand>,
@@ -14,7 +14,7 @@ pub struct UI描画の変換の成果<操作> {
     pub(super) テクスチャの更新list: Vec<UIテクスチャの更新>,
     pub(super) ui描画データ: blitz_render::UI描画データ,
     pub(super) 点あたり画素数: 点あたり画素数,
-    pub(super) uiを描いた矩形: Option<Vec<論理座標の矩形>>, // テッセレーションの前の形ごとの範囲
+    pub(super) uiを描いた矩形list: Option<Vec<論理座標の矩形>>, // テッセレーションの前の形ごとの範囲
     pub(super) 再描画の要求: 再描画の要求,
     pub(super) 画面の応答: 画面の応答<操作>,
 }
@@ -26,27 +26,27 @@ impl<操作> UI描画の変換の成果<操作> {
     }
 
     // OSへの出力をウィンドウへ反映するために取り出し、成果には空の出力を残す。
-    pub(super) fn osへの出力を引き取る(&mut self) -> egui::PlatformOutput {
+    pub(super) fn take_osへの出力(&mut self) -> egui::PlatformOutput {
         std::mem::take(&mut self.osへの出力)
     }
 
     // メインでないビューポートへの命令をそれぞれの OS のウインドウへ当てるために取り出し、成果には空の表を残す。
-    pub(super) fn メインでないビューポートへの命令を引き取る(&mut self) -> egui::ViewportIdMap<Vec<egui::ViewportCommand>> {
+    pub(super) fn takeメインでないビューポートへの命令(&mut self) -> egui::ViewportIdMap<Vec<egui::ViewportCommand>> {
         std::mem::take(&mut self.メインでないビューポートへの命令)
     }
 
     // UIテクスチャの更新をレンダラーへ反映するために取り出し、成果には空の列を残す。
-    pub(in super::super) fn テクスチャの更新一覧を引き取る(&mut self) -> Vec<UIテクスチャの更新> {
+    pub(in super::super) fn takeテクスチャの更新list(&mut self) -> Vec<UIテクスチャの更新> {
         std::mem::take(&mut self.テクスチャの更新list)
     }
 
     // 反映の後に残った描画データ・点あたり画素数・再描画の要求・画面の応答と、形が描いた論理座標の矩形をメインのウインドウの物理寸法で物理画素へ写したUIを描いた範囲を、呼び出し側へ返す組にする。
     pub(crate) fn into_uiの描画成果(self, メインの寸法: ウィンドウ寸法) -> UIの描画成果<操作> {
-        let 範囲 = self.uiを描いた矩形.map(|矩形の並び| UIを描いた範囲::from論理座標の矩形の並び(&矩形の並び, self.点あたり画素数, メインの寸法));
+        let 範囲 = self.uiを描いた矩形list.map(|矩形list| UIを描いた範囲::from論理座標の矩形list(&矩形list, self.点あたり画素数, メインの寸法));
         UIの描画成果::new(self.ui描画データ, self.点あたり画素数, self.再描画の要求, self.画面の応答, 範囲)
     }
 
-    /// 各実行の差分の順序を保った更新を観測する。先頭に、前の変換が持ち越した削除(egui が解放を知らせた画像と、使われなくなった倍率のアトラス)が並ぶ。前の変換の成果のメッシュは、この成果の更新を反映する前に描き終えるか捨てる。
+    /// 各実行の差分を順に反映したテクスチャの更新のスライスを返す。先頭に、前の変換が持ち越した削除(egui が解放を知らせた画像と、使われなくなった倍率のアトラス)が並ぶ。前の変換の成果のメッシュは、この成果の更新を反映する前に描き終えるか捨てる。
     pub fn テクスチャの更新を見る(&self) -> &[UIテクスチャの更新] {
         &self.テクスチャの更新list
     }

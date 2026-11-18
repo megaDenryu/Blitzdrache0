@@ -1,4 +1,4 @@
-//! blitz_render 全体で使う型付きエラー。層ごとの失敗の型と、それらを畳む`レンダラーError`の定義をまとめる。
+//! blitz_render 全体で使う型付きエラー。層ごとの失敗の型と、それらを1つにまとめる`レンダラーError`の定義を置く。
 //! 参照: `.claude/規約/コード/型と誤り.md` の「エラー・パニック」。Vulkanの実行時失敗は握り潰さずここへ集約し、呼び出し元へ `?` で伝播する。
 
 mod cascade;
@@ -34,8 +34,8 @@ mod 生成要求不一致error;
 #[path = "error/視点ごとの描画資源error.rs"]
 mod 視点ごとの描画資源error;
 #[cfg(feature = "重ね描き")]
-#[path = "error/重ね描きの失敗.rs"]
-mod 重ね描きの失敗;
+#[path = "error/重ね描きerror.rs"]
+mod 重ね描きerror;
 #[path = "error/重みの画像の書き換え.rs"]
 mod 重みの画像の書き換え;
 #[path = "error/頂点の書き換え.rs"]
@@ -59,6 +59,6 @@ pub use 照明問い合わせの梱包error::照明問い合わせの梱包Error
 pub use 生成要求不一致error::生成要求不一致Error;
 pub use 視点ごとの描画資源error::視点ごとの描画資源Error;
 #[cfg(feature = "重ね描き")]
-pub use 重ね描きの失敗::重ね描きError;
+pub use 重ね描きerror::重ね描きError;
 pub use 重みの画像の書き換え::重みの画像の書き換えError;
 pub use 頂点の書き換え::頂点の書き換えError;

@@ -27,7 +27,7 @@ fn コピーを積む(積み先と取り出し口: &GPU命令の積み先と宣�
             depth: 1,
         });
     let 領域一覧 = [領域];
-    // 安全性: command_bufferは記録中、深度画像はグラフの導いたバリアでTRANSFER_DST_OPTIMALへ切り替え済み、
+    // 安全性: command_bufferは命令を積んでいる途中、深度画像はグラフの導いたバリアでTRANSFER_DST_OPTIMALへ切り替え済み、
     // バッファは寸法ぶんの単精度の列で確保済みである(`合成深度の注入::try_new`が同じ寸法から作る)。
     unsafe {
         積み先と取り出し口

@@ -16,7 +16,7 @@
 use blitz_collision::shape::{全方向へ広げる長さ, 大域の軸平行の直方体};
 use blitz_math::{メートル, ワールド, 変位, 大域メートル, 大域ワールド位置};
 
-use super::super::storage::チャンクごとの静的物理形状の保管;
+use super::super::チャンクごとの静的物理形状の保管def::チャンクごとの静的物理形状の保管;
 use super::candidate::静的な子形状の候補;
 use super::error::静的世界の候補の選別Error;
 use crate::世界への問い合わせ::問い合わせ完全性;

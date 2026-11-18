@@ -8,7 +8,7 @@ use super::super::リポジトリの中のソースの読み手def::リポジト
 use std::path::{Component, Path, PathBuf};
 
 use super::super::error::規約検査Error;
-use super::super::graphiteのコード::{Graphiteの生成物の一覧, 対象外にした生成物};
+use super::super::graphiteのコード::{Graphiteの生成物の振り分け, 対象外にした生成物};
 use super::super::report::検査の報告;
 use super::super::原文の字句解析::コードだけの行一覧;
 use super::super::走査した原文の一覧::走査した原文List;
@@ -38,7 +38,7 @@ pub fn try_全ファイルを検査する(読み手: &リポジトリの中の�
 /// 読み終えた原文の一覧を検査する。ファイルを読む境界から分けるのは、テストが原文を組んで同じ工程を通すためである。
 pub(crate) fn 原文一覧を検査する(原文一覧: Vec<(PathBuf, String)>) -> 検査の報告 {
     let 原文一覧 = 走査した原文List::new(原文一覧);
-    let 生成物 = Graphiteの生成物の一覧::from原文一覧(&原文一覧);
+    let 生成物 = Graphiteの生成物の振り分け::from原文一覧(&原文一覧);
     let mut モジュール構造の違反list = Vec::new();
     let mut ソース一覧 = Vec::new();
     for (パス, 内容) in 原文一覧.並び() {

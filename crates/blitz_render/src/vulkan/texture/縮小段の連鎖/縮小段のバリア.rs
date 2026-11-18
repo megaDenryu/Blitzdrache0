@@ -13,7 +13,7 @@ fn 積む(積み先: GPU命令の積み先<'_>, バリア: vk::ImageMemoryBarrie
     let command_buffer = 積み先.コマンドバッファ();
     let バリア一覧 = [バリア];
     let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&バリア一覧);
-    // 安全性: command_bufferは転送実行環境が記録用に開始済みで、imageは生成済み。
+    // 安全性: command_bufferは転送実行環境が命令を積むために開始済みで、imageは生成済み。
     unsafe { device.cmd_pipeline_barrier2(command_buffer, &依存情報) };
 }
 

@@ -34,7 +34,7 @@ pub(super) fn 粒子描画パスを宣言する<'a>(カラー: 画像ハンド�
             let viewport一覧 = [viewport];
             let シザー一覧 = [シザー];
 
-            // 安全性: command_bufferは記録中で、pipeline・ディスクリプタセットは生成済み。
+            // 安全性: command_bufferは命令を積んでいる途中で、pipeline・ディスクリプタセットは生成済み。
             // 粒子の描画layoutは頂点ステージの16バイト範囲(カメラ相対の基準原点)を宣言済みである。
             unsafe {
                 device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, 粒子入力.描画パイプライン);

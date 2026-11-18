@@ -8,7 +8,7 @@ use crate::vulkan::frame::描画コマンド::to_f32丸めず;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::graph::クリア指定;
 
-/// 前提: command_bufferは記録中で、pipeline・layout・ディスクリプタセットは互換の組として
+/// 前提: command_bufferは命令を積んでいる途中で、pipeline・layout・ディスクリプタセットは互換の組として
 /// 生成済み。プッシュ定数を渡す場合、そのバイト数はlayoutのFRAGMENT範囲宣言と一致すること。
 pub(super) fn コマンドを積む(積み先: GPU命令の積み先<'_>, pipeline: vk::Pipeline, layout: vk::PipelineLayout, ディスクリプタセット: vk::DescriptorSet, 描く範囲: vk::Rect2D, プッシュ定数: Option<&[u8]>) {
     全画面三角形の描画を積む(積み先, pipeline, layout, Some(ディスクリプタセット), 描く範囲, プッシュ定数);

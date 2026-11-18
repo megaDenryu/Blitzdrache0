@@ -9,6 +9,6 @@ use super::定数の組;
 pub(super) const 定数一覧: [定数の組; 1] = [定数の組 {
     正本パス: "crates/blitz_render/src/vulkan/sync.rs",
     正本の前置き: "pub(crate) const 進行中フレーム数: usize = ",
-    写しパス: "crates/blitz_app/src/smoke/plan.rs",
-    写しの前置き: "const 適用から判定までの描画機会の隔たり: u64 = ",
+    コピーのパス: "crates/blitz_app/src/smoke/plan.rs",
+    コピーの前置き: "const 適用から判定までの描画機会の隔たり: u64 = ",
 }];

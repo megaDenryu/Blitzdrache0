@@ -79,7 +79,7 @@ impl 開いたビューポート {
         self.winit統合.on_window_event(&self.ウインドウ, 出来事).repaint
     }
 
-    /// egui がこのウインドウへ求めた命令(積み重ねた設定の変化から出た題名・最小の大きさや、中身を組む関数が送った位置・最大化など)を、このウインドウへ当てる。画面の写しと切り取り・写し・貼り付けの求めは、egui-winit が当てずに返す求めであり、受け取る先が無いため捨てる。
+    /// egui がこのウインドウへ求めた命令(積み重ねた設定の変化から出た題名・最小の大きさや、中身を組む関数が送った位置・最大化など)を、このウインドウへ当てる。スクリーンショットと切り取り・コピー・貼り付けの求めは、egui-winit が当てずに返す求めであり、受け取る先が無いため捨てる。
     pub(in crate::アプリのウインドウdef) fn 命令を当てる(&mut self, 本体: &egui::Context, 命令: Vec<egui::ViewportCommand>) {
         if 命令.is_empty() {
             return;
@@ -116,7 +116,7 @@ fn 持ち主にする(属性: WindowAttributes, 持ち主: &Window) -> WindowAtt
     }
 }
 
-// 持ち主のウインドウを作る手段を Windows でしか使わないため、ほかの OS では属性をそのまま使う。
+// ウインドウに持ち主を設定する手段を Windows でしか使わないため、ほかの OS では属性をそのまま使う。
 #[cfg(not(windows))]
 fn 持ち主にする(属性: WindowAttributes, _持ち主: &Window) -> WindowAttributes {
     属性

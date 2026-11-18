@@ -1,10 +1,10 @@
-//! vkCmdCopyImageToBufferの記録。読み戻し要求時のみ呼ばれる。
+//! vkCmdCopyImageToBufferを積む工程。読み戻し要求時のみ呼ばれる。
 
 use ash::vk;
 
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 
-pub(super) fn コピーを記録する(積み先: GPU命令の積み先<'_>, 画像: vk::Image, バッファ: vk::Buffer, 寸法: vk::Extent2D, 面: vk::ImageAspectFlags) {
+pub(super) fn コピーを積む(積み先: GPU命令の積み先<'_>, 画像: vk::Image, バッファ: vk::Buffer, 寸法: vk::Extent2D, 面: vk::ImageAspectFlags) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let 領域 = vk::BufferImageCopy::default()
@@ -15,7 +15,7 @@ pub(super) fn コピーを記録する(積み先: GPU命令の積み先<'_>, 画
             depth: 1,
         });
     let 領域一覧 = [領域];
-    // 安全性: command_bufferは記録中、画像はTRANSFER_SRC_OPTIMALへ切り替え済み、
+    // 安全性: command_bufferは命令を積んでいる途中、画像はTRANSFER_SRC_OPTIMALへ切り替え済み、
     // バッファは呼び出し元が寸法ぶんの容量で確保済み(読み戻しバッファの確保)。
     unsafe {
         device.cmd_copy_image_to_buffer(command_buffer, 画像, vk::ImageLayout::TRANSFER_SRC_OPTIMAL, バッファ, &領域一覧);

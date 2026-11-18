@@ -12,7 +12,7 @@ use crate::vulkan::descriptor::照明問い合わせの割り当て済みセッ�
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(super) struct スロット資源 {
-    pub(super) クラスタ格子: クラスタ格子の資源, // 選別のコンピュートだけが書く2本。CPUからの書き込みの口を持たない。
+    pub(super) クラスタ格子: クラスタ格子の資源, // 選別のコンピュートだけが書く2本。CPUから書き込むメソッドを持たない。
     pub(super) セット: 照明問い合わせの割り当て済みセット,
 }
 

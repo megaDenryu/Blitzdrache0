@@ -8,6 +8,6 @@ use super::定数の組;
 pub(super) const 定数一覧: [定数の組; 1] = [定数の組 {
     正本パス: "crates/blitz_asset_compiler/src/実行時形式へのコンパイル/建物外形カタログdef/catalog.rs",
     正本の前置き: "pub const 現在の形式版: u32 = ",
-    写しパス: "crates/editor_server/src/resource/建物外形カタログdef.rs",
-    写しの前置き: "pub const 建物外形カタログの現在の形式版: u32 = ",
+    コピーのパス: "crates/editor_server/src/resource/建物外形カタログdef.rs",
+    コピーの前置き: "pub const 建物外形カタログの現在の形式版: u32 = ",
 }];

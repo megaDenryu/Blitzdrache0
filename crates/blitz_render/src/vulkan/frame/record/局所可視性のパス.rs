@@ -48,7 +48,7 @@ fn コンピュートを積む(積み先と取り出し口: &GPU命令の積み�
     let device = 積み先と取り出し口.積み先().論理デバイス();
     let command_buffer = 積み先と取り出し口.積み先().コマンドバッファ();
     let セット一覧 = [入力.セット];
-    // 安全性: command_bufferは記録中で、pipeline・layout・セットは生成済み。定数の長さはレイアウトが宣言した範囲と一致する。
+    // 安全性: command_bufferは命令を積んでいる途中で、pipeline・layout・セットは生成済み。定数の長さはレイアウトが宣言した範囲と一致する。
     unsafe {
         device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, pipeline);
         device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, 入力.レイアウト, 0, &セット一覧, &[]);

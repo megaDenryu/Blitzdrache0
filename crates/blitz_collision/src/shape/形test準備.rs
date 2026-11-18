@@ -3,8 +3,8 @@
 
 use blitz_math::{クォータニオン, メートル, ローカル, 位置};
 
-use super::capsule::カプセル;
 use super::triangle::局所座標の三角形;
+use super::カプセルdef::カプセル;
 use super::任意姿勢の直方体def::任意姿勢の直方体;
 use super::動く任意姿勢の直方体def::動く任意姿勢の直方体;
 use super::局所座標の軸平行の直方体def::局所座標の軸平行の直方体;

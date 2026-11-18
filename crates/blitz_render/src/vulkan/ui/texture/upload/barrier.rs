@@ -24,7 +24,7 @@ pub(super) fn 画像を転送先レイアウトへ切り替える(積み先: GPU
         .subresource_range(部分範囲());
     let バリア一覧 = [バリア];
     let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&バリア一覧);
-    // 安全性: command_bufferは転送実行環境が記録用に開始済みで、imageは生成直後の
+    // 安全性: command_bufferは転送実行環境が命令を積むために開始済みで、imageは生成直後の
     // UNDEFINEDレイアウト。このバリアが唯一の書き手。
     unsafe { device.cmd_pipeline_barrier2(command_buffer, &依存情報) };
 }
@@ -45,6 +45,6 @@ pub(super) fn 画像をシェーダー読み取り専用レイアウトへ切り
         .subresource_range(部分範囲());
     let バリア一覧 = [バリア];
     let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&バリア一覧);
-    // 安全性: command_bufferは記録中で、imageは直前のコピーでTRANSFER_DST_OPTIMAL。
+    // 安全性: command_bufferは命令を積んでいる途中で、imageは直前のコピーでTRANSFER_DST_OPTIMAL。
     unsafe { device.cmd_pipeline_barrier2(command_buffer, &依存情報) };
 }
