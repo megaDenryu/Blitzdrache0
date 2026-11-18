@@ -61,5 +61,5 @@ fn try_頂点を読む(入力: &mut 読取位置<'_>) -> Result<メッシュ頂�
     let 法線 = 方向::try_new(入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?).map_err(|_| メッシュ頂点属性の生成Error::法線が不正)?;
     let 接線 = 頂点の接線::try_fromxyzw配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| メッシュ頂点属性の生成Error::接線が不正)?;
     let uv = [入力.try_f32()?, 入力.try_f32()?];
-    Ok(メッシュ頂点属性::new(位置, 法線, 接線, uv))
+    Ok(メッシュ頂点属性::try_from位置と法線と接線とuv(位置, 法線, 接線, uv)?)
 }

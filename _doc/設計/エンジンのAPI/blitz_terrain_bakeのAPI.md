@@ -90,7 +90,7 @@
 
 外周の順は、北辺(Zが最小の辺)をX昇順、東辺(Xが最大の辺)をZ昇順、南辺(Zが最大の辺)をX降順、西辺(Xが最小の辺)をZ降順とし、角を1度ずつ含む。北はワールドの-Z側であり、重み格子のZが0の行(チャンクの北端)と同じ向きである。根拠: `terrain/skirt.rs:45`、`terrain/skirt.rs:48`、`terrain/skirt.rs:51`、`terrain/skirt.rs:54`、`terrain/skirt.rs:57`。
 
-スカートは外周の最後と先頭も結び、下げた頂点は元の頂点の法線・接線・テクスチャ座標を保つ。根拠: `terrain/skirt.rs:3`、`terrain/skirt.rs:24`、`terrain/skirt.rs:36`、`terrain/skirt.rs:40`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:30`。
+スカートは外周の最後と先頭も結び、下げた頂点は元の頂点の法線・接線・テクスチャ座標を保つ。根拠: `terrain/skirt.rs:3`、`terrain/skirt.rs:24`、`terrain/skirt.rs:36`、`terrain/skirt.rs:40`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:34`。
 
 1段の辺分割数をnとすると、表面頂点は `(n+1)²` 個、追加のスカート頂点は `4n` 個、三角形は表面の `2n²` 枚とスカートの `8n` 枚である。根拠: `terrain/surface.rs:23`、`terrain/surface.rs:38`、`terrain/surface.rs:44`、`terrain/skirt.rs:35`、`terrain/skirt.rs:40`、`terrain/skirt.rs:48`。
 
@@ -104,7 +104,7 @@
 
 `try_段別メッシュを焼く` は段一覧が空ならパニックになるが、現在の段一覧の生成は必ず先頭を追加するため、公開の諸元から空の一覧を指定する手段はない。根拠: `terrain/詳細段の焼き.rs:16`、`terrain/詳細段の焼き.rs:17`、`terrain/地形段諸元def.rs:25`、`terrain/地形段諸元def.rs:26`。
 
-隣り合う詳細段の辺の最大偏差と安全幅の和が有限でなく、スカートの深さをメートルとして作れないときは、パニックにせず `高さ格子エラー::スカートの深さが非有限` で返す。スカートの下げた頂点の位置が有限でないときは、`メッシュ頂点属性の生成Error::位置が非有限` を `高さ格子エラー::頂点属性が不正` で包んで返す。高さだけを焼き直す経路も同じ失敗を `地形の焼きError` で返す。根拠: `terrain/スカートの深さ.rs:37`、`terrain/スカートの深さ.rs:38`、`terrain/skirt.rs:24`、`terrain/頂点だけの焼きdef.rs:78`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:30`。
+隣り合う詳細段の辺の最大偏差と安全幅の和が有限でなく、スカートの深さをメートルとして作れないときは、パニックにせず `高さ格子エラー::スカートの深さが非有限` で返す。スカートの下げた頂点の位置が有限でないときは、`メッシュ頂点属性の生成Error::位置が非有限` を `高さ格子エラー::頂点属性が不正` で包んで返す。高さだけを焼き直す経路も同じ失敗を `地形の焼きError` で返す。根拠: `terrain/スカートの深さ.rs:37`、`terrain/スカートの深さ.rs:38`、`terrain/skirt.rs:24`、`terrain/頂点だけの焼きdef.rs:78`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:34`。
 
 ## 4. 高さだけを焼き直す
 
