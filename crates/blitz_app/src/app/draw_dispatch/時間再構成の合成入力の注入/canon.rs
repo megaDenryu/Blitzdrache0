@@ -7,8 +7,8 @@
 #[path = "canon/pixel.rs"]
 mod pixel;
 #[cfg(test)]
-#[path = "canon/出現領域の許容の写しの一致tests.rs"]
-mod 出現領域の許容の写しの一致tests;
+#[path = "canon/出現領域の許容のコピーの一致tests.rs"]
+mod 出現領域の許容のコピーの一致tests;
 
 use blitz_engine::時間再構成::{今のフレームの寄与率, 出現領域の相対許容, 線形色};
 use blitz_math::透視投影の量;
