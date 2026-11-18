@@ -46,7 +46,7 @@ impl MValueObject for エディターの利用者ごとの設定 {}
 #[derive(Debug, Error)]
 pub(crate) enum 設定のreadError {
     #[error("保存したカメラの量を作れなかった: {0}")]
-    カメラの向きと距離を作れなかった(#[from] blitz_math::単位の量の生成Error),
+    カメラの向きと距離の不正(#[from] blitz_math::単位の量の生成Error),
     #[error("保存した設定のファイルを読めなかった: {0}")]
     ファイルを読めなかった(std::io::Error),
     #[error("保存した設定の内容を読めなかった: {0}")]
@@ -68,7 +68,7 @@ impl 読めなかった理由の判定 for 設定のreadError {
         match self {
             Self::バージョン不一致(理由) => 読めなかった理由Kind::バージョン不一致(*理由),
             Self::ファイルを読めなかった(_) => 読めなかった理由Kind::入出力失敗,
-            Self::カメラの向きと距離を作れなかった(_) | Self::内容を読めなかった(_) => 読めなかった理由Kind::内容破損,
+            Self::カメラの向きと距離の不正(_) | Self::内容を読めなかった(_) => 読めなかった理由Kind::内容破損,
         }
     }
 }
