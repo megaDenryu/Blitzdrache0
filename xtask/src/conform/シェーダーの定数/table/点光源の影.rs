@@ -17,25 +17,25 @@ pub(super) const 定数一覧: [定数の組; 4] = [
     定数の組 {
         正本パス: "crates/blitz_render/src/点光源の影/投影の契約def.rs",
         正本の前置き: "const 面の近面のメートル: f32 = ",
-        写しパス: "shaders/point_light_shadow_projection.slang",
-        写しの前置き: "static const float pointLightShadowNearPlaneMeters = ",
+        コピーのパス: "shaders/point_light_shadow_projection.slang",
+        コピーの前置き: "static const float pointLightShadowNearPlaneMeters = ",
     },
     定数の組 {
         正本パス: "crates/blitz_render/src/点光源の影/深度の偏り.rs",
         正本の前置き: "pub const 点光源の影の深度の偏りのメートル: f32 = ",
-        写しパス: "shaders/point_light_shadow_sample.slang",
-        写しの前置き: "static const float pointLightShadowDepthBiasMeters = ",
+        コピーのパス: "shaders/point_light_shadow_sample.slang",
+        コピーの前置き: "static const float pointLightShadowDepthBiasMeters = ",
     },
     定数の組 {
         正本パス: 容量の正本,
         正本の前置き: "pub const 影を持てる灯の上限件数: usize = ",
-        写しパス: 確保量の写し,
-        写しの前置き: "const 影を持てる灯の上限件数: u64 = ",
+        コピーのパス: 確保量の写し,
+        コピーの前置き: "const 影を持てる灯の上限件数: u64 = ",
     },
     定数の組 {
         正本パス: 容量の正本,
         正本の前置き: "pub const 点光源の影の面の一辺: u32 = ",
-        写しパス: 確保量の写し,
-        写しの前置き: "const 点光源の影の面の一辺: u64 = ",
+        コピーのパス: 確保量の写し,
+        コピーの前置き: "const 点光源の影の面の一辺: u64 = ",
     },
 ];

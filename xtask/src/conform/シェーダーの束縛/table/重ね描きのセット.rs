@@ -6,7 +6,7 @@ use super::束縛番号の組;
 pub(super) const 束縛番号の組の一覧: [束縛番号の組; 1] = [束縛番号の組 {
     正本パス: "crates/blitz_render/src/vulkan/重ね描き/深度を読むディスクリプタdef.rs",
     正本の前置き: "pub(super) const 深度の束縛番号: 束縛番号 = 束縛番号::new",
-    写しパス: "shaders/overlay.slang",
-    写しの変数名: "sceneDepth",
+    コピーのパス: "shaders/overlay.slang",
+    コピーの変数名: "sceneDepth",
     セット番号: 0,
 }];

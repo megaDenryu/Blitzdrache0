@@ -11,7 +11,7 @@ use super::ビルドの出力先def::ビルドの出力先;
 use super::リポジトリルートdef::リポジトリルート;
 use super::作ったライセンス表示def::作ったライセンス表示;
 use super::組んだエディターの実行ファイルdef::組んだエディターの実行ファイル;
-use crate::webの画面の写し::WEBの画面のフォルダーの名前;
+use crate::webの画面のコピー::WEBの画面のフォルダーの名前;
 use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側のビルド結果;
 
 blitz_file::パスの木! {

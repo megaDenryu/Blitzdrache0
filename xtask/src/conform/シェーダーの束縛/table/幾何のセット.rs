@@ -7,15 +7,15 @@ pub(super) const 束縛番号の組の一覧: [束縛番号の組; 2] = [
     束縛番号の組 {
         正本パス: "crates/blitz_render/src/vulkan/descriptor/ジオメトリと可視のセット.rs",
         正本の前置き: "pub(crate) const 個体レコードの束縛番号: 束縛番号 = 束縛番号::new",
-        写しパス: "shaders/instance_transform.slang",
-        写しの変数名: "instanceTransforms",
+        コピーのパス: "shaders/instance_transform.slang",
+        コピーの変数名: "instanceTransforms",
         セット番号: 1,
     },
     束縛番号の組 {
         正本パス: "crates/blitz_render/src/vulkan/descriptor/ジオメトリと可視のセット.rs",
         正本の前置き: "pub(crate) const 可視ID列の束縛番号: 束縛番号 = 束縛番号::new",
-        写しパス: "shaders/visible_id.slang",
-        写しの変数名: "visibleInstanceIds",
+        コピーのパス: "shaders/visible_id.slang",
+        コピーの変数名: "visibleInstanceIds",
         セット番号: 1,
     },
 ];

@@ -11,12 +11,12 @@ const 空間ハッシュ: &str = "shaders/cloth_hash.slang";
 const 目標拘束: &str = "shaders/cloth_target.slang";
 const 曲げ拘束: &str = "shaders/cloth_bending.slang";
 
-const fn 束縛番号の組を組み立てる(前置き: &'static str, 写しパス: &'static str, 写しの変数名: &'static str) -> 束縛番号の組 {
+const fn 束縛番号の組を組み立てる(前置き: &'static str, コピーのパス: &'static str, コピーの変数名: &'static str) -> 束縛番号の組 {
     束縛番号の組 {
         正本パス: 正本,
         正本の前置き: 前置き,
-        写しパス,
-        写しの変数名,
+        コピーのパス,
+        コピーの変数名,
         セット番号: 0,
     }
 }

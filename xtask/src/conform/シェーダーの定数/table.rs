@@ -51,8 +51,8 @@ mod 遠方環境;
 pub(super) struct 定数の組 {
     pub(super) 正本パス: &'static str,
     pub(super) 正本の前置き: &'static str,
-    pub(super) 写しパス: &'static str,
-    pub(super) 写しの前置き: &'static str,
+    pub(super) コピーのパス: &'static str,
+    pub(super) コピーの前置き: &'static str,
 }
 
 /// 領域ごとの台帳。並びは検査の順にだけ効く。
