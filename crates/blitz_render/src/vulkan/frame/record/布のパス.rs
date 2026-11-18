@@ -11,7 +11,7 @@ mod 拘束の工程;
 #[path = "布のパス/衝突の工程.rs"]
 mod 衝突の工程;
 
-pub(crate) use sequence::布の1刻みのパス数;
+pub(crate) use sequence::布の1刻みのパス数上限;
 
 use crate::vulkan::frame::{布のシミュレーションのバッファ, 布描画入力};
 use crate::vulkan::graph::{グラフ, バッファハンドル, 前フレームコンピュート読み出し後状態, 前フレーム頂点入力読み出し後状態};
