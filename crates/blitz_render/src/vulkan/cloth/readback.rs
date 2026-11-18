@@ -49,7 +49,7 @@ fn 布の粒子と乗数のコピーを積む<'a>(グラフ: &mut グラフ<'a>,
         move |積み先と取り出し口| {
             let device = 積み先と取り出し口.積み先().論理デバイス();
             let command_buffer = 積み先と取り出し口.積み先().コマンドバッファ();
-            // 安全性: command_bufferは記録中、転送元は用途の宣言からグラフがバリアを導き、受け皿は同じ長さで確保済みである。
+            // 安全性: command_bufferは命令を積んでいる途中、転送元は用途の宣言からグラフがバリアを導き、受け皿は同じ長さで確保済みである。
             unsafe {
                 device.cmd_copy_buffer(
                     command_buffer,

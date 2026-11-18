@@ -39,7 +39,7 @@ impl<'a> バリア発行器<'a> {
         self.vk画像バリア一覧.extend(画像バリア一覧.iter().map(|バリア| バリア.to画像メモリバリア(self.画像レジストリ)));
         self.vkバッファバリア一覧.extend(バッファバリア一覧.iter().map(|バリア| バリア.toバッファメモリバリア(self.バッファレジストリ)));
         let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&self.vk画像バリア一覧).buffer_memory_barriers(&self.vkバッファバリア一覧);
-        // 安全性: command_bufferは記録中で、各画像・バッファはレジストリに登録済みのVulkanリソース。一覧は命令の発行が返るまで有効である。
+        // 安全性: command_bufferは命令を積んでいる途中で、各画像・バッファはレジストリに登録済みのVulkanリソース。一覧は命令の発行が返るまで有効である。
         unsafe { self.積み先.論理デバイス().cmd_pipeline_barrier2(self.積み先.コマンドバッファ(), &依存情報) };
     }
 }

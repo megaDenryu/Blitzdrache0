@@ -1,5 +1,5 @@
 //! 遠方環境の生成パスの宣言。コンピュートで立方体画像の6層を1度の計算の発行で焼く。
-//! 本番のフレーム記録と読み戻し検査の両方がこの1つの宣言を使うため、検査は本番と同じバリア導出を通る。
+//! 本番のフレームの命令を積む工程と読み戻し検査の両方がこの1つの宣言を使うため、検査は本番と同じバリア導出を通る。
 //! begin/end renderingは無く、GPU命令をコマンドバッファへ積むクロージャはバインドと計算の発行だけを書く。
 //!
 //! 書き込み先を「書き画像」として宣言することで、後続パスがこの画像を読むときのバリアをグラフが導く。
@@ -37,13 +37,13 @@ impl 遠方環境の生成入力 {
                 let set一覧 = [self.ディスクリプタセット];
                 let [横の計算の班数, 縦の計算の班数, 層の計算の班数] = self.計算の班数;
 
-                // 安全性: command_bufferは記録中で、pipeline・ディスクリプタセットは生成済み。
+                // 安全性: command_bufferは命令を積んでいる途中で、pipeline・ディスクリプタセットは生成済み。
                 unsafe {
                     device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, self.pipeline);
                     device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, self.layout, 0, &set一覧, &[]);
                 }
                 let バイト列 = self.即時定数.バイト列();
-                // 安全性: command_bufferは記録中で、layoutはこの入力のパイプラインのものである。
+                // 安全性: command_bufferは命令を積んでいる途中で、layoutはこの入力のパイプラインのものである。
                 // バイト列の長さはパイプラインレイアウトが宣言した即時定数の範囲と、シェーダー側の宣言の両方に一致する。
                 unsafe {
                     device.cmd_push_constants(command_buffer, self.layout, vk::ShaderStageFlags::COMPUTE, 0, &バイト列);

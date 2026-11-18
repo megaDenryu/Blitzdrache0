@@ -56,6 +56,6 @@ fn 画像を汎用レイアウトへ切り替える(積み先: GPU命令の積�
         .subresource_range(部分範囲());
     let バリア一覧 = [バリア];
     let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&バリア一覧);
-    // 安全性: command_bufferは転送実行環境が記録用に開始済みで、画像は生成直後のUNDEFINEDレイアウト。このバリアが唯一の書き手。
+    // 安全性: command_bufferは転送実行環境が命令を積むために開始済みで、画像は生成直後のUNDEFINEDレイアウト。このバリアが唯一の書き手。
     unsafe { device.cmd_pipeline_barrier2(command_buffer, &依存情報) };
 }

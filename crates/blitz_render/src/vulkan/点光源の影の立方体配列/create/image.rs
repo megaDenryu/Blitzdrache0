@@ -34,7 +34,7 @@ pub(super) fn try_立方体配列ビューを作る(確保係: &GPU資源の確�
     try_点光源の影の画像のビューを作る(確保係, 画像, vk::ImageViewType::CUBE_ARRAY, 0, 点光源の影の層数())
 }
 
-/// 指定した層だけを見る2Dビュー。面ごとの影の記録が深度アタッチメントとして使う。
+/// 指定した層だけを見る2Dビュー。面ごとの影の命令を積む工程が深度アタッチメントとして使う。
 pub(super) fn try_層ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image, 層: u32) -> Result<vk::ImageView, レンダラーError> {
     try_点光源の影の画像のビューを作る(確保係, 画像, vk::ImageViewType::TYPE_2D, 層, 1)
 }
