@@ -9,19 +9,19 @@ use blitz_editor_core::開いている編集ファイルの識別子;
 
 use crate::お知らせ欄へ出す知らせdef::お知らせ欄へ出す知らせ;
 
-/// ファイルを映す結果Resultとは、ファイルを映すパネルが映す種類のファイルを新しく作るか開いてパネルに映したか(映した編集中のファイルを持つ)、保存先を選ぶ画面でキャンセルして取りやめたか、足せなくて理由の知らせを出すかの区別のことである。
+/// ファイルを映すResultとは、ファイルを映すパネルが映す種類のファイルを新しく作るか開いてパネルに映したか(映した編集中のファイルを持つ)、保存先を選ぶ画面でキャンセルして取りやめたか、足せなくて理由の知らせを出すかの区別のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub(in super::super) enum ファイルを映す結果Result {
+pub(in super::super) enum ファイルを映すResult {
     映した(開いている編集ファイルの識別子), // 前提: その編集中のファイルは開いている(作る側が開いているファイルの管理で足したばかりである)
     取りやめた,
     映せなかった(お知らせ欄へ出す知らせ),
 }
 
-impl M不変Data for ファイルを映す結果Result {}
-impl MValueObject for ファイルを映す結果Result {}
-impl MResult for ファイルを映す結果Result {}
+impl M不変Data for ファイルを映すResult {}
+impl MValueObject for ファイルを映すResult {}
+impl MResult for ファイルを映すResult {}
 
-impl ファイルを映す結果Result {
+impl ファイルを映すResult {
     /// 映したなら直ちに、ほかは要求なし。パネルの木は組み終わっているため、映したパネルを描き直すには描画をもう1回求める。
     pub(in super::super) fn 求める再描画(&self) -> 再描画の要求 {
         match self {
