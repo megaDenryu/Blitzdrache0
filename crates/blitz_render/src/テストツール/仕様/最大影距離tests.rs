@@ -22,11 +22,11 @@ fn 最大影距離の見本一覧() -> [最大影距離の見本; 3] {
 
 #[test]
 fn 明示の距離区分境界は最大影距離未満でなければならない() {
-    let mut 失敗List = Vec::new();
+    let mut 失敗list = Vec::new();
     for 見本 in 最大影距離の見本一覧() {
         if (距離区分の割り当て::try_from明示の境界と最大影距離(明示の距離区分境界::try_new([25.0, 100.0, 1000.0].map(メートル::new)).unwrap(), メートル::new(見本.最大影距離)).is_ok()) != 見本.受理するか {
-            失敗List.push(format!("見本「{}」: 結果が期待と違う", 見本.名前));
+            失敗list.push(format!("見本「{}」: 結果が期待と違う", 見本.名前));
         }
     }
-    assert!(失敗List.is_empty(), "{}", 失敗List.join("\n"));
+    assert!(失敗list.is_empty(), "{}", 失敗list.join("\n"));
 }
