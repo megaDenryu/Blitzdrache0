@@ -16,7 +16,7 @@
 use crate::joint::{接合面上の位置, 法線方向のずらし};
 
 use super::super::part::部品ID;
-use super::frame_extension::{継ぎ足しの指定, 連なりを伸ばせるか, 骨格へ継ぎ足すもの};
+use super::骨格へ継ぎ足すものdef::{継ぎ足しの指定, 連なりを伸ばせるか, 骨格へ継ぎ足すもの};
 use super::instruction::接合の指示;
 use super::はめ口へ入れるものdef::はめ口の指定;
 use super::候補を引く器def::候補を引く器;

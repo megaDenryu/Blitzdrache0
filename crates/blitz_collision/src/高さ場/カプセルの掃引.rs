@@ -16,12 +16,8 @@
 mod candidate;
 #[path = "カプセルの掃引/candidate_dispatch.rs"]
 mod candidate_dispatch;
-#[path = "カプセルの掃引/capsule.rs"]
-mod capsule;
 #[path = "カプセルの掃引/contact.rs"]
 mod contact;
-#[path = "カプセルの掃引/covering.rs"]
-mod covering;
 #[path = "カプセルの掃引/crossing.rs"]
 mod crossing;
 #[path = "カプセルの掃引/error.rs"]
@@ -44,6 +40,8 @@ mod 升目の地表の三角形def;
 mod 半径の下限;
 #[path = "カプセルの掃引/地表の三角形の内側.rs"]
 mod 地表の三角形の内側;
+#[path = "カプセルの掃引/掃引の水平の覆いdef.rs"]
+mod 掃引の水平の覆いdef;
 #[path = "カプセルの掃引/掃引の走査が調べた範囲def.rs"]
 mod 掃引の走査が調べた範囲def;
 #[path = "カプセルの掃引/触れた場所def.rs"]
@@ -53,9 +51,10 @@ mod 触れた場所def;
 mod 長さの上限の算術tests;
 #[path = "カプセルの掃引/高さ場のカプセルの掃引の問い合わせdef.rs"]
 mod 高さ場のカプセルの掃引の問い合わせdef;
+#[path = "カプセルの掃引/高さ場を掃引するカプセルdef.rs"]
+mod 高さ場を掃引するカプセルdef;
 
 pub use crate::solver::掃引で動けた割合;
-pub use capsule::高さ場を掃引するカプセル;
 pub use contact::掃引したカプセルの地表への接触;
 pub use error::カプセルの掃引の問い合わせError;
 pub use feature::地表に触れた特徴;
@@ -64,3 +63,4 @@ pub use カプセルの掃引と高さ場の接触の結果def::カプセルの�
 pub use 半径の下限::高さ場を掃引するカプセルの半径の下限メートル;
 pub use 掃引の走査が調べた範囲def::掃引の走査が調べた範囲;
 pub use 高さ場のカプセルの掃引の問い合わせdef::高さ場のカプセルの掃引の問い合わせ;
+pub use 高さ場を掃引するカプセルdef::高さ場を掃引するカプセル;

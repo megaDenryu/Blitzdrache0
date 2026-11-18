@@ -12,7 +12,7 @@ use crate::joint::接合点名;
 use super::規則のerror::規則の生成Error;
 use super::選択肢の添字::calc添字;
 
-/// 幹の1節から枝を生やすかどうかの1つの候補。
+/// 幹の1節から枝を生やすかどうかの候補の1つ。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 節の枝 {
     生やさない,

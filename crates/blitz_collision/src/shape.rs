@@ -17,9 +17,10 @@
 //! 参照: `_doc/設計/世界の形と衝突基盤.md`「層の定義」「判断5: 形状の目録を先に確定する(物理形状と描画形状は別物)」
 
 mod box_face_side;
-mod capsule;
 mod error;
 mod triangle;
+#[path = "shape/カプセルdef.rs"]
+mod カプセルdef;
 #[path = "shape/カプセルの半径の下限.rs"]
 mod カプセルの半径の下限;
 #[path = "shape/カプセルの生成errordef.rs"]
@@ -89,9 +90,9 @@ mod 軸平行の直方体def;
 mod 面の向きを備えた三角形def;
 
 pub use box_face_side::直方体の面の向き;
-pub use capsule::カプセル;
 pub use error::直方体の生成Error;
 pub use triangle::局所座標の三角形;
+pub use カプセルdef::カプセル;
 pub use カプセルの半径の下限::カプセルの半径の下限メートル;
 pub use カプセルの生成errordef::カプセルの生成Error;
 pub use 三角形の面の向きdef::三角形の面の向き;

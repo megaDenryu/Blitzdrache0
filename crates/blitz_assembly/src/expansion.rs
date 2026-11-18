@@ -9,7 +9,6 @@
 
 mod error;
 mod expander;
-mod frame_extension;
 mod instruction;
 mod rule;
 #[path = "expansion/はめ口へ入れるものdef.rs"]
@@ -54,13 +53,14 @@ mod 部品ごとの配置表;
 mod 飾りの上へ積み足す部品def;
 #[path = "expansion/骨格へ張る床def.rs"]
 mod 骨格へ張る床def;
+#[path = "expansion/骨格へ継ぎ足すものdef.rs"]
+mod 骨格へ継ぎ足すものdef;
 
 /// ベイ格子の変換が同じ規律で指示を積むための口。クレートの外へは出さない。
 pub(crate) use 指示の並びの組み手def::指示の並びの組み手;
 
 pub use error::組み立て手順の展開Error;
 pub use expander::展開器;
-pub use frame_extension::{継ぎ足しの指定, 骨格へ継ぎ足すもの};
 pub use instruction::{接合の指示, 組み立て手順, 置いた部品の番号};
 pub use rule::組み立て規則;
 pub use はめ口へ入れるものdef::{はめ口の指定, はめ口へ入れるもの};
@@ -77,3 +77,4 @@ pub use 部品ごとの配置の集約def::部品ごとの配置の集約;
 pub use 部品ごとの配置表::{置いた配置, 部品ごとの配置List};
 pub use 飾りの上へ積み足す部品def::飾りの上へ積み足す部品;
 pub use 骨格へ張る床def::骨格へ張る床;
+pub use 骨格へ継ぎ足すものdef::{継ぎ足しの指定, 骨格へ継ぎ足すもの};

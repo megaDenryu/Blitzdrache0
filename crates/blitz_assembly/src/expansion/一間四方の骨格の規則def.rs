@@ -10,7 +10,7 @@
 //! 参照: `_doc/設計/部品カタログと接合点.md`「骨格と壁の対、扉の対」
 
 use super::super::part::部品ID;
-use super::frame_extension::{継ぎ足しの指定, 連なりを伸ばせるか};
+use super::骨格へ継ぎ足すものdef::{継ぎ足しの指定, 連なりを伸ばせるか};
 use super::instruction::組み立て手順;
 use super::はめ口へ入れるものdef::はめ口の指定;
 use super::一間四方の骨格の手順の組み手def::一間四方の骨格の手順の組み手;

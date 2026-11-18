@@ -17,8 +17,6 @@ mod cell;
 mod error;
 #[path = "ベイ格子def/grid.rs"]
 mod grid;
-#[path = "ベイ格子def/ornament.rs"]
-mod ornament;
 #[path = "ベイ格子def/recipe_conversion.rs"]
 mod recipe_conversion;
 #[path = "ベイ格子def/side_face.rs"]
@@ -33,6 +31,8 @@ mod ベイ格子の組み手def;
 mod 升目の座標def;
 #[path = "ベイ格子def/升目の水平な面.rs"]
 mod 升目の水平な面;
+#[path = "ベイ格子def/壁の外面へ付ける飾りdef.rs"]
+mod 壁の外面へ付ける飾りdef;
 #[path = "ベイ格子def/升目の表.rs"]
 mod 升目の表;
 #[path = "ベイ格子def/升目をつなぐ木def.rs"]
@@ -55,12 +55,12 @@ mod 骨格方式の部品の役割def;
 pub use cell::升目の宣言;
 pub use error::ベイ格子の生成Error;
 pub use grid::ベイ格子;
-pub use ornament::{壁の外面へ付ける飾り, 煙突の段数};
 pub use side_face::升目の側面;
 pub use はめ口の埋め方::{はめ口の値, 壁Kind};
 pub use ベイ格子の組み手def::ベイ格子の組み手;
 pub use 升目の座標def::升目の座標;
 pub use 升目の水平な面::{升目の屋根, 升目の床};
+pub use 壁の外面へ付ける飾りdef::{壁の外面へ付ける飾り, 煙突の段数};
 pub use 骨格方式の役割ごとの部品の識別子def::骨格方式の役割ごとの部品の識別子;
 pub use 骨格方式の役割ごとの部品の識別子の組み手def::骨格方式の役割ごとの部品の識別子の組み手;
 pub use 骨格方式の部品の役割def::骨格方式の部品の役割;

@@ -10,7 +10,7 @@ use super::super::triangle::升目の三角形;
 use super::super::升目の四隅の高さdef::升目の四隅の高さ;
 use super::super::升目の四隅の高さの供給元def::升目の四隅の高さの供給元;
 use super::super::升目の格子添字def::升目の格子添字;
-use super::capsule::高さ場を掃引するカプセル;
+use super::高さ場を掃引するカプセルdef::高さ場を掃引するカプセル;
 use super::contact::掃引したカプセルの地表への接触;
 use super::error::カプセルの掃引の問い合わせError;
 use super::カプセルと三角形の接触の求解def::カプセルと三角形の接触の求解;

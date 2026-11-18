@@ -13,7 +13,7 @@
 
 use blitz_collision::shape::大域の軸平行の直方体;
 
-use super::super::storage::チャンクごとの静的物理形状の保管;
+use super::super::チャンクごとの静的物理形状の保管def::チャンクごとの静的物理形状の保管;
 use super::error::静的世界の候補の選別Error;
 use crate::世界への問い合わせ::問い合わせ完全性;
 use crate::{チャンク座標, チャンク格子};
