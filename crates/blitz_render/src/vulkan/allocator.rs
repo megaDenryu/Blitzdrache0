@@ -3,7 +3,8 @@
 //! するため、材料を保持する型を1つ立ててメソッドで公開する。
 //!
 //! 論理デバイスとメモリ性質を確保のたびに引数で受け取らないのは、確保を頼む側の署名にGPUの依存を運ばせないためである。
-//! 借用で保持するのは、論理デバイスの所有者が`GPUの装置`ただ1つであり、確保係はその装置が生きている構築の局面だけ立てる道具だからである。
+//! 借用で保持するのは、論理デバイスとメモリ性質の持ち主が`GPUの装置`(ウインドウの無い検査では`ウィンドウなし実行GPU環境`)であり、確保係はその持ち主が生きている構築の局面だけ立てる道具だからである。
+//! メモリ性質は持ち主が作るときに1回だけ読んで持つ。確保係を作ることは参照2つを並べるだけであり、Vulkanへ問い合わせない。
 //!
 //! 参照: _doc/計画/ユビキタス言語/開発基盤/開発思想/確定した語.md「操作サービス」「資源型」
 
@@ -43,11 +44,11 @@ pub(crate) use 巻き戻せる確保の台帳def::巻き戻せる確保の台帳
 
 pub(crate) struct GPU資源の確保係<'デバイス> {
     device: &'デバイス GPUデバイス,
-    メモリプロパティ: vk::PhysicalDeviceMemoryProperties,
+    メモリプロパティ: &'デバイス vk::PhysicalDeviceMemoryProperties,
 }
 
 impl<'デバイス> GPU資源の確保係<'デバイス> {
-    pub(crate) fn new(device: &'デバイス GPUデバイス, メモリプロパティ: vk::PhysicalDeviceMemoryProperties) -> Self {
+    pub(crate) fn new(device: &'デバイス GPUデバイス, メモリプロパティ: &'デバイス vk::PhysicalDeviceMemoryProperties) -> Self {
         Self { device, メモリプロパティ }
     }
 

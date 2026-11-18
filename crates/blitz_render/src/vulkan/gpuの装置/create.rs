@@ -80,6 +80,7 @@ pub(super) struct 選んだ物理デバイスと作った論理デバイス {
     pub(super) queue: vk::Queue,
     pub(super) 実表示計測状況: 実表示計測状況,
     pub(super) gpuの名前: GPUの名前, // 選んだ物理デバイスのドライバが報告する名前
+    pub(super) メモリプロパティ: vk::PhysicalDeviceMemoryProperties, // 選んだ物理デバイスのメモリの性質。装置の寿命のあいだ変わらないので、ここで1回だけ読む
 }
 
 impl 選んだ物理デバイスと作った論理デバイス {
@@ -90,7 +91,9 @@ impl 選んだ物理デバイスと作った論理デバイス {
         let ディスクリプタ索引上限 = vulkan::ディスクリプタ索引機能::上限を採取する(instance, physical_device);
         let 大点描画対応 = vulkan::物理デバイスの選定::大きな点描画に対応するか(instance, physical_device);
         let 実表示計測状況 = vulkan::実表示計測::調べる(instance, physical_device, 実表示計測要求);
-        let gpuの名前 = 物理デバイス問い合わせ::new(instance, physical_device).gpuの名前を読み出す();
+        let 問い合わせ = 物理デバイス問い合わせ::new(instance, physical_device);
+        let gpuの名前 = 問い合わせ.gpuの名前を読み出す();
+        let メモリプロパティ = 問い合わせ.メモリプロパティを取得する();
         let (device, queue) = vulkan::device::try_生成する(instance, physical_device, キューファミリ添字, 大点描画対応, 実表示計測状況)?;
         Ok(Self {
             physical_device,
@@ -100,6 +103,7 @@ impl 選んだ物理デバイスと作った論理デバイス {
             queue,
             実表示計測状況,
             gpuの名前,
+            メモリプロパティ,
         })
     }
 }

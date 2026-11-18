@@ -33,6 +33,7 @@ pub(crate) struct ウィンドウなし実行GPU環境 {
     検証: validation::検証つきインスタンス,
     検証カウンタ: 検証カウンタ,
     physical_device: vk::PhysicalDevice,
+    メモリプロパティ: vk::PhysicalDeviceMemoryProperties, // 作るときに1回だけ読んだメモリの性質。資源の確保係が借りる
     device: GPUデバイス,
     queue: vk::Queue,
     キューファミリ添字: u32,
@@ -55,11 +56,9 @@ impl ウィンドウなし実行GPU環境 {
         self.検証カウンタ.clone()
     }
 
-    /// GPU資源を確保する道具を貸す。ウィンドウのある実行と同じ形で確保を頼めるようにするためである。
+    /// GPU資源を確保する道具を貸す。ウィンドウのある実行と同じ形で確保を頼めるようにするためである。メモリの性質は作るときに読んだものを貸すだけであり、Vulkanへ問い合わせない。
     pub(crate) fn 資源の確保係を貸す(&self) -> crate::vulkan::allocator::GPU資源の確保係<'_> {
-        // 安全性: instance・physical_deviceは生成済みで有効。
-        let メモリプロパティ = unsafe { self.検証.instance.get_physical_device_memory_properties(self.physical_device) };
-        crate::vulkan::allocator::GPU資源の確保係::new(&self.device, メモリプロパティ)
+        crate::vulkan::allocator::GPU資源の確保係::new(&self.device, &self.メモリプロパティ)
     }
 
     /// GPUタイムスタンプ計測の前提。戻り値は、選んだキューファミリでタイムスタンプが有効かと、1tickあたりのナノ秒である。
