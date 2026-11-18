@@ -12,18 +12,18 @@
 
 #[path = "jsonの書き方def.rs"]
 mod jsonの書き方def;
-#[path = "parse_json値.rs"]
-mod parse_json値;
-#[path = "parse_jsonバイト列.rs"]
-mod parse_jsonバイト列;
-#[path = "to_jsonバイト列.rs"]
-mod to_jsonバイト列;
+#[path = "parseオブジェクト値.rs"]
+mod parseオブジェクト値;
+#[path = "parseバイト列.rs"]
+mod parseバイト列;
+#[path = "toバイト列.rs"]
+mod toバイト列;
 #[path = "バージョンつきで書く形def.rs"]
 mod バージョンつきで書く形def;
 #[path = "バージョンの欄def.rs"]
 mod バージョンの欄def;
 
 pub use jsonの書き方def::JSONの書き方;
-pub use parse_json値::try_parse_json値;
-pub use parse_jsonバイト列::try_parse_jsonバイト列;
-pub use to_jsonバイト列::try_to_jsonバイト列;
+pub use parseオブジェクト値::try_parse_json値;
+pub use parseバイト列::try_parse_jsonバイト列;
+pub use toバイト列::try_to_jsonバイト列;
