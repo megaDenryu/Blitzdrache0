@@ -9,7 +9,7 @@ pub(super) fn to頂点のバイト列(頂点一覧: &[UI頂点]) -> Vec<u8> {
         for 成分 in 頂点.位置px {
             バイト列.extend_from_slice(&成分.to_le_bytes());
         }
-        for 成分 in 頂点.uv {
+        for 成分 in 頂点.テクスチャ座標 {
             バイト列.extend_from_slice(&成分.to_le_bytes());
         }
         バイト列.extend_from_slice(&頂点.色rgba8);

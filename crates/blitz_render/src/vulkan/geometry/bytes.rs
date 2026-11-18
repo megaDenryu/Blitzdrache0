@@ -4,7 +4,7 @@
 
 use crate::vertex::頂点;
 
-/// 頂点1つぶんのバイト長(位置12 + 法線12 + 接線16 + uv8)。
+/// 頂点1つぶんのバイト長(位置12 + 法線12 + 接線16 + テクスチャ座標8)。
 pub(crate) const 頂点バイト長: usize = 48;
 
 pub(crate) fn to頂点のバイト列(頂点一覧: &[頂点]) -> Vec<u8> {
@@ -17,7 +17,7 @@ pub(crate) fn to頂点のバイト列(頂点一覧: &[頂点]) -> Vec<u8> {
 /// 前提: 書込先の長さは頂点の数と頂点バイト長の積である。
 pub(crate) fn 頂点をバイト列へ並べる(書込先: &mut [u8], 頂点一覧: &[頂点]) {
     for (区画, 頂点) in 書込先.chunks_exact_mut(頂点バイト長).zip(頂点一覧) {
-        let 成分一覧 = 頂点.位置.iter().chain(&頂点.法線).chain(&頂点.接線).chain(&頂点.uv);
+        let 成分一覧 = 頂点.位置.iter().chain(&頂点.法線).chain(&頂点.接線).chain(&頂点.テクスチャ座標);
         for (成分の区画, 成分) in 区画.chunks_exact_mut(size_of::<f32>()).zip(成分一覧) {
             成分の区画.copy_from_slice(&成分.to_le_bytes());
         }

@@ -22,7 +22,7 @@ fn toメッシュ(項目: &egui::ClippedPrimitive, 倍率: 点あたり画素数
         .iter()
         .map(|頂点| blitz_render::UI頂点 {
             位置px: [to頂点の物理画素の位置(頂点.pos.x, 倍率), to頂点の物理画素の位置(頂点.pos.y, 倍率)],
-            uv: [頂点.uv.x, 頂点.uv.y],
+            テクスチャ座標: [頂点.uv.x, 頂点.uv.y],
             色rgba8: 頂点.color.to_array(),
         })
         .collect();

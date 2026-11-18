@@ -11,7 +11,7 @@ pub(super) struct 未確定頂点属性 {
     pub(super) 位置: [f32; 3],
     pub(super) 法線: Option<[f32; 3]>,
     pub(super) 接線: Option<[f32; 4]>,
-    pub(super) uv: [f32; 2],
+    pub(super) テクスチャ座標: [f32; 2],
 }
 
 /// 未確定頂点属性一覧とインデックス一覧の組。
@@ -32,7 +32,7 @@ pub(super) fn try_プリミティブから取り出す(gltf: &読み込んだGlt
     let 法線一覧: Option<Vec<[f32; 3]>> = 読み取り器.read_normals().map(Iterator::collect);
     let 接線一覧: Option<Vec<[f32; 4]>> = 読み取り器.read_tangents().map(Iterator::collect);
 
-    let uv一覧: Vec<[f32; 2]> = match 読み取り器.read_tex_coords(0) {
+    let テクスチャ座標list: Vec<[f32; 2]> = match 読み取り器.read_tex_coords(0) {
         Some(読み取り) => 読み取り.into_f32().collect(),
         None => vec![[0.0, 0.0]; 頂点数],
     };
@@ -45,12 +45,12 @@ pub(super) fn try_プリミティブから取り出す(gltf: &読み込んだGlt
         }
     };
 
-    let 頂点一覧 = 頂点一覧を組み立てる(位置一覧, 法線一覧, 接線一覧, uv一覧);
+    let 頂点一覧 = 頂点一覧を組み立てる(位置一覧, 法線一覧, 接線一覧, テクスチャ座標list);
 
     Ok(未確定メッシュデータ { 頂点一覧, インデックス一覧 })
 }
 
-fn 頂点一覧を組み立てる(位置一覧: Vec<[f32; 3]>, 法線一覧: Option<Vec<[f32; 3]>>, 接線一覧: Option<Vec<[f32; 4]>>, uv一覧: Vec<[f32; 2]>) -> Vec<未確定頂点属性> {
+fn 頂点一覧を組み立てる(位置一覧: Vec<[f32; 3]>, 法線一覧: Option<Vec<[f32; 3]>>, 接線一覧: Option<Vec<[f32; 4]>>, テクスチャ座標list: Vec<[f32; 2]>) -> Vec<未確定頂点属性> {
     let 頂点数 = 位置一覧.len();
     let 法線オプション一覧 = 各頂点へオプション化する(法線一覧, 頂点数);
     let 接線オプション一覧 = 各頂点へオプション化する(接線一覧, 頂点数);
@@ -59,8 +59,8 @@ fn 頂点一覧を組み立てる(位置一覧: Vec<[f32; 3]>, 法線一覧: Opt
         .into_iter()
         .zip(法線オプション一覧)
         .zip(接線オプション一覧)
-        .zip(uv一覧)
-        .map(|(((位置, 法線), 接線), uv)| 未確定頂点属性 { 位置, 法線, 接線, uv })
+        .zip(テクスチャ座標list)
+        .map(|(((位置, 法線), 接線), テクスチャ座標)| 未確定頂点属性 { 位置, 法線, 接線, テクスチャ座標 })
         .collect()
 }
 

@@ -18,14 +18,14 @@ use crate::error::{ソースのglTFのreadError, 植生の配置のコンパイ�
 #[derive(PartialEq, Eq, Clone, Copy)]
 struct 段の描画条件 {
     マテリアル番号: Option<usize>,
-    uv座標を持つか: bool,
+    テクスチャ座標を持つか: bool,
 }
 
 impl 段の描画条件 {
     fn 読み取る(プリミティブ: &gltf::Primitive<'_>) -> Self {
         Self {
             マテリアル番号: プリミティブ.material().index(),
-            uv座標を持つか: プリミティブ.get(&gltf::Semantic::TexCoords(0)).is_some(),
+            テクスチャ座標を持つか: プリミティブ.get(&gltf::Semantic::TexCoords(0)).is_some(),
         }
     }
 }
@@ -50,7 +50,7 @@ fn try_段と先頭を突き合わせる(段番号: usize, 先頭: 段の描画�
     if 先頭.マテリアル番号 != 条件.マテリアル番号 {
         return Err(植生の配置のコンパイルError::原型の段間マテリアル不一致 { 段番号 }.into());
     }
-    if 先頭.uv座標を持つか != 条件.uv座標を持つか {
+    if 先頭.テクスチャ座標を持つか != 条件.テクスチャ座標を持つか {
         return Err(植生の配置のコンパイルError::原型の段間UV有無不一致 { 段番号 }.into());
     }
     Ok(())
