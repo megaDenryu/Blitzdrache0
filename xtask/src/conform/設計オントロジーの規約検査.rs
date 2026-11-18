@@ -97,6 +97,8 @@ pub(crate) mod 設計解釈マーカーの実装def;
 mod 読めない実装の見出しの検査;
 #[path = "設計オントロジーの規約検査/識別子の境界.rs"]
 pub(crate) mod 識別子の境界;
+#[path = "設計オントロジーの規約検査/走査したソースdef.rs"]
+pub(crate) mod 走査したソースdef;
 #[path = "設計オントロジーの規約検査/走査したソース群def.rs"]
 pub(crate) mod 走査したソース群def;
 #[path = "設計オントロジーの規約検査/走査の入口.rs"]

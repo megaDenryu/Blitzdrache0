@@ -1,5 +1,5 @@
 //! CLI引数の解析。CLIはプロセス境界のため、引数名はASCIIのまま扱う。
-//! 型定義は`types`、値を伴う引数の個別処理は`値の引数`、引数一覧から起動要求を組み立てる工程は`parse`に委ねる。
+//! 型定義は`types`、値を伴う引数の読み方は、その引数が属する領域のファイル(共通の「次の1語を取り出す工程」は`値の引数`)、引数一覧から起動要求を組み立てる工程は`parse`に委ねる。
 
 mod modes;
 mod parse;
@@ -14,6 +14,8 @@ mod ストリーミングの値付きの引数;
 mod ストリーミング起動設定def;
 #[path = "cli/スモークの引数.rs"]
 mod スモークの引数;
+#[path = "cli/スモークの計画を選ぶ材料def.rs"]
+mod スモークの計画を選ぶ材料def;
 #[path = "cli/パスの引数.rs"]
 mod パスの引数;
 #[path = "cli/ホストの上書きの起動設定def.rs"]
@@ -42,6 +44,10 @@ mod 布の参照比較の引数;
 mod 影の引数;
 #[path = "cli/影を落とす灯の件数の引数.rs"]
 mod 影を落とす灯の件数の引数;
+#[path = "cli/描画の値付きの引数.rs"]
+mod 描画の値付きの引数;
+#[path = "cli/描画機会の数を決める前の起動設定def.rs"]
+mod 描画機会の数を決める前の起動設定def;
 #[path = "cli/時刻と天空のフラグ.rs"]
 mod 時刻と天空のフラグ;
 #[path = "cli/時刻と天空の設定.rs"]
@@ -81,7 +87,7 @@ pub(crate) use blitz_running_world::{
 };
 pub(crate) use blitz_scene_conversion::{描画対象の並べ方, 描画対象の走査順, 描画対象数};
 pub(crate) use modes::粒子表示モード;
-pub(crate) use parse::try_引数を解析する;
+pub(crate) use parse::try_parse引数;
 pub(crate) use types::{フレームダンプの書き出し先, フレームダンプ指定, 書き出す画像, 終わり方による合否, 読み戻し検収起動設定, 起動モード, 起動設定};
 pub(crate) use xpbd並列方式の計測の要求::{XPBD並列方式計測の指定, XPBD計測のグラフKind};
 pub(crate) use シーンの選択::{
@@ -89,16 +95,19 @@ pub(crate) use シーンの選択::{
 };
 pub(crate) use ストリーミング起動設定def::ストリーミング起動設定;
 pub(crate) use スモークの引数::スモークの引数の文字列;
+pub(crate) use スモークの計画を選ぶ材料def::スモークの計画を選ぶ材料;
 pub(crate) use ホストの上書きの起動設定def::ホストの上書きの起動設定;
 pub(crate) use 参照比較の題材の形の引数::to参照比較の題材の形の引数の文字列;
 pub(crate) use 報告の起動設定def::報告の起動設定;
 pub(crate) use 影の引数::シャドウ計測起動設定;
+pub(crate) use 描画機会の数を決める前の起動設定def::描画機会の数を決める前の起動設定;
 pub(crate) use 時刻と天空の設定::{太陽円盤指定, 時刻と天空起動設定, 空の起動指定, 空中遠近合成指定, 自動露出の起動指定};
 pub(crate) use 検証計画::検証計画指定;
 pub(crate) use 画面の画素の引数::画面画素位置;
 pub(crate) use 起動引数の解析error::{
     ストリーミングの指定の解析Error, パスの指定の解析Error, 実行の指定の解析Error, 布の参照比較の指定の解析Error, 描画の指定の解析Error, 時刻と配置の指定の解析Error, 検収の指定の解析Error, 起動引数の解析Error,
 };
+pub(crate) use 起動時のシーンの起動設定def::起動時のシーンの起動設定;
 pub(crate) use 起動要求def::起動要求;
 pub(crate) use 遊ぶゲームの指定def::遊ぶゲームの指定;
 pub(crate) use 配置の引数::平行移動起動設定;

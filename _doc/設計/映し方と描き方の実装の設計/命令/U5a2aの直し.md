@@ -1,6 +1,6 @@
 # U5a2a の直し
 
-担当: 兵士(Opus 5.5・medium。U5a2a と同じモデルの系統の新しい兵士。`blitz_render` の `vulkan/` の下を少し触るので Opus のままにする)。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐4であり、SendMessage の宛先は起動元に限る。
+担当: 兵士(Opus 5.5・medium。U5a2a と同じモデルの系統の新しい兵士。`blitz_render` の `vulkan/` の下を少し触るので Opus のままにする)。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐4であり、SendMessage の宛先は起動元に限る。
 
 先に読むもの: `命令/U5a2a.md`、報告 `報告/報告_U5a2a.md`、`命令/共通.md` の節「作業の型と検証」。U5a2a の先端は ed90282bf である。行の範囲を指定して読む。
 

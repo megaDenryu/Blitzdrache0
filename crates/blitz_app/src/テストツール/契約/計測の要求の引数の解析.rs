@@ -4,12 +4,12 @@
 
 use blitz_render::xpbdソルバーの計測::XPBD並列方式;
 
-use crate::cli::{XPBD並列方式計測の指定, XPBD計測のグラフKind, try_引数を解析する, 起動要求};
+use crate::cli::{XPBD並列方式計測の指定, XPBD計測のグラフKind, try_parse引数, 起動要求};
 use crate::error::起動Error;
 
 fn 解析する(語: &[&str]) -> Result<起動要求, 起動Error> {
     let 引数一覧: Vec<String> = 語.iter().map(|語| (*語).to_string()).collect();
-    try_引数を解析する(&引数一覧)
+    try_parse引数(&引数一覧)
 }
 
 fn 計測の指定を読む(語: &[&str]) -> XPBD並列方式計測の指定 {

@@ -19,7 +19,7 @@ use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::readback::読み戻し対象;
 use crate::vulkan::surface::ウィンドウに結び付く描画面;
-use crate::vulkan::sync::{フレームスロット添字, 取得同期};
+use crate::vulkan::sync::{フレームスロット添字, 取得同期, 描画完了を待ち終えたスロット};
 use crate::vulkan::ui::{UIジオメトリバッファ, UIリソース};
 use crate::フレーム描画入力def::並べる視点ごとの入力;
 use crate::フレーム構成def::フレーム構成;
@@ -115,15 +115,15 @@ impl ウインドウの描画先 {
     }
 
     /// このウインドウのUIを、共有のUIのテクスチャとパイプラインと、このウインドウのUIの頂点と提示の寸法で組み立てる。
-    /// 前提: このスロットの描画完了フェンスは待機済みであり、`Some`を返したフレームは必ずUIのパスを積む。
+    /// 前提: `Some`を返したフレームは必ずUIのパスを積む。
     pub(in crate::renderer) fn try_ui描画入力を組み立てる(
         &mut self,
         uiリソース: &mut UIリソース,
         確保係: &GPU資源の確保係<'_>,
-        スロット: フレームスロット添字,
+        描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
         データ: Option<&UI描画データ>,
     ) -> Result<Option<vulkan::frame::UI描画入力>, レンダラーError> {
-        uiリソース.try_ui描画入力を組み立てる(確保係, &mut self.uiの頂点, スロット, データ, self.提示.寸法().to_vulkanの範囲())
+        uiリソース.try_ui描画入力を組み立てる(確保係, &mut self.uiの頂点, 描画完了を待ち終えたスロット, データ, self.提示.寸法().to_vulkanの範囲())
     }
 
     /// UIの頂点・取得セマフォ・スワップチェーンと提示同期・描画面の順に破棄する。描画面はそこから作ったスワップチェーンより後に破棄する。

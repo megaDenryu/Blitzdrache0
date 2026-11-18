@@ -92,7 +92,7 @@ pub(in crate::contact) fn 姿勢と高さを持つ参加者(姿勢: 姿勢, 高�
 
 // z軸まわりに四分の一回転した姿勢。重心局所のx軸に置いた接触点の腕を、下向きの接触法線と平行な向きへ移す。
 pub(in crate::contact) fn z軸まわりの4分の1回転の姿勢() -> 姿勢 {
-    姿勢::try_new(0.0, 0.0, std::f32::consts::FRAC_1_SQRT_2, std::f32::consts::FRAC_1_SQRT_2).unwrap()
+    姿勢::try_from_xyzw配列([0.0, 0.0, std::f32::consts::FRAC_1_SQRT_2, std::f32::consts::FRAC_1_SQRT_2]).unwrap()
 }
 
 pub(in crate::contact) fn 動かせない参加者(高さ: f32) -> 姿勢自由度の参加者 {

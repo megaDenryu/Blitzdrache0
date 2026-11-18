@@ -21,7 +21,7 @@ mod create;
 use ash::vk;
 
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット};
-use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット, 進行中フレーム数};
 
 /// 全視点で共有する合成のセットレイアウト。合成のパイプラインレイアウトがこのレイアウトを参照し、視点ごとのセットもここから割り当てる。
 pub(crate) struct 空中遠近合成ディスクリプタ {
@@ -59,9 +59,8 @@ impl 空中遠近合成のセット {
     }
 
     /// そのスロットのセットへ、このフレームの深度画像を結び直す。
-    /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(このセットを読むGPU作業が完了している)。
-    pub(crate) fn 深度を結び直す(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 深度ビュー: vk::ImageView) {
-        binding::深度を書き込む(device, &self.set一覧[フレーム添字.配列添字()], self.深度サンプラー, 深度ビュー);
+    pub(crate) fn 深度を結び直す(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 深度ビュー: vk::ImageView) {
+        binding::深度を書き込む(device, &self.set一覧[描画完了を待ち終えたスロット.添字().配列添字()], self.深度サンプラー, 深度ビュー);
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {

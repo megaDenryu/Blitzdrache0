@@ -10,12 +10,13 @@ use crate::conform::graphiteのコード::Graphiteの生成物の一覧;
 use crate::conform::設計オントロジーの規約検査::モジュールパスdef::ソースのファイルの末尾;
 use crate::conform::設計オントロジーの規約検査::モジュール宣言def::{パスの指定, モジュール宣言};
 use crate::conform::設計オントロジーの規約検査::モジュール宣言の抽出def::モジュール宣言の抽出;
+use crate::conform::設計オントロジーの規約検査::走査したソースdef::走査したソース;
 use crate::conform::走査した原文の一覧::{斜線で揃えたパス, 走査した原文List};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 pub struct 本番のソース {
-    行一覧: Vec<(PathBuf, Vec<String>)>,
+    行一覧: Vec<走査したソース>,
     欠落一覧: Vec<抽出できなかった行>,
 }
 
@@ -66,14 +67,14 @@ impl 本番のソース {
             }
             本番.欠落一覧.extend(モジュールの欠落);
             本番.欠落一覧.extend(欠落);
-            本番.行一覧.push((パス, 行一覧));
+            本番.行一覧.push(走査したソース::fromパスと行list(パス, 行一覧));
         }
-        本番.行一覧.sort_by(|左, 右| 左.0.cmp(&右.0));
+        本番.行一覧.sort_by(|左, 右| 左.パス().cmp(右.パス()));
         本番
     }
 
     /// 辿れたファイルごとの本番の行と、選別で落とした行を、所有権ごと2つへ分ける。抽出対象のソース群がそれぞれを複製せずに受け取るために使う。
-    pub fn 行一覧と欠落一覧へ分ける(self) -> (Vec<(PathBuf, Vec<String>)>, Vec<抽出できなかった行>) {
+    pub fn 行一覧と欠落一覧へ分ける(self) -> (Vec<走査したソース>, Vec<抽出できなかった行>) {
         (self.行一覧, self.欠落一覧)
     }
 }

@@ -9,7 +9,7 @@ use super::シーン描画資源;
 use crate::draw_bundle_id::{描画束の中の対象, 描画束の出どころID};
 use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::描画完了を待ち終えたスロット;
 
 impl シーン描画資源 {
     /// 名指した描画対象の、次に描くフレームから使う頂点を受け取る。`段ごとの頂点`は詳細段の昇順に、宣言した描画対象の全段ぶんを並べる。
@@ -29,10 +29,13 @@ impl シーン描画資源 {
     }
 
     /// 最後に受け取った頂点を、このフレームスロットのバッファへまだ写していない描画対象だけへ写す。頂点を書き換える描画対象を持たない束では何も書かない。
-    /// 前提: このスロットの描画完了フェンスは待機済みであり、GPUはこのスロットの頂点バッファを読んでいない。
-    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_書き換えた頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
+    pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn try_書き換えた頂点をスロットへ写す(
+        &mut self,
+        device: &ash::Device,
+        描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
+    ) -> Result<(), レンダラーError> {
         for チャンク in &mut self.チャンク一覧 {
-            チャンク.try_要なら書き換えた頂点をスロットへ写す(device, スロット)?;
+            チャンク.try_要なら書き換えた頂点をスロットへ写す(device, 描画完了を待ち終えたスロット)?;
         }
         Ok(())
     }

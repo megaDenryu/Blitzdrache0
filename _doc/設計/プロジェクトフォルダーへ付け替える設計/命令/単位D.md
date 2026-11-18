@@ -33,7 +33,7 @@
 
 ## 書くファイル
 
-- 報告: `C:/Users/POKR30~1/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位D_報告.md`。報告の「触らなかった置き場」は、ファイルごとの件数でよい
+- 報告: `~/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位D_報告.md`。報告の「触らなかった置き場」は、ファイルごとの件数でよい
 
 ## 完了の条件
 

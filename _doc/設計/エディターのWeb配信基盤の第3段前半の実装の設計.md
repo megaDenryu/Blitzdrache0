@@ -120,7 +120,7 @@
 
 ## 単位ごとの命令に共通する事項
 
-- 作業ツリーは本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`、ブランチは `work/editor-web-gateway` である。git worktree を使わない。push はしない
+- 作業ツリーは本体 `~/ripository/megaDenryu/Blitzdrache0`、ブランチは `work/editor-web-gateway` である。git worktree を使わない。push はしない
 - 作業の型は1つの WIP PR・並列である。第4段(仕様編集。クレート `blitz_spec_editing_core`・`blitz_spec_editing_web`・ブラウザ側の仕様編集のページ)の兵士が、同じ作業ツリーで並行して動いている。第4段の担当のファイルを触らない
 - 兵士は `cargo` と `npm run` を走らせない。書き終えたらコミットして、起動した大佐へ報告する。検証を頼まない。検証はリーダーの大佐が回し、大佐がログを読んで直しを振る
 - 新しく作ったファイルの `mod` の宣言(要るなら `#[path]`)は、作った兵士が足す。型の分量の台帳・行数の台帳・README の索引・`Cargo.lock`・xtask の型を生成するクレートの一覧・`xtask/src/verify/検証の段def.rs` の `型を生成する機能`・`editor_browser/src/生成/` は、リーダーの大佐が起動する統合員が持つ。兵士は書き換えない

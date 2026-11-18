@@ -1,6 +1,6 @@
 # U5b と U9c の検証の直し(先端 d852935cf)
 
-担当: 兵士(Sonnet 5.5・medium。U5b と U9c と同じモデルの系統)。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐4である。先に読むもの: `命令/共通.md` の節「作業の型と検証」、各ログの該当の箇所。
+担当: 兵士(Sonnet 5.5・medium。U5b と U9c と同じモデルの系統)。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)。起動元は仕上げの大佐4である。先に読むもの: `命令/共通.md` の節「作業の型と検証」、各ログの該当の箇所。
 
 ## 直す項目
 

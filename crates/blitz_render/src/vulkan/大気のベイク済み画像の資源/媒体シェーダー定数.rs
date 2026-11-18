@@ -11,7 +11,7 @@ use crate::atmosphere::大気散乱媒体;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 
 pub(super) struct 媒体シェーダー定数 {
     スロットごとのバッファ: フレームスロットごとのバッファ,
@@ -28,9 +28,8 @@ impl 媒体シェーダー定数 {
         self.スロットごとのバッファ.スロットのバッファ(フレーム添字)
     }
 
-    /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`一フレームの描画.rs`)。
-    pub(super) fn try_書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
-        self.スロットごとのバッファ.try_スロットの中身を書き換える(device, フレーム添字, &媒体のバイト列::toバイト列(媒体))
+    pub(super) fn try_書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
+        self.スロットごとのバッファ.try_スロットの中身を書き換える(device, 描画完了を待ち終えたスロット, &媒体のバイト列::toバイト列(媒体))
     }
 
     /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。

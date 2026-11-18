@@ -7,7 +7,7 @@
 use super::実行の対;
 use crate::acceptance::{判定Error, 判定の名前};
 
-pub(super) fn check両方の実行に共通の条件(対: &実行の対) -> Result<(), 判定Error> {
+pub(in crate::個体の間引き) fn check両方の実行に共通の条件(対: &実行の対) -> Result<(), 判定Error> {
     読み戻し画像のバイト長の判定名(&対.シーン名).try_一致を課す(対.オン.バイト列().len(), 対.オフ.バイト列().len())?;
     let 違うバイト数 = 対.オン.バイト列().iter().zip(対.オフ.バイト列()).filter(|(左, 右)| 左 != 右).count();
     可視判定の有無で違ったバイトの判定名(&対.シーン名).try_零件であることを課す(違うバイト数)?;

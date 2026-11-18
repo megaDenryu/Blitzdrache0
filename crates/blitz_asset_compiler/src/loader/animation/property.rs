@@ -35,7 +35,7 @@ where
         gltf::animation::Property::Rotation => {
             let 値列 = try_回転出力を読む(&読み取り器)?
                 .into_iter()
-                .map(|[x, y, z, w]| クォータニオン::try_new(x, y, z, w).map_err(|_| TRSの成分の生成Error::回転が不正))
+                .map(|成分| クォータニオン::try_from_xyzw配列(成分).map_err(|_| TRSの成分の生成Error::回転が不正))
                 .collect::<Result<Vec<_>, _>>();
             格納先.回転 = Some(try_チャンネルを組み立てる(時刻列, 値列.map_err(ソースのglTFのreadError::キーフレームの値不正)?, 補間)?);
         }

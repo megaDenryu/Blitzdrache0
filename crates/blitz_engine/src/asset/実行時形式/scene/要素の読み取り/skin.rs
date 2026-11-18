@@ -43,8 +43,7 @@ fn try_ジョイントを読む(入力: &mut 読取位置<'_>, ジョイント�
 
 fn try_静的trsを読む(入力: &mut 読取位置<'_>) -> Result<静的TRS, シーン内容の読み書きError> {
     let 平行移動 = 位置::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| TRSの成分の生成Error::平行移動が非有限)?;
-    let [x, y, z, w] = [入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?];
-    let 回転 = クォータニオン::try_from単位長の成分(x, y, z, w).map_err(|_| TRSの成分の生成Error::回転が不正)?;
+    let 回転 = クォータニオン::try_from単位長のxyzw配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| TRSの成分の生成Error::回転が不正)?;
     let スケール = 軸ごとの倍率::try_fromxyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| TRSの成分の生成Error::スケールが非有限)?;
     Ok(静的TRS::new(平行移動, 回転, スケール))
 }

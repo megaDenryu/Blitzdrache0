@@ -16,6 +16,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "コピー先の確認errordef.rs"]
+mod コピー先の確認errordef;
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
@@ -23,8 +25,8 @@ mod テストツール;
 mod ディレクトリの並びdef;
 #[path = "ディレクトリの中の項目def.rs"]
 mod ディレクトリの中の項目def;
-#[path = "ディレクトリの中身をコピーする操作def.rs"]
-mod ディレクトリの中身をコピーする操作def;
+#[path = "ディレクトリの中身のコピーdef.rs"]
+mod ディレクトリの中身のコピーdef;
 #[path = "ディレクトリ名def.rs"]
 mod ディレクトリ名def;
 #[path = "パスの木.rs"]
@@ -66,9 +68,10 @@ mod 絶対ファイルパスの雛形def;
 #[path = "親のディレクトリの扱いdef.rs"]
 mod 親のディレクトリの扱いdef;
 
+pub use コピー先の確認errordef::コピー先の確認Error;
 pub use ディレクトリの並びdef::ディレクトリList;
 pub use ディレクトリの中の項目def::ディレクトリの中の項目;
-pub use ディレクトリの中身をコピーする操作def::ディレクトリの中身をコピーする操作;
+pub use ディレクトリの中身のコピーdef::ディレクトリの中身のコピー;
 pub use ディレクトリ名def::ディレクトリ名;
 pub use ファイルの大きさと最終更新時刻def::ファイルの大きさと最終更新時刻;
 pub use ファイルの開き方def::ファイルの開き方;

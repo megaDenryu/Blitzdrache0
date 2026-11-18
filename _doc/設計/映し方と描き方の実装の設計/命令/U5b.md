@@ -1,6 +1,6 @@
 # U5b 性能の要求3の計測の手段
 
-担当: 兵士(Sonnet 5.5・medium)。難易度: 中。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。
+担当: 兵士(Sonnet 5.5・medium)。難易度: 中。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。
 
 先に読むもの: `命令/共通.md`、U5r の報告 `報告/報告_U5r.md` の節3と節「直し」(フレームの GPU 時間・暖機の状態と使う順・焼き上げの印・読めなかったフレームの数・`gpuの名前を取得する`・提示の方式 `垂直同期を待たずにすぐ出す`)、設計の文書 `_doc/設計/映し方と描き方の実装の設計.md` の 4章の表の U5b の行・4.6・5章の U5b の行・5.1。`_doc/設計/レンダラーとアプリのウインドウのAPI.md` の「性能の要求」(132〜141行)。先例として `xtask/src/エディターの地形の焼き直しの計測.rs` と `crates/blitz_editor/src/地形の焼き直しの計測def.rs`(とその子)と `crates/blitz_editor/src/起動の指定def.rs`。レンダラーの観測の口は U5r が足した。どれも行の範囲を指定して読み、ディレクトリを丸ごと読まない。
 

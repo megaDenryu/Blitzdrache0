@@ -58,7 +58,7 @@ pub(super) fn try_スキンを取り出す(gltf: &読み込んだGltf, 対象メ
 fn try_バインド時姿勢を読む(ノード: &gltf::Node<'_>) -> Result<静的TRS, ソースのglTFのreadError> {
     let (平行移動, 回転, スケール) = ノード.transform().decomposed();
     let 平行移動 = 位置::try_fromxyz配列(平行移動).map_err(|_| TRSの成分の生成Error::平行移動が非有限)?;
-    let 回転 = クォータニオン::try_new(回転[0], 回転[1], 回転[2], 回転[3]).map_err(|_| TRSの成分の生成Error::回転が不正)?;
+    let 回転 = クォータニオン::try_from_xyzw配列(回転).map_err(|_| TRSの成分の生成Error::回転が不正)?;
     let スケール = 軸ごとの倍率::try_fromxyz配列(スケール).map_err(|_| TRSの成分の生成Error::スケールが非有限)?;
     Ok(静的TRS::new(平行移動, 回転, スケール))
 }

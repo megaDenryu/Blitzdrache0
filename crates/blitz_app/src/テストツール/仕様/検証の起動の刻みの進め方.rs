@@ -1,13 +1,13 @@
 //! 検証の起動(スモーク・ベンチ・段差走査)が、実時間を読まず毎描画1刻みだけ進むことを確かめる。
 //! 参照: `_doc/設計/エンジンのAPI/blitz_appのAPI.md`「4. 時間進行と1フレームの実行」
 
-use crate::cli::{try_引数を解析する, 起動モード, 起動要求};
+use crate::cli::{try_parse引数, 起動モード, 起動要求};
 use blitz_world_execution::ホストが使う名前::{時間進行の構成値, 進める刻み数};
 
 /// 段差走査実行の起動モードを、起動の引数の解析を通して得る。実際の起動と同じ経路で作るため、走査の指定の形を直接組まない。
 fn 段差走査実行の起動モードを引数から得る() -> Result<起動モード, String> {
     let 引数一覧: Vec<String> = ["--ibl-step-scan", "81,2", "--dump-hdr-frame", "target/ibl_step/shot"].iter().map(|語| (*語).to_string()).collect();
-    match try_引数を解析する(&引数一覧) {
+    match try_parse引数(&引数一覧) {
         Ok(起動要求::ゲーム実行(設定)) => Ok(設定.モード),
         Ok(他) => Err(format!("ゲーム実行にならなかった: {}", 他.呼び名())),
         Err(誤り) => Err(誤り.to_string()),

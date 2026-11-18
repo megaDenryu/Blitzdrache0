@@ -17,11 +17,11 @@ const コマンドだけを並べた違反: &str =
 
 /// `MParameter` を名乗る構造体のフィールドが、どれも `MCommand` を名乗る型でないこと。
 pub(super) fn findコマンドだけを並べた引数オブジェクトの違反(ソース群: &走査したソース群) -> Vec<違反> {
-    let 命令の組の同一性set: HashSet<型の同一性> = ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommandTuple).iter().map(|型| ソース群.型の同一性(型)).collect();
+    let 命令の組の同一性set: HashSet<型の同一性> = ソース群.設計解釈マーカーの実装list(設計解釈マーカー::MCommandTuple).iter().map(|型| ソース群.型の同一性(型)).collect();
     let 読み手 = 構造体のフィールドの読み手::new(ソース群);
     ソース群
-        .設計解釈マーカーの実装一覧(設計解釈マーカー::MParameter)
-        .into_iter()
+        .設計解釈マーカーの実装list(設計解釈マーカー::MParameter)
+        .iter()
         .filter(|型| !命令の組の同一性set.contains(&ソース群.型の同一性(型)))
         .filter(|型| 読み手.構造体のフィールドを読む(型).どのフィールドもコマンドか())
         .map(|型| 型.to違反(コマンドだけを並べた違反.to_string()))

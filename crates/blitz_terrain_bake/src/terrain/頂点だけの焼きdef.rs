@@ -47,7 +47,7 @@ impl 頂点だけの焼き {
         if 格子.諸元() != self.諸元 {
             panic!("頂点だけの焼きの諸元{:?}と違う諸元{:?}の高さ格子を渡した", self.諸元, 格子.諸元());
         }
-        let 深さ = スカートの深さ::try_calcスカート深さ(格子, &self.段一覧)?;
+        let 深さ = スカートの深さ::try_calcスカートの深さ(格子, &self.段一覧)?;
         書き込み先.resize_with(self.段の数(), Vec::new);
         for ((段諸元, 外周), 並び) in self.段一覧.iter().zip(&self.段ごとの外周).zip(書き込み先.iter_mut()) {
             並び.clear();
@@ -75,5 +75,5 @@ fn try_外周の下げた頂点(格子: &高さ格子, 段諸元: 地形段諸�
     let 格子点数 = 段諸元.try_格子点数()?;
     let 添字 = i32::try_from(添字).map_err(|_| 高さ格子エラー::頂点数表現不能(usize::try_from(添字).unwrap_or(usize::MAX)))?;
     let 頂点 = try_格子点の頂点(格子, 段諸元, 添字 % 格子点数, 添字 / 格子点数)?;
-    Ok(頂点.with高さを下げた位置(深さ))
+    Ok(頂点.try_with下げた高さ(深さ).map_err(高さ格子エラー::頂点属性が不正)?)
 }

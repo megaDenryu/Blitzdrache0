@@ -1,6 +1,6 @@
 # U5b の直しの続き
 
-担当: 兵士(Sonnet 5.5・medium。U5b と同じモデルの系統の新しい兵士)。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である。
+担当: 兵士(Sonnet 5.5・medium。U5b と同じモデルの系統の新しい兵士)。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である。
 
 前の直しの兵士は、Claude Code のプロセスの終了で途中で止まった。書きかけは、将軍がコミット 352557f96 にまとめた(このコミットには U9c の直しの書きかけと報告の文書も入っている。君の分は `crates/blitz_editor` と `xtask` の下のファイルである)。君はその続きを書く。直す項目・完了の条件・作業の型と検証・報告の形は、命令 `命令/U5bの直し.md` のとおりである。先にそれを読み、そこに書いてある「先に読むもの」を読む。行の範囲を指定して読む。
 

@@ -35,7 +35,7 @@
 >     "vscode-lsp-mcp": {
 >       "command": "node",
 >       "args": [
->         "c:\\Users\\pokr301qup\\.vscode\\extensions\\megadenryu.megadenryu-vscode-lsp-mcp-0.3.0\\dist\\mcp.js"
+>         "~\\.vscode\\extensions\\megadenryu.megadenryu-vscode-lsp-mcp-0.3.0\\dist\\mcp.js"
 >       ],
 >       "env": {
 >         "MEGADENRYU_LSP_MCP_PORT": "17811"
@@ -65,7 +65,7 @@ vscode-lsp-mcp: node .../megadenryu.megadenryu-vscode-lsp-mcp-0.3.0/dist/mcp.js 
 
 土台も揃っています。
 
-- 拡張の実体 `c:/Users/pokr301qup/.vscode/extensions/megadenryu.megadenryu-vscode-lsp-mcp-0.3.0/dist/mcp.js` は存在する
+- 拡張の実体 `~/.vscode/extensions/megadenryu.megadenryu-vscode-lsp-mcp-0.3.0/dist/mcp.js` は存在する
 - ポート17811はVSCode本体(プロセスID 12540、`Code`)がLISTENしており、確立済みの接続も1本ある
 - `.claude/settings.local.json` の `enabledMcpjsonServers` に `vscode-lsp-mcp` が入っており、承認済みである
 
@@ -1851,7 +1851,7 @@ PR #70の本文を書き直しました。**裁定を求める3件を本文の�
 - **Issue #40のコメントに1件**(#66を直しても塔が休止しないと分かった後の、進め方の裁定)
 - **Issue #74のコメントに3件**(追跡対象の拡張子4つでよいか・既存ファイルを移行しない推奨でよいか・論理プロファイル名の決め方)
 
-**私は委譲プロンプトをスクラッチパッドへ置いた。** 場所は `C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\04a774b8-274b-487b-832c-3a33882ed458\scratchpad\` である。セッション固有で消えうるため、**再委譲に要る要点はすべてPRとissueの本文へ書いてある。** 私はスクラッチパッドへの依存を意図的に断った。
+**私は委譲プロンプトをスクラッチパッドへ置いた。** 場所は `~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\04a774b8-274b-487b-832c-3a33882ed458\scratchpad\` である。セッション固有で消えうるため、**再委譲に要る要点はすべてPRとissueの本文へ書いてある。** 私はスクラッチパッドへの依存を意図的に断った。
 
 ### 3. 次の一手
 

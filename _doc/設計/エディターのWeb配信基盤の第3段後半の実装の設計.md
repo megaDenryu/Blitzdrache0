@@ -128,7 +128,7 @@
 
 ## 単位ごとの命令に共通する事項
 
-- 作業ツリーは本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`、ブランチは `work/editor-web-gateway` である。git worktree を使わない。push はしない。同時に動くほかの兵士はいない
+- 作業ツリーは本体 `~/ripository/megaDenryu/Blitzdrache0`、ブランチは `work/editor-web-gateway` である。git worktree を使わない。push はしない。同時に動くほかの兵士はいない
 - 作業の型は1つの WIP PR・直列である。兵士は `cargo`(`fmt` を含む)と `npm run` を走らせず、検証を頼まない。書き終えたらコミットして大佐へ報告する。検証は大佐が検証員に回させる
 - 新しく作ったファイルの `mod` の宣言は兵士が足す。型の分量の台帳と行数の台帳・`Cargo.lock`・生成物(`editor_browser/src/生成/`。U6 で消す `確認用の道具.ts` を除く)は兵士が書き換えない
 - 名前と文を書く前に、非推奨語の一覧 `_doc/計画/deprecated_words.csv` と `.claude/GlobalAI/data/deprecated_words.csv` を読む。とくに「窓」(アプリの中に重ねて出す画面は「区画」か中身の名前にする)・「口」(メソッド・入口)・「写し」(コピー)・「段」に番号を後ろへ付けた語・単独の「段」・「試験」(テスト)に気を付ける。「仕様」は仕様編集の道具とその扱う対象の名前に限って使ってよい

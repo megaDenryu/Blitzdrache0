@@ -1,6 +1,6 @@
 # U7b クラスタの選別のヘッダとシェーダーを平行投影に対応させる
 
-担当: 兵士(Opus)。先に `命令/共通.md` を読む。U7a の報告 `C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/4d045390-6a24-432b-a082-e8e9edcee357/scratchpad/報告_U7a.md`(節「直し」を含む)を読む。
+担当: 兵士(Opus)。先に `命令/共通.md` を読む。U7a の報告 `~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/4d045390-6a24-432b-a082-e8e9edcee357/scratchpad/報告_U7a.md`(節「直し」を含む)を読む。
 
 ## 背景
 

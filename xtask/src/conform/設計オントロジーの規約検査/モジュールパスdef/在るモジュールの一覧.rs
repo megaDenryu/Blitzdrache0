@@ -8,8 +8,8 @@
 //! その子を起点にした相対の `use` は外部クレートのパスとして組まれ、型の定義の探索は定義が見つからないと答える(黙って別の定義を採らない)。
 
 use std::collections::HashSet;
-use std::path::PathBuf;
 
+use super::super::走査したソースdef::走査したソース;
 use super::モジュールパス;
 
 /// 走査したソースのファイルから推定したモジュールパスの集まり。
@@ -17,8 +17,8 @@ pub struct 在るモジュールSet(HashSet<モジュールパス>);
 
 impl 在るモジュールSet {
     /// 走査したソースの一覧の各ファイルから、そのファイルのモジュールパスを集める。
-    pub fn fromソース一覧(ソース一覧: &[(PathBuf, Vec<String>)]) -> Self {
-        Self(ソース一覧.iter().map(|(パス, _)| モジュールパス::fromファイルのパス(パス)).collect())
+    pub fn fromソース一覧(ソース一覧: &[走査したソース]) -> Self {
+        Self(ソース一覧.iter().map(|ソース| モジュールパス::fromファイルのパス(ソース.パス())).collect())
     }
 
     /// そのモジュールパスが在るか。

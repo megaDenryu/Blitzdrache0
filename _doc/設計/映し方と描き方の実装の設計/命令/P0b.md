@@ -1,6 +1,6 @@
 # P0b 変種のパイプラインの受け皿と持ち主の移動
 
-担当: 兵士(Opus 5.5・effort medium。Vulkan の単位)。起動元は仕上げの大佐である。作業ツリーは本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ work/editor-panels-and-windows)である。
+担当: 兵士(Opus 5.5・effort medium。Vulkan の単位)。起動元は仕上げの大佐である。作業ツリーは本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ work/editor-panels-and-windows)である。
 
 ## 意図と終わりの状態
 

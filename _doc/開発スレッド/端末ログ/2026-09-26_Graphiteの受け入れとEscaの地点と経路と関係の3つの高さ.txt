@@ -559,7 +559,7 @@
   、長文での主体不明1件)。非推奨語・漢字1文字圧縮は0件。
 
 
-● Bash(cd "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
+● Bash(cd "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
       f903-11b6-4a1d-81f8-8d9022ef7071/scratchpad" && python - <<'EOF'
       p='issue_body.md'…)
   ⎿  (No output)
@@ -609,19 +609,19 @@
   仕組みがGraphiteにそのまま当てはまることを見つけました。この方向でissue
   #187を書き換えます。
 
-● Bash(cd "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
+● Bash(cd "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
       f903-11b6-4a1d-81f8-8d9022ef7071/scratchpad" && python - <<'EOF'
       p='issue_body.md'…)
   ⎿  (No output)
 
-● Bash(cd "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
+● Bash(cd "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
       f903-11b6-4a1d-81f8-8d9022ef7071/scratchpad" && grep -n "行数を実測"
       issue_body.md | head -3)
   ⎿  (No output)
 
 ● 置換の1行が本文と合わなかったので、その行を外して書き換えをやり直します。
 
-● Bash(cd "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
+● Bash(cd "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
       f903-11b6-4a1d-81f8-8d9022ef7071/scratchpad" && python - <<'EOF'
       p='issue_body.md'…)
   ⎿  (No output)
@@ -672,7 +672,7 @@
 
 > issueは私しか読んでないので１個の文書にまとめてください。追伸にしないで。
 
-● Bash(cd "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
+● Bash(cd "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
       f903-11b6-4a1d-81f8-8d9022ef7071/scratchpad" && python - <<'EOF'
       p='issue_body.md'…)
   ⎿  (No output)
@@ -5213,7 +5213,7 @@
   」の線や、「保持する」を意味の関係と同列に並べている点です。そのため、設計オン
   トロジーの文書をすぐ書き換えるのではなく、直す作業の issue として起票します。
 
-● Bash(cat > "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/0
+● Bash(cat > "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/0
       77bf903-11b6-4a1d-81f8-8d9022ef7071/scratchpad/issue_layers.md" <<'EOF'
       > 書き手: Claude C…)
   ⎿  (No output)
@@ -6643,20 +6643,20 @@
   契約の中身は技術の判断なので、私が決めて #193 の本文に書き足します。
 
 ● Bash(gh issue view 193 --json body --jq .body >
-      "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf903
+      "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf903
       -11b6-4a1d-81f8-8d9022ef7071/scratchpad/iss…)
   ⎿  (another command ran in this repository at the same time; a change
      made by either may show under either result)
 
 ● Agent "Challenge issue 193 plan" finished · 4m 29s
 
-● Bash(cd "C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
+● Bash(cd "~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077b
       f903-11b6-4a1d-81f8-8d9022ef7071/scratchpad" && python - <<'EOF'
       p='issue193_body.md'…)
   ⎿  (another command ran in this repository at the same time; a change
      made by either may show under either result)
 
-● Bash(F="C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
+● Bash(F="~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
       903-11b6-4a1d-81f8-8d9022ef7071/scratchpad/issue175_body.md" && gh issue
       view 175 --jso…)
   ⎿  (another command ran in this repository at the same time; a change
@@ -9299,7 +9299,7 @@
   - 指摘5：採用します。古い文言を直し、ほとんど同じ概念を2つの語で持っている形も
     1つにまとめます。
 
-● Bash(F="C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
+● Bash(F="~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
       903-11b6-4a1d-81f8-8d9022ef7071/scratchpad/issue193_body.md" && gh issue
       view 193 --jso…)
   ⎿  (No output)
@@ -10436,7 +10436,7 @@
 ● 実装員が修正を進めているあいだに、#175
   へ、段階2の検収で分かった制約を書き足します。
 
-● Bash(F="C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
+● Bash(F="~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
       903-11b6-4a1d-81f8-8d9022ef7071/scratchpad/issue175_body.md" && gh issue
       view 175 --jso…)
   ⎿  (No output)
@@ -11543,7 +11543,7 @@
   への記録は私が行います。
   ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
 
-● Bash(F="C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
+● Bash(F="~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
       903-11b6-4a1d-81f8-8d9022ef7071/scratchpad/issue175_body.md" && gh issue
       view 175 --jso…)
   ⎿  (No output)
@@ -11744,7 +11744,7 @@
 › Message from ac009b00812f8a6c7
   # 検査結果
 
-  対象ファイル: `C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache
+  対象ファイル: `~\AppData\Local\Temp\claude\C--devs-Blitzdrache
   0\077bf903-11b6-4a1d-81f8-8d9022ef7071\scratchpad\pr_body.md`
 
   ## 1. コミットハッシュの実在確認
@@ -12088,7 +12088,7 @@
 ● PR #194を作成しました。マージされると#193は閉じ、#187は一部完了扱いとなるため
   、次に#187の完了条件を現状に合わせて更新します。
 
-● Bash(F="C:/Users/POKR30~1/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
+● Bash(F="~/AppData/Local/Temp/claude/C--devs-Blitzdrache0/077bf
       903-11b6-4a1d-81f8-8d9022ef7071/scratchpad/issue187_now.md" && gh issue
       view 187 --json…)
   ⎿  (No output)
@@ -12707,7 +12707,7 @@ code 128
 ● Background command "Verify merged commit in build checkout" completed (exit
 code 0)
 
-● Bash(cat "C:/Users/POKR30~1/AppData/Local/Temp/claude/c--devs-Blitzdrache0/077
+● Bash(cat "~/AppData/Local/Temp/claude/c--devs-Blitzdrache0/077
       bf903-11b6-4a1d-81f8-8d9022ef7071/tasks/bdilsm1j2.output";
       B=C:/devs/Blitzdrache0_build…)
   ⎿  (No output)
@@ -14454,7 +14454,7 @@ code 0)
   を出します。
 
 › Message from abb4b91448bfd3388
-  対象ファイル: C:\Users\POKR30~1\AppData\Local\Temp\claude\c--devs-Blitzdrache0
+  対象ファイル: ~\AppData\Local\Temp\claude\c--devs-Blitzdrache0
   \077bf903-11b6-4a1d-81f8-8d9022ef7071\scratchpad\pr_g2_body.md
 
   ## 見出しの実在確認
@@ -14588,7 +14588,7 @@ code 0)
 
 ● Agent "Check G2 PR body prose" finished · 3m 46s
 
-● Bash(F="C:/Users/POKR30~1/AppData/Local/Temp/claude/c--devs-Blitzdrache0/077bf
+● Bash(F="~/AppData/Local/Temp/claude/c--devs-Blitzdrache0/077bf
       903-11b6-4a1d-81f8-8d9022ef7071/scratchpad/issue187_now.md" && gh issue
       view 187 --json…)
   ⎿  (No output)

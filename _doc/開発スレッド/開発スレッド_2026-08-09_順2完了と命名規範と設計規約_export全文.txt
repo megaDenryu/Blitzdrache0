@@ -60,7 +60,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ● レビュー員へv2の最終確認を出しました(背景実行中)。現在地です。
@@ -171,7 +171,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ● TAA基盤の実装設計の骨子をレビュー員へ壁打ちに出しました(背景実行中)。現在地で
@@ -205,7 +205,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ● TAA骨子v2の最終確認をレビュー員へ出しました(背景実行中)。現在地です。
@@ -268,13 +268,13 @@
 
 ● Bash(git show f28727c --stat && git show f28727c | head -120)
   ⎿  commit f28727c042ad6a53701308bfaa71071dbcbd19f1
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Sat Aug 8 07:05:13 2026 +0900
      … +87 lines (ctrl+o to expand)
 
 ● Background command "検証列を親再実行" completed (exit code 0)
 
-● Bash(tail -3 "C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0
+● Bash(tail -3 "~\AppData\Local\Temp\claude\C--devs-Blitzdrache0
       \03cf975b-668a-4587-8688-a812a7ebdba0\tasks\bczvmwvwz.output" && git show
       2a400c1)
   ⎿  test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered
@@ -381,7 +381,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ● レビュー員へ清書4コミットの最終確認を出しました(背景実行中)。現在地です。
@@ -624,7 +624,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ●  是正コミット1296c76の最終確認をレビュー員へ出しました(背景実行中)。合格が返れ
@@ -713,7 +713,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ●  段割り整合の是正(787df1e)の最終確認をレビュー員へ出しました。合格が返れば札#1
@@ -819,11 +819,11 @@
 
 ● Background command "検証列を親再実行" completed (exit code 0)
 
-● Bash(tail -2 "C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0
+● Bash(tail -2 "~\AppData\Local\Temp\claude\C--devs-Blitzdrache0
       \03cf975b-668a-4587-8688-a812a7ebdb a0\tasks\bwysqwdx4.output"
       2>/dev/null; git show 95…)
   ⎿  commit 95fcd4fb568727361457c2a84673ad0149ae1db7
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Sat Aug 8 08:07:44 2026 +0900
      … +118 lines (ctrl+o to expand)
 
@@ -835,7 +835,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ●  段1の親検収が完了し、レビュー員へ敵対検収を依頼しました(背景実行中)。現在地で
@@ -967,7 +967,7 @@
 ● Bash(git show 70d0397 -- "crates/blitz_engine/src/lib.rs" && wc -l
       crates/blitz_engine/src/lib.rs)
   ⎿  commit 70d0397d0ed4cae738e5906e5120b89f68e11f4c
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Sat Aug 8 08:38:35 2026 +0900
      … +36 lines (ctrl+o to expand)
 
@@ -975,7 +975,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ●  段2の親検収が完了し、レビュー員へ敵対検収を依頼しました(背景実行中)。現在地で
@@ -1005,7 +1005,7 @@
   ⎿  Agent "a558c027ebc2f2a25" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\a558c027ebc2f2a25.output
 
 ●  補遺段2-fを同じ実装員へ委譲しました(コンテキスト保持のままの追加依頼)。完了通
@@ -1029,7 +1029,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ● Background command "検証列を親再実行" completed (exit code 0)
@@ -1097,7 +1097,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ●  段3aの親検収が完了し、レビュー員へ敵対検収を依頼しました(背景実行中)。現在地
@@ -1314,7 +1314,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ●  是正2コミット(検収消化947e919・表現統一ae1e9a0)の最終確認をレビュー員へ出しま
@@ -1366,7 +1366,7 @@
   ⎿  Agent "a3dcb3580dedfd635" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\a3dcb3580dedfd635.output
 
 ●  補遺段3b-aを同じ実装員へ委譲しました(検収戦略1の実装・未実行入口13本の消化・
@@ -1413,7 +1413,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ●  段3b全体(8コミット)の敵対検収をレビュー員へ依頼しました(背景実行中)。現在地で
@@ -1563,7 +1563,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\03cf9
      75b-668a-4587-8688-a812a7ebdba0\tasks\af2c4189b88c13b57.output
 
 ● Background command "検証列を親再実行" completed (exit code 0)
@@ -1899,14 +1899,14 @@
       xtask/src/terrain_visual/run.rs | head -40)
   ⎿  [xtask] 検証列すべて成功
      commit e08cd61cebe58b9ee0a35483d68b20cfe5ece647
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      … +38 lines (ctrl+o to expand)
 
 ● diffは契約適合、verify全緑です。レビュー員へ最終確認を出します。
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\c6990
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\c6990
      2c1-d7f4-407a-9c1f-6b19e2f109bf\tasks\af2c4189b88c13b57.output
 
 ●  目視見本の基準更新の最終確認をレビュー員へ出しました(未検収だった親の取り込み
@@ -2258,12 +2258,12 @@
 
 ● Bash(echo "- [命名は単独読み5W1H](naming-5w1h-standalone.md) — 記録/生成する不
       合格の経緯と受理条件。委譲プロンプトへ命名規範.mdを必読で渡す" >>
-      "C:\Users\pokr301qup\.claude\projects\C--devs-Blitzdrache0\memor…)
+      "~\.claude\projects\C--devs-Blitzdrache0\memor…)
   ⎿  (No output)
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\607e9
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\607e9
      441-6ba7-4a31-afe0-c8b2eefa2350\tasks\af2c4189b88c13b57.output
 
 ●  命名規範の草案(_doc/計画/命名規範.md)を書き、レビュー員へ壁打ちに出しました。
@@ -2889,7 +2889,7 @@
   体制を組む。まず既存エージェント定義の書式を確認します。
 
   Read 1 file (ctrl+o to expand)
-● Bash(cd "C:\Users\pokr301qup\.claude" && git status --short | head -10)
+● Bash(cd "~\.claude" && git status --short | head -10)
   ⎿   M .last-update-result.json
       M plugins/installed_plugins.json
       M plugins/known_marketplaces.json
@@ -2969,7 +2969,7 @@
 
 ● Write(~\.claude\agents\命名チェック員.md)
   ⎿  Wrote 26 lines to
-     ..\..\Users\pokr301qup\.claude\agents\命名チェック員.md
+     ..\..\Users\<利用者の名前>\.claude\agents\命名チェック員.md
        1 ---
        3 description: 差分・指定領域の日本語識別子を「日本語命名の受理条
          件」(グローバルCLAUDE.md、2026-08-09制定)で検査し、違反を列挙す
@@ -2983,7 +2983,7 @@
      … +34 lines (ctrl+o to expand)
 
 ● Write(~\.claude\agents\リネーム員.md)
-  ⎿  Wrote 27 lines to ..\..\Users\pokr301qup\.claude\agents\リネーム員.md
+  ⎿  Wrote 27 lines to ..\..\Users\<利用者の名前>\.claude\agents\リネーム員.md
        1 ---
        3 description: 命名チェック員が検出した日本語識別子の違反を、受理
          条件を満たす名前へリネームする専任実装員(sonnet)。機能変更と別コ
@@ -2996,7 +2996,7 @@
       10 # 手順
      … +34 lines (ctrl+o to expand)
 
-● Bash(cd "C:\Users\pokr301qup\.claude" && git add CLAUDE.md && git commit -m
+● Bash(cd "~\.claude" && git add CLAUDE.md && git commit -m
       "日本語命名の受理条件を制定する(2026-08-09、Blitzdrache0のオーナー裁定から
       全リポジトリへ)…)
   ⎿  [master 98b412d] 日本語命名の受理条件を制定する(2026-08-09、Blitzdrach
@@ -3097,7 +3097,7 @@
       "vscode-lsp-mcp": {                                                       
         "command": "node",                                                      
         "args": [                                                               
-          "c:\\Users\\pokr301qup\\.vscode\\extensions\\megadenryu.megadenryu-vs 
+          "~\\.vscode\\extensions\\megadenryu.megadenryu-vs 
   code-lsp-mcp-0.3.0\\dist\\mcp.js"                                             
         ],                                                                      
         "env": {                                                                
@@ -3240,7 +3240,7 @@
       159  ### 禁止事項
       160  - 文字列・UIテキスト中の絵文字は絶対禁止。見かけたら即座に削除
 
-● Bash(cd "C:\Users\pokr301qup\.claude" && git add CLAUDE.md
+● Bash(cd "~\.claude" && git add CLAUDE.md
       "agents/リネーム員.md" && git commit -m
       "リネームの第一手段をLSPのrename(vscode-lsp-mcp)にする(オーナー指示)…)
   ⎿  warning: in the working copy of 'agents/リネーム員.md', LF will be rep
@@ -3507,7 +3507,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
      e2a-9bf1-40e6-841c-e274edf6f188\tasks\af2c4189b88c13b57.output
 
 ● Agent "blitz_render(非vulkan)の命名検査" finished · 2m 43s
@@ -3601,7 +3601,7 @@
   ⎿  Agent "a6c0aa01ed667eed7" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
      e2a-9bf1-40e6-841c-e274edf6f188\tasks\a6c0aa01ed667eed7.output
 
 ●  現在地をまとめます。
@@ -3652,7 +3652,7 @@
   ⎿  Agent "a6c0aa01ed667eed7" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
      e2a-9bf1-40e6-841c-e274edf6f188\tasks\a6c0aa01ed667eed7.output
 
 ●  第2弾リネーム(13識別子、3コミット)の親検収が合格し、第3弾(plan.rsの同型8関数)
@@ -3764,7 +3764,7 @@
 
 ● Bash(echo "- [技術裁定を委ねない](no-delegating-technical-verdicts.md) —
       予算・判定値・計測合否は親が確定して事後報告。諮るのは感性が要るものだけ(2
-      026-08-09是正)" >> "C:\Users\pokr301qup\.claude\projects\C--devs-…)
+      026-08-09是正)" >> "~\.claude\projects\C--devs-…)
   ⎿  (No output)
 
 ● 実装員(順2の予算文書化と定点の文書側) Opus 5 (1M context)
@@ -3774,7 +3774,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
      e2a-9bf1-40e6-841c-e274edf6f188\tasks\af2c4189b88c13b57.output
 
 ●  2本が走行中です。現在地をまとめます。
@@ -3857,7 +3857,7 @@
       133  - **英語の頭字語・省略語を日本語の中に混ぜない。** LUT・UBO・S
            SBO・PSO のような、その分野では通用しても
 
-● Bash(cd "C:\Users\pokr301qup\.claude" && git add CLAUDE.md && git commit -m
+● Bash(cd "~\.claude" && git add CLAUDE.md && git commit -m
       "サービスの依存保持とコールバックの限定を制定する(2026-08-09、Blitzdrache0
       のオーナー裁定から全リポジトリへ)…)
   ⎿  [master 4bdbe9c] サービスの依存保持とコールバックの限定を制定する(2026
@@ -3900,7 +3900,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
      e2a-9bf1-40e6-841c-e274edf6f188\tasks\af2c4189b88c13b57.output
 
 ●  起票(#138コメント262)と検収依頼を出しました。レビュー員の合格が返れば順2(時間
@@ -3993,7 +3993,7 @@
   ⎿  Agent "af2c4189b88c13b57" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\fbcfd
      e2a-9bf1-40e6-841c-e274edf6f188\tasks\af2c4189b88c13b57.output
 
 ●  命名チェック員とレビュー員の検収を並行で出しました(新体制の「検収時の常時チェ
@@ -4072,7 +4072,7 @@
            小さな資源型が各自クローンを保持する費用を避ける実利もある。こ
            の例外を操作サービスへ広げない
 
-● Bash(cd "C:\Users\pokr301qup\.claude" && git add CLAUDE.md && git commit -m
+● Bash(cd "~\.claude" && git add CLAUDE.md && git commit -m
       "依存を持参させる形と貸す形の区別を条文へ明文化する(起点是正の検収の帰結)"
       && git log --oneline -1)
   ⎿  [master 4641b80] 依存を持参させる形と貸す形の区別を条文へ明文化する(起

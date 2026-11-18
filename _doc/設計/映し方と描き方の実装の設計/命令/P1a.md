@@ -1,6 +1,6 @@
 # P1a 局所可視性の2本とクラスタの選別の特殊化定数の変種
 
-担当: 兵士(Opus 5.5・effort medium。Vulkan とシェーダーの単位)。起動元は仕上げの大佐である。作業ツリーは本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ work/editor-panels-and-windows)である。
+担当: 兵士(Opus 5.5・effort medium。Vulkan とシェーダーの単位)。起動元は仕上げの大佐である。作業ツリーは本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ work/editor-panels-and-windows)である。
 
 ## 意図と終わりの状態
 

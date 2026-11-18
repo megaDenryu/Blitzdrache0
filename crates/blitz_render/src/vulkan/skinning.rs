@@ -18,7 +18,7 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::描画完了を待ち終えたスロット;
 
 pub(crate) struct スキニングの資源 {
     バッファ: buffers::スキニングバッファ,
@@ -34,12 +34,12 @@ impl スキニングの資源 {
         self.バッファ.出力.バッファのハンドル()
     }
 
-    /// このフレームのスキン行列(列優先4x4)を書き込む。呼び出しはフェンス待ち後(判断24と同じ規律)。
-    pub(crate) fn try_行列を書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 行列一覧: &[[f32; 16]]) -> Result<(), レンダラーError> {
+    /// このフレームのスキン行列(列優先4x4)を書き込む。
+    pub(crate) fn try_行列を書き込む(&self, device: &GPUデバイス, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 行列一覧: &[[f32; 16]]) -> Result<(), レンダラーError> {
         if 行列一覧.len() != self.ジョイント数 {
             panic!("スキン行列数{}がジョイント数{}と一致しない(呼び出し側の配線のバグ)", 行列一覧.len(), self.ジョイント数);
         }
-        self.バッファ.try_行列を書き込む(device, フレーム添字, 行列一覧)
+        self.バッファ.try_行列を書き込む(device, 描画完了を待ち終えたスロット, 行列一覧)
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {

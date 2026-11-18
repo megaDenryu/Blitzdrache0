@@ -7,7 +7,7 @@
 1. `C:/devs/Blitzdrache0/_doc/設計/プロジェクトフォルダーへ付け替える設計/命令/共通.md`(背景・オーナーの言葉・守ること・報告の形)
 2. `C:/devs/Blitzdrache0/_doc/設計/プロジェクトフォルダーへ付け替える設計.md`(全文)
 3. `C:/devs/Blitzdrache0/.claude/規約/命名と語彙.md` の「命名」の節
-4. `C:/Users/POKR30~1/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位B_公開の名前.md`(単位B が名前を替えた公開の項目の表)
+4. `~/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位B_公開の名前.md`(単位B が名前を替えた公開の項目の表)
 
 ## 前提
 
@@ -29,8 +29,8 @@
 
 ## 書くファイル
 
-- 報告: `C:/Users/POKR30~1/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位C_報告.md`
-- 監査: `C:/Users/POKR30~1/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位C_監査.md`(形は単位B の命令の監査と同じ)
+- 報告: `~/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位C_報告.md`
+- 監査: `~/AppData/Local/Temp/claude/9f3bcc895cbb5a1f/43e3ea88-94d9-4d32-92da-c1709dee97a1/scratchpad/束0/単位C_監査.md`(形は単位B の命令の監査と同じ)
 
 ## 完了の条件
 

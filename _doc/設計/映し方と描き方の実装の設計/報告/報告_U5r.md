@@ -1,6 +1,6 @@
 # 報告 U5r レンダラーの観測の口
 
-先端: `0a5eef716`(作業ツリー `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`、ブランチ `work/editor-panels-and-windows`)。私は cargo を走らせておらず、コンパイルも試験も通したことを確かめていない。rust-analyzer の診断もこの作業ツリーを解析していない様子で、何も返らなかった。
+先端: `0a5eef716`(作業ツリー `~/ripository/megaDenryu/Blitzdrache0`、ブランチ `work/editor-panels-and-windows`)。私は cargo を走らせておらず、コンパイルも試験も通したことを確かめていない。rust-analyzer の診断もこの作業ツリーを解析していない様子で、何も返らなかった。
 
 ## 1. 変更したファイルとコミットの一覧
 
@@ -97,7 +97,7 @@
 
 ## 直し
 
-命令は `命令/U5rの直し.md`。コミットは `63e7c4f76`(作業ツリー `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`、ブランチ `work/editor-panels-and-windows`)である。私は cargo を走らせておらず、コンパイルも試験も clippy も conform も確かめていない。触った `.rs` はどれも、標準入力から rustfmt(`--edition 2024`、リポジトリの `rustfmt.toml`)へ通して構文が読めることと整形が済んでいることを確かめた(標準入力から通したのは、ファイルを渡すと rustfmt が子のモジュールまで整形するためである)。
+命令は `命令/U5rの直し.md`。コミットは `63e7c4f76`(作業ツリー `~/ripository/megaDenryu/Blitzdrache0`、ブランチ `work/editor-panels-and-windows`)である。私は cargo を走らせておらず、コンパイルも試験も clippy も conform も確かめていない。触った `.rs` はどれも、標準入力から rustfmt(`--edition 2024`、リポジトリの `rustfmt.toml`)へ通して構文が読めることと整形が済んでいることを確かめた(標準入力から通したのは、ファイルを渡すと rustfmt が子のモジュールまで整形するためである)。
 
 ### 項目ごとの結果
 

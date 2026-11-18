@@ -11,7 +11,7 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言から割り当てたセット, 宣言した束縛List, 束縛番号, 結ぶ現物};
-use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット, 進行中フレーム数};
 
 pub(super) const 深度の束縛番号: 束縛番号 = 束縛番号::new(0);
 
@@ -49,9 +49,9 @@ impl 深度を読むセット {
         self.セット一覧[スロット.配列添字()].セットのハンドル()
     }
 
-    /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている。
-    pub(super) fn 深度を結び直す(&self, device: &ash::Device, スロット: フレームスロット添字, 深度ビュー: vk::ImageView) {
-        self.セット一覧[スロット.配列添字()].書き込み先(device).並びの位置ごとに結ぶ([結ぶ現物::サンプラー無しの画像 {
+    /// GPUが前のフレームで読んでいるセットを書き換えないよう、描画完了を待ち終えたスロットで受ける。
+    pub(super) fn 深度を結び直す(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 深度ビュー: vk::ImageView) {
+        self.セット一覧[描画完了を待ち終えたスロット.添字().配列添字()].書き込み先(device).並びの位置ごとに結ぶ([結ぶ現物::サンプラー無しの画像 {
             ビュー: 深度ビュー,
             レイアウト: vk::ImageLayout::DEPTH_READ_ONLY_OPTIMAL,
         }]);

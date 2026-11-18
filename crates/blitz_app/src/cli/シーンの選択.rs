@@ -18,9 +18,11 @@ pub(crate) use シーンの名前::{地形の夜灯り世界のシーン名, 石
 pub(crate) use 世界の種別::{世界Kind, 地形世界Kind, 小物世界Kind, 植生の検収世界Kind};
 pub(crate) use 差し替える生成物の対def::差し替える生成物の対;
 
+use std::slice::Iter;
+
 use blitz_engine::アセットID;
 
-use super::実行の指定の解析Error;
+use super::{値の引数::try_次の値を読む, 実行の指定の解析Error};
 
 /// 起動時に読むシーン。安定idは実行時アセットの論理名そのものであり、どの世界かの判別は種別が持つ。
 pub(crate) struct 起動時シーン {
@@ -43,6 +45,11 @@ impl 起動時シーン {
             安定id,
             種別: parse::文字列から世界の種別を見分ける(文字列),
         })
+    }
+
+    /// `--scene`の次の値を読んで、起動時シーンへ解く。値が欠けていれば型付きの失敗になる。
+    pub(in crate::cli) fn try_from引数(引数: &mut Iter<String>) -> Result<Self, 実行の指定の解析Error> {
+        Self::try_from文字列(try_次の値を読む(引数, "--scene", 実行の指定の解析Error::シーン名不正)?)
     }
 
     pub(crate) fn 安定id(&self) -> &アセットID {

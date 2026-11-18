@@ -6,7 +6,7 @@ use std::fmt;
 
 use super::並び順の鍵def::並び順の鍵;
 use crate::conform::判定付きの数def::判定付きの数;
-use crate::conform::記録の状態def::記録の状態;
+use crate::conform::記録の状態def::{記録の状態, 記録の状態Kind};
 use crate::conform::走査した原文の一覧::斜線で揃えたパス;
 
 /// 数えた行数の持ち方。判定の対象は閾値に当てた判定を持ち、宣言的データリテラルは判定を持たない。
@@ -19,39 +19,36 @@ pub struct 行数の注意 {
     パス: 斜線で揃えたパス,
     行数: 行数の値,
     除いたマクロの本体の行数: usize,
-    状態: 記録の状態,
-    記録した行数: Option<usize>,
+    状態: 記録の状態<usize>,
 }
 
 impl 行数の注意 {
-    pub fn from判定の対象(パス: 斜線で揃えたパス, 行数: 判定付きの数, 除いたマクロの本体の行数: usize, 状態: 記録の状態, 記録した行数: Option<usize>) -> Self {
+    pub fn from判定の対象(パス: 斜線で揃えたパス, 行数: 判定付きの数, 除いたマクロの本体の行数: usize, 状態: 記録の状態<usize>) -> Self {
         Self {
             パス,
             行数: 行数の値::判定の対象(行数),
             除いたマクロの本体の行数,
             状態,
-            記録した行数,
         }
     }
 
-    pub fn from宣言的データリテラル(パス: 斜線で揃えたパス, 行数: usize, 除いたマクロの本体の行数: usize, 状態: 記録の状態, 記録した行数: Option<usize>) -> Self {
+    pub fn from宣言的データリテラル(パス: 斜線で揃えたパス, 行数: usize, 除いたマクロの本体の行数: usize, 状態: 記録の状態<usize>) -> Self {
         Self {
             パス,
             行数: 行数の値::宣言的データリテラル(行数),
             除いたマクロの本体の行数,
             状態,
-            記録した行数,
         }
     }
 
-    pub const fn 状態(&self) -> 記録の状態 {
-        self.状態
+    pub const fn 状態kind(&self) -> 記録の状態Kind {
+        self.状態.種類()
     }
 
     pub fn 並び順の鍵(&self) -> 並び順の鍵 {
         match self.行数 {
-            行数の値::判定の対象(行数) => 並び順の鍵::from行数の判定と状態と名前(行数.判定(), self.状態, self.パス.to_string()),
-            行数の値::宣言的データリテラル(_) => 並び順の鍵::from宣言的データリテラルの状態と名前(self.状態, self.パス.to_string()),
+            行数の値::判定の対象(行数) => 並び順の鍵::from行数の判定と状態と名前(行数.判定(), self.状態.種類(), self.パス.to_string()),
+            行数の値::宣言的データリテラル(_) => 並び順の鍵::from宣言的データリテラルの状態と名前(self.状態.種類(), self.パス.to_string()),
         }
     }
 }
@@ -67,8 +64,7 @@ impl fmt::Display for 行数の注意 {
         } else {
             String::new()
         };
-        let 記録した行数 = self.記録した行数.map(|行数| format!("{行数}行"));
-        let 状態 = self.状態.to記録した数付きの文字列(記録した行数.as_deref());
+        let 状態 = self.状態.to記録数付き文字列(|行数| format!("{行数}行"));
         write!(f, "注意 行数 {判定} {行数}行{除いた行} {状態}: {}", self.パス)
     }
 }

@@ -1,6 +1,6 @@
 # U5r レンダラーの観測の口(4つのシーンビューの確かめと計測のため)
 
-担当: 兵士(Opus 5.5・medium)。難易度: 中から高(フレームの記録とタイムスタンプを触る Vulkan の単位)。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。
+担当: 兵士(Opus 5.5・medium)。難易度: 中から高(フレームの記録とタイムスタンプを触る Vulkan の単位)。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。
 
 先に読むもの: `命令/共通.md`、設計の文書 `_doc/設計/映し方と描き方の実装の設計.md` の 2.4・4.6・5.1。`_doc/設計/レンダラーとアプリのウインドウのAPI.md` の「性能の要求」(132〜141行)。今の計測は `crates/blitz_render/src/renderer/描画の計測def.rs`(子の `パスの名前listの記録def.rs`・`フレームの計測.rs`・`生成パス数の集計.rs`)、`renderer/ベンチ計測の有効化.rs`、`renderer/queries.rs`・`renderer/queries/パス別gpu時間の取得.rs`、`vulkan/パス別gpu計測/`(`readback.rs`・`クエリプールdef.rs`)、`vulkan/graph/executor.rs`・`vulkan/graph/タイムスタンプの書き込み.rs`・`vulkan/graph/パスの名前listdef.rs`、`vulkan/frame/session.rs`、`vulkan/frame/record/フレームのグラフの組み立て.rs`(75行あたり)と `共有の前段.rs`。どれも行の範囲を指定して読み、ディレクトリを丸ごと読まない。
 

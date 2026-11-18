@@ -1,6 +1,6 @@
 # U9b 平行投影の完全な描き方の開通
 
-担当: 兵士(Sonnet 5.5・medium)。難易度: 中。作業ツリーはリポジトリ本体 `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。
+担当: 兵士(Sonnet 5.5・medium)。難易度: 中。作業ツリーはリポジトリ本体 `~/ripository/megaDenryu/Blitzdrache0`(ブランチ `work/editor-panels-and-windows`)である(`命令/共通.md` の作業ツリーの名前とコミットの末尾の Claude-Session の行は古い。この命令のほうに従う)。
 
 先に読むもの: `命令/共通.md`、設計の文書 `_doc/設計/映し方と描き方の実装の設計.md` の 2.1・3章・4章の表の U9b の行と 166行の段落・186〜187行・4.3・4.6、5章の U9b の行。報告 `報告/報告_U4b1a2.md` の節4、`報告/報告_U4b1a4.md` の節4(61行あたり)、`報告/報告_U9b0.md` の105行あたり(`背景の色()` の impl の件)。どれも行の範囲を指定して読み、大きなファイルを丸ごと読まない。
 

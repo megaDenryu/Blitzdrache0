@@ -56,7 +56,7 @@ pub(super) struct 構造体のフィールドの読み手<'a> {
 impl<'a> 構造体のフィールドの読み手<'a> {
     /// 走査したソース群を借り、`MCommand` を名乗る型の同一性の集合を組む。
     pub(super) fn new(ソース群: &'a 走査したソース群) -> Self {
-        let コマンドの同一性set = ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommand).iter().map(|型| ソース群.型の同一性(型)).collect();
+        let コマンドの同一性set = ソース群.設計解釈マーカーの実装list(設計解釈マーカー::MCommand).iter().map(|型| ソース群.型の同一性(型)).collect();
         Self { ソース群, コマンドの同一性set }
     }
 

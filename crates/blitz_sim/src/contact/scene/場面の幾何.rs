@@ -47,7 +47,7 @@ impl 姿勢 {
     pub(super) fn from軸と回転の角(軸: 変位<ワールド>, 角: f32) -> Self {
         let 単位軸 = 軸.try_calc単位方向().unwrap();
         let (半角の正弦, 半角の余弦) = (0.5 * 角).sin_cos();
-        Self::try_new(単位軸.x() * 半角の正弦, 単位軸.y() * 半角の正弦, 単位軸.z() * 半角の正弦, 半角の余弦).unwrap()
+        Self::try_from_xyzw配列([単位軸.x() * 半角の正弦, 単位軸.y() * 半角の正弦, 単位軸.z() * 半角の正弦, 半角の余弦]).unwrap()
     }
 }
 

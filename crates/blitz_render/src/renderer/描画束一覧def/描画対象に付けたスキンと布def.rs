@@ -25,7 +25,7 @@ use crate::vulkan;
 use crate::vulkan::frame::{布シャドウ描画入力, 布描画の外部資源, 布描画入力};
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::skinning::スキニングの資源;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::フレーム描画入力def::布フレーム入力;
@@ -82,10 +82,11 @@ impl 描画対象に付けたスキンと布 {
     }
 
     // そのフレームのスキン行列を書き込む(判断44)。付けたスキンの有無とスキン行列の有無は常に一致し、不一致は型付きエラーにする。
-    // 前提: 呼び出しはこのスロットのフェンス待ち後(判断24のUBO書き込みと同じ規律)。
-    pub(in crate::renderer) fn try_スキン行列を書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 行列一覧: Option<&[[f32; 16]]>) -> Result<(), レンダラーError> {
+    pub(in crate::renderer) fn try_スキン行列を書き込む(
+        &self, device: &GPUデバイス, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 行列一覧: Option<&[[f32; 16]]>
+    ) -> Result<(), レンダラーError> {
         match (self.スキニング(), 行列一覧) {
-            (Some(スキニング), Some(行列一覧)) => スキニング.try_行列を書き込む(device, フレーム添字, 行列一覧),
+            (Some(スキニング), Some(行列一覧)) => スキニング.try_行列を書き込む(device, 描画完了を待ち終えたスロット, 行列一覧),
             (None, None) => Ok(()),
             (Some(_), None) => Err(レンダラーError::スキン行列不一致("スキン付きシーンなのにスキン行列が未指定".to_string())),
             (None, Some(_)) => Err(レンダラーError::スキン行列不一致("スキン無しシーンにスキン行列が指定された".to_string())),
@@ -93,10 +94,11 @@ impl 描画対象に付けたスキンと布 {
     }
 
     // そのフレームの布フレーム入力(介入・カプセル定数)を書き込む(判断53・54)。付けた布の有無と布の入力の有無は常に一致し、不一致は型付きエラーにする。
-    // 前提: 呼び出しはこのスロットのフェンス待ち後(判断24のUBO書き込みと同じ規律)。
-    pub(in crate::renderer) fn try_布フレームを書き込む(&self, device: &GPUデバイス, フレーム添字: フレームスロット添字, 布入力: Option<&布フレーム入力>) -> Result<(), レンダラーError> {
+    pub(in crate::renderer) fn try_布フレームを書き込む(
+        &self, device: &GPUデバイス, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 布入力: Option<&布フレーム入力>
+    ) -> Result<(), レンダラーError> {
         match (self.布(), 布入力) {
-            (Some(布), Some(布入力)) => 布.try_フレーム入力を書き込む(device, フレーム添字, 布入力),
+            (Some(布), Some(布入力)) => 布.try_フレーム入力を書き込む(device, 描画完了を待ち終えたスロット, 布入力),
             (None, None) => Ok(()),
             (Some(_), None) => Err(布Error::入力不一致("布付きレンダラーなのに布入力が未指定".to_string()).into()),
             (None, Some(_)) => Err(布Error::入力不一致("布無しレンダラーに布入力が指定された".to_string()).into()),

@@ -10,13 +10,9 @@ pub(crate) struct 表示設定 {
 }
 
 impl 表示設定 {
+    /// 起動指定の露出とブレンドから作る。ゲームの描画入力はこの露出を見え方の基準露出として読む。
     pub(crate) fn new(露出: blitz_appearance::露出倍率, ブレンド: crate::cli::アニメーションのブレンド係数) -> Self {
         Self { 露出, ブレンド }
-    }
-
-    /// 起動指定の露出とブレンドから作る。ゲームの描画入力はこの露出を見え方の基準露出として読む。
-    pub(crate) fn from起動設定(起動設定: &crate::cli::起動設定) -> Self {
-        Self::new(起動設定.露出, 起動設定.ブレンド)
     }
 
     pub(crate) fn 露出(&self) -> blitz_appearance::露出倍率 {

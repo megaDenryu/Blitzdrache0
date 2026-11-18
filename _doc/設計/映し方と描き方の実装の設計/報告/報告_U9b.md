@@ -1,6 +1,6 @@
 # U9b 平行投影の完全な描き方の開通 の報告
 
-書き手: 兵士(U9b)。作業ツリー `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`、ブランチ `work/editor-panels-and-windows`。先端 `edc1a4022`。
+書き手: 兵士(U9b)。作業ツリー `~/ripository/megaDenryu/Blitzdrache0`、ブランチ `work/editor-panels-and-windows`。先端 `edc1a4022`。
 
 ## 1. 変更したファイルとコミットの一覧
 

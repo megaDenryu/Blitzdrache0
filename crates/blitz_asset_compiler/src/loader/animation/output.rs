@@ -1,4 +1,4 @@
-//! プロパティ種別ごとのサンプラー出力読み取り。回転はf32へ揃え、正規化は値を型へ通す`property.rs`の`クォータニオン::try_new`が行う。
+//! プロパティ種別ごとのサンプラー出力読み取り。回転はf32へ揃え、正規化は値を型へ通す`property.rs`の`クォータニオン::try_from_xyzw配列`が行う。
 
 use crate::error::{ソースのglTFのreadError, ソースのglTFの値の確認Error};
 

@@ -139,7 +139,7 @@
       crates/blitz_render/src/atmosphere/supply/radiance_scale.rs
       crates/blitz_render/sr…)
   ⎿  commit 947566cbd31558a0d8bf0c34a38594df215acf2c
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Mon Aug 3 14:28:56 2026 +0900
      … +201 lines (ctrl+o to expand)
 
@@ -157,7 +157,7 @@ completed (exit code 0)
       crates/blitz_render/src/atmosphere/mapping/cube_face_mapping.rs
       crates/blitz_render/…)
   ⎿  commit 947566cbd31558a0d8bf0c34a38594df215acf2c
-     Author: megaDenryu <poke301qup@gmail.com>
+     Author: megaDenryu <<メールアドレス>>
      Date:   Mon Aug 3 14:28:56 2026 +0900
      … +247 lines (ctrl+o to expand)
 
@@ -580,7 +580,7 @@ completed (exit code 0)
   ⎿  Agent "a78582bce4bf9fff6" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
      4fc-7310-4b28-8655-68b9b8bd6832\tasks\a78582bce4bf9fff6.output
 
 ● Monitor event: "ゲームエンジン開発室の新着メッセージ監視(jimbo-watch)"
@@ -1011,7 +1011,7 @@ completed (exit code 0)
   ⎿  Agent "a43eaf7300b39cbcb" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
      4fc-7310-4b28-8655-68b9b8bd6832\tasks\a43eaf7300b39cbcb.output
 
   Called jimbo (ctrl+o to expand)
@@ -1110,7 +1110,7 @@ code 0)
   ⎿  Agent "a43eaf7300b39cbcb" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\80ec1
      4fc-7310-4b28-8655-68b9b8bd6832\tasks\a43eaf7300b39cbcb.output
 
   Called jimbo (ctrl+o to expand)
@@ -1436,7 +1436,7 @@ code 0)
   ⎿  Agent "a0f40d112c403908a" had no active task; resumed from transcript 
      in the background with your message. You'll be notified when it 
      finishes. Output: 
-     C:\Users\POKR30~1\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
+     ~\AppData\Local\Temp\claude\C--devs-Blitzdrache0\01b1d
      475-e08d-4004-a4e0-ccc1aee85fd1\tasks\a0f40d112c403908a.output
 
   Called jimbo 2 times (ctrl+o to expand)
@@ -1777,7 +1777,7 @@ code 0)
 
 ● スレッド終了スキルを実行します。まず対象セッションを特定します。
 
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --list 2>&1 | head -15)
   ⎿  2026-08-03 22:44:34  ee7819ca-8d22-45bd-8999-0ebb508125e5
      ところで今の
@@ -1785,7 +1785,7 @@ code 0)
      解像度が微妙
      … +21 lines (ctrl+o to expand)
 
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --session ee7819ca --out
       "C:\devs\Blitzdrache0\_doc\開発スレッド\開発スレッド_…)
   ⎿  # 開発スレッド（自動生成）
@@ -1797,7 +1797,7 @@ code 0)
 
 ● 前半のセッション(引き継ぎ〜Ic-2前半)の逐語の源を探します。
 
-● Bash(python "C:\Users\pokr301qup\.claude\skills\dev-thread-gen\generate.py"
+● Bash(python "~\.claude\skills\dev-thread-gen\generate.py"
       "C:\devs\Blitzdrache0" --list 2>&1 | grep -i "80ec14fc\|01b1d475"; ls
       ~/.claude/projects/…)
   ⎿  ee7819ca-8d22-45bd-8999-0ebb508125e5

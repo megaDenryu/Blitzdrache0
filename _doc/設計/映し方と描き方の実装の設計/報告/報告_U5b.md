@@ -1,6 +1,6 @@
 # 報告 U5b 性能の要求3の計測の手段
 
-先端: `6a97708fc`(作業ツリー `C:/Users/t-yamanaka/ripository/megaDenryu/Blitzdrache0`、ブランチ `work/editor-panels-and-windows`)。私は cargo を走らせておらず、コンパイルも試験も clippy も conform も通したことを確かめていない。rustfmt は触ったファイルへ当てた(標準入力経由を含む)。rust-analyzer の診断は何も返さなかったが、この作業ツリーを解析していない様子である。
+先端: `6a97708fc`(作業ツリー `~/ripository/megaDenryu/Blitzdrache0`、ブランチ `work/editor-panels-and-windows`)。私は cargo を走らせておらず、コンパイルも試験も clippy も conform も通したことを確かめていない。rustfmt は触ったファイルへ当てた(標準入力経由を含む)。rust-analyzer の診断は何も返さなかったが、この作業ツリーを解析していない様子である。
 
 ## 1. 変更したファイルとコミットの一覧
 

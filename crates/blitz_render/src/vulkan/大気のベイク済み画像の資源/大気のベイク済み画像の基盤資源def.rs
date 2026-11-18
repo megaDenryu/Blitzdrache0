@@ -17,7 +17,7 @@ use crate::atmosphere::{大気のベイク済み画像の解像度, 大気散乱
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット, 進行中フレーム数};
 
 pub(super) struct 大気のベイク済み画像の基盤資源 {
     pub(super) 透過率: image::大気のベイク済み画像,
@@ -68,9 +68,8 @@ impl 大気のベイク済み画像の基盤資源 {
         一覧
     }
 
-    /// 前提: 呼び出し元はこのスロットのフェンス待機を済ませている(`一フレームの描画.rs`)。
-    pub(super) fn try_媒体を書き込む(&self, device: &ash::Device, フレーム添字: フレームスロット添字, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
-        self.媒体シェーダー定数.try_書き込む(device, フレーム添字, 媒体)
+    pub(super) fn try_媒体を書き込む(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 媒体: &大気散乱媒体) -> Result<(), レンダラーError> {
+        self.媒体シェーダー定数.try_書き込む(device, 描画完了を待ち終えたスロット, 媒体)
     }
 
     pub(super) fn 破棄する(&self, device: &GPUデバイス) {

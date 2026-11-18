@@ -17,12 +17,12 @@ const 命令の組の形: &str = "命令の組は `MCommand` を名乗る型だ�
 pub(super) fn find形の崩れた命令の組の違反(ソース群: &走査したソース群) -> Vec<違反> {
     let mut 違反list = Vec::new();
     let mut 構造体の組list = Vec::new();
-    for 組 in ソース群.設計解釈マーカーの実装一覧(設計解釈マーカー::MCommandTuple) {
-        if let Some(違反) = find型の定義を特定できない違反(ソース群, &組) {
+    for 組 in ソース群.設計解釈マーカーの実装list(設計解釈マーカー::MCommandTuple) {
+        if let Some(違反) = find型の定義を特定できない違反(ソース群, 組) {
             違反list.push(違反);
             continue;
         }
-        if !ソース群.型種別を満たしているか(Rust型Kind::Struct, &組) {
+        if !ソース群.型種別を満たしているか(Rust型Kind::Struct, 組) {
             違反list.push(組.to違反("は struct 定義が必要です".to_string()));
             continue;
         }
@@ -30,7 +30,7 @@ pub(super) fn find形の崩れた命令の組の違反(ソース群: &走査し�
     }
     let 読み手 = 構造体のフィールドの読み手::new(ソース群);
     for 組 in 構造体の組list {
-        for 説明 in 命令の組の違反一覧(読み手.構造体のフィールドを読む(&組)) {
+        for 説明 in 命令の組の違反一覧(読み手.構造体のフィールドを読む(組)) {
             違反list.push(組.to違反(説明));
         }
     }

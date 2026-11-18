@@ -12,7 +12,7 @@ use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
 use crate::vulkan;
 use crate::vulkan::gpuデバイス::GPUデバイス;
-use crate::vulkan::sync::フレームスロット添字;
+use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::描画シーン素材def::頂点の原点からの距離の上限;
 use crate::詳細段のメッシュ::メッシュ素材;
@@ -87,11 +87,11 @@ impl 段別ジオメトリ {
         }
     }
 
-    /// 前提: このスロットの描画完了フェンスは待機済みである。頂点を書き換えない対象では何もしない。
-    pub(super) fn try_要なら頂点をスロットへ写す(&mut self, device: &ash::Device, スロット: フレームスロット添字) -> Result<(), レンダラーError> {
+    /// 頂点を書き換えない対象では何もしない。
+    pub(super) fn try_要なら頂点をスロットへ写す(&mut self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット) -> Result<(), レンダラーError> {
         match self {
             Self::読込時に一度だけ書いた頂点(_) => Ok(()),
-            Self::毎フレーム書き換える頂点(ジオメトリ) => ジオメトリ.try_要ならスロットへ写す(device, スロット),
+            Self::毎フレーム書き換える頂点(ジオメトリ) => ジオメトリ.try_要ならスロットへ写す(device, 描画完了を待ち終えたスロット),
         }
     }
 

@@ -4,7 +4,7 @@
 
 ## 規約の読み方(入口の AGENTS.md から移した)
 
-1. Codexはユーザーが指定した全タスク共通の事前確認を先に行う。この環境では `C:/Users/pokr301qup/.claude/CLAUDE.md` が対象である。
+1. Codexはユーザーが指定した全タスク共通の事前確認を先に行う。この環境では `~/.claude/CLAUDE.md` が対象である。
 2. Codexは作業ディレクトリの上位と対象領域の `AGENTS.md`・`CLAUDE.md` を確認する。
 3. Codexは [CLAUDE.md](../CLAUDE.md) と [.claude/GlobalAI/rules/](../.claude/GlobalAI/rules/) の下の `設計.md`・`分割とコメント.md`・`命名.md`・`文章と語.md` を、設計・命名・型・文章・禁止事項の共通規約として読む。Codexは共通規約を別の写しへ転記しない。
 4. Codexは [README.md](../README.md) の索引から対象の設計正本と [_doc/計画/ユビキタス言語/README.md](../_doc/計画/ユビキタス言語/README.md) の読み方に従って触る領域の語彙を確認し、規約が要求する追加文書を読む。語彙の全部は読まない。

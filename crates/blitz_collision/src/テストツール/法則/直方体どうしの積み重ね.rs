@@ -46,7 +46,7 @@ fn 鉛直面内で傾ける(度: f32) -> クォータニオン<ローカル, ロ
         return 回転なし();
     }
     let 半角 = 度.to_radians() / 2.0;
-    クォータニオン::try_new(0.0, 0.0, 半角.sin(), 半角.cos()).unwrap()
+    クォータニオン::try_from_xyzw配列([0.0, 0.0, 半角.sin(), 半角.cos()]).unwrap()
 }
 
 #[test]
