@@ -122,7 +122,7 @@ impl メインでないビューポートの表 {
         外す.into_iter().filter(|識別子| self.ビューポート.remove(識別子).is_some_and(|外した| 外した.開いた().is_some())).collect()
     }
 
-    /// OS のウインドウを開いたビューポートの、識別子と開いたビューポートの組を順に返す。
+    /// OS のウインドウを開いたビューポートの、識別子と開いたビューポートの組のイテレータを返す。
     pub(super) fn iter開いたビューポート(&self) -> impl Iterator<Item = (egui::ViewportId, &開いたビューポート)> {
         self.ビューポート.iter().filter_map(|(識別子, ビューポート)| Some((*識別子, ビューポート.開いた()?)))
     }
