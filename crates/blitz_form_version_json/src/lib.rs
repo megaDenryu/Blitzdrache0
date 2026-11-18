@@ -10,7 +10,7 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "JSONの書き方def.rs"]
+#[path = "jsonの書き方def.rs"]
 mod jsonの書き方def;
 #[path = "値の組を読む.rs"]
 mod 値の組を読む;
