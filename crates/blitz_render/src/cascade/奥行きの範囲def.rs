@@ -4,7 +4,7 @@
 use blitz_math::メートル;
 
 use super::{距離区分の境界数, 距離区分数};
-use crate::ライティング入力def::ライティング入力Error;
+use crate::error::多段の計算Error;
 
 /// 不変条件: 近と遠は有限であり、遠は近より奥にある。
 #[derive(Debug, Clone, Copy)]
@@ -14,9 +14,9 @@ pub(crate) struct 奥行きの範囲 {
 }
 
 impl 奥行きの範囲 {
-    pub(crate) fn try_new(近: メートル, 遠: メートル) -> Result<Self, ライティング入力Error> {
+    pub(crate) fn try_new(近: メートル, 遠: メートル) -> Result<Self, 多段の計算Error> {
         if !(近.値().is_finite() && 遠.値().is_finite()) || 遠.値() <= 近.値() {
-            return Err(ライティング入力Error::影を落とす奥行きの範囲不正);
+            return Err(多段の計算Error::影を落とす奥行きの範囲不正);
         }
         Ok(Self { 近, 遠 })
     }

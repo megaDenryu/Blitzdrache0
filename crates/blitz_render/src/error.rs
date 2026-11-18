@@ -40,7 +40,7 @@ mod 重みの画像の書き換え;
 #[path = "error/頂点の書き換え.rs"]
 mod 頂点の書き換え;
 
-pub use cascade::多段Error;
+pub use cascade::{多段Error, 多段の計算Error, 多段設定の生成Error};
 pub use cloth::布Error;
 pub use sky::空Error;
 pub use uiテクスチャの部分の書き換え::UIテクスチャの部分の書き換えError;

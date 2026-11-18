@@ -10,14 +10,14 @@ use super::band::距離区分の区間;
 use super::bounding::距離区分の包囲球;
 use super::settings::多段設定;
 use super::split::分割結果;
-use crate::ライティング入力def::ライティング入力Error;
+use crate::error::多段の計算Error;
 
 pub(super) trait 距離区分へ分ける視野 {
     /// カメラ相対フレームの視線の向き(単位ベクトル)。シーンの画素段はこの向きとの内積で奥行きを求め、距離区分を選ぶ。
     fn 前方(&self) -> Vec3;
 
     /// 影を落とす奥行きの範囲を決め、距離区分へ分ける。範囲が空になる視野は誤りを返す。
-    fn try_分割する(&self, 設定: 多段設定) -> Result<分割結果, ライティング入力Error>;
+    fn try_分割する(&self, 設定: 多段設定) -> Result<分割結果, 多段の計算Error>;
 
     /// 区間で切り出したスライスの8隅(カメラ相対フレーム)。並びは近い面の4隅・遠い面の4隅である。
     fn スライスの隅(&self, 区間: 距離区分の区間) -> [位置<ワールド>; 8];

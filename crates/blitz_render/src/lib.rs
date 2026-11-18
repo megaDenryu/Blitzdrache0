@@ -120,7 +120,8 @@ pub mod 遠方環境;
 pub mod 間接照明;
 pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の出どころID, 描画束の出どころの持ち主, 描画束の影の出し方};
 pub use error::{
-    UIテクスチャの部分の書き換えError, ウインドウの描画先Error, レンダラーError, 布Error, 描き方の変更Error, 描画束の追加Error, 視点ごとの描画資源Error, 重ね描きError, 重みの画像の書き換えError, 頂点の書き換えError
+    UIテクスチャの部分の書き換えError, ウインドウの描画先Error, レンダラーError, 布Error, 多段の計算Error, 多段設定の生成Error, 描き方の変更Error, 描画束の追加Error, 視点ごとの描画資源Error, 重ね描きError, 重みの画像の書き換えError,
+    頂点の書き換えError
 };
 pub use extent::{ウィンドウ寸法, シーンの中のカーソルの位置, シーンの描画寸法, シーンを描く場所, シーンを描く矩形, シーンを描く矩形の生成Error};
 pub use extent::{

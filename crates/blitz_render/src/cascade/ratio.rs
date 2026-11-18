@@ -1,16 +1,16 @@
 //! 分割の混ぜ方と距離区分の重なりを表す2つの比率の値オブジェクト。どちらも0から1の範囲に意味の制約を持つため、
 //! 生のf32でなく検証付きの型で持つ。触れる状態は自分が包む1つの比率だけである。
 
-use crate::ライティング入力def::ライティング入力Error;
+use crate::error::多段設定の生成Error;
 
 /// 一様分割と対数分割の混ぜ方。0で一様分割、1で対数分割になる。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 実用分割混合率(f32);
 
 impl 実用分割混合率 {
-    pub fn try_new(値: f32) -> Result<Self, ライティング入力Error> {
+    pub fn try_new(値: f32) -> Result<Self, 多段設定の生成Error> {
         if !値.is_finite() || !(0.0..=1.0).contains(&値) {
-            return Err(ライティング入力Error::混合率不正);
+            return Err(多段設定の生成Error::混合率不正);
         }
         Ok(Self(値))
     }
@@ -25,9 +25,9 @@ impl 実用分割混合率 {
 pub struct 距離区分の重なり率(f32);
 
 impl 距離区分の重なり率 {
-    pub fn try_new(値: f32) -> Result<Self, ライティング入力Error> {
+    pub fn try_new(値: f32) -> Result<Self, 多段設定の生成Error> {
         if !値.is_finite() || !(0.05..=0.10).contains(&値) {
-            return Err(ライティング入力Error::重なり率不正);
+            return Err(多段設定の生成Error::重なり率不正);
         }
         Ok(Self(値))
     }

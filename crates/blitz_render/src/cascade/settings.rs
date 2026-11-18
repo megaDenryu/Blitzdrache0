@@ -10,7 +10,7 @@ use super::ratio::距離区分の重なり率;
 use super::resolution::影の一辺解像度;
 use super::距離区分の分け方def::距離区分の分け方;
 use super::距離区分の割り当てdef::距離区分の割り当て;
-use crate::ライティング入力def::ライティング入力Error;
+use crate::error::多段設定の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 多段設定 {
@@ -21,9 +21,9 @@ pub struct 多段設定 {
 }
 
 impl 多段設定 {
-    pub fn try_new(割り当て: 距離区分の割り当て, 重なり率: 距離区分の重なり率, キャスター余白: メートル, 解像度: 影の一辺解像度) -> Result<Self, ライティング入力Error> {
+    pub fn try_new(割り当て: 距離区分の割り当て, 重なり率: 距離区分の重なり率, キャスター余白: メートル, 解像度: 影の一辺解像度) -> Result<Self, 多段設定の生成Error> {
         if !キャスター余白.値().is_finite() || キャスター余白.値() < 0.0 {
-            return Err(ライティング入力Error::キャスター余白不正);
+            return Err(多段設定の生成Error::キャスター余白不正);
         }
         Ok(Self {
             割り当て, 重なり率, キャスター余白, 解像度
@@ -57,7 +57,7 @@ impl 多段設定 {
 
     /// キャスター余白だけを差し替えた設定を返す。余白は正射影のZ範囲へ入って距離区分の光空間直方体の
     /// 区間を延ばすため、律速切り分けの計測でこの1軸だけを振る。
-    pub fn try_withキャスター余白(self, キャスター余白: メートル) -> Result<Self, ライティング入力Error> {
+    pub fn try_withキャスター余白(self, キャスター余白: メートル) -> Result<Self, 多段設定の生成Error> {
         Self::try_new(self.割り当て, self.重なり率, キャスター余白, self.解像度)
     }
 

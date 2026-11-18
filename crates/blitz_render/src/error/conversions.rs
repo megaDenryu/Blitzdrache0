@@ -15,10 +15,10 @@ impl From<ash::vk::Result> for レンダラーError {
     }
 }
 
-/// 多段の組み立てが返すライティング入力の失敗を、層の`多段Error`を経てレンダラーの失敗へ写す。
+/// 多段を求める口が返す失敗を、層の`多段Error`を経てレンダラーの失敗へ写す。
 /// 2段の`#[from]`は連鎖しないため、`?`で直接伝播できるようここで明示する。
-impl From<crate::ライティング入力def::ライティング入力Error> for レンダラーError {
-    fn from(誤り: crate::ライティング入力def::ライティング入力Error) -> Self {
+impl From<super::多段の計算Error> for レンダラーError {
+    fn from(誤り: super::多段の計算Error) -> Self {
         Self::多段不正(crate::error::多段Error::構築失敗(誤り))
     }
 }
