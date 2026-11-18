@@ -3,7 +3,7 @@
 use blitz_editor_core::読み書きする保存の形のバージョン;
 use serde::Serialize;
 
-use crate::JSONの書き方def::JSONの書き方;
+use crate::jsonの書き方def::JSONの書き方;
 use crate::組つきで書く形def::組つきで書く形;
 use crate::組の欄def::組の欄;
 

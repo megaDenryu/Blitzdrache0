@@ -11,7 +11,7 @@
 #![warn(missing_docs)]
 
 #[path = "JSONの書き方def.rs"]
-mod JSONの書き方def;
+mod jsonの書き方def;
 #[path = "値の組を読む.rs"]
 mod 値の組を読む;
 #[path = "内容を書く.rs"]
@@ -23,7 +23,7 @@ mod 組つきで書く形def;
 #[path = "組の欄def.rs"]
 mod 組の欄def;
 
-pub use JSONの書き方def::JSONの書き方;
+pub use jsonの書き方def::JSONの書き方;
 pub use 値の組を読む::try_parse値の保存の形のバージョン;
 pub use 内容を書く::to内容;
 pub use 内容を読む::try_parse内容;
