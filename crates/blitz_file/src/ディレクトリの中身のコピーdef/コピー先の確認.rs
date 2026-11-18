@@ -6,7 +6,7 @@
 
 use std::path::{Component, PathBuf};
 
-use super::super::コピー先の確認Errordef::コピー先の確認Error;
+use super::super::コピー先の確認errordef::コピー先の確認Error;
 use super::super::絶対ディレクトリパスdef::絶対ディレクトリパス;
 use super::ディレクトリの中身のコピー;
 
