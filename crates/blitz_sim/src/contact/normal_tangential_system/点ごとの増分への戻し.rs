@@ -7,9 +7,9 @@
 use blitz_collision::接触点集合::接触点の上限;
 
 use super::super::symmetric_system::擬似逆行列で解いた増分と捨てた右辺;
-use super::抜き出した連立方程式def::有効な行だけを抜き出した連立方程式;
 use super::solution::接触点集合の法線と接線の同時解;
 use super::system::接触点集合の法線と接線の連立方程式;
+use super::抜き出した連立方程式def::有効な行だけを抜き出した連立方程式;
 use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 use crate::xpbd::ラグランジュ乗数;
 

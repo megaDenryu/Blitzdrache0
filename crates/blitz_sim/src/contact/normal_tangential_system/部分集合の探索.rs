@@ -17,8 +17,8 @@
 use blitz_collision::接触点集合::接触点の上限;
 
 use super::candidate::相補条件を満たした候補;
-use super::抜き出した連立方程式def::有効な行だけを抜き出した連立方程式;
 use super::system::接触点集合の法線と接線の連立方程式;
+use super::抜き出した連立方程式def::有効な行だけを抜き出した連立方程式;
 use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 use super::相補条件を満たす有効集合を探した結末def::相補条件を満たす有効集合を探した結末;
 

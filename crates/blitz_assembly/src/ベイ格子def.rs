@@ -31,12 +31,12 @@ mod ベイ格子の組み手def;
 mod 升目の座標def;
 #[path = "ベイ格子def/升目の水平な面.rs"]
 mod 升目の水平な面;
-#[path = "ベイ格子def/壁の外面へ付ける飾りdef.rs"]
-mod 壁の外面へ付ける飾りdef;
 #[path = "ベイ格子def/升目の表.rs"]
 mod 升目の表;
 #[path = "ベイ格子def/升目をつなぐ木def.rs"]
 mod 升目をつなぐ木def;
+#[path = "ベイ格子def/壁の外面へ付ける飾りdef.rs"]
+mod 壁の外面へ付ける飾りdef;
 #[path = "ベイ格子def/接合点の名前の表記.rs"]
 mod 接合点の名前の表記;
 #[path = "ベイ格子def/木に張った升目def.rs"]

@@ -12,11 +12,11 @@
 use super::super::triangle::升目の三角形;
 use super::super::升目の一辺def::升目の一辺;
 use super::super::升目の四隅の高さの供給元def::升目の四隅の高さの供給元;
-use super::掃引の水平の覆いdef::掃引の水平の覆い;
-use super::高さ場を掃引するカプセルdef::高さ場を掃引するカプセル;
 use super::error::カプセルの掃引の問い合わせError;
 use super::カプセルの掃引と高さ場の接触の結果def::カプセルの掃引と高さ場の接触の結果;
 use super::三角形の中の接触def::三角形の中の接触;
+use super::掃引の水平の覆いdef::掃引の水平の覆い;
+use super::高さ場を掃引するカプセルdef::高さ場を掃引するカプセル;
 use crate::solver::最も小さい量の候補だけを覚える器;
 
 /// 高さ場のカプセルの掃引の問い合わせ。四隅の高さの供給元と升目の一辺を保持し、掃引の接触を答える操作サービスである。
