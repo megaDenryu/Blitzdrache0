@@ -37,8 +37,8 @@ impl 全部保存したときの失敗 {
         self.保存の失敗list.is_empty()
     }
 
-    /// お知らせ欄へ出す失敗を、保存できなかった失敗、自動保存の失敗の順に並べて返す。
+    /// お知らせ欄へ出す失敗を、自動保存の失敗、保存できなかった失敗の順に並べて返す。お知らせ欄は最後の1件だけを出すので、閉じるか再生を始めるかを決めた保存の失敗を後に置く。
     pub(crate) fn intoお知らせ欄へ出す失敗list(self) -> Vec<お知らせ欄へ出す失敗> {
-        self.保存の失敗list.into_iter().chain(self.自動保存の失敗list).collect()
+        self.自動保存の失敗list.into_iter().chain(self.保存の失敗list).collect()
     }
 }
