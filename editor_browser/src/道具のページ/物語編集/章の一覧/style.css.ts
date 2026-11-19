@@ -7,7 +7,7 @@ export const 章の一覧のクラス = style({ display: 'flex', flexDirection: 
 
 export const 章の一覧の見出しのクラス = style({ fontSize: 見た目.文字.小さい, fontWeight: 'bold', color: 見た目.色.弱い文字 })
 
-export const 章の並びのクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px' })
+export const 章項目の列のクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px' })
 
 export const 章項目のクラス = style({
     width: '100%',
