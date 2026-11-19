@@ -17,10 +17,10 @@ pub(crate) mod 区域の形;
 pub(crate) mod 図式;
 #[path = "地点と経路/地図.rs"]
 pub(crate) mod 地図;
-#[path = "地点と経路/地図の失敗.rs"]
-pub(crate) mod 地図の失敗;
-#[path = "地点と経路/地図の検証.rs"]
-pub(crate) mod 地図の検証;
+#[path = "地点と経路/地図の生成errordef.rs"]
+pub(crate) mod 地図の生成errordef;
+#[path = "地点と経路/地図の確認.rs"]
+pub(crate) mod 地図の確認;
 #[path = "地点と経路/封鎖できる経路.rs"]
 pub(crate) mod 封鎖できる経路;
 #[path = "地点と経路/指定error.rs"]
@@ -56,7 +56,7 @@ pub use 区域の中の移動の型::{区域の中の移動Error, 区域の中�
 pub use 区域の形::{区域, 区域Parameter, 区域の頂点};
 pub use 図式::{地点, 地点と経路の図式};
 pub use 地図::{地点と経路のグラフ, 経路の両端};
-pub use 地図の失敗::地図の生成Error;
+pub use 地図の生成errordef::地図の生成Error;
 pub use 封鎖できる経路::封鎖できる経路の識別子;
 pub use 指定error::経路の指定Error;
 pub use 時間帯::{閉じている時間帯, 閉じている時間帯Parameter, 閉じている時間帯の生成Error};
