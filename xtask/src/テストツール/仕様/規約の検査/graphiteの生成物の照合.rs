@@ -46,7 +46,10 @@ fn パッケージの宣言のどの書き方のgraphiteへの依存もgraphite�
 fn 名前がgraphiteの包みのコミットだけを読み入れ直しのコマンドのrevへそのコミットを入れる() {
     assert_eq!(固定の版().コミット(), コミット);
     assert!(固定の版().生成器を入れるコマンド().contains(&format!("--rev {コミット}")));
-    assert_eq!(Graphiteの固定バージョン::依存のバージョンを固定したファイルの本文から読む("[[package]]\nname = \"graphite\"\nsource = \"path+file:///C:/Graphite\"\n"), None);
+    assert_eq!(
+        Graphiteの固定バージョン::依存のバージョンを固定したファイルの本文から読む("[[package]]\nname = \"graphite\"\nsource = \"path+file:///C:/Graphite\"\n"),
+        None
+    );
 }
 
 #[test]

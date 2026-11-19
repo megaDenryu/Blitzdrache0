@@ -7,6 +7,8 @@
 
 #[path = "試遊のビルド/cargoの出力def.rs"]
 mod cargoの出力def;
+#[path = "試遊のビルド/peの表を読み取った成果物def.rs"]
+mod peの表を読み取った成果物def;
 #[path = "試遊のビルド/コンパイラの成果物def.rs"]
 mod コンパイラの成果物def;
 #[path = "試遊のビルド/ビルドの環境def.rs"]
@@ -17,8 +19,6 @@ mod フォルダーに置いたファイルdef;
 mod フォルダーへの配置errordef;
 #[path = "試遊のビルド/ホストのターゲット名def.rs"]
 mod ホストのターゲット名def;
-#[path = "試遊のビルド/配置済みフォルダーdef.rs"]
-mod 配置済みフォルダーdef;
 #[path = "試遊のビルド/公開名の数の報告def.rs"]
 mod 公開名の数の報告def;
 #[path = "試遊のビルド/取り込みの確認def.rs"]
@@ -33,12 +33,12 @@ mod 外部の道具の呼び出しerrordef;
 mod 標準ライブラリフォルダーdef;
 #[path = "試遊のビルド/組んだ成果物def.rs"]
 mod 組んだ成果物def;
-#[path = "試遊のビルド/peの表を読み取った成果物def.rs"]
-mod peの表を読み取った成果物def;
 #[path = "試遊のビルド/試遊のビルドerrordef.rs"]
 mod 試遊のビルドerrordef;
 #[path = "試遊のビルド/試遊のビルドの工程def.rs"]
 mod 試遊のビルドの工程def;
+#[path = "試遊のビルド/配置済みフォルダーdef.rs"]
+mod 配置済みフォルダーdef;
 #[path = "試遊のビルド/開発中のビルドの起動def.rs"]
 mod 開発中のビルドの起動def;
 #[path = "試遊のビルド/開発中のビルドフォルダーdef.rs"]

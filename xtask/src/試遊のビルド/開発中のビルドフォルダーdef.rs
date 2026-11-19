@@ -9,8 +9,8 @@ use blitz_file::{拡張子, 相対ディレクトリパス, 絶対ファイル�
 
 use super::フォルダーに置いたファイルdef::フォルダーに置いたファイル;
 use super::フォルダーへの配置errordef::フォルダーへの配置Error;
-use super::配置済みフォルダーdef::配置済みフォルダー;
 use super::組んだ成果物def::組んだ成果物;
+use super::配置済みフォルダーdef::配置済みフォルダー;
 
 pub(super) struct 開発中のビルドフォルダー(開発中のビルド出力先のパス);
 

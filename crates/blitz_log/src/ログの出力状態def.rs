@@ -1,5 +1,5 @@
-use crate::ログの書き込み結果def::ログの書き込み結果;
 use crate::ログの保存先def::ログの保存先;
+use crate::ログの書き込み結果def::ログの書き込み結果;
 use crate::起動ごとのログのファイルdef::起動ごとのログのファイル;
 use crate::{ログの1件, ログのwriteError, ログの出力元, ログの起動Kind};
 

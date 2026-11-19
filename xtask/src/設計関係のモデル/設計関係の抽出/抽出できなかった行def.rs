@@ -18,7 +18,7 @@ mod 抽出できなかった理由の説明;
 
 use std::path::{Path, PathBuf};
 
-use blitz_design_verification::{名指せなかった変数の位置, 導出の欠落, 導出の欠落の理由, 導く関係};
+use blitz_design_verification::{名指せなかった変数の位置, 導く関係, 導出の欠落, 導出の欠落の理由};
 
 use super::保証範囲の外の構文def::保証範囲の外の構文;
 

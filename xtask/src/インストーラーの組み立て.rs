@@ -8,10 +8,10 @@
 mod innosetupのコンパイラdef;
 #[path = "インストーラーの組み立て/インストーラーの組み立てerrordef.rs"]
 mod インストーラーの組み立てerrordef;
-#[path = "インストーラーの組み立て/エディターの実行ファイルのクレートdef.rs"]
-mod エディターの実行ファイルのクレートdef;
 #[path = "インストーラーの組み立て/エディターのバージョンdef.rs"]
 pub(crate) mod エディターのバージョンdef;
+#[path = "インストーラーの組み立て/エディターの実行ファイルのクレートdef.rs"]
+mod エディターの実行ファイルのクレートdef;
 #[path = "インストーラーの組み立て/パスの置き換えdef.rs"]
 pub(crate) mod パスの置き換えdef;
 #[path = "インストーラーの組み立て/パッケージ名def.rs"]
@@ -38,8 +38,8 @@ pub(crate) mod 置き換えるフォルダーdef;
 use crate::verify::コード健康診断の出力ルート;
 use innosetupのコンパイラdef::InnoSetupのコンパイラ;
 pub(crate) use インストーラーの組み立てerrordef::インストーラーの組み立てError;
-pub(crate) use エディターの実行ファイルのクレートdef::エディターの実行ファイルのクレート;
 use エディターのバージョンdef::エディターのバージョン;
+pub(crate) use エディターの実行ファイルのクレートdef::エディターの実行ファイルのクレート;
 use ビルドの出力先def::ビルドの出力先;
 use ライセンス表示の作り手def::ライセンス表示の作り手;
 use リポジトリルートdef::リポジトリルート;

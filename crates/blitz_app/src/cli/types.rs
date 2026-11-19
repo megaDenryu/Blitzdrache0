@@ -43,7 +43,7 @@ use crate::app::frame::描画の計測つまみ;
 /// - `ホストの上書き`: ホストの上書きへ写る指定(ライティング・シャドウ計測・平行移動・選別・時刻と天空・局所可視性・時間再構成・ポスト処理・深度プリパス方式)。
 pub(crate) struct 起動設定 {
     pub(crate) モード: 起動モード,
-    pub(crate) 起動時シーン: 起動時シーンの起動設定,           // 起動時に読む世界とアセットディレクトリ
+    pub(crate) 起動時シーン: 起動時シーンの起動設定,             // 起動時に読む世界とアセットディレクトリ
     pub(crate) 描画対象の並べ方: 描画対象の並べ方,               // --object-count / --reverse-draw-order が決める
     pub(crate) 報告: 報告の起動設定,                             // --report-* の有無
     pub(crate) 個体詳細段探査刻み: Option<blitz_math::メートル>, // --lod-probe-step <メートル>

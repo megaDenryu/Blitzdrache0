@@ -5,7 +5,7 @@
 
 use super::super::ビルドの記録のparseerrordef::ビルドの記録のparseError;
 use super::super::ファイルの記載def::ファイルの記載;
-use super::{ビルドの記録, バージョンの行};
+use super::{バージョンの行, ビルドの記録};
 
 impl ビルドの記録 {
     /// ビルドの記録の文字から作る。バージョンの行が違うか、行の形が壊れているか、4つの役割がそろわなければ、型付きの誤りで断る。
