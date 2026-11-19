@@ -31,7 +31,7 @@ impl ウインドウの見送りの集計 {
     }
 
     /// 段を終えて、描くウインドウが1つも残らなければ、最初の見送り理由(覚えていなければスワップチェーン再構築中)で見送る。
-    pub(in crate::renderer) fn into段の結末<T>(self, 残った一覧: Vec<T>) -> ControlFlow<見送り理由, Vec<T>> {
+    pub(in crate::renderer) fn into段の結果<T>(self, 残った一覧: Vec<T>) -> ControlFlow<見送り理由, Vec<T>> {
         if 残った一覧.is_empty() {
             return ControlFlow::Break(self.最初の見送り理由.unwrap_or(見送り理由::スワップチェーン再構築中));
         }
