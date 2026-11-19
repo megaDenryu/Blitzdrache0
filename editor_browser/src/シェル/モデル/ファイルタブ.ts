@@ -1,7 +1,7 @@
 import type { 基準, 道具の種類の名前, 編集ファイルの取得の返事 } from '../../生成/Webの契約.ts'
 import type { 型を消した道具のページ } from '../道具のページの契約/index.ts'
 import type { ファイルタブの表示 } from './ファイルタブの表示.ts'
-import { type 映し待ちの結果, ページの映しの記録 } from './ページの映しの記録.ts'
+import { type 映し待ちの結果, ページの映しの控え } from './ページの映しの控え.ts'
 import { 送信中の記録 } from './送信中の記録.ts'
 import { 同じ編集ファイルか } from './同じ編集ファイルか.ts'
 
@@ -19,7 +19,7 @@ export class ファイルタブ {
     private 保存済みかの今: boolean
     private 保存先の今: string
     private 素データの今: unknown
-    private readonly 映し = new ページの映しの記録()
+    private readonly 映し = new ページの映しの控え()
 
     constructor(
         readonly 番号: ファイルタブの番号,
