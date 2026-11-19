@@ -13,8 +13,8 @@
 #![forbid(unsafe_code)]
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-#[path = "osの既定の画面で開く.rs"]
-mod osの既定の画面で開く;
+#[path = "osの既定のアプリで開く.rs"]
+mod osの既定のアプリで開く;
 #[path = "ブリッツランチャーdef.rs"]
 mod ブリッツランチャーdef;
 
