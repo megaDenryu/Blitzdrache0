@@ -3,7 +3,7 @@ use std::io::Write;
 use std::panic::PanicHookInfo;
 
 use crate::通知するログの件数def::通知するログの件数;
-use crate::{ログの出力元, ログの重さ, 協定世界時の時刻};
+use crate::{ログの出力元, ログの重要度, 協定世界時の時刻};
 
 pub(crate) const 上限の通知の文: &str = "上限に達したため、以後は書かない";
 const 符号なし64ビット整数の最大桁数: usize = 20;
@@ -15,7 +15,7 @@ pub struct ログの1件(String);
 
 impl ログの1件 {
     /// 出力元の時計・場所と、重さ・文から1件を組み立てる。
-    pub fn from内容(出力元: &ログの出力元, 重さ: ログの重さ, 文: fmt::Arguments<'_>) -> Self {
+    pub fn from内容(出力元: &ログの出力元, 重さ: ログの重要度, 文: fmt::Arguments<'_>) -> Self {
         let 時刻 = match 協定世界時の時刻::try_from時刻(出力元.時刻()) {
             Ok(時刻) => 時刻.文字列(),
             Err(理由) => format!("{時刻失敗の前置き}{}{時刻失敗の後置き}", 理由.duration().as_secs()),
@@ -33,7 +33,7 @@ impl ログの1件 {
             .or_else(|| 内容.payload().downcast_ref::<String>().map(String::as_str))
             .unwrap_or("文字列ではないpanicの内容");
         let バックトレース = std::backtrace::Backtrace::force_capture();
-        Self::from内容(出力元, ログの重さ::エラー, format_args!("{文}; 場所={:?}; スレッド={名前}; バックトレース={バックトレース}", 内容.location()))
+        Self::from内容(出力元, ログの重要度::エラー, format_args!("{文}; 場所={:?}; スレッド={名前}; バックトレース={バックトレース}", 内容.location()))
     }
 
     #[must_use]
