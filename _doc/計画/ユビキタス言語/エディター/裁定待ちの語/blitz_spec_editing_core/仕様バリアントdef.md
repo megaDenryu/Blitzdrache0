@@ -7,4 +7,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 仕様バリアント | エディター | 仕様バリアントとは、判別共用体の枝1つ分のことである。保存の形の `variants` の配列の要素である。 | `crates/blitz_spec_editing_core/src/仕様バリアントdef.rs` | 移植元(GameScriptingTheory)の `editor_data/仕様データ.json` の形に合わせた語。道具の名前と移植元の語。非推奨語『仕様』に当たるかは裁定待ち | x |  |
+| 仕様バリアント | エディター | 仕様バリアントとは、判別共用体の枝1つ分のことである。保存の形の `variants` の配列の要素である。 | `crates/blitz_spec_editing_core/src/仕様バリアントdef.rs` | 移植元(GameScriptingTheory)の `editor_data/仕様データ.json` の形に合わせた語。道具の名前と移植元の語。非推奨語『仕様』に当たるかは裁定待ち | x | 変えない |
