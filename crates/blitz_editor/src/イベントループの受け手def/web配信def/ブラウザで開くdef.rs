@@ -19,5 +19,5 @@ pub(super) fn ゲートウェイの配信のurlを開く(ゲートウェイ: &�
 
 // 配信の URL を OS の既定のブラウザで開く命令を起動する。命令を起動できなければ理由を返す。
 fn try_既定のブラウザで開く(配信のurl: &配信のURL) -> std::io::Result<()> {
-    crate::osの既定の画面で開く::try_開く(配信のurl.to_string())
+    crate::osの既定のアプリで開く::try_開く(配信のurl.to_string())
 }

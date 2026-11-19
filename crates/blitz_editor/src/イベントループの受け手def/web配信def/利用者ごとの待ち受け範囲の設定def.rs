@@ -40,7 +40,7 @@ impl 利用者ごとの待ち受け範囲の設定 {
     }
 
     /// 保存先の設定のファイルを読み、読んだ設定を今の設定にする。読めなければ既定の設定を今の設定にして、読めなかったことをお知らせ欄へ出す失敗で返す。
-    pub(crate) fn read今の設定(&mut self) -> Option<お知らせ欄へ出す失敗> {
+    pub(crate) fn read保存した設定(&mut self) -> Option<お知らせ欄へ出す失敗> {
         match self.ファイル.try_read() {
             Ok(設定) => {
                 self.今の設定 = 設定;

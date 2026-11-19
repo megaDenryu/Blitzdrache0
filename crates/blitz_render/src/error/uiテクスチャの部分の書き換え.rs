@@ -10,7 +10,7 @@ use crate::uiテクスチャ識別子::UIテクスチャID;
 ///
 /// 領域がテクスチャの外へ出る書き換えを受けると、転送が画像の外へ書くことになる。
 #[derive(Debug, Clone, Copy, Error, PartialEq, Eq)]
-pub enum UIテクスチャの部分の書き換えError {
+pub enum UIテクスチャの一部の書き換えError {
     /// 登録の無い識別子のテクスチャを書き換えようとした。
     #[error("登録の無いUIテクスチャ({0:?})の一部を書き換えようとした")]
     登録の無いテクスチャへの書き換え(UIテクスチャID),

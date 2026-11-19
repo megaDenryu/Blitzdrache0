@@ -8,7 +8,7 @@
 use std::marker::PhantomData;
 
 use crate::error::視点ごとの描画資源Error;
-use crate::renderer::視点ごとの描画資源の表def::番号で指す位置の並びdef::{位置と世代, 古い番号};
+use crate::renderer::視点ごとの描画資源の表def::番号で指す位置listdef::{位置と世代, 古い番号};
 use crate::映し方と描き方def::{完全な描き方, 描き方};
 
 /// レンダラーが持つ視点ごとの描画資源の1つを指す番号。複製できず、`視点ごとの描画資源を消す`が使い切る。
@@ -25,7 +25,7 @@ impl<描: 描き方> 視点ごとの描画資源の番号<描> {
         Self { 位置, 世代, 描き方: PhantomData }
     }
 
-    /// 番号で指す位置の並びへ渡す、位置と世代の値。
+    /// 番号で指す位置Listへ渡す、位置と世代の値。
     pub(in crate::renderer) fn to位置と世代(&self) -> 位置と世代 {
         位置と世代 { 位置: self.位置, 世代: self.世代 }
     }

@@ -20,7 +20,7 @@ impl MValueObject for パネルへ渡す見下ろし図の表示内容 {}
 
 impl パネルへ渡す見下ろし図の表示内容 {
     /// チャンク編集のパネルへ当てる変更。何も渡さないなら無い。
-    pub(crate) fn toパネルの変更(self) -> Option<チャンク編集のパネルの変更> {
+    pub(crate) fn intoパネルの変更(self) -> Option<チャンク編集のパネルの変更> {
         let 表示内容 = match self {
             Self::渡さない => return None,
             Self::表示内容の無いことを渡す => None,

@@ -57,12 +57,12 @@ impl 明るさの圧縮前の覆いの割合 {
 
     /// 自動露出がこの画素を数えるか。覆いの割合が下限より大きい画素だけを数える。比較が偽になる NaN は数えない。
     pub(super) fn 数えるか(self) -> bool {
-        self.0 > 数える覆いの割合の下限
+        self.0 > 集計対象の覆いの割合の下限
     }
 }
 
 /// 自動露出が数える画素の覆いの割合の下限。この値ちょうどの画素(背景の色が見える画素)は数えない。slang の写し `shaders/auto_exposure_histogram.slang` の `countedCoverageLowerBound` と同じ値でなければならない(`cargo xtask conform` が見る)。
-pub(super) const 数える覆いの割合の下限: f32 = 0.0;
+pub(super) const 集計対象の覆いの割合の下限: f32 = 0.0;
 
 /// 覆いの割合を持つ、明るさの圧縮を通す前のHDRの1画素。読み戻したアルファまで含めた画素であり、自動露出が数えるかを覆いの割合で決める。
 #[derive(Debug, Clone, Copy, PartialEq)]

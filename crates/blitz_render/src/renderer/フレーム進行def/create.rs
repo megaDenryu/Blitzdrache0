@@ -7,14 +7,14 @@ use super::フレームスロット巡回def::フレームスロット巡回;
 use super::フレーム進行;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
-use crate::vulkan::frame::フレームの記録の実行環境;
+use crate::vulkan::frame::フレームのGPU命令を積む実行環境;
 
 impl フレーム進行 {
     pub(in crate::renderer) fn try_new(確保係: &GPU資源の確保係<'_>, キューファミリ添字: u32, queue: vk::Queue) -> Result<Self, レンダラーError> {
         let コマンドバッファと描画完了フェンス = 確保係.try_スロットごとのコマンドバッファと描画完了フェンスを確保する(キューファミリ添字)?;
         Ok(Self {
             コマンドバッファと描画完了フェンス,
-            命令を積む実行環境: フレームの記録の実行環境::new(確保係.論理デバイス(), queue),
+            命令を積む実行環境: フレームのGPU命令を積む実行環境::new(確保係.論理デバイス(), queue),
             巡回: フレームスロット巡回::先頭から始める(),
             見送り累計: 0,
         })

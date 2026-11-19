@@ -5,7 +5,7 @@ use blitz_render::{ウィンドウ寸法, 提示画像の中の物理画素の�
 use egui::epaint::{RectShape, Shape};
 use egui::{Color32, CornerRadius, Rect, Stroke, StrokeKind, pos2, vec2};
 
-use crate::アプリのウインドウdef::{UIへ描く画面, UIを描いた範囲, UIを描いた範囲の計算の有無, UI描画の変換器, 再描画の要求, 画面の応答};
+use crate::アプリのウインドウdef::{UIを描いた範囲, UIを描いた範囲の計算の有無, UIを描く画面, UI描画の変換器, 再描画の要求, 画面の応答};
 
 /// 形を切り抜きの中で描く画面。
 struct 形を描く画面 {
@@ -13,7 +13,7 @@ struct 形を描く画面 {
     切り抜き: Rect,
 }
 
-impl UIへ描く画面 for 形を描く画面 {
+impl UIを描く画面 for 形を描く画面 {
     type 操作 = ();
 
     fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
@@ -40,7 +40,7 @@ fn 範囲を取り出す(形: Vec<Shape>, 切り抜き: Rect, 倍率: f32) -> Op
     let mut 変換器 = UI描画の変換器::new(egui::Context::default(), UIを描いた範囲の計算の有無::計算する);
     let mut 画面 = 形を描く画面 { 形, 切り抜き };
     let 成果 = 変換器.try_画面を描いて変換する(&mut 画面, 入力(倍率)).unwrap_or_else(|失敗| panic!("{失敗}"));
-    成果.into_uiの描画成果(ウィンドウ寸法::new(400, 400)).takeメインのuiを描いた範囲()
+    成果.into_uiの描画出力(ウィンドウ寸法::new(400, 400)).takeメインのuiを描いた範囲()
 }
 
 fn 塗った矩形(最小x: f32, 最小y: f32, 最大x: f32, 最大y: f32) -> Shape {

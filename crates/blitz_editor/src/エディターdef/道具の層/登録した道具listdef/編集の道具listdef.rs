@@ -55,7 +55,7 @@ impl 編集の道具List {
             self.押し下げを受けた道具 = 選択の道具::findいちばん手前の当たりを答えた道具(&mut self.並び, 借りる);
             return match self.押し下げを受けた道具.and_then(|位置| self.並び.get_mut(位置)) {
                 Some(道具) => 道具.問い合わせた当たりを選ぶ(借りる),
-                None => 選択の道具::非衝突時に選択を解除する(借りる),
+                None => 選択の道具::当たらなかったときに選択を外す(借りる),
             };
         }
         for (位置, 道具) in self.並び.iter_mut().enumerate() {

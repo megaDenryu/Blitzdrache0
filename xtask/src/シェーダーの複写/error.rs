@@ -9,7 +9,7 @@ use blitz_file::絶対ディレクトリパス;
 
 #[derive(Debug)]
 pub enum シェーダーの一時コピーの生成Error {
-    写せなかった {
+    コピーできなかった {
         元のディレクトリ: 絶対ディレクトリパス,
         コピー先: 絶対ディレクトリパス,
         誤り: std::io::Error,
@@ -21,7 +21,7 @@ impl std::error::Error for シェーダーの一時コピーの生成Error {}
 impl std::fmt::Display for シェーダーの一時コピーの生成Error {
     fn fmt(&self, 書き手: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::写せなかった {
+            Self::コピーできなかった {
                 元のディレクトリ, コピー先, 誤り
             } => {
                 write!(書き手, "{元のディレクトリ}のシェーダーを{コピー先}へ写せなかった: {誤り}")

@@ -19,7 +19,7 @@ pub(crate) enum 時間再構成の履歴の組Kind {
 
 impl 時間再構成の履歴の組Kind {
     /// 履歴の1組を作る画像の形式の並び。色と奥行きの画像が先であり、覆いの割合つきの組だけ覆いの割合の画像が続く。
-    pub(crate) fn 履歴の1組の形式の並び(self) -> &'static [vk::Format] {
+    pub(crate) fn 履歴の1組の形式list(self) -> &'static [vk::Format] {
         match self {
             Self::色と奥行きだけ => &[履歴の形式],
             Self::覆いの割合つき => &[履歴の形式, 履歴の覆いの割合の形式],
@@ -27,7 +27,7 @@ impl 時間再構成の履歴の組Kind {
     }
 
     /// 時間再構成のパスが書くカラーの添付の形式の並び。第0が高ダイナミックレンジの中間画像、第1が履歴の書き側の色と奥行きであり、覆いの割合つきの組だけ第2が履歴の書き側の覆いの割合である。
-    pub(crate) fn カラー添付の形式の並び(self) -> &'static [vk::Format] {
+    pub(crate) fn カラー添付の形式list(self) -> &'static [vk::Format] {
         match self {
             Self::色と奥行きだけ => &[HDR形式, 履歴の形式],
             Self::覆いの割合つき => &[HDR形式, 履歴の形式, 履歴の覆いの割合の形式],

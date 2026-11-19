@@ -32,10 +32,10 @@ mod 容量を広げるフレームスロットごとのバッファdef;
 mod 専用メモリの確保;
 #[path = "allocator/専用メモリ付きバッファdef.rs"]
 mod 専用メモリ付きバッファdef;
-#[path = "allocator/巻き戻せる確保の台帳def.rs"]
-mod 巻き戻せる確保の台帳def;
 #[path = "allocator/画像のメモリ.rs"]
 mod 画像のメモリ;
+#[path = "allocator/確保を巻き戻せる台帳def.rs"]
+mod 確保を巻き戻せる台帳def;
 
 use ash::vk;
 
@@ -46,7 +46,7 @@ pub(crate) use スロットごとのコマンドバッファと描画完了フ�
 pub(crate) use フレームスロットごとのバッファdef::フレームスロットごとのバッファ;
 pub(crate) use 容量を広げるフレームスロットごとのバッファdef::容量を広げるフレームスロットごとのバッファ;
 pub(crate) use 専用メモリ付きバッファdef::専用メモリ付きバッファ;
-pub(crate) use 巻き戻せる確保の台帳def::巻き戻せる確保の台帳;
+pub(crate) use 確保を巻き戻せる台帳def::確保を巻き戻せる台帳;
 
 pub(crate) struct GPU資源の確保係<'デバイス> {
     device: &'デバイス GPUデバイス,

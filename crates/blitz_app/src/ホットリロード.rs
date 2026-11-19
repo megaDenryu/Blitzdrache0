@@ -26,8 +26,8 @@ use アセットの監視::アセット監視状態;
 pub(crate) use シェーダーの再コンパイルerror::シェーダーの再コンパイルError;
 use シェーダーの監視::{シェーダー変化結果, シェーダー監視状態};
 pub(crate) use ホットリロードの確認で起きたことdef::ホットリロードの確認Result;
-pub(crate) use 再読み込みの結果::{ホットリロード結果, 公開済みの実行時アセット一式};
-pub(crate) use 実行時アセットの再読み込みerror::実行時アセット一式の再読込エラー;
+pub(crate) use 再読み込みの結果::{ホットリロード結果, 公開済みの実行時アセット};
+pub(crate) use 実行時アセットの再読み込みerror::実行時アセットの再読込Error;
 pub(crate) use 監視するシェーダー::監視するシェーダーの入口ファイル;
 
 const 確認間隔: Duration = Duration::from_millis(500);

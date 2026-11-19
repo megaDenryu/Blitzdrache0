@@ -4,7 +4,7 @@
 
 use std::ops::ControlFlow;
 
-use crate::renderer::ウインドウの描画先の表def::ウインドウの在りか;
+use crate::renderer::ウインドウの描画先の表def::ウインドウの描画先の場所;
 use crate::vulkan::readback::読み戻し対象;
 use crate::描画結果def::見送り理由;
 
@@ -22,7 +22,7 @@ impl ウインドウの見送りの集計 {
     }
 
     /// そのウインドウを見送ったことを覚える。読み戻すフレームのメインのウインドウは見送れないため、フレームごと見送る理由を`Break`で返す。
-    pub(in crate::renderer) fn ウインドウを見送る(&mut self, 在りか: ウインドウの在りか, 理由: 見送り理由) -> ControlFlow<見送り理由> {
+    pub(in crate::renderer) fn ウインドウを見送る(&mut self, 在りか: ウインドウの描画先の場所, 理由: 見送り理由) -> ControlFlow<見送り理由> {
         if 在りか.受ける読み戻し要求(self.読み戻し要求).is_some() {
             return ControlFlow::Break(理由);
         }
@@ -31,7 +31,7 @@ impl ウインドウの見送りの集計 {
     }
 
     /// 段を終えて、描くウインドウが1つも残らなければ、最初の見送り理由(覚えていなければスワップチェーン再構築中)で見送る。
-    pub(in crate::renderer) fn into段の結末<T>(self, 残った一覧: Vec<T>) -> ControlFlow<見送り理由, Vec<T>> {
+    pub(in crate::renderer) fn into段の結果<T>(self, 残った一覧: Vec<T>) -> ControlFlow<見送り理由, Vec<T>> {
         if 残った一覧.is_empty() {
             return ControlFlow::Break(self.最初の見送り理由.unwrap_or(見送り理由::スワップチェーン再構築中));
         }

@@ -16,6 +16,6 @@ impl 材料のソースルートの記載 {
     }
 
     pub(super) fn try_write材料のソースルート(&self) -> Result<(), 試遊のビルドError> {
-        self.ファイル.try_write材料のソースルート(&self.材料のソースルート).map_err(試遊のビルドError::材料のソースルートのwrite)
+        self.ファイル.try_write材料のソースルート(&self.材料のソースルート).map_err(試遊のビルドError::材料のソースルートの書き込み失敗)
     }
 }

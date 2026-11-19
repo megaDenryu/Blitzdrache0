@@ -10,19 +10,19 @@ const 生成器のリポジトリ: &str = "https://github.com/megaDenryu/Graphit
 
 /// Cargo.lock が固定した graphite のコミット(40桁の16進)。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct Graphiteの固定の版(String);
+pub(crate) struct Graphiteの固定バージョン(String);
 
 /// 入れた生成器の出どころが、固定の版と一致しなかった理由。
 #[derive(Debug, PartialEq, Eq)]
-pub(crate) enum 生成器の版の食い違い {
+pub(crate) enum 生成器のバージョンの食い違い {
     記録に生成器が無い,
     コミットが違う { 入れた出どころ: String },
     コミットを確かめられない出どころ { 入れた出どころ: String },
 }
 
-impl Graphiteの固定の版 {
+impl Graphiteの固定バージョン {
     /// Cargo.lock の本文から、名前が graphite の包みの `source` の `#` の後ろのコミットを読む。git から取っていなければ無しである。
-    pub(crate) fn 依存の版を固定したファイルの本文から読む(本文: &str) -> Option<Self> {
+    pub(crate) fn 依存のバージョンを固定したファイルの本文から読む(本文: &str) -> Option<Self> {
         let mut graphiteの包みか = false;
         for 行 in 本文.lines().map(str::trim) {
             if 行 == "[[package]]" {
@@ -42,16 +42,16 @@ impl Graphiteの固定の版 {
     }
 
     /// 入れた道具の記録の本文から graphite-cli の出どころを探し、そのコミットがこの版と一致するかを確かめる。
-    pub(crate) fn check入れた生成器(&self, 記録の本文: &str) -> Result<(), 生成器の版の食い違い> {
+    pub(crate) fn check入れた生成器(&self, 記録の本文: &str) -> Result<(), 生成器のバージョンの食い違い> {
         let Some(出どころ) = 記録の本文.lines().find_map(graphite_cliの出どころ) else {
-            return Err(生成器の版の食い違い::記録に生成器が無い);
+            return Err(生成器のバージョンの食い違い::記録に生成器が無い);
         };
         match git由来のコミット(出どころ) {
             Some(コミット) if コミット == self.コミット() => Ok(()),
-            Some(_) => Err(生成器の版の食い違い::コミットが違う {
+            Some(_) => Err(生成器のバージョンの食い違い::コミットが違う {
                 入れた出どころ: 出どころ.to_string()
             }),
-            None => Err(生成器の版の食い違い::コミットを確かめられない出どころ {
+            None => Err(生成器のバージョンの食い違い::コミットを確かめられない出どころ {
                 入れた出どころ: 出どころ.to_string()
             }),
         }

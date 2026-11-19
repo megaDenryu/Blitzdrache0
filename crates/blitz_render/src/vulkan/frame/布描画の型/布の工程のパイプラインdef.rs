@@ -3,17 +3,17 @@
 
 use ash::vk;
 
-use crate::布シェーダーdef::{布の工程, 布の工程ごと};
+use crate::布シェーダーdef::{布の工程, 布の工程ごとの値};
 
 /// 全工程のパイプラインは同じレイアウト(統一ディスクリプタと拘束の区間のプッシュ定数)を共有する。
 #[derive(Clone, Copy)]
 pub(crate) struct 布の工程のパイプライン {
     レイアウト: vk::PipelineLayout,
-    工程ごと: 布の工程ごと<vk::Pipeline>,
+    工程ごと: 布の工程ごとの値<vk::Pipeline>,
 }
 
 impl 布の工程のパイプライン {
-    pub(crate) fn from生成済みのハンドル(レイアウト: vk::PipelineLayout, 工程ごと: 布の工程ごと<vk::Pipeline>) -> Self {
+    pub(crate) fn from生成済みのハンドル(レイアウト: vk::PipelineLayout, 工程ごと: 布の工程ごとの値<vk::Pipeline>) -> Self {
         Self { レイアウト, 工程ごと }
     }
 

@@ -1,4 +1,4 @@
-//! 入れた生成器の確かめとは、Cargo.lock と cargo が入れた道具の記録の2つのファイルの場所を保持し、それを読んで、入れた生成器が Cargo.lock の固定した
+//! 入れた生成器の確認とは、Cargo.lock と cargo が入れた道具の記録の2つのファイルの場所を保持し、それを読んで、入れた生成器が Cargo.lock の固定した
 //! graphite のコミットから作られているかを確かめる係のことである。本文の読み方と比べ方は `xtask/src/graphiteの生成物の照合/生成器の版.rs` が持ち、ここはファイルを読む境界だけを持つ。
 //! cargo フォルダーは環境変数 `CARGO_HOME` を、無ければ利用者のホームの `.cargo` を使う(cargo 自身と同じ決め方である)。環境変数を読むのはここだけである。
 //! 注意: この確かめ方には3つの限界がある。cargo の内部ファイル `.crates.toml` を読むため、cargo がその書式を変えると読めなくなる。
@@ -8,7 +8,7 @@
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::照合の失敗::Graphiteの生成物の照合Error;
-use super::生成器の版::Graphiteの固定の版;
+use super::生成器の版::Graphiteの固定バージョン;
 use crate::リポジトリのパス::リポジトリの中のパス;
 
 blitz_file::パスの木! {
@@ -27,12 +27,12 @@ blitz_file::パスの木! {
     }
 }
 
-pub(super) struct 入れた生成器の確かめ {
-    依存の版を固定したファイル: 絶対ファイルパス,
+pub(super) struct 入れた生成器の確認 {
+    依存のバージョンを固定したファイル: 絶対ファイルパス,
     入れた道具の記録: 絶対ファイルパス,
 }
 
-impl 入れた生成器の確かめ {
+impl 入れた生成器の確認 {
     pub(super) fn try_リポジトリと環境から組む(リポジトリ: &リポジトリの中のパス) -> Result<Self, Graphiteの生成物の照合Error> {
         let ホームのcargoフォルダー = || {
             let ホーム = 絶対ディレクトリパス::try_from環境変数("USERPROFILE").or_else(|_| 絶対ディレクトリパス::try_from環境変数("HOME")).ok()?;
@@ -44,18 +44,18 @@ impl 入れた生成器の確かめ {
             .or_else(ホームのcargoフォルダー)
             .ok_or(Graphiteの生成物の照合Error::Cargoフォルダーが分からない)?;
         Ok(Self {
-            依存の版を固定したファイル: リポジトリ.依存の版を固定したファイル().clone(),
+            依存のバージョンを固定したファイル: リポジトリ.依存のバージョンを固定したファイル().clone(),
             入れた道具の記録: cargoフォルダー.入れた道具の記録().clone(),
         })
     }
 
     // Cargo.lock の固定の版と、cargo が入れた生成器の記録の出どころを照らす。記録のファイルが無いことは、生成器が1つも入っていないことと同じに扱う。
     pub(super) fn check固定の版(&self) -> Result<(), Graphiteの生成物の照合Error> {
-        let 本文 = self.依存の版を固定したファイル.try_文字列として読む().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった {
-            パス: self.依存の版を固定したファイル.to_string(),
+        let 本文 = self.依存のバージョンを固定したファイル.try_文字列として読む().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった {
+            パス: self.依存のバージョンを固定したファイル.to_string(),
             誤り,
         })?;
-        let 固定の版 = Graphiteの固定の版::依存の版を固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合Error::固定の版が無い)?;
+        let 固定の版 = Graphiteの固定バージョン::依存のバージョンを固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合Error::固定の版が無い)?;
         let 記録 = match self.入れた道具の記録.try_文字列として読む() {
             Ok(記録) => 記録,
             Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => String::new(),

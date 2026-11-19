@@ -5,7 +5,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_math::{メートル, ラジアン, 横縦比, 画素内ずらし};
+use blitz_math::{メートル, ラジアン, 画素内ずらし, 縦横比};
 
 use crate::テストツール::単精度へ狭めるtest準備::calc整数を単精度へ狭めた値;
 use crate::局所可視性補正::画像の寸法;
@@ -18,7 +18,7 @@ pub(crate) fn 検査する射影() -> 透視投影の量 {
         メートル::new(0.1),
         メートル::new(10000.0),
         ラジアン::new(std::f32::consts::FRAC_PI_3),
-        横縦比::try_new(calc整数を単精度へ狭めた値(検査する幅) / calc整数を単精度へ狭めた値(検査する高さ)).unwrap(),
+        縦横比::try_new(calc整数を単精度へ狭めた値(検査する幅) / calc整数を単精度へ狭めた値(検査する高さ)).unwrap(),
         画素内ずらし::ずらさない(),
     )
     .unwrap()

@@ -9,7 +9,7 @@
 //! 回してビュー射影へ畳み込むため列の写しが要らず、混合の2つの数は即時定数としてGPUへ運ぶため値の写しが要らない。
 //! 写しの無い定数を台帳へ載せると、突き合わせのためだけの2つ目の宣言を作ることになる。
 //!
-//! 映し方の番号は、blitz_render が映し方をシェーダーの番号へ変える1つの口(`crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs`)とslangの写しで突き合わせる。ずれると、平行投影の視点の深度を透視投影の式で戻す食い違いが絵にだけ出る。
+//! 映し方の番号は、blitz_render が映し方をシェーダーの番号へ変える1つの口(`crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs`)とslangの写しで突き合わせる。ずれると、平行投影の視点の深度を透視投影の式で戻す食い違いが絵にだけ出る。
 //! 履歴の奥行きの半精度の相対丸め誤差は、`blitz_engine`の正本と、`blitz_engine`に依らない描画側が平行投影の許容を作り直す写しで突き合わせる。
 
 use super::定数の組;
@@ -17,7 +17,7 @@ use super::定数の組;
 const 正本: &str = "crates/blitz_engine/src/時間再構成/constants.rs";
 const シェーダーの写し: &str = "shaders/temporal_reconstruction_blend.slang";
 const 自動露出の正本: &str = "crates/blitz_engine/src/自動露出/luminance.rs";
-const 映し方の番号の正本: &str = "crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs";
+const 映し方の番号の正本: &str = "crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs";
 const 即時定数の写し: &str = "shaders/temporal_reconstruction_setting.slang";
 
 pub(super) const 定数一覧: [定数の組; 9] = [

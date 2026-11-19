@@ -59,7 +59,7 @@ impl 再生中のインスペクター {
     }
 
     // 積んだ書き込みを積んだ順に渡し、空にする。
-    fn 書き込みを渡す(&mut self) -> Vec<再生中の世界への書き込み> {
+    fn take書き込みlist(&mut self) -> Vec<再生中の世界への書き込み> {
         std::mem::take(&mut self.積んだ書き込みlist)
     }
 }

@@ -27,7 +27,7 @@ uint clusterTileIndexOfPixel(uint pixel, uint extent, uint divisions)
     return min((2 * pixel + 1) * divisions / (2 * extent), divisions - 1);
 }
 
-// 映し方の番号。CPU正本の`crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs`と同じ値でなければならない。
+// 映し方の番号。CPU正本の`crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs`と同じ値でなければならない。
 static const uint clusterPerspectiveProjection = 0;
 static const uint clusterOrthographicProjection = 1;
 

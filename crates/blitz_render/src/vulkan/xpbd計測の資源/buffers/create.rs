@@ -6,7 +6,7 @@ use ash::vk;
 
 use super::XPBD計測バッファ;
 use crate::error::レンダラーError;
-use crate::vulkan::allocator::巻き戻せる確保の台帳;
+use crate::vulkan::allocator::確保を巻き戻せる台帳;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::xpbdソルバーの計測::XPBD計測素材;
 
@@ -19,7 +19,7 @@ const 候補1拘束のバイト数: usize = 32;
 impl XPBD計測バッファ {
     pub(in crate::vulkan::xpbd計測の資源) fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &XPBD計測素材) -> Result<Self, レンダラーError> {
         let 確保係 = 転送係.確保係();
-        let mut 台帳 = 巻き戻せる確保の台帳::始める(確保係);
+        let mut 台帳 = 確保を巻き戻せる台帳::始める(確保係);
         let ストレージ = vk::BufferUsageFlags::STORAGE_BUFFER;
         let 読み戻せるストレージ = ストレージ | vk::BufferUsageFlags::TRANSFER_SRC;
         let 点の数 = to_usize(素材.点の数);

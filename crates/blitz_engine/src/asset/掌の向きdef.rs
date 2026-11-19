@@ -2,12 +2,12 @@
 
 /// 右手は w = +1、左手は w = -1 にあたる。従法線は「法線と接線の外積に、この符号を掛けたもの」である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 掌の向きKind {
+pub enum 従法線の向きKind {
     右手,
     左手,
 }
 
-impl 掌の向きKind {
+impl 従法線の向きKind {
     /// 従法線へ掛ける符号。GPU へ渡す頂点と実行時形式の接線の w 成分になる。
     pub fn 符号(&self) -> f32 {
         match self {

@@ -28,7 +28,7 @@ impl アプリのアイコン {
     }
 
     /// ウィンドウの属性へ、タイトルバーのアイコンとタスクバーのアイコンを付けた値を返す。読めなかったときは属性をそのまま返す。
-    pub(crate) fn ウィンドウの属性へ付ける(self, 属性: WindowAttributes) -> WindowAttributes {
+    pub(crate) fn ウインドウの属性へ付ける(self, 属性: WindowAttributes) -> WindowAttributes {
         match self {
             Self::読めた(アイコン) => 属性.with_window_icon(Some(アイコン.clone())).with_taskbar_icon(Some(アイコン)),
             Self::読めなかった => 属性,

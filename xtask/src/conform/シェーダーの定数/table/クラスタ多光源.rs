@@ -9,7 +9,7 @@
 //! 余裕がずれれば境界のセルで光が抜け、微小量がずれれば光の芯の明るさが変わる。どれも実行しても
 //! 例外にならないため、ここが機械的に見る。
 //!
-//! 映し方の番号は、blitz_render が映し方をシェーダーの番号へ変える関数`映し方のシェーダーの番号`と、照明問い合わせのヘッダを読む`cluster_mapping.slang`の
+//! 映し方の番号は、blitz_render が映し方をシェーダーの番号へ変える関数`シェーダーへ渡す映し方の番号`と、照明問い合わせのヘッダを読む`cluster_mapping.slang`の
 //! 写しで突き合わせる。ずれると、平行投影の視点のセルを透視投影の対数の刻みで引く食い違いが絵にだけ出る。
 
 use super::定数の組;
@@ -17,7 +17,7 @@ use super::定数の組;
 const 上限件数の正本: &str = "crates/blitz_render/src/ライティング入力def/局所光源列def.rs";
 const 余裕の正本: &str = "crates/blitz_render/src/クラスタ多光源/セルの境界の余白.rs";
 const 微小量の正本: &str = "crates/blitz_render/src/クラスタ多光源/点光源の放射def.rs";
-const 映し方の番号の正本: &str = "crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs";
+const 映し方の番号の正本: &str = "crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs";
 
 pub(super) const 定数一覧: [定数の組; 8] = [
     定数の組 {

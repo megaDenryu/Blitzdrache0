@@ -9,7 +9,7 @@
 
 use std::cell::Cell;
 
-use super::record_counts::記録側の計数;
+use super::record_counts::積む側の計数;
 use crate::vulkan::材質資源表::大域材質ID;
 use crate::可視個体の選別::{可視ID列を読むパス数, 可視パス};
 
@@ -58,8 +58,8 @@ impl 積む側切替計数 {
         }
     }
 
-    pub(crate) fn パスの計数(&self, パス: 可視パス) -> 記録側の計数 {
+    pub(crate) fn パスの計数(&self, パス: 可視パス) -> 積む側の計数 {
         let 欄 = &self.パス別[パス.添字()];
-        記録側の計数::new(欄.描画数.get(), 欄.パイプライン切替.get(), 欄.材質切替.get())
+        積む側の計数::new(欄.描画数.get(), 欄.パイプライン切替.get(), 欄.材質切替.get())
     }
 }

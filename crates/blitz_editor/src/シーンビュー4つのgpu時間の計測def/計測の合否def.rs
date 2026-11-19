@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::gpu時間のミリ秒def::GPU時間のミリ秒;
-use super::計測の終わり方def::計測の失敗;
+use super::計測の終わり方def::計測Error;
 
 /// 計測の合否とは、合格したか、上限を超えたフレームがあるか、検証層ありのビルドで測ったか、検証層の指摘があるか、測れなかったかの区別のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -14,7 +14,7 @@ pub(super) enum 計測の合否 {
     上限を超えたフレームがある,
     検証層ありのビルド,
     検証層の指摘がある(u64),
-    測れなかった(計測の失敗),
+    測れなかった(計測Error),
 }
 
 impl M不変Data for 計測の合否 {}

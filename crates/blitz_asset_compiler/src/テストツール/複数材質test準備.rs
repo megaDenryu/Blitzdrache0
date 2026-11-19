@@ -63,7 +63,7 @@ fn 境界へ揃える(中身: &[u8], 詰め物: u8) -> Vec<u8> {
 }
 
 /// このglbは標準金属粗さPBRだけを宣言する。別の選択肢が出たら焼く側の破れであり、テストとして落とす。
-pub(crate) fn 金属粗さpbrを取り出す(マテリアル: &blitz_engine::マテリアルデータ) -> &blitz_engine::金属粗さ物理ベース描画データ {
+pub(crate) fn 金属粗さpbrを取り出す(マテリアル: &blitz_engine::マテリアルデータ) -> &blitz_engine::金属粗さの物理ベース材質データ {
     match マテリアル {
         blitz_engine::マテリアルデータ::金属粗さPBR(値) => 値,
         blitz_engine::マテリアルデータ::地表の層の重ね合わせ(_) => panic!("焼いた材質が金属粗さPBRの選択肢でない"),

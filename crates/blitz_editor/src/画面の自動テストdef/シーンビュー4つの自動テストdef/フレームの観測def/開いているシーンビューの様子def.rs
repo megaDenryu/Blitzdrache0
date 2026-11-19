@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::シーンビューの番号;
 use blitz_math::ラジアン;
-use blitz_render::{シーンを描く矩形, 描き方Kind, 映し方Kind, 視点の3Dの絵の結末};
+use blitz_render::{シーンを描く矩形, 描き方Kind, 映し方Kind, 視点の3Dの絵の結果};
 
 use super::シーンビューのカメラの様子def::シーンビューのカメラの様子;
 use super::シーンビューの配線の観測def::シーンビューの配線の観測;
@@ -14,11 +14,11 @@ fn 水平とみなす俯角の上限() -> ラジアン {
     ラジアン::new(0.05)
 }
 
-/// 置いた様子とは、シーンビューを置いた描画入力の中の位置と、そのフレームの3Dの絵の結末と、描いた矩形(欄が無ければ無い)の組のことである。
+/// 置いた様子とは、シーンビューを置いた描画入力の中の位置と、そのフレームの3Dの絵の結果と、描いた矩形(欄が無ければ無い)の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 置いた様子 {
     置いた順の位置: 置いた順の位置,
-    結末: 視点の3Dの絵の結末,
+    結末: 視点の3Dの絵の結果,
     矩形: Option<シーンを描く矩形>,
 }
 
@@ -26,7 +26,7 @@ impl M不変Data for 置いた様子 {}
 impl MValueObject for 置いた様子 {}
 
 impl 置いた様子 {
-    pub(crate) fn new(置いた順の位置: 置いた順の位置, 結末: 視点の3Dの絵の結末, 矩形: Option<シーンを描く矩形>) -> Self {
+    pub(crate) fn new(置いた順の位置: 置いた順の位置, 結末: 視点の3Dの絵の結果, 矩形: Option<シーンを描く矩形>) -> Self {
         Self { 置いた順の位置, 結末, 矩形 }
     }
 
@@ -36,12 +36,12 @@ impl 置いた様子 {
 
     /// そのフレームで3Dを描き直したか。
     pub(crate) fn 描き直したか(&self) -> bool {
-        self.結末 == 視点の3Dの絵の結末::描き直した
+        self.結末 == 視点の3Dの絵の結果::描き直した
     }
 
     /// そのフレームで残しておいた3Dの絵を使ったか。
     pub(crate) fn 残しておいた絵を使ったか(&self) -> bool {
-        self.結末 == 視点の3Dの絵の結末::残しておいた絵を使った
+        self.結末 == 視点の3Dの絵の結果::残しておいた絵を使った
     }
 
     pub(crate) fn 矩形(&self) -> Option<シーンを描く矩形> {

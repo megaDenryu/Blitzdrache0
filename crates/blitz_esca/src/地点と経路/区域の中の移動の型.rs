@@ -1,4 +1,4 @@
-//! 区域の中の移動の指定と結果と失敗。区域の中の移動(`区域の中の移動.rs`)が受け取り、返す値である。
+//! 区域の中の移動Parameterと結果と失敗。区域の中の移動(`区域の中の移動.rs`)が受け取り、返す値である。
 //! 工程の本体と分けるのは、本体が移動の途中の状態と手順を持ち、こちらが工程の外へ出る値の形だけを持つためである。
 
 use blitz_design::{MParameter, MValueObject, M不変Data};
@@ -6,7 +6,7 @@ use blitz_design::{MParameter, MValueObject, M不変Data};
 use super::識別子::地点の識別子;
 use crate::平面の幾何::点と線分::平面の点;
 
-/// 区域の中の移動の指定。旅行者がいる地点と、その地点の区域の閉包の中の始点と、動こうとする終点を持つ。
+/// 区域の中の移動Parameter。旅行者がいる地点と、その地点の区域の閉包の中の始点と、動こうとする終点を持つ。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 区域の中の移動Parameter {
     地点: 地点の識別子,

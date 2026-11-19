@@ -10,7 +10,7 @@ use super::ワークスペースのクレート名の一覧def::ワークスペ�
 /// cargo-about がライセンスを決められなかったクレートを知らせる警告の文言。この後に `'<名前> <版>'` が続く。
 /// cargo-about 0.9.2 の文言であることを、その版の原本(src/licenses/resolution.rs が `license` もライセンスのファイルも無いクレートで出す警告)で確かめた。
 /// 注意: cargo-about を入れたときと版を上げたときは、`cargo about --version` の版と、ライセンスの無いクレートで出る警告の文言をここと照らし、版をこのコメントへ書く。文言が変わると警告を1件も拾えず、決められなかったクレートが黙って表示から抜ける。
-const 決められなかった警告の見出し: &str = "unable to synthesize license expression for '";
+const ライセンス不明の警告の見出し: &str = "unable to synthesize license expression for '";
 
 pub(crate) struct ライセンス表示の生成の警告(String);
 
@@ -33,7 +33,7 @@ impl ライセンス表示の生成の警告 {
     fn try_決められなかったクレートの名前(&self) -> Result<Vec<パッケージ名>, インストーラーの組み立てError> {
         self.0
             .lines()
-            .filter_map(|行| 行.split_once(決められなかった警告の見出し))
+            .filter_map(|行| 行.split_once(ライセンス不明の警告の見出し))
             .map(|(_, 残り)| パッケージ名::try_new(残り.split(' ').next().unwrap_or_default().to_string()))
             .collect()
     }

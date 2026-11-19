@@ -51,7 +51,7 @@ impl ランチャーのウインドウ {
         Ok(応答.into操作())
     }
     pub(super) fn 待機する(&mut self, イベントループ: &ActiveEventLoop) {
-        let 時期 = self.uiの描画の予定.次の描画の時期(次の描画の時期Result::求めない, Instant::now());
+        let 時期 = self.uiの描画の予定.次の描画の時期(次の描画の時期Result::予定なし, Instant::now());
         if 時期.直ちに描くか() {
             self.表示.メインのウインドウ().request_redraw();
         }

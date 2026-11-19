@@ -11,8 +11,8 @@ mod シーンの描画寸法def;
 mod シーンを描く場所def;
 #[path = "extent/シーンを描く矩形def.rs"]
 mod シーンを描く矩形def;
-#[path = "extent/シーンを描く矩形の確定の結末def.rs"]
-mod シーンを描く矩形の確定の結末def;
+#[path = "extent/シーンを描く矩形の確定結果def.rs"]
+mod シーンを描く矩形の確定結果def;
 #[path = "extent/寸法を決めたシーンを描く場所def.rs"]
 mod 寸法を決めたシーンを描く場所def;
 #[path = "extent/提示の寸法def.rs"]
@@ -34,7 +34,7 @@ pub use シーンの中のカーソルの位置def::シーンの中のカーソ�
 pub use シーンの描画寸法def::シーンの描画寸法;
 pub use シーンを描く場所def::シーンを描く場所;
 pub use シーンを描く矩形def::{シーンを描く矩形, シーンを描く矩形の生成Error};
-pub(crate) use シーンを描く矩形の確定の結末def::シーンを描く矩形の確定の結末;
+pub(crate) use シーンを描く矩形の確定結果def::シーンを描く矩形の確定結果;
 pub use 寸法を決めたシーンを描く場所def::{シーンを描く矩形の置き換えError, 寸法を決めたシーンを描く場所};
 pub use 提示の寸法def::提示の寸法;
 pub(crate) use 提示の寸法とシーンを描く矩形def::提示の寸法とシーンを描く矩形;

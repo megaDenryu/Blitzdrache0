@@ -28,8 +28,8 @@ mod ゲームのpanicの本文def;
 mod ビルドのファイルdef;
 #[path = "ビルドの照合errordef.rs"]
 mod ビルドの照合errordef;
-#[path = "ビルドの記録の識別def.rs"]
-mod ビルドの記録の識別def;
+#[path = "ビルドの記録の識別値def.rs"]
+mod ビルドの記録の識別値def;
 #[path = "動いているビルドの記載def.rs"]
 mod 動いているビルドの記載def;
 #[path = "照合済みのゲームdlldef.rs"]
@@ -42,5 +42,5 @@ pub use ゲームのdllの操作errordef::ゲームのDLLの操作Error;
 pub use ゲームのdllの操作kinddef::ゲームのDLLの操作Kind;
 pub use ゲームのpanicの本文def::ゲームのpanicの本文;
 pub use ビルドの照合errordef::ビルドの照合Error;
-pub use ビルドの記録の識別def::ビルドの記録の識別;
+pub use ビルドの記録の識別値def::ビルドの記録の識別値;
 pub use 読み込んだゲームのdlldef::読み込んだゲームのDLL;

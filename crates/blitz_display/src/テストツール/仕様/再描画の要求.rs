@@ -4,14 +4,14 @@
 
 use std::time::Duration;
 
-use crate::アプリのウインドウdef::{UIへ描く画面, UIを描いた範囲の計算の有無, UI描画の変換器, 再描画の要求, 画面の応答};
+use crate::アプリのウインドウdef::{UIを描いた範囲の計算の有無, UIを描く画面, UI描画の変換器, 再描画の要求, 画面の応答};
 
 // 指定があれば、その待ち時間の後の描画をeguiへ求める画面。
 struct 描画を求める画面 {
     待ち時間: Option<Duration>,
 }
 
-impl UIへ描く画面 for 描画を求める画面 {
+impl UIを描く画面 for 描画を求める画面 {
     type 操作 = ();
 
     fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
@@ -34,7 +34,7 @@ fn 予測の無い入力() -> egui::RawInput {
 fn 描画の要求を読む(変換器: &mut UI描画の変換器, 待ち時間: Option<Duration>) -> 再描画の要求 {
     let mut 画面 = 描画を求める画面 { 待ち時間 };
     let 成果 = 変換器.try_画面を描いて変換する(&mut 画面, 予測の無い入力()).unwrap_or_else(|誤り| panic!("{誤り}"));
-    成果.into_uiの描画成果(blitz_render::ウィンドウ寸法::new(800, 600)).再描画の要求()
+    成果.into_uiの描画出力(blitz_render::ウィンドウ寸法::new(800, 600)).再描画の要求()
 }
 
 // 画面が求めた待ち時間を、変換の成果を公開の境界へ通して再描画の要求として読む。

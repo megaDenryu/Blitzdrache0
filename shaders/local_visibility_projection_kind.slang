@@ -6,12 +6,12 @@
 // 透視投影の式は正本と同じ演算の順で書き、順を変えない。順を変えると単精度の丸めが分かれ、遮蔽のバイアスの境界に乗った画素で正本と写しの答えが食い違う。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
-// 映し方の番号。CPU側の`crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs`と同じ番号であり、一致は`cargo xtask conform`が突き合わせる。
+// 映し方の番号。CPU側の`crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs`と同じ番号であり、一致は`cargo xtask conform`が突き合わせる。
 static const uint localVisibilityPerspectiveProjection = 0;
 static const uint localVisibilityOrthographicProjection = 1;
 
 // 映し方は、パイプラインを作るときに特殊化定数で受ける。変種ごとに分かれ道が畳まれ、発行のたびに分岐を評価しない。
-// 定数の番号はCPU側の`crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs`の`映し方の特殊化定数の番号`と同じであり、一致はその子の試験が突き合わせる。
+// 定数の番号はCPU側の`crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs`の`映し方の特殊化定数の番号`と同じであり、一致はその子の試験が突き合わせる。
 [vk::constant_id(0)]
 const uint localVisibilityProjectionKind = localVisibilityPerspectiveProjection;
 

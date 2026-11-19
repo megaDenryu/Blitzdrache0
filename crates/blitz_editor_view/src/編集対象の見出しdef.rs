@@ -25,7 +25,7 @@ impl 編集対象の見出し {
         Self { 名前: 名前.into(), 大きさの文: None }
     }
 
-    /// 大きさの文を置き換えた値を返す。
+    /// with大きさの文を返す。
     #[must_use]
     pub fn with大きさの文(&self, 文: impl Into<String>) -> Self {
         Self {

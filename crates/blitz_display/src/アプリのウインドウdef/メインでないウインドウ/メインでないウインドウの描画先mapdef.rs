@@ -29,7 +29,7 @@ impl メインでないウインドウの描画先Map {
     }
 
     // 開いたビューポートのウインドウの描画先をレンダラーに作らせ、番号を持つ。
-    pub(super) fn try_作る<S: シーンの側>(&mut self, 識別子: egui::ViewportId, 開いた: &開いたビューポート, レンダラー: &mut レンダラー<S>) -> Result<(), アプリのウインドウError> {
+    pub(super) fn try_描画先を作る<S: シーンの側>(&mut self, 識別子: egui::ViewportId, 開いた: &開いたビューポート, レンダラー: &mut レンダラー<S>) -> Result<(), アプリのウインドウError> {
         let ハンドルの元: Arc<dyn ウィンドウのハンドルの元> = 開いた.ウインドウ().clone();
         self.描画先番号map.insert(識別子, レンダラー.ウインドウの描画先の表mut().try_ウインドウの描画先を作る(ハンドルの元, 開いた.物理寸法())?);
         Ok(())

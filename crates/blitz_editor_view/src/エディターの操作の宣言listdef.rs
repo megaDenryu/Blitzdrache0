@@ -57,7 +57,7 @@ impl エディターの操作の宣言List {
     }
 
     /// 初めて起動したときのツールバーへ置く、名乗りから作った種類の行。名乗りを登録した順に返す。
-    pub(crate) fn 既定のツールバーに置く名乗りの行(&self, 種類: 名乗りの行Kind) -> impl Iterator<Item = &エディターの操作の宣言> {
+    pub(crate) fn iter既定のツールバーに置く名乗りの行(&self, 種類: 名乗りの行Kind) -> impl Iterator<Item = &エディターの操作の宣言> {
         self.名乗りlist
             .全部の名乗り()
             .iter()

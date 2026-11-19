@@ -25,7 +25,7 @@ impl 点光源の影の立方体配列 {
                 return Err(誤り);
             }
         };
-        match try_続きを生成する(確保係, 画像) {
+        match try_ビュー群とサンプラーを生成する(確保係, 画像) {
             Ok((立方体配列ビュー, 層別のビュー一覧, sampler)) => Ok(Self {
                 画像,
                 立方体配列ビュー,
@@ -34,7 +34,7 @@ impl 点光源の影の立方体配列 {
                 memory,
             }),
             Err(誤り) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。ビュー群は`try_続きを生成する`が後始末済み。
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。ビュー群は`try_ビュー群とサンプラーを生成する`が後始末済み。
                 unsafe { device.destroy_image(画像, None) };
                 device.メモリを解放する(memory);
                 Err(誤り)
@@ -44,7 +44,7 @@ impl 点光源の影の立方体配列 {
 }
 
 /// ビュー群とサンプラーを作る。1つでも失敗したら、この関数が作ったハンドルだけを逆順に破棄して失敗を返す。
-fn try_続きを生成する(確保係: &GPU資源の確保係<'_>, 画像: vk::Image) -> Result<(vk::ImageView, Vec<vk::ImageView>, vk::Sampler), レンダラーError> {
+fn try_ビュー群とサンプラーを生成する(確保係: &GPU資源の確保係<'_>, 画像: vk::Image) -> Result<(vk::ImageView, Vec<vk::ImageView>, vk::Sampler), レンダラーError> {
     let 層数 = 点光源の影の層数();
     let 個数 = usize::try_from(層数).unwrap_or_else(|_| panic!("点光源の影の層数がusizeに収まらない: {層数}"));
     let mut 作成済みビュー: Vec<vk::ImageView> = Vec::with_capacity(個数 + 1);

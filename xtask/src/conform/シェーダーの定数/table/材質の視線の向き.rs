@@ -3,7 +3,7 @@
 
 use super::定数の組;
 
-const 映し方の番号の正本: &str = "crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs";
+const 映し方の番号の正本: &str = "crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs";
 const 映し方の番号の写し: &str = "shaders/view_uniform.slang";
 
 pub(super) const 定数一覧: [定数の組; 2] = [

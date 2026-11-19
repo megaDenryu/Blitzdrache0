@@ -5,18 +5,18 @@
 
 use super::super::ビルドの記録のparseerrordef::ビルドの記録のparseError;
 use super::super::ファイルの記載def::ファイルの記載;
-use super::{ビルドの記録, 版の行};
+use super::{バージョンの行, ビルドの記録};
 
 impl ビルドの記録 {
-    /// ビルドの記録の文字から作る。版の行が違うか、行の形が壊れているか、4つの役割がそろわなければ、型付きの誤りで断る。
+    /// ビルドの記録の文字から作る。バージョンの行が違うか、行の形が壊れているか、4つの役割がそろわなければ、型付きの誤りで断る。
     pub fn try_parse表記(表記: &str) -> Result<Self, ビルドの記録のparseError> {
         let mut 行の並び = 表記.lines();
         match 行の並び.next() {
-            None => return Err(ビルドの記録のparseError::版の行が無い),
-            Some(行) if 行 != 版の行 => {
+            None => return Err(ビルドの記録のparseError::バージョンの行が無い),
+            Some(行) if 行 != バージョンの行 => {
                 return Err(ビルドの記録のparseError::版が違う {
                     見つかった行: 行.to_owned(),
-                    読める行: 版の行.to_owned(),
+                    読める行: バージョンの行.to_owned(),
                 });
             }
             Some(_) => {}

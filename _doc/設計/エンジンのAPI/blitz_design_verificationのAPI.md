@@ -134,9 +134,9 @@
 
 `構造の検証器::new` はグラフを借り、渡された欠落にグラフの端点の欠落を加え、`check命題` は共通の結合の評価を使う。根拠: `crates/blitz_design_verification/src/verifier/構造の検証.rs:34`、`crates/blitz_design_verification/src/verifier/構造の検証.rs:67`。
 
-構造の検証は表の前6型の原子を扱い、振る舞いの原子を未決定にし、未割り当ての変数・定義をたどれない識別用情報・グラフに無い概念への問いも未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:30`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを求める.rs:20`。
+構造の検証は表の前6型の原子を扱い、振る舞いの原子を未決定にし、未割り当ての変数・定義をたどれない識別用情報・グラフに無い概念への問いも未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:30`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを探す.rs:20`。
 
-マーカーの問いは、主語が型でない場合、名前が設計解釈マーカーでない場合、名前が複数のマーカーに当たる場合を未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:71`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを求める.rs:40`。
+マーカーの問いは、主語が型でない場合、名前が設計解釈マーカーでない場合、名前が複数のマーカーに当たる場合を未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:71`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを探す.rs:40`。
 
 構造の検証は、見つかったエッジやマーカーをそのまま証拠に使い、不在に由来する結果だけを、問う答えを持つ相方や、その答えを弱める欠落があるとき未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:59`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:116`。
 
@@ -146,7 +146,7 @@
 
 `原子命題::問う答え一覧` は関係の種類または付いているマーカーを、孤立命題では全設計関係を、振る舞いの原子では空の並びを返す。根拠: `crates/blitz_design_verification/src/命題が問う答え.rs:18`。
 
-`量化の対象集合::列挙が依る答え一覧` は全概念と種類による列挙では全答えを、マーカーによる列挙ではマーカーを、関係の主語ではその種類を返し、構造の列挙は該当する欠落があるとき全件を名乗らない。根拠: `crates/blitz_design_verification/src/命題が問う答え.rs:34`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:18`。
+`量化の対象集合::列挙が依存する答え一覧` は全概念と種類による列挙では全答えを、マーカーによる列挙ではマーカーを、関係の主語ではその種類を返し、構造の列挙は該当する欠落があるとき全件を名乗らない。根拠: `crates/blitz_design_verification/src/命題が問う答え.rs:34`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:18`。
 
 `命題::問う答え一覧` と `命題の集合::問う答え一覧` は原子と列挙の依存を合わせ、最初の出現順で重複を除く。根拠: `crates/blitz_design_verification/src/命題が問う答え.rs:46`。
 
@@ -154,7 +154,7 @@
 
 `設計関係の抽出漏れ` は有無・合計件数・指定した答えを弱める件数と説明を返し、1項目が指定した答えの複数種類を弱めても、その項目の件数を1回だけ足す。根拠: `crates/blitz_design_verification/src/設計関係の抽出漏れdef.rs:64`、`crates/blitz_design_verification/src/設計関係の抽出漏れdef/落とした理由ごとの件数def.rs:38`。
 
-`欠落が弱める答え::全部` は設計関係5種類・プリミティブな関係・付いているマーカーを返し、`from規則の頭` は頭の関係と同じ種類の答えへ変換する。根拠: `crates/blitz_design_verification/src/欠落が弱める答えdef.rs:23`。
+`欠落が弱める答え::全部` は設計関係5種類・プリミティブな関係・付いているマーカーを返し、`from規則の頭` は導く関係と同じ種類の答えへ変換する。根拠: `crates/blitz_design_verification/src/欠落が弱める答えdef.rs:23`。
 
 ## 4. 宣言から関係を導く
 
@@ -170,11 +170,11 @@
 
 導いた関係は、使った最後の宣言の出どころと、規則名および使った宣言の並びを根拠として返す。根拠: `crates/blitz_design_verification/src/導出/導出の結果def.rs:135`。
 
-`導出の規則::new` は `頭の関係` と `本体の原子` の並びをそのまま保持し、`宣言の原子` はフィールド・関連型・役割の型引数を選び、`概念の変数` は主語・目的語・経由する概念を指定する。根拠: `crates/blitz_design_verification/src/導出/定義の式の規則一覧.rs:93`、`crates/blitz_design_verification/src/導出/規則の本体の原子.rs:17`。
+`導出の規則::new` は `導く関係` と `本体の原子` の並びをそのまま保持し、`宣言の原子` はフィールド・関連型・役割の型引数を選び、`概念の変数` は主語・目的語・中間の概念を指定する。根拠: `crates/blitz_design_verification/src/導出/定義の式の規則一覧.rs:93`、`crates/blitz_design_verification/src/導出/規則の本体の原子.rs:17`。
 
 `関数の役割::全部の一覧` は10役割を返し、`型引数の数を受け取れるか` は役割ごとの件数を検査し、`M状態遷移関数` だけは6件と7件を受け入れる。根拠: `crates/blitz_design_verification/src/導出/関数の役割def.rs:36`、`crates/blitz_design_verification/src/導出/関数の役割def.rs:68`。
 
-評価は型引数の件数が合わない宣言から関係を導かず、適用する規則ごとに `導出の欠けの理由::役割の型引数の数が合わない` を返す。根拠: `crates/blitz_design_verification/src/導出/役割の宣言の選び方.rs:16`。
+評価は型引数の件数が合わない宣言から関係を導かず、適用する規則ごとに `導出の欠落の理由::役割の型引数の数が合わない` を返す。根拠: `crates/blitz_design_verification/src/導出/役割の宣言の選び方.rs:16`。
 
 `型の表記を読む` は参照・寿命・可変参照と `Vec`・`Option`・`Box`・`BTreeSet`・`Arc` の包みを除いて中身を読み、`Arc` の修飾だけを標準の表記に制限する(判断5)。根拠: `crates/blitz_design_verification/src/導出/型の表記の読み方.rs:48`、`crates/blitz_design_verification/src/導出/型の表記の読み方.rs:60`、`crates/blitz_design_verification/src/導出/型の表記の読み方.rs:125`。
 
@@ -188,9 +188,9 @@
 
 評価は、原文を読めない場合や有効な型引数名に当たる場合に欠けを返し、定義を探せない場合にはモジュールパスが空の型を残すと同時に欠けを返す。根拠: `crates/blitz_design_verification/src/導出/名指す型の読み取り.rs:24`。
 
-`導出の欠け` は出どころ・理由・導けなかった関係を返し、定義を探せなかった理由の `名指せなかった変数の位置` は、その変数を後の原子が使うなら `本体の途中`、使わないなら `頭の端点` になる。根拠: `crates/blitz_design_verification/src/導出/導出の結果def.rs:76`、`crates/blitz_design_verification/src/導出/名指す型の読み取り.rs:60`。
+`導出の欠落` は出どころ・理由・導けなかった関係を返し、定義を探せなかった理由の `名指せなかった変数の位置` は、その変数を後の原子が使うなら `本体の途中`、使わないなら `頭の端点` になる。根拠: `crates/blitz_design_verification/src/導出/導出の結果def.rs:76`、`crates/blitz_design_verification/src/導出/名指す型の読み取り.rs:60`。
 
-`落とした宣言が弱める答え一覧` は `落とした宣言Kind` を読む規則の頭から答えを集め、マーカーの宣言を落とした場合には付いているマーカーも加える。根拠: `crates/blitz_design_verification/src/導出/落とした宣言が弱める答え.rs:27`。
+`読めなかった宣言が弱める答え一覧` は `読めなかった宣言Kind` を読む規則の頭から答えを集め、マーカーの宣言を落とした場合には付いているマーカーも加える。根拠: `crates/blitz_design_verification/src/導出/読めなかった宣言が弱める答え.rs:27`。
 
 ## 5. 実物の状態遷移を探索する
 
@@ -269,7 +269,7 @@
 
 ### 判断4. 同じ名前のマーカーが複数あると原子と列挙で扱いが違う
 
-現在の原子の評価はマーカー名が複数候補なら未決定にする一方、マーカーによる列挙は名前が一致するマーカーを持つ概念を集める。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを求める.rs:40`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:52`、`crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:91`。
+現在の原子の評価はマーカー名が複数候補なら未決定にする一方、マーカーによる列挙は名前が一致するマーカーを持つ概念を集める。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを探す.rs:40`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:52`、`crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:91`。
 問題は、同じ名前の問いの一意性の扱いが揃わないことであり、推奨は、マーカーを識別用情報で指定するか、列挙にも一意性の検査を加えることである。根拠: `crates/blitz_design_verification/src/量化の語彙.rs:22`、`crates/blitz_design_verification/src/原子命題def/マーカー保有命題def.rs:12`。
 
 ### 判断5. Arc 以外の包みは別モジュールの同名型も剥がす

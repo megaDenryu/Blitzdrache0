@@ -19,7 +19,7 @@ struct HistogramExtent
 };
 [[vk::push_constant]] HistogramExtent histogramExtent;
 
-// 数える画素の覆いの割合の下限。CPU正本`crates/blitz_engine/src/自動露出/hdr画素.rs`の`数える覆いの割合の下限`の写しであり、値の一致は`cargo xtask conform`が見る。
+// 数える画素の覆いの割合の下限。CPU正本`crates/blitz_engine/src/自動露出/hdr画素.rs`の`集計対象の覆いの割合の下限`の写しであり、値の一致は`cargo xtask conform`が見る。
 static const float countedCoverageLowerBound = 0.0;
 
 static const uint threadsPerSide = 16;

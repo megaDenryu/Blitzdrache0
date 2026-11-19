@@ -1,6 +1,6 @@
 //! 遠景メッシュの頂点1つ分の材料と、それを頂点属性の並びへ書き出す境界。
 
-use blitz_engine::{メッシュ頂点属性, メッシュ頂点属性の生成Error, 掌の向きKind, 頂点の接線};
+use blitz_engine::{メッシュ頂点属性, メッシュ頂点属性の生成Error, 従法線の向きKind, 頂点の接線};
 use blitz_math::{メートル, ワールド, 位置, 方向};
 
 use crate::error::{アセットのコンパイルError, ソースのglTFのreadError};
@@ -75,7 +75,7 @@ impl 頂点の素材 {
         let 位置 = 位置::try_from_xyz配列([self.東座標.値(), self.高さ.値(), self.南座標.値()]).map_err(|_| メッシュ頂点属性の生成Error::位置が非有限)?;
         let 法線 = 方向::try_from_xyz配列(法線).map_err(|_| メッシュ頂点属性の生成Error::法線が不正)?;
         let 接線 = 方向::try_from_xyz配列(接線).map_err(|_| メッシュ頂点属性の生成Error::接線が不正)?;
-        メッシュ頂点属性::try_from位置と法線と接線とテクスチャ座標(位置, 法線, 頂点の接線::new(接線, 掌の向きKind::右手), self.面上のテクスチャ座標)
+        メッシュ頂点属性::try_from位置と法線と接線とテクスチャ座標(位置, 法線, 頂点の接線::new(接線, 従法線の向きKind::右手), self.面上のテクスチャ座標)
     }
 }
 

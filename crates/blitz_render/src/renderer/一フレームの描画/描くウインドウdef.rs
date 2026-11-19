@@ -11,15 +11,15 @@ mod 描く視点の照合def;
 pub(in crate::renderer) use 描く視点の照合def::描く視点の照合;
 
 use super::super::presentation::取得済み提示;
-use super::super::ウインドウの描画先の表def::ウインドウの在りか;
+use super::super::ウインドウの描画先の表def::ウインドウの描画先の場所;
 use super::super::視点ごとの描画資源の表def::描き方ごとの確かめた位置;
 use super::super::視点ごとの描画資源格納先def::中間画像を合わせた矩形;
 use crate::extent::提示の寸法;
-use crate::フレーム描画入力def::{フレーム描画入力, 並べる視点ごとの入力};
+use crate::フレーム描画入力def::{フレーム描画入力, 型を消した視点ごとの入力};
 
 /// 番号を確かめた、描く予定の1つのウインドウ。`入力の順番`はフレーム描画入力のウインドウの順番であり、0がメインのウインドウである。
 pub(in crate::renderer) struct 描くウインドウの予定 {
-    pub(in crate::renderer) 在りか: ウインドウの在りか,
+    pub(in crate::renderer) 在りか: ウインドウの描画先の場所,
     pub(in crate::renderer) 入力の順番: usize,
     pub(in crate::renderer) 視点の位置一覧: Vec<描き方ごとの確かめた位置>,
 }
@@ -33,7 +33,7 @@ pub(in crate::renderer) struct 描く視点 {
 
 /// 描画を始め、視点の矩形を確定した1つのウインドウ。
 pub(in crate::renderer) struct 描くウインドウ {
-    pub(in crate::renderer) 在りか: ウインドウの在りか,
+    pub(in crate::renderer) 在りか: ウインドウの描画先の場所,
     pub(in crate::renderer) 入力の順番: usize,
     pub(in crate::renderer) 描く視点一覧: Vec<描く視点>,
 }
@@ -60,6 +60,6 @@ pub(in crate::renderer) struct 取得したウインドウ {
 }
 
 /// 取得できたウインドウの順に、ウインドウごとの描く順で、描き方と映し方の型引数を消した視点の入力と描く視点の組を返す。使い手は描き方と映し方を入力の選択肢で照合する。
-pub(in crate::renderer) fn iter描く視点<'b, 'a>(入力: &'b フレーム描画入力<'a>, 取得一覧: &'b [取得したウインドウ]) -> impl Iterator<Item = (&'b 並べる視点ごとの入力<'a>, &'b 描く視点)> {
+pub(in crate::renderer) fn iter描く視点<'b, 'a>(入力: &'b フレーム描画入力<'a>, 取得一覧: &'b [取得したウインドウ]) -> impl Iterator<Item = (&'b 型を消した視点ごとの入力<'a>, &'b 描く視点)> {
     取得一覧.iter().flat_map(move |取得| 入力.ウインドウの視点list(取得.ウインドウ.入力の順番).iter().zip(&取得.ウインドウ.描く視点一覧))
 }

@@ -14,7 +14,7 @@
 use super::型定義の宣言の行::型定義の宣言を読む;
 use super::宣言1件のフィールドの型の表記の抽出::宣言1件の工程;
 use super::抽出できなかった行def::{抽出できなかった行, 設計関係の抽出Error};
-use super::抽出の成果と欠け::抽出の成果;
+use super::抽出の成果と抽出の欠け::抽出の成果;
 use super::抽出対象のソース群def::抽出対象のソース群;
 use crate::設計関係のモデル::{Rustの項目Kind, 設計概念の識別子, 設計概念ノード};
 use blitz_design_verification::関数の役割;

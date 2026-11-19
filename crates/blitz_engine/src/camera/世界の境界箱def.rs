@@ -21,12 +21,12 @@ impl 世界の境界箱 {
     }
 
     /// 角の並びのすべてを囲む最も小さい箱。角が1つも無ければ無い。
-    pub fn from角の並び(角の並び: impl IntoIterator<Item = 位置<ワールド>>) -> Option<Self> {
-        Self::from箱の並び(角の並び.into_iter().map(|角| Self::from向かい合う2つの角(角, 角)))
+    pub fn from角list(角の並び: impl IntoIterator<Item = 位置<ワールド>>) -> Option<Self> {
+        Self::from箱list(角の並び.into_iter().map(|角| Self::from向かい合う2つの角(角, 角)))
     }
 
     /// 箱の並びのすべてを囲む最も小さい箱。箱が1つも無ければ無い。
-    pub fn from箱の並び(箱の並び: impl IntoIterator<Item = Self>) -> Option<Self> {
+    pub fn from箱list(箱の並び: impl IntoIterator<Item = Self>) -> Option<Self> {
         箱の並び.into_iter().reduce(|合わせた, 箱| 合わせた.calc合わせた箱(&箱))
     }
 

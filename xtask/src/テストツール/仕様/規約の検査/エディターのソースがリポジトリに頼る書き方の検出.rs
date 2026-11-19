@@ -7,7 +7,7 @@ use crate::conform::エディターがリポジトリを読まないことの検
 use crate::conform::ソースごとの判定::原文から違反を見つける判定;
 
 fn 違反の行番号を集める(原文: &str) -> Vec<usize> {
-    let 判定 = リポジトリに頼る書き方の判定::from最上位の名前一覧(vec!["crates".to_string(), "assets".to_string()]);
+    let 判定 = リポジトリに頼る書き方の判定::fromリポジトリ直下の名前一覧(vec!["crates".to_string(), "assets".to_string()]);
     let mut 行番号一覧: Vec<usize> = 判定.原文から違反の一覧を見つける(Path::new("見本.rs"), 原文).into_iter().filter_map(|違反| 違反.行番号).collect();
     行番号一覧.sort_unstable();
     行番号一覧
@@ -38,7 +38,7 @@ fn エディターだけが使うクレートのソースは実行時にリポ�
             &[2, 3, 4, 5],
         ),
         書き方の見本::new(
-            "リポジトリの最上位の名前で始まるパスの文字列と親へ上るパスの文字列を書く",
+            "リポジトリ直下の名前で始まるパスの文字列と親へ上るパスの文字列を書く",
             "const 甲: &str = \"assets/a.bin\";\nconst 乙: &str = \"crates\\\\blitz_editor\";\nconst 丙: &str = \"../a\";\n",
             &[1, 2, 3],
         ),

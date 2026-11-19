@@ -5,7 +5,7 @@
 use std::ops::ControlFlow;
 
 use super::super::presentation::描画の始まりに行うこと;
-use super::super::ウインドウの描画先の表def::{UI単独描画ウインドウ, ウインドウの在りか, ウインドウの描画先の表};
+use super::super::ウインドウの描画先の表def::{UIだけを描くウインドウ, ウインドウの描画先の場所, ウインドウの描画先の表};
 use super::uiだけの描画の作業領域def::UIだけの描画の作業領域;
 use super::メインのウインドウの作り直しdef::メインのウインドウの作り直し;
 use crate::error::レンダラーError;
@@ -35,7 +35,7 @@ impl UIだけの描画のウインドウの側<'_> {
         match self.ウインドウの描画先の表.メインmut().try_on描画の始まり(読み戻し要求)? {
             描画の始まりに行うこと::見送る(理由) => Ok(ControlFlow::Break(理由)),
             描画の始まりに行うこと::作り直してから描く(寸法) => {
-                self.ウインドウの描画先の表.try_スワップチェーンを作り直す(ウインドウの在りか::メイン, 装置, 寸法)?;
+                self.ウインドウの描画先の表.try_スワップチェーンを作り直す(ウインドウの描画先の場所::メイン, 装置, 寸法)?;
                 Ok(ControlFlow::Continue(メインのウインドウの作り直し::作り直した))
             }
             描画の始まりに行うこと::そのまま描く => Ok(ControlFlow::Continue(メインのウインドウの作り直し::作り直していない)),
@@ -48,22 +48,22 @@ impl UIだけの描画のウインドウの側<'_> {
         装置: &GPUの装置,
         描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
         ui描画: &UI描画データ,
-    ) -> Result<Option<UI単独描画ウインドウ>, レンダラーError> {
+    ) -> Result<Option<UIだけを描くウインドウ>, レンダラーError> {
         self.ウインドウの描画先の表.try_メインの画像を取得してuiを組む(装置, self.uiリソース, 描画完了を待ち終えたスロット, ui描画)
     }
 
     /// メインでないウインドウごとに描画を始め、提示画像を取得し、UIを組み立てる。飛ばしたウインドウは並びに入れない。
     /// 返す並びは作業領域から渡されたものであり、提示した後に`set使い終えたlist`で書き戻す。失敗したフレームでは書き戻さずに捨てる。
-    pub(in crate::renderer) fn try_uiだけを描くメインでないウインドウを取得してuiを組む(
+    pub(in crate::renderer) fn try_メインでないウインドウの画像を取得してuiを組む(
         &mut self,
         装置: &GPUの装置,
         描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット,
         メインでないウインドウlist: &[UIだけを描くメインでないウインドウ<'_>],
-    ) -> Result<Vec<UI単独描画ウインドウ>, レンダラーError> {
-        let mut ui単独描画ウインドウlist = self.作業領域.take_ui単独描画ウインドウlist();
+    ) -> Result<Vec<UIだけを描くウインドウ>, レンダラーError> {
+        let mut uiだけを描くウインドウlist = self.作業領域.take_uiだけを描くウインドウlist();
         self.ウインドウの描画先の表
-            .try_uiだけを描くメインでないウインドウを取得してuiを組む(装置, self.uiリソース, 描画完了を待ち終えたスロット, メインでないウインドウlist, &mut ui単独描画ウインドウlist)?;
-        Ok(ui単独描画ウインドウlist)
+            .try_メインでないウインドウの画像を取得してuiを組む(装置, self.uiリソース, 描画完了を待ち終えたスロット, メインでないウインドウlist, &mut uiだけを描くウインドウlist)?;
+        Ok(uiだけを描くウインドウlist)
     }
 
     /// 送信と提示へ渡す提示する画像を積む空の並びを、作業領域から渡す。
@@ -72,7 +72,7 @@ impl UIだけの描画のウインドウの側<'_> {
     }
 
     /// 提示し終えたメインでないウインドウの並びと提示する画像の並びを、作業領域へ書き戻す。
-    pub(in crate::renderer) fn set使い終えたlist(&mut self, ui単独描画ウインドウlist: Vec<UI単独描画ウインドウ>, 提示する画像list: Vec<提示する画像>) {
-        self.作業領域.set使い終えたlist(ui単独描画ウインドウlist, 提示する画像list);
+    pub(in crate::renderer) fn set使い終えたlist(&mut self, uiだけを描くウインドウlist: Vec<UIだけを描くウインドウ>, 提示する画像list: Vec<提示する画像>) {
+        self.作業領域.set使い終えたlist(uiだけを描くウインドウlist, 提示する画像list);
     }
 }

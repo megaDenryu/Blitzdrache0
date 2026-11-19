@@ -31,16 +31,16 @@ mod 道路のパネルの表示内容def;
 mod 道路のパネルの部品;
 #[path = "道路の編集/道路の三角形def.rs"]
 mod 道路の三角形def;
-#[path = "道路の編集/道路の操作の種類def.rs"]
-mod 道路の操作の種類def;
+#[path = "道路の編集/道路の操作kinddef.rs"]
+mod 道路の操作kinddef;
 #[path = "道路の編集/道路の編集def.rs"]
 mod 道路の編集def;
 #[path = "道路の編集/道路の道具の名乗りdef.rs"]
 mod 道路の道具の名乗りdef;
 #[path = "道路の編集/道路の選択def.rs"]
 mod 道路の選択def;
-#[path = "道路の編集/道路を放した結果def.rs"]
-mod 道路を放した結果def;
+#[path = "道路の編集/道路を放したresultdef.rs"]
+mod 道路を放したresultdef;
 #[path = "道路の編集/道路を置くチャンクdef.rs"]
 mod 道路を置くチャンクdef;
 #[path = "道路の編集/道路点の目印def.rs"]
@@ -58,10 +58,10 @@ pub use 道路のパネルが求める操作def::道路のパネルが求める�
 pub use 道路のパネルの変更def::道路のパネルの変更;
 pub use 道路のパネルの表示内容def::道路のパネルの表示内容;
 pub use 道路の三角形def::道路の三角形;
-pub use 道路の操作の種類def::道路の操作の種類;
+pub use 道路の操作kinddef::道路の操作Kind;
 pub use 道路の編集def::道路の編集;
 pub use 道路の道具の名乗りdef::{道作成の名乗り, 道編集の名乗り};
 pub use 道路の選択def::{道路の選択, 道路点の指定};
-pub use 道路を放した結果def::{編集中のチャンクの上でだけ操作できる, 道路を放したResult};
+pub use 道路を放したresultdef::{編集中のチャンクの上でだけ操作できる, 道路を放したResult};
 pub use 道路を置くチャンクdef::道路を置くチャンク;
 pub use 道路点の目印def::{目印の見た目, 道路点の目印};

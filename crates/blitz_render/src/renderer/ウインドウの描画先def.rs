@@ -21,7 +21,7 @@ use crate::vulkan::readback::読み戻し対象;
 use crate::vulkan::surface::ウィンドウに結び付く描画面;
 use crate::vulkan::sync::{フレームスロット添字, 取得同期, 描画完了を待ち終えたスロット};
 use crate::vulkan::ui::{UIジオメトリバッファ, UIリソース};
-use crate::フレーム描画入力def::並べる視点ごとの入力;
+use crate::フレーム描画入力def::型を消した視点ごとの入力;
 use crate::フレーム構成def::フレーム構成;
 use crate::描画結果def::見送り理由;
 use crate::提示の方式def::提示の方式;
@@ -72,7 +72,7 @@ impl ウインドウの描画先 {
 
     /// 1フレームの描画で、このウインドウの1つの視点のシーンを描く矩形を、提示の寸法とフレーム構成で確定する。提示画像に収まらなければ見送り理由を返す。
     pub(in crate::renderer) fn try_視点のシーンを描く矩形を確定する(
-        &mut self, 視点: &並べる視点ごとの入力<'_>, フレーム構成: &フレーム構成
+        &mut self, 視点: &型を消した視点ごとの入力<'_>, フレーム構成: &フレーム構成
     ) -> Result<ControlFlow<見送り理由, シーンを描く矩形>, レンダラーError> {
         let 確定の結末 = 視点.寸法を決めたシーンを描く場所().try_矩形を確定する(self.寸法(), フレーム構成)?;
         self.提示.try_onシーンを描く矩形の確定(確定の結末)

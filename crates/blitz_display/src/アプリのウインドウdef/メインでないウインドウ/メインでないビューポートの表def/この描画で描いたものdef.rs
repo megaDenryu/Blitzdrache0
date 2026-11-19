@@ -2,7 +2,7 @@
 //! 描いた順と図形は画面の実行のたびに始め直し、egui が1回の描画で画面を複数回実行したとき最後の実行の分だけを残す。テクスチャの差分は、どの実行の分も egui が1度しか渡さないため、取り出すまで溜める。
 //! テクスチャの差分は実行の点あたり画素数と組で残す。同じ倍率のグリフアトラスを共有し、異なる倍率のアトラスを上書きしないためである。
 
-use crate::アプリのウインドウdef::ui描画::{実行のテクスチャの差分, 点あたり画素数};
+use crate::アプリのウインドウdef::ui描画::{UI実行のテクスチャ差分, 点あたり画素数};
 
 /// 入れ子の描画の図形とは、即時のビューポートの1回の実行が描いた図形と、その実行の点あたり画素数の組のことである。
 pub(in crate::アプリのウインドウdef) struct 入れ子の描画の図形 {
@@ -15,7 +15,7 @@ pub(in crate::アプリのウインドウdef) struct 入れ子の描画の図形
 pub(super) struct この描画で描いたもの {
     描いた順: Vec<egui::ViewportId>,
     図形map: egui::ViewportIdMap<入れ子の描画の図形>,
-    テクスチャの差分list: Vec<実行のテクスチャの差分>,
+    テクスチャの差分list: Vec<UI実行のテクスチャ差分>,
 }
 
 impl この描画で描いたもの {
@@ -34,7 +34,7 @@ impl この描画で描いたもの {
         self.描いた順.contains(&識別子)
     }
 
-    pub(super) fn テクスチャの差分を足す(&mut self, 差分: 実行のテクスチャの差分) {
+    pub(super) fn テクスチャの差分を足す(&mut self, 差分: UI実行のテクスチャ差分) {
         self.テクスチャの差分list.push(差分);
     }
 
@@ -42,7 +42,7 @@ impl この描画で描いたもの {
         self.図形map.insert(識別子, 図形);
     }
 
-    pub(super) fn takeテクスチャの差分list(&mut self) -> Vec<実行のテクスチャの差分> {
+    pub(super) fn takeテクスチャの差分list(&mut self) -> Vec<UI実行のテクスチャ差分> {
         std::mem::take(&mut self.テクスチャの差分list)
     }
 

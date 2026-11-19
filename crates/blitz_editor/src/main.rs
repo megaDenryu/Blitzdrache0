@@ -13,8 +13,8 @@
 #![forbid(unsafe_code)]
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-#[path = "osの既定の画面で開く.rs"]
-mod osの既定の画面で開く;
+#[path = "osの既定のアプリで開く.rs"]
+mod osの既定のアプリで開く;
 #[path = "ブリッツランチャーdef.rs"]
 mod ブリッツランチャーdef;
 
@@ -37,14 +37,14 @@ mod アプリのウインドウの作り方def;
 mod イベントループの受け手def;
 #[path = "エディターdef.rs"]
 mod エディターdef;
+#[path = "エディターのイベントループへ送る出来事def.rs"]
+mod エディターのイベントループへ送る出来事def;
 #[path = "エディターのウィンドウdef.rs"]
 mod エディターのウィンドウdef;
 #[path = "エディターの停止エラーdef.rs"]
 mod エディターの停止エラーdef;
 #[path = "エディターの利用者ごとの設定def.rs"]
 mod エディターの利用者ごとの設定def;
-#[path = "エディターの利用者の出来事def.rs"]
-mod エディターの利用者の出来事def;
 #[path = "エディターの動作の種類def.rs"]
 mod エディターの動作の種類def;
 #[path = "エディターの実行.rs"]
@@ -144,8 +144,8 @@ mod 起動の指定def;
 mod 連絡先のファイルdef;
 #[path = "配置情報と散布の表示.rs"]
 mod 配置情報と散布の表示;
-#[path = "閉じた後の終わり方def.rs"]
-mod 閉じた後の終わり方def;
+#[path = "閉じたエディターの終わり方def.rs"]
+mod 閉じたエディターの終わり方def;
 #[path = "閉じられたときの扱いdef.rs"]
 mod 閉じられたときの扱いdef;
 

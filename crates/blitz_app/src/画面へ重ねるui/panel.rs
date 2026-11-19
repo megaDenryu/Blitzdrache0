@@ -23,10 +23,10 @@ pub(super) fn render開発パネル(ctx: &egui::Context, 統計: &開発UI統計
         ui.label(format!("GPU合計: {gpu合計:.4} ms"));
         ui.label(format!("validation issues: {}", 統計.検証件数));
         ui.separator();
-        露出のスライダーを置く(ui, 設定.露出を借りる());
+        露出のスライダーを置く(ui, 設定.露出mut());
         // アニメーションクリップ2本のブレンド係数(判断45)。スキン無しシーンでは効果を持たない。
         let ブレンドの範囲 = アニメーションのブレンド係数::スライダーの範囲();
-        ui.add(egui::Slider::new(設定.ブレンドを借りる().スライダーへ貸す(), ブレンドの範囲).text("blend"));
+        ui.add(egui::Slider::new(設定.ブレンドmut().スライダーへ貸す(), ブレンドの範囲).text("blend"));
         ui.separator();
         ui.label("GPU time per pass (moving average):");
         if 統計.パス別gpu時間.is_empty() {

@@ -181,14 +181,14 @@ mod 道具の識別子def;
 mod 道具へ渡す操作def;
 #[path = "選んでいるものの操作def.rs"]
 mod 選んでいるものの操作def;
-pub use エディターの操作の一覧::道具のボタンの説明;
+pub use エディターの操作の一覧::道具のボタンの宣言;
 #[path = "欄の上に重ねたものdef.rs"]
 mod 欄の上に重ねたものdef;
 #[path = "道具の操作の表示def.rs"]
 mod 道具の操作の表示def;
 pub use 道具の操作の表示def::道具の操作の表示;
 
-pub use web画面def::{Web画面の変更, Web画面の表示, Web配信が動いている様子, Web配信の動き, Web配信の待ち受け範囲, Web配信の操作, Web配信の設定};
+pub use web画面def::{Web画面の変更, Web画面の表示, Web配信の待ち受け範囲, Web配信の操作, Web配信の状態, Web配信の設定, Web配信中の情報};
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせ欄def::お知らせ欄;
 pub use ウィンドウの題名def::ウィンドウの題名;

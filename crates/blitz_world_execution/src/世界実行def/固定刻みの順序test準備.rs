@@ -10,7 +10,7 @@ use super::世界実行の入口;
 use super::呼ばれた処理def::呼ばれた処理の記録;
 use super::順序を確かめるテスト用のゲームdef::順序を確かめるテスト用のゲーム;
 use crate::ゲーム操作の適用::ゲーム操作の適用の方式;
-use crate::操作入力の配り::刻みごとの操作入力;
+use crate::操作入力の分配::刻みごとの操作入力;
 use crate::時間def::固定刻みの番号;
 
 pub(super) use super::呼ばれた処理def::{テスト用の周期Kind, 呼ばれた処理};

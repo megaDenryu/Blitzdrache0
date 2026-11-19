@@ -22,8 +22,8 @@ mod 升目をたどる光線の交差def;
 pub(crate) mod 整数への切り捨て;
 #[path = "地面の三角形def/焼いた地面の格子def.rs"]
 mod 焼いた地面の格子def;
-#[path = "地面の三角形def/軸の座標の並びdef.rs"]
-mod 軸の座標の並びdef;
+#[path = "地面の三角形def/軸の座標listdef.rs"]
+mod 軸の座標listdef;
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_design::{MValueObject, M不変Data};

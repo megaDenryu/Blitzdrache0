@@ -27,7 +27,7 @@ impl 判定範囲の組 {
         let ビュー射影 = 視点.カメラ相対ビュー射影();
         let カメラ大域原点 = 視点.カメラ大域原点();
         // 基準原点をカメラ相対へ狭める境界と同じ失敗であるため、同じ破れを2つの型で表さず描画側の型付きエラーで表す。
-        let 多段 = ライティング.try_calc視点の多段(視点.描画視点を見る()).map_err(blitz_render::レンダラーError::from)?;
+        let 多段 = ライティング.try_calc視点の多段(視点.描画視点()).map_err(blitz_render::レンダラーError::from)?;
         let mut 距離区分ごとの行列 = Vec::with_capacity(距離区分数);
         for 番号 in 距離区分番号::全距離区分() {
             let ライトビュー射影 = 多段.try_距離区分のライトビュー射影(番号, カメラ大域原点).map_err(blitz_render::レンダラーError::カメラ相対変換失敗)?;

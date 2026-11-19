@@ -4,7 +4,7 @@ use crate::dllに属する値def::DLLに属する値;
 use crate::dllの世界実行def::DLLの世界実行;
 use crate::dllの持ち主def::DLLの持ち主;
 use crate::ゲームのDLLの操作Error;
-use crate::ビルドの記録の識別def::ビルドの記録の識別;
+use crate::ビルドの記録の識別値def::ビルドの記録の識別値;
 use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
 use blitz_dev_build_record::開発中のビルド出力先のパス;
 use blitz_file::絶対ファイルパス;
@@ -14,7 +14,7 @@ use blitz_world_execution::ホストが使う名前::{ゲームのDLLの入口, 
 pub struct 読み込んだゲームのDLL {
     入口: DLLに属する値<Box<dyn ゲームのDLLの入口>>,
     選択肢list: 再生の選択肢List,
-    記録の識別: ビルドの記録の識別,
+    記録の識別: ビルドの記録の識別値,
 }
 
 impl 読み込んだゲームのDLL {
@@ -35,8 +35,8 @@ impl 読み込んだゲームのDLL {
         &self.選択肢list
     }
 
-    /// 読み込むときにファイルを照合した、出力先のビルドの記録の識別。後で `ビルドの記録の識別::try_from出力先` で読み直した識別と比べ、出力先が組み直されたかを確かめる。
-    pub fn ビルドの記録の識別(&self) -> &ビルドの記録の識別 {
+    /// 読み込むときにファイルを照合した、出力先のビルドの記録の識別値。後で `ビルドの記録の識別値::try_from出力先` で読み直した識別と比べ、出力先が組み直されたかを確かめる。
+    pub fn ビルドの記録の識別(&self) -> &ビルドの記録の識別値 {
         &self.記録の識別
     }
 

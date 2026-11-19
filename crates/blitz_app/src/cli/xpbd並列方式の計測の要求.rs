@@ -53,8 +53,8 @@ fn try_指定を読む(引数一覧: &[String]) -> Result<XPBD並列方式計測
     let mut 残り = 引数一覧.iter();
     while let Some(語) = 残り.next() {
         match 語.as_str() {
-            方式の引数名 => 方式 = Some(try_方式を読む(try_値を求める(方式の引数名, 残り.next())?)?),
-            グラフの引数名 => グラフ = Some(try_グラフを読む(try_値を求める(グラフの引数名, 残り.next())?)?),
+            方式の引数名 => 方式 = Some(try_方式を読む(try_値を受け取る(方式の引数名, 残り.next())?)?),
+            グラフの引数名 => グラフ = Some(try_グラフを読む(try_値を受け取る(グラフの引数名, 残り.next())?)?),
             反復回数の引数名 => 反復回数 = try_数を読む(反復回数の引数名, 残り.next())?,
             刻み数の引数名 => 刻み数 = try_数を読む(刻み数の引数名, 残り.next())?,
             点の数の引数名 => 点の数 = try_数を読む(点の数の引数名, 残り.next())?,
@@ -90,7 +90,7 @@ fn try_グラフを読む(語: &str) -> Result<XPBD計測のグラフKind, 検�
 }
 
 fn try_数を読む(引数名: &'static str, 語: Option<&String>) -> Result<u32, 検収の指定の解析Error> {
-    let 語 = try_値を求める(引数名, 語)?;
+    let 語 = try_値を受け取る(引数名, 語)?;
     let 値: u32 = 語.parse().map_err(|_| 検収の指定の解析Error::XPBD並列方式計測の指定不正(format!("{引数名}の値を数として読めない({語})")))?;
     if 値 == 0 {
         return Err(検収の指定の解析Error::XPBD並列方式計測の指定不正(format!("{引数名}は1以上である")));
@@ -98,6 +98,6 @@ fn try_数を読む(引数名: &'static str, 語: Option<&String>) -> Result<u32
     Ok(値)
 }
 
-fn try_値を求める<'語>(引数名: &'static str, 語: Option<&'語 String>) -> Result<&'語 str, 検収の指定の解析Error> {
+fn try_値を受け取る<'語>(引数名: &'static str, 語: Option<&'語 String>) -> Result<&'語 str, 検収の指定の解析Error> {
     語.map(String::as_str).ok_or_else(|| 検収の指定の解析Error::XPBD並列方式計測の指定不正(format!("{引数名}の次に値が無い")))
 }

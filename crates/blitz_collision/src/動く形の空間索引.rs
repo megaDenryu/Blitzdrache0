@@ -59,8 +59,8 @@ mod 動く形の木の走査のスタックdef;
 mod 対の問い合わせ;
 #[path = "動く形の空間索引/根の取り替えの要否def.rs"]
 mod 根の取り替えの要否def;
-#[path = "動く形の空間索引/箱の更新で木を組み替えたかdef.rs"]
-mod 箱の更新で木を組み替えたかdef;
+#[path = "動く形の空間索引/箱の更新時の木の扱いkinddef.rs"]
+mod 箱の更新時の木の扱いkinddef;
 #[path = "動く形の空間索引/箱の端の確認.rs"]
 mod 箱の端の確認;
 #[path = "動く形の空間索引/索引の問い合わせ.rs"]
@@ -73,4 +73,4 @@ pub use identifier::動く形の識別子;
 pub use index::動く形の空間索引;
 pub use margin::箱に持たせるゆとりの幅;
 pub use pair::重なりうる形の対;
-pub use 箱の更新で木を組み替えたかdef::箱の更新で木を組み替えたか;
+pub use 箱の更新時の木の扱いkinddef::箱の更新時の木の扱いKind;

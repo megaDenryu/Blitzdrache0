@@ -20,7 +20,7 @@ static const uint clusterLightsPerCellCapacity = 64;
 static const uint clusterAssignmentThreadsPerGroup = 64;
 
 // 映し方は、パイプラインを作るときに特殊化定数で受ける。ヘッダの映し方の番号は画素段が読み、この選別は読まない。変種ごとに錐台と直方体の分かれ道が畳まれる。
-// 定数の番号はCPU側の`crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs`の`映し方の特殊化定数の番号`と同じであり、一致はその子の試験が突き合わせる。
+// 定数の番号はCPU側の`crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs`の`映し方の特殊化定数の番号`と同じであり、一致はその子の試験が突き合わせる。
 [vk::constant_id(0)]
 const uint clusterAssignmentProjection = clusterPerspectiveProjection;
 

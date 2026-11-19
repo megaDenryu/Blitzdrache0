@@ -7,11 +7,11 @@ use std::mem;
 use std::sync::Arc;
 
 pub(crate) fn try_本文へコピーして捨てる(中身: Box<dyn Any + Send>, 持ち主: &Arc<DLLの持ち主>) -> Result<String, ゲームのDLLの操作Error> {
-    let 本文 = to所有する本文(中身.as_ref());
+    let 本文 = to本文の文字列(中身.as_ref());
     match dllの操作::try_値を捨てる(中身) {
         Ok(()) => Ok(本文),
         Err(後始末のpanic) => {
-            let 後始末の本文 = to所有する本文(後始末のpanic.as_ref());
+            let 後始末の本文 = to本文の文字列(後始末のpanic.as_ref());
             持ち主.外さずに残す(&後始末の本文);
             mem::forget(後始末のpanic);
             Err(ゲームのDLLの操作Error::後始末のpanic {
@@ -21,7 +21,7 @@ pub(crate) fn try_本文へコピーして捨てる(中身: Box<dyn Any + Send>,
     }
 }
 
-pub(crate) fn to所有する本文(中身: &(dyn Any + Send)) -> String {
+pub(crate) fn to本文の文字列(中身: &(dyn Any + Send)) -> String {
     if let Some(本文) = 中身.downcast_ref::<String>() {
         本文.clone()
     } else if let Some(本文) = 中身.downcast_ref::<&str>() {

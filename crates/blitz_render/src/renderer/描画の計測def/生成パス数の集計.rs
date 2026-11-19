@@ -13,12 +13,12 @@ pub use atmosphere::大気のベイク済み画像生成パス数の記録;
 pub use 間接照明の生成パス数::間接照明生成パス数の記録;
 
 /// 2つの記録の束。
-pub(in crate::renderer) struct 生成パス数の記録一式 {
+pub(in crate::renderer) struct 生成パス数の集計の組 {
     pub(super) 大気のベイク済み画像: 大気のベイク済み画像生成パス数の記録,
     pub(super) 間接照明: 間接照明生成パス数の記録,
 }
 
-impl 生成パス数の記録一式 {
+impl 生成パス数の集計の組 {
     pub(super) fn new() -> Self {
         Self {
             大気のベイク済み画像: 大気のベイク済み画像生成パス数の記録::new(),

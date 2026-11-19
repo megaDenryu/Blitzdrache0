@@ -9,11 +9,11 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::大気のベイク済み画像の資源::ベイク済み画像の読み戻しバッファ::ベイク済み画像の読み戻しバッファ;
 
-pub(super) struct 受け皿一式 {
+pub(super) struct 読み戻しの受け皿の組 {
     バッファ一覧: [ベイク済み画像の読み戻しバッファ; 4],
 }
 
-impl 受け皿一式 {
+impl 読み戻しの受け皿の組 {
     pub(super) fn try_確保する(確保係: &GPU資源の確保係<'_>, テクセル数一覧: [usize; 4]) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let mut 作った: Vec<ベイク済み画像の読み戻しバッファ> = Vec::with_capacity(テクセル数一覧.len());

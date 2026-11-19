@@ -5,7 +5,7 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::vulkan::allocator::{専用メモリ付きバッファ, 巻き戻せる確保の台帳};
+use crate::vulkan::allocator::{専用メモリ付きバッファ, 確保を巻き戻せる台帳};
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::布素材def::布素材;
 
@@ -20,7 +20,7 @@ pub(super) struct 目標拘束のバッファ {
 }
 
 impl 目標拘束のバッファ {
-    pub(super) fn try_new(台帳: &mut 巻き戻せる確保の台帳<'_, '_>, 転送係: ステージング経由の転送係<'_>, 素材: &布素材, ストレージ: vk::BufferUsageFlags) -> Result<Self, レンダラーError> {
+    pub(super) fn try_new(台帳: &mut 確保を巻き戻せる台帳<'_, '_>, 転送係: ステージング経由の転送係<'_>, 素材: &布素材, ストレージ: vk::BufferUsageFlags) -> Result<Self, レンダラーError> {
         let 引数 = 台帳.try_積む(転送係.try_データからデバイスローカルバッファを確保する(&ダミーで埋める(素材.目標拘束.引数バイト列(), 目標拘束1件のダミーのバイト数), ストレージ))?;
         let 目標位置 = 台帳.try_積む(転送係.try_データからデバイスローカルバッファを確保する(&ダミーで埋める(素材.目標拘束.目標位置の初期バイト列(), 目標位置1件のダミーのバイト数), ストレージ))?;
         let mut 更新対応バイト列 = Vec::with_capacity(素材.目標拘束.更新対応list().len() * 更新対応1件のバイト数);

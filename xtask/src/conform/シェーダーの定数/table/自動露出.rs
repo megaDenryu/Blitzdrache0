@@ -97,7 +97,7 @@ pub(super) const 定数一覧: [定数の組; 13] = [
     },
     定数の組 {
         正本パス: "crates/blitz_engine/src/自動露出/hdr画素.rs",
-        正本の前置き: "pub(super) const 数える覆いの割合の下限: f32 = ",
+        正本の前置き: "pub(super) const 集計対象の覆いの割合の下限: f32 = ",
         コピーのパス: "shaders/auto_exposure_histogram.slang",
         コピーの前置き: "static const float countedCoverageLowerBound = ",
     },

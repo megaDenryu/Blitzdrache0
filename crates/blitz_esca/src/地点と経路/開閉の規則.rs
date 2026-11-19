@@ -12,7 +12,7 @@ use blitz_design::{MStateMachineReadOnlyInput, MValueObject, M不変Data};
 
 use super::地図::地点と経路のグラフ;
 use super::封鎖できる経路::封鎖できる経路の識別子;
-use super::指定の失敗::経路の指定Error;
+use super::指定error::経路の指定Error;
 use super::空間制約::区域の空間制約;
 use super::開閉の予定::経路の開閉;
 use super::開閉の命令::経路の開閉Command;
