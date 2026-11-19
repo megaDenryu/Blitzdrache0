@@ -17,7 +17,7 @@ impl M不変Data for 保存先の一覧の返事 {}
 impl MValueObject for 保存先の一覧の返事 {}
 
 impl 保存先の一覧の返事 {
-    pub(crate) fn from道具ごとと読めずに飛ばした項目の数(道具ごと: Vec<道具の保存先List>, 読めずに飛ばした項目の数: usize) -> Self {
+    pub(crate) fn from道具ごとの保存先listと読めずに飛ばした項目の数(道具ごと: Vec<道具の保存先List>, 読めずに飛ばした項目の数: usize) -> Self {
         Self {
             道具ごと, 読めずに飛ばした項目の数
         }
