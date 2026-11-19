@@ -13,7 +13,7 @@ mod error;
 use blitz_asset_compiler::{ソースルート, 台帳に載る建物, 建物の格子の台帳, 建物の格子置き場, 建物外形カタログのファイル, 建物外形カタログの組み立て係};
 
 use crate::resource::{建物の格子, 建物の格子の一覧項目, 建物外形カタログ, 建物定義ID};
-use crate::プロジェクトのルート::プロジェクトフォルダー;
+use crate::プロジェクトフォルダーdef::プロジェクトフォルダー;
 
 pub use error::建物の格子の保存Error;
 

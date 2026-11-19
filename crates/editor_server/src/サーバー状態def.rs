@@ -11,7 +11,7 @@ use blitz_file::絶対ディレクトリパス;
 
 use crate::resource::建物外形カタログ;
 use crate::storage::ファイル保管庫;
-use crate::プロジェクトのルート::プロジェクトフォルダー;
+use crate::プロジェクトフォルダーdef::プロジェクトフォルダー;
 use crate::プロジェクト情報の契約::プロジェクト情報応答;
 use crate::リポジトリのルート::リポジトリルート;
 use crate::失敗の応答::失敗応答を組み立てる;
