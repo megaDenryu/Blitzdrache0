@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「ギズモ」の5・6。
 
 use blitz_chunk_editing_core::{世界のファイル, 世界のファイルCommand, 選んでいる配置情報のTransform, 配置情報のコマンドの生成Error};
-use blitz_chunk_editing_view::ギズモで動かせる選んでいる配置情報のTransform;
+use blitz_chunk_editing_view::ギズモで操作できる選んでいる配置情報のTransform;
 use blitz_editor_view::{ギズモの取っ手, ギズモの図形, ギズモの操作開始状態, シーンビューの番号, 視線の光線};
 
 /// ギズモのドラッグとは、つかんだシーンビューの番号と、ギズモの操作開始状態と、つかんだ時点のTransformと、動かした今のTransformの組のことである。
