@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の変更, 欄の数値};
 
-use crate::配置情報::欄の値の単位の値への変換def::欄の値から単位の値への変換;
+use crate::配置情報::欄の値から単位の値への変換def::欄の値から単位の値への変換;
 use crate::{座標軸, 配置情報の値の生成Error, 配置情報の大きさ, 配置情報の既定の欄, 配置情報の欄の適用Error};
 
 /// 軸ごとの大きさとは、x・y・z の軸ごとの、正の有限の倍率の組のことである。
