@@ -4,12 +4,16 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の数値, 欄の見出し, 欄の選択肢};
+use blitz_math::メートル;
 use blitz_model_editing_core::{グループの名前, 単独の操作, 当て先の選び方, 層の識別子, 面取りの設定};
 
 use crate::形の層の欄def::形の層の欄;
 use crate::欄の値の変換::{try_to当て先の選び方, try_to長さ};
 use crate::欄の確定errordef::欄の確定Error;
 use crate::当て先の表記::当て先の表記;
+
+/// 面取りの初めの幅。上部ツールバーの「面取りの層を足す」が足す層の幅と、手作業の箱の「面取りの幅」の欄の初めの値が、同じこの値を使う。コアの `面取りの設定::try_from幅` を通る。
+pub(crate) const 面取りの初めの幅: メートル = メートル::new(0.02);
 
 /// 面取りの項目とは、単独の面取りの層の欄1つ分の区別(幅・当て先)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

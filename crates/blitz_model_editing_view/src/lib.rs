@@ -83,6 +83,10 @@ mod 選ぶ要素の欄の材料def;
 mod 鏡に映す欄def;
 #[path = "面取りの欄def.rs"]
 mod 面取りの欄def;
+#[path = "手作業の箱の欄の材料def.rs"]
+mod 手作業の箱の欄の材料def;
+#[path = "必要な選んでいる要素def.rs"]
+mod 必要な選んでいる要素def;
 #[path = "拾った要素def.rs"]
 mod 拾った要素def;
 #[path = "面の扇の分け方.rs"]
