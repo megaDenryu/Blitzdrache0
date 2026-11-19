@@ -11,7 +11,7 @@ use crate::renderer::一フレームの描画::描くウインドウdef::この�
 use crate::renderer::一フレームの描画::描くウインドウdef::描く視点;
 use crate::renderer::借りた視点ごとの描画資源格納先def::借りた視点ごとの描画資源格納先;
 use crate::renderer::視点ごとの描画資源の表def::描き方ごとの確かめた位置;
-use crate::フレーム描画入力def::並べる視点ごとの入力;
+use crate::フレーム描画入力def::型を消した視点ごとの入力;
 use crate::フレーム構成def::フレーム構成;
 use crate::描画結果def::見送り理由;
 
@@ -36,7 +36,7 @@ impl<'a, '視点> 視点の矩形の確定の材料<'a, '視点> {
     pub(in crate::renderer) fn try_ウインドウの視点ごとに矩形を確定する(
         &mut self,
         描画先: &mut ウインドウの描画先,
-        視点の並び: &[並べる視点ごとの入力<'_>],
+        視点の並び: &[型を消した視点ごとの入力<'_>],
         位置一覧: &[描き方ごとの確かめた位置],
         描く視点一覧: &mut Vec<描く視点>,
     ) -> Result<ControlFlow<見送り理由>, レンダラーError> {

@@ -7,14 +7,14 @@ use ash::vk;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::frame::布の工程のパイプライン;
-use crate::布シェーダーdef::{布の工程, 布の工程ごと, 布シェーダー};
+use crate::布シェーダーdef::{布の工程, 布の工程ごとの値, 布シェーダー};
 
 /// 拘束の区間(開始・本数・乗数の開始)をプッシュ定数で運ぶバイト数。距離拘束と目標拘束のシェーダーは先頭の2語だけを読む。
 pub(super) const プッシュ定数のバイト数: u32 = 12;
 
 pub(super) struct 布パイプライン群 {
     レイアウト: vk::PipelineLayout,
-    工程ごと: 布の工程ごと<vk::Pipeline>,
+    工程ごと: 布の工程ごとの値<vk::Pipeline>,
 }
 
 impl 布パイプライン群 {
@@ -47,7 +47,7 @@ pub(super) fn try_布パイプライン群を生成する(
 
     // 生成済みは途中で失敗したときに片付けるハンドルであり、工程の並び(`布の工程::全部`)の順に積む。
     let mut 生成済み: Vec<vk::Pipeline> = Vec::with_capacity(布の工程::全部.len());
-    let 結果 = 布の工程ごと::try_from各工程(|工程| -> Result<vk::Pipeline, レンダラーError> {
+    let 結果 = 布の工程ごとの値::try_from各工程(|工程| -> Result<vk::Pipeline, レンダラーError> {
         let handle = 確保係.try_コンピュートパイプラインを生成する(レイアウト, シェーダー.工程.工程の(工程).コード(), 工程.エントリ名())?;
         生成済み.push(handle);
         Ok(handle)

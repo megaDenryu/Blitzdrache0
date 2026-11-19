@@ -3,7 +3,7 @@
 //! 欄がUIだけを描く選択肢へ落ちたフレームや、残しておいた3Dの絵を使ったフレームは、4つの3Dを描き直す費用を含まない。そのフレームを合格側へ数えないために、測る各フレームで確かめる。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_render::視点の3Dの絵の結末;
+use blitz_render::視点の3Dの絵の結果;
 
 use crate::この描画のウインドウdef::矩形へ描くシーンビュー;
 use crate::シーンビューdef::シーンを描いた報告;
@@ -22,9 +22,9 @@ impl MValueObject for シーンビューの描き直し {}
 
 impl シーンビューの描き直し {
     /// 矩形へ描いたシーンビューごとの3Dの絵の結末の並びから決める。
-    pub(super) fn from矩形ごとの結末(結末の並び: impl IntoIterator<Item = 視点の3Dの絵の結末>) -> Self {
+    pub(super) fn from矩形ごとの結末(結末の並び: impl IntoIterator<Item = 視点の3Dの絵の結果>) -> Self {
         let (矩形へ描いた数, 描き直した数) = 結末の並び.into_iter().fold((0usize, 0usize), |(描いた, 描き直した), 結末| {
-            (描いた.saturating_add(1), 描き直した.saturating_add(usize::from(結末 == 視点の3Dの絵の結末::描き直した)))
+            (描いた.saturating_add(1), 描き直した.saturating_add(usize::from(結末 == 視点の3Dの絵の結果::描き直した)))
         });
         let 要る数 = 計測する見本.置くシーンビューの数();
         if 矩形へ描いた数 == 要る数 && 描き直した数 == 要る数 {
