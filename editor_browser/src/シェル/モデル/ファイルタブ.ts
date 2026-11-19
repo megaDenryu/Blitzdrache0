@@ -2,7 +2,7 @@ import type { 基準, 道具の種類の名前, 編集ファイルの取得の�
 import type { 型を消した道具のページ } from '../道具のページの契約/index.ts'
 import type { ファイルタブの表示 } from './ファイルタブの表示.ts'
 import { type 映し待ちの結果, ページの映しの控え } from './ページの映しの控え.ts'
-import { 送信中の記録 } from './送信中の記録.ts'
+import { 送信中の追跡 } from './送信中の追跡.ts'
 import { 同じ編集ファイルか } from './同じ編集ファイルか.ts'
 
 export type ファイルタブの番号 = number
@@ -14,7 +14,7 @@ export type ファイルタブの番号 = number
 export class ファイルタブ {
     readonly 道具の種類: 道具の種類の名前
     // 窓口が送っている途中のコマンドの送信。保存・取り消し・やり直しは、これが全部終わってから送る。
-    readonly 送信中 = new 送信中の記録()
+    readonly 送信中 = new 送信中の追跡()
     private 基準の今: 基準
     private 保存済みかの今: boolean
     private 保存先の今: string
