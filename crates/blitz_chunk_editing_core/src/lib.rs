@@ -54,8 +54,8 @@ mod 押した時点のファイルdef;
 mod 押し当てた場所def;
 #[path = "散布の位置の計算.rs"]
 pub mod 散布の位置の計算;
-#[path = "書き換えた資源の種類def.rs"]
-mod 書き換えた資源の種類def;
+#[path = "書き換えた資源kinddef.rs"]
+mod 書き換えた資源kinddef;
 #[path = "筆の半径def.rs"]
 mod 筆の半径def;
 #[path = "筆の半径を変える向きdef.rs"]
@@ -104,7 +104,7 @@ pub use 建物::*;
 pub use 押し当てた場所def::押し当てた場所;
 pub use 押し当ての番号def::押し当ての番号;
 pub use 散布::*;
-pub use 書き換えた資源の種類def::書き換えた資源Kind;
+pub use 書き換えた資源kinddef::書き換えた資源Kind;
 pub use 筆の半径def::{筆の半径, 筆の半径の生成Error};
 pub use 筆の半径を変える向きdef::筆の半径を変える向き;
 pub use 造成::*;

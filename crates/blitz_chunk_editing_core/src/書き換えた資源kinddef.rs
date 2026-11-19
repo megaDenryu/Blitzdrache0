@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 書き換えた資源の種類とは、チャンク編集の変更の範囲が、世界のファイルのどの資源を書き換えたかの区別のことである。
+/// 書き換えた資源Kindとは、チャンク編集の変更の範囲が、世界のファイルのどの資源を書き換えたかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 書き換えた資源Kind {
     /// 世界の格子の高さを書き換えた。
