@@ -5,8 +5,8 @@
 
 #[path = "道路/チャンクの道路def.rs"]
 mod チャンクの道路def;
-#[path = "道路/チャンクの道路の一覧def.rs"]
-mod チャンクの道路の一覧def;
+#[path = "道路/チャンクの道路listdef.rs"]
+mod チャンクの道路listdef;
 #[path = "道路/世界の道路def.rs"]
 mod 世界の道路def;
 #[path = "道路/泥の焼き直しの前def.rs"]
@@ -39,7 +39,7 @@ mod 道路点の挿入先def;
 mod 道路点の番号def;
 
 pub use チャンクの道路def::チャンクの道路;
-pub use チャンクの道路の一覧def::チャンクの道路List;
+pub use チャンクの道路listdef::チャンクの道路List;
 pub use 世界の道路def::世界の道路;
 pub use 泥の焼き直しの前def::泥の焼き直しの前;
 pub use 確かめた道路のコマンドdef::確かめた道路のコマンド;

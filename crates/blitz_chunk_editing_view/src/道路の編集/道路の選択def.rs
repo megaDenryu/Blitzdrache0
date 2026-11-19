@@ -7,7 +7,7 @@
 use blitz_chunk_editing_core::道路::{チャンクの道路List, 道路の番号, 道路点の番号};
 use blitz_design::{MValueObject, M不変Data};
 
-/// 道路点の指定とは、チャンクの道路の一覧の中の1つの制御点を、道路の番号と道路点の番号で指す値のことである。
+/// 道路点の指定とは、チャンクの道路Listの中の1つの制御点を、道路の番号と道路点の番号で指す値のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 道路点の指定 {
     道路: 道路の番号,
