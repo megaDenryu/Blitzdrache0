@@ -77,8 +77,8 @@ mod 未保存の編集ファイルの保存の結果def;
 mod 編集ファイルの一覧の返事def;
 #[path = "編集ファイルの取得の返事def.rs"]
 mod 編集ファイルの取得の返事def;
-#[path = "編集ファイルの版の番号def.rs"]
-mod 編集ファイルの版の番号def;
+#[path = "編集ファイルの更新番号の値def.rs"]
+mod 編集ファイルの更新番号の値def;
 #[path = "要求の処理errordef.rs"]
 mod 要求の処理errordef;
 #[path = "要求の受け手def.rs"]
@@ -119,7 +119,7 @@ pub use 接続先のプロジェクトdef::接続先のプロジェクト;
 pub use 未保存の編集ファイルの保存の結果def::未保存の編集ファイルの保存の結果;
 pub use 編集ファイルの一覧の返事def::{編集ファイルの一覧の返事, 編集ファイルの一覧の項目};
 pub use 編集ファイルの取得の返事def::編集ファイルの取得の返事;
-pub use 編集ファイルの版の番号def::編集ファイルの版の番号;
+pub use 編集ファイルの更新番号の値def::編集ファイルの更新番号の値;
 pub use 要求の処理errordef::要求の処理Error;
 #[path = "要求の処理errorkinddef.rs"]
 mod 要求の処理errorkinddef;
