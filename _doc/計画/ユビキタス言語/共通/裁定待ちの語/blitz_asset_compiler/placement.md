@@ -7,4 +7,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 地表への置き方Kind(型の名前)・置き方(フィールドの名前。旧称: 地表への据え方・据え方) | 資産・ストリーミング | 地表への置き方Kindとは、個体を地表に対してどう置くか(垂直に立てる・地表法線へ倒す)を数え上げた列挙のことである。置き方とは、散布の指定と配置様式が持つ、地表への置き方Kindのフィールドのことである | `crates/blitz_asset_compiler/src/placement/地面の好み.rs`・`crates/blitz_asset_compiler/src/placement/密度場の散布の指定.rs`・`crates/blitz_asset_compiler/src/placement/archetype_placement.rs` | 旧称が非推奨語「据」を含むため、`_doc/設計/PR246の改名の対応表.md` 2.1 の意味の記号 D(物を空間のある位置へ置く)の語「置く」へ改めた。種類を数え上げた列挙の末尾を `Kind` にそろえた | x | 変えない |
+| 地表への置き方Kind(型の名前)・置き方(フィールドの名前。旧称: 地表への据え方・据え方) | 資産・ストリーミング | 地表への置き方Kindとは、個体を地表に対してどう置くか(垂直に立てる・地表法線へ倒す)を数え上げた列挙のことである。置き方とは、散布の指定と配置様式が持つ、地表への置き方Kindのフィールドのことである | `crates/blitz_asset_compiler/src/placement/地面の好み.rs`・`crates/blitz_asset_compiler/src/placement/密度場の散布の指定.rs`・`crates/blitz_asset_compiler/src/placement/archetype_placement.rs` | 旧称が非推奨語「据」を含むため、`_doc/設計/PR246の改名の対応表.md` 2.1 の意味の記号 D(物を空間のある位置へ置く)の語「置く」へ改めた。種類を数え上げた列挙の末尾を `Kind` にそろえた | o |  |

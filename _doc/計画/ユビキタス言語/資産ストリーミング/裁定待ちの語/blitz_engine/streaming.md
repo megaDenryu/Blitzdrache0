@@ -8,4 +8,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| チャンクのreadError(旧: チャンクの読み込みError) | 資産ストリーミング | チャンクのreadErrorとは、読込要求の解決・キュー投入・ワーカースレッドで起きた失敗を表す型付きのエラーのことである | `crates/blitz_engine/src/streaming/loader/error.rs`・`crates/blitz_engine/src/streaming.rs` | 失敗を表す型の名前の決まり(末尾を `Error` と `read` 英語のまま)に合わせるため。`〜の読み込みError` は `read` を日本語で書いた形で、`命名.md` の `read` は英語のままとする決まりに合わない | x | 変えない |
+| チャンクのreadError(旧: チャンクの読み込みError) | 資産ストリーミング | チャンクのreadErrorとは、読込要求の解決・キュー投入・ワーカースレッドで起きた失敗を表す型付きのエラーのことである | `crates/blitz_engine/src/streaming/loader/error.rs`・`crates/blitz_engine/src/streaming.rs` | 失敗を表す型の名前の決まり(末尾を `Error` と `read` 英語のまま)に合わせるため。`〜の読み込みError` は `read` を日本語で書いた形で、`命名.md` の `read` は英語のままとする決まりに合わない | o |  |
