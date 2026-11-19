@@ -10,6 +10,6 @@ use crate::vulkan::graph::state::画像状態;
 /// 前のフレームのUIの描画パスが画素段で読んだ直後の、UIテクスチャの画像の状態。
 ///
 /// 注意: layoutをUNDEFINEDにしてはならない。部分の書き換えは画像の残りの画素を保たなければならず、UNDEFINEDからの切り替えは中身を捨てることを許すためである。
-pub(crate) fn uiテクスチャの画素段読み直後状態() -> 画像状態 {
+pub(crate) fn uiテクスチャを画素段で読んだ直後の状態() -> 画像状態 {
     画像状態::new(vk::PipelineStageFlags2::FRAGMENT_SHADER, vk::AccessFlags2::SHADER_SAMPLED_READ, vk::ImageLayout::SHADER_READ_ONLY_OPTIMAL)
 }
