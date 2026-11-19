@@ -17,6 +17,6 @@
 | 証拠と反例の組み立て | 開発基盤 | モジュール名としての証拠と反例の組み立てとは、構造の原子命題の答えに添える証拠と反例を組む工程を持つモジュールのことである | `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/証拠と反例の組み立て.rs` | `evidence_building` | x | 変えない |
 | 構造の検証 | 開発基盤 | モジュール名としての構造の検証とは、構造の検証器(命題を設計関係グラフへ問うて答える検証器)と、その原子命題の問いと量化の対象集合の列挙の子のモジュールを持つモジュールのことである。型の名前 `構造の検証器` と重ならない名前にした | `crates/blitz_design_verification/src/verifier/構造の検証.rs` | `verifier/structural` | x | 変えない |
 | 原子命題の問い | 開発基盤 | モジュール名としての原子命題の問いとは、構造の原子命題をグラフへ問い、エッジの不在に由来する結果を欠落で弱める工程を持つモジュールのことである | `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs` | `verifier/structural/atom` | x | 変えない |
-| 試験のグラフと命題の段取り | 開発基盤 | モジュール名としての試験のグラフと命題の段取りとは、構造の検証器の試験が共有する小さな設計関係グラフと、命題を組む補助を持つモジュールのことである。判定は持たない | `crates/blitz_design_verification/src/テストツール/グラフと命題test準備.rs` | (新設。`verifier/structural_tests.rs` の段取りの部分を分けた) | x | グラフと命題test準備 |
+| グラフと命題test準備 | 開発基盤 | モジュール名としてのグラフと命題test準備とは、構造の検証器の試験が共有する小さな設計関係グラフと、命題を組む補助を持つモジュールのことである。判定は持たない | `crates/blitz_design_verification/src/テストツール/グラフと命題test準備.rs` | (新設。`verifier/structural_tests.rs` の段取りの部分を分けた) | o |  |
 | 関係の問い方の定義 | 開発基盤 | モジュール名としての関係の問い方の定義とは、関係の問い方と問うエッジを持つモジュールのことである | `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/関係の問い方def.rs` | `relation_question` | x | 関係の問い方def |
 | 量化の対象集合の列挙 | 開発基盤 | モジュール名としての量化の対象集合の列挙とは、構造の検証器が量化の対象集合をグラフから列挙する工程を持つモジュールのことである | `crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs` | `target_set` | x | 変えない |
