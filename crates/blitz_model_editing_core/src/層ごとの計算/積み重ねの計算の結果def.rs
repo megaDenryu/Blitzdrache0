@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use blitz_design::M不変Data;
+use blitz_design::{MEntity, M不変Data};
 
 use super::計算し直す起点;
 use crate::{位相つきのメッシュ, 層の状態, 層の積み重ね, 層の計算の結果};
