@@ -4,13 +4,13 @@
 
 use crate::テストツール::局所可視性補正の画面寸法test準備::{検査する寸法, 検査する幅, 検査する高さ};
 use crate::局所可視性補正::画素へ写す射影;
-use blitz_math::{メートル, 平行投影の量, 横縦比, 画素内ずらし};
+use blitz_math::{メートル, 平行投影の量, 縦横比, 画素内ずらし};
 
 pub(in crate::テストツール) const 縦の長さ: f32 = 40.0;
 pub(in crate::テストツール) const 近クリップ: f32 = 1.0;
 pub(in crate::テストツール) const 遠クリップ: f32 = 900.0;
 
-pub(in crate::テストツール) fn 横縦比() -> f32 {
+pub(in crate::テストツール) fn 縦横比() -> f32 {
     f32::from(u16::try_from(検査する幅).unwrap()) / f32::from(u16::try_from(検査する高さ).unwrap())
 }
 
@@ -19,7 +19,7 @@ pub(in crate::テストツール) fn 検査するずらし() -> 画素内ずら�
 }
 
 pub(in crate::テストツール) fn 平行投影(ずらし: 画素内ずらし) -> 平行投影の量 {
-    平行投影の量::try_new(メートル::new(縦の長さ), 横縦比::try_new(横縦比()).unwrap(), メートル::new(近クリップ), メートル::new(遠クリップ), ずらし).unwrap()
+    平行投影の量::try_new(メートル::new(縦の長さ), 縦横比::try_new(縦横比()).unwrap(), メートル::new(近クリップ), メートル::new(遠クリップ), ずらし).unwrap()
 }
 
 pub(in crate::テストツール) fn 画素への射影(ずらし: 画素内ずらし) -> 画素へ写す射影<平行投影の量> {
