@@ -1,13 +1,19 @@
 //! 頂点の識別子: 頂点を、由来から決まる値で指す。
 
-use std::sync::Arc;
+use std::{
+    cmp::Ordering,
+    hash::{Hash, Hasher},
+    sync::Arc,
+};
 
 use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
+use super::比較済みの組def::比較済みの組;
 use crate::{元の要素, 箱の頂点の位置, 要素の生成操作, 頂点の役, 頂点の由来};
 
 /// 頂点の識別子とは、頂点を、生成操作・元の要素の並び・役の組(由来)で指す値のことである。面の識別子とは別の型であり、取り違えを型が止める。
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// 同じ `Arc` を指す識別子どうしは、中身を見ずに等しい。ハッシュは、由来が作るときに1度だけ計算して持った値を書く。
+#[derive(Debug, Clone)]
 pub struct 頂点の識別子 {
     由来: Arc<頂点の由来>,
 }
@@ -15,6 +21,32 @@ pub struct 頂点の識別子 {
 impl M不変Data for 頂点の識別子 {}
 impl MValueObject for 頂点の識別子 {}
 impl MEntityIdentifier for 頂点の識別子 {}
+
+impl PartialEq for 頂点の識別子 {
+    fn eq(&self, 他: &Self) -> bool {
+        Arc::ptr_eq(&self.由来, &他.由来) || *self.由来 == *他.由来
+    }
+}
+
+impl Eq for 頂点の識別子 {}
+
+impl PartialOrd for 頂点の識別子 {
+    fn partial_cmp(&self, 他: &Self) -> Option<Ordering> {
+        Some(self.cmp(他))
+    }
+}
+
+impl Ord for 頂点の識別子 {
+    fn cmp(&self, 他: &Self) -> Ordering {
+        self.比較(他, &mut 比較済みの組::default())
+    }
+}
+
+impl Hash for 頂点の識別子 {
+    fn hash<H: Hasher>(&self, 状態: &mut H) {
+        self.由来.hash(状態);
+    }
+}
 
 impl 頂点の識別子 {
     /// 由来から、頂点の識別子を作る。
@@ -35,5 +67,18 @@ impl 頂点の識別子 {
     /// 識別子の中身である由来。
     pub fn 由来(&self) -> &頂点の由来 {
         &self.由来
+    }
+
+    /// 由来の深さ。元の要素をたどる段の数であり、元の形の層が作った元の要素の無い識別子は0、元の要素を持つ識別子は元の要素の深さの最大に1を足した値である。
+    pub(crate) fn 由来の深さ(&self) -> u32 {
+        self.由来.深さ()
+    }
+
+    /// 同じ `Arc` を指すなら中身を見ずに等しいとし、そうでなければ由来を比べる。
+    pub(super) fn 比較(&self, 他: &Self, 済み: &mut 比較済みの組) -> Ordering {
+        if Arc::ptr_eq(&self.由来, &他.由来) {
+            return Ordering::Equal;
+        }
+        self.由来.比較(&他.由来, 済み)
     }
 }
