@@ -1,4 +1,4 @@
-//! 再生の選択肢Listを読み直した結果Result: 再生を始める前の手順の1つ目(ゲームの場所のビルドの記録が変わっていれば、再生の選択肢の一覧を読み直し、選んでいた名前が一覧にあるかを確かめる)の結果。
+//! 再生の選択肢Listの読み直しResult: 再生を始める前の手順の1つ目(ゲームの場所のビルドの記録が変わっていれば、再生の選択肢の一覧を読み直し、選んでいた名前が一覧にあるかを確かめる)の結果。
 use std::time::Instant;
 
 use blitz_design::{MResult, MValueObject, M不変Data};
@@ -6,9 +6,9 @@ use blitz_editor_view::お知らせ;
 
 use super::先頭を選んだ結果;
 
-/// 再生の選択肢Listを読み直した結果Resultとは、一覧をビルドの記録に合わせて読み直して、続けてよいか・選んでいた名前が無いので先頭を選んだか・一覧を読めないかのことである。
+/// 再生の選択肢Listの読み直しResultとは、一覧をビルドの記録に合わせて読み直して、続けてよいか・選んでいた名前が無いので先頭を選んだか・一覧を読めないかのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) enum 再生の選択肢Listを読み直した結果Result {
+pub(crate) enum 再生の選択肢Listの読み直しResult {
     /// 続ける。選んでいた名前が一覧にあるか、何も覚えていなかった。
     続ける,
     /// 選んでいた名前が一覧に無いので、先頭を選んだ。手順はお知らせ「前回選んだ「<名前>」が無いため、「<先頭の名前>」を選んだ」を出し、再生を始めずにやめる(説明書「11.3 再生の選択肢」)。
@@ -16,11 +16,11 @@ pub(crate) enum 再生の選択肢Listを読み直した結果Result {
     /// 一覧を読めない。
     再生の選択肢listを読めない,
 }
-impl M不変Data for 再生の選択肢Listを読み直した結果Result {}
-impl MValueObject for 再生の選択肢Listを読み直した結果Result {}
-impl MResult for 再生の選択肢Listを読み直した結果Result {}
+impl M不変Data for 再生の選択肢Listの読み直しResult {}
+impl MValueObject for 再生の選択肢Listの読み直しResult {}
+impl MResult for 再生の選択肢Listの読み直しResult {}
 
-impl 再生の選択肢Listを読み直した結果Result {
+impl 再生の選択肢Listの読み直しResult {
     /// 先頭を選んだ結果なら、お知らせ「前回選んだ「<名前>」が無いため、「<先頭の名前>」を選んだ」を返す(説明書「11.3」)。利用者が読み終える前に消えないよう、失敗のお知らせにする。ほかの結果では無い。再生を始める前の手順と、選択肢のメニューを開いたときの読み直しの2か所が使う。
     pub(crate) fn 先頭を選んだことのお知らせ(&self, 今: Instant) -> Option<お知らせ> {
         let Self::先頭を選んだ(選んだ結果) = self else { return None };

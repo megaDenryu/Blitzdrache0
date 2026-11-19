@@ -21,7 +21,7 @@ use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューの集まりdef::この描画の描く対象;
 use crate::再生の層def::{
-    ゲームの1フレームの描画報告, 再生の停止の答え, 再生の層, 再生の層が借りるもの, 再生の選択肢Listを読み直した結果Result, 再生を始める準備, 出来事の振り分けResult, 描画の生成条件がゲームと合うかの答えResult, 編集中の世界の書き出しResult,
+    ゲームの1フレームの描画報告, 再生の停止の答え, 再生の層, 再生の層が借りるもの, 再生の選択肢Listの読み直しResult, 再生を始める準備, 出来事の振り分けResult, 描画の生成条件がゲームと合うかの答えResult, 編集中の世界の書き出しResult,
     遊ぶ世界の生成Error,
 };
 use blitz_game_dll_loader::ゲームのpanicの本文;
@@ -69,7 +69,7 @@ impl 再生の層 for ゲームを再生する層 {
         再生の停止の答え::止めていない
     }
 
-    fn readビルドの記録に合わせた再生の選択肢list(&mut self) -> 再生の選択肢Listを読み直した結果Result {
+    fn readビルドの記録に合わせた再生の選択肢list(&mut self) -> 再生の選択肢Listの読み直しResult {
         self.選び方.ビルドの記録に合わせて読み直す()
     }
 
