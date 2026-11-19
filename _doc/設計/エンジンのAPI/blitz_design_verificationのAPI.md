@@ -170,7 +170,7 @@
 
 導いた関係は、使った最後の宣言の出どころと、規則名および使った宣言の並びを根拠として返す。根拠: `crates/blitz_design_verification/src/導出/導出の結果def.rs:135`。
 
-`導出の規則::new` は `導く関係` と `本体の原子` の並びをそのまま保持し、`宣言の原子` はフィールド・関連型・役割の型引数を選び、`概念の変数` は主語・目的語・経由する概念を指定する。根拠: `crates/blitz_design_verification/src/導出/定義の式の規則一覧.rs:93`、`crates/blitz_design_verification/src/導出/規則の本体の原子.rs:17`。
+`導出の規則::new` は `導く関係` と `本体の原子` の並びをそのまま保持し、`宣言の原子` はフィールド・関連型・役割の型引数を選び、`概念の変数` は主語・目的語・中間の概念を指定する。根拠: `crates/blitz_design_verification/src/導出/定義の式の規則一覧.rs:93`、`crates/blitz_design_verification/src/導出/規則の本体の原子.rs:17`。
 
 `関数の役割::全部の一覧` は10役割を返し、`型引数の数を受け取れるか` は役割ごとの件数を検査し、`M状態遷移関数` だけは6件と7件を受け入れる。根拠: `crates/blitz_design_verification/src/導出/関数の役割def.rs:36`、`crates/blitz_design_verification/src/導出/関数の役割def.rs:68`。
 
