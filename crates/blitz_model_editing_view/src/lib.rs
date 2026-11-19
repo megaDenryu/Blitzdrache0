@@ -59,6 +59,18 @@ mod シーンビューで扱う形def;
 mod 画面の寸法;
 #[path = "箱の欄def.rs"]
 mod 箱の欄def;
+#[path = "箱の操作の下書きdef.rs"]
+mod 箱の操作の下書きdef;
+#[path = "箱の操作の欄の材料def.rs"]
+mod 箱の操作の欄の材料def;
+#[path = "箱の操作の押下def.rs"]
+mod 箱の操作の押下def;
+#[path = "箱の操作の種類def.rs"]
+mod 箱の操作の種類def;
+#[path = "箱の操作を押せない理由def.rs"]
+mod 箱の操作を押せない理由def;
+#[path = "要素の領域の表記.rs"]
+mod 要素の領域の表記;
 #[path = "選んだ層def.rs"]
 mod 選んだ層def;
 #[path = "選ぶ要素の欄の材料def.rs"]
