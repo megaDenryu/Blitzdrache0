@@ -15,15 +15,15 @@ use super::通り口::{区域の辺の所在, 区域の辺の番号, 確かめ�
 
 /// 通り口の指定の2つの番号を、経路の両端の区域へ当てた結果。一方の区域の辺は、Graphiteが経路の両端を返す順の1つ目の地点の区域の辺である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct 通り口の辺の当て方 {
+pub(super) struct 通り口の辺の割り当て {
     一方の区域の辺: 区域の辺の番号,
     もう一方の区域の辺: 区域の辺の番号,
 }
 
-impl M不変Data for 通り口の辺の当て方 {}
-impl MValueObject for 通り口の辺の当て方 {}
+impl M不変Data for 通り口の辺の割り当て {}
+impl MValueObject for 通り口の辺の割り当て {}
 
-impl 通り口の辺の当て方 {
+impl 通り口の辺の割り当て {
     /// 通り口の指定の2つの番号を、そのままの向きと入れ替えた向きで両端の区域へ当て、共有する辺になる向きを1つに決める。
     pub(super) fn try_経路の両端の区域と照らして当てる(経路: 経路Ref<'_>) -> Result<Self, 地図の生成Error> {
         let 指定 = 経路.積み荷().通り口();
