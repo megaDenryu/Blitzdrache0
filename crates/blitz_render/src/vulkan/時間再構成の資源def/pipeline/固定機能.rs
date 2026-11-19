@@ -6,7 +6,7 @@
 //! 注意: どの添付の混合状態も同一にする。`independentBlend`機能を有効にしていないため、Vulkanが同一を要求する。
 //! どれも混合なしの全成分書き込みであるため、同じ1つの状態を添付の枚数ぶん並べる。
 //!
-//! 注意: 添付の形式の並び(`時間再構成の履歴の組Kind::カラー添付の形式の並び`)は、パスが束ねる並び(第0が高ダイナミックレンジの中間画像・第1が履歴の書き込み側の色と奥行き・覆いの割合つきの組だけ第2が履歴の書き込み側の覆いの割合)と一致させる。
+//! 注意: 添付の形式の並び(`時間再構成の履歴の組Kind::カラー添付の形式list`)は、パスが束ねる並び(第0が高ダイナミックレンジの中間画像・第1が履歴の書き込み側の色と奥行き・覆いの割合つきの組だけ第2が履歴の書き込み側の覆いの割合)と一致させる。
 //! 食い違うとdynamic renderingの互換性検査がパスの命令を積む工程で落ちる。
 
 use ash::vk;
@@ -36,7 +36,7 @@ impl 全画面パスのパイプライン {
         let ラスタライズstate = vk::PipelineRasterizationStateCreateInfo::default().polygon_mode(vk::PolygonMode::FILL).cull_mode(vk::CullModeFlags::NONE).line_width(1.0);
         let マルチサンプルstate = vk::PipelineMultisampleStateCreateInfo::default().rasterization_samples(vk::SampleCountFlags::TYPE_1);
         let 添付の混合 = vk::PipelineColorBlendAttachmentState::default().color_write_mask(vk::ColorComponentFlags::RGBA);
-        let カラー形式一覧 = 履歴の組.カラー添付の形式の並び();
+        let カラー形式一覧 = 履歴の組.カラー添付の形式list();
         let 混合の並び = vec![添付の混合; カラー形式一覧.len()];
         let カラーブレンドstate = vk::PipelineColorBlendStateCreateInfo::default().attachments(&混合の並び);
         let 動的state一覧 = [vk::DynamicState::VIEWPORT, vk::DynamicState::SCISSOR];
