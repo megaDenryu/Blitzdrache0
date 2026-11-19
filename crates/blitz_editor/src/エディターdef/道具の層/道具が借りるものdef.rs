@@ -14,7 +14,7 @@ use blitz_chunk_editing_view::地面の上の点;
 use blitz_chunk_editing_view::道路の編集::カーソルが指すもの;
 use blitz_editor_core::開いている編集ファイル;
 use blitz_editor_view::{エディターの画面, シーンビューの番号};
-use blitz_model_editing_view::{シーンビューで扱う形, 形の層の一覧のパネル};
+use blitz_model_editing_view::シーンビューで扱う形;
 use blitz_render::レンダラー;
 
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;
@@ -82,7 +82,6 @@ impl 道具が借りるもの<'_> {
 
     /// 形の層の一覧のパネルが映しているモデルから、シーンビューで扱う形を求める(`シーンビューで扱う形::find`)。描くことと拾うことが同じ答えを使うため、扱う形を決める規則は `find` の1か所だけである。パネルが何も映していないか、映しているモデルが開いていなければ無い。
     pub(in super::super) fn findシーンビューで扱う形(&self) -> Option<シーンビューで扱う形<'_>> {
-        let パネル = self.ファイルを映すパネル.find型付きのパネルの値::<形の層の一覧のパネル>()?;
-        シーンビューで扱う形::find(self.開いているファイルの管理.as開いているファイルの管理(), パネル)
+        self.ファイルを映すパネル.findシーンビューで扱う形(self.開いているファイルの管理.as開いているファイルの管理())
     }
 }

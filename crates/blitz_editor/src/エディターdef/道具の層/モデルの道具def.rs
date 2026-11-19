@@ -18,9 +18,9 @@ use blitz_math::大域メートル;
 use blitz_model_editing_core::{モデルCommand, モデルのファイル, 要素の領域};
 use blitz_model_editing_view::calc要素の領域を選ぶ道具の名乗り;
 
+use super::super::世界の選択を外す;
 use super::super::宛先のファイルdef::宛先のファイル;
 use super::編集の道具def::編集の道具;
-use super::選択の道具def::選択の道具;
 use super::{道具が借りるもの, 道具の操作Result};
 use 押し下げの扱いdef::押し下げの扱い;
 
@@ -70,7 +70,7 @@ impl 編集の道具 for モデルの道具 {
 
     /// いちばん手前に選ばれても何も選ばず、世界の選択を外す(何も無い所を押したときと同じ)。
     fn 問い合わせた当たりを選ぶ(&mut self, 借りる: &mut 道具が借りるもの<'_>) -> 道具の操作Result {
-        選択の道具::当たらなかったときに選択を外す(借りる)
+        道具の操作Result::from絵の変化の有無(世界の選択を外す::外して選んでいたかを返す(借りる.画面))
     }
 }
 
