@@ -9,7 +9,7 @@ pub struct 画面の描画Error<操作> {
 
 impl<操作> std::fmt::Debug for 画面の描画Error<操作> {
     fn fmt(&self, 表記: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        表記.debug_struct("画面の描画失敗").field("原因", &self.原因).finish_non_exhaustive()
+        表記.debug_struct("画面の描画Error").field("原因", &self.原因).finish_non_exhaustive()
     }
 }
 
