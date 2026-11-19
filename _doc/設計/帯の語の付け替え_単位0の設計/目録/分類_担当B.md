@@ -141,14 +141,14 @@
 | 帯が直方体の手前を越える視点 | 中央の範囲が直方体の手前を越える視点 | 関数 | B10 | (宣言に説明が無い。名前のとおり) | crates/blitz_render/src/テストツール/法則/平行投影の入口の多段.rs:21 | 2 |  |
 | 帯の片側の長さの半対角に対する倍率 | 中央の範囲の片側の長さの半対角に対する倍率 | 定数 | B10 | 中央の帯の片側(注視点から帯の端まで)の長さを、断面の半対角の何倍にするか。 | crates/blitz_render/src/cascade/平行投影の奥行きの帯def.rs:23 | 2 |  |
 | 帯の端 | 中央の範囲の端 | 引数 | B10 | 帯の端からの長さの、2を底とする対数と整数の差。 | crates/blitz_render/src/テストツール/法則/平行投影の多段の奥行きの分け方.rs:62 | 2 |  |
-| 帯の中心の体軸位置 | 輪切りの中心の体軸位置 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の組み立て/attach.rs:30 | 7 |  |
-| 帯幅 | 輪切りの幅 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の組み立て/attach.rs:25 | 6 |  |
-| 帯数の実数 | 輪切りの数の実数 | 関数 | B11 | 前提: 帯数は上端行の粒子数(高々数百)でu16に収まる。 | crates/blitz_running_world/src/布の組み立て.rs:95 | 5 | to帯数の実数 |
-| 頂点の帯一覧 | 頂点の輪切り番号の一覧 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の組み立て/attach.rs:26 | 4 |  |
-| 帯 | 輪切り | 関数 | B11 | 体軸位置が属する帯を線形走査で計算する(帯数は高々数十のため走査コストは無視できる)。 | crates/blitz_running_world/src/布の組み立て/attach.rs:97 | 2 | calc帯 |
-| 帯の中で最も高い候補 | 輪切りの中で最も高い候補 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の組み立て/attach.rs:44 | 2 |  |
-| 帯の中心へより近いか | 輪切りの中心へより近いか | 関数 | B11 | 比べる頂点が現在の最寄りの頂点より、体軸位置で帯の中心に近いか。 | crates/blitz_running_world/src/布の組み立て/attach.rs:64 | 2 |  |
-| 帯上限 | 輪切りの上限 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の組み立て/attach.rs:102 | 2 |  |
+| 帯の中心の体軸位置 | 輪切りの中心の体軸位置 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の構築/attach.rs:30 | 7 |  |
+| 帯幅 | 輪切りの幅 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の構築/attach.rs:25 | 6 |  |
+| 帯数の実数 | 輪切りの数の実数 | 関数 | B11 | 前提: 帯数は上端行の粒子数(高々数百)でu16に収まる。 | crates/blitz_running_world/src/布の構築.rs:95 | 5 | to帯数の実数 |
+| 頂点の帯一覧 | 頂点の輪切り番号の一覧 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の構築/attach.rs:26 | 4 |  |
+| 帯 | 輪切り | 関数 | B11 | 体軸位置が属する帯を線形走査で計算する(帯数は高々数十のため走査コストは無視できる)。 | crates/blitz_running_world/src/布の構築/attach.rs:97 | 2 | calc帯 |
+| 帯の中で最も高い候補 | 輪切りの中で最も高い候補 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の構築/attach.rs:44 | 2 |  |
+| 帯の中心へより近いか | 輪切りの中心へより近いか | 関数 | B11 | 比べる頂点が現在の最寄りの頂点より、体軸位置で帯の中心に近いか。 | crates/blitz_running_world/src/布の構築/attach.rs:64 | 2 |  |
+| 帯上限 | 輪切りの上限 | 変数 | B11 | (宣言に説明が無い。名前のとおり) | crates/blitz_running_world/src/布の構築/attach.rs:102 | 2 |  |
 | 縁の帯 | 縁の矩形 | 関数 | B12 | 外接矩形の上・下・左・右の帯。 | crates/blitz_display/src/アプリのウインドウdef/ui描画/uiを描いた範囲def/図形が描く範囲.rs:34 | 2 | calc縁の帯 |
 | 系列は上下限の帯を出ない | 系列は上下限の範囲を出ない | 関数 | B13 | (宣言に説明が無い。名前のとおり) | crates/blitz_engine/src/テストツール/法則/露出の時間適応.rs:87 | 1 |  |
 | 帯の青み | 範囲の青み | 関数 | B17 | 帯の中の空画素だけを平均した青み。 | xtask/src/空の描画/gradient.rs:27 | 3 | try_calc帯の青み |
@@ -200,7 +200,7 @@
 | 帯(同上) | 階級 | 変数 | B5 | 距離の階級の番号 | crates/blitz_engine/src/visibility/キャスター距離分布def.rs:48 | 約10 |  |
 | 帯(同上) | 閾値 | 欄・メソッド | B7 | 詳細段の閾値帯を持つ欄とメソッド `帯()` | crates/blitz_engine/src/個体詳細段の選択/settings.rs:12 | 約10 | 地形詳細段の選択設定にも同じ欄 |
 | 帯(同上) | 破綻の実測 | 変数・欄 | B9 | 帯の実測を持つ | xtask/src/間接照明の探針.rs:81 | 約6 |  |
-| 帯(同上) | 輪切り | 変数 | B11 | 体軸の区間の番号 | crates/blitz_running_world/src/布の組み立て/attach.rs:101 | 約6 |  |
+| 帯(同上) | 輪切り | 変数 | B11 | 体軸の区間の番号 | crates/blitz_running_world/src/布の構築/attach.rs:101 | 約6 |  |
 | 帯(同上) | 重なり幅 | 変数 | B4 | 重なり幅の格子点数 | crates/blitz_chunk_editing_core/src/世界/世界の格子点ごとの値def.rs:78 | 1 |  |
 | 帯の幅メートル・帯の厚みメートル・帯の奥行メートル・帯の高さ一覧メートル | 鉄板の…メートル | 変数 | B22 | 鉄の補強の寸法(Pythonの変数) | assets/props/banded_chest.py:34 | 10 | `帯を足す` は `鉄板を足す` |
 | 時間帯(型) | 天空の時計 | 型・欄・メソッド | B29 | 時計と天空状態と空入力を持つ型 | crates/blitz_appearance/src/時間帯と大気/clock.rs:17 | 約90 |  |
