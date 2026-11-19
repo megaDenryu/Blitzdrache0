@@ -103,7 +103,7 @@ impl 再生の選択肢の選び方 {
     pub(super) fn set選んでいる位置(&mut self, 位置: 再生の選択肢の位置) {
         self.一覧.set選んでいる位置(位置);
         if let Some(名前) = self.一覧.選んでいる名前() {
-            self.前回の再生の選択肢.write前回の選んだ名前(名前);
+            self.前回の再生の選択肢.write前回選んだ名前(名前);
         }
     }
 

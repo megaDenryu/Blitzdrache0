@@ -71,7 +71,7 @@ impl 前回の再生の選択肢 {
     }
 
     /// 選んだ名前を書く。保存先が無いか、読んだときに新しいバージョンで断ったか入出力に失敗して書き戻さないと決めたファイルなら何もしない。書けなかったら、ログへ書いて続ける。
-    pub(super) fn write前回の選んだ名前(&self, 名前: &再生の選択肢の名前) {
+    pub(super) fn write前回選んだ名前(&self, 名前: &再生の選択肢の名前) {
         let Some(ファイル) = &self.ファイル else { return };
         let 内容 = match blitz_form_version_json::try_to_jsonバイト列(読み書きするバージョン, &保存の形 { 名前: 名前.名前().to_string() }, JSONの書き方::整形) {
             Ok(内容) => 内容,
