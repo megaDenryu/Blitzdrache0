@@ -77,7 +77,7 @@ impl シーンを描いた報告 {
     }
 
     /// 置いたシーンビューごとの、番号と3Dの絵の結果と3Dのパスの数を、置いた順に返す。
-    pub(crate) fn iterシーンビューごとの結末(&self) -> impl Iterator<Item = &シーンビューの3Dの絵の結果とパスの数> + '_ {
+    pub(crate) fn iterシーンビューごとの結果(&self) -> impl Iterator<Item = &シーンビューの3Dの絵の結果とパスの数> + '_ {
         self.視点ごとの結末.iterシーンビューごと()
     }
 
