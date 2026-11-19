@@ -59,7 +59,7 @@ pub(crate) enum 起動Error {
     #[error("スモークのピクセル判定に失敗した: {0}")]
     ピクセル判定失敗(String),
     #[error("{0}")]
-    書き換えの適用を待てなかった(#[from] crate::smoke::書き換えの適用の待ちError),
+    書き換えの適用を待てなかった(#[from] crate::smoke::書き換えの適用待ちError),
     #[error("そのフレームの露出倍率を組めない: {0}")]
     露出倍率不正(#[from] blitz_appearance::露出倍率Error),
     #[error("XPBDの計測の拘束グラフを作れない: {0}")]

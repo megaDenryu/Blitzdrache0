@@ -28,7 +28,7 @@ impl M不変Data for 書き換えの適用の待ち合わせ {}
 
 /// 書き換えの適用を待てなかった理由。どちらも何を待っていたかを持つ。
 #[derive(Debug, thiserror::Error)]
-pub(crate) enum 書き換えの適用の待ちError {
+pub(crate) enum 書き換えの適用待ちError {
     #[error("スモークが書き換えた{0:?}を、ホットリロードが{上限の秒}秒以内に適用しなかった", 上限の秒 = 適用を待つ上限.as_secs())]
     上限までに適用されなかった(要求された書き換え),
     #[error("スモークが書き換えた{0:?}を、ホットリロードが適用できなかった(理由は直前の[hot-reload]の行にある)")]
@@ -45,7 +45,7 @@ impl 書き換えの適用の待ち合わせ {
 
     /// 1回の確認で起きたことが、待っている書き換えの適用か。待っている書き換えの適用に失敗していたら、待ち続けずにエラーを返す。
     /// 何も適用しなかった確認と、待っていない側の適用は、待ち続ける側に倒す。
-    pub(crate) fn try_起きたことで適用を見届けたか(&self, 起きたこと: ホットリロードの確認Result) -> Result<bool, 書き換えの適用の待ちError> {
+    pub(crate) fn try_起きたことで適用を見届けたか(&self, 起きたこと: ホットリロードの確認Result) -> Result<bool, 書き換えの適用待ちError> {
         let (適用した書き換え, 成功したか) = match 起きたこと {
             ホットリロードの確認Result::何も適用しなかった => return Ok(false),
             ホットリロードの確認Result::シェーダーを差し替えた => (要求された書き換え::監視先のシェーダーの色, true),
@@ -56,13 +56,13 @@ impl 書き換えの適用の待ち合わせ {
         if 適用した書き換え != self.書き換え {
             return Ok(false);
         }
-        if 成功したか { Ok(true) } else { Err(書き換えの適用の待ちError::適用に失敗した(self.書き換え)) }
+        if 成功したか { Ok(true) } else { Err(書き換えの適用待ちError::適用に失敗した(self.書き換え)) }
     }
 
     /// 期限を過ぎていればエラーを返し、過ぎていなければ次の確認まで休む。
-    pub(crate) fn try_次の確認まで休む(&self) -> Result<(), 書き換えの適用の待ちError> {
+    pub(crate) fn try_次の確認まで休む(&self) -> Result<(), 書き換えの適用待ちError> {
         if Instant::now() >= self.期限 {
-            return Err(書き換えの適用の待ちError::上限までに適用されなかった(self.書き換え));
+            return Err(書き換えの適用待ちError::上限までに適用されなかった(self.書き換え));
         }
         std::thread::sleep(確認の合間に休む時間);
         Ok(())
