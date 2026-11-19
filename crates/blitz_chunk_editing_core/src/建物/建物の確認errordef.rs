@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::配置情報の値の生成Error;
 
-/// 建物を確かめられない理由とは、建物のコマンドを今の世界のファイルへ適用できない理由か、建物の配置の値が検査を通らない理由のことである。
+/// 建物の確認Errorとは、建物のコマンドを今の世界のファイルへ適用できない理由か、建物の配置の値が検査を通らない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 建物の確認Error {
     /// 建物の識別子が空である。
