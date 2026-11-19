@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 use crate::conform::走査した原文の一覧::走査した原文List;
 use crate::graphiteの生成物の照合::graphiteへの依存::graphiteに依存するか;
-use crate::graphiteの生成物の照合::生成器の版::{Graphiteの固定バージョン, 生成器の版の食い違い};
+use crate::graphiteの生成物の照合::生成器の版::{Graphiteの固定バージョン, 生成器のバージョンの食い違い};
 use crate::graphiteの生成物の照合::生成物を持つパッケージ::生成物を持つパッケージList;
 
 const コミット: &str = "8d264e19bd7c44c54d45316a17c10aa03cb9d9e3";
@@ -54,12 +54,12 @@ fn 入れた生成器の出どころのコミットが固定の版と一致す�
     let 記録 = |出どころ: &str| format!("[v1]\n\"graphite-cli 0.1.0 ({出どころ})\" = [\"cargo-graphite.exe\"]\n");
     let 版 = 固定の版();
     assert_eq!(版.check入れた生成器(&記録(&format!("git+https://github.com/megaDenryu/Graphite?rev={コミット}#{コミット}"))), Ok(()));
-    assert!(matches!(版.check入れた生成器(&記録("git+https://github.com/megaDenryu/Graphite#0da8f5c0")), Err(生成器の版の食い違い::コミットが違う { .. })));
+    assert!(matches!(版.check入れた生成器(&記録("git+https://github.com/megaDenryu/Graphite#0da8f5c0")), Err(生成器のバージョンの食い違い::コミットが違う { .. })));
     assert!(matches!(
         版.check入れた生成器(&記録("path+file:///C:/devs/Graphite/crates/graphite-cli")),
-        Err(生成器の版の食い違い::コミットを確かめられない出どころ { .. })
+        Err(生成器のバージョンの食い違い::コミットを確かめられない出どころ { .. })
     ));
-    assert_eq!(版.check入れた生成器("[v1]\n"), Err(生成器の版の食い違い::記録に生成器が無い));
+    assert_eq!(版.check入れた生成器("[v1]\n"), Err(生成器のバージョンの食い違い::記録に生成器が無い));
 }
 
 #[test]
