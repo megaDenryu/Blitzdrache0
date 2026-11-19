@@ -23,7 +23,7 @@ pub enum 世界のファイルのコマンドの確認Error {
     /// 散布のコマンドを適用できない。
     #[error(transparent)]
     散布(#[from] 散布の確認Error),
-    /// 道路のコマンドを適用できない。
+    /// 道路Commandを適用できない。
     #[error(transparent)]
     道路(#[from] 道路のコマンドの確認Error),
     /// 見下ろし図Commandを適用できない。
