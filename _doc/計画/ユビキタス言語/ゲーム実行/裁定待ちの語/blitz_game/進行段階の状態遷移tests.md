@@ -7,4 +7,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 旧名 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 進行段階の状態遷移 | ゲーム実行 | 進行段階の状態遷移とは、進行段階の移り方のことである | `crates/blitz_game/src/進行段階の状態遷移tests.rs` | `stage_transition_tests` | x |  |
+| 進行段階の状態遷移 | ゲーム実行 | 進行段階の状態遷移とは、進行段階の移り方のことである | `crates/blitz_game/src/進行段階の状態遷移tests.rs` | `stage_transition_tests` | x | 変えない |

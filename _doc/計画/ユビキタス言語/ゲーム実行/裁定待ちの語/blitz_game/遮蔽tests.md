@@ -7,4 +7,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 旧名 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 遮蔽の試験 | ゲーム実行 | モジュール名としての遮蔽の試験とは、カメラの遮蔽の試験を持つモジュールのことである | `crates/blitz_game/src/遮蔽tests.rs` | `camera_occlusion_tests` | x |  |
+| 遮蔽の試験 | ゲーム実行 | モジュール名としての遮蔽の試験とは、カメラの遮蔽の試験を持つモジュールのことである | `crates/blitz_game/src/遮蔽tests.rs` | `camera_occlusion_tests` | x | 遮蔽のテスト |
