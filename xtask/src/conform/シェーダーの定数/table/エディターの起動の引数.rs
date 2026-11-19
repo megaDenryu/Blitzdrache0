@@ -21,13 +21,13 @@ pub(super) const 定数一覧: [定数の組; 11] = [
     定数の組 {
         正本パス: "crates/blitz_editor/src/エディターの起動の仕方def.rs",
         正本の前置き: "const 画面なしの語: &str = ",
-        コピーのパス: "xtask/src/エディターのweb確認/起こしたエディターdef.rs",
+        コピーのパス: "xtask/src/エディターのweb確認/起動したエディターdef.rs",
         コピーの前置き: "const 画面なしの引数: &str = ",
     },
     定数の組 {
         正本パス: "crates/blitz_editor/src/画面なしの起動def.rs",
         正本の前置き: "const 配信のURLの行の前置き: &str = ",
-        コピーのパス: "xtask/src/エディターのweb確認/起こしたエディターdef.rs",
+        コピーのパス: "xtask/src/エディターのweb確認/起動したエディターdef.rs",
         コピーの前置き: "const 配信のURLの行の前置き: &str = ",
     },
     定数の組 {

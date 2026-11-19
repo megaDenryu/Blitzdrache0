@@ -44,11 +44,11 @@ impl 受け取った応答 {
 }
 
 /// 手書きの HTTP の利用者とは、1つの接続先へ要求を送る利用者のことである。
-pub(super) struct 手書きのhttpの利用者 {
+pub(super) struct 手書きのhttpの送り手 {
     接続先: SocketAddr,
 }
 
-impl 手書きのhttpの利用者 {
+impl 手書きのhttpの送り手 {
     pub(super) fn new(接続先: SocketAddr) -> Self {
         Self { 接続先 }
     }
