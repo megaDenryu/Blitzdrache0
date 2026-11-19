@@ -12,7 +12,7 @@ impl MValueObject for 辺の番号 {}
 
 impl 辺の番号 {
     /// 並びの中の添字から辺の番号を作る。メッシュだけが使う。
-    pub(super) const fn from添字(添字: usize) -> Self {
+    pub(crate) const fn from添字(添字: usize) -> Self {
         Self(添字)
     }
 
