@@ -1,6 +1,6 @@
 //! 当て直しの結果: 当て直した要素と、当て直せたかを表す層の状態の組。
 
-use blitz_design::M不変Data;
+use blitz_design::{MValueObject, M不変Data};
 
 use super::当て直した要素;
 use crate::層の状態;
@@ -14,6 +14,7 @@ pub(crate) struct 当て直しの結果 {
 }
 
 impl M不変Data for 当て直しの結果 {}
+impl MValueObject for 当て直しの結果 {}
 
 impl 当て直しの結果 {
     // 当てた要素と状態から作る。状態は、覚えた要素の数と当てた要素の数から、当て直す計算が決める。
