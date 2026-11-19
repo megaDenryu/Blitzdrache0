@@ -66,7 +66,7 @@ impl UIリソース {
     pub(crate) fn try_setテクスチャの一部(
         &mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 位置: UIテクスチャの書き込み位置, 素材: UIテクスチャ素材
     ) -> Result<(), レンダラーError> {
-        self.テクスチャ台帳.try_set一部(転送係, 部分の書き換え::待っている部分の書き換え::new(id, 位置, 素材))
+        self.テクスチャ台帳.try_set一部(転送係, 部分の書き換え::転送待ちの一部の書き換え::new(id, 位置, 素材))
     }
 
     pub(crate) fn テクスチャを削除する(&mut self, id: UIテクスチャID) {

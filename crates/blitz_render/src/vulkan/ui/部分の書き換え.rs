@@ -19,7 +19,7 @@ mod 部分の転送のバリア;
 #[path = "部分の書き換え/部分の転送のパスdef.rs"]
 mod 部分の転送のパスdef;
 
-pub(crate) use 即時の転送::try_書き換えの並びをその場で写す;
+pub(crate) use 即時の転送::try_書き換えlistをその場で写す;
 pub(crate) use 転送待ちの一部の書き換えdef::転送待ちの一部の書き換え;
 pub(crate) use 部分の書き換えの待ち行列def::部分の書き換えを受けた結果;
 pub(crate) use 一部の書き換えの書き込み元def::一部の書き換えの書き込み元;
