@@ -4,7 +4,10 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 位置, 変位, 方向};
 
+use super::三角形の辺kinddef::三角形の辺Kind;
+use super::三角形の重心座標def::三角形の重心座標;
 use super::写し直しの距離def::写し直しの距離;
+use super::最近点の変位def::最近点の変位;
 
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 変位を持つ三角形 {
@@ -40,40 +43,40 @@ impl 変位を持つ三角形 {
         Some(Self { 角list, 変位list, 辺の方向list, 面内の垂直方向 })
     }
 
-    pub(super) fn calc最近点の距離と変位(&self, 対象: 位置<ローカル>) -> (写し直しの距離, 変位<ローカル>) {
+    pub(super) fn 角list(&self) -> &[位置<ローカル>; 3] {
+        &self.角list
+    }
+
+    pub(super) fn calc最近点の距離と変位(&self, 対象: 位置<ローカル>) -> 最近点の変位 {
         if let Some(重み) = self.find面の内側の重み(対象) {
             return self.calc距離と変位(対象, 重み);
         }
-        let mut 最近点 = self.calc距離と変位(対象, [1.0, 0.0, 0.0]);
-        for ((始点, 終点), 方向) in [(0, 1), (1, 2), (2, 0)].into_iter().zip(self.辺の方向list) {
+        let mut 最近点 = self.calc距離と変位(対象, 三角形の重心座標::from辺の比(三角形の辺Kind::第1から第2, 0.0));
+        for (辺の種類, 方向) in [三角形の辺Kind::第1から第2, 三角形の辺Kind::第2から第3, 三角形の辺Kind::第3から第1].into_iter().zip(self.辺の方向list) {
+            let 始点 = 辺の種類.始点の角の番号();
+            let 終点 = 辺の種類.終点の角の番号();
             let 辺 = self.角list[終点] - self.角list[始点];
             let 比 = ((対象 - self.角list[始点]).方向に沿う長さ(方向) / 辺.方向に沿う長さ(方向)).clamp(0.0, 1.0);
-            let mut 重み = [0.0; 3];
-            重み[始点] = 1.0 - 比;
-            重み[終点] = 比;
+            let 重み = 三角形の重心座標::from辺の比(辺の種類, 比);
             let 候補 = self.calc距離と変位(対象, 重み);
-            if 候補.0 < 最近点.0 {
+            if 候補.距離() < 最近点.距離() {
                 最近点 = 候補;
             }
         }
         最近点
     }
 
-    // 面内の直交する2方向へ射影して重心座標を求める。角の内積の差を使わず、細長い三角形での桁落ちを避ける。
-    fn find面の内側の重み(&self, 対象: 位置<ローカル>) -> Option<[f32; 3]> {
+    fn find面の内側の重み(&self, 対象: 位置<ローカル>) -> Option<三角形の重心座標> {
         let 底辺 = self.角list[1] - self.角list[0];
         let 斜辺 = self.角list[2] - self.角list[0];
         let 相対位置 = 対象 - self.角list[0];
-        let 第3の重み = 相対位置.方向に沿う長さ(self.面内の垂直方向) / 斜辺.方向に沿う長さ(self.面内の垂直方向);
-        let 第2の重み = (相対位置.方向に沿う長さ(self.辺の方向list[0]) - 斜辺.方向に沿う長さ(self.辺の方向list[0]) * 第3の重み) / 底辺.方向に沿う長さ(self.辺の方向list[0]);
-        let 重み = [1.0 - 第2の重み - 第3の重み, 第2の重み, 第3の重み];
-        重み.iter().all(|重み| 重み.is_finite() && *重み >= 0.0).then_some(重み)
+        三角形の重心座標::from面内への射影(底辺, 斜辺, 相対位置, self.辺の方向list[0], self.面内の垂直方向)
     }
 
-    fn calc距離と変位(&self, 対象: 位置<ローカル>, 重み: [f32; 3]) -> (写し直しの距離, 変位<ローカル>) {
-        let 最近点 = self.角list[0].変位を足す((self.角list[1] - self.角list[0]).比で伸ばす(重み[1]) + (self.角list[2] - self.角list[0]).比で伸ばす(重み[2]));
-        let 変位 = self.変位list[0].比で伸ばす(重み[0]) + self.変位list[1].比で伸ばす(重み[1]) + self.変位list[2].比で伸ばす(重み[2]);
-        (写し直しの距離::from2点(対象, 最近点), 変位)
+    fn calc距離と変位(&self, 対象: 位置<ローカル>, 重み: 三角形の重心座標) -> 最近点の変位 {
+        let 最近点 = self.角list[0].変位を足す((self.角list[1] - self.角list[0]).比で伸ばす(重み.第2の重み()) + (self.角list[2] - self.角list[0]).比で伸ばす(重み.第3の重み()));
+        let 変位 = self.変位list[0].比で伸ばす(重み.第1の重み()) + self.変位list[1].比で伸ばす(重み.第2の重み()) + self.変位list[2].比で伸ばす(重み.第3の重み());
+        最近点の変位::from距離と変位(写し直しの距離::from2点(対象, 最近点), 変位)
     }
 }
 

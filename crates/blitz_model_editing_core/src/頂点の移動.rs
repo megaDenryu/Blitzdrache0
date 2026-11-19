@@ -23,14 +23,20 @@ mod 頂点の移動の記録のメッシュからの作成;
 mod 頂点の移動の記録の生成errordef;
 #[path = "頂点の移動/頂点の移動の写し直し.rs"]
 mod 頂点の移動の写し直し;
-#[path = "頂点の移動/写し直しの許容距離.rs"]
-mod 写し直しの許容距離;
 #[path = "頂点の移動/写し直しの距離def.rs"]
 mod 写し直しの距離def;
 #[path = "頂点の移動/変位を持つ三角形def.rs"]
 mod 変位を持つ三角形def;
-#[path = "頂点の移動/記録した面の三角形分割.rs"]
-mod 記録した面の三角形分割;
+#[path = "頂点の移動/三角形の辺kinddef.rs"]
+mod 三角形の辺kinddef;
+#[path = "頂点の移動/三角形の重心座標def.rs"]
+mod 三角形の重心座標def;
+#[path = "頂点の移動/位置の軸に沿った箱def.rs"]
+mod 位置の軸に沿った箱def;
+#[path = "頂点の移動/最近点の変位def.rs"]
+mod 最近点の変位def;
+#[path = "頂点の移動/面の変位補間def.rs"]
+mod 面の変位補間def;
 
 pub use 記録した頂点def::記録した頂点;
 pub use 記録した面def::記録した面;
