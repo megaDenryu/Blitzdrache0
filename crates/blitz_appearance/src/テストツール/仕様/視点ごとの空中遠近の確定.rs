@@ -1,7 +1,7 @@
 //! 視点の履歴が、描き直して提示した描画の空中遠近の鍵だけを確定し、視点ごとに別々に確定することを、公開のセッションの経路で確かめる。
 //! 参照: `_doc/設計/エンジンのAPI/blitz_appearanceのAPI.md`「4.3 閉じる」
 //! 参照: `_doc/設計/エンジンのAPI/blitz_appearanceのAPI.md`「4.4 追加の視点」
-//! 参照: `_doc/設計/エンジンのAPI/blitz_appearanceのAPI.md`「6. 焼き上げの判定の読み出し」
+//! 参照: `_doc/設計/エンジンのAPI/blitz_appearanceのAPI.md`「6. ベイク判定の読み出し」
 
 use blitz_math::ラジアン;
 use blitz_render::{描画結果, 見送り理由, 視点の3Dの絵の結果};

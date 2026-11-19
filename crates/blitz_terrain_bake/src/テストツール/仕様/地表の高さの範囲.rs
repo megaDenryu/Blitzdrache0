@@ -4,7 +4,7 @@
 use blitz_engine::チャンク座標;
 
 use crate::テストツール::地形test準備::格子を切り出す;
-use crate::地形の焼きError;
+use crate::地形のベイクError;
 
 /// 重なりの外側の1格子先の負の座標。範囲を重なりまで認めるかの判断(「2. 地表の問い合わせの範囲が正負で異なる」)のどちらに決まっても拒む座標である。
 #[test]
@@ -17,7 +17,7 @@ fn 地表の高さの問い合わせは重なりより外の負の座標を範�
         .into_iter()
         .filter_map(|(名前, x, z)| {
             let 結果 = 格子.try_calc地表高さ(x, z);
-            if matches!(結果, Err(地形の焼きError::地表高さの格子添字が範囲外(_))) {
+            if matches!(結果, Err(地形のベイクError::地表高さの格子添字が範囲外(_))) {
                 None
             } else {
                 Some(format!("{名前}({x}, {z})の結果{結果:?}が範囲外の格子添字の型付きエラーでない"))

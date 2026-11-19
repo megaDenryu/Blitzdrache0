@@ -72,7 +72,7 @@ mod 高さ格子のソース形式;
 pub use blitz_engine::生成物のファイル名の雛形 as 実行時形式の生成物のファイル名の雛形;
 pub use blitz_engine::{アセットID, チャンク一辺, チャンク座標};
 pub use blitz_terrain_bake::{
-    try_高さ格子を切り出す, 地形の焼きError, 地表層の数, 地表材質の重み格子, 地表材質の重み格子エラー, 地表材質の重み格子諸元, 高さ格子, 高さ格子エラー, 高さ格子諸元
+    try_高さ格子を切り出す, 地形のベイクError, 地表層の数, 地表材質の重み格子, 地表材質の重み格子エラー, 地表材質の重み格子諸元, 高さ格子, 高さ格子エラー, 高さ格子諸元
 };
 pub use compile::コンパイル済みシーン;
 pub use error::{アセットのコンパイルError, ソースのglTFのparseError, ソースのglTFのreadError, ソースのglTFの値の確認Error, ソースのファイルのreadError, 画像の復号Error};

@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::見下ろし図::{等高線の生成Error, 粗マスの一辺の生成Error, 粗マスの塗りの生成Error, 粗マスの計算Error};
 
-/// 見下ろし図の下書きの区画を読めない理由とは、下書きの区画の値が、等高線・粗マスの一辺・粗マスの塗りの検査を通らないか、有無の印か層の番号が決まった値でない理由のことである。
+/// 見下ろし図の下書きの区画のreadErrorとは、下書きの区画の値が、等高線・粗マスの一辺・粗マスの塗りの検査を通らないか、有無の印か層の番号が決まった値でない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 見下ろし図の下書きの区画のreadError {
     /// 等高線の高さか頂点の並びが、等高線の検査を通らない。

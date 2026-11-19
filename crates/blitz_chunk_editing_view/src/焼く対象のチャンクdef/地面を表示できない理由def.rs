@@ -5,7 +5,7 @@ use blitz_engine::チャンク一辺の生成Error;
 use blitz_math::大域ワールド位置の変換Error;
 use blitz_render::レンダラーError;
 use blitz_scene_conversion::描画入力の変換Error;
-use blitz_terrain_bake::地形の焼きError;
+use blitz_terrain_bake::地形のベイクError;
 use thiserror::Error;
 
 /// 地面を表示できない理由とは、高さ場か材質の重みの寸法の食い違い・焼き・チャンク一辺・チャンクの中心・描画の形式への変換・レンダラーへの追加か差し替えのどれかが失敗したか、描画束の登録に失敗したことである(群を持つ描画束の登録不可か、レンダラー側で登録が受け付けられなかった)。
@@ -19,7 +19,7 @@ pub enum 地面の表示Error {
     材質の重みの寸法がチャンクと違う,
     /// 高さ場から地面の描画対象を焼けなかった。
     #[error("高さのファイルから地面の描画対象を焼けなかった: {0}")]
-    焼けなかった(#[from] 地形の焼きError),
+    焼けなかった(#[from] 地形のベイクError),
     /// 散布の円錐の頂点を、エンジンのメッシュ頂点属性にできなかった。
     #[error("散布の円錐の頂点をメッシュ頂点属性にできなかった: {0}")]
     頂点属性にできなかった(#[from] blitz_engine::メッシュ頂点属性の生成Error),
