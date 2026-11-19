@@ -12,8 +12,8 @@ use super::切り出した基準def::切り出した基準;
 use super::応答の確認def::取得する;
 use super::手書きのhttpの送り手def::手書きのhttpの送り手;
 use super::確認の失敗def::確認の失敗;
-use super::起動したエディターdef::起動したエディター;
 use super::起こし方def::起こし方;
+use super::起動したエディターdef::起動したエディター;
 
 fn 保存先の名前() -> String {
     format!("仕様新規.{仕様編集の拡張子の語}")

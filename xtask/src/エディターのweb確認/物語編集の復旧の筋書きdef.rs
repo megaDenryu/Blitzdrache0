@@ -10,8 +10,8 @@ use super::切り出した基準def::切り出した基準;
 use super::手書きのhttpの送り手def::手書きのhttpの送り手;
 use super::物語編集の筋書きdef::{物語編集の拡張子の語, 物語編集の道具の種類の語};
 use super::確認の失敗def::確認の失敗;
-use super::起動したエディターdef::起動したエディター;
 use super::起こし方def::起こし方;
+use super::起動したエディターdef::起動したエディター;
 
 /// 自動保存のファイルの拡張子(点を除く)。Web の契約(`crates/blitz_editor_core/src/自動保存のファイルdef.rs` の `拡張子`)と同じ拡張子である。
 const 自動保存の拡張子の語: &str = "blitzautosave";

@@ -30,10 +30,10 @@ mod 物語編集の筋書きdef;
 mod 物語編集の筋書きの見本def;
 #[path = "エディターのweb確認/確認の失敗def.rs"]
 mod 確認の失敗def;
-#[path = "エディターのweb確認/起動したエディターdef.rs"]
-mod 起動したエディターdef;
 #[path = "エディターのweb確認/起こし方def.rs"]
 mod 起こし方def;
+#[path = "エディターのweb確認/起動したエディターdef.rs"]
+mod 起動したエディターdef;
 
 #[path = "エディターのweb確認/編集ファイルの開閉の筋書きdef.rs"]
 mod 編集ファイルの開閉の筋書きdef;
@@ -45,8 +45,8 @@ use crate::リポジトリのパス::リポジトリの中の木を組み立て�
 use エディターの組み立て::try_エディターを組む;
 use 手書きのhttpの送り手def::手書きのhttpの送り手;
 use 確認の失敗def::確認の失敗;
-use 起動したエディターdef::起動したエディター;
 use 起こし方def::起こし方;
+use 起動したエディターdef::起動したエディター;
 
 pub(crate) fn エディターのwebを確認する(引数一覧: &[String]) -> ExitCode {
     if let Some(知らない引数) = 引数一覧.first() {

@@ -3,8 +3,8 @@
 use axum::http::header::{HOST, ORIGIN};
 use axum::http::{HeaderMap, Uri};
 
-use crate::接続を断る理由def::接続を断る理由;
 use crate::ホストとポート番号def::{ホストとポート番号, ホストとポート番号を読めないError};
+use crate::接続を断る理由def::接続を断る理由;
 
 /// ヘッダーの申告とは、要求のあるヘッダーが、無いか、1つだけ読めたか、読めなかったかのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
