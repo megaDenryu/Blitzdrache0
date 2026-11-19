@@ -42,6 +42,8 @@ mod 木の組み方;
 mod 欄の値の変換;
 #[path = "欄の確定errordef.rs"]
 mod 欄の確定errordef;
+#[path = "シーンビューで扱う形def.rs"]
+mod シーンビューで扱う形def;
 #[path = "画面の寸法.rs"]
 mod 画面の寸法;
 #[path = "箱の欄def.rs"]
@@ -54,6 +56,7 @@ mod 鏡に映す欄def;
 pub use モデルの表示def::モデルの表示;
 pub use モデルの表示def::モデルの表示Error;
 pub use モデルの表示def::映す対象のモデル;
+pub use シーンビューで扱う形def::{シーンビューで扱う形, シーンビューで扱う形の鍵};
 pub use モデルの配置::toモデルのワールド位置;
 pub use 形の層の一覧のパネルdef::形の層の一覧のパネル;
 pub use 形の層の一覧のパネルの名乗り::形の層の一覧のパネルの名乗り;
