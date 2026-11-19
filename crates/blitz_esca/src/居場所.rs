@@ -82,7 +82,7 @@ impl 旅行者の居場所 {
     }
 
     /// 居場所から描画用DTOを取り出す一方向の射影(M射影関数の型シグネチャを満たす)。
-    pub fn 描画位置を射影する(&self) -> 旅行者の描画位置 {
+    pub fn to描画位置(&self) -> 旅行者の描画位置 {
         旅行者の描画位置::new(self.現在地.東(), self.現在地.北())
     }
 }
@@ -90,5 +90,5 @@ impl 旅行者の居場所 {
 // try_歩行を状態遷移させる が状態遷移の役割(MModelState・MCommand・MStateMachineReadOnlyInput から MModelState・MModelEvent、失敗しない)を満たすことをコンパイラに確かめさせる。
 const _: M状態遷移関数<旅行者の居場所, 旅行者の意図Command, 歩行の状態遷移の規則, 状態遷移Parameter, 旅行者Event, std::convert::Infallible> = M状態遷移関数::new(旅行者の居場所::try_歩行を状態遷移させる);
 
-// 描画位置を射影する が射影の役割(MModelState から M不変Data)を満たすことをコンパイラに確かめさせる。
-const _: M射影関数<旅行者の居場所, 旅行者の描画位置> = M射影関数::new(旅行者の居場所::描画位置を射影する);
+// to描画位置 が射影の役割(MModelState から M不変Data)を満たすことをコンパイラに確かめさせる。
+const _: M射影関数<旅行者の居場所, 旅行者の描画位置> = M射影関数::new(旅行者の居場所::to描画位置);
