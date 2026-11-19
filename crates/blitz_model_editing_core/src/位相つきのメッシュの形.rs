@@ -19,8 +19,8 @@ mod 位相つきのメッシュの生成errordef;
 mod 元の形のメッシュの組み立て器def;
 #[path = "位相つきのメッシュの形/操作のメッシュの組み立て器def.rs"]
 mod 操作のメッシュの組み立て器def;
-#[path = "位相つきのメッシュの形/空でない番号Listdef.rs"]
-mod 空でない番号Listdef;
+#[path = "位相つきのメッシュの形/空でない番号listdef.rs"]
+mod 空でない番号listdef;
 #[path = "位相つきのメッシュの形/要素の引き継ぎdef.rs"]
 mod 要素の引き継ぎdef;
 #[path = "位相つきのメッシュの形/辺の番号def.rs"]
@@ -41,7 +41,7 @@ pub use 位相つきのメッシュdef::位相つきのメッシュ;
 pub use 位相つきのメッシュの生成errordef::位相つきのメッシュの生成Error;
 pub use 元の形のメッシュの組み立て器def::元の形のメッシュの組み立て器;
 pub use 操作のメッシュの組み立て器def::操作のメッシュの組み立て器;
-pub use 空でない番号Listdef::空でない番号List;
+pub use 空でない番号listdef::空でない番号List;
 pub use 要素の引き継ぎdef::要素の引き継ぎ;
 pub use 辺の番号def::辺の番号;
 pub use 面の番号def::面の番号;

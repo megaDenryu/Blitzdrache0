@@ -12,10 +12,10 @@ use crate::{位相つきのメッシュ, 頂点の識別子, 頂点の番号};
 impl 頂点の移動の記録 {
     /// 箱の今の結果のメッシュと、頂点の変位Listから、頂点の移動の記録を作る。動かす頂点が1つでもメッシュに無ければ拒む。
     /// 記録する頂点は、動かした頂点と、動かした頂点を角に持つ面の角の頂点であり、動かしていない頂点の変位は零である。記録する面は、動かした頂点を角に持つ面の全部である。並びはメッシュの並びの順である。
-    pub(crate) fn try_fromメッシュと頂点の変位List(メッシュ: &位相つきのメッシュ, 変位List: &頂点の変位List) -> Result<Self, 頂点の移動の記録の生成Error> {
+    pub(crate) fn try_fromメッシュと頂点の変位list(メッシュ: &位相つきのメッシュ, 変位list: &頂点の変位List) -> Result<Self, 頂点の移動の記録の生成Error> {
         let 番号map: HashMap<&頂点の識別子, 頂点の番号> = メッシュ.iter頂点の番号と頂点().map(|(番号, 頂点)| (頂点.識別子(), 番号)).collect();
         let mut 変位map: HashMap<頂点の番号, 変位<ローカル>> = HashMap::new();
-        for 組 in 変位List.変位list() {
+        for 組 in 変位list.変位list() {
             let Some(番号) = 番号map.get(組.頂点()) else {
                 return Err(頂点の移動の記録の生成Error::動かす頂点がメッシュに無い { 頂点: 組.頂点().clone() });
             };

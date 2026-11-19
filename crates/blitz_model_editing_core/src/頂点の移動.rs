@@ -9,10 +9,10 @@ mod 変位の有限の確認;
 mod 記録した頂点def;
 #[path = "頂点の移動/記録した面def.rs"]
 mod 記録した面def;
-#[path = "頂点の移動/頂点の変位Listdef.rs"]
-mod 頂点の変位Listdef;
-#[path = "頂点の移動/頂点の変位Listの生成errordef.rs"]
-mod 頂点の変位Listの生成errordef;
+#[path = "頂点の移動/頂点の変位listdef.rs"]
+mod 頂点の変位listdef;
+#[path = "頂点の移動/頂点の変位listの生成errordef.rs"]
+mod 頂点の変位listの生成errordef;
 #[path = "頂点の移動/頂点の変位def.rs"]
 mod 頂点の変位def;
 #[path = "頂点の移動/頂点の移動の記録def.rs"]
@@ -26,8 +26,8 @@ mod 頂点の移動の写し直し;
 
 pub use 記録した頂点def::記録した頂点;
 pub use 記録した面def::記録した面;
-pub use 頂点の変位Listdef::頂点の変位List;
-pub use 頂点の変位Listの生成errordef::頂点の変位Listの生成Error;
+pub use 頂点の変位listdef::頂点の変位List;
+pub use 頂点の変位listの生成errordef::頂点の変位Listの生成Error;
 pub use 頂点の変位def::頂点の変位;
 pub use 頂点の移動の記録def::頂点の移動の記録;
 pub use 頂点の移動の記録の生成errordef::頂点の移動の記録の生成Error;
