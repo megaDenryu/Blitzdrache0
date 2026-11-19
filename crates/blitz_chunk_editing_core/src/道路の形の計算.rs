@@ -5,8 +5,8 @@
 
 #[path = "道路の形の計算/区間の三次式def.rs"]
 mod 区間の三次式def;
-#[path = "道路の形の計算/弧長の表def.rs"]
-mod 弧長の表def;
+#[path = "道路の形の計算/弧長listdef.rs"]
+mod 弧長listdef;
 #[path = "道路の形の計算/散布除外バッファdef.rs"]
 mod 散布除外バッファdef;
 #[path = "道路の形の計算/曲線の点def.rs"]

@@ -27,5 +27,5 @@ impl 曲線を区切る数 {
     }
 }
 
-/// three.js の `Curve` の `arcLengthDivisions` の既定値。切土盛土・泥の焼き直し・散布の除外の標本は、この区切る数の弧長の表を使う。
+/// three.js の `Curve` の `arcLengthDivisions` の既定値。切土盛土・泥の焼き直し・散布の除外の標本は、この区切る数の弧長Listを使う。
 pub(crate) const 弧長の表の既定の区切る数: u32 = 200;
