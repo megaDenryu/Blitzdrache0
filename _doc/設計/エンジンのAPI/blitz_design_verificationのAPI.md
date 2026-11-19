@@ -174,7 +174,7 @@
 
 `関数の役割::全部の一覧` は10役割を返し、`型引数の数を受け取れるか` は役割ごとの件数を検査し、`M状態遷移関数` だけは6件と7件を受け入れる。根拠: `crates/blitz_design_verification/src/導出/関数の役割def.rs:36`、`crates/blitz_design_verification/src/導出/関数の役割def.rs:68`。
 
-評価は型引数の件数が合わない宣言から関係を導かず、適用する規則ごとに `導出の欠けの理由::役割の型引数の数が合わない` を返す。根拠: `crates/blitz_design_verification/src/導出/役割の宣言の選び方.rs:16`。
+評価は型引数の件数が合わない宣言から関係を導かず、適用する規則ごとに `導出の欠落の理由::役割の型引数の数が合わない` を返す。根拠: `crates/blitz_design_verification/src/導出/役割の宣言の選び方.rs:16`。
 
 `型の表記を読む` は参照・寿命・可変参照と `Vec`・`Option`・`Box`・`BTreeSet`・`Arc` の包みを除いて中身を読み、`Arc` の修飾だけを標準の表記に制限する(判断5)。根拠: `crates/blitz_design_verification/src/導出/型の表記の読み方.rs:48`、`crates/blitz_design_verification/src/導出/型の表記の読み方.rs:60`、`crates/blitz_design_verification/src/導出/型の表記の読み方.rs:125`。
 
@@ -188,7 +188,7 @@
 
 評価は、原文を読めない場合や有効な型引数名に当たる場合に欠けを返し、定義を探せない場合にはモジュールパスが空の型を残すと同時に欠けを返す。根拠: `crates/blitz_design_verification/src/導出/名指す型の読み取り.rs:24`。
 
-`導出の欠け` は出どころ・理由・導けなかった関係を返し、定義を探せなかった理由の `名指せなかった変数の位置` は、その変数を後の原子が使うなら `本体の途中`、使わないなら `頭の端点` になる。根拠: `crates/blitz_design_verification/src/導出/導出の結果def.rs:76`、`crates/blitz_design_verification/src/導出/名指す型の読み取り.rs:60`。
+`導出の欠落` は出どころ・理由・導けなかった関係を返し、定義を探せなかった理由の `名指せなかった変数の位置` は、その変数を後の原子が使うなら `本体の途中`、使わないなら `頭の端点` になる。根拠: `crates/blitz_design_verification/src/導出/導出の結果def.rs:76`、`crates/blitz_design_verification/src/導出/名指す型の読み取り.rs:60`。
 
 `落とした宣言が弱める答え一覧` は `落とした宣言Kind` を読む規則の頭から答えを集め、マーカーの宣言を落とした場合には付いているマーカーも加える。根拠: `crates/blitz_design_verification/src/導出/落とした宣言が弱める答え.rs:27`。
 
