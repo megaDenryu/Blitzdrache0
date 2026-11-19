@@ -12,6 +12,6 @@ use crate::vulkan::graph::state::画像状態;
 ///
 /// 注意: layoutをUNDEFINEDにしてはならない。重みの画像は書き換えないフレームも中身を保ち、
 /// UNDEFINEDからの切り替えは中身を捨てることを許すためである。
-pub(crate) fn 材質テクスチャの画素段読み直後状態() -> 画像状態 {
+pub(crate) fn 材質テクスチャを画素段で読んだ直後の状態() -> 画像状態 {
     画像状態::new(vk::PipelineStageFlags2::FRAGMENT_SHADER, vk::AccessFlags2::SHADER_SAMPLED_READ, vk::ImageLayout::SHADER_READ_ONLY_OPTIMAL)
 }
