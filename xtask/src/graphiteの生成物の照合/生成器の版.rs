@@ -10,7 +10,7 @@ const 生成器のリポジトリ: &str = "https://github.com/megaDenryu/Graphit
 
 /// Cargo.lock が固定した graphite のコミット(40桁の16進)。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct Graphiteの固定の版(String);
+pub(crate) struct Graphiteの固定バージョン(String);
 
 /// 入れた生成器の出どころが、固定の版と一致しなかった理由。
 #[derive(Debug, PartialEq, Eq)]
@@ -20,7 +20,7 @@ pub(crate) enum 生成器の版の食い違い {
     コミットを確かめられない出どころ { 入れた出どころ: String },
 }
 
-impl Graphiteの固定の版 {
+impl Graphiteの固定バージョン {
     /// Cargo.lock の本文から、名前が graphite の包みの `source` の `#` の後ろのコミットを読む。git から取っていなければ無しである。
     pub(crate) fn 依存のバージョンを固定したファイルの本文から読む(本文: &str) -> Option<Self> {
         let mut graphiteの包みか = false;

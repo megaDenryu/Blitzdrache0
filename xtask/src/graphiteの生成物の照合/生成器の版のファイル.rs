@@ -8,7 +8,7 @@
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::照合の失敗::Graphiteの生成物の照合Error;
-use super::生成器の版::Graphiteの固定の版;
+use super::生成器の版::Graphiteの固定バージョン;
 use crate::リポジトリのパス::リポジトリの中のパス;
 
 blitz_file::パスの木! {
@@ -55,7 +55,7 @@ impl 入れた生成器の確かめ {
             パス: self.依存のバージョンを固定したファイル.to_string(),
             誤り,
         })?;
-        let 固定の版 = Graphiteの固定の版::依存のバージョンを固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合Error::固定の版が無い)?;
+        let 固定の版 = Graphiteの固定バージョン::依存のバージョンを固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合Error::固定の版が無い)?;
         let 記録 = match self.入れた道具の記録.try_文字列として読む() {
             Ok(記録) => 記録,
             Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => String::new(),

@@ -5,15 +5,15 @@ use std::path::PathBuf;
 
 use crate::conform::走査した原文の一覧::走査した原文List;
 use crate::graphiteの生成物の照合::graphiteへの依存::graphiteに依存するか;
-use crate::graphiteの生成物の照合::生成器の版::{Graphiteの固定の版, 生成器の版の食い違い};
+use crate::graphiteの生成物の照合::生成器の版::{Graphiteの固定バージョン, 生成器の版の食い違い};
 use crate::graphiteの生成物の照合::生成物を持つパッケージ::生成物を持つパッケージList;
 
 const コミット: &str = "8d264e19bd7c44c54d45316a17c10aa03cb9d9e3";
 
-fn 固定の版() -> Graphiteの固定の版 {
+fn 固定の版() -> Graphiteの固定バージョン {
     let 本文 =
         format!("[[package]]\nname = \"graphite-codegen\"\nsource = \"git+https://github.com/megaDenryu/Graphite#ffff\"\n\n[[package]]\nname = \"graphite\"\nversion = \"0.1.0\"\nsource = \"git+https://github.com/megaDenryu/Graphite#{コミット}\"\n");
-    Graphiteの固定の版::依存のバージョンを固定したファイルの本文から読む(&本文).unwrap_or_else(|| panic!("graphite の固定の版を読めなかった"))
+    Graphiteの固定バージョン::依存のバージョンを固定したファイルの本文から読む(&本文).unwrap_or_else(|| panic!("graphite の固定の版を読めなかった"))
 }
 
 fn 題材の原文一覧() -> 走査した原文List {
@@ -46,7 +46,7 @@ fn パッケージの宣言のどの書き方のgraphiteへの依存もgraphite�
 fn 名前がgraphiteの包みのコミットだけを読み入れ直しのコマンドのrevへそのコミットを入れる() {
     assert_eq!(固定の版().コミット(), コミット);
     assert!(固定の版().生成器を入れるコマンド().contains(&format!("--rev {コミット}")));
-    assert_eq!(Graphiteの固定の版::依存のバージョンを固定したファイルの本文から読む("[[package]]\nname = \"graphite\"\nsource = \"path+file:///C:/Graphite\"\n"), None);
+    assert_eq!(Graphiteの固定バージョン::依存のバージョンを固定したファイルの本文から読む("[[package]]\nname = \"graphite\"\nsource = \"path+file:///C:/Graphite\"\n"), None);
 }
 
 #[test]
