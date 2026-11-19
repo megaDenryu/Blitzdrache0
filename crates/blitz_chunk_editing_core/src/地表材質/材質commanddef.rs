@@ -5,7 +5,7 @@
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
-use super::材質のコマンドを確かめられない理由def::材質のコマンドの確認Error;
+use super::材質のコマンドの確認errordef::材質のコマンドの確認Error;
 use super::材質の筆跡def::材質の筆跡;
 use super::確かめた材質のコマンドdef::確かめた材質のコマンド;
 use crate::{チャンクの格子点の範囲, 世界の材質の格子, 世界の高さの格子, 格子点の矩形};
