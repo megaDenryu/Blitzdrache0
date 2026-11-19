@@ -17,13 +17,13 @@ mod 借りたウインドウの描画先の表def;
 #[path = "ウインドウの描画先の表def/退役したウインドウの資源def.rs"]
 mod 退役したウインドウの資源def;
 
-pub(in crate::renderer) use uiだけを描くメインでないウインドウの取得::UI単独描画ウインドウ;
+pub(in crate::renderer) use uiだけを描くメインでないウインドウの取得::UIだけを描くウインドウ;
 pub(in crate::renderer) use ウインドウの在りかdef::ウインドウの在りか;
 pub use ウインドウの描画先の番号def::ウインドウの描画先の番号;
 pub use 借りたウインドウの描画先の表def::借りたウインドウの描画先の表;
 
 use super::ウインドウの描画先def::ウインドウの描画先;
-use super::視点ごとの描画資源の表def::番号で指す位置の並びdef::{古い番号, 番号で指す位置の並び};
+use super::視点ごとの描画資源の表def::番号で指す位置listdef::{古い番号, 番号で指す位置List};
 use super::視点ごとの描画資源の表def::破棄待ちの列;
 use crate::error::{ウインドウの描画先Error, レンダラーError};
 use crate::extent::非ゼロ寸法;
@@ -33,7 +33,7 @@ use 退役したウインドウの資源def::{退役したウインドウの資�
 
 pub(in crate::renderer) struct ウインドウの描画先の表 {
     メイン: ウインドウの描画先, // レンダラーを作るときに渡されたメインのウインドウの描画先
-    位置の並び: 番号で指す位置の並び<ウインドウの描画先>,
+    位置の並び: 番号で指す位置List<ウインドウの描画先>,
     破棄待ち: 破棄待ちの列<退役したウインドウの資源>,
 }
 
@@ -41,7 +41,7 @@ impl ウインドウの描画先の表 {
     pub(in crate::renderer) fn new(メイン: ウインドウの描画先) -> Self {
         Self {
             メイン,
-            位置の並び: 番号で指す位置の並び::default(),
+            位置の並び: 番号で指す位置List::default(),
             破棄待ち: 破棄待ちの列::default(),
         }
     }
