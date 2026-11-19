@@ -35,6 +35,8 @@ mod ワールドに置いた形def;
 mod 上部ツールバーの操作def;
 #[path = "層の行def.rs"]
 mod 層の行def;
+#[path = "層の状態の表記.rs"]
+mod 層の状態の表記;
 #[path = "形の層の一覧のパネルdef.rs"]
 mod 形の層の一覧のパネルdef;
 #[path = "形の層の一覧のパネルの名乗り.rs"]
@@ -51,6 +53,8 @@ mod 映しているファイルdef;
 mod 木の組み方;
 #[path = "欄の値の変換.rs"]
 mod 欄の値の変換;
+#[path = "当て先の表記.rs"]
+mod 当て先の表記;
 #[path = "欄の確定errordef.rs"]
 mod 欄の確定errordef;
 #[path = "シーンビューで扱う形def.rs"]
@@ -77,6 +81,8 @@ mod 選んだ層def;
 mod 選ぶ要素の欄の材料def;
 #[path = "鏡に映す欄def.rs"]
 mod 鏡に映す欄def;
+#[path = "面取りの欄def.rs"]
+mod 面取りの欄def;
 #[path = "拾った要素def.rs"]
 mod 拾った要素def;
 #[path = "面の扇の分け方.rs"]
