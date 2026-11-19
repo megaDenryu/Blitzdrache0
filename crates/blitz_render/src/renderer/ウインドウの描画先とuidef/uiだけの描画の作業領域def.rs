@@ -3,20 +3,20 @@
 //! 失敗したフレームで書き戻さなかった並びは捨てられ、次のフレームが改めて確保する。失敗の後はレンダラーを破棄する約束であり、書き戻す経路を全部の分岐へ通すより費用が小さいためである。
 //! `描くウインドウの作業領域`がこの値を欄に持つ。分けた型にするのは、UIだけの描画の借りた値(`UIだけの描画のウインドウの側`)が3Dの描画の並びを借りないためである。
 
-use super::super::ウインドウの描画先の表def::UI単独描画ウインドウ;
+use super::super::ウインドウの描画先の表def::UIだけを描くウインドウ;
 use crate::vulkan::frame::提示する画像;
 
-/// UIだけの描画の作業領域とは、UIだけの描画が借りて書き戻す、UI単独描画ウインドウの並びと提示する画像の並びの組のことである。
+/// UIだけの描画の作業領域とは、UIだけの描画が借りて書き戻す、UIだけを描くウインドウの並びと提示する画像の並びの組のことである。
 #[derive(Default)]
 pub(in crate::renderer) struct UIだけの描画の作業領域 {
-    ui単独描画ウインドウlist: Vec<UI単独描画ウインドウ>, // 提示画像を取得してUIを組み立てたメインでないウインドウ
+    uiだけを描くウインドウlist: Vec<UIだけを描くウインドウ>, // 提示画像を取得してUIを組み立てたメインでないウインドウ
     提示する画像list: Vec<提示する画像>,                 // 送信と提示へ渡す全ウインドウの提示する画像
 }
 
 impl UIだけの描画の作業領域 {
     /// メインでないウインドウを積む空の並びを渡す。
-    pub(in crate::renderer) fn take_ui単独描画ウインドウlist(&mut self) -> Vec<UI単独描画ウインドウ> {
-        std::mem::take(&mut self.ui単独描画ウインドウlist)
+    pub(in crate::renderer) fn take_uiだけを描くウインドウlist(&mut self) -> Vec<UIだけを描くウインドウ> {
+        std::mem::take(&mut self.uiだけを描くウインドウlist)
     }
 
     /// 提示する画像を積む空の並びを渡す。
@@ -25,10 +25,10 @@ impl UIだけの描画の作業領域 {
     }
 
     /// 提示し終えた2つの並びを、空にして書き戻す。
-    pub(in crate::renderer) fn set使い終えたlist(&mut self, mut ui単独描画ウインドウlist: Vec<UI単独描画ウインドウ>, mut 提示する画像list: Vec<提示する画像>) {
-        ui単独描画ウインドウlist.clear();
+    pub(in crate::renderer) fn set使い終えたlist(&mut self, mut uiだけを描くウインドウlist: Vec<UIだけを描くウインドウ>, mut 提示する画像list: Vec<提示する画像>) {
+        uiだけを描くウインドウlist.clear();
         提示する画像list.clear();
-        self.ui単独描画ウインドウlist = ui単独描画ウインドウlist;
+        self.uiだけを描くウインドウlist = uiだけを描くウインドウlist;
         self.提示する画像list = 提示する画像list;
     }
 }
