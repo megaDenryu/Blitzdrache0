@@ -6,18 +6,18 @@ import { 割り当てられた操作を探す } from '../キー割り当て/キ�
 import type { 物語編集のページの状態 } from '../ページの状態/index.ts'
 import { ショートカットを実行する } from './ショートカットを実行する.ts'
 
-// ショートカットの受けの設定とは、ショートカットの受けを置く配置によって決まる、2つの違いのことである。
+// ショートカットの受け手の設定とは、ショートカットの受け手を置く配置によって決まる、2つの違いのことである。
 // 重ねて出す区画を持つ配置(広い画面)は、区画が開いている間、Escape で閉じるだけにする。先に受けるは、キー割り当ての区画がキー入力待ちの間にキーを読むために使う。
-export interface ショートカットの受けの設定 {
+export interface ショートカットの受け手の設定 {
     readonly 重ねて出す区画を持つか: boolean
     readonly 先に受ける?: (キー: KeyboardEvent) => boolean
 }
 
-// ショートカットの受けとは、キーボードのキーをページの body で受け、キー割り当て表に合う操作を実行する係のことである。
+// ショートカットの受け手とは、キーボードのキーをページの body で受け、キー割り当て表に合う操作を実行する係のことである。
 // キーはフォーカスの位置に依存しないように body で受ける。画面の部品で受けると、何もフォーカスしていないときにキーが届かない。
 // ただし、フォーカスが body 以外の要素にあり、その要素がページの根の外(シェルのエクスプローラーの入力欄など)なら、素通しする。ページの根の中から来たキーは、根で受けた印を付けて見分ける。
 // 配置を作るときに作り、片付けるときに片付ける(body のキーの聞き取りを外す)。日本語入力の変換中のキーは受けない。
-export class ショートカットの受け {
+export class ショートカットの受け手 {
     private readonly 本体 = new DocumentBodyC()
     private readonly 聞き取り = (キー: KeyboardEvent): void => this.キーを受ける(キー)
     private readonly ページの中のキー = new WeakSet<KeyboardEvent>()
@@ -27,7 +27,7 @@ export class ショートカットの受け {
 
     constructor(
         private readonly 状態: 物語編集のページの状態,
-        private readonly 設定: ショートカットの受けの設定,
+        private readonly 設定: ショートカットの受け手の設定,
         private readonly ページの根: DivC,
     ) {
         this.ページの根.addTypedEventListener('keydown', this.根の聞き取り)
