@@ -7,9 +7,9 @@ use blitz_render::{布定数, 布素材};
 use blitz_sim::拘束グラフ::目標拘束のバッチ;
 use blitz_sim::{xpbd_gpu_layout, 布の彩色済み拘束, 布の物性, 布データ};
 
-use super::布の構築Error;
+use super::布の組み立てError;
 
-pub(super) fn try_布素材を組む(データ: &布データ, 物性: &布の物性, 目標拘束: &目標拘束のバッチ, 目標の更新対応一覧: Vec<目標の更新対応>, 定数: 布定数) -> Result<布素材, 布の構築Error> {
+pub(super) fn try_布素材を組む(データ: &布データ, 物性: &布の物性, 目標拘束: &目標拘束のバッチ, 目標の更新対応一覧: Vec<目標の更新対応>, 定数: 布定数) -> Result<布素材, 布の組み立てError> {
     let 拘束 = 布の彩色済み拘束::try_new(データ, 物性)?;
     let 色の区間一覧 = 拘束
         .色の区間一覧()

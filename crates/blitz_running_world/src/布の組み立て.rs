@@ -3,28 +3,28 @@
 //! XPBDの参照比較の題材は`参照比較の布`(題材の形が決める仕様と固定は`参照比較の題材の形`)にある。数値はFoxのスケール(1単位約1cm)前提。
 //! 布の刻み幅は時間の規律の基本刻みをここで1度だけ検証付きの型にし、GPUの定数と参照計算の条件の両方へ同じ値を渡す。
 
-#[path = "布の構築/attach.rs"]
+#[path = "布の組み立て/attach.rs"]
 mod attach;
-#[path = "布の構築/material.rs"]
+#[path = "布の組み立て/material.rs"]
 mod material;
-#[path = "布の構築/preset.rs"]
+#[path = "布の組み立て/preset.rs"]
 mod preset;
-#[path = "布の構築/参照比較の布.rs"]
+#[path = "布の組み立て/参照比較の布.rs"]
 mod 参照比較の布;
-#[path = "布の構築/参照比較の題材の形.rs"]
+#[path = "布の組み立て/参照比較の題材の形.rs"]
 mod 参照比較の題材の形;
-#[path = "布の構築/布の構築errordef.rs"]
-mod 布の構築errordef;
-#[path = "布の構築/布の目標拘束def.rs"]
+#[path = "布の組み立て/布の組み立てerrordef.rs"]
+mod 布の組み立てerrordef;
+#[path = "布の組み立て/布の目標拘束def.rs"]
 mod 布の目標拘束def;
 
 use preset::{try_マントを構築する, try_吊るし布を構築する};
-pub use 布の構築errordef::布の構築Error;
+pub use 布の組み立てerrordef::布の組み立てError;
 
 use crate::{布の作り方, 布の参照比較};
 
 /// 布の作り方から組み上げた布の一式。参照比較の方式だけが、終了時にCPUの参照計算と突き合わせる材料を持つ。
-pub struct 布の構築物 {
+pub struct 布の組み立て物 {
     pub 素材: blitz_render::布素材,
     pub(crate) プリセット: 布プリセット,
     pub(crate) 参照比較: Option<布の参照比較>,
@@ -33,7 +33,7 @@ pub struct 布の構築物 {
 /// 起動指定の布の作り方から布の一式を作る。受け取るのは布の作り方と描画シーン、
 /// 返すのは布を持たない起動では`None`である。布の作り方ごとにどの原型へ布を張るかを決めるのはこの工程だけであり、
 /// 呼び出し元は布の作り方の種類を1つも知らずに一式を受け取る。
-pub fn try_布の作り方から構築する(布の作り方: 布の作り方, 描画シーン: &blitz_render::描画シーン素材, 基本刻み: blitz_math::秒) -> Result<Option<布の構築物>, 布の構築Error> {
+pub fn try_布の作り方から構築する(布の作り方: 布の作り方, 描画シーン: &blitz_render::描画シーン素材, 基本刻み: blitz_math::秒) -> Result<Option<布の組み立て物>, 布の組み立てError> {
     let 刻み幅 = blitz_render::布の刻み幅::try_new(基本刻み)?;
     let (素材, プリセット, 参照比較) = match 布の作り方 {
         布の作り方::なし => return Ok(None),
@@ -62,7 +62,7 @@ pub fn try_布の作り方から構築する(布の作り方: 布の作り方, �
             (素材, プリセット, Some(参照比較))
         }
     };
-    Ok(Some(布の構築物 { 素材, プリセット, 参照比較 }))
+    Ok(Some(布の組み立て物 { 素材, プリセット, 参照比較 }))
 }
 
 pub(super) const 一辺粒子数: u32 = 32;

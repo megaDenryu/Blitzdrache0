@@ -107,7 +107,7 @@ crates/blitz_esca/src/地点と経路/開閉の予定.rs:80	#[error("前の時�
 crates/blitz_render/src/cascade.rs:22	#[path = "cascade/平行投影の奥行きの帯def.rs"]
 crates/blitz_render/src/テストツール/法則/平行投影の入口の多段.rs:53	assert!(視点.距離.値() < calc断面の半対角(), "このテストは帯の手前が近クリップより手前になる視点を要る");
 crates/blitz_render/src/テストツール/法則/平行投影の入口の多段.rs:60	assert!(差 <= 許容差, "帯が近クリップを越えるとき距離区分0は下限の1メートルである(差{差}、許容差{許容差})");
-crates/blitz_running_world/src/布の構築.rs:96	f32::from(u16::try_from(帯数).unwrap_or_else(|_| panic!("帯数がu16に収まらない: {帯数}")))
+crates/blitz_running_world/src/布の組み立て.rs:96	f32::from(u16::try_from(帯数).unwrap_or_else(|_| panic!("帯数がu16に収まらない: {帯数}")))
 crates/blitz_timeline_editing_view/src/lib.rs:40	#[path = "上の帯の操作def.rs"]
 crates/blitz_timeline_editing_view/src/木の組み方.rs:8	#[path = "木の組み方/上の帯の木.rs"]
 crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs:25	return 文字表示("上の帯の「新しく作る」か「開く」で、タイムラインを映してください。").into();
