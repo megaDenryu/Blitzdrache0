@@ -11,7 +11,7 @@ export const シートのタブバーのクラス = style({
     flex: '0 0 auto',
 })
 
-export const シートタブの並びのクラス = style({ display: 'flex', alignItems: 'center', gap: '4px' })
+export const シートタブの列のクラス = style({ display: 'flex', alignItems: 'center', gap: '4px' })
 
 export const シートタブのクラス = style({ flex: '0 0 auto', whiteSpace: 'nowrap', fontWeight: 'bold' })
 

@@ -2,14 +2,14 @@ import { DivC } from 'sengen-ui'
 import type { 仕様データの素データ } from '../../../生成/仕様編集.ts'
 import type { 仕様編集の操作係 } from '../操作/仕様編集の操作係.ts'
 import { シートタブ } from './シートタブ.ts'
-import { シートタブの並びのクラス } from './style.css.ts'
+import { シートタブの列のクラス } from './style.css.ts'
 
-// シートタブの並びとは、ファイルのシートをタブとして位置の順に横へ並べた部品のことである。映し直すときは、タブの数を末尾で合わせ、中身だけを書き換える。
-export class シートタブの並び extends DivC {
+// シートタブの列とは、ファイルのシートをタブとして位置の順に横へ並べた部品のことである。映し直すときは、タブの数を末尾で合わせ、中身だけを書き換える。
+export class シートタブの列 extends DivC {
     private readonly タブList: シートタブ[] = []
 
     constructor(private readonly 操作: 仕様編集の操作係) {
-        super({ class: シートタブの並びのクラス })
+        super({ class: シートタブの列のクラス })
     }
 
     映す(ファイル: 仕様データの素データ, 選んでいる識別子: string | undefined): void {
