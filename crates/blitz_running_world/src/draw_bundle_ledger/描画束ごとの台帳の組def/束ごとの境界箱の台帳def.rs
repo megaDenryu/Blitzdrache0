@@ -36,6 +36,6 @@ impl 束ごとの境界箱の台帳 {
 
     /// 持っているすべての束の箱を合わせた箱。箱を持つ束が1つも無ければ無い。軸ごとの最小と最大だけで合わせるため、束を並べる順は結果に効かない。
     pub(super) fn calc全束を囲む箱(&self) -> Option<世界の境界箱> {
-        世界の境界箱::from箱の並び(self.箱.values().copied())
+        世界の境界箱::from箱list(self.箱.values().copied())
     }
 }
