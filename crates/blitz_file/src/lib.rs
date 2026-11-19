@@ -21,7 +21,7 @@ mod コピー先の確認errordef;
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
-#[path = "ディレクトリListdef.rs"]
+#[path = "ディレクトリ_仮listdef.rs"]
 mod ディレクトリListdef;
 #[path = "ディレクトリの中の項目def.rs"]
 mod ディレクトリの中の項目def;
