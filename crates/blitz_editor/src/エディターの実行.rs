@@ -3,8 +3,8 @@ use blitz_editor_view::ファイルの選び方;
 use winit::event_loop::{ControlFlow, EventLoop};
 
 use crate::イベントループの受け手def::イベントループの受け手;
-use crate::エディターのウィンドウdef::{エディターの停止Error, 閉じたエディターの終わり方};
 use crate::エディターのイベントループへ送る出来事def::エディターのイベントループへ送る出来事;
+use crate::エディターのウィンドウdef::{エディターの停止Error, 閉じたエディターの終わり方};
 use crate::エディターの起動の仕方def::{エディターの実行指定, エディターの起動の仕方};
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::プロジェクトの使い始めresultdef::プロジェクトの使い始めResult;
