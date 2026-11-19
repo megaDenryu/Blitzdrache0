@@ -1,4 +1,4 @@
-import { 幅の区分の見張り } from './シェル/幅の区分/index.ts'
+import { 幅の区分の監視係 } from './シェル/幅の区分/index.ts'
 import { 型を消す } from './シェル/道具のページの契約/index.ts'
 import { シェルを起動する } from './シェル/起動/シェルを起動する.ts'
 import { ページのプロジェクトの控え } from './シェル/モデル/ページのプロジェクトの控え.ts'
@@ -13,7 +13,7 @@ function 起動する(): void {
     const 通信 = new Web通信((入力, 設定) => window.fetch(入力, 設定), () => プロジェクトの控え.識別子())
     const 通知の接続先 = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${経路.変更の通知}`
     const 接続 = new 変更の通知の接続(通知の接続先, (url) => new WebSocket(url))
-    const 見張り = new 幅の区分の見張り((条件) => window.matchMedia(条件))
+    const 見張り = new 幅の区分の監視係((条件) => window.matchMedia(条件))
     const 題名を置く = (題名: string): void => {
         document.title = 題名
     }

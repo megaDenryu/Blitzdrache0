@@ -1,7 +1,7 @@
 import { DocumentBodyC } from 'sengen-ui'
 import type { Web通信, 変更の通知の接続 } from '../../通信/index.ts'
 import type { 型を消した登録 } from '../道具のページの契約/index.ts'
-import type { 幅の区分の見張り } from '../幅の区分/index.ts'
+import type { 幅の区分の監視係 } from '../幅の区分/index.ts'
 import { シェルのモデル } from '../モデル/シェルのモデル.ts'
 import type { ページのプロジェクトの控え } from '../モデル/ページのプロジェクトの控え.ts'
 import { シェルの画面 } from '../画面/シェルの画面.ts'
@@ -18,11 +18,11 @@ import { ファイルタブのショートカットキー } from '../サービ�
 import { ページの題名 } from '../画面/ページの題名.ts'
 import { 道具のページの登録簿 } from '../登録簿/道具のページの登録簿.ts'
 
-// シェルの外部とは、ブラウザの機能(fetch・WebSocket・matchMedia・確認の画面・ページの題名)を包んだ、シェルが使う通信の層と幅の区分の見張りのことである。コンポジションルートが作って渡す。
+// シェルの外部とは、ブラウザの機能(fetch・WebSocket・matchMedia・確認の画面・ページの題名)を包んだ、シェルが使う通信の層と幅の区分の監視係のことである。コンポジションルートが作って渡す。
 export interface シェルの外部 {
     readonly 通信: Web通信
     readonly 接続: 変更の通知の接続
-    readonly 見張り: 幅の区分の見張り
+    readonly 見張り: 幅の区分の監視係
     readonly 確認: 確認する
     readonly 題名を置く: (題名: string) => void
 }

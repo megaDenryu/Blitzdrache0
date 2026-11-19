@@ -3,7 +3,7 @@ import { 狭い画面の条件, type 幅の区分 } from './幅の区分.ts'
 
 // 幅の区分を matchMedia で見張り、区分が変わったときだけ購読者へ知らせる。
 // matchMedia は外から受け取り、グローバルの window を直に呼ばない。
-export class 幅の区分の見張り {
+export class 幅の区分の監視係 {
     private readonly 狭いかの問い合わせ: MediaQueryList
     private readonly 購読者 = new Set<(区分: 幅の区分) => void>()
 
