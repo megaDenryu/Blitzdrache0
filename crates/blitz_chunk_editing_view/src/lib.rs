@@ -73,8 +73,8 @@ mod 筆のドラッグdef;
 mod 筆の強さdef;
 #[path = "筆の操作の状態def.rs"]
 mod 筆の操作の状態def;
-#[path = "筆の種類def.rs"]
-mod 筆の種類def;
+#[path = "筆kinddef.rs"]
+mod 筆kinddef;
 #[path = "筆の範囲の輪def.rs"]
 mod 筆の範囲の輪def;
 #[path = "筆の設定def.rs"]
@@ -138,7 +138,7 @@ pub use 画面の面の向きdef::画面の面の向き;
 pub use 筆のドラッグdef::{描く前の押し当て, 筆のドラッグ};
 pub use 筆の強さdef::筆の強さ;
 pub use 筆の操作の状態def::筆の操作の状態;
-pub use 筆の種類def::{シフトキーの状態, 筆Kind};
+pub use 筆kinddef::{シフトキーの状態, 筆Kind};
 pub use 筆の範囲の輪def::筆の範囲の輪;
 pub use 筆の設定def::{筆の設定, 筆の設定の変更};
 pub use 筆の道具の名乗りdef::{地表ペイントの名乗り, 造成の名乗り};
