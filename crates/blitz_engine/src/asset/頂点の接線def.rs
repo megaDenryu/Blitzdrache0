@@ -2,7 +2,7 @@
 
 use blitz_math::{ローカル, 方向};
 
-use super::掌の向きdef::掌の向きKind;
+use super::掌の向きdef::従法線の向きKind;
 use super::頂点の接線の生成errordef::頂点の接線の生成Error;
 
 /// w 成分の大きさが1から離れてよい幅。焼いたf32の丸めを受け入れ、明らかに壊れた値だけを拒む。`方向`の長さの許容差と同じ考え方で置く。
@@ -12,11 +12,11 @@ const 掌の向きの許容差: f32 = 1.0e-3;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 頂点の接線 {
     向き: 方向<ローカル>,
-    掌の向き: 掌の向きKind,
+    掌の向き: 従法線の向きKind,
 }
 
 impl 頂点の接線 {
-    pub fn new(向き: 方向<ローカル>, 掌の向き: 掌の向きKind) -> Self {
+    pub fn new(向き: 方向<ローカル>, 掌の向き: 従法線の向きKind) -> Self {
         Self { 向き, 掌の向き }
     }
 
@@ -26,9 +26,9 @@ impl 頂点の接線 {
         let [x, y, z, w] = 成分;
         let 向き = 方向::try_new(x, y, z)?;
         let 掌の向き = if (w - 1.0).abs() <= 掌の向きの許容差 {
-            掌の向きKind::右手
+            従法線の向きKind::右手
         } else if (w + 1.0).abs() <= 掌の向きの許容差 {
-            掌の向きKind::左手
+            従法線の向きKind::左手
         } else {
             return Err(頂点の接線の生成Error::掌の向きが不正 { w });
         };
@@ -39,7 +39,7 @@ impl 頂点の接線 {
         self.向き
     }
 
-    pub fn 掌の向き(&self) -> 掌の向きKind {
+    pub fn 掌の向き(&self) -> 従法線の向きKind {
         self.掌の向き
     }
 

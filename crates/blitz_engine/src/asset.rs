@@ -128,7 +128,7 @@ pub use 実行時形式::{
     スキンの読み書きError, バイト列の読み書きError, メッシュの読み書きError, 共通ヘッダーの読み書きError, 実行時アセット, 実行時アセットKind, 描画対象の読み書きError, 材質の読み書きError, 材質割当の確認Error, 高さ場の実行時形式の読み書きError,
 };
 pub use 実行時形式のファイルdef::*;
-pub use 掌の向きdef::掌の向きKind;
+pub use 掌の向きdef::従法線の向きKind;
 pub use 描画対象の識別子::描画対象ID;
 pub use 描画対象データdef::描画対象データ;
 pub use 描画形状def::描画形状;
