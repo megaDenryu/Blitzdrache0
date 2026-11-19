@@ -73,14 +73,14 @@ impl 表示中のチャンクの地面 {
     /// 世界の材質の格子からこのチャンクの重みを切り出し、重みの画像を作業領域の画素列へコピーし直して書き換える。束も三角形も作り直さない。レンダラー側で受け付けられなかったときは、前に映した重みを持ったまま失敗を返す。
     pub(super) fn try_材質の格子を映す(&mut self, 登録先: &mut 描画束の登録先<'_>, 材質: &世界の材質の格子, 画素列: &mut 重みの画像の画素列) -> Result<(), 地面の表示Error> {
         let 範囲 = self.焼き直す.チャンク().範囲();
-        let 重み = 材質.範囲の地表材質の重みを並びを使い回して切り出す(&範囲, std::mem::take(&mut self.使い回す重みlist));
+        let 重み = 材質.範囲の地表材質の重みをlistを使い回して切り出す(&範囲, std::mem::take(&mut self.使い回す重みlist));
         let 結果 = 画素列
             .try_地表材質の重みから写し直す(&重み)
             .map_err(地面の表示Error::from)
             .and_then(|画素| self.地面の描画束.try_重みの画像を書き換える(登録先, 画素));
         match 結果 {
-            Ok(()) => self.使い回す重みlist = std::mem::replace(&mut self.重み, 重み).重みの並びを手放す(),
-            Err(_) => self.使い回す重みlist = 重み.重みの並びを手放す(),
+            Ok(()) => self.使い回す重みlist = std::mem::replace(&mut self.重み, 重み).into重みlist(),
+            Err(_) => self.使い回す重みlist = 重み.into重みlist(),
         }
         結果
     }

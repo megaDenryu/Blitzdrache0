@@ -11,10 +11,10 @@ mod 地表材質の層def;
 mod 地表材質の重みdef;
 #[path = "地表材質/層の重みdef.rs"]
 mod 層の重みdef;
-#[path = "地表材質/材質のコマンドdef.rs"]
-mod 材質のコマンドdef;
-#[path = "地表材質/材質のコマンドを確かめられない理由def.rs"]
-mod 材質のコマンドを確かめられない理由def;
+#[path = "地表材質/材質commanddef.rs"]
+mod 材質commanddef;
+#[path = "地表材質/材質のコマンドの確認errordef.rs"]
+mod 材質のコマンドの確認errordef;
 #[path = "地表材質/材質の前の重みdef.rs"]
 mod 材質の前の重みdef;
 #[path = "地表材質/材質の押し当てdef.rs"]
@@ -36,8 +36,8 @@ pub use ドラッグ中の仮の材質def::ドラッグ中の仮の材質;
 pub use 地表材質の層def::地表材質の層;
 pub use 地表材質の重みdef::{地表材質の重み, 地表材質の重みの生成Error};
 pub use 層の重みdef::{層の重み, 層の重みの生成Error};
-pub use 材質のコマンドdef::材質Command;
-pub use 材質のコマンドを確かめられない理由def::材質のコマンドの確認Error;
+pub use 材質commanddef::材質Command;
+pub use 材質のコマンドの確認errordef::材質のコマンドの確認Error;
 pub use 材質の前の重みdef::材質の前の重み;
 pub use 材質の押し当てdef::材質の押し当て;
 pub use 材質の筆跡def::材質の筆跡;

@@ -5,7 +5,7 @@
 
 use super::チャンクの区画の読み進めdef::{チャンクの区画の内容を書き始める, チャンクの区画の読み進め, 件数の4バイト};
 use super::世界のファイルのreadError;
-use super::区画の種類def::区画Kind;
+use super::区画kinddef::区画Kind;
 use crate::道路::{チャンクの道路, チャンクの道路List, 道路の設定};
 use crate::道路の形の計算::{散布除外バッファ, 道路の全幅, 道路の制御点, 道路の細分割数};
 use crate::{チャンクの格子点の範囲, 世界の区画割り};

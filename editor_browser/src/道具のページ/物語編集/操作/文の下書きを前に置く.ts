@@ -1,7 +1,7 @@
 import type { 物語帳のコマンドの素データ, 物語帳の表示用の素データ } from '../../../生成/物語編集.ts'
 import type { 宛先と文, 食い違い } from './コマンドの列を作った結果.ts'
 import type { 下書きの読み手 } from './下書きの中身.ts'
-import { 文を確かめる } from './文の確かめ.ts'
+import { 文を確かめる } from './文の判定結果.ts'
 import { 文を変えるコマンド, type 文字の欄の宛先 } from './文字の欄の宛先.ts'
 import { type ブロックの所在, ブロックの文を読む } from './物語帳を探す.ts'
 

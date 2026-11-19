@@ -6,7 +6,7 @@
 //!
 //! `editor_server`の同名の型と役割は同じだが、xtaskは依存の白リストで`editor_server`へ依存できないため、
 //! ここへ同じ役割の型を1つ置く。引数の解決の規則の正本はあちらであり、こちらは規則を写している。
-//! 参照: `crates/editor_server/src/プロジェクトのルート.rs`
+//! 参照: `crates/editor_server/src/プロジェクトフォルダーdef.rs`
 
 use blitz_file::{ルートの生成Error, 絶対ディレクトリパス};
 

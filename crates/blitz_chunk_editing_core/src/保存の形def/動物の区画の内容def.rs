@@ -10,7 +10,7 @@ use blitz_math::大域ワールド位置;
 use super::チャンクの区画の読み進めdef::{チャンクの区画の読み進め, 件数の4バイト, 文字列のバイト列};
 use super::世界のファイルのreadError;
 use super::動物の区画のreaderrordef::動物の区画のreadError;
-use super::区画の種類def::区画Kind;
+use super::区画kinddef::区画Kind;
 use crate::{三次元の回転, 世界の動物, 動物の確認Error, 動物の識別子, 動物の配置, 動物定義の識別子, 画面に出す名前, 軸ごとの大きさ, 配置情報のTransform};
 
 // 動物の区画の内容を読み、世界の動物にする。

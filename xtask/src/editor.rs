@@ -5,7 +5,7 @@
 //! Windowsの仕事の束を敷き、`xtask`がどんな終わり方をしても子孫が残らないようにする
 //! (参照: `親と道連れの強制終了.rs`)。
 //! `--project <ルート>`を受け取った場合はそのまま`editor_server`へ引き渡す
-//! (参照: `crates/editor_server/src/プロジェクトのルート.rs`)。検証用の使い捨てルートを渡すことで、
+//! (参照: `crates/editor_server/src/プロジェクトフォルダーdef.rs`)。検証用の使い捨てルートを渡すことで、
 //! E2Eや検証が本物の`editor_data`を汚さずに済む。
 
 use std::{process::Command, sync::Arc, time::Duration};

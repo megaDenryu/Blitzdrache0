@@ -45,7 +45,7 @@ impl タイムライン {
         for (位置, トラック) in self.トラックlist.iter().enumerate() {
             途中の呼び出しを積む(トラック, トラックの番号::from位置(位置), 動き, 呼び出しlist);
         }
-        呼び出しlist[積み始める位置..].sort_unstable_by_key(呼び出し::並びの鍵);
+        呼び出しlist[積み始める位置..].sort_unstable_by_key(呼び出し::呼び出し順の鍵);
         for (位置, トラック) in self.トラックlist.iter().enumerate() {
             最後に写す呼び出しを積む(トラック, トラックの番号::from位置(位置), 動き, 呼び出しlist);
         }

@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 
 use super::倍精度の平面の位置def::倍精度の平面の位置;
-use super::等値線の線分の一覧def::等値線の線分;
+use super::等値線の線分listdef::等値線の線分;
 use super::等高線def::等高線の形;
 use super::連結した折れ線def::連結した折れ線;
 

@@ -1,11 +1,11 @@
 //! 新規作成から名前を付けて保存・閉じる・開き直すまでを HTTP の入口で通す筋書き。
 //! 参照: `_doc/設計/エディターのWeb配信基盤.md`「判断2」「判断6」。
 use super::切り出した基準def::切り出した基準;
-use super::手書きのhttpの利用者def::手書きのhttpの利用者;
+use super::手書きのhttpの送り手def::手書きのhttpの送り手;
 use super::物語編集の筋書きdef::{物語編集の拡張子の語, 物語編集の道具の種類の語};
 use super::確認の失敗def::確認の失敗;
 
-pub(super) fn try_通す(利用者: &手書きのhttpの利用者) -> Result<(), 確認の失敗> {
+pub(super) fn try_通す(利用者: &手書きのhttpの送り手) -> Result<(), 確認の失敗> {
     let 元の保存先 = format!("開閉前.{物語編集の拡張子の語}");
     let 新しい保存先 = format!("開閉後.{物語編集の拡張子の語}");
     let 作った = 利用者

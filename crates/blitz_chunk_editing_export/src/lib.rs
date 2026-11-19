@@ -9,8 +9,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "into止まった原因の本文.rs"]
-mod into止まった原因の本文;
+#[path = "into異常停止のメッセージ.rs"]
+mod into異常停止のメッセージ;
 #[path = "エンジン材質名による層割当.rs"]
 mod エンジン材質名による層割当;
 #[path = "チャンクの変換errordef.rs"]

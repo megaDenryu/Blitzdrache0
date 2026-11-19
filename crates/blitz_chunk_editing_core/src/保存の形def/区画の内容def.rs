@@ -6,11 +6,11 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::世界のファイルのreadError;
 use super::動物の区画の内容def::try_動物の区画を読む;
+use super::区画kinddef::区画Kind;
 use super::区画の外枠def::区画の外枠;
-use super::区画の種類def::区画Kind;
 use super::建物の区画の内容def::try_parse建物の区画の内容;
 use super::散布の区画の内容def::try_散布の区画を読む;
-use super::泥の被覆の区画の内容def::try_泥の被覆の区画を読む;
+use super::泥の被覆の区画の内容def::try_parse泥の被覆の区画の内容;
 use super::見下ろし図の下書きの区画の内容def::try_下書きの区画を読む;
 use super::道路の区画の内容def::try_道路の区画を読む;
 use crate::地表材質::層の重み;
@@ -62,7 +62,7 @@ impl 区画の内容 {
             区画Kind::道路 => try_道路の区画を読む(区画割り, 内容).map(|(範囲, 一覧)| Self::道路(範囲, 一覧)),
             区画Kind::建物 => try_parse建物の区画の内容(区画割り, 内容).map(|(範囲, 建物list)| Self::建物(範囲, 建物list)),
             区画Kind::散布 => try_散布の区画を読む(区画割り, 内容).map(|(範囲, 設定)| Self::散布(範囲, 設定)),
-            区画Kind::泥の被覆 => try_泥の被覆の区画を読む(区画割り, 内容).map(|(範囲, 被覆)| Self::泥の被覆(範囲, 被覆)),
+            区画Kind::泥の被覆 => try_parse泥の被覆の区画の内容(区画割り, 内容).map(|(範囲, 被覆)| Self::泥の被覆(範囲, 被覆)),
             区画Kind::見下ろし図の下書き => try_下書きの区画を読む(区画割り, 内容).map(|(範囲, 下書き)| Self::見下ろし図の下書き(範囲, 下書き)),
             区画Kind::動物 => try_動物の区画を読む(内容).map(Self::動物),
         }

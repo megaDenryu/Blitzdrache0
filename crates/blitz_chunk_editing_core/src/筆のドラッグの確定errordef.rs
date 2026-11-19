@@ -1,7 +1,7 @@
 //! 仮の地形を確定するときのファイルの識別子と履歴の位置の照合の失敗。
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{履歴の位置, 開いている編集ファイルの識別子};
-/// 筆のドラッグの確定Errorとは、筆を離したときに、ドラッグ中の仮の地形を造成のコマンドにできない理由のことである。
+/// 筆のドラッグの確定Errorとは、筆を離したときに、ドラッグ中の仮の地形を造成Commandにできない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 筆のドラッグの確定Error {
     /// 筆を押した開いている編集ファイルと別の開いている編集ファイルで離した。

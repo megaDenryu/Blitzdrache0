@@ -94,12 +94,12 @@ impl 建物の配置 {
         東西 * self.向き.値().cos().abs() + 南北 * self.向き.値().sin().abs()
     }
 
-    // 位置を置き換えた配置。
+    // with位置。
     pub(crate) fn with位置(self, 位置: 建物の位置) -> Self {
         Self { 位置, ..self }
     }
 
-    // 向きを置き換えた配置。前提: 向きは有限である(コマンドの確かめが確かめる)。
+    // with向き。前提: 向きは有限である(コマンドの確かめが確かめる)。
     pub(crate) fn with向き(self, 向き: ラジアン) -> Self {
         Self { 向き, ..self }
     }

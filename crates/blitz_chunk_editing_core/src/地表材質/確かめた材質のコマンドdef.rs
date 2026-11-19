@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::材質のコマンドdef::材質Command;
+use super::材質commanddef::材質Command;
 use super::材質の前の重みdef::材質の前の重み;
 use crate::{世界の材質の格子, 世界の高さの格子};
 

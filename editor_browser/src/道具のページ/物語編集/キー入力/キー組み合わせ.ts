@@ -4,7 +4,7 @@ export function 同じキー組み合わせか(甲: キー組み合わせ, 乙: 
     return 甲.ctrl === 乙.ctrl && 甲.shift === 乙.shift && 甲.alt === 乙.alt && 甲.キー === 乙.キー
 }
 
-// キー組み合わせを文字にするとは、割り当ての表と待受の表示に出す、「Ctrl+Shift+K」のような文を作ることである。
+// キー組み合わせを文字にするとは、割り当ての表とキー入力待ちの表示に出す、「Ctrl+Shift+K」のような文を作ることである。
 export function キー組み合わせを文字にする(組み合わせ: キー組み合わせ): string {
     const 部品List: string[] = []
     if (組み合わせ.ctrl) 部品List.push('Ctrl')

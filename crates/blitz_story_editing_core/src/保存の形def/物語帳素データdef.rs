@@ -8,7 +8,7 @@ use ron::ser::PrettyConfig;
 use serde::{Deserialize, Serialize};
 
 use super::{登場人物素データ, 章素データ};
-use crate::{改訂, 物語帳, 物語帳のreadError, 物語帳の確認Error};
+use crate::{改訂番号, 物語帳, 物語帳のreadError, 物語帳の確認Error};
 
 // このクレートが読み書きする保存の形のバージョン。開発バージョン2は移植元の版2の番号であり、振り直さない。
 const 読み書きするバージョン: 読み書きする保存の形のバージョン = 読み書きする保存の形のバージョン::fromリリースバージョンと開発バージョン(リリースバージョンの番号::from番号(0), 開発バージョンの番号::from番号(2));
@@ -55,7 +55,7 @@ impl 物語帳素データ {
     pub(super) fn try_into物語帳(self) -> Result<物語帳, 物語帳の確認Error> {
         let 登場人物list = self.登場人物list.into_iter().map(登場人物素データ::try_into登場人物).collect::<Result<Vec<_>, _>>()?;
         let 章list = self.章list.into_iter().map(章素データ::try_into章).collect::<Result<Vec<_>, _>>()?;
-        物語帳::try_new(改訂::new(self.改訂), 登場人物list, 章list)
+        物語帳::try_new(改訂番号::new(self.改訂), 登場人物list, 章list)
     }
 
     // 注意: 整形の設定を変えると、移植元の物語帳を保存したときにバイト列が変わる。

@@ -30,6 +30,8 @@ mod ゲートウェイの起動errordef;
 mod プロジェクトの検査の層;
 #[path = "プロジェクトの確認errordef.rs"]
 mod プロジェクトの確認errordef;
+#[path = "ホストとポート番号def.rs"]
+mod ホストとポート番号def;
 #[path = "ポートの方式def.rs"]
 mod ポートの方式def;
 #[path = "ポート番号def.rs"]
@@ -52,8 +54,6 @@ mod 接続の検査の層;
 mod 接続を断る理由def;
 #[path = "接続元の申告def.rs"]
 mod 接続元の申告def;
-#[path = "権限の表記def.rs"]
-mod 権限の表記def;
 #[path = "経路の符号を解く層.rs"]
 mod 経路の符号を解く層;
 #[path = "要求の届け先def.rs"]

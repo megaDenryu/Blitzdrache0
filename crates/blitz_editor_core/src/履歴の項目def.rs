@@ -4,7 +4,7 @@
 
 use blitz_design::MEntity;
 
-use crate::適用したコマンドの列def::適用したコマンドList;
+use crate::適用したコマンドlistdef::適用したコマンドList;
 use crate::{履歴の位置, 履歴の通し番号, 編集できるファイル};
 
 // 1回の人の操作またはコマンドの列のまとめた適用1回ぶんの、適用したままの項目。

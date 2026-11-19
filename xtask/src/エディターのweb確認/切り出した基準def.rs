@@ -4,7 +4,7 @@
 
 use std::fmt;
 
-use super::手書きのhttpの利用者def::受け取った応答;
+use super::手書きのhttpの送り手def::受け取った応答;
 use super::確認の失敗def::確認の失敗;
 
 /// 切り出した基準とは、応答の本文から最初の閉じ括弧まで切り出した、基準の JSON の一まとまりのことである。

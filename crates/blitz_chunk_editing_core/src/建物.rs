@@ -24,6 +24,8 @@ mod 建物の固有の欄def;
 mod 建物の基礎の半径def;
 #[path = "建物/建物の外接箱def.rs"]
 mod 建物の外接箱def;
+#[path = "建物/建物の確認errordef.rs"]
+mod 建物の確認errordef;
 #[path = "建物/建物の識別子def.rs"]
 mod 建物の識別子def;
 #[path = "建物/建物の配置def.rs"]
@@ -32,8 +34,6 @@ mod 建物の配置def;
 mod 建物の配置情報def;
 #[path = "建物/建物の配置情報格納先def.rs"]
 mod 建物の配置情報格納先def;
-#[path = "建物/建物を確かめられない理由def.rs"]
-mod 建物を確かめられない理由def;
 #[path = "建物/建物外形定義def.rs"]
 mod 建物外形定義def;
 #[path = "建物/建物定義の識別子def.rs"]
@@ -54,11 +54,11 @@ pub use 建物の取り消しの材料def::建物の取り消しの材料;
 pub use 建物の固有の欄def::建物の固有の欄;
 pub use 建物の基礎の半径def::建物の基礎の半径;
 pub use 建物の外接箱def::建物の外接箱;
+pub use 建物の確認errordef::建物の確認Error;
 pub use 建物の識別子def::建物の識別子;
 pub use 建物の配置def::建物の配置;
 pub use 建物の配置情報def::建物の配置情報;
 pub use 建物の配置情報格納先def::建物の配置情報格納先;
-pub use 建物を確かめられない理由def::建物の確認Error;
 pub use 建物外形定義def::建物外形定義;
 pub use 建物定義の識別子def::建物定義の識別子;
 pub use 確かめた建物のコマンドdef::確かめた建物のコマンド;

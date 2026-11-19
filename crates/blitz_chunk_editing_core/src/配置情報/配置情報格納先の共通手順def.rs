@@ -5,7 +5,7 @@
 use blitz_design::MEntity;
 use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の変更};
 
-use crate::配置情報::欄の値の単位の値への変換def::欄の値の単位の値への変換;
+use crate::配置情報::欄の値から単位の値への変換def::欄の値から単位の値への変換;
 use crate::配置情報::配置情報;
 use crate::{世界のファイルCommand, 画面に出す名前, 配置情報のコマンドの生成Error, 配置情報の既定の欄, 配置情報の欄の適用Error, 配置情報格納先};
 

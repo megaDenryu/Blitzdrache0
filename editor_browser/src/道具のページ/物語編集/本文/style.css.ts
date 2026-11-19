@@ -15,13 +15,13 @@ export const 本文区画のクラス = style({
 
 export const 案内のクラス = style({ display: 'none', color: 見た目.色.弱い文字, lineHeight: 1.6, padding: '24px', textAlign: 'center' })
 
-export const ブロックの並びのクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px' })
+export const ブロックの列のクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px' })
 
 export const 末尾のツールバーのクラス = style({ display: 'flex', justifyContent: 'center' })
 
 const 章が無い時の本文 = `${本文区画のクラス}[${章が無い属性.attribute}="${章が無い属性.value.無い}"]`
 
-globalStyle(`${章が無い時の本文} ${ブロックの並びのクラス}`, { display: 'none' })
+globalStyle(`${章が無い時の本文} ${ブロックの列のクラス}`, { display: 'none' })
 
 globalStyle(`${章が無い時の本文} ${末尾のツールバーのクラス}`, { display: 'none' })
 

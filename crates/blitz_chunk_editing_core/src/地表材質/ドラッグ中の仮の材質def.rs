@@ -9,7 +9,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイル;
 
-use super::材質のコマンドdef::材質Command;
+use super::材質commanddef::材質Command;
 use super::材質の押し当てdef::材質の押し当て;
 use super::材質の筆跡def::材質の筆跡;
 use crate::押した時点のファイルdef::押した時点のファイル;

@@ -1,7 +1,7 @@
 import type { 仕様データの素データ } from '../../../生成/仕様編集.ts'
 import type { 下書き帳 } from './下書き帳.ts'
 import type { 文字の欄の宛先 } from './文字の欄の宛先.ts'
-import type { 映しの状況, 送り先 } from './映しの状況.ts'
+import type { 映した内容と窓口, 送り先 } from './映した内容と窓口.ts'
 import { 本文が大きすぎる理由 } from './本文の上限.ts'
 import type { 送れなかった理由の格納先 } from './送れなかった理由の格納先.ts'
 import { 送信の列 } from './送信の列.ts'
@@ -18,7 +18,7 @@ export class ファイルの送り手 {
     private readonly 列 = new 送信の列()
 
     constructor(
-        private readonly 映し: 映しの状況,
+        private readonly 映し: 映した内容と窓口,
         private readonly 下書き帳: 下書き帳,
         private readonly 送れなかった理由: 送れなかった理由の格納先,
         private readonly 途中の確定: 送信の途中の確定,
