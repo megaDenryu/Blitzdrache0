@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 材質のコマンドを確かめられない理由とは、材質のコマンドを今の世界のファイルへ適用できない理由のことである。
+/// 材質のコマンドの確認Errorとは、材質のコマンドを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 材質のコマンドの確認Error {
     /// 材質の押し当ての中心が世界の正方形の外にある。

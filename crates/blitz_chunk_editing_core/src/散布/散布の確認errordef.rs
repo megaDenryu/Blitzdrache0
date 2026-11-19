@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 散布を確かめられない理由とは、散布のコマンドを今の世界のファイルへ適用できない理由のことである。
+/// 散布の確認Errorとは、散布のコマンドを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 散布の確認Error {
     /// コマンドの範囲が、ファイルと別の区画割りの範囲である。

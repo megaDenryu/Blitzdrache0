@@ -8,7 +8,7 @@ use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use crate::散布の位置の計算::{散布の最小間隔, 散布の設定};
 use crate::{チャンクの格子点の範囲, ファイルの中の編集中のチャンク};
 
-/// 散布のコマンドとは、世界のファイルの、1つのチャンクの散布の設定を変える1回の操作のことである。
+/// 散布Commandとは、世界のファイルの、1つのチャンクの散布の設定を変える1回の操作のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 散布Command {
     /// 最小間隔のつまみを放して、範囲のチャンクの散布の設定を置き換える。
