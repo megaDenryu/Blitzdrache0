@@ -10,10 +10,10 @@
 
 #[path = "draw_bundle_ledger/installation.rs"]
 mod installation;
-#[path = "draw_bundle_ledger/描画束の出し入れdef.rs"]
-mod 描画束の出し入れdef;
 #[path = "draw_bundle_ledger/描画束ごとの台帳の組def.rs"]
 mod 描画束ごとの台帳の組def;
+#[path = "draw_bundle_ledger/描画束の出し入れdef.rs"]
+mod 描画束の出し入れdef;
 
 use blitz_appearance::カメラ相対フレームの視点;
 use blitz_engine::世界の境界箱;
@@ -25,10 +25,10 @@ use super::visibility::{可視選択受け皿, 選別のつまみ};
 use crate::動いている世界Error;
 use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層ごとのタイル素材};
 
-pub use 描画束の出し入れdef::描画束の出し入れ;
-pub use 描画束ごとの台帳の組def::描画束の終了時の観測;
 pub(crate) use 描画束ごとの台帳の組def::描画束ごとの台帳の組;
+pub use 描画束ごとの台帳の組def::描画束の終了時の観測;
 pub(crate) use 描画束ごとの台帳の組def::預けた受け皿;
+pub use 描画束の出し入れdef::描画束の出し入れ;
 
 /// 描画束の登録と解除で一体に動く、束ごとの台帳・永続束の状態・地表の層のタイルの組。
 pub struct 描画束の台帳 {

@@ -5,7 +5,7 @@ use blitz_render::{ウィンドウ寸法, 提示画像の中の物理画素の�
 use egui::epaint::{RectShape, Shape};
 use egui::{Color32, CornerRadius, Rect, Stroke, StrokeKind, pos2, vec2};
 
-use crate::アプリのウインドウdef::{UIを描く画面, UIを描いた範囲, UIを描いた範囲の計算の有無, UI描画の変換器, 再描画の要求, 画面の応答};
+use crate::アプリのウインドウdef::{UIを描いた範囲, UIを描いた範囲の計算の有無, UIを描く画面, UI描画の変換器, 再描画の要求, 画面の応答};
 
 /// 形を切り抜きの中で描く画面。
 struct 形を描く画面 {

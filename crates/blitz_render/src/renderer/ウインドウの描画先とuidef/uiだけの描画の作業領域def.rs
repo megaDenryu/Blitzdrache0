@@ -10,7 +10,7 @@ use crate::vulkan::frame::提示する画像;
 #[derive(Default)]
 pub(in crate::renderer) struct UIだけの描画の作業領域 {
     uiだけを描くウインドウlist: Vec<UIだけを描くウインドウ>, // 提示画像を取得してUIを組み立てたメインでないウインドウ
-    提示する画像list: Vec<提示する画像>,                 // 送信と提示へ渡す全ウインドウの提示する画像
+    提示する画像list: Vec<提示する画像>,                     // 送信と提示へ渡す全ウインドウの提示する画像
 }
 
 impl UIだけの描画の作業領域 {

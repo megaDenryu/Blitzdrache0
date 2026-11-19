@@ -12,7 +12,7 @@ use blitz_game::胴体の移動;
 use blitz_game::胴体の移動Commands;
 use blitz_game::胴体の移動の状態遷移Parameter;
 use blitz_game::{プレイヤーの位置と向き, 動く個体が向いている方位角, 足元の地面の高さ};
-use blitz_game::{世界の形を尋ねる口, 口の実装が決める失敗の代表, 世界の形の問い合わせ先の代表};
+use blitz_game::{世界の形の問い合わせ先の代表, 世界の形を尋ねる口, 口の実装が決める失敗の代表};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 歩くだけのゲームの状態 {

@@ -16,7 +16,7 @@ use std::collections::HashMap;
 use ash::vk;
 
 use super::descriptor::UIテクスチャのディスクリプタ資源;
-use super::部分の書き換え::{self, UIテクスチャの部分転送, 転送待ちの一部の書き換え, 一部の書き換えの書き込み元, 一部の書き換えを受けた結果};
+use super::部分の書き換え::{self, UIテクスチャの部分転送, 一部の書き換えの書き込み元, 一部の書き換えを受けた結果, 転送待ちの一部の書き換え};
 use crate::error::{UIテクスチャの一部の書き換えError, レンダラーError};
 use crate::uiテクスチャの補間def::UIテクスチャの補間;
 use crate::uiテクスチャ素材::UIテクスチャ素材;

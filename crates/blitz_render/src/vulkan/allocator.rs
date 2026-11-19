@@ -32,10 +32,10 @@ mod 容量を広げるフレームスロットごとのバッファdef;
 mod 専用メモリの確保;
 #[path = "allocator/専用メモリ付きバッファdef.rs"]
 mod 専用メモリ付きバッファdef;
-#[path = "allocator/確保を巻き戻せる台帳def.rs"]
-mod 確保を巻き戻せる台帳def;
 #[path = "allocator/画像のメモリ.rs"]
 mod 画像のメモリ;
+#[path = "allocator/確保を巻き戻せる台帳def.rs"]
+mod 確保を巻き戻せる台帳def;
 
 use ash::vk;
 
