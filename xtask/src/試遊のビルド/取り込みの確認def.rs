@@ -6,7 +6,7 @@
 
 use super::取り込みの確認errordef::取り込みの確認Error;
 use super::組んだ成果物def::組んだ成果物;
-use super::表を読んだ成果物def::表を読んだ成果物;
+use super::peの表を読み取った成果物def::PEの表を読み取った成果物;
 use crate::peの表の読み取り::{DLLの名前, 公開表の要約};
 
 pub(super) struct 確かめた取り込み {
@@ -17,9 +17,9 @@ pub(super) struct 確かめた取り込み {
 impl 確かめた取り込み {
     /// 3つの成果物の取り込みの表を読んで確かめる。
     pub(super) fn try_from組んだ成果物(成果物: &組んだ成果物) -> Result<Self, 取り込みの確認Error> {
-        let エディター = 表を読んだ成果物::try_readファイルの表(成果物.エディターの実行ファイル())?;
-        let 共有dll = 表を読んだ成果物::try_readファイルの表(成果物.エンジンの共有dll())?;
-        let ゲーム = 表を読んだ成果物::try_readファイルの表(成果物.ゲームのdll())?;
+        let エディター = PEの表を読み取った成果物::try_readファイルの表(成果物.エディターの実行ファイル())?;
+        let 共有dll = PEの表を読み取った成果物::try_readファイルの表(成果物.エンジンの共有dll())?;
+        let ゲーム = PEの表を読み取った成果物::try_readファイルの表(成果物.ゲームのdll())?;
         エディター.check共有dllを取り込むこと()?;
         ゲーム.check共有dllを取り込むこと()?;
         let エディターの標準 = エディター.try_find標準ライブラリのdll()?;

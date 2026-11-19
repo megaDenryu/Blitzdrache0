@@ -33,8 +33,8 @@ mod 外部の道具の呼び出しerrordef;
 mod 標準ライブラリフォルダーdef;
 #[path = "試遊のビルド/組んだ成果物def.rs"]
 mod 組んだ成果物def;
-#[path = "試遊のビルド/表を読んだ成果物def.rs"]
-mod 表を読んだ成果物def;
+#[path = "試遊のビルド/peの表を読み取った成果物def.rs"]
+mod peの表を読み取った成果物def;
 #[path = "試遊のビルド/試遊のビルドerrordef.rs"]
 mod 試遊のビルドerrordef;
 #[path = "試遊のビルド/試遊のビルドの工程def.rs"]
