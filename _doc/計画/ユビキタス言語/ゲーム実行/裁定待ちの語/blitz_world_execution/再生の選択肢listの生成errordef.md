@@ -4,4 +4,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 再生の選択肢Listの生成Error・空の項目list | ゲーム実行 | 再生の選択肢Listの生成Errorとは、項目listが空か名前が重なるためにListを作れないエラーのことである。 | `crates/blitz_world_execution/src/再生の選択肢listの生成errordef.rs` | 境目で項目、名前、Listを区別し、選択前も選択後も同じ名前の型を使うためである。 | x |  |
+| 再生の選択肢Listの生成Error・空の項目list | ゲーム実行 | 再生の選択肢Listの生成Errorとは、項目listが空か名前が重なるためにListを作れないエラーのことである。 | `crates/blitz_world_execution/src/再生の選択肢listの生成errordef.rs` | 境目で項目、名前、Listを区別し、選択前も選択後も同じ名前の型を使うためである。 | x | 変えない |
