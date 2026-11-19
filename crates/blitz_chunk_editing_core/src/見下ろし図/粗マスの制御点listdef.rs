@@ -24,17 +24,17 @@ enum 制御点の出どころ {
 impl M不変Data for 制御点の出どころ {}
 impl MValueObject for 制御点の出どころ {}
 
-// 粗マスの制御点の並びとは、粗マスの分割と、粗マスの番号の順に並べた、制御点の出どころと値の組の並びのことである。
+// 粗マスの制御点Listとは、粗マスの分割と、粗マスの番号の順に並べた、制御点の出どころと値の組の並びのことである。
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) struct 粗マスの制御点の並び {
+pub(crate) struct 粗マスの制御点List {
     分割: 粗マスの分割,
     制御点: Vec<(制御点の出どころ, 倍精度の高さと層の重み)>,
 }
 
-impl M不変Data for 粗マスの制御点の並び {}
-impl MValueObject for 粗マスの制御点の並び {}
+impl M不変Data for 粗マスの制御点List {}
+impl MValueObject for 粗マスの制御点List {}
 
-impl 粗マスの制御点の並び {
+impl 粗マスの制御点List {
     pub(crate) fn try_from塗りと升内平均(分割: 粗マスの分割, 塗りの並び: &[粗マスの塗り], 升内平均: Vec<倍精度の高さと層の重み>) -> Result<Self, 粗マスの計算Error> {
         let mut 制御点: Vec<(制御点の出どころ, 倍精度の高さと層の重み)> = 升内平均.into_iter().map(|平均| (制御点の出どころ::升内平均, 平均)).collect();
         for 塗り in 塗りの並び {

@@ -45,8 +45,8 @@ mod 粗マスの一辺def;
 mod 粗マスの位置def;
 #[path = "見下ろし図/粗マスの分割def.rs"]
 mod 粗マスの分割def;
-#[path = "見下ろし図/粗マスの制御点の並びdef.rs"]
-mod 粗マスの制御点の並びdef;
+#[path = "見下ろし図/粗マスの制御点listdef.rs"]
+mod 粗マスの制御点listdef;
 #[path = "見下ろし図/粗マスの塗りdef.rs"]
 mod 粗マスの塗りdef;
 #[path = "見下ろし図/粗マスの塗りの一覧def.rs"]
