@@ -6,4 +6,4 @@
 - 使っている場所: `crates/blitz_game_dll_loader/src/ゲームのpanicの本文def.rs`、`crates/blitz_editor/src/再生の層の実装def/`
 - 既存語で表せないと考えた理由: 投げ直す中身が `String` のままだと、レンダラーやエディター自身の panic と見分けられない。設計の3.6 の「ゲームの panic の本文」をそのまま型にした。
 - **Gemini のチェック**: x
-- **Gemini の改名案**: 
+- **Gemini の改名案**: ゲームのpanicの本文・受け止める・最初の行

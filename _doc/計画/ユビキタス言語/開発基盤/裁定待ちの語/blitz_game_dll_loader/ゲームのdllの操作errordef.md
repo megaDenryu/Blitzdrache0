@@ -6,4 +6,4 @@
 - 使っている場所: `crates/blitz_game_dll_loader/src/ゲームのdllの操作errordef.rs`
 - 既存語で表せないと考えた理由: 世界実行の誤りは DLL の寿命と読み込みの失敗を含まない。
 - **Gemini のチェック**: x
-- **Gemini の改名案**: 
+- **Gemini の改名案**: 変えない
