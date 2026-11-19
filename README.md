@@ -160,6 +160,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、ゲームとエディターが共有するアプリのウインドウのクレート blitz_display と、エディターの実行ファイル blitz_editor に閉じ、egui-winit を直接使うのは blitz_display だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display のアプリのウインドウが行う
 - 再構築判定: (a)寄り。差し替え自由（開発用UIは書き捨て可能。レンダラー側のUI描画語彙は egui 非依存のため、UIライブラリを替えても blitz_render は不変）
 - 差し替えコスト: 低。blitz_display のアプリのウインドウの変換層のみ
+- egui-winit の機能: 既定の機能を外し、`clipboard` だけを有効にする。`clipboard` が無いと、egui-winit はコピーした文をアプリの中の文字列に置くだけで、OS のクリップボードへ渡さない。エディターの利用者が、お知らせ欄の失敗の文などをほかのアプリへ貼るために要る(`_doc/設計/ネイティブ版エディターの使い方.md` の「6.5 お知らせ欄」)。`clipboard` は arboard(Windows と macOS と X11 の OS のクリップボードを読み書きするライブラリ)と smithay-clipboard(Wayland 用)を推移的な依存として引き込む。arboard の画像を扱う機能(tiff などの画像の符号化)も egui-winit が有効にするため、こちらからは外せない
 
 ### thiserror — 型付きエラー定義
 - 何か: エラー enum に Display / Error 実装を導出する proc-macro。作者は dtolnay（serde / syn の作者。Rust で最も信頼される保守者の一人）

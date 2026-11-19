@@ -18,7 +18,7 @@ impl 機能台帳の項 {
     }
 }
 
-/// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeの4件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogの7件である。
+/// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeの4件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogとegui-winitの8件である。
 pub(super) const 機能台帳: [機能台帳の項; 30] = [
     機能台帳の項::new("arrayvec", true, &[]),
     機能台帳の項::new("ash", true, &[]),
@@ -33,7 +33,7 @@ pub(super) const 機能台帳: [機能台帳の項; 30] = [
     機能台帳の項::new("serde_json", true, &["raw_value"]),
     機能台帳の項::new("rayon", true, &[]),
     機能台帳の項::new("egui", true, &[]),
-    機能台帳の項::new("egui-winit", false, &[]),
+    機能台帳の項::new("egui-winit", false, &["clipboard"]), // OS のクリップボードへコピーした文を渡すために clipboard だけを有効にする(README「利用ライブラリ」egui + egui-winit)
     機能台帳の項::new("crossterm", true, &[]),
     機能台帳の項::new("ctrlc", true, &[]),
     機能台帳の項::new("win32job", true, &[]),
