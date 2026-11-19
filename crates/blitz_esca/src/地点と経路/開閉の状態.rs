@@ -19,7 +19,7 @@ use blitz_design::{MModelState, M不変Data, M状態遷移関数, 状態遷移�
 
 use super::地図::地点と経路のグラフ;
 use super::封鎖できる経路::封鎖できる経路の識別子;
-use super::指定の失敗::経路の指定Error;
+use super::指定error::経路の指定Error;
 use super::通り口::{確かめた通り口, 通り口の開閉の対象};
 use super::開閉の予定::経路の開閉;
 use super::開閉の出来事::経路の開閉Event;

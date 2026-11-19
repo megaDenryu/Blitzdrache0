@@ -13,7 +13,7 @@ use blitz_design::{MStateMachineReadOnlyInput, MValueObject, M不変Data};
 use super::区域の中の移動::移動の途中;
 use super::区域の中の移動の型::{区域の中の移動Error, 区域の中の移動Parameter, 区域の中の移動の結果};
 use super::地図::地点と経路のグラフ;
-use super::指定の失敗::経路の指定Error;
+use super::指定error::経路の指定Error;
 use super::識別子::地点の識別子;
 use super::通り口::確かめた通り口;
 use super::開閉の状態::経路の開閉の状態;
