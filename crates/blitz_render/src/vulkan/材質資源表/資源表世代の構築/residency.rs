@@ -5,7 +5,7 @@
 
 use crate::error::レンダラーError;
 use crate::vulkan::texture::縮小段の有無;
-use crate::vulkan::材質資源表::fallback_usage::正準の既定テクスチャの用途;
+use crate::vulkan::材質資源表::fallback_usage::共通の既定テクスチャの用途;
 use crate::vulkan::材質資源表::packer::fallback_slots::正準の既定テクスチャの解決;
 use crate::vulkan::材質資源表::supplier::常駐テクスチャ供給元;
 use crate::vulkan::材質資源表::テクスチャスロット::テクスチャスロット;
@@ -47,13 +47,13 @@ fn try_正準の既定テクスチャを常駐させる<供給元: 常駐テク�
     台帳: &mut テクスチャ台帳,
     常駐枚数: 世代の常駐枚数,
 ) -> Result<正準の既定テクスチャの解決, レンダラーError> {
-    let mut 用途別スロット = Vec::with_capacity(正準の既定テクスチャの用途::全用途.len());
-    for 用途 in 正準の既定テクスチャの用途::全用途 {
+    let mut 用途別スロット = Vec::with_capacity(共通の既定テクスチャの用途::全用途.len());
+    for 用途 in 共通の既定テクスチャの用途::全用途 {
         let スロット = 台帳.try_台帳外のスロットを発番する(常駐枚数)?;
         try_積んで並びを確かめる(供給元, 画像集合, スロット, &用途.into素材(), 縮小段の有無::全段を揃える)?;
         用途別スロット.push(スロット);
     }
-    let 用途別スロット: [テクスチャスロット; 正準の既定テクスチャの用途::全用途.len()] = 用途別スロット.try_into().unwrap_or_else(|_| panic!("正準の既定テクスチャの用途数とスロット数が食い違った"));
+    let 用途別スロット: [テクスチャスロット; 共通の既定テクスチャの用途::全用途.len()] = 用途別スロット.try_into().unwrap_or_else(|_| panic!("共通の既定テクスチャの用途数とスロット数が食い違った"));
     Ok(正準の既定テクスチャの解決::new(用途別スロット))
 }
 
