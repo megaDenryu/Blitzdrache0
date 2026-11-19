@@ -14,6 +14,22 @@ mod 面取りの設定def;
 mod 面取りの設定の生成errordef;
 #[path = "面取り/面取りの頂点数の上限.rs"]
 mod 面取りの頂点数の上限;
+#[path = "面取り/面の角と2本の辺def.rs"]
+mod 面の角と2本の辺def;
+#[path = "面取り/頂点の周りの面の輪def.rs"]
+mod 頂点の周りの面の輪def;
+#[path = "面取り/頂点の周りの角の置き換えdef.rs"]
+mod 頂点の周りの角の置き換えdef;
+#[path = "面取り/面取りする辺setdef.rs"]
+mod 面取りする辺setdef;
+#[path = "面取り/面取りの後の角def.rs"]
+mod 面取りの後の角def;
+#[path = "面取り/面取りの後の面def.rs"]
+mod 面取りの後の面def;
+#[path = "面取り/面取りの計画def.rs"]
+mod 面取りの計画def;
+#[path = "面取り/開いた角def.rs"]
+mod 開いた角def;
 
 pub use 当て先の選び方def::当て先の選び方;
 pub use 面取りの設定def::面取りの設定;
