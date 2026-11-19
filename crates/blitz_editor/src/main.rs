@@ -100,6 +100,10 @@ use 再生を持たない層def::再生の層を作る;
 mod お知らせ欄へ出す失敗def;
 #[path = "お知らせ欄へ出す知らせdef.rs"]
 mod お知らせ欄へ出す知らせdef;
+#[path = "コマンドを当てたかresultdef.rs"]
+mod コマンドを当てたかresultdef;
+#[path = "コマンドを当てて知らせを作る流れ.rs"]
+mod コマンドを当てて知らせを作る流れ;
 #[path = "ブリッツランチャーのプロジェクトの一覧def.rs"]
 mod ブリッツランチャーのプロジェクトの一覧def;
 #[path = "プロジェクトの使い始めresultdef.rs"]
