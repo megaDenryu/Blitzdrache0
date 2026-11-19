@@ -67,7 +67,7 @@ impl イベントループの受け手 {
             return;
         };
         let (ウィンドウ, 選び方) = 組.ウィンドウmutと選び方();
-        if !ウィンドウ.take終了の求め() {
+        if !ウィンドウ.take終了要求() {
             return;
         }
         let 今 = Instant::now();

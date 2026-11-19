@@ -130,7 +130,7 @@ impl エディターのウィンドウ {
     }
 
     /// メニューから終了を求められていたかを返し、要求を取り出す。開いているエディターが無ければ false を返す。イベントループの受け手が、Web の編集ファイルの未保存を問う前に呼ぶ。求めは描画の中でだけ起き、描画1回の結果で受けて書き留めてある。
-    pub(crate) fn take終了の求め(&mut self) -> bool {
+    pub(crate) fn take終了要求(&mut self) -> bool {
         let Self::開いている { 終了を求められたか, .. } = self else { return false };
         std::mem::take(終了を求められたか)
     }
