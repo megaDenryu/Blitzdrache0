@@ -26,7 +26,7 @@ pub enum 世界のファイルのコマンドの確認Error {
     /// 道路のコマンドを適用できない。
     #[error(transparent)]
     道路(#[from] 道路のコマンドの確認Error),
-    /// 見下ろし図のコマンドを適用できない。
+    /// 見下ろし図Commandを適用できない。
     #[error(transparent)]
     見下ろし図(#[from] 見下ろし図のコマンドの確認Error),
     /// 動物のコマンドを適用できない。
