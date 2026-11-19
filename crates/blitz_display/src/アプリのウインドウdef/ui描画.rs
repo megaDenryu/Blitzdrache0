@@ -54,7 +54,7 @@ mod 論理座標の矩形def;
 #[path = "ui描画/鏡像def.rs"]
 mod 鏡像def;
 
-pub use uiの描画成果def::UIの描画成果;
+pub use uiの描画成果def::UIの描画出力;
 pub use uiを描いた範囲def::{UIが覆う物理画素の矩形, UIを描いた範囲, UIを描いた範囲の計算の有無};
 pub use uiイベントの応答def::UIイベントの応答;
 pub use uiテクスチャの更新def::UIテクスチャの更新;
