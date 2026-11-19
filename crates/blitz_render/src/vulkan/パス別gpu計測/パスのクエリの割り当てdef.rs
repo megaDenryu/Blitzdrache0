@@ -29,7 +29,7 @@ pub(crate) enum 積んだパスのクエリ {
 
 /// 1つのグラフへ割り当てた、続いたクエリの組の並び。パス添字の順に組が並ぶ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct 割り当てたクエリの組の並び {
+pub(crate) struct 割り当てたクエリの組の区間 {
     プール: vk::QueryPool,
     最初の組: u32,
     組の数: u32,
@@ -52,7 +52,7 @@ impl パスのクエリの割り当て {
     }
 
     /// 1つのグラフのパスの数ぶんの組を、前に割り当てた組の後ろへ続けて割り当てる。残りの組に収まらないか、前に上限を超えていれば、どの組も割り当てずに`None`を返す。
-    pub(crate) fn 続けて割り当てる(&self, パスの数: usize) -> Option<割り当てたクエリの組の並び> {
+    pub(crate) fn 続けて割り当てる(&self, パスの数: usize) -> Option<割り当てたクエリの組の区間> {
         let 最初の組 = self.割り当てた組の数.get();
         let 次の組 = u32::try_from(パスの数).ok().and_then(|組の数| 最初の組.checked_add(組の数)).filter(|次の組| *次の組 <= パス数上限 && !self.上限を超えたか.get());
         let Some(次の組) = 次の組 else {
@@ -60,7 +60,7 @@ impl パスのクエリの割り当て {
             return None;
         };
         self.割り当てた組の数.set(次の組);
-        Some(割り当てたクエリの組の並び {
+        Some(割り当てたクエリの組の区間 {
             プール: self.プール,
             最初の組,
             組の数: 次の組 - 最初の組,
@@ -73,7 +73,7 @@ impl パスのクエリの割り当て {
     }
 }
 
-impl 割り当てたクエリの組の並び {
+impl 割り当てたクエリの組の区間 {
     pub(crate) fn プール(self) -> vk::QueryPool {
         self.プール
     }
