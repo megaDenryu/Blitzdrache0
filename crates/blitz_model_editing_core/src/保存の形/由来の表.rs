@@ -22,6 +22,8 @@ mod 箱の面の向き素データdef;
 mod 箱の頂点の位置素データdef;
 #[path = "由来の表/読んだ由来の表def.rs"]
 mod 読んだ由来の表def;
+#[path = "由来の表/読んだ行def.rs"]
+mod 読んだ行def;
 #[path = "由来の表/辺の両端素データdef.rs"]
 mod 辺の両端素データdef;
 #[path = "由来の表/面の役素データdef.rs"]
