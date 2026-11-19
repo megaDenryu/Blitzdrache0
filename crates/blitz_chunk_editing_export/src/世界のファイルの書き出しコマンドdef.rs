@@ -13,7 +13,7 @@ use blitz_asset_compiler::{
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_engine::実行時アセットのパス;
 
-use crate::into止まった原因の本文::into止まった原因の本文;
+use crate::into異常停止のメッセージ::into異常停止のメッセージ;
 use crate::エンジン材質名による層割当::地表材質の層から層割当を作る;
 use crate::チャンクの変換元def::チャンクの変換元;
 use crate::変換したチャンクdef::変換したチャンク;
@@ -43,7 +43,7 @@ impl 世界のファイルの書き出しCommand {
     /// ファイルを変換し、チャンクのソースの保存先へ書き、出力先へ焼く。変換と焼きの途中の異常停止は、出力先の生成物を消してから、誤りとして返す。
     /// 注意: `AssertUnwindSafe` で包むのは、異常停止の後に壊れた状態を残さないためである。包みの中が書き換えるのはメモリでなく出力先(ディスク)であり、捕まえたら出力先の生成物を消す。出力先は再生のための専用で、次の書き出しが作り直すため、消えてよい。
     pub fn try_書き出して焼く(&self, ファイル: &世界のファイル) -> Result<書き出した世界, 世界のファイルの書き出しError> {
-        catch_unwind(AssertUnwindSafe(|| self.try_変換して書いて焼く(ファイル))).unwrap_or_else(|原因| Err(self.異常停止の後始末をして誤りにする(into止まった原因の本文(原因))))
+        catch_unwind(AssertUnwindSafe(|| self.try_変換して書いて焼く(ファイル))).unwrap_or_else(|原因| Err(self.異常停止の後始末をして誤りにする(into異常停止のメッセージ(原因))))
     }
 
     fn 異常停止の後始末をして誤りにする(&self, 本文: String) -> 世界のファイルの書き出しError {
