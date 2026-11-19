@@ -6,7 +6,7 @@ use std::process::Command;
 use blitz_file::{ディレクトリList, 絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
-use super::エディターの版def::エディターの版;
+use super::エディターのバージョンdef::エディターのバージョン;
 use super::ビルドの出力先def::ビルドの出力先;
 use super::リポジトリルートdef::リポジトリルート;
 use super::作ったライセンス表示def::作ったライセンス表示;
@@ -75,7 +75,7 @@ impl InnoSetupのコンパイラ {
     /// 定義ファイルへ版・実行ファイル・ライセンス表示・Web の画面のビルド結果とそのフォルダーの名前・出力先を渡して setup.exe を組み立て、置いたフォルダを返す。
     pub(super) fn try_インストーラーを組み立てる(
         &self,
-        版: &エディターの版,
+        版: &エディターのバージョン,
         実行ファイル: &組んだエディターの実行ファイル,
         ライセンス表示: &作ったライセンス表示,
         画面: &ブラウザ側のビルド結果,
@@ -85,7 +85,7 @@ impl InnoSetupのコンパイラ {
         println!("> {} {}", self.コンパイラ, self.定義ファイル);
         let 終了状態 = Command::new(self.コンパイラ.外部の道具へ渡すパス())
             .arg(format!("/DAppVersion={}", 版.文字列()))
-            .arg(format!("/DNumericVersion={}", 版.数字だけの版()))
+            .arg(format!("/DNumericVersion={}", 版.数字だけのバージョン()))
             .arg(format!("/DSourceExe={}", 実行ファイル.パス()))
             .arg(format!("/DNoticesFile={}", ライセンス表示.パス()))
             .arg(format!("/DWebScreenDir={}", 画面.ディレクトリ()))

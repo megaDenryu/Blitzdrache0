@@ -1,6 +1,6 @@
 ﻿; Blitzdrache0 のエディターの Windows のインストーラーの定義(Inno Setup 6)。
 ; cargo xtask installer が ISCC.exe へ AppVersion・NumericVersion・SourceExe・NoticesFile・WebScreenDir・WebScreenDirName・OutputDir の7つを /D で渡して組み立てる。
-; AppVersion は版の文字列(先行版の印を含みうる)であり、NumericVersion はそこから先行版の印を除いた数字だけの版である。
+; AppVersion は版の文字列(先行版の印を含みうる)であり、NumericVersion はそこから先行版の印を除いた数字だけのバージョンである。
 ; 実行ファイルの版の情報(VersionInfoVersion)は数字とピリオドだけを受けるため NumericVersion を渡し、利用者に見える版には AppVersion を使う。
 ; 実行ファイルの名前は SourceExe のファイル名から取る。クレート名を持つのは xtask の1か所だけにするためである。
 ; 既定は利用者ごとのインストール(管理者の権限が要らない。%LOCALAPPDATA%\Programs\Blitzdrache0Editor)であり、開始時の問いで全利用者向け(Program Files)も選べる。
