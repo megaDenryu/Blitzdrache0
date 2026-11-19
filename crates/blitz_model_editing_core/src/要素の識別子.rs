@@ -4,6 +4,8 @@
 
 #[path = "要素の識別子/元の要素def.rs"]
 mod 元の要素def;
+#[path = "要素の識別子/箱の中の操作の番号def.rs"]
+mod 箱の中の操作の番号def;
 #[path = "要素の識別子/要素の生成操作def.rs"]
 mod 要素の生成操作def;
 #[path = "要素の識別子/辺の両端def.rs"]
@@ -24,6 +26,7 @@ mod 頂点の由来def;
 mod 頂点の識別子def;
 
 pub use 元の要素def::元の要素;
+pub use 箱の中の操作の番号def::箱の中の操作の番号;
 pub use 要素の生成操作def::要素の生成操作;
 pub use 辺の両端def::辺の両端;
 pub use 辺の両端の生成errordef::辺の両端の生成Error;
