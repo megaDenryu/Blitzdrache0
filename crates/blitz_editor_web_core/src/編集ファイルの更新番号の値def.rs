@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::編集ファイルの更新番号;
 use serde::{Deserialize, Serialize};
 
-/// 編集ファイルの更新番号の値とは、ブラウザと Web の契約がやり取りする、編集ファイルの版を表す番号のことである。同じ開いている編集ファイルの中でだけ比べる。
+/// 編集ファイルの更新番号の値とは、ブラウザと Web の契約がやり取りする、編集ファイルの更新番号を表す番号のことである。同じ開いている編集ファイルの中でだけ比べる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(transparent)]
