@@ -5,7 +5,7 @@
 
 use super::世界のファイルのreadError;
 use super::区画の内容def::区画の内容;
-use super::区画の種類def::区画Kind;
+use super::区画kinddef::区画Kind;
 use super::建物の区画のreadError;
 use crate::散布の位置の計算::散布の設定;
 use crate::見下ろし図::{世界の見下ろし図, 見下ろし図の下書き};

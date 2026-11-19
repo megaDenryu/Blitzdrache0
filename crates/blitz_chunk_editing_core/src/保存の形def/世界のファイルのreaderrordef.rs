@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::区画の種類def::区画Kind;
+use super::区画kinddef::区画Kind;
 use super::{動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
 use blitz_editor_core::保存の形のバージョンの確認Error;
 use blitz_math::単位の量の生成Error;

@@ -27,12 +27,12 @@ mod 区画の内容def;
 mod 区画の内容の読み書きするバージョンdef;
 #[path = "保存の形def/区画の外枠def.rs"]
 mod 区画の外枠def;
-#[path = "保存の形def/区画の種類def.rs"]
-mod 区画の種類def;
+#[path = "保存の形def/区画kinddef.rs"]
+mod 区画kinddef;
 #[path = "保存の形def/建物の区画の内容def.rs"]
 mod 建物の区画の内容def;
-#[path = "保存の形def/建物の区画を読めない理由def.rs"]
-mod 建物の区画を読めない理由def;
+#[path = "保存の形def/建物の区画のreaderrordef.rs"]
+mod 建物の区画のreaderrordef;
 #[path = "保存の形def/散布の区画の内容def.rs"]
 mod 散布の区画の内容def;
 #[path = "保存の形def/泥の被覆の区画の内容def.rs"]
@@ -54,13 +54,13 @@ mod 道路の区画の内容def;
 
 use crate::{世界のファイル, 世界の区画割り};
 use 区画の内容def::区画の内容;
-use 区画の種類def::区画Kind;
+use 区画kinddef::区画Kind;
 use 見出しの読み書きするバージョンdef::見出しへ書くバージョン;
 
 pub use 世界のファイルのreaderrordef::世界のファイルのreadError;
 pub(crate) use 保存の形の読み取りdef::保存の形の読み取り;
 pub use 動物の区画のreaderrordef::動物の区画のreadError;
-pub use 建物の区画を読めない理由def::建物の区画のreadError;
+pub use 建物の区画のreaderrordef::建物の区画のreadError;
 pub use 見下ろし図の下書きの区画を読めない理由def::見下ろし図の下書きの区画のreadError;
 
 /// 世界のファイルの、点を除いた拡張子。

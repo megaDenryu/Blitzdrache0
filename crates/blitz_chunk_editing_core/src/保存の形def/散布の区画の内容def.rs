@@ -3,7 +3,7 @@
 
 use super::チャンクの区画の読み進めdef::{チャンクの区画の内容を書き始める, チャンクの区画の読み進め};
 use super::世界のファイルのreadError;
-use super::区画の種類def::区画Kind;
+use super::区画kinddef::区画Kind;
 use crate::散布の位置の計算::{散布の乱数の種, 散布の最小間隔, 散布の設定};
 use crate::{チャンクの格子点の範囲, 世界の区画割り};
 

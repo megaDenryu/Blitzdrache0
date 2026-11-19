@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::建物の確認Error;
 
-/// 建物の区画を読めない理由とは、建物の区画の中の建物1件が、置ける建物の表に無い定義を指すか、識別子が UTF-8 でないか、値が配置の検査を通らない理由のことである。
+/// 建物の区画のreadErrorとは、建物の区画の中の建物1件が、置ける建物の表に無い定義を指すか、識別子が UTF-8 でないか、値が配置の検査を通らない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 建物の区画のreadError {
     /// 建物定義の識別子が、置ける建物の表に無い。
