@@ -67,14 +67,14 @@ mod 焼き直した地面の頂点def;
 mod 焼く対象のチャンクdef;
 #[path = "画面の面の向きdef.rs"]
 mod 画面の面の向きdef;
+#[path = "筆kinddef.rs"]
+mod 筆kinddef;
 #[path = "筆のドラッグdef.rs"]
 mod 筆のドラッグdef;
 #[path = "筆の強さdef.rs"]
 mod 筆の強さdef;
 #[path = "筆の操作の状態def.rs"]
 mod 筆の操作の状態def;
-#[path = "筆kinddef.rs"]
-mod 筆kinddef;
 #[path = "筆の範囲の輪def.rs"]
 mod 筆の範囲の輪def;
 #[path = "筆の設定def.rs"]
@@ -114,7 +114,7 @@ mod 頂点を焼き直すチャンクdef;
 
 use blitz_editor_view::{シーンビューの中の画素の位置, 世界の点の投影結果, 倍精度の位置, 倍精度の向き, 倍精度の変位, 視線の光線};
 
-pub use ギズモ::{ギズモで操作できる選んでいる配置情報のTransform, ギズモで回せる回転, ギズモで変えられる大きさ, 配置情報のTransformへ当てられるギズモの操作量};
+pub use ギズモ::{ギズモで回せる回転, ギズモで変えられる大きさ, ギズモで操作できる選んでいる配置情報のTransform, 配置情報のTransformへ当てられるギズモの操作量};
 pub use シーンビューの投影def::シーンビューの投影;
 pub use チャンク編集のパネルdef::{チャンク編集のパネル, 選択対象パネル};
 pub use チャンク編集のパネルが求める操作def::チャンク編集のパネルが求める操作;
@@ -135,10 +135,10 @@ pub use 材質の筆の設定def::{材質の筆の設定, 材質の筆の設定�
 pub use 焼き直した地面の頂点def::焼き直した地面の頂点;
 pub use 焼く対象のチャンクdef::{地面の表示Error, 焼いた地面, 焼く対象のチャンク};
 pub use 画面の面の向きdef::画面の面の向き;
+pub use 筆kinddef::{シフトキーの状態, 筆Kind};
 pub use 筆のドラッグdef::{描く前の押し当て, 筆のドラッグ};
 pub use 筆の強さdef::筆の強さ;
 pub use 筆の操作の状態def::筆の操作の状態;
-pub use 筆kinddef::{シフトキーの状態, 筆Kind};
 pub use 筆の範囲の輪def::筆の範囲の輪;
 pub use 筆の設定def::{筆の設定, 筆の設定の変更};
 pub use 筆の道具の名乗りdef::{地表ペイントの名乗り, 造成の名乗り};

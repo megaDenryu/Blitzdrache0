@@ -11,7 +11,7 @@ use super::部品が求める後始末listdef::部品が求める後始末List;
 #[derive(Debug)]
 pub(super) struct 世界のファイルの編集が受けた操作の振り分け {
     pub(super) 後始末list: 部品が求める後始末List,
-    pub(super) ファイルの操作Result: Option<ファイルの操作Result<世界のファイルのreadError>>,
+    pub(super) ファイルの操作result: Option<ファイルの操作Result<世界のファイルのreadError>>,
 }
 
 impl 世界のファイルの編集が受けた操作の振り分け {
@@ -19,8 +19,8 @@ impl 世界のファイルの編集が受けた操作の振り分け {
     pub(super) fn from世界のファイルの編集が受けた操作の結果(受けた: 世界のファイルの編集が受けた操作Result) -> Self {
         match 受けた {
             世界のファイルの編集が受けた操作Result::ファイルの操作を行った(知らせた) => Self {
-                後始末list: 部品が求める後始末List::fromお知らせ欄へ知らせたファイルの操作Result(&知らせた),
-                ファイルの操作Result: Some(知らせた.into結果()),
+                後始末list: 部品が求める後始末List::fromお知らせ欄へ知らせたファイルの操作result(&知らせた),
+                ファイルの操作result: Some(知らせた.into結果()),
             },
             世界のファイルの編集が受けた操作Result::履歴を戻した(変更の種類) => Self::from後始末list(部品が求める後始末List::from履歴を戻した変更(変更の種類)),
             世界のファイルの編集が受けた操作Result::選んでいるものの操作を行った(結果) => Self::from後始末list(部品が求める後始末List::from道具の操作の結果(結果)),
@@ -31,7 +31,7 @@ impl 世界のファイルの編集が受けた操作の振り分け {
     /// ファイルの操作Resultが無い、後始末の並びだけの振り分け。
     pub(super) fn from後始末list(後始末list: 部品が求める後始末List) -> Self {
         Self {
-            後始末list, ファイルの操作Result: None
+            後始末list, ファイルの操作result: None
         }
     }
 }

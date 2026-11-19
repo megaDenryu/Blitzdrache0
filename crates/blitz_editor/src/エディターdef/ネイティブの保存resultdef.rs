@@ -18,7 +18,7 @@ impl MResult for ネイティブの保存Result {}
 
 impl ネイティブの保存Result {
     /// 保存を求めた世界のファイルの操作Resultから作る。失敗したなら保存できなかった、ほかの結果(保存した・何も変えなかった)なら保存できた。
-    pub(crate) fn fromファイルの操作Result(結果: &ファイルの操作Result<世界のファイルのreadError>) -> Self {
+    pub(crate) fn fromファイルの操作result(結果: &ファイルの操作Result<世界のファイルのreadError>) -> Self {
         if matches!(結果, ファイルの操作Result::失敗した(_)) {
             Self::保存できなかった
         } else {

@@ -25,16 +25,16 @@ use std::rc::Rc;
 use qrのマス目def::{QRのマス目, QRのマス目の生成Error};
 use web設定の下書きdef::Web設定の下書き;
 
-pub use web画面の表示def::{Web画面の表示, Web配信中の情報, Web配信の状態};
+pub use web画面の表示def::{Web画面の表示, Web配信の状態, Web配信中の情報};
 pub use web配信の操作def::{Web画面の変更, Web配信の操作};
 pub use web配信の設定def::{Web配信の待ち受け範囲, Web配信の設定};
 
 /// Web画面とは、層6から受けた表示と、その URL から作った QR コードのマス目と、書き換えている途中の設定の下書きと、層6へまだ渡していない操作の組のことである。
 pub(crate) struct Web画面 {
-    表示: Option<Web画面の表示>,                           // 層6がまだ渡していなければ無い
+    表示: Option<Web画面の表示>,                               // 層6がまだ渡していなければ無い
     qr: Option<Result<Rc<QRのマス目>, QRのマス目の生成Error>>, // ゲートウェイが動いていなければ無い。描画のたびに複製しないよう共有する
-    下書き: Option<Web設定の下書き>,                       // 設定を変えられない起動では無い。「設定を当てる」を求めた後は、次の表示まで無い
-    web配信の操作list: Vec<Web配信の操作>,                 // 描画の後に層6へ渡す
+    下書き: Option<Web設定の下書き>,                           // 設定を変えられない起動では無い。「設定を当てる」を求めた後は、次の表示まで無い
+    web配信の操作list: Vec<Web配信の操作>,                     // 描画の後に層6へ渡す
 }
 
 impl Web画面 {

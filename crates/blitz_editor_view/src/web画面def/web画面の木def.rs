@@ -9,7 +9,7 @@ use sengen_egui::{
     ノード, ボタン, ラジオボタン, 二次元の描画の欄, 使える大きさから組む, 図の凸多角形, 大きさを決めた領域, 子, 折り返す横並び, 文字表示, 縦横の論理画素, 縦積み, 論理画素
 };
 
-use super::web画面の表示def::{Web配信中の情報, Web配信の状態};
+use super::web画面の表示def::{Web配信の状態, Web配信中の情報};
 use super::web設定の下書きdef::Web設定の下書き;
 use super::web配信の操作def::Web画面の変更;
 use super::web配信の設定def::Web配信の待ち受け範囲;
