@@ -146,8 +146,8 @@ impl<G: ゲームの規則> 世界実行の入口 for 世界実行<G> {
         self.set台帳の前と現在の確定したプレイヤー();
     }
 
-    fn find束の動く個体の宣言(&self, 束id: 描画束ID) -> Vec<動く個体の宣言> {
-        self.台帳.find束の動く個体の宣言(束id)
+    fn find描画束の動く個体の宣言(&self, 束id: 描画束ID) -> Vec<動く個体の宣言> {
+        self.台帳.find描画束の動く個体の宣言(束id)
     }
 
     fn to見せる物list(&self) -> 見せる物List {

@@ -61,8 +61,8 @@ impl 世界実行の入口 for DLLの世界実行 {
     fn set高さ場(&mut self, 高さ場: ゲーム用高さ場) {
         self.中身.呼び出すmut(|中身| 中身.set高さ場(高さ場));
     }
-    fn find束の動く個体の宣言(&self, 束id: 描画束ID) -> Vec<動く個体の宣言> {
-        self.中身.呼び出す(|中身| 中身.find束の動く個体の宣言(束id))
+    fn find描画束の動く個体の宣言(&self, 束id: 描画束ID) -> Vec<動く個体の宣言> {
+        self.中身.呼び出す(|中身| 中身.find描画束の動く個体の宣言(束id))
     }
     fn to見せる物list(&self) -> 見せる物List {
         self.中身.呼び出す(|中身| 中身.to見せる物list())
