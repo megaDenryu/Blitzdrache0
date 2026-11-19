@@ -4,7 +4,7 @@ use axum::http::header::{HOST, ORIGIN};
 use axum::http::{HeaderMap, Uri};
 
 use crate::接続を断る理由def::接続を断る理由;
-use crate::権限の表記def::{権限の表記, 権限を読めないError};
+use crate::ホストとポート番号def::{ホストとポート番号, ホストとポート番号を読めないError};
 
 /// ヘッダーの申告とは、要求のあるヘッダーが、無いか、1つだけ読めたか、読めなかったかのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -53,9 +53,9 @@ impl 接続元の申告 {
             ヘッダーの申告::無し => return Err(接続を断る理由::Hostが無い),
             ヘッダーの申告::読めない => return Err(接続を断る理由::Hostを読めない),
         };
-        let host = 権限の表記::try_parse(host表記).map_err(|失敗| match 失敗 {
-            権限を読めないError::形が違う => 接続を断る理由::Hostの形を読めない(host表記.clone()),
-            権限を読めないError::IPアドレスでもlocalhostでもない => 接続を断る理由::HostがIPアドレスでもlocalhostでもない(host表記.clone()),
+        let host = ホストとポート番号::try_parse(host表記).map_err(|失敗| match 失敗 {
+            ホストとポート番号を読めないError::形が違う => 接続を断る理由::Hostの形を読めない(host表記.clone()),
+            ホストとポート番号を読めないError::IPアドレスでもlocalhostでもない => 接続を断る理由::HostがIPアドレスでもlocalhostでもない(host表記.clone()),
         })?;
         let origin表記 = match &self.origin {
             ヘッダーの申告::無し => return Ok(()),
@@ -63,7 +63,7 @@ impl 接続元の申告 {
             ヘッダーの申告::一つ(表記) if 表記 == "null" => return Err(接続を断る理由::Originがnull),
             ヘッダーの申告::一つ(表記) => 表記,
         };
-        let origin = 権限の表記::try_fromオリジン(origin表記).map_err(|_| 接続を断る理由::Originを読めない)?;
+        let origin = ホストとポート番号::try_fromオリジン(origin表記).map_err(|_| 接続を断る理由::Originを読めない)?;
         if origin == host {
             return Ok(());
         }
