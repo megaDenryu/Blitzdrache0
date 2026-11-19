@@ -154,7 +154,7 @@
 
 `設計関係の抽出漏れ` は有無・合計件数・指定した答えを弱める件数と説明を返し、1項目が指定した答えの複数種類を弱めても、その項目の件数を1回だけ足す。根拠: `crates/blitz_design_verification/src/設計関係の抽出漏れdef.rs:64`、`crates/blitz_design_verification/src/設計関係の抽出漏れdef/落とした理由ごとの件数def.rs:38`。
 
-`欠落が弱める答え::全部` は設計関係5種類・プリミティブな関係・付いているマーカーを返し、`from規則の頭` は頭の関係と同じ種類の答えへ変換する。根拠: `crates/blitz_design_verification/src/欠落が弱める答えdef.rs:23`。
+`欠落が弱める答え::全部` は設計関係5種類・プリミティブな関係・付いているマーカーを返し、`from規則の頭` は導く関係と同じ種類の答えへ変換する。根拠: `crates/blitz_design_verification/src/欠落が弱める答えdef.rs:23`。
 
 ## 4. 宣言から関係を導く
 
@@ -170,7 +170,7 @@
 
 導いた関係は、使った最後の宣言の出どころと、規則名および使った宣言の並びを根拠として返す。根拠: `crates/blitz_design_verification/src/導出/導出の結果def.rs:135`。
 
-`導出の規則::new` は `頭の関係` と `本体の原子` の並びをそのまま保持し、`宣言の原子` はフィールド・関連型・役割の型引数を選び、`概念の変数` は主語・目的語・経由する概念を指定する。根拠: `crates/blitz_design_verification/src/導出/定義の式の規則一覧.rs:93`、`crates/blitz_design_verification/src/導出/規則の本体の原子.rs:17`。
+`導出の規則::new` は `導く関係` と `本体の原子` の並びをそのまま保持し、`宣言の原子` はフィールド・関連型・役割の型引数を選び、`概念の変数` は主語・目的語・経由する概念を指定する。根拠: `crates/blitz_design_verification/src/導出/定義の式の規則一覧.rs:93`、`crates/blitz_design_verification/src/導出/規則の本体の原子.rs:17`。
 
 `関数の役割::全部の一覧` は10役割を返し、`型引数の数を受け取れるか` は役割ごとの件数を検査し、`M状態遷移関数` だけは6件と7件を受け入れる。根拠: `crates/blitz_design_verification/src/導出/関数の役割def.rs:36`、`crates/blitz_design_verification/src/導出/関数の役割def.rs:68`。
 
