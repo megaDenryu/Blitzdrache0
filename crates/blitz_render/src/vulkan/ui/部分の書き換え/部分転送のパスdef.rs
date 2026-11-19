@@ -8,7 +8,7 @@
 
 use ash::vk;
 
-use super::部分の転送def::{UIテクスチャの部分転送, 部分転送を順に積む};
+use super::部分転送def::{UIテクスチャの部分転送, 部分転送を順に積む};
 use crate::vulkan::graph;
 
 const パス名: &str = "UIテクスチャの部分の書き換え";

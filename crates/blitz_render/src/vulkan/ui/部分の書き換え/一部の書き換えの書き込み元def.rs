@@ -13,7 +13,7 @@ use ash::vk;
 
 use super::転送待ちの一部の書き換えdef::転送待ちの一部の書き換え;
 use super::一部の書き換えの待ち行列def::{一部の書き換えの待ち行列, 一部の書き換えを受けた結果};
-use super::部分の転送def::UIテクスチャの部分転送;
+use super::部分転送def::UIテクスチャの部分転送;
 use crate::error::レンダラーError;
 use crate::uiテクスチャ識別子::UIテクスチャID;
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};

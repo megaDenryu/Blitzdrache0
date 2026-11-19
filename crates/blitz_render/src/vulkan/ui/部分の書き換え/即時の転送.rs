@@ -9,7 +9,7 @@ use std::collections::HashMap;
 use ash::vk;
 
 use super::転送待ちの一部の書き換えdef::転送待ちの一部の書き換え;
-use super::部分の転送def::{UIテクスチャの部分転送, 部分転送を順に積む};
+use super::部分転送def::{UIテクスチャの部分転送, 部分転送を順に積む};
 use super::部分転送のバリア;
 use crate::error::レンダラーError;
 use crate::uiテクスチャ識別子::UIテクスチャID;
