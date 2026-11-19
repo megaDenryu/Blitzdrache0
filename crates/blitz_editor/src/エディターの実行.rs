@@ -4,7 +4,7 @@ use winit::event_loop::{ControlFlow, EventLoop};
 
 use crate::イベントループの受け手def::イベントループの受け手;
 use crate::エディターのウィンドウdef::{エディターの停止Error, 閉じたエディターの終わり方};
-use crate::エディターの利用者の出来事def::エディターの利用者の出来事;
+use crate::エディターのイベントループへ送る出来事def::エディターのイベントループへ送る出来事;
 use crate::エディターの起動の仕方def::{エディターの実行指定, エディターの起動の仕方};
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::プロジェクトの使い始めresultdef::プロジェクトの使い始めResult;
@@ -17,7 +17,7 @@ pub(crate) fn try_エディターを開いて閉じられるまで待つ(仕方:
     }
 }
 fn try_エディターの指定で待つ(仕方: エディターの実行指定) -> Result<閉じたエディターの終わり方, エディターの停止Error> {
-    let イベントループ = EventLoop::<エディターの利用者の出来事>::with_user_event().build().map_err(エディターの起動Error::from)?;
+    let イベントループ = EventLoop::<エディターのイベントループへ送る出来事>::with_user_event().build().map_err(エディターの起動Error::from)?;
     イベントループ.set_control_flow(ControlFlow::Wait);
     let プロジェクト = match 仕方.try_プロジェクトを使い始める(&イベントループ.create_proxy())? {
         プロジェクトの使い始めResult::使い始めた(プロジェクト) => *プロジェクト,
