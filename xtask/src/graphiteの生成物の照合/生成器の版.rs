@@ -22,7 +22,7 @@ pub(crate) enum 生成器の版の食い違い {
 
 impl Graphiteの固定の版 {
     /// Cargo.lock の本文から、名前が graphite の包みの `source` の `#` の後ろのコミットを読む。git から取っていなければ無しである。
-    pub(crate) fn 依存の版を固定したファイルの本文から読む(本文: &str) -> Option<Self> {
+    pub(crate) fn 依存のバージョンを固定したファイルの本文から読む(本文: &str) -> Option<Self> {
         let mut graphiteの包みか = false;
         for 行 in 本文.lines().map(str::trim) {
             if 行 == "[[package]]" {

@@ -28,7 +28,7 @@ blitz_file::パスの木! {
 }
 
 pub(super) struct 入れた生成器の確かめ {
-    依存の版を固定したファイル: 絶対ファイルパス,
+    依存のバージョンを固定したファイル: 絶対ファイルパス,
     入れた道具の記録: 絶対ファイルパス,
 }
 
@@ -44,18 +44,18 @@ impl 入れた生成器の確かめ {
             .or_else(ホームのcargoフォルダー)
             .ok_or(Graphiteの生成物の照合Error::Cargoフォルダーが分からない)?;
         Ok(Self {
-            依存の版を固定したファイル: リポジトリ.依存の版を固定したファイル().clone(),
+            依存のバージョンを固定したファイル: リポジトリ.依存のバージョンを固定したファイル().clone(),
             入れた道具の記録: cargoフォルダー.入れた道具の記録().clone(),
         })
     }
 
     // Cargo.lock の固定の版と、cargo が入れた生成器の記録の出どころを照らす。記録のファイルが無いことは、生成器が1つも入っていないことと同じに扱う。
     pub(super) fn check固定の版(&self) -> Result<(), Graphiteの生成物の照合Error> {
-        let 本文 = self.依存の版を固定したファイル.try_文字列として読む().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった {
-            パス: self.依存の版を固定したファイル.to_string(),
+        let 本文 = self.依存のバージョンを固定したファイル.try_文字列として読む().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった {
+            パス: self.依存のバージョンを固定したファイル.to_string(),
             誤り,
         })?;
-        let 固定の版 = Graphiteの固定の版::依存の版を固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合Error::固定の版が無い)?;
+        let 固定の版 = Graphiteの固定の版::依存のバージョンを固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合Error::固定の版が無い)?;
         let 記録 = match self.入れた道具の記録.try_文字列として読む() {
             Ok(記録) => 記録,
             Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => String::new(),
