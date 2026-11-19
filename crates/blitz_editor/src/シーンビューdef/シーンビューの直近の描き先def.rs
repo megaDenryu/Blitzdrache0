@@ -65,7 +65,7 @@ impl シーンビューの直近の描き先 {
         Self { 境界箱, ..self }
     }
 
-    /// この描画の矩形を受けた描き先を返す。
+    /// この描画の矩形を with矩形 で受けた描き先を返す。
     pub(crate) fn with矩形(self, 矩形: Option<シーンを描く矩形>) -> Self {
         Self { 矩形, ..self }
     }
