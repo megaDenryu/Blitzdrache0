@@ -34,10 +34,10 @@ impl 前に出す頼みの宛先 {
     /// 宛先のエディターかランチャーへ、前に出す頼みを送る。つなぐ・頼みを書く・返事を読むのそれぞれに通信の時間の上限を掛け、「前に出す」という返事が返ったときだけ成功とする。
     pub(crate) fn try_前に出すよう頼む(&self) -> Result<(), 前に出す頼みの送信Error> {
         let アドレス = SocketAddr::from((Ipv4Addr::LOCALHOST, self.ポート.番号()));
-        let mut 接続 = TcpStream::connect_timeout(&アドレス, 通信の時間の上限).map_err(前に出す頼みの送信Error::fromつながらない入出力の失敗)?;
-        接続.set_write_timeout(Some(通信の時間の上限)).map_err(前に出す頼みの送信Error::fromつながらない入出力の失敗)?;
+        let mut 接続 = TcpStream::connect_timeout(&アドレス, 通信の時間の上限).map_err(前に出す頼みの送信Error::from接続か送信の入出力の失敗)?;
+        接続.set_write_timeout(Some(通信の時間の上限)).map_err(前に出す頼みの送信Error::from接続か送信の入出力の失敗)?;
         let 頼み = 前に出す頼みの通信の形::from識別子(self.識別子).try_to1行()?;
-        接続.write_all(&頼み).map_err(前に出す頼みの送信Error::fromつながらない入出力の失敗)?;
+        接続.write_all(&頼み).map_err(前に出す頼みの送信Error::from接続か送信の入出力の失敗)?;
         match try_read返事(&mut 接続)? {
             前に出す返事の種類::前に出す => Ok(()),
             前に出す返事の種類::識別子が違う => Err(前に出す頼みの送信Error::識別子が違う),

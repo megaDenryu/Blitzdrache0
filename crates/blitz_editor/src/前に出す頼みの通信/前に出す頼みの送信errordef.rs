@@ -22,7 +22,7 @@ pub(crate) enum 前に出す頼みの送信Error {
 
 impl 前に出す頼みの送信Error {
     /// 接続するか頼みを書く入出力の失敗から、「つながらない」を作る。
-    pub(super) fn fromつながらない入出力の失敗(失敗: std::io::Error) -> Self {
+    pub(super) fn from接続か送信の入出力の失敗(失敗: std::io::Error) -> Self {
         Self::つながらない { 説明: 失敗.to_string() }
     }
 }
