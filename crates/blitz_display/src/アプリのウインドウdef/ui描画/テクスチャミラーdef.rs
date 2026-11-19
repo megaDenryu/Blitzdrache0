@@ -5,11 +5,11 @@
 
 use std::collections::HashMap;
 
+use super::UI実行のテクスチャ差分;
 use super::uiテクスチャの更新def::UIテクスチャの更新;
 use super::uiテクスチャの更新の生成errordef::UIテクスチャの更新の生成Error;
 use super::テクスチャの補間の変換;
 use super::削除の待ち行列def::削除の待ち行列;
-use super::ui実行のテクスチャ差分;
 use super::描画用のテクスチャ識別子def::描画用のテクスチャ識別子;
 use super::画像の部分更新def::{画像の書き込み位置, 画像の部分更新};
 use super::鏡像def::鏡像;
@@ -57,7 +57,7 @@ impl テクスチャミラー {
 
     // 実行順に差分を反映する。同じ倍率のグリフアトラスは同じ鏡像を使い、ほかの画像は倍率によらず共有する。
     // このメソッドは、前回から持ち越した削除を更新の先頭に置き、今回の差分で知らされた解放は次回へ回す。途中で失敗したときは、前回から持ち越した削除と、失敗するまでに鏡像から外した画像の削除を、すべて待ち行列へ残し、次回の反映で再び出す。
-    pub(super) fn try_実行ごとのテクスチャ差分を反映する(&mut self, ui実行のテクスチャ差分list: &[ui実行のテクスチャ差分]) -> Result<Vec<UIテクスチャの更新>, UIテクスチャの更新の生成Error> {
+    pub(super) fn try_実行ごとのテクスチャ差分を反映する(&mut self, ui実行のテクスチャ差分list: &[UI実行のテクスチャ差分]) -> Result<Vec<UIテクスチャの更新>, UIテクスチャの更新の生成Error> {
         let 持ち越した識別子list = self.次回へ持ち越す削除の待ち行列.take識別子list();
         let mut テクスチャの更新list: Vec<_> = 持ち越した識別子list.iter().map(|識別子| UIテクスチャの更新::削除(識別子.to_uiテクスチャid())).collect();
         match self.try_差分を更新listへ積む(ui実行のテクスチャ差分list, &mut テクスチャの更新list) {
@@ -70,7 +70,7 @@ impl テクスチャミラー {
     }
 
     fn try_差分を更新listへ積む(
-        &mut self, ui実行のテクスチャ差分list: &[ui実行のテクスチャ差分], テクスチャの更新list: &mut Vec<UIテクスチャの更新>
+        &mut self, ui実行のテクスチャ差分list: &[UI実行のテクスチャ差分], テクスチャの更新list: &mut Vec<UIテクスチャの更新>
     ) -> Result<(), UIテクスチャの更新の生成Error> {
         for 実行 in ui実行のテクスチャ差分list {
             let 倍率 = 実行.倍率();
@@ -92,7 +92,7 @@ impl テクスチャミラー {
         self.次回へ持ち越す削除の待ち行列.識別子を預ける(識別子);
     }
 
-    fn 使われなくなったグリフアトラスの削除を持ち越す(&mut self, ui実行のテクスチャ差分list: &[ui実行のテクスチャ差分]) {
+    fn 使われなくなったグリフアトラスの削除を持ち越す(&mut self, ui実行のテクスチャ差分list: &[UI実行のテクスチャ差分]) {
         let 使われなくなった識別子list: Vec<_> = self
             .鏡像map
             .keys()

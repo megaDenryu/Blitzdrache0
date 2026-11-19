@@ -13,12 +13,14 @@ mod uiテクスチャの更新def;
 mod uiテクスチャの更新の生成errordef;
 #[path = "ui描画/ui入力の扱いdef.rs"]
 mod ui入力の扱いdef;
+#[path = "ui描画/ui実行のテクスチャ差分def.rs"]
+mod ui実行のテクスチャ差分def;
 #[path = "ui描画/ui描画の入力と変換def.rs"]
 mod ui描画の入力と変換def;
-#[path = "ui描画/ui描画の変換結果def.rs"]
-mod ui描画の変換結果def;
 #[path = "ui描画/ui描画の変換器def.rs"]
 mod ui描画の変換器def;
+#[path = "ui描画/ui描画の変換結果def.rs"]
+mod ui描画の変換結果def;
 #[path = "ui描画/テクスチャの補間の変換.rs"]
 mod テクスチャの補間の変換;
 #[path = "ui描画/テクスチャミラーdef.rs"]
@@ -29,8 +31,6 @@ mod 再描画の要求def;
 mod 削除の待ち行列def;
 #[path = "ui描画/図形listの描画データへの変換.rs"]
 mod 図形listの描画データへの変換;
-#[path = "ui描画/ui実行のテクスチャ差分def.rs"]
-mod ui実行のテクスチャ差分def;
 #[path = "ui描画/描画用のテクスチャ識別子def.rs"]
 mod 描画用のテクスチャ識別子def;
 #[path = "ui描画/有限の待ち時間def.rs"]
@@ -60,11 +60,11 @@ pub use uiイベントの応答def::UIイベントの応答;
 pub use uiテクスチャの更新def::UIテクスチャの更新;
 pub use uiテクスチャの更新の生成errordef::UIテクスチャの更新の生成Error;
 pub use ui入力の扱いdef::UI入力の扱い;
+pub(in crate::アプリのウインドウdef) use ui実行のテクスチャ差分def::UI実行のテクスチャ差分;
 pub(super) use ui描画の入力と変換def::UI描画の入力と変換;
-pub use ui描画の変換結果def::UI描画の変換結果;
 pub use ui描画の変換器def::{UIを描く画面, UI描画の変換器};
+pub use ui描画の変換結果def::UI描画の変換結果;
 pub use 再描画の要求def::再描画の要求;
-pub(in crate::アプリのウインドウdef) use ui実行のテクスチャ差分def::ui実行のテクスチャ差分;
 pub use 有限の待ち時間def::{有限の待ち時間, 有限の待ち時間Error};
 pub use 点あたり画素数def::点あたり画素数;
 pub use 物理画素の実数def::物理画素の実数;
