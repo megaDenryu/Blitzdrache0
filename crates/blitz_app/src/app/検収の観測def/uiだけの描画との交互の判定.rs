@@ -10,7 +10,7 @@ use crate::smoke::シーンの矩形の画素の判定::矩形つきの提示画
 use crate::smoke::{UIだけの描画との交互の動作, UIだけの描画の読み戻し, uiだけの描画の画素の判定};
 
 /// 3Dを描かずにUIだけを描く描画機会を通す。UIの描画データが無いのは開発パネルを出さない起動であり、この計画を走らせられないため失敗にする。
-pub(in crate::app) fn try_uiだけを描いて提示し読み戻すなら判定する(レンダラー: &mut レンダラー, ui描画: Option<UI描画データ>, 読み戻し: UIだけの描画の読み戻し) -> Result<(), 起動Error> {
+pub(in crate::app) fn try_uiだけを描いて提示し必要なら読み戻して判定する(レンダラー: &mut レンダラー, ui描画: Option<UI描画データ>, 読み戻し: UIだけの描画の読み戻し) -> Result<(), 起動Error> {
     let Some(ui描画) = ui描画 else {
         return Err(起動Error::ピクセル判定失敗("UIだけを描く描画機会でUIの描画データが無い。開発パネルを出す起動(--dev-ui)で走らせる".to_string()));
     };
