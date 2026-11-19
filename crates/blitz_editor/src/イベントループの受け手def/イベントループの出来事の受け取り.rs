@@ -61,7 +61,7 @@ impl ApplicationHandler<エディターのイベントループへ送る出来�
     fn user_event(&mut self, イベントループ: &ActiveEventLoop, 出来事: エディターのイベントループへ送る出来事) {
         match 出来事 {
             エディターのイベントループへ送る出来事::要求が届いた(届いた) => {
-                self.出していない失敗.extend(self.web配信.受けて返す(届いた, &mut self.開いているファイルの管理));
+                self.出していない失敗list.extend(self.web配信.受けて返す(届いた, &mut self.開いているファイルの管理));
                 self.エディターの題名を揃える();
                 self.出していない失敗を出す();
             }
