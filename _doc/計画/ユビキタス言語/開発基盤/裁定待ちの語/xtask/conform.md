@@ -7,9 +7,9 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|
-| 警告 | 開発基盤 | 警告とは、`cargo xtask conform` が表示するが終了コードを変えない報告のことである。ファイル・行・文言の3つを違反と同じ形で表示し、見出しの行 `[xtask] conform警告:` と行の頭の `警告:` で違反と見分ける | `xtask/src/conform/warning.rs`・`xtask/src/conform/report.rs` | x | 変えない |
-| 検査の報告 | 開発基盤 | 検査の報告とは、`cargo xtask conform` の違反の一覧と警告の一覧を組で持ち、表示と終了コードを決める値のことである。終了コードを決めるのは違反の一覧だけである | `xtask/src/conform/report.rs`・`xtask/src/conform.rs`・`xtask/src/conform/複数のファイルを横断する検査.rs` | x | 変えない |
-| 全称の実装 | 開発基盤 | 全称の実装とは、実装の対象の型から参照と `Pin` を繰り返し外した型が実装自身の型引数である `impl`(`impl<T: 境界> トレイト for T`・`for &mut T`・`for Pin<&mut T>`)のことである。Rustの blanket implementation の訳語である。対象の型に名前が付いていないため、設計解釈マーカーを実装した型の実装場所の警告はこの実装を照らさない | `xtask/src/conform/設計オントロジーの規約検査/実装の見出しの読み方.rs`・`xtask/src/conform/設計オントロジーの規約検査/マーカーの実装の配置.rs` | x | 変えない |
+| 警告 | 開発基盤 | 警告とは、`cargo xtask conform` が表示するが終了コードを変えない報告のことである。ファイル・行・文言の3つを違反と同じ形で表示し、見出しの行 `[xtask] conform警告:` と行の頭の `警告:` で違反と見分ける | `xtask/src/conform/warning.rs`・`xtask/src/conform/report.rs` | o |  |
+| 検査の報告 | 開発基盤 | 検査の報告とは、`cargo xtask conform` の違反の一覧と警告の一覧を組で持ち、表示と終了コードを決める値のことである。終了コードを決めるのは違反の一覧だけである | `xtask/src/conform/report.rs`・`xtask/src/conform.rs`・`xtask/src/conform/複数のファイルを横断する検査.rs` | o |  |
+| 全称の実装 | 開発基盤 | 全称の実装とは、実装の対象の型から参照と `Pin` を繰り返し外した型が実装自身の型引数である `impl`(`impl<T: 境界> トレイト for T`・`for &mut T`・`for Pin<&mut T>`)のことである。Rustの blanket implementation の訳語である。対象の型に名前が付いていないため、設計解釈マーカーを実装した型の実装場所の警告はこの実装を照らさない | `xtask/src/conform/設計オントロジーの規約検査/実装の見出しの読み方.rs`・`xtask/src/conform/設計オントロジーの規約検査/マーカーの実装の配置.rs` | o |  |
 
 ## 出典の節: Graphiteのコードの検査の扱いで付けた語(2026-09-26。Issue #187 の作業C)
 
