@@ -17,7 +17,7 @@ use ash::vk;
 
 use super::descriptor::UIテクスチャのディスクリプタ資源;
 use super::部分の書き換え::{self, UIテクスチャの部分の転送, 待っている部分の書き換え, 部分の書き換えの書き込み元, 部分の書き換えを受けた結果};
-use crate::error::{UIテクスチャの部分の書き換えError, レンダラーError};
+use crate::error::{UIテクスチャの一部の書き換えError, レンダラーError};
 use crate::uiテクスチャの補間def::UIテクスチャの補間;
 use crate::uiテクスチャ素材::UIテクスチャ素材;
 use crate::uiテクスチャ識別子::UIテクスチャID;
@@ -53,7 +53,7 @@ impl UIテクスチャレジストリ {
     /// 登録したテクスチャの一部を書き換える。積めたら次にUIを描くフレームで写し、書き込み元の容量を超えたらその場で写す。
     pub(crate) fn try_set一部(&mut self, 転送係: ステージング経由の転送係<'_>, 書き換え: 待っている部分の書き換え) -> Result<(), レンダラーError> {
         let Some(登録) = self.表.get(&書き換え.テクスチャ()) else {
-            return Err(UIテクスチャの部分の書き換えError::登録の無いテクスチャへの書き換え(書き換え.テクスチャ()).into());
+            return Err(UIテクスチャの一部の書き換えError::登録の無いテクスチャへの書き換え(書き換え.テクスチャ()).into());
         };
         書き換え.try_テクスチャの内側か確かめる(登録.寸法())?;
         match self.書き込み元.受け取る(書き換え) {
