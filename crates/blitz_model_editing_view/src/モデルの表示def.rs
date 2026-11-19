@@ -122,7 +122,7 @@ impl モデルの表示 {
         let 境界箱 = 世界の境界箱::from角list(メッシュ.頂点list().iter().map(|頂点| toモデルのワールド位置(頂点.位置())));
         let 線list = calcモデルの線list(扱う形, 境界箱.as_ref());
         self.描画束.try_set面(借用, 面)?;
-        self.線.try_set線list(借用, 線list, 扱う形.鍵().仮の形の版().is_some())?;
+        self.線.try_set線list(借用, 線list, 扱う形.鍵().仮の形の版())?;
         self.境界箱 = 境界箱;
         Ok(())
     }

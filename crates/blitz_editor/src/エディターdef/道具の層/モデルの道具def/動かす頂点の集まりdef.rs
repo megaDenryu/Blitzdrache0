@@ -9,7 +9,7 @@ use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::{倍精度の位置, 倍精度の変位};
 use blitz_math::{ローカル, ワールド, 変位};
-use blitz_model_editing_core::{モデルCommand, 箱へ足す操作, 層の識別子, 頂点の変位List, 頂点の識別子};
+use blitz_model_editing_core::{モデルCommand, モデルのファイル, 箱へ足す操作, 層の計算の結果, 層の識別子, 頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子};
 use blitz_model_editing_view::{toモデルのワールド位置, シーンビューで扱う形};
 
 /// 動かす頂点の集まりとは、ギズモが動かす頂点を持つ、開いている編集ファイルの識別子と、頂点を動かす手作業の箱の層の識別子と、動かす頂点の識別子の並びの組のことである。並びは空でない。
@@ -60,13 +60,21 @@ impl 動かす頂点の集まり {
         Some(基準?.変位を足す(基準からの変位の合計.倍にする(1.0 / f64::from(数))))
     }
 
-    /// 動かす頂点の全部を、同じローカルの変位で動かすコマンド。変位が有限でなく、頂点の変位Listを作れなければ無い。
-    pub(super) fn to頂点を動かすコマンド(&self, 変位: 変位<ローカル>) -> Option<モデルCommand> {
+    /// 動かす頂点の全部を、同じローカルの変位で動かすコマンド。変位が有限でなく、頂点の変位Listを作れなければ、その理由を返す。
+    pub(super) fn try_to頂点を動かすコマンド(&self, 変位: 変位<ローカル>) -> Result<モデルCommand, 頂点の変位Listの生成Error> {
         let 組list = self.頂点list.iter().map(|頂点| (頂点.clone(), 変位)).collect();
-        let 変位list = 頂点の変位List::try_from組list(組list).ok()?;
-        Some(モデルCommand::箱へ操作を足す {
+        Ok(モデルCommand::箱へ操作を足す {
             箱: self.箱,
-            操作: 箱へ足す操作::頂点を動かす(変位list),
+            操作: 箱へ足す操作::頂点を動かす(頂点の変位List::try_from組list(組list)?),
         })
+    }
+
+    /// 動かす頂点を、ローカルの変位だけ動かした形の、手作業の箱までの層の計算の結果。ファイルは変えない。変位が零なら、箱の今の結果である。コマンドを作れないか、ファイルのコマンドの確認に落ちるか、箱が無ければ無い。
+    pub(super) fn calc仮に当てた層の結果(&self, 変位: 変位<ローカル>, ファイル: &モデルのファイル) -> Option<層の計算の結果> {
+        if 変位 == 変位::零() {
+            return ファイル.層の計算の結果(self.箱).cloned();
+        }
+        let コマンド = self.try_to頂点を動かすコマンド(変位).ok()?;
+        ファイル.calcコマンドを仮に当てた層の結果(&コマンド, self.箱).ok()
     }
 }
