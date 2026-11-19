@@ -5,7 +5,7 @@
 // CPU側の正本は`crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs`であり、並びの一致を単体テストが見る。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
-// 映し方の番号。CPU側の`crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs`と同じ番号であり、一致は`cargo xtask conform`が突き合わせる。
+// 映し方の番号。CPU側の`crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs`と同じ番号であり、一致は`cargo xtask conform`が突き合わせる。
 static const uint viewPerspectiveProjection = 0;
 static const uint viewOrthographicProjection = 1;
 
