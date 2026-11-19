@@ -2,7 +2,7 @@ import type { 章の表示用の素データ, 物語帳の表示用の素デー�
 import { type 入力位置の求め, type 文字の欄の宛先, 宛先の値を読む, type 物語編集の操作 } from '../操作/index.ts'
 import { type 下書き, 下書き帳 } from './下書き帳.ts'
 import { 入力位置の求めの保留 } from './入力位置の求めの保留.ts'
-import { 映しの状況, type 物語編集の窓口 } from './映しの状況.ts'
+import { 映した内容と窓口, type 物語編集の窓口 } from './映した内容と窓口.ts'
 import { 送信結果の反映 } from './送信結果の反映.ts'
 import { 物語帳の送り手 } from './物語帳の送り手.ts'
 import { 見せ方の状態 } from './見せ方の状態.ts'
@@ -16,7 +16,7 @@ export type 購読の解除 = () => void
 export class 物語編集のページの状態 {
     readonly 見せ方: 見せ方の状態 = new 見せ方の状態(() => this.購読者へ知らせる())
     private readonly 下書き帳 = new 下書き帳()
-    private readonly 映し = new 映しの状況()
+    private readonly 映し = new 映した内容と窓口()
     private readonly 入力位置 = new 入力位置の求めの保留()
     private readonly 送り手 = new 物語帳の送り手(this.映し, this.下書き帳, new 送信結果の反映(this.下書き帳, this.入力位置, this.見せ方), () => this.購読者へ知らせる())
     private readonly 購読者 = new Set<() => void>()

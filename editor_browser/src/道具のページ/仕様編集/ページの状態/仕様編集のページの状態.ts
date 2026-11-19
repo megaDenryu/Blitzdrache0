@@ -5,7 +5,7 @@ import { ファイルの送り手 } from './ファイルの送り手.ts'
 import { 送信の途中の確定 } from './送信の途中の確定.ts'
 import { 送れなかった理由の格納先 } from './送れなかった理由の格納先.ts'
 import { シートの選び直し } from './シートの選び直し.ts'
-import { 映しの状況, type 仕様編集の窓口 } from './映しの状況.ts'
+import { 映した内容と窓口, type 仕様編集の窓口 } from './映した内容と窓口.ts'
 import type { 仕様の操作 } from './送る操作.ts'
 import type { 消した要素 } from './消した要素.ts'
 import { 見せ方の状態 } from './見せ方の状態.ts'
@@ -19,7 +19,7 @@ export type 購読の解除 = () => void
 export class 仕様編集のページの状態 {
     readonly 見せ方: 見せ方の状態 = new 見せ方の状態(() => this.購読者へ知らせる())
     private readonly 下書き帳 = new 下書き帳()
-    private readonly 映し = new 映しの状況()
+    private readonly 映し = new 映した内容と窓口()
     private readonly 選び直し = new シートの選び直し()
     private readonly 送れなかった理由の今 = new 送れなかった理由の格納先()
     private readonly 途中の確定 = new 送信の途中の確定(this.下書き帳)

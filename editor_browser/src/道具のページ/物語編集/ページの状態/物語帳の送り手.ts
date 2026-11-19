@@ -1,6 +1,6 @@
 import { type コマンドの列を作った結果, コマンドの列を作る, type 送る要求 } from '../操作/index.ts'
 import type { 下書き帳 } from './下書き帳.ts'
-import type { 映しの状況, 送り先 } from './映しの状況.ts'
+import type { 映した内容と窓口, 送り先 } from './映した内容と窓口.ts'
 import type { 送信結果の反映 } from './送信結果の反映.ts'
 
 // 物語帳の送り手とは、最後に映した物語帳と、送信の列を持ち、利用者の1つの操作ごとに、送る直前に、最後に映した物語帳と下書きからコマンドの列を作って直列に送るもののことである。
@@ -12,7 +12,7 @@ export class 物語帳の送り手 {
     private readonly 待ち: 送る要求[] = []
 
     constructor(
-        private readonly 映し: 映しの状況,
+        private readonly 映し: 映した内容と窓口,
         private readonly 下書き帳: 下書き帳,
         private readonly 反映: 送信結果の反映,
         private readonly 変化の知らせ先: () => void,
