@@ -1,21 +1,23 @@
 //! 位相つきのメッシュ本体。頂点と面と、面から決まる辺と、属性を持つ。作る関数は組み立て器だけである。
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::BTreeMap;
 
 use blitz_design::{MEntity, M共有される不変Data};
+use blitz_math::{ローカル, 変位};
 
-use super::{メッシュの辺, メッシュの面, メッシュの頂点, 辺の番号, 面の番号, 頂点の番号};
-use crate::{グループの名前, 属性の値の列, 属性の名前, 属性の鍵, 要素の領域, 辺の両端, 頂点の識別子};
+use super::面の角から辺を求める計算::calc面の角から辺list;
+use super::{メッシュの辺, メッシュの面, メッシュの頂点, 属性の集まり, 辺の番号, 面の番号, 頂点の番号};
+use crate::{グループの名前, 属性の値の列, 属性の名前, 属性の鍵, 要素の領域};
 
 /// 位相つきのメッシュとは、識別子と位置を持つ頂点Listと、識別子と角Listを持つ面Listと、面の角から決まる辺Listと、要素ごとの値の列である属性を持つメッシュのことである。
 /// 大きい値であり、層ごとの計算の結果が複製せずに `Arc` で共有して読むので、`M共有される不変Data` を名乗り、`Clone` を持たない。位置の型が `Eq` を持たないので、`PartialEq` だけを持つ。
-/// 属性は(名前・領域)を鍵にして持ち、値の列の長さは領域の要素の数に等しい。
+/// 属性は(名前・領域)を鍵にして属性の集まりが持ち、値の列の長さは領域の要素の数に等しい。
 #[derive(Debug, PartialEq)]
 pub struct 位相つきのメッシュ {
     頂点list: Vec<メッシュの頂点>,
     面list: Vec<メッシュの面>,
     辺list: Vec<メッシュの辺>,
-    属性map: BTreeMap<属性の鍵, 属性の値の列>,
+    属性: 属性の集まり,
 }
 
 impl M共有される不変Data for 位相つきのメッシュ {}
@@ -28,19 +30,19 @@ impl 位相つきのメッシュ {
             頂点list,
             面list,
             辺list,
-            属性map: BTreeMap::new(),
+            属性: 属性の集まり::default(),
         }
     }
 
     /// 属性の集まりを持たせたメッシュ。操作の組み立て器だけが使い、入力の属性を要素の引き継ぎで流した値の列を渡す。
     /// 前提: 属性の値の列の長さが、鍵の領域の要素の数に等しい。破れていればプログラムの誤りとして panic する。
     #[must_use]
-    pub(super) fn with属性の集まり(mut self, 属性map: BTreeMap<属性の鍵, 属性の値の列>) -> Self {
-        for (鍵, 値) in &属性map {
-            assert!(値.長さ() == self.calc要素の数(鍵.領域()), "属性の値の列の長さは、領域の要素の数に等しい不変条件が破れている: {鍵:?}");
+    pub(super) fn with属性の集まり(self, 属性map: BTreeMap<属性の鍵, 属性の値の列>) -> Self {
+        属性map.iter().for_each(|(鍵, 値)| self.assert値の列の長さ(鍵, 値));
+        Self {
+            属性: 属性の集まり::from鍵と値の列のmap(属性map),
+            ..self
         }
-        self.属性map = 属性map;
-        self
     }
 
     /// 頂点の並び。並びの添字が、このメッシュの中の頂点の番号である。
@@ -88,96 +90,64 @@ impl 位相つきのメッシュ {
         self.辺list.iter().enumerate().map(|(添字, 辺)| (辺の番号::from添字(添字), 辺))
     }
 
-    /// 面の角を、頂点の識別子の並びへ変える。並びは面の角と同じ向きである。前提: 面がこのメッシュの面である。
-    pub fn 面の角の頂点の識別子list(&self, 面: &メッシュの面) -> Vec<頂点の識別子> {
-        面.角list().iter().map(|番号| self.頂点(*番号).識別子().clone()).collect()
-    }
-
-    /// 辺の両端を、両端の頂点の識別子の組へ変える。前提: 辺がこのメッシュの辺である。
-    pub fn 辺の両端(&self, 辺: &メッシュの辺) -> 辺の両端 {
-        let 一方 = self.頂点(辺.小さい方の端()).識別子().clone();
-        let 他方 = self.頂点(辺.大きい方の端()).識別子().clone();
-        match 辺の両端::try_from両端の頂点(一方, 他方) {
-            Ok(両端) => 両端,
-            Err(理由) => panic!("メッシュの辺は異なる2つの頂点を結ぶ不変条件が破れている: {理由}"),
-        }
-    }
-
     /// 鍵の属性の値の列。属性が無ければ無し。
     pub fn 属性(&self, 鍵: &属性の鍵) -> Option<&属性の値の列> {
-        self.属性map.get(鍵)
+        self.属性.値の列(鍵)
+    }
+
+    /// 全部の属性を、鍵の順に取り出す。属性を流す処理が、入力の属性を回すために使う。
+    pub fn iter属性(&self) -> impl Iterator<Item = (&属性の鍵, &属性の値の列)> {
+        self.属性.iter鍵と値の列()
     }
 
     /// 名前の付いたグループの、名前と領域の組を、鍵の順に並べる。選択は含まない。
     pub fn グループの名前list(&self) -> Vec<(グループの名前, 要素の領域)> {
-        self.属性map
-            .keys()
-            .filter_map(|鍵| match 鍵.名前() {
-                属性の名前::グループ(名前) => Some((名前.clone(), 鍵.領域())),
-                属性の名前::選択 => None,
-            })
-            .collect()
-    }
-
-    // 頂点の数。上限(100万)と比べる計算に使うので、u64 で返す。
-    pub(crate) fn calc頂点数(&self) -> u64 {
-        u64::try_from(self.頂点list.len()).unwrap_or(u64::MAX)
-    }
-
-    // 領域の要素の数。
-    pub(crate) fn calc要素の数(&self, 領域: 要素の領域) -> usize {
-        match 領域 {
-            要素の領域::頂点 => self.頂点list.len(),
-            要素の領域::辺 => self.辺list.len(),
-            要素の領域::面 => self.面list.len(),
-        }
+        self.属性.グループの名前list()
     }
 
     // 頂点と面と辺と属性を複製した、同じ内容のメッシュ。大きい値の複製なので、入力をそのまま渡せるときは `Arc` を共有して使い、これは使わない。
     #[must_use]
     pub(crate) fn to複製したメッシュ(&self) -> Self {
-        Self {
-            頂点list: self.頂点list.clone(),
-            面list: self.面list.clone(),
-            辺list: self.辺list.clone(),
-            属性map: self.属性map.clone(),
-        }
+        self.with頂点の並びと属性の集まりを差し替えた(self.頂点list.clone(), self.属性.clone())
     }
 
     // 属性を1つ置いた(同じ鍵があれば置き換えた)メッシュ。頂点と面と辺とほかの属性は複製して引き継ぐ。前提: 値の列の長さが、鍵の領域の要素の数に等しい。
     #[must_use]
     pub(crate) fn with属性を置いた(&self, 鍵: 属性の鍵, 値: 属性の値の列) -> Self {
-        let mut メッシュ = self.to複製したメッシュ();
-        assert!(値.長さ() == メッシュ.calc要素の数(鍵.領域()), "属性の値の列の長さは、領域の要素の数に等しくなければならない: {鍵:?}");
-        メッシュ.属性map.insert(鍵, 値);
-        メッシュ
+        self.assert値の列の長さ(&鍵, &値);
+        self.with頂点の並びと属性の集まりを差し替えた(self.頂点list.clone(), self.属性.with置いた(鍵, 値))
     }
 
     // 選択の属性を、新しい選択へ置き直したメッシュ。今の選択の属性は全部の領域から外し、新しい選択があれば、その領域だけに置く。前提: 新しい選択の値の列の長さが、領域の要素の数に等しい。
     #[must_use]
     pub(crate) fn with選択を置き直した(&self, 新しい選択: Option<(要素の領域, 属性の値の列)>) -> Self {
-        let mut メッシュ = self.to複製したメッシュ();
-        メッシュ.属性map.retain(|鍵, _| *鍵.名前() != 属性の名前::選択);
+        let 外した = self.with頂点の並びと属性の集まりを差し替えた(self.頂点list.clone(), self.属性.with選択を外した());
         match 新しい選択 {
-            Some((領域, 値)) => メッシュ.with属性を置いた(属性の鍵::from名前と領域(属性の名前::選択, 領域), 値),
-            None => メッシュ,
+            Some((領域, 値)) => 外した.with属性を置いた(属性の鍵::from名前と領域(属性の名前::選択, 領域), 値),
+            None => 外した,
         }
     }
-}
 
-// 面の角の並びの隣り合う2つの頂点(最後の角と最初の角も隣り合う)を辺とし、同じ辺を最初の1回だけ残す。
-fn calc面の角から辺list(面list: &[メッシュの面]) -> Vec<メッシュの辺> {
-    let mut 現れた辺set = HashSet::new();
-    let mut 辺list = Vec::new();
-    for 面 in 面list {
-        let 角list = 面.角list();
-        for (添字, 角) in 角list.iter().enumerate() {
-            let 次の角 = 角list[(添字 + 1) % 角list.len()];
-            let 辺 = メッシュの辺::from隣り合う2つの頂点(*角, 次の角);
-            if 現れた辺set.insert(辺) {
-                辺list.push(辺);
-            }
+    // 頂点の並びの順の変位を、各頂点の位置へ足したメッシュ。位相と識別子と属性はそのまま引き継ぐ。前提: 変位の数が頂点の数に等しい。破れていればプログラムの誤りとして panic する。
+    #[must_use]
+    pub(crate) fn with変位を足した(&self, 変位list: &[変位<ローカル>]) -> Self {
+        assert!(変位list.len() == self.頂点list.len(), "変位の数が頂点の数に等しくない: 変位{}個・頂点{}個", 変位list.len(), self.頂点list.len());
+        let 頂点list = self.頂点list.iter().zip(変位list).map(|(頂点, 変位)| メッシュの頂点::from識別子と位置(頂点.識別子().clone(), 頂点.位置().変位を足す(*変位))).collect();
+        self.with頂点の並びと属性の集まりを差し替えた(頂点list, self.属性.clone())
+    }
+
+    // 面と辺を複製し、頂点の並びと属性の集まりを差し替えたメッシュ。
+    fn with頂点の並びと属性の集まりを差し替えた(&self, 頂点list: Vec<メッシュの頂点>, 属性: 属性の集まり) -> Self {
+        Self {
+            頂点list,
+            面list: self.面list.clone(),
+            辺list: self.辺list.clone(),
+            属性,
         }
     }
-    辺list
+
+    // 属性の値の列の長さが、鍵の領域の要素の数に等しいことを確かめる。破れていればプログラムの誤りとして panic する。
+    fn assert値の列の長さ(&self, 鍵: &属性の鍵, 値: &属性の値の列) {
+        assert!(値.長さ() == self.calc要素の数(鍵.領域()), "属性の値の列の長さは、領域の要素の数に等しい不変条件が破れている: {鍵:?}");
+    }
 }
