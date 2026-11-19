@@ -43,7 +43,7 @@ impl 焼き直した地面の頂点 {
     }
 
     /// 段ごとの頂点の並びを詳細段の昇順に並べたもの。レンダラーへ頂点の書き換えとして渡す。
-    pub(crate) fn 段ごとの頂点一覧(&self) -> Vec<&[頂点]> {
+    pub(crate) fn 詳細段ごとの頂点list(&self) -> Vec<&[頂点]> {
         self.段ごとの頂点.iter().map(Vec::as_slice).collect()
     }
 
