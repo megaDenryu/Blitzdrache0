@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_math::{メートル, 平行投影の量, 縦横比, 画素内ずらし};
+use blitz_math::{メートル, 平行投影の量, 画素内ずらし, 縦横比};
 
 use crate::時間再構成::{ビュー空間の奥行き, 出現領域の相対許容, 出現領域の許容};
 

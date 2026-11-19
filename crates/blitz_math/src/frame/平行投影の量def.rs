@@ -8,8 +8,8 @@ use super::space::{クリップ, ビュー};
 use super::transform::変換;
 use super::射影の量の値域の検査::{check有限かつ0以上, check有限かつ正, check遠クリップが近クリップより大きく有限};
 use super::射影の量の生成errordef::射影の量の生成Error;
-use super::縦横比def::縦横比;
 use super::画素内ずらしdef::画素内ずらし;
+use super::縦横比def::縦横比;
 use crate::units::メートル;
 
 /// 平行投影の映す範囲の縦の長さ・縦横比・近クリップ・遠クリップと、その射影が受けた画素内ずらし。

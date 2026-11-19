@@ -70,14 +70,14 @@ mod 慣性テンソルdef;
 mod 方向の代数;
 #[path = "frame/方向の生成errordef.rs"]
 mod 方向の生成errordef;
-#[path = "frame/縦横比def.rs"]
-mod 縦横比def;
 #[path = "frame/画素内ずらしdef.rs"]
 mod 画素内ずらしdef;
 #[path = "frame/立方体の面の変換の生成.rs"]
 mod 立方体の面の変換の生成;
 #[path = "frame/符号付きの座標軸def.rs"]
 mod 符号付きの座標軸def;
+#[path = "frame/縦横比def.rs"]
+mod 縦横比def;
 #[path = "frame/角の勾配def.rs"]
 mod 角の勾配def;
 #[path = "frame/角速度def.rs"]
@@ -119,9 +119,9 @@ pub use 射影の量の生成errordef::射影の量の生成Error;
 pub use 平行投影の量def::平行投影の量;
 pub use 慣性テンソルdef::慣性テンソル;
 pub use 方向の生成errordef::方向の生成Error;
-pub use 縦横比def::縦横比;
 pub use 画素内ずらしdef::{画素内ずらし, 画素内ずらしの生成Error};
 pub use 符号付きの座標軸def::符号付きの座標軸;
+pub use 縦横比def::縦横比;
 pub use 角の勾配def::角の勾配;
 pub use 角速度def::角速度;
 pub use 軸ごとの倍率def::軸ごとの倍率;

@@ -5,7 +5,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use blitz_math::{メートル, ラジアン, 縦横比, 画素内ずらし};
+use blitz_math::{メートル, ラジアン, 画素内ずらし, 縦横比};
 
 use crate::テストツール::単精度へ狭めるtest準備::calc整数を単精度へ狭めた値;
 use crate::局所可視性補正::画像の寸法;

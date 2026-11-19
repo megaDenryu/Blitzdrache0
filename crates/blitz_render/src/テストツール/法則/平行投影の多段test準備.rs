@@ -6,7 +6,7 @@
 
 use glam::Vec3;
 
-use blitz_math::{ビュー, メートル, ラジアン, ワールド, 位置, 変換, 平行投影の量, 縦横比, 画素内ずらし};
+use blitz_math::{ビュー, メートル, ラジアン, ワールド, 位置, 変換, 平行投影の量, 画素内ずらし, 縦横比};
 
 use super::多段test準備::{m, 大域, 方向光};
 use crate::cascade::多段;

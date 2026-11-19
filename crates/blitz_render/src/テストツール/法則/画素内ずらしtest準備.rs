@@ -3,7 +3,7 @@
 #![allow(clippy::unwrap_used)]
 
 use crate::テストツール::局所可視性補正の画面寸法test準備::{検査する幅, 検査する高さ};
-use blitz_math::{クリップ, ビュー, メートル, ラジアン, 変換, 縦横比, 画素内ずらし, 透視投影の量};
+use blitz_math::{クリップ, ビュー, メートル, ラジアン, 変換, 画素内ずらし, 縦横比, 透視投影の量};
 
 pub(in crate::テストツール) const 近クリップ: f32 = 0.1;
 pub(in crate::テストツール) const 遠クリップ: f32 = 10000.0;

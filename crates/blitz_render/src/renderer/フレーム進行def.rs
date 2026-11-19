@@ -15,7 +15,9 @@ use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::スロットごとのコマンドバッファと描画完了フェンス;
-use crate::vulkan::frame::{フレームのGPU命令を積むコマンドバッファ, フレームの命令を積む材料, フレームのGPU命令を積む実行環境, 提示する画像, 記録の実績, 送信と提示の材料, 送信後の結末};
+use crate::vulkan::frame::{
+    フレームのGPU命令を積むコマンドバッファ, フレームのGPU命令を積む実行環境, フレームの命令を積む材料, 提示する画像, 記録の実績, 送信と提示の材料, 送信後の結末
+};
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use crate::vulkan::パス別gpu計測::積み始めに書く計測のクエリ;
