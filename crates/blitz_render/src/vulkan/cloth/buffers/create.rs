@@ -11,7 +11,7 @@ use ash::vk;
 
 use super::布バッファ;
 use crate::error::レンダラーError;
-use crate::vulkan::allocator::巻き戻せる確保の台帳;
+use crate::vulkan::allocator::確保を巻き戻せる台帳;
 use crate::vulkan::frame::布のシミュレーションのバッファ;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::布素材def::布素材;
@@ -25,7 +25,7 @@ const 曲げ拘束1件のダミーのバイト数: usize = 24;
 impl 布バッファ {
     pub(in crate::vulkan::cloth) fn try_new(転送係: ステージング経由の転送係<'_>, 素材: &布素材) -> Result<Self, レンダラーError> {
         let 確保係 = 転送係.確保係();
-        let mut 台帳 = 巻き戻せる確保の台帳::始める(確保係);
+        let mut 台帳 = 確保を巻き戻せる台帳::始める(確保係);
         let 粒子数 = u64::from(素材.粒子.粒子数());
         let ストレージ = vk::BufferUsageFlags::STORAGE_BUFFER;
         let 読み戻せるストレージ = ストレージ | vk::BufferUsageFlags::TRANSFER_SRC;
