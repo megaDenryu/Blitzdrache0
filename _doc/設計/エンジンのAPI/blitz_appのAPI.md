@@ -79,7 +79,7 @@
   - CLI解析時(`try_parse引数`): 段差走査実行におけるフレームダンプ先指定の必須検査、`--local-visibility-shape` とフレームダンプの排他検査、固定経路の有限性および正値検査と、`--smoke` と描画機会の数を決めるほかの指定の同時指定の拒否を行い、違反時は `起動引数の解析Error` を返す。`--lod-crack-missing` を `--lod-crack-pair` より前に書いた場合も、解析中にエラーになる。空の代表画素(`--report-sky-pixel`)と自動露出(`--report-auto-exposure`)の検収は、逆にフレームダンプの指定を要る。
   - フレーム組み立ての整合確認時: `アプリ::try_new` の中で行われ、イベントループを回す前、ウィンドウを作る前に起きる。局所可視性補正を宣言した世界へ `--depth-prepass none` を指定した場合は `局所可視性補正に深度プリパスが必要` エラーになり、時間再構成を宣言した世界へ `--no-post` を指定した場合は `時間再構成に後処理が必要` エラーになる。
 
-根拠: `crates/blitz_app/src/cli/types.rs`・`crates/blitz_app/src/cli/parse.rs`・`crates/blitz_app/src/cli/起動設定への反映.rs`・`crates/blitz_app/src/cli/起動設定への反映/flags.rs`・`crates/blitz_app/src/cli/値の引数.rs`・`crates/blitz_app/src/cli/types/描画機会の数の引数.rs`・`crates/blitz_app/src/cli/描画の値付きの引数.rs`・`crates/blitz_app/src/cli/ストリーミングの値付きの引数.rs`・`crates/blitz_app/src/cli/シーンの選択/シーンの名前.rs`・`crates/blitz_app/src/cli/遊ぶゲームの指定def.rs`・`crates/blitz_app/src/cli/ストリーミング起動設定def.rs`・`crates/blitz_app/src/ゲームの既定パスdef.rs`・`crates/blitz_app/src/error/フレームの組み立ての不整合からの変換.rs`。
+根拠: `crates/blitz_app/src/cli/types.rs`・`crates/blitz_app/src/cli/parse.rs`・`crates/blitz_app/src/cli/起動設定への反映.rs`・`crates/blitz_app/src/cli/起動設定への反映/flags.rs`・`crates/blitz_app/src/cli/値の引数.rs`・`crates/blitz_app/src/cli/types/描画機会の数の引数.rs`・`crates/blitz_app/src/cli/描画の値付きの引数.rs`・`crates/blitz_app/src/cli/ストリーミングの値付きの引数.rs`・`crates/blitz_app/src/cli/シーンの選択/シーンの名前.rs`・`crates/blitz_app/src/cli/遊ぶゲームの指定def.rs`・`crates/blitz_app/src/cli/ストリーミング起動設定def.rs`・`crates/blitz_app/src/ゲームの既定パスdef.rs`・`crates/blitz_app/src/error/フレームの組み立ての整合の確認errorからの変換.rs`。
 
 ## 3. アプリのライフサイクルとイベントループ
 

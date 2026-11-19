@@ -4,8 +4,8 @@ use thiserror::Error;
 
 #[path = "error/アプリのウインドウerrorからの変換.rs"]
 mod アプリのウインドウerrorからの変換;
-#[path = "error/フレームの組み立ての不整合からの変換.rs"]
-mod フレームの組み立ての不整合からの変換;
+#[path = "error/フレームの組み立ての整合の確認errorからの変換.rs"]
+mod フレームの組み立ての整合の確認errorからの変換;
 #[path = "error/再生の構成値への変換errorからの変換.rs"]
 mod 再生の構成値への変換errorからの変換;
 #[path = "error/埋め込みシェーダーの組み立てエラーからの変換.rs"]
