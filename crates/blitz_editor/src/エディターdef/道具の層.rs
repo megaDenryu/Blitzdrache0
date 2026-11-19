@@ -13,8 +13,8 @@ mod 動物の道具def;
 mod 建物の道具def;
 #[path = "道具の層/登録した道具listdef.rs"]
 mod 登録した道具listdef;
-#[path = "道具の層/登録する道具の並び.rs"]
-mod 登録する道具の並び;
+#[path = "道具の層/登録する道具.rs"]
+mod 登録する道具;
 #[path = "道具の層/筆の道具def.rs"]
 mod 筆の道具def;
 #[path = "道具の層/編集の道具def.rs"]
@@ -31,6 +31,6 @@ mod 道路の道具def;
 mod 選択の道具def;
 
 pub(super) use 登録した道具listdef::登録した道具List;
-pub(super) use 登録する道具の並び::チャンク編集の道具を登録する;
+pub(super) use 登録する道具::チャンク編集の道具を登録する;
 pub(super) use 道具が借りるものdef::{描く前に借りるもの, 道具が借りるもの};
 pub(super) use 道具の操作の結果def::{道具の操作Result, 適用の後に続ける操作};
