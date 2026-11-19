@@ -9,7 +9,7 @@ use super::super::{再描画の要求, 画面の応答, 画面の描画Error};
 use super::ui描画の変換の成果def::UI描画の変換結果;
 use super::テクスチャミラーdef::テクスチャミラー;
 use super::図形listの描画データへの変換;
-use super::{UIを描いた範囲の計算の有無, 実行のテクスチャの差分, 点あたり画素数};
+use super::{UIを描いた範囲の計算の有無, ui実行のテクスチャ差分, 点あたり画素数};
 
 /// 呼び出し側が画面を描き、操作と再描画の要求を返す契約。
 pub trait UIを描く画面 {
@@ -46,7 +46,7 @@ impl UI描画の変換器 {
         &mut self,
         画面: &mut 画面,
         入力: egui::RawInput,
-        take入れ子の差分: impl FnOnce() -> Vec<実行のテクスチャの差分>,
+        take入れ子の差分: impl FnOnce() -> Vec<ui実行のテクスチャ差分>,
     ) -> Result<UI描画の変換結果<画面::操作>, 画面の描画Error<画面::操作>> {
         let mut 応答 = None;
         let mut 出力 = self.コンテキスト.run(入力, |コンテキスト| 応答 = Some(画面.render_ui(コンテキスト)));
@@ -63,11 +63,11 @@ impl UI描画の変換器 {
             .collect();
         let eguiの要求 = 最も短い待ち時間.map_or(再描画の要求::要求なし, 再描画の要求::from_eguiの待ち時間);
         let 再描画の要求 = eguiの要求.早い方を選ぶ(応答.再描画の要求());
-        let メインのウインドウの実行のテクスチャの差分 = 実行のテクスチャの差分::from_eguiのテクスチャ差分と実行時の点あたり画素数(出力.textures_delta, 出力.pixels_per_point);
-        let 倍率 = メインのウインドウの実行のテクスチャの差分.倍率();
-        let mut 実行のテクスチャの差分list = take入れ子の差分();
-        実行のテクスチャの差分list.push(メインのウインドウの実行のテクスチャの差分);
-        let テクスチャの更新list = match self.ミラー.try_実行ごとのテクスチャ差分を反映する(&実行のテクスチャの差分list) {
+        let メインのウインドウのui実行のテクスチャ差分 = ui実行のテクスチャ差分::from_eguiのテクスチャ差分と実行時の点あたり画素数(出力.textures_delta, 出力.pixels_per_point);
+        let 倍率 = メインのウインドウのui実行のテクスチャ差分.倍率();
+        let mut ui実行のテクスチャ差分list = take入れ子の差分();
+        ui実行のテクスチャ差分list.push(メインのウインドウのui実行のテクスチャ差分);
+        let テクスチャの更新list = match self.ミラー.try_実行ごとのテクスチャ差分を反映する(&ui実行のテクスチャ差分list) {
             Ok(テクスチャの更新list) => テクスチャの更新list,
             Err(原因) => return Err(画面の描画Error::new(応答, 原因.into())),
         };

@@ -4,16 +4,16 @@ use blitz_design::M不変Data;
 
 use super::点あたり画素数;
 
-// 実行のテクスチャの差分とは、1回の egui の実行が出した画像の差分と、その画像の倍率を区別する点あたり画素数の組である。
+// ui実行のテクスチャ差分とは、1回の egui の実行が出した画像の差分と、その画像の倍率を区別する点あたり画素数の組である。
 #[derive(Clone)]
-pub(in crate::アプリのウインドウdef) struct 実行のテクスチャの差分 {
+pub(in crate::アプリのウインドウdef) struct ui実行のテクスチャ差分 {
     差分: egui::TexturesDelta,
     倍率: 点あたり画素数,
 }
 
-impl M不変Data for 実行のテクスチャの差分 {}
+impl M不変Data for ui実行のテクスチャ差分 {}
 
-impl 実行のテクスチャの差分 {
+impl ui実行のテクスチャ差分 {
     // egui の1回の実行の出力から、差分とその実行の点あたり画素数を取り出して組にする。
     pub(in crate::アプリのウインドウdef) fn from_eguiのテクスチャ差分と実行時の点あたり画素数(差分: egui::TexturesDelta, 実行時の点あたり画素数: f32) -> Self {
         Self {

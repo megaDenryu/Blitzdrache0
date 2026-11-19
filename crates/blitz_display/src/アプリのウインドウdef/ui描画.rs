@@ -64,7 +64,7 @@ pub(super) use ui描画の入力と変換def::UI描画の入力と変換;
 pub use ui描画の変換の成果def::UI描画の変換結果;
 pub use ui描画の変換器def::{UIを描く画面, UI描画の変換器};
 pub use 再描画の要求def::再描画の要求;
-pub(in crate::アプリのウインドウdef) use 実行のテクスチャの差分def::実行のテクスチャの差分;
+pub(in crate::アプリのウインドウdef) use 実行のテクスチャの差分def::ui実行のテクスチャ差分;
 pub use 有限の待ち時間def::{有限の待ち時間, 有限の待ち時間Error};
 pub use 点あたり画素数def::点あたり画素数;
 pub use 物理画素の実数def::物理画素の実数;
