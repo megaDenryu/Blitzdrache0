@@ -1,11 +1,11 @@
 import type { 基準 } from '../../生成/Webの契約.ts'
 import { 同じ編集ファイルか } from './同じ編集ファイルか.ts'
 
-export type 映し終えの待ちの結果 = { 種類: '映した' } | { 種類: '映せなかった' }
+export type 映し待ちの結果 = { 種類: '映した' } | { 種類: '映せなかった' }
 
 interface 待っている送信 {
     readonly 返事の基準: 基準
-    readonly 終える: (結果: 映し終えの待ちの結果) => void
+    readonly 終える: (結果: 映し待ちの結果) => void
 }
 
 // ページの映しの記録とは、ファイルタブのページが最後に映した素データの基準と、その素データを映し終えるのを待つ送信を持つもののことである。
@@ -26,9 +26,9 @@ export class ページの映しの記録 {
     }
 
     // 返事の基準の版以上の素データを、同じ編集ファイルで映し終えるまで待つ。すでに映し終えていれば、すぐ終わる。
-    待つ(返事の基準: 基準): Promise<映し終えの待ちの結果> {
-        if (this.閉じたか) return Promise.resolve<映し終えの待ちの結果>({ 種類: '映せなかった' })
-        return new Promise<映し終えの待ちの結果>((終える) => {
+    待つ(返事の基準: 基準): Promise<映し待ちの結果> {
+        if (this.閉じたか) return Promise.resolve<映し待ちの結果>({ 種類: '映せなかった' })
+        return new Promise<映し待ちの結果>((終える) => {
             this.待っているList.push({ 返事の基準, 終える })
             this.映した基準で待ちを終える()
         })
@@ -54,7 +54,7 @@ export class ページの映しの記録 {
     }
 
     // 判定が結果を返した待ちを終えて取り除き、undefined を返した待ちは残す。
-    private 待ちを終える(判定: (待ち: 待っている送信) => 映し終えの待ちの結果 | undefined): void {
+    private 待ちを終える(判定: (待ち: 待っている送信) => 映し待ちの結果 | undefined): void {
         this.待っているList = this.待っているList.filter((待ち) => {
             const 結果 = 判定(待ち)
             if (結果 === undefined) return true
