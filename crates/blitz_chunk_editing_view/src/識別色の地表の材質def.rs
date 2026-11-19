@@ -8,7 +8,7 @@
 use blitz_chunk_editing_core::地表材質::地表材質の重み;
 use blitz_render::{テクスチャ用途, テクスチャ素材};
 use blitz_scene_conversion::地表の層ごとのタイル素材;
-use blitz_terrain_bake::{地形の焼きError, 地表材質の重み格子, 地表材質の重み格子諸元};
+use blitz_terrain_bake::{地形のベイクError, 地表材質の重み格子, 地表材質の重み格子諸元};
 
 /// 草・泥・岩・砂の順の識別色(sRGB の RGBA8)。
 pub(crate) const 層の識別色: [[u8; 4]; 4] = [[0x2d, 0x5a, 0x27, 0xff], [0x5c, 0x40, 0x33, 0xff], [0x64, 0x74, 0x8b, 0xff], [0xd4, 0xb4, 0x83, 0xff]];
@@ -22,7 +22,7 @@ pub(crate) fn 識別色のタイル() -> 地表の層ごとのタイル素材 {
 }
 
 // 道具のコアの地表材質の重み(南の行が外側、東の列が内側、草・泥・岩・砂の4バイト)を、焼きの重み格子(Z が外側、X が内側の同じ並び)へ写す。
-pub(crate) fn try_焼きの重み格子へ写す(重み: &地表材質の重み) -> Result<地表材質の重み格子, 地形の焼きError> {
+pub(crate) fn try_焼きの重み格子へ写す(重み: &地表材質の重み) -> Result<地表材質の重み格子, 地形のベイクError> {
     let 諸元 = 地表材質の重み格子諸元::try_new(u32::from(重み.寸法().一辺の格子点の数()))?;
     let バイト列 = 重み.重みの並び().iter().flat_map(|層の重み| 層の重み.草と泥と岩と砂の順の4バイト()).collect();
     Ok(地表材質の重み格子::try_new(諸元, バイト列)?)

@@ -40,7 +40,7 @@ pub enum アセットのコンパイルError {
     #[error("地表材質の重み格子ファイルを読めなかった: {0}")]
     地表材質の重み格子ファイルの読み込み失敗(#[from] crate::地表材質::weights::地表材質の重み格子ファイルのreadError),
     #[error("地形の焼きに失敗した: {0}")]
-    地形のベイク失敗(#[from] blitz_terrain_bake::地形の焼きError),
+    地形のベイク失敗(#[from] blitz_terrain_bake::地形のベイクError),
     #[error("glTFの単位の量を作れなかった: {0}")]
     単位の量不正(#[from] blitz_math::単位の量の生成Error), // 植生の群の境界の中心を作る位置の生成も通る
     #[error("インスタンス群の組み立てに失敗した: {0}")]
