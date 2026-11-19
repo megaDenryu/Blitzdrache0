@@ -62,8 +62,8 @@ mod 空中遠近更新判定def;
 mod 空入力の組み立て;
 #[path = "時刻と天空と大気/自動露出の経過秒の進め方def.rs"]
 mod 自動露出の経過秒の進め方def;
-#[path = "時刻と天空と大気/自動露出の経過秒源def.rs"]
-mod 自動露出の経過秒源def;
+#[path = "時刻と天空と大気/自動露出の経過秒の供給元def.rs"]
+mod 自動露出の経過秒の供給元def;
 #[path = "時刻と天空と大気/視錐台の向きと最遠距離def.rs"]
 mod 視錐台の向きと最遠距離def;
 #[cfg(test)]
@@ -92,4 +92,4 @@ pub(crate) use 焼き上げ入力の組def::焼き上げ入力の組;
 pub(crate) use 確定待ちの焼き上げ判断def::確定待ちの焼き上げ判断;
 pub(crate) use 空中遠近を組む視点def::空中遠近を組む視点;
 pub(crate) use 空中遠近更新判定def::空中遠近更新判定;
-pub(crate) use 自動露出の経過秒源def::自動露出の経過秒源;
+pub(crate) use 自動露出の経過秒の供給元def::自動露出の経過秒の供給元;
