@@ -6,7 +6,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::等値線の線分の一覧def::等値線の線分List;
+use super::等値線の線分listdef::等値線の線分List;
 use super::等高線def::等高線;
 use super::等高線から高さ場を生成できない理由def::等高線からの高さ場の生成Error;
 use super::等高線で固定した格子点def::等高線で固定した格子点;
