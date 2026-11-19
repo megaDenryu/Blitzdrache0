@@ -54,7 +54,7 @@ I演奏の操作帯配線	8	3	editor_web/src/ツール/楽曲編集/画面/演�
 重なり帯の見本	8	1	crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:26	crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:26;crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:38;crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:40
 閉じている時間帯一覧	8	1	crates/blitz_esca/src/地点と経路/開閉の予定.rs:26	crates/blitz_esca/src/地点と経路/開閉の予定.rs:26;crates/blitz_esca/src/地点と経路/開閉の予定.rs:35;crates/blitz_esca/src/地点と経路/開閉の予定.rs:36
 タブ帯	7	2	editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts:21	editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:22;editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:31;editor_browser/src/道具のページ/仕様編集/右区画/右区画.ts:35
-帯の中心の体軸位置	7	1	crates/blitz_running_world/src/布の組み立て/attach.rs:30	crates/blitz_running_world/src/布の組み立て/attach.rs:30;crates/blitz_running_world/src/布の組み立て/attach.rs:31;crates/blitz_running_world/src/布の組み立て/attach.rs:42
+帯の中心の体軸位置	7	1	crates/blitz_running_world/src/布の構築/attach.rs:30	crates/blitz_running_world/src/布の構築/attach.rs:30;crates/blitz_running_world/src/布の構築/attach.rs:31;crates/blitz_running_world/src/布の構築/attach.rs:42
 帯別の候補数	7	3	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:21	crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:17;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:21;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:29
 接続の帯	7	3	editor_browser/src/シェル/接続の帯/接続の帯.ts:12	editor_browser/src/シェル/接続の帯/接続の帯.ts:12;editor_browser/src/シェル/画面/シェルの画面.ts:61;editor_browser/src/シェル/画面/シェルの画面.ts:74
 時間帯を持たない	7	4	crates/blitz_esca/src/地点と経路/開閉の予定.rs:50	crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:49;crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:57;crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:79
@@ -71,7 +71,7 @@ check隣り合うチャンクの重なり帯が一致すること	6	4	crates/bli
 帯の幅メートル	6	4	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:38	assets/props/banded_chest.py:34;assets/props/banded_chest.py:67;crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:15
 帯別の和集合の可視数	6	2	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:23	crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:18;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:23;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:31
 帯別の距離区分別の可視数	6	2	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:22	crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:19;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:22;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:30
-帯幅	6	1	crates/blitz_running_world/src/布の組み立て/attach.rs:25	crates/blitz_running_world/src/布の組み立て/attach.rs:25;crates/blitz_running_world/src/布の組み立て/attach.rs:26;crates/blitz_running_world/src/布の組み立て/attach.rs:30
+帯幅	6	1	crates/blitz_running_world/src/布の構築/attach.rs:25	crates/blitz_running_world/src/布の構築/attach.rs:25;crates/blitz_running_world/src/布の構築/attach.rs:26;crates/blitz_running_world/src/布の構築/attach.rs:30
 泥の帯の見本	6	1	crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:87	crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:87;crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:96;crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:98
 道具の帯のクラス	6	4	editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:6	editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:7;editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:16;editor_browser/src/道具のページ/仕様編集/道具の帯/style.css.ts:6
 道路帯の列ごとの点列	6	2	editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯オフセット点列.ts:7	editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯オフセット点列.ts:7;editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯オフセット点列.ts:14;editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯オフセット点列.ts:19
@@ -80,7 +80,7 @@ check隣り合うチャンクの重なり帯が一致すること	6	4	crates/bli
 Iチャンクぜんたいの操作帯配線	5	1	editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:13	editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:13;editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:24;editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:26
 I大域ぜんたいの操作帯配線	5	1	editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:10	editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:10;editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:20;editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:22
 iter重なり帯まで広げた範囲の高さ	5	5	crates/blitz_chunk_editing_core/src/世界/世界の高さの格子def.rs:68	crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:54;crates/blitz_chunk_editing_core/src/世界/世界の高さの格子def.rs:68;crates/blitz_chunk_editing_export/src/チャンクの変換元def/格子の変換.rs:17
-to帯数の実数	5	2	crates/blitz_running_world/src/布の組み立て.rs:95	crates/blitz_running_world/src/布の組み立て.rs:95;crates/blitz_running_world/src/布の組み立て/attach.rs:25;crates/blitz_running_world/src/布の組み立て/attach.rs:30
+to帯数の実数	5	2	crates/blitz_running_world/src/布の構築.rs:95	crates/blitz_running_world/src/布の構築.rs:95;crates/blitz_running_world/src/布の構築/attach.rs:25;crates/blitz_running_world/src/布の構築/attach.rs:30
 チャンクぜんたいの操作帯	5	3	editor_web/src/ツール/チャンク編集/画面/操作帯/チャンクぜんたいの操作帯.ts:24	editor_web/src/ツール/チャンク編集/画面/index.ts:3;editor_web/src/ツール/チャンク編集/画面/チャンク編集画面部品.ts:4;editor_web/src/ツール/チャンク編集/画面/チャンク編集画面部品.ts:17
 分離帯半幅	5	1	xtask/src/個体の描画/画素の確認.rs:11	xtask/src/個体の描画/画素の確認.rs:11;xtask/src/個体の描画/画素の確認.rs:35;xtask/src/個体の描画/画素の確認.rs:35
 大域ぜんたいの操作帯	5	3	editor_web/src/ツール/大域編集/画面/操作帯/大域ぜんたいの操作帯.ts:20	editor_web/src/ツール/大域編集/画面/index.ts:3;editor_web/src/ツール/大域編集/画面/大域編集画面部品.ts:3;editor_web/src/ツール/大域編集/画面/大域編集画面部品.ts:13
@@ -119,7 +119,7 @@ I操作の帯配線	4	1	editor_browser/src/シェル/操作の帯/操作の帯.t
 道路下の泥の帯を焼き直す	4	4		editor_web/src/ツール/チャンク編集/操作コマンド/ベイクコマンド適用.ts:75;editor_web/src/ツール/チャンク編集/操作コマンド/道路の変更への泥の追従.ts:39;editor_web/src/ツール/チャンク編集/編集モデル/地表材質.ts:62
 避ける帯一覧	4	1	editor_web/src/ツール/チャンク編集/編集モデル/散布.ts:48	editor_web/src/ツール/チャンク編集/編集モデル/散布.ts:48;editor_web/src/ツール/チャンク編集/編集モデル/散布.ts:53;editor_web/src/ツール/チャンク編集/編集モデル/散布.ts:60
 重なり帯の高さが隣り合うチャンクで食い違う	4	4		crates/blitz_asset_compiler/src/テストツール/仕様/高さ場の貼り合わせ.rs:35;crates/blitz_asset_compiler/src/テストツール/法則/縁の一致の隣り合う格子の一致.rs:36;crates/blitz_asset_compiler/src/縁の一致/band.rs:69
-頂点の帯一覧	4	1	crates/blitz_running_world/src/布の組み立て/attach.rs:26	crates/blitz_running_world/src/布の組み立て/attach.rs:26;crates/blitz_running_world/src/布の組み立て/attach.rs:31;crates/blitz_running_world/src/布の組み立て/attach.rs:42
+頂点の帯一覧	4	1	crates/blitz_running_world/src/布の構築/attach.rs:26	crates/blitz_running_world/src/布の構築/attach.rs:26;crates/blitz_running_world/src/布の構築/attach.rs:31;crates/blitz_running_world/src/布の構築/attach.rs:42
 JSONの読み込み帯	3	2	editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:11	editor_browser/src/道具のページ/仕様編集/道具の帯/JSONの読み込み帯.ts:11;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:7;editor_browser/src/道具のページ/仕様編集/配置/仕様編集の部品群.ts:45
 from帯へ知らせたファイルの操作の結果	3	3	crates/blitz_editor/src/エディターdef/部品が求める後始末listdef.rs:49	crates/blitz_editor/src/エディターdef.rs:441;crates/blitz_editor/src/エディターdef/世界のファイルの編集が受けた操作の振り分けdef.rs:22;crates/blitz_editor/src/エディターdef/部品が求める後始末listdef.rs:49
 try_calc帯の青み	3	1	xtask/src/空の描画/gradient.rs:27	xtask/src/空の描画/gradient.rs:21;xtask/src/空の描画/gradient.rs:22;xtask/src/空の描画/gradient.rs:27
@@ -174,7 +174,7 @@ try_重なり帯を隣から取った高さ格子を作る	3	2	crates/blitz_chun
 道具の帯	3	2	editor_browser/src/道具のページ/物語編集/道具の帯/道具の帯.ts:8	editor_browser/src/道具のページ/物語編集/広い画面の配置.ts:10;editor_browser/src/道具のページ/物語編集/広い画面の配置.ts:26;editor_browser/src/道具のページ/物語編集/道具の帯/道具の帯.ts:8
 道路下の泥の帯を焼き直す処理	3	2	editor_web/src/ツール/チャンク編集/編集モデル/道路下の泥ベイク.ts:50	editor_web/src/ツール/チャンク編集/編集モデル/地表材質.ts:6;editor_web/src/ツール/チャンク編集/編集モデル/地表材質.ts:63;editor_web/src/ツール/チャンク編集/編集モデル/道路下の泥ベイク.ts:50
 apply画面のお知らせの帯へ	2	2	crates/blitz_editor/src/帯へ出す知らせdef.rs:32	crates/blitz_editor/src/エディターdef.rs:490;crates/blitz_editor/src/帯へ出す知らせdef.rs:32
-calc帯	2	1	crates/blitz_running_world/src/布の組み立て/attach.rs:97	crates/blitz_running_world/src/布の組み立て/attach.rs:26;crates/blitz_running_world/src/布の組み立て/attach.rs:97
+calc帯	2	1	crates/blitz_running_world/src/布の構築/attach.rs:97	crates/blitz_running_world/src/布の構築/attach.rs:26;crates/blitz_running_world/src/布の構築/attach.rs:97
 calc帯のための等間隔の標本	2	2	crates/blitz_chunk_editing_core/src/道路の形の計算/道路の曲線def.rs:46	crates/blitz_chunk_editing_core/src/道路の形の計算/道路の帯のメッシュdef.rs:27;crates/blitz_chunk_editing_core/src/道路の形の計算/道路の曲線def.rs:46
 calc泥の帯	2	2	crates/blitz_chunk_editing_core/src/道路/チャンクの道路def.rs:58	crates/blitz_chunk_editing_core/src/道路/チャンクの道路def.rs:58;crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:103
 calc直線の帯の幅の差	2	1	crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:42	crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:42;crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:52
@@ -207,8 +207,8 @@ try_破綻防止帯を測る	2	2	xtask/src/間接照明の探針/conditions.rs:2
 帯の一行の横距離def	2	2	crates/blitz_chunk_editing_core/src/道路の形の計算.rs:8	crates/blitz_chunk_editing_core/src/道路の形の計算.rs:9;crates/blitz_chunk_editing_core/src/道路の形の計算/道路の帯のメッシュdef.rs:8
 帯の三角形を並べる	2	1	crates/blitz_terrain_bake/src/terrain/skirt.rs:33	crates/blitz_terrain_bake/src/terrain/skirt.rs:15;crates/blitz_terrain_bake/src/terrain/skirt.rs:33
 帯の並び	2	1	crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:103	crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:103;crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:108
-帯の中で最も高い候補	2	1	crates/blitz_running_world/src/布の組み立て/attach.rs:44	crates/blitz_running_world/src/布の組み立て/attach.rs:44;crates/blitz_running_world/src/布の組み立て/attach.rs:51
-帯の中心へより近いか	2	1	crates/blitz_running_world/src/布の組み立て/attach.rs:64	crates/blitz_running_world/src/布の組み立て/attach.rs:53;crates/blitz_running_world/src/布の組み立て/attach.rs:64
+帯の中で最も高い候補	2	1	crates/blitz_running_world/src/布の構築/attach.rs:44	crates/blitz_running_world/src/布の構築/attach.rs:44;crates/blitz_running_world/src/布の構築/attach.rs:51
+帯の中心へより近いか	2	1	crates/blitz_running_world/src/布の構築/attach.rs:64	crates/blitz_running_world/src/布の構築/attach.rs:53;crates/blitz_running_world/src/布の構築/attach.rs:64
 帯の付いた櫃の小物	2	2	xtask/src/verify/output/置き場の宣言.rs:159	xtask/src/verify/output/置き場の宣言.rs:159;xtask/src/材質の確認/小物の複数の材質の描画.rs:66
 帯の内側での段の入れ替わり	2	1	xtask/src/個体のlod/judgment/tier.rs:10	xtask/src/個体のlod/judgment/tier.rs:10;xtask/src/個体のlod/judgment/tier.rs:42
 帯の内側の刻み	2	1	xtask/src/個体のlod.rs:32	xtask/src/個体のlod.rs:32;xtask/src/個体のlod.rs:59
@@ -228,7 +228,7 @@ try_破綻防止帯を測る	2	2	xtask/src/間接照明の探針/conditions.rs:2
 帯へ知らせたファイルの操作の結果def	2	1	crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:6	crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:7;crates/blitz_editor/src/エディターdef/世界のファイルの編集def/世界のファイルの開閉def.rs:19
 帯を超える往復での段の入れ替わり	2	1	xtask/src/個体のlod/judgment/tier.rs:11	xtask/src/個体のlod/judgment/tier.rs:11;xtask/src/個体のlod/judgment/tier.rs:44
 帯を足す	2	1		assets/props/banded_chest.py:51;assets/props/banded_chest.py:65
-帯上限	2	1	crates/blitz_running_world/src/布の組み立て/attach.rs:102	crates/blitz_running_world/src/布の組み立て/attach.rs:102;crates/blitz_running_world/src/布の組み立て/attach.rs:103
+帯上限	2	1	crates/blitz_running_world/src/布の構築/attach.rs:102	crates/blitz_running_world/src/布の構築/attach.rs:102;crates/blitz_running_world/src/布の構築/attach.rs:103
 帯半幅画素	2	1	xtask/src/lodのひび割れ/画像の確認.rs:8	xtask/src/lodのひび割れ/画像の確認.rs:8;xtask/src/lodのひび割れ/画像の確認.rs:33
 帯域	2	1		editor_web/src/ツール/楽曲編集/画面/演奏/波と帯域の写し.ts:18;editor_web/src/ツール/楽曲編集/画面/演奏/波と帯域の写し.ts:19
 帯番号	2	1	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:87	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:48;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:87

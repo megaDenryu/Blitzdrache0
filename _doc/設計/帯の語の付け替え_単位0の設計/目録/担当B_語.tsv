@@ -30,7 +30,7 @@
 語_コード	識別子	時間帯起動設定	8	4	crates/blitz_app/src/cli/時間帯の設定.rs:54	crates/blitz_app/src/cli.rs:96;crates/blitz_app/src/cli/ホストの上書きの起動設定def.rs:15;crates/blitz_app/src/cli/ホストの上書きの起動設定def.rs:31
 語_コード	識別子	重なり帯の見本	8	1	crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:26	crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:26;crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:38;crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:40
 語_コード	識別子	閉じている時間帯一覧	8	1	crates/blitz_esca/src/地点と経路/開閉の予定.rs:26	crates/blitz_esca/src/地点と経路/開閉の予定.rs:26;crates/blitz_esca/src/地点と経路/開閉の予定.rs:35;crates/blitz_esca/src/地点と経路/開閉の予定.rs:36
-語_コード	識別子	帯の中心の体軸位置	7	1	crates/blitz_running_world/src/布の組み立て/attach.rs:30	crates/blitz_running_world/src/布の組み立て/attach.rs:30;crates/blitz_running_world/src/布の組み立て/attach.rs:31;crates/blitz_running_world/src/布の組み立て/attach.rs:42
+語_コード	識別子	帯の中心の体軸位置	7	1	crates/blitz_running_world/src/布の構築/attach.rs:30	crates/blitz_running_world/src/布の構築/attach.rs:30;crates/blitz_running_world/src/布の構築/attach.rs:31;crates/blitz_running_world/src/布の構築/attach.rs:42
 語_コード	識別子	帯別の候補数	7	3	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:21	crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:17;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:21;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:29
 語_コード	識別子	時間帯を持たない	7	4	crates/blitz_esca/src/地点と経路/開閉の予定.rs:50	crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:49;crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:57;crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:79
 語_コード	識別子	重なり帯の添字の寄せ規則	7	2	crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:15	crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:31;crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:128;crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:130
@@ -41,11 +41,11 @@
 語_コード	識別子	帯の幅メートル	6	4	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:38	assets/props/banded_chest.py:34;assets/props/banded_chest.py:67;crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:15
 語_コード	識別子	帯別の和集合の可視数	6	2	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:23	crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:18;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:23;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:31
 語_コード	識別子	帯別の距離区分別の可視数	6	2	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:22	crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:19;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:22;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:30
-語_コード	識別子	帯幅	6	1	crates/blitz_running_world/src/布の組み立て/attach.rs:25	crates/blitz_running_world/src/布の組み立て/attach.rs:25;crates/blitz_running_world/src/布の組み立て/attach.rs:26;crates/blitz_running_world/src/布の組み立て/attach.rs:30
+語_コード	識別子	帯幅	6	1	crates/blitz_running_world/src/布の構築/attach.rs:25	crates/blitz_running_world/src/布の構築/attach.rs:25;crates/blitz_running_world/src/布の構築/attach.rs:26;crates/blitz_running_world/src/布の構築/attach.rs:30
 語_コード	識別子	泥の帯の見本	6	1	crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:87	crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:87;crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:96;crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:98
 語_コード	識別子	閉じている時間帯の生成Error	6	2	crates/blitz_esca/src/地点と経路/時間帯.rs:68	crates/blitz_esca/src/地点と経路.rs:62;crates/blitz_esca/src/地点と経路/時間帯.rs:34;crates/blitz_esca/src/地点と経路/時間帯.rs:36
 語_コード	識別子	iter重なり帯まで広げた範囲の高さ	5	5	crates/blitz_chunk_editing_core/src/世界/世界の高さの格子def.rs:68	crates/blitz_chunk_editing_core/src/テストツール/法則/重なり帯と隣のチャンクの高さ.rs:54;crates/blitz_chunk_editing_core/src/世界/世界の高さの格子def.rs:68;crates/blitz_chunk_editing_export/src/チャンクの変換元def/格子の変換.rs:17
-語_コード	識別子	to帯数の実数	5	2	crates/blitz_running_world/src/布の組み立て.rs:95	crates/blitz_running_world/src/布の組み立て.rs:95;crates/blitz_running_world/src/布の組み立て/attach.rs:25;crates/blitz_running_world/src/布の組み立て/attach.rs:30
+語_コード	識別子	to帯数の実数	5	2	crates/blitz_running_world/src/布の構築.rs:95	crates/blitz_running_world/src/布の構築.rs:95;crates/blitz_running_world/src/布の構築/attach.rs:25;crates/blitz_running_world/src/布の構築/attach.rs:30
 語_コード	識別子	分離帯半幅	5	1	xtask/src/個体の描画/画素の確認.rs:11	xtask/src/個体の描画/画素の確認.rs:11;xtask/src/個体の描画/画素の確認.rs:35;xtask/src/個体の描画/画素の確認.rs:35
 語_コード	識別子	帯の実測	5	3	xtask/src/間接照明の探針/band.rs:23	xtask/src/間接照明の探針/band.rs:23;xtask/src/間接照明の探針/band.rs:29;xtask/src/間接照明の探針/band.rs:37
 語_コード	識別子	帯の片側の長さ	5	1	crates/blitz_render/src/cascade/平行投影の奥行きの帯def.rs:32	crates/blitz_render/src/cascade/平行投影の奥行きの帯def.rs:32;crates/blitz_render/src/cascade/平行投影の奥行きの帯def.rs:40;crates/blitz_render/src/cascade/平行投影の奥行きの帯def.rs:48
@@ -61,7 +61,7 @@
 語_コード	識別子	時間帯の空と太陽の設定	4	2	crates/blitz_app/src/app/時間帯/段差走査def/段差走査の有無def.rs:23	crates/blitz_app/src/app/時間帯/段差走査def/段差走査の有無def.rs:23;crates/blitz_app/src/app/時間帯/段差走査def/段差走査の有無def.rs:24;crates/blitz_app/src/app/時間帯/段差走査def/段差走査の有無def.rs:27
 語_コード	識別子	道路1本の帯メッシュ部品	4	2	editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路1本の帯メッシュ部品.ts:8	editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路1本の帯メッシュ部品.ts:8;editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯メッシュ部品.ts:4;editor_web/src/ツール/チャンク編集/画面/三次元/道路/道路帯メッシュ部品.ts:9
 語_コード	識別子	重なり帯の高さが隣り合うチャンクで食い違う	4	4		crates/blitz_asset_compiler/src/テストツール/仕様/高さ場の貼り合わせ.rs:35;crates/blitz_asset_compiler/src/テストツール/法則/縁の一致の隣り合う格子の一致.rs:36;crates/blitz_asset_compiler/src/縁の一致/band.rs:69
-語_コード	識別子	頂点の帯一覧	4	1	crates/blitz_running_world/src/布の組み立て/attach.rs:26	crates/blitz_running_world/src/布の組み立て/attach.rs:26;crates/blitz_running_world/src/布の組み立て/attach.rs:31;crates/blitz_running_world/src/布の組み立て/attach.rs:42
+語_コード	識別子	頂点の帯一覧	4	1	crates/blitz_running_world/src/布の構築/attach.rs:26	crates/blitz_running_world/src/布の構築/attach.rs:26;crates/blitz_running_world/src/布の構築/attach.rs:31;crates/blitz_running_world/src/布の構築/attach.rs:42
 語_コード	識別子	try_calc帯の青み	3	1	xtask/src/空の描画/gradient.rs:27	xtask/src/空の描画/gradient.rs:21;xtask/src/空の描画/gradient.rs:22;xtask/src/空の描画/gradient.rs:27
 語_コード	識別子	try_into閉じている時間帯	3	3	crates/blitz_esca/src/地点と経路/時間帯.rs:34	crates/blitz_esca/src/テストツール/仕様/地点と経路test準備.rs:111;crates/blitz_esca/src/テストツール/仕様/経路の開閉の出来事と予定.rs:31;crates/blitz_esca/src/地点と経路/時間帯.rs:34
 語_コード	識別子	try_一組の重なり帯を突き合わせる	3	2	crates/blitz_asset_compiler/src/縁の一致/band.rs:36	crates/blitz_asset_compiler/src/縁の一致/band.rs:36;crates/blitz_asset_compiler/src/縁の一致/pairwise.rs:17;crates/blitz_asset_compiler/src/縁の一致/pairwise.rs:40
@@ -76,7 +76,7 @@
 語_コード	識別子	時間帯と大気def	3	3	crates/blitz_appearance/src/時間帯と大気.rs:36	crates/blitz_appearance/src/時間帯と大気.rs:37;crates/blitz_appearance/src/時間帯と大気/天空の時刻と照明def.rs:19;crates/blitz_appearance/src/時間帯と大気/焼き上げの判断の世代tests.rs:17
 語_コード	識別子	点を動かした道路の帯だけを求め直した値	3	3	crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:36	crates/blitz_chunk_editing_view/src/テストツール/法則/道路の帯の再計算.rs:39;crates/blitz_chunk_editing_view/src/道路の編集/映している道路def.rs:60;crates/blitz_chunk_editing_view/src/道路の編集/編集中のチャンクの道路def.rs:36
 語_コード	識別子	破綻防止帯	3	3	xtask/src/main.rs:155	xtask/src/main.rs:156;xtask/src/時刻別の空/stats.rs:9;xtask/src/間接照明の探針/band.rs:11
-語_コード	識別子	calc帯	2	1	crates/blitz_running_world/src/布の組み立て/attach.rs:97	crates/blitz_running_world/src/布の組み立て/attach.rs:26;crates/blitz_running_world/src/布の組み立て/attach.rs:97
+語_コード	識別子	calc帯	2	1	crates/blitz_running_world/src/布の構築/attach.rs:97	crates/blitz_running_world/src/布の構築/attach.rs:26;crates/blitz_running_world/src/布の構築/attach.rs:97
 語_コード	識別子	calc帯のための等間隔の標本	2	2	crates/blitz_chunk_editing_core/src/道路の形の計算/道路の曲線def.rs:46	crates/blitz_chunk_editing_core/src/道路の形の計算/道路の帯のメッシュdef.rs:27;crates/blitz_chunk_editing_core/src/道路の形の計算/道路の曲線def.rs:46
 語_コード	識別子	calc泥の帯	2	2	crates/blitz_chunk_editing_core/src/道路/チャンクの道路def.rs:58	crates/blitz_chunk_editing_core/src/道路/チャンクの道路def.rs:58;crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:103
 語_コード	識別子	calc直線の帯の幅の差	2	1	crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:42	crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:42;crates/blitz_chunk_editing_core/src/テストツール/法則/道路の帯のメッシュ.rs:52
@@ -101,8 +101,8 @@
 語_コード	識別子	帯の一行の横距離def	2	2	crates/blitz_chunk_editing_core/src/道路の形の計算.rs:8	crates/blitz_chunk_editing_core/src/道路の形の計算.rs:9;crates/blitz_chunk_editing_core/src/道路の形の計算/道路の帯のメッシュdef.rs:8
 語_コード	識別子	帯の三角形を並べる	2	1	crates/blitz_terrain_bake/src/terrain/skirt.rs:33	crates/blitz_terrain_bake/src/terrain/skirt.rs:15;crates/blitz_terrain_bake/src/terrain/skirt.rs:33
 語_コード	識別子	帯の並び	2	1	crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:103	crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:103;crates/blitz_chunk_editing_core/src/道路/チャンクの道路の一覧def.rs:108
-語_コード	識別子	帯の中で最も高い候補	2	1	crates/blitz_running_world/src/布の組み立て/attach.rs:44	crates/blitz_running_world/src/布の組み立て/attach.rs:44;crates/blitz_running_world/src/布の組み立て/attach.rs:51
-語_コード	識別子	帯の中心へより近いか	2	1	crates/blitz_running_world/src/布の組み立て/attach.rs:64	crates/blitz_running_world/src/布の組み立て/attach.rs:53;crates/blitz_running_world/src/布の組み立て/attach.rs:64
+語_コード	識別子	帯の中で最も高い候補	2	1	crates/blitz_running_world/src/布の構築/attach.rs:44	crates/blitz_running_world/src/布の構築/attach.rs:44;crates/blitz_running_world/src/布の構築/attach.rs:51
+語_コード	識別子	帯の中心へより近いか	2	1	crates/blitz_running_world/src/布の構築/attach.rs:64	crates/blitz_running_world/src/布の構築/attach.rs:53;crates/blitz_running_world/src/布の構築/attach.rs:64
 語_コード	識別子	帯の付いた櫃の小物	2	2	xtask/src/verify/output/置き場の宣言.rs:159	xtask/src/verify/output/置き場の宣言.rs:159;xtask/src/材質の確認/小物の複数の材質の描画.rs:66
 語_コード	識別子	帯の内側での段の入れ替わり	2	1	xtask/src/個体のlod/judgment/tier.rs:10	xtask/src/個体のlod/judgment/tier.rs:10;xtask/src/個体のlod/judgment/tier.rs:42
 語_コード	識別子	帯の内側の刻み	2	1	xtask/src/個体のlod.rs:32	xtask/src/個体のlod.rs:32;xtask/src/個体のlod.rs:59
@@ -120,7 +120,7 @@
 語_コード	識別子	帯の高さ一覧メートル	2	1		assets/props/banded_chest.py:37;assets/props/banded_chest.py:50
 語_コード	識別子	帯を超える往復での段の入れ替わり	2	1	xtask/src/個体のlod/judgment/tier.rs:11	xtask/src/個体のlod/judgment/tier.rs:11;xtask/src/個体のlod/judgment/tier.rs:44
 語_コード	識別子	帯を足す	2	1		assets/props/banded_chest.py:51;assets/props/banded_chest.py:65
-語_コード	識別子	帯上限	2	1	crates/blitz_running_world/src/布の組み立て/attach.rs:102	crates/blitz_running_world/src/布の組み立て/attach.rs:102;crates/blitz_running_world/src/布の組み立て/attach.rs:103
+語_コード	識別子	帯上限	2	1	crates/blitz_running_world/src/布の構築/attach.rs:102	crates/blitz_running_world/src/布の構築/attach.rs:102;crates/blitz_running_world/src/布の構築/attach.rs:103
 語_コード	識別子	帯半幅画素	2	1	xtask/src/lodのひび割れ/画像の確認.rs:8	xtask/src/lodのひび割れ/画像の確認.rs:8;xtask/src/lodのひび割れ/画像の確認.rs:33
 語_コード	識別子	帯域	2	1		editor_web/src/ツール/楽曲編集/画面/演奏/波と帯域の写し.ts:18;editor_web/src/ツール/楽曲編集/画面/演奏/波と帯域の写し.ts:19
 語_コード	識別子	帯番号	2	1	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:87	crates/blitz_engine/src/visibility/キャスター距離分布def.rs:48;crates/blitz_engine/src/visibility/キャスター距離分布def.rs:87
@@ -283,9 +283,9 @@
 語_文	文字列	道路ごとの帯def	1	1		crates/blitz_chunk_editing_view/src/道路の編集.rs:18
 語_文	本文のコード片	道路ごとの帯def	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_chunk_editing_view/道路の編集.md:26
 語_文	文字列	道路の泥の帯def	1	1		crates/blitz_chunk_editing_core/src/道路の形の計算.rs:34
-語_文	コメント	列kには帯kで高さ	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:2
-語_文	コメント	帯kに候補	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:4
-語_文	コメント	ければ体軸位置が帯kの中心	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:4
+語_文	コメント	列kには帯kで高さ	1	1		crates/blitz_running_world/src/布の構築/attach.rs:2
+語_文	コメント	帯kに候補	1	1		crates/blitz_running_world/src/布の構築/attach.rs:4
+語_文	コメント	ければ体軸位置が帯kの中心	1	1		crates/blitz_running_world/src/布の構築/attach.rs:4
 語_文	コメント	太陽光が働く時間帯かどうか	1	1		crates/blitz_engine/src/sky/昼係数def.rs:21
 語_文	コメント	と同じ大気と時間帯から作る	1	1		crates/blitz_appearance/src/時間帯と大気/時間帯と大気def.rs:49
 語_文	本文	と同じ帯から採っ	1	1		_doc/設計/大規模世界の生成と遠景.md:182
@@ -542,7 +542,7 @@
 語_文	本文	帯に出せな	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:187
 語_文	本文	帯に出なか	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1095
 語_文	本文	由の文がシェルの帯に出る	1	1		_doc/設計/エディターのWeb配信基盤の第3段後半の実装の設計.md:120
-語_文	コメント	ぶんの等しい幅の帯に分け	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:2
+語_文	コメント	ぶんの等しい幅の帯に分け	1	1		crates/blitz_running_world/src/布の構築/attach.rs:2
 語_文	本文	れでも悪化しない帯に収まっ	1	1		_doc/設計/性能アーキテクチャ方針.md:127
 語_文	本文	の帯に収まっ	1	1		_doc/計画/評価軸.md:202
 語_文	コメント	がこの帯に収まり	1	1		xtask/src/時刻別の空/stats.rs:11
@@ -573,8 +573,8 @@
 語_文	本文	らせの帯の3つの帯が固定さ	2	2		_doc/設計/エディターの起動とメニューの設計/説明書の変更案.md:54;_doc/設計/ネイティブ版エディターの使い方.md:25
 語_文	コメント	接矩形でなく縁の帯の4つの	1	1		crates/blitz_display/src/アプリのウインドウdef/ui描画/uiを描いた範囲def/図形が描く範囲.rs:3
 語_文	本文	共有辺の投影帯のROI	1	1		_doc/設計/地形とカメラ相対描画.md:86
-語_文	コメント	では32本の帯のうち帯	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:4
-語_文	コメント	32本の帯のうち帯1	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:4
+語_文	コメント	では32本の帯のうち帯	1	1		crates/blitz_running_world/src/布の構築/attach.rs:4
+語_文	コメント	32本の帯のうち帯1	1	1		crates/blitz_running_world/src/布の構築/attach.rs:4
 語_文	本文	格子の外周に沿う帯のことで	1	1		_doc/計画/ユビキタス言語/資産ストリーミング/オープンワールド/確定した語.md:31
 語_文	本文	完了を1行で出す帯のことで	2	1		_doc/設計/ネイティブ版エディターの使い方.md:53;_doc/設計/ネイティブ版エディターの使い方.md:1454
 語_文	本文	作を1行に並べた帯のことで	1	1		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/editor_browser/src.md:104
@@ -644,21 +644,21 @@
 語_文	コメント	帯の中で値	1	1		crates/blitz_asset_compiler/src/縁の一致/band.rs:4
 語_文	本文	帯の中なら	1	1		_doc/計画/ユビキタス言語/物理/裁定待ちの語/blitz_app/app.md:12
 語_文	本文	帯の中に	2	1		_doc/設計/ネイティブ版エディターの使い方.md:1021;_doc/設計/ネイティブ版エディターの使い方.md:1021
-語_文	コメント	帯の中に候	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:41
+語_文	コメント	帯の中に候	1	1		crates/blitz_running_world/src/布の構築/attach.rs:41
 語_文	本文	収めた後は帯の中に入	1	1		_doc/設計/エンジンのAPIの説明書とテストの仕分けの実装の設計/仕分けの実行/検収_D4a_回帰テスト.md:111
 語_文	本文	帯の中に無	1	1		_doc/計画/ユビキタス言語/物理/裁定待ちの語/blitz_app/app.md:12
 語_文	本文	帯の中に理	1	1		_doc/設計/ネイティブ版エディターの使い方.md:1021
 語_文	コメント	重なり帯の中の1	1	1		crates/blitz_asset_compiler/src/縁の一致/band.rs:13
-語_文	コメント	帯の中の候	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:41
+語_文	コメント	帯の中の候	1	1		crates/blitz_running_world/src/布の構築/attach.rs:41
 語_文	コメント	帯の中の空	1	1		xtask/src/空の描画/gradient.rs:26
 語_文	文字列	の帯の中の空	1	1		xtask/src/空の描画/gradient.rs:44
 語_文	コメント	帯の中の青	1	1		xtask/src/空の描画/gradient.rs:47
 語_文	コメント	境目をその帯の中へ置	1	1		xtask/src/個体のlod/画素の確認.rs:6
 語_文	文字列	なじみの帯の中ほど	1	1		crates/blitz_chunk_editing_core/src/テストツール/法則/道路の切土盛土と泥の帯.rs:42
 語_文	コメント	帯の中心が	1	1		crates/blitz_render/src/テストツール/法則/平行投影の多段の奥行きの分け方.rs:3
-語_文	コメント	ければ体軸位置が帯の中心に	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:41
+語_文	コメント	ければ体軸位置が帯の中心に	1	1		crates/blitz_running_world/src/布の構築/attach.rs:41
 語_文	本文	ければ体軸位置が帯の中心に	1	1		_doc/計画/ユビキタス言語/物理/裁定待ちの語/blitz_app/app.md:12
-語_文	コメント	体軸位置で帯の中心に	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:63
+語_文	コメント	体軸位置で帯の中心に	1	1		crates/blitz_running_world/src/布の構築/attach.rs:63
 語_文	本文	体軸位置で帯の中心に	1	1		_doc/計画/ユビキタス言語/物理/裁定待ちの語/blitz_app/app.md:13
 語_文	本文	帯の中心へ	2	1		_doc/計画/ユビキタス言語/物理/裁定待ちの語/blitz_app/app.md:13;_doc/計画/ユビキタス言語/物理/裁定待ちの語/blitz_app/app.md:13
 語_文	コメント	帯の中心線	2	1		crates/blitz_chunk_editing_core/src/道路の形の計算/帯の中心線の標本def.rs:1;crates/blitz_chunk_editing_core/src/道路の形の計算/帯の中心線の標本def.rs:10
@@ -1105,7 +1105,7 @@
 語_文	コメント	破綻防止帯を測る時	1	1		xtask/src/間接照明の探針.rs:48
 語_文	コメント	は実行間のノイズ帯を測れず	1	1		xtask/src/ow4_bench.rs:38
 語_文	本文	後に道の下の泥の帯を焼き直	1	1		_doc/設計/ネイティブ版エディター基盤.md:327
-語_文	コメント	体軸位置が属する帯を線形走	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:96
+語_文	コメント	体軸位置が属する帯を線形走	1	1		crates/blitz_running_world/src/布の構築/attach.rs:96
 語_文	コメント	重なり帯を縁の格	1	1		crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:6
 語_文	コメント	重なり帯を縁の高	1	1		crates/blitz_chunk_editing_view/src/焼く対象のチャンクdef.rs:124
 語_文	本文	重なり帯を縁の高	2	2		_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_chunk_editing_view/焼く対象のチャンクdef.md:17;_doc/設計/ネイティブ版エディター基盤.md:1278
@@ -1173,12 +1173,12 @@
 語_文	本文	材質の付帯情報であ	1	1		_doc/設計/チャンクストリーミング.md:39
 語_文	本文	の幾何が小さく付帯情報の比	1	1		_doc/設計/チャンクストリーミング.md:51
 語_文	本文	差が板の世界の付帯情報ぶん	1	1		_doc/設計/チャンクストリーミング.md:221
-語_文	文字列	帯数	1	1		crates/blitz_running_world/src/布の組み立て.rs:96
+語_文	文字列	帯数	1	1		crates/blitz_running_world/src/布の構築.rs:96
 語_文	文字列	キャスター距離帯数	1	1		crates/blitz_app/src/reports/描画の発行/影を落とす側の距離.rs:16
 語_文	本文のコード片	受光距離帯数	2	1		_doc/設計/レンダラーのテストの掃除の実装の設計.md:270;_doc/設計/レンダラーのテストの掃除の実装の設計.md:303
-語_文	文字列	帯数がu1	1	1		crates/blitz_running_world/src/布の組み立て.rs:96
-語_文	コメント	帯数は上端	1	1		crates/blitz_running_world/src/布の組み立て.rs:94
-語_文	コメント	帯数は高々	1	1		crates/blitz_running_world/src/布の組み立て/attach.rs:96
+語_文	文字列	帯数がu1	1	1		crates/blitz_running_world/src/布の構築.rs:96
+語_文	コメント	帯数は上端	1	1		crates/blitz_running_world/src/布の構築.rs:94
+語_文	コメント	帯数は高々	1	1		crates/blitz_running_world/src/布の構築/attach.rs:96
 語_文	本文のコード片	帯数を実数へ	1	1		_doc/計画/検査の網羅台帳.md:53
 語_文	本文	帯状のむら	1	1		_doc/設計/空と時間帯と遠距離シャドウ.md:267
 語_文	本文	本の向きを使うと帯状の模様	1	1		_doc/設計/放射輝度問い合わせ階層.md:514
