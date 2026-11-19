@@ -26,7 +26,7 @@ impl シャドウマップ {
                 return Err(誤り);
             }
         };
-        match try_続きを生成する(確保係, 画像) {
+        match try_ビュー群とサンプラーを生成する(確保係, 画像) {
             Ok((配列ビュー, 距離区分別のビュー一覧, sampler)) => Ok(Self {
                 一辺,
                 画像,
@@ -36,7 +36,7 @@ impl シャドウマップ {
                 memory,
             }),
             Err(誤り) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。ビュー群は`try_続きを生成する`が後始末済み。
+                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。ビュー群は`try_ビュー群とサンプラーを生成する`が後始末済み。
                 unsafe { device.destroy_image(画像, None) };
                 device.メモリを解放する(memory);
                 Err(誤り)
@@ -46,7 +46,7 @@ impl シャドウマップ {
 }
 
 /// ビュー群とサンプラーを作る。1つでも失敗したら、この関数が作ったハンドルだけを逆順に破棄して失敗を返す。
-fn try_続きを生成する(確保係: &GPU資源の確保係<'_>, 画像: vk::Image) -> Result<(vk::ImageView, [vk::ImageView; 距離区分数], vk::Sampler), レンダラーError> {
+fn try_ビュー群とサンプラーを生成する(確保係: &GPU資源の確保係<'_>, 画像: vk::Image) -> Result<(vk::ImageView, [vk::ImageView; 距離区分数], vk::Sampler), レンダラーError> {
     let mut 作成済みビュー: Vec<vk::ImageView> = Vec::with_capacity(距離区分数 + 1);
     let device = 確保係.論理デバイス();
     let 結果 = try_ビュー群とサンプラーを作る(確保係, 画像, &mut 作成済みビュー);
