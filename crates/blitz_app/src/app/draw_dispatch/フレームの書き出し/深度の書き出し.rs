@@ -9,7 +9,7 @@
 use blitz_render::{レンダラー, 深度読み戻し画像};
 
 use super::{try_ファイルへ書く, try_寸法を書く};
-use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結果;
+use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結果def::描画結果と先頭の視点の3Dの絵の結果;
 use crate::cli::フレームダンプの書き出し先;
 use crate::error::起動Error;
 

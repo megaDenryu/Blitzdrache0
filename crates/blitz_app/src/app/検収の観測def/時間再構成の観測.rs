@@ -13,7 +13,7 @@ mod readback;
 use blitz_engine::時間再構成::ずらしの列の添字;
 use blitz_render::{HDR読み戻し画像, フレーム描画入力, レンダラー, 読み戻し結果};
 
-use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結果;
+use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結果def::描画結果と先頭の視点の3Dの絵の結果;
 use crate::app::検収の起動設定def::時間再構成の観測の局面;
 use crate::error::起動Error;
 use crate::reports::時間再構成;

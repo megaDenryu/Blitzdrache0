@@ -9,7 +9,7 @@
 
 use blitz_render::{フレーム描画入力, レンダラー, 読み戻し結果};
 
-use super::描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結果;
+use super::描画結果と先頭の視点の3dの絵の結果def::描画結果と先頭の視点の3Dの絵の結果;
 
 use crate::error::起動Error;
 use crate::reports::動きベクトル;

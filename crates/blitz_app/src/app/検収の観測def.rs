@@ -29,7 +29,7 @@ use std::time::Duration;
 
 use blitz_render::{フレーム描画入力, レンダラー};
 
-use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結果;
+use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結果def::描画結果と先頭の視点の3Dの絵の結果;
 use crate::app::検収の起動設定def::時間再構成の観測の局面;
 use crate::cli::{報告の起動設定, 起動モード};
 use crate::error::起動Error;

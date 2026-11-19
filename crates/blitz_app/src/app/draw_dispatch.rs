@@ -13,8 +13,8 @@ mod 動きベクトルの報告;
 mod 局所可視度の検収;
 #[path = "draw_dispatch/平行投影の完全な描き方の視点.rs"]
 mod 平行投影の完全な描き方の視点;
-#[path = "draw_dispatch/描画結果と先頭の視点の3dの絵の結末def.rs"]
-pub(in crate::app) mod 描画結果と先頭の視点の3dの絵の結末def;
+#[path = "draw_dispatch/描画結果と先頭の視点の3dの絵の結果def.rs"]
+pub(in crate::app) mod 描画結果と先頭の視点の3dの絵の結果def;
 #[path = "draw_dispatch/時間再構成の合成入力の注入.rs"]
 pub(crate) mod 時間再構成の合成入力の注入;
 #[path = "draw_dispatch/検収の経路の実行.rs"]
@@ -31,7 +31,7 @@ use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use blitz_running_world::材料を貸している描画;
 use 平行投影の完全な描き方の視点::平行投影の完全な描き方の視点の材料;
-use 描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結果;
+use 描画結果と先頭の視点の3dの絵の結果def::描画結果と先頭の視点の3Dの絵の結果;
 
 impl 描画の工程が借りるアプリのフィールド<'_> {
     /// 材料を貸している描画の借りから描画入力を組み、2つ目の視点と平行投影の視点を足し、この描画の検収の経路で描く。返すのは、見え方の手順を閉じる口へ渡す描画結果と先頭の視点の3Dの絵の結果である。

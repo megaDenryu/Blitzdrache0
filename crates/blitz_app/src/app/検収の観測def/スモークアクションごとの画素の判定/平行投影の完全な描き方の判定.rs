@@ -4,7 +4,7 @@
 
 use blitz_render::{フレーム描画入力, レンダラー, 型を消した視点ごとの入力, 読み戻し結果};
 
-use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結果;
+use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結果def::描画結果と先頭の視点の3Dの絵の結果;
 use crate::error::起動Error;
 use crate::smoke::平行投影の完全な描き方の画素の判定;
 use crate::smoke::平行投影の完全な描き方の計画::平行投影の自動テストの世界;

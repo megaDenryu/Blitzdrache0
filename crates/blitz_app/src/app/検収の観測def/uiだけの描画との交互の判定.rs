@@ -4,7 +4,7 @@
 
 use blitz_render::{UI描画データ, フレーム描画入力, レンダラー, 読み戻し結果};
 
-use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結果;
+use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結果def::描画結果と先頭の視点の3Dの絵の結果;
 use crate::error::起動Error;
 use crate::smoke::シーンの矩形の画素の判定::矩形つきの提示画像;
 use crate::smoke::{UIだけの描画との交互の動作, UIだけの描画の読み戻し, uiだけの描画の画素の判定};

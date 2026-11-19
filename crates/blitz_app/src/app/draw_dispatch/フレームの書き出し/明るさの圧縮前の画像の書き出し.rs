@@ -8,7 +8,7 @@
 use blitz_render::{HDR読み戻し画像, レンダラー, 平行投影を受け取らない完全な描き方, 視点ごとの描画資源の番号};
 
 use super::{try_ファイルへ書く, try_寸法を書く};
-use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結果;
+use crate::app::draw_dispatch::描画結果と先頭の視点の3dの絵の結果def::描画結果と先頭の視点の3Dの絵の結果;
 use crate::cli::フレームダンプの書き出し先;
 use crate::cli::読み戻し検収起動設定;
 use crate::error::起動Error;

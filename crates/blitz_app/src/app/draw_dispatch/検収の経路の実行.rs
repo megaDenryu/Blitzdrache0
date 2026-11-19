@@ -8,7 +8,7 @@ use blitz_appearance::{カメラ相対フレームの視点, 天空の見え方}
 use blitz_math::大域ワールド位置;
 use blitz_render::{フレーム描画入力, レンダラー, 読み戻し結果};
 
-use super::描画結果と先頭の視点の3dの絵の結末def::描画結果と先頭の視点の3Dの絵の結果;
+use super::描画結果と先頭の視点の3dの絵の結果def::描画結果と先頭の視点の3Dの絵の結果;
 use super::{フレームの書き出し, 動きベクトルの報告, 局所可視度の検収, 時間再構成の合成入力の注入};
 use crate::app::検収の観測def::検収の観測;
 use crate::app::検収の起動設定def::検収の経路;
