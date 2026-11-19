@@ -24,11 +24,11 @@ impl 表示設定 {
     }
 
     // 開発パネルのスライダーが編集用の値を直接動かすため、可変参照を貸す。
-    pub(super) fn 露出を借りる(&mut self) -> &mut blitz_appearance::露出倍率 {
+    pub(super) fn 露出mut(&mut self) -> &mut blitz_appearance::露出倍率 {
         &mut self.露出
     }
 
-    pub(super) fn ブレンドを借りる(&mut self) -> &mut crate::cli::アニメーションのブレンド係数 {
+    pub(super) fn ブレンドmut(&mut self) -> &mut crate::cli::アニメーションのブレンド係数 {
         &mut self.ブレンド
     }
 
