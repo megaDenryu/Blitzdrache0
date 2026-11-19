@@ -1,11 +1,11 @@
 //! 局所可視性の正本と、その写しの対応。突き合わせるのは、映し方の2つの番号である。
 //!
-//! 映し方の番号は、blitz_render が映し方をシェーダーの番号へ変える1つの口(`crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs`)と、
+//! 映し方の番号は、blitz_render が映し方をシェーダーの番号へ変える1つの口(`crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs`)と、
 //! 局所可視性のslangの写しで突き合わせる。ずれると、平行投影の視点の深度を透視投影の式で戻し、遮蔽の陰りが絵の上でだけ食い違う。
 
 use super::定数の組;
 
-const 映し方の番号の正本: &str = "crates/blitz_render/src/vulkan/映し方のシェーダーの番号def.rs";
+const 映し方の番号の正本: &str = "crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs";
 const 映し方の番号の写し: &str = "shaders/local_visibility_projection_kind.slang";
 
 pub(super) const 定数一覧: [定数の組; 2] = [

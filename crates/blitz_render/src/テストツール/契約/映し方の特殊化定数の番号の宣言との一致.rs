@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use crate::vulkan::映し方のシェーダーの番号def::映し方の特殊化定数の番号;
+use crate::vulkan::シェーダーへ渡す映し方の番号def::映し方の特殊化定数の番号;
 use crate::vulkan::特殊化定数def::特殊化定数の番号;
 
 const 局所可視性の映し方の原文: &str = include_str!("../../../../../shaders/local_visibility_projection_kind.slang");

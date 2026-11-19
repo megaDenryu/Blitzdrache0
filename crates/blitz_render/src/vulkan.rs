@@ -106,8 +106,8 @@ pub(crate) mod 布シャドウ資源;
 pub(crate) mod 影の資源の組;
 #[path = "vulkan/後処理の資源.rs"]
 pub(crate) mod 後処理の資源;
-#[path = "vulkan/映し方のシェーダーの番号def.rs"]
-pub(crate) mod 映し方のシェーダーの番号def;
+#[path = "vulkan/シェーダーへ渡す映し方の番号def.rs"]
+pub(crate) mod シェーダーへ渡す映し方の番号def;
 #[path = "vulkan/時間再構成の資源def.rs"]
 pub(crate) mod 時間再構成の資源def;
 #[path = "vulkan/未送信のコマンドバッファ数.rs"]
