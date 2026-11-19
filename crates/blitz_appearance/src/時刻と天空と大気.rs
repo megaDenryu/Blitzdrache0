@@ -46,8 +46,8 @@ mod 焼き上げの判定の発行元def;
 mod 焼き上げの判断の世代tests;
 #[path = "時刻と天空と大気/焼き上げ入力の組def.rs"]
 mod 焼き上げ入力の組def;
-#[path = "時刻と天空と大気/確定を待つ焼き上げの判断def.rs"]
-mod 確定を待つ焼き上げの判断def;
+#[path = "時刻と天空と大気/確定待ちの焼き上げ判断def.rs"]
+mod 確定待ちの焼き上げ判断def;
 #[path = "時刻と天空と大気/確定を待つ遠方環境の判断def.rs"]
 mod 確定を待つ遠方環境の判断def;
 #[path = "時刻と天空と大気/空の再現条件def.rs"]
@@ -89,7 +89,7 @@ pub(crate) use 天空の時刻と照明def::天空の時刻と照明;
 pub(crate) use 天空の見え方の構成def::天空の見え方の構成;
 pub(crate) use 焼き上げの判定の発行元def::焼き上げの判定の発行元;
 pub(crate) use 焼き上げ入力の組def::焼き上げ入力の組;
-pub(crate) use 確定を待つ焼き上げの判断def::確定を待つ焼き上げの判断;
+pub(crate) use 確定待ちの焼き上げ判断def::確定待ちの焼き上げ判断;
 pub(crate) use 空中遠近を組む視点def::空中遠近を組む視点;
 pub(crate) use 空中遠近更新判定def::空中遠近更新判定;
 pub(crate) use 自動露出の経過秒源def::自動露出の経過秒源;
