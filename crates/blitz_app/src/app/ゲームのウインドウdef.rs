@@ -66,7 +66,7 @@ impl ゲームのウインドウ {
         (self.表示.レンダラーmut(), self.既定の視点.番号(), &self.追加の描画先)
     }
 
-    pub(in crate::app) fn ゲームの画面を借りる(&mut self) -> &mut 画面へ重ねるUI {
+    pub(in crate::app) fn ゲームの画面mut(&mut self) -> &mut 画面へ重ねるUI {
         &mut self.画面へ重ねるui
     }
     // eguiがこのwinitイベントを消費したかを返す。消費されたイベントは呼び出し元がカメラ入力へ流さない。
