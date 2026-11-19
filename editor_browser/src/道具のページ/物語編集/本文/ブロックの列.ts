@@ -4,12 +4,12 @@ import type { 入力位置の移動先 } from '../操作/index.ts'
 import type { 物語編集のページの状態 } from '../ページの状態/index.ts'
 import { type ブロックの項目, ブロックの項目を作る } from './ブロック/ブロックの項目.ts'
 import type { 本文の操作係 } from './本文の操作係.ts'
-import { ブロックの並びのクラス } from './style.css.ts'
+import { ブロックの列のクラス } from './style.css.ts'
 
-// ブロックの並びとは、選んでいる章のブロックを位置の順に縦へ並べた部品の列のことである。
+// ブロックの列とは、選んでいる章のブロックを位置の順に縦へ並べた部品の列のことである。
 // 映し直すときは DOM を作り直さず、増えたブロックの部品を足し、無くなったブロックと種類が変わったブロックの部品だけを捨てて作り直す。
 // 残るブロックの入力欄は、文もフォーカスも触らない(入力中の欄を壊さないため)。
-export class ブロックの並び extends DivC {
+export class ブロックの列 extends DivC {
     private readonly 表 = new Map<string, ブロックの項目>()
     private 順序: string[] = []
 
@@ -17,7 +17,7 @@ export class ブロックの並び extends DivC {
         private readonly 状態: 物語編集のページの状態,
         private readonly 操作: 本文の操作係,
     ) {
-        super({ class: ブロックの並びのクラス })
+        super({ class: ブロックの列のクラス })
     }
 
     映す(章: 章の表示用の素データ, 登場人物List: readonly 登場人物の表示用の素データ[]): void {
