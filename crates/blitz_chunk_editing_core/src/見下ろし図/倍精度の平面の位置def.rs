@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{try_to単精度の無次元量, メートル};
 
-use crate::ブラウザ版と同じ数の計算::{ブラウザ版と同じ四捨五入, ブラウザ版と同じ平方和の平方根};
+use crate::ブラウザ版と同じ数値計算::{ブラウザ版と同じ四捨五入, ブラウザ版と同じ平方和の平方根};
 use crate::格子点の番号def::格子点の番号;
 use crate::{チャンク中心から測った水平の位置, 高さ場の格子の寸法};
 
