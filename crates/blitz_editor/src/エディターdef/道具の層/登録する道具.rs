@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「4.1 編集モード」。
 
 use blitz_chunk_editing_view::見下ろし図の編集::{等高線の名乗り, 粗マスの名乗り};
-use blitz_chunk_editing_view::道路の編集::{道作成の名乗り, 道編集の名乗り, 道路の操作の種類};
+use blitz_chunk_editing_view::道路の編集::{道作成の名乗り, 道編集の名乗り, 道路の操作Kind};
 use blitz_chunk_editing_view::{地表ペイントの名乗り, 造成の名乗り};
 
 use super::動物の道具def::動物の道具;
@@ -21,8 +21,8 @@ pub(in super::super) fn チャンク編集の道具を登録する() -> 登録�
         Box::new(選択の道具),
         Box::new(筆の道具::new(造成の名乗り)),
         Box::new(筆の道具::new(地表ペイントの名乗り)),
-        Box::new(道路の道具::new(道作成の名乗り, 道路の操作の種類::道を作る)),
-        Box::new(道路の道具::new(道編集の名乗り, 道路の操作の種類::道を編集する)),
+        Box::new(道路の道具::new(道作成の名乗り, 道路の操作Kind::道を作る)),
+        Box::new(道路の道具::new(道編集の名乗り, 道路の操作Kind::道を編集する)),
         Box::new(建物の道具::default()),
         Box::new(見下ろし図の道具::new(等高線の名乗り)),
         Box::new(見下ろし図の道具::new(粗マスの名乗り)),
