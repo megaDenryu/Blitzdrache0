@@ -112,7 +112,7 @@ bash .claude/GlobalAI/scripts/gemini-japanese-check.sh target/gemini-proposal.do
 ## 6. 確認の計画
 
 - バッチごと: Gemini の生の差分を大佐が `git diff` で確かめる(列の外が変わっていないか)。案の事実をレビュー員が1回見る。リネームの後、大佐が、旧い名前の残り(履歴の文書の外)を検索で確かめる
-- 任務ごと: 任務の全バッチを終えた時点で、大佐(リーダー)がコード健康診断員を新しく起動し、`cargo xtask verify --before-merge` を1回回す(`.claude/規約/作業の型と階級.md` の、任務をつないだ後のコード健康診断)。落ちた段は大佐が直させる(整形だけなら自明な直し)
+- 任務ごと: 任務の全バッチを終えた時点で、大佐(リーダー)がコード健康診断員を新しく起動し、途中の指定の `cargo xtask verify` を1回回す(`.claude/リポジトリ固有の事情/大佐.md`。`--before-merge` は将軍が最後に回す。任務1・2は `--before-merge` で回した)。落ちた段は大佐が直させる(整形だけなら自明な直し)
 - 全体: 任務7の後に、将軍が `cargo clean` と `cargo xtask verify --before-merge` を1回、総合レビュー員を PR 全体で1回
 
 ## 7. 進み具合
