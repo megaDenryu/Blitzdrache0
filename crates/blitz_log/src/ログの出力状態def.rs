@@ -3,13 +3,13 @@ use crate::ログの保存先def::ログの保存先;
 use crate::起動ごとのログのファイルdef::起動ごとのログのファイル;
 use crate::{ログの1件, ログのwriteError, ログの出力元, ログの起動Kind};
 
-pub(crate) enum ログの出力 {
+pub(crate) enum ログの出力状態 {
     起動の種類が未決,
     起動の種類が決定(ログの起動Kind),
     ファイルを作成済み { ファイル: 起動ごとのログのファイル, 古いログを削除済みか: bool },
 }
 
-impl ログの出力 {
+impl ログの出力状態 {
     pub(crate) fn try_set起動の種類(&mut self, 種類: ログの起動Kind) -> Result<(), ログのwriteError> {
         match self {
             Self::起動の種類が未決 => {

@@ -21,8 +21,8 @@ mod ログのwriteerrordef;
 mod ログのパスの宣言;
 #[path = "ログの保存先def.rs"]
 mod ログの保存先def;
-#[path = "ログの出力def.rs"]
-mod ログの出力def;
+#[path = "ログの出力状態def.rs"]
+mod ログの出力状態def;
 #[path = "ログの書き手def.rs"]
 mod ログの書き手def;
 #[path = "ログの起動kinddef.rs"]
