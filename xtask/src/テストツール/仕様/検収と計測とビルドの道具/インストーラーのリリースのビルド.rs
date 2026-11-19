@@ -1,5 +1,5 @@
 //! インストーラーへ入れる実行ファイルのリリースのビルドが、開発機のパスを実行ファイルへ残さないことの仕様。
-//! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断9」と `xtask/src/インストーラーの組み立て/置き換えるフォルダdef.rs` の置き換えの並び
+//! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断9」と `xtask/src/インストーラーの組み立て/置き換えるフォルダーdef.rs` の置き換えの並び
 
 use std::ffi::OsString;
 use std::path::PathBuf;
@@ -7,25 +7,25 @@ use std::path::PathBuf;
 use crate::インストーラーの組み立て::パスの置き換えdef::パスの置き換え;
 use crate::インストーラーの組み立て::リポジトリルートdef::リポジトリルート;
 use crate::インストーラーの組み立て::リリースのビルドの指定def::リリースのビルドの指定;
-use crate::インストーラーの組み立て::置き換えるフォルダdef::置き換えるフォルダ;
+use crate::インストーラーの組み立て::置き換えるフォルダーdef::置き換えるフォルダー;
 
 /// 環境変数へ渡す値を組む区切りの文字。パスに含まれうる空白と衝突しない文字を選んである。
 const 指定の区切り: char = '\u{1f}';
 
-fn フォルダを並べる(利用者: Option<&str>, cargo: Option<&str>, リポジトリ: &str) -> 置き換えるフォルダ {
+fn フォルダを並べる(利用者: Option<&str>, cargo: Option<&str>, リポジトリ: &str) -> 置き換えるフォルダー {
     let 環境変数の値 = |名前: &str| match 名前 {
         "USERPROFILE" => 利用者.map(OsString::from),
         "CARGO_HOME" => cargo.map(OsString::from),
         _ => None,
     };
-    置き換えるフォルダ::from環境変数の値(環境変数の値, &リポジトリルート::from絶対パス(PathBuf::from(リポジトリ)))
+    置き換えるフォルダー::from環境変数の値(環境変数の値, &リポジトリルート::from絶対パス(PathBuf::from(リポジトリ)))
 }
 
 /// 空白を含む利用者のフォルダとリポジトリを持つ開発機で、リリースのビルドが環境変数へ渡す値を区切りで割った指定の並び。
 fn 空白を含むパスの開発機で指定を並べる() -> Vec<String> {
     let 環境変数の値 = |名前: &str| (名前 == "USERPROFILE").then(|| OsString::from(r"C:\Users\a b"));
     let ルート = リポジトリルート::from絶対パス(PathBuf::from(r"C:\devs\Blitz drache"));
-    let 指定 = リリースのビルドの指定::new(置き換えるフォルダ::from環境変数の値(環境変数の値, &ルート));
+    let 指定 = リリースのビルドの指定::new(置き換えるフォルダー::from環境変数の値(環境変数の値, &ルート));
     指定.環境変数へ渡す値().to_string_lossy().split(指定の区切り).map(str::to_string).collect()
 }
 
