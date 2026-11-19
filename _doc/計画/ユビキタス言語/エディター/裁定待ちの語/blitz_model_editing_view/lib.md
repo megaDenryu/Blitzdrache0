@@ -7,4 +7,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| blitz_model_editing_view(クレート名) | エディター | blitz_model_editing_view とは、モデル編集の道具のうち、画面を持つ側(ネイティブ版エディターの層5の道具の画面)のクレートの名前のことである。モデル編集の道具のコア(blitz_model_editing_core)の編集ファイルを映し、利用者の操作をコアのコマンドにして返す | `crates/blitz_model_editing_view/src/lib.rs`・`crates/blitz_model_editing_view/Cargo.toml` | 道具の画面の名前は、道具の名前と `editing_view` の組(`blitz_chunk_editing_view`・`blitz_timeline_editing_view`)で付けてあり、それに当てて作った。コアの名前 `blitz_model_editing_core` と対にした。クレート名は裁定待ちである | x |  |
+| blitz_model_editing_view(クレート名) | エディター | blitz_model_editing_view とは、モデル編集の道具のうち、画面を持つ側(ネイティブ版エディターの層5の道具の画面)のクレートの名前のことである。モデル編集の道具のコア(blitz_model_editing_core)の編集ファイルを映し、利用者の操作をコアのコマンドにして返す | `crates/blitz_model_editing_view/src/lib.rs`・`crates/blitz_model_editing_view/Cargo.toml` | 道具の画面の名前は、道具の名前と `editing_view` の組(`blitz_chunk_editing_view`・`blitz_timeline_editing_view`)で付けてあり、それに当てて作った。コアの名前 `blitz_model_editing_core` と対にした。クレート名は裁定待ちである | x | 変えない |
