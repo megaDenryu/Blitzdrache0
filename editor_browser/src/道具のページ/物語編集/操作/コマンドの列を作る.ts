@@ -1,7 +1,7 @@
 import type { 物語帳の表示用の素データ } from '../../../生成/物語編集.ts'
 import { type コマンドの列を作った結果, 送らない } from './コマンドの列を作った結果.ts'
 import type { 下書きの読み手 } from './下書きの中身.ts'
-import { 文を確かめる } from './文の確かめ.ts'
+import { 文を確かめる } from './文の判定結果.ts'
 import { 文を変えるコマンド, type 文字の欄の宛先 } from './文字の欄の宛先.ts'
 import { 分割の列を作る, 結合の列を作る } from './分割と結合の列.ts'
 import { ブロックを消す列を作る, 場面区切りを入れる列を作る, 種類を切り替える列を作る } from './ブロックの構造の列.ts'
