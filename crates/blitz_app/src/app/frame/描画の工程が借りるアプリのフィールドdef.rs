@@ -29,7 +29,7 @@ pub(in crate::app) struct 描画の工程が借りるアプリのフィールド
     pub(in crate::app) 表示設定: &'a mut 表示設定, // 画面が返した設定操作をUIの組み立てが適用する
     pub(in crate::app) クリア色: クリアカラー,
     pub(in crate::app) 計測つまみ: 描画の計測つまみ,
-    pub(in crate::app) ストリーミングの進行を報告する: bool, // --report-streaming
+    pub(in crate::app) ストリーミングの進行を報告するか: bool, // --report-streaming
 }
 
 impl 描画の工程が借りるアプリのフィールド<'_> {

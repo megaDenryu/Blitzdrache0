@@ -26,7 +26,7 @@ impl 描画の工程が借りるアプリのフィールド<'_> {
         let 描画 = 描画.try_update表示距離()?;
         let 描画 = 描画.try_updateストリーミング(self.ゲームのウインドウ.表示mut().レンダラーmut())?;
         if let Some(進行) = 描画.ストリーミングの進行()
-            && self.ストリーミングの進行を報告する
+            && self.ストリーミングの進行を報告するか
         {
             crate::reports::streaming::printストリーミングの進行(描画機会の番号, 進行);
         }
