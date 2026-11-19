@@ -26,7 +26,7 @@ impl 重なりの添字の寄せ規則 {
     }
 
     /// 焼きの高さ格子の行優先の標本の並びの順に、高さを写す元のファイルの格子点の添字(行優先)を並べる。
-    pub(super) fn 保存の並びのファイルの添字一覧(self) -> impl Iterator<Item = usize> {
+    pub(super) fn iter重なり込みのファイルの添字(self) -> impl Iterator<Item = usize> {
         let 保存の辺 = self.ファイルの辺 + 2 * usize::from(Self::重なり幅);
         (0..保存の辺).flat_map(move |保存の行| (0..保存の辺).map(move |保存の列| self.ファイルの添字へ寄せる(保存の行) * self.ファイルの辺 + self.ファイルの添字へ寄せる(保存の列)))
     }
