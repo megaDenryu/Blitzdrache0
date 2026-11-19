@@ -21,8 +21,8 @@ mod コピー先の確認errordef;
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
-#[path = "ディレクトリの並びdef.rs"]
-mod ディレクトリの並びdef;
+#[path = "ディレクトリListdef.rs"]
+mod ディレクトリListdef;
 #[path = "ディレクトリの中の項目def.rs"]
 mod ディレクトリの中の項目def;
 #[path = "ディレクトリの中身のコピーdef.rs"]
@@ -73,7 +73,7 @@ mod 絶対ファイルパスの雛形def;
 mod 親のディレクトリの扱いdef;
 
 pub use コピー先の確認errordef::コピー先の確認Error;
-pub use ディレクトリの並びdef::ディレクトリList;
+pub use ディレクトリListdef::ディレクトリList;
 pub use ディレクトリの中の項目def::ディレクトリの中の項目;
 pub use ディレクトリの中身のコピーdef::ディレクトリの中身のコピー;
 pub use ディレクトリ名def::ディレクトリ名;

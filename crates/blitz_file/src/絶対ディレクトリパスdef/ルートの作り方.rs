@@ -112,7 +112,7 @@ impl 絶対ディレクトリパス {
         Self::try_fromパス(ディレクトリ.to_path_buf())
     }
 
-    // 環境変数が並べたディレクトリの並びも、1件ずつこれで絶対パスへ直す。
+    // 環境変数が並べたディレクトリListも、1件ずつこれで絶対パスへ直す。
     pub(crate) fn try_fromパス(パス: PathBuf) -> Result<Self, ルートの生成Error> {
         try_絶対パスへ直す(パス).map(Self::from絶対のパス)
     }
