@@ -29,7 +29,7 @@ enum 閉じる前の確認の結果 {
 
 impl イベントループの受け手 {
     /// ウィンドウの出来事を、ウィンドウの状態へ配ってよいかを答える。メインのウインドウの閉じる要求だけは、Web の編集ファイルの未保存の確認を通ったときに配ってよい。ほかの出来事は、いつも配ってよい。
-    pub(super) fn ウィンドウの出来事を配ってよいか(&mut self, ウィンドウの識別子: WindowId, ウィンドウの出来事: &WindowEvent) -> bool {
+    pub(super) fn 閉じる要求なら確認してウィンドウの出来事を配ってよいか(&mut self, ウィンドウの識別子: WindowId, ウィンドウの出来事: &WindowEvent) -> bool {
         if !matches!(ウィンドウの出来事, WindowEvent::CloseRequested) {
             return true;
         }
