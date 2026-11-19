@@ -17,7 +17,7 @@ use super::{地表材質の重み格子, 地表材質の重み格子エラー, �
 impl 地表材質の重み格子諸元 {
     /// テクスチャの画素の行を上から順に並べたときに、各行が写す重み格子の行(標本添字z)。重み格子の行を南北で逆順に並べる。
     /// 重みの画像の画素列を重み格子を作らずに組む呼び出し側(エディターの重みの画像の書き換え)も、この順で行を並べる。
-    pub fn テクスチャの行の順の標本添字z(self) -> impl Iterator<Item = u32> {
+    pub fn iterテクスチャの行順の標本添字z(self) -> impl Iterator<Item = u32> {
         (0..self.一辺の標本数()).rev()
     }
 }
@@ -27,7 +27,7 @@ impl 地表材質の重み格子 {
     pub fn try_toテクスチャ(&self) -> Result<格納済みテクスチャ, 地表材質の重み格子エラー> {
         let 一辺 = self.諸元().一辺の標本数();
         let mut 画素列 = Vec::with_capacity(self.諸元().try_本体のバイト数()?);
-        for 標本添字z in self.諸元().テクスチャの行の順の標本添字z() {
+        for 標本添字z in self.諸元().iterテクスチャの行順の標本添字z() {
             for 標本添字x in 0..一辺 {
                 画素列.extend_from_slice(&self.try_標本の重み(標本添字x, 標本添字z)?);
             }
