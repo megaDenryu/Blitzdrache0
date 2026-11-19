@@ -67,7 +67,7 @@ fn calc終わりから数えた位置の動作(位置: 終わりから数えた�
 
 impl UIだけの描画との交互の動作 {
     /// UIだけを描く動作なら、その描画で提示画像を読み戻すか。3Dを描く動作は`None`である。
-    pub(crate) fn uiだけを描くなら読み戻し方(self) -> Option<UIだけの描画の読み戻し> {
+    pub(crate) fn uiだけを描くときの読み戻し方(self) -> Option<UIだけの描画の読み戻し> {
         match self {
             Self::UIだけを描く(読み戻し) => Some(読み戻し),
             Self::シーンを矩形へ描いて判定する(_) => None,
