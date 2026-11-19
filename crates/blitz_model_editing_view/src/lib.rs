@@ -20,6 +20,10 @@ mod ファイルを添えた欄の操作def;
 mod モデルの表示def;
 #[path = "モデルの配置.rs"]
 mod モデルの配置;
+#[path = "モデルを指すカーソルdef.rs"]
+mod モデルを指すカーソルdef;
+#[path = "ワールドに置いた形def.rs"]
+mod ワールドに置いた形def;
 #[path = "上部ツールバーの操作def.rs"]
 mod 上部ツールバーの操作def;
 #[path = "層の行def.rs"]
@@ -52,11 +56,17 @@ mod 箱の欄def;
 mod 選んだ層def;
 #[path = "鏡に映す欄def.rs"]
 mod 鏡に映す欄def;
+#[path = "拾った要素def.rs"]
+mod 拾った要素def;
+#[path = "面の扇の分け方.rs"]
+mod 面の扇の分け方;
 
 pub use モデルの表示def::モデルの表示;
 pub use モデルの表示def::モデルの表示Error;
 pub use モデルの表示def::映す対象のモデル;
 pub use シーンビューで扱う形def::{シーンビューで扱う形, シーンビューで扱う形の鍵};
 pub use モデルの配置::toモデルのワールド位置;
+pub use モデルを指すカーソルdef::モデルを指すカーソル;
+pub use 拾った要素def::拾った要素;
 pub use 形の層の一覧のパネルdef::形の層の一覧のパネル;
 pub use 形の層の一覧のパネルの名乗り::形の層の一覧のパネルの名乗り;
