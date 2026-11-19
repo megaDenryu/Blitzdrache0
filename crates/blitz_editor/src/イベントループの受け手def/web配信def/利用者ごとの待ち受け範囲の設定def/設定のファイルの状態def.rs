@@ -26,7 +26,7 @@ impl 設定のファイルの状態 {
             return Ok(待ち受け範囲の設定::default());
         };
         let 結果 = 待ち受け範囲の設定::try_read設定のファイル(&パス).map(Option::unwrap_or_default);
-        *self = Self::読んだ(自動で書き戻すファイルを作る工程::作って退避の失敗をログへ書く(パス, 結果.as_ref().err()));
+        *self = Self::読んだ(自動で書き戻すファイルを作る工程::作って退避できなければログへ書く(パス, 結果.as_ref().err()));
         結果
     }
 
