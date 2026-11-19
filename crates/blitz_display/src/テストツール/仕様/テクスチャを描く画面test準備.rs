@@ -2,7 +2,7 @@
 //! 入力は画面の矩形・倍率・時刻・予測した1描画の秒数・イベント列をすべて固定し、実時計もOSのフォント探索も使わない。
 //! 参照: `_doc/設計/エンジンのAPI/blitz_displayのAPI.md`「5. ウインドウなしで画面を変換する」
 
-use crate::アプリのウインドウdef::{UIへ描く画面, UI描画の変換の成果, UI描画の変換器, 再描画の要求, 画面の応答};
+use crate::アプリのウインドウdef::{UIを描く画面, UI描画の変換の成果, UI描画の変換器, 再描画の要求, 画面の応答};
 
 const 画面の論理寸法: egui::Vec2 = egui::vec2(800.0, 600.0);
 const 画面の倍率: f32 = 1.25; // 物理画素への丸めを通すため、整数でない倍率にする
@@ -35,7 +35,7 @@ impl 固定の画面 {
     }
 }
 
-impl UIへ描く画面 for 固定の画面 {
+impl UIを描く画面 for 固定の画面 {
     type 操作 = ();
     fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         egui::Area::new(egui::Id::new("固定の画面の画像の欄")).fixed_pos(egui::pos2(480.0, 360.0)).show(コンテキスト, |ui| {
@@ -63,7 +63,7 @@ impl 差分を出す画面 {
     }
 }
 
-impl UIへ描く画面 for 差分を出す画面 {
+impl UIを描く画面 for 差分を出す画面 {
     type 操作 = ();
     fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         if let Some((位置, 画像)) = self.次の差分.take() {

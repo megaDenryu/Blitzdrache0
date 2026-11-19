@@ -6,7 +6,7 @@
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 
-use super::super::{UIへ描く画面, 画面の応答};
+use super::super::{UIを描く画面, 画面の応答};
 use super::メインでないビューポートの表def::メインでないビューポートの表;
 
 /// メインでないビューポートを OS のウインドウとして開くよう egui を設定し、即時のビューポートを描く役の関数を登録する。
@@ -35,7 +35,7 @@ pub(in crate::アプリのウインドウdef) struct 表へ実行の開始を知
     pub(in crate::アプリのウインドウdef) 表: &'借用 RefCell<メインでないビューポートの表>,
 }
 
-impl<画面: UIへ描く画面 + ?Sized> UIへ描く画面 for 表へ実行の開始を知らせる画面<'_, 画面> {
+impl<画面: UIを描く画面 + ?Sized> UIを描く画面 for 表へ実行の開始を知らせる画面<'_, 画面> {
     type 操作 = 画面::操作;
 
     fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {

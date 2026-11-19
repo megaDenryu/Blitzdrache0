@@ -6,7 +6,7 @@
 
 use super::stats::開発UI統計;
 use super::{panel, ゲームの計器パネル, 表示設定, 表示設定の操作};
-use blitz_display::アプリのウインドウdef::{UIへ描く画面, 再描画の要求, 画面の応答};
+use blitz_display::アプリのウインドウdef::{UIを描く画面, 再描画の要求, 画面の応答};
 use blitz_game_host::renderゲームの画面;
 use blitz_world_execution::ホストが使う名前::ゲーム画面の表示内容;
 use blitz_world_execution::ホストが使う名前::移動とカメラの計器;
@@ -30,7 +30,7 @@ impl 画面へ重ねる内容 {
     }
 }
 
-impl UIへ描く画面 for 画面へ重ねる内容 {
+impl UIを描く画面 for 画面へ重ねる内容 {
     type 操作 = 表示設定の操作;
 
     // 開発パネルを後に描くのは、ゲームの画面と重なる位置でも計器が読めるようにするためである。

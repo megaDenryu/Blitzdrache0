@@ -4,14 +4,14 @@
 
 use std::time::Duration;
 
-use crate::アプリのウインドウdef::{UIへ描く画面, UIを描いた範囲の計算の有無, UI描画の変換器, 再描画の要求, 画面の応答};
+use crate::アプリのウインドウdef::{UIを描く画面, UIを描いた範囲の計算の有無, UI描画の変換器, 再描画の要求, 画面の応答};
 
 // 指定があれば、その待ち時間の後の描画をeguiへ求める画面。
 struct 描画を求める画面 {
     待ち時間: Option<Duration>,
 }
 
-impl UIへ描く画面 for 描画を求める画面 {
+impl UIを描く画面 for 描画を求める画面 {
     type 操作 = ();
 
     fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {

@@ -5,7 +5,7 @@
 use blitz_render::{ウィンドウ寸法, 提示画像の中の物理画素の位置};
 use egui::{Color32, CornerRadius, Rect, pos2, vec2};
 
-use super::super::{UIへ描く画面, UI描画の変換器, 再描画の要求, 画面の応答};
+use super::super::{UIを描く画面, UI描画の変換器, 再描画の要求, 画面の応答};
 use super::{UIを描いた範囲, UIを描いた範囲の計算の有無};
 
 fn 位置(横: u32, 縦: u32) -> 提示画像の中の物理画素の位置 {
@@ -15,7 +15,7 @@ fn 位置(横: u32, 縦: u32) -> 提示画像の中の物理画素の位置 {
 /// 論理座標 (20, 20) から (30, 25) の矩形を塗る画面。
 struct 塗った矩形を描く画面;
 
-impl UIへ描く画面 for 塗った矩形を描く画面 {
+impl UIを描く画面 for 塗った矩形を描く画面 {
     type 操作 = ();
 
     fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {

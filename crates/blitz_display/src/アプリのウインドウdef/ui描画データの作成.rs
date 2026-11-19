@@ -6,11 +6,11 @@
 use blitz_render::{ウィンドウ寸法, シーンの側, レンダラー};
 
 use super::uiテクスチャの更新の適用::try_apply_uiテクスチャの更新list;
-use super::ui描画::{UIの描画成果, UIへ描く画面, UI描画の入力と変換, 画面の描画Error};
+use super::ui描画::{UIの描画成果, UIを描く画面, UI描画の入力と変換, 画面の描画Error};
 use super::メインでないウインドウ::メインでないウインドウの集まり;
 
 /// 画面を描き、UIテクスチャの更新をレンダラーへ当て、egui がこの描画で開かなかったメインでないビューポートの描画先をレンダラーへ返して、UIの描画成果を作る。
-pub(super) fn try_作る<画面: UIへ描く画面 + ?Sized, S: シーンの側>(
+pub(super) fn try_作る<画面: UIを描く画面 + ?Sized, S: シーンの側>(
     画面: &mut 画面,
     ui: &mut UI描画の入力と変換,
     メインでない: &mut メインでないウインドウの集まり,
