@@ -17,8 +17,8 @@ mod 地面の描画束def;
 mod 地面を読む問い合わせ;
 #[path = "地形の表示def/変更の範囲の焼き直し.rs"]
 mod 変更の範囲の焼き直し;
-#[path = "地形の表示def/映しているチャンクの地面の並びdef.rs"]
-mod 映しているチャンクの地面の並びdef;
+#[path = "地形の表示def/映しているチャンクの地面listdef.rs"]
+mod 映しているチャンクの地面listdef;
 #[path = "地形の表示def/表示中のチャンクの地面def.rs"]
 mod 表示中のチャンクの地面def;
 #[path = "地形の表示def/表示中の地面def.rs"]
@@ -29,7 +29,7 @@ use blitz_editor_draw_bundle::{描画束の借用, 描画束の登録先};
 
 use crate::{地面の上の点, 地面の表示Error, 映し直すチャンク, 筆の範囲の輪};
 use 地面の描画束def::地面の描画束;
-use 映しているチャンクの地面の並びdef::映しているチャンクの地面の並び;
+use 映しているチャンクの地面listdef::映しているチャンクの地面List;
 use 表示中のチャンクの地面def::表示中のチャンクの地面;
 use 表示中の地面def::表示中の地面;
 
