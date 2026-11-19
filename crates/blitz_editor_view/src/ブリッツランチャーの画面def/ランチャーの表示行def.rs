@@ -48,7 +48,7 @@ impl M不変Data for ランチャーの行の状態 {}
 impl MValueObject for ランチャーの行の状態 {}
 impl ランチャーの行の状態 {
     /// 開く操作を返してよいか。開いている行も返してよく、その操作は開いているエディターを前に出す。
-    pub fn 開く操作があるか(&self) -> bool {
+    pub fn 開く操作ができるか(&self) -> bool {
         matches!(self, Self::開ける(_) | Self::開いている(_))
     }
 }

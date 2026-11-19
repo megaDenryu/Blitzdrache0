@@ -20,7 +20,7 @@ impl ゲームの画面の板 {
 }
 
 impl ゲームビューの欄へ重ねるもの for ゲームの画面の板 {
-    fn render欄の中へ(&self, 描画先: ゲームビューの欄の描画先<'_>) {
+    fn render重ねるもの(&self, 描画先: ゲームビューの欄の描画先<'_>) {
         if let Some(表示内容) = &self.表示内容 {
             描画先.render表示内容(表示内容, blitz_game_host::renderゲームの画面);
         }

@@ -23,7 +23,7 @@ impl MValueObject for ファイルの変更Kind {}
 
 impl ファイルの変更Kind {
     /// ファイルを開いたか閉じたならファイルが替わり、ほかの結果では絵は変わらない。
-    pub(crate) fn fromファイルの操作の結果(結果: &ファイルの操作Result<世界のファイルのreadError>) -> Self {
+    pub(crate) fn fromファイルの操作Result(結果: &ファイルの操作Result<世界のファイルのreadError>) -> Self {
         match 結果 {
             ファイルの操作Result::ファイルを開いた | ファイルの操作Result::ファイルを閉じた => Self::ファイルが替わった,
             ファイルの操作Result::保存した | ファイルの操作Result::何も変えなかった | ファイルの操作Result::失敗した(_) => Self::絵は変わらない,

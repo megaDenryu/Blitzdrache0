@@ -17,7 +17,7 @@ use std::sync::Arc;
 
 use blitz_editor_core::{プロジェクトの見分け, ルートの生成Error};
 use blitz_editor_gateway::{Webの画面フォルダー, ゲートウェイの起動Error, 動いているゲートウェイ, 待ち受けの設定, 待ち受け範囲, 要求の届け先, 配信のURL};
-use blitz_editor_view::{Web画面の表示, Web配信の動き};
+use blitz_editor_view::{Web画面の表示, Web配信の状態};
 use blitz_editor_web_core::{変更の通知, 接続先のプロジェクト, 起動の印};
 use tokio::sync::broadcast;
 
@@ -61,8 +61,8 @@ impl 起動し直せるゲートウェイ {
     /// パネルへ渡す表示。動いていれば動いている様子を、動いていなければ理由の文を持つ。希望は人が編集する起動の希望の設定(ほかの起動では無い)。
     pub(crate) fn 画面の表示(&self, 希望: Option<&待ち受け範囲の設定>) -> Web画面の表示 {
         let 動き = match &self.動いている {
-            Some(動いている) => Web配信の動き::動いている(動いている.動いている様子を組む(希望)),
-            None => Web配信の動き::動いていない(self.動いていない理由の文(希望.is_some())),
+            Some(動いている) => Web配信の状態::動いている(動いている.動いている様子を組む(希望)),
+            None => Web配信の状態::動いていない(self.動いていない理由の文(希望.is_some())),
         };
         Web画面の表示::new(動き, 希望.map(待ち受け範囲の設定::to画面の設定))
     }

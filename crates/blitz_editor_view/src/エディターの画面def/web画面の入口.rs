@@ -10,7 +10,7 @@ impl<道具: 道具のパネル> エディターの画面<道具> {
     }
 
     /// Web の画面のパネルが求めた操作を、求めた順に渡す。渡した操作は画面に残さない。
-    pub fn web配信の操作を渡す(&mut self) -> Vec<Web配信の操作> {
-        self.web画面.操作を渡す()
+    pub fn take_web配信の操作list(&mut self) -> Vec<Web配信の操作> {
+        self.web画面.take操作list()
     }
 }
