@@ -1,7 +1,7 @@
 use blitz_file::{ファイルの開き方, 絶対ファイルパス};
 
 use crate::ログの1件def::上限の通知の文;
-use crate::ログのwrite結果def::ログのwrite結果;
+use crate::ログの書き込み結果def::ログの書き込み結果;
 use crate::起動ごとのログのパスdef::起動ごとのログのパス;
 use crate::{ログの1件, ログのwriteError, ログの出力元, ログの重さ};
 
@@ -26,19 +26,19 @@ impl 起動ごとのログのファイル {
         })
     }
 
-    pub(crate) fn try_write通常のログ(&mut self, ログの1件: &ログの1件) -> Result<ログのwrite結果, ログのwriteError> {
+    pub(crate) fn try_write通常のログ(&mut self, ログの1件: &ログの1件) -> Result<ログの書き込み結果, ログのwriteError> {
         if self.上限に達したか {
-            return Ok(ログのwrite結果::上限のため書かなかった);
+            return Ok(ログの書き込み結果::上限のため書かなかった);
         }
         let 長さ = ログの1件.try_calcバイト数()?;
         if self.書いたバイト数.saturating_add(長さ).saturating_add(self.上限の通知の予約バイト数) > ファイルの上限バイト数 {
             let 通知 = ログの1件::from内容(&self.出力元, ログの重さ::警告, format_args!("{上限の通知の文}"));
             self.try_write追記するログの1件(&通知)?;
             self.上限に達したか = true;
-            return Ok(ログのwrite結果::上限に達した(通知));
+            return Ok(ログの書き込み結果::上限に達した(通知));
         }
         self.try_write追記するログの1件(ログの1件)?;
-        Ok(ログのwrite結果::書けた)
+        Ok(ログの書き込み結果::書けた)
     }
 
     fn try_write追記するログの1件(&mut self, ログの1件: &ログの1件) -> Result<(), ログのwriteError> {

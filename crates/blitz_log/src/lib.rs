@@ -4,8 +4,8 @@
 
 #[path = "プロセス番号def.rs"]
 mod プロセス番号def;
-#[path = "ログのwrite結果def.rs"]
-mod ログのwrite結果def;
+#[path = "ログの書き込み結果def.rs"]
+mod ログの書き込み結果def;
 #[path = "ログの出力元def.rs"]
 mod ログの出力元def;
 #[path = "ログを出した場所def.rs"]

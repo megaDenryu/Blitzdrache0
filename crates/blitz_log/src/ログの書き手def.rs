@@ -3,7 +3,7 @@ use std::time::SystemTime;
 
 use blitz_file::ルートの生成Error;
 
-use crate::ログのwrite結果def::ログのwrite結果;
+use crate::ログの書き込み結果def::ログの書き込み結果;
 use crate::ログの保存先def::ログの保存先;
 use crate::ログの出力def::ログの出力;
 use crate::書けなかったログの件数def::書けなかったログの件数;
@@ -63,24 +63,24 @@ impl ログの書き手 {
             Err(TryLockError::Poisoned(理由)) => Some(理由.into_inner().try_write通常のログ(&self.保存先, &ログの1件, &self.出力元)),
             Err(TryLockError::WouldBlock) => None,
         };
-        if let Some(Ok(ログのwrite結果::上限に達した(通知))) = &結果 {
+        if let Some(Ok(ログの書き込み結果::上限に達した(通知))) = &結果 {
             通知.print標準エラーへ写すログの1件();
         }
         let 結果 = match 結果 {
-            Some(Ok(ログのwrite結果::書けた)) => Ok(ログのwrite結果::書けた),
-            Some(Ok(ログのwrite結果::上限に達した(_) | ログのwrite結果::上限のため書かなかった) | Err(_)) | None => self.保存先.try_write_panicのファイル(&ログの1件).map(|()| ログのwrite結果::書けた),
+            Some(Ok(ログの書き込み結果::書けた)) => Ok(ログの書き込み結果::書けた),
+            Some(Ok(ログの書き込み結果::上限に達した(_) | ログの書き込み結果::上限のため書かなかった) | Err(_)) | None => self.保存先.try_write_panicのファイル(&ログの1件).map(|()| ログの書き込み結果::書けた),
         };
         self.書き込みの結果を知らせる(結果, &ログの1件, 通知);
     }
 
-    fn 書き込みの結果を知らせる(&self, 結果: Result<ログのwrite結果, ログのwriteError>, ログの1件: &ログの1件, 通知: 通知するログの件数) {
+    fn 書き込みの結果を知らせる(&self, 結果: Result<ログの書き込み結果, ログのwriteError>, ログの1件: &ログの1件, 通知: 通知するログの件数) {
         match 結果 {
-            Ok(ログのwrite結果::書けた) => (),
-            Ok(ログのwrite結果::上限に達した(上限の通知)) => {
+            Ok(ログの書き込み結果::書けた) => (),
+            Ok(ログの書き込み結果::上限に達した(上限の通知)) => {
                 self.書けなかった件数.通知する件数を戻す(通知);
                 上限の通知.print標準エラーへ写すログの1件();
             }
-            Ok(ログのwrite結果::上限のため書かなかった) => self.書けなかった件数.通知する件数を戻す(通知),
+            Ok(ログの書き込み結果::上限のため書かなかった) => self.書けなかった件数.通知する件数を戻す(通知),
             Err(理由) => {
                 self.書けなかった件数.失敗を数えて通知する件数を戻す(通知);
                 ログの1件::from内容(&self.出力元, ログの重さ::警告, format_args!("ログを書けなかった: {理由}; 未保存={}件", self.書けなかった件数)).print標準エラーへ写すログの1件();
