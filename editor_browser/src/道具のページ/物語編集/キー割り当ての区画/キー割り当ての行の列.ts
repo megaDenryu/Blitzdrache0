@@ -10,16 +10,16 @@ import { 行の並びのクラス } from './style.css.ts'
 export class キー割り当ての行の列 extends DivC {
     private readonly 行表 = new Map<ショートカットの操作, キー割り当ての行>()
 
-    constructor(待受を始める: (操作: ショートカットの操作) => void) {
+    constructor(キー入力待ちを始める: (操作: ショートカットの操作) => void) {
         super({ class: 行の並びのクラス })
         for (const 説明 of ショートカット操作の一覧) {
-            const 行 = new キー割り当ての行(説明.表示名, () => 待受を始める(説明.操作))
+            const 行 = new キー割り当ての行(説明.表示名, () => キー入力待ちを始める(説明.操作))
             this.行表.set(説明.操作, 行)
             this.child(行)
         }
     }
 
-    映す(表: キー割り当て表, 待受中の操作: ショートカットの操作 | undefined): void {
-        for (const [操作, 行] of this.行表) 行.映す(キー組み合わせを文字にする(表[操作]), 操作 === 待受中の操作)
+    映す(表: キー割り当て表, キー入力待ち中の操作: ショートカットの操作 | undefined): void {
+        for (const [操作, 行] of this.行表) 行.映す(キー組み合わせを文字にする(表[操作]), 操作 === キー入力待ち中の操作)
     }
 }
