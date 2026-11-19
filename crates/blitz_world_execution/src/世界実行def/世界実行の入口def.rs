@@ -19,7 +19,7 @@ use super::contract::{
     この描画のカメラの入力, ゲーム用高さ場, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み入力, 刻み結果, 描画供給, 表示距離の指示, 読込済みチャンクの形の出どころ
 };
 use crate::ゲームの操作入力の受け取りkinddef::ゲームの操作入力の受け取りKind;
-use crate::操作入力の配り::刻みごとの操作入力;
+use crate::操作入力の分配::刻みごとの操作入力;
 use crate::時間def::{固定刻みの番号, 描画補間の割合};
 use crate::見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
 use crate::見せる物def::見せる物List;

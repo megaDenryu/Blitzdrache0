@@ -91,7 +91,7 @@ mod 遊ばない起動の世界実行def;
 mod 順序を確かめるテスト用のゲームdef;
 
 pub(crate) use crate::ゲーム画面の表示内容def::ゲーム画面の表示内容;
-pub(crate) use crate::操作入力の配り::刻みごとの操作入力;
+pub(crate) use crate::操作入力の分配::刻みごとの操作入力;
 pub use 世界実行の入口def::世界実行の入口;
 pub use 刻みの秒数::ゲーム更新の刻みの長さ;
 pub use 遊ばない起動の世界実行def::遊ばない起動の世界実行;

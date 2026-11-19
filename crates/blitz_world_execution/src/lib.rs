@@ -41,11 +41,11 @@ mod 刻み数ぶんの固定刻みを回す;
 mod 刻み数ぶんの固定刻みを回すtests;
 #[path = "動く個体の描画先def.rs"]
 mod 動く個体の描画先def;
-#[path = "操作入力の配り.rs"]
-mod 操作入力の配り;
+#[path = "操作入力の分配.rs"]
+mod 操作入力の分配;
 #[cfg(feature = "test準備")]
-#[path = "操作入力の配りtest準備.rs"]
-mod 操作入力の配りtest準備;
+#[path = "操作入力の分配test準備.rs"]
+mod 操作入力の分配test準備;
 #[path = "時間def.rs"]
 mod 時間def;
 #[path = "見せる名前の生成errordef.rs"]
