@@ -62,7 +62,7 @@ impl 世界のファイルの書き出しCommand {
         let 変換の開始 = Instant::now();
         let チャンクlist = ファイル
             .区画割り()
-            .チャンクの格子点の範囲の並び()
+            .iterチャンクの格子点の範囲()
             .map(|範囲| 変換したチャンク::try_from変換元(&チャンクの変換元::fromファイルと範囲(ファイル, 範囲), &self.チャンクのソースのパス))
             .collect::<Result<Vec<_>, _>>()?;
         let 目録の本文 = Self::try_to目録の本文(ファイル, &チャンクlist)?;
