@@ -8,7 +8,7 @@ use std::collections::HashMap;
 use ash::vk;
 
 use super::転送待ちの一部の書き換えdef::転送待ちの一部の書き換え;
-use super::部分の転送のバリア;
+use super::部分転送のバリア;
 use crate::uiテクスチャ識別子::UIテクスチャID;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::ui::registry::登録したUIテクスチャ;
@@ -90,7 +90,7 @@ impl UIテクスチャの部分転送 {
 pub(crate) fn 部分転送を順に積む(積み先: GPU命令の積み先<'_>, 転送一覧: &[UIテクスチャの部分転送], 画像一覧: &[vk::Image]) {
     for (添字, (転送, 画像)) in 転送一覧.iter().zip(画像一覧).enumerate() {
         if 画像一覧[..添字].contains(画像) {
-            部分の転送のバリア::同じ画像への書き込みを順に並べる(積み先, *画像);
+            部分転送のバリア::同じ画像への書き込みを順に並べる(積み先, *画像);
         }
         転送.コピーを積む(積み先, *画像);
     }
