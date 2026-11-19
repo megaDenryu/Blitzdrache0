@@ -11,7 +11,7 @@ use crate::{動物の確認Error, 建物の確認Error, 散布の確認Error};
 /// 世界のファイルのコマンドの確認Errorとは、世界のファイルのコマンドを今のファイルへ適用できない理由を、資源ごとの選択肢で表したもののことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 世界のファイルのコマンドの確認Error {
-    /// 造成のコマンドを適用できない。
+    /// 造成Commandを適用できない。
     #[error(transparent)]
     造成(#[from] 造成の確認Error),
     /// 材質のコマンドを適用できない。

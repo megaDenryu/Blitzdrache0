@@ -3,7 +3,7 @@
 use crate::{チャンクの格子点の範囲, 世界の高さの格子, 押し当ての番号, 造成の押し当て, 造成の確認Error, 造成の筆跡};
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
-/// 造成のコマンドとは、世界のファイルの世界の高さの格子を筆の1回の動きで変えるコマンドである。
+/// 造成Commandとは、世界のファイルの世界の高さの格子を筆の1回の動きで変えるコマンドである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 造成Command {
     /// 押した範囲の中心から測った押し当ての列を、押し当てた順に適用する。

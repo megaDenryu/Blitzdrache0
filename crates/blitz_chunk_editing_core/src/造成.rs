@@ -1,4 +1,4 @@
-//! 造成: 造成の押し当て1回で地面の高さをどう変えるか(造成の種類と、種類ごとの高さの量)と、1回のドラッグの押し当ての列を1つにまとめた造成のコマンドと、その確かめの結果と取り消しの材料を持つ。
+//! 造成: 造成の押し当て1回で地面の高さをどう変えるか(造成の種類と、種類ごとの高さの量)と、1回のドラッグの押し当ての列を1つにまとめた造成Commandと、その確かめの結果と取り消しの材料を持つ。
 //! 押し当ての列そのもの(造成の押し当て・造成の筆跡)と、押しているあいだの仮の地形は、筆の側のモジュールが持つ。
 
 #[path = "造成/一回に削る高さdef.rs"]
@@ -9,20 +9,20 @@ mod 一回に盛る高さdef;
 mod 水平にする高さdef;
 #[path = "造成/確かめた造成def.rs"]
 mod 確かめた造成def;
-#[path = "造成/造成のコマンドdef.rs"]
-mod 造成のコマンドdef;
+#[path = "造成/造成commanddef.rs"]
+mod 造成commanddef;
 #[path = "造成/造成の前の高さdef.rs"]
 mod 造成の前の高さdef;
 #[path = "造成/造成の種類def.rs"]
 mod 造成の種類def;
-#[path = "造成/造成を確かめられない理由def.rs"]
-mod 造成を確かめられない理由def;
+#[path = "造成/造成の確認errordef.rs"]
+mod 造成の確認errordef;
 
 pub use 一回に削る高さdef::{一回に削る高さ, 一回に削る高さの生成Error};
 pub use 一回に盛る高さdef::{一回に盛る高さ, 一回に盛る高さの生成Error};
 pub use 水平にする高さdef::{水平にする高さ, 水平にする高さの生成Error};
 pub use 確かめた造成def::確かめた造成;
-pub use 造成のコマンドdef::造成Command;
+pub use 造成commanddef::造成Command;
 pub use 造成の前の高さdef::造成の前の高さ;
 pub use 造成の種類def::造成の種類;
-pub use 造成を確かめられない理由def::造成の確認Error;
+pub use 造成の確認errordef::造成の確認Error;

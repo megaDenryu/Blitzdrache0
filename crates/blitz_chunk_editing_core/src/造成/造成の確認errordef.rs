@@ -1,9 +1,9 @@
-//! 造成のコマンドを今の世界のファイルへ適用できない理由。
+//! 造成Commandを今の世界のファイルへ適用できない理由。
 
 use crate::押し当ての番号;
 use blitz_design::{MValueObject, M不変Data};
 
-/// 造成を確かめられない理由とは、造成のコマンドを今の世界のファイルへ適用できない理由のことである。
+/// 造成の確認Errorとは、造成Commandを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 造成の確認Error {
     /// 押し当ての列の高さの見積もりが安全な範囲に収まらない。

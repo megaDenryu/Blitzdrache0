@@ -7,7 +7,7 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 押し当てる | エディター | 押し当てるとは、その列を1つの履歴の項目として適用する造成のコマンドの選択肢である | `crates/blitz_chunk_editing_core/src/造成の押し当てdef.rs`・`crates/blitz_chunk_editing_core/src/造成の筆跡def.rs`・`crates/blitz_chunk_editing_core/src/造成/造成のコマンドdef.rs` | 種類を持つ押し当ての列で、4種類が混在するドラッグを1つの筆致として表すため | o |  |
+| 押し当てる | エディター | 押し当てるとは、その列を1つの履歴の項目として適用する造成Commandの選択肢である | `crates/blitz_chunk_editing_core/src/造成の押し当てdef.rs`・`crates/blitz_chunk_editing_core/src/造成の筆跡def.rs`・`crates/blitz_chunk_editing_core/src/造成/造成commanddef.rs` | 種類を持つ押し当ての列で、4種類が混在するドラッグを1つの筆致として表すため | o |  |
 
 ## 出典の節: 2026-10-08 チャンク編集とエディターの名前の改め(PR #225 の設計解釈マーカーの是正とオーナーの改名の対応表)
 
