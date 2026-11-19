@@ -17,8 +17,8 @@ mod フォルダーに置いたファイルdef;
 mod フォルダーへの配置errordef;
 #[path = "試遊のビルド/ホストのターゲット名def.rs"]
 mod ホストのターゲット名def;
-#[path = "試遊のビルド/並べたフォルダーdef.rs"]
-mod 並べたフォルダーdef;
+#[path = "試遊のビルド/配置済みフォルダーdef.rs"]
+mod 配置済みフォルダーdef;
 #[path = "試遊のビルド/公開名の数の報告def.rs"]
 mod 公開名の数の報告def;
 #[path = "試遊のビルド/取り込みの確認def.rs"]
