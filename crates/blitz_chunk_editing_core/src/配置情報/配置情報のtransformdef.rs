@@ -8,7 +8,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の変更, 欄の数値};
 use blitz_math::{大域メートル, 大域ワールド位置};
 
-use crate::配置情報::欄の値の単位の値への変換def::欄の値の単位の値への変換;
+use crate::配置情報::欄の値の単位の値への変換def::欄の値から単位の値への変換;
 use crate::{座標軸, 配置情報の回転, 配置情報の大きさ, 配置情報の既定の欄, 配置情報の欄の適用Error};
 
 /// 配置情報のTransformとは、世界の中の位置と、配置情報の種類が選んだ回転と大きさの組のことである。
