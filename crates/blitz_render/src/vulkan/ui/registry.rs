@@ -16,7 +16,7 @@ use std::collections::HashMap;
 use ash::vk;
 
 use super::descriptor::UIテクスチャのディスクリプタ資源;
-use super::部分の書き換え::{self, UIテクスチャの部分の転送, 待っている部分の書き換え, 部分の書き換えの書き込み元, 部分の書き換えを受けた結果};
+use super::部分の書き換え::{self, UIテクスチャの部分の転送, 待っている部分の書き換え, 一部の書き換えの書き込み元, 部分の書き換えを受けた結果};
 use crate::error::{UIテクスチャの一部の書き換えError, レンダラーError};
 use crate::uiテクスチャの補間def::UIテクスチャの補間;
 use crate::uiテクスチャ素材::UIテクスチャ素材;
@@ -32,7 +32,7 @@ pub(crate) struct UIテクスチャレジストリ {
     ディスクリプタ資源: UIテクスチャのディスクリプタ資源,
     表: HashMap<UIテクスチャID, 登録したUIテクスチャ>,
     破棄待ち: UIテクスチャの破棄待ち,
-    書き込み元: 部分の書き換えの書き込み元,
+    書き込み元: 一部の書き換えの書き込み元,
 }
 
 impl UIテクスチャレジストリ {
