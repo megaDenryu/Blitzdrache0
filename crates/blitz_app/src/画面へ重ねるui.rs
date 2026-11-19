@@ -5,8 +5,8 @@
 
 #[path = "画面へ重ねるui/panel.rs"]
 mod panel;
-#[path = "画面へ重ねるui/ゲームの計器の面.rs"]
-mod ゲームの計器の面;
+#[path = "画面へ重ねるui/ゲームの計器パネル.rs"]
+mod ゲームの計器パネル;
 #[path = "画面へ重ねるui/フォントの準備.rs"]
 mod フォントの準備;
 #[path = "画面へ重ねるui/フレーム時間計測def.rs"]
