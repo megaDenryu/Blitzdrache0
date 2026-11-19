@@ -30,6 +30,10 @@ mod 面取りの後の面def;
 mod 面取りの計画def;
 #[path = "面取り/開いた角def.rs"]
 mod 開いた角def;
+#[path = "面取り/一直線の角def.rs"]
+mod 一直線の角def;
+#[path = "面取り/面の角の形def.rs"]
+mod 面の角の形def;
 
 pub use 当て先の選び方def::当て先の選び方;
 pub use 面取りの設定def::面取りの設定;
