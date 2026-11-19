@@ -13,10 +13,10 @@ mod 確かめた造成def;
 mod 造成commanddef;
 #[path = "造成/造成の前の高さdef.rs"]
 mod 造成の前の高さdef;
-#[path = "造成/造成の種類def.rs"]
-mod 造成の種類def;
 #[path = "造成/造成の確認errordef.rs"]
 mod 造成の確認errordef;
+#[path = "造成/造成の種類def.rs"]
+mod 造成の種類def;
 
 pub use 一回に削る高さdef::{一回に削る高さ, 一回に削る高さの生成Error};
 pub use 一回に盛る高さdef::{一回に盛る高さ, 一回に盛る高さの生成Error};
@@ -24,5 +24,5 @@ pub use 水平にする高さdef::{水平にする高さ, 水平にする高さ�
 pub use 確かめた造成def::確かめた造成;
 pub use 造成commanddef::造成Command;
 pub use 造成の前の高さdef::造成の前の高さ;
-pub use 造成の種類def::造成の種類;
 pub use 造成の確認errordef::造成の確認Error;
+pub use 造成の種類def::造成の種類;

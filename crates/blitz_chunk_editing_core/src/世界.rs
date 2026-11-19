@@ -13,10 +13,10 @@ mod チャンクの格子点の範囲def;
 mod ファイルの中の編集中のチャンクdef;
 #[path = "世界/一軸あたりのチャンク数def.rs"]
 mod 一軸あたりのチャンク数def;
-#[path = "世界/世界のファイルdef.rs"]
-mod 世界のファイルdef;
 #[path = "世界/世界のファイルcommanddef.rs"]
 mod 世界のファイルcommanddef;
+#[path = "世界/世界のファイルdef.rs"]
+mod 世界のファイルdef;
 #[path = "世界/世界のファイルのコマンドの操作の名前.rs"]
 mod 世界のファイルのコマンドの操作の名前;
 #[path = "世界/世界のファイルのコマンドの確認errordef.rs"]
@@ -50,9 +50,9 @@ pub(crate) use チャンクの格子点の範囲def::to実数;
 pub use チャンクの格子点の範囲def::チャンクの格子点の範囲;
 pub use ファイルの中の編集中のチャンクdef::ファイルの中の編集中のチャンク;
 pub use 一軸あたりのチャンク数def::一軸あたりのチャンク数;
+pub use 世界のファイルcommanddef::世界のファイルCommand;
 pub use 世界のファイルdef::世界のファイル;
 pub(crate) use 世界のファイルdef::世界の資源の組;
-pub use 世界のファイルcommanddef::世界のファイルCommand;
 pub use 世界のファイルのコマンドの確認errordef::世界のファイルのコマンドの確認Error;
 pub use 世界のファイルの取り消しの材料def::世界のファイルの取り消しの材料;
 pub use 世界の区画割りdef::世界の区画割り;

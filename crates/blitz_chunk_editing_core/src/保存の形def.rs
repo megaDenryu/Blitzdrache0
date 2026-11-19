@@ -21,18 +21,18 @@ mod 保存の形の読み取りdef;
 mod 動物の区画のreaderrordef;
 #[path = "保存の形def/動物の区画の内容def.rs"]
 mod 動物の区画の内容def;
+#[path = "保存の形def/区画kinddef.rs"]
+mod 区画kinddef;
 #[path = "保存の形def/区画の内容def.rs"]
 mod 区画の内容def;
 #[path = "保存の形def/区画の内容の読み書きするバージョンdef.rs"]
 mod 区画の内容の読み書きするバージョンdef;
 #[path = "保存の形def/区画の外枠def.rs"]
 mod 区画の外枠def;
-#[path = "保存の形def/区画kinddef.rs"]
-mod 区画kinddef;
-#[path = "保存の形def/建物の区画の内容def.rs"]
-mod 建物の区画の内容def;
 #[path = "保存の形def/建物の区画のreaderrordef.rs"]
 mod 建物の区画のreaderrordef;
+#[path = "保存の形def/建物の区画の内容def.rs"]
+mod 建物の区画の内容def;
 #[path = "保存の形def/散布の区画の内容def.rs"]
 mod 散布の区画の内容def;
 #[path = "保存の形def/泥の被覆の区画の内容def.rs"]
@@ -53,8 +53,8 @@ mod 読んだ区画の集まりdef;
 mod 道路の区画の内容def;
 
 use crate::{世界のファイル, 世界の区画割り};
-use 区画の内容def::区画の内容;
 use 区画kinddef::区画Kind;
+use 区画の内容def::区画の内容;
 use 見出しの読み書きするバージョンdef::見出しへ書くバージョン;
 
 pub use 世界のファイルのreaderrordef::世界のファイルのreadError;
