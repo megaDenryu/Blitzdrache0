@@ -8,7 +8,7 @@
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
 | blitz_editor_view(クレート名) | エディター | blitz_editor_viewとは、ネイティブ版エディターの層4(エディター基盤の画面)を置き、blitz_display・sengen_egui・egui・blitz_design だけに依存するクレートのことである。日本語ではエディター基盤の画面のクレートと呼ぶ | `Cargo.toml`(ワークスペースの一覧)・`crates/blitz_editor_view/`・`xtask/src/conform/依存の白リスト/ledger.rs` | 層4はエディターの実行ファイルのクレートの中の部分木であり、名指してよい依存を字句の検査で守っていた。保存先を選ぶクレート rfd を層4だけに許す(判断19)には、Cargo の依存の白リストで層を分けられるクレートが要った。層3の `blitz_editor_core` と層6の `blitz_editor` に並べ、画面を持つ側を `_view` で表した。クレート名はCargoの制約でASCIIにする | o |  |
-| blitz_chunk_editing_view(クレート名) | エディター | blitz_chunk_editing_viewとは、チャンク編集の道具の画面(層5のうち画面を持つ側)を置き、道具のコアのファイルを地形の焼きと描画の形式への変換を通してレンダラーへ渡す処理(ファイルを絵へ変える処理)を持つクレートのことである。日本語ではチャンク編集の道具の画面のクレートと呼ぶ | `Cargo.toml`(ワークスペースの一覧)・`crates/blitz_chunk_editing_view/`・`xtask/src/conform/依存の白リスト/ledger.rs`・`_doc/設計/ネイティブ版エディター基盤.md`(判断17のクレート名の仮の案・判断18) | 判断18はファイルを絵へ変える処理を層5の道具の画面のクレートに置くと決めたが、そのクレートが無かった。名前は判断17の仮の案 `blitz_chunk_editing_view` のままにした。クレート名はCargoの制約でASCIIにする | o |  |
+| blitz_chunk_editing_view(クレート名) | エディター | blitz_chunk_editing_viewとは、チャンク編集の道具の画面(層5のうち画面を持つ側)を置き、道具のコアのファイルを地形のベイクと描画の形式への変換を通してレンダラーへ渡す処理(ファイルを絵へ変える処理)を持つクレートのことである。日本語ではチャンク編集の道具の画面のクレートと呼ぶ | `Cargo.toml`(ワークスペースの一覧)・`crates/blitz_chunk_editing_view/`・`xtask/src/conform/依存の白リスト/ledger.rs`・`_doc/設計/ネイティブ版エディター基盤.md`(判断17のクレート名の仮の案・判断18) | 判断18はファイルを絵へ変える処理を層5の道具の画面のクレートに置くと決めたが、そのクレートが無かった。名前は判断17の仮の案 `blitz_chunk_editing_view` のままにした。クレート名はCargoの制約でASCIIにする | o |  |
 
 
 ## 出典の節: 2026-10-28 エディターのWeb配信基盤の第2段(U3)

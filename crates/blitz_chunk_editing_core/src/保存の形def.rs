@@ -39,8 +39,8 @@ mod 散布の区画の内容def;
 mod 泥の被覆の区画の内容def;
 #[path = "保存の形def/見下ろし図の下書きの区画の内容def.rs"]
 mod 見下ろし図の下書きの区画の内容def;
-#[path = "保存の形def/見下ろし図の下書きの区画を読めない理由def.rs"]
-mod 見下ろし図の下書きの区画を読めない理由def;
+#[path = "保存の形def/見下ろし図の下書きの区画のreaderrordef.rs"]
+mod 見下ろし図の下書きの区画のreaderrordef;
 #[path = "保存の形def/見出しの読み書きするバージョンdef.rs"]
 mod 見出しの読み書きするバージョンdef;
 #[path = "保存の形def/詰めたバージョンdef.rs"]
@@ -61,7 +61,7 @@ pub use 世界のファイルのreaderrordef::世界のファイルのreadError;
 pub(crate) use 保存の形の読み取りdef::保存の形の読み取り;
 pub use 動物の区画のreaderrordef::動物の区画のreadError;
 pub use 建物の区画のreaderrordef::建物の区画のreadError;
-pub use 見下ろし図の下書きの区画を読めない理由def::見下ろし図の下書きの区画のreadError;
+pub use 見下ろし図の下書きの区画のreaderrordef::見下ろし図の下書きの区画のreadError;
 
 /// 世界のファイルの、点を除いた拡張子。
 pub(crate) const 世界のファイルの点を除いた拡張子: &str = "blitzchunk";

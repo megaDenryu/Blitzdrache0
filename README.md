@@ -33,7 +33,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_file` | ファイルの読み書きの基盤。パスの宣言の基底の型(ディレクトリ名・ファイル名・拡張子・相対と絶対のパス)と宣言のマクロ `パスの木!`、アトミック書き込み(同じディレクトリの一時ファイルへ書いてから改名する書き込み)と一時ファイルの接尾辞の正本。資産のコンパイラ・editor_server・エディター基盤のコア・blitz_engine・blitz_app が使う(参照: `_doc/設計/パスの宣言.md`) | unsafe禁止。依存ゼロ |
 | `crates/blitz_chunk_editing_core` | チャンク編集の道具のコア(ネイティブ版エディターの層5のうち画面を持たない側)の最小の縦切り。チャンク1つの高さ場の編集ファイル・盛る・削る・平す・水平にするの4つの押し当てと、押し当ての列を持つ造成Command・ドラッグ中の仮の地形・保存の形。チャンク座標を自分の型で持つ | unsafe禁止。blitz_design・blitz_editor_core・blitz_math・thiserror 以外に依存しない。blitz_engine と画面と描画を推移的にも知らない |
 | `crates/blitz_chunk_editing_export` | 編集中の世界のファイルを書き出すクレート(開発中のビルドだけが使う。エディターの feature `試遊` の下の依存)。チャンク編集の道具のコアの世界のファイルを、コンパイラのエディターの世界の材料の形へ変換し、再生のための書き出し先へ焼く。保存していない編集を含む世界を再生で遊ぶために使う。設計は `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の3.2 |
-| `crates/blitz_chunk_editing_view` | チャンク編集の道具の画面(ネイティブ版エディターの層5のうち画面を持つ側。クレート名は裁定待ちの語)。道具のコアのファイルを、地形の焼きと描画の形式への変換を通してレンダラーの描画束と描画項目の台帳へ載せるか差し替える(ファイルを絵へ変える処理。判断18)。あわせて筆の入力(カーソルが指す地面の点の求め方・筆の設定のパネル・筆のドラッグ・筆の範囲の輪)を持つ | unsafe禁止。blitz_chunk_editing_core・blitz_design・blitz_display・blitz_editor_core・blitz_editor_draw_bundle・blitz_editor_view・blitz_engine・blitz_math・blitz_render・blitz_scene_conversion・blitz_terrain_bake・sengen_egui・thiserror 以外に依存しない |
+| `crates/blitz_chunk_editing_view` | チャンク編集の道具の画面(ネイティブ版エディターの層5のうち画面を持つ側。クレート名は裁定待ちの語)。道具のコアのファイルを、地形のベイクと描画の形式への変換を通してレンダラーの描画束と描画項目の台帳へ載せるか差し替える(ファイルを絵へ変える処理。判断18)。あわせて筆の入力(カーソルが指す地面の点の求め方・筆の設定のパネル・筆のドラッグ・筆の範囲の輪)を持つ | unsafe禁止。blitz_chunk_editing_core・blitz_design・blitz_display・blitz_editor_core・blitz_editor_draw_bundle・blitz_editor_view・blitz_engine・blitz_math・blitz_render・blitz_scene_conversion・blitz_terrain_bake・sengen_egui・thiserror 以外に依存しない |
 | `crates/blitz_collision` | 形状の表現・幾何問い合わせ・詳細衝突計算・形状内の空間探索の数学 | unsafe禁止。blitz_mathとthiserror以外に依存しない |
 | `crates/blitz_design` | 共通設計語彙。Rust上の型が設計上何として解釈されるか(データの役割: 状態・コマンド・イベント・規則・解釈前の入力(生入力と中間入力)・観測。存在の分類: 値オブジェクト・エンティティ・エンティティ識別子。変更可能性: 不変エンティティ・可変エンティティ。関数境界の役割: 必須入力の束と任意の設定の束と評価の排他的な帰結)を宣言する設計解釈マーカーと射影・解釈の関数型 | unsafe禁止。依存ゼロ |
 | `crates/blitz_dev_build_record` | 開発中のビルドの記録のクレート。記録の形・記録のファイル名・ファイルの内容の識別値の計算・実際のファイルと記録の照らし合わせ・材料のソースルートのファイル(リポジトリの `assets` の絶対パスを1行で書いたファイル)の宣言と読み書きを1か所に持つ。`cargo xtask playtest-build` が記録と材料のソースルートのファイルを書き、読み込み器が記録を、エディターの再生の層の実装が材料のソースルートのファイルを読む(参照: `_doc/設計/エンジンのAPI/blitz_dev_build_recordのAPI.md`) | unsafe禁止。blitz_file 以外に依存しない。本番のビルドに入らない |
@@ -60,7 +60,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_shader_spirv` | ビルド時に `shaders/` の Slang を SPIR-V へコンパイルするビルドスクリプトと、そのバイト列。実行時の処理を持たない | unsafe禁止。依存ゼロ。blitz_renderを知らない |
 | `crates/blitz_sim` | 布・介入の数学とGPUバッファレイアウト | unsafe禁止。ashとblitz_renderに依存しない |
 | `crates/blitz_world_execution` | 世界実行のクレート。ゲームの世界を作って固定刻みで進め、描画への供給を答える。`世界実行`・`ゲームの規則` とその入出力の型・ゲーム状態の台帳・世界の形のポート・プレイヤーカメラの配線・時間の値の型と刻み数を決める機構・ゲーム操作の適用の方式を持つ。ホスト(blitz_app やエディター)から呼ばれる(参照: 同設計) | unsafe禁止。blitz_design・blitz_engine・blitz_game・blitz_math・blitz_render・thiserror 以外に依存しない。winit・egui・blitz_display・blitz_app・具体のゲームのクレートを知らない |
-| `crates/blitz_terrain_bake` | 地形の焼き(裁定待ちの語)。高さ格子と地表材質の重み格子から、詳細段つきの地面の描画対象と地表の面の問い合わせを作る。アセットコンパイラとエディターが同じ焼きの関数を呼ぶ | unsafe禁止。blitz_collision・blitz_engine・blitz_math・thiserror 以外に依存しない。ファイルも安定IDもアセットコンパイラのコンパイル係も知らない |
+| `crates/blitz_terrain_bake` | 地形のベイク(裁定待ちの語)。高さ格子と地表材質の重み格子から、詳細段つきの地面の描画対象と地表の面の問い合わせを作る。アセットコンパイラとエディターが同じ焼きの関数を呼ぶ | unsafe禁止。blitz_collision・blitz_engine・blitz_math・thiserror 以外に依存しない。ファイルも安定IDもアセットコンパイラのコンパイル係も知らない |
 
 ## ライブラリ採用方針
 
@@ -554,7 +554,7 @@ git-lfs-rclone-storage doctor   # 全項目が [OK] になれば導入は完了�
 - [blitz_ecsのAPI](_doc/設計/エンジンのAPI/blitz_ecsのAPI.md) — ゲーム世界の個体群の基盤のクレート `blitz_ecs` を使うゲームから見た、公開の API の振る舞いの約束(草案で、オーナー未承認)。実行時個体IDと生存台帳・格納先・問い合わせ・構造変更の予約と反映と取り消し・格納先の組のマクロを定める
 - [blitz_fileのAPI](_doc/設計/エンジンのAPI/blitz_fileのAPI.md) — ファイルの読み書きの基盤のクレート `blitz_file` を使う側から見た、公開の API の振る舞いの約束(草案で、オーナー未承認)。名前の検査・パスの木・ルートの作り方・ファイルの開き方・一時ファイル経由の書き込み・ディレクトリの中身のコピーを定める
 - [blitz_scene_conversionのAPI](_doc/設計/エンジンのAPI/blitz_scene_conversionのAPI.md) — 描画の形式への変換のクレート `blitz_scene_conversion` を使うゲームとエディターから見た、公開の API の振る舞いの約束(草案で、オーナー未承認)。束の描画入力・基準原点・材質スロット・プリミティブ描画項目の台帳を定める
-- [blitz_terrain_bakeのAPI](_doc/設計/エンジンのAPI/blitz_terrain_bakeのAPI.md) — 地形の焼きのクレート `blitz_terrain_bake` を使う資産のコンパイラとエディターから見た、公開の API の振る舞いの約束(草案で、オーナー未承認)。高さ格子と重み格子・詳細段の焼き・焼き直し・地表の高さの問い合わせ・地面の材質を定める
+- [blitz_terrain_bakeのAPI](_doc/設計/エンジンのAPI/blitz_terrain_bakeのAPI.md) — 地形のベイクのクレート `blitz_terrain_bake` を使う資産のコンパイラとエディターから見た、公開の API の振る舞いの約束(草案で、オーナー未承認)。高さ格子と重み格子・詳細段の焼き・焼き直し・地表の高さの問い合わせ・地面の材質を定める
 - [blitz_running_worldのAPI](_doc/設計/エンジンのAPI/blitz_running_worldのAPI.md) — 動いている世界のクレート `blitz_running_world` を使うウインドウを持つ側(今は `blitz_app`、試遊ではエディターの再生)から見た、公開の API の振る舞いの約束(公開の型・セッションの外の入口・1描画ごとの借り・終了時の観測)
 - [blitz_game_dll_loaderのAPI](_doc/設計/エンジンのAPI/blitz_game_dll_loaderのAPI.md) — 読み込み器 `blitz_game_dll_loader` を使うエディター(任務1b-3の再生の層)から見た、公開メソッド(読み込み・世界実行の生成・panic の本文をコピーして捨てる・外す)・照らし合わせ・DLL を外す順序・後始末の失敗の扱いの約束(草案で、オーナー未承認)
 - [blitz_game_hostのAPI](_doc/設計/エンジンのAPI/blitz_game_hostのAPI.md) — ゲームのホストの部品 `blitz_game_host` を使うエディターの再生とゲーム本体から見た、`ビルドの出力のパス` の公開の入口(実行ファイルディレクトリから求める実行時アセットディレクトリなど)の約束(草案で、オーナー未承認)
