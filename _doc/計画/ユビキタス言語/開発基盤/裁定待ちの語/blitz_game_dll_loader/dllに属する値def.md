@@ -16,4 +16,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 呼び出す・呼び出すmut・panicを本文で投げ直す | 開発基盤 | 呼び出す(可変で呼ぶものは呼び出すmut)とは、DLLに属する値を呼び、panic したら本文をエディター側の String へ写して panic の中身を DLL が残るうちに捨て、String だけを投げ直すメソッドのことである。panicを本文で投げ直すは、その写して捨てて投げ直す工程である。 | `crates/blitz_game_dll_loader/src/dllに属する値def.rs`・`crates/blitz_game_dll_loader/src/dllの世界実行def.rs` | 既存の try_呼び出す は panic を誤りの値に変えて返す。世界実行の入口のメソッドは誤りの型を変えられないため、panic のまま外へ出しつつ中身だけをエディター側の値に替える操作を、別の名前で区別する。 | x | 呼び出す・呼び出すmut・panicの本文を投げ直す |
+| 呼び出す・呼び出すmut・panicの本文を投げ直す | 開発基盤 | 呼び出す(可変で呼ぶものは呼び出すmut)とは、DLLに属する値を呼び、panic したら本文をエディター側の String へ写して panic の中身を DLL が残るうちに捨て、String だけを投げ直すメソッドのことである。panicの本文を投げ直すは、その写して捨てて投げ直す工程である。 | `crates/blitz_game_dll_loader/src/dllに属する値def.rs`・`crates/blitz_game_dll_loader/src/dllの世界実行def.rs` | 既存の try_呼び出す は panic を誤りの値に変えて返す。世界実行の入口のメソッドは誤りの型を変えられないため、panic のまま外へ出しつつ中身だけをエディター側の値に替える操作を、別の名前で区別する。 | o | |

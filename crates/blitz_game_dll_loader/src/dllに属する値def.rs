@@ -49,7 +49,7 @@ impl<T> DLLに属する値<T> {
     pub(crate) fn 呼び出す<U>(&self, 呼び出し: impl FnOnce(&T) -> U) -> U {
         match catch_unwind(AssertUnwindSafe(|| 呼び出し(self.値()))) {
             Ok(値) => 値,
-            Err(中身) => self.panicを本文で投げ直す(中身),
+            Err(中身) => self.panicの本文を投げ直す(中身),
         }
     }
 
@@ -57,7 +57,7 @@ impl<T> DLLに属する値<T> {
     pub(crate) fn 呼び出すmut<U>(&mut self, 呼び出し: impl FnOnce(&mut T) -> U) -> U {
         match catch_unwind(AssertUnwindSafe(|| 呼び出し(self.値mut()))) {
             Ok(値) => 値,
-            Err(中身) => self.panicを本文で投げ直す(中身),
+            Err(中身) => self.panicの本文を投げ直す(中身),
         }
     }
 
@@ -71,7 +71,7 @@ impl<T> DLLに属する値<T> {
     }
 
     // 中身を捨てる処理が panic したときは、本文の後始末が DLL を外せない状態にし、その誤りの文言を本文として投げる。
-    fn panicを本文で投げ直す(&self, 中身: Box<dyn Any + Send>) -> ! {
+    fn panicの本文を投げ直す(&self, 中身: Box<dyn Any + Send>) -> ! {
         let 本文 = panicの後始末::try_本文へコピーして捨てる(中身, &self.持ち主).unwrap_or_else(|後始末のエラー| 後始末のエラー.to_string());
         resume_unwind(Box::new(ゲームのpanicの本文::from文字列(本文)))
     }
@@ -82,7 +82,7 @@ impl<T> DLLに属する値<T> {
             Ok(()) => Ok(()),
             Err(中身) => {
                 self.持ち主.外さずに残す("ゲームの値の後始末が panic した");
-                let 本文 = panicの後始末::to所有する本文(中身.as_ref());
+                let 本文 = panicの後始末::to本文の文字列(中身.as_ref());
                 mem::forget(中身);
                 Err(ゲームのDLLの操作Error::後始末のpanic { 本文 })
             }
