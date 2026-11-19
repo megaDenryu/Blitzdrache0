@@ -45,10 +45,9 @@ impl 属性の集まり {
 
     // 属性を1つ置いた(同じ鍵があれば置き換えた)集まり。
     #[must_use]
-    pub(super) fn with置いた(&self, 鍵: 属性の鍵, 値: 属性の値の列) -> Self {
-        let mut map = self.map.clone();
-        map.insert(鍵, 値);
-        Self { map }
+    pub(super) fn with置いた(mut self, 鍵: 属性の鍵, 値: 属性の値の列) -> Self {
+        self.map.insert(鍵, 値);
+        self
     }
 
     // 選択の属性を、全部の領域から外した集まり。
