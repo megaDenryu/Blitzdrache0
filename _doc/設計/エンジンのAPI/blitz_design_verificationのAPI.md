@@ -146,7 +146,7 @@
 
 `原子命題::問う答え一覧` は関係の種類または付いているマーカーを、孤立命題では全設計関係を、振る舞いの原子では空の並びを返す。根拠: `crates/blitz_design_verification/src/命題が問う答え.rs:18`。
 
-`量化の対象集合::列挙が依る答え一覧` は全概念と種類による列挙では全答えを、マーカーによる列挙ではマーカーを、関係の主語ではその種類を返し、構造の列挙は該当する欠落があるとき全件を名乗らない。根拠: `crates/blitz_design_verification/src/命題が問う答え.rs:34`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:18`。
+`量化の対象集合::列挙が依存する答え一覧` は全概念と種類による列挙では全答えを、マーカーによる列挙ではマーカーを、関係の主語ではその種類を返し、構造の列挙は該当する欠落があるとき全件を名乗らない。根拠: `crates/blitz_design_verification/src/命題が問う答え.rs:34`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:18`。
 
 `命題::問う答え一覧` と `命題の集合::問う答え一覧` は原子と列挙の依存を合わせ、最初の出現順で重複を除く。根拠: `crates/blitz_design_verification/src/命題が問う答え.rs:46`。
 
