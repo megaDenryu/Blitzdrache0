@@ -1,6 +1,6 @@
 import { DivC } from 'sengen-ui'
 import type { ブロックの表示用の素データ, 章の表示用の素データ, 登場人物の表示用の素データ } from '../../../生成/物語編集.ts'
-import type { 入力位置の求め } from '../操作/index.ts'
+import type { 入力位置の移動先 } from '../操作/index.ts'
 import type { 物語編集のページの状態 } from '../ページの状態/index.ts'
 import { type ブロックの項目, ブロックの項目を作る } from './ブロック/ブロックの項目.ts'
 import type { 本文の操作係 } from './本文の操作係.ts'
@@ -29,7 +29,7 @@ export class ブロックの並び extends DivC {
     }
 
     // ブロックが無い(物語帳に無い・選んでいない章にある)か、入力欄を持たない(場面区切り)ときは、何もしない。
-    入力位置を移す(求め: 入力位置の求め): void {
+    入力位置を移す(求め: 入力位置の移動先): void {
         const 項目 = this.表.get(求め.ブロック)
         if (項目 !== undefined && 項目.種類 !== '場面区切り') 項目.部品.入力位置を置く(求め.位置)
     }

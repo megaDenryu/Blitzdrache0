@@ -1,7 +1,7 @@
 import { div, DivC } from 'sengen-ui'
 import { 押せるボタン } from '../../../シェル/道具のページの契約/index.ts'
 import type { 物語帳の表示用の素データ } from '../../../生成/物語編集.ts'
-import type { 入力位置の求め } from '../操作/index.ts'
+import type { 入力位置の移動先 } from '../操作/index.ts'
 import type { 物語編集のページの状態 } from '../ページの状態/index.ts'
 import { ブロックの並び } from './ブロックの並び.ts'
 import { 宛先の無くなった下書きの通知欄 } from './宛先の無くなった下書きの通知欄.ts'
@@ -34,7 +34,7 @@ export class 本文 extends DivC {
         if (章 !== undefined) this.並び.映す(章, 帳.登場人物list)
     }
 
-    入力位置を移す(求め: 入力位置の求め): void {
+    入力位置を移す(求め: 入力位置の移動先): void {
         this.並び.入力位置を移す(求め)
     }
 }

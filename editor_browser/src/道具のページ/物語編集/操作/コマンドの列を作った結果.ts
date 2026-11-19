@@ -1,5 +1,5 @@
 import type { 物語帳のコマンドの素データ } from '../../../生成/物語編集.ts'
-import type { 入力位置の求め } from './入力位置の求め.ts'
+import type { 入力位置の移動先 } from './入力位置の移動先.ts'
 import type { 文字の欄の宛先 } from './文字の欄の宛先.ts'
 
 // 宛先と文とは、文字の欄1つと、その欄へ送る(または物語帳がすでに持つ)文の組のことである。
@@ -11,7 +11,7 @@ export interface 宛先と文 {
 // 適用後の変化とは、コマンドの列が適用されたときだけ、ページの状態に起こす変化のことである。
 // 章の選び直しは、足した章へ移ることと、消した章の代わりへ移ることの2つである。
 export interface 適用後の変化 {
-    readonly 入力位置の求め: 入力位置の求め | undefined
+    readonly 入力位置の移動先: 入力位置の移動先 | undefined
     readonly 章の選び直し: 章の選び直し | undefined
 }
 
@@ -49,4 +49,4 @@ export type コマンドの列を作った結果 =
 
 export const 送らない: コマンドの列を作った結果 = { 種類: '送らない', 帳と同じ文: [] }
 
-export const 変化なし: 適用後の変化 = { 入力位置の求め: undefined, 章の選び直し: undefined }
+export const 変化なし: 適用後の変化 = { 入力位置の移動先: undefined, 章の選び直し: undefined }

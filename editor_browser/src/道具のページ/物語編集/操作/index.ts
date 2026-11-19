@@ -1,4 +1,4 @@
-export type { 入力位置の求め } from './入力位置の求め.ts'
+export type { 入力位置の移動先 } from './入力位置の移動先.ts'
 export type { 下書きの中身, 下書きの読み手 } from './下書きの中身.ts'
 export type { 送る要求 } from './送る要求.ts'
 export type { 物語編集の操作 } from './物語編集の操作.ts'
