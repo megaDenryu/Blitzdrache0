@@ -4,4 +4,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 再生の選択肢List・try_from項目list・項目list | ゲーム実行 | 再生の選択肢Listとは、名前の重ならない1つ以上の項目を順序付きで所有する値のことである。try_from項目listは空と名前の重複を断り、項目listは項目のスライスを貸す。 | `crates/blitz_world_execution/src/再生の選択肢listdef.rs` | 境目で項目、名前、Listを区別し、選択前も選択後も同じ名前の型を使うためである。 | x | 変えない |
+| 再生の選択肢List・try_from項目list・項目list | ゲーム実行 | 再生の選択肢Listとは、名前の重ならない1つ以上の項目を順序付きで所有する値のことである。try_from項目listは空と名前の重複を断り、項目listは項目のスライスを貸す。 | `crates/blitz_world_execution/src/再生の選択肢listdef.rs` | 境目で項目、名前、Listを区別し、選択前も選択後も同じ名前の型を使うためである。 | o |  |
