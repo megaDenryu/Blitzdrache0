@@ -7,7 +7,7 @@ use blitz_render::ウィンドウ寸法;
 
 /// GPUへ反映する前のUI描画データ、画像の更新、OSへの出力、図形の分割に使った点あたり画素数、形が画素を描いた論理座標の矩形(計算しない変換器では無い)、再描画の要求、最後の画面の応答。
 // OSへの出力はUI描画の入力と変換がウィンドウへ反映するために取り出し、UIテクスチャの更新はアプリのウインドウがレンダラーへ反映するために取り出す。
-pub struct UI描画の変換の成果<操作> {
+pub struct UI描画の変換結果<操作> {
     pub(super) osへの出力: egui::PlatformOutput,
     pub(super) メインのウインドウへの命令list: Vec<egui::ViewportCommand>,
     pub(super) メインでないビューポートへの命令: egui::ViewportIdMap<Vec<egui::ViewportCommand>>, // 命令の無いビューポートは入れない
@@ -19,7 +19,7 @@ pub struct UI描画の変換の成果<操作> {
     pub(super) 画面の応答: 画面の応答<操作>,
 }
 
-impl<操作> UI描画の変換の成果<操作> {
+impl<操作> UI描画の変換結果<操作> {
     // OS を持つ層が命令を当てるために取り出す。固定入力の変換では OS を持たず、成果に命令を残す。
     pub(super) fn takeメインのウインドウへの命令list(&mut self) -> Vec<egui::ViewportCommand> {
         std::mem::take(&mut self.メインのウインドウへの命令list)

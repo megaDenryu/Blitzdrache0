@@ -6,7 +6,7 @@
 //! UIを描いた範囲は、作るときに計算すると決めた変換器だけが、テッセレーションへ渡す前の形から計算する(`UIを描いた範囲の計算の有無`)。
 
 use super::super::{再描画の要求, 画面の応答, 画面の描画Error};
-use super::ui描画の変換の成果def::UI描画の変換の成果;
+use super::ui描画の変換の成果def::UI描画の変換結果;
 use super::テクスチャミラーdef::テクスチャミラー;
 use super::図形listの描画データへの変換;
 use super::{UIを描いた範囲の計算の有無, 実行のテクスチャの差分, 点あたり画素数};
@@ -37,7 +37,7 @@ impl UI描画の変換器 {
     }
 
     /// 固定入力でも本番の入力でも同じ変換を行い、失敗時も最後の画面の応答を返す。前の変換の成果のメッシュは、次の変換の更新を反映する前に描き終えるか捨てる。egui が解放を知らせた画像の削除は、その変換の次の変換の更新の先頭に出るためである。
-    pub fn try_画面を描いて変換する<画面: UIを描く画面 + ?Sized>(&mut self, 画面: &mut 画面, 入力: egui::RawInput) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
+    pub fn try_画面を描いて変換する<画面: UIを描く画面 + ?Sized>(&mut self, 画面: &mut 画面, 入力: egui::RawInput) -> Result<UI描画の変換結果<画面::操作>, 画面の描画Error<画面::操作>> {
         self.try_入れ子の差分と画面を描いて変換する(画面, 入力, Vec::new)
     }
 
@@ -47,7 +47,7 @@ impl UI描画の変換器 {
         画面: &mut 画面,
         入力: egui::RawInput,
         take入れ子の差分: impl FnOnce() -> Vec<実行のテクスチャの差分>,
-    ) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
+    ) -> Result<UI描画の変換結果<画面::操作>, 画面の描画Error<画面::操作>> {
         let mut 応答 = None;
         let mut 出力 = self.コンテキスト.run(入力, |コンテキスト| 応答 = Some(画面.render_ui(コンテキスト)));
         // egui::Context::runは少なくとも1回画面を実行する。各回の操作を連結すると同じ設定を重複適用するため、最後の応答だけを残す。
@@ -73,7 +73,7 @@ impl UI描画の変換器 {
         };
         let uiを描いた矩形list = self.uiを描いた範囲の計算.calc図形が描く範囲(&出力.shapes);
         let ui描画データ = self.図形を描画データにする(出力.shapes, 倍率);
-        Ok(UI描画の変換の成果 {
+        Ok(UI描画の変換結果 {
             osへの出力: 出力.platform_output,
             メインのウインドウへの命令list,
             メインでないビューポートへの命令,

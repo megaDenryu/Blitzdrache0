@@ -61,7 +61,7 @@ pub use uiテクスチャの更新def::UIテクスチャの更新;
 pub use uiテクスチャの更新の生成errordef::UIテクスチャの更新の生成Error;
 pub use ui入力の扱いdef::UI入力の扱い;
 pub(super) use ui描画の入力と変換def::UI描画の入力と変換;
-pub use ui描画の変換の成果def::UI描画の変換の成果;
+pub use ui描画の変換の成果def::UI描画の変換結果;
 pub use ui描画の変換器def::{UIを描く画面, UI描画の変換器};
 pub use 再描画の要求def::再描画の要求;
 pub(in crate::アプリのウインドウdef) use 実行のテクスチャの差分def::実行のテクスチャの差分;

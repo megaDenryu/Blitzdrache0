@@ -2,7 +2,7 @@
 //! メインでないビューポートの入れ子の実行は画面の描画の途中で起きるため、その実行が出したテクスチャの差分は、メインのウインドウの実行の差分より先に変換する。
 //! メインのウインドウ宛ての命令は、そのウインドウとメインの情報へ当てる。スクリーンショットと切り取り・コピー・貼り付けの求めは、受け取る先が無いため捨てる。Close はメインの情報にイベントを積み、次の入力へ渡す。
 
-use super::{UIを描く画面, UIを描いた範囲の計算の有無, UIイベントの応答, UI入力の扱い, UI描画の変換の成果, UI描画の変換器};
+use super::{UIを描く画面, UIを描いた範囲の計算の有無, UIイベントの応答, UI入力の扱い, UI描画の変換結果, UI描画の変換器};
 use std::cell::RefCell;
 use std::sync::Arc;
 use winit::event::WindowEvent;
@@ -55,7 +55,7 @@ impl UI描画の入力と変換 {
         &mut self,
         画面: &mut 画面,
         表: &RefCell<メインでないビューポートの表>,
-    ) -> Result<UI描画の変換の成果<画面::操作>, 画面の描画Error<画面::操作>> {
+    ) -> Result<UI描画の変換結果<画面::操作>, 画面の描画Error<画面::操作>> {
         egui_winit::update_viewport_info(&mut self.メインの情報, self.winit統合.egui_ctx(), &self.ウィンドウ, false);
         let mut 入力 = self.winit統合.take_egui_input(&self.ウィンドウ);
         入力.viewports = 表.borrow_mut().メインの情報を受けて全部の情報を返す(self.メインの情報.clone());
