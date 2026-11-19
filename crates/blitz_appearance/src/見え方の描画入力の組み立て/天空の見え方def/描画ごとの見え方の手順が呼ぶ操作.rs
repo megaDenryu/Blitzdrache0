@@ -7,7 +7,7 @@
 use super::super::フレームの見え方の描画入力;
 use super::{天空の見え方, 描画ごとの見え方の手順の世代};
 
-use crate::{太陽天頂区間の上書き, ベイク判定, 焼き上げ入力の組, 確定待ちの焼き上げ判断, 空中遠近を組む視点, 露出倍率, 露出倍率Error};
+use crate::{ベイク判定, 太陽天頂区間の上書き, 焼き上げ入力の組, 確定待ちの焼き上げ判断, 空中遠近を組む視点, 露出倍率, 露出倍率Error};
 use blitz_engine::sky::空中遠近キー;
 use blitz_engine::time::世界時刻;
 use blitz_math::秒;

@@ -14,6 +14,12 @@ mod aerial_distance_record;
 mod clock;
 #[path = "時刻と天空と大気/thinning.rs"]
 mod thinning;
+#[path = "時刻と天空と大気/ベイク判定def.rs"]
+mod ベイク判定def;
+#[path = "時刻と天空と大気/ベイク判定の世代def.rs"]
+mod ベイク判定の世代def;
+#[path = "時刻と天空と大気/ベイク判定の発行元def.rs"]
+mod ベイク判定の発行元def;
 #[path = "時刻と天空と大気/大気の物理定数と散乱媒体def.rs"]
 mod 大気の物理定数と散乱媒体def;
 #[path = "時刻と天空と大気/大気入力の材料def.rs"]
@@ -35,12 +41,6 @@ mod 太陽天頂区間の上書きdef;
 mod 太陽天頂区間の記録def;
 #[path = "時刻と天空と大気/時刻と天空と大気def.rs"]
 mod 時刻と天空と大気def;
-#[path = "時刻と天空と大気/ベイク判定def.rs"]
-mod ベイク判定def;
-#[path = "時刻と天空と大気/ベイク判定の世代def.rs"]
-mod ベイク判定の世代def;
-#[path = "時刻と天空と大気/ベイク判定の発行元def.rs"]
-mod ベイク判定の発行元def;
 #[cfg(test)]
 #[path = "時刻と天空と大気/焼き上げの判断の世代tests.rs"]
 mod 焼き上げの判断の世代tests;
@@ -77,17 +77,17 @@ mod 遠方環境入力の材料def;
 mod 遠方環境更新判定def;
 
 pub use aerial_distance_record::空中遠近の最遠距離の記録;
+pub use ベイク判定def::ベイク判定;
 pub use 太陽天頂区間の上書きdef::太陽天頂区間の上書き;
 pub use 太陽天頂区間の記録def::太陽天頂区間の記録;
-pub use ベイク判定def::ベイク判定;
 pub use 空の再現条件def::空の再現条件;
 pub use 自動露出の経過秒の進め方def::自動露出の経過秒の進め方;
 pub use 遠方環境の鍵の記録def::遠方環境の鍵の記録;
 pub use 遠方環境更新判定def::遠方環境更新判定;
 
+pub(crate) use ベイク判定の発行元def::ベイク判定の発行元;
 pub(crate) use 天空の時刻と照明def::天空の時刻と照明;
 pub(crate) use 天空の見え方の構成def::天空の見え方の構成;
-pub(crate) use ベイク判定の発行元def::ベイク判定の発行元;
 pub(crate) use 焼き上げ入力の組def::焼き上げ入力の組;
 pub(crate) use 確定待ちの焼き上げ判断def::確定待ちの焼き上げ判断;
 pub(crate) use 空中遠近を組む視点def::空中遠近を組む視点;

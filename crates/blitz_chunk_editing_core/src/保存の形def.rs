@@ -37,10 +37,10 @@ mod 建物の区画の内容def;
 mod 散布の区画の内容def;
 #[path = "保存の形def/泥の被覆の区画の内容def.rs"]
 mod 泥の被覆の区画の内容def;
-#[path = "保存の形def/見下ろし図の下書きの区画の内容def.rs"]
-mod 見下ろし図の下書きの区画の内容def;
 #[path = "保存の形def/見下ろし図の下書きの区画のreaderrordef.rs"]
 mod 見下ろし図の下書きの区画のreaderrordef;
+#[path = "保存の形def/見下ろし図の下書きの区画の内容def.rs"]
+mod 見下ろし図の下書きの区画の内容def;
 #[path = "保存の形def/見出しの読み書きするバージョンdef.rs"]
 mod 見出しの読み書きするバージョンdef;
 #[path = "保存の形def/詰めたバージョンdef.rs"]
