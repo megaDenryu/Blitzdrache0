@@ -6,8 +6,8 @@
 
 #[path = "部分の書き換え/即時の転送.rs"]
 mod 即時の転送;
-#[path = "部分の書き換え/待っている部分の書き換えdef.rs"]
-mod 待っている部分の書き換えdef;
+#[path = "部分の書き換え/転送待ちの一部の書き換えdef.rs"]
+mod 転送待ちの一部の書き換えdef;
 #[path = "部分の書き換え/部分の書き換えの待ち行列def.rs"]
 mod 部分の書き換えの待ち行列def;
 #[path = "部分の書き換え/一部の書き換えの書き込み元def.rs"]
@@ -20,8 +20,8 @@ mod 部分の転送のバリア;
 mod 部分の転送のパスdef;
 
 pub(crate) use 即時の転送::try_書き換えの並びをその場で写す;
-pub(crate) use 待っている部分の書き換えdef::待っている部分の書き換え;
+pub(crate) use 転送待ちの一部の書き換えdef::転送待ちの一部の書き換え;
 pub(crate) use 部分の書き換えの待ち行列def::部分の書き換えを受けた結果;
 pub(crate) use 一部の書き換えの書き込み元def::一部の書き換えの書き込み元;
-pub(crate) use 部分の転送def::UIテクスチャの部分の転送;
-pub(crate) use 部分の転送のパスdef::uiテクスチャの部分の転送を積む;
+pub(crate) use 部分の転送def::UIテクスチャの部分転送;
+pub(crate) use 部分の転送のパスdef::uiテクスチャの部分転送を積む;
