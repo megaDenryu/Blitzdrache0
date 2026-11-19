@@ -9,7 +9,7 @@ use winit::event::{ElementState, WindowEvent};
 
 use super::受け取りの前から押していたキーを放させる::try_受け取りの前から押していたキーを放させる;
 use super::欄の中で押しているボタンdef::欄の中で押しているボタンList;
-use super::{受け取りの振り分けの答えResult, 振り分ける出来事, 直前に見たカーソルと修飾キー};
+use super::{受け取りの振り分けResult, 振り分ける出来事, 直前に見たカーソルと修飾キー};
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::再生の層def::再生の層が借りるもの;
 
@@ -18,7 +18,7 @@ pub(super) enum 受け取りを始めるか {
     始めない,
     始めた {
         欄の中で押しているボタンlist: 欄の中で押しているボタンList,
-        答え: 受け取りの振り分けの答えResult,
+        答え: 受け取りの振り分けResult,
     },
 }
 

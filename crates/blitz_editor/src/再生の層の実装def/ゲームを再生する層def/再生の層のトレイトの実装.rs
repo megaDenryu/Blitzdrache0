@@ -12,7 +12,7 @@ use blitz_editor_view::{ゲームビューの欄へ重ねるもの, 再生の操
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
-use super::super::ゲームへの入力の受け取りの状態def::受け取りの振り分けの答えResult;
+use super::super::ゲームへの入力の受け取りの状態def::受け取りの振り分けResult;
 use super::super::再生の層のお知らせ;
 use super::super::再生の層のお知らせ::{ゲームが止まったことを知らせる, 動いている世界の失敗でゲームが止まったことを知らせる};
 use super::super::再生中の状態def::ゲームのフレームの結末;
@@ -106,7 +106,7 @@ impl 再生の層 for ゲームを再生する層 {
             return Ok(出来事の振り分けResult::エディターへ渡す);
         };
         let 答え = 中.try_出来事を振り分ける(ウインドウ, 出来事, 欄, 借りるもの)?;
-        if 答え == 受け取りの振り分けの答えResult::再生を止める求め {
+        if 答え == 受け取りの振り分けResult::再生を止める求め {
             self.止めて知らせる(借りるもの, 今);
         }
         Ok(答え.to出来事の振り分け())
