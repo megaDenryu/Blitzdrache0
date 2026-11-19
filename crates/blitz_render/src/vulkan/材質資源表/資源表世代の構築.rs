@@ -13,7 +13,7 @@ mod 世代の完成の確認;
 use crate::error::レンダラーError;
 
 use super::capacity::テクスチャ表レイアウト容量;
-use super::fallback_usage::共通の既定テクスチャの用途;
+use super::fallback_usage::正準の既定テクスチャの用途;
 use super::generation::{世代の中身, 資源表世代};
 use super::packer;
 use super::supplier::常駐テクスチャ供給元;
@@ -27,7 +27,7 @@ type 構築結果<供給元> = Result<資源表世代<<供給元 as 常駐テク
 pub(crate) fn try_資源表世代を構築する<供給元: 常駐テクスチャ供給元>(
     供給元: &mut 供給元, 世代id: 資源表世代ID, レイアウト容量: テクスチャ表レイアウト容量, 材質一覧: &[梱包対象材質<'_>]
 ) -> 構築結果<供給元> {
-    let 正準の既定テクスチャの枚数 = u32::try_from(共通の既定テクスチャの用途::全用途.len()).unwrap_or_else(|_| panic!("共通の既定テクスチャの用途数がu32に収まらない"));
+    let 正準の既定テクスチャの枚数 = u32::try_from(正準の既定テクスチャの用途::全用途.len()).unwrap_or_else(|_| panic!("正準の既定テクスチャの用途数がu32に収まらない"));
     let 必要枚数 = 必要枚数を数える(材質一覧, 正準の既定テクスチャの枚数);
     let 常駐枚数 = 世代の常駐枚数::try_確かめる(必要枚数, レイアウト容量)?;
 
