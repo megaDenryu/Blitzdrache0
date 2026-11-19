@@ -13,7 +13,7 @@ pub(crate) struct 操作の固定の表記 {
 impl M不変Data for 操作の固定の表記 {}
 impl MValueObject for 操作の固定の表記 {}
 impl 操作の固定の表記 {
-    pub(crate) fn 宣言から読む(宣言: &エディターの操作の宣言) -> Option<&'static Self> {
+    pub(crate) fn find宣言の表記(宣言: &エディターの操作の宣言) -> Option<&'static Self> {
         // 宣言は変わらないため、表示の値も全画面で共有し、一度だけ組み立てる。
         static 全部の表記: OnceLock<Vec<操作の固定の表記>> = OnceLock::new();
         全部の表記.get_or_init(|| エディターの操作の一覧.iter().map(Self::from宣言).collect()).iter().find(|表記| 表記.宣言に合うか(宣言))

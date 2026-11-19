@@ -4,9 +4,9 @@ use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{ノード, ボタン, 付け足せる};
 use std::borrow::Cow;
 
-/// 道具のボタンの説明とは、棚とインスペクターの操作の、ボタンの名前と説明を選ぶ値のことである。
+/// 道具のボタンの宣言とは、棚とインスペクターの操作の、ボタンの名前と説明を選ぶ値のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 道具のボタンの説明 {
+pub enum 道具のボタンの宣言 {
     /// 選んだ建物の基礎を平らにする。
     基礎の平坦化,
     /// 選んだ建物を地面へ付ける。
@@ -40,10 +40,10 @@ pub enum 道具のボタンの説明 {
     /// 選んだ粗マスの塗りを外す。
     粗マスの塗りの削除,
 }
-impl M不変Data for 道具のボタンの説明 {}
-impl MValueObject for 道具のボタンの説明 {}
+impl M不変Data for 道具のボタンの宣言 {}
+impl MValueObject for 道具のボタンの宣言 {}
 
-impl 道具のボタンの説明 {
+impl 道具のボタンの宣言 {
     /// 一覧に宣言した全部の道具のボタン。
     pub const 全部: [Self; 16] = [
         Self::基礎の平坦化,

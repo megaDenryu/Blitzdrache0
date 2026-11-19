@@ -59,14 +59,14 @@ impl エディターの操作の宣言 {
     }
     /// 全部のショートカットを表記し、複数ならスラッシュで区切る。
     pub fn ショートカットの表記(&self) -> Cow<'static, str> {
-        match 操作の固定の表記::宣言から読む(self) {
+        match 操作の固定の表記::find宣言の表記(self) {
             Some(表記) => Cow::Borrowed(表記.ショートカットの表記()),
             None => Cow::Owned(self.ショートカット.iterショートカットキー().map(|キー| キー.表記()).collect::<Vec<_>>().join(" / ")),
         }
     }
     /// 操作の説明にショートカットを添える。ショートカットが無ければ説明だけを返す。
     pub fn ボタンの説明(&self, 道具: &impl 道具のパネル) -> Cow<'static, str> {
-        if let Some(説明) = 操作の固定の表記::宣言から読む(self).and_then(操作の固定の表記::ボタンの説明) {
+        if let Some(説明) = 操作の固定の表記::find宣言の表記(self).and_then(操作の固定の表記::ボタンの説明) {
             return Cow::Borrowed(説明);
         }
         let 説明 = self.文言.説明(道具);
