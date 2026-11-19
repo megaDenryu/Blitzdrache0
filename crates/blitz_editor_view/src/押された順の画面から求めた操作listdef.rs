@@ -11,9 +11,9 @@
 use egui::Key;
 
 use crate::{エディターの操作の宣言List, 再生の有無, 履歴の操作, 文字の入力の状態, 画面から求めた操作, 編集の受け付け};
-#[path = "押された順の画面から求めた操作listdef/照合した結果def.rs"]
-mod 照合した結果def;
-use 照合した結果def::照合Result;
+#[path = "押された順の画面から求めた操作listdef/照合resultdef.rs"]
+mod 照合resultdef;
+use 照合resultdef::照合Result;
 
 /// 押された順の画面から求めた操作Listとは、まだ呼び出し側へ渡していない画面から求めた操作の押された順の並びと、直前の描画の文字の入力の状態の組のことである。
 pub(crate) struct 押された順の画面から求めた操作List {

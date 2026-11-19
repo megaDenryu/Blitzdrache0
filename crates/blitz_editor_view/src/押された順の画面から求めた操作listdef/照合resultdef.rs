@@ -1,4 +1,4 @@
-//! 照合した結果: 1つのキーを操作にするか、部品へ届けず消すか、そのまま入力へ残すか。
+//! 照合Result: 1つのキーを操作にするか、部品へ届けず消すか、そのまま入力へ残すか。
 use crate::画面から求めた操作;
 use blitz_design::{MResult, MValueObject, M不変Data};
 
