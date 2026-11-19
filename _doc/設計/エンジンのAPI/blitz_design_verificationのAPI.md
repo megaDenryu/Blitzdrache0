@@ -134,9 +134,9 @@
 
 `構造の検証器::new` はグラフを借り、渡された欠落にグラフの端点の欠落を加え、`check命題` は共通の結合の評価を使う。根拠: `crates/blitz_design_verification/src/verifier/構造の検証.rs:34`、`crates/blitz_design_verification/src/verifier/構造の検証.rs:67`。
 
-構造の検証は表の前6型の原子を扱い、振る舞いの原子を未決定にし、未割り当ての変数・定義をたどれない識別用情報・グラフに無い概念への問いも未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:30`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを求める.rs:20`。
+構造の検証は表の前6型の原子を扱い、振る舞いの原子を未決定にし、未割り当ての変数・定義をたどれない識別用情報・グラフに無い概念への問いも未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:30`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを探す.rs:20`。
 
-マーカーの問いは、主語が型でない場合、名前が設計解釈マーカーでない場合、名前が複数のマーカーに当たる場合を未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:71`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを求める.rs:40`。
+マーカーの問いは、主語が型でない場合、名前が設計解釈マーカーでない場合、名前が複数のマーカーに当たる場合を未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:71`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを探す.rs:40`。
 
 構造の検証は、見つかったエッジやマーカーをそのまま証拠に使い、不在に由来する結果だけを、問う答えを持つ相方や、その答えを弱める欠落があるとき未決定にする。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:59`、`crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い.rs:116`。
 
@@ -269,7 +269,7 @@
 
 ### 判断4. 同じ名前のマーカーが複数あると原子と列挙で扱いが違う
 
-現在の原子の評価はマーカー名が複数候補なら未決定にする一方、マーカーによる列挙は名前が一致するマーカーを持つ概念を集める。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを求める.rs:40`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:52`、`crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:91`。
+現在の原子の評価はマーカー名が複数候補なら未決定にする一方、マーカーによる列挙は名前が一致するマーカーを持つ概念を集める。根拠: `crates/blitz_design_verification/src/verifier/構造の検証/原子命題の問い/項とマーカー名からノードを探す.rs:40`、`crates/blitz_design_verification/src/verifier/構造の検証/量化の対象集合の列挙.rs:52`、`crates/blitz_design_verification/src/各型に付いているマーカーの一覧def.rs:91`。
 問題は、同じ名前の問いの一意性の扱いが揃わないことであり、推奨は、マーカーを識別用情報で指定するか、列挙にも一意性の検査を加えることである。根拠: `crates/blitz_design_verification/src/量化の語彙.rs:22`、`crates/blitz_design_verification/src/原子命題def/マーカー保有命題def.rs:12`。
 
 ### 判断5. Arc 以外の包みは別モジュールの同名型も剥がす
