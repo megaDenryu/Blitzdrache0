@@ -10,7 +10,7 @@
 
 use ash::vk;
 
-use super::environment::フレームの記録の実行環境;
+use super::environment::フレームのGPU命令を積む実行環境;
 use crate::error::レンダラーError;
 use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::パス別gpu計測::{self, パスのクエリの割り当て, 積み始めに書く計測のクエリ};
@@ -20,14 +20,14 @@ use crate::vulkan::パス別gpu計測::{self, パスのクエリの割り当て,
 /// `パスのクエリの割り当て`は積み始めでプールのパスのクエリをリセットして作り、パス前後の書き込みはグラフの実行が行う。
 #[must_use]
 pub(crate) struct フレームのGPU命令を積むコマンドバッファ<'環境> {
-    環境: &'環境 フレームの記録の実行環境,
+    環境: &'環境 フレームのGPU命令を積む実行環境,
     command_buffer: vk::CommandBuffer,
     パスのクエリの割り当て: Option<パスのクエリの割り当て>, // パス別GPU計測が有効なフレームだけ`Some`
     フレームのgpu時間のプール: Option<vk::QueryPool>,       // フレームのGPU時間の記録を始めた実行のフレームだけ`Some`。閉じる直前に終わりを書く
 }
 
 impl<'環境> フレームのGPU命令を積むコマンドバッファ<'環境> {
-    pub(super) fn try_積み始める(環境: &'環境 フレームの記録の実行環境, command_buffer: vk::CommandBuffer, 計測のクエリ: Option<積み始めに書く計測のクエリ>) -> Result<Self, レンダラーError> {
+    pub(super) fn try_積み始める(環境: &'環境 フレームのGPU命令を積む実行環境, command_buffer: vk::CommandBuffer, 計測のクエリ: Option<積み始めに書く計測のクエリ>) -> Result<Self, レンダラーError> {
         let begin_info = vk::CommandBufferBeginInfo::default().flags(vk::CommandBufferUsageFlags::ONE_TIME_SUBMIT);
         // 安全性: command_bufferはRESET_COMMAND_BUFFERフラグ付きプール由来で、
         // ここでの開始が暗黙的に前回積んだ命令をリセットする。
@@ -76,7 +76,7 @@ impl<'環境> フレームのGPU命令を積むコマンドバッファ<'環境>
         self.command_buffer
     }
 
-    pub(super) fn 環境(&self) -> &'環境 フレームの記録の実行環境 {
+    pub(super) fn 環境(&self) -> &'環境 フレームのGPU命令を積む実行環境 {
         self.環境
     }
 

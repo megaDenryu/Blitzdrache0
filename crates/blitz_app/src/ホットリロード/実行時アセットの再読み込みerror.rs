@@ -1,7 +1,7 @@
-//! 公開済みの実行時アセット一式を読み直す境界で起こる失敗。
+//! 公開済みの実行時アセットを読み直す境界で起こる失敗。
 
 #[derive(Debug, thiserror::Error)]
-pub(crate) enum 実行時アセット一式の再読込エラー {
+pub(crate) enum 実行時アセットの再読込Error {
     #[error("実行時カタログを読み直せなかった: {0}")]
     カタログ(#[from] blitz_engine::実行時カタログのreadError),
     #[error("実行時チャンク目録を読み直せなかった: {0}")]

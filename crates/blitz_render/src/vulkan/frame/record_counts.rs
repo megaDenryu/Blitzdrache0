@@ -6,13 +6,13 @@
 //! 参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「段階導入」の段6
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct 記録側の計数 {
+pub struct 積む側の計数 {
     描画数: u32,
     パイプライン切替: u32,
     材質切替: u32,
 }
 
-impl 記録側の計数 {
+impl 積む側の計数 {
     pub(crate) const fn new(描画数: u32, パイプライン切替: u32, 材質切替: u32) -> Self {
         Self {
             描画数, パイプライン切替, 材質切替

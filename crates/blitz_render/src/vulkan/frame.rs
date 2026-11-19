@@ -63,12 +63,12 @@ pub(crate) mod 描画コマンド;
 pub(crate) use crate::vulkan::descriptor::共有セット束縛;
 pub(crate) use acquire::取得結果;
 pub(crate) use dispatch::{任意描画入力, 描画対象入力};
-pub(crate) use environment::フレームの記録の実行環境;
-pub(crate) use images::{HDR中間画像と光のにじみ画像, フレームへ貸す中間画像, フレーム画像一式, 光のにじみ画像, 画像とビュー};
+pub(crate) use environment::フレームのGPU命令を積む実行環境;
+pub(crate) use images::{HDR中間画像と光のにじみ画像, フレームへ貸す中間画像, フレーム画像の組, 光のにじみ画像, 画像とビュー};
 pub(crate) use record::{
     UIだけのフレームの命令を積む材料, ウインドウに置いた視点の命令を積む材料, ウインドウの命令を積む材料, フレームの命令を積む材料, 残しておいた絵の複写の材料, 視点の命令を積む材料, 記録の実績
 };
-pub use record_counts::記録側の計数;
+pub use record_counts::積む側の計数;
 pub(crate) use record_metrics::記録の計器;
 pub(crate) use session::フレームのGPU命令を積むコマンドバッファ;
 pub(crate) use types::{ジオメトリ入力, スキニング描画入力, 描画方式, 粒子描画入力};
