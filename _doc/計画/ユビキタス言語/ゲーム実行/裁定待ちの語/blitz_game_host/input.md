@@ -6,7 +6,7 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|
-| 操作意図 | ゲーム実行 | 操作意図とは、「移動したい」「決定した」等、どのデバイスから来たかに依らない操作の意図のことである。ゲームの操作意図とカメラの操作意図はこの語の具体である。旧称は「入力インテント」である | `_doc/計画/ユビキタス言語/README.md`・`_doc/計画/開発計画.md`・`_doc/計画/エンジンフェーズ1完了報告とフェーズ2計画.md`・`_doc/設計/シミュレーション層.md`・`crates/blitz_game_host/src/input.rs`・`crates/blitz_engine/src/camera/intent.rs`・`crates/blitz_engine/src/lib.rs` | x | 変えない |
+| 操作意図 | ゲーム実行 | 操作意図とは、「移動したい」「決定した」等、どのデバイスから来たかに依らない操作の意図のことである。ゲームの操作意図とカメラの操作意図はこの語の具体である。旧称は「入力インテント」である | `_doc/計画/ユビキタス言語/README.md`・`_doc/計画/開発計画.md`・`_doc/計画/エンジンフェーズ1完了報告とフェーズ2計画.md`・`_doc/設計/シミュレーション層.md`・`crates/blitz_game_host/src/input.rs`・`crates/blitz_engine/src/camera/intent.rs`・`crates/blitz_engine/src/lib.rs` | o |  |
 
 ## 出典の節: 英語名のファイルを日本語名へ改めて付けたモジュール名(2026-09-27。オーナーの指示)
 
