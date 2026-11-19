@@ -28,15 +28,20 @@ impl<'a> 頂点の当て先の探し方<'a> {
 
     // 覚えた頂点の当て先。同じ識別子の頂点があればそれ。無ければ、置き換えた頂点のうち置き換えの回数が最小のものの全部。どちらも無ければ空。
     pub(super) fn find当て先(&self, 覚えた: &頂点の識別子) -> BTreeSet<頂点の番号> {
-        if let Some(番号) = self.番号map.get(覚えた) {
-            return BTreeSet::from([*番号]);
+        if let Some(番号) = self.find番号(覚えた) {
+            return BTreeSet::from([番号]);
         }
         self.置き換えた頂点map().find回数が最小の置き換えた頂点の番号set(覚えた)
     }
 
+    // 同じ識別子の今のメッシュの頂点の番号。無ければ無し。辺の当て先を探すときも使う。
+    pub(super) fn find番号(&self, 覚えた: &頂点の識別子) -> Option<頂点の番号> {
+        self.番号map.get(覚えた).copied()
+    }
+
     // 覚えた頂点に当たりうる頂点の全部。覚えた頂点自身が今のメッシュにあれば置き換えの回数0の候補として入り、置き換えた頂点は置き換えの回数と一緒に入る。辺の当て先を探すときに使う。
     pub(super) fn find当て先候補list(&self, 覚えた: &頂点の識別子) -> Vec<頂点の当て先候補> {
-        let 自身の候補 = self.番号map.get(覚えた).map(|番号| 頂点の当て先候補::from番号と置き換えの回数(*番号, 0));
+        let 自身の候補 = self.find番号(覚えた).map(|番号| 頂点の当て先候補::from番号と置き換えの回数(番号, 0));
         自身の候補.into_iter().chain(self.置き換えた頂点map().find置き換えた頂点list(覚えた).iter().copied()).collect()
     }
 

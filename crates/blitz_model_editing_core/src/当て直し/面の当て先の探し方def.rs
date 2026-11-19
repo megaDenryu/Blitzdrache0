@@ -5,15 +5,15 @@ use std::collections::{BTreeSet, HashMap};
 
 use blitz_design::MEntity;
 
-use super::由来の種類;
-use crate::{位相つきのメッシュ, 面の役, 面の識別子, 面の番号};
+use super::面の由来の種類;
+use crate::{位相つきのメッシュ, 面の識別子, 面の番号};
 
 /// 面の当て先の探し方とは、覚えた面を今のメッシュの面へ当て直すために、今のメッシュの面を識別子から探せるようにし、面を由来の種類ごとに集めた表を必要になったときに作って持つ、作業中の状態のことである。
 /// 同じ識別子の面が見つかる普段の場合は、今のメッシュの面の数に比例する手間で済み、由来の種類ごとの表は作らない。
 pub(super) struct 面の当て先の探し方<'a> {
     今のメッシュ: &'a 位相つきのメッシュ,
     番号map: HashMap<&'a 面の識別子, 面の番号>,                         // 今のメッシュの面の識別子ごとの番号
-    由来の種類ごとの面map: OnceCell<HashMap<由来の種類<面の役>, Vec<面の番号>>>, // 同じ識別子で見つからなかったときに初めて作る
+    由来の種類ごとの面map: OnceCell<HashMap<面の由来の種類, Vec<面の番号>>>, // 同じ識別子で見つからなかったときに初めて作る
 }
 
 impl<'a> 面の当て先の探し方<'a> {
@@ -37,15 +37,15 @@ impl<'a> 面の当て先の探し方<'a> {
     // 覚えた面と由来の種類が同じ、今のメッシュの面の番号。初めて読むときに、今のメッシュの面を由来の種類ごとに集める。
     fn 同じ由来の種類の面の番号list(&self, 覚えた: &面の識別子) -> &[面の番号] {
         let 由来の種類ごとの面map = self.由来の種類ごとの面map.get_or_init(|| calc由来の種類ごとの面map(self.今のメッシュ));
-        由来の種類ごとの面map.get(&由来の種類::from面(覚えた)).map(Vec::as_slice).unwrap_or_default()
+        由来の種類ごとの面map.get(&面の由来の種類::from識別子(覚えた)).map(Vec::as_slice).unwrap_or_default()
     }
 }
 
 // 今のメッシュの面を、由来の種類ごとに集める。
-fn calc由来の種類ごとの面map(今のメッシュ: &位相つきのメッシュ) -> HashMap<由来の種類<面の役>, Vec<面の番号>> {
-    let mut 面map: HashMap<由来の種類<面の役>, Vec<面の番号>> = HashMap::new();
+fn calc由来の種類ごとの面map(今のメッシュ: &位相つきのメッシュ) -> HashMap<面の由来の種類, Vec<面の番号>> {
+    let mut 面map: HashMap<面の由来の種類, Vec<面の番号>> = HashMap::new();
     for (番号, 面) in 今のメッシュ.iter面の番号と面() {
-        面map.entry(由来の種類::from面(面.識別子())).or_default().push(番号);
+        面map.entry(面の由来の種類::from識別子(面.識別子())).or_default().push(番号);
     }
     面map
 }
