@@ -196,8 +196,8 @@ mod 読み書きする保存の形のバージョンdef;
 mod 読めなかった理由kinddef;
 #[path = "読めなかった理由の判定def.rs"]
 mod 読めなかった理由の判定def;
-#[path = "適用したコマンドの列def.rs"]
-mod 適用したコマンドの列def;
+#[path = "適用したコマンドlistdef.rs"]
+mod 適用したコマンドlistdef;
 #[path = "適用した結果def.rs"]
 mod 適用した結果def;
 #[path = "重大度def.rs"]

@@ -4,7 +4,7 @@
 use blitz_design::MResult;
 
 use crate::編集できるファイル;
-use crate::適用したコマンドの列def::適用したコマンドList;
+use crate::適用したコマンドlistdef::適用したコマンドList;
 
 // コマンドの列を確かめながら順に適用した結末。途中で確かめに落ちたときは、そこまでの適用を戻したファイルを持つ。
 pub(crate) enum 列の適用Result<ファイル: 編集できるファイル> {
