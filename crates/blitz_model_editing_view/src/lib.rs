@@ -37,6 +37,10 @@ mod モデルを指すカーソルdef;
 mod ワールドに置いた形def;
 #[path = "上部ツールバーの操作def.rs"]
 mod 上部ツールバーの操作def;
+#[path = "値で塗り分けた面def.rs"]
+mod 値で塗り分けた面def;
+#[path = "値で塗り分けた面の作り直しerrordef.rs"]
+mod 値で塗り分けた面の作り直しerrordef;
 #[path = "層の状態の表記.rs"]
 mod 層の状態の表記;
 #[path = "層の行def.rs"]
@@ -81,6 +85,8 @@ mod 箱の操作の種類def;
 mod 箱の操作を押せない理由def;
 #[path = "箱の欄def.rs"]
 mod 箱の欄def;
+#[path = "色で塗り分ける値def.rs"]
+mod 色で塗り分ける値def;
 #[path = "要素の領域の表記.rs"]
 mod 要素の領域の表記;
 #[path = "選ぶ要素の欄の材料def.rs"]
