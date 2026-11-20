@@ -5,7 +5,7 @@
 
 use blitz_editor_view::{ファイルを映すパネルの操作, 操作の対象, 編集の受け付け};
 use blitz_model_editing_core::要素の領域;
-use sengen_egui::{ノード, 付け足せる, 子, 折り返す横並び, 文字表示, 縦積み, 選択ボタン};
+use sengen_egui::{ノード, 子, 折り返す横並び, 文字表示, 縦積み, 選択ボタン};
 
 use super::理由を説明に付ける;
 use crate::モデルの編集モードdef::モデルの編集モード;

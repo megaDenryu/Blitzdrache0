@@ -27,14 +27,14 @@ impl 骨格の欄の材料 {
     pub(crate) fn from選びとファイルの骨格と今の編集モード(
         ファイル: 開いている編集ファイルの識別子, 選び: Option<選んだ骨>, ファイルの骨格: &骨格, 今の編集モード: 道具の識別子
     ) -> Self {
-        let mut 深さMap: HashMap<骨の識別子, usize> = HashMap::new();
+        let mut 骨ごとの深さ: HashMap<骨の識別子, usize> = HashMap::new();
         let 行list = ファイルの骨格
             .骨list()
             .iter()
             .map(|骨| {
                 // 骨の列は親が先に並ぶので、親の深さは先に求めてある。
-                let 深さ = 骨.親().and_then(|親| 深さMap.get(&親)).map_or(0, |親の深さ| 親の深さ + 1);
-                深さMap.insert(*骨.識別子(), 深さ);
+                let 深さ = 骨.親().and_then(|親| 骨ごとの深さ.get(&親)).map_or(0, |親の深さ| 親の深さ + 1);
+                骨ごとの深さ.insert(*骨.識別子(), 深さ);
                 骨の木の行::from骨と深さと選ばれているか(*骨.識別子(), 深さ, 選び.is_some_and(|選び| 選び.骨() == *骨.識別子()))
             })
             .collect();
