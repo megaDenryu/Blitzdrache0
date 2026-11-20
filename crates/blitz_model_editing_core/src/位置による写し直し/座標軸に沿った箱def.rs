@@ -4,6 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, 位置};
 
 use super::写し直しの距離def::写し直しの距離;
+use super::箱の分割軸kinddef::箱の分割軸Kind;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 座標軸に沿った箱 {
@@ -32,7 +33,33 @@ impl 座標軸に沿った箱 {
     }
 
     pub(super) fn 許容距離内にあるか(self, 対象: 位置<ローカル>, 許容距離: 写し直しの距離) -> bool {
-        写し直しの距離::from箱の外の隔たり(対象, self.最小, self.最大) <= 許容距離
+        self.calc距離の下限(対象) <= 許容距離
+    }
+
+    pub(super) fn calc距離の下限(self, 対象: 位置<ローカル>) -> 写し直しの距離 {
+        写し直しの距離::from箱の外の隔たり(対象, self.最小, self.最大)
+    }
+
+    pub(super) fn 端の位置list(self) -> [位置<ローカル>; 2] {
+        [self.最小, self.最大]
+    }
+
+    pub(super) fn calc最長の軸(self) -> 箱の分割軸Kind {
+        let mut 最長の軸 = 箱の分割軸Kind::横;
+        for 軸 in [箱の分割軸Kind::縦, 箱の分割軸Kind::奥行き] {
+            if self.calc軸の長さ(軸) > self.calc軸の長さ(最長の軸) {
+                最長の軸 = 軸;
+            }
+        }
+        最長の軸
+    }
+
+    pub(super) fn calc軸の中央(self, 軸: 箱の分割軸Kind) -> f64 {
+        (f64::from(軸.成分(self.最小).値()) + f64::from(軸.成分(self.最大).値())) * 0.5
+    }
+
+    fn calc軸の長さ(self, 軸: 箱の分割軸Kind) -> f64 {
+        f64::from(軸.成分(self.最大).値()) - f64::from(軸.成分(self.最小).値())
     }
 }
 

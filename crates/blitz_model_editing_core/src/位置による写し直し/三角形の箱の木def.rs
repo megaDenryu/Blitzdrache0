@@ -1,0 +1,65 @@
+//! 最長の軸の中央の順で三角形を二分し、丸めの余裕を含む箱の距離で枝を切る索引。
+
+use blitz_design::M不変Data;
+use blitz_math::{ローカル, 位置};
+
+use super::値を持つ三角形def::値を持つ三角形;
+use super::座標軸に沿った箱def::座標軸に沿った箱;
+use super::最近点の候補def::最近点の候補;
+use super::面の上で混ぜる値;
+
+#[derive(Debug, Clone, PartialEq)]
+pub(super) enum 三角形の箱の木<'a, 値> {
+    葉 { 範囲: 座標軸に沿った箱, 三角形list: Vec<値を持つ三角形<'a, 値>> },
+    枝 { 範囲: 座標軸に沿った箱, 子list: [Box<Self>; 2] },
+}
+
+impl<値: Clone> M不変Data for 三角形の箱の木<'_, 値> {}
+
+impl<'a, 値: 面の上で混ぜる値> 三角形の箱の木<'a, 値> {
+    pub(super) fn from三角形list(mut 三角形list: Vec<値を持つ三角形<'a, 値>>) -> Option<Self> {
+        let 範囲 = 座標軸に沿った箱::from位置list(三角形list.iter().flat_map(|三角形| 三角形.範囲().端の位置list()))?;
+        if 三角形list.len() <= 4 {
+            return Some(Self::葉 { 範囲, 三角形list });
+        }
+        let 軸 = 範囲.calc最長の軸();
+        let 中央 = 三角形list.len() / 2;
+        三角形list.select_nth_unstable_by(中央, |左, 右| 左.範囲().calc軸の中央(軸).total_cmp(&右.範囲().calc軸の中央(軸)));
+        let 右の三角形list = 三角形list.split_off(中央);
+        let 子list = [三角形list, 右の三角形list].map(|三角形list| match Self::from三角形list(三角形list) {
+            Some(子) => Box::new(子),
+            None => panic!("箱の木の枝を作る2つの三角形の列は空でない不変条件が破れている"),
+        });
+        Some(Self::枝 { 範囲, 子list })
+    }
+
+    pub(super) fn 範囲(&self) -> 座標軸に沿った箱 {
+        match self {
+            Self::葉 { 範囲, .. } | Self::枝 { 範囲, .. } => *範囲,
+        }
+    }
+
+    pub(super) fn find最近点(&self, 対象: 位置<ローカル>, 最近点: &mut Option<最近点の候補<'a, 値>>) {
+        // 同じ距離の先の三角形を落とさないため、下限が真に大きい場合だけ枝を切る。
+        if 最近点.as_ref().is_some_and(|最近点| self.範囲().calc距離の下限(対象) > 最近点.距離()) {
+            return;
+        }
+        match self {
+            Self::葉 { 三角形list, .. } => {
+                for 三角形 in 三角形list {
+                    let 候補 = 三角形.calc最近点(対象);
+                    if 最近点.as_ref().is_none_or(|最近点| 候補.より優先するか(最近点)) {
+                        *最近点 = Some(候補);
+                    }
+                }
+            }
+            Self::枝 { 子list, .. } => {
+                let [左, 右] = 子list;
+                let 順序 = if 左.範囲().calc距離の下限(対象) <= 右.範囲().calc距離の下限(対象) { [左, 右] } else { [右, 左] };
+                for 子 in 順序 {
+                    子.find最近点(対象, 最近点);
+                }
+            }
+        }
+    }
+}
