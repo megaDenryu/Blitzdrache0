@@ -34,7 +34,7 @@ impl 減衰の形 {
         if !(0.0..半径).contains(&距離) {
             return None;
         }
-        減衰の割合::new(match self {
+        減衰の割合::from割合(match self {
             Self::滑らか => (距離 / 半径 * std::f64::consts::FRAC_PI_2).cos(),
             Self::直線 => 1.0 - 距離 / 半径,
             Self::鋭い => {

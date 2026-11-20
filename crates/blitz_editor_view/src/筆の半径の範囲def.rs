@@ -17,8 +17,8 @@ impl MValueObject for 筆の半径の範囲 {}
 
 impl 筆の半径の範囲 {
     /// 最小が最大より小さいことを確かめて作る。満たさなければ無い。
-    pub fn new(最小: 影響半径, 最大: 影響半径) -> Option<Self> {
-        (最小.長さ().値() < 最大.長さ().値()).then_some(Self { 最小, 最大 })
+    pub fn from最小と最大(最小: 影響半径, 最大: 影響半径) -> Option<Self> {
+        (最小.長さ() < 最大.長さ()).then_some(Self { 最小, 最大 })
     }
 
     /// 選べる半径の最小。

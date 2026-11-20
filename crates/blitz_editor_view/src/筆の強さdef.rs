@@ -14,11 +14,11 @@ impl M不変Data for 筆の強さ {}
 impl MValueObject for 筆の強さ {}
 
 impl 筆の強さ {
-    /// スライダーで選べる強さの範囲。範囲の端の値は、どちらも `筆の強さ::new` の検査を通る。
+    /// スライダーで選べる強さの範囲。範囲の端の値は、どちらも `筆の強さ::from割合` の検査を通る。
     pub const スライダーの範囲: RangeInclusive<f32> = 0.01..=1.0;
 
     /// 割合が0より大きく1以下であることを確かめて作る。満たさなければ(非数を含む)無い。
-    pub fn new(割合: f32) -> Option<Self> {
+    pub fn from割合(割合: f32) -> Option<Self> {
         (0.0 < 割合 && 割合 <= 1.0).then_some(Self(割合))
     }
 
