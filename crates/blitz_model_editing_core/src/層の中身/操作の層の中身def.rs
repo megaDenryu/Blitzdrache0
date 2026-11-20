@@ -29,7 +29,7 @@ impl 操作の層の中身 {
         match self {
             Self::手作業の箱(箱) => 箱.apply(入力, 層),
             Self::単独の操作(操作) => 操作.apply(入力, 層),
-            Self::UVの層(uvの層) => uvの層.apply(入力, 層),
+            Self::UVの層(uvの層) => uvの層.apply(入力),
             Self::属性の層(属性の層) => 属性の層.apply(入力, 層),
         }
     }
