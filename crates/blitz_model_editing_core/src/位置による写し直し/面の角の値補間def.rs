@@ -38,10 +38,14 @@ impl<'a> 面の角の値補間<'a> {
             面の最初の角の添字 += 角の数;
             let 角の位置list: Vec<位置<ローカル>> = match 面.角の頂点list().iter().map(|角| 今の位置map.get(角).copied()).collect::<Option<Vec<_>>>() {
                 Some(今の位置list) => 今の位置list,
-                None => 面.角の頂点list().iter().map(|角| match 記録の位置map.get(角) {
-                    Some(位置) => *位置,
-                    None => panic!("記録した形の面の角は記録の頂点にある不変条件が破れている"),
-                }).collect(),
+                None => 面
+                    .角の頂点list()
+                    .iter()
+                    .map(|角| match 記録の位置map.get(角) {
+                        Some(位置) => *位置,
+                        None => panic!("記録した形の面の角は記録の頂点にある不変条件が破れている"),
+                    })
+                    .collect(),
             };
             let 元の面 = 写し直しの元の面::from角の位置と値(&角の位置list, 角の値list, 三角形の元の面の添字list.len());
             if 元の面.三角形list().is_empty() {
@@ -78,6 +82,8 @@ fn calc位置の平均(位置list: &[位置<ローカル>]) -> 位置<ローカ�
         panic!("今の面の角は3つ以上である不変条件が破れている: 角が無い");
     };
     let 個数: f32 = 位置list.iter().map(|_| 1.0).sum();
-    let 変位の和 = 残りの位置list.iter().fold(*最初の位置 - *最初の位置, |和, 位置| 和 + (*位置 - *最初の位置));
+    let Some(変位の和) = 残りの位置list.iter().map(|位置| *位置 - *最初の位置).reduce(|和, 変位| 和 + 変位) else {
+        return *最初の位置;
+    };
     最初の位置.変位を足す(変位の和.比で伸ばす(1.0 / 個数))
 }
