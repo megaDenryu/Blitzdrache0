@@ -50,8 +50,6 @@ mod 仮の骨格の世代番号def;
 mod 値で塗り分けた面def;
 #[path = "値で塗り分けた面の作り直しerrordef.rs"]
 mod 値で塗り分けた面の作り直しerrordef;
-#[path = "半径の中の頂点def.rs"]
-mod 半径の中の頂点def;
 #[path = "層の状態の表記.rs"]
 mod 層の状態の表記;
 #[path = "層の行def.rs"]
@@ -68,6 +66,8 @@ mod 形の層の一覧のパネルの変更def;
 mod 形の層の一覧の描画材料def;
 #[path = "形の層の欄def.rs"]
 mod 形の層の欄def;
+#[path = "影響半径の中の頂点def.rs"]
+mod 影響半径の中の頂点def;
 #[path = "必要な選んでいる要素def.rs"]
 mod 必要な選んでいる要素def;
 #[path = "手作業の箱の欄の材料def.rs"]
