@@ -18,6 +18,10 @@
 
 #[path = "uvのパネルdef.rs"]
 mod uvのパネルdef;
+#[path = "uvの層の欄の材料def.rs"]
+mod uvの層の欄の材料def;
+#[path = "uvの投影の押下def.rs"]
+mod uvの投影の押下def;
 #[path = "ゲームの形のスキンの控えdef.rs"]
 mod ゲームの形のスキンの控えdef;
 #[path = "シーンビューで扱う形def.rs"]
