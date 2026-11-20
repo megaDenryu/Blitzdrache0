@@ -103,7 +103,7 @@ pub use force::力;
 pub use impulse::衝撃;
 pub use position::位置;
 pub use rotation::クォータニオン;
-pub use space::{クリップ, ビュー, ローカル, ワールド, 主軸, 光源クリップ, 点光源の面クリップ, 空間, 部品ローカル};
+pub use space::{クリップ, ビュー, ローカル, ワールド, 主軸, 光源クリップ, 点光源の面クリップ, 空間, 部品ローカル, 骨の局所};
 pub use torque::回転力;
 pub use transform::変換;
 pub use two_tier_position::二段の位置;
