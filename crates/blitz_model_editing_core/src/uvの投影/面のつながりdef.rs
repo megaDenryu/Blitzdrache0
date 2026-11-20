@@ -21,9 +21,9 @@ impl 面のつながり {
         self.親list[大きい根] = 小さい根;
     }
 
-    // 面が入っている組の代表の添字。たどった道を縮めて、次からの探しを速くする。
-    pub(crate) fn find組の代表(&mut self, 面: 面の番号) -> usize {
-        self.find根(面.添字())
+    // 面が入っている組の代表の面。たどった道を縮めて、次からの探しを速くする。
+    pub(crate) fn find組の代表(&mut self, 面: 面の番号) -> 面の番号 {
+        面の番号::from添字(self.find根(面.添字()))
     }
 
     fn find根(&mut self, 添字: usize) -> usize {

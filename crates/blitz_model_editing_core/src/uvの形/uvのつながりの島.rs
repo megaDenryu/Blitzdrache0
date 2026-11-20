@@ -7,23 +7,17 @@
 use std::collections::BTreeMap;
 
 use crate::uvの投影::面のつながり;
+use crate::位相つきのメッシュの形::隣接表の読み取り::{メッシュの隣接表, 辺に隣り合う面};
 use crate::{位相つきのメッシュ, 面の番号, 面の角のUV, 面の角の番号, 頂点の番号};
-
-// 辺の側とは、ある面の辺1本を、両端の頂点の番号の小さい方と大きい方の順に、その面のその頂点の面の角の番号と組にしたもののことである。同じ辺を持つ2つの面の側を、端ごとに突き合わせるために使う。
-type 辺の側 = (面の番号, [面の角の番号; 2]);
 
 /// メッシュの面の角を、UV のつながりの島へ分けた列。島ごとに面の角の番号を小さい順に並べ、島は、島に入る一番小さい面の角の番号の順に並べる。UV の属性が無いメッシュは、空の列を返す。
 pub fn calcuvのつながりの島list(メッシュ: &位相つきのメッシュ) -> Vec<Vec<面の角の番号>> {
     let Some(uvlist) = メッシュ.uvlist() else {
         return Vec::new();
     };
-    let 面ごとの角list = calc面ごとの角list(メッシュ);
-    let mut つながり = 面のつながり::from面の数(面ごとの角list.len());
-    for (面, 他の面) in calcuvが続く隣の面の組list(&面ごとの角list, uvlist) {
-        つながり.setつないだ(面, 他の面);
-    }
+    let mut つながり = calcuvが続く面のつながり(メッシュ, uvlist);
     let mut 島list: Vec<Vec<面の角の番号>> = Vec::new();
-    let mut 代表ごとの島の添字: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut 代表ごとの島の添字: BTreeMap<面の番号, usize> = BTreeMap::new();
     for (面の角, 面, _) in メッシュ.iter面の角() {
         let 島の数 = 島list.len();
         let 添字 = *代表ごとの島の添字.entry(つながり.find組の代表(面)).or_insert(島の数);
@@ -35,37 +29,40 @@ pub fn calcuvのつながりの島list(メッシュ: &位相つきのメッシ�
     島list
 }
 
-// 面の番号ごとの、角の頂点の番号と面の角の番号の組の列。角の並びは面の角の並び順である。
-fn calc面ごとの角list(メッシュ: &位相つきのメッシュ) -> Vec<(面の番号, Vec<(頂点の番号, 面の角の番号)>)> {
-    let mut 面ごとの角list: Vec<(面の番号, Vec<(頂点の番号, 面の角の番号)>)> = メッシュ.iter面の番号と面().map(|(面, _)| (面, Vec::new())).collect();
-    for (面の角, 面, 頂点) in メッシュ.iter面の角() {
-        面ごとの角list[面.添字()].1.push((頂点, 面の角));
+// 辺を共有し、辺の両端のどちらでも UV が同じ位置に置かれている2つの面をつないだ、面のつながり。未設定の面の角を持つ面は、どの面ともつながない。
+fn calcuvが続く面のつながり(メッシュ: &位相つきのメッシュ, uvlist: &[面の角のUV]) -> 面のつながり {
+    let 面ごとの角list = calc面ごとの面の角list(メッシュ);
+    let 置いた面かlist: Vec<bool> = 面ごとの角list.iter().map(|角list| 角list.iter().all(|面の角| matches!(uvlist[面の角.添字()], 面の角のUV::置いた(_)))).collect();
+    let 端のuv = |隣: &辺に隣り合う面, 端: 頂点の番号| uvlist[calc端の面の角(隣, &面ごとの角list[隣.面().添字()], 端).添字()];
+    let mut つながり = 面のつながり::from面の数(面ごとの角list.len());
+    let 隣接表 = メッシュの隣接表::from位相つきのメッシュ(メッシュ);
+    for (辺, 両端) in メッシュ.iter辺の番号と辺() {
+        let 隣list = 隣接表.辺に隣り合う面list(辺);
+        for (添字, 隣) in 隣list.iter().enumerate().filter(|(_, 隣)| 置いた面かlist[隣.面().添字()]) {
+            for 先 in 隣list[..添字].iter().filter(|先| 置いた面かlist[先.面().添字()]) {
+                if [両端.小さい方の端(), 両端.大きい方の端()].into_iter().all(|端| 端のuv(先, 端) == 端のuv(隣, 端)) {
+                    つながり.setつないだ(先.面(), 隣.面());
+                }
+            }
+        }
+    }
+    つながり
+}
+
+// 面の番号ごとの、面の角の番号の列。角の並びは面の角の並び順である。
+fn calc面ごとの面の角list(メッシュ: &位相つきのメッシュ) -> Vec<Vec<面の角の番号>> {
+    let mut 面ごとの角list: Vec<Vec<面の角の番号>> = vec![Vec::new(); メッシュ.面list().len()];
+    for (面の角, 面, _) in メッシュ.iter面の角() {
+        面ごとの角list[面.添字()].push(面の角);
     }
     面ごとの角list
 }
 
-// 辺を共有し、辺の両端のどちらでも UV が同じ位置に置かれている2つの面の組の列。未設定の面の角を持つ面は、どの組にも入らない。
-fn calcuvが続く隣の面の組list(面ごとの角list: &[(面の番号, Vec<(頂点の番号, 面の角の番号)>)], uvlist: &[面の角のUV]) -> Vec<(面の番号, 面の番号)> {
-    let mut 辺ごとの側list: BTreeMap<(頂点の番号, 頂点の番号), Vec<辺の側>> = BTreeMap::new();
-    let 置いた面 = 面ごとの角list.iter().filter(|(_, 角list)| 角list.iter().all(|(_, 面の角)| matches!(uvlist[面の角.添字()], 面の角のUV::置いた(_))));
-    for (面, 角list) in 置いた面 {
-        for (添字, (頂点, 面の角)) in 角list.iter().enumerate() {
-            let (次の頂点, 次の面の角) = 角list[(添字 + 1) % 角list.len()];
-            let (鍵, 側) = if *頂点 < 次の頂点 {
-                ((*頂点, 次の頂点), [*面の角, 次の面の角])
-            } else {
-                ((次の頂点, *頂点), [次の面の角, *面の角])
-            };
-            辺ごとの側list.entry(鍵).or_default().push((*面, 側));
-        }
+// 辺に隣り合う面の、辺の端の頂点の面の角。前提: 端は辺の始点か終点であり、角listはその面の面の角の列である。
+fn calc端の面の角(隣: &辺に隣り合う面, 角list: &[面の角の番号], 端: 頂点の番号) -> 面の角の番号 {
+    if 隣.始点() == 端 {
+        角list[隣.角の添字()]
+    } else {
+        角list[(隣.角の添字() + 1) % 角list.len()]
     }
-    let 同じ位置か = |甲: 面の角の番号, 乙: 面の角の番号| uvlist[甲.添字()] == uvlist[乙.添字()];
-    let mut 組list = Vec::new();
-    for 側list in 辺ごとの側list.values() {
-        for (添字, (面, 側)) in 側list.iter().enumerate() {
-            let 続く側 = 側list[添字 + 1..].iter().filter(|(_, 他の側)| 同じ位置か(側[0], 他の側[0]) && 同じ位置か(側[1], 他の側[1]));
-            組list.extend(続く側.map(|(他の面, _)| (*面, *他の面)));
-        }
-    }
-    組list
 }

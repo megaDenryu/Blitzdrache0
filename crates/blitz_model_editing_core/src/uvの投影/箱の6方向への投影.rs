@@ -6,7 +6,8 @@
 use std::collections::{HashMap, HashSet};
 
 use super::{島の並べ方, 島を置くマス, 投影した島, 投影の方向, 面のつながり};
-use crate::{位相つきのメッシュ, 面の番号, 面の角のUV, 頂点の番号};
+use crate::位相つきのメッシュの形::隣接表の読み取り::メッシュの隣接表;
+use crate::{位相つきのメッシュ, 面の番号, 面の角のUV};
 
 // メッシュの面の角の並び順の、6方向へ投影した UV の列を返す。
 pub(crate) fn calc6方向へ投影したuvlist(メッシュ: &位相つきのメッシュ) -> Vec<面の角のUV> {
@@ -51,7 +52,7 @@ fn calc島を置くマスlist(島list: &[投影した島]) -> Vec<島を置く�
 fn calc投影した島list(メッシュ: &位相つきのメッシュ) -> Vec<投影した島> {
     let 方向list: Vec<Option<投影の方向>> = メッシュ.iter面の番号と面().map(|(番号, _)| メッシュ.try_calc面の法線(番号).ok().map(|向き| 投影の方向::from面の向き(&向き))).collect();
     let mut つながり = calc同じ方向で辺を共有する面のつながり(メッシュ, &方向list);
-    let mut 代表ごとの島の添字map: HashMap<usize, usize> = HashMap::new();
+    let mut 代表ごとの島の添字map: HashMap<面の番号, usize> = HashMap::new();
     let mut 島の材料list = Vec::new();
     for (面の角, 面, 頂点) in メッシュ.iter面の角() {
         let Some(方向) = 方向list[面.添字()] else {
@@ -67,22 +68,18 @@ fn calc投影した島list(メッシュ: &位相つきのメッシュ) -> Vec<�
     島の材料list.into_iter().map(|(方向, 面の角list)| 投影した島::from方向と面の角list(方向, 面の角list)).collect()
 }
 
-// 向きを持つ面どうしで、同じ投影の方向を選び、両端が同じ辺(向きは問わない)を持つ面をつなぐ。
+// 向きを持つ面どうしで、同じ投影の方向を選び、辺を共有する面をつなぐ。辺ごとに、隣り合う面を隣接表の順に見て、同じ方向の先の面があればつなぐ。
 fn calc同じ方向で辺を共有する面のつながり(メッシュ: &位相つきのメッシュ, 方向list: &[Option<投影の方向>]) -> 面のつながり {
     let mut つながり = 面のつながり::from面の数(方向list.len());
-    let mut 辺ごとの最初の面map: HashMap<(頂点の番号, 頂点の番号, 投影の方向), 面の番号> = HashMap::new();
-    for (面, メッシュの面) in メッシュ.iter面の番号と面() {
-        let Some(方向) = 方向list[面.添字()] else {
-            continue;
-        };
-        let 角list = メッシュの面.角list();
-        for (始点, 終点) in 角list.iter().zip(角list.iter().cycle().skip(1)) {
-            let 鍵 = (*始点.min(終点), *始点.max(終点), 方向);
-            match 辺ごとの最初の面map.get(&鍵) {
-                Some(最初の面) => つながり.setつないだ(*最初の面, 面),
-                None => {
-                    辺ごとの最初の面map.insert(鍵, 面);
-                }
+    let 隣接表 = メッシュの隣接表::from位相つきのメッシュ(メッシュ);
+    for (辺, _) in メッシュ.iter辺の番号と辺() {
+        let 隣list = 隣接表.辺に隣り合う面list(辺);
+        for (添字, 隣) in 隣list.iter().enumerate() {
+            let Some(方向) = 方向list[隣.面().添字()] else {
+                continue;
+            };
+            if let Some(先の面) = 隣list[..添字].iter().map(|先| 先.面()).find(|先の面| 方向list[先の面.添字()] == Some(方向)) {
+                つながり.setつないだ(先の面, 隣.面());
             }
         }
     }
