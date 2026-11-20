@@ -6,10 +6,10 @@
 
 #[path = "層ごとの計算/層の状態def.rs"]
 mod 層の状態def;
-#[path = "層ごとの計算/層の計算の結果def.rs"]
-mod 層の計算の結果def;
 #[path = "層ごとの計算/層の結果と大きさの合計def.rs"]
 mod 層の結果と大きさの合計def;
+#[path = "層ごとの計算/層の計算の結果def.rs"]
+mod 層の計算の結果def;
 #[path = "層ごとの計算/残す結果の大きさdef.rs"]
 mod 残す結果の大きさdef;
 #[path = "層ごとの計算/積み重ねの計算の結果def.rs"]
