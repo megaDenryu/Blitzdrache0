@@ -13,7 +13,7 @@ use crate::選んだ層def::選んだ層;
 
 impl UVのパネルの描画材料 {
     /// UV のパネルの木を組む。
-    pub(super) fn 木を組む(self) -> ノード<ファイルを映すパネルの操作> {
+    pub(crate) fn 木を組む(self) -> ノード<ファイルを映すパネルの操作> {
         let Self {
             開いているモデルlist,
             映しているファイル,
