@@ -46,7 +46,7 @@ impl 元の要素 {
     }
 
     /// 元の要素の列を、先頭から順に比べる。最初に違った所で決まり、全部同じなら短い方が小さい。
-    pub(super) fn 列を比較(一方: &[Self], 他方: &[Self], 済み: &mut 比較済みの組) -> Ordering {
+    pub(super) fn listを比較(一方: &[Self], 他方: &[Self], 済み: &mut 比較済みの組) -> Ordering {
         for (一方の要素, 他方の要素) in 一方.iter().zip(他方) {
             let 結果 = 一方の要素.比較(他方の要素, 済み);
             if 結果 != Ordering::Equal {
