@@ -5,7 +5,7 @@
 
 use blitz_math::{ローカル, 変位};
 use blitz_model_editing_core::モデルのファイル;
-use blitz_model_editing_view::{モデルの仮の形, モデルの仮の形の版};
+use blitz_model_editing_view::{モデルの仮の形, モデルの仮の形の版, 扱う形の層の範囲};
 
 use super::動かす頂点の集まりdef::動かす頂点の集まり;
 
@@ -40,7 +40,7 @@ impl ドラッグ中の仮の形 {
         let Some(結果) = 動かす頂点.calc仮に当てた層の結果(変位, ファイル) else {
             return;
         };
-        self.形 = Some(モデルの仮の形::new(動かす頂点.ファイル(), 動かす頂点.箱(), 結果, self.次の版));
+        self.形 = Some(モデルの仮の形::new(動かす頂点.ファイル(), 扱う形の層の範囲::手作業の箱まで(動かす頂点.箱()), 結果, self.次の版));
         self.次の版 = self.次の版.次();
     }
 }
