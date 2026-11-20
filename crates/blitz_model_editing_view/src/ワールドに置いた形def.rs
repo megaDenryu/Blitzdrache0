@@ -40,7 +40,10 @@ impl<'メッシュ> ワールドに置いた形<'メッシュ> {
             return None;
         }
         let 頂点の位置list = 見せる位置.位置list().iter().copied().map(to倍精度のモデルのワールド位置).collect();
-        Some(Self { メッシュ: 見せる位置.メッシュ(), 頂点の位置list })
+        Some(Self {
+            メッシュ: 見せる位置.メッシュ(),
+            頂点の位置list,
+        })
     }
 
     /// 借りている計算したメッシュ。
