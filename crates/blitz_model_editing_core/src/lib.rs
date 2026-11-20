@@ -15,6 +15,8 @@
 
 #[path = "uvの層の形.rs"]
 mod uvの層の形;
+#[path = "uvのつながりの島.rs"]
+mod uvのつながりの島;
 #[path = "uvの形.rs"]
 mod uvの形;
 #[path = "uvの投影.rs"]
@@ -69,7 +71,8 @@ mod 頂点の移動;
 mod 骨格の形;
 
 pub use uvの層の形::UVの層;
-pub use uvの形::{UVの位置, UVの位置の生成Error, UVの移動量, UVの移動量の生成Error, calcuvのつながりの島list, 面の角のUV};
+pub use uvのつながりの島::calcuvのつながりの島list;
+pub use uvの形::{UVの位置, UVの位置の生成Error, UVの移動量, UVの移動量の生成Error, 面の角のUV};
 pub use ゲームの形::{ゲームの形のスキン, ゲームの形の頂点ウェイト};
 pub use スキンウェイトの形::{
     スキンの重み, スキンの重みの生成Error, スキンウェイト, スキンウェイトの塗り方, スキンウェイトの生成Error, 和をそろえる前の重み, 和をそろえる前の重みの生成Error, 和をそろえる前の骨の重みの組, 頂点ごとの塗る量, 頂点ごとの塗る量の生成Error,

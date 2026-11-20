@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use crate::uvの投影::面のつながり;
+use crate::位相つきのメッシュの形::面のつながり;
 use crate::位相つきのメッシュの形::隣接表の読み取り::{メッシュの隣接表, 辺に隣り合う面};
 use crate::{位相つきのメッシュ, 面の番号, 面の角のUV, 面の角の番号, 頂点の番号};
 

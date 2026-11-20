@@ -44,6 +44,8 @@ mod 要素の引き継ぎのスキンウェイト;
 mod 辺の番号def;
 #[path = "位相つきのメッシュの形/隣接表の読み取り.rs"]
 pub(crate) mod 隣接表の読み取り;
+#[path = "位相つきのメッシュの形/面のつながりdef.rs"]
+mod 面のつながりdef;
 #[path = "位相つきのメッシュの形/面の番号def.rs"]
 mod 面の番号def;
 #[path = "位相つきのメッシュの形/面の角から辺を求める計算.rs"]
@@ -60,6 +62,7 @@ use 属性の集まりdef::属性の集まり;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
 
 pub(crate) use 位相つきのメッシュの面の法線::try_calc角の位置listの法線;
+pub(crate) use 面のつながりdef::面のつながり;
 
 pub use メッシュの辺def::メッシュの辺;
 pub use メッシュの面def::メッシュの面;

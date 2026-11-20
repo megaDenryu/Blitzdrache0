@@ -14,8 +14,6 @@ mod 投影した点def;
 mod 投影の方向def;
 #[path = "uvの投影/箱の6方向への投影.rs"]
 mod 箱の6方向への投影;
-#[path = "uvの投影/面のつながりdef.rs"]
-mod 面のつながりdef;
 
 use 島の並べ方def::島の並べ方;
 use 島を置くマスdef::島を置くマス;
@@ -24,4 +22,3 @@ use 投影した点def::投影した点;
 use 投影の方向def::投影の方向;
 
 pub(crate) use 箱の6方向への投影::calc6方向へ投影したuvlist;
-pub(crate) use 面のつながりdef::面のつながり;
