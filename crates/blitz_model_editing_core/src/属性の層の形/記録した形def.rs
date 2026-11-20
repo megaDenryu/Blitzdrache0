@@ -37,11 +37,6 @@ impl 記録した形 {
         }
     }
 
-    // 頂点も面も持たない形。空のスキンの層が持つ。
-    pub(crate) fn empty() -> Self {
-        Self::default()
-    }
-
     // 頂点と面を確かめて、記録した形を作る。不変条件を破っていれば、最初に見つけた理由を返す。
     pub(crate) fn try_from頂点と面(頂点list: Vec<メッシュの頂点>, 面list: Vec<記録した面>) -> Result<Self, スキンウェイトの記録の生成Error> {
         let mut 頂点set = HashSet::with_capacity(頂点list.len());

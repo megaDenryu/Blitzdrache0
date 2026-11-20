@@ -30,11 +30,6 @@ impl スキンウェイトの記録 {
         self.形.頂点list().is_empty()
     }
 
-    // 頂点も面も持たない空の記録。層を足すコマンドで足すスキンの層が持つ。
-    pub(crate) fn empty() -> Self {
-        Self::default()
-    }
-
     // 形とウェイトの列を確かめて、記録を作る。ウェイトの数が形の頂点の数と違えば断る。
     pub(crate) fn try_from形とウェイトlist(形: Arc<記録した形>, ウェイトlist: Vec<頂点のスキンウェイト>) -> Result<Self, スキンウェイトの記録の生成Error> {
         let 頂点の数 = 形.頂点list().len();
