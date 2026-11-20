@@ -269,6 +269,8 @@ pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限�
 pub use 履歴の位置def::履歴の位置;
 pub use 履歴の通し番号def::履歴の通し番号;
 pub use 座標軸def::座標軸;
+pub use 影響半径def::影響半径;
+pub use 影響半径の生成errordef::影響半径の生成Error;
 pub use 戻した結果def::戻した結果;
 pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
 pub use 操作の名前def::操作の名前;
@@ -286,6 +288,8 @@ pub use 欄の書き換えの可否def::欄の書き換えの可否;
 pub use 欄の番号def::欄の番号;
 pub use 欄の見出しdef::欄の見出し;
 pub use 欄の選択肢def::欄の選択肢;
+pub use 減衰の形def::減衰の形;
+pub use 減衰の割合def::減衰の割合;
 pub use 確かめた新しい保存先def::確かめた新しい保存先;
 pub use 種類の拡張子とプロジェクトフォルダーdef::種類の拡張子とプロジェクトフォルダー;
 pub use 種類の登録簿とプロジェクトフォルダーdef::種類の登録簿とプロジェクトフォルダー;
