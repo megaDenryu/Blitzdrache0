@@ -106,6 +106,8 @@ mod 要素の領域の表記;
 mod 見せる位置に置いた形def;
 #[path = "見せる姿勢と出どころdef.rs"]
 mod 見せる姿勢と出どころdef;
+#[path = "見せる骨の根と先def.rs"]
+mod 見せる骨の根と先def;
 #[path = "試しの姿勢の世代番号def.rs"]
 mod 試しの姿勢の世代番号def;
 #[path = "試しの姿勢の置き換えdef.rs"]
@@ -130,6 +132,8 @@ mod 面の扇の分け方;
 mod 面取りの欄def;
 #[path = "骨の木の行def.rs"]
 mod 骨の木の行def;
+#[path = "骨の折れ線listdef.rs"]
+mod 骨の折れ線listdef;
 #[path = "骨の部分def.rs"]
 mod 骨の部分def;
 #[path = "骨格の欄の材料def.rs"]
