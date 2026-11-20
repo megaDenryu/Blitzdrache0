@@ -10,6 +10,8 @@
 mod ギズモの線を置くときに借りるものdef;
 #[path = "道具の層/ギズモの道具def.rs"]
 pub(crate) mod ギズモの道具def;
+#[path = "道具の層/パネルの値の変更の依頼def.rs"]
+mod パネルの値の変更の依頼def;
 #[path = "道具の層/モデルの道具def.rs"]
 mod モデルの道具def;
 #[path = "道具の層/動物の道具def.rs"]
@@ -40,6 +42,7 @@ mod 選択の道具def;
 mod 骨格の道具def;
 
 pub(super) use ギズモの線を置くときに借りるものdef::ギズモの線を置くときに借りるもの;
+pub(super) use パネルの値の変更の依頼def::パネルの値の変更の依頼;
 pub(super) use 登録した道具listdef::登録した道具List;
 pub(super) use 登録する道具::チャンク編集の道具を登録する;
 pub(super) use 道具が借りるものdef::{描く前に借りるもの, 道具が借りるもの};

@@ -14,7 +14,7 @@ mod 編集の道具listdef;
 use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 世界のファイル};
 use blitz_chunk_editing_view::{チャンク編集のパネル, 動かしている建物, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
 use blitz_editor_view::道具の名乗りList;
-use blitz_model_editing_view::モデルの仮の形;
+use blitz_model_editing_view::{モデルの仮の形, 仮の試しの姿勢, 仮の骨格};
 
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;
 use super::super::宛先のファイルdef::宛先のファイル;
@@ -104,6 +104,16 @@ impl 登録した道具List {
     /// 押し下げを受けた道具がドラッグで仮に当てた形。映す流れが、扱う形へ当ててから表示へ渡す。
     pub(in super::super) fn ドラッグで仮に当てた形(&self) -> Option<&モデルの仮の形> {
         self.並び.ドラッグで仮に当てた形()
+    }
+
+    /// 押し下げを受けた道具がドラッグで仮に当てた骨格。映す流れが、扱う形へ当ててから表示へ渡す。
+    pub(in super::super) fn ドラッグで仮に当てた骨格(&self) -> Option<&仮の骨格> {
+        self.並び.ドラッグで仮に当てた骨格()
+    }
+
+    /// 押し下げを受けた道具がドラッグで仮に当てた試しの姿勢。映す流れが、扱う形へ当ててから表示へ渡す。
+    pub(in super::super) fn ドラッグで仮に当てた試しの姿勢(&self) -> Option<&仮の試しの姿勢> {
+        self.並び.ドラッグで仮に当てた試しの姿勢()
     }
 
     /// 画面の自動テストの通しの自動テストが、今の編集モードの道具に、決まった地面の点の列で押して離させる。
