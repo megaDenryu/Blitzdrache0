@@ -16,15 +16,15 @@ impl モデルのファイル {
         if self.骨格().find骨(骨).is_none() {
             return Err(モデルのコマンドの確認Error::骨格に無い骨 { 骨 });
         }
-        let 書く層 = self.checkウェイトを書くスキンの層(層)?;
-        let 添字map: HashMap<&頂点の識別子, usize> = 書く層.今の結果のメッシュ().頂点list().iter().enumerate().map(|(添字, 頂点)| (頂点.識別子(), 添字)).collect();
-        let mut ウェイトlist = 書く層.calc今のウェイトlist();
+        let 書き込み先の層 = self.checkウェイトを書くスキンの層(層)?;
+        let 添字map: HashMap<&頂点の識別子, usize> = 書き込み先の層.今の結果のメッシュ().頂点list().iter().enumerate().map(|(添字, 頂点)| (頂点.識別子(), 添字)).collect();
+        let mut ウェイトlist = 書き込み先の層.calc今のウェイトlist();
         for (頂点, 塗る量) in 量.組list() {
             let Some(添字) = 添字map.get(頂点) else {
                 return Err(モデルのコマンドの確認Error::スキンの層の結果に無い頂点を塗ろうとした { 層 });
             };
             ウェイトlist[*添字] = ウェイトlist[*添字].with塗った(骨, 塗り方, *塗る量);
         }
-        Ok(書く層.to記録を取り直した書き換え(ウェイトlist))
+        Ok(書き込み先の層.to記録を取り直した書き換え(ウェイトlist))
     }
 }
