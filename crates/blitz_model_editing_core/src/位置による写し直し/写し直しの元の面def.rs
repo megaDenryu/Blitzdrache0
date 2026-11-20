@@ -23,10 +23,13 @@ impl<'a, 値: 面の上で混ぜる値> 写し直しの元の面<'a, 値> {
     // 角の位置と、同じ順の角の値から、元の面を作る。三角形の通し番号は、最初の通し番号の添字から、作った三角形の順に振る。前提: 角の位置と角の値は同じ数で、3つ以上ある。
     pub(super) fn from角の位置と値(角の位置list: &[位置<ローカル>], 角の値list: &'a [値], 最初の通し番号の添字: usize) -> Self {
         assert!(角の位置list.len() == 角の値list.len(), "元の面の角の位置と角の値は同じ数である不変条件が破れている");
-        let mut 三角形list = Vec::with_capacity(角の位置list.len().saturating_sub(2));
-        for 添字 in 1..角の位置list.len().saturating_sub(1) {
-            let 角list = [角の位置list[0], 角の位置list[添字], 角の位置list[添字 + 1]];
-            let 値list = [&角の値list[0], &角の値list[添字], &角の値list[添字 + 1]];
+        let (Some((最初の位置, 残りの位置list)), Some((最初の値, 残りの値list))) = (角の位置list.split_first(), 角の値list.split_first()) else {
+            panic!("元の面の角は3つ以上である不変条件が破れている: 角が無い");
+        };
+        let mut 三角形list = Vec::with_capacity(残りの位置list.len().saturating_sub(1));
+        for (位置の組, 値の組) in 残りの位置list.windows(2).zip(残りの値list.windows(2)) {
+            let 角list = [*最初の位置, 位置の組[0], 位置の組[1]];
+            let 値list = [最初の値, &値の組[0], &値の組[1]];
             let 通し番号 = 三角形の通し番号::from添字(最初の通し番号の添字 + 三角形list.len());
             if let Some(三角形) = 値を持つ三角形::from角と値と通し番号(角list, 値list, 通し番号) {
                 三角形list.push(三角形);
