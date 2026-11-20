@@ -22,10 +22,11 @@ impl 記録した形 {
     pub(crate) fn メッシュと同じ形か(&self, メッシュ: &位相つきのメッシュ) -> bool {
         self.頂点list() == メッシュ.頂点list()
             && self.面list().len() == メッシュ.面list().len()
-            && self.面list().iter().zip(メッシュ.面list()).all(|(前の面, 面)| {
-                前の面.識別子() == 面.識別子()
-                    && 前の面.角の頂点list().iter().eq(面.角list().iter().map(|角| メッシュ.頂点(*角).識別子()))
-            })
+            && self
+                .面list()
+                .iter()
+                .zip(メッシュ.面list())
+                .all(|(前の面, 面)| 前の面.識別子() == 面.識別子() && 前の面.角の頂点list().iter().eq(面.角list().iter().map(|角| メッシュ.頂点(*角).識別子())))
     }
 
     pub(crate) fn fromメッシュ(メッシュ: &位相つきのメッシュ) -> Self {
