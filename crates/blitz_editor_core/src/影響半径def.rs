@@ -1,0 +1,29 @@
+//! 影響半径: 筆とつかんで引く操作が、中心から離れた点へどこまで届くかを表す、正の有限の長さ。
+//! 筆とつかんで引く操作が同じ減衰の式(`減衰の形`)と同じ語を使うため、画面を知らない層3に置く。
+
+use blitz_design::{MValueObject, M不変Data};
+use blitz_math::メートル;
+
+use crate::影響半径の生成errordef::影響半径の生成Error;
+
+/// 影響半径とは、筆やつかんで引く操作の中心から、その操作が届く距離の上限のことであり、正の有限のメートルである。
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct 影響半径(メートル);
+
+impl M不変Data for 影響半径 {}
+impl MValueObject for 影響半径 {}
+
+impl 影響半径 {
+    /// 長さが正の有限値であることを確かめて影響半径を作る。
+    pub fn try_new(長さ: メートル) -> Result<Self, 影響半径の生成Error> {
+        if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
+            return Err(影響半径の生成Error::正の有限値でない { 長さ });
+        }
+        Ok(Self(長さ))
+    }
+
+    /// 影響半径の長さ。
+    pub fn 長さ(&self) -> メートル {
+        self.0
+    }
+}

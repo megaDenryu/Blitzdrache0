@@ -124,6 +124,14 @@ mod 履歴の通し番号def;
 mod 履歴の項目def;
 #[path = "座標軸def.rs"]
 mod 座標軸def;
+#[path = "影響半径def.rs"]
+mod 影響半径def;
+#[path = "影響半径の生成errordef.rs"]
+mod 影響半径の生成errordef;
+#[path = "減衰の形def.rs"]
+mod 減衰の形def;
+#[path = "減衰の割合def.rs"]
+mod 減衰の割合def;
 #[path = "戻した結果def.rs"]
 mod 戻した結果def;
 #[path = "指摘の内容def.rs"]
