@@ -17,7 +17,12 @@ impl 映しているUVの層<'_> {
         if !識別子list.get(押した面の角.添字()).is_some_and(|識別子| 選んだ面の角set.contains(識別子)) {
             return None;
         }
-        let 動かす面の角set = self.iter置いた面の角().filter_map(|(面の角, _, _)| 識別子list.get(面の角.添字())).filter(|識別子| 選んだ面の角set.contains(*識別子)).cloned().collect();
+        let 動かす面の角set = self
+            .iter置いた面の角()
+            .filter_map(|(面の角, _, _)| 識別子list.get(面の角.添字()))
+            .filter(|識別子| 選んだ面の角set.contains(*識別子))
+            .cloned()
+            .collect();
         Some(動かす面の角set)
     }
 

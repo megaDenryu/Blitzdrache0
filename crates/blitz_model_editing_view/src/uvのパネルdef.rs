@@ -9,10 +9,10 @@
 
 #[path = "uvのパネルdef/uvのパネルの名乗り.rs"]
 mod uvのパネルの名乗り;
-#[path = "uvのパネルdef/uvのパネルの描画材料def.rs"]
-mod uvのパネルの描画材料def;
 #[path = "uvのパネルdef/uvのパネルの変更def.rs"]
 mod uvのパネルの変更def;
+#[path = "uvのパネルdef/uvのパネルの描画材料def.rs"]
+mod uvのパネルの描画材料def;
 #[path = "uvのパネルdef/uvの図の座標.rs"]
 mod uvの図の座標;
 #[path = "uvのパネルdef/uvの図の視点def.rs"]
@@ -53,8 +53,8 @@ use 左ボタンのドラッグの途中def::左ボタンのドラッグの途�
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct UVのパネル {
     映すファイル: Option<開いている編集ファイルの識別子>,
-    選んだ層: Option<選んだ層>,                           // 映しているファイルの UV の層だけを持つ
-    選んだ面の角set: BTreeSet<面の角の識別子>,            // 選んだ層の面の角の識別子
+    選んだ層: Option<選んだ層>,                // 映しているファイルの UV の層だけを持つ
+    選んだ面の角set: BTreeSet<面の角の識別子>, // 選んだ層の面の角の識別子
     選び方: UVの選び方,
     視点: UVの図の視点,
     左ボタンのドラッグ: Option<左ボタンのドラッグの途中>, // 欄で左ボタンを押してから離すまでだけ有る
