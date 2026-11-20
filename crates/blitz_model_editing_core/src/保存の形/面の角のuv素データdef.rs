@@ -16,7 +16,9 @@ impl 面の角のUV素データ {
     pub(super) fn from面の角のuv(uv: &面の角のUV) -> Self {
         match uv {
             面の角のUV::未設定 => Self { 置いた位置: None },
-            面の角のUV::置いた(位置) => Self { 置いた位置: Some([位置.u(), 位置.v()]) },
+            面の角のUV::置いた(位置) => Self {
+                置いた位置: Some([位置.u(), 位置.v()])
+            },
         }
     }
 
