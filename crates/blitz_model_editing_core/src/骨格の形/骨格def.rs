@@ -1,0 +1,115 @@
+//! 骨格: 骨の列(深さ優先の先行順)と、次に発行する骨の識別子。値を確かめて作る。
+
+use std::collections::HashSet;
+
+use blitz_design::{MEntity, MValueObject, M不変Data};
+
+use super::{骨, 骨の識別子, 骨格の生成Error};
+
+/// 骨格とは、バインド姿勢の骨の列と、次に発行する骨の識別子の組のことである。モデルのファイルが層の積み重ねと並べて持ち、どの層の計算にも入らない。
+/// 骨の列は深さ優先の先行順(親が先、兄弟は足した順)であり、この並びがゲームの形の関節の並びになる。骨の数は上限(65,536)以下であり、ゲームの形の関節の添字(`u16`)に必ず収まる。
+/// 既定(`Default`)は、骨の無い骨格である。作る手段は、値を確かめて作る `try_from骨listと次に発行する骨の識別子` と既定だけである。
+#[derive(Debug, Clone, PartialEq)]
+pub struct 骨格 {
+    骨list: Vec<骨>,
+    次に発行する骨の識別子: 骨の識別子,
+}
+
+impl M不変Data for 骨格 {}
+impl MValueObject for 骨格 {}
+
+impl Default for 骨格 {
+    fn default() -> Self {
+        Self {
+            骨list: Vec::new(),
+            次に発行する骨の識別子: 骨の識別子::from番号(0),
+        }
+    }
+}
+
+impl 骨格 {
+    /// 骨の数の上限。ゲームの形の関節の添字(`u16`)に収まる数である。
+    pub const 骨の数の上限: usize = 65_536;
+
+    // 骨の列と次に発行する骨の識別子を確かめて、骨格を作る。不変条件を破っていれば、最初に見つけた理由を返す。
+    pub(crate) fn try_from骨listと次に発行する骨の識別子(骨list: Vec<骨>, 次に発行する骨の識別子: 骨の識別子) -> Result<Self, 骨格の生成Error> {
+        if 次に発行する骨の識別子.番号() == u32::MAX {
+            return Err(骨格の生成Error::次に発行する骨の識別子が範囲の外 {
+                次に発行する骨: 次に発行する骨の識別子,
+            });
+        }
+        if 骨list.len() > Self::骨の数の上限 {
+            return Err(骨格の生成Error::骨の数が上限を超える {
+                骨の数: 骨list.len(),
+                上限: Self::骨の数の上限,
+            });
+        }
+        check骨の識別子(&骨list, 次に発行する骨の識別子)?;
+        check深さ優先の先行順(&骨list)?;
+        Ok(Self { 骨list, 次に発行する骨の識別子 })
+    }
+
+    /// 骨の列。深さ優先の先行順(親が先、兄弟は足した順)である。
+    pub fn 骨list(&self) -> &[骨] {
+        &self.骨list
+    }
+
+    /// 指定した識別子の骨を探す。骨格に無ければ `None` を返す。
+    pub fn find骨(&self, 骨: 骨の識別子) -> Option<&骨> {
+        self.骨list.iter().find(|候補| *候補.識別子() == 骨)
+    }
+
+    /// 次に発行する骨の識別子。骨を消しても戻らず、使い回さない。
+    pub fn 次に発行する骨の識別子(&self) -> 骨の識別子 {
+        self.次に発行する骨の識別子
+    }
+
+    /// 指定した骨の親にできる骨を、骨の列の順に取り出す。自分と自分の子孫は、親にすると木が輪になるので除く。指定した骨が骨格に無ければ、全部の骨を取り出す。
+    pub fn iter親にできる骨(&self, 骨: 骨の識別子) -> impl Iterator<Item = 骨の識別子> + '_ {
+        let mut 除く骨set = HashSet::from([骨]);
+        for 候補 in &self.骨list {
+            if 候補.親().is_some_and(|親| 除く骨set.contains(&親)) {
+                除く骨set.insert(*候補.識別子());
+            }
+        }
+        self.骨list.iter().map(|候補| *候補.識別子()).filter(move |識別子| !除く骨set.contains(識別子))
+    }
+}
+
+// 骨の識別子が、互いに異なり、次に発行する骨の識別子より小さいことと、親が骨格にあることを確かめる。
+fn check骨の識別子(骨list: &[骨], 次に発行する骨の識別子: 骨の識別子) -> Result<(), 骨格の生成Error> {
+    let mut 現れた識別子set = HashSet::with_capacity(骨list.len());
+    for 骨 in 骨list {
+        let 識別子 = *骨.識別子();
+        if 識別子 >= 次に発行する骨の識別子 {
+            return Err(骨格の生成Error::骨の識別子が次に発行する識別子以上 {
+                骨: 識別子,
+                次に発行する骨: 次に発行する骨の識別子,
+            });
+        }
+        if !現れた識別子set.insert(識別子) {
+            return Err(骨格の生成Error::骨の識別子が重なる { 骨: 識別子 });
+        }
+    }
+    match 骨list.iter().find_map(|骨| 骨.親().filter(|親| !現れた識別子set.contains(親)).map(|親| (*骨.識別子(), 親))) {
+        Some((骨, 親)) => Err(骨格の生成Error::親が骨格に無い { 骨, 親 }),
+        None => Ok(()),
+    }
+}
+
+// 骨の並びが深さ優先の先行順であることを確かめる。根から今の骨までの祖先の列を持ち、次の骨の親がその列の中にあれば、親より深い祖先を外して続ける。親が列に無ければ、親の部分木はもう閉じているので、先行順でない。
+// 前提: 識別子が重ならず、親が骨格にある(`check骨の識別子` が先に確かめる)。
+fn check深さ優先の先行順(骨list: &[骨]) -> Result<(), 骨格の生成Error> {
+    let mut 祖先list: Vec<骨の識別子> = Vec::new();
+    for 骨 in 骨list {
+        match 骨.親() {
+            None => 祖先list.clear(),
+            Some(親) => match 祖先list.iter().rposition(|祖先| *祖先 == 親) {
+                Some(親の位置) => 祖先list.truncate(親の位置 + 1),
+                None => return Err(骨格の生成Error::深さ優先の先行順でない { 骨: *骨.識別子() }),
+            },
+        }
+        祖先list.push(*骨.識別子());
+    }
+    Ok(())
+}

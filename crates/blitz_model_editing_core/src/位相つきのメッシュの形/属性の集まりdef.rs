@@ -8,7 +8,7 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::{グループの名前, 属性の値の列, 属性の名前, 属性の鍵, 要素の領域};
 
 /// 属性の集まりとは、メッシュが持つ属性を、属性の鍵ごとに1つずつ持つ集まりのことである。値の列の長さが領域の要素の数に等しいことは、要素の数を知るメッシュが確かめる。
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub(super) struct 属性の集まり {
     map: BTreeMap<属性の鍵, 属性の値の列>,
 }
@@ -32,13 +32,13 @@ impl 属性の集まり {
         self.map.iter()
     }
 
-    // 名前の付いたグループの、名前と領域の組を、鍵の順に並べて返す。選択は含まない。
+    // 名前の付いたグループの、名前と領域の組を、鍵の順に並べて返す。選択とスキンウェイトは含まない。
     pub(super) fn グループの名前list(&self) -> Vec<(グループの名前, 要素の領域)> {
         self.map
             .keys()
             .filter_map(|鍵| match 鍵.名前() {
                 属性の名前::グループ(名前) => Some((名前.clone(), 鍵.領域())),
-                属性の名前::選択 => None,
+                属性の名前::選択 | 属性の名前::スキンウェイト => None,
             })
             .collect()
     }
