@@ -183,6 +183,18 @@ mod 筆の強さdef;
 mod 筆の設定def;
 #[path = "筆の設定の変更def.rs"]
 mod 筆の設定の変更def;
+#[path = "筆の範囲の輪def.rs"]
+mod 筆の範囲の輪def;
+#[path = "筆の輪の三角形def.rs"]
+mod 筆の輪の三角形def;
+#[path = "筆の輪の部分def.rs"]
+mod 筆の輪の部分def;
+#[path = "筆の輪を置く平面def.rs"]
+mod 筆の輪を置く平面def;
+#[path = "筆の輪を置く面def.rs"]
+mod 筆の輪を置く面def;
+#[path = "輪の平面の上の変位def.rs"]
+mod 輪の平面の上の変位def;
 #[path = "道具の識別子def.rs"]
 mod 道具の識別子def;
 #[path = "道具へ渡す操作def.rs"]
