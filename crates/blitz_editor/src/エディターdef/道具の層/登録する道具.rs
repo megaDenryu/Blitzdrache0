@@ -10,11 +10,11 @@ use blitz_model_editing_core::要素の領域;
 
 use super::モデルの道具def::モデルの道具;
 use super::動物の道具def::動物の道具;
-use super::姿勢の道具def::姿勢の道具;
 use super::建物の道具def::建物の道具;
 use super::登録した道具List;
 use super::筆の道具def::筆の道具;
 use super::見下ろし図の道具def::見下ろし図の道具;
+use super::試しの姿勢の道具def::試しの姿勢の道具;
 use super::道路の道具def::道路の道具;
 use super::選択の道具def::選択の道具;
 use super::骨格の道具def::骨格の道具;
@@ -35,6 +35,6 @@ pub(in super::super) fn チャンク編集の道具を登録する() -> 登録�
         Box::new(モデルの道具::new(要素の領域::辺)),
         Box::new(モデルの道具::new(要素の領域::面)),
         Box::new(骨格の道具),
-        Box::new(姿勢の道具),
+        Box::new(試しの姿勢の道具),
     ])
 }
