@@ -34,6 +34,8 @@ mod モデルの道具の名乗りdef;
 mod モデルの配置;
 #[path = "モデルを指すカーソルdef.rs"]
 mod モデルを指すカーソルdef;
+#[path = "ローカルの光線def.rs"]
+mod ローカルの光線def;
 #[path = "ワールドに置いた形def.rs"]
 mod ワールドに置いた形def;
 #[path = "上部ツールバーの操作def.rs"]
@@ -48,6 +50,8 @@ mod 仮の骨格の版def;
 mod 値で塗り分けた面def;
 #[path = "値で塗り分けた面の作り直しerrordef.rs"]
 mod 値で塗り分けた面の作り直しerrordef;
+#[path = "半径の中の頂点def.rs"]
+mod 半径の中の頂点def;
 #[path = "層の状態の表記.rs"]
 mod 層の状態の表記;
 #[path = "層の行def.rs"]
@@ -82,6 +86,8 @@ mod 欄の値の変換;
 mod 欄の確定errordef;
 #[path = "画面の寸法.rs"]
 mod 画面の寸法;
+#[path = "筆の当たりdef.rs"]
+mod 筆の当たりdef;
 #[path = "箱の操作の下書きdef.rs"]
 mod 箱の操作の下書きdef;
 #[path = "箱の操作の押下def.rs"]
@@ -98,6 +104,8 @@ mod 箱の欄def;
 mod 色で塗り分ける値def;
 #[path = "要素の領域の表記.rs"]
 mod 要素の領域の表記;
+#[path = "見せる位置に置いた形def.rs"]
+mod 見せる位置に置いた形def;
 #[path = "見せる姿勢の出どころdef.rs"]
 mod 見せる姿勢の出どころdef;
 #[path = "試しの姿勢の置き換えdef.rs"]
