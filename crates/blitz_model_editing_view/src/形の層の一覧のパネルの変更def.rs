@@ -9,12 +9,12 @@ use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの変更, ファイルを映すパネルの操作, ファイルを映すパネルの新しい値と求める操作, 筆の設定の変更};
 use blitz_model_editing_core::モデルのファイルの種類;
 
+use crate::スキンの自動付与の押下def::スキンの自動付与の押下;
 use crate::ファイルを添えた欄の操作def::ファイルを添えた欄の操作;
 use crate::モデルの編集モードdef::モデルの編集モード;
 use crate::上部ツールバーの操作def::上部ツールバーの操作;
 use crate::形の層の一覧のパネル;
 use crate::映しているファイルdef::映しているファイル;
-use crate::スキンの自動付与の押下def::スキンの自動付与の押下;
 use crate::箱の操作の押下def::箱の操作の押下;
 use crate::試しの姿勢の置き換えdef::試しの姿勢の置き換え;
 use crate::選んだ層def::選んだ層;

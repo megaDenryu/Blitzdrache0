@@ -6,8 +6,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, 位置};
 use blitz_model_editing_core::{試しの姿勢, 骨の識別子, 骨格};
 
-use crate::骨の部分def::骨の部分;
 use crate::選んだ骨def::選んだ骨;
+use crate::骨の部分def::骨の部分;
 
 /// 見せる骨の根と先とは、扱う形が見せる骨1本の識別子と、モデルのローカルの根の位置と先の位置の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -29,7 +29,14 @@ impl 見せる骨の根と先 {
                 let 当てた骨格 = 姿勢.calc姿勢を当てた骨格(見せる骨格);
                 骨list.iter().filter_map(|骨| 当てた骨格.骨の根と先(*骨.識別子()).map(|(根, 先)| Self { 骨: *骨.識別子(), 根, 先 })).collect()
             }
-            None => 骨list.iter().map(|骨| Self { 骨: *骨.識別子(), 根: 骨.配置().根(), 先: 骨.配置().先() }).collect(),
+            None => 骨list
+                .iter()
+                .map(|骨| Self {
+                    骨: *骨.識別子(),
+                    根: 骨.配置().根(),
+                    先: 骨.配置().先(),
+                })
+                .collect(),
         }
     }
 

@@ -12,6 +12,7 @@ use blitz_editor_view::道具の識別子;
 use blitz_model_editing_core::{モデルのファイルの種類, 元の形の層};
 
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
+use crate::スキンの層の欄の材料def::スキンの層の欄の材料;
 use crate::モデルの編集モードdef::モデルの編集モード;
 use crate::層の状態の表記::欄へ出す説明;
 use crate::層の行def::層の行;
@@ -19,7 +20,6 @@ use crate::形の層の一覧のパネル;
 use crate::形の層の欄def::形の層の欄;
 use crate::手作業の箱の欄の材料def::手作業の箱の欄の材料;
 use crate::映しているファイルdef::映しているファイル;
-use crate::スキンの層の欄の材料def::スキンの層の欄の材料;
 use crate::骨格の欄の材料def::骨格の欄の材料;
 
 /// 開いているモデルの項目とは、選択欄に並べる、開いているモデルのファイルの識別子と表示名の組のことである。

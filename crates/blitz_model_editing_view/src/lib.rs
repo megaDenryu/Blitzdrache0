@@ -18,18 +18,20 @@
 
 #[path = "ゲームの形のスキンの控えdef.rs"]
 mod ゲームの形のスキンの控えdef;
+#[path = "シーンビューで扱う形def.rs"]
+mod シーンビューで扱う形def;
 #[path = "スキンの層の欄の材料def.rs"]
 mod スキンの層の欄の材料def;
 #[path = "スキンの自動付与の押下def.rs"]
 mod スキンの自動付与の押下def;
-#[path = "シーンビューで扱う形def.rs"]
-mod シーンビューで扱う形def;
 #[path = "ファイルを添えた欄の操作def.rs"]
 mod ファイルを添えた欄の操作def;
 #[path = "モデルの仮の形def.rs"]
 mod モデルの仮の形def;
 #[path = "モデルの仮の形の版def.rs"]
 mod モデルの仮の形の版def;
+#[path = "モデルの筆の設定の初めの値.rs"]
+mod モデルの筆の設定の初めの値;
 #[path = "モデルの編集モードdef.rs"]
 mod モデルの編集モードdef;
 #[path = "モデルの表示def.rs"]
@@ -40,8 +42,6 @@ mod モデルの道具の名乗りdef;
 mod モデルの配置;
 #[path = "モデルを指すカーソルdef.rs"]
 mod モデルを指すカーソルdef;
-#[path = "モデルの筆の設定の初めの値.rs"]
-mod モデルの筆の設定の初めの値;
 #[path = "ワールドに置いた形def.rs"]
 mod ワールドに置いた形def;
 #[path = "上部ツールバーの操作def.rs"]
@@ -138,10 +138,10 @@ mod 鏡に映す欄def;
 mod 面の扇の分け方;
 #[path = "面取りの欄def.rs"]
 mod 面取りの欄def;
-#[path = "骨の木の行def.rs"]
-mod 骨の木の行def;
 #[path = "骨の折れ線listdef.rs"]
 mod 骨の折れ線listdef;
+#[path = "骨の木の行def.rs"]
+mod 骨の木の行def;
 #[path = "骨の部分def.rs"]
 mod 骨の部分def;
 #[path = "骨格の欄の材料def.rs"]
@@ -169,8 +169,8 @@ pub use 拾った要素def::拾った要素;
 pub use 筆の当たりdef::筆の当たり;
 pub use 色で塗り分ける値def::色で塗り分ける値;
 pub use 見せる姿勢と出どころdef::見せる姿勢と出どころ;
-pub use 見せる骨の根と先def::見せる骨の根と先;
 pub use 見せる頂点の位置def::見せる頂点の位置;
+pub use 見せる骨の根と先def::見せる骨の根と先;
 pub use 試しの姿勢の世代番号def::試しの姿勢の世代番号;
 pub use 試しの姿勢の置き換えdef::試しの姿勢の置き換え;
 pub use 選んだ骨def::選んだ骨;

@@ -16,12 +16,12 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::欄の値;
 use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_editor_view::{欄の操作, 筆の設定, 筆の設定の変更, 確定前の欄の変更};
+use blitz_editor_view::{欄の操作, 確定前の欄の変更, 筆の設定, 筆の設定の変更};
 use blitz_model_editing_core::{層の識別子, 操作の層の中身};
 
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
-use crate::モデルの編集モードdef::モデルの編集モード;
 use crate::モデルの筆の設定の初めの値::モデルの初めの筆の設定;
+use crate::モデルの編集モードdef::モデルの編集モード;
 use crate::形の層の欄def::形の層の欄;
 use crate::映しているファイルdef::映しているファイル;
 use crate::箱の操作の下書きdef::箱の操作の下書き;
@@ -63,8 +63,7 @@ impl 形の層の一覧のパネル {
     pub(crate) fn calcファイルに合わせた値(&self, ファイル: Option<&映しているファイル<'_>>) -> Self {
         let Some(ファイル) = ファイル else {
             return Self {
-                筆の設定: self.筆の設定,
-                ..Self::default()
+                筆の設定: self.筆の設定, ..Self::default()
             };
         };
         let 選んだ層 = self.選んだ層.filter(|選んだ層| 選んだ層.映しているファイルで有効か(ファイル));

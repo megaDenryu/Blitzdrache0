@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/モデル編集の道具の骨格とスキンウェイト/任務2dの設計.md` の決め2と決め4。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_model_editing_view::{骨の部分, 選んだ骨, 選んだ骨の置き換え};
+use blitz_model_editing_view::{選んだ骨, 選んだ骨の置き換え, 骨の部分};
 
 use super::視野の骨の折れ線を作る::calc視野の骨の折れ線;
 use super::{パネルの値の変更の依頼, 道具が借りるもの, 道具の操作Result};

@@ -10,9 +10,9 @@ use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::道具の識別子;
 use blitz_model_editing_core::{骨の識別子, 骨格};
 
-use crate::骨の木の行def::骨の木の行;
 use crate::選んだ骨def::選んだ骨;
 use crate::選んだ骨と親の候補def::選んだ骨と親の候補;
+use crate::骨の木の行def::骨の木の行;
 
 /// 骨格の欄の材料とは、欄を描いたときのファイルの識別子と、骨の木の行(骨の列の順)と、今の編集モードと、選んだ骨とその親の候補(骨を選んでいるときだけ)の組のことである。
 pub(crate) struct 骨格の欄の材料 {

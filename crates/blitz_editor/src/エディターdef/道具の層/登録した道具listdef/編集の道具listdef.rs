@@ -9,8 +9,8 @@ use blitz_editor_view::{道具の名乗りList, 道具の識別子};
 use super::super::super::宛先のファイルdef::宛先のファイル;
 use super::super::編集の道具def::編集の道具;
 use super::super::選択の道具def::選択の道具;
-use super::super::{ギズモの線を置くときに借りるもの, ドラッグで仮に当てた値, 描く前に借りるもの, 道具が借りるもの, 道具の操作Result};
 use super::super::骨の線を画面へ置く::骨の線を画面へ置く;
+use super::super::{ギズモの線を置くときに借りるもの, ドラッグで仮に当てた値, 描く前に借りるもの, 道具が借りるもの, 道具の操作Result};
 
 /// 編集の道具Listとは、登録した順の編集の道具と、左ボタンの押し下げを受けた道具の並びの中の位置(押していなければ無い)の組のことである。
 pub(super) struct 編集の道具List {
