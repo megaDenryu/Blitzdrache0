@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/モデル編集の道具の骨格とスキンウェイト/任務2dの設計.md` の決め8。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{開いている編集ファイルの識別子, 座標軸};
+use blitz_editor_core::{座標軸, 開いている編集ファイルの識別子};
 use blitz_math::{ラジアン, ローカル};
 use blitz_model_editing_core::{試しの姿勢, 骨の識別子, 骨格};
 use blitz_model_editing_view::シーンビューで扱う形;
