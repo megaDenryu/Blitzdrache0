@@ -59,6 +59,36 @@ impl スキンウェイト {
     pub fn 骨の重み(&self, 骨: 骨の識別子) -> スキンの重み {
         self.組list.binary_search_by_key(&骨, 骨の重みの組::骨).map_or_else(|_| スキンの重み::零(), |添字| self.組list[添字].重み())
     }
+
+    // 消す骨の組を取り除き、その重みを移す先の骨の重みに足した値。和は1のまま変わらないので、割り直さない。移す先が無ければ、残りの組で和を1にそろえ直し、組が残らなければ None を返す。消す骨が付いていなければ、同じ値を返す。
+    pub(crate) fn with骨の重みを移した(&self, 消す骨: 骨の識別子, 移す先: Option<骨の識別子>) -> Option<Self> {
+        let Ok(消す位置) = self.組list.binary_search_by_key(&消す骨, 骨の重みの組::骨) else {
+            return Some(self.clone());
+        };
+        let 移す重み = self.組list[消す位置].重み();
+        let mut 残す組list = self.組list.clone();
+        残す組list.remove(消す位置);
+        match 移す先 {
+            Some(移す先) => Some(Self { 組list: calc重みを足した組list(残す組list, 移す先, 移す重み) }),
+            None => match Self::try_from組listの和をそろえて(残す組list) {
+                Ok(そろえたウェイト) => Some(そろえたウェイト),
+                Err(スキンウェイトの生成Error::全部の重みが0) => None,
+                Err(理由) => panic!("和が1のスキンウェイトから組を1つ取り除いても、骨は重ならないはずである(破れたのはバグである): {理由}"),
+            },
+        }
+    }
+}
+
+// 骨の順に並べた組の列で、骨の重みに重みを足した列。骨の組が無ければ、骨の順の位置へ組を差し込む。足した重みが f32 の丸めで 1 をわずかに超えたら 1 にする。
+fn calc重みを足した組list(mut 組list: Vec<骨の重みの組>, 骨: 骨の識別子, 足す重み: スキンの重み) -> Vec<骨の重みの組> {
+    match 組list.binary_search_by_key(&骨, 骨の重みの組::骨) {
+        Ok(位置) => {
+            let 足した重み = (組list[位置].重み().値() + 足す重み.値()).min(1.0);
+            組list[位置] = 骨の重みの組::from骨と重み(骨, スキンの重み::from範囲の中の実数(足した重み));
+        }
+        Err(位置) => 組list.insert(位置, 骨の重みの組::from骨と重み(骨, 足す重み)),
+    }
+    組list
 }
 
 // 骨の順に並べた組の列で、同じ骨が2回現れないことを確かめる。
