@@ -36,7 +36,7 @@ pub(in super::super) fn チャンク編集の道具を登録する() -> 登録�
         Box::new(モデルの道具::new(要素の領域::辺)),
         Box::new(モデルの道具::new(要素の領域::面)),
         Box::new(骨格の道具),
-        Box::new(試しの姿勢の道具),
+        Box::new(試しの姿勢の道具::default()),
         Box::new(ウェイトを塗る道具),
     ])
 }
