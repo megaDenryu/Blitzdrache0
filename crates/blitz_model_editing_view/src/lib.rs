@@ -87,6 +87,8 @@ mod 要素の領域の表記;
 mod 選ぶ要素の欄の材料def;
 #[path = "選んだ層def.rs"]
 mod 選んだ層def;
+#[path = "重ね描きの頂点の配分.rs"]
+mod 重ね描きの頂点の配分;
 #[path = "鏡に映す欄def.rs"]
 mod 鏡に映す欄def;
 #[path = "面の扇の分け方.rs"]
