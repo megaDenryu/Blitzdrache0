@@ -1,4 +1,4 @@
-//! 選んだ要素の保存の形。頂点・辺・面を、領域ごとに由来の表の番号の並びで持つ。
+//! 選んだ要素の保存の形。頂点・辺・面を、領域ごとに由来の表の番号のリストで持つ。
 
 use std::collections::BTreeSet;
 
@@ -23,12 +23,12 @@ impl 選んだ要素素データ {
         }
     }
 
-    // 番号が由来の表の合う行を指すかを検めて、選んだ要素を作る。同じ番号が重なっても、集合として1つにまとまる。
+    // 番号が由来の表の対応する種類の行を指すかを確認して、選んだ要素を作る。同じ番号が重なっても、集合として1つにまとまる。
     pub(super) fn try_to選んだ要素(&self, 表: &読んだ由来の表) -> Result<選んだ要素, モデルの値の確認Error> {
         match self {
-            Self::頂点(番号list) => Ok(選んだ要素::頂点(番号list.iter().map(|番号| 表.try_get頂点(*番号)).collect::<Result<BTreeSet<_>, _>>()?)),
+            Self::頂点(番号list) => Ok(選んだ要素::頂点(番号list.iter().map(|番号| 表.try_頂点の識別子(*番号)).collect::<Result<BTreeSet<_>, _>>()?)),
             Self::辺(両端list) => Ok(選んだ要素::辺(両端list.iter().map(|両端| 表.try_to辺の両端(両端)).collect::<Result<BTreeSet<_>, _>>()?)),
-            Self::面(番号list) => Ok(選んだ要素::面(番号list.iter().map(|番号| 表.try_get面(*番号)).collect::<Result<BTreeSet<_>, _>>()?)),
+            Self::面(番号list) => Ok(選んだ要素::面(番号list.iter().map(|番号| 表.try_面の識別子(*番号)).collect::<Result<BTreeSet<_>, _>>()?)),
         }
     }
 }

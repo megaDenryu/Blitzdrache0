@@ -19,9 +19,9 @@ impl 記録した面素データ {
         }
     }
 
-    // 識別子の番号が面の行を指し、角の番号が頂点の行を指すかを検めて、記録した面を作る。
+    // 識別子の番号が面の行を指し、角の番号が頂点の行を指すかを確認して、記録した面を作る。
     pub(super) fn try_to記録した面(&self, 表: &読んだ由来の表) -> Result<記録した面, モデルの値の確認Error> {
-        let 角の頂点list = self.角の頂点list.iter().map(|番号| 表.try_get頂点(*番号)).collect::<Result<Vec<_>, _>>()?;
-        Ok(記録した面::from識別子と角の頂点(表.try_get面(self.識別子)?, 角の頂点list))
+        let 角の頂点list = self.角の頂点list.iter().map(|番号| 表.try_頂点の識別子(*番号)).collect::<Result<Vec<_>, _>>()?;
+        Ok(記録した面::from識別子と角の頂点(表.try_面の識別子(self.識別子)?, 角の頂点list))
     }
 }
