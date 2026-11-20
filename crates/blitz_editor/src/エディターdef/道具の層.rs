@@ -10,6 +10,8 @@
 mod ギズモの線を置くときに借りるものdef;
 #[path = "道具の層/ギズモの道具def.rs"]
 pub(crate) mod ギズモの道具def;
+#[path = "道具の層/ドラッグで仮に当てた値def.rs"]
+mod ドラッグで仮に当てた値def;
 #[path = "道具の層/パネルの値の変更の依頼def.rs"]
 mod パネルの値の変更の依頼def;
 #[path = "道具の層/モデルのコマンドを当てる.rs"]
@@ -42,10 +44,15 @@ mod 道具の操作の結果def;
 mod 道路の道具def;
 #[path = "道具の層/選択の道具def.rs"]
 mod 選択の道具def;
+#[path = "道具の層/骨の線を画面へ置く.rs"]
+mod 骨の線を画面へ置く;
+#[path = "道具の層/骨を拾って選ぶ.rs"]
+mod 骨を拾って選ぶ;
 #[path = "道具の層/骨格の道具def.rs"]
 mod 骨格の道具def;
 
 pub(super) use ギズモの線を置くときに借りるものdef::ギズモの線を置くときに借りるもの;
+pub(super) use ドラッグで仮に当てた値def::ドラッグで仮に当てた値;
 pub(super) use パネルの値の変更の依頼def::パネルの値の変更の依頼;
 pub(super) use 登録した道具listdef::登録した道具List;
 pub(super) use 登録する道具::チャンク編集の道具を登録する;
