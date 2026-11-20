@@ -33,9 +33,9 @@ impl 値で塗り分けた面 {
             assert_eq!(位置list.len(), 頂点の数, "変形した位置の列の長さがメッシュの頂点の数と違う(呼ぶ側が頂点ごとに位置を写すという前提が破られた)");
         }
         self.頂点list.clear();
-        let 要る頂点の数: usize = メッシュ.面list().iter().map(|面| 面.角list().len().saturating_sub(2) * 3).sum();
+        let 要る頂点の数: usize = メッシュ.面list().iter().map(|面| 面の扇の分け方::iter三角形の角の添字(面.角list().len()).count() * 3).sum();
         if 要る頂点の数 > 値で塗り分けた面の頂点の数の上限 {
-            return Err(値で塗り分けた面の作り直しError::重ね描きの容量の配分を超えた { 要る頂点の数, 上限: 値で塗り分けた面の頂点の数の上限 });
+            return Err(値で塗り分けた面の作り直しError::値で塗り分けた面の頂点の数の超過 { 要る頂点の数, 上限: 値で塗り分けた面の頂点の数の上限 });
         }
         self.頂点list.reserve(要る頂点の数);
         for 面 in メッシュ.面list() {
