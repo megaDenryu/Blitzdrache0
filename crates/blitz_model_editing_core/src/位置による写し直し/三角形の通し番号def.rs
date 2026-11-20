@@ -12,4 +12,9 @@ impl 三角形の通し番号 {
     pub(super) fn from添字(添字: usize) -> Self {
         Self(添字)
     }
+
+    // 三角形を作った順の添字。三角形の通し番号から、その三角形を作った元の面を引くときに使う。
+    pub(super) fn 添字(self) -> usize {
+        self.0
+    }
 }

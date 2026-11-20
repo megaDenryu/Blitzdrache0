@@ -14,6 +14,8 @@ mod 値を写し直す記録def;
 mod 値を持つ三角形def;
 #[path = "位置による写し直し/写し直しの三角形def.rs"]
 mod 写し直しの三角形def;
+#[path = "位置による写し直し/写し直しの元の面def.rs"]
+mod 写し直しの元の面def;
 #[path = "位置による写し直し/写し直しの距離def.rs"]
 mod 写し直しの距離def;
 #[path = "位置による写し直し/座標軸に沿った箱def.rs"]
@@ -32,8 +34,11 @@ mod 記録した値の頂点def;
 mod 面の上で混ぜる値def;
 #[path = "位置による写し直し/面の値補間def.rs"]
 mod 面の値補間def;
+#[path = "位置による写し直し/面の角の値補間def.rs"]
+mod 面の角の値補間def;
 
 pub(crate) use 値を写し直す記録def::値を写し直す記録;
 pub(crate) use 範囲の外の扱いdef::範囲の外の扱い;
 pub(crate) use 記録した値の頂点def::記録した値の頂点;
 pub(crate) use 面の上で混ぜる値def::面の上で混ぜる値;
+pub(crate) use 面の角の値補間def::面の角の値補間;
