@@ -13,10 +13,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "uvの層の形.rs"]
-mod uvの層の形;
 #[path = "uvのつながりの島.rs"]
 mod uvのつながりの島;
+#[path = "uvの層の形.rs"]
+mod uvの層の形;
 #[path = "uvの形.rs"]
 mod uvの形;
 #[path = "uvの投影.rs"]
@@ -70,8 +70,8 @@ mod 頂点の移動;
 #[path = "骨格の形.rs"]
 mod 骨格の形;
 
-pub use uvの層の形::UVの層;
 pub use uvのつながりの島::calcuvのつながりの島list;
+pub use uvの層の形::UVの層;
 pub use uvの形::{UVの位置, UVの位置の生成Error, UVの移動量, UVの移動量の生成Error, 面の角のUV};
 pub use ゲームの形::{ゲームの形のスキン, ゲームの形の頂点ウェイト};
 pub use スキンウェイトの形::{
