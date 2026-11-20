@@ -803,6 +803,7 @@ name = "blitz_model_editing_view"
 version = "0.1.0"
 dependencies = [
  "blitz_design",
+ "blitz_display",
  "blitz_editor_core",
  "blitz_editor_draw_bundle",
  "blitz_editor_view",
