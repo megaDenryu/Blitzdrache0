@@ -1,8 +1,8 @@
-//! UVの位置の生成Error: 渡した成分が、UV の位置か UV の移動量として使えない理由。
+//! UVの位置の生成Error: 渡した成分が、UV の位置として使えない理由。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// UVの位置の生成Errorとは、渡した2つの成分が、UV の位置か UV の移動量として使えない理由のことである。どちらも有限の2成分である。
+/// UVの位置の生成Errorとは、渡した2つの成分(または動かした後の成分)が、UV の位置として使えない理由のことである。UV の位置は有限の2成分である。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum UVの位置の生成Error {
     /// u か v のどちらかが有限でない。
