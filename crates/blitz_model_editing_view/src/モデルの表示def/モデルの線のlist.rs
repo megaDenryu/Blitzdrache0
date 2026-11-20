@@ -10,16 +10,15 @@ use super::辺の線のlist::calc辺の線list;
 use super::選んだ面の内側の線のlist::calc選んだ面の内側の線list;
 use super::選んだ頂点の十字の線list::calc選んだ頂点の十字の線list;
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
-use crate::見せる頂点の位置def::見せる頂点の位置;
+use crate::見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
 
 /// 扱う形の辺の線と、選びの強調の線を、置く順に並べたlist。外接箱は、扱う形の全頂点を囲む世界の境界箱であり、頂点が無ければ無い。
-pub(super) fn calcモデルの線list(扱う形: &シーンビューで扱う形<'_>, 見せる位置: &見せる頂点の位置, 外接箱: Option<&世界の境界箱>) -> Vec<[重ね描きの頂点; 2]> {
-    let メッシュ = 扱う形.メッシュ();
+pub(super) fn calcモデルの線list(扱う形: &シーンビューで扱う形<'_>, 見せる位置: &見せる位置つきのメッシュ<'_>, 外接箱: Option<&世界の境界箱>) -> Vec<[重ね描きの頂点; 2]> {
     let 選び = 扱う形.find今の選び();
-    let mut 線list = calc辺の線list(メッシュ, 見せる位置, 選び.as_ref());
-    線list.extend(calc選んだ面の内側の線list(メッシュ, 見せる位置, 選び.as_ref()));
+    let mut 線list = calc辺の線list(見せる位置, 選び.as_ref());
+    線list.extend(calc選んだ面の内側の線list(見せる位置, 選び.as_ref()));
     if let Some(外接箱) = 外接箱 {
-        線list.extend(calc選んだ頂点の十字の線list(メッシュ, 見せる位置, 選び.as_ref(), 外接箱));
+        線list.extend(calc選んだ頂点の十字の線list(見せる位置, 選び.as_ref(), 外接箱));
     }
     線list
 }

@@ -110,6 +110,8 @@ mod 色で塗り分ける値def;
 mod 要素の領域の表記;
 #[path = "見せる姿勢と出どころdef.rs"]
 mod 見せる姿勢と出どころdef;
+#[path = "見せる位置つきのメッシュdef.rs"]
+mod 見せる位置つきのメッシュdef;
 #[path = "見せる頂点の位置def.rs"]
 mod 見せる頂点の位置def;
 #[path = "見せる骨の根と先def.rs"]
@@ -177,6 +179,7 @@ pub use 拾った要素def::拾った要素;
 pub use 筆の当たりdef::筆の当たり;
 pub use 色で塗り分ける値def::色で塗り分ける値;
 pub use 見せる姿勢と出どころdef::見せる姿勢と出どころ;
+pub use 見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
 pub use 見せる頂点の位置def::見せる頂点の位置;
 pub use 見せる骨の根と先def::見せる骨の根と先;
 pub use 試しの姿勢の世代番号def::試しの姿勢の世代番号;

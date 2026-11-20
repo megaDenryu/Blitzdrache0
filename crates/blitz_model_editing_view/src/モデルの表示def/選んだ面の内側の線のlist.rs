@@ -4,14 +4,14 @@
 
 use blitz_design::MEntity;
 use blitz_math::{ワールド, 位置};
-use blitz_model_editing_core::{メッシュの面, 位相つきのメッシュ, 選んだ要素};
+use blitz_model_editing_core::{メッシュの面, 選んだ要素};
 use blitz_render::重ね描きの頂点;
 
 use super::モデルの色::選びの強調の色;
 use super::線の頂点::to線の頂点;
 use super::辺の端の番号の組::calc縁を成す隣り合う組list;
 use crate::モデルの配置::toモデルのワールド位置;
-use crate::見せる頂点の位置def::見せる頂点の位置;
+use crate::見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
 
 /// 縁を面の中心へ寄せる割合。0なら縁と重なり、1なら中心の1点に潰れる。
 /// 小さいと、縁の辺の線と内側の線が画面で重なって見分けられず、大きいと、内側の線が中心の1点に潰れて面の形が読めない。その両方を避ける値として決めた。画面での見え方は実機で確かめる(`_doc/計画/実機で確かめること.md`)。
@@ -19,15 +19,15 @@ use crate::見せる頂点の位置def::見せる頂点の位置;
 const 縁を面の中心へ寄せる割合: f32 = 0.3;
 
 /// 選んだ面の内側の線のlist。選びが面でなければ空である。
-pub(super) fn calc選んだ面の内側の線list(メッシュ: &位相つきのメッシュ, 見せる位置: &見せる頂点の位置, 選び: Option<&選んだ要素>) -> Vec<[重ね描きの頂点; 2]> {
+pub(super) fn calc選んだ面の内側の線list(見せる位置: &見せる位置つきのメッシュ<'_>, 選び: Option<&選んだ要素>) -> Vec<[重ね描きの頂点; 2]> {
     let Some(選んだ要素::面(識別子set)) = 選び else {
         return Vec::new();
     };
-    メッシュ.面list().iter().filter(|面| 識別子set.contains(面.識別子())).flat_map(|面| calc面の内側の線list(見せる位置, 面)).collect()
+    見せる位置.メッシュ().面list().iter().filter(|面| 識別子set.contains(面.識別子())).flat_map(|面| calc面の内側の線list(見せる位置, 面)).collect()
 }
 
 // 面の角をモデルの配置で写し、面の中心へ寄せて、隣り合う角どうしを結んだ線。
-fn calc面の内側の線list(見せる位置: &見せる頂点の位置, 面: &メッシュの面) -> Vec<[重ね描きの頂点; 2]> {
+fn calc面の内側の線list(見せる位置: &見せる位置つきのメッシュ<'_>, 面: &メッシュの面) -> Vec<[重ね描きの頂点; 2]> {
     let 角list: Vec<位置<ワールド>> = 面.角list().iter().map(|番号| toモデルのワールド位置(見せる位置.位置(*番号))).collect();
     let 中心 = calc面の中心(&角list);
     let 寄せた角list: Vec<位置<ワールド>> = 角list.iter().map(|角| 中心.変位を足す((*角 - 中心).比で伸ばす(1.0 - 縁を面の中心へ寄せる割合))).collect();
