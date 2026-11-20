@@ -59,6 +59,8 @@ use 出力の引き継ぎdef::出力の引き継ぎ;
 use 属性の集まりdef::属性の集まり;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
 
+pub(crate) use 位相つきのメッシュの面の法線::try_calc角の位置listの法線;
+
 pub use メッシュの辺def::メッシュの辺;
 pub use メッシュの面def::メッシュの面;
 pub use メッシュの頂点def::メッシュの頂点;
