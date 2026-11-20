@@ -23,6 +23,8 @@ mod 骨の識別子def;
 mod 骨格def;
 #[path = "骨格の形/骨格の生成errordef.rs"]
 mod 骨格の生成errordef;
+#[path = "骨格の形/骨格の木の書き換え.rs"]
+mod 骨格の木の書き換え;
 
 pub(crate) use 姿勢を当てた骨def::姿勢を当てた骨;
 pub use 姿勢を当てた骨格def::姿勢を当てた骨格;

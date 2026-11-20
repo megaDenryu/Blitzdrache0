@@ -39,4 +39,16 @@ impl 骨 {
     pub fn 配置(&self) -> 骨の配置 {
         self.配置
     }
+
+    // 親を置き換えた骨。親が骨格にあることは、書き換えた骨格を作るときに確かめる。
+    #[must_use]
+    pub(crate) fn with親を置き換えた(&self, 親: Option<骨の識別子>) -> Self {
+        Self { 親, ..self.clone() }
+    }
+
+    // 配置を置き換えた骨。子の骨は動かさない(骨はつながらない)。
+    #[must_use]
+    pub(crate) fn with配置を置き換えた(&self, 配置: 骨の配置) -> Self {
+        Self { 配置, ..self.clone() }
+    }
 }
