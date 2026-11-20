@@ -13,7 +13,7 @@ impl M不変Data for 三角形の辺Kind {}
 impl MValueObject for 三角形の辺Kind {}
 
 impl 三角形の辺Kind {
-    pub(super) fn 始点の角の番号(self) -> usize {
+    pub(super) fn 始点の角の添字(self) -> usize {
         match self {
             Self::第1から第2 => 0,
             Self::第2から第3 => 1,
@@ -21,7 +21,7 @@ impl 三角形の辺Kind {
         }
     }
 
-    pub(super) fn 終点の角の番号(self) -> usize {
+    pub(super) fn 終点の角の添字(self) -> usize {
         match self {
             Self::第1から第2 => 1,
             Self::第2から第3 => 2,

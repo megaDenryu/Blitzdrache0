@@ -1,4 +1,4 @@
-//! ローカルの位置を囲む軸に沿った箱。空の位置listは箱を持たない。
+//! 座標軸に沿った箱: ローカルの位置を囲む、座標軸に沿った箱。位置が1つも無いときは箱を持たない。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, 位置};
@@ -6,15 +6,15 @@ use blitz_math::{メートル, ローカル, 位置};
 use super::写し直しの距離def::写し直しの距離;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(super) struct 位置の軸に沿った箱 {
+pub(super) struct 座標軸に沿った箱 {
     最小: 位置<ローカル>,
     最大: 位置<ローカル>,
 }
 
-impl M不変Data for 位置の軸に沿った箱 {}
-impl MValueObject for 位置の軸に沿った箱 {}
+impl M不変Data for 座標軸に沿った箱 {}
+impl MValueObject for 座標軸に沿った箱 {}
 
-impl 位置の軸に沿った箱 {
+impl 座標軸に沿った箱 {
     pub(super) fn from位置list(位置list: impl IntoIterator<Item = 位置<ローカル>>) -> Option<Self> {
         let mut 位置list = 位置list.into_iter();
         let 最初の位置 = 位置list.next()?;
@@ -31,7 +31,7 @@ impl 位置の軸に沿った箱 {
         写し直しの距離::from2点(self.最小, self.最大)
     }
 
-    pub(super) fn 補間の許容内にあるか(self, 対象: 位置<ローカル>, 許容距離: 写し直しの距離) -> bool {
+    pub(super) fn 許容距離内にあるか(self, 対象: 位置<ローカル>, 許容距離: 写し直しの距離) -> bool {
         写し直しの距離::from箱の外の隔たり(対象, self.最小, self.最大) <= 許容距離
     }
 }

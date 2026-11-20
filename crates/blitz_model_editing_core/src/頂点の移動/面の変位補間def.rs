@@ -1,14 +1,14 @@
-//! 補間用の三角形と許容距離と探索範囲を、同じ入力から1回だけ作って保持する値。
-//! 識別子の対応は呼び出し側が優先し、この値は位置による補間だけを担当する。
+//! 面の変位補間: 補間用の三角形と許容距離と探索範囲を、同じ入力から1回だけ作って保持する値。
+//! 識別子の対応付けは呼び出し側が先に行い、この値では位置による補間だけを行う。
 
 use std::collections::HashMap;
 
 use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_math::{ローカル, 位置, 変位};
 
-use super::位置の軸に沿った箱def::位置の軸に沿った箱;
 use super::写し直しの距離def::写し直しの距離;
 use super::変位を持つ三角形def::変位を持つ三角形;
+use super::座標軸に沿った箱def::座標軸に沿った箱;
 use super::最近点の変位def::最近点の変位;
 use super::{記録した面, 記録した頂点};
 use crate::メッシュの頂点;
@@ -17,7 +17,7 @@ use crate::メッシュの頂点;
 pub(super) struct 面の変位補間 {
     三角形list: Vec<変位を持つ三角形>,
     許容距離: 写し直しの距離,
-    範囲: Option<位置の軸に沿った箱>,
+    範囲: Option<座標軸に沿った箱>,
 }
 
 impl M不変Data for 面の変位補間 {}
@@ -46,19 +46,19 @@ impl 面の変位補間 {
                 }
             }
         }
-        let 範囲 = 位置の軸に沿った箱::from位置list(三角形list.iter().flat_map(|三角形| 三角形.角list().iter().copied()));
-        // 許容は張り直した面でなく、動かす前の全頂点の箱から決める。
-        let 元の範囲 = 位置の軸に沿った箱::from位置list(頂点list.iter().map(|頂点| 頂点.動かす前の位置()));
+        let 範囲 = 座標軸に沿った箱::from位置list(三角形list.iter().flat_map(|三角形| 三角形.角list().iter().copied()));
+        // 許容距離は、張り直した面ではなく、動かす前の全頂点を囲む箱から決める。
+        let 元の範囲 = 座標軸に沿った箱::from位置list(頂点list.iter().map(|頂点| 頂点.動かす前の位置()));
         let 許容距離 = 元の範囲.map_or_else(写し直しの距離::zero, |範囲| 範囲.calc対角線の距離().calc比で伸ばした距離(0.0001));
         Self { 三角形list, 許容距離, 範囲 }
     }
 
     pub(super) fn calc変位(&self, 対象: 位置<ローカル>) -> 変位<ローカル> {
-        if !self.範囲.is_some_and(|範囲| 範囲.補間の許容内にあるか(対象, self.許容距離)) {
+        if !self.範囲.is_some_and(|範囲| 範囲.許容距離内にあるか(対象, self.許容距離)) {
             return 変位::零();
         }
         let mut 最近点: Option<最近点の変位> = None;
-        // 面の順と扇の順を保ち、厳密に近い候補だけへ替えると同距離では先の候補が残る。
+        // 面の順と扇の順を保ち、より近い候補が見つかったときだけ置き換えることで、同じ距離の場合は先の候補を残す。
         for 三角形 in &self.三角形list {
             let 候補 = 三角形.calc最近点の距離と変位(対象);
             if 最近点.as_ref().is_none_or(|最近点| 候補.距離() < 最近点.距離()) {

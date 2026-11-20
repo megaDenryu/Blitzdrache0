@@ -7,8 +7,8 @@
 mod 三角形の辺kinddef;
 #[path = "頂点の移動/三角形の重心座標def.rs"]
 mod 三角形の重心座標def;
-#[path = "頂点の移動/位置の軸に沿った箱def.rs"]
-mod 位置の軸に沿った箱def;
+#[path = "頂点の移動/座標軸に沿った箱def.rs"]
+mod 座標軸に沿った箱def;
 #[path = "頂点の移動/写し直しの距離def.rs"]
 mod 写し直しの距離def;
 #[path = "頂点の移動/変位の有限の確認.rs"]

@@ -22,10 +22,10 @@ pub(super) struct 面取りの計画<'入力> {
 
 impl<'入力> 面取りの計画<'入力> {
     // 入力のメッシュと選んだ辺から、計画を作る。前提: 番号は入力のメッシュの辺の番号である。
-    pub(super) fn from選んだ辺(入力: &'入力 位相つきのメッシュ, 辺の選択: &BTreeSet<辺の番号>) -> Self {
+    pub(super) fn from選んだ辺(入力: &'入力 位相つきのメッシュ, 対象の辺set: &BTreeSet<辺の番号>) -> Self {
         let 隣接表 = メッシュの隣接表::from位相つきのメッシュ(入力);
-        let 輪list = calc選んだ辺に触れる頂点の輪list(入力, &隣接表, 辺の選択);
-        let 辺set = 面取りする辺Set::from選んだ辺(入力, &隣接表, &輪list, 辺の選択);
+        let 輪list = calc選んだ辺に触れる頂点の輪list(入力, &隣接表, 対象の辺set);
+        let 辺set = 面取りする辺Set::from選んだ辺(入力, &隣接表, &輪list, 対象の辺set);
         let 置き換えlist = 輪list
             .iter()
             .map(|輪| 輪.as_ref().filter(|輪| 辺set.面取りする辺に触れるか(輪)).map(|輪| 頂点の周りの角の置き換え::from輪と面取りする辺(輪, &辺set)))
@@ -57,7 +57,7 @@ impl<'入力> 面取りの計画<'入力> {
         let mut 角list = Vec::with_capacity(self.入力.面(面).角list().len());
         for 頂点 in self.入力.面(面).角list() {
             match &self.置き換えlist[頂点.添字()] {
-                Some(置き換え) => 角list.extend_from_slice(置き換え.置き換え(面)),
+                Some(置き換え) => 角list.extend_from_slice(置き換え.置き換えた角list(面)),
                 None => 角list.push(面取りの後の角::元の頂点(*頂点)),
             }
         }
@@ -85,10 +85,10 @@ impl<'入力> 面取りの計画<'入力> {
     }
 }
 
-// 頂点の番号の順に、選んだ辺に触れる頂点なら頂点の周りの面の輪(輪に並ばなければ無し)を、触れない頂点なら無しを並べる。輪を求めるのを、面取りしうる辺の端だけに絞る。
-fn calc選んだ辺に触れる頂点の輪list(入力: &位相つきのメッシュ, 隣接表: &メッシュの隣接表, 辺の選択: &BTreeSet<辺の番号>) -> Vec<Option<頂点の周りの面の輪>> {
+// 頂点の番号の順に、選んだ辺に触れる頂点なら頂点の周りの面の輪(輪に並ばなければ None)を、触れない頂点なら None を並べる。輪を求めるのを、面取りしうる辺の端だけに絞る。
+fn calc選んだ辺に触れる頂点の輪list(入力: &位相つきのメッシュ, 隣接表: &メッシュの隣接表, 対象の辺set: &BTreeSet<辺の番号>) -> Vec<Option<頂点の周りの面の輪>> {
     let mut 触れるかlist = vec![false; 入力.頂点list().len()];
-    for 辺 in 辺の選択 {
+    for 辺 in 対象の辺set {
         触れるかlist[入力.辺(*辺).小さい方の端().添字()] = true;
         触れるかlist[入力.辺(*辺).大きい方の端().添字()] = true;
     }
