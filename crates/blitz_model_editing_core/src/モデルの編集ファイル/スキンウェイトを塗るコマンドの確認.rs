@@ -4,6 +4,8 @@
 
 use std::collections::HashMap;
 
+use blitz_design::MEntity;
+
 use crate::{スキンウェイトの塗り方, モデルのコマンドの確認Error, モデルのファイル, モデルの書き換え, 層の識別子, 頂点ごとの塗る量, 頂点の識別子, 骨の識別子};
 
 impl モデルのファイル {
