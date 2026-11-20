@@ -40,7 +40,7 @@ mod 鏡に映す;
 mod 当て直し;
 #[path = "押し出し.rs"]
 mod 押し出し;
-#[path = "手作業の箱.rs"]
+#[path = "手作業の箱の形.rs"]
 mod 手作業の箱の形;
 #[path = "属性.rs"]
 mod 属性;
