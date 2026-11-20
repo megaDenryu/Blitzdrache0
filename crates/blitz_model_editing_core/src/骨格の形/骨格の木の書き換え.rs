@@ -15,7 +15,7 @@ impl 骨格 {
         let 次に発行する骨の識別子 = 足す骨.識別子().calc次の識別子();
         let mut 骨list = self.骨list().to_vec();
         骨list.push(足す骨);
-        Self::from不変条件を保つ骨list(calc深さ優先の先行順に並べた(骨list), 次に発行する骨の識別子)
+        Self::from不変条件を保つ骨list(calc深さ優先の先行順に並べた骨list(骨list), 次に発行する骨の識別子)
     }
 
     // 骨を消した骨格。消した骨の子は、消した骨の親へつなぎ直す(消した骨が根なら、子は根になる)。次に発行する骨の識別子は戻さない。前提: 消す骨は骨格にある骨である。
@@ -28,7 +28,7 @@ impl 骨格 {
             .filter(|骨| *骨.識別子() != 消す識別子)
             .map(|骨| if 骨.親() == Some(消す識別子) { 骨.with親を置き換えた(消す骨.親()) } else { 骨.clone() })
             .collect();
-        Self::from不変条件を保つ骨list(calc深さ優先の先行順に並べた(骨list), self.次に発行する骨の識別子())
+        Self::from不変条件を保つ骨list(calc深さ優先の先行順に並べた骨list(骨list), self.次に発行する骨の識別子())
     }
 
     // 骨1本の配置を置き換えた骨格。子の骨は動かさず、並びも変えない。前提: 骨は骨格にある。
@@ -42,7 +42,7 @@ impl 骨格 {
     #[must_use]
     pub(crate) fn with骨の親を変えた(&self, 親を変える骨: 骨の識別子, 親: Option<骨の識別子>) -> Self {
         let 骨list = self.骨list().iter().map(|骨| if *骨.識別子() == 親を変える骨 { 骨.with親を置き換えた(親) } else { 骨.clone() }).collect();
-        Self::from不変条件を保つ骨list(calc深さ優先の先行順に並べた(骨list), self.次に発行する骨の識別子())
+        Self::from不変条件を保つ骨list(calc深さ優先の先行順に並べた骨list(骨list), self.次に発行する骨の識別子())
     }
 
     // 確認を通った書き換えの結果の骨の列から骨格を作る。前提: 骨の列は骨格の不変条件を保つ。破れていればプログラムの誤りとして panic する。
@@ -55,14 +55,14 @@ impl 骨格 {
 }
 
 // 骨の列を、深さ優先の先行順(親が先、兄弟は骨の識別子の順)に並べ直す。前提: 親はどれも列の中にあり、親をたどると根に着く(輪にならない)。
-fn calc深さ優先の先行順に並べた(骨list: Vec<骨>) -> Vec<骨> {
+fn calc深さ優先の先行順に並べた骨list(骨list: Vec<骨>) -> Vec<骨> {
     let mut 残りの骨map: BTreeMap<骨の識別子, 骨> = 骨list.into_iter().map(|骨| (*骨.識別子(), 骨)).collect();
     let mut 親ごとの子map: BTreeMap<Option<骨の識別子>, Vec<骨の識別子>> = BTreeMap::new();
     for 骨 in 残りの骨map.values() {
         親ごとの子map.entry(骨.親()).or_default().push(*骨.識別子());
     }
     let mut 並べた骨list = Vec::with_capacity(残りの骨map.len());
-    let mut これから置く骨list: Vec<骨の識別子> = 親ごとの子map.get(&None).map_or_else(Vec::new, |根list| 根list.iter().rev().copied().collect());
+    let mut これから置く骨list: Vec<骨の識別子> = 親ごとの子map.get(&None).map_or_else(Vec::new, |根の骨list| 根の骨list.iter().rev().copied().collect());
     while let Some(置く骨) = これから置く骨list.pop() {
         if let Some(子list) = 親ごとの子map.get(&Some(置く骨)) {
             これから置く骨list.extend(子list.iter().rev().copied());

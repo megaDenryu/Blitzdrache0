@@ -23,12 +23,12 @@ impl スキンウェイト {
     pub fn try_from組listの和をそろえて(mut 組list: Vec<和をそろえる前の骨の重みの組>) -> Result<Self, スキンウェイトの生成Error> {
         組list.sort_by_key(和をそろえる前の骨の重みの組::骨);
         check骨の重なり(&組list.iter().map(|組| 組.骨()).collect::<Vec<_>>())?;
-        let 和 = calc前の重みの和(&組list);
+        let 和 = calc重みの和(組list.iter().map(|組| 組.重み().値()));
         if 和 <= 0.0 {
             return Err(スキンウェイトの生成Error::全部の重みが0);
         }
         let 残す組list: Vec<和をそろえる前の骨の重みの組> = 組list.into_iter().filter(|組| 組.重み().値() / 和 >= Self::落とす重みの下限).collect();
-        let 残りの和 = calc前の重みの和(&残す組list);
+        let 残りの和 = calc重みの和(残す組list.iter().map(|組| 組.重み().値()));
         if 残す組list.is_empty() || 残りの和 <= 0.0 {
             return Err(スキンウェイトの生成Error::全部の重みが0);
         }
@@ -43,7 +43,7 @@ impl スキンウェイト {
         if let Some(組) = 組list.iter().find(|組| 組.重み().値() <= 0.0) {
             return Err(スキンウェイトの生成Error::重みが0の組がある { 骨: 組.骨() });
         }
-        let 和 = calc重みの和(&組list);
+        let 和 = calc重みの和(組list.iter().map(|組| 組.重み().値()));
         if (和 - 1.0).abs() > Self::和の許す誤差 {
             return Err(スキンウェイトの生成Error::和が1でない { 和 });
         }
@@ -69,7 +69,10 @@ impl スキンウェイト {
         let mut 残す組list = self.組list.clone();
         残す組list.remove(消す位置);
         match 移す先 {
-            Some(移す先) => Some(Self { 組list: calc重みを足した組list(残す組list, 移す先, 移す重み) }),
+            Some(移す先) => match Self::try_from和が1の組list(calc重みを足した組list(残す組list, 移す先, 移す重み)) {
+                Ok(移したウェイト) => Some(移したウェイト),
+                Err(理由) => panic!("和が1のスキンウェイトで、消す骨の重みを移す先の骨へ足しても、和は1のままのはずである(破れたのはバグである): {理由}"),
+            },
             None => match Self::try_from組listの和をそろえて(残す組list.into_iter().map(|組| 和をそろえる前の骨の重みの組::from骨と重み(組.骨(), 和をそろえる前の重み::fromスキンの重み(組.重み()))).collect()) {
                 Ok(そろえたウェイト) => Some(そろえたウェイト),
                 Err(スキンウェイトの生成Error::全部の重みが0) => None,
@@ -99,12 +102,7 @@ fn check骨の重なり(並べた骨list: &[骨の識別子]) -> Result<(), ス�
     }
 }
 
-// 組の列の重みの和。
-fn calc重みの和(組list: &[骨の重みの組]) -> f32 {
-    組list.iter().map(|組| 組.重み().値()).sum()
-}
-
-// 和をそろえる前の組の列の重みの和。
-fn calc前の重みの和(組list: &[和をそろえる前の骨の重みの組]) -> f32 {
-    組list.iter().map(|組| 組.重み().値()).sum()
+// 重みの和。和をそろえる前の組の列にも、そろえた後の組の列にも使う。
+fn calc重みの和(重みlist: impl Iterator<Item = f32>) -> f32 {
+    重みlist.sum()
 }

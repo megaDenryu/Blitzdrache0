@@ -19,7 +19,7 @@ impl 和をそろえる前の重み {
             return Err(和をそろえる前の重みの生成Error::有限でない);
         }
         if 値 < 0.0 {
-            return Err(和をそろえる前の重みの生成Error::負);
+            return Err(和をそろえる前の重みの生成Error::負である);
         }
         Ok(Self(値))
     }
