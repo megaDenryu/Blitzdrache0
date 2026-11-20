@@ -52,8 +52,8 @@ impl スキンの層 {
 
     // 記録の中の全部のウェイトで、消す骨の重みを移す先へ移したスキンの層。記録の形は共有し、取り直さない。骨を消すコマンドが使う。
     #[must_use]
-    pub(crate) fn with骨を移した(&self, 消す骨: 骨の識別子, 移す先: Option<骨の識別子>) -> Self {
-        let ウェイトlist = self.記録.ウェイトlist().iter().map(|ウェイト| ウェイト.with骨を移した(消す骨, 移す先)).collect();
+    pub(crate) fn with骨の重みを移した(&self, 消す骨: 骨の識別子, 移す先: Option<骨の識別子>) -> Self {
+        let ウェイトlist = self.記録.ウェイトlist().iter().map(|ウェイト| ウェイト.with骨の重みを移した(消す骨, 移す先)).collect();
         match スキンウェイトの記録::try_from形とウェイトlist(Arc::clone(self.記録.形()), ウェイトlist) {
             Ok(記録) => Self { 記録 },
             Err(理由) => panic!("ウェイトを1つずつ書き換えた列は、記録した形の頂点の数と同じ長さのはずである(破れたのはバグである): {理由}"),
