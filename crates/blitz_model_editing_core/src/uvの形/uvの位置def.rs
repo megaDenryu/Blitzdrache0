@@ -1,6 +1,7 @@
 //! UVの位置: 面の角がテクスチャの画像のどの位置に当たるかを表す、有限の2成分。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_math::try_to単精度の無次元量;
 
 use super::{UVの位置の生成Error, UVの移動量};
 
@@ -22,6 +23,14 @@ impl UVの位置 {
             return Err(UVの位置の生成Error::有限でない成分 { u, v });
         }
         Ok(Self { u, v })
+    }
+
+    // 倍精度の2つの成分を単精度へ狭めて、UV の位置を作る。どちらかが有限でないか、単精度に収まらなければ断る。途中の計算を倍精度で行う呼び手(投影・混ぜる引き継ぎ・位置での写し直し)が、倍精度から UV の位置へ変える口はここだけである。
+    pub(crate) fn try_from倍精度成分(u: f64, v: f64) -> Result<Self, UVの位置の生成Error> {
+        let (Ok(単精度のu), Ok(単精度のv)) = (try_to単精度の無次元量(u), try_to単精度の無次元量(v)) else {
+            return Err(UVの位置の生成Error::単精度に収まらない成分 { u, v });
+        };
+        Self::try_from成分(単精度のu, 単精度のv)
     }
 
     /// u の成分。
