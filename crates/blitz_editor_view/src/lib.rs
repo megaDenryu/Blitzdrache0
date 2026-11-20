@@ -175,6 +175,14 @@ mod 道具の名乗りdef;
 mod 道具の名乗りlistdef;
 #[path = "道具の画面が組む部品.rs"]
 mod 道具の画面が組む部品;
+#[path = "筆の半径の範囲def.rs"]
+mod 筆の半径の範囲def;
+#[path = "筆の強さdef.rs"]
+mod 筆の強さdef;
+#[path = "筆の設定def.rs"]
+mod 筆の設定def;
+#[path = "筆の設定の変更def.rs"]
+mod 筆の設定の変更def;
 #[path = "道具の識別子def.rs"]
 mod 道具の識別子def;
 #[path = "道具へ渡す操作def.rs"]

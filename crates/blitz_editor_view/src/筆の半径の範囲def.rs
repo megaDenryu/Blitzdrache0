@@ -1,0 +1,38 @@
+//! 筆の半径の範囲: 筆の設定のスライダーで選べる影響半径の最小と最大。道具が、塗る形の大きさに合わせて決めて渡す。
+
+use std::ops::RangeInclusive;
+
+use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_core::影響半径;
+
+/// 筆の半径の範囲とは、筆の設定のスライダーで選べる影響半径の最小と最大の組のことであり、最小は最大より小さい。モデルとチャンクで形の大きさが違うため、道具が決めて渡す。
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct 筆の半径の範囲 {
+    最小: 影響半径,
+    最大: 影響半径,
+}
+
+impl M不変Data for 筆の半径の範囲 {}
+impl MValueObject for 筆の半径の範囲 {}
+
+impl 筆の半径の範囲 {
+    /// 最小が最大より小さいことを確かめて作る。満たさなければ無い。
+    pub fn new(最小: 影響半径, 最大: 影響半径) -> Option<Self> {
+        (最小.長さ().値() < 最大.長さ().値()).then_some(Self { 最小, 最大 })
+    }
+
+    /// 選べる半径の最小。
+    pub fn 最小(&self) -> 影響半径 {
+        self.最小
+    }
+
+    /// 選べる半径の最大。
+    pub fn 最大(&self) -> 影響半径 {
+        self.最大
+    }
+
+    /// スライダーへ渡す、メートルの範囲。
+    pub fn toスライダーの範囲(&self) -> RangeInclusive<f32> {
+        self.最小.長さ().値()..=self.最大.長さ().値()
+    }
+}
