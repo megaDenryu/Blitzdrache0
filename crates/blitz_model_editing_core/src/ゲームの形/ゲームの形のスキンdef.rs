@@ -1,11 +1,9 @@
 //! ゲームの形のスキン: 関節listと、頂点ごとの骨4本までのウェイトと、元の位置の列。変形はこの形を通す。
 
-use std::collections::BTreeMap;
-
 use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_math::{ローカル, 位置, 変位, 変換};
 
-use super::ゲームの形の頂点ウェイト;
+use super::{ゲームの形の頂点ウェイト, 関節の添字の表};
 use crate::{メッシュの頂点, 位相つきのメッシュ, 姿勢を当てた骨格, 骨の識別子, 骨格};
 
 /// ゲームの形のスキンとは、関節list(骨格の骨の列の順の骨の識別子)と、頂点ごとのゲームの形の頂点ウェイトと、頂点ごとの元の位置の組のことである。頂点ウェイトと元の位置は、同じメッシュの頂点の順で、長さが等しい。
@@ -25,17 +23,10 @@ impl ゲームの形のスキン {
     pub fn from骨格とメッシュ(骨格: &骨格, メッシュ: &位相つきのメッシュ) -> Option<Self> {
         let ウェイトlist = メッシュ.スキンウェイトlist()?;
         let 関節list: Vec<骨の識別子> = 骨格.骨list().iter().map(|骨| *骨.識別子()).collect();
-        let 関節の添字map: BTreeMap<骨の識別子, u16> = 関節list
-            .iter()
-            .enumerate()
-            .map(|(添字, 骨)| match u16::try_from(添字) {
-                Ok(添字) => (*骨, 添字),
-                Err(_) => panic!("骨格の骨の数は上限 {} 以下なので、関節の添字は u16 に収まるはずである(破れたのはバグである): {添字}", 骨格::骨の数の上限),
-            })
-            .collect();
+        let 関節の添字の表 = 関節の添字の表::from関節list(&関節list);
         Some(Self {
             関節list,
-            頂点ウェイトlist: ウェイトlist.iter().map(|ウェイト| ゲームの形の頂点ウェイト::from4本に切った(ウェイト, &関節の添字map)).collect(),
+            頂点ウェイトlist: ウェイトlist.iter().map(|ウェイト| ゲームの形の頂点ウェイト::from頂点のスキンウェイト(ウェイト, &関節の添字の表)).collect(),
             元の位置list: メッシュ.頂点list().iter().map(メッシュの頂点::位置).collect(),
         })
     }
