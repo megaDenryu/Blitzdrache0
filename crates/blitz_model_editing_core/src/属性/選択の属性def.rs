@@ -8,7 +8,7 @@ use crate::{属性の値の列, 属性の名前, 属性の鍵, 要素の領域, 
 
 /// 選択の属性とは、選んだ要素の領域と、その領域の要素の列と同じ長さの、要素ごとの真偽の値の列の組のことである。
 /// メッシュの中では、名前が `選択` である属性として、領域ごとに値の列を持つ。選択の属性を持つ領域は高々1つである(選ぶ操作が保つ)。値の列の長さが領域の要素の数に等しいことは、要素の数を知るメッシュが確かめる。
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 選択の属性 {
     領域: 要素の領域,
     値の列: 属性の値の列,
@@ -53,12 +53,12 @@ impl 選択の属性 {
         self.find選んだ番号set(要素の領域::辺, 辺の番号::from添字)
     }
 
-    // 指定した領域のとき、値が true の要素の番号の集合を返す。領域が違うか、値が true の要素が1つも無ければ None を返す。
+    // 指定した領域のとき、値が true の要素の番号の集合を返す。領域が違うか、値の種類が真偽でないか、値が true の要素が1つも無ければ None を返す。
     fn find選んだ番号set<番号: Ord>(&self, 領域: 要素の領域, 番号にする: impl Fn(usize) -> 番号) -> Option<BTreeSet<番号>> {
         if self.領域 != 領域 {
             return None;
         }
-        let 番号set: BTreeSet<番号> = self.値の列.真偽list().iter().enumerate().filter(|(_, 選ばれているか)| **選ばれているか).map(|(添字, _)| 番号にする(添字)).collect();
+        let 番号set: BTreeSet<番号> = self.値の列.真偽list()?.iter().enumerate().filter(|(_, 選ばれているか)| **選ばれているか).map(|(添字, _)| 番号にする(添字)).collect();
         (!番号set.is_empty()).then_some(番号set)
     }
 }
