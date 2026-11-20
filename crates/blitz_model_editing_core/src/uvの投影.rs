@@ -22,6 +22,6 @@ use 島を置くマスdef::島を置くマス;
 use 投影した島def::投影した島;
 use 投影した点def::投影した点;
 use 投影の方向def::投影の方向;
-use 面のつながりdef::面のつながり;
 
 pub(crate) use 箱の6方向への投影::calc6方向へ投影したuvlist;
+pub(crate) use 面のつながりdef::面のつながり;
