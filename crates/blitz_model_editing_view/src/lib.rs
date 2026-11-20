@@ -18,6 +18,10 @@
 
 #[path = "ゲームの形のスキンの控えdef.rs"]
 mod ゲームの形のスキンの控えdef;
+#[path = "スキンの層の欄の材料def.rs"]
+mod スキンの層の欄の材料def;
+#[path = "スキンの自動付与の押下def.rs"]
+mod スキンの自動付与の押下def;
 #[path = "シーンビューで扱う形def.rs"]
 mod シーンビューで扱う形def;
 #[path = "ファイルを添えた欄の操作def.rs"]
@@ -36,6 +40,8 @@ mod モデルの道具の名乗りdef;
 mod モデルの配置;
 #[path = "モデルを指すカーソルdef.rs"]
 mod モデルを指すカーソルdef;
+#[path = "モデルの筆の設定の初めの値.rs"]
+mod モデルの筆の設定の初めの値;
 #[path = "ローカルの光線def.rs"]
 mod ローカルの光線def;
 #[path = "ワールドに置いた形def.rs"]
