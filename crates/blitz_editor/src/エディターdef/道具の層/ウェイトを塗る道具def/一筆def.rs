@@ -5,9 +5,10 @@
 
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_editor_view::筆の設定;
-use blitz_model_editing_core::{モデルCommand, モデルのファイル, 層の計算の結果, 頂点ごとの塗る量の生成Error};
+use blitz_model_editing_core::{モデルCommand, モデルのファイル, 層の計算の結果};
 use blitz_model_editing_view::{モデルの仮の形, 筆の当たり};
 
+use super::一筆のコマンドの変換errordef::一筆のコマンドの変換Error;
 use super::一筆の仮の形def::一筆の仮の形;
 use super::塗り先def::塗り先;
 use super::頂点ごとの最大の量def::頂点ごとの最大の量;
@@ -56,11 +57,9 @@ impl 一筆 {
         }
     }
 
-    /// 放したときに当てるコマンド。ファイルが開いていないか、量が空か、スキンの層の結果に量の頂点が1つも無ければ、当てるものが無いので無い。
-    pub(super) fn try_toウェイトを塗るコマンド(&self, 管理: &開いているファイルの管理) -> Result<Option<モデルCommand>, 頂点ごとの塗る量の生成Error> {
-        let Some(ファイル) = self.find開いているファイル(管理) else {
-            return Ok(None);
-        };
+    /// 放したときに当てるコマンド。量が空か、スキンの層の結果に量の頂点が1つも無ければ、当てるものが無いので無い。塗り先のファイルが開いていないか、塗り先のスキンの層が無いか、量から塗る量を作れなければ、失敗である。
+    pub(super) fn try_toウェイトを塗るコマンド(&self, 管理: &開いているファイルの管理) -> Result<Option<モデルCommand>, 一筆のコマンドの変換Error> {
+        let ファイル = self.find開いているファイル(管理).ok_or(一筆のコマンドの変換Error::塗り先のファイルが開いていない)?;
         self.try_toコマンドを作る(ファイル)
     }
 
@@ -81,11 +80,9 @@ impl 一筆 {
         Some(管理.開いているファイルlist().find型付きのファイル::<モデルのファイル>(self.塗り先.ファイル())?.ファイル())
     }
 
-    // 量を、スキンの層の結果のメッシュの頂点だけに絞った、塗り足すコマンドにする。スキンの層の結果が無いか、量が空なら無い。
-    fn try_toコマンドを作る(&self, ファイル: &モデルのファイル) -> Result<Option<モデルCommand>, 頂点ごとの塗る量の生成Error> {
-        let Some(結果) = ファイル.層の計算の結果(self.塗り先.スキンの層()) else {
-            return Ok(None);
-        };
+    // 量を、スキンの層の結果のメッシュの頂点だけに絞った、塗り足すコマンドにする。量が空なら無い。スキンの層の結果が無ければ失敗である。
+    fn try_toコマンドを作る(&self, ファイル: &モデルのファイル) -> Result<Option<モデルCommand>, 一筆のコマンドの変換Error> {
+        let 結果 = ファイル.層の計算の結果(self.塗り先.スキンの層()).ok_or(一筆のコマンドの変換Error::塗り先のスキンの層が無い)?;
         Ok(self.量.try_to塗る量(結果.メッシュ())?.map(|量| self.塗り先.to塗り足すコマンド(量)))
     }
 }
