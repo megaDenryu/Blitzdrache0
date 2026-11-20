@@ -124,6 +124,8 @@ mod 選ぶ要素の欄の材料def;
 mod 選んだ層def;
 #[path = "選んだ骨def.rs"]
 mod 選んだ骨def;
+#[path = "選んだ骨と親の候補def.rs"]
+mod 選んだ骨と親の候補def;
 #[path = "選んだ骨と試しの姿勢def.rs"]
 mod 選んだ骨と試しの姿勢def;
 #[path = "選んだ骨の置き換えdef.rs"]
