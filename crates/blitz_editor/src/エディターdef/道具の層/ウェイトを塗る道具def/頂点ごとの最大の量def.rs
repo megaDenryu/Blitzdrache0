@@ -4,6 +4,7 @@
 
 use std::collections::HashMap;
 
+use blitz_design::MEntity;
 use blitz_editor_view::筆の設定;
 use blitz_math::try_to単精度の無次元量;
 use blitz_model_editing_core::{スキンの重み, 位相つきのメッシュ, 頂点ごとの塗る量, 頂点ごとの塗る量の生成Error, 頂点の識別子};

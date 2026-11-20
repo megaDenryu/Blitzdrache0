@@ -2,7 +2,7 @@
 //! 一筆のあいだ、この値は変わらない。ドラッグのあいだはファイルの操作と取り消しとやり直しが効かず、塗る骨とスキンの層も押し下げの時点のまま使うためである。
 //! 参照: `_doc/設計/モデル編集の道具の骨格とスキンウェイト/任務2bの設計.md` の決め4。
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_model_editing_core::{スキンウェイトの塗り方, モデルCommand, モデルのファイル, 元の形の層, 層の識別子, 頂点ごとの塗る量, 骨の識別子};
 use blitz_model_editing_view::シーンビューで扱う形;
