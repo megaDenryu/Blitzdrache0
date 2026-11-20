@@ -5,8 +5,8 @@ use std::collections::HashMap;
 use blitz_design::{MEntity, M不変Data};
 use blitz_math::{ローカル, 位置};
 
-use super::三角形の通し番号def::三角形の通し番号;
 use super::三角形の箱の木def::三角形の箱の木;
+use super::三角形の通し番号def::三角形の通し番号;
 use super::値を持つ三角形def::値を持つ三角形;
 use super::写し直しの距離def::写し直しの距離;
 use super::座標軸に沿った箱def::座標軸に沿った箱;
@@ -50,7 +50,10 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
         // 許容距離は張り直した面でなく、記録した全頂点を囲む箱から決める。
         let 元の範囲 = 座標軸に沿った箱::from位置list(頂点list.iter().map(|頂点| 頂点.位置()));
         let 許容距離 = 元の範囲.map_or_else(写し直しの距離::zero, |範囲| 範囲.calc対角線の距離().calc比で伸ばした距離(許容距離の比));
-        Self { 索引: 三角形の箱の木::from三角形list(三角形list), 許容距離 }
+        Self {
+            索引: 三角形の箱の木::from三角形list(三角形list),
+            許容距離,
+        }
     }
 
     pub(super) fn calc値(&self, 対象: 位置<ローカル>, 範囲の外: &範囲の外の扱い<値>) -> 値 {
@@ -67,7 +70,11 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
         match 最近点 {
             Some(最近点) => match 範囲の外 {
                 範囲の外の扱い::記録の範囲から遠ければ既定の値 { 既定の値 } => {
-                    if 最近点.距離() <= self.許容距離 { 最近点.calc値() } else { 既定の値.clone() }
+                    if 最近点.距離() <= self.許容距離 {
+                        最近点.calc値()
+                    } else {
+                        既定の値.clone()
+                    }
                 }
                 範囲の外の扱い::一番近い面の値 { .. } => 最近点.calc値(),
             },

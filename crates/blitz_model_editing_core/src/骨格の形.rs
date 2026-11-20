@@ -13,25 +13,25 @@ mod 試しの姿勢def;
 mod 試しの姿勢の計算;
 #[path = "骨格の形/骨def.rs"]
 mod 骨def;
+#[path = "骨格の形/骨の識別子def.rs"]
+mod 骨の識別子def;
 #[path = "骨格の形/骨の配置def.rs"]
 mod 骨の配置def;
 #[path = "骨格の形/骨の配置の生成errordef.rs"]
 mod 骨の配置の生成errordef;
-#[path = "骨格の形/骨の識別子def.rs"]
-mod 骨の識別子def;
 #[path = "骨格の形/骨格def.rs"]
 mod 骨格def;
-#[path = "骨格の形/骨格の生成errordef.rs"]
-mod 骨格の生成errordef;
 #[path = "骨格の形/骨格の木の書き換え.rs"]
 mod 骨格の木の書き換え;
+#[path = "骨格の形/骨格の生成errordef.rs"]
+mod 骨格の生成errordef;
 
 pub(crate) use 姿勢を当てた骨def::姿勢を当てた骨;
 pub use 姿勢を当てた骨格def::姿勢を当てた骨格;
 pub use 試しの姿勢def::試しの姿勢;
 pub use 骨def::骨;
+pub use 骨の識別子def::骨の識別子;
 pub use 骨の配置def::骨の配置;
 pub use 骨の配置の生成errordef::骨の配置の生成Error;
-pub use 骨の識別子def::骨の識別子;
 pub use 骨格def::骨格;
 pub use 骨格の生成errordef::骨格の生成Error;

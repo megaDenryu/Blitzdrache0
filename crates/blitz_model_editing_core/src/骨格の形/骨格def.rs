@@ -35,7 +35,7 @@ impl 骨格 {
     pub(crate) fn try_from骨listと次に発行する骨の識別子(骨list: Vec<骨>, 次に発行する骨の識別子: 骨の識別子) -> Result<Self, 骨格の生成Error> {
         if 次に発行する骨の識別子.番号() == u32::MAX {
             return Err(骨格の生成Error::次に発行する骨の識別子が範囲の外 {
-                次に発行する骨: 次に発行する骨の識別子,
+                次に発行する骨: 次に発行する骨の識別子
             });
         }
         if 骨list.len() > Self::骨の数の上限 {

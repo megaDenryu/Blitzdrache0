@@ -4,9 +4,11 @@ use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 
-use super::{モデルの値の確認Error, 由来の表の書き手, 記録した形の頂点素データdef::記録した形の頂点素データ, 記録した面素データ, 読んだ由来の表, 頂点のスキンウェイト素データdef::頂点のスキンウェイト素データ};
-use crate::属性の層の形::{スキンウェイトの記録, 記録した形};
+use super::{
+    モデルの値の確認Error, 由来の表の書き手, 記録した形の頂点素データdef::記録した形の頂点素データ, 記録した面素データ, 読んだ由来の表, 頂点のスキンウェイト素データdef::頂点のスキンウェイト素データ
+};
 use crate::スキンの層;
+use crate::属性の層の形::{スキンウェイトの記録, 記録した形};
 
 #[derive(Serialize, Deserialize)]
 pub(super) struct スキンの層素データ {

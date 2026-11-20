@@ -153,6 +153,24 @@ mod 画面から求めた操作def;
 mod 画面の装飾;
 #[path = "確定前の欄の変更def.rs"]
 mod 確定前の欄の変更def;
+#[path = "筆の半径の範囲def.rs"]
+mod 筆の半径の範囲def;
+#[path = "筆の強さdef.rs"]
+mod 筆の強さdef;
+#[path = "筆の範囲の輪def.rs"]
+mod 筆の範囲の輪def;
+#[path = "筆の設定def.rs"]
+mod 筆の設定def;
+#[path = "筆の設定の変更def.rs"]
+mod 筆の設定の変更def;
+#[path = "筆の輪の三角形def.rs"]
+mod 筆の輪の三角形def;
+#[path = "筆の輪の部分def.rs"]
+mod 筆の輪の部分def;
+#[path = "筆の輪を置く平面def.rs"]
+mod 筆の輪を置く平面def;
+#[path = "筆の輪を置く面def.rs"]
+mod 筆の輪を置く面def;
 #[path = "絵を描く欄の前回の状態def.rs"]
 mod 絵を描く欄の前回の状態def;
 #[path = "編集の受け付けdef.rs"]
@@ -165,6 +183,8 @@ mod 編集対象の見出しdef;
 mod 視点の操作def;
 #[path = "視線の光線def.rs"]
 mod 視線の光線def;
+#[path = "輪の平面の上の変位def.rs"]
+mod 輪の平面の上の変位def;
 #[path = "道具のパネルdef.rs"]
 mod 道具のパネルdef;
 #[path = "道具のパネルの新しい値と求める操作def.rs"]
@@ -175,26 +195,6 @@ mod 道具の名乗りdef;
 mod 道具の名乗りlistdef;
 #[path = "道具の画面が組む部品.rs"]
 mod 道具の画面が組む部品;
-#[path = "筆の半径の範囲def.rs"]
-mod 筆の半径の範囲def;
-#[path = "筆の強さdef.rs"]
-mod 筆の強さdef;
-#[path = "筆の設定def.rs"]
-mod 筆の設定def;
-#[path = "筆の設定の変更def.rs"]
-mod 筆の設定の変更def;
-#[path = "筆の範囲の輪def.rs"]
-mod 筆の範囲の輪def;
-#[path = "筆の輪の三角形def.rs"]
-mod 筆の輪の三角形def;
-#[path = "筆の輪の部分def.rs"]
-mod 筆の輪の部分def;
-#[path = "筆の輪を置く平面def.rs"]
-mod 筆の輪を置く平面def;
-#[path = "筆の輪を置く面def.rs"]
-mod 筆の輪を置く面def;
-#[path = "輪の平面の上の変位def.rs"]
-mod 輪の平面の上の変位def;
 #[path = "道具の識別子def.rs"]
 mod 道具の識別子def;
 #[path = "道具へ渡す操作def.rs"]
@@ -273,11 +273,11 @@ pub use 次の履歴の項目def::{履歴の操作の名前, 次の履歴の項�
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面の装飾::画面のテーマ;
 pub use 確定前の欄の変更def::確定前の欄の変更;
-pub use 筆の強さdef::筆の強さ;
 pub use 筆の半径の範囲def::筆の半径の範囲;
+pub use 筆の強さdef::筆の強さ;
+pub use 筆の範囲の輪def::筆の範囲の輪;
 pub use 筆の設定def::筆の設定;
 pub use 筆の設定の変更def::筆の設定の変更;
-pub use 筆の範囲の輪def::筆の範囲の輪;
 pub use 筆の輪の三角形def::筆の輪の三角形;
 pub use 筆の輪の部分def::筆の輪の部分;
 pub use 筆の輪を置く平面def::筆の輪を置く平面;

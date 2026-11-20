@@ -6,8 +6,8 @@ use blitz_editor_view::道具の名乗り;
 use blitz_model_editing_view::モデルの編集モード;
 
 use super::super::宛先のファイルdef::宛先のファイル;
-use super::道具が借りるもの;
 use super::編集の道具def::編集の道具;
+use super::道具が借りるもの;
 
 /// 試しの姿勢の道具とは、編集モード「姿勢を付ける」の名乗りと、押し下げの宛先がモデルであることだけを持つ道具のことである。
 pub(super) struct 試しの姿勢の道具;

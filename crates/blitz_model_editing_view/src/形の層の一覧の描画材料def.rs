@@ -10,8 +10,8 @@ use blitz_editor_core::{インスペクターの欄, ファイルの種類, 型�
 use blitz_editor_view::道具の識別子;
 use blitz_model_editing_core::{モデルのファイルの種類, 元の形の層};
 
-use crate::モデルの編集モードdef::モデルの編集モード;
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
+use crate::モデルの編集モードdef::モデルの編集モード;
 use crate::層の状態の表記::欄へ出す説明;
 use crate::層の行def::層の行;
 use crate::形の層の一覧のパネル;

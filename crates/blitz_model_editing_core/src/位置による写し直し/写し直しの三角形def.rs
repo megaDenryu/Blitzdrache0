@@ -40,9 +40,7 @@ impl 写し直しの三角形 {
         let 面内の垂直方向 = 法線.try_calc直交する方向(&底辺の方向).ok()?;
         let 辺の方向list = [底辺の方向, (斜辺 - 底辺).try_calc単位方向().ok()?, (-斜辺).try_calc単位方向().ok()?];
         Some(Self {
-            角list,
-            辺の方向list,
-            面内の垂直方向,
+            角list, 辺の方向list, 面内の垂直方向
         })
     }
 

@@ -108,16 +108,20 @@ mod 要素の領域の表記;
 mod 見せる位置に置いた形def;
 #[path = "見せる姿勢の出どころdef.rs"]
 mod 見せる姿勢の出どころdef;
-#[path = "試しの姿勢の置き換えdef.rs"]
-mod 試しの姿勢の置き換えdef;
 #[path = "試しの姿勢の世代番号def.rs"]
 mod 試しの姿勢の世代番号def;
+#[path = "試しの姿勢の置き換えdef.rs"]
+mod 試しの姿勢の置き換えdef;
 #[path = "選ぶ要素の欄の材料def.rs"]
 mod 選ぶ要素の欄の材料def;
 #[path = "選んだ層def.rs"]
 mod 選んだ層def;
 #[path = "選んだ骨def.rs"]
 mod 選んだ骨def;
+#[path = "選んだ骨と試しの姿勢def.rs"]
+mod 選んだ骨と試しの姿勢def;
+#[path = "選んだ骨の置き換えdef.rs"]
+mod 選んだ骨の置き換えdef;
 #[path = "重ね描きの頂点の配分.rs"]
 mod 重ね描きの頂点の配分;
 #[path = "鏡に映す欄def.rs"]
@@ -126,10 +130,6 @@ mod 鏡に映す欄def;
 mod 面の扇の分け方;
 #[path = "面取りの欄def.rs"]
 mod 面取りの欄def;
-#[path = "選んだ骨と試しの姿勢def.rs"]
-mod 選んだ骨と試しの姿勢def;
-#[path = "選んだ骨の置き換えdef.rs"]
-mod 選んだ骨の置き換えdef;
 #[path = "骨の部分def.rs"]
 mod 骨の部分def;
 
@@ -141,24 +141,24 @@ pub use モデルの表示def::モデルの表示;
 pub use モデルの表示def::モデルの表示Error;
 pub use モデルの配置::{toモデルのローカルの変位, toモデルのワールド位置};
 pub use モデルを指すカーソルdef::モデルを指すカーソル;
-pub use 値で塗り分けた面def::値で塗り分けた面;
-pub use 値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
+pub use ローカルの光線def::ローカルの光線;
 pub use 仮の試しの姿勢def::仮の試しの姿勢;
 pub use 仮の骨格def::仮の骨格;
 pub use 仮の骨格の世代番号def::仮の骨格の世代番号;
+pub use 値で塗り分けた面def::値で塗り分けた面;
+pub use 値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
 pub use 形の層の一覧のパネルdef::形の層の一覧のパネル;
 pub use 形の層の一覧のパネルの名乗り::形の層の一覧のパネルの名乗り;
+pub use 影響半径の中の頂点def::影響半径の中の頂点;
 pub use 扱う形の層の範囲def::扱う形の層の範囲;
 pub use 拾った要素def::拾った要素;
+pub use 筆の当たりdef::筆の当たり;
+pub use 色で塗り分ける値def::色で塗り分ける値;
+pub use 見せる位置に置いた形def::見せる位置に置いた形;
 pub use 見せる姿勢の出どころdef::見せる姿勢の出どころ;
-pub use 試しの姿勢の置き換えdef::試しの姿勢の置き換え;
 pub use 試しの姿勢の世代番号def::試しの姿勢の世代番号;
+pub use 試しの姿勢の置き換えdef::試しの姿勢の置き換え;
 pub use 選んだ骨def::選んだ骨;
 pub use 選んだ骨と試しの姿勢def::選んだ骨と試しの姿勢;
 pub use 選んだ骨の置き換えdef::選んだ骨の置き換え;
 pub use 骨の部分def::骨の部分;
-pub use 色で塗り分ける値def::色で塗り分ける値;
-pub use ローカルの光線def::ローカルの光線;
-pub use 影響半径の中の頂点def::影響半径の中の頂点;
-pub use 筆の当たりdef::筆の当たり;
-pub use 見せる位置に置いた形def::見せる位置に置いた形;

@@ -42,8 +42,7 @@ impl 記録した形 {
             }
             if let Some(角) = 面.角の頂点list().iter().find(|角| !頂点set.contains(*角)) {
                 return Err(スキンウェイトの記録の生成Error::面の角が記録の頂点に無い {
-                    面: 面.識別子().clone(),
-                    頂点: 角.clone(),
+                    面: 面.識別子().clone(), 頂点: 角.clone()
                 });
             }
         }

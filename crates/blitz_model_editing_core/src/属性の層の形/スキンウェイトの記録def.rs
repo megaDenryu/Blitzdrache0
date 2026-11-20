@@ -36,8 +36,7 @@ impl スキンウェイトの記録 {
         let 頂点の数 = 形.頂点list().len();
         if ウェイトlist.len() != 頂点の数 {
             return Err(スキンウェイトの記録の生成Error::ウェイトの数が頂点の数と違う {
-                ウェイトの数: ウェイトlist.len(),
-                頂点の数,
+                ウェイトの数: ウェイトlist.len(), 頂点の数
             });
         }
         Ok(Self { 形, ウェイトlist })

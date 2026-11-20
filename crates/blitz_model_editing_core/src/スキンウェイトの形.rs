@@ -3,16 +3,22 @@
 //! 和が1であることは `スキンウェイト` が守る。和が0の頂点は作らず、`割り当て無し` という見える状態にする。
 //! 参照: `_doc/設計/モデル編集の道具の骨格とスキンウェイト/任務1aの設計.md` の判断4・判断5。
 
+#[path = "スキンウェイトの形/スキンの重みdef.rs"]
+mod スキンの重みdef;
+#[path = "スキンウェイトの形/スキンの重みの生成errordef.rs"]
+mod スキンの重みの生成errordef;
 #[path = "スキンウェイトの形/スキンウェイトdef.rs"]
 mod スキンウェイトdef;
 #[path = "スキンウェイトの形/スキンウェイトの塗り方def.rs"]
 mod スキンウェイトの塗り方def;
 #[path = "スキンウェイトの形/スキンウェイトの生成errordef.rs"]
 mod スキンウェイトの生成errordef;
-#[path = "スキンウェイトの形/スキンの重みdef.rs"]
-mod スキンの重みdef;
-#[path = "スキンウェイトの形/スキンの重みの生成errordef.rs"]
-mod スキンの重みの生成errordef;
+#[path = "スキンウェイトの形/和をそろえる前の重みdef.rs"]
+mod 和をそろえる前の重みdef;
+#[path = "スキンウェイトの形/和をそろえる前の重みの生成errordef.rs"]
+mod 和をそろえる前の重みの生成errordef;
+#[path = "スキンウェイトの形/和をそろえる前の骨の重みの組def.rs"]
+mod 和をそろえる前の骨の重みの組def;
 #[path = "スキンウェイトの形/頂点ごとの塗る量def.rs"]
 mod 頂点ごとの塗る量def;
 #[path = "スキンウェイトの形/頂点ごとの塗る量の生成errordef.rs"]
@@ -21,24 +27,18 @@ mod 頂点ごとの塗る量の生成errordef;
 mod 頂点のスキンウェイトdef;
 #[path = "スキンウェイトの形/頂点のスキンウェイトの計算.rs"]
 mod 頂点のスキンウェイトの計算;
-#[path = "スキンウェイトの形/和をそろえる前の重みdef.rs"]
-mod 和をそろえる前の重みdef;
-#[path = "スキンウェイトの形/和をそろえる前の重みの生成errordef.rs"]
-mod 和をそろえる前の重みの生成errordef;
-#[path = "スキンウェイトの形/和をそろえる前の骨の重みの組def.rs"]
-mod 和をそろえる前の骨の重みの組def;
 #[path = "スキンウェイトの形/骨の重みの組def.rs"]
 mod 骨の重みの組def;
 
+pub use スキンの重みdef::スキンの重み;
+pub use スキンの重みの生成errordef::スキンの重みの生成Error;
 pub use スキンウェイトdef::スキンウェイト;
 pub use スキンウェイトの塗り方def::スキンウェイトの塗り方;
 pub use スキンウェイトの生成errordef::スキンウェイトの生成Error;
-pub use スキンの重みdef::スキンの重み;
-pub use スキンの重みの生成errordef::スキンの重みの生成Error;
-pub use 頂点ごとの塗る量def::頂点ごとの塗る量;
-pub use 頂点ごとの塗る量の生成errordef::頂点ごとの塗る量の生成Error;
-pub use 頂点のスキンウェイトdef::頂点のスキンウェイト;
 pub use 和をそろえる前の重みdef::和をそろえる前の重み;
 pub use 和をそろえる前の重みの生成errordef::和をそろえる前の重みの生成Error;
 pub use 和をそろえる前の骨の重みの組def::和をそろえる前の骨の重みの組;
+pub use 頂点ごとの塗る量def::頂点ごとの塗る量;
+pub use 頂点ごとの塗る量の生成errordef::頂点ごとの塗る量の生成Error;
+pub use 頂点のスキンウェイトdef::頂点のスキンウェイト;
 pub use 骨の重みの組def::骨の重みの組;
