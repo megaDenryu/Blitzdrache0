@@ -29,7 +29,7 @@ impl スキンの重み {
     }
 
     /// 0 の重み。骨が頂点を動かさない。
-    pub fn 零() -> Self {
+    pub fn zero() -> Self {
         Self(0.0)
     }
 

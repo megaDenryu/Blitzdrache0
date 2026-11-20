@@ -64,7 +64,7 @@ impl 骨格 {
         self.次に発行する骨の識別子
     }
 
-    /// 指定した骨の親にできる骨を、骨の列の順に取り出す。自分と自分の子孫は、親にすると木が輪になるので除く。指定した骨が骨格に無ければ、全部の骨を取り出す。
+    /// 指定した骨の親にできる骨を、骨の列の順に取り出す。自分と自分の子孫は、親にすると木が輪になるので除く。指定した骨が骨格に無ければ、何も取り出さない。
     pub fn iter親にできる骨(&self, 骨: 骨の識別子) -> impl Iterator<Item = 骨の識別子> + '_ {
         let mut 除く骨set = HashSet::from([骨]);
         for 候補 in &self.骨list {
@@ -72,7 +72,8 @@ impl 骨格 {
                 除く骨set.insert(*候補.識別子());
             }
         }
-        self.骨list.iter().map(|候補| *候補.識別子()).filter(move |識別子| !除く骨set.contains(識別子))
+        let 骨が骨格にあるか = self.find骨(骨).is_some();
+        self.骨list.iter().map(|候補| *候補.識別子()).filter(move |識別子| 骨が骨格にあるか && !除く骨set.contains(識別子))
     }
 }
 
