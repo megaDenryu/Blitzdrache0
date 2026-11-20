@@ -13,10 +13,10 @@ impl モデルのファイル {
     pub(crate) fn checkスキンウェイトを塗る(
         &self, 層: 層の識別子, 骨: 骨の識別子, 塗り方: スキンウェイトの塗り方, 量: &頂点ごとの塗る量
     ) -> Result<モデルの書き換え, モデルのコマンドの確認Error> {
-        let 書く層 = self.checkウェイトを書くスキンの層(層)?;
         if self.骨格().find骨(骨).is_none() {
             return Err(モデルのコマンドの確認Error::骨格に無い骨 { 骨 });
         }
+        let 書く層 = self.checkウェイトを書くスキンの層(層)?;
         let 添字map: HashMap<&頂点の識別子, usize> = 書く層.今の結果のメッシュ().頂点list().iter().enumerate().map(|(添字, 頂点)| (頂点.識別子(), 添字)).collect();
         let mut ウェイトlist = 書く層.calc今のウェイトlist();
         for (頂点, 塗る量) in 量.組list() {

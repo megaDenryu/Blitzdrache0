@@ -26,6 +26,10 @@ impl PartialEq for スキンウェイトの記録 {
 }
 
 impl スキンウェイトの記録 {
+    pub(crate) fn 空か(&self) -> bool {
+        self.形.頂点list().is_empty()
+    }
+
     // 頂点も面も持たない空の記録。層を足すコマンドで足すスキンの層が持つ。
     pub(crate) fn empty() -> Self {
         Self::default()

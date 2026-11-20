@@ -6,7 +6,7 @@ use blitz_math::{ローカル, 変位, 方向};
 use super::三角形の辺kinddef::三角形の辺Kind;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(super) struct 三角形の重心座標 {
+pub(crate) struct 三角形の重心座標 {
     第1の重み: f32,
     第2の重み: f32,
     第3の重み: f32,

@@ -1,6 +1,5 @@
 //! 三角形の幾何と角の値を結び、索引が使う箱と元の並び順を保持する値。
 
-use blitz_design::M不変Data;
 use blitz_math::{ローカル, 位置};
 
 use super::三角形の通し番号def::三角形の通し番号;
@@ -16,8 +15,6 @@ pub(super) struct 値を持つ三角形<'a, 値> {
     通し番号: 三角形の通し番号,
     範囲: 座標軸に沿った箱,
 }
-
-impl<値: Clone> M不変Data for 値を持つ三角形<'_, 値> {}
 
 impl<'a, 値: 面の上で混ぜる値> 値を持つ三角形<'a, 値> {
     pub(super) fn from角と値と通し番号(角list: [位置<ローカル>; 3], 角の値list: [&'a 値; 3], 通し番号: 三角形の通し番号) -> Option<Self> {

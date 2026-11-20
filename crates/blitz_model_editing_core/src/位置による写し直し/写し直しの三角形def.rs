@@ -7,7 +7,7 @@ use blitz_math::{ローカル, 位置, 変位, 方向};
 use super::三角形の辺kinddef::三角形の辺Kind;
 use super::三角形の重心座標def::三角形の重心座標;
 use super::写し直しの距離def::写し直しの距離;
-use super::最近点の重心座標def::最近点の重心座標;
+use super::最近点の距離と重心座標def::最近点の距離と重心座標;
 
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 写し直しの三角形 {
@@ -48,7 +48,7 @@ impl 写し直しの三角形 {
         &self.角list
     }
 
-    pub(super) fn calc最近点の距離と重心座標(&self, 対象: 位置<ローカル>) -> 最近点の重心座標 {
+    pub(super) fn calc最近点の距離と重心座標(&self, 対象: 位置<ローカル>) -> 最近点の距離と重心座標 {
         if let Some(重み) = self.find面の内側の重み(対象) {
             return self.calc距離と重心座標(対象, 重み);
         }
@@ -74,9 +74,9 @@ impl 写し直しの三角形 {
         三角形の重心座標::from面内への射影(底辺, 斜辺, 相対位置, self.辺の方向list[0], self.面内の垂直方向)
     }
 
-    fn calc距離と重心座標(&self, 対象: 位置<ローカル>, 重み: 三角形の重心座標) -> 最近点の重心座標 {
+    fn calc距離と重心座標(&self, 対象: 位置<ローカル>, 重み: 三角形の重心座標) -> 最近点の距離と重心座標 {
         let 最近点 = self.角list[0].変位を足す((self.角list[1] - self.角list[0]).比で伸ばす(重み.第2の重み()) + (self.角list[2] - self.角list[0]).比で伸ばす(重み.第3の重み()));
-        最近点の重心座標::from距離と重心座標(写し直しの距離::from2点(対象, 最近点), 重み)
+        最近点の距離と重心座標::from距離と重心座標(写し直しの距離::from2点(対象, 最近点), 重み)
     }
 }
 

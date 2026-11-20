@@ -5,7 +5,7 @@ use std::collections::HashSet;
 use blitz_design::{MEntity, M共有される不変Data};
 
 use super::スキンウェイトの記録の生成Error;
-use crate::{メッシュの頂点, 記録した面};
+use crate::{メッシュの頂点, 位相つきのメッシュ, 記録した面};
 
 /// 記録した形とは、スキンの層が写し直しの記録を取った時点の、頂点(識別子と位置)の列と、面(識別子と角の頂点の識別子の列)の列のことである。
 /// 下の層が変わったとき、識別子で追えない頂点を位置から写し直すために持つ。メッシュの全体を覆うので大きく、下の層が変わっていないときの塗りでは前の形を共有するため、`Arc` で持ち、`Clone` を持たない。
@@ -19,6 +19,23 @@ pub(crate) struct 記録した形 {
 impl M共有される不変Data for 記録した形 {}
 
 impl 記録した形 {
+    pub(crate) fn メッシュと同じ形か(&self, メッシュ: &位相つきのメッシュ) -> bool {
+        self.頂点list() == メッシュ.頂点list()
+            && self.面list().len() == メッシュ.面list().len()
+            && self.面list().iter().zip(メッシュ.面list()).all(|(前の面, 面)| {
+                前の面.識別子() == 面.識別子()
+                    && 前の面.角の頂点list().iter().eq(面.角list().iter().map(|角| メッシュ.頂点(*角).識別子()))
+            })
+    }
+
+    pub(crate) fn fromメッシュ(メッシュ: &位相つきのメッシュ) -> Self {
+        let 面list = メッシュ.面list().iter().map(|面| 記録した面::from識別子と角の頂点(面.識別子().clone(), メッシュ.面の角の頂点の識別子list(面))).collect();
+        match Self::try_from頂点と面(メッシュ.頂点list().to_vec(), 面list) {
+            Ok(形) => 形,
+            Err(理由) => panic!("入力のメッシュの頂点と面は、記録した形の不変条件を満たすはずである(破れたのはバグである): {理由}"),
+        }
+    }
+
     // 頂点も面も持たない形。空のスキンの層が持つ。
     pub(crate) fn empty() -> Self {
         Self::default()

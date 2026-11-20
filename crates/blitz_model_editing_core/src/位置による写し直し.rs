@@ -20,8 +20,8 @@ mod 写し直しの距離def;
 mod 座標軸に沿った箱def;
 #[path = "位置による写し直し/最近点の候補def.rs"]
 mod 最近点の候補def;
-#[path = "位置による写し直し/最近点の重心座標def.rs"]
-mod 最近点の重心座標def;
+#[path = "位置による写し直し/最近点の距離と重心座標def.rs"]
+mod 最近点の距離と重心座標def;
 #[path = "位置による写し直し/箱の分割軸kinddef.rs"]
 mod 箱の分割軸kinddef;
 #[path = "位置による写し直し/範囲の外の扱いdef.rs"]

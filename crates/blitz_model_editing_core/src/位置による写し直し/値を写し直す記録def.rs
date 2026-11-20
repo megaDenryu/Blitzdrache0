@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use blitz_design::{MEntity, M不変Data};
+use blitz_design::MEntity;
 
 use super::面の値補間def::面の値補間;
 use super::{範囲の外の扱い, 記録した値の頂点, 面の上で混ぜる値};
@@ -13,8 +13,6 @@ pub(crate) struct 値を写し直す記録<'a, 値> {
     頂点list: Vec<記録した値の頂点<'a, 値>>,
     面list: &'a [記録した面],
 }
-
-impl<値: Clone> M不変Data for 値を写し直す記録<'_, 値> {}
 
 impl<'a, 値: 面の上で混ぜる値> 値を写し直す記録<'a, 値> {
     pub(crate) fn from頂点と面(頂点list: Vec<記録した値の頂点<'a, 値>>, 面list: &'a [記録した面]) -> Self {
@@ -29,7 +27,7 @@ impl<'a, 値: 面の上で混ぜる値> 値を写し直す記録<'a, 値> {
             let 値 = match 値map.get(頂点.識別子()) {
                 Some(値) => (*値).clone(),
                 None => {
-                    let 面の補間 = 面の補間.get_or_insert_with(|| 面の値補間::from頂点と面(&self.頂点list, self.面list, 今のメッシュ.頂点list()));
+                    let 面の補間 = 面の補間.get_or_insert_with(|| 面の値補間::from頂点と面(&self.頂点list, self.面list, 今のメッシュ.頂点list(), 範囲の外));
                     面の補間.calc値(頂点.位置(), 範囲の外)
                 }
             };

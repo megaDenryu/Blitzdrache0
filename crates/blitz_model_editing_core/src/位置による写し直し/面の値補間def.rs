@@ -2,29 +2,24 @@
 
 use std::collections::HashMap;
 
-use blitz_design::{MEntity, M不変Data};
+use blitz_design::MEntity;
 use blitz_math::{ローカル, 位置};
 
 use super::三角形の箱の木def::三角形の箱の木;
 use super::三角形の通し番号def::三角形の通し番号;
 use super::値を持つ三角形def::値を持つ三角形;
 use super::写し直しの距離def::写し直しの距離;
-use super::座標軸に沿った箱def::座標軸に沿った箱;
 use super::{範囲の外の扱い, 記録した値の頂点, 面の上で混ぜる値};
 use crate::{メッシュの頂点, 記録した面};
-
-const 許容距離の比: f64 = 0.0001;
 
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 面の値補間<'a, 値> {
     索引: Option<三角形の箱の木<'a, 値>>,
-    許容距離: 写し直しの距離,
+    許容距離: Option<写し直しの距離>,
 }
 
-impl<値: Clone> M不変Data for 面の値補間<'_, 値> {}
-
 impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
-    pub(super) fn from頂点と面(頂点list: &[記録した値の頂点<'a, 値>], 面list: &[記録した面], 今の頂点list: &[メッシュの頂点]) -> Self {
+    pub(super) fn from頂点と面(頂点list: &[記録した値の頂点<'a, 値>], 面list: &[記録した面], 今の頂点list: &[メッシュの頂点], 範囲の外: &範囲の外の扱い<値>) -> Self {
         let 頂点map: HashMap<_, _> = 頂点list.iter().map(|頂点| (頂点.識別子(), 頂点)).collect();
         let 今の位置map: HashMap<_, _> = 今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();
         let mut 三角形list = Vec::new();
@@ -47,9 +42,7 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
                 }
             }
         }
-        // 許容距離は張り直した面でなく、記録した全頂点を囲む箱から決める。
-        let 元の範囲 = 座標軸に沿った箱::from位置list(頂点list.iter().map(|頂点| 頂点.位置()));
-        let 許容距離 = 元の範囲.map_or_else(写し直しの距離::zero, |範囲| 範囲.calc対角線の距離().calc比で伸ばした距離(許容距離の比));
+        let 許容距離 = 範囲の外.calc許容距離(頂点list.iter().map(|頂点| 頂点.位置()));
         Self {
             索引: 三角形の箱の木::from三角形list(三角形list),
             許容距離,
@@ -57,28 +50,6 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
     }
 
     pub(super) fn calc値(&self, 対象: 位置<ローカル>, 範囲の外: &範囲の外の扱い<値>) -> 値 {
-        let Some(索引) = &self.索引 else {
-            return 範囲の外.既定の値().clone();
-        };
-        if let 範囲の外の扱い::記録の範囲から遠ければ既定の値 { 既定の値 } = 範囲の外 {
-            if !索引.範囲().許容距離内にあるか(対象, self.許容距離) {
-                return 既定の値.clone();
-            }
-        }
-        let mut 最近点 = None;
-        索引.find最近点(対象, &mut 最近点);
-        match 最近点 {
-            Some(最近点) => match 範囲の外 {
-                範囲の外の扱い::記録の範囲から遠ければ既定の値 { 既定の値 } => {
-                    if 最近点.距離() <= self.許容距離 {
-                        最近点.calc値()
-                    } else {
-                        既定の値.clone()
-                    }
-                }
-                範囲の外の扱い::一番近い面の値 { .. } => 最近点.calc値(),
-            },
-            None => 範囲の外.既定の値().clone(),
-        }
+        範囲の外.calc値(対象, self.索引.as_ref(), self.許容距離)
     }
 }
