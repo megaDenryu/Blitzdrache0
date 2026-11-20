@@ -118,6 +118,8 @@ mod 見せる骨の根と先def;
 mod 試しの姿勢の世代番号def;
 #[path = "試しの姿勢の置き換えdef.rs"]
 mod 試しの姿勢の置き換えdef;
+#[path = "足す骨def.rs"]
+mod 足す骨def;
 #[path = "選ぶ要素の欄の材料def.rs"]
 mod 選ぶ要素の欄の材料def;
 #[path = "選んだ層def.rs"]
@@ -140,6 +142,12 @@ mod 面の扇の分け方;
 mod 面取りの欄def;
 #[path = "骨の折れ線listdef.rs"]
 mod 骨の折れ線listdef;
+#[path = "骨の操作の押下def.rs"]
+mod 骨の操作の押下def;
+#[path = "骨の操作の種類def.rs"]
+mod 骨の操作の種類def;
+#[path = "骨の操作を作れない理由def.rs"]
+mod 骨の操作を作れない理由def;
 #[path = "骨の木の行def.rs"]
 mod 骨の木の行def;
 #[path = "骨の部分def.rs"]

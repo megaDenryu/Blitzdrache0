@@ -25,6 +25,7 @@ impl 骨格の欄の材料 {
         let mut 部品list: Vec<ノード<ファイルを映すパネルの操作>> = vec![文字表示("骨格").into()];
         部品list.push(self.モードのボタンを組む(編集の受け付け));
         部品list.push(self.骨の木を組む());
+        部品list.push(self.骨の操作の行を組む());
         部品list.push(self.姿勢の行を組む());
         縦積み(部品list).into()
     }
@@ -34,6 +35,7 @@ impl 骨格の欄の材料 {
         let mut 部品の高さlist: Vec<論理画素> = vec![骨格の欄の見出しの高さの見込み];
         部品の高さlist.push(骨格の欄のモードのボタンの高さの見込み);
         部品の高さlist.push(self.骨の木の高さの見込み());
+        部品の高さlist.push(self.骨の操作の行の高さの見込み());
         部品の高さlist.push(self.姿勢の行の高さの見込み());
         部品の高さlist.into_iter().fold(論理画素::ゼロ, |合計, 高さ| 合計 + 高さ)
     }
