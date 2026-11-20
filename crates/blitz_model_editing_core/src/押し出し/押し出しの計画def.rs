@@ -3,6 +3,7 @@
 
 use std::collections::BTreeSet;
 
+use blitz_design::MEntity;
 use blitz_math::{メートル, 変位};
 
 use super::押し出しでの頂点の扱いdef::押し出しでの頂点の扱い;
