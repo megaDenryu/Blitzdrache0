@@ -17,6 +17,8 @@
 mod uvの形;
 #[path = "uvの層の形.rs"]
 mod uvの層の形;
+#[path = "uvの投影.rs"]
+mod uvの投影;
 #[path = "ゲームの形.rs"]
 mod ゲームの形;
 #[path = "スキンウェイトの形.rs"]

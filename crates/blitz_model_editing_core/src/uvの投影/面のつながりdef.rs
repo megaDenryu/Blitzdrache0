@@ -1,0 +1,38 @@
+//! 面のつながり: 投影で島をまとめるために、面を、つないだ面の組へ分ける素集合(union-find)。
+
+use crate::面の番号;
+
+// 面のつながりとは、メッシュの面を、つないだ面どうしが同じ組になるように分けた、面ごとの親の列のことである(素集合のデータ構造)。島をまとめる計算の中でだけ使い、計算が終われば捨てる。
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct 面のつながり {
+    親list: Vec<usize>,
+}
+
+impl 面のつながり {
+    // どの面もほかの面とつながっていない状態。
+    pub(super) fn from面の数(面の数: usize) -> Self {
+        Self { 親list: (0..面の数).collect() }
+    }
+
+    // 2つの面を同じ組にする。組の代表は、番号の小さい方の代表である。
+    pub(super) fn setつないだ(&mut self, 面: 面の番号, 他の面: 面の番号) {
+        let (根, 他の根) = (self.find根(面.添字()), self.find根(他の面.添字()));
+        let (小さい根, 大きい根) = (根.min(他の根), 根.max(他の根));
+        self.親list[大きい根] = 小さい根;
+    }
+
+    // 面が入っている組の代表の添字。たどった道を縮めて、次からの探しを速くする。
+    pub(super) fn find組の代表(&mut self, 面: 面の番号) -> usize {
+        self.find根(面.添字())
+    }
+
+    fn find根(&mut self, 添字: usize) -> usize {
+        let mut 今 = 添字;
+        while self.親list[今] != 今 {
+            let 親 = self.親list[今];
+            self.親list[今] = self.親list[親];
+            今 = 親;
+        }
+        今
+    }
+}
