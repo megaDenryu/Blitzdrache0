@@ -6,7 +6,7 @@
 use std::collections::{HashMap, HashSet};
 
 use super::{島の並べ方, 島を置くマス, 投影した島, 投影の方向, 面のつながり};
-use crate::{位相つきのメッシュ, 面の角のUV, 面の番号, 頂点の番号};
+use crate::{位相つきのメッシュ, 面の番号, 面の角のUV, 頂点の番号};
 
 // メッシュの面の角の並び順の、6方向へ投影した UV の列を返す。
 pub(crate) fn calc6方向へ投影したuvlist(メッシュ: &位相つきのメッシュ) -> Vec<面の角のUV> {
@@ -49,10 +49,7 @@ fn calc島を置くマスlist(島list: &[投影した島]) -> Vec<島を置く�
 
 // 面ごとに投影の方向を選び、同じ方向で辺を共有する面を1つの島にまとめる。島の順は、島に入る一番小さい面の番号の順である。
 fn calc投影した島list(メッシュ: &位相つきのメッシュ) -> Vec<投影した島> {
-    let 方向list: Vec<Option<投影の方向>> = メッシュ
-        .iter面の番号と面()
-        .map(|(番号, _)| メッシュ.try_calc面の法線(番号).ok().map(|向き| 投影の方向::from面の向き(&向き)))
-        .collect();
+    let 方向list: Vec<Option<投影の方向>> = メッシュ.iter面の番号と面().map(|(番号, _)| メッシュ.try_calc面の法線(番号).ok().map(|向き| 投影の方向::from面の向き(&向き))).collect();
     let mut つながり = calc同じ方向で辺を共有する面のつながり(メッシュ, &方向list);
     let mut 代表ごとの島の添字map: HashMap<usize, usize> = HashMap::new();
     let mut 島の材料list = Vec::new();

@@ -13,9 +13,6 @@ impl 記録した形 {
 
     // 面の角を、面の角の並び順に、面の角の識別子の列へ変換する。
     pub(crate) fn calc面の角の識別子list(&self) -> Vec<面の角の識別子> {
-        self.面list()
-            .iter()
-            .flat_map(|面| 面.角の頂点list().iter().map(|頂点| 面の角の識別子::from面と頂点(面.識別子().clone(), 頂点.clone())))
-            .collect()
+        self.面list().iter().flat_map(|面| 面.角の頂点list().iter().map(|頂点| 面の角の識別子::from面と頂点(面.識別子().clone(), 頂点.clone()))).collect()
     }
 }

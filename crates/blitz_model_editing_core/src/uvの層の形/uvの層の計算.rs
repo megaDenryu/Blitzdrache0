@@ -59,19 +59,14 @@ impl UVの層 {
     fn calc写し直したuv(&self, 入力: &位相つきのメッシュ) -> 写し直したuv {
         if self.形().メッシュと同じ形か(入力) {
             return 写し直したuv {
-                uvlist: self.uvlist().to_vec(),
-                失った数: 0,
+                uvlist: self.uvlist().to_vec(), 失った数: 0
             };
         }
         let 記録の識別子list = self.形().calc面の角の識別子list();
         let 記録map: HashMap<&面の角の識別子, 面の角のUV> = 記録の識別子list.iter().zip(self.uvlist().iter().copied()).collect();
         let 識別子で追えたlist: Vec<Option<面の角のUV>> = 入力.calc面の角の識別子list().iter().map(|識別子| 記録map.get(識別子).copied()).collect();
         let uvlist = calc位置で写し直した面の角のuvlist(self.形(), self.uvlist(), 入力, &識別子で追えたlist);
-        let 失った数 = uvlist
-            .iter()
-            .zip(&識別子で追えたlist)
-            .filter(|(値, 追えた値)| **値 == 面の角のUV::未設定 && **追えた値 != Some(面の角のUV::未設定))
-            .count();
+        let 失った数 = uvlist.iter().zip(&識別子で追えたlist).filter(|(値, 追えた値)| **値 == 面の角のUV::未設定 && **追えた値 != Some(面の角のUV::未設定)).count();
         写し直したuv { uvlist, 失った数 }
     }
 }
