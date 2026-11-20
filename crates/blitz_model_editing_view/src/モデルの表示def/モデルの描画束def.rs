@@ -13,8 +13,8 @@ use blitz_render::{描画対象の添字, 描画束の中の対象, 頂点, 頂�
 use blitz_scene_conversion::toレンダラーの頂点;
 
 use super::モデルの描画入力への変換::try_toモデルの描画入力;
-use super::面の距離の上限::try_calc距離の上限;
 use super::モデルの表示Error;
+use super::面の距離の上限::try_calc距離の上限;
 
 /// 描画束の中の面の描画対象の添字。束の描画対象は、`モデルの描画入力への変換` が作る面のメッシュ1つだけである。
 const 面の描画対象の添字: 描画対象の添字 = 描画対象の添字::new(0);

@@ -42,7 +42,11 @@ impl 面取りする辺Set {
     fn with続きが2つ以上の頂点の辺を外した(self, 輪list: &[Option<頂点の周りの面の輪>]) -> Self {
         let mut 今 = self;
         loop {
-            let 外す輪list: Vec<&頂点の周りの面の輪> = 輪list.iter().flatten().filter(|輪| 今.面取りする辺に触れるか(輪) && 頂点の周りの角の置き換え::from輪と面取りする辺(輪, &今).頂点を角に残す面の続きの数() >= 2).collect();
+            let 外す輪list: Vec<&頂点の周りの面の輪> = 輪list
+                .iter()
+                .flatten()
+                .filter(|輪| 今.面取りする辺に触れるか(輪) && 頂点の周りの角の置き換え::from輪と面取りする辺(輪, &今).頂点を角に残す面の続きの数() >= 2)
+                .collect();
             if 外す輪list.is_empty() {
                 return 今;
             }

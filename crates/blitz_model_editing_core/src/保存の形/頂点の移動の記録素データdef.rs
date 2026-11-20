@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::{モデルの値の確認Error, 由来の表の書き手, 記録した頂点素データ, 記録した面素データ, 読んだ由来の表};
+use super::{モデルの値の確認Error, 由来の表の書き手, 記録した面素データ, 記録した頂点素データ, 読んだ由来の表};
 use crate::頂点の移動の記録;
 
 #[derive(Serialize, Deserialize)]

@@ -35,8 +35,8 @@ mod 道路の道具def;
 #[path = "道具の層/選択の道具def.rs"]
 mod 選択の道具def;
 
+pub(super) use ギズモの線を置くときに借りるものdef::ギズモの線を置くときに借りるもの;
 pub(super) use 登録した道具listdef::登録した道具List;
 pub(super) use 登録する道具::チャンク編集の道具を登録する;
-pub(super) use ギズモの線を置くときに借りるものdef::ギズモの線を置くときに借りるもの;
 pub(super) use 道具が借りるものdef::{描く前に借りるもの, 道具が借りるもの};
 pub(super) use 道具の操作の結果def::{道具の操作Result, 適用の後に続ける操作};

@@ -6,8 +6,8 @@ use blitz_editor_core::{座標軸, 欄の値};
 use blitz_math::{try_to単精度の無次元量, メートル};
 use blitz_model_editing_core::{当て先の選び方, 箱の分割数};
 
-use crate::欄の確定errordef::欄の確定Error;
 use crate::当て先の表記::try_from当て先の表記;
+use crate::欄の確定errordef::欄の確定Error;
 
 /// 欄の値を長さ(メートル)へ変換する。メートルの数の欄の値だけを受け付け、倍精度の値を単精度へ狭める。
 pub(crate) fn try_to長さ(値: &欄の値) -> Result<メートル, 欄の確定Error> {

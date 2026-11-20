@@ -10,7 +10,7 @@ use super::位置の軸に沿った箱def::位置の軸に沿った箱;
 use super::写し直しの距離def::写し直しの距離;
 use super::変位を持つ三角形def::変位を持つ三角形;
 use super::最近点の変位def::最近点の変位;
-use super::{記録した頂点, 記録した面};
+use super::{記録した面, 記録した頂点};
 use crate::メッシュの頂点;
 
 #[derive(Debug, Clone, PartialEq)]

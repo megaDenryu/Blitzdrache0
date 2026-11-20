@@ -17,8 +17,8 @@ use blitz_editor_view::{エディターの画面, シーンビューの番号};
 use blitz_model_editing_view::シーンビューで扱う形;
 use blitz_render::レンダラー;
 
-use super::super::ファイルに揃える表示def::ファイルに揃える表示;
 use super::super::パネルの層::ファイルを映すパネルの持ち主の集まり;
+use super::super::ファイルに揃える表示def::ファイルに揃える表示;
 use crate::シーンビューdef::シーンビューの視野;
 use crate::シーンビューの集まりdef::{シーンビューの集まり, 地面を指すシーンビュー};
 use crate::書き換えのために借りた開いているファイルの管理def::書き換えのために借りた開いているファイルの管理;

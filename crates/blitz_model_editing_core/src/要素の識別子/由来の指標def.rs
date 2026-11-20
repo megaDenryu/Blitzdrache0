@@ -29,7 +29,9 @@ impl 由来の指標 {
         元の要素list.hash(&mut ハッシュの状態);
         役.hash(&mut ハッシュの状態);
         let 深さ = 元の要素list.iter().map(元の要素::由来の深さ).max().map_or(0, |最大| 最大.saturating_add(1));
-        Self { ハッシュ値: ハッシュの状態.finish(), 深さ }
+        Self {
+            ハッシュ値: ハッシュの状態.finish(), 深さ
+        }
     }
 
     /// 由来のハッシュの値。

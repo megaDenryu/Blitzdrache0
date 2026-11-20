@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/モデル編集の道具の第2段/任務1bの設計.md` の「決めたこと」の1の押し出す向き。
 
 use blitz_design::M不変Data;
-use blitz_math::{ローカル, メートル, 変位, 方向};
+use blitz_math::{メートル, ローカル, 変位, 方向};
 
 use super::押し出す領域def::押し出す領域;
 use crate::位相つきのメッシュ;

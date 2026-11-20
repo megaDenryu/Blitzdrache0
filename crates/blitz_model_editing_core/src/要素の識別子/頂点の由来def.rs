@@ -81,9 +81,6 @@ impl 頂点の由来 {
         if !済み.初めて比べる組か(self, 他) {
             return Ordering::Equal;
         }
-        self.生成操作
-            .cmp(&他.生成操作)
-            .then_with(|| 元の要素::並びを比較(&self.元の要素list, &他.元の要素list, 済み))
-            .then_with(|| self.役.cmp(&他.役))
+        self.生成操作.cmp(&他.生成操作).then_with(|| 元の要素::並びを比較(&self.元の要素list, &他.元の要素list, 済み)).then_with(|| self.役.cmp(&他.役))
     }
 }

@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::既約分数素データdef::既約分数素データ;
-use crate::{既約分数の区間, モデルの値の確認Error};
+use crate::{モデルの値の確認Error, 既約分数の区間};
 
 #[derive(Serialize, Deserialize)]
 pub(crate) struct 既約分数の区間素データ {

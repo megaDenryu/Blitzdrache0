@@ -11,8 +11,8 @@ mod ファイルを映すパネルの値の実装;
 mod ファイルを映すパネルの実装;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_core::欄の値;
+use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::{欄の操作, 確定前の欄の変更};
 use blitz_model_editing_core::{層の識別子, 操作の層の中身};
 

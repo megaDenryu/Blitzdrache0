@@ -26,8 +26,13 @@ impl<'入力> 面取りの計画<'入力> {
         let 隣り合い = メッシュの隣り合い::from位相つきのメッシュ(入力);
         let 輪list = calc選んだ辺に触れる頂点の輪list(入力, &隣り合い, 辺の選択);
         let 辺set = 面取りする辺Set::from選んだ辺(入力, &隣り合い, &輪list, 辺の選択);
-        let 置き換えlist = 輪list.iter().map(|輪| 輪.as_ref().filter(|輪| 辺set.面取りする辺に触れるか(輪)).map(|輪| 頂点の周りの角の置き換え::from輪と面取りする辺(輪, &辺set))).collect();
-        Self { 入力, 隣り合い, 辺set, 置き換えlist }
+        let 置き換えlist = 輪list
+            .iter()
+            .map(|輪| 輪.as_ref().filter(|輪| 辺set.面取りする辺に触れるか(輪)).map(|輪| 頂点の周りの角の置き換え::from輪と面取りする辺(輪, &辺set)))
+            .collect();
+        Self {
+            入力, 隣り合い, 辺set, 置き換えlist
+        }
     }
 
     // 入力の頂点が、面取りの後も残るか。面取りする辺に触れる頂点は、頂点を角に残す面が1つでもあれば残る。
@@ -39,7 +44,11 @@ impl<'入力> 面取りの計画<'入力> {
     pub(super) fn calc面取りの後の面list(&self, 生成操作: 要素の生成操作) -> Vec<面取りの後の面> {
         let 元の面list = self.入力.iter面の番号と面().map(|(面, _)| 面取りの後の面::from元の面(self.入力, 面, self.calc元の面の角list(面)));
         let 面取りの面list = self.入力.iter辺の番号と辺().filter(|(辺, _)| self.辺set.面取りするか(*辺)).filter_map(|(辺, _)| self.find面取りの面(辺, 生成操作));
-        let 角の面list = self.置き換えlist.iter().flatten().filter_map(|置き換え| 面取りの後の面::find面取りの角の面(self.入力, 置き換え.頂点(), 生成操作, 置き換え.calc角の面の角list(), 置き換え.calc周りの面list()));
+        let 角の面list = self
+            .置き換えlist
+            .iter()
+            .flatten()
+            .filter_map(|置き換え| 面取りの後の面::find面取りの角の面(self.入力, 置き換え.頂点(), 生成操作, 置き換え.calc角の面の角list(), 置き換え.calc周りの面list()));
         元の面list.chain(面取りの面list).chain(角の面list).collect()
     }
 

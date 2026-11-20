@@ -102,15 +102,16 @@ impl 位相つきのメッシュ {
     pub(crate) fn with属性を置いた(self, 鍵: 属性の鍵, 値: 属性の値の列) -> Self {
         self.assert値の列の長さ(&鍵, &値);
         Self {
-            属性: self.属性.with置いた(鍵, 値),
-            ..self
+            属性: self.属性.with置いた(鍵, 値), ..self
         }
     }
 
     // 選択の属性を、新しい選択へ置き直したメッシュ。今の選択の属性は全部の領域から外し、新しい選択があれば、その領域だけに置く。前提: 新しい選択の値の列の長さが、領域の要素の数に等しい。破れていればプログラムの誤りとして panic する。
     #[must_use]
     pub(crate) fn with選択を置き直した(self, 新しい選択: Option<選択の属性>) -> Self {
-        let 外した = Self { 属性: self.属性.with選択を外した(), ..self };
+        let 外した = Self {
+            属性: self.属性.with選択を外した(), ..self
+        };
         match 新しい選択 {
             Some(選択) => 外した.with属性を置いた(選択.to鍵(), 選択.into値の列()),
             None => 外した,
@@ -121,7 +122,12 @@ impl 位相つきのメッシュ {
     #[must_use]
     pub(crate) fn with変位を足した(&self, 変位list: &[変位<ローカル>]) -> Self {
         assert!(変位list.len() == self.頂点list.len(), "変位の数が頂点の数に等しくない: 変位{}個・頂点{}個", 変位list.len(), self.頂点list.len());
-        let 頂点list = self.頂点list.iter().zip(変位list).map(|(頂点, 変位)| メッシュの頂点::from識別子と位置(頂点.識別子().clone(), 頂点.位置().変位を足す(*変位))).collect();
+        let 頂点list = self
+            .頂点list
+            .iter()
+            .zip(変位list)
+            .map(|(頂点, 変位)| メッシュの頂点::from識別子と位置(頂点.識別子().clone(), 頂点.位置().変位を足す(*変位)))
+            .collect();
         self.with頂点の並びを差し替えて複製した(頂点list)
     }
 

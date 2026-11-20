@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 
 use super::変位の有限の確認::変位が有限か;
-use super::{記録した頂点, 記録した面, 頂点の移動の記録の生成Error};
+use super::{記録した面, 記録した頂点, 頂点の移動の記録の生成Error};
 use crate::頂点の識別子;
 use blitz_design::{MValueObject, M不変Data};
 
@@ -38,7 +38,9 @@ impl 頂点の移動の記録 {
                 return Err(頂点の移動の記録の生成Error::面が重なっている { 面: 面.識別子().clone() });
             }
             if let Some(角) = 面.角の頂点list().iter().find(|角| !頂点set.contains(*角)) {
-                return Err(頂点の移動の記録の生成Error::面の角が記録の頂点に無い { 面: 面.識別子().clone(), 頂点: 角.clone() });
+                return Err(頂点の移動の記録の生成Error::面の角が記録の頂点に無い {
+                    面: 面.識別子().clone(), 頂点: 角.clone()
+                });
             }
         }
         Ok(Self { 頂点list, 面list })

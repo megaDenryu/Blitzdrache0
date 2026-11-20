@@ -5,7 +5,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの新しい値と求める操作, ファイルを映すパネルの操作, 欄の操作};
+use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの操作, ファイルを映すパネルの新しい値と求める操作, 欄の操作};
 use blitz_model_editing_core::モデルのファイルの種類;
 use sengen_egui::ノード;
 

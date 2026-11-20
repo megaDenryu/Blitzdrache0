@@ -4,8 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_math::単位の量の生成Error;
 
 use crate::{
-    グループの名前の生成Error, 既約分数の生成Error, 押し出しの設定の生成Error, 層の積み重ねの生成Error, 箱の分割数の生成Error, 箱の寸法の生成Error, 辺の両端の生成Error, 鏡に映す設定の生成Error,
-    面取りの設定の生成Error, 頂点の移動の記録の生成Error,
+    グループの名前の生成Error, 層の積み重ねの生成Error, 押し出しの設定の生成Error, 既約分数の生成Error, 箱の分割数の生成Error, 箱の寸法の生成Error, 辺の両端の生成Error, 鏡に映す設定の生成Error, 面取りの設定の生成Error, 頂点の移動の記録の生成Error,
 };
 
 /// モデルの値の確認Errorとは、保存の内容から読んだ値が、モデルのファイルの値として使えない理由のことである。長さ・位置・変位が有限でないか、各値の範囲を破るか、由来の表の約束(前の行だけを指す・指す行の種類が合う・深さが上限以下)を破るか、層の積み重ねの不変条件を破る場合である。

@@ -7,10 +7,6 @@
 mod グループの名前def;
 #[path = "属性/グループの名前の生成errordef.rs"]
 mod グループの名前の生成errordef;
-#[path = "属性/選んだ要素def.rs"]
-mod 選んだ要素def;
-#[path = "属性/選択の属性def.rs"]
-mod 選択の属性def;
 #[path = "属性/属性の値の列def.rs"]
 mod 属性の値の列def;
 #[path = "属性/属性の名前def.rs"]
@@ -19,12 +15,16 @@ mod 属性の名前def;
 mod 属性の鍵def;
 #[path = "属性/要素の領域def.rs"]
 mod 要素の領域def;
+#[path = "属性/選んだ要素def.rs"]
+mod 選んだ要素def;
+#[path = "属性/選択の属性def.rs"]
+mod 選択の属性def;
 
 pub use グループの名前def::グループの名前;
 pub use グループの名前の生成errordef::グループの名前の生成Error;
-pub use 選んだ要素def::選んだ要素;
 pub use 属性の値の列def::属性の値の列;
 pub use 属性の名前def::属性の名前;
 pub use 属性の鍵def::属性の鍵;
 pub use 要素の領域def::要素の領域;
+pub use 選んだ要素def::選んだ要素;
 pub(crate) use 選択の属性def::選択の属性;

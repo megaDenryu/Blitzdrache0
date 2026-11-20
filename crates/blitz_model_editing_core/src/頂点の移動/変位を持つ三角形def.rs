@@ -40,7 +40,12 @@ impl 変位を持つ三角形 {
         let 法線 = 面積.try_calc単位方向().ok()?;
         let 面内の垂直方向 = 法線.try_calc直交する方向(&底辺の方向).ok()?;
         let 辺の方向list = [底辺の方向, (斜辺 - 底辺).try_calc単位方向().ok()?, (-斜辺).try_calc単位方向().ok()?];
-        Some(Self { 角list, 変位list, 辺の方向list, 面内の垂直方向 })
+        Some(Self {
+            角list,
+            変位list,
+            辺の方向list,
+            面内の垂直方向,
+        })
     }
 
     pub(super) fn 角list(&self) -> &[位置<ローカル>; 3] {

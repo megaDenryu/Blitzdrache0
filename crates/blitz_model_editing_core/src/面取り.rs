@@ -2,24 +2,18 @@
 //! 面取りは、面取りの位相と識別子と幅の留め方を計算し、箱の中の「面取りする」(その時点の選択に働く)と、単独の操作の層の「面取りする」(当て先の選び方で辺を選ぶ)の両方がこの計算を使う。この段の分割数は1である。
 //! 参照: `_doc/設計/モデル編集の道具の第2段/任務1aの設計.md` の項目9と「任務1b との分担」。
 
-#[path = "面取り/当て先の選び方def.rs"]
-mod 当て先の選び方def;
+#[path = "面取り/一直線の角def.rs"]
+mod 一直線の角def;
 #[path = "面取り/当て先の辺の選択.rs"]
 mod 当て先の辺の選択;
-#[path = "面取り/面取りの計算.rs"]
-mod 面取りの計算;
-#[path = "面取り/面取りの設定def.rs"]
-mod 面取りの設定def;
-#[path = "面取り/面取りの設定の生成errordef.rs"]
-mod 面取りの設定の生成errordef;
-#[path = "面取り/面取りの頂点数の上限.rs"]
-mod 面取りの頂点数の上限;
+#[path = "面取り/当て先の選び方def.rs"]
+mod 当て先の選び方def;
+#[path = "面取り/開いた角def.rs"]
+mod 開いた角def;
 #[path = "面取り/面の角と2本の辺def.rs"]
 mod 面の角と2本の辺def;
-#[path = "面取り/頂点の周りの面の輪def.rs"]
-mod 頂点の周りの面の輪def;
-#[path = "面取り/頂点の周りの角の置き換えdef.rs"]
-mod 頂点の周りの角の置き換えdef;
+#[path = "面取り/面の角の形def.rs"]
+mod 面の角の形def;
 #[path = "面取り/面取りする辺setdef.rs"]
 mod 面取りする辺setdef;
 #[path = "面取り/面取りの後の角def.rs"]
@@ -28,12 +22,18 @@ mod 面取りの後の角def;
 mod 面取りの後の面def;
 #[path = "面取り/面取りの計画def.rs"]
 mod 面取りの計画def;
-#[path = "面取り/開いた角def.rs"]
-mod 開いた角def;
-#[path = "面取り/一直線の角def.rs"]
-mod 一直線の角def;
-#[path = "面取り/面の角の形def.rs"]
-mod 面の角の形def;
+#[path = "面取り/面取りの計算.rs"]
+mod 面取りの計算;
+#[path = "面取り/面取りの設定def.rs"]
+mod 面取りの設定def;
+#[path = "面取り/面取りの設定の生成errordef.rs"]
+mod 面取りの設定の生成errordef;
+#[path = "面取り/面取りの頂点数の上限.rs"]
+mod 面取りの頂点数の上限;
+#[path = "面取り/頂点の周りの角の置き換えdef.rs"]
+mod 頂点の周りの角の置き換えdef;
+#[path = "面取り/頂点の周りの面の輪def.rs"]
+mod 頂点の周りの面の輪def;
 
 pub use 当て先の選び方def::当て先の選び方;
 pub use 面取りの設定def::面取りの設定;

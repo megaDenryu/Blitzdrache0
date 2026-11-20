@@ -3,45 +3,45 @@
 //! 記録は、動かした頂点と、その頂点を角に持つ面の全部と、それらの面の角の頂点の、識別子と動かす前の位置と変位を持つ。下の層を変えて識別子で追えなくなった頂点を位置から写し直すには、変える前の形のうち動きが0でない範囲を覆う面と、動かさなかった周りの頂点が要るためである。
 //! 参照: `_doc/設計/モデル編集の道具.md` の判断4の「動かした頂点の当て直し」、`_doc/設計/モデル編集の道具の第2段/任務1aの設計.md` の項目4。
 
-#[path = "頂点の移動/変位の有限の確認.rs"]
-mod 変位の有限の確認;
-#[path = "頂点の移動/記録した頂点def.rs"]
-mod 記録した頂点def;
-#[path = "頂点の移動/記録した面def.rs"]
-mod 記録した面def;
-#[path = "頂点の移動/頂点の変位listdef.rs"]
-mod 頂点の変位listdef;
-#[path = "頂点の移動/頂点の変位listの生成errordef.rs"]
-mod 頂点の変位listの生成errordef;
-#[path = "頂点の移動/頂点の変位def.rs"]
-mod 頂点の変位def;
-#[path = "頂点の移動/頂点の移動の記録def.rs"]
-mod 頂点の移動の記録def;
-#[path = "頂点の移動/頂点の移動の記録のメッシュからの作成.rs"]
-mod 頂点の移動の記録のメッシュからの作成;
-#[path = "頂点の移動/頂点の移動の記録の生成errordef.rs"]
-mod 頂点の移動の記録の生成errordef;
-#[path = "頂点の移動/頂点の移動の写し直し.rs"]
-mod 頂点の移動の写し直し;
-#[path = "頂点の移動/写し直しの距離def.rs"]
-mod 写し直しの距離def;
-#[path = "頂点の移動/変位を持つ三角形def.rs"]
-mod 変位を持つ三角形def;
 #[path = "頂点の移動/三角形の辺kinddef.rs"]
 mod 三角形の辺kinddef;
 #[path = "頂点の移動/三角形の重心座標def.rs"]
 mod 三角形の重心座標def;
 #[path = "頂点の移動/位置の軸に沿った箱def.rs"]
 mod 位置の軸に沿った箱def;
+#[path = "頂点の移動/写し直しの距離def.rs"]
+mod 写し直しの距離def;
+#[path = "頂点の移動/変位の有限の確認.rs"]
+mod 変位の有限の確認;
+#[path = "頂点の移動/変位を持つ三角形def.rs"]
+mod 変位を持つ三角形def;
 #[path = "頂点の移動/最近点の変位def.rs"]
 mod 最近点の変位def;
+#[path = "頂点の移動/記録した面def.rs"]
+mod 記録した面def;
+#[path = "頂点の移動/記録した頂点def.rs"]
+mod 記録した頂点def;
 #[path = "頂点の移動/面の変位補間def.rs"]
 mod 面の変位補間def;
+#[path = "頂点の移動/頂点の変位def.rs"]
+mod 頂点の変位def;
+#[path = "頂点の移動/頂点の変位listdef.rs"]
+mod 頂点の変位listdef;
+#[path = "頂点の移動/頂点の変位listの生成errordef.rs"]
+mod 頂点の変位listの生成errordef;
+#[path = "頂点の移動/頂点の移動の写し直し.rs"]
+mod 頂点の移動の写し直し;
+#[path = "頂点の移動/頂点の移動の記録def.rs"]
+mod 頂点の移動の記録def;
+#[path = "頂点の移動/頂点の移動の記録のメッシュからの作成.rs"]
+mod 頂点の移動の記録のメッシュからの作成;
+#[path = "頂点の移動/頂点の移動の記録の生成errordef.rs"]
+mod 頂点の移動の記録の生成errordef;
 
-pub use 記録した頂点def::記録した頂点;
 pub use 記録した面def::記録した面;
+pub use 記録した頂点def::記録した頂点;
+pub use 頂点の変位def::頂点の変位;
 pub use 頂点の変位listdef::頂点の変位List;
 pub use 頂点の変位listの生成errordef::頂点の変位Listの生成Error;
-pub use 頂点の変位def::頂点の変位;
 pub use 頂点の移動の記録def::頂点の移動の記録;
 pub use 頂点の移動の記録の生成errordef::頂点の移動の記録の生成Error;

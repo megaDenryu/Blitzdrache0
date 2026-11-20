@@ -4,7 +4,7 @@ use std::num::NonZeroU8;
 
 use serde::{Deserialize, Serialize};
 
-use crate::{既約分数, モデルの値の確認Error};
+use crate::{モデルの値の確認Error, 既約分数};
 
 #[derive(Serialize, Deserialize)]
 pub(crate) struct 既約分数素データ {
@@ -14,7 +14,9 @@ pub(crate) struct 既約分数素データ {
 
 impl 既約分数素データ {
     pub(crate) fn from既約分数(分数: 既約分数) -> Self {
-        Self { 分子: 分数.分子(), 分母: 分数.分母() }
+        Self {
+            分子: 分数.分子(), 分母: 分数.分母()
+        }
     }
 
     // 分母が0でないか、分子が分母以下かを検めて、既約分数を作る。

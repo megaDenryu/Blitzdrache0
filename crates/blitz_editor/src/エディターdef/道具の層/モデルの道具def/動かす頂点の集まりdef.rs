@@ -9,7 +9,7 @@ use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::{倍精度の位置, 倍精度の変位};
 use blitz_math::{ローカル, ワールド, 変位};
-use blitz_model_editing_core::{モデルCommand, モデルのファイル, 箱へ足す操作, 層の計算の結果, 層の識別子, 頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子};
+use blitz_model_editing_core::{モデルCommand, モデルのファイル, 層の計算の結果, 層の識別子, 箱へ足す操作, 頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子};
 use blitz_model_editing_view::{toモデルのワールド位置, シーンビューで扱う形};
 
 /// 動かす頂点の集まりとは、ギズモが動かす頂点を持つ、開いている編集ファイルの識別子と、頂点を動かす手作業の箱の層の識別子と、動かす頂点の識別子の並びの組のことである。並びは空でない。
