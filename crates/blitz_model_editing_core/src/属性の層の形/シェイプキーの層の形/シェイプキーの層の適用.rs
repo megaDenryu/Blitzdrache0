@@ -17,7 +17,7 @@ impl シェイプキーの層 {
             let Some(控え) = 対象のシェイプキー.控え() else { continue };
             let 元の変位list = 控え.変位list();
             let 写し直し = 対応map.entry(Arc::as_ptr(控え.形())).or_insert_with(|| 変位の写し直し::from形と入力(控え.形(), 入力));
-            let 掛ける強さ = 強さの当て方.find掛ける強さ(対象のシェイプキー.強さ());
+            let 掛ける強さ = 強さの当て方.find掛ける強さ(対象のシェイプキー);
             if 掛ける強さ.is_some() && 変位の和.is_empty() {
                 変位の和.resize(入力.頂点list().len(), 変位::零());
             }

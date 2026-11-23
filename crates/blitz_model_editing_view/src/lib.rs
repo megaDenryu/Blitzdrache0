@@ -24,6 +24,22 @@ mod uvの層の欄の材料def;
 mod uvの投影の押下def;
 #[path = "ゲームの形のスキンの控えdef.rs"]
 mod ゲームの形のスキンの控えdef;
+#[path = "シェイプキーの名前の下書きの確認.rs"]
+mod シェイプキーの名前の下書きの確認;
+#[path = "シェイプキーの名前の確認errordef.rs"]
+mod シェイプキーの名前の確認errordef;
+#[path = "シェイプキーの層の欄の材料def.rs"]
+mod シェイプキーの層の欄の材料def;
+#[path = "シェイプキーの強さのドラッグdef.rs"]
+mod シェイプキーの強さのドラッグdef;
+#[path = "シェイプキーの欄の操作def.rs"]
+mod シェイプキーの欄の操作def;
+#[path = "シェイプキーの欄の状態def.rs"]
+mod シェイプキーの欄の状態def;
+#[path = "シェイプキーの比べ方def.rs"]
+mod シェイプキーの比べ方def;
+#[path = "シェイプキーの見せ方def.rs"]
+mod シェイプキーの見せ方def;
 #[path = "シーンビューで扱う形def.rs"]
 mod シーンビューで扱う形def;
 #[path = "スキンの層の欄の材料def.rs"]
@@ -60,6 +76,8 @@ mod 仮の骨格def;
 mod 値で塗り分けた面def;
 #[path = "値で塗り分けた面の作り直しerrordef.rs"]
 mod 値で塗り分けた面の作り直しerrordef;
+#[path = "層の中のシェイプキーdef.rs"]
+mod 層の中のシェイプキーdef;
 #[path = "層の状態の表記.rs"]
 mod 層の状態の表記;
 #[path = "層の行def.rs"]
@@ -122,6 +140,8 @@ mod 見せる姿勢と出どころdef;
 mod 見せる頂点の位置def;
 #[path = "見せる骨の根と先def.rs"]
 mod 見せる骨の根と先def;
+#[path = "計算して映す形の控えdef.rs"]
+mod 計算して映す形の控えdef;
 #[path = "試しの姿勢の世代番号def.rs"]
 mod 試しの姿勢の世代番号def;
 #[path = "試しの姿勢の置き換えdef.rs"]
@@ -130,6 +150,8 @@ mod 試しの姿勢の置き換えdef;
 mod 足す骨def;
 #[path = "選ぶ要素の欄の材料def.rs"]
 mod 選ぶ要素の欄の材料def;
+#[path = "選んだシェイプキーdef.rs"]
+mod 選んだシェイプキーdef;
 #[path = "選んだ層def.rs"]
 mod 選んだ層def;
 #[path = "選んだ骨def.rs"]
@@ -165,6 +187,7 @@ mod 骨格の欄の材料def;
 
 pub use uvのパネルdef::UVのパネル;
 pub use ゲームの形のスキンの控えdef::ゲームの形のスキンの控え;
+pub use シェイプキーの見せ方def::シェイプキーの見せ方;
 pub use シーンビューで扱う形def::{シーンビューで扱う形, シーンビューで扱う形の鍵};
 pub use モデルの仮の形def::モデルの仮の形;
 pub use モデルの仮の形の世代番号def::モデルの仮の形の世代番号;
@@ -189,6 +212,7 @@ pub use 見せる位置つきのメッシュdef::見せる位置つきのメッ�
 pub use 見せる姿勢と出どころdef::見せる姿勢と出どころ;
 pub use 見せる頂点の位置def::見せる頂点の位置;
 pub use 見せる骨の根と先def::見せる骨の根と先;
+pub use 計算して映す形の控えdef::{計算して映す形の控え, 計算して映す形の計算Error};
 pub use 試しの姿勢の世代番号def::試しの姿勢の世代番号;
 pub use 試しの姿勢の置き換えdef::試しの姿勢の置き換え;
 pub use 選んだ骨def::選んだ骨;
