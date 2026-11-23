@@ -9,7 +9,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::UVの層;
 use super::位置で写し直す面の角::calc位置で写し直した面の角のuvlist;
-use crate::{位相つきのメッシュ, 属性の名前, 属性の鍵, 属性の値List, 属性の領域, 層の状態, 層の計算の結果, 面の角のUV, 面の角の識別子};
+use crate::{位相つきのメッシュ, 属性の値List, 属性の名前, 属性の鍵, 属性の領域, 層の状態, 層の計算の結果, 面の角のUV, 面の角の識別子};
 
 // 控えから今のメッシュへ写し直した、面の角の並び順の UV の列と、控えで `置いた` だった値を持ち越せずに未設定になった面の角の数。
 #[derive(Debug, Clone, PartialEq)]

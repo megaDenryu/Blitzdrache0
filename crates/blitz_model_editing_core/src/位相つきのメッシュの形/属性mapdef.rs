@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{グループの名前, 属性の名前, 属性の鍵, 属性の値List, 要素の領域};
+use crate::{グループの名前, 属性の値List, 属性の名前, 属性の鍵, 要素の領域};
 
 /// 属性Mapとは、メッシュが持つ属性を、属性の鍵ごとに1つずつ持つ対応表のことである。値の列の長さが領域の要素の数に等しいことは、要素の数を知るメッシュが確かめる。
 #[derive(Debug, Clone, PartialEq, Default)]

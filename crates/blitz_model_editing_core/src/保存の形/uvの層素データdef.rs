@@ -6,7 +6,7 @@ use std::sync::Arc;
 use serde::{Deserialize, Serialize};
 
 use super::{
-    モデルの値の確認Error, 由来の表の書き手, 控えた形の頂点素データdef::控えた形の頂点素データ, 控えた面素データ, 読んだ由来の表, 面の角のuv素データdef::面の角のUV素データ
+    モデルの値の確認Error, 控えた形の頂点素データdef::控えた形の頂点素データ, 控えた面素データ, 由来の表の書き手, 読んだ由来の表, 面の角のuv素データdef::面の角のUV素データ
 };
 use crate::UVの層;
 use crate::uvの層の形::UVの層の生成Error;
