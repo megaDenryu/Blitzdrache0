@@ -19,7 +19,7 @@ pub(super) struct 面の値補間<'a, 値> {
 }
 
 impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
-    pub(super) fn from頂点と面(頂点list: &[控えた値の頂点<'a, 値>], 面list: &[控えた面], 今の頂点list: &[メッシュの頂点], 範囲の外: &範囲の外の扱い<値>) -> Self {
+    pub(super) fn from頂点と面(頂点list: &[控えた値の頂点<'a, 値>], 面list: &[控えた面], 今の頂点list: &[メッシュの頂点], 範囲の外: &範囲の外の扱い<値::写し直した値>) -> Self {
         let 頂点map: HashMap<_, _> = 頂点list.iter().map(|頂点| (頂点.識別子(), 頂点)).collect();
         let 今の位置map: HashMap<_, _> = 今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();
         let mut 三角形list = Vec::new();
@@ -49,7 +49,7 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
         }
     }
 
-    pub(super) fn calc値(&self, 対象: 位置<ローカル>, 範囲の外: &範囲の外の扱い<値>) -> 値 {
+    pub(super) fn calc値(&self, 対象: 位置<ローカル>, 範囲の外: &範囲の外の扱い<値::写し直した値>) -> 値::写し直した値 {
         範囲の外.calc値(対象, self.索引.as_ref(), self.許容距離の2乗)
     }
 }

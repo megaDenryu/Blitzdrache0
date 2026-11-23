@@ -1,4 +1,4 @@
-//! 合成するときにキーの変位に掛ける強さ。
+//! 合成するときにシェイプキーの変位に掛ける強さ。
 use blitz_design::{MValueObject, M不変Data};
 
 /// シェイプキーの強さとは、変位に掛ける零以上一以下の有限な倍率のことである。
@@ -17,6 +17,11 @@ impl シェイプキーの強さ {
     pub fn try_from値(値: f32) -> Result<Self, シェイプキーの強さの生成Error> {
         if (0.0..=1.0).contains(&値) { Ok(Self(値)) } else { Err(シェイプキーの強さの生成Error) }
     }
+
+    pub(super) fn 零か(self) -> bool {
+        self.0 == 0.0
+    }
+
     /// 合成に使う倍率。
     pub fn 値(self) -> f32 {
         self.0

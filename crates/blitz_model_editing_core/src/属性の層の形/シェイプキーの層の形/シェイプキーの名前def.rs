@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::シェイプキーの名前の生成Error;
+use super::シェイプキーの名前の生成Error;
 
 const 文字数の上限: usize = 64;
 

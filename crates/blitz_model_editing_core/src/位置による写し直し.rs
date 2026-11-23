@@ -37,10 +37,12 @@ mod 面の値補間def;
 #[path = "位置による写し直し/面の角の値補間def.rs"]
 mod 面の角の値補間def;
 
-#[path = "位置による写し直し/変位の当て先def.rs"]
-mod 変位の当て先def;
+#[path = "位置による写し直し/変位の対応def.rs"]
+mod 変位の対応def;
+#[path = "位置による写し直し/変位の対応listdef.rs"]
+mod 変位の対応listdef;
 pub(crate) use 値を写し直す控えdef::値を写し直す控え;
-pub(crate) use 変位の当て先def::変位の当て先;
+pub(crate) use 変位の対応listdef::変位の対応List;
 pub(crate) use 控えた値の頂点def::控えた値の頂点;
 pub(crate) use 範囲の外の扱いdef::範囲の外の扱い;
 pub(crate) use 面の上で混ぜる値def::面の上で混ぜる値;

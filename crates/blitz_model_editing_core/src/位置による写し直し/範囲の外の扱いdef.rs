@@ -27,7 +27,7 @@ impl<値> 範囲の外の扱い<値> {
     }
 }
 
-impl<値: 面の上で混ぜる値> 範囲の外の扱い<値> {
+impl<値: Clone> 範囲の外の扱い<値> {
     pub(super) fn calc許容距離の2乗(&self, 控えた位置list: impl Iterator<Item = 位置<ローカル>>) -> Option<距離の2乗> {
         match self {
             Self::控えの範囲から遠ければ既定の値 { .. } => {
@@ -39,7 +39,7 @@ impl<値: 面の上で混ぜる値> 範囲の外の扱い<値> {
         }
     }
 
-    pub(super) fn calc値(&self, 対象: 位置<ローカル>, 索引: Option<&三角形の箱の木<'_, 値>>, 許容距離の2乗: Option<距離の2乗>) -> 値 {
+    pub(super) fn calc値<元の値: 面の上で混ぜる値<写し直した値 = 値>>(&self, 対象: 位置<ローカル>, 索引: Option<&三角形の箱の木<'_, 元の値>>, 許容距離の2乗: Option<距離の2乗>) -> 値 {
         let Some(索引) = 索引 else {
             return self.既定の値().clone();
         };

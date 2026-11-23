@@ -30,7 +30,7 @@ impl<'a, 値: 面の上で混ぜる値> 最近点の候補<'a, 値> {
         self.距離の2乗() < 他.距離の2乗() || (self.距離の2乗() == 他.距離の2乗() && self.通し番号 < 他.通し番号)
     }
 
-    pub(super) fn calc値(&self) -> 値 {
+    pub(super) fn calc値(&self) -> 値::写し直した値 {
         値::calc重心座標で混ぜた値(self.角の値list, self.最近点.重心座標())
     }
 }
