@@ -14,7 +14,9 @@ impl M不変Data for シェイプキーの強さの生成Error {}
 impl MValueObject for シェイプキーの強さの生成Error {}
 impl シェイプキーの強さ {
     // 足したばかりのシェイプキーの強さ。
-    pub(crate) const 零: Self = Self(0.0);
+    pub(crate) const fn zero() -> Self {
+        Self(0.0)
+    }
 
     /// 範囲外の値を丸めずに断る。
     pub fn try_from値(値: f32) -> Result<Self, シェイプキーの強さの生成Error> {

@@ -39,15 +39,30 @@ impl シェイプキー {
     }
 
     pub(crate) fn with名前(&self, 名前: シェイプキーの名前) -> Self {
-        Self { 名前, ..self.clone() }
+        Self {
+            識別子: self.識別子,
+            名前,
+            強さ: self.強さ,
+            控え: self.控え.clone(),
+        }
     }
 
     pub(crate) fn with強さ(&self, 強さ: シェイプキーの強さ) -> Self {
-        Self { 強さ, ..self.clone() }
+        Self {
+            識別子: self.識別子,
+            名前: self.名前.clone(),
+            強さ,
+            控え: self.控え.clone(),
+        }
     }
 
     pub(crate) fn with控え(&self, 控え: 編集時の控え) -> Self {
-        Self { 控え: Some(控え), ..self.clone() }
+        Self {
+            識別子: self.識別子,
+            名前: self.名前.clone(),
+            強さ: self.強さ,
+            控え: Some(控え),
+        }
     }
 
     pub(crate) fn 控え(&self) -> Option<&編集時の控え> {
