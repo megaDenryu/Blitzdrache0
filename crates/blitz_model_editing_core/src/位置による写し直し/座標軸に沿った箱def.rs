@@ -3,8 +3,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, 位置};
 
-use super::写し直しの距離def::写し直しの距離;
 use super::箱の分割軸kinddef::箱の分割軸Kind;
+use super::距離の2乗def::距離の2乗;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 座標軸に沿った箱 {
@@ -28,16 +28,16 @@ impl 座標軸に沿った箱 {
         Some(Self { 最小, 最大 })
     }
 
-    pub(super) fn calc対角線の距離(self) -> 写し直しの距離 {
-        写し直しの距離::from2点(self.最小, self.最大)
+    pub(super) fn calc対角線の距離の2乗(self) -> 距離の2乗 {
+        距離の2乗::from2点(self.最小, self.最大)
     }
 
-    pub(super) fn 許容距離内にあるか(self, 対象: 位置<ローカル>, 許容距離: 写し直しの距離) -> bool {
-        self.calc距離の下限(対象) <= 許容距離
+    pub(super) fn 許容距離の2乗内にあるか(self, 対象: 位置<ローカル>, 許容距離の2乗: 距離の2乗) -> bool {
+        self.calc距離の2乗の下限(対象) <= 許容距離の2乗
     }
 
-    pub(super) fn calc距離の下限(self, 対象: 位置<ローカル>) -> 写し直しの距離 {
-        写し直しの距離::from箱の外の隔たり(対象, self.最小, self.最大)
+    pub(super) fn calc距離の2乗の下限(self, 対象: 位置<ローカル>) -> 距離の2乗 {
+        距離の2乗::from箱の外の隔たり(対象, self.最小, self.最大)
     }
 
     pub(super) fn 端の位置list(self) -> [位置<ローカル>; 2] {

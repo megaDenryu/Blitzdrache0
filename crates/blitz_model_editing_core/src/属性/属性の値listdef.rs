@@ -1,13 +1,13 @@
-//! 属性の値の列: 領域の要素の並びと同じ長さの、値の列。
+//! 属性の値List: 領域の要素の並びと同じ長さの、値の列。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{属性の名前, 属性の鍵, 属性の領域, 要素の領域, 面の角のUV, 頂点のスキンウェイト};
 
-/// 属性の値の列とは、ある領域の要素の列と同じ長さの、要素ごとの値の列のことである。長さがその領域の要素の数に等しいことは、メッシュの不変条件である。
+/// 属性の値Listとは、ある領域の要素の列と同じ長さの、要素ごとの値の列のことである。長さがその領域の要素の数に等しいことは、メッシュの不変条件である。
 /// 値の種類は、真偽とスキンウェイトと UV である。スキンウェイトと UV は実数を含むので、この型は `Eq` を持たない。
 #[derive(Debug, Clone, PartialEq)]
-pub enum 属性の値の列 {
+pub enum 属性の値List {
     /// 要素ごとの真偽。選択とグループが使う。
     真偽(Vec<bool>),
     /// 頂点ごとのスキンウェイト。名前がスキンウェイトの、頂点の領域の属性が使う。
@@ -16,10 +16,10 @@ pub enum 属性の値の列 {
     UV(Vec<面の角のUV>),
 }
 
-impl M不変Data for 属性の値の列 {}
-impl MValueObject for 属性の値の列 {}
+impl M不変Data for 属性の値List {}
+impl MValueObject for 属性の値List {}
 
-impl 属性の値の列 {
+impl 属性の値List {
     /// 値の列の長さ。
     pub fn 長さ(&self) -> usize {
         match self {

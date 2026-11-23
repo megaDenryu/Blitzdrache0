@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/モデル編集の道具の骨格とスキンウェイト/任務2dの設計.md` の決め6。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_model_editing_core::{骨の識別子, 骨格};
+use blitz_model_editing_core::{モデルの骨格, 骨の識別子};
 
 use crate::選んだ骨def::選んだ骨;
 
@@ -20,7 +20,7 @@ impl MValueObject for 選んだ骨と親の候補 {}
 
 impl 選んだ骨と親の候補 {
     /// パネルが選んでいる骨と、ファイルの骨格から作る。選んだ骨がファイルの骨格に無ければ無い。
-    pub(crate) fn from選びとファイルの骨格(選び: 選んだ骨, ファイルの骨格: &骨格) -> Option<Self> {
+    pub(crate) fn from選びとファイルの骨格(選び: 選んだ骨, ファイルの骨格: &モデルの骨格) -> Option<Self> {
         let 骨 = ファイルの骨格.find骨(選び.骨())?;
         Some(Self {
             今の親: 骨.親(),

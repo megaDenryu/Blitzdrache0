@@ -4,14 +4,14 @@ use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{属性の値の列, 属性の名前, 属性の鍵, 要素の領域, 辺の番号, 面の番号};
+use crate::{属性の名前, 属性の鍵, 属性の値List, 要素の領域, 辺の番号, 面の番号};
 
 /// 選択の属性とは、選んだ要素の領域と、その領域の要素の列と同じ長さの、要素ごとの真偽の値の列の組のことである。
 /// メッシュの中では、名前が `選択` である属性として、領域ごとに値の列を持つ。選択の属性を持つ領域は高々1つである(選ぶ操作が保つ)。値の列の長さが領域の要素の数に等しいことは、要素の数を知るメッシュが確かめる。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 選択の属性 {
     領域: 要素の領域,
-    値の列: 属性の値の列,
+    値list: 属性の値List,
 }
 
 impl M不変Data for 選択の属性 {}
@@ -19,8 +19,8 @@ impl MValueObject for 選択の属性 {}
 
 impl 選択の属性 {
     // 領域と値の列から作る。
-    pub(crate) fn from領域と値の列(領域: 要素の領域, 値の列: 属性の値の列) -> Self {
-        Self { 領域, 値の列 }
+    pub(crate) fn from領域と値list(領域: 要素の領域, 値list: 属性の値List) -> Self {
+        Self { 領域, 値list }
     }
 
     // 選んだ要素の領域。
@@ -29,13 +29,13 @@ impl 選択の属性 {
     }
 
     // 要素ごとの値の列。
-    pub(crate) fn 値の列(&self) -> &属性の値の列 {
-        &self.値の列
+    pub(crate) fn 値list(&self) -> &属性の値List {
+        &self.値list
     }
 
     // 値の列を取り出す。選択の属性を使い切って、メッシュへ置く値の列にするときに使う。
-    pub(crate) fn into値の列(self) -> 属性の値の列 {
-        self.値の列
+    pub(crate) fn into値list(self) -> 属性の値List {
+        self.値list
     }
 
     // メッシュの中で、この選択の属性を指す鍵。
@@ -58,7 +58,7 @@ impl 選択の属性 {
         if self.領域 != 領域 {
             return None;
         }
-        let 番号set: BTreeSet<番号> = self.値の列.真偽list()?.iter().enumerate().filter(|(_, 選ばれているか)| **選ばれているか).map(|(添字, _)| 番号にする(添字)).collect();
+        let 番号set: BTreeSet<番号> = self.値list.真偽list()?.iter().enumerate().filter(|(_, 選ばれているか)| **選ばれているか).map(|(添字, _)| 番号にする(添字)).collect();
         (!番号set.is_empty()).then_some(番号set)
     }
 }

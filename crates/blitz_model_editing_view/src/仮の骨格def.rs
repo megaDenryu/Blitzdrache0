@@ -5,22 +5,22 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_model_editing_core::骨格;
+use blitz_model_editing_core::モデルの骨格;
 
 /// 仮の骨格とは、開いている編集ファイルの識別子と、仮に当てた骨格の組のことである。構築した後に値が変わらない。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 仮の骨格 {
     ファイル: 開いている編集ファイルの識別子,
-    骨格: 骨格,
+    モデルの骨格: モデルの骨格,
 }
 
 impl M不変Data for 仮の骨格 {}
 impl MValueObject for 仮の骨格 {}
 
 impl 仮の骨格 {
-    /// 仮の骨格を作る。`骨格` は、`ファイル` の骨格へ、ドラッグで動かした分を仮に当てた骨格である。
-    pub fn from骨格(ファイル: 開いている編集ファイルの識別子, 骨格: 骨格) -> Self {
-        Self { ファイル, 骨格 }
+    /// 仮の骨格を作る。`モデルの骨格` は、`ファイル` の骨格へ、ドラッグで動かした分を仮に当てた骨格である。
+    pub fn fromモデルの骨格(ファイル: 開いている編集ファイルの識別子, モデルの骨格: モデルの骨格) -> Self {
+        Self { ファイル, モデルの骨格 }
     }
 
     /// 仮の骨格が属するファイルの識別子。
@@ -28,8 +28,8 @@ impl 仮の骨格 {
         self.ファイル
     }
 
-    /// 仮に当てた骨格。
-    pub fn 骨格(&self) -> &骨格 {
-        &self.骨格
+    /// 仮に当てたモデルの骨格。
+    pub fn モデルの骨格(&self) -> &モデルの骨格 {
+        &self.モデルの骨格
     }
 }
