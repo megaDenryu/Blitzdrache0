@@ -52,13 +52,13 @@ impl モデル素データ {
             元の形の層,
             操作の層list,
             次に発行する層の識別子,
-            骨格,
+            骨格: モデルの骨格,
         } = self.本体;
         let 表 = 読んだ由来の表::try_from行list(由来の表)?;
         let 元の形 = 元の形の層.try_into元の形の層()?;
         let 操作の層list = 操作の層list.into_iter().map(|層| 層.try_into操作の層(&表)).collect::<Result<Vec<_>, _>>()?;
         let 積み重ね = 層の積み重ね::try_from元の形の層と操作の層listと次に発行する層の識別子(元の形, 操作の層list, 層の識別子::from番号(次に発行する層の識別子))?;
-        Ok(モデルのファイル::try_from積み重ねとモデルの骨格(積み重ね, 骨格.try_toモデルの骨格()?)?)
+        Ok(モデルのファイル::try_from積み重ねとモデルの骨格(積み重ね, モデルの骨格.try_toモデルの骨格()?)?)
     }
 
     pub(crate) fn to保存の内容(&self) -> 保存の内容 {
