@@ -3,8 +3,8 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
+use blitz_model_editing_core::層の中のシェイプキー;
 
-use crate::層の中のシェイプキーdef::層の中のシェイプキー;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;
 
@@ -31,6 +31,6 @@ impl 選んだシェイプキー {
 
     /// 映しているファイルと、パネルが選んでいる層で、この選びがまだ有効か。選んだときと同じファイルを映していて、パネルがそのシェイプキーの層を選んでいて、層にそのシェイプキーがあれば有効である。
     pub(crate) fn 有効か(&self, ファイル: &映しているファイル<'_>, パネルの選んだ層: Option<選んだ層>) -> bool {
-        self.ファイル == ファイル.識別子() && パネルの選んだ層.is_some_and(|選び| 選び.層() == self.シェイプキー.層()) && self.シェイプキー.findシェイプキー(ファイル).is_some()
+        self.ファイル == ファイル.識別子() && パネルの選んだ層.is_some_and(|選び| 選び.層() == self.シェイプキー.層()) && ファイル.findシェイプキー(self.シェイプキー).is_some()
     }
 }

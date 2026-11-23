@@ -17,7 +17,7 @@ impl 形の層の欄 {
         match self {
             Self::箱の操作(_) | Self::シェイプキーの名前の下書き => Ok(None),
             Self::シェイプキーの強さ(欄) => {
-                let Some(シェイプキー) = 欄.findシェイプキー(ファイル) else {
+                let Some(シェイプキー) = ファイル.findシェイプキー(*欄) else {
                     return Ok(None);
                 };
                 let 新しい強さ = try_toシェイプキーの強さ(新しい値)?;

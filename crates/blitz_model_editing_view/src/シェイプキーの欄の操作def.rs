@@ -5,10 +5,9 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの新しい値と求める操作};
-use blitz_model_editing_core::{シェイプキーの識別子, モデルCommand, モデルのファイルの種類};
+use blitz_model_editing_core::{シェイプキーの識別子, モデルCommand, モデルのファイルの種類, 層の中のシェイプキー};
 
 use crate::シェイプキーの名前の下書きの確認::try_toシェイプキーの名前;
-use crate::層の中のシェイプキーdef::層の中のシェイプキー;
 use crate::形の層の一覧のパネル;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだシェイプキーdef::選んだシェイプキー;
@@ -77,7 +76,7 @@ impl シェイプキーの欄の操作 {
     ) -> 形の層の一覧のパネル {
         let 選び = シェイプキー
             .map(|シェイプキー| 層の中のシェイプキー::from層とシェイプキー(層.層(), シェイプキー))
-            .filter(|欄| 欄.findシェイプキー(ファイル).is_some())
+            .filter(|欄| ファイル.findシェイプキー(*欄).is_some())
             .map(|欄| 選んだシェイプキー::fromファイルとシェイプキー(ファイル.識別子(), 欄));
         パネル.withシェイプキーの欄(パネル.シェイプキーの欄().with選んだシェイプキー(選び))
     }

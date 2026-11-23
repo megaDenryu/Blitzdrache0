@@ -2,7 +2,7 @@
 use crate::層の状態;
 use blitz_math::{ローカル, 変位};
 
-#[derive(Default)]
+#[derive(Debug, Default, Clone)]
 pub(super) struct 当て先の数え {
     当てた変位の数: usize,
     当て先を失った変位の数: usize,

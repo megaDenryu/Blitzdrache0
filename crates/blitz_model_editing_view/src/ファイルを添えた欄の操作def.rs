@@ -7,11 +7,10 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{欄の値, 開いている編集ファイルの識別子};
 use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの操作, ファイルを映すパネルの新しい値と求める操作, 欄の操作};
-use blitz_model_editing_core::モデルのファイルの種類;
+use blitz_model_editing_core::{モデルのファイルの種類, 層の中のシェイプキー};
 use sengen_egui::ノード;
 
 use crate::シェイプキーの強さのドラッグdef::強さの欄の操作の扱い;
-use crate::層の中のシェイプキーdef::層の中のシェイプキー;
 use crate::形の層の一覧のパネル;
 use crate::形の層の一覧のパネルの変更def::形の層の一覧のパネルの変更;
 use crate::形の層の欄def::形の層の欄;

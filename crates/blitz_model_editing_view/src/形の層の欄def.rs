@@ -7,9 +7,8 @@
 mod 確定した値のコマンドの計算;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_model_editing_core::層の識別子;
+use blitz_model_editing_core::{層の中のシェイプキー, 層の識別子};
 
-use crate::層の中のシェイプキーdef::層の中のシェイプキー;
 use crate::形の層の欄の確定の扱いdef::形の層の欄の確定の扱い;
 use crate::箱の操作の種類def::箱の操作の種類;
 use crate::箱の欄def::箱の項目;
