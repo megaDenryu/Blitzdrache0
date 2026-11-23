@@ -20,7 +20,7 @@ pub(super) struct UVの層素データ {
 }
 
 impl UVの層素データ {
-    pub(super) fn fromuvの層(層: &UVの層, 書き手: &mut 由来の表の書き手) -> Self {
+    pub(super) fn from_uvの層(層: &UVの層, 書き手: &mut 由来の表の書き手) -> Self {
         Self {
             頂点list: 層.形().頂点list().iter().map(|頂点| 記録した形の頂点素データ::fromメッシュの頂点(頂点, 書き手)).collect(),
             面list: 層.形().面list().iter().map(|面| 記録した面素データ::from記録した面(面, 書き手)).collect(),
@@ -29,7 +29,7 @@ impl UVの層素データ {
     }
 
     // 由来の表の番号の参照・記録した形の不変条件・UV の成分の有限性・UV の数と面の角の数の一致を確かめて、UV の層を作る。値は変えない。
-    pub(super) fn try_touvの層(&self, 表: &読んだ由来の表) -> Result<UVの層, モデルの値の確認Error> {
+    pub(super) fn try_to_uvの層(&self, 表: &読んだ由来の表) -> Result<UVの層, モデルの値の確認Error> {
         let 頂点list = self.頂点list.iter().map(|頂点| 頂点.try_toメッシュの頂点(表)).collect::<Result<Vec<_>, _>>()?;
         let 面list = self.面list.iter().map(|面| 面.try_to記録した面(表)).collect::<Result<Vec<_>, _>>()?;
         let 形 = 記録した形::try_from頂点と面(頂点list, 面list)?;

@@ -70,7 +70,7 @@ mod 頂点の移動;
 #[path = "骨格の形.rs"]
 mod 骨格の形;
 
-pub use uvのつながりの島::calcuvのつながりの島list;
+pub use uvのつながりの島::calc_uvのつながりの島list;
 pub use uvの層の形::UVの層;
 pub use uvの形::{UVの位置, UVの位置の生成Error, UVの移動量, UVの移動量の生成Error, 面の角のUV};
 pub use ゲームの形::{ゲームの形のスキン, ゲームの形の頂点ウェイト};

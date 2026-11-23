@@ -26,8 +26,8 @@ impl 編集できるファイル for モデルのファイル {
             モデルCommand::骨の親を変える { 骨, 親 } => self.check骨の親を変える(*骨, *親),
             モデルCommand::スキンウェイトを塗る { 層, 骨, 塗り方, 量 } => self.checkスキンウェイトを塗る(*層, *骨, *塗り方, 量),
             モデルCommand::スキンウェイトを自動で付ける { 層 } => self.checkスキンウェイトを自動で付ける(*層),
-            モデルCommand::UVを投影する { 層 } => self.checkuvを投影する(*層),
-            モデルCommand::UVを動かす { 層, 面の角set, 移動量 } => self.checkuvを動かす(*層, 面の角set, *移動量),
+            モデルCommand::UVを投影する { 層 } => self.check_uvを投影する(*層),
+            モデルCommand::UVを動かす { 層, 面の角set, 移動量 } => self.check_uvを動かす(*層, 面の角set, *移動量),
         }
     }
 

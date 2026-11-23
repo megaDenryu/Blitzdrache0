@@ -5,7 +5,7 @@
 
 use std::collections::BTreeSet;
 
-use blitz_model_editing_core::{calcuvのつながりの島list, 面の角のUV, 面の角の番号, 面の角の識別子};
+use blitz_model_editing_core::{calc_uvのつながりの島list, 面の角のUV, 面の角の番号, 面の角の識別子};
 use sengen_egui::{図の点, 図の矩形};
 
 use super::映しているUVの層;
@@ -54,7 +54,7 @@ impl 映しているUVの層<'_> {
 
     // 拾った面の角のどれかを含む UV のつながりの島の、全部の面の角の集合。
     fn calc島の面の角set(&self, 拾った: &BTreeSet<面の角の番号>) -> BTreeSet<面の角の番号> {
-        calcuvのつながりの島list(self.メッシュ).into_iter().filter(|島| 島.iter().any(|面の角| 拾った.contains(面の角))).flatten().collect()
+        calc_uvのつながりの島list(self.メッシュ).into_iter().filter(|島| 島.iter().any(|面の角| 拾った.contains(面の角))).flatten().collect()
     }
 
     // 点を含む面(全部の角が置いたの面)の、最初の面の角。重なる面があれば、面の並びの先の面である。

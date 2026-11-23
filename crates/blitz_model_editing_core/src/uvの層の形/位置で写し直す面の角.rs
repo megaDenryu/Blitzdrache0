@@ -1,4 +1,4 @@
-//! 位置で写し直す面の角: 面の角の識別子で記録を追えなかった面の角の UV を、記録した形の面の上の位置から写し直す計算(判断6の2段目)。
+//! 位置で写し直す面の角: 面の角の識別子で記録を追えなかった面の角の UV を、記録した形の面の上の位置から写し直す計算(判断6の第2段階)。
 //! 根拠(`.claude/規約/コード/分割.md` の切り出しの根拠義務の条5): 入力(記録した形と UV の列・今のメッシュ・識別子で追えた値)から答え(今の面の角の UV の列)を返す1つの計算である。
 //! 追えない面の角を持つ今の面ごとに、面の角の値補間で一番近い元の面を1つ決め、その面の上の最近点で UV を混ぜる。元の面が無いときと、元の面と今の面の表と裏が逆のときは未設定にする。
 //! 参照: `_doc/設計/モデル編集の道具のUVの展開/境目の契約の設計.md` の判断6。
@@ -23,8 +23,8 @@ pub(super) fn calc位置で写し直した面の角のuvlist(形: &記録した�
         }
         let 補間 = 補間.get_or_insert_with(|| 面の角の値補間::from形とuvlist(形, uvlist, 今.頂点list()));
         let 角の位置list: Vec<_> = 面.角list().iter().map(|角| 今.頂点(*角).位置()).collect();
-        let 求める位置list: Vec<_> = 角の位置list.iter().zip(追えた値list).filter(|(_, 追えた値)| 追えた値.is_none()).map(|(位置, _)| *位置).collect();
-        let 写し直した値list = 補間.calc今の面のuvlist(&角の位置list, &求める位置list).unwrap_or_else(|| vec![面の角のUV::未設定; 求める位置list.len()]);
+        let 写し直す位置list: Vec<_> = 角の位置list.iter().zip(追えた値list).filter(|(_, 追えた値)| 追えた値.is_none()).map(|(位置, _)| *位置).collect();
+        let 写し直した値list = 補間.calc今の面のuvlist(&角の位置list, &写し直す位置list).unwrap_or_else(|| vec![面の角のUV::未設定; 写し直す位置list.len()]);
         let mut 写し直した値 = 写し直した値list.into_iter();
         for 追えた値 in 追えた値list {
             let 値 = match 追えた値 {

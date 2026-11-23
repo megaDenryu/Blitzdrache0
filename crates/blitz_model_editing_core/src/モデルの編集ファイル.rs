@@ -5,8 +5,8 @@
 
 #[path = "モデルの編集ファイル/uvのコマンドの確認.rs"]
 mod uvのコマンドの確認;
-#[path = "モデルの編集ファイル/uvを書くuvの層def.rs"]
-mod uvを書くuvの層def;
+#[path = "モデルの編集ファイル/書き込み先のuvの層def.rs"]
+mod 書き込み先のuvの層def;
 #[path = "モデルの編集ファイル/ウェイトを書くスキンの層def.rs"]
 mod ウェイトを書くスキンの層def;
 #[path = "モデルの編集ファイル/コマンドの仮の適用errordef.rs"]

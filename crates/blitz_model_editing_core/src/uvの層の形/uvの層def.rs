@@ -32,7 +32,7 @@ impl UVの層 {
         self.形.面list().is_empty()
     }
 
-    // 形と UV の列を確かめて、UV の層を作る。UV の数が形の面の角の数と違えば断る。保存の形から読むときと、記録を取り直すときが使う。
+    // 形と UV の列を確かめて、UV の層を作る。UV の数が形の面の角の数と違えば断る。保存の形から読むときと、記録を取り直すときに使う。
     pub(crate) fn try_from形とuvlist(形: Arc<記録した形>, uvlist: Vec<面の角のUV>) -> Result<Self, UVの層の生成Error> {
         let 面の角の数 = 形.calc面の角の数();
         if uvlist.len() != 面の角の数 {
@@ -54,7 +54,7 @@ impl UVの層 {
     // 今の入力と UV の列で記録を取り直した UV の層。入力が記録した形と同じ形なら、前の形の `Arc` を共有する。
     // 前提: UV の列の長さが、入力の面の角の数に等しい。破れていればプログラムの誤りとして panic する。
     #[must_use]
-    pub(crate) fn with取り直した(&self, 入力: &位相つきのメッシュ, uvlist: Vec<面の角のUV>) -> Self {
+    pub(crate) fn with記録を取り直した(&self, 入力: &位相つきのメッシュ, uvlist: Vec<面の角のUV>) -> Self {
         let 形 = if self.形.メッシュと同じ形か(入力) {
             Arc::clone(&self.形)
         } else {
