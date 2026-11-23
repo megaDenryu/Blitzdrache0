@@ -53,6 +53,14 @@ impl シェイプキーの層 {
         Self::try_from次の識別子とシェイプキーlist(self.次の識別子, シェイプキーlist)
     }
 
+    // 識別子のシェイプキーを取り除く。次の識別子は戻さないので、消した識別子を使い回さない。残りの識別子と名前は重ならないままである。
+    pub(crate) fn withシェイプキーを除いた(&self, 識別子: シェイプキーの識別子) -> Self {
+        let シェイプキーlist = self.シェイプキーlist.iter().filter(|対象のシェイプキー| *対象のシェイプキー.識別子() != 識別子).cloned().collect();
+        Self {
+            次の識別子: self.次の識別子, シェイプキーlist
+        }
+    }
+
     // 確定するシェイプキーが使う控えを作る。
     pub(crate) fn try_calc編集時の控え(&self, 入力: &crate::位相つきのメッシュ, 変位list: Vec<blitz_math::変位<blitz_math::ローカル>>) -> Result<super::編集時の控え, super::編集時の控えの生成Error> {
         let mut 確かめた形 = HashSet::new();
