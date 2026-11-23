@@ -1,4 +1,4 @@
-//! 記録した面を今の位置で張った索引と、記録の全頂点から決まる許容距離。
+//! 控えた面を今の位置で張った索引と、控えた全頂点から決まる許容距離の2乗。
 
 use std::collections::HashMap;
 
@@ -8,18 +8,18 @@ use blitz_math::{ローカル, 位置};
 use super::三角形の箱の木def::三角形の箱の木;
 use super::三角形の通し番号def::三角形の通し番号;
 use super::値を持つ三角形def::値を持つ三角形;
-use super::写し直しの距離def::写し直しの距離;
-use super::{範囲の外の扱い, 記録した値の頂点, 面の上で混ぜる値};
-use crate::{メッシュの頂点, 記録した面};
+use super::距離の2乗def::距離の2乗;
+use super::{控えた値の頂点, 範囲の外の扱い, 面の上で混ぜる値};
+use crate::{メッシュの頂点, 控えた面};
 
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 面の値補間<'a, 値> {
     索引: Option<三角形の箱の木<'a, 値>>,
-    許容距離: Option<写し直しの距離>,
+    許容距離の2乗: Option<距離の2乗>,
 }
 
 impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
-    pub(super) fn from頂点と面(頂点list: &[記録した値の頂点<'a, 値>], 面list: &[記録した面], 今の頂点list: &[メッシュの頂点], 範囲の外: &範囲の外の扱い<値>) -> Self {
+    pub(super) fn from頂点と面(頂点list: &[控えた値の頂点<'a, 値>], 面list: &[控えた面], 今の頂点list: &[メッシュの頂点], 範囲の外: &範囲の外の扱い<値>) -> Self {
         let 頂点map: HashMap<_, _> = 頂点list.iter().map(|頂点| (頂点.識別子(), 頂点)).collect();
         let 今の位置map: HashMap<_, _> = 今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();
         let mut 三角形list = Vec::new();
@@ -42,14 +42,14 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
                 }
             }
         }
-        let 許容距離 = 範囲の外.calc許容距離(頂点list.iter().map(|頂点| 頂点.位置()));
+        let 許容距離の2乗 = 範囲の外.calc許容距離の2乗(頂点list.iter().map(|頂点| 頂点.位置()));
         Self {
             索引: 三角形の箱の木::from三角形list(三角形list),
-            許容距離,
+            許容距離の2乗,
         }
     }
 
     pub(super) fn calc値(&self, 対象: 位置<ローカル>, 範囲の外: &範囲の外の扱い<値>) -> 値 {
-        範囲の外.calc値(対象, self.索引.as_ref(), self.許容距離)
+        範囲の外.calc値(対象, self.索引.as_ref(), self.許容距離の2乗)
     }
 }

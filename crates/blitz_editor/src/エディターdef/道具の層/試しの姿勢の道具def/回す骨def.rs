@@ -6,7 +6,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{座標軸, 開いている編集ファイルの識別子};
 use blitz_math::{ラジアン, ローカル};
-use blitz_model_editing_core::{試しの姿勢, 骨の識別子, 骨格};
+use blitz_model_editing_core::{モデルの骨格, 試しの姿勢, 骨の識別子};
 use blitz_model_editing_view::シーンビューで扱う形;
 
 /// 回す骨とは、回している骨1本の、ファイルの識別子と、骨の識別子と、つかんだ時点の試しの姿勢と、つかんだ時点の見せる骨格の組のことである。構築した後に値が変わらない。
@@ -15,7 +15,7 @@ pub(super) struct 回す骨 {
     ファイル: 開いている編集ファイルの識別子,
     骨: 骨の識別子,
     つかんだ時点の姿勢: 試しの姿勢,
-    見せる骨格: 骨格,
+    見せる骨格: モデルの骨格,
 }
 
 impl M不変Data for 回す骨 {}

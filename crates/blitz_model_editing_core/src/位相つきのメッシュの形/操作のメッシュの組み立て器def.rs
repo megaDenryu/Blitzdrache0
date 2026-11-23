@@ -54,6 +54,6 @@ impl<'入力> 操作のメッシュの組み立て器<'入力> {
         let (頂点list, 面list) = self.組み立て.try_into頂点と面()?;
         let 出力 = 位相つきのメッシュ::from確認済みの頂点と面(頂点list, 面list);
         let 流した属性 = self.引き継ぎ.try_calc流した属性(self.入力, &出力)?;
-        Ok(出力.with属性の集まり(流した属性))
+        Ok(出力.with属性map(流した属性))
     }
 }

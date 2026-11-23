@@ -8,7 +8,7 @@ use std::collections::HashMap;
 use blitz_design::MEntity;
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::道具の識別子;
-use blitz_model_editing_core::{骨の識別子, 骨格};
+use blitz_model_editing_core::{モデルの骨格, 骨の識別子};
 
 use crate::選んだ骨def::選んだ骨;
 use crate::選んだ骨と親の候補def::選んだ骨と親の候補;
@@ -25,7 +25,7 @@ pub(crate) struct 骨格の欄の材料 {
 impl 骨格の欄の材料 {
     /// 映しているファイルの識別子と、パネルが選んでいる骨と、ファイルの骨格と、今の編集モードから作る。
     pub(crate) fn from選びとファイルの骨格と今の編集モード(
-        ファイル: 開いている編集ファイルの識別子, 選び: Option<選んだ骨>, ファイルの骨格: &骨格, 今の編集モード: 道具の識別子
+        ファイル: 開いている編集ファイルの識別子, 選び: Option<選んだ骨>, ファイルの骨格: &モデルの骨格, 今の編集モード: 道具の識別子
     ) -> Self {
         let mut 骨ごとの深さ: HashMap<骨の識別子, usize> = HashMap::new();
         let 行list = ファイルの骨格

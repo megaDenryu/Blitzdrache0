@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{骨の識別子, 骨格};
+use crate::{モデルの骨格, 骨の識別子};
 
 /// 関節の添字の表とは、関節listの骨ごとの、骨の識別子と関節の添字(u16)の組を、骨の識別子の順に並べた列のことである。ゲームの形のスキンを作るあいだだけ使う。
 #[derive(Debug, Clone, PartialEq)]
@@ -14,14 +14,14 @@ impl M不変Data for 関節の添字の表 {}
 impl MValueObject for 関節の添字の表 {}
 
 impl 関節の添字の表 {
-    // 関節list(骨格の骨の列の順)から作る。関節の添字は関節listの中の位置であり、骨の数の上限があるので u16 に収まる。
+    // 関節list(モデルの骨格の骨の列の順)から作る。関節の添字は関節listの中の位置であり、骨の数の上限があるので u16 に収まる。
     pub(super) fn from関節list(関節list: &[骨の識別子]) -> Self {
         let mut 組list: Vec<(骨の識別子, u16)> = 関節list
             .iter()
             .enumerate()
             .map(|(添字, 骨)| match u16::try_from(添字) {
                 Ok(添字) => (*骨, 添字),
-                Err(_) => panic!("骨格の骨の数は上限 {} 以下なので、関節の添字は u16 に収まるはずである(破れたのはバグである): {添字}", 骨格::骨の数の上限),
+                Err(_) => panic!("骨格の骨の数は上限 {} 以下なので、関節の添字は u16 に収まるはずである(破れたのはバグである): {添字}", モデルの骨格::骨の数の上限),
             })
             .collect();
         組list.sort_unstable_by_key(|(骨, _)| *骨);

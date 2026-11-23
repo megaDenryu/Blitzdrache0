@@ -1,18 +1,18 @@
-//! UVの層: 面の角の UV を編集し、編集の結果を、記録した形と面の角ごとの UV の列として持つ操作の層の中身。
+//! UVの層: 面の角の UV を編集し、編集の結果を、控えた形と面の角ごとの UV の列として持つ操作の層の中身。
 
 use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
 
 use super::UVの層の生成Error;
-use crate::属性の層の形::記録した形;
+use crate::属性の層の形::控えた形;
 use crate::{位相つきのメッシュ, 面の角のUV};
 
-/// UVの層とは、面の角の UV を編集し、編集の結果を、UV を書いた時点の形(記録した形)と、その形の面の角の並び順の面の角の UV の列として持つ操作の層の中身のことである。
+/// UVの層とは、面の角の UV を編集し、編集の結果を、UV を書いた時点の形(控えた形)と、その形の面の角の並び順の面の角の UV の列として持つ操作の層の中身のことである。
 /// 既定の値は空の層(形に面が無い)であり、層を足すコマンドで足す UV の層である。空の層は入力をそのまま渡す(下に UV の層があれば、その値が結果のメッシュに残るが、UV を書くコマンドと UV のパネルは、それをこの層が置いた UV として扱わない)。中身は、UV を投影する・動かすのコマンドだけが書き換える。
 #[derive(Debug, Clone, Default)]
 pub struct UVの層 {
-    形: Arc<記録した形>,
+    形: Arc<控えた形>,
     uvlist: Vec<面の角のUV>,
 }
 
@@ -27,13 +27,13 @@ impl PartialEq for UVの層 {
 }
 
 impl UVの層 {
-    /// UV をまだ書いていない空の層か。記録した形に面が無ければ空である。
+    /// UV をまだ書いていない空の層か。控えた形に面が無ければ空である。
     pub fn 空か(&self) -> bool {
         self.形.面list().is_empty()
     }
 
-    // 形と UV の列を確かめて、UV の層を作る。UV の数が形の面の角の数と違えば断る。保存の形から読むときと、記録を取り直すときが使う。
-    pub(crate) fn try_from形とuvlist(形: Arc<記録した形>, uvlist: Vec<面の角のUV>) -> Result<Self, UVの層の生成Error> {
+    // 形と UV の列を確かめて、UV の層を作る。UV の数が形の面の角の数と違えば断る。保存の形から読むときと、控えを取り直すときに使う。
+    pub(crate) fn try_from形とuvlist(形: Arc<控えた形>, uvlist: Vec<面の角のUV>) -> Result<Self, UVの層の生成Error> {
         let 面の角の数 = 形.calc面の角の数();
         if uvlist.len() != 面の角の数 {
             return Err(UVの層の生成Error::UVの数が面の角の数と違う { uvの数: uvlist.len(), 面の角の数 });
@@ -41,28 +41,28 @@ impl UVの層 {
         Ok(Self { 形, uvlist })
     }
 
-    // 記録した形。
-    pub(crate) fn 形(&self) -> &Arc<記録した形> {
+    // 控えた形。
+    pub(crate) fn 形(&self) -> &Arc<控えた形> {
         &self.形
     }
 
-    // 面の角ごとの UV の列。記録した形の面の角の並び順である。
+    // 面の角ごとの UV の列。控えた形の面の角の並び順である。
     pub(crate) fn uvlist(&self) -> &[面の角のUV] {
         &self.uvlist
     }
 
-    // 今の入力と UV の列で記録を取り直した UV の層。入力が記録した形と同じ形なら、前の形の `Arc` を共有する。
+    // 今の入力と UV の列で控えを取り直した UV の層。入力が控えた形と同じ形なら、前の形の `Arc` を共有する。
     // 前提: UV の列の長さが、入力の面の角の数に等しい。破れていればプログラムの誤りとして panic する。
     #[must_use]
-    pub(crate) fn with取り直した(&self, 入力: &位相つきのメッシュ, uvlist: Vec<面の角のUV>) -> Self {
+    pub(crate) fn with控えを取り直した(&self, 入力: &位相つきのメッシュ, uvlist: Vec<面の角のUV>) -> Self {
         let 形 = if self.形.メッシュと同じ形か(入力) {
             Arc::clone(&self.形)
         } else {
-            Arc::new(記録した形::fromメッシュ(入力))
+            Arc::new(控えた形::fromメッシュ(入力))
         };
         match Self::try_from形とuvlist(形, uvlist) {
             Ok(層) => 層,
-            Err(理由) => panic!("記録を取り直す UV の列は、入力の面の角の数と同じ長さのはずである(破れたのはバグである): {理由}"),
+            Err(理由) => panic!("控えを取り直す UV の列は、入力の面の角の数と同じ長さのはずである(破れたのはバグである): {理由}"),
         }
     }
 }

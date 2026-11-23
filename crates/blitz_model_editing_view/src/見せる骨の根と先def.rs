@@ -4,7 +4,7 @@
 
 use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, 位置};
-use blitz_model_editing_core::{試しの姿勢, 骨の識別子, 骨格};
+use blitz_model_editing_core::{モデルの骨格, 試しの姿勢, 骨の識別子};
 
 use crate::選んだ骨def::選んだ骨;
 use crate::骨の部分def::骨の部分;
@@ -22,7 +22,7 @@ impl MValueObject for 見せる骨の根と先 {}
 
 impl 見せる骨の根と先 {
     /// 見せる骨格の骨ごとの根と先(モデルのローカル)を、骨の並びの順に返す。見せる試しの姿勢があれば姿勢を当てた位置で、無ければ骨の配置の位置(バインド姿勢)である。姿勢を当てた骨格が持たない骨は含めない。
-    pub(crate) fn calc骨ごとのlist(見せる骨格: &骨格, 見せる試しの姿勢: Option<&試しの姿勢>) -> Vec<Self> {
+    pub(crate) fn calc骨ごとのlist(見せる骨格: &モデルの骨格, 見せる試しの姿勢: Option<&試しの姿勢>) -> Vec<Self> {
         let 骨list = 見せる骨格.骨list();
         match 見せる試しの姿勢 {
             Some(姿勢) => {
