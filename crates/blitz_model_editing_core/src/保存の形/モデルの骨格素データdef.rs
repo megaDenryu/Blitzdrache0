@@ -12,10 +12,10 @@ pub(super) struct モデルの骨格素データ {
 }
 
 impl モデルの骨格素データ {
-    pub(super) fn fromモデルの骨格(骨格: &モデルの骨格) -> Self {
+    pub(super) fn fromモデルの骨格(モデルの骨格: &モデルの骨格) -> Self {
         Self {
-            骨list: 骨格.骨list().iter().map(骨素データ::from骨).collect(),
-            次に発行する骨の識別子: 骨格.次に発行する骨の識別子().番号(),
+            骨list: モデルの骨格.骨list().iter().map(骨素データ::from骨).collect(),
+            次に発行する骨の識別子: モデルの骨格.次に発行する骨の識別子().番号(),
         }
     }
 
