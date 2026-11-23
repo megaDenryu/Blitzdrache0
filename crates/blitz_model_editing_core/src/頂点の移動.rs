@@ -24,6 +24,7 @@ mod 頂点の移動の控えの生成errordef;
 #[path = "頂点の移動/頂点の移動を写し直す計算.rs"]
 mod 頂点の移動を写し直す計算;
 
+pub(crate) use 変位の有限の確認::変位が有限か;
 pub use 控えた面def::控えた面;
 pub use 控えた頂点def::控えた頂点;
 pub use 頂点の変位def::頂点の変位;

@@ -48,7 +48,7 @@ impl 操作の層の中身 {
     pub(crate) fn find層が指す骨のうちモデルの骨格に無いもの(&self, モデルの骨格: &モデルの骨格) -> Option<骨の識別子> {
         match self {
             Self::属性の層(属性の層::スキン(スキンの層)) => スキンの層.iter指す骨().find(|骨| モデルの骨格.find骨(*骨).is_none()),
-            Self::手作業の箱(_) | Self::単独の操作(_) | Self::UVの層(_) => None,
+            Self::手作業の箱(_) | Self::単独の操作(_) | Self::UVの層(_) | Self::属性の層(属性の層::シェイプキー(_)) => None,
         }
     }
 }

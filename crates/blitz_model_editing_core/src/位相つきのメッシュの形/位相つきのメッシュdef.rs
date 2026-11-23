@@ -2,8 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use blitz_design::{MEntity, M共有される不変Data};
-use blitz_math::{ローカル, 変位};
+use blitz_design::M共有される不変Data;
 
 use super::面の角から辺の計算::calc面の角から辺list;
 use super::{メッシュの辺, メッシュの面, メッシュの頂点, 属性Map, 辺の番号, 面の番号, 頂点の番号};
@@ -122,21 +121,8 @@ impl 位相つきのメッシュ {
         }
     }
 
-    // 頂点の列の順に対応する変位を、各頂点の位置へ足したメッシュを返す。位相と識別子と属性はそのまま引き継ぐ。前提: 変位の数が頂点の数に等しい。満たしていなければプログラムの誤りとして panic する。
-    #[must_use]
-    pub(crate) fn with変位を足した(&self, 変位list: &[変位<ローカル>]) -> Self {
-        assert!(変位list.len() == self.頂点list.len(), "変位の数が頂点の数に等しくない: 変位{}個・頂点{}個", 変位list.len(), self.頂点list.len());
-        let 頂点list = self
-            .頂点list
-            .iter()
-            .zip(変位list)
-            .map(|(頂点, 変位)| メッシュの頂点::from識別子と位置(頂点.識別子().clone(), 頂点.位置().変位を足す(*変位)))
-            .collect();
-        self.with頂点を差し替えて複製した(頂点list)
-    }
-
     // 頂点の列を差し替え、面と辺と属性を複製したメッシュを返す。
-    fn with頂点を差し替えて複製した(&self, 頂点list: Vec<メッシュの頂点>) -> Self {
+    pub(super) fn with頂点を差し替えて複製した(&self, 頂点list: Vec<メッシュの頂点>) -> Self {
         Self {
             頂点list,
             面list: self.面list.clone(),

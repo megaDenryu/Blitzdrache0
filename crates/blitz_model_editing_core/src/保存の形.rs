@@ -6,6 +6,8 @@
 
 #[path = "保存の形/uvの層素データdef.rs"]
 mod uvの層素データdef;
+#[path = "保存の形/シェイプキーの層素データdef.rs"]
+mod シェイプキーの層素データdef;
 #[path = "保存の形/スキンの層素データdef.rs"]
 mod スキンの層素データdef;
 #[path = "保存の形/モデルのreaderrordef.rs"]
@@ -34,6 +36,8 @@ mod 手作業の箱素データdef;
 mod 押し出しの設定素データdef;
 #[path = "保存の形/控えた形の頂点素データdef.rs"]
 mod 控えた形の頂点素データdef;
+#[path = "保存の形/控えた形素データdef.rs"]
+mod 控えた形素データdef;
 #[path = "保存の形/控えた面素データdef.rs"]
 mod 控えた面素データdef;
 #[path = "保存の形/控えた頂点素データdef.rs"]
