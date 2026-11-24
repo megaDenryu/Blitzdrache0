@@ -31,7 +31,7 @@ pub use モデルの書き換えdef::モデルの書き換え;
 pub use 積み重ねの書き換えdef::積み重ねの書き換え;
 pub(crate) use 箱の操作の書き換えdef::箱の操作の書き換え;
 
-pub use シェイプキーのコマンドの確認errordef::シェイプキーのコマンドの確認Error;
-pub use モデルの骨格のコマンドの確認errordef::モデルの骨格のコマンドの確認Error;
-pub use スキンウェイトのコマンドの確認errordef::スキンウェイトのコマンドの確認Error;
 pub use uvのコマンドの確認errordef::UVのコマンドの確認Error;
+pub use シェイプキーのコマンドの確認errordef::シェイプキーのコマンドの確認Error;
+pub use スキンウェイトのコマンドの確認errordef::スキンウェイトのコマンドの確認Error;
+pub use モデルの骨格のコマンドの確認errordef::モデルの骨格のコマンドの確認Error;

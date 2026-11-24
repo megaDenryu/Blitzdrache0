@@ -99,7 +99,7 @@ pub use モデルのreaderrordef::モデルのreadError;
 pub use モデルの値の確認errordef::モデルの値の確認Error;
 pub(crate) use モデル素データdef::モデル素データ;
 
-pub use シェイプキーの層の値の確認errordef::シェイプキーの層の値の確認Error;
-pub use モデルの骨格の値の確認errordef::モデルの骨格の値の確認Error;
-pub use スキンの層の値の確認errordef::スキンの層の値の確認Error;
 pub use uvの層の値の確認errordef::UVの層の値の確認Error;
+pub use シェイプキーの層の値の確認errordef::シェイプキーの層の値の確認Error;
+pub use スキンの層の値の確認errordef::スキンの層の値の確認Error;
+pub use モデルの骨格の値の確認errordef::モデルの骨格の値の確認Error;

@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::{モデルの骨格の値の確認Error, モデルの値の確認Error, 骨素データ};
+use super::{モデルの値の確認Error, モデルの骨格の値の確認Error, 骨素データ};
 use crate::{モデルの骨格, 骨の識別子};
 
 #[derive(Serialize, Deserialize)]

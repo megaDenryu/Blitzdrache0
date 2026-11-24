@@ -3,7 +3,7 @@
 use blitz_design::MEntity;
 use serde::{Deserialize, Serialize};
 
-use super::{モデルの骨格の値の確認Error, モデルの値の確認Error, 三成分素データ};
+use super::{モデルの値の確認Error, モデルの骨格の値の確認Error, 三成分素データ};
 use crate::{骨, 骨の識別子, 骨の配置};
 
 #[derive(Serialize, Deserialize)]

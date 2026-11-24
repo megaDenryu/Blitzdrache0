@@ -22,9 +22,11 @@ impl グループの名前 {
     pub fn 当てても形が変わらないか(&self, 入力: &位相つきのメッシュ) -> bool {
         match 入力.選択の属性() {
             Some(選択) => 入力.属性(&self.to鍵(選択.領域())) == Some(選択.値list()),
-            None => 入力.グループの名前list().into_iter().filter(|(名前, _)| 名前 == self).all(|(_, 領域)| {
-                matches!(入力.属性(&self.to鍵(領域)), Some(属性の値List::真偽(真偽list)) if 真偽list.iter().all(|真偽| !真偽))
-            }),
+            None => 入力
+                .グループの名前list()
+                .into_iter()
+                .filter(|(名前, _)| 名前 == self)
+                .all(|(_, 領域)| matches!(入力.属性(&self.to鍵(領域)), Some(属性の値List::真偽(真偽list)) if 真偽list.iter().all(|真偽| !真偽))),
         }
     }
 
