@@ -23,7 +23,7 @@ use crate::選んだ層def::選んだ層;
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 選んだUVの層と面の角の選択 {
     選び: 選んだ層,
-    面の角set: Arc<BTreeSet<面の角の識別子>>,  // 選んだ層の面の角の識別子
+    面の角set: Arc<BTreeSet<面の角の識別子>>,   // 選んだ層の面の角の識別子
     ドラッグ: Option<左ボタンのドラッグの途中>, // 欄で左ボタンを押してから離すまでだけ有る
 }
 

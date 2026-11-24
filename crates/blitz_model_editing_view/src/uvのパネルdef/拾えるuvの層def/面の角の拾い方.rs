@@ -46,11 +46,7 @@ impl 拾えるUVの層<'_> {
         let Some(拾った角) = self.uvの層.iter_uvを置いた面の角().find(|角| 角.面の角() == 拾った) else {
             return BTreeSet::new();
         };
-        self.uvの層
-            .iter_uvを置いた面の角()
-            .filter(|角| 角.頂点() == 拾った角.頂点() && 角.位置() == 拾った角.位置())
-            .map(|角| 角.面の角())
-            .collect()
+        self.uvの層.iter_uvを置いた面の角().filter(|角| 角.頂点() == 拾った角.頂点() && 角.位置() == 拾った角.位置()).map(|角| 角.面の角()).collect()
     }
 
     // 矩形の中にある、UV を置いた面の角の集合。

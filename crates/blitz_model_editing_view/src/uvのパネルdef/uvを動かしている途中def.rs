@@ -38,7 +38,10 @@ impl UVを動かしている途中 {
     /// ポインタが動いた後の値。
     #[must_use]
     pub(crate) fn with今の位置(&self, 位置: 欄の上の位置) -> Self {
-        Self { 区間: self.区間.with今の位置(位置), ..self.clone() }
+        Self {
+            区間: self.区間.with今の位置(位置),
+            ..self.clone()
+        }
     }
 
     /// 動かす面の角の識別子の集合。

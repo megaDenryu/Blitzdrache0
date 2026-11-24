@@ -39,6 +39,8 @@ mod エディターの画面def;
 mod ギズモ;
 #[path = "ギズモの操作kinddef.rs"]
 mod ギズモの操作kinddef;
+#[path = "クリックとみなす距離def.rs"]
+mod クリックとみなす距離def;
 #[path = "ゲームビューの欄の描画先def.rs"]
 mod ゲームビューの欄の描画先def;
 #[path = "ゲームビューの欄へ重ねるものdef.rs"]
@@ -113,6 +115,12 @@ mod 再生の操作の表示def;
 mod 再生の有無def;
 #[path = "名乗りの行の文言と保存キーdef.rs"]
 mod 名乗りの行の文言と保存キーdef;
+#[path = "図の上の距離def.rs"]
+mod 図の上の距離def;
+#[path = "図の上の距離の生成errordef.rs"]
+mod 図の上の距離の生成errordef;
+#[path = "図の視点def.rs"]
+mod 図の視点def;
 #[path = "宛先のファイルの情報def.rs"]
 mod 宛先のファイルの情報def;
 #[path = "履歴の操作def.rs"]
@@ -173,14 +181,6 @@ mod 筆の輪を置く平面def;
 mod 筆の輪を置く面def;
 #[path = "絵を描く欄の前回の状態def.rs"]
 mod 絵を描く欄の前回の状態def;
-#[path = "図の上の距離def.rs"]
-mod 図の上の距離def;
-#[path = "図の上の距離の生成errordef.rs"]
-mod 図の上の距離の生成errordef;
-#[path = "図の視点def.rs"]
-mod 図の視点def;
-#[path = "クリックとみなす距離def.rs"]
-mod クリックとみなす距離def;
 #[path = "編集の受け付けdef.rs"]
 mod 編集の受け付けdef;
 #[path = "編集モードの番号def.rs"]
@@ -227,6 +227,7 @@ pub use エディターの操作の宣言listdef::エディターの操作の宣
 pub use エディターの画面def::{エディターの画面, 借りた資源で描く画面, 画面の操作};
 pub use ギズモ::{ギズモの原点と取っ手の長さ, ギズモの取っ手, ギズモの図形, ギズモの操作量, ギズモの操作開始状態, ギズモの線, 画素の折れ線};
 pub use ギズモの操作kinddef::ギズモの操作Kind;
+pub use クリックとみなす距離def::クリックとみなす距離;
 pub use ゲームビューの欄の描画先def::ゲームビューの欄の描画先;
 pub use ゲームビューの欄へ重ねるものdef::ゲームビューの欄へ重ねるもの;
 pub use ゲームビュー欄の前回の状態def::{ゲームビューを描く欄, ゲームビュー欄の前回の状態};
@@ -262,6 +263,9 @@ pub use 再生の操作def::{再生の操作, 再生の選択肢の位置};
 pub use 再生の操作の表示def::{再生の局面, 再生の操作の表示, 再生の選択肢の名前, 再生の選択肢の説明, 再生の選択肢の項目, 押せない理由の文};
 pub use 再生の有無def::再生の有無;
 pub use 名乗りの行の文言と保存キーdef::名乗りの行の文言と保存キー;
+pub use 図の上の距離def::図の上の距離;
+pub use 図の上の距離の生成errordef::図の上の距離の生成Error;
+pub use 図の視点def::図の視点;
 pub use 宛先のファイルの情報def::{宛先のファイルの名前, 宛先のファイルの情報};
 pub use 履歴の操作def::履歴の操作;
 pub use 押すと決まる宛先def::押すと決まる宛先;
@@ -291,10 +295,6 @@ pub use 筆の輪の部分def::筆の輪の部分;
 pub use 筆の輪を置く平面def::筆の輪を置く平面;
 pub use 筆の輪を置く面def::筆の輪を置く面;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
-pub use 図の上の距離def::図の上の距離;
-pub use 図の上の距離の生成errordef::図の上の距離の生成Error;
-pub use 図の視点def::図の視点;
-pub use クリックとみなす距離def::クリックとみなす距離;
 pub use 編集の受け付けdef::編集の受け付け;
 pub use 編集モードの番号def::編集モードの番号;
 pub use 編集対象の見出しdef::編集対象の見出し;
