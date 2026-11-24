@@ -1,5 +1,7 @@
 //! UVの位置: 面の角がテクスチャの画像のどの位置に当たるかを表す、有限の2成分。
 
+use std::hash::{Hash, Hasher};
+
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::try_to単精度の無次元量;
 
@@ -46,5 +48,16 @@ impl UVの位置 {
     /// 移動量だけ動かした UV の位置を返す。動かした成分が有限でなければ断る。
     pub fn try_with動かした(&self, 移動量: UVの移動量) -> Result<Self, UVの位置の生成Error> {
         Self::try_from成分(self.u + 移動量.u(), self.v + 移動量.v())
+    }
+}
+
+// 2つの成分はどちらも有限なので、`==` は同値関係であり、`Eq` を実装できる。同じ UV の位置どうしを集合の鍵にするために、`Hash` と合わせて持つ。
+impl Eq for UVの位置 {}
+
+impl Hash for UVの位置 {
+    // `0.0 == -0.0` なので、同じ位置は同じ値になるよう、零の符号を揃えてから(`+ 0.0` は `-0.0` を `0.0` にする)2進表現を読む。
+    fn hash<H: Hasher>(&self, 状態: &mut H) {
+        (self.u + 0.0).to_bits().hash(状態);
+        (self.v + 0.0).to_bits().hash(状態);
     }
 }
