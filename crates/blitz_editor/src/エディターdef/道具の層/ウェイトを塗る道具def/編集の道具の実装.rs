@@ -6,8 +6,8 @@ use blitz_model_editing_view::モデルの編集モード;
 use super::super::super::ファイルに揃える表示def::ファイルに揃える表示;
 use super::super::編集の道具def::編集の道具;
 use super::super::{道具が借りるもの, 道具の操作Result};
-use super::一筆をファイルへ当てる::一筆をファイルへ当てる;
 use super::ウェイトを塗る道具;
+use super::一筆をファイルへ当てる::一筆をファイルへ当てる;
 
 impl 編集の道具 for ウェイトを塗る道具 {
     fn 名乗り(&self) -> 道具の名乗り {

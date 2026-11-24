@@ -13,7 +13,7 @@ use crate::{
 };
 
 use 対象ファイルKind::世界のファイル;
-use 押せる条件::{いつでも, 削除できるとき, 再生できるとき, 宛先のファイルがあるとき, 寄せる対象があるとき, 道具が受け付けるとき};
+use 押せる条件::{いつでも, 再生できるとき, 削除できるとき, 宛先のファイルがあるとき, 寄せる対象があるとき, 道具が受け付けるとき};
 
 const CTRL: Modifiers = Modifiers::COMMAND;
 const CTRLとSHIFT: Modifiers = Modifiers::COMMAND.plus(Modifiers::SHIFT);

@@ -20,32 +20,32 @@ mod パネルの値の変更の依頼def;
 mod モデルのコマンドを当てる;
 #[path = "道具の層/モデルの道具def.rs"]
 mod モデルの道具def;
-#[path = "道具の層/動物の道具def.rs"]
-mod 動物の道具def;
-#[path = "道具の層/建物の道具def.rs"]
-mod 建物の道具def;
-#[path = "道具の層/登録した道具listdef.rs"]
-mod 登録した道具listdef;
-#[path = "道具の層/登録する道具.rs"]
-mod 登録する道具;
-#[path = "道具の層/筆の道具def.rs"]
-mod 筆の道具def;
 #[path = "道具の層/モデルを編集する道具def.rs"]
 mod モデルを編集する道具def;
 #[path = "道具の層/世界を編集する道具def.rs"]
 mod 世界を編集する道具def;
-#[path = "道具の層/種類で分けた編集の道具def.rs"]
-mod 種類で分けた編集の道具def;
-#[path = "道具の層/編集の道具def.rs"]
-mod 編集の道具def;
+#[path = "道具の層/動物の道具def.rs"]
+mod 動物の道具def;
+#[path = "道具の層/建物の道具def.rs"]
+mod 建物の道具def;
 #[path = "道具の層/描く前の道具kinddef.rs"]
 mod 描く前の道具kinddef;
+#[path = "道具の層/登録した道具listdef.rs"]
+mod 登録した道具listdef;
+#[path = "道具の層/登録する道具.rs"]
+mod 登録する道具;
+#[path = "道具の層/種類で分けた編集の道具def.rs"]
+mod 種類で分けた編集の道具def;
+#[path = "道具の層/筆の道具def.rs"]
+mod 筆の道具def;
+#[path = "道具の層/編集の道具def.rs"]
+mod 編集の道具def;
 #[path = "道具の層/見下ろし図の道具def.rs"]
 mod 見下ろし図の道具def;
-#[path = "道具の層/視野の骨の折れ線を作る.rs"]
-mod 視野の骨の折れ線を作る;
 #[path = "道具の層/視点を整えた後に借りるものdef.rs"]
 mod 視点を整えた後に借りるものdef;
+#[path = "道具の層/視野の骨の折れ線を作る.rs"]
+mod 視野の骨の折れ線を作る;
 #[path = "道具の層/試しの姿勢の道具def.rs"]
 mod 試しの姿勢の道具def;
 #[path = "道具の層/軸ごとの取っ手def.rs"]
@@ -72,8 +72,8 @@ pub(super) use ドラッグで仮に当てた値def::ドラッグで仮に当て
 pub(super) use パネルの値の変更の依頼def::パネルの値の変更の依頼;
 pub(super) use 登録した道具listdef::登録した道具List;
 pub(super) use 登録する道具::チャンク編集の道具を登録する;
-pub(super) use 軸ごとの取っ手def::軸ごとの取っ手;
 pub(super) use 視点を整えた後に借りるものdef::視点を整えた後に借りるもの;
+pub(super) use 軸ごとの取っ手def::軸ごとの取っ手;
 pub(super) use 道具が借りるものdef::{描く前に借りるもの, 道具が借りるもの};
 pub(super) use 道具が読むものdef::道具が読むもの;
 pub(super) use 道具の操作の結果def::{道具の操作Result, 適用の後に続ける操作};
