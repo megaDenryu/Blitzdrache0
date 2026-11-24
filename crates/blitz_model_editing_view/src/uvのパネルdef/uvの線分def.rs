@@ -31,7 +31,7 @@ impl UVの線分 {
     }
 
     /// 向きを揃えた線分。u が小さい方の端を始点にし、u が等しければ v が小さい方の端を始点にする。向きが逆の線分と同じ値になる。
-    pub(crate) fn to向きを揃えた線分(&self) -> Self {
+    pub(crate) fn calc向きを揃えた線分(&self) -> Self {
         if (self.始点.u(), self.始点.v()) <= (self.終点.u(), self.終点.v()) {
             *self
         } else {

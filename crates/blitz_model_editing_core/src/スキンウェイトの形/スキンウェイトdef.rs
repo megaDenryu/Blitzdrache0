@@ -74,7 +74,7 @@ impl スキンウェイト {
         let mut 残す組list = self.組list.clone();
         残す組list.remove(消す位置);
         match 移す先 {
-            Some(移す先) => match Self::try_from和が1の組list(calc和を許す誤差の中へ戻した組list(calc重みを足した組list(残す組list, 移す先, 移す重み))) {
+            Some(移す先) => match Self::try_from和が1の組list(calc和を許容誤差の範囲内へ戻した組list(calc重みを足した組list(残す組list, 移す先, 移す重み))) {
                 Ok(移したウェイト) => Some(移したウェイト),
                 Err(理由) => panic!("和が1のスキンウェイトで、消す骨の重みを移す先の骨へ足しても、和は1のままのはずである(破れたのはバグである): {理由}"),
             },
@@ -101,7 +101,7 @@ fn calc重みを足した組list(mut 組list: Vec<骨の重みの組>, 骨: 骨�
 }
 
 // 和が `和の許容誤差` の範囲外なら、組を落とさずに、重みを和で割り直した列を返す。範囲内なら、値を変えずに返す。
-fn calc和を許す誤差の中へ戻した組list(組list: Vec<骨の重みの組>) -> Vec<骨の重みの組> {
+fn calc和を許容誤差の範囲内へ戻した組list(組list: Vec<骨の重みの組>) -> Vec<骨の重みの組> {
     let 和 = calc重みの和(組list.iter().map(|組| 組.重み().値()));
     if スキンウェイト::和が許容誤差の範囲内か(和) {
         return 組list;

@@ -9,13 +9,13 @@ use blitz_model_editing_core::UVの位置;
 use super::uvの線分def::UVの線分;
 
 /// 同じ UV の位置を、最初に現れた1回だけ取り出す。元の順を保つ。見込み数は、見た位置の集合の初期容量である。
-pub(crate) fn iter重なりを除いた位置(位置iter: impl Iterator<Item = UVの位置>, 見込み数: usize) -> impl Iterator<Item = UVの位置> {
+pub(crate) fn iter重なりを除いた位置(位置の反復子: impl Iterator<Item = UVの位置>, 見込み数: usize) -> impl Iterator<Item = UVの位置> {
     let mut 見た位置set = HashSet::with_capacity(見込み数);
-    位置iter.filter(move |位置| 見た位置set.insert(*位置))
+    位置の反復子.filter(move |位置| 見た位置set.insert(*位置))
 }
 
 /// 同じ2つの UV の位置を結ぶ線分を、向きによらず、最初に現れた1回だけ取り出す。元の順を保つ。見込み数は、見た線分の集合の初期容量である。
-pub(crate) fn iter重なりを除いた線分(線分iter: impl Iterator<Item = UVの線分>, 見込み数: usize) -> impl Iterator<Item = UVの線分> {
+pub(crate) fn iter重なりを除いた線分(線分の反復子: impl Iterator<Item = UVの線分>, 見込み数: usize) -> impl Iterator<Item = UVの線分> {
     let mut 見た線分set = HashSet::with_capacity(見込み数);
-    線分iter.filter(move |線分| 見た線分set.insert(線分.to向きを揃えた線分()))
+    線分の反復子.filter(move |線分| 見た線分set.insert(線分.calc向きを揃えた線分()))
 }
