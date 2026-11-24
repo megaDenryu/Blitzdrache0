@@ -76,6 +76,8 @@ mod 仮の骨格def;
 mod 値で塗り分けた面def;
 #[path = "値で塗り分けた面の作り直しerrordef.rs"]
 mod 値で塗り分けた面の作り直しerrordef;
+#[path = "値で塗り分ける材料def.rs"]
+mod 値で塗り分ける材料def;
 #[path = "層の状態の表記.rs"]
 mod 層の状態の表記;
 #[path = "層の行def.rs"]
