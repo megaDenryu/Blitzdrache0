@@ -56,10 +56,10 @@ mod 道具が借りるものdef;
 mod 道具が読むものdef;
 #[path = "道具の層/道具の操作の結果def.rs"]
 mod 道具の操作の結果def;
-#[path = "道具の層/道具へ渡した出来事の結果def.rs"]
-mod 道具へ渡した出来事の結果def;
 #[path = "道具の層/道具へ渡したセッションdef.rs"]
 mod 道具へ渡したセッションdef;
+#[path = "道具の層/道具へ渡した出来事の結果def.rs"]
+mod 道具へ渡した出来事の結果def;
 #[path = "道具の層/道路の道具def.rs"]
 mod 道路の道具def;
 #[path = "道具の層/選択の道具def.rs"]
@@ -81,5 +81,5 @@ pub(super) use 軸ごとの取っ手def::軸ごとの取っ手;
 pub(super) use 道具が借りるものdef::{描く前に借りるもの, 道具が借りるもの};
 pub(super) use 道具が読むものdef::道具が読むもの;
 pub(super) use 道具の操作の結果def::{道具の操作Result, 適用の後に続ける操作};
-pub(super) use 道具へ渡した出来事の結果def::道具へ渡した出来事の結果;
 pub(super) use 道具へ渡したセッションdef::道具へ渡したセッション;
+pub(super) use 道具へ渡した出来事の結果def::道具へ渡した出来事の結果;
