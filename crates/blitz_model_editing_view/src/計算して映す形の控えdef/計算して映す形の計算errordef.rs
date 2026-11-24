@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{コマンドの仮の適用Error, モデルのコマンドの確認Error};
 
-/// 計算して映す形の計算Errorとは、強さを仮に変えるコマンドを仮に当てられなかった理由か、シェイプキーを外した形かシェイプキーを1つだけ当てた形を計算できなかった理由のことである。
+/// 計算して映す形の計算Errorとは、強さを仮に変えるコマンドの仮適用に失敗した理由、またはシェイプキーを外した形や1つだけ当てた形の計算に失敗した理由を表すエラー型である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 計算して映す形の計算Error {
     /// 強さを仮に変えるコマンドを仮に当てられなかった。
