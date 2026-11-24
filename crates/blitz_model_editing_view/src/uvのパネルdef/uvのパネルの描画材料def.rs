@@ -14,6 +14,7 @@ use super::UVのパネル;
 use super::uvの図形::{囲んでいる矩形の図形, 目盛りと四角形の図形list, 面の図形list};
 use super::uvの選び方def::UVの選び方;
 use super::左ボタンのドラッグの途中def::左ボタンのドラッグの途中;
+use super::選んだuvの層と面の角の選択def::選んだUVの層と面の角の選択;
 use super::映しているuvの層def::映しているUVの層;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;
@@ -53,7 +54,7 @@ impl UVのパネルの描画材料 {
             uvの層list: ファイル.as_ref().map(UVの層の項目::calc_uvの層list).unwrap_or_default(),
             選んだ層: パネル.選んだ層(),
             選び方: パネル.選び方,
-            選んだ面の角の数: パネル.選択.as_ref().map_or(0, |選択| 選択.面の角set().len()),
+            選んだ面の角の数: パネル.選択.as_ref().map_or(0, 選んだUVの層と面の角の選択::選んだ面の角の数),
             本体: 本体の材料::fromパネルとファイル(&パネル, ファイル.as_ref()),
         }
     }
