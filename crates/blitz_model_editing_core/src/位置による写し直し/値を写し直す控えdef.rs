@@ -1,5 +1,6 @@
 //! 識別子による対応と、対応しない頂点だけに使う面の補間をまとめる控え。
 
+use std::cell::LazyCell;
 use std::collections::HashMap;
 
 use blitz_design::MEntity;
@@ -19,20 +20,22 @@ impl<'a, 値: 面の上で混ぜる値> 値を写し直す控え<'a, 値> {
         Self { 頂点list, 面list }
     }
 
+    // 識別子で控えを追えた頂点はその値を使い、追えない頂点だけを面の補間で写し直す。面の補間は、追えない頂点が初めて出たときに作る。
     pub(crate) fn calc今のメッシュへ写し直した値list(&self, 今のメッシュ: &位相つきのメッシュ, 範囲の外: &範囲の外の扱い<値::写し直した値>) -> Vec<値::写し直した値> {
-        let 値map: HashMap<&頂点の識別子, &値> = self.頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.値())).collect();
-        let mut 面の補間 = None;
-        let mut 値list = Vec::with_capacity(今のメッシュ.頂点list().len());
-        for 頂点 in 今のメッシュ.頂点list() {
-            let 値 = match 値map.get(頂点.識別子()) {
+        let 値map = self.calc識別子ごとの値map();
+        let 面の補間 = LazyCell::new(|| 面の値補間::from頂点と面(&self.頂点list, self.面list, 今のメッシュ.頂点list(), 範囲の外));
+        今のメッシュ
+            .頂点list()
+            .iter()
+            .map(|頂点| match 値map.get(頂点.識別子()) {
                 Some(値) => (*値).clone().into(),
-                None => {
-                    let 面の補間 = 面の補間.get_or_insert_with(|| 面の値補間::from頂点と面(&self.頂点list, self.面list, 今のメッシュ.頂点list(), 範囲の外));
-                    面の補間.calc値(頂点.位置(), 範囲の外)
-                }
-            };
-            値list.push(値);
-        }
-        値list
+                None => 面の補間.calc値(頂点.位置(), 範囲の外),
+            })
+            .collect()
+    }
+
+    // 控えた頂点の識別子から、その頂点の値への対応。
+    fn calc識別子ごとの値map(&self) -> HashMap<&頂点の識別子, &値> {
+        self.頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.値())).collect()
     }
 }
