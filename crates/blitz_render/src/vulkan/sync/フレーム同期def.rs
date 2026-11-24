@@ -20,14 +20,23 @@ pub(crate) struct フレーム同期 {
 }
 
 impl フレーム同期 {
+    /// 途中で失敗したら、それまでに作ったフェンスを破棄してから返す。
     pub(in crate::vulkan) fn try_new(device: &ash::Device) -> Result<Self, レンダラーError> {
         let フェンス生成情報 = vk::FenceCreateInfo::default().flags(vk::FenceCreateFlags::SIGNALED);
-        let mut 描画完了フェンス一覧 = [vk::Fence::null(); 進行中フレーム数];
-        for フェンス in &mut 描画完了フェンス一覧 {
+        let mut フレーム同期 = Self {
+            描画完了フェンス一覧: [vk::Fence::null(); 進行中フレーム数],
+        };
+        for 添字 in 0..進行中フレーム数 {
             // 安全性: deviceは生成済みで有効。
-            *フェンス = unsafe { device.create_fence(&フェンス生成情報, None)? };
+            match unsafe { device.create_fence(&フェンス生成情報, None) } {
+                Ok(フェンス) => フレーム同期.描画完了フェンス一覧[添字] = フェンス,
+                Err(誤り) => {
+                    フレーム同期.破棄する(device);
+                    return Err(誤り.into());
+                }
+            }
         }
-        Ok(Self { 描画完了フェンス一覧 })
+        Ok(フレーム同期)
     }
 
     pub(crate) fn フェンス(&self, フレーム添字: フレームスロット添字) -> vk::Fence {
@@ -41,11 +50,12 @@ impl フレーム同期 {
         Ok(描画完了を待ち終えたスロット::from待ち終えたスロットの添字(スロット))
     }
 
+    /// まだ作っていない枠の空のハンドルは破棄しない。
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
         // 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
         // device_wait_idle済みであることを呼び出し元が保証する。
         unsafe {
-            for &フェンス in &self.描画完了フェンス一覧 {
+            for &フェンス in self.描画完了フェンス一覧.iter().filter(|フェンス| **フェンス != vk::Fence::null()) {
                 device.destroy_fence(フェンス, None);
             }
         }
