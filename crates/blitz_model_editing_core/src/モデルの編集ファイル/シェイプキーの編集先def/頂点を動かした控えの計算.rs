@@ -7,47 +7,54 @@ use std::collections::HashMap;
 
 use super::シェイプキーの編集先;
 use crate::属性の層の形::{動かした変位Listの計算Error, 編集時の控え};
-use crate::{シェイプキー, シェイプキーの頂点を動かす下ごしらえ, モデルのコマンドの確認Error, 編集時の控えの生成Error, 頂点の変位List, 頂点の番号, 頂点の識別子};
+use crate::{
+    シェイプキー, シェイプキーのコマンドの確認Error, シェイプキーの識別子, シェイプキーの頂点を動かす下ごしらえ, モデルのコマンドの確認Error, 層の中のシェイプキー, 編集時の控えの生成Error, 頂点の変位List, 頂点の番号, 頂点の識別子
+};
 use blitz_design::MEntity;
 
 impl シェイプキーの編集先<'_> {
     // 対象のシェイプキーの頂点を動かした控え。動かす頂点が無いとき・入力に無い頂点を指したとき・変位が変わらないとき・足した変位が有限でないときは断る。動かした列を作って確かめる口は、ドラッグのあいだの仮の形と同じ `入力へ写した変位List::try_calc動かした変位list` である。
-    pub(crate) fn try_calc頂点を動かした控え(&self, 対象: &シェイプキー, 変位list: &頂点の変位List) -> Result<編集時の控え, モデルのコマンドの確認Error> {
+    pub(crate) fn try_calc頂点を動かした控え(&self, 対象: &シェイプキー, 変位list: &頂点の変位List) -> Result<編集時の控え, シェイプキーのコマンドの確認Error> {
         if 変位list.変位list().is_empty() {
-            return Err(モデルのコマンドの確認Error::シェイプキーで動かす頂点が無い);
+            return Err(シェイプキーのコマンドの確認Error::シェイプキーで動かす頂点が無い);
         }
         let 頂点の番号list = self.try_to入力の頂点の番号list(変位list.変位list().iter().map(|頂点の変位| 頂点の変位.頂点()))?;
         let 動かす量list = 頂点の番号list.into_iter().zip(変位list.変位list().iter().map(|頂点の変位| 頂点の変位.変位()));
-        let 動かした変位list = match 対象.calc入力へ写した変位list(self.入力).try_calc動かした変位list(動かす量list) {
+        let 動かした変位list = match 対象.calc入力へ写した変位list(self.入力()).try_calc動かした変位list(動かす量list) {
             Ok(動かした変位list) => 動かした変位list,
             Err(動かした変位Listの計算Error::変わらない) => {
-                return Err(モデルのコマンドの確認Error::シェイプキーが変わらない {
-                    層: self.層, シェイプキー: *対象.識別子()
+                return Err(シェイプキーのコマンドの確認Error::シェイプキーが変わらない {
+                    シェイプキー: 層の中のシェイプキー::from層とシェイプキー(self.層(), *対象.識別子()),
                 });
             }
-            Err(動かした変位Listの計算Error::有限でない) => return Err(モデルのコマンドの確認Error::動かしたシェイプキーの変位が有限でない { 層: self.層 }),
+            Err(動かした変位Listの計算Error::有限でない) => return Err(シェイプキーのコマンドの確認Error::動かしたシェイプキーの変位が有限でない { 層: self.層() }),
         };
-        match self.シェイプキーの層.try_calc編集時の控え(self.入力, 動かした変位list) {
+        match self.シェイプキーの層.try_calc編集時の控え(self.入力(), 動かした変位list) {
             Ok(控え) => Ok(控え),
-            Err(編集時の控えの生成Error::変位が有限でない) => Err(モデルのコマンドの確認Error::動かしたシェイプキーの変位が有限でない { 層: self.層 }),
+            Err(編集時の控えの生成Error::変位が有限でない) => Err(シェイプキーのコマンドの確認Error::動かしたシェイプキーの変位が有限でない { 層: self.層() }),
             Err(理由 @ 編集時の控えの生成Error::変位数が頂点数と違う) => panic!("入力の全頂点順に写した変位の列は入力の頂点数と同じ長さである不変条件が破れている: {理由}"),
         }
     }
 
-    // 対象のシェイプキーの、動かす頂点を全部同じ量だけ動かす仮の形を毎フレーム作るための下ごしらえ。動かす頂点が無いとき・入力に無い頂点を指したときは、コマンドの確認と同じ理由で断る。
-    pub(crate) fn try_to頂点を動かす下ごしらえ(&self, 対象: &シェイプキー, 動かす頂点list: &[頂点の識別子]) -> Result<シェイプキーの頂点を動かす下ごしらえ, モデルのコマンドの確認Error> {
+    /// 対象のシェイプキーの、動かす頂点を全部同じ量だけ動かす仮の形を毎フレーム作るための下ごしらえ。動かす頂点が無いとき・入力に無い頂点を指したときは、コマンドの確認と同じ理由で断る。
+    pub fn try_toシェイプキーの頂点を動かす下ごしらえ(
+        &self,
+        シェイプキー: シェイプキーの識別子,
+        動かす頂点list: &[頂点の識別子],
+    ) -> Result<シェイプキーの頂点を動かす下ごしらえ, モデルのコマンドの確認Error> {
+        let 対象 = self.checkシェイプキー(シェイプキー)?;
         if 動かす頂点list.is_empty() {
-            return Err(モデルのコマンドの確認Error::シェイプキーで動かす頂点が無い);
+            return Err(シェイプキーのコマンドの確認Error::シェイプキーで動かす頂点が無い.into());
         }
         let 頂点の番号list = self.try_to入力の頂点の番号list(動かす頂点list.iter())?;
-        Ok(self.シェイプキーの層.to頂点を動かす下ごしらえ(対象, self.入力, 頂点の番号list))
+        Ok(self.シェイプキーの層.to頂点を動かす下ごしらえ(対象, self.入力(), 頂点の番号list))
     }
 
     // 頂点の識別子の並びを、同じ順の、入力の頂点の番号の並びへ直す。入力に無い頂点があれば断る。
-    fn try_to入力の頂点の番号list<'頂点>(&self, 頂点list: impl Iterator<Item = &'頂点 頂点の識別子>) -> Result<Vec<頂点の番号>, モデルのコマンドの確認Error> {
-        let 頂点の番号map: HashMap<&頂点の識別子, 頂点の番号> = self.入力.iter頂点の番号と頂点().map(|(頂点の番号, 頂点)| (頂点.識別子(), 頂点の番号)).collect();
+    fn try_to入力の頂点の番号list<'頂点>(&self, 頂点list: impl Iterator<Item = &'頂点 頂点の識別子>) -> Result<Vec<頂点の番号>, シェイプキーのコマンドの確認Error> {
+        let 頂点の番号map: HashMap<&頂点の識別子, 頂点の番号> = self.入力().iter頂点の番号と頂点().map(|(頂点の番号, 頂点)| (頂点.識別子(), 頂点の番号)).collect();
         頂点list
-            .map(|頂点| 頂点の番号map.get(頂点).copied().ok_or(モデルのコマンドの確認Error::シェイプキーの層の入力に無い頂点を動かそうとした { 層: self.層 }))
+            .map(|頂点| 頂点の番号map.get(頂点).copied().ok_or(シェイプキーのコマンドの確認Error::シェイプキーの層の入力に無い頂点を動かそうとした { 層: self.層() }))
             .collect()
     }
 }

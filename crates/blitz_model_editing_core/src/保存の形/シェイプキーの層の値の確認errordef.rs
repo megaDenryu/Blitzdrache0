@@ -1,0 +1,26 @@
+//! 保存の形から、シェイプキーの層の値を読み込めない理由。
+
+use blitz_design::{MValueObject, M不変Data};
+
+/// シェイプキーの層の値の確認Errorとは、保存の形からシェイプキーの層の値を読み込めない理由のことである。
+#[derive(Debug, Clone, PartialEq, thiserror::Error)]
+pub enum シェイプキーの層の値の確認Error {
+    /// シェイプキーの列と次の番号から層を作れない。
+    #[error(transparent)]
+    シェイプキーの層が使えない(#[from] crate::シェイプキーの層の生成Error),
+    /// シェイプキーの形の番号が範囲外。
+    #[error("シェイプキーの形の番号が範囲外")]
+    シェイプキーの形の番号が範囲外,
+    /// シェイプキーの編集時の控えを作れない。
+    #[error(transparent)]
+    シェイプキーの控えが使えない(#[from] crate::編集時の控えの生成Error),
+    /// シェイプキーの名前を生成できない。
+    #[error(transparent)]
+    シェイプキーの名前が使えない(#[from] crate::シェイプキーの名前の生成Error),
+    /// シェイプキーの強さを生成できない。
+    #[error(transparent)]
+    シェイプキーの強さが使えない(#[from] crate::シェイプキーの強さの生成Error),
+}
+
+impl M不変Data for シェイプキーの層の値の確認Error {}
+impl MValueObject for シェイプキーの層の値の確認Error {}

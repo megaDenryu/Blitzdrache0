@@ -6,6 +6,8 @@
 
 #[path = "保存の形/uvの層素データdef.rs"]
 mod uvの層素データdef;
+#[path = "保存の形/シェイプキーの層の値の確認errordef.rs"]
+mod シェイプキーの層の値の確認errordef;
 #[path = "保存の形/シェイプキーの層素データdef.rs"]
 mod シェイプキーの層素データdef;
 #[path = "保存の形/スキンの層素データdef.rs"]
@@ -90,3 +92,5 @@ use 骨素データdef::骨素データ;
 pub use モデルのreaderrordef::モデルのreadError;
 pub use モデルの値の確認errordef::モデルの値の確認Error;
 pub(crate) use モデル素データdef::モデル素データ;
+
+pub use シェイプキーの層の値の確認errordef::シェイプキーの層の値の確認Error;

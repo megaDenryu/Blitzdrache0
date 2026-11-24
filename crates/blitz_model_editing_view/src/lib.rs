@@ -162,6 +162,8 @@ mod 選んだシェイプキーdef;
 mod 選んだシェイプキーと頂点の選択def;
 #[path = "選んだ層def.rs"]
 mod 選んだ層def;
+#[path = "選んだ層の欄の材料def.rs"]
+mod 選んだ層の欄の材料def;
 #[path = "選んだ骨def.rs"]
 mod 選んだ骨def;
 #[path = "選んだ骨と親の候補def.rs"]

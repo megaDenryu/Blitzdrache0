@@ -1,5 +1,5 @@
 //! 控えの形を層内で共有するシェイプキーの保存形式。
-use super::{モデルの値の確認Error, 三成分素データ, 控えた形素データdef::控えた形素データ, 由来の表の書き手, 読んだ由来の表};
+use super::{シェイプキーの層の値の確認Error, モデルの値の確認Error, 三成分素データ, 控えた形素データdef::控えた形素データ, 由来の表の書き手, 読んだ由来の表};
 use crate::属性の層の形::編集時の控え;
 use crate::{シェイプキー, シェイプキーの名前, シェイプキーの層, シェイプキーの強さ, シェイプキーの識別子};
 use blitz_design::MEntity;
@@ -65,19 +65,19 @@ impl シェイプキーの層素データ {
         let mut シェイプキーlist = Vec::with_capacity(self.シェイプキーlist.len());
         for 対象のシェイプキー in &self.シェイプキーlist {
             let 控え = if let Some(控え) = &対象のシェイプキー.控え {
-                let 形 = 控えた形list.get(控え.形の番号).ok_or(モデルの値の確認Error::シェイプキーの形の番号が範囲外)?;
+                let 形 = 控えた形list.get(控え.形の番号).ok_or(シェイプキーの層の値の確認Error::シェイプキーの形の番号が範囲外)?;
                 let 変位list = 控え.変位list.iter().map(三成分素データ::try_to変位).collect::<Result<Vec<_>, _>>()?;
-                Some(編集時の控え::try_from形と変位list(Arc::clone(形), 変位list)?)
+                Some(編集時の控え::try_from形と変位list(Arc::clone(形), 変位list).map_err(シェイプキーの層の値の確認Error::from)?)
             } else {
                 None
             };
             シェイプキーlist.push(シェイプキー::from識別子と名前と強さと控え(
                 シェイプキーの識別子::from番号(対象のシェイプキー.番号),
-                シェイプキーの名前::try_from文字列(&対象のシェイプキー.名前)?,
-                シェイプキーの強さ::try_from値(対象のシェイプキー.強さ)?,
+                シェイプキーの名前::try_from文字列(&対象のシェイプキー.名前).map_err(シェイプキーの層の値の確認Error::from)?,
+                シェイプキーの強さ::try_from値(対象のシェイプキー.強さ).map_err(シェイプキーの層の値の確認Error::from)?,
                 控え,
             ));
         }
-        Ok(シェイプキーの層::try_from次の識別子とシェイプキーlist(シェイプキーの識別子::from番号(self.次の番号), シェイプキーlist)?)
+        Ok(シェイプキーの層::try_from次の識別子とシェイプキーlist(シェイプキーの識別子::from番号(self.次の番号), シェイプキーlist).map_err(シェイプキーの層の値の確認Error::from)?)
     }
 }
