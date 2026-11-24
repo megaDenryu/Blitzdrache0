@@ -209,6 +209,8 @@ mod 道具の名乗りlistdef;
 mod 道具の画面が組む部品;
 #[path = "道具の設定def.rs"]
 mod 道具の設定def;
+#[path = "道具の設定の変更def.rs"]
+mod 道具の設定の変更def;
 #[path = "道具の識別子def.rs"]
 mod 道具の識別子def;
 #[path = "道具へ渡す操作def.rs"]
@@ -315,6 +317,7 @@ pub use 道具の名乗りdef::{道具が働くパネル, 道具の名乗り};
 pub use 道具の名乗りlistdef::{道具の名乗りList, 道具の名乗りListの生成Error};
 pub use 道具の画面が組む部品::{インスペクターの項目を組む, モードのボタンを組む, モードのボタン列を組む, 棚のカードを組む, 道具を選ぶボタンを組む};
 pub use 道具の設定def::道具の設定;
+pub use 道具の設定の変更def::道具の設定の変更;
 pub use 道具の識別子def::道具の識別子;
 pub use 道具へ渡す操作def::道具へ渡す操作;
 pub use 選んでいるものの操作def::選んでいるものの操作;
