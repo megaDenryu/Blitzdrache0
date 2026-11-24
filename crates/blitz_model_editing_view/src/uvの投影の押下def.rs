@@ -2,8 +2,8 @@
 //! ファイルか UV の層が替わった後に届いた押下は、描いた欄が指した層でなくなっているため捨てる(スキンの自動付与の押下と同じ規則)。ボタンを押した後にコマンドを通せないときの断りは、コアのコマンドの確認が出す。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの新しい値と求める操作};
-use blitz_model_editing_core::{モデルCommand, モデルのファイルの種類};
+use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
+use blitz_model_editing_core::モデルCommand;
 
 use crate::形の層の一覧のパネル;
 use crate::映しているファイルdef::映しているファイル;
@@ -31,12 +31,6 @@ impl UVの投影の押下 {
         let Some(ファイル) = ファイル.filter(|ファイル| self.層.映しているファイルで有効か(ファイル) && ファイル.find_uvの層(self.層.層()).is_some()) else {
             return ファイルを映すパネルの新しい値と求める操作::from新しい値(パネル.clone());
         };
-        ファイルを映すパネルの新しい値と求める操作::from新しい値と操作1つ(
-            パネル.clone(),
-            ファイルを映すパネルが求める操作::<モデルのファイルの種類>::コマンドの適用 {
-                ファイル: ファイル.識別子(),
-                コマンド: モデルCommand::UVを投影する { 層: self.層.層() },
-            },
-        )
+        ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::UVを投影する { 層: self.層.層() })
     }
 }

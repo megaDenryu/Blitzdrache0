@@ -7,8 +7,8 @@ mod 層を足す計算;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
-use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの値, ファイルを映すパネルの新しい値と求める操作};
-use blitz_model_editing_core::{モデルCommand, モデルのファイルの種類};
+use blitz_editor_view::{ファイルを映すパネルの値, ファイルを映すパネルの新しい値と求める操作};
+use blitz_model_editing_core::モデルCommand;
 
 use crate::形の層の一覧のパネル;
 use crate::映しているファイルdef::映しているファイル;
@@ -76,13 +76,7 @@ impl 上部ツールバーの操作 {
     ) -> ファイルを映すパネルの新しい値と求める操作<形の層の一覧のパネル> {
         let 消す層 = パネル.選んだ層().map(|選び| 選び.層()).filter(|層| ファイル.find操作の層(*層).is_some());
         match 消す層 {
-            Some(層) => ファイルを映すパネルの新しい値と求める操作::from新しい値と操作1つ(
-                パネル.clone(),
-                ファイルを映すパネルが求める操作::<モデルのファイルの種類>::コマンドの適用 {
-                    ファイル: ファイル.識別子(),
-                    コマンド: モデルCommand::層を消す { 層 },
-                },
-            ),
+            Some(層) => ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::層を消す { 層 }),
             None => ファイルを映すパネルの新しい値と求める操作::from新しい値(パネル.clone()),
         }
     }
