@@ -16,6 +16,8 @@ mod 一筆の仮の形def;
 mod 一筆をファイルへ当てる;
 #[path = "ウェイトを塗る道具def/塗り先def.rs"]
 mod 塗り先def;
+#[path = "ウェイトを塗る道具def/筆の光線の範囲kinddef.rs"]
+mod 筆の光線の範囲kinddef;
 #[path = "ウェイトを塗る道具def/筆の輪の控えdef.rs"]
 mod 筆の輪の控えdef;
 #[path = "ウェイトを塗る道具def/筆の輪の頂点listdef.rs"]
@@ -32,7 +34,6 @@ mod 頂点ごとの最大の量def;
 mod 頂点ごとの最大の量の世代番号def;
 
 use crate::シーンビューの集まりdef::シーンビューの集まり;
-use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::影響半径;
 use blitz_editor_view::視線の光線;
 use blitz_model_editing_view::{シーンビューで扱う形, 筆の当たり};
@@ -41,9 +42,10 @@ use super::super::宛先のファイルdef::宛先のファイル;
 use super::モデルのコマンドを当てる::失敗をお知らせ欄へ出す;
 use super::モデルを編集する道具def::モデルを編集する道具;
 use super::描く前の道具kinddef::描く前の道具Kind;
-use super::{ギズモの線を置くときに借りるもの, ドラッグで仮に当てた値, 視点を整えた後に借りるもの, 道具が借りるもの, 道具が読むもの};
+use super::{ギズモの線を置くときに借りるもの, ドラッグで仮に当てた値, 視点を整えた後に借りるもの, 道具が借りるもの};
 use 一筆def::一筆;
 use 塗り先def::塗り先;
+use 筆の光線の範囲kinddef::筆の光線の範囲Kind;
 use 筆の輪の控えdef::筆の輪の控え;
 use 見せる位置の控えdef::見せる位置の控え;
 
@@ -57,23 +59,6 @@ pub(super) struct ウェイトを塗る道具 {
     見せる位置: 見せる位置の控え,
     一筆: Option<一筆>,
     輪: 筆の輪の控え,
-}
-
-/// 筆の光線の範囲Kindとは、通常の当たりを取る欄内と、一筆を続けるため欄外まで指す範囲の区別のことである。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum 筆の光線の範囲Kind {
-    欄の中,
-    欄の外も含む,
-}
-
-impl M不変Data for 筆の光線の範囲Kind {}
-impl MValueObject for 筆の光線の範囲Kind {}
-
-impl 筆の光線の範囲Kind {
-    // 範囲に合わせて、カーソルを通る光線を計算する。
-    fn calc範囲に合わせたカーソルを通る光線(self, 読む: 道具が読むもの<'_>) -> Option<視線の光線> {
-        読む.findカーソルを通る光線(matches!(self, Self::欄の外も含む))
-    }
 }
 
 impl ウェイトを塗る道具 {
