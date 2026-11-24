@@ -15,3 +15,8 @@ pub enum 要素の領域 {
 
 impl M不変Data for 要素の領域 {}
 impl MValueObject for 要素の領域 {}
+
+impl 要素の領域 {
+    /// 全部の領域。頂点・辺・面の順である。領域を順に調べる処理が、領域の並びを手書きせずに使う。
+    pub const 全部: [Self; 3] = [Self::頂点, Self::辺, Self::面];
+}
