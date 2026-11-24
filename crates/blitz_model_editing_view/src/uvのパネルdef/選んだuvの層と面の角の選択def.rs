@@ -15,6 +15,7 @@ use sengen_egui::欄の上の位置;
 
 use super::uvの選び方def::UVの選び方;
 use super::ドラッグの区間def::拾う範囲;
+use super::共有される面の角の識別子Setdef::共有される面の角の識別子Set;
 use super::左ボタンのドラッグの途中def::左ボタンのドラッグの途中;
 use super::拾えるuvの層def::拾えるUVの層;
 use crate::選んだ層def::選んだ層;
@@ -23,7 +24,7 @@ use crate::選んだ層def::選んだ層;
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 選んだUVの層と面の角の選択 {
     選び: 選んだ層,
-    面の角set: Arc<BTreeSet<面の角の識別子>>,   // 選んだ層の面の角の識別子
+    面の角set: Arc<共有される面の角の識別子Set>,   // 選んだ層の面の角の識別子
     ドラッグ: Option<左ボタンのドラッグの途中>, // 欄で左ボタンを押してから離すまでだけ有る
 }
 
@@ -47,12 +48,12 @@ impl 選んだUVの層と面の角の選択 {
 
     /// 選んだ面の角の識別子の集合。
     pub(crate) fn 面の角set(&self) -> &BTreeSet<面の角の識別子> {
-        &self.面の角set
+        self.面の角set.面の角set()
     }
 
     /// 選んだ面の角の数。
     pub(crate) fn 選んだ面の角の数(&self) -> usize {
-        self.面の角set.len()
+        self.面の角set.面の角set().len()
     }
 
     /// 欄で左ボタンを押してから離すまでのドラッグの途中。押していなければ無い。
@@ -95,7 +96,7 @@ impl 選んだUVの層と面の角の選択 {
     pub(crate) fn with拾った面の角(&self, 範囲: 拾う範囲, 選び方: UVの選び方, 拾える層: &拾えるUVの層<'_>) -> Self {
         Self {
             選び: self.選び,
-            面の角set: Arc::new(拾える層.calc選んだ面の角set(範囲, 選び方)),
+            面の角set: Arc::new(共有される面の角の識別子Set::new(拾える層.calc選んだ面の角set(範囲, 選び方))),
             ドラッグ: self.ドラッグ.clone(),
         }
     }

@@ -35,6 +35,8 @@ mod ドラッグの区間def;
 mod ファイルを映すパネルの値の実装;
 #[path = "uvのパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
+#[path = "uvのパネルdef/共有される面の角の識別子Setdef.rs"]
+mod 共有される面の角の識別子Setdef;
 #[path = "uvのパネルdef/左ボタンのドラッグの途中def.rs"]
 mod 左ボタンのドラッグの途中def;
 #[path = "uvのパネルdef/左ボタンを離した結果def.rs"]
