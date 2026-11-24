@@ -10,6 +10,7 @@ impl Default for 操作の表示に使う値 {
     fn default() -> Self {
         Self {
             選んでいるものがあるか: false,
+            削除できるものがあるか: false,
             建物を選んでいるか: false,
             地面に沿わせているか: false,
             操作中のパネル: None,

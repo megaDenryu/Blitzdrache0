@@ -232,6 +232,7 @@ pub use 試しの姿勢の置き換えdef::試しの姿勢の置き換え;
 pub use 選んだ骨def::選んだ骨;
 pub use 選んだ骨と試しの姿勢def::選んだ骨と試しの姿勢;
 pub use 選んだ骨の置き換えdef::選んだ骨の置き換え;
+pub use 骨の操作の押下def::骨の操作の押下;
 pub use 選択の出どころdef::選択の出どころ;
 pub use 骨の折れ線listdef::骨の折れ線List;
 pub use 骨の部分def::骨の部分;
