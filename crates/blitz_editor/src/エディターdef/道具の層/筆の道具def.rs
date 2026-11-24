@@ -11,7 +11,7 @@ use blitz_editor_view::道具の名乗り;
 
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;
 use super::世界を編集する道具def::世界を編集する道具;
-use super::描く前の道具Kinddef::描く前の道具Kind;
+use super::描く前の道具kinddef::描く前の道具Kind;
 use super::編集の道具def::編集の道具;
 use super::{描く前に借りるもの, 道具が借りるもの, 道具の操作Result};
 use crate::ファイルの変更の種類def::ファイルの変更Kind;

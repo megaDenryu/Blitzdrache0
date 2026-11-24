@@ -2,7 +2,7 @@
 
 use crate::シーンビューの集まりdef::シーンビューの集まり;
 use super::super::宛先のファイルdef::宛先のファイル;
-use super::描く前の道具Kinddef::描く前の道具Kind;
+use super::描く前の道具kinddef::描く前の道具Kind;
 use super::編集の道具def::編集の道具;
 use super::{ギズモの線を置くときに借りるもの, ドラッグで仮に当てた値, 視点を整えた後に借りるもの, 道具が借りるもの};
 

@@ -5,7 +5,7 @@ use blitz_chunk_editing_view::地面の表示Error;
 use super::super::宛先のファイルdef::宛先のファイル;
 use super::モデルを編集する道具def::モデルを編集する道具;
 use super::世界を編集する道具def::世界を編集する道具;
-use super::描く前の道具Kinddef::描く前の道具Kind;
+use super::描く前の道具kinddef::描く前の道具Kind;
 use super::編集の道具def::編集の道具;
 use super::骨の線を画面へ置く::骨の線を画面へ置く;
 use super::{ギズモの線を置くときに借りるもの, ドラッグで仮に当てた値, 視点を整えた後に借りるもの, 描く前に借りるもの, 道具が借りるもの};

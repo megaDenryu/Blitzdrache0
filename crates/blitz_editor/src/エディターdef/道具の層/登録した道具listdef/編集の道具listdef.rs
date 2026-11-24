@@ -12,7 +12,7 @@ use blitz_editor_view::{道具の名乗りList, 道具の識別子};
 use super::super::super::ファイルに揃える表示def::ファイルに揃える表示;
 use super::super::super::宛先のファイルdef::宛先のファイル;
 use super::super::種類で分けた編集の道具def::種類で分けた編集の道具;
-use super::super::描く前の道具Kinddef::描く前の道具Kind;
+use super::super::描く前の道具kinddef::描く前の道具Kind;
 use super::super::選択の道具def::選択の道具;
 use super::super::{ギズモの線を置くときに借りるもの, ドラッグで仮に当てた値, 視点を整えた後に借りるもの, 描く前に借りるもの, 道具が借りるもの, 道具の操作Result};
 use 選んでいるものの持ち主def::選んでいるものの持ち主;

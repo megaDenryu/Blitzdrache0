@@ -40,7 +40,7 @@ use blitz_model_editing_view::{シーンビューで扱う形, 筆の当たり};
 use super::super::宛先のファイルdef::宛先のファイル;
 use super::モデルのコマンドを当てる::失敗をお知らせ欄へ出す;
 use super::モデルを編集する道具def::モデルを編集する道具;
-use super::描く前の道具Kinddef::描く前の道具Kind;
+use super::描く前の道具kinddef::描く前の道具Kind;
 use super::{ドラッグで仮に当てた値, ギズモの線を置くときに借りるもの, 視点を整えた後に借りるもの, 道具が借りるもの, 道具が読むもの};
 use 一筆def::一筆;
 use 塗り先def::塗り先;
