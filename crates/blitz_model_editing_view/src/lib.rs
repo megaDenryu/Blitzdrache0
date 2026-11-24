@@ -18,6 +18,8 @@
 
 #[path = "uvのパネルdef.rs"]
 mod uvのパネルdef;
+#[path = "uvのパネルの読み方def.rs"]
+mod uvのパネルの読み方def;
 #[path = "uvの層の欄の材料def.rs"]
 mod uvの層の欄の材料def;
 #[path = "uvの投影の押下def.rs"]
@@ -202,6 +204,7 @@ mod 骨の部分def;
 mod 骨格の欄の材料def;
 
 pub use uvのパネルdef::UVのパネル;
+pub use uvのパネルの読み方def::UVのパネルの読み方;
 pub use ゲームの形のスキンの控えdef::ゲームの形のスキンの控え;
 pub use シェイプキーで選んだ頂点の置き換えdef::シェイプキーで選んだ頂点の置き換え;
 pub use シーンビューで扱う形def::{シーンビューで扱う形, シーンビューで扱う形の鍵, 扱う形の見せ方, 扱う形の見せ方の控え};
@@ -210,6 +213,7 @@ pub use モデルの仮の形の世代番号def::モデルの仮の形の世代�
 pub use モデルの編集モードdef::モデルの編集モード;
 pub use モデルの表示def::モデルの表示;
 pub use モデルの表示def::モデルの表示Error;
+pub use モデルの筆の設定の初めの値::モデルの初めの筆の設定;
 pub use モデルの配置::{toモデルのローカルの変位, toモデルのワールド位置, to倍精度のモデルのワールドの変位};
 pub use モデルを指すカーソルdef::モデルを指すカーソル;
 pub use ワールドに置いた形def::ワールドに置いた形;
