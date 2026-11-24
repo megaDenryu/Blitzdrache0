@@ -23,7 +23,9 @@ impl 縦横比 {
 
     /// 画素の幅と高さの比(幅/高さ)から作る。0でない整数どうしの比は、有限かつ正であることが型から決まるため、失敗しない。
     pub fn from幅と高さ(幅: NonZeroU16, 高さ: NonZeroU16) -> Self {
-        Self { 値: f32::from(幅.get()) / f32::from(高さ.get()) }
+        Self {
+            値: f32::from(幅.get()) / f32::from(高さ.get()),
+        }
     }
 
     pub fn 値(self) -> f32 {
