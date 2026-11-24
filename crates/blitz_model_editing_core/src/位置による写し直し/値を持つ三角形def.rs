@@ -19,10 +19,8 @@ pub(super) struct 値を持つ三角形<'a, 値> {
 impl<'a, 値: 面の上で混ぜる値> 値を持つ三角形<'a, 値> {
     pub(super) fn from角と値と通し番号(角list: [位置<ローカル>; 3], 角の値list: [&'a 値; 3], 通し番号: 三角形の通し番号) -> Option<Self> {
         let 三角形 = 写し直しの三角形::from角list(角list)?;
-        let 範囲 = match 座標軸に沿った箱::from位置list(三角形.角list().iter().copied()) {
-            Some(範囲) => 範囲,
-            None => panic!("補間する三角形には3つの角がある不変条件が破れている"),
-        };
+        let [最初の角, 角1, 角2] = *三角形.角list();
+        let 範囲 = 座標軸に沿った箱::from最初の位置と残り(最初の角, [角1, 角2]);
         Some(Self {
             三角形, 角の値list, 通し番号, 範囲
         })
