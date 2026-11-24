@@ -11,7 +11,7 @@ impl 映しているファイル<'_> {
         self.積み重ね()
             .find一つ下の層(層)
             .and_then(|下の層| self.層の計算の結果のメッシュ(下の層))
-            .map(|入力| 入力.グループの名前list().into_iter().filter(|(_, 領域)| *領域 == 要素の領域::辺).map(|(名前, _)| 名前).collect())
+            .map(|入力| 入力.属性map().グループの名前list().into_iter().filter(|(_, 領域)| *領域 == 要素の領域::辺).map(|(名前, _)| 名前).collect())
             .unwrap_or_default()
     }
 }

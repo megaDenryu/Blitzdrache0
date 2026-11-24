@@ -27,7 +27,7 @@ impl<'a> 書き込み先のUVの層<'a> {
         let 今のuvlist = if uvの層.空か() {
             vec![面の角のUV::未設定; 今の結果.メッシュ().calc面の角の数()]
         } else if 今の結果.状態() == 層の状態::当てた {
-            今の結果.メッシュ().uvlist().map_or_else(|| vec![面の角のUV::未設定; 今の結果.メッシュ().calc面の角の数()], <[面の角のUV]>::to_vec)
+            今の結果.メッシュ().属性map().uvlist().map_or_else(|| vec![面の角のUV::未設定; 今の結果.メッシュ().calc面の角の数()], <[面の角のUV]>::to_vec)
         } else {
             uvの層.calc写し直したuvlist(今の結果.メッシュ())
         };

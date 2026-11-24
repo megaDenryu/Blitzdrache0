@@ -12,7 +12,7 @@ use crate::{位相つきのメッシュ, 面の番号, 面の角のUV, 面の角
 
 /// メッシュの面の角を、UV のつながりの島へ分けた列。島ごとに面の角の番号を小さい順に並べ、島は、島に含まれる一番小さい面の角の番号の順に並べる。UV の属性が無いメッシュは、空の列を返す。
 pub fn calc_uvのつながりの島list(メッシュ: &位相つきのメッシュ) -> Vec<Vec<面の角の番号>> {
-    let Some(uvlist) = メッシュ.uvlist() else {
+    let Some(uvlist) = メッシュ.属性map().uvlist() else {
         return Vec::new();
     };
     let mut つながり = calc_uvでつながる面のつながり(メッシュ, uvlist);
