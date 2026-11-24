@@ -13,7 +13,7 @@ use blitz_model_editing_core::{UVの移動量, 面の角の識別子};
 use sengen_egui::欄の上の位置;
 
 use super::ドラッグの区間def::ドラッグの区間;
-use super::共有される面の角の識別子Setdef::共有される面の角の識別子Set;
+use super::共有される面の角の識別子setdef::共有される面の角の識別子Set;
 
 /// UVを動かしている途中とは、UV のパネルの欄で、選んだ面の角の上を左ボタンで押してから離すまでの、動かす面の角の識別子の集合と、ドラッグの区間と、押したときのファイルの識別子と更新番号の組のことである。
 #[derive(Debug, Clone, PartialEq)]
