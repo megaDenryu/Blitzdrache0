@@ -11,6 +11,8 @@
 mod 出来事の受け取り;
 #[path = "シーンビューの視野def/視線の光線の作り方.rs"]
 mod 視線の光線の作り方;
+#[path = "シーンビューの視野def/投影と点あたり画素数def.rs"]
+mod 投影と点あたり画素数def;
 
 use std::time::Instant;
 
