@@ -8,7 +8,6 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::UVの層;
-use super::位置で写し直す面の角::calc位置で写し直した面の角のuvlist;
 use crate::{位相つきのメッシュ, 属性の値List, 属性の名前, 属性の鍵, 属性の領域, 層の状態, 層の計算の結果, 面の角のUV, 面の角の識別子};
 
 // 控えから今のメッシュへ写し直した、面の角の並び順の UV の列と、控えで `置いた` だった値を持ち越せずに未設定になった面の角の数。
@@ -64,7 +63,7 @@ impl UVの層 {
         let 控えの識別子list = self.形().calc面の角の識別子list();
         let 控えmap: HashMap<&面の角の識別子, 面の角のUV> = 控えの識別子list.iter().zip(self.uvlist().iter().copied()).collect();
         let 識別子で追えたlist: Vec<Option<面の角のUV>> = 入力.calc面の角の識別子list().iter().map(|識別子| 控えmap.get(識別子).copied()).collect();
-        let uvlist = calc位置で写し直した面の角のuvlist(self.形(), self.uvlist(), 入力, &識別子で追えたlist);
+        let uvlist = self.calc位置で写し直した面の角のuvlist(入力, &識別子で追えたlist);
         let 失った数 = uvlist.iter().zip(&識別子で追えたlist).filter(|(値, 追えた値)| **値 == 面の角のUV::未設定 && **追えた値 != Some(面の角のUV::未設定)).count();
         写し直したuv { uvlist, 失った数 }
     }
