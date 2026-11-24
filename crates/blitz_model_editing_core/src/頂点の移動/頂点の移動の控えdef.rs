@@ -3,8 +3,8 @@
 use std::collections::HashSet;
 
 use super::変位の有限の確認::変位が有限か;
-use super::{控えた面, 控えた頂点, 頂点の移動の控えの生成Error};
-use crate::頂点の識別子;
+use super::{控えた頂点, 頂点の移動の控えの生成Error};
+use crate::{控えた面, 頂点の識別子};
 use blitz_design::{MValueObject, M不変Data};
 
 /// 頂点の移動の控えとは、手作業の箱が覚える頂点の移動の、動かした頂点と、その頂点を角に持つ面の全部と、それらの面の角の頂点の、識別子と動かす前の位置と変位のことである。

@@ -6,8 +6,8 @@ use std::collections::{BTreeSet, HashMap};
 use blitz_design::MEntity;
 use blitz_math::{ローカル, 変位};
 
-use super::{控えた面, 控えた頂点, 頂点の変位List, 頂点の移動の控え, 頂点の移動の控えの生成Error};
-use crate::{位相つきのメッシュ, 頂点の番号, 頂点の識別子};
+use super::{控えた頂点, 頂点の変位List, 頂点の移動の控え, 頂点の移動の控えの生成Error};
+use crate::{位相つきのメッシュ, 控えた面, 頂点の番号, 頂点の識別子};
 
 impl 頂点の移動の控え {
     /// 箱の今の結果のメッシュと、頂点の変位Listから、頂点の移動の控えを作る。動かす頂点が1つでもメッシュに無ければ拒む。

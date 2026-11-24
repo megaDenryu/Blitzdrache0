@@ -4,8 +4,7 @@ use std::collections::HashSet;
 
 use blitz_design::{MEntity, MValueObject, M不変Data};
 
-use super::控えた面の生成Error;
-use crate::{メッシュの面, 位相つきのメッシュ, 面の識別子, 頂点の識別子};
+use crate::{メッシュの面, 位相つきのメッシュ, 控えた面の生成Error, 面の識別子, 頂点の識別子};
 
 /// 控えた面とは、頂点の移動の控えや控えた形が持つ面1つについて、面の識別子と、角の頂点の識別子の列の組のことである。
 /// 角は、表から見て反時計回りの順である。角の頂点は、控えた頂点に全部含まれる。
