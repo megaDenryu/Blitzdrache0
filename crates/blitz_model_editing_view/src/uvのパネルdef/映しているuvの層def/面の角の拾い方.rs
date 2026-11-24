@@ -11,7 +11,7 @@ use sengen_egui::{図の点, 図の矩形};
 use super::映しているUVの層;
 use crate::uvのパネルdef::uvの図の座標::{二点の距離, 図の点へ写す, 多角形の中か, 矩形の中か};
 use crate::uvのパネルdef::uvの選び方def::UVの選び方;
-use crate::uvのパネルdef::囲んでいる途中def::拾う範囲;
+use crate::uvのパネルdef::ドラッグの区間def::拾う範囲;
 
 impl 映しているUVの層<'_> {
     /// 拾う範囲と選び方から選んだ面の角の識別子の集合。拾う半径は UV の長さである。何も拾わなければ空である。

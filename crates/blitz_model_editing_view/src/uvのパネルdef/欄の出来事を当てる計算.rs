@@ -7,7 +7,7 @@ use blitz_model_editing_core::{モデルCommand, モデルのファイルの種�
 use sengen_egui::{ポインタのボタン, 二次元の描画の欄の出来事, 欄の上の位置};
 
 use super::UVのパネル;
-use super::囲んでいる途中def::拾う範囲;
+use super::ドラッグの区間def::拾う範囲;
 use super::左ボタンのドラッグの途中def::{左ボタンのドラッグの途中, 左ボタンを離したときにすること};
 use super::映しているuvの層def::映しているUVの層;
 

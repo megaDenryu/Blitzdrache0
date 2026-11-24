@@ -23,12 +23,12 @@ mod uvの図形;
 mod uvの選び方def;
 #[path = "uvのパネルdef/uvを動かしている途中def.rs"]
 mod uvを動かしている途中def;
+#[path = "uvのパネルdef/ドラッグの区間def.rs"]
+mod ドラッグの区間def;
 #[path = "uvのパネルdef/ファイルを映すパネルの値の実装.rs"]
 mod ファイルを映すパネルの値の実装;
 #[path = "uvのパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
-#[path = "uvのパネルdef/囲んでいる途中def.rs"]
-mod 囲んでいる途中def;
 #[path = "uvのパネルdef/左ボタンのドラッグの途中def.rs"]
 mod 左ボタンのドラッグの途中def;
 #[path = "uvのパネルdef/映しているuvの層def.rs"]
