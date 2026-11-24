@@ -92,12 +92,12 @@ impl ファイルを映すパネルの変更の適用結果 {
 
 impl FromIterator<ファイルを映すパネルの変更の適用結果> for ファイルを映すパネルの変更の適用結果 {
     fn from_iter<結果を並べた値: IntoIterator<Item = ファイルを映すパネルの変更の適用結果>>(結果list: 結果を並べた値) -> Self {
-        結果list.into_iter().fold(Self::default(), |まとめた, 次| Self {
-            知らせlist: まとめた.知らせlist.into_iter().chain(次.知らせlist).collect(),
-            宛先にするファイル: 次.宛先にするファイル.or(まとめた.宛先にするファイル),
-            替える編集モード: 次.替える編集モード.or(まとめた.替える編集モード),
-            道具の設定の変更list: まとめた.道具の設定の変更list.into_iter().chain(次.道具の設定の変更list).collect(),
-            描画を求めるか: まとめた.描画を求めるか || 次.描画を求めるか,
+        結果list.into_iter().fold(Self::default(), |まとめた結果, 次の結果| Self {
+            知らせlist: まとめた結果.知らせlist.into_iter().chain(次の結果.知らせlist).collect(),
+            宛先にするファイル: 次の結果.宛先にするファイル.or(まとめた結果.宛先にするファイル),
+            替える編集モード: 次の結果.替える編集モード.or(まとめた結果.替える編集モード),
+            道具の設定の変更list: まとめた結果.道具の設定の変更list.into_iter().chain(次の結果.道具の設定の変更list).collect(),
+            描画を求めるか: まとめた結果.描画を求めるか || 次の結果.描画を求めるか,
         })
     }
 }

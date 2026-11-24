@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 use blitz_design::M共有される不変Data;
 use blitz_model_editing_core::面の角の識別子;
 
-/// 共有される面の角の識別子Setとは、UV のパネルが選んだか動かす、面の角の識別子の集合を、`Arc` で共有して読む1つの実体として包んだもののことである。
+/// 共有される面の角の識別子Setとは、UV のパネルで選択した、または動かす対象の面の角の識別子の集合を、`Arc` で共有して読む1つの実体として包んだもののことである。
 #[derive(Debug, PartialEq, Default)]
 pub(crate) struct 共有される面の角の識別子Set {
     面の角set: BTreeSet<面の角の識別子>,

@@ -18,7 +18,7 @@ impl MValueObject for 筆の光線の範囲Kind {}
 
 impl 筆の光線の範囲Kind {
     /// 範囲に合わせて、カーソルを通る光線を計算する。
-    pub(super) fn calc範囲に合わせたカーソルを通る光線(self, 読む: 道具が読むもの<'_>) -> Option<視線の光線> {
+    pub(super) fn calcカーソルを通る光線(self, 読む: 道具が読むもの<'_>) -> Option<視線の光線> {
         読む.findカーソルを通る光線(matches!(self, Self::欄の外も含む))
     }
 }

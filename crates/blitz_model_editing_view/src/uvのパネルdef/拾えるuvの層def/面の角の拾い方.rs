@@ -22,7 +22,7 @@ impl 拾えるUVの層<'_> {
             (拾う範囲::点(点), UVの選び方::面の角) => self.find近い面の角(点).map(|拾った| self.calc同じ点の面の角set(拾った)).unwrap_or_default(),
             (拾う範囲::点(点), UVの選び方::島) => self
                 .find近い面の角(点)
-                .or_else(|| self.find点を含む面の面の角(点))
+                .or_else(|| self.find点を含む面の最初の角(点))
                 .map(|拾った| self.uvの層.calc島の面の角set(&BTreeSet::from([拾った])))
                 .unwrap_or_default(),
             (拾う範囲::矩形(矩形), UVの選び方::面の角) => self.calc矩形の中の面の角set(矩形),
@@ -54,8 +54,8 @@ impl 拾えるUVの層<'_> {
         self.uvの層.iter_uvを置いた面の角().filter(|角| 矩形の中か(矩形, 図の点へ写す(角.位置()))).map(|角| 角.面の角()).collect()
     }
 
-    // 点を含む面(全部の角に UV を置いた面)の、最初の面の角。重なる面があれば、面の並びの先の面である。
-    fn find点を含む面の面の角(&self, 点: 図の点) -> Option<面の角の番号> {
+    // 点を含む面(全部の角に UV を置いた面)の、最初の面の角。重なる面があれば、面の一覧の中で先にある面である。
+    fn find点を含む面の最初の角(&self, 点: 図の点) -> Option<面の角の番号> {
         self.uvの層.calc面ごとの角list().into_iter().find_map(|角list| {
             let 頂点list: Option<Vec<図の点>> = 角list
                 .iter()

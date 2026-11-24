@@ -19,7 +19,7 @@ impl M不変Data for 頂点の移動の控え {}
 impl MValueObject for 頂点の移動の控え {}
 
 impl 頂点の移動の控え {
-    /// 頂点と面を検めて、頂点の移動の控えを作る。保存の形から読むときと、メッシュから作るときが使う。
+    /// 頂点と面を確かめて、頂点の移動の控えを作る。保存の形から読むときと、メッシュから作るときが使う。
     /// 頂点の識別子と面の識別子が重なるか、位置か変位が有限でないか、面の角が控えた頂点に無ければ、最初に見つけた理由で拒む。
     pub(crate) fn try_from頂点と面(頂点list: Vec<控えた頂点>, 面list: Vec<控えた面>) -> Result<Self, 頂点の移動の控えの生成Error> {
         let mut 頂点set: HashSet<&頂点の識別子> = HashSet::with_capacity(頂点list.len());

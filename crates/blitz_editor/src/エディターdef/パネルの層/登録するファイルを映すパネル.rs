@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.2 すべての機能とツールバー」。
 
 use blitz_editor_view::道具の設定;
-use blitz_model_editing_view::{UVのパネル, モデルの初めの筆の設定, 形の層の一覧のパネル};
+use blitz_model_editing_view::{UVのパネル, モデルの筆の初期設定, 形の層の一覧のパネル};
 use blitz_timeline_editing_view::タイムラインのパネル;
 
 use super::{ファイルを映すパネルの持ち主の集まり, ファイルを映すパネルの登録の行};
@@ -21,5 +21,5 @@ pub(in super::super) fn ファイルを映すパネルを登録する() -> フ�
 
 /// 道具の設定の初めの値。ウェイトを塗る筆の初めの設定から始める。
 pub(in super::super) fn 初めの道具の設定() -> 道具の設定 {
-    道具の設定::from筆の設定(モデルの初めの筆の設定())
+    道具の設定::from筆の設定(モデルの筆の初期設定())
 }

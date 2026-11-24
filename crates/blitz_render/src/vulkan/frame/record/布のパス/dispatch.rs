@@ -42,7 +42,7 @@ pub(super) struct 発行の指定 {
 }
 
 pub(super) fn 積む<'a>(グラフ: &mut グラフ<'a>, 入力: &'a 布のシミュレーションの入力, 指定: 発行の指定) {
-    let セット一覧 = [入力.ディスクリプタセット];
+    let セットlist = [入力.ディスクリプタセット];
     let layout = 入力.パイプライン.レイアウト();
     let pipeline = 入力.パイプライン.パイプライン(指定.工程);
     let スレッド数 = 指定.スレッド数;
@@ -54,7 +54,7 @@ pub(super) fn 積む<'a>(グラフ: &mut グラフ<'a>, 入力: &'a 布のシミ
         // プッシュ定数の12バイトはパイプラインレイアウトが宣言した範囲そのものである。
         unsafe {
             device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, pipeline);
-            device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, layout, 0, &セット一覧, &[]);
+            device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, layout, 0, &セットlist, &[]);
             if let Some(区間) = 色の区間 {
                 let mut バイト列 = [0u8; 12];
                 バイト列[..4].copy_from_slice(&区間.開始.to_le_bytes());

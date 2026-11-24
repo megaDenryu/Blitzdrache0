@@ -1,4 +1,4 @@
-//! 頂点の変位List: 画面が頂点の移動の操作に渡す、頂点の変位の列。重ならず有限であることを検めて作る。
+//! 頂点の変位List: 画面が頂点の移動の操作に渡す、頂点の変位の列。重ならず有限であることを確かめて作る。
 
 use std::collections::HashSet;
 
@@ -17,7 +17,7 @@ impl M不変Data for 頂点の変位List {}
 impl MValueObject for 頂点の変位List {}
 
 impl 頂点の変位List {
-    /// 頂点の変位の列を検めて、頂点の変位Listを作る。同じ頂点が重なるか、変位が有限でなければ、最初に見つけた理由で拒む。
+    /// 頂点の変位の列を確かめて、頂点の変位Listを作る。同じ頂点が重なるか、変位が有限でなければ、最初に見つけた理由を返す。
     pub fn try_from頂点の変位list(変位list: Vec<頂点の変位>) -> Result<Self, 頂点の変位Listの生成Error> {
         let mut 現れた頂点set = HashSet::with_capacity(変位list.len());
         for 項目 in &変位list {
