@@ -2,7 +2,6 @@
 
 use std::collections::HashSet;
 
-use super::変位の有限の確認::変位が有限か;
 use super::{控えた頂点, 頂点の移動の控えの生成Error};
 use crate::{控えた面, 頂点の識別子};
 use blitz_design::{MValueObject, M不変Data};
@@ -25,7 +24,7 @@ impl 頂点の移動の控え {
     pub(crate) fn try_from頂点と面(頂点list: Vec<控えた頂点>, 面list: Vec<控えた面>) -> Result<Self, 頂点の移動の控えの生成Error> {
         let mut 頂点set: HashSet<&頂点の識別子> = HashSet::with_capacity(頂点list.len());
         for 頂点 in &頂点list {
-            if !頂点.動かす前の位置().有限か() || !変位が有限か(&頂点.変位()) {
+            if !頂点.動かす前の位置().有限か() || !頂点.変位().有限か() {
                 return Err(頂点の移動の控えの生成Error::値が有限でない { 頂点: 頂点.識別子().clone() });
             }
             if !頂点set.insert(頂点.識別子()) {

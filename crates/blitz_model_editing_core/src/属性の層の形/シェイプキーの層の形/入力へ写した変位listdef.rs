@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 変位};
 
 use crate::頂点の番号;
-use crate::頂点の移動::変位が有限か;
 
 /// 入力へ写した変位Listとは、1つのシェイプキーの変位を、層へ入るメッシュの全頂点順に写した列のことである。保存した強さは掛けない。控えが空なら全部零である。
 #[derive(Debug, Clone, PartialEq)]
@@ -37,7 +36,7 @@ impl 入力へ写した変位List {
         let mut 変わったか = false;
         for (番号, 動かす量) in 動かす量list {
             let 動かした変位 = self.0[番号.添字()] + 動かす量;
-            if !変位が有限か(&動かした変位) {
+            if !動かした変位.有限か() {
                 return Err(動かした変位Listの計算Error::有限でない);
             }
             変わったか |= 動かした変位 != self.0[番号.添字()];

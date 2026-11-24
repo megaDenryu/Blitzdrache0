@@ -1,7 +1,6 @@
 //! シェイプキーが編集時に控えた形と、その頂点順の変位。
 use super::super::控えた形;
 use super::シェイプキーの変位listdef::シェイプキーの変位List;
-use crate::頂点の移動::変位が有限か;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 変位};
 use std::sync::Arc;
@@ -19,7 +18,7 @@ impl 編集時の控え {
         if 形.頂点list().len() != 変位list.len() {
             return Err(編集時の控えの生成Error::変位数が頂点数と違う);
         }
-        if !変位list.iter().all(変位が有限か) {
+        if !変位list.iter().all(|変位| 変位.有限か()) {
             return Err(編集時の控えの生成Error::変位が有限でない);
         }
         Ok(Self {

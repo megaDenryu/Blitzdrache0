@@ -5,7 +5,6 @@ use std::collections::HashSet;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 変位};
 
-use super::変位の有限の確認::変位が有限か;
 use super::{頂点の変位, 頂点の変位Listの生成Error};
 use crate::頂点の識別子;
 
@@ -25,7 +24,7 @@ impl 頂点の変位List {
         let mut 現れた頂点set = HashSet::new();
         let mut 変位list = Vec::with_capacity(組list.len());
         for (頂点, 変位) in 組list {
-            if !変位が有限か(&変位) {
+            if !変位.有限か() {
                 return Err(頂点の変位Listの生成Error::変位が有限でない { 頂点 });
             }
             if !現れた頂点set.insert(頂点.clone()) {
