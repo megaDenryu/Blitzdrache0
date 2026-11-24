@@ -22,16 +22,3 @@ pub enum 箱の中の操作 {
 
 impl M不変Data for 箱の中の操作 {}
 impl MValueObject for 箱の中の操作 {}
-
-impl 箱の中の操作 {
-    /// 取り消しとやり直しのメニューに出す、操作の名前の文。
-    pub fn 操作の名前の文(&self) -> &'static str {
-        match self {
-            Self::選ぶ(_) => "選ぶ",
-            Self::押し出す(_) => "押し出す",
-            Self::面取りする(_) => "面取りする",
-            Self::頂点を動かす(_) => "頂点を動かす",
-            Self::グループにする(_) => "グループにする",
-        }
-    }
-}

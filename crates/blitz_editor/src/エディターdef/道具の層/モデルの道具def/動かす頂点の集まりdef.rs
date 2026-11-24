@@ -10,7 +10,7 @@ mod ギズモの原点の計算;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{開いている編集ファイルの識別子, 開いている編集ファイルの識別子と更新番号};
 use blitz_math::{ローカル, 変位};
-use blitz_model_editing_core::{モデルCommand, モデルのファイル, 層の計算の結果, 箱へ足す操作, 頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子};
+use blitz_model_editing_core::{モデルCommand, モデルのファイル, 層の計算の結果, 箱へ足す操作, 頂点の変位, 頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子};
 use blitz_model_editing_view::{シーンビューで扱う形, 扱う形の層の範囲};
 
 use super::放したときのコマンドdef::放したときのコマンド;
@@ -88,7 +88,7 @@ impl 動かす頂点の集まり {
 
     // 動かす頂点の全部に同じローカルの変位を組にした、頂点の変位List。変位が有限でなければ、その理由を返す。
     fn try_to頂点の変位list(&self, 変位: 変位<ローカル>) -> Result<頂点の変位List, 頂点の変位Listの生成Error> {
-        頂点の変位List::try_from組list(self.頂点list.iter().map(|頂点| (頂点.clone(), 変位)).collect())
+        頂点の変位List::try_from頂点の変位list(self.頂点list.iter().map(|頂点| 頂点の変位::from頂点と変位(頂点.clone(), 変位)).collect())
     }
 
     // 頂点の変位Listを、頂点を動かす先へ当てるコマンド。箱なら箱へ頂点を動かす操作を足し、シェイプキーならそのシェイプキーの頂点を動かす。シェイプキーを指す識別子は、モデルのコマンドへそのまま渡す。
