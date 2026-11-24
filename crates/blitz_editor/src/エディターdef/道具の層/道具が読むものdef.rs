@@ -23,7 +23,7 @@ pub(in super::super) struct 道具が読むもの<'借用> {
 
 impl<'借用> 道具が読むもの<'借用> {
     /// 借りる部品を組にする。
-    pub(in super::super) fn new(
+    pub(in super::super) fn from借りた部品(
         シーンビュー: &'借用 シーンビューの集まり,
         宛先: Option<シーンビューの番号>,
         ファイルを映すパネル: &'借用 ファイルを映すパネルの持ち主の集まり,
