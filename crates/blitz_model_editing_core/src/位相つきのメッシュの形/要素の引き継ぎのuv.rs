@@ -13,7 +13,7 @@ impl 要素の引き継ぎ<面の角の番号> {
         match self {
             Self::写す(番号) => 入力のuvlist[番号.添字()],
             Self::混ぜる(番号list) => {
-                let 和 = 番号list.iter番号().try_fold(置いたuvの和::default(), |和, 番号| match 入力のuvlist[番号.添字()] {
+                let 和 = 番号list.iter番号().try_fold(置いたUVの和::default(), |和, 番号| match 入力のuvlist[番号.添字()] {
                     面の角のUV::置いた(位置) => Some(和.with足した(位置)),
                     面の角のUV::未設定 => None,
                 });
@@ -26,16 +26,16 @@ impl 要素の引き継ぎ<面の角の番号> {
 
 // 置いた UV の位置を足し合わせた、u と v のそれぞれの和と、足した位置の数。有限の f32 を f64 で足すので、和は無限大にならない。
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
-struct 置いたuvの和 {
+struct 置いたUVの和 {
     uの和: f64,
     vの和: f64,
     個数: f64,
 }
 
-impl M不変Data for 置いたuvの和 {}
-impl MValueObject for 置いたuvの和 {}
+impl M不変Data for 置いたUVの和 {}
+impl MValueObject for 置いたUVの和 {}
 
-impl 置いたuvの和 {
+impl 置いたUVの和 {
     // UV の位置を1つ足した和を返す。
     #[must_use]
     fn with足した(self, 位置: UVの位置) -> Self {
