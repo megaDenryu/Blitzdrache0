@@ -5,7 +5,7 @@ use std::sync::Arc;
 use serde::{Deserialize, Serialize};
 
 use super::{
-    モデルの値の確認Error, 控えた形の頂点素データdef::控えた形の頂点素データ, 控えた面素データ, 由来の表の書き手, 読んだ由来の表, 頂点のスキンウェイト素データdef::頂点のスキンウェイト素データ
+    スキンの層の値の確認Error, モデルの値の確認Error, 控えた形の頂点素データdef::控えた形の頂点素データ, 控えた面素データ, 由来の表の書き手, 読んだ由来の表, 頂点のスキンウェイト素データdef::頂点のスキンウェイト素データ
 };
 use crate::スキンの層;
 use crate::属性の層の形::{スキンウェイトの控え, 控えた形};
@@ -30,7 +30,7 @@ impl スキンの層素データ {
     pub(super) fn try_toスキンの層(&self, 表: &読んだ由来の表) -> Result<スキンの層, モデルの値の確認Error> {
         let 頂点list = self.頂点list.iter().map(|頂点| 頂点.try_toメッシュの頂点(表)).collect::<Result<Vec<_>, _>>()?;
         let 面list = self.面list.iter().map(|面| 面.try_to控えた面(表)).collect::<Result<Vec<_>, _>>()?;
-        let 形 = 控えた形::try_from頂点と面(頂点list, 面list)?;
+        let 形 = 控えた形::try_from頂点と面(頂点list, 面list).map_err(スキンの層の値の確認Error::from)?;
         let ウェイトlist = self.ウェイトlist.iter().map(頂点のスキンウェイト素データ::try_to頂点のスキンウェイト).collect::<Result<Vec<_>, _>>()?;
         let 控え = スキンウェイトの控え::try_from形とウェイトlist(Arc::new(形), ウェイトlist)?;
         Ok(スキンの層::from控え(控え))

@@ -15,12 +15,15 @@ mod スキンウェイトの控えの生成errordef;
 mod 属性の層def;
 #[path = "属性の層の形/控えた形def.rs"]
 mod 控えた形def;
+#[path = "属性の層の形/控えた形の生成errordef.rs"]
+mod 控えた形の生成errordef;
 
 pub use スキンの層def::スキンの層;
 pub(crate) use スキンウェイトの控えdef::スキンウェイトの控え;
 pub use スキンウェイトの控えの生成errordef::スキンウェイトの控えの生成Error;
 pub use 属性の層def::属性の層;
 pub(crate) use 控えた形def::控えた形;
+pub use 控えた形の生成errordef::控えた形の生成Error;
 
 #[path = "属性の層の形/シェイプキーの層の形.rs"]
 mod シェイプキーの層の形;

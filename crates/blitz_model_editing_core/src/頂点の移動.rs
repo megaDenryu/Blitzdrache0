@@ -7,6 +7,8 @@
 mod 変位の有限の確認;
 #[path = "頂点の移動/控えた面def.rs"]
 mod 控えた面def;
+#[path = "頂点の移動/控えた面の生成errordef.rs"]
+mod 控えた面の生成errordef;
 #[path = "頂点の移動/控えた頂点def.rs"]
 mod 控えた頂点def;
 #[path = "頂点の移動/頂点の変位def.rs"]
@@ -26,6 +28,7 @@ mod 頂点の移動を写し直す計算;
 
 pub(crate) use 変位の有限の確認::変位が有限か;
 pub use 控えた面def::控えた面;
+pub use 控えた面の生成errordef::控えた面の生成Error;
 pub use 控えた頂点def::控えた頂点;
 pub use 頂点の変位def::頂点の変位;
 pub use 頂点の変位listdef::頂点の変位List;

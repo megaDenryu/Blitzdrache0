@@ -32,7 +32,7 @@ impl UVの層素データ {
     pub(super) fn try_to_uvの層(&self, 表: &読んだ由来の表) -> Result<UVの層, モデルの値の確認Error> {
         let 頂点list = self.頂点list.iter().map(|頂点| 頂点.try_toメッシュの頂点(表)).collect::<Result<Vec<_>, _>>()?;
         let 面list = self.面list.iter().map(|面| 面.try_to控えた面(表)).collect::<Result<Vec<_>, _>>()?;
-        let 形 = 控えた形::try_from頂点と面(頂点list, 面list)?;
+        let 形 = 控えた形::try_from頂点と面(頂点list, 面list).map_err(UVの層の値の確認Error::from)?;
         let uvlist = self.uvlist.iter().map(面の角のUV素データ::try_to面の角のuv).collect::<Result<Vec<_>, _>>()?;
         Ok(UVの層::try_from形とuvlist(Arc::new(形), uvlist).map_err(|理由| match 理由 {
             UVの層の生成Error::UVの数が面の角の数と違う { uvの数, 面の角の数 } => UVの層の値の確認Error::UVの数が面の角の数と違う { uvの数, 面の角の数 },
