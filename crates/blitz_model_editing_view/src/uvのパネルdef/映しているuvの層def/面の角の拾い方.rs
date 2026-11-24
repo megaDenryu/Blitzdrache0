@@ -26,8 +26,7 @@ impl 映しているUVの層<'_> {
             (拾う範囲::矩形(矩形), UVの選び方::面の角) => self.calc矩形の中の面の角set(矩形),
             (拾う範囲::矩形(矩形), UVの選び方::島) => self.calc島の面の角set(&self.calc矩形の中の面の角set(矩形)),
         };
-        let 識別子list = self.calc面の角の識別子list();
-        選んだ番号set.into_iter().filter_map(|番号| 識別子list.get(番号.添字()).cloned()).collect()
+        self.メッシュ.calc面の角の識別子set(&選んだ番号set)
     }
 
     // 点から拾う半径の中で一番近い、UV を置いた面の角。同じ距離なら面の角の番号の小さい方である。選んだ面の角を動かすかを決める計算(`面の角の動かし方`)も使う。

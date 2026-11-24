@@ -21,6 +21,8 @@ mod uvの図の視点def;
 mod uvの図形;
 #[path = "uvのパネルdef/uvの選び方def.rs"]
 mod uvの選び方def;
+#[path = "uvのパネルdef/uvの重なりの除き方.rs"]
+mod uvの重なりの除き方;
 #[path = "uvのパネルdef/uvを動かしている途中def.rs"]
 mod uvを動かしている途中def;
 #[path = "uvのパネルdef/ドラッグの区間def.rs"]

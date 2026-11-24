@@ -8,6 +8,7 @@ mod 面の角の動かし方;
 mod 面の角の拾い方;
 
 use std::borrow::Cow;
+use std::collections::BTreeSet;
 
 use blitz_editor_core::開いている編集ファイルの識別子と更新番号;
 use blitz_model_editing_core::{UVの位置, 位相つきのメッシュ, 面の角のUV, 面の角の番号, 面の角の識別子, 頂点の番号};
@@ -55,8 +56,23 @@ impl<'開いているファイルの管理> 映しているUVの層<'開いて�
         面ごとの角list
     }
 
-    /// 面の角の識別子の列。面の角の並び順である。選んだ面の角の識別子を、このメッシュの面の角の番号へ読み替えるために使う。
-    pub(crate) fn calc面の角の識別子list(&self) -> Vec<面の角の識別子> {
-        self.メッシュ.calc面の角の識別子list()
+    /// UV を置いた面の角のうち、選んだ面の角の識別子の集合に入っているものを、面の角の番号・角の頂点の番号・UV の位置とともに、面の角の並び順に取り出す。メッシュの全部の面の角の識別子は作らない。
+    pub(crate) fn iter選んだ面の角<'選び>(&'選び self, 選んだ面の角set: &BTreeSet<面の角の識別子>) -> impl Iterator<Item = (面の角の番号, 頂点の番号, UVの位置)> + '選び {
+        let 選んだ番号set = self.メッシュ.calc面の角の番号set(選んだ面の角set);
+        self.iter_uvを置いた面の角().filter(move |(面の角, _, _)| 選んだ番号set.contains(面の角))
+    }
+
+    /// 面の隣り合う2つの面の角がどちらも UV を置いた面の角のとき、その2つの UV の位置の組を、面の並び順に、面の中の角の並び順で取り出す。面の最後の角は、面の最初の角と組にする。
+    pub(crate) fn iter面の線分(&self) -> impl Iterator<Item = (UVの位置, UVの位置)> + '_ {
+        let mut 先頭の面の角 = 0;
+        self.メッシュ.面list().iter().flat_map(move |面| {
+            let 角の数 = 面.角list().len();
+            let 面のuvlist = &self.uvlist[先頭の面の角..先頭の面の角 + 角の数];
+            先頭の面の角 += 角の数;
+            (0..角の数).filter_map(move |添字| match (面のuvlist[添字], 面のuvlist[(添字 + 1) % 角の数]) {
+                (面の角のUV::置いた(始点), 面の角のUV::置いた(終点)) => Some((始点, 終点)),
+                _ => None,
+            })
+        })
     }
 }

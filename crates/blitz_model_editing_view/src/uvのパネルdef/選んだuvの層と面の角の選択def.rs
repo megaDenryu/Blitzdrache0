@@ -1,8 +1,10 @@
 //! 選んだUVの層と面の角の選択: UV のパネルが UV の層を選んでいるあいだだけ有る、選んだ層と、その層で選んだ面の角の識別子の集合と、欄で左ボタンを押してから離すまでのドラッグの途中の組。保存せず、コマンドにせず、取り消しの対象にしない(作戦の決め4)。
 //! 選んだ面の角とドラッグの途中は、選んだ層の面の角を指すので、層を選んでいないときには持てない。3つを別々のフィールドで持つと、層を選んでいないのに面の角を選んでいる組が型の上で表せてしまい、層を選び替えるか外すたびに、残りの2つを捨て忘れないように書く必要があった。1つの値にして、層を選び替えるか外すと値ごと替わり、前の層の選びが残らないようにする。
+//! 選んだ面の角の集合は、`Arc` で共有して持つ。欄の出来事(ポインタが動くたびを含む)ごとにパネルの値を作り直すとき、集合の複製を作らず、参照の数を増やすだけで済ませるためである。
 //! 選んだ層が映しているファイルの UV の層かの確かめは、ファイルを読むたびに UV のパネルが行う(`UVのパネル::calcファイルに合わせた値`)。
 
 use std::collections::BTreeSet;
+use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::面の角の識別子;
@@ -18,7 +20,7 @@ use crate::選んだ層def::選んだ層;
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 選んだUVの層と面の角の選択 {
     選び: 選んだ層,
-    面の角set: BTreeSet<面の角の識別子>,       // 選んだ層の面の角の識別子
+    面の角set: Arc<BTreeSet<面の角の識別子>>,  // 選んだ層の面の角の識別子
     ドラッグ: Option<左ボタンのドラッグの途中>, // 欄で左ボタンを押してから離すまでだけ有る
 }
 
@@ -30,7 +32,7 @@ impl 選んだUVの層と面の角の選択 {
     pub(crate) fn from選び(選び: 選んだ層) -> Self {
         Self {
             選び,
-            面の角set: BTreeSet::new(),
+            面の角set: Arc::default(),
             ドラッグ: None,
         }
     }
@@ -55,7 +57,7 @@ impl 選んだUVの層と面の角の選択 {
     pub(crate) fn withドラッグ(&self, ドラッグ: 左ボタンのドラッグの途中) -> Self {
         Self {
             選び: self.選び,
-            面の角set: self.面の角set.clone(),
+            面の角set: Arc::clone(&self.面の角set),
             ドラッグ: Some(ドラッグ),
         }
     }
@@ -65,7 +67,7 @@ impl 選んだUVの層と面の角の選択 {
     pub(crate) fn withドラッグの今の位置(&self, 位置: 欄の上の位置) -> Self {
         Self {
             選び: self.選び,
-            面の角set: self.面の角set.clone(),
+            面の角set: Arc::clone(&self.面の角set),
             ドラッグ: self.ドラッグ.as_ref().map(|ドラッグ| ドラッグ.with今の位置(位置)),
         }
     }
@@ -75,7 +77,7 @@ impl 選んだUVの層と面の角の選択 {
     pub(crate) fn withドラッグを取りやめた(&self) -> Self {
         Self {
             選び: self.選び,
-            面の角set: self.面の角set.clone(),
+            面の角set: Arc::clone(&self.面の角set),
             ドラッグ: None,
         }
     }
@@ -85,7 +87,7 @@ impl 選んだUVの層と面の角の選択 {
     pub(crate) fn with拾った面の角(&self, 範囲: 拾う範囲, 選び方: UVの選び方, 拾える層: Option<&拾えるUVの層<'_>>) -> Self {
         Self {
             選び: self.選び,
-            面の角set: 拾える層.map_or_else(|| self.面の角set.clone(), |拾える層| 拾える層.calc選んだ面の角set(範囲, 選び方)),
+            面の角set: 拾える層.map_or_else(|| Arc::clone(&self.面の角set), |拾える層| Arc::new(拾える層.calc選んだ面の角set(範囲, 選び方))),
             ドラッグ: self.ドラッグ.clone(),
         }
     }
