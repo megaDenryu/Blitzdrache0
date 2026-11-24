@@ -22,12 +22,16 @@ mod シェイプキーの強さの当て方def;
 mod シェイプキーの識別子def;
 #[path = "シェイプキーの層の形/シェイプキーの頂点を動かす下ごしらえdef.rs"]
 mod シェイプキーの頂点を動かす下ごしらえdef;
+#[path = "シェイプキーの層の形/入力へ写した変位listdef.rs"]
+mod 入力へ写した変位listdef;
 #[path = "シェイプキーの層の形/変位の写し直しdef.rs"]
 mod 変位の写し直しdef;
 #[path = "シェイプキーの層の形/層の中のシェイプキーdef.rs"]
 mod 層の中のシェイプキーdef;
 #[path = "シェイプキーの層の形/当て先の数えdef.rs"]
 mod 当て先の数えdef;
+#[path = "シェイプキーの層の形/控えた形ごとの写し直しmapdef.rs"]
+mod 控えた形ごとの写し直しmapdef;
 #[path = "シェイプキーの層の形/編集時の控えdef.rs"]
 mod 編集時の控えdef;
 
@@ -41,6 +45,7 @@ pub use シェイプキーの強さdef::シェイプキーの強さの生成Erro
 pub(crate) use シェイプキーの強さの当て方def::シェイプキーの強さの当て方;
 pub use シェイプキーの識別子def::シェイプキーの識別子;
 pub use シェイプキーの頂点を動かす下ごしらえdef::シェイプキーの頂点を動かす下ごしらえ;
+pub(crate) use 入力へ写した変位listdef::動かした変位Listの計算Error;
 pub use 層の中のシェイプキーdef::層の中のシェイプキー;
 pub(crate) use 編集時の控えdef::編集時の控え;
 pub use 編集時の控えdef::編集時の控えの生成Error;
