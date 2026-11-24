@@ -36,11 +36,14 @@ impl<'a, 値: 面の上で混ぜる値> 三角形の箱の木<'a, 値> {
         let 軸 = 範囲.calc最長の軸();
         let 中央 = 三角形list.len() / 2;
         三角形list.select_nth_unstable_by(中央, |左, 右| 左.範囲().calc軸の中央(軸).total_cmp(&右.範囲().calc軸の中央(軸)));
-        let mut 右の三角形list = 三角形list.split_off(中央);
+        let 右の三角形list = 三角形list.split_off(中央);
+        let mut 左の列 = 三角形list.into_iter();
+        let mut 右の列 = 右の三角形list.into_iter();
         // 前提: 三角形の数が葉の上限を超えているので、中央は2以上で、左右の列はどちらも1つ以上の三角形を持つ。
-        let 右の先頭 = 右の三角形list.remove(0);
-        let 左の先頭 = 三角形list.remove(0);
-        let 子list = [(左の先頭, 三角形list), (右の先頭, 右の三角形list)].map(|(先頭, 残り)| Box::new(Self::from先頭と残り(先頭, 残り)));
+        let (Some(左の先頭), Some(右の先頭)) = (左の列.next(), 右の列.next()) else {
+            panic!("三角形の数が葉の上限を超えているので左右の列は空でない不変条件が破れている");
+        };
+        let 子list = [(左の先頭, 左の列.collect::<Vec<_>>()), (右の先頭, 右の列.collect::<Vec<_>>())].map(|(先頭, 残り)| Box::new(Self::from先頭と残り(先頭, 残り)));
         Self::分けた箱 { 範囲, 子list }
     }
 
