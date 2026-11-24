@@ -46,6 +46,8 @@ mod 要素の引き継ぎのuv;
 mod 要素の引き継ぎのスキンウェイト;
 #[path = "位相つきのメッシュの形/辺の番号def.rs"]
 mod 辺の番号def;
+#[path = "位相つきのメッシュの形/選択の参照def.rs"]
+mod 選択の参照def;
 #[path = "位相つきのメッシュの形/隣接表の読み取り.rs"]
 pub(crate) mod 隣接表の読み取り;
 #[path = "位相つきのメッシュの形/面のつながりdef.rs"]
@@ -60,8 +62,6 @@ mod 面の角の番号def;
 mod 頂点と面の組み立てdef;
 #[path = "位相つきのメッシュの形/頂点の位置の計算errordef.rs"]
 mod 頂点の位置の計算errordef;
-#[path = "位相つきのメッシュの形/選択の参照def.rs"]
-mod 選択の参照def;
 #[path = "位相つきのメッシュの形/頂点の番号def.rs"]
 mod 頂点の番号def;
 
@@ -78,8 +78,8 @@ pub use メッシュの頂点def::メッシュの頂点;
 pub use 位相つきのメッシュdef::位相つきのメッシュ;
 pub use 位相つきのメッシュの生成errordef::位相つきのメッシュの生成Error;
 pub use 元の形のメッシュの組み立て器def::元の形のメッシュの組み立て器;
-pub use 操作のメッシュの組み立て器def::操作のメッシュの組み立て器;
 pub use 属性mapdef::属性Map;
+pub use 操作のメッシュの組み立て器def::操作のメッシュの組み立て器;
 pub use 空でない番号listdef::空でない番号List;
 pub use 要素の引き継ぎdef::要素の引き継ぎ;
 pub use 辺の番号def::辺の番号;

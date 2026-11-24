@@ -53,13 +53,13 @@ impl 出力の引き継ぎ {
             .属性map()
             .iter鍵と値list()
             .map(|(鍵, 値)| {
-                let 引き継ぎList = match 鍵.領域() {
+                let 引き継ぎlist = match 鍵.領域() {
                     属性の領域::要素(要素の領域::頂点) => 領域の引き継ぎList::頂点(&self.頂点list),
                     属性の領域::要素(要素の領域::辺) => 領域の引き継ぎList::辺(&辺の引き継ぎlist),
                     属性の領域::要素(要素の領域::面) => 領域の引き継ぎList::面(&self.面list),
                     属性の領域::面の角 => 領域の引き継ぎList::面の角(面の角の引き継ぎlist.get_or_init(|| self.calc出力の面の角の引き継ぎlist(入力, 出力))),
                 };
-                (鍵.clone(), 引き継ぎList.calc流した値(値))
+                (鍵.clone(), 引き継ぎlist.calc流した値(値))
             })
             .collect();
         Ok(流した属性)
@@ -89,9 +89,9 @@ impl 領域の引き継ぎList<'_> {
     // 入力の値の列を、出力の要素ごとの引き継ぎで流した値の列にする。前提: 引き継ぎが指す番号が、入力の値の列の範囲の中にある。値の種類が領域に合う(真偽は頂点と辺と面、スキンウェイトは頂点、UV は面の角)。合わなければ、メッシュの不変条件が破れたプログラムの誤りとして panic する。この不変条件は、属性を置くメッシュの口が、置くときに同じ形で守る。
     fn calc流した値(&self, 入力の値: &属性の値List) -> 属性の値List {
         match (入力の値, self) {
-            (属性の値List::真偽(入力の真偽list), Self::頂点(list)) => calc真偽を流した値(*list, 入力の真偽list),
-            (属性の値List::真偽(入力の真偽list), Self::辺(list)) => calc真偽を流した値(*list, 入力の真偽list),
-            (属性の値List::真偽(入力の真偽list), Self::面(list)) => calc真偽を流した値(*list, 入力の真偽list),
+            (属性の値List::真偽(入力の真偽list), Self::頂点(list)) => calc真偽を流した値(list, 入力の真偽list),
+            (属性の値List::真偽(入力の真偽list), Self::辺(list)) => calc真偽を流した値(list, 入力の真偽list),
+            (属性の値List::真偽(入力の真偽list), Self::面(list)) => calc真偽を流した値(list, 入力の真偽list),
             (属性の値List::スキンウェイト(入力のウェイトlist), Self::頂点(list)) => 属性の値List::スキンウェイト(list.iter().map(|引き継ぎ| 引き継ぎ.calc頂点のスキンウェイト(入力のウェイトlist)).collect()),
             (属性の値List::UV(入力のuvlist), Self::面の角(list)) => 属性の値List::UV(list.iter().map(|引き継ぎ| 引き継ぎ.calc面の角のuv(入力のuvlist)).collect()),
             (_, _) => panic!("属性の値の種類は鍵の領域に合う不変条件が破れている"),
