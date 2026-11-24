@@ -29,13 +29,13 @@ impl 頂点の移動の控え {
                 return Err(頂点の移動の控えの生成Error::値が有限でない { 頂点: 頂点.識別子().clone() });
             }
             if !頂点set.insert(頂点.識別子()) {
-                return Err(頂点の移動の控えの生成Error::頂点が重なっている { 頂点: 頂点.識別子().clone() });
+                return Err(頂点の移動の控えの生成Error::頂点の識別子が重なっている { 頂点: 頂点.識別子().clone() });
             }
         }
         let mut 面set = HashSet::with_capacity(面list.len());
         for 面 in &面list {
             if !面set.insert(面.識別子()) {
-                return Err(頂点の移動の控えの生成Error::面が重なっている { 面: 面.識別子().clone() });
+                return Err(頂点の移動の控えの生成Error::面の識別子が重なっている { 面: 面.識別子().clone() });
             }
             if let Some(角) = 面.角の頂点list().iter().find(|角| !頂点set.contains(*角)) {
                 return Err(頂点の移動の控えの生成Error::面の角が控えた頂点に無い {

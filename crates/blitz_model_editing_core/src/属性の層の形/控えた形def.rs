@@ -31,7 +31,7 @@ impl 控えた形 {
     }
 
     pub(crate) fn fromメッシュ(メッシュ: &位相つきのメッシュ) -> Self {
-        let 面list = メッシュ.面list().iter().map(|面| 控えた面::from識別子と角の頂点(面.識別子().clone(), メッシュ.面の角の頂点の識別子list(面))).collect();
+        let 面list = メッシュ.面list().iter().map(|面| 控えた面::fromメッシュと面(メッシュ, 面)).collect();
         match Self::try_from頂点と面(メッシュ.頂点list().to_vec(), 面list) {
             Ok(形) => 形,
             Err(理由) => panic!("入力のメッシュの頂点と面は、控えた形の不変条件を満たすはずである(破れたのはバグである): {理由}"),
@@ -46,13 +46,13 @@ impl 控えた形 {
                 return Err(控えた形の生成Error::位置が有限でない { 頂点: 頂点.識別子().clone() });
             }
             if !頂点set.insert(頂点.識別子()) {
-                return Err(控えた形の生成Error::頂点が重なっている { 頂点: 頂点.識別子().clone() });
+                return Err(控えた形の生成Error::頂点の識別子が重なっている { 頂点: 頂点.識別子().clone() });
             }
         }
         let mut 面set = HashSet::with_capacity(面list.len());
         for 面 in &面list {
             if !面set.insert(面.識別子()) {
-                return Err(控えた形の生成Error::面が重なっている { 面: 面.識別子().clone() });
+                return Err(控えた形の生成Error::面の識別子が重なっている { 面: 面.識別子().clone() });
             }
             if let Some(角) = 面.角の頂点list().iter().find(|角| !頂点set.contains(*角)) {
                 return Err(控えた形の生成Error::面の角が控えた頂点に無い {

@@ -30,7 +30,7 @@ impl 頂点の移動の控え {
                 控えた頂点::from識別子と動かす前の位置と変位(頂点.識別子().clone(), 頂点.位置(), 変位map.get(番号).copied().unwrap_or_else(変位::零))
             })
             .collect();
-        let 面list = 関わる面list.iter().map(|面| 控えた面::from識別子と角の頂点(面.識別子().clone(), メッシュ.面の角の頂点の識別子list(面))).collect();
+        let 面list = 関わる面list.iter().map(|面| 控えた面::fromメッシュと面(メッシュ, 面)).collect();
         Self::try_from頂点と面(頂点list, 面list)
     }
 }
