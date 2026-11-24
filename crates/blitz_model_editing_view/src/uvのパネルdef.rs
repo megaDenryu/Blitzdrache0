@@ -31,6 +31,8 @@ mod ファイルを映すパネルの値の実装;
 mod ファイルを映すパネルの実装;
 #[path = "uvのパネルdef/左ボタンのドラッグの途中def.rs"]
 mod 左ボタンのドラッグの途中def;
+#[path = "uvのパネルdef/拾えるuvの層def.rs"]
+mod 拾えるuvの層def;
 #[path = "uvのパネルdef/映しているuvの層def.rs"]
 mod 映しているuvの層def;
 #[path = "uvのパネルdef/欄の出来事を当てる計算.rs"]
