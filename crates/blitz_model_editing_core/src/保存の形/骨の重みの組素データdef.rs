@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::モデルの値の確認Error;
+use super::{スキンの層の値の確認Error, モデルの値の確認Error};
 use crate::{スキンの重み, 骨の識別子, 骨の重みの組};
 
 #[derive(Serialize, Deserialize)]
@@ -19,6 +19,6 @@ impl 骨の重みの組素データ {
     }
 
     pub(super) fn try_to骨の重みの組(&self) -> Result<骨の重みの組, モデルの値の確認Error> {
-        Ok(骨の重みの組::from骨と重み(骨の識別子::from番号(self.骨), スキンの重み::try_from実数(self.重み)?))
+        Ok(骨の重みの組::from骨と重み(骨の識別子::from番号(self.骨), スキンの重み::try_from実数(self.重み).map_err(スキンの層の値の確認Error::from)?))
     }
 }

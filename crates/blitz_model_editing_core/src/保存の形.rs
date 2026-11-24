@@ -4,18 +4,24 @@
 //! 保存の形の素データはこのクレートの中に閉じ、通信に使わない。読むときは、値を確認して層の積み重ねを作る。読めない理由は、JSON として読めない・バージョン不一致・値の確認に落ちたの3つを、型付きの `モデルのreadError` で分ける。
 //! 参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md` の判断A1・A7、`_doc/設計/モデル編集の道具の第2段/任務1aの設計.md` の「保存の形」。
 
+#[path = "保存の形/uvの層の値の確認errordef.rs"]
+mod uvの層の値の確認errordef;
 #[path = "保存の形/uvの層素データdef.rs"]
 mod uvの層素データdef;
 #[path = "保存の形/シェイプキーの層の値の確認errordef.rs"]
 mod シェイプキーの層の値の確認errordef;
 #[path = "保存の形/シェイプキーの層素データdef.rs"]
 mod シェイプキーの層素データdef;
+#[path = "保存の形/スキンの層の値の確認errordef.rs"]
+mod スキンの層の値の確認errordef;
 #[path = "保存の形/スキンの層素データdef.rs"]
 mod スキンの層素データdef;
 #[path = "保存の形/モデルのreaderrordef.rs"]
 mod モデルのreaderrordef;
 #[path = "保存の形/モデルの値の確認errordef.rs"]
 mod モデルの値の確認errordef;
+#[path = "保存の形/モデルの骨格の値の確認errordef.rs"]
+mod モデルの骨格の値の確認errordef;
 #[path = "保存の形/モデルの骨格素データdef.rs"]
 mod モデルの骨格素データdef;
 #[path = "保存の形/モデル素データdef.rs"]
@@ -94,3 +100,6 @@ pub use モデルの値の確認errordef::モデルの値の確認Error;
 pub(crate) use モデル素データdef::モデル素データ;
 
 pub use シェイプキーの層の値の確認errordef::シェイプキーの層の値の確認Error;
+pub use モデルの骨格の値の確認errordef::モデルの骨格の値の確認Error;
+pub use スキンの層の値の確認errordef::スキンの層の値の確認Error;
+pub use uvの層の値の確認errordef::UVの層の値の確認Error;

@@ -3,7 +3,7 @@
 use blitz_design::MEntity;
 use serde::{Deserialize, Serialize};
 
-use super::{モデルの値の確認Error, 三成分素データ};
+use super::{モデルの骨格の値の確認Error, モデルの値の確認Error, 三成分素データ};
 use crate::{骨, 骨の識別子, 骨の配置};
 
 #[derive(Serialize, Deserialize)]
@@ -29,7 +29,7 @@ impl 骨素データ {
 
     // 3つの成分が有限か・横の向きが単位方向か・骨の配置の不変条件を満たすかを、値を変えずに確認して、骨を作る。親が骨格にあることは、骨格を作るときに確かめる。
     pub(super) fn try_to骨(&self) -> Result<骨, モデルの値の確認Error> {
-        let 配置 = 骨の配置::try_from根と先と横の向き(self.根.try_to位置()?, self.先.try_to位置()?, self.横の向き.try_to方向()?)?;
+        let 配置 = 骨の配置::try_from根と先と横の向き(self.根.try_to位置()?, self.先.try_to位置()?, self.横の向き.try_to方向()?).map_err(モデルの骨格の値の確認Error::from)?;
         Ok(骨::from識別子と親と配置(骨の識別子::from番号(self.識別子), self.親.map(骨の識別子::from番号), 配置))
     }
 }

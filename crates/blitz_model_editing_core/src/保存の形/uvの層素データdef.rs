@@ -6,7 +6,7 @@ use std::sync::Arc;
 use serde::{Deserialize, Serialize};
 
 use super::{
-    モデルの値の確認Error, 控えた形の頂点素データdef::控えた形の頂点素データ, 控えた面素データ, 由来の表の書き手, 読んだ由来の表, 面の角のuv素データdef::面の角のUV素データ
+    UVの層の値の確認Error, モデルの値の確認Error, 控えた形の頂点素データdef::控えた形の頂点素データ, 控えた面素データ, 由来の表の書き手, 読んだ由来の表, 面の角のuv素データdef::面の角のUV素データ
 };
 use crate::UVの層;
 use crate::uvの層の形::UVの層の生成Error;
@@ -34,8 +34,8 @@ impl UVの層素データ {
         let 面list = self.面list.iter().map(|面| 面.try_to控えた面(表)).collect::<Result<Vec<_>, _>>()?;
         let 形 = 控えた形::try_from頂点と面(頂点list, 面list)?;
         let uvlist = self.uvlist.iter().map(面の角のUV素データ::try_to面の角のuv).collect::<Result<Vec<_>, _>>()?;
-        UVの層::try_from形とuvlist(Arc::new(形), uvlist).map_err(|理由| match 理由 {
-            UVの層の生成Error::UVの数が面の角の数と違う { uvの数, 面の角の数 } => モデルの値の確認Error::UVの数が面の角の数と違う { uvの数, 面の角の数 },
-        })
+        Ok(UVの層::try_from形とuvlist(Arc::new(形), uvlist).map_err(|理由| match 理由 {
+            UVの層の生成Error::UVの数が面の角の数と違う { uvの数, 面の角の数 } => UVの層の値の確認Error::UVの数が面の角の数と違う { uvの数, 面の角の数 },
+        })?)
     }
 }
