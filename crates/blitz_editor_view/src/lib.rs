@@ -175,6 +175,8 @@ mod 筆の輪を置く面def;
 mod 絵を描く欄の前回の状態def;
 #[path = "図の上の距離def.rs"]
 mod 図の上の距離def;
+#[path = "図の上の距離の生成errordef.rs"]
+mod 図の上の距離の生成errordef;
 #[path = "図の視点def.rs"]
 mod 図の視点def;
 #[path = "クリックとみなす距離def.rs"]
@@ -290,6 +292,7 @@ pub use 筆の輪を置く平面def::筆の輪を置く平面;
 pub use 筆の輪を置く面def::筆の輪を置く面;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
 pub use 図の上の距離def::図の上の距離;
+pub use 図の上の距離の生成errordef::図の上の距離の生成Error;
 pub use 図の視点def::図の視点;
 pub use クリックとみなす距離def::クリックとみなす距離;
 pub use 編集の受け付けdef::編集の受け付け;

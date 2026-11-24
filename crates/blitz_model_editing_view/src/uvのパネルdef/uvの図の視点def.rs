@@ -19,7 +19,7 @@ pub(crate) struct UVの図の視点 {
 impl Default for UVの図の視点 {
     /// まだ決めていない視点。次に欄が置かれたときに、UV の 0 から 1 の四角形を収める。
     fn default() -> Self {
-        Self { 図: 図の視点::まだ決めていない(倍率の範囲()) }
+        Self { 図: 図の視点::from倍率の範囲(倍率の範囲()) }
     }
 }
 
