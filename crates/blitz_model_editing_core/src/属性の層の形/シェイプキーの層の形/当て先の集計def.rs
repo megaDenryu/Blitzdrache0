@@ -24,8 +24,8 @@ impl 当て先の集計 {
         self.当てた変位の数 += 数;
     }
 
-    fn add対応の数(&mut self, 元の変位list: &[変位<ローカル>], 対応済みかの列: impl Iterator<Item = bool>) {
-        for (値, 対応済みか) in 元の変位list.iter().zip(対応済みかの列) {
+    fn add対応の数(&mut self, 元の変位list: &[変位<ローカル>], 対応済みかiter: impl Iterator<Item = bool>) {
+        for (値, 対応済みか) in 元の変位list.iter().zip(対応済みかiter) {
             if *値 != 変位::零() {
                 if 対応済みか {
                     self.当てた変位の数 += 1;
