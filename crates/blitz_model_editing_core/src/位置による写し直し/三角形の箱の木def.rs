@@ -7,6 +7,9 @@ use super::座標軸に沿った箱def::座標軸に沿った箱;
 use super::最近点の候補def::最近点の候補;
 use super::面の上で混ぜる値;
 
+// 葉の箱が持つ三角形の数の上限。これを超える三角形の列は、最長の軸の中央の順で二分する。
+const 葉の三角形の数の上限: usize = 4;
+
 #[derive(Debug, Clone, PartialEq)]
 pub(super) enum 三角形の箱の木<'a, 値> {
     三角形を持つ箱 { 範囲: 座標軸に沿った箱, 三角形list: Vec<値を持つ三角形<'a, 値>> },
@@ -14,20 +17,34 @@ pub(super) enum 三角形の箱の木<'a, 値> {
 }
 
 impl<'a, 値: 面の上で混ぜる値> 三角形の箱の木<'a, 値> {
-    pub(super) fn from三角形list(mut 三角形list: Vec<値を持つ三角形<'a, 値>>) -> Option<Self> {
-        let 範囲 = 座標軸に沿った箱::from位置list(三角形list.iter().flat_map(|三角形| 三角形.範囲().端の位置list()))?;
-        if 三角形list.len() <= 4 {
-            return Some(Self::三角形を持つ箱 { 範囲, 三角形list });
+    // 三角形が1つも無ければ木を持たない。
+    pub(super) fn from三角形list(三角形list: Vec<値を持つ三角形<'a, 値>>) -> Option<Self> {
+        let mut 三角形list = 三角形list.into_iter();
+        let 先頭 = 三角形list.next()?;
+        Some(Self::from先頭と残り(先頭, 三角形list.collect()))
+    }
+
+    // 先頭の三角形と残りの三角形から木を作る。三角形が1つ以上あることを引数で示すので、空の葉も空の子も作れない。
+    fn from先頭と残り(先頭: 値を持つ三角形<'a, 値>, 残り: Vec<値を持つ三角形<'a, 値>>) -> Self {
+        let 範囲 = 残り.iter().fold(先頭.範囲(), |範囲, 三角形| 範囲.囲む(三角形.範囲()));
+        let mut 三角形list = Vec::with_capacity(残り.len() + 1);
+        三角形list.push(先頭);
+        三角形list.extend(残り);
+        if 三角形list.len() <= 葉の三角形の数の上限 {
+            return Self::三角形を持つ箱 { 範囲, 三角形list };
         }
         let 軸 = 範囲.calc最長の軸();
         let 中央 = 三角形list.len() / 2;
         三角形list.select_nth_unstable_by(中央, |左, 右| 左.範囲().calc軸の中央(軸).total_cmp(&右.範囲().calc軸の中央(軸)));
         let 右の三角形list = 三角形list.split_off(中央);
-        let 子list = [三角形list, 右の三角形list].map(|三角形list| match Self::from三角形list(三角形list) {
-            Some(子) => Box::new(子),
-            None => panic!("分けた箱の2つの子を作る三角形の列は空でない不変条件が破れている"),
-        });
-        Some(Self::分けた箱 { 範囲, 子list })
+        let mut 左の列 = 三角形list.into_iter();
+        let mut 右の列 = 右の三角形list.into_iter();
+        // 前提: 三角形の数が葉の上限を超えているので、中央は2以上で、左右の列はどちらも1つ以上の三角形を持つ。
+        let (Some(左の先頭), Some(右の先頭)) = (左の列.next(), 右の列.next()) else {
+            panic!("三角形の数が葉の上限を超えているので左右の列は空でない不変条件が破れている");
+        };
+        let 子list = [(左の先頭, 左の列.collect::<Vec<_>>()), (右の先頭, 右の列.collect::<Vec<_>>())].map(|(先頭, 残り)| Box::new(Self::from先頭と残り(先頭, 残り)));
+        Self::分けた箱 { 範囲, 子list }
     }
 
     pub(super) fn 範囲(&self) -> 座標軸に沿った箱 {
@@ -37,7 +54,7 @@ impl<'a, 値: 面の上で混ぜる値> 三角形の箱の木<'a, 値> {
     }
 
     pub(super) fn find最近点(&self, 対象: 位置<ローカル>, 最近点: &mut Option<最近点の候補<'a, 値>>) {
-        // 同じ距離の先の三角形を落とさないため、下限が真に大きい場合だけその箱の探索を省く。
+        // 同じ距離で通し番号が小さい三角形を見落とさないため、下限が今の最近点の距離の2乗を超える場合だけその箱の探索を省く。
         if 最近点.as_ref().is_some_and(|最近点| self.範囲().calc距離の2乗の下限(対象) > 最近点.距離の2乗()) {
             return;
         }
@@ -52,12 +69,12 @@ impl<'a, 値: 面の上で混ぜる値> 三角形の箱の木<'a, 値> {
             }
             Self::分けた箱 { 子list, .. } => {
                 let [左, 右] = 子list;
-                let 順序 = if 左.範囲().calc距離の2乗の下限(対象) <= 右.範囲().calc距離の2乗の下限(対象) {
+                let 探索順 = if 左.範囲().calc距離の2乗の下限(対象) <= 右.範囲().calc距離の2乗の下限(対象) {
                     [左, 右]
                 } else {
                     [右, 左]
                 };
-                for 子 in 順序 {
+                for 子 in 探索順 {
                     子.find最近点(対象, 最近点);
                 }
             }

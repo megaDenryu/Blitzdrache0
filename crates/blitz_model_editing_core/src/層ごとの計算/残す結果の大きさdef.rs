@@ -5,9 +5,8 @@ use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{位相つきのメッシュ, 層の計算の結果, 要素の領域};
+use crate::{位相つきのメッシュ, 層の計算の結果};
 
-const 全領域: [要素の領域; 3] = [要素の領域::頂点, 要素の領域::辺, 要素の領域::面];
 const UVの成分の数: usize = 2; // u と v
 
 /// 残す結果の大きさとは、層ごとの計算の結果として残すメッシュが使うメモリの大きさを、要素(頂点・辺・面)の数に(1 + 真偽の属性の列の数)を掛け、スキンウェイトの骨の重みの組の数の合計と、UV の属性ごとに面の角の数 × 2(UV の成分の数)を足した値で見積もったもののことである。
@@ -31,12 +30,23 @@ impl 残す結果の大きさ {
     // 層の結果の大きさ。下の層の結果と同じ `Arc` のメッシュを持つ層(入力をそのまま渡した層)は 0 である。元の形の層の結果は、下の層が無いので数える。
     pub(super) fn from結果と下の層の結果(結果: &層の計算の結果, 下の層の結果: Option<&層の計算の結果>) -> Self {
         let 共有しているか = 下の層の結果.is_some_and(|下| Arc::ptr_eq(結果.共有メッシュ(), 下.共有メッシュ()));
-        if 共有しているか { Self::default() } else { Self(calcメッシュの大きさ(結果.メッシュ())) }
+        if 共有しているか { Self::default() } else { Self::fromメッシュ(結果.メッシュ()) }
     }
 
     // 合計が予算を超えるか。
     pub(super) fn 予算を超えるか(&self) -> bool {
         self.0 > Self::予算
+    }
+
+    // メッシュの大きさ。要素の数に(1 + 真偽の属性の列の数)を掛け、スキンウェイトの組の数の合計と、UV の成分の数の合計を足した大きさ。真偽の属性の列は、選択(領域ごとに高々1つ)と、名前の付いたグループである。スキンウェイトは属性の実際の組の数で数え、割り当て無しの頂点は組を数えない。UV は、未設定の面の角も成分の数で数える(列の長さが面の角の数に等しい)。
+    fn fromメッシュ(メッシュ: &位相つきのメッシュ) -> Self {
+        let 属性map = メッシュ.属性map();
+        let 真偽listの数 = 属性map.calc真偽listの数();
+        let スキンウェイトの組の数 = 属性map.calcスキンウェイトの組の数();
+        let uvの成分の数 = 属性map.calc面の角のuvの数().saturating_mul(UVの成分の数);
+        let 倍率 = 真偽listの数.saturating_add(1);
+        let 列の大きさ = u64::try_from(メッシュ.calc全要素の数()).unwrap_or(u64::MAX).saturating_mul(u64::try_from(倍率).unwrap_or(u64::MAX));
+        Self(列の大きさ.saturating_add(u64::try_from(スキンウェイトの組の数).unwrap_or(u64::MAX)).saturating_add(u64::try_from(uvの成分の数).unwrap_or(u64::MAX)))
     }
 }
 
@@ -46,15 +56,4 @@ impl Add for 残す結果の大きさ {
     fn add(self, 他: Self) -> Self {
         Self(self.0.saturating_add(他.0))
     }
-}
-
-// 要素の数に(1 + 真偽の属性の列の数)を掛け、スキンウェイトの組の数の合計と、UV の成分の数の合計を足した大きさ。真偽の属性の列は、選択(領域ごとに高々1つ)と、名前の付いたグループである。スキンウェイトは属性の実際の組の数で数え、割り当て無しの頂点は組を数えない。UV は、未設定の面の角も成分の数で数える(列の長さが面の角の数に等しい)。
-fn calcメッシュの大きさ(メッシュ: &位相つきのメッシュ) -> u64 {
-    let 要素の数 = 全領域.iter().fold(0_usize, |合計, 領域| 合計.saturating_add(メッシュ.calc要素の数(*領域)));
-    let 真偽の列の数 = メッシュ.iter属性().filter(|(_, 値)| 値.真偽list().is_some()).count();
-    let スキンウェイトの組の数 = メッシュ.iter属性().filter_map(|(_, 値)| 値.スキンウェイトlist()).flatten().fold(0_usize, |合計, ウェイト| 合計.saturating_add(ウェイト.組の数()));
-    let uvの成分の数 = メッシュ.iter属性().filter_map(|(_, 値)| 値.uvlist()).fold(0_usize, |合計, uvlist| 合計.saturating_add(uvlist.len().saturating_mul(UVの成分の数)));
-    let 倍率 = 真偽の列の数.saturating_add(1);
-    let 列の大きさ = u64::try_from(要素の数).unwrap_or(u64::MAX).saturating_mul(u64::try_from(倍率).unwrap_or(u64::MAX));
-    列の大きさ.saturating_add(u64::try_from(スキンウェイトの組の数).unwrap_or(u64::MAX)).saturating_add(u64::try_from(uvの成分の数).unwrap_or(u64::MAX))
 }

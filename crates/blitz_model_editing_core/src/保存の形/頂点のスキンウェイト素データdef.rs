@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::{モデルの値の確認Error, 骨の重みの組素データdef::骨の重みの組素データ};
+use super::{スキンの層の値の確認Error, モデルの値の確認Error, 骨の重みの組素データdef::骨の重みの組素データ};
 use crate::{スキンウェイト, 頂点のスキンウェイト};
 
 #[derive(Serialize, Deserialize)]
@@ -24,7 +24,7 @@ impl 頂点のスキンウェイト素データ {
             Self::割り当て無し => Ok(頂点のスキンウェイト::割り当て無し),
             Self::割り当てた(組list) => {
                 let 組list = 組list.iter().map(骨の重みの組素データ::try_to骨の重みの組).collect::<Result<Vec<_>, _>>()?;
-                Ok(頂点のスキンウェイト::割り当てた(スキンウェイト::try_from和が1の組list(組list)?))
+                Ok(頂点のスキンウェイト::割り当てた(スキンウェイト::try_from和が1の組list(組list).map_err(スキンの層の値の確認Error::from)?))
             }
         }
     }

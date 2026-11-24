@@ -4,16 +4,16 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::要素の引き継ぎ;
+use super::{要素の引き継ぎ, 面の角の番号};
 use crate::{UVの位置, 面の角のUV};
 
-impl 要素の引き継ぎ<usize> {
+impl 要素の引き継ぎ<面の角の番号> {
     // 入力の面の角の UV の列から、出力の面の角の UV を作る。`写す` は写し、`混ぜる` は全部が `置いた` なら u と v をそれぞれ平均した位置にし、1つでも未設定があれば未設定にし、`受け継がない` は未設定にする。前提: 範囲内である。
     pub(super) fn calc面の角のuv(&self, 入力のuvlist: &[面の角のUV]) -> 面の角のUV {
         match self {
-            Self::写す(添字) => 入力のuvlist[*添字],
-            Self::混ぜる(添字list) => {
-                let 和 = 添字list.iter番号().try_fold(置いたuvの和::default(), |和, 添字| match 入力のuvlist[添字] {
+            Self::写す(番号) => 入力のuvlist[番号.添字()],
+            Self::混ぜる(番号list) => {
+                let 和 = 番号list.iter番号().try_fold(置いたUVの和::default(), |和, 番号| match 入力のuvlist[番号.添字()] {
                     面の角のUV::置いた(位置) => Some(和.with足した(位置)),
                     面の角のUV::未設定 => None,
                 });
@@ -26,16 +26,16 @@ impl 要素の引き継ぎ<usize> {
 
 // 置いた UV の位置を足し合わせた、u と v のそれぞれの和と、足した位置の数。有限の f32 を f64 で足すので、和は無限大にならない。
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
-struct 置いたuvの和 {
+struct 置いたUVの和 {
     uの和: f64,
     vの和: f64,
     個数: f64,
 }
 
-impl M不変Data for 置いたuvの和 {}
-impl MValueObject for 置いたuvの和 {}
+impl M不変Data for 置いたUVの和 {}
+impl MValueObject for 置いたUVの和 {}
 
-impl 置いたuvの和 {
+impl 置いたUVの和 {
     // UV の位置を1つ足した和を返す。
     #[must_use]
     fn with足した(self, 位置: UVの位置) -> Self {

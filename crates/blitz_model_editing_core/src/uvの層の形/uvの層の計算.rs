@@ -8,21 +8,20 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::UVの層;
-use super::位置で写し直す面の角::calc位置で写し直した面の角のuvlist;
 use crate::{位相つきのメッシュ, 属性の値List, 属性の名前, 属性の鍵, 属性の領域, 層の状態, 層の計算の結果, 面の角のUV, 面の角の識別子};
 
 // 控えから今のメッシュへ写し直した、面の角の並び順の UV の列と、控えで `置いた` だった値を持ち越せずに未設定になった面の角の数。
 #[derive(Debug, Clone, PartialEq)]
-struct 写し直したuv {
+struct 写し直したUV {
     uvlist: Vec<面の角のUV>,
     失った数: usize,
 }
 
-impl M不変Data for 写し直したuv {}
-impl MValueObject for 写し直したuv {}
+impl M不変Data for 写し直したUV {}
+impl MValueObject for 写し直したUV {}
 
-impl 写し直したuv {
-    // 判断5の層の状態。失った数が0か面の角が無ければ当てた、全部の面の角を失えば当て先の全部を失った、それ以外は当て先の一部を失ったである。
+impl 写し直したUV {
+    // 判断5に基づく層の状態を返す。失った数が0であるか面の角が無ければ「当てた」、全部の面の角を失えば「当て先の全部を失った」、それ以外は「当て先の一部を失った」とする。
     fn calc層の状態(&self) -> 層の状態 {
         if self.失った数 == 0 || self.uvlist.is_empty() {
             層の状態::当てた
@@ -49,23 +48,23 @@ impl UVの層 {
         層の計算の結果::from共有メッシュと状態(Arc::new(メッシュ), 状態)
     }
 
-    // 控えから今のメッシュへ写し直した、面の角の並び順の UV の列。層の状態が当てたでないときに、コマンドが「今の UV」として読む値である。入力の UV の属性は読まない(下の別の UV の層の値を読んで控えを取り直さないため)。
+    // 控えから今のメッシュへ写し直した、面の角の並び順の UV の列を返す。層の状態が「当てた」でないときに、コマンド実行時に「今の UV」として読む値である。入力の UV の属性は読まない(下の別の UV の層の値を読んで控えを取り直さないため)。
     pub(crate) fn calc写し直したuvlist(&self, 入力: &位相つきのメッシュ) -> Vec<面の角のUV> {
         self.calc写し直したuv(入力).uvlist
     }
 
     // 第1段階は面の角の識別子で控えの値を探し、第2段階は追えない面の角を位置で写し直す。入力が控えた形と同じ形なら、控えの列をそのまま使う。
-    fn calc写し直したuv(&self, 入力: &位相つきのメッシュ) -> 写し直したuv {
+    fn calc写し直したuv(&self, 入力: &位相つきのメッシュ) -> 写し直したUV {
         if self.形().メッシュと同じ形か(入力) {
-            return 写し直したuv {
+            return 写し直したUV {
                 uvlist: self.uvlist().to_vec(), 失った数: 0
             };
         }
         let 控えの識別子list = self.形().calc面の角の識別子list();
         let 控えmap: HashMap<&面の角の識別子, 面の角のUV> = 控えの識別子list.iter().zip(self.uvlist().iter().copied()).collect();
         let 識別子で追えたlist: Vec<Option<面の角のUV>> = 入力.calc面の角の識別子list().iter().map(|識別子| 控えmap.get(識別子).copied()).collect();
-        let uvlist = calc位置で写し直した面の角のuvlist(self.形(), self.uvlist(), 入力, &識別子で追えたlist);
+        let uvlist = self.calc位置で写し直した面の角のuvlist(入力, &識別子で追えたlist);
         let 失った数 = uvlist.iter().zip(&識別子で追えたlist).filter(|(値, 追えた値)| **値 == 面の角のUV::未設定 && **追えた値 != Some(面の角のUV::未設定)).count();
-        写し直したuv { uvlist, 失った数 }
+        写し直したUV { uvlist, 失った数 }
     }
 }

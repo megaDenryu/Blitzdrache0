@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::モデルの値の確認Error;
+use super::{UVの層の値の確認Error, モデルの値の確認Error};
 use crate::{UVの位置, 面の角のUV};
 
 #[derive(Serialize, Deserialize)]
@@ -26,7 +26,7 @@ impl 面の角のUV素データ {
     pub(super) fn try_to面の角のuv(&self) -> Result<面の角のUV, モデルの値の確認Error> {
         match self.置いた位置 {
             None => Ok(面の角のUV::未設定),
-            Some([u, v]) => Ok(面の角のUV::置いた(UVの位置::try_from成分(u, v)?)),
+            Some([u, v]) => Ok(面の角のUV::置いた(UVの位置::try_from成分(u, v).map_err(UVの層の値の確認Error::from)?)),
         }
     }
 }

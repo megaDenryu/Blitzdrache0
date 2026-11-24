@@ -30,7 +30,7 @@ impl M共有される不変Data for 道具の名乗りList {}
 
 impl 道具の名乗りList {
     /// 登録した順の名乗りの並びから作る。識別子が重なるか、並びが空なら拒む。
-    pub fn try_from並び(並び: Vec<道具の名乗り>) -> Result<Self, 道具の名乗りListの生成Error> {
+    pub fn try_from名乗りlist(並び: Vec<道具の名乗り>) -> Result<Self, 道具の名乗りListの生成Error> {
         if 並び.is_empty() {
             return Err(道具の名乗りListの生成Error::道具が一つも無い);
         }
