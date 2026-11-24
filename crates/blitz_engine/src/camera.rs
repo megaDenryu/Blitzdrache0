@@ -14,8 +14,6 @@ mod projection;
 mod オービットの角度def;
 #[path = "camera/カメラの操作意図の生成errordef.rs"]
 mod カメラの操作意図の生成errordef;
-#[path = "camera/カメラ相対ビュー射影の変換errordef.rs"]
-mod カメラ相対ビュー射影の変換errordef;
 #[path = "camera/注視点からの距離def.rs"]
 mod 注視点からの距離def;
 #[path = "camera/表示距離.rs"]
@@ -49,7 +47,6 @@ use blitz_math::{メートル, ラジアン, ワールド};
 pub use intent::カメラの操作意図;
 use オービットの角度def::オービットの角度;
 pub use カメラの操作意図の生成errordef::カメラの操作意図の生成Error;
-pub use カメラ相対ビュー射影の変換errordef::カメラ相対ビュー射影の変換Error;
 use 注視点からの距離def::注視点からの距離;
 pub use 注視点からの距離def::表示距離の書き換えError;
 
