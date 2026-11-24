@@ -11,14 +11,23 @@ pub(crate) struct 提示同期 {
 }
 
 impl 提示同期 {
+    /// 途中で失敗したら、それまでに作ったセマフォを破棄してから返す。
     pub(crate) fn try_new(device: &ash::Device, 画像数: usize) -> Result<Self, レンダラーError> {
         let セマフォ生成情報 = vk::SemaphoreCreateInfo::default();
-        let mut 提示セマフォ一覧 = Vec::with_capacity(画像数);
+        let mut 提示同期 = Self {
+            提示セマフォ一覧: Vec::with_capacity(画像数),
+        };
         for _ in 0..画像数 {
             // 安全性: deviceは生成済みで有効。
-            提示セマフォ一覧.push(unsafe { device.create_semaphore(&セマフォ生成情報, None)? });
+            match unsafe { device.create_semaphore(&セマフォ生成情報, None) } {
+                Ok(セマフォ) => 提示同期.提示セマフォ一覧.push(セマフォ),
+                Err(誤り) => {
+                    提示同期.破棄する(device);
+                    return Err(誤り.into());
+                }
+            }
         }
-        Ok(Self { 提示セマフォ一覧 })
+        Ok(提示同期)
     }
 
     pub(crate) fn 提示セマフォ(&self, 画像添字: スワップチェーン画像添字) -> vk::Semaphore {
