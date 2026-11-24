@@ -173,6 +173,12 @@ mod 筆の輪を置く平面def;
 mod 筆の輪を置く面def;
 #[path = "絵を描く欄の前回の状態def.rs"]
 mod 絵を描く欄の前回の状態def;
+#[path = "図の上の距離def.rs"]
+mod 図の上の距離def;
+#[path = "図の視点def.rs"]
+mod 図の視点def;
+#[path = "クリックとみなす距離def.rs"]
+mod クリックとみなす距離def;
 #[path = "編集の受け付けdef.rs"]
 mod 編集の受け付けdef;
 #[path = "編集モードの番号def.rs"]
@@ -283,6 +289,9 @@ pub use 筆の輪の部分def::筆の輪の部分;
 pub use 筆の輪を置く平面def::筆の輪を置く平面;
 pub use 筆の輪を置く面def::筆の輪を置く面;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
+pub use 図の上の距離def::図の上の距離;
+pub use 図の視点def::図の視点;
+pub use クリックとみなす距離def::クリックとみなす距離;
 pub use 編集の受け付けdef::編集の受け付け;
 pub use 編集モードの番号def::編集モードの番号;
 pub use 編集対象の見出しdef::編集対象の見出し;
