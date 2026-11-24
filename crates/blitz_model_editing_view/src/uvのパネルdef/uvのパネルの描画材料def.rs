@@ -15,9 +15,9 @@ use super::uvの図形::{囲んでいる矩形の図形, 目盛りと四角形�
 use super::uvの選び方def::UVの選び方;
 use super::左ボタンのドラッグの途中def::左ボタンのドラッグの途中;
 use super::映しているuvの層def::映しているUVの層;
-use crate::形の層の一覧の描画材料def::開いているモデルの項目;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;
+use crate::開いているモデルの項目def::開いているモデルの項目;
 
 /// UVの層の項目とは、UV の層を選ぶ選択欄に並べる、選んだ層(描いたときのファイルの識別子と層の識別子の組)と表示名の組のことである。
 pub(super) struct UVの層の項目 {

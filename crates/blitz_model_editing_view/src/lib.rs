@@ -178,6 +178,8 @@ mod 選択の出どころdef;
 mod 重ね描きの頂点の配分;
 #[path = "鏡に映す欄def.rs"]
 mod 鏡に映す欄def;
+#[path = "開いているモデルの項目def.rs"]
+mod 開いているモデルの項目def;
 #[path = "面の扇の分け方.rs"]
 mod 面の扇の分け方;
 #[path = "面取りの欄def.rs"]

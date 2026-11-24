@@ -8,8 +8,8 @@ use sengen_egui::{ノード, 二次元の描画の欄, 子, 折り返す横並�
 use super::{UVのパネルの描画材料, UVの層の項目, 本体の材料};
 use crate::uvのパネルdef::uvのパネルの変更def::UVのパネルの変更;
 use crate::uvのパネルdef::uvの選び方def::UVの選び方;
-use crate::形の層の一覧の描画材料def::開いているモデルの項目;
 use crate::選んだ層def::選んだ層;
+use crate::開いているモデルの項目def::開いているモデルの項目;
 
 impl UVのパネルの描画材料 {
     /// UV のパネルの木を組む。
