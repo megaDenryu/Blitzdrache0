@@ -32,7 +32,7 @@ impl スキンの層素データ {
         let 面list = self.面list.iter().map(|面| 面.try_to控えた面(表)).collect::<Result<Vec<_>, _>>()?;
         let 形 = 控えた形::try_from頂点と面(頂点list, 面list).map_err(スキンの層の値の確認Error::from)?;
         let ウェイトlist = self.ウェイトlist.iter().map(頂点のスキンウェイト素データ::try_to頂点のスキンウェイト).collect::<Result<Vec<_>, _>>()?;
-        let 控え = スキンウェイトの控え::try_from形とウェイトlist(Arc::new(形), ウェイトlist)?;
+        let 控え = スキンウェイトの控え::try_from形とウェイトlist(Arc::new(形), ウェイトlist).map_err(スキンの層の値の確認Error::from)?;
         Ok(スキンの層::from控え(控え))
     }
 }

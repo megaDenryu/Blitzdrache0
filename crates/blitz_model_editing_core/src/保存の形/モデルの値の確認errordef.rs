@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{単位の量の生成Error, 方向の生成Error};
 
 use super::{UVの層の値の確認Error, シェイプキーの層の値の確認Error, スキンの層の値の確認Error, モデルの骨格の値の確認Error};
-use crate::スキンウェイトの控えの生成Error;
 use crate::{
     グループの名前の生成Error, モデルのファイルの生成Error, 層の積み重ねの生成Error, 押し出しの設定の生成Error, 控えた面の生成Error, 既約分数の生成Error, 箱の分割数の生成Error, 箱の寸法の生成Error, 辺の両端の生成Error, 鏡に映す設定の生成Error,
     面取りの設定の生成Error, 頂点の移動の控えの生成Error,
@@ -68,9 +67,6 @@ pub enum モデルの値の確認Error {
     /// 保存の形からスキンの層の値を読み込めない。
     #[error(transparent)]
     スキンの層の値が使えない(#[from] スキンの層の値の確認Error),
-    /// ウェイトの数が控えた形の頂点の数と違うなど、スキンウェイトの控えの不変条件を破っている。
-    #[error("スキンウェイトの控えが使えない: {0}")]
-    スキンウェイトの控えが使えない(#[from] スキンウェイトの控えの生成Error),
     /// 保存の形から UV の層の値を読み込めない。
     #[error(transparent)]
     UVの層の値が使えない(#[from] UVの層の値の確認Error),
