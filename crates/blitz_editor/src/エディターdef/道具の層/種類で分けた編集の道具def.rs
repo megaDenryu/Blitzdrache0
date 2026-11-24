@@ -5,7 +5,8 @@ use blitz_chunk_editing_view::地面の表示Error;
 use super::super::宛先のファイルdef::宛先のファイル;
 use super::モデルを編集する道具def::モデルを編集する道具;
 use super::世界を編集する道具def::世界を編集する道具;
-use super::編集の道具def::{描画時の道具の状態, 編集の道具};
+use super::描く前の道具Kinddef::描く前の道具Kind;
+use super::編集の道具def::編集の道具;
 use super::骨の線を画面へ置く::骨の線を画面へ置く;
 use super::{ギズモの線を置くときに借りるもの, ドラッグで仮に当てた値, 描く前に借りるもの, 道具が借りるもの};
 
@@ -18,14 +19,14 @@ pub(super) enum 種類で分けた編集の道具 {
 }
 
 impl 種類で分けた編集の道具 {
-    pub(super) fn 共通(&self) -> &dyn 編集の道具 {
+    pub(super) fn as編集の道具(&self) -> &dyn 編集の道具 {
         match self {
             Self::世界(道具) => 道具.as_ref(),
             Self::モデル(道具) => 道具.as_ref(),
         }
     }
 
-    pub(super) fn 共通mut(&mut self) -> &mut (dyn 編集の道具 + 'static) {
+    pub(super) fn as編集の道具mut(&mut self) -> &mut (dyn 編集の道具 + 'static) {
         match self {
             Self::世界(道具) => 道具.as_mut(),
             Self::モデル(道具) => 道具.as_mut(),
@@ -72,7 +73,7 @@ impl 種類で分けた編集の道具 {
         }
     }
 
-    pub(super) fn try_描く前に揃える(&mut self, 借りる: &mut 描く前に借りるもの<'_>, 状態: 描画時の道具の状態) -> Result<(), 地面の表示Error> {
+    pub(super) fn try_描く前に揃える(&mut self, 借りる: &mut 描く前に借りるもの<'_>, 状態: 描く前の道具Kind) -> Result<(), 地面の表示Error> {
         match self {
             Self::世界(道具) => 道具.try_描く前に揃える(借りる, 状態),
             Self::モデル(道具) => {

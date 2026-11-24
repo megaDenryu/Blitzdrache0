@@ -119,7 +119,7 @@ impl ギズモの道具 {
     fn calc図形(種類: ギズモの操作Kind, transform: &選んでいる配置情報のTransform, シーンビュー: &シーンビュー) -> Option<ギズモの図形> {
         let 取っ手list = transform.calcギズモの取っ手list(種類);
         let 視野 = シーンビュー.視野();
-        let 映し方 = 視野.calc投影と点あたり画素数()?;
-        ギズモの図形::try_new(映し方.投影(), 映し方.点あたり画素数(), 倍精度の位置::from大域ワールド位置(transform.位置()), &取っ手list)
+        let 投影と画素数 = 視野.calc投影と点あたり画素数()?;
+        ギズモの図形::try_new(投影と画素数.投影(), 投影と画素数.点あたり画素数(), 倍精度の位置::from大域ワールド位置(transform.位置()), &取っ手list)
     }
 }

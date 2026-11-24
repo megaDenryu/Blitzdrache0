@@ -38,6 +38,8 @@ mod 世界を編集する道具def;
 mod 種類で分けた編集の道具def;
 #[path = "道具の層/編集の道具def.rs"]
 mod 編集の道具def;
+#[path = "道具の層/描く前の道具Kinddef.rs"]
+mod 描く前の道具Kinddef;
 #[path = "道具の層/見下ろし図の道具def.rs"]
 mod 見下ろし図の道具def;
 #[path = "道具の層/視野の骨の折れ線を作る.rs"]

@@ -2,7 +2,6 @@
 
 use blitz_chunk_editing_view::光線と形の交差::光線が当たったもの;
 use blitz_chunk_editing_view::道路の編集::カーソルが指すもの;
-use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::道具の名乗り;
 
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;
@@ -48,15 +47,3 @@ pub(super) trait 編集の道具 {
         道具の操作Result::絵は変わらない
     }
 }
-
-/// 描画時の道具の状態とは、押し下げを受けた道具（押していなければ編集モードの道具）とほかの道具の区別のことである。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum 描画時の道具の状態 {
-    /// 描画前に最後に揃える道具。
-    今の道具,
-    /// 今の道具より先に登録順で揃える道具。
-    ほかの道具,
-}
-
-impl M不変Data for 描画時の道具の状態 {}
-impl MValueObject for 描画時の道具の状態 {}
