@@ -25,7 +25,7 @@ impl M不変Data for 面の角の値補間<'_> {}
 
 impl<'a> 面の角の値補間<'a> {
     // UV の層が持つ控えた形と、形の面の角の並び順の UV の列から索引を作る。UV の列の長さが形の面の角の数に等しいことは、UV の層の不変条件である。
-    pub(crate) fn fromUVの層(層: &'a UVの層, 今の頂点list: &[メッシュの頂点]) -> Self {
+    pub(crate) fn from_uvの層(層: &'a UVの層, 今の頂点list: &[メッシュの頂点]) -> Self {
         let (形, uvlist) = (層.形(), 層.uvlist());
         let 控えの位置map: HashMap<_, _> = 形.頂点list().iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();
         let 今の位置map: HashMap<_, _> = 今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();

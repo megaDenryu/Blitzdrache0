@@ -22,7 +22,7 @@ impl UVの層 {
                 面の角のuvlist.extend(追えた値list.iter().flatten());
                 continue;
             }
-            let 補間 = 補間.get_or_insert_with(|| 面の角の値補間::fromUVの層(self, 今.頂点list()));
+            let 補間 = 補間.get_or_insert_with(|| 面の角の値補間::from_uvの層(self, 今.頂点list()));
             let 角の位置list: Vec<_> = 面.角list().iter().map(|角| 今.頂点(*角).位置()).collect();
             let 写し直す位置list: Vec<_> = 角の位置list.iter().zip(追えた値list).filter(|(_, 追えた値)| 追えた値.is_none()).map(|(位置, _)| *位置).collect();
             let 写し直した値list = 補間.calc今の面のuvlist(&角の位置list, &写し直す位置list).unwrap_or_else(|| vec![面の角のUV::未設定; 写し直す位置list.len()]);
