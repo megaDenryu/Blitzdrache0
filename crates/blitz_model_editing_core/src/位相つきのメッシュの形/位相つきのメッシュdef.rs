@@ -1,4 +1,5 @@
-//! 位相つきのメッシュ本体。頂点と面と、面から決まる辺と、属性を持つ。作れるのは組み立て器からだけである。
+//! 位相つきのメッシュ本体。頂点と面と、面から決まる辺と、属性を持つ。
+//! 変位を足す計算と頂点の差し替えを同じ場所に置くと、面・辺・属性を保つ複製メソッドを私有にできる。
 
 use std::collections::BTreeMap;
 
@@ -6,6 +7,7 @@ use blitz_design::{MEntity, M共有される不変Data};
 use blitz_math::{ローカル, 変位};
 
 use super::面の角から辺の計算::calc面の角から辺list;
+use super::頂点の位置の計算errordef::頂点の位置の計算Error;
 use super::{メッシュの辺, メッシュの面, メッシュの頂点, 属性Map, 辺の番号, 面の番号, 頂点の番号};
 use crate::属性::選択の属性;
 use crate::{グループの名前, 属性の値List, 属性の鍵, 要素の領域};
@@ -123,16 +125,21 @@ impl 位相つきのメッシュ {
     }
 
     // 頂点の列の順に対応する変位を、各頂点の位置へ足したメッシュを返す。位相と識別子と属性はそのまま引き継ぐ。前提: 変位の数が頂点の数に等しい。満たしていなければプログラムの誤りとして panic する。
-    #[must_use]
-    pub(crate) fn with変位を足した(&self, 変位list: &[変位<ローカル>]) -> Self {
-        assert!(変位list.len() == self.頂点list.len(), "変位の数が頂点の数に等しくない: 変位{}個・頂点{}個", 変位list.len(), self.頂点list.len());
+    pub(crate) fn try_with変位を足した(&self, 変位list: &[変位<ローカル>]) -> Result<Self, 頂点の位置の計算Error> {
+        assert!(変位list.len() == self.頂点list().len(), "変位の数が頂点の数に等しくない: 変位{}個・頂点{}個", 変位list.len(), self.頂点list().len());
         let 頂点list = self
-            .頂点list
+            .頂点list()
             .iter()
             .zip(変位list)
-            .map(|(頂点, 変位)| メッシュの頂点::from識別子と位置(頂点.識別子().clone(), 頂点.位置().変位を足す(*変位)))
-            .collect();
-        self.with頂点を差し替えて複製した(頂点list)
+            .map(|(頂点, 変位)| {
+                let 位置 = 頂点.位置().変位を足す(*変位);
+                if !位置.有限か() {
+                    return Err(頂点の位置の計算Error);
+                }
+                Ok(メッシュの頂点::from識別子と位置(頂点.識別子().clone(), 位置))
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(self.with頂点を差し替えて複製した(頂点list))
     }
 
     // 頂点の列を差し替え、面と辺と属性を複製したメッシュを返す。

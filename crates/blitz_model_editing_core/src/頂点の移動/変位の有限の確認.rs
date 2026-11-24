@@ -4,6 +4,6 @@
 use blitz_math::{ローカル, 変位};
 
 // 変位の3つの成分が、どれも有限か。
-pub(super) fn 変位が有限か(変位: &変位<ローカル>) -> bool {
+pub(crate) fn 変位が有限か(変位: &変位<ローカル>) -> bool {
     変位.x().値().is_finite() && 変位.y().値().is_finite() && 変位.z().値().is_finite()
 }

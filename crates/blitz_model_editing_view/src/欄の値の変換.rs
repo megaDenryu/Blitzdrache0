@@ -4,7 +4,7 @@
 
 use blitz_editor_core::{座標軸, 欄の値};
 use blitz_math::{try_to単精度の無次元量, メートル};
-use blitz_model_editing_core::{当て先の選び方, 箱の分割数};
+use blitz_model_editing_core::{シェイプキーの強さ, 当て先の選び方, 箱の分割数};
 
 use crate::当て先の表記::try_from当て先の表記;
 use crate::欄の確定errordef::欄の確定Error;
@@ -42,6 +42,15 @@ pub(crate) fn try_to文字列(値: &欄の値) -> Result<&str, 欄の確定Error
         return Err(欄の確定Error::値の種類が合わない { 期待する種類: "文字列" });
     };
     Ok(文字列)
+}
+
+/// 欄の値をシェイプキーの強さへ変換する。倍率の数の欄の値だけを受け付け、倍精度の値を単精度へ狭める。0以上1以下かの確認はシェイプキーの強さが行う。
+pub(crate) fn try_toシェイプキーの強さ(値: &欄の値) -> Result<シェイプキーの強さ, 欄の確定Error> {
+    let 欄の値::倍率(数) = 値 else {
+        return Err(欄の確定Error::値の種類が合わない { 期待する種類: "倍率" });
+    };
+    let 単精度の値 = try_to単精度の無次元量(数.値()).map_err(|誤り| 欄の確定Error::シェイプキーの強さにできない { 理由: 誤り.to_string() })?;
+    シェイプキーの強さ::try_from値(単精度の値).map_err(|誤り| 欄の確定Error::シェイプキーの強さにできない { 理由: 誤り.to_string() })
 }
 
 /// 欄の値を、面取りの当て先へ変換する。選択肢の欄の値だけを受け付け、今の名前を当て先の表記として読む。

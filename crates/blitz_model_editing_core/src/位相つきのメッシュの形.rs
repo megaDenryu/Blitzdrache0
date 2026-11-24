@@ -54,6 +54,8 @@ mod 面の角から辺の計算;
 mod 面の角の番号def;
 #[path = "位相つきのメッシュの形/頂点と面の組み立てdef.rs"]
 mod 頂点と面の組み立てdef;
+#[path = "位相つきのメッシュの形/頂点の位置の計算errordef.rs"]
+mod 頂点の位置の計算errordef;
 #[path = "位相つきのメッシュの形/頂点の番号def.rs"]
 mod 頂点の番号def;
 
