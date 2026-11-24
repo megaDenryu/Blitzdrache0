@@ -5,7 +5,7 @@
 use blitz_design::MEntity;
 
 use super::{位相つきのメッシュ, 面の番号, 頂点の番号};
-use crate::{属性の値List, 属性の名前, 属性の鍵, 属性の領域, 面の角のUV, 面の角の番号, 面の角の識別子};
+use crate::{面の角のUV, 面の角の番号, 面の角の識別子};
 
 impl 位相つきのメッシュ {
     /// 面の角の数。全部の面の角の数の和である。
@@ -28,6 +28,6 @@ impl 位相つきのメッシュ {
 
     /// UV の属性を、面の角の並び順で参照する。UV の属性が無ければ `None` を返す。
     pub fn uvlist(&self) -> Option<&[面の角のUV]> {
-        self.属性map().値list(&属性の鍵::from名前と領域(属性の名前::UV, 属性の領域::面の角)).and_then(属性の値List::uvlist)
+        self.属性map().uvlist()
     }
 }

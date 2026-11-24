@@ -31,7 +31,7 @@ impl スキンの層 {
     pub(crate) fn calc写し直したウェイトlist(&self, 入力: &位相つきのメッシュ) -> Vec<頂点のスキンウェイト> {
         let 控え = self.控え();
         if 控え.空か() {
-            return 入力.スキンウェイトlist().map_or_else(|| vec![頂点のスキンウェイト::割り当て無し; 入力.頂点list().len()], <[頂点のスキンウェイト]>::to_vec);
+            return 入力.属性map().スキンウェイトlist().map_or_else(|| vec![頂点のスキンウェイト::割り当て無し; 入力.頂点list().len()], <[頂点のスキンウェイト]>::to_vec);
         }
         let 頂点list = 控え.形().頂点list().iter().zip(控え.ウェイトlist()).map(|(頂点, 値)| 控えた値の頂点::from識別子と位置と値(頂点.識別子(), 頂点.位置(), 値)).collect();
         値を写し直す控え::from頂点と面(頂点list, 控え.形().面list()).calc今のメッシュへ写し直した値list(

@@ -20,9 +20,10 @@ impl グループの名前 {
 
     /// このグループの名前を、このメッシュへ当てても形が変わらないかを答える。選択があれば同じ名前のグループの値が選択の値と等しいか、選択が無ければ同じ名前のグループが無いか全部偽かで決める。
     pub fn 当てても形が変わらないか(&self, 入力: &位相つきのメッシュ) -> bool {
-        match 入力.属性map().find選択の属性() {
-            Some(選択) => 入力.属性map().値list(&self.to鍵(選択.領域())) == Some(選択.値list()),
+        match 入力.属性map().find選択の参照() {
+            Some(選択) => 入力.属性map().値list(&self.to鍵(選択.領域())).and_then(属性の値List::真偽list) == Some(選択.真偽list()),
             None => 入力
+                .属性map()
                 .グループの名前list()
                 .into_iter()
                 .filter(|(名前, _)| 名前 == self)
@@ -32,7 +33,7 @@ impl グループの名前 {
 
     // 選択が無いときの結果。同じ名前のグループを全部偽へ上書きし、同じ名前のグループが無ければ入力をそのまま渡す。
     fn apply選択が無いとき(&self, 入力: &Arc<位相つきのメッシュ>) -> 層の計算の結果 {
-        let 同じ名前の領域list: Vec<要素の領域> = 入力.グループの名前list().into_iter().filter(|(名前, _)| 名前 == self).map(|(_, 領域)| 領域).collect();
+        let 同じ名前の領域list: Vec<要素の領域> = 入力.属性map().グループの名前list().into_iter().filter(|(名前, _)| 名前 == self).map(|(_, 領域)| 領域).collect();
         if 同じ名前の領域list.is_empty() {
             return 層の計算の結果::from入力のまま(入力, 層の状態::当てた);
         }
