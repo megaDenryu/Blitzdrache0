@@ -34,6 +34,8 @@ mod 借りたパネルdef;
 mod 入力を受けるパネルdef;
 #[path = "パネルの層/入力を受けるパネルの組def.rs"]
 mod 入力を受けるパネルの組def;
+#[path = "パネルの層/削除できるものdef.rs"]
+mod 削除できるものdef;
 #[path = "パネルの層/型を消したファイルを映すパネルの持ち主def.rs"]
 mod 型を消したファイルを映すパネルの持ち主def;
 #[path = "パネルの層/押したパネルの状態def.rs"]
@@ -56,6 +58,7 @@ pub(super) use ファイルを映す結果def::ファイルを映すResult;
 pub(super) use 借りたパネルdef::借りたパネル;
 pub(super) use 入力を受けるパネルdef::{入力を受けるパネル, 見下ろし図の入力を受けるパネル};
 pub(super) use 入力を受けるパネルの組def::入力を受けるパネルの組;
+pub(super) use 削除できるものdef::削除できるもの;
 pub(super) use 型を消したファイルを映すパネルの持ち主def::型を消したファイルを映すパネルの持ち主;
 pub(super) use 押したパネルの状態def::押したパネルの状態;
 pub(super) use 登録するファイルを映すパネル::ファイルを映すパネルを登録する;
