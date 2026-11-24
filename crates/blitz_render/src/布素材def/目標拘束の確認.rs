@@ -70,7 +70,7 @@ fn check定義域(拘束番号: usize, 引数: &[u8], 目標: &[u8]) -> Result<(
 pub(super) fn check更新対応(対応一覧: &[目標の更新対応], 本数: 目標拘束の数) -> Result<(), 布の目標の更新対応の確認Error> {
     let mut 拘束を指した対応番号: Vec<Option<usize>> = vec![None; 本数.配列の長さ()];
     for (対応番号, 対応) in 対応一覧.iter().enumerate() {
-        let 添字 = 対応.目標拘束添字;
+        let 添字 = 対応.目標拘束添字();
         if 添字.配列添字() >= 本数.配列の長さ() {
             return Err(布の目標の更新対応の確認Error::目標の更新対応の拘束添字が範囲外 { 添字, 目標拘束の数: 本数.値() });
         }
