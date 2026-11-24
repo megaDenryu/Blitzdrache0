@@ -58,4 +58,9 @@ impl 位相つきのメッシュ {
             属性の領域::面の角 => self.calc面の角の数(),
         }
     }
+
+    // 頂点と辺と面の要素の数の合計。面の角は要素でなく、数えない。
+    pub(crate) fn calc全要素の数(&self) -> usize {
+        要素の領域::全部.iter().fold(0_usize, |合計, 領域| 合計.saturating_add(self.calc要素の数(*領域)))
+    }
 }

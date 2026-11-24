@@ -48,7 +48,7 @@ impl 属性Map {
 
     /// 選択を、複製せずに借りて返す。選択の属性を持つ領域は最大1つである(選ぶ操作がこれを保つ)。選択が無いか、値の種類が真偽でなければ `None` を返す。
     pub fn find選択の参照(&self) -> Option<選択の参照<'_>> {
-        [要素の領域::頂点, 要素の領域::辺, 要素の領域::面].into_iter().find_map(|領域| {
+        要素の領域::全部.into_iter().find_map(|領域| {
             let 鍵 = 属性の鍵::from名前と領域(属性の名前::選択, 領域);
             self.map.get(&鍵)?.真偽list().map(|真偽list| 選択の参照::from領域と真偽list(領域, 真偽list))
         })
@@ -60,7 +60,7 @@ impl 属性Map {
     }
 
     // 値の種類が真偽の属性の数。選択(領域ごとに高々1つ)と、名前の付いたグループを数える。
-    pub(crate) fn calc真偽の列の数(&self) -> usize {
+    pub(crate) fn calc真偽listの数(&self) -> usize {
         self.map.values().filter(|値| 値.真偽list().is_some()).count()
     }
 
