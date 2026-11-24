@@ -56,11 +56,12 @@ mod 面の角の番号def;
 mod 頂点と面の組み立てdef;
 #[path = "位相つきのメッシュの形/頂点の位置の計算errordef.rs"]
 mod 頂点の位置の計算errordef;
+#[path = "位相つきのメッシュの形/選択の参照def.rs"]
+mod 選択の参照def;
 #[path = "位相つきのメッシュの形/頂点の番号def.rs"]
 mod 頂点の番号def;
 
 use 出力の引き継ぎdef::出力の引き継ぎ;
-use 属性mapdef::属性Map;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
 
 pub(crate) use 位相つきのメッシュの面の法線::try_calc角の位置listの法線;
@@ -73,9 +74,11 @@ pub use 位相つきのメッシュdef::位相つきのメッシュ;
 pub use 位相つきのメッシュの生成errordef::位相つきのメッシュの生成Error;
 pub use 元の形のメッシュの組み立て器def::元の形のメッシュの組み立て器;
 pub use 操作のメッシュの組み立て器def::操作のメッシュの組み立て器;
+pub use 属性mapdef::属性Map;
 pub use 空でない番号listdef::空でない番号List;
 pub use 要素の引き継ぎdef::要素の引き継ぎ;
 pub use 辺の番号def::辺の番号;
+pub use 選択の参照def::選択の参照;
 pub use 面の番号def::面の番号;
 pub use 面の角の番号def::面の角の番号;
 pub use 頂点の番号def::頂点の番号;

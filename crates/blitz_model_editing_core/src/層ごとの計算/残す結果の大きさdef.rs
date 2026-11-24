@@ -51,9 +51,10 @@ impl Add for 残す結果の大きさ {
 // 要素の数に(1 + 真偽の属性の列の数)を掛け、スキンウェイトの組の数の合計と、UV の成分の数の合計を足した大きさ。真偽の属性の列は、選択(領域ごとに高々1つ)と、名前の付いたグループである。スキンウェイトは属性の実際の組の数で数え、割り当て無しの頂点は組を数えない。UV は、未設定の面の角も成分の数で数える(列の長さが面の角の数に等しい)。
 fn calcメッシュの大きさ(メッシュ: &位相つきのメッシュ) -> u64 {
     let 要素の数 = 全領域.iter().fold(0_usize, |合計, 領域| 合計.saturating_add(メッシュ.calc要素の数(*領域)));
-    let 真偽の列の数 = メッシュ.iter属性().filter(|(_, 値)| 値.真偽list().is_some()).count();
-    let スキンウェイトの組の数 = メッシュ.iter属性().filter_map(|(_, 値)| 値.スキンウェイトlist()).flatten().fold(0_usize, |合計, ウェイト| 合計.saturating_add(ウェイト.組の数()));
-    let uvの成分の数 = メッシュ.iter属性().filter_map(|(_, 値)| 値.uvlist()).fold(0_usize, |合計, uvlist| 合計.saturating_add(uvlist.len().saturating_mul(UVの成分の数)));
+    let 属性map = メッシュ.属性map();
+    let 真偽の列の数 = 属性map.calc真偽の列の数();
+    let スキンウェイトの組の数 = 属性map.calcスキンウェイトの組の数();
+    let uvの成分の数 = 属性map.calc面の角のuvの数().saturating_mul(UVの成分の数);
     let 倍率 = 真偽の列の数.saturating_add(1);
     let 列の大きさ = u64::try_from(要素の数).unwrap_or(u64::MAX).saturating_mul(u64::try_from(倍率).unwrap_or(u64::MAX));
     列の大きさ.saturating_add(u64::try_from(スキンウェイトの組の数).unwrap_or(u64::MAX)).saturating_add(u64::try_from(uvの成分の数).unwrap_or(u64::MAX))

@@ -5,11 +5,14 @@ use std::collections::BTreeMap;
 
 use blitz_design::{MValueObject, M不変Data};
 
+use super::選択の参照;
+use crate::属性::選択の属性;
 use crate::{グループの名前, 属性の値List, 属性の名前, 属性の鍵, 要素の領域};
 
 /// 属性Mapとは、メッシュが持つ属性を、属性の鍵ごとに1つずつ持つ対応表のことである。値の列の長さが領域の要素の数に等しいことは、要素の数を知るメッシュが確かめる。
+/// 属性を読む口(値の列・鍵の順の全部・グループの名前・選択)はこの型が持ち、メッシュは `属性map` で、この型を借りて渡す。
 #[derive(Debug, Clone, PartialEq, Default)]
-pub(super) struct 属性Map {
+pub struct 属性Map {
     map: BTreeMap<属性の鍵, 属性の値List>,
 }
 
@@ -22,18 +25,18 @@ impl 属性Map {
         Self { map }
     }
 
-    // 指定した鍵の値の列を返す。無ければ `None` を返す。
-    pub(super) fn 値list(&self, 鍵: &属性の鍵) -> Option<&属性の値List> {
+    /// 指定した鍵の値の列を返す。無ければ `None` を返す。
+    pub fn 値list(&self, 鍵: &属性の鍵) -> Option<&属性の値List> {
         self.map.get(鍵)
     }
 
-    // 全部の属性を、鍵の順に取り出す。
-    pub(super) fn iter鍵と値list(&self) -> impl Iterator<Item = (&属性の鍵, &属性の値List)> {
+    /// 全部の属性を、鍵の順に取り出す。
+    pub fn iter鍵と値list(&self) -> impl Iterator<Item = (&属性の鍵, &属性の値List)> {
         self.map.iter()
     }
 
-    // 名前の付いたグループの、名前と領域の組を、鍵の順に並べて返す。選択とスキンウェイトと UV は含まない。グループは要素の領域にだけ置ける(値の種類の不変条件)ので、要素の領域で返す。
-    pub(super) fn グループの名前list(&self) -> Vec<(グループの名前, 要素の領域)> {
+    /// 名前の付いたグループの、名前と領域の組を、鍵の順に並べて返す。選択とスキンウェイトと UV は含まない。グループは要素の領域にだけ置ける(値の種類の不変条件)ので、要素の領域で返す。
+    pub fn グループの名前list(&self) -> Vec<(グループの名前, 要素の領域)> {
         self.map
             .keys()
             .filter_map(|鍵| match 鍵.名前() {
@@ -41,6 +44,34 @@ impl 属性Map {
                 属性の名前::選択 | 属性の名前::スキンウェイト | 属性の名前::UV => None,
             })
             .collect()
+    }
+
+    /// 選択を、複製せずに借りて返す。選択の属性を持つ領域は最大1つである(選ぶ操作がこれを保つ)。選択が無いか、値の種類が真偽でなければ `None` を返す。
+    pub fn find選択の参照(&self) -> Option<選択の参照<'_>> {
+        [要素の領域::頂点, 要素の領域::辺, 要素の領域::面].into_iter().find_map(|領域| {
+            let 鍵 = 属性の鍵::from名前と領域(属性の名前::選択, 領域);
+            self.map.get(&鍵)?.真偽list().map(|真偽list| 選択の参照::from領域と真偽list(領域, 真偽list))
+        })
+    }
+
+    // 選択を、複製した選択の属性として返す。選択が無ければ `None` を返す。選択を作り直して置く操作が使う。
+    pub(crate) fn find選択の属性(&self) -> Option<選択の属性> {
+        self.find選択の参照().map(|参照| 参照.to選択の属性())
+    }
+
+    // 値の種類が真偽の属性の数。選択(領域ごとに高々1つ)と、名前の付いたグループを数える。
+    pub(crate) fn calc真偽の列の数(&self) -> usize {
+        self.map.values().filter(|値| 値.真偽list().is_some()).count()
+    }
+
+    // スキンウェイトの属性が持つ骨の重みの組の合計。割り当て無しの頂点は組を数えない。
+    pub(crate) fn calcスキンウェイトの組の数(&self) -> usize {
+        self.map.values().filter_map(属性の値List::スキンウェイトlist).flatten().fold(0_usize, |合計, ウェイト| 合計.saturating_add(ウェイト.組の数()))
+    }
+
+    // UV の属性が持つ面の角の UV の合計。未設定の面の角も数える(列の長さが面の角の数に等しい)。
+    pub(crate) fn calc面の角のuvの数(&self) -> usize {
+        self.map.values().filter_map(属性の値List::uvlist).fold(0_usize, |合計, uvlist| 合計.saturating_add(uvlist.len()))
     }
 
     // 属性を1つ置いた(同じ鍵があれば置き換えた)属性Mapを返す。

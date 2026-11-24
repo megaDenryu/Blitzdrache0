@@ -13,7 +13,7 @@ impl 当て先の選び方 {
             Self::全部 => 入力.iter辺の番号と辺().map(|(番号, _)| 番号).collect(),
             Self::グループ(名前) => {
                 let 鍵 = 属性の鍵::from名前と領域(属性の名前::グループ(名前.clone()), 要素の領域::辺);
-                match 入力.属性(&鍵).and_then(属性の値List::真偽list) {
+                match 入力.属性map().値list(&鍵).and_then(属性の値List::真偽list) {
                     Some(真偽list) => 入力.iter辺の番号と辺().zip(真偽list).filter(|(_, 選ぶか)| **選ぶか).map(|((番号, _), _)| 番号).collect(),
                     None => BTreeSet::new(),
                 }
