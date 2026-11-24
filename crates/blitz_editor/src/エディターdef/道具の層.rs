@@ -44,12 +44,16 @@ mod 描く前の道具Kinddef;
 mod 見下ろし図の道具def;
 #[path = "道具の層/視野の骨の折れ線を作る.rs"]
 mod 視野の骨の折れ線を作る;
+#[path = "道具の層/視点を整えた後に借りるものdef.rs"]
+mod 視点を整えた後に借りるものdef;
 #[path = "道具の層/試しの姿勢の道具def.rs"]
 mod 試しの姿勢の道具def;
 #[path = "道具の層/軸ごとの取っ手def.rs"]
 mod 軸ごとの取っ手def;
 #[path = "道具の層/道具が借りるものdef.rs"]
 mod 道具が借りるものdef;
+#[path = "道具の層/道具が読むものdef.rs"]
+mod 道具が読むものdef;
 #[path = "道具の層/道具の操作の結果def.rs"]
 mod 道具の操作の結果def;
 #[path = "道具の層/道路の道具def.rs"]
@@ -69,5 +73,7 @@ pub(super) use パネルの値の変更の依頼def::パネルの値の変更の
 pub(super) use 登録した道具listdef::登録した道具List;
 pub(super) use 登録する道具::チャンク編集の道具を登録する;
 pub(super) use 軸ごとの取っ手def::軸ごとの取っ手;
+pub(super) use 視点を整えた後に借りるものdef::視点を整えた後に借りるもの;
 pub(super) use 道具が借りるものdef::{描く前に借りるもの, 道具が借りるもの};
+pub(super) use 道具が読むものdef::道具が読むもの;
 pub(super) use 道具の操作の結果def::{道具の操作Result, 適用の後に続ける操作};

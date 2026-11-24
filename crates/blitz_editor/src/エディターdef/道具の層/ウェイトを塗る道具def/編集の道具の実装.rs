@@ -27,7 +27,7 @@ impl 編集の道具 for ウェイトを塗る道具 {
     fn onカーソルの移動(&mut self, 借りる: &mut 道具が借りるもの<'_>) -> 道具の操作Result {
         let 変わった = match self.一筆.take() {
             Some(一筆) => self.一筆を進める(借りる, 一筆),
-            None => self.輪だけを置き換える(借りる),
+            None => self.輪だけを置き換える(借りる.読む()),
         };
         道具の操作Result::from絵の変化の有無(変わった)
     }
