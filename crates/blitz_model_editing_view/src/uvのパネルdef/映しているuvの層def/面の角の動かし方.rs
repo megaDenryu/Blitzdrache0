@@ -4,6 +4,7 @@
 use std::borrow::Cow;
 use std::collections::BTreeSet;
 
+use blitz_editor_view::図の上の距離;
 use blitz_model_editing_core::{UVの移動量, 面の角のUV, 面の角の番号, 面の角の識別子};
 use sengen_egui::図の点;
 
@@ -11,7 +12,7 @@ use super::映しているUVの層;
 
 impl 映しているUVの層<'_> {
     /// 押した点から拾う半径の中で一番近い、UV を置いた面の角が、選んだ面の角に入っていれば、動かす面の角の集合(選んだ面の角のうち、このメッシュにあり UV を置いた面の角)。一番近い面の角を選んでいないか、近い面の角が無ければ無い。拾う半径は UV の長さである。
-    pub(crate) fn find押した点で動かす面の角set(&self, 点: 図の点, 選んだ面の角set: &BTreeSet<面の角の識別子>, 拾う半径: f64) -> Option<BTreeSet<面の角の識別子>> {
+    pub(crate) fn find押した点で動かす面の角set(&self, 点: 図の点, 選んだ面の角set: &BTreeSet<面の角の識別子>, 拾う半径: 図の上の距離) -> Option<BTreeSet<面の角の識別子>> {
         let 押した面の角 = self.find近い面の角(点, 拾う半径)?;
         let 選んだ番号set = self.メッシュ.calc面の角の番号set(選んだ面の角set);
         if !選んだ番号set.contains(&押した面の角) {

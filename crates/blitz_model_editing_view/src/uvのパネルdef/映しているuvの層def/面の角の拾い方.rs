@@ -5,6 +5,7 @@
 
 use std::collections::BTreeSet;
 
+use blitz_editor_view::図の上の距離;
 use blitz_model_editing_core::{calc_uvのつながりの島list, 面の角のUV, 面の角の番号, 面の角の識別子};
 use sengen_egui::{図の点, 図の矩形};
 
@@ -15,7 +16,7 @@ use crate::uvのパネルdef::ドラッグの区間def::拾う範囲;
 
 impl 映しているUVの層<'_> {
     /// 拾う範囲と選び方から選んだ面の角の識別子の集合。拾う半径は UV の長さである。何も拾わなければ空である。
-    pub(crate) fn calc選んだ面の角set(&self, 範囲: 拾う範囲, 選び方: UVの選び方, 拾う半径: f64) -> BTreeSet<面の角の識別子> {
+    pub(crate) fn calc選んだ面の角set(&self, 範囲: 拾う範囲, 選び方: UVの選び方, 拾う半径: 図の上の距離) -> BTreeSet<面の角の識別子> {
         let 選んだ番号set = match (範囲, 選び方) {
             (拾う範囲::点(点), UVの選び方::面の角) => self.find近い面の角(点, 拾う半径).map(|拾った| self.calc同じ点の面の角set(拾った)).unwrap_or_default(),
             (拾う範囲::点(点), UVの選び方::島) => self
@@ -30,10 +31,10 @@ impl 映しているUVの層<'_> {
     }
 
     // 点から拾う半径の中で一番近い、UV を置いた面の角。同じ距離なら面の角の番号の小さい方である。選んだ面の角を動かすかを決める計算(`面の角の動かし方`)も使う。
-    pub(super) fn find近い面の角(&self, 点: 図の点, 拾う半径: f64) -> Option<面の角の番号> {
+    pub(super) fn find近い面の角(&self, 点: 図の点, 拾う半径: 図の上の距離) -> Option<面の角の番号> {
         self.iter_uvを置いた面の角()
             .map(|(面の角, _, 位置)| (面の角, 二点の距離(点, 図の点へ写す(位置))))
-            .filter(|(_, 距離)| *距離 <= 拾う半径)
+            .filter(|(_, 距離)| *距離 <= 拾う半径.値())
             .min_by(|(_, 甲), (_, 乙)| 甲.total_cmp(乙))
             .map(|(面の角, _)| 面の角)
     }

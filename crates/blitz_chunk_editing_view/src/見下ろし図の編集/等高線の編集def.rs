@@ -15,6 +15,7 @@ pub(super) mod 等高線の項目の木;
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線の形, 等高線の番号, 見下ろし図Command};
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::図の上の距離;
 use blitz_math::メートル;
 use sengen_egui::{ノード, 図形};
 
@@ -98,7 +99,7 @@ impl 等高線の編集 {
 
     /// 左ボタンを押したときの新しい値と求める操作。選択は押したときの選んでいる線、半径は当たりの半径(メートル)である。線に当たればその線を選び、描いておらずどこにも当たらなければ等高線の線の選択を外す。
     pub fn 押した結果(
-        &self, 表示内容: &見下ろし図の表示内容, 選択: Option<等高線の番号>, 半径: f64, 位置: 欄の上の点, ダブルクリックの二回目か: bool, 線の高さ: メートル
+        &self, 表示内容: &見下ろし図の表示内容, 選択: Option<等高線の番号>, 半径: 図の上の距離, 位置: 欄の上の点, ダブルクリックの二回目か: bool, 線の高さ: メートル
     ) -> 等高線の編集の結果 {
         let 点 = 位置.図の点();
         let 描いているか = !self.途中の線.頂点の並び().is_empty();

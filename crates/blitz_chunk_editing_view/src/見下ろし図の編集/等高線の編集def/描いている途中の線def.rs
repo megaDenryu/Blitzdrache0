@@ -4,6 +4,7 @@
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線の形, 見下ろし図Command};
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::図の上の距離;
 use blitz_math::メートル;
 use sengen_egui::{図の点, 図形};
 
@@ -39,7 +40,7 @@ impl 描いている途中の線 {
     }
 
     /// 頂点が3つ以上あり、図の点が始点から半径(メートル)以内か。そのとき押すと閉じた線として確定する。
-    pub fn 始点で閉じるか(&self, 点: 図の点, 半径: f64) -> bool {
+    pub fn 始点で閉じるか(&self, 点: 図の点, 半径: 図の上の距離) -> bool {
         始点で閉じるか(&self.0, 点, 半径)
     }
 

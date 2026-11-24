@@ -5,6 +5,7 @@
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_chunk_editing_core::見下ろし図::{等高線, 等高線List, 等高線の形, 等高線の番号};
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::図の上の距離;
 use sengen_egui::図の点;
 
 use super::見下ろし図の座標def::{二点の距離, 図の点へ写す, 線分までの距離};
@@ -33,7 +34,7 @@ impl MValueObject for 等高線の当たり {}
 
 impl 等高線の当たり {
     /// 点から半径の内側で最も近い頂点を探し、無ければ最も近い辺を探す。どちらも無ければ無い。
-    pub fn find当たり(一覧: &等高線List, 点: 図の点, 半径: f64) -> Option<Self> {
+    pub fn find当たり(一覧: &等高線List, 点: 図の点, 半径: 図の上の距離) -> Option<Self> {
         Self::find頂点(一覧, 点, 半径).or_else(|| Self::find辺(一覧, 点, 半径))
     }
 
@@ -44,9 +45,9 @@ impl 等高線の当たり {
         }
     }
 
-    fn find頂点(一覧: &等高線List, 点: 図の点, 半径: f64) -> Option<Self> {
+    fn find頂点(一覧: &等高線List, 点: 図の点, 半径: 図の上の距離) -> Option<Self> {
         let mut 最も近い = None;
-        let mut 最も近い距離 = 半径;
+        let mut 最も近い距離 = 半径.値();
         for (線の位置, 線) in 一覧.等高線の並び().iter().enumerate() {
             for (頂点の番号, 頂点) in 線.頂点の並び().iter().enumerate() {
                 let 距離 = 二点の距離(点, 図の点へ写す(*頂点));
@@ -62,9 +63,9 @@ impl 等高線の当たり {
         最も近い
     }
 
-    fn find辺(一覧: &等高線List, 点: 図の点, 半径: f64) -> Option<Self> {
+    fn find辺(一覧: &等高線List, 点: 図の点, 半径: 図の上の距離) -> Option<Self> {
         let mut 最も近い = None;
-        let mut 最も近い距離 = 半径;
+        let mut 最も近い距離 = 半径.値();
         for (線の位置, 線) in 一覧.等高線の並び().iter().enumerate() {
             let 頂点 = 線.頂点の並び();
             for 両端 in 辺の両端の並び(線) {
@@ -83,8 +84,8 @@ impl 等高線の当たり {
 }
 
 /// 描いている途中の頂点が3つ以上あり、点が始点から半径の内側にあれば、線を閉じて確定する。
-pub fn 始点で閉じるか(頂点の並び: &[チャンク中心から測った水平の位置], 点: 図の点, 半径: f64) -> bool {
-    頂点の並び.len() >= 3 && 頂点の並び.first().is_some_and(|始点| 二点の距離(図の点へ写す(*始点), 点) <= 半径)
+pub fn 始点で閉じるか(頂点の並び: &[チャンク中心から測った水平の位置], 点: 図の点, 半径: 図の上の距離) -> bool {
+    頂点の並び.len() >= 3 && 頂点の並び.first().is_some_and(|始点| 二点の距離(図の点へ写す(*始点), 点) <= 半径.値())
 }
 
 // 等高線の辺の両端の頂点の番号の並び。頂点が3つ以上の閉じた線は、最後から最初へ戻る辺を含む。

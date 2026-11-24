@@ -4,6 +4,7 @@
 use std::collections::BTreeSet;
 
 use blitz_editor_core::開いている編集ファイルの識別子と更新番号;
+use blitz_editor_view::図の上の距離;
 use blitz_model_editing_core::面の角の識別子;
 use sengen_egui::図の点;
 
@@ -16,12 +17,12 @@ use crate::選んだ層def::選んだ層;
 /// 拾えるUVの層とは、選んだ UV の層の今の結果と、面の角を拾う半径(UV の長さ)の組のことである。UV の層の UV を読めて、視点が決まっているときだけ作れる。
 pub(crate) struct 拾えるUVの層<'開いているファイルの管理> {
     uvの層: 映しているUVの層<'開いているファイルの管理>,
-    拾う半径: f64,
+    拾う半径: 図の上の距離,
 }
 
 impl<'開いているファイルの管理> 拾えるUVの層<'開いているファイルの管理> {
     /// 映しているファイルの選んだ UV の層の今の結果と、拾う半径から作る。UV の層の UV を読めないか、拾う半径が決まっていなければ(視点がまだ決まっていない)無い。
-    pub(crate) fn find(ファイル: &映しているファイル<'開いているファイルの管理>, 選び: 選んだ層, 拾う半径: Option<f64>) -> Option<Self> {
+    pub(crate) fn find(ファイル: &映しているファイル<'開いているファイルの管理>, 選び: 選んだ層, 拾う半径: Option<図の上の距離>) -> Option<Self> {
         Some(Self {
             uvの層: 映しているUVの層::find(ファイル, 選び)?,
             拾う半径: 拾う半径?,
