@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::要素の領域;
 use blitz_model_editing_view::モデルの編集モード;
 
-/// モデルの道具が選ぶものとは、手作業の箱の要素を、持っている領域で選ぶか、シェイプキーを編集する形の頂点を選ぶかの区別のことである。
+/// モデルの道具が選ぶものとは、手作業の箱の要素(頂点・辺・面のどれかの領域)を選ぶか、シェイプキーを編集する形の頂点を選ぶかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super) enum モデルの道具が選ぶもの {
     手作業の箱の要素(要素の領域),
