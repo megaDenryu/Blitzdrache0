@@ -32,7 +32,7 @@ impl 道具の設定 {
     #[must_use]
     pub fn apply筆の設定の変更(&self, 変更: 筆の設定の変更) -> Self {
         Self {
-            筆の設定: self.筆の設定.apply変更(変更),
+            筆の設定: self.筆の設定.apply変更(変更)
         }
     }
 }
