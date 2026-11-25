@@ -7,6 +7,8 @@ use std::convert::Infallible;
 use std::fs::File;
 use std::io::{BufReader, ErrorKind, Read};
 
+use super::to長さのu64;
+
 // 開いたファイルから読むときの読み込みの溜めの大きさ。小さな塊を多く並べたファイルでも、読む呼び出しを溜めの大きさごとに1回へまとめる。
 const 読み込みの溜めのバイト数: usize = 1 << 20;
 
@@ -35,7 +37,7 @@ impl 容れ物の読み元 for メモリの読み元<'_> {
     type 入出力Error = Infallible;
 
     fn 残りのバイト数(&self) -> u64 {
-        u64::try_from(self.残り.len()).unwrap_or(u64::MAX)
+        to長さのu64(self.残り.len())
     }
 
     fn try_読む(&mut self, バイト数: usize) -> Result<Option<Vec<u8>>, Infallible> {
