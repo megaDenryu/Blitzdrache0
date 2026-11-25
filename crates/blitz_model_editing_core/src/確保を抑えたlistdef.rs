@@ -25,7 +25,7 @@ pub(crate) trait 溢れたList: Clone + Debug {
 #[derive(Debug, Clone)]
 pub(crate) enum 確保を抑えたList<列: 溢れたList, const 上限: usize> {
     配列に持つ { 要素list: [列::要素; 上限], 要素数: usize }, // 先頭から `要素数` 個だけが有効な要素。残りは空きを埋める要素
-    溢れたListに持つ(列),                                       // 要素が上限より多い
+    溢れたListに持つ(列),                                     // 要素が上限より多い
 }
 
 impl<列: 溢れたList, const 上限: usize> M不変Data for 確保を抑えたList<列, 上限> {}
