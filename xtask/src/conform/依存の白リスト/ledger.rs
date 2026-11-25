@@ -136,7 +136,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 49] = [
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "serde", "serde_json", "thiserror"]), // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
-    ("blitz_model_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_math", "serde", "serde_json", "thiserror"]), // モデル編集の道具のコア(層5)。画面もゲームも知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`)
+    ("blitz_model_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_math", "image", "serde", "serde_json", "thiserror"]), // モデル編集の道具のコア(層5)。画面もゲームも知らない。保存の形は serde_json の JSON である。image は画像の PNG と JPEG の復号と符号化に使う(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`)
     (
         "blitz_timeline_editing_view",
         &["blitz_design", "blitz_editor_core", "blitz_editor_view", "blitz_timeline", "blitz_timeline_editing_core", "sengen_egui"],
