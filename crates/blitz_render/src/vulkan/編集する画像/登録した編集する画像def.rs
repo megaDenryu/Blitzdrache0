@@ -4,12 +4,13 @@
 
 use ash::vk;
 
+use super::縮小段の読み戻し;
 use crate::error::{レンダラーError, 編集する画像の書き換えError};
-use crate::vulkan::allocator::ホスト可視メモリへ書く断片;
+use crate::vulkan::allocator::{GPU資源の確保係, ホスト可視メモリへ書く断片};
 use crate::vulkan::gpuの装置::物理デバイス問い合わせ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::texture::テクスチャ;
-use crate::vulkan::transfer::ステージング経由の転送係;
+use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
 use crate::編集する画像def::{編集する画像の区画, 編集する画像の寸法, 編集する画像の識別子};
 
 /// RGBA8の1画素のバイト数。
@@ -58,6 +59,11 @@ impl 登録した編集する画像 {
 
     pub(super) fn ビュー(&self) -> vk::ImageView {
         self.テクスチャ.image_view
+    }
+
+    /// 検収の口: この画像の1つの縮小段の全体を、行順のRGBA8で読み戻す。前提: 呼び出し元がGPUの全作業の完了を待っている。
+    pub(super) fn try_縮小段を読み戻す(&self, 確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, 縮小段: u32) -> Result<Vec<u8>, レンダラーError> {
+        縮小段の読み戻し::try_縮小段を読み戻す(確保係, 転送環境, self.画像(), self.寸法, 縮小段)
     }
 
     /// 前提: この画像を借りた資源表世代が全部退役し、この画像へ書いたフレームのフェンスを通過した後に呼ぶ。
