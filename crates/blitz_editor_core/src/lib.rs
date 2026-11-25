@@ -96,6 +96,8 @@ mod 保存先にあるファイルの扱いdef;
 mod 保存先の検索結果def;
 #[path = "入出力の向きdef.rs"]
 mod 入出力の向きdef;
+#[path = "共有する符号化結果def.rs"]
+mod 共有する符号化結果def;
 #[path = "再生中の世界の見せ方def.rs"]
 mod 再生中の世界の見せ方def;
 #[path = "再生中の世界への書き込みdef.rs"]
@@ -108,8 +110,6 @@ mod 再生中の欄の識別子def;
 mod 再生中の物def;
 #[path = "再生中の物の名前def.rs"]
 mod 再生中の物の名前def;
-#[path = "共有する符号化結果def.rs"]
-mod 共有する符号化結果def;
 #[path = "型を消したファイルdef.rs"]
 mod 型を消したファイルdef;
 #[path = "型を消したファイルの種類def.rs"]

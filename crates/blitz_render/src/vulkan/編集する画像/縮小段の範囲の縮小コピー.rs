@@ -30,9 +30,15 @@ fn 縮小段を作り直す縮小コピーを積む(積み先: GPU命令の積�
     // 安全性: command_bufferは積み込み中で、1つ上の縮小段はこの直前のバリアでTRANSFER_SRC_OPTIMALへ、この縮小段はTRANSFER_DST_OPTIMALにある。
     // 矩形はどれも縮小段の内側に収まり、同じ縮小段の矩形は重ならない(マスの集合で重複を除いた)。
     unsafe {
-        積み先
-            .論理デバイス()
-            .cmd_blit_image(積み先.コマンドバッファ(), 画像, vk::ImageLayout::TRANSFER_SRC_OPTIMAL, 画像, vk::ImageLayout::TRANSFER_DST_OPTIMAL, &縮小コピーlist, vk::Filter::LINEAR);
+        積み先.論理デバイス().cmd_blit_image(
+            積み先.コマンドバッファ(),
+            画像,
+            vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
+            画像,
+            vk::ImageLayout::TRANSFER_DST_OPTIMAL,
+            &縮小コピーlist,
+            vk::Filter::LINEAR,
+        );
     }
 }
 

@@ -9,7 +9,7 @@ use std::collections::BTreeSet;
 
 use super::外した編集する画像の破棄待ちdef::外した編集する画像の破棄待ち;
 use super::登録中の画像と書き込み元def::登録中の画像と書き込み元;
-use super::登録済みの編集する画像def::{編集する画像の参照, 登録済みの編集する画像};
+use super::登録済みの編集する画像def::{登録済みの編集する画像, 編集する画像の参照};
 use super::編集する画像の転送def::編集する画像の転送;
 use crate::error::{レンダラーError, 編集する画像の書き換えError};
 use crate::vulkan::allocator::GPU資源の確保係;
