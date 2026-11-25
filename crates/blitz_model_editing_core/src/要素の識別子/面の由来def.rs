@@ -76,11 +76,11 @@ impl 面の由来 {
         self.指標.深さ()
     }
 
-    /// 生成操作・元の要素の列・役の順に比べる。すでに比べ始めた組は、等しいものとして飛ばす。
+    /// 生成操作・元の要素の列・役の順に比べる。元の要素の列は、比較済みの組を通して比べ、すでに比べ始めた組は等しいものとして飛ばす。
     pub(super) fn 比較(&self, 他: &Self, 済み: &mut 比較済みの組) -> Ordering {
-        if !済み.初めて比べる組か(self, 他) {
-            return Ordering::Equal;
-        }
-        self.生成操作.cmp(&他.生成操作).then_with(|| 元の要素::listを比較(&self.元の要素list, &他.元の要素list, 済み)).then_with(|| self.役.cmp(&他.役))
+        self.生成操作
+            .cmp(&他.生成操作)
+            .then_with(|| 済み.元の要素listを比較(self, &self.元の要素list, 他, &他.元の要素list))
+            .then_with(|| self.役.cmp(&他.役))
     }
 }
