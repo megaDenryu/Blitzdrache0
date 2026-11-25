@@ -65,7 +65,7 @@ impl シェイプキーの層 {
         let 形 = self
             .iterシェイプキー()
             .filter_map(|対象のシェイプキー| 対象のシェイプキー.控え().map(super::編集時の控え::形))
-            .find(|形| 確かめた形.insert(Arc::as_ptr(形)) && 形.メッシュと同じ形か(入力))
+            .find(|形| 確かめた形.insert(Arc::as_ptr(形)) && 形.メッシュと識別子の実体まで同じ形か(入力))
             .cloned()
             .unwrap_or_else(|| Arc::new(控えた形::fromメッシュ(入力)));
         super::編集時の控え::try_from形と変位list(形, 変位list)
