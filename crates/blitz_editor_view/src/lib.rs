@@ -211,6 +211,20 @@ mod 道具の名乗りdef;
 mod 道具の名乗りlistdef;
 #[path = "道具の画面が組む部品.rs"]
 mod 道具の画面が組む部品;
+#[path = "テクスチャの筆の半径def.rs"]
+mod テクスチャの筆の半径def;
+#[path = "テクスチャの筆の設定def.rs"]
+mod テクスチャの筆の設定def;
+#[path = "テクスチャの筆の設定の変更def.rs"]
+mod テクスチャの筆の設定の変更def;
+#[path = "塗る出来事の位置def.rs"]
+mod 塗る出来事の位置def;
+#[path = "塗る出来事の位置の置き換えerrordef.rs"]
+mod 塗る出来事の位置の置き換えerrordef;
+#[path = "画像の上の塗る出来事def.rs"]
+mod 画像の上の塗る出来事def;
+#[path = "筆の線形の色def.rs"]
+mod 筆の線形の色def;
 #[path = "道具の設定def.rs"]
 mod 道具の設定def;
 #[path = "道具の設定の変更def.rs"]
@@ -322,6 +336,13 @@ pub use 道具のパネルの新しい値と求める操作def::道具のパネ�
 pub use 道具の名乗りdef::{道具が働くパネル, 道具の名乗り};
 pub use 道具の名乗りlistdef::{道具の名乗りList, 道具の名乗りListの生成Error};
 pub use 道具の画面が組む部品::{インスペクターの項目を組む, モードのボタンを組む, モードのボタン列を組む, 棚のカードを組む, 道具を選ぶボタンを組む};
+pub use テクスチャの筆の半径def::テクスチャの筆の半径;
+pub use テクスチャの筆の設定def::テクスチャの筆の設定;
+pub use テクスチャの筆の設定の変更def::テクスチャの筆の設定の変更;
+pub use 塗る出来事の位置def::塗る出来事の位置;
+pub use 塗る出来事の位置の置き換えerrordef::塗る出来事の位置の置き換えError;
+pub use 画像の上の塗る出来事def::画像の上の塗る出来事;
+pub use 筆の線形の色def::筆の線形の色;
 pub use 道具の設定def::道具の設定;
 pub use 道具の設定の変更def::道具の設定の変更;
 pub use 道具の識別子def::道具の識別子;
