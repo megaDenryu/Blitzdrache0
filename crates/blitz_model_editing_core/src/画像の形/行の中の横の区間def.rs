@@ -19,7 +19,10 @@ impl MValueObject for 行の中の横の区間 {}
 
 impl 行の中の横の区間 {
     // 行の全体。どちらの端も無限大である。
-    pub(super) const 全体: Self = Self { 始め: f32::NEG_INFINITY, 終わり: f32::INFINITY };
+    pub(super) const 全体: Self = Self {
+        始め: f32::NEG_INFINITY,
+        終わり: f32::INFINITY,
+    };
 
     // 始めと終わりから作る。始めが終わりより大きいか、どちらかが非数なら、空なので無い。
     pub(super) fn from始めと終わり(始め: f32, 終わり: f32) -> Option<Self> {

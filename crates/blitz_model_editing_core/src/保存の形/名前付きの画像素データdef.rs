@@ -6,8 +6,8 @@ use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 
-use super::符号化した区画def::符号化した区画;
 use super::画像の値の確認Error;
+use super::符号化した区画def::符号化した区画;
 use crate::{名前付きの画像, 画像, 画像の名前, 画像の寸法, 画像の識別子};
 
 #[derive(Serialize, Deserialize)]

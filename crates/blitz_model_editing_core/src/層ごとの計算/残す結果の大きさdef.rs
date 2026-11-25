@@ -47,7 +47,12 @@ impl 残す結果の大きさ {
         let 面の材質の数 = 属性map.面の材質list().map_or(0, |面の材質list| 面の材質list.len());
         let 倍率 = 真偽listの数.saturating_add(1);
         let 列の大きさ = u64::try_from(メッシュ.calc全要素の数()).unwrap_or(u64::MAX).saturating_mul(u64::try_from(倍率).unwrap_or(u64::MAX));
-        Self(列の大きさ.saturating_add(u64::try_from(スキンウェイトの組の数).unwrap_or(u64::MAX)).saturating_add(u64::try_from(uvの成分の数).unwrap_or(u64::MAX)).saturating_add(u64::try_from(面の材質の数).unwrap_or(u64::MAX)))
+        Self(
+            列の大きさ
+                .saturating_add(u64::try_from(スキンウェイトの組の数).unwrap_or(u64::MAX))
+                .saturating_add(u64::try_from(uvの成分の数).unwrap_or(u64::MAX))
+                .saturating_add(u64::try_from(面の材質の数).unwrap_or(u64::MAX)),
+        )
     }
 }
 

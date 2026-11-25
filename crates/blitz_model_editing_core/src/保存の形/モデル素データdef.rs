@@ -12,7 +12,9 @@ use serde::{Deserialize, Serialize};
 
 use super::名前付きの画像map素データdef::名前付きの画像map素データ;
 use super::材質map素データdef::材質map素データ;
-use super::{モデルのreadError, モデルの値の確認Error, モデルの骨格素データ, 元の形の層素データ, 操作の層素データ, 由来の行素データ, 由来の表の書き手, 符号化した区画Map, 読んだ由来の表};
+use super::{
+    モデルのreadError, モデルの値の確認Error, モデルの骨格素データ, 元の形の層素データ, 操作の層素データ, 由来の行素データ, 由来の表の書き手, 符号化した区画Map, 読んだ由来の表
+};
 use crate::モデルの編集ファイル::モデル全体の値;
 use crate::{モデルのファイル, 層の積み重ね, 層の識別子};
 
