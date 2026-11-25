@@ -66,19 +66,24 @@ impl 出力の引き継ぎ {
     }
 
     // 出力の辺ごとの引き継ぎを、出力の辺の並び順に決める。決めた引き継ぎが出力に無い辺を指していれば、そのうち順序が最小の辺でエラーを返す。
+    // 辺の引き継ぎを1つも決めていない操作(鏡に映すなど)では、出力の辺を両端の頂点の識別子で指し直さず、全部の辺を既定の規則で決める。識別子の組を辺の数だけ作って比べる手間を省くためである。
     fn try_calc出力の辺の引き継ぎlist(&self, 入力: &位相つきのメッシュ, 出力: &位相つきのメッシュ) -> Result<Vec<要素の引き継ぎ<辺の番号>>, 位相つきのメッシュの生成Error> {
+        let 入力の辺の番号map: HashMap<メッシュの辺, 辺の番号> = 入力.iter辺の番号と辺().map(|(番号, 辺)| (*辺, 番号)).collect();
+        let calc既定の引き継ぎ = |辺: &メッシュの辺| calc既定の辺の引き継ぎ(&入力の辺の番号map, &self.頂点list[辺.小さい方の端().添字()], &self.頂点list[辺.大きい方の端().添字()]);
+        if self.辺map.is_empty() {
+            return Ok(出力.iter辺の番号と辺().map(|(_, 辺)| calc既定の引き継ぎ(辺)).collect());
+        }
         let 出力の両端list: Vec<辺の両端> = 出力.iter辺の番号と辺().map(|(_, 辺)| 出力.辺の両端(辺)).collect();
         let 出力の両端set: HashSet<&辺の両端> = 出力の両端list.iter().collect();
         if let Some(出力に無い辺) = self.辺map.keys().filter(|辺| !出力の両端set.contains(*辺)).min() {
             return Err(位相つきのメッシュの生成Error::辺の引き継ぎが出力に無い辺を指している { 辺: 出力に無い辺.clone() });
         }
-        let 入力の辺の番号map: HashMap<メッシュの辺, 辺の番号> = 入力.iter辺の番号と辺().map(|(番号, 辺)| (*辺, 番号)).collect();
         let 辺の引き継ぎlist = 出力
             .iter辺の番号と辺()
             .zip(&出力の両端list)
             .map(|((_, 辺), 両端)| match self.辺map.get(両端) {
                 Some(決めた引き継ぎ) => 決めた引き継ぎ.clone(),
-                None => calc既定の辺の引き継ぎ(&入力の辺の番号map, &self.頂点list[辺.小さい方の端().添字()], &self.頂点list[辺.大きい方の端().添字()]),
+                None => calc既定の引き継ぎ(辺),
             })
             .collect();
         Ok(辺の引き継ぎlist)
