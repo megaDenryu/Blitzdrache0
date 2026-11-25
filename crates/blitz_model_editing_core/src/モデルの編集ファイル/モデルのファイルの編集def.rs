@@ -9,8 +9,9 @@ use super::手作業の箱の編集先def::手作業の箱の編集先;
 use super::操作の層の編集に使う参照def::操作の層の編集に使う参照;
 use super::書き込み先のuvの層def::書き込み先のUVの層;
 use super::書き込み先のスキンの層def::書き込み先のスキンの層;
+use super::書き込み先の材質の層def::書き込み先の材質の層;
 use super::材質mapの編集先def::材質Mapの編集先;
-use crate::{シェイプキーの編集先, モデルCommand, モデルのコマンドの確認Error, モデルのファイル, モデルの書き換え, 層の識別子};
+use crate::{シェイプキーの編集先, モデルCommand, モデルのコマンドの確認Error, モデルのファイル, モデルの書き換え, 層の識別子, 材質の層のコマンドの確認Error};
 
 impl 編集できるファイル for モデルのファイル {
     type コマンド = モデルCommand;
@@ -25,6 +26,9 @@ impl 編集できるファイル for モデルのファイル {
             モデルCommand::層を足す { 添字, 層, 中身 } => {
                 if let Some(骨) = 中身.find層が指す骨のうちモデルの骨格に無いもの(self.モデルの骨格()) {
                     return Err(モデルのコマンドの確認Error::スキンの層がモデルの骨格に無い骨を指している { 層: *層, 骨 });
+                }
+                if let Some(材質) = 中身.find材質の層().and_then(|材質の層| 材質の層.find材質Mapに無い材質(self.材質map())) {
+                    return Err(材質の層のコマンドの確認Error::材質が無い { 層: *層, 材質 }.into());
                 }
                 積み重ね.check層を足す(*添字, *層, 中身).map(モデルの書き換え::from積み重ねの書き換え)
             }
@@ -47,6 +51,7 @@ impl 編集できるファイル for モデルのファイル {
             モデルCommand::UVを動かす { 層, 面の角set, 移動量 } => Ok(書き込み先のUVの層::try_from操作の層(self.check名指した操作の層(*層)?)?.check_uvを動かす(面の角set, *移動量)?),
             モデルCommand::画像(コマンド) => Ok(名前付きの画像Mapの編集先::fromモデルのファイル(self).checkコマンド(コマンド)?),
             モデルCommand::材質(コマンド) => Ok(材質Mapの編集先::fromモデルのファイル(self).checkコマンド(コマンド)?),
+            モデルCommand::選んだ面へ材質を割り当てる { 層, 割り当て } => Ok(書き込み先の材質の層::try_from操作の層(self.check名指した操作の層(*層)?)?.check選んだ面へ材質を割り当てる(self.材質map(), *割り当て)?),
         }
     }
 

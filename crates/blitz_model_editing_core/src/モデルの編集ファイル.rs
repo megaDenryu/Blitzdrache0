@@ -35,6 +35,8 @@ mod 操作の層の編集に使う参照def;
 mod 書き込み先のuvの層def;
 #[path = "モデルの編集ファイル/書き込み先のスキンの層def.rs"]
 mod 書き込み先のスキンの層def;
+#[path = "モデルの編集ファイル/書き込み先の材質の層def.rs"]
+mod 書き込み先の材質の層def;
 #[path = "モデルの編集ファイル/材質mapの編集先def.rs"]
 mod 材質mapの編集先def;
 
