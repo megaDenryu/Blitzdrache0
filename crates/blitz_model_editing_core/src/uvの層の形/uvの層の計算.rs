@@ -2,14 +2,11 @@
 //! 根拠(`.claude/規約/コード/分割.md` の切り出しの根拠義務の条5): UV の層の値は `uvの層def.rs` が持ち、このファイルは、入力(下の層の結果のメッシュ)から答え(層の計算の結果か、今の面の角の UV の列)を返す計算だけを持つ。
 //! 参照: `_doc/設計/モデル編集の道具のUVの展開/境目の契約の設計.md` の判断5・判断6。
 
-use std::collections::HashMap;
 use std::sync::Arc;
 
-use blitz_design::{MEntity, MValueObject, M不変Data};
+use blitz_design::{MValueObject, M不変Data};
 
 use super::UVの層;
-use super::借りた面の角の識別子def::借りた面の角の識別子;
-use crate::要素の識別子::{識別子のハッシュ器, 識別子を鍵にするMap};
 use crate::{位相つきのメッシュ, 属性の値List, 属性の名前, 属性の鍵, 属性の領域, 層の状態, 層の計算の結果, 面の角のUV, 面の角のUVList};
 
 // 控えから今のメッシュへ写し直した、面の角の並び順の UV の列と、控えで `置いた` だった値を持ち越せずに未設定になった面の角の数。
@@ -64,13 +61,7 @@ impl UVの層 {
                 uvlist: self.uvlist().to_vec(), 失った数: 0
             };
         }
-        // 面の角の識別子は作らず、面と頂点の識別子を借りた値で表から探す(識別子を複製しない)。
-        let mut 控えmap: 識別子を鍵にするMap<借りた面の角の識別子<'_>, 面の角のUV> = HashMap::with_capacity_and_hasher(self.uvlist().len(), 識別子のハッシュ器::default());
-        控えmap.extend(self.形().iter借りた面の角の識別子().zip(self.uvlist().iter().copied()));
-        let 識別子で追えたlist: Vec<Option<面の角のUV>> = 入力
-            .iter面の角()
-            .map(|(_, 面, 頂点)| 控えmap.get(&借りた面の角の識別子::from面と頂点(入力.面(面).識別子(), 入力.頂点(頂点).識別子())).copied())
-            .collect();
+        let 識別子で追えたlist = self.calc識別子で追えたuvlist(入力);
         let uvlist = self.calc位置で写し直した面の角のuvlist(入力, &識別子で追えたlist);
         let 失った数 = uvlist.iter().zip(&識別子で追えたlist).filter(|(値, 追えた値)| **値 == 面の角のUV::未設定 && **追えた値 != Some(面の角のUV::未設定)).count();
         写し直したUV { uvlist, 失った数 }
