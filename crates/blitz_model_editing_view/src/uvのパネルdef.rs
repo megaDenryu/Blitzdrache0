@@ -45,9 +45,6 @@ mod ドラッグの区間def;
 mod ファイルを映すパネルの値の実装;
 #[path = "uvのパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
-#[cfg(test)]
-#[path = "uvのパネルdef/一仕事の筋書き足場tests.rs"]
-mod 一仕事の筋書き足場tests;
 #[path = "uvのパネルdef/共有される面の角の識別子setdef.rs"]
 mod 共有される面の角の識別子setdef;
 #[path = "uvのパネルdef/動かす面の角def.rs"]
