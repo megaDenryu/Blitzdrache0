@@ -1,17 +1,11 @@
-//! 保存の形に書いた区画の文字列を、画像の区画として読めない理由。
+//! 保存の形に書いた区画の塊を、画像の区画として読めない理由。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 符号化した区画のparseErrorとは、保存の形に書いた区画1つの文字列(区画の画素を PNG に符号化して Base64 にした文字列)を、その位置の画像の区画として読めない理由のことである。
+/// 符号化した区画のparseErrorとは、保存の形に書いた区画1つの塊(区画の画素を PNG に符号化したバイト列)を、その位置の画像の区画として読めない理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 符号化した区画のparseError {
-    /// 文字列が Base64 として読めない。
-    #[error("区画の文字列を Base64 として読めない: {説明}")]
-    Base64として読めない {
-        /// 読めなかった理由の文。
-        説明: String,
-    },
-    /// Base64 を解いたバイト列が PNG として読めない。
+    /// 塊のバイト列が PNG として読めない。
     #[error("区画のバイト列を PNG として読めない: {説明}")]
     PNGとして読めない {
         /// 読めなかった理由の文。
@@ -36,3 +30,10 @@ pub enum 符号化した区画のparseError {
 
 impl M不変Data for 符号化した区画のparseError {}
 impl MValueObject for 符号化した区画のparseError {}
+
+impl 符号化した区画のparseError {
+    // 外部のクレート `image` の復号の失敗を、PNG として読めない理由にする。
+    pub(super) fn from画像の復号の失敗(理由: image::ImageError) -> Self {
+        Self::PNGとして読めない { 説明: 理由.to_string() }
+    }
+}

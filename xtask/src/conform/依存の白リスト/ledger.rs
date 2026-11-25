@@ -138,8 +138,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 49] = [
     ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
     (
         "blitz_model_editing_core",
-        &["base64", "blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_math", "image", "serde", "serde_json", "thiserror"],
-    ), // モデル編集の道具のコア(層5)。画面もゲームも知らない。保存の形は serde_json の JSON である。image は画像の PNG と JPEG の復号と符号化に使う。base64 は保存の形で画像の区画の PNG を JSON の文字列にするために使う(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`)
+        &["blitz_design", "blitz_editor_core", "blitz_math", "image", "serde", "serde_json", "thiserror"],
+    ), // モデル編集の道具のコア(層5)。画面もゲームも知らない。保存の形は層3の容れ物の形式であり、頭と形の塊は serde_json の JSON である。image は画像の PNG と JPEG の復号と符号化(保存の形の区画の塊を含む)に使う(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`、`_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)
     (
         "blitz_timeline_editing_view",
         &["blitz_design", "blitz_editor_core", "blitz_editor_view", "blitz_timeline", "blitz_timeline_editing_core", "sengen_egui"],
