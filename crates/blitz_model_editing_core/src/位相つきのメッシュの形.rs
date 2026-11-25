@@ -56,10 +56,10 @@ pub(crate) mod 隣接表の読み取り;
 mod 面のつながりdef;
 #[path = "位相つきのメッシュの形/面の番号def.rs"]
 mod 面の番号def;
-#[path = "位相つきのメッシュの形/面の角から辺の計算.rs"]
-mod 面の角から辺の計算;
 #[path = "位相つきのメッシュの形/面の角の番号def.rs"]
 mod 面の角の番号def;
+#[path = "位相つきのメッシュの形/面の角listdef.rs"]
+mod 面の角listdef;
 #[path = "位相つきのメッシュの形/頂点と面の組み立てdef.rs"]
 mod 頂点と面の組み立てdef;
 #[path = "位相つきのメッシュの形/頂点の位置の計算errordef.rs"]
@@ -70,6 +70,7 @@ mod 頂点の番号def;
 use メッシュの辺listdef::メッシュの辺List;
 use メッシュの面listdef::メッシュの面List;
 use 出力の引き継ぎdef::出力の引き継ぎ;
+use 面の角listdef::面の角List;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
 
 pub(crate) use 位相つきのメッシュの面の法線::try_calc角の位置listの法線;

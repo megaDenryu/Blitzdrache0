@@ -8,7 +8,6 @@ use std::sync::Arc;
 use blitz_design::{MEntity, M共有される不変Data};
 use blitz_math::{ローカル, 位置, 変位};
 
-use super::面の角から辺の計算::calc面の角から辺list;
 use super::頂点の位置の計算errordef::頂点の位置の計算Error;
 use super::{メッシュの辺, メッシュの辺List, メッシュの面, メッシュの面List, メッシュの頂点, 属性Map, 辺の番号, 面の番号, 頂点の番号};
 use crate::属性::選択の属性;
@@ -30,11 +29,11 @@ impl M共有される不変Data for 位相つきのメッシュ {}
 impl 位相つきのメッシュ {
     /// 確認済みの頂点と面から辺を計算し、属性を持たないメッシュを作る。メッシュの組み立て器だけが使う。辺は、面と角をそれぞれ先頭から順に見て、初めて現れた順に並べる。
     pub(super) fn from確認済みの頂点と面(頂点list: Vec<メッシュの頂点>, 面list: Vec<メッシュの面>) -> Self {
-        let 辺list = calc面の角から辺list(&面list);
+        let 辺list = メッシュの辺List::from面list(&面list, 頂点list.len());
         Self {
             頂点list,
             面list: Arc::new(メッシュの面List::from面list(面list)),
-            辺list: Arc::new(メッシュの辺List::from辺list(辺list)),
+            辺list: Arc::new(辺list),
             属性: Arc::default(),
         }
     }
@@ -66,6 +65,16 @@ impl 位相つきのメッシュ {
     /// 辺の列を返す。面の角から決まり、同じ辺は初めて現れた1回だけを残して作るので、重複しない。配列の添字が、このメッシュの中の辺の番号である。
     pub fn 辺list(&self) -> &[メッシュの辺] {
         self.辺list.辺list()
+    }
+
+    /// 両端の2つの頂点を結ぶ辺の番号を返す。2つの頂点の順は問わない。結ぶ辺が無いか、2つが同じ頂点か、頂点がこのメッシュの範囲の外なら `None` を返す。表(ハッシュ)を引かず、辺の列を作るときに作った索引をたどる。
+    pub(crate) fn find辺の番号(&self, 一方: 頂点の番号, 他方: 頂点の番号) -> Option<辺の番号> {
+        self.辺list.find辺の番号(一方, 他方)
+    }
+
+    // 辺の列と両端から辺を引く索引を、`Arc` のまま借りて返す。隣接表が、索引を作り直さずに共有するために使う。
+    pub(super) fn 共有する辺list(&self) -> &Arc<メッシュの辺List> {
+        &self.辺list
     }
 
     /// 指定した番号の頂点を返す。前提: 番号がこのメッシュの頂点の列の範囲内にある(このメッシュの面の角か、`iter頂点の番号と頂点` から得た番号であれば満たす)。
