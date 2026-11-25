@@ -14,10 +14,10 @@ pub(super) struct 自動保存の受け渡し {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-enum 書き手の終了指示 {
+pub(super) enum 書き手の終了指示 {
     #[default]
     続行,
-    残りの仕事後に停止,
+    残りの仕事の後の停止,
 }
 impl M不変Data for 書き手の終了指示 {}
 impl MValueObject for 書き手の終了指示 {}
@@ -44,11 +44,11 @@ impl 自動保存の受け渡し {
     }
 
     // 待っている仕事を書き終えたら終了するよう指示された状態にする。
-    pub(super) fn 停止を指示する(&mut self) {
-        self.終了指示 = 書き手の終了指示::残りの仕事後に停止;
+    pub(super) fn set終了指示(&mut self, 指示: 書き手の終了指示) {
+        self.終了指示 = 指示;
     }
 
     pub(super) fn 停止を指示されたか(&self) -> bool {
-        self.終了指示 == 書き手の終了指示::残りの仕事後に停止
+        self.終了指示 == 書き手の終了指示::残りの仕事の後の停止
     }
 }
