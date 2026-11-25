@@ -16,6 +16,8 @@ pub(crate) use 強さを変える事前計算の控えdef::強さを変える事
 pub(crate) use 計算して映す形の指定def::計算して映す形の指定;
 pub use 計算して映す形の計算errordef::計算して映す形の計算Error;
 
+use std::sync::Arc;
+
 use blitz_editor_core::開いているファイルの管理;
 use blitz_model_editing_core::{位相つきのメッシュ, 層の計算の結果};
 
@@ -58,8 +60,8 @@ impl 計算して映す形の控え {
         失敗
     }
 
-    /// その鍵で計算して控えた形のメッシュ。控えの鍵と異なるか、計算に失敗していれば None を返す。
-    pub(crate) fn findメッシュ(&self, 鍵: &シーンビューで扱う形の鍵) -> Option<&位相つきのメッシュ> {
-        self.控え.as_ref().filter(|控え| 控え.鍵 == *鍵)?.結果.as_ref().ok().map(層の計算の結果::メッシュ)
+    /// その鍵で計算して控えた形のメッシュを、共有する `Arc` で借りる。控えの鍵と異なるか、計算に失敗していれば None を返す。
+    pub(crate) fn findメッシュ(&self, 鍵: &シーンビューで扱う形の鍵) -> Option<&Arc<位相つきのメッシュ>> {
+        self.控え.as_ref().filter(|控え| 控え.鍵 == *鍵)?.結果.as_ref().ok().map(層の計算の結果::共有メッシュ)
     }
 }
