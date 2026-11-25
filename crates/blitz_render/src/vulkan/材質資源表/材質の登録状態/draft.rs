@@ -6,7 +6,7 @@
 
 use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーError;
-use crate::描画シーン素材def::束の材質の材料;
+use crate::描画シーン素材def::描画束の材質の材料;
 
 use super::super::registration::束の保持材質;
 use super::super::検査専用供給元::検査専用供給元;
@@ -32,16 +32,16 @@ impl 材質の登録状態 {
     /// 同じ束IDの材質が既にあれば取り外して下書きに預かる。差し替えが途中で落ちたときに、取り外す前の並びと
     /// 作り直しの要否をそのまま戻せるようにするためである。
     /// 材料が重みの画像を書き換えると宣言した描画対象の地表の層の重みは、毎フレーム書き換えるテクスチャとして積む。
-    pub(crate) fn try_束の材質を下書きする(&mut self, 束id: 描画束ID, 材料: 束の材質の材料<'_>) -> Result<(Vec<描画対象別の材質ID>, 材質登録の下書き), レンダラーError> {
+    pub(crate) fn try_描画束の材質を下書きする(&mut self, 束id: 描画束ID, 材料: 描画束の材質の材料<'_>) -> Result<(Vec<描画対象別の材質ID>, 材質登録の下書き), レンダラーError> {
         let 預かった旧材質 = self.登録簿.束を取り外す(束id);
         let 下書き = 材質登録の下書き {
             束id,
             預かった旧材質,
             下書き前の作り直し要否: self.世代の作り直しが要るか,
         };
-        let 材質id一覧 = self.登録簿.束を登録する(束id, 材料);
+        let 材質idlist = self.登録簿.束を登録する(束id, 材料);
         match self.try_資源を作らずに構築を試す() {
-            Ok(()) => Ok((材質id一覧, 下書き)),
+            Ok(()) => Ok((材質idlist, 下書き)),
             Err(誤り) => {
                 self.下書きを取り消す(下書き);
                 Err(誤り)
