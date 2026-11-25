@@ -52,6 +52,8 @@ mod 要素の引き継ぎのスキンウェイト;
 mod 要素の引き継ぎの材質;
 #[path = "位相つきのメッシュの形/辺の番号def.rs"]
 mod 辺の番号def;
+#[path = "位相つきのメッシュの形/選んだ面listの変換errordef.rs"]
+mod 選んだ面listの変換errordef;
 #[path = "位相つきのメッシュの形/選択の参照def.rs"]
 mod 選択の参照def;
 #[path = "位相つきのメッシュの形/隣接表の読み取り.rs"]
@@ -72,8 +74,6 @@ mod 頂点と面の組み立てdef;
 mod 頂点の位置の計算errordef;
 #[path = "位相つきのメッシュの形/頂点の番号def.rs"]
 mod 頂点の番号def;
-#[path = "位相つきのメッシュの形/選んだ面listの変換errordef.rs"]
-mod 選んだ面listの変換errordef;
 
 use メッシュの辺listdef::メッシュの辺List;
 use メッシュの面listdef::メッシュの面List;

@@ -79,6 +79,8 @@ impl 材質の層 {
 
     // 割り当ての表から作る。識別子の実体を揃える計算が使う。
     pub(super) fn from割り当てmap(割り当てmap: 識別子を鍵にするMap<面の識別子, 材質の識別子>) -> Self {
-        Self { 割り当てmap: Arc::new(材質の割り当てMap::from割り当てmap(割り当てmap)) }
+        Self {
+            割り当てmap: Arc::new(材質の割り当てMap::from割り当てmap(割り当てmap)),
+        }
     }
 }
