@@ -35,7 +35,7 @@ impl 足す軌跡 {
     // 行の中で距離を測る列の数の上限。行の中で測る列は区画の中にあるので、区画の一辺の画素の数を `usize` へ直した値である。
     pub(super) const 行の中で測る列の数の上限: usize = to_usize(画像の区画::一辺の画素の数);
 
-    // 前の点から入力の点の列を順に結んだ軌跡を作る。足す線分が無いか、画像と重ならなければ無い。
+    // 前の点から入力の点の列を順に結んだ軌跡を作る。足す線分が無いか、画像と重ならなければ `None` を返す。
     pub(super) fn from前の点と点list(前の点: Option<画像の上の位置>, 点list: &[画像の上の位置], 半径: 画素の半径, 寸法: 画像の寸法) -> Option<Self> {
         let mut 線分list = Vec::with_capacity(点list.len());
         let mut 一つ前の点 = 前の点;
@@ -66,7 +66,7 @@ impl 足す軌跡 {
         &self.範囲
     }
 
-    // 区画の中のどれかの画素の中心が、どれかの線分から半径未満でありうるか。区画の中心の画素から線分までの距離から、区画の中心から角までの距離を引いた下限で確かめる。
+    // 区画内のいずれかの画素の中心が、いずれかの線分から半径未満の距離に入りうるかを判定する。区画の中心の画素から線分までの距離から、区画の中心から角までの距離を引いた下限で確かめる。
     pub(super) fn 区画に届くか(&self, 位置: 区画の位置) -> bool {
         let 一辺の半分 = 画像の区画::一辺の画素の数 / 2;
         let 中心 = 画素の番号::default().with列(位置.列() * 画像の区画::一辺の画素の数 + 一辺の半分).with行(位置.行() * 画像の区画::一辺の画素の数 + 一辺の半分);
@@ -85,9 +85,9 @@ impl 足す軌跡 {
             if 測る列.is_empty() {
                 continue;
             }
-            let 欄list = &mut 距離list[usize::from(測る列.start - 列.start)..usize::from(測る列.end - 列.start)];
-            for (欄, 列番号) in 欄list.iter_mut().zip(測る列) {
-                *欄 = 欄.calc近い方(線分.calc画素の中心までの距離の二乗(画素の番号::default().with列(列番号).with行(行)));
+            let 距離の列 = &mut 距離list[usize::from(測る列.start - 列.start)..usize::from(測る列.end - 列.start)];
+            for (最短距離, 列番号) in 距離の列.iter_mut().zip(測る列) {
+                *最短距離 = 最短距離.calc近い方(線分.calc画素の中心までの距離の二乗(画素の番号::default().with列(列番号).with行(行)));
             }
         }
         距離list
@@ -96,9 +96,9 @@ impl 足す軌跡 {
 
 // `u16` の値を `usize` へ直す。配列の長さに使う定数を作る const の文脈では `usize::from` を呼べず、`as` は規約で使わないので、下の2バイトから組み立てる。
 const fn to_usize(値: u16) -> usize {
-    let [下の桁, 上の桁] = 値.to_le_bytes();
+    let [下のバイト, 上のバイト] = 値.to_le_bytes();
     let mut バイトlist = [0; size_of::<usize>()];
-    バイトlist[0] = 下の桁;
-    バイトlist[1] = 上の桁;
+    バイトlist[0] = 下のバイト;
+    バイトlist[1] = 上のバイト;
     usize::from_le_bytes(バイトlist)
 }
