@@ -115,6 +115,8 @@ mod 再生の操作def;
 mod 再生の操作の表示def;
 #[path = "再生の有無def.rs"]
 mod 再生の有無def;
+#[path = "取り込む画像ファイルの読み込みresultdef.rs"]
+mod 取り込む画像ファイルの読み込みresultdef;
 #[path = "名乗りの行の文言と保存キーdef.rs"]
 mod 名乗りの行の文言と保存キーdef;
 #[path = "図の上の距離def.rs"]
@@ -189,6 +191,8 @@ mod 編集の受け付けdef;
 mod 編集モードの番号def;
 #[path = "編集対象の見出しdef.rs"]
 mod 編集対象の見出しdef;
+#[path = "読み込んだ画像ファイルdef.rs"]
+mod 読み込んだ画像ファイルdef;
 #[path = "視点の操作def.rs"]
 mod 視点の操作def;
 #[path = "視線の光線def.rs"]
@@ -271,6 +275,7 @@ pub use 倍精度の幾何def::{倍精度の位置, 倍精度の向き, 倍精�
 pub use 再生の操作def::{再生の操作, 再生の選択肢の位置};
 pub use 再生の操作の表示def::{再生の局面, 再生の操作の表示, 再生の選択肢の名前, 再生の選択肢の説明, 再生の選択肢の項目, 押せない理由の文};
 pub use 再生の有無def::再生の有無;
+pub use 取り込む画像ファイルの読み込みresultdef::取り込む画像ファイルの読み込みResult;
 pub use 名乗りの行の文言と保存キーdef::名乗りの行の文言と保存キー;
 pub use 図の上の距離def::図の上の距離;
 pub use 図の上の距離の生成errordef::図の上の距離の生成Error;
@@ -307,6 +312,7 @@ pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
 pub use 編集の受け付けdef::編集の受け付け;
 pub use 編集モードの番号def::編集モードの番号;
 pub use 編集対象の見出しdef::編集対象の見出し;
+pub use 読み込んだ画像ファイルdef::読み込んだ画像ファイル;
 pub use 視点の操作def::{視点の向き, 視点の操作};
 pub use 視線の光線def::視線の光線;
 pub use 識別子を添えたファイルを映すパネルの変更def::識別子を添えたファイルを映すパネルの変更;
