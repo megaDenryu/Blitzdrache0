@@ -22,6 +22,8 @@ mod 控えた形の生成errordef;
 mod 控えた形の識別子の揃え;
 #[path = "属性の層の形/材質の割り当てdef.rs"]
 mod 材質の割り当てdef;
+#[path = "属性の層の形/材質の割り当てmapdef.rs"]
+mod 材質の割り当てmapdef;
 #[path = "属性の層の形/材質の層def.rs"]
 mod 材質の層def;
 #[path = "属性の層の形/材質の層の生成errordef.rs"]
@@ -36,6 +38,7 @@ pub use 属性の層def::属性の層;
 pub(crate) use 控えた形def::控えた形;
 pub use 控えた形の生成errordef::控えた形の生成Error;
 pub use 材質の割り当てdef::材質の割り当て;
+use 材質の割り当てmapdef::材質の割り当てMap;
 pub use 材質の層def::材質の層;
 pub use 材質の層の生成errordef::材質の層の生成Error;
 
