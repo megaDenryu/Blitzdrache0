@@ -8,8 +8,12 @@
 mod メッシュの要素の番号def;
 #[path = "位相つきのメッシュの形/メッシュの辺def.rs"]
 mod メッシュの辺def;
+#[path = "位相つきのメッシュの形/メッシュの辺listdef.rs"]
+mod メッシュの辺listdef;
 #[path = "位相つきのメッシュの形/メッシュの面def.rs"]
 mod メッシュの面def;
+#[path = "位相つきのメッシュの形/メッシュの面listdef.rs"]
+mod メッシュの面listdef;
 #[path = "位相つきのメッシュの形/メッシュの頂点def.rs"]
 mod メッシュの頂点def;
 #[path = "位相つきのメッシュの形/位相つきのメッシュdef.rs"]
@@ -63,6 +67,8 @@ mod 頂点の位置の計算errordef;
 #[path = "位相つきのメッシュの形/頂点の番号def.rs"]
 mod 頂点の番号def;
 
+use メッシュの辺listdef::メッシュの辺List;
+use メッシュの面listdef::メッシュの面List;
 use 出力の引き継ぎdef::出力の引き継ぎ;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
 

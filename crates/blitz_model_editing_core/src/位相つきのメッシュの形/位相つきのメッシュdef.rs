@@ -10,7 +10,7 @@ use blitz_math::{ローカル, 位置, 変位};
 
 use super::面の角から辺の計算::calc面の角から辺list;
 use super::頂点の位置の計算errordef::頂点の位置の計算Error;
-use super::{メッシュの辺, メッシュの面, メッシュの頂点, 属性Map, 辺の番号, 面の番号, 頂点の番号};
+use super::{メッシュの辺, メッシュの辺List, メッシュの面, メッシュの面List, メッシュの頂点, 属性Map, 辺の番号, 面の番号, 頂点の番号};
 use crate::属性::選択の属性;
 use crate::{属性の値List, 属性の鍵};
 
@@ -20,8 +20,8 @@ use crate::{属性の値List, 属性の鍵};
 #[derive(Debug, PartialEq)]
 pub struct 位相つきのメッシュ {
     頂点list: Vec<メッシュの頂点>,
-    面list: Arc<Vec<メッシュの面>>,
-    辺list: Arc<Vec<メッシュの辺>>,
+    面list: Arc<メッシュの面List>,
+    辺list: Arc<メッシュの辺List>,
     属性: Arc<属性Map>,
 }
 
@@ -33,8 +33,8 @@ impl 位相つきのメッシュ {
         let 辺list = calc面の角から辺list(&面list);
         Self {
             頂点list,
-            面list: Arc::new(面list),
-            辺list: Arc::new(辺list),
+            面list: Arc::new(メッシュの面List::from面list(面list)),
+            辺list: Arc::new(メッシュの辺List::from辺list(辺list)),
             属性: Arc::default(),
         }
     }
@@ -60,12 +60,12 @@ impl 位相つきのメッシュ {
 
     /// 面の列を返す。配列の添字が、このメッシュの中の面の番号である。
     pub fn 面list(&self) -> &[メッシュの面] {
-        &self.面list
+        self.面list.面list()
     }
 
     /// 辺の列を返す。面の角から決まり、同じ辺は初めて現れた1回だけを残して作るので、重複しない。配列の添字が、このメッシュの中の辺の番号である。
     pub fn 辺list(&self) -> &[メッシュの辺] {
-        &self.辺list
+        self.辺list.辺list()
     }
 
     /// 指定した番号の頂点を返す。前提: 番号がこのメッシュの頂点の列の範囲内にある(このメッシュの面の角か、`iter頂点の番号と頂点` から得た番号であれば満たす)。
@@ -75,12 +75,12 @@ impl 位相つきのメッシュ {
 
     /// 指定した番号の面を返す。前提: 番号がこのメッシュの面の列の範囲内にある(`iter面の番号と面` から得た番号であれば満たす)。
     pub fn 面(&self, 番号: 面の番号) -> &メッシュの面 {
-        &self.面list[番号.添字()]
+        &self.面list()[番号.添字()]
     }
 
     /// 指定した番号の辺を返す。前提: 番号がこのメッシュの辺の列の範囲内にある(`iter辺の番号と辺` から得た番号であれば満たす)。
     pub fn 辺(&self, 番号: 辺の番号) -> &メッシュの辺 {
-        &self.辺list[番号.添字()]
+        &self.辺list()[番号.添字()]
     }
 
     /// 属性Mapへの参照を返す。属性の値の列・鍵の順の全一覧・選択は、返した属性Mapから読む。
@@ -100,7 +100,7 @@ impl 位相つきのメッシュ {
         assert!(値.長さ() == self.calc要素の数(鍵.領域()), "属性の値の列の長さは、領域の要素の数に等しい不変条件が破れている: {鍵:?}");
         assert!(値.鍵に合う種類か(&鍵), "属性の値の列の種類は、鍵の名前と領域に合う不変条件が破れている: {鍵:?}");
         Self {
-            属性: Arc::new(Arc::unwrap_or_clone(self.属性).with置いた(鍵, 値)),
+            属性: Arc::new(self.属性.with置いた(鍵, 値)),
             ..self
         }
     }
