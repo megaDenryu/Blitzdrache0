@@ -51,7 +51,7 @@ impl 筆の輪の控え {
         let Some((形, 入力)) = 輪を計算した入力::find形とその入力(読む) else {
             return self.空にする();
         };
-        if self.入力.as_ref() == Some(&入力) {
+        if 見せる位置.合っているか(&形) && self.入力.as_ref() == Some(&入力) {
             return false;
         }
         self.set入力を控えて輪を光線の当たりへ(入力, &形, 読む, 見せる位置)

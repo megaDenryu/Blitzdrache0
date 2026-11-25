@@ -11,7 +11,7 @@ use blitz_model_editing_core::{層の状態, 操作の層の中身};
 use sengen_egui::{二次元の視点, 図形};
 
 use super::UVのパネル;
-use super::uvの図形::{囲んでいる矩形の図形, 目盛りと四角形の図形list, 面の図形list};
+use super::uvの図形::{囲んでいる矩形の図形, 目盛りと四角形の図形list};
 use super::uvの選び方def::UVの選び方;
 use super::左ボタンのドラッグの途中def::左ボタンのドラッグの途中;
 use super::映しているuvの層def::映しているUVの層;
@@ -88,12 +88,19 @@ impl 本体の材料 {
             return Self::案内(uvを読めないときの案内(ファイル.層の状態(選択.選んだ層().層())));
         };
         let ドラッグ = 選択.ドラッグ();
-        let 見せるuvの層 = match ドラッグ.and_then(左ボタンのドラッグの途中::find仮の移動) {
-            Some((面の角set, 移動量)) => uvの層.with仮に動かした(面の角set, 移動量),
-            None => uvの層,
-        };
         let mut 図形list = 目盛りと四角形の図形list();
-        図形list.extend(面の図形list(&見せるuvの層, 選択.面の角set()));
+        if let Some((番号set, 移動量)) = ドラッグ.and_then(左ボタンのドラッグの途中::find仮の移動) {
+            let 仮の層 = uvの層.with仮に動かした(番号set, 移動量);
+            let 選んだ位置 = 仮の層.iter_uvを置いた面の角().filter(|角| 番号set.contains(&角.面の角())).map(|角| 角.位置());
+            let 数 = 仮の層.面の角の数();
+            図形list.extend(super::uvの図形::面の図形list(
+                super::uvの重なりの除去::iter重なりを除いた線分(仮の層.iter面の線分(), 数),
+                super::uvの重なりの除去::iter重なりを除いた位置(仮の層.iter_uvを置いた面の角().map(|角| 角.位置()), 数),
+                super::uvの重なりの除去::iter重なりを除いた位置(選んだ位置, 番号set.len()),
+            ));
+        } else if let (Some(控え), Some(選んだ位置)) = (&選択.控え, &選択.選んだ位置) {
+            図形list.extend(控え.calc図形list(&選んだ位置.0));
+        }
         図形list.extend(ドラッグ.and_then(左ボタンのドラッグの途中::find囲んでいる矩形).map(囲んでいる矩形の図形));
         Self::欄 {
             図形list, 視点: パネル.視点.欄へ渡す視点()

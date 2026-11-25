@@ -5,10 +5,13 @@
 
 #[path = "選んだuvの層と面の角の選択def/左ボタンを離した結果の計算.rs"]
 mod 左ボタンを離した結果の計算;
+#[path = "選んだuvの層と面の角の選択def/描く位置を揃える.rs"]
+mod 描く位置を揃える;
 
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
+use super::uvの層の控えdef::{UVの層の控え, 選んだUVの位置list};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::面の角の識別子;
 use sengen_egui::欄の上の位置;
@@ -23,6 +26,8 @@ use crate::選んだ層def::選んだ層;
 /// 選んだUVの層と面の角の選択とは、UV のパネルが選んでいる UV の層と、その層で選んだ面の角の識別子の集合と、欄で左ボタンを押してから離すまでのドラッグの途中(押していなければ無い)の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 選んだUVの層と面の角の選択 {
+    pub(super) 控え: Option<Arc<UVの層の控え>>,
+    pub(super) 選んだ位置: Option<Arc<選んだUVの位置list>>,
     選んだ層: 選んだ層,
     面の角set: Arc<共有される面の角の識別子Set>, // 選んだ層の面の角の識別子
     ドラッグ: Option<左ボタンのドラッグの途中>,  // 欄で左ボタンを押してから離すまでだけ有る
@@ -35,6 +40,8 @@ impl 選んだUVの層と面の角の選択 {
     /// 層を選んだばかりの、面の角を選んでいない、ドラッグしていない値。
     pub(crate) fn from選んだ層(選んだ層: 選んだ層) -> Self {
         Self {
+            控え: None,
+            選んだ位置: None,
             選んだ層,
             面の角set: Arc::default(),
             ドラッグ: None,
@@ -65,9 +72,7 @@ impl 選んだUVの層と面の角の選択 {
     #[must_use]
     pub(crate) fn withドラッグ(&self, ドラッグ: 左ボタンのドラッグの途中) -> Self {
         Self {
-            選んだ層: self.選んだ層,
-            面の角set: Arc::clone(&self.面の角set),
-            ドラッグ: Some(ドラッグ),
+            ドラッグ: Some(ドラッグ), ..self.clone()
         }
     }
 
@@ -75,26 +80,23 @@ impl 選んだUVの層と面の角の選択 {
     #[must_use]
     pub(crate) fn withドラッグの今の位置(&self, 位置: 欄の上の位置) -> Self {
         Self {
-            選んだ層: self.選んだ層,
-            面の角set: Arc::clone(&self.面の角set),
             ドラッグ: self.ドラッグ.as_ref().map(|ドラッグ| ドラッグ.with今の位置(位置)),
+            ..self.clone()
         }
     }
 
     /// ドラッグの途中の値を捨てた値。選んだ面の角は変えない。
     #[must_use]
     pub(crate) fn withドラッグを取りやめた(&self) -> Self {
-        Self {
-            選んだ層: self.選んだ層,
-            面の角set: Arc::clone(&self.面の角set),
-            ドラッグ: None,
-        }
+        Self { ドラッグ: None, ..self.clone() }
     }
 
     /// 拾う範囲で面の角を拾い、選んだ面の角を置き換えた値。ドラッグの途中の状態は変えない。
     #[must_use]
     pub(crate) fn with拾った面の角(&self, 範囲: 拾う範囲, 選び方: UVの選び方, 拾える層: &拾えるUVの層<'_>) -> Self {
         Self {
+            控え: self.控え.clone(),
+            選んだ位置: None,
             選んだ層: self.選んだ層,
             面の角set: Arc::new(共有される面の角の識別子Set::new(拾える層.calc選んだ面の角set(範囲, 選び方))),
             ドラッグ: self.ドラッグ.clone(),

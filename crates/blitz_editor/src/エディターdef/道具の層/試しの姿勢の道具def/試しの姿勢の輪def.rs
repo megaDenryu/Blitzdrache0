@@ -5,7 +5,7 @@
 
 use blitz_editor_view::{ギズモの操作Kind, 倍精度の位置};
 use blitz_math::ワールド;
-use blitz_model_editing_view::{toモデルのワールド位置, シーンビューで扱う形, 仮の試しの姿勢, 見せる骨の根と先};
+use blitz_model_editing_view::{toモデルのワールド位置, シーンビューで扱う形, 仮の試しの姿勢, 見せる骨の根と先, 試しの姿勢の世代番号};
 
 use super::super::{ギズモの線を置くときに借りるもの, 軸ごとの取っ手, 道具が借りるもの};
 use super::回す骨def::{回す骨, 軸まわりの回転};
@@ -15,6 +15,7 @@ use super::輪のドラッグdef::輪のドラッグ;
 #[derive(Default)]
 pub(super) struct 試しの姿勢の輪 {
     ドラッグ: Option<輪のドラッグ>,
+    次の世代番号: 試しの姿勢の世代番号,
 }
 
 impl 試しの姿勢の輪 {
@@ -58,7 +59,7 @@ impl 試しの姿勢の輪 {
     /// 描く前に、つかんでいれば仮の姿勢を今の角度に揃える。線を置く前に呼ぶ。
     pub(super) fn 仮の姿勢を揃える(&mut self) {
         if let Some(ドラッグ) = self.ドラッグ.as_mut() {
-            ドラッグ.仮の姿勢を揃える();
+            ドラッグ.仮の姿勢を揃える(&mut self.次の世代番号);
         }
     }
 

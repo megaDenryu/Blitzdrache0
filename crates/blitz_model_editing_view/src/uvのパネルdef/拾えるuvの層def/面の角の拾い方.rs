@@ -23,10 +23,10 @@ impl 拾えるUVの層<'_> {
             (拾う範囲::点(点), UVの選び方::島) => self
                 .find近い面の角(点)
                 .or_else(|| self.find点を含む面の最初の角(点))
-                .map(|拾った| self.uvの層.calc島の面の角set(&BTreeSet::from([拾った])))
+                .map(|拾った| self.控え.calc島の面の角set(&self.uvの層, &BTreeSet::from([拾った])))
                 .unwrap_or_default(),
             (拾う範囲::矩形(矩形), UVの選び方::面の角) => self.calc矩形の中の面の角set(矩形),
-            (拾う範囲::矩形(矩形), UVの選び方::島) => self.uvの層.calc島の面の角set(&self.calc矩形の中の面の角set(矩形)),
+            (拾う範囲::矩形(矩形), UVの選び方::島) => self.控え.calc島の面の角set(&self.uvの層, &self.calc矩形の中の面の角set(矩形)),
         };
         self.uvの層.to面の角の識別子set(&選んだ番号set)
     }

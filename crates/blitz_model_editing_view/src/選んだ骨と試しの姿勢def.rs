@@ -22,6 +22,14 @@ impl M不変Data for 選んだ骨と試しの姿勢 {}
 impl MValueObject for 選んだ骨と試しの姿勢 {}
 
 impl 選んだ骨と試しの姿勢 {
+    /// 映すモデルを替えるときに選択と姿勢を外し、以前の姿勢の控えを失効させる。
+    pub(crate) fn with映すファイルを替えた(&self) -> Self {
+        Self {
+            世代番号: self.世代番号.次(),
+            ..Self::default()
+        }
+    }
+
     /// 選んでいる骨。選んでいなければ無い。
     pub fn 選んだ骨(&self) -> Option<選んだ骨> {
         self.選び

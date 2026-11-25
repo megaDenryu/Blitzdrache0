@@ -2,10 +2,10 @@
 //! 選んだ面は、縁を成す辺を強調の色にする(`辺の線のlist`)だけでは、辺を選んだときと見分けられない。面の中にも縁を縮めた線を描き、面を選んだことを示す。面の角の位置は見せる頂点の位置である。
 //! 面を色で塗る強調は作らない。重ね描きの三角形が1フレームの容量を持つためである(`_doc/設計/モデル編集の道具の第2段/任務2aの設計.md` の見込む変更3)。
 
-use blitz_design::MEntity;
 use blitz_math::{ワールド, 位置};
-use blitz_model_editing_core::{メッシュの面, 選んだ要素};
+use blitz_model_editing_core::{メッシュの面, 面の番号};
 use blitz_render::重ね描きの頂点;
+use std::collections::BTreeSet;
 
 use super::モデルの色::選択の強調の色;
 use super::線の頂点::to線の頂点;
@@ -19,11 +19,11 @@ use crate::見せる位置つきのメッシュdef::見せる位置つきのメ�
 const 縁を面の中心へ寄せる割合: f32 = 0.3;
 
 /// 選んだ面の内側の線のlist。選択が面でなければ空である。
-pub(super) fn calc選んだ面の内側の線list(見せる位置: &見せる位置つきのメッシュ<'_>, 選択: Option<&選んだ要素>) -> Vec<[重ね描きの頂点; 2]> {
-    let Some(選んだ要素::面(識別子set)) = 選択 else {
+pub(super) fn calc選んだ面の内側の線list(見せる位置: &見せる位置つきのメッシュ<'_>, 選択: Option<&BTreeSet<面の番号>>) -> Vec<[重ね描きの頂点; 2]> {
+    let Some(番号set) = 選択 else {
         return Vec::new();
     };
-    見せる位置.メッシュ().面list().iter().filter(|面| 識別子set.contains(面.識別子())).flat_map(|面| calc面の内側の線list(見せる位置, 面)).collect()
+    番号set.iter().flat_map(|番号| calc面の内側の線list(見せる位置, 見せる位置.メッシュ().面(*番号))).collect()
 }
 
 // 面の角をモデルの配置で写し、面の中心へ寄せて、隣り合う角どうしを結んだ線。

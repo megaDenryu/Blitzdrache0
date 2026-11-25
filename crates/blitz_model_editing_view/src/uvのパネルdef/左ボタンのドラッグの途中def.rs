@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子と更新番号;
-use blitz_model_editing_core::{UVの移動量, 面の角の識別子};
+use blitz_model_editing_core::{UVの移動量, 面の角の番号, 面の角の識別子};
 use sengen_egui::{図の矩形, 欄の上の位置};
 
 use super::uvを動かしている途中def::UVを動かしている途中;
@@ -38,7 +38,7 @@ impl 左ボタンのドラッグの途中 {
     /// 左ボタンを押した位置から作る。押した点から拾う半径の中で一番近い、UV を置いた面の角が選んだ面の角なら、動かしている途中にし、そうでなければ囲んでいる途中にする。
     pub(crate) fn from押した位置(位置: 欄の上の位置, 拾える層: &拾えるUVの層<'_>, 選んだ面の角set: &BTreeSet<面の角の識別子>) -> Self {
         match 拾える層.find押した点で動かす面の角set(位置.図の点(), 選んだ面の角set) {
-            Some(面の角set) => Self::UVを動かす(UVを動かしている途中::from面の角setと押した位置(面の角set, 位置, 拾える層.ファイルの識別子と更新番号())),
+            Some((面の角set, 番号set)) => Self::UVを動かす(UVを動かしている途中::from面の角setと押した位置(面の角set, 番号set, 位置, 拾える層.ファイルの識別子と更新番号())),
             None => Self::from囲み始めた位置(位置),
         }
     }
@@ -77,9 +77,9 @@ impl 左ボタンのドラッグの途中 {
     }
 
     /// UV を動かしている途中の、動かす面の角と仮の移動量。平面図を仮の位置で描くために読む。囲んでいる途中か、移動量を求められなければ無い。
-    pub(crate) fn find仮の移動(&self) -> Option<(&BTreeSet<面の角の識別子>, UVの移動量)> {
+    pub(crate) fn find仮の移動(&self) -> Option<(&BTreeSet<面の角の番号>, UVの移動量)> {
         match self {
-            Self::UVを動かす(途中) => 途中.calc移動量().map(|移動量| (途中.面の角set(), 移動量)),
+            Self::UVを動かす(途中) => 途中.calc移動量().filter(|量| !量.零か()).map(|移動量| (途中.番号set(), 移動量)),
             Self::囲む(_) => None,
         }
     }

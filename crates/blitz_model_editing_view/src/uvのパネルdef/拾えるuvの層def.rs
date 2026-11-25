@@ -5,7 +5,9 @@
 #[path = "拾えるuvの層def/面の角の拾い方.rs"]
 mod 面の角の拾い方;
 
+use super::uvの層の控えdef::UVの層の控え;
 use std::collections::BTreeSet;
+use std::sync::Arc;
 
 use blitz_editor_core::開いている編集ファイルの識別子と更新番号;
 use blitz_editor_view::図の上の距離;
@@ -19,14 +21,16 @@ use crate::選んだ層def::選んだ層;
 /// 拾えるUVの層とは、選んだ UV の層の今の結果と、面の角を拾う半径(UV の長さ)の組のことである。UV の層の UV を読めて、視点が決まっているときだけ作れる。
 pub(crate) struct 拾えるUVの層<'開いているファイルの管理> {
     uvの層: 映しているUVの層<'開いているファイルの管理>,
+    控え: Arc<UVの層の控え>,
     拾う半径: 図の上の距離,
 }
 
 impl<'開いているファイルの管理> 拾えるUVの層<'開いているファイルの管理> {
     /// 映しているファイルの選んだ UV の層の今の結果と、拾う半径から作る。UV の層の UV を読めないか、拾う半径が決まっていなければ(視点がまだ決まっていない)無い。
-    pub(crate) fn find(ファイル: &映しているファイル<'開いているファイルの管理>, 選び: 選んだ層, 拾う半径: Option<図の上の距離>) -> Option<Self> {
+    pub(super) fn find(ファイル: &映しているファイル<'開いているファイルの管理>, 選び: 選んだ層, 拾う半径: Option<図の上の距離>, 控え: Arc<UVの層の控え>) -> Option<Self> {
         Some(Self {
             uvの層: 映しているUVの層::find(ファイル, 選び)?,
+            控え,
             拾う半径: 拾う半径?,
         })
     }
@@ -37,13 +41,13 @@ impl<'開いているファイルの管理> 拾えるUVの層<'開いている�
     }
 
     /// 押した点から拾う半径の中で一番近い、UV を置いた面の角が、選んだ面の角に入っていれば、動かす面の角の集合(選んだ面の角のうち、このメッシュにあり UV を置いた面の角)。一番近い面の角を選んでいないか、近い面の角が無ければ無い。
-    pub(crate) fn find押した点で動かす面の角set(&self, 点: 図の点, 選んだ面の角set: &BTreeSet<面の角の識別子>) -> Option<BTreeSet<面の角の識別子>> {
+    pub(crate) fn find押した点で動かす面の角set(&self, 点: 図の点, 選んだ面の角set: &BTreeSet<面の角の識別子>) -> Option<(BTreeSet<面の角の識別子>, BTreeSet<面の角の番号>)> {
         let 押した面の角 = self.find近い面の角(点)?;
         let 選んだ番号set = self.uvの層.to面の角の番号set(選んだ面の角set);
         if !選んだ番号set.contains(&押した面の角) {
             return None;
         }
         let 動かす番号set: BTreeSet<面の角の番号> = self.uvの層.iter_uvを置いた面の角().map(|角| 角.面の角()).filter(|面の角| 選んだ番号set.contains(面の角)).collect();
-        Some(self.uvの層.to面の角の識別子set(&動かす番号set))
+        Some((self.uvの層.to面の角の識別子set(&動かす番号set), 動かす番号set))
     }
 }

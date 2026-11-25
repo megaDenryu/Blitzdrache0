@@ -19,6 +19,8 @@ mod uvの図の座標;
 mod uvの図の視点def;
 #[path = "uvのパネルdef/uvの図形.rs"]
 mod uvの図形;
+#[path = "uvのパネルdef/uvの層の控えdef.rs"]
+mod uvの層の控えdef;
 #[path = "uvのパネルdef/uvの線分def.rs"]
 mod uvの線分def;
 #[path = "uvのパネルdef/uvの選び方def.rs"]
@@ -90,8 +92,9 @@ impl UVのパネル {
         if !uvの層を選んでいるか(ファイル, 選択.選んだ層()) {
             return self.with選んだ層を外した値();
         }
+        let 選択 = 選択.withファイルの控え(ファイル);
         if 選択.ドラッグ().is_none_or(|ドラッグ| ドラッグ.続けられるか(ファイル.識別子と更新番号())) {
-            return self.clone();
+            return self.with選択(Some(選択));
         }
         self.with選択(Some(選択.withドラッグを取りやめた()))
     }
