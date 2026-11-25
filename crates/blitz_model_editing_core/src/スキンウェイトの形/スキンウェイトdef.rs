@@ -20,26 +20,27 @@ impl スキンウェイト {
     const 落とす重みの下限: f32 = 1e-3; // 和をそろえた後にこれより小さい重みの組は落とす。自動付けの 1/d⁴ で、疎な組が骨の本数分すべて埋まった密なデータになるのを防ぐ
 
     /// 和をそろえる前の組の列の和を1にそろえて、スキンウェイトを作る。そろえた後の重みが 1e-3 より小さい組を落とし、残りでそろえ直す。骨が重なるか、重みが全部0か、落とした後に組が残らなければ断る。重みは 0 以上の有限の実数で、1 を超えてよい。
+    /// 受け取った組の列は、その場で並べ替えて絞る(別の列を作らない)。
     pub fn try_from組listの和をそろえて(mut 組list: Vec<和をそろえる前の骨の重みの組>) -> Result<Self, スキンウェイトの生成Error> {
         組list.sort_by_key(和をそろえる前の骨の重みの組::骨);
-        check骨の重なり(&組list.iter().map(|組| 組.骨()).collect::<Vec<_>>())?;
+        check骨の重なり(組list.iter().map(|組| 組.骨()))?;
         let 和 = calc重みの和(組list.iter().map(|組| 組.重み().値()));
         if 和 <= 0.0 {
             return Err(スキンウェイトの生成Error::全部の重みが0);
         }
-        let 残す組list: Vec<和をそろえる前の骨の重みの組> = 組list.into_iter().filter(|組| 組.重み().値() / 和 >= Self::落とす重みの下限).collect();
-        let 残りの和 = calc重みの和(残す組list.iter().map(|組| 組.重み().値()));
-        if 残す組list.is_empty() || 残りの和 <= 0.0 {
+        組list.retain(|組| 組.重み().値() / 和 >= Self::落とす重みの下限);
+        let 残りの和 = calc重みの和(組list.iter().map(|組| 組.重み().値()));
+        if 組list.is_empty() || 残りの和 <= 0.0 {
             return Err(スキンウェイトの生成Error::全部の重みが0);
         }
-        let 組list = 残す組list.into_iter().map(|組| 骨の重みの組::from骨と重み(組.骨(), スキンの重み::from範囲の中の実数(組.重み().値() / 残りの和))).collect();
+        let 組list = 組list.into_iter().map(|組| 骨の重みの組::from骨と重み(組.骨(), スキンの重み::from範囲の中の実数(組.重み().値() / 残りの和))).collect();
         Ok(Self { 組list })
     }
 
     /// 和が1の組の列を、値を変えずに確かめて、スキンウェイトを作る。骨が重なるか、0 の重みの組があるか、和が 1 ± 1e-5 の外なら断る。組は骨の順に並べ直す。
     pub fn try_from和が1の組list(mut 組list: Vec<骨の重みの組>) -> Result<Self, スキンウェイトの生成Error> {
         組list.sort_by_key(骨の重みの組::骨);
-        check骨の重なり(&組list.iter().map(|組| 組.骨()).collect::<Vec<_>>())?;
+        check骨の重なり(組list.iter().map(|組| 組.骨()))?;
         if let Some(組) = 組list.iter().find(|組| 組.重み().値() <= 0.0) {
             return Err(スキンウェイトの生成Error::重みが0の組がある { 骨: 組.骨() });
         }
@@ -109,12 +110,16 @@ fn calc和を許容誤差の範囲内へ戻した組list(組list: Vec<骨の重�
     組list.into_iter().map(|組| 骨の重みの組::from骨と重み(組.骨(), スキンの重み::from範囲の中の実数((組.重み().値() / 和).min(1.0)))).collect()
 }
 
-// 骨の順に並べた骨の列で、同じ骨が2回現れないことを確かめる。
-fn check骨の重なり(並べた骨list: &[骨の識別子]) -> Result<(), スキンウェイトの生成Error> {
-    match 並べた骨list.windows(2).find(|隣り合う骨| 隣り合う骨[0] == 隣り合う骨[1]) {
-        Some(隣り合う骨) => Err(スキンウェイトの生成Error::骨が重なっている { 骨: 隣り合う骨[0] }),
-        None => Ok(()),
+// 骨の順に並べた骨の列で、同じ骨が2回現れないことを確かめる。列を作らず、前の骨だけを覚えて隣り合う骨を比べる。
+fn check骨の重なり(並べた骨list: impl Iterator<Item = 骨の識別子>) -> Result<(), スキンウェイトの生成Error> {
+    let mut 前の骨: Option<骨の識別子> = None;
+    for 骨 in 並べた骨list {
+        if 前の骨 == Some(骨) {
+            return Err(スキンウェイトの生成Error::骨が重なっている { 骨 });
+        }
+        前の骨 = Some(骨);
     }
+    Ok(())
 }
 
 // 重みの和。和をそろえる前の組の列にも、そろえた後の組の列にも使う。

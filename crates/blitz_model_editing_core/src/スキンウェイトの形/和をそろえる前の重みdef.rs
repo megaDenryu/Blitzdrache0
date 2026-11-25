@@ -33,4 +33,9 @@ impl 和をそろえる前の重み {
     pub fn 値(&self) -> f32 {
         self.0
     }
+
+    // 2つの重みの和。和が有限でなくなれば断る。同じ骨の重みを足し込む計算が使う。
+    pub(crate) fn try_calc和(&self, 他: Self) -> Result<Self, 和をそろえる前の重みの生成Error> {
+        Self::try_from実数(self.0 + 他.0)
+    }
 }
