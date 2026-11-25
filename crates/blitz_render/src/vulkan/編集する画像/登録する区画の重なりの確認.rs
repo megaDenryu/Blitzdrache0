@@ -24,7 +24,7 @@ struct 横に並んでいる区画 {
 }
 
 /// 前提: どの区画も画像の内側にある。重なる2つの区画があれば、最初に見つけた組を断る。
-pub(super) fn try_重ならないことを確かめる(区画list: &[編集する画像の区画<'_>]) -> Result<(), 編集する画像の書き換えError> {
+pub(super) fn try_重ならないことを確かめる(区画list: &[編集する画像の区画]) -> Result<(), 編集する画像の書き換えError> {
     let mut 端list: Vec<(u64, 区画の縦の端, usize)> = Vec::with_capacity(区画list.len() * 2);
     for (並び順, 区画) in 区画list.iter().enumerate() {
         let 上端 = u64::from(区画.位置().縦());
