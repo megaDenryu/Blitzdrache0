@@ -192,6 +192,8 @@ mod 編集ファイルを開くerrordef;
 mod 自動で書き戻すファイルdef;
 #[path = "自動保存errordef.rs"]
 mod 自動保存errordef;
+#[path = "自動保存errorlistdef.rs"]
+mod 自動保存errorlistdef;
 #[path = "自動保存のファイルdef.rs"]
 mod 自動保存のファイルdef;
 #[path = "自動保存のファイルと失敗の通知状態def.rs"]
@@ -312,6 +314,7 @@ pub use 編集ファイルの更新番号def::編集ファイルの更新番号;
 pub use 編集ファイルを開くerrordef::編集ファイルを開くError;
 pub use 自動で書き戻すファイルdef::自動で書き戻すファイル;
 pub use 自動保存errordef::自動保存Error;
+pub use 自動保存errorlistdef::自動保存ErrorList;
 pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
 pub use 自動保存の復旧def::自動保存の復旧;

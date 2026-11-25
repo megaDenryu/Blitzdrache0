@@ -7,7 +7,7 @@ use std::time::Instant;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{お知らせ, エディターの画面};
-use blitz_editor_web_core::自動保存Error;
+use blitz_editor_web_core::自動保存ErrorList;
 
 use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::再描画の予定def::再描画の予定;
@@ -25,9 +25,9 @@ impl M不変Data for お知らせ欄へ出す知らせ {}
 impl MValueObject for お知らせ欄へ出す知らせ {}
 
 impl お知らせ欄へ出す知らせ {
-    /// 自動保存のファイルを書けなかったか消せなかったことを知らせる命令。失敗が無ければ None を返す。編集は止めない。
-    pub(crate) fn from自動保存の失敗(失敗: Option<自動保存Error>) -> Option<Self> {
-        失敗.map(|失敗| Self::失敗を知らせる(お知らせ欄へ出す失敗::new(&失敗.失敗した操作の文(), 失敗.説明())))
+    /// 自動保存のファイルを書けなかったか消せなかったことを、1件ずつ起きた順に知らせる命令の並び。失敗が無ければ空を返す。編集は止めない。
+    pub(crate) fn from自動保存の失敗(失敗: 自動保存ErrorList) -> Vec<Self> {
+        失敗.iter失敗().map(|失敗| Self::失敗を知らせる(お知らせ欄へ出す失敗::from自動保存の失敗(失敗))).collect()
     }
 
     /// この命令を画面のお知らせ欄へ当てる。描画は求めない。再描画の予定を持たない呼び手は、描画を別の経路で求める。道具の層は、描画を道具の操作の結果(`道具の操作Result`)で求めるため、これを呼ぶ。再描画の予定を持つ呼び手は、お知らせ欄だけを書いて再描画を求め忘れないよう、`画面のお知らせ欄へ当てて再描画を求める` を呼ぶ。
