@@ -9,7 +9,8 @@ use sengen_egui::二次元の描画の欄の出来事;
 
 use super::uvの選び方def::UVの選び方;
 use super::拾えるuvの層def::拾えるUVの層;
-use super::{UVのパネル, uvの層を選んでいるか};
+use super::UVのパネル;
+use super::映しているファイルのuvの層の選びdef::映しているファイルのUVの層の選び;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;
 
@@ -53,7 +54,7 @@ impl UVのパネルの変更 {
                 パネル.with映すファイル(*識別子)
             }
             Self::映すファイルを選んだ(_) => パネル.clone(),
-            Self::層を選んだ(選んだ層) if ファイル.is_some_and(|ファイル| uvの層を選んでいるか(ファイル, *選んだ層)) => パネル.with選んだ層(*選んだ層),
+            Self::層を選んだ(選んだ層) if ファイル.is_some_and(|ファイル| 映しているファイルのUVの層の選び::find(ファイル, *選んだ層).is_some()) => パネル.with選んだ層(*選んだ層),
             Self::層を選んだ(_) => パネル.clone(),
             Self::層の選びを外した => パネル.with選んだ層を外した値(),
             Self::選び方を選んだ(選び方) => パネル.with選び方(*選び方),

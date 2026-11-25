@@ -49,8 +49,13 @@ impl 属性の値List {
 
     /// UV の列を、面の角の並び順で参照する。値の種類が UV でなければ `None` を返す。
     pub fn uvlist(&self) -> Option<&[面の角のUV]> {
+        self.共有しているuvlist().map(|列| 列.uvlist())
+    }
+
+    /// UV の列を、複製せずに共有して持つための `Arc` を借りて返す。値の種類が UV でなければ `None` を返す。
+    pub fn 共有しているuvlist(&self) -> Option<&Arc<面の角のUVList>> {
         match self {
-            Self::UV(列) => Some(列.uvlist()),
+            Self::UV(列) => Some(列),
             Self::真偽(_) | Self::スキンウェイト(_) => None,
         }
     }
