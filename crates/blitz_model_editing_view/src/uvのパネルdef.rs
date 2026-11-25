@@ -27,6 +27,8 @@ mod uvの線分def;
 mod uvの選び方def;
 #[path = "uvのパネルdef/uvの重なりの除去.rs"]
 mod uvの重なりの除去;
+#[path = "uvのパネルdef/動かす面の角def.rs"]
+mod 動かす面の角def;
 #[path = "uvのパネルdef/uvを動かしている途中def.rs"]
 mod uvを動かしている途中def;
 #[path = "uvのパネルdef/uvを置いた面の角def.rs"]

@@ -1,33 +1,41 @@
-//! 選んだ層の線と点、面の角の選択から強調する位置を揃える。
-use super::選んだUVの層と面の角の選択;
-use crate::uvのパネルdef::uvの層の控えdef::{UVの層の控え, 選んだUVの位置list};
-use crate::uvのパネルdef::uvの重なりの除去::iter重なりを除いた位置;
-use crate::uvのパネルdef::映しているuvの層def::映しているUVの層;
+//! 同じ版の同じ層では描画用の点と線を共有する。
+use super::{UVの層の表示, 選んだUVの層と面の角の選択};
+use super::super::uvの層の控えdef::{UVの層の控え, 選んだUVの位置list};
+use super::super::uvの重なりの除去::iter重なりを除いた位置;
 use crate::映しているファイルdef::映しているファイル;
-use std::sync::Arc;
+use blitz_model_editing_core::面の角の識別子;
+use std::{collections::BTreeSet, sync::Arc};
+
+impl UVの層の表示 {
+    pub(super) fn from控え(控え: Arc<UVの層の控え>, 選択: &BTreeSet<面の角の識別子>) -> Self {
+        let 位置 = if 選択.is_empty() { Vec::new() } else {
+            iter重なりを除いた位置(控え.元の層().iter選んだ面の角(選択).map(|角| 角.位置()), 選択.len()).collect()
+        };
+        Self::取得済み { 控え, 選んだ位置: Arc::new(選んだUVの位置list::new(位置)) }
+    }
+}
 
 impl 選んだUVの層と面の角の選択 {
-    /// ファイルの更新時は線と点も作り直す。面の角の選び替えでは強調する点だけを作り直す。
+    pub(in super::super) fn find控え(&self) -> Option<&Arc<UVの層の控え>> {
+        match &self.表示 { UVの層の表示::未取得(_) => None, UVの層の表示::取得済み { 控え, .. } => Some(控え) }
+    }
+
+    pub(in super::super) fn find図形list(&self, 移動: Option<super::super::動かす面の角def::UVの仮の移動<'_>>) -> Option<Vec<sengen_egui::図形>> {
+        match &self.表示 {
+            UVの層の表示::未取得(_) => None,
+            UVの層の表示::取得済み { 控え, 選んだ位置 } => Some(match 移動 {
+                Some(移動) => 控え.calc仮の移動の図形list(移動),
+                None => 控え.calc図形list(選んだ位置.位置list()),
+            }),
+        }
+    }
+
     pub(in super::super) fn withファイルの控え(&self, ファイル: &映しているファイル<'_>) -> Self {
-        let 同じ層 = self.控え.as_ref().filter(|控え| 控え.ファイル == ファイル.識別子と更新番号());
-        if 同じ層.is_some() && self.選んだ位置.is_some() {
+        let 選び = self.選んだ層();
+        if self.find控え().is_some_and(|控え| 控え.ファイル() == ファイル.識別子と更新番号() && 選び.映しているファイルで有効か(ファイル)) {
             return self.clone();
         }
-        let Some(層) = 映しているUVの層::find(ファイル, self.選んだ層) else {
-            return Self {
-                控え: None, 選んだ位置: None, ..self.clone()
-            };
-        };
-        let 控え = 同じ層.cloned().unwrap_or_else(|| Arc::new(UVの層の控え::from層(self.選んだ層.層(), &層)));
-        let 選んだ位置 = if self.面の角set().is_empty() {
-            Vec::new()
-        } else {
-            iter重なりを除いた位置(層.iter選んだ面の角(self.面の角set()).map(|角| 角.位置()), self.選んだ面の角の数()).collect()
-        };
-        Self {
-            控え: Some(控え),
-            選んだ位置: Some(Arc::new(選んだUVの位置list(選んだ位置))),
-            ..self.clone()
-        }
+        let 表示 = UVの層の控え::find(ファイル, 選び).map_or(UVの層の表示::未取得(選び), |控え| UVの層の表示::from控え(Arc::new(控え), self.面の角set()));
+        Self { 表示, ..self.clone() }
     }
 }

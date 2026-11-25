@@ -9,17 +9,11 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子と更新番号;
 use blitz_math::try_to単精度の無次元量;
-use blitz_model_editing_core::{UVの移動量, 面の角の番号, 面の角の識別子};
+use blitz_model_editing_core::{UVの移動量, 面の角の識別子};
 use sengen_egui::欄の上の位置;
 
 use super::ドラッグの区間def::ドラッグの区間;
-#[derive(Debug, PartialEq)]
-struct 動かす面の角 {
-    識別子set: BTreeSet<面の角の識別子>,
-    番号set: BTreeSet<面の角の番号>,
-}
-
-impl blitz_design::M共有される不変Data for 動かす面の角 {}
+use super::動かす面の角def::{動かす面の角, UVの仮の移動};
 
 /// UVを動かしている途中とは、UV のパネルの欄で、選んだ面の角の上を左ボタンで押してから離すまでの、動かす面の角の識別子の集合と、ドラッグの区間と、押したときのファイルの識別子と更新番号の組のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -34,11 +28,11 @@ impl MValueObject for UVを動かしている途中 {}
 
 impl UVを動かしている途中 {
     /// 動かす面の角の集合と、左ボタンを押した位置と、押したときのファイルの識別子と更新番号から作る。今の位置は押した位置である。
-    pub(crate) fn from面の角setと押した位置(
-        面の角set: BTreeSet<面の角の識別子>, 番号set: BTreeSet<面の角の番号>, 押した位置: 欄の上の位置, 押したときのファイル: 開いている編集ファイルの識別子と更新番号
+    pub(super) fn from面の角と押した位置(
+        面の角: 動かす面の角, 押した位置: 欄の上の位置, 押したときのファイル: 開いている編集ファイルの識別子と更新番号
     ) -> Self {
         Self {
-            面の角: Arc::new(動かす面の角 { 識別子set: 面の角set, 番号set }),
+            面の角: Arc::new(面の角),
             区間: ドラッグの区間::from押した位置(押した位置),
             押したときのファイル,
         }
@@ -53,13 +47,13 @@ impl UVを動かしている途中 {
         }
     }
 
-    /// 押した時点のメッシュでの番号。
-    pub(crate) fn 番号set(&self) -> &BTreeSet<面の角の番号> {
-        &self.面の角.番号set
+    /// 移動量が有限で零でないとき、押した時点の対象と組にして返す。
+    pub(super) fn find仮の移動(&self) -> Option<UVの仮の移動<'_>> {
+        self.calc移動量().filter(|量| !量.零か()).map(|移動量| self.面の角.仮の移動(移動量))
     }
 
     pub(crate) fn 面の角set(&self) -> &BTreeSet<面の角の識別子> {
-        &self.面の角.識別子set
+        self.面の角.面の角set()
     }
 
     /// 左ボタンを押した位置。

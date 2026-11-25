@@ -26,11 +26,15 @@ use crate::選んだ層def::選んだ層;
 /// 選んだUVの層と面の角の選択とは、UV のパネルが選んでいる UV の層と、その層で選んだ面の角の識別子の集合と、欄で左ボタンを押してから離すまでのドラッグの途中(押していなければ無い)の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 選んだUVの層と面の角の選択 {
-    pub(super) 控え: Option<Arc<UVの層の控え>>,
-    pub(super) 選んだ位置: Option<Arc<選んだUVの位置list>>,
-    選んだ層: 選んだ層,
+    表示: UVの層の表示,
     面の角set: Arc<共有される面の角の識別子Set>, // 選んだ層の面の角の識別子
     ドラッグ: Option<左ボタンのドラッグの途中>,  // 欄で左ボタンを押してから離すまでだけ有る
+}
+
+#[derive(Debug, Clone, PartialEq)]
+enum UVの層の表示 {
+    未取得(選んだ層),
+    取得済み { 控え: Arc<UVの層の控え>, 選んだ位置: Arc<選んだUVの位置list> },
 }
 
 impl M不変Data for 選んだUVの層と面の角の選択 {}
@@ -40,9 +44,7 @@ impl 選んだUVの層と面の角の選択 {
     /// 層を選んだばかりの、面の角を選んでいない、ドラッグしていない値。
     pub(crate) fn from選んだ層(選んだ層: 選んだ層) -> Self {
         Self {
-            控え: None,
-            選んだ位置: None,
-            選んだ層,
+            表示: UVの層の表示::未取得(選んだ層),
             面の角set: Arc::default(),
             ドラッグ: None,
         }
@@ -50,7 +52,7 @@ impl 選んだUVの層と面の角の選択 {
 
     /// 選んだ層。
     pub(crate) fn 選んだ層(&self) -> 選んだ層 {
-        self.選んだ層
+        match &self.表示 { UVの層の表示::未取得(層) => *層, UVの層の表示::取得済み { 控え, .. } => 控え.選んだ層() }
     }
 
     /// 選んだ面の角の識別子の集合。
@@ -94,11 +96,10 @@ impl 選んだUVの層と面の角の選択 {
     /// 拾う範囲で面の角を拾い、選んだ面の角を置き換えた値。ドラッグの途中の状態は変えない。
     #[must_use]
     pub(crate) fn with拾った面の角(&self, 範囲: 拾う範囲, 選び方: UVの選び方, 拾える層: &拾えるUVの層<'_>) -> Self {
+        let 面の角set = 拾える層.calc選んだ面の角set(範囲, 選び方);
         Self {
-            控え: self.控え.clone(),
-            選んだ位置: None,
-            選んだ層: self.選んだ層,
-            面の角set: Arc::new(共有される面の角の識別子Set::new(拾える層.calc選んだ面の角set(範囲, 選び方))),
+            表示: UVの層の表示::from控え(拾える層.控え().clone(), &面の角set),
+            面の角set: Arc::new(共有される面の角の識別子Set::new(面の角set)),
             ドラッグ: self.ドラッグ.clone(),
         }
     }
