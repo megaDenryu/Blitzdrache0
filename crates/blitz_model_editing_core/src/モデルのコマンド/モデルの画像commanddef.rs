@@ -1,13 +1,13 @@
-//! 画像Command: モデルの名前付きの画像Mapを変える1回の操作。確認は名前付きの画像Mapの編集先が行い、断る理由は `画像のコマンドの確認Error` にある。
+//! モデルの画像Command: モデルの名前付きの画像Mapを変える1回の操作。確認は名前付きの画像Mapの編集先が行い、断る理由は `モデルの画像のコマンドの確認Error` にある。
 //! 画像のコマンドを足すときは、ここへ選択肢と操作の名前の文を1つずつ足し、名前付きの画像Mapの編集先の振り分けへ確認を1つ足す。`モデルCommand` は変えない。
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 use crate::{書き換える区画Map, 画像, 画像の名前, 画像の識別子};
 
-/// 画像Commandとは、モデルの名前付きの画像Mapを変える1回の操作を、画像を足す・画像を消す・画像の区画を書き換えるのどれかで表したもののことである。どれも層の計算の結果を計算し直さない。
+/// モデルの画像Commandとは、モデルの名前付きの画像Mapを変える1回の操作を、画像を足す・画像を消す・画像の区画を書き換えるのどれかで表したもののことである。どれも層の計算の結果を計算し直さない。
 #[derive(Debug, Clone, PartialEq)]
-pub enum 画像Command {
+pub enum モデルの画像Command {
     /// 画像を名前付きの画像Mapへ足す。識別子は、名前付きの画像Mapが次に発行する画像の識別子と等しくなければならない。空の画像も取り込んだ画像もこのコマンドで足す。
     画像を足す {
         /// 足す画像の識別子。
@@ -31,11 +31,11 @@ pub enum 画像Command {
     },
 }
 
-impl M不変Data for 画像Command {}
-impl MStateMachineCommandInput for 画像Command {}
-impl MCommand for 画像Command {}
+impl M不変Data for モデルの画像Command {}
+impl MStateMachineCommandInput for モデルの画像Command {}
+impl MCommand for モデルの画像Command {}
 
-impl 画像Command {
+impl モデルの画像Command {
     /// 取り消しとやり直しのメニューに出す、操作の名前の文。
     pub fn 操作の名前の文(&self) -> &'static str {
         match self {

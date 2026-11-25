@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::{
-    UVのコマンドの確認Error, シェイプキーのコマンドの確認Error, スキンウェイトのコマンドの確認Error, モデルの骨格のコマンドの確認Error, 材質のコマンドの確認Error, 画像のコマンドの確認Error
+    UVのコマンドの確認Error, シェイプキーのコマンドの確認Error, スキンウェイトのコマンドの確認Error, モデルの骨格のコマンドの確認Error, モデルの材質のコマンドの確認Error, モデルの画像のコマンドの確認Error
 };
 use crate::{層の識別子, 操作の層の添字, 骨の識別子};
 
@@ -88,10 +88,10 @@ pub enum モデルのコマンドの確認Error {
     UVのコマンドの確認(#[from] UVのコマンドの確認Error),
     /// 名前付きの画像Mapを変えるコマンドの確認を通らなかった。
     #[error(transparent)]
-    画像のコマンドの確認(#[from] 画像のコマンドの確認Error),
+    画像のコマンドの確認(#[from] モデルの画像のコマンドの確認Error),
     /// 材質Mapを変えるコマンドの確認を通らなかった。
     #[error(transparent)]
-    材質のコマンドの確認(#[from] 材質のコマンドの確認Error),
+    材質のコマンドの確認(#[from] モデルの材質のコマンドの確認Error),
 }
 
 impl M不変Data for モデルのコマンドの確認Error {}

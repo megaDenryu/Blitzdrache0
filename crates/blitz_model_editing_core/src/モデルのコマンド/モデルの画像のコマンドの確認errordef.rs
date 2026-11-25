@@ -4,9 +4,9 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{区画の位置, 材質の識別子, 画像の識別子};
 
-/// 画像のコマンドの確認Errorとは、モデルの名前付きの画像Mapを変えるコマンド(画像を足す・画像を消す・画像の区画を書き換える)を受け付けられない理由のことである。
+/// モデルの画像のコマンドの確認Errorとは、モデルの名前付きの画像Mapを変えるコマンド(画像を足す・画像を消す・画像の区画を書き換える)を受け付けられない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 画像のコマンドの確認Error {
+pub enum モデルの画像のコマンドの確認Error {
     /// 足す画像の識別子が、名前付きの画像Mapが次に発行する識別子と違う。
     #[error("画像の識別子{}を足せない(次に発行する画像の識別子は{}であり、消した画像を含めて識別子を使い回さない)", .足す画像.番号(), .次に発行する画像.番号())]
     画像の識別子が次に発行する識別子と違う {
@@ -59,5 +59,5 @@ pub enum 画像のコマンドの確認Error {
     },
 }
 
-impl M不変Data for 画像のコマンドの確認Error {}
-impl MValueObject for 画像のコマンドの確認Error {}
+impl M不変Data for モデルの画像のコマンドの確認Error {}
+impl MValueObject for モデルの画像のコマンドの確認Error {}

@@ -4,9 +4,9 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{材質の識別子, 画像の識別子};
 
-/// 材質のコマンドの確認Errorとは、モデルの材質Mapを変えるコマンド(材質を足す・材質を変える・材質を消す)を受け付けられない理由のことである。
+/// モデルの材質のコマンドの確認Errorとは、モデルの材質Mapを変えるコマンド(材質を足す・材質を変える・材質を消す)を受け付けられない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum 材質のコマンドの確認Error {
+pub enum モデルの材質のコマンドの確認Error {
     /// 足す材質の識別子が、材質Mapが次に発行する識別子と違う。
     #[error("材質の識別子{}を足せない(次に発行する材質の識別子は{}であり、消した材質を含めて識別子を使い回さない)", .足す材質.番号(), .次に発行する材質.番号())]
     材質の識別子が次に発行する識別子と違う {
@@ -37,5 +37,5 @@ pub enum 材質のコマンドの確認Error {
     },
 }
 
-impl M不変Data for 材質のコマンドの確認Error {}
-impl MValueObject for 材質のコマンドの確認Error {}
+impl M不変Data for モデルの材質のコマンドの確認Error {}
+impl MValueObject for モデルの材質のコマンドの確認Error {}

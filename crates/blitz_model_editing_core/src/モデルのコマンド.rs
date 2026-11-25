@@ -22,14 +22,14 @@ mod モデルの骨格のコマンドの確認errordef;
 mod モデル全体の値の置き換えdef;
 #[path = "モデルのコマンド/層の積み重ねのコマンドの確認.rs"]
 mod 層の積み重ねのコマンドの確認;
-#[path = "モデルのコマンド/材質commanddef.rs"]
-mod 材質commanddef;
-#[path = "モデルのコマンド/材質のコマンドの確認errordef.rs"]
-mod 材質のコマンドの確認errordef;
-#[path = "モデルのコマンド/画像commanddef.rs"]
-mod 画像commanddef;
-#[path = "モデルのコマンド/画像のコマンドの確認errordef.rs"]
-mod 画像のコマンドの確認errordef;
+#[path = "モデルのコマンド/モデルの材質commanddef.rs"]
+mod モデルの材質commanddef;
+#[path = "モデルのコマンド/モデルの材質のコマンドの確認errordef.rs"]
+mod モデルの材質のコマンドの確認errordef;
+#[path = "モデルのコマンド/モデルの画像commanddef.rs"]
+mod モデルの画像commanddef;
+#[path = "モデルのコマンド/モデルの画像のコマンドの確認errordef.rs"]
+mod モデルの画像のコマンドの確認errordef;
 #[path = "モデルのコマンド/積み重ねの書き換えdef.rs"]
 mod 積み重ねの書き換えdef;
 #[path = "モデルのコマンド/箱の操作の書き換えdef.rs"]
@@ -39,8 +39,8 @@ pub use モデルcommanddef::モデルCommand;
 pub use モデルのコマンドの確認errordef::モデルのコマンドの確認Error;
 pub use モデルの書き換えdef::モデルの書き換え;
 pub(crate) use モデル全体の値の置き換えdef::モデル全体の値の置き換え;
-pub use 材質commanddef::材質Command;
-pub use 画像commanddef::画像Command;
+pub use モデルの材質commanddef::モデルの材質Command;
+pub use モデルの画像commanddef::モデルの画像Command;
 pub use 積み重ねの書き換えdef::積み重ねの書き換え;
 pub(crate) use 箱の操作の書き換えdef::箱の操作の書き換え;
 
@@ -48,5 +48,5 @@ pub use uvのコマンドの確認errordef::UVのコマンドの確認Error;
 pub use シェイプキーのコマンドの確認errordef::シェイプキーのコマンドの確認Error;
 pub use スキンウェイトのコマンドの確認errordef::スキンウェイトのコマンドの確認Error;
 pub use モデルの骨格のコマンドの確認errordef::モデルの骨格のコマンドの確認Error;
-pub use 材質のコマンドの確認errordef::材質のコマンドの確認Error;
-pub use 画像のコマンドの確認errordef::画像のコマンドの確認Error;
+pub use モデルの材質のコマンドの確認errordef::モデルの材質のコマンドの確認Error;
+pub use モデルの画像のコマンドの確認errordef::モデルの画像のコマンドの確認Error;
