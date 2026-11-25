@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use blitz_design::M不変Data;
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::モデルのコマンド::モデル全体の値の置き換え;
 use crate::{モデルの骨格, 材質Map, 名前付きの画像Map};
@@ -18,6 +18,7 @@ pub(crate) struct モデル全体の値 {
 }
 
 impl M不変Data for モデル全体の値 {}
+impl MValueObject for モデル全体の値 {}
 
 impl PartialEq for モデル全体の値 {
     fn eq(&self, 他: &Self) -> bool {
