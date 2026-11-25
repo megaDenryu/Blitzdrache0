@@ -5,6 +5,7 @@ use std::cmp::Ordering;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::比較済みの組def::比較済みの組;
+use super::識別子のハッシュ器def::識別子の鍵;
 use crate::{辺の両端の生成Error, 頂点の識別子};
 
 /// 辺の両端とは、辺の両端の2つの頂点の識別子を、小さい方から順に置いた組のことである。向きを持たず、一方と他方を入れ替えて作っても同じ値になる。辺は識別子を持たず、この組で決まる。
@@ -16,6 +17,7 @@ pub struct 辺の両端 {
 
 impl M不変Data for 辺の両端 {}
 impl MValueObject for 辺の両端 {}
+impl 識別子の鍵 for 辺の両端 {} // ハッシュへ書くのは両端の2つの頂点の識別子だけである
 
 impl 辺の両端 {
     /// 両端の2つの頂点の識別子から、辺の両端を作る。2つの識別子が同じなら拒む(辺は異なる2つの頂点を結ぶ)。

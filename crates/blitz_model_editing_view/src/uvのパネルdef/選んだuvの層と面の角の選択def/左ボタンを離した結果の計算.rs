@@ -9,11 +9,11 @@ use crate::uvのパネルdef::uvの選び方def::UVの選び方;
 use crate::uvのパネルdef::ドラッグの区間def::拾う範囲;
 use crate::uvのパネルdef::左ボタンのドラッグの途中def::左ボタンを離したときの動作;
 use crate::uvのパネルdef::左ボタンを離した結果def::左ボタンを離した結果;
-use crate::uvのパネルdef::拾えるuvの層def::拾えるUVの層;
+use crate::uvのパネルdef::面の角を拾えるuvの層def::面の角を拾えるUVの層;
 
 impl 選んだUVの層と面の角の選択 {
     /// 拾える層で拾って選ぶ場合の、左ボタンを離した結果。
-    pub(crate) fn calc左ボタンを離した結果(&self, 位置: 欄の上の位置, 選び方: UVの選び方, 拾える層: &拾えるUVの層<'_>) -> 左ボタンを離した結果 {
+    pub(crate) fn calc左ボタンを離した結果(&self, 位置: 欄の上の位置, 選び方: UVの選び方, 拾える層: &面の角を拾えるUVの層<'_>) -> 左ボタンを離した結果 {
         self.calc離した結果(位置, |範囲, 離した選択| 離した選択.with拾った面の角(範囲, 選び方, 拾える層))
     }
 

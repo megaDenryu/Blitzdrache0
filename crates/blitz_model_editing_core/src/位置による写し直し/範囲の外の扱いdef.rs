@@ -3,7 +3,7 @@
 use blitz_design::M不変Data;
 use blitz_math::{ローカル, 位置};
 
-use super::三角形の箱の木def::三角形の箱の木;
+use super::三角形の索引def::三角形の索引;
 use super::座標軸に沿った箱def::座標軸に沿った箱;
 use super::距離の2乗def::距離の2乗;
 use super::面の上で混ぜる値;
@@ -39,12 +39,12 @@ impl<値: Clone> 範囲の外の扱い<値> {
         }
     }
 
-    pub(super) fn calc値<元の値: 面の上で混ぜる値<写し直した値 = 値>>(&self, 対象: 位置<ローカル>, 索引: Option<&三角形の箱の木<'_, 元の値>>, 許容距離の2乗: Option<距離の2乗>) -> 値 {
-        let Some(索引) = 索引 else {
+    pub(super) fn calc値<元の値: 面の上で混ぜる値<写し直した値 = 値>>(&self, 対象: 位置<ローカル>, 索引: &三角形の索引<'_, 元の値>, 許容距離の2乗: Option<距離の2乗>) -> 値 {
+        let Some(範囲) = 索引.範囲() else {
             return self.既定の値().clone();
         };
         if let Some(許容距離の2乗) = 許容距離の2乗
-            && !索引.範囲().許容距離の2乗以内にあるか(対象, 許容距離の2乗)
+            && !範囲.許容距離の2乗以内にあるか(対象, 許容距離の2乗)
         {
             return self.既定の値().clone();
         }

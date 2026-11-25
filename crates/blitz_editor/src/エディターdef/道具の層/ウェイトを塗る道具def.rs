@@ -26,8 +26,8 @@ mod 筆の輪の頂点listdef;
 mod 編集の道具の実装;
 #[path = "ウェイトを塗る道具def/見せる位置の控えdef.rs"]
 mod 見せる位置の控えdef;
-#[path = "ウェイトを塗る道具def/輪を計算した入力def.rs"]
-mod 輪を計算した入力def;
+#[path = "ウェイトを塗る道具def/輪を計算したときの入力def.rs"]
+mod 輪を計算したときの入力def;
 #[path = "ウェイトを塗る道具def/頂点ごとの最大の量def.rs"]
 mod 頂点ごとの最大の量def;
 #[path = "ウェイトを塗る道具def/頂点ごとの最大の量の世代番号def.rs"]

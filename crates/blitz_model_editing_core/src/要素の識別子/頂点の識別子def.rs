@@ -9,6 +9,7 @@ use std::{
 use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
 use super::比較済みの組def::比較済みの組;
+use super::識別子のハッシュ器def::識別子の鍵;
 use crate::{元の要素, 箱の頂点の位置, 要素の生成操作, 頂点の役, 頂点の由来};
 
 /// 頂点の識別子とは、頂点を、生成操作・元の要素の列・役の組(由来)で指す値のことである。面の識別子とは別の型であり、取り違えを型が止める。
@@ -21,6 +22,7 @@ pub struct 頂点の識別子 {
 impl M不変Data for 頂点の識別子 {}
 impl MValueObject for 頂点の識別子 {}
 impl MEntityIdentifier for 頂点の識別子 {}
+impl 識別子の鍵 for 頂点の識別子 {} // ハッシュへ書くのは由来が作るときに計算して持った値だけである
 
 impl PartialEq for 頂点の識別子 {
     fn eq(&self, 他: &Self) -> bool {
@@ -38,7 +40,11 @@ impl PartialOrd for 頂点の識別子 {
 
 impl Ord for 頂点の識別子 {
     fn cmp(&self, 他: &Self) -> Ordering {
-        self.比較(他, &mut 比較済みの組::default())
+        // 同じ `Arc` なら、比較済みの組を作る(16組の配列を埋める)前に等しいと決める。並べ替えと表の探索で同じ識別子どうしを比べることが多いためである。
+        if Arc::ptr_eq(&self.由来, &他.由来) {
+            return Ordering::Equal;
+        }
+        self.由来.比較(&他.由来, &mut 比較済みの組::default())
     }
 }
 

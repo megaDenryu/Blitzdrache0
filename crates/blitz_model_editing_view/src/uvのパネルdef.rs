@@ -13,12 +13,16 @@ mod uvのパネルの名乗り;
 mod uvのパネルの変更def;
 #[path = "uvのパネルdef/uvのパネルの描画材料def.rs"]
 mod uvのパネルの描画材料def;
+#[path = "uvのパネルdef/uvの位置のハッシュ器def.rs"]
+mod uvの位置のハッシュ器def;
 #[path = "uvのパネルdef/uvの図の座標.rs"]
 mod uvの図の座標;
 #[path = "uvのパネルdef/uvの図の視点def.rs"]
 mod uvの図の視点def;
 #[path = "uvのパネルdef/uvの図形.rs"]
 mod uvの図形;
+#[path = "uvのパネルdef/uvの層の控えdef.rs"]
+mod uvの層の控えdef;
 #[path = "uvのパネルdef/uvの線分def.rs"]
 mod uvの線分def;
 #[path = "uvのパネルdef/uvの選び方def.rs"]
@@ -37,18 +41,22 @@ mod ファイルを映すパネルの値の実装;
 mod ファイルを映すパネルの実装;
 #[path = "uvのパネルdef/共有される面の角の識別子setdef.rs"]
 mod 共有される面の角の識別子setdef;
+#[path = "uvのパネルdef/動かす面の角def.rs"]
+mod 動かす面の角def;
 #[path = "uvのパネルdef/左ボタンのドラッグの途中def.rs"]
 mod 左ボタンのドラッグの途中def;
 #[path = "uvのパネルdef/左ボタンを離した結果def.rs"]
 mod 左ボタンを離した結果def;
-#[path = "uvのパネルdef/拾えるuvの層def.rs"]
-mod 拾えるuvの層def;
 #[path = "uvのパネルdef/映しているuvの層def.rs"]
 mod 映しているuvの層def;
+#[path = "uvのパネルdef/映しているファイルの有効なuvの層def.rs"]
+mod 映しているファイルの有効なuvの層def;
 #[path = "uvのパネルdef/欄の出来事を当てる計算.rs"]
 mod 欄の出来事を当てる計算;
 #[path = "uvのパネルdef/選んだuvの層と面の角の選択def.rs"]
 mod 選んだuvの層と面の角の選択def;
+#[path = "uvのパネルdef/面の角を拾えるuvの層def.rs"]
+mod 面の角を拾えるuvの層def;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
@@ -59,6 +67,7 @@ use crate::選んだ層def::選んだ層;
 
 use uvの図の視点def::UVの図の視点;
 use uvの選び方def::UVの選び方;
+use 映しているファイルの有効なuvの層def::映しているファイルの有効なUVの層;
 use 選んだuvの層と面の角の選択def::選んだUVの層と面の角の選択;
 
 /// UVのパネルとは、映しているモデルのファイルの識別子(映していなければ無い)と、選んだ UV の層とその層の選択の組(UV の層を選んでいなければ無い)と、選び方と、図の視点の組のことである。保存しない画面の状態であり、値の持ち主は層6である。
@@ -87,11 +96,12 @@ impl UVのパネル {
         let Some(選択) = &self.選択 else {
             return self.clone();
         };
-        if !uvの層を選んでいるか(ファイル, 選択.選んだ層()) {
+        let Some(有効な層) = 映しているファイルの有効なUVの層::find(ファイル, 選択.選んだ層()) else {
             return self.with選んだ層を外した値();
-        }
+        };
+        let 選択 = 選択.withファイルの控え(&有効な層);
         if 選択.ドラッグ().is_none_or(|ドラッグ| ドラッグ.続けられるか(ファイル.識別子と更新番号())) {
-            return self.clone();
+            return self.with選択(Some(選択));
         }
         self.with選択(Some(選択.withドラッグを取りやめた()))
     }
@@ -126,7 +136,7 @@ impl UVのパネル {
 
     /// シーンビューで、その層までの形を見せる UV の層。このパネルの選んだ層が、渡したファイル(形の層の一覧のパネルが映しているファイル)の UV の層なら、その層の識別子であり、そうでなければ無い。シーンビューで扱う形の作り方を決める規則(`扱う形の作り方::find`)が読む。
     pub(crate) fn findシーンビューで見せるuvの層(&self, ファイル: &映しているファイル<'_>) -> Option<層の識別子> {
-        self.選んだ層().filter(|選んだ層| uvの層を選んでいるか(ファイル, *選んだ層)).map(|選んだ層| 選んだ層.層())
+        self.選んだ層().and_then(|選んだ層| 映しているファイルの有効なUVの層::find(ファイル, 選んだ層)).map(|有効な層| 有効な層.選んだ層().層())
     }
 
     // 選択を替えた値。映すファイルと選び方と視点は変えない。
@@ -138,9 +148,4 @@ impl UVのパネル {
             視点: self.視点,
         }
     }
-}
-
-// 選んだ層が、映しているファイルで有効で、UV の層か。空の UV の層(UV をまだ持たない層)も UV の層である。
-fn uvの層を選んでいるか(ファイル: &映しているファイル<'_>, 選んだ層: 選んだ層) -> bool {
-    選んだ層.映しているファイルで有効か(ファイル) && ファイル.find_uvの層(選んだ層.層()).is_some()
 }

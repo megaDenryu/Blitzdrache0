@@ -1,9 +1,11 @@
 //! 属性Map: メッシュが持つ属性を、鍵ごとに保持する部分。メッシュの頂点と面と辺からは独立した、属性だけをまとめる型である。
-//! 根拠(`.claude/規約/コード/分割.md` の切り出しの根拠義務。型を分ける): 属性の鍵と値の列だけを私有のフィールドに持ち、頂点と面と辺には触れない。メッシュは属性の格納と読み取りをこの型へ任せ、領域の要素の数との突き合わせだけを持つ。
+//! 根拠(`.claude/規約/コード/分割.md` の切り出しの根拠義務。型を分ける): 属性の鍵と値の列だけを非公開のフィールドに持ち、頂点と面と辺には触れない。メッシュは属性の格納と読み取りをこの型へ任せ、領域の要素の数との突き合わせだけを持つ。
+//! メッシュは属性Mapを `Arc` で持ち、頂点の位置だけが違うメッシュどうしで1つの実体を共有して読む。属性は要素ごとの値の列で大きいので、渡すたびに複製しないよう `M共有される不変Data` を名乗り、`Clone` を持たない。属性を置き換えるときは、新しい属性Mapを作る。
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::M共有される不変Data;
 
 use super::選択の参照;
 use crate::属性::選択の属性;
@@ -11,13 +13,12 @@ use crate::{グループの名前, 属性の値List, 属性の名前, 属性の�
 
 /// 属性Mapとは、メッシュが持つ属性を、属性の鍵ごとに1つずつ持つ対応表のことである。値の列の長さが領域の要素の数に等しいことは、要素の数を知るメッシュが確かめる。
 /// 属性を読むメソッド(値の列・鍵の順の全一覧・グループの名前・選択)はこの型が持ち、メッシュは `属性map` で、この型への参照を返す。
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, PartialEq, Default)]
 pub struct 属性Map {
     map: BTreeMap<属性の鍵, 属性の値List>,
 }
 
-impl M不変Data for 属性Map {}
-impl MValueObject for 属性Map {}
+impl M共有される不変Data for 属性Map {}
 
 impl 属性Map {
     // 鍵と値の列の対応表から作る。値の列の長さの確認は、メッシュの側で済んでいる。
@@ -74,11 +75,15 @@ impl 属性Map {
         self.map.values().filter_map(属性の値List::uvlist).fold(0_usize, |合計, uvlist| 合計.saturating_add(uvlist.len()))
     }
 
-    // 属性を1つ置いた(同じ鍵があれば置き換えた)属性Mapを返す。
+    // 共有している属性Mapへ属性を1つ置いた(同じ鍵があれば置き換えた)属性Mapを返す。ほかのメッシュと共有していなければ、値の列を複製せずに置く。共有していれば、置く鍵のほかの値の列を複製して新しく作る。
     #[must_use]
-    pub(super) fn with置いた(mut self, 鍵: 属性の鍵, 値: 属性の値List) -> Self {
-        self.map.insert(鍵, 値);
-        self
+    pub(super) fn with置いた(self: Arc<Self>, 鍵: 属性の鍵, 値: 属性の値List) -> Self {
+        let mut map = match Arc::try_unwrap(self) {
+            Ok(属性map) => 属性map.map,
+            Err(共有している) => 共有している.map.iter().filter(|(置いてある鍵, _)| **置いてある鍵 != 鍵).map(|(鍵, 値)| (鍵.clone(), 値.clone())).collect(),
+        };
+        map.insert(鍵, 値);
+        Self { map }
     }
 
     // 選択の属性を、全部の領域から外した属性Map。
