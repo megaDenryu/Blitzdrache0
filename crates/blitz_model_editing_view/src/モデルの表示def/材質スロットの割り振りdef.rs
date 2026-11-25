@@ -1,8 +1,9 @@
 //! 材質スロットの割り振り: 扱う形のメッシュの面ごとの材質を、描画束の材質スロットの番号へ割り振った値。三角形を材質スロットごとのプリミティブにまとめるときと、スロットごとの描画の材質を作るときに使う。
 //! スロットは、面が使う面の材質ごとに1つであり、未割り当てを先に、続けて材質の識別子の昇順に番号を振る。面が使わない材質にはスロットを作らない。面が1つも無ければ、未割り当てのスロットを1つだけ作る(材質集合とプリミティブ列は空にできないため)。材質の属性が無いメッシュは、全部の面を未割り当てとして読む(境目の契約の設計の U5 の節)。
-//! 割り振りはメッシュの面の材質の列だけから決まるので、メッシュが同じなら同じである。材質の値(材質Map)が替わっても、割り振りは替わらない。
+//! 割り振りはメッシュの面の材質の列だけから決まるので、メッシュが同じなら同じである。材質の値(材質Map)が替わっても、割り振りは替わらない。面の材質の列の `Arc` と面の数が同じなら作り直さずに持ち越す(`面の材質の控え`)ので、作るのは面の材質を割り当て直したときと、面の数が替わったときである。
+//! 作るときは、面を1回走査して違う鍵だけを小さな集合(材質の種類の数の大きさ)へ集め、もう1回走査して面ごとにその集合の番号を引く。面の数の組を集めて並べ替えない。
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::材質スロットID;
@@ -23,17 +24,18 @@ impl MValueObject for 材質スロットの割り振り {}
 impl 材質スロットの割り振り {
     /// 面の材質の列(材質の属性が無ければ無し)と面の数から割り振る。スロットの数が32ビットの符号なし整数に収まらなければ断る。
     pub(super) fn try_from面の材質list(面の材質list: Option<&[面の材質]>, 面の数: usize) -> Result<Self, モデルの表示Error> {
-        let 面ごとの材質 = |添字: usize| 面の材質list.and_then(|列| 列.get(添字)).copied().unwrap_or(面の材質::未割り当て);
-        let mut スロットmap: BTreeMap<Option<材質の識別子>, usize> = (0..面の数).map(|添字| (to並べる鍵(面ごとの材質(添字)), 0)).collect();
-        if スロットmap.is_empty() {
-            スロットmap.insert(None, 0);
+        let 面ごとの鍵 = |添字: usize| 面の材質list.and_then(|列| 列.get(添字)).and_then(|面の材質| to並べる鍵(*面の材質));
+        let mut 鍵set: BTreeSet<Option<材質の識別子>> = BTreeSet::new();
+        for 添字 in 0..面の数 {
+            鍵set.insert(面ごとの鍵(添字));
         }
-        u32::try_from(スロットmap.len()).map_err(|_| モデルの表示Error::材質スロットの数が上限を超えた)?;
-        for (番号, スロット) in スロットmap.values_mut().enumerate() {
-            *スロット = 番号;
+        if 鍵set.is_empty() {
+            鍵set.insert(None);
         }
-        let スロットの面の材質list = スロットmap.keys().map(|鍵| 鍵.map_or(面の材質::未割り当て, 面の材質::割り当てた)).collect();
-        let 面のスロットlist = (0..面の数).map(|添字| スロットmap[&to並べる鍵(面ごとの材質(添字))]).collect();
+        u32::try_from(鍵set.len()).map_err(|_| モデルの表示Error::材質スロットの数が上限を超えた)?;
+        let スロットmap: BTreeMap<Option<材質の識別子>, usize> = 鍵set.iter().copied().zip(0..).collect();
+        let スロットの面の材質list = 鍵set.into_iter().map(|鍵| 鍵.map_or(面の材質::未割り当て, 面の材質::割り当てた)).collect();
+        let 面のスロットlist = (0..面の数).map(|添字| スロットmap[&面ごとの鍵(添字)]).collect();
         Ok(Self {
             スロットの面の材質list, 面のスロットlist
         })
