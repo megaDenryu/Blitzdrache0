@@ -29,7 +29,10 @@ impl<'前> 前に計算した同じ層<'前> {
             return None;
         }
         if 入力.要素が同じか(self.入力) {
-            return Some(層の計算の結果::from共有メッシュと状態(Arc::new(今の操作.apply要素を使い回して(入力, self.入力, self.結果.メッシュ())), 層の状態::当てた));
+            return Some(層の計算の結果::from共有メッシュと状態(
+                Arc::new(今の操作.apply要素を使い回して(入力, self.入力, self.結果.メッシュ())),
+                層の状態::当てた,
+            ));
         }
         Some(今の操作.apply前の結果を使い回して(入力, 層, self.入力, self.結果))
     }

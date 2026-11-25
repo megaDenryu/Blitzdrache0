@@ -7,7 +7,7 @@ use blitz_design::MEntity;
 
 use super::UVの層;
 use crate::要素の識別子::識別子を鍵にするMap;
-use crate::{位相つきのメッシュ, 面の識別子, 面の角のUV};
+use crate::{位相つきのメッシュ, 面の角のUV, 面の識別子};
 
 impl UVの層 {
     // 今のメッシュの面の角の並び順に、控えの同じ面の角の UV を並べる。控えに無い面の角は None である。
@@ -26,13 +26,20 @@ impl UVの層 {
         for (添字, 面) in 入力.面list().iter().enumerate() {
             let 控えの添字 = match 控えの面list.get(添字) {
                 Some(控えの面) if 控えの面.識別子() == 面.識別子() => Some(添字),
-                Some(_) | None => 面の添字map.get_or_insert_with(|| 控えの面list.iter().enumerate().map(|(添字, 控えの面)| (控えの面.識別子(), 添字)).collect()).get(面.識別子()).copied(),
+                Some(_) | None => 面の添字map
+                    .get_or_insert_with(|| 控えの面list.iter().enumerate().map(|(添字, 控えの面)| (控えの面.識別子(), 添字)).collect())
+                    .get(面.識別子())
+                    .copied(),
             };
             for (角の位置, 角) in 面.角list().iter().enumerate() {
                 let 頂点 = 入力.頂点(*角).識別子();
                 追えたuvlist.push(控えの添字.and_then(|控えの添字| {
                     let 控えの角list = 控えの面list[控えの添字].角の頂点list();
-                    let 控えの角の位置 = if 控えの角list.get(角の位置) == Some(頂点) { Some(角の位置) } else { 控えの角list.iter().position(|控えの頂点| 控えの頂点 == 頂点) };
+                    let 控えの角の位置 = if 控えの角list.get(角の位置) == Some(頂点) {
+                        Some(角の位置)
+                    } else {
+                        控えの角list.iter().position(|控えの頂点| 控えの頂点 == 頂点)
+                    };
                     控えの角の位置.map(|位置| self.uvlist()[控えの面の最初の角list[控えの添字] + 位置])
                 }));
             }
