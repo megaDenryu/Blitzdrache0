@@ -5,6 +5,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use blitz_design::{MResult, MValueObject, M不変Data};
 use blitz_editor_draw_bundle::描画束の借用;
 use blitz_model_editing_core::画像の識別子;
 use blitz_render::{レンダラーError, 編集する画像の区画, 編集する画像の識別子};
@@ -23,6 +24,18 @@ pub(super) struct 送った画像Map {
     画像map: BTreeMap<画像の識別子, 送った画像>,
     参照する画像set: BTreeSet<画像の識別子>, // 最後に送ったときに、割り振りのスロットが使う材質が参照した画像
 }
+
+// 違う区画を送るResultとは、登録済みの送った画像へ違う区画を送ろうとした結果が、違う区画を送り終えたか、寸法が違うので送れなかったか(呼び手が画像を外して登録し直す)の区別のことである。
+#[must_use]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum 違う区画を送るResult {
+    送り終えた,
+    寸法が違うので送れなかった,
+}
+
+impl M不変Data for 違う区画を送るResult {}
+impl MValueObject for 違う区画を送るResult {}
+impl MResult for 違う区画を送るResult {}
 
 // 送った画像とは、登録した編集する画像の識別子と、登録したときの寸法と、格子の位置の順(行優先)に並べた、前に送った区画の `Arc` の列の組のことである。
 struct 送った画像 {
@@ -59,8 +72,9 @@ impl 送った画像Map {
     fn try_送る(&mut self, 借用: &mut 描画束の借用<'_>, 材質と画像: &扱う形の材質と画像<'_>, 参照する画像set: &BTreeSet<画像の識別子>) -> Result<(), モデルの表示Error> {
         for 画像 in 参照する画像set {
             let 表示する画像 = 仮の区画を重ねた画像::find画像(*材質と画像, *画像).ok_or(モデルの表示Error::材質が名前付きの画像mapに無い画像を指す(*画像))?;
-            if let Some(結果) = self.画像map.get_mut(画像).and_then(|送った| 送った.try_違う区画を送る(借用, 表示する画像).transpose()) {
-                結果?;
+            if let Some(送った) = self.画像map.get_mut(画像)
+                && matches!(送った.try_違う区画を送る(借用, 表示する画像)?, 違う区画を送るResult::送り終えた)
+            {
                 continue;
             }
             self.外す(借用, *画像);
@@ -101,10 +115,10 @@ impl 送った画像 {
         })
     }
 
-    // 前に送った区画と `Arc` が違う区画だけを、1回の書き換えで送る。違う区画が無ければ何もしない。送れたときだけ、送った区画を覚え直す。
-    fn try_違う区画を送る(&mut self, 借用: &mut 描画束の借用<'_>, 画像: 仮の区画を重ねた画像<'_>) -> Result<Option<()>, モデルの表示Error> {
+    // 前に送った区画と `Arc` が違う区画だけを、1回の書き換えで送る。違う区画が無ければ何もしない。送れたときだけ、送った区画を覚え直す。寸法が違えば送らず、全体を登録し直すよう呼び手へ答える。
+    fn try_違う区画を送る(&mut self, 借用: &mut 描画束の借用<'_>, 画像: 仮の区画を重ねた画像<'_>) -> Result<違う区画を送るResult, モデルの表示Error> {
         let Some(違う区画) = self.区画list.iter違う区画(画像) else {
-            return Ok(None);
+            return Ok(違う区画を送るResult::寸法が違うので送れなかった);
         };
         let mut 違う区画list = Vec::new();
         let mut 描画の区画list = Vec::new();
@@ -113,12 +127,12 @@ impl 送った画像 {
             違う区画list.push(変更区画);
         }
         if 描画の区画list.is_empty() {
-            return Ok(Some(()));
+            return Ok(違う区画を送るResult::送り終えた);
         }
         借用.try_編集する画像の区画を書き換える(self.描画の画像, &描画の区画list).map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?;
         for 変更区画 in 違う区画list {
-            変更区画.set送った区画();
+            変更区画.送った区画として覚える();
         }
-        Ok(Some(()))
+        Ok(違う区画を送るResult::送り終えた)
     }
 }
