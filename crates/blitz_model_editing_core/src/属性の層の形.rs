@@ -17,6 +17,8 @@ mod 属性の層def;
 mod 控えた形def;
 #[path = "属性の層の形/控えた形の生成errordef.rs"]
 mod 控えた形の生成errordef;
+#[path = "属性の層の形/控えた形の識別子の揃え.rs"]
+mod 控えた形の識別子の揃え;
 
 pub use スキンの層def::スキンの層;
 pub(crate) use スキンウェイトの控えdef::スキンウェイトの控え;

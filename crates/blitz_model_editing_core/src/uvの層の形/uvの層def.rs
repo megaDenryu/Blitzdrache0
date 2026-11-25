@@ -41,6 +41,15 @@ impl UVの層 {
         Ok(Self { 形, uvlist })
     }
 
+    // 控えた形の識別子を、同じ値を持つメッシュの識別子の実体へ揃えた UV の層。値は変わらない。ファイルを開いた直後に使う(`控えた形::with識別子の実体をメッシュへ揃えた`)。
+    #[must_use]
+    pub(crate) fn with識別子の実体をメッシュへ揃えた(&self, メッシュ: &位相つきのメッシュ) -> Self {
+        Self {
+            形: Arc::new(self.形.with識別子の実体をメッシュへ揃えた(メッシュ)),
+            uvlist: self.uvlist.clone(),
+        }
+    }
+
     // 控えた形。
     pub(crate) fn 形(&self) -> &Arc<控えた形> {
         &self.形

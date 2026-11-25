@@ -58,7 +58,7 @@ impl モデル素データ {
         let 元の形 = 元の形の層.try_into元の形の層()?;
         let 操作の層list = 操作の層list.into_iter().map(|層| 層.try_into操作の層(&表)).collect::<Result<Vec<_>, _>>()?;
         let 積み重ね = 層の積み重ね::try_from元の形の層と操作の層listと次に発行する層の識別子(元の形, 操作の層list, 層の識別子::from番号(次に発行する層の識別子))?;
-        Ok(モデルのファイル::try_from積み重ねとモデルの骨格(積み重ね, モデルの骨格.try_toモデルの骨格()?)?)
+        Ok(モデルのファイル::try_from積み重ねとモデルの骨格(積み重ね, モデルの骨格.try_toモデルの骨格()?)?.with控えの識別子を計算の結果へ揃えた())
     }
 
     pub(crate) fn to保存の内容(&self) -> 保存の内容 {
