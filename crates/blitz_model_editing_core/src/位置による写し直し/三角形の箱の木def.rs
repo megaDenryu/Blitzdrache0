@@ -1,34 +1,42 @@
 //! 最長の軸の中央の順で三角形を二分し、丸めの余裕を含む箱の距離で探索する箱を絞る木。三角形そのものは持たず、三角形の通し番号で指す。
 //! 三角形は `三角形の索引` が持つ値を持つ三角形Listにあり、木を作った列と同じ列を渡して探索する。番号から三角形を読むのは列であり、木は番号を並べ替えるだけである。
 
+#[path = "三角形の箱の木def/三角形の番号と箱def.rs"]
+mod 三角形の番号と箱def;
 #[path = "三角形の箱の木def/箱の節def.rs"]
 mod 箱の節def;
 
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 位置};
 
 use super::値を持つ三角形listdef::{三角形の通し番号, 値を持つ三角形List};
 use super::座標軸に沿った箱def::座標軸に沿った箱;
 use super::最近点の候補def::最近点の候補;
 use super::面の上で混ぜる値;
+use 三角形の番号と箱def::三角形の番号と箱;
 use 箱の節def::箱の節;
 
 /// 三角形の箱の木とは、三角形の通し番号の列を、葉の箱ごとに連続した範囲へ並べ替えて1本に持ち、箱の節を1本の列に持つ木のことである。根は節の列の最後の節である。
-/// 節と通し番号を1本ずつの列に持つのは、木を作るときに節ごとに列と箱を確保しないためである。
+/// 節と通し番号を1本ずつの列に持つのは、木を作るときに節ごとに列と箱を確保しないためである。木を分けるときは、三角形ごとの番号と箱を先に1本の列へ写し、その列を並べ替える。
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 三角形の箱の木 {
     節list: Vec<箱の節>,
     通し番号list: Vec<三角形の通し番号>,
 }
 
+impl M不変Data for 三角形の箱の木 {}
+impl MValueObject for 三角形の箱の木 {}
+
 impl 三角形の箱の木 {
     // 三角形が1つも無ければ木を持たない。
     pub(super) fn from三角形list<'a, 値: 面の上で混ぜる値>(三角形list: &値を持つ三角形List<'a, 値>) -> Option<Self> {
-        let mut 通し番号list: Vec<三角形の通し番号> = 三角形list.iter通し番号().collect();
-        if 通し番号list.is_empty() {
+        let mut 箱list: Vec<三角形の番号と箱> = 三角形list.iter通し番号().map(|番号| 三角形の番号と箱::from通し番号と箱(番号, 三角形list.三角形を囲む箱(番号))).collect();
+        if 箱list.is_empty() {
             return None;
         }
-        let mut 節list = Vec::with_capacity(通し番号list.len() / 2 + 1);
-        箱の節::足した節の添字(三角形list, &mut 通し番号list, 0, &mut 節list);
+        let mut 節list = Vec::with_capacity(箱list.len() / 2 + 1);
+        箱の節::足した節の添字(&mut 箱list, 0, &mut 節list);
+        let 通し番号list = 箱list.iter().map(三角形の番号と箱::通し番号).collect();
         Some(Self { 節list, 通し番号list })
     }
 
