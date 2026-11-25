@@ -13,6 +13,8 @@ mod 件を1つだけ持つ容れ物def;
 mod 容れ物の読み元def;
 #[path = "頭と塊の列def/容れ物の読み方def.rs"]
 mod 容れ物の読み方def;
+#[path = "頭と塊の列def/採った件の中身def.rs"]
+mod 採った件の中身def;
 
 use blitz_design::{MValueObject, M不変Data};
 
