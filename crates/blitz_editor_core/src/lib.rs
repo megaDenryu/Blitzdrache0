@@ -106,6 +106,8 @@ mod 再生中の欄の識別子def;
 mod 再生中の物def;
 #[path = "再生中の物の名前def.rs"]
 mod 再生中の物の名前def;
+#[path = "分け合う使い回す符号化def.rs"]
+mod 分け合う使い回す符号化def;
 #[path = "型を消したファイルdef.rs"]
 mod 型を消したファイルdef;
 #[path = "型を消したファイルの種類def.rs"]
@@ -118,10 +120,14 @@ mod 実体の表記def;
 mod 履歴の上限の件数def;
 #[path = "履歴の位置def.rs"]
 mod 履歴の位置def;
+#[path = "履歴の大きさの上限def.rs"]
+mod 履歴の大きさの上限def;
 #[path = "履歴の通し番号def.rs"]
 mod 履歴の通し番号def;
 #[path = "履歴の項目def.rs"]
 mod 履歴の項目def;
+#[path = "履歴の項目の大きさdef.rs"]
+mod 履歴の項目の大きさdef;
 #[path = "座標軸def.rs"]
 mod 座標軸def;
 #[path = "影響半径def.rs"]
@@ -200,6 +206,12 @@ mod 自動保存の候補listdef;
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
 mod 自動保存の復旧def;
+#[path = "自動保存の書き手def.rs"]
+mod 自動保存の書き手def;
+#[path = "自動保存の組み方def.rs"]
+mod 自動保存の組み方def;
+#[path = "自動保存へ書く内容def.rs"]
+mod 自動保存へ書く内容def;
 #[path = "読み書きする保存の形のバージョンdef.rs"]
 mod 読み書きする保存の形のバージョンdef;
 #[path = "読めなかった理由kinddef.rs"]
@@ -267,7 +279,9 @@ pub use 型を消したファイルdef::型を消したファイル;
 pub use 壊れていたファイルの退避errordef::壊れていたファイルの退避Error;
 pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限の件数の生成Error};
 pub use 履歴の位置def::履歴の位置;
+pub use 履歴の大きさの上限def::履歴の大きさの上限;
 pub use 履歴の通し番号def::履歴の通し番号;
+pub use 履歴の項目の大きさdef::履歴の項目の大きさ;
 pub use 座標軸def::座標軸;
 pub use 影響半径def::影響半径;
 pub use 影響半径の生成errordef::影響半径の生成Error;
@@ -301,6 +315,7 @@ pub use 自動保存errordef::自動保存Error;
 pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
 pub use 自動保存の復旧def::自動保存の復旧;
+pub use 自動保存の組み方def::自動保存の組み方;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
 pub use 読めなかった理由kinddef::読めなかった理由Kind;
 pub use 読めなかった理由の判定def::読めなかった理由の判定;

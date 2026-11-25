@@ -30,6 +30,7 @@ pub use タイムラインの確認errordef::タイムラインの確認Error;
 
 impl 保存できるファイル for タイムラインのファイル {
     type 保存の内容のreadError = タイムラインのreadError;
+    type 使い回す符号化 = ();
 
     fn to保存の内容(&self) -> 保存の内容 {
         タイムライン素データ::fromタイムライン(self.タイムライン()).to保存の内容()
