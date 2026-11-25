@@ -85,7 +85,7 @@ impl シェイプキーの層 {
     }
 
     /// 合成する順のシェイプキー。
-    pub fn iterシェイプキー(&self) -> impl Iterator<Item = &シェイプキー> {
+    pub fn iterシェイプキー(&self) -> std::slice::Iter<'_, シェイプキー> {
         self.シェイプキーlist.iter()
     }
 }
