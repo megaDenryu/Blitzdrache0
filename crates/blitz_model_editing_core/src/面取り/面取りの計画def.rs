@@ -40,7 +40,7 @@ impl<'入力> 面取りの計画<'入力> {
 
     // 面取りの後の面の全部。入力の面を入力の順に、続けて面取りの面を辺の順に、面取りの角の面を頂点の順に並べる。
     pub(super) fn calc面取りの後の面list(&self, 生成操作: 要素の生成操作) -> Vec<面取りの後の面> {
-        let 元の面list = self.入力.iter面の番号と面().map(|(面, _)| 面取りの後の面::from元の面(self.入力, 面, self.calc元の面の角list(面)));
+        let 元の面list = self.入力.iter面の番号と面().map(|(面, _)| 面取りの後の面::from元の面(self.入力, 面, self.find置き換えた元の面の角list(面)));
         let 面取りの面list = self.入力.iter辺の番号と辺().filter(|(辺, _)| self.辺set.面取りするか(*辺)).filter_map(|(辺, _)| self.find面取りの面(辺, 生成操作));
         let 角の面list = self
             .置き換えlist
@@ -50,8 +50,11 @@ impl<'入力> 面取りの計画<'入力> {
         元の面list.chain(面取りの面list).chain(角の面list).collect()
     }
 
-    // 入力の面の角を、角ごとに置き換えた面取りの後の角。面取りする辺に触れない頂点の角は、元の頂点のままである。
-    fn calc元の面の角list(&self, 面: 面の番号) -> Vec<面取りの後の角> {
+    // 入力の面の角を、角ごとに置き換えた面取りの後の角。面取りする辺に触れない頂点の角は、元の頂点のままである。角の頂点がどれも面取りする辺に触れない面は、置き換える角が無いので無し。
+    fn find置き換えた元の面の角list(&self, 面: 面の番号) -> Option<Vec<面取りの後の角>> {
+        if self.入力.面(面).角list().iter().all(|頂点| self.置き換えlist[頂点.添字()].is_none()) {
+            return None;
+        }
         let mut 角list = Vec::with_capacity(self.入力.面(面).角list().len());
         for 頂点 in self.入力.面(面).角list() {
             match &self.置き換えlist[頂点.添字()] {
@@ -59,7 +62,7 @@ impl<'入力> 面取りの計画<'入力> {
                 None => 角list.push(面取りの後の角::元の頂点(*頂点)),
             }
         }
-        角list
+        Some(角list)
     }
 
     // 面取りする辺の面取りの面。辺を始点から終点へ通る面を一方、逆に通る面を他方とすると、角は、始点での一方の置き換えの最後・始点での他方の置き換えの最初・終点での他方の置き換えの最後・終点での一方の置き換えの最初である。
