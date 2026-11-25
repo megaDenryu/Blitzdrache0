@@ -34,9 +34,6 @@ mod モデルの線の渡し先def;
 mod モデルの色;
 #[path = "モデルの表示def/モデルの表示errordef.rs"]
 mod モデルの表示errordef;
-#[cfg(test)]
-#[path = "モデルの表示def/モデルの表示足場tests.rs"]
-mod モデルの表示足場tests;
 #[path = "モデルの表示def/モデルの辺の線の集まりdef.rs"]
 mod モデルの辺の線の集まりdef;
 #[path = "モデルの表示def/揃えた形def.rs"]
