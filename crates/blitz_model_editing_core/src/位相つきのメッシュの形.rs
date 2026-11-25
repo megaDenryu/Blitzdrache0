@@ -72,6 +72,8 @@ mod 頂点と面の組み立てdef;
 mod 頂点の位置の計算errordef;
 #[path = "位相つきのメッシュの形/頂点の番号def.rs"]
 mod 頂点の番号def;
+#[path = "位相つきのメッシュの形/選んだ面listの変換errordef.rs"]
+mod 選んだ面listの変換errordef;
 
 use メッシュの辺listdef::メッシュの辺List;
 use メッシュの面listdef::メッシュの面List;
@@ -80,6 +82,7 @@ use 面の角listdef::面の角List;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
 
 pub(crate) use 位相つきのメッシュの面の法線::try_calc角の位置listの法線;
+pub(crate) use 選んだ面listの変換errordef::選んだ面listの変換Error;
 pub(crate) use 面のつながりdef::面のつながり;
 
 pub use メッシュの要素の番号def::メッシュの要素の番号;

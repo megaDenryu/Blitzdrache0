@@ -27,7 +27,7 @@ impl 編集できるファイル for モデルのファイル {
                 if let Some(骨) = 中身.find層が指す骨のうちモデルの骨格に無いもの(self.モデルの骨格()) {
                     return Err(モデルのコマンドの確認Error::スキンの層がモデルの骨格に無い骨を指している { 層: *層, 骨 });
                 }
-                if let Some(材質) = 中身.find材質の層().and_then(|材質の層| 材質の層.find材質Mapに無い材質(self.材質map())) {
+                if let Some(材質) = 中身.find材質の層().and_then(|材質の層| 材質の層.find材質mapに無い材質(self.材質map())) {
                     return Err(材質の層のコマンドの確認Error::材質が無い { 層: *層, 材質 }.into());
                 }
                 積み重ね.check層を足す(*添字, *層, 中身).map(モデルの書き換え::from積み重ねの書き換え)

@@ -6,7 +6,8 @@ use blitz_design::M共有される不変Data;
 use crate::面の材質;
 
 /// 面の材質Listとは、1つのメッシュにおける面ごとの材質の値を面の並び順に並べた列であり、`Arc` で共有して読む1つの実体として包んだもののことである。
-#[derive(Debug, PartialEq)]
+/// `Eq` を持つので、`Arc` どうしの比べは、同じ `Arc` なら中身を見ずに等しいと答える。
+#[derive(Debug, PartialEq, Eq)]
 pub struct 面の材質List(Vec<面の材質>);
 
 impl M共有される不変Data for 面の材質List {}
