@@ -9,8 +9,8 @@ use std::sync::Arc;
 use blitz_design::{MEntity, M不変Data};
 use blitz_math::{ローカル, 変位};
 
-use super::シェイプキーの層の適用::calc零でない変位の和を当てた結果;
 use super::入力へ写した変位listdef::入力へ写した変位List;
+use super::強さを掛けた変位の和def::強さを掛けた変位の和;
 use super::当て先の集計def::当て先の集計;
 use super::控えた形ごとの写し直しmapdef::控えた形ごとの写し直しMap;
 use super::{シェイプキー, シェイプキーの層};
@@ -67,6 +67,6 @@ impl シェイプキーの頂点を動かす事前計算 {
         if self.動かさない頂点の変位が全部零か && 動かした零でない変位の数 == 0 {
             return Some(層の計算の結果::from入力のまま(&self.入力, 集計.calc層の状態()));
         }
-        Some(calc零でない変位の和を当てた結果(&self.入力, &動かした変位list, 集計.calc層の状態()))
+        Some(強さを掛けた変位の和::from全頂点順の変位list(動かした変位list).calc零かを走査せずに当てた結果(&self.入力, 集計.calc層の状態()))
     }
 }
