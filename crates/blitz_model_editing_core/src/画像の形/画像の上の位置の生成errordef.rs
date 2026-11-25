@@ -1,0 +1,23 @@
+//! 画像の上の位置の生成Error: 渡した成分が、画像の上の位置として使えない理由。
+
+use blitz_design::{MValueObject, M不変Data};
+
+/// 画像の上の位置の生成Errorとは、渡した横か縦の成分が有限値でなく、画像の上の位置として使えない理由のことである。
+#[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
+pub enum 画像の上の位置の生成Error {
+    /// 横の成分が有限値でない。
+    #[error("画像の上の位置の横{横}は、有限値でなければならない")]
+    横が有限値でない {
+        /// 渡した横の成分。
+        横: f32,
+    },
+    /// 縦の成分が有限値でない。
+    #[error("画像の上の位置の縦{縦}は、有限値でなければならない")]
+    縦が有限値でない {
+        /// 渡した縦の成分。
+        縦: f32,
+    },
+}
+
+impl M不変Data for 画像の上の位置の生成Error {}
+impl MValueObject for 画像の上の位置の生成Error {}
