@@ -1,10 +1,10 @@
-//! 画像の上の位置の生成Error: 渡した成分が、画像の上の位置として使えない理由。
+//! 画像の上の位置の置き換えError: 渡した成分が、画像の上の位置の横か縦を置き換える値として使えない理由。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 画像の上の位置の生成Errorとは、渡した横か縦の成分が有限値でなく、画像の上の位置として使えない理由のことである。
+/// 画像の上の位置の置き換えErrorとは、渡した横か縦の成分が有限値でなく、画像の上の位置の横か縦を置き換える値として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
-pub enum 画像の上の位置の生成Error {
+pub enum 画像の上の位置の置き換えError {
     /// 横の成分が有限値でない。
     #[error("画像の上の位置の横{横}は、有限値でなければならない")]
     横が有限値でない {
@@ -19,5 +19,5 @@ pub enum 画像の上の位置の生成Error {
     },
 }
 
-impl M不変Data for 画像の上の位置の生成Error {}
-impl MValueObject for 画像の上の位置の生成Error {}
+impl M不変Data for 画像の上の位置の置き換えError {}
+impl MValueObject for 画像の上の位置の置き換えError {}
