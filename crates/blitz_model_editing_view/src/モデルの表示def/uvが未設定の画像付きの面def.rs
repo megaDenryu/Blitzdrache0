@@ -32,7 +32,7 @@ impl UVが未設定の画像付きの面 {
             if !材質.画像を持つスロットか(割り振り.面のスロット(面の添字)) {
                 continue;
             }
-            let 未設定の角がある = uvlist.is_none_or(|列| 列.get(角の範囲).is_none_or(|角のuvlist| 角のuvlist.iter().any(|角のuv| *角のuv == 面の角のUV::未設定)));
+            let 未設定の角がある = uvlist.is_none_or(|列| 列.get(角の範囲).is_none_or(|角のuvlist| 角のuvlist.contains(&面の角のUV::未設定)));
             面の数 += usize::from(未設定の角がある);
         }
         NonZeroUsize::new(面の数).map(|面の数| Self { 面の数 })
