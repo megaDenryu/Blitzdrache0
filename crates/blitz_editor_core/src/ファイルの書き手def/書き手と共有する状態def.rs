@@ -8,8 +8,8 @@
 
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use super::明示の保存の仕事def::明示の保存の仕事;
 use super::受け渡し口def::受け渡し口;
+use super::明示の保存の仕事def::明示の保存の仕事;
 use super::書き手の異常終了を知らせる見張りdef::書き手の異常終了を知らせる見張り;
 use super::書き終えた明示の保存def::書き終えた明示の保存;
 use super::自動保存の仕事def::自動保存の仕事;

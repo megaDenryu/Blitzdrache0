@@ -42,6 +42,8 @@ mod ファイルの保存先の変換errordef;
 mod ファイルの名前を付けて保存errordef;
 #[path = "ファイルの拡張子def.rs"]
 mod ファイルの拡張子def;
+#[path = "ファイルの書き手def.rs"]
+mod ファイルの書き手def;
 #[path = "ファイルの種類def.rs"]
 mod ファイルの種類def;
 #[path = "ファイルの種類の名前def.rs"]
@@ -84,12 +86,12 @@ mod 保存できるファイルdef;
 mod 保存の内容def;
 #[path = "保存の内容の形def.rs"]
 mod 保存の内容の形def;
-#[path = "保存の材料def.rs"]
-mod 保存の材料def;
 #[path = "保存の形のバージョンdef.rs"]
 mod 保存の形のバージョンdef;
 #[path = "保存の形のバージョンの確認errordef.rs"]
 mod 保存の形のバージョンの確認errordef;
+#[path = "保存の材料def.rs"]
+mod 保存の材料def;
 #[path = "保存先def.rs"]
 mod 保存先def;
 #[path = "保存先と保存した時点def.rs"]
@@ -172,12 +174,14 @@ mod 操作の履歴def;
 mod 是正方法def;
 #[path = "書き戻した結果def.rs"]
 mod 書き戻した結果def;
-#[path = "書き手からの知らせの受け手def.rs"]
-mod 書き手からの知らせの受け手def;
-#[path = "書き終えた保存の結果def.rs"]
-mod 書き終えた保存の結果def;
 #[path = "書き戻しの可否def.rs"]
 mod 書き戻しの可否def;
+#[path = "書き手からの知らせの受け手def.rs"]
+mod 書き手からの知らせの受け手def;
+#[path = "書き手へ渡す内容def.rs"]
+mod 書き手へ渡す内容def;
+#[path = "書き終えた保存の結果def.rs"]
+mod 書き終えた保存の結果def;
 #[path = "検査した件数def.rs"]
 mod 検査した件数def;
 #[path = "検査できるファイルdef.rs"]
@@ -240,12 +244,8 @@ mod 自動保存の候補listdef;
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
 mod 自動保存の復旧def;
-#[path = "ファイルの書き手def.rs"]
-mod ファイルの書き手def;
 #[path = "自動保存の組み方def.rs"]
 mod 自動保存の組み方def;
-#[path = "書き手へ渡す内容def.rs"]
-mod 書き手へ渡す内容def;
 #[path = "読み書きする保存の形のバージョンdef.rs"]
 mod 読み書きする保存の形のバージョンdef;
 #[path = "読めなかった理由kinddef.rs"]
@@ -340,9 +340,9 @@ pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
 pub use 操作の名前def::操作の名前;
 pub use 是正方法def::{是正方法, 是正方法の生成Error};
 pub use 書き戻した結果def::書き戻した結果;
+pub(crate) use 書き戻しの可否def::書き戻しの可否;
 pub use 書き手からの知らせの受け手def::書き手からの知らせの受け手;
 pub use 書き終えた保存の結果def::書き終えた保存の結果;
-pub(crate) use 書き戻しの可否def::書き戻しの可否;
 pub use 検査した件数def::検査した件数;
 pub use 検査できるファイルdef::検査できるファイル;
 pub use 検査の指摘def::検査の指摘;
