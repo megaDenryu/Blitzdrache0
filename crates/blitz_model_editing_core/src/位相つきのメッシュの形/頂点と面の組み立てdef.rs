@@ -58,7 +58,7 @@ impl 頂点と面の組み立て {
     // 不変条件を確かめて、頂点の列と面の列にする。
     pub(super) fn try_into頂点と面(self) -> Result<(Vec<メッシュの頂点>, Vec<メッシュの面>), 位相つきのメッシュの生成Error> {
         let Self { 頂点list, 組み立て中の面list } = self;
-        let 番号map = try_to頂点の番号Map(&頂点list)?;
+        let 番号map = try_to頂点の番号map(&頂点list)?;
         check面の識別子が重ならない(&組み立て中の面list)?;
         let 面list = 組み立て中の面list
             .into_iter()
@@ -76,7 +76,7 @@ impl 頂点と面の組み立て {
 }
 
 // 頂点の識別子から頂点の番号を探す表を作る。同じ識別子の頂点が2つあれば拒む。
-fn try_to頂点の番号Map(頂点list: &[メッシュの頂点]) -> Result<頂点の番号Map<'_>, 位相つきのメッシュの生成Error> {
+fn try_to頂点の番号map(頂点list: &[メッシュの頂点]) -> Result<頂点の番号Map<'_>, 位相つきのメッシュの生成Error> {
     let mut 番号map: 頂点の番号Map<'_> = HashMap::with_capacity_and_hasher(頂点list.len(), 識別子のハッシュ器::default());
     for (添字, 頂点) in 頂点list.iter().enumerate() {
         if 番号map.insert(頂点.識別子(), 頂点の番号::from添字(添字)).is_some() {
