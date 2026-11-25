@@ -74,35 +74,28 @@ impl 扱う形の選択<'_> {
         (要約.数 != 0).then_some(要約)
     }
 
-    pub(crate) fn find辺の番号set(self, メッシュ: &位相つきのメッシュ) -> Option<BTreeSet<辺の番号>> {
+    /// 選択を、扱う形のメッシュの要素の番号で表す。選択は1つの領域なので、その領域の選択肢1つになる。箱の選択の属性が、その領域の番号の集合を返さなければ None を返す。
+    pub(crate) fn to選んだ要素の番号(self, メッシュ: &位相つきのメッシュ) -> Option<選んだ要素の番号> {
         match self {
-            Self::箱(選択) => 選択.find辺の番号set(),
-            Self::パネル(選んだ要素::辺(集合)) => Some(メッシュ.iter辺の番号と辺().filter(|(_, 要素)| 集合.contains(&メッシュ.辺の両端(要素))).map(|(番号, _)| 番号).collect()),
-            Self::パネル(_) => None,
+            Self::箱(選択) => match 選択.領域() {
+                要素の領域::頂点 => 選択.find頂点の番号set().map(選んだ要素の番号::頂点),
+                要素の領域::辺 => 選択.find辺の番号set().map(選んだ要素の番号::辺),
+                要素の領域::面 => 選択.find面の番号set().map(選んだ要素の番号::面),
+            },
+            Self::パネル(選んだ要素::頂点(集合)) => Some(選んだ要素の番号::頂点(メッシュ.iter頂点の番号と頂点().filter(|(_, 頂点)| 集合.contains(頂点.識別子())).map(|(番号, _)| 番号).collect())),
+            Self::パネル(選んだ要素::辺(集合)) => Some(選んだ要素の番号::辺(メッシュ.iter辺の番号と辺().filter(|(_, 要素)| 集合.contains(&メッシュ.辺の両端(要素))).map(|(番号, _)| 番号).collect())),
+            Self::パネル(選んだ要素::面(集合)) => Some(選んだ要素の番号::面(メッシュ.iter面の番号と面().filter(|(_, 要素)| 集合.contains(要素.識別子())).map(|(番号, _)| 番号).collect())),
         }
-    }
-
-    pub(crate) fn find面の番号set(self, メッシュ: &位相つきのメッシュ) -> Option<BTreeSet<面の番号>> {
-        match self {
-            Self::箱(選択) => 選択.find面の番号set(),
-            Self::パネル(選んだ要素::面(集合)) => Some(メッシュ.iter面の番号と面().filter(|(_, 要素)| 集合.contains(要素.識別子())).map(|(番号, _)| 番号).collect()),
-            Self::パネル(_) => None,
-        }
-    }
-
-    pub(crate) fn iter選んだ頂点の番号(self, メッシュ: &位相つきのメッシュ) -> impl Iterator<Item = 頂点の番号> {
-        let 箱の番号 = match self {
-            Self::箱(選択) => 選択.find頂点の番号set(),
-            Self::パネル(_) => None,
-        };
-        let パネルの頂点 = match self {
-            Self::パネル(選んだ要素::頂点(集合)) => Some(集合),
-            _ => None,
-        };
-        箱の番号.into_iter().flatten().chain(
-            パネルの頂点
-                .into_iter()
-                .flat_map(move |集合| メッシュ.iter頂点の番号と頂点().filter(move |(_, 頂点)| 集合.contains(頂点.識別子())).map(|(番号, _)| 番号)),
-        )
     }
 }
+
+/// 選んだ要素の番号とは、扱う形の選択を、扱う形のメッシュの要素の番号の集合で表したもののことである。選択は1つの領域なので、領域ごとの選択肢の1つである。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum 選んだ要素の番号 {
+    頂点(BTreeSet<頂点の番号>),
+    辺(BTreeSet<辺の番号>),
+    面(BTreeSet<面の番号>),
+}
+
+impl M不変Data for 選んだ要素の番号 {}
+impl MValueObject for 選んだ要素の番号 {}
