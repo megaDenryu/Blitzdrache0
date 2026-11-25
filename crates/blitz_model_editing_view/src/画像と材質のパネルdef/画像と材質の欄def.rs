@@ -4,6 +4,7 @@
 //! 切り出しの根拠は、欄を見分ける名前の付く概念を1つの型が所有することである。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の数値, 欄の番号, 欄の見出し};
 use blitz_model_editing_core::材質の識別子;
 
 use super::色の成分def::色の成分;
@@ -73,5 +74,24 @@ impl 画像と材質の欄 {
             Self::空の画像の名前 | Self::空の画像の幅 | Self::空の画像の高さ | Self::空の画像の色(_) | Self::新しい材質の名前 => true,
             Self::材質の名前(_) | Self::材質の基本色 { .. } | Self::材質の粗さ(_) | Self::材質の金属度(_) => false,
         }
+    }
+
+    /// この欄に文字列を入れた、書き換えられる文字の欄。
+    pub(crate) fn to文字の欄(self, 値: &str) -> インスペクターの欄<Self> {
+        インスペクターの欄::from書き換えられる値(欄の見出し::new(self.見出し()), self, 欄の値::文字列(値.to_owned()))
+    }
+
+    /// この欄に0以上の整数を入れた、書き換えられる番号の欄。
+    pub(crate) fn to番号の欄(self, 値: usize) -> インスペクターの欄<Self> {
+        インスペクターの欄::from書き換えられる値(欄の見出し::new(self.見出し()), self, 欄の値::番号(欄の番号::from添字(値)))
+    }
+
+    /// この欄に0以上1以下の倍率を入れた、書き換えられる数の欄。
+    pub(crate) fn to倍率の欄(self, 値: f32) -> インスペクターの欄<Self> {
+        let 数 = 欄の数値::new(f64::from(値))
+            .try_with下限(0.0)
+            .and_then(|数| 数.try_with上限(1.0))
+            .unwrap_or_else(|エラー| panic!("倍率の欄の範囲の端の0と1は数であり、下限が上限以下である不変条件が破れている: {エラー}"));
+        インスペクターの欄::from書き換えられる値(欄の見出し::new(self.見出し()), self, 欄の値::倍率(数))
     }
 }
