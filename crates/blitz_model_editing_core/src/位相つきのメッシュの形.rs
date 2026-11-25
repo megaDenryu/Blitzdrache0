@@ -56,6 +56,8 @@ pub(crate) mod 隣接表の読み取り;
 mod 面のつながりdef;
 #[path = "位相つきのメッシュの形/面の番号def.rs"]
 mod 面の番号def;
+#[path = "位相つきのメッシュの形/面の角の確認.rs"]
+mod 面の角の確認;
 #[path = "位相つきのメッシュの形/面の角の番号def.rs"]
 mod 面の角の番号def;
 #[path = "位相つきのメッシュの形/面の角listdef.rs"]
