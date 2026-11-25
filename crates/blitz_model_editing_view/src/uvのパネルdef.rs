@@ -19,6 +19,7 @@ mod uvのパネルの描画材料def;
 mod uvの位置のハッシュ器def;
 #[path = "uvのパネルdef/uvの図の座標.rs"]
 mod uvの図の座標;
+#[cfg(test)] #[path = "uvのパネルdef/一仕事の筋書き足場tests.rs"] mod 一仕事の筋書き足場tests;
 #[path = "uvのパネルdef/uvの図の視点def.rs"]
 mod uvの図の視点def;
 #[path = "uvのパネルdef/uvの図形.rs"]
