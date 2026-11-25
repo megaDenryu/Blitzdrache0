@@ -13,6 +13,9 @@ impl UVの層 {
     pub(super) fn calc位置で写し直した面の角のuvlist(&self, 今: &位相つきのメッシュ, 識別子で追えた: &[Option<面の角のUV>]) -> Vec<面の角のUV> {
         let mut 補間 = None;
         let mut 面の角のuvlist = Vec::with_capacity(識別子で追えた.len());
+        // 面ごとに確保しないよう、角の位置と写し直す位置の列を使い回す。
+        let mut 角の位置list = Vec::new();
+        let mut 写し直す位置list = Vec::new();
         let mut 面の最初の角の添字 = 0;
         for 面 in 今.面list() {
             let 角の数 = 面.角list().len();
@@ -23,8 +26,10 @@ impl UVの層 {
                 continue;
             }
             let 補間 = 補間.get_or_insert_with(|| 面の角の値補間::from_uvの層(self, 今.頂点list()));
-            let 角の位置list: Vec<_> = 面.角list().iter().map(|角| 今.頂点(*角).位置()).collect();
-            let 写し直す位置list: Vec<_> = 角の位置list.iter().zip(追えた値list).filter(|(_, 追えた値)| 追えた値.is_none()).map(|(位置, _)| *位置).collect();
+            角の位置list.clear();
+            角の位置list.extend(面.角list().iter().map(|角| 今.頂点(*角).位置()));
+            写し直す位置list.clear();
+            写し直す位置list.extend(角の位置list.iter().zip(追えた値list).filter(|(_, 追えた値)| 追えた値.is_none()).map(|(位置, _)| *位置));
             let 写し直した値list = 補間.calc今の面のuvlist(&角の位置list, &写し直す位置list).unwrap_or_else(|| vec![面の角のUV::未設定; 写し直す位置list.len()]);
             let mut 写し直した値 = 写し直した値list.into_iter();
             for 追えた値 in 追えた値list {
