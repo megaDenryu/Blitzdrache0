@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::M不変Data;
 
 use super::入力へ写した変位listdef::入力へ写した変位List;
 use super::強さを掛けた変位の和def::強さを掛けた変位の和;
@@ -34,7 +34,6 @@ struct 入力へ写したシェイプキー {
 }
 
 impl M不変Data for 入力へ写したシェイプキー {}
-impl MValueObject for 入力へ写したシェイプキー {}
 
 impl シェイプキーの層 {
     // 対象のシェイプキーの強さを変える事前計算を作る。前提: 対象はこの層のシェイプキーである(呼び手の編集先が確かめる)。
