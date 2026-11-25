@@ -36,8 +36,7 @@ impl 画像 {
                 if let Some(作った区画) = 作った区画list.iter().find(|作った区画| 作った区画.寸法() == 区画の寸法) {
                     return Arc::clone(作った区画);
                 }
-                let 画素 = 色.repeat(区画の寸法.calc画素のバイト数() / 4).into_boxed_slice();
-                let 区画 = Arc::new(from正しい寸法と画素(区画の寸法, 画素));
+                let 区画 = Arc::new(from正しい寸法と画素(区画の寸法, 色.repeat(区画の寸法.calc画素のバイト数() / 4).into_boxed_slice()));
                 作った区画list.push(Arc::clone(&区画));
                 区画
             })
@@ -94,11 +93,10 @@ impl 画像 {
                 let 区画の寸法 = calc区画の寸法(寸法, 位置);
                 let 左のバイト = usize::from(位置.列()) * usize::from(画像の区画::一辺の画素の数) * 4;
                 let 上の行 = usize::from(位置.行()) * usize::from(画像の区画::一辺の画素の数);
-                let 区画の一行のバイト数 = usize::from(区画の寸法.幅()) * 4;
                 let mut 区画の画素 = Vec::with_capacity(区画の寸法.calc画素のバイト数());
                 for 行 in 上の行..上の行 + usize::from(区画の寸法.高さ()) {
                     let 行の始まり = 行 * 一行のバイト数 + 左のバイト;
-                    区画の画素.extend_from_slice(&画素[行の始まり..行の始まり + 区画の一行のバイト数]);
+                    区画の画素.extend_from_slice(&画素[行の始まり..行の始まり + usize::from(区画の寸法.幅()) * 4]);
                 }
                 Arc::new(from正しい寸法と画素(区画の寸法, 区画の画素.into_boxed_slice()))
             })
