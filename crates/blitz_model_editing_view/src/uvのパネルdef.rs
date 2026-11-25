@@ -25,6 +25,8 @@ mod uvの層の控えdef;
 mod uvの線分def;
 #[path = "uvのパネルdef/uvの選び方def.rs"]
 mod uvの選び方def;
+#[path = "uvのパネルdef/uvの位置のハッシュ器def.rs"]
+mod uvの位置のハッシュ器def;
 #[path = "uvのパネルdef/uvの重なりの除去.rs"]
 mod uvの重なりの除去;
 #[path = "uvのパネルdef/uvを動かしている途中def.rs"]
