@@ -1,14 +1,14 @@
-//! 同じファイルの更新番号と層では、面の線と点、および最初の島選択で求めた島を共有する。層の結果とその UV の列も持ち、島の列は持ち主の結果から求める。
+//! 同じファイルの更新番号と層では、面の線と点、および最初の島選択で求めた島を共有する。層の結果も持ち、UV の列はその結果のメッシュの属性から読み、島の列は持ち主の結果から求める。
 use super::uvの図形::面の図形list;
 use super::uvの線分def::UVの線分;
 use super::uvの重なりの除去::{iter重なりを除いた位置, iter重なりを除いた線分};
 use super::映しているuvの層def::映しているUVの層;
 use blitz_design::M共有される不変Data;
 use blitz_editor_core::開いている編集ファイルの識別子と更新番号;
-use blitz_model_editing_core::{UVの位置, 層の計算の結果, 面の角のUV, 面の角の番号};
+use blitz_model_editing_core::{UVの位置, 層の計算の結果, 面の角の番号};
 use sengen_egui::図形;
 use std::collections::BTreeSet;
-use std::sync::{Arc, OnceLock};
+use std::sync::OnceLock;
 
 /// ファイルの更新番号と層で決まる、層の結果と描画用の点・線分と、島の列。
 #[derive(Debug)]
@@ -16,7 +16,6 @@ pub(super) struct UVの層の控え {
     ファイル: 開いている編集ファイルの識別子と更新番号,
     層: crate::選んだ層def::選んだ層,
     元の結果: 層の計算の結果,
-    uvlist: Arc<[面の角のUV]>, // 元の結果のメッシュの UV の属性と同じ `Arc`(複製しない)
     線分list: Vec<UVの線分>,
     位置list: Vec<UVの位置>,
     島list: OnceLock<Vec<Vec<面の角の番号>>>,
@@ -43,7 +42,6 @@ impl UVの層の控え {
             ファイル: ファイル.識別子と更新番号(),
             層: 選び,
             元の結果: 結果.clone(),
-            uvlist: Arc::clone(結果.メッシュ().属性map().共有しているuvlist()?),
             線分list: iter重なりを除いた線分(層.iter面の線分(), 数).collect(),
             位置list: iter重なりを除いた位置(層.iter_uvを置いた面の角().map(|角| 角.位置()), 数).collect(),
             島list: OnceLock::new(),
@@ -57,7 +55,10 @@ impl UVの層の控え {
 
     /// 控えが持つ結果の、UV を置いた層。
     pub(super) fn 元の層(&self) -> 映しているUVの層<'_> {
-        映しているUVの層::from借りた値(self.元の結果.メッシュ(), &self.uvlist)
+        match 映しているUVの層::try_from結果(&self.元の結果) {
+            Some(層) => 層,
+            None => panic!("控えは UV の属性を読める結果からだけ作るので、元の結果は UV の属性を持つはずである(破れたのはバグである)"),
+        }
     }
 
     /// 控えの鍵の1つである、選んだ層。

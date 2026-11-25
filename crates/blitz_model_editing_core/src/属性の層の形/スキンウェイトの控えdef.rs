@@ -5,6 +5,7 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::{スキンウェイトの控えの生成Error, 控えた形};
+use crate::スキンウェイトの形::頂点のスキンウェイトList;
 use crate::頂点のスキンウェイト;
 
 /// スキンウェイトの控えとは、スキンの層が持つ、控えを取った時点の形(控えた形)と、その形の頂点の順の頂点ごとのスキンウェイトの列の組のことである。ウェイトの数は形の頂点の数に等しい。
@@ -12,7 +13,7 @@ use crate::頂点のスキンウェイト;
 #[derive(Debug, Clone, Default)]
 pub(crate) struct スキンウェイトの控え {
     形: Arc<控えた形>,
-    ウェイトlist: Arc<[頂点のスキンウェイト]>,
+    ウェイトlist: Arc<頂点のスキンウェイトList>,
 }
 
 impl M不変Data for スキンウェイトの控え {}
@@ -39,7 +40,7 @@ impl スキンウェイトの控え {
             });
         }
         Ok(Self {
-            形, ウェイトlist: Arc::from(ウェイトlist)
+            形, ウェイトlist: Arc::new(頂点のスキンウェイトList::fromウェイトlist(ウェイトlist))
         })
     }
 
@@ -50,6 +51,6 @@ impl スキンウェイトの控え {
 
     // 頂点ごとのスキンウェイトの列。控えた形の頂点の順である。
     pub(crate) fn ウェイトlist(&self) -> &[頂点のスキンウェイト] {
-        &self.ウェイトlist
+        self.ウェイトlist.ウェイトlist()
     }
 }

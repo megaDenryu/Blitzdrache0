@@ -13,9 +13,12 @@ mod uvの移動量def;
 mod uvの移動量の生成errordef;
 #[path = "uvの形/面の角のuvdef.rs"]
 mod 面の角のuvdef;
+#[path = "uvの形/面の角のuvlistdef.rs"]
+mod 面の角のuvlistdef;
 
 pub use uvの位置def::UVの位置;
 pub use uvの位置の生成errordef::UVの位置の生成Error;
 pub use uvの移動量def::UVの移動量;
 pub use uvの移動量の生成errordef::UVの移動量の生成Error;
 pub use 面の角のuvdef::面の角のUV;
+pub use 面の角のuvlistdef::面の角のUVList;

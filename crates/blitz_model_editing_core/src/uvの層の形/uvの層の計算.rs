@@ -8,7 +8,7 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::UVの層;
-use crate::{位相つきのメッシュ, 属性の値List, 属性の名前, 属性の鍵, 属性の領域, 層の状態, 層の計算の結果, 面の角のUV, 面の角の識別子};
+use crate::{位相つきのメッシュ, 属性の値List, 属性の名前, 属性の鍵, 属性の領域, 層の状態, 層の計算の結果, 面の角のUV, 面の角のUVList, 面の角の識別子};
 
 // 控えから今のメッシュへ写し直した、面の角の並び順の UV の列と、控えで `置いた` だった値を持ち越せずに未設定になった面の角の数。
 #[derive(Debug, Clone, PartialEq)]
@@ -44,7 +44,7 @@ impl UVの層 {
         if 状態 == 層の状態::当て先の全部を失った {
             return 層の計算の結果::from入力のまま(入力, 状態);
         }
-        let メッシュ = 入力.複製する().with属性を置いた(属性の鍵::from名前と領域(属性の名前::UV, 属性の領域::面の角), 属性の値List::UV(Arc::from(写し直した.uvlist)));
+        let メッシュ = 入力.複製する().with属性を置いた(属性の鍵::from名前と領域(属性の名前::UV, 属性の領域::面の角), 属性の値List::UV(Arc::new(面の角のUVList::from_uvlist(写し直した.uvlist))));
         層の計算の結果::from共有メッシュと状態(Arc::new(メッシュ), 状態)
     }
 

@@ -6,6 +6,9 @@ mod 面の角の既定の引き継ぎ;
 
 use std::cell::OnceCell;
 use std::collections::{BTreeMap, HashMap};
+use std::sync::Arc;
+
+use blitz_design::MEntity;
 
 use super::{メッシュの要素の番号, 位相つきのメッシュ, 位相つきのメッシュの生成Error, 要素の引き継ぎ, 辺の番号, 面の番号, 面の角の番号, 頂点の番号};
 use crate::要素の識別子::識別子のハッシュ器;
@@ -105,7 +108,7 @@ impl 領域の引き継ぎList<'_> {
             (属性の値List::真偽(入力の真偽list), Self::辺(list)) => calc真偽を流した値(list, 入力の真偽list),
             (属性の値List::真偽(入力の真偽list), Self::面(list)) => calc真偽を流した値(list, 入力の真偽list),
             (属性の値List::スキンウェイト(入力のウェイトlist), Self::頂点(list)) => 属性の値List::スキンウェイト(list.iter().map(|引き継ぎ| 引き継ぎ.calc頂点のスキンウェイト(入力のウェイトlist)).collect()),
-            (属性の値List::UV(入力のuvlist), Self::面の角(list)) => 属性の値List::UV(list.iter().map(|引き継ぎ| 引き継ぎ.calc面の角のuv(入力のuvlist)).collect()),
+            (属性の値List::UV(入力のuvlist), Self::面の角(list)) => 属性の値List::UV(Arc::new(list.iter().map(|引き継ぎ| 引き継ぎ.calc面の角のuv(入力のuvlist.uvlist())).collect())),
             (_, _) => panic!("属性の値の種類は鍵の領域に合う不変条件が破れている"),
         }
     }
