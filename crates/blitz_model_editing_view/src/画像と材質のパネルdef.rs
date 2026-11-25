@@ -11,8 +11,12 @@ mod ファイルを映すパネルの値の実装;
 mod ファイルを映すパネルの実装;
 #[path = "画像と材質のパネルdef/下書きへ置く計算.rs"]
 mod 下書きへ置く計算;
+#[path = "画像と材質のパネルdef/描いたときのファイルdef.rs"]
+mod 描いたときのファイルdef;
 #[path = "画像と材質のパネルdef/材質の欄の材料def.rs"]
 mod 材質の欄の材料def;
+#[path = "画像と材質のパネルdef/欄の値の取り出し.rs"]
+mod 欄の値の取り出し;
 #[path = "画像と材質のパネルdef/欄の操作を当てる計算.rs"]
 mod 欄の操作を当てる計算;
 #[path = "画像と材質のパネルdef/画像と材質のパネルの名乗り.rs"]
@@ -39,14 +43,10 @@ mod 画像の欄の材料def;
 mod 確定した値のコマンドの計算;
 #[path = "画像と材質のパネルdef/色の成分def.rs"]
 mod 色の成分def;
-#[path = "画像と材質のパネルdef/選んだ材質の欄の材料def.rs"]
-mod 選んだ材質の欄の材料def;
-#[path = "画像と材質のパネルdef/描いたときのファイルdef.rs"]
-mod 描いたときのファイルdef;
-#[path = "画像と材質のパネルdef/欄の値の取り出し.rs"]
-mod 欄の値の取り出し;
 #[path = "画像と材質のパネルdef/読み込んだ画像ファイルの計算.rs"]
 mod 読み込んだ画像ファイルの計算;
+#[path = "画像と材質のパネルdef/選んだ材質の欄の材料def.rs"]
+mod 選んだ材質の欄の材料def;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;

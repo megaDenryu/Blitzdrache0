@@ -6,10 +6,10 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::欄の値;
 use blitz_model_editing_core::{画像の寸法, 画像の寸法の生成Error, 画素の色};
 
+use super::欄の値の取り出し::{try_to文字列, try_to番号};
 use super::画像と材質の欄def::画像と材質の欄;
 use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
 use super::色の成分def::色の成分;
-use super::欄の値の取り出し::{try_to文字列, try_to番号};
 
 /// 空の画像の初めの一辺の画素数。
 const 空の画像の初めの一辺: u32 = 256;

@@ -53,7 +53,10 @@ impl 面の材質の控え {
     /// 材質Mapの `Arc` か UV の列の `Arc` が数えたときと違うか、まだ数えていなければ、UV が未設定の画像付きの面を数え直す。材質は、この割り振りと材質Mapから作った描画束の材質である。
     pub(super) fn uvの未設定を揃える(&mut self, メッシュ: &位相つきのメッシュ, 材質map: &Arc<材質Map>, 材質: &描画束の材質List) {
         let uvlist = メッシュ.属性map().共有しているuvlist();
-        let 同じ材料 = self.数えたuvの未設定.as_ref().is_some_and(|数えた| Arc::ptr_eq(&数えた.材質map, 材質map) && 数えた.uvlist.as_ref().map(Arc::as_ptr) == uvlist.map(Arc::as_ptr));
+        let 同じ材料 = self
+            .数えたuvの未設定
+            .as_ref()
+            .is_some_and(|数えた| Arc::ptr_eq(&数えた.材質map, 材質map) && 数えた.uvlist.as_ref().map(Arc::as_ptr) == uvlist.map(Arc::as_ptr));
         if 同じ材料 {
             return;
         }

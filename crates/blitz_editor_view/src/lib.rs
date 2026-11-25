@@ -191,12 +191,12 @@ mod 編集の受け付けdef;
 mod 編集モードの番号def;
 #[path = "編集対象の見出しdef.rs"]
 mod 編集対象の見出しdef;
-#[path = "読み込んだ画像ファイルdef.rs"]
-mod 読み込んだ画像ファイルdef;
 #[path = "視点の操作def.rs"]
 mod 視点の操作def;
 #[path = "視線の光線def.rs"]
 mod 視線の光線def;
+#[path = "読み込んだ画像ファイルdef.rs"]
+mod 読み込んだ画像ファイルdef;
 #[path = "識別子を添えたファイルを映すパネルの変更def.rs"]
 mod 識別子を添えたファイルを映すパネルの変更def;
 #[path = "輪の平面の上の変位def.rs"]
@@ -312,9 +312,9 @@ pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
 pub use 編集の受け付けdef::編集の受け付け;
 pub use 編集モードの番号def::編集モードの番号;
 pub use 編集対象の見出しdef::編集対象の見出し;
-pub use 読み込んだ画像ファイルdef::読み込んだ画像ファイル;
 pub use 視点の操作def::{視点の向き, 視点の操作};
 pub use 視線の光線def::視線の光線;
+pub use 読み込んだ画像ファイルdef::読み込んだ画像ファイル;
 pub use 識別子を添えたファイルを映すパネルの変更def::識別子を添えたファイルを映すパネルの変更;
 pub use 輪の平面の上の変位def::輪の平面の上の変位;
 pub use 道具のパネルdef::道具のパネル;
