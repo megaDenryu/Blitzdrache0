@@ -10,6 +10,7 @@ use blitz_editor_draw_bundle::描画束の借用;
 use blitz_model_editing_core::{画像, 画像の区画, 画像の寸法, 画像の識別子};
 use blitz_render::{レンダラーError, 編集する画像の区画, 編集する画像の識別子};
 
+use crate::送った区画の列;
 use super::モデルの表示Error;
 use super::描画へ貸す区画の画素def::{to編集する画像の寸法, try_to編集する画像の区画};
 use super::描画束の材質listdef::描画束の材質List;
@@ -27,7 +28,7 @@ pub(super) struct 送った画像Map {
 struct 送った画像 {
     描画の画像: 編集する画像の識別子,
     寸法: 画像の寸法,
-    区画list: Vec<Arc<画像の区画>>, // 区画の `Arc` を持つので、送った後にファイルが手放しても番地は使い回されない
+    区画list: 送った区画の列, // 区画の `Arc` を持つので、送った後にファイルが手放しても番地は使い回されない
 }
 
 impl 送った画像Map {
@@ -90,10 +91,10 @@ impl 送った画像Map {
 impl 送った画像 {
     // ファイルの区画に仮の区画を重ねた区画の並びで、画像を登録する。画素は写さず、全画素の配列も組まない。
     fn try_登録する(借用: &mut 描画束の借用<'_>, 画像: 画像の識別子, ファイルの画像: &画像, 材質と画像: &扱う形の材質と画像<'_>) -> Result<Self, モデルの表示Error> {
-        let 区画list: Vec<Arc<画像の区画>> = ファイルの画像.iter区画().map(|(位置, 区画)| Arc::clone(材質と画像.重ねた区画(画像, 位置, 区画))).collect();
+        let 区画list = 送った区画の列::from区画(送った区画の列::iter重ねた区画(画像, ファイルの画像, *材質と画像));
         let 描画の区画list = ファイルの画像
             .iter区画()
-            .zip(&区画list)
+            .zip(区画list.iter送った区画())
             .map(|((位置, _), 区画)| try_to編集する画像の区画(位置, 区画))
             .collect::<Result<Vec<編集する画像の区画>, レンダラーError>>()
             .map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?;
@@ -111,19 +112,17 @@ impl 送った画像 {
     fn try_違う区画を送る(&mut self, 借用: &mut 描画束の借用<'_>, 画像: 画像の識別子, ファイルの画像: &画像, 材質と画像: &扱う形の材質と画像<'_>) -> Result<(), モデルの表示Error> {
         let mut 違う区画list: Vec<(usize, Arc<画像の区画>)> = Vec::new();
         let mut 描画の区画list: Vec<編集する画像の区画> = Vec::new();
-        for (添字, ((位置, ファイルの区画), 前の区画)) in ファイルの画像.iter区画().zip(&self.区画list).enumerate() {
-            let 今の区画 = 材質と画像.重ねた区画(画像, 位置, ファイルの区画);
-            if !Arc::ptr_eq(今の区画, 前の区画) {
-                描画の区画list.push(try_to編集する画像の区画(位置, 今の区画).map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?);
-                違う区画list.push((添字, Arc::clone(今の区画)));
-            }
+        let 今 = 送った区画の列::iter重ねた区画(画像, ファイルの画像, *材質と画像);
+        for (添字, 位置, 今の区画) in self.区画list.iter違う区画(今) {
+            描画の区画list.push(try_to編集する画像の区画(位置, 今の区画).map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?);
+            違う区画list.push((添字, Arc::clone(今の区画)));
         }
         if 描画の区画list.is_empty() {
             return Ok(());
         }
         借用.try_編集する画像の区画を書き換える(self.描画の画像, &描画の区画list).map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?;
         for (添字, 区画) in 違う区画list {
-            self.区画list[添字] = 区画;
+            self.区画list.送った区画を覚える(添字, 区画);
         }
         Ok(())
     }

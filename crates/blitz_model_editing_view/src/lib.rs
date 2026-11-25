@@ -16,6 +16,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "送った区画の列def.rs"]
+mod 送った区画の列def;
+pub use 送った区画の列def::送った区画の列;
+
 #[path = "uvのパネルdef.rs"]
 mod uvのパネルdef;
 #[path = "uvのパネルの読み方def.rs"]

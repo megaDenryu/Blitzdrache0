@@ -82,6 +82,7 @@ impl メインでないビューポートの表 {
         }
         let 全部 = self.全部の情報();
         let mut 入力 = self.ビューポート.get_mut(&識別子.this).and_then(メインでないビューポート::開いたmut).map(開いたビューポート::take_eguiの入力).unwrap_or_default();
+        入力.max_texture_side = Some(super::super::ui描画::UI描画の入力と変換::テクスチャの辺の上限);
         入力.viewport_id = 識別子.this;
         入力.viewports = 全部;
         入力

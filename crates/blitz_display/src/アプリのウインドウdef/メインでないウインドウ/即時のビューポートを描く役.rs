@@ -20,7 +20,7 @@ pub(super) fn 即時のビューポートを描く役を登録する(本体: &eg
 fn render即時のビューポート(表: &Weak<RefCell<メインでないビューポートの表>>, 本体: &egui::Context, ビューポート: egui::ImmediateViewport<'_>) {
     let egui::ImmediateViewport { ids, builder, mut viewport_ui_cb } = ビューポート;
     let Some(表) = 表.upgrade() else {
-        let 入力 = egui::RawInput { viewport_id: ids.this, ..Default::default() };
+        let 入力 = egui::RawInput { viewport_id: ids.this, max_texture_side: Some(super::super::ui描画::UI描画の入力と変換::テクスチャの辺の上限), ..Default::default() };
         let _ = 本体.run(入力, |本体| viewport_ui_cb(本体));
         return;
     };
