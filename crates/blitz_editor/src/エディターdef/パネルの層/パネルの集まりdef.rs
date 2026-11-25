@@ -7,7 +7,6 @@
 
 use super::uvのパネルの下地のテクスチャdef::UVのパネルの下地のテクスチャ;
 use blitz_chunk_editing_view::チャンク編集のパネル;
-use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_editor_view::{
     エディターの画面, シーンビュー欄の前回の状態, パネルの操作, パネルの番号, パネルの種類, ファイルの選び方, 画面から求めた操作, 道具が働くパネル, 道具の設定, 道具の設定の変更, 道具の識別子
