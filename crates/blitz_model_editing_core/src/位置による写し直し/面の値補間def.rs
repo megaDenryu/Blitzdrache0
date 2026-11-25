@@ -10,6 +10,7 @@ use super::三角形の通し番号def::三角形の通し番号;
 use super::値を持つ三角形def::値を持つ三角形;
 use super::距離の2乗def::距離の2乗;
 use super::{控えた値の頂点, 範囲の外の扱い, 面の上で混ぜる値};
+use crate::要素の識別子::識別子のハッシュ器;
 use crate::{メッシュの頂点, 控えた面, 頂点の識別子};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -35,8 +36,8 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
 
 // 控えた面の全部を、面の順に、最初の角を共有する扇形の三角形へ分ける。通し番号は、作った三角形の順の添字である。
 fn calc全部の面を扇形に分けた三角形list<'a, 値: 面の上で混ぜる値>(頂点list: &[控えた値の頂点<'a, 値>], 面list: &[控えた面], 今の頂点list: &[メッシュの頂点]) -> Vec<値を持つ三角形<'a, 値>> {
-    let 頂点map: HashMap<&頂点の識別子, &控えた値の頂点<'a, 値>> = 頂点list.iter().map(|頂点| (頂点.識別子(), 頂点)).collect();
-    let 今の位置map: HashMap<&頂点の識別子, 位置<ローカル>> = 今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();
+    let 頂点map: HashMap<&頂点の識別子, &控えた値の頂点<'a, 値>, 識別子のハッシュ器> = 頂点list.iter().map(|頂点| (頂点.識別子(), 頂点)).collect();
+    let 今の位置map: HashMap<&頂点の識別子, 位置<ローカル>, 識別子のハッシュ器> = 今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();
     let mut 三角形list = Vec::new();
     for 面 in 面list {
         let 元の角list: Vec<&控えた値の頂点<'a, 値>> = 面.角の頂点list().iter().filter_map(|角| 頂点map.get(角).copied()).collect();
@@ -47,7 +48,7 @@ fn calc全部の面を扇形に分けた三角形list<'a, 値: 面の上で混�
 }
 
 // 控えた面の角の位置。今のメッシュに角の頂点が全部あれば今の位置、1つでも無ければ控えた位置である。
-fn calc面の角の位置list<'a, 値>(面: &控えた面, 元の角list: &[&控えた値の頂点<'a, 値>], 今の位置map: &HashMap<&頂点の識別子, 位置<ローカル>>) -> Vec<位置<ローカル>> {
+fn calc面の角の位置list<'a, 値>(面: &控えた面, 元の角list: &[&控えた値の頂点<'a, 値>], 今の位置map: &HashMap<&頂点の識別子, 位置<ローカル>, 識別子のハッシュ器>) -> Vec<位置<ローカル>> {
     let 今の角の位置list: Option<Vec<位置<ローカル>>> = 面.角の頂点list().iter().map(|角| 今の位置map.get(角).copied()).collect();
     今の角の位置list.unwrap_or_else(|| 元の角list.iter().map(|頂点| 頂点.位置()).collect())
 }

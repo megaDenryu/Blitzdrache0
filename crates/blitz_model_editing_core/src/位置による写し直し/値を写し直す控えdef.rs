@@ -7,6 +7,7 @@ use blitz_design::MEntity;
 
 use super::面の値補間def::面の値補間;
 use super::{控えた値の頂点, 範囲の外の扱い, 面の上で混ぜる値};
+use crate::要素の識別子::識別子のハッシュ器;
 use crate::{位相つきのメッシュ, 控えた面, 頂点の識別子};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -35,7 +36,7 @@ impl<'a, 値: 面の上で混ぜる値> 値を写し直す控え<'a, 値> {
     }
 
     // 控えた頂点の識別子と、その頂点の値の対応表。
-    fn calc識別子ごとの値map(&self) -> HashMap<&頂点の識別子, &値> {
+    fn calc識別子ごとの値map(&self) -> HashMap<&頂点の識別子, &値, 識別子のハッシュ器> {
         self.頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.値())).collect()
     }
 }
