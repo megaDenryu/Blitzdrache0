@@ -52,6 +52,11 @@ impl モデル全体の値の置き換え {
         self.モデルの骨格.is_none() && self.名前付きの画像map.is_none() && self.材質map.is_none()
     }
 
+    // 名前付きの画像Mapの置き換え。置き換えなければ None を返す。取り消しの材料が持つ前の名前付きの画像Mapから、消した画像を探すときに使う。
+    pub(crate) fn 名前付きの画像map(&self) -> Option<&名前付きの画像Map> {
+        self.名前付きの画像map.as_ref()
+    }
+
     // モデルの骨格の置き換え。仮の計算で、モデルの骨格のコマンドを仮に当てたモデルの骨格を作るときに使う。
     pub(crate) fn intoモデルの骨格(self) -> Option<モデルの骨格> {
         self.モデルの骨格
