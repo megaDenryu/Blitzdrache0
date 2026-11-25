@@ -59,6 +59,8 @@ mod 押し出し;
 mod 控えた面def;
 #[path = "控えた面の生成errordef.rs"]
 mod 控えた面の生成errordef;
+#[path = "確保を抑えた列def.rs"]
+mod 確保を抑えた列def;
 #[path = "箱のメッシュ.rs"]
 mod 箱のメッシュ;
 #[path = "箱の要素の役.rs"]
