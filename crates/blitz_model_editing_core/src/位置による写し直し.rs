@@ -2,6 +2,8 @@
 
 #[path = "位置による写し直し/三角形の箱の木def.rs"]
 mod 三角形の箱の木def;
+#[path = "位置による写し直し/三角形の索引def.rs"]
+mod 三角形の索引def;
 #[path = "位置による写し直し/三角形の辺kinddef.rs"]
 mod 三角形の辺kinddef;
 #[path = "位置による写し直し/三角形の通し番号def.rs"]

@@ -7,17 +7,17 @@ use std::collections::HashMap;
 use blitz_design::{MEntity, M不変Data};
 use blitz_math::{ローカル, 位置};
 
-use super::三角形の箱の木def::三角形の箱の木;
+use super::三角形の索引def::三角形の索引;
 use super::写し直しの元の面def::写し直しの元の面;
 use crate::位相つきのメッシュの形::try_calc角の位置listの法線;
 use crate::{UVの層, メッシュの頂点, 面の角のUV};
 
-/// 面の角の値補間とは、控えた形の全部の面を扇形に分けた三角形の索引と、三角形の通し番号から元の面を参照する対応と、元の面ごとの三角形の列と法線の組のことである。
+/// 面の角の値補間とは、控えた形の全部の面を扇形に分けた三角形の索引と、三角形の通し番号から元の面を参照する対応と、元の面ごとの三角形の範囲と法線の組のことである。三角形は索引の列に1つだけ持つ。
 /// 元の面の角の位置は、今のメッシュに全部の角の頂点があれば今の位置、無ければ控えた位置である(`面の値補間` と同じ規則)。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 面の角の値補間<'a> {
-    索引: Option<三角形の箱の木<'a, 面の角のUV>>,
-    元の面list: Vec<写し直しの元の面<'a, 面の角のUV>>,
+    索引: 三角形の索引<'a, 面の角のUV>,
+    元の面list: Vec<写し直しの元の面>,
     三角形ごとの元の面の添字list: Vec<usize>, // 三角形の通し番号の添字ごとに、対応する元の面の添字を持つ列
 }
 
@@ -30,6 +30,7 @@ impl<'a> 面の角の値補間<'a> {
         let 控えの位置map: HashMap<_, _> = 形.頂点list().iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();
         let 今の位置map: HashMap<_, _> = 今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();
         let mut 元の面list = Vec::new();
+        let mut 三角形list = Vec::new();
         let mut 三角形ごとの元の面の添字list = Vec::new();
         let mut 面の最初の角の添字 = 0;
         for 面 in 形.面list() {
@@ -47,16 +48,15 @@ impl<'a> 面の角の値補間<'a> {
                     })
                     .collect(),
             };
-            let 元の面 = 写し直しの元の面::from角の位置と値(&角の位置list, 角の値list, 三角形ごとの元の面の添字list.len());
-            if 元の面.三角形list().is_empty() {
+            let 元の面 = 写し直しの元の面::from角の位置と値(&角の位置list, 角の値list, &mut 三角形list);
+            if 元の面.三角形の数() == 0 {
                 continue;
             }
-            三角形ごとの元の面の添字list.extend(std::iter::repeat_n(元の面list.len(), 元の面.三角形list().len()));
+            三角形ごとの元の面の添字list.extend(std::iter::repeat_n(元の面list.len(), 元の面.三角形の数()));
             元の面list.push(元の面);
         }
-        let 三角形list = 元の面list.iter().flat_map(|元の面| 元の面.三角形list().iter().cloned()).collect();
         Self {
-            索引: 三角形の箱の木::from三角形list(三角形list),
+            索引: 三角形の索引::from三角形list(三角形list),
             元の面list,
             三角形ごとの元の面の添字list,
         }
@@ -65,14 +65,13 @@ impl<'a> 面の角の値補間<'a> {
     // 今の面1つについて、面の角の位置の平均に一番近い元の面を決め、対象の位置ごとの UV を返す。元の面が1つも無いか、元の面と今の面の法線の内積が負なら None を返す。
     // 前提: 今の面の角の位置は3つ以上ある。
     pub(crate) fn calc今の面のuvlist(&self, 今の面の角の位置list: &[位置<ローカル>], 対象の位置list: &[位置<ローカル>]) -> Option<Vec<面の角のUV>> {
-        let 索引 = self.索引.as_ref()?;
         let mut 最近点 = None;
-        索引.find最近点(calc位置の平均(今の面の角の位置list), &mut 最近点);
+        self.索引.find最近点(calc位置の平均(今の面の角の位置list), &mut 最近点);
         let 元の面 = &self.元の面list[self.三角形ごとの元の面の添字list[最近点?.通し番号().添字()]];
         if 元の面.表と裏が逆か(try_calc角の位置listの法線(今の面の角の位置list).ok()) {
             return None;
         }
-        対象の位置list.iter().map(|位置| 元の面.calc位置の値(*位置)).collect()
+        対象の位置list.iter().map(|位置| 元の面.calc位置の値(self.索引.三角形list(), *位置)).collect()
     }
 }
 

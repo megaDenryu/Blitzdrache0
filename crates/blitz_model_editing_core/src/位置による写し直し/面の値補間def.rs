@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use blitz_design::MEntity;
 use blitz_math::{ローカル, 位置};
 
-use super::三角形の箱の木def::三角形の箱の木;
+use super::三角形の索引def::三角形の索引;
 use super::三角形の通し番号def::三角形の通し番号;
 use super::値を持つ三角形def::値を持つ三角形;
 use super::距離の2乗def::距離の2乗;
@@ -14,7 +14,7 @@ use crate::{メッシュの頂点, 控えた面, 頂点の識別子};
 
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 面の値補間<'a, 値> {
-    索引: Option<三角形の箱の木<'a, 値>>,
+    索引: 三角形の索引<'a, 値>,
     許容距離の2乗: Option<距離の2乗>,
 }
 
@@ -23,13 +23,13 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
         let 三角形list = calc全部の面を扇形に分けた三角形list(頂点list, 面list, 今の頂点list);
         let 許容距離の2乗 = 範囲の外.calc許容距離の2乗(頂点list.iter().map(|頂点| 頂点.位置()));
         Self {
-            索引: 三角形の箱の木::from三角形list(三角形list),
+            索引: 三角形の索引::from三角形list(三角形list),
             許容距離の2乗,
         }
     }
 
     pub(super) fn calc値(&self, 対象: 位置<ローカル>, 範囲の外: &範囲の外の扱い<値::写し直した値>) -> 値::写し直した値 {
-        範囲の外.calc値(対象, self.索引.as_ref(), self.許容距離の2乗)
+        範囲の外.calc値(対象, &self.索引, self.許容距離の2乗)
     }
 }
 

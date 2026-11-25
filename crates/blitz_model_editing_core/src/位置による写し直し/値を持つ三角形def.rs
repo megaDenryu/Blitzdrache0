@@ -30,6 +30,10 @@ impl<'a, 値: 面の上で混ぜる値> 値を持つ三角形<'a, 値> {
         self.範囲
     }
 
+    pub(super) fn 通し番号(&self) -> 三角形の通し番号 {
+        self.通し番号
+    }
+
     pub(super) fn calc最近点(&self, 対象: 位置<ローカル>) -> 最近点の候補<'a, 値> {
         最近点の候補::from通し番号と最近点と値(self.通し番号, self.三角形.calc最近点の距離と重心座標(対象), self.角の値list)
     }
