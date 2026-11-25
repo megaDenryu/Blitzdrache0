@@ -10,8 +10,8 @@
 
 use super::識別子の境界::識別子の文字か;
 
-/// 定義が持ってはならない内部可変性の型。名前が現れることで判定するため、修飾を書いた表記にも当たる。
-const 内部可変性の型一覧: [&str; 5] = ["RefCell", "Mutex", "RwLock", "Cell", "Atomic"];
+/// 定義が持ってはならない内部可変性の型。名前が現れることで判定するため、修飾を書いた表記にも当たる。`OnceCell`・`LazyCell` は `Cell` に当たり、`OnceLock`・`LazyLock` は名前に `Cell` を含まないので別に挙げる(どちらも `&self` から1回だけ書き込める)。
+const 内部可変性の型一覧: [&str; 7] = ["RefCell", "Mutex", "RwLock", "Cell", "Atomic", "OnceLock", "LazyLock"];
 
 /// 定義の本文が参照・生ポインタ・内部可変性を持つときの説明。どれも持たなければ空である。
 pub fn 定義が破った純粋データの規約の説明一覧(定義: &str) -> Vec<String> {
