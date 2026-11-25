@@ -26,9 +26,7 @@ impl 材質スロットの割り振り {
     pub(super) fn try_from面の材質list(面の材質list: Option<&[面の材質]>, 面の数: usize) -> Result<Self, モデルの表示Error> {
         let 面ごとの鍵 = |添字: usize| 面の材質list.and_then(|列| 列.get(添字)).and_then(|面の材質| to並べる鍵(*面の材質));
         let mut 鍵set: BTreeSet<Option<材質の識別子>> = BTreeSet::new();
-        for 添字 in 0..面の数 {
-            鍵set.insert(面ごとの鍵(添字));
-        }
+        鍵set.extend((0..面の数).map(&面ごとの鍵)); // 1つずつ足す(collect は面の数の組を並べ替える)
         if 鍵set.is_empty() {
             鍵set.insert(None);
         }
