@@ -84,6 +84,8 @@ mod 保存できるファイルdef;
 mod 保存の内容def;
 #[path = "保存の内容の形def.rs"]
 mod 保存の内容の形def;
+#[path = "保存の材料def.rs"]
+mod 保存の材料def;
 #[path = "保存の形のバージョンdef.rs"]
 mod 保存の形のバージョンdef;
 #[path = "保存の形のバージョンの確認errordef.rs"]
