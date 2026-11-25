@@ -12,19 +12,19 @@ use crate::vulkan::graph;
 use crate::積むパスの名前;
 
 /// 転送があれば、画像を1枚につき1度だけ登録し、転送のパスと読む状態へ戻すパスを積む。
-pub(crate) fn 編集する画像の転送を積む<'a>(グラフ: &mut graph::グラフ<'a>, 転送一覧: &'a [編集する画像の転送]) {
-    if 転送一覧.is_empty() {
+pub(crate) fn 編集する画像の転送を積む<'a>(グラフ: &mut graph::グラフ<'a>, 転送list: &'a [編集する画像の転送]) {
+    if 転送list.is_empty() {
         return;
     }
-    let ハンドル一覧: Vec<graph::画像ハンドル> = 転送一覧
+    let ハンドルlist: Vec<graph::画像ハンドル> = 転送list
         .iter()
         .map(|転送| グラフ.画像を登録する(転送.画像(), 転送.ビュー(), graph::画像アスペクト::カラー, graph::材質テクスチャを画素段で読んだ直後の状態(), 転送.原寸の寸法()))
         .collect();
-    let 書き画像 = ハンドル一覧.iter().map(|ハンドル| (*ハンドル, graph::画像用途::転送先)).collect();
-    let 読み画像 = ハンドル一覧.iter().map(|ハンドル| (*ハンドル, graph::画像用途::シェーダー読み画素段)).collect();
-    let 転送のハンドル一覧 = ハンドル一覧.clone();
+    let 書き画像 = ハンドルlist.iter().map(|ハンドル| (*ハンドル, graph::画像用途::転送先)).collect();
+    let 読み画像 = ハンドルlist.iter().map(|ハンドル| (*ハンドル, graph::画像用途::シェーダー読み画素段)).collect();
+    let 転送のハンドルlist = ハンドルlist.clone();
     グラフ.パスを積む(graph::パス宣言::new(積むパスの名前::編集する画像の区画の書き換え, Vec::new(), 書き画像, Vec::new(), Vec::new(), graph::パス種別::転送, move |積み先と取り出し口| {
-        for (転送, ハンドル) in 転送一覧.iter().zip(&転送のハンドル一覧) {
+        for (転送, ハンドル) in 転送list.iter().zip(&転送のハンドルlist) {
             転送.命令を積む(積み先と取り出し口.積み先(), 積み先と取り出し口.宣言済みの画像を参照する(*ハンドル));
         }
     }));

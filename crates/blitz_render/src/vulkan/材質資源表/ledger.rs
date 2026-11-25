@@ -41,7 +41,7 @@ impl<画像, 付属> 資源表世代台帳<画像, 付属> {
     }
 
     /// 公開中の世代と、まだ退役していない世代。どちらもフレームが読みうる。
-    pub(crate) fn 生きている世代(&self) -> impl Iterator<Item = &資源表世代<画像, 付属>> {
+    pub(crate) fn iter生きている世代(&self) -> impl Iterator<Item = &資源表世代<画像, 付属>> {
         std::iter::once(&self.公開中).chain(&self.退役待ち)
     }
 

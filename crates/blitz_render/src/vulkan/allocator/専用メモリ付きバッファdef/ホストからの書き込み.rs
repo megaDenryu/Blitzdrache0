@@ -10,6 +10,7 @@ use ash::vk;
 
 use super::専用メモリ付きバッファ;
 use crate::error::レンダラーError;
+use crate::vulkan::allocator::ホスト可視メモリへ書く断片;
 use crate::vertex::頂点;
 use crate::vulkan::geometry::bytes;
 
@@ -26,6 +27,13 @@ impl 専用メモリ付きバッファ {
     /// 開始位置とデータ長の和が確保量を超えていればこの型が止める。
     pub(in crate::vulkan::allocator) fn try_ホスト可視メモリの一部を書き換える(&self, device: &ash::Device, 開始位置: usize, データ: &[u8]) -> Result<(), レンダラーError> {
         self.try_写像した先へ書き込む(device, 開始位置 + データ.len(), |書込先| 書込先[開始位置..].copy_from_slice(データ))
+    }
+
+    /// 断片をそれぞれの開始位置へ書く。写像は1回だけ行う。`書き込む長さ`は断片が触れる範囲の終わりであり、確保量を超えていればこの型が止める。
+    pub(in crate::vulkan::allocator) fn try_ホスト可視メモリへ断片を書き込む<'a>(
+        &self, device: &ash::Device, 書き込む長さ: usize, 断片list: impl Iterator<Item = ホスト可視メモリへ書く断片<'a>>
+    ) -> Result<(), レンダラーError> {
+        self.try_写像した先へ書き込む(device, 書き込む長さ, |書込先| 断片をそれぞれの開始位置へ置く(書込先, 断片list))
     }
 
     /// 先頭から32ビット符号なし整数の列をリトルエンディアンで書き込む。
@@ -63,6 +71,14 @@ impl 専用メモリ付きバッファ {
         // 安全性: memoryはこの直前に写像済みの同一ハンドルである。
         unsafe { device.unmap_memory(self.memory) };
         Ok(())
+    }
+}
+
+// 断片が書き込み先の外へ出るのは、呼び出し元の長さの計算が壊れているときだけであり、スライスの範囲の外として止まる。
+fn 断片をそれぞれの開始位置へ置く<'a>(書込先: &mut [u8], 断片list: impl Iterator<Item = ホスト可視メモリへ書く断片<'a>>) {
+    for 断片 in 断片list {
+        let 終わり = 断片.開始位置() + 断片.バイト列().len();
+        書込先[断片.開始位置()..終わり].copy_from_slice(断片.バイト列());
     }
 }
 

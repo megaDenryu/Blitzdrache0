@@ -5,6 +5,8 @@ use std::num::NonZeroU32;
 
 use blitz_design::{MValueObject, M不変Data};
 
+use crate::テクスチャ素材def::縮小段の寸法::calc縮小段数の上限;
+
 /// 画素で数えた幅と高さ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 編集する画像の寸法 {
@@ -42,6 +44,11 @@ impl 編集する画像の寸法 {
 
     pub fn 高さ(self) -> u32 {
         self.高さ.get()
+    }
+
+    /// 原寸から1かける1までの縮小段の数。縮小段は寸法だけから決まるため、画像と転送は数を別に持たずにここで求める。
+    pub(crate) fn 縮小段数(self) -> u32 {
+        calc縮小段数の上限(self.幅(), self.高さ())
     }
 
     /// 行順のRGBA8で並べたときのバイト数(幅かける高さかける4)。

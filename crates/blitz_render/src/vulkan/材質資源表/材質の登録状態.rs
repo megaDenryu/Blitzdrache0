@@ -64,8 +64,8 @@ impl 材質の登録状態 {
     }
 
     /// 保持中の材質が基本色として借りる編集する画像。重なりを含みうる。
-    pub(in crate::vulkan::材質資源表) fn 参照する編集する画像(&self) -> impl Iterator<Item = 編集する画像の識別子> + '_ {
-        self.登録簿.参照する編集する画像()
+    pub(in crate::vulkan::材質資源表) fn iter参照する編集する画像(&self) -> impl Iterator<Item = 編集する画像の識別子> + '_ {
+        self.登録簿.iter参照する編集する画像()
     }
 
     pub(in crate::vulkan::材質資源表) const fn 世代の作り直しが要るか(&self) -> bool {
