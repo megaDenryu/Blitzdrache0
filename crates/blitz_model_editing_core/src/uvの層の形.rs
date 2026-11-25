@@ -13,8 +13,8 @@ mod uvの層の計算;
 mod 位置で写し直す面の角;
 #[path = "uvの層の形/控えた形の面の角の読み取り.rs"]
 mod 控えた形の面の角の読み取り;
-#[path = "uvの層の形/面の角の識別子の借りdef.rs"]
-mod 面の角の識別子の借りdef;
+#[path = "uvの層の形/借りた面の角の識別子def.rs"]
+mod 借りた面の角の識別子def;
 
 pub use uvの層def::UVの層;
 pub(crate) use uvの層の生成errordef::UVの層の生成Error;

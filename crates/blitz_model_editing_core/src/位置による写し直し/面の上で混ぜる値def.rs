@@ -27,7 +27,7 @@ impl 面の上で混ぜる値 for 頂点のスキンウェイト {
             Ok(重み) => 重み,
             Err(理由) => panic!("重心座標の重みは0以上の有限の実数である不変条件が破れている: {理由}"),
         });
-        Self::calc重みを付けて混ぜた(角の値list.into_iter().zip(重みlist))
+        Self::calc重みを付けて混ぜた値(角の値list.into_iter().zip(重みlist))
     }
 }
 

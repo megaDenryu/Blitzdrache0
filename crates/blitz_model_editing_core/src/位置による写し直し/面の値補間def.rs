@@ -40,7 +40,7 @@ fn calc全部の面を扇形に分けた三角形list<'a, 値: 面の上で混�
     let mut 角の位置list = Vec::new();
     for 面 in 面list {
         今の位置map.calc控えた面の角の位置list(面, |角| 控えた面の角の頂点(&頂点map, 角).位置(), &mut 角の位置list);
-        三角形list.面を扇形に分けた三角形を足す(&角の位置list, 面.角の頂点list().iter().map(|角| 控えた面の角の頂点(&頂点map, 角).値()));
+        三角形list.面を扇形に分けて三角形を足す(&角の位置list, 面.角の頂点list().iter().map(|角| 控えた面の角の頂点(&頂点map, 角).値()));
     }
     三角形list
 }
