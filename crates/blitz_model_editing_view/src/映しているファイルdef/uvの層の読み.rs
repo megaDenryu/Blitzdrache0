@@ -18,7 +18,9 @@ impl<'開いているファイルの管理> 映しているファイル<'開い�
     /// UV を置いた層の結果。結果が持つメッシュは共有できる。
     pub(crate) fn find_uvを置いた結果(&self, 層: 層の識別子) -> Option<&'開いているファイルの管理 blitz_model_editing_core::層の計算の結果> {
         let 結果 = self.開いているファイル.ファイル().層の計算の結果(層)?;
-        if self.find_uvの層(層)?.空か() || !matches!(結果.状態(), 層の状態::当てた | 層の状態::当て先の一部を失った) { return None; }
+        if self.find_uvの層(層)?.空か() || !matches!(結果.状態(), 層の状態::当てた | 層の状態::当て先の一部を失った) {
+            return None;
+        }
         結果.メッシュ().属性map().uvlist()?;
         Some(結果)
     }

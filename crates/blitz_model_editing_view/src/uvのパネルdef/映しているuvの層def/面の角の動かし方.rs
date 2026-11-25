@@ -2,10 +2,10 @@
 //! 動かす面の角かの判定は、押したときに作った面の角の番号の添字の表を1回読むだけで済み、集合を引かない。メッシュと UV の列は変えず、仮に動かした UV の列だけを描くたびに作り、積み重ねを計算し直さない。
 //! 動かした位置が有限でない面の角は、元の位置のまま見せる(左ボタンを離したときにコアの確認で弾かれる)。
 
-use super::映しているUVの層;
-use super::super::uvの重なりの除去::{iter重なりを除いた位置, iter重なりを除いた線分};
 use super::super::uvの図形::面の図形list;
+use super::super::uvの重なりの除去::{iter重なりを除いた位置, iter重なりを除いた線分};
 use super::super::動かす面の角def::UVの仮の移動;
+use super::映しているUVの層;
 use blitz_model_editing_core::{UVの位置, 面の角のUV};
 use sengen_egui::図形;
 

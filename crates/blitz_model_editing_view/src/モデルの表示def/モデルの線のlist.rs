@@ -29,7 +29,9 @@ pub(super) fn calcモデルの線list(扱う形: &シーンビューで扱う形
     match 強調 {
         Some(強調する要素::面(面)) => 線list.extend(calc選んだ面の内側の線list(見せる位置, &面)),
         Some(強調する要素::頂点(頂点)) => {
-            if let Some(外接箱) = 外接箱 { 線list.extend(calc選んだ頂点の十字の線list(見せる位置, 頂点, 外接箱)); }
+            if let Some(外接箱) = 外接箱 {
+                線list.extend(calc選んだ頂点の十字の線list(見せる位置, 頂点, 外接箱));
+            }
         }
         Some(強調する要素::辺(_)) | None => {}
     }

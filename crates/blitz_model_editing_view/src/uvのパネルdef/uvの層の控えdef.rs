@@ -33,7 +33,9 @@ impl PartialEq for UVの層の控え {
 impl UVの層の控え {
     /// 映しているファイルの、選んだ層が置いた UV を読める結果から作る。読めなければ無い。
     pub(super) fn find(ファイル: &crate::映しているファイルdef::映しているファイル<'_>, 選び: crate::選んだ層def::選んだ層) -> Option<Self> {
-        if 選び.ファイル() != ファイル.識別子() { return None; }
+        if 選び.ファイル() != ファイル.識別子() {
+            return None;
+        }
         let 結果 = ファイル.find_uvを置いた結果(選び.層())?;
         let 層 = 映しているUVの層::try_from結果(結果)?;
         let 数 = 層.面の角の数();
@@ -49,7 +51,9 @@ impl UVの層の控え {
     }
 
     /// 控えを作ったときのファイルの識別子と更新番号。
-    pub(super) fn ファイル(&self) -> 開いている編集ファイルの識別子と更新番号 { self.ファイル }
+    pub(super) fn ファイル(&self) -> 開いている編集ファイルの識別子と更新番号 {
+        self.ファイル
+    }
 
     /// 控えが持つ結果の、UV を置いた層。
     pub(super) fn 元の層(&self) -> 映しているUVの層<'_> {
@@ -57,7 +61,9 @@ impl UVの層の控え {
     }
 
     /// 控えの鍵の1つである、選んだ層。
-    pub(super) fn 選んだ層(&self) -> crate::選んだ層def::選んだ層 { self.層 }
+    pub(super) fn 選んだ層(&self) -> crate::選んだ層def::選んだ層 {
+        self.層
+    }
 
     pub(super) fn calc図形list(&self, 選んだ位置: &[UVの位置]) -> Vec<図形> {
         面の図形list(self.線分list.iter().copied(), self.位置list.iter().copied(), 選んだ位置.iter().copied())
@@ -80,8 +86,12 @@ impl M共有される不変Data for 選んだUVの位置list {}
 
 impl 選んだUVの位置list {
     /// 強調する点の位置の列から作る。
-    pub(super) fn new(位置list: Vec<UVの位置>) -> Self { Self(位置list) }
+    pub(super) fn new(位置list: Vec<UVの位置>) -> Self {
+        Self(位置list)
+    }
 
     /// 強調する点の位置の列。
-    pub(super) fn 位置list(&self) -> &[UVの位置] { &self.0 }
+    pub(super) fn 位置list(&self) -> &[UVの位置] {
+        &self.0
+    }
 }

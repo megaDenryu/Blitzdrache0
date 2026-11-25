@@ -1,23 +1,31 @@
 //! 同じ版の同じ層では描画用の点と線を共有する。
-use super::{UVの層の表示, 選んだUVの層と面の角の選択};
 use super::super::uvの層の控えdef::{UVの層の控え, 選んだUVの位置list};
 use super::super::uvの重なりの除去::iter重なりを除いた位置;
+use super::{UVの層の表示, 選んだUVの層と面の角の選択};
 use crate::映しているファイルdef::映しているファイル;
 use blitz_model_editing_core::面の角の識別子;
 use std::{collections::BTreeSet, sync::Arc};
 
 impl UVの層の表示 {
     pub(super) fn from控え(控え: Arc<UVの層の控え>, 選択: &BTreeSet<面の角の識別子>) -> Self {
-        let 位置 = if 選択.is_empty() { Vec::new() } else {
+        let 位置 = if 選択.is_empty() {
+            Vec::new()
+        } else {
             iter重なりを除いた位置(控え.元の層().iter選んだ面の角(選択).map(|角| 角.位置()), 選択.len()).collect()
         };
-        Self::取得済み { 控え, 選んだ位置: Arc::new(選んだUVの位置list::new(位置)) }
+        Self::取得済み {
+            控え,
+            選んだ位置: Arc::new(選んだUVの位置list::new(位置)),
+        }
     }
 }
 
 impl 選んだUVの層と面の角の選択 {
     pub(in super::super) fn find控え(&self) -> Option<&Arc<UVの層の控え>> {
-        match &self.表示 { UVの層の表示::未取得(_) => None, UVの層の表示::取得済み { 控え, .. } => Some(控え) }
+        match &self.表示 {
+            UVの層の表示::未取得(_) => None,
+            UVの層の表示::取得済み { 控え, .. } => Some(控え),
+        }
     }
 
     pub(in super::super) fn find図形list(&self, 移動: Option<super::super::動かす面の角def::UVの仮の移動<'_>>) -> Option<Vec<sengen_egui::図形>> {

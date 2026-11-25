@@ -14,7 +14,6 @@ use blitz_editor_view::図の上の距離;
 use blitz_model_editing_core::{面の角の番号, 面の角の識別子};
 use sengen_egui::図の点;
 
-
 /// 拾えるUVの層とは、選んだ UV の層の今の結果と、面の角を拾う半径(UV の長さ)の組のことである。UV の層の UV を読めて、視点が決まっているときだけ作れる。
 pub(crate) struct 拾えるUVの層<'開いているファイルの管理> {
     控え: &'開いているファイルの管理 Arc<UVの層の控え>,
@@ -27,7 +26,9 @@ impl<'開いているファイルの管理> 拾えるUVの層<'開いている�
         Some(Self { 控え, 拾う半径: 拾う半径? })
     }
 
-    pub(super) fn 控え(&self) -> &Arc<UVの層の控え> { self.控え }
+    pub(super) fn 控え(&self) -> &Arc<UVの層の控え> {
+        self.控え
+    }
 
     /// 借りたときのファイルの識別子と更新番号。
     pub(crate) fn ファイルの識別子と更新番号(&self) -> 開いている編集ファイルの識別子と更新番号 {

@@ -19,12 +19,19 @@ pub(crate) struct 箱の操作の対象<'形> {
 }
 
 impl<'形> 箱の操作の対象<'形> {
-    pub(crate) fn メッシュ(&self) -> &blitz_model_editing_core::位相つきのメッシュ { self.メッシュ }
+    pub(crate) fn メッシュ(&self) -> &blitz_model_editing_core::位相つきのメッシュ {
+        self.メッシュ
+    }
 
-    pub(crate) fn 選択(&self) -> Option<選択の要約> { self.選択 }
+    pub(crate) fn 選択(&self) -> Option<選択の要約> {
+        self.選択
+    }
 
     pub(crate) fn from形(形: &シーンビューで扱う形<'形>) -> Self {
-        Self { メッシュ: 形.メッシュ(), 選択: 形.find選択の要約() }
+        Self {
+            メッシュ: 形.メッシュ(),
+            選択: 形.find選択の要約(),
+        }
     }
 }
 

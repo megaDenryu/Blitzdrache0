@@ -23,7 +23,10 @@ impl<'開いているファイルの管理> 映しているUVの層<'開いて�
     /// 層の計算結果のメッシュと、そのメッシュが UV の属性として持つ UV の列を借りる。UV の属性が無ければ無い。
     pub(super) fn try_from結果(結果: &'開いているファイルの管理 blitz_model_editing_core::層の計算の結果) -> Option<Self> {
         let メッシュ = 結果.メッシュ();
-        Some(Self { メッシュ, uvlist: メッシュ.属性map().uvlist()? })
+        Some(Self {
+            メッシュ,
+            uvlist: メッシュ.属性map().uvlist()?,
+        })
     }
 
     /// メッシュと、そのメッシュの面の角と同じ長さの UV の列を借りる。

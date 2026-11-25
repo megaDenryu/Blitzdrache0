@@ -39,8 +39,7 @@ impl スキンウェイトの控え {
             });
         }
         Ok(Self {
-            形,
-            ウェイトlist: Arc::from(ウェイトlist),
+            形, ウェイトlist: Arc::from(ウェイトlist)
         })
     }
 

@@ -6,11 +6,11 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の数値, 欄の見出し};
 use blitz_model_editing_core::{グループの名前, 押し出しの設定, 箱へ足す操作, 要素の領域, 面取りの設定};
 
-use crate::箱の操作の欄の材料def::箱の操作の対象;
 use crate::形の層の欄def::形の層の欄;
 use crate::操作に必要な選択要素def::操作に必要な選択要素;
 use crate::欄の値の変換::{try_to文字列, try_to長さ};
 use crate::欄の確定errordef::欄の確定Error;
+use crate::箱の操作の欄の材料def::箱の操作の対象;
 use crate::箱の操作を押せない理由def::箱の操作を押せない理由;
 use crate::面取りの欄def::面取りの初めの幅;
 

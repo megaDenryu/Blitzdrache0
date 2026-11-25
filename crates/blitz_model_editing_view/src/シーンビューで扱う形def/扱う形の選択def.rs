@@ -18,10 +18,14 @@ impl MValueObject for 選択の要約 {}
 
 impl 選択の要約 {
     /// 選んでいる要素の領域。
-    pub(crate) fn 領域(self) -> 要素の領域 { self.領域 }
+    pub(crate) fn 領域(self) -> 要素の領域 {
+        self.領域
+    }
 
     /// その領域で選んだ要素の数。
-    pub(crate) fn 数(self) -> usize { self.数 }
+    pub(crate) fn 数(self) -> usize {
+        self.数
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -60,8 +64,12 @@ impl<'形> シーンビューで扱う形<'形> {
 impl 扱う形の選択<'_> {
     fn 要約(self) -> Option<選択の要約> {
         let 要約 = match self {
-            Self::箱(選択) => 選択の要約 { 領域: 選択.領域(), 数: 選択.選んだ数() },
-            Self::パネル(選択) => 選択の要約 { 領域: 選択.領域(), 数: 選択.要素の数() },
+            Self::箱(選択) => 選択の要約 {
+                領域: 選択.領域(), 数: 選択.選んだ数()
+            },
+            Self::パネル(選択) => 選択の要約 {
+                領域: 選択.領域(), 数: 選択.要素の数()
+            },
         };
         (要約.数 != 0).then_some(要約)
     }

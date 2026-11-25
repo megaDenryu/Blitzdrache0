@@ -65,5 +65,10 @@ impl モデルのウェイトの色 {
 fn calc変形に使う重みの色の値list(メッシュ: &位相つきのメッシュ, モデルの骨格: &モデルの骨格, 見せる骨: 骨の識別子) -> Option<Vec<色で塗り分ける値>> {
     let ウェイトlist = メッシュ.属性map().スキンウェイトlist()?;
     let 骨格の骨set: HashSet<骨の識別子> = モデルの骨格.骨list().iter().map(|骨| *骨.識別子()).collect();
-    Some(ウェイトlist.iter().map(|ウェイト| 色で塗り分ける値::from実数(ウェイト.calc変形に使う骨1本の重み(見せる骨, |骨| 骨格の骨set.contains(&骨)).値())).collect())
+    Some(
+        ウェイトlist
+            .iter()
+            .map(|ウェイト| 色で塗り分ける値::from実数(ウェイト.calc変形に使う骨1本の重み(見せる骨, |骨| 骨格の骨set.contains(&骨)).値()))
+            .collect(),
+    )
 }

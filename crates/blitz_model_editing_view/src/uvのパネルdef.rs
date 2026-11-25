@@ -27,8 +27,6 @@ mod uvの線分def;
 mod uvの選び方def;
 #[path = "uvのパネルdef/uvの重なりの除去.rs"]
 mod uvの重なりの除去;
-#[path = "uvのパネルdef/動かす面の角def.rs"]
-mod 動かす面の角def;
 #[path = "uvのパネルdef/uvを動かしている途中def.rs"]
 mod uvを動かしている途中def;
 #[path = "uvのパネルdef/uvを置いた面の角def.rs"]
@@ -41,6 +39,8 @@ mod ファイルを映すパネルの値の実装;
 mod ファイルを映すパネルの実装;
 #[path = "uvのパネルdef/共有される面の角の識別子setdef.rs"]
 mod 共有される面の角の識別子setdef;
+#[path = "uvのパネルdef/動かす面の角def.rs"]
+mod 動かす面の角def;
 #[path = "uvのパネルdef/左ボタンのドラッグの途中def.rs"]
 mod 左ボタンのドラッグの途中def;
 #[path = "uvのパネルdef/左ボタンを離した結果def.rs"]

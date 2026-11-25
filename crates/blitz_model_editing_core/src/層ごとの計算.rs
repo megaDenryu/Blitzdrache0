@@ -24,11 +24,11 @@ mod 結果を作った層def;
 #[path = "層ごとの計算/計算し直す起点def.rs"]
 mod 計算し直す起点def;
 
+pub(crate) use 前に計算した同じ層def::前に計算した同じ層;
 pub use 層の状態def::層の状態;
 pub use 層の計算の結果def::層の計算の結果;
 pub(crate) use 積み重ねの計算の結果def::積み重ねの計算の結果;
 pub(crate) use 計算し直す起点def::計算し直す起点;
-pub(crate) use 前に計算した同じ層def::前に計算した同じ層;
 
 pub(crate) use 層の結果と大きさの合計def::層の結果と大きさの合計;
 pub use 積み重ねと計算の結果def::積み重ねと計算の結果;

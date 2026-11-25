@@ -6,7 +6,7 @@ use blitz_editor_view::道具の識別子;
 
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
 use crate::箱の操作の下書きdef::箱の操作の下書き;
-use crate::箱の操作の欄の材料def::{箱の操作の欄の材料, 箱の操作の対象};
+use crate::箱の操作の欄の材料def::{箱の操作の対象, 箱の操作の欄の材料};
 use crate::選ぶ要素の欄の材料def::選ぶ要素の欄の材料;
 use crate::選んだ層def::選んだ層;
 
