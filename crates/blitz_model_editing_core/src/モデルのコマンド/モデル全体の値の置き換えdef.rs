@@ -1,18 +1,18 @@
-//! モデル全体の値の置き換え: モデルの書き換えが持つ、モデルの骨格・画像の一覧・材質の一覧のそれぞれの置き換え(有るか無いか)。
+//! モデル全体の値の置き換え: モデルの書き換えが持つ、モデルの骨格・名前付きの画像Map・材質Mapのそれぞれの置き換え(有るか無いか)。
 
 use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{モデルの骨格, 材質の一覧, 画像の一覧};
+use crate::{モデルの骨格, 材質Map, 名前付きの画像Map};
 
-/// モデル全体の値の置き換えとは、モデルの骨格・画像の一覧・材質の一覧のそれぞれについて、丸ごとの置き換え(有るか無いか)を持つ値のことである。
-/// どれも小さい(画像の一覧は画像ごとの `Arc` を高々16個、材質の一覧は `Arc` 1つ)ので丸ごと持つ。当てると、前の値を持つ逆の置き換えが得られる。
+/// モデル全体の値の置き換えとは、モデルの骨格・名前付きの画像Map・材質Mapのそれぞれについて、丸ごとの置き換え(有るか無いか)を持つ値のことである。
+/// どれも小さい(名前付きの画像Mapは画像ごとの `Arc` を高々16個、材質Mapは `Arc` 1つ)ので丸ごと持つ。当てると、前の値を持つ逆の置き換えが得られる。
 #[derive(Debug, Clone, PartialEq, Default)]
 pub(crate) struct モデル全体の値の置き換え {
     モデルの骨格: Option<モデルの骨格>,
-    画像の一覧: Option<画像の一覧>,
-    材質の一覧: Option<Arc<材質の一覧>>,
+    名前付きの画像map: Option<名前付きの画像Map>,
+    材質map: Option<Arc<材質Map>>,
 }
 
 impl M不変Data for モデル全体の値の置き換え {}
@@ -27,28 +27,28 @@ impl モデル全体の値の置き換え {
         }
     }
 
-    // 画像の一覧だけの置き換え。
-    pub(crate) fn from画像の一覧(画像の一覧: 画像の一覧) -> Self {
+    // 名前付きの画像Mapだけの置き換え。
+    pub(crate) fn from名前付きの画像map(名前付きの画像map: 名前付きの画像Map) -> Self {
         Self {
-            画像の一覧: Some(画像の一覧),
+            名前付きの画像map: Some(名前付きの画像map),
             ..Self::default()
         }
     }
 
-    // 材質の一覧だけの置き換え。
-    pub(crate) fn from材質の一覧(材質の一覧: Arc<材質の一覧>) -> Self {
+    // 材質Mapだけの置き換え。
+    pub(crate) fn from材質map(材質map: Arc<材質Map>) -> Self {
         Self {
-            材質の一覧: Some(材質の一覧),
+            材質map: Some(材質map),
             ..Self::default()
         }
     }
 
     // 3つの部品の置き換えから作る。逆の置き換えを作るときに使う。
-    pub(crate) fn from部品(モデルの骨格: Option<モデルの骨格>, 画像の一覧: Option<画像の一覧>, 材質の一覧: Option<Arc<材質の一覧>>) -> Self {
+    pub(crate) fn from部品(モデルの骨格: Option<モデルの骨格>, 名前付きの画像map: Option<名前付きの画像Map>, 材質map: Option<Arc<材質Map>>) -> Self {
         Self {
             モデルの骨格,
-            画像の一覧,
-            材質の一覧,
+            名前付きの画像map,
+            材質map,
         }
     }
 
@@ -58,7 +58,7 @@ impl モデル全体の値の置き換え {
     }
 
     // 3つの部品の置き換えに分ける。モデル全体の値へ当てるときに使う。
-    pub(crate) fn into部品(self) -> (Option<モデルの骨格>, Option<画像の一覧>, Option<Arc<材質の一覧>>) {
-        (self.モデルの骨格, self.画像の一覧, self.材質の一覧)
+    pub(crate) fn into部品(self) -> (Option<モデルの骨格>, Option<名前付きの画像Map>, Option<Arc<材質Map>>) {
+        (self.モデルの骨格, self.名前付きの画像map, self.材質map)
     }
 }
