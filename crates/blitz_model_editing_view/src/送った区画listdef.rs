@@ -27,12 +27,11 @@ impl 送った区画List {
         if self.寸法 != 画像.寸法() {
             return None;
         }
-        Some(
-            self.区画list
-                .iter_mut()
-                .zip(画像.iter区画())
-                .filter_map(|(前に送った区画の保持先, (位置, 区画))| (!Arc::ptr_eq(前に送った区画の保持先, 区画)).then_some(違う区画 { 前に送った区画の保持先, 位置, 区画 })),
-        )
+        Some(self.区画list.iter_mut().zip(画像.iter区画()).filter_map(|(前に送った区画の保持先, (位置, 区画))| {
+            (!Arc::ptr_eq(前に送った区画の保持先, 区画)).then_some(違う区画 {
+                前に送った区画の保持先, 位置, 区画
+            })
+        }))
     }
 }
 
