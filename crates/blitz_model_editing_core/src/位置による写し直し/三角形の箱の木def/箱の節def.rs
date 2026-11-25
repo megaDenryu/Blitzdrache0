@@ -2,8 +2,7 @@
 
 use std::ops::Range;
 
-use super::super::三角形の通し番号def::三角形の通し番号;
-use super::super::値を持つ三角形def::値を持つ三角形;
+use super::super::値を持つ三角形listdef::{三角形の通し番号, 値を持つ三角形List};
 use super::super::座標軸に沿った箱def::座標軸に沿った箱;
 use super::super::面の上で混ぜる値;
 
@@ -25,11 +24,11 @@ impl 箱の節 {
     }
 
     // 通し番号の列の一部(1つ以上)の三角形を囲む節を、子の節から先に節の列へ足し、足した節の添字を返す。列はその場で並べ替える。最初の添字は、この一部が木の通し番号の列の中で始まる位置である。
-    pub(super) fn 足した節の添字<'a, 値: 面の上で混ぜる値>(三角形list: &[値を持つ三角形<'a, 値>], 通し番号list: &mut [三角形の通し番号], 最初の添字: usize, 節list: &mut Vec<Self>) -> usize {
+    pub(super) fn 足した節の添字<'a, 値: 面の上で混ぜる値>(三角形list: &値を持つ三角形List<'a, 値>, 通し番号list: &mut [三角形の通し番号], 最初の添字: usize, 節list: &mut Vec<Self>) -> usize {
         let Some((先頭, 残り)) = 通し番号list.split_first() else {
             panic!("節は1つ以上の三角形を囲む不変条件が破れている");
         };
-        let 範囲 = 残り.iter().fold(三角形list[先頭.添字()].範囲(), |範囲, 番号| 範囲.囲む(三角形list[番号.添字()].範囲()));
+        let 範囲 = 残り.iter().fold(三角形list.三角形を囲む箱(*先頭), |範囲, 番号| 範囲.囲む(三角形list.三角形を囲む箱(*番号)));
         let 節 = if 通し番号list.len() <= 葉の三角形の数の上限 {
             Self::三角形を持つ箱 {
                 範囲,
@@ -38,7 +37,7 @@ impl 箱の節 {
         } else {
             let 軸 = 範囲.calc最長の軸();
             let 中央 = 通し番号list.len() / 2;
-            通し番号list.select_nth_unstable_by(中央, |左, 右| 三角形list[左.添字()].範囲().calc軸の中央(軸).total_cmp(&三角形list[右.添字()].範囲().calc軸の中央(軸)));
+            通し番号list.select_nth_unstable_by(中央, |左, 右| 三角形list.三角形を囲む箱(*左).calc軸の中央(軸).total_cmp(&三角形list.三角形を囲む箱(*右).calc軸の中央(軸)));
             // 三角形の数が葉の上限を超えているので、中央は2以上で、左右の列はどちらも1つ以上の三角形を持つ。
             let (左の列, 右の列) = 通し番号list.split_at_mut(中央);
             let 左 = Self::足した節の添字(三角形list, 左の列, 最初の添字, 節list);

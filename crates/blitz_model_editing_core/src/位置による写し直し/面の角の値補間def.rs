@@ -9,6 +9,7 @@ use blitz_design::{MEntity, M不変Data};
 use blitz_math::{ローカル, 位置};
 
 use super::三角形の索引def::三角形の索引;
+use super::値を持つ三角形listdef::値を持つ三角形List;
 use super::写し直しの元の面def::写し直しの元の面;
 use crate::位相つきのメッシュの形::try_calc角の位置listの法線;
 use crate::要素の識別子::識別子のハッシュ器;
@@ -20,7 +21,7 @@ use crate::{UVの層, メッシュの頂点, 面の角のUV, 頂点の識別子}
 pub(crate) struct 面の角の値補間<'a> {
     索引: 三角形の索引<'a, 面の角のUV>,
     元の面list: Vec<写し直しの元の面>,
-    三角形ごとの元の面の添字list: Vec<usize>, // 三角形の通し番号の添字ごとに、対応する元の面の添字を持つ列
+    三角形ごとの元の面の添字list: Vec<usize>, // 三角形の通し番号(列の中の位置)ごとに、対応する元の面の添字を持つ列
 }
 
 impl M不変Data for 面の角の値補間<'_> {}
@@ -33,9 +34,11 @@ impl<'a> 面の角の値補間<'a> {
         let 控えの位置map: OnceCell<HashMap<&頂点の識別子, 位置<ローカル>, 識別子のハッシュ器>> = OnceCell::new();
         let mut 今の位置map = HashMap::with_capacity_and_hasher(今の頂点list.len(), 識別子のハッシュ器::default());
         今の位置map.extend(今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())));
+        // 角が n 個の面は n - 2 個の三角形に分けるので、三角形の数は面の角の数から面の数の2倍を引いた数を超えない。
+        let 三角形の数の見込み = uvlist.len().saturating_sub(形.面list().len() * 2);
         let mut 元の面list = Vec::with_capacity(形.面list().len());
-        let mut 三角形list = Vec::with_capacity(uvlist.len());
-        let mut 三角形ごとの元の面の添字list = Vec::with_capacity(uvlist.len());
+        let mut 三角形list = 値を持つ三角形List::from見込み数(三角形の数の見込み);
+        let mut 三角形ごとの元の面の添字list = Vec::with_capacity(三角形の数の見込み);
         let mut 角の位置list: Vec<位置<ローカル>> = Vec::new();
         let mut 面の最初の角の添字 = 0;
         for 面 in 形.面list() {
@@ -52,7 +55,8 @@ impl<'a> 面の角の値補間<'a> {
                     None => panic!("控えた形の面の角は控えの頂点にある不変条件が破れている"),
                 }));
             }
-            let 元の面 = 写し直しの元の面::from角の位置と値(&角の位置list, 角の値list, &mut 三角形list);
+            let 三角形の範囲 = 三角形list.面を扇形に分けた三角形を足す(&角の位置list, 角の値list.iter());
+            let 元の面 = 写し直しの元の面::from三角形の範囲と角の位置list(三角形の範囲, &角の位置list);
             if 元の面.三角形の数() == 0 {
                 continue;
             }
