@@ -9,10 +9,13 @@ mod 編集する画像の中の位置def;
 mod 編集する画像の区画def;
 #[path = "編集する画像def/編集する画像の寸法def.rs"]
 mod 編集する画像の寸法def;
+#[path = "編集する画像def/編集する画像の縮小段def.rs"]
+mod 編集する画像の縮小段def;
 #[path = "編集する画像def/編集する画像の識別子def.rs"]
 mod 編集する画像の識別子def;
 
 pub use 編集する画像の中の位置def::編集する画像の中の位置;
 pub use 編集する画像の区画def::編集する画像の区画;
 pub use 編集する画像の寸法def::編集する画像の寸法;
+pub use 編集する画像の縮小段def::編集する画像の縮小段;
 pub use 編集する画像の識別子def::編集する画像の識別子;

@@ -11,6 +11,7 @@ use std::collections::BTreeSet;
 use ash::vk;
 
 use super::写す区画def::写した区画;
+use super::作り直しのマスdef::作り直しのマス;
 use super::区画の転送のバリア;
 use super::登録した編集する画像def::登録した編集する画像;
 use super::縮小段の中の矩形def::縮小段の中の矩形;
@@ -90,7 +91,7 @@ impl 編集する画像の転送 {
     // 前に並べた区画と同じマスに触れる区画の手前でだけコピー命令を分け、その間に前の書き込みを待つバリアを挟む。
     fn 原寸の縮小段へのコピーを積む(&self, 積み先: GPU命令の積み先<'_>, 画像: vk::Image) {
         let mut 領域list: Vec<vk::BufferImageCopy> = Vec::with_capacity(self.コピーlist.len());
-        let mut 触れたマスset: BTreeSet<(u32, u32)> = BTreeSet::new();
+        let mut 触れたマスset: BTreeSet<作り直しのマス> = BTreeSet::new();
         for コピー in &self.コピーlist {
             if コピー.矩形.iter原寸で触れるマス().any(|マス| 触れたマスset.contains(&マス)) {
                 self.コピー命令を積む(積み先, 画像, &領域list);
