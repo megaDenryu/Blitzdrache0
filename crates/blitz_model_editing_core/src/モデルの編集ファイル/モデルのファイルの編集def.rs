@@ -45,12 +45,8 @@ impl 編集できるファイル for モデルのファイル {
             モデルCommand::シェイプキーの強さを変える { シェイプキー, 強さ } => Ok(self.checkシェイプキーの編集先(シェイプキー.層())?.checkシェイプキーの強さを変える(シェイプキー.シェイプキー(), *強さ)?),
             モデルCommand::UVを投影する { 層 } => Ok(書き込み先のUVの層::try_from操作の層(self.check名指した操作の層(*層)?)?.check_uvを投影する()?),
             モデルCommand::UVを動かす { 層, 面の角set, 移動量 } => Ok(書き込み先のUVの層::try_from操作の層(self.check名指した操作の層(*層)?)?.check_uvを動かす(面の角set, *移動量)?),
-            モデルCommand::画像を足す { 画像, 名前, 中身 } => Ok(名前付きの画像Mapの編集先::fromモデルのファイル(self).check画像を足す(*画像, 名前, 中身)?),
-            モデルCommand::画像を消す { 画像 } => Ok(名前付きの画像Mapの編集先::fromモデルのファイル(self).check画像を消す(*画像)?),
-            モデルCommand::画像の区画を書き換える { 画像, 区画map } => Ok(名前付きの画像Mapの編集先::fromモデルのファイル(self).check画像の区画を書き換える(*画像, 区画map)?),
-            モデルCommand::材質を足す { 材質, 値 } => Ok(材質Mapの編集先::fromモデルのファイル(self).check材質を足す(*材質, 値)?),
-            モデルCommand::材質を変える { 材質, 値 } => Ok(材質Mapの編集先::fromモデルのファイル(self).check材質を変える(*材質, 値)?),
-            モデルCommand::材質を消す { 材質 } => Ok(材質Mapの編集先::fromモデルのファイル(self).check材質を消す(*材質)?),
+            モデルCommand::画像(コマンド) => Ok(名前付きの画像Mapの編集先::fromモデルのファイル(self).checkコマンド(コマンド)?),
+            モデルCommand::材質(コマンド) => Ok(材質Mapの編集先::fromモデルのファイル(self).checkコマンド(コマンド)?),
         }
     }
 

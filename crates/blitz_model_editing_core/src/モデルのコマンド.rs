@@ -26,12 +26,18 @@ mod 層の積み重ねのコマンドの確認;
 mod 積み重ねの書き換えdef;
 #[path = "モデルのコマンド/箱の操作の書き換えdef.rs"]
 mod 箱の操作の書き換えdef;
+#[path = "モデルのコマンド/材質commanddef.rs"]
+mod 材質commanddef;
 #[path = "モデルのコマンド/材質のコマンドの確認errordef.rs"]
 mod 材質のコマンドの確認errordef;
+#[path = "モデルのコマンド/画像commanddef.rs"]
+mod 画像commanddef;
 #[path = "モデルのコマンド/画像のコマンドの確認errordef.rs"]
 mod 画像のコマンドの確認errordef;
 
 pub use モデルcommanddef::モデルCommand;
+pub use 材質commanddef::材質Command;
+pub use 画像commanddef::画像Command;
 pub use モデルのコマンドの確認errordef::モデルのコマンドの確認Error;
 pub(crate) use モデル全体の値の置き換えdef::モデル全体の値の置き換え;
 pub use モデルの書き換えdef::モデルの書き換え;
