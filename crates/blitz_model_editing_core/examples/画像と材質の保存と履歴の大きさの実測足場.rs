@@ -12,6 +12,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
+use blitz_design::MEntity;
+
 use blitz_editor_core::{
     プロジェクトフォルダー, プロジェクトフォルダーからの相対パス, プロジェクトフォルダーの下の保存先, 保存できるファイル, 保存の内容, 保存の内容の形, 容れ物の見出し, 履歴の上限の件数, 絶対ディレクトリパス, 編集できるファイル, 識別子の付いた塊,
     開いている編集ファイル, 開いている編集ファイルの識別子の発行元, 頭と塊の列,

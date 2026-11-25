@@ -52,7 +52,7 @@ impl 描画束の材質List {
                     })
                 }
             })
-            .collect::<Result<_, _>>()?;
+            .collect::<Result<_, モデルの表示Error>>()?;
         Ok(Self { 材質list })
     }
 

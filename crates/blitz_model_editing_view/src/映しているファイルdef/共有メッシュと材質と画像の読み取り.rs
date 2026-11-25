@@ -4,6 +4,7 @@
 
 use std::sync::Arc;
 
+use blitz_design::MEntity;
 use blitz_model_editing_core::{位相つきのメッシュ, 元の形の層, 名前付きの画像Map, 層の識別子, 材質Map};
 
 use super::映しているファイル;
