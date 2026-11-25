@@ -26,33 +26,24 @@ impl 名前付きの画像map素データ {
         }
     }
 
-    // 画像の数が上限以下で、どの画像の寸法も使えることを確かめ、全部の画像の区画の数の和を返す。頭と塊の列の塊の数が頭に合うかを、区画を読む前に確かめるために使う。
-    pub(super) fn try_calc区画の数(&self) -> Result<usize, 画像の値の確認Error> {
+    // 画像の数が上限以下で、識別子が重ならず、どれも次に発行する識別子より小さいことを確かめて、名前付きの画像Mapと、画像ごとの読んだ塊の符号化した区画の列を作る。区画の塊を、画像の識別子の順に、各画像が自分の区画の数だけ前から受け取って読む。
+    // 区画の塊の数が頭の画像の寸法から求めた数と合うかは、ここだけで確かめる。足りなければ受け取る画像が、余れば全部の画像を読んだ後にここが断る。
+    pub(super) fn try_into名前付きの画像mapと符号化した区画list(
+        self, 区画の塊list: &[識別子の付いた塊]
+    ) -> Result<(名前付きの画像Map, BTreeMap<画像の識別子, Vec<符号化した区画>>), 画像の値の確認Error> {
         if self.画像list.len() > 名前付きの画像Map::画像の数の上限 {
             return Err(画像の値の確認Error::画像の数が上限を超える {
                 数: self.画像list.len(),
                 上限: 名前付きの画像Map::画像の数の上限,
             });
         }
-        self.画像list.iter().map(名前付きの画像素データ::try_calc区画の数).sum()
-    }
-
-    // 識別子が重ならず、どれも次に発行する識別子より小さいことを確かめて、名前付きの画像Mapと、画像ごとの読んだ塊の符号化した区画の列を作る。区画の塊を、画像の識別子の順に各画像の区画の数ずつ切り分けて読む。
-    // 前提: 区画の塊の列の長さは `try_calc区画の数` の数である。
-    pub(super) fn try_into名前付きの画像mapと符号化した区画list(
-        self, 区画の塊list: &[識別子の付いた塊]
-    ) -> Result<(名前付きの画像Map, BTreeMap<画像の識別子, Vec<符号化した区画>>), 画像の値の確認Error> {
         let 次に発行する識別子 = 画像の識別子::from番号(self.次に発行する識別子);
         let mut 画像map = BTreeMap::new();
         let mut 画像ごとのmap = BTreeMap::new();
         let mut 復号した区画map = BTreeMap::new();
-        let mut 残りの塊list = 区画の塊list;
+        let mut 残りの塊list = 区画の塊list.iter();
         for 画像 in self.画像list {
-            let Some((この画像の塊list, 残り)) = 残りの塊list.split_at_checked(画像.try_calc区画の数()?) else {
-                panic!("区画の塊の数は、頭から求めた区画の数の和と等しいことを確かめてから切り分けるはずである(破れたのはバグである)");
-            };
-            残りの塊list = 残り;
-            let (識別子, 名前付きの画像, 符号化した区画list) = 画像.try_into名前付きの画像と符号化した区画list(この画像の塊list, &mut 復号した区画map)?;
+            let (識別子, 名前付きの画像, 符号化した区画list) = 画像.try_into名前付きの画像と符号化した区画list(&mut 残りの塊list, &mut 復号した区画map)?;
             if 識別子 >= 次に発行する識別子 {
                 return Err(画像の値の確認Error::識別子が次に発行する識別子以上 {
                     画像: 識別子.番号(),
@@ -63,6 +54,10 @@ impl 名前付きの画像map素データ {
                 return Err(画像の値の確認Error::識別子が重なる { 画像: 識別子.番号() });
             }
             画像ごとのmap.insert(識別子, 符号化した区画list);
+        }
+        let 余った塊list = 残りの塊list.as_slice();
+        if !余った塊list.is_empty() {
+            return Err(画像の値の確認Error::区画の塊が余る { 余った数: 余った塊list.len() });
         }
         Ok((名前付きの画像Map::from画像mapと次に発行する識別子(画像map, 次に発行する識別子), 画像ごとのmap))
     }
