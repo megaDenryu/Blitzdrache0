@@ -13,6 +13,7 @@ use super::super::画面の描画Error;
 
 // UI描画の入力と変換は、egui-winitが入力とOSへの出力に使うメインのウインドウの複製と、egui へ渡すメインのウインドウの位置と大きさの情報を保持する。UIテクスチャの更新をレンダラーへ反映するのは、レンダラーを持つアプリのウインドウである。
 pub(in crate::アプリのウインドウdef) struct UI描画の入力と変換 {
+    pub(in crate::アプリのウインドウdef) テクスチャの辺の上限: Option<usize>,
     変換器: UI描画の変換器,
     winit統合: egui_winit::State,
     ウィンドウ: Arc<Window>,
@@ -20,16 +21,14 @@ pub(in crate::アプリのウインドウdef) struct UI描画の入力と変換 
 }
 
 impl UI描画の入力と変換 {
-    // モデルに取り込める画像の辺の上限。製品のすべてのビューポートで同じ値を使う。
-    pub(in crate::アプリのウインドウdef) const テクスチャの辺の上限: usize = 4096;
-
-    pub(in crate::アプリのウインドウdef) fn new(ウィンドウ: Arc<Window>, uiを描いた範囲の計算: UIを描いた範囲の計算の有無) -> Self {
+    pub(in crate::アプリのウインドウdef) fn new(ウィンドウ: Arc<Window>, uiを描いた範囲の計算: UIを描いた範囲の計算の有無, テクスチャの辺の上限: Option<usize>) -> Self {
         let コンテキスト = egui::Context::default();
         let 初期の点あたり画素数 = egui_winit::pixels_per_point(&コンテキスト, &ウィンドウ);
         let winit統合 = egui_winit::State::new(コンテキスト.clone(), egui::ViewportId::ROOT, ウィンドウ.as_ref(), Some(初期の点あたり画素数), ウィンドウ.theme(), None);
         let mut メインの情報 = egui::ViewportInfo::default();
         egui_winit::update_viewport_info(&mut メインの情報, &コンテキスト, &ウィンドウ, true);
         Self {
+            テクスチャの辺の上限,
             変換器: UI描画の変換器::new(コンテキスト, uiを描いた範囲の計算),
             winit統合,
             ウィンドウ,
@@ -61,7 +60,7 @@ impl UI描画の入力と変換 {
     ) -> Result<UI描画の変換結果<画面::操作>, 画面の描画Error<画面::操作>> {
         egui_winit::update_viewport_info(&mut self.メインの情報, self.winit統合.egui_ctx(), &self.ウィンドウ, false);
         let mut 入力 = self.winit統合.take_egui_input(&self.ウィンドウ);
-        入力.max_texture_side = Some(Self::テクスチャの辺の上限);
+        入力.max_texture_side = self.テクスチャの辺の上限;
         入力.viewports = 表.borrow_mut().メインの情報を受けて全部の情報を返す(self.メインの情報.clone());
         self.メインの情報.events.clear();
         let mut 包んだ画面 = 表へ実行の開始を知らせる画面 { 画面, 表 };

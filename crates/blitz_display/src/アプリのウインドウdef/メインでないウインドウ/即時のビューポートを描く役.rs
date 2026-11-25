@@ -10,21 +10,22 @@ use super::super::{UIを描く画面, 画面の応答};
 use super::メインでないビューポートの表def::メインでないビューポートの表;
 
 /// メインでないビューポートを OS のウインドウとして開くよう egui を設定し、即時のビューポートを描く役の関数を登録する。
-pub(super) fn 即時のビューポートを描く役を登録する(本体: &egui::Context, 表: &Rc<RefCell<メインでないビューポートの表>>) {
+pub(super) fn 即時のビューポートを描く役を登録する(本体: &egui::Context, 表: &Rc<RefCell<メインでないビューポートの表>>, テクスチャの辺の上限: Option<usize>) {
     本体.set_embed_viewports(false);
     let 弱い参照 = Rc::downgrade(表);
-    egui::Context::set_immediate_viewport_renderer(move |本体, ビューポート| render即時のビューポート(&弱い参照, 本体, ビューポート));
+    egui::Context::set_immediate_viewport_renderer(move |本体, ビューポート| render即時のビューポート(&弱い参照, 本体, ビューポート, テクスチャの辺の上限));
 }
 
 // 表から入力を作って中身を組む関数を実行し、出力を表へ返す。実行のあいだ表を借りないのは、中身を組む関数がさらにビューポートを開くと同じ表を借り直すためである。
-fn render即時のビューポート(表: &Weak<RefCell<メインでないビューポートの表>>, 本体: &egui::Context, ビューポート: egui::ImmediateViewport<'_>) {
+fn render即時のビューポート(表: &Weak<RefCell<メインでないビューポートの表>>, 本体: &egui::Context, ビューポート: egui::ImmediateViewport<'_>, テクスチャの辺の上限: Option<usize>) {
     let egui::ImmediateViewport { ids, builder, mut viewport_ui_cb } = ビューポート;
     let Some(表) = 表.upgrade() else {
-        let 入力 = egui::RawInput { viewport_id: ids.this, max_texture_side: Some(super::super::ui描画::UI描画の入力と変換::テクスチャの辺の上限), ..Default::default() };
+        let 入力 = egui::RawInput { viewport_id: ids.this, max_texture_side: テクスチャの辺の上限, ..Default::default() };
         let _ = 本体.run(入力, |本体| viewport_ui_cb(本体));
         return;
     };
-    let 入力 = 表.borrow_mut().入れ子の実行の入力を作る(本体, ids, builder);
+    let mut 入力 = 表.borrow_mut().入れ子の実行の入力を作る(本体, ids, builder);
+    入力.max_texture_side = テクスチャの辺の上限;
     let 出力 = 本体.run(入力, |本体| viewport_ui_cb(本体));
     表.borrow_mut().入れ子の実行の出力を受ける(ids.this, 出力);
 }

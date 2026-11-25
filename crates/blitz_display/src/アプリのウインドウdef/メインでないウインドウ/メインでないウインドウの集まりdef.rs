@@ -25,9 +25,9 @@ pub struct メインでないウインドウの集まり {
 
 impl メインでないウインドウの集まり {
     // メインでないビューポートを OS のウインドウとして開くよう egui を設定し、空の集まりを作る。
-    pub(in crate::アプリのウインドウdef) fn new(本体: &egui::Context) -> Self {
+    pub(in crate::アプリのウインドウdef) fn new(本体: &egui::Context, テクスチャの辺の上限: Option<usize>) -> Self {
         let 表 = Rc::new(RefCell::new(メインでないビューポートの表::default()));
-        即時のビューポートを描く役を登録する(本体, &表);
+        即時のビューポートを描く役を登録する(本体, &表, テクスチャの辺の上限);
         Self { 表, 描画先: Default::default() }
     }
 
