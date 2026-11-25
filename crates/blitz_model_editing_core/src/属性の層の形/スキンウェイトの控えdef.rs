@@ -40,7 +40,8 @@ impl スキンウェイトの控え {
             });
         }
         Ok(Self {
-            形, ウェイトlist: Arc::new(頂点のスキンウェイトList::fromウェイトlist(ウェイトlist))
+            形,
+            ウェイトlist: Arc::new(頂点のスキンウェイトList::fromウェイトlist(ウェイトlist)),
         })
     }
 

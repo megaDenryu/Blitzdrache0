@@ -27,7 +27,7 @@ impl 属性の値List {
         match self {
             Self::真偽(列) => 列.len(),
             Self::スキンウェイト(列) => 列.len(),
-            Self::UV(列) => 列.len(),
+            Self::UV(列) => 列.uvlist().len(),
         }
     }
 
