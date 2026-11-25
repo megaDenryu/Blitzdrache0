@@ -58,8 +58,7 @@ impl 選んだ骨と試しの姿勢 {
     #[must_use]
     pub(crate) fn with足す骨を選んだ(&self, 選んだ骨: 選んだ骨) -> Self {
         Self {
-            選んだ骨: Some(選んだ骨),
-            ..self.clone()
+            選んだ骨: Some(選んだ骨), ..self.clone()
         }
     }
 

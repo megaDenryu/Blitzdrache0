@@ -9,8 +9,8 @@ use sengen_egui::二次元の描画の欄の出来事;
 
 use super::UVのパネル;
 use super::uvの選び方def::UVの選び方;
-use super::面の角を拾えるuvの層def::面の角を拾えるUVの層;
 use super::映しているファイルの有効なuvの層def::映しているファイルの有効なUVの層;
+use super::面の角を拾えるuvの層def::面の角を拾えるUVの層;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;
 

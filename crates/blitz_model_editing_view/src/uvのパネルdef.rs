@@ -47,8 +47,6 @@ mod 動かす面の角def;
 mod 左ボタンのドラッグの途中def;
 #[path = "uvのパネルdef/左ボタンを離した結果def.rs"]
 mod 左ボタンを離した結果def;
-#[path = "uvのパネルdef/面の角を拾えるuvの層def.rs"]
-mod 面の角を拾えるuvの層def;
 #[path = "uvのパネルdef/映しているuvの層def.rs"]
 mod 映しているuvの層def;
 #[path = "uvのパネルdef/映しているファイルの有効なuvの層def.rs"]
@@ -57,6 +55,8 @@ mod 映しているファイルの有効なuvの層def;
 mod 欄の出来事を当てる計算;
 #[path = "uvのパネルdef/選んだuvの層と面の角の選択def.rs"]
 mod 選んだuvの層と面の角の選択def;
+#[path = "uvのパネルdef/面の角を拾えるuvの層def.rs"]
+mod 面の角を拾えるuvの層def;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
