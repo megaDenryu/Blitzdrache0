@@ -234,12 +234,12 @@ mod 自動保存の候補listdef;
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
 mod 自動保存の復旧def;
-#[path = "自動保存の書き手def.rs"]
-mod 自動保存の書き手def;
+#[path = "ファイルの書き手def.rs"]
+mod ファイルの書き手def;
 #[path = "自動保存の組み方def.rs"]
 mod 自動保存の組み方def;
-#[path = "自動保存へ書く内容def.rs"]
-mod 自動保存へ書く内容def;
+#[path = "書き手へ渡す内容def.rs"]
+mod 書き手へ渡す内容def;
 #[path = "読み書きする保存の形のバージョンdef.rs"]
 mod 読み書きする保存の形のバージョンdef;
 #[path = "読めなかった理由kinddef.rs"]

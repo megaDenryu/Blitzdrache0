@@ -9,22 +9,22 @@
 use std::sync::Arc;
 use std::thread::JoinHandle;
 
-#[path = "自動保存の書き手def/書き手と共有する自動保存def.rs"]
-mod 書き手と共有する自動保存def;
-#[path = "自動保存の書き手def/自動保存の仕事def.rs"]
+#[path = "ファイルの書き手def/書き手と共有する状態def.rs"]
+mod 書き手と共有する状態def;
+#[path = "ファイルの書き手def/自動保存の仕事def.rs"]
 mod 自動保存の仕事def;
-#[path = "自動保存の書き手def/自動保存の受け渡しdef.rs"]
-mod 自動保存の受け渡しdef;
+#[path = "ファイルの書き手def/書き手との受け渡しdef.rs"]
+mod 書き手との受け渡しdef;
 
 use crate::自動保存のファイルdef::自動保存のファイル;
-use crate::自動保存へ書く内容def::自動保存へ書く内容;
+use crate::書き手へ渡す内容def::書き手へ渡す内容;
 use crate::{プロジェクトフォルダーの下の保存先, 自動保存Error, 自動保存ErrorList, 自動保存の使い方};
-use 書き手と共有する自動保存def::書き手と共有する自動保存;
+use 書き手と共有する状態def::書き手と共有する状態;
 use 自動保存の仕事def::自動保存の仕事;
 
 // 開いているファイル1つの自動保存の、UI のスレッドの側。
-pub(crate) struct 自動保存の書き手 {
-    共有状態: Arc<書き手と共有する自動保存>,
+pub(crate) struct ファイルの書き手 {
+    共有状態: Arc<書き手と共有する状態>,
     スレッド: 書き手のスレッド,
 }
 
@@ -34,17 +34,17 @@ enum 書き手のスレッド {
     起こせなかった, // 以後は起こし直さず、呼んだスレッドで行う
 }
 
-impl 自動保存の書き手 {
+impl ファイルの書き手 {
     pub(crate) fn from自動保存のファイル(ファイル: 自動保存のファイル) -> Self {
         Self {
-            共有状態: Arc::new(書き手と共有する自動保存::from自動保存のファイル(ファイル)),
+            共有状態: Arc::new(書き手と共有する状態::from自動保存のファイル(ファイル)),
             スレッド: 書き手のスレッド::起こしていない,
         }
     }
 
     // 保存済みなら自動保存のファイルを消し、使う起動で保存していなければ内容を書く。使わない起動では内容を作らない。
     // 書き手のスレッドを起こしていれば仕事を渡し、書き手がまだ返していない失敗を返す。起こしていなければ、ここで行って通知する失敗を返す。
-    pub(crate) fn 自動保存を同期する(&mut self, 保存済みか: bool, 内容を作る: impl FnOnce() -> 自動保存へ書く内容) -> 自動保存ErrorList {
+    pub(crate) fn 自動保存を同期する(&mut self, 保存済みか: bool, 内容を作る: impl FnOnce() -> 書き手へ渡す内容) -> 自動保存ErrorList {
         self.書き手の異常終了を伝える();
         let 仕事 = match (保存済みか, self.共有状態.使い方()) {
             (true, _) => 自動保存の仕事::削除,
@@ -77,7 +77,7 @@ impl 自動保存の書き手 {
             return None;
         }
         let 共有状態 = Arc::clone(&self.共有状態);
-        match std::thread::Builder::new().name("自動保存の書き手".to_owned()).spawn(move || 共有状態.書き手のスレッドで仕事を待って行う()) {
+        match std::thread::Builder::new().name("ファイルの書き手".to_owned()).spawn(move || 共有状態.書き手のスレッドで仕事を待って行う()) {
             Ok(スレッド) => {
                 self.スレッド = 書き手のスレッド::起こした(スレッド);
                 None
@@ -105,7 +105,7 @@ impl 自動保存の書き手 {
     }
 }
 
-impl Drop for 自動保存の書き手 {
+impl Drop for ファイルの書き手 {
     // 待っている仕事を書き終えてから書き手のスレッドを終了させ、終了を待つ。書き手の失敗は返す先が無いので捨てる。書き手が異常終了していたら、UI のスレッドがすでに panic している最中でなければ、同じ panic を起こす。
     fn drop(&mut self) {
         let 書き手のスレッド::起こした(スレッド) = std::mem::replace(&mut self.スレッド, 書き手のスレッド::起こしていない) else {
