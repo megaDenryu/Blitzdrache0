@@ -46,9 +46,9 @@ impl UVの層 {
         if 状態 == 層の状態::当て先の全部を失った {
             return 層の計算の結果::from入力のまま(入力, 状態);
         }
-        let メッシュ = 入力
+        let メッシュ = crate::段の時間の計測足場::測る("UV 属性を置いたメッシュ", || 入力
             .複製する()
-            .with属性を置いた(属性の鍵::from名前と領域(属性の名前::UV, 属性の領域::面の角), 属性の値List::UV(Arc::new(面の角のUVList::from_uvlist(写し直した.uvlist))));
+            .with属性を置いた(属性の鍵::from名前と領域(属性の名前::UV, 属性の領域::面の角), 属性の値List::UV(Arc::new(面の角のUVList::from_uvlist(写し直した.uvlist)))));
         層の計算の結果::from共有メッシュと状態(Arc::new(メッシュ), 状態)
     }
 
@@ -59,19 +59,19 @@ impl UVの層 {
 
     // 第1段階は面の角の識別子で控えの値を探し、第2段階は追えない面の角を位置で写し直す。入力が控えた形と同じ形なら、控えの列をそのまま使う。
     fn calc写し直したuv(&self, 入力: &位相つきのメッシュ) -> 写し直したUV {
-        if self.形().メッシュと同じ形か(入力) {
+        if crate::段の時間の計測足場::測る("UV 控えと同じ形か", || self.形().メッシュと同じ形か(入力)) {
             return 写し直したUV {
                 uvlist: self.uvlist().to_vec(), 失った数: 0
             };
         }
         // 面の角の識別子は作らず、面と頂点の識別子を借りた値で表から探す(識別子を複製しない)。
         let mut 控えmap: 識別子を鍵にするMap<借りた面の角の識別子<'_>, 面の角のUV> = HashMap::with_capacity_and_hasher(self.uvlist().len(), 識別子のハッシュ器::default());
-        控えmap.extend(self.形().iter借りた面の角の識別子().zip(self.uvlist().iter().copied()));
-        let 識別子で追えたlist: Vec<Option<面の角のUV>> = 入力
+        crate::段の時間の計測足場::測る("UV 控えの表", || 控えmap.extend(self.形().iter借りた面の角の識別子().zip(self.uvlist().iter().copied())));
+        let 識別子で追えたlist: Vec<Option<面の角のUV>> = crate::段の時間の計測足場::測る("UV 識別子で追う", || 入力
             .iter面の角()
             .map(|(_, 面, 頂点)| 控えmap.get(&借りた面の角の識別子::from面と頂点(入力.面(面).識別子(), 入力.頂点(頂点).識別子())).copied())
-            .collect();
-        let uvlist = self.calc位置で写し直した面の角のuvlist(入力, &識別子で追えたlist);
+            .collect());
+        let uvlist = crate::段の時間の計測足場::測る("UV 位置で写し直す", || self.calc位置で写し直した面の角のuvlist(入力, &識別子で追えたlist));
         let 失った数 = uvlist.iter().zip(&識別子で追えたlist).filter(|(値, 追えた値)| **値 == 面の角のUV::未設定 && **追えた値 != Some(面の角のUV::未設定)).count();
         写し直したUV { uvlist, 失った数 }
     }
