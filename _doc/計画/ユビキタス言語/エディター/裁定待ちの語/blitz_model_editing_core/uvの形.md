@@ -17,5 +17,5 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 面の角のUVList | エディター | 面の角のUVListとは、1つのメッシュの面の角ごとの UV を面の角の並び順に並べた列を、`Arc` で共有して読む1つの実体として包んだもの(`M共有される不変Data`)のことである | `crates/blitz_model_editing_core/src/uvの形/面の角のuvlistdef.rs` | 属性の値Listが UV の列を `Arc` で持つとき、`面の角のUV` は `M不変Data` なので `Arc` の中身に置けず、名前のある型が要る | 未 | |
-| from_uvlist(関数の名前) | エディター | from_uvlistとは、面の角の並び順の UV の列から面の角のUVListを作る関数のことである | `crates/blitz_model_editing_core/src/uvの形/面の角のuvlistdef.rs` | 材料が UV の列であることを言う | 未 | |
+| 面の角のUVList | エディター | 面の角のUVListとは、1つのメッシュの面の角ごとの UV を面の角の並び順に並べた列を、`Arc` で共有して読む1つの実体として包んだもの(`M共有される不変Data`)のことである | `crates/blitz_model_editing_core/src/uvの形/面の角のuvlistdef.rs` | 属性の値Listが UV の列を `Arc` で持つとき、`面の角のUV` は `M不変Data` なので `Arc` の中身に置けず、名前のある型が要る | x | |
+| from_uvlist(関数の名前) | エディター | from_uvlistとは、面の角の並び順の UV の列から面の角のUVListを作る関数のことである | `crates/blitz_model_editing_core/src/uvの形/面の角のuvlistdef.rs` | 材料が UV の列であることを言う | x | |
