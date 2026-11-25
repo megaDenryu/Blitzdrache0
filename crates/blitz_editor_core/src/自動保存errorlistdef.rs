@@ -37,8 +37,8 @@ impl 自動保存ErrorList {
 }
 
 impl FromIterator<自動保存Error> for 自動保存ErrorList {
-    fn from_iter<要素List: IntoIterator<Item = 自動保存Error>>(要素List: 要素List) -> Self {
-        Self(要素List.into_iter().collect())
+    fn from_iter<要素List: IntoIterator<Item = 自動保存Error>>(要素list: 要素List) -> Self {
+        Self(要素list.into_iter().collect())
     }
 }
 
