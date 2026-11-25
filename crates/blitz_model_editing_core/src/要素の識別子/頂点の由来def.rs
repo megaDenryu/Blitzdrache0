@@ -80,7 +80,7 @@ impl 頂点の由来 {
     pub(super) fn 比較(&self, 他: &Self, 済み: &mut 比較済みの組) -> Ordering {
         self.生成操作
             .cmp(&他.生成操作)
-            .then_with(|| 済み.元の要素listを比較(self, &self.元の要素list, 他, &他.元の要素list))
+            .then_with(|| 済み.元の要素listを比べる(self, &self.元の要素list, 他, &他.元の要素list))
             .then_with(|| self.役.cmp(&他.役))
     }
 }

@@ -37,11 +37,11 @@ pub(crate) enum 扱う形の選択<'形> {
 impl<'形> シーンビューで扱う形<'形> {
     /// 選択の出どころを解き、空の選択は表示と編集のどちらでも無しとして扱う。
     pub(crate) fn find扱う形の選択(&self) -> Option<扱う形の選択<'形>> {
-        self.選択().filter(|選択| 選択.要約().is_some())
+        self.選択().filter(|選択| 選択.into選択の要約().is_some())
     }
 
     pub(crate) fn find選択の要約(&self) -> Option<選択の要約> {
-        self.選択()?.要約()
+        self.選択()?.into選択の要約()
     }
 
     fn 選択(&self) -> Option<扱う形の選択<'形>> {
@@ -62,7 +62,7 @@ impl<'形> シーンビューで扱う形<'形> {
 }
 
 impl 扱う形の選択<'_> {
-    fn 要約(self) -> Option<選択の要約> {
+    fn into選択の要約(self) -> Option<選択の要約> {
         let 要約 = match self {
             Self::箱(選択) => 選択の要約 {
                 領域: 選択.領域(), 数: 選択.選んだ数()

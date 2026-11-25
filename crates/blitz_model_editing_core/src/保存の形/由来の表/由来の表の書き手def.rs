@@ -13,14 +13,14 @@ use crate::{元の要素, 辺の両端, 面の識別子, 頂点の識別子};
 #[derive(Default)]
 pub(crate) struct 由来の表の書き手 {
     行list: Vec<由来の行素データ>,
-    頂点の番号map: HashMap<頂点の識別子, u32>,
+    頂点の番号Map: HashMap<頂点の識別子, u32>,
     面の番号map: HashMap<面の識別子, u32>,
 }
 
 impl 由来の表の書き手 {
     // 頂点の識別子の行の番号を返す。まだ書いていなければ、元の要素の行を書いてから、この行を書く。
     pub(crate) fn 頂点の番号(&mut self, 識別子: &頂点の識別子) -> u32 {
-        if let Some(番号) = self.頂点の番号map.get(識別子).copied() {
+        if let Some(番号) = self.頂点の番号Map.get(識別子).copied() {
             return 番号;
         }
         let 由来 = 識別子.由来();
@@ -30,7 +30,7 @@ impl 由来の表の書き手 {
             元の要素list,
             役: 頂点の役素データ::from頂点の役(由来.役()),
         });
-        self.頂点の番号map.insert(識別子.clone(), 番号);
+        self.頂点の番号Map.insert(識別子.clone(), 番号);
         番号
     }
 

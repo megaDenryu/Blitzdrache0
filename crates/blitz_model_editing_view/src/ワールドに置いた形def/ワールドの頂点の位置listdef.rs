@@ -5,9 +5,9 @@ use blitz_editor_view::倍精度の位置;
 use blitz_math::ワールド;
 
 /// 筆の当たりに使う、有限なワールドの頂点位置の列。
-pub struct ワールドの頂点の位置(pub(super) Vec<倍精度の位置<ワールド>>);
+pub struct ワールドの頂点の位置List(pub(super) Vec<倍精度の位置<ワールド>>);
 
-impl ワールドの頂点の位置 {
+impl ワールドの頂点の位置List {
     /// メッシュの見せる位置をワールドへ写す。有限でない位置を含む形には筆を当てない。
     pub fn from見せる位置(位置: &見せる位置つきのメッシュ<'_>) -> Option<Self> {
         let 位置list = 位置.位置list();

@@ -38,7 +38,7 @@ pub(crate) fn 目盛りと四角形の図形list() -> Vec<図形> {
 }
 
 /// 面の UV の線と、UV を置いた面の角の点と、選んだ面の角の点。重なる線と点は1つだけ置く。選んだ面の角の集合(`選んだ面の角set`)が空でなければ、選んだ面の角の識別子を面の角の番号へ読み替えて、選んだ点を取り出す。
-pub(crate) fn 面の図形list(線分list: impl Iterator<Item = UVの線分>, 位置list: impl Iterator<Item = UVの位置>, 選んだ位置: impl Iterator<Item = UVの位置>) -> Vec<図形> {
+pub(crate) fn calc面の図形list(線分list: impl Iterator<Item = UVの線分>, 位置list: impl Iterator<Item = UVの位置>, 選んだ位置: impl Iterator<Item = UVの位置>) -> Vec<図形> {
     let 線の描き方 = 線の描き方::生成する(画素(1.0), 白の線の色(217));
     let mut 図形list: Vec<図形> = 線分list.map(|線| 線分(図の点へ写す(線.始点()), 図の点へ写す(線.終点()), 線の描き方)).collect();
     図形list.extend(位置list.map(|位置| 図の円::生成する(図の点へ写す(位置), 画素(点の半径), 白の線の色(230)).into()));

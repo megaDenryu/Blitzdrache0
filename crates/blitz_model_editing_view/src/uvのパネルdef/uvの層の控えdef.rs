@@ -1,6 +1,6 @@
 //! 同じファイルの更新番号と層では、面の線と点を共有する。層の結果と、その結果のメッシュが UV の属性として持つ UV の列を共有して持ち、島の列は島を選ぶ操作のときだけ持ち主の結果から求める。
 //! UV の列を結果と並べて持つのは、読むたびに結果の属性を探し直さず、「結果が UV の属性を持つ」ことを作った時点の1回だけで確かめるためである。
-use super::uvの図形::面の図形list;
+use super::uvの図形::calc面の図形list;
 use super::uvの線分def::UVの線分;
 use super::uvの重なりの除去::{iter重なりを除いた位置, iter重なりを除いた線分};
 use super::映しているuvの層def::映しているUVの層;
@@ -66,7 +66,7 @@ impl UVの層の控え {
     }
 
     pub(super) fn calc図形list(&self, 選んだ位置: &[UVの位置]) -> Vec<図形> {
-        面の図形list(self.線分list.iter().copied(), self.位置list.iter().copied(), 選んだ位置.iter().copied())
+        calc面の図形list(self.線分list.iter().copied(), self.位置list.iter().copied(), 選んだ位置.iter().copied())
     }
 
     pub(super) fn calc仮に動かした図形list(&self, 移動: super::動かす面の角def::UVの仮の移動<'_>) -> Vec<図形> {

@@ -7,7 +7,7 @@ use std::collections::{HashMap, HashSet};
 use blitz_design::MEntity;
 use blitz_math::{ローカル, 位置};
 
-use super::面の角の確認::{check番号で指した角list, try_to角list, 頂点の番号map};
+use super::面の角の確認::{check番号で指した角list, try_to角list, 頂点の番号Map};
 use super::{メッシュの面, メッシュの頂点, 位相つきのメッシュの生成Error, 面の角List, 頂点の番号};
 use crate::要素の識別子::{識別子のSet, 識別子のハッシュ器};
 use crate::{面の識別子, 頂点の識別子};
@@ -58,7 +58,7 @@ impl 頂点と面の組み立て {
     // 不変条件を確かめて、頂点の列と面の列にする。
     pub(super) fn try_into頂点と面(self) -> Result<(Vec<メッシュの頂点>, Vec<メッシュの面>), 位相つきのメッシュの生成Error> {
         let Self { 頂点list, 組み立て中の面list } = self;
-        let 番号map = try_to頂点の番号map(&頂点list)?;
+        let 番号map = try_to頂点の番号Map(&頂点list)?;
         check面の識別子が重ならない(&組み立て中の面list)?;
         let 面list = 組み立て中の面list
             .into_iter()
@@ -76,8 +76,8 @@ impl 頂点と面の組み立て {
 }
 
 // 頂点の識別子から頂点の番号を探す表を作る。同じ識別子の頂点が2つあれば拒む。
-fn try_to頂点の番号map(頂点list: &[メッシュの頂点]) -> Result<頂点の番号map<'_>, 位相つきのメッシュの生成Error> {
-    let mut 番号map: 頂点の番号map<'_> = HashMap::with_capacity_and_hasher(頂点list.len(), 識別子のハッシュ器::default());
+fn try_to頂点の番号Map(頂点list: &[メッシュの頂点]) -> Result<頂点の番号Map<'_>, 位相つきのメッシュの生成Error> {
+    let mut 番号map: 頂点の番号Map<'_> = HashMap::with_capacity_and_hasher(頂点list.len(), 識別子のハッシュ器::default());
     for (添字, 頂点) in 頂点list.iter().enumerate() {
         if 番号map.insert(頂点.識別子(), 頂点の番号::from添字(添字)).is_some() {
             return Err(位相つきのメッシュの生成Error::頂点の識別子が重なった { 識別子: 頂点.識別子().clone() });
