@@ -9,13 +9,13 @@ use blitz_editor_draw_bundle::描画束の借用;
 use blitz_model_editing_core::画像の識別子;
 use blitz_render::{レンダラーError, 編集する画像の区画, 編集する画像の識別子};
 
-use crate::仮の区画を重ねた画像def::仮の区画を重ねた画像;
-use crate::送った区画List;
 use super::モデルの表示Error;
 use super::描画へ貸す区画の画素def::{to編集する画像の寸法, try_to編集する画像の区画};
 use super::描画束の材質listdef::描画束の材質List;
 use super::材質スロットの割り振りdef::材質スロットの割り振り;
 use crate::シーンビューで扱う形def::扱う形の材質と画像;
+use crate::仮の区画を重ねた画像def::仮の区画を重ねた画像;
+use crate::送った区画List;
 
 /// 送った画像Mapとは、モデルの表示がレンダラーへ登録した編集する画像を、コアの画像の識別子ごとに持つ表と、最後に送ったときに参照した画像の集合の組のことである。表示を揃えるたびに書き換わるため、設計解釈マーカーを付けない。既定の値は、何も登録していない表である。
 #[derive(Default)]
@@ -89,13 +89,12 @@ impl 送った画像Map {
 impl 送った画像 {
     // ファイルの区画に仮の区画を重ねた区画の並びで、画像を登録する。画素は写さず、全画素の配列も組まない。
     fn try_登録する(借用: &mut 描画束の借用<'_>, 画像: 仮の区画を重ねた画像<'_>) -> Result<Self, モデルの表示Error> {
-        let 描画の区画list = 画像.iter区画()
+        let 描画の区画list = 画像
+            .iter区画()
             .map(|(位置, 区画)| try_to編集する画像の区画(位置, 区画))
             .collect::<Result<Vec<編集する画像の区画>, レンダラーError>>()
             .map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?;
-        let 描画の画像 = 借用
-            .try_編集する画像を登録する(to編集する画像の寸法(画像.寸法()), &描画の区画list)
-            .map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?;
+        let 描画の画像 = 借用.try_編集する画像を登録する(to編集する画像の寸法(画像.寸法()), &描画の区画list).map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?;
         Ok(Self {
             描画の画像,
             区画list: 送った区画List::from画像(画像),

@@ -21,7 +21,7 @@ use std::sync::Arc;
 pub(super) struct UVの層の控え {
     元: UVの層の控えの元,
     元のメッシュ: Arc<位相つきのメッシュ>, // 元の結果のメッシュ。使い回すかを `Arc` の同一性で見分ける
-    元のuvlist: Arc<面の角のUVList>,     // 元のメッシュが UV の属性として持つ列を共有したもの
+    元のuvlist: Arc<面の角のUVList>,       // 元のメッシュが UV の属性として持つ列を共有したもの
     線分list: Vec<UVの線分>,
     位置list: Vec<UVの位置>,
 }

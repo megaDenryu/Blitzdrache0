@@ -67,6 +67,12 @@ mod シーンビューへ重ねる線を描く;
 mod シーンビュー欄の前回の状態def;
 #[path = "ツールバーの構成def.rs"]
 mod ツールバーの構成def;
+#[path = "テクスチャの筆の半径def.rs"]
+mod テクスチャの筆の半径def;
+#[path = "テクスチャの筆の設定def.rs"]
+mod テクスチャの筆の設定def;
+#[path = "テクスチャの筆の設定の変更def.rs"]
+mod テクスチャの筆の設定の変更def;
 #[path = "パネルが借りる外の値def.rs"]
 mod パネルが借りる外の値def;
 #[path = "パネルの操作def.rs"]
@@ -125,6 +131,10 @@ mod 図の上の距離def;
 mod 図の上の距離の生成errordef;
 #[path = "図の視点def.rs"]
 mod 図の視点def;
+#[path = "塗る出来事の位置def.rs"]
+mod 塗る出来事の位置def;
+#[path = "塗る出来事の位置の置き換えerrordef.rs"]
+mod 塗る出来事の位置の置き換えerrordef;
 #[path = "宛先のファイルの情報def.rs"]
 mod 宛先のファイルの情報def;
 #[path = "履歴の操作def.rs"]
@@ -159,6 +169,8 @@ mod 映し方と描き方を選ぶ操作def;
 mod 欄の操作def;
 #[path = "次の履歴の項目def.rs"]
 mod 次の履歴の項目def;
+#[path = "画像の上の塗る出来事def.rs"]
+mod 画像の上の塗る出来事def;
 #[path = "画面から求めた操作def.rs"]
 mod 画面から求めた操作def;
 #[path = "画面の装飾.rs"]
@@ -171,6 +183,8 @@ mod 筆の半径の範囲def;
 mod 筆の強さdef;
 #[path = "筆の範囲の輪def.rs"]
 mod 筆の範囲の輪def;
+#[path = "筆の線形の色def.rs"]
+mod 筆の線形の色def;
 #[path = "筆の設定def.rs"]
 mod 筆の設定def;
 #[path = "筆の設定の変更def.rs"]
@@ -211,20 +225,6 @@ mod 道具の名乗りdef;
 mod 道具の名乗りlistdef;
 #[path = "道具の画面が組む部品.rs"]
 mod 道具の画面が組む部品;
-#[path = "テクスチャの筆の半径def.rs"]
-mod テクスチャの筆の半径def;
-#[path = "テクスチャの筆の設定def.rs"]
-mod テクスチャの筆の設定def;
-#[path = "テクスチャの筆の設定の変更def.rs"]
-mod テクスチャの筆の設定の変更def;
-#[path = "塗る出来事の位置def.rs"]
-mod 塗る出来事の位置def;
-#[path = "塗る出来事の位置の置き換えerrordef.rs"]
-mod 塗る出来事の位置の置き換えerrordef;
-#[path = "画像の上の塗る出来事def.rs"]
-mod 画像の上の塗る出来事def;
-#[path = "筆の線形の色def.rs"]
-mod 筆の線形の色def;
 #[path = "道具の設定def.rs"]
 mod 道具の設定def;
 #[path = "道具の設定の変更def.rs"]
@@ -265,6 +265,9 @@ pub use シーンビューの映し方def::シーンビューの映し方Kind;
 pub use シーンビューへ重ねる線def::{シーンビューへ重ねる線, 重ねる折れ線, 重ねる点, 重ねる色};
 pub use シーンビュー欄の前回の状態def::{シーンビューを描く欄, シーンビュー欄の前回の状態};
 pub use ツールバーの構成def::{ツールバーの構成, ツールバーの構成の変更};
+pub use テクスチャの筆の半径def::テクスチャの筆の半径;
+pub use テクスチャの筆の設定def::テクスチャの筆の設定;
+pub use テクスチャの筆の設定の変更def::テクスチャの筆の設定の変更;
 pub use パネルが借りる外の値def::パネルが借りる外の値;
 pub use パネルの操作def::パネルの操作;
 pub use パネルの番号def::{シーンビューの番号, パネルの番号, パネルの種類};
@@ -294,6 +297,8 @@ pub use 名乗りの行の文言と保存キーdef::名乗りの行の文言と�
 pub use 図の上の距離def::図の上の距離;
 pub use 図の上の距離の生成errordef::図の上の距離の生成Error;
 pub use 図の視点def::図の視点;
+pub use 塗る出来事の位置def::塗る出来事の位置;
+pub use 塗る出来事の位置の置き換えerrordef::塗る出来事の位置の置き換えError;
 pub use 宛先のファイルの情報def::{宛先のファイルの名前, 宛先のファイルの情報};
 pub use 履歴の操作def::履歴の操作;
 pub use 押すと決まる宛先def::押すと決まる宛先;
@@ -310,12 +315,14 @@ pub use 映し方と描き方を選ぶ操作def::映し方と描き方を選ぶ�
 pub use 欄の上に重ねたものdef::欄の上に重ねたもの;
 pub use 欄の操作def::欄の操作;
 pub use 次の履歴の項目def::{履歴の操作の名前, 次の履歴の項目};
+pub use 画像の上の塗る出来事def::画像の上の塗る出来事;
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面の装飾::画面のテーマ;
 pub use 確定前の欄の変更def::確定前の欄の変更;
 pub use 筆の半径の範囲def::筆の半径の範囲;
 pub use 筆の強さdef::筆の強さ;
 pub use 筆の範囲の輪def::筆の範囲の輪;
+pub use 筆の線形の色def::筆の線形の色;
 pub use 筆の設定def::筆の設定;
 pub use 筆の設定の変更def::筆の設定の変更;
 pub use 筆の輪の三角形def::筆の輪の三角形;
@@ -336,13 +343,6 @@ pub use 道具のパネルの新しい値と求める操作def::道具のパネ�
 pub use 道具の名乗りdef::{道具が働くパネル, 道具の名乗り};
 pub use 道具の名乗りlistdef::{道具の名乗りList, 道具の名乗りListの生成Error};
 pub use 道具の画面が組む部品::{インスペクターの項目を組む, モードのボタンを組む, モードのボタン列を組む, 棚のカードを組む, 道具を選ぶボタンを組む};
-pub use テクスチャの筆の半径def::テクスチャの筆の半径;
-pub use テクスチャの筆の設定def::テクスチャの筆の設定;
-pub use テクスチャの筆の設定の変更def::テクスチャの筆の設定の変更;
-pub use 塗る出来事の位置def::塗る出来事の位置;
-pub use 塗る出来事の位置の置き換えerrordef::塗る出来事の位置の置き換えError;
-pub use 画像の上の塗る出来事def::画像の上の塗る出来事;
-pub use 筆の線形の色def::筆の線形の色;
 pub use 道具の設定def::道具の設定;
 pub use 道具の設定の変更def::道具の設定の変更;
 pub use 道具の識別子def::道具の識別子;

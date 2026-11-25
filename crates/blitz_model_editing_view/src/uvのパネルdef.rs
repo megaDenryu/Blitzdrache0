@@ -19,7 +19,6 @@ mod uvのパネルの描画材料def;
 mod uvの位置のハッシュ器def;
 #[path = "uvのパネルdef/uvの図の座標.rs"]
 mod uvの図の座標;
-#[cfg(test)] #[path = "uvのパネルdef/一仕事の筋書き足場tests.rs"] mod 一仕事の筋書き足場tests;
 #[path = "uvのパネルdef/uvの図の視点def.rs"]
 mod uvの図の視点def;
 #[path = "uvのパネルdef/uvの図形.rs"]
@@ -38,16 +37,23 @@ mod uvの重なりの除去;
 mod uvを動かしている途中def;
 #[path = "uvのパネルdef/uvを置いた面の角def.rs"]
 mod uvを置いた面の角def;
+#[path = "uvのパネルdef/テクスチャの筆の設定の欄.rs"]
+mod テクスチャの筆の設定の欄;
 #[path = "uvのパネルdef/ドラッグの区間def.rs"]
 mod ドラッグの区間def;
 #[path = "uvのパネルdef/ファイルを映すパネルの値の実装.rs"]
 mod ファイルを映すパネルの値の実装;
 #[path = "uvのパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
+#[cfg(test)]
+#[path = "uvのパネルdef/一仕事の筋書き足場tests.rs"]
+mod 一仕事の筋書き足場tests;
 #[path = "uvのパネルdef/共有される面の角の識別子setdef.rs"]
 mod 共有される面の角の識別子setdef;
 #[path = "uvのパネルdef/動かす面の角def.rs"]
 mod 動かす面の角def;
+#[path = "uvのパネルdef/塗るモードの欄の出来事を当てる計算.rs"]
+mod 塗るモードの欄の出来事を当てる計算;
 #[path = "uvのパネルdef/左ボタンのドラッグの途中def.rs"]
 mod 左ボタンのドラッグの途中def;
 #[path = "uvのパネルdef/左ボタンを離した結果def.rs"]
@@ -56,10 +62,6 @@ mod 左ボタンを離した結果def;
 mod 映しているuvの層def;
 #[path = "uvのパネルdef/映しているファイルの有効なuvの層def.rs"]
 mod 映しているファイルの有効なuvの層def;
-#[path = "uvのパネルdef/テクスチャの筆の設定の欄.rs"]
-mod テクスチャの筆の設定の欄;
-#[path = "uvのパネルdef/塗るモードの欄の出来事を当てる計算.rs"]
-mod 塗るモードの欄の出来事を当てる計算;
 #[path = "uvのパネルdef/欄の出来事を当てる計算.rs"]
 mod 欄の出来事を当てる計算;
 #[path = "uvのパネルdef/筆の色のsrgbの変換.rs"]
@@ -92,7 +94,7 @@ pub struct UVのパネル {
     選択: Option<選んだUVの層と面の角の選択>, // 映しているファイルの UV の層だけを持つ
     選び方: UVの選び方,
     視点: UVの図の視点,
-    下地の画像: Option<画像の識別子>,           // 映しているファイルにある画像だけを持つ
+    下地の画像: Option<画像の識別子>,        // 映しているファイルにある画像だけを持つ
     一番上の控え: Option<Arc<UVの層の控え>>, // 映しているファイルの今の一番上の結果から作った控えだけを持つ
 }
 

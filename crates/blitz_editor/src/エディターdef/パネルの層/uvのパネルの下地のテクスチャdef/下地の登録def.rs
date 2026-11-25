@@ -1,7 +1,10 @@
+use super::{
+    UVの下地の参照先,
+    uvの下地の画素::{to不透明な画素, to画素の位置},
+};
 use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_model_editing_view::{仮の区画を重ねた画像, 送った区画List};
 use sengen_egui::差し替えられるテクスチャ;
-use super::{UVの下地の参照先, uvの下地の画素::{to画素の位置, to不透明な画素}};
 
 /// 下地の登録とは、登録したテクスチャとその参照先、寸法、各位置に実際に送った区画の組のことである。
 pub(super) struct 下地の登録 {

@@ -1,6 +1,6 @@
 //! 同じ選んだ層の、同じ結果のメッシュ(同じ `Arc`)のあいだは、描画用の点と線を共有する。
-use super::super::uvの層の控えの元def::UVの層の控えの元;
 use super::super::uvの層の控えdef::{UVの層の控え, 選んだUVの位置List};
+use super::super::uvの層の控えの元def::UVの層の控えの元;
 use super::super::uvの重なりの除去::iter重なりを除いた位置;
 use super::super::映しているファイルの有効なuvの層def::映しているファイルの有効なUVの層;
 use super::{UVの層の表示, 選んだUVの層と面の角の選択};
