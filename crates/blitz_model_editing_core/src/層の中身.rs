@@ -5,6 +5,8 @@
 
 #[path = "層の中身/元の形の層def.rs"]
 mod 元の形の層def;
+#[path = "層の中身/位置だけ計算し直せる操作def.rs"]
+mod 位置だけ計算し直せる操作def;
 #[path = "層の中身/単独の操作def.rs"]
 mod 単独の操作def;
 #[path = "層の中身/操作の層の中身def.rs"]
@@ -13,3 +15,5 @@ mod 操作の層の中身def;
 pub use 元の形の層def::元の形の層;
 pub use 単独の操作def::単独の操作;
 pub use 操作の層の中身def::操作の層の中身;
+
+pub(crate) use 位置だけ計算し直せる操作def::位置だけ計算し直せる操作;
