@@ -5,16 +5,16 @@ use std::ops::{Add, Sub};
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 履歴の項目の大きさとは、操作の履歴の項目(またはその和)が、ファイルの今の値と共有せずに生かしうる値のバイト数のことである。既定は0である。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+/// 履歴の項目の大きさとは、操作の履歴の項目(またはその和、またはその和の上限)が、ファイルの今の値と共有せずに生かしうる値のバイト数のことである。既定は0である。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct 履歴の項目の大きさ(u64);
 
 impl M不変Data for 履歴の項目の大きさ {}
 impl MValueObject for 履歴の項目の大きさ {}
 
 impl 履歴の項目の大きさ {
-    /// バイト数から作る。
-    pub fn fromバイト数(バイト数: u64) -> Self {
+    /// バイト数から作る。`編集できるファイル::履歴に持てる大きさ` の定数の中でも作れる。
+    pub const fn fromバイト数(バイト数: u64) -> Self {
         Self(バイト数)
     }
 

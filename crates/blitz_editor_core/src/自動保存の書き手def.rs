@@ -11,6 +11,8 @@ use std::thread::JoinHandle;
 
 #[path = "自動保存の書き手def/書き手と分け合う自動保存def.rs"]
 mod 書き手と分け合う自動保存def;
+#[path = "自動保存の書き手def/自動保存の受け渡しdef.rs"]
+mod 自動保存の受け渡しdef;
 #[path = "自動保存の書き手def/自動保存の仕事def.rs"]
 mod 自動保存の仕事def;
 
