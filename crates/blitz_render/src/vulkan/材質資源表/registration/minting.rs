@@ -5,8 +5,8 @@
 //! 突き合わせは中身の完全一致で行う。指紋の一致だけで同じ画像とみなすと、衝突した2枚が無言で入れ替わる。
 //! そのため`指紋別`は、同じ指紋に複数の中身が並ぶことを許す。
 
-use std::collections::{BTreeMap, HashMap};
 use std::collections::hash_map::DefaultHasher;
+use std::collections::{BTreeMap, HashMap};
 use std::hash::{Hash, Hasher};
 
 use crate::テクスチャ素材def::テクスチャ素材;
@@ -20,7 +20,7 @@ pub(super) struct 安定IDの発番器 {
     次の材質番号: u64,
     次のテクスチャ番号: u64,
     次の画像番号: u64,
-    指紋別: HashMap<u64, Vec<(テクスチャ素材, 画像ID)>>, // 画素の指紋から、画像の中身と発番済み画像IDの対応
+    指紋別: HashMap<u64, Vec<(テクスチャ素材, 画像ID)>>,    // 画素の指紋から、画像の中身と発番済み画像IDの対応
     編集する画像別: BTreeMap<編集する画像の識別子, 画像ID>, // 同じ編集する画像を借りる材質どうしで1つのスロットを共有するための対応
 }
 

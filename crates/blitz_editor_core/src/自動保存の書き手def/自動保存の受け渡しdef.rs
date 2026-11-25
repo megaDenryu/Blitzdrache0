@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::自動保存の仕事def::自動保存の仕事;
-use crate::{自動保存ErrorList, 自動保存Error};
+use crate::{自動保存Error, 自動保存ErrorList};
 
 #[derive(Default)]
 pub(super) struct 自動保存の受け渡し {

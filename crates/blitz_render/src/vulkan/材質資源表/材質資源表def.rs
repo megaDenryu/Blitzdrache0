@@ -19,10 +19,10 @@ mod 書き換える重みの画像の引き当て;
 mod 材質の引き当て;
 #[path = "材質資源表def/材質資源の作業環境def.rs"]
 mod 材質資源の作業環境def;
-#[path = "材質資源表def/資源表世代の束縛def.rs"]
-mod 資源表世代の束縛def;
 #[path = "材質資源表def/編集する画像の出し入れ.rs"]
 mod 編集する画像の出し入れ;
+#[path = "材質資源表def/資源表世代の束縛def.rs"]
+mod 資源表世代の束縛def;
 
 use crate::vulkan::編集する画像::編集する画像の登録簿;
 use crate::材質資源表の要約def::材質資源表の要約;

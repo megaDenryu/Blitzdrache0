@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{Webの返事, 編集ファイルの変更の通知, 自動保存ErrorList, 自動保存Error};
+use crate::{Webの返事, 編集ファイルの変更の通知, 自動保存Error, 自動保存ErrorList};
 
 /// 要求を受けた結果とは、Web の要求1つへの返事と、その要求が編集ファイルを開いたか作ったか変えたか保存したときの変更の通知と、その要求で自動保存のファイルを書けなかったか消せなかったことの組のことである。
 #[derive(Debug, Clone, PartialEq)]

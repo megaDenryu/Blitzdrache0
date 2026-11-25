@@ -40,10 +40,7 @@ impl 編集する画像の転送 {
     /// 写す区画を受けた順に、画像ごとに1件の転送へまとめて`転送list`へ足す。
     /// 前提: どの区画も`登録中map`に登録のある画像を名指し、その寸法の内側に収まる(受け取るときに確かめ、外した画像の区画は外すときに捨てた)。
     pub(super) fn 写す区画listから組む<'a>(
-        写す区画list: impl Iterator<Item = 写す区画<'a>>,
-        元のバッファ: vk::Buffer,
-        登録中map: &BTreeMap<編集する画像の識別子, 登録した編集する画像>,
-        転送list: &mut Vec<Self>,
+        写す区画list: impl Iterator<Item = 写す区画<'a>>, 元のバッファ: vk::Buffer, 登録中map: &BTreeMap<編集する画像の識別子, 登録した編集する画像>, 転送list: &mut Vec<Self>
     ) {
         for 区画 in 写す区画list {
             let 元の開始位置 = vk::DeviceSize::try_from(区画.書き込み元の開始位置()).unwrap_or_else(|_| panic!("書き込み元の中の開始位置がu64に収まらない"));

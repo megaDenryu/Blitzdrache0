@@ -20,10 +20,7 @@ impl MValueObject for 編集する画像の寸法 {}
 impl Default for 編集する画像の寸法 {
     /// 1画素かける1画素。
     fn default() -> Self {
-        Self {
-            幅: NonZeroU32::MIN,
-            高さ: NonZeroU32::MIN,
-        }
+        Self { 幅: NonZeroU32::MIN, 高さ: NonZeroU32::MIN }
     }
 }
 

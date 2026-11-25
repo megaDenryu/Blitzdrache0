@@ -32,14 +32,14 @@ mod エディターでの使用状況の判定errordef;
 mod エディターの利用者ごとの設定のパスの宣言;
 #[path = "コマンドの列をファイルへ適用する工程.rs"]
 mod コマンドの列をファイルへ適用する工程;
+#[path = "ファイルと使い回す符号化def.rs"]
+mod ファイルと使い回す符号化def;
 #[path = "ファイルと操作の履歴def.rs"]
 mod ファイルと操作の履歴def;
 #[path = "ファイルの保存先の変換errordef.rs"]
 mod ファイルの保存先の変換errordef;
 #[path = "ファイルの名前を付けて保存errordef.rs"]
 mod ファイルの名前を付けて保存errordef;
-#[path = "ファイルと使い回す符号化def.rs"]
-mod ファイルと使い回す符号化def;
 #[path = "ファイルの拡張子def.rs"]
 mod ファイルの拡張子def;
 #[path = "ファイルの種類def.rs"]
@@ -247,9 +247,9 @@ pub use インスペクターの欄def::インスペクターの欄;
 pub use エディターでの使用状況def::エディターでの使用状況;
 pub use エディターでの使用状況の判定errordef::エディターでの使用状況の判定Error;
 pub use エディターの利用者ごとの設定のパスの宣言::{エディターの利用者ごとの設定のパス, エディターの設定のディレクトリのパス};
+pub use ファイルと使い回す符号化def::ファイルと使い回す符号化;
 pub use ファイルの保存先の変換errordef::ファイルの保存先の変換Error;
 pub use ファイルの名前を付けて保存errordef::ファイルの名前を付けて保存Error;
-pub use ファイルと使い回す符号化def::ファイルと使い回す符号化;
 pub use ファイルの拡張子def::ファイルの拡張子;
 pub use ファイルの種類def::ファイルの種類;
 pub use ファイルの種類の名前def::ファイルの種類の名前;

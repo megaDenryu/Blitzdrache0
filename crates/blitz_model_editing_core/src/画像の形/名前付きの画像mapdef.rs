@@ -22,7 +22,11 @@ impl PartialEq for 名前付きの画像Map {
     fn eq(&self, 他: &Self) -> bool {
         self.次に発行する識別子 == 他.次に発行する識別子
             && self.画像map.len() == 他.画像map.len()
-            && self.画像map.iter().zip(&他.画像map).all(|((識別子, 画像), (他の識別子, 他の画像))| 識別子 == 他の識別子 && (Arc::ptr_eq(画像, 他の画像) || 画像 == 他の画像))
+            && self
+                .画像map
+                .iter()
+                .zip(&他.画像map)
+                .all(|((識別子, 画像), (他の識別子, 他の画像))| 識別子 == 他の識別子 && (Arc::ptr_eq(画像, 他の画像) || 画像 == 他の画像))
     }
 }
 

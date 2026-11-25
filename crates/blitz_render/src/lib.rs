@@ -78,8 +78,6 @@ mod 布シェーダーdef;
 pub mod 布素材def;
 #[path = "描画シーン素材def.rs"]
 mod 描画シーン素材def;
-#[path = "編集する画像def.rs"]
-mod 編集する画像def;
 #[path = "描画対象素材def.rs"]
 mod 描画対象素材def;
 #[path = "描画結果def.rs"]
@@ -109,6 +107,8 @@ pub mod 立方体画像;
 mod 粒子シェーダーdef;
 #[path = "粒子素材def.rs"]
 mod 粒子素材def;
+#[path = "編集する画像def.rs"]
+mod 編集する画像def;
 #[path = "自動露出.rs"]
 pub mod 自動露出;
 #[path = "要素が1つなら確保しないlistdef.rs"]
@@ -123,7 +123,8 @@ pub mod 遠方環境;
 pub mod 間接照明;
 pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の出どころID, 描画束の出どころの持ち主, 描画束の影の出し方};
 pub use error::{
-    UIテクスチャの一部の書き換えError, ウインドウの描画先Error, レンダラーError, 多段の計算Error, 多段設定の生成Error, 布Error, 描き方の変更Error, 描画束の追加Error, 編集する画像の書き換えError, 視点ごとの描画資源Error, 重みの画像の書き換えError, 頂点の書き換えError,
+    UIテクスチャの一部の書き換えError, ウインドウの描画先Error, レンダラーError, 多段の計算Error, 多段設定の生成Error, 布Error, 描き方の変更Error, 描画束の追加Error, 編集する画像の書き換えError, 視点ごとの描画資源Error, 重みの画像の書き換えError,
+    頂点の書き換えError,
 };
 pub use extent::{ウィンドウ寸法, シーンの中のカーソルの位置, シーンの描画寸法, シーンを描く場所, シーンを描く矩形, シーンを描く矩形の生成Error};
 pub use extent::{
@@ -175,10 +176,10 @@ pub use 映し方と描き方def::{完全な描き方が平行投影を受け取
 pub use 映し方と描き方def::{完全な描き方の平行投影への対応, 対応していない, 対応している, 対応の有無, 平行投影への対応の宣言, 論理積};
 pub use 映し方と描き方def::{完全な描き方の資源で描く描き方, 平行投影を受け取らない完全な描き方};
 pub use 材質資源表の要約def::材質資源表の要約;
-pub use 編集する画像def::{編集する画像の中の位置, 編集する画像の区画, 編集する画像の寸法, 編集する画像の識別子};
 pub use 検証カウンタdef::{検証カウンタ, 検証層の状況};
 pub use 粒子シェーダーdef::{粒子シェーダー, 粒子シェーダーError};
 pub use 粒子素材def::{粒子素材, 粒子素材の生成Error};
+pub use 編集する画像def::{編集する画像の中の位置, 編集する画像の区画, 編集する画像の寸法, 編集する画像の識別子};
 pub use 詳細段のメッシュ::{メッシュ素材, 詳細段メッシュ列};
 pub use 読み戻し画像def::{HDR読み戻し画像, 動きベクトル読み戻し画像, 読み戻し結果};
 pub use 読み戻し画像def::{局所可視度読み戻し画像, 深度読み戻し画像, 読み戻し画像};

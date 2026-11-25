@@ -11,9 +11,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use blitz_editor_core::編集できるファイル;
-use blitz_model_editing_core::{
-    モデルCommand, モデルのファイル, 区画の位置, 書き換える区画Map, 画像, 画像Command, 画像の区画, 画像の名前, 画像の復号Error, 画像の寸法, 画素の色,
-};
+use blitz_model_editing_core::{モデルCommand, モデルのファイル, 区画の位置, 書き換える区画Map, 画像, 画像Command, 画像の区画, 画像の名前, 画像の寸法, 画像の復号Error, 画素の色};
 use image::{ImageFormat, Rgba, RgbaImage};
 
 type 実行の失敗 = Box<dyn std::error::Error>;
@@ -85,7 +83,11 @@ fn print上限を超えるpngを断る時間() -> Result<(), 実行の失敗> {
         };
     }
     let 初回 = 時間list.remove(0);
-    println!("(2) 20000四方の PNG を断る: 初回 {:.3} ms・続けて{測る回数}回の中央値 {:.3} ms・断った理由「{断った理由}」", ミリ秒(初回), ミリ秒(calc中央値(&mut 時間list)));
+    println!(
+        "(2) 20000四方の PNG を断る: 初回 {:.3} ms・続けて{測る回数}回の中央値 {:.3} ms・断った理由「{断った理由}」",
+        ミリ秒(初回),
+        ミリ秒(calc中央値(&mut 時間list))
+    );
     Ok(())
 }
 

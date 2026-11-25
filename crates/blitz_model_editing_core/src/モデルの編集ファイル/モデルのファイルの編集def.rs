@@ -4,12 +4,12 @@
 use blitz_editor_core::{戻した結果, 編集できるファイル, 適用した結果};
 
 use super::モデルの骨格の編集先def::モデルの骨格の編集先;
+use super::名前付きの画像mapの編集先def::名前付きの画像Mapの編集先;
 use super::手作業の箱の編集先def::手作業の箱の編集先;
 use super::操作の層の編集に使う参照def::操作の層の編集に使う参照;
 use super::書き込み先のuvの層def::書き込み先のUVの層;
 use super::書き込み先のスキンの層def::書き込み先のスキンの層;
 use super::材質mapの編集先def::材質Mapの編集先;
-use super::名前付きの画像mapの編集先def::名前付きの画像Mapの編集先;
 use crate::{シェイプキーの編集先, モデルCommand, モデルのコマンドの確認Error, モデルのファイル, モデルの書き換え, 層の識別子};
 
 impl 編集できるファイル for モデルのファイル {

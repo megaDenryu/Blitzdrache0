@@ -11,14 +11,14 @@ use std::thread::JoinHandle;
 
 #[path = "自動保存の書き手def/書き手と分け合う自動保存def.rs"]
 mod 書き手と分け合う自動保存def;
-#[path = "自動保存の書き手def/自動保存の受け渡しdef.rs"]
-mod 自動保存の受け渡しdef;
 #[path = "自動保存の書き手def/自動保存の仕事def.rs"]
 mod 自動保存の仕事def;
+#[path = "自動保存の書き手def/自動保存の受け渡しdef.rs"]
+mod 自動保存の受け渡しdef;
 
 use crate::自動保存のファイルdef::自動保存のファイル;
 use crate::自動保存へ書く内容def::自動保存へ書く内容;
-use crate::{プロジェクトフォルダーの下の保存先, 自動保存ErrorList, 自動保存Error, 自動保存の使い方};
+use crate::{プロジェクトフォルダーの下の保存先, 自動保存Error, 自動保存ErrorList, 自動保存の使い方};
 use 書き手と分け合う自動保存def::書き手と分け合う自動保存;
 use 自動保存の仕事def::自動保存の仕事;
 

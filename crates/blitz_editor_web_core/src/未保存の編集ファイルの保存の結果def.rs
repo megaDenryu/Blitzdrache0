@@ -5,7 +5,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{プロジェクトフォルダーからの相対パスの表記, 編集ファイルの変更の通知, 自動保存ErrorList, 自動保存Error, 要求の処理Error};
+use crate::{プロジェクトフォルダーからの相対パスの表記, 編集ファイルの変更の通知, 自動保存Error, 自動保存ErrorList, 要求の処理Error};
 
 /// 未保存の編集ファイルの保存の結果とは、未保存だった編集ファイル1つの保存先と、保存できたときの変更の通知か保存できなかった理由と、保存できたときの自動保存の失敗のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -18,12 +18,7 @@ impl MValueObject for 画素の色 {}
 /// 既定の画素の色は不透明の黒(赤・緑・青が0、不透明度が255)である。
 impl Default for 画素の色 {
     fn default() -> Self {
-        Self {
-            赤: 0,
-            緑: 0,
-            青: 0,
-            不透明度: u8::MAX,
-        }
+        Self { 赤: 0, 緑: 0, 青: 0, 不透明度: u8::MAX }
     }
 }
 

@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{モデルの骨格, 材質Map, 名前付きの画像Map};
+use crate::{モデルの骨格, 名前付きの画像Map, 材質Map};
 
 /// モデル全体の値の置き換えとは、モデルの骨格・名前付きの画像Map・材質Mapのそれぞれについて、丸ごとの置き換え(有るか無いか)を持つ値のことである。
 /// どれも小さい(名前付きの画像Mapは画像ごとの `Arc` を高々16個、材質Mapは `Arc` 1つ)ので丸ごと持つ。当てると、前の値を持つ逆の置き換えが得られる。
@@ -37,18 +37,13 @@ impl モデル全体の値の置き換え {
 
     // 材質Mapだけの置き換え。
     pub(crate) fn from材質map(材質map: Arc<材質Map>) -> Self {
-        Self {
-            材質map: Some(材質map),
-            ..Self::default()
-        }
+        Self { 材質map: Some(材質map), ..Self::default() }
     }
 
     // 3つの部品の置き換えから作る。逆の置き換えを作るときに使う。
     pub(crate) fn from部品(モデルの骨格: Option<モデルの骨格>, 名前付きの画像map: Option<名前付きの画像Map>, 材質map: Option<Arc<材質Map>>) -> Self {
         Self {
-            モデルの骨格,
-            名前付きの画像map,
-            材質map,
+            モデルの骨格, 名前付きの画像map, 材質map
         }
     }
 

@@ -70,9 +70,7 @@ impl 縮小段の中の矩形 {
 
     pub(super) fn to_vulkanの寸法(self) -> vk::Extent3D {
         vk::Extent3D {
-            width: self.幅,
-            height: self.高さ,
-            depth: 1,
+            width: self.幅, height: self.高さ, depth: 1
         }
     }
 

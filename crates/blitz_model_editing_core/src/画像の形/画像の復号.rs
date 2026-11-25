@@ -6,7 +6,7 @@ use std::io::Cursor;
 
 use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader};
 
-use super::{画像の復号Error, 画像の寸法, 行順の画素};
+use super::{画像の寸法, 画像の復号Error, 行順の画素};
 
 // バイト列の形式を判定し、頭から読んだ寸法を確かめてから復号し、EXIF の向きを当てた行順の画素を返す。
 // 向きを当てると幅と高さが入れ替わることがあるが、寸法の上限は幅と高さで同じなので、頭の寸法が上限に収まれば当てた後の寸法も収まる。

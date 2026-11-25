@@ -10,8 +10,8 @@ use ash::vk;
 
 use super::専用メモリ付きバッファ;
 use crate::error::レンダラーError;
-use crate::vulkan::allocator::ホスト可視メモリへ書く断片;
 use crate::vertex::頂点;
+use crate::vulkan::allocator::ホスト可視メモリへ書く断片;
 use crate::vulkan::geometry::bytes;
 
 /// 32ビット符号なし整数1つのバイト長。シェーダー側の`uint`1要素と一致する。

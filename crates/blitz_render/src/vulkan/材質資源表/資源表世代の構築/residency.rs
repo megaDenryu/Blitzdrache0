@@ -9,8 +9,8 @@ use crate::vulkan::材質資源表::fallback_usage::正準の既定テクスチ�
 use crate::vulkan::材質資源表::packer::fallback_slots::正準の既定テクスチャの解決;
 use crate::vulkan::材質資源表::supplier::常駐テクスチャ供給元;
 use crate::vulkan::材質資源表::テクスチャスロット::テクスチャスロット;
-use crate::vulkan::材質資源表::テクスチャ指定::テクスチャ指定の中身;
 use crate::vulkan::材質資源表::テクスチャ台帳::{スロットの引き当て, テクスチャ台帳};
+use crate::vulkan::材質資源表::テクスチャ指定::テクスチャ指定の中身;
 use crate::vulkan::材質資源表::世代の常駐枚数::世代の常駐枚数;
 use crate::vulkan::材質資源表::材質テクスチャ役割def::材質テクスチャ役割;
 use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;

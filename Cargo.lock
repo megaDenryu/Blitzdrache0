@@ -793,6 +793,7 @@ dependencies = [
  "blitz_editor_core",
  "blitz_form_version_json",
  "blitz_math",
+ "image",
  "serde",
  "serde_json",
  "thiserror 2.0.19",

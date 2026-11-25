@@ -6,14 +6,14 @@
 mod 区画の位置def;
 #[path = "画像の形/名前付きの画像def.rs"]
 mod 名前付きの画像def;
+#[path = "画像の形/名前付きの画像mapdef.rs"]
+mod 名前付きの画像mapdef;
 #[path = "画像の形/書き換える区画mapdef.rs"]
 mod 書き換える区画mapdef;
 #[path = "画像の形/書き換える区画mapの生成errordef.rs"]
 mod 書き換える区画mapの生成errordef;
 #[path = "画像の形/画像def.rs"]
 mod 画像def;
-#[path = "画像の形/名前付きの画像mapdef.rs"]
-mod 名前付きの画像mapdef;
 #[path = "画像の形/画像の区画def.rs"]
 mod 画像の区画def;
 #[path = "画像の形/画像の区画の生成errordef.rs"]
@@ -43,10 +43,10 @@ mod 行順の画素def;
 
 pub use 区画の位置def::区画の位置;
 pub use 名前付きの画像def::名前付きの画像;
+pub use 名前付きの画像mapdef::名前付きの画像Map;
 pub use 書き換える区画mapdef::書き換える区画Map;
 pub use 書き換える区画mapの生成errordef::書き換える区画Mapの生成Error;
 pub use 画像def::画像;
-pub use 名前付きの画像mapdef::名前付きの画像Map;
 pub use 画像の区画def::画像の区画;
 pub use 画像の区画の生成errordef::画像の区画の生成Error;
 pub use 画像の名前def::画像の名前;

@@ -9,8 +9,6 @@ mod コマンドの仮の適用errordef;
 mod シェイプキーの強さを変える事前計算def;
 #[path = "モデルの編集ファイル/シェイプキーの編集先def.rs"]
 mod シェイプキーの編集先def;
-#[path = "モデルの編集ファイル/モデル全体の値def.rs"]
-mod モデル全体の値def;
 #[path = "モデルの編集ファイル/モデルのファイルdef.rs"]
 mod モデルのファイルdef;
 #[path = "モデルの編集ファイル/モデルのファイルの仮の計算.rs"]
@@ -25,6 +23,10 @@ mod モデルのファイルの種類def;
 mod モデルのファイルの編集def;
 #[path = "モデルの編集ファイル/モデルの骨格の編集先def.rs"]
 mod モデルの骨格の編集先def;
+#[path = "モデルの編集ファイル/モデル全体の値def.rs"]
+mod モデル全体の値def;
+#[path = "モデルの編集ファイル/名前付きの画像mapの編集先def.rs"]
+mod 名前付きの画像mapの編集先def;
 #[path = "モデルの編集ファイル/手作業の箱の編集先def.rs"]
 mod 手作業の箱の編集先def;
 #[path = "モデルの編集ファイル/操作の層の編集に使う参照def.rs"]
@@ -35,14 +37,12 @@ mod 書き込み先のuvの層def;
 mod 書き込み先のスキンの層def;
 #[path = "モデルの編集ファイル/材質mapの編集先def.rs"]
 mod 材質mapの編集先def;
-#[path = "モデルの編集ファイル/名前付きの画像mapの編集先def.rs"]
-mod 名前付きの画像mapの編集先def;
 
-pub(crate) use モデル全体の値def::モデル全体の値;
 pub use コマンドの仮の適用errordef::コマンドの仮の適用Error;
 pub use モデルのファイルdef::モデルのファイル;
 pub use モデルのファイルの生成errordef::モデルのファイルの生成Error;
 pub use モデルのファイルの種類def::モデルのファイルの種類;
+pub(crate) use モデル全体の値def::モデル全体の値;
 
 pub use シェイプキーの強さを変える事前計算def::シェイプキーの強さを変える事前計算;
 pub use シェイプキーの編集先def::シェイプキーの編集先;

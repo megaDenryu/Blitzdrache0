@@ -31,6 +31,8 @@ mod 材質資源表error;
 mod 照明問い合わせの梱包error;
 #[path = "error/生成要求不一致error.rs"]
 mod 生成要求不一致error;
+#[path = "error/編集する画像の書き換え.rs"]
+mod 編集する画像の書き換え;
 #[path = "error/視点ごとの描画資源error.rs"]
 mod 視点ごとの描画資源error;
 #[cfg(feature = "重ね描き")]
@@ -38,8 +40,6 @@ mod 視点ごとの描画資源error;
 mod 重ね描きerror;
 #[path = "error/重みの画像の書き換え.rs"]
 mod 重みの画像の書き換え;
-#[path = "error/編集する画像の書き換え.rs"]
-mod 編集する画像の書き換え;
 #[path = "error/頂点の書き換え.rs"]
 mod 頂点の書き換え;
 
@@ -59,9 +59,9 @@ pub use 描画束の追加error::描画束の追加Error;
 pub use 材質資源表error::材質資源表Error;
 pub use 照明問い合わせの梱包error::照明問い合わせの梱包Error;
 pub use 生成要求不一致error::生成要求不一致Error;
+pub use 編集する画像の書き換え::編集する画像の書き換えError;
 pub use 視点ごとの描画資源error::視点ごとの描画資源Error;
 #[cfg(feature = "重ね描き")]
 pub use 重ね描きerror::重ね描きError;
 pub use 重みの画像の書き換え::重みの画像の書き換えError;
-pub use 編集する画像の書き換え::編集する画像の書き換えError;
 pub use 頂点の書き換え::頂点の書き換えError;

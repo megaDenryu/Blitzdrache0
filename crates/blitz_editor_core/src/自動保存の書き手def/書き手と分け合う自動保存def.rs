@@ -7,11 +7,11 @@
 
 use std::sync::{Condvar, Mutex, MutexGuard, PoisonError};
 
-use super::自動保存の受け渡しdef::自動保存の受け渡し;
 use super::自動保存の仕事def::自動保存の仕事;
+use super::自動保存の受け渡しdef::自動保存の受け渡し;
 use crate::自動保存のファイルdef::自動保存のファイル;
 use crate::自動保存のファイルと失敗の通知状態def::自動保存のファイルと失敗の通知状態;
-use crate::{プロジェクトフォルダーの下の保存先, 自動保存ErrorList, 自動保存Error, 自動保存の使い方};
+use crate::{プロジェクトフォルダーの下の保存先, 自動保存Error, 自動保存ErrorList, 自動保存の使い方};
 
 pub(super) struct 書き手と分け合う自動保存 {
     受け渡し: Mutex<自動保存の受け渡し>,
