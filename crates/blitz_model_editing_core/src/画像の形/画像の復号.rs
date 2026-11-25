@@ -25,8 +25,8 @@ pub(super) fn try_parse符号化したバイト列(バイト列: &[u8]) -> Resul
 
 // バイト列の先頭から形式を判定する。PNG と JPEG のどちらでもなければ断る。
 fn try_画像の形式を判定する(バイト列: &[u8]) -> Result<ImageFormat, 画像の復号Error> {
-    let 画像読込器 = ImageReader::new(Cursor::new(バイト列)).with_guessed_format().map_err(|理由| 画像の復号Error::復号に失敗した { 理由: 理由.to_string() })?;
-    match 画像読込器.format() {
+    let 画像読み込み器 = ImageReader::new(Cursor::new(バイト列)).with_guessed_format().map_err(|理由| 画像の復号Error::復号に失敗した { 理由: 理由.to_string() })?;
+    match 画像読み込み器.format() {
         Some(形式 @ (ImageFormat::Png | ImageFormat::Jpeg)) => Ok(形式),
         _ => Err(画像の復号Error::PNGでもJPEGでもない),
     }
