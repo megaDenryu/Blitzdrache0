@@ -9,8 +9,8 @@ use blitz_design::MEntity;
 use crate::自動保存のファイルdef::自動保存のファイル;
 use crate::ファイルの書き手def::ファイルの書き手;
 use crate::{
-    ファイルの種類, ファイルの種類の名前, プロジェクトフォルダーの下の保存先, 保存先の入出力Error, 型を消したファイル, 操作の名前, 確かめた新しい保存先, 編集ファイルの更新番号, 自動保存ErrorList, 開いている編集ファイル,
-    開いている編集ファイルの識別子,
+    ファイルの種類, ファイルの種類の名前, プロジェクトフォルダーの下の保存先, 保存先の入出力Error, 型を消したファイル, 操作の名前, 書き終えた保存の結果, 確かめた新しい保存先, 編集ファイルの更新番号, 自動保存ErrorList,
+    開いている編集ファイル, 開いている編集ファイルの識別子,
 };
 
 // ファイルの種類と、その種類の開いている編集ファイルと、プロジェクトフォルダーの下の保存先と、自動保存のファイルの組。
@@ -95,6 +95,30 @@ impl<種類: ファイルの種類> 型を消したファイル for 種類付き
 
     fn 自動保存を捨てる(&mut self) -> 自動保存ErrorList {
         self.自動保存.捨てる()
+    }
+
+    fn 保存を頼む(&mut self) {
+        unimplemented!("V3-a2 で書く")
+    }
+
+    fn 名前を付けて保存を頼む(&mut self, _保存先: 確かめた新しい保存先) {
+        unimplemented!("V3-a2 で書く")
+    }
+
+    fn 予約した保存先list(&self) -> Vec<プロジェクトフォルダーの下の保存先> {
+        unimplemented!("V3-a2 で書く")
+    }
+
+    fn 明示の保存を書き終えるまで待つ(&mut self) {
+        unimplemented!("V3-a2 で書く")
+    }
+
+    fn apply書き終えた保存(&mut self) -> Vec<書き終えた保存の結果> {
+        unimplemented!("V3-a2 で書く")
+    }
+
+    fn take自動保存の失敗(&mut self) -> 自動保存ErrorList {
+        unimplemented!("V3-a2 で書く")
     }
 
     fn as_any(&self) -> &dyn Any {

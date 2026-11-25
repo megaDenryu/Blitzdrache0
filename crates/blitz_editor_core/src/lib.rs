@@ -170,6 +170,10 @@ mod 操作の履歴def;
 mod 是正方法def;
 #[path = "書き戻した結果def.rs"]
 mod 書き戻した結果def;
+#[path = "書き手からの知らせの受け手def.rs"]
+mod 書き手からの知らせの受け手def;
+#[path = "書き終えた保存の結果def.rs"]
+mod 書き終えた保存の結果def;
 #[path = "書き戻しの可否def.rs"]
 mod 書き戻しの可否def;
 #[path = "検査した件数def.rs"]
@@ -334,6 +338,8 @@ pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
 pub use 操作の名前def::操作の名前;
 pub use 是正方法def::{是正方法, 是正方法の生成Error};
 pub use 書き戻した結果def::書き戻した結果;
+pub use 書き手からの知らせの受け手def::書き手からの知らせの受け手;
+pub use 書き終えた保存の結果def::書き終えた保存の結果;
 pub(crate) use 書き戻しの可否def::書き戻しの可否;
 pub use 検査した件数def::検査した件数;
 pub use 検査できるファイルdef::検査できるファイル;
