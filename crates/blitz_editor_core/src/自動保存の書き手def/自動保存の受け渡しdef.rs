@@ -40,7 +40,7 @@ impl 自動保存の受け渡し {
 
     // 書き手の失敗を、まだ返していない失敗の後ろへ積む。
     pub(super) fn 失敗を積む(&mut self, 失敗: 自動保存Error) {
-        self.返していない失敗 = std::mem::take(&mut self.返していない失敗).with失敗を足した(Some(失敗));
+        self.返していない失敗 = std::mem::take(&mut self.返していない失敗).with失敗を足した(失敗);
     }
 
     // 待っている仕事を書き終えたら止まるよう頼まれたことにする。

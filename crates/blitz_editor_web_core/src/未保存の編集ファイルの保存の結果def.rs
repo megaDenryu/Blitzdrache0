@@ -18,7 +18,7 @@ impl M不変Data for 未保存の編集ファイルの保存の結果 {}
 impl MValueObject for 未保存の編集ファイルの保存の結果 {}
 
 impl 未保存の編集ファイルの保存の結果 {
-    pub(crate) fn new(保存先: プロジェクトフォルダーからの相対パスの表記, 結果: Result<(編集ファイルの変更の通知, 自動保存ErrorList), 要求の処理Error>) -> Self {
+    pub(crate) fn from保存先と結果(保存先: プロジェクトフォルダーからの相対パスの表記, 結果: Result<(編集ファイルの変更の通知, 自動保存ErrorList), 要求の処理Error>) -> Self {
         Self { 保存先, 結果 }
     }
 
