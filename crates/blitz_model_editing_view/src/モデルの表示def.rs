@@ -62,6 +62,9 @@ mod 面の三角形分割;
 mod 面の法線と接線def;
 #[path = "モデルの表示def/面の距離の上限.rs"]
 mod 面の距離の上限;
+#[cfg(test)]
+#[path = "モデルの表示def/モデルの表示足場tests.rs"]
+mod モデルの表示足場tests;
 
 use std::sync::{Arc, Weak};
 
