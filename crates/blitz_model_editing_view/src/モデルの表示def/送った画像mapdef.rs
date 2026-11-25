@@ -4,13 +4,13 @@
 //! 参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断6・13・15と U7 の節。
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::Arc;
 
 use blitz_editor_draw_bundle::描画束の借用;
-use blitz_model_editing_core::{画像, 画像の区画, 画像の寸法, 画像の識別子};
+use blitz_model_editing_core::画像の識別子;
 use blitz_render::{レンダラーError, 編集する画像の区画, 編集する画像の識別子};
 
-use crate::送った区画の列;
+use crate::仮の区画を重ねた画像def::仮の区画を重ねた画像;
+use crate::送った区画List;
 use super::モデルの表示Error;
 use super::描画へ貸す区画の画素def::{to編集する画像の寸法, try_to編集する画像の区画};
 use super::描画束の材質listdef::描画束の材質List;
@@ -27,8 +27,7 @@ pub(super) struct 送った画像Map {
 // 送った画像とは、登録した編集する画像の識別子と、登録したときの寸法と、格子の位置の順(行優先)に並べた、前に送った区画の `Arc` の列の組のことである。
 struct 送った画像 {
     描画の画像: 編集する画像の識別子,
-    寸法: 画像の寸法,
-    区画list: 送った区画の列, // 区画の `Arc` を持つので、送った後にファイルが手放しても番地は使い回されない
+    区画list: 送った区画List, // 区画の `Arc` を持つので、送った後にファイルが手放しても番地は使い回されない
 }
 
 impl 送った画像Map {
@@ -59,15 +58,14 @@ impl 送った画像Map {
     // 参照する画像を、登録していなければ登録し、寸法が替わっていれば登録し直し、登録していれば前に送った区画と違う区画だけを送る。参照する画像がファイルの名前付きの画像Mapに無ければ断る。
     fn try_送る(&mut self, 借用: &mut 描画束の借用<'_>, 材質と画像: &扱う形の材質と画像<'_>, 参照する画像list: &BTreeSet<画像の識別子>) -> Result<(), モデルの表示Error> {
         for 画像 in 参照する画像list {
-            let ファイルの画像 = 材質と画像.find画像(*画像).ok_or(モデルの表示Error::材質が名前付きの画像mapに無い画像を指す(*画像))?;
-            match self.画像map.get_mut(画像) {
-                Some(送った) if 送った.寸法 == ファイルの画像.寸法() => 送った.try_違う区画を送る(借用, *画像, ファイルの画像, 材質と画像)?,
-                _ => {
-                    self.外す(借用, *画像);
-                    let 送った = 送った画像::try_登録する(借用, *画像, ファイルの画像, 材質と画像)?;
-                    self.画像map.insert(*画像, 送った);
-                }
+            let 表示する画像 = 仮の区画を重ねた画像::find画像(*材質と画像, *画像).ok_or(モデルの表示Error::材質が名前付きの画像mapに無い画像を指す(*画像))?;
+            if let Some(結果) = self.画像map.get_mut(画像).and_then(|送った| 送った.try_違う区画を送る(借用, 表示する画像).transpose()) {
+                結果?;
+                continue;
             }
+            self.外す(借用, *画像);
+            let 送った = 送った画像::try_登録する(借用, 表示する画像)?;
+            self.画像map.insert(*画像, 送った);
         }
         Ok(())
     }
@@ -90,40 +88,38 @@ impl 送った画像Map {
 
 impl 送った画像 {
     // ファイルの区画に仮の区画を重ねた区画の並びで、画像を登録する。画素は写さず、全画素の配列も組まない。
-    fn try_登録する(借用: &mut 描画束の借用<'_>, 画像: 画像の識別子, ファイルの画像: &画像, 材質と画像: &扱う形の材質と画像<'_>) -> Result<Self, モデルの表示Error> {
-        let 区画list = 送った区画の列::from区画(送った区画の列::iter重ねた区画(画像, ファイルの画像, *材質と画像));
-        let 描画の区画list = ファイルの画像
-            .iter区画()
-            .zip(区画list.iter送った区画())
-            .map(|((位置, _), 区画)| try_to編集する画像の区画(位置, 区画))
+    fn try_登録する(借用: &mut 描画束の借用<'_>, 画像: 仮の区画を重ねた画像<'_>) -> Result<Self, モデルの表示Error> {
+        let 描画の区画list = 画像.iter区画()
+            .map(|(位置, 区画)| try_to編集する画像の区画(位置, 区画))
             .collect::<Result<Vec<編集する画像の区画>, レンダラーError>>()
             .map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?;
         let 描画の画像 = 借用
-            .try_編集する画像を登録する(to編集する画像の寸法(ファイルの画像.寸法()), &描画の区画list)
+            .try_編集する画像を登録する(to編集する画像の寸法(画像.寸法()), &描画の区画list)
             .map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?;
         Ok(Self {
             描画の画像,
-            寸法: ファイルの画像.寸法(),
-            区画list,
+            区画list: 送った区画List::from画像(画像),
         })
     }
 
     // 前に送った区画と `Arc` が違う区画だけを、1回の書き換えで送る。違う区画が無ければ何もしない。送れたときだけ、送った区画を覚え直す。
-    fn try_違う区画を送る(&mut self, 借用: &mut 描画束の借用<'_>, 画像: 画像の識別子, ファイルの画像: &画像, 材質と画像: &扱う形の材質と画像<'_>) -> Result<(), モデルの表示Error> {
-        let mut 違う区画list: Vec<(usize, Arc<画像の区画>)> = Vec::new();
-        let mut 描画の区画list: Vec<編集する画像の区画> = Vec::new();
-        let 今 = 送った区画の列::iter重ねた区画(画像, ファイルの画像, *材質と画像);
-        for (添字, 位置, 今の区画) in self.区画list.iter違う区画(今) {
-            描画の区画list.push(try_to編集する画像の区画(位置, 今の区画).map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?);
-            違う区画list.push((添字, Arc::clone(今の区画)));
+    fn try_違う区画を送る(&mut self, 借用: &mut 描画束の借用<'_>, 画像: 仮の区画を重ねた画像<'_>) -> Result<Option<()>, モデルの表示Error> {
+        let Some(違う区画) = self.区画list.iter違う区画(画像) else {
+            return Ok(None);
+        };
+        let mut 違う区画list = Vec::new();
+        let mut 描画の区画list = Vec::new();
+        for 差 in 違う区画 {
+            描画の区画list.push(try_to編集する画像の区画(差.位置(), 差.区画()).map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?);
+            違う区画list.push(差);
         }
         if 描画の区画list.is_empty() {
-            return Ok(());
+            return Ok(Some(()));
         }
         借用.try_編集する画像の区画を書き換える(self.描画の画像, &描画の区画list).map_err(モデルの表示Error::画像をレンダラーへ送れなかった)?;
-        for (添字, 区画) in 違う区画list {
-            self.区画list.送った区画を覚える(添字, 区画);
+        for 差 in 違う区画list {
+            差.set送った区画();
         }
-        Ok(())
+        Ok(Some(()))
     }
 }

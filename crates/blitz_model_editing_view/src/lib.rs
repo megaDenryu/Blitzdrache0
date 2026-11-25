@@ -16,9 +16,15 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "送った区画の列def.rs"]
-mod 送った区画の列def;
-pub use 送った区画の列def::送った区画の列;
+#[path = "ファイル付きの仮に塗った画像def.rs"]
+mod ファイル付きの仮に塗った画像def;
+#[path = "仮の区画を重ねた画像def.rs"]
+mod 仮の区画を重ねた画像def;
+#[path = "送った区画listdef.rs"]
+mod 送った区画listdef;
+pub use ファイル付きの仮に塗った画像def::ファイル付きの仮に塗った画像;
+pub use 仮の区画を重ねた画像def::仮の区画を重ねた画像;
+pub use 送った区画listdef::{違う区画, 送った区画List};
 
 #[path = "uvのパネルdef.rs"]
 mod uvのパネルdef;

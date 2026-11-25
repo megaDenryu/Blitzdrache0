@@ -1,8 +1,8 @@
 //! UV の下地へ送る画素。区画の格子を SengenEgui の位置と行順の不透明な画素へ写す。
 //! 参照: モデル編集の道具のテクスチャと材質の「境目の契約の設計」の判断14。
 
-use blitz_model_editing_core::{区画の位置, 画像, 画像の区画, 画像の寸法};
-use blitz_model_editing_view::送った区画の列;
+use blitz_model_editing_core::{区画の位置, 画像の区画, 画像の寸法};
+use blitz_model_editing_view::仮の区画を重ねた画像;
 use sengen_egui::{画素の並び, 画素の位置, 画素数の寸法};
 
 /// コアの区画位置を SengenEgui の画素位置に写す。両方とも外部の型なので自由関数とする。
@@ -12,11 +12,11 @@ pub(super) fn to画素の位置(位置: 区画の位置) -> 画素の位置 {
 }
 
 /// コアの格子と画面が覚えた区画から行順の画素を作る。いずれも外部の型なので自由関数とする。
-pub(super) fn calc全体の画素(画像: &画像, 送った: &送った区画の列) -> Vec<u8> {
+pub(super) fn calc全体の画素(画像: 仮の区画を重ねた画像<'_>) -> Vec<u8> {
     let 寸法 = 画像.寸法();
     let mut 全体 = vec![0; 寸法.calc画素のバイト数()];
     let 一行 = usize::from(寸法.幅()) * 4;
-    for ((位置, _), 区画) in 画像.iter区画().zip(送った.iter送った区画()) {
+    for (位置, 区画) in 画像.iter区画() {
         let 一辺 = 画像の区画::一辺の画素の数;
         let 先頭 = usize::from(位置.行() * 一辺) * 一行 + usize::from(位置.列() * 一辺) * 4;
         let 行幅 = usize::from(区画.寸法().幅()) * 4;
