@@ -75,9 +75,6 @@ mod 鏡に映す;
 mod 面取り;
 #[path = "頂点の移動.rs"]
 mod 頂点の移動;
-#[doc(hidden)]
-#[path = "段の時間の計測足場.rs"]
-pub mod 段の時間の計測足場;
 
 pub use uvのつながりの島::calc_uvのつながりの島list;
 pub use uvの層の形::UVの層;

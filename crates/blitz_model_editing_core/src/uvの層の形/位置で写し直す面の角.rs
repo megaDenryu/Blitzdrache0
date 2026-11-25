@@ -25,7 +25,7 @@ impl UVの層 {
                 面の角のuvlist.extend(追えた値list.iter().flatten());
                 continue;
             }
-            let 補間 = 補間.get_or_insert_with(|| crate::段の時間の計測足場::測る("UV 値補間を作る", || 面の角の値補間::from_uvの層(self, 今.頂点list())));
+            let 補間 = 補間.get_or_insert_with(|| 面の角の値補間::from_uvの層(self, 今.頂点list()));
             角の位置list.clear();
             角の位置list.extend(面.角list().iter().map(|角| 今.頂点(*角).位置()));
             写し直す位置list.clear();
