@@ -44,10 +44,12 @@ impl 材質の層 {
     pub(crate) fn 保存する順の割り当てlist(&self, 結果のメッシュ: Option<&位相つきのメッシュ>) -> Vec<(&面の識別子, 材質の識別子)> {
         let mut 割り当てlist = Vec::with_capacity(self.割り当ての数());
         let mut 並べた面set: 識別子のSet<&面の識別子> = 識別子のSet::default();
-        for 面 in 結果のメッシュ.map_or(&[][..], 位相つきのメッシュ::面list) {
-            if let Some((鍵, 材質)) = self.割り当てmap().get_key_value(面.識別子()) {
-                割り当てlist.push((鍵, *材質));
-                並べた面set.insert(鍵);
+        if let Some(メッシュ) = 結果のメッシュ {
+            for 面 in メッシュ.面list() {
+                if let Some((鍵, 材質)) = self.割り当てmap().get_key_value(面.識別子()) {
+                    割り当てlist.push((鍵, *材質));
+                    並べた面set.insert(鍵);
+                }
             }
         }
         let mut 残りlist: Vec<(&面の識別子, 材質の識別子)> = self.割り当てmap().iter().filter(|(鍵, _)| !並べた面set.contains(鍵)).map(|(鍵, 材質)| (鍵, *材質)).collect();
