@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::{
-    UVのコマンドの確認Error, シェイプキーのコマンドの確認Error, スキンウェイトのコマンドの確認Error, モデルの骨格のコマンドの確認Error, モデルの材質のコマンドの確認Error, モデルの画像のコマンドの確認Error
+    UVのコマンドの確認Error, シェイプキーのコマンドの確認Error, スキンウェイトのコマンドの確認Error, モデルの材質のコマンドの確認Error, モデルの画像のコマンドの確認Error, モデルの骨格のコマンドの確認Error
 };
 use crate::{層の識別子, 操作の層の添字, 骨の識別子};
 

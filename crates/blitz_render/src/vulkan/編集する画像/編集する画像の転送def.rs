@@ -10,8 +10,8 @@ use std::collections::BTreeSet;
 
 use ash::vk;
 
-use super::写す区画def::写した区画;
 use super::作り直しのマスdef::作り直しのマス;
+use super::写す区画def::写した区画;
 use super::区画の転送のバリア;
 use super::登録した編集する画像def::登録した編集する画像;
 use super::縮小段の中の矩形def::縮小段の中の矩形;
