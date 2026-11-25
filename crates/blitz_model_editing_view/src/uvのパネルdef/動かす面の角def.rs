@@ -42,7 +42,7 @@ impl UVの仮の移動<'_> {
     pub(super) fn 動かすか(&self, 添字: usize) -> bool {
         self.面の角.動かすかlist[添字]
     }
-    pub(super) fn 動かす数(&self) -> usize {
+    pub(super) fn 動かす面の角の数(&self) -> usize {
         self.面の角.識別子set.len()
     }
 }

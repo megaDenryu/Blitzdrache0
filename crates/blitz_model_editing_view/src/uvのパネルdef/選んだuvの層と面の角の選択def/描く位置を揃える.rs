@@ -1,7 +1,7 @@
-//! 同じ版の同じ層では描画用の点と線を共有する。
-use super::super::uvの層の控えdef::{UVの層の控え, 選んだUVの位置list};
+//! 同じファイルの更新番号と層では描画用の点と線を共有する。
+use super::super::uvの層の控えdef::{UVの層の控え, 選んだUVの位置List};
 use super::super::uvの重なりの除去::iter重なりを除いた位置;
-use super::super::映しているファイルのuvの層の選びdef::映しているファイルのUVの層の選び;
+use super::super::映しているファイルの有効なuvの層def::映しているファイルの有効なUVの層;
 use super::{UVの層の表示, 選んだUVの層と面の角の選択};
 use blitz_model_editing_core::面の角の識別子;
 use std::{collections::BTreeSet, sync::Arc};
@@ -15,7 +15,7 @@ impl UVの層の表示 {
         };
         Self::取得済み {
             控え,
-            選んだ位置: Arc::new(選んだUVの位置list::new(位置)),
+            選んだ位置: Arc::new(選んだUVの位置List::new(位置)),
         }
     }
 }
@@ -32,18 +32,18 @@ impl 選んだUVの層と面の角の選択 {
         match &self.表示 {
             UVの層の表示::未取得(_) => None,
             UVの層の表示::取得済み { 控え, 選んだ位置 } => Some(match 移動 {
-                Some(移動) => 控え.calc仮の移動の図形list(移動),
+                Some(移動) => 控え.calc仮に動かした図形list(移動),
                 None => 控え.calc図形list(選んだ位置.位置list()),
             }),
         }
     }
 
-    // 選んだ層が映しているファイルの UV の層であることは、受け取る選びが確かめてある。選びはこの選択の選んだ層から作ったものである。控えが同じファイルの版のものなら、そのまま使う。
-    pub(in super::super) fn withファイルの控え(&self, 選び: &映しているファイルのUVの層の選び<'_, '_>) -> Self {
-        if self.find控え().is_some_and(|控え| 控え.ファイル() == 選び.ファイル().識別子と更新番号()) {
+    // 選んだ層が映しているファイルの UV の層であることは、受け取る有効な層が確かめてある。有効な層はこの選択の選んだ層から作ったものである。控えが同じファイルの識別子と更新番号のものなら、そのまま使う。
+    pub(in super::super) fn withファイルの控え(&self, 有効な層: &映しているファイルの有効なUVの層<'_, '_>) -> Self {
+        if self.find控え().is_some_and(|控え| 控え.ファイル() == 有効な層.ファイル().識別子と更新番号()) {
             return self.clone();
         }
-        let 表示 = UVの層の控え::find(選び).map_or(UVの層の表示::未取得(選び.選んだ層()), |控え| UVの層の表示::from控え(Arc::new(控え), self.面の角set()));
+        let 表示 = UVの層の控え::find(有効な層).map_or(UVの層の表示::未取得(有効な層.選んだ層()), |控え| UVの層の表示::from控え(Arc::new(控え), self.面の角set()));
         Self { 表示, ..self.clone() }
     }
 }

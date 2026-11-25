@@ -4,7 +4,7 @@ use super::uvの図形::面の図形list;
 use super::uvの線分def::UVの線分;
 use super::uvの重なりの除去::{iter重なりを除いた位置, iter重なりを除いた線分};
 use super::映しているuvの層def::映しているUVの層;
-use super::映しているファイルのuvの層の選びdef::映しているファイルのUVの層の選び;
+use super::映しているファイルの有効なuvの層def::映しているファイルの有効なUVの層;
 use blitz_design::M共有される不変Data;
 use blitz_editor_core::開いている編集ファイルの識別子と更新番号;
 use blitz_model_editing_core::{UVの位置, 層の計算の結果, 面の角のUVList, 面の角の番号};
@@ -32,17 +32,17 @@ impl PartialEq for UVの層の控え {
 }
 
 impl UVの層の控え {
-    /// 映しているファイルで確かめた UV の層の選びから、その層が置いた UV を読める結果があれば作る。読めなければ無い。
-    pub(super) fn find(選び: &映しているファイルのUVの層の選び<'_, '_>) -> Option<Self> {
-        let 結果 = 選び.find_uvを置いた結果()?;
+    /// 映しているファイルで確かめた有効な UV の層から、その層が置いた UV を読める結果があれば作る。読めなければ無い。
+    pub(super) fn find(有効な層: &映しているファイルの有効なUVの層<'_, '_>) -> Option<Self> {
+        let 結果 = 有効な層.find_uvを置いた結果()?;
         let 元のuvlist = Arc::clone(結果.メッシュ().属性map().共有しているuvlist()?);
-        let 層 = 映しているUVの層::from借りた値(結果.メッシュ(), 元のuvlist.uvlist());
+        let 層 = 映しているUVの層::fromメッシュとuvlist(結果.メッシュ(), 元のuvlist.uvlist());
         let 数 = 層.面の角の数();
         let 線分list = iter重なりを除いた線分(層.iter面の線分(), 数).collect();
         let 位置list = iter重なりを除いた位置(層.iter_uvを置いた面の角().map(|角| 角.位置()), 数).collect();
         Some(Self {
-            ファイル: 選び.ファイル().識別子と更新番号(),
-            層: 選び.選んだ層(),
+            ファイル: 有効な層.ファイル().識別子と更新番号(),
+            層: 有効な層.選んだ層(),
             元の結果: 結果.clone(),
             元のuvlist,
             線分list,
@@ -57,7 +57,7 @@ impl UVの層の控え {
 
     /// 控えが持つ結果の、UV を置いた層。
     pub(super) fn 元の層(&self) -> 映しているUVの層<'_> {
-        映しているUVの層::from借りた値(self.元の結果.メッシュ(), self.元のuvlist.uvlist())
+        映しているUVの層::fromメッシュとuvlist(self.元の結果.メッシュ(), self.元のuvlist.uvlist())
     }
 
     /// 控えの鍵の1つである、選んだ層。
@@ -69,7 +69,7 @@ impl UVの層の控え {
         面の図形list(self.線分list.iter().copied(), self.位置list.iter().copied(), 選んだ位置.iter().copied())
     }
 
-    pub(super) fn calc仮の移動の図形list(&self, 移動: super::動かす面の角def::UVの仮の移動<'_>) -> Vec<図形> {
+    pub(super) fn calc仮に動かした図形list(&self, 移動: super::動かす面の角def::UVの仮の移動<'_>) -> Vec<図形> {
         self.元の層().calc仮に動かした図形list(移動)
     }
 
@@ -81,11 +81,11 @@ impl UVの層の控え {
 
 /// 選択を替えたときだけ求め、ドラッグと視点の操作で共有する強調点の位置。
 #[derive(Debug, PartialEq, Eq)]
-pub(super) struct 選んだUVの位置list(Vec<UVの位置>);
+pub(super) struct 選んだUVの位置List(Vec<UVの位置>);
 
-impl M共有される不変Data for 選んだUVの位置list {}
+impl M共有される不変Data for 選んだUVの位置List {}
 
-impl 選んだUVの位置list {
+impl 選んだUVの位置List {
     /// 強調する点の位置の列から作る。
     pub(super) fn new(位置list: Vec<UVの位置>) -> Self {
         Self(位置list)
