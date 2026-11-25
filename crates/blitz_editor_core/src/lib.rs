@@ -110,6 +110,8 @@ mod 再生中の欄の識別子def;
 mod 再生中の物def;
 #[path = "再生中の物の名前def.rs"]
 mod 再生中の物の名前def;
+#[path = "半径に対する距離の比def.rs"]
+mod 半径に対する距離の比def;
 #[path = "型を消したファイルdef.rs"]
 mod 型を消したファイルdef;
 #[path = "型を消したファイルの種類def.rs"]
@@ -280,6 +282,7 @@ pub use 再生中の欄の名前def::再生中の欄の名前;
 pub use 再生中の欄の識別子def::再生中の欄の識別子;
 pub use 再生中の物def::再生中の物;
 pub use 再生中の物の名前def::再生中の物の名前;
+pub use 半径に対する距離の比def::半径に対する距離の比;
 pub use 型を消したファイルdef::型を消したファイル;
 pub use 壊れていたファイルの退避errordef::壊れていたファイルの退避Error;
 pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限の件数の生成Error};
