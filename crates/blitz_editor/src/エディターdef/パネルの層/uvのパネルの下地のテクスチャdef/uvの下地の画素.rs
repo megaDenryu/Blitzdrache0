@@ -20,18 +20,18 @@ pub(super) fn calc全体の画素(画像: 仮の区画を重ねた画像<'_>) ->
         let 一辺 = 画像の区画::一辺の画素の数;
         let 先頭 = usize::from(位置.行() * 一辺) * 一行 + usize::from(位置.列() * 一辺) * 4;
         let 行幅 = usize::from(区画.寸法().幅()) * 4;
-        for (行, 元) in 区画.画素().chunks_exact(行幅).enumerate() {
+        for (行, 元の行) in 区画.画素().chunks_exact(行幅).enumerate() {
             let 始まり = 先頭 + 行 * 一行;
-            for (先, 色) in 全体[始まり..始まり + 行幅].chunks_exact_mut(4).zip(元.chunks_exact(4)) {
-                先.copy_from_slice(&[色[0], 色[1], 色[2], u8::MAX]);
+            for (先の画素, 色) in 全体[始まり..始まり + 行幅].chunks_exact_mut(4).zip(元の行.chunks_exact(4)) {
+                先の画素.copy_from_slice(&[色[0], 色[1], 色[2], u8::MAX]);
             }
         }
     }
     全体
 }
 
-/// コアの寸法と呼び手が不透明にした RGBA8 を SengenEgui の入力へ写す。外部の型同士の変換なので自由関数とする。
-pub(super) fn to不透明な画素(寸法: 画像の寸法, 画素: &[u8]) -> 画素の並び<'_> {
+/// コアの寸法と不透明にした RGBA8 のバイト列を SengenEgui の画素の並びへ写す。外部の型同士の変換なので自由関数とする。
+pub(super) fn to画素の並び(寸法: 画像の寸法, 画素: &[u8]) -> 画素の並び<'_> {
     let 寸法 = 画素数の寸法::生成する(u32::from(寸法.幅()), u32::from(寸法.高さ()));
     match 画素の並び::赤緑青と不透明度のバイト列から作る(寸法, 画素) {
         Ok(画素) => 画素,

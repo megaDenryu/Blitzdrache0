@@ -19,8 +19,8 @@ pub type UIだけを描くアプリのウインドウ = アプリのウインド
 
 impl アプリのウインドウ<シーン無し> {
     /// ウィンドウを作り、UIのシェーダーだけでUIだけを描くレンダラーとeguiを作り、メインでないビューポートを OS のウインドウとして開くよう egui を設定する。イベントループはこの生成のあいだだけ借りる。
-    pub fn try_fromイベントループとウィンドウの属性(event_loop: &ActiveEventLoop, 属性: WindowAttributes) -> Result<Self, アプリのウインドウError> {
-        let (ウィンドウ, 寸法) = Self::try_メインのウインドウを作る(event_loop, 属性)?;
+    pub fn try_fromイベントループとウィンドウの属性(イベントループ: &ActiveEventLoop, 属性: WindowAttributes) -> Result<Self, アプリのウインドウError> {
+        let (ウィンドウ, 寸法) = Self::try_メインのウインドウを作る(イベントループ, 属性)?;
         let ui = UI描画の入力と変換::new(Arc::clone(&ウィンドウ), UIを描いた範囲の計算の有無::計算しない, None);
         let uiのシェーダー = 埋め込みシェーダーの組み立てdef::try_埋め込みuiシェーダーを組み立てる()?;
         let レンダラー = UIだけを描くレンダラー::try_fromウィンドウとuiのシェーダー(ウィンドウ, 寸法, uiのシェーダー, 提示の方式::待たずに最新を出す)?;

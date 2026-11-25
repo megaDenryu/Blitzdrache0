@@ -51,7 +51,7 @@ impl UI描画の入力と変換 {
         }
     }
 
-    // winitの入力を取り出し、全部のビューポートの位置と大きさの情報を入れて画面を描き、OSへの出力をウィンドウへ反映し、メインでないビューポートへの命令を表へ渡して、GPUへ反映する前の成果を返す。
+    // winitの入力を取り出し、全部のビューポートの位置と大きさの情報を入れて画面を描き、OSへの出力をウィンドウへ反映し、メインでないビューポートへの命令を表へ渡して、GPUへ反映する前の変換結果を返す。
     // 入れ子の実行が出したテクスチャの差分は、メインのウインドウの実行の差分より先に変換する。
     pub(in crate::アプリのウインドウdef) fn try_画面を描いて変換する<画面: UIを描く画面 + ?Sized>(
         &mut self,
@@ -63,12 +63,18 @@ impl UI描画の入力と変換 {
         入力.max_texture_side = self.テクスチャの辺の上限;
         入力.viewports = 表.borrow_mut().メインの情報を受けて全部の情報を返す(self.メインの情報.clone());
         self.メインの情報.events.clear();
-        let mut 包んだ画面 = 表へ実行の開始を知らせる画面 { 画面, 表 };
-        let mut 成果 = self.変換器.try_入れ子の差分と画面を描いて変換する(&mut 包んだ画面, 入力, || 表.borrow_mut().takeテクスチャの差分list())?;
-        self.winit統合.handle_platform_output(&self.ウィンドウ, 成果.take_osへの出力());
-        egui_winit::process_viewport_commands(self.winit統合.egui_ctx(), &mut self.メインの情報, 成果.takeメインのウインドウへの命令list(), &self.ウィンドウ, &mut egui::ahash::HashSet::default());
-        表.borrow_mut().命令を渡す(self.winit統合.egui_ctx(), 成果.takeメインでないビューポートへの命令());
-        Ok(成果)
+        let mut 実行開始を知らせる画面 = 表へ実行の開始を知らせる画面 { 画面, 表 };
+        let mut 変換結果 = self.変換器.try_入れ子の差分と画面を描いて変換する(&mut 実行開始を知らせる画面, 入力, || 表.borrow_mut().takeテクスチャの差分list())?;
+        self.winit統合.handle_platform_output(&self.ウィンドウ, 変換結果.take_osへの出力());
+        egui_winit::process_viewport_commands(
+            self.winit統合.egui_ctx(),
+            &mut self.メインの情報,
+            変換結果.takeメインのウインドウへの命令list(),
+            &self.ウィンドウ,
+            &mut egui::ahash::HashSet::default(),
+        );
+        表.borrow_mut().命令を渡す(self.winit統合.egui_ctx(), 変換結果.takeメインでないビューポートへの命令());
+        Ok(変換結果)
     }
 
     // メインでないビューポートの1回の実行が描いた図形を、UI描画データにする。

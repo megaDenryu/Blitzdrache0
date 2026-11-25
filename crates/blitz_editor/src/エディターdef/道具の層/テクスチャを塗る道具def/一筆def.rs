@@ -28,7 +28,7 @@ impl 一筆 {
     }
 
     /// 移動で来た点を、まだ塗っていない点の列の末尾へ足す。
-    pub(super) fn set塗っていない点の末尾へ足す(&mut self, 点: 画像の上の位置) {
+    pub(super) fn 塗っていない点の末尾へ足す(&mut self, 点: 画像の上の位置) {
         self.塗っていない点list.push(点);
     }
 
