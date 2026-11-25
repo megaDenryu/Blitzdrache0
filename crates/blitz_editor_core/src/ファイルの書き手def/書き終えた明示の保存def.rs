@@ -1,12 +1,12 @@
 //! 書き手のスレッドか呼んだスレッドが書き終えた明示の保存1つの、保存先と頼んだ位置と結果。UI のスレッドが当てるまで、書き手と共有する状態に残る。
 //! 当てた後は、開いている編集ファイルの識別子を足して、層6へ渡す `書き終えた保存の結果` になる。
 
-use blitz_design::M不変Data;
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::{プロジェクトフォルダーの下の保存先, 保存先の入出力Error, 履歴の位置, 書き終えた保存の結果, 自動保存Error, 自動保存ErrorList, 開いている編集ファイルの識別子};
 
 // 書き終えた明示の保存1つ。
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 書き終えた明示の保存 {
     保存先: プロジェクトフォルダーの下の保存先,
     頼んだ位置: 履歴の位置,
@@ -15,6 +15,7 @@ pub(crate) struct 書き終えた明示の保存 {
 }
 
 impl M不変Data for 書き終えた明示の保存 {}
+impl MValueObject for 書き終えた明示の保存 {}
 
 impl 書き終えた明示の保存 {
     pub(crate) fn from保存先と頼んだ位置と結果(保存先: プロジェクトフォルダーの下の保存先, 頼んだ位置: 履歴の位置, 結果: Result<(), 保存先の入出力Error>) -> Self {

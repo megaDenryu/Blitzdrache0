@@ -64,7 +64,7 @@ impl 書き手との受け渡し {
     }
 
     // 書き手のスレッドが巻き戻るときに、止まったことを入れる。
-    pub(super) fn 書き手が止まったと入れる(&mut self) {
+    pub(super) fn set書き手が止まった(&mut self) {
         self.書き手が止まった = true;
     }
 
