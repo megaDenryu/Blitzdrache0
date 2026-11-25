@@ -38,7 +38,11 @@ impl PartialOrd for 頂点の識別子 {
 
 impl Ord for 頂点の識別子 {
     fn cmp(&self, 他: &Self) -> Ordering {
-        self.比較(他, &mut 比較済みの組::default())
+        // 同じ `Arc` なら、比較済みの組を作る(16組の配列を埋める)前に等しいと決める。並べ替えと表の探索で同じ識別子どうしを比べることが多いためである。
+        if Arc::ptr_eq(&self.由来, &他.由来) {
+            return Ordering::Equal;
+        }
+        self.由来.比較(&他.由来, &mut 比較済みの組::default())
     }
 }
 

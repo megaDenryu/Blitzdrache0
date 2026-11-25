@@ -14,12 +14,19 @@ type 番地の組 = (usize, usize);
 /// 比較済みの組とは、1回の由来の比較の中で、すでに比べ始めた由来の組(一方の由来の番地と他方の由来の番地の組)を覚える値のことである。
 /// 由来は `Arc` で共有されて入れ子になるので、共有を木として展開して比べると、手間が入れ子の段の数の指数になる。比べ始めた組を覚え、同じ組は2回目から飛ばす。
 /// 比較は違いが1つ見つかった時点で全体が終わるので、覚えた組が再び現れるのは、その組が等しいときだけである。覚えた組は、比較の間だけ借りている由来を指し、比較が終わると捨てる。
-/// 識別子の比較は並べ替えと表の探索で何度も呼ばれるので、組は16組までは配列に覚え、超えたときだけ HashSet を確保する。組を覚えるのは、元の要素の列を両方とも持つ由来の組をたどるときだけである。
-#[derive(Default)]
-pub(super) struct 比較済みの組 {
-    配列に覚えた組list: [番地の組; 確保せずに覚える組の数],
-    配列に覚えた数: usize,
-    溢れた組set: Option<HashSet<番地の組>>, // 配列に収まらなくなったときだけ作り、配列の組も移す
+/// 識別子の比較は並べ替えと表の探索で何度も呼ばれるので、組は16組までは配列に覚え、超えたときだけ HashSet を確保して移る。2つの持ち方は同時には使わない。組を覚えるのは、元の要素の列を両方とも持つ由来の組をたどるときだけである。
+pub(super) enum 比較済みの組 {
+    配列に覚えた { 組list: [番地の組; 確保せずに覚える組の数], 数: usize }, // 先頭から数だけが覚えた組
+    溢れた(HashSet<番地の組>),                                              // 配列に収まらなくなった後。配列の組も移してある
+}
+
+impl Default for 比較済みの組 {
+    fn default() -> Self {
+        Self::配列に覚えた {
+            組list: [(0, 0); 確保せずに覚える組の数],
+            数: 0,
+        }
+    }
 }
 
 impl 比較済みの組 {
@@ -35,23 +42,28 @@ impl 比較済みの組 {
         元の要素::listを比較(一方, 他方, self)
     }
 
-    // 一方の由来と他方の由来の組を、初めて比べるかを答える。初めてなら、組を覚える。
+    // 一方の由来と他方の由来の組を、初めて比べるかを答える。初めてなら、組を覚える。配列が埋まっていれば、配列の組とこの組を HashSet へ移す。
     fn 初めて比べる組か<由来>(&mut self, 一方: &由来, 他方: &由来) -> bool {
         let 組 = (std::ptr::from_ref(一方).addr(), std::ptr::from_ref(他方).addr());
-        if let Some(溢れた組set) = &mut self.溢れた組set {
-            return 溢れた組set.insert(組);
-        }
-        let (覚えた組list, 空いている組list) = self.配列に覚えた組list.split_at_mut(self.配列に覚えた数);
-        if 覚えた組list.contains(&組) {
-            return false;
-        }
-        match 空いている組list.first_mut() {
-            Some(空き) => {
-                *空き = 組;
-                self.配列に覚えた数 += 1;
+        match self {
+            Self::溢れた(組set) => 組set.insert(組),
+            Self::配列に覚えた { 組list, 数 } => {
+                let (覚えた組list, 空いている組list) = 組list.split_at_mut(*数);
+                if 覚えた組list.contains(&組) {
+                    return false;
+                }
+                match 空いている組list.first_mut() {
+                    Some(空き) => {
+                        *空き = 組;
+                        *数 += 1;
+                    }
+                    None => {
+                        let 組set = 覚えた組list.iter().copied().chain([組]).collect();
+                        *self = Self::溢れた(組set);
+                    }
+                }
+                true
             }
-            None => self.溢れた組set = Some(覚えた組list.iter().copied().chain([組]).collect()),
         }
-        true
     }
 }
