@@ -23,7 +23,7 @@ impl 材質Map {
         self.材質map.get(&材質)
     }
 
-    /// 材質を識別子の順に順に取り出す。
+    /// 材質を識別子の順に取り出す。
     pub fn iter材質(&self) -> impl Iterator<Item = (材質の識別子, &材質)> {
         self.材質map.iter().map(|(識別子, 材質)| (*識別子, 材質))
     }

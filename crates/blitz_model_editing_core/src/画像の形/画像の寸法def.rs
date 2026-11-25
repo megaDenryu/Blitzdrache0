@@ -27,13 +27,13 @@ impl 画像の寸法 {
 
     /// 幅を置き換えた寸法。1以上4096以下でなければ断る。
     pub fn try_with幅(self, 幅: u32) -> Result<Self, 画像の寸法の生成Error> {
-        let 幅 = Self::to辺の画素の数(幅).ok_or(画像の寸法の生成Error::幅が範囲の外 { 幅, 上限: Self::辺の上限 })?;
+        let 幅 = Self::from辺の画素の数(幅).ok_or(画像の寸法の生成Error::幅が範囲の外 { 幅, 上限: Self::辺の上限 })?;
         Ok(Self { 幅, ..self })
     }
 
     /// 高さを置き換えた寸法。1以上4096以下でなければ断る。
     pub fn try_with高さ(self, 高さ: u32) -> Result<Self, 画像の寸法の生成Error> {
-        let 高さ = Self::to辺の画素の数(高さ).ok_or(画像の寸法の生成Error::高さが範囲の外 { 高さ, 上限: Self::辺の上限 })?;
+        let 高さ = Self::from辺の画素の数(高さ).ok_or(画像の寸法の生成Error::高さが範囲の外 { 高さ, 上限: Self::辺の上限 })?;
         Ok(Self { 高さ, ..self })
     }
 
@@ -53,7 +53,7 @@ impl 画像の寸法 {
     }
 
     // 1以上で上限以下なら、u16 に収めた辺の画素の数を返す。
-    fn to辺の画素の数(値: u32) -> Option<u16> {
+    fn from辺の画素の数(値: u32) -> Option<u16> {
         u16::try_from(値).ok().filter(|値| (1..=Self::辺の上限).contains(値))
     }
 }
