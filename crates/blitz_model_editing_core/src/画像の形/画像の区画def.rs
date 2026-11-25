@@ -17,7 +17,7 @@ pub struct 画像の区画 {
 
 impl M共有される不変Data for 画像の区画 {}
 
-/// 画素は全部を出さず、寸法とバイト数だけを出す。1区画で最大 16 KiB あり、エラーやログに全部が流れると読めないためである。
+/// 画素は全部を出さず、寸法とバイト数だけを出す。1区画で最大 16 KiB あり、エラーやログに全部が出力されると読めないためである。
 impl fmt::Debug for 画像の区画 {
     fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
         書き先.debug_struct("画像の区画").field("寸法", &self.寸法).field("画素のバイト数", &self.画素.len()).finish()

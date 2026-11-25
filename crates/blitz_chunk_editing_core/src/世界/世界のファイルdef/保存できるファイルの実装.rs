@@ -9,7 +9,7 @@ use crate::保存の形def::{保存の形の書き出し, 保存の形の読み�
 
 impl 保存できるファイル for 世界のファイル {
     type 保存の内容のreadError = 世界のファイルのreadError;
-    type 使い回す符号化 = ();
+    type 使い回す符号化結果 = ();
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(保存の形の書き出し::to保存の形のバイト列(self))

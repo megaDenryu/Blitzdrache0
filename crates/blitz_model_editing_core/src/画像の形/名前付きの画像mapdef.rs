@@ -39,7 +39,7 @@ impl 名前付きの画像Map {
         self.画像map.get(&画像)
     }
 
-    /// 画像を識別子の順に並べる。
+    /// 画像を識別子の順に順に取り出す。
     pub fn iter画像(&self) -> impl Iterator<Item = (画像の識別子, &Arc<名前付きの画像>)> {
         self.画像map.iter().map(|(識別子, 画像)| (*識別子, 画像))
     }

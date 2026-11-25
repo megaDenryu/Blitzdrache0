@@ -7,7 +7,7 @@ use crate::{モデルのreadError, モデルのファイル};
 
 impl 保存できるファイル for モデルのファイル {
     type 保存の内容のreadError = モデルのreadError;
-    type 使い回す符号化 = ();
+    type 使い回す符号化結果 = ();
 
     fn to保存の内容(&self) -> 保存の内容 {
         モデル素データ::fromモデルのファイル(self).to保存の内容()

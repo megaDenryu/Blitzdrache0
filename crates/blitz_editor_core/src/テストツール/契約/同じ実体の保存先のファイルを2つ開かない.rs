@@ -47,7 +47,7 @@ impl 読めなかった理由の判定 for 失敗しないreadError {
 
 impl 保存できるファイル for 空のファイル {
     type 保存の内容のreadError = 失敗しないreadError;
-    type 使い回す符号化 = ();
+    type 使い回す符号化結果 = ();
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(Vec::new())

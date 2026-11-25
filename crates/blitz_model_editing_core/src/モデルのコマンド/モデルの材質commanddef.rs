@@ -5,7 +5,7 @@ use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 use crate::{材質, 材質の識別子};
 
-/// モデルの材質Commandとは、モデルの材質Mapを変える1回の操作を、材質を足す・材質を変える・材質を消すのどれかで表したもののことである。どれも層の計算の結果を計算し直さない。
+/// モデルの材質Commandとは、モデルの材質Mapを変える1回の操作を、材質を足す・材質を変える・材質を消すのどれかで表したもののことである。どれも各層を再計算しない。
 #[derive(Debug, Clone, PartialEq)]
 pub enum モデルの材質Command {
     /// 材質を材質Mapへ足す。識別子は、材質Mapが次に発行する材質の識別子と等しくなければならない。

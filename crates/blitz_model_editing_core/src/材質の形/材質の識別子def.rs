@@ -3,7 +3,7 @@
 use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
 /// 材質の識別子とは、モデルの材質Mapが発行する、材質1つを指す整数のことである。消した材質の識別子は使い回さない。
-/// ファイルから読む値なので、ハッシュの鍵のトレイト `識別子の鍵` を実装しない。この識別子を鍵にする表は `BTreeMap` にする(境目の契約の設計の判断16)。既定の値は、空の一覧が最初に発行する番号0である。
+/// ファイルから読む値なので、ハッシュの鍵のトレイト `識別子の鍵` を実装しない。この識別子を鍵にする表は `BTreeMap` にする(境目の契約の設計の判断16)。既定の値は、空の材質Mapが最初に発行する番号0である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct 材質の識別子(u32);
 
