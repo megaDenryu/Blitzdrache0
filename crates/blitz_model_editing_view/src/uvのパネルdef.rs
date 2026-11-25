@@ -77,6 +77,7 @@ use blitz_model_editing_core::{層の識別子, 画像の識別子};
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;
 
+pub(crate) use uvのパネルの名乗り::UVのパネルの識別子;
 use uvの図の視点def::UVの図の視点;
 use uvの層の控えdef::UVの層の控え;
 use uvの選び方def::UVの選び方;
