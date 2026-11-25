@@ -17,7 +17,11 @@ impl 触れた区画 {
     // 位置と元の区画から作る。どの画素もまだ塗っていない。
     pub(super) fn from位置と元の区画(位置: 区画の位置, 元の区画: Arc<画像の区画>) -> Self {
         let 画素の数 = 元の区画.画素().len() / 4;
-        Self { 位置, 元の区画, 最も近づいた距離の二乗list: vec![f32::INFINITY; 画素の数].into_boxed_slice() }
+        Self {
+            位置,
+            元の区画,
+            最も近づいた距離の二乗list: vec![f32::INFINITY; 画素の数].into_boxed_slice(),
+        }
     }
 
     pub(super) fn 元の区画(&self) -> &Arc<画像の区画> {
