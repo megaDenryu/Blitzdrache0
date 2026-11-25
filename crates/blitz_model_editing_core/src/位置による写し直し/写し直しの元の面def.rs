@@ -3,6 +3,7 @@
 
 use std::ops::Range;
 
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 位置, 方向};
 
 use super::値を持つ三角形listdef::値を持つ三角形List;
@@ -16,6 +17,9 @@ pub(super) struct 写し直しの元の面 {
     三角形の範囲: Range<usize>,
     法線: Option<方向<ローカル>>,
 }
+
+impl M不変Data for 写し直しの元の面 {}
+impl MValueObject for 写し直しの元の面 {}
 
 impl 写し直しの元の面 {
     // 面の角の位置と、その面を扇形に分けて三角形の列へ足したときに返った通し番号の範囲から作る。
