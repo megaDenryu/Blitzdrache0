@@ -2,10 +2,10 @@
 
 use std::collections::HashMap;
 
-use blitz_design::MEntity;
 use blitz_math::{ローカル, 位置};
 
 use super::三角形の索引def::三角形の索引;
+use super::今の頂点の位置mapdef::今の頂点の位置Map;
 use super::値を持つ三角形listdef::値を持つ三角形List;
 use super::距離の2乗def::距離の2乗;
 use super::{控えた値の頂点, 範囲の外の扱い, 面の上で混ぜる値};
@@ -33,21 +33,24 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
     }
 }
 
-// 控えた面の全部を、面の順に、最初の角を共有する扇形の三角形へ分けて、三角形の列へ足す。
+// 控えた面の全部を、面の順に、最初の角を共有する扇形の三角形へ分けて、三角形の列へ足す。面の角の位置は `今の頂点の位置Map` の規則で決め、角の値は控えた頂点の値である。
+// 前提: 控えた面の角は、控えた頂点の列にある。
 fn calc全部の面を扇形に分けた三角形list<'a, 値: 面の上で混ぜる値>(頂点list: &[控えた値の頂点<'a, 値>], 面list: &[控えた面], 今の頂点list: &[メッシュの頂点]) -> 値を持つ三角形List<'a, 値> {
     let 頂点map: HashMap<&頂点の識別子, &控えた値の頂点<'a, 値>, 識別子のハッシュ器> = 頂点list.iter().map(|頂点| (頂点.識別子(), 頂点)).collect();
-    let 今の位置map: HashMap<&頂点の識別子, 位置<ローカル>, 識別子のハッシュ器> = 今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect();
+    let 今の位置map = 今の頂点の位置Map::from今の頂点list(今の頂点list);
     let mut 三角形list = 値を持つ三角形List::from見込み数(面list.len() * 2);
+    let mut 角の位置list = Vec::new();
     for 面 in 面list {
-        let 元の角list: Vec<&控えた値の頂点<'a, 値>> = 面.角の頂点list().iter().filter_map(|角| 頂点map.get(角).copied()).collect();
-        let 角の位置list = calc面の角の位置list(面, &元の角list, &今の位置map);
-        三角形list.面を扇形に分けた三角形を足す(&角の位置list, 元の角list.iter().map(|頂点| 頂点.値()));
+        今の位置map.calc控えた面の角の位置list(面, |角| 控えた面の角の頂点(&頂点map, 角).位置(), &mut 角の位置list);
+        三角形list.面を扇形に分けた三角形を足す(&角の位置list, 面.角の頂点list().iter().map(|角| 控えた面の角の頂点(&頂点map, 角).値()));
     }
     三角形list
 }
 
-// 控えた面の角の位置。今のメッシュに角の頂点が全部あれば今の位置、1つでも無ければ控えた位置である。
-fn calc面の角の位置list<'a, 値>(面: &控えた面, 元の角list: &[&控えた値の頂点<'a, 値>], 今の位置map: &HashMap<&頂点の識別子, 位置<ローカル>, 識別子のハッシュ器>) -> Vec<位置<ローカル>> {
-    let 今の角の位置list: Option<Vec<位置<ローカル>>> = 面.角の頂点list().iter().map(|角| 今の位置map.get(角).copied()).collect();
-    今の角の位置list.unwrap_or_else(|| 元の角list.iter().map(|頂点| 頂点.位置()).collect())
+// 控えた面の角の頂点。
+fn 控えた面の角の頂点<'m, 'a, 値>(頂点map: &HashMap<&頂点の識別子, &'m 控えた値の頂点<'a, 値>, 識別子のハッシュ器>, 角: &頂点の識別子) -> &'m 控えた値の頂点<'a, 値> {
+    match 頂点map.get(角) {
+        Some(頂点) => *頂点,
+        None => panic!("控えた面の角は控えた頂点にある不変条件が破れている"),
+    }
 }

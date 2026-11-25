@@ -9,6 +9,7 @@ use blitz_design::{MEntity, M不変Data};
 use blitz_math::{ローカル, 位置};
 
 use super::三角形の索引def::三角形の索引;
+use super::今の頂点の位置mapdef::今の頂点の位置Map;
 use super::値を持つ三角形listdef::値を持つ三角形List;
 use super::写し直しの元の面def::写し直しの元の面;
 use crate::位相つきのメッシュの形::try_calc角の位置listの法線;
@@ -16,7 +17,7 @@ use crate::要素の識別子::識別子のハッシュ器;
 use crate::{UVの層, メッシュの頂点, 面の角のUV, 頂点の識別子};
 
 /// 面の角の値補間とは、控えた形の全部の面を扇形に分けた三角形の索引と、三角形の通し番号から元の面を参照する対応と、元の面ごとの三角形の範囲と法線の組のことである。三角形は索引の列に1つだけ持つ。
-/// 元の面の角の位置は、今のメッシュに全部の角の頂点があれば今の位置、無ければ控えた位置である(`面の値補間` と同じ規則)。
+/// 元の面の角の位置は、`今の頂点の位置Map` の規則(今のメッシュに全部の角の頂点があれば今の位置、無ければ控えた位置)で決める。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 面の角の値補間<'a> {
     索引: 三角形の索引<'a, 面の角のUV>,
@@ -31,9 +32,12 @@ impl<'a> 面の角の値補間<'a> {
     // 識別子の表は識別子のハッシュ器で引き、控えた位置の表は今のメッシュに無い頂点を初めて見たときだけ作る。面の角の位置は、面ごとに確保せず1本の列を使い回す。
     pub(crate) fn from_uvの層(層: &'a UVの層, 今の頂点list: &[メッシュの頂点]) -> Self {
         let (形, uvlist) = (層.形(), 層.uvlist());
+        let 今の位置map = 今の頂点の位置Map::from今の頂点list(今の頂点list);
         let 控えの位置map: OnceCell<HashMap<&頂点の識別子, 位置<ローカル>, 識別子のハッシュ器>> = OnceCell::new();
-        let mut 今の位置map = HashMap::with_capacity_and_hasher(今の頂点list.len(), 識別子のハッシュ器::default());
-        今の位置map.extend(今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())));
+        let 控えた位置 = |角: &頂点の識別子| match 控えの位置map.get_or_init(|| 形.頂点list().iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect()).get(角) {
+            Some(位置) => *位置,
+            None => panic!("控えた形の面の角は控えの頂点にある不変条件が破れている"),
+        };
         // 角が n 個の面は n - 2 個の三角形に分けるので、三角形の数は面の角の数から面の数の2倍を引いた数を超えない。
         let 三角形の数の見込み = uvlist.len().saturating_sub(形.面list().len() * 2);
         let mut 元の面list = Vec::with_capacity(形.面list().len());
@@ -45,16 +49,7 @@ impl<'a> 面の角の値補間<'a> {
             let 角の数 = 面.角の頂点list().len();
             let 角の値list = &uvlist[面の最初の角の添字..面の最初の角の添字 + 角の数];
             面の最初の角の添字 += 角の数;
-            角の位置list.clear();
-            角の位置list.extend(面.角の頂点list().iter().map_while(|角| 今の位置map.get(角).copied()));
-            if 角の位置list.len() != 角の数 {
-                let 控えの位置map = 控えの位置map.get_or_init(|| 形.頂点list().iter().map(|頂点| (頂点.識別子(), 頂点.位置())).collect());
-                角の位置list.clear();
-                角の位置list.extend(面.角の頂点list().iter().map(|角| match 控えの位置map.get(角) {
-                    Some(位置) => *位置,
-                    None => panic!("控えた形の面の角は控えの頂点にある不変条件が破れている"),
-                }));
-            }
+            今の位置map.calc控えた面の角の位置list(面, &控えた位置, &mut 角の位置list);
             let 三角形の範囲 = 三角形list.面を扇形に分けた三角形を足す(&角の位置list, 角の値list.iter());
             let 元の面 = 写し直しの元の面::from三角形の範囲と角の位置list(三角形の範囲, &角の位置list);
             if 元の面.三角形の数() == 0 {

@@ -8,6 +8,8 @@ mod 三角形の索引def;
 mod 三角形の辺kinddef;
 #[path = "位置による写し直し/三角形の重心座標def.rs"]
 mod 三角形の重心座標def;
+#[path = "位置による写し直し/今の頂点の位置mapdef.rs"]
+mod 今の頂点の位置mapdef;
 #[path = "位置による写し直し/値を写し直す控えdef.rs"]
 mod 値を写し直す控えdef;
 #[path = "位置による写し直し/値を持つ三角形listdef.rs"]
