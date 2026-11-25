@@ -85,9 +85,9 @@ impl 足す軌跡 {
             if 測る列.is_empty() {
                 continue;
             }
-            let 距離の列 = &mut 距離list[usize::from(測る列.start - 列.start)..usize::from(測る列.end - 列.start)];
-            for (最短距離, 列番号) in 距離の列.iter_mut().zip(測る列) {
-                *最短距離 = 最短距離.calc近い方(線分.calc画素の中心までの距離の二乗(画素の番号::default().with列(列番号).with行(行)));
+            let 測る列の距離list = &mut 距離list[usize::from(測る列.start - 列.start)..usize::from(測る列.end - 列.start)];
+            for (最も近づいた距離の二乗, 列番号) in 測る列の距離list.iter_mut().zip(測る列) {
+                *最も近づいた距離の二乗 = 最も近づいた距離の二乗.calc近い方(線分.calc画素の中心までの距離の二乗(画素の番号::default().with列(列番号).with行(行)));
             }
         }
         距離list
