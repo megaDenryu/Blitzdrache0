@@ -2,14 +2,14 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::{スキンの重み, スキンウェイトの生成Error, 和をそろえる前の重み, 和をそろえる前の骨の重みの組, 骨の重みの組};
+use super::{スキンの重み, スキンウェイトの生成Error, 和をそろえる前の重み, 和をそろえる前の骨の重みの組, 骨の重みの組, 骨の重みの組List};
 use crate::骨の識別子;
 
 /// スキンウェイトとは、頂点1つの、骨の重みの組の列のことである。組は骨の識別子の順に並び、骨は重ならず、重みはどれも 0 より大きく、和は1である。和が1であることは、この型が守る。
-/// 生成メソッドは2つある。計算が使う `try_from組listの和をそろえて` は和を1にそろえ、読み込みが使う `try_from和が1の組list` は値を変えずに確かめる。f32 で割り直すと最下位のビットが変わりうるので、保存して開き直すと同じ値に戻るように分けた。
+/// 組の列は `骨の重みの組List` で持ち、組が4つまでなら確保せず、複製するときは確保しない。生成メソッドは2つある。計算が使う `try_from組listの和をそろえて` は和を1にそろえ、読み込みが使う `try_from和が1の組list` は値を変えずに確かめる。f32 で割り直すと最下位のビットが変わりうるので、保存して開き直すと同じ値に戻るように分けた。
 #[derive(Debug, Clone, PartialEq)]
 pub struct スキンウェイト {
-    組list: Vec<骨の重みの組>,
+    組list: 骨の重みの組List,
 }
 
 impl M不変Data for スキンウェイト {}
@@ -48,7 +48,7 @@ impl スキンウェイト {
         if !Self::和が許容誤差の範囲内か(和) {
             return Err(スキンウェイトの生成Error::和が1でない { 和 });
         }
-        Ok(Self { 組list })
+        Ok(Self { 組list: 組list.into_iter().collect() })
     }
 
     // 和を1とみなす許容誤差の範囲内か。
@@ -58,21 +58,23 @@ impl スキンウェイト {
 
     /// 骨の重みの組の列。骨の識別子の順である。
     pub fn 組list(&self) -> &[骨の重みの組] {
-        &self.組list
+        self.組list.組list()
     }
 
     /// 骨1本の重み。付いていない骨は 0 である。
     pub fn 骨の重み(&self, 骨: 骨の識別子) -> スキンの重み {
-        self.組list.binary_search_by_key(&骨, 骨の重みの組::骨).map_or_else(|_| スキンの重み::zero(), |添字| self.組list[添字].重み())
+        let 組list = self.組list();
+        組list.binary_search_by_key(&骨, 骨の重みの組::骨).map_or_else(|_| スキンの重み::zero(), |添字| 組list[添字].重み())
     }
 
     // 消す骨の組を取り除き、その重みを移す先の骨の重みに足した値を返す。足した後の和が `和の許容誤差` の範囲内なら、各重みの値を変えない。保存ファイルから読み込んだ値の和が許容誤差の境目にあると、足した後の和が範囲外へ出うるので、範囲外のときだけ組を落とさずに和で割り直す。移す先が無ければ、残りの組で和を1にそろえ直し、組が残らなければ None を返す。消す骨が付いていなければ、同じ値を返す。
     pub(crate) fn with骨の重みを移した(&self, 消す骨: 骨の識別子, 移す先: Option<骨の識別子>) -> Option<Self> {
-        let Ok(消す位置) = self.組list.binary_search_by_key(&消す骨, 骨の重みの組::骨) else {
+        let 組list = self.組list();
+        let Ok(消す位置) = 組list.binary_search_by_key(&消す骨, 骨の重みの組::骨) else {
             return Some(self.clone());
         };
-        let 移す重み = self.組list[消す位置].重み();
-        let mut 残す組list = self.組list.clone();
+        let 移す重み = 組list[消す位置].重み();
+        let mut 残す組list = 組list.to_vec();
         残す組list.remove(消す位置);
         match 移す先 {
             Some(移す先) => match Self::try_from和が1の組list(calc和を許容誤差の範囲内へ戻した組list(calc重みを足した組list(残す組list, 移す先, 移す重み))) {
