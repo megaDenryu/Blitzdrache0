@@ -6,18 +6,18 @@ use std::collections::HashMap;
 use blitz_design::MEntity;
 use blitz_math::{ローカル, 位置};
 
-use crate::要素の識別子::識別子のハッシュ器;
+use crate::要素の識別子::{識別子のハッシュ器, 識別子を鍵にするMap};
 use crate::{メッシュの頂点, 控えた面, 頂点の識別子};
 
 /// 今の頂点の位置Mapとは、今のメッシュの頂点の識別子から、その頂点の今の位置を引く表のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 今の頂点の位置Map<'a> {
-    位置map: HashMap<&'a 頂点の識別子, 位置<ローカル>, 識別子のハッシュ器>,
+    位置map: 識別子を鍵にするMap<&'a 頂点の識別子, 位置<ローカル>>,
 }
 
 impl<'a> 今の頂点の位置Map<'a> {
     pub(super) fn from今の頂点list(今の頂点list: &'a [メッシュの頂点]) -> Self {
-        let mut 位置map = HashMap::with_capacity_and_hasher(今の頂点list.len(), 識別子のハッシュ器::default());
+        let mut 位置map: 識別子を鍵にするMap<&頂点の識別子, 位置<ローカル>> = HashMap::with_capacity_and_hasher(今の頂点list.len(), 識別子のハッシュ器::default());
         位置map.extend(今の頂点list.iter().map(|頂点| (頂点.識別子(), 頂点.位置())));
         Self { 位置map }
     }

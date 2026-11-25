@@ -5,13 +5,13 @@
 mod 面の角の既定の引き継ぎ;
 
 use std::cell::OnceCell;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use blitz_design::MEntity;
 
 use super::{メッシュの要素の番号, 位相つきのメッシュ, 位相つきのメッシュの生成Error, 要素の引き継ぎ, 辺の番号, 面の番号, 面の角の番号, 頂点の番号};
-use crate::要素の識別子::識別子のハッシュ器;
+use crate::要素の識別子::識別子を鍵にするMap;
 use crate::{属性の値List, 属性の鍵, 属性の領域, 要素の領域, 辺の両端, 頂点の識別子};
 
 /// 出力の引き継ぎとは、操作が作った出力の頂点と面と、操作が決めた辺について、入力のどの要素の属性の値を受け継ぐかを、足した順に持つ作業中の状態のことである。番号は入力のメッシュの中の番号であり、領域ごとの型で持つ。
@@ -20,7 +20,7 @@ use crate::{属性の値List, 属性の鍵, 属性の領域, 要素の領域, �
 pub(super) struct 出力の引き継ぎ {
     頂点list: Vec<要素の引き継ぎ<頂点の番号>>,
     面list: Vec<要素の引き継ぎ<面の番号>>,
-    辺map: HashMap<辺の両端, 要素の引き継ぎ<辺の番号>, 識別子のハッシュ器>,
+    辺map: 識別子を鍵にするMap<辺の両端, 要素の引き継ぎ<辺の番号>>,
 }
 
 // 1つの領域の、出力の要素ごとの引き継ぎの列。領域ごとに引き継ぎの番号の型が違い、属性の値の種類が合う領域は決まっている。
@@ -75,7 +75,7 @@ impl 出力の引き継ぎ {
     fn try_calc出力の辺の引き継ぎlist(&self, 入力: &位相つきのメッシュ, 出力: &位相つきのメッシュ) -> Result<Vec<要素の引き継ぎ<辺の番号>>, 位相つきのメッシュの生成Error> {
         let mut 決めた引き継ぎlist: Vec<Option<&要素の引き継ぎ<辺の番号>>> = vec![None; 出力.辺list().len()];
         if !self.辺map.is_empty() {
-            let 番号map: HashMap<&頂点の識別子, 頂点の番号, 識別子のハッシュ器> = 出力.iter頂点の番号と頂点().map(|(番号, 頂点)| (頂点.識別子(), 番号)).collect();
+            let 番号map: 識別子を鍵にするMap<&頂点の識別子, 頂点の番号> = 出力.iter頂点の番号と頂点().map(|(番号, 頂点)| (頂点.識別子(), 番号)).collect();
             let mut 出力に無い辺list = Vec::new();
             for (両端, 引き継ぎ) in &self.辺map {
                 let 出力の辺 = 番号map.get(両端.小さい方の端()).zip(番号map.get(両端.大きい方の端())).and_then(|(一方, 他方)| 出力.find辺の番号(*一方, *他方));

@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use blitz_design::MEntity;
 
 use super::操作の層の編集に使う参照def::操作の層の編集に使う参照;
-use crate::要素の識別子::識別子のハッシュ器;
+use crate::要素の識別子::{識別子のハッシュ器, 識別子を鍵にするMap};
 use crate::{
     calc自動で付けたスキンウェイトlist, スキンの層, スキンの重み, スキンウェイトのコマンドの確認Error, スキンウェイトの塗り方, モデルのコマンドの確認Error, モデルのファイル, モデルの書き換え, モデルの骨格, 属性の層, 層の状態, 層の識別子,
     操作の層の中身, 頂点ごとの塗る量, 頂点のスキンウェイト, 頂点の識別子, 骨の識別子,
@@ -72,7 +72,7 @@ impl 書き込み先のスキンの層<'_> {
         if self.モデルの骨格.find骨(骨).is_none() {
             return Err(スキンウェイトのコマンドの確認Error::モデルの骨格に無い骨 { 骨 });
         }
-        let mut 塗る量map: HashMap<&頂点の識別子, スキンの重み, 識別子のハッシュ器> = HashMap::with_capacity_and_hasher(量.組list().len(), 識別子のハッシュ器::default());
+        let mut 塗る量map: 識別子を鍵にするMap<&頂点の識別子, スキンの重み> = HashMap::with_capacity_and_hasher(量.組list().len(), 識別子のハッシュ器::default());
         塗る量map.extend(量.組list().iter().map(|(頂点, 塗る量)| (頂点, *塗る量)));
         let mut ウェイトlist: Cow<[頂点のスキンウェイト]> = Cow::Borrowed(&self.今のウェイトlist);
         let mut 見つけた頂点の数 = 0;

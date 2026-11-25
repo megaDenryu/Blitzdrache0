@@ -37,7 +37,7 @@ mod 頂点の識別子def;
 pub use 元の要素def::元の要素;
 pub use 箱の中の操作の番号def::箱の中の操作の番号;
 pub use 要素の生成操作def::要素の生成操作;
-pub(crate) use 識別子のハッシュ器def::識別子のハッシュ器;
+pub(crate) use 識別子のハッシュ器def::{識別子のSet, 識別子のハッシュ器, 識別子の鍵, 識別子を鍵にするMap};
 pub use 辺の両端def::辺の両端;
 pub use 辺の両端の生成errordef::辺の両端の生成Error;
 pub use 面の役def::面の役;
