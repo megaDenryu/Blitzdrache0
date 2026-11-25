@@ -57,7 +57,7 @@ impl 描画束の材質List {
     }
 
     /// 割り振りのスロットが使う材質が、基本色の画像として参照する画像の集合。表示はこの画像だけを登録する。
-    pub(super) fn find参照する画像list(割り振り: &材質スロットの割り振り, 材質map: &材質Map) -> BTreeSet<画像の識別子> {
+    pub(super) fn find参照する画像set(割り振り: &材質スロットの割り振り, 材質map: &材質Map) -> BTreeSet<画像の識別子> {
         割り振り
             .iterスロット()
             .filter_map(|(_, 面の材質)| match 面の材質 {
