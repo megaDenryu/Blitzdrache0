@@ -6,9 +6,10 @@ version.workspace = true
 [lints]
 workspace = true
 
-# モデル編集の道具のコア(層5のうち画面を持たない側)。形の正本である層の積み重ねと、要素の識別子・位相つきのメッシュ・操作コマンド・保存の形を持つ。層3のコアと blitz_math と、保存の形のバージョンの JSON のクレート(blitz_form_version_json)と、保存の形の serde と serde_json と、thiserror と、画像の PNG と JPEG の復号と符号化の image だけを知る。ゲームのクレートはこのクレートを知らない。
+# モデル編集の道具のコア(層5のうち画面を持たない側)。形の正本である層の積み重ねと、要素の識別子・位相つきのメッシュ・操作コマンド・保存の形を持つ。層3のコアと blitz_math と、保存の形のバージョンの JSON のクレート(blitz_form_version_json)と、保存の形の serde と serde_json と、thiserror と、画像の PNG と JPEG の復号と符号化の image と、保存の形で画像の区画の PNG を文字列にする base64 だけを知る。ゲームのクレートはこのクレートを知らない。
 # 参照: _doc/設計/モデル編集の道具.md の判断4、_doc/設計/モデル編集の道具の第1段の実装の設計.md の「層と持ち主」
 [dependencies]
+base64 = { workspace = true }
 blitz_design = { path = "../blitz_design" }
 blitz_editor_core = { path = "../blitz_editor_core" }
 blitz_form_version_json = { path = "../blitz_form_version_json" }
