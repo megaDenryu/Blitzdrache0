@@ -77,6 +77,8 @@ mod 行順の画素def;
 mod 触れた区画def;
 #[path = "画像の形/足す軌跡def.rs"]
 mod 足す軌跡def;
+#[path = "画像の形/距離が縮んだ画素listdef.rs"]
+mod 距離が縮んだ画素listdef;
 
 pub use 仮に塗った画像def::仮に塗った画像;
 pub use 区画の位置def::区画の位置;
@@ -112,3 +114,4 @@ use 行の中の横の区間def::行の中の横の区間;
 use 行順の画素def::行順の画素;
 use 触れた区画def::触れた区画;
 use 足す軌跡def::足す軌跡;
+use 距離が縮んだ画素listdef::距離が縮んだ画素List;
