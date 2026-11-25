@@ -22,7 +22,10 @@ impl 映しているモデルの描画材料 {
             self.材質の行list.iter().map(|行| self.材質の行を組む(行, 押せるか)).collect()
         };
         let 足す: ノード<ファイルを映すパネルの操作> = 折り返す横並び(
-            self.欄の木を組む(パネル.確定前(), std::slice::from_ref(&self.新しい材質の欄)).into_iter().chain(std::iter::once(self.ボタンを組む("足す", 画像と材質の押下::材質を足す, 押せるか))).collect(),
+            self.欄の木を組む(パネル.確定前(), std::slice::from_ref(&self.新しい材質の欄))
+                .into_iter()
+                .chain(std::iter::once(self.ボタンを組む("足す", 画像と材質の押下::材質を足す, 押せるか)))
+                .collect(),
         )
         .into();
         let 選んだ材質のノードlist = self.選んだ材質の欄.iter().map(|欄| self.選んだ材質の欄を組む(パネル, 欄, 押せるか));

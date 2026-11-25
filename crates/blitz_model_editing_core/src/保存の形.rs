@@ -22,10 +22,6 @@ mod スキンの層素データdef;
 mod モデルのreaderrordef;
 #[path = "保存の形/モデルの値の確認errordef.rs"]
 mod モデルの値の確認errordef;
-#[path = "保存の形/モデルの骨格の値の確認errordef.rs"]
-mod モデルの骨格の値の確認errordef;
-#[path = "保存の形/モデルの骨格素データdef.rs"]
-mod モデルの骨格素データdef;
 #[path = "保存の形/モデルの容れ物の見出しdef.rs"]
 mod モデルの容れ物の見出しdef;
 #[path = "保存の形/モデルの形素データdef.rs"]
@@ -34,6 +30,10 @@ mod モデルの形素データdef;
 mod モデルの符号化結果def;
 #[path = "保存の形/モデルの頭素データdef.rs"]
 mod モデルの頭素データdef;
+#[path = "保存の形/モデルの骨格の値の確認errordef.rs"]
+mod モデルの骨格の値の確認errordef;
+#[path = "保存の形/モデルの骨格素データdef.rs"]
+mod モデルの骨格素データdef;
 #[path = "保存の形/三成分素データdef.rs"]
 mod 三成分素データdef;
 #[path = "保存の形/元の形の層素データdef.rs"]

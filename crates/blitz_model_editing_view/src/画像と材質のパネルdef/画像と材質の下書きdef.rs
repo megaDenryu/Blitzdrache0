@@ -67,12 +67,18 @@ impl 画像と材質の下書き {
 
     /// 空の画像の幅を置き換えた値。1以上4096以下でなければ断る。
     pub(crate) fn try_with空の画像の幅(&self, 幅: u32) -> Result<Self, 画像の寸法の生成Error> {
-        Ok(Self { 空の画像の寸法: self.空の画像の寸法.try_with幅(幅)?, ..self.clone() })
+        Ok(Self {
+            空の画像の寸法: self.空の画像の寸法.try_with幅(幅)?,
+            ..self.clone()
+        })
     }
 
     /// 空の画像の高さを置き換えた値。1以上4096以下でなければ断る。
     pub(crate) fn try_with空の画像の高さ(&self, 高さ: u32) -> Result<Self, 画像の寸法の生成Error> {
-        Ok(Self { 空の画像の寸法: self.空の画像の寸法.try_with高さ(高さ)?, ..self.clone() })
+        Ok(Self {
+            空の画像の寸法: self.空の画像の寸法.try_with高さ(高さ)?,
+            ..self.clone()
+        })
     }
 
     /// 空の画像の色の、1つの成分を置き換えた値。
@@ -89,6 +95,8 @@ impl 画像と材質の下書き {
     /// 新しい材質の名前を置き換えた値。
     #[must_use]
     pub(crate) fn with新しい材質の名前(&self, 名前: String) -> Self {
-        Self { 新しい材質の名前: 名前, ..self.clone() }
+        Self {
+            新しい材質の名前: 名前, ..self.clone()
+        }
     }
 }

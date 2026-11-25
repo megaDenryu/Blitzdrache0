@@ -20,8 +20,8 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{容れ物のreadError, 容れ物の見出し, 識別子の付いた塊};
 pub(crate) use 件を1つだけ持つ容れ物def::件を1つだけ持つ容れ物;
-pub(crate) use 容れ物の読み方def::容れ物の読みの失敗;
 use 容れ物の読み元def::{ファイルの読み元, メモリの読み元};
+pub(crate) use 容れ物の読み方def::容れ物の読みの失敗;
 
 /// 頭と塊の列とは、容れ物で書く種類が渡す、頭のバイト列と、識別子の付いた塊の列の組のことであり、層3の保存の内容の2つ目の形である。
 #[derive(Debug, Clone, PartialEq, Eq)]

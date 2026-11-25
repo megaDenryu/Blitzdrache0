@@ -12,8 +12,8 @@ use super::モデルの符号化結果def::モデルの符号化結果;
 use super::名前付きの画像map素データdef::名前付きの画像map素データ;
 use super::材質map素データdef::材質map素データ;
 use super::{モデルのreadError, モデルの値の確認Error};
-use crate::モデルの編集ファイル::モデル全体の値;
 use crate::モデルのファイル;
+use crate::モデルの編集ファイル::モデル全体の値;
 
 #[derive(Serialize, Deserialize)]
 pub(crate) struct モデルの頭素データ {
@@ -45,7 +45,10 @@ impl モデルの頭素データ {
             return Err(モデルの値の確認Error::塊の数が頭に合わない { 塊の数: 0, 頭から求めた数 }.into());
         };
         if 塊list.len() != 頭から求めた数 {
-            return Err(モデルの値の確認Error::塊の数が頭に合わない { 塊の数: 塊list.len(), 頭から求めた数 }.into());
+            return Err(モデルの値の確認Error::塊の数が頭に合わない {
+                塊の数: 塊list.len(), 頭から求めた数
+            }
+            .into());
         }
         let (積み重ね, モデルの骨格) = モデルの形素データ::try_parseバイト列(形の塊.バイト列())?.try_into積み重ねとモデルの骨格()?;
         let 材質map = self.材質map.try_into材質map().map_err(モデルの値の確認Error::from)?;

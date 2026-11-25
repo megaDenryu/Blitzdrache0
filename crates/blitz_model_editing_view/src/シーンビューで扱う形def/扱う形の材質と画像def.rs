@@ -18,13 +18,20 @@ pub struct 扱う形の材質と画像<'ファイル> {
 impl<'ファイル> 扱う形の材質と画像<'ファイル> {
     /// ファイルの材質Mapと名前付きの画像Mapを借りる。仮に塗った画像は無い。
     pub(crate) fn from材質mapと名前付きの画像map(材質map: &'ファイル Arc<材質Map>, 名前付きの画像map: &'ファイル 名前付きの画像Map) -> Self {
-        Self { 材質map, 名前付きの画像map, 仮に塗った画像: None }
+        Self {
+            材質map,
+            名前付きの画像map,
+            仮に塗った画像: None,
+        }
     }
 
     /// 仮に塗った画像を当てた組。無ければこの組のままである。
     #[must_use]
     pub(crate) fn with仮に塗った画像(self, 仮に塗った画像: Option<&'ファイル 仮に塗った画像>) -> Self {
-        Self { 仮に塗った画像: 仮に塗った画像.or(self.仮に塗った画像), ..self }
+        Self {
+            仮に塗った画像: 仮に塗った画像.or(self.仮に塗った画像),
+            ..self
+        }
     }
 
     /// モデルの材質Map。

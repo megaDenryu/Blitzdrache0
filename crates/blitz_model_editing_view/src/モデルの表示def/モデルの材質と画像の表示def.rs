@@ -11,8 +11,8 @@ use blitz_model_editing_core::{材質Map, 画像の識別子};
 
 use super::uvが未設定の画像付きの面def::UVが未設定の画像付きの面;
 use super::モデルの表示Error;
-use super::材質スロットの割り振りdef::材質スロットの割り振り;
 use super::描画束の材質listdef::描画束の材質List;
+use super::材質スロットの割り振りdef::材質スロットの割り振り;
 use super::送った画像mapdef::送った画像Map;
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
 
@@ -28,7 +28,9 @@ pub(super) struct モデルの材質と画像の表示 {
 
 impl モデルの材質と画像の表示 {
     /// 形を揃え直すときに、新しい割り振りで画像を送り、描画束の材質を作り、UV が未設定の画像付きの面を数え直す。
-    pub(super) fn try_形と材質を揃える(&mut self, 借用: &mut 描画束の借用<'_>, 扱う形: &シーンビューで扱う形<'_>, 割り振り: 材質スロットの割り振り) -> Result<描画束の材質List, モデルの表示Error> {
+    pub(super) fn try_形と材質を揃える(
+        &mut self, 借用: &mut 描画束の借用<'_>, 扱う形: &シーンビューで扱う形<'_>, 割り振り: 材質スロットの割り振り
+    ) -> Result<描画束の材質List, モデルの表示Error> {
         self.割り振り = Some(割り振り);
         self.数えた材質map = None;
         self.try_画像を送って材質を作る(借用, 扱う形)

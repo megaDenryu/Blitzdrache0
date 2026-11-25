@@ -14,7 +14,7 @@ use super::モデルの表示Error;
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 材質スロットの割り振り {
     スロットの面の材質list: Vec<面の材質>, // 添字がスロットの番号
-    面のスロットlist: Vec<usize>,         // 面の並び順。スロットの番号を添字の型で持つ
+    面のスロットlist: Vec<usize>,          // 面の並び順。スロットの番号を添字の型で持つ
 }
 
 impl M不変Data for 材質スロットの割り振り {}
@@ -34,7 +34,9 @@ impl 材質スロットの割り振り {
         }
         let スロットの面の材質list = スロットmap.keys().map(|鍵| 鍵.map_or(面の材質::未割り当て, 面の材質::割り当てた)).collect();
         let 面のスロットlist = (0..面の数).map(|添字| スロットmap[&to並べる鍵(面ごとの材質(添字))]).collect();
-        Ok(Self { スロットの面の材質list, 面のスロットlist })
+        Ok(Self {
+            スロットの面の材質list, 面のスロットlist
+        })
     }
 
     /// 面の並び順の添字の面の、材質スロットの番号(スロットの数より小さい添字)。前提: 面の添字は割り振った面の数より小さい。

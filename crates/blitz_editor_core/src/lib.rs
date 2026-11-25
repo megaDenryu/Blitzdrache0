@@ -90,12 +90,12 @@ mod 保存の形のバージョンdef;
 mod 保存の形のバージョンの確認errordef;
 #[path = "保存先def.rs"]
 mod 保存先def;
-#[path = "保存先の入出力errordef.rs"]
-mod 保存先の入出力errordef;
 #[path = "保存先と保存した時点def.rs"]
 mod 保存先と保存した時点def;
 #[path = "保存先にあるファイルの扱いdef.rs"]
 mod 保存先にあるファイルの扱いdef;
+#[path = "保存先の入出力errordef.rs"]
+mod 保存先の入出力errordef;
 #[path = "保存先の検索結果def.rs"]
 mod 保存先の検索結果def;
 #[path = "入出力の向きdef.rs"]
@@ -126,12 +126,12 @@ mod 塊のバイト列def;
 mod 塊の識別子def;
 #[path = "壊れていたファイルの退避errordef.rs"]
 mod 壊れていたファイルの退避errordef;
+#[path = "実体の表記def.rs"]
+mod 実体の表記def;
 #[path = "容れ物のreaderrordef.rs"]
 mod 容れ物のreaderrordef;
 #[path = "容れ物の見出しdef.rs"]
 mod 容れ物の見出しdef;
-#[path = "実体の表記def.rs"]
-mod 実体の表記def;
 #[path = "履歴の上限の件数def.rs"]
 mod 履歴の上限の件数def;
 #[path = "履歴の位置def.rs"]
@@ -232,14 +232,14 @@ mod 自動保存の書き手def;
 mod 自動保存の組み方def;
 #[path = "自動保存へ書く内容def.rs"]
 mod 自動保存へ書く内容def;
-#[path = "識別子の付いた塊def.rs"]
-mod 識別子の付いた塊def;
 #[path = "読み書きする保存の形のバージョンdef.rs"]
 mod 読み書きする保存の形のバージョンdef;
 #[path = "読めなかった理由kinddef.rs"]
 mod 読めなかった理由kinddef;
 #[path = "読めなかった理由の判定def.rs"]
 mod 読めなかった理由の判定def;
+#[path = "識別子の付いた塊def.rs"]
+mod 識別子の付いた塊def;
 #[path = "適用したコマンドlistdef.rs"]
 mod 適用したコマンドlistdef;
 #[path = "適用した結果def.rs"]
@@ -258,10 +258,10 @@ mod 開いている編集ファイルの識別子def;
 mod 開いている編集ファイルの識別子と更新番号def;
 #[path = "開いている編集ファイルの識別子の発行元def.rs"]
 mod 開いている編集ファイルの識別子の発行元def;
-#[path = "頭と塊の列def.rs"]
-mod 頭と塊の列def;
 #[path = "開発バージョンの番号def.rs"]
 mod 開発バージョンの番号def;
+#[path = "頭と塊の列def.rs"]
+mod 頭と塊の列def;
 
 pub use インスペクターの欄def::インスペクターの欄;
 pub use エディターでの使用状況def::エディターでの使用状況;
@@ -349,10 +349,10 @@ pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補listdef::自動保存の候補List;
 pub use 自動保存の復旧def::自動保存の復旧;
 pub use 自動保存の組み方def::自動保存の組み方;
-pub use 識別子の付いた塊def::識別子の付いた塊;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
 pub use 読めなかった理由kinddef::読めなかった理由Kind;
 pub use 読めなかった理由の判定def::読めなかった理由の判定;
+pub use 識別子の付いた塊def::識別子の付いた塊;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;
 pub use 開いているファイルlistdef::開いているファイルList;

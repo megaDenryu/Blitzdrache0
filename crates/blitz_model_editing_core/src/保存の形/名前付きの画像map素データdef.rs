@@ -7,8 +7,8 @@ use std::sync::Arc;
 use blitz_editor_core::識別子の付いた塊;
 use serde::{Deserialize, Serialize};
 
-use super::画像の値の確認Error;
 use super::名前付きの画像素データdef::名前付きの画像素データ;
+use super::画像の値の確認Error;
 use super::符号化した区画def::符号化した区画;
 use crate::{名前付きの画像Map, 画像の識別子};
 
@@ -40,8 +40,7 @@ impl 名前付きの画像map素データ {
     // 識別子が重ならず、どれも次に発行する識別子より小さいことを確かめて、名前付きの画像Mapと、画像ごとの読んだ塊の符号化した区画の列を作る。区画の塊を、画像の識別子の順に各画像の区画の数ずつ切り分けて読む。
     // 前提: 区画の塊の列の長さは `try_calc区画の数` の数である。
     pub(super) fn try_into名前付きの画像mapと符号化した区画list(
-        self,
-        区画の塊list: &[識別子の付いた塊],
+        self, 区画の塊list: &[識別子の付いた塊]
     ) -> Result<(名前付きの画像Map, BTreeMap<画像の識別子, Vec<符号化した区画>>), 画像の値の確認Error> {
         let 次に発行する識別子 = 画像の識別子::from番号(self.次に発行する識別子);
         let mut 画像map = BTreeMap::new();

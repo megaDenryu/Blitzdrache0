@@ -5,11 +5,11 @@
 use blitz_editor_core::{欄の値, 欄の番号};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 
-use super::確定した値のコマンドの計算::try_to文字列;
 use super::画像と材質のパネル;
 use super::画像と材質の下書きdef::画像と材質の下書き;
-use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
 use super::画像と材質の欄def::画像と材質の欄;
+use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
+use super::確定した値のコマンドの計算::try_to文字列;
 
 impl 画像と材質のパネル {
     /// 確定した下書きの欄の値を置いた新しい値と求める操作。置けない値(範囲の外の寸法など)は、パネルの値を変えずに入力の拒否を求める。

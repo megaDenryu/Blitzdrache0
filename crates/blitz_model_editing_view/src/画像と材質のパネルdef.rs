@@ -9,41 +9,41 @@
 mod ファイルを映すパネルの値の実装;
 #[path = "画像と材質のパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
+#[path = "画像と材質のパネルdef/下書きへ置く計算.rs"]
+mod 下書きへ置く計算;
+#[path = "画像と材質のパネルdef/材質の欄の木.rs"]
+mod 材質の欄の木;
+#[path = "画像と材質のパネルdef/欄の操作を当てる計算.rs"]
+mod 欄の操作を当てる計算;
 #[path = "画像と材質のパネルdef/画像と材質のパネルの名乗り.rs"]
 mod 画像と材質のパネルの名乗り;
 #[path = "画像と材質のパネルdef/画像と材質のパネルの変更def.rs"]
 mod 画像と材質のパネルの変更def;
+#[path = "画像と材質のパネルdef/画像と材質のパネルの木.rs"]
+mod 画像と材質のパネルの木;
 #[path = "画像と材質のパネルdef/画像と材質の下書きdef.rs"]
 mod 画像と材質の下書きdef;
 #[path = "画像と材質のパネルdef/画像と材質の押下def.rs"]
 mod 画像と材質の押下def;
 #[path = "画像と材質のパネルdef/画像と材質の描画材料def.rs"]
 mod 画像と材質の描画材料def;
-#[path = "画像と材質のパネルdef/画像と材質のパネルの木.rs"]
-mod 画像と材質のパネルの木;
-#[path = "画像と材質のパネルdef/画像と材質の欄の確定errordef.rs"]
-mod 画像と材質の欄の確定errordef;
 #[path = "画像と材質のパネルdef/画像と材質の欄def.rs"]
 mod 画像と材質の欄def;
-#[path = "画像と材質のパネルdef/下書きへ置く計算.rs"]
-mod 下書きへ置く計算;
-#[path = "画像と材質のパネルdef/欄の操作を当てる計算.rs"]
-mod 欄の操作を当てる計算;
+#[path = "画像と材質のパネルdef/画像と材質の欄の確定errordef.rs"]
+mod 画像と材質の欄の確定errordef;
+#[path = "画像と材質のパネルdef/画像の欄の木.rs"]
+mod 画像の欄の木;
 #[path = "画像と材質のパネルdef/確定した値のコマンドの計算.rs"]
 mod 確定した値のコマンドの計算;
 #[path = "画像と材質のパネルdef/色の成分def.rs"]
 mod 色の成分def;
 #[path = "画像と材質のパネルdef/読み込んだ画像ファイルの計算.rs"]
 mod 読み込んだ画像ファイルの計算;
-#[path = "画像と材質のパネルdef/画像の欄の木.rs"]
-mod 画像の欄の木;
-#[path = "画像と材質のパネルdef/材質の欄の木.rs"]
-mod 材質の欄の木;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::確定前の欄の変更;
-use blitz_model_editing_core::{画像の識別子, 材質の識別子};
+use blitz_model_editing_core::{材質の識別子, 画像の識別子};
 
 use self::画像と材質の下書きdef::画像と材質の下書き;
 use self::画像と材質の欄def::画像と材質の欄;
@@ -67,7 +67,10 @@ impl 画像と材質のパネル {
     #[must_use]
     pub(crate) fn calcファイルに合わせた値(&self, ファイル: Option<&映しているファイル<'_>>) -> Self {
         let Some(ファイル) = ファイル else {
-            return Self { 下書き: self.下書き.clone(), ..Self::default() };
+            return Self {
+                下書き: self.下書き.clone(),
+                ..Self::default()
+            };
         };
         Self {
             選んだ画像: self.選んだ画像.filter(|画像| ファイル.名前付きの画像map().find画像(*画像).is_some()),
@@ -110,7 +113,11 @@ impl 画像と材質のパネル {
     /// 選んでいる材質を置き換えた値。別の材質の欄に前の材質のドラッグの値を出さないため、確定前の欄の変更は捨てる。
     #[must_use]
     pub(crate) fn with選んだ材質(&self, 選んだ材質: Option<材質の識別子>) -> Self {
-        Self { 選んだ材質, 確定前: 確定前の欄の変更::default(), ..self.clone() }
+        Self {
+            選んだ材質,
+            確定前: 確定前の欄の変更::default(),
+            ..self.clone()
+        }
     }
 
     /// 確定前の欄の変更を置き換えた値。

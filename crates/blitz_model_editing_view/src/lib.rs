@@ -16,12 +16,6 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "画像と材質のパネルdef.rs"]
-mod 画像と材質のパネルdef;
-#[path = "材質の層の欄の材料def.rs"]
-mod 材質の層の欄の材料def;
-#[path = "材質の割り当ての押下def.rs"]
-mod 材質の割り当ての押下def;
 #[path = "uvのパネルdef.rs"]
 mod uvのパネルdef;
 #[path = "uvのパネルの読み方def.rs"]
@@ -122,10 +116,16 @@ mod 操作に必要な選択要素def;
 mod 映しているファイルdef;
 #[path = "木の組み方.rs"]
 mod 木の組み方;
+#[path = "材質の割り当ての押下def.rs"]
+mod 材質の割り当ての押下def;
+#[path = "材質の層の欄の材料def.rs"]
+mod 材質の層の欄の材料def;
 #[path = "欄の値の変換.rs"]
 mod 欄の値の変換;
 #[path = "欄の確定errordef.rs"]
 mod 欄の確定errordef;
+#[path = "画像と材質のパネルdef.rs"]
+mod 画像と材質のパネルdef;
 #[path = "画面の寸法.rs"]
 mod 画面の寸法;
 #[path = "確定前の欄の入力def.rs"]
@@ -210,7 +210,6 @@ mod 骨の部分def;
 mod 骨格の欄の材料def;
 
 pub use uvのパネルdef::UVのパネル;
-pub use 画像と材質のパネルdef::画像と材質のパネル;
 pub use uvのパネルの読み方def::UVのパネルの読み方;
 pub use ゲームの形のスキンの控えdef::ゲームの形のスキンの控え;
 pub use シェイプキーで選んだ頂点の置き換えdef::シェイプキーで選んだ頂点の置き換え;
@@ -219,9 +218,9 @@ pub use モデルの仮の形def::モデルの仮の形;
 pub use モデルの仮の形の世代番号def::モデルの仮の形の世代番号;
 pub use モデルの筆の設定の初期値::モデルの筆の初期設定;
 pub use モデルの編集モードdef::モデルの編集モード;
+pub use モデルの表示def::UVが未設定の画像付きの面;
 pub use モデルの表示def::モデルの表示;
 pub use モデルの表示def::モデルの表示Error;
-pub use モデルの表示def::UVが未設定の画像付きの面;
 pub use モデルの配置::{toモデルのローカルの変位, toモデルのワールド位置, to倍精度のモデルのワールドの変位};
 pub use モデルを指すカーソルdef::モデルを指すカーソル;
 pub use ワールドに置いた形def::{ワールドに置いた形, ワールドの頂点の位置List};
@@ -236,6 +235,7 @@ pub use 扱う形の作り方def::扱う形の作り方;
 pub use 扱う形の層の範囲def::扱う形の層の範囲;
 pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
+pub use 画像と材質のパネルdef::画像と材質のパネル;
 pub use 筆の当たりdef::筆の当たり;
 pub use 色で塗り分ける値def::色で塗り分ける値;
 pub use 見せる位置つきのメッシュdef::見せる位置つきのメッシュ;

@@ -5,7 +5,7 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::単位変換Error;
-use blitz_model_editing_core::{画像の名前の生成Error, 画像の寸法の生成Error, 線形の色の生成Error, 材質の名前の生成Error, 材質の係数の生成Error};
+use blitz_model_editing_core::{材質の係数の生成Error, 材質の名前の生成Error, 画像の名前の生成Error, 画像の寸法の生成Error, 線形の色の生成Error};
 
 /// 画像と材質の欄の確定Errorとは、利用者が欄で確定した値を、コアの値にできない理由のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -37,12 +37,16 @@ impl fmt::Display for 画像と材質の欄の確定Error {
 impl 画像と材質の欄の確定Error {
     /// 色の成分が0以上255以下の整数でない。
     pub(crate) fn 色の成分が範囲の外() -> Self {
-        Self::値を使えない { 理由: "色の成分は0以上255以下の整数にしてください".to_owned() }
+        Self::値を使えない {
+            理由: "色の成分は0以上255以下の整数にしてください".to_owned(),
+        }
     }
 
     /// 画像の寸法の幅か高さが整数でない。
     pub(crate) fn 寸法が整数でない() -> Self {
-        Self::値を使えない { 理由: "画素の数は整数にしてください".to_owned() }
+        Self::値を使えない {
+            理由: "画素の数は整数にしてください".to_owned(),
+        }
     }
 }
 
