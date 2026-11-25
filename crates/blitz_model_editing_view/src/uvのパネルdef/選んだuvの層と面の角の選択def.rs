@@ -12,6 +12,7 @@ use std::collections::BTreeSet;
 use std::sync::Arc;
 
 use super::uvの層の控えdef::{UVの層の控え, 選んだUVの位置List};
+use super::uvの層の控えの元def::UVの層の控えの元;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::面の角の識別子;
 use sengen_egui::欄の上の位置;
@@ -54,7 +55,10 @@ impl 選んだUVの層と面の角の選択 {
     pub(crate) fn 選んだ層(&self) -> 選んだ層 {
         match &self.表示 {
             UVの層の表示::未取得(層) => *層,
-            UVの層の表示::取得済み { 控え, .. } => 控え.選んだ層(),
+            UVの層の表示::取得済み { 控え, .. } => match 控え.元() {
+                UVの層の控えの元::選んだUVの層(層) => 層,
+                UVの層の控えの元::積み重ねの一番上 => panic!("選んだ UV の層の選択が持つ控えは、選んだ UV の層を元にして作る(`UVの層の控え::find`)という不変条件が破れた"),
+            },
         }
     }
 
