@@ -69,6 +69,8 @@ mod 筆の軌跡の線分def;
 mod 線形の色def;
 #[path = "画像の形/線形の色の生成errordef.rs"]
 mod 線形の色の生成errordef;
+#[path = "画像の形/行の中の横の区間def.rs"]
+mod 行の中の横の区間def;
 #[path = "画像の形/行順の画素def.rs"]
 mod 行順の画素def;
 #[path = "画像の形/触れた区画def.rs"]
@@ -106,6 +108,7 @@ pub use 画素の色def::画素の色;
 use 筆の軌跡の線分def::筆の軌跡の線分;
 pub use 線形の色def::線形の色;
 pub use 線形の色の生成errordef::線形の色の生成Error;
+use 行の中の横の区間def::行の中の横の区間;
 use 行順の画素def::行順の画素;
 use 触れた区画def::触れた区画;
 use 足す軌跡def::足す軌跡;
