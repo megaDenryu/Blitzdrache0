@@ -32,10 +32,9 @@ impl<'a, 値: 面の上で混ぜる値> 値を持つ三角形List<'a, 値> {
 
     // 面1つの角の位置と、同じ順の角の値から、最初の角を共有する扇形の三角形を作って末尾へ足し、足した三角形の通し番号の範囲を返す。面積がほぼ零の三角形は足さない。角が3つ未満なら何も足さない。
     // 前提: 角の値は角の位置と同じ数ある。
-    pub(super) fn 面を扇形に分けた三角形を足す(&mut self, 角の位置list: &[位置<ローカル>], 角の値list: impl ExactSizeIterator<Item = &'a 値>) -> Range<usize> {
+    pub(super) fn 面を扇形に分けた三角形を足す(&mut self, 角の位置list: &[位置<ローカル>], mut 角の値list: impl ExactSizeIterator<Item = &'a 値>) -> Range<usize> {
         assert!(角の位置list.len() == 角の値list.len(), "面の角の位置と角の値は同じ数である不変条件が破れている");
         let 最初の添字 = self.三角形list.len();
-        let mut 角の値list = 角の値list;
         if let (Some((最初の位置, 残りの位置list)), Some(最初の値)) = (角の位置list.split_first(), 角の値list.next()) {
             let mut 前の角: Option<(位置<ローカル>, &'a 値)> = None;
             for (位置, 値) in 残りの位置list.iter().zip(角の値list) {
