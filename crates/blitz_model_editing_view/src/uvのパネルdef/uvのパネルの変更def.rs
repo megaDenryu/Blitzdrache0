@@ -7,9 +7,9 @@ use blitz_editor_core::{開いているファイルの管理, 開いている編
 use blitz_editor_view::{ファイルを映すパネルの値, ファイルを映すパネルの変更, ファイルを映すパネルの操作, ファイルを映すパネルの新しい値と求める操作};
 use sengen_egui::二次元の描画の欄の出来事;
 
+use super::UVのパネル;
 use super::uvの選び方def::UVの選び方;
 use super::拾えるuvの層def::拾えるUVの層;
-use super::UVのパネル;
 use super::映しているファイルのuvの層の選びdef::映しているファイルのUVの層の選び;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;

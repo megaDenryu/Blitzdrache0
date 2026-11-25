@@ -3,8 +3,8 @@
 use super::uvの図形::面の図形list;
 use super::uvの線分def::UVの線分;
 use super::uvの重なりの除去::{iter重なりを除いた位置, iter重なりを除いた線分};
-use super::映しているファイルのuvの層の選びdef::映しているファイルのUVの層の選び;
 use super::映しているuvの層def::映しているUVの層;
+use super::映しているファイルのuvの層の選びdef::映しているファイルのUVの層の選び;
 use blitz_design::M共有される不変Data;
 use blitz_editor_core::開いている編集ファイルの識別子と更新番号;
 use blitz_model_editing_core::{UVの位置, 層の計算の結果, 面の角のUVList, 面の角の番号};

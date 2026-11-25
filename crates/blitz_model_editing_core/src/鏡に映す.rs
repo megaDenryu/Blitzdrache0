@@ -7,12 +7,12 @@
 mod 前の鏡の像def;
 #[path = "鏡に映す/鏡に映す計算.rs"]
 mod 鏡に映す計算;
-#[path = "鏡に映す/鏡の出力の並び.rs"]
-mod 鏡の出力の並び;
 #[path = "鏡に映す/鏡に映す設定def.rs"]
 mod 鏡に映す設定def;
 #[path = "鏡に映す/鏡に映す設定の生成errordef.rs"]
 mod 鏡に映す設定の生成errordef;
+#[path = "鏡に映す/鏡の出力の並び.rs"]
+mod 鏡の出力の並び;
 
 pub(crate) use 前の鏡の像def::前の鏡の像;
 pub use 鏡に映す設定def::鏡に映す設定;

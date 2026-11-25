@@ -13,6 +13,8 @@ mod uvのパネルの名乗り;
 mod uvのパネルの変更def;
 #[path = "uvのパネルdef/uvのパネルの描画材料def.rs"]
 mod uvのパネルの描画材料def;
+#[path = "uvのパネルdef/uvの位置のハッシュ器def.rs"]
+mod uvの位置のハッシュ器def;
 #[path = "uvのパネルdef/uvの図の座標.rs"]
 mod uvの図の座標;
 #[path = "uvのパネルdef/uvの図の視点def.rs"]
@@ -25,8 +27,6 @@ mod uvの層の控えdef;
 mod uvの線分def;
 #[path = "uvのパネルdef/uvの選び方def.rs"]
 mod uvの選び方def;
-#[path = "uvのパネルdef/uvの位置のハッシュ器def.rs"]
-mod uvの位置のハッシュ器def;
 #[path = "uvのパネルdef/uvの重なりの除去.rs"]
 mod uvの重なりの除去;
 #[path = "uvのパネルdef/uvを動かしている途中def.rs"]

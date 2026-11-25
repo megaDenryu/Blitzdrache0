@@ -26,7 +26,7 @@ impl<'a, 値: 面の上で混ぜる値> 値を持つ三角形List<'a, 値> {
     // 三角形の無い列。見込み数は足す三角形の数の見込みであり、列の初めの容量にする。
     pub(super) fn from見込み数(見込み数: usize) -> Self {
         Self {
-            三角形list: Vec::with_capacity(見込み数),
+            三角形list: Vec::with_capacity(見込み数)
         }
     }
 

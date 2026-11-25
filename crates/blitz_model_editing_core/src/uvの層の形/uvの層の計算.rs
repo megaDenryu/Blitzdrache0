@@ -67,7 +67,10 @@ impl UVの層 {
         // 面の角の識別子は作らず、面と頂点の識別子を借りた値で引く(識別子を複製しない)。
         let mut 控えmap: 識別子を鍵にするMap<面の角の識別子の借り<'_>, 面の角のUV> = HashMap::with_capacity_and_hasher(self.uvlist().len(), 識別子のハッシュ器::default());
         控えmap.extend(self.形().iter面の角の識別子の借り().zip(self.uvlist().iter().copied()));
-        let 識別子で追えたlist: Vec<Option<面の角のUV>> = 入力.iter面の角().map(|(_, 面, 頂点)| 控えmap.get(&面の角の識別子の借り::from面と頂点(入力.面(面).識別子(), 入力.頂点(頂点).識別子())).copied()).collect();
+        let 識別子で追えたlist: Vec<Option<面の角のUV>> = 入力
+            .iter面の角()
+            .map(|(_, 面, 頂点)| 控えmap.get(&面の角の識別子の借り::from面と頂点(入力.面(面).識別子(), 入力.頂点(頂点).識別子())).copied())
+            .collect();
         let uvlist = self.calc位置で写し直した面の角のuvlist(入力, &識別子で追えたlist);
         let 失った数 = uvlist.iter().zip(&識別子で追えたlist).filter(|(値, 追えた値)| **値 == 面の角のUV::未設定 && **追えた値 != Some(面の角のUV::未設定)).count();
         写し直したUV { uvlist, 失った数 }
