@@ -28,6 +28,8 @@ mod 入力へ写した変位listdef;
 mod 変位の写し直しdef;
 #[path = "シェイプキーの層の形/層の中のシェイプキーdef.rs"]
 mod 層の中のシェイプキーdef;
+#[path = "シェイプキーの層の形/強さを変える変位の和の事前計算def.rs"]
+mod 強さを変える変位の和の事前計算def;
 #[path = "シェイプキーの層の形/当て先の集計def.rs"]
 mod 当て先の集計def;
 #[path = "シェイプキーの層の形/控えた形ごとの写し直しmapdef.rs"]
@@ -46,6 +48,7 @@ pub(crate) use シェイプキーの強さの指定def::シェイプキーの強
 pub use シェイプキーの識別子def::シェイプキーの識別子;
 pub use シェイプキーの頂点を動かす事前計算def::シェイプキーの頂点を動かす事前計算;
 pub(crate) use 入力へ写した変位listdef::動かした変位Listの計算Error;
+pub(crate) use 強さを変える変位の和の事前計算def::強さを変える変位の和の事前計算;
 pub use 層の中のシェイプキーdef::層の中のシェイプキー;
 pub(crate) use 編集時の控えdef::編集時の控え;
 pub use 編集時の控えdef::編集時の控えの生成Error;
