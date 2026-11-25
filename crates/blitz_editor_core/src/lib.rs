@@ -124,12 +124,18 @@ mod 型を消したファイルの種類def;
 mod 塊のバイト列def;
 #[path = "塊の識別子def.rs"]
 mod 塊の識別子def;
+#[path = "塊の識別子の発行元def.rs"]
+mod 塊の識別子の発行元def;
+#[path = "塊の識別子の発行元の生成errordef.rs"]
+mod 塊の識別子の発行元の生成errordef;
 #[path = "壊れていたファイルの退避errordef.rs"]
 mod 壊れていたファイルの退避errordef;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
 #[path = "容れ物のreaderrordef.rs"]
 mod 容れ物のreaderrordef;
+#[path = "容れ物の固定の識別値def.rs"]
+mod 容れ物の固定の識別値def;
 #[path = "容れ物の見出しdef.rs"]
 mod 容れ物の見出しdef;
 #[path = "履歴の上限の件数def.rs"]
@@ -306,9 +312,12 @@ pub use 半径に対する距離の比def::半径に対する距離の比;
 pub use 型を消したファイルdef::型を消したファイル;
 pub use 塊のバイト列def::塊のバイト列;
 pub use 塊の識別子def::塊の識別子;
+pub use 塊の識別子の発行元def::塊の識別子の発行元;
+pub use 塊の識別子の発行元の生成errordef::塊の識別子の発行元の生成Error;
 pub use 壊れていたファイルの退避errordef::壊れていたファイルの退避Error;
 pub use 容れ物のreaderrordef::容れ物のreadError;
-pub use 容れ物の見出しdef::{容れ物の固定の識別値, 容れ物の見出し};
+pub use 容れ物の固定の識別値def::容れ物の固定の識別値;
+pub use 容れ物の見出しdef::容れ物の見出し;
 pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限の件数の生成Error};
 pub use 履歴の位置def::履歴の位置;
 pub use 履歴の大きさの上限def::履歴の大きさの上限;

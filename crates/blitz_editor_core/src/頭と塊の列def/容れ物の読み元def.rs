@@ -1,7 +1,9 @@
-//! 容れ物の読み方が読むバイトの並びの出どころ。メモリの上のバイト列と、読むために開いたファイルの2つであり、どちらも全体のバイト数を先に答え、求めたバイト数を新しく確保した配列へ読む。
-//! 読み方は、求めるバイト数が残りに収まると確かめてから読む。ファイルは全部を1つの配列へ読まず、求めたぶんずつ読む。
+//! 容れ物の読み手が読むバイトの並びの出どころ。メモリの上のバイト列と、読むために開いたファイルの2つである。どちらも、まだ読んでいない残りのバイト数を自分で答え、求めたバイト数が残りに収まるときだけ新しく確保した配列へ読む。読む位置の真実は読み元の中の1つだけである。
+//! 残りに足りないときは、失敗でなく「足りない」(`None`)を返す。ファイルは開いた時点の長さを全体とし、読む途中でファイルが短くなって終わりに当たったときも「足りない」にする。容れ物の読み手は、件の途中で足りなければその件を切れた件として捨て、前の件までを採る。
+//! メモリの読み元は入出力に失敗しないので、入出力の失敗の型を、値の無い型 `Infallible` にする。ファイルは全部を1つの配列へ読まず、求めたぶんずつ読む。
 //! 参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md`「判断4」の「読み方」。
 
+use std::convert::Infallible;
 use std::fs::File;
 use std::io::{BufReader, ErrorKind, Read};
 
@@ -10,61 +12,79 @@ const 読み込みの溜めのバイト数: usize = 1 << 20;
 
 // 容れ物のバイトの並びの出どころ。
 pub(super) trait 容れ物の読み元 {
-    // 読み始める前の全体のバイト数。
-    fn 全体のバイト数(&self) -> u64;
-    // 続きのバイト数ぶんを、新しく確保した配列へ読む。
-    fn try_読む(&mut self, バイト数: usize) -> std::io::Result<Vec<u8>>;
+    // 読み元を読めなかった入出力の失敗。
+    type 入出力Error;
+    // まだ読んでいない残りのバイト数。
+    fn 残りのバイト数(&self) -> u64;
+    // 続きのバイト数ぶんを、新しく確保した配列へ読む。残りに足りなければ、確保せずに無いを返す。
+    fn try_読む(&mut self, バイト数: usize) -> Result<Option<Vec<u8>>, Self::入出力Error>;
 }
 
 // メモリの上のバイト列の読み元。
 pub(super) struct メモリの読み元<'バイト列> {
-    バイト列: &'バイト列 [u8],
-    位置: usize,
+    残り: &'バイト列 [u8],
 }
 
 impl<'バイト列> メモリの読み元<'バイト列> {
     pub(super) fn fromバイト列(バイト列: &'バイト列 [u8]) -> Self {
-        Self { バイト列, 位置: 0 }
+        Self { 残り: バイト列 }
     }
 }
 
 impl 容れ物の読み元 for メモリの読み元<'_> {
-    fn 全体のバイト数(&self) -> u64 {
-        u64::try_from(self.バイト列.len()).unwrap_or(u64::MAX)
+    type 入出力Error = Infallible;
+
+    fn 残りのバイト数(&self) -> u64 {
+        u64::try_from(self.残り.len()).unwrap_or(u64::MAX)
     }
 
-    fn try_読む(&mut self, バイト数: usize) -> std::io::Result<Vec<u8>> {
-        let 終わり = self.位置.checked_add(バイト数).ok_or(ErrorKind::UnexpectedEof)?;
-        let 読んだ = self.バイト列.get(self.位置..終わり).ok_or(ErrorKind::UnexpectedEof)?;
-        self.位置 = 終わり;
-        Ok(読んだ.to_vec())
+    fn try_読む(&mut self, バイト数: usize) -> Result<Option<Vec<u8>>, Infallible> {
+        let Some((読んだ, 後の残り)) = self.残り.split_at_checked(バイト数) else {
+            return Ok(None);
+        };
+        self.残り = 後の残り;
+        Ok(Some(読んだ.to_vec()))
     }
 }
 
-// 読むために開いたファイルの読み元。全体のバイト数は開いた同じファイルの値である。
+// 読むために開いたファイルの読み元。残りは、開いた時点の長さから読んだバイト数を引いた数である。
 pub(super) struct ファイルの読み元 {
     溜め: BufReader<File>,
-    全体のバイト数: u64,
+    残り: u64,
 }
 
 impl ファイルの読み元 {
     pub(super) fn try_fromファイル(ファイル: File) -> std::io::Result<Self> {
-        let 全体のバイト数 = ファイル.metadata()?.len();
+        let 残り = ファイル.metadata()?.len();
         Ok(Self {
             溜め: BufReader::with_capacity(読み込みの溜めのバイト数, ファイル),
-            全体のバイト数,
+            残り,
         })
     }
 }
 
 impl 容れ物の読み元 for ファイルの読み元 {
-    fn 全体のバイト数(&self) -> u64 {
-        self.全体のバイト数
+    type 入出力Error = std::io::Error;
+
+    fn 残りのバイト数(&self) -> u64 {
+        self.残り
     }
 
-    fn try_読む(&mut self, バイト数: usize) -> std::io::Result<Vec<u8>> {
+    fn try_読む(&mut self, バイト数: usize) -> std::io::Result<Option<Vec<u8>>> {
+        let Some(後の残り) = u64::try_from(バイト数).ok().and_then(|バイト数| self.残り.checked_sub(バイト数)) else {
+            return Ok(None);
+        };
         let mut 読んだ = vec![0u8; バイト数];
-        self.溜め.read_exact(&mut 読んだ)?;
-        Ok(読んだ)
+        match self.溜め.read_exact(&mut 読んだ) {
+            Ok(()) => {
+                self.残り = 後の残り;
+                Ok(Some(読んだ))
+            }
+            Err(誤り) if 誤り.kind() == ErrorKind::UnexpectedEof => {
+                self.残り = 0; // 開いた後にファイルが短くなった。この後は何も読まない
+                Ok(None)
+            }
+            Err(誤り) => Err(誤り),
+        }
     }
 }
