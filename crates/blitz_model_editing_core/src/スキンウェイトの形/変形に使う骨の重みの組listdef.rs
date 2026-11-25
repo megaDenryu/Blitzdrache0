@@ -16,7 +16,7 @@ pub(crate) struct 変形に使う骨の重みの組List<鍵: Copy> {
 }
 
 impl<鍵: Copy> M不変Data for 変形に使う骨の重みの組List<鍵> {}
-impl<鍵: Copy> MValueObject for 変形に使う骨の重みの組List<鍵> {}
+impl<鍵: Copy + PartialEq> MValueObject for 変形に使う骨の重みの組List<鍵> {}
 
 impl<鍵: Copy + PartialEq> 変形に使う骨の重みの組List<鍵> {
     // 変形に使える骨の鍵と重みの組を、骨の識別子の順に受け取って作る。
