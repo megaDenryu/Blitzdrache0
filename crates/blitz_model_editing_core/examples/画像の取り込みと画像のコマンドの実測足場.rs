@@ -163,8 +163,8 @@ fn calc4096四方のpngのバイト列() -> Result<Vec<u8>, 実行の失敗> {
 fn calc頭だけ20000四方のpngのバイト列() -> Result<Vec<u8>, 実行の失敗> {
     let mut バイト列 = vec![0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A];
     let mut 頭 = Vec::new();
-    頭.extend_from_slice(&20000u32.to_be_bytes());
-    頭.extend_from_slice(&20000u32.to_be_bytes());
+    頭.extend_from_slice(&20_000_u32.to_be_bytes());
+    頭.extend_from_slice(&20_000_u32.to_be_bytes());
     頭.extend_from_slice(&[8, 6, 0, 0, 0]);
     pngへ塊を足す(&mut バイト列, *b"IHDR", &頭)?;
     pngへ塊を足す(&mut バイト列, *b"IDAT", &[0x78, 0x9C, 0x03, 0x00, 0x00, 0x00, 0x00, 0x01])?;
