@@ -6,7 +6,7 @@
 use blitz_engine::世界の境界箱;
 use blitz_render::重ね描きの頂点;
 
-use super::辺の線のlist::calc辺の線list;
+use super::辺の線のlist::{calc辺の線list, 強調する要素};
 use super::選んだ面の内側の線のlist::calc選んだ面の内側の線list;
 use super::選んだ頂点の十字の線list::calc選んだ頂点の十字の線list;
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
@@ -16,13 +16,22 @@ use crate::見せる位置つきのメッシュdef::見せる位置つきのメ�
 pub(super) fn calcモデルの線list(扱う形: &シーンビューで扱う形<'_>, 見せる位置: &見せる位置つきのメッシュ<'_>, 外接箱: Option<&世界の境界箱>) -> Vec<[重ね描きの頂点; 2]> {
     let 選択 = 扱う形.find選択の読み取り();
     let メッシュ = 扱う形.メッシュ();
-    let 辺 = 選択.and_then(|選択| 選択.find辺の番号set(メッシュ));
-    let 面 = 選択.and_then(|選択| 選択.find面の番号set(メッシュ));
-    let mut 線list = calc辺の線list(見せる位置, 辺.as_ref(), 面.as_ref());
-    線list.extend(calc選んだ面の内側の線list(見せる位置, 面.as_ref()));
-    if let Some(外接箱) = 外接箱 {
-        let 頂点 = 選択.into_iter().flat_map(|選択| 選択.iter選んだ頂点の番号(メッシュ));
-        線list.extend(calc選んだ頂点の十字の線list(見せる位置, 頂点, 外接箱));
+    let 強調 = 選択.map(|選択| {
+        if let Some(辺) = 選択.find辺の番号set(メッシュ) {
+            強調する要素::辺(辺)
+        } else if let Some(面) = 選択.find面の番号set(メッシュ) {
+            強調する要素::面(面)
+        } else {
+            強調する要素::頂点(選択.iter選んだ頂点の番号(メッシュ))
+        }
+    });
+    let mut 線list = calc辺の線list(見せる位置, 強調.as_ref());
+    match 強調 {
+        Some(強調する要素::面(面)) => 線list.extend(calc選んだ面の内側の線list(見せる位置, &面)),
+        Some(強調する要素::頂点(頂点)) => {
+            if let Some(外接箱) = 外接箱 { 線list.extend(calc選んだ頂点の十字の線list(見せる位置, 頂点, 外接箱)); }
+        }
+        Some(強調する要素::辺(_)) | None => {}
     }
     線list
 }

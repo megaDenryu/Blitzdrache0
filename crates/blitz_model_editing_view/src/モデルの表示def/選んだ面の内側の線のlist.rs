@@ -19,10 +19,7 @@ use crate::見せる位置つきのメッシュdef::見せる位置つきのメ�
 const 縁を面の中心へ寄せる割合: f32 = 0.3;
 
 /// 選んだ面の内側の線のlist。選択が面でなければ空である。
-pub(super) fn calc選んだ面の内側の線list(見せる位置: &見せる位置つきのメッシュ<'_>, 選択: Option<&BTreeSet<面の番号>>) -> Vec<[重ね描きの頂点; 2]> {
-    let Some(番号set) = 選択 else {
-        return Vec::new();
-    };
+pub(super) fn calc選んだ面の内側の線list(見せる位置: &見せる位置つきのメッシュ<'_>, 番号set: &BTreeSet<面の番号>) -> Vec<[重ね描きの頂点; 2]> {
     番号set.iter().flat_map(|番号| calc面の内側の線list(見せる位置, 見せる位置.メッシュ().面(*番号))).collect()
 }
 

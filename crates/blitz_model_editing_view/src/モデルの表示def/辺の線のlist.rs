@@ -13,10 +13,17 @@ use super::辺の端の番号の組::{calc面の縁の端の番号の組list, fr
 use crate::モデルの配置::toモデルのワールド位置;
 use crate::見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
 
+/// 線を描くときに強調する、同じ領域の要素の番号。
+pub(super) enum 強調する要素<頂点列> {
+    辺(BTreeSet<辺の番号>),
+    面(BTreeSet<面の番号>),
+    頂点(頂点列),
+}
+
 /// 辺の線のlist。選択が辺か面なら、選んだ辺と選んだ面の縁を成す辺を、強調する辺の線として後ろへ並べる。選択が頂点か無しなら、辺の色はどれも辺の線の色である。
-pub(super) fn calc辺の線list(見せる位置: &見せる位置つきのメッシュ<'_>, 辺: Option<&BTreeSet<辺の番号>>, 面: Option<&BTreeSet<面の番号>>) -> Vec<[重ね描きの頂点; 2]> {
+pub(super) fn calc辺の線list<頂点列>(見せる位置: &見せる位置つきのメッシュ<'_>, 選択: Option<&強調する要素<頂点列>>) -> Vec<[重ね描きの頂点; 2]> {
     let メッシュ = 見せる位置.メッシュ();
-    let 強調する辺set = calc強調する辺の端の番号の組set(メッシュ, 辺, 面);
+    let 強調する辺set = calc強調する辺の端の番号の組set(メッシュ, 選択);
     let (強調する辺list, 強調しない辺list): (Vec<&メッシュの辺>, Vec<&メッシュの辺>) = メッシュ.辺list().iter().partition(|辺| 強調する辺set.contains(&from辺(辺)));
     [(強調しない辺list, 辺の線の色), (強調する辺list, 選択の強調の色)]
         .into_iter()
@@ -25,12 +32,12 @@ pub(super) fn calc辺の線list(見せる位置: &見せる位置つきのメッ
 }
 
 // 強調する辺の、両端の頂点の番号の組。選んだ辺はその辺であり、選んだ面は縁を成す辺である。
-fn calc強調する辺の端の番号の組set(メッシュ: &位相つきのメッシュ, 辺: Option<&BTreeSet<辺の番号>>, 面: Option<&BTreeSet<面の番号>>) -> HashSet<辺の端の番号の組> {
-    辺.into_iter()
-        .flatten()
-        .map(|番号| from辺(メッシュ.辺(*番号)))
-        .chain(面.into_iter().flatten().flat_map(|番号| calc面の縁の端の番号の組list(メッシュ.面(*番号))))
-        .collect()
+fn calc強調する辺の端の番号の組set<頂点列>(メッシュ: &位相つきのメッシュ, 選択: Option<&強調する要素<頂点列>>) -> HashSet<辺の端の番号の組> {
+    match 選択 {
+        Some(強調する要素::辺(辺)) => 辺.iter().map(|番号| from辺(メッシュ.辺(*番号))).collect(),
+        Some(強調する要素::面(面)) => 面.iter().flat_map(|番号| calc面の縁の端の番号の組list(メッシュ.面(*番号))).collect(),
+        Some(強調する要素::頂点(_)) | None => HashSet::new(),
+    }
 }
 
 // 辺の両端の頂点の見せる位置を、モデルの配置で写した線1本。
