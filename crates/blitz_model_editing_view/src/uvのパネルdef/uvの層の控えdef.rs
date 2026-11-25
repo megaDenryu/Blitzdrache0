@@ -8,7 +8,7 @@ use blitz_editor_core::開いている編集ファイルの識別子と更新番
 use blitz_model_editing_core::{UVの位置, 層の計算の結果, 面の角のUV, 面の角の番号};
 use sengen_egui::図形;
 use std::collections::BTreeSet;
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 
 /// ファイルの更新番号と層で決まる、層の結果と描画用の点・線分と、島の列。
 #[derive(Debug)]
@@ -16,7 +16,7 @@ pub(super) struct UVの層の控え {
     ファイル: 開いている編集ファイルの識別子と更新番号,
     層: crate::選んだ層def::選んだ層,
     元の結果: 層の計算の結果,
-    uvlist: Vec<面の角のUV>, // 元の結果のメッシュの UV の属性と同じ中身
+    uvlist: Arc<[面の角のUV]>, // 元の結果のメッシュの UV の属性と同じ `Arc`(複製しない)
     線分list: Vec<UVの線分>,
     位置list: Vec<UVの位置>,
     島list: OnceLock<Vec<Vec<面の角の番号>>>,
@@ -41,7 +41,7 @@ impl UVの層の控え {
             ファイル: ファイル.識別子と更新番号(),
             層: 選び,
             元の結果: 結果.clone(),
-            uvlist: 層.to_uvlist(),
+            uvlist: Arc::clone(結果.メッシュ().属性map().共有しているuvlist()?),
             線分list: iter重なりを除いた線分(層.iter面の線分(), 数).collect(),
             位置list: iter重なりを除いた位置(層.iter_uvを置いた面の角().map(|角| 角.位置()), 数).collect(),
             島list: OnceLock::new(),

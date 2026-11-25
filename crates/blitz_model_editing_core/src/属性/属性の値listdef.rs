@@ -1,5 +1,7 @@
 //! 属性の値List: 領域の要素の並びと同じ長さの、値の列。
 
+use std::sync::Arc;
+
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{属性の名前, 属性の鍵, 属性の領域, 要素の領域, 面の角のUV, 頂点のスキンウェイト};
@@ -12,8 +14,8 @@ pub enum 属性の値List {
     真偽(Vec<bool>),
     /// 頂点ごとのスキンウェイト。名前がスキンウェイトの、頂点の領域の属性が使う。
     スキンウェイト(Vec<頂点のスキンウェイト>),
-    /// 面の角ごとの UV。名前が UV の、面の角の領域の属性が使う。
-    UV(Vec<面の角のUV>),
+    /// 面の角ごとの UV。名前が UV の、面の角の領域の属性が使う。`Arc` で持ち、UV のパネルの控えが複製せずに共有して読む。
+    UV(Arc<[面の角のUV]>),
 }
 
 impl M不変Data for 属性の値List {}
@@ -47,6 +49,14 @@ impl 属性の値List {
 
     /// UV の列を、面の角の並び順で参照する。値の種類が UV でなければ `None` を返す。
     pub fn uvlist(&self) -> Option<&[面の角のUV]> {
+        match self {
+            Self::UV(列) => Some(列),
+            Self::真偽(_) | Self::スキンウェイト(_) => None,
+        }
+    }
+
+    /// UV の列を、複製せずに共有して読むための `Arc` を借りて返す。値の種類が UV でなければ `None` を返す。
+    pub fn 共有しているuvlist(&self) -> Option<&Arc<[面の角のUV]>> {
         match self {
             Self::UV(列) => Some(列),
             Self::真偽(_) | Self::スキンウェイト(_) => None,

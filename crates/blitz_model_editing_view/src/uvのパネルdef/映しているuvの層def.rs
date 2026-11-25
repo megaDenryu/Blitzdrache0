@@ -31,11 +31,6 @@ impl<'開いているファイルの管理> 映しているUVの層<'開いて�
         Self { メッシュ, uvlist }
     }
 
-    /// 借りた UV の列の複製。控えが層の結果と組にして持つために使う。
-    pub(super) fn to_uvlist(&self) -> Vec<面の角のUV> {
-        self.uvlist.to_vec()
-    }
-
     /// 面の角の数。UV の列の長さである。未設定の面の角も数える。描く図形の数の見込みに使う。
     pub(crate) fn 面の角の数(&self) -> usize {
         self.uvlist.len()
