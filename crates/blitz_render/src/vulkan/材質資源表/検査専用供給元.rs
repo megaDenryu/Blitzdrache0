@@ -8,6 +8,7 @@
 use crate::error::レンダラーError;
 use crate::vulkan::texture::縮小段の有無;
 use crate::テクスチャ素材def::テクスチャ素材;
+use crate::編集する画像def::編集する画像の識別子;
 
 use super::generation_record::世代内材質レコード;
 use super::supplier::常駐テクスチャ供給元;
@@ -20,6 +21,11 @@ impl 常駐テクスチャ供給元 for 検査専用供給元 {
     type 世代付属資源 = ();
 
     fn try_常駐させる(&mut self, _素材: &テクスチャ素材, _縮小段の有無: 縮小段の有無) -> Result<(), レンダラーError> {
+        Ok(())
+    }
+
+    /// 宣言した画像が登録中かは、下書きの前に材質資源表が確かめる。ここは数だけを確かめる。
+    fn try_編集する画像を借りる(&mut self, _画像: 編集する画像の識別子) -> Result<(), レンダラーError> {
         Ok(())
     }
 

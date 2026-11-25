@@ -145,6 +145,8 @@ pub(crate) mod 遠方環境の資源;
 #[cfg(feature = "重ね描き")]
 #[path = "vulkan/重ね描き.rs"]
 pub(crate) mod 重ね描き;
+#[path = "vulkan/編集する画像.rs"]
+pub(crate) mod 編集する画像;
 #[path = "vulkan/重みの画像の書き換え.rs"]
 pub(crate) mod 重みの画像の書き換え;
 #[path = "vulkan/面ごとの絞り.rs"]

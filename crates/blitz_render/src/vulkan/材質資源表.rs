@@ -41,6 +41,8 @@ mod デバイス常駐供給元;
 mod フレーム保持状況;
 #[path = "材質資源表/世代の常駐枚数.rs"]
 mod 世代の常駐枚数;
+#[path = "材質資源表/世代の画像def.rs"]
+mod 世代の画像def;
 #[path = "材質資源表/大域材質id.rs"]
 pub(crate) mod 大域材質id;
 #[path = "材質資源表/材質gpu参照.rs"]

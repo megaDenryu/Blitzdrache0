@@ -14,6 +14,8 @@ mod draft;
 
 use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
 
+use crate::編集する画像def::編集する画像の識別子;
+
 use super::capacity::テクスチャ表レイアウト容量;
 use super::registration::材質登録簿;
 use super::テクスチャid::テクスチャID;
@@ -59,6 +61,11 @@ impl 材質の登録状態 {
     /// 名指した描画対象が毎フレーム書き換える地表の層の重みのテクスチャIDを、材質スロットの並び順に返す。
     pub(in crate::vulkan::材質資源表) fn 書き換える重みのテクスチャid一覧(&self, 対象: 描画束の中の対象) -> impl Iterator<Item = テクスチャID> + '_ {
         self.登録簿.書き換える重みのテクスチャid一覧(対象)
+    }
+
+    /// 保持中の材質が基本色として借りる編集する画像。重なりを含みうる。
+    pub(in crate::vulkan::材質資源表) fn 参照する編集する画像(&self) -> impl Iterator<Item = 編集する画像の識別子> + '_ {
+        self.登録簿.参照する編集する画像()
     }
 
     pub(in crate::vulkan::材質資源表) const fn 世代の作り直しが要るか(&self) -> bool {

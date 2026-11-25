@@ -38,6 +38,8 @@ mod 視点ごとの描画資源error;
 mod 重ね描きerror;
 #[path = "error/重みの画像の書き換え.rs"]
 mod 重みの画像の書き換え;
+#[path = "error/編集する画像の書き換え.rs"]
+mod 編集する画像の書き換え;
 #[path = "error/頂点の書き換え.rs"]
 mod 頂点の書き換え;
 
@@ -61,4 +63,5 @@ pub use 視点ごとの描画資源error::視点ごとの描画資源Error;
 #[cfg(feature = "重ね描き")]
 pub use 重ね描きerror::重ね描きError;
 pub use 重みの画像の書き換え::重みの画像の書き換えError;
+pub use 編集する画像の書き換え::編集する画像の書き換えError;
 pub use 頂点の書き換え::頂点の書き換えError;

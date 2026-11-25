@@ -5,7 +5,7 @@
 //! 突き合わせは中身の完全一致で行う。指紋の一致だけで同じ画像とみなすと、衝突した2枚が無言で入れ替わる。
 //! そのため`指紋別`は、同じ指紋に複数の中身が並ぶことを許す。
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
@@ -14,12 +14,14 @@ use crate::テクスチャ素材def::テクスチャ素材;
 use crate::vulkan::材質資源表::テクスチャid::テクスチャID;
 use crate::vulkan::材質資源表::大域材質id::大域材質ID;
 use crate::vulkan::材質資源表::画像id::画像ID;
+use crate::編集する画像def::編集する画像の識別子;
 
 pub(super) struct 安定IDの発番器 {
     次の材質番号: u64,
     次のテクスチャ番号: u64,
     次の画像番号: u64,
     指紋別: HashMap<u64, Vec<(テクスチャ素材, 画像ID)>>, // 画素の指紋から、画像の中身と発番済み画像IDの対応
+    編集する画像別: BTreeMap<編集する画像の識別子, 画像ID>, // 同じ編集する画像を借りる材質どうしで1つのスロットを共有するための対応
 }
 
 impl 安定IDの発番器 {
@@ -29,7 +31,18 @@ impl 安定IDの発番器 {
             次のテクスチャ番号: 0,
             次の画像番号: 0,
             指紋別: HashMap::new(),
+            編集する画像別: BTreeMap::new(),
         }
+    }
+
+    /// 同じ編集する画像には同じ画像IDを返す。編集する画像は中身が変わるため、画素の中身では突き合わせず、識別子で突き合わせる。
+    pub(super) fn 編集する画像の画像idを引き当てる(&mut self, 画像: 編集する画像の識別子) -> 画像ID {
+        if let Some(画像id) = self.編集する画像別.get(&画像) {
+            return *画像id;
+        }
+        let 画像id = self.重複を除かずに画像idを発番する();
+        self.編集する画像別.insert(画像, 画像id);
+        画像id
     }
 
     pub(super) fn 材質idを発番する(&mut self) -> 大域材質ID {

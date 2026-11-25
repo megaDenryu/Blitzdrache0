@@ -52,6 +52,8 @@ mod 描画の計測def;
 mod 描画先構成def;
 #[path = "renderer/描画対象の書き換えの受け取り.rs"]
 mod 描画対象の書き換えの受け取り;
+#[path = "renderer/編集する画像の受け取り.rs"]
+mod 編集する画像の受け取り;
 #[path = "renderer/描画束一覧def.rs"]
 pub(crate) mod 描画束一覧def;
 #[path = "renderer/描画段階資源def.rs"]
