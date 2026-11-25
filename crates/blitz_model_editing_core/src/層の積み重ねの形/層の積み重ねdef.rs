@@ -5,7 +5,7 @@ use std::collections::HashSet;
 use blitz_design::{MEntity, MValueObject, M不変Data};
 
 use super::{層の積み重ねの生成Error, 操作の層, 操作の層の添字};
-use crate::{元の形の層, 層の識別子, 箱の寸法};
+use crate::{位相つきのメッシュ, 元の形の層, 層の識別子, 箱の寸法};
 
 /// 層の積み重ねとは、元の形の層1つと、その上に順に当てる操作の層の列と、次に発行する層の識別子を持つ、形の正本のことである。
 /// 表示するメッシュは、この積み重ねを下から順に計算した結果であり、積み重ねの一部でない。作る手段は、値を確かめて作る `try_from元の形の層と操作の層listと次に発行する層の識別子` と、不変条件を満たす既定値(`Default`)だけである。
@@ -84,6 +84,21 @@ impl 層の積み重ね {
             None => Some(元の形の層::識別子),
             Some(下の添字) => self.操作の層list.get(下の添字).map(|下の層| *下の層.識別子()),
         }
+    }
+
+    // 操作の層ごとに、控えた形を持つ層の控えの識別子の実体を、その層の入力のメッシュの同じ値の識別子の実体へ揃えた積み重ね。保存の形から読んだ直後に1回使う。
+    // 入力の列は一番下の操作の層から順に並べたものであり、入力が無い(列が尽きたか None の)層はそのまま残す。層の識別子と並びを変えないので、不変条件を確かめ直さない。
+    #[must_use]
+    pub(crate) fn with控えの識別子の実体を入力へ揃えた<'a>(self, 入力のメッシュlist: impl IntoIterator<Item = Option<&'a 位相つきのメッシュ>>) -> Self {
+        let mut 入力のメッシュlist = 入力のメッシュlist.into_iter();
+        let mut 揃えたlist = Vec::with_capacity(self.操作の層list.len());
+        for 層 in self.操作の層list {
+            揃えたlist.push(match 入力のメッシュlist.next().flatten() {
+                Some(入力) => 層.with控えの識別子の実体を入力へ揃えた(入力),
+                None => 層,
+            });
+        }
+        Self { 操作の層list: 揃えたlist, ..self }
     }
 
     // 積み重ねを使い切って、元の形の層と操作の層の列を取り出す。書き換え後に、不変条件を確かめながら作り直すための材料にする。
