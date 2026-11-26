@@ -44,7 +44,7 @@ impl 読んだ件 {
             let 塊 = 新しい塊map.get(&識別子).or_else(|| 前の件の塊map.get(&識別子)).ok_or(件のreadError::内容破損)?;
             塊list.push(塊.clone());
         }
-        let 書き込み済み情報 = 候補.try_to書き込み済み情報()?;
+        let 書き込み済み情報 = 候補.try_to書き込み済み情報(読み元.最終更新時刻())?;
         Ok(容れ物の読み込み結果::from頭と塊の列と書き込み済み情報(頭と塊の列::from頭と塊list(頭, 塊list), 書き込み済み情報))
     }
 }

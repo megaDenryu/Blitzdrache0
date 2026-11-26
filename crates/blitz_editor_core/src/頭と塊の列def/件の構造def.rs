@@ -7,6 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use super::バイト数をu64へ変換する;
 use super::ファイル内の範囲def::ファイル内の範囲;
 use super::件のreaderrordef::件のreadError;
+use super::件の範囲と頭def::件の範囲と頭;
 use super::件の頭def::件の頭;
 use super::塊の表の組def::塊の表の組;
 use super::容れ物の読み元def::容れ物の読み元;
@@ -15,6 +16,7 @@ use crate::塊の識別子;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct 件の構造 {
     頭: 件の頭,
+    件の範囲: ファイル内の範囲, // 件の頭の先頭から本体の終わりまで
     本体の範囲: ファイル内の範囲,
     新しい塊の数: u32,
 }
@@ -36,6 +38,7 @@ impl 件の構造 {
         let ファイル内の範囲 = 読み元.全体の範囲();
         let 本体の先頭 = ファイル内の範囲.calc範囲内の終了位置(先頭, バイト数をu64へ変換する(件の頭::バイト数)).ok_or(件のreadError::内容破損)?;
         let 本体の範囲 = ファイル内の範囲.部分範囲を切り出す(本体の先頭, 頭.本体の長さ()).ok_or(件のreadError::内容破損)?;
+        let 件の範囲 = ファイル内の範囲::from先頭と終わり(先頭, 本体の範囲.終わり()).ok_or(件のreadError::内容破損)?;
         let 新しい塊の数 = 残り.first_chunk::<4>().copied().map(u32::from_le_bytes).ok_or(件のreadError::内容破損)?;
         let 表の先頭 = 本体の範囲.calc範囲内の終了位置(本体の先頭, 4).ok_or(件のreadError::内容破損)?;
         let 表の長さ = u64::from(新しい塊の数) * バイト数をu64へ変換する(塊の表の組::バイト数);
@@ -63,13 +66,18 @@ impl 件の構造 {
             return Err(件のreadError::内容破損);
         }
         Ok(件の構造と塊の範囲 {
-            構造: Self { 頭, 本体の範囲, 新しい塊の数 },
+            構造: Self { 頭, 件の範囲, 本体の範囲, 新しい塊の数 },
             塊の範囲map,
         })
     }
 
     pub(super) fn 頭(&self) -> 件の頭 {
         self.頭
+    }
+
+    // この件の範囲と頭。この件がファイルの最後に採った件なら、足す前の確かめのために覚える。
+    pub(super) fn to範囲と頭(&self) -> 件の範囲と頭 {
+        件の範囲と頭::from範囲と頭(self.件の範囲, self.頭)
     }
 
     pub(super) fn 本体の範囲(&self) -> ファイル内の範囲 {

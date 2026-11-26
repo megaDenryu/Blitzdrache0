@@ -94,6 +94,8 @@ mod 保存の形のバージョンの確認errordef;
 mod 保存の材料def;
 #[path = "保存先def.rs"]
 mod 保存先def;
+#[path = "保存先から読んだファイルdef.rs"]
+mod 保存先から読んだファイルdef;
 #[path = "保存先と保存した時点def.rs"]
 mod 保存先と保存した時点def;
 #[path = "保存先にあるファイルの扱いdef.rs"]
@@ -138,6 +140,8 @@ mod 壊れていたファイルの退避errordef;
 mod 実体の表記def;
 #[path = "容れ物のreaderrordef.rs"]
 mod 容れ物のreaderrordef;
+#[path = "容れ物のファイルの確認errordef.rs"]
+mod 容れ物のファイルの確認errordef;
 #[path = "容れ物の固定の識別値def.rs"]
 mod 容れ物の固定の識別値def;
 #[path = "容れ物の書き込み済み情報def.rs"]

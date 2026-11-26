@@ -3,6 +3,7 @@
 use std::convert::Infallible;
 use std::fs::File;
 use std::io::{ErrorKind, Read, Seek, SeekFrom};
+use std::time::SystemTime;
 
 use super::バイト数をu64へ変換する;
 use super::ファイル内の範囲def::ファイル内の範囲;
@@ -12,6 +13,11 @@ pub(super) trait 容れ物の読み元 {
     const バッファを使うか: bool = false;
 
     fn 長さ(&self) -> u64;
+
+    // 読み元のファイルの最終更新時刻。メモリ上のバイト列は持たず、ファイルでも取れなければ持たない。
+    fn 最終更新時刻(&self) -> Option<SystemTime> {
+        None
+    }
 
     fn 全体の範囲(&self) -> ファイル内の範囲 {
         ファイル内の範囲::fromファイルの長さ(self.長さ())
@@ -69,14 +75,19 @@ impl 容れ物の読み元 for メモリの読み元<'_> {
 pub(super) struct ファイルの読み元 {
     ファイル: File,
     長さ: u64,
+    最終更新時刻: Option<SystemTime>,
     読み込み位置: Option<u64>,
 }
 
 impl ファイルの読み元 {
+    // 長さと最終更新時刻は、開いた口の同じ問い合わせから取る。
     pub(super) fn try_fromファイル(ファイル: File) -> std::io::Result<Self> {
-        let 長さ = ファイル.metadata()?.len();
+        let 属性 = ファイル.metadata()?;
         Ok(Self {
-            ファイル, 長さ, 読み込み位置: None
+            ファイル,
+            長さ: 属性.len(),
+            最終更新時刻: 属性.modified().ok(),
+            読み込み位置: None,
         })
     }
 }
@@ -87,6 +98,10 @@ impl 容れ物の読み元 for ファイルの読み元 {
 
     fn 長さ(&self) -> u64 {
         self.長さ
+    }
+
+    fn 最終更新時刻(&self) -> Option<SystemTime> {
+        self.最終更新時刻
     }
 
     fn try_read指定位置のバイト列(&mut self, 位置: u64, 書き込み先: &mut [u8]) -> Result<(), 件のreadError<Self::入出力Error>> {

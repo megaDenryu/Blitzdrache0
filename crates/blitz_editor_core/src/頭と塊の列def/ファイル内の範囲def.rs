@@ -21,6 +21,14 @@ impl ファイル内の範囲 {
         Self { 先頭: 0, 終わり: ファイルの長さ }
     }
 
+    // 先頭から長さだけ続く範囲。終わりの位置が u64 に収まらなければ u64 の上限で止める。
+    pub(super) fn from先頭と長さ(先頭: u64, 長さ: u64) -> Self {
+        Self {
+            先頭,
+            終わり: 先頭.saturating_add(長さ),
+        }
+    }
+
     pub(super) fn with先頭から指定した長さまでの範囲(self, 長さ: u64) -> Self {
         Self {
             先頭: self.先頭,

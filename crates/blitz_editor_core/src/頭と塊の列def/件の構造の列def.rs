@@ -1,6 +1,7 @@
 //! 構造が成り立った件を保持し、末尾側から採用候補にする。候補の本体にある塊と、それより前にある塊の位置は、共通の表で調べる。
 
 use std::collections::{HashMap, TryReserveError};
+use std::time::SystemTime;
 
 use super::ファイル内の範囲def::ファイル内の範囲;
 use super::件のreaderrordef::件のreadError;
@@ -61,8 +62,9 @@ impl 件の候補<'_> {
         (範囲.終わり() <= self.構造.本体の範囲().先頭()).then_some(塊の位置::from識別子と範囲(識別子, 範囲))
     }
 
-    pub(super) fn try_to書き込み済み情報(&self) -> Result<容れ物の書き込み済み情報, TryReserveError> {
+    // この件を最後に採った件とする、容れ物の書き込み済み情報。最終更新時刻は、読んだファイルの開いた口から取った値である。
+    pub(super) fn try_to書き込み済み情報(&self, 最終更新時刻: Option<SystemTime>) -> Result<容れ物の書き込み済み情報, TryReserveError> {
         let 終わり = self.構造.本体の範囲().終わり();
-        容れ物の書き込み済み情報::try_from読んだ識別子とファイルの大きさ(self.件の構造の列.iter終わりまでの識別子(終わり), 終わり)
+        容れ物の書き込み済み情報::try_from読んだ識別子と最後の件(self.件の構造の列.iter終わりまでの識別子(終わり), self.構造.to範囲と頭(), 最終更新時刻)
     }
 }
