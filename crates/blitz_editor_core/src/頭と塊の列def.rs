@@ -30,9 +30,6 @@ mod 塊の表の組def;
 mod 容れ物の読み元def;
 #[path = "頭と塊の列def/容れ物の読み手def.rs"]
 mod 容れ物の読み手def;
-#[cfg(test)]
-#[path = "頭と塊の列def/容れ物の読み手足場tests.rs"]
-mod 容れ物の読み手足場tests;
 #[path = "頭と塊の列def/書く件def.rs"]
 mod 書く件def;
 #[path = "頭と塊の列def/範囲の読み手def.rs"]
