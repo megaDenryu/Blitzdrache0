@@ -8,7 +8,7 @@ use crate::{属性の名前, 属性の鍵, 属性の領域, 要素の領域, 面
 
 /// 属性の値Listとは、ある領域の要素の列と同じ長さの、要素ごとの値の列のことである。長さがその領域の要素の数に等しいことは、メッシュの不変条件である。
 /// 値の種類は、真偽とスキンウェイトと UV と面の材質である。スキンウェイトと UV は実数を含むので、この型は `Eq` を持たない。
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub enum 属性の値List {
     /// 要素ごとの真偽。選択とグループが使う。
     真偽(Vec<bool>),
@@ -18,6 +18,19 @@ pub enum 属性の値List {
     UV(Arc<面の角のUVList>),
     /// 面ごとの材質。名前が材質の、面の領域の属性が使う。`Arc` で持ち、メッシュを複製するときに列をコピーしない。
     材質(Arc<面の材質List>),
+}
+
+// `Arc` で持つ枝(スキンウェイト・UV・材質)は、同じ `Arc` なら中身を比べない(メッシュの複製が共有した列どうしを比べるとき、列の長さに比例する比べを避けるため)。`スキンウェイトの控えdef.rs` の比べと同じ形である。
+impl PartialEq for 属性の値List {
+    fn eq(&self, 他: &Self) -> bool {
+        match (self, 他) {
+            (Self::真偽(列), Self::真偽(他の列)) => 列 == 他の列,
+            (Self::スキンウェイト(列), Self::スキンウェイト(他の列)) => Arc::ptr_eq(列, 他の列) || 列 == 他の列,
+            (Self::UV(列), Self::UV(他の列)) => Arc::ptr_eq(列, 他の列) || 列 == 他の列,
+            (Self::材質(列), Self::材質(他の列)) => Arc::ptr_eq(列, 他の列) || 列 == 他の列,
+            (Self::真偽(_) | Self::スキンウェイト(_) | Self::UV(_) | Self::材質(_), _) => false,
+        }
+    }
 }
 
 impl M不変Data for 属性の値List {}
@@ -48,7 +61,7 @@ impl 属性の値List {
     }
 
     /// スキンウェイトの列を、複製せずに共有するための `Arc` を借りて返す。値の種類がスキンウェイトでなければ `None` を返す。
-    pub fn 共有しているスキンウェイトlist(&self) -> Option<&Arc<頂点のスキンウェイトList>> {
+    pub(crate) fn 共有しているスキンウェイトlist(&self) -> Option<&Arc<頂点のスキンウェイトList>> {
         match self {
             Self::スキンウェイト(列) => Some(列),
             Self::真偽(_) | Self::UV(_) | Self::材質(_) => None,
