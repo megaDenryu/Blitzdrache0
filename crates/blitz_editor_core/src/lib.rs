@@ -226,6 +226,8 @@ mod 種類付き開いているファイルdef;
 mod 組んだ保存の内容def;
 #[path = "編集できるファイルdef.rs"]
 mod 編集できるファイルdef;
+#[path = "編集ファイルと末尾へ足せる保存先def.rs"]
+mod 編集ファイルと末尾へ足せる保存先def;
 #[path = "編集ファイルの更新番号def.rs"]
 mod 編集ファイルの更新番号def;
 #[path = "編集ファイルを開くerrordef.rs"]
