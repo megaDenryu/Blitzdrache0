@@ -8,6 +8,7 @@ use std::hint::black_box;
 use std::sync::Arc;
 use std::time::Instant;
 
+use blitz_design::MEntity;
 use blitz_editor_core::{保存先, 履歴の上限の件数, 開いている編集ファイル, 開いている編集ファイルの識別子の発行元};
 use blitz_engine::メッシュプリミティブ;
 use blitz_math::{ローカル, メートル, 位置, 変位};
