@@ -5,7 +5,7 @@ use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 use crate::{層の識別子, 面の材質};
 
-/// モデルの材質の層Commandとは、材質の層の割り当てを変える1回の操作を、選んだ面へ材質を割り当てるで表したもののことである。
+/// モデルの材質の層Commandとは、材質の層の割り当てを変える1回の操作を、`選んだ面へ材質を割り当てる` で表したもののことである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum モデルの材質の層Command {
     /// 材質の層の入力で選ばれた面(選択の属性が真の面)へ、材質を割り当てる。
