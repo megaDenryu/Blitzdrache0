@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いているファイルの管理;
-use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの新しい値と求める操作};
+use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 use blitz_model_editing_core::モデルCommand;
 
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
@@ -44,13 +44,7 @@ impl 箱の操作の押下 {
         let 扱う形 = シーンビューで扱う形::find確定形(開いているファイルの管理, &扱う形を決める材料::from_uvを読まないパネルと編集モード(パネル, None));
         match self.種類.try_calc箱へ足す操作(パネル.下書き().値(self.種類), 扱う形.as_ref().map(箱の操作の対象::from形).as_ref()) {
             Ok(操作) => ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::箱へ操作を足す { 箱: self.箱.層(), 操作 }),
-            Err(理由) => ファイルを映すパネルの新しい値と求める操作::from新しい値と操作1つ(
-                パネル.clone(),
-                ファイルを映すパネルが求める操作::入力の拒否 {
-                    できなかったこと: format!("{}こと", self.種類.ボタンの文字()),
-                    理由: 理由.to_string(),
-                },
-            ),
+            Err(理由) => ファイルを映すパネルの新しい値と求める操作::from新しい値と入力の拒否(パネル.clone(), &format!("{}こと", self.種類.ボタンの文字()), 理由),
         }
     }
 }
