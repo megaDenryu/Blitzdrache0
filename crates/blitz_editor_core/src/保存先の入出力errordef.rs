@@ -19,12 +19,12 @@ impl MValueObject for 保存先の入出力Error {}
 
 impl 保存先の入出力Error {
     // 保存先を読み書きした入出力の失敗から作る。保存先のメソッドだけが呼ぶ。
-    pub(crate) fn new(向き: 入出力の向き, 保存先: 保存先, 誤り: &std::io::Error) -> Self {
+    pub(crate) fn new(向き: 入出力の向き, 保存先: 保存先, エラー: &std::io::Error) -> Self {
         Self {
             向き,
             保存先,
-            種類: 誤り.kind(),
-            説明: 誤り.to_string(),
+            種類: エラー.kind(),
+            説明: エラー.to_string(),
         }
     }
 
