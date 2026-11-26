@@ -65,8 +65,8 @@ impl 絶対ファイルパス {
     }
 
     /// このファイルを指定した場所へ移す。指定先にファイルがあれば置き換える。
-    pub fn try_名前を替える(&self, 替えた後: &絶対ファイルパス) -> std::io::Result<()> {
-        std::fs::rename(&self.0, &替えた後.0)
+    pub fn try_別の場所へ移す(&self, 移し先: &絶対ファイルパス) -> std::io::Result<()> {
+        std::fs::rename(&self.0, &移し先.0)
     }
 
     /// このファイルを消す。
