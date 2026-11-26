@@ -144,6 +144,8 @@ mod 容れ物のreaderrordef;
 mod 容れ物の固定の識別値def;
 #[path = "容れ物の見出しdef.rs"]
 mod 容れ物の見出しdef;
+#[path = "容れ物の読み込み結果def.rs"]
+mod 容れ物の読み込み結果def;
 #[path = "履歴の上限の件数def.rs"]
 mod 履歴の上限の件数def;
 #[path = "履歴の位置def.rs"]
@@ -252,8 +254,6 @@ mod 読み書きする保存の形のバージョンdef;
 mod 読めなかった理由kinddef;
 #[path = "読めなかった理由の判定def.rs"]
 mod 読めなかった理由の判定def;
-#[path = "容れ物の読み込み結果def.rs"]
-mod 容れ物の読み込み結果def;
 #[path = "識別子の付いた塊def.rs"]
 mod 識別子の付いた塊def;
 #[path = "適用したコマンドlistdef.rs"]
@@ -329,6 +329,7 @@ pub use 容れ物に書いた塊def::容れ物に書いた塊;
 pub use 容れ物のreaderrordef::容れ物のreadError;
 pub use 容れ物の固定の識別値def::容れ物の固定の識別値;
 pub use 容れ物の見出しdef::容れ物の見出し;
+pub use 容れ物の読み込み結果def::容れ物の読み込み結果;
 pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限の件数の生成Error};
 pub use 履歴の位置def::履歴の位置;
 pub use 履歴の大きさの上限def::履歴の大きさの上限;
@@ -374,7 +375,6 @@ pub use 自動保存の組み方def::自動保存の組み方;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
 pub use 読めなかった理由kinddef::読めなかった理由Kind;
 pub use 読めなかった理由の判定def::読めなかった理由の判定;
-pub use 容れ物の読み込み結果def::容れ物の読み込み結果;
 pub use 識別子の付いた塊def::識別子の付いた塊;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;

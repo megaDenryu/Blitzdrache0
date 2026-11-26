@@ -27,8 +27,7 @@ impl<読み元の型: 容れ物の読み元> 容れ物の読み手<読み元の�
         self.check見出し(見出し)?;
         let 件list = self.try_read件の構造()?;
         for 候補 in 件list.iter候補() {
-            let 結果 = 件の本体の読み手::try_read件の本体(&mut self.読み元, &候補)
-                .and_then(|読んだ件| 読んだ件.try_read容れ物の読み込み結果(&mut self.読み元, &候補));
+            let 結果 = 件の本体の読み手::try_read件の本体(&mut self.読み元, &候補).and_then(|読んだ件| 読んだ件.try_read容れ物の読み込み結果(&mut self.読み元, &候補));
             match 結果 {
                 Ok(容れ物) => return Ok(容れ物),
                 Err(件の読み込みの中断::内容不備) => {}

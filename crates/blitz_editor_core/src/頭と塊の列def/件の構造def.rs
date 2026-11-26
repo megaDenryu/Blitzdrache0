@@ -23,9 +23,7 @@ impl MValueObject for 件の構造 {}
 
 impl 件の構造 {
     pub(super) fn try_read<読み元の型: 容れ物の読み元>(
-        読み元: &mut 読み元の型,
-        先頭: u64,
-        前の件の塊の範囲map: &mut HashMap<塊の識別子, ファイル内の範囲>,
+        読み元: &mut 読み元の型, 先頭: u64, 前の件の塊の範囲map: &mut HashMap<塊の識別子, ファイル内の範囲>
     ) -> Result<Self, 件の読み込みの中断<読み元の型::入出力Error>> {
         let 件の頭と新しい塊の数のバイト列 = 読み元.try_read固定バイト列::<{ 件の頭::バイト数 + 4 }>(先頭)?;
         let (頭のバイト列, 残り) = 件の頭と新しい塊の数のバイト列.split_first_chunk::<{ 件の頭::バイト数 }>().ok_or(件の読み込みの中断::内容不備)?;

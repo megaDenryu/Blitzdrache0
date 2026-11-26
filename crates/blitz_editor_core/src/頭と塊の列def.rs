@@ -31,12 +31,12 @@ mod 容れ物の読み手def;
 #[cfg(test)]
 #[path = "頭と塊の列def/容れ物の読み手足場tests.rs"]
 mod 容れ物の読み手足場tests;
+#[path = "頭と塊の列def/書く件def.rs"]
+mod 書く件def;
 #[path = "頭と塊の列def/範囲の読み手def.rs"]
 mod 範囲の読み手def;
 #[path = "頭と塊の列def/読んだ件def.rs"]
 mod 読んだ件def;
-#[path = "頭と塊の列def/書く件def.rs"]
-mod 書く件def;
 
 use blitz_design::{MValueObject, M不変Data};
 

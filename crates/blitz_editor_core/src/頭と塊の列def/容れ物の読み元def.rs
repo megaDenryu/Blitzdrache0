@@ -83,7 +83,9 @@ pub(super) struct ファイルの読み元 {
 impl ファイルの読み元 {
     pub(super) fn try_fromファイル(ファイル: File) -> std::io::Result<Self> {
         let 長さ = ファイル.metadata()?.len();
-        Ok(Self { ファイル, 長さ, 読み込み位置: None })
+        Ok(Self {
+            ファイル, 長さ, 読み込み位置: None
+        })
     }
 }
 
