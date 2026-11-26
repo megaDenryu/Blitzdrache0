@@ -4,13 +4,12 @@
 
 use std::collections::HashSet;
 
-use blitz_model_editing_core::{メッシュの辺, 位相つきのメッシュ};
+use blitz_model_editing_core::{メッシュの辺, 位相つきのメッシュ, 選んだ要素の番号};
 use blitz_render::{重ね描きの色, 重ね描きの頂点};
 
 use super::モデルの色::{辺の線の色, 選択の強調の色};
 use super::線の頂点::to線の頂点;
 use super::辺の端の番号の組::{calc面の縁の端の番号の組list, from辺, 辺の端の番号の組};
-use crate::シーンビューで扱う形def::選んだ要素の番号;
 use crate::モデルの配置::toモデルのワールド位置;
 use crate::見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
 
