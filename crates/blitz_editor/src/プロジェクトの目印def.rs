@@ -4,8 +4,8 @@
 mod プロジェクトの目印のパスの宣言;
 #[path = "プロジェクトの目印def/目印の保存の形def.rs"]
 mod 目印の保存の形def;
-#[path = "プロジェクトの目印def/目印の読み書きの誤りdef.rs"]
-mod 目印の読み書きの誤りdef;
+#[path = "プロジェクトの目印def/目印の読み書きerrordef.rs"]
+mod 目印の読み書きerrordef;
 #[path = "プロジェクトの目印def/目印の識別子の振り直しwriteerrordef.rs"]
 mod 目印の識別子の振り直しwriteerrordef;
 #[path = "プロジェクトの目印def/目印の識別子を振り直す.rs"]
@@ -20,7 +20,7 @@ pub(crate) use blitz_editor_core::{プロジェクトの名前, プロジェク�
 use blitz_editor_core::{プロジェクトの見分け, プロジェクトの識別子, 絶対ディレクトリパス};
 use プロジェクトの目印のパスの宣言::プロジェクトの目印のパス;
 use 目印の保存の形def::目印の保存の形;
-pub(crate) use 目印の読み書きの誤りdef::{目印のreadError, 目印のwriteError};
+pub(crate) use 目印の読み書きerrordef::{目印のreadError, 目印のwriteError};
 pub(crate) use 目印の識別子の振り直しwriteerrordef::目印の識別子の振り直しwriteError;
 
 /// プロジェクトの目印とは、目印のファイルの場所を持ち、その目印を読む・新しく書く・識別子を替えて書く口を持つ値のことである。目印のファイルは、プロジェクトフォルダーの直下にあり、プロジェクトの名前と、プロジェクトを見分ける識別子を保存する。

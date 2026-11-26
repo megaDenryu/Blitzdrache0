@@ -59,7 +59,7 @@ impl 登録した順の編集の道具List {
         self.道具list.get_mut(位置)
     }
 
-    /// 登録した順の道具を、書き換えながら順に取り出す。
+    /// 登録した順の道具を、書き換え可能な参照で順に取り出す。
     pub(super) fn iter道具mut(&mut self) -> impl Iterator<Item = &mut 種類で分けた編集の道具> {
         self.道具list.iter_mut()
     }
