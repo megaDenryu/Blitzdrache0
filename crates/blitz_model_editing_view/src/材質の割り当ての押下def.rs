@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::{モデルCommand, 材質の識別子, 面の材質};
+use blitz_model_editing_core::{モデルCommand, モデルの材質の層Command, 材質の識別子, 面の材質};
 
 use crate::形の層の一覧のパネル;
 use crate::映しているファイルdef::映しているファイル;
@@ -44,9 +44,9 @@ impl 材質の割り当ての押下 {
         };
         ファイル.calcコマンドを当てる新しい値と求める操作(
             パネル.clone(),
-            モデルCommand::選んだ面へ材質を割り当てる {
+            モデルCommand::材質の層(モデルの材質の層Command::選んだ面へ材質を割り当てる {
                 層: self.層.層(), 割り当て: self.割り当て
-            },
+            }),
         )
     }
 }

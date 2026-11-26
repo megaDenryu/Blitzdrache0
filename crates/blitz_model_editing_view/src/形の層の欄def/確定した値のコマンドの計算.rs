@@ -4,7 +4,7 @@
 
 use blitz_design::MEntity;
 use blitz_editor_core::欄の値;
-use blitz_model_editing_core::{モデルCommand, 元の形の層, 単独の操作, 操作の層の中身};
+use blitz_model_editing_core::{モデルCommand, モデルのシェイプキーCommand, 元の形の層, 単独の操作, 操作の層の中身};
 
 use super::形の層の欄;
 use crate::映しているファイルdef::映しているファイル;
@@ -21,9 +21,9 @@ impl 形の層の欄 {
                     return Ok(None);
                 };
                 let 新しい強さ = try_toシェイプキーの強さ(新しい値)?;
-                Ok((新しい強さ != シェイプキー.強さ()).then_some(モデルCommand::シェイプキーの強さを変える {
+                Ok((新しい強さ != シェイプキー.強さ()).then_some(モデルCommand::シェイプキー(モデルのシェイプキーCommand::シェイプキーの強さを変える {
                     シェイプキー: *欄, 強さ: 新しい強さ
-                }))
+                })))
             }
             Self::箱(項目) => {
                 let 元の形の層::箱(寸法) = ファイル.積み重ね().元の形の層();

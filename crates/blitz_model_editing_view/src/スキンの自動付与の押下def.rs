@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::モデルCommand;
+use blitz_model_editing_core::{モデルCommand, モデルのスキンウェイトCommand};
 
 use crate::形の層の一覧のパネル;
 use crate::映しているファイルdef::映しているファイル;
@@ -32,6 +32,6 @@ impl スキンの自動付与の押下 {
         let Some(ファイル) = ファイル.filter(|ファイル| self.層.映しているファイルで有効か(ファイル) && ファイル.スキンの層か(self.層.層())) else {
             return ファイルを映すパネルの新しい値と求める操作::from新しい値(パネル.clone());
         };
-        ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::スキンウェイトを自動で付ける { 層: self.層.層() })
+        ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::スキンウェイト(モデルのスキンウェイトCommand::スキンウェイトを自動で付ける { 層: self.層.層() }))
     }
 }

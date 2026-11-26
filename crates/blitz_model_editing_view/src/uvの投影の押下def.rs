@@ -3,7 +3,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::モデルCommand;
+use blitz_model_editing_core::{モデルCommand, モデルのUVCommand};
 
 use crate::形の層の一覧のパネル;
 use crate::映しているファイルdef::映しているファイル;
@@ -31,6 +31,6 @@ impl UVの投影の押下 {
         let Some(ファイル) = ファイル.filter(|ファイル| self.層.映しているファイルで有効か(ファイル) && ファイル.find_uvの層(self.層.層()).is_some()) else {
             return ファイルを映すパネルの新しい値と求める操作::from新しい値(パネル.clone());
         };
-        ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::UVを投影する { 層: self.層.層() })
+        ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::UV(モデルのUVCommand::UVを投影する { 層: self.層.層() }))
     }
 }

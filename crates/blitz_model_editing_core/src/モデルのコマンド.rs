@@ -12,14 +12,22 @@ mod シェイプキーのコマンドの確認errordef;
 mod スキンウェイトのコマンドの確認errordef;
 #[path = "モデルのコマンド/モデルcommanddef.rs"]
 mod モデルcommanddef;
+#[path = "モデルのコマンド/モデルのuvcommanddef.rs"]
+mod モデルのuvcommanddef;
 #[path = "モデルのコマンド/モデルのコマンドの確認errordef.rs"]
 mod モデルのコマンドの確認errordef;
+#[path = "モデルのコマンド/モデルのシェイプキーcommanddef.rs"]
+mod モデルのシェイプキーcommanddef;
+#[path = "モデルのコマンド/モデルのスキンウェイトcommanddef.rs"]
+mod モデルのスキンウェイトcommanddef;
 #[path = "モデルのコマンド/モデルの書き換えdef.rs"]
 mod モデルの書き換えdef;
 #[path = "モデルのコマンド/モデルの材質commanddef.rs"]
 mod モデルの材質commanddef;
 #[path = "モデルのコマンド/モデルの材質のコマンドの確認errordef.rs"]
 mod モデルの材質のコマンドの確認errordef;
+#[path = "モデルのコマンド/モデルの材質の層commanddef.rs"]
+mod モデルの材質の層commanddef;
 #[path = "モデルのコマンド/モデルの画像commanddef.rs"]
 mod モデルの画像commanddef;
 #[path = "モデルのコマンド/モデルの画像のコマンドの確認errordef.rs"]
@@ -38,9 +46,13 @@ mod 積み重ねの書き換えdef;
 mod 箱の操作の書き換えdef;
 
 pub use モデルcommanddef::モデルCommand;
+pub use モデルのuvcommanddef::モデルのUVCommand;
 pub use モデルのコマンドの確認errordef::モデルのコマンドの確認Error;
+pub use モデルのシェイプキーcommanddef::モデルのシェイプキーCommand;
+pub use モデルのスキンウェイトcommanddef::モデルのスキンウェイトCommand;
 pub use モデルの書き換えdef::モデルの書き換え;
 pub use モデルの材質commanddef::モデルの材質Command;
+pub use モデルの材質の層commanddef::モデルの材質の層Command;
 pub use モデルの画像commanddef::モデルの画像Command;
 pub(crate) use モデル全体の値の置き換えdef::モデル全体の値の置き換え;
 pub use 積み重ねの書き換えdef::積み重ねの書き換え;
