@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use super::{選んだ要素の番号, 辺の番号, 面の番号, 頂点の番号};
+use super::{辺の番号, 選んだ要素の番号, 面の番号, 頂点の番号};
 use crate::属性::選択の属性;
 use crate::{属性の値List, 要素の領域};
 
