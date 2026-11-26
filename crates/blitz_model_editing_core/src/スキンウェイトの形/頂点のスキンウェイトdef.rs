@@ -3,7 +3,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::頂点のスキンウェイトの計算::calc塗った組list;
+use super::頂点のスキンウェイトの計算::calc骨を塗った後の重みの組list;
 use super::頂点のスキンウェイトを混ぜる計算::calc混ぜた組list;
 use super::{スキンの重み, スキンウェイト, スキンウェイトの塗り方, スキンウェイトの生成Error, 和をそろえる前の重み, 和をそろえる前の骨の重みの組, 変形に使う骨の重みの組List, 骨の重みの組};
 use crate::骨の識別子;
@@ -54,7 +54,7 @@ impl 頂点のスキンウェイト {
         if 塗った重み == 今の重み {
             return self.clone();
         }
-        Self::from組listの和をそろえて(calc塗った組list(self.組list(), 骨, スキンの重み::from範囲の中の実数(塗った重み)))
+        Self::from組listの和をそろえて(calc骨を塗った後の重みの組list(self.組list(), 骨, スキンの重み::from範囲の中の実数(塗った重み)))
     }
 
     // 変形に使う骨の重みの組の列。関数 `鍵にする` が `Some` を返す骨(変形に使える骨)の組だけを残す。割り当て無しの頂点は空である。ゲームの形のスキンを変形するときに、鍵を関節の添字にして使う。
