@@ -35,7 +35,7 @@ impl 操作の層の中身 {
     }
 
     /// 中身が UV の層であるときだけ、その層を返す。
-    pub fn findUVの層(&self) -> Option<&UVの層> {
+    pub fn find_uvの層(&self) -> Option<&UVの層> {
         match self {
             Self::UVの層(層) => Some(層),
             Self::手作業の箱(_) | Self::単独の操作(_) | Self::属性の層(_) => None,

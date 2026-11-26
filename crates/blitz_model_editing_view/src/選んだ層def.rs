@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_model_editing_core::{元の形の層, 層の識別子};
+use blitz_model_editing_core::層の識別子;
 
 use crate::映しているファイルdef::映しているファイル;
 
@@ -36,6 +36,6 @@ impl 選んだ層 {
 
     /// 映しているファイルで、この選んだ層がまだ有効か。選んだときのファイルと同じファイルを映していて、そのファイルにその層があれば有効である。
     pub(crate) fn 映しているファイルで有効か(&self, ファイル: &映しているファイル<'_>) -> bool {
-        self.ファイル == ファイル.識別子() && ファイル.ファイル().積み重ね().find操作の層(self.層).is_some() || self.層 == 元の形の層::識別子
+        self.ファイル == ファイル.識別子() && ファイル.モデルのファイル().積み重ね().層があるか(self.層)
     }
 }
