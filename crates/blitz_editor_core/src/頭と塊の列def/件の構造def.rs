@@ -40,7 +40,9 @@ impl 件の構造 {
         let 塊の表のバイト列 = 読み元.try_read指定範囲(表の範囲)?;
         let mut 位置 = 表の範囲.終わり();
         let mut 塊の範囲map = HashMap::new();
-        for 組 in 塊の表のバイト列.chunks_exact(塊の表の組::バイト数) {
+        let 塊の表の組iter = 塊の表のバイト列.chunks_exact(塊の表の組::バイト数);
+        塊の範囲map.try_reserve(塊の表の組iter.len())?;
+        for 組 in 塊の表の組iter {
             let 組 = 塊の表の組::parseバイト列(組).ok_or(件の読み込みの中断::内容不備)?;
             let 範囲 = 本体の範囲.try_部分範囲(位置, 組.長さ()).ok_or(件の読み込みの中断::内容不備)?;
             if 塊の範囲map.insert(組.識別子(), 範囲).is_some() {
@@ -60,6 +62,7 @@ impl 件の構造 {
         if 塊の範囲map.keys().any(|識別子| 前の件の塊の範囲map.contains_key(識別子)) {
             return Err(件の読み込みの中断::内容不備);
         }
+        前の件の塊の範囲map.try_reserve(塊の範囲map.len())?;
         前の件の塊の範囲map.extend(塊の範囲map);
         Ok(Self { 頭, 本体の範囲, 新しい塊の数 })
     }

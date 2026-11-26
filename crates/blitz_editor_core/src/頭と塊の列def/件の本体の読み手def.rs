@@ -41,14 +41,19 @@ impl<読み元の型: 容れ物の読み元> 件の本体の読み手<'_, 読み
         if !件.頭().確かめの値が合うか(読み手.確かめの値の計算器.finalize()) {
             return Err(件の読み込みの中断::内容不備);
         }
-        let 目録の識別子list = 目録.as_chunks::<{ 塊の識別子::バイト数 }>().0.iter().copied().map(塊の識別子::fromバイト列).collect();
+        let 識別子のバイト列list = 目録.as_chunks::<{ 塊の識別子::バイト数 }>().0;
+        let mut 目録の識別子list = Vec::new();
+        目録の識別子list.try_reserve_exact(識別子のバイト列list.len())?;
+        目録の識別子list.extend(識別子のバイト列list.iter().copied().map(塊の識別子::fromバイト列));
         Ok(読んだ件::from本体(新しい塊map, 頭, 目録の識別子list))
     }
 
     fn try_read新しい塊(&mut self, 新しい塊の数: u32, 候補: &件の候補<'_>) -> Result<HashMap<塊の識別子, 識別子の付いた塊>, 件の読み込みの中断<読み元の型::入出力Error>> {
         let 塊の表のバイト列 = self.try_read指定長のバイト列(u64::from(新しい塊の数) * バイト数をu64へ変換する(塊の表の組::バイト数))?;
         let mut 新しい塊map = HashMap::new();
-        for 組 in 塊の表のバイト列.chunks_exact(塊の表の組::バイト数) {
+        let 塊の表の組iter = 塊の表のバイト列.chunks_exact(塊の表の組::バイト数);
+        新しい塊map.try_reserve(塊の表の組iter.len())?;
+        for 組 in 塊の表の組iter {
             let 組 = 塊の表の組::parseバイト列(組).ok_or(件の読み込みの中断::内容不備)?;
             let 範囲 = 候補.塊の範囲(組.識別子()).ok_or(件の読み込みの中断::内容不備)?;
             if 範囲.先頭() != self.範囲の読み手.次の位置() || 範囲.長さ() != 組.長さ() {

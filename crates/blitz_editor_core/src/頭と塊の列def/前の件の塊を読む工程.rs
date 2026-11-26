@@ -18,6 +18,7 @@ pub(super) fn try_read前の件の塊<読み元の型: 容れ物の読み元>(
     塊の位置list.sort_unstable_by_key(|塊| (塊.範囲().先頭(), 塊.範囲().終わり()));
     let mut 残りの塊の位置list = 塊の位置list.as_slice();
     let mut 塊map = HashMap::new();
+    塊map.try_reserve(塊の位置list.len())?;
     let mut 読み手 = 範囲の読み手::new(読み元, ファイル内の範囲::fromファイルの長さ(0), 読み込みバッファの最大バイト数);
     while let Some((最初の塊, 後ろの塊の位置list)) = 残りの塊の位置list.split_first() {
         let mut 終わり = 最初の塊.範囲().終わり();

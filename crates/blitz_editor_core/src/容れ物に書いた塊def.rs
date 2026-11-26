@@ -5,7 +5,7 @@
 //! 末尾へ足すか全部を書き直すかの判定(生きている中身の2倍)は自動保存の決まりなので、この型は持たず、自動保存のファイルが持つ。
 //! 参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md`「判断5」の「容れ物の種類の自動保存(V2)」と節「V2」。
 
-use std::collections::HashSet;
+use std::collections::{HashSet, TryReserveError};
 
 use blitz_design::{MValueObject, M不変Data};
 
@@ -42,8 +42,13 @@ impl 容れ物に書いた塊 {
     }
 
     // 採った件までの新しい塊の識別子と、採った件の終わりの位置から作る。
-    pub(crate) fn from読んだ識別子と大きさ(識別子iter: impl Iterator<Item = 塊の識別子>, ファイルの大きさ: u64) -> Self {
-        Self { 識別子set: 識別子iter.collect(), ファイルの大きさ }
+    pub(crate) fn try_from読んだ識別子と大きさ(識別子iter: impl Iterator<Item = 塊の識別子>, ファイルの大きさ: u64) -> Result<Self, TryReserveError> {
+        let mut 識別子set = HashSet::new();
+        for 識別子 in 識別子iter {
+            識別子set.try_reserve(1)?;
+            識別子set.insert(識別子);
+        }
+        Ok(Self { 識別子set, ファイルの大きさ })
     }
 
     // 目録が指さない塊も含めた、識別子の最大。

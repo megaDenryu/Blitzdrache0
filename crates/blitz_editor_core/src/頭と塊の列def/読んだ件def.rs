@@ -28,19 +28,24 @@ impl 読んだ件 {
         let mut 前の件の識別子set = HashSet::new();
         let mut 前の件の塊の位置list = Vec::new();
         for &識別子 in &目録の識別子list {
-            if 新しい塊map.contains_key(&識別子) || !前の件の識別子set.insert(識別子) {
+            if 新しい塊map.contains_key(&識別子) || 前の件の識別子set.contains(&識別子) {
                 continue;
             }
             let 位置 = 候補.前の件の塊の位置(識別子).ok_or(件の読み込みの中断::内容不備)?;
+            前の件の識別子set.try_reserve(1)?;
+            前の件の塊の位置list.try_reserve(1)?;
+            前の件の識別子set.insert(識別子);
             前の件の塊の位置list.push(位置);
         }
 
         let 前の件の塊map = try_read前の件の塊(読み元, 前の件の塊の位置list)?;
-        let 塊list = 目録の識別子list
-            .iter()
-            .map(|識別子| 新しい塊map.get(識別子).or_else(|| 前の件の塊map.get(識別子)).cloned().ok_or(件の読み込みの中断::内容不備))
-            .collect::<Result<Vec<_>, _>>()?;
-        let 容れ物に書いた塊の識別子と大きさ = 容れ物に書いた塊::from読んだ識別子と大きさ(候補.iter候補までの識別子(), 候補.構造().本体の範囲().終わり());
+        let mut 塊list = Vec::new();
+        塊list.try_reserve_exact(目録の識別子list.len())?;
+        for 識別子 in 目録の識別子list {
+            let 塊 = 新しい塊map.get(&識別子).or_else(|| 前の件の塊map.get(&識別子)).ok_or(件の読み込みの中断::内容不備)?;
+            塊list.push(塊.clone());
+        }
+        let 容れ物に書いた塊の識別子と大きさ = 容れ物に書いた塊::try_from読んだ識別子と大きさ(候補.iter候補までの識別子(), 候補.構造().本体の範囲().終わり())?;
         Ok(容れ物の読み込み結果::from列と容れ物に書いた塊の識別子と大きさ(頭と塊の列::from頭と塊list(頭, 塊list), 容れ物に書いた塊の識別子と大きさ))
     }
 }

@@ -1,5 +1,6 @@
 //! メモリ上のバイト列か開いたファイルから、指定された範囲だけを読む。ファイルの範囲は開いた時点の長さで定め、途中で終端に達したときは件を採れない理由として返す。
 
+use std::collections::TryReserveError;
 use std::convert::Infallible;
 use std::fs::File;
 use std::io::{ErrorKind, Read, Seek, SeekFrom};
@@ -9,7 +10,14 @@ use super::ファイル内の範囲def::ファイル内の範囲;
 
 pub(super) enum 件の読み込みの中断<入出力> {
     内容不備,
+    メモリを確保できない,
     入出力(入出力),
+}
+
+impl<入出力> From<TryReserveError> for 件の読み込みの中断<入出力> {
+    fn from(_: TryReserveError) -> Self {
+        Self::メモリを確保できない
+    }
 }
 
 pub(super) trait 容れ物の読み元 {
@@ -36,9 +44,9 @@ pub(super) trait 容れ物の読み元 {
 }
 
 pub(super) fn try_範囲に合う配列<入出力>(範囲: ファイル内の範囲) -> Result<Vec<u8>, 件の読み込みの中断<入出力>> {
-    let バイト数 = usize::try_from(範囲.長さ()).map_err(|_| 件の読み込みの中断::内容不備)?;
+    let バイト数 = usize::try_from(範囲.長さ()).map_err(|_| 件の読み込みの中断::メモリを確保できない)?;
     let mut バイト列 = Vec::new();
-    バイト列.try_reserve_exact(バイト数).map_err(|_| 件の読み込みの中断::内容不備)?;
+    バイト列.try_reserve_exact(バイト数)?;
     バイト列.resize(バイト数, 0);
     Ok(バイト列)
 }

@@ -18,6 +18,7 @@ impl 件の構造の列 {
     pub(super) fn try_read次の件<読み元の型: 容れ物の読み元>(&mut self, 読み元: &mut 読み元の型, 先頭: u64) -> Result<u64, 件の読み込みの中断<読み元の型::入出力Error>> {
         let 件 = 件の構造::try_read(読み元, 先頭, &mut self.塊の範囲map)?;
         let 終わり = 件.本体の範囲().終わり();
+        self.件list.try_reserve(1)?;
         self.件list.push(件);
         Ok(終わり)
     }

@@ -90,7 +90,7 @@ impl<'読み元, 読み元の型: 容れ物の読み元> 範囲の読み手<'読
         let バイト数 = 残り.min(self.バッファの最大バイト数);
         if self.バッファ.capacity() < バイト数 {
             self.バッファ = Vec::new();
-            self.バッファ.try_reserve_exact(バイト数).map_err(|_| 件の読み込みの中断::内容不備)?;
+            self.バッファ.try_reserve_exact(バイト数)?;
         }
         self.バッファ.resize(バイト数, 0);
         self.読み元.try_read指定位置から(self.次の位置, &mut self.バッファ)?;
