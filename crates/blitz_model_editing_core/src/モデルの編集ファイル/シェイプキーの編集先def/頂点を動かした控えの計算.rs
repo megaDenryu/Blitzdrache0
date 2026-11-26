@@ -15,9 +15,6 @@ use blitz_design::MEntity;
 impl シェイプキーの編集先<'_> {
     // 対象のシェイプキーの頂点を動かした控え。動かす頂点が無いとき・入力に無い頂点を指したとき・変位が変わらないとき・足した変位が有限でないときはエラーを返す。動かした変位の列を作って確認する処理は、ドラッグ中の仮計算と同じ `入力へ写した変位List::try_calc動かした変位list` である。
     pub(crate) fn try_calc頂点を動かした控え(&self, 対象: &シェイプキー, 変位list: &頂点の変位List) -> Result<編集時の控え, シェイプキーのコマンドの確認Error> {
-        if 変位list.変位list().is_empty() {
-            return Err(シェイプキーのコマンドの確認Error::シェイプキーで動かす頂点が無い);
-        }
         let 頂点の番号list = self.try_to入力の頂点の番号list(変位list.変位list().iter().map(|頂点の変位| 頂点の変位.頂点()))?;
         let 動かす量list = 頂点の番号list.into_iter().zip(変位list.変位list().iter().map(|頂点の変位| 頂点の変位.変位()));
         let 動かした変位list = match 対象.calc入力へ写した変位list(self.入力()).try_calc動かした変位list(動かす量list) {
@@ -41,15 +38,15 @@ impl シェイプキーの編集先<'_> {
         &self, シェイプキー: シェイプキーの識別子, 動かす頂点list: &[頂点の識別子]
     ) -> Result<シェイプキーの頂点を動かす事前計算, モデルのコマンドの確認Error> {
         let 対象 = self.checkシェイプキー(シェイプキー)?;
-        if 動かす頂点list.is_empty() {
-            return Err(シェイプキーのコマンドの確認Error::シェイプキーで動かす頂点が無い.into());
-        }
         let 頂点の番号list = self.try_to入力の頂点の番号list(動かす頂点list.iter())?;
         Ok(self.シェイプキーの層.to頂点を動かす事前計算(対象, self.入力(), 頂点の番号list))
     }
 
-    // 頂点の識別子の列を、同じ順のまま入力メッシュの頂点番号の列へ変換する。入力に無い頂点があればエラーを返す。
-    fn try_to入力の頂点の番号list<'頂点>(&self, 頂点list: impl Iterator<Item = &'頂点 頂点の識別子>) -> Result<Vec<頂点の番号>, シェイプキーのコマンドの確認Error> {
+    // 動かす頂点の識別子の列を、同じ順のまま入力メッシュの頂点番号の列へ変換する。列が空のとき・入力に無い頂点があるときはエラーを返す。
+    fn try_to入力の頂点の番号list<'頂点>(&self, 頂点list: impl ExactSizeIterator<Item = &'頂点 頂点の識別子>) -> Result<Vec<頂点の番号>, シェイプキーのコマンドの確認Error> {
+        if 頂点list.len() == 0 {
+            return Err(シェイプキーのコマンドの確認Error::シェイプキーで動かす頂点が無い);
+        }
         let 頂点の番号map: HashMap<&頂点の識別子, 頂点の番号> = self.入力().iter頂点の番号と頂点().map(|(頂点の番号, 頂点)| (頂点.識別子(), 頂点の番号)).collect();
         頂点list
             .map(|頂点| 頂点の番号map.get(頂点).copied().ok_or(シェイプキーのコマンドの確認Error::シェイプキーの層の入力に無い頂点を動かそうとした { 層: self.層() }))
