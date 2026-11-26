@@ -1,6 +1,6 @@
 //! 順に合成するシェイプキーの列。
 use super::super::控えた形;
-use super::シェイプキーの層の識別子の揃え::calc識別子を揃えたシェイプキーlist;
+use super::シェイプキーの控えの識別子を揃える計算::calc識別子を揃えたシェイプキーlist;
 use super::{シェイプキー, シェイプキーの層の生成Error, シェイプキーの識別子};
 use blitz_design::{MEntity, MValueObject, M不変Data};
 use std::collections::HashSet;
