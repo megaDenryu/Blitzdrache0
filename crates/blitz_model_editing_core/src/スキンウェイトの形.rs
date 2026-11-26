@@ -55,6 +55,6 @@ pub(crate) use 変形に使う骨の重みの組listdef::変形に使う骨の�
 pub use 頂点ごとの塗る量def::頂点ごとの塗る量;
 pub use 頂点ごとの塗る量の生成errordef::頂点ごとの塗る量の生成Error;
 pub use 頂点のスキンウェイトdef::頂点のスキンウェイト;
-pub(crate) use 頂点のスキンウェイトlistdef::頂点のスキンウェイトList;
+pub use 頂点のスキンウェイトlistdef::頂点のスキンウェイトList;
 pub use 骨の重みの組def::骨の重みの組;
 use 骨の重みの組listdef::骨の重みの組List;
