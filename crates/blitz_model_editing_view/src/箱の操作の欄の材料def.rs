@@ -8,8 +8,8 @@ use blitz_model_editing_core::{グループの名前, 要素の領域};
 use crate::シーンビューで扱う形def::{シーンビューで扱う形, 選択の要約};
 use crate::形の層の欄def::形の層の欄;
 use crate::箱の操作の下書きdef::箱の操作の下書き;
-use crate::箱の操作の種類def::箱の操作の種類;
 use crate::箱の操作の生成errordef::箱の操作の生成Error;
+use crate::箱の操作の種類def::箱の操作の種類;
 use crate::選んだ層def::選んだ層;
 
 /// 箱の操作の対象とは、同じ形から取り出した、グループを調べるためのメッシュと、その選択の要約の組のことである。

@@ -148,10 +148,10 @@ mod 箱の操作の下書きdef;
 mod 箱の操作の押下def;
 #[path = "箱の操作の欄の材料def.rs"]
 mod 箱の操作の欄の材料def;
-#[path = "箱の操作の種類def.rs"]
-mod 箱の操作の種類def;
 #[path = "箱の操作の生成errordef.rs"]
 mod 箱の操作の生成errordef;
+#[path = "箱の操作の種類def.rs"]
+mod 箱の操作の種類def;
 #[path = "箱の欄def.rs"]
 mod 箱の欄def;
 #[path = "色で塗り分ける値def.rs"]
