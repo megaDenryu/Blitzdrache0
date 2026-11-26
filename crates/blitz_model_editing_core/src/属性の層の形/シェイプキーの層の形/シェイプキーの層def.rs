@@ -1,5 +1,6 @@
 //! 順に合成するシェイプキーの列。
 use super::super::控えた形;
+use super::シェイプキーの層の識別子の揃え::calc識別子を揃えたシェイプキーlist;
 use super::{シェイプキー, シェイプキーの層の生成Error, シェイプキーの識別子};
 use blitz_design::{MEntity, MValueObject, M不変Data};
 use std::collections::HashSet;
@@ -69,6 +70,15 @@ impl シェイプキーの層 {
             .cloned()
             .unwrap_or_else(|| Arc::new(控えた形::fromメッシュ(入力)));
         super::編集時の控え::try_from形と変位list(形, 変位list)
+    }
+
+    // 全シェイプキーの控えた形の識別子を、メッシュの同じ値の識別子の実体へ揃えた層。同じ `Arc<控えた形>` を共有する控えは、揃えた後も同じ `Arc` を共有する。値は変わらない。ファイルを開いた直後に使う(`控えた形::with識別子の実体をメッシュへ揃えた`)。
+    #[must_use]
+    pub(crate) fn with控えの識別子の実体をメッシュへ揃えた(&self, メッシュ: &crate::位相つきのメッシュ) -> Self {
+        match Self::try_from次の識別子とシェイプキーlist(self.次の識別子, calc識別子を揃えたシェイプキーlist(self, メッシュ)) {
+            Ok(層) => 層,
+            Err(理由) => panic!("控えた形を同じ値の実体へ置き換えても、シェイプキーの層の不変条件は保たれるはずである(破れたのはバグである): {理由}"),
+        }
     }
 
     /// 次の追加で発行する識別子。
