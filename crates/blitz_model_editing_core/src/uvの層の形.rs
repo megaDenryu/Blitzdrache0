@@ -11,6 +11,8 @@ mod uvの層の生成errordef;
 mod uvの層の計算;
 #[path = "uvの層の形/位置で写し直す面の角.rs"]
 mod 位置で写し直す面の角;
+#[path = "uvの層の形/位置のビットdef.rs"]
+mod 位置のビットdef;
 #[path = "uvの層の形/控えた形の面の角の読み取り.rs"]
 mod 控えた形の面の角の読み取り;
 #[path = "uvの層の形/識別子で追う面の角.rs"]
@@ -18,3 +20,4 @@ mod 識別子で追う面の角;
 
 pub use uvの層def::UVの層;
 pub(crate) use uvの層の生成errordef::UVの層の生成Error;
+pub(crate) use 位置のビットdef::位置のビット;
