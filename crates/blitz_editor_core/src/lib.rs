@@ -188,6 +188,8 @@ mod 書き手からの知らせの受け手def;
 mod 書き手へ渡す内容def;
 #[path = "書き終えた保存の結果def.rs"]
 mod 書き終えた保存の結果def;
+#[path = "最後の保存を捨てて開いた知らせdef.rs"]
+mod 最後の保存を捨てて開いた知らせdef;
 #[path = "検査した件数def.rs"]
 mod 検査した件数def;
 #[path = "検査できるファイルdef.rs"]
@@ -354,6 +356,7 @@ pub use 書き戻した結果def::書き戻した結果;
 pub(crate) use 書き戻しの可否def::書き戻しの可否;
 pub use 書き手からの知らせの受け手def::書き手からの知らせの受け手;
 pub use 書き終えた保存の結果def::書き終えた保存の結果;
+pub use 最後の保存を捨てて開いた知らせdef::最後の保存を捨てて開いた知らせ;
 pub use 検査した件数def::検査した件数;
 pub use 検査できるファイルdef::検査できるファイル;
 pub use 検査の指摘def::検査の指摘;
