@@ -96,6 +96,8 @@ mod 保存の材料def;
 mod 保存先def;
 #[path = "保存先から読んだファイルdef.rs"]
 mod 保存先から読んだファイルdef;
+#[path = "保存先から開いたファイルdef.rs"]
+mod 保存先から開いたファイルdef;
 #[path = "保存先と保存した時点def.rs"]
 mod 保存先と保存した時点def;
 #[path = "保存先にあるファイルの扱いdef.rs"]

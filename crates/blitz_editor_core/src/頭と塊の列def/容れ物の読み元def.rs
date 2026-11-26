@@ -80,7 +80,7 @@ pub(super) struct ファイルの読み元 {
 }
 
 impl ファイルの読み元 {
-    // 長さと最終更新時刻は、開いた口の同じ問い合わせから取る。
+    // 長さと最終更新時刻は、開いたファイルに対する同じ問い合わせから取る。
     pub(super) fn try_fromファイル(ファイル: File) -> std::io::Result<Self> {
         let 属性 = ファイル.metadata()?;
         Ok(Self {
