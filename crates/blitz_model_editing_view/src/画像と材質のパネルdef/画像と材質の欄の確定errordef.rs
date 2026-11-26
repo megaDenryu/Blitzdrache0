@@ -43,16 +43,16 @@ impl 画像と材質の欄の確定Error {
     }
 
     /// 画像の名前が使えない。理由の頭に、画像の名前の失敗であることを付ける。
-    pub(crate) fn from画像の名前の生成error(誤り: 利用者が付ける名前の生成Error) -> Self {
+    pub(crate) fn from画像の名前の生成error(エラー: 利用者が付ける名前の生成Error) -> Self {
         Self::値を使えない {
-            理由: format!("画像の名前が使えない: {誤り}")
+            理由: format!("画像の名前が使えない: {エラー}")
         }
     }
 
     /// 材質の名前が使えない。理由の頭に、材質の名前の失敗であることを付ける。
-    pub(crate) fn from材質の名前の生成error(誤り: 利用者が付ける名前の生成Error) -> Self {
+    pub(crate) fn from材質の名前の生成error(エラー: 利用者が付ける名前の生成Error) -> Self {
         Self::値を使えない {
-            理由: format!("材質の名前が使えない: {誤り}")
+            理由: format!("材質の名前が使えない: {エラー}")
         }
     }
 
@@ -65,25 +65,25 @@ impl 画像と材質の欄の確定Error {
 }
 
 impl From<画像の寸法の生成Error> for 画像と材質の欄の確定Error {
-    fn from(誤り: 画像の寸法の生成Error) -> Self {
-        Self::値を使えない { 理由: 誤り.to_string() }
+    fn from(エラー: 画像の寸法の生成Error) -> Self {
+        Self::値を使えない { 理由: エラー.to_string() }
     }
 }
 
 impl From<線形の色の生成Error> for 画像と材質の欄の確定Error {
-    fn from(誤り: 線形の色の生成Error) -> Self {
-        Self::値を使えない { 理由: 誤り.to_string() }
+    fn from(エラー: 線形の色の生成Error) -> Self {
+        Self::値を使えない { 理由: エラー.to_string() }
     }
 }
 
 impl From<材質の係数の生成Error> for 画像と材質の欄の確定Error {
-    fn from(誤り: 材質の係数の生成Error) -> Self {
-        Self::値を使えない { 理由: 誤り.to_string() }
+    fn from(エラー: 材質の係数の生成Error) -> Self {
+        Self::値を使えない { 理由: エラー.to_string() }
     }
 }
 
 impl From<単位変換Error> for 画像と材質の欄の確定Error {
-    fn from(誤り: 単位変換Error) -> Self {
-        Self::値を使えない { 理由: 誤り.to_string() }
+    fn from(エラー: 単位変換Error) -> Self {
+        Self::値を使えない { 理由: エラー.to_string() }
     }
 }

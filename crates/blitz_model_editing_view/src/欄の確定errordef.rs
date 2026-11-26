@@ -42,57 +42,57 @@ impl fmt::Display for 欄の確定Error {
         match self {
             Self::値の種類が合わない { 期待する種類 } => write!(f, "欄の値の種類が{期待する種類}の欄に合わない"),
             Self::長さを作れない { 理由 } => write!(f, "長さにできない値である({理由})"),
-            Self::箱の分割数が範囲の外(誤り) => write!(f, "{誤り}"),
-            Self::箱の寸法が範囲の外(誤り) => write!(f, "{誤り}"),
-            Self::鏡に映す設定が範囲の外(誤り) => write!(f, "{誤り}"),
+            Self::箱の分割数が範囲の外(エラー) => write!(f, "{エラー}"),
+            Self::箱の寸法が範囲の外(エラー) => write!(f, "{エラー}"),
+            Self::鏡に映す設定が範囲の外(エラー) => write!(f, "{エラー}"),
             Self::軸の名前が選べる名前に無い { 名前 } => write!(f, "軸の名前「{名前}」は選べる名前に無い"),
             Self::当て先の名前が選べる名前に無い { 名前 } => write!(f, "当て先「{名前}」は選べる名前に無い"),
-            Self::押し出しの設定が範囲の外(誤り) => write!(f, "{誤り}"),
-            Self::面取りの設定が範囲の外(誤り) => write!(f, "{誤り}"),
-            Self::グループの名前が使えない(誤り) => write!(f, "グループの名前が使えない: {誤り}"),
+            Self::押し出しの設定が範囲の外(エラー) => write!(f, "{エラー}"),
+            Self::面取りの設定が範囲の外(エラー) => write!(f, "{エラー}"),
+            Self::グループの名前が使えない(エラー) => write!(f, "グループの名前が使えない: {エラー}"),
             Self::シェイプキーの強さにできない { 理由 } => write!(f, "シェイプキーの強さにできない値である({理由})"),
         }
     }
 }
 
 impl From<箱の分割数の生成Error> for 欄の確定Error {
-    fn from(誤り: 箱の分割数の生成Error) -> Self {
-        Self::箱の分割数が範囲の外(誤り)
+    fn from(エラー: 箱の分割数の生成Error) -> Self {
+        Self::箱の分割数が範囲の外(エラー)
     }
 }
 
 impl From<箱の寸法の生成Error> for 欄の確定Error {
-    fn from(誤り: 箱の寸法の生成Error) -> Self {
-        Self::箱の寸法が範囲の外(誤り)
+    fn from(エラー: 箱の寸法の生成Error) -> Self {
+        Self::箱の寸法が範囲の外(エラー)
     }
 }
 
 impl From<鏡に映す設定の生成Error> for 欄の確定Error {
-    fn from(誤り: 鏡に映す設定の生成Error) -> Self {
-        Self::鏡に映す設定が範囲の外(誤り)
+    fn from(エラー: 鏡に映す設定の生成Error) -> Self {
+        Self::鏡に映す設定が範囲の外(エラー)
     }
 }
 
 impl From<押し出しの設定の生成Error> for 欄の確定Error {
-    fn from(誤り: 押し出しの設定の生成Error) -> Self {
-        Self::押し出しの設定が範囲の外(誤り)
+    fn from(エラー: 押し出しの設定の生成Error) -> Self {
+        Self::押し出しの設定が範囲の外(エラー)
     }
 }
 
 impl From<面取りの設定の生成Error> for 欄の確定Error {
-    fn from(誤り: 面取りの設定の生成Error) -> Self {
-        Self::面取りの設定が範囲の外(誤り)
+    fn from(エラー: 面取りの設定の生成Error) -> Self {
+        Self::面取りの設定が範囲の外(エラー)
     }
 }
 
 impl From<単位変換Error> for 欄の確定Error {
-    fn from(誤り: 単位変換Error) -> Self {
-        Self::長さを作れない { 理由: 誤り.to_string() }
+    fn from(エラー: 単位変換Error) -> Self {
+        Self::長さを作れない { 理由: エラー.to_string() }
     }
 }
 
 impl From<単位の量の生成Error> for 欄の確定Error {
-    fn from(誤り: 単位の量の生成Error) -> Self {
-        Self::長さを作れない { 理由: 誤り.to_string() }
+    fn from(エラー: 単位の量の生成Error) -> Self {
+        Self::長さを作れない { 理由: エラー.to_string() }
     }
 }
