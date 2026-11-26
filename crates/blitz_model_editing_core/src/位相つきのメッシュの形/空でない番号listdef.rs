@@ -30,7 +30,7 @@ impl<番号: Copy> 空でない番号List<番号> {
     }
 
     /// 先頭から順に、全部の番号を取り出す。
-    pub fn iter番号(&self) -> impl Iterator<Item = 番号> {
+    pub fn iter番号(&self) -> impl Iterator<Item = 番号> + Clone {
         std::iter::once(self.先頭).chain(self.残り.iter().copied())
     }
 }

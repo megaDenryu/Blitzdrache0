@@ -6,12 +6,13 @@
 use blitz_design::MEntity;
 
 use super::UVの層;
+use super::識別子で追えたuvlistdef::識別子で追えたUVList;
 use crate::要素の識別子::識別子を鍵にするMap;
-use crate::{位相つきのメッシュ, 面の角のUV, 面の識別子};
+use crate::{位相つきのメッシュ, 面の識別子};
 
 impl UVの層 {
     // 今のメッシュの面の角の並び順に、控えの同じ面の角の UV を並べる。控えに無い面の角は None である。
-    pub(super) fn calc識別子で追えたuvlist(&self, 入力: &位相つきのメッシュ) -> Vec<Option<面の角のUV>> {
+    pub(super) fn calc識別子で追えたuvlist(&self, 入力: &位相つきのメッシュ) -> 識別子で追えたUVList {
         let 控えの面list = self.形().面list();
         let 控えの面の最初の角list: Vec<usize> = 控えの面list
             .iter()
@@ -44,6 +45,6 @@ impl UVの層 {
                 }));
             }
         }
-        追えたuvlist
+        識別子で追えたUVList::from_uvlist(追えたuvlist)
     }
 }

@@ -22,7 +22,7 @@ use crate::見せる骨の根と先def::見せる骨の根と先;
 use crate::計算して映す形の控えdef::計算して映す形の控え;
 #[path = "シーンビューで扱う形def/扱う形の選択def.rs"]
 mod 扱う形の選択def;
-pub(crate) use 扱う形の選択def::{選んだ要素の番号, 選択の要約};
+pub(crate) use 扱う形の選択def::選択の要約;
 
 #[path = "シーンビューで扱う形def/シーンビューで扱う形の鍵def.rs"]
 mod シーンビューで扱う形の鍵def;

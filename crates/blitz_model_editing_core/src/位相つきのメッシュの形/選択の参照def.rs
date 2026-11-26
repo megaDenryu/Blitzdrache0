@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use super::{辺の番号, 面の番号, 頂点の番号};
+use super::{辺の番号, 選んだ要素の番号, 面の番号, 頂点の番号};
 use crate::属性::選択の属性;
 use crate::{属性の値List, 要素の領域};
 
@@ -31,19 +31,21 @@ impl<'メッシュ> 選択の参照<'メッシュ> {
         self.真偽list.iter().filter(|選ぶか| **選ぶか).count()
     }
 
-    /// 領域が頂点のとき、選んだ頂点の番号の集合を返す。領域が頂点でなければ `None` を返す。1つも選んでいなければ空の集合を返す。
-    pub fn find頂点の番号set(&self) -> Option<BTreeSet<頂点の番号>> {
-        self.find選んだ番号set(要素の領域::頂点, 頂点の番号::from添字)
+    /// 選んだ要素の番号の集合を、領域ごとの選択肢の1つで返す。1つも選んでいなければ、その領域の空の集合を返す。
+    pub fn to選んだ要素の番号(&self) -> 選んだ要素の番号 {
+        match self.領域 {
+            要素の領域::頂点 => 選んだ要素の番号::頂点(self.calc選んだ番号set(頂点の番号::from添字)),
+            要素の領域::辺 => 選んだ要素の番号::辺(self.calc選んだ番号set(辺の番号::from添字)),
+            要素の領域::面 => 選んだ要素の番号::面(self.calc選んだ番号set(面の番号::from添字)),
+        }
     }
 
-    /// 領域が辺のとき、選んだ辺の番号の集合を返す。領域が辺でなければ `None` を返す。1つも選んでいなければ空の集合を返す。
-    pub fn find辺の番号set(&self) -> Option<BTreeSet<辺の番号>> {
-        self.find選んだ番号set(要素の領域::辺, 辺の番号::from添字)
-    }
-
-    /// 領域が面のとき、選んだ面の番号の集合を返す。領域が面でなければ `None` を返す。1つも選んでいなければ空の集合を返す。
-    pub fn find面の番号set(&self) -> Option<BTreeSet<面の番号>> {
-        self.find選んだ番号set(要素の領域::面, 面の番号::from添字)
+    /// 1つでも選んでいるときだけ、選んだ要素の番号の集合を返す。1つも選んでいなければ、集合を作らずに None を返す。
+    pub fn to空でない選んだ要素の番号(&self) -> Option<選んだ要素の番号> {
+        if self.選んだ数() == 0 {
+            return None;
+        }
+        Some(self.to選んだ要素の番号())
     }
 
     // 要素ごとの真偽の列。メッシュの中で選んだ要素を識別子へ変える読み取りが使う。
@@ -56,8 +58,8 @@ impl<'メッシュ> 選択の参照<'メッシュ> {
         選択の属性::from領域と値list(self.領域, 属性の値List::真偽(self.真偽list.to_vec()))
     }
 
-    // 指定した領域のとき、値が真の要素の番号の集合を返す。領域が違えば None を返す。
-    fn find選んだ番号set<番号: Ord>(&self, 領域: 要素の領域, 番号にする: impl Fn(usize) -> 番号) -> Option<BTreeSet<番号>> {
-        (self.領域 == 領域).then(|| self.真偽list.iter().enumerate().filter(|(_, 選ぶか)| **選ぶか).map(|(添字, _)| 番号にする(添字)).collect())
+    // 値が真の要素の番号の集合。
+    fn calc選んだ番号set<番号: Ord>(&self, 番号にする: impl Fn(usize) -> 番号) -> BTreeSet<番号> {
+        self.真偽list.iter().enumerate().filter(|(_, 選ぶか)| **選ぶか).map(|(添字, _)| 番号にする(添字)).collect()
     }
 }

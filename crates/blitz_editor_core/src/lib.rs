@@ -148,6 +148,8 @@ mod 容れ物の固定の識別値def;
 mod 容れ物の書き込み済み情報def;
 #[path = "容れ物の見出しdef.rs"]
 mod 容れ物の見出しdef;
+#[path = "容れ物の読み込み情報def.rs"]
+mod 容れ物の読み込み情報def;
 #[path = "容れ物の読み込み結果def.rs"]
 mod 容れ物の読み込み結果def;
 #[path = "履歴の上限の件数def.rs"]
@@ -182,12 +184,12 @@ mod 是正方法def;
 mod 書き戻した結果def;
 #[path = "書き戻しの可否def.rs"]
 mod 書き戻しの可否def;
-#[path = "書き手からの知らせの受け手def.rs"]
-mod 書き手からの知らせの受け手def;
 #[path = "書き手へ渡す内容def.rs"]
 mod 書き手へ渡す内容def;
 #[path = "書き終えた保存の結果def.rs"]
 mod 書き終えた保存の結果def;
+#[path = "最後の保存を捨てて開いたことの知らせdef.rs"]
+mod 最後の保存を捨てて開いたことの知らせdef;
 #[path = "検査した件数def.rs"]
 mod 検査した件数def;
 #[path = "検査できるファイルdef.rs"]
@@ -268,10 +270,12 @@ mod 適用したコマンドlistdef;
 mod 適用した結果def;
 #[path = "重大度def.rs"]
 mod 重大度def;
-#[path = "開いた編集ファイルと書き込み済み情報def.rs"]
-mod 開いた編集ファイルと書き込み済み情報def;
+#[path = "開いた編集ファイルと読み込み情報def.rs"]
+mod 開いた編集ファイルと読み込み情報def;
 #[path = "開いているファイルlistdef.rs"]
 mod 開いているファイルlistdef;
+#[path = "開いているファイルの知らせの受け手def.rs"]
+mod 開いているファイルの知らせの受け手def;
 #[path = "開いているファイルの管理def.rs"]
 mod 開いているファイルの管理def;
 #[path = "開いている編集ファイルdef.rs"]
@@ -352,8 +356,8 @@ pub use 操作の名前def::操作の名前;
 pub use 是正方法def::{是正方法, 是正方法の生成Error};
 pub use 書き戻した結果def::書き戻した結果;
 pub(crate) use 書き戻しの可否def::書き戻しの可否;
-pub use 書き手からの知らせの受け手def::書き手からの知らせの受け手;
 pub use 書き終えた保存の結果def::書き終えた保存の結果;
+pub use 最後の保存を捨てて開いたことの知らせdef::最後の保存を捨てて開いたことの知らせ;
 pub use 検査した件数def::検査した件数;
 pub use 検査できるファイルdef::検査できるファイル;
 pub use 検査の指摘def::検査の指摘;
@@ -387,6 +391,7 @@ pub use 識別子の付いた塊def::識別子の付いた塊;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;
 pub use 開いているファイルlistdef::開いているファイルList;
+pub use 開いているファイルの知らせの受け手def::開いているファイルの知らせの受け手;
 pub use 開いているファイルの管理def::開いているファイルの管理;
 pub use 開いている編集ファイルdef::開いている編集ファイル;
 pub use 開いている編集ファイルの識別子def::開いている編集ファイルの識別子;

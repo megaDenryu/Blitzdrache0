@@ -6,7 +6,7 @@ use blitz_design::M共有される不変Data;
 use super::面の角のUV;
 
 /// 面の角のUVListとは、1つのメッシュにおける面の角ごとの UV を面の角の並び順に並べた列であり、`Arc` で共有して読む1つの実体として包んだもののことである。
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Default)]
 pub struct 面の角のUVList(Vec<面の角のUV>);
 
 impl M共有される不変Data for 面の角のUVList {}

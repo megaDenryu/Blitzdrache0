@@ -7,9 +7,15 @@ use super::頂点のスキンウェイト;
 
 /// 頂点のスキンウェイトListとは、ある形の頂点ごとのスキンウェイトを、その形の頂点の並び順に並べた列を、`Arc` で共有して読む1つの実体として包んだもののことである。
 #[derive(Debug, Default, PartialEq)]
-pub(crate) struct 頂点のスキンウェイトList(Vec<頂点のスキンウェイト>);
+pub struct 頂点のスキンウェイトList(Vec<頂点のスキンウェイト>);
 
 impl M共有される不変Data for 頂点のスキンウェイトList {}
+
+impl FromIterator<頂点のスキンウェイト> for 頂点のスキンウェイトList {
+    fn from_iter<I: IntoIterator<Item = 頂点のスキンウェイト>>(iterウェイト: I) -> Self {
+        Self(iterウェイト.into_iter().collect())
+    }
+}
 
 impl 頂点のスキンウェイトList {
     // 頂点の並び順のスキンウェイトの列から作る。
@@ -17,8 +23,8 @@ impl 頂点のスキンウェイトList {
         Self(ウェイトlist)
     }
 
-    // 頂点ごとのスキンウェイトの列。配列の添字が、形の中の頂点の番号である。
-    pub(crate) fn ウェイトlist(&self) -> &[頂点のスキンウェイト] {
+    /// 頂点ごとのスキンウェイトの列。配列の添字が、形の中の頂点の番号である。
+    pub fn ウェイトlist(&self) -> &[頂点のスキンウェイト] {
         &self.0
     }
 }

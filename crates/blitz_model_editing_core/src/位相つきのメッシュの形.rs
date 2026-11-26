@@ -52,6 +52,8 @@ mod 要素の引き継ぎのスキンウェイト;
 mod 要素の引き継ぎの材質;
 #[path = "位相つきのメッシュの形/辺の番号def.rs"]
 mod 辺の番号def;
+#[path = "位相つきのメッシュの形/選んだ要素の番号def.rs"]
+mod 選んだ要素の番号def;
 #[path = "位相つきのメッシュの形/選んだ面listの変換errordef.rs"]
 mod 選んだ面listの変換errordef;
 #[path = "位相つきのメッシュの形/選択の参照def.rs"]
@@ -97,6 +99,7 @@ pub use 操作のメッシュの組み立て器def::操作のメッシュの組�
 pub use 空でない番号listdef::空でない番号List;
 pub use 要素の引き継ぎdef::要素の引き継ぎ;
 pub use 辺の番号def::辺の番号;
+pub use 選んだ要素の番号def::選んだ要素の番号;
 pub use 選択の参照def::選択の参照;
 pub use 面の番号def::面の番号;
 pub use 面の角の番号def::面の角の番号;

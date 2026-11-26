@@ -591,6 +591,7 @@ dependencies = [
  "blitz_file",
  "blitz_math",
  "crc32fast",
+ "log",
  "thiserror 2.0.19",
 ]
 
