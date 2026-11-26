@@ -42,8 +42,8 @@ mod 記録 {
 
     pub(crate) fn 始める(種類: 記録するもの) {
         let 段list = Vec::with_capacity(20);
-        記録.with(|記録| {
-            *記録.borrow_mut() = Some(フレームの記録 {
+        記録.with(|記録のセル| {
+            *記録のセル.borrow_mut() = Some(フレームの記録 {
                 種類,
                 始め: Instant::now(),
                 段list,
@@ -55,7 +55,7 @@ mod 記録 {
     }
 
     pub(crate) fn 終える() -> フレームの記録 {
-        記録.with(|記録| match 記録.borrow_mut().take() {
+        記録.with(|記録のセル| match 記録のセル.borrow_mut().take() {
             Some(フレーム) => フレーム,
             None => panic!("記録を始めていない"),
         })
@@ -82,7 +82,7 @@ mod 記録 {
     }
 
     pub(crate) fn 計時を始める(名前: &'static str) -> Option<段の計時> {
-        let 測る = 記録.with(|記録| 記録.borrow().as_ref().is_some_and(|フレーム| {
+        let 測る = 記録.with(|記録のセル| 記録のセル.borrow().as_ref().is_some_and(|フレーム| {
             フレーム.種類 == 記録するもの::内訳 || (フレーム.種類 == 記録するもの::箱 && 名前 == 箱を当てる段)
         }));
         測る.then(|| 段の計時 { 名前, 始め: Instant::now() })
@@ -91,8 +91,8 @@ mod 記録 {
     impl Drop for 段の計時 {
         fn drop(&mut self) {
             let 時間 = self.始め.elapsed();
-            記録.with(|記録| {
-                if let Some(フレーム) = 記録.borrow_mut().as_mut() {
+            記録.with(|記録のセル| {
+                if let Some(フレーム) = 記録のセル.borrow_mut().as_mut() {
                     フレーム.時間を足す(self.名前, 時間);
                 }
             });
@@ -113,8 +113,8 @@ mod 記録 {
     }
 
     pub(crate) fn 強さを当てたことを記録する() {
-        記録.with(|記録| {
-            if let Some(フレーム) = 記録.borrow_mut().as_mut().filter(|フレーム| フレーム.種類 == 記録するもの::内訳) {
+        記録.with(|記録のセル| {
+            if let Some(フレーム) = 記録のセル.borrow_mut().as_mut().filter(|フレーム| フレーム.種類 == 記録するもの::内訳) {
                 let 時間 = フレーム.始め.elapsed();
                 フレーム.時間を足す("層 シェイプキー", 時間);
             }
@@ -122,16 +122,16 @@ mod 記録 {
     }
 
     pub(crate) fn 追えない角を数える<値>(追えた角list: &[Option<値>]) {
-        記録.with(|記録| {
-            if let Some(フレーム) = 記録.borrow_mut().as_mut().filter(|フレーム| フレーム.種類 == 記録するもの::内訳) {
+        記録.with(|記録のセル| {
+            if let Some(フレーム) = 記録のセル.borrow_mut().as_mut().filter(|フレーム| フレーム.種類 == 記録するもの::内訳) {
                 フレーム.追えない角の数 = Some(追えた角list.iter().filter(|角| 角.is_none()).count());
             }
         });
     }
 
     pub(crate) fn 識別子を数える(頂点か: bool) {
-        記録.with(|記録| {
-            if let Some(フレーム) = 記録.borrow_mut().as_mut().filter(|フレーム| フレーム.種類 == 記録するもの::識別子数) {
+        記録.with(|記録のセル| {
+            if let Some(フレーム) = 記録のセル.borrow_mut().as_mut().filter(|フレーム| フレーム.種類 == 記録するもの::識別子数) {
                 if 頂点か {
                     フレーム.作った頂点の識別子の数 += 1;
                 } else {
