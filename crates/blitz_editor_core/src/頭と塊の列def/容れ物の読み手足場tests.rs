@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::{
-    リリースバージョンの番号, 塊の識別子, 容れ物のreadError, 容れ物の固定の識別値, 容れ物の見出し, 容れ物に書いた塊, 識別子の付いた塊, 読み書きする保存の形のバージョン, 読んだ容れ物,
+    リリースバージョンの番号, 塊の識別子, 容れ物のreadError, 容れ物の固定の識別値, 容れ物の見出し, 容れ物に書いた塊, 読み書きする保存の形のバージョン, 容れ物の読み込み結果, 識別子の付いた塊,
     開発バージョンの番号, 頭と塊の列,
 };
 
@@ -33,16 +33,16 @@ fn 最後に採れる件を読む() -> Result<(), Box<dyn Error>> {
     let 二件目 = 最初の書いた塊.to末尾へ足す件(&二件目の列);
     バイト列.extend(二件目.iterバイト列().flatten().copied());
     let 二件目の終わり = バイト列.len();
-    let 二件目の書いた塊 = 最初の書いた塊.with件を足す(&二件目);
+    let 二件目の書いた塊 = 最初の書いた塊.apply書いた件(&二件目);
     let 三件目 = 二件目の書いた塊.to末尾へ足す件(&三件目の列);
     let 三件目の最初の塊の位置 = 二件目の終わり + 三件目.iterバイト列().take(2).map(|部分| 部分.len()).sum::<usize>();
     バイト列.extend(三件目.iterバイト列().flatten().copied());
-    let 三件目の書いた塊 = 二件目の書いた塊.clone().with件を足す(&三件目);
+    let 三件目の書いた塊 = 二件目の書いた塊.clone().apply書いた件(&三件目);
 
     assert_eq!(二件目の書いた塊.ファイルの大きさ(), u64::try_from(二件目の終わり)?);
     assert_eq!(三件目の書いた塊.ファイルの大きさ(), u64::try_from(バイト列.len())?);
-    let 二件目の期待値 = 読んだ容れ物::from列と書いた塊(二件目の列, 二件目の書いた塊);
-    let 三件目の期待値 = 読んだ容れ物::from列と書いた塊(三件目の列, 三件目の書いた塊);
+    let 二件目の期待値 = 容れ物の読み込み結果::from列と容れ物に書いた塊の識別子と大きさ(二件目の列, 二件目の書いた塊);
+    let 三件目の期待値 = 容れ物の読み込み結果::from列と容れ物に書いた塊の識別子と大きさ(三件目の列, 三件目の書いた塊);
     let ファイル = 一時ファイル::try_create()?;
 
     let 読んだ = 頭と塊の列::try_parse容れ物のバイト列(&バイト列, &見出し)?;
@@ -73,11 +73,11 @@ impl 一時ファイル {
     fn try_create() -> Result<Self, Box<dyn Error>> {
         let 時刻 = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let パス = std::env::temp_dir().join(format!("blitz-container-{}-{時刻}.tmp", std::process::id()));
-        File::create_new(&パス)?;
+        drop(File::create_new(&パス)?);
         Ok(Self(パス))
     }
 
-    fn try_read容れ物(&self, バイト列: &[u8]) -> std::io::Result<Result<読んだ容れ物, 容れ物のreadError>> {
+    fn try_read容れ物(&self, バイト列: &[u8]) -> std::io::Result<Result<容れ物の読み込み結果, 容れ物のreadError>> {
         fs::write(&self.0, バイト列)?;
         頭と塊の列::try_read容れ物のファイル(File::open(&self.0)?, &見出し)
     }

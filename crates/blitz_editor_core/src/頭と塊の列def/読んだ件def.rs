@@ -2,10 +2,10 @@
 
 use std::collections::{HashMap, HashSet};
 
-use super::件の構造def::{件の構造, 塊の位置Map};
+use super::件の構造の列def::件の候補;
 use super::前の件の塊を読む工程::try_read前の件の塊;
-use super::容れ物の読み元def::{件の読みの中断, 容れ物の読み元};
-use crate::{塊の識別子, 容れ物に書いた塊, 識別子の付いた塊, 読んだ容れ物, 頭と塊の列};
+use super::容れ物の読み元def::{件の読み込みの中断, 容れ物の読み元};
+use crate::{塊の識別子, 容れ物に書いた塊, 容れ物の読み込み結果, 識別子の付いた塊, 頭と塊の列};
 
 // 候補の本体を読み切り、CRC-32 を確かめた値。
 pub(super) struct 読んだ件 {
@@ -19,31 +19,28 @@ impl 読んだ件 {
         Self { 新しい塊map, 頭, 目録の識別子list }
     }
 
-    pub(super) fn try_into読んだ容れ物<元: 容れ物の読み元>(
+    pub(super) fn try_read容れ物の読み込み結果<読み元の型: 容れ物の読み元>(
         self,
-        読み元: &mut 元,
-        件: &件の構造,
-        塊の位置map: &塊の位置Map,
-    ) -> Result<読んだ容れ物, 件の読みの中断<元::入出力Error>> {
+        読み元: &mut 読み元の型,
+        候補: &件の候補<'_>,
+    ) -> Result<容れ物の読み込み結果, 件の読み込みの中断<読み元の型::入出力Error>> {
         let Self { 新しい塊map, 頭, 目録の識別子list } = self;
-        let 本体 = 件.本体();
         let mut 前の件の識別子set = HashSet::new();
         let mut 前の件の塊の位置list = Vec::new();
         for &識別子 in &目録の識別子list {
             if 新しい塊map.contains_key(&識別子) || !前の件の識別子set.insert(識別子) {
                 continue;
             }
-            let 範囲 = 塊の位置map.get(&識別子).filter(|範囲| 範囲.end <= 本体.start).ok_or(件の読みの中断::採らない)?;
-            前の件の塊の位置list.push((識別子, 範囲));
+            let 位置 = 候補.前の件の塊の位置(識別子).ok_or(件の読み込みの中断::内容不備)?;
+            前の件の塊の位置list.push(位置);
         }
 
         let 前の件の塊map = try_read前の件の塊(読み元, 前の件の塊の位置list)?;
         let 塊list = 目録の識別子list
             .iter()
-            .map(|識別子| 新しい塊map.get(識別子).or_else(|| 前の件の塊map.get(識別子)).cloned().ok_or(件の読みの中断::採らない))
+            .map(|識別子| 新しい塊map.get(識別子).or_else(|| 前の件の塊map.get(識別子)).cloned().ok_or(件の読み込みの中断::内容不備))
             .collect::<Result<Vec<_>, _>>()?;
-        let 全部の識別子 = 塊の位置map.iter().filter_map(|(識別子, 範囲)| (範囲.start < 本体.end).then_some(*識別子));
-        let 容れ物に書いた塊 = 容れ物に書いた塊::from読んだ識別子と大きさ(全部の識別子, 本体.end);
-        Ok(読んだ容れ物::from列と書いた塊(頭と塊の列::from頭と塊list(頭, 塊list), 容れ物に書いた塊))
+        let 容れ物に書いた塊の識別子と大きさ = 容れ物に書いた塊::from読んだ識別子と大きさ(候補.iter候補までの識別子(), 候補.構造().本体の範囲().終わり());
+        Ok(容れ物の読み込み結果::from列と容れ物に書いた塊の識別子と大きさ(頭と塊の列::from頭と塊list(頭, 塊list), 容れ物に書いた塊の識別子と大きさ))
     }
 }

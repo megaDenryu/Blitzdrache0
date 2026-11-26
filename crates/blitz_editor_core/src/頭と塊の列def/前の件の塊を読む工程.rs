@@ -1,45 +1,44 @@
-//! 目録が指す前の件の塊を、位置の小さい順に読む。64 KiB 以下のすき間は同じ読み込みに含め、塊を取り出すときに捨てる。
+//! 目録が指す前の件の塊を、位置の小さい順に塊ごとの配列へ読む。ファイルでは 64 KiB 以下のすき間も先読みの範囲に入れ、同じバッファで読み捨てる。
 
 use std::collections::HashMap;
-use std::ops::Range;
 
-use super::容れ物の読み元def::{件の読みの中断, 容れ物の読み元};
+use super::ファイル内の範囲def::ファイル内の範囲;
+use super::塊の位置def::塊の位置;
+use super::容れ物の読み元def::{件の読み込みの中断, 容れ物の読み元};
+use super::範囲の読み手def::範囲の読み手;
 use crate::{塊の識別子, 識別子の付いた塊};
 
-const 一緒に読むすき間の上限: u64 = 64 * 1024;
+const まとめて読むすき間の最大バイト数: u64 = 64 * 1024;
+const 読み込みバッファの最大バイト数: usize = 64 * 1024;
 
-pub(super) fn try_read前の件の塊<元: 容れ物の読み元>(
-    読み元: &mut 元,
-    mut 塊の位置list: Vec<(塊の識別子, &Range<u64>)>,
-) -> Result<HashMap<塊の識別子, 識別子の付いた塊>, 件の読みの中断<元::入出力Error>> {
-    塊の位置list.sort_unstable_by_key(|(_, 範囲)| (範囲.start, 範囲.end));
-    let mut 残り = 塊の位置list.as_slice();
+pub(super) fn try_read前の件の塊<読み元の型: 容れ物の読み元>(
+    読み元: &mut 読み元の型,
+    mut 塊の位置list: Vec<塊の位置>,
+) -> Result<HashMap<塊の識別子, 識別子の付いた塊>, 件の読み込みの中断<読み元の型::入出力Error>> {
+    塊の位置list.sort_unstable_by_key(|塊| (塊.範囲().先頭(), 塊.範囲().終わり()));
+    let mut 残りの塊の位置list = 塊の位置list.as_slice();
     let mut 塊map = HashMap::new();
-    while let Some((&(最初の識別子, 最初の範囲), 後ろ)) = 残り.split_first() {
-        let mut 終わり = 最初の範囲.end;
-        let 続く塊の数 = 後ろ
-            .iter()
-            .take_while(|(_, 範囲)| {
-                if 範囲.start.saturating_sub(終わり) > 一緒に読むすき間の上限 {
-                    return false;
-                }
-                終わり = 範囲.end;
-                true
-            })
-            .count();
-        let (一緒に読む塊, 次) = 残り.split_at(1 + 続く塊の数);
-        let 読んだ = 読み元.try_範囲を読む(最初の範囲.start..終わり)?;
-        if 続く塊の数 == 0 {
-            塊map.insert(最初の識別子, 識別子の付いた塊::from識別子とバイト列(最初の識別子, 読んだ));
-        } else {
-            for &(識別子, 範囲) in 一緒に読む塊 {
-                let 先頭 = usize::try_from(範囲.start - 最初の範囲.start).map_err(|_| 件の読みの中断::採らない)?;
-                let 終わり = usize::try_from(範囲.end - 最初の範囲.start).map_err(|_| 件の読みの中断::採らない)?;
-                let バイト列 = 読んだ.get(先頭..終わり).ok_or(件の読みの中断::採らない)?.to_vec();
-                塊map.insert(識別子, 識別子の付いた塊::from識別子とバイト列(識別子, バイト列));
+    let mut 読み手 = 範囲の読み手::new(読み元, ファイル内の範囲::fromファイルの長さ(0), 読み込みバッファの最大バイト数);
+    while let Some((最初の塊, 後ろの塊の位置list)) = 残りの塊の位置list.split_first() {
+        let mut 終わり = 最初の塊.範囲().終わり();
+        let 続く塊の数 = 後ろの塊の位置list.iter().take_while(|塊| {
+            let 範囲 = 塊.範囲();
+            if 範囲.先頭().saturating_sub(終わり) > まとめて読むすき間の最大バイト数 {
+                return false;
             }
+            終わり = 範囲.終わり();
+            true
+        }).count();
+        let (一緒に読む塊の位置list, 次) = 残りの塊の位置list.split_at(1 + 続く塊の数);
+        let 範囲 = ファイル内の範囲::try_from先頭と終わり(最初の塊.範囲().先頭(), 終わり).ok_or(件の読み込みの中断::内容不備)?;
+        読み手.範囲を替える(範囲);
+        for 塊 in 一緒に読む塊の位置list {
+            let すき間 = 塊.範囲().先頭().checked_sub(読み手.次の位置()).ok_or(件の読み込みの中断::内容不備)?;
+            読み手.try_読み捨てる(すき間)?;
+            let バイト列 = 読み手.try_readバイト列(塊.範囲().長さ())?;
+            塊map.insert(塊.識別子(), 識別子の付いた塊::from識別子とバイト列(塊.識別子(), バイト列));
         }
-        残り = 次;
+        残りの塊の位置list = 次;
     }
     Ok(塊map)
 }

@@ -6,7 +6,7 @@
 
 use std::collections::HashSet;
 
-use super::to長さのu64;
+use super::バイト数をu64へ変換する;
 use super::件の頭def::件の頭;
 use super::塊の表の組def::塊の表の組;
 use crate::{塊の識別子, 識別子の付いた塊, 頭と塊の列};
@@ -32,7 +32,7 @@ impl<'列> 件の本体<'列> {
         let mut 塊の表 = Vec::with_capacity(数のバイト数 + 塊の表の組::バイト数 * 新しい塊list.len());
         塊の表.extend_from_slice(&to数のバイト列(新しい塊list.len()));
         for 塊 in &新しい塊list {
-            塊の表.extend_from_slice(&塊の表の組::from識別子と長さ(塊.識別子(), to長さのu64(塊.バイト列().len())).toバイト列());
+            塊の表.extend_from_slice(&塊の表の組::from識別子と長さ(塊.識別子(), バイト数をu64へ変換する(塊.バイト列().len())).toバイト列());
         }
         let mut 目録の識別子list = Vec::with_capacity(数のバイト数 + 塊の識別子::バイト数 * 列.塊list().len());
         目録の識別子list.extend_from_slice(&to数のバイト列(列.塊list().len()));
@@ -42,7 +42,7 @@ impl<'列> 件の本体<'列> {
         Self {
             塊の表,
             新しい塊list,
-            頭の長さ: to長さのu64(列.頭().len()).to_le_bytes(),
+            頭の長さ: バイト数をu64へ変換する(列.頭().len()).to_le_bytes(),
             頭: 列.頭(),
             目録の識別子list,
         }
@@ -50,12 +50,12 @@ impl<'列> 件の本体<'列> {
 
     // 列から組む本体のバイト数。バイト列の列を組まず、確かめの値を計算せず、新しい塊の長さと、塊の表と目録の決まった長さを足す。
     pub(super) fn calc大きさ(列: &'列 頭と塊の列, 前の件にあるか: impl Fn(塊の識別子) -> bool) -> u64 {
-        let (新しい塊の数, 新しい塊の長さの和) = Self::iter新しい塊(列, 前の件にあるか).fold((0_u64, 0_u64), |(数, 和), 塊| (数 + 1, 和.saturating_add(to長さのu64(塊.バイト列().len()))));
-        let 塊の表の大きさ = 新しい塊の数.saturating_mul(to長さのu64(塊の表の組::バイト数));
-        let 目録の識別子の大きさ = to長さのu64(列.塊list().len()).saturating_mul(to長さのu64(塊の識別子::バイト数));
+        let (新しい塊の数, 新しい塊の長さの和) = Self::iter新しい塊(列, 前の件にあるか).fold((0_u64, 0_u64), |(数, 和), 塊| (数 + 1, 和.saturating_add(バイト数をu64へ変換する(塊.バイト列().len()))));
+        let 塊の表の大きさ = 新しい塊の数.saturating_mul(バイト数をu64へ変換する(塊の表の組::バイト数));
+        let 目録の識別子の大きさ = バイト数をu64へ変換する(列.塊list().len()).saturating_mul(バイト数をu64へ変換する(塊の識別子::バイト数));
         [数のバイト数, 頭の長さのバイト数, 列.頭().len(), 数のバイト数]
             .into_iter()
-            .map(to長さのu64)
+            .map(バイト数をu64へ変換する)
             .chain([塊の表の大きさ, 新しい塊の長さの和, 目録の識別子の大きさ])
             .fold(0, u64::saturating_add)
     }
@@ -86,7 +86,7 @@ impl<'列> 件の本体<'列> {
             確かめの値の計算器.update(バイト列);
             長さ += バイト列.len();
         }
-        件の頭::from本体の長さと確かめの値(to長さのu64(長さ), 確かめの値の計算器.finalize())
+        件の頭::from本体の長さと確かめの値(バイト数をu64へ変換する(長さ), 確かめの値の計算器.finalize())
     }
 }
 
