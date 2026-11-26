@@ -14,6 +14,15 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(test)]
+#[path = "モデル編集の実測足場tests.rs"]
+mod モデル編集の実測足場tests;
+#[cfg(test)]
+#[path = "モデル編集の内訳足場tests.rs"]
+mod モデル編集の内訳足場tests;
+#[path = "段の時間の計測足場.rs"]
+mod 段の時間の計測足場;
+
 #[path = "uvのつながりの島.rs"]
 mod uvのつながりの島;
 #[path = "uvの層の形.rs"]
