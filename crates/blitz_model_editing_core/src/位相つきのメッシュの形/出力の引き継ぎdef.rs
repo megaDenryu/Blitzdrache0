@@ -120,7 +120,9 @@ impl 領域の引き継ぎList<'_> {
             (属性の値List::真偽(入力の真偽list), Self::頂点(list)) => calc真偽を流した値(list, 入力の真偽list),
             (属性の値List::真偽(入力の真偽list), Self::辺(list)) => calc真偽を流した値(list, 入力の真偽list),
             (属性の値List::真偽(入力の真偽list), Self::面(list)) => calc真偽を流した値(list, 入力の真偽list),
-            (属性の値List::スキンウェイト(入力のウェイトlist), Self::頂点(list)) => 属性の値List::スキンウェイト(Arc::new(list.iter().map(|引き継ぎ| 引き継ぎ.calc頂点のスキンウェイト(入力のウェイトlist.ウェイトlist())).collect())),
+            (属性の値List::スキンウェイト(入力のウェイトlist), Self::頂点(list)) => {
+                属性の値List::スキンウェイト(Arc::new(list.iter().map(|引き継ぎ| 引き継ぎ.calc頂点のスキンウェイト(入力のウェイトlist.ウェイトlist())).collect()))
+            }
             (属性の値List::UV(入力のuvlist), Self::面の角(list)) => 属性の値List::UV(Arc::new(list.iter().map(|引き継ぎ| 引き継ぎ.calc面の角のuv(入力のuvlist.uvlist())).collect())),
             (属性の値List::材質(入力の材質list), Self::面(list)) => 属性の値List::材質(Arc::new(list.iter().map(|引き継ぎ| 引き継ぎ.calc面の材質(入力の材質list.面の材質list())).collect())),
             (_, _) => panic!("属性の値の種類は鍵の領域に合う不変条件が破れている"),
