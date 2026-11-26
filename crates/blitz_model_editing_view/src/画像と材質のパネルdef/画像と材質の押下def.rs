@@ -6,6 +6,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{モデルCommand, モデルの材質Command, モデルの画像Command, 材質, 材質の名前, 材質の識別子, 画像, 画像の名前, 画像の識別子};
 
+use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
 use super::画像と材質の下書きdef::画像と材質の下書き;
 use super::画像と材質の押下resultdef::画像と材質の押下Result;
 use crate::映しているファイルdef::映しているファイル;
@@ -61,7 +62,7 @@ impl 画像と材質の押下 {
             }
             Err(エラー) => 画像と材質の押下Result::入力を断る {
                 できなかったこと: "空の画像を作ること",
-                理由: エラー.to_string(),
+                理由: 画像と材質の欄の確定Error::from画像の名前の失敗(エラー).to_string(),
             },
         }
     }
@@ -80,7 +81,7 @@ impl 画像と材質の押下 {
             }
             Err(エラー) => 画像と材質の押下Result::入力を断る {
                 できなかったこと: "材質を足すこと",
-                理由: エラー.to_string(),
+                理由: 画像と材質の欄の確定Error::from材質の名前の失敗(エラー).to_string(),
             },
         }
     }

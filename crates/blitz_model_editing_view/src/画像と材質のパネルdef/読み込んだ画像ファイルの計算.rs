@@ -6,6 +6,7 @@ use blitz_editor_view::{ファイルを映すパネルの新しい値と求め�
 use blitz_model_editing_core::{モデルCommand, モデルの画像Command, 画像, 画像の名前};
 
 use super::画像と材質のパネル;
+use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
 use crate::映しているファイルdef::映しているファイル;
 
 impl 画像と材質のパネル {
@@ -20,7 +21,7 @@ impl 画像と材質のパネル {
         };
         let 取り込む画像の名前 = match 画像の名前::try_from文字列(画像ファイル.名前()) {
             Ok(画像の名前の値) => 画像の名前の値,
-            Err(エラー) => return ファイルを映すパネルの新しい値と求める操作::from新しい値と入力の拒否(self.clone(), "画像を取り込むこと", エラー),
+            Err(エラー) => return ファイルを映すパネルの新しい値と求める操作::from新しい値と入力の拒否(self.clone(), "画像を取り込むこと", 画像と材質の欄の確定Error::from画像の名前の失敗(エラー)),
         };
         match 画像::try_from符号化したバイト列(画像ファイル.バイト列()) {
             Ok(中身) => {

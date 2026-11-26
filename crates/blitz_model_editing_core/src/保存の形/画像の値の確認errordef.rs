@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::符号化した区画のparseError;
-use crate::{画像の名前の生成Error, 画像の寸法の生成Error};
+use crate::{利用者が付ける名前の生成Error, 画像の寸法の生成Error};
 
 /// 画像の値の確認Errorとは、保存の形にある画像の識別子・名前・寸法・区画の塊(数と中身)が、名前付きの画像Mapの条件を満たさない理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -32,7 +32,7 @@ pub enum 画像の値の確認Error {
     },
     /// 画像の名前が、空か長すぎるか制御文字を含む。
     #[error("画像の名前が使えない: {0}")]
-    名前が使えない(#[from] 画像の名前の生成Error),
+    名前が使えない(利用者が付ける名前の生成Error),
     /// 画像の幅か高さが、1以上4096以下でない。
     #[error("画像の寸法が使えない: {0}")]
     寸法が使えない(#[from] 画像の寸法の生成Error),

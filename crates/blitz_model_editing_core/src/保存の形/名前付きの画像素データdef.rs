@@ -37,7 +37,7 @@ impl 名前付きの画像素データ {
         残りの塊list: &mut impl Iterator<Item = &'塊 識別子の付いた塊>,
         復号した区画map: &mut BTreeMap<塊の識別子, 符号化した区画>,
     ) -> Result<(画像の識別子, 名前付きの画像, Vec<符号化した区画>), 画像の値の確認Error> {
-        let 名前 = 画像の名前::try_from文字列(&self.名前)?;
+        let 名前 = 画像の名前::try_from文字列(&self.名前).map_err(画像の値の確認Error::名前が使えない)?;
         let 寸法 = self.try_to寸法()?;
         let mut 符号化した区画list = Vec::new();
         for (位置, 位置の寸法) in 画像::iter格子の位置と区画の寸法(寸法) {

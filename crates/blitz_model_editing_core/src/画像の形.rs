@@ -37,8 +37,6 @@ mod 画像の区画def;
 mod 画像の区画の生成errordef;
 #[path = "画像の形/画像の名前def.rs"]
 mod 画像の名前def;
-#[path = "画像の形/画像の名前の生成errordef.rs"]
-mod 画像の名前の生成errordef;
 #[path = "画像の形/画像の寸法def.rs"]
 mod 画像の寸法def;
 #[path = "画像の形/画像の寸法の生成errordef.rs"]
@@ -95,7 +93,6 @@ pub use 画像の上の位置の置き換えerrordef::画像の上の位置の�
 pub use 画像の区画def::画像の区画;
 pub use 画像の区画の生成errordef::画像の区画の生成Error;
 pub use 画像の名前def::画像の名前;
-pub use 画像の名前の生成errordef::画像の名前の生成Error;
 pub use 画像の寸法def::画像の寸法;
 pub use 画像の寸法の生成errordef::画像の寸法の生成Error;
 pub use 画像の復号errordef::画像の復号Error;

@@ -5,8 +5,6 @@
 
 #[path = "属性/グループの名前def.rs"]
 mod グループの名前def;
-#[path = "属性/グループの名前の生成errordef.rs"]
-mod グループの名前の生成errordef;
 #[path = "属性/属性の値listdef.rs"]
 mod 属性の値listdef;
 #[path = "属性/属性の名前def.rs"]
@@ -25,7 +23,6 @@ mod 選択の属性def;
 mod 面の材質listdef;
 
 pub use グループの名前def::グループの名前;
-pub use グループの名前の生成errordef::グループの名前の生成Error;
 pub use 属性の値listdef::属性の値List;
 pub use 属性の名前def::属性の名前;
 pub use 属性の鍵def::属性の鍵;

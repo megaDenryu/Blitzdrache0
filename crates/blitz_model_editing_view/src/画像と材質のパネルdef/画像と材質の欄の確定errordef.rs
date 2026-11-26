@@ -5,7 +5,7 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::単位変換Error;
-use blitz_model_editing_core::{材質の係数の生成Error, 材質の名前の生成Error, 画像の名前の生成Error, 画像の寸法の生成Error, 線形の色の生成Error};
+use blitz_model_editing_core::{利用者が付ける名前の生成Error, 材質の係数の生成Error, 画像の寸法の生成Error, 線形の色の生成Error};
 
 /// 画像と材質の欄の確定Errorとは、利用者が欄で確定した値を、コアの値にできない理由のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -42,6 +42,16 @@ impl 画像と材質の欄の確定Error {
         }
     }
 
+    /// 画像の名前が使えない。理由の頭に、画像の名前の失敗であることを付ける。
+    pub(crate) fn from画像の名前の失敗(誤り: 利用者が付ける名前の生成Error) -> Self {
+        Self::値を使えない { 理由: format!("画像の名前が使えない: {誤り}") }
+    }
+
+    /// 材質の名前が使えない。理由の頭に、材質の名前の失敗であることを付ける。
+    pub(crate) fn from材質の名前の失敗(誤り: 利用者が付ける名前の生成Error) -> Self {
+        Self::値を使えない { 理由: format!("材質の名前が使えない: {誤り}") }
+    }
+
     /// 画像の寸法の幅か高さが整数でない。
     pub(crate) fn 寸法が整数でない() -> Self {
         Self::値を使えない {
@@ -50,20 +60,8 @@ impl 画像と材質の欄の確定Error {
     }
 }
 
-impl From<画像の名前の生成Error> for 画像と材質の欄の確定Error {
-    fn from(誤り: 画像の名前の生成Error) -> Self {
-        Self::値を使えない { 理由: 誤り.to_string() }
-    }
-}
-
 impl From<画像の寸法の生成Error> for 画像と材質の欄の確定Error {
     fn from(誤り: 画像の寸法の生成Error) -> Self {
-        Self::値を使えない { 理由: 誤り.to_string() }
-    }
-}
-
-impl From<材質の名前の生成Error> for 画像と材質の欄の確定Error {
-    fn from(誤り: 材質の名前の生成Error) -> Self {
         Self::値を使えない { 理由: 誤り.to_string() }
     }
 }

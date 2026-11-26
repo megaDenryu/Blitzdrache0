@@ -5,7 +5,7 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{単位の量の生成Error, 単位変換Error};
-use blitz_model_editing_core::{グループの名前の生成Error, 押し出しの設定の生成Error, 箱の分割数の生成Error, 箱の寸法の生成Error, 鏡に映す設定の生成Error, 面取りの設定の生成Error};
+use blitz_model_editing_core::{利用者が付ける名前の生成Error, 押し出しの設定の生成Error, 箱の分割数の生成Error, 箱の寸法の生成Error, 鏡に映す設定の生成Error, 面取りの設定の生成Error};
 
 /// 欄の確定Errorとは、利用者が欄で確定した値を、箱の寸法・鏡に映す設定・押し出しの設定・面取りの設定・グループの名前のどれかにできない理由のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -29,7 +29,7 @@ pub(crate) enum 欄の確定Error {
     /// 面取りの幅が範囲の外である。
     面取りの設定が範囲の外(面取りの設定の生成Error),
     /// グループの名前が使えない。
-    グループの名前が使えない(グループの名前の生成Error),
+    グループの名前が使えない(利用者が付ける名前の生成Error),
     /// シェイプキーの強さにできない(単精度へ狭められないか、0以上1以下でない)。
     シェイプキーの強さにできない { 理由: String },
 }
@@ -49,7 +49,7 @@ impl fmt::Display for 欄の確定Error {
             Self::当て先の名前が選べる名前に無い { 名前 } => write!(f, "当て先「{名前}」は選べる名前に無い"),
             Self::押し出しの設定が範囲の外(誤り) => write!(f, "{誤り}"),
             Self::面取りの設定が範囲の外(誤り) => write!(f, "{誤り}"),
-            Self::グループの名前が使えない(誤り) => write!(f, "{誤り}"),
+            Self::グループの名前が使えない(誤り) => write!(f, "グループの名前が使えない: {誤り}"),
             Self::シェイプキーの強さにできない { 理由 } => write!(f, "シェイプキーの強さにできない値である({理由})"),
         }
     }
@@ -82,12 +82,6 @@ impl From<押し出しの設定の生成Error> for 欄の確定Error {
 impl From<面取りの設定の生成Error> for 欄の確定Error {
     fn from(誤り: 面取りの設定の生成Error) -> Self {
         Self::面取りの設定が範囲の外(誤り)
-    }
-}
-
-impl From<グループの名前の生成Error> for 欄の確定Error {
-    fn from(誤り: グループの名前の生成Error) -> Self {
-        Self::グループの名前が使えない(誤り)
     }
 }
 

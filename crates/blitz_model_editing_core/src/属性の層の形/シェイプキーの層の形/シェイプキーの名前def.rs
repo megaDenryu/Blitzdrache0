@@ -2,35 +2,24 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::シェイプキーの名前の生成Error;
-
-const 文字数の上限: usize = 64;
+use crate::利用者が付ける名前def::利用者が付ける名前;
+use crate::利用者が付ける名前の生成Error;
 
 /// シェイプキーの名前とは、利用者が付ける、シェイプキーの名前のことである。空でなく、64文字以下で、制御文字を含まない。同じ層の中で重複しない。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct シェイプキーの名前(String);
+pub struct シェイプキーの名前(利用者が付ける名前);
 
 impl M不変Data for シェイプキーの名前 {}
 impl MValueObject for シェイプキーの名前 {}
 
 impl シェイプキーの名前 {
-    /// 文字列を確認して、シェイプキーの名前を作る。空か、64文字を超えるか、制御文字を含むなら拒む。
-    pub fn try_from文字列(文字列: &str) -> Result<Self, シェイプキーの名前の生成Error> {
-        if 文字列.is_empty() {
-            return Err(シェイプキーの名前の生成Error::空である);
-        }
-        let 文字数 = 文字列.chars().count();
-        if 文字数 > 文字数の上限 {
-            return Err(シェイプキーの名前の生成Error::長すぎる { 文字数, 上限: 文字数の上限 });
-        }
-        if 文字列.chars().any(char::is_control) {
-            return Err(シェイプキーの名前の生成Error::制御文字を含む);
-        }
-        Ok(Self(文字列.to_owned()))
+    /// 文字列を確認して、シェイプキーの名前を作る。空か、64文字を超えるか、制御文字を含むなら断る。
+    pub fn try_from文字列(文字列: &str) -> Result<Self, 利用者が付ける名前の生成Error> {
+        利用者が付ける名前::try_from文字列(文字列).map(Self)
     }
 
     /// シェイプキーの名前の文字列。
     pub fn 文字列(&self) -> &str {
-        &self.0
+        self.0.文字列()
     }
 }

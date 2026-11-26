@@ -22,5 +22,5 @@ pub(crate) fn try_from当て先の表記(表記: &str) -> Result<当て先の選
         return Ok(当て先の選び方::全部);
     }
     let 名前 = 表記.strip_prefix(グループの表記の接頭辞).ok_or_else(|| 欄の確定Error::当て先の名前が選べる名前に無い { 名前: 表記.to_owned() })?;
-    Ok(当て先の選び方::グループ(グループの名前::try_from文字列(名前)?))
+    Ok(当て先の選び方::グループ(グループの名前::try_from文字列(名前).map_err(欄の確定Error::グループの名前が使えない)?))
 }
