@@ -13,7 +13,7 @@ use crate::お知らせ欄へ出す知らせdef::お知らせ欄へ出す知ら�
 
 impl イベントループの受け手 {
     /// 描画1回が返した、Web の画面のパネルが求めた操作を行う。できなかったことは、お知らせ欄で知らせる。
-    pub(super) fn web画面の求めを行う(&mut self, web配信の操作list: Vec<Web配信の操作>) {
+    pub(super) fn web画面が求めた操作を行う(&mut self, web配信の操作list: Vec<Web配信の操作>) {
         for 求め in web配信の操作list {
             self.web配信の操作を行う(求め);
         }
