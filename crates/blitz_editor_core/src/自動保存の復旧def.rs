@@ -8,7 +8,6 @@ use std::io;
 
 use crate::ファイルを開く係def::ファイルを開く係;
 use crate::種類の登録簿とプロジェクトフォルダーdef::種類の登録簿とプロジェクトフォルダー;
-use crate::自動保存のファイルdef::自動保存のファイル;
 use crate::自動保存の候補def::自動保存の候補;
 use crate::開いているファイルlistdef::開いているファイルList;
 use crate::{自動保存Error, 自動保存ErrorList, 自動保存の候補List};
@@ -59,7 +58,7 @@ impl<'開いているファイルの管理> 自動保存の復旧<'開いてい�
             .iter候補()
             .filter_map(|候補| {
                 let 場所 = 候補.場所の組();
-                自動保存のファイル::try_ファイルを消す(場所.自動保存先()).map_err(|失敗| 自動保存Error::from削除失敗(場所.相対パス().clone(), 失敗)).err()
+                場所.自動保存先().ファイル().try_無ければ良しとして消す().map_err(|失敗| 自動保存Error::from削除失敗(場所.相対パス().clone(), 失敗)).err()
             })
             .collect()
     }

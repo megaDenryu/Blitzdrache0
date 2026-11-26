@@ -6,8 +6,12 @@ use std::fmt::Display;
 
 use blitz_design::{MValueObject, M不変Data};
 
+#[path = "自動保存errordef/後始末errordef.rs"]
+mod 後始末errordef;
 #[path = "自動保存errordef/自動保存の操作def.rs"]
 mod 自動保存の操作def;
+
+pub(crate) use 後始末errordef::後始末Error;
 
 use crate::{ファイルの追加Error, プロジェクトフォルダーからの相対パス, 保存の形のバージョンの確認Error};
 use 自動保存の操作def::自動保存の操作;
@@ -17,7 +21,6 @@ use 自動保存の操作def::自動保存の操作;
 pub struct 自動保存Error {
     保存先: プロジェクトフォルダーからの相対パス,
     操作: 自動保存の操作,
-    元の保存先の表記: Option<String>,
     説明: String,
     バージョン不一致の理由: Option<保存の形のバージョンの確認Error>,
 }
@@ -26,32 +29,29 @@ impl M不変Data for 自動保存Error {}
 impl MValueObject for 自動保存Error {}
 
 impl 自動保存Error {
-    pub(crate) fn from書き込み失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
-        Self::from操作と保存先と理由(保存先, 自動保存の操作::書き込み, 理由)
+    pub(crate) fn from書き込み失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display, 後始末: Option<後始末Error>) -> Self {
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::書き込み, 後始末Error::to失敗の文(理由, 後始末))
     }
 
-    pub(crate) fn from名前の変更失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
-        Self::from操作と保存先と理由(保存先, 自動保存の操作::名前の変更, 理由)
+    pub(crate) fn from名前の変更失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display, 後始末: Option<後始末Error>) -> Self {
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::名前の変更, 後始末Error::to失敗の文(理由, 後始末))
     }
 
     pub(crate) fn from削除失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
-        Self::from操作と保存先と理由(保存先, 自動保存の操作::削除, 理由)
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::削除, 理由.to_string())
     }
 
-    // 元の名前に登録済みの拡張子が無いときも、起動時の削除失敗の文には元の名前を添える。
+    // 元の保存先を相対パスにできないときも、起動時の削除失敗の文には元の表記を添える。
     pub(crate) fn from元の保存先の表記と削除失敗(自動保存先: プロジェクトフォルダーからの相対パス, 元の表記: String, 理由: impl Display) -> Self {
-        Self {
-            元の保存先の表記: Some(元の表記),
-            ..Self::from削除失敗(自動保存先, 理由)
-        }
+        Self::from操作と保存先と理由(自動保存先, 自動保存の操作::元の表記だけを得た保存済み用のファイルの削除(元の表記), 理由.to_string())
     }
 
-    pub(crate) fn from書き込みスレッドの起動失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
-        Self::from操作と保存先と理由(保存先, 自動保存の操作::書き込みスレッドの起動, 理由)
+    pub(crate) fn from書き手のスレッドの起動失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::書き手のスレッドの起動, 理由.to_string())
     }
 
     pub(crate) fn from復元失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
-        Self::from操作と保存先と理由(保存先, 自動保存の操作::復元, 理由)
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::復元, 理由.to_string())
     }
 
     /// 自動保存のファイルの中身から開いているファイルを足せなかった理由から作る。理由が保存の形のバージョンの不一致なら、その理由を持つ。
@@ -59,18 +59,16 @@ impl 自動保存Error {
         Self {
             保存先,
             操作: 自動保存の操作::復元,
-            元の保存先の表記: None,
             説明: 理由.to_string(),
             バージョン不一致の理由: 理由.バージョン不一致の理由().copied(),
         }
     }
 
-    fn from操作と保存先と理由(保存先: プロジェクトフォルダーからの相対パス, 操作: 自動保存の操作, 理由: impl Display) -> Self {
+    fn from操作と保存先と理由(保存先: プロジェクトフォルダーからの相対パス, 操作: 自動保存の操作, 説明: String) -> Self {
         Self {
             保存先,
             操作,
-            元の保存先の表記: None,
-            説明: 理由.to_string(),
+            説明,
             バージョン不一致の理由: None,
         }
     }
@@ -82,10 +80,7 @@ impl 自動保存Error {
 
     /// 何ができなかったかを言う文。理由は含まない。
     pub fn 失敗した操作の文(&self) -> String {
-        match &self.元の保存先の表記 {
-            Some(表記) => format!("元の保存先 {表記} に対応する保存済みのときの自動保存のファイルを消せなかった"),
-            None => self.操作.to失敗した操作の文(&self.保存先),
-        }
+        self.操作.to失敗した操作の文(&self.保存先)
     }
 
     /// できなかった理由の文。
