@@ -59,7 +59,7 @@ impl 容れ物に書いた塊 {
 
     // 件を末尾へ足した後のファイルの、容れ物に書いた塊。
     #[must_use]
-    pub(crate) fn with件を足した(self, 件: &書く件<'_>) -> Self {
+    pub(crate) fn with件を足す(self, 件: &書く件<'_>) -> Self {
         let Self { mut 識別子set, ファイルの大きさ } = self;
         識別子set.extend(件.iter新しい塊の識別子());
         Self {

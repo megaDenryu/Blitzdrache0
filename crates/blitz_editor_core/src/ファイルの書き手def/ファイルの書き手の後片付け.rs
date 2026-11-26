@@ -10,10 +10,10 @@ impl Drop for ファイルの書き手 {
             return;
         };
         self.共有状態.受け渡し口().停止を指示する();
-        if let Err(panicの情報) = スレッド.join()
+        if let Err(異常終了の中身) = スレッド.join()
             && !std::thread::panicking()
         {
-            std::panic::resume_unwind(panicの情報);
+            std::panic::resume_unwind(異常終了の中身);
         }
     }
 }

@@ -67,7 +67,7 @@ impl ファイルの書き手 {
             (false, 自動保存の使い方::使わない) => return 自動保存ErrorList::default(),
         };
         let スレッドの起動失敗 = if 仕事.書き手のスレッドで組むか() {
-            self.書き手のスレッドを起こす().and_then(|理由| self.共有状態.書き手のスレッドを起こせなかった失敗を作る(理由))
+            self.書き手のスレッドを起こす().and_then(|理由| self.共有状態.to書き手のスレッドを起こせなかった失敗(理由))
         } else {
             None
         };
@@ -155,7 +155,7 @@ impl ファイルの書き手 {
             return;
         };
         match スレッド.join() {
-            Err(panicの情報) => std::panic::resume_unwind(panicの情報),
+            Err(異常終了の中身) => std::panic::resume_unwind(異常終了の中身),
             Ok(()) => panic!("書き手のスレッドが止まったと入れたのに、正常に終わった。止まったと入れるのは panic で巻き戻るときだけという不変条件が破れた"),
         }
     }

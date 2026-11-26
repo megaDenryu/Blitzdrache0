@@ -23,7 +23,7 @@ impl 自動保存の持ち主 {
 
     // 書けなかった後の持ち主。持つかは変えず、容れ物に書いた塊を捨てる(次は全部を書き直す)。
     #[must_use]
-    pub(crate) fn with容れ物に書いた塊を捨てた(&self) -> Self {
+    pub(crate) fn with容れ物に書いた塊を捨てる(&self) -> Self {
         match self {
             Self::この起動 { .. } => Self::容れ物に書いた塊を持たないこの起動,
             Self::ほかの起動 => Self::ほかの起動,

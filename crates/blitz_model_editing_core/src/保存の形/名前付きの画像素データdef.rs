@@ -34,14 +34,14 @@ impl 名前付きの画像素データ {
     // 同じ識別子の塊は画像をまたいで1回だけ復号し、その塊を参照するすべての位置に同じ区画の `Arc` を置く。読んだ塊は符号化した区画として残し、開いた直後の保存で使い回す。
     pub(super) fn try_into名前付きの画像と符号化した区画list<'塊>(
         self,
-        残りの塊iter: &mut impl Iterator<Item = &'塊 識別子の付いた塊>,
+        iter残りの塊: &mut impl Iterator<Item = &'塊 識別子の付いた塊>,
         復号した区画map: &mut BTreeMap<塊の識別子, 符号化した区画>,
     ) -> Result<(画像の識別子, 名前付きの画像, Vec<符号化した区画>), 画像の値の確認Error> {
         let 名前 = 画像の名前::try_from文字列(&self.名前).map_err(画像の値の確認Error::名前が使えない)?;
         let 寸法 = self.try_to寸法()?;
         let mut 符号化した区画list = Vec::new();
         for (位置, 位置の寸法) in 画像::iter格子の位置と区画の寸法(寸法) {
-            let 塊 = 残りの塊iter.next().ok_or(画像の値の確認Error::区画の塊が足りない { 画像: self.識別子 })?;
+            let 塊 = iter残りの塊.next().ok_or(画像の値の確認Error::区画の塊が足りない { 画像: self.識別子 })?;
             let 符号化 = match 復号した区画map.get(&塊.識別子()) {
                 Some(復号済みの区画) => check復号した区画の寸法(復号済みの区画, 位置の寸法).map(|()| 復号済みの区画.clone()),
                 None => 符号化した区画::try_from塊と位置の寸法(塊, 位置の寸法).inspect(|符号化| {

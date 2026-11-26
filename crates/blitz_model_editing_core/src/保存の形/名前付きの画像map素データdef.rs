@@ -41,9 +41,9 @@ impl 名前付きの画像Map素データ {
         let mut 画像map = BTreeMap::new();
         let mut 画像ごとのmap = BTreeMap::new();
         let mut 復号した区画map = BTreeMap::new();
-        let mut 残りの塊iter = 区画の塊list.iter();
+        let mut iter残りの塊 = 区画の塊list.iter();
         for 画像 in self.画像list {
-            let (識別子, 名前付きの画像, 符号化した区画list) = 画像.try_into名前付きの画像と符号化した区画list(&mut 残りの塊iter, &mut 復号した区画map)?;
+            let (識別子, 名前付きの画像, 符号化した区画list) = 画像.try_into名前付きの画像と符号化した区画list(&mut iter残りの塊, &mut 復号した区画map)?;
             if 識別子 >= 次に発行する識別子 {
                 return Err(画像の値の確認Error::識別子が次に発行する識別子以上 {
                     画像: 識別子.番号(),
@@ -55,7 +55,7 @@ impl 名前付きの画像Map素データ {
             }
             画像ごとのmap.insert(識別子, 符号化した区画list);
         }
-        let 余った塊list = 残りの塊iter.as_slice();
+        let 余った塊list = iter残りの塊.as_slice();
         if !余った塊list.is_empty() {
             return Err(画像の値の確認Error::区画の塊が余る { 余った数: 余った塊list.len() });
         }

@@ -69,7 +69,7 @@ impl 書き手と共有する状態 {
     }
 
     // 書き手のスレッドを起こせなかった失敗を作る。使わない起動では None を返す。
-    pub(super) fn 書き手のスレッドを起こせなかった失敗を作る(&self, 理由: std::io::Error) -> Option<自動保存Error> {
+    pub(super) fn to書き手のスレッドを起こせなかった失敗(&self, 理由: std::io::Error) -> Option<自動保存Error> {
         self.ファイルをロックする().to書き手のスレッドを起こせなかった失敗(理由)
     }
 
