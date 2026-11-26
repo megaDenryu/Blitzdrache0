@@ -11,7 +11,7 @@ use crate::欄の確定errordef::欄の確定Error;
 
 /// 欄の値を長さ(メートル)へ変換する。メートルの数の欄の値だけを受け付け、倍精度の値を単精度へ狭める。
 pub(crate) fn try_to長さ(値: &欄の値) -> Result<メートル, 欄の確定Error> {
-    let 欄の値::メートル(数) = 値 else {
+    let Some(数) = 値.asメートル() else {
         return Err(欄の確定Error::値の種類が合わない { 期待する種類: "メートル" });
     };
     Ok(メートル::try_new(try_to単精度の無次元量(数.値())?)?)

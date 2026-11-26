@@ -21,30 +21,21 @@ pub(crate) trait 欄の値から単位の値への変換 {
 
 impl 欄の値から単位の値への変換 for 欄の値 {
     fn try_to文字列(&self) -> Result<&str, 配置情報の欄の適用Error> {
-        match self {
-            Self::文字列(文字列) => Ok(文字列),
-            Self::メートル(_) | Self::度(_) | Self::倍率(_) | Self::番号(_) | Self::選択肢(_) => Err(配置情報の欄の適用Error::欄の値の種類が違う),
-        }
+        self.as文字列().ok_or(配置情報の欄の適用Error::欄の値の種類が違う)
     }
 
     fn try_to大域メートル(&self) -> Result<大域メートル, 配置情報の欄の適用Error> {
-        match self {
-            Self::メートル(数) => 大域メートル::try_new(数.値()).map_err(|_| 配置情報の値の生成Error::位置が有限でない.into()),
-            Self::文字列(_) | Self::度(_) | Self::倍率(_) | Self::番号(_) | Self::選択肢(_) => Err(配置情報の欄の適用Error::欄の値の種類が違う),
-        }
+        let 数 = self.asメートル().ok_or(配置情報の欄の適用Error::欄の値の種類が違う)?;
+        大域メートル::try_new(数.値()).map_err(|_| 配置情報の値の生成Error::位置が有限でない.into())
     }
 
     fn try_toラジアン(&self) -> Result<ラジアン, 配置情報の欄の適用Error> {
-        match self {
-            Self::度(数) => try_to単精度の無次元量(数.値()).map(ラジアン::度から).map_err(|_| 配置情報の値の生成Error::角度が有限でない.into()),
-            Self::文字列(_) | Self::メートル(_) | Self::倍率(_) | Self::番号(_) | Self::選択肢(_) => Err(配置情報の欄の適用Error::欄の値の種類が違う),
-        }
+        let 数 = self.as度().ok_or(配置情報の欄の適用Error::欄の値の種類が違う)?;
+        try_to単精度の無次元量(数.値()).map(ラジアン::度から).map_err(|_| 配置情報の値の生成Error::角度が有限でない.into())
     }
 
     fn try_to単精度の倍率(&self) -> Result<f32, 配置情報の欄の適用Error> {
-        match self {
-            Self::倍率(数) => try_to単精度の無次元量(数.値()).map_err(|_| 配置情報の値の生成Error::倍率が正の有限値でない.into()),
-            Self::文字列(_) | Self::メートル(_) | Self::度(_) | Self::番号(_) | Self::選択肢(_) => Err(配置情報の欄の適用Error::欄の値の種類が違う),
-        }
+        let 数 = self.as倍率().ok_or(配置情報の欄の適用Error::欄の値の種類が違う)?;
+        try_to単精度の無次元量(数.値()).map_err(|_| 配置情報の値の生成Error::倍率が正の有限値でない.into())
     }
 }

@@ -49,4 +49,20 @@ impl 欄の値 {
             Self::文字列(_) | Self::メートル(_) | Self::度(_) | Self::番号(_) | Self::選択肢(_) => None,
         }
     }
+
+    /// メートルの数の欄の値なら、その数。ほかの種類の値なら無い。
+    pub fn asメートル(&self) -> Option<欄の数値> {
+        match self {
+            Self::メートル(数) => Some(*数),
+            Self::文字列(_) | Self::度(_) | Self::倍率(_) | Self::番号(_) | Self::選択肢(_) => None,
+        }
+    }
+
+    /// 度の数の欄の値なら、その数。ほかの種類の値なら無い。
+    pub fn as度(&self) -> Option<欄の数値> {
+        match self {
+            Self::度(数) => Some(*数),
+            Self::文字列(_) | Self::メートル(_) | Self::倍率(_) | Self::番号(_) | Self::選択肢(_) => None,
+        }
+    }
 }
