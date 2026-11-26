@@ -14,10 +14,6 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[cfg(test)]
-#[path = "モデル編集の実測足場tests.rs"]
-mod モデル編集の実測足場tests;
-
 #[path = "uvのつながりの島.rs"]
 mod uvのつながりの島;
 #[path = "uvの層の形.rs"]

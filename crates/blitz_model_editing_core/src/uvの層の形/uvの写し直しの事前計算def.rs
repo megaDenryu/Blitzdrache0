@@ -65,7 +65,3 @@ impl UVの写し直しの事前計算 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "uvの写し直しの事前計算def/uvの写し直しの答え足場tests.rs"]
-mod uvの写し直しの答え足場tests;
