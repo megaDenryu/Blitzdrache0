@@ -94,7 +94,7 @@ impl 本体の材料 {
         };
         let ドラッグ = 選択.ドラッグ();
         let Some(面の図形) = 選択.find図形list(ドラッグ.and_then(左ボタンのドラッグの途中::find仮の移動)) else {
-            return Self::案内(uvを読めないときの案内(ファイル.層の状態(選択.選んだ層().層())));
+            return Self::案内(uvを読めないときの案内(ファイル.ファイル().find層の状態(選択.選んだ層().層())));
         };
         let mut 図形list = 目盛りと四角形の図形list();
         図形list.extend(面の図形);
