@@ -13,12 +13,12 @@ use super::符号化した区画def::符号化した区画;
 use crate::{名前付きの画像Map, 画像の識別子};
 
 #[derive(Serialize, Deserialize)]
-pub(super) struct 名前付きの画像map素データ {
+pub(super) struct 名前付きの画像Map素データ {
     画像list: Vec<名前付きの画像素データ>,
     次に発行する識別子: u32,
 }
 
-impl 名前付きの画像map素データ {
+impl 名前付きの画像Map素データ {
     pub(super) fn from名前付きの画像map(画像map: &名前付きの画像Map) -> Self {
         Self {
             画像list: 画像map.iter画像().map(|(識別子, 名前付きの画像)| 名前付きの画像素データ::from名前付きの画像(識別子, 名前付きの画像)).collect(),

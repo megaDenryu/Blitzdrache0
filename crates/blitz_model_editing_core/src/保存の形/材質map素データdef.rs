@@ -10,12 +10,12 @@ use super::材質素データdef::材質素データ;
 use crate::{材質Map, 材質の識別子};
 
 #[derive(Serialize, Deserialize)]
-pub(super) struct 材質map素データ {
+pub(super) struct 材質Map素データ {
     材質list: Vec<材質素データ>,
     次に発行する識別子: u32,
 }
 
-impl 材質map素データ {
+impl 材質Map素データ {
     pub(super) fn from材質map(材質map: &材質Map) -> Self {
         Self {
             材質list: 材質map.iter材質().map(|(識別子, 材質)| 材質素データ::from材質(識別子, 材質)).collect(),

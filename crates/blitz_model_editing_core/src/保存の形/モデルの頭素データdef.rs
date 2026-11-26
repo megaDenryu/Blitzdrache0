@@ -9,23 +9,23 @@ use serde::{Deserialize, Serialize};
 
 use super::モデルの形素データdef::モデルの形素データ;
 use super::モデルの符号化結果def::モデルの符号化結果;
-use super::名前付きの画像map素データdef::名前付きの画像map素データ;
-use super::材質map素データdef::材質map素データ;
+use super::名前付きの画像map素データdef::名前付きの画像Map素データ;
+use super::材質map素データdef::材質Map素データ;
 use super::{モデルのreadError, モデルの値の確認Error};
 use crate::モデルのファイル;
 use crate::モデルの編集ファイル::モデル全体の値;
 
 #[derive(Serialize, Deserialize)]
 pub(crate) struct モデルの頭素データ {
-    名前付きの画像map: 名前付きの画像map素データ,
-    材質map: 材質map素データ,
+    名前付きの画像map: 名前付きの画像Map素データ,
+    材質map: 材質Map素データ,
 }
 
 impl モデルの頭素データ {
     pub(crate) fn fromモデルのファイル(ファイル: &モデルのファイル) -> Self {
         Self {
-            名前付きの画像map: 名前付きの画像map素データ::from名前付きの画像map(ファイル.名前付きの画像map()),
-            材質map: 材質map素データ::from材質map(ファイル.材質map()),
+            名前付きの画像map: 名前付きの画像Map素データ::from名前付きの画像map(ファイル.名前付きの画像map()),
+            材質map: 材質Map素データ::from材質map(ファイル.材質map()),
         }
     }
 
