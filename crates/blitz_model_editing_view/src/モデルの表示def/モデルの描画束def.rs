@@ -10,6 +10,9 @@
 
 #[path = "モデルの描画束def/足した描画束def.rs"]
 mod 足した描画束def;
+#[cfg(test)]
+#[path = "モデルの描画束def/三角形分割の持ち越しの足場tests.rs"]
+mod 三角形分割の持ち越しの足場tests;
 
 use blitz_editor_draw_bundle::{描画束の借用, 描画束の番号の割り当て};
 use blitz_engine::メッシュデータ;
