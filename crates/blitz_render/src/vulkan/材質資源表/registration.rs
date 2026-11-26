@@ -84,6 +84,11 @@ impl 材質登録簿 {
         self.束別.iter().flat_map(|(_, 保持)| 保持.iter参照する編集する画像())
     }
 
+    /// GPUの画像を捨てた編集する画像の、画像IDへの対応を消す。前提: 保持中のどの材質もその画像を借りていない。
+    pub(in crate::vulkan::材質資源表) fn 捨てた編集する画像の対応を消す(&mut self, 捨てた画像list: &[編集する画像の識別子]) {
+        self.発番.捨てた編集する画像の対応を消す(捨てた画像list);
+    }
+
     pub(in crate::vulkan::材質資源表) fn 全て解除する(&mut self) {
         self.束別.clear();
     }
