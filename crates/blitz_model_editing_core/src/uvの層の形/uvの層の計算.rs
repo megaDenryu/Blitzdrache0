@@ -7,11 +7,12 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::UVの層;
+use super::識別子で追えたuvlistdef::識別子で追えたUVList;
 use crate::{位相つきのメッシュ, 属性の値List, 属性の名前, 属性の鍵, 属性の領域, 層の状態, 層の計算の結果, 面の角のUV, 面の角のUVList};
 
-// 控えから今のメッシュへ写し直した、面の角の並び順の UV の列と、控えで `置いた` だった値を持ち越せずに未設定になった面の角の数。
+// 控えから今のメッシュへ写し直した、面の角の並び順の UV の列と、控えで `置いた` だった値を持ち越せずに未設定になった面の角の数。UV の層を当てるときと、UVの写し直しの事前計算が、同じこの値から結果を作る。
 #[derive(Debug, Clone, PartialEq)]
-struct 写し直したUV {
+pub(super) struct 写し直したUV {
     uvlist: Vec<面の角のUV>,
     失った数: usize,
 }
@@ -20,6 +21,12 @@ impl M不変Data for 写し直したUV {}
 impl MValueObject for 写し直したUV {}
 
 impl 写し直したUV {
+    // 識別子で追えた列と、それを位置で写し直して埋めた列から作る。失った数は、識別子で追えた列から数える。
+    pub(super) fn from識別子で追えたuvlistと写し直したuvlist(識別子で追えたuvlist: &識別子で追えたUVList, uvlist: Vec<面の角のUV>) -> Self {
+        let 失った数 = 識別子で追えたuvlist.calc失った数(&uvlist);
+        Self { uvlist, 失った数 }
+    }
+
     // 判断5に基づく層の状態を返す。失った数が0であるか面の角が無ければ「当てた」、全部の面の角を失えば「当て先の全部を失った」、それ以外は「当て先の一部を失った」とする。
     fn calc層の状態(&self) -> 層の状態 {
         if self.失った数 == 0 || self.uvlist.is_empty() {
@@ -32,7 +39,7 @@ impl 写し直したUV {
     }
 
     // 入力へ、この UV の列を置いた結果。当て先の全部を失ったなら、入力をそのまま渡す。
-    fn into入力へ置いた結果(self, 入力: &Arc<位相つきのメッシュ>) -> 層の計算の結果 {
+    pub(super) fn into入力へ置いた結果(self, 入力: &Arc<位相つきのメッシュ>) -> 層の計算の結果 {
         let 状態 = self.calc層の状態();
         if 状態 == 層の状態::当て先の全部を失った {
             return 層の計算の結果::from入力のまま(入力, 状態);
@@ -69,9 +76,8 @@ impl UVの層 {
                 uvlist: self.uvlist().to_vec(), 失った数: 0
             };
         }
-        let 識別子で追えたlist = self.calc識別子で追えたuvlist(入力);
-        let uvlist = self.calc位置で写し直した面の角のuvlist(入力, &識別子で追えたlist);
-        let 失った数 = uvlist.iter().zip(&識別子で追えたlist).filter(|(値, 追えた値)| **値 == 面の角のUV::未設定 && **追えた値 != Some(面の角のUV::未設定)).count();
-        写し直したUV { uvlist, 失った数 }
+        let 識別子で追えたuvlist = self.calc識別子で追えたuvlist(入力);
+        let uvlist = self.calc位置で写し直した面の角のuvlist(入力, &識別子で追えたuvlist);
+        写し直したUV::from識別子で追えたuvlistと写し直したuvlist(&識別子で追えたuvlist, uvlist)
     }
 }

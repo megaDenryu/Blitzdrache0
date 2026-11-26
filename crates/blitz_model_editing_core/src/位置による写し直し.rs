@@ -48,4 +48,4 @@ pub(crate) use 変位の対応listdef::変位の対応List;
 pub(crate) use 控えた値の頂点def::控えた値の頂点;
 pub(crate) use 範囲の外の扱いdef::範囲の外の扱い;
 pub(crate) use 面の上で混ぜる値def::面の上で混ぜる値;
-pub(crate) use 面の角の値補間def::面の角の値補間;
+pub(crate) use 面の角の値補間def::{動いた元の面を差し替えた索引, 面の角の値補間, 面の角の値補間の組み立て器};

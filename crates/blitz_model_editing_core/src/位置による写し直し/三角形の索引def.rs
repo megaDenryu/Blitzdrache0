@@ -27,11 +27,6 @@ impl<'a, 値: 面の上で混ぜる値> 三角形の索引<'a, 値> {
         self.木.as_ref().map(三角形の箱の木::範囲)
     }
 
-    // 索引が持つ三角形の列。
-    pub(super) fn 三角形list(&self) -> &値を持つ三角形List<'a, 値> {
-        &self.三角形list
-    }
-
     // 対象の位置に一番近い三角形の最近点の候補を、最近点へ書き込む。三角形が1つも無ければ何もしない。
     pub(super) fn find最近点(&self, 対象: 位置<ローカル>, 最近点: &mut Option<最近点の候補<'a, 値>>) {
         if let Some(木) = &self.木 {
