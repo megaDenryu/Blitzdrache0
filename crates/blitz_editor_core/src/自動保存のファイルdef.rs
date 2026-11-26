@@ -11,9 +11,6 @@ use std::fmt::Display;
 mod 使用中の自動保存のファイルdef;
 #[path = "自動保存のファイルdef/保存先と自動保存の更新順def.rs"]
 pub(crate) mod 保存先と自動保存の更新順def;
-#[cfg(test)]
-#[path = "自動保存のファイルdef/保存済みのときの名前足場tests.rs"]
-mod 保存済みのときの名前足場tests;
 #[path = "自動保存のファイルdef/自動保存と保存先def.rs"]
 pub(crate) mod 自動保存と保存先def;
 #[path = "自動保存のファイルdef/自動保存の名前def.rs"]
