@@ -6,6 +6,8 @@
 
 #[path = "頭と塊の列def/ファイル内の範囲def.rs"]
 mod ファイル内の範囲def;
+#[path = "頭と塊の列def/件のreaderrordef.rs"]
+mod 件のreaderrordef;
 #[path = "頭と塊の列def/件の本体def.rs"]
 mod 件の本体def;
 #[path = "頭と塊の列def/件の本体の読み手def.rs"]
@@ -18,8 +20,8 @@ mod 件の構造の列def;
 mod 件の頭def;
 #[path = "頭と塊の列def/件を1つだけ持つ容れ物def.rs"]
 mod 件を1つだけ持つ容れ物def;
-#[path = "頭と塊の列def/前の件の塊を読む工程.rs"]
-mod 前の件の塊を読む工程;
+#[path = "頭と塊の列def/前の件の塊の読み込み.rs"]
+mod 前の件の塊の読み込み;
 #[path = "頭と塊の列def/塊の位置def.rs"]
 mod 塊の位置def;
 #[path = "頭と塊の列def/塊の表の組def.rs"]
@@ -41,9 +43,10 @@ mod 読んだ件def;
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{容れ物のreadError, 容れ物の見出し, 容れ物の読み込み結果, 識別子の付いた塊};
+use 件のreaderrordef::読み元の入出力を含む容れ物のreadError;
 pub(crate) use 件を1つだけ持つ容れ物def::件を1つだけ持つ容れ物;
 use 容れ物の読み元def::{ファイルの読み元, メモリの読み元};
-use 容れ物の読み手def::{容れ物の読み手, 容れ物の読み手のreadError};
+use 容れ物の読み手def::容れ物の読み手;
 pub(crate) use 書く件def::書く件;
 
 /// 頭と塊の列とは、容れ物で書く種類が渡す、頭のバイト列と、識別子の付いた塊の列の組のことであり、層3の保存の内容の2つ目の形である。
@@ -79,13 +82,12 @@ impl 頭と塊の列 {
 
     /// 容れ物のバイト列を読み、最後に採った件から容れ物の読み込み結果を作る。中身に原因がある場合か、読み込みに必要なメモリを確保できない場合に断る。
     pub fn try_parse容れ物のバイト列(バイト列: &[u8], 見出し: &容れ物の見出し) -> Result<容れ物の読み込み結果, 容れ物のreadError> {
-        容れ物の読み手::from読み元(メモリの読み元::fromバイト列(バイト列)).try_read容れ物(見出し).map_err(|失敗| match 失敗 {
-            容れ物の読み手のreadError::読めない(理由) => 理由,
-            容れ物の読み手のreadError::入出力(起きない失敗) => match 起きない失敗 {},
-        })
+        容れ物の読み手::from読み元(メモリの読み元::fromバイト列(バイト列))
+            .try_read容れ物(見出し)
+            .map_err(読み元の入出力を含む容れ物のreadError::into容れ物のreadError)
     }
 
-    /// 件を1つだけ持つ容れ物として全部書き直したときのファイルの大きさ。自動保存が詰め直すかを決める、生きている中身の大きさである。件を組む前の長さの和で求める。
+    /// 件を1つだけ持つ容れ物として全部書き直したときのファイルの大きさ。自動保存を詰め直すかの判断に使う、生きている中身の大きさである。件を組む前の各部分の長さの和で計算する。
     pub fn calc容れ物の大きさ(&self) -> u64 {
         件を1つだけ持つ容れ物::calc大きさ(self)
     }
@@ -97,11 +99,10 @@ impl 頭と塊の列 {
 
     // 容れ物のファイルを読み、最後に採った件から容れ物の読み込み結果を作る。外の Result は入出力の失敗、内の Result は中身が原因の失敗かメモリの確保に失敗したことを返す。
     pub(crate) fn try_read容れ物のファイル(ファイル: std::fs::File, 見出し: &容れ物の見出し) -> std::io::Result<Result<容れ物の読み込み結果, 容れ物のreadError>> {
-        match 容れ物の読み手::from読み元(ファイルの読み元::try_fromファイル(ファイル)?).try_read容れ物(見出し) {
-            Ok(容れ物) => Ok(Ok(容れ物)),
-            Err(容れ物の読み手のreadError::読めない(理由)) => Ok(Err(理由)),
-            Err(容れ物の読み手のreadError::入出力(エラー)) => Err(エラー),
-        }
+        容れ物の読み手::from読み元(ファイルの読み元::try_fromファイル(ファイル)?)
+            .try_read容れ物(見出し)
+            .map(Ok)
+            .or_else(|理由| 理由.try_into容れ物のreadError().map(Err))
     }
 }
 

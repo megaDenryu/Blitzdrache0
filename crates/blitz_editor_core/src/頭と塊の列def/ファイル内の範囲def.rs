@@ -13,12 +13,16 @@ impl M不変Data for ファイル内の範囲 {}
 impl MValueObject for ファイル内の範囲 {}
 
 impl ファイル内の範囲 {
-    pub(super) fn try_from先頭と終わり(先頭: u64, 終わり: u64) -> Option<Self> {
+    pub(super) fn from先頭と終わり(先頭: u64, 終わり: u64) -> Option<Self> {
         (先頭 <= 終わり).then_some(Self { 先頭, 終わり })
     }
 
-    pub(super) fn fromファイルの長さ(終わり: u64) -> Self {
-        Self { 先頭: 0, 終わり }
+    pub(super) fn fromファイルの長さ(ファイルの長さ: u64) -> Self {
+        Self { 先頭: 0, 終わり: ファイルの長さ }
+    }
+
+    pub(super) fn to先頭から最大指定長の範囲(self, 長さ: u64) -> Self {
+        Self { 先頭: self.先頭, 終わり: self.先頭 + 長さ.min(self.長さ()) }
     }
 
     pub(super) fn 先頭(self) -> u64 {
@@ -33,12 +37,12 @@ impl ファイル内の範囲 {
         self.終わり - self.先頭
     }
 
-    pub(super) fn try_calc範囲内の終わり(self, 先頭: u64, 長さ: u64) -> Option<u64> {
+    pub(super) fn calc範囲内の終了位置(self, 先頭: u64, 長さ: u64) -> Option<u64> {
         先頭.checked_add(長さ).filter(|終わり| self.先頭 <= 先頭 && *終わり <= self.終わり)
     }
 
-    pub(super) fn try_部分範囲(self, 先頭: u64, 長さ: u64) -> Option<Self> {
-        let 終わり = self.try_calc範囲内の終わり(先頭, 長さ)?;
+    pub(super) fn find部分範囲(self, 先頭: u64, 長さ: u64) -> Option<Self> {
+        let 終わり = self.calc範囲内の終了位置(先頭, 長さ)?;
         Some(Self { 先頭, 終わり })
     }
 }

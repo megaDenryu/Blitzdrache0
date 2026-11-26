@@ -136,8 +136,8 @@ mod 塊の識別子の発行元の生成errordef;
 mod 壊れていたファイルの退避errordef;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
-#[path = "容れ物に書いた塊def.rs"]
-mod 容れ物に書いた塊def;
+#[path = "容れ物の書き込み済み情報def.rs"]
+mod 容れ物の書き込み済み情報def;
 #[path = "容れ物のreaderrordef.rs"]
 mod 容れ物のreaderrordef;
 #[path = "容れ物の固定の識別値def.rs"]
@@ -325,7 +325,7 @@ pub use 塊の識別子def::塊の識別子;
 pub use 塊の識別子の発行元def::塊の識別子の発行元;
 pub use 塊の識別子の発行元の生成errordef::塊の識別子の発行元の生成Error;
 pub use 壊れていたファイルの退避errordef::壊れていたファイルの退避Error;
-pub use 容れ物に書いた塊def::容れ物に書いた塊;
+pub use 容れ物の書き込み済み情報def::容れ物の書き込み済み情報;
 pub use 容れ物のreaderrordef::容れ物のreadError;
 pub use 容れ物の固定の識別値def::容れ物の固定の識別値;
 pub use 容れ物の見出しdef::容れ物の見出し;
