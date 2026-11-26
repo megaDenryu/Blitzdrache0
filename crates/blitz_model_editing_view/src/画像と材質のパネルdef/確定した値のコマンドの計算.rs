@@ -16,7 +16,7 @@ impl 画像と材質の欄 {
         let Some(識別子) = self.材質() else {
             return Ok(None);
         };
-        let Some(今の材質) = ファイル.材質map().find材質(識別子) else {
+        let Some(今の材質) = ファイル.ファイル().材質map().find材質(識別子) else {
             return Ok(None);
         };
         let 新しい材質 = self.try_calc置き換えた材質(今の材質, 新しい値)?;
