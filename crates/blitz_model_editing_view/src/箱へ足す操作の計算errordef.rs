@@ -1,4 +1,4 @@
-//! 箱の操作の生成Error: 手作業の箱の欄で、操作のボタンが押せないときや操作を作れないときに、同じ行へ出す理由。
+//! 箱へ足す操作の計算Error: 手作業の箱の欄で、操作のボタンが押せないときや操作を作れないときに、同じ行へ出す理由。
 //! 理由は4つあり、操作に必要な領域の要素を選んでいないことと、要素を1つも選んでいないこと(「グループにする」の理由)と、欄の値がコアの設定にできないこと(コアの生成関数が断った理由を持つ)と、同じ中身のグループがすでにあること(「グループにする」の理由。押しても形も一覧も変わらず、取り消しの1回だけが積まれるため断る)である。
 
 use std::fmt;
@@ -9,9 +9,9 @@ use blitz_model_editing_core::{グループの名前, 要素の領域};
 use crate::欄の確定errordef::欄の確定Error;
 use crate::要素の領域の表記::領域の表記;
 
-/// 箱の操作の生成Errorとは、手作業の箱の欄で操作を作れないときの、操作に必要な領域の要素を選んでいないことか、要素を1つも選んでいないことか、欄の値が使えないことか、同じ中身のグループがすでにあることのどれかの理由のことである。
+/// 箱へ足す操作の計算Errorとは、手作業の箱の欄で操作を作れないときの、操作に必要な領域の要素を選んでいないことか、要素を1つも選んでいないことか、欄の値が使えないことか、同じ中身のグループがすでにあることのどれかの理由のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) enum 箱の操作の生成Error {
+pub(crate) enum 箱へ足す操作の計算Error {
     /// 操作に必要な領域の要素を、1つも選んでいない。
     要素を選んでいない {
         /// 1つ以上選ぶ必要がある領域。
@@ -28,10 +28,10 @@ pub(crate) enum 箱の操作の生成Error {
     },
 }
 
-impl M不変Data for 箱の操作の生成Error {}
-impl MValueObject for 箱の操作の生成Error {}
+impl M不変Data for 箱へ足す操作の計算Error {}
+impl MValueObject for 箱へ足す操作の計算Error {}
 
-impl fmt::Display for 箱の操作の生成Error {
+impl fmt::Display for 箱へ足す操作の計算Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::要素を選んでいない { 必要な領域 } => write!(f, "{}を1つ以上選んでください", 領域の表記(*必要な領域)),
@@ -42,7 +42,7 @@ impl fmt::Display for 箱の操作の生成Error {
     }
 }
 
-impl From<欄の確定Error> for 箱の操作の生成Error {
+impl From<欄の確定Error> for 箱へ足す操作の計算Error {
     fn from(エラー: 欄の確定Error) -> Self {
         Self::欄の値が使えない(エラー)
     }
