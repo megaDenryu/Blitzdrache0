@@ -31,11 +31,6 @@ impl 見つけた保存済みのときの自動保存のファイル {
         Self { ファイルの場所, 元の保存先 }
     }
 
-    #[cfg(test)]
-    pub(crate) fn 場所(&self) -> &保存先 {
-        &self.ファイルの場所
-    }
-
     pub(crate) fn try_消す(&self) -> Result<(), 自動保存Error> {
         self.ファイルの場所.ファイル().try_無ければ良しとして消す().map_err(|失敗| match &self.元の保存先 {
             元の保存先::相対パスが分かる(元の相対パス) => 自動保存Error::from削除失敗(元の相対パス.clone(), 失敗),
