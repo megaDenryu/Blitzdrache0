@@ -11,7 +11,7 @@ blitz_file = { path = "../blitz_file" }
 blitz_design = { path = "../blitz_design" }
 blitz_math = { path = "../blitz_math" }
 thiserror = { workspace = true }
-# 末尾へ足せなかった理由を、全部を書き直す前に警告で書くため。`log` のマクロを呼ぶだけで、ログの書き手は知らない
+# 末尾へ足せなかった理由を、全部を書き直す前に警告としてログへ書くため。`log` のマクロを呼ぶだけで、ログをファイルへ書く crate(blitz_log)は知らない
 log = { workspace = true }
 # 容れ物の形式の件の確かめの値(CRC-32)を計算する専用。参照: README「利用ライブラリ」crc32fast の採用審査
 crc32fast = { workspace = true }
