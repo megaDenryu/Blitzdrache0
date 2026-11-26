@@ -57,8 +57,6 @@ impl Hash for 頂点の識別子 {
 impl 頂点の識別子 {
     /// 由来から、頂点の識別子を作る。
     pub fn from由来(由来: 頂点の由来) -> Self {
-        #[cfg(test)]
-        crate::段の時間の計測足場::識別子を数える(true);
         Self { 由来: Arc::new(由来) }
     }
 

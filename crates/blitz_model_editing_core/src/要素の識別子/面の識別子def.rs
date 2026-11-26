@@ -57,8 +57,6 @@ impl Hash for 面の識別子 {
 impl 面の識別子 {
     /// 由来から、面の識別子を作る。
     pub fn from由来(由来: 面の由来) -> Self {
-        #[cfg(test)]
-        crate::段の時間の計測足場::識別子を数える(false);
         Self { 由来: Arc::new(由来) }
     }
 

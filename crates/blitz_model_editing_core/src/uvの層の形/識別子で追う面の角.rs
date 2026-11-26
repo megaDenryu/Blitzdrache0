@@ -13,21 +13,21 @@ impl UVの層 {
     // 今のメッシュの面の角の並び順に、控えの同じ面の角の UV を並べる。控えに無い面の角は None である。
     pub(super) fn calc識別子で追えたuvlist(&self, 入力: &位相つきのメッシュ) -> Vec<Option<面の角のUV>> {
         let 控えの面list = self.形().面list();
-        let 控えの面の最初の角list: Vec<usize> = crate::段の時間の計測足場::測る!("UV 控えの表", 控えの面list
+        let 控えの面の最初の角list: Vec<usize> = 控えの面list
             .iter()
             .scan(0_usize, |次の添字, 面| {
                 let 最初の角 = *次の添字;
                 *次の添字 += 面.角の頂点list().len();
                 Some(最初の角)
             })
-            .collect());
+            .collect();
         let mut 面の添字map: Option<識別子を鍵にするMap<&面の識別子, usize>> = None;
         let mut 追えたuvlist = Vec::with_capacity(self.uvlist().len());
         for (添字, 面) in 入力.面list().iter().enumerate() {
             let 控えの添字 = match 控えの面list.get(添字) {
                 Some(控えの面) if 控えの面.識別子() == 面.識別子() => Some(添字),
                 Some(_) | None => 面の添字map
-                    .get_or_insert_with(|| crate::段の時間の計測足場::測る!("UV 控えの表", 控えの面list.iter().enumerate().map(|(添字, 控えの面)| (控えの面.識別子(), 添字)).collect()))
+                    .get_or_insert_with(|| 控えの面list.iter().enumerate().map(|(添字, 控えの面)| (控えの面.識別子(), 添字)).collect())
                     .get(面.識別子())
                     .copied(),
             };
