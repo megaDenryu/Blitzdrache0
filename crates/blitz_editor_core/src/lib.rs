@@ -94,6 +94,8 @@ mod 保存の形のバージョンの確認errordef;
 mod 保存の材料def;
 #[path = "保存先def.rs"]
 mod 保存先def;
+#[path = "保存先から読んだファイルdef.rs"]
+mod 保存先から読んだファイルdef;
 #[path = "保存先と保存した時点def.rs"]
 mod 保存先と保存した時点def;
 #[path = "保存先にあるファイルの扱いdef.rs"]
@@ -136,14 +138,18 @@ mod 塊の識別子の発行元の生成errordef;
 mod 壊れていたファイルの退避errordef;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
-#[path = "容れ物に書いた塊def.rs"]
-mod 容れ物に書いた塊def;
 #[path = "容れ物のreaderrordef.rs"]
 mod 容れ物のreaderrordef;
+#[path = "容れ物のファイルの確認errordef.rs"]
+mod 容れ物のファイルの確認errordef;
 #[path = "容れ物の固定の識別値def.rs"]
 mod 容れ物の固定の識別値def;
+#[path = "容れ物の書き込み済み情報def.rs"]
+mod 容れ物の書き込み済み情報def;
 #[path = "容れ物の見出しdef.rs"]
 mod 容れ物の見出しdef;
+#[path = "容れ物の読み込み結果def.rs"]
+mod 容れ物の読み込み結果def;
 #[path = "履歴の上限の件数def.rs"]
 mod 履歴の上限の件数def;
 #[path = "履歴の位置def.rs"]
@@ -220,6 +226,8 @@ mod 種類付き開いているファイルdef;
 mod 組んだ保存の内容def;
 #[path = "編集できるファイルdef.rs"]
 mod 編集できるファイルdef;
+#[path = "編集ファイルと末尾へ足せる保存先def.rs"]
+mod 編集ファイルと末尾へ足せる保存先def;
 #[path = "編集ファイルの更新番号def.rs"]
 mod 編集ファイルの更新番号def;
 #[path = "編集ファイルを開くerrordef.rs"]
@@ -260,6 +268,8 @@ mod 適用したコマンドlistdef;
 mod 適用した結果def;
 #[path = "重大度def.rs"]
 mod 重大度def;
+#[path = "開いた編集ファイルと書き込み済み情報def.rs"]
+mod 開いた編集ファイルと書き込み済み情報def;
 #[path = "開いているファイルlistdef.rs"]
 mod 開いているファイルlistdef;
 #[path = "開いているファイルの管理def.rs"]
@@ -323,10 +333,11 @@ pub use 塊の識別子def::塊の識別子;
 pub use 塊の識別子の発行元def::塊の識別子の発行元;
 pub use 塊の識別子の発行元の生成errordef::塊の識別子の発行元の生成Error;
 pub use 壊れていたファイルの退避errordef::壊れていたファイルの退避Error;
-pub use 容れ物に書いた塊def::容れ物に書いた塊;
 pub use 容れ物のreaderrordef::容れ物のreadError;
 pub use 容れ物の固定の識別値def::容れ物の固定の識別値;
+pub use 容れ物の書き込み済み情報def::容れ物の書き込み済み情報;
 pub use 容れ物の見出しdef::容れ物の見出し;
+pub use 容れ物の読み込み結果def::容れ物の読み込み結果;
 pub use 履歴の上限の件数def::{履歴の上限の件数, 履歴の上限の件数の生成Error};
 pub use 履歴の位置def::履歴の位置;
 pub use 履歴の大きさの上限def::履歴の大きさの上限;

@@ -34,6 +34,22 @@ impl 操作の層の中身 {
         }
     }
 
+    /// 中身が UV の層であるときだけ、その層を返す。
+    pub fn find_uvの層(&self) -> Option<&UVの層> {
+        match self {
+            Self::UVの層(層) => Some(層),
+            Self::手作業の箱(_) | Self::単独の操作(_) | Self::属性の層(_) => None,
+        }
+    }
+
+    /// 中身がスキンの層であるときだけ、その層を返す。
+    pub fn findスキンの層(&self) -> Option<&スキンの層> {
+        match self {
+            Self::属性の層(属性の層::スキン(層)) => Some(層),
+            Self::手作業の箱(_) | Self::単独の操作(_) | Self::UVの層(_) | Self::属性の層(属性の層::シェイプキー(_) | 属性の層::材質(_)) => None,
+        }
+    }
+
     /// 中身が材質の層であるときだけ、その層を返す。
     pub fn find材質の層(&self) -> Option<&材質の層> {
         match self {

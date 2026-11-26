@@ -5,6 +5,8 @@
 
 #[path = "層の積み重ねの形/層の積み重ねdef.rs"]
 mod 層の積み重ねdef;
+#[path = "層の積み重ねの形/層の積み重ねの探索.rs"]
+mod 層の積み重ねの探索;
 #[path = "層の積み重ねの形/層の積み重ねの生成errordef.rs"]
 mod 層の積み重ねの生成errordef;
 #[path = "層の積み重ねの形/操作の層def.rs"]

@@ -81,8 +81,8 @@ impl 画像と材質のパネル {
             };
         };
         Self {
-            選んだ画像: self.選んだ画像.filter(|画像| ファイル.名前付きの画像map().find画像(*画像).is_some()),
-            選んだ材質: self.選んだ材質.filter(|材質| ファイル.材質map().find材質(*材質).is_some()),
+            選んだ画像: self.選んだ画像.filter(|画像| ファイル.モデルのファイル().名前付きの画像map().find画像(*画像).is_some()),
+            選んだ材質: self.選んだ材質.filter(|材質| ファイル.モデルのファイル().材質map().find材質(*材質).is_some()),
             ..self.clone()
         }
     }

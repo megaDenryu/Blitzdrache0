@@ -71,7 +71,7 @@ impl UVのパネルの描画材料 {
 impl UVの層の項目 {
     // 映しているファイルの UV の層の項目を、積み重ねの上の層から順に並べる。
     fn calc_uvの層list(ファイル: &映しているファイル<'_>) -> Vec<Self> {
-        let 操作の層list = ファイル.積み重ね().操作の層list();
+        let 操作の層list = ファイル.モデルのファイル().積み重ね().操作の層list();
         let uvの層 = 操作の層list.iter().enumerate().rev().filter(|(_, 層)| matches!(層.中身(), 操作の層の中身::UVの層(_)));
         uvの層
             .map(|(添字, 層)| Self {
@@ -94,7 +94,7 @@ impl 本体の材料 {
         };
         let ドラッグ = 選択.ドラッグ();
         let Some(面の図形) = 選択.find図形list(ドラッグ.and_then(左ボタンのドラッグの途中::find仮の移動)) else {
-            return Self::案内(uvを読めないときの案内(ファイル.層の状態(選択.選んだ層().層())));
+            return Self::案内(uvを読めないときの案内(ファイル.モデルのファイル().find層の状態(選択.選んだ層().層())));
         };
         let mut 図形list = 目盛りと四角形の図形list();
         図形list.extend(面の図形);

@@ -1,85 +1,85 @@
-//! 件の本体を、件の頭の本体の長さの範囲内だけで読み、読んだバイトから確かめの値を計算する読み手。容れ物の読み手が件ごとに1つ作り、本体を読み切って確かめの値が合ったときだけ読んだ件を返す。
-//! 本体の構成(新しい塊の数・塊の表・塊のバイト列・目録)を読む側は、この型だけが持つ。書く側の同じ構成は `件の本体` が持つ。
-//! 読み取るバイト数が本体の残りに収まると確かめてから確保して読むので、長さを大きく書いた壊れたファイルで、ファイルより大きなメモリを確保しない。
-//! 参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md`「判断4」の「読み方」。
+//! 候補の本体の範囲だけを先読みし、識別子ごとの塊として読み込む。塊の表を先に確認した位置と照合し、本体の CRC-32 が件の頭の値と一致するときに中身を返す。
 
-use super::to長さのu64;
-use super::件の頭def::件の頭;
+use std::collections::{HashMap, hash_map::Entry};
+
+use super::バイト数をu64へ変換する;
+use super::件のreaderrordef::件のreadError;
+use super::件の構造の列def::件の候補;
 use super::塊の表の組def::塊の表の組;
 use super::容れ物の読み元def::容れ物の読み元;
-use super::採った件の中身def::読んだ件;
-use crate::塊の識別子;
+use super::範囲の読み手def::範囲の読み手;
+use super::読んだ件def::読んだ件;
+use crate::{塊の識別子, 識別子の付いた塊};
 
-// 件を読むのをやめた理由。`採らない` は、件が切れているか、件の中身が本体の長さか確かめの値に合わないことであり、その件と後ろを捨てる。`入出力` は、読み元を読めなかったことである。
-pub(super) enum 件の読みの中断<入出力> {
-    採らない,
-    入出力(入出力),
-}
+const 読み込みバッファの最大バイト数: usize = 1024 * 1024;
 
-// 件の頭と、件の本体の残りのバイト数と、読んだバイトの確かめの値を持つ読み手。
-pub(super) struct 件の本体の読み手<'読み元, 元: 容れ物の読み元> {
-    読み元: &'読み元 mut 元,
-    件の頭: 件の頭,
-    残り: u64,
+pub(super) struct 件の本体の読み手<'読み元, 読み元の型: 容れ物の読み元> {
+    範囲の読み手: 範囲の読み手<'読み元, 読み元の型>,
     確かめの値の計算器: crc32fast::Hasher,
 }
 
-impl<'読み元, 元: 容れ物の読み元> 件の本体の読み手<'読み元, 元> {
-    pub(super) fn from読み元と件の頭(読み元: &'読み元 mut 元, 件の頭: 件の頭) -> Self {
-        Self {
-            読み元,
-            件の頭,
-            残り: 件の頭.本体の長さ(),
+impl<読み元の型: 容れ物の読み元> 件の本体の読み手<'_, 読み元の型> {
+    pub(super) fn try_read件の本体(読み元: &mut 読み元の型, 候補: &件の候補<'_>) -> Result<読んだ件, 件のreadError<読み元の型::入出力Error>> {
+        let 件 = 候補.構造();
+        let 範囲 = 件.本体の範囲();
+        let mut バッファ = Vec::new();
+        let mut 読み手 = 件の本体の読み手 {
+            範囲の読み手: 範囲の読み手::from読み元と範囲とバッファ(読み元, 範囲, &mut バッファ, 読み込みバッファの最大バイト数),
             確かめの値の計算器: crc32fast::Hasher::new(),
-        }
-    }
-
-    // 本体の構成(新しい塊の数・塊の表・塊のバイト列・目録)を読み、本体を最後まで読み切って確かめの値が件の頭の値と等しければ、読んだ件を返す。
-    // 読み切ったことを条件に入れるのは、書き手が長さを多く数えたり目録を書き落としたりした誤りに対し、誤った本体ごと正しい確かめの値が書かれてしまい確かめの値では見抜けないためである。
-    pub(super) fn try_read件の本体(mut self) -> Result<読んだ件, 件の読みの中断<元::入出力Error>> {
-        let 新しい塊の数 = self.try_u32を読む()?;
-        let 塊の表 = self.try_読む(u64::from(新しい塊の数).saturating_mul(to長さのu64(塊の表の組::バイト数)))?;
-        let mut 新しい塊list = Vec::new();
-        for 組 in 塊の表.chunks_exact(塊の表の組::バイト数) {
-            let 組 = 塊の表の組::parseバイト列(組).ok_or(件の読みの中断::採らない)?;
-            新しい塊list.push((組.識別子(), self.try_読む(組.長さ())?));
-        }
-        let 頭の長さ = self.try_u64を読む()?;
-        let 頭 = self.try_読む(頭の長さ)?;
-        let 目録の塊の数 = self.try_u32を読む()?;
-        let 目録の識別子 = self.try_読む(u64::from(目録の塊の数).saturating_mul(to長さのu64(塊の識別子::バイト数)))?;
-        let 目録の識別子list = 目録の識別子
-            .chunks_exact(塊の識別子::バイト数)
-            .map(|識別子| 識別子.first_chunk::<{ 塊の識別子::バイト数 }>().map(|バイト列| 塊の識別子::fromバイト列(*バイト列)))
-            .collect::<Option<Vec<_>>>()
-            .ok_or(件の読みの中断::採らない)?;
-        if self.残り != 0 || !self.件の頭.確かめの値が合うか(self.確かめの値の計算器.finalize()) {
-            return Err(件の読みの中断::採らない);
-        }
-        Ok(読んだ件 { 新しい塊list, 頭, 目録の識別子list })
-    }
-
-    // 本体の続きのバイト数ぶんを読む。本体の残りか読み元の残りに収まらなければ、メモリを確保せずに `件の読みの中断::採らない` を返す。
-    fn try_読む(&mut self, バイト数: u64) -> Result<Vec<u8>, 件の読みの中断<元::入出力Error>> {
-        let Some(後の残り) = self.残り.checked_sub(バイト数) else {
-            return Err(件の読みの中断::採らない);
         };
-        let バイト数 = usize::try_from(バイト数).map_err(|_| 件の読みの中断::採らない)?;
-        let 読んだ = self.読み元.try_読む(バイト数).map_err(件の読みの中断::入出力)?.ok_or(件の読みの中断::採らない)?;
-        self.確かめの値の計算器.update(&読んだ);
-        self.残り = 後の残り;
-        Ok(読んだ)
+        let 新しい塊の数 = u32::from_le_bytes(読み手.try_read固定バイト列()?);
+        if 新しい塊の数 != 件.新しい塊の数() {
+            return Err(件のreadError::内容破損);
+        }
+        let 新しい塊map = 読み手.try_read新しい塊map(新しい塊の数, 候補)?;
+        let 頭と塊の列の頭の長さ = u64::from_le_bytes(読み手.try_read固定バイト列()?);
+        let 頭 = 読み手.try_read指定した長さのバイト列(頭と塊の列の頭の長さ)?;
+        let 目録の塊の数 = u32::from_le_bytes(読み手.try_read固定バイト列()?);
+        let 目録のバイト数 = u64::from(目録の塊の数) * バイト数をu64へ変換する(塊の識別子::バイト数);
+        if 範囲.終わり() - 読み手.範囲の読み手.次の位置() != 目録のバイト数 {
+            return Err(件のreadError::内容破損);
+        }
+        let 目録 = 読み手.try_read指定した長さのバイト列(目録のバイト数)?;
+        if !件.頭().確かめの値が合うか(読み手.確かめの値の計算器.finalize()) {
+            return Err(件のreadError::内容破損);
+        }
+        let 識別子のバイト列list = 目録.as_chunks::<{ 塊の識別子::バイト数 }>().0;
+        let mut 目録の識別子list = Vec::new();
+        目録の識別子list.try_reserve_exact(識別子のバイト列list.len())?;
+        目録の識別子list.extend(識別子のバイト列list.iter().copied().map(塊の識別子::fromバイト列));
+        Ok(読んだ件::from本体(新しい塊map, 頭, 目録の識別子list))
     }
 
-    // 本体の続きの u32 を読む。
-    fn try_u32を読む(&mut self) -> Result<u32, 件の読みの中断<元::入出力Error>> {
-        let 読んだ = self.try_読む(4)?;
-        読んだ.first_chunk::<4>().map(|バイト列| u32::from_le_bytes(*バイト列)).ok_or(件の読みの中断::採らない)
+    fn try_read新しい塊map(&mut self, 新しい塊の数: u32, 候補: &件の候補<'_>) -> Result<HashMap<塊の識別子, 識別子の付いた塊>, 件のreadError<読み元の型::入出力Error>> {
+        let 塊の表のバイト列 = self.try_read指定した長さのバイト列(u64::from(新しい塊の数) * バイト数をu64へ変換する(塊の表の組::バイト数))?;
+        let mut 新しい塊map = HashMap::new();
+        let 塊の表の組iter = 塊の表のバイト列.chunks_exact(塊の表の組::バイト数);
+        新しい塊map.try_reserve(塊の表の組iter.len())?;
+        for 組 in 塊の表の組iter {
+            let 組 = 塊の表の組::parseバイト列(組).ok_or(件のreadError::内容破損)?;
+            let 範囲 = 候補.塊の範囲(組.識別子()).ok_or(件のreadError::内容破損)?;
+            if 範囲.先頭() != self.範囲の読み手.次の位置() || 範囲.長さ() != 組.長さ() {
+                return Err(件のreadError::内容破損);
+            }
+            let Entry::Vacant(空き枠) = 新しい塊map.entry(組.識別子()) else {
+                return Err(件のreadError::内容破損);
+            };
+            let バイト列 = self.try_read指定した長さのバイト列(組.長さ())?;
+            空き枠.insert(識別子の付いた塊::from識別子とバイト列(組.識別子(), バイト列));
+        }
+        Ok(新しい塊map)
     }
 
-    // 本体の続きの u64 を読む。
-    fn try_u64を読む(&mut self) -> Result<u64, 件の読みの中断<元::入出力Error>> {
-        let 読んだ = self.try_読む(8)?;
-        読んだ.first_chunk::<8>().map(|バイト列| u64::from_le_bytes(*バイト列)).ok_or(件の読みの中断::採らない)
+    fn try_read指定した長さのバイト列(&mut self, 長さ: u64) -> Result<Vec<u8>, 件のreadError<読み元の型::入出力Error>> {
+        let 読んだバイト列 = self.範囲の読み手.try_readバイト列(長さ)?;
+        self.確かめの値の計算器.update(&読んだバイト列);
+        Ok(読んだバイト列)
+    }
+
+    fn try_read固定バイト列<const バイト数: usize>(&mut self) -> Result<[u8; バイト数], 件のreadError<読み元の型::入出力Error>> {
+        let mut 読み取り先の配列 = [0; バイト数];
+        self.範囲の読み手.try_read続きのバイト列(&mut 読み取り先の配列)?;
+        self.確かめの値の計算器.update(&読み取り先の配列);
+        Ok(読み取り先の配列)
     }
 }
