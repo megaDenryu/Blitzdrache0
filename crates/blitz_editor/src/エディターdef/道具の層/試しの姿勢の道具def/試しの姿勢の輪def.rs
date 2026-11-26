@@ -58,8 +58,11 @@ impl 試しの姿勢の輪 {
 
     /// 描く前に、つかんでいれば仮の姿勢を今の角度に揃える。線を置く前に呼ぶ。
     pub(super) fn 仮の姿勢を揃える(&mut self) {
-        if let Some(ドラッグ) = self.ドラッグ.as_mut() {
-            ドラッグ.仮の姿勢を揃える(&mut self.次の世代番号);
+        let Some(ドラッグ) = self.ドラッグ.as_mut() else {
+            return;
+        };
+        if ドラッグ.仮の姿勢を揃える(self.次の世代番号) {
+            self.次の世代番号 = self.次の世代番号.次();
         }
     }
 
