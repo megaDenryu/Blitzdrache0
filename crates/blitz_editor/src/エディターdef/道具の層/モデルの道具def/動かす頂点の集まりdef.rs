@@ -10,7 +10,9 @@ mod ギズモの原点の計算;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{開いている編集ファイルの識別子, 開いている編集ファイルの識別子と更新番号};
 use blitz_math::{ローカル, 変位};
-use blitz_model_editing_core::{モデルCommand, モデルのシェイプキーCommand, モデルのファイル, 層の計算の結果, 箱へ足す操作, 頂点の変位, 頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子};
+use blitz_model_editing_core::{
+    モデルCommand, モデルのシェイプキーCommand, モデルのファイル, 層の計算の結果, 箱へ足す操作, 頂点の変位, 頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子
+};
 use blitz_model_editing_view::{シーンビューで扱う形, 扱う形の層の範囲};
 
 use super::放したときのコマンドdef::放したときのコマンド;
