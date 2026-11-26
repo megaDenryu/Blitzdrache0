@@ -80,13 +80,13 @@ impl<'列> 件の本体<'列> {
 
     // 本体の前に付ける件の頭。本体の全部の長さと、本体の全部の CRC-32 である。
     pub(super) fn to件の頭(&self) -> 件の頭 {
-        let mut 確認の値の計算器 = crc32fast::Hasher::new();
+        let mut 確かめの値の計算器 = crc32fast::Hasher::new();
         let mut 長さ = 0usize;
         for バイト列 in self.iterバイト列() {
-            確認の値の計算器.update(バイト列);
+            確かめの値の計算器.update(バイト列);
             長さ += バイト列.len();
         }
-        件の頭::from本体の長さと確かめの値(to長さのu64(長さ), 確認の値の計算器.finalize())
+        件の頭::from本体の長さと確かめの値(to長さのu64(長さ), 確かめの値の計算器.finalize())
     }
 }
 
