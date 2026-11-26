@@ -38,7 +38,7 @@ impl シェイプキーの層 {
             }
         }
         let mut 動かさない変位の当て先の集計 = 走査.集計().clone();
-        let 今の変位list = 対象の今の変位list.unwrap_or_else(|| 入力へ写した変位List::from変位list(vec![変位::零(); 入力.頂点list().len()]));
+        let 今の変位list = 対象の今の変位list.unwrap_or_else(|| 入力へ写した変位List::zero(入力.頂点list().len()));
         let mut 動かすかlist = vec![false; 今の変位list.変位list().len()];
         for 番号 in &動かす頂点の番号list {
             動かすかlist[番号.添字()] = true;
