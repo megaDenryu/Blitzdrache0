@@ -12,10 +12,10 @@ use super::縮小段の中の矩形def::縮小段の中の矩形;
 
 #[derive(Default)]
 pub(super) struct 原寸の縮小段へのコピー命令List {
-    領域list: Vec<vk::BufferImageCopy>,            // 受けた順。全部の命令の領域を続けて並べる
-    命令の区切りlist: Vec<usize>,                  // 領域listの中で新しいコピー命令を始める位置。最初の命令の始まり(0)は持たない
+    領域list: Vec<vk::BufferImageCopy>,                 // 受けた順。全部の命令の領域を続けて並べる
+    命令の区切りlist: Vec<usize>,                       // 領域listの中で新しいコピー命令を始める位置。最初の命令の始まり(0)は持たない
     最後の命令が触れたマスset: HashSet<作り直しのマス>, // 次の区画で命令を区切るかを決めるために読む
-    写すバイト数: usize,                           // 全部の領域の画素の長さの和
+    写すバイト数: usize,                                // 全部の領域の画素の長さの和
 }
 
 impl 原寸の縮小段へのコピー命令List {
