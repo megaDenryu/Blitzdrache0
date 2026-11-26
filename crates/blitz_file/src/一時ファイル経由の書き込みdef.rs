@@ -12,6 +12,7 @@ use std::fs::{File, OpenOptions};
 use std::io::{BufWriter, ErrorKind, IntoInnerError, Write};
 use std::path::{Path, PathBuf};
 
+use super::ファイルの大きさと最終更新時刻def::ファイルの大きさと最終更新時刻;
 use super::親のディレクトリの扱いdef::親のディレクトリの扱い;
 
 // 衝突時の連番を試す数の上限。`blitz_log` の起動ごとのログ名の、衝突を避ける連番の上限と同じ数にそろえる。
@@ -52,38 +53,41 @@ impl 一時ファイル経由の書き込み {
 
     /// 内容を一時ファイルへ書き、保存先へ改名する。失敗したとき、保存先の前の内容は残り、作った一時ファイルは消す。
     pub fn try_書き込む(&self, 保存先: &Path, 内容: &[u8]) -> std::io::Result<()> {
-        self.try_一時ファイルへ書いて改名する(保存先, &[内容], ディスクへの届け方::届けない)
+        self.try_一時ファイルへ書いて改名する(保存先, &[内容], ディスクへの届け方::届けない).map(|_閉じる前の状態| ())
     }
 
     /// バイト列の列を、1つの配列へつなげずに順に一時ファイルへ書き、sync_all でディスクへ届けてから保存先へ改名する。失敗したときの扱いは `try_書き込む` と同じである。
-    pub fn try_バイト列listを書いてディスクへ届ける(&self, 保存先: &Path, バイト列list: &[&[u8]]) -> std::io::Result<()> {
+    /// 返すのは、sync_all の後、閉じる前の一時ファイルから取った大きさと最終更新時刻である。書けているので、取れなかったときは失敗にせず `None` を返す。
+    pub fn try_バイト列listを書いてディスクへ届ける(&self, 保存先: &Path, バイト列list: &[&[u8]]) -> std::io::Result<Option<ファイルの大きさと最終更新時刻>> {
         self.try_一時ファイルへ書いて改名する(保存先, バイト列list, ディスクへの届け方::改名の前に届ける)
     }
 
-    fn try_一時ファイルへ書いて改名する(&self, 保存先: &Path, バイト列list: &[&[u8]], 届け方: ディスクへの届け方) -> std::io::Result<()> {
+    fn try_一時ファイルへ書いて改名する(&self, 保存先: &Path, バイト列list: &[&[u8]], 届け方: ディスクへの届け方) -> std::io::Result<Option<ファイルの大きさと最終更新時刻>> {
         if let (親のディレクトリの扱い::無ければ作る, Some(親)) = (self.親のディレクトリ, 保存先.parent()) {
             std::fs::create_dir_all(親)?;
         }
-        let 一時ファイル = try_新しい一時ファイルを作って書く(保存先, バイト列list, 届け方)?;
+        let (一時ファイル, 閉じる前の状態) = try_新しい一時ファイルを作って書く(保存先, バイト列list, 届け方)?;
         if let Err(失敗) = std::fs::rename(&一時ファイル, 保存先) {
             std::fs::remove_file(&一時ファイル).ok();
             return Err(失敗);
         }
-        Ok(())
+        Ok(閉じる前の状態)
     }
 }
 
-// 保存先と同じディレクトリに、まだ無い名前の一時ファイルを作ってバイト列の列を書き、そのパスを返す。書けなかったときは、作った一時ファイルを消す。衝突時の連番は上限(`衝突時の連番の上限`)まで試し、使い切ったら `AlreadyExists` の失敗を返す。
-fn try_新しい一時ファイルを作って書く(保存先: &Path, バイト列list: &[&[u8]], 届け方: ディスクへの届け方) -> std::io::Result<PathBuf> {
+// 保存先と同じディレクトリに、まだ無い名前の一時ファイルを作ってバイト列の列を書き、そのパスと、閉じる前に取った大きさと最終更新時刻(届け方が `改名の前に届ける` のときだけ取る)を返す。書けなかったときは、作った一時ファイルを消す。衝突時の連番は上限(`衝突時の連番の上限`)まで試し、使い切ったら `AlreadyExists` の失敗を返す。
+fn try_新しい一時ファイルを作って書く(保存先: &Path, バイト列list: &[&[u8]], 届け方: ディスクへの届け方) -> std::io::Result<(PathBuf, Option<ファイルの大きさと最終更新時刻>)> {
     for 衝突時の連番 in 0..衝突時の連番の上限 {
         let 一時ファイル = calc一時ファイルのパス(保存先, 衝突時の連番);
         match OpenOptions::new().write(true).create_new(true).open(&一時ファイル) {
             Ok(ファイル) => {
-                if let Err(失敗) = try_バイト列listを書く(ファイル, バイト列list, 届け方) {
-                    std::fs::remove_file(&一時ファイル).ok();
-                    return Err(失敗);
-                }
-                return Ok(一時ファイル);
+                return match try_バイト列listを書く(ファイル, バイト列list, 届け方) {
+                    Ok(閉じる前の状態) => Ok((一時ファイル, 閉じる前の状態)),
+                    Err(失敗) => {
+                        std::fs::remove_file(&一時ファイル).ok();
+                        Err(失敗)
+                    }
+                };
             }
             Err(失敗) if 失敗.kind() == ErrorKind::AlreadyExists => {}
             Err(失敗) => return Err(失敗),
@@ -92,16 +96,19 @@ fn try_新しい一時ファイルを作って書く(保存先: &Path, バイト
     Err(std::io::Error::new(ErrorKind::AlreadyExists, "一時ファイルの名前に使える衝突時の連番を使い切った"))
 }
 
-// 開いた一時ファイルへバイト列の列を順に書き、届け方が `改名の前に届ける` なら sync_all を呼ぶ。返るときにファイルは閉じている。
-fn try_バイト列listを書く(ファイル: File, バイト列list: &[&[u8]], 届け方: ディスクへの届け方) -> std::io::Result<()> {
+// 開いた一時ファイルへバイト列の列を順に書き、届け方が `改名の前に届ける` なら sync_all を呼んでから、閉じる前のファイルの大きさと最終更新時刻を取って返す(取れなければ `None`)。返るときにファイルは閉じている。
+fn try_バイト列listを書く(ファイル: File, バイト列list: &[&[u8]], 届け方: ディスクへの届け方) -> std::io::Result<Option<ファイルの大きさと最終更新時刻>> {
     let mut バッファ = BufWriter::with_capacity(書き込みバッファのバイト数, ファイル);
     for バイト列 in バイト列list {
         バッファ.write_all(バイト列)?;
     }
     let ファイル = バッファ.into_inner().map_err(IntoInnerError::into_error)?;
     match 届け方 {
-        ディスクへの届け方::届けない => Ok(()),
-        ディスクへの届け方::改名の前に届ける => ファイル.sync_all(),
+        ディスクへの届け方::届けない => Ok(None),
+        ディスクへの届け方::改名の前に届ける => {
+            ファイル.sync_all()?;
+            Ok(ファイルの大きさと最終更新時刻::try_from開いたファイル(&ファイル).ok())
+        }
     }
 }
 

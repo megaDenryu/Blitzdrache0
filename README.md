@@ -40,7 +40,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_display` | アプリのウインドウ(裁定待ちの語)。1つのウィンドウに結び付いたレンダラーと、eguiの入力と描画データへの変換を所有する型と、SPIR-Vのバイト列から描画用のシェーダーを組む埋め込みシェーダーの組み立てを持つ。ゲームとエディターが共有する | unsafe禁止。blitz_design・blitz_render・blitz_shader_spirv・winit・egui・egui-winit・thiserror 以外に依存しない。白リストは blitz_app の行に含まれる依存だけを書く |
 | `crates/blitz_ecs` | ゲーム世界の個体群の基盤。実行時個体IDと生存台帳、個体構成要素格納先と問い合わせ | unsafe禁止。thiserror以外に依存しない |
 | `crates/blitz_editor` | エディターの実行ファイル(ネイティブ版エディターの層6。コンポジションルート。クレート名は仮の名前であり裁定待ちの語)。インストーラーで配り、リポジトリの外で動く。今は、ウィンドウ1つに層4の画面(blitz_editor_view)を組み、パネルを置き直せ、シーンビューを何枚でも開け、終了するときにパネルの並べ方を利用者ごとの設定として保存して次の起動で戻す。起動直後はファイルを開いていない状態(地面を描かない)で始まる。Ctrl+N で保存先を選んで新しい世界のファイル(1辺1024メートル・4×4のチャンク・高さ0で草だけ。植生散布は初期の設定で効くため木が並ぶ)を作り、Ctrl+O・Ctrl+S・Ctrl+W で開く・保存する・閉じる(拡張子 `.blitzchunk`)。開いているファイルは層5の道具の画面(blitz_chunk_editing_view)が焼いて、開いているシーンビューの欄の矩形へゲームと同じ見え方で1フレームにまとめて描く。待機型のイベントループは、描画を続ける理由が無いあいだ眠る。起動の引数 `--screen-check` で、決まった回数だけ描き、新しく作る・筆で盛る・取り消す・やり直す・保存する・閉じる・開き直すの通しの自動テストを通して、画面が出たことと開き直した高さ場が保存前と一致することを自分で判定する(`cargo xtask editor-smoke`) | unsafe禁止。実行時にリポジトリの中のファイルとビルドの出力先を読まない(`cargo xtask conform` が検査する)。共有の層ではなく、sengen_egui に依存してよいのはこのクレートと blitz_editor_view と blitz_chunk_editing_view だけである。Windows 向けのビルドでは、ビルドスクリプトが `installer/icon/blitz_editor.ico` をアプリのアイコンとして実行ファイルへ埋め込み、ウィンドウはそれを実行時に自分のリソースから読む |
-| `crates/blitz_editor_core` | エディター基盤のコア(ネイティブ版エディターの層3)。編集ファイルの開閉と保存・操作コマンドの適用と取り消しとやり直し・操作の履歴と保存済みかどうか・検査の結果の型。道具の資源の形は道具のコアが決める | unsafe禁止。blitz_file・blitz_design・thiserror 以外に依存しない。画面と描画を推移的にも知らない |
+| `crates/blitz_editor_core` | エディター基盤のコア(ネイティブ版エディターの層3)。編集ファイルの開閉と保存・操作コマンドの適用と取り消しとやり直し・操作の履歴と保存済みかどうか・検査の結果の型。道具の資源の形は道具のコアが決める | unsafe禁止。blitz_file・blitz_design・blitz_math・crc32fast・log・thiserror 以外に依存しない。`log` は末尾へ足せなかった理由を警告で書くためであり、ログの書き手は知らない。画面と描画を推移的にも知らない |
 | `crates/blitz_form_version_json` | 保存の形のバージョンの組を JSON で読み書きする規則(鍵の名前・前の書き方の読み替え・組を先に読んで判定してから本体を読む手順・組と本体を並べて書く手順)。層3の上で、層5の核と層6が使う。クレート名は裁定待ちの語 | unsafe禁止。blitz_design・blitz_editor_core・serde・serde_json 以外に依存しない |
 | `crates/blitz_editor_view` | エディター基盤の画面(ネイティブ版エディターの層4。クレート名は裁定待ちの語)。SengenEgui で組む上の2つの領域(ツールバー・お知らせ欄)と、その下でパネル(シーンビュー・見下ろし図・インスペクター・棚・配置情報の一覧・Webの画面)を置き直せる並べ方の容器と、パネルの並べ方の規則(初めの並べ方・並べ方の見本・パネルを開く規則)と、シーンビューごとの欄が知らせた前回の状態から答える入力の振り分けとシーンビューの配置。ファイルの開閉(新しく作る・開く・保存する・閉じると未保存のファイルの確認)と Ctrl+N/O/S/W の受け取りと、未保存の印 `*` を付けたウィンドウの題名 | unsafe禁止。blitz_design・blitz_display・blitz_editor_core・egui・qrcode・rfd・sengen_egui・serde・thiserror 以外に依存しない。rfd と qrcode に依存してよいのはこのクレートだけである。エンジン・見え方・地形・winit・ゲームドメインを知らない |
 | `crates/blitz_engine` | シーン・アセット・マテリアル。描画内容をレンダーグラフへ翻訳 | unsafe禁止。ash に依存しない |
@@ -82,7 +82,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 
 | ライブラリ | 版 | 採用理由と制約 |
 |---|---|---|
-| log | 0.4.33 | エディターの失敗と診断を共通のマクロで受け、保存先の型を画面へ伝えずにファイルへ残すため。依存するのはblitz_log・blitz_editor・blitz_editor_viewだけである。stdの機能はArcの受け手とset_boxed_loggerのために使う。 |
+| log | 0.4.33 | エディターの失敗と診断を共通のマクロで受け、保存先の型を画面へ伝えずにファイルへ残すため。依存するのはblitz_log・blitz_editor・blitz_editor_view・blitz_editor_coreだけである。stdの機能はArcの受け手とset_boxed_loggerのために使う。 |
 
 - メリット: 呼び出し側は保存先を知らず、受け手だけを差し替えられる。版は既存のCargo.lockにあるものを使う。
 - デメリット: 受け手はプロセス全体で1つであり、登録は実行ファイルだけで行う。区間を表す診断は持たない。
