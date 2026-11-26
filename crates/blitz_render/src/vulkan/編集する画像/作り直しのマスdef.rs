@@ -9,7 +9,7 @@ use crate::編集する画像def::編集する画像の中の位置;
 pub(super) const 作り直しのマスの一辺: u32 = 64;
 
 /// 縮小段を格子で切った1つの正方形。行を先に比べる。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub(super) struct 作り直しのマス {
     行: u32,
     列: u32,
