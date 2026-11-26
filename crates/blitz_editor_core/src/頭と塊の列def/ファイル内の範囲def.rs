@@ -24,8 +24,7 @@ impl ファイル内の範囲 {
     // 先頭から長さだけ続く範囲。終わりの位置が u64 に収まらなければ u64 の上限で止める。
     pub(super) fn from先頭と長さ(先頭: u64, 長さ: u64) -> Self {
         Self {
-            先頭,
-            終わり: 先頭.saturating_add(長さ),
+            先頭, 終わり: 先頭.saturating_add(長さ)
         }
     }
 
