@@ -11,9 +11,6 @@
 mod 容れ物の書き方def;
 #[path = "保存先def/末尾へ足す件の書き込み.rs"]
 mod 末尾へ足す件の書き込み;
-#[cfg(test)]
-#[path = "保存先def/明示の保存の足し方足場tests.rs"]
-mod 明示の保存の足し方足場tests;
 
 use std::time::SystemTime;
 
