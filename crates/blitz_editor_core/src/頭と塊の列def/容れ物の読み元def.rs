@@ -29,13 +29,13 @@ pub(super) trait 容れ物の読み元 {
         if 範囲.終わり() > self.長さ() {
             return Err(件のreadError::内容破損);
         }
-        let mut バイト列 = try_範囲の長さの配列を確保する(範囲)?;
+        let mut バイト列 = try_範囲の長さのバイト列を確保する(範囲)?;
         self.try_read指定位置のバイト列(範囲.先頭(), &mut バイト列)?;
         Ok(バイト列)
     }
 }
 
-pub(super) fn try_範囲の長さの配列を確保する<入出力>(範囲: ファイル内の範囲) -> Result<Vec<u8>, 件のreadError<入出力>> {
+pub(super) fn try_範囲の長さのバイト列を確保する<入出力>(範囲: ファイル内の範囲) -> Result<Vec<u8>, 件のreadError<入出力>> {
     let バイト数 = usize::try_from(範囲.長さ()).map_err(|_| 件のreadError::メモリを確保できない)?;
     let mut バイト列 = Vec::new();
     バイト列.try_reserve_exact(バイト数)?;

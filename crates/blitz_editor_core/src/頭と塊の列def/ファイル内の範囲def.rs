@@ -21,7 +21,7 @@ impl ファイル内の範囲 {
         Self { 先頭: 0, 終わり: ファイルの長さ }
     }
 
-    pub(super) fn to先頭から最大指定長の範囲(self, 長さ: u64) -> Self {
+    pub(super) fn with先頭から指定した長さまでの範囲(self, 長さ: u64) -> Self {
         Self { 先頭: self.先頭, 終わり: self.先頭 + 長さ.min(self.長さ()) }
     }
 
@@ -41,7 +41,7 @@ impl ファイル内の範囲 {
         先頭.checked_add(長さ).filter(|終わり| self.先頭 <= 先頭 && *終わり <= self.終わり)
     }
 
-    pub(super) fn find部分範囲(self, 先頭: u64, 長さ: u64) -> Option<Self> {
+    pub(super) fn 部分範囲を切り出す(self, 先頭: u64, 長さ: u64) -> Option<Self> {
         let 終わり = self.calc範囲内の終了位置(先頭, 長さ)?;
         Some(Self { 先頭, 終わり })
     }

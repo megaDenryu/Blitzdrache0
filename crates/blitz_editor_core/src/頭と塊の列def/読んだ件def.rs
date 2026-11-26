@@ -1,10 +1,10 @@
-//! CRC-32 が合った候補の本体と、先に読んだ塊の位置から、目録が指す頭と塊の列を組む。前の件から読むのは、候補の目録が指す塊である。
+//! CRC-32 が合った候補の本体と、先に読んだ塊の位置から、頭と、目録が指す塊の列を組む。前の件から読むのは、候補の目録が指す塊である。
 
 use std::collections::{HashMap, HashSet};
 
 use super::件のreaderrordef::件のreadError;
 use super::件の構造の列def::件の候補;
-use super::前の件の塊の読み込み::try_read前の件の塊;
+use super::前の件の塊を読む::try_read前の件の塊;
 use super::容れ物の読み元def::容れ物の読み元;
 use crate::{塊の識別子, 容れ物の読み込み結果, 識別子の付いた塊, 頭と塊の列};
 

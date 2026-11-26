@@ -33,13 +33,13 @@ impl<読み元の型: 容れ物の読み元> 件の本体の読み手<'_, 読み
         }
         let 新しい塊map = 読み手.try_read新しい塊map(新しい塊の数, 候補)?;
         let 頭と塊の列の頭の長さ = u64::from_le_bytes(読み手.try_read固定バイト列()?);
-        let 頭 = 読み手.try_read指定長のバイト列(頭と塊の列の頭の長さ)?;
+        let 頭 = 読み手.try_read指定した長さのバイト列(頭と塊の列の頭の長さ)?;
         let 目録の塊の数 = u32::from_le_bytes(読み手.try_read固定バイト列()?);
         let 目録のバイト数 = u64::from(目録の塊の数) * バイト数をu64へ変換する(塊の識別子::バイト数);
         if 範囲.終わり() - 読み手.範囲の読み手.次の位置() != 目録のバイト数 {
             return Err(件のreadError::内容破損);
         }
-        let 目録 = 読み手.try_read指定長のバイト列(目録のバイト数)?;
+        let 目録 = 読み手.try_read指定した長さのバイト列(目録のバイト数)?;
         if !件.頭().確かめの値が合うか(読み手.確かめの値の計算器.finalize()) {
             return Err(件のreadError::内容破損);
         }
@@ -51,7 +51,7 @@ impl<読み元の型: 容れ物の読み元> 件の本体の読み手<'_, 読み
     }
 
     fn try_read新しい塊map(&mut self, 新しい塊の数: u32, 候補: &件の候補<'_>) -> Result<HashMap<塊の識別子, 識別子の付いた塊>, 件のreadError<読み元の型::入出力Error>> {
-        let 塊の表のバイト列 = self.try_read指定長のバイト列(u64::from(新しい塊の数) * バイト数をu64へ変換する(塊の表の組::バイト数))?;
+        let 塊の表のバイト列 = self.try_read指定した長さのバイト列(u64::from(新しい塊の数) * バイト数をu64へ変換する(塊の表の組::バイト数))?;
         let mut 新しい塊map = HashMap::new();
         let 塊の表の組iter = 塊の表のバイト列.chunks_exact(塊の表の組::バイト数);
         新しい塊map.try_reserve(塊の表の組iter.len())?;
@@ -64,13 +64,13 @@ impl<読み元の型: 容れ物の読み元> 件の本体の読み手<'_, 読み
             let Entry::Vacant(空き枠) = 新しい塊map.entry(組.識別子()) else {
                 return Err(件のreadError::内容破損);
             };
-            let バイト列 = self.try_read指定長のバイト列(組.長さ())?;
+            let バイト列 = self.try_read指定した長さのバイト列(組.長さ())?;
             空き枠.insert(識別子の付いた塊::from識別子とバイト列(組.識別子(), バイト列));
         }
         Ok(新しい塊map)
     }
 
-    fn try_read指定長のバイト列(&mut self, 長さ: u64) -> Result<Vec<u8>, 件のreadError<読み元の型::入出力Error>> {
+    fn try_read指定した長さのバイト列(&mut self, 長さ: u64) -> Result<Vec<u8>, 件のreadError<読み元の型::入出力Error>> {
         let 読んだバイト列 = self.範囲の読み手.try_readバイト列(長さ)?;
         self.確かめの値の計算器.update(&読んだバイト列);
         Ok(読んだバイト列)
@@ -78,7 +78,7 @@ impl<読み元の型: 容れ物の読み元> 件の本体の読み手<'_, 読み
 
     fn try_read固定バイト列<const バイト数: usize>(&mut self) -> Result<[u8; バイト数], 件のreadError<読み元の型::入出力Error>> {
         let mut 読み取り先の配列 = [0; バイト数];
-        self.範囲の読み手.try_read書き込み先へ(&mut 読み取り先の配列)?;
+        self.範囲の読み手.try_read続きのバイト列(&mut 読み取り先の配列)?;
         self.確かめの値の計算器.update(&読み取り先の配列);
         Ok(読み取り先の配列)
     }

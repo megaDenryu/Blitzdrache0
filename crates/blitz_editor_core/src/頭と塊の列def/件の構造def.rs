@@ -1,4 +1,4 @@
-//! 件の頭と、件の本体と塊の位置を読む工程。塊の表の後ろにある塊と目録の中身は、長さを使って飛ばす。
+//! 件の頭を読み、件の本体の範囲と各塊の位置を調べる型。塊の表の後ろにある塊と目録の中身は、長さを使って飛ばす。
 
 use std::collections::HashMap;
 
@@ -37,11 +37,11 @@ impl 件の構造 {
         let 頭 = 件の頭::parseバイト列(頭のバイト列).ok_or(件のreadError::内容破損)?;
         let ファイル内の範囲 = 読み元.全体の範囲();
         let 本体の先頭 = ファイル内の範囲.calc範囲内の終了位置(先頭, バイト数をu64へ変換する(件の頭::バイト数)).ok_or(件のreadError::内容破損)?;
-        let 本体の範囲 = ファイル内の範囲.find部分範囲(本体の先頭, 頭.本体の長さ()).ok_or(件のreadError::内容破損)?;
+        let 本体の範囲 = ファイル内の範囲.部分範囲を切り出す(本体の先頭, 頭.本体の長さ()).ok_or(件のreadError::内容破損)?;
         let 新しい塊の数 = 残り.first_chunk::<4>().copied().map(u32::from_le_bytes).ok_or(件のreadError::内容破損)?;
         let 表の先頭 = 本体の範囲.calc範囲内の終了位置(本体の先頭, 4).ok_or(件のreadError::内容破損)?;
         let 表の長さ = u64::from(新しい塊の数) * バイト数をu64へ変換する(塊の表の組::バイト数);
-        let 表の範囲 = 本体の範囲.find部分範囲(表の先頭, 表の長さ).ok_or(件のreadError::内容破損)?;
+        let 表の範囲 = 本体の範囲.部分範囲を切り出す(表の先頭, 表の長さ).ok_or(件のreadError::内容破損)?;
         let 塊の表のバイト列 = 読み元.try_read指定範囲(表の範囲)?;
         let mut 位置 = 表の範囲.終わり();
         let mut 塊の範囲map = HashMap::new();
@@ -49,7 +49,7 @@ impl 件の構造 {
         塊の範囲map.try_reserve(塊の表の組iter.len())?;
         for 組 in 塊の表の組iter {
             let 組 = 塊の表の組::parseバイト列(組).ok_or(件のreadError::内容破損)?;
-            let 範囲 = 本体の範囲.find部分範囲(位置, 組.長さ()).ok_or(件のreadError::内容破損)?;
+            let 範囲 = 本体の範囲.部分範囲を切り出す(位置, 組.長さ()).ok_or(件のreadError::内容破損)?;
             if 塊の範囲map.insert(組.識別子(), 範囲).is_some() {
                 return Err(件のreadError::内容破損);
             }
