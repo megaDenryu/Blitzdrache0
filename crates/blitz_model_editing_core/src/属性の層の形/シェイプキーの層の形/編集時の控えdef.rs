@@ -26,6 +26,14 @@ impl 編集時の控え {
             変位list: Arc::new(シェイプキーの変位List::from変位list(変位list)),
         })
     }
+    // 控えた形だけを差し替えた控え。変位の列は共有する。差し替える形は、今の形と同じ頂点の数を持つこと(識別子の実体だけが違う形)。
+    #[must_use]
+    pub(crate) fn with形(&self, 形: Arc<控えた形>) -> Self {
+        Self {
+            形,
+            変位list: Arc::clone(&self.変位list),
+        }
+    }
     pub(crate) fn 形(&self) -> &Arc<控えた形> {
         &self.形
     }
