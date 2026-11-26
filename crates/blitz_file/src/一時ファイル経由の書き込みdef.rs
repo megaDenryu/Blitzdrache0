@@ -81,7 +81,7 @@ fn try_新しい一時ファイルを作って書く(保存先: &Path, バイト
         let 一時ファイル = calc一時ファイルのパス(保存先, 衝突時の連番);
         match OpenOptions::new().write(true).create_new(true).open(&一時ファイル) {
             Ok(ファイル) => {
-                return match try_開いたファイルへバイト列listを書く(ファイル, バイト列list, 届け方) {
+                return match try_writeバイト列listを開いたファイルへ(ファイル, バイト列list, 届け方) {
                     Ok(閉じる前の状態) => Ok((一時ファイル, 閉じる前の状態)),
                     Err(失敗) => {
                         std::fs::remove_file(&一時ファイル).ok();
@@ -97,7 +97,7 @@ fn try_新しい一時ファイルを作って書く(保存先: &Path, バイト
 }
 
 // 開いた一時ファイルへバイト列の列を順に書き、届け方が `改名の前に届ける` なら sync_all を呼んでから、閉じる前のファイルの大きさと最終更新時刻を取って返す(取れなければ `None`)。返るときにファイルは閉じている。
-fn try_開いたファイルへバイト列listを書く(ファイル: File, バイト列list: &[&[u8]], 届け方: ディスクへの届け方) -> std::io::Result<Option<ファイルの大きさと最終更新時刻>> {
+fn try_writeバイト列listを開いたファイルへ(ファイル: File, バイト列list: &[&[u8]], 届け方: ディスクへの届け方) -> std::io::Result<Option<ファイルの大きさと最終更新時刻>> {
     let mut バッファ = BufWriter::with_capacity(書き込みバッファのバイト数, ファイル);
     for バイト列 in バイト列list {
         バッファ.write_all(バイト列)?;
