@@ -36,6 +36,8 @@ mod 出力の引き継ぎdef;
 mod 属性mapdef;
 #[path = "位相つきのメッシュの形/属性mapのスキンウェイトとuvの読み取り.rs"]
 mod 属性mapのスキンウェイトとuvの読み取り;
+#[path = "位相つきのメッシュの形/属性mapの面の材質の読み取り.rs"]
+mod 属性mapの面の材質の読み取り;
 #[path = "位相つきのメッシュの形/操作のメッシュの組み立て器def.rs"]
 mod 操作のメッシュの組み立て器def;
 #[path = "位相つきのメッシュの形/空でない番号listdef.rs"]
@@ -46,8 +48,12 @@ mod 要素の引き継ぎdef;
 mod 要素の引き継ぎのuv;
 #[path = "位相つきのメッシュの形/要素の引き継ぎのスキンウェイト.rs"]
 mod 要素の引き継ぎのスキンウェイト;
+#[path = "位相つきのメッシュの形/要素の引き継ぎの材質.rs"]
+mod 要素の引き継ぎの材質;
 #[path = "位相つきのメッシュの形/辺の番号def.rs"]
 mod 辺の番号def;
+#[path = "位相つきのメッシュの形/選んだ面listの変換errordef.rs"]
+mod 選んだ面listの変換errordef;
 #[path = "位相つきのメッシュの形/選択の参照def.rs"]
 mod 選択の参照def;
 #[path = "位相つきのメッシュの形/隣接表の読み取り.rs"]
@@ -76,6 +82,7 @@ use 面の角listdef::面の角List;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
 
 pub(crate) use 位相つきのメッシュの面の法線::try_calc角の位置listの法線;
+pub(crate) use 選んだ面listの変換errordef::選んだ面listの変換Error;
 pub(crate) use 面のつながりdef::面のつながり;
 
 pub use メッシュの要素の番号def::メッシュの要素の番号;

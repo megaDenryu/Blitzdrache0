@@ -24,6 +24,8 @@ mod シェーダーモジュールの生成;
 mod スロットごとのコマンドバッファと描画完了フェンスdef;
 #[path = "allocator/フレームスロットごとのバッファdef.rs"]
 mod フレームスロットごとのバッファdef;
+#[path = "allocator/ホスト可視メモリへ書く断片def.rs"]
+mod ホスト可視メモリへ書く断片def;
 #[path = "allocator/メモリ区分.rs"]
 mod メモリ区分;
 #[path = "allocator/容量を広げるフレームスロットごとのバッファdef.rs"]
@@ -44,6 +46,7 @@ use crate::vulkan::gpuデバイス::GPUデバイス;
 pub(crate) use ウィンドウなしの環境で書き換えるホスト可視バッファdef::ウィンドウなしの環境で書き換えるホスト可視バッファ;
 pub(crate) use スロットごとのコマンドバッファと描画完了フェンスdef::スロットごとのコマンドバッファと描画完了フェンス;
 pub(crate) use フレームスロットごとのバッファdef::フレームスロットごとのバッファ;
+pub(crate) use ホスト可視メモリへ書く断片def::ホスト可視メモリへ書く断片;
 pub(crate) use 容量を広げるフレームスロットごとのバッファdef::容量を広げるフレームスロットごとのバッファ;
 pub(crate) use 専用メモリ付きバッファdef::専用メモリ付きバッファ;
 pub(crate) use 確保を巻き戻せる台帳def::確保を巻き戻せる台帳;

@@ -10,7 +10,7 @@ use crate::extent::提示の寸法;
 use crate::vulkan::frame::UI描画入力;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::graph::{カラー添付列, クリア指定, グラフ, パス宣言, パス種別, 画像ハンドル, 画像用途};
-use crate::vulkan::ui::部分の書き換え;
+use crate::vulkan::ui::一部の書き換え;
 
 /// シーンを描いたフレームで、提示画像の今の内容の上へUIを重ねるパスを積む。
 pub(super) fn ui描画パスを積む<'a>(グラフ: &mut グラフ<'a>, カラー: 画像ハンドル, ui入力: &'a UI描画入力, 寸法: 提示の寸法) {
@@ -24,7 +24,7 @@ pub(super) fn 黒で消去してuiを描くパスを積む<'a>(グラフ: &mut �
 
 // UIテクスチャの部分転送があれば先に積み、その画像を読みとして宣言したUIの描画パスを積む。
 fn パスを積む<'a>(グラフ: &mut グラフ<'a>, 名前: &'static str, カラー: 画像ハンドル, ui入力: Option<&'a UI描画入力>, 寸法: 提示の寸法, クリア: クリア指定) {
-    let 読み画像 = ui入力.map_or_else(Vec::new, |入力| 部分の書き換え::uiテクスチャの部分転送を積む(グラフ, &入力.部分転送));
+    let 読み画像 = ui入力.map_or_else(Vec::new, |入力| 一部の書き換え::uiテクスチャの部分転送を積む(グラフ, &入力.部分転送));
     let 寸法 = 寸法.to_vulkanの範囲();
     グラフ.パスを積む(パス宣言::new(
         名前,

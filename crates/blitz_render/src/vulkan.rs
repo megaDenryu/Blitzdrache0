@@ -136,6 +136,8 @@ pub(crate) mod 特殊化定数def;
 pub(crate) mod 空の処理位置の資源;
 #[path = "vulkan/簡単な描き方の資源.rs"]
 pub(crate) mod 簡単な描き方の資源;
+#[path = "vulkan/編集する画像.rs"]
+pub(crate) mod 編集する画像;
 #[path = "vulkan/自動露出の資源.rs"]
 pub(crate) mod 自動露出の資源;
 #[path = "vulkan/遠方環境の照明資源.rs"]

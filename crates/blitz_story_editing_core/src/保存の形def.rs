@@ -32,6 +32,7 @@ pub use 物語帳のreaderrordef::物語帳のreadError;
 
 impl 保存できるファイル for 物語帳 {
     type 保存の内容のreadError = 物語帳のreadError;
+    type 使い回す符号化結果 = ();
 
     fn to保存の内容(&self) -> 保存の内容 {
         物語帳素データ::from物語帳(self).to保存の内容()

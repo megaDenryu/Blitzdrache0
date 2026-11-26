@@ -1,4 +1,4 @@
-//! blitz_render の公開ファサード。Vulkanの全リソースをここに集約し、生成から破棄までのライフサイクルを一元管理する。参照: `.claude/規約/コード/型と誤り.md` の「unsafe の規律」。ash型は一切ここから公開しない。
+//! blitz_render の公開窓口。Vulkanの全リソースをここに集約し、生成から破棄までのライフサイクルを一元管理する。参照: `.claude/規約/コード/型と誤り.md` の「unsafe の規律」。ash型は一切ここから公開しない。
 
 #[path = "renderer/generate.rs"]
 mod generate;
@@ -36,6 +36,8 @@ mod 一フレームの描画;
 mod 任意入力の材料;
 #[path = "renderer/借りたuiテクスチャdef.rs"]
 mod 借りたuiテクスチャdef;
+#[path = "renderer/借りた編集する画像の登録簿def.rs"]
+mod 借りた編集する画像の登録簿def;
 #[path = "renderer/借りた視点ごとの描画資源格納先def.rs"]
 mod 借りた視点ごとの描画資源格納先def;
 #[path = "renderer/全視点で共有する描画資源def.rs"]
@@ -87,6 +89,7 @@ pub use シーン無しdef::シーン無し;
 pub use レンダラーdef::{UIだけを描くレンダラー, レンダラー};
 pub use レンダラーの観測def::レンダラーの観測;
 pub use 借りたuiテクスチャdef::借りたUIテクスチャ;
+pub use 借りた編集する画像の登録簿def::借りた編集する画像の登録簿;
 pub use 借りた視点ごとの描画資源格納先def::借りた視点ごとの描画資源格納先;
 pub use 出どころを名指したレンダラーdef::出どころを名指したレンダラー;
 pub use 描画の計測def::{CPU区間時間, 大気のベイク済み画像生成パス数の記録, 描画の計測, 暖機の状態, 間接照明生成パス数の記録};

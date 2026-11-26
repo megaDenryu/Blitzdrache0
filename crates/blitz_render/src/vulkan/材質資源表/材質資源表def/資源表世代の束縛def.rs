@@ -10,10 +10,10 @@
 use ash::vk;
 
 use crate::vulkan::sync::フレームスロット添字;
-use crate::vulkan::texture::テクスチャ;
 
 use super::super::generation::資源表世代;
 use super::super::デバイス常駐供給元::{デバイス常駐供給元, 世代束縛資源};
+use super::super::世代の画像def::世代の画像;
 use super::super::資源表世代id::資源表世代ID;
 use super::{最初の世代の公開状態, 材質資源の作業環境, 材質資源表, 退役させる};
 
@@ -26,7 +26,7 @@ pub(crate) struct 資源表世代の束縛 {
 }
 
 impl 資源表世代の束縛 {
-    pub(in crate::vulkan::材質資源表) fn from公開中の世代(世代: &資源表世代<テクスチャ, 世代束縛資源>) -> Self {
+    pub(in crate::vulkan::材質資源表) fn from公開中の世代(世代: &資源表世代<世代の画像, 世代束縛資源>) -> Self {
         Self {
             材質のセット: 世代.付属資源().材質のセット(),
             世代id: 世代.世代id(),
@@ -55,7 +55,7 @@ impl 材質資源表 {
         if 回収.is_empty() {
             return;
         }
-        let mut 供給元 = デバイス常駐供給元::new(環境);
+        let mut 供給元 = デバイス常駐供給元::from作業環境と編集する画像の登録簿(環境, &self.編集する画像の登録簿);
         for 世代 in 回収 {
             退役させる(&mut 供給元, 世代);
         }

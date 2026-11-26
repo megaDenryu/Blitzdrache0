@@ -19,4 +19,9 @@ impl 保存の内容 {
     pub fn バイト列(&self) -> &[u8] {
         &self.0
     }
+
+    /// 包んだバイトの並びを、コピーせずに取り出す。
+    pub fn intoバイト列(self) -> Vec<u8> {
+        self.0
+    }
 }

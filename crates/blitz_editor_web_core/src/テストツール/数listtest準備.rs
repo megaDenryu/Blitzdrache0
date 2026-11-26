@@ -78,6 +78,7 @@ impl 読めなかった理由の判定 for 数ListのreadError {
 
 impl 保存できるファイル for 数List {
     type 保存の内容のreadError = 数ListのreadError;
+    type 使い回す符号化結果 = ();
 
     fn to保存の内容(&self) -> 保存の内容 {
         保存の内容::new(serde_json::to_vec(&self.数list).unwrap())

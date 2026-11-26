@@ -8,6 +8,7 @@
 use crate::error::レンダラーError;
 use crate::vulkan::texture::縮小段の有無;
 use crate::テクスチャ素材def::テクスチャ素材;
+use crate::編集する画像def::編集する画像の識別子;
 
 use super::generation_record::世代内材質レコード;
 
@@ -17,6 +18,9 @@ pub(crate) trait 常駐テクスチャ供給元 {
     type 世代付属資源;
 
     fn try_常駐させる(&mut self, 素材: &テクスチャ素材, 縮小段の有無: 縮小段の有無) -> Result<Self::常駐画像, レンダラーError>;
+
+    /// 編集する画像を作らずに借りて、スロットへ置く画像にする。借りた画像は`退役させる`で捨てない。
+    fn try_編集する画像を借りる(&mut self, 画像: 編集する画像の識別子) -> Result<Self::常駐画像, レンダラーError>;
 
     /// 画像を積み終えレコード列が確定した後に1度だけ呼び、その世代を束縛できる状態にする。
     /// 前提: `画像集合`の並びはテクスチャスロットの番号順である。

@@ -18,8 +18,8 @@ pub enum シェイプキーの層の値の確認Error {
     #[error(transparent)]
     シェイプキーの控えが使えない(#[from] crate::編集時の控えの生成Error),
     /// シェイプキーの名前を作れない。
-    #[error(transparent)]
-    シェイプキーの名前が使えない(#[from] crate::シェイプキーの名前の生成Error),
+    #[error("シェイプキーの名前が使えない: {0}")]
+    シェイプキーの名前が使えない(crate::利用者が付ける名前の生成Error),
     /// シェイプキーの強さを作れない。
     #[error(transparent)]
     シェイプキーの強さが使えない(#[from] crate::シェイプキーの強さの生成Error),

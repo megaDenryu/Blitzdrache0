@@ -11,9 +11,8 @@ use crate::error::レンダラーError;
 use crate::vulkan::descriptor::材質の割り当て済みセット;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::material_record::材質レコードバッファ;
-use crate::vulkan::texture::テクスチャ;
-
 use crate::vulkan::材質資源表::generation_record::世代内材質レコード;
+use crate::vulkan::材質資源表::世代の画像def::世代の画像;
 use crate::vulkan::材質資源表::材質資源表def::材質資源の作業環境;
 
 pub(in crate::vulkan::材質資源表) struct 世代束縛資源 {
@@ -23,7 +22,7 @@ pub(in crate::vulkan::材質資源表) struct 世代束縛資源 {
 }
 
 impl 世代束縛資源 {
-    pub(in crate::vulkan::材質資源表) fn try_new(環境: 材質資源の作業環境<'_>, 画像集合: &[テクスチャ], レコード列: &[世代内材質レコード]) -> Result<Self, レンダラーError> {
+    pub(in crate::vulkan::材質資源表) fn try_new(環境: 材質資源の作業環境<'_>, 画像集合: &[世代の画像], レコード列: &[世代内材質レコード]) -> Result<Self, レンダラーError> {
         let レコードバッファ = 材質レコードバッファ::try_new(環境.転送係, レコード列)?;
         let pool = match try_プールを生成する(環境) {
             Ok(値) => 値,
@@ -71,9 +70,10 @@ fn try_プールを生成する(環境: 材質資源の作業環境<'_>) -> Resu
 }
 
 fn try_セットを割り当てて結ぶ(
-    環境: 材質資源の作業環境<'_>, pool: vk::DescriptorPool, レコードバッファ: &材質レコードバッファ, 画像集合: &[テクスチャ]
+    環境: 材質資源の作業環境<'_>, pool: vk::DescriptorPool, レコードバッファ: &材質レコードバッファ, 画像集合: &[世代の画像]
 ) -> Result<材質の割り当て済みセット, レンダラーError> {
     let セット = 環境.セットレイアウト.try_材質のセットを1つ割り当てる(環境.論理デバイス(), pool)?;
-    セット.書き込み先(環境.論理デバイス()).世代の資源を結ぶ(レコードバッファ, 画像集合);
+    let ビューlist: Vec<vk::ImageView> = 画像集合.iter().map(世代の画像::ビュー).collect();
+    セット.書き込み先(環境.論理デバイス()).世代の資源を結ぶ(レコードバッファ, &ビューlist);
     Ok(セット)
 }

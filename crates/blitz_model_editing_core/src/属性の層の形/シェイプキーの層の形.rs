@@ -4,8 +4,6 @@
 mod シェイプキーdef;
 #[path = "シェイプキーの層の形/シェイプキーの名前def.rs"]
 mod シェイプキーの名前def;
-#[path = "シェイプキーの層の形/シェイプキーの名前の生成errordef.rs"]
-mod シェイプキーの名前の生成errordef;
 #[path = "シェイプキーの層の形/シェイプキーの変位listdef.rs"]
 mod シェイプキーの変位listdef;
 #[path = "シェイプキーの層の形/シェイプキーの層def.rs"]
@@ -43,7 +41,6 @@ mod 編集時の控えdef;
 
 pub use シェイプキーdef::シェイプキー;
 pub use シェイプキーの名前def::シェイプキーの名前;
-pub use シェイプキーの名前の生成errordef::シェイプキーの名前の生成Error;
 pub use シェイプキーの層def::シェイプキーの層;
 pub use シェイプキーの層の生成errordef::シェイプキーの層の生成Error;
 pub use シェイプキーの強さdef::シェイプキーの強さ;

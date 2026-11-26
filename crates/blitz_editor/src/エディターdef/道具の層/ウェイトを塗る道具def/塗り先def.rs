@@ -4,7 +4,7 @@
 
 use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_model_editing_core::{スキンウェイトの塗り方, モデルCommand, モデルのファイル, 元の形の層, 層の識別子, 頂点ごとの塗る量, 骨の識別子};
+use blitz_model_editing_core::{スキンウェイトの塗り方, モデルCommand, モデルのスキンウェイトCommand, モデルのファイル, 元の形の層, 層の識別子, 頂点ごとの塗る量, 骨の識別子};
 use blitz_model_editing_view::シーンビューで扱う形;
 
 use super::super::道具が借りるもの;
@@ -53,12 +53,12 @@ impl 塗り先 {
 
     /// 頂点ごとの量を、塗り先のスキンの層へ塗り先の骨を塗り足すコマンドにする。
     pub(super) fn to塗り足すコマンド(&self, 量: 頂点ごとの塗る量) -> モデルCommand {
-        モデルCommand::スキンウェイトを塗る {
+        モデルCommand::スキンウェイト(モデルのスキンウェイトCommand::スキンウェイトを塗る {
             層: self.スキンの層,
             骨: self.骨,
             塗り方: スキンウェイトの塗り方::塗り足す,
             量,
-        }
+        })
     }
 }
 

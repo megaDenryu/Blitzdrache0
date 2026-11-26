@@ -4,7 +4,7 @@
 use ash::vk;
 
 use super::メモリ区分::メモリ区分;
-use super::{GPU資源の確保係, 専用メモリ付きバッファ};
+use super::{GPU資源の確保係, ホスト可視メモリへ書く断片, 専用メモリ付きバッファ};
 use crate::error::レンダラーError;
 use crate::gpuメモリ統計::GPUメモリ用途;
 
@@ -19,6 +19,23 @@ impl GPU資源の確保係<'_> {
         let バイト数 = u64::try_from(データ.len()).unwrap_or_else(|_| panic!("バッファサイズがu64に収まらない"));
         let 確保済み = self.try_バッファを作って専用メモリを結び付ける(バイト数, 用途, メモリ区分::ホスト可視, GPUメモリ用途::ホストバッファ)?;
         if let Err(エラー) = 確保済み.try_ホスト可視メモリの中身を書き換える(self.device, データ) {
+            確保済み.破棄する(self.device);
+            return Err(エラー);
+        }
+        Ok(確保済み)
+    }
+
+    /// ホストから書けるバッファを`バイト数`で確保し、断片をそれぞれの開始位置へ書く。写像は1回だけ行う。断片が覆わない部分の中身は未定義である。
+    /// 呼び出し元が区画ごとに持つ画素を、全体を1つの配列へ組まずにステージングへ並べるときに使う。
+    pub(crate) fn try_ホスト可視バッファを確保して断片を書き込む<'a>(
+        &self,
+        バイト数: usize,
+        断片list: impl Iterator<Item = ホスト可視メモリへ書く断片<'a>>,
+        用途: vk::BufferUsageFlags,
+    ) -> Result<専用メモリ付きバッファ, レンダラーError> {
+        let 確保するバイト数 = u64::try_from(バイト数).unwrap_or_else(|_| panic!("バッファサイズがu64に収まらない"));
+        let 確保済み = self.try_バッファを作って専用メモリを結び付ける(確保するバイト数, 用途, メモリ区分::ホスト可視, GPUメモリ用途::ホストバッファ)?;
+        if let Err(エラー) = 確保済み.try_ホスト可視メモリへ断片を書き込む(self.device, バイト数, 断片list) {
             確保済み.破棄する(self.device);
             return Err(エラー);
         }

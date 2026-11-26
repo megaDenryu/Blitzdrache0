@@ -16,11 +16,61 @@ pub enum 欄の値 {
     度(欄の数値),
     /// 何倍かを表す数。
     倍率(欄の数値),
-    /// 並びの中の位置を指す、0から始まる番号。
+    /// 並び(List)の中の位置を指す、0から始まる番号。
     番号(欄の番号),
-    /// 今選んでいる名前と、選べる名前の並び。
+    /// 今選んでいる名前と、選べる名前の一覧。
     選択肢(欄の選択肢),
 }
 
 impl M不変Data for 欄の値 {}
 impl MValueObject for 欄の値 {}
+
+impl 欄の値 {
+    /// 文字列の欄の値なら、その文字列。ほかの種類の値なら無い。
+    pub fn as文字列(&self) -> Option<&str> {
+        match self {
+            Self::文字列(文字列) => Some(文字列),
+            Self::メートル(_) | Self::度(_) | Self::倍率(_) | Self::番号(_) | Self::選択肢(_) => None,
+        }
+    }
+
+    /// 番号の欄の値なら、その番号。ほかの種類の値なら無い。
+    pub fn as番号(&self) -> Option<欄の番号> {
+        match self {
+            Self::番号(番号) => Some(*番号),
+            Self::文字列(_) | Self::メートル(_) | Self::度(_) | Self::倍率(_) | Self::選択肢(_) => None,
+        }
+    }
+
+    /// 倍率の数の欄の値なら、その数。ほかの種類の値なら無い。
+    pub fn as倍率(&self) -> Option<欄の数値> {
+        match self {
+            Self::倍率(数) => Some(*数),
+            Self::文字列(_) | Self::メートル(_) | Self::度(_) | Self::番号(_) | Self::選択肢(_) => None,
+        }
+    }
+
+    /// メートルの数の欄の値なら、その数。ほかの種類の値なら無い。
+    pub fn asメートル(&self) -> Option<欄の数値> {
+        match self {
+            Self::メートル(数) => Some(*数),
+            Self::文字列(_) | Self::度(_) | Self::倍率(_) | Self::番号(_) | Self::選択肢(_) => None,
+        }
+    }
+
+    /// 度の数の欄の値なら、その数。ほかの種類の値なら無い。
+    pub fn as度(&self) -> Option<欄の数値> {
+        match self {
+            Self::度(数) => Some(*数),
+            Self::文字列(_) | Self::メートル(_) | Self::倍率(_) | Self::番号(_) | Self::選択肢(_) => None,
+        }
+    }
+
+    /// 選択肢の欄の値なら、その選択肢。ほかの種類の値なら無い。
+    pub fn as選択肢(&self) -> Option<&欄の選択肢> {
+        match self {
+            Self::選択肢(選択) => Some(選択),
+            Self::文字列(_) | Self::メートル(_) | Self::度(_) | Self::倍率(_) | Self::番号(_) => None,
+        }
+    }
+}

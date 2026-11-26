@@ -5,8 +5,8 @@ mod cascade;
 mod cloth;
 mod conversions;
 mod sky;
-#[path = "error/uiテクスチャの部分の書き換え.rs"]
-mod uiテクスチャの部分の書き換え;
+#[path = "error/uiテクスチャの一部の書き換え.rs"]
+mod uiテクスチャの一部の書き換え;
 #[path = "error/ウインドウの描画先error.rs"]
 mod ウインドウの描画先error;
 #[path = "error/シーンの差し替え.rs"]
@@ -31,6 +31,8 @@ mod 材質資源表error;
 mod 照明問い合わせの梱包error;
 #[path = "error/生成要求不一致error.rs"]
 mod 生成要求不一致error;
+#[path = "error/編集する画像の書き換え.rs"]
+mod 編集する画像の書き換え;
 #[path = "error/視点ごとの描画資源error.rs"]
 mod 視点ごとの描画資源error;
 #[cfg(feature = "重ね描き")]
@@ -44,7 +46,7 @@ mod 頂点の書き換え;
 pub use cascade::{多段Error, 多段の計算Error, 多段設定の生成Error};
 pub use cloth::布Error;
 pub use sky::空Error;
-pub use uiテクスチャの部分の書き換え::UIテクスチャの一部の書き換えError;
+pub use uiテクスチャの一部の書き換え::UIテクスチャの一部の書き換えError;
 pub use ウインドウの描画先error::ウインドウの描画先Error;
 pub use シーンの差し替え::シーンの差し替えError;
 pub use テクスチャ形式error::テクスチャ形式Error;
@@ -57,6 +59,7 @@ pub use 描画束の追加error::描画束の追加Error;
 pub use 材質資源表error::材質資源表Error;
 pub use 照明問い合わせの梱包error::照明問い合わせの梱包Error;
 pub use 生成要求不一致error::生成要求不一致Error;
+pub use 編集する画像の書き換え::編集する画像の書き換えError;
 pub use 視点ごとの描画資源error::視点ごとの描画資源Error;
 #[cfg(feature = "重ね描き")]
 pub use 重ね描きerror::重ね描きError;
