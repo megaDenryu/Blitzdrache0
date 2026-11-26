@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::頂点のスキンウェイトの計算::calc骨を塗った後の重みの組list;
-use super::頂点のスキンウェイトを混ぜる計算::calc混ぜた組list;
+use super::頂点のスキンウェイトを混ぜる計算::calc混ぜた骨の重みの組list;
 use super::{スキンの重み, スキンウェイト, スキンウェイトの塗り方, スキンウェイトの生成Error, 和をそろえる前の重み, 和をそろえる前の骨の重みの組, 変形に使う骨の重みの組List, 骨の重みの組};
 use crate::骨の識別子;
 
@@ -69,7 +69,7 @@ impl 頂点のスキンウェイト {
 
     // 入力の値に重みを付けて足してから、和を1にそろえた値。割り当て無しの入力は何も足さない。全部が割り当て無しなら割り当て無しにする。新しい要素へ属性を流すときと、位置で写し直すときに使う。入力は2回読むので、複製できる列を受け取る。
     pub(crate) fn calc重みを付けて混ぜた値<'a>(組list: impl IntoIterator<Item = (&'a 頂点のスキンウェイト, 和をそろえる前の重み), IntoIter: Clone>) -> Self {
-        calc混ぜた組list(組list).map_or(Self::割り当て無し, Self::from組listの和をそろえて)
+        calc混ぜた骨の重みの組list(組list).map_or(Self::割り当て無し, Self::from組listの和をそろえて)
     }
 
     // 骨の重みの組の列。割り当て無しは空である。

@@ -7,7 +7,7 @@ use crate::骨の識別子;
 
 // 入力の値に重みを付けて骨ごとに足した、骨の順の組の列(そろえる前)。割り当て無しの入力は何も足さない。全部が割り当て無しか、重みが全部0なら None を返す。
 // 入力を複数回読み(最大の重み、組の数、足し込み)、入力の列を別に確保しない。確保するのは、答えの組の列1本だけである。
-pub(super) fn calc混ぜた組list<'a>(組list: impl IntoIterator<Item = (&'a 頂点のスキンウェイト, 和をそろえる前の重み), IntoIter: Clone>) -> Option<Vec<和をそろえる前の骨の重みの組>> {
+pub(super) fn calc混ぜた骨の重みの組list<'a>(組list: impl IntoIterator<Item = (&'a 頂点のスキンウェイト, 和をそろえる前の重み), IntoIter: Clone>) -> Option<Vec<和をそろえる前の骨の重みの組>> {
     let 入力iter = 組list.into_iter().filter_map(|(値, 重み)| match 値 {
         頂点のスキンウェイト::割り当てた(ウェイト) => Some((ウェイト, 重み)),
         頂点のスキンウェイト::割り当て無し => None,
