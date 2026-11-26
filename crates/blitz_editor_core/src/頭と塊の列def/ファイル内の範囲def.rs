@@ -22,7 +22,10 @@ impl ファイル内の範囲 {
     }
 
     pub(super) fn with先頭から指定した長さまでの範囲(self, 長さ: u64) -> Self {
-        Self { 先頭: self.先頭, 終わり: self.先頭 + 長さ.min(self.長さ()) }
+        Self {
+            先頭: self.先頭,
+            終わり: self.先頭 + 長さ.min(self.長さ()),
+        }
     }
 
     pub(super) fn 先頭(self) -> u64 {

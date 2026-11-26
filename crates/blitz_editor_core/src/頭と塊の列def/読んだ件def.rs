@@ -21,9 +21,7 @@ impl 読んだ件 {
     }
 
     pub(super) fn try_into容れ物の読み込み結果<読み元の型: 容れ物の読み元>(
-        self,
-        読み元: &mut 読み元の型,
-        候補: &件の候補<'_>,
+        self, 読み元: &mut 読み元の型, 候補: &件の候補<'_>
     ) -> Result<容れ物の読み込み結果, 件のreadError<読み元の型::入出力Error>> {
         let Self { 新しい塊map, 頭, 目録の識別子list } = self;
         let mut 前の件の識別子set = HashSet::new();
@@ -47,9 +45,6 @@ impl 読んだ件 {
             塊list.push(塊.clone());
         }
         let 書き込み済み情報 = 候補.try_to書き込み済み情報()?;
-        Ok(容れ物の読み込み結果::from頭と塊の列と書き込み済み情報(
-            頭と塊の列::from頭と塊list(頭, 塊list),
-            書き込み済み情報,
-        ))
+        Ok(容れ物の読み込み結果::from頭と塊の列と書き込み済み情報(頭と塊の列::from頭と塊list(頭, 塊list), 書き込み済み情報))
     }
 }

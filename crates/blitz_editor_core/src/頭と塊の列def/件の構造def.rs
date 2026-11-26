@@ -29,9 +29,7 @@ pub(super) struct 件の構造と塊の範囲 {
 }
 
 impl 件の構造 {
-    pub(super) fn try_read<読み元の型: 容れ物の読み元>(
-        読み元: &mut 読み元の型, 先頭: u64,
-    ) -> Result<件の構造と塊の範囲, 件のreadError<読み元の型::入出力Error>> {
+    pub(super) fn try_read<読み元の型: 容れ物の読み元>(読み元: &mut 読み元の型, 先頭: u64) -> Result<件の構造と塊の範囲, 件のreadError<読み元の型::入出力Error>> {
         let 件の頭と新しい塊の数のバイト列 = 読み元.try_read固定バイト列::<{ 件の頭::バイト数 + 4 }>(先頭)?;
         let (頭のバイト列, 残り) = 件の頭と新しい塊の数のバイト列.split_first_chunk::<{ 件の頭::バイト数 }>().ok_or(件のreadError::内容破損)?;
         let 頭 = 件の頭::parseバイト列(頭のバイト列).ok_or(件のreadError::内容破損)?;
@@ -64,7 +62,10 @@ impl 件の構造 {
         if 本体の範囲.終わり() - 目録の識別子listの先頭 != u64::from(目録の塊の数) * バイト数をu64へ変換する(塊の識別子::バイト数) {
             return Err(件のreadError::内容破損);
         }
-        Ok(件の構造と塊の範囲 { 構造: Self { 頭, 本体の範囲, 新しい塊の数 }, 塊の範囲map })
+        Ok(件の構造と塊の範囲 {
+            構造: Self { 頭, 本体の範囲, 新しい塊の数 },
+            塊の範囲map,
+        })
     }
 
     pub(super) fn 頭(&self) -> 件の頭 {
