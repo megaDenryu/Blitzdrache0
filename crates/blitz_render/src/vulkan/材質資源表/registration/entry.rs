@@ -35,8 +35,8 @@ impl 束の保持材質 {
         self.描画対象別.get(描画対象.並び順を返す()).into_iter().flatten().filter_map(保持材質::書き換える重みのテクスチャid)
     }
 
-    /// 基本色として借りる編集する画像。
-    pub(super) fn iter参照する編集する画像(&self) -> impl Iterator<Item = 編集する画像の識別子> + '_ {
+    /// 基本色として借りている編集する画像。
+    pub(super) fn iter参照中の画像(&self) -> impl Iterator<Item = 編集する画像の識別子> + '_ {
         self.描画対象別.iter().flatten().filter_map(保持材質::参照する編集する画像)
     }
 

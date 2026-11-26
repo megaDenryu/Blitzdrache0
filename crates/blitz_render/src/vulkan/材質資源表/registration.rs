@@ -79,14 +79,14 @@ impl 材質登録簿 {
             .flat_map(move |(_, 保持)| 保持.書き換える重みのテクスチャid一覧(対象.描画対象の添字()))
     }
 
-    /// 保持中の材質が基本色として借りる編集する画像。重なりを含みうる。
-    pub(in crate::vulkan::材質資源表) fn iter参照する編集する画像(&self) -> impl Iterator<Item = 編集する画像の識別子> + '_ {
-        self.束別.iter().flat_map(|(_, 保持)| 保持.iter参照する編集する画像())
+    /// 保持中の材質が基本色として借りている編集する画像。重なりを含みうる。
+    pub(in crate::vulkan::材質資源表) fn iter参照中の画像(&self) -> impl Iterator<Item = 編集する画像の識別子> + '_ {
+        self.束別.iter().flat_map(|(_, 保持)| 保持.iter参照中の画像())
     }
 
-    /// GPUの画像を捨てた編集する画像の、画像IDへの対応を消す。前提: 保持中のどの材質もその画像を借りていない。
-    pub(in crate::vulkan::材質資源表) fn 捨てた編集する画像の対応を消す(&mut self, 捨てた画像list: &[編集する画像の識別子]) {
-        self.発番.捨てた編集する画像の対応を消す(捨てた画像list);
+    /// GPUの画像を破棄した編集する画像の、画像IDへの対応を消す。前提: 保持中のどの材質もその画像を借りていない。
+    pub(in crate::vulkan::材質資源表) fn 破棄した画像の対応を消す(&mut self, 破棄した画像list: &[編集する画像の識別子]) {
+        self.発番.破棄した画像の対応を消す(破棄した画像list);
     }
 
     pub(in crate::vulkan::材質資源表) fn 全て解除する(&mut self) {

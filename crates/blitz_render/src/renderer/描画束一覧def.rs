@@ -86,13 +86,13 @@ impl 描画束一覧 {
     /// 提示まで到達したフレームの後に1回呼び、束の資源の破棄待ちと外した編集する画像のうち、使い終えたものを捨てる。
     pub(in crate::renderer) fn update破棄待ち(&mut self, device: &GPUデバイス) {
         self.シーン描画資源.update破棄待ち(device);
-        self.材質資源表.update外した編集する画像(device);
+        self.材質資源表.update外した画像(device);
     }
 
     /// 束の資源の破棄待ちを全て捨て、外した編集する画像のうち参照されていないものを全て捨てる。前提: GPUの全作業の完了を待ってから呼ぶ。
     pub(in crate::renderer) fn 破棄待ちを全て破棄する(&mut self, device: &GPUデバイス) {
         self.シーン描画資源.破棄待ちを全て破棄する(device);
-        self.材質資源表.参照されていない外した編集する画像を全て捨てる(device);
+        self.材質資源表.未参照の外した画像を全て捨てる(device);
     }
 
     pub(in crate::renderer) fn スキンと布(&self) -> &描画対象に付けたスキンと布 {

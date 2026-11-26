@@ -18,7 +18,7 @@ use crate::編集する画像def::{編集する画像の寸法, 編集する画�
 pub(super) struct 縮小段の作り直しの範囲 {
     マスlist: Vec<作り直しのマス>,      // 書いた矩形が原寸で触れたマス。縮小コピーを組むときに、組んでいる縮小段のマスへ置き換えていく
     縮小コピーlist: Vec<vk::ImageBlit>, // 縮小段1から順に、縮小段ごとの縮小コピーを続けて並べる
-    縮小段ごとの終わりlist: Vec<usize>, // 縮小段1から順に、その縮小段の縮小コピーが縮小コピーlistのどこで終わるか
+    縮小段ごとの終了位置list: Vec<usize>, // 縮小段1から順に、その縮小段の縮小コピーが縮小コピーlistのどこで終わるか
 }
 
 impl 縮小段の作り直しの範囲 {
@@ -26,7 +26,7 @@ impl 縮小段の作り直しの範囲 {
     pub(super) fn 空にする(&mut self) {
         self.マスlist.clear();
         self.縮小コピーlist.clear();
-        self.縮小段ごとの終わりlist.clear();
+        self.縮小段ごとの終了位置list.clear();
     }
 
     /// 原寸の縮小段へ書いた矩形を足す。
@@ -52,20 +52,20 @@ impl 縮小段の作り直しの範囲 {
                 }
                 self.マスを矩形へまとめて縮小コピーを足す(縮小段, 縮小段の中の矩形::from縮小段の全体(寸法, 縮小段));
             }
-            self.縮小段ごとの終わりlist.push(self.縮小コピーlist.len());
+            self.縮小段ごとの終了位置list.push(self.縮小コピーlist.len());
         }
     }
 
     /// 縮小段1から順に、作り直す縮小段と、その縮小段を作る縮小コピーの並びを返す。`寸法`は縮小コピーを組んだときの寸法である。
     pub(super) fn iter縮小段ごとの縮小コピー(&self, 寸法: 編集する画像の寸法) -> impl Iterator<Item = (編集する画像の縮小段, &[vk::ImageBlit])> {
-        let 始まりlist = std::iter::once(0).chain(self.縮小段ごとの終わりlist.iter().copied());
-        let 範囲list = 始まりlist.zip(self.縮小段ごとの終わりlist.iter().copied());
+        let 始まりlist = std::iter::once(0).chain(self.縮小段ごとの終了位置list.iter().copied());
+        let 範囲list = 始まりlist.zip(self.縮小段ごとの終了位置list.iter().copied());
         寸法.iter縮小段().skip(1).zip(範囲list).map(|(縮小段, (始まり, 終わり))| (縮小段, &self.縮小コピーlist[始まり..終わり]))
     }
 
     /// 作り直す縮小段の数。縮小段1から数える。
     pub(super) fn 作り直す縮小段の数(&self) -> usize {
-        self.縮小段ごとの終わりlist.len()
+        self.縮小段ごとの終了位置list.len()
     }
 
     fn マスを行順に並べて重複を除く(&mut self) {
