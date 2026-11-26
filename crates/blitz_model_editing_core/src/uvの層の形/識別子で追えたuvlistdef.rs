@@ -22,19 +22,23 @@ impl 識別子で追えたUVList {
     }
 
     // 全部の面の角を識別子で追えたか。追えたなら、位置で写し直す索引は要らない。
+    pub(super) fn into全部追えた列(self) -> Result<crate::面の角のUVList, Self> {
+        if self.全部追えたか() { Ok(self.0.into_iter().flatten().collect()) } else { Err(self) }
+    }
+
     pub(super) fn 全部追えたか(&self) -> bool {
         self.0.iter().all(Option::is_some)
     }
 
     // 今のメッシュの面の角の並び順の UV の列を返す。識別子で追えた面の角はその値を使い、追えない面の角を1つでも持つ今の面だけ、写し直す関数で写し直す。写し直す関数は、今の面の角の位置と、追えない面の角の位置(対象)を受け、対象ごとの UV を返す(元の面が無いか、表と裏が逆なら None。そのときは未設定にする)。
     // 前提: 今のメッシュは、この列を作ったメッシュと要素が同じである。
-    pub(super) fn calc位置で写し直したuvlist(&self, 今: &位相つきのメッシュ, 写し直す: impl Fn(&[位置<ローカル>], &[位置<ローカル>]) -> Option<Vec<面の角のUV>>) -> Vec<面の角のUV> {
+    pub(super) fn calc位置で写し直したuvlist(&self, 今の入力: &位相つきのメッシュ, 写し直す: impl Fn(&[位置<ローカル>], &[位置<ローカル>]) -> Option<Vec<面の角のUV>>) -> Vec<面の角のUV> {
         let mut 面の角のuvlist = Vec::with_capacity(self.0.len());
         // 面ごとに確保しないよう、角の位置と写し直す位置の列を使い回す。
         let mut 角の位置list = Vec::new();
         let mut 写し直す位置list = Vec::new();
         let mut 面の最初の角の添字 = 0;
-        for 面 in 今.面list() {
+        for 面 in 今の入力.面list() {
             let 角の数 = 面.角list().len();
             let 追えた値list = &self.0[面の最初の角の添字..面の最初の角の添字 + 角の数];
             面の最初の角の添字 += 角の数;
@@ -43,7 +47,7 @@ impl 識別子で追えたUVList {
                 continue;
             }
             角の位置list.clear();
-            角の位置list.extend(面.角list().iter().map(|角| 今.頂点(*角).位置()));
+            角の位置list.extend(面.角list().iter().map(|角| 今の入力.頂点(*角).位置()));
             写し直す位置list.clear();
             写し直す位置list.extend(角の位置list.iter().zip(追えた値list).filter(|(_, 追えた値)| 追えた値.is_none()).map(|(位置, _)| *位置));
             let 写し直した値list = 写し直す(&角の位置list, &写し直す位置list).unwrap_or_else(|| vec![面の角のUV::未設定; 写し直す位置list.len()]);
@@ -53,7 +57,7 @@ impl 識別子で追えたUVList {
                     Some(値) => *値,
                     None => match 写し直した値iter.next() {
                         Some(値) => 値,
-                        None => panic!("写し直した UV の数は、追えない面の角の数に等しい不変条件が破れている"),
+                        None => panic!("写し直した UV の数が追えない面の角の数に等しい、という不変条件が破れている"),
                     },
                 };
                 面の角のuvlist.push(値);
@@ -64,7 +68,7 @@ impl 識別子で追えたUVList {
 
     // 写し直した UV の列のうち、控えで `置いた` だった値を持ち越せずに未設定になった面の角の数。識別子で追えなかったうえに写し直せなかった面の角を数える(控えの値が未設定だった面の角は数えない)。
     // 前提: 写し直した列は、この列と同じ面の角の並び順である。
-    pub(super) fn calc失った数(&self, 写し直したuvlist: &[面の角のUV]) -> usize {
+    pub(super) fn calc失ったuvの数(&self, 写し直したuvlist: &[面の角のUV]) -> usize {
         写し直したuvlist.iter().zip(&self.0).filter(|(値, 追えた値)| **値 == 面の角のUV::未設定 && **追えた値 != Some(面の角のUV::未設定)).count()
     }
 }

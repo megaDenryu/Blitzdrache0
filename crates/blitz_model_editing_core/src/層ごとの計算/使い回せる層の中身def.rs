@@ -20,7 +20,7 @@ impl MValueObject for 使い回せる層の中身 {}
 
 impl 使い回せる層の中身 {
     // 操作の層の中身が、前の結果を使い回せる種類なら、その中身。空の UV の層は入力をそのまま渡すだけなので、使い回す種類に入れない。
-    pub(crate) fn find操作の層の中身(中身: &操作の層の中身) -> Option<Self> {
+    pub(crate) fn from操作の層の中身(中身: &操作の層の中身) -> Option<Self> {
         if let Some(操作) = 中身.find位置だけ計算し直せる操作() {
             return Some(Self::位置だけ計算し直せる操作(操作));
         }
