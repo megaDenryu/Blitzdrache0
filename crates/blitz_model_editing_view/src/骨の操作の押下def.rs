@@ -7,7 +7,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::{ファイルを映すパネルの変更, ファイルを映すパネルの新しい値と求める操作};
-use blitz_model_editing_core::{モデルCommand, モデルのファイルの種類, 骨の識別子};
+use blitz_model_editing_core::{モデルCommand, 骨の識別子};
 
 use crate::形の層の一覧のパネル;
 use crate::形の層の一覧のパネルの変更def::形の層の一覧のパネルの変更;
@@ -56,7 +56,7 @@ impl 骨の操作の押下 {
             骨の操作の種類::選んだ骨を消す => Self::try_calc選んだ骨を消したとき(パネル, ファイル),
             骨の操作の種類::親を変える { 新しい親 } => Self::try_calc親を変えたとき(パネル, ファイル, 新しい親),
         };
-        結果.unwrap_or_else(|理由| 新しい値と求める操作::from新しい値と入力の拒否(パネル.clone(), &self.種類.できなかったこと(), 理由))
+        結果.unwrap_or_else(|理由| 新しい値と求める操作::from新しい値と入力の拒否(パネル.clone(), self.種類.できなかったこと(), 理由))
     }
 
     // 骨を選んでいなければ根の骨を、選んでいればその子を足し、足した骨を骨全体として選ぶ。

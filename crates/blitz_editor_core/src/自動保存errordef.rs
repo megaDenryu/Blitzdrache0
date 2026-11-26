@@ -26,7 +26,7 @@ impl MValueObject for 自動保存Error {}
 
 impl 自動保存Error {
     pub(crate) fn from書き込み失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
-        Self::from操作と保存先と理由(保存先, 自動保存の操作::Write, 理由)
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::書き込み, 理由)
     }
 
     pub(crate) fn from削除失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
@@ -34,7 +34,7 @@ impl 自動保存Error {
     }
 
     pub(crate) fn from書き手のスレッドを起こせなかった失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {
-        Self::from操作と保存先と理由(保存先, 自動保存の操作::書き手のスレッドの起動, 理由)
+        Self::from操作と保存先と理由(保存先, 自動保存の操作::書き込みスレッドの起動, 理由)
     }
 
     pub(crate) fn from復元失敗(保存先: プロジェクトフォルダーからの相対パス, 理由: impl Display) -> Self {

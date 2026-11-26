@@ -65,4 +65,12 @@ impl 欄の値 {
             Self::文字列(_) | Self::メートル(_) | Self::倍率(_) | Self::番号(_) | Self::選択肢(_) => None,
         }
     }
+
+    /// 選択肢の欄の値なら、その選択肢。ほかの種類の値なら無い。
+    pub fn as選択肢(&self) -> Option<&欄の選択肢> {
+        match self {
+            Self::選択肢(選択) => Some(選択),
+            Self::文字列(_) | Self::メートル(_) | Self::度(_) | Self::倍率(_) | Self::番号(_) => None,
+        }
+    }
 }
