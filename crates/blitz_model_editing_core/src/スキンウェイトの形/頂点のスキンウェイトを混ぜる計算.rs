@@ -8,18 +8,18 @@ use crate::骨の識別子;
 // 入力の値に重みを付けて骨ごとに足した、骨の順の組の列(そろえる前)。割り当て無しの入力は何も足さない。全部が割り当て無しか、重みが全部0なら None を返す。
 // 入力を複数回読み(最大の重み、組の数、足し込み)、入力の列を別に確保しない。確保するのは、答えの組の列1本だけである。
 pub(super) fn calc混ぜた骨の重みの組list<'a>(組list: impl IntoIterator<Item = (&'a 頂点のスキンウェイト, 和をそろえる前の重み), IntoIter: Clone>) -> Option<Vec<和をそろえる前の骨の重みの組>> {
-    let 入力iter = 組list.into_iter().filter_map(|(値, 重み)| match 値 {
+    let iter割り当てた入力と重み = 組list.into_iter().filter_map(|(値, 重み)| match 値 {
         頂点のスキンウェイト::割り当てた(ウェイト) => Some((ウェイト, 重み)),
         頂点のスキンウェイト::割り当て無し => None,
     });
-    let 最大の重み = 入力iter.clone().map(|(_, 重み)| 重み.値()).fold(0.0_f32, f32::max);
+    let 最大の重み = iter割り当てた入力と重み.clone().map(|(_, 重み)| 重み.値()).fold(0.0_f32, f32::max);
     if 最大の重み == 0.0 {
         return None;
     }
     // 共通の倍率は正規化で消える。入力の重みが f32 の上限付近でも、骨ごとの和を有限に保つ。
-    let 組の数の上限: usize = 入力iter.clone().map(|(ウェイト, _)| ウェイト.組list().len()).sum();
+    let 組の数の上限: usize = iter割り当てた入力と重み.clone().map(|(ウェイト, _)| ウェイト.組list().len()).sum();
     let mut 骨の順の組list: Vec<和をそろえる前の骨の重みの組> = Vec::with_capacity(組の数の上限);
-    for (ウェイト, 重み) in 入力iter {
+    for (ウェイト, 重み) in iter割り当てた入力と重み {
         let 倍率 = 重み.値() / 最大の重み;
         for 組 in ウェイト.組list() {
             骨の重みを足し込む(&mut 骨の順の組list, 組.骨(), 組.重み().値() * 倍率);
