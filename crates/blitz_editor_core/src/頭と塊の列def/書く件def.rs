@@ -60,7 +60,7 @@ impl<'列> 書く件<'列> {
     }
 
     // 末尾へ件を書いてバッファを書き出し、sync_all でディスクへ届ける。届けた後、閉じる前のファイルの大きさと最終更新時刻を返す。書いた後に取れなかったときは、書けているので失敗にせず、持たない。
-    pub(crate) fn try_writeファイルの末尾へ(&self, ファイル: File) -> std::io::Result<Option<ファイルの大きさと最終更新時刻>> {
+    pub(crate) fn try_write件をファイルの末尾へ(&self, ファイル: File) -> std::io::Result<Option<ファイルの大きさと最終更新時刻>> {
         let mut バッファ = BufWriter::with_capacity(書き込みバッファのバイト数, ファイル);
         for バイト列 in self.iterバイト列() {
             バッファ.write_all(バイト列)?;
