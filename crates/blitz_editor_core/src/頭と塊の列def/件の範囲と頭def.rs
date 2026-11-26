@@ -9,6 +9,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::ファイル内の範囲def::ファイル内の範囲;
 use super::件の頭def::件の頭;
+use super::足す前に見たファイルの状態def::足す前に見たファイルの状態;
 
 /// 件の範囲と頭とは、容れ物のファイルの中で件が占める範囲と、その件の頭のバイト列の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -21,9 +22,6 @@ impl M不変Data for 件の範囲と頭 {}
 impl MValueObject for 件の範囲と頭 {}
 
 impl 件の範囲と頭 {
-    // 件の頭のバイト数。ファイルから件の頭を読むときの長さである。
-    pub(crate) const 頭のバイト数: usize = 件の頭::バイト数;
-
     pub(super) fn from範囲と頭のバイト列(範囲: ファイル内の範囲, 頭のバイト列: [u8; 件の頭::バイト数]) -> Self {
         Self { 範囲, 頭のバイト列 }
     }
@@ -34,15 +32,15 @@ impl 件の範囲と頭 {
     }
 
     // 開いたファイルの、この件が始まる位置から件の頭のバイト数だけ読む。ファイルが短くて読めないときは失敗を返す。
-    pub(crate) fn try_read開いたファイルの頭(&self, ファイル: &mut File) -> std::io::Result<[u8; 件の範囲と頭::頭のバイト数]> {
-        let mut 頭のバイト列 = [0u8; 件の範囲と頭::頭のバイト数];
+    pub(super) fn try_readこの件の頭のバイト列(&self, ファイル: &mut File) -> std::io::Result<[u8; 件の頭::バイト数]> {
+        let mut 頭のバイト列 = [0u8; 件の頭::バイト数];
         ファイル.seek(SeekFrom::Start(self.範囲.先頭()))?;
         ファイル.read_exact(&mut 頭のバイト列)?;
         Ok(頭のバイト列)
     }
 
-    // ファイルから読んだ頭のバイト列が、この件の頭と同じか。
-    pub(crate) fn 頭が合うか(&self, 読んだ頭のバイト列: &[u8; 件の範囲と頭::頭のバイト数]) -> bool {
-        self.頭のバイト列 == *読んだ頭のバイト列
+    // 足す前に見たファイルの状態の、最後の件の位置から読んだ頭が、この件の頭と同じか。
+    pub(crate) fn 頭が合うか(&self, 見た状態: &足す前に見たファイルの状態) -> bool {
+        self.頭のバイト列 == *見た状態.最後の件の位置の頭のバイト列()
     }
 }

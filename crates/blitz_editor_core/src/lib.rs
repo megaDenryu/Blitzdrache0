@@ -96,8 +96,6 @@ mod 保存の材料def;
 mod 保存先def;
 #[path = "保存先から読んだファイルdef.rs"]
 mod 保存先から読んだファイルdef;
-#[path = "保存先から開いたファイルdef.rs"]
-mod 保存先から開いたファイルdef;
 #[path = "保存先と保存した時点def.rs"]
 mod 保存先と保存した時点def;
 #[path = "保存先にあるファイルの扱いdef.rs"]
@@ -268,6 +266,8 @@ mod 適用したコマンドlistdef;
 mod 適用した結果def;
 #[path = "重大度def.rs"]
 mod 重大度def;
+#[path = "開いた編集ファイルと書き込み済み情報def.rs"]
+mod 開いた編集ファイルと書き込み済み情報def;
 #[path = "開いているファイルlistdef.rs"]
 mod 開いているファイルlistdef;
 #[path = "開いているファイルの管理def.rs"]
