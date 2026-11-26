@@ -2,16 +2,16 @@
 //! 通し番号を作るのは三角形の列の型だけである(番号の型の生成メソッドは子のモジュールにあり、このモジュールと子のモジュールにしか見えない)。作り手(面の値補間)は面の角の位置と値を渡して三角形を足すだけで、番号を振らない。三角形そのものも番号を持たないので、番号と列の中の位置が食い違うことはない。
 //! UV の写し直し(面の角の値補間)は、角の UV を値で持つ別の列 `UVの三角形List` を使う。その列も通し番号を作るので、子のモジュールに置く。
 
-#[path = "値を持つ三角形listdef/三角形の通し番号def.rs"]
-mod 三角形の通し番号def;
-#[path = "値を持つ三角形listdef/値を持つ三角形def.rs"]
-mod 値を持つ三角形def;
-#[path = "値を持つ三角形listdef/三角形の並び順def.rs"]
-mod 三角形の並び順def;
 #[path = "値を持つ三角形listdef/uvの三角形def.rs"]
 mod uvの三角形def;
 #[path = "値を持つ三角形listdef/uvの三角形listdef.rs"]
 mod uvの三角形listdef;
+#[path = "値を持つ三角形listdef/三角形の並び順def.rs"]
+mod 三角形の並び順def;
+#[path = "値を持つ三角形listdef/三角形の通し番号def.rs"]
+mod 三角形の通し番号def;
+#[path = "値を持つ三角形listdef/値を持つ三角形def.rs"]
+mod 値を持つ三角形def;
 
 use std::ops::Range;
 

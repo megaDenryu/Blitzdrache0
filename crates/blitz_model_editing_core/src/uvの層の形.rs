@@ -4,12 +4,12 @@
 //! ドラッグのあいだ UV の層を毎フレーム当てるときは、つかんだときに1回作る UVの写し直しの事前計算が、当てた結果と同じ答えを、動いた元の面だけを作り直して返す。
 //! 参照: `_doc/設計/モデル編集の道具のUVの展開/境目の契約の設計.md` の判断5・判断6。
 
+#[path = "uvの層の形/uvの写し直しの事前計算def.rs"]
+mod uvの写し直しの事前計算def;
 #[path = "uvの層の形/uvの層def.rs"]
 mod uvの層def;
 #[path = "uvの層の形/uvの層の生成errordef.rs"]
 mod uvの層の生成errordef;
-#[path = "uvの層の形/uvの写し直しの事前計算def.rs"]
-mod uvの写し直しの事前計算def;
 #[path = "uvの層の形/uvの層の計算.rs"]
 mod uvの層の計算;
 #[path = "uvの層の形/位置で写し直す面の角.rs"]
