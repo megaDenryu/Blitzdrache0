@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use blitz_editor_core::{使用中のプロジェクトフォルダー, 履歴の上限の件数, 開いているファイルの知らせの受け手, 自動保存の使い方};
+use blitz_editor_core::{使用中のプロジェクトフォルダー, 履歴の上限の件数, 自動保存の使い方, 開いているファイルの知らせの受け手};
 use blitz_editor_web_core::{プロジェクトフォルダー, 道具の通信の変換の登録簿のビルダー};
 use tokio::sync::broadcast;
 

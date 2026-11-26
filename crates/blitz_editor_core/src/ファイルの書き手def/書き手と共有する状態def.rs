@@ -18,7 +18,7 @@ use super::末尾へ足せる保存先の持ち主def::末尾へ足せる保存�
 use super::自動保存の仕事def::自動保存の仕事;
 use crate::自動保存のファイルdef::自動保存のファイル;
 use crate::自動保存のファイルと失敗の通知状態def::自動保存のファイルと失敗の通知状態;
-use crate::{開いているファイルの知らせの受け手, 自動保存Error, 自動保存ErrorList, 自動保存の使い方};
+use crate::{自動保存Error, 自動保存ErrorList, 自動保存の使い方, 開いているファイルの知らせの受け手};
 
 pub(super) struct 書き手と共有する状態 {
     受け渡し口: 受け渡し口,
