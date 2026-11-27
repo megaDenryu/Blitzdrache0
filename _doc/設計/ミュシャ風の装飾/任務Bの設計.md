@@ -133,7 +133,7 @@ pub trait 部品の描き手: Send + Sync {
 
 背景: SengenEgui(`C:/devs/SengenEgui`。egui 0.32 の上で宣言的に UI を組む Rust のライブラリ)の `パネルを並べる` は、枠・タブバー・中身の地を角0の矩形で決め打ちに描いている。Blitzdrache0 のエディターは、この枠をミュシャ風の「くびれと二重線」の輪郭で描き、前のタブを枠と一筆でつなぎ、植物を枠の地の上・中身の部品の下に置きたい。この単位は、枠の地と輪郭を外から差し替えられる「枠の描き手」を足す。最終目標は、Blitzdrache0 の任務 C がこの描き手を実装してエディターに載せることである。設計は `C:/devs/Blitzdrache0/_doc/設計/ミュシャ風の装飾/任務Bの設計.md` の節「命令が決めたこと」「1」「2 の共通と枠の描き手」「4 の U1」である。
 
-読むもの: 上の設計書の指定の節 / `~/.claude/agents/兵士.md` の「内容」/ `~/.claude/規約/コード/設計.md`・`~/.claude/規約/コード/分割とコメント.md`・`~/.claude/規約/命名.md`・`~/.claude/規約/文章と語.md` / `C:/devs/GlobalAI/data/deprecated_words.csv` / `C:/devs/SengenEgui/docs/他のリポジトリで使う.md`(特に「API が足りないとき」)と `C:/devs/SengenEgui/README.md` の「中核の方針」とパネルを並べるの段落 / `C:/devs/SengenEgui/src/tree/container/docking/` の `mod.rs`・`frame_view.rs`・`tab_strip.rs`・`tab.rs`・`tab_color.rs`・`contents.rs`・`window_area.rs`・`viewport_window.rs`・`draw.rs`。SengenEgui には CLAUDE.md もリポジトリの規約も無いので、SengenEgui のコードは上の共通の規約と、今のコードの書き方(日本語の識別子・公開の API に説明(`#![warn(missing_docs)]`)・日本語のファイル名のモジュールには `#[path]` が要る・`tests/` のテスト・見本)に従う。
+読むもの: 上の設計書の指定の節 / `~/.claude/agents/兵士.md` の「内容」/ `~/.claude/規約/コード/設計.md`・`~/.claude/規約/コード/分割とコメント.md`・`~/.claude/規約/命名.md`・`~/.claude/規約/文章と語.md` / `C:/devs/GlobalAI/data/deprecated_words.csv` / `~/.claude/規約/テスト方法の選定.md` の「回帰テストと足場テスト」/ `~/.claude/規約/作業の進め方.md` の「仮のファイルは、作った体が作業の終わりに消す」と「コミットの粒度」 / `C:/devs/SengenEgui/docs/他のリポジトリで使う.md`(特に「API が足りないとき」)と `C:/devs/SengenEgui/README.md` の「中核の方針」とパネルを並べるの段落 / `C:/devs/SengenEgui/src/tree/container/docking/` の `mod.rs`・`frame_view.rs`・`tab_strip.rs`・`tab.rs`・`tab_color.rs`・`contents.rs`・`window_area.rs`・`viewport_window.rs`・`draw.rs`。SengenEgui には CLAUDE.md もリポジトリの規約も無いので、SengenEgui のコードは上の共通の規約と、今のコードの書き方(日本語の識別子・公開の API に説明(`#![warn(missing_docs)]`)・日本語のファイル名のモジュールには `#[path]` が要る・`tests/` のテスト・見本)に従う。
 
 範囲: 触ってよいのは `src/tree/container/docking/` の下・`src/lib.rs` の再公開の行(`図形` と枠の描き手の型)・`README.md` と `docs/他のリポジトリで使う.md` のパネルを並べるの段落・`tests/` の新しいファイル・`examples/docking`。触らないのは `src/tree/input/` と `src/theme/` と `src/style/` と、ほかの部品(同じ作業ツリーで、別の兵士が部品の描き手の単位 U2 を並べて書いている。U2 は `src/tree/input/` と新しい部品の描き手のモジュールを触る)。公開している型と関数の名前と引数を変えない。
 
@@ -152,6 +152,8 @@ Claude-Session: https://claude.ai/code/session_01TcsHgnbj23Ac8NS16TSp1h
 
 走行中の指摘: 大佐が途中で SendMessage で指摘を送ることがある。いまの作業の段階を終えてから処理し、結果を報告に書く。
 
+仮のファイル: 報告を返す前に、自分の `CARGO_TARGET_DIR` のフォルダーと、足場の比べの出力を消す(報告のファイルは残す)。
+
 詰まったとき: 完了した分をコミットし、残りを次の兵士が続けられる粒度で報告する。命令が目的に合わないと気づいたら、書く前に大佐へ聞く。
 
 報告: スクラッチパッドの `U1の報告.md`(絶対パスは起動の命令に書く) に書き、同じ要約を返す。中身は、変更したファイル / コード健康診断の結果 / 設計の判断 / 足場で比べた結果 / 確かめていない点 / 走行中に受けた指摘とその処理 / 足したテストの名前 / この命令について、要らない・別のやり方がよいと考えた点(無ければ無い)。
@@ -160,7 +162,7 @@ Claude-Session: https://claude.ai/code/session_01TcsHgnbj23Ac8NS16TSp1h
 
 背景: SengenEgui(`C:/devs/SengenEgui`。egui 0.32 の上で宣言的に UI を組む Rust のライブラリ)の部品は、地と輪郭を egui の組み込みの部品(egui::Button など)に任せている。Blitzdrache0 のエディターは、部品の輪郭をミュシャ風の二重線で描きたい。この単位は、部品の地と輪郭を外から差し替えられる「部品の描き手」の核を足し、ボタン・アイコンのボタン・選択ボタン・チェックボックスと、新しい部品の連結したボタン・切り替えの群に当てる。残りの部品(入力欄など)は、次の単位 U3 があなたの作る手順で当てる。最終目標は、Blitzdrache0 の任務 C がこの描き手を実装してエディターに載せることである。設計は `C:/devs/Blitzdrache0/_doc/設計/ミュシャ風の装飾/任務Bの設計.md` の節「命令が決めたこと」「1」「2 の共通と部品の描き手」「4 の U2」である。
 
-読むもの: 上の設計書の指定の節 / `~/.claude/agents/兵士.md` の「内容」/ `~/.claude/規約/コード/設計.md`・`~/.claude/規約/コード/分割とコメント.md`・`~/.claude/規約/命名.md`・`~/.claude/規約/文章と語.md` / `C:/devs/GlobalAI/data/deprecated_words.csv` / `C:/devs/SengenEgui/docs/他のリポジトリで使う.md`(特に「API が足りないとき」)と `C:/devs/SengenEgui/README.md` の「中核の方針」と部品の表 / `C:/devs/SengenEgui/src/tree/input/` の `button.rs`・`selectable.rs`・`checkbox.rs` と `src/style/button_apply.rs`・`src/theme/mod.rs`(テーマが egui の本体の一時記憶へ値を置く形の見本)。最終モックの再生の連結ボタンと切り替えの群の形は `G:/マイドライブ/ArtNouveau共有/飾りの形/ボタンの群の輪郭.js` と `G:/マイドライブ/ArtNouveauFinalMock/styles/群とダイアログ.css` にある(形を写す必要は無い。何を描き手へ渡すかの参考にする)。SengenEgui には CLAUDE.md もリポジトリの規約も無いので、SengenEgui のコードは上の共通の規約と、今のコードの書き方(日本語の識別子・公開の API に説明・部品は族に入れる・日本語のファイル名のモジュールには `#[path]` が要る・`tests/` のテスト・見本帳)に従う。
+読むもの: 上の設計書の指定の節 / `~/.claude/agents/兵士.md` の「内容」/ `~/.claude/規約/コード/設計.md`・`~/.claude/規約/コード/分割とコメント.md`・`~/.claude/規約/命名.md`・`~/.claude/規約/文章と語.md` / `C:/devs/GlobalAI/data/deprecated_words.csv` / `~/.claude/規約/テスト方法の選定.md` の「回帰テストと足場テスト」/ `~/.claude/規約/作業の進め方.md` の「仮のファイルは、作った体が作業の終わりに消す」と「コミットの粒度」 / `C:/devs/SengenEgui/docs/他のリポジトリで使う.md`(特に「API が足りないとき」)と `C:/devs/SengenEgui/README.md` の「中核の方針」と部品の表 / `C:/devs/SengenEgui/src/tree/input/` の `button.rs`・`selectable.rs`・`checkbox.rs` と `src/style/button_apply.rs`・`src/theme/mod.rs`(テーマが egui の本体の一時記憶へ値を置く形の見本)。最終モックの再生の連結ボタンと切り替えの群の形は `G:/マイドライブ/ArtNouveau共有/飾りの形/ボタンの群の輪郭.js` と `G:/マイドライブ/ArtNouveauFinalMock/styles/群とダイアログ.css` にある(形を写す必要は無い。何を描き手へ渡すかの参考にする)。SengenEgui には CLAUDE.md もリポジトリの規約も無いので、SengenEgui のコードは上の共通の規約と、今のコードの書き方(日本語の識別子・公開の API に説明・部品は族に入れる・日本語のファイル名のモジュールには `#[path]` が要る・`tests/` のテスト・見本帳)に従う。
 
 範囲: 触ってよいのは、新しい部品の描き手のモジュール(置くフォルダーはあなたが決める)・`src/tree/input/` の `button.rs`・`selectable.rs`・`checkbox.rs` と新しい部品のファイル・`src/ui/` の再公開・`src/lib.rs` の再公開の行・`README.md` と `docs/他のリポジトリで使う.md` の部品の段落・`tests/` の新しいファイル・`examples/gallery`。触らないのは `src/tree/container/docking/`(同じ作業ツリーで、別の兵士が枠の描き手の単位 U1 を並べて書いている)と、U3 が受け持つ部品(テキスト入力・数値入力・選択欄・折り畳み見出し・モーダル・ウィンドウ)。公開している型と関数の名前と引数を変えない。
 
