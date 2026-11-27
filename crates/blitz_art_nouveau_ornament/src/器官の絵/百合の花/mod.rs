@@ -1,0 +1,17 @@
+//! 白百合の花の絵と柄の定義。
+
+#[path = "百合の花def.rs"]
+mod 百合の花def;
+#[path = "花被片.rs"]
+mod 花被片;
+#[path = "花弁.rs"]
+mod 花弁;
+#[path = "喉.rs"]
+mod 喉;
+#[path = "雄しべ.rs"]
+mod 雄しべ;
+#[path = "柄.rs"]
+mod 柄;
+
+pub use 百合の花def::百合の花;
+pub use 柄::百合の花の柄;

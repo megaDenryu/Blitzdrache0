@@ -1,0 +1,22 @@
+//! 朝顔の花と葉の絵と柄の定義。
+
+#[path = "朝顔の花def.rs"]
+mod 朝顔の花def;
+#[path = "朝顔の葉def.rs"]
+mod 朝顔の葉def;
+#[path = "蕾.rs"]
+mod 蕾;
+#[path = "開いた花.rs"]
+mod 開いた花;
+#[path = "柄.rs"]
+mod 柄;
+
+pub use 朝顔の花def::朝顔の花;
+pub use 朝顔の葉def::朝顔の葉;
+pub use 柄::{朝顔の花の柄, 朝顔の葉の柄, 付ける朝顔の花の柄, 付ける朝顔の葉の柄};
+
+use crate::色::色;
+
+const 淡い藍: 色 = 色::from16進(0xb5c1e0);
+const 藍: 色 = 色::from16進(0x6f80b8);
+const 濃い藍: 色 = 色::from16進(0x3f4f86);
