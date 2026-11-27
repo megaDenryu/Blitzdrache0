@@ -6,43 +6,43 @@
 use super::定数の組;
 
 const 混ぜ方の正本: &str = "crates/blitz_engine/src/明るさの圧縮/画素の圧縮.rs";
-const 写し: &str = "shaders/tonemap.slang";
+const コピー: &str = "shaders/tonemap.slang";
 
 pub(super) const 定数一覧: [定数の組; 6] = [
     定数の組 {
         正本パス: 混ぜ方の正本,
         正本の前置き: "const 光のにじみの強さ: f32 = ",
-        コピーのパス: 写し,
+        コピーのパス: コピー,
         コピーの前置き: "static const float bloomStrength = ",
     },
     定数の組 {
         正本パス: 混ぜ方の正本,
         正本の前置き: "const トーンカーブの分子の二次の係数: f32 = ",
-        コピーのパス: 写し,
+        コピーのパス: コピー,
         コピーの前置き: "static const float acesNumeratorQuadratic = ",
     },
     定数の組 {
         正本パス: 混ぜ方の正本,
         正本の前置き: "const トーンカーブの分子の一次の係数: f32 = ",
-        コピーのパス: 写し,
+        コピーのパス: コピー,
         コピーの前置き: "static const float acesNumeratorLinear = ",
     },
     定数の組 {
         正本パス: 混ぜ方の正本,
         正本の前置き: "const トーンカーブの分母の二次の係数: f32 = ",
-        コピーのパス: 写し,
+        コピーのパス: コピー,
         コピーの前置き: "static const float acesDenominatorQuadratic = ",
     },
     定数の組 {
         正本パス: 混ぜ方の正本,
         正本の前置き: "const トーンカーブの分母の一次の係数: f32 = ",
-        コピーのパス: 写し,
+        コピーのパス: コピー,
         コピーの前置き: "static const float acesDenominatorLinear = ",
     },
     定数の組 {
         正本パス: 混ぜ方の正本,
         正本の前置き: "const トーンカーブの分母の定数項: f32 = ",
-        コピーのパス: 写し,
+        コピーのパス: コピー,
         コピーの前置き: "static const float acesDenominatorConstant = ",
     },
 ];
