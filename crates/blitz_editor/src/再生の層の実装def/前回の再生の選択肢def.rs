@@ -61,7 +61,7 @@ impl 前回の再生の選択肢 {
 
     // ファイルが無ければ無い。名前が空なら、何も覚えていないとして無い。
     fn try_read名前(パス: &絶対ファイルパス) -> Result<Option<再生の選択肢の名前>, 前回の再生の選択肢のreadError> {
-        let 内容 = match パス.try_読む() {
+        let 内容 = match パス.try_readバイト列() {
             Ok(内容) => 内容,
             Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => return Ok(None),
             Err(エラー) => return Err(前回の再生の選択肢のreadError::ファイルを読めなかった(エラー)),

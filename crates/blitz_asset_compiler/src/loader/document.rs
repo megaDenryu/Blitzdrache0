@@ -24,7 +24,7 @@ pub(super) struct 読み込んだGltf {
 ///
 /// 前提: glTFが `uri` で指すバッファと画像はglTFの決め事に従ってglTFファイルの入っているディレクトリからの相対で読むため、基準ディレクトリにそのディレクトリを持つ。
 pub(super) fn try_gltfを開く(ファイル: &絶対ファイルパス) -> Result<読み込んだGltf, ソースのglTFのreadError> {
-    let バイト列 = ファイル.try_読む().map_err(|原因| ソースのファイルのreadError::読めない { ファイル: ファイル.clone(), 原因 })?;
+    let バイト列 = ファイル.try_readバイト列().map_err(|原因| ソースのファイルのreadError::読めない { ファイル: ファイル.clone(), 原因 })?;
     let gltf::Gltf { document, blob } = gltf::Gltf::from_slice(&バイト列).map_err(ソースのglTFのparseError::from解析の原因)?;
 
     let 基準ディレクトリ = ファイル.親のディレクトリ();

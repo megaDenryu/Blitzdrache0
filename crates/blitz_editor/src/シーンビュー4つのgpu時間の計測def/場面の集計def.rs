@@ -10,7 +10,7 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 場面 {
     ベイクを含まないフレーム,
-    ベイクし直したフレーム,
+    共有のベイクをやり直したフレーム,
 }
 
 impl M不変Data for 場面 {}
@@ -20,7 +20,7 @@ impl 場面 {
     pub(super) fn 名前(self) -> &'static str {
         match self {
             Self::ベイクを含まないフレーム => "共有のベイクを含まないフレーム",
-            Self::ベイクし直したフレーム => "共有のベイクをやり直したフレーム",
+            Self::共有のベイクをやり直したフレーム => "共有のベイクをやり直したフレーム",
         }
     }
 }

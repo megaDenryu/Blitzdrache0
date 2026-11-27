@@ -114,7 +114,7 @@ pub use メッシュデータdef::メッシュデータ;
 pub use メッシュプリミティブdef::メッシュプリミティブ;
 pub use メッシュ頂点属性def::メッシュ頂点属性;
 pub use メッシュ頂点属性の生成errordef::メッシュ頂点属性の生成Error;
-pub use 世界の由来def::{世界の乱数の種, 世界の生成器の版, 世界の由来};
+pub use 世界の由来def::{世界の乱数の種, 世界の生成器のバージョン, 世界の由来};
 pub use 地形詳細段のメッシュ群::{地形LODメッシュ群, 地形LODメッシュ群の生成Error};
 pub use 実行時アセットのパスの宣言::{実行時アセットのパス, 生成物のファイル名の雛形};
 pub use 実行時カタログのreaderrordef::実行時カタログのreadError;

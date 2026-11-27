@@ -16,7 +16,7 @@ fn 同じ座標へ2つのアセットを割り当てた目録は焼くときに�
     let ソースルート = ソースルート::ルートから組み立てる(ソース.clone());
     地形の世界のソースを書く(&ソースルート);
     let 目録ファイル = ソースルート.宣言したパス().地形の世界().チャンク目録ソース();
-    let 本文 = String::from_utf8(目録ファイル.try_読む().unwrap()).unwrap();
+    let 本文 = String::from_utf8(目録ファイル.try_readバイト列().unwrap()).unwrap();
     let 項目の行 = 本文.lines().nth(1).unwrap().to_string();
     let 別のアセットの行 = 項目の行.replacen("flat_chunk", "flat_chunk_other", 1);
     目録ファイル.try_親のディレクトリを作って一時ファイル経由で書き込む(format!("{本文}{別のアセットの行}\n").as_bytes()).unwrap();

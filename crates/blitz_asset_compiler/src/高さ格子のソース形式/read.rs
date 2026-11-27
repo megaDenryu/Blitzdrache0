@@ -8,7 +8,7 @@ use super::{ヘッダー長, 固定識別値, 形式版, 高さ格子ファイ�
 use blitz_terrain_bake::{高さ格子, 高さ格子エラー, 高さ格子諸元};
 
 pub fn try_高さ格子を読み込む(ファイル: &絶対ファイルパス) -> Result<高さ格子, 高さ格子ファイルのreadError> {
-    let バイト列 = ファイル.try_読む().map_err(|誤り| 高さ格子ファイルのreadError::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
+    let バイト列 = ファイル.try_readバイト列().map_err(|誤り| 高さ格子ファイルのreadError::ファイル読込失敗(format!("{ファイル}: {誤り}")))?;
     try_バイト列から復元する(&バイト列)
 }
 

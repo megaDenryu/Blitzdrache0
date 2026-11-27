@@ -31,7 +31,7 @@ impl ワークスペースのクレート名Set {
             if !宣言.在るか() {
                 continue;
             }
-            let 内容 = 宣言.try_文字列として読む().map_err(読めなかった(宣言.to_string()))?;
+            let 内容 = 宣言.try_read文字列().map_err(読めなかった(宣言.to_string()))?;
             if let Some(名前) = クレート名を取り出す(&内容) {
                 名前の集合.insert(パッケージ名::try_new(名前)?);
             }

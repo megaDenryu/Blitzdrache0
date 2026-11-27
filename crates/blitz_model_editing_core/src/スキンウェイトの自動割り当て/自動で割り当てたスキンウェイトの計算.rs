@@ -29,7 +29,7 @@ fn calc頂点のスキンウェイト(点: 位置<ローカル>, モデルの骨
         })
         .collect();
     組list
-        .and_then(|組list| スキンウェイト::try_from組listの和をそろえて(組list).ok())
+        .and_then(|組list| スキンウェイト::try_from和をそろえる前の骨の重みの組list(組list).ok())
         .map_or(頂点のスキンウェイト::割り当て無し, 頂点のスキンウェイト::割り当てあり)
 }
 

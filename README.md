@@ -369,7 +369,7 @@ cargo xtask watch-assets    # ソース依存を監視し、変更時に実行�
 cargo run -p blitz_app  # 実行（--scene <id> / --dev-ui / --particles / --report-gpu-times 等はcli.rs参照）
 cargo xtask             # 開発ツールの一覧表示（xtask のツールの一覧。Python と bash の道具は scripts/ にある）
 cargo xtask editor      # ゲーム開発用エディター(ブラウザ)の編集サーバーとeditor_webの開発サーバーを併せて起動する(--project <ルート>で開くゲームプロジェクトを選ぶ。大域編集・チャンク編集・建物編集・マテリアル台帳の4ツール・保存・ソースアセット書き出し・ブラウザなしの適用まで実装済み)
-cargo xtask bake-building <建物定義ID>  # 建物エディターが保存した格子1件を平らな1チャンクの中央へ置いた検証世界を焼き、歩行の器で開く(--bake-onlyでベイクまでで止める)
+cargo xtask bake-building <建物定義ID>  # 建物エディターが保存した格子1件を平らな1チャンクの中央へ置いた検証世界をベイクし、歩行の器で開く(--bake-onlyでベイクまでで止める)
 cargo xtask contract-export # editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを生成し直し、型を生成するクレートの型から editor_browser/src/生成配下のファイルを生成し直す
 cargo xtask browser-contract-export # 型を生成するクレートの型から editor_browser/src/生成配下のTypeScriptのファイルだけを生成し直す(コミットしない生成物。コード健康診断の標準列とブラウザ側のビルドの前に走る)
 cargo xtask installer   # ネイティブ版エディター(crates/blitz_editor。仮の名前)をreleaseでビルドし、cargo-aboutで第三者のライセンス表示を作り、Inno Setup 6でsetup.exeを<出力の木>/editor_installer/へ組み立てる(定義はinstaller/blitz_editor.iss、ライセンス表示の設定はinstaller/notices/。クレート・ISCC.exe・cargo-aboutのどれかが無ければ何が足りないかを出して止まる。参照: _doc/設計/ネイティブ版エディター基盤.md の判断9)

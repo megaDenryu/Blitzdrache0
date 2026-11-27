@@ -1,5 +1,5 @@
 //! 入れた生成器の確認とは、Cargo.lock と cargo が入れた道具の記録の2つのファイルの場所を保持し、それを読んで、入れた生成器が Cargo.lock の固定した
-//! graphite のコミットから作られているかを確かめる係のことである。本文の読み方と比べ方は `xtask/src/graphiteの生成物の照合/生成器の版.rs` が持ち、ここはファイルを読む境界だけを持つ。
+//! graphite のコミットから作られているかを確かめる係のことである。本文の読み方と比べ方は `xtask/src/graphiteの生成物の照合/生成器のバージョン.rs` が持ち、ここはファイルを読む境界だけを持つ。
 //! cargo フォルダーは環境変数 `CARGO_HOME` を、無ければ利用者のホームの `.cargo` を使う(cargo 自身と同じ決め方である)。環境変数を読むのはここだけである。
 //! 注意: この確かめ方には3つの限界がある。cargo の内部ファイル `.crates.toml` を読むため、cargo がその書式を変えると読めなくなる。
 //! `CARGO_INSTALL_ROOT` で別の場所へ入れた生成器は記録が見つからず、食い違いとして落ちる。実際に走る実行ファイルそのものは確かめていない。
@@ -8,7 +8,7 @@
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::照合の失敗::Graphiteの生成物の照合Error;
-use super::生成器の版::Graphiteの固定バージョン;
+use super::生成器のバージョン::Graphiteの固定バージョン;
 use crate::リポジトリのパス::リポジトリの中のパス;
 
 blitz_file::パスの木! {
@@ -51,12 +51,12 @@ impl 入れた生成器の確認 {
 
     // Cargo.lock の固定の版と、cargo が入れた生成器の記録の出どころを照らす。記録のファイルが無いことは、生成器が1つも入っていないことと同じに扱う。
     pub(super) fn check固定の版(&self) -> Result<(), Graphiteの生成物の照合Error> {
-        let 本文 = self.依存のバージョンを固定したファイル.try_文字列として読む().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった {
+        let 本文 = self.依存のバージョンを固定したファイル.try_read文字列().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった {
             パス: self.依存のバージョンを固定したファイル.to_string(),
             誤り,
         })?;
         let 固定の版 = Graphiteの固定バージョン::依存のバージョンを固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合Error::固定の版が無い)?;
-        let 記録 = match self.入れた道具の記録.try_文字列として読む() {
+        let 記録 = match self.入れた道具の記録.try_read文字列() {
             Ok(記録) => 記録,
             Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => String::new(),
             Err(誤り) => {
@@ -65,7 +65,7 @@ impl 入れた生成器の確認 {
                 });
             }
         };
-        固定の版.check入れた生成器(&記録).map_err(|食い違い| Graphiteの生成物の照合Error::生成器の版が固定の版と食い違う {
+        固定の版.check入れた生成器(&記録).map_err(|食い違い| Graphiteの生成物の照合Error::生成器のバージョンが固定の版と食い違う {
             食い違い,
             入れるコマンド: 固定の版.生成器を入れるコマンド(),
         })

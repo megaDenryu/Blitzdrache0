@@ -8,20 +8,20 @@ use crate::ゲームの形の頂点ウェイト;
 
 const 骨の数の上限: usize = ゲームの形の頂点ウェイト::骨の数の上限;
 
-/// 変形に使う骨の重みの組Listとは、頂点1つのスキンウェイトの組のうち変形に使える骨のものだけを、重みの大きい順(等しければ骨の識別子の小さい順)に最大で `ゲームの形の頂点ウェイト::骨の数の上限` 本まで残し、残した重みの和で割って和を1にそろえた、鍵と重みの組の列のことである。鍵は骨を指す値であり、ゲームの形では関節の添字、ウェイトの色表示では骨の識別子を使う。残す組が無ければ空である。
-/// 固定長の配列に持ち、確保しない。スキンウェイトの和をそろえる作り方(`try_from組listの和をそろえて`)を通さないのは、通すと 1e-3 未満の組を落とす決まりが掛かるためである。
+/// 変形に使う骨の重みの組Listとは、頂点1つのスキンウェイトの組のうち変形に使える骨のものだけを、重みの大きい順(等しければ骨の識別子の小さい順)に最大で `ゲームの形の頂点ウェイト::骨の数の上限` 本まで残し、残した重みの和で割って和を1にそろえた、キーと重みの組の列のことである。キーは骨を指す値であり、ゲームの形では関節の添字、ウェイトの色表示では骨の識別子を使う。残す組が無ければ空である。
+/// 固定長の配列に持ち、確保しない。スキンウェイトの和をそろえる作り方(`try_from和をそろえる前の骨の重みの組list`)を通さないのは、通すと 1e-3 未満の組を落とす決まりが掛かるためである。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct 変形に使う骨の重みの組List<鍵: Copy> {
-    組list: [Option<(鍵, スキンの重み)>; 骨の数の上限], // 重みの大きい順に先頭から詰める
+pub(crate) struct 変形に使う骨の重みの組List<キー: Copy> {
+    組list: [Option<(キー, スキンの重み)>; 骨の数の上限], // 重みの大きい順に先頭から詰める
 }
 
-impl<鍵: Copy> M不変Data for 変形に使う骨の重みの組List<鍵> {}
-impl<鍵: Copy + PartialEq> MValueObject for 変形に使う骨の重みの組List<鍵> {}
+impl<キー: Copy> M不変Data for 変形に使う骨の重みの組List<キー> {}
+impl<キー: Copy + PartialEq> MValueObject for 変形に使う骨の重みの組List<キー> {}
 
-impl<鍵: Copy + PartialEq> 変形に使う骨の重みの組List<鍵> {
-    // 変形に使える骨の鍵と重みの組を、骨の識別子の順に受け取って作る。
-    pub(crate) fn from骨の順の組list(組list: impl Iterator<Item = (鍵, スキンの重み)>) -> Self {
-        let mut 残す組list: [Option<(鍵, スキンの重み)>; 骨の数の上限] = [None; 骨の数の上限];
+impl<キー: Copy + PartialEq> 変形に使う骨の重みの組List<キー> {
+    // 変形に使える骨のキーと重みの組を、骨の識別子の順に受け取って作る。
+    pub(crate) fn from骨の順の組list(組list: impl Iterator<Item = (キー, スキンの重み)>) -> Self {
+        let mut 残す組list: [Option<(キー, スキンの重み)>; 骨の数の上限] = [None; 骨の数の上限];
         for 組 in 組list {
             // 先に残す順に並べた配列へ、組を差し込む。骨の識別子の順に受け取るので、重みが等しい組は先に受け取った組を先に残し、重みが大きいときだけ前へ入る。押し出された組は次の位置へ送り、配列の最後からあふれた組は捨てる。
             let mut 差し込む組 = 組;
@@ -45,7 +45,7 @@ impl<鍵: Copy + PartialEq> 変形に使う骨の重みの組List<鍵> {
             return Self { 組list: [None; 骨の数の上限] };
         }
         for (_, 重み) in 残す組list.iter_mut().flatten() {
-            *重み = スキンの重み::from範囲の中の実数(重み.値() / 和);
+            *重み = スキンの重み::from範囲内の実数(重み.値() / 和);
         }
         Self { 組list: 残す組list }
     }
@@ -55,13 +55,13 @@ impl<鍵: Copy + PartialEq> 変形に使う骨の重みの組List<鍵> {
         self.組list.iter().all(Option::is_none)
     }
 
-    // 残した鍵と重みの組を、重みの大きい順に取り出す。
-    pub(crate) fn iter組list(&self) -> impl Iterator<Item = (鍵, スキンの重み)> + '_ {
+    // 残したキーと重みの組を、重みの大きい順に取り出す。
+    pub(crate) fn iter組list(&self) -> impl Iterator<Item = (キー, スキンの重み)> + '_ {
         self.組list.iter().flatten().copied()
     }
 
-    // 鍵が指す骨の重み。残っていなければ 0 である。
-    pub(crate) fn 重み(&self, 鍵: 鍵) -> スキンの重み {
-        self.iter組list().find(|(残した鍵, _)| *残した鍵 == 鍵).map_or_else(スキンの重み::zero, |(_, 重み)| 重み)
+    // キーが指す骨の重み。残っていなければ 0 である。
+    pub(crate) fn 重み(&self, キー: キー) -> スキンの重み {
+        self.iter組list().find(|(残したキー, _)| *残したキー == キー).map_or_else(スキンの重み::zero, |(_, 重み)| 重み)
     }
 }

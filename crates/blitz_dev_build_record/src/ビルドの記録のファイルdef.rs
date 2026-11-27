@@ -26,7 +26,7 @@ impl ビルドの記録のファイル {
 
     /// ファイルを読み、ビルドの記録を作る。ファイルが無い・読めない・版が違う・形が壊れているときは、型付きの誤りで断る。
     pub fn try_readビルドの記録(&self) -> Result<ビルドの記録, ビルドの記録のreadError> {
-        let 表記 = self.パス.try_文字列として読む().map_err(|エラー| ビルドの記録のreadError::ファイルを読めない {
+        let 表記 = self.パス.try_read文字列().map_err(|エラー| ビルドの記録のreadError::ファイルを読めない {
             ファイル: self.パス.clone(),
             事由: エラー.to_string(),
         })?;

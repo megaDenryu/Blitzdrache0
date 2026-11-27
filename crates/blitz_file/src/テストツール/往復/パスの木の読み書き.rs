@@ -12,8 +12,8 @@ fn 宣言したファイルへ書いて読み戻し中身を並べられる() {
     assert!(!木.台帳().公開完了印().在るか());
     木.台帳().公開完了印().try_親のディレクトリを作って一時ファイル経由で書き込む(b"first").unwrap();
     木.目録().try_一時ファイル経由で書き込む(b"catalog").unwrap();
-    assert_eq!(木.台帳().公開完了印().try_読む().unwrap(), b"first");
-    assert_eq!(木.目録().try_文字列として読む().unwrap(), "catalog");
+    assert_eq!(木.台帳().公開完了印().try_readバイト列().unwrap(), b"first");
+    assert_eq!(木.目録().try_read文字列().unwrap(), "catalog");
     assert!(木.台帳().このディレクトリ().在るか());
     let 中身 = ルート.try_中身を並べる().unwrap();
     assert_eq!(中身, vec![ディレクトリの中の項目::ディレクトリ(木.台帳().このディレクトリ().clone()), ディレクトリの中の項目::ファイル(木.目録().clone())]);

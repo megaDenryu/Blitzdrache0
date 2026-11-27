@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 use blitz_engine::チャンク座標;
 
 use crate::生成台帳def::生成台帳の本文def::生成台帳の本文;
-use crate::生成台帳def::生成器の版def::生成器の版;
+use crate::生成台帳def::生成器のバージョンdef::生成器のバージョン;
 use crate::生成台帳def::{マップ生成の乱数の種, 内容ハッシュ, 生成台帳の見出し, 種の由来};
 
 /// 挿入の順を東の順でも南の順でもない並びにして、文字列の並びが挿入の順でなく座標の順で決まることを確かめる。
@@ -32,7 +32,7 @@ chunk 1 -1 4476609c79f9b72b\n";
 fn 台帳の文字列が固定の書式と一致する() {
     let 見出し = 生成台帳の見出し::from読み取った値(
         種の由来::種から焼いた(マップ生成の乱数の種::new(20260810)),
-        生成器の版::new(7),
+        生成器のバージョン::new(7),
         内容ハッシュ::fromバイト列(b"generator image"),
         内容ハッシュ::fromバイト列(b"bake options"),
     );
@@ -46,7 +46,7 @@ fn 台帳の文字列が固定の書式と一致する() {
 /// 種を持たない台帳の文字列も固定する。欄を空にせず`none`と書くのは、種の欄が消えると行の位置が動くためである。
 #[test]
 fn 種を持たない台帳の文字列が固定の書式と一致する() {
-    let 見出し = 生成台帳の見出し::from読み取った値(種の由来::種を持たない, 生成器の版::new(1), 内容ハッシュ::fromバイト列(b"generator image"), 内容ハッシュ::fromバイト列(b"bake options"));
+    let 見出し = 生成台帳の見出し::from読み取った値(種の由来::種を持たない, 生成器のバージョン::new(1), 内容ハッシュ::fromバイト列(b"generator image"), 内容ハッシュ::fromバイト列(b"bake options"));
     let 文字列 = 生成台帳の本文::組み立てる(見出し, &BTreeMap::new());
     assert_eq!(文字列.文字列(), "blitz_generation_ledger 1\nseed none\ngenerator_version 1\ngenerator_image dd041024dfeb38eb\nbake_options 4fb560225adbe2fe\n");
 }

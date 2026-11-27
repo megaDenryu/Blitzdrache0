@@ -79,7 +79,7 @@ impl モデルの骨格 {
 
 // 骨の識別子が、互いに異なり、次に発行する骨の識別子より小さいことと、親がモデルの骨格にあることを確かめる。
 fn check骨の識別子(骨list: &[骨], 次に発行する骨の識別子: 骨の識別子) -> Result<(), モデルの骨格の生成Error> {
-    let mut 現れた識別子set = HashSet::with_capacity(骨list.len());
+    let mut 既出の識別子set = HashSet::with_capacity(骨list.len());
     for 骨 in 骨list {
         let 識別子 = *骨.識別子();
         if 識別子 >= 次に発行する骨の識別子 {
@@ -88,11 +88,11 @@ fn check骨の識別子(骨list: &[骨], 次に発行する骨の識別子: 骨�
                 次に発行する骨: 次に発行する骨の識別子,
             });
         }
-        if !現れた識別子set.insert(識別子) {
+        if !既出の識別子set.insert(識別子) {
             return Err(モデルの骨格の生成Error::骨の識別子が重なる { 骨: 識別子 });
         }
     }
-    match 骨list.iter().find_map(|骨| 骨.親().filter(|親| !現れた識別子set.contains(親)).map(|親| (*骨.識別子(), 親))) {
+    match 骨list.iter().find_map(|骨| 骨.親().filter(|親| !既出の識別子set.contains(親)).map(|親| (*骨.識別子(), 親))) {
         Some((骨, 親)) => Err(モデルの骨格の生成Error::親がモデルの骨格に無い { 骨, 親 }),
         None => Ok(()),
     }

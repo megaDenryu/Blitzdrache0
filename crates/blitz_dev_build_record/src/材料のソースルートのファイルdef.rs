@@ -34,7 +34,7 @@ impl 材料のソースルートのファイル {
     fn try_write変わった中身(&self, 材料のソースルート: &絶対ディレクトリパス) -> Result<(), String> {
         let 表記 = 材料のソースルート.外部の道具へ渡すパス().to_str().filter(|表記| !表記.contains('\n') && !表記.contains('\r'));
         let 本文 = format!("{}\n", 表記.ok_or("材料のソースルートをUTF-8の1行で表せない")?);
-        match self.パス.try_文字列として読む() {
+        match self.パス.try_read文字列() {
             Ok(既存の本文) if 既存の本文 == 本文 => return Ok(()),
             Ok(_) => {}
             Err(原因) if 原因.kind() == ErrorKind::NotFound => {}
@@ -45,7 +45,7 @@ impl 材料のソースルートのファイル {
 
     /// 記された材料のソースルートを読む。ファイルの不在・読み取り失敗・絶対パス1行でない中身・指すディレクトリの不在を型で分けて断る。相対パスは絶対パスへ補わない。
     pub fn try_read材料のソースルート(&self) -> Result<絶対ディレクトリパス, 材料のソースルートのreadError> {
-        let 本文 = self.パス.try_文字列として読む().map_err(|原因| match 原因.kind() {
+        let 本文 = self.パス.try_read文字列().map_err(|原因| match 原因.kind() {
             ErrorKind::NotFound => 材料のソースルートのreadError::ファイルが無い(self.パス.clone()),
             _ => 材料のソースルートのreadError::ファイルを読めなかった { ファイル: self.パス.clone(), 原因 },
         })?;

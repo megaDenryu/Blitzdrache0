@@ -52,7 +52,7 @@ impl 連絡先のファイル {
 
     /// ファイルの中身を読む。無いことと読めないことを分けて返す。
     fn try_read内容(&self) -> Result<Vec<u8>, 連絡先のファイルのreadError> {
-        self.ファイル.try_読む().map_err(|失敗| match 失敗.kind() {
+        self.ファイル.try_readバイト列().map_err(|失敗| match 失敗.kind() {
             std::io::ErrorKind::NotFound => 連絡先のファイルのreadError::連絡先が無い(self.ファイル.clone()),
             _ => 連絡先のファイルのreadError::ファイルを読めない(self.ファイル.clone(), 失敗),
         })

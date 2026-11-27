@@ -9,7 +9,7 @@
 
 use crate::expansion::組み立て手順;
 
-use super::recipe_conversion::組み立て手順への写し取り;
+use super::recipe_conversion::組み立て手順への変換器;
 use super::升目の座標def::升目の座標;
 use super::升目の表::升目Map;
 use super::升目をつなぐ木def::升目をつなぐ木;
@@ -39,7 +39,7 @@ impl ベイ格子 {
     /// 名指した識別子の部品で、この格子の組み立て手順を作る。接合点の宣言を1つも読まない純粋計算であり、
     /// 同じ格子と同じ部品の識別子からは常に同じ手順が出る。
     pub fn to組み立て手順(&self, 部品の識別子: &骨格方式の役割ごとの部品の識別子) -> 組み立て手順 {
-        組み立て手順への写し取り::calc組み立て手順(self, 部品の識別子)
+        組み立て手順への変換器::calc組み立て手順(self, 部品の識別子)
     }
 
     pub(super) fn 升目の表(&self) -> &升目Map {

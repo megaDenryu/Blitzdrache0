@@ -32,7 +32,7 @@ impl 書き換えたファイルの控え {
         if !self.場所.在るか() {
             return Ok(書き換えを戻した結果Kind::変更競合のため未復元);
         }
-        let 今の中身 = self.場所.try_読む().map_err(|誤り| self.to戻せなかった起動error(誤り))?;
+        let 今の中身 = self.場所.try_readバイト列().map_err(|誤り| self.to戻せなかった起動error(誤り))?;
         if 今の中身 != self.書いた中身 {
             return Ok(書き換えを戻した結果Kind::変更競合のため未復元);
         }

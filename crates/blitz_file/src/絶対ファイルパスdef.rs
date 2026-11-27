@@ -25,12 +25,12 @@ impl 絶対ファイルパス {
     }
 
     /// 中身をすべて読む。
-    pub fn try_読む(&self) -> std::io::Result<Vec<u8>> {
+    pub fn try_readバイト列(&self) -> std::io::Result<Vec<u8>> {
         std::fs::read(&self.0)
     }
 
     /// 中身をすべてUTF-8の文字列として読む。
-    pub fn try_文字列として読む(&self) -> std::io::Result<String> {
+    pub fn try_read文字列(&self) -> std::io::Result<String> {
         std::fs::read_to_string(&self.0)
     }
 
@@ -51,7 +51,7 @@ impl 絶対ファイルパス {
 
     /// 中身をすべて読み、コピー先と同じディレクトリの一時ファイルへ書いてから改名してコピーする。コピー先が在れば上書きし、書く途中の中身をコピー先として見せない。このファイルが無いか、コピー先の親のディレクトリが無ければ、入出力の失敗になる。
     pub fn try_一時ファイル経由でコピーする(&self, コピー先: &Self) -> std::io::Result<()> {
-        コピー先.try_一時ファイル経由で書き込む(&self.try_読む()?)
+        コピー先.try_一時ファイル経由で書き込む(&self.try_readバイト列()?)
     }
 
     /// このファイルが在るか。

@@ -86,7 +86,7 @@ impl 待ち受け範囲の設定 {
 
     /// 設定のファイルから読む。ファイルが無ければ、まだ保存していないとして無いを返す。ファイルがあるのに読めなければ理由を返す。
     pub(crate) fn try_read設定のファイル(パス: &絶対ファイルパス) -> Result<Option<Self>, 待ち受け範囲の設定のreadError> {
-        match パス.try_読む() {
+        match パス.try_readバイト列() {
             Ok(内容) => Self::try_from保存した内容(&内容).map(Some),
             Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => Ok(None),
             Err(エラー) => Err(待ち受け範囲の設定のreadError::ファイルを読めなかった(エラー)),

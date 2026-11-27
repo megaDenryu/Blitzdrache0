@@ -29,7 +29,7 @@ impl Graphiteに依存するパッケージ {
                 continue;
             };
             let パッケージ = パッケージのパス::ルートから組み立てる(ディレクトリ);
-            let Ok(マニフェスト) = パッケージ.パッケージ宣言().try_文字列として読む() else {
+            let Ok(マニフェスト) = パッケージ.パッケージ宣言().try_read文字列() else {
                 continue;
             };
             if graphiteに依存するか(&マニフェスト) {

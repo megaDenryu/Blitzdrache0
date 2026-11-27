@@ -1,11 +1,11 @@
-//! graphite-check(Graphiteの生成物の照合)が、照合の対象と入れた生成器の版を取りこぼさないことの仕様。
+//! graphite-check(Graphiteの生成物の照合)が、照合の対象と入れた生成器のバージョンを取りこぼさないことの仕様。
 //! 参照: `.claude/規約/検査とコード健康診断.md` の「機械的強制（変更禁止の設定）」のコード健康診断の標準列の graphite-check
 
 use std::path::PathBuf;
 
 use crate::conform::走査した原文の一覧::走査した原文List;
 use crate::graphiteの生成物の照合::graphiteへの依存::graphiteに依存するか;
-use crate::graphiteの生成物の照合::生成器の版::{Graphiteの固定バージョン, 生成器のバージョンの食い違い};
+use crate::graphiteの生成物の照合::生成器のバージョン::{Graphiteの固定バージョン, 生成器のバージョンの食い違い};
 use crate::graphiteの生成物の照合::生成物を持つパッケージ::生成物を持つパッケージList;
 
 const コミット: &str = "8d264e19bd7c44c54d45316a17c10aa03cb9d9e3";
