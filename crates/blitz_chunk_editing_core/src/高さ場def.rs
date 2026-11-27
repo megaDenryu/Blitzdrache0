@@ -8,7 +8,7 @@ use blitz_math::メートル;
 use crate::升目の中の位置def::升目の中の位置;
 use crate::{チャンク中心から測った水平の位置, 高さのビット列, 高さ場の格子の寸法};
 
-/// 高さ場とは、チャンク1つの格子点ごとの高さの並びと、その格子の寸法の組のことである。
+/// 高さ場とは、チャンク1つの格子点ごとの高さlistと、その格子の寸法の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 高さ場 {
     寸法: 高さ場の格子の寸法,
@@ -19,7 +19,7 @@ impl M不変Data for 高さ場 {}
 impl MValueObject for 高さ場 {}
 
 impl 高さ場 {
-    /// 高さの並びが格子点の総数と同じ長さで、どの高さも有限であることを確かめて高さ場を作る。
+    /// 高さlistが格子点の総数と同じ長さで、どの高さも有限であることを確かめて高さ場を作る。
     pub fn try_from高さlist(寸法: 高さ場の格子の寸法, 高さlist: Vec<メートル>) -> Result<Self, 高さ場の生成Error> {
         if 高さlist.len() != 寸法.格子点の総数() {
             return Err(高さ場の生成Error::高さの数が格子点の総数と合わない {
@@ -38,7 +38,7 @@ impl 高さ場 {
         self.寸法
     }
 
-    /// 格子点ごとの高さの並び。
+    /// 格子点ごとの高さlist。
     pub fn 高さlist(&self) -> &[メートル] {
         &self.高さlist
     }
@@ -58,7 +58,7 @@ impl 高さ場 {
     }
 }
 
-/// 高さ場の失敗とは、渡した高さの並びが高さ場として使えない理由のことである。
+/// 高さ場の失敗とは、渡した高さlistが高さ場として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 高さ場の生成Error {
     /// 高さの数が格子点の総数と合わない。
