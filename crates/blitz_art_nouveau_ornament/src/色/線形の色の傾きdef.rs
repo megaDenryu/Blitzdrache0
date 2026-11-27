@@ -20,13 +20,21 @@ impl MValueObject for 線形の色の傾き {}
 impl 線形の色の傾き {
     /// 始点と終点から、色の止まりの無い色の傾きを作る。
     pub fn from始点と終点(始点: 点, 終点: 点) -> Self {
-        Self { 始点, 終点, 止まりList: 色の止まりList::default() }
+        Self {
+            始点,
+            終点,
+            止まりList: 色の止まりList::default(),
+        }
     }
 
     /// 色の止まりを1つ足した色の傾き。Canvas の `addColorStop(位置, 色)` に当たる。位置は0〜1である。
     #[must_use]
     pub fn with色の止まり(&self, 位置: f64, 色: 色) -> Self {
-        Self { 始点: self.始点, 終点: self.終点, 止まりList: self.止まりList.with色の止まり(位置, 色) }
+        Self {
+            始点: self.始点,
+            終点: self.終点,
+            止まりList: self.止まりList.with色の止まり(位置, 色),
+        }
     }
 
     /// 位置0の色が来る点。

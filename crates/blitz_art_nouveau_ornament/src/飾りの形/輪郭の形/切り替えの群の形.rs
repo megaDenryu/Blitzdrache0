@@ -4,8 +4,8 @@
 
 use super::飾りの輪郭;
 use crate::幾何::{三次曲線, 幅と高さ, 点};
-use crate::飾りの形::二重線の組み立て::二重線の輪郭;
 use crate::補間と乱数::補間::calc線形補間 as 内分;
+use crate::飾りの形::二重線の組み立て::二重線の輪郭;
 
 const 余白: f64 = 2.0;
 const 間隔: f64 = 2.6;

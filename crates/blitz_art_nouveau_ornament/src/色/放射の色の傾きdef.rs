@@ -20,13 +20,21 @@ impl MValueObject for 放射の色の傾き {}
 impl 放射の色の傾き {
     /// 始めの円(位置0)と終わりの円(位置1)から、色の止まりの無い色の傾きを作る。
     pub fn from始めの円と終わりの円(始めの円: 円, 終わりの円: 円) -> Self {
-        Self { 始めの円, 終わりの円, 止まりList: 色の止まりList::default() }
+        Self {
+            始めの円,
+            終わりの円,
+            止まりList: 色の止まりList::default(),
+        }
     }
 
     /// 色の止まりを1つ足した色の傾き。Canvas の `addColorStop(位置, 色)` に当たる。位置は0〜1である。
     #[must_use]
     pub fn with色の止まり(&self, 位置: f64, 色: 色) -> Self {
-        Self { 始めの円: self.始めの円, 終わりの円: self.終わりの円, 止まりList: self.止まりList.with色の止まり(位置, 色) }
+        Self {
+            始めの円: self.始めの円,
+            終わりの円: self.終わりの円,
+            止まりList: self.止まりList.with色の止まり(位置, 色),
+        }
     }
 
     /// 位置0の色が来る円。

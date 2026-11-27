@@ -15,7 +15,12 @@ pub(super) struct 線の様式 {
 impl 線の様式 {
     /// 色と太さから作る。端は平らで、継ぎ目は丸い(飾りの二重線の `stroke-linejoin: round`)。
     pub(super) fn new(色: 色, 太さ: f64) -> Self {
-        Self { 色, 太さ, 端: 線の端::平ら, 継ぎ目: 線の継ぎ目::丸 }
+        Self {
+            色,
+            太さ,
+            端: 線の端::平ら,
+            継ぎ目: 線の継ぎ目::丸,
+        }
     }
 
     /// 端と継ぎ目を丸くした線の様式。CSS の `stroke-linecap: round; stroke-linejoin: round`。
@@ -27,7 +32,9 @@ impl 線の様式 {
     /// 継ぎ目を CSS の既定(マイター)にした線の様式。
     #[must_use]
     pub(super) fn withマイターの継ぎ目(self) -> Self {
-        Self { 継ぎ目: 線の継ぎ目::マイター, ..self }
+        Self {
+            継ぎ目: 線の継ぎ目::マイター, ..self
+        }
     }
 
     /// 描く操作の列の線の色・太さ・端・継ぎ目を、この様式にする。

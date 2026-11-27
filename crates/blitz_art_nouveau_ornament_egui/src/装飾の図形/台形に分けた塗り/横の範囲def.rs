@@ -17,7 +17,10 @@ impl MValueObject for 横の範囲 {}
 impl 横の範囲 {
     // 塗る台形を、高さ(台形の上の端か下の端)の水平な線で切った範囲。
     pub(super) fn from台形の高さ(台形: &塗る台形, 高さ: f64) -> Self {
-        Self { 左: 台形.左の辺().calc横の位置(高さ), 右: 台形.右の辺().calc横の位置(高さ) }
+        Self {
+            左: 台形.左の辺().calc横の位置(高さ),
+            右: 台形.右の辺().calc横の位置(高さ),
+        }
     }
 
     pub(super) const fn 左(&self) -> f64 {

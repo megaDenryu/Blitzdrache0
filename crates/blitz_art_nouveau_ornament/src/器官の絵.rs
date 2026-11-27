@@ -25,10 +25,6 @@ pub mod 月桂樹;
 
 #[path = "器官の絵/朝顔/mod.rs"]
 pub mod 朝顔;
-#[path = "器官の絵/藤/mod.rs"]
-pub mod 藤;
-#[path = "器官の絵/麦/mod.rs"]
-pub mod 麦;
 #[path = "器官の絵/百合の花/mod.rs"]
 pub mod 百合の花;
 #[path = "器官の絵/百合の葉と蕾/mod.rs"]
@@ -37,3 +33,7 @@ pub mod 百合の葉と蕾;
 pub mod 薔薇の花;
 #[path = "器官の絵/薔薇の葉と棘/mod.rs"]
 pub mod 薔薇の葉と棘;
+#[path = "器官の絵/藤/mod.rs"]
+pub mod 藤;
+#[path = "器官の絵/麦/mod.rs"]
+pub mod 麦;

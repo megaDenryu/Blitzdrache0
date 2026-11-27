@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use super::{凸の切り抜き, 塗る操作, 拡大の倍率, 変換の行列, 線の端, 線の継ぎ目, 線の形, 線を引く操作, 経路};
+use super::{凸の切り抜き, 塗る操作, 変換の行列, 拡大の倍率, 経路, 線の形, 線の端, 線の継ぎ目, 線を引く操作};
 use crate::幾何::{ずれ, 角};
 use crate::色::塗りの色;
 
@@ -21,7 +21,14 @@ pub(super) struct 描く状態 {
 impl Default for 描く状態 {
     /// Canvas の既定と同じ、単位行列・黒の塗りと線・太さ1の平らな線・不透明・切り抜き無し。
     fn default() -> Self {
-        Self { 行列: 変換の行列::default(), 塗りの色: 塗りの色::default(), 線の色: 塗りの色::default(), 線の形: 線の形::default(), 不透明度: 1.0, 切り抜きList: Vec::new() }
+        Self {
+            行列: 変換の行列::default(),
+            塗りの色: 塗りの色::default(),
+            線の色: 塗りの色::default(),
+            線の形: 線の形::default(),
+            不透明度: 1.0,
+            切り抜きList: Vec::new(),
+        }
     }
 }
 

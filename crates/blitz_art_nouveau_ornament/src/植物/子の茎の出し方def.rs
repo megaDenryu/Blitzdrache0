@@ -20,13 +20,17 @@ impl MValueObject for 終点を指す出し方 {}
 impl 終点を指す出し方 {
     /// 終点だけを決めた出し方を作る。
     pub const fn new(終点: 割合の点) -> Self {
-        Self { 終点, 先端の向き: None, 曲がり: None }
+        Self {
+            終点, 先端の向き: None, 曲がり: None
+        }
     }
 
     /// 先端の向きを決めた出し方。
     #[must_use]
     pub const fn with先端の向き(&self, 先端の向き: 角) -> Self {
-        Self { 先端の向き: Some(先端の向き), ..*self }
+        Self {
+            先端の向き: Some(先端の向き), ..*self
+        }
     }
 
     /// 曲がり(まっすぐの向きから先端の向きを回す角)を決めた出し方。
@@ -60,7 +64,9 @@ impl MValueObject for 長さと向きで指す出し方 {}
 impl 長さと向きで指す出し方 {
     /// 基準の長さに対する柄の長さと、親の茎の接線からの角度から作る。
     pub const fn new(柄の長さ: f64, 相対の向き: 角) -> Self {
-        Self { 柄の長さ, 相対の向き, 曲がり: None }
+        Self {
+            柄の長さ, 相対の向き, 曲がり: None
+        }
     }
 
     /// 曲がり(出る向きから先端の向きを回す角)を決めた出し方。

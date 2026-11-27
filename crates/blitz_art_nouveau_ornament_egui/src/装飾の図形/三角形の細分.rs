@@ -8,9 +8,9 @@ pub(super) fn calc細かく分けた三角形List(三角形List: Vec<三角形>,
     let mut 分ける三角形List = 三角形List;
     while let Some([甲, 乙, 丙]) = 分ける三角形List.pop() {
         let 辺List = [(甲, 乙, 丙), (乙, 丙, 甲), (丙, 甲, 乙)];
-        let 長い辺 = 辺List.into_iter().max_by(|(甲の始め, 甲の終わり, _), (乙の始め, 乙の終わり, _)| {
-            (甲の終わり.点() - 甲の始め.点()).calc長さ().total_cmp(&(乙の終わり.点() - 乙の始め.点()).calc長さ())
-        });
+        let 長い辺 = 辺List
+            .into_iter()
+            .max_by(|(甲の始め, 甲の終わり, _), (乙の始め, 乙の終わり, _)| (甲の終わり.点() - 甲の始め.点()).calc長さ().total_cmp(&(乙の終わり.点() - 乙の始め.点()).calc長さ()));
         let Some((始め, 終わり, 向かい)) = 長い辺 else {
             continue;
         };

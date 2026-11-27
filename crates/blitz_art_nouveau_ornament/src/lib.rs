@@ -10,10 +10,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "幾何.rs"]
-pub mod 幾何;
 #[path = "器官の絵.rs"]
 pub mod 器官の絵;
+#[path = "幾何.rs"]
+pub mod 幾何;
 #[path = "描く操作の列.rs"]
 pub mod 描く操作の列;
 #[path = "植物.rs"]

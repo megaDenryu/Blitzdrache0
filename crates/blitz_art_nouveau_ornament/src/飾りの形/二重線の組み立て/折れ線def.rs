@@ -33,7 +33,10 @@ impl 折れ線 {
     /// すべての点をずれだけ動かした折れ線。
     #[must_use]
     pub fn with平行移動(&self, ずれ: ずれ) -> Self {
-        Self { 点List: self.点List.iter().map(|点| *点 + ずれ).collect(), 閉じているか: self.閉じているか }
+        Self {
+            点List: self.点List.iter().map(|点| *点 + ずれ).collect(),
+            閉じているか: self.閉じているか,
+        }
     }
 
     /// 縦の位置が基準より下にある部分を切り落とした折れ線。基準をまたぐ辺は、基準の高さで切る。両端を閉じない折れ線に使う。
@@ -54,6 +57,9 @@ impl 折れ線 {
                 切った点List.push(次);
             }
         }
-        Self { 点List: 切った点List, 閉じているか: self.閉じているか }
+        Self {
+            点List: 切った点List,
+            閉じているか: self.閉じているか,
+        }
     }
 }

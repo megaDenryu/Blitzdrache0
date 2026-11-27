@@ -8,9 +8,9 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "装飾の図形.rs"]
-pub mod 装飾の図形;
 #[path = "植物の絵の控え.rs"]
 pub mod 植物の絵の控え;
+#[path = "装飾の図形.rs"]
+pub mod 装飾の図形;
 #[path = "飾りの図形の控え.rs"]
 pub mod 飾りの図形の控え;

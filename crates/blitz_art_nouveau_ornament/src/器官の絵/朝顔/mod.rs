@@ -4,16 +4,16 @@
 mod 朝顔の花def;
 #[path = "朝顔の葉def.rs"]
 mod 朝顔の葉def;
+#[path = "柄.rs"]
+mod 柄;
 #[path = "蕾.rs"]
 mod 蕾;
 #[path = "開いた花.rs"]
 mod 開いた花;
-#[path = "柄.rs"]
-mod 柄;
 
 pub use 朝顔の花def::朝顔の花;
 pub use 朝顔の葉def::朝顔の葉;
-pub use 柄::{朝顔の花の柄, 朝顔の葉の柄, 付ける朝顔の花の柄, 付ける朝顔の葉の柄};
+pub use 柄::{付ける朝顔の花の柄, 付ける朝顔の葉の柄, 朝顔の花の柄, 朝顔の葉の柄};
 
 use crate::色::色;
 

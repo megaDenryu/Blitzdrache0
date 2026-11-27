@@ -22,7 +22,9 @@ impl 凸の切り抜き {
     /// 経路が凸の形であることを確かめて作る。凸でない経路は、egui の図形の層で切り抜けないので断る。
     pub fn try_from経路(経路: &経路) -> Result<Self, 経路の切り抜きError> {
         let [部分経路] = 経路.部分経路List() else {
-            return Err(経路の切り抜きError::部分経路が1つでない { 部分経路の数: 経路.部分経路List().len() });
+            return Err(経路の切り抜きError::部分経路が1つでない {
+                部分経路の数: 経路.部分経路List().len()
+            });
         };
         check凸の形(部分経路)?;
         Ok(Self { 部分経路: 部分経路.clone() })

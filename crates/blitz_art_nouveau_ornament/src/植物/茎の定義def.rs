@@ -24,7 +24,16 @@ impl M不変Data for 茎の定義 {}
 impl 茎の定義 {
     /// 根元の太さから作る。何も付かず、ほかの値は既定である。
     pub fn new(太さ: f64) -> Self {
-        Self { 名前: None, 太さ, 先の太さ: None, 芯の色: None, 揺れ: None, 遅れ: None, 速さ: None, 付くものList: Vec::new() }
+        Self {
+            名前: None,
+            太さ,
+            先の太さ: None,
+            芯の色: None,
+            揺れ: None,
+            遅れ: None,
+            速さ: None,
+            付くものList: Vec::new(),
+        }
     }
 
     /// 名前を決めた茎の定義。根の茎だけが後から付ける部品の付け先になれる。

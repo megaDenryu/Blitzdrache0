@@ -18,7 +18,11 @@ impl MValueObject for 線の形 {}
 impl Default for 線の形 {
     /// Canvas の既定と同じ、太さ1・平らな端・マイターの継ぎ目。
     fn default() -> Self {
-        Self { 太さ: 1.0, 端: 線の端::default(), 継ぎ目: 線の継ぎ目::default() }
+        Self {
+            太さ: 1.0,
+            端: 線の端::default(),
+            継ぎ目: 線の継ぎ目::default(),
+        }
     }
 }
 
