@@ -46,6 +46,7 @@ impl ずれ {
     }
 
     /// 長さを変えずに直角に回したずれ。回す向きは画面の座標で時計回り(Canvas の `rotate(π / 2)` と同じ向き)である。
+    #[must_use]
     pub fn calc直角に回したずれ(&self) -> ずれ {
         ずれ::from成分(-self.y, self.x)
     }
