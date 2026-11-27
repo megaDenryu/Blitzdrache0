@@ -7,3 +7,6 @@
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
+
+#[path = "装飾の図形.rs"]
+pub mod 装飾の図形;

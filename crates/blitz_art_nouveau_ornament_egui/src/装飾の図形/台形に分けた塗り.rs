@@ -1,0 +1,92 @@
+//! nonzero の規則で塗る領域を三角形に分ける工程。受け取るのは閉じた折れ線の並び(輪郭)と画素の倍率で、返すのは、塗る所の台形の三角形と、境目の外の縁のぼかしの三角形である。
+//! 輪郭の点の y と辺の交わる点の y で高さの区間に区切り、区間ごとに、真ん中の高さで水平でない辺を左から並べて巻き数を数え、0でない所を塗る台形にする。
+//! 輪郭が自分と交わっても、部分経路どうしが重なっても、重なった所は1枚の台形になるので、不透明度のある塗りと線が濃くならない(Canvas と同じ)。
+//! 耳を切る方法で多角形を分ける案は、穴と重なりと自分と交わる輪郭を nonzero で扱えず、太らせた線の重なりも1枚にできないので採らなかった。
+
+#[path = "台形に分けた塗り/塗る台形def.rs"]
+mod 塗る台形def;
+#[path = "台形に分けた塗り/横の範囲def.rs"]
+mod 横の範囲def;
+#[path = "台形に分けた塗り/水平でない辺def.rs"]
+mod 水平でない辺def;
+#[path = "台形に分けた塗り/縁のぼかし.rs"]
+mod 縁のぼかし;
+#[path = "台形に分けた塗り/辺の交わる高さ.rs"]
+mod 辺の交わる高さ;
+#[path = "台形に分けた塗り/高さの区間def.rs"]
+mod 高さの区間def;
+
+use blitz_art_nouveau_ornament::幾何::点;
+
+use super::{ずれの計算, 三角形, 図形の頂点, 画素の倍率};
+use 塗る台形def::塗る台形;
+use 横の範囲def::横の範囲;
+use 水平でない辺def::水平でない辺;
+use 高さの区間def::高さの区間;
+
+// 輪郭(閉じた折れ線。最後の点から最初の点へ戻る辺を持つ)の並びを、nonzero の規則で塗る三角形。高さの区間を上から順に見て、区間に入る辺を足し、出た辺を除く。
+pub(super) fn calc塗る三角形List(輪郭List: &[Vec<点>], 画素の倍率: &画素の倍率) -> Vec<三角形> {
+    let mut 辺List = calc水平でない辺List(輪郭List);
+    let 高さList = calc区切る高さList(&辺List);
+    辺List.sort_by(|甲, 乙| 甲.上の端().y().total_cmp(&乙.上の端().y()));
+    let mut 次に入る辺の番号 = 0;
+    let mut 区間の中の辺List: Vec<水平でない辺> = Vec::new();
+    let mut 三角形List: Vec<三角形> = Vec::new();
+    let mut 上の区間の下の範囲List: Vec<横の範囲> = Vec::new();
+    for 隣り合う高さ in 高さList.windows(2) {
+        let 区間 = 高さの区間::from上から順の2つの高さ([隣り合う高さ[0], 隣り合う高さ[1]]);
+        while let Some(辺) = 辺List.get(次に入る辺の番号).filter(|辺| 辺.上の端().y() <= 区間.上()) {
+            区間の中の辺List.push(*辺);
+            次に入る辺の番号 += 1;
+        }
+        区間の中の辺List.retain(|辺| 辺.下の端().y() >= 区間.下());
+        let 台形List = calc塗る台形List(&区間の中の辺List, 区間);
+        let 上の範囲List: Vec<横の範囲> = 台形List.iter().map(塗る台形::calc上の横の範囲).collect();
+        三角形List.extend(縁のぼかし::calc水平な境目のぼかしの三角形List(&上の区間の下の範囲List, &上の範囲List, 区間.上(), 画素の倍率));
+        for 台形 in &台形List {
+            三角形List.extend(台形.calc三角形List());
+            三角形List.extend(台形.calc左右のぼかしの三角形List(画素の倍率));
+        }
+        上の区間の下の範囲List = 台形List.iter().map(塗る台形::calc下の横の範囲).collect();
+    }
+    if let Some(&最後の高さ) = 高さList.last() {
+        三角形List.extend(縁のぼかし::calc水平な境目のぼかしの三角形List(&上の区間の下の範囲List, &[], 最後の高さ, 画素の倍率));
+    }
+    三角形List
+}
+
+fn calc水平でない辺List(輪郭List: &[Vec<点>]) -> Vec<水平でない辺> {
+    輪郭List
+        .iter()
+        .flat_map(|輪郭| 輪郭.iter().zip(輪郭.iter().cycle().skip(1)).filter_map(|(始め, 終わり)| 水平でない辺::from輪郭の辺(*始め, *終わり)))
+        .collect()
+}
+
+// 高さの区間を区切る高さ。辺の端の y と辺の交わる点の y を、上から順に、同じ高さを1つにまとめて並べる。
+fn calc区切る高さList(辺List: &[水平でない辺]) -> Vec<f64> {
+    let mut 高さList: Vec<f64> = 辺List.iter().flat_map(|辺| [辺.上の端().y(), 辺.下の端().y()]).collect();
+    高さList.extend(辺の交わる高さ::calc交わる高さList(辺List));
+    高さList.sort_by(f64::total_cmp);
+    高さList.dedup();
+    高さList
+}
+
+// 1つの高さの区間の塗る台形。真ん中の高さで辺を左から並べ、巻き数が0から0でなくなる辺を左の辺、0に戻る辺を右の辺にする。
+fn calc塗る台形List(区間の中の辺List: &[水平でない辺], 区間: 高さの区間) -> Vec<塗る台形> {
+    let mut 左から順 = 区間の中の辺List.to_vec();
+    左から順.sort_by(|甲, 乙| 甲.calc横の位置(区間.calc真ん中()).total_cmp(&乙.calc横の位置(区間.calc真ん中())));
+    let (mut 巻き数, mut 左の辺) = (0, None);
+    let mut 台形List = Vec::new();
+    for 辺 in 左から順 {
+        let 前の巻き数 = 巻き数;
+        巻き数 += 辺.巻き数への寄与();
+        if 前の巻き数 == 0 && 巻き数 != 0 {
+            左の辺 = Some(辺);
+        } else if 前の巻き数 != 0 && 巻き数 == 0 {
+            if let Some(左) = 左の辺.take() {
+                台形List.push(塗る台形::from左右の辺と高さの区間(左, 辺, 区間));
+            }
+        }
+    }
+    台形List
+}
