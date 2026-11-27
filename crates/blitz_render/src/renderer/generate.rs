@@ -11,8 +11,8 @@ mod コア資源;
 mod シーンの側に依らない資源def;
 #[path = "generate/パス別gpu計測の指定def.rs"]
 mod パス別gpu計測の指定def;
-#[path = "generate/フレーム資源.rs"]
-mod フレーム資源;
+#[path = "generate/組み立てたシーンの資源def.rs"]
+mod 組み立てたシーンの資源def;
 #[path = "generate/フレーム資源の組み立て.rs"]
 mod フレーム資源の組み立て;
 #[path = "generate/レンダラーの作り方def.rs"]

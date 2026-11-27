@@ -12,7 +12,7 @@ mod 基礎資源;
 #[path = "フレーム資源の組み立て/粒子資源の組み立て.rs"]
 mod 粒子資源の組み立て;
 
-use super::フレーム資源::フレーム資源;
+use super::フレーム資源::組み立てたシーンの資源;
 use crate::error::レンダラーError;
 use crate::renderer::描画先構成;
 use crate::renderer::描画束一覧def::描画対象に付けたスキンと布;
@@ -23,7 +23,7 @@ use crate::vulkan;
 pub(in crate::renderer::generate) use request::生成要求;
 
 impl 生成要求<'_> {
-    pub(super) fn try_intoフレーム資源(self) -> Result<フレーム資源, レンダラーError> {
+    pub(super) fn try_intoフレーム資源(self) -> Result<組み立てたシーンの資源, レンダラーError> {
         let 条件 = self.生成条件;
         let 描画先 = 描画先構成::決める(条件.フレーム構成(), self.メインのウインドウの描画先.画像形式());
         let シーンカラー形式 = 描画先.シーンカラー形式();
