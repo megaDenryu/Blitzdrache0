@@ -40,21 +40,21 @@ impl M不変Data for 場面の集計 {}
 impl MValueObject for 場面の集計 {}
 
 impl 場面の集計 {
-    /// 場面のフレームのGPU時間の並びから集計する。1件も無ければ集計しない。
-    pub(super) fn from場面の時間の並び(場面: 場面, mut 時間の並び: Vec<GPU時間のミリ秒>) -> Option<Self> {
-        時間の並び.sort_by(GPU時間のミリ秒::時間の長さを比べる);
-        let 件数 = 時間の並び.len();
-        let 最大 = *時間の並び.last()?;
-        let 後ろ半分の先頭 = *時間の並び.get(件数 / 2)?;
-        let 中央値 = if 件数 % 2 == 1 { 後ろ半分の先頭 } else { (*時間の並び.get(件数 / 2 - 1)?).中点(後ろ半分の先頭) };
+    /// 場面のフレームのGPU時間Listから集計する。1件も無ければ集計しない。
+    pub(super) fn from場面の時間list(場面: 場面, mut 時間list: Vec<GPU時間のミリ秒>) -> Option<Self> {
+        時間list.sort_by(GPU時間のミリ秒::時間の長さを比べる);
+        let 件数 = 時間list.len();
+        let 最大 = *時間list.last()?;
+        let 後ろ半分の先頭 = *時間list.get(件数 / 2)?;
+        let 中央値 = if 件数 % 2 == 1 { 後ろ半分の先頭 } else { (*時間list.get(件数 / 2 - 1)?).中点(後ろ半分の先頭) };
         let 九十五百分位の位置 = 件数.saturating_mul(95).div_ceil(100).saturating_sub(1);
         Some(Self {
             場面,
             件数,
             中央値,
-            九十五百分位: *時間の並び.get(九十五百分位の位置)?,
+            九十五百分位: *時間list.get(九十五百分位の位置)?,
             最大,
-            上限を超えた件数: 時間の並び.iter().filter(|時間| 時間.上限を超えたか()).count(),
+            上限を超えた件数: 時間list.iter().filter(|時間| 時間.上限を超えたか()).count(),
         })
     }
 

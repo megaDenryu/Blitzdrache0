@@ -52,7 +52,7 @@ impl MValueObject for 計測の終わり方 {}
 impl 計測の終わり方 {
     /// 測ったフレームの並びから決める。時間が不正か、共有のベイクを含まないフレームが1件も無ければ、測れなかった終わり方にする。
     pub(super) fn from測ったフレームの並び(測ったフレームの並び: impl IntoIterator<Item = 測ったフレーム>) -> Self {
-        match GPU時間の標本List::try_from測ったフレームの並び(測ったフレームの並び) {
+        match GPU時間の標本List::try_from測ったフレームlist(測ったフレームの並び) {
             Err(エラー) => Self::測れなかった(計測Error::標本の時間が不正(エラー)),
             Ok(標本の並び) => {
                 let 集計 = 標本の並び.into場面ごとの集計();
@@ -79,7 +79,7 @@ impl 計測の終わり方 {
     /// 場面ごとの報告の行。測れなかったなら無い。
     pub(super) fn 場面ごとの報告の行(&self) -> Vec<String> {
         match self {
-            Self::測れた(集計) => 集計.報告の行(),
+            Self::測れた(集計) => 集計.報告の行list(),
             Self::測れなかった(_) => Vec::new(),
         }
     }
