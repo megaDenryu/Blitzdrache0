@@ -31,7 +31,7 @@ impl ホイールの操作 {
     }
 
     /// 人が矩形の上でホイールを奥へ1目盛り回してからカーソルがウインドウを出たときにウィンドウが受ける出来事の並び。装置の識別子は winit がテスト用に答える値である。
-    pub(crate) fn toウィンドウの出来事(&self) -> [WindowEvent; 2] {
+    pub(crate) fn toウインドウの出来事(&self) -> [WindowEvent; 2] {
         [
             WindowEvent::MouseWheel {
                 device_id: DeviceId::dummy(),

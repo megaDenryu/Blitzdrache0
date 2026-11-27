@@ -59,7 +59,7 @@ impl 編集の道具 for 道路の道具 {
 
     fn onカーソルの移動(&mut self, 借りるもの: &mut 道具が借りるもの<'_>) -> 道具の操作Result {
         if !借りるもの.表示.道路の点を押しているか() {
-            return 道具の操作Result::絵は変わらない;
+            return 道具の操作Result::表示は変わらない;
         }
         let 指すもの = 借りるもの.道路のカーソルが指すもの(true);
         道具の操作Result::from絵の変化の有無(指すもの.is_some_and(|指すもの| 借りるもの.表示.道路mut().動かす(&指すもの)))
@@ -67,7 +67,7 @@ impl 編集の道具 for 道路の道具 {
 
     fn on左ボタンを放した(&mut self, 借りるもの: &mut 道具が借りるもの<'_>) -> 道具の操作Result {
         if !借りるもの.表示.道路の点を押しているか() {
-            return 道具の操作Result::絵は変わらない;
+            return 道具の操作Result::表示は変わらない;
         }
         映す道路を揃える(借りるもの);
         let 結果 = match 借りるもの.道路のカーソルが指すもの(true) {
@@ -104,9 +104,9 @@ impl 編集の道具 for 道路の道具 {
     }
 
     fn 問い合わせた当たりを選ぶ(&mut self, 借りるもの: &mut 道具が借りるもの<'_>) -> 道具の操作Result {
-        let Some(点) = self.問い合わせた点.take() else { return 道具の操作Result::絵は変わらない };
+        let Some(点) = self.問い合わせた点.take() else { return 道具の操作Result::表示は変わらない };
         if 借りるもの.画面.道具().選択対象パネル().道路().選んでいる点() == Some(点) {
-            return 道具の操作Result::絵は変わらない;
+            return 道具の操作Result::表示は変わらない;
         }
         set道路の選択(借りるもの, 道路の選択::点を選んだ選択(点));
         道具の操作Result::絵が変わる

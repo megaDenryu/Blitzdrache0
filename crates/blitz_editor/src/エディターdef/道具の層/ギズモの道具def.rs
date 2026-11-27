@@ -66,7 +66,7 @@ impl ギズモの道具 {
             ドラッグ.calc動かした先(&シーンビュー.視野().calcカーソルを通る光線(true)?)
         });
         let Some(動かした先) = 動かした先 else {
-            return 道具の操作Result::絵は変わらない;
+            return 道具の操作Result::表示は変わらない;
         };
         let ドラッグ = self.ドラッグ.take().map(|ドラッグ| ドラッグ.with今のtransform(動かした先));
         self.setドラッグ(ドラッグ, 借りるもの.表示);
@@ -76,7 +76,7 @@ impl ギズモの道具 {
     /// 左ボタンを放した。ドラッグと仮の Transform を外し、動かしていれば、置き換えるコマンドを1つ作って開いているファイルへ適用する。コマンドを作れないか適用できなければ、ファイルを変えずに理由をお知らせ欄へ出し、ログへ書く(標準エラー出力へも出力する)。
     pub(super) fn on左ボタンを放した(&mut self, 借りるもの: &mut 道具が借りるもの<'_>) -> 道具の操作Result {
         let Some(ドラッグ) = self.setドラッグ(None, 借りるもの.表示) else {
-            return 道具の操作Result::絵は変わらない;
+            return 道具の操作Result::表示は変わらない;
         };
         let Some(開いた) = 借りるもの.開いた.as_deref_mut() else {
             return 道具の操作Result::絵が変わる;

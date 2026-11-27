@@ -65,7 +65,7 @@ impl 編集の道具 for 筆の道具 {
             if self.筆.中止する() {
                 return 道具の操作Result::ファイルを変えた(ファイルの変更Kind::筆の仮の地形どおりに変わった(Vec::new()));
             }
-            return 道具の操作Result::絵は変わらない;
+            return 道具の操作Result::表示は変わらない;
         };
         let 範囲list = match self.筆.try_離す(開いた) {
             Ok(Some(コマンド)) => 借りるもの

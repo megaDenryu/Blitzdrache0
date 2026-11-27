@@ -33,7 +33,7 @@ impl ランチャーのウインドウ {
     }
 
     pub(super) fn 出来事を渡す(&mut self, 出来事: &WindowEvent) {
-        let 応答 = self.表示.uiへイベントを渡す(出来事, UI入力の扱い::渡す);
+        let 応答 = self.表示.uiへウインドウの出来事を渡す(出来事, UI入力の扱い::渡す);
         if matches!(出来事, WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. }) {
             self.表示.提示寸法の変更を通知する();
             self.uiの描画の予定.on寸法か倍率が変わった();
