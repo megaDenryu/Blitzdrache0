@@ -166,8 +166,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 51] = [
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
     ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),               // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
     ("blitz_editor_draw_bundle", &["blitz_engine", "blitz_render", "blitz_scene_conversion", "thiserror"]),
-    ("blitz_art_nouveau_ornament", &["blitz_design", "thiserror"]), // ミュシャ風の装飾の核。egui もエディターの層もゲームも知らない
-    ("blitz_art_nouveau_ornament_egui", &["blitz_art_nouveau_ornament", "blitz_design", "egui"]), // ミュシャ風の装飾を egui の図形へ変える。sengen_egui もエディターの層もゲームも知らない
+    ("blitz_art_nouveau_ornament", &["blitz_design", "thiserror"]),                                                        // ミュシャ風の装飾の核。egui もエディターの層もゲームも知らない
+    ("blitz_art_nouveau_ornament_egui", &["blitz_art_nouveau_ornament", "blitz_design", "egui"]),                          // ミュシャ風の装飾を egui の図形へ変える。sengen_egui もエディターの層もゲームも知らない
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
     (
@@ -259,7 +259,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 51] = [
     (
         "blitz_editor_view",
         &[
-            "blitz_art_nouveau_ornament", // ミュシャ風の装飾の植物の場面を組む
+            "blitz_art_nouveau_ornament",      // ミュシャ風の装飾の植物の場面を組む
             "blitz_art_nouveau_ornament_egui", // ミュシャ風の装飾の枠と部品の描き手が図形を受け取る
             "blitz_design",
             "blitz_display",

@@ -12,6 +12,12 @@ pub struct 描画の番号 {
 impl M不変Data for 描画の番号 {}
 impl MValueObject for 描画の番号 {}
 
+impl Default for 描画の番号 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl 描画の番号 {
     /// 最初の描画の番号を作る。
     pub fn new() -> Self {

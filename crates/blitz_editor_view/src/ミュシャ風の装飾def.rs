@@ -11,18 +11,18 @@ mod パネルごとの植物の絵の控えmapdef;
 mod パネルの植物の状態def;
 #[path = "ミュシャ風の装飾def/成長の時計def.rs"]
 mod 成長の時計def;
-#[path = "ミュシャ風の装飾def/揺れの入切def.rs"]
-mod 揺れの入切def;
-#[path = "ミュシャ風の装飾def/植物を置く場面def.rs"]
-mod 植物を置く場面def;
-#[path = "ミュシャ風の装飾def/枠の入力を作る.rs"]
-mod 枠の入力を作る;
-#[path = "ミュシャ風の装飾def/枠の装飾の描き手def.rs"]
-mod 枠の装飾の描き手def;
 #[path = "ミュシャ風の装飾def/控えをロックする.rs"]
 mod 控えをロックする;
 #[path = "ミュシャ風の装飾def/描画1回の状態def.rs"]
 mod 描画1回の状態def;
+#[path = "ミュシャ風の装飾def/揺れの入切def.rs"]
+mod 揺れの入切def;
+#[path = "ミュシャ風の装飾def/枠の入力を作る.rs"]
+mod 枠の入力を作る;
+#[path = "ミュシャ風の装飾def/枠の装飾の描き手def.rs"]
+mod 枠の装飾の描き手def;
+#[path = "ミュシャ風の装飾def/植物を置く場面def.rs"]
+mod 植物を置く場面def;
 #[path = "ミュシャ風の装飾def/画素の倍率にする.rs"]
 mod 画素の倍率にする;
 #[path = "ミュシャ風の装飾def/部品の装飾の描き手def.rs"]
@@ -39,8 +39,8 @@ use sengen_egui::{枠の描き手, 部品の描き手};
 use crate::パネルの番号;
 use パネルごとの植物の絵の控えmapdef::パネルごとの植物の絵の控えMap;
 use 成長の時計def::成長の時計;
-use 揺れの入切def::揺れの入切;
 use 描画1回の状態def::描画1回の状態;
+use 揺れの入切def::揺れの入切;
 use 枠の装飾の描き手def::枠の装飾の描き手;
 use 部品の装飾の描き手def::部品の装飾の描き手;
 

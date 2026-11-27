@@ -3,7 +3,7 @@
 use blitz_art_nouveau_ornament::器官の絵::クローバー::{クローバーの花, クローバーの花の定義, クローバーの花の柄, クローバーの葉, クローバーの葉の定義, クローバーの葉の柄};
 use blitz_art_nouveau_ornament::器官の絵::実の房::{実の房, 実の房の定義, 実の房の柄};
 use blitz_art_nouveau_ornament::幾何::{円, 点};
-use blitz_art_nouveau_ornament::植物::{後から付ける中身, 後から付ける器官, 後から付ける部品, 後から付ける茎, 終点を指す出し方};
+use blitz_art_nouveau_ornament::植物::{後から付ける中身, 後から付ける器官, 後から付ける茎, 後から付ける部品, 終点を指す出し方};
 
 use super::場面の書き方::{ラジアン, 割合の位置, 巻きひげの器官, 茎の名前list};
 

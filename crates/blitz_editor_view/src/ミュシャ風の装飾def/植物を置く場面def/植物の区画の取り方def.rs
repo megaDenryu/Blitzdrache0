@@ -1,7 +1,7 @@
 //! 植物の区画の取り方。中身の矩形のどこへ、どの大きさの植物の区画を取るかの決まり。
 
 use blitz_design::{MValueObject, M不変Data};
-use sengen_egui::{論理画素, 論理画素の矩形, 縦横の論理画素};
+use sengen_egui::{縦横の論理画素, 論理画素, 論理画素の矩形};
 
 /// 寄せる側とは、植物の区画を中身の矩形の下端のどちらの角へ寄せるかのことである。幅いっぱいの区画では、どちらでも同じになる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
