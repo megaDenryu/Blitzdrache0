@@ -8,13 +8,13 @@
 
 use super::チャンク描画資源def::{チャンク描画資源, 対象のディスクリプタ選択};
 use super::描画対象資源def::{可視ID列の出どころ, 描画対象資源};
-use crate::描画束iddef::描画束ID;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{シーンセットレイアウト, ジオメトリセット参照, 描画対象ディスクリプタプール};
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use crate::可視個体の選別::個体描画計画;
+use crate::描画束iddef::描画束ID;
 
 /// 1つの視点の、1つの描画束の描画対象ごとの可視ID列と、ジオメトリのセットの束専用のプール。
 pub(in crate::renderer) struct 束の可視ID列 {

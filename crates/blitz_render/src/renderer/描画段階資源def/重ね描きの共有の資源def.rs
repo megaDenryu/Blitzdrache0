@@ -12,7 +12,6 @@ mod 残る線の集まりmapdef;
 
 use 残る線の集まりmapdef::残る線の集まりMap;
 
-use crate::描画束iddef::描画束の出どころID;
 use crate::error::{レンダラーError, 重ね描きError};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
@@ -20,6 +19,7 @@ use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::重ね描き::{残る線の集まり, 重ね描きの1フレームの入力, 重ね描きの視点ごとの資源, 重ね描きの資源, 重ね描き描画入力};
 use crate::フレーム描画入力def::{重ね描きの線と面, 重ね描きの頂点};
+use crate::描画束iddef::描画束の出どころID;
 use crate::残る線の集まりの番号;
 use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
 

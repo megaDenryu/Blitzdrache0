@@ -18,7 +18,9 @@ use crate::error::ソースのglTFのreadError;
 use super::document::読み込んだGltf;
 use super::skin::関節添字の対応;
 
-pub(super) fn try_gltfからアニメーションクリップlistを作る(gltf: &読み込んだGltf, 関節添字の対応: &関節添字の対応, ジョイント数: usize) -> Result<Vec<アニメーションクリップ>, ソースのglTFのreadError> {
+pub(super) fn try_gltfからアニメーションクリップlistを作る(
+    gltf: &読み込んだGltf, 関節添字の対応: &関節添字の対応, ジョイント数: usize
+) -> Result<Vec<アニメーションクリップ>, ソースのglTFのreadError> {
     gltf.document
         .animations()
         .enumerate()

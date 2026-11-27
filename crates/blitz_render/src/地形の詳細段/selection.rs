@@ -1,8 +1,8 @@
 //! 地形詳細段選択: 1つの描画束がそのフレームで描く詳細段。束の識別子と段の対であり、束の中身も段の意味もこの型は知らない。
 //! 参照: `_doc/設計/地形とカメラ相対描画.md`「LOD」
 
-use crate::描画束iddef::描画束ID;
 use crate::地形の詳細段::地形詳細段;
+use crate::描画束iddef::描画束ID;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 地形詳細段選択 {

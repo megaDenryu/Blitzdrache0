@@ -3,7 +3,7 @@
 
 use blitz_math::秒;
 
-use super::{後処理の資源の組, 後処理のパイプライン};
+use super::{後処理のパイプライン, 後処理の資源の組};
 use crate::vulkan::frame::{HDR中間画像と光のにじみ画像, 光のにじみ描画入力, 光のにじみ画像, 明るさの圧縮描画入力, 画像とビュー};
 use crate::vulkan::自動露出の資源::自動露出描画入力;
 use crate::映し方と描き方def::空の描き方Kind;

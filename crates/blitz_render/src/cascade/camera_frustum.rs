@@ -45,7 +45,10 @@ impl カメラ視錐台 {
             return None;
         }
         Some(Self {
-            近平面の隅list, 遠平面の隅list, 近深度, 遠深度
+            近平面の隅list,
+            遠平面の隅list,
+            近深度,
+            遠深度,
         })
     }
 

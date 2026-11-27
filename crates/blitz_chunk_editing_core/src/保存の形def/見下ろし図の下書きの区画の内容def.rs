@@ -75,7 +75,11 @@ fn try_parse等高線1本のバイト列(読み進め: &mut チャンクの区�
 fn try_parse粗マスの塗りのバイト列(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<粗マスの塗り, 世界のファイルのreadError> {
     let 列 = u16::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?);
     let 行 = u16::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?);
-    let 高さ = if try_parse有無の印の1バイト(読み進め)? { Some(読み進め.try_parseメートルの4バイト()?) } else { None };
+    let 高さ = if try_parse有無の印の1バイト(読み進め)? {
+        Some(読み進め.try_parseメートルの4バイト()?)
+    } else {
+        None
+    };
     let 層 = if try_parse有無の印の1バイト(読み進め)? {
         Some(try_from層の番号(読み進め.try_固定長のバイト列を切り出す::<1>()?[0])?)
     } else {

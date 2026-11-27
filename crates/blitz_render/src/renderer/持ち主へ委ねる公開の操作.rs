@@ -17,8 +17,8 @@ use super::描画の計測def::描画の計測;
 use super::検収用注入レンダラーdef::検収用注入レンダラー;
 use super::検収用読み戻しレンダラーdef::検収用読み戻しレンダラー;
 use super::装置と転送環境def::装置と転送環境;
-use crate::描画束iddef::{描画束の出どころID, 描画束の出どころの持ち主};
 use crate::error::レンダラーError;
+use crate::描画束iddef::{描画束の出どころID, 描画束の出どころの持ち主};
 use crate::間接照明::契約別のシーン描画シェーダー;
 
 impl<S: シーンの側> レンダラー<S> {

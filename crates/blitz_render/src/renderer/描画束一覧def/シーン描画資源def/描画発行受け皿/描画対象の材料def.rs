@@ -8,7 +8,6 @@ use ash::vk;
 
 use super::描画段階の発行;
 use super::{作業領域更新入力, 描画発行受け皿};
-use crate::描画束iddef::{描画対象の添字, 描画束の中の対象};
 use crate::error::{フレーム入力不一致Error, レンダラーError};
 use crate::renderer::描画束一覧def::シーン描画資源def::チャンク描画資源def::{チャンク描画資源, 対象のディスクリプタ選択};
 use crate::renderer::描画束一覧def::シーン描画資源def::描画対象資源def::描画対象資源;
@@ -18,6 +17,7 @@ use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原�
 use crate::フレーム描画入力def::プリミティブ描画発行;
 use crate::可視個体の選別::段別描画範囲;
 use crate::地形の詳細段::地形詳細段;
+use crate::描画束iddef::{描画対象の添字, 描画束の中の対象};
 use blitz_math::カメラ相対位置;
 
 /// 描画対象1つを積む工程が受け取る材料一式。

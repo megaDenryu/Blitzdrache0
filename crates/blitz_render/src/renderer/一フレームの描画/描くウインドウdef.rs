@@ -60,6 +60,8 @@ pub(in crate::renderer) struct 取得したウインドウ {
 }
 
 /// 取得できたウインドウの順に、ウインドウごとの描く順で、描き方と映し方の型引数を消した視点の入力と描く視点の組を返す。使い手は描き方と映し方を入力の選択肢で照合する。
-pub(in crate::renderer) fn iter描く視点<'b, 'a>(入力: &'b フレーム描画入力<'a>, 取得したウインドウlist: &'b [取得したウインドウ]) -> impl Iterator<Item = (&'b 型を消した視点ごとの入力<'a>, &'b 描く視点)> {
+pub(in crate::renderer) fn iter描く視点<'b, 'a>(
+    入力: &'b フレーム描画入力<'a>, 取得したウインドウlist: &'b [取得したウインドウ]
+) -> impl Iterator<Item = (&'b 型を消した視点ごとの入力<'a>, &'b 描く視点)> {
     取得したウインドウlist.iter().flat_map(move |取得| 入力.ウインドウの視点list(取得.ウインドウ.入力の順番).iter().zip(&取得.ウインドウ.描く視点一覧))
 }

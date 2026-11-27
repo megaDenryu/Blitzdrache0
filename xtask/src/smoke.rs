@@ -3,6 +3,8 @@
 
 #[path = "smoke/stages.rs"]
 mod stages;
+#[path = "smoke/コピーの準備.rs"]
+mod コピーの準備;
 #[path = "smoke/ステージが読むシーン.rs"]
 mod ステージが読むシーン;
 #[path = "smoke/ステージのカタログ.rs"]
@@ -15,8 +17,6 @@ mod ステージの実行;
 mod 描画束の往復のステージ;
 #[path = "smoke/標準サンプルの確認.rs"]
 mod 標準サンプルの確認;
-#[path = "smoke/コピーの準備.rs"]
-mod コピーの準備;
 #[path = "smoke/起動設定def.rs"]
 mod 起動設定def;
 

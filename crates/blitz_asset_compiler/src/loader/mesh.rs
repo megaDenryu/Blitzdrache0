@@ -28,7 +28,9 @@ use super::材質スロット::材質スロット語彙;
 /// 頂点基準を常に0にするのは、ずらし量をインデックスの値へ焼き込んだ後だからである。
 /// `関節添字の対応`が`Some`のときのみスキン頂点属性も併せて連結する。
 /// NORMAL/TANGENT欠如の計算充填(判断46)は連結後の全体に対して1回だけ行う。
-pub(super) fn try_gltfからメッシュデータを作る(gltf: &読み込んだGltf, メッシュ: &gltf::Mesh<'_>, 関節添字の対応: Option<&関節添字の対応>, 語彙: &材質スロット語彙) -> Result<メッシュデータ, ソースのglTFのreadError> {
+pub(super) fn try_gltfからメッシュデータを作る(
+    gltf: &読み込んだGltf, メッシュ: &gltf::Mesh<'_>, 関節添字の対応: Option<&関節添字の対応>, 語彙: &材質スロット語彙
+) -> Result<メッシュデータ, ソースのglTFのreadError> {
     let mut 未確定頂点一覧 = Vec::new();
     let mut インデックス一覧 = Vec::new();
     let mut スキン頂点属性一覧 = 関節添字の対応.map(|_| Vec::new());

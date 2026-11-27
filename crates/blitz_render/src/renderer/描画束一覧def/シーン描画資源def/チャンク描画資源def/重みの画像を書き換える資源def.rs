@@ -11,7 +11,6 @@ mod 重みの控えと写した更新番号def;
 
 use ash::vk;
 
-use crate::描画束iddef::描画対象の添字;
 use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};
 use crate::vulkan::gpuデバイス::GPUデバイス;
@@ -20,6 +19,7 @@ use crate::vulkan::材質資源表::資源表世代ID;
 use crate::テクスチャ素材def::テクスチャ素材;
 use crate::描画シーン素材def::重みの画像を書き換える描画対象の宣言;
 use crate::描画対象素材def::描画対象素材;
+use crate::描画束iddef::描画対象の添字;
 use 重みの控えと写した更新番号def::重みの控えと写した更新番号;
 
 pub(in crate::renderer::描画束一覧def::シーン描画資源def) struct 重みの画像を書き換える資源 {

@@ -25,13 +25,13 @@ mod 点光源の影の発行;
 
 use super::{シーン描画資源, 束の可視ID列, 視点の描画命令の作業領域};
 use crate::cascade::距離区分数;
-use crate::描画束iddef::{描画対象の添字, 描画束の中の対象};
 use crate::error::{フレーム入力不一致Error, レンダラーError};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::frame::{シャドウ描画入力, ジオメトリ入力, 点光源の影の描画発行};
 use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::vulkan::点光源の影の描画計画::点光源の影の描画計画;
+use crate::描画束iddef::{描画対象の添字, 描画束の中の対象};
 
 pub(in crate::renderer) use readout::束の外の束縛;
 pub(in crate::renderer) use sort::シーン発行の一覧を整列する;

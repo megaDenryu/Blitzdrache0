@@ -6,8 +6,8 @@
 
 use super::付けたスキンdef::付けたスキン;
 use super::付けた布def::付けた布;
-use crate::描画束iddef::描画束ID;
 use crate::vulkan::gpuデバイス::GPUデバイス;
+use crate::描画束iddef::描画束ID;
 
 /// スキンと布のGPU資源の組。既定の値は、スキンも布も持たない組である。
 #[must_use = "スキンと布の資源は、付けるか破棄待ちへ預けるか破棄しなければGPU資源が漏れる"]

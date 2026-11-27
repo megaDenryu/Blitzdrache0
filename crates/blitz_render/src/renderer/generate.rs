@@ -9,12 +9,10 @@ mod uiだけを描くレンダラーの生成;
 mod コア資源;
 #[path = "generate/シーンの側に依らない資源def.rs"]
 mod シーンの側に依らない資源def;
-#[path = "generate/パス別gpu計測の指定def.rs"]
-mod パス別gpu計測の指定def;
-#[path = "generate/組み立てたシーンの資源def.rs"]
-mod 組み立てたシーンの資源def;
 #[path = "generate/シーンの資源の組み立て.rs"]
 mod シーンの資源の組み立て;
+#[path = "generate/パス別gpu計測の指定def.rs"]
+mod パス別gpu計測の指定def;
 #[path = "generate/レンダラーの作り方def.rs"]
 mod レンダラーの作り方def;
 #[path = "generate/レンダラーの生成条件def.rs"]
@@ -25,6 +23,8 @@ mod 空中遠近合成の有無def;
 mod 簡単な描き方の有無def;
 #[path = "generate/粒子の素材の指定def.rs"]
 mod 粒子の素材の指定def;
+#[path = "generate/組み立てたシーンの資源def.rs"]
+mod 組み立てたシーンの資源def;
 
 pub use レンダラーの作り方def::レンダラーの作り方;
 pub use レンダラーの生成条件def::レンダラーの生成条件;

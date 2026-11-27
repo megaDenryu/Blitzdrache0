@@ -50,11 +50,11 @@ mod 毎フレーム書き換える段別ジオメトリdef;
 
 use blitz_math::大域ワールド位置;
 
-use crate::描画束iddef::描画束の中の対象;
 use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
+use crate::描画束iddef::描画束の中の対象;
 use instance_record_storage::個体レコード格納領域;
 use スロット別材質id::スロット別材質ID;
 use 可視id列の内容検査::可視ID列の内容検査;

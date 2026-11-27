@@ -6,8 +6,6 @@
 //! 地表の面の問い合わせは`地表の高さ`が持つ。高さだけが変わったときに全詳細段の頂点だけを焼き直す工程は`頂点だけのベイクの定義`が持つ。
 //! 参照: `_doc/設計/地形とカメラ相対描画.md`「地形の表現」
 
-#[path = "terrain/外周スカート.rs"]
-mod 外周スカート;
 #[path = "terrain/surface.rs"]
 pub(crate) mod surface;
 #[path = "terrain/vertex.rs"]
@@ -22,6 +20,8 @@ mod 地表の高さ;
 mod 地面の描画対象;
 #[path = "terrain/地面の材質.rs"]
 mod 地面の材質;
+#[path = "terrain/外周スカート.rs"]
+mod 外周スカート;
 #[path = "terrain/詳細段の焼き.rs"]
 mod 詳細段の焼き;
 #[path = "terrain/頂点だけのベイクdef.rs"]
