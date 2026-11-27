@@ -12,7 +12,7 @@ mod 基礎資源def;
 #[path = "シーンの資源の組み立て/粒子資源の組み立て.rs"]
 mod 粒子資源の組み立て;
 
-use super::フレーム資源::組み立てたシーンの資源;
+use super::組み立てたシーンの資源def::組み立てたシーンの資源;
 use crate::error::レンダラーError;
 use crate::renderer::描画先構成;
 use crate::renderer::描画束一覧def::描画対象に付けたスキンと布;
