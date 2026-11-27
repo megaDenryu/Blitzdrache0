@@ -15,28 +15,28 @@
 use super::定数の組;
 
 const 正本: &str = "crates/blitz_engine/src/時間再構成/constants.rs";
-const シェーダーの写し: &str = "shaders/temporal_reconstruction_blend.slang";
+const シェーダーのコピー: &str = "shaders/temporal_reconstruction_blend.slang";
 const 自動露出の正本: &str = "crates/blitz_engine/src/自動露出/luminance.rs";
 const 映し方の番号の正本: &str = "crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs";
-const 即時定数の写し: &str = "shaders/temporal_reconstruction_setting.slang";
+const 即時定数のコピー: &str = "shaders/temporal_reconstruction_setting.slang";
 
 pub(super) const 定数一覧: [定数の組; 9] = [
     定数の組 {
         正本パス: 正本,
         正本の前置き: "pub(super) const 赤の重み: f32 = ",
-        コピーのパス: シェーダーの写し,
+        コピーのパス: シェーダーのコピー,
         コピーの前置き: "static const float temporalRedWeight = ",
     },
     定数の組 {
         正本パス: 正本,
         正本の前置き: "pub(super) const 緑の重み: f32 = ",
-        コピーのパス: シェーダーの写し,
+        コピーのパス: シェーダーのコピー,
         コピーの前置き: "static const float temporalGreenWeight = ",
     },
     定数の組 {
         正本パス: 正本,
         正本の前置き: "pub(super) const 青の重み: f32 = ",
-        コピーのパス: シェーダーの写し,
+        コピーのパス: シェーダーのコピー,
         コピーの前置き: "static const float temporalBlueWeight = ",
     },
     定数の組 {
@@ -60,13 +60,13 @@ pub(super) const 定数一覧: [定数の組; 9] = [
     定数の組 {
         正本パス: 映し方の番号の正本,
         正本の前置き: "const 透視投影のシェーダーの番号: u32 = ",
-        コピーのパス: 即時定数の写し,
+        コピーのパス: 即時定数のコピー,
         コピーの前置き: "static const uint temporalPerspectiveProjection = ",
     },
     定数の組 {
         正本パス: 映し方の番号の正本,
         正本の前置き: "const 平行投影のシェーダーの番号: u32 = ",
-        コピーのパス: 即時定数の写し,
+        コピーのパス: 即時定数のコピー,
         コピーの前置き: "static const uint temporalOrthographicProjection = ",
     },
     定数の組 {

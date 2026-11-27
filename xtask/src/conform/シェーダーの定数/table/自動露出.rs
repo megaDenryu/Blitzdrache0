@@ -18,9 +18,9 @@ use super::定数の組;
 const 輝度の正本: &str = "crates/blitz_engine/src/自動露出/luminance.rs";
 const 目盛の正本: &str = "crates/blitz_engine/src/自動露出/histogram_scale.rs";
 const ビン数の前置き: &str = "pub const ビン数: usize = ";
-const 実測の入口の写し: &str = "xtask/src/相対輝度.rs";
-const 輝度の写し: &str = "shaders/auto_exposure_luminance.slang";
-const 目盛の写し: &str = "shaders/auto_exposure_scale.slang";
+const 実測の入口のコピー: &str = "xtask/src/相対輝度.rs";
+const 輝度のコピー: &str = "shaders/auto_exposure_luminance.slang";
+const 目盛のコピー: &str = "shaders/auto_exposure_scale.slang";
 
 pub(super) const 定数一覧: [定数の組; 13] = [
     定数の組 {
@@ -32,61 +32,61 @@ pub(super) const 定数一覧: [定数の組; 13] = [
     定数の組 {
         正本パス: 目盛の正本,
         正本の前置き: ビン数の前置き,
-        コピーのパス: 目盛の写し,
+        コピーのパス: 目盛のコピー,
         コピーの前置き: "static const uint nonPositiveSlotIndex = ",
     },
     定数の組 {
         正本パス: 輝度の正本,
         正本の前置き: "pub(super) const 赤の重み: f32 = ",
-        コピーのパス: 実測の入口の写し,
+        コピーのパス: 実測の入口のコピー,
         コピーの前置き: "const 赤の重み: f64 = ",
     },
     定数の組 {
         正本パス: 輝度の正本,
         正本の前置き: "pub(super) const 緑の重み: f32 = ",
-        コピーのパス: 実測の入口の写し,
+        コピーのパス: 実測の入口のコピー,
         コピーの前置き: "const 緑の重み: f64 = ",
     },
     定数の組 {
         正本パス: 輝度の正本,
         正本の前置き: "pub(super) const 青の重み: f32 = ",
-        コピーのパス: 実測の入口の写し,
+        コピーのパス: 実測の入口のコピー,
         コピーの前置き: "const 青の重み: f64 = ",
     },
     定数の組 {
         正本パス: 輝度の正本,
         正本の前置き: "pub(super) const 赤の重み: f32 = ",
-        コピーのパス: 輝度の写し,
+        コピーのパス: 輝度のコピー,
         コピーの前置き: "static const float redWeight = ",
     },
     定数の組 {
         正本パス: 輝度の正本,
         正本の前置き: "pub(super) const 緑の重み: f32 = ",
-        コピーのパス: 輝度の写し,
+        コピーのパス: 輝度のコピー,
         コピーの前置き: "static const float greenWeight = ",
     },
     定数の組 {
         正本パス: 輝度の正本,
         正本の前置き: "pub(super) const 青の重み: f32 = ",
-        コピーのパス: 輝度の写し,
+        コピーのパス: 輝度のコピー,
         コピーの前置き: "static const float blueWeight = ",
     },
     定数の組 {
         正本パス: 目盛の正本,
         正本の前置き: "pub(super) const 範囲の下端の対数輝度: f32 = ",
-        コピーのパス: 目盛の写し,
+        コピーのパス: 目盛のコピー,
         コピーの前置き: "static const float rangeLowerLogLuminance = ",
     },
     定数の組 {
         正本パス: 目盛の正本,
         正本の前置き: "pub(super) const ビンが覆う対数輝度の幅: f32 = ",
-        コピーのパス: 目盛の写し,
+        コピーのパス: 目盛のコピー,
         コピーの前置き: "static const float binLogLuminanceWidth = ",
     },
     定数の組 {
         正本パス: 目盛の正本,
         正本の前置き: "pub const 最後のビンの添字: u8 = ",
-        コピーのパス: 目盛の写し,
+        コピーのパス: 目盛のコピー,
         コピーの前置き: "static const uint lastBinIndex = ",
     },
     定数の組 {
