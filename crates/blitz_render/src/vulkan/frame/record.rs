@@ -83,7 +83,7 @@ pub(crate) use ウインドウと視点の命令を積む材料def::{ウイン�
 pub(crate) use 布のパス::布の1刻みのパス数上限 as 布シミュレーションの1刻みのパス数;
 
 use super::session::フレームのGPU命令を積むコマンドバッファ;
-use super::フレームで共有する焼き上げの入力def::フレームで共有するベイクの入力;
+use super::フレームで共有するベイクの入力def::フレームで共有するベイクの入力;
 use super::描画方式;
 use crate::vulkan::gpu命令の積み先::積み込みを開始したコマンドバッファ;
 use crate::vulkan::graph;

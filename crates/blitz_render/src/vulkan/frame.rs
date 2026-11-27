@@ -28,8 +28,8 @@ mod uiの型;
 mod ジオメトリの描画発行def;
 #[path = "frame/セット別束縛計数def.rs"]
 mod セット別束縛計数def;
-#[path = "frame/フレームで共有する焼き上げの入力def.rs"]
-pub(crate) mod フレームで共有する焼き上げの入力def;
+#[path = "frame/フレームで共有するベイクの入力def.rs"]
+pub(crate) mod フレームで共有するベイクの入力def;
 #[path = "frame/共有セットの束縛.rs"]
 mod 共有セットの束縛;
 #[path = "frame/布描画の型.rs"]

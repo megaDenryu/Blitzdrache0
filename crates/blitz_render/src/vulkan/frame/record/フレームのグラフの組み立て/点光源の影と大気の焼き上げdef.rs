@@ -5,7 +5,7 @@ use super::stages;
 use super::stages::大気のベイク済み画像積み上げ結果;
 use super::前段を割り当てた視点def::共有の前段;
 use super::基本画像;
-use crate::vulkan::frame::フレームで共有する焼き上げの入力def::フレームで共有するベイクの入力;
+use crate::vulkan::frame::フレームで共有するベイクの入力def::フレームで共有するベイクの入力;
 use crate::vulkan::frame::視点の命令を積む材料;
 use crate::vulkan::graph;
 use crate::遠方環境::間接照明生成パス数;
