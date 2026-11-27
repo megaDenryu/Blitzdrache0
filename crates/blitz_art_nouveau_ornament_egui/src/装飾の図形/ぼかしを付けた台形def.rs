@@ -18,7 +18,7 @@ impl M不変Data for ぼかしを付けた台形 {}
 impl MValueObject for ぼかしを付けた台形 {}
 
 // 3つの四角形の頂点の番号。台形、左のぼかし(左上から左下へ)、右のぼかし(右上から右下へ)の順。最初の頂点から扇に分けると、ぼかしの三角形は内側の2点と外側の点を結ぶ。
-const 四角形の頂点の番号list: [[usize; 4]; 3] = [[0, 1, 2, 3], [0, 3, 7, 4], [1, 2, 6, 5]];
+const 四角形の頂点の番号LIST:[[usize; 4]; 3] = [[0, 1, 2, 3], [0, 3, 7, 4], [1, 2, 6, 5]];
 
 impl ぼかしを付けた台形 {
     pub(super) const fn from角listとずれ(角list: [点; 4], 左の外へのずれ: ずれ, 右の外へのずれ: ずれ) -> Self {
@@ -44,12 +44,12 @@ impl ぼかしを付けた台形 {
 
     // 3つの四角形の、calc頂点list の中の番号。
     pub(super) const fn 四角形の頂点の番号list() -> [[usize; 4]; 3] {
-        四角形の頂点の番号list
+        四角形の頂点の番号LIST
     }
 
     // 頂点を共有しない3つの四角形。切り抜きと色の傾きで、四角形を1つずつ扱うときに使う。
     pub(super) fn calc四角形list(&self) -> [四角形; 3] {
         let 頂点list = self.calc頂点list();
-        四角形の頂点の番号list.map(|番号list| 番号list.map(|番号| 頂点list[番号]))
+        四角形の頂点の番号LIST.map(|番号list| 番号list.map(|番号| 頂点list[番号]))
     }
 }
