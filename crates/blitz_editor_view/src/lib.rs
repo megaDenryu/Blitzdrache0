@@ -195,6 +195,8 @@ mod 画像を塗る位置の置き換えerrordef;
 mod 画像を塗る操作def;
 #[path = "画面から求めた操作def.rs"]
 mod 画面から求めた操作def;
+#[path = "画面のデザインdef.rs"]
+mod 画面のデザインdef;
 #[path = "画面の装飾.rs"]
 mod 画面の装飾;
 #[path = "確定前の欄の変更def.rs"]
@@ -329,7 +331,8 @@ pub use 画像を塗る位置def::画像を塗る位置;
 pub use 画像を塗る位置の置き換えerrordef::画像を塗る位置の置き換えError;
 pub use 画像を塗る操作def::画像を塗る操作;
 pub use 画面から求めた操作def::画面から求めた操作;
-pub use 画面の装飾::{エディターのテーマ, ランチャーのテーマ};
+pub use 画面のデザインdef::画面のデザイン;
+pub use 画面の装飾::標準のテーマ;
 pub use 確定前の欄の変更def::確定前の欄の変更;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
 pub use 編集の受け付けdef::編集の受け付け;
