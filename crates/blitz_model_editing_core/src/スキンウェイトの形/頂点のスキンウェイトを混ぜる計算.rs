@@ -7,9 +7,9 @@ use crate::骨の識別子;
 
 // 入力の値に重みを付けて骨ごとに足した、骨の順の組の列(そろえる前)。割り当て無しの入力は何も足さない。全部が割り当て無しか、重みが全部0なら None を返す。
 // 入力を複数回(最大の重みの取得、組の数の合計、骨ごとの足し込みの順で)読み、入力を保持するメモリを別に確保しない。確保するのは、答えの組の列1本だけである。
-pub(super) fn calc混ぜた骨の重みの組list<'a>(組list: impl IntoIterator<Item = (&'a 頂点のスキンウェイト, 和をそろえる前の重み), IntoIter: Clone>) -> Option<Vec<和をそろえる前の骨の重みの組>> {
-    let iter割り当てた入力と重み = 組list.into_iter().filter_map(|(値, 重み)| match 値 {
-        頂点のスキンウェイト::割り当てた(ウェイト) => Some((ウェイト, 重み)),
+pub(super) fn calc混ぜた骨の重みの組list<'a>(ウェイトと重みの組list: impl IntoIterator<Item = (&'a 頂点のスキンウェイト, 和をそろえる前の重み), IntoIter: Clone>) -> Option<Vec<和をそろえる前の骨の重みの組>> {
+    let iter割り当てた入力と重み = ウェイトと重みの組list.into_iter().filter_map(|(値, 重み)| match 値 {
+        頂点のスキンウェイト::割り当てあり(ウェイト) => Some((ウェイト, 重み)),
         頂点のスキンウェイト::割り当て無し => None,
     });
     let 最大の重み = iter割り当てた入力と重み.clone().map(|(_, 重み)| 重み.値()).fold(0.0_f32, f32::max);

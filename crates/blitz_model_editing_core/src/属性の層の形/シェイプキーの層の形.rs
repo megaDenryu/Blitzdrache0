@@ -50,7 +50,7 @@ pub use シェイプキーの強さdef::シェイプキーの強さの生成Erro
 pub(crate) use シェイプキーの強さの指定def::シェイプキーの強さの指定;
 pub use シェイプキーの識別子def::シェイプキーの識別子;
 pub use シェイプキーの頂点を動かす事前計算def::シェイプキーの頂点を動かす事前計算;
-pub(crate) use 入力へ写した変位listdef::動かした変位Listの計算Error;
+pub(crate) use 入力へ写した変位listdef::頂点を動かした後の変位Listの計算Error;
 pub use 層の中のシェイプキーdef::層の中のシェイプキー;
 pub(crate) use 強さを変える変位の和の事前計算def::強さを変える変位の和の事前計算;
 pub(crate) use 編集時の控えdef::編集時の控え;
