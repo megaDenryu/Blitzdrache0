@@ -34,7 +34,7 @@ macro_rules! 配置情報の欄を作る [
         impl blitz_design::MValueObject for 配置情報の欄 {}
 
         impl 選んでいる配置情報 {
-            /// インスペクターに出す欄の並び。既定の欄の後に固有の欄を並べる。世界のファイルに無ければ無い。
+            /// インスペクターに出す欄list。既定の欄の後に固有の欄を並べる。世界のファイルに無ければ無い。
             pub fn find欄list(&self, ファイル: &$crate::世界のファイル) -> Option<Vec<::blitz_editor_core::インスペクターの欄<配置情報の欄>>> {
                 use $crate::配置情報格納先 as _;
                 use $crate::配置情報格納先の共通手順 as _;

@@ -18,7 +18,7 @@ use super::粗マスの計算の失敗def::粗マスの計算Error;
 use crate::地表材質::地表材質の重み;
 use crate::高さ場;
 
-/// 粗マスの塗りの一覧とは、見下ろし図の下書きが持つ、粗マスの一辺と、同じ粗マスを重ねない粗マスの塗りの並びの組のことである。
+/// 粗マスの塗りの一覧とは、見下ろし図の下書きが持つ、粗マスの一辺と、同じ粗マスを重ねない粗マスの塗りlistの組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 粗マスの塗りの一覧 {
     一辺: 粗マスの一辺,
@@ -43,7 +43,7 @@ impl 粗マスの塗りの一覧 {
         self.一辺
     }
 
-    /// 粗マスの塗りの並び。
+    /// 粗マスの塗りlist。
     pub fn 塗りlist(&self) -> &[粗マスの塗り] {
         &self.塗りlist
     }
@@ -61,7 +61,7 @@ impl 粗マスの塗りの一覧 {
         self.塗りlist.iter().find(|塗り| 塗り.位置() == 位置).copied()
     }
 
-    // 一辺と塗りの並びを重ねた一覧を返す。
+    // 一辺と塗りlistを重ねた一覧を返す。
     pub(crate) fn 塗りを重ねた一覧(self, 一辺: 粗マスの一辺, 重ねる塗りlist: &[粗マスの塗り]) -> Self {
         let mut 塗りlist = if 一辺 == self.一辺 { self.塗りlist } else { Vec::new() };
         for 塗り in 重ねる塗りlist {
