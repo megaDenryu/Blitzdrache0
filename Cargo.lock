@@ -424,6 +424,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_art_nouveau_ornament"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_art_nouveau_ornament_egui"
+version = "0.1.0"
+dependencies = [
+ "blitz_art_nouveau_ornament",
+ "blitz_design",
+ "egui",
+]
+
+[[package]]
 name = "blitz_assembly"
 version = "0.1.0"
 dependencies = [

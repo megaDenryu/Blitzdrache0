@@ -45,6 +45,8 @@ members = [
     "crates/blitz_app",
     "crates/blitz_editor_view",
     "crates/blitz_editor_draw_bundle",
+    "crates/blitz_art_nouveau_ornament",
+    "crates/blitz_art_nouveau_ornament_egui",
     "crates/blitz_chunk_editing_view",
     "crates/blitz_chunk_editing_export",
     "crates/blitz_editor",
@@ -85,7 +87,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 serde_json = { version = "1", features = ["raw_value"] }
 # 参照: README「利用ライブラリ」rayon の採用審査。チャンクごとに独立な生成と焼き直しの並列化専用、blitz_asset_compilerとblitz_chunk_editing_view(エディターのチャンクごとの頂点の焼き直し)だけが依存
 rayon = "1"
-# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用。eguiにはblitz_appとblitz_display(アプリのウインドウ)とblitz_editor_view(エディター基盤の画面)だけが依存し、egui-winitにはblitz_displayだけが依存する
+# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用。eguiにはblitz_appとblitz_display(アプリのウインドウ)とblitz_editor_view(エディター基盤の画面)とblitz_engine_shared(エンジンの共有DLL)とblitz_game_host(ホストの部品)とblitz_art_nouveau_ornament_egui(ミュシャ風の装飾をeguiの図形へ変える)だけが依存し、egui-winitにはblitz_displayとblitz_engine_sharedだけが依存する
 egui = "0.32"
 egui-winit = { version = "0.32", default-features = false, features = ["clipboard"] }
 # 参照: README「利用ライブラリ」sengen_egui の採用審査。エディターの画面を宣言的に組む専用、blitz_editor(エディターの実行ファイル)とblitz_editor_view(エディター基盤の画面)とblitz_chunk_editing_view(チャンク編集の道具の画面)とblitz_timeline_editing_view(タイムライン編集の道具の画面)とblitz_model_editing_view(モデル編集の道具の画面)のみが依存する
