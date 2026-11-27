@@ -499,6 +499,6 @@ C が描くものは2つある。1つは区画(パネルの中の、植物を描
 
 | ファイルか箇所 | 種類 | 消したか |
 |---|---|---|
-| `crates/blitz_art_nouveau_ornament_egui/examples/座標の比べ足場.rs` と、ビルド専用フォルダーに残る実行ファイル | example | 未(U5a で作る) |
-| `crates/blitz_art_nouveau_ornament_egui/examples/座標の比べ足場.mjs` | スクリプト | 未(U5a で作る) |
-| `crates/blitz_art_nouveau_ornament_egui/examples/図形の絵足場.py` | スクリプト | 未(U5a で作る) |
+| `crates/blitz_art_nouveau_ornament_egui/examples/座標の比べ足場.rs` と、ビルド専用フォルダーに残る実行ファイル | example | 未(U5a で作った。大佐が絵を見て結果を確かめた後に消す) |
+| `crates/blitz_art_nouveau_ornament_egui/examples/座標の比べ足場.mjs` | スクリプト | 未(U5a で作った。大佐が絵を見て結果を確かめた後に消す) |
+| `crates/blitz_art_nouveau_ornament_egui/examples/図形の絵足場.py` | スクリプト | 未(U5a で作った。大佐が絵を見て結果を確かめた後に消す) |
