@@ -28,10 +28,10 @@ pub mod 切り替えの群の形;
 pub mod 奥のタブの形;
 #[path = "輪郭の形/折りたたみの見出しの形.rs"]
 pub mod 折りたたみの見出しの形;
-#[path = "輪郭の形/選択の欄の形.rs"]
-pub mod 選択の欄の形;
 #[path = "輪郭の形/添える線def.rs"]
 mod 添える線def;
+#[path = "輪郭の形/選択の欄の形.rs"]
+pub mod 選択の欄の形;
 #[path = "輪郭の形/飾りの輪郭def.rs"]
 mod 飾りの輪郭def;
 

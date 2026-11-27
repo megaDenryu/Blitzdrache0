@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::{部品の状態, 部品Kind};
+use super::{部品Kind, 部品の状態};
 use crate::幾何::{ずれ, 矩形};
 use crate::飾りの形::輪郭の形::ダイアログの形::calcダイアログの二重線;
 use crate::飾りの形::輪郭の形::チェックの箱の形::calcチェックの箱の二重線;

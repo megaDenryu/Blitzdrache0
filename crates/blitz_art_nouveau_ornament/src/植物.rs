@@ -5,22 +5,12 @@
 //! 返った姿の列は描く順に並んでおり、茎の姿は `茎の姿::描く` で毎回描き、器官の姿は `局所の絵を描く` で書いた局所の図形に `calc置く変換` を当てて置く。
 //! 参照: `_doc/設計/ミュシャ風の装飾/任務Aの設計.md` の節2と判断3・判断4・判断5。
 
-#[path = "植物/共有される器官の絵def.rs"]
-mod 共有される器官の絵def;
-#[path = "植物/伸びの時間def.rs"]
-mod 伸びの時間def;
-#[path = "植物/姿を集める条件def.rs"]
-mod 姿を集める条件def;
-#[path = "植物/揺れる曲線def.rs"]
-mod 揺れる曲線def;
-#[path = "植物/親の曲線def.rs"]
-mod 親の曲線def;
-#[path = "植物/茎の太さと色def.rs"]
-mod 茎の太さと色def;
-#[path = "植物/茎の配置def.rs"]
-mod 茎の配置def;
 #[path = "植物/付くものdef.rs"]
 mod 付くものdef;
+#[path = "植物/伸びの時間def.rs"]
+mod 伸びの時間def;
+#[path = "植物/共有される器官の絵def.rs"]
+mod 共有される器官の絵def;
 #[path = "植物/割合の点def.rs"]
 mod 割合の点def;
 #[path = "植物/器官の付き方def.rs"]
@@ -43,6 +33,8 @@ mod 場面の定義def;
 mod 場面の揺れdef;
 #[path = "植物/場面の配置errordef.rs"]
 mod 場面の配置errordef;
+#[path = "植物/姿を集める条件def.rs"]
+mod 姿を集める条件def;
 #[path = "植物/子の茎の出し方def.rs"]
 mod 子の茎の出し方def;
 #[path = "植物/子の茎の曲線.rs"]
@@ -53,6 +45,8 @@ mod 後から付ける部品def;
 mod 成長の割合def;
 #[path = "植物/描くものの姿def.rs"]
 mod 描くものの姿def;
+#[path = "植物/揺れる曲線def.rs"]
+mod 揺れる曲線def;
 #[path = "植物/柄の先に器官を付けた茎.rs"]
 mod 柄の先に器官を付けた茎;
 #[path = "植物/根の形def.rs"]
@@ -61,10 +55,16 @@ mod 根の形def;
 mod 根の表def;
 #[path = "植物/茎の名前def.rs"]
 mod 茎の名前def;
+#[path = "植物/茎の太さと色def.rs"]
+mod 茎の太さと色def;
 #[path = "植物/茎の姿def.rs"]
 mod 茎の姿def;
 #[path = "植物/茎の定義def.rs"]
 mod 茎の定義def;
+#[path = "植物/茎の配置def.rs"]
+mod 茎の配置def;
+#[path = "植物/親の曲線def.rs"]
+mod 親の曲線def;
 #[path = "植物/配置した器官def.rs"]
 mod 配置した器官def;
 #[path = "植物/配置した場面def.rs"]
@@ -101,14 +101,14 @@ pub use 配置した場面def::配置した場面;
 pub use 配置の基準def::配置の基準;
 pub use 開きdef::開き;
 
-use 器官の番号def::器官の採番;
-use 根の表def::根の表;
-use 配置した器官def::配置した器官;
-use 配置した茎def::配置した茎;
-use 共有される器官の絵def::共有される器官の絵;
 use 伸びの時間def::伸びの時間;
+use 共有される器官の絵def::共有される器官の絵;
+use 器官の番号def::器官の採番;
 use 姿を集める条件def::姿を集める条件;
 use 揺れる曲線def::揺れる曲線;
-use 親の曲線def::親の曲線;
+use 根の表def::根の表;
 use 茎の太さと色def::茎の太さと色;
 use 茎の配置def::茎の配置;
+use 親の曲線def::親の曲線;
+use 配置した器官def::配置した器官;
+use 配置した茎def::配置した茎;

@@ -20,7 +20,7 @@ mod 高さの区間def;
 
 use blitz_art_nouveau_ornament::幾何::点;
 
-use super::{ぼかしを付けた台形, 四角形, 図形の頂点, 台形に分けた形, 画素の倍率};
+use super::{ぼかしを付けた台形, 台形に分けた形, 四角形, 図形の頂点, 画素の倍率};
 use 塗る台形def::塗る台形;
 use 延ばしている台形def::延ばしている台形List;
 use 横の範囲def::横の範囲;

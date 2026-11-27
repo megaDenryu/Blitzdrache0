@@ -3,7 +3,7 @@
 use blitz_design::M不変Data;
 
 use super::{月桂樹の実, 月桂樹の葉};
-use crate::器官の絵::{左右, 器官の寸法};
+use crate::器官の絵::{器官の寸法, 左右};
 use crate::幾何::{数え上げの番号, 角};
 use crate::植物::{付くもの, 付ける器官, 器官の付き方, 器官の定義, 茎の定義};
 use crate::色::版の色;

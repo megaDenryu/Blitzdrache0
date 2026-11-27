@@ -5,5 +5,5 @@ mod 薔薇の棘def;
 #[path = "薔薇の葉と棘/薔薇の葉def.rs"]
 mod 薔薇の葉def;
 
-pub use 薔薇の棘def::{薔薇の棘, 茎に付く薔薇の棘};
+pub use 薔薇の棘def::{茎に付く薔薇の棘, 薔薇の棘};
 pub use 薔薇の葉def::薔薇の葉;
