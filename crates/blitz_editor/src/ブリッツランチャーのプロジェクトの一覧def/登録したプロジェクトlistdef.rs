@@ -29,9 +29,9 @@ impl 登録したプロジェクトList {
     }
 
     pub(super) fn 新しい順の行(&self) -> Vec<&登録したプロジェクト> {
-        let mut 行: Vec<_> = self.0.iter().collect();
-        行.sort_by_key(|行| std::cmp::Reverse(行.最後に開いた時刻()));
-        行
+        let mut 行list: Vec<_> = self.0.iter().collect();
+        行list.sort_by_key(|行| std::cmp::Reverse(行.最後に開いた時刻()));
+        行list
     }
 
     fn 行の位置(&self, フォルダー: &絶対ディレクトリパス) -> Option<usize> {

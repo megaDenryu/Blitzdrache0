@@ -54,7 +54,7 @@ impl M不変Data for 起動の指定 {}
 impl MValueObject for 起動の指定 {}
 
 // 画面の自動テストの語の次の語を通しの自動テストフォルダーとして読む。語が無いか空ならフォルダーが無く、絶対パスへ直せなければその理由で拒む。
-fn try_通しの自動テストフォルダーを読む(語: Option<String>) -> Result<通しの自動テストフォルダー, 起動の指定のreadError> {
+fn try_parse通しの自動テストフォルダーの引数(語: Option<String>) -> Result<通しの自動テストフォルダー, 起動の指定のreadError> {
     match 語.map(通しの自動テストフォルダー::from起動の引数) {
         None | Some(Err(ルートの生成Error::空である)) => Err(起動の指定のreadError::通しの自動テストフォルダーが無い),
         Some(Err(理由)) => Err(起動の指定のreadError::通しの自動テストフォルダーを作れない(理由)),
@@ -63,7 +63,7 @@ fn try_通しの自動テストフォルダーを読む(語: Option<String>) -> 
 }
 
 // シーンビュー4つのGPU時間の計測の語の次の語を計測フォルダーとして読む。語が無いか空ならフォルダーが無く、絶対パスへ直せなければその理由で拒む。
-fn try_計測フォルダーを読む(語: Option<String>) -> Result<計測フォルダー, 起動の指定のreadError> {
+fn try_parse計測フォルダーの引数(語: Option<String>) -> Result<計測フォルダー, 起動の指定のreadError> {
     match 語.map(計測フォルダー::from起動の引数) {
         None | Some(Err(ルートの生成Error::空である)) => Err(起動の指定のreadError::計測フォルダーが無い),
         Some(Err(理由)) => Err(起動の指定のreadError::計測フォルダーを作れない(理由)),
@@ -85,11 +85,11 @@ impl 起動の指定 {
                 Self::編集する(フォルダー)
             }
             画面の自動テストの語 => {
-                let フォルダー = try_通しの自動テストフォルダーを読む(引数.next())?;
-                let 計画 = 画面の自動テストの計画::from描く回数(try_描く回数を読む(引数.next(), 既定の描く回数)?);
+                let フォルダー = try_parse通しの自動テストフォルダーの引数(引数.next())?;
+                let 計画 = 画面の自動テストの計画::from描く回数(try_parse描く回数の引数(引数.next(), 既定の描く回数)?);
                 Self::画面を自動テストする(計画, フォルダー)
             }
-            シーンビュー4つのGPU時間の計測の語 => Self::シーンビュー4つのGPU時間を計測する(シーンビュー4つのGPU時間の計測の計画::default(), try_計測フォルダーを読む(引数.next())?),
+            シーンビュー4つのGPU時間の計測の語 => Self::シーンビュー4つのGPU時間を計測する(シーンビュー4つのGPU時間の計測の計画::default(), try_parse計測フォルダーの引数(引数.next())?),
             _ => return Err(起動の指定のreadError::知らない引数(語)),
         };
         match 引数.next() {
@@ -120,7 +120,7 @@ impl 起動の指定 {
 }
 
 // 起動の語の後の回数の語を描く回数として読む。回数の語が無ければ既定の描く回数であり、最小より少ない回数は拒む。
-fn try_描く回数を読む(回数の語: Option<String>, 既定: 描く回数) -> Result<描く回数, 起動の指定のreadError> {
+fn try_parse描く回数の引数(回数の語: Option<String>, 既定: 描く回数) -> Result<描く回数, 起動の指定のreadError> {
     let Some(回数の語) = 回数の語 else {
         return Ok(既定);
     };
