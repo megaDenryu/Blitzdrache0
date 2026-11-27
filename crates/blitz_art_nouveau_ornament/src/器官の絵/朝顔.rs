@@ -1,14 +1,14 @@
 //! 朝顔の花と葉の絵と柄の定義。
 
-#[path = "朝顔の花def.rs"]
+#[path = "朝顔/朝顔の花def.rs"]
 mod 朝顔の花def;
-#[path = "朝顔の葉def.rs"]
+#[path = "朝顔/朝顔の葉def.rs"]
 mod 朝顔の葉def;
-#[path = "柄.rs"]
+#[path = "朝顔/柄.rs"]
 mod 柄;
-#[path = "蕾.rs"]
+#[path = "朝顔/蕾.rs"]
 mod 蕾;
-#[path = "開いた花.rs"]
+#[path = "朝顔/開いた花.rs"]
 mod 開いた花;
 
 pub use 朝顔の花def::朝顔の花;

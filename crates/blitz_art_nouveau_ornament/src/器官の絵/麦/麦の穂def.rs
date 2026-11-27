@@ -2,7 +2,7 @@
 
 use blitz_design::M不変Data;
 
-use crate::幾何::{幅と高さ, 点};
+use crate::幾何::点;
 use crate::描く操作の列::描く操作の列;
 use crate::植物::{器官の絵, 基準の長さ, 開き};
 use crate::色::{版の色, 色};

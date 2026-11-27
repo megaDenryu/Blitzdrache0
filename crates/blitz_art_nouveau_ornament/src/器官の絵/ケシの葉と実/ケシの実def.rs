@@ -9,6 +9,8 @@ use crate::色::{版の色, 線形の色の傾き, 色};
 use crate::補間と乱数::補間;
 use std::f64::consts::TAU;
 
+const 実の熟れ色: 色 = 色::from16進(0xb9a46a);
+
 /// ケシの実とは、冠をかぶった壺の形の実の絵のことである。
 #[derive(Debug, Clone)]
 pub struct ケシの実 {

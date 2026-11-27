@@ -8,6 +8,8 @@ use crate::植物::{器官の絵, 基準の長さ, 開き};
 use crate::色::{版の色, 線形の色の傾き, 色};
 use crate::補間と乱数::{行き過ぎの量, 補間};
 
+const 若葉の色: 色 = 色::from16進(0xa6af7c);
+
 /// 月桂樹の葉とは、両端が尖り中央の葉脈から開く葉の絵のことである。
 #[derive(Debug, Clone)]
 pub struct 月桂樹の葉 {

@@ -1,8 +1,8 @@
 //! ケシの葉と実の絵、および茎に付ける葉の定義。
 
-#[path = "ケシの実def.rs"]
+#[path = "ケシの葉と実/ケシの実def.rs"]
 mod ケシの実def;
-#[path = "ケシの葉def.rs"]
+#[path = "ケシの葉と実/ケシの葉def.rs"]
 mod ケシの葉def;
 
 pub use ケシの実def::ケシの実;

@@ -1,10 +1,10 @@
 //! 藤の花と葉の絵、および房の茎の定義。
 
-#[path = "房.rs"]
+#[path = "藤/房.rs"]
 mod 房;
-#[path = "藤の花def.rs"]
+#[path = "藤/藤の花def.rs"]
 mod 藤の花def;
-#[path = "藤の葉def.rs"]
+#[path = "藤/藤の葉def.rs"]
 mod 藤の葉def;
 
 pub use 房::{藤の房, 藤の房の設定};

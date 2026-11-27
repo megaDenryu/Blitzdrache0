@@ -1,10 +1,10 @@
 //! 薔薇の花の絵。
 
-#[path = "蕾.rs"]
+#[path = "薔薇の花/蕾.rs"]
 mod 蕾;
-#[path = "薔薇の花def.rs"]
+#[path = "薔薇の花/薔薇の花def.rs"]
 mod 薔薇の花def;
-#[path = "開いた花.rs"]
+#[path = "薔薇の花/開いた花.rs"]
 mod 開いた花;
 
 pub use 薔薇の花def::薔薇の花;
