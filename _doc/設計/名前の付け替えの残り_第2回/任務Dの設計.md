@@ -51,7 +51,7 @@
 
 ## 読んだもの
 
-- 読んだ: 大佐の定義、`.claude/リポジトリ固有の事情/大佐.md`、命令と作戦の案、一覧の5行、`.claude/規約/作業の型と階級.md`、`~/.claude/規約/チームの決まり.md` の作業の型・階級・起動と報告・仕事の候補の扱い・モデルの選び方・コード健康診断の流れ、`~/.claude/規約/Codexを使うとき.md`、スキル `japanese-rename-flow`・`delegation-prompt-writing`・`diff-review` の該当の節、`.claude/リポジトリ固有の事情/delegation-prompt-writing.md`・`diff-review.md`・`秘書.md`・`キモい日本語チェック修正員.md`、リネーム員の定義、`~/.claude/規約/命名.md` の操作の言葉、非推奨語の一覧の「写し」「版」「段」「束」「焼き」の行、`~/.claude/規約/保存するデータの形式の版.md` の決まり、単位の実績の冒頭、任務Cの見直しの Gemini の結果
+- 読んだ: 大佐の定義、`.claude/リポジトリ固有の事情/大佐.md`、命令と作戦の案、一覧の5行、`.claude/規約/作業の型と階級.md`、`~/.claude/規約/チームの決まり.md` の作業の型・階級・起動と報告・仕事の候補の扱い・モデルの選び方・コード健康診断の流れ、`~/.claude/規約/Codexを使うとき.md`、スキル `japanese-rename-flow`・`delegation-prompt-writing`・`diff-review` の該当する部分、`.claude/リポジトリ固有の事情/delegation-prompt-writing.md`・`diff-review.md`・`秘書.md`・`キモい日本語チェック修正員.md`、リネーム員の定義、`~/.claude/規約/命名.md` の操作の言葉、非推奨語の一覧の「写し」「版」「段」「束」「焼き」の行、`~/.claude/規約/保存するデータの形式の版.md` の決まり、単位の実績の冒頭、任務Cの見直しの Gemini の結果
 - 読まなかった: `~/.claude/規約/作業の進め方.md`・`オーナーとの対話.md`・`文章と語.md`・`コード/設計.md`・`コード/分割とコメント.md`・`architecture-first`・`layer-roles`・教育資料の全文、`.claude/規約/費用とキャッシュ.md`・`検査とコード健康診断.md`・`命名と語彙.md` の全文。名前の付け替えだけの任務で、層と持ち主の判断が無く、兵士への命令の必読はリネーム員の定義と命令の決まりで足りるため
 
 ## 付け替えた名前
