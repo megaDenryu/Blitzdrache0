@@ -12,7 +12,7 @@
 //! 参照: `_doc/設計/性能アーキテクチャ方針.md`「頂点を毎フレーム書き換える描画対象」
 
 use super::頂点の原点からの距離の上限;
-use crate::draw_bundle_id::描画対象の添字;
+use crate::描画束iddef::描画対象の添字;
 use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::描画対象素材def::描画対象素材;
 

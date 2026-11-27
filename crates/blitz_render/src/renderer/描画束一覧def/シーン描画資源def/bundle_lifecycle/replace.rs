@@ -9,7 +9,7 @@
 use super::super::create::束追加材料;
 use super::super::シーン描画資源;
 use super::super::チャンク描画資源def::チャンク描画資源;
-use crate::draw_bundle_id::描画束ID;
+use crate::描画束iddef::描画束ID;
 use crate::error::{シーンの差し替えError, レンダラーError};
 use crate::renderer::描画束一覧def::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::allocator::GPU資源の確保係;

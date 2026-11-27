@@ -8,7 +8,7 @@
 
 use super::チャンク描画資源def::{チャンク描画資源, 対象のディスクリプタ選択};
 use super::描画対象資源def::{可視ID列の出どころ, 描画対象資源};
-use crate::draw_bundle_id::描画束ID;
+use crate::描画束iddef::描画束ID;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{シーンセットレイアウト, ジオメトリセット参照, 描画対象ディスクリプタプール};

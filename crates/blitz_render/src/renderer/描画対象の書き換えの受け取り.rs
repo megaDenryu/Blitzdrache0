@@ -7,7 +7,7 @@
 //! 頂点か重みを渡さなかったフレームは、最後に渡したものを描き続ける。
 
 use super::出どころを名指したレンダラー;
-use crate::draw_bundle_id::描画束の中の対象;
+use crate::描画束iddef::描画束の中の対象;
 use crate::error::レンダラーError;
 use crate::vertex::頂点;
 

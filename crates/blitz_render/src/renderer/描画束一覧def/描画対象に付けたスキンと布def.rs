@@ -18,7 +18,7 @@ mod 描画シーン素材からの作成;
 
 use ash::vk;
 
-use crate::draw_bundle_id::描画束ID;
+use crate::描画束iddef::描画束ID;
 use crate::error::{レンダラーError, 布Error};
 use crate::shader_bundle::シェーダー束;
 use crate::vulkan;

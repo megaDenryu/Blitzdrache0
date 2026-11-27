@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use crate::draw_bundle_id::{描画束ID, 描画束の出どころID};
+use crate::描画束iddef::{描画束ID, 描画束の出どころID};
 
 pub(in crate::renderer) struct 描画束の出どころMap {
     次に開く出どころ: 描画束の出どころID,

@@ -4,7 +4,7 @@
 
 use thiserror::Error;
 
-use crate::draw_bundle_id::{描画束ID, 描画束の出どころID};
+use crate::描画束iddef::{描画束ID, 描画束の出どころID};
 
 /// 描画束の追加を受け付けられないときの失敗。
 ///

@@ -12,7 +12,7 @@ mod 残る線の集まりの出し入れ;
 use super::シーンを描く資源def::シーンを描く資源;
 use super::描画束一覧def::描画束の追加の指定;
 use super::装置と転送環境def::装置と転送環境;
-use crate::draw_bundle_id::{描画束ID, 描画束の出どころID};
+use crate::描画束iddef::{描画束ID, 描画束の出どころID};
 use crate::error::レンダラーError;
 use crate::描画シーン素材def::描画シーン素材;
 use crate::描画束の影の出し方;

@@ -4,7 +4,7 @@
 use super::super::create::チャンク描画資源生成材料;
 use super::super::描画対象資源def;
 use super::{チャンク描画資源, 資源一覧を破棄する, 重みの画像を書き換える資源};
-use crate::draw_bundle_id::描画束ID;
+use crate::描画束iddef::描画束ID;
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::可視id列バッファ::可視ID列バッファ;

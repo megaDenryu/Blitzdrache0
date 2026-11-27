@@ -13,7 +13,7 @@ mod 対象のディスクリプタ選択def;
 mod 重みの画像を書き換える資源def;
 
 use super::描画対象資源def::描画対象資源;
-use crate::draw_bundle_id::{描画束ID, 描画束の中の対象, 描画束の出どころID};
+use crate::描画束iddef::{描画束ID, 描画束の中の対象, 描画束の出どころID};
 use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::描画完了を待ち終えたスロット;

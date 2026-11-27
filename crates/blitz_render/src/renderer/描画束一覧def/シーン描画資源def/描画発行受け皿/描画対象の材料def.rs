@@ -8,7 +8,7 @@ use ash::vk;
 
 use super::描画段階の発行;
 use super::{作業領域更新入力, 描画発行受け皿};
-use crate::draw_bundle_id::{描画対象の添字, 描画束の中の対象};
+use crate::描画束iddef::{描画対象の添字, 描画束の中の対象};
 use crate::error::{フレーム入力不一致Error, レンダラーError};
 use crate::renderer::描画束一覧def::シーン描画資源def::チャンク描画資源def::{チャンク描画資源, 対象のディスクリプタ選択};
 use crate::renderer::描画束一覧def::シーン描画資源def::描画対象資源def::描画対象資源;

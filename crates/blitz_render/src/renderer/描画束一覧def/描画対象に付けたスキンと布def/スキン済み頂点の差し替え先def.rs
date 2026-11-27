@@ -2,7 +2,7 @@
 
 use ash::vk;
 
-use crate::draw_bundle_id::描画束の中の対象;
+use crate::描画束iddef::描画束の中の対象;
 
 #[derive(Clone, Copy)]
 pub(in crate::renderer) struct スキン済み頂点の差し替え先 {

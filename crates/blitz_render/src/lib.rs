@@ -1,7 +1,8 @@
 //! レンダーグラフ + リソースシステム。エンジン中核の型安全層。責務: Vulkan(ash) の unsafe を内部に封じ込め、上位層には安全な型を公開する。注意: 公開APIに ash の型（vk::* やハンドル）を露出してはならない。
 pub mod atmosphere;
 pub mod cascade;
-mod draw_bundle_id;
+#[path = "描画束iddef.rs"]
+mod 描画束iddef;
 mod error;
 mod extent;
 #[path = "gpuの名前def.rs"]
@@ -121,7 +122,7 @@ mod 読み戻し画像def;
 pub mod 遠方環境;
 #[path = "間接照明.rs"]
 pub mod 間接照明;
-pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の出どころID, 描画束の出どころの持ち主, 描画束の影の出し方};
+pub use 描画束iddef::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の出どころID, 描画束の出どころの持ち主, 描画束の影の出し方};
 pub use error::{
     UIテクスチャの一部の書き換えError, ウインドウの描画先Error, レンダラーError, 多段の計算Error, 多段設定の生成Error, 布Error, 描き方の変更Error, 描画束の追加Error, 編集する画像の書き換えError, 視点ごとの描画資源Error, 重みの画像の書き換えError,
     頂点の書き換えError,

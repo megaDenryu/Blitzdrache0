@@ -50,7 +50,7 @@ use super::全視点で共有する描画資源def::全視点で共有する描�
 use super::描画の計測def::CPU区間時計;
 use super::装置と転送環境def::装置と転送環境;
 use super::視点ごとの描画資源格納先def::視点ごとの描画資源格納先;
-use crate::draw_bundle_id::{描画束ID, 描画束の出どころID, 描画束の出どころの持ち主};
+use crate::描画束iddef::{描画束ID, 描画束の出どころID, 描画束の出どころの持ち主};
 use crate::error::レンダラーError;
 use crate::vulkan::frame::{ウインドウに置いた視点の命令を積む材料, 記録の計器};
 use crate::vulkan::gpuの装置::GPUの装置;

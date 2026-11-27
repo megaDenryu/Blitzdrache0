@@ -6,7 +6,7 @@
 //! 受け取った頂点は描画対象のCPU側の控えへ写すだけにし、スロットのバッファへはフェンスを待った後に写す。
 
 use super::シーン描画資源;
-use crate::draw_bundle_id::{描画束の中の対象, 描画束の出どころID};
+use crate::描画束iddef::{描画束の中の対象, 描画束の出どころID};
 use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
 use crate::vulkan::sync::描画完了を待ち終えたスロット;

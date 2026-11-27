@@ -8,7 +8,7 @@
 use ash::vk;
 
 use super::材質資源表;
-use crate::draw_bundle_id::描画束の中の対象;
+use crate::描画束iddef::描画束の中の対象;
 
 /// 毎フレームの転送が書き込む重みの画像1枚。画像とビューは公開中の資源表世代が所有し、その世代の退役まで生きる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

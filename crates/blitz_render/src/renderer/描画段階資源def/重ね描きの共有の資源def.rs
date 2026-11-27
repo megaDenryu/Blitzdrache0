@@ -12,7 +12,7 @@ mod 残る線の集まりmapdef;
 
 use 残る線の集まりmapdef::残る線の集まりMap;
 
-use crate::draw_bundle_id::描画束の出どころID;
+use crate::描画束iddef::描画束の出どころID;
 use crate::error::{レンダラーError, 重ね描きError};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;

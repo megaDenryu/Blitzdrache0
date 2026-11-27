@@ -6,7 +6,7 @@
 
 use super::付けたスキンdef::付けたスキン;
 use super::付けた布def::付けた布;
-use crate::draw_bundle_id::描画束ID;
+use crate::描画束iddef::描画束ID;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
 /// スキンと布のGPU資源の組。既定の値は、スキンも布も持たない組である。

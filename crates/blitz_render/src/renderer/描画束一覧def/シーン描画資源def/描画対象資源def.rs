@@ -50,7 +50,7 @@ mod 毎フレーム書き換える段別ジオメトリdef;
 
 use blitz_math::大域ワールド位置;
 
-use crate::draw_bundle_id::描画束の中の対象;
+use crate::描画束iddef::描画束の中の対象;
 use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
 use crate::vulkan::gpuデバイス::GPUデバイス;

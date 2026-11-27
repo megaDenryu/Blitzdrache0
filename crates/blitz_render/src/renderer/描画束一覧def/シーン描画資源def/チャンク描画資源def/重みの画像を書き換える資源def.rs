@@ -11,7 +11,7 @@ mod 重みの控えと写した更新番号def;
 
 use ash::vk;
 
-use crate::draw_bundle_id::描画対象の添字;
+use crate::描画束iddef::描画対象の添字;
 use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};
 use crate::vulkan::gpuデバイス::GPUデバイス;

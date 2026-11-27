@@ -25,7 +25,7 @@ mod 点光源の影の発行;
 
 use super::{シーン描画資源, 束の可視ID列, 視点の描画命令の作業領域};
 use crate::cascade::距離区分数;
-use crate::draw_bundle_id::{描画対象の添字, 描画束の中の対象};
+use crate::描画束iddef::{描画対象の添字, 描画束の中の対象};
 use crate::error::{フレーム入力不一致Error, レンダラーError};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::シーンセットレイアウト;

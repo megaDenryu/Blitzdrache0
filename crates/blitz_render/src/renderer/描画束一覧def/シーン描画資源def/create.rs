@@ -4,7 +4,7 @@
 
 use super::super::描画束と材質の世代def::描画束と材質の世代;
 use super::シーン描画資源;
-use crate::draw_bundle_id::描画束の出どころID;
+use crate::描画束iddef::描画束の出どころID;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::材質資源表::描画対象別の材質ID;
 use crate::描画シーン素材def::{動く個体の宣言, 描画シーン素材, 重みの画像を書き換える描画対象の宣言, 頂点を書き換える描画対象の宣言};

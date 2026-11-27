@@ -17,7 +17,7 @@ mod 保持テクスチャdef;
 #[path = "registration/保持材質.rs"]
 mod 保持材質;
 
-use crate::draw_bundle_id::{描画束ID, 描画束の中の対象};
+use crate::描画束iddef::{描画束ID, 描画束の中の対象};
 use crate::描画シーン素材def::描画束の材質の材料;
 use crate::編集する画像def::編集する画像の識別子;
 
