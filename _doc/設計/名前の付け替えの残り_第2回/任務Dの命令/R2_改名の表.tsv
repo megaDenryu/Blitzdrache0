@@ -1,0 +1,17 @@
+# 総合レビューで採った直し(操作の言葉 set〜 と「〜か」を外した Gemini の名前を元へ戻す)
+入力が変わったときだけ輪を光線の当たりへ合わせる	set入力が変わったときだけ輪を光線の当たりへ	crates/blitz_editor/
+入力を控えて輪を光線の当たりへ合わせる	set入力を控えて輪を光線の当たりへ	crates/blitz_editor/
+輪を光線の当たりへ合わせる	set輪を光線の当たりへ	crates/blitz_editor/
+輪を当たりへ合わせる	set輪を当たりへ	crates/blitz_editor/
+世代が変わっていたら覚える	世代を覚えて初めてか	crates/blitz_editor/
+# 語の割れ(共有のベイクをやり直す・単独の版)
+from読み戻し要求と焼き直すか	from読み戻し要求と共有のベイクをやり直すか	crates/blitz_render/
+固定の版	固定のバージョン	xtask/
+ベイクし直した	共有のベイクをやり直した	crates/blitz_editor/src/シーンビュー4つのgpu時間の計測def/gpu時間の標本listdef.rs
+版を上げ忘れたまま	バージョンを上げ忘れたまま	crates/blitz_asset_compiler/src/生成台帳def/heading.rs
+# コード健康診断で落ちたもの(基準の表のファイルの同名のメソッドを取り違えた呼び手)
+.try_readバイト列()	.try_読む()	xtask/src/テストツール/往復/描画の出力の基準の表.rs
+# Gemini の見直し(1回目のやり直し)
+to偏差list	to最大正偏差list	crates/blitz_asset_compiler/src/遠景地形/
+# 命名チェック員で採った直し
+try_コピーの束縛の属性を読む	try_readコピーの束縛の属性	xtask/src/conform/

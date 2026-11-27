@@ -1,0 +1,45 @@
+# 行428 と行432 の残り
+to空でない選んだ要素の番号	find空でない選んだ要素の番号	*
+apply要素を使い回して	apply要素を使い回す操作	*
+apply前の結果を使い回して	apply前の結果を使い回す操作	*
+揃えたlist	揃えた操作の層list	crates/blitz_model_editing_core/src/層の積み重ねの形/層の積み重ねdef.rs
+現れた識別子set	既出の識別子set	crates/
+find道具の識別子を名乗るもの	find道具の識別子に合うモード	*
+骨の鍵	骨のキー	crates/blitz_model_editing_core/src/スキンウェイトの形/頂点のスキンウェイトdef.rs,crates/blitz_model_editing_core/src/スキンウェイトの形/変形に使う骨の重みの組listdef.rs
+鍵	キー	crates/blitz_model_editing_core/src/スキンウェイトの形/頂点のスキンウェイトdef.rs,crates/blitz_model_editing_core/src/スキンウェイトの形/変形に使う骨の重みの組listdef.rs
+from範囲の中の実数	from範囲内の実数	*
+try_from組listの和をそろえて	try_from和をそろえる前の骨の重みの組list	*
+姿勢を当てた骨格def	姿勢を当てたモデルの骨格def	crates/
+生かしうる	保持しうる	crates/blitz_model_editing_core/src/モデルの編集ファイル/モデルのファイルの編集def.rs
+検証世界を焼き	検証世界をベイクし	README.md,xtask/
+# 行429
+.try_読む()	.try_readバイト列()	*,!crates/editor_server/src/storage/ファイル保管庫def.rs,!xtask/src/描画の出力の照合/照合係def.rs
+try_読む	try_readバイト列	crates/blitz_file/src/絶対ファイルパスdef.rs
+try_文字列として読む	try_read文字列	*
+`try_読む`	`try_readバイト列`	_doc/設計/エンジンのAPI/blitz_fileのAPI.md,_doc/計画/ユビキタス言語/共通/裁定待ちの語/blitz_file/,_doc/設計/残りのクレートのAPIの説明書とテストの仕分けの実装の設計/仕様の文の候補/blitz_file.md
+# 行232
+calc単精度の写しで画素からタイルの添字	calc画素に対する単精度のタイルの添字	*
+タイルの添字は正本と写しで完全に一致する	タイルの添字は正本と単精度のコピーで完全に一致する	*
+平行投影で写しが選んだ薄切りの区間は余裕込みでその奥行きを含む	平行投影の単精度のコピーで選んだ薄切りの区間は余裕を含めてその奥行きを含む	*
+写しが選んだ薄切りの区間は余裕込みでその奥行きを含む	単精度のコピーで選んだ薄切りの区間は余裕を含めてその奥行きを含む	*
+平行投影で余裕0の写しの区間は正本の直方体と数個の刻みの内で一致する	平行投影で余裕0のコピー側の区間は正本の直方体と丸め誤差数個分の範囲内で一致する	*
+calc写しの区間	calcコピー側の区間	*
+単精度の写し	単精度のコピー	*
+の写しが正本と食い違う	のコピーが正本と食い違う	xtask/src/conform/
+・写し{	・コピー{	xtask/src/conform/
+try_写しの束縛の属性を読む	try_コピーの束縛の属性を読む	xtask/src/conform/
+写し	コピー	crates/blitz_render/src/テストツール/契約/単精度の写し,crates/blitz_render/src/テストツール/契約/平行投影の単精度の写し,xtask/src/conform/シェーダーの定数.rs,xtask/src/conform/見本の立体の整合.rs,xtask/src/conform/シェーダーの束縛.rs
+.写し()	.to偏差list()	crates/blitz_asset_compiler/src/遠景地形/
+fn 写し(	fn to偏差list(	crates/blitz_asset_compiler/src/遠景地形/deviation.rs
+写し	偏差list	crates/blitz_asset_compiler/src/遠景地形/statistics.rs
+出現の割合は密度場の値を下限から上限への線形の写しで返す	出現の割合は密度場の値を下限から上限への線形変換で返す	*
+散布の範囲の写し	散布の範囲の線形変換	*
+組み立て手順への写し取り	組み立て手順への変換器	*
+写し取り	変換器	crates/blitz_assembly/src/ベイ格子def/
+# 行430 (1)
+生成器の版	生成器のバージョン	*
+try_fromカタログの版番号	try_fromカタログのバージョン番号	*
+版番号	バージョン番号	crates/blitz_asset_compiler/src/生成台帳def/生成器の版def.rs,crates/blitz_asset_compiler/src/生成台帳def/生成台帳の本文def/build.rs
+# 行432 の残り(共有のベイクの語の割れ)
+共有のベイクを作り直すか	共有のベイクをやり直すか	*
+ベイクし直したフレーム	共有のベイクをやり直したフレーム	*
