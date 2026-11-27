@@ -4,7 +4,7 @@
 //! 地平線付近に標本を寄せる必要が無いためである。テクセルの中心でなく端から端までを等間隔に割り当てるのは、
 //! 参照する側が高さと太陽角の全域を補間で覆えるようにするためである。
 //! 参照: Sebastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (EGSR 2020)の
-//! `NewMultiScattCS`の画像上の位置導出(`fromSubUvsToUnit`によりテクセル中心が0から1へ引き伸ばされる)。
+//! `NewMultiScattCS`の画像上の位置の導出(`fromSubUvsToUnit`によりテクセル中心が0から1へ引き伸ばされる)。
 //!
 //! 注意: この写像は`shaders/atmosphere_multiscatter.slang`の写しを持つ。ここが正本である。
 
