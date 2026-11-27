@@ -158,7 +158,7 @@
 | U5 | つなぎ: `エディターの画面` に装飾の持ち主を持たせて描き手を当てる(シーンビュー・ゲームビュー・見下ろし図の中身は `None`)・紙とインクのテーマ・揺れを切り替える操作の宣言と層6での受け取り・描き直しの予約・宛先の決まるパネルの外枠を透明にする | 兵士 Sonnet 5.5・medium | 読み12万・書き200行 | U1 | U2・U3・U4 と並列 |
 | U6 | 実機で確かめることの5行・ネイティブ版エディター基盤の画面の構成の約束への装飾の節・画面の装飾の冒頭の説明の直し(大佐が文を決めて渡す) | 兵士Haiku・medium | 読み4万・書き40行 | U2〜U5 の検収 | 統合員と並列 |
 
-U2〜U5 は同じ作業ツリーで並列に書く。触るファイルは重ならない(U2 は任務 A の `blitz_art_nouveau_ornament_egui`、U3 と U4 は `blitz_editor_view/src/ミュシャ風の装飾def.rs` の下で U3a が `ミュシャ風の装飾def.rs`・`ミュシャ風の装飾/` の時計と枠の描き手のファイル、U3b が `ミュシャ風の装飾/部品の装飾の描き手def.rs`(子があれば `部品の装飾の描き手/` の下)、U4 が `ミュシャ風の装飾/植物を置く場面def.rs` と `ミュシャ風の装飾/植物を置く場面/` の下、U5 が既存のファイル)。`ミュシャ風の装飾def.rs` の `mod` の宣言のうち、U4 のファイルの宣言は U4 が `植物を置く場面def.rs` の中に置き、`ミュシャ風の装飾def.rs` に `mod 植物を置く場面def;` と `mod 部品の装飾の描き手def;` の宣言を足すのは U3a である(U3a が `ミュシャ風の装飾def.rs` を作る)。`lib.rs` へ `mod ミュシャ風の装飾def;` を足すのも U3a である。U3b と U4 は自分のファイルの中の子のモジュールの宣言だけを書く。並列のあいだのコンパイルの食い違い(名前・パス・可視性)は、つないだ後の統合員が直す。
+U2〜U5 は同じ作業ツリーで並列に書く。触るファイルは重ならない(U2 は任務 A の `blitz_art_nouveau_ornament_egui`、U3 と U4 は `blitz_editor_view/src/ミュシャ風の装飾def.rs` の下で U3a が `ミュシャ風の装飾def.rs`・`ミュシャ風の装飾def/` の時計と枠の描き手のファイル、U3b が `ミュシャ風の装飾def/部品の装飾の描き手def.rs`(子があれば `部品の装飾の描き手def/` の下)、U4 が `ミュシャ風の装飾def/植物を置く場面def.rs` と `ミュシャ風の装飾def/植物を置く場面def/` の下、U5 が既存のファイル)。`ミュシャ風の装飾def.rs` の `mod` の宣言のうち、U4 のファイルの宣言は U4 が `植物を置く場面def.rs` の中に置き、`ミュシャ風の装飾def.rs` に `mod 植物を置く場面def;` と `mod 部品の装飾の描き手def;` の宣言を足すのは U3a である(U3a が `ミュシャ風の装飾def.rs` を作る)。`lib.rs` へ `mod ミュシャ風の装飾def;` を足すのも U3a である。U3b と U4 は自分のファイルの中の子のモジュールの宣言だけを書く。並列のあいだのコンパイルの食い違い(名前・パス・可視性)は、つないだ後の統合員が直す。
 
 Opus を選ばなかった理由: どの単位も、決まった API をつなぐよくある形の UI のコード・決まった表どおりの写し・決まった形の作り替えであり、境目は大佐がこの節で決めた。Opus を選ぶ描画の核(曲線・三角形分け)は任務 A が済ませた。
 
@@ -286,7 +286,7 @@ Claude-Session: https://claude.ai/code/session_01TcsHgnbj23Ac8NS16TSp1h
 
 ### U3a 装飾の持ち主と枠の装飾の描き手(兵士 Sonnet 5.5・medium)
 
-触ってよいファイル: `C:/devs/Blitzdrache0/crates/blitz_editor_view/src/ミュシャ風の装飾def.rs` と `ミュシャ風の装飾/` の下(U4 の `植物を置く場面def.rs` と `植物を置く場面/`、U3b の `部品の装飾の描き手def.rs` と `部品の装飾の描き手/` を除く)、`lib.rs` への `mod` の宣言1つ、`_doc/計画/ユビキタス言語/` の `blitz_editor_view` の裁定待ちの語のファイル。
+触ってよいファイル: `C:/devs/Blitzdrache0/crates/blitz_editor_view/src/ミュシャ風の装飾def.rs` と `ミュシャ風の装飾def/` の下(U4 の `植物を置く場面def.rs` と `植物を置く場面def/`、U3b の `部品の装飾の描き手def.rs` と `部品の装飾の描き手def/` を除く)、`lib.rs` への `mod` の宣言1つ、`_doc/計画/ユビキタス言語/` の `blitz_editor_view` の裁定待ちの語のファイル。
 
 読むもの(共通のものに加えて): 任務 A の設計書 `C:/devs/Blitzdrache0/_doc/設計/ミュシャ風の装飾/任務Aの設計.md` の節「C が使う入口」の小節「植物」「飾り」「egui の図形」。任務 B の設計書 `C:/devs/Blitzdrache0/_doc/設計/ミュシャ風の装飾/任務Bの設計.md` の節「実装で決まった公開の名前」。SengenEgui の正本 `C:/devs/SengenEgui/docs/他のリポジトリで使う.md` の全文(スキル `sengen-egui` が全文を求める)と、README のうち枠の描き手と部品の描き手の所(`C:/devs/SengenEgui/README.md`)と、`C:/devs/SengenEgui/src/tree/container/docking/枠の描き手def.rs`・`枠を描く材料def.rs`・`枠の寸法def.rs`・`C:/devs/SengenEgui/src/部品の描き手の差し替え/` の公開の型。モックの区画の寸法 `G:/マイドライブ/ArtNouveauFinalMock/styles/画面の区画.css` と色 `styles/色と文字.css`(要る所だけ)。
 
@@ -299,7 +299,7 @@ Claude-Session: https://claude.ai/code/session_01TcsHgnbj23Ac8NS16TSp1h
 
 ### U3b 部品の装飾の描き手(兵士 Sonnet 5.5・medium)
 
-触ってよいファイル: `C:/devs/Blitzdrache0/crates/blitz_editor_view/src/ミュシャ風の装飾/部品の装飾の描き手def.rs` と、要れば `ミュシャ風の装飾/部品の装飾の描き手/` の下。`_doc/計画/ユビキタス言語/` の `blitz_editor_view` の裁定待ちの語のファイル(書く直前に差分が空かを確かめ、行を足すだけにする)。
+触ってよいファイル: `C:/devs/Blitzdrache0/crates/blitz_editor_view/src/ミュシャ風の装飾def/部品の装飾の描き手def.rs` と、要れば `ミュシャ風の装飾def/部品の装飾の描き手def/` の下。`_doc/計画/ユビキタス言語/` の `blitz_editor_view` の裁定待ちの語のファイル(書く直前に差分が空かを確かめ、行を足すだけにする)。
 
 読むもの(共通のものに加えて): 任務 A の設計書の節「C が使う入口」の小節「飾り」と「egui の図形」。任務 B の設計書の節2の「部品の描き手」と節「実装で決まった公開の名前」。SengenEgui の正本 `C:/devs/SengenEgui/docs/他のリポジトリで使う.md` の全文と、`C:/devs/SengenEgui/src/部品の描き手の差し替え/` の公開の型。
 
@@ -310,7 +310,7 @@ Claude-Session: https://claude.ai/code/session_01TcsHgnbj23Ac8NS16TSp1h
 
 ### U4 植物を置く場面(兵士 Sonnet 5.5・medium)
 
-触ってよいファイル: `C:/devs/Blitzdrache0/crates/blitz_editor_view/src/ミュシャ風の装飾/植物を置く場面def.rs` と `ミュシャ風の装飾/植物を置く場面/` の下、`_doc/計画/ユビキタス言語/` の `blitz_editor_view` の裁定待ちの語のファイル(U3 と同じファイルを書くときは、書く直前に差分が空かを確かめ、行を足すだけにする)。
+触ってよいファイル: `C:/devs/Blitzdrache0/crates/blitz_editor_view/src/ミュシャ風の装飾def/植物を置く場面def.rs` と `ミュシャ風の装飾def/植物を置く場面def/` の下、`_doc/計画/ユビキタス言語/` の `blitz_editor_view` の裁定待ちの語のファイル(U3 と同じファイルを書くときは、書く直前に差分が空かを確かめ、行を足すだけにする)。
 
 読むもの(共通のものに加えて): 任務 A の設計書の節「C が使う入口」の小節「植物」と「器官の絵」。任務 A のクレート `C:/devs/Blitzdrache0/crates/blitz_art_nouveau_ornament/src/植物.rs` と `器官の絵.rs` の再公開と、場面で呼ぶ型の作り方。モックの場面 `G:/マイドライブ/ArtNouveauFinalMock/場面/` の `場面_階層の下.js`・`場面_インスペクターの下.js`・`場面_プロジェクトの右下.js`・`場面_フォルダの木の下.js` と、それが呼ぶ定義の関数の既定の値(`G:/マイドライブ/ArtNouveau共有/植物/` の下。要る関数だけ)。区画の形を決めるときは `G:/マイドライブ/ArtNouveauFinalMock/styles/区画の中身.css`。
 
