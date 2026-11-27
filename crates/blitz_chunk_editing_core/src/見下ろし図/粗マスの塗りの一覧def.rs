@@ -22,7 +22,7 @@ use crate::高さ場;
 #[derive(Debug, Clone, PartialEq)]
 pub struct 粗マスの塗りの一覧 {
     一辺: 粗マスの一辺,
-    塗りの並び: Vec<粗マスの塗り>,
+    塗りlist: Vec<粗マスの塗り>,
 }
 
 impl M不変Data for 粗マスの塗りの一覧 {}
@@ -30,12 +30,12 @@ impl MValueObject for 粗マスの塗りの一覧 {}
 
 impl 粗マスの塗りの一覧 {
     /// 同じ粗マスの塗りが2つ無いことを確かめて一覧を作る。
-    pub fn try_new(一辺: 粗マスの一辺, 塗りの並び: Vec<粗マスの塗り>) -> Result<Self, 粗マスの計算Error> {
+    pub fn try_new(一辺: 粗マスの一辺, 塗りlist: Vec<粗マスの塗り>) -> Result<Self, 粗マスの計算Error> {
         let mut 塗った位置 = HashSet::new();
-        if let Some(重なり) = 塗りの並び.iter().map(粗マスの塗り::位置).find(|位置| !塗った位置.insert(*位置)) {
+        if let Some(重なり) = 塗りlist.iter().map(粗マスの塗り::位置).find(|位置| !塗った位置.insert(*位置)) {
             return Err(粗マスの計算Error::同じ粗マスの塗りが2つある { 列: 重なり.列(), 行: 重なり.行() });
         }
-        Ok(Self { 一辺, 塗りの並び })
+        Ok(Self { 一辺, 塗りlist })
     }
 
     /// 粗マスの一辺。
@@ -44,41 +44,41 @@ impl 粗マスの塗りの一覧 {
     }
 
     /// 粗マスの塗りの並び。
-    pub fn 塗りの並び(&self) -> &[粗マスの塗り] {
-        &self.塗りの並び
+    pub fn 塗りlist(&self) -> &[粗マスの塗り] {
+        &self.塗りlist
     }
 
     /// 新しい下書きの塗りの一覧。一辺は升目8つであり、塗りは無い。
     pub fn empty() -> Self {
         Self {
             一辺: 粗マスの一辺::新しい下書きの一辺(),
-            塗りの並び: Vec::new(),
+            塗りlist: Vec::new(),
         }
     }
 
     /// 位置の粗マスの塗り。塗っていなければ無い。
     pub fn 位置の塗り(&self, 位置: 粗マスの位置) -> Option<粗マスの塗り> {
-        self.塗りの並び.iter().find(|塗り| 塗り.位置() == 位置).copied()
+        self.塗りlist.iter().find(|塗り| 塗り.位置() == 位置).copied()
     }
 
     // 一辺と塗りの並びを重ねた一覧を返す。
-    pub(crate) fn 塗りを重ねた一覧(self, 一辺: 粗マスの一辺, 重ねる並び: &[粗マスの塗り]) -> Self {
-        let mut 並び = if 一辺 == self.一辺 { self.塗りの並び } else { Vec::new() };
-        for 塗り in 重ねる並び {
-            並び.retain(|既にある| 既にある.位置() != 塗り.位置());
+    pub(crate) fn 塗りを重ねた一覧(self, 一辺: 粗マスの一辺, 重ねる塗りlist: &[粗マスの塗り]) -> Self {
+        let mut 塗りlist = if 一辺 == self.一辺 { self.塗りlist } else { Vec::new() };
+        for 塗り in 重ねる塗りlist {
+            塗りlist.retain(|既にある| 既にある.位置() != 塗り.位置());
             if 塗り.高さ().is_some() || 塗り.層().is_some() {
-                並び.push(*塗り);
+                塗りlist.push(*塗り);
             }
         }
-        並び.sort_by_key(|塗り| (塗り.位置().行(), 塗り.位置().列()));
-        Self { 一辺, 塗りの並び: 並び }
+        塗りlist.sort_by_key(|塗り| (塗り.位置().行(), 塗り.位置().列()));
+        Self { 一辺, 塗りlist }
     }
 
     /// 全ての粗マスについて、升内の高さの平均と、重みの平均が最も大きい層を塗りにした一覧を導く。
     pub fn try_from高さ場(一辺: 粗マスの一辺, 高さ場: &高さ場, 重み: &地表材質の重み) -> Result<Self, 粗マスの計算Error> {
         let 分割 = try_寸法を確かめて分割する(一辺, 高さ場, 重み)?;
-        let 塗りの並び = 分割
-            .粗マスの位置の並び()
+        let 塗りlist = 分割
+            .粗マスの位置list()
             .into_iter()
             .zip(分割.calc升内平均(高さ場, 重み))
             .map(|(位置, 平均)| match 粗マスの塗り::try_new(位置, Some(平均.単精度の高さ()), Some(平均.重み().最も重い層())) {
@@ -86,13 +86,13 @@ impl 粗マスの塗りの一覧 {
                 Err(失敗) => panic!("有限の高さの平均は粗マスの塗りになるという不変条件が破られた: {失敗}"),
             })
             .collect();
-        Ok(Self { 一辺, 塗りの並び })
+        Ok(Self { 一辺, 塗りlist })
     }
 
     /// 粗マスの中心を制御点にした双線形の補間で、外周を除く格子点の高さと重みを作り直す。周りの4つの粗マスがどれも塗られていない格子点は変えない。重みは補間の後に合計255へ正規化する。
     pub fn try_地形を生成する(&self, 高さ場: &高さ場, 重み: &地表材質の重み) -> Result<粗マスから生成した地形, 粗マスの計算Error> {
         let 分割 = try_寸法を確かめて分割する(self.一辺, 高さ場, 重み)?;
-        let 制御点 = 粗マスの制御点List::try_from塗りと升内平均(分割, &self.塗りの並び, 分割.calc升内平均(高さ場, 重み))?;
+        let 制御点 = 粗マスの制御点List::try_from塗りと升内平均(分割, &self.塗りlist, 分割.calc升内平均(高さ場, 重み))?;
         Ok(制御点.地形を補間して作る(高さ場, 重み))
     }
 }

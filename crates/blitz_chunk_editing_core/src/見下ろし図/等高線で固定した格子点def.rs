@@ -31,7 +31,7 @@ impl MValueObject for 固定した高さ {}
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 等高線で固定した格子点 {
     寸法: 高さ場の格子の寸法,
-    固定の並び: Vec<Option<固定した高さ>>,
+    固定した高さlist: Vec<Option<固定した高さ>>,
 }
 
 impl M不変Data for 等高線で固定した格子点 {}
@@ -40,9 +40,9 @@ impl MValueObject for 等高線で固定した格子点 {}
 impl 等高線で固定した格子点 {
     pub(crate) fn try_from等高線の並び(等高線の並び: &[等高線], 寸法: 高さ場の格子の寸法) -> Result<Self, 等高線からの高さ場の生成Error> {
         let 一辺 = usize::from(寸法.一辺の格子点の数());
-        let mut 固定の並び: Vec<Option<固定した高さ>> = vec![None; 寸法.格子点の総数()];
+        let mut 固定した高さlist: Vec<Option<固定した高さ>> = vec![None; 寸法.格子点の総数()];
         for (等高線の番号, 線) in 等高線の並び.iter().enumerate() {
-            for 位置 in 線.拘束を標本する位置の並び(寸法.倍精度の格子間隔() / 2.0) {
+            for 位置 in 線.拘束を標本する位置list(寸法.倍精度の格子間隔() / 2.0) {
                 let 最寄りの添字 = |長さ: f64| {
                     calc切り捨てた整数(ブラウザ版と同じ四捨五入((長さ + 寸法.倍精度の一辺の半分の長さ()) / 寸法.倍精度の格子間隔()))
                         .and_then(|整数| u16::try_from(整数).ok())
@@ -52,7 +52,7 @@ impl 等高線で固定した格子点 {
                     continue;
                 };
                 let 番号 = usize::from(南の添字) * 一辺 + usize::from(東の添字);
-                if let Some(先) = 固定の並び[番号]
+                if let Some(先) = 固定した高さlist[番号]
                     && 先.等高線の番号 != 等高線の番号
                     && (f64::from(先.高さ.値()) - f64::from(線.高さ().値())).abs() > 高さの一致とみなす差
                 {
@@ -65,29 +65,29 @@ impl 等高線で固定した格子点 {
                         後の高さ: 線.高さ(),
                     });
                 }
-                固定の並び[番号] = Some(固定した高さ { 等高線の番号, 高さ: 線.高さ() });
+                固定した高さlist[番号] = Some(固定した高さ { 等高線の番号, 高さ: 線.高さ() });
             }
         }
-        Ok(Self { 寸法, 固定の並び })
+        Ok(Self { 寸法, 固定した高さlist })
     }
 
     // 内側の固定した格子点へ等高線の高さを書き、固定していない内側の格子点を上下左右の平均へ近づける。1反復の最大の変化が0.001メートル未満で止め、反復の上限(格子点の総数の10倍)に達したら未収束のまま返す。
-    pub(crate) fn 固定していない格子点を解いた高さの並び(&self, 現在の高さの並び: &[メートル]) -> Vec<メートル> {
+    pub(crate) fn 固定していない格子点を解いた高さlist(&self, 現在の高さlist: &[メートル]) -> Vec<メートル> {
         let 一辺 = usize::from(self.寸法.一辺の格子点の数());
         let 内側 = |番号: usize| (1..一辺 - 1).contains(&(番号 % 一辺)) && (1..一辺 - 1).contains(&(番号 / 一辺));
-        let mut 高さの並び: Vec<f32> = 現在の高さの並び
+        let mut 高さlist: Vec<f32> = 現在の高さlist
             .iter()
-            .zip(&self.固定の並び)
+            .zip(&self.固定した高さlist)
             .enumerate()
             .map(|(番号, (高さ, 固定))| (*固定).filter(|_| 内側(番号)).map_or(*高さ, |固定| 固定.高さ).値())
             .collect();
-        let 解く番号: Vec<usize> = (0..高さの並び.len()).filter(|番号| 内側(*番号) && self.固定の並び[*番号].is_none()).collect();
+        let 解く番号: Vec<usize> = (0..高さlist.len()).filter(|番号| 内側(*番号) && self.固定した高さlist[*番号].is_none()).collect();
         for _ in 0..self.寸法.格子点の総数() * 反復の上限の格子点の総数に対する倍率 {
             let mut 最大の変化 = 0.0_f64;
             for 番号 in 解く番号.iter().copied() {
-                let 平均 = (f64::from(高さの並び[番号 - 1]) + f64::from(高さの並び[番号 + 1]) + f64::from(高さの並び[番号 - 一辺]) + f64::from(高さの並び[番号 + 一辺])) / 4.0;
-                最大の変化 = 最大の変化.max((平均 - f64::from(高さの並び[番号])).abs());
-                高さの並び[番号] = match try_to単精度の無次元量(平均) {
+                let 平均 = (f64::from(高さlist[番号 - 1]) + f64::from(高さlist[番号 + 1]) + f64::from(高さlist[番号 - 一辺]) + f64::from(高さlist[番号 + 一辺])) / 4.0;
+                最大の変化 = 最大の変化.max((平均 - f64::from(高さlist[番号])).abs());
+                高さlist[番号] = match try_to単精度の無次元量(平均) {
                     Ok(狭めた) => 狭めた,
                     Err(失敗) => panic!("有限の高さの平均は単精度に収まるという不変条件が破られた: {失敗}"),
                 };
@@ -96,6 +96,6 @@ impl 等高線で固定した格子点 {
                 break;
             }
         }
-        高さの並び.into_iter().map(メートル::new).collect()
+        高さlist.into_iter().map(メートル::new).collect()
     }
 }

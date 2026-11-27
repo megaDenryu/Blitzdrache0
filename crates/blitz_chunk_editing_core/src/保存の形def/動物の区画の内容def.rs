@@ -19,13 +19,13 @@ pub(super) fn try_parse動物の区画の内容(内容: &[u8]) -> Result<世界�
     let 件数 = 読み進め.try_parse件数の4バイト()?;
     let 配置list = (0..件数).map(|動物の番号| try_parse動物1匹のバイト列(&mut 読み進め, 動物の番号)).collect::<Result<Vec<_>, _>>()?;
     読み進め.check読み終えたこと()?;
-    世界の動物::try_from配置の並び(配置list).map_err(|理由| 読めない(動物の区画のreadError::値が不正(理由)))
+    世界の動物::try_from配置list(配置list).map_err(|理由| 読めない(動物の区画のreadError::値が不正(理由)))
 }
 
 // 世界の動物を、動物の区画の内容のバイト列にする。
 pub(super) fn 動物の区画の内容(動物: &世界の動物) -> Vec<u8> {
-    let mut バイト列 = 件数の4バイト(動物.配置の並び().len()).to_vec();
-    for 配置 in 動物.配置の並び() {
+    let mut バイト列 = 件数の4バイト(動物.配置list().len()).to_vec();
+    for 配置 in 動物.配置list() {
         バイト列.extend(文字列のバイト列(配置.識別子().表記()));
         バイト列.extend(文字列のバイト列(配置.定義の識別子().表記()));
         let transform = 配置.transform();

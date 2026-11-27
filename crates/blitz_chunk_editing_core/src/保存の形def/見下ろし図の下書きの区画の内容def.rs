@@ -29,8 +29,8 @@ pub(super) fn 下書きの区画の内容(範囲: &チャンクの格子点の�
             バイト列.extend(頂点.南へ測った長さ().値().to_le_bytes());
         }
     }
-    バイト列.extend(件数の4バイト(塗りの一覧.塗りの並び().len()));
-    for 塗り in 塗りの一覧.塗りの並び() {
+    バイト列.extend(件数の4バイト(塗りの一覧.塗りlist().len()));
+    for 塗り in 塗りの一覧.塗りlist() {
         バイト列.extend(塗り.位置().列().to_le_bytes());
         バイト列.extend(塗り.位置().行().to_le_bytes());
         バイト列.push(u8::from(塗り.高さ().is_some()));

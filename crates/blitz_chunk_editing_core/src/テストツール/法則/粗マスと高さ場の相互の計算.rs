@@ -4,7 +4,7 @@
 
 use blitz_math::{try_to単精度の無次元量, メートル};
 
-use super::super::ブラウザ版との照合test準備::{calc重みの並びの照合の値, calc高さの並びの照合の値};
+use super::super::ブラウザ版との照合test準備::{calc重みlistの照合の値, calc高さlistの照合の値};
 use super::super::材質と見下ろし図と道路のtest準備::塗り;
 use super::見下ろし図test準備::式で並べた高さ場;
 use crate::地表材質::{地表材質の層, 地表材質の重み, 材質の押し当て, 筆の流量};
@@ -31,8 +31,8 @@ fn 粗マスから生成した地形はブラウザ版と同じである() {
     )
     .unwrap();
     let 生成した = 一覧.try_地形を生成する(&高さ場, &重み).unwrap();
-    assert_eq!(calc高さの並びの照合の値(生成した.高さ場().高さlist()), 0x95c9_21c5_51d2_0c93);
-    assert_eq!(calc重みの並びの照合の値(生成した.地表材質の重み()), 0x6f14_1489_a43c_6b26);
+    assert_eq!(calc高さlistの照合の値(生成した.高さ場().高さlist()), 0x95c9_21c5_51d2_0c93);
+    assert_eq!(calc重みlistの照合の値(生成した.地表材質の重み()), 0x6f14_1489_a43c_6b26);
 }
 
 #[test]
@@ -58,8 +58,8 @@ fn 高さ場から導いた粗マスの塗りはブラウザ版と同じであ�
         1.4845678806304932,
         1.5,
     ];
-    assert_eq!(一覧.塗りの並び().len(), 16);
-    for (番号, 塗り) in 一覧.塗りの並び().iter().enumerate() {
+    assert_eq!(一覧.塗りlist().len(), 16);
+    for (番号, 塗り) in 一覧.塗りlist().iter().enumerate() {
         assert_eq!([塗り.位置().列(), 塗り.位置().行()], [u16::try_from(番号 % 4).unwrap(), u16::try_from(番号 / 4).unwrap()]);
         assert_eq!(塗り.高さ(), Some(メートル::new(try_to単精度の無次元量(期待の高さ[番号]).unwrap())), "粗マス{番号}の高さ");
         assert_eq!(塗り.層(), Some(if 番号 == 6 { 地表材質の層::砂 } else { 地表材質の層::草 }), "粗マス{番号}の層");

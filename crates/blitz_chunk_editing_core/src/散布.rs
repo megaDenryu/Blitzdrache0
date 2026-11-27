@@ -6,8 +6,8 @@
 mod 世界の散布の設定def;
 #[path = "散布/散布commanddef.rs"]
 mod 散布commanddef;
-#[path = "散布/散布の個体の並びdef.rs"]
-mod 散布の個体の並びdef;
+#[path = "散布/散布の個体listdef.rs"]
+mod 散布の個体listdef;
 #[path = "散布/散布の個体の求め直し方def.rs"]
 mod 散布の個体の求め直し方def;
 #[path = "散布/散布の前の設定def.rs"]
@@ -19,7 +19,7 @@ mod 確かめた散布のコマンドdef;
 
 pub use 世界の散布の設定def::世界の散布の設定;
 pub use 散布commanddef::散布Command;
-pub use 散布の個体の並びdef::散布の個体List;
+pub use 散布の個体listdef::散布の個体List;
 pub use 散布の個体の求め直し方def::散布の個体の求め直し方;
 pub use 散布の前の設定def::散布の前の設定;
 pub use 散布の確認errordef::散布の確認Error;

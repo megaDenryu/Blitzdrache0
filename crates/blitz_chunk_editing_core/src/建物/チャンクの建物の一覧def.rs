@@ -14,16 +14,16 @@ impl MValueObject for チャンクの建物List {}
 
 impl チャンクの建物List {
     /// 配置の並びの識別子が重複しないことを確かめて作る。保存の形から読むときに使う。
-    pub fn try_from配置の並び(並び: Vec<建物の配置>) -> Result<Self, 建物の確認Error> {
-        let 重複がある = 並び.iter().enumerate().any(|(添字, 配置)| 並び[..添字].iter().any(|前| 前.識別子() == 配置.識別子()));
+    pub fn try_from配置list(配置list: Vec<建物の配置>) -> Result<Self, 建物の確認Error> {
+        let 重複がある = 配置list.iter().enumerate().any(|(添字, 配置)| 配置list[..添字].iter().any(|前| 前.識別子() == 配置.識別子()));
         if 重複がある {
             return Err(建物の確認Error::同じ識別子の建物がすでにある);
         }
-        Ok(Self(並び))
+        Ok(Self(配置list))
     }
 
     /// 置いた順の配置の並び。
-    pub fn 配置の並び(&self) -> &[建物の配置] {
+    pub fn 配置list(&self) -> &[建物の配置] {
         &self.0
     }
 
@@ -34,33 +34,33 @@ impl チャンクの建物List {
 
     // 配置を末尾へ足した一覧。前提: 同じ識別子の建物は無い(コマンドの確かめが確かめる)。
     pub(crate) fn 配置を足した一覧(self, 配置: 建物の配置) -> Self {
-        let mut 並び = self.0;
-        並び.push(配置);
-        Self(並び)
+        let mut 配置list = self.0;
+        配置list.push(配置);
+        Self(配置list)
     }
 
     // 識別子の配置を、配置から求めた配置へ置き換えた一覧と、置き換える前の配置。前提: 識別子の建物がある。
     pub(crate) fn with配置(self, 識別子: &建物の識別子, 置き換え: impl FnOnce(建物の配置) -> 建物の配置) -> (Self, 建物の配置) {
         let 添字 = self.識別子の添字(識別子);
-        let mut 並び = self.0;
-        let 前 = 並び[添字].clone();
-        並び[添字] = 置き換え(前.clone());
-        (Self(並び), 前)
+        let mut 配置list = self.0;
+        let 前 = 配置list[添字].clone();
+        配置list[添字] = 置き換え(前.clone());
+        (Self(配置list), 前)
     }
 
     // 識別子の配置を取り除いた一覧と、取り除いた配置と、その並びの中の添字。前提: 識別子の建物がある。
     pub(crate) fn 配置を取り除いた一覧(self, 識別子: &建物の識別子) -> (Self, 建物の配置, usize) {
         let 添字 = self.識別子の添字(識別子);
-        let mut 並び = self.0;
-        let 取り除いた = 並び.remove(添字);
-        (Self(並び), 取り除いた, 添字)
+        let mut 配置list = self.0;
+        let 取り除いた = 配置list.remove(添字);
+        (Self(配置list), 取り除いた, 添字)
     }
 
     // 取り除いた配置を、取り除く前の並びの添字へ戻した一覧。削除の取り消しに使う。
     pub(crate) fn 添字へ配置を戻した一覧(self, 添字: usize, 配置: 建物の配置) -> Self {
-        let mut 並び = self.0;
-        並び.insert(添字.min(並び.len()), 配置);
-        Self(並び)
+        let mut 配置list = self.0;
+        配置list.insert(添字.min(配置list.len()), 配置);
+        Self(配置list)
     }
 
     fn 識別子の添字(&self, 識別子: &建物の識別子) -> usize {

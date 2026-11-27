@@ -26,9 +26,9 @@ fn 高さの区画() -> Vec<u8> {
     区画(1, 1, &[1.0f32, 2.0, 3.0, 4.0].iter().flat_map(|高さ| 高さ.to_le_bytes()).collect::<Vec<_>>())
 }
 
-fn 区画を並べた内容(区画の並び: &[Vec<u8>]) -> Vec<u8> {
+fn 区画を並べた内容(区画list: &[Vec<u8>]) -> Vec<u8> {
     let mut バイト列 = 区画割りまでのバイト列();
-    for 区画 in 区画の並び {
+    for 区画 in 区画list {
         バイト列.extend(区画);
     }
     バイト列

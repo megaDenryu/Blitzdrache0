@@ -30,8 +30,8 @@ pub(super) fn 建物1件の建物の区画を作る(座標: チャンク座標, 
     区画
 }
 
-pub(super) fn 建物の無いファイルへ区画を足したバイト列(区画の並び: &[Vec<u8>]) -> Vec<u8> {
+pub(super) fn 建物の無いファイルへ区画を足したバイト列(区画list: &[Vec<u8>]) -> Vec<u8> {
     let mut バイト列 = 保存の形の書き出し::to保存の形のバイト列(&世界のファイル::default());
-    バイト列.extend(区画の並び.concat());
+    バイト列.extend(区画list.concat());
     バイト列
 }

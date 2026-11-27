@@ -34,7 +34,7 @@ pub trait 配置情報格納先<'ファイル>: Sized {
     fn from世界のファイル(ファイル: &'ファイル 世界のファイル) -> Self;
 
     /// この種類の配置情報の並び。
-    fn 配置情報の並び(&self) -> Vec<Self::配置情報>;
+    fn 配置情報list(&self) -> Vec<Self::配置情報>;
 
     /// 識別子が指す配置情報。無ければ無い。
     fn find配置情報(&self, 識別子: &Self::識別子) -> Option<Self::配置情報>;

@@ -79,16 +79,16 @@ impl 動物1匹の区画の内容 {
 }
 
 // 動物の並びを、件数(u32)の後に並べた動物の区画の内容にする。
-pub(super) fn 動物の区画の内容を作る(動物の並び: &[動物1匹の区画の内容]) -> Vec<u8> {
-    let mut 内容 = u32::try_from(動物の並び.len()).unwrap().to_le_bytes().to_vec();
-    動物の並び.iter().for_each(|動物| 内容.extend(動物.toバイト列()));
+pub(super) fn 動物の区画の内容を作る(動物list: &[動物1匹の区画の内容]) -> Vec<u8> {
+    let mut 内容 = u32::try_from(動物list.len()).unwrap().to_le_bytes().to_vec();
+    動物list.iter().for_each(|動物| 内容.extend(動物.toバイト列()));
     内容
 }
 
 // 動物の区画(種類8・内容のバージョン(0, 1))を、内容の並びの数だけ、動物のいないファイルの保存の内容の後ろへ足したバイト列を読む。
-pub(super) fn 動物の区画を足して読む(内容の並び: &[&[u8]]) -> Result<世界のファイル, 世界のファイルのreadError> {
+pub(super) fn 動物の区画を足して読む(内容list: &[&[u8]]) -> Result<世界のファイル, 世界のファイルのreadError> {
     let mut バイト列 = 平らなファイル().to保存の内容().バイト列().to_vec();
-    for 内容 in 内容の並び {
+    for 内容 in 内容list {
         バイト列.extend(8_u16.to_le_bytes());
         バイト列.extend(1_u16.to_le_bytes());
         バイト列.extend(u32::try_from(内容.len()).unwrap().to_le_bytes());

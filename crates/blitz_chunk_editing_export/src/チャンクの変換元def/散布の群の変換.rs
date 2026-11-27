@@ -27,7 +27,7 @@ impl チャンクの変換元<'_> {
         }
         let mut 識別子set = HashSet::new();
         let mut 個体list = Vec::new();
-        for 位置 in 位置の一覧.位置の並び() {
+        for 位置 in 位置の一覧.位置list() {
             let (識別子, 個体) = self.try_to識別子と散布の個体(*位置)?;
             if !識別子set.insert(識別子.clone()) {
                 return Err(チャンクの変換Error::散布の個体の識別子が重なった { 識別子 });

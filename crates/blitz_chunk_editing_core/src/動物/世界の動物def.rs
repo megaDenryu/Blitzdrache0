@@ -17,16 +17,16 @@ impl MValueObject for 世界の動物 {}
 
 impl 世界の動物 {
     /// 配置の並びの識別子が重複しないことを確かめて作る。保存の形から読むときに使う。
-    pub fn try_from配置の並び(並び: Vec<動物の配置>) -> Result<Self, 動物の確認Error> {
-        let 重複がある = 並び.iter().enumerate().any(|(添字, 配置)| 並び[..添字].iter().any(|前| 前.識別子() == 配置.識別子()));
+    pub fn try_from配置list(配置list: Vec<動物の配置>) -> Result<Self, 動物の確認Error> {
+        let 重複がある = 配置list.iter().enumerate().any(|(添字, 配置)| 配置list[..添字].iter().any(|前| 前.識別子() == 配置.識別子()));
         if 重複がある {
             return Err(動物の確認Error::同じ識別子の動物がすでにある);
         }
-        Ok(Self(並び))
+        Ok(Self(配置list))
     }
 
     /// 置いた順の配置の並び。
-    pub fn 配置の並び(&self) -> &[動物の配置] {
+    pub fn 配置list(&self) -> &[動物の配置] {
         &self.0
     }
 
@@ -62,37 +62,37 @@ impl 世界の動物 {
 
     // 並びの末尾へ配置を足した値。前提: 同じ識別子の動物は無い(コマンドの確かめが確かめる)。
     pub(crate) fn with末尾へ足した配置(self, 配置: 動物の配置) -> Self {
-        let mut 並び = self.0;
-        並び.push(配置);
-        Self(並び)
+        let mut 配置list = self.0;
+        配置list.push(配置);
+        Self(配置list)
     }
 
     // 識別子の配置を書き換えた値と、書き換える前の配置。前提: 識別子の動物がある。
     pub(crate) fn 配置を書き換えた値と前の配置(self, 識別子: &動物の識別子, 書き換え: impl FnOnce(動物の配置) -> 動物の配置) -> (Self, 動物の配置) {
-        let mut 並び = self.0;
-        let 添字 = 添字を探す(&並び, 識別子);
-        let 前の配置 = 並び[添字].clone();
-        並び[添字] = 書き換え(前の配置.clone());
-        (Self(並び), 前の配置)
+        let mut 配置list = self.0;
+        let 添字 = 添字を探す(&配置list, 識別子);
+        let 前の配置 = 配置list[添字].clone();
+        配置list[添字] = 書き換え(前の配置.clone());
+        (Self(配置list), 前の配置)
     }
 
     // 識別子の配置を取り除いた値と、取り除いた配置と、その並びの中の添字。前提: 識別子の動物がある。
     pub(crate) fn 配置を取り除いた値と取り除いた配置と添字(self, 識別子: &動物の識別子) -> (Self, 動物の配置, usize) {
-        let mut 並び = self.0;
-        let 添字 = 添字を探す(&並び, 識別子);
-        let 配置 = 並び.remove(添字);
-        (Self(並び), 配置, 添字)
+        let mut 配置list = self.0;
+        let 添字 = 添字を探す(&配置list, 識別子);
+        let 配置 = 配置list.remove(添字);
+        (Self(配置list), 配置, 添字)
     }
 
     // 並びの添字の位置へ配置を戻した値。前提: 添字は取り除いたときの添字であり、並びの長さ以下である。
     pub(crate) fn with添字へ戻した配置(self, 添字: usize, 配置: 動物の配置) -> Self {
-        let mut 並び = self.0;
-        並び.insert(添字, 配置);
-        Self(並び)
+        let mut 配置list = self.0;
+        配置list.insert(添字, 配置);
+        Self(配置list)
     }
 }
 
 // 並びの中の識別子の配置の添字。
-fn 添字を探す(並び: &[動物の配置], 識別子: &動物の識別子) -> usize {
-    並び.iter().position(|配置| 配置.識別子() == 識別子).unwrap_or_else(|| panic!("名指した動物が世界にあることを確かめが確かめたという前提が破られた"))
+fn 添字を探す(配置list: &[動物の配置], 識別子: &動物の識別子) -> usize {
+    配置list.iter().position(|配置| 配置.識別子() == 識別子).unwrap_or_else(|| panic!("名指した動物が世界にあることを確かめが確かめたという前提が破られた"))
 }
