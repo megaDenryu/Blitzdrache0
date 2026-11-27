@@ -125,6 +125,6 @@ impl 等高線のドラッグ {
 
 // 線の、名指した番号の頂点だけを置き換えた線。置き換えた線が作れなければ元の線である。
 fn with頂点(線: &等高線, 番号: &[usize], 置き換え: impl Fn(チャンク中心から測った水平の位置) -> チャンク中心から測った水平の位置) -> 等高線 {
-    let 頂点の並び = 線.頂点の並び().iter().enumerate().map(|(位置, 頂点)| if 番号.contains(&位置) { 置き換え(*頂点) } else { *頂点 }).collect();
+    let 頂点の並び = 線.頂点list().iter().enumerate().map(|(位置, 頂点)| if 番号.contains(&位置) { 置き換え(*頂点) } else { *頂点 }).collect();
     等高線::try_new(線.高さ(), 頂点の並び, 線.形()).unwrap_or_else(|_| 線.clone())
 }

@@ -27,7 +27,7 @@ struct 固定した高さ {
 impl M不変Data for 固定した高さ {}
 impl MValueObject for 固定した高さ {}
 
-// 等高線で固定した格子点とは、格子点ごとに、固定した等高線の高さを持つか持たないかの並びのことである。
+// 等高線で固定した格子点とは、格子点ごとに、固定した等高線の高さを持つか持たないかの配列のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 等高線で固定した格子点 {
     寸法: 高さ場の格子の寸法,
@@ -38,10 +38,10 @@ impl M不変Data for 等高線で固定した格子点 {}
 impl MValueObject for 等高線で固定した格子点 {}
 
 impl 等高線で固定した格子点 {
-    pub(crate) fn try_from等高線の並び(等高線の並び: &[等高線], 寸法: 高さ場の格子の寸法) -> Result<Self, 等高線からの高さ場の生成Error> {
+    pub(crate) fn try_from等高線list(等高線list: &[等高線], 寸法: 高さ場の格子の寸法) -> Result<Self, 等高線からの高さ場の生成Error> {
         let 一辺 = usize::from(寸法.一辺の格子点の数());
         let mut 固定した高さlist: Vec<Option<固定した高さ>> = vec![None; 寸法.格子点の総数()];
-        for (等高線の番号, 線) in 等高線の並び.iter().enumerate() {
+        for (等高線の番号, 線) in 等高線list.iter().enumerate() {
             for 位置 in 線.拘束を標本する位置list(寸法.倍精度の格子間隔() / 2.0) {
                 let 最寄りの添字 = |長さ: f64| {
                     calc切り捨てた整数(ブラウザ版と同じ四捨五入((長さ + 寸法.倍精度の一辺の半分の長さ()) / 寸法.倍精度の格子間隔()))

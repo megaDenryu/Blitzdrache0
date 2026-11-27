@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{建物の確認Error, 建物の識別子, 建物の配置};
 
-/// チャンクの建物の一覧とは、1つのチャンクに置いた建物の配置の、識別子が重複しない並びのことである。
+/// チャンクの建物の一覧とは、1つのチャンクに置いた建物の配置の、識別子が重複しない集まりのことである。
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct チャンクの建物List(Vec<建物の配置>);
 

@@ -37,7 +37,7 @@ impl 範囲の格子点の位置 {
     }
 
     // 範囲の中の番号を、0から格子点の数まで順に並べる。
-    pub(crate) fn 番号の並び(&self) -> impl Iterator<Item = u32> {
+    pub(crate) fn iter番号(&self) -> impl Iterator<Item = u32> {
         0..self.一辺の格子点の数 * self.一辺の格子点の数
     }
 }

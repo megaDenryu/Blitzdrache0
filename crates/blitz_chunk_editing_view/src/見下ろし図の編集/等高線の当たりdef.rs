@@ -48,8 +48,8 @@ impl 等高線の当たり {
     fn find頂点(一覧: &等高線List, 点: 図の点, 半径: 図の上の距離) -> Option<Self> {
         let mut 最も近い = None;
         let mut 最も近い距離 = 半径;
-        for (線の位置, 線) in 一覧.等高線の並び().iter().enumerate() {
-            for (頂点の番号, 頂点) in 線.頂点の並び().iter().enumerate() {
+        for (線の位置, 線) in 一覧.等高線list().iter().enumerate() {
+            for (頂点の番号, 頂点) in 線.頂点list().iter().enumerate() {
                 let 距離 = 図の上の距離::from二点(点, to図の点(*頂点));
                 if 距離 <= 最も近い距離 {
                     最も近い距離 = 距離;
@@ -66,8 +66,8 @@ impl 等高線の当たり {
     fn find辺(一覧: &等高線List, 点: 図の点, 半径: 図の上の距離) -> Option<Self> {
         let mut 最も近い = None;
         let mut 最も近い距離 = 半径;
-        for (線の位置, 線) in 一覧.等高線の並び().iter().enumerate() {
-            let 頂点 = 線.頂点の並び();
+        for (線の位置, 線) in 一覧.等高線list().iter().enumerate() {
+            let 頂点 = 線.頂点list();
             for 両端 in 辺の両端list(線) {
                 let 距離 = 図の上の距離::from点と線分(点, to図の点(頂点[両端[0]]), to図の点(頂点[両端[1]]));
                 if 距離 <= 最も近い距離 {
@@ -90,7 +90,7 @@ pub fn 始点で閉じるか(頂点list: &[チャンク中心から測った水�
 
 // 等高線の辺の両端の頂点の番号のlist。頂点が3つ以上の閉じた線は、最後から最初へ戻る辺を含む。
 fn 辺の両端list(線: &等高線) -> Vec<[usize; 2]> {
-    let 数 = 線.頂点の並び().len();
+    let 数 = 線.頂点list().len();
     let 戻りの辺 = (線.形() == 等高線の形::閉じた線 && 数 >= 3).then(|| [数 - 1, 0]);
     (1..数).map(|後| [後 - 1, 後]).chain(戻りの辺).collect()
 }
