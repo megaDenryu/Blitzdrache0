@@ -113,27 +113,27 @@
 | ファイル:行 | 型 | 引数 | 理由 |
 |---|---|---|---|
 | `blitz_chunk_editing_core/src/世界/世界の高さの格子def.rs:137` | 大域メートル | `合計.値() / f64::from(件数)` | その場で非有限になりうる計算: 変数での割り算 |
-| `blitz_chunk_editing_core/src/保存の形def/保存の形の読み取りdef.rs:42` | メートル | `f32::from_le_bytes(self.読み進め.固定の長さを読む().ok_or(足りない)?)` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/保存の形の読み取りdef.rs:42` | メートル | `f32::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or(足りない)?)` | ファイルまたはバイト列から読んだ値 |
 | `blitz_chunk_editing_core/src/保存の形def/動物の区画の内容def.rs:48` | 大域メートル | `f64::from_le_bytes(バイト列)` | ファイルまたはバイト列から読んだ値 |
 | `blitz_chunk_editing_core/src/保存の形def/区画の内容def.rs:47` | メートル | `f32::from_le_bytes(*四バイト)` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:82` | 大域メートル | `f64::from_le_bytes(読み進め.try_固定の長さを読む()?)` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:83` | 大域メートル | `f64::from_le_bytes(読み進め.try_固定の長さを読む()?)` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:84` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:85` | ラジアン | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:86` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:87` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/散布の区画の内容def.rs:16` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:82` | 大域メートル | `f64::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?)` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:83` | 大域メートル | `f64::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?)` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:84` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:85` | ラジアン | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:86` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/建物の区画の内容def.rs:87` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/散布の区画の内容def.rs:16` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
 | `blitz_chunk_editing_core/src/保存の形def/版一の本体def.rs:33` | メートル | `f32::from_le_bytes(*一辺の長さ)` | ファイルまたはバイト列から読んだ値 |
 | `blitz_chunk_editing_core/src/保存の形def/版一の本体def.rs:38` | メートル | `f32::from_le_bytes(*四バイト)` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/見下ろし図の下書きの区画の内容def.rs:66` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/見下ろし図の下書きの区画の内容def.rs:70` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/見下ろし図の下書きの区画の内容def.rs:71` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/見下ろし図の下書きの区画の内容def.rs:81` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:51` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:52` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:53` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:56` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
-| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:57` | メートル | `読み進め.try_単精度の値を読む()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/見下ろし図の下書きの区画の内容def.rs:66` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/見下ろし図の下書きの区画の内容def.rs:70` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/見下ろし図の下書きの区画の内容def.rs:71` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/見下ろし図の下書きの区画の内容def.rs:81` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:51` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:52` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:53` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:56` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
+| `blitz_chunk_editing_core/src/保存の形def/道路の区画の内容def.rs:57` | メートル | `読み進め.try_parse単精度の4バイト()?` | ファイルまたはバイト列から読んだ値 |
 | `blitz_chunk_editing_core/src/配置情報/欄の値の単位の値への変換def.rs:32` | 大域メートル | `数.値()` | 利用者がUIへ入力した値 |
 
 ### blitz_chunk_editing_view(15件)
