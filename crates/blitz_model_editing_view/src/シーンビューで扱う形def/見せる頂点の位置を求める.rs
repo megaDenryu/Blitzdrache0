@@ -14,7 +14,7 @@ impl シーンビューで扱う形<'_> {
     pub fn calc見せる頂点の位置(&self, スキンの控え: &mut ゲームの形のスキンの控え) -> 見せる頂点の位置 {
         let 曲げた位置list = self.見せ方().見せる試しの姿勢().filter(|姿勢| **姿勢 != 試しの姿勢::default()).and_then(|姿勢| {
             let スキン = スキンの控え.findスキン(self.鍵, self.見せるモデルの骨格(), self.メッシュ())?;
-            Some(スキン.calc姿勢で変形した位置list(&姿勢.calc姿勢を当てた骨格(self.見せるモデルの骨格())))
+            Some(スキン.calc姿勢で変形した位置list(&姿勢.calc姿勢を当てたモデルの骨格(self.見せるモデルの骨格())))
         });
         曲げた位置list.map_or_else(|| 見せる頂点の位置::fromメッシュの頂点の位置(self.メッシュ()), 見せる頂点の位置::from曲げた位置list)
     }
