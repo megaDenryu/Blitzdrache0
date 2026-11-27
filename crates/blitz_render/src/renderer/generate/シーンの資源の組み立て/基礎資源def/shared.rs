@@ -2,8 +2,8 @@
 //! 材質テクスチャ表の容量を先に決めてセットレイアウトへ渡すのは、表の要素数がレイアウトの一部だからである。
 //! 視点に依るシェーダー定数・ビューとパスのセット・照明問い合わせのセット・多段影は、視点ごとの描画資源を作るときに作る。
 
-#[path = "shared/create.rs"]
-pub(super) mod create;
+#[path = "shared/共有資源の生成.rs"]
+pub(super) mod 共有資源の生成;
 
 use crate::vulkan;
 use crate::vulkan::descriptor::シーンセットレイアウト;

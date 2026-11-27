@@ -5,10 +5,10 @@
 
 #[path = "シーンの資源の組み立て/bundle.rs"]
 mod bundle;
-#[path = "シーンの資源の組み立て/request.rs"]
-mod request;
-#[path = "シーンの資源の組み立て/基礎資源.rs"]
-mod 基礎資源;
+#[path = "シーンの資源の組み立て/シーンの資源の生成要求def.rs"]
+mod シーンの資源の生成要求def;
+#[path = "シーンの資源の組み立て/基礎資源def.rs"]
+mod 基礎資源def;
 #[path = "シーンの資源の組み立て/粒子資源の組み立て.rs"]
 mod 粒子資源の組み立て;
 
@@ -20,9 +20,9 @@ use crate::renderer::描画段階資源def::{描画段階資源, 描画段階資
 use crate::renderer::視点ごとの描画資源の表def::視点ごとの描画資源の生成材料;
 use crate::vulkan;
 
-pub(in crate::renderer::generate) use request::生成要求;
+pub(in crate::renderer::generate) use シーンの資源の生成要求def::シーンの資源の生成要求;
 
-impl 生成要求<'_> {
+impl シーンの資源の生成要求<'_> {
     pub(super) fn try_into組み立てたシーンの資源(self) -> Result<組み立てたシーンの資源, レンダラーError> {
         let 条件 = self.生成条件;
         let 描画先 = 描画先構成::決める(条件.フレーム構成(), self.メインのウインドウの描画先.画像形式());
@@ -30,7 +30,7 @@ impl 生成要求<'_> {
 
         let 確保係 = self.装置と転送環境.確保係();
         let 照明束縛 = vulkan::パイプライン台帳::照明束縛レイアウト::契約から選ぶ(条件.照明問い合わせ契約());
-        let 基礎 = 基礎資源::基礎資源::try_new(&self.装置と転送環境, 照明束縛)?;
+        let 基礎 = 基礎資源def::基礎資源::try_new(&self.装置と転送環境, 照明束縛)?;
 
         let 描画段階 = 描画段階資源::try_new(描画段階資源の生成要求 {
             確保係,
