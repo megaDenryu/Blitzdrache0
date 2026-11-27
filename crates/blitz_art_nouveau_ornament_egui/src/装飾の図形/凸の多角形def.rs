@@ -4,7 +4,7 @@ use blitz_art_nouveau_ornament::幾何::点;
 use blitz_art_nouveau_ornament::描く操作の列::{凸の切り抜き, 変換の行列};
 use blitz_design::{MValueObject, M不変Data};
 
-use super::{ずれの計算, 図形の頂点, 平らにした部分経路, 画素の倍率};
+use super::{図形の頂点, 平らにした部分経路, 画素の倍率};
 
 // 凸の多角形とは、凸の切り抜きを egui の点の座標の折れ線にした、三角形を切る形のことである。三角形をこの内側だけに切る(Sutherland–Hodgman の方法。判断8)。
 // 向きの符号は、頂点の並びの回る向き(面積の符号)である。面積の無い形は何も残さない(Canvas でも何も描かれない)。

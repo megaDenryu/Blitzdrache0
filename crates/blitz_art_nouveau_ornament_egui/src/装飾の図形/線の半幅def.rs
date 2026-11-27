@@ -4,7 +4,7 @@ use blitz_art_nouveau_ornament::幾何::{ずれ, 角};
 use blitz_art_nouveau_ornament::描く操作の列::{変換の行列, 線を引く操作};
 use blitz_design::{MValueObject, M不変Data};
 
-use super::{ずれの計算, 画素の倍率};
+use super::画素の倍率;
 
 // 線の半幅とは、線を引く操作の太さの半分を、局所の座標(線を引いた時点の行列の座標)の向きごとに、線の中心から輪郭までの長さへ直すための値の組のことである。
 // 縁のぼかしは輪郭の外へ付くので、輪郭は egui の点の座標で「半幅 − ぼかしの幅 / 2」の所に置き、ぼかしを含めた見た目の太さを Canvas の太さに合わせる。

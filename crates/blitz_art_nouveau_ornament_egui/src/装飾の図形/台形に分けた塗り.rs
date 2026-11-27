@@ -18,7 +18,7 @@ mod 高さの区間def;
 
 use blitz_art_nouveau_ornament::幾何::点;
 
-use super::{ずれの計算, 三角形, 図形の頂点, 画素の倍率};
+use super::{三角形, 図形の頂点, 画素の倍率};
 use 塗る台形def::塗る台形;
 use 横の範囲def::横の範囲;
 use 水平でない辺def::水平でない辺;

@@ -73,6 +73,6 @@ impl 水平でない辺 {
     pub(super) fn calc左を向く法線(&self) -> ずれ {
         let 向き = self.下の端 - self.上の端;
         let 長さ = 向き.calc長さ();
-        ずれ::new(-向き.y() / 長さ, 向き.x() / 長さ)
+        向き.calc直角に回したずれ() / 長さ
     }
 }

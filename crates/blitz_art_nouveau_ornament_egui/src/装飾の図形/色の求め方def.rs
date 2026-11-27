@@ -5,7 +5,7 @@ use blitz_art_nouveau_ornament::描く操作の列::変換の行列;
 use blitz_art_nouveau_ornament::色::{塗りの色, 放射の色の傾き, 線形の色の傾き, 色の止まり};
 use blitz_design::{MValueObject, M不変Data};
 
-use super::{ずれの計算, 色の成分};
+use super::色の成分;
 
 // 色の求め方とは、egui の点の座標の点から、そこに置く色(操作の濃さと縁のぼかしの濃さを掛ける前)を求める方法のことである。
 // 色の傾きは、点を塗りの局所の座標(塗るか線を引いた時点の行列の座標)へ戻してから、Canvas の定義のとおりに求める。
