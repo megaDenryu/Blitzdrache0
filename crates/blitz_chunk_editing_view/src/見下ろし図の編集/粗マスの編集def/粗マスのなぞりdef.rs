@@ -56,9 +56,9 @@ impl 粗マスのなぞり {
         {
             return なぞりを離したときのResult::粗マスを選ぶ(*位置);
         }
-        let 塗りの並び: Vec<_> = self.通った粗マス.iter().filter_map(|位置| 設定.通った粗マスの塗り(*位置)).collect();
+        let 塗りlist: Vec<_> = self.通った粗マス.iter().filter_map(|位置| 設定.通った粗マスの塗り(*位置)).collect();
         let 範囲 = 表示内容.範囲();
-        なぞりを離したときのResult::塗りを求める((!塗りの並び.is_empty()).then_some(見下ろし図Command::粗マスを塗る { 範囲, 一辺: self.一辺, 塗りlist: 塗りの並び }))
+        なぞりを離したときのResult::塗りを求める((!塗りlist.is_empty()).then_some(見下ろし図Command::粗マスを塗る { 範囲, 一辺: self.一辺, 塗りlist }))
     }
 
     // なぞっている途中の粗マスの枠の図形。
