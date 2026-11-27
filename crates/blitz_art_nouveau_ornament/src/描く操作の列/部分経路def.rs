@@ -19,7 +19,7 @@ impl MValueObject for 部分経路 {}
 
 impl 部分経路 {
     /// 始点と区間と閉じているかから作る。作るのは作りかけの経路だけであり、区間が1つ以上あることはそこで確かめる。
-    pub(super) fn new(始点: 点, 区間list: Vec<経路の区間>, 閉じているか: bool) -> Self {
+    pub(super) fn from始点と区間list(始点: 点, 区間list: Vec<経路の区間>, 閉じているか: bool) -> Self {
         Self { 始点, 区間list, 閉じているか }
     }
 

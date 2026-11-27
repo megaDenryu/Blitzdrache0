@@ -21,7 +21,7 @@ pub(super) fn calcならした法線list(点list: &[刻んだ点]) -> Vec<ずれ
             let x = 前.x() * 0.25 + 法線.x() * 0.5 + 次.x() * 0.25;
             let y = 前.y() * 0.25 + 法線.y() * 0.5 + 次.y() * 0.25;
             let 長さ = x.hypot(y).max(単位にするときの最小の長さ);
-            ずれ::new(x / 長さ, y / 長さ)
+            ずれ::from成分(x / 長さ, y / 長さ)
         })
         .collect()
 }

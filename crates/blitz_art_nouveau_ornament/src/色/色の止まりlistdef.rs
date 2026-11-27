@@ -22,7 +22,7 @@ impl 色の止まりList {
         assert!((0.0..=1.0).contains(&位置), "色の止まりの位置{位置}が0〜1の範囲に無い");
         let 足す所 = self.止まりlist.partition_point(|止まり| 止まり.位置() <= 位置);
         let mut 止まりlist = self.止まりlist.clone();
-        止まりlist.insert(足す所, 色の止まり::new(位置, 色));
+        止まりlist.insert(足す所, 色の止まり::from位置と色(位置, 色));
         Self { 止まりlist }
     }
 

@@ -16,7 +16,7 @@ impl M不変Data for 付ける茎 {}
 
 impl 付ける茎 {
     /// 付け根と出し方と茎の定義から作る。
-    pub const fn new(付け根: f64, 出し方: 子の茎の出し方, 茎: 茎の定義) -> Self {
+    pub const fn from付け根と出し方と茎(付け根: f64, 出し方: 子の茎の出し方, 茎: 茎の定義) -> Self {
         Self { 付け根, 出し方, 茎 }
     }
 
@@ -47,7 +47,7 @@ impl M不変Data for 付ける器官 {}
 
 impl 付ける器官 {
     /// 付き方と器官の定義から作る。
-    pub const fn new(付き方: 器官の付き方, 器官: 器官の定義) -> Self {
+    pub const fn from付き方と器官(付き方: 器官の付き方, 器官: 器官の定義) -> Self {
         Self { 付き方, 器官 }
     }
 

@@ -21,7 +21,7 @@ impl MValueObject for ぼかしを付けた台形 {}
 const 四角形の頂点の番号list: [[usize; 4]; 3] = [[0, 1, 2, 3], [0, 3, 7, 4], [1, 2, 6, 5]];
 
 impl ぼかしを付けた台形 {
-    pub(super) const fn new(角list: [点; 4], 左の外へのずれ: ずれ, 右の外へのずれ: ずれ) -> Self {
+    pub(super) const fn from角listとずれ(角list: [点; 4], 左の外へのずれ: ずれ, 右の外へのずれ: ずれ) -> Self {
         Self { 角list, 左の外へのずれ, 右の外へのずれ }
     }
 

@@ -17,7 +17,7 @@ impl MValueObject for 二重線 {}
 
 impl 二重線 {
     /// 外の線と内の線から作る。
-    pub fn new(外の線: 折れ線, 内の線: 折れ線) -> Self {
+    pub fn from外の線と内の線(外の線: 折れ線, 内の線: 折れ線) -> Self {
         Self { 外の線, 内の線 }
     }
 

@@ -15,7 +15,7 @@ impl M不変Data for 根の茎の定義 {}
 
 impl 根の茎の定義 {
     /// 根の形と茎の定義から作る。
-    pub const fn new(形: 根の形, 茎: 茎の定義) -> Self {
+    pub const fn from形と茎(形: 根の形, 茎: 茎の定義) -> Self {
         Self { 形, 茎 }
     }
 
@@ -45,7 +45,7 @@ impl M不変Data for 場面の定義 {}
 
 impl 場面の定義 {
     /// 基準の長さの決め方から作る。根の茎も部品も無く、揺れの速さと位相は0である。
-    pub fn new(基準の決め方: 基準の長さの決め方) -> Self {
+    pub fn from基準の決め方(基準の決め方: 基準の長さの決め方) -> Self {
         Self {
             基準の決め方,
             揺れの速さ: 0.0,

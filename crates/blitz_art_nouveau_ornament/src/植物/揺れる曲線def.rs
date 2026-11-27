@@ -17,7 +17,7 @@ impl M不変Data for 揺れる曲線 {}
 
 impl 揺れる曲線 {
     /// 元の曲線・親の茎の上の付け根・揺れの係数から作る。
-    pub(super) const fn new(元: 三次曲線, 付け根: f64, 揺れ: f64) -> Self {
+    pub(super) const fn from元と付け根と揺れ(元: 三次曲線, 付け根: f64, 揺れ: f64) -> Self {
         Self { 元, 付け根, 揺れ }
     }
 
@@ -30,9 +30,9 @@ impl 揺れる曲線 {
     pub(super) fn calc揺れた曲線(&self, 親: Option<&親の曲線>, 基準の揺れ: f64) -> 三次曲線 {
         let 平行移動 = match 親 {
             Some(親) => 親.calc付け根のずれ(self.付け根),
-            None => ずれ::new(0.0, 0.0),
+            None => ずれ::from成分(0.0, 0.0),
         };
         let 揺れ量 = 基準の揺れ * self.揺れ;
-        self.元.with揺れを足した曲線(平行移動, ずれ::new(揺れ量, 揺れ量 * 0.35))
+        self.元.with揺れを足した曲線(平行移動, ずれ::from成分(揺れ量, 揺れ量 * 0.35))
     }
 }

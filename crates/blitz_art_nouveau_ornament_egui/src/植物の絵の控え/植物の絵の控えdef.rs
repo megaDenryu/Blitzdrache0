@@ -12,7 +12,7 @@ pub struct 植物の絵の控え {
 
 impl 植物の絵の控え {
     /// 場面の定義から作る。場面の配置は、最初に図形を求めるときに行う。
-    pub const fn new(定義: 場面の定義) -> Self {
+    pub const fn from定義(定義: 場面の定義) -> Self {
         Self { 定義, 配置: None }
     }
 

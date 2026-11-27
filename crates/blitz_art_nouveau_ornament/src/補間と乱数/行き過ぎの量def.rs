@@ -13,7 +13,7 @@ impl MValueObject for 行き過ぎの量 {}
 
 impl 行き過ぎの量 {
     /// 数から作る。
-    pub const fn new(値: f64) -> Self {
+    pub const fn from値(値: f64) -> Self {
         Self { 値 }
     }
 
@@ -26,6 +26,6 @@ impl 行き過ぎの量 {
 impl Default for 行き過ぎの量 {
     /// JS の `calc行き過ぎて戻る補間` の既定の1.25。
     fn default() -> Self {
-        Self::new(1.25)
+        Self::from値(1.25)
     }
 }

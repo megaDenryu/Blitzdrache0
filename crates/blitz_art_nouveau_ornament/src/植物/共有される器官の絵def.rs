@@ -15,7 +15,7 @@ impl M共有される不変Data for 共有される器官の絵 {}
 
 impl 共有される器官の絵 {
     /// 器官の絵の値から作る。
-    pub(super) fn new(絵: impl 器官の絵 + 'static) -> Self {
+    pub(super) fn from絵(絵: impl 器官の絵 + 'static) -> Self {
         Self { 中身: Box::new(絵) }
     }
 

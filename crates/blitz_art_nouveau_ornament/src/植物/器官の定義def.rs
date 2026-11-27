@@ -21,9 +21,9 @@ impl M不変Data for 器官の定義 {}
 
 impl 器官の定義 {
     /// 器官の絵から作る。向きは茎の接線と同じ、開く時間は0.3、遅れは0である。
-    pub fn new(絵: impl 器官の絵 + 'static) -> Self {
+    pub fn from絵(絵: impl 器官の絵 + 'static) -> Self {
         Self {
-            絵: Arc::new(共有される器官の絵::new(絵)),
+            絵: Arc::new(共有される器官の絵::from絵(絵)),
             相対の向き: 角::fromラジアン(0.0),
             開く時間: 0.3,
             遅れ: 0.0,

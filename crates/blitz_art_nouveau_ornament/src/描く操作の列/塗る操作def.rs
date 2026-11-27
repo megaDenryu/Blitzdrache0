@@ -23,7 +23,7 @@ impl MValueObject for 塗る操作 {}
 
 impl 塗る操作 {
     /// 経路と、塗った時点の描く状態の値から作る。作るのは描く状態だけである。
-    pub(super) fn new(経路: Arc<経路>, 塗りの色: 塗りの色, 行列: 変換の行列, 不透明度: f64, 切り抜きlist: Vec<凸の切り抜き>) -> Self {
+    pub(super) fn from経路(経路: Arc<経路>, 塗りの色: 塗りの色, 行列: 変換の行列, 不透明度: f64, 切り抜きlist: Vec<凸の切り抜き>) -> Self {
         Self {
             経路, 塗りの色, 行列, 不透明度, 切り抜きlist
         }

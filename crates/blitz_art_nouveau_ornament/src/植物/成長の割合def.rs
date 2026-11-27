@@ -42,7 +42,7 @@ impl MValueObject for 始まりの遅れ {}
 
 impl 始まりの遅れ {
     /// 数から作る。
-    pub const fn new(値: f64) -> Self {
+    pub const fn from値(値: f64) -> Self {
         Self { 値 }
     }
 

@@ -68,8 +68,8 @@ impl 二重線の輪郭 {
         let 刻んだ点list = self.calc刻んだ点list();
         let 法線list = calcならした法線list(&刻んだ点list);
         let 外の点list: Vec<点> = 刻んだ点list.iter().map(|刻んだ点| 刻んだ点.位置).collect();
-        let 内の点list: Vec<点> = 外の点list.iter().zip(&法線list).map(|(点, 法線)| 点::new(点.x() + 法線.x() * 間隔, 点.y() + 法線.y() * 間隔)).collect();
-        二重線::new(折れ線::new(外の点list, 閉じるか), 折れ線::new(内の点list, 閉じるか))
+        let 内の点list: Vec<点> = 外の点list.iter().zip(&法線list).map(|(点, 法線)| 点::from座標(点.x() + 法線.x() * 間隔, 点.y() + 法線.y() * 間隔)).collect();
+        二重線::from外の線と内の線(折れ線::from点list(外の点list, 閉じるか), 折れ線::from点list(内の点list, 閉じるか))
     }
 
     fn calc刻んだ点list(&self) -> Vec<刻んだ点> {

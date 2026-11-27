@@ -14,7 +14,7 @@ pub(super) struct 線の様式 {
 
 impl 線の様式 {
     /// 色と太さから作る。端は平らで、継ぎ目は丸い(飾りの二重線の `stroke-linejoin: round`)。
-    pub(super) fn new(色: 色, 太さ: f64) -> Self {
+    pub(super) fn from色と太さ(色: 色, 太さ: f64) -> Self {
         Self {
             色,
             太さ,

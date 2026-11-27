@@ -15,7 +15,7 @@ impl M不変Data for 後から付ける茎 {}
 
 impl 後から付ける茎 {
     /// 出し方と茎の定義から作る。
-    pub const fn new(出し方: 終点を指す出し方, 茎: 茎の定義) -> Self {
+    pub const fn from出し方と茎(出し方: 終点を指す出し方, 茎: 茎の定義) -> Self {
         Self { 出し方, 茎 }
     }
 
@@ -41,7 +41,7 @@ impl M不変Data for 後から付ける器官 {}
 
 impl 後から付ける器官 {
     /// 位置と器官の定義から作る。
-    pub const fn new(位置: 割合の点, 器官: 器官の定義) -> Self {
+    pub const fn from位置と器官(位置: 割合の点, 器官: 器官の定義) -> Self {
         Self { 位置, 器官 }
     }
 
@@ -88,7 +88,7 @@ impl M不変Data for 後から付ける部品 {}
 
 impl 後から付ける部品 {
     /// 付け先の根の茎の名前の列と中身から作る。付け先の中でいちばん近い茎に付く。
-    pub const fn new(付け先list: Vec<茎の名前>, 中身: 後から付ける中身) -> Self {
+    pub const fn from付け先listと中身(付け先list: Vec<茎の名前>, 中身: 後から付ける中身) -> Self {
         Self { 付け先list, 中身 }
     }
 

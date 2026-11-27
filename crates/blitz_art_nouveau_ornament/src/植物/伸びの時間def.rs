@@ -15,7 +15,7 @@ impl M不変Data for 伸びの時間 {}
 
 impl 伸びの時間 {
     /// 開始時刻と伸びる時間から作る。
-    pub(super) const fn new(開始時刻: f64, 伸びる時間: f64) -> Self {
+    pub(super) const fn from開始時刻と伸びる時間(開始時刻: f64, 伸びる時間: f64) -> Self {
         Self { 開始時刻, 伸びる時間 }
     }
 

@@ -14,7 +14,7 @@ pub(super) struct 台形に分けた形 {
 impl M不変Data for 台形に分けた形 {}
 
 impl 台形に分けた形 {
-    pub(super) const fn new(台形list: Vec<ぼかしを付けた台形>, 水平なぼかしlist: Vec<四角形>) -> Self {
+    pub(super) const fn from台形listと水平なぼかしlist(台形list: Vec<ぼかしを付けた台形>, 水平なぼかしlist: Vec<四角形>) -> Self {
         Self { 台形list, 水平なぼかしlist }
     }
 

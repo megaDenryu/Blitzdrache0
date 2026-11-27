@@ -57,7 +57,7 @@ pub(super) fn calc塗る形(輪郭list: &[Vec<点>], 画素の倍率: &画素の
     if let Some(&最後の高さ) = 高さlist.last() {
         水平なぼかしlist.extend(縁のぼかし::calc水平な境目のぼかしの四角形list(&上の区間の下の範囲list, &[], 最後の高さ, 画素の倍率));
     }
-    台形に分けた形::new(台形list, 水平なぼかしlist)
+    台形に分けた形::from台形listと水平なぼかしlist(台形list, 水平なぼかしlist)
 }
 
 fn calc水平でない辺list(輪郭list: &[Vec<点>]) -> Vec<水平でない辺> {

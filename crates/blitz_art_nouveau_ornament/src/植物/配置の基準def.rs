@@ -18,7 +18,7 @@ impl MValueObject for 配置の基準 {}
 
 impl 配置の基準 {
     /// 基準の長さ・奥行き・パネルの大きさから作る。
-    pub const fn new(基準の長さ: 基準の長さ, 奥行き: u32, 幅と高さ: 幅と高さ) -> Self {
+    pub const fn from基準の長さと奥行き(基準の長さ: 基準の長さ, 奥行き: u32, 幅と高さ: 幅と高さ) -> Self {
         Self { 基準の長さ, 奥行き, 幅と高さ }
     }
 

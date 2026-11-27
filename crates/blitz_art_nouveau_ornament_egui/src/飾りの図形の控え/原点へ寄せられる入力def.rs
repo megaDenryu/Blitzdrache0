@@ -24,7 +24,7 @@ pub(super) trait 原点へ寄せられる入力: Sized {
     }
 }
 
-const 原点: 点 = 点::new(0.0, 0.0);
+const 原点: 点 = 点::from座標(0.0, 0.0);
 
 impl 原点へ寄せられる入力 for 枠の入力 {
     fn 基準の点(&self) -> 点 {
@@ -32,8 +32,8 @@ impl 原点へ寄せられる入力 for 枠の入力 {
     }
 
     fn with平行移動(&self, ずれ: ずれ) -> Self {
-        let タブを動かす = |タブ: &タブの入力| タブの入力::new(タブ.矩形().with平行移動(ずれ), タブ.ポインタが乗っているか());
-        枠の入力::new(
+        let タブを動かす = |タブ: &タブの入力| タブの入力::from矩形(タブ.矩形().with平行移動(ずれ), タブ.ポインタが乗っているか());
+        枠の入力::from枠の矩形とタブ(
             self.枠の矩形().with平行移動(ずれ),
             self.前に出ているタブ().as_ref().map(タブを動かす),
             self.奥のタブlist().iter().map(タブを動かす).collect(),
@@ -48,7 +48,7 @@ impl 原点へ寄せられる入力 for 部品の入力 {
     }
 
     fn with平行移動(&self, ずれ: ずれ) -> Self {
-        部品の入力::new(self.種類(), self.矩形().with平行移動(ずれ), self.状態())
+        部品の入力::from種類と矩形と状態(self.種類(), self.矩形().with平行移動(ずれ), self.状態())
     }
 }
 
@@ -58,7 +58,7 @@ impl 原点へ寄せられる入力 for 群の入力 {
     }
 
     fn with平行移動(&self, ずれ: ずれ) -> Self {
-        let 項目list = self.項目list().iter().map(|項目| 群の項目::new(項目.矩形().with平行移動(ずれ), 項目.状態())).collect();
-        群の入力::new(self.種類(), self.矩形().with平行移動(ずれ), 項目list)
+        let 項目list = self.項目list().iter().map(|項目| 群の項目::from矩形と状態(項目.矩形().with平行移動(ずれ), 項目.状態())).collect();
+        群の入力::from種類と矩形と項目list(self.種類(), self.矩形().with平行移動(ずれ), 項目list)
     }
 }

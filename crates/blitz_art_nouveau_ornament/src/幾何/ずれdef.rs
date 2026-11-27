@@ -16,7 +16,7 @@ impl MValueObject for ずれ {}
 
 impl ずれ {
     /// x の成分と y の成分からずれを作る。
-    pub const fn new(x: f64, y: f64) -> Self {
+    pub const fn from成分(x: f64, y: f64) -> Self {
         Self { x, y }
     }
 
@@ -47,7 +47,7 @@ impl ずれ {
 
     /// 長さを変えずに直角に回したずれ。回す向きは画面の座標で時計回り(Canvas の `rotate(π / 2)` と同じ向き)である。
     pub fn calc直角に回したずれ(&self) -> ずれ {
-        ずれ::new(-self.y, self.x)
+        ずれ::from成分(-self.y, self.x)
     }
 }
 
@@ -56,7 +56,7 @@ impl Add for ずれ {
 
     /// 2つのずれを成分ごとに足したずれ。
     fn add(self, 相手: ずれ) -> ずれ {
-        ずれ::new(self.x + 相手.x, self.y + 相手.y)
+        ずれ::from成分(self.x + 相手.x, self.y + 相手.y)
     }
 }
 
@@ -65,7 +65,7 @@ impl Mul<f64> for ずれ {
 
     /// 成分ごとに倍率を掛けたずれ。
     fn mul(self, 倍率: f64) -> ずれ {
-        ずれ::new(self.x * 倍率, self.y * 倍率)
+        ずれ::from成分(self.x * 倍率, self.y * 倍率)
     }
 }
 
@@ -74,6 +74,6 @@ impl Div<f64> for ずれ {
 
     /// 成分ごとに数で割ったずれ。単位の長さにするときに、成分ごとに長さで割る JS の式と同じ順で計算するために使う。
     fn div(self, 割る数: f64) -> ずれ {
-        ずれ::new(self.x / 割る数, self.y / 割る数)
+        ずれ::from成分(self.x / 割る数, self.y / 割る数)
     }
 }

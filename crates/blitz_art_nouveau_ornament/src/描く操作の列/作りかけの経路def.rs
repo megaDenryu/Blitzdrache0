@@ -73,7 +73,7 @@ impl 作りかけの経路 {
         }
         let mut 部分経路list = self.済んだ部分経路list.clone();
         if let (Some(始点), false) = (self.今の始点, self.今の区間list.is_empty()) {
-            部分経路list.push(部分経路::new(始点, self.今の区間list.clone(), false));
+            部分経路list.push(部分経路::from始点と区間list(始点, self.今の区間list.clone(), false));
         }
         let 固めた経路 = Arc::new(経路::from部分経路list(部分経路list));
         self.固めた経路の控え = Some(Arc::clone(&固めた経路));
@@ -94,7 +94,7 @@ impl 作りかけの経路 {
     fn 今の部分経路を済ませる(&mut self, 閉じるか: bool) {
         let 区間list = std::mem::take(&mut self.今の区間list);
         if let (Some(始点), false) = (self.今の始点.take(), 区間list.is_empty()) {
-            self.済んだ部分経路list.push(部分経路::new(始点, 区間list, 閉じるか));
+            self.済んだ部分経路list.push(部分経路::from始点と区間list(始点, 区間list, 閉じるか));
         }
     }
 }

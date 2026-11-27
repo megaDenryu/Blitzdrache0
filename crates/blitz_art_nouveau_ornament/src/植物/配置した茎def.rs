@@ -17,7 +17,7 @@ pub struct 配置した茎 {
 
 impl 配置した茎 {
     /// 付くものが無い茎を作る。付くものは、配置の中で後から足す。
-    pub(super) const fn new(曲線: 揺れる曲線, 時間: 伸びの時間, 奥行き: u32, 太さと色: 茎の太さと色) -> Self {
+    pub(super) const fn from曲線と時間(曲線: 揺れる曲線, 時間: 伸びの時間, 奥行き: u32, 太さと色: 茎の太さと色) -> Self {
         Self {
             曲線,
             時間,
@@ -69,7 +69,7 @@ impl 配置した茎 {
         let 曲線 = self.曲線.calc揺れた曲線(親, 条件.基準の揺れ);
         姿list.push(描くものの姿::茎(self.太さと色.to茎の姿(self.奥行き, 曲線, 伸び)));
         姿list.extend(self.器官list.iter().filter_map(|器官| 器官.calc姿(self.奥行き, &曲線, 伸び, 条件)).map(描くものの姿::器官));
-        let 自分 = 親の曲線::new(*self.曲線.元(), 曲線);
+        let 自分 = 親の曲線::from元と揺れた(*self.曲線.元(), 曲線);
         for 子 in &self.子の茎list {
             子.姿を集める(Some(&自分), 条件, 姿list);
         }

@@ -16,7 +16,7 @@ impl MValueObject for 円 {}
 
 impl 円 {
     /// 中心と半径から作る。
-    pub const fn new(中心: 点, 半径: f64) -> Self {
+    pub const fn from中心と半径(中心: 点, 半径: f64) -> Self {
         Self { 中心, 半径 }
     }
 

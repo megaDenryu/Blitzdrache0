@@ -17,7 +17,7 @@ impl MValueObject for 群の項目 {}
 
 impl 群の項目 {
     /// 矩形と状態から作る。
-    pub const fn new(矩形: 矩形, 状態: 部品の状態) -> Self {
+    pub const fn from矩形と状態(矩形: 矩形, 状態: 部品の状態) -> Self {
         Self { 矩形, 状態 }
     }
 

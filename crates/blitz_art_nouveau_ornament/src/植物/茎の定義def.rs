@@ -23,7 +23,7 @@ impl M不変Data for 茎の定義 {}
 
 impl 茎の定義 {
     /// 根元の太さから作る。何も付かず、ほかの値は既定である。
-    pub fn new(太さ: f64) -> Self {
+    pub fn from太さ(太さ: f64) -> Self {
         Self {
             名前: None,
             太さ,

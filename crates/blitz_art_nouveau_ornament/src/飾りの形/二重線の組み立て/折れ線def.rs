@@ -16,7 +16,7 @@ impl MValueObject for 折れ線 {}
 
 impl 折れ線 {
     /// 点の列と、閉じているかから作る。
-    pub fn new(点list: Vec<点>, 閉じているか: bool) -> Self {
+    pub fn from点list(点list: Vec<点>, 閉じているか: bool) -> Self {
         Self { 点list, 閉じているか }
     }
 
@@ -51,7 +51,7 @@ impl 折れ線 {
             let (前は基準の上か, 次は基準の上か) = (前.y() <= 基準のy, 次.y() <= 基準のy);
             if 前は基準の上か != 次は基準の上か {
                 let 割合 = (基準のy - 前.y()) / (次.y() - 前.y());
-                切った点list.push(点::new(前.x() + (次.x() - 前.x()) * 割合, 基準のy));
+                切った点list.push(点::from座標(前.x() + (次.x() - 前.x()) * 割合, 基準のy));
             }
             if 次は基準の上か {
                 切った点list.push(次);

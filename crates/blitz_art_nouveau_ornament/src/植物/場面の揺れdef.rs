@@ -13,7 +13,7 @@ impl MValueObject for 経過秒 {}
 
 impl 経過秒 {
     /// 秒数から作る。
-    pub const fn new(値: f64) -> Self {
+    pub const fn from値(値: f64) -> Self {
         Self { 値 }
     }
 

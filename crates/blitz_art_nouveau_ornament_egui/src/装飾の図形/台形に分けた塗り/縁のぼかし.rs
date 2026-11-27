@@ -28,8 +28,8 @@ pub(super) fn calc水平な境目のぼかしの四角形list(上の範囲list: 
     let mut 前の境目 = f64::NEG_INFINITY;
     for (境目, 側) in 境目list {
         if 上で塗るか != 下で塗るか && 境目 - 前の境目 > 無視する幅 {
-            let 外へのずれ = ずれ::new(0.0, if 上で塗るか { 幅 } else { -幅 });
-            四角形list.push(calcぼかしの四角形(点::new(前の境目, 高さ), 点::new(境目, 高さ), 外へのずれ));
+            let 外へのずれ = ずれ::from成分(0.0, if 上で塗るか { 幅 } else { -幅 });
+            四角形list.push(calcぼかしの四角形(点::from座標(前の境目, 高さ), 点::from座標(境目, 高さ), 外へのずれ));
         }
         match 側 {
             境目の側::上 => 上で塗るか = !上で塗るか,

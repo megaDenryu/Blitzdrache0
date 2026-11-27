@@ -13,7 +13,7 @@ impl MValueObject for 茎の名前 {}
 
 impl 茎の名前 {
     /// 文字列から作る。
-    pub fn new(文字列: impl Into<String>) -> Self {
+    pub fn from文字列(文字列: impl Into<String>) -> Self {
         Self { 文字列: 文字列.into() }
     }
 
@@ -26,6 +26,6 @@ impl 茎の名前 {
 impl From<&str> for 茎の名前 {
     /// 文字列から茎の名前を作る。
     fn from(文字列: &str) -> Self {
-        Self::new(文字列)
+        Self::from文字列(文字列)
     }
 }

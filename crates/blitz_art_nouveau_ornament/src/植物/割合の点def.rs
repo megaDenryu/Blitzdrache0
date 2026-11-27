@@ -16,7 +16,7 @@ impl MValueObject for 割合の点 {}
 
 impl 割合の点 {
     /// 幅に対する割合の x と、高さに対する割合の y から作る。JS の `[x, y]` に当たる。
-    pub const fn new(x: f64, y: f64) -> Self {
+    pub const fn from座標(x: f64, y: f64) -> Self {
         Self { x, y }
     }
 
@@ -32,6 +32,6 @@ impl 割合の点 {
 
     /// パネルの幅と高さに当てはめた、キャンバスの座標の点。JS の `toピクセル([x, y])` に当たる。
     pub fn calc画素の点(&self, 幅と高さ: 幅と高さ) -> 点 {
-        点::new(self.x * 幅と高さ.幅(), self.y * 幅と高さ.高さ())
+        点::from座標(self.x * 幅と高さ.幅(), self.y * 幅と高さ.高さ())
     }
 }

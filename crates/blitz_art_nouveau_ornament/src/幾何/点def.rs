@@ -18,7 +18,7 @@ impl MValueObject for 点 {}
 
 impl 点 {
     /// x と y から点を作る。
-    pub const fn new(x: f64, y: f64) -> Self {
+    pub const fn from座標(x: f64, y: f64) -> Self {
         Self { x, y }
     }
 
@@ -38,7 +38,7 @@ impl Add<ずれ> for 点 {
 
     /// 点をずれだけ動かした点。成分ごとに JS の `p.x + d.x` と同じ式で足す。
     fn add(self, ずれ: ずれ) -> 点 {
-        点::new(self.x + ずれ.x(), self.y + ずれ.y())
+        点::from座標(self.x + ずれ.x(), self.y + ずれ.y())
     }
 }
 
@@ -47,6 +47,6 @@ impl Sub<点> for 点 {
 
     /// 相手の点からこの点へのずれ。成分ごとに JS の `p.x - q.x` と同じ式で引く。
     fn sub(self, 相手: 点) -> ずれ {
-        ずれ::new(self.x - 相手.x, self.y - 相手.y)
+        ずれ::from成分(self.x - 相手.x, self.y - 相手.y)
     }
 }
