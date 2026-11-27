@@ -10,7 +10,7 @@ use super::{図形の頂点, 平らにした部分経路, 画素の倍率};
 // 向きの符号は、頂点の並びの回る向き(面積の符号)である。面積の無い形は何も残さない(Canvas でも何も描かれない)。
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 凸の多角形 {
-    点List: Vec<点>,
+    点list: Vec<点>,
     向きの符号: f64,
 }
 
@@ -20,13 +20,13 @@ impl MValueObject for 凸の多角形 {}
 impl 凸の多角形 {
     // 凸の切り抜きの部分経路を外の行列で写し、折れ線に分けて作る。アフィン変換で写しても凸のままである。
     pub(super) fn from凸の切り抜き(切り抜き: &凸の切り抜き, 外の行列: &変換の行列, 画素の倍率: &画素の倍率) -> Self {
-        let 点List = 平らにした部分経路::from部分経路(切り抜き.部分経路(), 外の行列, 画素の倍率).into点List();
-        let 面積の2倍: f64 = match 点List.split_first() {
+        let 点list = 平らにした部分経路::from部分経路(切り抜き.部分経路(), 外の行列, 画素の倍率).into点list();
+        let 面積の2倍: f64 = match 点list.split_first() {
             Some((最初, 残り)) => 残り.windows(2).map(|隣り合う点| (隣り合う点[0] - *最初).calc外積(隣り合う点[1] - *最初)).sum(),
             None => 0.0,
         };
         let 向きの符号 = if 面積の2倍 == 0.0 { 0.0 } else { 面積の2倍.signum() };
-        Self { 点List, 向きの符号 }
+        Self { 点list, 向きの符号 }
     }
 
     // 凸の多角形(頂点を回る順に並べたもの)のうち、この形の内側にある部分。境目で新しく作る頂点は、点とぼかしの濃さを辺の上で混ぜる。
@@ -35,8 +35,8 @@ impl 凸の多角形 {
             return Vec::new();
         }
         let mut 残り = 多角形.to_vec();
-        for (番号, 始め) in self.点List.iter().enumerate() {
-            let 終わり = self.点List[(番号 + 1) % self.点List.len()];
+        for (番号, 始め) in self.点list.iter().enumerate() {
+            let 終わり = self.点list[(番号 + 1) % self.点list.len()];
             残り = self.calc辺の内側の多角形(&残り, *始め, 終わり);
             if 残り.is_empty() {
                 break;

@@ -12,7 +12,7 @@ pub struct 配置した場面 {
     基準: 基準の長さ,
     揺れの速さ: f64,
     揺れの位相: f64,
-    根List: Vec<配置した茎>,
+    根list: Vec<配置した茎>,
     全体の時間: f64,
     器官の数: u32,
 }
@@ -28,16 +28,16 @@ impl 配置した場面 {
         }
         let mut 表 = 根の表::new();
         let mut 奥行き = 0u32;
-        for 根の定義 in 定義.根の茎List() {
+        for 根の定義 in 定義.根の茎list() {
             表.根を置く(根の定義, 配置の基準::new(基準, 奥行き, 幅と高さ));
             奥行き += 1;
         }
-        for 部品 in 定義.後から付ける部品List() {
+        for 部品 in 定義.後から付ける部品list() {
             表.try_最寄りの茎へ付ける(部品, 幅と高さ)?;
         }
         let 器官の数 = 表.振った器官の数();
-        let 根List = 表.into根の茎List();
-        let 全体の時間 = 根List.iter().fold(0.0, |最大, 根| f64::max(最大, 根.calc終わる時刻()));
+        let 根list = 表.into根の茎list();
+        let 全体の時間 = 根list.iter().fold(0.0, |最大, 根| f64::max(最大, 根.calc終わる時刻()));
         if !全体の時間.is_finite() {
             return Err(場面の配置Error::基準の長さが使えない);
         }
@@ -45,7 +45,7 @@ impl 配置した場面 {
             基準,
             揺れの速さ: 定義.揺れの速さ(),
             揺れの位相: 定義.揺れの位相(),
-            根List,
+            根list,
             全体の時間,
             器官の数,
         })
@@ -69,12 +69,12 @@ impl 配置した場面 {
             基準の揺れ: self.calc基準の揺れ(割合, 揺れ),
             基準: self.基準,
         };
-        let mut 姿List = Vec::new();
-        for 根 in &self.根List {
-            根.根の姿を集める(&条件, &mut 姿List);
+        let mut 姿list = Vec::new();
+        for 根 in &self.根list {
+            根.根の姿を集める(&条件, &mut 姿list);
         }
-        姿List.sort_by_key(|姿| (姿.奥行き(), 姿.層()));
-        姿List
+        姿list.sort_by_key(|姿| (姿.奥行き(), 姿.層()));
+        姿list
     }
 
     /// 場面の揺れの大きさ。揺らさないときは0である。JS の `基準の揺れ` に当たる。

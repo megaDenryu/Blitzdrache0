@@ -20,7 +20,7 @@ impl 器官の局所図形 {
     pub(super) fn from器官の姿(器官: &器官の姿, 画素の倍率: &画素の倍率) -> Self {
         let mut 列 = 描く操作の列::default();
         器官.局所の絵を描く(&mut 列);
-        let 図形 = 装飾の図形::from描く操作List(列.操作List(), &変換の行列::default(), 画素の倍率);
+        let 図形 = 装飾の図形::from描く操作list(列.操作list(), &変換の行列::default(), 画素の倍率);
         Self {
             開き: 器官.開き(),
             画素の倍率: *画素の倍率,

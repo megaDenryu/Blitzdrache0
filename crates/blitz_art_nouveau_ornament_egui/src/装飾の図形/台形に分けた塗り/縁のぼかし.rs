@@ -17,19 +17,19 @@ fn calcぼかしの四角形(始め: 点, 終わり: 点, 外へのずれ: ず�
 
 // 区切る高さの上と下で塗る横の範囲が食い違う所(水平な境目)の縁のぼかし。上だけで塗る所は下へ、下だけで塗る所は上へぼかす。
 // 2つの範囲の並びはどちらも、互いに重ならず左から順に並んでいる。
-pub(super) fn calc水平な境目のぼかしの四角形List(上の範囲List: &[横の範囲], 下の範囲List: &[横の範囲], 高さ: f64, 画素の倍率: &画素の倍率) -> Vec<四角形> {
-    let mut 境目List: Vec<(f64, 境目の側)> = Vec::with_capacity(2 * (上の範囲List.len() + 下の範囲List.len()));
-    境目List.extend(上の範囲List.iter().flat_map(|範囲| [(範囲.左(), 境目の側::上), (範囲.右(), 境目の側::上)]));
-    境目List.extend(下の範囲List.iter().flat_map(|範囲| [(範囲.左(), 境目の側::下), (範囲.右(), 境目の側::下)]));
-    境目List.sort_by(|甲, 乙| 甲.0.total_cmp(&乙.0));
+pub(super) fn calc水平な境目のぼかしの四角形list(上の範囲list: &[横の範囲], 下の範囲list: &[横の範囲], 高さ: f64, 画素の倍率: &画素の倍率) -> Vec<四角形> {
+    let mut 境目list: Vec<(f64, 境目の側)> = Vec::with_capacity(2 * (上の範囲list.len() + 下の範囲list.len()));
+    境目list.extend(上の範囲list.iter().flat_map(|範囲| [(範囲.左(), 境目の側::上), (範囲.右(), 境目の側::上)]));
+    境目list.extend(下の範囲list.iter().flat_map(|範囲| [(範囲.左(), 境目の側::下), (範囲.右(), 境目の側::下)]));
+    境目list.sort_by(|甲, 乙| 甲.0.total_cmp(&乙.0));
     let 幅 = 画素の倍率.calc縁のぼかしの幅();
     let (mut 上で塗るか, mut 下で塗るか) = (false, false);
-    let mut 四角形List = Vec::new();
+    let mut 四角形list = Vec::new();
     let mut 前の境目 = f64::NEG_INFINITY;
-    for (境目, 側) in 境目List {
+    for (境目, 側) in 境目list {
         if 上で塗るか != 下で塗るか && 境目 - 前の境目 > 無視する幅 {
             let 外へのずれ = ずれ::new(0.0, if 上で塗るか { 幅 } else { -幅 });
-            四角形List.push(calcぼかしの四角形(点::new(前の境目, 高さ), 点::new(境目, 高さ), 外へのずれ));
+            四角形list.push(calcぼかしの四角形(点::new(前の境目, 高さ), 点::new(境目, 高さ), 外へのずれ));
         }
         match 側 {
             境目の側::上 => 上で塗るか = !上で塗るか,
@@ -37,7 +37,7 @@ pub(super) fn calc水平な境目のぼかしの四角形List(上の範囲List: 
         }
         前の境目 = 境目;
     }
-    四角形List
+    四角形list
 }
 
 // 上と下の範囲の端が丸めの差だけずれた所にできる、見えない細さの食い違いは、ぼかしを付けない。

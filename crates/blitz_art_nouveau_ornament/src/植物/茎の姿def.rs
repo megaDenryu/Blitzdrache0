@@ -58,17 +58,17 @@ impl 茎の姿 {
             return;
         }
         let 刻み数 = calc切り上げた番号(伸び * 52.0, 52).max(10);
-        let 点List: Vec<点> = (0..=刻み数).map(|番号| self.曲線.calc点((to実数(番号) / to実数(刻み数)) * 伸び)).collect();
+        let 点list: Vec<点> = (0..=刻み数).map(|番号| self.曲線.calc点((to実数(番号) / to実数(刻み数)) * 伸び)).collect();
         列.set線の端(線の端::丸);
         列.set線の継ぎ目(線の継ぎ目::丸);
-        self.線を引く(列, &点List, 刻み数, 版の色::インク, 1.9);
-        self.線を引く(列, &点List, 刻み数, self.芯の色, 0.0);
+        self.線を引く(列, &点list, 刻み数, 版の色::インク, 1.9);
+        self.線を引く(列, &点list, 刻み数, self.芯の色, 0.0);
     }
 
     /// 区間ごとに太さを変えるため、1本の経路でなく区間ごとに線を引く。JS の `render茎の線` に当たる。
-    fn 線を引く(&self, 列: &mut 描く操作の列, 点List: &[点], 区間の数: u32, 線の色: 色, 足す太さ: f64) {
+    fn 線を引く(&self, 列: &mut 描く操作の列, 点list: &[点], 区間の数: u32, 線の色: 色, 足す太さ: f64) {
         列.set線の色(線の色);
-        for ((始め, 終わり), 番号) in 点List.iter().zip(点List.iter().skip(1)).zip(0u32..) {
+        for ((始め, 終わり), 番号) in 点list.iter().zip(点list.iter().skip(1)).zip(0u32..) {
             let 割合 = to実数(番号) / to実数(区間の数);
             let 太さ = calc線形補間(self.根元の太さ, self.先の太さ, 割合.powf(0.8));
             列.経路を空にする();

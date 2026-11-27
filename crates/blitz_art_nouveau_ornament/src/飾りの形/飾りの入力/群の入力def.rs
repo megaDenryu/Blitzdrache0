@@ -14,7 +14,7 @@ use crate::飾りの形::輪郭の形::飾りの輪郭;
 pub struct 群の入力 {
     種類: 群の種類,
     矩形: 矩形,
-    項目List: Vec<群の項目>,
+    項目list: Vec<群の項目>,
 }
 
 impl M不変Data for 群の入力 {}
@@ -22,8 +22,8 @@ impl MValueObject for 群の入力 {}
 
 impl 群の入力 {
     /// 種類・群の矩形・項目の列から作る。
-    pub fn new(種類: 群の種類, 矩形: 矩形, 項目List: Vec<群の項目>) -> Self {
-        Self { 種類, 矩形, 項目List }
+    pub fn new(種類: 群の種類, 矩形: 矩形, 項目list: Vec<群の項目>) -> Self {
+        Self { 種類, 矩形, 項目list }
     }
 
     /// 群の種類。
@@ -37,8 +37,8 @@ impl 群の入力 {
     }
 
     /// 項目の列。
-    pub fn 項目List(&self) -> &[群の項目] {
-        &self.項目List
+    pub fn 項目list(&self) -> &[群の項目] {
+        &self.項目list
     }
 
     /// 群の二重線と、二重線のほかに描く線。画面の座標である。
@@ -47,7 +47,7 @@ impl 群の入力 {
         let 大きさ = self.矩形.幅と高さ();
         let 局所の輪郭 = match self.種類 {
             群の種類::切り替えの群 => calc切り替えの群の二重線(大きさ, &self.calc局所の仕切りのxList()),
-            群の種類::再生の連結ボタン => match 核の項目の番号(self.項目List.len()).and_then(|番号| self.項目List.get(番号)) {
+            群の種類::再生の連結ボタン => match 核の項目の番号(self.項目list.len()).and_then(|番号| self.項目list.get(番号)) {
                 Some(核) => calc核の幅を決めた再生の連結ボタンの二重線(大きさ, 核.矩形().幅()),
                 None => calc再生の連結ボタンの二重線(大きさ),
             },
@@ -57,6 +57,6 @@ impl 群の入力 {
 
     /// 隣り合う項目の、右の辺と左の辺の真ん中の x を、群の左端からの距離で並べたもの。
     fn calc局所の仕切りのxList(&self) -> Vec<f64> {
-        self.項目List.windows(2).map(|組| (組[0].矩形().右下().x() + 組[1].矩形().左()) / 2.0 - self.矩形.左()).collect()
+        self.項目list.windows(2).map(|組| (組[0].矩形().右下().x() + 組[1].矩形().左()) / 2.0 - self.矩形.左()).collect()
     }
 }

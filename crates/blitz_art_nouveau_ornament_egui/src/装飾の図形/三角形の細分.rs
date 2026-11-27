@@ -3,12 +3,12 @@
 
 use super::{三角形, 四角形};
 
-pub(super) fn calc四角形を細かく分けた三角形List(四角形List: Vec<四角形>, 辺の上限: f64) -> Vec<三角形> {
-    let mut 細かくした三角形List = Vec::with_capacity(2 * 四角形List.len());
-    let mut 分ける三角形List: Vec<三角形> = 四角形List.into_iter().flat_map(|[甲, 乙, 丙, 丁]| [[甲, 乙, 丙], [甲, 丙, 丁]]).collect();
-    while let Some([甲, 乙, 丙]) = 分ける三角形List.pop() {
-        let 辺List = [(甲, 乙, 丙), (乙, 丙, 甲), (丙, 甲, 乙)];
-        let 長い辺 = 辺List
+pub(super) fn calc四角形を細かく分けた三角形list(四角形list: Vec<四角形>, 辺の上限: f64) -> Vec<三角形> {
+    let mut 細かくした三角形list = Vec::with_capacity(2 * 四角形list.len());
+    let mut 分ける三角形list: Vec<三角形> = 四角形list.into_iter().flat_map(|[甲, 乙, 丙, 丁]| [[甲, 乙, 丙], [甲, 丙, 丁]]).collect();
+    while let Some([甲, 乙, 丙]) = 分ける三角形list.pop() {
+        let 辺list = [(甲, 乙, 丙), (乙, 丙, 甲), (丙, 甲, 乙)];
+        let 長い辺 = 辺list
             .into_iter()
             .max_by(|(甲の始め, 甲の終わり, _), (乙の始め, 乙の終わり, _)| (甲の終わり.点() - 甲の始め.点()).calc長さ().total_cmp(&(乙の終わり.点() - 乙の始め.点()).calc長さ()));
         let Some((始め, 終わり, 向かい)) = 長い辺 else {
@@ -16,12 +16,12 @@ pub(super) fn calc四角形を細かく分けた三角形List(四角形List: Vec
         };
         let 長さ = (終わり.点() - 始め.点()).calc長さ();
         if 長さ.is_nan() || 長さ <= 辺の上限 {
-            細かくした三角形List.push([甲, 乙, 丙]);
+            細かくした三角形list.push([甲, 乙, 丙]);
             continue;
         }
         let 真ん中 = 始め.calc間の頂点(&終わり, 0.5);
-        分ける三角形List.push([始め, 真ん中, 向かい]);
-        分ける三角形List.push([真ん中, 終わり, 向かい]);
+        分ける三角形list.push([始め, 真ん中, 向かい]);
+        分ける三角形list.push([真ん中, 終わり, 向かい]);
     }
-    細かくした三角形List
+    細かくした三角形list
 }

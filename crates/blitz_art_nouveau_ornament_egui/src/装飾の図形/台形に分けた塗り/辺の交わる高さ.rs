@@ -9,17 +9,17 @@ use super::水平でない辺;
 const 端とみなす割合: f64 = 1e-12;
 
 // 全部の辺の組の交わる高さ。上の端の y の順に辺を見て、y の範囲が重なりうる辺とだけ比べる。
-pub(super) fn calc交わる高さList(辺List: &[水平でない辺]) -> Vec<f64> {
-    let mut 上から順 = 辺List.to_vec();
+pub(super) fn calc交わる高さlist(辺list: &[水平でない辺]) -> Vec<f64> {
+    let mut 上から順 = 辺list.to_vec();
     上から順.sort_by(|甲, 乙| 甲.上の端().y().total_cmp(&乙.上の端().y()));
-    let mut 重なりうる辺List: Vec<水平でない辺> = Vec::new();
-    let mut 高さList = Vec::new();
+    let mut 重なりうる辺list: Vec<水平でない辺> = Vec::new();
+    let mut 高さlist = Vec::new();
     for 辺 in 上から順 {
-        重なりうる辺List.retain(|相手| 相手.下の端().y() > 辺.上の端().y());
-        高さList.extend(重なりうる辺List.iter().filter_map(|相手| calc交わる高さ(&辺, 相手)));
-        重なりうる辺List.push(辺);
+        重なりうる辺list.retain(|相手| 相手.下の端().y() > 辺.上の端().y());
+        高さlist.extend(重なりうる辺list.iter().filter_map(|相手| calc交わる高さ(&辺, 相手)));
+        重なりうる辺list.push(辺);
     }
-    高さList
+    高さlist
 }
 
 // 2本の辺がどちらの端でもない所で交わるなら、その点の y。x の範囲が重ならない組と平行な組は交わらない。

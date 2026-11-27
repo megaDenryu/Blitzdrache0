@@ -12,31 +12,31 @@ use crate::色::{塗りの色, 版の色};
 pub struct 描く操作の列 {
     経路: 作りかけの経路,
     今の状態: 描く状態,
-    積んだ状態List: Vec<描く状態>, // Canvas の `save()` で積んだ状態
-    操作List: Vec<描く操作>,
+    積んだ状態list: Vec<描く状態>, // Canvas の `save()` で積んだ状態
+    操作list: Vec<描く操作>,
 }
 
 impl 描く操作の列 {
     /// 書いた順の描く操作。
-    pub fn 操作List(&self) -> &[描く操作] {
-        &self.操作List
+    pub fn 操作list(&self) -> &[描く操作] {
+        &self.操作list
     }
 
     /// 列を使い切って、書いた順の描く操作を渡す。
-    pub fn into操作List(self) -> Vec<描く操作> {
-        self.操作List
+    pub fn into操作list(self) -> Vec<描く操作> {
+        self.操作list
     }
 
     /// 今の描く状態を積む。Canvas の `save()`。
     pub fn 状態を積む(&mut self) {
-        self.積んだ状態List.push(self.今の状態.clone());
+        self.積んだ状態list.push(self.今の状態.clone());
     }
 
     /// 最後に積んだ描く状態へ戻す。Canvas の `restore()`。Canvas と同じく、積んだ状態が無ければ何もしない。
     /// 注意: JS で釣り合っていた `save` と `restore` が移植で崩れたことに気づけるよう、開発のビルドでは止める。
     pub fn 状態を戻す(&mut self) {
-        debug_assert!(!self.積んだ状態List.is_empty(), "積んだ状態が無いのに状態を戻そうとした");
-        if let Some(積んだ状態) = self.積んだ状態List.pop() {
+        debug_assert!(!self.積んだ状態list.is_empty(), "積んだ状態が無いのに状態を戻そうとした");
+        if let Some(積んだ状態) = self.積んだ状態list.pop() {
             self.今の状態 = 積んだ状態;
         }
     }
@@ -151,7 +151,7 @@ impl 描く操作の列 {
     pub fn 塗る(&mut self) {
         let 経路 = self.経路.to固めた経路();
         if !経路.空か() {
-            self.操作List.push(描く操作::塗る(self.今の状態.to塗る操作(経路)));
+            self.操作list.push(描く操作::塗る(self.今の状態.to塗る操作(経路)));
         }
     }
 
@@ -159,7 +159,7 @@ impl 描く操作の列 {
     pub fn 線を引く(&mut self) {
         let 経路 = self.経路.to固めた経路();
         if !経路.空か() {
-            self.操作List.push(描く操作::線を引く(self.今の状態.to線を引く操作(経路)));
+            self.操作list.push(描く操作::線を引く(self.今の状態.to線を引く操作(経路)));
         }
     }
 

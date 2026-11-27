@@ -16,7 +16,7 @@ pub struct 茎の定義 {
     揺れ: Option<f64>,
     遅れ: Option<f64>,
     速さ: Option<f64>,
-    付くものList: Vec<付くもの>,
+    付くものlist: Vec<付くもの>,
 }
 
 impl M不変Data for 茎の定義 {}
@@ -32,7 +32,7 @@ impl 茎の定義 {
             揺れ: None,
             遅れ: None,
             速さ: None,
-            付くものList: Vec::new(),
+            付くものlist: Vec::new(),
         }
     }
 
@@ -88,7 +88,7 @@ impl 茎の定義 {
     /// 付くものを1つ足した茎の定義。足した順に並ぶ。
     #[must_use]
     pub fn with付くもの(mut self, 付くもの: 付くもの) -> Self {
-        self.付くものList.push(付くもの);
+        self.付くものlist.push(付くもの);
         self
     }
 
@@ -128,7 +128,7 @@ impl 茎の定義 {
     }
 
     /// 付くものの列。
-    pub fn 付くものList(&self) -> &[付くもの] {
-        &self.付くものList
+    pub fn 付くものlist(&self) -> &[付くもの] {
+        &self.付くものlist
     }
 }

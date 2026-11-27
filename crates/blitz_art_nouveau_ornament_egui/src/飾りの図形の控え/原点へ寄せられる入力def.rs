@@ -36,7 +36,7 @@ impl 原点へ寄せられる入力 for 枠の入力 {
         枠の入力::new(
             self.枠の矩形().with平行移動(ずれ),
             self.前に出ているタブ().as_ref().map(タブを動かす),
-            self.奥のタブList().iter().map(タブを動かす).collect(),
+            self.奥のタブlist().iter().map(タブを動かす).collect(),
             self.地を塗るか(),
         )
     }
@@ -58,7 +58,7 @@ impl 原点へ寄せられる入力 for 群の入力 {
     }
 
     fn with平行移動(&self, ずれ: ずれ) -> Self {
-        let 項目List = self.項目List().iter().map(|項目| 群の項目::new(項目.矩形().with平行移動(ずれ), 項目.状態())).collect();
-        群の入力::new(self.種類(), self.矩形().with平行移動(ずれ), 項目List)
+        let 項目list = self.項目list().iter().map(|項目| 群の項目::new(項目.矩形().with平行移動(ずれ), 項目.状態())).collect();
+        群の入力::new(self.種類(), self.矩形().with平行移動(ずれ), 項目list)
     }
 }

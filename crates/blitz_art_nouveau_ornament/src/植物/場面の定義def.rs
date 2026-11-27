@@ -37,8 +37,8 @@ pub struct 場面の定義 {
     基準の決め方: 基準の長さの決め方,
     揺れの速さ: f64,
     揺れの位相: f64,
-    根の茎List: Vec<根の茎の定義>,
-    後から付ける部品List: Vec<後から付ける部品>,
+    根の茎list: Vec<根の茎の定義>,
+    後から付ける部品list: Vec<後から付ける部品>,
 }
 
 impl M不変Data for 場面の定義 {}
@@ -50,8 +50,8 @@ impl 場面の定義 {
             基準の決め方,
             揺れの速さ: 0.0,
             揺れの位相: 0.0,
-            根の茎List: Vec::new(),
-            後から付ける部品List: Vec::new(),
+            根の茎list: Vec::new(),
+            後から付ける部品list: Vec::new(),
         }
     }
 
@@ -72,14 +72,14 @@ impl 場面の定義 {
     /// 根の茎を1本足した場面の定義。足した順に奥行きが大きくなる。
     #[must_use]
     pub fn with根の茎(mut self, 根の茎: 根の茎の定義) -> Self {
-        self.根の茎List.push(根の茎);
+        self.根の茎list.push(根の茎);
         self
     }
 
     /// 後から付ける部品を1つ足した場面の定義。足した順に付ける。
     #[must_use]
     pub fn with後から付ける部品(mut self, 部品: 後から付ける部品) -> Self {
-        self.後から付ける部品List.push(部品);
+        self.後から付ける部品list.push(部品);
         self
     }
 
@@ -99,12 +99,12 @@ impl 場面の定義 {
     }
 
     /// 根の茎の列。
-    pub fn 根の茎List(&self) -> &[根の茎の定義] {
-        &self.根の茎List
+    pub fn 根の茎list(&self) -> &[根の茎の定義] {
+        &self.根の茎list
     }
 
     /// 後から付ける部品の列。
-    pub fn 後から付ける部品List(&self) -> &[後から付ける部品] {
-        &self.後から付ける部品List
+    pub fn 後から付ける部品list(&self) -> &[後から付ける部品] {
+        &self.後から付ける部品list
     }
 }

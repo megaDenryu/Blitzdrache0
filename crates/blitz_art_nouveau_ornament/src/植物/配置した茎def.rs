@@ -11,8 +11,8 @@ pub struct 配置した茎 {
     時間: 伸びの時間,
     奥行き: u32,
     太さと色: 茎の太さと色,
-    子の茎List: Vec<配置した茎>,
-    器官List: Vec<配置した器官>,
+    子の茎list: Vec<配置した茎>,
+    器官list: Vec<配置した器官>,
 }
 
 impl 配置した茎 {
@@ -23,19 +23,19 @@ impl 配置した茎 {
             時間,
             奥行き,
             太さと色,
-            子の茎List: Vec::new(),
-            器官List: Vec::new(),
+            子の茎list: Vec::new(),
+            器官list: Vec::new(),
         }
     }
 
     /// 子の茎を足す。
     pub(super) fn 子の茎を足す(&mut self, 子: Self) {
-        self.子の茎List.push(子);
+        self.子の茎list.push(子);
     }
 
     /// 器官を足す。
     pub(super) fn 器官を足す(&mut self, 器官: 配置した器官) {
-        self.器官List.push(器官);
+        self.器官list.push(器官);
     }
 
     /// 配置した茎の元の曲線(揺れていない)。
@@ -51,27 +51,27 @@ impl 配置した茎 {
     /// この茎と子孫のうち、いちばん遅く終わる時刻。JS の `calc終わる時刻` に当たる。
     pub(super) fn calc終わる時刻(&self) -> f64 {
         let 茎の終わり = self.時間.calc終わる時刻();
-        let 器官の終わり = self.器官List.iter().fold(茎の終わり, |終わり, 器官| 終わり.max(器官.calc終わる時刻()));
-        self.子の茎List.iter().fold(器官の終わり, |終わり, 子| 終わり.max(子.calc終わる時刻()))
+        let 器官の終わり = self.器官list.iter().fold(茎の終わり, |終わり, 器官| 終わり.max(器官.calc終わる時刻()));
+        self.子の茎list.iter().fold(器官の終わり, |終わり, 子| 終わり.max(子.calc終わる時刻()))
     }
 
     /// 時刻での姿を、描く順に並べる前の描くものとして集める。伸びが0以下の茎は、子孫ごと何も集めない。
-    pub(super) fn 根の姿を集める<'a>(&'a self, 条件: &姿を集める条件, 姿List: &mut Vec<描くものの姿<'a>>) {
-        self.姿を集める(None, 条件, 姿List);
+    pub(super) fn 根の姿を集める<'a>(&'a self, 条件: &姿を集める条件, 姿list: &mut Vec<描くものの姿<'a>>) {
+        self.姿を集める(None, 条件, 姿list);
     }
 
     /// 親の曲線を受けて、付け根ごと親と一緒に揺らして集める。
-    fn 姿を集める<'a>(&'a self, 親: Option<&親の曲線>, 条件: &姿を集める条件, 姿List: &mut Vec<描くものの姿<'a>>) {
+    fn 姿を集める<'a>(&'a self, 親: Option<&親の曲線>, 条件: &姿を集める条件, 姿list: &mut Vec<描くものの姿<'a>>) {
         let 伸び = self.時間.calc伸び(条件.時刻);
         if 伸び <= 0.0 {
             return;
         }
         let 曲線 = self.曲線.calc揺れた曲線(親, 条件.基準の揺れ);
-        姿List.push(描くものの姿::茎(self.太さと色.to茎の姿(self.奥行き, 曲線, 伸び)));
-        姿List.extend(self.器官List.iter().filter_map(|器官| 器官.calc姿(self.奥行き, &曲線, 伸び, 条件)).map(描くものの姿::器官));
+        姿list.push(描くものの姿::茎(self.太さと色.to茎の姿(self.奥行き, 曲線, 伸び)));
+        姿list.extend(self.器官list.iter().filter_map(|器官| 器官.calc姿(self.奥行き, &曲線, 伸び, 条件)).map(描くものの姿::器官));
         let 自分 = 親の曲線::new(*self.曲線.元(), 曲線);
-        for 子 in &self.子の茎List {
-            子.姿を集める(Some(&自分), 条件, 姿List);
+        for 子 in &self.子の茎list {
+            子.姿を集める(Some(&自分), 条件, 姿list);
         }
     }
 }

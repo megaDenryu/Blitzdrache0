@@ -19,9 +19,9 @@ pub struct 装飾の図形 {
 
 impl 装飾の図形 {
     /// 描く操作を列の順に読んで作る。外の行列は描く操作の座標を egui の点の座標へ写す行列(区画の位置など)であり、画素の倍率は曲線を分ける細かさと縁のぼかしの幅を決める。
-    pub fn from描く操作List(操作List: &[描く操作], 外の行列: &変換の行列, 画素の倍率: &画素の倍率) -> Self {
+    pub fn from描く操作list(操作list: &[描く操作], 外の行列: &変換の行列, 画素の倍率: &画素の倍率) -> Self {
         let mut 作りかけ = 作りかけのメッシュ::default();
-        for 操作 in 操作List {
+        for 操作 in 操作list {
             let 領域 = match 操作 {
                 描く操作::塗る(塗る操作) => 塗る領域::from塗る操作(塗る操作, 外の行列, 画素の倍率),
                 描く操作::線を引く(線を引く操作) => 塗る領域::from線を引く操作(線を引く操作, 外の行列, 画素の倍率),
@@ -34,9 +34,9 @@ impl 装飾の図形 {
     }
 
     /// 重ねる順(奥から手前)に並べた図形を、1つの図形にまとめる。後の図形が先の図形の上に重なる。
-    pub fn from重ねる順の図形List(図形List: impl IntoIterator<Item = 装飾の図形>) -> Self {
+    pub fn from重ねる順の図形list(図形list: impl IntoIterator<Item = 装飾の図形>) -> Self {
         let mut メッシュ = Mesh::default();
-        for 図形 in 図形List {
+        for 図形 in 図形list {
             メッシュ.append_ref(&図形.メッシュ);
         }
         Self { メッシュ: Arc::new(メッシュ) }

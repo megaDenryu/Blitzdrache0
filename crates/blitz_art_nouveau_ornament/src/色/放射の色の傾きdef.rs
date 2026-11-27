@@ -11,7 +11,7 @@ use crate::幾何::円;
 pub struct 放射の色の傾き {
     始めの円: 円,
     終わりの円: 円,
-    止まりList: 色の止まりList,
+    止まりlist: 色の止まりList,
 }
 
 impl M不変Data for 放射の色の傾き {}
@@ -23,7 +23,7 @@ impl 放射の色の傾き {
         Self {
             始めの円,
             終わりの円,
-            止まりList: 色の止まりList::default(),
+            止まりlist: 色の止まりList::default(),
         }
     }
 
@@ -33,7 +33,7 @@ impl 放射の色の傾き {
         Self {
             始めの円: self.始めの円,
             終わりの円: self.終わりの円,
-            止まりList: self.止まりList.with色の止まり(位置, 色),
+            止まりlist: self.止まりlist.with色の止まり(位置, 色),
         }
     }
 
@@ -48,7 +48,7 @@ impl 放射の色の傾き {
     }
 
     /// 位置の昇順に並んだ色の止まり。
-    pub fn 色の止まりList(&self) -> &色の止まりList {
-        &self.止まりList
+    pub fn 色の止まりlist(&self) -> &色の止まりList {
+        &self.止まりlist
     }
 }

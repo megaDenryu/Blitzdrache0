@@ -10,7 +10,7 @@ use super::画素の倍率;
 // 折れ線は元の曲線から、画素の倍率で決めた距離より離れない。続けて同じ点は1つにまとめる。閉じた部分経路は、最後の点から最初の点へ戻る辺を持つものとして読む。
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 平らにした部分経路 {
-    点List: Vec<点>,
+    点list: Vec<点>,
     閉じているか: bool,
 }
 
@@ -20,35 +20,35 @@ impl MValueObject for 平らにした部分経路 {}
 impl 平らにした部分経路 {
     // 部分経路の点を外の行列で egui の点の座標へ写し、曲線と弧を折れ線に分ける。ベジェ曲線は写した後の制御点で分ける(アフィン変換で写しても同じ曲線であるため)。
     pub(super) fn from部分経路(部分経路: &部分経路, 外の行列: &変換の行列, 画素の倍率: &画素の倍率) -> Self {
-        let mut 折れ線 = 作りかけの折れ線 { 点List: Vec::new() };
+        let mut 折れ線 = 作りかけの折れ線 { 点list: Vec::new() };
         let mut 前の終点 = 外の行列.calc写した点(部分経路.始点());
         折れ線.点を足す(前の終点);
-        for 区間 in 部分経路.区間List() {
+        for 区間 in 部分経路.区間list() {
             折れ線.区間を足す(前の終点, 区間, 外の行列, 画素の倍率);
             前の終点 = 外の行列.calc写した点(区間.calc終点());
         }
         Self {
-            点List: 折れ線.点List,
+            点list: 折れ線.点list,
             閉じているか: 部分経路.閉じているか(),
         }
     }
 
-    pub(super) fn 点List(&self) -> &[点] {
-        &self.点List
+    pub(super) fn 点list(&self) -> &[点] {
+        &self.点list
     }
 
     pub(super) fn 閉じているか(&self) -> bool {
         self.閉じているか
     }
 
-    pub(super) fn into点List(self) -> Vec<点> {
-        self.点List
+    pub(super) fn into点list(self) -> Vec<点> {
+        self.点list
     }
 }
 
 // 作りかけの折れ線とは、平らにした部分経路を作るあいだ、点を書き足していく折れ線のことである。
 struct 作りかけの折れ線 {
-    点List: Vec<点>,
+    点list: Vec<点>,
 }
 
 impl 作りかけの折れ線 {
@@ -91,8 +91,8 @@ impl 作りかけの折れ線 {
     }
 
     fn 点を足す(&mut self, 点: 点) {
-        if self.点List.last() != Some(&点) {
-            self.点List.push(点);
+        if self.点list.last() != Some(&点) {
+            self.点list.push(点);
         }
     }
 }

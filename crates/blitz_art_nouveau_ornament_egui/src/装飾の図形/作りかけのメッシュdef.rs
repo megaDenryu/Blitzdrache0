@@ -16,14 +16,14 @@ impl 作りかけのメッシュ {
     // 塗る領域を、頂点の色を付けて足す。切り抜きが無い台形は、台形と左右のぼかしの頂点を共有して足す。切り抜きがあれば、四角形か三角形を1つずつ切り抜きの凸の多角形で順に切ってから足す。
     pub(super) fn 塗る領域を足す(&mut self, 領域: &塗る領域, 画素の倍率: &画素の倍率) {
         match 領域.calcメッシュへ足す形(画素の倍率) {
-            メッシュへ足す形::台形に分けた形(形) if 領域.切る形List().is_empty() => {
-                for 台形 in 形.台形List() {
+            メッシュへ足す形::台形に分けた形(形) if 領域.切る形list().is_empty() => {
+                for 台形 in 形.台形list() {
                     self.ぼかしを付けた台形を足す(台形, 領域);
                 }
-                self.切った多角形Listを足す(形.水平なぼかしList(), 領域);
+                self.切った多角形listを足す(形.水平なぼかしlist(), 領域);
             }
-            メッシュへ足す形::台形に分けた形(形) => self.切った多角形Listを足す(&形.calc四角形List(), 領域),
-            メッシュへ足す形::細かく分けた三角形List(三角形List) => self.切った多角形Listを足す(&三角形List, 領域),
+            メッシュへ足す形::台形に分けた形(形) => self.切った多角形listを足す(&形.calc四角形list(), 領域),
+            メッシュへ足す形::細かく分けた三角形list(三角形list) => self.切った多角形listを足す(&三角形list, 領域),
         }
     }
 
@@ -33,21 +33,21 @@ impl 作りかけのメッシュ {
 
     // 台形の8つの頂点を1回ずつ足し、台形と左右のぼかしの3つの四角形を、最初の頂点から扇の形の三角形に分けて足す。
     fn ぼかしを付けた台形を足す(&mut self, 台形: &ぼかしを付けた台形, 領域: &塗る領域) {
-        let 番号List = 台形.calc頂点List().map(|頂点| self.頂点を足す(&頂点, 領域));
-        for [甲, 乙, 丙, 丁] in ぼかしを付けた台形::四角形の頂点の番号List() {
-            self.メッシュ.add_triangle(番号List[甲], 番号List[乙], 番号List[丙]);
-            self.メッシュ.add_triangle(番号List[甲], 番号List[丙], 番号List[丁]);
+        let 番号list = 台形.calc頂点list().map(|頂点| self.頂点を足す(&頂点, 領域));
+        for [甲, 乙, 丙, 丁] in ぼかしを付けた台形::四角形の頂点の番号list() {
+            self.メッシュ.add_triangle(番号list[甲], 番号list[乙], 番号list[丙]);
+            self.メッシュ.add_triangle(番号list[甲], 番号list[丙], 番号list[丁]);
         }
     }
 
     // 凸の多角形の並びを、切り抜きがあれば切り抜きの凸の多角形で順に切ってから足す。
-    fn 切った多角形Listを足す<const 頂点の数: usize>(&mut self, 多角形List: &[[図形の頂点; 頂点の数]], 領域: &塗る領域) {
-        for 多角形 in 多角形List {
-            if 領域.切る形List().is_empty() {
+    fn 切った多角形listを足す<const 頂点の数: usize>(&mut self, 多角形list: &[[図形の頂点; 頂点の数]], 領域: &塗る領域) {
+        for 多角形 in 多角形list {
+            if 領域.切る形list().is_empty() {
                 self.多角形を足す(多角形, 領域);
                 continue;
             }
-            let 切った多角形 = 領域.切る形List().iter().fold(多角形.to_vec(), |多角形, 切る形| 切る形.calc切った多角形(&多角形));
+            let 切った多角形 = 領域.切る形list().iter().fold(多角形.to_vec(), |多角形, 切る形| 切る形.calc切った多角形(&多角形));
             self.多角形を足す(&切った多角形, 領域);
         }
     }
@@ -57,9 +57,9 @@ impl 作りかけのメッシュ {
         if 多角形.len() < 3 {
             return;
         }
-        let 番号List: Vec<u32> = 多角形.iter().map(|頂点| self.頂点を足す(頂点, 領域)).collect();
-        for 隣り合う番号 in 番号List[1..].windows(2) {
-            self.メッシュ.add_triangle(番号List[0], 隣り合う番号[0], 隣り合う番号[1]);
+        let 番号list: Vec<u32> = 多角形.iter().map(|頂点| self.頂点を足す(頂点, 領域)).collect();
+        for 隣り合う番号 in 番号list[1..].windows(2) {
+            self.メッシュ.add_triangle(番号list[0], 隣り合う番号[0], 隣り合う番号[1]);
         }
     }
 

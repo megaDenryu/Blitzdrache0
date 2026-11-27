@@ -11,9 +11,9 @@ use crate::幾何::点;
 /// 足すたびに書き換えるので、設計解釈マーカーを付けない。
 #[derive(Debug, Default)]
 pub(super) struct 作りかけの経路 {
-    済んだ部分経路List: Vec<部分経路>, // 次の部分経路が始まったか閉じた部分経路
+    済んだ部分経路list: Vec<部分経路>, // 次の部分経路が始まったか閉じた部分経路
     今の始点: Option<点>,              // 今の部分経路の始点。`None` なら部分経路がまだ無い
-    今の区間List: Vec<経路の区間>,
+    今の区間list: Vec<経路の区間>,
     固めた経路の控え: Option<Arc<経路>>,
 }
 
@@ -71,30 +71,30 @@ impl 作りかけの経路 {
         if let Some(控え) = &self.固めた経路の控え {
             return Arc::clone(控え);
         }
-        let mut 部分経路List = self.済んだ部分経路List.clone();
-        if let (Some(始点), false) = (self.今の始点, self.今の区間List.is_empty()) {
-            部分経路List.push(部分経路::new(始点, self.今の区間List.clone(), false));
+        let mut 部分経路list = self.済んだ部分経路list.clone();
+        if let (Some(始点), false) = (self.今の始点, self.今の区間list.is_empty()) {
+            部分経路list.push(部分経路::new(始点, self.今の区間list.clone(), false));
         }
-        let 固めた経路 = Arc::new(経路::from部分経路List(部分経路List));
+        let 固めた経路 = Arc::new(経路::from部分経路list(部分経路list));
         self.固めた経路の控え = Some(Arc::clone(&固めた経路));
         固めた経路
     }
 
     fn 今の点(&self) -> Option<点> {
         let 始点 = self.今の始点?;
-        Some(self.今の区間List.last().map_or(始点, 経路の区間::calc終点))
+        Some(self.今の区間list.last().map_or(始点, 経路の区間::calc終点))
     }
 
     fn 区間を足す(&mut self, 区間: 経路の区間) {
-        self.今の区間List.push(区間);
+        self.今の区間list.push(区間);
         self.固めた経路の控え = None;
     }
 
     // 今の部分経路に区間があれば済んだ部分経路へ移し、今の部分経路を無くす。区間の無い部分経路は何も描かないので捨てる。
     fn 今の部分経路を済ませる(&mut self, 閉じるか: bool) {
-        let 区間List = std::mem::take(&mut self.今の区間List);
-        if let (Some(始点), false) = (self.今の始点.take(), 区間List.is_empty()) {
-            self.済んだ部分経路List.push(部分経路::new(始点, 区間List, 閉じるか));
+        let 区間list = std::mem::take(&mut self.今の区間list);
+        if let (Some(始点), false) = (self.今の始点.take(), 区間list.is_empty()) {
+            self.済んだ部分経路list.push(部分経路::new(始点, 区間list, 閉じるか));
         }
     }
 }

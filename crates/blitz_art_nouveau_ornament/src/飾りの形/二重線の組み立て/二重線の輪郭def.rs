@@ -2,7 +2,7 @@
 
 use blitz_design::M不変Data;
 
-use super::法線のならし::calcならした法線List;
+use super::法線のならし::calcならした法線list;
 use super::輪郭の区間def::{刻んだ点, 輪郭の区間};
 use super::{二重線, 折れ線};
 use crate::幾何::点;
@@ -15,7 +15,7 @@ const 直線の既定の刻み数: u32 = 4;
 #[derive(Debug, Clone)]
 pub struct 二重線の輪郭 {
     今の点: 点,
-    区間List: Vec<輪郭の区間>,
+    区間list: Vec<輪郭の区間>,
 }
 
 impl M不変Data for 二重線の輪郭 {}
@@ -23,7 +23,7 @@ impl M不変Data for 二重線の輪郭 {}
 impl 二重線の輪郭 {
     /// 始点から始まる、区間がまだ無い輪郭を作る。
     pub fn from始点(始点: 点) -> Self {
-        Self { 今の点: 始点, 区間List: Vec::new() }
+        Self { 今の点: 始点, 区間list: Vec::new() }
     }
 
     /// 今の点から終点へ、4点に刻む直線の区間を足した輪郭。
@@ -35,7 +35,7 @@ impl 二重線の輪郭 {
     /// 今の点から終点へ、刻み数の点に刻む直線の区間を足した輪郭。
     #[must_use]
     pub fn with刻み付きの直線(mut self, 終点: 点, 刻み数: u32) -> Self {
-        self.区間List.push(輪郭の区間::直線 { 始点: self.今の点, 終点, 刻み数 });
+        self.区間list.push(輪郭の区間::直線 { 始点: self.今の点, 終点, 刻み数 });
         self.今の点 = 終点;
         self
     }
@@ -43,7 +43,7 @@ impl 二重線の輪郭 {
     /// 今の点から終点へ、刻み数の点に刻む三次曲線の区間を足した輪郭。
     #[must_use]
     pub fn with曲線(mut self, 制御点1: 点, 制御点2: 点, 終点: 点, 刻み数: u32) -> Self {
-        self.区間List.push(輪郭の区間::曲線 {
+        self.区間list.push(輪郭の区間::曲線 {
             始点: self.今の点,
             制御点1,
             制御点2,
@@ -65,14 +65,14 @@ impl 二重線の輪郭 {
     }
 
     fn to二重線(&self, 間隔: f64, 閉じるか: bool) -> 二重線 {
-        let 刻んだ点List = self.calc刻んだ点List();
-        let 法線List = calcならした法線List(&刻んだ点List);
-        let 外の点List: Vec<点> = 刻んだ点List.iter().map(|刻んだ点| 刻んだ点.位置).collect();
-        let 内の点List: Vec<点> = 外の点List.iter().zip(&法線List).map(|(点, 法線)| 点::new(点.x() + 法線.x() * 間隔, 点.y() + 法線.y() * 間隔)).collect();
-        二重線::new(折れ線::new(外の点List, 閉じるか), 折れ線::new(内の点List, 閉じるか))
+        let 刻んだ点list = self.calc刻んだ点list();
+        let 法線list = calcならした法線list(&刻んだ点list);
+        let 外の点list: Vec<点> = 刻んだ点list.iter().map(|刻んだ点| 刻んだ点.位置).collect();
+        let 内の点list: Vec<点> = 外の点list.iter().zip(&法線list).map(|(点, 法線)| 点::new(点.x() + 法線.x() * 間隔, 点.y() + 法線.y() * 間隔)).collect();
+        二重線::new(折れ線::new(外の点list, 閉じるか), 折れ線::new(内の点list, 閉じるか))
     }
 
-    fn calc刻んだ点List(&self) -> Vec<刻んだ点> {
-        self.区間List.iter().enumerate().flat_map(|(番号, 区間)| 区間.calc刻んだ点List(番号 == 0)).collect()
+    fn calc刻んだ点list(&self) -> Vec<刻んだ点> {
+        self.区間list.iter().enumerate().flat_map(|(番号, 区間)| 区間.calc刻んだ点list(番号 == 0)).collect()
     }
 }

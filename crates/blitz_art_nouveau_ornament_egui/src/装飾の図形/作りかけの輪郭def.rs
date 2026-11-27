@@ -12,7 +12,7 @@ use super::線の太らせ方;
 // 継ぎ目の内側の角では線の中心の点を通って次の線分へ移る。そこにできる小さな輪も同じ向きに回るので、nonzero の規則で塗ると線分を太らせた形の和になる(Skia の線の輪郭と同じ作り方)。
 pub(super) struct 作りかけの輪郭<'a> {
     太らせ方: &'a 線の太らせ方,
-    点List: Vec<点>,
+    点list: Vec<点>,
 }
 
 // 線の側とは、線の中心の折れ線の、どちらの側の縁を足すかのことである。
@@ -29,33 +29,33 @@ const 折れないとみなす外積: f64 = 1e-9;
 
 impl<'a> 作りかけの輪郭<'a> {
     pub(super) fn from太らせ方(太らせ方: &'a 線の太らせ方) -> Self {
-        Self { 太らせ方, 点List: Vec::new() }
+        Self { 太らせ方, 点list: Vec::new() }
     }
 
-    pub(super) fn into点List(self) -> Vec<点> {
-        self.点List
+    pub(super) fn into点list(self) -> Vec<点> {
+        self.点list
     }
 
     // 局所の点を egui の点の座標へ写して足す。
     pub(super) fn 点を足す(&mut self, 局所の点: 点) {
-        self.点List.push(self.太らせ方.半幅().局所から画面へ().calc写した点(局所の点));
+        self.点list.push(self.太らせ方.半幅().局所から画面へ().calc写した点(局所の点));
     }
 
     // 反対の側の縁の点を、後ろから順に足す。
     pub(super) fn 逆順に足す(&mut self, 反対の側: Self) {
-        self.点List.extend(反対の側.点List.into_iter().rev());
+        self.点list.extend(反対の側.点list.into_iter().rev());
     }
 
     // 線の中心の折れ線の片側の縁。線分ごとに両端をずらした2点を足し、線分の間に継ぎ目を足す。閉じた線(向きが点と同じ数)は最初の点にも継ぎ目を足す。
-    pub(super) fn 片側を足す(&mut self, 点List: &[点], 向きList: &[ずれ], 側: 線の側) {
-        let 閉じているか = 向きList.len() == 点List.len();
-        for (番号, 向き) in 向きList.iter().enumerate() {
+    pub(super) fn 片側を足す(&mut self, 点list: &[点], 向きlist: &[ずれ], 側: 線の側) {
+        let 閉じているか = 向きlist.len() == 点list.len();
+        for (番号, 向き) in 向きlist.iter().enumerate() {
             if 番号 > 0 || 閉じているか {
-                self.継ぎ目を足す(点List[番号], 向きList[(番号 + 向きList.len() - 1) % 向きList.len()], *向き, 側);
+                self.継ぎ目を足す(点list[番号], 向きlist[(番号 + 向きlist.len() - 1) % 向きlist.len()], *向き, 側);
             }
             let ずらし = self.太らせ方.半幅().calc輪郭までのずれ(側.calc向けた法線(*向き));
-            self.点を足す(点List[番号] + ずらし);
-            self.点を足す(点List[(番号 + 1) % 点List.len()] + ずらし);
+            self.点を足す(点list[番号] + ずらし);
+            self.点を足す(点list[(番号 + 1) % 点list.len()] + ずらし);
         }
     }
 

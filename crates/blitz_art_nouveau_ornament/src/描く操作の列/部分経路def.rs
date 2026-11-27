@@ -10,7 +10,7 @@ use crate::幾何::点;
 #[derive(Debug, Clone, PartialEq)]
 pub struct 部分経路 {
     始点: 点,
-    区間List: Vec<経路の区間>,
+    区間list: Vec<経路の区間>,
     閉じているか: bool,
 }
 
@@ -19,8 +19,8 @@ impl MValueObject for 部分経路 {}
 
 impl 部分経路 {
     /// 始点と区間と閉じているかから作る。作るのは作りかけの経路だけであり、区間が1つ以上あることはそこで確かめる。
-    pub(super) fn new(始点: 点, 区間List: Vec<経路の区間>, 閉じているか: bool) -> Self {
-        Self { 始点, 区間List, 閉じているか }
+    pub(super) fn new(始点: 点, 区間list: Vec<経路の区間>, 閉じているか: bool) -> Self {
+        Self { 始点, 区間list, 閉じているか }
     }
 
     /// 始まりの点(写した後)。
@@ -29,8 +29,8 @@ impl 部分経路 {
     }
 
     /// 始点から順につなぐ区間。
-    pub fn 区間List(&self) -> &[経路の区間] {
-        &self.区間List
+    pub fn 区間list(&self) -> &[経路の区間] {
+        &self.区間list
     }
 
     /// Canvas の `closePath` で閉じたか。

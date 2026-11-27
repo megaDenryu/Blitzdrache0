@@ -21,9 +21,9 @@ impl MValueObject for 凸の切り抜き {}
 impl 凸の切り抜き {
     /// 経路が凸の形であることを確かめて作る。凸でない経路は、egui の図形の層で切り抜けないので断る。
     pub fn try_from経路(経路: &経路) -> Result<Self, 経路の切り抜きError> {
-        let [部分経路] = 経路.部分経路List() else {
+        let [部分経路] = 経路.部分経路list() else {
             return Err(経路の切り抜きError::部分経路が1つでない {
-                部分経路の数: 経路.部分経路List().len()
+                部分経路の数: 経路.部分経路list().len()
             });
         };
         check凸の形(部分経路)?;
@@ -37,9 +37,9 @@ impl 凸の切り抜き {
 }
 
 fn check凸の形(部分経路: &部分経路) -> Result<(), 経路の切り抜きError> {
-    let 弧を含むか = 部分経路.区間List().iter().any(|区間| matches!(区間, 経路の区間::楕円の弧(_)));
+    let 弧を含むか = 部分経路.区間list().iter().any(|区間| matches!(区間, 経路の区間::楕円の弧(_)));
     if 弧を含むか {
-        return match 部分経路.区間List() {
+        return match 部分経路.区間list() {
             [経路の区間::楕円の弧(弧)] if 弧.全周か() => Ok(()),
             _ => Err(経路の切り抜きError::全周でない弧を含む),
         };
@@ -49,37 +49,37 @@ fn check凸の形(部分経路: &部分経路) -> Result<(), 経路の切り抜�
 
 // 始点と、区間ごとの制御点と終点を順に並べた多角形。続けて同じ点が来たら1つにまとめる。
 fn 制御点の多角形(部分経路: &部分経路) -> Vec<点> {
-    let mut 点List = vec![部分経路.始点()];
-    for 区間 in 部分経路.区間List() {
-        let 区間の点List = match *区間 {
+    let mut 点list = vec![部分経路.始点()];
+    for 区間 in 部分経路.区間list() {
+        let 区間の点list = match *区間 {
             経路の区間::直線 { 終点 } => vec![終点],
             経路の区間::二次曲線 { 制御点, 終点 } => vec![制御点, 終点],
             経路の区間::三次曲線 { 制御点1, 制御点2, 終点 } => vec![制御点1, 制御点2, 終点],
             経路の区間::楕円の弧(弧) => vec![弧.calc写した終点()],
         };
-        for 点 in 区間の点List {
-            if 点List.last() != Some(&点) {
-                点List.push(点);
+        for 点 in 区間の点list {
+            if 点list.last() != Some(&点) {
+                点list.push(点);
             }
         }
     }
-    if 点List.len() > 1 && 点List.first() == 点List.last() {
-        点List.pop();
+    if 点list.len() > 1 && 点list.first() == 点list.last() {
+        点list.pop();
     }
-    点List
+    点list
 }
 
 // 閉じた多角形の曲がりがどの頂点でも同じ向きで、曲がりの合計が1周を超えないか。点が3つ未満なら面積が無いので凸とみなす。
 // 注意: 一直線に並んだ点の外積は、変換の丸めで0の前後に揺れる。辺の長さの積に対して十分小さい外積は0とみなす。
-fn 多角形が凸か(点List: &[点]) -> bool {
-    let 点の数 = 点List.len();
+fn 多角形が凸か(点list: &[点]) -> bool {
+    let 点の数 = 点list.len();
     if 点の数 < 3 {
         return true;
     }
     let (mut 左回りを見たか, mut 右回りを見たか, mut 曲がりの合計) = (false, false, 0.0_f64);
     for 番号 in 0..点の数 {
-        let 入る辺 = 点List[(番号 + 1) % 点の数] - 点List[番号];
-        let 出る辺 = 点List[(番号 + 2) % 点の数] - 点List[(番号 + 1) % 点の数];
+        let 入る辺 = 点list[(番号 + 1) % 点の数] - 点list[番号];
+        let 出る辺 = 点list[(番号 + 2) % 点の数] - 点list[(番号 + 1) % 点の数];
         let 外積 = 入る辺.calc外積(出る辺);
         let 内積 = 入る辺.calc内積(出る辺);
         let 誤差の幅 = 1e-9 * 入る辺.calc長さ() * 出る辺.calc長さ();

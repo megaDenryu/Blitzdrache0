@@ -8,7 +8,7 @@ use super::{色, 色の止まり};
 /// 止まりが1つも無い色の傾きは、Canvas と同じく透明な黒で塗る。そう解釈するのは egui の図形の層である。
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct 色の止まりList {
-    止まりList: Vec<色の止まり>,
+    止まりlist: Vec<色の止まり>,
 }
 
 impl M不変Data for 色の止まりList {}
@@ -20,14 +20,14 @@ impl 色の止まりList {
     #[must_use]
     pub fn with色の止まり(&self, 位置: f64, 色: 色) -> Self {
         assert!((0.0..=1.0).contains(&位置), "色の止まりの位置{位置}が0〜1の範囲に無い");
-        let 足す所 = self.止まりList.partition_point(|止まり| 止まり.位置() <= 位置);
-        let mut 止まりList = self.止まりList.clone();
-        止まりList.insert(足す所, 色の止まり::new(位置, 色));
-        Self { 止まりList }
+        let 足す所 = self.止まりlist.partition_point(|止まり| 止まり.位置() <= 位置);
+        let mut 止まりlist = self.止まりlist.clone();
+        止まりlist.insert(足す所, 色の止まり::new(位置, 色));
+        Self { 止まりlist }
     }
 
     /// 位置の昇順に並んだ色の止まり。
-    pub fn 止まりList(&self) -> &[色の止まり] {
-        &self.止まりList
+    pub fn 止まりlist(&self) -> &[色の止まり] {
+        &self.止まりlist
     }
 }

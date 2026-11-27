@@ -15,7 +15,7 @@ pub(super) struct 描く状態 {
     線の色: 塗りの色,
     線の形: 線の形,
     不透明度: f64, // Canvas の `globalAlpha`
-    切り抜きList: Vec<凸の切り抜き>,
+    切り抜きlist: Vec<凸の切り抜き>,
 }
 
 impl Default for 描く状態 {
@@ -27,7 +27,7 @@ impl Default for 描く状態 {
             線の色: 塗りの色::default(),
             線の形: 線の形::default(),
             不透明度: 1.0,
-            切り抜きList: Vec::new(),
+            切り抜きlist: Vec::new(),
         }
     }
 }
@@ -81,14 +81,14 @@ impl 描く状態 {
     }
 
     pub(super) fn 切り抜きを足す(&mut self, 切り抜き: 凸の切り抜き) {
-        self.切り抜きList.push(切り抜き);
+        self.切り抜きlist.push(切り抜き);
     }
 
     pub(super) fn to塗る操作(&self, 経路: Arc<経路>) -> 塗る操作 {
-        塗る操作::new(経路, self.塗りの色.clone(), self.行列, self.不透明度, self.切り抜きList.clone())
+        塗る操作::new(経路, self.塗りの色.clone(), self.行列, self.不透明度, self.切り抜きlist.clone())
     }
 
     pub(super) fn to線を引く操作(&self, 経路: Arc<経路>) -> 線を引く操作 {
-        線を引く操作::new(経路, self.線の色.clone(), self.線の形, self.行列, self.不透明度, self.切り抜きList.clone())
+        線を引く操作::new(経路, self.線の色.clone(), self.線の形, self.行列, self.不透明度, self.切り抜きlist.clone())
     }
 }
