@@ -18,20 +18,20 @@ impl 世界の乱数の種 {
 
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct 世界の生成器の版(u32);
+pub struct 世界の生成器のバージョン(u32);
 
-impl 世界の生成器の版 {
+impl 世界の生成器のバージョン {
     pub const fn try_new(値: u32) -> Result<Self, アセットの実行時形式の読み書きError> {
-        match Self::try_fromカタログの版番号(値) {
+        match Self::try_fromカタログのバージョン番号(値) {
             Ok(版) => Ok(版),
             Err(誤り) => Err(アセットの実行時形式の読み書きError::カタログ内容(誤り)),
         }
     }
 
-    /// カタログの内容を読む工程が、版番号の失敗をカタログ内容の失敗のまま受けるための入口。`try_new`と同じ検査である。
-    pub(crate) const fn try_fromカタログの版番号(値: u32) -> Result<Self, カタログ内容の読み書きError> {
+    /// カタログの内容を読む処理が、バージョン番号の検証エラーをカタログ内容のエラーのまま返すための入口。`try_new`と同じ検査である。
+    pub(crate) const fn try_fromカタログのバージョン番号(値: u32) -> Result<Self, カタログ内容の読み書きError> {
         if 値 == 0 {
-            Err(カタログ内容の読み書きError::世界の由来が不正("生成器の版が0"))
+            Err(カタログ内容の読み書きError::世界の由来が不正("生成器のバージョンが0"))
         } else {
             Ok(Self(値))
         }
@@ -45,8 +45,7 @@ impl 世界の生成器の版 {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum 世界の由来 {
     種から生成した {
-        乱数の種: 世界の乱数の種,
-        生成器の版: 世界の生成器の版,
+        乱数の種: 世界の乱数の種, 生成器のバージョン: 世界の生成器のバージョン
     },
     #[default]
     生成による由来を持たない,

@@ -18,9 +18,9 @@ fn ファイルの開き方は無いときだけ作る形と書き足す形と�
     let 二度目の誤り = ファイルの開き方::無いときだけ作る形.try_開く(&ログ).err().map(|誤り| 誤り.kind());
     ファイルの開き方::書き足す形.try_開く(&ログ).unwrap().write_all(b"a").unwrap();
     ファイルの開き方::書き足す形.try_開く(&ログ).unwrap().write_all(b"b").unwrap();
-    let 書き足した後 = ログ.try_読む().unwrap();
+    let 書き足した後 = ログ.try_readバイト列().unwrap();
     ファイルの開き方::空にして書く形.try_開く(&ログ).unwrap().write_all(b"c").unwrap();
-    let 切り詰めた後 = ログ.try_読む().unwrap();
+    let 切り詰めた後 = ログ.try_readバイト列().unwrap();
     ディレクトリ.try_中身ごと消す().unwrap();
     let 表 = [
         ("無いときだけ作る形は在るファイルへ AlreadyExists を返す", 二度目の誤り == Some(std::io::ErrorKind::AlreadyExists)),

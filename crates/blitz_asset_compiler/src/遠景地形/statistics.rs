@@ -23,8 +23,8 @@ pub struct 遠景の沈み統計 {
 
 impl 遠景の沈み統計 {
     pub(super) fn try_calc(偏差: &セルごとの最大正偏差, 隙間: &隙間の集計, 安全幅: メートル) -> Result<Self, 遠景のコンパイルError> {
-        let mut 写し = 偏差.写し();
-        let 標本列 = 昇順に並べた標本List::from値一覧を並べ替え(&mut 写し);
+        let mut 偏差list = 偏差.to最大正偏差list();
+        let 標本列 = 昇順に並べた標本List::from値一覧を並べ替え(&mut 偏差list);
         let 最大偏差 = 標本列.最大().unwrap_or_else(|| メートル::new(0.0));
         隙間.try_正でない隙間があれば失敗にする()?;
         Ok(Self {

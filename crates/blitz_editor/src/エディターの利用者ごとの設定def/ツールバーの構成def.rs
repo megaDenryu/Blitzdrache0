@@ -80,7 +80,7 @@ pub(crate) fn read起動のときの構成(保存先: Option<&エディターの
 
 // ファイルが無ければ無い。
 fn try_read構成(パス: &絶対ファイルパス, 宣言list: &エディターの操作の宣言List) -> Result<Option<ツールバーの構成>, ツールバーの構成のreadError> {
-    let 内容 = match パス.try_読む() {
+    let 内容 = match パス.try_readバイト列() {
         Ok(内容) => 内容,
         Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(エラー) => return Err(ツールバーの構成のreadError::ファイルを読めなかった(エラー)),

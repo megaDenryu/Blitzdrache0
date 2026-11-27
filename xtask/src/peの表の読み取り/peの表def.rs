@@ -27,7 +27,7 @@ impl PEの表 {
 
     /// ファイルを読んで解析する。
     pub fn try_readファイル(ファイル: &絶対ファイルパス) -> Result<Self, PEの表のparseError> {
-        let バイト列 = ファイル.try_読む().map_err(|エラー| PEの表のparseError::ファイルを読めなかった { パス: ファイル.clone(), エラー })?;
+        let バイト列 = ファイル.try_readバイト列().map_err(|エラー| PEの表のparseError::ファイルを読めなかった { パス: ファイル.clone(), エラー })?;
         Self::try_parseバイト列(&バイト列)
     }
 

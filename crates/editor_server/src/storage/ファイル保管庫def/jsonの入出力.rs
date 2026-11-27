@@ -11,7 +11,7 @@ pub(super) fn try_json構造体を読む<T: DeserializeOwned>(ファイル: &絶
     if !ファイル.在るか() {
         return Ok(None);
     }
-    let 本文 = ファイル.try_文字列として読む()?;
+    let 本文 = ファイル.try_read文字列()?;
     let 値 = serde_json::from_str(&本文)?;
     Ok(Some(値))
 }
@@ -26,7 +26,7 @@ pub(super) fn try_バイナリを読む(ファイル: &絶対ファイルパス)
     if !ファイル.在るか() {
         return Ok(None);
     }
-    Ok(Some(ファイル.try_読む()?))
+    Ok(Some(ファイル.try_readバイト列()?))
 }
 
 pub(super) fn try_バイナリを保存する(ファイル: &絶対ファイルパス, バイト列: &[u8]) -> Result<(), 保存要求Error> {

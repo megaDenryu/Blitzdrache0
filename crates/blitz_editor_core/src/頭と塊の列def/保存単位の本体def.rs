@@ -62,8 +62,8 @@ impl<'列> 保存単位の本体<'列> {
 
     // 前の保存単位に無い識別子の塊を、列で最初に現れた順に返す。
     fn iter新しい塊(列: &'列 頭と塊の列, 前の保存単位にあるか: impl Fn(塊の識別子) -> bool) -> impl Iterator<Item = &'列 識別子の付いた塊> {
-        let mut 現れた識別子set = HashSet::new();
-        列.塊list().iter().filter(move |塊| !前の保存単位にあるか(塊.識別子()) && 現れた識別子set.insert(塊.識別子()))
+        let mut 既出の識別子set = HashSet::new();
+        列.塊list().iter().filter(move |塊| !前の保存単位にあるか(塊.識別子()) && 既出の識別子set.insert(塊.識別子()))
     }
 
     // 本体を書く順のバイト列。

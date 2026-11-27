@@ -118,14 +118,16 @@ impl 層の積み重ね {
     #[must_use]
     pub(crate) fn with控えの識別子の実体を入力へ揃えた<'a>(self, 入力のメッシュlist: impl IntoIterator<Item = Option<&'a 位相つきのメッシュ>>) -> Self {
         let mut 入力のメッシュlist = 入力のメッシュlist.into_iter();
-        let mut 揃えたlist = Vec::with_capacity(self.操作の層list.len());
+        let mut 揃えた操作の層list = Vec::with_capacity(self.操作の層list.len());
         for 層 in self.操作の層list {
-            揃えたlist.push(match 入力のメッシュlist.next().flatten() {
+            揃えた操作の層list.push(match 入力のメッシュlist.next().flatten() {
                 Some(入力) => 層.with控えの識別子の実体を入力へ揃えた(入力),
                 None => 層,
             });
         }
-        Self { 操作の層list: 揃えたlist, ..self }
+        Self {
+            操作の層list: 揃えた操作の層list, ..self
+        }
     }
 
     // 積み重ねを使い切って、元の形の層と操作の層の列を取り出す。書き換え後に、不変条件を確かめながら作り直すための材料にする。
@@ -136,7 +138,7 @@ impl 層の積み重ね {
 
 // 操作の層の識別子が、元の形の層の識別子でなく、次に発行する層の識別子より小さく、互いに異なることを確かめる。
 fn check操作の層の識別子(操作の層list: &[操作の層], 次に発行する層の識別子: 層の識別子) -> Result<(), 層の積み重ねの生成Error> {
-    let mut 現れた識別子set = HashSet::new();
+    let mut 既出の識別子set = HashSet::new();
     for 操作の層 in 操作の層list {
         let 識別子 = *操作の層.識別子();
         if 識別子 == 元の形の層::識別子 {
@@ -148,7 +150,7 @@ fn check操作の層の識別子(操作の層list: &[操作の層], 次に発行
                 次に発行する層: 次に発行する層の識別子,
             });
         }
-        if !現れた識別子set.insert(識別子) {
+        if !既出の識別子set.insert(識別子) {
             return Err(層の積み重ねの生成Error::操作の層の識別子が重なる { 層: 識別子 });
         }
     }

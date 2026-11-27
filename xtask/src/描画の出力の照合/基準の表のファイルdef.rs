@@ -50,7 +50,7 @@ impl 基準の表のファイル {
     }
 
     pub(crate) fn try_読む(&self) -> Result<基準Map, 描画の出力の照合Error> {
-        let 本文 = self.0.try_文字列として読む().map_err(|誤り| 描画の出力の照合Error::表を読めなかった { パス: self.0.clone(), 誤り })?;
+        let 本文 = self.0.try_read文字列().map_err(|誤り| 描画の出力の照合Error::表を読めなかった { パス: self.0.clone(), 誤り })?;
         基準の表の読み取り::fromファイル(&self.0).try_本文を読む(&本文)
     }
 }

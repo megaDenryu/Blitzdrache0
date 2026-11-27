@@ -28,7 +28,7 @@ pub enum 建物外形カタログreadError {
 
 impl 建物外形カタログ {
     pub fn try_ファイルから読み取る(ファイル: &絶対ファイルパス) -> Result<Self, 建物外形カタログreadError> {
-        let バイト列 = ファイル.try_読む().map_err(|原因| 建物外形カタログreadError::ファイルを読めない { パス: ファイル.to_string(), 原因 })?;
+        let バイト列 = ファイル.try_readバイト列().map_err(|原因| 建物外形カタログreadError::ファイルを読めない { パス: ファイル.to_string(), 原因 })?;
         let カタログ: Self = serde_json::from_slice(&バイト列).map_err(|原因| 建物外形カタログreadError::JSONが不正 { パス: ファイル.to_string(), 原因 })?;
         カタログ.check()?;
         Ok(カタログ)

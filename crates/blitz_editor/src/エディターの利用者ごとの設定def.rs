@@ -124,7 +124,7 @@ impl エディターの利用者ごとの設定 {
     /// 保存先のファイルから読む。ファイルが無ければ、まだ保存していないとして無いを返す。ファイルがあるのに読めなければ理由を返す。
     pub(crate) fn try_read設定のファイル(パス: &エディターの利用者ごとの設定のパス) -> Result<Option<Self>, 設定のreadError> {
         let ファイル = パス.エディターの設定().パネルの並べ方();
-        match ファイル.try_読む() {
+        match ファイル.try_readバイト列() {
             Ok(内容) => Self::try_from保存した内容(&内容).map(Some),
             Err(エラー) if エラー.kind() == std::io::ErrorKind::NotFound => Ok(None),
             Err(エラー) => Err(設定のreadError::ファイルを読めなかった(エラー)),

@@ -36,7 +36,7 @@ impl 一覧のファイル {
     }
 
     fn try_read行list(パス: &絶対ファイルパス) -> Result<登録したプロジェクトList, 一覧のreadError> {
-        match パス.try_読む() {
+        match パス.try_readバイト列() {
             Ok(内容) => 一覧の保存の形::try_from_jsonバイト列(&内容)?.try_into行list(),
             Err(理由) if 理由.kind() == std::io::ErrorKind::NotFound => Ok(登録したプロジェクトList::default()),
             Err(理由) => Err(理由.into()),
