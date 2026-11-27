@@ -7,14 +7,14 @@ use blitz_design::{MResult, MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_editor_core::開いている編集ファイルの識別子;
 
-use crate::お知らせ欄へ出す知らせdef::お知らせ欄へ出す知らせ;
+use crate::お知らせ欄への命令def::お知らせ欄への命令;
 
 /// ファイルを映すResultとは、ファイルを映すパネルが映す種類のファイルを新しく作るか開いてパネルに映したか(映した編集中のファイルを持つ)、保存先を選ぶ画面でキャンセルして取りやめたか、足せなくて理由の知らせを出すかの区別のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(in super::super) enum ファイルを映すResult {
     映した(開いている編集ファイルの識別子), // 前提: その編集中のファイルは開いている(作る側が開いているファイルの管理で足したばかりである)
     取りやめた,
-    映せなかった(お知らせ欄へ出す知らせ),
+    映せなかった(お知らせ欄への命令),
 }
 
 impl M不変Data for ファイルを映すResult {}

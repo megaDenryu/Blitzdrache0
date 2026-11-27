@@ -98,8 +98,8 @@ use 再生の層の実装def::再生の層を作る;
 use 再生を持たない層def::再生の層を作る;
 #[path = "お知らせ欄へ出す失敗def.rs"]
 mod お知らせ欄へ出す失敗def;
-#[path = "お知らせ欄へ出す知らせdef.rs"]
-mod お知らせ欄へ出す知らせdef;
+#[path = "お知らせ欄への命令def.rs"]
+mod お知らせ欄への命令def;
 #[path = "コマンドの適用resultdef.rs"]
 mod コマンドの適用resultdef;
 #[path = "コマンドを当てて知らせを作る流れ.rs"]
