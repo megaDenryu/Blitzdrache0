@@ -21,10 +21,10 @@ impl 未保存のファイルの名前List {
     }
 
     /// 名前の並びから作る。名前は、画面に並べる順に渡す。並びが空なら無い。
-    pub fn from並び(名前の並び: impl IntoIterator<Item = String>) -> Option<Self> {
-        let mut 名前の並び = 名前の並び.into_iter();
-        let 先頭 = 名前の並び.next()?;
-        Some(Self::new(先頭, 名前の並び.collect()))
+    pub fn from名前list(名前list: impl IntoIterator<Item = String>) -> Option<Self> {
+        let mut 名前list = 名前list.into_iter();
+        let 先頭 = 名前list.next()?;
+        Some(Self::new(先頭, 名前list.collect()))
     }
 
     // 名前を1つずつ「」で囲み、続けて並べた文。確認の画面の説明の頭に置く。
