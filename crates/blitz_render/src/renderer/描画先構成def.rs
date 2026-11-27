@@ -7,7 +7,7 @@ use ash::vk;
 use crate::error::レンダラーError;
 use crate::vulkan::hdrターゲット::HDR形式;
 use crate::vulkan::transfer::ステージング経由の転送係;
-use crate::vulkan::後処理の資源::ポスト処理の資源;
+use crate::vulkan::後処理の資源::後処理の資源の組;
 use crate::vulkan::自動露出の資源::自動露出のバッファ;
 use crate::フレーム構成def::{フレームの処理位置, フレーム構成};
 use crate::自動露出::自動露出の設定;
@@ -61,9 +61,9 @@ impl 描画先構成 {
         範囲: vk::Extent2D,
         自動露出の設定: 自動露出の設定,
         自動露出のバッファ: Option<&自動露出のバッファ>,
-    ) -> Result<Option<ポスト処理の資源>, レンダラーError> {
+    ) -> Result<Option<後処理の資源の組>, レンダラーError> {
         match (self, 自動露出のバッファ) {
-            (Self::HDR中間画像を経由する { .. }, Some(バッファ)) => Ok(Some(ポスト処理の資源::try_new(転送係, 範囲, 自動露出の設定, バッファ)?)),
+            (Self::HDR中間画像を経由する { .. }, Some(バッファ)) => Ok(Some(後処理の資源の組::try_new(転送係, 範囲, 自動露出の設定, バッファ)?)),
             (Self::スワップチェーンへ直接描く { .. }, None) => Ok(None),
             _ => panic!("描画先構成と自動露出のバッファの有無が食い違う(同じ描画先構成から作るという不変条件が破れた)"),
         }

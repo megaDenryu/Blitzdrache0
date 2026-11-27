@@ -18,7 +18,7 @@ use crate::vulkan::depth::深度バッファ;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::局所可視性の資源def::{self, 局所可視性の資源};
-use crate::vulkan::後処理の資源::ポスト処理の資源;
+use crate::vulkan::後処理の資源::後処理の資源の組;
 use crate::vulkan::時間再構成の資源def::{self, 時間再構成の資源};
 use crate::vulkan::残しておく3dの絵def::残しておく3Dの絵;
 use crate::vulkan::自動露出の資源::自動露出のバッファ;
@@ -109,7 +109,7 @@ impl シーンの描画寸法の中間画像 {
     }
 }
 
-fn ポスト処理を破棄する(device: &GPUデバイス, ポスト処理: Option<&ポスト処理の資源>) {
+fn ポスト処理を破棄する(device: &GPUデバイス, ポスト処理: Option<&後処理の資源の組>) {
     if let Some(ポスト処理) = ポスト処理 {
         ポスト処理.破棄する(device);
     }
