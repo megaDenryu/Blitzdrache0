@@ -17,13 +17,13 @@ use crate::剛体のxpbd::{予測の状態, 姿勢自由度の参加者};
 use crate::剛体の状態と作用::{剛体, 剛体の操作Error};
 
 impl 接触の解法ソルバー {
-    pub(super) fn try_静的世界の接触点集合を一回反復する(&self, 集合: &mut [剛体と静的世界の接触拘束], 動的剛体一覧: &mut [細分の動的剛体], 剛体一覧: &[剛体]) -> Result<(), 接触の工程Error> {
+    pub(super) fn try_静的世界の接触点集合を一回反復する(&self, 集合: &mut [剛体と静的世界の接触拘束], 動的剛体list: &mut [細分の動的剛体], 剛体list: &[剛体]) -> Result<(), 接触の工程Error> {
         let Some(先頭) = 集合.first() else {
             return Ok(());
         };
         let (識別子, 接触物性, 滑走中か) = (先頭.引数().剛体, 先頭.引数().接触物性, 先頭.静止摩擦の解の状態().滑走中か());
-        let 台帳剛体 = 剛体一覧.get(識別子.配列添字()).ok_or(剛体の操作Error::剛体が登録されていない { 識別子 })?;
-        let Some(剛体) = 動的剛体一覧.iter_mut().find(|剛体| 剛体.識別子 == 識別子) else {
+        let 台帳剛体 = 剛体list.get(識別子.配列添字()).ok_or(剛体の操作Error::剛体が登録されていない { 識別子 })?;
+        let Some(剛体) = 動的剛体list.iter_mut().find(|剛体| 剛体.識別子 == 識別子) else {
             return Ok(());
         };
         if 滑走中か {

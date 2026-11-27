@@ -52,8 +52,8 @@ impl 接触履歴の保持 {
         Ok(())
     }
 
-    pub fn 刻み境界の配置を確定する(&mut self, 剛体一覧: &[剛体]) {
-        for 剛体 in 剛体一覧 {
+    pub fn 刻み境界の配置を確定する(&mut self, 剛体list: &[剛体]) {
+        for 剛体 in 剛体list {
             self.前の配置一覧.insert(剛体.識別子(), *剛体.配置());
         }
     }

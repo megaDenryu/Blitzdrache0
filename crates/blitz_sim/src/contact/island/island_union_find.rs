@@ -12,9 +12,9 @@ pub(super) struct 動的剛体の素集合 {
 }
 
 impl 動的剛体の素集合 {
-    pub(super) fn from動的剛体一覧(動的剛体一覧: &[剛体の識別子]) -> Self {
+    pub(super) fn from動的剛体list(動的剛体list: &[剛体の識別子]) -> Self {
         let mut 親 = BTreeMap::new();
-        for &識別子 in 動的剛体一覧 {
+        for &識別子 in 動的剛体list {
             親.insert(識別子, 識別子);
         }
         Self { 親 }
@@ -54,11 +54,11 @@ impl 動的剛体の素集合 {
         }
     }
 
-    /// 最小の剛体識別子の昇順で並べた、島ごとの動的剛体一覧(各島の中も識別子昇順)を返す。
-    pub(super) fn 島ごとの動的剛体一覧を構築する(&mut self) -> Vec<Vec<剛体の識別子>> {
+    /// 最小の剛体識別子の昇順で並べた、島ごとの動的剛体list(各島の中も識別子昇順)を返す。
+    pub(super) fn 島ごとの動的剛体listを構築する(&mut self) -> Vec<Vec<剛体の識別子>> {
         let mut 島マップ: BTreeMap<剛体の識別子, Vec<剛体の識別子>> = BTreeMap::new();
-        let 剛体一覧: Vec<剛体の識別子> = self.親.keys().copied().collect();
-        for 識別子 in 剛体一覧 {
+        let 剛体list: Vec<剛体の識別子> = self.親.keys().copied().collect();
+        for 識別子 in 剛体list {
             if let Some(代表元) = self.find代表元(識別子) {
                 島マップ.entry(代表元).or_default().push(識別子);
             }
