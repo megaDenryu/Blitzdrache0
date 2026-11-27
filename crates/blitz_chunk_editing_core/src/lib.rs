@@ -21,10 +21,10 @@ mod ブラシのドラッグの確定errordef;
 
 #[path = "格子点の番号def.rs"]
 mod 格子点の番号def;
-#[path = "造成の押し当てdef.rs"]
-mod 造成の押し当てdef;
 #[path = "造成のストロークdef.rs"]
 mod 造成のストロークdef;
+#[path = "造成の押し当てdef.rs"]
+mod 造成の押し当てdef;
 
 #[path = "ブラシの減衰def.rs"]
 mod ブラシの減衰def;
@@ -42,6 +42,10 @@ mod チャンク編集の変更の範囲def;
 mod テストツール;
 #[path = "ドラッグ中の仮の地形def.rs"]
 mod ドラッグ中の仮の地形def;
+#[path = "ブラシの半径def.rs"]
+mod ブラシの半径def;
+#[path = "ブラシの半径を変える向きdef.rs"]
+mod ブラシの半径を変える向きdef;
 #[path = "保存の形def.rs"]
 mod 保存の形def;
 #[path = "升目の中の位置def.rs"]
@@ -56,10 +60,6 @@ mod 押し当てた場所def;
 pub mod 散布の位置の計算;
 #[path = "書き換えた資源kinddef.rs"]
 mod 書き換えた資源kinddef;
-#[path = "ブラシの半径def.rs"]
-mod ブラシの半径def;
-#[path = "ブラシの半径を変える向きdef.rs"]
-mod ブラシの半径を変える向きdef;
 #[path = "道路.rs"]
 pub mod 道路;
 #[path = "道路の形の計算.rs"]
@@ -97,6 +97,8 @@ pub use チャンク中心から測った水平の位置def::チャンク中心�
 pub use チャンク座標def::チャンク座標;
 pub use チャンク編集の変更の範囲def::チャンク編集の変更の範囲;
 pub use ドラッグ中の仮の地形def::{ドラッグ中の仮の地形, ブラシのドラッグの確定Error};
+pub use ブラシの半径def::{ブラシの半径, ブラシの半径の生成Error};
+pub use ブラシの半径を変える向きdef::ブラシの半径を変える向き;
 pub use 世界::*;
 pub use 保存の形def::{世界のファイルのreadError, 動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
 pub use 動物::*;
@@ -105,11 +107,9 @@ pub use 押し当てた場所def::押し当てた場所;
 pub use 押し当ての番号def::押し当ての番号;
 pub use 散布::*;
 pub use 書き換えた資源kinddef::書き換えた資源Kind;
-pub use ブラシの半径def::{ブラシの半径, ブラシの半径の生成Error};
-pub use ブラシの半径を変える向きdef::ブラシの半径を変える向き;
 pub use 造成::*;
-pub use 造成の押し当てdef::造成の押し当て;
 pub use 造成のストロークdef::{造成のストローク, 造成のストロークの生成Error};
+pub use 造成の押し当てdef::造成の押し当て;
 pub use 配置情報::{
     三次元の回転, 共有される配置情報の一覧の行List, 固有の欄なし, 大きさなし, 画面に出す名前, 縦の軸まわりの回転, 軸ごとの大きさ, 選んでいる配置情報, 選んでいる配置情報のTransform, 配置情報のTransform, 配置情報のコマンドの生成Error,
     配置情報の一覧の行, 配置情報の一覧の行List, 配置情報の値の生成Error, 配置情報の回転, 配置情報の固有の欄, 配置情報の大きさ, 配置情報の既定の欄, 配置情報の欄, 配置情報の欄の適用Error, 配置情報の種類の表示名, 配置情報格納先,

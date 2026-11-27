@@ -9,10 +9,10 @@ use super::super::super::ファイルに揃える表示def::ファイルに揃�
 use super::super::モデルのコマンドを当てる::{モデルへコマンドを当てて結果を返す, 失敗をお知らせ欄へ出す};
 use super::super::編集の道具def::編集の道具;
 use super::super::{道具が借りるもの, 道具の操作Result};
-use super::コアの値へ写す::{to画像の上の位置, to画像のブラシ};
-use super::テクスチャを塗る道具;
+use super::コアの値へ写す::{to画像のブラシ, to画像の上の位置};
 use super::ストロークdef::ストローク;
 use super::ストロークの確定resultdef::ストロークの確定Result;
+use super::テクスチャを塗る道具;
 use super::塗り先def::塗り先;
 
 // 押したときから塗り先のファイルが変わり、ストロークを捨てたことと、放したストロークをファイルへ当てられなかったことを、お知らせ欄へ出す文。

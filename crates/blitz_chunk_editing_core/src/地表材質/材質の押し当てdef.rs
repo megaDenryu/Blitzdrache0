@@ -7,12 +7,12 @@ use std::ops::RangeInclusive;
 
 use blitz_design::{MValueObject, M不変Data};
 
+use super::ブラシの流量def::ブラシの流量;
 use super::地表材質の層def::地表材質の層;
 use super::層の重みdef::層の重み;
-use super::ブラシの流量def::ブラシの流量;
 use crate::ブラウザ版と同じ数値計算::ブラウザ版と同じ平方和の平方根;
 use crate::実数の切り捨ての計算::calc切り捨てた整数;
-use crate::{チャンクの格子点の範囲, 押し当てた場所, 格子点の矩形, ブラシの半径, 高さ場の格子の寸法};
+use crate::{チャンクの格子点の範囲, ブラシの半径, 押し当てた場所, 格子点の矩形, 高さ場の格子の寸法};
 
 /// 材質の押し当てとは、材質のブラシを地面の1点に1回押し当てることを、中心と半径と塗る層と流量の組で表した値のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

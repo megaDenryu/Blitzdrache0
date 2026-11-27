@@ -37,6 +37,20 @@ mod チャンク編集のパネルが求める操作の変換errordef;
 mod チャンク編集のパネルの変更def;
 #[path = "ドラッグ中の仮の状態def.rs"]
 mod ドラッグ中の仮の状態def;
+#[path = "ブラシkinddef.rs"]
+mod ブラシkinddef;
+#[path = "ブラシのドラッグdef.rs"]
+mod ブラシのドラッグdef;
+#[path = "ブラシの強さdef.rs"]
+mod ブラシの強さdef;
+#[path = "ブラシの操作の状態def.rs"]
+mod ブラシの操作の状態def;
+#[path = "ブラシの範囲の輪def.rs"]
+mod ブラシの範囲の輪def;
+#[path = "ブラシの設定def.rs"]
+mod ブラシの設定def;
+#[path = "ブラシの道具の名乗りdef.rs"]
+mod ブラシの道具の名乗りdef;
 #[path = "世界のパネルdef.rs"]
 mod 世界のパネルdef;
 #[path = "使っているブラシdef.rs"]
@@ -67,20 +81,6 @@ mod 焼き直した地面の頂点def;
 mod 焼く対象のチャンクdef;
 #[path = "画面の面の向きdef.rs"]
 mod 画面の面の向きdef;
-#[path = "ブラシkinddef.rs"]
-mod ブラシkinddef;
-#[path = "ブラシのドラッグdef.rs"]
-mod ブラシのドラッグdef;
-#[path = "ブラシの強さdef.rs"]
-mod ブラシの強さdef;
-#[path = "ブラシの操作の状態def.rs"]
-mod ブラシの操作の状態def;
-#[path = "ブラシの範囲の輪def.rs"]
-mod ブラシの範囲の輪def;
-#[path = "ブラシの設定def.rs"]
-mod ブラシの設定def;
-#[path = "ブラシの道具の名乗りdef.rs"]
-mod ブラシの道具の名乗りdef;
 #[path = "箱の8つの角def.rs"]
 mod 箱の8つの角def;
 #[path = "見下ろし図の編集.rs"]
@@ -121,6 +121,13 @@ pub use チャンク編集のパネルが求める操作def::チャンク編集�
 pub use チャンク編集のパネルが求める操作の変換errordef::チャンク編集のパネルが求める操作の変換Error;
 pub use チャンク編集のパネルの変更def::チャンク編集のパネルの変更;
 pub use ドラッグ中の仮の状態def::ドラッグ中の仮の状態;
+pub use ブラシkinddef::{シフトキーの状態, ブラシKind};
+pub use ブラシのドラッグdef::{ブラシのドラッグ, 描く前の押し当て};
+pub use ブラシの強さdef::ブラシの強さ;
+pub use ブラシの操作の状態def::ブラシの操作の状態;
+pub use ブラシの範囲の輪def::ブラシの範囲の輪;
+pub use ブラシの設定def::{ブラシの設定, ブラシの設定の変更};
+pub use ブラシの道具の名乗りdef::{地表ペイントの名乗り, 造成の名乗り};
 pub use 世界のパネルdef::世界のパネル;
 pub use 使っているブラシdef::使っているブラシ;
 pub use 動物の編集::*;
@@ -135,13 +142,6 @@ pub use 材質のブラシの設定def::{材質のブラシの設定, 材質の�
 pub use 焼き直した地面の頂点def::焼き直した地面の頂点;
 pub use 焼く対象のチャンクdef::{地面の表示Error, 焼いた地面, 焼く対象のチャンク};
 pub use 画面の面の向きdef::画面の面の向き;
-pub use ブラシkinddef::{シフトキーの状態, ブラシKind};
-pub use ブラシのドラッグdef::{描く前の押し当て, ブラシのドラッグ};
-pub use ブラシの強さdef::ブラシの強さ;
-pub use ブラシの操作の状態def::ブラシの操作の状態;
-pub use ブラシの範囲の輪def::ブラシの範囲の輪;
-pub use ブラシの設定def::{ブラシの設定, ブラシの設定の変更};
-pub use ブラシの道具の名乗りdef::{地表ペイントの名乗り, 造成の名乗り};
 pub use 箱の8つの角def::{箱の8つの角, 箱の縁取り, 箱の面の色};
 pub use 選んだものへ寄せる先def::{寄せる距離, 寄せる距離の生成Error, 選んだものへ寄せる先};
 pub use 選択の道具の名乗りdef::選択の名乗り;

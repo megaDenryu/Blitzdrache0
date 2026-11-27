@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断8・判断9・判断15と、節「U9 の大佐の決め(2026-11-26)」の4つ目と5つ目。
 
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
-use blitz_model_editing_core::{画像, 画像のストローク, 画像の上の位置, 画像のブラシ};
+use blitz_model_editing_core::{画像, 画像のストローク, 画像のブラシ, 画像の上の位置};
 use blitz_model_editing_view::ファイル付きの仮に塗った画像;
 
 use super::ストロークの確定resultdef::ストロークの確定Result;

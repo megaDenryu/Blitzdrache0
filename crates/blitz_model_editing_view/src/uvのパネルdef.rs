@@ -45,6 +45,8 @@ mod ドラッグの区間def;
 mod ファイルを映すパネルの値の実装;
 #[path = "uvのパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
+#[path = "uvのパネルdef/ブラシの色のsrgbの変換.rs"]
+mod ブラシの色のsrgbの変換;
 #[path = "uvのパネルdef/共有される面の角の識別子setdef.rs"]
 mod 共有される面の角の識別子setdef;
 #[path = "uvのパネルdef/動かす面の角def.rs"]
@@ -61,8 +63,6 @@ mod 映しているuvの層def;
 mod 映しているファイルの有効なuvの層def;
 #[path = "uvのパネルdef/欄の出来事を当てる計算.rs"]
 mod 欄の出来事を当てる計算;
-#[path = "uvのパネルdef/ブラシの色のsrgbの変換.rs"]
-mod ブラシの色のsrgbの変換;
 #[path = "uvのパネルdef/選んだuvの層と面の角の選択def.rs"]
 mod 選んだuvの層と面の角の選択def;
 #[path = "uvのパネルdef/面の角を拾えるuvの層def.rs"]

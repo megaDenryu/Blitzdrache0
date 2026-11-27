@@ -5,6 +5,8 @@
 
 #[path = "地表材質/ドラッグ中の仮の材質def.rs"]
 mod ドラッグ中の仮の材質def;
+#[path = "地表材質/ブラシの流量def.rs"]
+mod ブラシの流量def;
 #[path = "地表材質/地表材質の層def.rs"]
 mod 地表材質の層def;
 #[path = "地表材質/地表材質の重みdef.rs"]
@@ -15,12 +17,12 @@ mod 層の重みdef;
 mod 材質commanddef;
 #[path = "地表材質/材質のコマンドの確認errordef.rs"]
 mod 材質のコマンドの確認errordef;
+#[path = "地表材質/材質のストロークdef.rs"]
+mod 材質のストロークdef;
 #[path = "地表材質/材質の前の重みdef.rs"]
 mod 材質の前の重みdef;
 #[path = "地表材質/材質の押し当てdef.rs"]
 mod 材質の押し当てdef;
-#[path = "地表材質/材質のストロークdef.rs"]
-mod 材質のストロークdef;
 #[path = "地表材質/格子点の勾配の角度def.rs"]
 mod 格子点の勾配の角度def;
 #[path = "地表材質/正規化する前の層の重みdef.rs"]
@@ -29,19 +31,17 @@ mod 正規化する前の層の重みdef;
 mod 確かめた材質のコマンドdef;
 #[path = "地表材質/端へ寄せて補間する格子def.rs"]
 mod 端へ寄せて補間する格子def;
-#[path = "地表材質/ブラシの流量def.rs"]
-mod ブラシの流量def;
 
 pub use ドラッグ中の仮の材質def::ドラッグ中の仮の材質;
+pub use ブラシの流量def::{ブラシの流量, ブラシの流量の生成Error};
 pub use 地表材質の層def::地表材質の層;
 pub use 地表材質の重みdef::{地表材質の重み, 地表材質の重みの生成Error};
 pub use 層の重みdef::{層の重み, 層の重みの生成Error};
 pub use 材質commanddef::材質Command;
 pub use 材質のコマンドの確認errordef::材質のコマンドの確認Error;
+pub use 材質のストロークdef::材質のストローク;
 pub use 材質の前の重みdef::材質の前の重み;
 pub use 材質の押し当てdef::材質の押し当て;
-pub use 材質のストロークdef::材質のストローク;
 pub(crate) use 格子点の勾配の角度def::格子点の勾配の角度;
 pub(crate) use 正規化する前の層の重みdef::正規化する前の層の重み;
 pub use 確かめた材質のコマンドdef::確かめた材質のコマンド;
-pub use ブラシの流量def::{ブラシの流量, ブラシの流量の生成Error};

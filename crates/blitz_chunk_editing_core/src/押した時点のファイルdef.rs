@@ -5,7 +5,7 @@
 use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_editor_core::{履歴の位置, 開いている編集ファイル, 開いている編集ファイルの識別子};
 
-use crate::{世界のファイル, ブラシのドラッグの確定Error};
+use crate::{ブラシのドラッグの確定Error, 世界のファイル};
 
 /// 押した時点のファイルとは、ブラシを押した時点の開いている編集ファイルの識別子と、その時点の履歴の位置の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

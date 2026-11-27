@@ -24,10 +24,10 @@ mod 表示中のチャンクの地面def;
 #[path = "地形の表示def/表示中の地面def.rs"]
 mod 表示中の地面def;
 
-use blitz_chunk_editing_core::{チャンク座標, 世界のファイル, 世界の材質の格子, 世界の高さの格子, ブラシの半径, 編集中のチャンク};
+use blitz_chunk_editing_core::{チャンク座標, ブラシの半径, 世界のファイル, 世界の材質の格子, 世界の高さの格子, 編集中のチャンク};
 use blitz_editor_draw_bundle::{描画束の借用, 描画束の登録先};
 
-use crate::{地面の上の点, 地面の表示Error, 映し直すチャンク, ブラシの範囲の輪};
+use crate::{ブラシの範囲の輪, 地面の上の点, 地面の表示Error, 映し直すチャンク};
 use 地面の描画束def::地面の描画束;
 use 映しているチャンクの地面listdef::映しているチャンクの地面List;
 use 表示中のチャンクの地面def::表示中のチャンクの地面;

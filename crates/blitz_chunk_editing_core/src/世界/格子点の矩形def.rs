@@ -8,7 +8,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::チャンクの格子点の範囲def::to実数;
 use crate::実数の切り捨ての計算::calc切り捨てた整数;
-use crate::{チャンクの格子点の範囲, 押し当てた場所, ブラシの半径, 造成の押し当て};
+use crate::{チャンクの格子点の範囲, ブラシの半径, 押し当てた場所, 造成の押し当て};
 
 /// 世界の格子点とは、世界の格子の格子点1つを、東の添字と南の添字で指す値のことである。矩形の走査だけが作る。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

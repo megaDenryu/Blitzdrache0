@@ -6,7 +6,7 @@
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_editor_view::ブラシの設定;
 use blitz_model_editing_core::{モデルCommand, モデルのファイル, 層の計算の結果};
-use blitz_model_editing_view::{モデルの仮の形, ブラシの当たり};
+use blitz_model_editing_view::{ブラシの当たり, モデルの仮の形};
 
 use super::ストロークのコマンドの変換errordef::ストロークのコマンドの変換Error;
 use super::ストロークの仮の形def::ストロークの仮の形;

@@ -105,6 +105,26 @@ mod ファイルを映すパネルの新しい値と求める操作def;
 mod ファイルを映すパネルの識別子def;
 #[path = "ファイルを映すパネルの貸し手def.rs"]
 mod ファイルを映すパネルの貸し手def;
+#[path = "ブラシの半径の範囲def.rs"]
+mod ブラシの半径の範囲def;
+#[path = "ブラシの強さdef.rs"]
+mod ブラシの強さdef;
+#[path = "ブラシの範囲の輪def.rs"]
+mod ブラシの範囲の輪def;
+#[path = "ブラシの線形の色def.rs"]
+mod ブラシの線形の色def;
+#[path = "ブラシの設定def.rs"]
+mod ブラシの設定def;
+#[path = "ブラシの設定の変更def.rs"]
+mod ブラシの設定の変更def;
+#[path = "ブラシの輪の三角形def.rs"]
+mod ブラシの輪の三角形def;
+#[path = "ブラシの輪の部分def.rs"]
+mod ブラシの輪の部分def;
+#[path = "ブラシの輪を置く平面def.rs"]
+mod ブラシの輪を置く平面def;
+#[path = "ブラシの輪を置く面def.rs"]
+mod ブラシの輪を置く面def;
 #[path = "世界の点の投影結果def.rs"]
 mod 世界の点の投影結果def;
 #[path = "世界の点を映せる投影def.rs"]
@@ -177,26 +197,6 @@ mod 画面から求めた操作def;
 mod 画面の装飾;
 #[path = "確定前の欄の変更def.rs"]
 mod 確定前の欄の変更def;
-#[path = "ブラシの半径の範囲def.rs"]
-mod ブラシの半径の範囲def;
-#[path = "ブラシの強さdef.rs"]
-mod ブラシの強さdef;
-#[path = "ブラシの範囲の輪def.rs"]
-mod ブラシの範囲の輪def;
-#[path = "ブラシの線形の色def.rs"]
-mod ブラシの線形の色def;
-#[path = "ブラシの設定def.rs"]
-mod ブラシの設定def;
-#[path = "ブラシの設定の変更def.rs"]
-mod ブラシの設定の変更def;
-#[path = "ブラシの輪の三角形def.rs"]
-mod ブラシの輪の三角形def;
-#[path = "ブラシの輪の部分def.rs"]
-mod ブラシの輪の部分def;
-#[path = "ブラシの輪を置く平面def.rs"]
-mod ブラシの輪を置く平面def;
-#[path = "ブラシの輪を置く面def.rs"]
-mod ブラシの輪を置く面def;
 #[path = "絵を描く欄の前回の状態def.rs"]
 mod 絵を描く欄の前回の状態def;
 #[path = "編集の受け付けdef.rs"]
@@ -284,6 +284,16 @@ pub use ファイルを映すパネルの操作def::ファイルを映すパネ�
 pub use ファイルを映すパネルの新しい値と求める操作def::ファイルを映すパネルの新しい値と求める操作;
 pub use ファイルを映すパネルの識別子def::{ファイルを映すパネルの識別子, ファイルを映すパネルの識別子の生成Error};
 pub use ファイルを映すパネルの貸し手def::ファイルを映すパネルの貸し手;
+pub use ブラシの半径の範囲def::ブラシの半径の範囲;
+pub use ブラシの強さdef::ブラシの強さ;
+pub use ブラシの範囲の輪def::ブラシの範囲の輪;
+pub use ブラシの線形の色def::ブラシの線形の色;
+pub use ブラシの設定def::ブラシの設定;
+pub use ブラシの設定の変更def::ブラシの設定の変更;
+pub use ブラシの輪の三角形def::ブラシの輪の三角形;
+pub use ブラシの輪の部分def::ブラシの輪の部分;
+pub use ブラシの輪を置く平面def::ブラシの輪を置く平面;
+pub use ブラシの輪を置く面def::ブラシの輪を置く面;
 pub use 世界の点の投影結果def::{世界の点の投影結果, 世界の点の投影結果の生成Error};
 pub use 世界の点を映せる投影def::世界の点を映せる投影;
 pub use 並べ方の見本def::並べ方の見本;
@@ -319,16 +329,6 @@ pub use 画像を塗る操作def::画像を塗る操作;
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面の装飾::画面のテーマ;
 pub use 確定前の欄の変更def::確定前の欄の変更;
-pub use ブラシの半径の範囲def::ブラシの半径の範囲;
-pub use ブラシの強さdef::ブラシの強さ;
-pub use ブラシの範囲の輪def::ブラシの範囲の輪;
-pub use ブラシの線形の色def::ブラシの線形の色;
-pub use ブラシの設定def::ブラシの設定;
-pub use ブラシの設定の変更def::ブラシの設定の変更;
-pub use ブラシの輪の三角形def::ブラシの輪の三角形;
-pub use ブラシの輪の部分def::ブラシの輪の部分;
-pub use ブラシの輪を置く平面def::ブラシの輪を置く平面;
-pub use ブラシの輪を置く面def::ブラシの輪を置く面;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
 pub use 編集の受け付けdef::編集の受け付け;
 pub use 編集モードの番号def::編集モードの番号;

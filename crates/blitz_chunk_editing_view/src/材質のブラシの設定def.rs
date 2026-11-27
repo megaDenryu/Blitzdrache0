@@ -5,8 +5,8 @@
 //! 材質のブラシは Shift を読まない(地表ペイントの対応表)。ブラシの設定は保存しないUIの選択であり、道具のコアの型へ入れない(地表ペイントの操作の契約8)。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「地表ペイントの約束」。
 
-use blitz_chunk_editing_core::地表材質::{地表材質の層, 材質の押し当て, ブラシの流量};
 use blitz_chunk_editing_core::ブラシの半径;
+use blitz_chunk_editing_core::地表材質::{ブラシの流量, 地表材質の層, 材質の押し当て};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{棚のカードを組む, 道具の識別子, 道具を選ぶボタンを組む};
 use blitz_math::メートル;

@@ -5,7 +5,7 @@
 use blitz_chunk_editing_core::ブラシの半径;
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{材質のブラシの設定, ブラシの設定};
+use crate::{ブラシの設定, 材質のブラシの設定};
 
 /// 使っているブラシとは、左ボタンのドラッグで地面へ押し当てる、造成のブラシの設定か材質のブラシの設定のどちらかのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

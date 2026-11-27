@@ -13,9 +13,9 @@ use blitz_math::{ワールド, 大域メートル};
 use blitz_model_editing_core::{メッシュの面, 位相つきのメッシュ, 面の番号, 頂点の番号};
 use blitz_render::重ね描きの深度の相対許容誤差;
 
+use crate::ブラシの当たりdef::ブラシの当たり;
 use crate::モデルの配置::to倍精度のモデルのワールド位置;
 use crate::影響半径の中の頂点def::影響半径の中の頂点;
-use crate::ブラシの当たりdef::ブラシの当たり;
 use crate::面の扇の分け方;
 
 #[path = "ワールドに置いた形def/ワールドの頂点の位置listdef.rs"]

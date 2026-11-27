@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md` の判断D4と判断T2-3と、任務T3 の設計の境目の契約6。
 
 use blitz_chunk_editing_core::{チャンク座標, 世界のファイル, 世界の高さの格子, 散布の個体List};
-use blitz_chunk_editing_view::{使っているブラシ, 地面の上の点, 地面の表示Error, ブラシの操作の状態, 重ね描きの集め先};
+use blitz_chunk_editing_view::{ブラシの操作の状態, 使っているブラシ, 地面の上の点, 地面の表示Error, 重ね描きの集め先};
 use blitz_editor_draw_bundle::エディターの描画束の出どころと台帳;
 use blitz_engine::世界の境界箱;
 use blitz_math::{ワールド, 位置};

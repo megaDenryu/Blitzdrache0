@@ -8,7 +8,7 @@ use blitz_design::MEntity;
 use blitz_editor_view::ブラシの設定;
 use blitz_math::try_to単精度の無次元量;
 use blitz_model_editing_core::{スキンの重み, 位相つきのメッシュ, 頂点ごとの塗る量, 頂点ごとの塗る量の生成Error, 頂点の識別子};
-use blitz_model_editing_view::{影響半径の中の頂点, ブラシの当たり};
+use blitz_model_editing_view::{ブラシの当たり, 影響半径の中の頂点};
 
 use super::頂点ごとの最大の量の世代番号def::頂点ごとの最大の量の世代番号;
 

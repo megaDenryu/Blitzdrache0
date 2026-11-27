@@ -3,8 +3,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::ワールド;
 
-use crate::倍精度の位置;
 use crate::ブラシの輪の部分def::ブラシの輪の部分;
+use crate::倍精度の位置;
 
 /// ブラシの輪の三角形とは、ブラシの範囲の輪を成す三角形1つの、倍精度のワールドの3つの頂点の位置と、その三角形が輪のどの部分かの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

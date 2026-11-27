@@ -7,7 +7,7 @@ use blitz_chunk_editing_core::{チャンク編集の変更の範囲, 世界の�
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_draw_bundle::描画束の借用;
 
-use crate::{地形の表示, 地面の表示Error, 映し直すチャンク, ブラシのドラッグ};
+use crate::{ブラシのドラッグ, 地形の表示, 地面の表示Error, 映し直すチャンク};
 
 /// 地面の映し直しKindとは、次の描画の前に、地面の描画束を映し直さないか、ブラシのドラッグ中の仮の状態(仮の地形か仮の材質)で映すか、押していたブラシの資源(高さか材質)をファイルの内容へ戻すかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

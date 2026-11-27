@@ -3,6 +3,8 @@
 //! 画像をブラシで塗るストロークの計算(画像のストローク)もここに置く。ストロークは区画の新しい `Arc` を作り、放したときに画像の区画を書き換えるコマンドにする。
 //! 参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断1・判断2・判断9・判断12・判断15・判断16。
 
+#[path = "画像の形/ブラシの軌跡の線分def.rs"]
+mod ブラシの軌跡の線分def;
 #[path = "画像の形/仮に塗った画像def.rs"]
 mod 仮に塗った画像def;
 #[path = "画像の形/区画の位置def.rs"]
@@ -27,6 +29,8 @@ mod 書き換える区画mapの生成errordef;
 mod 画像def;
 #[path = "画像の形/画像のストロークdef.rs"]
 mod 画像のストロークdef;
+#[path = "画像の形/画像のブラシdef.rs"]
+mod 画像のブラシdef;
 #[path = "画像の形/画像の上の位置def.rs"]
 mod 画像の上の位置def;
 #[path = "画像の形/画像の上の位置の置き換えerrordef.rs"]
@@ -45,8 +49,6 @@ mod 画像の寸法の生成errordef;
 mod 画像の復号;
 #[path = "画像の形/画像の復号errordef.rs"]
 mod 画像の復号errordef;
-#[path = "画像の形/画像のブラシdef.rs"]
-mod 画像のブラシdef;
 #[path = "画像の形/画像の識別子def.rs"]
 mod 画像の識別子def;
 #[path = "画像の形/画素で数えた距離の二乗def.rs"]
@@ -61,8 +63,6 @@ mod 画素の番号def;
 mod 画素の範囲def;
 #[path = "画像の形/画素の色def.rs"]
 mod 画素の色def;
-#[path = "画像の形/ブラシの軌跡の線分def.rs"]
-mod ブラシの軌跡の線分def;
 #[path = "画像の形/線形の色def.rs"]
 mod 線形の色def;
 #[path = "画像の形/線形の色の生成errordef.rs"]
@@ -78,6 +78,7 @@ mod 足す軌跡def;
 #[path = "画像の形/距離が縮んだ画素listdef.rs"]
 mod 距離が縮んだ画素listdef;
 
+use ブラシの軌跡の線分def::ブラシの軌跡の線分;
 pub use 仮に塗った画像def::仮に塗った画像;
 pub use 区画の位置def::区画の位置;
 pub use 名前付きの画像def::名前付きの画像;
@@ -88,6 +89,7 @@ pub use 書き換える区画mapdef::書き換える区画Map;
 pub use 書き換える区画mapの生成errordef::書き換える区画Mapの生成Error;
 pub use 画像def::画像;
 pub use 画像のストロークdef::画像のストローク;
+pub use 画像のブラシdef::画像のブラシ;
 pub use 画像の上の位置def::画像の上の位置;
 pub use 画像の上の位置の置き換えerrordef::画像の上の位置の置き換えError;
 pub use 画像の区画def::画像の区画;
@@ -96,7 +98,6 @@ pub use 画像の名前def::画像の名前;
 pub use 画像の寸法def::画像の寸法;
 pub use 画像の寸法の生成errordef::画像の寸法の生成Error;
 pub use 画像の復号errordef::画像の復号Error;
-pub use 画像のブラシdef::画像のブラシ;
 pub use 画像の識別子def::画像の識別子;
 use 画素で数えた距離の二乗def::画素で数えた距離の二乗;
 pub use 画素の半径def::画素の半径;
@@ -104,7 +105,6 @@ pub use 画素の半径の生成errordef::画素の半径の生成Error;
 use 画素の番号def::画素の番号;
 use 画素の範囲def::画素の範囲;
 pub use 画素の色def::画素の色;
-use ブラシの軌跡の線分def::ブラシの軌跡の線分;
 pub use 線形の色def::線形の色;
 pub use 線形の色の生成errordef::線形の色の生成Error;
 use 行の中の横の区間def::行の中の横の区間;

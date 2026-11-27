@@ -17,7 +17,7 @@ use blitz_editor_view::{棚のカードを組む, 道具を選ぶボタンを組
 use blitz_math::メートル;
 use sengen_egui::{スライダー, ノード, 子, 文字表示, 横並び};
 
-use crate::{シフトキーの状態, 地面の上の点, ブラシKind, ブラシの強さ};
+use crate::{シフトキーの状態, ブラシKind, ブラシの強さ, 地面の上の点};
 
 /// ブラシの設定とは、ブラシの種類とブラシの半径とブラシの強さの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

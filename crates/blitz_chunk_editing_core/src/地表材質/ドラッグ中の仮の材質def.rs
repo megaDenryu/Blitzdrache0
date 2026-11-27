@@ -10,10 +10,10 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイル;
 
 use super::材質commanddef::材質Command;
-use super::材質の押し当てdef::材質の押し当て;
 use super::材質のストロークdef::材質のストローク;
+use super::材質の押し当てdef::材質の押し当て;
 use crate::押した時点のファイルdef::押した時点のファイル;
-use crate::{チャンクの格子点の範囲, チャンク編集の変更の範囲, 世界のファイル, 世界の材質の格子, ブラシのドラッグの確定Error, 造成のストロークの生成Error};
+use crate::{チャンクの格子点の範囲, チャンク編集の変更の範囲, ブラシのドラッグの確定Error, 世界のファイル, 世界の材質の格子, 造成のストロークの生成Error};
 
 /// ドラッグ中の仮の材質とは、押した時点の世界の材質の格子の写しへ、ドラッグの材質の押し当てを1つずつ、コマンドの適用と同じ計算で塗っていく値のことである。
 #[derive(Debug, Clone, PartialEq)]
