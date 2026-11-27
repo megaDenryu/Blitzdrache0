@@ -27,7 +27,7 @@ impl 布の彩色済み拘束 {
     }
 
     pub fn 色の区間list(&self) -> &[色の区間] {
-        self.彩色.色の区間一覧()
+        self.彩色.色の区間list()
     }
 
     pub fn 拘束の数(&self) -> usize {

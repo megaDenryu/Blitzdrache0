@@ -46,7 +46,7 @@ impl グラフ彩色 {
         &self.並べ替えたグラフ
     }
 
-    pub fn 色の区間一覧(&self) -> &[色の区間] {
+    pub fn 色の区間list(&self) -> &[色の区間] {
         &self.色の区間list
     }
 

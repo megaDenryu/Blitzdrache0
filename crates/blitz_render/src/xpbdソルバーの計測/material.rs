@@ -36,14 +36,14 @@ pub struct XPBD計測素材 {
     pub(crate) 拘束の引数バイト列: Vec<u8>,
     pub(crate) 隣接の区間バイト列: Vec<u8>,
     pub(crate) 隣接の項目バイト列: Vec<u8>,
-    pub(crate) 色の区間一覧: Vec<XPBD彩色の区間>,
+    pub(crate) 色の区間list: Vec<XPBD彩色の区間>,
     pub(crate) 点の数: u32,
     pub(crate) 拘束の数: u32,
 }
 
 impl XPBD計測素材 {
     pub fn try_new(
-        点の状態バイト列: Vec<u8>, 拘束の引数バイト列: Vec<u8>, 隣接の区間バイト列: Vec<u8>, 隣接の項目バイト列: Vec<u8>, 色の区間一覧: Vec<XPBD彩色の区間>, 点の数: u32, 拘束の数: u32
+        点の状態バイト列: Vec<u8>, 拘束の引数バイト列: Vec<u8>, 隣接の区間バイト列: Vec<u8>, 隣接の項目バイト列: Vec<u8>, 色の区間list: Vec<XPBD彩色の区間>, 点の数: u32, 拘束の数: u32
     ) -> Result<Self, XPBD計測素材の生成Error> {
         if 点の数 == 0 || 拘束の数 == 0 {
             return Err(XPBD計測素材の生成Error::空のグラフ { 点の数, 拘束の数 });
@@ -54,8 +54,8 @@ impl XPBD計測素材 {
         check長さ("拘束の引数バイト列", 拘束の引数バイト列.len(), 拘束 * 16)?;
         check長さ("隣接の区間バイト列", 隣接の区間バイト列.len(), (点 + 1) * 4)?;
         check長さ("隣接の項目バイト列", 隣接の項目バイト列.len(), 拘束 * 2 * 4)?;
-        let 合計: u32 = 色の区間一覧.iter().map(|区間| 区間.本数).sum();
-        if !色の区間一覧.is_empty() && 合計 != 拘束の数 {
+        let 合計: u32 = 色の区間list.iter().map(|区間| 区間.本数).sum();
+        if !色の区間list.is_empty() && 合計 != 拘束の数 {
             return Err(XPBD計測素材の生成Error::彩色の区間が拘束を覆わない { 合計, 拘束の数 });
         }
         Ok(Self {
@@ -63,7 +63,7 @@ impl XPBD計測素材 {
             拘束の引数バイト列,
             隣接の区間バイト列,
             隣接の項目バイト列,
-            色の区間一覧,
+            色の区間list,
             点の数,
             拘束の数,
         })

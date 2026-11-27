@@ -68,7 +68,7 @@ impl 曲げ拘束の彩色 {
         self.並べ替えた拘束一覧.len()
     }
 
-    pub fn 色の区間一覧(&self) -> &[曲げの色の区間] {
+    pub fn 色の区間list(&self) -> &[曲げの色の区間] {
         &self.色の区間list
     }
 

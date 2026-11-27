@@ -34,7 +34,7 @@ pub(crate) struct XPBD計測の資源 {
     バッファ: buffers::XPBD計測バッファ,
     ディスクリプタ: descriptor::XPBD計測ディスクリプタ,
     パイプライン群: pipelines::XPBD計測パイプライン群,
-    色の区間一覧: Vec<XPBD彩色の区間>,
+    色の区間list: Vec<XPBD彩色の区間>,
     点の数: u32,
     拘束の数: u32,
 }
@@ -62,7 +62,7 @@ impl XPBD計測の資源 {
             バッファ,
             ディスクリプタ,
             パイプライン群,
-            色の区間一覧: 素材.色の区間一覧.clone(),
+            色の区間list: 素材.色の区間list.clone(),
             点の数: 素材.点の数,
             拘束の数: 素材.拘束の数,
         })
