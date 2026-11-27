@@ -72,11 +72,14 @@
 //! blitz_editor_draw_bundle はエディターだけが使う描画束の登録の部品(クレート名は裁定待ちの語)であり、層4・層5のコア・道具の画面・ゲームを知らない。
 //! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行と blitz_timeline_editing_view の行と blitz_model_editing_view の行にだけ書く。
 //! blitz_editor は Web ゲートウェイ(blitz_editor_gateway)と Web の契約(blitz_editor_web_core)を配線する層でもあり、イベントループの出来事で要求を受けて返すために tokio(機能 sync だけ)を使う。実行時は動かさず、実行時を持つのはゲートウェイである。
-//! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、座標軸と幾何の型の blitz_math と、OS 標準の画面の rfd と、QR コードの升目を作る qrcode だけを知る。rfd と qrcode はこの行にだけ書く(判断19・判断5)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
+//! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、座標軸と幾何の型の blitz_math と、ミュシャ風の装飾の2つのクレート(blitz_art_nouveau_ornament と blitz_art_nouveau_ornament_egui)と、OS 標準の画面の rfd と、QR コードの升目を作る qrcode だけを知る。rfd と qrcode はこの行にだけ書く(判断19・判断5)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
 //! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形のベイクと描画の形式への変換を通してレンダラーへ渡す。
 //! 道具の画面だけが描画のクレートを知ってよく、道具のコアの行には書かない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」「判断18」)。
 //! blitz_editor と blitz_engine_shared のビルドスクリプトがアプリのアイコンを埋め込むために使う winresource は組み立て用の依存(`[build-dependencies]`)であり、成果物へ入らないためこの表は数えない(`cargo設定ファイルの解析`)。採否はREADMEの採用審査とワークスペースの依存の機能台帳が持つ。
 //! ゲームの実行ファイルとゲームドメインの行に blitz_editor を書かないことが、ゲームがエディターを知らないことの強制である(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断1」「判断9」「判断10」)。
+//! blitz_art_nouveau_ornament はミュシャ風の装飾の核(クレート名は裁定待ちの語)であり、植物と二重線の輪郭を Canvas の描き方を写した描く操作の列へ書く。blitz_design と thiserror だけを知り、egui を知らないことをこの表が課す。
+//! blitz_art_nouveau_ornament_egui はその描く操作の列を egui の図形へ変えるクレート(裁定待ちの語)であり、核と blitz_design と egui だけを知る。Canvas の再現の判断をこの1か所に閉じる。
+//! どちらもエディターだけが使い、ゲームの実行ファイルの側の行(blitz_app と共有の層)に書かないことが、ゲームの実行ファイルに入らないことの強制である(参照: `_doc/設計/ミュシャ風の装飾/任務Aの設計.md` の節2と判断1)。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -89,7 +92,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 49] = [
+pub(super) const 白リスト: [(&str, &[&str]); 51] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -163,6 +166,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 49] = [
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
     ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),               // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
     ("blitz_editor_draw_bundle", &["blitz_engine", "blitz_render", "blitz_scene_conversion", "thiserror"]),
+    ("blitz_art_nouveau_ornament", &["blitz_design", "thiserror"]),                                                        // ミュシャ風の装飾の核。egui もエディターの層もゲームも知らない
+    ("blitz_art_nouveau_ornament_egui", &["blitz_art_nouveau_ornament", "blitz_design", "egui"]),                          // ミュシャ風の装飾を egui の図形へ変える。sengen_egui もエディターの層もゲームも知らない
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
     (
@@ -254,6 +259,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 49] = [
     (
         "blitz_editor_view",
         &[
+            "blitz_art_nouveau_ornament",      // ミュシャ風の装飾の植物の場面を組む
+            "blitz_art_nouveau_ornament_egui", // ミュシャ風の装飾の枠と部品の描き手が図形を受け取る
             "blitz_design",
             "blitz_display",
             "blitz_editor_core", // ファイルの開閉が層3の開いている編集ファイルを持つ
