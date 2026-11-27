@@ -34,5 +34,5 @@ pub(crate) use クエリプールdef::{パスのクエリの数, パス数上限
 pub(crate) use パスのクエリの割り当てdef::{パスのクエリの割り当て, 積んだパスのクエリ};
 pub(crate) use パスのクエリの対応def::パスのクエリの対応;
 pub(crate) use パス別gpu計測def::パス別GPU計測;
-pub use フレームのgpu時間の標本def::{フレームのGPU時間の標本, フレームのGPU時間の読み出し, 共有の焼き上げの有無};
+pub use フレームのgpu時間の標本def::{フレームのGPU時間の標本, フレームのGPU時間の読み出し, 共有のベイクの有無};
 pub(crate) use 合成区間の宣言def::合成区間の宣言;
