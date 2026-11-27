@@ -12,10 +12,10 @@ use super::描画1回の状態def::描画1回の状態;
 use super::枠の入力を作る::枠の入力を作る;
 use super::画素の倍率にする::画素の倍率にする;
 use crate::パネルの番号;
-use crate::画面の装飾::飾りの色からsengenの色にする;
+use crate::画面の装飾::to_sengen_eguiの色;
 
-const インクの色: 色 = 飾りの色からsengenの色にする(インク);
-const 淡いインクの色: 色 = 飾りの色からsengenの色にする(淡いインク);
+const インクの色: 色 = to_sengen_eguiの色(インク);
+const 淡いインクの色: 色 = to_sengen_eguiの色(淡いインク);
 
 /// 枠の装飾の描き手とは、1回の描画のあいだ使う、成長度と揺れと描画の番号と、描画をまたぐ飾りの図形の控えと植物の絵の控えを持つ、枠の描き手のことである。
 pub(super) struct 枠の装飾の描き手 {

@@ -12,7 +12,7 @@ mod 区画の装飾;
 #[path = "画面の装飾/部品の装飾.rs"]
 mod 部品の装飾;
 
-pub(crate) use テーマの定数::飾りの色からsengenの色にする;
+pub(crate) use テーマの定数::to_sengen_eguiの色;
 pub(crate) use テーマの定数::ミュシャ風のテーマ;
 pub use テーマの定数::標準のテーマ;
 pub(crate) use 区画の装飾::{
