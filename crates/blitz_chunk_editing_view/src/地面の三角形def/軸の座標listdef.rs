@@ -1,7 +1,7 @@
 //! 軸の座標List: メッシュの頂点の東か南の座標を、重なりを除いて小さい順に並べた値。頂点が升目の一辺おきの格子に載ることを確かめ、軸の升目の数を答える。
 //!
 //! 焼きは東へx番目・南へz番目の表面の格子点を、チャンクの北西の角から東へx×升目の一辺・南へz×升目の一辺の位置に置き、スカートの頂点は外周の格子点と同じ東と南に置く。
-//! 参照: `crates/blitz_terrain_bake/src/terrain/surface.rs`・`crates/blitz_terrain_bake/src/terrain/vertex.rs`・`crates/blitz_terrain_bake/src/terrain/skirt.rs`。
+//! 参照: `crates/blitz_terrain_bake/src/terrain/surface.rs`・`crates/blitz_terrain_bake/src/terrain/vertex.rs`・`crates/blitz_terrain_bake/src/terrain/外周スカート.rs`。
 //! 頂点の並び順には頼らず、座標の集まりだけから格子を読む。どの頂点も格子に載ることを確かめれば、並び順の約束が変わっても格子の読み取りを誤らないためである。
 
 use blitz_design::{MValueObject, M不変Data};

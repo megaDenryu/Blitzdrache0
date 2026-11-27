@@ -25,7 +25,7 @@ impl M不変Data for 等高線List {}
 impl MValueObject for 等高線List {}
 
 impl 等高線List {
-    /// 等高線listから一覧を作る。
+    /// 等高線listから等高線Listを作る。
     pub fn new(等高線list: Vec<等高線>) -> Self {
         Self(等高線list)
     }

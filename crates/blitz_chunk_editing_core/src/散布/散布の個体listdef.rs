@@ -32,7 +32,7 @@ impl 散布の個体List {
         Ok(Self(位置list))
     }
 
-    /// 個体のない空の個体List。
+    /// 空の個体List。
     pub fn empty() -> Self {
         Self(Vec::new())
     }

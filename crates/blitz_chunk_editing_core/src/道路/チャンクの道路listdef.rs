@@ -30,7 +30,7 @@ impl チャンクの道路List {
         Self { 道路list }
     }
 
-    /// 道路の番号の順の道路list。
+    /// 道路の番号の順に並べたlist。
     pub fn 道路list(&self) -> &[チャンクの道路] {
         &self.道路list
     }

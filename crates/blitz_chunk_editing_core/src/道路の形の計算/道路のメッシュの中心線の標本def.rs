@@ -19,7 +19,7 @@ impl M不変Data for 道路のメッシュの中心線の標本 {}
 impl MValueObject for 道路のメッシュの中心線の標本 {}
 
 impl 道路のメッシュの中心線の標本 {
-    // 曲線の標本list(2つ以上)から、標本ごとの向きまで決めた標本listを作る。
+    // 曲線の標本list(2つ以上)から、向きまで決めたメッシュの中心線の標本listを作る。
     pub(crate) fn from標本list(標本list: &[道路の中心線の標本]) -> Vec<Self> {
         let 位置list: Vec<チャンクの北西の角から測った水平の位置> = 標本list.iter().map(道路の中心線の標本::水平の位置).collect();
         let mut 弦の向きlist = Vec::with_capacity(位置list.len().saturating_sub(1));

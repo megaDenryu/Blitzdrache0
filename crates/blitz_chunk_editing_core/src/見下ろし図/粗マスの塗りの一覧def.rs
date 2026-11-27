@@ -61,7 +61,7 @@ impl 粗マスの塗りの一覧 {
         self.塗りlist.iter().find(|塗り| 塗り.位置() == 位置).copied()
     }
 
-    // 一辺と塗りlistを重ねた一覧を返す。
+    // 指定した一辺のもとで、今の塗りに重ねる塗りlistを重ねた値を返す。
     pub(crate) fn 塗りを重ねた一覧(self, 一辺: 粗マスの一辺, 重ねる塗りlist: &[粗マスの塗り]) -> Self {
         let mut 塗りlist = if 一辺 == self.一辺 { self.塗りlist } else { Vec::new() };
         for 塗り in 重ねる塗りlist {
