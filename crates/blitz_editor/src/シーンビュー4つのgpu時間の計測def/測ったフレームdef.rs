@@ -9,15 +9,15 @@ use blitz_render::{フレームのGPU時間の標本, 共有のベイクの有�
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 測ったフレーム {
     経過ミリ秒: f64,
-    焼き上げ: 共有のベイクの有無,
+    共有のベイクの有無: 共有のベイクの有無,
 }
 
 impl M不変Data for 測ったフレーム {}
 impl MValueObject for 測ったフレーム {}
 
 impl 測ったフレーム {
-    pub(super) fn new(経過ミリ秒: f64, 焼き上げ: 共有のベイクの有無) -> Self {
-        Self { 経過ミリ秒, 焼き上げ }
+    pub(super) fn new(経過ミリ秒: f64, 共有のベイクの有無: 共有のベイクの有無) -> Self {
+        Self { 経過ミリ秒, 共有のベイクの有無 }
     }
 
     /// レンダラーの標本から作る。
@@ -29,7 +29,7 @@ impl 測ったフレーム {
         self.経過ミリ秒
     }
 
-    pub(super) fn 焼き上げ(&self) -> 共有のベイクの有無 {
-        self.焼き上げ
+    pub(super) fn 共有のベイクの有無(&self) -> 共有のベイクの有無 {
+        self.共有のベイクの有無
     }
 }
