@@ -75,7 +75,7 @@ impl Graphiteの生成物の照合 {
         if パッケージ一覧.is_empty() {
             return Ok(());
         }
-        self.入れた生成器.check固定の版()?;
+        self.入れた生成器.check固定のバージョン()?;
         for パッケージ in &パッケージ一覧 {
             self.checkパッケージ1つ(パッケージ.ディレクトリ())?;
         }

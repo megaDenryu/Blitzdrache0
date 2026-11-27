@@ -25,7 +25,7 @@ pub(super) struct 束縛の属性 {
     pub(super) セット番号: u32,
 }
 
-pub(super) fn try_コピーの束縛の属性を読む(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 変数名: &'static str) -> Result<束縛の属性, 規約検査Error> {
+pub(super) fn try_readコピーの束縛の属性(読み手: &リポジトリの中のソースの読み手, パス: &'static str, 変数名: &'static str) -> Result<束縛の属性, 規約検査Error> {
     let 内容 = 読み手.try_読む(Path::new(パス))?;
     find属性(&内容, 変数名).ok_or(規約検査Error::束縛の属性が無い { パス, 変数名 })
 }

@@ -49,13 +49,13 @@ impl 入れた生成器の確認 {
         })
     }
 
-    // Cargo.lock の固定の版と、cargo が入れた生成器の記録の出どころを照らす。記録のファイルが無いことは、生成器が1つも入っていないことと同じに扱う。
-    pub(super) fn check固定の版(&self) -> Result<(), Graphiteの生成物の照合Error> {
+    // Cargo.lock の固定のバージョンと、cargo が入れた生成器の記録の出どころを照らす。記録のファイルが無いことは、生成器が1つも入っていないことと同じに扱う。
+    pub(super) fn check固定のバージョン(&self) -> Result<(), Graphiteの生成物の照合Error> {
         let 本文 = self.依存のバージョンを固定したファイル.try_read文字列().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった {
             パス: self.依存のバージョンを固定したファイル.to_string(),
             誤り,
         })?;
-        let 固定の版 = Graphiteの固定バージョン::依存のバージョンを固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合Error::固定の版が無い)?;
+        let 固定のバージョン = Graphiteの固定バージョン::依存のバージョンを固定したファイルの本文から読む(&本文).ok_or(Graphiteの生成物の照合Error::固定のバージョンが無い)?;
         let 記録 = match self.入れた道具の記録.try_read文字列() {
             Ok(記録) => 記録,
             Err(誤り) if 誤り.kind() == std::io::ErrorKind::NotFound => String::new(),
@@ -65,9 +65,9 @@ impl 入れた生成器の確認 {
                 });
             }
         };
-        固定の版.check入れた生成器(&記録).map_err(|食い違い| Graphiteの生成物の照合Error::生成器のバージョンが固定の版と食い違う {
+        固定のバージョン.check入れた生成器(&記録).map_err(|食い違い| Graphiteの生成物の照合Error::生成器のバージョンが固定のバージョンと食い違う {
             食い違い,
-            入れるコマンド: 固定の版.生成器を入れるコマンド(),
+            入れるコマンド: 固定のバージョン.生成器を入れるコマンド(),
         })
     }
 }

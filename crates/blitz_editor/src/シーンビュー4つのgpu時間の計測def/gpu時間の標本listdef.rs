@@ -13,7 +13,7 @@ use super::測ったフレームdef::測ったフレーム;
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct GPU時間の標本List {
     ベイクを含まない: Vec<GPU時間のミリ秒>,
-    ベイクし直した: Vec<GPU時間のミリ秒>,
+    共有のベイクをやり直した: Vec<GPU時間のミリ秒>,
 }
 
 impl M不変Data for GPU時間の標本List {}
@@ -24,13 +24,13 @@ impl GPU時間の標本List {
     pub(super) fn try_from測ったフレームlist(測ったフレームlist: impl IntoIterator<Item = 測ったフレーム>) -> Result<Self, GPU時間のミリ秒の生成Error> {
         let mut 標本list = Self {
             ベイクを含まない: Vec::new(),
-            ベイクし直した: Vec::new(),
+            共有のベイクをやり直した: Vec::new(),
         };
         for フレーム in 測ったフレームlist {
             let 時間 = GPU時間のミリ秒::try_from経過ミリ秒(フレーム.経過ミリ秒())?;
             match フレーム.共有のベイクの有無() {
                 共有のベイクの有無::ベイクを含まない => 標本list.ベイクを含まない.push(時間),
-                共有のベイクの有無::ベイクを含む => 標本list.ベイクし直した.push(時間),
+                共有のベイクの有無::ベイクを含む => 標本list.共有のベイクをやり直した.push(時間),
             }
         }
         Ok(標本list)
@@ -38,7 +38,7 @@ impl GPU時間の標本List {
 
     /// 場面ごとに集計する。標本が無い場面は集計に現れない。
     pub(super) fn into場面ごとの集計(self) -> 場面ごとの集計 {
-        let 集計list = [(場面::ベイクを含まないフレーム, self.ベイクを含まない), (場面::共有のベイクをやり直したフレーム, self.ベイクし直した)]
+        let 集計list = [(場面::ベイクを含まないフレーム, self.ベイクを含まない), (場面::共有のベイクをやり直したフレーム, self.共有のベイクをやり直した)]
             .into_iter()
             .filter_map(|(場面, 時間list)| 場面の集計::from場面の時間list(場面, 時間list))
             .collect();
