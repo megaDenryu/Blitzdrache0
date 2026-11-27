@@ -347,7 +347,7 @@ U4 は、U4a(描く操作の列から egui の図形を作る)と U4b(植物の�
 | U2 | 検収待ち(7501256d0) | 兵士 Sonnet 5.5・medium | 文脈約29万・$2.66 | | |
 | U3a | 未着手 | 援軍兵士 gpt-6.2-sol・high | | | |
 | U3b | 未着手 | 援軍兵士 gpt-6.2-sol・high | | | |
-| U4 | 未着手(U4a・U4b の2体。U4b が終われば完了) | U4a 兵士 Opus 5.5・high、U4b 兵士 Sonnet 5.5・medium | | | |
+| U4 | 実行中(U4a を大佐 A2 が出した。U4b が終われば完了) | U4a 兵士 Opus 5.5・high、U4b 兵士 Sonnet 5.5・medium | | | |
 | U5a | 未着手 | 兵士 Sonnet 5.5・medium | | | |
 | U5b | 未着手 | 兵士Haiku・high | | | |
 
