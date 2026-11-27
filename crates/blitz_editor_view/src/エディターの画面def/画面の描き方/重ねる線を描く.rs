@@ -15,9 +15,9 @@ impl<道具: 道具のパネル> エディターの画面<道具> {
     }
 
     // この描画の欄の状態が載った操作ごとに、そのシーンビューの重ねる線を、欄の矩形の左上を原点にして描く。
-    pub(super) fn render重ねる線(&self, 画面の部品の状態: &Context, 操作の列: &[画面の操作<道具::変更>]) {
+    pub(super) fn render重ねる線(&self, 画面の部品の状態: &Context, 操作list: &[画面の操作<道具::変更>]) {
         let 点あたり画素数 = 画面の部品の状態.pixels_per_point();
-        for 操作 in 操作の列 {
+        for 操作 in 操作list {
             let 画面の操作::欄の状態を受け取った(番号, 様子) = 操作 else {
                 continue;
             };
