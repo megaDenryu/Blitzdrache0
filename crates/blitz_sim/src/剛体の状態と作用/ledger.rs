@@ -56,7 +56,7 @@ impl 剛体の台帳 {
         &mut self.状態遷移の予約
     }
 
-    pub fn 剛体listを可変で参照する(&mut self) -> &mut [剛体] {
+    pub fn 剛体listmut(&mut self) -> &mut [剛体] {
         &mut self.剛体list
     }
 }
