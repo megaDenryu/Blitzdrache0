@@ -10,7 +10,7 @@ const 埋め込みシェーダーの対応表: &str = "crates/blitz_shader_spirv
 pub(super) const 一覧: [寄せられない文字列; 2] = [
     寄せられない文字列 {
         文字列: "scene.slang",
-        現れてよい場所一覧: &[埋め込みシェーダーの対応表, "xtask/src/シェーダーの複写.rs"],
+        現れてよい場所一覧: &[埋め込みシェーダーの対応表, "xtask/src/シェーダーのコピー.rs"],
         寄せられない理由: "blitz_shader_spirvはビルドスクリプトでシェーダーを焼くクレートであり、xtaskが依存するとxtaskの組み立てにslangcが要るため、xtaskから対応表へ依存を張れない",
     },
     寄せられない文字列 {

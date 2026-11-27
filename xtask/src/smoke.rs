@@ -15,8 +15,8 @@ mod ステージの実行;
 mod 描画束の往復のステージ;
 #[path = "smoke/標準サンプルの確認.rs"]
 mod 標準サンプルの確認;
-#[path = "smoke/複写の準備.rs"]
-mod 複写の準備;
+#[path = "smoke/コピーの準備.rs"]
+mod コピーの準備;
 #[path = "smoke/起動設定def.rs"]
 mod 起動設定def;
 
@@ -36,7 +36,7 @@ pub fn スモークを実行する(引数一覧: &[String]) -> ExitCode {
         return ExitCode::FAILURE;
     }
     let 出力ルート = コード健康診断の出力ルート::fromリポジトリのルート();
-    let アセットルート = match 複写の準備::try_アセットを一時コピーする() {
+    let アセットルート = match コピーの準備::try_アセットを一時コピーする() {
         Ok(ソースルート) => ソースルート,
         Err(誤り) => {
             eprintln!("[xtask] アセットの一時コピーに失敗した: {誤り}");
