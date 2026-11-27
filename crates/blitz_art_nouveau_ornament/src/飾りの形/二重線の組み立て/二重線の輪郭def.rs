@@ -1,5 +1,7 @@
 //! 二重線の輪郭。
 
+use blitz_design::M不変Data;
+
 use super::法線のならし::calcならした法線List;
 use super::輪郭の区間def::{刻んだ点, 輪郭の区間};
 use super::{二重線, 折れ線};
@@ -15,6 +17,8 @@ pub struct 二重線の輪郭 {
     今の点: 点,
     区間List: Vec<輪郭の区間>,
 }
+
+impl M不変Data for 二重線の輪郭 {}
 
 impl 二重線の輪郭 {
     /// 始点から始まる、区間がまだ無い輪郭を作る。

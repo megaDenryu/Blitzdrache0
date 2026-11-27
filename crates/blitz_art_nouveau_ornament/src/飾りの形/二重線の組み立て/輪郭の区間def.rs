@@ -1,5 +1,7 @@
 //! 輪郭の区間。
 
+use blitz_design::M不変Data;
+
 use crate::幾何::数え上げの番号::to実数;
 use crate::幾何::{ずれ, 点};
 use crate::補間と乱数::補間::calc線形補間;
@@ -12,6 +14,8 @@ pub(super) enum 輪郭の区間 {
     /// 始点から終点への三次曲線。
     曲線 { 始点: 点, 制御点1: 点, 制御点2: 点, 終点: 点, 刻み数: u32 },
 }
+
+impl M不変Data for 輪郭の区間 {}
 
 /// 刻んだ点とは、区間の上の点と、その点での進む向き(微分)のことである。
 #[derive(Debug, Clone, Copy)]
