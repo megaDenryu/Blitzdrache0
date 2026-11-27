@@ -36,6 +36,13 @@ impl 茎の定義 {
         }
     }
 
+    /// 根元の太さを決めた茎の定義。
+    #[must_use]
+    pub fn with太さ(mut self, 太さ: f64) -> Self {
+        self.太さ = 太さ;
+        self
+    }
+
     /// 名前を決めた茎の定義。根の茎だけが後から付ける部品の付け先になれる。
     #[must_use]
     pub fn with名前(mut self, 名前: impl Into<茎の名前>) -> Self {
