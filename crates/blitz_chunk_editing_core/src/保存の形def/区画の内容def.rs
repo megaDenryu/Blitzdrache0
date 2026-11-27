@@ -5,14 +5,14 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::世界のファイルのreadError;
-use super::動物の区画の内容def::try_動物の区画を読む;
+use super::動物の区画の内容def::try_parse動物の区画の内容;
 use super::区画kinddef::区画Kind;
 use super::区画の外枠def::区画の外枠;
 use super::建物の区画の内容def::try_parse建物の区画の内容;
-use super::散布の区画の内容def::try_散布の区画を読む;
+use super::散布の区画の内容def::try_parse散布の区画の内容;
 use super::泥の被覆の区画の内容def::try_parse泥の被覆の区画の内容;
-use super::見下ろし図の下書きの区画の内容def::try_下書きの区画を読む;
-use super::道路の区画の内容def::try_道路の区画を読む;
+use super::見下ろし図の下書きの区画の内容def::try_parse見下ろし図の下書きの区画の内容;
+use super::道路の区画の内容def::try_parse道路の区画の内容;
 use crate::地表材質::層の重み;
 use crate::散布の位置の計算::散布の設定;
 use crate::見下ろし図::見下ろし図の下書き;
@@ -40,18 +40,18 @@ impl MValueObject for 区画の内容 {}
 
 impl 区画の内容 {
     // 区画の種類の内容を読む。格子の区画は長さが区画割りの格子点の数と合わなければ、どの区画も内容が検査を通らなければ、読めない理由を返す。
-    pub(super) fn try_読む(外枠: &区画の外枠<'_>, 区画割り: 世界の区画割り) -> Result<Self, 世界のファイルのreadError> {
+    pub(super) fn try_from外枠と区画割り(外枠: &区画の外枠<'_>, 区画割り: 世界の区画割り) -> Result<Self, 世界のファイルのreadError> {
         let (種類, 内容) = (外枠.種類(), 外枠.内容());
         match 種類 {
             区画Kind::高さ => {
-                let 高さの並び = try_格子点ごとの4バイト(種類, 区画割り, 内容)?
+                let 高さの並び = try_to格子点ごとの4バイト(種類, 区画割り, 内容)?
                     .iter()
                     .map(|四バイト| blitz_math::メートル::try_new(f32::from_le_bytes(*四バイト)))
                     .collect::<Result<Vec<_>, _>>()?;
                 Ok(Self::高さ(世界の高さの格子::try_from高さの並び(区画割り, 高さの並び).map_err(世界のファイルのreadError::高さデータが不正)?))
             }
             区画Kind::材質 => {
-                let 重みの並び = try_格子点ごとの4バイト(種類, 区画割り, 内容)?
+                let 重みの並び = try_to格子点ごとの4バイト(種類, 区画割り, 内容)?
                     .iter()
                     .map(|四バイト| 層の重み::try_from草と泥と岩と砂の順の4バイト(*四バイト))
                     .collect::<Result<Vec<_>, _>>()
@@ -59,12 +59,12 @@ impl 区画の内容 {
                 let 格子 = 世界の材質の格子::try_from重みの並び(区画割り, 重みの並び);
                 Ok(Self::材質(格子.unwrap_or_else(|誤り| panic!("長さを確かめた重みの並びが区画割りの格子点の数を持つという前提が破られた: {誤り}"))))
             }
-            区画Kind::道路 => try_道路の区画を読む(区画割り, 内容).map(|(範囲, 一覧)| Self::道路(範囲, 一覧)),
+            区画Kind::道路 => try_parse道路の区画の内容(区画割り, 内容).map(|(範囲, 一覧)| Self::道路(範囲, 一覧)),
             区画Kind::建物 => try_parse建物の区画の内容(区画割り, 内容).map(|(範囲, 建物list)| Self::建物(範囲, 建物list)),
-            区画Kind::散布 => try_散布の区画を読む(区画割り, 内容).map(|(範囲, 設定)| Self::散布(範囲, 設定)),
+            区画Kind::散布 => try_parse散布の区画の内容(区画割り, 内容).map(|(範囲, 設定)| Self::散布(範囲, 設定)),
             区画Kind::泥の被覆 => try_parse泥の被覆の区画の内容(区画割り, 内容).map(|(範囲, 被覆)| Self::泥の被覆(範囲, 被覆)),
-            区画Kind::見下ろし図の下書き => try_下書きの区画を読む(区画割り, 内容).map(|(範囲, 下書き)| Self::見下ろし図の下書き(範囲, 下書き)),
-            区画Kind::動物 => try_動物の区画を読む(内容).map(Self::動物),
+            区画Kind::見下ろし図の下書き => try_parse見下ろし図の下書きの区画の内容(区画割り, 内容).map(|(範囲, 下書き)| Self::見下ろし図の下書き(範囲, 下書き)),
+            区画Kind::動物 => try_parse動物の区画の内容(内容).map(Self::動物),
         }
     }
 
@@ -80,7 +80,7 @@ impl 区画の内容 {
 }
 
 // 世界の格子の区画(高さ・材質)の内容を、格子点ごとの4バイトに分ける。長さが区画割りの格子点の数と合わなければ読めない理由を返す。
-fn try_格子点ごとの4バイト(種類: 区画Kind, 区画割り: 世界の区画割り, 内容: &[u8]) -> Result<&[[u8; 格子点1つのバイト数]], 世界のファイルのreadError> {
+fn try_to格子点ごとの4バイト(種類: 区画Kind, 区画割り: 世界の区画割り, 内容: &[u8]) -> Result<&[[u8; 格子点1つのバイト数]], 世界のファイルのreadError> {
     let 期待する長さ = 区画割り.世界の格子点の総数() * 格子点1つのバイト数;
     if 内容.len() != 期待する長さ {
         return Err(世界のファイルのreadError::区画の内容の長さが合わない {

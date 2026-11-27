@@ -6,19 +6,19 @@ pub(crate) struct 保存の内容の読み進め<'内容> {
 }
 
 impl<'内容> 保存の内容の読み進め<'内容> {
-    pub(crate) fn 先頭から読み始める(バイト列: &'内容 [u8]) -> Self {
+    pub(crate) fn fromバイト列(バイト列: &'内容 [u8]) -> Self {
         Self { 残り: バイト列 }
     }
 
     // 先頭の N バイトを読む。残りが足りなければ無く、残りは変えない。
-    pub(super) fn 固定の長さを読む<const N: usize>(&mut self) -> Option<[u8; N]> {
+    pub(super) fn 固定長のバイト列を切り出す<const N: usize>(&mut self) -> Option<[u8; N]> {
         let (先頭, 残り) = self.残り.split_first_chunk::<N>()?;
         self.残り = 残り;
         Some(*先頭)
     }
 
     // 先頭の長さバイトを読む。残りが足りなければ無く、残りは変えない。
-    pub(super) fn 長さを指定して読む(&mut self, 長さ: usize) -> Option<&'内容 [u8]> {
+    pub(super) fn 指定した長さのバイト列を切り出す(&mut self, 長さ: usize) -> Option<&'内容 [u8]> {
         let 先頭 = self.残り.get(..長さ)?;
         self.残り = &self.残り[長さ..];
         Some(先頭)
