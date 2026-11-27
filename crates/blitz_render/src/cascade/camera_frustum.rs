@@ -19,8 +19,8 @@ pub(super) struct 視錐台の軸 {
 
 /// 復元済みのカメラ視錐台。隅の並びは近平面4つ・遠平面4つで、同じ添字どうしが1本の稜線を作る。
 pub(super) struct カメラ視錐台 {
-    近隅一覧: [Vec3; 4],
-    遠隅一覧: [Vec3; 4],
+    近平面の隅list: [Vec3; 4],
+    遠平面の隅list: [Vec3; 4],
     近深度: f32,
     遠深度: f32,
 }
@@ -34,28 +34,28 @@ impl カメラ視錐台 {
             Vec3::new(点.x().値(), 点.y().値(), 点.z().値())
         };
         let 平面 = |z: f32| [隅(-1.0, -1.0, z), 隅(1.0, -1.0, z), 隅(1.0, 1.0, z), 隅(-1.0, 1.0, z)];
-        let 近隅一覧 = 平面(1.0);
-        let 遠隅一覧 = 平面(0.0);
-        if 近隅一覧.iter().chain(遠隅一覧.iter()).any(|隅| !隅.is_finite()) {
+        let 近平面の隅list = 平面(1.0);
+        let 遠平面の隅list = 平面(0.0);
+        if 近平面の隅list.iter().chain(遠平面の隅list.iter()).any(|隅| !隅.is_finite()) {
             return None;
         }
-        let 近深度 = calc中心(&近隅一覧).length();
-        let 遠深度 = calc中心(&遠隅一覧).length();
+        let 近深度 = calc中心(&近平面の隅list).length();
+        let 遠深度 = calc中心(&遠平面の隅list).length();
         if !(近深度.is_finite() && 遠深度.is_finite()) || 近深度 <= 0.0 || 遠深度 <= 近深度 {
             return None;
         }
         Some(Self {
-            近隅一覧, 遠隅一覧, 近深度, 遠深度
+            近平面の隅list, 遠平面の隅list, 近深度, 遠深度
         })
     }
 
     pub(super) fn 軸(&self) -> 視錐台の軸 {
-        let 近中心 = calc中心(&self.近隅一覧);
+        let 近中心 = calc中心(&self.近平面の隅list);
         視錐台の軸 {
-            前方: (calc中心(&self.遠隅一覧) - 近中心).normalize_or_zero(),
+            前方: (calc中心(&self.遠平面の隅list) - 近中心).normalize_or_zero(),
             近深度: メートル::new(self.近深度),
             遠深度: メートル::new(self.遠深度),
-            半径比: (self.近隅一覧[0] - 近中心).length() / self.近深度,
+            半径比: (self.近平面の隅list[0] - 近中心).length() / self.近深度,
         }
     }
 
@@ -68,7 +68,7 @@ impl カメラ視錐台 {
         std::array::from_fn(|添字| {
             let 稜線 = 添字 % 4;
             let 割合 = if 添字 < 4 { 近割合 } else { 遠割合 };
-            let 点 = self.近隅一覧[稜線].lerp(self.遠隅一覧[稜線], 割合);
+            let 点 = self.近平面の隅list[稜線].lerp(self.遠平面の隅list[稜線], 割合);
             位置::new(メートル::new(点.x), メートル::new(点.y), メートル::new(点.z))
         })
     }

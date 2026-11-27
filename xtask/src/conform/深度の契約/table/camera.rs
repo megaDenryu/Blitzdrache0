@@ -61,12 +61,12 @@ pub(super) const 接点一覧: [接点; 11] = [
         契約: &カメラ深度,
         項目: "多段影のカメラ近平面",
         パス: "crates/blitz_render/src/cascade/camera_frustum.rs",
-        期待する文字列: "let 近隅一覧 = 平面(1.0);",
+        期待する文字列: "let 近平面の隅list = 平面(1.0);",
     },
     接点 {
         契約: &カメラ深度,
         項目: "多段影のカメラ遠平面",
         パス: "crates/blitz_render/src/cascade/camera_frustum.rs",
-        期待する文字列: "let 遠隅一覧 = 平面(0.0);",
+        期待する文字列: "let 遠平面の隅list = 平面(0.0);",
     },
 ];
