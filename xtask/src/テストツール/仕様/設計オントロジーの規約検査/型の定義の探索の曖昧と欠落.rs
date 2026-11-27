@@ -19,7 +19,7 @@ fn 定義が見つからない型は黙って通さず違反にする() {
         見本 {
             見本の名前: "定義が見つからない型への実装",
             ソース一覧: vec![("crates/a/src/x.rs", "impl M不変Data for 幻 {}\nimpl MCommand for 幻 {}\n".to_string())],
-            期待する説明: &[&["MCommand `幻` の定義(struct/enum)が見つかりません"], &["M不変Data `幻` の定義(struct/enum)が見つかりません"]],
+            期待する説明: &[&["MCommand `幻` の定義(struct・enum)が見つからない"], &["M不変Data `幻` の定義(struct・enum)が見つからない"]],
         },
         見本 {
             見本の名前: "同じファイルに定義が無く別のファイルに同名の定義が2つあっても推測で結び付けない",
@@ -28,7 +28,7 @@ fn 定義が見つからない型は黙って通さず違反にする() {
                 ("crates/b/src/y.rs", "pub struct 位置 {\n    pub 北: f32,\n}\n".to_string()),
                 ("crates/c/src/z.rs", "impl M不変Data for 位置 {}\n".to_string()),
             ],
-            期待する説明: &[&["設計オントロジー: M不変Data `位置` の定義(struct/enum)が見つかりません"]],
+            期待する説明: &[&["設計オントロジー: M不変Data `位置` の定義(struct・enum)が見つからない"]],
         },
     ];
     for 見本 in 見本一覧 {

@@ -16,7 +16,7 @@ use super::violation::違反;
 const 正本パス: &str = "crates/blitz_asset_compiler/examples/ソースアセットの生成/目視見本の世界/材質見本の立体.rs";
 const 写しパス: &str = "xtask/src/見本の世界の領域/見本の立体.rs";
 
-/// 突き合わせる宣言の名前。正本と写しで同じ名前を使うため、前置きは1つで足りる。
+/// 突き合わせる宣言の名前。正本とコピーで同じ名前を使うため、前置きは1つで足りる。
 const 宣言名一覧: [&str; 3] = ["const 金属の色", "const 誘電体の色", "const 材質の水準一覧"];
 
 pub fn try_全宣言を検査する(読み手: &リポジトリの中のソースの読み手) -> Result<Vec<違反>, 規約検査Error> {

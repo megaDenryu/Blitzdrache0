@@ -41,7 +41,7 @@
 //! (参照: `_doc/設計/設計オントロジー.md` 第7節から第10節)。**xtask のこのクレートへの依存は、命題と証拠の正本を二重化しないための例外である。**
 //! 構造の検証は xtask が抽出したグラフの上で走り、振る舞いの有限全数の検証はドメイン側のテストが実物の状態遷移関数を呼んで走る。
 //! 2つが同じ `命題` の型を語らなければ、構造の原子と振る舞いの原子を1つの連言へ結べない。写しを置くと、この表が別の箇所で禁じている
-//! 「正本と写しで同じ値を持つべき定数の一致」の精神に反する二重の台帳になる(2026-09-22。Issue #174 のオーナー裁定)。
+//! 「正本とコピーで同じ値を持つべき定数の一致」の精神に反する二重の台帳になる(2026-09-22。Issue #174 のオーナー裁定)。
 //! blitz_shader_spirv はシェーダーをSPIR-Vへコンパイルするビルドスクリプトと、その結果のバイト列だけを持つ。実行時の処理を持たず、
 //! 依存も持たない。blitz_render を知らないことをこの表が課す(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断11」)。
 //! blitz_appearance は見え方の描画入力の組み立て(裁定待ちの語)の層であり、エンジンと thiserror だけを知る。ゲームの実行ファイルとエディターの両方が使うため、
@@ -122,7 +122,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 49] = [
     ("blitz_ecs", &["thiserror"]),                                                           // 個体群の基盤。具体ゲームも物理も描画も知らない
     ("blitz_game", &["blitz_design", "blitz_math"]),                                         // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
     ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),                // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
-    ("blitz_editor_core", &["blitz_file", "blitz_design", "blitz_math", "crc32fast", "log", "thiserror"]), // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない。座標軸と幾何の型のため(任務B のギズモの共有)。crc32fast は容れ物の形式の件の確かめの値(CRC-32)のため(参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)。log は末尾へ足せなかった理由を警告としてログへ書くため(`log` のマクロだけを呼び、ログをファイルへ書く crate(blitz_log)は知らない)
+    ("blitz_editor_core", &["blitz_file", "blitz_design", "blitz_math", "crc32fast", "log", "thiserror"]), // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない。座標軸と幾何の型のため(任務B のギズモの共有)。crc32fast は容れ物の形式の保存単位の照合値(CRC-32)のため(参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)。log は末尾へ足せなかった理由を警告としてログへ書くため(`log` のマクロだけを呼び、ログをファイルへ書く crate(blitz_log)は知らない)
     ("blitz_form_version_json", &["blitz_design", "blitz_editor_core", "serde", "serde_json"]),            // 保存の形のバージョンの組を JSON で読み書きする規則(層3の上。層5の核と層6が使う)
     ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面フォルダーを配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
