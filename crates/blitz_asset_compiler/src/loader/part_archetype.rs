@@ -31,7 +31,7 @@ impl ソースアセットの読み込み係<'_> {
         let 材質スロット = 材質スロット::try_解決する(&gltf, gltf.document.meshes(), self.テクスチャ格納の方式)?;
         let mut 段一覧 = Vec::new();
         for メッシュ in gltf.document.meshes() {
-            段一覧.push(mesh::try_メッシュデータを取り出す(&gltf, &メッシュ, None, &材質スロット.語彙)?);
+            段一覧.push(mesh::try_gltfからメッシュデータを作る(&gltf, &メッシュ, None, &材質スロット.語彙)?);
         }
         let mut 参照ファイル一覧 = gltf.参照ファイル一覧;
         参照ファイル一覧.extend(材質スロット.参照ファイル一覧);

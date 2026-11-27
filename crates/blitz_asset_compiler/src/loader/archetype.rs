@@ -61,7 +61,7 @@ fn try_gltfから取り出す(gltf: &読み込んだGltf, 格納の方式: テ�
     let 材質スロット = 材質スロット::try_解決する(gltf, gltf.document.meshes(), 格納の方式)?;
     let mut 段一覧 = Vec::new();
     for メッシュ in gltf.document.meshes() {
-        段一覧.push(mesh::try_メッシュデータを取り出す(gltf, &メッシュ, None, &材質スロット.語彙)?);
+        段一覧.push(mesh::try_gltfからメッシュデータを作る(gltf, &メッシュ, None, &材質スロット.語彙)?);
     }
     Ok((段一覧, 材質スロット.材質集合, 材質スロット.参照ファイル一覧))
 }

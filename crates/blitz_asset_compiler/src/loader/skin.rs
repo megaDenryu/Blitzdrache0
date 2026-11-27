@@ -17,13 +17,13 @@ use super::document::読み込んだGltf;
 
 /// スキン読込で得られるジョイント添字の対応表。JOINTS_0の参照し直し(mesh)と
 /// アニメーション対象ノードの解決(animation)の両方から参照する。
-pub(super) struct 関節解決 {
+pub(super) struct 関節添字の対応 {
     pub(super) 旧添字から新添字: Vec<usize>,
     pub(super) グローバルノードから新添字: HashMap<usize, usize>,
 }
 
 /// `対象メッシュ添字`を持つノードのスキンを読み込む。スキンが無ければ`None`。
-pub(super) fn try_スキンを取り出す(gltf: &読み込んだGltf, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節解決)>, ソースのglTFのreadError> {
+pub(super) fn try_スキンを取り出す(gltf: &読み込んだGltf, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節添字の対応)>, ソースのglTFのreadError> {
     let Some(スキン) = メッシュを持つノードのスキン(gltf, 対象メッシュ添字) else {
         return Ok(None);
     };
@@ -46,7 +46,7 @@ pub(super) fn try_スキンを取り出す(gltf: &読み込んだGltf, 対象メ
 
     Ok(Some((
         スキンデータ { ジョイント一覧 },
-        関節解決 {
+        関節添字の対応 {
             旧添字から新添字: 並べ替え.旧から新,
             グローバルノードから新添字,
         },

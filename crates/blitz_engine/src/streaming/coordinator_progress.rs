@@ -7,7 +7,7 @@ use super::{ストリーミングメモリ量def::ストリーミングメモリ
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ストリーミング進行 {
-    pub(super) 読込開始一覧: Vec<チャンク座標>,
+    pub(super) 読込開始list: Vec<チャンク座標>,
     pub(super) 準備完了一覧: Vec<チャンク座標>,
     pub(super) cpuデータ破棄一覧: Vec<チャンク座標>,
     pub(super) gpu資源解除待ち一覧: Vec<チャンク座標>,
@@ -18,8 +18,8 @@ pub struct ストリーミング進行 {
 
 impl ストリーミング進行 {
     /// ディスク読込を開始した順。中心優先の順序をそのまま保つ。
-    pub fn 読込開始一覧(&self) -> &[チャンク座標] {
-        &self.読込開始一覧
+    pub fn 読込開始list(&self) -> &[チャンク座標] {
+        &self.読込開始list
     }
 
     /// 読込が完了してCPU側に載った順。
@@ -53,6 +53,6 @@ impl ストリーミング進行 {
 
     /// 報告する値があるフレームか。上限超過を事象に含めるのは、退避対象が無いまま超過が続く状態を無報告で沈めないためである。
     pub fn 事象があるか(&self) -> bool {
-        !self.読込開始一覧.is_empty() || !self.準備完了一覧.is_empty() || !self.cpuデータ破棄一覧.is_empty() || !self.gpu資源解除待ち一覧.is_empty() || matches!(self.判定, 予算判定::使用量超過による退避 { .. })
+        !self.読込開始list.is_empty() || !self.準備完了一覧.is_empty() || !self.cpuデータ破棄一覧.is_empty() || !self.gpu資源解除待ち一覧.is_empty() || matches!(self.判定, 予算判定::使用量超過による退避 { .. })
     }
 }

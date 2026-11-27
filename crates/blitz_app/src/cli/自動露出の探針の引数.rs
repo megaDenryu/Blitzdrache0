@@ -10,7 +10,7 @@ use std::slice::Iter;
 use super::値の引数::try_次の値を読む;
 use super::検収の指定の解析Error;
 
-pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<[f32; 3], 検収の指定の解析Error> {
+pub(super) fn try_parse引数(引数: &mut Iter<String>) -> Result<[f32; 3], 検収の指定の解析Error> {
     let 値 = &try_次の値を読む(引数, "--auto-exposure-probe", 検収の指定の解析Error::自動露出の探り色不正)?;
     let 成分一覧: Vec<&str> = 値.split(',').collect();
     let [赤, 緑, 青] = 成分一覧.as_slice() else {

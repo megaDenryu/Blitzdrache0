@@ -7,7 +7,7 @@ use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use crate::error::{ソースのglTFのparseError, ソースのglTFのreadError, ソースのファイルのreadError};
 
-use super::buffer::try_バッファ一覧を解決する;
+use super::buffer::try_readバッファlist;
 
 /// 解析済みのglTFと、解決済みのバッファ実体。ロード処理専用の中間表現。
 /// `参照ファイル一覧` は主ファイルと外部バッファファイルのパス(この時点でテクスチャの
@@ -28,7 +28,7 @@ pub(super) fn try_gltfを開く(ファイル: &絶対ファイルパス) -> Resu
     let gltf::Gltf { document, blob } = gltf::Gltf::from_slice(&バイト列).map_err(ソースのglTFのparseError::from解析の原因)?;
 
     let 基準ディレクトリ = ファイル.親のディレクトリ();
-    let (バッファ一覧, バッファ参照パス一覧) = try_バッファ一覧を解決する(&document, &基準ディレクトリ, blob)?;
+    let (バッファ一覧, バッファ参照パス一覧) = try_readバッファlist(&document, &基準ディレクトリ, blob)?;
 
     let mut 参照ファイル一覧 = vec![ファイル.外部の道具へ渡すパス().to_path_buf()];
     参照ファイル一覧.extend(バッファ参照パス一覧);

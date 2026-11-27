@@ -5,10 +5,10 @@ use blitz_engine::スキン頂点属性;
 use crate::error::{ソースのglTFのreadError, ソースのglTFの値の確認Error};
 
 use super::super::document::読み込んだGltf;
-use super::super::skin::関節解決;
+use super::super::skin::関節添字の対応;
 
 pub(super) fn try_プリミティブのスキン属性を取り出す(
-    gltf: &読み込んだGltf, プリミティブ: &gltf::Primitive<'_>, 関節解決: &関節解決, 頂点数: usize
+    gltf: &読み込んだGltf, プリミティブ: &gltf::Primitive<'_>, 関節添字の対応: &関節添字の対応, 頂点数: usize
 ) -> Result<Vec<スキン頂点属性>, ソースのglTFのreadError> {
     let 読み取り器 = プリミティブ.reader(|バッファ| gltf.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
 
@@ -24,16 +24,16 @@ pub(super) fn try_プリミティブのスキン属性を取り出す(
         .into());
     }
 
-    旧ジョイント一覧.into_iter().zip(ウェイト一覧).map(|(旧添字組, ウェイト)| try_新添字組へ変換する(旧添字組, ウェイト, 関節解決)).collect()
+    旧ジョイント一覧.into_iter().zip(ウェイト一覧).map(|(旧添字組, ウェイト)| try_新添字組へ変換する(旧添字組, ウェイト, 関節添字の対応)).collect()
 }
 
-fn try_新添字組へ変換する(旧添字組: [u16; 4], ウェイト: [f32; 4], 関節解決: &関節解決) -> Result<スキン頂点属性, ソースのglTFのreadError> {
+fn try_新添字組へ変換する(旧添字組: [u16; 4], ウェイト: [f32; 4], 関節添字の対応: &関節添字の対応) -> Result<スキン頂点属性, ソースのglTFのreadError> {
     let mut 新添字組 = [0u16; 4];
     for (出力, &旧添字) in 新添字組.iter_mut().zip(旧添字組.iter()) {
         let 旧添字usize = usize::from(旧添字);
-        let 新添字usize = *関節解決.旧添字から新添字.get(旧添字usize).ok_or(ソースのglTFの値の確認Error::スキン頂点の参照添字がジョイント数を超える {
+        let 新添字usize = *関節添字の対応.旧添字から新添字.get(旧添字usize).ok_or(ソースのglTFの値の確認Error::スキン頂点の参照添字がジョイント数を超える {
             参照添字: 旧添字usize,
-            ジョイント数: 関節解決.旧添字から新添字.len(),
+            ジョイント数: 関節添字の対応.旧添字から新添字.len(),
         })?;
         *出力 = u16::try_from(新添字usize).map_err(|原因| ソースのglTFの値の確認Error::ジョイント添字がu16に収まらない { 添字: 新添字usize, 原因 })?;
     }
