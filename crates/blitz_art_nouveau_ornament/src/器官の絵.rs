@@ -37,3 +37,21 @@ pub mod 薔薇の葉と棘;
 pub mod 藤;
 #[path = "器官の絵/麦.rs"]
 pub mod 麦;
+
+#[path = "器官の絵/器官の寸法def.rs"]
+mod 器官の寸法def;
+#[path = "器官の絵/左右def.rs"]
+mod 左右def;
+
+pub use 器官の寸法def::器官の寸法;
+pub use 左右def::左右;
+
+#[path = "器官の絵/垂れ具合def.rs"]
+mod 垂れ具合def;
+pub use 垂れ具合def::垂れ具合;
+
+use crate::植物::開き;
+
+fn calc上限を掛けた開き(開き: 開き, 上限: Option<開き>) -> f64 {
+    開き.値() * 上限.map_or(1.0, |上限| 上限.値())
+}

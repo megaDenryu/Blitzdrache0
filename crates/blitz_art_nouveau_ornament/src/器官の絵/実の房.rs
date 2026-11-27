@@ -8,4 +8,4 @@ mod 実の房def;
 mod 柄;
 
 pub use 実の房def::実の房;
-pub use 柄::実の房の柄;
+pub use 柄::{実の房の定義, 実の房の柄};

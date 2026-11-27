@@ -1,4 +1,4 @@
-//! クローバーの葉の局所の描き方。
+//! クローバーの葉を局所の座標で描く。
 
 use blitz_design::M不変Data;
 
@@ -14,7 +14,7 @@ use std::f64::consts::TAU;
 #[derive(Debug, Clone)]
 pub struct クローバーの葉 {
     大きさ: f64,
-    色合い: u32,
+    色の順のずれ: u32,
 }
 
 impl M不変Data for クローバーの葉 {}
@@ -22,13 +22,13 @@ impl M不変Data for クローバーの葉 {}
 impl クローバーの葉 {
     /// 基準に対する大きさの割合から絵を作る。
     pub const fn from大きさ(大きさ: f64) -> Self {
-        Self { 大きさ, 色合い: 0 }
+        Self { 大きさ, 色の順のずれ: 0 }
     }
 
     /// 小葉へ配る色の順を指定の数だけずらした絵を返す。
     #[must_use]
-    pub const fn with色合い(self, 色合い: u32) -> Self {
-        Self { 色合い, ..self }
+    pub const fn with色の順のずれ(self, 色の順のずれ: u32) -> Self {
+        Self { 色の順のずれ, ..self }
     }
 }
 
@@ -49,7 +49,7 @@ impl 器官の絵 for クローバーの葉 {
             列.状態を積む();
             let 角度 = (数え上げの番号::to実数(番号) - 1.0) * 補間::calc線形補間(0.35, TAU / 3.0, 補間::calc減速の補間(開き));
             列.回転する(角::fromラジアン(角度));
-            let 小葉の色 = match (番号 + self.色合い % 3) % 3 {
+            let 小葉の色 = match (番号 + self.色の順のずれ % 3) % 3 {
                 0 => 版の色::淡いセージ,
                 1 => 版の色::セージ,
                 _ => 色::from16進(0xa7a461),

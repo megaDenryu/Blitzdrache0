@@ -6,4 +6,4 @@ mod ケシの実def;
 mod ケシの葉def;
 
 pub use ケシの実def::ケシの実;
-pub use ケシの葉def::ケシの葉;
+pub use ケシの葉def::{ケシの葉, 茎に付くケシの葉};
