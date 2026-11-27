@@ -18,7 +18,7 @@ const 原点チャンク: チャンク座標 = チャンク座標::new(0, 0);
 
 impl 宣言を取り込む係<'_> {
     /// チャンク以外に焼く宣言をコンパイル時カタログへ写し、実行時形式を作る対象を対象listへ並べる。
-    pub(super) fn try_アセット宣言をカタログへ写す(&mut self) -> Result<(), String> {
+    pub(super) fn try_アセット宣言をカタログへ登録する(&mut self) -> Result<(), String> {
         for 定義 in self.世界.アセット定義一覧() {
             let Some(ソースのファイル) = self.try_宣言のソースを開ける形で参照する(&定義)? else {
                 continue;
