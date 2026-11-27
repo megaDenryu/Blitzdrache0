@@ -97,7 +97,7 @@ impl 格子点の矩形 {
     }
 
     // 矩形の格子点を、南の添字を外側、東の添字を内側にして昇順に並べる。
-    pub(crate) fn 格子点の並び(&self) -> impl Iterator<Item = 世界の格子点> + '_ {
+    pub(crate) fn iter格子点(&self) -> impl Iterator<Item = 世界の格子点> + '_ {
         self.南の添字の範囲.clone().flat_map(|南の添字| self.東の添字の範囲.clone().map(move |東の添字| 世界の格子点 { 東の添字, 南の添字 }))
     }
 }

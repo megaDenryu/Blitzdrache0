@@ -27,15 +27,15 @@ pub(super) fn try_parse泥の被覆の区画の内容(区画割り: 世界の区
     let 範囲 = 読み進め.try_parseチャンク座標の8バイト(区画割り)?;
     let 格子点の数 = 範囲の格子点の位置::from範囲(&範囲).格子点の数();
     let 件数 = 読み進め.try_parse件数の4バイト()?;
-    let mut 並び = Vec::new();
+    let mut 覆った格子点list = Vec::new();
     for _ in 0..件数 {
         let 番号 = u32::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?);
         let 重み = 層の重み::try_from草と泥と岩と砂の順の4バイト(読み進め.try_固定長のバイト列を切り出す()?).map_err(世界のファイルのreadError::材質の重みが不正)?;
         if !usize::try_from(番号).is_ok_and(|番号| 番号 < 格子点の数) {
             return Err(世界のファイルのreadError::覆った格子点の番号が範囲の外 { 番号, 格子点の数 });
         }
-        並び.push(覆った格子点::new(番号, 重み));
+        覆った格子点list.push(覆った格子点::new(番号, 重み));
     }
     読み進め.check読み終えたこと()?;
-    Ok((範囲, 道路の泥の被覆::from並び(並び)))
+    Ok((範囲, 道路の泥の被覆::from並び(覆った格子点list)))
 }

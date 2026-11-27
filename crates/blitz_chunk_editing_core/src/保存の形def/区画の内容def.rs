@@ -44,20 +44,20 @@ impl 区画の内容 {
         let (種類, 内容) = (外枠.種類(), 外枠.内容());
         match 種類 {
             区画Kind::高さ => {
-                let 高さの並び = try_to格子点ごとの4バイト(種類, 区画割り, 内容)?
+                let 高さlist = try_to格子点ごとの4バイト(種類, 区画割り, 内容)?
                     .iter()
                     .map(|四バイト| blitz_math::メートル::try_new(f32::from_le_bytes(*四バイト)))
                     .collect::<Result<Vec<_>, _>>()?;
-                Ok(Self::高さ(世界の高さの格子::try_from高さの並び(区画割り, 高さの並び).map_err(世界のファイルのreadError::高さデータが不正)?))
+                Ok(Self::高さ(世界の高さの格子::try_from高さlist(区画割り, 高さlist).map_err(世界のファイルのreadError::高さデータが不正)?))
             }
             区画Kind::材質 => {
-                let 重みの並び = try_to格子点ごとの4バイト(種類, 区画割り, 内容)?
+                let 重みlist = try_to格子点ごとの4バイト(種類, 区画割り, 内容)?
                     .iter()
                     .map(|四バイト| 層の重み::try_from草と泥と岩と砂の順の4バイト(*四バイト))
                     .collect::<Result<Vec<_>, _>>()
                     .map_err(世界のファイルのreadError::材質の重みが不正)?;
-                let 格子 = 世界の材質の格子::try_from重みの並び(区画割り, 重みの並び);
-                Ok(Self::材質(格子.unwrap_or_else(|誤り| panic!("長さを確かめた重みの並びが区画割りの格子点の数を持つという前提が破られた: {誤り}"))))
+                let 格子 = 世界の材質の格子::try_from重みlist(区画割り, 重みlist);
+                Ok(Self::材質(格子.unwrap_or_else(|誤り| panic!("長さを確かめた重みlistが区画割りの格子点の数を持つという前提が破られた: {誤り}"))))
             }
             区画Kind::道路 => try_parse道路の区画の内容(区画割り, 内容).map(|(範囲, 一覧)| Self::道路(範囲, 一覧)),
             区画Kind::建物 => try_parse建物の区画の内容(区画割り, 内容).map(|(範囲, 建物list)| Self::建物(範囲, 建物list)),
@@ -70,12 +70,12 @@ impl 区画の内容 {
 
     // 高さの区画の内容のバイト列。
     pub(super) fn 高さの区画の内容(格子: &世界の高さの格子) -> Vec<u8> {
-        格子.高さの並び().iter().flat_map(|高さ| 高さ.値().to_le_bytes()).collect()
+        格子.高さlist().iter().flat_map(|高さ| 高さ.値().to_le_bytes()).collect()
     }
 
     // 材質の区画の内容のバイト列。
     pub(super) fn 材質の区画の内容(格子: &世界の材質の格子) -> Vec<u8> {
-        格子.重みの並び().iter().flat_map(|重み| 重み.草と泥と岩と砂の順の4バイト()).collect()
+        格子.重みlist().iter().flat_map(|重み| 重み.草と泥と岩と砂の順の4バイト()).collect()
     }
 }
 

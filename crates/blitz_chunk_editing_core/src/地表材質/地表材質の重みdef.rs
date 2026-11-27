@@ -11,7 +11,7 @@ use crate::高さ場の格子の寸法;
 #[derive(Debug, Clone, PartialEq)]
 pub struct 地表材質の重み {
     寸法: 高さ場の格子の寸法,
-    重みの並び: Vec<層の重み>,
+    重みlist: Vec<層の重み>,
 }
 
 impl M不変Data for 地表材質の重み {}
@@ -22,19 +22,19 @@ impl 地表材質の重み {
     pub fn 草だけで作る(寸法: 高さ場の格子の寸法) -> Self {
         Self {
             寸法,
-            重みの並び: vec![層の重み::草だけの重み(); 寸法.格子点の総数()],
+            重みlist: vec![層の重み::草だけの重み(); 寸法.格子点の総数()],
         }
     }
 
     /// 重みの並びが格子点の総数と同じ長さであることを確かめて作る。
-    pub fn try_from重みの並び(寸法: 高さ場の格子の寸法, 重みの並び: Vec<層の重み>) -> Result<Self, 地表材質の重みの生成Error> {
-        if 重みの並び.len() != 寸法.格子点の総数() {
+    pub fn try_from重みlist(寸法: 高さ場の格子の寸法, 重みlist: Vec<層の重み>) -> Result<Self, 地表材質の重みの生成Error> {
+        if 重みlist.len() != 寸法.格子点の総数() {
             return Err(地表材質の重みの生成Error::重みの数が格子点の総数と合わない {
-                重みの数: 重みの並び.len(),
+                重みの数: 重みlist.len(),
                 格子点の総数: 寸法.格子点の総数(),
             });
         }
-        Ok(Self { 寸法, 重みの並び })
+        Ok(Self { 寸法, 重みlist })
     }
 
     /// 格子の寸法。
@@ -43,13 +43,13 @@ impl 地表材質の重み {
     }
 
     /// 格子点ごとの層の重みの並び。
-    pub fn 重みの並び(&self) -> &[層の重み] {
-        &self.重みの並び
+    pub fn 重みlist(&self) -> &[層の重み] {
+        &self.重みlist
     }
 
     /// into重みlist。並びの確保を次の切り出しで使い回すために使う。
     pub fn into重みlist(self) -> Vec<層の重み> {
-        self.重みの並び
+        self.重みlist
     }
 
     /// 材質の押し当てを1回塗った重みを返す。半径が覆う格子の範囲だけを走査する。
@@ -57,16 +57,16 @@ impl 地表材質の重み {
     pub fn apply材質の押し当て(self, 押し当て: &材質の押し当て) -> Self {
         let 一辺 = usize::from(self.寸法.一辺の格子点の数());
         let (間隔, 半分) = (self.寸法.倍精度の格子間隔(), self.寸法.倍精度の一辺の半分の長さ());
-        let mut 重みの並び = self.重みの並び;
+        let mut 重みlist = self.重みlist;
         for 南の添字 in 押し当て.走査する南の添字の範囲(self.寸法) {
             for 東の添字 in 押し当て.走査する東の添字の範囲(self.寸法) {
                 let 番号 = usize::from(南の添字) * 一辺 + usize::from(東の添字);
                 let 東 = f64::from(東の添字) * 間隔 - 半分;
                 let 南 = f64::from(南の添字) * 間隔 - 半分;
-                重みの並び[番号] = 押し当て.格子点の重みへ塗る(重みの並び[番号], 東, 南);
+                重みlist[番号] = 押し当て.格子点の重みへ塗る(重みlist[番号], 東, 南);
             }
         }
-        Self { 重みの並び, ..self }
+        Self { 重みlist, ..self }
     }
 }
 

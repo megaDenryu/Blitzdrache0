@@ -10,7 +10,7 @@ use crate::{チャンクの格子点の範囲, チャンク座標, 世界の区�
 #[derive(Debug, Clone, PartialEq)]
 pub struct チャンクごとの値<値> {
     区画割り: 世界の区画割り,
-    並び: Vec<値>,
+    値list: Vec<値>,
 }
 
 impl<値: Clone> M不変Data for チャンクごとの値<値> {}
@@ -21,7 +21,7 @@ impl<値: Clone> チャンクごとの値<値> {
     pub fn 範囲ごとに求めて作る(区画割り: 世界の区画割り, 求め方: impl FnMut(チャンクの格子点の範囲) -> 値) -> Self {
         Self {
             区画割り,
-            並び: 区画割り.iterチャンクの格子点の範囲().map(求め方).collect(),
+            値list: 区画割り.iterチャンクの格子点の範囲().map(求め方).collect(),
         }
     }
 
@@ -32,20 +32,20 @@ impl<値: Clone> チャンクごとの値<値> {
 
     /// チャンク座標のチャンクの値。座標が区画割りの外なら無い。
     pub fn 座標の値(&self, 座標: チャンク座標) -> Option<&値> {
-        self.添字(座標).map(|添字| &self.並び[添字])
+        self.添字(座標).map(|添字| &self.値list[添字])
     }
 
     /// チャンクの格子点の範囲と値の組を、範囲の並びの順に並べる。
     pub fn iter範囲と値(&self) -> impl Iterator<Item = (チャンクの格子点の範囲, &値)> + '_ {
-        self.区画割り.iterチャンクの格子点の範囲().zip(self.並び.iter())
+        self.区画割り.iterチャンクの格子点の範囲().zip(self.値list.iter())
     }
 
     /// チャンク座標のチャンクの値を置き換えた並びを返す。座標が区画割りの外なら無い。
     pub fn with座標の値(self, 座標: チャンク座標, 新しい値: 値) -> Option<Self> {
         let 添字 = self.添字(座標)?;
-        let mut 並び = self.並び;
-        並び[添字] = 新しい値;
-        Some(Self { 並び, ..self })
+        let mut 値list = self.値list;
+        値list[添字] = 新しい値;
+        Some(Self { 値list, ..self })
     }
 
     // 区画割りの内側のチャンク座標の、並びの中の添字。

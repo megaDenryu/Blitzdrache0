@@ -34,7 +34,7 @@ impl 地表材質の層 {
     }
 
     // 重みの4つの並びの中で、この層の重みが置かれる位置。
-    pub(crate) fn 並びの中の位置(&self) -> usize {
+    pub(crate) fn 配列の中の位置(&self) -> usize {
         match self {
             Self::草 => 0,
             Self::泥 => 1,

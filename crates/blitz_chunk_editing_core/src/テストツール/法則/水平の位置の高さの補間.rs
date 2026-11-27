@@ -8,7 +8,7 @@ use crate::{チャンク中心から測った水平の位置, 高さ場, 高さ�
 
 fn 四隅の高さが違う高さ場() -> 高さ場 {
     let 寸法 = 高さ場の格子の寸法::try_new(2, メートル::new(10.0)).unwrap();
-    高さ場::try_from高さの並び(寸法, [0.0, 1.0, 2.0, 4.0].into_iter().map(メートル::new).collect()).unwrap()
+    高さ場::try_from高さlist(寸法, [0.0, 1.0, 2.0, 4.0].into_iter().map(メートル::new).collect()).unwrap()
 }
 
 struct 補間の見本 {

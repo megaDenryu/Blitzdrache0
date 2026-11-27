@@ -34,12 +34,12 @@ pub(super) fn try_parse道路の区画の内容(区画割り: 世界の区画割
     let mut 読み進め = チャンクの区画の読み進め::from内容と種類(内容, 区画Kind::道路);
     let 範囲 = 読み進め.try_parseチャンク座標の8バイト(区画割り)?;
     let 本数 = 読み進め.try_parse件数の4バイト()?;
-    let mut 並び = Vec::new();
+    let mut 道路list = Vec::new();
     for _ in 0..本数 {
-        並び.push(try_parse道路1本のバイト列(&mut 読み進め)?);
+        道路list.push(try_parse道路1本のバイト列(&mut 読み進め)?);
     }
     読み進め.check読み終えたこと()?;
-    Ok((範囲, チャンクの道路List::from並び(並び)))
+    Ok((範囲, チャンクの道路List::from並び(道路list)))
 }
 
 fn try_parse道路1本のバイト列(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<チャンクの道路, 世界のファイルのreadError> {

@@ -47,29 +47,29 @@ pub(super) fn try_parse見下ろし図の下書きの区画の内容(区画割�
     let mut 読み進め = チャンクの区画の読み進め::from内容と種類(内容, 区画Kind::見下ろし図の下書き);
     let 範囲 = 読み進め.try_parseチャンク座標の8バイト(区画割り)?;
     let 一辺 = 粗マスの一辺::try_from升目の数(u16::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?)).map_err(|失敗| 不正(見下ろし図の下書きの区画のreadError::粗マスの一辺が不正(失敗)))?;
-    let mut 等高線の並び = Vec::new();
+    let mut 等高線list = Vec::new();
     for _ in 0..読み進め.try_parse件数の4バイト()? {
-        等高線の並び.push(try_parse等高線1本のバイト列(&mut 読み進め)?);
+        等高線list.push(try_parse等高線1本のバイト列(&mut 読み進め)?);
     }
-    let mut 塗りの並び = Vec::new();
+    let mut 塗りlist = Vec::new();
     for _ in 0..読み進め.try_parse件数の4バイト()? {
-        塗りの並び.push(try_parse粗マスの塗りのバイト列(&mut 読み進め)?);
+        塗りlist.push(try_parse粗マスの塗りのバイト列(&mut 読み進め)?);
     }
     読み進め.check読み終えたこと()?;
-    let 塗りの一覧 = 粗マスの塗りの一覧::try_new(一辺, 塗りの並び).map_err(|失敗| 不正(見下ろし図の下書きの区画のreadError::粗マスの塗りの一覧が不正(失敗)))?;
-    Ok((範囲, 見下ろし図の下書き::new(等高線List::new(等高線の並び), 塗りの一覧)))
+    let 塗りの一覧 = 粗マスの塗りの一覧::try_new(一辺, 塗りlist).map_err(|失敗| 不正(見下ろし図の下書きの区画のreadError::粗マスの塗りの一覧が不正(失敗)))?;
+    Ok((範囲, 見下ろし図の下書き::new(等高線List::new(等高線list), 塗りの一覧)))
 }
 
 fn try_parse等高線1本のバイト列(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<等高線, 世界のファイルのreadError> {
     let 高さ = 読み進め.try_parseメートルの4バイト()?;
     let 形 = if try_parse有無の印の1バイト(読み進め)? { 等高線の形::閉じた線 } else { 等高線の形::開いた線 };
-    let mut 頂点の並び = Vec::new();
+    let mut 頂点list = Vec::new();
     for _ in 0..読み進め.try_parse件数の4バイト()? {
         let 東 = 読み進め.try_parseメートルの4バイト()?;
         let 南 = 読み進め.try_parseメートルの4バイト()?;
-        頂点の並び.push(チャンク中心から測った水平の位置::from東と南へ測った長さ(東, 南));
+        頂点list.push(チャンク中心から測った水平の位置::from東と南へ測った長さ(東, 南));
     }
-    等高線::try_new(高さ, 頂点の並び, 形).map_err(|失敗| 世界のファイルのreadError::見下ろし図の下書きの区画が不正(見下ろし図の下書きの区画のreadError::等高線が不正(失敗)))
+    等高線::try_new(高さ, 頂点list, 形).map_err(|失敗| 世界のファイルのreadError::見下ろし図の下書きの区画が不正(見下ろし図の下書きの区画のreadError::等高線が不正(失敗)))
 }
 
 fn try_parse粗マスの塗りのバイト列(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<粗マスの塗り, 世界のファイルのreadError> {

@@ -17,9 +17,9 @@ use crate::{三次元の回転, 世界の動物, 動物の確認Error, 動物の
 pub(super) fn try_parse動物の区画の内容(内容: &[u8]) -> Result<世界の動物, 世界のファイルのreadError> {
     let mut 読み進め = チャンクの区画の読み進め::from内容と種類(内容, 区画Kind::動物);
     let 件数 = 読み進め.try_parse件数の4バイト()?;
-    let 並び = (0..件数).map(|動物の番号| try_parse動物1匹のバイト列(&mut 読み進め, 動物の番号)).collect::<Result<Vec<_>, _>>()?;
+    let 配置list = (0..件数).map(|動物の番号| try_parse動物1匹のバイト列(&mut 読み進め, 動物の番号)).collect::<Result<Vec<_>, _>>()?;
     読み進め.check読み終えたこと()?;
-    世界の動物::try_from配置の並び(並び).map_err(|理由| 読めない(動物の区画のreadError::値が不正(理由)))
+    世界の動物::try_from配置の並び(配置list).map_err(|理由| 読めない(動物の区画のreadError::値が不正(理由)))
 }
 
 // 世界の動物を、動物の区画の内容のバイト列にする。

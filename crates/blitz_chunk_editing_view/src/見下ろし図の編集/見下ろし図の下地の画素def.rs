@@ -30,13 +30,13 @@ impl MValueObject for 見下ろし図の下地の画素 {}
 impl 見下ろし図の下地の画素 {
     /// 範囲の高さ場と地表材質の重みから作る。前提: 2つは同じ範囲から切り出した、同じ寸法の格子である。
     pub fn from範囲の高さ場と重み(高さ場: &高さ場, 重み: &地表材質の重み) -> Self {
-        let 高さの並び: Vec<f64> = 高さ場.高さの並び().iter().map(|高さ| f64::from(高さ.値())).collect();
+        let 高さの並び: Vec<f64> = 高さ場.高さlist().iter().map(|高さ| f64::from(高さ.値())).collect();
         let 最小 = 高さの並び.iter().copied().fold(f64::INFINITY, f64::min);
         let 最大 = 高さの並び.iter().copied().fold(f64::NEG_INFINITY, f64::max);
         let 幅 = (最大 - 最小).max(標高の幅の下限);
         let 並び = 高さの並び
             .iter()
-            .zip(重み.重みの並び())
+            .zip(重み.重みlist())
             .flat_map(|(高さ, 層の重み)| {
                 let 識別色 = 重みで混ぜた識別色(層の重み.草と泥と岩と砂の順の4バイト());
                 let 標高色 = calc標高の色((高さ - 最小) / 幅);

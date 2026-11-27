@@ -10,7 +10,7 @@ fn try_数値例の区画割り() -> Result<世界の区画割り, 世界の区�
 }
 
 pub(super) fn try_数値例の格子() -> Result<世界の高さの格子, Box<dyn std::error::Error>> {
-    Ok(世界の高さの格子::try_from高さの並び(
+    Ok(世界の高さの格子::try_from高さlist(
         try_数値例の区画割り()?,
         [100.0, 2.0, 100.0, 4.0, 10.0, 6.0, 100.0, 8.0, 100.0].map(メートル::new).to_vec(),
     )?)

@@ -4,14 +4,14 @@
 //! 参照: V8 の `src/builtins/math.tq` の `MathHypot` と `MathRound`。
 
 /// 有限の値の平方和の平方根を、V8 の `Math.hypot` と同じく、絶対値の最大で割ってからカハンの補正付きの和を取って求める。
-pub(crate) fn ブラウザ版と同じ平方和の平方根(値の並び: &[f64]) -> f64 {
-    let 最大 = 値の並び.iter().fold(0.0_f64, |最大, 値| 最大.max(値.abs()));
+pub(crate) fn ブラウザ版と同じ平方和の平方根(値list: &[f64]) -> f64 {
+    let 最大 = 値list.iter().fold(0.0_f64, |最大, 値| 最大.max(値.abs()));
     if 最大 == 0.0 {
         return 0.0;
     }
     let mut 和 = 0.0;
     let mut 補正 = 0.0;
-    for 値 in 値の並び {
+    for 値 in 値list {
         let 割った値 = 値.abs() / 最大;
         let 足す量 = 割った値 * 割った値 - 補正;
         let 仮の和 = 和 + 足す量;

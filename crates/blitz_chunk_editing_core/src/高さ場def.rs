@@ -12,7 +12,7 @@ use crate::{チャンク中心から測った水平の位置, 高さのビット
 #[derive(Debug, Clone, PartialEq)]
 pub struct 高さ場 {
     寸法: 高さ場の格子の寸法,
-    高さの並び: Vec<メートル>,
+    高さlist: Vec<メートル>,
 }
 
 impl M不変Data for 高さ場 {}
@@ -20,17 +20,17 @@ impl MValueObject for 高さ場 {}
 
 impl 高さ場 {
     /// 高さの並びが格子点の総数と同じ長さで、どの高さも有限であることを確かめて高さ場を作る。
-    pub fn try_from高さの並び(寸法: 高さ場の格子の寸法, 高さの並び: Vec<メートル>) -> Result<Self, 高さ場の生成Error> {
-        if 高さの並び.len() != 寸法.格子点の総数() {
+    pub fn try_from高さlist(寸法: 高さ場の格子の寸法, 高さlist: Vec<メートル>) -> Result<Self, 高さ場の生成Error> {
+        if 高さlist.len() != 寸法.格子点の総数() {
             return Err(高さ場の生成Error::高さの数が格子点の総数と合わない {
-                高さの数: 高さの並び.len(),
+                高さの数: 高さlist.len(),
                 格子点の総数: 寸法.格子点の総数(),
             });
         }
-        if 高さの並び.iter().any(|高さ| !高さ.値().is_finite()) {
+        if 高さlist.iter().any(|高さ| !高さ.値().is_finite()) {
             return Err(高さ場の生成Error::有限でない高さがある);
         }
-        Ok(Self { 寸法, 高さの並び })
+        Ok(Self { 寸法, 高さlist })
     }
 
     /// 格子の寸法。
@@ -39,13 +39,13 @@ impl 高さ場 {
     }
 
     /// 格子点ごとの高さの並び。
-    pub fn 高さの並び(&self) -> &[メートル] {
-        &self.高さの並び
+    pub fn 高さlist(&self) -> &[メートル] {
+        &self.高さlist
     }
 
     /// 格子点の並び順で、各高さの単精度のビット列を返す。
     pub fn 高さのビット列(&self) -> 高さのビット列 {
-        高さのビット列::new(self.高さの並び.iter().map(|高さ| 高さ.値().to_bits()).collect())
+        高さのビット列::new(self.高さlist.iter().map(|高さ| 高さ.値().to_bits()).collect())
     }
 
     /// 水平の位置の高さを、その位置を囲む4つの格子点の高さから双線形に補間して求める。チャンクの外(辺の上は内側)の位置と有限でない位置には高さが無い。
@@ -53,7 +53,7 @@ impl 高さ場 {
     pub fn 水平の位置の高さを補間する(&self, 位置: チャンク中心から測った水平の位置) -> Option<メートル> {
         let 升目 = 升目の中の位置::try_from水平の位置(位置, self.寸法)?;
         let 一辺 = usize::from(self.寸法.一辺の格子点の数());
-        let 高さ = 升目.格子点の高さを混ぜる(|南, 東| f64::from(self.高さの並び[usize::from(南) * 一辺 + usize::from(東)].値()));
+        let 高さ = 升目.格子点の高さを混ぜる(|南, 東| f64::from(self.高さlist[usize::from(南) * 一辺 + usize::from(東)].値()));
         blitz_math::try_to単精度の無次元量(高さ).ok().map(メートル::new)
     }
 }
