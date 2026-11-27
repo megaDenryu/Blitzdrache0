@@ -6,6 +6,6 @@ use crate::renderer::一フレームの描画::描くウインドウdef::描く�
 
 /// 描画を始めたウインドウの組とは、そのフレームの描画を始めたウインドウの組の予定の並びと、そのときメインのウインドウのスワップチェーンを作り直したかの組のことである。
 pub(in crate::renderer) struct 描画を始めたウインドウの組 {
-    pub(in crate::renderer) 予定一覧: Vec<描くウインドウの予定>,
+    pub(in crate::renderer) 描くウインドウの予定list: Vec<描くウインドウの予定>,
     pub(in crate::renderer) メインの作り直し: メインのウインドウの作り直し,
 }
