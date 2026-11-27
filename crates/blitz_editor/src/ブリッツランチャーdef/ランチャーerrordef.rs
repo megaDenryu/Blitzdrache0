@@ -1,6 +1,6 @@
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum ランチャーError {
-    #[error("ランチャーの保存先を求められない: {0}")]
+    #[error("ランチャーの保存先を組み立てられない: {0}")]
     保存先を組み立てられない(#[from] blitz_editor_core::ルートの生成Error),
     #[error("ランチャーのウインドウを作れない: {0}")]
     ウインドウを作れない(#[from] blitz_display::アプリのウインドウdef::アプリのウインドウError),
