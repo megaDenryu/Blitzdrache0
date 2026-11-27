@@ -40,7 +40,7 @@ impl 編集のドラッグ {
     }
 
     /// ドラッグの途中なら、届いた操作の列を捨てて空の列を返し、途中でなければそのまま返す。道具のパネルが求めた操作の列に使う。
-    pub(crate) fn 途中なら操作listを捨てる<操作>(self, 操作list: Vec<操作>) -> Vec<操作> {
+    pub(crate) fn ドラッグの途中なら操作listを捨てる<操作>(self, 操作list: Vec<操作>) -> Vec<操作> {
         if self.ドラッグの途中か() { Vec::new() } else { 操作list }
     }
 

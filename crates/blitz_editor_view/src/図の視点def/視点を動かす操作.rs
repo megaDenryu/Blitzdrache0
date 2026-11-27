@@ -31,7 +31,7 @@ impl 図の視点 {
 
     /// calc寄せた視点。寄せる先の図の点があれば、倍率を変えずにその点を欄の中央へ移す。無ければ視点を捨て、次に欄が置かれたときに収め直す。視点か欄の大きさがまだ無いうちは、点へ移さない。
     #[must_use]
-    pub fn calc寄せた視点(self, 寄せる先: Option<図の点>) -> Self {
+    pub fn calc指定した点を中央へ寄せた後の視点(self, 寄せる先: Option<図の点>) -> Self {
         let Some(点) = 寄せる先 else {
             return Self { 視点: None, ..self };
         };
