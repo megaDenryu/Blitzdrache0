@@ -8,13 +8,13 @@ use std::time::SystemTime;
 use super::バイト数をu64へ変換する;
 use super::ファイル内の範囲def::ファイル内の範囲;
 use super::保存単位のreaderrordef::保存単位のreadError;
-pub(super) trait 容れ物の読み元 {
+pub(super) trait 容れ物の読み込み元 {
     type 入出力Error;
     const バッファを使うか: bool = false;
 
     fn 長さ(&self) -> u64;
 
-    // 読み元のファイルの最終更新時刻。メモリ上のバイト列は持たず、ファイルでも取れなければ持たない。
+    // 読み込み元のファイルの最終更新時刻。メモリ上のバイト列は持たず、ファイルでも取れなければ持たない。
     fn 最終更新時刻(&self) -> Option<SystemTime> {
         None
     }
@@ -25,7 +25,7 @@ pub(super) trait 容れ物の読み元 {
 
     fn try_read指定位置のバイト列(&mut self, 位置: u64, 書き込み先: &mut [u8]) -> Result<(), 保存単位のreadError<Self::入出力Error>>;
 
-    fn try_read固定バイト列<const バイト数: usize>(&mut self, 位置: u64) -> Result<[u8; バイト数], 保存単位のreadError<Self::入出力Error>> {
+    fn try_read固定長のバイト列<const バイト数: usize>(&mut self, 位置: u64) -> Result<[u8; バイト数], 保存単位のreadError<Self::入出力Error>> {
         let mut 読んだバイト列 = [0; バイト数];
         self.try_read指定位置のバイト列(位置, &mut 読んだバイト列)?;
         Ok(読んだバイト列)
@@ -49,15 +49,15 @@ pub(super) fn try_範囲の長さのバイト列を確保する<入出力>(範�
     Ok(バイト列)
 }
 
-pub(super) struct メモリの読み元<'バイト列>(&'バイト列 [u8]);
+pub(super) struct メモリの読み込み元<'バイト列>(&'バイト列 [u8]);
 
-impl<'バイト列> メモリの読み元<'バイト列> {
+impl<'バイト列> メモリの読み込み元<'バイト列> {
     pub(super) fn fromバイト列(バイト列: &'バイト列 [u8]) -> Self {
         Self(バイト列)
     }
 }
 
-impl 容れ物の読み元 for メモリの読み元<'_> {
+impl 容れ物の読み込み元 for メモリの読み込み元<'_> {
     type 入出力Error = Infallible;
 
     fn 長さ(&self) -> u64 {
@@ -72,14 +72,14 @@ impl 容れ物の読み元 for メモリの読み元<'_> {
     }
 }
 
-pub(super) struct ファイルの読み元 {
+pub(super) struct ファイルの読み込み元 {
     ファイル: File,
     長さ: u64,
     最終更新時刻: Option<SystemTime>,
     読み込み位置: Option<u64>,
 }
 
-impl ファイルの読み元 {
+impl ファイルの読み込み元 {
     // 長さと最終更新時刻は、開いたファイルに対する同じ問い合わせから取る。
     pub(super) fn try_fromファイル(ファイル: File) -> std::io::Result<Self> {
         let 属性 = ファイル.metadata()?;
@@ -92,7 +92,7 @@ impl ファイルの読み元 {
     }
 }
 
-impl 容れ物の読み元 for ファイルの読み元 {
+impl 容れ物の読み込み元 for ファイルの読み込み元 {
     type 入出力Error = std::io::Error;
     const バッファを使うか: bool = true;
 

@@ -7,7 +7,7 @@ use super::ファイル内の範囲def::ファイル内の範囲;
 use super::保存単位のreaderrordef::保存単位のreadError;
 use super::保存単位の構造def::{保存単位の構造, 保存単位の構造と塊の範囲};
 use super::塊の位置def::塊の位置;
-use super::容れ物の読み元def::容れ物の読み元;
+use super::容れ物の読み込み元def::容れ物の読み込み元;
 use crate::{塊の識別子, 容れ物の書き込み済み情報};
 
 #[derive(Default)]
@@ -17,8 +17,8 @@ pub(super) struct 保存単位の構造の列 {
 }
 
 impl 保存単位の構造の列 {
-    pub(super) fn try_read次の保存単位<読み元の型: 容れ物の読み元>(&mut self, 読み元: &mut 読み元の型, 先頭: u64) -> Result<u64, 保存単位のreadError<読み元の型::入出力Error>> {
-        let 保存単位の構造と塊の範囲 { 構造, 塊の範囲map } = 保存単位の構造::try_read(読み元, 先頭)?;
+    pub(super) fn try_read次の保存単位<読み込み元の型: 容れ物の読み込み元>(&mut self, 読み込み元: &mut 読み込み元の型, 先頭: u64) -> Result<u64, 保存単位のreadError<読み込み元の型::入出力Error>> {
+        let 保存単位の構造と塊の範囲 { 構造, 塊の範囲map } = 保存単位の構造::try_read(読み込み元, 先頭)?;
         if 塊の範囲map.keys().any(|識別子| self.塊の範囲map.contains_key(識別子)) {
             return Err(保存単位のreadError::内容破損);
         }
