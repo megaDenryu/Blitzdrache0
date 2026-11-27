@@ -10,8 +10,8 @@ use std::time::Instant;
 use blitz_editor_view::ファイルの選び方;
 
 use super::再生を始める前の未保存の確認::{try_未保存を確認する, 未保存の確認の結果};
-use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
+use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::エディターdef::エディター;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::再生の層def::{再生の選択肢Listの読み直しResult, 再生の開始Result, 再生を始める準備, 描画の生成条件がゲームと合うかの判定Result, 編集中の世界の書き出しResult};

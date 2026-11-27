@@ -13,7 +13,8 @@ const まとめて読む隙間の最大バイト数: u64 = 64 * 1024;
 const 読み込みバッファの最大バイト数: usize = 64 * 1024;
 
 pub(super) fn try_read前の保存単位の塊<読み込み元の型: 容れ物の読み込み元>(
-    読み込み元: &mut 読み込み元の型, mut 塊の位置list: Vec<塊の位置>
+    読み込み元: &mut 読み込み元の型,
+    mut 塊の位置list: Vec<塊の位置>,
 ) -> Result<HashMap<塊の識別子, 識別子の付いた塊>, 保存単位のreadError<読み込み元の型::入出力Error>> {
     塊の位置list.sort_unstable_by_key(|塊| (塊.範囲().先頭(), 塊.範囲().終わり()));
     let mut 未読の塊の位置list = 塊の位置list.as_slice();

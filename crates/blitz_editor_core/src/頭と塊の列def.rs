@@ -28,10 +28,10 @@ mod 前の保存単位の塊を読む;
 mod 塊の位置def;
 #[path = "頭と塊の列def/塊の表の組def.rs"]
 mod 塊の表の組def;
-#[path = "頭と塊の列def/容れ物の読み込み元def.rs"]
-mod 容れ物の読み込み元def;
 #[path = "頭と塊の列def/容れ物の読み手def.rs"]
 mod 容れ物の読み手def;
+#[path = "頭と塊の列def/容れ物の読み込み元def.rs"]
+mod 容れ物の読み込み元def;
 #[path = "頭と塊の列def/書く保存単位def.rs"]
 mod 書く保存単位def;
 #[path = "頭と塊の列def/範囲の読み手def.rs"]
@@ -47,8 +47,8 @@ use crate::{容れ物のreadError, 容れ物の見出し, 容れ物の読み込�
 use 保存単位のreaderrordef::読み込み元の入出力を含む容れ物のreadError;
 pub(crate) use 保存単位の範囲と頭def::保存単位の範囲と頭;
 pub(crate) use 保存単位を1つだけ持つ容れ物def::保存単位を1つだけ持つ容れ物;
-use 容れ物の読み込み元def::{ファイルの読み込み元, メモリの読み込み元};
 use 容れ物の読み手def::容れ物の読み手;
+use 容れ物の読み込み元def::{ファイルの読み込み元, メモリの読み込み元};
 pub(crate) use 書く保存単位def::書く保存単位;
 pub(crate) use 追記前に取得したファイルの状態def::追記前に取得したファイルの状態;
 

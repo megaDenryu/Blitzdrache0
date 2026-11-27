@@ -22,7 +22,9 @@ impl 読んだ保存単位 {
     }
 
     pub(super) fn try_into容れ物の読み込み結果<読み込み元の型: 容れ物の読み込み元>(
-        self, 読み込み元: &mut 読み込み元の型, 候補: &保存単位の候補<'_>
+        self,
+        読み込み元: &mut 読み込み元の型,
+        候補: &保存単位の候補<'_>,
     ) -> Result<容れ物の読み込み結果, 保存単位のreadError<読み込み元の型::入出力Error>> {
         let Self { 新しい塊map, 頭, 目録の識別子list } = self;
         let mut 前の保存単位の識別子set = HashSet::new();

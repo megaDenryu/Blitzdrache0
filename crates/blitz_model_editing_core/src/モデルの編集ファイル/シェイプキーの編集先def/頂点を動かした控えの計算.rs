@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 
 use super::シェイプキーの編集先;
-use crate::属性の層の形::{頂点を動かした後の変位Listの計算Error, 編集時の控え};
+use crate::属性の層の形::{編集時の控え, 頂点を動かした後の変位Listの計算Error};
 use crate::{
     シェイプキー, シェイプキーのコマンドの確認Error, シェイプキーの識別子, シェイプキーの頂点を動かす事前計算, モデルのコマンドの確認Error, 層の中のシェイプキー, 編集時の控えの生成Error, 頂点の変位List, 頂点の番号, 頂点の識別子
 };

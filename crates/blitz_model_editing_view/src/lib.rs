@@ -74,16 +74,18 @@ mod モデルの表示def;
 mod モデルの道具の名乗りdef;
 #[path = "モデルの配置.rs"]
 mod モデルの配置;
+#[path = "モデルの骨格の欄の材料def.rs"]
+mod モデルの骨格の欄の材料def;
 #[path = "モデルを指すカーソルdef.rs"]
 mod モデルを指すカーソルdef;
 #[path = "ワールドに置いた形def.rs"]
 mod ワールドに置いた形def;
 #[path = "上部ツールバーの操作def.rs"]
 mod 上部ツールバーの操作def;
-#[path = "仮の試しの姿勢def.rs"]
-mod 仮の試しの姿勢def;
 #[path = "仮のモデルの骨格def.rs"]
 mod 仮のモデルの骨格def;
+#[path = "仮の試しの姿勢def.rs"]
+mod 仮の試しの姿勢def;
 #[path = "値で塗り分けた面def.rs"]
 mod 値で塗り分けた面def;
 #[path = "値で塗り分けた面の作り直しerrordef.rs"]
@@ -216,8 +218,6 @@ mod 骨の操作を作れない理由def;
 mod 骨の木の行def;
 #[path = "骨の部分def.rs"]
 mod 骨の部分def;
-#[path = "モデルの骨格の欄の材料def.rs"]
-mod モデルの骨格の欄の材料def;
 
 pub use uvのパネルdef::UVのパネル;
 pub use uvのパネルの読み方def::UVのパネルの読み方;
@@ -234,8 +234,8 @@ pub use モデルの表示def::モデルの表示Error;
 pub use モデルの配置::{toモデルのローカルの変位, toモデルのワールド位置, to倍精度のモデルのワールドの変位};
 pub use モデルを指すカーソルdef::モデルを指すカーソル;
 pub use ワールドに置いた形def::{ワールドに置いた形, ワールドの頂点の位置List};
-pub use 仮の試しの姿勢def::仮の試しの姿勢;
 pub use 仮のモデルの骨格def::仮のモデルの骨格;
+pub use 仮の試しの姿勢def::仮の試しの姿勢;
 pub use 値で塗り分けた面def::値で塗り分けた面;
 pub use 値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
 pub use 形の層の一覧のパネルdef::形の層の一覧のパネル;

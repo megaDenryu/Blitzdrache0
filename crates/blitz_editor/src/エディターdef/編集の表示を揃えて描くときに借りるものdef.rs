@@ -16,8 +16,8 @@ use super::ファイルに揃える表示def::{表示を揃える理由, 表示�
 use super::モデルを映す流れ;
 use super::世界のファイルの編集def::世界のファイルの編集;
 use super::地面を映す前の完了待ちの累計def::地面を映す前の完了待ちの累計;
-use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
+use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::エディターの動作の種類def::エディターの動作Kind;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューdef::この描画の3dの絵の材料;

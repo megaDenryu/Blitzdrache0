@@ -10,8 +10,8 @@ use blitz_editor_core::{プロジェクトフォルダーの下の保存先, 型
 use blitz_editor_view::お知らせ;
 
 use super::自動保存を同期して変更をweb配信へ配る;
-use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
+use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
 use crate::イベントループの受け手def::web配信def::Web配信;
 use crate::イベントループの受け手def::全部保存した結果;
 

@@ -31,7 +31,9 @@ pub(super) struct 保存単位の構造と塊の範囲 {
 }
 
 impl 保存単位の構造 {
-    pub(super) fn try_read<読み込み元の型: 容れ物の読み込み元>(読み込み元: &mut 読み込み元の型, 先頭: u64) -> Result<保存単位の構造と塊の範囲, 保存単位のreadError<読み込み元の型::入出力Error>> {
+    pub(super) fn try_read<読み込み元の型: 容れ物の読み込み元>(
+        読み込み元: &mut 読み込み元の型, 先頭: u64
+    ) -> Result<保存単位の構造と塊の範囲, 保存単位のreadError<読み込み元の型::入出力Error>> {
         let 保存単位の頭と新しい塊の数のバイト列 = 読み込み元.try_read固定長のバイト列::<{ 保存単位の頭::バイト数 + 4 }>(先頭)?;
         let (頭のバイト列, 残り) = 保存単位の頭と新しい塊の数のバイト列.split_first_chunk::<{ 保存単位の頭::バイト数 }>().ok_or(保存単位のreadError::内容破損)?;
         let 頭 = 保存単位の頭::parseバイト列(頭のバイト列).ok_or(保存単位のreadError::内容破損)?;

@@ -8,13 +8,13 @@ use blitz_editor_view::ファイルを映すパネルの操作;
 use blitz_model_editing_core::骨の識別子;
 use sengen_egui::{ノード, ボタン, 付け足せる, 子, 折り返す横並び, 文字表示, 横並び, 縦積み, 論理画素, 選択欄, 選択肢};
 
+use crate::モデルの骨格の欄の材料def::モデルの骨格の欄の材料;
 use crate::形の層の一覧のパネルの変更def::形の層の一覧のパネルの変更;
 use crate::画面の寸法::{骨の操作のボタンの行の高さの見込み, 骨の操作の親の選択欄の行の高さの見込み};
 use crate::選んだ骨と親の候補def::選んだ骨と親の候補;
 use crate::骨の操作の押下def::骨の操作の押下;
 use crate::骨の操作の種類def::骨の操作の種類;
 use crate::骨の木の行def::骨の木の行;
-use crate::モデルの骨格の欄の材料def::モデルの骨格の欄の材料;
 
 const 親の選択欄の識別子: &str = "形の層の一覧の骨の親の選び箱";
 const 根の骨にする項目の文字: &str = "なし";
