@@ -24,9 +24,10 @@ mod 配置済みの控えdef;
 mod 静止の図形def;
 
 use blitz_art_nouveau_ornament::幾何::{ずれ, 幅と高さ, 点};
-use blitz_art_nouveau_ornament::描く操作の列::{変換の行列, 描く操作の列, 線の端, 線の継ぎ目};
+use blitz_art_nouveau_ornament::描く操作の列::{変換の行列, 描く操作の列};
 use blitz_art_nouveau_ornament::植物::{器官の姿, 器官の番号, 場面の定義, 場面の揺れ, 場面の配置Error, 成長の割合, 描くものの姿, 茎の姿, 配置した場面, 開き};
 
+use crate::置いた図形の控えdef::置いた図形の控え;
 use crate::装飾の図形::{画素の倍率, 装飾の図形};
 use 器官の局所図形def::器官の局所図形;
 use 器官の局所図形の控えdef::器官の局所図形の控え;

@@ -4,6 +4,7 @@ use std::f64::consts::{PI, TAU};
 
 use blitz_art_nouveau_ornament::幾何::{ずれ, 数え上げの番号, 点, 角};
 use blitz_art_nouveau_ornament::描く操作の列::{線の端, 線の継ぎ目};
+use blitz_design::M不変Data;
 
 use super::線の太らせ方;
 
@@ -20,6 +21,8 @@ pub(super) enum 線の側 {
     直角に回した側,       // 線の向きを直角に回したずれ(`ずれ::calc直角に回したずれ`)の側
     直角に回した側の反対, // その反対の側
 }
+
+impl M不変Data for 線の側 {}
 
 // 継ぎ目の前後の向きの外積がこれより小さければ、折れずに続くか、折り返すとみなす。
 const 折れないとみなす外積: f64 = 1e-9;

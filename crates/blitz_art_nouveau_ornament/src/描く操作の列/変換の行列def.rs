@@ -98,7 +98,7 @@ impl 変換の行列 {
     /// 逆の行列。行列式が0か有限でないとき(拡大の倍率が0のときなど)は、逆が無いので `None` を返す。
     pub fn calc逆行列(&self) -> Option<Self> {
         let (x軸, y軸) = (self.x軸の行き先, self.y軸の行き先);
-        let 行列式 = x軸.x() * y軸.y() - x軸.y() * y軸.x();
+        let 行列式 = x軸.calc外積(y軸);
         if 行列式 == 0.0 || !行列式.is_finite() {
             return None;
         }
