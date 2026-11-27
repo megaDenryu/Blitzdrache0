@@ -67,12 +67,12 @@ mod シーンビューへ重ねる線を描く;
 mod シーンビュー欄の前回の状態def;
 #[path = "ツールバーの構成def.rs"]
 mod ツールバーの構成def;
-#[path = "テクスチャの筆の半径def.rs"]
-mod テクスチャの筆の半径def;
-#[path = "テクスチャの筆の設定def.rs"]
-mod テクスチャの筆の設定def;
-#[path = "テクスチャの筆の設定の変更def.rs"]
-mod テクスチャの筆の設定の変更def;
+#[path = "テクスチャのブラシの半径def.rs"]
+mod テクスチャのブラシの半径def;
+#[path = "テクスチャのブラシの設定def.rs"]
+mod テクスチャのブラシの設定def;
+#[path = "テクスチャのブラシの設定の変更def.rs"]
+mod テクスチャのブラシの設定の変更def;
 #[path = "パネルが借りる外の値def.rs"]
 mod パネルが借りる外の値def;
 #[path = "パネルの操作def.rs"]
@@ -177,26 +177,26 @@ mod 画面から求めた操作def;
 mod 画面の装飾;
 #[path = "確定前の欄の変更def.rs"]
 mod 確定前の欄の変更def;
-#[path = "筆の半径の範囲def.rs"]
-mod 筆の半径の範囲def;
-#[path = "筆の強さdef.rs"]
-mod 筆の強さdef;
-#[path = "筆の範囲の輪def.rs"]
-mod 筆の範囲の輪def;
-#[path = "筆の線形の色def.rs"]
-mod 筆の線形の色def;
-#[path = "筆の設定def.rs"]
-mod 筆の設定def;
-#[path = "筆の設定の変更def.rs"]
-mod 筆の設定の変更def;
-#[path = "筆の輪の三角形def.rs"]
-mod 筆の輪の三角形def;
-#[path = "筆の輪の部分def.rs"]
-mod 筆の輪の部分def;
-#[path = "筆の輪を置く平面def.rs"]
-mod 筆の輪を置く平面def;
-#[path = "筆の輪を置く面def.rs"]
-mod 筆の輪を置く面def;
+#[path = "ブラシの半径の範囲def.rs"]
+mod ブラシの半径の範囲def;
+#[path = "ブラシの強さdef.rs"]
+mod ブラシの強さdef;
+#[path = "ブラシの範囲の輪def.rs"]
+mod ブラシの範囲の輪def;
+#[path = "ブラシの線形の色def.rs"]
+mod ブラシの線形の色def;
+#[path = "ブラシの設定def.rs"]
+mod ブラシの設定def;
+#[path = "ブラシの設定の変更def.rs"]
+mod ブラシの設定の変更def;
+#[path = "ブラシの輪の三角形def.rs"]
+mod ブラシの輪の三角形def;
+#[path = "ブラシの輪の部分def.rs"]
+mod ブラシの輪の部分def;
+#[path = "ブラシの輪を置く平面def.rs"]
+mod ブラシの輪を置く平面def;
+#[path = "ブラシの輪を置く面def.rs"]
+mod ブラシの輪を置く面def;
 #[path = "絵を描く欄の前回の状態def.rs"]
 mod 絵を描く欄の前回の状態def;
 #[path = "編集の受け付けdef.rs"]
@@ -265,9 +265,9 @@ pub use シーンビューの映し方def::シーンビューの映し方Kind;
 pub use シーンビューへ重ねる線def::{シーンビューへ重ねる線, 重ねる折れ線, 重ねる点, 重ねる色};
 pub use シーンビュー欄の前回の状態def::{シーンビューを描く欄, シーンビュー欄の前回の状態};
 pub use ツールバーの構成def::{ツールバーの構成, ツールバーの構成の変更};
-pub use テクスチャの筆の半径def::テクスチャの筆の半径;
-pub use テクスチャの筆の設定def::テクスチャの筆の設定;
-pub use テクスチャの筆の設定の変更def::テクスチャの筆の設定の変更;
+pub use テクスチャのブラシの半径def::テクスチャのブラシの半径;
+pub use テクスチャのブラシの設定def::テクスチャのブラシの設定;
+pub use テクスチャのブラシの設定の変更def::テクスチャのブラシの設定の変更;
 pub use パネルが借りる外の値def::パネルが借りる外の値;
 pub use パネルの操作def::パネルの操作;
 pub use パネルの番号def::{シーンビューの番号, パネルの番号, パネルの種類};
@@ -319,16 +319,16 @@ pub use 画像を塗る操作def::画像を塗る操作;
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面の装飾::画面のテーマ;
 pub use 確定前の欄の変更def::確定前の欄の変更;
-pub use 筆の半径の範囲def::筆の半径の範囲;
-pub use 筆の強さdef::筆の強さ;
-pub use 筆の範囲の輪def::筆の範囲の輪;
-pub use 筆の線形の色def::筆の線形の色;
-pub use 筆の設定def::筆の設定;
-pub use 筆の設定の変更def::筆の設定の変更;
-pub use 筆の輪の三角形def::筆の輪の三角形;
-pub use 筆の輪の部分def::筆の輪の部分;
-pub use 筆の輪を置く平面def::筆の輪を置く平面;
-pub use 筆の輪を置く面def::筆の輪を置く面;
+pub use ブラシの半径の範囲def::ブラシの半径の範囲;
+pub use ブラシの強さdef::ブラシの強さ;
+pub use ブラシの範囲の輪def::ブラシの範囲の輪;
+pub use ブラシの線形の色def::ブラシの線形の色;
+pub use ブラシの設定def::ブラシの設定;
+pub use ブラシの設定の変更def::ブラシの設定の変更;
+pub use ブラシの輪の三角形def::ブラシの輪の三角形;
+pub use ブラシの輪の部分def::ブラシの輪の部分;
+pub use ブラシの輪を置く平面def::ブラシの輪を置く平面;
+pub use ブラシの輪を置く面def::ブラシの輪を置く面;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
 pub use 編集の受け付けdef::編集の受け付け;
 pub use 編集モードの番号def::編集モードの番号;

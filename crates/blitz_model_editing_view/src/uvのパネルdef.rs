@@ -37,8 +37,8 @@ mod uvの重なりの除去;
 mod uvを動かしている途中def;
 #[path = "uvのパネルdef/uvを置いた面の角def.rs"]
 mod uvを置いた面の角def;
-#[path = "uvのパネルdef/テクスチャの筆の設定の欄.rs"]
-mod テクスチャの筆の設定の欄;
+#[path = "uvのパネルdef/テクスチャのブラシの設定の欄.rs"]
+mod テクスチャのブラシの設定の欄;
 #[path = "uvのパネルdef/ドラッグの区間def.rs"]
 mod ドラッグの区間def;
 #[path = "uvのパネルdef/ファイルを映すパネルの値の実装.rs"]
@@ -61,8 +61,8 @@ mod 映しているuvの層def;
 mod 映しているファイルの有効なuvの層def;
 #[path = "uvのパネルdef/欄の出来事を当てる計算.rs"]
 mod 欄の出来事を当てる計算;
-#[path = "uvのパネルdef/筆の色のsrgbの変換.rs"]
-mod 筆の色のsrgbの変換;
+#[path = "uvのパネルdef/ブラシの色のsrgbの変換.rs"]
+mod ブラシの色のsrgbの変換;
 #[path = "uvのパネルdef/選んだuvの層と面の角の選択def.rs"]
 mod 選んだuvの層と面の角の選択def;
 #[path = "uvのパネルdef/面の角を拾えるuvの層def.rs"]

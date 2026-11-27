@@ -1,4 +1,4 @@
-//! 書き換える区画Map: 一筆の確定が画像へ入れる、区画の位置から新しい区画の `Arc` への表。
+//! 書き換える区画Map: ストロークの確定が画像へ入れる、区画の位置から新しい区画の `Arc` への表。
 
 use std::collections::BTreeMap;
 use std::sync::Arc;

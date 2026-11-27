@@ -16,7 +16,7 @@ use super::動物の道具def::動物の道具;
 use super::建物の道具def::建物の道具;
 use super::登録した道具List;
 use super::種類で分けた編集の道具def::種類で分けた編集の道具::{モデル, 世界};
-use super::筆の道具def::筆の道具;
+use super::ブラシの道具def::ブラシの道具;
 use super::見下ろし図の道具def::見下ろし図の道具;
 use super::試しの姿勢の道具def::試しの姿勢の道具;
 use super::道路の道具def::道路の道具;
@@ -26,8 +26,8 @@ use super::選択の道具def::選択の道具;
 pub(in super::super) fn チャンク編集の道具を登録する() -> 登録した道具List {
     登録した道具List::new(vec![
         世界(Box::new(選択の道具)),
-        世界(Box::new(筆の道具::new(造成の名乗り))),
-        世界(Box::new(筆の道具::new(地表ペイントの名乗り))),
+        世界(Box::new(ブラシの道具::new(造成の名乗り))),
+        世界(Box::new(ブラシの道具::new(地表ペイントの名乗り))),
         世界(Box::new(道路の道具::new(道作成の名乗り, 道路の操作Kind::道を作る))),
         世界(Box::new(道路の道具::new(道編集の名乗り, 道路の操作Kind::道を編集する))),
         世界(Box::new(建物の道具::default())),

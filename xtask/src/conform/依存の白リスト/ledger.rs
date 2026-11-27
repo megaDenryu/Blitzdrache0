@@ -273,16 +273,16 @@ pub(super) const 白リスト: [(&str, &[&str]); 49] = [
             "blitz_chunk_editing_core", // チャンク編集の道具の画面(層5)は、道具のコアのファイルを絵へ変える(判断18)
             "blitz_design",
             "blitz_display",     // シーンビューの中の画素の位置を、アプリのウインドウが公開する物理画素の実数で測る
-            "blitz_editor_core", // 筆のドラッグが層3の開いている編集ファイルから見込みを始める
+            "blitz_editor_core", // ブラシのドラッグが層3の開いている編集ファイルから見込みを始める
             "blitz_editor_draw_bundle",
-            "blitz_editor_view", // 筆の設定のパネルを層4の道具のパネルとして差し込む
+            "blitz_editor_view", // ブラシの設定のパネルを層4の道具のパネルとして差し込む
             "blitz_engine",
             "blitz_math",
             "blitz_render",
             "blitz_scene_conversion",
             "blitz_terrain_bake",
-            "rayon",       // 筆が触ったチャンクが2つ以上のとき、チャンクごとの頂点の焼き直しを別のスレッドで並べて行う
-            "sengen_egui", // 筆の設定のパネルの木を組む
+            "rayon",       // ブラシが触ったチャンクが2つ以上のとき、チャンクごとの頂点の焼き直しを別のスレッドで並べて行う
+            "sengen_egui", // ブラシの設定のパネルの木を組む
             "thiserror",
         ],
     ),

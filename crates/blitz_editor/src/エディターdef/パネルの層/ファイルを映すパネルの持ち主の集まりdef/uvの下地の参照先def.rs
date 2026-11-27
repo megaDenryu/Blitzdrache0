@@ -1,4 +1,4 @@
-//! UV のパネルが選んだ画像を、描画と一筆で同じファイルから読む。
+//! UV のパネルが選んだ画像を、描画とストロークで同じファイルから読む。
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子, 開いている編集ファイルの識別子と更新番号};
 use blitz_editor_view::ファイルを映すパネルの値;

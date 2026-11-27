@@ -40,8 +40,8 @@ mod 登録した道具listdef;
 mod 登録する道具;
 #[path = "道具の層/種類で分けた編集の道具def.rs"]
 mod 種類で分けた編集の道具def;
-#[path = "道具の層/筆の道具def.rs"]
-mod 筆の道具def;
+#[path = "道具の層/ブラシの道具def.rs"]
+mod ブラシの道具def;
 #[path = "道具の層/編集の道具def.rs"]
 mod 編集の道具def;
 #[path = "道具の層/見下ろし図の道具def.rs"]
