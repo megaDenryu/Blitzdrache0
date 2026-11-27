@@ -1,23 +1,23 @@
-//! 件を採れない場合と、読み込み全体を続けられない場合を区別する。外へ返す読み込み結果では、読み元の入出力の失敗と、容れ物を読めなかった理由を分けて返す。
+//! 保存単位を採れない場合と、読み込み全体を続けられない場合を区別する。外へ返す読み込み結果では、読み元の入出力の失敗と、容れ物を読めなかった理由を分けて返す。
 
 use std::collections::TryReserveError;
 use std::convert::Infallible;
 
 use crate::容れ物のreadError;
 
-pub(super) enum 件のreadError<入出力> {
+pub(super) enum 保存単位のreadError<入出力> {
     内容破損,
     メモリを確保できない,
     入出力(入出力),
 }
 
-impl<入出力> From<TryReserveError> for 件のreadError<入出力> {
+impl<入出力> From<TryReserveError> for 保存単位のreadError<入出力> {
     fn from(_: TryReserveError) -> Self {
         Self::メモリを確保できない
     }
 }
 
-impl<入出力> 件のreadError<入出力> {
+impl<入出力> 保存単位のreadError<入出力> {
     pub(super) fn check読み続けられる失敗(self) -> Result<(), 読み元の入出力を含む容れ物のreadError<入出力>> {
         match self {
             Self::内容破損 => Ok(()),

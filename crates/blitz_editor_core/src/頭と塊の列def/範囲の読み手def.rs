@@ -1,8 +1,8 @@
-//! 候補の本体や前の件の塊を、指定した範囲の先頭から順に読む。ファイルからは範囲内に限って先読みし、メモリからは必要なバイト列を直接読む。
+//! 候補の本体や前の保存単位の塊を、指定した範囲の先頭から順に読む。ファイルからは範囲内に限って先読みし、メモリからは必要なバイト列を直接読む。
 
 use super::バイト数をu64へ変換する;
 use super::ファイル内の範囲def::ファイル内の範囲;
-use super::件のreaderrordef::件のreadError;
+use super::保存単位のreaderrordef::保存単位のreadError;
 use super::容れ物の読み元def::{try_範囲の長さのバイト列を確保する, 容れ物の読み元};
 
 pub(super) struct 範囲の読み手<'読み元, 読み元の型: 容れ物の読み元> {
@@ -31,15 +31,15 @@ impl<'読み元, 読み元の型: 容れ物の読み元> 範囲の読み手<'読
         self.次の位置
     }
 
-    pub(super) fn try_readバイト列(&mut self, 長さ: u64) -> Result<Vec<u8>, 件のreadError<読み元の型::入出力Error>> {
-        let 範囲 = self.範囲.部分範囲を切り出す(self.次の位置, 長さ).ok_or(件のreadError::内容破損)?;
+    pub(super) fn try_readバイト列(&mut self, 長さ: u64) -> Result<Vec<u8>, 保存単位のreadError<読み元の型::入出力Error>> {
+        let 範囲 = self.範囲.部分範囲を切り出す(self.次の位置, 長さ).ok_or(保存単位のreadError::内容破損)?;
         let mut バイト列 = try_範囲の長さのバイト列を確保する(範囲)?;
         self.try_read続きのバイト列(&mut バイト列)?;
         Ok(バイト列)
     }
 
-    pub(super) fn try_read続きのバイト列(&mut self, 書き込み先: &mut [u8]) -> Result<(), 件のreadError<読み元の型::入出力Error>> {
-        let 終わり = self.範囲.calc範囲内の終了位置(self.次の位置, バイト数をu64へ変換する(書き込み先.len())).ok_or(件のreadError::内容破損)?;
+    pub(super) fn try_read続きのバイト列(&mut self, 書き込み先: &mut [u8]) -> Result<(), 保存単位のreadError<読み元の型::入出力Error>> {
+        let 終わり = self.範囲.calc範囲内の終了位置(self.次の位置, バイト数をu64へ変換する(書き込み先.len())).ok_or(保存単位のreadError::内容破損)?;
         let mut 残り = 書き込み先;
         while !残り.is_empty() {
             let 未読のバイト列 = &self.バッファ[self.バッファ内の位置..];
@@ -62,8 +62,8 @@ impl<'読み元, 読み元の型: 容れ物の読み元> 範囲の読み手<'読
         Ok(())
     }
 
-    pub(super) fn try_read指定した長さを飛ばす(&mut self, 長さ: u64) -> Result<(), 件のreadError<読み元の型::入出力Error>> {
-        let 終わり = self.範囲.calc範囲内の終了位置(self.次の位置, 長さ).ok_or(件のreadError::内容破損)?;
+    pub(super) fn try_read指定した長さを飛ばす(&mut self, 長さ: u64) -> Result<(), 保存単位のreadError<読み元の型::入出力Error>> {
+        let 終わり = self.範囲.calc範囲内の終了位置(self.次の位置, 長さ).ok_or(保存単位のreadError::内容破損)?;
         if self.バッファの最大バイト数 == 0 {
             self.次の位置 = 終わり;
             return Ok(());
@@ -80,7 +80,7 @@ impl<'読み元, 読み元の型: 容れ物の読み元> 範囲の読み手<'読
         Ok(())
     }
 
-    fn try_read次の範囲をバッファへ(&mut self) -> Result<(), 件のreadError<読み元の型::入出力Error>> {
+    fn try_read次の範囲をバッファへ(&mut self) -> Result<(), 保存単位のreadError<読み元の型::入出力Error>> {
         let 残り = usize::try_from(self.範囲.終わり() - self.次の位置).unwrap_or(usize::MAX);
         let バイト数 = 残り.min(self.バッファの最大バイト数);
         if self.バッファ.capacity() < バイト数 {
