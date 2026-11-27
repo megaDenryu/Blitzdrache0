@@ -23,7 +23,7 @@ pub(super) struct 生成材料<'a> {
 
 impl 生成材料<'_> {
     /// 後処理の資源の組の関連関数にせず生成材料のメソッドにするのは、後処理の資源の組のimplが既に3つのファイルへ分かれており、生成の入口をこれ以上散らさないためである。
-    pub(super) fn try_intoポスト処理の資源(self) -> Result<後処理の資源の組, レンダラーError> {
+    pub(super) fn try_into後処理の資源の組(self) -> Result<後処理の資源の組, レンダラーError> {
         let device = self.転送係.論理デバイス();
         let (hdrターゲット, 光のにじみピラミッド) = super::寸法付きの画像::try_生成する(self.転送係.確保係(), self.寸法)?;
         match self.try_to寸法に依らない資源(&hdrターゲット, &光のにじみピラミッド) {
