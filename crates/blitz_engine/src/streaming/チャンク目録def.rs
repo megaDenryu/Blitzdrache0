@@ -10,13 +10,13 @@ use crate::{アセットID, チャンク座標};
 #[derive(Debug)]
 pub struct チャンク目録 {
     チャンク一辺: チャンク一辺,
-    登録一覧: BTreeMap<チャンク座標, アセットID>,
+    登録list: BTreeMap<チャンク座標, アセットID>,
 }
 
 impl チャンク目録 {
     pub fn from一辺(チャンク一辺: チャンク一辺) -> Self {
         Self {
-            チャンク一辺, 登録一覧: BTreeMap::new()
+            チャンク一辺, 登録list: BTreeMap::new()
         }
     }
 
@@ -26,28 +26,28 @@ impl チャンク目録 {
 
     /// 1つの座標へ2つのアセットを割り当てると、どちらを読むかが登録順に依存するため座標重複を拒否する。
     pub fn try_登録する(&mut self, チャンク: チャンク座標, アセット: アセットID) -> Result<(), チャンク目録の登録Error> {
-        if self.登録一覧.contains_key(&チャンク) {
+        if self.登録list.contains_key(&チャンク) {
             return Err(チャンク目録の登録Error::座標重複(チャンク));
         }
-        self.登録一覧.insert(チャンク, アセット);
+        self.登録list.insert(チャンク, アセット);
         Ok(())
     }
 
     /// 目録に無い座標は世界の端であって異常ではないため`None`を返す。必要集合は世界の外側の座標も含む。
     pub fn アセットを参照する(&self, チャンク: チャンク座標) -> Option<&アセットID> {
-        self.登録一覧.get(&チャンク)
+        self.登録list.get(&チャンク)
     }
 
     pub fn 存在するか(&self, チャンク: チャンク座標) -> bool {
-        self.登録一覧.contains_key(&チャンク)
+        self.登録list.contains_key(&チャンク)
     }
 
     pub fn 件数(&self) -> usize {
-        self.登録一覧.len()
+        self.登録list.len()
     }
 
     /// 永続化と検証のために全登録を、チャンク座標の順序の小さい順に列挙する。
     pub fn iter全登録(&self) -> impl Iterator<Item = (チャンク座標, &アセットID)> {
-        self.登録一覧.iter().map(|(チャンク, アセット)| (*チャンク, アセット))
+        self.登録list.iter().map(|(チャンク, アセット)| (*チャンク, アセット))
     }
 }

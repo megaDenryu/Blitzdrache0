@@ -119,7 +119,7 @@ tower-http = { version = "0.6", features = ["fs"] }
 ts-rs = "12"
 # 参照: README「利用ライブラリ」ron の採用審査。物語編集の道具のコア(blitz_story_editing_core)の保存の形を、移植元と同じ RON のまま読み書きする専用、同クレートのみが依存する。版は移植元(GameScriptingTheory)にそろえる
 ron = "0.10"
-# 参照: README「利用ライブラリ」crc32fast の採用審査。エディター基盤のコア(blitz_editor_core)の容れ物の形式で、件の確かめの値(CRC-32)を計算する専用、同クレートのみが直接依存する。バージョンは png が推移して使う 1.5 にそろえ、依存の木を増やさない
+# 参照: README「利用ライブラリ」crc32fast の採用審査。エディター基盤のコア(blitz_editor_core)の容れ物の形式で、保存単位の照合値(CRC-32)を計算する専用、同クレートのみが直接依存する。バージョンは png が推移して使う 1.5 にそろえ、依存の木を増やさない
 crc32fast = "1.5"
 # 参照: README「利用ライブラリ」graphite の採用審査(Issue #187)。Escaの地点と経路のグラフを型付きのグラフで書く専用、blitz_escaのみが依存する
 # crates.ioへ未公開のためgit依存であり、版はCargo.lockが固定する

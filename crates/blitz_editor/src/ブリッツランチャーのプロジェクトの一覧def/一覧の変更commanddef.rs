@@ -20,11 +20,11 @@ impl MStateMachineCommandInput for 一覧の変更Command {}
 impl MCommand for 一覧の変更Command {}
 
 impl 一覧の変更Command {
-    pub(super) fn try_実行する(self, 行: &mut 登録したプロジェクトList) -> Result<(), 一覧の操作Error> {
+    pub(super) fn try_実行する(self, 行list: &mut 登録したプロジェクトList) -> Result<(), 一覧の操作Error> {
         match self {
-            Self::登録する(フォルダー) => 行.追加する(登録したプロジェクト::new(フォルダー, 最後に開いた時刻::try_new()?)),
-            Self::外す(フォルダー) => 行.外す(&フォルダー),
-            Self::最後に開いた時刻を今にする(フォルダー) => 行.try_最後に開いた時刻を今にする(&フォルダー)?,
+            Self::登録する(フォルダー) => 行list.追加する(登録したプロジェクト::new(フォルダー, 最後に開いた時刻::try_new()?)),
+            Self::外す(フォルダー) => 行list.外す(&フォルダー),
+            Self::最後に開いた時刻を今にする(フォルダー) => 行list.try_最後に開いた時刻を今にする(&フォルダー)?,
         }
         Ok(())
     }

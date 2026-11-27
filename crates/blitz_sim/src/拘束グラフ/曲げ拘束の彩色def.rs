@@ -35,7 +35,7 @@ pub struct 曲げの色の区間 {
 #[derive(Debug, Clone, PartialEq)]
 pub struct 曲げ拘束の彩色 {
     並べ替えた拘束一覧: Vec<添字付き曲げ拘束>,
-    色の区間一覧: Vec<曲げの色の区間>,
+    色の区間list: Vec<曲げの色の区間>,
 }
 
 impl 曲げ拘束の彩色 {
@@ -43,7 +43,7 @@ impl 曲げ拘束の彩色 {
         let 色一覧 = バッチ.拘束へ貪欲に色を割り当てる();
         let 色の数 = 色一覧.iter().map(|色| 色 + 1).max().unwrap_or(0);
         let mut 並べ替えた = Vec::with_capacity(バッチ.拘束の数());
-        let mut 色の区間一覧 = Vec::with_capacity(色の数);
+        let mut 色の区間list = Vec::with_capacity(色の数);
         for 色 in 0..色の数 {
             let 開始 = 曲げ拘束添字::from配列添字(並べ替えた.len());
             for (拘束, 割り当て) in バッチ.拘束一覧().iter().zip(&色一覧) {
@@ -52,10 +52,10 @@ impl 曲げ拘束の彩色 {
                 }
             }
             let 本数 = u32::try_from(並べ替えた.len() - 開始.配列添字()).unwrap_or_else(|_| panic!("色の本数がu32に収まらない"));
-            色の区間一覧.push(曲げの色の区間 { 開始, 本数 });
+            色の区間list.push(曲げの色の区間 { 開始, 本数 });
         }
         Self {
-            並べ替えた拘束一覧: 並べ替えた, 色の区間一覧
+            並べ替えた拘束一覧: 並べ替えた, 色の区間list
         }
     }
 
@@ -68,11 +68,11 @@ impl 曲げ拘束の彩色 {
         self.並べ替えた拘束一覧.len()
     }
 
-    pub fn 色の区間一覧(&self) -> &[曲げの色の区間] {
-        &self.色の区間一覧
+    pub fn 色の区間list(&self) -> &[曲げの色の区間] {
+        &self.色の区間list
     }
 
     pub fn 色の数(&self) -> usize {
-        self.色の区間一覧.len()
+        self.色の区間list.len()
     }
 }

@@ -20,7 +20,7 @@ impl 配置情報の表示 for 動物の表示 {
 
     fn ファイルに合わせる(&mut self, ファイル: Option<&世界のファイル>, _編集中: Option<編集中のチャンク>, _選んでいる: Option<&動物の識別子>) {
         self.箱list = match ファイル {
-            Some(ファイル) => 配置情報の箱List::from配置情報(動物の配置情報格納先::from世界のファイル(ファイル).配置情報の並び(), None),
+            Some(ファイル) => 配置情報の箱List::from配置情報(動物の配置情報格納先::from世界のファイル(ファイル).配置情報list(), None),
             None => 配置情報の箱List::default(),
         };
     }

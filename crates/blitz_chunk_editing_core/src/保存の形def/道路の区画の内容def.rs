@@ -14,7 +14,7 @@ use crate::{チャンクの格子点の範囲, 世界の区画割り};
 pub(super) fn 道路の区画の内容(範囲: &チャンクの格子点の範囲, 一覧: &チャンクの道路List) -> Vec<u8> {
     let mut バイト列 = チャンクの区画の内容を書き始める(範囲);
     バイト列.extend(件数の4バイト(一覧.本数()));
-    for 道路 in 一覧.並び() {
+    for 道路 in 一覧.道路list() {
         バイト列.extend(件数の4バイト(道路.制御点の列().len()));
         for 点 in 道路.制御点の列() {
             for 成分 in [点.東へ測った長さ(), 点.南へ測った長さ(), 点.高さ()] {
@@ -30,29 +30,29 @@ pub(super) fn 道路の区画の内容(範囲: &チャンクの格子点の範�
 }
 
 // 道路の区画の内容を読み、範囲と一覧を返す。
-pub(super) fn try_道路の区画を読む(区画割り: 世界の区画割り, 内容: &[u8]) -> Result<(チャンクの格子点の範囲, チャンクの道路List), 世界のファイルのreadError> {
-    let mut 読み進め = チャンクの区画の読み進め::先頭から読み始める(内容, 区画Kind::道路);
-    let 範囲 = 読み進め.try_範囲を読む(区画割り)?;
-    let 本数 = 読み進め.try_件数を読む()?;
-    let mut 並び = Vec::new();
+pub(super) fn try_parse道路の区画の内容(区画割り: 世界の区画割り, 内容: &[u8]) -> Result<(チャンクの格子点の範囲, チャンクの道路List), 世界のファイルのreadError> {
+    let mut 読み進め = チャンクの区画の読み進め::from内容と種類(内容, 区画Kind::道路);
+    let 範囲 = 読み進め.try_parseチャンク座標の8バイト(区画割り)?;
+    let 本数 = 読み進め.try_parse件数の4バイト()?;
+    let mut 道路list = Vec::new();
     for _ in 0..本数 {
-        並び.push(try_道路を読む(&mut 読み進め)?);
+        道路list.push(try_parse道路1本のバイト列(&mut 読み進め)?);
     }
     読み進め.check読み終えたこと()?;
-    Ok((範囲, チャンクの道路List::from並び(並び)))
+    Ok((範囲, チャンクの道路List::from道路list(道路list)))
 }
 
-fn try_道路を読む(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<チャンクの道路, 世界のファイルのreadError> {
-    let 点の数 = 読み進め.try_件数を読む()?;
+fn try_parse道路1本のバイト列(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<チャンクの道路, 世界のファイルのreadError> {
+    let 点の数 = 読み進め.try_parse件数の4バイト()?;
     let mut 制御点の列 = Vec::new();
     for _ in 0..点の数 {
-        let 東 = 読み進め.try_メートルを読む()?;
-        let 南 = 読み進め.try_メートルを読む()?;
-        let 高さ = 読み進め.try_メートルを読む()?;
+        let 東 = 読み進め.try_parseメートルの4バイト()?;
+        let 南 = 読み進め.try_parseメートルの4バイト()?;
+        let 高さ = 読み進め.try_parseメートルの4バイト()?;
         制御点の列.push(道路の制御点::try_new(東, 南, 高さ).map_err(世界のファイルのreadError::道路の制御点が不正)?);
     }
-    let 全幅 = 道路の全幅::try_new(読み進め.try_メートルを読む()?).map_err(世界のファイルのreadError::道路の全幅が不正)?;
-    let バッファ = 散布除外バッファ::try_new(読み進め.try_メートルを読む()?).map_err(世界のファイルのreadError::散布除外バッファが不正)?;
-    let 細分割数 = 道路の細分割数::try_new(u16::from_le_bytes(読み進め.try_固定の長さを読む()?)).map_err(世界のファイルのreadError::道路の細分割数が不正)?;
+    let 全幅 = 道路の全幅::try_new(読み進め.try_parseメートルの4バイト()?).map_err(世界のファイルのreadError::道路の全幅が不正)?;
+    let バッファ = 散布除外バッファ::try_new(読み進め.try_parseメートルの4バイト()?).map_err(世界のファイルのreadError::散布除外バッファが不正)?;
+    let 細分割数 = 道路の細分割数::try_new(u16::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?)).map_err(世界のファイルのreadError::道路の細分割数が不正)?;
     Ok(チャンクの道路::new(制御点の列, 道路の設定::new(全幅, バッファ, 細分割数)))
 }

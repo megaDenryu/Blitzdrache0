@@ -48,9 +48,9 @@ pub struct 剛体の実行状態の読み取り結果 {
     pub 実行状態: 実行状態,
 }
 
-pub fn to剛体の実行状態のバイト列(剛体一覧: &[剛体]) -> Vec<u8> {
-    let mut バイト列 = Vec::with_capacity(剛体一覧.len() * 剛体実行状態1件のバイト数);
-    for 剛体 in 剛体一覧 {
+pub fn to剛体の実行状態のバイト列(剛体list: &[剛体]) -> Vec<u8> {
+    let mut バイト列 = Vec::with_capacity(剛体list.len() * 剛体実行状態1件のバイト数);
+    for 剛体 in 剛体list {
         let 起きているか: u32 = match 剛体.実行状態() {
             実行状態::起きている { .. } => 1,
             実行状態::休止している => 0,

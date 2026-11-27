@@ -18,7 +18,7 @@ fn キーを押した出来事を作る(修飾キー: Modifiers, キー: Key) ->
 // 文字の入力欄が焦点を持つ描画を重ねて文字を打っている最中にした後、最後の描画へキーの出来事を渡し、取り出した操作と入力欄へ残ったキーの押し下げの数を返す。
 fn 文字を打っている最中に押す(出来事の列: Vec<Event>) -> (Vec<画面から求めた操作>, usize) {
     let eguiの本体 = egui::Context::default();
-    let mut 押された順の操作の列 = 押された順の画面から求めた操作List::empty();
+    let mut 押された順の操作list = 押された順の画面から求めた操作List::empty();
     let mut 入力欄の文字列 = String::new();
     let mut 残ったキーの数 = 0;
     for 何回目 in 0..3 {
@@ -29,7 +29,7 @@ fn 文字を打っている最中に押す(出来事の列: Vec<Event>) -> (Vec<
                 ..egui::RawInput::default()
             },
             |eguiの本体| {
-                押された順の操作の列.この描画のキーを照合して操作を積む(eguiの本体, true, 再生の有無::持たない, 編集の受け付け::いつでも受け付ける);
+                押された順の操作list.この描画のキーを照合して操作を積む(eguiの本体, true, 再生の有無::持たない, 編集の受け付け::いつでも受け付ける);
                 残ったキーの数 += eguiの本体.input(|入力| 入力.events.iter().filter(|出来事| matches!(出来事, Event::Key { pressed: true, .. })).count());
                 let _ = egui::CentralPanel::default().show(eguiの本体, |ui| {
                     let 反応 = ui.text_edit_singleline(&mut 入力欄の文字列);
@@ -37,11 +37,11 @@ fn 文字を打っている最中に押す(出来事の列: Vec<Event>) -> (Vec<
                         反応.request_focus();
                     }
                 });
-                押された順の操作の列.描いた後の文字の入力を書き留める(eguiの本体);
+                押された順の操作list.描いた後の文字の入力を書き留める(eguiの本体);
             },
         );
     }
-    (押された順の操作の列.take操作list(), 残ったキーの数)
+    (押された順の操作list.take操作list(), 残ったキーの数)
 }
 
 // 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.5 キーが効くとき」

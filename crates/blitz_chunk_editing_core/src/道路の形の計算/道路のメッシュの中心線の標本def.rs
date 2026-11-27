@@ -19,21 +19,21 @@ impl M不変Data for 道路のメッシュの中心線の標本 {}
 impl MValueObject for 道路のメッシュの中心線の標本 {}
 
 impl 道路のメッシュの中心線の標本 {
-    // 曲線の標本の並び(2つ以上)から、標本ごとの向きまで決めた並びを作る。
-    pub(crate) fn from標本の並び(標本の並び: &[道路の中心線の標本]) -> Vec<Self> {
-        let 位置の並び: Vec<チャンクの北西の角から測った水平の位置> = 標本の並び.iter().map(道路の中心線の標本::水平の位置).collect();
-        let mut 弦の向きの並び = Vec::with_capacity(位置の並び.len().saturating_sub(1));
+    // 曲線の標本list(2つ以上)から、向きまで決めたメッシュの中心線の標本listを作る。
+    pub(crate) fn from標本list(標本list: &[道路の中心線の標本]) -> Vec<Self> {
+        let 位置list: Vec<チャンクの北西の角から測った水平の位置> = 標本list.iter().map(道路の中心線の標本::水平の位置).collect();
+        let mut 弦の向きlist = Vec::with_capacity(位置list.len().saturating_sub(1));
         let mut 直前の弦の向き = 水平の向き::東の向き();
-        for 隣り合う位置 in 位置の並び.windows(2) {
+        for 隣り合う位置 in 位置list.windows(2) {
             直前の弦の向き = 水平の向き::calc二点の間の向き(隣り合う位置[0], 隣り合う位置[1], 直前の弦の向き);
-            弦の向きの並び.push(直前の弦の向き);
+            弦の向きlist.push(直前の弦の向き);
         }
-        位置の並び
+        位置list
             .iter()
             .enumerate()
             .map(|(行, 位置)| {
-                let 手前の弦 = 行.checked_sub(1).and_then(|手前| 弦の向きの並び.get(手前)).or_else(|| 弦の向きの並び.get(行)).copied().unwrap_or(直前の弦の向き);
-                let 次の弦 = 弦の向きの並び.get(行).or_else(|| 行.checked_sub(1).and_then(|手前| 弦の向きの並び.get(手前))).copied().unwrap_or(直前の弦の向き);
+                let 手前の弦 = 行.checked_sub(1).and_then(|手前| 弦の向きlist.get(手前)).or_else(|| 弦の向きlist.get(行)).copied().unwrap_or(直前の弦の向き);
+                let 次の弦 = 弦の向きlist.get(行).or_else(|| 行.checked_sub(1).and_then(|手前| 弦の向きlist.get(手前))).copied().unwrap_or(直前の弦の向き);
                 let 進行方向 = 手前の弦.弦をならす(次の弦);
                 Self {
                     位置: *位置,

@@ -16,7 +16,7 @@ impl MValueObject for 編集時の控え {}
 impl 編集時の控え {
     pub(crate) fn try_from形と変位list(形: Arc<控えた形>, 変位list: Vec<変位<ローカル>>) -> Result<Self, 編集時の控えの生成Error> {
         if 形.頂点list().len() != 変位list.len() {
-            return Err(編集時の控えの生成Error::変位数が頂点数と違う);
+            return Err(編集時の控えの生成Error::変位の数が頂点の数と一致しない);
         }
         if !変位list.iter().all(|変位| 変位.有限か()) {
             return Err(編集時の控えの生成Error::変位が有限でない);
@@ -44,7 +44,7 @@ impl 編集時の控え {
 pub enum 編集時の控えの生成Error {
     /// 変位の数が控えた形の頂点数と一致しない。
     #[error("シェイプキーの変位数が頂点数と違う")]
-    変位数が頂点数と違う,
+    変位の数が頂点の数と一致しない,
     /// 有限でない成分がある。
     #[error("シェイプキーの変位が有限でない")]
     変位が有限でない,

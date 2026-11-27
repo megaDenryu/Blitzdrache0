@@ -60,7 +60,7 @@ impl 前に出す頼みの受け手 {
                 return 頼みを受けた後の届け先::開いている;
             }
         };
-        let 頼みの識別子 = match 前に出す頼みの通信の形::try_from内容(&行).and_then(|頼み| 頼み.try_to識別子()) {
+        let 頼みの識別子 = match 前に出す頼みの通信の形::try_from_jsonバイト列(&行).and_then(|頼み| 頼み.try_to識別子()) {
             Ok(識別子) => 識別子,
             Err(失敗) => {
                 log::warn!("[blitz_editor] 前に出す頼みを読めなかったため、返事をせずに閉じた: {失敗}");

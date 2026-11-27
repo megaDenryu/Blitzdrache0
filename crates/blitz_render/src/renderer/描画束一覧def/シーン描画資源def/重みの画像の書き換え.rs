@@ -8,9 +8,9 @@
 
 use super::シーン描画資源;
 use super::描画発行受け皿::フレームに1回の書き込みの入力;
-use crate::draw_bundle_id::{描画束の中の対象, 描画束の出どころID};
 use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::vulkan::sync::描画完了を待ち終えたスロット;
+use crate::描画束iddef::{描画束の中の対象, 描画束の出どころID};
 
 impl シーン描画資源 {
     /// 名指した描画対象の、次に描くフレームから使う重みを受け取る。`rgba8`は束を追加したときの重みの画像と同じ並びと寸法(幅かける高さかける4バイト)である。

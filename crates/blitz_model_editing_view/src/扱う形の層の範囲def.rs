@@ -32,7 +32,7 @@ impl 扱う形の層の範囲 {
     }
 
     /// 切った層(手作業の箱か UV の層かシェイプキーの層)の識別子。積み重ねの一番上までなら無い。
-    pub fn find切った層(&self) -> Option<層の識別子> {
+    pub fn find末尾の層(&self) -> Option<層の識別子> {
         match self {
             Self::積み重ねの一番上まで => None,
             Self::手作業の箱まで(層) | Self::UVの層まで(層) => Some(*層),

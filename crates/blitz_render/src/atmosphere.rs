@@ -42,14 +42,16 @@ pub use integration::光学距離::上端までの光学距離;
 pub use integration::太陽の見え方;
 pub use mapping::skyview_lookup::try_calcワールドの視線からスカイビューのベイク済み画像の視線;
 pub use mapping::skyview_mapping::{calcスカイビューのベイク済み画像の単位位置, try_calcスカイビューのベイク済み画像の視線, スカイビューのベイク済み画像の視線};
-pub use mapping::テクセルの単位位置::{単位位置からテクセル中心のuv, 端から端への単位位置};
+pub use mapping::テクセルの単位位置::{単位位置からテクセル中心の画像上の位置, 端から端への単位位置};
 pub use mapping::多重散乱のベイク済み画像の写像::{calc多重散乱のベイク済み画像の単位位置, try_calc多重散乱のベイク済み画像の条件, 多重散乱のベイク済み画像の条件};
 pub use mapping::大気のベイク済み画像の解像度::大気のベイク済み画像の解像度;
 pub use mapping::太陽相対フレーム::{太陽相対フレーム, 太陽相対座標の太陽方向};
 pub use mapping::空中遠近ボリュームの写像::{
     calc空中遠近ボリュームの奥行き位置, calc空中遠近ボリュームの標本座標, calc空中遠近ボリュームの画面位置, calc空中遠近ボリュームの距離, 空中遠近ボリュームの奥行き添字の位置
 };
-pub use mapping::透過率のベイク済み画像の写像::{calc透過率のベイク済み画像のuv, try_calc透過率のベイク済み画像の視線, テクセル中心のuv, 透過率のベイク済み画像の視線};
+pub use mapping::透過率のベイク済み画像の写像::{
+    calc透過率のベイク済み画像上の位置, try_calc透過率のベイク済み画像の視線, テクセル中心の画像上の位置, 透過率のベイク済み画像の視線
+};
 pub use mapping::遠方環境の解像度::{立方体の面数, 遠方環境の解像度};
 pub use medium::density::calc規格化密度;
 pub use medium::大気内観測点::大気内観測点;

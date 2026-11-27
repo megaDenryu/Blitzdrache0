@@ -32,7 +32,7 @@ impl 材質スロットの割り振り {
         }
         u32::try_from(鍵set.len()).map_err(|_| モデルの表示Error::材質スロットの数が上限を超えた)?;
         let スロットmap: BTreeMap<Option<材質の識別子>, usize> = 鍵set.iter().copied().zip(0..).collect();
-        let スロットの面の材質list = 鍵set.into_iter().map(|鍵| 鍵.map_or(面の材質::未割り当て, 面の材質::割り当てた)).collect();
+        let スロットの面の材質list = 鍵set.into_iter().map(|鍵| 鍵.map_or(面の材質::未割り当て, 面の材質::割り当てあり)).collect();
         let 面のスロットlist = (0..面の数).map(|添字| スロットmap[&面ごとの鍵(添字)]).collect();
         Ok(Self {
             スロットの面の材質list, 面のスロットlist
@@ -59,6 +59,6 @@ impl 材質スロットの割り振り {
 fn to並べる鍵(面の材質: 面の材質) -> Option<材質の識別子> {
     match 面の材質 {
         面の材質::未割り当て => None,
-        面の材質::割り当てた(材質) => Some(材質),
+        面の材質::割り当てあり(材質) => Some(材質),
     }
 }

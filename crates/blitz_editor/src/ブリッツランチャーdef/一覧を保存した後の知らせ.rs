@@ -4,7 +4,7 @@ use crate::ブリッツランチャーのプロジェクトの一覧def::一覧�
 use blitz_editor_core::書き戻した結果;
 use blitz_editor_view::ブリッツランチャーの画面def::ランチャーの表示文;
 
-pub(super) fn to知らせの文(保存の結果: Result<書き戻した結果, 一覧のwriteError>) -> ランチャーの表示文 {
+pub(super) fn 知らせの文を作る(保存の結果: Result<書き戻した結果, 一覧のwriteError>) -> ランチャーの表示文 {
     let 文 = match 保存の結果 {
         Err(理由) => ランチャーの操作Error::from(理由).to_string(),
         Ok(書き戻した結果::新バージョンのため書き戻し見送り) => "一覧の保存の形のバージョンがこのエディターより新しいため、この起動では一覧へ書き戻しません".to_owned(),

@@ -10,7 +10,7 @@ use sengen_egui::{図の点, 図形};
 
 use crate::見下ろし図の編集::等高線の当たりdef::始点で閉じるか;
 use crate::見下ろし図の編集::見下ろし図の図形def::{線と頂点の図形, 途中の線の描き方, 途中の色};
-use crate::見下ろし図の編集::見下ろし図の座標def::水平の位置へ写す;
+use crate::見下ろし図の編集::見下ろし図の座標def::to水平の位置;
 use crate::見下ろし図の編集::見下ろし図の表示内容;
 
 /// 描いている途中の線とは、描いている途中の等高線の頂点list(描いていなければ空)のことである。
@@ -35,7 +35,7 @@ impl 描いている途中の線 {
     #[must_use]
     pub fn 頂点を足した値(&self, 点: 図の点) -> Self {
         let mut 頂点list = self.0.clone();
-        頂点list.extend(水平の位置へ写す(点));
+        頂点list.extend(to水平の位置(点));
         Self(頂点list)
     }
 

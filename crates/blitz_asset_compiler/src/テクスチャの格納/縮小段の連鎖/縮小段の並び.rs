@@ -7,12 +7,12 @@ use blitz_engine::テクスチャデータ;
 
 use crate::error::テクスチャの格納のコンパイルError;
 
-use super::super::縮小段の画素::縮小段の画素の読み出し口;
+use super::super::縮小段の画素::縮小段の画素の読み出し元;
 use super::半分への縮小::try_srgbの色として縦横を半分に縮める;
 
 pub fn try_calc_srgbの色としての縮小段の連なり(原寸: &テクスチャデータ) -> Result<Vec<テクスチャデータ>, テクスチャの格納のコンパイルError> {
     // 原寸が1x1のときは1度も縮めないため、寸法と画素列の食い違いをここで先に拒む。
-    縮小段の画素の読み出し口::try_new(原寸)?;
+    縮小段の画素の読み出し元::try_new(原寸)?;
     let mut 全段 = Vec::new();
     let mut 現在の段 = 原寸.clone();
     while 現在の段.幅 > 1 || 現在の段.高さ > 1 {

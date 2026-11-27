@@ -66,7 +66,7 @@ impl 細分の予測の前の配置Map {
 
 /// 細分1本の予測が終わった時点の、解く対象の剛体と、接触点集合の生成へ渡す配置の一覧と、予測の前の配置の一覧。
 pub(super) struct 細分の予測の結果 {
-    pub(super) 動的剛体一覧: Vec<細分の動的剛体>,
+    pub(super) 動的剛体list: Vec<細分の動的剛体>,
     pub(super) 接触点集合を作る配置一覧: Vec<接触点集合を作る配置>,
     pub(super) 予測の前の配置一覧: 細分の予測の前の配置Map,
 }
@@ -74,7 +74,7 @@ pub(super) struct 細分の予測の結果 {
 impl Default for 細分の予測の結果 {
     fn default() -> Self {
         Self {
-            動的剛体一覧: Vec::new(),
+            動的剛体list: Vec::new(),
             接触点集合を作る配置一覧: Vec::new(),
             予測の前の配置一覧: 細分の予測の前の配置Map { 配置一覧: BTreeMap::new() },
         }
@@ -102,6 +102,6 @@ impl 細分の予測の結果 {
             細分の開始時点の運動状態,
         });
         self.予測の前の配置一覧.配置一覧.insert(予測した剛体.識別子, 予測した剛体.前の状態.保存した配置());
-        self.動的剛体一覧.push(予測した剛体);
+        self.動的剛体list.push(予測した剛体);
     }
 }

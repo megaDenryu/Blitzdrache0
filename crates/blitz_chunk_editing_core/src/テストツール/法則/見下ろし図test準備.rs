@@ -12,8 +12,8 @@ pub(super) fn 式で並べた高さ場(一辺の格子点の数: u16, 一辺の�
     let 寸法 = 高さ場の格子の寸法::try_new(一辺の格子点の数, メートル::new(一辺の長さ)).unwrap();
     let 一辺 = usize::from(一辺の格子点の数);
     let 添字 = |値: usize| f64::from(u16::try_from(値).unwrap());
-    let 並び = (0..寸法.格子点の総数()).map(|番号| メートル::new(try_to単精度の無次元量(高さ(添字(番号 % 一辺), 添字(番号 / 一辺))).unwrap())).collect();
-    高さ場::try_from高さの並び(寸法, 並び).unwrap()
+    let 高さlist = (0..寸法.格子点の総数()).map(|番号| メートル::new(try_to単精度の無次元量(高さ(添字(番号 % 一辺), 添字(番号 / 一辺))).unwrap())).collect();
+    高さ場::try_from高さlist(寸法, 高さlist).unwrap()
 }
 
 fn 位置(東: f32, 南: f32) -> チャンク中心から測った水平の位置 {
@@ -36,13 +36,13 @@ pub(super) fn 傾いた平面() -> 高さ場 {
 
 // 等高線ごとに、高さ・閉じているか・頂点の数・頂点の東と南を、単精度のリトルエンディアンで並べたバイト列の照合の値。
 pub(super) fn 等高線の一覧の照合の値(一覧: &等高線List) -> u64 {
-    calcバイト列の照合の値(一覧.等高線の並び().iter().flat_map(|線| {
+    calcバイト列の照合の値(一覧.等高線list().iter().flat_map(|線| {
         let 閉じているか = u8::from(線.形() == 等高線の形::閉じた線);
-        let 頂点の数 = f64::from(u32::try_from(線.頂点の並び().len()).unwrap());
+        let 頂点の数 = f64::from(u32::try_from(線.頂点list().len()).unwrap());
         let 見出し = 線.高さ().値().to_le_bytes().into_iter().chain([閉じているか]).chain(try_to単精度の無次元量(頂点の数).unwrap().to_le_bytes());
         見出し
             .chain(
-                線.頂点の並び()
+                線.頂点list()
                     .iter()
                     .flat_map(|頂点: &チャンク中心から測った水平の位置| 頂点.東へ測った長さ().値().to_le_bytes().into_iter().chain(頂点.南へ測った長さ().値().to_le_bytes())),
             )

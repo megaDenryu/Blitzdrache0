@@ -37,7 +37,7 @@ fn 排他の組の両方を名乗る型は違反にする() {
             期待する説明: &[&["MNormalizedInput `キーの押下` は `MRawInput` も名乗っている"]],
         },
         見本 {
-            見本の名前: "命令の組と必須入力の束",
+            見本の名前: "命令の組と必須入力の組",
             ソース一覧: vec![(
                 "crates/a/src/x.rs",
                 format!("{}impl MParameter for 胴体の命令 {{}}\n", 組を足した内容("#[derive(Clone)]\npub struct 胴体の命令 {\n    水平移動: 水平移動の操作,\n}\n")),

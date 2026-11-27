@@ -18,7 +18,7 @@ pub(crate) enum 局所光の件数の起動指定 {
     件数上書き(usize),
 }
 
-pub(super) fn try_引数を処理する(引数: &mut Iter<String>) -> Result<局所光の件数の起動指定, 描画の指定の解析Error> {
+pub(super) fn try_parse引数(引数: &mut Iter<String>) -> Result<局所光の件数の起動指定, 描画の指定の解析Error> {
     let 値 = 値の引数::try_次の値を読む(引数, "--local-light-count", 描画の指定の解析Error::局所光の件数不正)?;
     let 件数 = 値.parse::<usize>().map_err(|_| 描画の指定の解析Error::局所光の件数不正(値.clone()))?;
     if 件数 > blitz_render::局所光源列::上限件数 {

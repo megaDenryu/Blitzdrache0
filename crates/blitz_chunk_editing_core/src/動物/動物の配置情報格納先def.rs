@@ -32,8 +32,8 @@ impl<'ファイル> 配置情報格納先<'ファイル> for 動物の配置情�
         Self(ファイル)
     }
 
-    fn 配置情報の並び(&self) -> Vec<動物の配置情報<'ファイル>> {
-        self.0.動物().配置の並び().iter().map(動物の配置情報::new).collect()
+    fn 配置情報list(&self) -> Vec<動物の配置情報<'ファイル>> {
+        self.0.動物().配置list().iter().map(動物の配置情報::new).collect()
     }
 
     fn find配置情報(&self, 識別子: &動物の識別子) -> Option<動物の配置情報<'ファイル>> {

@@ -2,7 +2,7 @@
 //! 束IDと描画対象添字を持つのは、レンダラーの走査がこの2つで描画対象を識別するためである。
 //! 件数を後から足せるのは、受け皿が発行を1件ずつ積むあいだ、同じ描画対象が続くかぎり同じ区間を伸ばすためである。
 
-use crate::draw_bundle_id::描画束ID;
+use crate::描画束iddef::描画束ID;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct プリミティブ発行区間 {

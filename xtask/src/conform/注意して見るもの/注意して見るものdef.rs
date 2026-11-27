@@ -12,7 +12,7 @@ use crate::conform::記録の状態def::記録の状態Kind;
 pub enum 注意して見るもの {
     行数(行数の注意),
     型の分量(型の分量の注意),
-    記録の指す先が無い(参照先のない記録),
+    参照先のない記録(参照先のない記録),
 }
 
 impl 注意して見るもの {
@@ -21,7 +21,7 @@ impl 注意して見るもの {
         match self {
             Self::行数(注意) => Some(注意.状態kind()),
             Self::型の分量(注意) => Some(注意.状態kind()),
-            Self::記録の指す先が無い(_) => None,
+            Self::参照先のない記録(_) => None,
         }
     }
 
@@ -29,7 +29,7 @@ impl 注意して見るもの {
         match self {
             Self::行数(注意) => 注意.並び順の鍵(),
             Self::型の分量(注意) => 注意.並び順の鍵(),
-            Self::記録の指す先が無い(注意) => 注意.並び順の鍵(),
+            Self::参照先のない記録(注意) => 注意.並び順の鍵(),
         }
     }
 }
@@ -39,7 +39,7 @@ impl fmt::Display for 注意して見るもの {
         match self {
             Self::行数(注意) => fmt::Display::fmt(注意, f),
             Self::型の分量(注意) => fmt::Display::fmt(注意, f),
-            Self::記録の指す先が無い(注意) => fmt::Display::fmt(注意, f),
+            Self::参照先のない記録(注意) => fmt::Display::fmt(注意, f),
         }
     }
 }

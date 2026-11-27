@@ -23,7 +23,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::depth::深度バッファ;
 use crate::vulkan::frame::{フレームへ貸す中間画像, 画像とビュー};
 use crate::vulkan::局所可視性の資源def::局所可視性の資源;
-use crate::vulkan::後処理の資源::ポスト処理の資源;
+use crate::vulkan::後処理の資源::後処理の資源の組;
 use crate::vulkan::時間再構成の資源def::時間再構成の資源;
 use crate::vulkan::残しておく3dの絵def::{残しておく3Dの絵, 残しておく3Dの絵の画像組};
 
@@ -37,7 +37,7 @@ pub(in crate::renderer) use 確保と作り直し::中間画像の材料;
 pub(in crate::renderer) struct シーンの描画寸法の中間画像 {
     作り方: 型を消した視点ごとの描画資源の作り方, // 確保したときの寸法と、背景の色で塗る視点の受け取り
     深度バッファ: 深度バッファ,
-    ポスト処理: Option<ポスト処理の資源>,
+    ポスト処理: Option<後処理の資源の組>,
     局所可視性: 局所可視性の資源,
     時間再構成: 時間再構成の資源,               // 方式に依らず動きベクトル1枚と履歴2枚を持つ(参照: `_doc/設計/時間再構成.md`「判断e」)
     残しておく3dの絵: Option<残しておく3Dの絵>, // 3Dの絵を残しておく視点だけが`Some`
@@ -59,7 +59,7 @@ impl シーンの描画寸法の中間画像 {
         フレームへ貸す中間画像::new(
             画像とビュー::new(self.深度バッファ.画像, self.深度バッファ.画像ビュー),
             self.時間再構成.動きベクトル画像組(),
-            self.ポスト処理.as_ref().map(ポスト処理の資源::to_hdr中間画像と光のにじみ画像),
+            self.ポスト処理.as_ref().map(後処理の資源の組::to_hdr中間画像と光のにじみ画像),
         )
     }
 

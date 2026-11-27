@@ -1,7 +1,6 @@
 //! レンダーグラフ + リソースシステム。エンジン中核の型安全層。責務: Vulkan(ash) の unsafe を内部に封じ込め、上位層には安全な型を公開する。注意: 公開APIに ash の型（vk::* やハンドル）を露出してはならない。
 pub mod atmosphere;
 pub mod cascade;
-mod draw_bundle_id;
 mod error;
 mod extent;
 #[path = "gpuの名前def.rs"]
@@ -80,6 +79,8 @@ pub mod 布素材def;
 mod 描画シーン素材def;
 #[path = "描画対象素材def.rs"]
 mod 描画対象素材def;
+#[path = "描画束iddef.rs"]
+mod 描画束iddef;
 #[path = "描画結果def.rs"]
 mod 描画結果def;
 #[path = "描画視点def.rs"]
@@ -121,7 +122,6 @@ mod 読み戻し画像def;
 pub mod 遠方環境;
 #[path = "間接照明.rs"]
 pub mod 間接照明;
-pub use draw_bundle_id::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の出どころID, 描画束の出どころの持ち主, 描画束の影の出し方};
 pub use error::{
     UIテクスチャの一部の書き換えError, ウインドウの描画先Error, レンダラーError, 多段の計算Error, 多段設定の生成Error, 布Error, 描き方の変更Error, 描画束の追加Error, 編集する画像の書き換えError, 視点ごとの描画資源Error, 重みの画像の書き換えError,
     頂点の書き換えError,
@@ -149,7 +149,7 @@ pub use uiテクスチャの補間def::{UIテクスチャの補間, 画素の補
 pub use uiテクスチャ素材::{UIテクスチャの書き込み位置, UIテクスチャ素材, UIテクスチャ素材の生成Error};
 pub use ui切り取り枠::UIシザー矩形px;
 pub use vertex::頂点;
-pub use vulkan::パス別gpu計測::{フレームのGPU時間の標本, フレームのGPU時間の読み出し, 共有の焼き上げの有無};
+pub use vulkan::パス別gpu計測::{フレームのGPU時間の標本, フレームのGPU時間の読み出し, 共有のベイクの有無};
 pub use vulkan失敗コード::Vulkan失敗コード;
 pub use クリアカラーdef::{クリアカラー, クリアカラーの生成Error};
 pub use シェーダーの組::{try_位置の不変装飾を付ける, シェーダー, シェーダーError, 位置の不変装飾Error};
@@ -168,6 +168,7 @@ pub use 実表示時刻計測::{実表示観測, 実表示計測状況, 実表�
 pub use 布素材def::{布の刻み幅, 布の自己衝突, 布定数, 布素材, 布素材の生成Error};
 pub use 描画シーン素材def::{動く個体の宣言, 描画シーン素材, 重みの画像を書き換える描画対象の宣言, 頂点の原点からの距離の上限, 頂点を書き換える描画対象の宣言};
 pub use 描画対象素材def::{個体変換列, 描画対象素材, 材質スロット素材, 材質スロット素材一覧};
+pub use 描画束iddef::{描画対象の添字, 描画束ID, 描画束の中の対象, 描画束の出どころID, 描画束の出どころの持ち主, 描画束の影の出し方};
 pub use 描画結果def::{UIだけの描画の結果, フレームの描画の報告, 描画結果, 見送り理由, 視点の3Dの絵の結果};
 pub use 描画視点def::{ビュー射影の組, 描画視点, 描画視点のカメラ, 材質の視線の向きの計算};
 pub use 提示の方式def::提示の方式;

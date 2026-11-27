@@ -20,17 +20,17 @@ pub(super) fn 下書きの区画の内容(範囲: &チャンクの格子点の�
     let 塗りの一覧 = 下書き.粗マスの塗りの一覧();
     バイト列.extend(塗りの一覧.一辺().升目の数().to_le_bytes());
     バイト列.extend(件数の4バイト(下書き.等高線の一覧().本数()));
-    for 線 in 下書き.等高線の一覧().等高線の並び() {
+    for 線 in 下書き.等高線の一覧().等高線list() {
         バイト列.extend(線.高さ().値().to_le_bytes());
         バイト列.push(u8::from(線.形() == 等高線の形::閉じた線));
-        バイト列.extend(件数の4バイト(線.頂点の並び().len()));
-        for 頂点 in 線.頂点の並び() {
+        バイト列.extend(件数の4バイト(線.頂点list().len()));
+        for 頂点 in 線.頂点list() {
             バイト列.extend(頂点.東へ測った長さ().値().to_le_bytes());
             バイト列.extend(頂点.南へ測った長さ().値().to_le_bytes());
         }
     }
-    バイト列.extend(件数の4バイト(塗りの一覧.塗りの並び().len()));
-    for 塗り in 塗りの一覧.塗りの並び() {
+    バイト列.extend(件数の4バイト(塗りの一覧.塗りlist().len()));
+    for 塗り in 塗りの一覧.塗りlist() {
         バイト列.extend(塗り.位置().列().to_le_bytes());
         バイト列.extend(塗り.位置().行().to_le_bytes());
         バイト列.push(u8::from(塗り.高さ().is_some()));
@@ -42,42 +42,46 @@ pub(super) fn 下書きの区画の内容(範囲: &チャンクの格子点の�
 }
 
 // 下書きの区画の内容を読み、範囲と下書きを返す。
-pub(super) fn try_下書きの区画を読む(区画割り: 世界の区画割り, 内容: &[u8]) -> Result<(チャンクの格子点の範囲, 見下ろし図の下書き), 世界のファイルのreadError> {
+pub(super) fn try_parse見下ろし図の下書きの区画の内容(区画割り: 世界の区画割り, 内容: &[u8]) -> Result<(チャンクの格子点の範囲, 見下ろし図の下書き), 世界のファイルのreadError> {
     let 不正 = 世界のファイルのreadError::見下ろし図の下書きの区画が不正;
-    let mut 読み進め = チャンクの区画の読み進め::先頭から読み始める(内容, 区画Kind::見下ろし図の下書き);
-    let 範囲 = 読み進め.try_範囲を読む(区画割り)?;
-    let 一辺 = 粗マスの一辺::try_from升目の数(u16::from_le_bytes(読み進め.try_固定の長さを読む()?)).map_err(|失敗| 不正(見下ろし図の下書きの区画のreadError::粗マスの一辺が不正(失敗)))?;
-    let mut 等高線の並び = Vec::new();
-    for _ in 0..読み進め.try_件数を読む()? {
-        等高線の並び.push(try_等高線を読む(&mut 読み進め)?);
+    let mut 読み進め = チャンクの区画の読み進め::from内容と種類(内容, 区画Kind::見下ろし図の下書き);
+    let 範囲 = 読み進め.try_parseチャンク座標の8バイト(区画割り)?;
+    let 一辺 = 粗マスの一辺::try_from升目の数(u16::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?)).map_err(|失敗| 不正(見下ろし図の下書きの区画のreadError::粗マスの一辺が不正(失敗)))?;
+    let mut 等高線list = Vec::new();
+    for _ in 0..読み進め.try_parse件数の4バイト()? {
+        等高線list.push(try_parse等高線1本のバイト列(&mut 読み進め)?);
     }
-    let mut 塗りの並び = Vec::new();
-    for _ in 0..読み進め.try_件数を読む()? {
-        塗りの並び.push(try_塗りを読む(&mut 読み進め)?);
+    let mut 塗りlist = Vec::new();
+    for _ in 0..読み進め.try_parse件数の4バイト()? {
+        塗りlist.push(try_parse粗マスの塗りのバイト列(&mut 読み進め)?);
     }
     読み進め.check読み終えたこと()?;
-    let 塗りの一覧 = 粗マスの塗りの一覧::try_new(一辺, 塗りの並び).map_err(|失敗| 不正(見下ろし図の下書きの区画のreadError::粗マスの塗りの一覧が不正(失敗)))?;
-    Ok((範囲, 見下ろし図の下書き::new(等高線List::new(等高線の並び), 塗りの一覧)))
+    let 塗りの一覧 = 粗マスの塗りの一覧::try_new(一辺, 塗りlist).map_err(|失敗| 不正(見下ろし図の下書きの区画のreadError::粗マスの塗りの一覧が不正(失敗)))?;
+    Ok((範囲, 見下ろし図の下書き::new(等高線List::new(等高線list), 塗りの一覧)))
 }
 
-fn try_等高線を読む(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<等高線, 世界のファイルのreadError> {
-    let 高さ = 読み進め.try_メートルを読む()?;
-    let 形 = if try_有無の印を読む(読み進め)? { 等高線の形::閉じた線 } else { 等高線の形::開いた線 };
-    let mut 頂点の並び = Vec::new();
-    for _ in 0..読み進め.try_件数を読む()? {
-        let 東 = 読み進め.try_メートルを読む()?;
-        let 南 = 読み進め.try_メートルを読む()?;
-        頂点の並び.push(チャンク中心から測った水平の位置::from東と南へ測った長さ(東, 南));
+fn try_parse等高線1本のバイト列(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<等高線, 世界のファイルのreadError> {
+    let 高さ = 読み進め.try_parseメートルの4バイト()?;
+    let 形 = if try_parse有無の印の1バイト(読み進め)? { 等高線の形::閉じた線 } else { 等高線の形::開いた線 };
+    let mut 頂点list = Vec::new();
+    for _ in 0..読み進め.try_parse件数の4バイト()? {
+        let 東 = 読み進め.try_parseメートルの4バイト()?;
+        let 南 = 読み進め.try_parseメートルの4バイト()?;
+        頂点list.push(チャンク中心から測った水平の位置::from東と南へ測った長さ(東, 南));
     }
-    等高線::try_new(高さ, 頂点の並び, 形).map_err(|失敗| 世界のファイルのreadError::見下ろし図の下書きの区画が不正(見下ろし図の下書きの区画のreadError::等高線が不正(失敗)))
+    等高線::try_new(高さ, 頂点list, 形).map_err(|失敗| 世界のファイルのreadError::見下ろし図の下書きの区画が不正(見下ろし図の下書きの区画のreadError::等高線が不正(失敗)))
 }
 
-fn try_塗りを読む(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<粗マスの塗り, 世界のファイルのreadError> {
-    let 列 = u16::from_le_bytes(読み進め.try_固定の長さを読む()?);
-    let 行 = u16::from_le_bytes(読み進め.try_固定の長さを読む()?);
-    let 高さ = if try_有無の印を読む(読み進め)? { Some(読み進め.try_メートルを読む()?) } else { None };
-    let 層 = if try_有無の印を読む(読み進め)? {
-        Some(try_層の番号から読む(読み進め.try_固定の長さを読む::<1>()?[0])?)
+fn try_parse粗マスの塗りのバイト列(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<粗マスの塗り, 世界のファイルのreadError> {
+    let 列 = u16::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?);
+    let 行 = u16::from_le_bytes(読み進め.try_固定長のバイト列を切り出す()?);
+    let 高さ = if try_parse有無の印の1バイト(読み進め)? {
+        Some(読み進め.try_parseメートルの4バイト()?)
+    } else {
+        None
+    };
+    let 層 = if try_parse有無の印の1バイト(読み進め)? {
+        Some(try_from層の番号(読み進め.try_固定長のバイト列を切り出す::<1>()?[0])?)
     } else {
         None
     };
@@ -86,15 +90,15 @@ fn try_塗りを読む(読み進め: &mut チャンクの区画の読み進め<'
 }
 
 // 0 か 1 の1バイトを読み、1なら真を返す。
-fn try_有無の印を読む(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<bool, 世界のファイルのreadError> {
-    match 読み進め.try_固定の長さを読む::<1>()?[0] {
+fn try_parse有無の印の1バイト(読み進め: &mut チャンクの区画の読み進め<'_>) -> Result<bool, 世界のファイルのreadError> {
+    match 読み進め.try_固定長のバイト列を切り出す::<1>()?[0] {
         0 => Ok(false),
         1 => Ok(true),
         印 => Err(世界のファイルのreadError::見下ろし図の下書きの区画が不正(見下ろし図の下書きの区画のreadError::有無の印が不正(印))),
     }
 }
 
-fn try_層の番号から読む(番号: u8) -> Result<地表材質の層, 世界のファイルのreadError> {
+fn try_from層の番号(番号: u8) -> Result<地表材質の層, 世界のファイルのreadError> {
     地表材質の層::層の番号の順
         .get(usize::from(番号))
         .copied()

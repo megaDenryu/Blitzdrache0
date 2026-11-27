@@ -9,7 +9,7 @@ use blitz_editor_view::{Web配信の操作, Web配信の設定};
 
 use super::イベントループの受け手;
 use super::ウィンドウと選び方def::ウィンドウと選び方;
-use crate::お知らせ欄へ出す知らせdef::お知らせ欄へ出す知らせ;
+use crate::お知らせ欄への命令def::お知らせ欄への命令;
 
 impl イベントループの受け手 {
     /// 描画1回が返した、Web の画面のパネルが求めた操作を行う。できなかったことは、お知らせ欄で知らせる。
@@ -34,7 +34,7 @@ impl イベントループの受け手 {
         if 失敗list.is_empty()
             && let Some(エディター) = self.ウィンドウと選び方.as_mut().and_then(ウィンドウと選び方::開いているエディターmut)
         {
-            エディター.お知らせ欄へ通知する(お知らせ欄へ出す知らせ::失敗のお知らせを消す, std::time::Instant::now());
+            エディター.お知らせ欄へ通知する(お知らせ欄への命令::失敗のお知らせを消す, std::time::Instant::now());
         }
         self.出していない失敗list.extend(失敗list);
     }

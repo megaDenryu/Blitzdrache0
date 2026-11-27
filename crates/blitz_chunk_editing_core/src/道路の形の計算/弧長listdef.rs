@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::曲線の点def::曲線の点;
 
-/// 弧長Listとは、媒介変数を区切った点の数と同じ長さを持ち、先頭が0で単調に増える、積み上げた折れ線の長さの並びのことである。
+/// 弧長Listとは、媒介変数を区切った点の数と同じ長さを持ち、先頭が0で単調に増える、積み上げた折れ線の長さの配列のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 弧長List {
     積み上げた長さ: Vec<f64>,
@@ -16,8 +16,8 @@ impl M不変Data for 弧長List {}
 impl MValueObject for 弧長List {}
 
 impl 弧長List {
-    // 媒介変数0から1を等しく区切った点の並び(両端を含む)を順に結び、長さを積み上げる。点の並びは2つ以上である。
-    pub(crate) fn from区切った点の並び(区切った点: &[曲線の点]) -> Self {
+    // 媒介変数0から1を等しく区切った点list(両端を含む)を順に結び、長さを積み上げる。点の数は2つ以上である。
+    pub(crate) fn from区切った点list(区切った点: &[曲線の点]) -> Self {
         let mut 積み上げた長さ = Vec::with_capacity(区切った点.len());
         let mut 和 = 0.0;
         積み上げた長さ.push(0.0);

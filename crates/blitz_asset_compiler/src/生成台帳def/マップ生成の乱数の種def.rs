@@ -16,7 +16,7 @@ impl マップ生成の乱数の種 {
         self.0
     }
 
-    pub const fn 世界の乱数の種へ写す(self) -> blitz_engine::世界の乱数の種 {
+    pub const fn to世界の乱数の種(self) -> blitz_engine::世界の乱数の種 {
         blitz_engine::世界の乱数の種::new(self.0)
     }
 }

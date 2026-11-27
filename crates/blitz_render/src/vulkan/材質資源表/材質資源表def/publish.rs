@@ -7,9 +7,9 @@
 //! 注意: 公開に成功するまで公開中の世代を触らない。構築の途中で失敗したら、その世代のために作った資源だけを退役させて
 //! 型付きの失敗を返すため、作り直しに失敗しても表示中の絵は変わらない。
 
-use crate::draw_bundle_id::描画束ID;
 use crate::error::{レンダラーError, 編集する画像の書き換えError};
 use crate::描画シーン素材def::描画束の材質の材料;
+use crate::描画束iddef::描画束ID;
 
 use super::super::generation::資源表世代;
 use super::super::ledger::資源表世代台帳;

@@ -51,7 +51,7 @@ impl 属性Map {
     pub fn find選択の参照(&self) -> Option<選択の参照<'_>> {
         要素の領域::全部.into_iter().find_map(|領域| {
             let 鍵 = 属性の鍵::from名前と領域(属性の名前::選択, 領域);
-            self.map.get(&鍵)?.真偽list().map(|真偽list| 選択の参照::from領域と真偽list(領域, 真偽list))
+            self.map.get(&鍵)?.真偽list().map(|選ばれているかlist| 選択の参照::from領域と選ばれているかlist(領域, 選ばれているかlist))
         })
     }
 
@@ -67,7 +67,11 @@ impl 属性Map {
 
     // スキンウェイトの属性が持つ骨の重みの組の合計。割り当て無しの頂点は組を数えない。
     pub(crate) fn calcスキンウェイトの組の数(&self) -> usize {
-        self.map.values().filter_map(属性の値List::スキンウェイトlist).flatten().fold(0_usize, |合計, ウェイト| 合計.saturating_add(ウェイト.組の数()))
+        self.map
+            .values()
+            .filter_map(属性の値List::スキンウェイトlist)
+            .flatten()
+            .fold(0_usize, |合計, ウェイト| 合計.saturating_add(ウェイト.割り当てた骨の数()))
     }
 
     // UV の属性が持つ面の角の UV の合計。未設定の面の角も数える(列の長さが面の角の数に等しい)。

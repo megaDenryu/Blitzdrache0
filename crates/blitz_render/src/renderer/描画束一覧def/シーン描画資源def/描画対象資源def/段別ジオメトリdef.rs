@@ -7,7 +7,6 @@
 use ash::vk;
 
 use super::毎フレーム書き換える段別ジオメトリdef::毎フレーム書き換える段別ジオメトリ;
-use crate::draw_bundle_id::描画束の中の対象;
 use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
 use crate::vulkan;
@@ -15,6 +14,7 @@ use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::描画シーン素材def::頂点の原点からの距離の上限;
+use crate::描画束iddef::描画束の中の対象;
 use crate::詳細段のメッシュ::メッシュ素材;
 
 pub(super) enum 段別ジオメトリ {

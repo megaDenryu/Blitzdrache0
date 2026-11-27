@@ -17,7 +17,7 @@ use super::{アセットメタデータdef::アセットメタデータ, カタ�
 /// アセットID → 生成物の対応表。
 #[derive(Debug)]
 pub struct カタログ<生成物の指し方 = 絶対ファイルパス> {
-    登録一覧: BTreeMap<アセットID, カタログ項目<生成物の指し方>>,
+    登録list: BTreeMap<アセットID, カタログ項目<生成物の指し方>>,
     世界の由来: 世界の由来,
 }
 
@@ -28,7 +28,7 @@ impl<生成物の指し方> カタログ<生成物の指し方> {
     /// 空のカタログを作る。
     pub fn empty() -> Self {
         Self {
-            登録一覧: BTreeMap::new(),
+            登録list: BTreeMap::new(),
             世界の由来: 世界の由来::生成による由来を持たない,
         }
     }
@@ -47,21 +47,21 @@ impl<生成物の指し方> カタログ<生成物の指し方> {
     }
 
     pub fn 詳細を登録する(&mut self, id: アセットID, 実行時パス: 生成物の指し方, ソース依存一覧: Vec<PathBuf>, メタデータ: アセットメタデータ) {
-        self.登録一覧.insert(id, カタログ項目::new(実行時パス, ソース依存一覧, メタデータ));
+        self.登録list.insert(id, カタログ項目::new(実行時パス, ソース依存一覧, メタデータ));
     }
 
     /// アセットIDから生成物を参照する。未登録なら`None`。
     pub fn パスを参照する(&self, id: &アセットID) -> Option<&生成物の指し方> {
-        self.登録一覧.get(id).map(カタログ項目::実行時パス)
+        self.登録list.get(id).map(カタログ項目::実行時パス)
     }
 
     pub fn 項目を参照する(&self, id: &アセットID) -> Option<&カタログ項目<生成物の指し方>> {
-        self.登録一覧.get(id)
+        self.登録list.get(id)
     }
 
     /// アセットIDの文字列のバイトの昇順に返す。
     pub fn 全項目を走査する(&self) -> impl Iterator<Item = (&アセットID, &カタログ項目<生成物の指し方>)> {
-        self.登録一覧.iter()
+        self.登録list.iter()
     }
 }
 

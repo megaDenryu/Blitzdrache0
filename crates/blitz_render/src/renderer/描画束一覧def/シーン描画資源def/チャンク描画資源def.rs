@@ -13,13 +13,13 @@ mod 対象のディスクリプタ選択def;
 mod 重みの画像を書き換える資源def;
 
 use super::描画対象資源def::描画対象資源;
-use crate::draw_bundle_id::{描画束ID, 描画束の中の対象, 描画束の出どころID};
 use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::vulkan::可視id列バッファ::可視ID列バッファ;
 use crate::vulkan::材質資源表::{材質資源表, 資源表世代ID};
 use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
+use crate::描画束iddef::{描画束ID, 描画束の中の対象, 描画束の出どころID};
 use 重みの画像を書き換える資源def::重みの画像を書き換える資源;
 
 pub(in crate::renderer::描画束一覧def::シーン描画資源def) use 対象のディスクリプタ選択def::対象のディスクリプタ選択;

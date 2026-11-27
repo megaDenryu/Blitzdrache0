@@ -5,7 +5,7 @@ use std::cell::OnceCell;
 
 use blitz_design::MEntity;
 
-use super::鏡の出力の並び順::像の添字;
+use super::鏡の出力の並び順::calc出力での鏡の像の添字;
 use crate::要素の識別子::識別子を鍵にするMap;
 use crate::{位相つきのメッシュ, 層の計算の結果, 面の識別子, 頂点の識別子};
 
@@ -36,7 +36,7 @@ impl<'前> 前の鏡の像<'前> {
             Some(前の頂点) if 前の頂点.識別子() == 元 => 添字,
             Some(_) | None => *self.頂点の添字map.get_or_init(|| 前の頂点list.iter().enumerate().map(|(添字, 頂点)| (頂点.識別子(), 添字)).collect()).get(元)?,
         };
-        self.出力.頂点list().get(像の添字(前の頂点list.len(), 前の添字)).map(MEntity::識別子)
+        self.出力.頂点list().get(calc出力での鏡の像の添字(前の頂点list.len(), 前の添字)).map(MEntity::識別子)
     }
 
     // 今の入力の添字の面(識別子は元)を、前に映した面の識別子。探し方は頂点と同じである。
@@ -46,6 +46,6 @@ impl<'前> 前の鏡の像<'前> {
             Some(前の面) if 前の面.識別子() == 元 => 添字,
             Some(_) | None => *self.面の添字map.get_or_init(|| 前の面list.iter().enumerate().map(|(添字, 面)| (面.識別子(), 添字)).collect()).get(元)?,
         };
-        self.出力.面list().get(像の添字(前の面list.len(), 前の添字)).map(MEntity::識別子)
+        self.出力.面list().get(calc出力での鏡の像の添字(前の面list.len(), 前の添字)).map(MEntity::識別子)
     }
 }

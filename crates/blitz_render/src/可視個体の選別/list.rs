@@ -6,8 +6,8 @@ use super::selection::可視個体選択;
 use super::パス区間の配置::checkパス区間が列を隙間なく埋めるか;
 use super::可視ID列Error;
 use super::段別描画範囲def::段別描画範囲;
-use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーError;
+use crate::描画束iddef::描画束ID;
 
 /// 1つの描画対象がそのフレームに描く個体の並びと、その並びの段ごとの切り分け。
 #[derive(Clone, Copy)]

@@ -22,7 +22,7 @@ impl LOD変更計測 {
         let 変更 = !self.前回の座標別の段.is_empty() && 現在.iter().any(|(座標, 段)| self.前回の座標別の段.iter().any(|(前座標, 前段)| 座標 == 前座標 && 段 != 前段));
         if 変更 {
             self.変更フレーム数 = self.変更フレーム数.saturating_add(1);
-            self.変更時読込開始件数 = self.変更時読込開始件数.saturating_add(u64::try_from(進行.読込開始一覧().len()).unwrap_or(u64::MAX));
+            self.変更時読込開始件数 = self.変更時読込開始件数.saturating_add(u64::try_from(進行.読込開始list().len()).unwrap_or(u64::MAX));
         }
         self.前回の座標別の段.clear();
         self.前回の座標別の段.extend_from_slice(現在);

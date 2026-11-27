@@ -16,15 +16,17 @@ use blitz_engine::{アニメーションクリップ, ジョイントアニメ�
 use crate::error::ソースのglTFのreadError;
 
 use super::document::読み込んだGltf;
-use super::skin::関節解決;
+use super::skin::関節添字の対応;
 
-pub(super) fn try_アニメーション一覧を取り出す(gltf: &読み込んだGltf, 関節解決: &関節解決, ジョイント数: usize) -> Result<Vec<アニメーションクリップ>, ソースのglTFのreadError> {
+pub(super) fn try_gltfからアニメーションクリップlistを作る(
+    gltf: &読み込んだGltf, 関節添字の対応: &関節添字の対応, ジョイント数: usize
+) -> Result<Vec<アニメーションクリップ>, ソースのglTFのreadError> {
     gltf.document
         .animations()
         .enumerate()
         .map(|(添字, アニメーション)| {
             let 名前 = アニメーション.name().map(str::to_string).unwrap_or_else(|| format!("animation_{添字}"));
-            let ジョイントチャンネル一覧 = チャンネルの群::try_ジョイントチャンネル一覧を取り出す(gltf, &アニメーション, 関節解決, ジョイント数)?;
+            let ジョイントチャンネル一覧 = チャンネルの群::try_ジョイントチャンネル一覧を取り出す(gltf, &アニメーション, 関節添字の対応, ジョイント数)?;
             let 継続秒 = calc継続秒(&ジョイントチャンネル一覧);
             Ok(アニメーションクリップ::try_new(名前, 継続秒, ジョイントチャンネル一覧)?)
         })

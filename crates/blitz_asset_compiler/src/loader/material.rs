@@ -15,7 +15,7 @@ use crate::テクスチャの格納::{try_テクスチャ格納の方式と役�
 use super::document::読み込んだGltf;
 use super::テクスチャの復号;
 
-pub(super) fn try_マテリアルを取り出す(
+pub(super) fn try_gltfからマテリアルを作る(
     gltf: &読み込んだGltf, プリミティブ: &gltf::Primitive<'_>, 格納の方式: テクスチャ格納の方式
 ) -> Result<(金属粗さの物理ベース材質データ, Vec<PathBuf>), ソースのglTFのreadError> {
     let マテリアル = プリミティブ.material();

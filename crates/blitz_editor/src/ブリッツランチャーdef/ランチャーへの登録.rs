@@ -8,7 +8,7 @@ use blitz_editor_view::ファイルの選び方;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum ランチャーへの登録Kind {
     新しく作る,
-    既存を追加する,
+    既存のプロジェクトを追加する,
 }
 impl M不変Data for ランチャーへの登録Kind {}
 impl MValueObject for ランチャーへの登録Kind {}
@@ -21,7 +21,7 @@ pub(super) fn try_登録するフォルダーを選ぶ(選び方: &ファイル�
         Err(目印のreadError::目印が無い) => {
             let 作るか = match 種類 {
                 ランチャーへの登録Kind::新しく作る => true,
-                ランチャーへの登録Kind::既存を追加する => 選び方.新しいプロジェクトにするか聞く(&フォルダー),
+                ランチャーへの登録Kind::既存のプロジェクトを追加する => 選び方.新しいプロジェクトにするか聞く(&フォルダー),
             };
             if !作るか {
                 return Ok(None);

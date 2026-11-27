@@ -3,12 +3,12 @@
 //!
 //! 不変条件: 内側の並びは`材質スロット素材一覧`の並びと同じである。呼び出し元はこの並びで材質IDを受け取り、自分が持つ材質スロット番号と対にする。並びが崩れると別の材質のIDをスロットへ結ぶ。
 
-use crate::draw_bundle_id::描画対象の添字;
 use crate::vulkan::材質資源表::テクスチャid::テクスチャID;
 use crate::vulkan::材質資源表::大域材質id::大域材質ID;
 use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
 use crate::描画シーン素材def::描画束の材質の材料;
 use crate::描画対象素材def::描画対象素材;
+use crate::描画束iddef::描画対象の添字;
 use crate::編集する画像def::編集する画像の識別子;
 
 use super::minting::安定IDの発番器;

@@ -30,12 +30,12 @@ pub use 重みの画像を書き換える描画対象の宣言def::重みの画�
 pub use 頂点の原点からの距離の上限def::頂点の原点からの距離の上限;
 pub use 頂点を書き換える描画対象の宣言def::頂点を書き換える描画対象の宣言;
 
-use crate::draw_bundle_id::描画対象の添字;
 use crate::error::レンダラーError;
 use crate::スキンメッシュ素材def::スキンメッシュ素材;
 use crate::フレーム構成def::フレームの処理位置;
 use crate::布素材def::布素材;
 use crate::描画対象素材def::描画対象素材;
+use crate::描画束iddef::描画対象の添字;
 use crate::編集する画像def::編集する画像の識別子;
 use 動く個体の宣言def::動く個体の宣言List;
 use 基本色を編集する画像にする宣言def::基本色を編集する画像にする宣言List;

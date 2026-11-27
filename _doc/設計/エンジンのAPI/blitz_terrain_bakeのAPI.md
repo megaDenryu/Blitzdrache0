@@ -86,13 +86,13 @@
 
 ### 3.2 スカート
 
-スカートとは、表面の外周頂点を下げたコピーと、その上下の外周を結ぶスカートのメッシュのことである。根拠: `terrain/skirt.rs:12`、`terrain/skirt.rs:19`、`terrain/skirt.rs:24`、`terrain/skirt.rs:40`。
+スカートとは、表面の外周頂点を下げたコピーと、その上下の外周を結ぶスカートのメッシュのことである。根拠: `terrain/外周スカート.rs:12`、`terrain/外周スカート.rs:19`、`terrain/外周スカート.rs:24`、`terrain/外周スカート.rs:40`。
 
-外周の順は、北辺(Zが最小の辺)をX昇順、東辺(Xが最大の辺)をZ昇順、南辺(Zが最大の辺)をX降順、西辺(Xが最小の辺)をZ降順とし、角を1度ずつ含む。北はワールドの-Z側であり、重み格子のZが0の行(チャンクの北端)と同じ向きである。根拠: `terrain/skirt.rs:45`、`terrain/skirt.rs:48`、`terrain/skirt.rs:51`、`terrain/skirt.rs:54`、`terrain/skirt.rs:57`。
+外周の順は、北辺(Zが最小の辺)をX昇順、東辺(Xが最大の辺)をZ昇順、南辺(Zが最大の辺)をX降順、西辺(Xが最小の辺)をZ降順とし、角を1度ずつ含む。北はワールドの-Z側であり、重み格子のZが0の行(チャンクの北端)と同じ向きである。根拠: `terrain/外周スカート.rs:45`、`terrain/外周スカート.rs:48`、`terrain/外周スカート.rs:51`、`terrain/外周スカート.rs:54`、`terrain/外周スカート.rs:57`。
 
-スカートは外周の最後と先頭も結び、下げた頂点は元の頂点の法線・接線・テクスチャ座標を保つ。根拠: `terrain/skirt.rs:3`、`terrain/skirt.rs:24`、`terrain/skirt.rs:36`、`terrain/skirt.rs:40`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:34`。
+スカートは外周の最後と先頭も結び、下げた頂点は元の頂点の法線・接線・テクスチャ座標を保つ。根拠: `terrain/外周スカート.rs:3`、`terrain/外周スカート.rs:24`、`terrain/外周スカート.rs:36`、`terrain/外周スカート.rs:40`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:34`。
 
-1段の辺分割数をnとすると、表面頂点は `(n+1)²` 個、追加のスカート頂点は `4n` 個、三角形は表面の `2n²` 枚とスカートの `8n` 枚である。根拠: `terrain/surface.rs:23`、`terrain/surface.rs:38`、`terrain/surface.rs:44`、`terrain/skirt.rs:35`、`terrain/skirt.rs:40`、`terrain/skirt.rs:48`。
+1段の辺分割数をnとすると、表面頂点は `(n+1)²` 個、追加のスカート頂点は `4n` 個、三角形は表面の `2n²` 枚とスカートの `8n` 枚である。根拠: `terrain/surface.rs:23`、`terrain/surface.rs:38`、`terrain/surface.rs:44`、`terrain/外周スカート.rs:35`、`terrain/外周スカート.rs:40`、`terrain/外周スカート.rs:48`。
 
 すべての詳細段は同じ深さを使い、その深さは、隣り合う詳細段どうしの四辺で細かい詳細段の高さが粗い詳細段の線形補間から離れる最大の絶対値に安全幅を足した値である。安全幅は今は0.5メートルであり、作りの都合で決めた値として約束しない。根拠: `terrain/詳細段の焼き.rs:15`、`terrain/詳細段の焼き.rs:19`、`terrain/詳細段の焼き.rs:22`、`terrain/スカートの深さ.rs:13`、`terrain/スカートの深さ.rs:29`、`terrain/スカートの深さ.rs:52`、`terrain/スカートの深さ.rs:53`。
 
@@ -100,11 +100,11 @@
 
 ### 3.3 焼きの失敗
 
-焼きの関数は、標本の参照・格子添字・頂点数・頂点属性の失敗を `地形のベイクError::高さ格子が不正` で返し、詳細段の群の生成失敗を `地形の詳細段のメッシュ群を組めない` で返す。根拠: `terrain/詳細段の焼き.rs:24`、`terrain/surface.rs:25`、`terrain/vertex.rs:20`、`terrain/vertex.rs:21`、`terrain/skirt.rs:22`、`terrain/skirt.rs:26`、`地形のベイクerrordef.rs:17`、`地形のベイクerrordef.rs:23`。
+焼きの関数は、標本の参照・格子添字・頂点数・頂点属性の失敗を `地形のベイクError::高さ格子が不正` で返し、詳細段の群の生成失敗を `地形の詳細段のメッシュ群を組めない` で返す。根拠: `terrain/詳細段の焼き.rs:24`、`terrain/surface.rs:25`、`terrain/vertex.rs:20`、`terrain/vertex.rs:21`、`terrain/外周スカート.rs:22`、`terrain/外周スカート.rs:26`、`地形のベイクerrordef.rs:17`、`地形のベイクerrordef.rs:23`。
 
 `try_段別メッシュを焼く` は段一覧が空ならパニックになるが、現在の段一覧の生成は必ず先頭を追加するため、公開の諸元から空の一覧を指定する手段はない。根拠: `terrain/詳細段の焼き.rs:16`、`terrain/詳細段の焼き.rs:17`、`terrain/地形段諸元def.rs:25`、`terrain/地形段諸元def.rs:26`。
 
-隣り合う詳細段の辺の最大偏差と安全幅の和が有限でなく、スカートの深さをメートルとして作れないときは、パニックにせず `高さ格子エラー::スカートの深さが非有限` で返す。スカートの下げた頂点の位置が有限でないときは、`メッシュ頂点属性の生成Error::位置が非有限` を `高さ格子エラー::頂点属性が不正` で包んで返す。高さだけを焼き直す経路も同じ失敗を `地形のベイクError` で返す。根拠: `terrain/スカートの深さ.rs:37`、`terrain/スカートの深さ.rs:38`、`terrain/skirt.rs:24`、`terrain/頂点だけのベイクdef.rs:78`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:34`。
+隣り合う詳細段の辺の最大偏差と安全幅の和が有限でなく、スカートの深さをメートルとして作れないときは、パニックにせず `高さ格子エラー::スカートの深さが非有限` で返す。スカートの下げた頂点の位置が有限でないときは、`メッシュ頂点属性の生成Error::位置が非有限` を `高さ格子エラー::頂点属性が不正` で包んで返す。高さだけを焼き直す経路も同じ失敗を `地形のベイクError` で返す。根拠: `terrain/スカートの深さ.rs:37`、`terrain/スカートの深さ.rs:38`、`terrain/外周スカート.rs:24`、`terrain/頂点だけのベイクdef.rs:78`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:34`。
 
 ## 4. 高さだけを焼き直す
 

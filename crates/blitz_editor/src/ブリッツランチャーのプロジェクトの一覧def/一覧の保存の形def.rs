@@ -13,7 +13,7 @@ const 読み書きするバージョン: 読み書きする保存の形のバー
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct 一覧の保存の形 {
     #[serde(rename = "プロジェクト")]
-    プロジェクト: Vec<行の保存の形>,
+    プロジェクトlist: Vec<行の保存の形>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -25,13 +25,13 @@ struct 行の保存の形 {
 }
 
 impl 一覧の保存の形 {
-    pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 一覧のreadError> {
-        blitz_form_version_json::try_parse_jsonバイト列(読み書きするバージョン, 内容)
+    pub(super) fn try_from_jsonバイト列(jsonバイト列: &[u8]) -> Result<Self, 一覧のreadError> {
+        blitz_form_version_json::try_parse_jsonバイト列(読み書きするバージョン, jsonバイト列)
     }
 
-    pub(super) fn try_into行(self) -> Result<登録したプロジェクトList, 一覧のreadError> {
+    pub(super) fn try_into行list(self) -> Result<登録したプロジェクトList, 一覧のreadError> {
         let mut 行 = 登録したプロジェクトList::default();
-        for 保存した行 in self.プロジェクト {
+        for 保存した行 in self.プロジェクトlist {
             if !Path::new(&保存した行.フォルダー).is_absolute() {
                 return Err(一覧のreadError::絶対パスでない(保存した行.フォルダー));
             }
@@ -42,7 +42,7 @@ impl 一覧の保存の形 {
         Ok(行)
     }
 
-    pub(super) fn try_from行(行: &登録したプロジェクトList) -> Result<Self, 一覧のwriteError> {
+    pub(super) fn try_from行list(行: &登録したプロジェクトList) -> Result<Self, 一覧のwriteError> {
         let プロジェクト = 行
             .新しい順の行()
             .into_iter()
@@ -54,10 +54,10 @@ impl 一覧の保存の形 {
                 })
             })
             .collect::<Result<_, 一覧のwriteError>>()?;
-        Ok(Self { プロジェクト })
+        Ok(Self { プロジェクトlist: プロジェクト })
     }
 
-    pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
+    pub(super) fn try_to_jsonバイト列(&self) -> serde_json::Result<Vec<u8>> {
         blitz_form_version_json::try_to_jsonバイト列(読み書きするバージョン, self, JSONの書き方::整形)
     }
 }

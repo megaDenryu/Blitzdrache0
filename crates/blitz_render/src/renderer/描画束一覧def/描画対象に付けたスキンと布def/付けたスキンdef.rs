@@ -1,9 +1,9 @@
 //! 1つの描画対象へ付けたスキニングの資源と、その描画対象の組。描画対象を一緒に持つのは、作業領域の充填がその1つの描画対象の
 //! 頂点だけを差し替え、描画束の解除がその描画束へ付けたスキンだけを外すためである。
 
-use crate::draw_bundle_id::描画束の中の対象;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::skinning::スキニングの資源;
+use crate::描画束iddef::描画束の中の対象;
 
 pub(in crate::renderer) struct 付けたスキン {
     対象: 描画束の中の対象,

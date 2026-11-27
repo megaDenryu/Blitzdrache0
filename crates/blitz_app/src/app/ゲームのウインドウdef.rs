@@ -71,7 +71,7 @@ impl ゲームのウインドウ {
     }
     // eguiがこのwinitイベントを消費したかを返す。消費されたイベントは呼び出し元がカメラ入力へ流さない。
     pub(in crate::app) fn uiがwinitイベントを消費したか(&mut self, event: &WindowEvent) -> bool {
-        let 応答 = self.表示.uiへイベントを渡す(event, self.画面へ重ねるui.ui入力の扱い());
+        let 応答 = self.表示.uiへウインドウの出来事を渡す(event, self.画面へ重ねるui.ui入力の扱い());
         self.uiの再描画の要求を受ける(応答.再描画の要求());
         応答.消費したか()
     }

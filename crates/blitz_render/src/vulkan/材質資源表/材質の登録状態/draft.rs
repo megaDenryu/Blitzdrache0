@@ -4,9 +4,9 @@
 //! 試してから確定するのは、容量超過や梱包の不整合のような決定的な失敗を、束を足した呼び出しがその場で`Err`として返すためである。
 //! 試さずに積むと、失敗が次の描画まで遅れ、束を足した側は成功したと信じたまま以後の描画が毎回同じ失敗を返す。
 
-use crate::draw_bundle_id::描画束ID;
 use crate::error::レンダラーError;
 use crate::描画シーン素材def::描画束の材質の材料;
+use crate::描画束iddef::描画束ID;
 
 use super::super::registration::束の保持材質;
 use super::super::検査専用供給元::検査専用供給元;

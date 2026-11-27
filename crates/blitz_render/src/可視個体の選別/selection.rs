@@ -1,7 +1,7 @@
 //! 1つの描画対象について、そのフレームの可視ID列と段別描画範囲の中でその対象が使う区間を指す。
 //! IDも範囲も所有しないのは、全群のぶんを1本ずつの列へ連ねて毎フレームのヒープ確保をなくすためである。
 
-use crate::draw_bundle_id::描画束ID;
+use crate::描画束iddef::描画束ID;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 可視個体選択 {

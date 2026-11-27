@@ -51,7 +51,7 @@ fn try_read返事(接続: &mut TcpStream) -> Result<前に出す返事の種類,
         行のreadError::時間切れ => 前に出す頼みの送信Error::返事が無い,
         行のreadError::接続が閉じられた | 行のreadError::行が長すぎる | 行のreadError::入出力の失敗 { .. } => 前に出す頼みの送信Error::返事を読めない { 説明: 失敗.to_string() },
     })?;
-    前に出す返事の通信の形::try_from内容(&行)
+    前に出す返事の通信の形::try_from_jsonバイト列(&行)
         .map(|返事の形| 返事の形.返事())
         .map_err(|失敗| 前に出す頼みの送信Error::返事を読めない { 説明: 失敗.to_string() })
 }

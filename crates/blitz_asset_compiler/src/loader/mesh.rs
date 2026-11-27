@@ -20,18 +20,20 @@ use blitz_engine::{メッシュデータ, メッシュプリミティブ};
 use crate::error::{ソースのglTFのreadError, ソースのglTFの値の確認Error};
 
 use super::document::読み込んだGltf;
-use super::skin::関節解決;
+use super::skin::関節添字の対応;
 use super::材質スロット::材質スロット語彙;
 
 /// 全プリミティブの頂点・インデックスを、後続プリミティブのインデックスへ先行プリミティブの頂点数ぶんのずらし量を
 /// 加算しながら連結する。同じ走査でプリミティブごとのインデックス区間と材質スロットIDを記録し、材質の境界を残す。
 /// 頂点基準を常に0にするのは、ずらし量をインデックスの値へ焼き込んだ後だからである。
-/// `関節解決`が`Some`のときのみスキン頂点属性も併せて連結する。
+/// `関節添字の対応`が`Some`のときのみスキン頂点属性も併せて連結する。
 /// NORMAL/TANGENT欠如の計算充填(判断46)は連結後の全体に対して1回だけ行う。
-pub(super) fn try_メッシュデータを取り出す(gltf: &読み込んだGltf, メッシュ: &gltf::Mesh<'_>, 関節解決: Option<&関節解決>, 語彙: &材質スロット語彙) -> Result<メッシュデータ, ソースのglTFのreadError> {
+pub(super) fn try_gltfからメッシュデータを作る(
+    gltf: &読み込んだGltf, メッシュ: &gltf::Mesh<'_>, 関節添字の対応: Option<&関節添字の対応>, 語彙: &材質スロット語彙
+) -> Result<メッシュデータ, ソースのglTFのreadError> {
     let mut 未確定頂点一覧 = Vec::new();
     let mut インデックス一覧 = Vec::new();
-    let mut スキン頂点属性一覧 = 関節解決.map(|_| Vec::new());
+    let mut スキン頂点属性一覧 = 関節添字の対応.map(|_| Vec::new());
     let mut プリミティブ列 = Vec::new();
 
     for プリミティブ in メッシュ.primitives() {
@@ -49,8 +51,8 @@ pub(super) fn try_メッシュデータを取り出す(gltf: &読み込んだGlt
             材質スロット,
         });
 
-        if let (Some(関節解決), Some(格納先)) = (関節解決, スキン頂点属性一覧.as_mut()) {
-            let 属性一覧 = スキンの頂点::try_プリミティブのスキン属性を取り出す(gltf, &プリミティブ, 関節解決, プリミティブデータ.頂点一覧.len())?;
+        if let (Some(関節添字の対応), Some(格納先)) = (関節添字の対応, スキン頂点属性一覧.as_mut()) {
+            let 属性一覧 = スキンの頂点::try_プリミティブのスキン属性を取り出す(gltf, &プリミティブ, 関節添字の対応, プリミティブデータ.頂点一覧.len())?;
             格納先.extend(属性一覧);
         }
 

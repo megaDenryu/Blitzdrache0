@@ -15,11 +15,11 @@ use super::シーン描画資源def::束追加材料;
 use super::描画対象に付けたスキンと布def::付ける資源の材料;
 use super::描画束の追加の指定def::描画束の追加の指定;
 use super::描画束一覧;
-use crate::draw_bundle_id::{描画束ID, 描画束の出どころID};
 use crate::error::{シーンの差し替えError, レンダラーError};
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::フレーム構成def::フレーム構成;
 use crate::描画シーン素材def::描画シーン素材;
+use crate::描画束iddef::{描画束ID, 描画束の出どころID};
 
 impl 描画束一覧 {
     /// 新しい描画束の出どころを開き、そのIDを返す。
@@ -87,7 +87,7 @@ impl 描画束一覧 {
     }
 
     /// 名指した描画束の内容を新しい描画シーン素材へ差し替える。束の番号の意味は呼び出し側が決める。
-    pub(in crate::renderer) fn try_束を差し替える(
+    pub(in crate::renderer) fn try_描画束を差し替える(
         &mut self, 転送係: ステージング経由の転送係<'_>, 出どころ: 描画束の出どころID, 描画束の番号: 描画束ID, 描画シーン: &描画シーン素材
     ) -> Result<(), レンダラーError> {
         // 判定の順: 渡した素材だけで決まる失敗を先に返し、登録のある束についての問い(スキンを付けているか)を次に置く。

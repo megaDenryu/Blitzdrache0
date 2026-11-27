@@ -15,7 +15,7 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
     match 引数値 {
         "--frames" => 設定.モード = try_parseスモーク実行の描画機会の数(残り)?,
         "--benchmark-frames" => 設定.モード = try_parseベンチ実行の描画機会の数(残り)?,
-        "--ibl-step-scan" | "--ibl-step-control" => 設定.モード = 段差走査引数::try_引数を処理する(残り, 引数値)?,
+        "--ibl-step-scan" | "--ibl-step-control" => 設定.モード = 段差走査引数::try_parse引数(残り, 引数値)?,
         パスの引数::シェーダー入口の引数名 => 設定.起動時シーン.シェーダーの入口ファイル = パスの引数::try_シェーダー入口の指定の引数を処理する(残り)?,
         "--scene" => 設定.起動時シーン.シーン = 起動時シーン::try_from引数(残り)?,
         "--game" => 設定.遊ぶゲーム = 遊ぶゲームの指定def::try_遊ぶゲームの指定の引数を処理する(残り)?,
@@ -23,9 +23,9 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
         "--object-count" => 設定.描画対象の並べ方 = 設定.描画対象の並べ方.with件数(描画の値付きの引数::try_parse描画対象数(残り)?),
         "--dump-frame" | "--dump-hdr-frame" | "--dump-depth-frame" => 設定.フレームダンプ先.try_apply値付き引数(残り, 引数値)?,
         "--report-sky-pixel" => 設定.読み戻し検収.空の代表画素 = 画面の画素の引数::try_report_sky_pixel引数を処理する(残り)?,
-        "--auto-exposure-probe" => 設定.読み戻し検収.自動露出の探り色 = Some(自動露出の探針の引数::try_引数を処理する(残り)?),
+        "--auto-exposure-probe" => 設定.読み戻し検収.自動露出の探り色 = Some(自動露出の探針の引数::try_parse引数(残り)?),
         "--report-auto-exposure" => 設定.読み戻し検収.自動露出を報告するか = true,
-        "--indirect-probe" => 設定.読み戻し検収.遠方環境の検収条件 = Some(遠方環境の検収条件の引数::try_引数を処理する(残り)?),
+        "--indirect-probe" => 設定.読み戻し検収.遠方環境の検収条件 = Some(遠方環境の検収条件の引数::try_parse引数(残り)?),
         "--exposure" => 設定.露出 = 描画の値付きの引数::try_parse露出倍率(残り)?,
         "--cloth-xpbd-reference" => 設定.布の作り方 = 布の参照比較の引数::try_布のxpbd参照比較の引数を処理する(残り, 引数値, 参照比較の床の下の固定点::持たない)?,
         "--cloth-xpbd-reference-below-floor" => 設定.布の作り方 = 布の参照比較の引数::try_布のxpbd参照比較の引数を処理する(残り, 引数値, 参照比較の床の下の固定点::持つ)?,
@@ -41,7 +41,7 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
         "--shadow-caster-range" => 設定.ホストの上書き.シャドウ計測.影の視距離 = Some(影の引数::try_shadow_caster_range引数を処理する(残り)?),
         "--time-of-day" => 設定.ホストの上書き.時刻と天空.一日内時刻の秒 = Some(時刻の引数::try_time_of_day引数を処理する(残り)?),
         "--time-scale" => 設定.ホストの上書き.時刻と天空.時間倍率 = Some(時刻の引数::try_time_scale引数を処理する(残り)?),
-        "--lod-crack-pair" => 設定.ストリーミング.詳細段継ぎ目検査 = Some(地形詳細段の継ぎ目検査の引数::try_引数を処理する(残り)?),
+        "--lod-crack-pair" => 設定.ストリーミング.詳細段継ぎ目検査 = Some(地形詳細段の継ぎ目検査の引数::try_parse引数(残り)?),
         "--lod-crack-missing" => {
             let 欠落座標 = 地形詳細段の継ぎ目検査の引数::try_欠落引数を処理する(残り)?;
             let Some(検査) = &mut 設定.ストリーミング.詳細段継ぎ目検査 else {
@@ -49,8 +49,8 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
             };
             検査.欠落座標 = Some(欠落座標);
         }
-        "--local-light-count" => 設定.ホストの上書き.ライティング.局所光の件数 = 局所光の件数の引数::try_引数を処理する(残り)?,
-        "--point-light-shadow-count" => 設定.ホストの上書き.ライティング.影を落とす灯の件数 = 影を落とす灯の件数の引数::try_引数を処理する(残り)?,
+        "--local-light-count" => 設定.ホストの上書き.ライティング.局所光の件数 = 局所光の件数の引数::try_parse引数(残り)?,
+        "--point-light-shadow-count" => 設定.ホストの上書き.ライティング.影を落とす灯の件数 = 影を落とす灯の件数の引数::try_parse引数(残り)?,
         "--blend" => 設定.ブレンド = 描画の値付きの引数::try_parseアニメーションのブレンド係数(残り)?,
         "--lod-probe-step" => 設定.個体詳細段探査刻み = Some(個体詳細段の引数::try_個体別lod探査刻みの引数を処理する(残り)?),
         "--streaming-ram-limit" => {
@@ -68,7 +68,7 @@ pub(super) fn try_apply引数値(設定: &mut 起動設定, 引数値: &str, 残
         "--streaming-loader-workers" | "--streaming-request-capacity" | "--streaming-completion-capacity" => {
             設定.ストリーミング.読込 = ストリーミングの値付きの引数::try_apply読込引数(設定.ストリーミング.読込, 残り, 引数値)?;
         }
-        "--depth-prepass" => 設定.ホストの上書き.深度プリパス方式 = Some(深度先行パス引数::try_引数を処理する(残り)?),
+        "--depth-prepass" => 設定.ホストの上書き.深度プリパス方式 = Some(深度先行パス引数::try_parse引数(残り)?),
         "--local-visibility-shape" => 設定.読み戻し検収.局所可視性の検収の形 = Some(局所可視性の設定::try_形の引数を処理する(残り)?),
         "--local-visibility-fixed" => 設定.ホストの上書き.局所可視性.可視度の固定 = 局所可視性の設定::try_固定の引数を処理する(残り)?,
         _ => flags::apply引数値(設定, 引数値),

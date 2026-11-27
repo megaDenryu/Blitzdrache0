@@ -18,13 +18,13 @@ fn 要求キューが満杯なら以降を始めず次のフレームから必�
     let mut 調停 = ストリーミング調停::try_起動する(設定, 目録).unwrap();
     let 期待 = [(0, 0), (-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)].map(|(東, 南)| チャンク座標::new(東, 南));
     let 初回 = 進める(&mut 調停, &カタログ, 50.0);
-    assert!(!初回.読込開始一覧().is_empty());
-    assert!(初回.読込開始一覧().len() < 期待.len(), "満杯の前提を作れなかった");
-    let mut 始めた = 初回.読込開始一覧().to_vec();
+    assert!(!初回.読込開始list().is_empty());
+    assert!(初回.読込開始list().len() < 期待.len(), "満杯の前提を作れなかった");
+    let mut 始めた = 初回.読込開始list().to_vec();
     let 期限 = Instant::now() + Duration::from_secs(5);
     while 始めた.len() < 期待.len() {
         assert!(Instant::now() < 期限, "満杯で見送った要求を再び始めなかった");
-        始めた.extend_from_slice(進める(&mut 調停, &カタログ, 50.0).読込開始一覧());
+        始めた.extend_from_slice(進める(&mut 調停, &カタログ, 50.0).読込開始list());
         std::thread::yield_now();
     }
     assert_eq!(始めた, 期待);

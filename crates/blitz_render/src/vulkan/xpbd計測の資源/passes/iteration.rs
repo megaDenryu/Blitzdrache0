@@ -41,7 +41,7 @@ impl XPBD計測の資源 {
                 2
             }
             方式の工程::グラフ彩色 { 拘束 } => {
-                for 区間 in &self.色の区間一覧 {
+                for 区間 in &self.色の区間list {
                     dispatch::積む(
                         グラフ,
                         束縛,
@@ -55,7 +55,7 @@ impl XPBD計測の資源 {
                         },
                     );
                 }
-                u32::try_from(self.色の区間一覧.len()).unwrap_or_else(|_| panic!("色の数がu32に収まらない"))
+                u32::try_from(self.色の区間list.len()).unwrap_or_else(|_| panic!("色の数がu32に収まらない"))
             }
             方式の工程::二段階 { 拘束, 集約 } => {
                 dispatch::積む(

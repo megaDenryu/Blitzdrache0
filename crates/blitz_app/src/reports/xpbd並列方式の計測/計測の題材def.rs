@@ -22,7 +22,7 @@ const 不規則の立方体の一辺: f32 = 2.0;
 
 pub(super) struct 計測の題材 {
     pub(super) グラフ: 拘束グラフ,
-    pub(super) 色の区間一覧: Vec<XPBD彩色の区間>,
+    pub(super) 色の区間list: Vec<XPBD彩色の区間>,
     pub(super) 隣接表: 点ごとの拘束の隣接表,
     pub(super) 生成ミリ秒: f64,
     pub(super) 前計算ミリ秒: f64,
@@ -39,11 +39,11 @@ impl 計測の題材 {
         };
         let 生成ミリ秒 = 生成の開始.elapsed().as_secs_f64() * 1000.0;
         let 前計算の開始 = Instant::now();
-        let (グラフ, 色の区間一覧) = match 指定.方式 {
+        let (グラフ, 色の区間list) = match 指定.方式 {
             XPBD並列方式::グラフ彩色 => {
                 let 彩色 = グラフ彩色::new(&元のグラフ);
                 let 区間一覧 = 彩色
-                    .色の区間一覧()
+                    .色の区間list()
                     .iter()
                     .map(|区間| XPBD彩色の区間 {
                         開始: 区間.開始.値(), 本数: 区間.本数
@@ -56,7 +56,7 @@ impl 計測の題材 {
         let 隣接表 = 点ごとの拘束の隣接表::new(&グラフ);
         Ok(Self {
             グラフ,
-            色の区間一覧,
+            色の区間list,
             隣接表,
             生成ミリ秒,
             前計算ミリ秒: 前計算の開始.elapsed().as_secs_f64() * 1000.0,
@@ -69,7 +69,7 @@ impl 計測の題材 {
             self.グラフ.to拘束の引数バイト列(),
             self.隣接表.to隣接の区間バイト列(),
             self.隣接表.to隣接の項目バイト列(),
-            self.色の区間一覧.clone(),
+            self.色の区間list.clone(),
             to_u32の数(self.グラフ.点の数()),
             to_u32の数(self.グラフ.拘束の数()),
         )?)

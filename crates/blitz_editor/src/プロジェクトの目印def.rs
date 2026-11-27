@@ -48,13 +48,13 @@ impl プロジェクトの目印 {
 
     /// 目印が無い・内容が壊れている・保存の形のバージョンが違う、を分けて返す。読めたら、プロジェクトの見分けを返す。
     pub(crate) fn try_read(&self) -> Result<プロジェクトの見分け, 目印のreadError> {
-        目印の保存の形::try_from内容(&目印を読む::try_read(&self.パス)?)?.try_to見分け()
+        目印の保存の形::try_from_jsonバイト列(&目印を読む::try_read(&self.パス)?)?.try_to見分け()
     }
 
     /// フォルダーの名前と新しい識別子で、目印を作る。既存の目印は上書きしない。
     pub(crate) fn try_write新しい目印(&self) -> Result<目印を作った結果, 目印のwriteError> {
         let 見分け = プロジェクトの見分け::from識別子と名前(プロジェクトの識別子::new(), プロジェクトの名前::try_from文字列(self.パス.このディレクトリ().名前の表記())?);
-        let 内容 = 目印の保存の形::from見分け(&見分け).try_to内容()?;
+        let 内容 = 目印の保存の形::from見分け(&見分け).try_to_jsonバイト列()?;
         目印を新しく書く::try_書く(&self.パス, &内容)
     }
 

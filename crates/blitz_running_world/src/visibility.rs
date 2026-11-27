@@ -43,8 +43,8 @@ impl 可視判定配線 {
         }
     }
 
-    pub(super) fn 束を登録する(&mut self, 束id: 描画束ID, 登録一覧: Vec<群可視材料の登録>) {
-        self.台帳.束を登録する(束id, 登録一覧);
+    pub(super) fn 束を登録する(&mut self, 束id: 描画束ID, 登録list: Vec<群可視材料の登録>) {
+        self.台帳.束を登録する(束id, 登録list);
     }
 
     pub(super) fn 束を解除する(&mut self, 束id: 描画束ID) {

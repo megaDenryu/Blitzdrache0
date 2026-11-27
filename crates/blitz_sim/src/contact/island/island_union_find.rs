@@ -1,5 +1,5 @@
 //! 動的剛体の連結成分の抽出(判断17)。
-//! 接触拘束で結ばれた動的剛体をUnion-Findでまとめ、最小の剛体識別子の昇順で並べた島の剛体一覧を返す。
+//! 接触拘束で結ばれた動的剛体をUnion-Findでまとめ、最小の剛体識別子の昇順で並べた島の剛体listを返す。
 //! ハッシュ表を使わずBTreeMapで決定論的な全順序を保つ。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断17: 接触島は動的剛体の連結成分であり、島の中の反復の順序は鍵の辞書式昇順である」
 
@@ -12,9 +12,9 @@ pub(super) struct 動的剛体の素集合 {
 }
 
 impl 動的剛体の素集合 {
-    pub(super) fn from動的剛体一覧(動的剛体一覧: &[剛体の識別子]) -> Self {
+    pub(super) fn from動的剛体list(動的剛体list: &[剛体の識別子]) -> Self {
         let mut 親 = BTreeMap::new();
-        for &識別子 in 動的剛体一覧 {
+        for &識別子 in 動的剛体list {
             親.insert(識別子, 識別子);
         }
         Self { 親 }
@@ -54,11 +54,11 @@ impl 動的剛体の素集合 {
         }
     }
 
-    /// 最小の剛体識別子の昇順で並べた、島ごとの動的剛体一覧(各島の中も識別子昇順)を返す。
-    pub(super) fn 島ごとの動的剛体一覧を構築する(&mut self) -> Vec<Vec<剛体の識別子>> {
+    /// 最小の剛体識別子の昇順で並べた、島ごとの動的剛体list(各島の中も識別子昇順)を返す。
+    pub(super) fn 島ごとの動的剛体listを構築する(&mut self) -> Vec<Vec<剛体の識別子>> {
         let mut 島マップ: BTreeMap<剛体の識別子, Vec<剛体の識別子>> = BTreeMap::new();
-        let 剛体一覧: Vec<剛体の識別子> = self.親.keys().copied().collect();
-        for 識別子 in 剛体一覧 {
+        let 剛体list: Vec<剛体の識別子> = self.親.keys().copied().collect();
+        for 識別子 in 剛体list {
             if let Some(代表元) = self.find代表元(識別子) {
                 島マップ.entry(代表元).or_default().push(識別子);
             }
