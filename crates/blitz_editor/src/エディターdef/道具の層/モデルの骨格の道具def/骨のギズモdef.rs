@@ -41,7 +41,7 @@ impl 骨のギズモ {
         let Some(ドラッグ) = self.ドラッグ.as_mut() else {
             return false;
         };
-        let Some(シーンビュー) = 借りるもの.シーンビュー.シーンビュー管理().開いているシーンビューmap().シーンビュー(ドラッグ.番号()) else {
+        let Some(シーンビュー) = 借りるもの.シーンビュー.シーンビュー管理().開いているシーンビューmap().シーンビュー(ドラッグ.シーンビューの番号()) else {
             return false;
         };
         let Some(動かした先) = シーンビュー.視野().calcカーソルを通る光線(true).and_then(|光線| ドラッグ.calc動かした先の変位(&光線)) else {
