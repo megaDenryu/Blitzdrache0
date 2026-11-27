@@ -26,7 +26,7 @@ impl 群の入力 {
         Self { 種類, 矩形, 項目list }
     }
 
-    /// 群Kind。
+    /// 群の種類。
     pub const fn 種類(&self) -> 群Kind {
         self.種類
     }
