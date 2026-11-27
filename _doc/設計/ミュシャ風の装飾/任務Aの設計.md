@@ -318,7 +318,7 @@ Claude-Session: https://claude.ai/code/session_01TcsHgnbj23Ac8NS16TSp1h
 
 | 単位 | 状態 | 書き手のモデル | トークン・費用 | 弾いた回数と理由 | 直しの中身とモデル |
 |---|---|---|---|---|---|
-| U1a | 未着手 | 兵士 Opus 5.5・medium | | | |
+| U1a | 実行中(大佐 A2) | 兵士 Opus 5.5・medium | | | |
 | U1b | 未着手 | 兵士 Sonnet 5.5・medium | | | |
 | U2 | 未着手 | 兵士 Sonnet 5.5・medium | | | |
 | U3a | 未着手 | 援軍兵士 gpt-6.2-sol・high | | | |
