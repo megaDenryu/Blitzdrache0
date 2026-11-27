@@ -125,6 +125,8 @@ mod ブラシの輪の部分def;
 mod ブラシの輪を置く平面def;
 #[path = "ブラシの輪を置く面def.rs"]
 mod ブラシの輪を置く面def;
+#[path = "ミュシャ風の装飾def.rs"]
+mod ミュシャ風の装飾def;
 #[path = "世界の点の投影結果def.rs"]
 mod 世界の点の投影結果def;
 #[path = "世界の点を映せる投影def.rs"]
