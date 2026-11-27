@@ -10,22 +10,22 @@ mod タブの入力def;
 mod 枠の入力def;
 #[path = "飾りの入力/群の入力def.rs"]
 mod 群の入力def;
-#[path = "飾りの入力/群の種類def.rs"]
-mod 群の種類def;
+#[path = "飾りの入力/群kinddef.rs"]
+mod 群kinddef;
 #[path = "飾りの入力/群の項目def.rs"]
 mod 群の項目def;
 #[path = "飾りの入力/部品の入力def.rs"]
 mod 部品の入力def;
 #[path = "飾りの入力/部品の状態def.rs"]
 mod 部品の状態def;
-#[path = "飾りの入力/部品の種類def.rs"]
-mod 部品の種類def;
+#[path = "飾りの入力/部品kinddef.rs"]
+mod 部品kinddef;
 
 pub use タブの入力def::タブの入力;
 pub use 枠の入力def::枠の入力;
 pub use 群の入力def::群の入力;
-pub use 群の種類def::群の種類;
+pub use 群kinddef::群Kind;
 pub use 群の項目def::群の項目;
 pub use 部品の入力def::部品の入力;
 pub use 部品の状態def::部品の状態;
-pub use 部品の種類def::部品の種類;
+pub use 部品kinddef::部品Kind;

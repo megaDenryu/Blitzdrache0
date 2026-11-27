@@ -47,11 +47,11 @@ impl 色の成分 {
 
     // egui の頂点の色。不透明度に濃さを掛けてから、egui の形(不透明度を掛けた sRGB の8ビット)へ直す。
     pub(super) fn to頂点の色(&self, 濃さ: f64) -> Color32 {
-        Color32::from_rgba_unmultiplied(to八ビット(self.赤), to八ビット(self.緑), to八ビット(self.青), to八ビット(self.不透明度 * 濃さ * 255.0))
+        Color32::from_rgba_unmultiplied(to8ビット(self.赤), to8ビット(self.緑), to8ビット(self.青), to8ビット(self.不透明度 * 濃さ * 255.0))
     }
 }
 
 // 0〜255の実数を、いちばん近い8ビットの値にする。範囲の外は端に張り付ける。
-fn to八ビット(値: f64) -> u8 {
+fn to8ビット(値: f64) -> u8 {
     u8::from_f64(値.round().clamp(0.0, 255.0))
 }

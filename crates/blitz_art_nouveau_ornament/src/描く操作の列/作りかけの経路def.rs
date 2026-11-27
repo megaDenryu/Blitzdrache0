@@ -67,7 +67,7 @@ impl 作りかけの経路 {
     }
 
     /// 今の経路を固めた経路。控えがあれば複製せずに同じ経路を返す。
-    pub(super) fn to固めた経路(&mut self) -> Arc<経路> {
+    pub(super) fn 固めた経路を取り出す(&mut self) -> Arc<経路> {
         if let Some(控え) = &self.固めた経路の控え {
             return Arc::clone(控え);
         }

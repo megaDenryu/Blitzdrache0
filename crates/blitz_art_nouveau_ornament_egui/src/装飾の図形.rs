@@ -35,8 +35,8 @@ mod 線の半幅def;
 mod 線の太らせ方def;
 #[path = "装飾の図形/色の成分def.rs"]
 mod 色の成分def;
-#[path = "装飾の図形/色の求め方def.rs"]
-mod 色の求め方def;
+#[path = "装飾の図形/色の計算kinddef.rs"]
+mod 色の計算kinddef;
 #[path = "装飾の図形/装飾の図形def.rs"]
 mod 装飾の図形def;
 
@@ -52,7 +52,7 @@ use 平らにした部分経路def::平らにした部分経路;
 use 線の半幅def::線の半幅;
 use 線の太らせ方def::線の太らせ方;
 use 色の成分def::色の成分;
-use 色の求め方def::色の求め方;
+use 色の計算kinddef::色の計算Kind;
 
 pub use 画素の倍率def::画素の倍率;
 pub use 装飾の図形def::装飾の図形;

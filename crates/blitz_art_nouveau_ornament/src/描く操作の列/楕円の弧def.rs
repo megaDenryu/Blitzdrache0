@@ -57,7 +57,7 @@ impl 楕円の弧 {
     }
 
     /// 始めの角から時計回りに掃く角(0以上2π以下)。Canvas と同じく、終わりの角から始めの角を引いた差が2π以上なら全周(2π)にし、そうでなければ差を0以上2π未満へ折り返す。
-    pub fn calc掃く角(&self) -> 角 {
+    pub fn calc弧が回る角(&self) -> 角 {
         let 差 = self.終わりの角.ラジアン() - self.始めの角.ラジアン();
         if 差 >= TAU {
             return 角::fromラジアン(TAU);
@@ -81,11 +81,11 @@ impl 楕円の弧 {
 
     /// 弧の終わりの点(写した後)。
     pub fn calc写した終点(&self) -> 点 {
-        self.calc写した周の点(self.始めの角 + self.calc掃く角())
+        self.calc写した周の点(self.始めの角 + self.calc弧が回る角())
     }
 
     /// 全周の弧か。
     pub fn 全周か(&self) -> bool {
-        self.calc掃く角().ラジアン() >= TAU
+        self.calc弧が回る角().ラジアン() >= TAU
     }
 }

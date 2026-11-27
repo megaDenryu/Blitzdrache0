@@ -27,7 +27,7 @@ impl 作りかけのメッシュ {
         }
     }
 
-    pub(super) fn into_mesh(self) -> Mesh {
+    pub(super) fn intoメッシュ(self) -> Mesh {
         self.メッシュ
     }
 
