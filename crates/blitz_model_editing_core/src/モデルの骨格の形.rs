@@ -9,10 +9,10 @@ mod モデルの骨格def;
 mod モデルの骨格の木の書き換え;
 #[path = "モデルの骨格の形/モデルの骨格の生成errordef.rs"]
 mod モデルの骨格の生成errordef;
-#[path = "モデルの骨格の形/姿勢を当てた骨def.rs"]
-mod 姿勢を当てた骨def;
 #[path = "モデルの骨格の形/姿勢を当てたモデルの骨格def.rs"]
 mod 姿勢を当てたモデルの骨格def;
+#[path = "モデルの骨格の形/姿勢を当てた骨def.rs"]
+mod 姿勢を当てた骨def;
 #[path = "モデルの骨格の形/試しの姿勢def.rs"]
 mod 試しの姿勢def;
 #[path = "モデルの骨格の形/試しの姿勢の計算.rs"]
@@ -28,8 +28,8 @@ mod 骨の配置の生成errordef;
 
 pub use モデルの骨格def::モデルの骨格;
 pub use モデルの骨格の生成errordef::モデルの骨格の生成Error;
-pub(crate) use 姿勢を当てた骨def::姿勢を当てた骨;
 pub use 姿勢を当てたモデルの骨格def::姿勢を当てたモデルの骨格;
+pub(crate) use 姿勢を当てた骨def::姿勢を当てた骨;
 pub use 試しの姿勢def::試しの姿勢;
 pub use 骨def::骨;
 pub use 骨の識別子def::骨の識別子;

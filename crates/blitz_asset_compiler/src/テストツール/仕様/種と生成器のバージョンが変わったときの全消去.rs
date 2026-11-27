@@ -25,7 +25,12 @@ impl 見出しの見本 {
     };
 
     fn to見出し(&self) -> 生成台帳の見出し {
-        生成台帳の見出し::from読み取った値(self.種, 生成器のバージョン::new(self.版), 内容ハッシュ::fromバイト列(self.実行ファイル.as_bytes()), 内容ハッシュ::fromバイト列(self.焼き方.as_bytes()))
+        生成台帳の見出し::from読み取った値(
+            self.種,
+            生成器のバージョン::new(self.版),
+            内容ハッシュ::fromバイト列(self.実行ファイル.as_bytes()),
+            内容ハッシュ::fromバイト列(self.焼き方.as_bytes()),
+        )
     }
 }
 
