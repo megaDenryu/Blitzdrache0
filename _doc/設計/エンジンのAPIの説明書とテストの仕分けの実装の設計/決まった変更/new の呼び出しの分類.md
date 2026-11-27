@@ -142,9 +142,9 @@
 |---|---|---|---|
 | `blitz_chunk_editing_view/src/ギズモ/ギズモのつかみdef.rs:74` | メートル | `位置` | その場で非有限になりうる計算: 変数での割り算 |
 | `blitz_chunk_editing_view/src/建物と散布/建物と散布のパネルdef/建物と散布のパネルの木.rs:72` | メートル | `値` | 利用者がUIへ入力した値 |
-| `blitz_chunk_editing_view/src/材質の筆の設定def.rs:125` | メートル | `値.round()` | 利用者がUIへ入力した値 |
-| `blitz_chunk_editing_view/src/筆の設定def/筆の設定の変更の定義.rs:26` | メートル | `値` | 利用者がUIへ入力した値 |
-| `blitz_chunk_editing_view/src/筆の設定def/筆の設定の変更の定義.rs:32` | メートル | `値` | 利用者がUIへ入力した値 |
+| `blitz_chunk_editing_view/src/材質のブラシの設定def.rs:125` | メートル | `値.round()` | 利用者がUIへ入力した値 |
+| `blitz_chunk_editing_view/src/ブラシの設定def/ブラシの設定の変更の定義.rs:26` | メートル | `値` | 利用者がUIへ入力した値 |
+| `blitz_chunk_editing_view/src/ブラシの設定def/ブラシの設定の変更の定義.rs:32` | メートル | `値` | 利用者がUIへ入力した値 |
 | `blitz_chunk_editing_view/src/見下ろし図の編集/等高線の編集def/等高線の項目の木.rs:26` | メートル | `値` | 利用者がUIへ入力した値 |
 | `blitz_chunk_editing_view/src/見下ろし図の編集/等高線の編集def/等高線の項目の木.rs:49` | メートル | `値` | 利用者がUIへ入力した値 |
 | `blitz_chunk_editing_view/src/見下ろし図の編集/等高線の編集def/等高線の項目の木.rs:52` | メートル | `値` | 利用者がUIへ入力した値 |
