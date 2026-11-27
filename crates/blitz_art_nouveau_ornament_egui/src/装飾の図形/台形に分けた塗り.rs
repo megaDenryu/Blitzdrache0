@@ -84,10 +84,8 @@ fn calc塗る台形List(区間の中の辺List: &[水平でない辺], 区間: �
         if 前の巻き数 == 0 && 巻き数 != 0 {
             let 前の台形につながるか = 台形List.last().is_some_and(|前の台形| 前の台形.右の辺().calc横の位置(区間.calc真ん中()) == 辺.calc横の位置(区間.calc真ん中()));
             左の辺 = Some(if 前の台形につながるか { 台形List.pop().map_or(辺, |前の台形| *前の台形.左の辺()) } else { 辺 });
-        } else if 前の巻き数 != 0 && 巻き数 == 0 {
-            if let Some(左) = 左の辺.take() {
-                台形List.push(塗る台形::from左右の辺と高さの区間(左, 辺, 区間));
-            }
+        } else if 前の巻き数 != 0 && 巻き数 == 0 && let Some(左) = 左の辺.take() {
+            台形List.push(塗る台形::from左右の辺と高さの区間(左, 辺, 区間));
         }
     }
     台形List
