@@ -31,8 +31,8 @@ impl 前に出す返事の通信の形 {
     }
 
     /// 改行を含まない1行の内容から読む。保存の形のバージョンを先に確かめ、読み書きするバージョンと違えば残りを読まない。
-    pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 前に出す返事のreadError> {
-        blitz_form_version_json::try_parse_jsonバイト列(通信の取り決め::読み書きするバージョン, 内容)
+    pub(super) fn try_from_jsonバイト列(jsonバイト列: &[u8]) -> Result<Self, 前に出す返事のreadError> {
+        blitz_form_version_json::try_parse_jsonバイト列(通信の取り決め::読み書きするバージョン, jsonバイト列)
     }
 
     pub(super) fn 返事(&self) -> 前に出す返事の種類 {

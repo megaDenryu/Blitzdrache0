@@ -37,14 +37,14 @@ impl 一覧のファイル {
 
     fn try_read行(パス: &絶対ファイルパス) -> Result<登録したプロジェクトList, 一覧のreadError> {
         match パス.try_読む() {
-            Ok(内容) => 一覧の保存の形::try_from内容(&内容)?.try_into行(),
+            Ok(内容) => 一覧の保存の形::try_from_jsonバイト列(&内容)?.try_into行(),
             Err(理由) if 理由.kind() == std::io::ErrorKind::NotFound => Ok(登録したプロジェクトList::default()),
             Err(理由) => Err(理由.into()),
         }
     }
 
     pub(super) fn try_write(&self, 行: &登録したプロジェクトList) -> Result<書き戻した結果, 一覧のwriteError> {
-        let 内容 = 一覧の保存の形::try_from行(行)?.try_to内容()?;
+        let 内容 = 一覧の保存の形::try_from行(行)?.try_to_jsonバイト列()?;
         Ok(self.ファイル.try_write(&内容)?)
     }
 }

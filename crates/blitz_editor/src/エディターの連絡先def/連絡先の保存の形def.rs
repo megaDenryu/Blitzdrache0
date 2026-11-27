@@ -25,8 +25,8 @@ pub(super) struct 連絡先の保存の形 {
 
 impl 連絡先の保存の形 {
     /// 保存した内容から読む。保存の形のバージョンを先に確かめ、読み書きするバージョンと違えば残りを読まない。
-    pub(super) fn try_from内容(内容: &[u8]) -> Result<Self, 連絡先のreadError> {
-        blitz_form_version_json::try_parse_jsonバイト列(読み書きするバージョン, 内容)
+    pub(super) fn try_from_jsonバイト列(jsonバイト列: &[u8]) -> Result<Self, 連絡先のreadError> {
+        blitz_form_version_json::try_parse_jsonバイト列(読み書きするバージョン, jsonバイト列)
     }
 
     pub(super) fn try_into連絡先(self) -> Result<エディターの連絡先, 連絡先のreadError> {
@@ -45,7 +45,7 @@ impl 連絡先の保存の形 {
         }
     }
 
-    pub(super) fn try_to内容(&self) -> serde_json::Result<Vec<u8>> {
+    pub(super) fn try_to_jsonバイト列(&self) -> serde_json::Result<Vec<u8>> {
         blitz_form_version_json::try_to_jsonバイト列(読み書きするバージョン, self, JSONの書き方::整形)
     }
 }
