@@ -13,14 +13,14 @@ pub(crate) struct 重みの画像の画素列 {
 
 impl 重みの画像の画素列 {
     /// 重みを、焼きが作る重みの画像と同じ並びの画素列へ写し直し、写した画素列を貸す。レンダラーの重みの画像の書き換えへ渡す。
-    pub(crate) fn try_地表材質の重みから写し直す(&mut self, 重み: &地表材質の重み) -> Result<&[u8], 地形のベイクError> {
+    pub(crate) fn try_地表材質の重みを画素列へ書き込む(&mut self, 重み: &地表材質の重み) -> Result<&[u8], 地形のベイクError> {
         let 一辺 = 重み.寸法().一辺の格子点の数();
         let 諸元 = 地表材質の重み格子諸元::try_new(u32::from(一辺))?;
         let 一辺 = usize::from(一辺);
         self.画素列.clear();
         for 標本添字z in 諸元.iterテクスチャの行順の標本添字z() {
             let 行の先頭 = usize::try_from(標本添字z).ok().and_then(|z| z.checked_mul(一辺));
-            let Some(行) = 行の先頭.and_then(|先頭| 重み.重みの並び().get(先頭..先頭 + 一辺)) else {
+            let Some(行) = 行の先頭.and_then(|先頭| 重み.重みlist().get(先頭..先頭 + 一辺)) else {
                 panic!("地表材質の重みは一辺の格子点の数の2乗の重みを持つという不変条件が破られた: 行{標本添字z}");
             };
             for 層の重み in 行 {
