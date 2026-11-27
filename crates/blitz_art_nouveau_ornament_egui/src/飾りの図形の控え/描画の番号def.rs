@@ -13,8 +13,8 @@ impl M不変Data for 描画の番号 {}
 impl MValueObject for 描画の番号 {}
 
 impl 描画の番号 {
-    /// 最初の描画の番号。
-    pub fn 最初() -> Self {
+    /// 最初の描画の番号を作る。
+    pub fn new() -> Self {
         Self { 値: 0 }
     }
 
