@@ -8,7 +8,7 @@ pub(super) fn try_表示を作る(イベントループ: &ActiveEventLoop) -> Re
     #[cfg(windows)]
     let 属性 = crate::アプリのアイコンdef::アプリのアイコン::from実行ファイル().ウインドウの属性へ付ける(属性);
     let 表示 = UIだけを描くアプリのウインドウ::try_fromイベントループとウィンドウの属性(イベントループ, 属性)?;
-    blitz_editor_view::画面のテーマ.適用する(表示.eguiの本体());
+    blitz_editor_view::ランチャーのテーマ.適用する(表示.eguiの本体());
     if let Err(理由) = sengen_egui::日本語フォントの候補::標準で入っている候補().最初に読めたものを設定する(表示.eguiの本体()) {
         log::error!("[blitz_launcher] {理由}。表示が崩れる場合はOSへ日本語フォントを導入する");
     }
