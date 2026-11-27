@@ -17,6 +17,11 @@ impl 基準の長さ {
         Self { 値 }
     }
 
+    /// 正の有限の数か。0以下や無限大や NaN の基準の長さでは、茎の伸びる時間が有限にならない。
+    pub fn 正の有限か(&self) -> bool {
+        self.値 > 0.0 && self.値.is_finite()
+    }
+
     /// キャンバスの座標の大きさの数。JS の `基準` に当たる。
     pub const fn 値(&self) -> f64 {
         self.値
