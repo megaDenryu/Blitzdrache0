@@ -17,7 +17,7 @@ impl MValueObject for 画素の折れ線 {}
 
 impl 画素の折れ線 {
     /// 点listから作る。空のListは折れ線にならないため無い。
-    pub fn try_new(点list: Vec<シーンビューの中の画素の位置>) -> Option<Self> {
+    pub fn from点list(点list: Vec<シーンビューの中の画素の位置>) -> Option<Self> {
         (!点list.is_empty()).then_some(Self { 点list })
     }
 
