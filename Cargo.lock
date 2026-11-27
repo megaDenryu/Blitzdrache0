@@ -424,6 +424,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_art_nouveau_ornament"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_art_nouveau_ornament_egui"
+version = "0.1.0"
+dependencies = [
+ "blitz_art_nouveau_ornament",
+ "blitz_design",
+ "egui",
+]
+
+[[package]]
 name = "blitz_assembly"
 version = "0.1.0"
 dependencies = [
@@ -623,6 +640,8 @@ dependencies = [
 name = "blitz_editor_view"
 version = "0.1.0"
 dependencies = [
+ "blitz_art_nouveau_ornament",
+ "blitz_art_nouveau_ornament_egui",
  "blitz_design",
  "blitz_display",
  "blitz_editor_core",
@@ -3265,7 +3284,7 @@ checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 [[package]]
 name = "sengen_egui"
 version = "0.1.0"
-source = "git+https://github.com/megaDenryu/SengenEgui?rev=069a60ab145df29b52f8cf394f1c508a4f3139cf#069a60ab145df29b52f8cf394f1c508a4f3139cf"
+source = "git+https://github.com/megaDenryu/SengenEgui?rev=7ebd17e8b7be9ac8ea5b30179a031855346fac71#7ebd17e8b7be9ac8ea5b30179a031855346fac71"
 dependencies = [
  "egui",
  "resvg",

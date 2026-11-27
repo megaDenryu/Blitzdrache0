@@ -22,12 +22,14 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_dev_build_record` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_view` / `blitz_engine` / `blitz_engine_shared` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_game_host` / `blitz_game_rules` / `blitz_math` / `blitz_running_world` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake` / `blitz_world_execution`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。例外は試遊のための2か所だけである。読み込み器 `blitz_game_dll_loader` は、クレートの根が `#![deny(unsafe_code)]` で、`dllの操作.rs` の1つのモジュールだけが unsafe を許す。ゲームのDLLのクレート `blitz_game_rules_dll` も、根が `#![deny(unsafe_code)]` で、入口の関数1つだけが unsafe を許す。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_art_nouveau_ornament` / `blitz_art_nouveau_ornament_egui` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_dev_build_record` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_view` / `blitz_engine` / `blitz_engine_shared` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_game_host` / `blitz_game_rules` / `blitz_math` / `blitz_running_world` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake` / `blitz_world_execution`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。例外は試遊のための2か所だけである。読み込み器 `blitz_game_dll_loader` は、クレートの根が `#![deny(unsafe_code)]` で、`dllの操作.rs` の1つのモジュールだけが unsafe を許す。ゲームのDLLのクレート `blitz_game_rules_dll` も、根が `#![deny(unsafe_code)]` で、入口の関数1つだけが unsafe を許す。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
 | `crates/blitz_app` | 起動バイナリ 兼 コンポジションルート(ホスト)。ウィンドウ生成・レンダラーと資源の配線・視点とカメラの追従・1描画の工程の並び・入力の取り込み・画面へ重ねるUI・起動引数からの変換と、世界実行のクレートとゲームの規則の実装のクレートの配線 | unsafe禁止。ゲームの世界を進めるロジックは世界実行のクレートへ置き、ここには書かない |
 | `crates/blitz_appearance` | 見え方の描画入力の組み立て(裁定待ちの語)。空・大気・遠方環境・照明と露出の方式・視点の毎フレームの描画入力と、その継続状態(時刻・焼き直しの判断・視点の履歴)を作る。ゲームとエディターが共有する | unsafe禁止。blitz_engine・blitz_math・blitz_render・thiserror 以外に依存しない |
+| `crates/blitz_art_nouveau_ornament` | ミュシャ風の装飾の核(クレート名は裁定待ちの語)。エディターだけが使う。最終モックの植物の核・器官の絵・飾りの形(二重線の輪郭)を、Canvas の描き方を写した描く操作の列(経路・塗る・線を引く・変換の積み重ね・不透明度・凸の切り抜き)へ書く。幾何・版の色と色の傾き・補間と決まった種の乱数も持つ | unsafe禁止。blitz_design・thiserror 以外に依存しない(egui を知らない)。ゲームの実行ファイルの側のクレートはこのクレートに依存しない |
+| `crates/blitz_art_nouveau_ornament_egui` | ミュシャ風の装飾を egui の図形へ変えるクレート(クレート名は裁定待ちの語)。エディターだけが使う。描く操作の列から、曲線の分割・塗りの三角形分け・色の傾き・縁のなめらかさ・切り抜きを済ませた egui の図形を作り、植物の絵の控えと飾りの図形の控えを持つ。Canvas の再現の判断をこの1か所に閉じる | unsafe禁止。blitz_art_nouveau_ornament・blitz_design・egui 以外に依存しない。ゲームの実行ファイルの側のクレートはこのクレートに依存しない |
 | `crates/blitz_assembly` | 部品の接合点・カタログ・接合の計算・展開。glTFもファイルシステムも知らない純粋計算 | unsafe禁止。gltfとimageに依存しない |
 | `crates/blitz_asset_compiler` | glTFと画像を検証してアセット実行時形式へ変換する開発時層 | unsafe禁止。gltf/image型を公開APIへ露出しない |
 | `crates/blitz_file` | ファイルの読み書きの基盤。パスの宣言の基底の型(ディレクトリ名・ファイル名・拡張子・相対と絶対のパス)と宣言のマクロ `パスの木!`、アトミック書き込み(同じディレクトリの一時ファイルへ書いてから改名する書き込み)と一時ファイルの接尾辞の正本。資産のコンパイラ・editor_server・エディター基盤のコア・blitz_engine・blitz_app が使う(参照: `_doc/設計/パスの宣言.md`) | unsafe禁止。依存ゼロ |
@@ -157,7 +159,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 何か: 即時モードUIライブラリ（egui）と winit イベント統合（egui-winit）
 - メリット: 計測表示・デバッグ操作のUIを数行で作れる。Rustの開発用UIの事実上の標準
 - デメリット: 見た目・レイアウトの自由度は低い（開発用途では問題にならない）
-- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、ゲームとエディターが共有するアプリのウインドウのクレート blitz_display と、エディターの実行ファイル blitz_editor に閉じ、egui-winit を直接使うのは blitz_display だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display のアプリのウインドウが行う
+- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、ゲームとエディターが共有するアプリのウインドウのクレート blitz_display と、エディター基盤の画面 blitz_editor_view と、エンジンの共有DLL blitz_engine_shared と、ホストの部品 blitz_game_host と、ミュシャ風の装飾を egui の図形へ変える blitz_art_nouveau_ornament_egui に閉じ、egui-winit を直接使うのは blitz_display(と、依存を再公開するだけの blitz_engine_shared)だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display のアプリのウインドウが行う。blitz_art_nouveau_ornament_egui が公開の入口で egui の図形を返すのは、その使い手が egui で組むエディターの画面だけだからである
 - 再構築判定: (a)寄り。差し替え自由（開発用UIは書き捨て可能。レンダラー側のUI描画語彙は egui 非依存のため、UIライブラリを替えても blitz_render は不変）
 - 差し替えコスト: 低。blitz_display のアプリのウインドウの変換層のみ
 - egui-winit の機能: 既定の機能を外し、`clipboard` だけを有効にする。`clipboard` が無いと、egui-winit はコピーした文をアプリの中の文字列に置くだけで、OS のクリップボードへ渡さない。エディターの利用者が、お知らせ欄の失敗の文などをほかのアプリへ貼るために要る(`_doc/設計/ネイティブ版エディターの使い方.md` の「6.5 お知らせ欄」)。`clipboard` は arboard(Windows と macOS と X11 の OS のクリップボードを読み書きするライブラリ)と smithay-clipboard(Wayland 用)を推移的な依存として引き込む。arboard の画像を扱う機能(tiff などの画像の符号化)も egui-winit が有効にするため、こちらからは外せない
@@ -624,6 +626,10 @@ git-lfs-rclone-storage doctor   # 全項目が [OK] になれば導入は完了�
 - [名前の付け替えの残り 任務Cの設計](_doc/設計/名前の付け替えの残り/任務Cの設計.md) — 束「C 名前の付け替え」の任務C(塗る道具の筆をブラシへ、一筆と筆跡をストロークへ、GPU 時間の計測の焼き上げをベイクへ付け替える)の判断・付け替えた名前・単位・進み具合
 - [名前の付け替えの残り 任務A1の兵士への命令](_doc/設計/名前の付け替えの残り/任務A1の兵士への命令.md) — 大佐 A1 が任務A1 のリネーム員へ出す命令。共通の部分と、各単位の部分を持つ
 - [名前の付け替えの残り 第2回 作戦の案](_doc/設計/名前の付け替えの残り_第2回/作戦の案.md) — 名前の付け替えの残り 第2回の作戦の案
+- [ミュシャ風の装飾 作戦の案](_doc/設計/ミュシャ風の装飾/作戦の案.md) — Google ドライブで作ったミュシャ風の装飾(植物の成長のアニメーションと、二重線の枠・タブ・部品の輪郭)をネイティブのエディターへ載せる作戦の案。任務 A(装飾の核)・B(SengenEgui の描き手の API)・C(エディターへ載せる)の契約・大きさ・確認の計画を持つ。参謀長の反論と採否(`参謀長の反論.md`)を同じフォルダーに置く
+- [ミュシャ風の装飾 任務Aの設計](_doc/設計/ミュシャ風の装飾/任務Aの設計.md) — 植物の核・器官の絵・飾りの形を、egui を知らない装飾の核のクレートと、egui の図形へ変えるクレートへ移す設計。層と依存の向き・描く操作の列の契約・揺れを変形だけで足す形・単位の分け方と進み具合・C が使う入口を持つ
+- [ミュシャ風の装飾 任務Bの設計](_doc/設計/ミュシャ風の装飾/任務Bの設計.md) — SengenEgui に枠の描き手と部品の描き手を足す任務の、境目の契約・単位・命令
+- [ミュシャ風の装飾 任務Cの設計](_doc/設計/ミュシャ風の装飾/任務Cの設計.md) — 装飾の核と SengenEgui の描き手をエディターへつなぐ設計。装飾の持ち主・枠と部品の描き手・植物を置く場面・成長の時計と揺れの切り替えと再描画の要求・紙とインクのテーマ
 - [名前の付け替えの残り 第2回 任務Dの設計](_doc/設計/名前の付け替えの残り_第2回/任務Dの設計.md) — 任務D の設計。行232・428・429・430・432 の処置と付け替えた名前
 - [地形の焼き直しの一次計測](_doc/計測/地形の焼き直しの一次計測_2026-10-07.md) — ネイティブ版エディターで地面1チャンクを描画ごとに焼き直してレンダラーの描画束を差し替える費用(焼く時間・差し替える時間・描画の間隔)と、差し替えを600回続けたときのGPUの専用メモリの推移の追記専用記録
 - [地形の頂点の書き換えの計測](_doc/計測/地形の頂点の書き換えの計測_2026-10-07.md) — ネイティブ版エディターの地面を頂点を書き換える描画対象へ移した後の、焼き直しを続けたときのステージング転送の完了待ちと材質の資源表の世代の作り直しの有無と、映す時間の追記専用記録
