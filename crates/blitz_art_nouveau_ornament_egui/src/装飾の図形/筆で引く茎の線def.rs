@@ -4,6 +4,7 @@ use std::f64::consts::PI;
 
 use blitz_art_nouveau_ornament::幾何::{ずれ, 点, 角};
 use blitz_art_nouveau_ornament::植物::{線の区間, 茎の筆, 茎の線};
+use blitz_design::M不変Data;
 use egui::{Color32, Mesh};
 
 use super::eguiの座標::to_eguiの点;
@@ -13,6 +14,7 @@ use super::{画素の倍率, 色の成分};
 // 折れ線を点ごとに左右へずらした帯と、両側の縁のぼかしと、両端の丸い端を、区間の数に比例する頂点で書く(epaint の線の feathering と同じ考え)。帯は継ぎ目で頂点を共有するので、不透明でない色でも重なった所が濃くならない。
 // 区間ごとに太さが変わるので、点の半幅は、その点を挟む2つの区間の太いほうにする。区間ごとに丸い端の線を引く Canvas では、継ぎ目を太いほうの丸い端が覆うためである。
 // 輪郭までの長さと細い線の濃さの決め方は、線を引く操作の太らせ方(`線の半幅`)と同じである。
+#[derive(Debug, Clone)]
 pub(super) struct 筆で引く茎の線<'線> {
     線: &'線 茎の線,
     色: 色の成分,
@@ -20,6 +22,8 @@ pub(super) struct 筆で引く茎の線<'線> {
     区画のずれ: ずれ,
     画素の倍率: 画素の倍率,
 }
+
+impl M不変Data for 筆で引く茎の線<'_> {}
 
 // 1つの点で帯を横切る4つの頂点(左のぼかしの外・左の輪郭・右の輪郭・右のぼかしの外)の、最初の頂点の番号。
 #[derive(Clone, Copy)]
