@@ -36,7 +36,9 @@ impl 箱の操作の欄の材料 {
         let 理由の文 = 行.押せない理由.as_ref().map(ToString::to_string);
         let 押下 = 箱の操作の押下::from描いた欄と種類(self.箱, 行.種類);
         let ボタンのノード: ノード<ファイルを映すパネルの操作> = ボタン(行.種類.ボタンの文字(), 形の層の一覧のパネルの変更::箱の操作を押した(押下).intoファイルを映すパネルの操作()).有効(理由の文.is_none()).into();
-        let 欄のノードlist = 下書きの欄listの木を組む(確定前, std::slice::from_ref(&行.欄)).into_iter().map(|木| ファイルを添えた欄の操作::木をパネルの操作へ写す(self.箱.ファイル(), 木));
+        let 欄のノードlist = 下書きの欄listの木を組む(確定前, std::slice::from_ref(&行.欄))
+            .into_iter()
+            .map(|木| ファイルを添えた欄の操作::木をパネルの操作へ写す(self.箱.ファイル(), 木));
         let 理由のノードlist: Option<ノード<ファイルを映すパネルの操作>> = 理由の文.map(|文| 文字表示(文).into());
         折り返す横並び(欄のノードlist.chain(std::iter::once(ボタンのノード)).chain(理由のノードlist).collect()).into()
     }
