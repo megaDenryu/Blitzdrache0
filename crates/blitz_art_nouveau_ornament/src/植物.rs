@@ -53,6 +53,8 @@ mod 柄の先に器官を付けた茎;
 mod 根の形def;
 #[path = "植物/根の表def.rs"]
 mod 根の表def;
+#[path = "植物/線の区間def.rs"]
+mod 線の区間def;
 #[path = "植物/茎の名前def.rs"]
 mod 茎の名前def;
 #[path = "植物/茎の太さと色def.rs"]
@@ -67,8 +69,6 @@ mod 茎の筆def;
 mod 茎の線def;
 #[path = "植物/茎の配置def.rs"]
 mod 茎の配置def;
-#[path = "植物/線の区間def.rs"]
-mod 線の区間def;
 #[path = "植物/親の曲線def.rs"]
 mod 親の曲線def;
 #[path = "植物/配置した器官def.rs"]
@@ -100,9 +100,9 @@ pub use 成長の割合def::{始まりの遅れ, 成長の割合};
 pub use 描くものの姿def::描くものの姿;
 pub use 柄の先に器官を付けた茎::柄の先に器官を付けた茎を作る;
 pub use 根の形def::根の形;
+pub use 線の区間def::線の区間;
 pub use 茎の名前def::茎の名前;
 pub use 茎の姿def::茎の姿;
-pub use 線の区間def::線の区間;
 pub use 茎の定義def::茎の定義;
 pub use 茎の筆def::茎の筆;
 pub use 茎の線def::茎の線;

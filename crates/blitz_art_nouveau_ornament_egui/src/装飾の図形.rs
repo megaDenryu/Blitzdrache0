@@ -10,10 +10,10 @@
 mod eguiの座標;
 #[path = "装飾の図形/ぼかしを付けた台形def.rs"]
 mod ぼかしを付けた台形def;
-#[path = "装飾の図形/メッシュへ足す形def.rs"]
-mod メッシュへ足す形def;
 #[path = "装飾の図形/メッシュの容量def.rs"]
 mod メッシュの容量def;
+#[path = "装飾の図形/メッシュへ足す形def.rs"]
+mod メッシュへ足す形def;
 #[path = "装飾の図形/三角形の細分.rs"]
 mod 三角形の細分;
 #[path = "装飾の図形/作りかけのメッシュdef.rs"]
@@ -34,16 +34,16 @@ mod 図形の頂点def;
 mod 塗る領域def;
 #[path = "装飾の図形/平らにした部分経路def.rs"]
 mod 平らにした部分経路def;
-#[path = "装飾の図形/筆で引く茎の線def.rs"]
-mod 筆で引く茎の線def;
 #[path = "装飾の図形/画素の倍率def.rs"]
 mod 画素の倍率def;
-#[path = "装飾の図形/線形の色の区切りdef.rs"]
-mod 線形の色の区切りdef;
+#[path = "装飾の図形/筆で引く茎の線def.rs"]
+mod 筆で引く茎の線def;
 #[path = "装飾の図形/線の半幅def.rs"]
 mod 線の半幅def;
 #[path = "装飾の図形/線の太らせ方def.rs"]
 mod 線の太らせ方def;
+#[path = "装飾の図形/線形の色の区切りdef.rs"]
+mod 線形の色の区切りdef;
 #[path = "装飾の図形/色の成分def.rs"]
 mod 色の成分def;
 #[path = "装飾の図形/色の計算kinddef.rs"]
@@ -61,9 +61,9 @@ use 図形の頂点def::{三角形, 四角形, 図形の頂点};
 use 塗る領域def::塗る領域;
 use 平らにした部分経路def::平らにした部分経路;
 use 筆で引く茎の線def::筆で引く茎の線;
-use 線形の色の区切りdef::線形の色の区切り;
 use 線の半幅def::線の半幅;
 use 線の太らせ方def::線の太らせ方;
+use 線形の色の区切りdef::線形の色の区切り;
 use 色の成分def::色の成分;
 use 色の計算kinddef::{calc収める前の線形の位置, 色の計算Kind};
 

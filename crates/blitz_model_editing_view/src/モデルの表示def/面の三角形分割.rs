@@ -33,7 +33,9 @@ pub(super) fn try_toメッシュデータ(見せる位置: &見せる位置つ�
     for (面の添字, 面) in 面list.iter().enumerate() {
         角の位置list.clear();
         角の位置list.extend(面.角list().iter().map(|番号| to描画対象のローカル位置(toモデルのワールド位置(見せる位置.位置(*番号)))));
-        let 法線と接線 = 面の法線と接線::from角の位置list(&角の位置list).or_else(|| calcバインド姿勢での法線と接線(メッシュ, 面)).unwrap_or_else(面の法線と接線::画素を作らない面の向き);
+        let 法線と接線 = 面の法線と接線::from角の位置list(&角の位置list)
+            .or_else(|| calcバインド姿勢での法線と接線(メッシュ, 面))
+            .unwrap_or_else(面の法線と接線::画素を作らない面の向き);
         for 位置 in &角の位置list {
             let 角の通し番号 = 頂点list.len(); // 頂点は面の角の並び順に1つずつ積むので、積んだ数が UV の列の添字である
             let テクスチャ座標 = toテクスチャ座標(uvlist.and_then(|列| 列.get(角の通し番号)));

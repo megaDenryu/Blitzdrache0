@@ -7,7 +7,7 @@
 use blitz_art_nouveau_ornament::飾りの形::輪郭の形::ダイアログの形;
 use blitz_art_nouveau_ornament::飾りの形::飾りの見た目::画面の色;
 use egui::emath::Numeric;
-use sengen_egui::{ノード, スタイル, 余白, 余白の画素, 余白画素, 無し, 画素, 画素の組, 色};
+use sengen_egui::{スタイル, ノード, 余白, 余白の画素, 余白画素, 無し, 画素, 画素の組, 色};
 
 use super::テーマの定数::to_sengen_eguiの色;
 use crate::画面のデザイン;
