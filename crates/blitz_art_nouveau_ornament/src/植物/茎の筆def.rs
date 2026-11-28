@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::色::色;
 
-/// 茎の筆とは、茎の線を1回引くときの色と、区間の太さに足す追加の太さのことである。
+/// 茎の筆とは、茎の線を1回引くときの色と、区間の太さへ足す太さのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 茎の筆 {
     色: 色,
