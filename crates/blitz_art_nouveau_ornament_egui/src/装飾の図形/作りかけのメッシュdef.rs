@@ -1,8 +1,8 @@
 //! 作りかけのメッシュ。
 
-use egui::emath::Numeric;
-use egui::{Mesh, Pos2};
+use egui::Mesh;
 
+use super::eguiの座標::to_eguiの点;
 use super::{ぼかしを付けた台形, メッシュへ足す形, 図形の頂点, 塗る領域, 画素の倍率};
 
 // 作りかけのメッシュとは、装飾の図形を作るあいだ、描く操作の順に三角形を書き足していく egui のメッシュのことである。後に足した三角形が先の三角形の上に重なる。
@@ -68,8 +68,7 @@ impl 作りかけのメッシュ {
         let Ok(番号) = u32::try_from(self.メッシュ.vertices.len()) else {
             panic!("装飾の図形の頂点の数が u32 の範囲を超えた。egui のメッシュの番号は u32 である");
         };
-        let 点 = 頂点.点();
-        self.メッシュ.colored_vertex(Pos2::new(f32::from_f64(点.x()), f32::from_f64(点.y())), 領域.calc頂点の色(頂点));
+        self.メッシュ.colored_vertex(to_eguiの点(頂点.点()), 領域.calc頂点の色(頂点));
         番号
     }
 }
