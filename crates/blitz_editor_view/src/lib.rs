@@ -12,8 +12,6 @@
 
 #[path = "ブリッツランチャーの画面def.rs"]
 pub mod ブリッツランチャーの画面def;
-#[path = "一時の描画の計測.rs"]
-pub mod 一時の描画の計測;
 
 #[cfg(test)]
 #[path = "テストツール.rs"]
