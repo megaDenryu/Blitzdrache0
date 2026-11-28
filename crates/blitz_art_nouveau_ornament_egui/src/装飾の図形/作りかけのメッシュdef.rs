@@ -23,6 +23,7 @@ impl 作りかけのメッシュ {
                 self.切った多角形listを足す(形.水平なぼかしlist(), 領域);
             }
             メッシュへ足す形::台形に分けた形(形) => self.切った多角形listを足す(&形.calc四角形list(), 領域),
+            メッシュへ足す形::色の境目で切った多角形list(多角形list) => self.切った多角形listを足す(&多角形list, 領域),
             メッシュへ足す形::細かく分けた三角形list(三角形list) => self.切った多角形listを足す(&三角形list, 領域),
         }
     }
@@ -41,8 +42,8 @@ impl 作りかけのメッシュ {
     }
 
     // 凸の多角形の並びを、切り抜きがあれば切り抜きの凸の多角形で順に切ってから足す。
-    fn 切った多角形listを足す<const 頂点の数: usize>(&mut self, 多角形list: &[[図形の頂点; 頂点の数]], 領域: &塗る領域) {
-        for 多角形 in 多角形list {
+    fn 切った多角形listを足す<多角形の頂点list: AsRef<[図形の頂点]>>(&mut self, 多角形list: &[多角形の頂点list], 領域: &塗る領域) {
+        for 多角形 in 多角形list.iter().map(AsRef::as_ref) {
             if 領域.切る形list().is_empty() {
                 self.多角形を足す(多角形, 領域);
                 continue;
