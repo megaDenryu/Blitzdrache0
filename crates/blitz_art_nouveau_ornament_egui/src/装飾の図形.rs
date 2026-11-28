@@ -39,6 +39,8 @@ mod 色の成分def;
 mod 色の計算kinddef;
 #[path = "装飾の図形/装飾の図形def.rs"]
 mod 装飾の図形def;
+#[path = "装飾の図形/重ねている図形def.rs"]
+mod 重ねている図形def;
 
 use ぼかしを付けた台形def::ぼかしを付けた台形;
 use メッシュへ足す形def::メッシュへ足す形;
@@ -56,3 +58,4 @@ use 色の計算kinddef::色の計算Kind;
 
 pub use 画素の倍率def::画素の倍率;
 pub use 装飾の図形def::装飾の図形;
+pub use 重ねている図形def::重ねている図形;

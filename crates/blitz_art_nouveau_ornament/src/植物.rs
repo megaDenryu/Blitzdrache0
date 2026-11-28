@@ -61,6 +61,8 @@ mod 茎の太さと色def;
 mod 茎の姿def;
 #[path = "植物/茎の定義def.rs"]
 mod 茎の定義def;
+#[path = "植物/茎の線の組分けdef.rs"]
+mod 茎の線の組分けdef;
 #[path = "植物/茎の配置def.rs"]
 mod 茎の配置def;
 #[path = "植物/親の曲線def.rs"]
@@ -108,6 +110,7 @@ use 姿を集める条件def::姿を集める条件;
 use 揺れる曲線def::揺れる曲線;
 use 根の表def::根の表;
 use 茎の太さと色def::茎の太さと色;
+use 茎の線の組分けdef::茎の線の組分け;
 use 茎の配置def::茎の配置;
 use 親の曲線def::親の曲線;
 use 配置した器官def::配置した器官;
