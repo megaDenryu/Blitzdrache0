@@ -1,5 +1,9 @@
 //! 主ボタンの形の値。
 
+#[cfg(test)]
+#[path = "主ボタンの形の値def/主ボタンの形の値足場tests.rs"]
+mod 主ボタンの形の値足場tests;
+
 use blitz_design::{MValueObject, M不変Data};
 
 use super::刻み付きの範囲def::刻み付きの範囲;
