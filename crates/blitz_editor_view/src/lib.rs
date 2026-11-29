@@ -248,6 +248,7 @@ mod 欄の上に重ねたものdef;
 mod 道具の操作の表示def;
 pub use 道具の操作の表示def::道具の操作の表示;
 
+pub use blitz_art_nouveau_ornament::飾りの形::輪郭の形::{主ボタンの形の寸法, 刻み付きの範囲};
 pub use web画面def::{Web画面, Web画面の変更, Web画面の表示, Web配信の待ち受け範囲, Web配信の操作, Web配信の状態, Web配信の設定, Web配信中の情報};
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせ欄def::{お知らせ欄, お知らせ欄の持ち主};
@@ -335,7 +336,6 @@ pub use 画像を塗る位置の置き換えerrordef::画像を塗る位置の�
 pub use 画像を塗る操作def::画像を塗る操作;
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面のデザインdef::画面のデザイン;
-pub use blitz_art_nouveau_ornament::飾りの形::輪郭の形::{刻み付きの範囲, 主ボタンの形の寸法};
 pub use 画面の装飾::標準のテーマ;
 pub use 確定前の欄の変更def::確定前の欄の変更;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
