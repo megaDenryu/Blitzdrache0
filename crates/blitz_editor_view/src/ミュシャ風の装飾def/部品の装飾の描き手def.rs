@@ -14,7 +14,7 @@ use blitz_art_nouveau_ornament::飾りの形::輪郭の形::主ボタンの形�
 use blitz_art_nouveau_ornament::飾りの形::飾りの入力::{群の入力, 部品Kind, 部品の入力};
 use blitz_art_nouveau_ornament_egui::装飾の図形::装飾の図形;
 use blitz_art_nouveau_ornament_egui::飾りの図形の控え::{描画の番号, 飾りの図形の控え};
-use sengen_egui::{eguiの図形, 縦横の論理画素, 論理画素, 部品の種類, 部品の描き手, 部品を描く材料};
+use sengen_egui::{eguiの図形, 縦横の論理画素, 論理画素, 部品の描き手, 部品の種類, 部品を描く材料};
 
 use super::控えをロックする::控えをロックする;
 use super::画素の倍率にする::画素の倍率にする;
@@ -69,7 +69,9 @@ impl 部品の描き手 for 部品の装飾の描き手 {
     fn 文字周りの内余白(&self, 種類: 部品の種類<'_>, 文字の1行の高さ: 論理画素) -> Option<縦横の論理画素> {
         match 装飾の入力の種類::from部品の種類(種類) {
             装飾の入力の種類::部品(部品Kind::主ボタン) => Some(self.calc主ボタンの内余白(文字の1行の高さ)),
-            装飾の入力の種類::部品(部品Kind::丸いボタン | 部品Kind::入力欄 | 部品Kind::選択の欄 | 部品Kind::チェックの箱 | 部品Kind::折りたたみの見出し | 部品Kind::ダイアログ) | 装飾の入力の種類::群(..) => None,
+            装飾の入力の種類::部品(部品Kind::丸いボタン | 部品Kind::入力欄 | 部品Kind::選択の欄 | 部品Kind::チェックの箱 | 部品Kind::折りたたみの見出し | 部品Kind::ダイアログ) | 装飾の入力の種類::群(..) => {
+                None
+            }
         }
     }
 }

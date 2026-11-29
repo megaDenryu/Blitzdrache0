@@ -37,7 +37,7 @@ use std::time::{Duration, Instant};
 
 use blitz_art_nouveau_ornament::飾りの形::輪郭の形::主ボタンの形の寸法;
 use blitz_art_nouveau_ornament_egui::飾りの図形の控え::{描画の番号, 飾りの図形の控え};
-use sengen_egui::{枠の描き手, 論理画素, 部品の種類, 部品の描き手};
+use sengen_egui::{枠の描き手, 論理画素, 部品の描き手, 部品の種類};
 
 use crate::パネルの番号;
 use パネルごとの植物の絵の控えmapdef::パネルごとの植物の絵の控えMap;
