@@ -133,6 +133,8 @@ mod 世界の点の投影結果def;
 mod 世界の点を映せる投影def;
 #[path = "並べ方の見本def.rs"]
 mod 並べ方の見本def;
+#[path = "主ボタンの形の寸法の変更def.rs"]
+mod 主ボタンの形の寸法の変更def;
 #[path = "保存キーdef.rs"]
 mod 保存キーdef;
 #[path = "倍精度の幾何def.rs"]
@@ -301,6 +303,7 @@ pub use ブラシの輪を置く面def::ブラシの輪を置く面;
 pub use 世界の点の投影結果def::{世界の点の投影結果, 世界の点の投影結果の生成Error};
 pub use 世界の点を映せる投影def::世界の点を映せる投影;
 pub use 並べ方の見本def::並べ方の見本;
+pub use 主ボタンの形の寸法の変更def::主ボタンの形の寸法の変更;
 pub use 保存キーdef::保存キー;
 pub use 倍精度の幾何def::{倍精度の位置, 倍精度の向き, 倍精度の変位};
 pub use 再生の操作def::{再生の操作, 再生の選択肢の位置};
@@ -332,6 +335,7 @@ pub use 画像を塗る位置の置き換えerrordef::画像を塗る位置の�
 pub use 画像を塗る操作def::画像を塗る操作;
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面のデザインdef::画面のデザイン;
+pub use blitz_art_nouveau_ornament::飾りの形::輪郭の形::{刻み付きの範囲, 主ボタンの形の寸法};
 pub use 画面の装飾::標準のテーマ;
 pub use 確定前の欄の変更def::確定前の欄の変更;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
