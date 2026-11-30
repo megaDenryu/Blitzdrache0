@@ -1,4 +1,4 @@
-//! アプリの起こし方: 検収がblitz_appを起こすやり方と、その文字列を私有する型。
+//! アプリの起こし方: 検収がblitz_appとblitz_app_devを起こすやり方と、その文字列を私有する型。
 //!
 //! リリースの実行ファイルのパスを裸の公開定数で配ると、起動する側と由来を採る側が別々にその文字列を持つ。
 //! 実測ではその定数が6つのファイルへ流れており、置き場所を変える改定が6箇所の同時変更になっていた。
@@ -21,6 +21,7 @@ use crate::verify::コード健康診断の出力ルート;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum アプリの起こし方 {
     毎回cargoに構築させて起動する, // デバッグ版で足りる検収がこれを使う
+    毎回cargoに開発用の実行ファイルを構築させて起動する, // 開発用の画面を起動の時点から出す検収が、本体の代わりにblitz_app_devをデバッグ版で起こす
     毎回cargoに構築させ構築の知らせを伏せて起動する,
     毎回cargoにリリース版を構築させて起動する, // 画素を全部CPUへ運ぶ重い検収がこれを使う
     毎回cargoにリリース版を構築させ構築の知らせを伏せて起動する,
@@ -44,6 +45,7 @@ impl アプリの起こし方 {
     pub fn 表示用の表記(self) -> &'static str {
         match self {
             Self::毎回cargoに構築させて起動する => "cargo run",
+            Self::毎回cargoに開発用の実行ファイルを構築させて起動する => "cargo run -p blitz_app_dev",
             Self::毎回cargoに構築させ構築の知らせを伏せて起動する => "cargo run -q",
             Self::毎回cargoにリリース版を構築させて起動する => "cargo run --release",
             Self::毎回cargoにリリース版を構築させ構築の知らせを伏せて起動する => "cargo run --release -q",
@@ -57,6 +59,7 @@ impl アプリの起こし方 {
     fn cargoへ渡す引数(self) -> Option<&'static [&'static str]> {
         match self {
             Self::毎回cargoに構築させて起動する => Some(&["run", "-p", "blitz_app", "--"]),
+            Self::毎回cargoに開発用の実行ファイルを構築させて起動する => Some(&["run", "-p", "blitz_app_dev", "--"]),
             Self::毎回cargoに構築させ構築の知らせを伏せて起動する => Some(&["run", "-q", "-p", "blitz_app", "--"]),
             Self::毎回cargoにリリース版を構築させて起動する => Some(&["run", "--release", "-p", "blitz_app", "--"]),
             Self::毎回cargoにリリース版を構築させ構築の知らせを伏せて起動する => Some(&["run", "--release", "-q", "-p", "blitz_app", "--"]),
