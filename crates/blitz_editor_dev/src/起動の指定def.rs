@@ -1,5 +1,8 @@
 //! このモジュールは、シーンビュー4つのGPU時間を計測する起動の語を見分け、その後ろの計測フォルダーの引数を解析する。
 
+#[path = "起動の指定def/画面の自動テストの計画def.rs"]
+mod 画面の自動テストの計画def;
+
 use blitz_editor_core::ルートの生成Error;
 use thiserror::Error;
 
