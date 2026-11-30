@@ -34,7 +34,6 @@ pub(super) fn apply引数値(設定: &mut 起動設定, 引数値: &str) {
         "--report-temporal-reconstruction-injection" => 設定.読み戻し検収.時間再構成の合成入力を突き合わせるか = true,
         "--report-cluster-assignment" => 設定.読み戻し検収.クラスタ選別の割り当てを報告するか = true,
         "--dump-preceding-frame" => 設定.読み戻し検収.先行フレームも書き出すか = true,
-        "--dev-ui" => 設定.起動時シーン.開発ui初期有効 = true,
         "--debug-cascade-bands" => 設定.計測つまみ.画素診断 = blitz_render::cascade::画素診断::距離区分の可視化,
         "--debug-shadow-loss" => 設定.計測つまみ.画素診断 = blitz_render::cascade::画素診断::影可視度の診断,
         _ if super::super::時刻と天空のフラグ::apply引数値(&mut 設定.ホストの上書き.時刻と天空, 引数値) => {}

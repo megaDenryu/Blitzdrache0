@@ -4,7 +4,9 @@
 
 use std::process::ExitCode;
 
+use blitz_app::開発の道具;
+
 fn main() -> ExitCode {
     let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
-    blitz_app::起動引数のとおり実行して終了コードを返す(&引数一覧)
+    blitz_app::起動引数のとおり実行して終了コードを返す(&引数一覧, 開発の道具::default())
 }

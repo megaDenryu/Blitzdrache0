@@ -1,13 +1,11 @@
 //! `ApplicationHandler` 実装。winit所有ループ(パターンA)の受け口。参照: `_doc/設計/イベントループとフレームペーシング.md`
-//! 開発用UIの表示切替だけは触れるフィールドが`ゲームのウインドウ`に閉じるため`画面へ重ねるuiの表示切り替え`にある。
+//! メインのウインドウの出来事は、eguiが消費したかを確かめた後で、差し込まれた開発用の画面へ1回知らせる。
 //! 起動時に1回だけ走る生成と格納は`resume`にある。
 
 #[path = "handler/resume.rs"]
 mod resume;
 #[path = "handler/メインでないウインドウの出来事.rs"]
 mod メインでないウインドウの出来事;
-#[path = "handler/画面へ重ねるuiの表示切り替え.rs"]
-mod 画面へ重ねるuiの表示切り替え;
 
 use super::アプリ;
 use super::イベントループの終わり方def::イベントループの終わり方Kind;
@@ -31,7 +29,9 @@ impl ApplicationHandler for アプリ {
             return;
         }
         let egui消費済みか = self.段階.ゲームのウインドウmut().is_some_and(|ゲームのウインドウ| ゲームのウインドウ.uiがwinitイベントを消費したか(&event));
-        self.f3押下を確認する(&event);
+        if let Some(ゲームのウインドウ) = self.段階.ゲームのウインドウmut() {
+            ゲームのウインドウ.開発用の画面へウインドウの出来事を知らせる(&event);
+        }
 
         // 入力層はwinitイベントを蓄積するだけで、以降のmatchが既存の責務を続ける（カメラの操作意図への写像は`入力状態`内部で完結し、blitz_engineはwinitを知らない）。eguiが消費したイベント(ポインタ/キーボードがUI操作中)はカメラ入力へ流さない。
         if !egui消費済みか {
