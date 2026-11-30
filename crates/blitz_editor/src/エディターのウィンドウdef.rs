@@ -68,7 +68,7 @@ impl エディターのウィンドウ {
             return false;
         }
         let Self::開く前(指定, 保存先) = std::mem::replace(self, Self::閉じた(閉じたエディターの終わり方::閉じられた)) else {
-            return false;
+            unreachable!("直前の matches! で開く前であることを見たので、取り出しは開く前の選択肢である")
         };
         match エディター::try_開く(イベントループ, *指定, 保存先, 選び方.clone(), プロジェクトの名前.clone(), Instant::now()) {
             Ok(エディター) => {

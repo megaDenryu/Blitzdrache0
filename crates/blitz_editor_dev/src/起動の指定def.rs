@@ -1,4 +1,4 @@
-//! シーンビュー4つのGPU時間を計測する起動の語と、計測フォルダーの引数を読む。
+//! このモジュールは、シーンビュー4つのGPU時間を計測する起動の語を見分け、その後ろの計測フォルダーの引数を解析する。
 
 use blitz_editor_core::ルートの生成Error;
 use thiserror::Error;
@@ -11,25 +11,25 @@ pub(crate) fn 計測の語か(最初の語: Option<&str>) -> bool {
     最初の語 == Some(シーンビュー4つのGPU時間の計測の語)
 }
 
-/// 起動の指定のreadErrorとは、GPU時間の計測の引数を読めなかった理由のことである。
+/// 計測の引数のparseErrorとは、GPU時間の計測の語の後の引数を解析できなかった理由のことである。
 #[derive(Debug, Error)]
-pub(crate) enum 起動の指定のreadError {
+pub(crate) enum 計測の引数のparseError {
     #[error("{シーンビュー4つのGPU時間の計測の語} の後に、計測がファイルを新しく作るフォルダーのディレクトリが無い")]
-    計測フォルダーが無い,
+    計測フォルダーの引数が無い,
     #[error("計測フォルダーを作れない: {0}")]
     計測フォルダーを作れない(ルートの生成Error),
     #[error("計測フォルダーの後に余分な引数「{0}」を受け取った")]
     余分な引数(String),
 }
 
-pub(crate) fn try_parse計測フォルダー(mut 残り: impl Iterator<Item = String>) -> Result<計測フォルダー, 起動の指定のreadError> {
-    let フォルダー = match 残り.next().map(計測フォルダー::from起動の引数) {
-        None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定のreadError::計測フォルダーが無い),
-        Some(Err(理由)) => return Err(起動の指定のreadError::計測フォルダーを作れない(理由)),
+pub(crate) fn try_parse計測の語の後の引数(mut 計測の語の後の引数: impl Iterator<Item = String>) -> Result<計測フォルダー, 計測の引数のparseError> {
+    let フォルダー = match 計測の語の後の引数.next().map(計測フォルダー::from起動の引数) {
+        None | Some(Err(ルートの生成Error::空である)) => return Err(計測の引数のparseError::計測フォルダーの引数が無い),
+        Some(Err(理由)) => return Err(計測の引数のparseError::計測フォルダーを作れない(理由)),
         Some(Ok(フォルダー)) => フォルダー,
     };
-    match 残り.next() {
-        Some(余り) => Err(起動の指定のreadError::余分な引数(余り)),
+    match 計測の語の後の引数.next() {
+        Some(余分な引数) => Err(計測の引数のparseError::余分な引数(余分な引数)),
         None => Ok(フォルダー),
     }
 }
