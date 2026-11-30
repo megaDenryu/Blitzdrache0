@@ -19,8 +19,8 @@ mod チェックアウトのパスの宣言;
 mod テストツール;
 #[path = "ホットリロード.rs"]
 mod ホットリロード;
-#[path = "埋め込みのxpbdシェーダー.rs"]
-mod 埋め込みのxpbdシェーダー;
+#[path = "埋め込みxpbdシェーダー.rs"]
+mod 埋め込みxpbdシェーダー;
 #[path = "実行時アセットディレクトリdef.rs"]
 mod 実行時アセットディレクトリdef;
 #[path = "画面へ重ねるui.rs"]

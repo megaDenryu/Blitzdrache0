@@ -13,7 +13,7 @@ use blitz_app::開発の道具;
 use ゲームの開発用の画面def::ゲームの開発用の画面;
 
 fn main() -> ExitCode {
-    let 引数一覧: Vec<String> = std::env::args().skip(1).collect();
+    let 引数list: Vec<String> = std::env::args().skip(1).collect();
     let 道具 = 開発の道具::default().with開発用の画面(Box::new(ゲームの開発用の画面::new()));
-    blitz_app::起動引数に従って実行して終了コードを返す(&引数一覧, 道具)
+    blitz_app::起動引数に従って実行して終了コードを返す(&引数list, 道具)
 }
