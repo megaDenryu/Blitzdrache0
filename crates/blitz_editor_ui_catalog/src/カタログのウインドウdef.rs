@@ -6,16 +6,18 @@
 #[path = "カタログのウインドウdef/描いた画面の応答def.rs"]
 mod 描いた画面の応答def;
 
+use std::fmt;
 use std::time::Instant;
 
 use blitz_display::uiの描画の予定def::{UIの描画の予定, 前の描画から空ける間隔, 描画の終わり方, 次の描画の時期Result, 表示の周期};
 use blitz_display::アプリのウインドウdef::{UIだけを描くアプリのウインドウ, UI入力の扱い};
 use blitz_editor_view::画面のデザイン;
 use blitz_render::{UI描画データ, 描画結果, 読み戻し画像, 読み戻し結果};
+use sengen_egui::{日本語フォントが見つからない, 日本語フォントの候補};
 use winit::{event::WindowEvent, event_loop::ActiveEventLoop, window::WindowId};
 
 use self::描いた画面の応答def::描いた画面の応答;
-use crate::ウインドウの求める大きさdef::ウインドウの求める大きさ;
+use crate::ウインドウに求める大きさdef::ウインドウに求める大きさ;
 use crate::カタログerrordef::カタログError;
 use crate::カタログの画面def::カタログの画面;
 
@@ -23,12 +25,12 @@ pub(crate) struct カタログのウインドウ {
     表示: UIだけを描くアプリのウインドウ,
     uiの描画の予定: UIの描画の予定,
     当てたデザイン: 画面のデザイン, // egui の本体へテーマを当てているデザイン
-    求めた大きさ: ウインドウの求める大きさ,
+    求めた大きさ: ウインドウに求める大きさ,
 }
 
 impl カタログのウインドウ {
     pub(crate) fn try_fromイベントループと最初のデザインと求める大きさ(
-        イベントループ: &ActiveEventLoop, 最初のデザイン: 画面のデザイン, 求めた大きさ: ウインドウの求める大きさ
+        イベントループ: &ActiveEventLoop, 最初のデザイン: 画面のデザイン, 求めた大きさ: ウインドウに求める大きさ
     ) -> Result<Self, カタログError> {
         let 表示 = crate::カタログ用の表示を作る::try_表示を作る(イベントループ, 最初のデザイン, 求めた大きさ)?;
         let 間隔 = 前の描画から空ける間隔::from表示の周期(表示の周期::fromウィンドウのモニタ(表示.メインのウインドウ()));
@@ -48,8 +50,9 @@ impl カタログのウインドウ {
         self.uiの描画の予定.on描画を求められた();
     }
 
-    pub(crate) fn 出来事を渡す(&mut self, 出来事: &WindowEvent, 今: Instant) {
-        let 応答 = self.表示.uiへウインドウの出来事を渡す(出来事, UI入力の扱い::渡す);
+    /// ウインドウの出来事を受ける。入力を egui へ渡すかは受け手の描き方が決める(書き出しのあいだは、ポインタが乗った見た目を絵に入れないため渡さない)。
+    pub(crate) fn 出来事を渡す(&mut self, 出来事: &WindowEvent, 入力の扱い: UI入力の扱い, 今: Instant) {
+        let 応答 = self.表示.uiへウインドウの出来事を渡す(出来事, 入力の扱い);
         if matches!(出来事, WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. }) {
             self.表示.提示寸法の変更を通知する();
             self.uiの描画の予定.on寸法か倍率が変わった();
@@ -85,9 +88,21 @@ impl カタログのウインドウ {
         イベントループ.set_control_flow(時期.toイベントループの流れ());
     }
 
-    /// 求めた大きさと、実際の内側の大きさと拡大率と egui が使った領域を、絵の名前を添えて標準出力へ出す。
-    pub(crate) fn print求めた大きさと実際の大きさ(&self, 絵の名前: &impl std::fmt::Display) {
-        self.求めた大きさ.print実際の大きさと並べて(絵の名前, self.表示.メインのウインドウ(), self.表示.eguiの本体());
+    /// 求めた大きさと、実際の内側の大きさと拡大率と egui が使った領域を、絵の名前を添えて1行ずつ標準出力へ出す。大佐が頁の分け方を決める材料である。
+    /// egui が使った領域は、パネルとウインドウが使った領域であり、スクロールの中で隠れた表の中身の大きさは含まない。
+    pub(crate) fn print求めた大きさと実際の大きさ(&self, 絵の名前: &impl fmt::Display) {
+        let ウインドウ = self.表示.メインのウインドウ();
+        let 内側 = ウインドウ.inner_size();
+        let 使った領域 = self.表示.eguiの本体().used_rect();
+        println!("[ui-catalog] {絵の名前}: 求めたウインドウの内側の大きさ(論理画素) {}", self.求めた大きさ);
+        println!("[ui-catalog] {絵の名前}: 実際の内側の大きさ(物理画素) {}x{}", 内側.width, 内側.height);
+        println!("[ui-catalog] {絵の名前}: 拡大率 {}", ウインドウ.scale_factor());
+        println!("[ui-catalog] {絵の名前}: egui が使った領域(論理画素) {}x{}(左上 {},{})", 使った領域.width(), 使った領域.height(), 使った領域.min.x, 使った領域.min.y);
+    }
+
+    /// OS に標準で入っている日本語フォントのうち、最初に読めたものを egui へ足す。足したフォントは次のフレームから効く。
+    pub(crate) fn try_日本語フォントを設定する(&self) -> Result<(), 日本語フォントが見つからない> {
+        日本語フォントの候補::標準で入っている候補().最初に読めたものを設定する(self.表示.eguiの本体())
     }
 
     // テーマを画面のデザインへ合わせ、描画を始めたことを予定へ知らせて、画面を描いて描画データにする。描いて提示する描画と、読み戻す描画の共通の前半である。
