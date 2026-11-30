@@ -33,17 +33,17 @@ impl 前のフレームの記録 {
 
 // 同じ種類の部品の記録が2つ以上あるマスでは、見出しに種類ごとの番号(呼ばれた順、1から)を付け、どの部品の行かを見分けられるようにする。値が同じ部品は1つの記録にまとまるので、番号は値の違う記録の順である。
 fn 描き手を呼んだときの注記の行list(記録list: &[描き手が呼ばれた部品の記録]) -> Vec<String> {
-    let mut 種類ごとの数Map: BTreeMap<記録した種類, usize> = BTreeMap::new();
+    let mut 種類ごとの数: BTreeMap<記録した種類, usize> = BTreeMap::new();
     for 記録 in 記録list {
-        *種類ごとの数Map.entry(記録.種類()).or_default() += 1;
+        *種類ごとの数.entry(記録.種類()).or_default() += 1;
     }
-    let 種類の行 = format!("描き手が呼ばれた種類: {}", 種類ごとの数Map.keys().map(|種類| 種類.名前()).collect::<Vec<_>>().join("・"));
-    let mut 種類ごとの番号Map: BTreeMap<記録した種類, usize> = BTreeMap::new();
+    let 種類の行 = format!("描き手が呼ばれた種類: {}", 種類ごとの数.keys().map(|種類| 種類.名前()).collect::<Vec<_>>().join("・"));
+    let mut 種類ごとの番号: BTreeMap<記録した種類, usize> = BTreeMap::new();
     let mut 行list = vec![種類の行];
     for 記録 in 記録list {
-        let 番号 = 種類ごとの番号Map.entry(記録.種類()).or_default();
+        let 番号 = 種類ごとの番号.entry(記録.種類()).or_default();
         *番号 += 1;
-        let 見出し = if 種類ごとの数Map.get(&記録.種類()).copied().unwrap_or_default() > 1 { format!("{}{}", 記録.種類().名前(), 番号) } else { 記録.種類().名前().to_owned() };
+        let 見出し = if 種類ごとの数.get(&記録.種類()).copied().unwrap_or_default() > 1 { format!("{}{}", 記録.種類().名前(), 番号) } else { 記録.種類().名前().to_owned() };
         行list.extend(記録.計測の注記の行list(&見出し));
     }
     行list
