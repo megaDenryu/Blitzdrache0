@@ -1,10 +1,10 @@
 use winit::event_loop::EventLoopProxy;
 
+use crate::ウインドウのある起動def::ウインドウのある起動;
 use crate::エディターのイベントループへ送る出来事def::エディターのイベントループへ送る出来事;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::プロジェクトの使い始めresultdef::プロジェクトの使い始めResult;
 use crate::画面なしの起動def::画面なしの起動の指定;
-use crate::ウインドウのある起動def::ウインドウのある起動;
 
 // エディターの受け手にはランチャーの指定を渡せないよう、実行する直前に絞る。
 pub(crate) enum エディターの実行指定 {

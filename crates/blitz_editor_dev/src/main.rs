@@ -7,12 +7,12 @@ mod シーンビュー4つのgpu時間の計測def;
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
-#[path = "起動の指定def.rs"]
-mod 起動の指定def;
 #[path = "描く回数def.rs"]
 mod 描く回数def;
 #[path = "画面の自動テストdef.rs"]
 mod 画面の自動テストdef;
+#[path = "起動の指定def.rs"]
+mod 起動の指定def;
 
 use std::fmt::Display;
 use std::process::ExitCode;

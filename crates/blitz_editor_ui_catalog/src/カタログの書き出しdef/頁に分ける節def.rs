@@ -22,7 +22,13 @@ impl MValueObject for 頁に分ける節 {}
 impl 頁に分ける節 {
     /// カタログの表の全部の節を、表の上から並べる順に作る。
     pub(super) fn 全部の節list() -> VecDeque<Self> {
-        並べる行::節list().iter().map(|節| Self { 見出し: 節.見出し(), 行list: 節.行list().to_vec() }).collect()
+        並べる行::節list()
+            .iter()
+            .map(|節| Self {
+                見出し: 節.見出し(),
+                行list: 節.行list().to_vec(),
+            })
+            .collect()
     }
 
     /// 節の見出し。
@@ -39,7 +45,11 @@ impl 頁に分ける節 {
     pub(super) fn try_区画を切り出す(&self, 区画: &表の区画) -> Result<表の頁, 区画の切り出しError> {
         match (見本の状態::全部.get(区画.列の範囲().clone()), self.行list.get(区画.行の範囲().clone())) {
             (Some(列list), Some(行list)) => Ok(表の頁::from節の見出しと列と行(self.見出し, 列list.to_vec(), 行list.to_vec())),
-            (None, _) | (_, None) => Err(区画の切り出しError { 節の見出し: self.見出し, 区画: 区画.clone(), 行の数: self.行list.len() }),
+            (None, _) | (_, None) => Err(区画の切り出しError {
+                節の見出し: self.見出し,
+                区画: 区画.clone(),
+                行の数: self.行list.len(),
+            }),
         }
     }
 }

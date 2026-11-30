@@ -21,7 +21,10 @@ impl MValueObject for 表の区画 {}
 impl 表の区画 {
     /// 節の、全部の状態の列と全部の行の区画。
     pub(super) fn from頁に分ける節(節: &頁に分ける節) -> Self {
-        Self { 列: 0..見本の状態::全部.len(), 行: 0..節.行の数() }
+        Self {
+            列: 0..見本の状態::全部.len(),
+            行: 0..節.行の数(),
+        }
     }
 
     /// 全部の状態の列の中の、この区画の列の位置の範囲。
@@ -36,23 +39,35 @@ impl 表の区画 {
 
     /// 最後の列を除いた区画。列が1つなら除けないので None を返す。
     pub(super) fn 最後の列を除いた区画(&self) -> Option<Self> {
-        (self.列.len() > 1).then(|| Self { 列: self.列.start..self.列.end.saturating_sub(1), 行: self.行.clone() })
+        (self.列.len() > 1).then(|| Self {
+            列: self.列.start..self.列.end.saturating_sub(1),
+            行: self.行.clone(),
+        })
     }
 
     /// 最後の行を除いた区画。行が1つなら除けないので None を返す。
     pub(super) fn 最後の行を除いた区画(&self) -> Option<Self> {
-        (self.行.len() > 1).then(|| Self { 列: self.列.clone(), 行: self.行.start..self.行.end.saturating_sub(1) })
+        (self.行.len() > 1).then(|| Self {
+            列: self.列.clone(),
+            行: self.行.start..self.行.end.saturating_sub(1),
+        })
     }
 
     /// この区画から、左上を合わせて頁にした区画を除いた残りのうち、頁の右(頁と同じ行の、頁より後ろの列)の区画。残りが無ければ None を返す。
     pub(super) fn 右の残りの区画(&self, 頁にした区画: &Self) -> Option<Self> {
-        let 残り = Self { 列: 頁にした区画.列.end..self.列.end, 行: 頁にした区画.行.clone() };
+        let 残り = Self {
+            列: 頁にした区画.列.end..self.列.end,
+            行: 頁にした区画.行.clone(),
+        };
         (!残り.列.is_empty()).then_some(残り)
     }
 
     /// この区画から、左上を合わせて頁にした区画を除いた残りのうち、頁の下(頁より後ろの行の、この区画の全部の列)の区画。残りが無ければ None を返す。
     pub(super) fn 下の残りの区画(&self, 頁にした区画: &Self) -> Option<Self> {
-        let 残り = Self { 列: self.列.clone(), 行: 頁にした区画.行.end..self.行.end };
+        let 残り = Self {
+            列: self.列.clone(),
+            行: 頁にした区画.行.end..self.行.end,
+        };
         (!残り.行.is_empty()).then_some(残り)
     }
 }

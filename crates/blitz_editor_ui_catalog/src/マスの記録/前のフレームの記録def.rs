@@ -43,7 +43,11 @@ fn 描き手を呼んだときの注記の行list(記録list: &[描き手が呼�
     for 記録 in 記録list {
         let 番号 = 種類ごとの番号.entry(記録.種類()).or_default();
         *番号 += 1;
-        let 見出し = if 種類ごとの数.get(&記録.種類()).copied().unwrap_or_default() > 1 { format!("{}{}", 記録.種類().名前(), 番号) } else { 記録.種類().名前().to_owned() };
+        let 見出し = if 種類ごとの数.get(&記録.種類()).copied().unwrap_or_default() > 1 {
+            format!("{}{}", 記録.種類().名前(), 番号)
+        } else {
+            記録.種類().名前().to_owned()
+        };
         行list.extend(記録.計測の注記の行list(&見出し));
     }
     行list

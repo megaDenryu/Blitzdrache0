@@ -269,7 +269,23 @@ pub(super) const 白リスト: [(&str, &[&str]); 54] = [
             "winit", // メインのウインドウの出来事のF3キーを読む
         ],
     ), // 開発用の実行ファイル。本体の入口へ開発用の画面を差し込んで起動する
-    ("blitz_editor_dev", &["blitz_chunk_editing_core", "blitz_chunk_editing_view", "blitz_design", "blitz_display", "blitz_editor", "blitz_editor_core", "blitz_editor_view", "blitz_engine", "blitz_log", "blitz_math", "blitz_render", "thiserror"]),
+    (
+        "blitz_editor_dev",
+        &[
+            "blitz_chunk_editing_core",
+            "blitz_chunk_editing_view",
+            "blitz_design",
+            "blitz_display",
+            "blitz_editor",
+            "blitz_editor_core",
+            "blitz_editor_view",
+            "blitz_engine",
+            "blitz_log",
+            "blitz_math",
+            "blitz_render",
+            "thiserror",
+        ],
+    ),
     (
         "blitz_editor_view",
         &[

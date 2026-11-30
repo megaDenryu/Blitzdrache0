@@ -28,10 +28,10 @@ mod アイコンのリソースの番号の定義;
 #[cfg(windows)]
 #[path = "アプリのアイコンdef.rs"]
 mod アプリのアイコンdef;
-#[path = "ウインドウのある起動def.rs"]
-mod ウインドウのある起動def;
 #[path = "イベントループの受け手def.rs"]
 mod イベントループの受け手def;
+#[path = "ウインドウのある起動def.rs"]
+mod ウインドウのある起動def;
 #[path = "エディターdef.rs"]
 mod エディターdef;
 #[path = "エディターのイベントループへ送る出来事def.rs"]

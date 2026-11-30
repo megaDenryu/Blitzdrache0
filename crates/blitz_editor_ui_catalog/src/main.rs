@@ -10,6 +10,8 @@
 //! 参照: `_doc/設計/UIのカタログの実装の設計.md`、`_doc/設計/画面に描く物の作り.md` の6節。
 #![forbid(unsafe_code)]
 
+#[path = "ウインドウに求める大きさdef.rs"]
+mod ウインドウに求める大きさdef;
 #[path = "カタログerrordef.rs"]
 mod カタログerrordef;
 #[path = "カタログのウインドウdef.rs"]
@@ -18,6 +20,8 @@ mod カタログのウインドウdef;
 mod カタログの受け手def;
 #[path = "カタログの操作def.rs"]
 mod カタログの操作def;
+#[path = "カタログの書き出しdef.rs"]
+mod カタログの書き出しdef;
 #[path = "カタログの状態def.rs"]
 mod カタログの状態def;
 #[path = "カタログの画面def.rs"]
@@ -26,10 +30,6 @@ mod カタログの画面def;
 mod カタログの画面の応答def;
 #[path = "カタログを動かす.rs"]
 mod カタログを動かす;
-#[path = "ウインドウに求める大きさdef.rs"]
-mod ウインドウに求める大きさdef;
-#[path = "カタログの書き出しdef.rs"]
-mod カタログの書き出しdef;
 #[path = "カタログ用の表示を作る.rs"]
 mod カタログ用の表示を作る;
 #[path = "マスの記録.rs"]

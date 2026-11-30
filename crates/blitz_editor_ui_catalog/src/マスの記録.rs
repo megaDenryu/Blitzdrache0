@@ -19,13 +19,13 @@ mod 文字の計測値def;
 mod 文字の計測結果def;
 #[path = "マスの記録/注記の揃え直しdef.rs"]
 mod 注記の揃え直しdef;
-#[path = "マスの記録/部品の文字の色.rs"]
-mod 部品の文字の色;
 #[path = "マスの記録/記録した種類def.rs"]
 mod 記録した種類def;
 #[path = "マスの記録/記録を添えた描き手の組def.rs"]
 mod 記録を添えた描き手の組def;
+#[path = "マスの記録/部品の文字の色.rs"]
+mod 部品の文字の色;
 
 pub(crate) use 描き手の呼ばれ方の記録def::描き手の呼ばれ方の記録;
-pub(crate) use 記録を添えた描き手の組def::記録を添えた描き手の組;
 pub(crate) use 注記の揃え直しdef::注記の揃え直し;
+pub(crate) use 記録を添えた描き手の組def::記録を添えた描き手の組;

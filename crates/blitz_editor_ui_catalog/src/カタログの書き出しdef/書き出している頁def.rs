@@ -41,7 +41,13 @@ impl 書き出している頁 {
     pub(super) fn try_from最初の頁を見せる状態(状態: &mut カタログの状態) -> Result<Option<Self>, カタログの書き出しError> {
         let mut 残りの節list = 頁に分ける節::全部の節list();
         let Some(最初の節) = 残りの節list.pop_front() else { return Ok(None) };
-        let mut 頁 = Self { デザイン: 最初のデザイン, 残りの節list, 頁分け: 節の頁分け::from頁に分ける節(最初の節), 頁の番号: 1, 絵: 描いている絵::new() };
+        let mut 頁 = Self {
+            デザイン: 最初のデザイン,
+            残りの節list,
+            頁分け: 節の頁分け::from頁に分ける節(最初の節),
+            頁の番号: 1,
+            絵: 描いている絵::new(),
+        };
         頁.try_候補を描き始める(状態)?;
         Ok(Some(頁))
     }
@@ -69,7 +75,11 @@ impl 書き出している頁 {
     /// はみ出した頁の候補から、最後の行か列を1つ除いて描き始める。1行1列でも収まらなければ、途中で見切れた絵を書き出さないよう失敗を返す。
     pub(super) fn try_候補から1行か1列を除く(&mut self, 向き: はみ出した向き, 状態: &mut カタログの状態) -> Result<(), カタログの書き出しError> {
         if self.頁分け.候補から1行か1列を除く(向き).is_none() {
-            return Err(カタログの書き出しError::頁に収まらない { 絵: self.名前(), 頁: Box::new(self.try_候補の頁()?), 向き });
+            return Err(カタログの書き出しError::頁に収まらない {
+                絵: self.名前(),
+                頁: Box::new(self.try_候補の頁()?),
+                向き,
+            });
         }
         self.try_候補を描き始める(状態)
     }
@@ -98,7 +108,9 @@ impl 書き出している頁 {
                 self.頁の番号 = 1;
                 return 頁を書いた後の続き::次の頁を描く;
             }
-            let Some(デザイン) = 次のデザイン(self.デザイン) else { return 頁を書いた後の続き::全部の頁を書いた };
+            let Some(デザイン) = 次のデザイン(self.デザイン) else {
+                return 頁を書いた後の続き::全部の頁を書いた;
+            };
             self.デザイン = デザイン;
             self.残りの節list = 頁に分ける節::全部の節list();
         }

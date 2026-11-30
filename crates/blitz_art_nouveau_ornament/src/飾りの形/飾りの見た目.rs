@@ -26,4 +26,3 @@ pub use 枠を書く::枠を書く;
 pub use 群を書く::群を書く;
 pub use 部品の配色def::calc部品の塗りの色;
 pub use 部品を書く::部品を書く;
-
