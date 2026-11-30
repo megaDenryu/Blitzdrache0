@@ -1,5 +1,5 @@
 //! 容器の行: SengenEgui の `容器` の選択肢1つにつき1つの行。
-//! 選択肢から行への対応は `_` の腕を持たない `match` で書く。SengenEgui の `容器` へ選択肢が足されると、この `match` が網羅せず、コンパイルが落ちて行の足し忘れを止める。
+//! 選択肢から行への対応は `_` の分岐を持たない `match` で書く。SengenEgui の `容器` へ選択肢が足されると、この `match` が網羅せず、コンパイルが落ちて行の足し忘れを止める。
 
 use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::容器;
