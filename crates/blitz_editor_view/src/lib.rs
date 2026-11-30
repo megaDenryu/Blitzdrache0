@@ -171,6 +171,10 @@ mod 画面から求めた操作def;
 mod 画面のデザインdef;
 #[path = "画面の装飾.rs"]
 mod 画面の装飾;
+#[path = "画面の描き手の組def.rs"]
+mod 画面の描き手の組def;
+#[path = "画面の見た目def.rs"]
+mod 画面の見た目def;
 #[path = "画面の見た目の設定def.rs"]
 mod 画面の見た目の設定def;
 #[path = "確定前の欄の変更def.rs"]
@@ -294,6 +298,8 @@ pub use 画像を塗る操作def::画像を塗る操作;
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面のデザインdef::画面のデザイン;
 pub use 画面の装飾::標準のテーマ;
+pub use 画面の描き手の組def::画面の描き手の組;
+pub use 画面の見た目def::画面の見た目;
 pub use 画面の見た目の設定def::画面の見た目の設定;
 pub use 確定前の欄の変更def::確定前の欄の変更;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
