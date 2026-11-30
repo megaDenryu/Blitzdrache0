@@ -12,7 +12,7 @@ use winit::window::{Window, WindowAttributes};
 /// 開いたビューポートとは、メインでないビューポートの OS のウインドウと、egui の入力の状態と、ウインドウの位置と大きさの情報と、直前の描画で文字を打っていたかの組のことである。出来事と描画のたびに書き換えるため、設計解釈マーカーを付けない。
 pub(in crate::アプリのウインドウdef) struct 開いたビューポート {
     ウインドウ: Arc<Window>,
-    winit統合: egui_winit::State,
+    egui_winitの状態: egui_winit::State,
     情報: egui::ViewportInfo,
     文字を打っているか: bool, // 直前の描画で、このウインドウの入力欄が文字を受け付けていたか
 }
@@ -35,7 +35,7 @@ impl 開いたビューポート {
     // 作ったばかりの OS のウインドウから作る。位置と大きさの情報は、作った直後の値で埋める。メインでないビューポートはどれもメインのウインドウの中身を組む関数が開くため、親はメインのウインドウである。
     fn new(本体: &egui::Context, 識別子: egui::ViewportId, ウインドウ: Arc<Window>) -> Self {
         let 倍率 = egui_winit::pixels_per_point(本体, &ウインドウ);
-        let winit統合 = egui_winit::State::new(本体.clone(), 識別子, ウインドウ.as_ref(), Some(倍率), ウインドウ.theme(), None);
+        let egui_winitの状態 = egui_winit::State::new(本体.clone(), 識別子, ウインドウ.as_ref(), Some(倍率), ウインドウ.theme(), None);
         let mut 情報 = egui::ViewportInfo {
             parent: Some(egui::ViewportId::ROOT),
             ..Default::default()
@@ -43,7 +43,7 @@ impl 開いたビューポート {
         egui_winit::update_viewport_info(&mut 情報, 本体, &ウインドウ, true);
         Self {
             ウインドウ,
-            winit統合,
+            egui_winitの状態,
             情報,
             文字を打っているか: false,
         }
@@ -67,7 +67,7 @@ impl 開いたビューポート {
 
     /// このウインドウが最後に受けた修飾キーの変化から決まる、今押している修飾キー。
     pub(in crate::アプリのウインドウdef) fn 修飾キー(&self) -> egui::Modifiers {
-        self.winit統合.egui_input().modifiers
+        self.egui_winitの状態.egui_input().modifiers
     }
 
     /// このウインドウへ来た OS の出来事を egui の入力へ書き留め、egui が再描画を求めたかを返す。閉じるボタンと Alt+F4 は、閉じる要求として次の実行の入力に入れる。
@@ -76,7 +76,7 @@ impl 開いたビューポート {
             self.情報.events.push(egui::ViewportEvent::Close);
             return true;
         }
-        self.winit統合.on_window_event(&self.ウインドウ, 出来事).repaint
+        self.egui_winitの状態.on_window_event(&self.ウインドウ, 出来事).repaint
     }
 
     /// egui がこのウインドウへ求めた命令(積み重ねた設定の変化から出た題名・最小の大きさや、中身を組む関数が送った位置・最大化など)を、このウインドウへ当てる。スクリーンショットと切り取り・コピー・貼り付けの求めは、egui-winit が当てずに返す求めであり、受け取る先が無いため捨てる。
@@ -95,13 +95,13 @@ impl 開いたビューポート {
     /// 書き留めた入力を取り出し、閉じる要求を届けたものとして消す。全部のビューポートの情報は、呼び出し側が後で入れる。
     pub(in crate::アプリのウインドウdef) fn take_eguiの入力(&mut self) -> egui::RawInput {
         self.情報.events.clear();
-        self.winit統合.take_egui_input(&self.ウインドウ)
+        self.egui_winitの状態.take_egui_input(&self.ウインドウ)
     }
 
     /// 即時のビューポートの実行が出した OS への出力をこのウインドウへ反映し、入力欄が文字を受け付けていたかを書き留める。
     pub(in crate::アプリのウインドウdef) fn osへの出力を反映する(&mut self, 出力: egui::PlatformOutput) {
         self.文字を打っているか = 出力.ime.is_some();
-        self.winit統合.handle_platform_output(&self.ウインドウ, 出力);
+        self.egui_winitの状態.handle_platform_output(&self.ウインドウ, 出力);
     }
 }
 
