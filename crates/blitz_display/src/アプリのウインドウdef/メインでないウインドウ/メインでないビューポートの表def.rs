@@ -59,7 +59,9 @@ impl メインでないビューポートの表 {
     }
 
     /// メインのウインドウの位置と大きさの情報を書き留め、メインのウインドウの入力へ入れる全部のビューポートの情報を返す。
-    pub(in crate::アプリのウインドウdef) fn メインのビューポート情報を更新して全ビューポート情報を返す(&mut self, メインのビューポート情報: egui::ViewportInfo) -> egui::ViewportIdMap<egui::ViewportInfo> {
+    pub(in crate::アプリのウインドウdef) fn メインのビューポート情報を更新して全ビューポート情報を返す(
+        &mut self, メインのビューポート情報: egui::ViewportInfo
+    ) -> egui::ViewportIdMap<egui::ViewportInfo> {
         self.メインのビューポート情報 = メインのビューポート情報;
         self.全部の情報()
     }

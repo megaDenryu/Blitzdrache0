@@ -14,10 +14,10 @@ use std::sync::Arc;
 
 use egui::epaint::{ClippedShape, Mesh, Shape, TessellationOptions};
 
+use super::図形listの描画データへの変換;
 use super::変換済み使い回すメッシュの保持def::変換済み使い回すメッシュの保持;
 use super::描画用のテクスチャ識別子def::描画用のテクスチャ識別子;
 use super::点あたり画素数;
-use super::図形listの描画データへの変換;
 
 /// 使い回すUIメッシュとして取り出す既製のメッシュの頂点の数の下限。頂点数がこれより少ない既製のメッシュ(egui の画像の四角形など)は、描画のたびにコピーしても費用が小さく、取り出すと描く命令が増えるだけなので egui に連結させる。
 /// 装飾の図形(部品の枠・パネル枠・植物)は1つが数千から数万の頂点を持ち、この下限を大きく超える。
@@ -86,7 +86,10 @@ impl<'a> 描く順のメッシュ組み立て器<'a> {
         }
         let 変換済み = self.変換済みの保持.変換済みのメッシュを用意する(&メッシュ, self.倍率);
         if !変換済み.インデックスが頂点配列の範囲内か() {
-            self.テッセレーション待ちの図形list.push(ClippedShape { clip_rect: 切り抜き, shape: Shape::Mesh(メッシュ) });
+            self.テッセレーション待ちの図形list.push(ClippedShape {
+                clip_rect: 切り抜き,
+                shape: Shape::Mesh(メッシュ),
+            });
             return;
         }
         if 変換済み.使い回すメッシュ().インデックス一覧().is_empty() {

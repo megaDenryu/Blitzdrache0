@@ -33,10 +33,7 @@ pub(crate) struct 使い回すUIメッシュのGPU転送 {
 impl 使い回すUIメッシュのGPU転送 {
     pub(super) fn new(元のバッファ: vk::Buffer, 元の開始位置: vk::DeviceSize, 送り先: vk::Buffer, バイト数: vk::DeviceSize) -> Self {
         Self {
-            元のバッファ,
-            元の開始位置,
-            送り先,
-            バイト数,
+            元のバッファ, 元の開始位置, 送り先, バイト数
         }
     }
 

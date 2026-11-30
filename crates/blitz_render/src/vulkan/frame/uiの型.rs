@@ -12,7 +12,7 @@ pub(crate) struct UI描画入力 {
     pub(crate) layout: vk::PipelineLayout,
     pub(crate) このフレームのバッファの束縛: Option<UIメッシュのバッファの束縛>, // どの項目もGPUメモリに配置済みのメッシュを読むフレームは`None`である
     pub(crate) 項目一覧: Vec<UI描画項目>,
-    pub(crate) 部分転送: Vec<UIテクスチャの部分転送>, // UIの描画パスより前に写すテクスチャの部分の書き換え。書き換えないフレームは空である
+    pub(crate) 部分転送: Vec<UIテクスチャの部分転送>,                       // UIの描画パスより前に写すテクスチャの部分の書き換え。書き換えないフレームは空である
     pub(crate) 使い回すメッシュのgpu転送: Vec<使い回すUIメッシュのGPU転送>, // UIの描画パスより前に、このフレームからGPUメモリに配置する使い回すUIメッシュをコピーする転送。配置しないフレームは空である
 }
 
