@@ -16,7 +16,7 @@ mod 開発用の画面def;
 #[path = "画面へ重ねるui/開発用の画面の材料def.rs"]
 mod 開発用の画面の材料def;
 
-pub(crate) use 画面へ重ねる内容def::{画面へ重ねる内容, 重ねる開発用の画面};
+pub(crate) use 画面へ重ねる内容def::{借りた開発用の画面と材料, 画面へ重ねる内容};
 pub use 表示設定def::表示設定;
 pub use 表示設定の操作def::表示設定の操作;
 pub use 開発用の画面def::開発用の画面;
@@ -43,10 +43,10 @@ impl 画面へ重ねるUI {
         if self.開発用の画面.as_deref().is_some_and(|画面| 画面.重ねるか()) { UI入力の扱い::渡す } else { UI入力の扱い::渡さない }
     }
 
-    // メインのウインドウの出来事を、eguiが消費したかに関わらず開発用の画面へ知らせる。
-    pub(crate) fn onメインのウインドウの出来事(&mut self, 出来事: &WindowEvent) {
+    // メインのウィンドウのイベントを、eguiが消費したかに関わらず開発用の画面へ知らせる。
+    pub(crate) fn onメインのウィンドウのイベント(&mut self, イベント: &WindowEvent) {
         if let Some(画面) = &mut self.開発用の画面 {
-            画面.onメインのウインドウの出来事(出来事);
+            画面.onメインのウィンドウのイベント(イベント);
         }
     }
 
@@ -57,8 +57,8 @@ impl 画面へ重ねるUI {
         }
     }
 
-    // このフレームに重ねる開発用の画面を借りる。差し込まれていないときと、重ねないときは無い。
-    pub(crate) fn 重ねる開発用の画面を借りる(&mut self) -> Option<&mut dyn 開発用の画面> {
+    // このフレームに重ねる開発用の画面を、書き換えのために貸す。差し込まれていないときと、重ねないときは無い。
+    pub(crate) fn 重ねる開発用の画面mut(&mut self) -> Option<&mut dyn 開発用の画面> {
         match &mut self.開発用の画面 {
             Some(画面) if 画面.重ねるか() => Some(&mut **画面),
             _ => None,

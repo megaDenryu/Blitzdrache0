@@ -13,19 +13,19 @@ use super::編集中の表示設定def::編集中の表示設定;
 // UIの語彙であるため露出倍率の型(`blitz_appearance`)に置かず、スライダーを置くここが持つ。
 const 露出のスライダーの範囲: RangeInclusive<f32> = 0.25..=4.0;
 
-pub(super) fn render開発パネル(ctx: &egui::Context, 材料: &開発用の画面の材料, フレーム時間ms: f64, 設定: &mut 編集中の表示設定) {
+pub(super) fn render開発パネル(ctx: &egui::Context, 材料: &開発用の画面の材料, フレーム時間ms: f64, 編集中の表示設定: &mut 編集中の表示設定) {
     egui::Window::new("Blitzdrache0 dev").resizable(false).show(ctx, |ui| {
         // フレーム間隔はFIFO提示のvsync待ちを含むため、60Hz環境では約16.7msが基準になるが、OS合成や提示期限超過で倍周期になり得る。
         // GPUの実仕事量はパス別GPU時間の合計で読む(判断50・67: 両者を分離して診断する)。
         ui.label(format!("frame interval: {フレーム時間ms:.3} ms (vsync待ち込み。60Hzなら約16.7msが正常)"));
         let gpu合計: f64 = 材料.パス別gpu時間list().iter().map(|&(_, 分布)| 分布.平均ミリ秒()).sum();
         ui.label(format!("GPU合計: {gpu合計:.4} ms"));
-        ui.label(format!("validation issues: {}", 材料.検証件数()));
+        ui.label(format!("validation issues: {}", 材料.検証層の指摘件数()));
         ui.separator();
-        露出のスライダーを置く(ui, 設定.露出mut());
+        露出のスライダーを置く(ui, 編集中の表示設定.露出mut());
         // アニメーションクリップ2本のブレンド係数(判断45)。スキン無しシーンでは効果を持たない。
         let ブレンドの範囲 = アニメーションのブレンド係数::スライダーの範囲();
-        ui.add(egui::Slider::new(設定.ブレンドmut().スライダーへ貸す(), ブレンドの範囲).text("blend"));
+        ui.add(egui::Slider::new(編集中の表示設定.ブレンドmut().スライダーへ貸す(), ブレンドの範囲).text("blend"));
         ui.separator();
         ui.label("GPU time per pass (moving average):");
         if 材料.パス別gpu時間list().is_empty() {
