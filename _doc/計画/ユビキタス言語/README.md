@@ -85,4 +85,4 @@ Gemini が裁定待ちの語の名前や定義を直したときは、同じ回�
   - 確定した語: `開発基盤/裁定待ちの語の一覧の生成/確定した語.md`
   - 確定した語: `開発基盤/設計の検証/確定した語.md`
   - 確定した語: `開発基盤/開発思想/確定した語.md`
-  - 裁定待ちの語: `開発基盤/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_chunk_editing_core・blitz_design・blitz_design_verification・blitz_dev_build_record・blitz_editor・blitz_engine・blitz_file・blitz_game_dll_loader・xtask・文書)
+  - 裁定待ちの語: `開発基盤/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_chunk_editing_core・blitz_design・blitz_design_verification・blitz_dev_build_record・blitz_editor・blitz_editor_dev・blitz_engine・blitz_file・blitz_game_dll_loader・blitz_log・blitz_render・xtask・文書)
