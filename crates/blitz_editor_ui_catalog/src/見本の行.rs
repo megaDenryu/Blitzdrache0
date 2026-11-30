@@ -28,4 +28,3 @@ pub(crate) use 容器の行def::{容器の行, 容器の部品の行を判定す
 pub(crate) use 表示の行def::{表示の行, 表示の部品の行を判定する};
 pub(crate) use 見本の固定の仕方def::見本の固定の仕方;
 pub(crate) use 見本の状態def::見本の状態;
-pub(crate) use 見本の識別子def::見本の識別子;
