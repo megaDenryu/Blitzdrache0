@@ -18,6 +18,8 @@ pub mod 幾何;
 pub mod 描く操作の列;
 #[path = "植物.rs"]
 pub mod 植物;
+#[path = "測り.rs"]
+pub mod 測り;
 #[path = "色.rs"]
 pub mod 色;
 #[path = "補間と乱数.rs"]

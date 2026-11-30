@@ -34,21 +34,21 @@ pub(super) use 開いたビューポートdef::開いたビューポート;
 #[derive(Default)]
 pub(in crate::アプリのウインドウdef) struct メインでないビューポートの表 {
     ビューポート: egui::ViewportIdMap<メインでないビューポート>,
-    メインの情報: egui::ViewportInfo,
+    メインのビューポート情報: egui::ViewportInfo,
     描いたもの: この描画で描いたもの,
-    題名の後ろに続ける文字列: String, // 呼び出し側が決める。egui から受けた題名の後ろへ付けて OS のウインドウへ当てる。決めなければ空
+    題名の末尾に付ける文字列: String, // 呼び出し側が決める。egui から受けた題名の後ろへ付けて OS のウインドウへ当てる。決めなければ空
 }
 
 impl メインでないビューポートの表 {
     /// メインでないウインドウの OS の題名の、egui から受けた題名の後ろに付ける文字列を決める。決めた後に受ける設定から付き、OS のウインドウを作るときと、題名が替わったときに当たる。
-    pub(in crate::アプリのウインドウdef) fn set題名の後ろに続ける文字列(&mut self, 題名の後ろに続ける文字列: String) {
-        self.題名の後ろに続ける文字列 = 題名の後ろに続ける文字列;
+    pub(in crate::アプリのウインドウdef) fn set題名の末尾に付ける文字列(&mut self, 題名の末尾に付ける文字列: String) {
+        self.題名の末尾に付ける文字列 = 題名の末尾に付ける文字列;
     }
 
-    // egui から受けた題名の後ろに、決めた題名の後ろに続ける文字列を付ける。毎回同じ文字列を付けるため、積み重ねた設定と比べて題名が違うのは、egui の題名が替わったときだけである。題名を持たない設定は、そのまま使う。
-    fn 設定の題名の後ろに続ける文字列を付ける(&self, mut 設定: egui::ViewportBuilder) -> egui::ViewportBuilder {
+    // egui から受けた題名の末尾に、決めた文字列を付ける。毎回同じ文字列を付けるため、積み重ねた設定と比べて題名が違うのは、egui の題名が替わったときだけである。題名を持たない設定は、そのまま使う。
+    fn 設定の題名へ末尾の文字列を付ける(&self, mut 設定: egui::ViewportBuilder) -> egui::ViewportBuilder {
         if let Some(題名) = 設定.title.as_mut() {
-            題名.push_str(&self.題名の後ろに続ける文字列);
+            題名.push_str(&self.題名の末尾に付ける文字列);
         }
         設定
     }
@@ -59,21 +59,23 @@ impl メインでないビューポートの表 {
     }
 
     /// メインのウインドウの位置と大きさの情報を書き留め、メインのウインドウの入力へ入れる全部のビューポートの情報を返す。
-    pub(in crate::アプリのウインドウdef) fn メインの情報を受けて全部の情報を返す(&mut self, メインの情報: egui::ViewportInfo) -> egui::ViewportIdMap<egui::ViewportInfo> {
-        self.メインの情報 = メインの情報;
+    pub(in crate::アプリのウインドウdef) fn メインのビューポート情報を更新して全ビューポート情報を返す(
+        &mut self, メインのビューポート情報: egui::ViewportInfo
+    ) -> egui::ViewportIdMap<egui::ViewportInfo> {
+        self.メインのビューポート情報 = メインのビューポート情報;
         self.全部の情報()
     }
 
     fn 全部の情報(&self) -> egui::ViewportIdMap<egui::ViewportInfo> {
         let mut 全部: egui::ViewportIdMap<egui::ViewportInfo> = self.ビューポート.iter().map(|(識別子, ビューポート)| (*識別子, ビューポート.情報())).collect();
-        全部.insert(egui::ViewportId::ROOT, self.メインの情報.clone());
+        全部.insert(egui::ViewportId::ROOT, self.メインのビューポート情報.clone());
         全部
     }
 
     /// 描く役が呼び出されたビューポートの設定を積み重ね、描いたものへ足し、その実行の入力を返す。OS のウインドウが無ければ、作る要求として設定を残し、位置と大きさを持たない入力を返す。
     pub(super) fn 入れ子の実行の入力を作る(&mut self, 本体: &egui::Context, 識別子: egui::ViewportIdPair, 設定: egui::ViewportBuilder) -> egui::RawInput {
         self.描いたもの.描いた(識別子.this);
-        let 設定 = self.設定の題名の後ろに続ける文字列を付ける(設定);
+        let 設定 = self.設定の題名へ末尾の文字列を付ける(設定);
         match self.ビューポート.get_mut(&識別子.this) {
             Some(ビューポート) => ビューポート.設定を積み重ねて情報を合わせる(本体, 設定),
             None => {

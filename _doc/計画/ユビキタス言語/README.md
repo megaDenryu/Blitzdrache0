@@ -79,10 +79,10 @@ Gemini が裁定待ちの語の名前や定義を直したときは、同じ回�
   - 確定した語: `エディター/ネイティブ版エディターのパネルへ渡す内容と操作/確定した語.md`
   - 確定した語: `エディター/ネイティブ版エディターの地形の表示/確定した語.md`
   - 確定した語: `エディター/ネイティブ版エディターの筆と画面の自動テスト/確定した語.md`
-  - 裁定待ちの語: `エディター/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_chunk_editing_core・blitz_chunk_editing_view・blitz_editor・blitz_editor_core・blitz_editor_draw_bundle・blitz_editor_ui_catalog・blitz_editor_view・blitz_editor_web_core・blitz_form_version_json・blitz_scene_conversion・blitz_spec_editing_core・blitz_spec_editing_web・blitz_story_editing_core・blitz_story_editing_web・blitz_timeline・editor_server・editor_web・xtask・文書)
+  - 裁定待ちの語: `エディター/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_chunk_editing_core・blitz_chunk_editing_view・blitz_editor・blitz_editor_core・blitz_editor_dev・blitz_editor_draw_bundle・blitz_editor_ui_catalog・blitz_editor_view・blitz_editor_web_core・blitz_form_version_json・blitz_scene_conversion・blitz_spec_editing_core・blitz_spec_editing_web・blitz_story_editing_core・blitz_story_editing_web・blitz_timeline・editor_server・editor_web・xtask・文書)
 - `開発基盤/`
   - 確定した語: `開発基盤/パスの宣言/確定した語.md`
   - 確定した語: `開発基盤/裁定待ちの語の一覧の生成/確定した語.md`
   - 確定した語: `開発基盤/設計の検証/確定した語.md`
   - 確定した語: `開発基盤/開発思想/確定した語.md`
-  - 裁定待ちの語: `開発基盤/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_chunk_editing_core・blitz_design・blitz_design_verification・blitz_dev_build_record・blitz_editor・blitz_engine・blitz_file・blitz_game_dll_loader・xtask・文書)
+  - 裁定待ちの語: `開発基盤/裁定待ちの語/` の下のクレートごとのフォルダ(blitz_app・blitz_chunk_editing_core・blitz_design・blitz_design_verification・blitz_dev_build_record・blitz_editor・blitz_editor_dev・blitz_engine・blitz_file・blitz_game_dll_loader・blitz_log・blitz_render・xtask・文書)

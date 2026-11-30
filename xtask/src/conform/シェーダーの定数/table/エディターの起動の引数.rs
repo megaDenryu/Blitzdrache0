@@ -1,19 +1,19 @@
 //! エディターの起動の引数の語と標準出力の行の語の、読む側と渡す側の対応。触れるのは画面の自動テストとシーンビュー4つのGPU時間の計測と画面なしの起動を選ぶ引数の語と、画面なしの起動が出す配信のURLの行の前置きと、仕様編集の道具の種類の名前と拡張子と、物語編集の道具の種類の名前と拡張子と、Web の編集ファイルの自動保存を使う引数の語と、自動保存のファイルの拡張子と、Web の画面フォルダーの名前である。
 //! Web の画面フォルダーの名前は、エディターが実行ファイルの隣から画面を読む名前と、`cargo xtask editor-browser` とインストーラーの組み立てがビルド結果を写す名前であり、片方だけを改めると、エディターが画面を見つけられず案内のページを返す。
-//! エディターが起動の引数から読む語と、`cargo xtask editor-smoke`・`cargo xtask editor-four-views-gpu-time`・`cargo xtask editor-web-check` がエディターへ渡す語と、エディターが出す行を `cargo xtask editor-web-check` が読む前置きは、xtask がエディターのクレートへ依存しないために別々の宣言になる。
-//! 片方だけを改めると、その起動をエディターが「知らない起動の引数」として拒み、検収が必ず落ちる。ここが機械的に見る。
+//! エディターと開発用の実行ファイルが起動の引数から読む語と、`cargo xtask editor-smoke`・`cargo xtask editor-four-views-gpu-time`・`cargo xtask editor-web-check` がそれらへ渡す語と、エディターが出す行を `cargo xtask editor-web-check` が読む前置きは、xtask がそれらのクレートへ依存しないために別々の宣言になる。画面の自動テストの語とシーンビュー4つのGPU時間の計測の語は、開発用の実行ファイル `crates/blitz_editor_dev` が持つ。
+//! 片方だけを改めると、その起動を受け手が「知らない起動の引数」として拒み、検収が必ず落ちる。ここが機械的に見る。
 
 use super::定数の組;
 
 pub(super) const 定数一覧: [定数の組; 11] = [
     定数の組 {
-        正本パス: "crates/blitz_editor/src/起動の指定def.rs",
+        正本パス: "crates/blitz_editor_dev/src/起動の指定def.rs",
         正本の前置き: "const 画面の自動テストの語: &str = ",
         コピーのパス: "xtask/src/エディターの画面の自動テスト.rs",
         コピーの前置き: "const 画面の自動テストの引数: &str = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_editor/src/起動の指定def.rs",
+        正本パス: "crates/blitz_editor_dev/src/起動の指定def.rs",
         正本の前置き: "const シーンビュー4つのGPU時間の計測の語: &str = ",
         コピーのパス: "xtask/src/エディターのシーンビュー4つのgpu時間の計測.rs",
         コピーの前置き: "const シーンビュー4つのGPU時間の計測の引数: &str = ",

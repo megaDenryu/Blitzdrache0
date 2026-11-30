@@ -20,7 +20,7 @@ pub(super) const 一覧: [寄せられない文字列; 3] = [
     },
     寄せられない文字列 {
         文字列: "アイコンのリソースの番号の定義.rs",
-        現れてよい場所一覧: &["crates/blitz_editor/build.rs", "crates/blitz_editor/src/main.rs"],
+        現れてよい場所一覧: &["crates/blitz_editor/build.rs", "crates/blitz_editor/src/lib.rs"],
         寄せられない理由: ビルドスクリプトと本体で共有する定義,
     },
 ];

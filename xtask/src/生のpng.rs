@@ -12,7 +12,7 @@ use blitz_file::{拡張子, 絶対ファイルパス};
 pub use error::目視用の絵への変換Error;
 
 const 寸法の拡張子: 拡張子 = 拡張子::new("size");
-const 生の画素の拡張子: 拡張子 = 拡張子::new("raw");
+pub(crate) const 生の画素の拡張子: 拡張子 = 拡張子::new("raw");
 const 絵の拡張子: 拡張子 = 拡張子::new("png");
 
 /// 基準名のファイルに拡張子を足した寸法と生の画素の対を読み、同じ基準名の PNG を書く。
