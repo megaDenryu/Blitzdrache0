@@ -11,12 +11,12 @@ mod 印の区域の画素の内訳def;
 
 use std::ops::{Range, RangeInclusive};
 
+use blitz_editor::起動の入口::シーンビューの背景の色;
 use blitz_editor_view::シーンビューの番号;
 use blitz_render::{シーンを描く矩形, 提示画像の中の物理画素の位置};
 
 use super::シーンビュー4つの観測結果def::シーンビュー4つの自動テストError;
 use super::フレームの観測def::{読み戻した提示画像の観測, 開いているシーンビューの様子List};
-use crate::シーンビューの集まりdef::シーンビューの背景の色;
 use 印の区域の画素の内訳def::印の区域の画素の内訳;
 
 /// 背景の色との差として許す成分ごとの差。背景の色を線形へ戻して書き、仕上げで符号化し直すときの丸めの差を許すためである。
