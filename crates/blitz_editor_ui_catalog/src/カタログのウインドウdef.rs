@@ -3,8 +3,8 @@
 
 use std::time::Instant;
 
-use blitz_display::アプリのウインドウdef::{UIだけを描くアプリのウインドウ, UI入力の扱い};
 use blitz_display::uiの描画の予定def::{UIの描画の予定, 前の描画から空ける間隔, 描画の終わり方, 次の描画の時期Result, 表示の周期};
+use blitz_display::アプリのウインドウdef::{UIだけを描くアプリのウインドウ, UI入力の扱い};
 use blitz_editor_view::画面のデザイン;
 use winit::{event::WindowEvent, event_loop::ActiveEventLoop, window::WindowId};
 

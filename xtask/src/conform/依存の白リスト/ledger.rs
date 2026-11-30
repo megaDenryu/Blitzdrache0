@@ -260,10 +260,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 53] = [
     (
         "blitz_app_dev",
         &[
-            "blitz_app",            // 本体。開発用の画面を差し込む入口と、その材料の型を使う。本体はこのクレートを知らない
-            "blitz_appearance",     // 露出倍率。露出スライダーが動かす
-            "blitz_game",           // 移動状態と遮蔽の判定。移動とカメラの計器の面が並べる
-            "blitz_running_world",  // アニメーションのブレンド係数。ブレンドのスライダーが動かす
+            "blitz_app",             // 本体。開発用の画面を差し込む入口と、その材料の型を使う。本体はこのクレートを知らない
+            "blitz_appearance",      // 露出倍率。露出スライダーが動かす
+            "blitz_game",            // 移動状態と遮蔽の判定。移動とカメラの計器の面が並べる
+            "blitz_running_world",   // アニメーションのブレンド係数。ブレンドのスライダーが動かす
             "blitz_world_execution", // 移動とカメラの計器の型。開発用の画面が値を並べる
             "egui",
             "winit", // メインのウインドウの出来事のF3キーを読む
@@ -294,7 +294,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 53] = [
             "blitz_display",
             "blitz_editor_view", // ミュシャ風の装飾の描き手と、画面のデザインと、パネルの並べ方を、エディターの画面と同じ型から得る
             "blitz_render",      // 描画の失敗の型を名指すためだけに使う
-            "egui",             // 画面の描画の署名が受ける egui の本体の型だけに使う
+            "egui",              // 画面の描画の署名が受ける egui の本体の型だけに使う
             "sengen_egui",
             "thiserror",
             "winit",

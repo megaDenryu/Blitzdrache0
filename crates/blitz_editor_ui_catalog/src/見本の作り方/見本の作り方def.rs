@@ -8,13 +8,13 @@ use blitz_editor_view::パネルの番号;
 use sengen_egui::{ノード, 枠の描き手, 縦横の論理画素};
 
 use super::マスの見本resultdef::マスの見本Result;
-use super::容器の見本;
 use super::入力の見本;
+use super::容器の見本;
 use super::表示の見本;
 use crate::カタログの画面の応答def::カタログの画面の応答;
 use crate::マスの記録::描き手の組;
 use crate::見本のダイアログdef::見本のダイアログ;
-use crate::見本の行::{並べる行, 見本の固定の仕方, マスの鍵};
+use crate::見本の行::{マスの鍵, 並べる行, 見本の固定の仕方};
 
 /// 見本の作り方とは、行1つの見本を、状態ごとにどう作るかの区別のことである。見本を組む関数は、マスの鍵から、部品の識別子が重ならない見本を作る。
 #[derive(Clone, Copy)]

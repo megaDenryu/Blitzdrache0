@@ -11,7 +11,9 @@ pub(super) struct フレーム時間計測 {
 
 impl フレーム時間計測 {
     pub(super) fn new() -> Self {
-        Self { 直前時刻: Instant::now(), 移動平均ms: 0.0 }
+        Self {
+            直前時刻: Instant::now(), 移動平均ms: 0.0
+        }
     }
 
     /// 前回呼び出しからの経過時間を移動平均へ反映する。

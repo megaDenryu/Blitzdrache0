@@ -11,20 +11,20 @@
 
 #[path = "カタログerrordef.rs"]
 mod カタログerrordef;
-#[path = "カタログを動かす.rs"]
-mod カタログを動かす;
 #[path = "カタログのウインドウdef.rs"]
 mod カタログのウインドウdef;
 #[path = "カタログの受け手def.rs"]
 mod カタログの受け手def;
 #[path = "カタログの操作def.rs"]
 mod カタログの操作def;
+#[path = "カタログの状態def.rs"]
+mod カタログの状態def;
 #[path = "カタログの画面def.rs"]
 mod カタログの画面def;
 #[path = "カタログの画面の応答def.rs"]
 mod カタログの画面の応答def;
-#[path = "カタログの状態def.rs"]
-mod カタログの状態def;
+#[path = "カタログを動かす.rs"]
+mod カタログを動かす;
 #[path = "カタログ用の表示を作る.rs"]
 mod カタログ用の表示を作る;
 #[path = "マスの記録.rs"]

@@ -6,8 +6,8 @@ use std::time::Instant;
 
 use blitz_editor_view::{ミュシャ風の装飾, 画面のデザイン, 画面の見た目の設定};
 
-use crate::カタログの画面def::カタログの画面;
 use crate::カタログの操作def::カタログの操作;
+use crate::カタログの画面def::カタログの画面;
 use crate::マスの記録::描き手の呼ばれ方の記録;
 use crate::見本のダイアログdef::見本のダイアログ;
 

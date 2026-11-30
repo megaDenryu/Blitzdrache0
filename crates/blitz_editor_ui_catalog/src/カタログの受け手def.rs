@@ -9,8 +9,8 @@ use winit::event_loop::ActiveEventLoop;
 
 use crate::カタログerrordef::カタログError;
 use crate::カタログのウインドウdef::カタログのウインドウ;
-use crate::カタログの状態def::カタログの状態;
 use crate::カタログの操作def::カタログの操作;
+use crate::カタログの状態def::カタログの状態;
 
 pub(crate) struct カタログの受け手 {
     状態: カタログの状態,

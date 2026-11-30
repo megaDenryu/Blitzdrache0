@@ -19,7 +19,9 @@ pub struct 開発用の画面の材料 {
 impl M不変Data for 開発用の画面の材料 {}
 
 impl 開発用の画面の材料 {
-    pub(crate) fn from計測と計器と表示設定(パス別gpu時間list: Vec<(&'static str, パス時間の分布)>, 検証層の指摘件数: u64, 移動とカメラの計器: Option<移動とカメラの計器>, 表示設定: 表示設定) -> Self {
+    pub(crate) fn from計測と計器と表示設定(
+        パス別gpu時間list: Vec<(&'static str, パス時間の分布)>, 検証層の指摘件数: u64, 移動とカメラの計器: Option<移動とカメラの計器>, 表示設定: 表示設定
+    ) -> Self {
         Self {
             パス別gpu時間list,
             検証層の指摘件数,

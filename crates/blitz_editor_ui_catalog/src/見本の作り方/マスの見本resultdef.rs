@@ -28,18 +28,30 @@ impl MResult for マスの見本Result {}
 impl マスの見本Result {
     /// 組んだ見本の枝が、行が指す SengenEgui の部品の枝と一致するときだけ、マスに置く見本にする。一致しないときは食い違いにする。
     pub(crate) fn from行と見本の枝(行: 並べる行, 見本: ノード<カタログの画面の応答>) -> Self {
-        if ノードの枝の行(&見本) == Some(行) { Self::置く見本(Box::new(見本)) } else { Self::枝と行が食い違う }
+        if ノードの枝の行(&見本) == Some(行) {
+            Self::置く見本(Box::new(見本))
+        } else {
+            Self::枝と行が食い違う
+        }
     }
 
     /// マスに置く見本を、押せない範囲(有効を偽にした縦積み)の中へ入れる。置く見本でない結果は、そのまま返す。
     #[must_use]
     pub(crate) fn with使えない範囲(self) -> Self {
-        if let Self::置く見本(見本) = self { Self::置く見本(Box::new(縦積み(子![*見本]).有効(false).into())) } else { self }
+        if let Self::置く見本(見本) = self {
+            Self::置く見本(Box::new(縦積み(子![*見本]).有効(false).into()))
+        } else {
+            self
+        }
     }
 
     /// マスに置く見本を、大きさを決めた領域の中へ入れる。置く見本でない結果は、そのまま返す。見本の枝を行と照らした後に包むため、包む前の枝で照らせる。
     #[must_use]
     pub(crate) fn with大きさを決めた領域(self, 寸法: 縦横の論理画素) -> Self {
-        if let Self::置く見本(見本) = self { Self::置く見本(Box::new(大きさを決めた領域(寸法, vec![*見本]).into())) } else { self }
+        if let Self::置く見本(見本) = self {
+            Self::置く見本(Box::new(大きさを決めた領域(寸法, vec![*見本]).into()))
+        } else {
+            self
+        }
     }
 }
