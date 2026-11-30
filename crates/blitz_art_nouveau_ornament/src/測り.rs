@@ -11,6 +11,7 @@ mod 文字を収める境界def;
 #[path = "測り/点と線の距離.rs"]
 mod 点と線の距離;
 
-pub use 下限つきの測りdef::下限つきの測り;
-pub use 文字の測り::{calc文字と線の隙間, calc文字の明るさの比, calc文字の切れ};
+pub use 下限つきの測りdef::{下限つきの測り, 測りKind, 測りの単位};
+pub use 文字の測り::{calc文字と塗りの明るさの比, calc文字と線の隙間, calc文字の収まりの余裕};
 pub use 文字を収める境界def::文字を収める境界;
+
