@@ -22,11 +22,12 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_appearance` / `blitz_art_nouveau_ornament` / `blitz_art_nouveau_ornament_egui` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_dev_build_record` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_view` / `blitz_engine` / `blitz_engine_shared` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_game_host` / `blitz_game_rules` / `blitz_math` / `blitz_running_world` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake` / `blitz_world_execution`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。例外は試遊のための2か所だけである。読み込み器 `blitz_game_dll_loader` は、クレートの根が `#![deny(unsafe_code)]` で、`dllの操作.rs` の1つのモジュールだけが unsafe を許す。ゲームのDLLのクレート `blitz_game_rules_dll` も、根が `#![deny(unsafe_code)]` で、入口の関数1つだけが unsafe を許す。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_app_dev` / `blitz_appearance` / `blitz_art_nouveau_ornament` / `blitz_art_nouveau_ornament_egui` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_dev_build_record` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_view` / `blitz_engine` / `blitz_engine_shared` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_game_host` / `blitz_game_rules` / `blitz_math` / `blitz_running_world` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake` / `blitz_world_execution`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。例外は試遊のための2か所だけである。読み込み器 `blitz_game_dll_loader` は、クレートの根が `#![deny(unsafe_code)]` で、`dllの操作.rs` の1つのモジュールだけが unsafe を許す。ゲームのDLLのクレート `blitz_game_rules_dll` も、根が `#![deny(unsafe_code)]` で、入口の関数1つだけが unsafe を許す。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
-| `crates/blitz_app` | 起動バイナリ 兼 コンポジションルート(ホスト)。ウィンドウ生成・レンダラーと資源の配線・視点とカメラの追従・1描画の工程の並び・入力の取り込み・画面へ重ねるUI・起動引数からの変換と、世界実行のクレートとゲームの規則の実装のクレートの配線 | unsafe禁止。ゲームの世界を進めるロジックは世界実行のクレートへ置き、ここには書かない |
+| `crates/blitz_app` | 本体のライブラリと本番のゲームの実行ファイル。コンポジションルート(ホスト)。ウィンドウ生成・レンダラーと資源の配線・視点とカメラの追従・1描画の工程の並び・入力の取り込み・画面へ重ねるUI・起動引数からの変換と、世界実行のクレートとゲームの規則の実装のクレートの配線。開発用の画面を差し込む入口(入口の関数・トレイト `開発用の画面` とその材料の型・表示設定とその操作・`開発の道具`)だけを公開し、開発用の画面の中身は知らない | unsafe禁止。ゲームの世界を進めるロジックは世界実行のクレートへ置き、ここには書かない |
+| `crates/blitz_app_dev` | 開発用のゲームの実行ファイル(実行ファイルだけ)。本体 `blitz_app` の入口へ開発用の画面(パス別GPU時間・フレーム時間・検証層の指摘件数・露出とブレンドのスライダー・移動とカメラの計器)を差し込んで起動する。開発用の画面は起動の時点から出し、F3 で隠す。本体はこのクレートを知らず、配るゲームのビルドには入らない | unsafe禁止。本体の入口を通してだけ表示設定を変える |
 | `crates/blitz_appearance` | 見え方の描画入力の組み立て(裁定待ちの語)。空・大気・遠方環境・照明と露出の方式・視点の毎フレームの描画入力と、その継続状態(時刻・焼き直しの判断・視点の履歴)を作る。ゲームとエディターが共有する | unsafe禁止。blitz_engine・blitz_math・blitz_render・thiserror 以外に依存しない |
 | `crates/blitz_art_nouveau_ornament` | ミュシャ風の装飾の核(クレート名は裁定待ちの語)。エディターだけが使う。最終モックの植物の核・器官の絵・飾りの形(二重線の輪郭)を、Canvas の描き方を写した描く操作の列(経路・塗る・線を引く・変換の積み重ね・不透明度・凸の切り抜き)へ書く。幾何・版の色と色の傾き・補間と決まった種の乱数も持つ | unsafe禁止。blitz_design・thiserror 以外に依存しない(egui を知らない)。ゲームの実行ファイルの側のクレートはこのクレートに依存しない |
 | `crates/blitz_art_nouveau_ornament_egui` | ミュシャ風の装飾を egui の図形へ変えるクレート(クレート名は裁定待ちの語)。エディターだけが使う。描く操作の列から、曲線の分割・塗りの三角形分け・色の傾き・縁のなめらかさ・切り抜きを済ませた egui の図形を作り、植物の絵の控えと飾りの図形の控えを持つ。Canvas の再現の判断をこの1か所に閉じる | unsafe禁止。blitz_art_nouveau_ornament・blitz_design・egui 以外に依存しない。ゲームの実行ファイルの側のクレートはこのクレートに依存しない |
@@ -159,7 +160,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 何か: 即時モードUIライブラリ（egui）と winit イベント統合（egui-winit）
 - メリット: 計測表示・デバッグ操作のUIを数行で作れる。Rustの開発用UIの事実上の標準
 - デメリット: 見た目・レイアウトの自由度は低い（開発用途では問題にならない）
-- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、ゲームとエディターが共有するアプリのウインドウのクレート blitz_display と、エディター基盤の画面 blitz_editor_view と、エンジンの共有DLL blitz_engine_shared と、ホストの部品 blitz_game_host と、ミュシャ風の装飾を egui の図形へ変える blitz_art_nouveau_ornament_egui に閉じ、egui-winit を直接使うのは blitz_display(と、依存を再公開するだけの blitz_engine_shared)だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display のアプリのウインドウが行う。blitz_art_nouveau_ornament_egui が公開の入口で egui の図形を返すのは、その使い手が egui で組むエディターの画面だけだからである
+- 採用理由と条件: 開発用UI専用（本番ゲームUIはリテインドモードで別系統、長期フェーズ計画参照）。本番コードに入らないため責任基準を緩める。**egui の依存は blitz_app と、開発用の実行ファイル blitz_app_dev と、ゲームとエディターが共有するアプリのウインドウのクレート blitz_display と、エディター基盤の画面 blitz_editor_view と、エンジンの共有DLL blitz_engine_shared と、ホストの部品 blitz_game_host と、ミュシャ風の装飾を egui の図形へ変える blitz_art_nouveau_ornament_egui に閉じ、egui-winit を直接使うのは blitz_display(と、依存を再公開するだけの blitz_engine_shared)だけであり、blitz_render は egui を知らない**——レンダラーは自前のUI描画語彙（2D頂点・テクスチャID・シザー）を公開し、egui出力からの変換は blitz_display のアプリのウインドウが行う。blitz_art_nouveau_ornament_egui が公開の入口で egui の図形を返すのは、その使い手が egui で組むエディターの画面だけだからである
 - 再構築判定: (a)寄り。差し替え自由（開発用UIは書き捨て可能。レンダラー側のUI描画語彙は egui 非依存のため、UIライブラリを替えても blitz_render は不変）
 - 差し替えコスト: 低。blitz_display のアプリのウインドウの変換層のみ
 - egui-winit の機能: 既定の機能を外し、`clipboard` だけを有効にする。`clipboard` が無いと、egui-winit はコピーした文をアプリの中の文字列に置くだけで、OS のクリップボードへ渡さない。エディターの利用者が、お知らせ欄の失敗の文などをほかのアプリへ貼るために要る(`_doc/設計/ネイティブ版エディターの使い方.md` の「6.5 お知らせ欄」)。`clipboard` は arboard(Windows と macOS と X11 の OS のクリップボードを読み書きするライブラリ)と smithay-clipboard(Wayland 用)を推移的な依存として引き込む。arboard の画像を扱う機能(tiff などの画像の符号化)も egui-winit が有効にするため、こちらからは外せない
@@ -368,7 +369,8 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 cargo build             # 全クレート（blitz_shader_spirv の build.rs が shaders/ を slangc で SPIR-V へコンパイル）
 cargo xtask compile-assets  # glTF・画像・高さ格子からtarget/runtime_assets（板の世界）とtarget/terrain_assets（地形世界）へ実行時形式を生成
 cargo xtask watch-assets    # ソース依存を監視し、変更時に実行時アセットを再生成
-cargo run -p blitz_app  # 実行（--scene <id> / --dev-ui / --particles / --report-gpu-times 等はcli.rs参照）
+cargo run -p blitz_app  # 実行(本番のゲームの実行ファイル。--scene <id> / --particles / --report-gpu-times 等はcli.rs参照）
+cargo run -p blitz_app_dev  # 開発用の実行ファイル(本番と同じ起動引数で起動し、開発用の画面を起動の時点から出して F3 で隠す)
 cargo xtask             # 開発ツールの一覧表示（xtask のツールの一覧。Python と bash の道具は scripts/ にある）
 cargo xtask editor      # ゲーム開発用エディター(ブラウザ)の編集サーバーとeditor_webの開発サーバーを併せて起動する(--project <ルート>で開くゲームプロジェクトを選ぶ。大域編集・チャンク編集・建物編集・マテリアル台帳の4ツール・保存・ソースアセット書き出し・ブラウザなしの適用まで実装済み)
 cargo xtask bake-building <建物定義ID>  # 建物エディターが保存した格子1件を平らな1チャンクの中央へ置いた検証世界をベイクし、歩行の器で開く(--bake-onlyでベイクまでで止める)

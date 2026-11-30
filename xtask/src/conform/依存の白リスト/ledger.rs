@@ -92,7 +92,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 51] = [
+pub(super) const 白リスト: [(&str, &[&str]); 52] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -256,6 +256,18 @@ pub(super) const 白リスト: [(&str, &[&str]); 51] = [
             "egui-winit", // アプリは直接使わないが、共有の層のblitz_displayの行を包むために要る
         ],
     ),
+    (
+        "blitz_app_dev",
+        &[
+            "blitz_app",            // 本体。開発用の画面を差し込む入口と、その材料の型を使う。本体はこのクレートを知らない
+            "blitz_appearance",     // 露出倍率。露出スライダーが動かす
+            "blitz_game",           // 移動状態と遮蔽の判定。移動とカメラの計器の面が並べる
+            "blitz_running_world",  // アニメーションのブレンド係数。ブレンドのスライダーが動かす
+            "blitz_world_execution", // 移動とカメラの計器の型。開発用の画面が値を並べる
+            "egui",
+            "winit", // メインのウインドウの出来事のF3キーを読む
+        ],
+    ), // 開発用の実行ファイル。本体の入口へ開発用の画面を差し込んで起動する
     (
         "blitz_editor_view",
         &[
