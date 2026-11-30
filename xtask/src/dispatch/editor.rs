@@ -25,7 +25,7 @@ pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数
         "editor-web-check" => Some(エディターのweb確認::エディターのwebを確認する(引数一覧)),
         "editor-browser" => Some(webの画面のコピー::webの画面をビルドしてコピーする()),
         "playtest-build" => Some(試遊のビルド::試遊のビルドを走らせる()),
-        "ui-catalog" => Some(crate::uiのカタログの起動::uiのカタログを起動する()),
+        "ui-catalog" => Some(crate::uiのカタログの起動::uiのカタログを起動する(引数一覧)),
         _ => None,
     }
 }
