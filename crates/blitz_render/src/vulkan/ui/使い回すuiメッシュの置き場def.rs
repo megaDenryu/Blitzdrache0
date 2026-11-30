@@ -99,12 +99,17 @@ impl 使い回すUIメッシュの置き場 {
         self.描いたメッシュmap.retain(|_, 描いた| 描いた.update描画の終わり(破棄待ち));
     }
 
-    /// 前提: 呼び出し元がGPUの全作業の完了を待っている。置いたバッファと転送元と破棄待ちを全て捨てる。
-    pub(super) fn 破棄する(&mut self, device: &GPUデバイス) {
+    /// 前提: 呼び出し元がGPUの全作業の完了を待っている。提示が止まって`update破棄待ち`が呼ばれない間に残った破棄待ちと転送元を全て捨てる。置いたバッファは残す。
+    pub(super) fn 破棄待ちを全て破棄する(&mut self, device: &GPUデバイス) {
         self.破棄待ち.全て破棄する(device);
         for 転送元 in self.この描画の転送元list.drain(..) {
             転送元.破棄する(device);
         }
+    }
+
+    /// 前提: 呼び出し元がGPUの全作業の完了を待っている。置いたバッファと転送元と破棄待ちを全て捨てる。
+    pub(super) fn 破棄する(&mut self, device: &GPUデバイス) {
+        self.破棄待ちを全て破棄する(device);
         for 描いた in self.描いたメッシュmap.values() {
             描いた.破棄する(device);
         }
