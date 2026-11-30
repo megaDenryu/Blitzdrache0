@@ -10,8 +10,11 @@ mod 前のフレームの記録def;
 mod 描き手の呼ばれ方の記録def;
 #[path = "マスの記録/描き手の組def.rs"]
 mod 描き手の組def;
+#[path = "マスの記録/デザインが決める枠の描き手def.rs"]
+mod デザインが決める枠の描き手def;
 #[path = "マスの記録/記録した種類def.rs"]
 mod 記録した種類def;
 
+pub(crate) use デザインが決める枠の描き手def::デザインが決める枠の描き手;
 pub(crate) use 描き手の呼ばれ方の記録def::描き手の呼ばれ方の記録;
 pub(crate) use 描き手の組def::描き手の組;
