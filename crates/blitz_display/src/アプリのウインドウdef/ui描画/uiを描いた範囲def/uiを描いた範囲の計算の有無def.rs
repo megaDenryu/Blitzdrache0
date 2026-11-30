@@ -4,8 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use egui::epaint::ClippedShape;
 
-use super::super::論理座標の矩形;
-use super::図形が描く範囲::calc図形が描く論理座標の矩形;
+use super::図形が描く範囲::{calc図形が描く範囲, 図形が描く論理座標の範囲};
 
 /// UIを描いた範囲の計算の有無とは、UIの実行ごとにメインのウインドウにUIを描いた範囲を計算するか、しないかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -20,10 +19,10 @@ impl M不変Data for UIを描いた範囲の計算の有無 {}
 impl MValueObject for UIを描いた範囲の計算の有無 {}
 
 impl UIを描いた範囲の計算の有無 {
-    /// 計算する設定なら、テッセレーションへ渡す前の図形のListが画素を描く論理座標の矩形のListを計算する。計算しない設定なら `None` を返す。
-    pub(in super::super) fn calc図形が描く範囲(self, 図形: &[ClippedShape]) -> Option<Vec<論理座標の矩形>> {
+    /// 計算する設定なら、テッセレーションへ渡す前の図形のListが画素を描く論理座標の範囲のListを計算する。計算しない設定なら `None` を返す。
+    pub(in super::super) fn calc図形が描く範囲(self, 図形: &[ClippedShape]) -> Option<Vec<図形が描く論理座標の範囲>> {
         match self {
-            Self::計算する => Some(calc図形が描く論理座標の矩形(図形)),
+            Self::計算する => Some(calc図形が描く範囲(図形)),
             Self::計算しない => None,
         }
     }
