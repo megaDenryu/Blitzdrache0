@@ -37,7 +37,7 @@ impl マスの見本Result {
 
     /// マスに置く見本を、押せない範囲(有効を偽にした縦積み)の中へ入れた結果を返す。置く見本でない結果は、そのまま返す。
     #[must_use]
-    pub(crate) fn with見本を押せない範囲へ入れる(self) -> Self {
+    pub(crate) fn with使えない範囲の中の見本(self) -> Self {
         if let Self::置く見本(見本) = self {
             Self::置く見本(Box::new(縦積み(子![*見本]).有効(false).into()))
         } else {
@@ -47,7 +47,7 @@ impl マスの見本Result {
 
     /// マスに置く見本を、指定の寸法の大きさを決めた領域の中へ入れた結果を返す。置く見本でない結果は、そのまま返す。見本のノードの選択肢を行と照らした後に包むため、包む前のノードで照らせる。
     #[must_use]
-    pub(crate) fn with見本を大きさを決めた領域へ入れる(self, 寸法: 縦横の論理画素) -> Self {
+    pub(crate) fn with大きさを決めた領域の中の見本(self, 寸法: 縦横の論理画素) -> Self {
         if let Self::置く見本(見本) = self {
             Self::置く見本(Box::new(大きさを決めた領域(寸法, vec![*見本]).into()))
         } else {
