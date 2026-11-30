@@ -18,7 +18,7 @@ pub(crate) struct カタログのウインドウ {
 }
 
 impl カタログのウインドウ {
-    pub(crate) fn try_開く(イベントループ: &ActiveEventLoop, 最初のデザイン: 画面のデザイン) -> Result<Self, カタログError> {
+    pub(crate) fn try_fromイベントループと最初のデザイン(イベントループ: &ActiveEventLoop, 最初のデザイン: 画面のデザイン) -> Result<Self, カタログError> {
         let 表示 = crate::カタログ用の表示を作る::try_表示を作る(イベントループ, 最初のデザイン)?;
         let 間隔 = 前の描画から空ける間隔::from表示の周期(表示の周期::fromウィンドウのモニタ(表示.メインのウインドウ()));
         Ok(Self {
@@ -35,7 +35,7 @@ impl カタログのウインドウ {
         self.uiの描画の予定.on描画を求められた();
     }
 
-    /// 画面のデザインを選んだとき、選んだデザインのテーマを egui の本体へ当て直す。部品の描き手と枠の描き手は、画面が木を組むときにデザインから当て直す。
+    /// 画面のデザインを選んだとき、選んだデザインのテーマを egui の本体へ当て直す。部品の描き手と枠の描き手は、画面を作るときにデザインから当て直す。
     pub(crate) fn テーマを当てる(&self, デザイン: 画面のデザイン) {
         デザイン.toテーマ().適用する(self.表示.eguiの本体());
     }
@@ -49,7 +49,7 @@ impl カタログのウインドウ {
         self.uiの描画の予定.on_uiの再描画の要求を受けた(応答.再描画の要求(), 今);
     }
 
-    pub(crate) fn try_描く(&mut self, mut 画面: カタログの画面<'_>, 今: Instant) -> Result<Vec<カタログの操作>, カタログError> {
+    pub(crate) fn try_render画面(&mut self, mut 画面: カタログの画面<'_>, 今: Instant) -> Result<Vec<カタログの操作>, カタログError> {
         self.uiの描画の予定.on描画を始めた();
         let 成果 = self.表示.try_ui描画データを作る(&mut 画面).map_err(|理由| 理由.into応答と原因().1)?;
         let uiの要求 = 成果.再描画の要求();

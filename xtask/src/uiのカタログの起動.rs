@@ -6,11 +6,11 @@
 
 use std::process::{Command, ExitCode};
 
-use crate::インストーラーの組み立て::パッケージ名def::パッケージ名;
 use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
 
 /// UI のカタログの実行ファイルのクレートの名前(仮の名前。裁定待ちの語)。cargo は実行ファイルにパッケージ名と同じ名前を付ける。
-const UIのカタログのクレート名: パッケージ名 = パッケージ名::from定数("blitz_editor_ui_catalog");
+/// インストーラーの組み立てのパッケージ名の型は、配る物を組む部品であり、開発の道具であるこの入口は借りない。
+const UIのカタログのクレート名: &str = "blitz_editor_ui_catalog";
 
 pub(crate) fn uiのカタログを起動する() -> ExitCode {
     let リポジトリ = リポジトリの中の木を組み立てる();
@@ -18,7 +18,7 @@ pub(crate) fn uiのカタログを起動する() -> ExitCode {
     let 終了状態 = Command::new("cargo")
         .current_dir(リポジトリ.このディレクトリ().外部の道具へ渡すパス())
         .args(["run", "--package"])
-        .arg(&UIのカタログのクレート名)
+        .arg(UIのカタログのクレート名)
         .status();
     match 終了状態 {
         Ok(状態) if 状態.success() => ExitCode::SUCCESS,

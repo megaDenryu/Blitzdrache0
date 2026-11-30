@@ -33,9 +33,9 @@ impl 並べる行 {
     /// 族ごとの節に分けた全部の行。表の上から並べる順である。
     pub(crate) fn 節list() -> Vec<行の節> {
         vec![
-            行の節::new("入力の部品", 入力の行::全部.iter().copied().map(Self::入力).collect()),
-            行の節::new("表示の部品", 表示の行::全部.iter().copied().map(Self::表示).collect()),
-            行の節::new("容器", 容器の行::全部.iter().copied().map(Self::容器).collect()),
+            行の節::from見出しと行("入力の部品", 入力の行::全部.iter().copied().map(Self::入力).collect()),
+            行の節::from見出しと行("表示の部品", 表示の行::全部.iter().copied().map(Self::表示).collect()),
+            行の節::from見出しと行("容器", 容器の行::全部.iter().copied().map(Self::容器).collect()),
         ]
     }
 }
@@ -50,7 +50,7 @@ impl M不変Data for 行の節 {}
 impl MValueObject for 行の節 {}
 
 impl 行の節 {
-    fn new(見出し: &'static str, 行list: Vec<並べる行>) -> Self {
+    fn from見出しと行(見出し: &'static str, 行list: Vec<並べる行>) -> Self {
         Self { 見出し, 行list }
     }
 
