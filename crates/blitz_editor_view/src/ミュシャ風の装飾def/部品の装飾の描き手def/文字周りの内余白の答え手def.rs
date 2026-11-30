@@ -33,7 +33,7 @@ impl 文字周りの内余白の答え手 {
     pub(super) fn calc横の内余白(self, 部品の高さ: f64) -> Option<f64> {
         match self {
             Self::主ボタンの形(形の寸法) => Some(形の寸法.calc文字周りの横の内余白(部品の高さ)),
-            Self::入力欄の形 => Some(calc入力欄の文字周りの横の内余白(部品の高さ)),
+            Self::入力欄の形 => Some(calc入力欄の文字周りの横の内余白()),
             Self::答えない => None,
         }
     }
