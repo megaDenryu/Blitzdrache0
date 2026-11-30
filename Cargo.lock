@@ -398,7 +398,6 @@ dependencies = [
  "blitz_display",
  "blitz_engine",
  "blitz_file",
- "blitz_game",
  "blitz_game_host",
  "blitz_game_rules",
  "blitz_math",
