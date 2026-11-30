@@ -16,7 +16,7 @@ impl MValueObject for 描いた後の頼み {}
 
 impl 描いた後の頼み {
     /// この頼みを、アプリのウインドウが持つレンダラーへ当てる。
-    pub(crate) fn アプリのウインドウへ当てる(self, 表示: &mut アプリのウインドウ) {
+    pub(crate) fn applyアプリのウインドウへ(self, 表示: &mut アプリのウインドウ) {
         match self {
             Self::フレームのgpu時間の記録を始める => 表示.レンダラーmut().計測mut().フレームのgpu時間の記録を始める(),
         }
