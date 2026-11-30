@@ -13,7 +13,7 @@ const 描画発行の両側: &[&str] = &[描画発行を出す側, 描画発行�
 pub(super) const 文言一覧: [文言の契約; 7] = [
     文言の契約 {
         文言: "検証層のエラー・警告合計件数:",
-        現れるファイル一覧: &["crates/blitz_app/src/main.rs", "xtask/src/検証層の件数.rs"],
+        現れるファイル一覧: &["crates/blitz_app/src/起動の入口/ゲームの実行.rs", "xtask/src/検証層の件数.rs"],
     },
     文言の契約 {
         文言: "{パス名}発行数:",
