@@ -653,14 +653,14 @@ dependencies = [
 name = "blitz_editor_ui_catalog"
 version = "0.1.0"
 dependencies = [
- "blitz_design"
- "blitz_display"
- "blitz_editor_view"
- "blitz_render"
- "egui"
- "sengen_egui"
- "thiserror 2.0.19"
- "winit"
+ "blitz_design",
+ "blitz_display",
+ "blitz_editor_view",
+ "blitz_render",
+ "egui",
+ "sengen_egui",
+ "thiserror 2.0.19",
+ "winit",
 ]
 
 [[package]]
