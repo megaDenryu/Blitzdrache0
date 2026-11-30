@@ -10,8 +10,10 @@ workspace = true
 # SengenEgui の部品の種類と状態を、エディターのデザイン(標準とミュシャ風)で描き、デザインを切り替えて1つずつ見せる。エディター本体(blitz_editor)・エンジン・ゲームのクレートを知らない。
 # blitz_render は、描画の失敗の型と、書き出しで読み戻した提示画像の型を名指すために使う。egui は、画面の描画の署名(`UIを描く画面` が受ける egui の本体)と、書き出しのときに egui が使った領域を読むことだけに使う。
 # blitz_file は、書き出しの出力フォルダーを起動の引数から絶対パスにし、書き出すファイルの名前を `パスの木!` で宣言するために使う。
-# 参照: `_doc/設計/UIのカタログの実装の設計.md` の2節と判断1。
+# blitz_art_nouveau_ornament は、マスの注記に出す測り(文字の切れ・文字と線の隙間・文字と塗りの明るさの比)の計算と下限を呼ぶためだけに使う。測りを blitz_editor_view で再公開せず、製品のクレートの公開の面に載せないため、直接に依存する。egui は、描き手が受けた材料の見た目から文字の色を読むことにも使う。
+# 参照: `_doc/設計/UIのカタログの実装の設計.md` の2節と判断1、`_doc/設計/カタログの書き出しと測る条件と並びの実装の設計.md` の1節と判断4・判断5。
 [dependencies]
+blitz_art_nouveau_ornament = { path = "../blitz_art_nouveau_ornament" }
 blitz_design = { path = "../blitz_design" }
 blitz_display = { path = "../blitz_display" }
 blitz_file = { path = "../blitz_file" }
