@@ -18,12 +18,18 @@ mod パネルの枠のタブ;
 pub mod パネルの枠の形;
 #[path = "輪郭の形/ボタンの形.rs"]
 pub mod ボタンの形;
+#[path = "輪郭の形/主ボタンの形の寸法def.rs"]
+mod 主ボタンの形の寸法def;
+#[path = "輪郭の形/主ボタンの形の寸法の項目def.rs"]
+mod 主ボタンの形の寸法の項目def;
 #[path = "輪郭の形/入力欄の形.rs"]
 pub mod 入力欄の形;
 #[path = "輪郭の形/再生の連結ボタンの形.rs"]
 pub mod 再生の連結ボタンの形;
 #[path = "輪郭の形/切り替えの群の形.rs"]
 pub mod 切り替えの群の形;
+#[path = "輪郭の形/刻み付きの範囲def.rs"]
+mod 刻み付きの範囲def;
 #[path = "輪郭の形/奥のタブの形.rs"]
 pub mod 奥のタブの形;
 #[path = "輪郭の形/折りたたみの見出しの形.rs"]
@@ -35,5 +41,8 @@ pub mod 選択の欄の形;
 #[path = "輪郭の形/飾りの輪郭def.rs"]
 mod 飾りの輪郭def;
 
+pub use 主ボタンの形の寸法def::主ボタンの形の寸法;
+pub use 主ボタンの形の寸法の項目def::主ボタンの形の寸法の項目;
+pub use 刻み付きの範囲def::刻み付きの範囲;
 pub use 添える線def::添える線;
 pub use 飾りの輪郭def::飾りの輪郭;

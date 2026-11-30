@@ -26,4 +26,12 @@ impl<'a> 装飾の入力の種類<'a> {
             部品の種類::切り替えの群(項目list) => Self::群(群Kind::切り替えの群, 項目list),
         }
     }
+
+    /// 種類が、主ボタンの輪郭で描く部品(ボタン)か。
+    pub(super) const fn 主ボタンか(&self) -> bool {
+        match self {
+            Self::部品(部品Kind::主ボタン) => true,
+            Self::部品(部品Kind::丸いボタン | 部品Kind::入力欄 | 部品Kind::選択の欄 | 部品Kind::チェックの箱 | 部品Kind::折りたたみの見出し | 部品Kind::ダイアログ) | Self::群(..) => false,
+        }
+    }
 }
