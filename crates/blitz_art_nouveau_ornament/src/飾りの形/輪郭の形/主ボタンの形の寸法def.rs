@@ -1,5 +1,9 @@
 //! 主ボタンの形の寸法。
 
+#[cfg(test)]
+#[path = "主ボタンの形の寸法def/主ボタンの形の寸法足場tests.rs"]
+mod 主ボタンの形の寸法足場tests;
+
 use blitz_design::{MValueObject, M不変Data};
 
 use super::主ボタンの形の寸法の項目def::主ボタンの形の寸法の項目;
