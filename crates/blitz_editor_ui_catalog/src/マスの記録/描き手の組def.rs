@@ -7,8 +7,8 @@ use std::sync::Arc;
 use blitz_editor_view::{パネルの番号, ミュシャ風の装飾, 画面のデザイン};
 use sengen_egui::{枠の描き手, 部品の描き手};
 
-use super::マスに記録する描き手def::マスに記録する描き手;
 use super::デザインが決める枠の描き手def::デザインが決める枠の描き手;
+use super::マスに記録する描き手def::マスに記録する描き手;
 use super::前のフレームの記録def::前のフレームの記録;
 use super::描き手の呼ばれ方の記録def::描き手の呼ばれ方の記録;
 use crate::見本の行::マスの鍵;
