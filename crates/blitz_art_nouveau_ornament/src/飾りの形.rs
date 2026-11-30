@@ -5,6 +5,8 @@
 
 #[path = "飾りの形/二重線の組み立て.rs"]
 pub mod 二重線の組み立て;
+#[path = "飾りの形/文字と線の隙間の条件.rs"]
+pub(crate) mod 文字と線の隙間の条件;
 #[path = "飾りの形/線の太さ.rs"]
 pub(crate) mod 線の太さ;
 #[path = "飾りの形/輪郭の形.rs"]
