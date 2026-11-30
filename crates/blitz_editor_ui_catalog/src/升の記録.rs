@@ -14,4 +14,4 @@ mod 描き手の組def;
 mod 記録した種類def;
 
 pub(crate) use 描き手の呼ばれ方の記録def::描き手の呼ばれ方の記録;
-pub(crate) use 描き手の組def::描き手の組;
+pub(crate) use 描き手の組def::{デザインが決める枠の描き手, 描き手の組};
