@@ -10,6 +10,7 @@ use super::検証層の有無def::検証層の有無;
 use super::検証層の観測def::検証層の観測;
 use super::計測の合否def::計測の合否;
 use super::計測の終わり方def::計測の終わり方;
+use crate::起動の入口::確かめた結果;
 
 /// シーンビュー4つのGPU時間の観測結果とは、計測したGPUの名前と、計測の終わり方と、検証層の有無の組のことである。
 #[derive(Debug, Clone)]
@@ -31,14 +32,14 @@ impl シーンビュー4つのGPU時間の観測結果 {
     pub(super) fn calc合否(&self, 検証層の指摘件数: u64) -> 計測の合否 {
         self.終わり方.calc合否(検証層の観測::new(self.検証層, 検証層の指摘件数))
     }
+}
 
-    /// 合格したか。
-    pub(crate) fn 合格したか(&self, 検証層の指摘件数: u64) -> bool {
+impl 確かめた結果 for シーンビュー4つのGPU時間の観測結果 {
+    fn 合格したか(&self, 検証層の指摘件数: u64) -> bool {
         self.calc合否(検証層の指摘件数).合格したか()
     }
 
-    /// 標準出力へ出す報告の行。最後の行が合否である。
-    pub(crate) fn 報告の行(&self, 検証層の指摘件数: u64) -> Vec<String> {
+    fn 報告の行(&self, 検証層の指摘件数: u64) -> Vec<String> {
         let mut 行 = vec![format!("[blitz_editor] シーンビュー4つのGPU時間: GPU「{}」 検証層{:?}", self.gpu, self.検証層)];
         行.extend(self.終わり方.場面ごとの報告の行());
         行.push(self.calc合否(検証層の指摘件数).to報告の最後の行());
