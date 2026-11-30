@@ -34,8 +34,6 @@ mod 刻み付きの範囲def;
 pub mod 奥のタブの形;
 #[path = "輪郭の形/折りたたみの見出しの形.rs"]
 pub mod 折りたたみの見出しの形;
-#[path = "輪郭の形/文字周りの内余白def.rs"]
-mod 文字周りの内余白def;
 #[path = "輪郭の形/添える線def.rs"]
 mod 添える線def;
 #[path = "輪郭の形/選択の欄の形.rs"]
@@ -46,6 +44,5 @@ mod 飾りの輪郭def;
 pub use 主ボタンの形の寸法def::主ボタンの形の寸法;
 pub use 主ボタンの形の寸法の項目def::主ボタンの形の寸法の項目;
 pub use 刻み付きの範囲def::刻み付きの範囲;
-pub use 文字周りの内余白def::文字周りの内余白;
 pub use 添える線def::添える線;
 pub use 飾りの輪郭def::飾りの輪郭;
