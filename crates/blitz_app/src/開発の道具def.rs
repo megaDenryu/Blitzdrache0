@@ -10,7 +10,9 @@ pub struct 開発の道具 {
 
 impl Default for 開発の道具 {
     fn default() -> Self {
-        Self { 開発用の画面: Box::new(何も重ねない開発用の画面) }
+        Self {
+            開発用の画面: Box::new(何も重ねない開発用の画面),
+        }
     }
 }
 
