@@ -77,7 +77,7 @@ impl ミュシャ風の装飾 {
     }
 
     /// 描画のたびに1回、描く前に呼ぶ。描画の番号を1つ進め、成長の時計を進める。
-    pub(crate) fn update成長と番号(&mut self, 今: Instant) {
+    pub(crate) fn update成長と描画番号(&mut self, 今: Instant) {
         self.番号 = self.番号.次();
         self.時計.update成長(今);
     }

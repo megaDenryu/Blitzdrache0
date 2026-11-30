@@ -59,7 +59,7 @@ impl<'見た目> カタログの画面<'見た目> {
             パネル("カタログの見本", パネルの位置::中央, 子![見本の表を組む::見本の表を組む(&self.組, self.開いているダイアログ)]),
         ];
         子list.extend(ダイアログを組む::ダイアログを組む(self.開いているダイアログ, &self.組));
-        self.組.根の描き手を当てる(縦積み(子list))
+        self.組.画面全体の描き手を当てる(縦積み(子list))
     }
 }
 
@@ -70,6 +70,6 @@ impl UIを描く画面 for カタログの画面<'_> {
     fn render_ui(&mut self, eguiの本体: &egui::Context) -> 画面の応答<Self::操作> {
         let 応答list = self.木を組む().画面の全体へ地を塗らずに描画して集める(eguiの本体);
         let 操作list = 応答list.into_iter().filter_map(カタログの画面の応答::into操作).collect();
-        画面の応答::new(操作list, self.組.再描画の要求を判定する(self.揃え直し, self.見た目.装飾の再描画の要求()))
+        画面の応答::new(操作list, self.組.再描画の時期を判定する(self.揃え直し, self.見た目.装飾の再描画の要求()))
     }
 }

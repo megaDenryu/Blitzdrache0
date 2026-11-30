@@ -33,7 +33,7 @@ impl カタログの状態 {
     /// 返す画面は、この状態の画面の見た目を借りる。
     pub(crate) fn update描画1回ぶん(&mut self, 今: Instant) -> カタログの画面<'_> {
         let 揃え直し = self.記録.update今の記録を前の記録へ移す();
-        self.見た目.update描画前の見た目(今);
+        self.見た目.update装飾の状態(今);
         カタログの画面::from画面の見た目とダイアログと記録(&self.見た目, self.開いているダイアログ, &self.記録, 揃え直し)
     }
 
