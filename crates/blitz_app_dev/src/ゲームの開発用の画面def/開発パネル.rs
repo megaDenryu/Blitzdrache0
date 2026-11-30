@@ -1,27 +1,26 @@
-//! 開発用UIの表示内容(判断34): パス別GPU時間・フレーム時間・検証層の指摘件数と
-//! 露出スライダー(判断39)を1枚の小ウィンドウにまとめる。
+//! 開発パネル(判断34): パス別GPU時間・フレーム時間・検証層の指摘件数と露出スライダー(判断39)を1枚の小ウィンドウにまとめる。
 //! 英語表記(egui既定フォントはCJKグリフを持たないため)。
 
 use std::ops::RangeInclusive;
 
+use blitz_app::開発用の画面の材料;
 use blitz_appearance::露出倍率;
+use blitz_running_world::アニメーションのブレンド係数;
 
-use super::stats::開発UI統計;
-use super::表示設定;
-use crate::cli::アニメーションのブレンド係数;
+use super::編集中の表示設定def::編集中の表示設定;
 
 // 露出のスライダーが動かせる下限と上限。上下2段の明暗を確認できる幅であり、どちらも露出倍率の受理範囲の内側にある。
 // UIの語彙であるため露出倍率の型(`blitz_appearance`)に置かず、スライダーを置くここが持つ。
 const 露出のスライダーの範囲: RangeInclusive<f32> = 0.25..=4.0;
 
-pub(super) fn render開発パネル(ctx: &egui::Context, 統計: &開発UI統計, 設定: &mut 表示設定) {
+pub(super) fn render開発パネル(ctx: &egui::Context, 材料: &開発用の画面の材料, フレーム時間ms: f64, 設定: &mut 編集中の表示設定) {
     egui::Window::new("Blitzdrache0 dev").resizable(false).show(ctx, |ui| {
         // フレーム間隔はFIFO提示のvsync待ちを含むため、60Hz環境では約16.7msが基準になるが、OS合成や提示期限超過で倍周期になり得る。
         // GPUの実仕事量はパス別GPU時間の合計で読む(判断50・67: 両者を分離して診断する)。
-        ui.label(format!("frame interval: {:.3} ms (vsync待ち込み。60Hzなら約16.7msが正常)", 統計.フレーム時間ms));
-        let gpu合計: f64 = 統計.パス別gpu時間.iter().map(|&(_, 分布)| 分布.平均ミリ秒()).sum();
+        ui.label(format!("frame interval: {フレーム時間ms:.3} ms (vsync待ち込み。60Hzなら約16.7msが正常)"));
+        let gpu合計: f64 = 材料.パス別gpu時間list().iter().map(|&(_, 分布)| 分布.平均ミリ秒()).sum();
         ui.label(format!("GPU合計: {gpu合計:.4} ms"));
-        ui.label(format!("validation issues: {}", 統計.検証件数));
+        ui.label(format!("validation issues: {}", 材料.検証件数()));
         ui.separator();
         露出のスライダーを置く(ui, 設定.露出mut());
         // アニメーションクリップ2本のブレンド係数(判断45)。スキン無しシーンでは効果を持たない。
@@ -29,10 +28,10 @@ pub(super) fn render開発パネル(ctx: &egui::Context, 統計: &開発UI統計
         ui.add(egui::Slider::new(設定.ブレンドmut().スライダーへ貸す(), ブレンドの範囲).text("blend"));
         ui.separator();
         ui.label("GPU time per pass (moving average):");
-        if 統計.パス別gpu時間.is_empty() {
+        if 材料.パス別gpu時間list().is_empty() {
             ui.label("  (not available on this device)");
         } else {
-            for &(名前, 分布) in &統計.パス別gpu時間 {
+            for &(名前, 分布) in 材料.パス別gpu時間list() {
                 ui.label(format!("  {名前}: {:.4} ms", 分布.平均ミリ秒()));
             }
         }
