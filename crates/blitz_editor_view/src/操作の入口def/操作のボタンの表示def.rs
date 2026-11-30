@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{操作のボタンの選び方, 画面から求めた操作};
 
-/// 操作のボタンの表示とは、ツールバーと視点の向きの操作のボタン1個が、押すと求める操作・ボタンに書く名前・選び方・押せるか・カーソルを乗せたときに出す説明の組のことである。
+/// 操作のボタンの表示とは、ツールバーと視点の向きの操作のボタン1個が持つ、押したときに求める操作・ボタンに書く名前・選び方・押せるか・カーソルを乗せたときに出す説明の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 操作のボタンの表示 {
     操作: 画面から求めた操作,
@@ -19,7 +19,7 @@ impl M不変Data for 操作のボタンの表示 {}
 impl MValueObject for 操作のボタンの表示 {}
 
 impl 操作のボタンの表示 {
-    /// 押すと求める操作とボタンに書く名前から、押すだけで押せて、説明が名前と同じボタンの表示を作る。
+    /// 押したときに求める操作とボタンに書く名前から、選んでいる状態を持たず、押せて、説明が名前と同じボタンの表示を作る。
     pub fn from操作と名前(操作: 画面から求めた操作, 名前: impl Into<String>) -> Self {
         let 名前 = 名前.into();
         Self {
@@ -33,23 +33,20 @@ impl 操作のボタンの表示 {
 
     /// 選び方を置き換えた値。
     #[must_use]
-    pub fn with選び方(&self, 選び方: 操作のボタンの選び方) -> Self {
-        Self { 選び方, ..self.clone() }
+    pub fn with選び方(self, 選び方: 操作のボタンの選び方) -> Self {
+        Self { 選び方, ..self }
     }
 
     /// 押せるかを置き換えた値。
     #[must_use]
-    pub fn with押せるか(&self, 押せるか: bool) -> Self {
-        Self { 押せるか, ..self.clone() }
+    pub fn with押せるか(self, 押せるか: bool) -> Self {
+        Self { 押せるか, ..self }
     }
 
     /// カーソルを乗せたときに出す説明を置き換えた値。
     #[must_use]
-    pub fn with説明(&self, 説明: impl Into<String>) -> Self {
-        Self {
-            説明: 説明.into(),
-            ..self.clone()
-        }
+    pub fn with説明(self, 説明: impl Into<String>) -> Self {
+        Self { 説明: 説明.into(), ..self }
     }
 
     /// 押すと求める操作。ボタンの右クリックのメニューが指す操作でもある。

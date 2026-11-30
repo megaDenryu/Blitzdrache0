@@ -8,7 +8,7 @@
 use blitz_chunk_editing_core::ブラシの半径;
 use blitz_chunk_editing_core::地表材質::{ブラシの流量, 地表材質の層, 材質の押し当て};
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::{棚のカードを組む, 道具の識別子, 道具を選ぶボタンを組む};
+use blitz_editor_view::{棚のカードを組む, 装飾を上書きした選択ボタンKind, 道具の識別子};
 use blitz_math::メートル;
 use sengen_egui::{スライダー, ノード, 子, 文字表示, 横並び};
 
@@ -80,7 +80,7 @@ impl 材質のブラシの設定 {
     pub fn 棚のカードを組む(&self) -> ノード<材質のブラシの設定の変更> {
         let ボタンの一覧 = 地表材質の層::層の番号の順
             .iter()
-            .map(|層| 道具を選ぶボタンを組む(層の表示名(*層), *層 == self.塗る層, 材質のブラシの設定の変更::層を選んだ(*層)))
+            .map(|層| 装飾を上書きした選択ボタンKind::道具を選ぶボタン.ボタンを組む(層の表示名(*層), *層 == self.塗る層, 材質のブラシの設定の変更::層を選んだ(*層)))
             .collect();
         棚のカードを組む(
             "地表の材質",
