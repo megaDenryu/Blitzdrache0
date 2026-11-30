@@ -5,7 +5,7 @@ use winit::event_loop::{ControlFlow, EventLoop};
 use crate::カタログerrordef::カタログError;
 use crate::カタログの受け手def::カタログの受け手;
 
-pub(crate) fn try_動かして閉じられるまで待つ() -> Result<(), カタログError> {
+pub(crate) fn try_カタログのウインドウを開いて閉じられるまで待つ() -> Result<(), カタログError> {
     let イベントループ = EventLoop::new()?;
     イベントループ.set_control_flow(ControlFlow::Wait);
     let mut 受け手 = カタログの受け手::new();

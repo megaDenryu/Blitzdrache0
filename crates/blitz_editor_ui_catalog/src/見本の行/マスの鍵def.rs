@@ -4,6 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::並べる行def::並べる行;
 use super::見本の状態def::見本の状態;
+use super::見本の識別子def::見本の識別子;
 
 /// マスの鍵とは、カタログの表のマスを、行と状態の組で見分ける値のことである。マスに置く見本の識別子と、マスごとの描き手の記録を引く鍵に使う。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -30,8 +31,8 @@ impl マスの鍵 {
         self.状態
     }
 
-    /// マスに置く見本の部品の識別子。同じ画面の中で重ならないよう、マスの行と状態と部品の種類から作る。
-    pub(crate) fn 識別子(self, 部品の種類: &str) -> String {
-        format!("見本-{}-{}-{}", self.行.名前(), self.状態.名前(), 部品の種類)
+    /// マスに置く見本の部品の識別子。同じ画面の中で重ならないよう、マスの行と状態から作る。
+    pub(crate) fn 識別子(self) -> 見本の識別子 {
+        見本の識別子::fromマスの鍵(self)
     }
 }
