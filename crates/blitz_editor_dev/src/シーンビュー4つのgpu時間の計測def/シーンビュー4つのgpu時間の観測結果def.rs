@@ -10,7 +10,7 @@ use super::検証層の有無def::検証層の有無;
 use super::検証層の観測def::検証層の観測;
 use super::計測の合否def::計測の合否;
 use super::計測の終わり方def::計測の終わり方;
-use crate::起動の入口::確かめた結果;
+use blitz_editor::起動の入口::確かめた結果;
 
 /// シーンビュー4つのGPU時間の観測結果とは、計測したGPUの名前と、計測の終わり方と、検証層の有無の組のことである。
 #[derive(Debug, Clone)]

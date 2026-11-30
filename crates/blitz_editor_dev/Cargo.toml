@@ -1,0 +1,17 @@
+[package]
+name = "blitz_editor_dev"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_display = { path = "../blitz_display" }
+blitz_editor = { path = "../blitz_editor" }
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_editor_view = { path = "../blitz_editor_view" }
+blitz_log = { path = "../blitz_log" }
+blitz_render = { path = "../blitz_render" }
+thiserror = { workspace = true }

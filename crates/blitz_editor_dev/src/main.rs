@@ -1,0 +1,45 @@
+//! エディターの開発用の実行ファイル。シーンビュー4つのGPU時間を計測し、ほかの起動は本体へ渡す。
+#![forbid(unsafe_code)]
+
+#[path = "シーンビュー4つのgpu時間の計測def.rs"]
+mod シーンビュー4つのgpu時間の計測def;
+#[path = "起動の指定def.rs"]
+mod 起動の指定def;
+
+use std::process::ExitCode;
+
+use blitz_editor::起動の入口::{self, 確かめる起動の終わり方};
+use シーンビュー4つのgpu時間の計測def::{シーンビュー4つのGPU時間の計測, シーンビュー4つのGPU時間の計測の計画};
+
+fn main() -> ExitCode {
+    let mut 引数 = std::env::args().skip(1).peekable();
+    if !起動の指定def::計測の語か(引数.peek().map(String::as_str)) {
+        return 起動の入口::起動の引数に従って実行して終了コードを返す(引数);
+    }
+    let フォルダー = match 起動の指定def::try_parse計測フォルダー(引数.skip(1)) {
+        Ok(フォルダー) => フォルダー,
+        Err(理由) => {
+            eprintln!("{理由}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let 計画 = シーンビュー4つのGPU時間の計測の計画::default();
+    let 答え = 計画.to起動の前の答え(&フォルダー);
+    let 計測 = シーンビュー4つのGPU時間の計測::from計画(計画);
+    match 起動の入口::確かめる起動を実行する(答え, Box::new(計測)) {
+        確かめる起動の終わり方::描き終えた { 結果, 検証層の指摘件数 } => {
+            for 行 in 結果.報告の行(検証層の指摘件数) {
+                println!("{行}");
+            }
+            if 結果.合格したか(検証層の指摘件数) { ExitCode::SUCCESS } else { ExitCode::FAILURE }
+        }
+        確かめる起動の終わり方::閉じられた => {
+            eprintln!("GPU時間の計測を終える前にウィンドウが閉じられた");
+            ExitCode::FAILURE
+        }
+        確かめる起動の終わり方::失敗した(理由) => {
+            eprintln!("{理由}");
+            ExitCode::FAILURE
+        }
+    }
+}
