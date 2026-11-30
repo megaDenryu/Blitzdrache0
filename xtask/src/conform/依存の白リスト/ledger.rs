@@ -93,7 +93,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 53] = [
+pub(super) const 白リスト: [(&str, &[&str]); 54] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -269,6 +269,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 53] = [
             "winit", // メインのウインドウの出来事のF3キーを読む
         ],
     ), // 開発用の実行ファイル。本体の入口へ開発用の画面を差し込んで起動する
+    ("blitz_editor_dev", &["blitz_design", "blitz_display", "blitz_editor", "blitz_editor_core", "blitz_editor_view", "blitz_log", "blitz_render", "thiserror"]),
     (
         "blitz_editor_view",
         &[

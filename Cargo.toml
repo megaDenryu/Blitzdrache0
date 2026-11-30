@@ -51,6 +51,7 @@ members = [
     "crates/blitz_chunk_editing_view",
     "crates/blitz_chunk_editing_export",
     "crates/blitz_editor",
+    "crates/blitz_editor_dev",
     "crates/blitz_editor_ui_catalog",
     "crates/editor_server",
     "xtask",

@@ -625,6 +625,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_editor_dev"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_display",
+ "blitz_editor",
+ "blitz_editor_core",
+ "blitz_editor_view",
+ "blitz_log",
+ "blitz_render",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_editor_draw_bundle"
 version = "0.1.0"
 dependencies = [
@@ -655,6 +669,7 @@ dependencies = [
  "blitz_design",
  "blitz_display",
  "blitz_editor_view",
+ "blitz_file",
  "blitz_render",
  "egui",
  "sengen_egui",
