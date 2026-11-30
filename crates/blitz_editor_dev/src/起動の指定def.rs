@@ -6,6 +6,8 @@ use thiserror::Error;
 use crate::シーンビュー4つのgpu時間の計測def::計測フォルダー;
 
 const シーンビュー4つのGPU時間の計測の語: &str = "--four-views-gpu-time";
+/// 画面の自動テストの語とは、画面の自動テストの起動を選ぶ引数 `--screen-check` を表す定数のことである。
+const 画面の自動テストの語: &str = "--screen-check";
 
 pub(crate) fn 計測の語か(最初の語: Option<&str>) -> bool {
     最初の語 == Some(シーンビュー4つのGPU時間の計測の語)
