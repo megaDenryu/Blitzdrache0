@@ -628,12 +628,16 @@ dependencies = [
 name = "blitz_editor_dev"
 version = "0.1.0"
 dependencies = [
+ "blitz_chunk_editing_core",
+ "blitz_chunk_editing_view",
  "blitz_design",
  "blitz_display",
  "blitz_editor",
  "blitz_editor_core",
  "blitz_editor_view",
+ "blitz_engine",
  "blitz_log",
+ "blitz_math",
  "blitz_render",
  "thiserror 2.0.19",
 ]
