@@ -17,6 +17,8 @@ mod ow4_bench;
 #[path = "peの表の読み取り.rs"]
 mod peの表の読み取り;
 mod smoke;
+#[path = "uiのカタログの起動.rs"]
+mod uiのカタログの起動;
 mod verify;
 #[path = "webの画面のコピー.rs"]
 mod webの画面のコピー;

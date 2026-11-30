@@ -19,7 +19,6 @@ use blitz_render::{提示の方式, 簡単な描き方の有無};
 pub(in crate::app) struct 画面の作り方 {
     pub(in crate::app) レンダラーの生成条件: blitz_render::レンダラーの生成条件, // 天空の見え方と見え方の方式の組が決めた7つ
     pub(in crate::app) 粒子表示: 粒子表示モード,
-    pub(in crate::app) 開発ui初期有効: bool,
     pub(in crate::app) 実表示計測要求: blitz_render::実表示計測要求,
 }
 

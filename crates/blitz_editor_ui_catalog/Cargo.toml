@@ -1,0 +1,21 @@
+[package]
+name = "blitz_editor_ui_catalog"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# UI のカタログの実行ファイル(実行ファイルだけのクレート。クレート名は仮の名前であり裁定待ちの語)。エディターとは別の開発の道具であり、[lib] を持たないため、ほかのクレートはこのクレートに依存できない。
+# SengenEgui の部品の種類と状態を、エディターのデザイン(標準とミュシャ風)で描き、デザインを切り替えて1つずつ見せる。エディター本体(blitz_editor)・エンジン・ゲームのクレートを知らない。
+# blitz_render は、描画の失敗の型を名指すためだけに使う。egui は、画面の描画の署名(`UIを描く画面` が受ける egui の本体)だけに使う。
+# 参照: `_doc/設計/UIのカタログの実装の設計.md` の2節と判断1。
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_display = { path = "../blitz_display" }
+blitz_editor_view = { path = "../blitz_editor_view" }
+blitz_render = { path = "../blitz_render" }
+egui = { workspace = true }
+sengen_egui = { workspace = true }
+thiserror = { workspace = true }
+winit = { workspace = true }

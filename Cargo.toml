@@ -43,6 +43,7 @@ members = [
     "crates/blitz_game_dll_loader",
     "crates/blitz_game_host",
     "crates/blitz_app",
+    "crates/blitz_app_dev",
     "crates/blitz_editor_view",
     "crates/blitz_editor_draw_bundle",
     "crates/blitz_art_nouveau_ornament",
@@ -50,6 +51,7 @@ members = [
     "crates/blitz_chunk_editing_view",
     "crates/blitz_chunk_editing_export",
     "crates/blitz_editor",
+    "crates/blitz_editor_ui_catalog",
     "crates/editor_server",
     "xtask",
 ]
@@ -87,12 +89,12 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 serde_json = { version = "1", features = ["raw_value"] }
 # 参照: README「利用ライブラリ」rayon の採用審査。チャンクごとに独立な生成と焼き直しの並列化専用、blitz_asset_compilerとblitz_chunk_editing_view(エディターのチャンクごとの頂点の焼き直し)だけが依存
 rayon = "1"
-# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用。eguiにはblitz_appとblitz_display(アプリのウインドウ)とblitz_editor_view(エディター基盤の画面)とblitz_engine_shared(エンジンの共有DLL)とblitz_game_host(ホストの部品)とblitz_art_nouveau_ornament_egui(ミュシャ風の装飾をeguiの図形へ変える)だけが依存し、egui-winitにはblitz_displayとblitz_engine_sharedだけが依存する
+# 参照: README「利用ライブラリ」egui/egui-winit の採用審査(M5)。開発用UI専用。eguiにはblitz_appとblitz_app_dev(開発用の実行ファイル)とblitz_display(アプリのウインドウ)とblitz_editor_view(エディター基盤の画面)とblitz_engine_shared(エンジンの共有DLL)とblitz_game_host(ホストの部品)とblitz_art_nouveau_ornament_egui(ミュシャ風の装飾をeguiの図形へ変える)とblitz_editor_ui_catalog(UIのカタログの実行ファイル)だけが依存し、egui-winitにはblitz_displayとblitz_engine_sharedだけが依存する
 egui = "0.32"
 egui-winit = { version = "0.32", default-features = false, features = ["clipboard"] }
-# 参照: README「利用ライブラリ」sengen_egui の採用審査。エディターの画面を宣言的に組む専用、blitz_editor(エディターの実行ファイル)とblitz_editor_view(エディター基盤の画面)とblitz_chunk_editing_view(チャンク編集の道具の画面)とblitz_timeline_editing_view(タイムライン編集の道具の画面)とblitz_model_editing_view(モデル編集の道具の画面)のみが依存する
+# 参照: README「利用ライブラリ」sengen_egui の採用審査。エディターの画面を宣言的に組む専用、blitz_editor(エディターの実行ファイル)とblitz_editor_view(エディター基盤の画面)とblitz_chunk_editing_view(チャンク編集の道具の画面)とblitz_timeline_editing_view(タイムライン編集の道具の画面)とblitz_model_editing_view(モデル編集の道具の画面)とblitz_editor_ui_catalog(UIのカタログの実行ファイル)のみが依存する
 # crates.ioへ未公開のためgit依存であり、rev を固定する。eguiのマイナー版は上の egui と揃える(揃わないとeguiが2つ入る)
-sengen_egui = { git = "https://github.com/megaDenryu/SengenEgui", rev = "7cdd145125e4df6575aafc4903daaa27f4111e54" }
+sengen_egui = { git = "https://github.com/megaDenryu/SengenEgui", rev = "064b8b272461b679f0d76fa0eeac216597885442" }
 # 参照: README「利用ライブラリ」rfd の採用審査。OS 標準のファイル選択と確認の画面専用、blitz_editor_view(エディター基盤の画面)のみが依存する(判断19)
 rfd = "0.15"
 # 参照: README「利用ライブラリ」qrcode の採用審査。Web の画面のパネルの QR コードの升目を作る専用、blitz_editor_view(エディター基盤の画面)のみが依存する。既定機能(image と svg)を切り、画像のクレートを引かない
