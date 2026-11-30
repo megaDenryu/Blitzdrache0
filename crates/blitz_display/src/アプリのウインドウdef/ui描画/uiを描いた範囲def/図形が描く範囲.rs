@@ -2,21 +2,17 @@
 
 use std::sync::Arc;
 
-use blitz_design::{MValueObject, M不変Data};
 use egui::epaint::{ClippedShape, Mesh, RectShape, Shape};
 use egui::{Color32, Rect, pos2};
 
 use super::super::論理座標の矩形;
 
-/// 物理画素へ写す前の、1つの図形が切り抜きの内側で描く範囲。
+/// 物理画素へ写す前の、1つの図形が切り抜きの内側で描く範囲。メッシュは egui のメッシュを共有の参照で借りたまま運ぶ途中の値なので、設計解釈マーカーを付けない。
 #[derive(Clone, PartialEq)]
 pub(in super::super) enum 図形が描く論理座標の範囲 {
     矩形(論理座標の矩形),
     メッシュ { メッシュ: Arc<Mesh>, 切り抜き: Rect },
 }
-
-impl M不変Data for 図形が描く論理座標の範囲 {}
-impl MValueObject for 図形が描く論理座標の範囲 {}
 
 pub(super) fn calc図形が描く範囲(図形: &[ClippedShape]) -> Vec<図形が描く論理座標の範囲> {
     let mut 範囲 = Vec::new();
