@@ -13,7 +13,7 @@ use winit::window::Window;
 
 #[cfg(windows)]
 use crate::アプリのアイコンdef::アプリのアイコン;
-use crate::アプリのウインドウの作り方def::アプリのウインドウの作り方;
+use crate::起動の入口::アプリのウインドウの作り方;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::シーンビューdef::シーンビューの見え方;
 

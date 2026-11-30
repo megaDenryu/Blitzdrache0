@@ -15,7 +15,7 @@ use blitz_scene_conversion::台帳へ戻す発行受け皿;
 use super::この描画の描く対象;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューdef::{この描画の3dの絵の材料, シーンを描いた報告, シーンビューの見え方};
-use crate::画面の自動テストdef::この描画の描き方;
+use crate::起動の入口::この描画の描き方;
 use crate::開いているシーンビューの管理def::開いているシーンビューの管理;
 
 #[path = "シーンビューを描く工程/この描画の3dの絵の入力listdef.rs"]
