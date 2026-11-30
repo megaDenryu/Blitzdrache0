@@ -25,12 +25,16 @@ mod ui描画の変換結果def;
 mod テクスチャの補間の変換;
 #[path = "ui描画/テクスチャミラーdef.rs"]
 mod テクスチャミラーdef;
+#[path = "ui描画/使い回すメッシュの控えdef.rs"]
+mod 使い回すメッシュの控えdef;
 #[path = "ui描画/再描画の要求def.rs"]
 mod 再描画の要求def;
 #[path = "ui描画/削除の待ち行列def.rs"]
 mod 削除の待ち行列def;
 #[path = "ui描画/図形listの描画データへの変換.rs"]
 mod 図形listの描画データへの変換;
+#[path = "ui描画/描く順のメッシュの組み立てdef.rs"]
+mod 描く順のメッシュの組み立てdef;
 #[path = "ui描画/描画用のテクスチャ識別子def.rs"]
 mod 描画用のテクスチャ識別子def;
 #[path = "ui描画/有限の待ち時間def.rs"]
