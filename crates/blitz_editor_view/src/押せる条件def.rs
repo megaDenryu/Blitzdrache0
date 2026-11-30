@@ -10,7 +10,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 pub use 押せない理由def::押せない理由;
 pub(crate) use 押せる状況def::押せる状況;
-pub(crate) use 操作の可否def::操作の可否;
+pub use 操作の可否def::操作の可否;
 
 /// 押せる条件とは、操作の行とボタンを押せる見た目で出すために必要な条件のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
