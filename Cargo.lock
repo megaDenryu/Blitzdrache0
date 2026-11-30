@@ -666,6 +666,7 @@ dependencies = [
 name = "blitz_editor_ui_catalog"
 version = "0.1.0"
 dependencies = [
+ "blitz_art_nouveau_ornament",
  "blitz_design",
  "blitz_display",
  "blitz_editor_view",
