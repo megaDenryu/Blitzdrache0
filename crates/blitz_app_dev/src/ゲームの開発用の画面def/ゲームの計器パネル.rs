@@ -5,7 +5,7 @@ use blitz_game::{移動状態, 遮蔽の判定};
 
 use blitz_world_execution::ホストが使う名前::{カメラの計器, 直前の刻みの移動, 直前の描画のカメラ, 移動とカメラの計器, 移動の計器};
 
-const 操作の説明list: [&str; 10] = [
+const 操作の説明の一覧: [&str; 10] = [
     "矢印キー: 歩く",
     "左Shift: 走る",
     "Space: ジャンプ",
@@ -24,7 +24,7 @@ pub(super) fn render移動とカメラの計器(ctx: &egui::Context, 計器: &�
 
 fn 計器を並べる(ui: &mut egui::Ui, 計器: &移動とカメラの計器) {
     ui.label("操作の一覧");
-    for 行 in 操作の説明list {
+    for 行 in 操作の説明の一覧 {
         ui.label(format!("  {行}"));
     }
     ui.separator();
