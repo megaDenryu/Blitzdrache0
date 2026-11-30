@@ -10,7 +10,7 @@ use super::検証層の有無def::検証層の有無;
 use super::検証層の観測def::検証層の観測;
 use super::計測の合否def::計測の合否;
 use super::計測の終わり方def::計測の終わり方;
-use blitz_editor::起動の入口::確かめた結果;
+use blitz_editor::起動の入口::開発用の起動の結果;
 
 /// シーンビュー4つのGPU時間の観測結果とは、計測したGPUの名前と、計測の終わり方と、検証層の有無の組のことである。
 #[derive(Debug, Clone)]
@@ -34,7 +34,7 @@ impl シーンビュー4つのGPU時間の観測結果 {
     }
 }
 
-impl 確かめた結果 for シーンビュー4つのGPU時間の観測結果 {
+impl 開発用の起動の結果 for シーンビュー4つのGPU時間の観測結果 {
     fn 合格したか(&self, 検証層の指摘件数: u64) -> bool {
         self.calc合否(検証層の指摘件数).合格したか()
     }

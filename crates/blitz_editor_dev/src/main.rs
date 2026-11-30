@@ -8,7 +8,7 @@ mod 起動の指定def;
 
 use std::process::ExitCode;
 
-use blitz_editor::起動の入口::{self, 確かめる起動の終わり方};
+use blitz_editor::起動の入口::{self, 開発用の起動の終わり方};
 use シーンビュー4つのgpu時間の計測def::{シーンビュー4つのGPU時間の計測, シーンビュー4つのGPU時間の計測の計画};
 
 fn main() -> ExitCode {
@@ -24,20 +24,20 @@ fn main() -> ExitCode {
         }
     };
     let 計画 = シーンビュー4つのGPU時間の計測の計画::default();
-    let 答え = 計画.to起動の前の答え(&フォルダー);
+    let 条件 = 計画.to開発用の起動の条件(&フォルダー);
     let 計測 = シーンビュー4つのGPU時間の計測::from計画(計画);
-    match 起動の入口::確かめる起動を実行する(答え, Box::new(計測)) {
-        確かめる起動の終わり方::描き終えた { 結果, 検証層の指摘件数 } => {
+    match 起動の入口::開発用の起動を実行する(条件, Box::new(計測)) {
+        開発用の起動の終わり方::描き終えた { 結果, 検証層の指摘件数 } => {
             for 行 in 結果.報告の行(検証層の指摘件数) {
                 println!("{行}");
             }
             if 結果.合格したか(検証層の指摘件数) { ExitCode::SUCCESS } else { ExitCode::FAILURE }
         }
-        確かめる起動の終わり方::閉じられた => {
+        開発用の起動の終わり方::閉じられた => {
             eprintln!("GPU時間の計測を終える前にウィンドウが閉じられた");
             ExitCode::FAILURE
         }
-        確かめる起動の終わり方::失敗した(理由) => {
+        開発用の起動の終わり方::失敗した(理由) => {
             eprintln!("{理由}");
             ExitCode::FAILURE
         }
