@@ -21,8 +21,8 @@ impl M不変Data for メインのウインドウへの人の入力 {}
 impl MValueObject for メインのウインドウへの人の入力 {}
 
 impl メインのウインドウへの人の入力 {
-    /// 人が同じ入力をしたときにメインのウインドウが受ける出来事。装置の識別子は winit がテスト用に答える値である。
-    pub(crate) fn toウインドウの出来事(self) -> WindowEvent {
+    /// 人が同じ入力をしたときにメインのウインドウが受ける出来事。装置の識別子は winit が用意するダミー値である。
+    pub(crate) fn toウインドウの出来事(&self) -> WindowEvent {
         match self {
             Self::カーソルを動かす(位置) => WindowEvent::CursorMoved {
                 device_id: DeviceId::dummy(),
