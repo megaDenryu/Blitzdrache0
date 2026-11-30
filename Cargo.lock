@@ -414,6 +414,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_app_dev"
+version = "0.1.0"
+dependencies = [
+ "blitz_app"
+ "blitz_appearance"
+ "blitz_game"
+ "blitz_running_world"
+ "blitz_world_execution"
+ "egui"
+ "winit"
+]
+
+[[package]]
 name = "blitz_appearance"
 version = "0.1.0"
 dependencies = [
@@ -634,6 +647,20 @@ dependencies = [
  "thiserror 2.0.19",
  "tokio",
  "tower-http",
+]
+
+[[package]]
+name = "blitz_editor_ui_catalog"
+version = "0.1.0"
+dependencies = [
+ "blitz_design"
+ "blitz_display"
+ "blitz_editor_view"
+ "blitz_render"
+ "egui"
+ "sengen_egui"
+ "thiserror 2.0.19"
+ "winit"
 ]
 
 [[package]]
