@@ -35,6 +35,30 @@ impl MValueObject for 容器の行 {}
     }
 }
 
+impl 容器の行 {
+    /// マスの見本のパネルを並べる容器へ、画面の描き手の組の枠の描き手を当てる行か。
+    pub(crate) const fn 枠の描き手を当てる行か(self) -> bool {
+        match self {
+            Self::パネルを並べる => true,
+            Self::積み
+            | Self::スクロール
+            | Self::仮想列
+            | Self::折り畳み見出し
+            | Self::格子
+            | Self::ウィンドウ
+            | Self::パネル
+            | Self::タブ列
+            | Self::メニューバー
+            | Self::メニュー
+            | Self::モーダル
+            | Self::使える大きさから組む
+            | Self::重ね
+            | Self::大きさを決めた領域
+            | Self::割合の矩形へ置く => false,
+        }
+    }
+}
+
 /// 容器の選択肢が当たる行を判定する。
 pub(crate) fn 容器の部品の行を判定する<M>(部品: &容器<M>) -> 容器の行 {
     match 部品 {
