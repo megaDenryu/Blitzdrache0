@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 
 use blitz_file::{ディレクトリの中の項目, 絶対ファイルパス};
 
-use crate::開発用の起動のログ名の先頭def::廃止した開発用のログ名の先頭list;
+use crate::開発用の起動のログ名の先頭def::廃止した開発用のログ名の先頭LIST;
 use crate::{ログの1件, ログのディレクトリのパス, ログの出力元, ログの起動Kind, ログの重要度, 起動ごとのログ名};
 
 const ログ名の先頭ごとに残す起動の数: usize = 20;
@@ -22,7 +22,7 @@ impl ログのディレクトリのパス {
             }
         };
         let mut ログ名の先頭ごとの起動map = BTreeMap::<&str, BTreeMap<起動ごとのログ名, Vec<&絶対ファイルパス>>>::new();
-        for &先頭の文字列 in ログの起動Kind::製品のログ名の先頭の一覧.iter().chain(廃止した開発用のログ名の先頭list) {
+        for &先頭の文字列 in ログの起動Kind::製品のログ名の先頭LIST.iter().chain(廃止した開発用のログ名の先頭LIST) {
             ログ名の先頭ごとの起動map.insert(先頭の文字列, BTreeMap::new());
         }
         ログ名の先頭ごとの起動map.entry(今回のログ名の先頭.文字列()).or_default();
@@ -43,7 +43,7 @@ impl ログのディレクトリのパス {
                 起動ごとのファイルmap.remove(&今回の起動名);
                 残す起動の数 -= 1;
             }
-            if 廃止した開発用のログ名の先頭list.contains(&先頭の文字列) && !ログの起動Kind::製品のログ名の先頭の一覧.contains(&先頭の文字列) {
+            if 廃止した開発用のログ名の先頭LIST.contains(&先頭の文字列) && !ログの起動Kind::製品のログ名の先頭LIST.contains(&先頭の文字列) {
                 残す起動の数 = 0;
             }
             for (_, ファイルlist) in 起動ごとのファイルmap.into_iter().rev().skip(残す起動の数) {
