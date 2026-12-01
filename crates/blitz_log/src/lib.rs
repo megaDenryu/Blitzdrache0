@@ -41,6 +41,8 @@ mod 起動ごとのログのパスdef;
 mod 起動ごとのログのファイルdef;
 #[path = "起動ごとのログ名def.rs"]
 mod 起動ごとのログ名def;
+#[path = "開発用の起動のログ名の先頭def.rs"]
+mod 開発用の起動のログ名の先頭def;
 
 pub use プロセス番号def::プロセス番号;
 pub use ログの1件def::ログの1件;
@@ -53,3 +55,4 @@ pub use ログの重要度def::ログの重要度;
 pub use ログを出した場所def::ログを出した場所;
 pub use 協定世界時の時刻def::協定世界時の時刻;
 pub use 起動ごとのログ名def::起動ごとのログ名;
+pub use 開発用の起動のログ名の先頭def::開発用の起動のログ名の先頭;

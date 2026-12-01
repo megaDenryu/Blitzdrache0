@@ -348,7 +348,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 54] = [
             "blitz_design",
             "blitz_dev_build_record", // feature 試遊のときだけ入る任意の依存。開発中のビルドの記録の形と識別値を使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_display",
-            "blitz_editor_core", // 開くファイルの履歴の上限の件数と、画面の自動テストの保存先を層3の型で作る
+            "blitz_editor_core", // 開いているファイルの管理・編集ファイルの識別子・プロジェクトとパスの型・利用者ごとの設定のパス・保存の形の版を、層3の型で扱う
             "blitz_editor_draw_bundle",
             "blitz_editor_gateway", // Web ゲートウェイを画面なしの起動で起動し、要求の届け先を実装して配線する
             "blitz_editor_view",

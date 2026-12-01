@@ -7,7 +7,9 @@ mod 画面の自動テストの計画def;
 #[path = "起動の指定def/画面の自動テストの起動の指定def.rs"]
 mod 画面の自動テストの起動の指定def;
 
+use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::ルートの生成Error;
+use blitz_log::開発用の起動のログ名の先頭;
 use thiserror::Error;
 
 use crate::シーンビュー4つのgpu時間の計測def::計測フォルダー;
@@ -23,12 +25,42 @@ const 画面の自動テストの語: &str = "--screen-check";
 /// 画面の自動テストの語の後に描く回数が無いときの描く回数。起動から3分の1でカメラを倒し、その後に自動露出の収束を待つ時間(10秒)より長く描き続ける1200回に、性能の要求の自動テストを終えた後にシーンビュー4つの自動テストが使う描画の数を足した回数である。カメラを倒す描画は1200回の3分の1のまま動かない(`画面の自動テストの計画::カメラを倒す描画の番号`)。
 const 既定の描く回数: 描く回数 = 描く回数::from定数(1200 + シーンビュー4つの自動テストに要る描画の数);
 
-pub(crate) fn 計測の語か(最初の語: Option<&str>) -> bool {
-    最初の語 == Some(シーンビュー4つのGPU時間の計測の語)
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum 開発用の起動Kind {
+    シーンビュー4つのGPU時間の計測,
+    画面の自動テスト,
 }
 
-pub(crate) fn 画面の自動テストの語か(最初の語: Option<&str>) -> bool {
-    最初の語 == Some(画面の自動テストの語)
+impl M不変Data for 開発用の起動Kind {}
+impl MValueObject for 開発用の起動Kind {}
+
+// 最初の引数と照合する選択肢の配列、各選択肢の引数の文字列、ログ名の先頭を同じ対応から作る。
+macro_rules! 開発用の起動Kindとログ名の先頭を定義する {
+    ($( $選択肢:ident => ($語:ident, $先頭の文字列:literal) ),+ $(,)?) => {
+        impl 開発用の起動Kind {
+            pub(crate) fn from最初の引数(最初の引数: &str) -> Option<Self> {
+                [$(Self::$選択肢),+].into_iter().find(|語| 語.文字列() == 最初の引数)
+            }
+
+            fn 文字列(self) -> &'static str {
+                match self { $(Self::$選択肢 => $語),+ }
+            }
+
+            pub(crate) fn ログ名の先頭(self) -> 開発用の起動のログ名の先頭 {
+                match self {
+                    $(Self::$選択肢 => {
+                        const ログ名の先頭: 開発用の起動のログ名の先頭 = 開発用の起動のログ名の先頭::from定数($先頭の文字列);
+                        ログ名の先頭
+                    }),+
+                }
+            }
+        }
+    };
+}
+
+開発用の起動Kindとログ名の先頭を定義する! {
+    シーンビュー4つのGPU時間の計測 => (シーンビュー4つのGPU時間の計測の語, "GPU時間の計測"),
+    画面の自動テスト => (画面の自動テストの語, "画面の自動テスト"),
 }
 
 /// 計測の引数のparseErrorとは、GPU時間の計測の語の後の引数を解析できなかった理由のことである。
