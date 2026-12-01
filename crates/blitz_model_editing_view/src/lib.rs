@@ -96,8 +96,14 @@ mod 値で塗り分けた面の作り直しerrordef;
 mod 値で塗り分ける材料def;
 #[path = "層の状態の表記.rs"]
 mod 層の状態の表記;
+#[path = "層の番号def.rs"]
+mod 層の番号def;
+#[path = "層の種類def.rs"]
+mod 層の種類def;
 #[path = "層の行def.rs"]
 mod 層の行def;
+#[path = "層を足すメニューの区分def.rs"]
+mod 層を足すメニューの区分def;
 #[path = "当て先の表記.rs"]
 mod 当て先の表記;
 #[path = "形の層の一覧のパネルdef.rs"]
@@ -126,6 +132,8 @@ mod 扱う形を決める材料def;
 mod 拾った要素def;
 #[path = "操作に必要な選択要素def.rs"]
 mod 操作に必要な選択要素def;
+#[path = "操作の層の種類def.rs"]
+mod 操作の層の種類def;
 #[path = "映しているファイルdef.rs"]
 mod 映しているファイルdef;
 #[path = "木の組み方.rs"]
