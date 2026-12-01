@@ -65,7 +65,7 @@ impl UVの三角形List {
     }
 
     // 三角形を足すメソッドが返した通し番号の範囲の三角形のうち、対象の位置に一番近い点の重心座標で、角の UV を混ぜた UV。同じ距離なら通し番号の小さい三角形を採る。範囲が空なら None を返す。
-    pub(in super::super) fn find範囲内の最近点のuv(&self, 範囲: Range<usize>, 対象: 位置<ローカル>) -> Option<面の角のUV> {
+    pub(in super::super) fn find通し番号の範囲の最近点のuv(&self, 範囲: Range<usize>, 対象: 位置<ローカル>) -> Option<面の角のUV> {
         let mut 最近点: Option<(&UVの三角形, 最近点の距離と重心座標)> = None;
         for 三角形 in &self.三角形list[範囲] {
             let 候補 = 三角形.calc最近点(対象);
