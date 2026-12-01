@@ -41,7 +41,7 @@ impl UVの層 {
                     } else {
                         控えの角list.iter().position(|控えの頂点| 控えの頂点 == 頂点)
                     };
-                    控えの角の添字.map(|添字| self.uvlist()[控えの面の最初の角list[控えの添字] + 添字])
+                    控えの角の添字.map(|位置| self.uvlist()[控えの面の最初の角list[控えの添字] + 位置])
                 }));
             }
         }
