@@ -9,9 +9,10 @@ use winit::event_loop::ActiveEventLoop;
 
 use super::イベントループの受け手;
 use super::再生を始める前の手順def::再生を始める前の手順;
+use crate::入口ごとのウィンドウの値def::入口ごとのウィンドウの値;
 use crate::書き換えのために借りた開いているファイルの管理def::書き換えのために借りた開いているファイルの管理;
 
-impl イベントループの受け手 {
+impl<値: 入口ごとのウィンドウの値> イベントループの受け手<値> {
     /// 再生を始める要求があれば取り出し、再生を始める前の手順を順に行う。手順がエディターの描画の失敗と同じ誤りを返したら、エディターを止める。待機に入る前に呼ぶ。
     pub(super) fn 再生を始める求めがあれば手順を順に行う(&mut self, イベントループ: &ActiveEventLoop) {
         let Some(組) = self.ウィンドウと選び方.as_mut() else { return };

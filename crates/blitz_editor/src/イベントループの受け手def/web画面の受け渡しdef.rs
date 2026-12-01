@@ -10,8 +10,9 @@ use blitz_editor_view::{Web配信の操作, Web配信の設定};
 use super::イベントループの受け手;
 use super::ウィンドウと選び方def::ウィンドウと選び方;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
+use crate::入口ごとのウィンドウの値def::入口ごとのウィンドウの値;
 
-impl イベントループの受け手 {
+impl<値: 入口ごとのウィンドウの値> イベントループの受け手<値> {
     /// 描画1回が返した、Web の画面のパネルが求めた操作を行う。できなかったことは、お知らせ欄で知らせる。
     pub(super) fn web画面が求めた操作を行う(&mut self, web配信の操作list: Vec<Web配信の操作>) {
         for 求め in web配信の操作list {

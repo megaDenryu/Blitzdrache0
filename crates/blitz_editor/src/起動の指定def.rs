@@ -11,8 +11,6 @@ use blitz_editor_core::{ルートの生成Error, 絶対ディレクトリパス}
 mod 起動の指定のreaderrordef;
 pub(crate) use 起動の指定のreaderrordef::起動の指定のreadError;
 
-use crate::ウインドウのある起動def::ウインドウのある起動;
-
 /// 編集する起動のプロジェクトフォルダーを指定する引数の語。
 pub(crate) const プロジェクトを指定する語: &str = "--project";
 
@@ -43,8 +41,8 @@ impl 起動の指定 {
         }
     }
 
-    /// 読んだ起動の指定を、ウインドウのある起動の区別へ移す。
-    pub(crate) fn intoウインドウのある起動(self) -> ウインドウのある起動 {
-        ウインドウのある起動::編集する(self.プロジェクトフォルダー)
+    /// 人が編集する起動へ渡すプロジェクトフォルダーを取り出す。
+    pub(crate) fn intoプロジェクトフォルダー(self) -> 絶対ディレクトリパス {
+        self.プロジェクトフォルダー
     }
 }
