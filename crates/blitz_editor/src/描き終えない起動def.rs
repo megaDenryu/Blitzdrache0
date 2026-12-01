@@ -2,9 +2,7 @@
 
 use blitz_render::レンダラーの観測;
 
-use crate::ウインドウのある起動def::ウインドウのある起動;
-use crate::エディターの動作の種類def::エディターの動作Kind;
-use crate::エディターの描画エラーdef::エディターの描画Error;
+use crate::エディターの動作の種類def::人が編集する動作;
 use crate::入口ごとの描き終えた値def::入口ごとの描き終えた値;
 use crate::起動の入口::描画を終えた材料;
 
@@ -12,13 +10,10 @@ use crate::起動の入口::描画を終えた材料;
 pub(crate) enum 描き終えない起動 {}
 
 impl 入口ごとの描き終えた値 for 描き終えない起動 {
+    type 動作 = 人が編集する動作;
     type 開く前の指定 = ();
 
-    fn ウインドウのある起動を作る((): Self::開く前の指定) -> ウインドウのある起動 {
-        ウインドウのある起動::編集する
-    }
-
-    fn try_from描画を終えた材料(_: &mut エディターの動作Kind, _: 描画を終えた材料, _: レンダラーの観測<'_>) -> Result<Option<Self>, エディターの描画Error> {
-        Ok(None)
+    fn from描画を終えた材料(_: &mut Self::動作, _: 描画を終えた材料, _: レンダラーの観測<'_>) -> Option<Self> {
+        None
     }
 }
