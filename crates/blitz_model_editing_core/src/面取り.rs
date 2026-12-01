@@ -16,8 +16,8 @@ mod 面の角と2本の辺def;
 mod 面の角の形def;
 #[path = "面取り/面取りする辺setdef.rs"]
 mod 面取りする辺setdef;
-#[path = "面取り/面取りで足した頂点の番号def.rs"]
-mod 面取りで足した頂点の番号def;
+#[path = "面取り/面取りで足した頂点の索引def.rs"]
+mod 面取りで足した頂点の索引def;
 #[path = "面取り/面取りの後の角def.rs"]
 mod 面取りの後の角def;
 #[path = "面取り/面取りの後の面def.rs"]

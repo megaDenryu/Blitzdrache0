@@ -1,4 +1,4 @@
-//! 面取りの設定: 面取りの幅。検めて作る。
+//! 面取りの設定: 面取りの幅。範囲を確認して作る。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
@@ -18,7 +18,7 @@ impl M不変Data for 面取りの設定 {}
 impl MValueObject for 面取りの設定 {}
 
 impl 面取りの設定 {
-    /// 幅を検めて、面取りの設定を作る。幅が0以下か、10000メートルを超えれば拒む。
+    /// 幅が範囲内か確認して、面取りの設定を作る。幅が0以下か、10000メートルを超えれば拒む。
     pub fn try_from幅(幅: メートル) -> Result<Self, 面取りの設定の生成Error> {
         if 幅 > メートル::new(0.0) && 幅 <= 幅の上限 {
             Ok(Self { 幅 })
