@@ -9,6 +9,8 @@ mod シーンビュー4つのgpu時間の計測def;
 mod テストツール;
 #[path = "描く回数def.rs"]
 mod 描く回数def;
+#[path = "描画の番号def.rs"]
+mod 描画の番号def;
 #[path = "画面の自動テストdef.rs"]
 mod 画面の自動テストdef;
 #[path = "起動の指定def.rs"]
