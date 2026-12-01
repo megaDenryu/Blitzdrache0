@@ -21,7 +21,7 @@ impl ログのディレクトリのパス {
             }
         };
         let mut ログ名の先頭ごとの起動map = BTreeMap::<&str, BTreeMap<起動ごとのログ名, Vec<&絶対ファイルパス>>>::new();
-        for &先頭の文字列 in ログの起動Kind::製品のログ名の先頭list {
+        for &先頭の文字列 in ログの起動Kind::製品のログ名の先頭の一覧 {
             ログ名の先頭ごとの起動map.insert(先頭の文字列, BTreeMap::new());
         }
         ログ名の先頭ごとの起動map.entry(今回のログ名の先頭.文字列()).or_default();

@@ -18,7 +18,7 @@ pub enum ログの起動Kind {
 macro_rules! 製品の起動とログ名の先頭を定義する {
     ($( $種類:ident => $先頭の文字列:literal ),+ $(,)?) => {
         impl ログの起動Kind {
-            pub(crate) const 製品のログ名の先頭list: &'static [&'static str] = &[$($先頭の文字列),+];
+            pub(crate) const 製品のログ名の先頭の一覧: &'static [&'static str] = &[$($先頭の文字列),+];
 
             /// ファイル名の先頭に使う文字列。
             pub const fn 文字列(self) -> &'static str {
