@@ -22,7 +22,7 @@ impl 面の角のUV素データ {
         }
     }
 
-    // 2つの成分が有限かを確かめて、面の角の UV を作る。値は変えない。
+    // 2つの成分が有限かを確認して、面の角の UV を作る。値は変えない。
     pub(super) fn try_to面の角のuv(&self) -> Result<面の角のUV, モデルの値の確認Error> {
         match self.置いた位置 {
             None => Ok(面の角のUV::未設定),
