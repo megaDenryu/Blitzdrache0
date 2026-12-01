@@ -136,6 +136,8 @@ mod 操作に必要な選択要素def;
 mod 操作の層の種類def;
 #[path = "映しているファイルdef.rs"]
 mod 映しているファイルdef;
+#[path = "映している形の材料def.rs"]
+mod 映している形の材料def;
 #[path = "木の組み方.rs"]
 mod 木の組み方;
 #[path = "材質の割り当ての押下def.rs"]
