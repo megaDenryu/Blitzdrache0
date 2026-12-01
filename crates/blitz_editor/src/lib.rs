@@ -30,8 +30,8 @@ mod アイコンのリソースの番号の定義;
 mod アプリのアイコンdef;
 #[path = "イベントループの受け手def.rs"]
 mod イベントループの受け手def;
-#[path = "イベントループの終わり方def.rs"]
-mod イベントループの終わり方def;
+#[path = "イベントループの終わり方resultdef.rs"]
+mod イベントループの終わり方resultdef;
 #[path = "ウインドウのある起動def.rs"]
 mod ウインドウのある起動def;
 #[path = "エディターdef.rs"]
