@@ -10,10 +10,9 @@ pub struct 起動ごとのログ名(String);
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct ログ名の先頭の表記<'a>(&'a str);
 
-impl ログ名の先頭の表記<'_> {
-    pub(crate) fn 同じ表記の起動名(&self, ファイル名: &str) -> Option<起動ごとのログ名> {
-        let (表記, 起動名) = 起動ごとのログ名::from既存ファイルの名前(ファイル名)?;
-        (*self == 表記).then_some(起動名)
+impl<'a> ログ名の先頭の表記<'a> {
+    pub(crate) fn 文字列(self) -> &'a str {
+        self.0
     }
 }
 
