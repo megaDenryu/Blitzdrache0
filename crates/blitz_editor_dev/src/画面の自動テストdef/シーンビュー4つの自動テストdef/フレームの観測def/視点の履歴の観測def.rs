@@ -2,52 +2,29 @@
 //! 計算し直した値は、描く工程が視点を求めるのと同じ口を、記録の無い視点の履歴に当てて求める。記録した値がこれと一致することが、描いた視点を正しいシーンビューの視点の履歴へ記録した証拠になる。
 //! 参照: `_doc/設計/映し方と描き方の実装の設計.md`「4.6」の U5a2b の行
 
-use blitz_design::{MValueObject, M不変Data, M観測結果};
+use blitz_design::{M不変Data, M観測結果};
 use blitz_editor::起動の入口::前フレームの視点情報;
-use blitz_math::{クリップ, ワールド, 変換, 大域ワールド位置};
-
-/// 視点の履歴の値とは、視点の履歴が前フレームとして保つ、ずらし無しのビュー射影とカメラ大域原点の組のことである。
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct 視点の履歴の値 {
-    ずらし無しビュー射影: 変換<ワールド, クリップ>,
-    カメラ大域原点: 大域ワールド位置,
-}
-
-impl M不変Data for 視点の履歴の値 {}
-impl MValueObject for 視点の履歴の値 {}
-
-impl 視点の履歴の値 {
-    pub(crate) fn new(ずらし無しビュー射影: 変換<ワールド, クリップ>, カメラ大域原点: 大域ワールド位置) -> Self {
-        Self {
-            ずらし無しビュー射影, カメラ大域原点
-        }
-    }
-
-    pub(crate) fn from前フレームの視点情報(情報: 前フレームの視点情報) -> Self {
-        Self::new(情報.ずらし無しビュー射影(), 情報.カメラ大域原点())
-    }
-}
 
 /// 視点の履歴の観測とは、シーンビューの視点の履歴が記録した値(記録していなければ無い)と、そのシーンビューのカメラと矩形から計算し直した値(矩形が無ければ無い)の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 視点の履歴の観測 {
-    記録した: Option<視点の履歴の値>,
-    計算し直した: Option<視点の履歴の値>,
+    記録した: Option<前フレームの視点情報>,
+    計算し直した: Option<前フレームの視点情報>,
 }
 
 impl M不変Data for 視点の履歴の観測 {}
 impl M観測結果 for 視点の履歴の観測 {}
 
 impl 視点の履歴の観測 {
-    pub(crate) fn new(記録した: Option<視点の履歴の値>, 計算し直した: Option<視点の履歴の値>) -> Self {
+    pub(crate) fn new(記録した: Option<前フレームの視点情報>, 計算し直した: Option<前フレームの視点情報>) -> Self {
         Self { 記録した, 計算し直した }
     }
 
-    pub(crate) fn 記録した(&self) -> Option<視点の履歴の値> {
+    pub(crate) fn 記録した(&self) -> Option<前フレームの視点情報> {
         self.記録した
     }
 
-    pub(crate) fn 計算し直した(&self) -> Option<視点の履歴の値> {
+    pub(crate) fn 計算し直した(&self) -> Option<前フレームの視点情報> {
         self.計算し直した
     }
 }

@@ -29,9 +29,4 @@ impl 注視点までの距離の倍率 {
     pub fn 逆数(self) -> Self {
         Self { 倍率: self.倍率.recip() }
     }
-
-    /// 倍率。
-    pub fn 倍率(self) -> f32 {
-        self.倍率
-    }
 }
