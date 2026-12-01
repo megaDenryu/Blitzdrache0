@@ -23,13 +23,13 @@ use std::time::Instant;
 use blitz_editor::起動の入口::{self, 開発用の起動の終わり方};
 use シーンビュー4つのgpu時間の計測def::{シーンビュー4つのGPU時間の計測, シーンビュー4つのGPU時間の計測の計画};
 use 画面の自動テストdef::画面の自動テスト;
-use 起動の指定def::開発用の起動の語;
+use 起動の指定def::開発用の起動Kind;
 
 fn main() -> ExitCode {
     let mut 引数 = std::env::args().skip(1).peekable();
-    match 引数.peek().map(String::as_str).and_then(開発用の起動の語::from最初の引数) {
-        Some(開発用の起動の語::シーンビュー4つのGPU時間の計測) => シーンビュー4つのgpu時間を計測する(引数.skip(1)),
-        Some(開発用の起動の語::画面の自動テスト) => 画面を自動テストする(引数.skip(1)),
+    match 引数.peek().map(String::as_str).and_then(開発用の起動Kind::from最初の引数) {
+        Some(開発用の起動Kind::シーンビュー4つのGPU時間の計測) => シーンビュー4つのgpu時間を計測する(引数.skip(1)),
+        Some(開発用の起動Kind::画面の自動テスト) => 画面を自動テストする(引数.skip(1)),
         None => 起動の入口::起動の引数に従って実行して終了コードを返す(引数),
     }
 }

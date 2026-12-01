@@ -8,9 +8,9 @@ use crate::{プロセス番号, ログのwriteError, ログの起動Kind, 協定
 pub struct 起動ごとのログ名(String);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct ログ名の先頭の表記<'a>(&'a str);
+pub(crate) struct ログ名の先頭<'a>(&'a str);
 
-impl<'a> ログ名の先頭の表記<'a> {
+impl<'a> ログ名の先頭<'a> {
     pub(crate) fn 文字列(self) -> &'a str {
         self.0
     }
@@ -30,12 +30,12 @@ impl 起動ごとのログ名 {
         if 連番 == 1 { self.clone() } else { Self(format!("{}-{連番}", self.0)) }
     }
 
-    // 時刻と番号にはアンダースコアが無いので、右から区切れば表記の中のアンダースコアを分けずに済む。
-    pub(crate) fn from既存ファイルの名前(名前: &str) -> Option<(ログ名の先頭の表記<'_>, Self)> {
+    // 時刻と番号にはアンダースコアが無いので、右から区切ればログ名の先頭の中のアンダースコアを分けずに済む。
+    pub(crate) fn from既存ファイルの名前(名前: &str) -> Option<(ログ名の先頭<'_>, Self)> {
         let 名前 = 名前.strip_suffix(".panic").unwrap_or(名前).strip_suffix(".log")?;
-        let (表記と時刻, 番号) = 名前.rsplit_once('_')?;
-        let (表記, 時刻) = 表記と時刻.rsplit_once('_')?;
-        if 表記.is_empty() {
+        let (先頭と時刻, 番号) = 名前.rsplit_once('_')?;
+        let (先頭の文字列, 時刻) = 先頭と時刻.rsplit_once('_')?;
+        if 先頭の文字列.is_empty() {
             return None;
         }
         let (プロセス, 連番) = 番号.split_once('-').map_or((番号, None), |(番号, 連番)| (番号, Some(連番)));
@@ -47,7 +47,7 @@ impl 起動ごとのログ名 {
             }
         }
         協定世界時の時刻::parse文字列(時刻)?;
-        Some((ログ名の先頭の表記(表記), Self(名前.to_string())))
+        Some((ログ名の先頭(先頭の文字列), Self(名前.to_string())))
     }
 }
 

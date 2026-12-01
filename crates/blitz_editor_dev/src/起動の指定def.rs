@@ -9,7 +9,7 @@ mod 画面の自動テストの起動の指定def;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::ルートの生成Error;
-use blitz_log::開発用の起動のログの表記;
+use blitz_log::開発用の起動のログ名の先頭;
 use thiserror::Error;
 
 use crate::シーンビュー4つのgpu時間の計測def::計測フォルダー;
@@ -26,18 +26,18 @@ const 画面の自動テストの語: &str = "--screen-check";
 const 既定の描く回数: 描く回数 = 描く回数::from定数(1200 + シーンビュー4つの自動テストに要る描画の数);
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub(crate) enum 開発用の起動の語 {
+pub(crate) enum 開発用の起動Kind {
     シーンビュー4つのGPU時間の計測,
     画面の自動テスト,
 }
 
-impl M不変Data for 開発用の起動の語 {}
-impl MValueObject for 開発用の起動の語 {}
+impl M不変Data for 開発用の起動Kind {}
+impl MValueObject for 開発用の起動Kind {}
 
-// 最初の引数と照合する選択肢の配列、各選択肢の引数の文字列、ログの表記を同じ対応から作る。
-macro_rules! 開発用の起動の語とログの表記を定義する {
-    ($( $選択肢:ident => ($語:ident, $表記:literal) ),+ $(,)?) => {
-        impl 開発用の起動の語 {
+// 最初の引数と照合する選択肢の配列、各選択肢の引数の文字列、ログ名の先頭を同じ対応から作る。
+macro_rules! 開発用の起動Kindとログ名の先頭を定義する {
+    ($( $選択肢:ident => ($語:ident, $先頭の文字列:literal) ),+ $(,)?) => {
+        impl 開発用の起動Kind {
             pub(crate) fn from最初の引数(最初の引数: &str) -> Option<Self> {
                 [$(Self::$選択肢),+].into_iter().find(|語| 語.文字列() == 最初の引数)
             }
@@ -46,11 +46,11 @@ macro_rules! 開発用の起動の語とログの表記を定義する {
                 match self { $(Self::$選択肢 => $語),+ }
             }
 
-            pub(crate) fn ログの表記(self) -> 開発用の起動のログの表記 {
+            pub(crate) fn ログ名の先頭(self) -> 開発用の起動のログ名の先頭 {
                 match self {
                     $(Self::$選択肢 => {
-                        const 表記: 開発用の起動のログの表記 = 開発用の起動のログの表記::from定数($表記);
-                        表記
+                        const ログ名の先頭: 開発用の起動のログ名の先頭 = 開発用の起動のログ名の先頭::from定数($先頭の文字列);
+                        ログ名の先頭
                     }),+
                 }
             }
@@ -58,7 +58,7 @@ macro_rules! 開発用の起動の語とログの表記を定義する {
     };
 }
 
-開発用の起動の語とログの表記を定義する! {
+開発用の起動Kindとログ名の先頭を定義する! {
     シーンビュー4つのGPU時間の計測 => (シーンビュー4つのGPU時間の計測の語, "GPU時間の計測"),
     画面の自動テスト => (画面の自動テストの語, "画面の自動テスト"),
 }
