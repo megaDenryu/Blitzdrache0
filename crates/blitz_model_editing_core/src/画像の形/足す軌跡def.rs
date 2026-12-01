@@ -47,7 +47,7 @@ impl 足す軌跡 {
             }
             一つ前の点 = Some(点);
         }
-        let 範囲 = 画素の範囲::find線分listを囲む範囲(&線分list, 半径, 寸法)?;
+        let 範囲 = 画素の範囲::calc線分listから半径以内の画素を囲む範囲(&線分list, 半径, 寸法)?;
         let mut 列の範囲list = Vec::with_capacity(範囲.行().len() * 線分list.len());
         for 行 in 範囲.行() {
             let 行の中心 = f32::from(行) + 0.5;

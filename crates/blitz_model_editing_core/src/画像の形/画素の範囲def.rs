@@ -19,7 +19,7 @@ impl MValueObject for 画素の範囲 {}
 
 impl 画素の範囲 {
     // 線分の列のどれかから半径以内に中心を持つ画素をすべて含む、画像内の矩形範囲を計算する。線分が空か、画像と重ならなければ(画像の外の画素は塗らないため) `None` を返す。
-    pub(super) fn find線分listを囲む範囲(線分list: &[ブラシの軌跡の線分], 半径: 画素で数えた半径, 寸法: 画像の寸法) -> Option<Self> {
+    pub(super) fn calc線分listから半径以内の画素を囲む範囲(線分list: &[ブラシの軌跡の線分], 半径: 画素で数えた半径, 寸法: 画像の寸法) -> Option<Self> {
         let 半径 = 半径.画素の数();
         let mut 端の点list = 線分list.iter().flat_map(|線分| [線分.始点(), 線分.終点()]);
         let 最初の点 = 端の点list.next()?;
