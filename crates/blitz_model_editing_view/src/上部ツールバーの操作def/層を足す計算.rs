@@ -6,7 +6,7 @@ use blitz_editor_core::座標軸;
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 use blitz_math::メートル;
 use blitz_model_editing_core::{
-    UVの層, シェイプキーの層, スキンの層, モデルCommand, 単独の操作, 属性の層, 当て先の選び方, 手作業の箱, 操作の層の中身, 材質の層, 鏡に映す設定, 鏡に映す設定の生成Error, 面取りの設定, 面取りの設定の生成Error,
+    UVの層, シェイプキーの層, スキンの層, モデルCommand, 単独の操作, 属性の層, 当て先の選び方, 手作業の箱, 操作の層の中身, 材質の層, 鏡に映す設定, 鏡に映す設定の生成Error, 面取りの設定, 面取りの設定の生成Error
 };
 
 use super::上部ツールバーの操作;
