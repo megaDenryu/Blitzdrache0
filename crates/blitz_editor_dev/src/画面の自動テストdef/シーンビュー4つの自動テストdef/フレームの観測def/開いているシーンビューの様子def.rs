@@ -27,7 +27,9 @@ impl MValueObject for 置いた様子 {}
 
 impl 置いた様子 {
     pub(crate) fn new(置いた順の位置: 置いた順の位置, 絵の結果: 視点の3Dの絵の結果, 描いた: Option<矩形へ描いたシーンビュー>) -> Self {
-        Self { 置いた順の位置, 絵の結果, 描いた }
+        Self {
+            置いた順の位置, 絵の結果, 描いた
+        }
     }
 
     pub(crate) fn 置いた順の位置(&self) -> 置いた順の位置 {

@@ -24,7 +24,9 @@ impl ステージング転送の完了待ちの回数 {
 
     #[must_use]
     pub(crate) fn calc前から増えた回数(self, 前: Self) -> Self {
-        Self { 回数: self.回数.saturating_sub(前.回数) }
+        Self {
+            回数: self.回数.saturating_sub(前.回数)
+        }
     }
 
     /// 回数。

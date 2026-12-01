@@ -5,7 +5,7 @@
 use std::collections::BTreeMap;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor::起動の入口::{パス別GPU時間の計測を諦めたフレーム数, シーンビューのカメラ状態, 描画開始前の材料};
+use blitz_editor::起動の入口::{シーンビューのカメラ状態, パス別GPU時間の計測を諦めたフレーム数, 描画開始前の材料};
 use blitz_editor_view::シーンビューの番号;
 use blitz_render::シーンを描く矩形;
 

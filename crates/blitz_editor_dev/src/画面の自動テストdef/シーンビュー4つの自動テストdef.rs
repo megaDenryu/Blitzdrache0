@@ -35,8 +35,8 @@ pub(crate) use フレームの観測def::{シーンビュー4つのフレーム�
 pub(crate) use 手順の表def::シーンビュー4つの自動テストに要る描画の数;
 pub(crate) use 自動テストの操作def::シーンビュー4つの自動テストの操作;
 
-use blitz_editor::起動の入口::この描画の描き方;
 use crate::描画の番号def::描画の番号;
+use blitz_editor::起動の入口::この描画の描き方;
 use シーンビュー4つの自動テストの進みdef::シーンビュー4つの自動テストの進み;
 use 手順の表def::{前に行う操作, 手順};
 use 観測の記録def::観測の記録;

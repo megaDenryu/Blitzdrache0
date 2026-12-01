@@ -41,6 +41,8 @@ mod メインのウインドウへの人の入力def;
 mod 前フレームの視点情報def;
 #[path = "起動の入口/前回描いたときの世界の境界箱の状態def.rs"]
 mod 前回描いたときの世界の境界箱の状態def;
+#[path = "起動の入口/取り消せる件数def.rs"]
+mod 取り消せる件数def;
 #[path = "起動の入口/基準ライティングkinddef.rs"]
 mod 基準ライティングkinddef;
 #[path = "起動の入口/描いた後のシーンビューの情報def.rs"]
@@ -63,12 +65,10 @@ mod 新しいウインドウの位置と大きさdef;
 mod 注視点までの距離の倍率def;
 #[path = "起動の入口/矩形へ描いたシーンビューdef.rs"]
 mod 矩形へ描いたシーンビューdef;
-#[path = "起動の入口/論理画素def.rs"]
-mod 論理画素def;
-#[path = "起動の入口/取り消せる件数def.rs"]
-mod 取り消せる件数def;
 #[path = "起動の入口/視点の3dのパスの数def.rs"]
 mod 視点の3dのパスの数def;
+#[path = "起動の入口/論理画素def.rs"]
+mod 論理画素def;
 #[path = "起動の入口/開いているシーンビューのカメラ状態def.rs"]
 mod 開いているシーンビューのカメラ状態def;
 #[path = "起動の入口/開発用の起動def.rs"]
