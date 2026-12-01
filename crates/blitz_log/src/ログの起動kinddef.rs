@@ -15,10 +15,10 @@ pub enum ログの起動Kind {
     開発用の起動(開発用の起動のログの表記),
 }
 
-macro_rules! 製品のログの起動と表記を定義する {
+macro_rules! 製品の起動とログ表記を定義する {
     ($( $種類:ident => $表記:literal ),+ $(,)?) => {
         impl ログの起動Kind {
-            pub(crate) const 製品の表記の一覧: &'static [&'static str] = &[$($表記),+];
+            pub(crate) const 製品の表記list: &'static [&'static str] = &[$($表記),+];
 
             /// ファイル名の先頭に使う表記。
             pub const fn 文字列(self) -> &'static str {
@@ -31,7 +31,7 @@ macro_rules! 製品のログの起動と表記を定義する {
     };
 }
 
-製品のログの起動と表記を定義する! {
+製品の起動とログ表記を定義する! {
     起動の失敗 => "起動の失敗",
     編集 => "編集",
     ブリッツランチャー => "ブリッツランチャー",

@@ -3,7 +3,7 @@ use std::time::SystemTime;
 
 use crate::{プロセス番号, ログのwriteError, ログの起動Kind, 協定世界時の時刻};
 
-/// 起動を区別する拡張子の手前の名前。連番は同じ秒に同じプロセス番号が再使用された場合だけ付く。
+/// 起動を区別する、拡張子を除いたファイル名。連番は同じ秒に同じプロセス番号が再使用された場合だけ付く。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 起動ごとのログ名(String);
 
@@ -30,7 +30,7 @@ impl 起動ごとのログ名 {
         if 連番 == 1 { self.clone() } else { Self(format!("{}-{連番}", self.0)) }
     }
 
-    // 時刻と番号にはアンダースコアが無いので、右から分ければ表記に含まれるアンダースコアが残る。
+    // 時刻と番号にはアンダースコアが無いので、右から区切れば表記の中のアンダースコアを分けずに済む。
     pub(crate) fn from既存ファイルの名前(名前: &str) -> Option<(ログ名の先頭の表記<'_>, Self)> {
         let 名前 = 名前.strip_suffix(".panic").unwrap_or(名前).strip_suffix(".log")?;
         let (表記と時刻, 番号) = 名前.rsplit_once('_')?;

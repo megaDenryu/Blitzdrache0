@@ -68,7 +68,7 @@ impl ログの1件 {
     }
 
     /// ファイルと同じログの1件を標準エラー出力へ写す。端末に書けない場合もpanicしない。
-    pub fn print標準エラーへ写すログの1件(&self) {
+    pub fn print標準エラー出力(&self) {
         let _ = std::io::stderr().write_all(self.0.as_bytes());
     }
 }
