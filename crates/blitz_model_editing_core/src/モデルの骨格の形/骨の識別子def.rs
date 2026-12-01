@@ -2,7 +2,7 @@
 
 use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
-/// 骨の識別子とは、骨格が発行する、骨1本を指す整数のことである。消した骨の識別子は使い回さない。骨の並びの添字ではないので、骨を消しても並べ替えても、ほかの骨の識別子は変わらない。
+/// 骨の識別子とは、骨格が発行する、骨1本を指す整数のことである。消した骨の識別子は使い回さない。骨の列の添字ではないので、骨を消しても並べ替えても、ほかの骨の識別子は変わらない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 骨の識別子(u32);
 

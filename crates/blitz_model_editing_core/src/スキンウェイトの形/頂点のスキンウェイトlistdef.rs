@@ -12,8 +12,8 @@ pub struct 頂点のスキンウェイトList(Vec<頂点のスキンウェイト
 impl M共有される不変Data for 頂点のスキンウェイトList {}
 
 impl FromIterator<頂点のスキンウェイト> for 頂点のスキンウェイトList {
-    fn from_iter<I: IntoIterator<Item = 頂点のスキンウェイト>>(iterウェイト: I) -> Self {
-        Self(iterウェイト.into_iter().collect())
+    fn from_iter<I: IntoIterator<Item = 頂点のスキンウェイト>>(ウェイトiter: I) -> Self {
+        Self(ウェイトiter.into_iter().collect())
     }
 }
 
