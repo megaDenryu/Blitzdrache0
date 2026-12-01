@@ -5,6 +5,7 @@
 #[path = "層の行def/中身の要約を作る.rs"]
 mod 中身の要約を作る;
 
+use blitz_design::MEntity;
 use blitz_model_editing_core::{元の形の層, 層の状態, 層の識別子, 操作の層, 操作の層の添字};
 
 use crate::層の状態の表記::行へ添える文字;
