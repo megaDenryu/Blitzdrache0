@@ -28,7 +28,7 @@ impl 描画の番号 {
     }
 
     /// 描画の数だけ後ろの描画の番号。
-    pub(crate) const fn 進めた(self, 描画の数: u32) -> Self {
+    pub(crate) const fn 描画の数だけ先の番号(self, 描画の数: u32) -> Self {
         Self { 番号: self.番号 + 描画の数 }
     }
 

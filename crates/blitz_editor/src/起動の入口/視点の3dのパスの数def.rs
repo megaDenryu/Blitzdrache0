@@ -13,7 +13,9 @@ impl M不変Data for 視点の3Dのパスの数 {}
 impl M観測結果 for 視点の3Dのパスの数 {}
 
 impl 視点の3Dのパスの数 {
-    pub(crate) const ゼロ: Self = Self(0);
+    pub(crate) const fn zero() -> Self {
+        Self(0)
+    }
 
     pub(crate) fn fromレンダラーの報告の数(数: u32) -> Self {
         Self(数)
@@ -21,7 +23,7 @@ impl 視点の3Dのパスの数 {
 
     /// 視点の3Dのパスが0本だったか。
     pub fn ゼロか(self) -> bool {
-        self == Self::ゼロ
+        self == Self::zero()
     }
 }
 
