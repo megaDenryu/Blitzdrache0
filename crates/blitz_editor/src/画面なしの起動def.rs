@@ -25,9 +25,9 @@ use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::使い始めたプロジェクトdef::使い始めたプロジェクト;
 use crate::使い始めたプロジェクトフォルダーdef::使い始めたプロジェクトフォルダー;
 use crate::本物の道具を足す工程::本物の道具を足す;
-use crate::開発用と画面なしの起動のプロジェクト;
 use crate::自動保存の扱いdef::自動保存の扱い;
 use crate::起動の指定def::起動の指定のreadError;
+use crate::開発用と画面なしの起動のプロジェクト;
 
 /// 標準出力へ出す、配信の URL の行の前置き。続けて配信の URL を書く。`cargo xtask editor-web-check` が同じ前置きでこの行を見つける。xtask が持つ同じ前置きとの一致は `cargo xtask conform` が検査する。
 const 配信のURLの行の前置き: &str = "[blitz_editor] 配信のURL ";
