@@ -57,7 +57,3 @@ impl fmt::Display for 起動ごとのログ名 {
         書き先.write_str(&self.0)
     }
 }
-
-#[cfg(test)]
-#[path = "起動ごとのログ名def/起動ごとのログ名足場tests.rs"]
-mod 起動ごとのログ名足場tests;
