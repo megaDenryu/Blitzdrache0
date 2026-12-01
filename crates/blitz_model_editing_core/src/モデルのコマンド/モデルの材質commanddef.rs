@@ -1,5 +1,5 @@
 //! モデルの材質Command: モデルの材質Mapを変える1回の操作。確認は材質Mapの編集先が行い、断る理由は `モデルの材質のコマンドの確認Error` にある。面への材質の割り当ては材質の層のコマンドであり、ここに含めない。
-//! 材質のコマンドを足すときは、ここへ選択肢と操作の名前の文を1つずつ足し、材質Mapの編集先の振り分けへ確認を1つ足す。`モデルCommand` は変えない。
+//! 材質のコマンドを足すときは、ここへ選択肢と操作の名前を1つずつ足し、材質Mapの編集先の振り分けへ確認を1つ足す。`モデルCommand` は変えない。
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
@@ -34,8 +34,8 @@ impl MStateMachineCommandInput for モデルの材質Command {}
 impl MCommand for モデルの材質Command {}
 
 impl モデルの材質Command {
-    /// 取り消しとやり直しのメニューに出す、操作の名前の文。
-    pub fn 操作の名前の文(&self) -> &'static str {
+    /// 取り消しとやり直しのメニューに出す操作の名前。
+    pub fn 操作の名前(&self) -> &'static str {
         match self {
             Self::材質を足す { .. } => "材質を足す",
             Self::材質を変える { .. } => "材質を変える",
