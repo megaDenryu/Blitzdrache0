@@ -14,7 +14,7 @@ impl 要素の引き継ぎ<面の角の番号> {
             Self::写す(番号) => 入力のuvlist[番号.添字()],
             Self::混ぜる(番号list) => {
                 let 和 = 番号list.iter番号().try_fold(置いたUVの和::default(), |和, 番号| match 入力のuvlist[番号.添字()] {
-                    面の角のUV::置いた(位置) => Some(和.with足した(位置)),
+                    面の角のUV::置いた(位置) => Some(和.with位置を足した(位置)),
                     面の角のUV::未設定 => None,
                 });
                 和.map_or(面の角のUV::未設定, |和| 面の角のUV::置いた(和.to平均の位置()))
@@ -38,7 +38,7 @@ impl MValueObject for 置いたUVの和 {}
 impl 置いたUVの和 {
     // UV の位置を1つ足した和を返す。
     #[must_use]
-    fn with足した(self, 位置: UVの位置) -> Self {
+    fn with位置を足した(self, 位置: UVの位置) -> Self {
         Self {
             uの和: self.uの和 + f64::from(位置.u()),
             vの和: self.vの和 + f64::from(位置.v()),
