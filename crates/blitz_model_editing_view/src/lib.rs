@@ -182,6 +182,10 @@ mod 計算して映す形の控えdef;
 mod 試しの姿勢の世代番号def;
 #[path = "試しの姿勢の置き換えdef.rs"]
 mod 試しの姿勢の置き換えdef;
+#[path = "足す位置def.rs"]
+mod 足す位置def;
+#[path = "足す位置の場合def.rs"]
+mod 足す位置の場合def;
 #[path = "足す骨def.rs"]
 mod 足す骨def;
 #[path = "選ぶ要素の欄の材料def.rs"]
