@@ -5,14 +5,21 @@ Windows 専用である(ctypes で Win32 の入力と画面の取り込みを呼
 書き出し先に、場面ごとの「<場面の名前>_全体.png」(クライアント領域の全体)と「<場面の名前>_パネル.png」(パネルの切り出し)を書く。
 エディターの中には撮る仕組みを持たせない。実行ファイルを起動し、クリック・キー・文字で場面へ進め、画面を取り込む。
 走らせる間、利用者ごとのエディターの設定フォルダーを退避して初めて起動した状態にし、終わったら元に戻す。
+退避した設定は、書き出し先の下の「設定の控え」にも書く。走らせる途中で強制終了されても、次に走らせたときに先に戻す。
 場面に着いたかは、書き出した画像を人が見て判断する。このスクリプトは画像の中身を判定しない。
 
-画面の作りが変わったときに直すのは、この冒頭の「場面の表」(変数 `場面List` と、その前の定数)だけである。
+前提: 主ディスプレイの表示倍率(OS の拡大率)が 100% であること。倍率が違うと部品の大きさが変わり、押す位置がずれる。
+走らせる間は、マウスとキーボードに触れず、同じ設定フォルダーを使うほかのエディターを開かない。
+入力を送る前に、エディターのウインドウが前面にあることを確かめ、前面にできなければ入力を送らずに止まる。
+
+画面の作りが変わったときに直すのは、「エディターの側の値の写し」(ウインドウの題名・プロジェクトの目印の版・設定のフォルダーとファイルの名前)と、
+「場面の表」(変数 `場面List` と、その前の定数)である。押す位置・切り出しの矩形・待ち秒は場面の表に、エディターのコードが決める名前と版は写しにある。
 座標は、クライアント領域の左上を原点にした物理画素で書く。クライアント領域は 1536 × 960 に揃えてから操作する。
 """
 
 import contextlib
 import ctypes
+import json
 import os
 import shutil
 import struct
@@ -88,7 +95,18 @@ class 場面:
 
 
 # ---------------------------------------------------------------------------
-# 場面の表(押す位置は、撮った画像を見て決めた値。画面の作りが変わったらここだけを直す)
+# エディターの側の値の写し(エディターのコードが決める値。エディターの側が変わったら、ここを直す)
+# ---------------------------------------------------------------------------
+
+エディターのウインドウの題名の一部 = "Blitzdrache0 エディター"  # crates/blitz_editor_view/src/ウィンドウの題名def.rs
+プロジェクトの目印のリリースバージョン = 0  # crates/blitz_editor/src/プロジェクトの目印def/目印の保存の形def.rs
+プロジェクトの目印の開発バージョン = 2  # 同上。エディターは同じ版の目印だけを開く
+設定フォルダーの名前 = "Blitzdrache0Editor"  # crates/blitz_editor_core/src/エディターの利用者ごとの設定のパスの宣言.rs
+初めての起動へ戻すために退ける設定のファイルList = ("パネルの並べ方.json", "ツールバーの構成.json")
+
+
+# ---------------------------------------------------------------------------
+# 場面の表(押す位置は、撮った画像を見て決めた値。画面の作りが変わったら、押す位置と切り出しの矩形を直す)
 # ---------------------------------------------------------------------------
 
 クライアント領域の寸法 = (1536, 960)
@@ -201,8 +219,8 @@ def Win32の関数の型を宣言する():
 # 止まったことを知らせる型
 # ---------------------------------------------------------------------------
 
-class 場面の操作Error(Exception):
-    """場面へ進む途中で、ウインドウが見つからないなどの理由で止まったことを表す。"""
+class 場面の撮影Error(Exception):
+    """場面を撮る途中(起動・操作・画面の取り込み・設定の退避と復元)で、続けられない理由で止まったことを表す。"""
 
 
 # ---------------------------------------------------------------------------
@@ -216,14 +234,18 @@ class ウインドウの情報:
     クラス名: str
 
 
-def iterウインドウ(プロセス番号: int) -> list[ウインドウの情報]:
+def readウインドウのプロセス番号(ハンドル: int) -> int:
+    プロセス番号 = wintypes.DWORD()
+    user32.GetWindowThreadProcessId(ハンドル, ctypes.byref(プロセス番号))
+    return プロセス番号.value
+
+
+def readプロセスが表示中のウインドウList(プロセス番号: int) -> list[ウインドウの情報]:
     """指定したプロセスが持つ、表示中の最上位のウインドウを列挙する。"""
     結果List: list[ウインドウの情報] = []
 
-    def 受け取る(ハンドル, _引数) -> bool:
-        持ち主 = wintypes.DWORD()
-        user32.GetWindowThreadProcessId(ハンドル, ctypes.byref(持ち主))
-        if 持ち主.value == プロセス番号 and user32.IsWindowVisible(ハンドル):
+    def ウインドウを結果Listへ足す(ハンドル, _引数) -> bool:
+        if readウインドウのプロセス番号(ハンドル) == プロセス番号 and user32.IsWindowVisible(ハンドル):
             題名 = ctypes.create_unicode_buffer(256)
             クラス名 = ctypes.create_unicode_buffer(256)
             user32.GetWindowTextW(ハンドル, 題名, 256)
@@ -231,26 +253,26 @@ def iterウインドウ(プロセス番号: int) -> list[ウインドウの情�
             結果List.append(ウインドウの情報(int(ハンドル), 題名.value, クラス名.value))
         return True
 
-    user32.EnumWindows(ウインドウの列挙の型(受け取る), 0)
+    user32.EnumWindows(ウインドウの列挙の型(ウインドウを結果Listへ足す), 0)
     return 結果List
 
 
 def findメインのウインドウ(プロセス番号: int, 待つ上限秒: float) -> int:
-    """題名に「エディター」を含むウインドウが現れるまで待ち、ハンドルを返す。"""
+    """題名に `エディターのウインドウの題名の一部` を含むウインドウが現れるまで待ち、ハンドルを返す。"""
     締め切り = time.monotonic() + 待つ上限秒
     while time.monotonic() < 締め切り:
-        for 情報 in iterウインドウ(プロセス番号):
-            if "Blitzdrache0 エディター" in 情報.題名:
+        for 情報 in readプロセスが表示中のウインドウList(プロセス番号):
+            if エディターのウインドウの題名の一部 in 情報.題名:
                 return 情報.ハンドル
         time.sleep(0.3)
-    raise 場面の操作Error("エディターのメインのウインドウが現れなかった")
+    raise 場面の撮影Error("エディターのメインのウインドウが現れなかった")
 
 
 def findダイアログ(プロセス番号: int, 待つ上限秒: float) -> int | None:
-    """OS 標準のダイアログ(クラス名 #32770)が現れるまで待つ。現れなければ None を返す。"""
+    """エディターのプロセスが持つ OS 標準のダイアログ(クラス名 #32770)が現れるまで待つ。現れなければ None を返す。"""
     締め切り = time.monotonic() + 待つ上限秒
     while True:
-        for 情報 in iterウインドウ(プロセス番号):
+        for 情報 in readプロセスが表示中のウインドウList(プロセス番号):
             if 情報.クラス名 == "#32770":
                 return 情報.ハンドル
         if time.monotonic() >= 締め切り:
@@ -284,20 +306,41 @@ def 前面にする(ハンドル: int):
     time.sleep(0.4)
 
 
+def 前面のウインドウが指定のプロセスのものか(プロセス番号: int) -> bool:
+    前面 = user32.GetForegroundWindow()
+    return bool(前面) and readウインドウのプロセス番号(前面) == プロセス番号
+
+
+def checkウインドウが前面か(ハンドル: int):
+    """入力を送る前に、送る先のウインドウが前面にあることを確かめる。違えばほかのアプリへ入力が届くので止まる。"""
+    if user32.GetForegroundWindow() != ハンドル:
+        raise 場面の撮影Error("送る先のウインドウが前面になく、入力を送らずに止まった")
+
+
+def checkエディターのウインドウが前面か(エディター: "実行中のエディター"):
+    """前面がエディターのプロセスのウインドウでなければ前面にし、それでもできなければ入力を送らずに止まる。"""
+    プロセス番号 = エディター.プロセス.pid
+    if 前面のウインドウが指定のプロセスのものか(プロセス番号):
+        return
+    前面にする(エディター.ハンドル)
+    if not 前面のウインドウが指定のプロセスのものか(プロセス番号):
+        raise 場面の撮影Error("エディターのウインドウを前面にできず、入力を送らずに止まった")
+
+
 def クライアント領域の寸法を揃える(ハンドル: int, 幅: int, 高さ: int):
     """枠の太さを測って、クライアント領域がちょうど 幅 × 高さ になる外形へ直す。"""
     user32.ShowWindow(ハンドル, SW_RESTORE)
     for _ in range(4):
-        外 = wintypes.RECT()
-        user32.GetWindowRect(ハンドル, ctypes.byref(外))
-        内の寸法 = readクライアント領域の寸法(ハンドル)
-        枠の幅 = (外.right - 外.left) - 内の寸法[0]
-        枠の高さ = (外.bottom - 外.top) - 内の寸法[1]
+        ウインドウの外形 = wintypes.RECT()
+        user32.GetWindowRect(ハンドル, ctypes.byref(ウインドウの外形))
+        今のクライアント領域の寸法 = readクライアント領域の寸法(ハンドル)
+        枠の幅 = (ウインドウの外形.right - ウインドウの外形.left) - 今のクライアント領域の寸法[0]
+        枠の高さ = (ウインドウの外形.bottom - ウインドウの外形.top) - 今のクライアント領域の寸法[1]
         user32.SetWindowPos(ハンドル, None, 8, 8, 幅 + 枠の幅, 高さ + 枠の高さ, SWP_SHOWWINDOW)
         time.sleep(0.7)
         if readクライアント領域の寸法(ハンドル) == (幅, 高さ):
             return
-    raise 場面の操作Error(f"クライアント領域を {幅} × {高さ} に揃えられなかった(今は {readクライアント領域の寸法(ハンドル)})")
+    raise 場面の撮影Error(f"クライアント領域を {幅} × {高さ} に揃えられなかった(今は {readクライアント領域の寸法(ハンドル)})")
 
 
 # ---------------------------------------------------------------------------
@@ -307,10 +350,10 @@ def クライアント領域の寸法を揃える(ハンドル: int, 幅: int, �
 def 入力を送る(入力List: list[INPUT]):
     配列 = (INPUT * len(入力List))(*入力List)
     if user32.SendInput(len(入力List), 配列, ctypes.sizeof(INPUT)) != len(入力List):
-        raise 場面の操作Error("SendInput が入力を受け付けなかった")
+        raise 場面の撮影Error("SendInput が入力を受け付けなかった")
 
 
-def マウスの入力(フラグ: int, x: int = 0, y: int = 0, データ: int = 0) -> INPUT:
+def マウスの入力を作る(フラグ: int, x: int = 0, y: int = 0, データ: int = 0) -> INPUT:
     return INPUT(INPUT_MOUSE, INPUTの中身(mi=MOUSEINPUT(x, y, データ & 0xFFFFFFFF, フラグ, 0, 0)))
 
 
@@ -320,55 +363,55 @@ def カーソルを動かす(画面の位置: 点):
     高さ = user32.GetSystemMetrics(SM_CYSCREEN)
     正規化x = round(画面の位置.x * 65535 / (幅 - 1))
     正規化y = round(画面の位置.y * 65535 / (高さ - 1))
-    入力を送る([マウスの入力(MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE, 正規化x, 正規化y)])
+    入力を送る([マウスの入力を作る(MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE, 正規化x, 正規化y)])
     time.sleep(0.25)
 
 
 def 左ボタンを押したまま動かす(始点: 点, 終点: 点):
     """始点で押し、数回に分けて終点まで動かし、離す。egui が動きを拾えるよう、動きごとに待つ。"""
     カーソルを動かす(始点)
-    入力を送る([マウスの入力(MOUSEEVENTF_LEFTDOWN)])
+    入力を送る([マウスの入力を作る(MOUSEEVENTF_LEFTDOWN)])
     time.sleep(0.2)
     for 割合 in (0.25, 0.5, 0.75, 1.0):
         カーソルを動かす(点(round(始点.x + (終点.x - 始点.x) * 割合), round(始点.y + (終点.y - 始点.y) * 割合)))
-    入力を送る([マウスの入力(MOUSEEVENTF_LEFTUP)])
+    入力を送る([マウスの入力を作る(MOUSEEVENTF_LEFTUP)])
     time.sleep(0.6)
 
 
-def ホイールを回す操作(ノッチ数: int):
+def ホイールのノッチを送る(ノッチ数: int):
     for _ in range(abs(ノッチ数)):
         向き = 1 if ノッチ数 > 0 else -1
-        入力を送る([マウスの入力(MOUSEEVENTF_WHEEL, データ=向き * ホイールの1ノッチ)])
+        入力を送る([マウスの入力を作る(MOUSEEVENTF_WHEEL, データ=向き * ホイールの1ノッチ)])
         time.sleep(0.1)
     time.sleep(0.5)
 
 
 def 左ボタンを押して離す():
-    入力を送る([マウスの入力(MOUSEEVENTF_LEFTDOWN)])
+    入力を送る([マウスの入力を作る(MOUSEEVENTF_LEFTDOWN)])
     time.sleep(0.1)
-    入力を送る([マウスの入力(MOUSEEVENTF_LEFTUP)])
+    入力を送る([マウスの入力を作る(MOUSEEVENTF_LEFTUP)])
     time.sleep(0.5)
 
 
-def キーの入力(仮想キー: int, 離す: bool) -> INPUT:
-    フラグ = KEYEVENTF_KEYUP if 離す else 0
+def キーの入力を作る(仮想キー: int, 離すか: bool) -> INPUT:
+    フラグ = KEYEVENTF_KEYUP if 離すか else 0
     return INPUT(INPUT_KEYBOARD, INPUTの中身(ki=KEYBDINPUT(仮想キー, 0, フラグ, 0, 0)))
 
 
-def 文字の入力(文字: str, 離す: bool) -> INPUT:
-    フラグ = KEYEVENTF_UNICODE | (KEYEVENTF_KEYUP if 離す else 0)
+def 文字の入力を作る(文字: str, 離すか: bool) -> INPUT:
+    フラグ = KEYEVENTF_UNICODE | (KEYEVENTF_KEYUP if 離すか else 0)
     return INPUT(INPUT_KEYBOARD, INPUTの中身(ki=KEYBDINPUT(0, ord(文字), フラグ, 0, 0)))
 
 
 def 文字列を打つ(文字列: str):
     for 文字 in 文字列:
-        入力を送る([文字の入力(文字, False), 文字の入力(文字, True)])
+        入力を送る([文字の入力を作る(文字, False), 文字の入力を作る(文字, True)])
         time.sleep(0.02)
     time.sleep(0.3)
 
 
 def Enterを押す():
-    入力を送る([キーの入力(VK_RETURN, False), キーの入力(VK_RETURN, True)])
+    入力を送る([キーの入力を作る(VK_RETURN, False), キーの入力を作る(VK_RETURN, True)])
     time.sleep(0.5)
 
 
@@ -382,9 +425,9 @@ class 画像:
     高さ: int
     RGB: bytes
 
-    def to切り出し(self, 範囲: 矩形) -> "画像":
+    def 範囲を切り出した画像(self, 範囲: 矩形) -> "画像":
         if 範囲.左 < 0 or 範囲.上 < 0 or 範囲.左 + 範囲.幅 > self.幅 or 範囲.上 + 範囲.高さ > self.高さ:
-            raise 場面の操作Error(f"切り出しの範囲 {範囲} が画像 {self.幅} × {self.高さ} の外にある")
+            raise 場面の撮影Error(f"切り出しの範囲 {範囲} が画像 {self.幅} × {self.高さ} の外にある")
         行List = []
         for 行 in range(範囲.上, 範囲.上 + 範囲.高さ):
             始め = (行 * self.幅 + 範囲.左) * 3
@@ -394,31 +437,31 @@ class 画像:
 
 def read画面の領域(左: int, 上: int, 幅: int, 高さ: int) -> 画像:
     """画面の指定の領域を取り込み、RGB の画像にする。"""
-    画面DC = user32.GetDC(None)
-    メモリDC = gdi32.CreateCompatibleDC(画面DC)
-    ビットマップ = gdi32.CreateCompatibleBitmap(画面DC, 幅, 高さ)
-    古いオブジェクト = gdi32.SelectObject(メモリDC, ビットマップ)
+    画面の描画先 = user32.GetDC(None)
+    メモリ上の描画先 = gdi32.CreateCompatibleDC(画面の描画先)
+    ビットマップ = gdi32.CreateCompatibleBitmap(画面の描画先, 幅, 高さ)
+    古いオブジェクト = gdi32.SelectObject(メモリ上の描画先, ビットマップ)
     try:
-        if not gdi32.BitBlt(メモリDC, 0, 0, 幅, 高さ, 画面DC, 左, 上, SRCCOPY | CAPTUREBLT):
-            raise 場面の操作Error("画面の取り込み(BitBlt)に失敗した")
-        return fromBGRAの画素(メモリDC, ビットマップ, 幅, 高さ)
+        if not gdi32.BitBlt(メモリ上の描画先, 0, 0, 幅, 高さ, 画面の描画先, 左, 上, SRCCOPY | CAPTUREBLT):
+            raise 場面の撮影Error("画面の取り込み(BitBlt)に失敗した")
+        return fromBGRAの画素(メモリ上の描画先, ビットマップ, 幅, 高さ)
     finally:
-        gdi32.SelectObject(メモリDC, 古いオブジェクト)
+        gdi32.SelectObject(メモリ上の描画先, 古いオブジェクト)
         gdi32.DeleteObject(ビットマップ)
-        gdi32.DeleteDC(メモリDC)
-        user32.ReleaseDC(None, 画面DC)
+        gdi32.DeleteDC(メモリ上の描画先)
+        user32.ReleaseDC(None, 画面の描画先)
 
 
-def fromBGRAの画素(メモリDC, ビットマップ, 幅: int, 高さ: int) -> 画像:
+def fromBGRAの画素(メモリ上の描画先, ビットマップ, 幅: int, 高さ: int) -> 画像:
     情報 = BITMAPINFOHEADER(ctypes.sizeof(BITMAPINFOHEADER), 幅, -高さ, 1, 32, 0, 0, 0, 0, 0, 0)
     バッファ = ctypes.create_string_buffer(幅 * 高さ * 4)
-    if gdi32.GetDIBits(メモリDC, ビットマップ, 0, 高さ, バッファ, ctypes.byref(情報), DIB_RGB_COLORS) != 高さ:
-        raise 場面の操作Error("画素の読み出し(GetDIBits)に失敗した")
-    元 = bytes(バッファ)
+    if gdi32.GetDIBits(メモリ上の描画先, ビットマップ, 0, 高さ, バッファ, ctypes.byref(情報), DIB_RGB_COLORS) != 高さ:
+        raise 場面の撮影Error("画素の読み出し(GetDIBits)に失敗した")
+    BGRAの画素 = bytes(バッファ)
     RGB = bytearray(幅 * 高さ * 3)
-    RGB[0::3] = 元[2::4]
-    RGB[1::3] = 元[1::4]
-    RGB[2::3] = 元[0::4]
+    RGB[0::3] = BGRAの画素[2::4]
+    RGB[1::3] = BGRAの画素[1::4]
+    RGB[2::3] = BGRAの画素[0::4]
     return 画像(幅, 高さ, bytes(RGB))
 
 
@@ -430,7 +473,7 @@ def toPNGの塊(種類: bytes, 中身: bytes) -> bytes:
 def writePNG(出力先: Path, 対象: 画像):
     """8 ビットの RGB の PNG を書く。長い辺が 1568 画素を超える画像は書かない。"""
     if max(対象.幅, 対象.高さ) > 1568:
-        raise 場面の操作Error(f"画像の長い辺が 1568 画素を超えている: {対象.幅} × {対象.高さ}")
+        raise 場面の撮影Error(f"画像の長い辺が 1568 画素を超えている: {対象.幅} × {対象.高さ}")
     行の長さ = 対象.幅 * 3
     生の行 = b"".join(b"\x00" + 対象.RGB[行 * 行の長さ:(行 + 1) * 行の長さ] for 行 in range(対象.高さ))
     頭の情報 = struct.pack(">IIBBBBB", 対象.幅, 対象.高さ, 8, 2, 0, 0, 0)
@@ -442,8 +485,8 @@ def writePNG(出力先: Path, 対象: 画像):
 # 利用者ごとの設定の退避と復元
 # ---------------------------------------------------------------------------
 
-設定フォルダーの名前 = "Blitzdrache0Editor"
-初めての起動へ戻すために退ける設定のファイル = ("パネルの並べ方.json", "ツールバーの構成.json")
+設定の控えのフォルダー名 = "設定の控え"
+設定の控えの一覧のファイル名 = "控えの一覧.json"
 
 
 @dataclass(frozen=True)
@@ -462,61 +505,145 @@ def 退避できるファイルか(パス: Path) -> bool:
 
 
 def 設定を退避する(フォルダー: Path) -> dict[str, 退避したファイル]:
-    退避 = {}
+    退避したファイルMap = {}
     if not フォルダー.is_dir():
-        return 退避
+        return 退避したファイルMap
     for パス in フォルダー.iterdir():
         if 退避できるファイルか(パス):
-            退避[パス.name] = 退避したファイル(パス.read_bytes(), パス.stat().st_mtime_ns)
-    return 退避
+            退避したファイルMap[パス.name] = 退避したファイル(パス.read_bytes(), パス.stat().st_mtime_ns)
+    return 退避したファイルMap
 
 
-def 設定を復元する(フォルダー: Path, 退避: dict[str, 退避したファイル]):
+def 設定を復元する(フォルダー: Path, 退避したファイルMap: dict[str, 退避したファイル]):
     """走らせる前に無かったファイルを消し、あったファイルを中身と更新時刻ごと戻す。"""
     フォルダー.mkdir(parents=True, exist_ok=True)
     for パス in list(フォルダー.iterdir()):
-        if 退避できるファイルか(パス) and パス.name not in 退避:
+        if 退避できるファイルか(パス) and パス.name not in 退避したファイルMap:
             パス.unlink()
-    for 名前, 元 in 退避.items():
+    for 名前, 控えのファイル in 退避したファイルMap.items():
         パス = フォルダー / 名前
-        if not パス.is_file() or パス.read_bytes() != 元.中身:
-            パス.write_bytes(元.中身)
-        os.utime(パス, ns=(元.更新時刻ナノ秒, 元.更新時刻ナノ秒))
+        if not パス.is_file() or パス.read_bytes() != 控えのファイル.中身:
+            パス.write_bytes(控えのファイル.中身)
+        os.utime(パス, ns=(控えのファイル.更新時刻ナノ秒, 控えのファイル.更新時刻ナノ秒))
+
+
+def 設定の控えを消す(控えのフォルダー: Path):
+    """控えのフォルダーの直下のファイルだけを消し、空になったフォルダーを消す。入れ子のフォルダーには触らない。"""
+    if not 控えのフォルダー.is_dir():
+        return
+    for パス in 控えのフォルダー.iterdir():
+        if パス.is_file():
+            パス.unlink()
+    with contextlib.suppress(OSError):
+        控えのフォルダー.rmdir()
+
+
+def write設定の控え(控えのフォルダー: Path, 退避したファイルMap: dict[str, 退避したファイル]):
+    """控えのファイルを全部書いてから、最後に一覧を書く。一覧がある控えだけが、全部そろった控えである。"""
+    設定の控えを消す(控えのフォルダー)
+    控えのフォルダー.mkdir(parents=True)
+    更新時刻Map = {}
+    for 名前, 控えのファイル in 退避したファイルMap.items():
+        (控えのフォルダー / 名前).write_bytes(控えのファイル.中身)
+        更新時刻Map[名前] = 控えのファイル.更新時刻ナノ秒
+    書きかけの一覧 = 控えのフォルダー / (設定の控えの一覧のファイル名 + ".書きかけ")
+    書きかけの一覧.write_text(json.dumps(更新時刻Map, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(書きかけの一覧, 控えのフォルダー / 設定の控えの一覧のファイル名)
+
+
+def read設定の控え(控えのフォルダー: Path) -> dict[str, 退避したファイル] | None:
+    """全部そろった控えを読む。一覧が無い控え(書いている途中で止まった控え)なら None を返す。"""
+    一覧のパス = 控えのフォルダー / 設定の控えの一覧のファイル名
+    if not 一覧のパス.is_file():
+        return None
+    更新時刻Map = json.loads(一覧のパス.read_text(encoding="utf-8"))
+    退避したファイルMap = {}
+    for 名前, 更新時刻ナノ秒 in 更新時刻Map.items():
+        控えのパス = 控えのフォルダー / 名前
+        if not 控えのパス.is_file():
+            raise 場面の撮影Error(f"設定の控えの一覧にあるファイル {名前} が控えのフォルダーに無い。控えは消さずに残す: {控えのフォルダー}")
+        退避したファイルMap[名前] = 退避したファイル(控えのパス.read_bytes(), 更新時刻ナノ秒)
+    return 退避したファイルMap
+
+
+def 前の走行の設定の控えを戻す(控えのフォルダー: Path, 設定フォルダー: Path):
+    """前の走行が復元できずに終わっていれば(強制終了など)、何よりも先に控えから設定を戻す。"""
+    if not 控えのフォルダー.is_dir():
+        return
+    前の控え = read設定の控え(控えのフォルダー)
+    if 前の控え is None:
+        設定の控えを消す(控えのフォルダー)
+        return
+    print("前の走行の設定の控えが残っていたので、先に設定を戻す", file=sys.stderr)
+    設定を復元する(設定フォルダー, 前の控え)
+    設定の控えを消す(控えのフォルダー)
 
 
 @contextlib.contextmanager
-def 設定を初めての起動の状態にして使う():
-    """設定フォルダーを退避し、パネルの並べ方などを退けて、使い終えたら必ず元へ戻す。"""
+def 設定を初めての起動の状態にして使う(控えのフォルダー: Path):
+    """設定フォルダーを退避して控えをディスクへ書き、パネルの並べ方などを退けて、使い終えたら必ず元へ戻して控えを消す。"""
     フォルダー = 設定フォルダーのパス()
-    退避 = 設定を退避する(フォルダー)
-    for 名前 in 初めての起動へ戻すために退ける設定のファイル:
-        (フォルダー / 名前).unlink(missing_ok=True)
+    前の走行の設定の控えを戻す(控えのフォルダー, フォルダー)
+    退避したファイルMap = 設定を退避する(フォルダー)
+    write設定の控え(控えのフォルダー, 退避したファイルMap)
     try:
+        for 名前 in 初めての起動へ戻すために退ける設定のファイルList:
+            (フォルダー / 名前).unlink(missing_ok=True)
         yield
     finally:
-        設定を復元する(フォルダー, 退避)
-        if 設定を退避する(フォルダー).keys() != 退避.keys():
+        設定を復元する(フォルダー, 退避したファイルMap)
+        if 設定を退避する(フォルダー).keys() != 退避したファイルMap.keys():
             print("警告: 設定フォルダーのファイルの組が、走らせる前と違う", file=sys.stderr)
+        設定の控えを消す(控えのフォルダー)
 
 
 # ---------------------------------------------------------------------------
 # 撮影用のプロジェクト
 # ---------------------------------------------------------------------------
 
+作業用のフォルダー名 = "作業用"
+作業用のフォルダーの目印のファイル名 = "このスクリプトが作った作業用のフォルダー.txt"
+
+
 @dataclass(frozen=True)
 class 撮影用のプロジェクト:
     フォルダー: Path
 
-    @classmethod
-    def from作業用のフォルダー(cls, 作業用のフォルダー: Path) -> "撮影用のプロジェクト":
-        """エディターがプロジェクトとして開ける目印のファイルだけを置いた空のフォルダーを作る。"""
-        フォルダー = 作業用のフォルダー / "プロジェクト"
-        if 作業用のフォルダー.exists():
-            shutil.rmtree(作業用のフォルダー)
-        フォルダー.mkdir(parents=True)
-        目印 = '{\n  "リリースバージョン": 0,\n  "開発バージョン": 2,\n  "名前": "撮影用のプロジェクト",\n  "識別子": "%s"\n}\n' % uuid.uuid4().hex
-        (フォルダー / "プロジェクト.blitzproject").write_text(目印, encoding="utf-8")
-        return cls(フォルダー)
+
+def 作業用のフォルダーのパス(書き出し先: Path) -> Path:
+    return 書き出し先 / 作業用のフォルダー名
+
+
+def 作業用のフォルダーを消してよいか(書き出し先: Path) -> bool:
+    """書き出し先の直下にあり、このスクリプトが目印のファイルを置いたフォルダーだけを、消してよい。"""
+    作業用 = 作業用のフォルダーのパス(書き出し先)
+    return 作業用.is_dir() and 作業用.resolve().parent == 書き出し先.resolve() and (作業用 / 作業用のフォルダーの目印のファイル名).is_file()
+
+
+def 作業用のフォルダーを消す(書き出し先: Path):
+    作業用 = 作業用のフォルダーのパス(書き出し先)
+    if not 作業用.exists():
+        return
+    if not 作業用のフォルダーを消してよいか(書き出し先):
+        raise 場面の撮影Error(f"{作業用} はこのスクリプトが作った作業用のフォルダーではないので、消さずに止まった。別の書き出し先を渡すか、そのフォルダーを動かしてほしい")
+    shutil.rmtree(作業用, ignore_errors=True)
+
+
+def 作業用のフォルダーへプロジェクトを作る(書き出し先: Path) -> 撮影用のプロジェクト:
+    """作業用のフォルダーを作り直し、エディターがプロジェクトとして開ける目印のファイルだけを置いたフォルダーを入れる。"""
+    作業用のフォルダーを消す(書き出し先)
+    作業用 = 作業用のフォルダーのパス(書き出し先)
+    フォルダー = 作業用 / "プロジェクト"
+    フォルダー.mkdir(parents=True)
+    (作業用 / 作業用のフォルダーの目印のファイル名).write_text("撮影スクリプトが作った。終わると消す。\n", encoding="utf-8")
+    目印 = {
+        "リリースバージョン": プロジェクトの目印のリリースバージョン,
+        "開発バージョン": プロジェクトの目印の開発バージョン,
+        "名前": "撮影用のプロジェクト",
+        "識別子": uuid.uuid4().hex,
+    }
+    (フォルダー / "プロジェクト.blitzproject").write_text(json.dumps(目印, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 撮影用のプロジェクト(フォルダー)
 
 
 # ---------------------------------------------------------------------------
@@ -540,7 +667,7 @@ def エディターを起動する(実行ファイル: Path, プロジェクト:
         ハンドル = findメインのウインドウ(プロセス.pid, 40.0)
         クライアント領域の寸法を揃える(ハンドル, *クライアント領域の寸法)
         前面にする(ハンドル)
-    except 場面の操作Error:
+    except BaseException:
         プロセス.kill()
         プロセス.wait()
         raise
@@ -561,20 +688,23 @@ def エディターを閉じる(エディター: 実行中のエディター):
 def 保存先を入れて確定する操作を行う(エディター: 実行中のエディター):
     ダイアログ = findダイアログ(エディター.プロセス.pid, 15.0)
     if ダイアログ is None:
-        raise 場面の操作Error("保存先を選ぶ画面が現れなかった")
+        raise 場面の撮影Error("保存先を選ぶ画面が現れなかった")
     前面にする(ダイアログ)
     time.sleep(1.0)
+    checkウインドウが前面か(ダイアログ)
     文字列を打つ(撮影用のモデルのファイル名)
+    checkウインドウが前面か(ダイアログ)
     Enterを押す()
     締め切り = time.monotonic() + 10.0
     while findダイアログ(エディター.プロセス.pid, 0.0) is not None:
         if time.monotonic() > 締め切り:
-            raise 場面の操作Error("保存先を選ぶ画面が閉じなかった")
+            raise 場面の撮影Error("保存先を選ぶ画面が閉じなかった")
         time.sleep(0.2)
     time.sleep(1.0)
 
 
 def 操作を行う(エディター: 実行中のエディター, 今の操作: 操作):
+    checkエディターのウインドウが前面か(エディター)
     match 今の操作:
         case クリック(_, 位置):
             カーソルを動かす(エディター.to画面の位置(位置))
@@ -583,7 +713,7 @@ def 操作を行う(エディター: 実行中のエディター, 今の操作: 
             左ボタンを押したまま動かす(エディター.to画面の位置(始点), エディター.to画面の位置(終点))
         case ホイールを回す(_, 位置, ノッチ数):
             カーソルを動かす(エディター.to画面の位置(位置))
-            ホイールを回す操作(ノッチ数)
+            ホイールのノッチを送る(ノッチ数)
         case カーソルを脇へ動かす():
             カーソルを動かす(エディター.to画面の位置(脇の位置))
         case 保存先を入れて確定する():
@@ -594,28 +724,30 @@ def 場面を撮る(エディター: 実行中のエディター, 今の場面: 
     for 今の操作 in 今の場面.操作List:
         try:
             操作を行う(エディター, 今の操作)
-        except 場面の操作Error as 理由:
-            raise 場面の操作Error(f"場面 {今の場面.名前} の操作 {今の操作} で止まった: {理由}") from 理由
+        except 場面の撮影Error as 理由:
+            raise 場面の撮影Error(f"場面 {今の場面.名前} の操作 {今の操作} で止まった: {理由}") from 理由
     time.sleep(今の場面.撮るまでの待ち秒)
+    checkエディターのウインドウが前面か(エディター)
     原点 = readクライアント領域の原点(エディター.ハンドル)
     全体 = read画面の領域(原点.x, 原点.y, *クライアント領域の寸法)
     writePNG(書き出し先 / f"{今の場面.名前}_全体.png", 全体)
-    writePNG(書き出し先 / f"{今の場面.名前}_パネル.png", 全体.to切り出し(今の場面.パネルの矩形))
+    writePNG(書き出し先 / f"{今の場面.名前}_パネル.png", 全体.範囲を切り出した画像(今の場面.パネルの矩形))
     print(f"撮った: {今の場面.名前}")
 
 
 def 全部の場面を撮る(実行ファイル: Path, 書き出し先: Path) -> int:
     書き出し先.mkdir(parents=True, exist_ok=True)
-    プロジェクト = 撮影用のプロジェクト.from作業用のフォルダー(書き出し先 / "作業用")
     try:
-        with 設定を初めての起動の状態にして使う():
-            全部の場面を撮って閉じる(実行ファイル, プロジェクト, 書き出し先)
+        プロジェクト = 作業用のフォルダーへプロジェクトを作る(書き出し先)
+        try:
+            with 設定を初めての起動の状態にして使う(書き出し先 / 設定の控えのフォルダー名):
+                全部の場面を撮って閉じる(実行ファイル, プロジェクト, 書き出し先)
+        finally:
+            作業用のフォルダーを消す(書き出し先)
         return 0
-    except 場面の操作Error as 理由:
+    except 場面の撮影Error as 理由:
         print(f"止まった: {理由}", file=sys.stderr)
         return 1
-    finally:
-        shutil.rmtree(書き出し先 / "作業用", ignore_errors=True)
 
 
 def 全部の場面を撮って閉じる(実行ファイル: Path, プロジェクト: 撮影用のプロジェクト, 書き出し先: Path):
