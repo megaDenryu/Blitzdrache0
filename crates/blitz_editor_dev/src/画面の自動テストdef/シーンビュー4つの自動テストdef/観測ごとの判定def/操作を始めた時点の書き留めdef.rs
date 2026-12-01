@@ -11,9 +11,9 @@ use super::ホイールの前の縦の長さdef::ホイールの前の縦の長�
 /// 操作を始めた時点の書き留めとは、手順を始めた時点の諦めたフレームの数(読むまでは無い)と、見本を当てる前に操作中だったシーンビュー(操作中のシーンビューが無ければ、読むまでは無い)と、ホイールを回す前の縦の長さ(回す前は無い)の組のことである。
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub(in super::super) struct 操作を始めた時点の書き留め {
-    諦めた: Option<パス別GPU時間の計測を諦めたフレーム数>,
-    見本を当てる前の操作中: Option<シーンビューの番号>,
-    ホイールの前: Option<ホイールの前の縦の長さ>,
+    諦めたフレーム数: Option<パス別GPU時間の計測を諦めたフレーム数>,
+    見本を当てる前の操作中シーンビュー: Option<シーンビューの番号>,
+    ホイールの前の縦の長さ: Option<ホイールの前の縦の長さ>,
 }
 
 impl M不変Data for 操作を始めた時点の書き留め {}
@@ -21,31 +21,31 @@ impl MValueObject for 操作を始めた時点の書き留め {}
 
 impl 操作を始めた時点の書き留め {
     /// 手順を始めた時点の諦めたフレームの数を置き換えた値。
-    pub(in super::super) fn with諦めた(self, 数: パス別GPU時間の計測を諦めたフレーム数) -> Self {
-        Self { 諦めた: Some(数), ..self }
+    pub(in super::super) fn with諦めたフレーム数(self, 数: パス別GPU時間の計測を諦めたフレーム数) -> Self {
+        Self { 諦めたフレーム数: Some(数), ..self }
     }
 
     /// 見本を当てる前に操作中だったシーンビュー(無ければ無い)を置き換えた値。
-    pub(in super::super) fn with見本を当てる前の操作中(self, 操作中: Option<シーンビューの番号>) -> Self {
+    pub(in super::super) fn with見本を当てる前の操作中シーンビュー(self, 操作中: Option<シーンビューの番号>) -> Self {
         Self {
-            見本を当てる前の操作中: 操作中, ..self
+            見本を当てる前の操作中シーンビュー: 操作中, ..self
         }
     }
 
     /// ホイールを回す前の縦の長さ(読めなければ無い)を置き換えた値。
-    pub(in super::super) fn withホイールの前(self, ホイールの前: Option<ホイールの前の縦の長さ>) -> Self {
-        Self { ホイールの前, ..self }
+    pub(in super::super) fn withホイールの前の縦の長さ(self, ホイールの前の縦の長さ: Option<ホイールの前の縦の長さ>) -> Self {
+        Self { ホイールの前の縦の長さ, ..self }
     }
 
-    pub(in super::super) fn 諦めた(&self) -> Option<パス別GPU時間の計測を諦めたフレーム数> {
-        self.諦めた
+    pub(in super::super) fn 諦めたフレーム数(&self) -> Option<パス別GPU時間の計測を諦めたフレーム数> {
+        self.諦めたフレーム数
     }
 
-    pub(in super::super) fn 見本を当てる前の操作中(&self) -> Option<シーンビューの番号> {
-        self.見本を当てる前の操作中
+    pub(in super::super) fn 見本を当てる前の操作中シーンビュー(&self) -> Option<シーンビューの番号> {
+        self.見本を当てる前の操作中シーンビュー
     }
 
-    pub(in super::super) fn ホイールの前(&self) -> Option<ホイールの前の縦の長さ> {
-        self.ホイールの前
+    pub(in super::super) fn ホイールの前の縦の長さ(&self) -> Option<ホイールの前の縦の長さ> {
+        self.ホイールの前の縦の長さ
     }
 }

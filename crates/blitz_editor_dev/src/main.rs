@@ -36,8 +36,8 @@ fn main() -> ExitCode {
 }
 
 // 計測の語の後の引数を解析し、計測フォルダーと既定の計画でシーンビュー4つのGPU時間の計測を本体の入口へ渡して動かす。
-fn シーンビュー4つのgpu時間を計測する(計測の語の後の引数: impl Iterator<Item = String>) -> ExitCode {
-    let フォルダー = match 起動の指定def::try_parse計測の語の後の引数(計測の語の後の引数) {
+fn シーンビュー4つのgpu時間を計測する(残りの引数: impl Iterator<Item = String>) -> ExitCode {
+    let フォルダー = match 起動の指定def::try_parse計測の語の後の引数(残りの引数) {
         Ok(フォルダー) => フォルダー,
         Err(理由) => return 理由を出力して失敗の終了コードを返す(&理由),
     };
@@ -48,8 +48,8 @@ fn シーンビュー4つのgpu時間を計測する(計測の語の後の引数
 }
 
 // 画面の自動テストの語の後の引数を解析し、通しの自動テストフォルダーと計画で画面の自動テストを本体の入口へ渡して動かす。起動の時刻は、本体の入口へ渡す直前に読む。
-fn 画面を自動テストする(語の後の引数: impl Iterator<Item = String>) -> ExitCode {
-    let 指定 = match 起動の指定def::try_parse画面の自動テストの語の後の引数(語の後の引数) {
+fn 画面を自動テストする(残りの引数: impl Iterator<Item = String>) -> ExitCode {
+    let 指定 = match 起動の指定def::try_parse画面の自動テストの語の後の引数(残りの引数) {
         Ok(指定) => 指定,
         Err(理由) => return 理由を出力して失敗の終了コードを返す(&理由),
     };
