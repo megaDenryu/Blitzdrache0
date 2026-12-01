@@ -33,7 +33,7 @@ pub(crate) enum エディターのウィンドウ<値: 入口ごとの描き終�
 
 impl<値: 入口ごとの描き終えた値> エディターのウィンドウ<値> {
     /// イベントループが終わった後に呼ぶ。止まったなら、その理由を返す。
-    pub(crate) fn try_intoイベントループの終わり方Result(self) -> Result<イベントループの終わり方Result<値>, エディターの停止Error> {
+    pub(crate) fn try_intoイベントループの終わり方(self) -> Result<イベントループの終わり方Result<値>, エディターの停止Error> {
         match self {
             Self::止まった(理由) => Err(理由),
             Self::閉じた(終わり方) => Ok(終わり方),
