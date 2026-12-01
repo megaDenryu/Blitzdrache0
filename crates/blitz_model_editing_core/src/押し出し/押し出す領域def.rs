@@ -12,7 +12,7 @@ use crate::{位相つきのメッシュ, 辺の番号, 面の番号, 頂点の�
 #[derive(Debug, Clone)]
 pub(super) struct 押し出す領域 {
     隣接表: メッシュの隣接表,
-    選んだ面の真偽list: Vec<bool>, // 面の番号の順。選んだ面なら真
+    選んだ面かlist: Vec<bool>, // 面の番号の順。選んだ面なら真
 }
 
 impl M不変Data for 押し出す領域 {}
@@ -20,17 +20,17 @@ impl M不変Data for 押し出す領域 {}
 impl 押し出す領域 {
     // 入力のメッシュと、選んだ面の番号の集合から、押し出す領域を作る。前提: 番号は入力のメッシュの面の番号である。
     pub(super) fn from選んだ面(入力: &位相つきのメッシュ, 面の選択: &BTreeSet<面の番号>) -> Self {
-        let mut 選んだ面の真偽list = vec![false; 入力.面list().len()];
-        面の選択.iter().for_each(|面| 選んだ面の真偽list[面.添字()] = true);
+        let mut 選んだ面かlist = vec![false; 入力.面list().len()];
+        面の選択.iter().for_each(|面| 選んだ面かlist[面.添字()] = true);
         Self {
             隣接表: メッシュの隣接表::from位相つきのメッシュ(入力),
-            選んだ面の真偽list,
+            選んだ面かlist,
         }
     }
 
     // 面が選んだ面か。
     pub(super) fn 選んだ面か(&self, 面: 面の番号) -> bool {
-        self.選んだ面の真偽list[面.添字()]
+        self.選んだ面かlist[面.添字()]
     }
 
     // 頂点を角に持つ面。入力のメッシュの隣接表の順である。
