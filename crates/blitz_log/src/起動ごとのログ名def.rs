@@ -7,6 +7,16 @@ use crate::{プロセス番号, ログのwriteError, ログの起動Kind, 協定
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 起動ごとのログ名(String);
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct ログ名の先頭の表記<'a>(&'a str);
+
+impl ログ名の先頭の表記<'_> {
+    pub(crate) fn 同じ表記の起動名(&self, ファイル名: &str) -> Option<起動ごとのログ名> {
+        let (表記, 起動名) = 起動ごとのログ名::from既存ファイルの名前(ファイル名)?;
+        (*self == 表記).then_some(起動名)
+    }
+}
+
 impl 起動ごとのログ名 {
     pub(crate) const 衝突を避ける連番の上限: u32 = 1000;
 
@@ -21,14 +31,14 @@ impl 起動ごとのログ名 {
         if 連番 == 1 { self.clone() } else { Self(format!("{}-{連番}", self.0)) }
     }
 
-    // 削除の対象は、自分で生成する名前の形と、実在する暦の時刻だけに限る。
-    pub(crate) fn from既存ファイルの名前(名前: &str, 種類: ログの起動Kind) -> Option<Self> {
+    // 時刻と番号にはアンダースコアが無いので、右から分ければ表記に含まれるアンダースコアが残る。
+    pub(crate) fn from既存ファイルの名前(名前: &str) -> Option<(ログ名の先頭の表記<'_>, Self)> {
         let 名前 = 名前.strip_suffix(".panic").unwrap_or(名前).strip_suffix(".log")?;
-        let (前置き, 残り) = 名前.split_once('_')?;
-        if 前置き != 種類.文字列() {
+        let (表記と時刻, 番号) = 名前.rsplit_once('_')?;
+        let (表記, 時刻) = 表記と時刻.rsplit_once('_')?;
+        if 表記.is_empty() {
             return None;
         }
-        let (時刻, 番号) = 残り.split_once('_')?;
         let (プロセス, 連番) = 番号.split_once('-').map_or((番号, None), |(番号, 連番)| (番号, Some(連番)));
         プロセス番号::parse文字列(プロセス)?;
         if let Some(連番) = 連番 {
@@ -38,7 +48,7 @@ impl 起動ごとのログ名 {
             }
         }
         協定世界時の時刻::parse文字列(時刻)?;
-        Some(Self(名前.to_string()))
+        Some((ログ名の先頭の表記(表記), Self(名前.to_string())))
     }
 }
 
@@ -47,3 +57,7 @@ impl fmt::Display for 起動ごとのログ名 {
         書き先.write_str(&self.0)
     }
 }
+
+#[cfg(test)]
+#[path = "起動ごとのログ名def/起動ごとのログ名足場tests.rs"]
+mod 起動ごとのログ名足場tests;
