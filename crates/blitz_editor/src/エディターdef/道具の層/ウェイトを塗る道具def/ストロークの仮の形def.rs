@@ -5,7 +5,7 @@
 
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_model_editing_core::層の計算の結果;
-use blitz_model_editing_view::{モデルの仮の形, モデルの仮の形の世代番号, 扱う形の層の範囲};
+use blitz_model_editing_view::{モデルの仮の形, モデルの仮の形の世代番号, 扱う層の範囲};
 
 use super::頂点ごとの最大の量の世代番号def::頂点ごとの最大の量の世代番号;
 
@@ -42,7 +42,7 @@ impl ストロークの仮の形 {
     pub(super) fn 置き換える(&mut self, ファイル: 開いている編集ファイルの識別子, 結果: 層の計算の結果) {
         self.形 = Some(モデルの仮の形::fromファイルと層の範囲と結果と世代番号(
             ファイル,
-            扱う形の層の範囲::積み重ねの一番上まで,
+            扱う層の範囲::積み重ねの一番上まで,
             結果,
             self.次の世代番号,
         ));

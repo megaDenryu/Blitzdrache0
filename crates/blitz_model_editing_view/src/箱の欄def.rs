@@ -7,7 +7,7 @@ use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の数値, �
 use blitz_math::メートル;
 use blitz_model_editing_core::{箱の寸法, 箱の寸法Parameter};
 
-use crate::形の層の欄def::形の層の欄;
+use crate::モデル編集の欄def::モデル編集の欄;
 use crate::欄の値の変換::{try_to箱の分割数, try_to長さ};
 use crate::欄の確定errordef::欄の確定Error;
 
@@ -48,8 +48,8 @@ impl 箱の項目 {
     }
 
     /// この項目の、箱の寸法の今の値を出す欄。利用者が書き換えられる。
-    pub(crate) fn 欄(self, 寸法: &箱の寸法) -> インスペクターの欄<形の層の欄> {
-        インスペクターの欄::from書き換えられる値(欄の見出し::new(self.見出し()), 形の層の欄::箱(self), self.欄の今の値(寸法))
+    pub(crate) fn 欄(self, 寸法: &箱の寸法) -> インスペクターの欄<モデル編集の欄> {
+        インスペクターの欄::from書き換えられる値(欄の見出し::new(self.見出し()), モデル編集の欄::箱(self), self.欄の今の値(寸法))
     }
 
     /// 確定した欄の値で、この項目だけを置き換えた箱の寸法。長さと分割数の範囲は、箱の寸法を作る関数が検める。

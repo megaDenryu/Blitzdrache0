@@ -6,12 +6,12 @@ use blitz_design::MEntity;
 use blitz_editor_core::欄の値;
 use blitz_model_editing_core::{モデルCommand, モデルのシェイプキーCommand, 元の形の層, 単独の操作, 操作の層の中身};
 
-use super::形の層の欄;
+use super::モデル編集の欄;
 use crate::映しているファイルdef::映しているファイル;
 use crate::欄の値の変換::try_toシェイプキーの強さ;
 use crate::欄の確定errordef::欄の確定Error;
 
-impl 形の層の欄 {
+impl モデル編集の欄 {
     /// 確定した欄の値から、ファイルへ当てるコマンドを計算する。確定した値がファイルの今の値と同じなら `Ok(None)` を返す(同じ値を履歴へ積まないため)。欄が指す操作の層がファイルに無いか、その欄に対応する層の種類(鏡に映す層か面取りの層)でなければ `Ok(None)` を返す。手作業の箱の操作の欄とシェイプキーの名前の欄は下書きを置くだけの欄なので `Ok(None)` を返す。シェイプキーの強さの欄は、そのシェイプキーが無ければ `Ok(None)` を返し、強さにできない値なら理由を返す。コアの値を作る関数が値を断ったときは、その理由を返す。
     pub(crate) fn try_calc確定した値のコマンド(&self, 新しい値: &欄の値, ファイル: &映しているファイル<'_>) -> Result<Option<モデルCommand>, 欄の確定Error> {
         match self {

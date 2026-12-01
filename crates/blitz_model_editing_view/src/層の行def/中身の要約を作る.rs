@@ -6,7 +6,7 @@
 use blitz_design::MEntity;
 use blitz_model_editing_core::{UVの層, 元の形の層, 単独の操作, 属性の層, 操作の層, 操作の層の中身, 面の角のUV};
 
-use crate::層の状態の表記::未設定の面の角の数の文字;
+use crate::層の状態の表記::未設定の面の角の数の表記;
 use crate::当て先の表記::当て先の表記;
 use crate::映しているファイルdef::映しているファイル;
 
@@ -34,5 +34,5 @@ fn uvの層の中身の要約(uvの層: &UVの層, 置いたuvlist: Option<&[面
         return "投影していない".to_owned();
     }
     let 未設定の数 = 置いたuvlist.map_or(0, |uvlist| uvlist.iter().filter(|uv| matches!(uv, 面の角のUV::未設定)).count());
-    未設定の面の角の数の文字(未設定の数).unwrap_or_default()
+    未設定の面の角の数の表記(未設定の数).unwrap_or_default()
 }

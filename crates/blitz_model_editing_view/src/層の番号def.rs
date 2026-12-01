@@ -24,7 +24,7 @@ impl 層の番号 {
     }
 
     /// 積み重ねの中のその層の番号。積み重ねに無い層なら None を返す。
-    pub(crate) fn find積み重ねの中の層(積み重ね: &層の積み重ね, 層: 層の識別子) -> Option<Self> {
+    pub(crate) fn find(積み重ね: &層の積み重ね, 層: 層の識別子) -> Option<Self> {
         if 層 == 元の形の層::識別子 {
             return Some(Self::元の形());
         }
@@ -38,7 +38,7 @@ impl 層の番号 {
 
     /// 1つ上の層の番号。
     #[must_use]
-    pub(crate) fn calc一つ上(self) -> Self {
+    pub(crate) fn calc1つ上(self) -> Self {
         Self(self.0 + 1)
     }
 

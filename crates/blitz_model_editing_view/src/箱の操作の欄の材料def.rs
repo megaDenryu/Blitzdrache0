@@ -6,7 +6,7 @@ use blitz_editor_core::インスペクターの欄;
 use blitz_model_editing_core::{グループの名前, 要素の領域};
 
 use crate::シーンビューで扱う形def::{シーンビューで扱う形, 選択の要約};
-use crate::形の層の欄def::形の層の欄;
+use crate::モデル編集の欄def::モデル編集の欄;
 use crate::箱の操作の下書きdef::箱の操作の下書き;
 use crate::箱の操作の種類def::箱の操作の種類;
 use crate::箱へ足す操作の計算errordef::箱へ足す操作の計算Error;
@@ -38,7 +38,7 @@ impl<'形> 箱の操作の対象<'形> {
 /// 箱の操作の行の材料とは、操作の種類と、下書きの値を出す欄と、ボタンを押せない理由(押せるなら None)の組のことである。
 pub(crate) struct 箱の操作の行の材料 {
     pub(crate) 種類: 箱の操作の種類,
-    pub(crate) 欄: インスペクターの欄<形の層の欄>,
+    pub(crate) 欄: インスペクターの欄<モデル編集の欄>,
     pub(crate) 押せない理由: Option<箱へ足す操作の計算Error>,
 }
 

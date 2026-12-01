@@ -5,8 +5,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{元の形の層, 操作の層の添字};
 
+use crate::モデル編集のパネル;
 use crate::層の番号def::層の番号;
-use crate::形の層の一覧のパネル;
 use crate::映しているファイルdef::映しているファイル;
 use crate::足す位置の場合def::足す位置の場合;
 
@@ -22,7 +22,7 @@ impl MValueObject for 足す位置 {}
 
 impl 足す位置 {
     /// パネルの選んでいる層と、映しているファイルの積み重ねから、足す位置を決める。選んでいる層が積み重ねに無ければ、何も選んでいないものとして、一番上にする。
-    pub(crate) fn fromパネルとファイル(パネル: &形の層の一覧のパネル, ファイル: &映しているファイル<'_>) -> Self {
+    pub(crate) fn fromパネルとファイル(パネル: &モデル編集のパネル, ファイル: &映しているファイル<'_>) -> Self {
         let 積み重ね = ファイル.モデルのファイル().積み重ね();
         let 一番上 = Self {
             場合: 足す位置の場合::一番上,
