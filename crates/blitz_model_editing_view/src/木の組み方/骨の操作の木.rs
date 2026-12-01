@@ -6,7 +6,7 @@
 
 use blitz_editor_view::ファイルを映すパネルの操作;
 use blitz_model_editing_core::骨の識別子;
-use sengen_egui::{ノード, ボタン, 付け足せる, 子, 折り返す横並び, 文字表示, 横並び, 縦積み, 選択欄, 選択肢};
+use sengen_egui::{ノード, ボタン, 子, 折り返す横並び, 文字表示, 横並び, 縦積み, 選択欄, 選択肢};
 
 use crate::モデルの骨格の欄の材料def::モデルの骨格の欄の材料;
 use crate::形の層の一覧のパネルの変更def::形の層の一覧のパネルの変更;
