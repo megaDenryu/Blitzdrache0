@@ -23,12 +23,12 @@ impl MStateMachineCommandInput for タイムラインCommand {}
 impl MCommand for タイムラインCommand {}
 
 impl タイムラインCommand {
-    /// 取り消しとやり直しのメニューに出す、操作の名前の文。
-    pub fn 操作の名前の文(&self) -> &'static str {
+    /// 取り消しとやり直しのメニューに出す操作の名前。
+    pub fn 操作の名前(&self) -> &'static str {
         match self {
-            Self::トラック(コマンド) => コマンド.操作の名前の文(),
-            Self::クリップ(コマンド) => コマンド.操作の名前の文(),
-            Self::シグナル(コマンド) => コマンド.操作の名前の文(),
+            Self::トラック(コマンド) => コマンド.操作の名前(),
+            Self::クリップ(コマンド) => コマンド.操作の名前(),
+            Self::シグナル(コマンド) => コマンド.操作の名前(),
         }
     }
 }

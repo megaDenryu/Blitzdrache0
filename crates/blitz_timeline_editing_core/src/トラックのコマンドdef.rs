@@ -39,8 +39,8 @@ pub enum トラックCommand {
 impl M不変Data for トラックCommand {}
 
 impl トラックCommand {
-    /// 取り消しとやり直しのメニューに出す、操作の名前の文。
-    pub fn 操作の名前の文(&self) -> &'static str {
+    /// 取り消しとやり直しのメニューに出す操作の名前。
+    pub fn 操作の名前(&self) -> &'static str {
         match self {
             Self::足す { .. } => "トラックを足す",
             Self::消す { .. } => "トラックを消す",
