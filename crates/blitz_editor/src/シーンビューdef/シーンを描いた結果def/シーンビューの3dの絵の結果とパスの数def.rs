@@ -10,21 +10,21 @@ use crate::起動の入口::視点の3Dのパスの数;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct シーンビューの3Dの絵の結果とパスの数 {
     番号: シーンビューの番号,
-    絵の結末: 視点の3Dの絵の結果,
+    絵の結果: 視点の3Dの絵の結果,
     パスの数: 視点の3Dのパスの数,
 }
 
 impl シーンビューの3Dの絵の結果とパスの数 {
-    pub(super) fn from番号と絵の結末とパスの数(番号: シーンビューの番号, 絵の結末: 視点の3Dの絵の結果, パスの数: 視点の3Dのパスの数) -> Self {
-        Self { 番号, 絵の結末, パスの数 }
+    pub(super) fn from番号と絵の結果とパスの数(番号: シーンビューの番号, 絵の結果: 視点の3Dの絵の結果, パスの数: 視点の3Dのパスの数) -> Self {
+        Self { 番号, 絵の結果, パスの数 }
     }
 
     pub(crate) fn 番号(&self) -> シーンビューの番号 {
         self.番号
     }
 
-    pub(crate) fn 絵の結末(&self) -> 視点の3Dの絵の結果 {
-        self.絵の結末
+    pub(crate) fn 絵の結果(&self) -> 視点の3Dの絵の結果 {
+        self.絵の結果
     }
 
     pub(crate) fn パスの数(&self) -> 視点の3Dのパスの数 {

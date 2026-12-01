@@ -16,7 +16,7 @@ impl 取り消せる件数 {
     }
 
     /// 取り消せる操作が1件増えたときの件数。値の上限に達していれば無い。
-    pub fn 一件増やした件数(self) -> Option<Self> {
+    pub fn calc1件増やした件数(self) -> Option<Self> {
         self.0.checked_add(1).map(Self)
     }
 }
