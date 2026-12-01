@@ -3,7 +3,7 @@
 use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
 /// 画像の識別子とは、モデルの名前付きの画像Mapが発行する、画像1枚を指す整数のことである。消した画像の識別子は使い回さない。
-/// ファイルから読む値なので、ハッシュの鍵のトレイト `識別子の鍵` を実装しない。この識別子を鍵にする表は `BTreeMap` にする(境目の契約の設計の判断16)。既定の値は、空の一覧が最初に発行する番号0である。
+/// ファイルから読む値なので、ハッシュの鍵のトレイト `識別子の鍵` を実装しない。この識別子を鍵にする表は `BTreeMap` にする(境目の契約の設計の判断16)。既定の値は、空の名前付きの画像Mapが最初に発行する番号0である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct 画像の識別子(u32);
 

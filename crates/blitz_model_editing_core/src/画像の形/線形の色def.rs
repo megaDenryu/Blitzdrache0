@@ -17,7 +17,7 @@ impl M不変Data for 線形の色 {}
 impl MValueObject for 線形の色 {}
 
 impl 線形の色 {
-    /// 3成分から作る。成分の並びは赤・緑・青である。どれかが0以上1以下の有限値でなければ断る。
+    /// 3成分から作る。成分の順は赤・緑・青である。どれかが0以上1以下の有限値でなければ断る。
     pub fn try_from成分(成分: [f32; 3]) -> Result<Self, 線形の色の生成Error> {
         if 成分.iter().any(|値| !(0.0..=1.0).contains(値)) {
             return Err(線形の色の生成Error::成分が範囲の外 { 成分 });
