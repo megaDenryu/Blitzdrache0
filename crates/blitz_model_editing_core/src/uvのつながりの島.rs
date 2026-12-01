@@ -32,14 +32,14 @@ pub fn calc_uvのつながりの島list(メッシュ: &位相つきのメッシ�
 // 辺を共有し、辺の両端のどちらでも UV が同じ位置に置かれている2つの面をつないだ、面のつながり。未設定の面の角を持つ面は、どの面ともつながない。
 fn calc_uvでつながる面のつながり(メッシュ: &位相つきのメッシュ, uvlist: &[面の角のUV]) -> 面のつながり {
     let 面ごとの角list = calc面ごとの面の角list(メッシュ);
-    let 全角にuvを置いたかlist: Vec<bool> = 面ごとの角list.iter().map(|角list| 角list.iter().all(|面の角| matches!(uvlist[面の角.添字()], 面の角のUV::置いた(_)))).collect();
+    let 置いた面かlist: Vec<bool> = 面ごとの角list.iter().map(|角list| 角list.iter().all(|面の角| matches!(uvlist[面の角.添字()], 面の角のUV::置いた(_)))).collect();
     let 端のuv = |隣: &辺に隣り合う面, 端: 頂点の番号| uvlist[calc端の面の角(隣, &面ごとの角list[隣.面().添字()], 端).添字()];
     let mut つながり = 面のつながり::from面の数(面ごとの角list.len());
     let 隣接表 = メッシュの隣接表::from位相つきのメッシュ(メッシュ);
     for (辺, 両端) in メッシュ.iter辺の番号と辺() {
         let 隣list = 隣接表.辺に隣り合う面list(辺);
-        for (添字, 隣) in 隣list.iter().enumerate().filter(|(_, 隣)| 全角にuvを置いたかlist[隣.面().添字()]) {
-            for 前の面 in 隣list[..添字].iter().filter(|前の面| 全角にuvを置いたかlist[前の面.面().添字()]) {
+        for (添字, 隣) in 隣list.iter().enumerate().filter(|(_, 隣)| 置いた面かlist[隣.面().添字()]) {
+            for 前の面 in 隣list[..添字].iter().filter(|前の面| 置いた面かlist[前の面.面().添字()]) {
                 if [両端.小さい方の端(), 両端.大きい方の端()].into_iter().all(|端| 端のuv(前の面, 端) == 端のuv(隣, 端)) {
                     つながり.set面をつなぐ(前の面.面(), 隣.面());
                 }
