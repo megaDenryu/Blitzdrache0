@@ -3,7 +3,7 @@ use std::time::SystemTime;
 
 use crate::{プロセス番号, ログのwriteError, ログの起動Kind, 協定世界時の時刻};
 
-/// 起動を区別する、拡張子を除いたファイル名。連番は同じ秒に同じプロセス番号が再使用された場合だけ付く。
+/// 起動を区別する拡張子の手前の名前。連番は同じ秒に同じプロセス番号が再使用された場合だけ付く。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 起動ごとのログ名(String);
 
