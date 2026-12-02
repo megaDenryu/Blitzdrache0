@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::座標軸;
 use blitz_math::ワールド;
 
-use crate::{ギズモの操作Kind, 倍精度の変位};
+use crate::{ギズモの操作Kind, 倍精度の向き, 倍精度の変位};
 
 /// ギズモの取っ手とは、ギズモの操作の種類と、その種類の取っ手が向くワールドの軸の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -51,10 +51,6 @@ impl ギズモの取っ手 {
     }
 
     fn 軸に沿った長さ1の変位(軸: 座標軸) -> 倍精度の変位<ワールド> {
-        match 軸 {
-            座標軸::X => 倍精度の変位::from東と上と南(1.0, 0.0, 0.0),
-            座標軸::Y => 倍精度の変位::from東と上と南(0.0, 1.0, 0.0),
-            座標軸::Z => 倍精度の変位::from東と上と南(0.0, 0.0, 1.0),
-        }
+        倍精度の向き::from座標軸の正の向き(軸).長さ1の変位()
     }
 }

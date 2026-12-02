@@ -64,6 +64,8 @@ pub(crate) mod 編集のドラッグdef;
 mod 編集の表示を揃えて描くときに借りるものdef;
 #[path = "エディターdef/編集モードの調整def.rs"]
 mod 編集モードの調整def;
+#[path = "エディターdef/軸の三脚の線を画面へ置く.rs"]
+mod 軸の三脚の線を画面へ置く;
 #[path = "エディターdef/起動のときの設定def.rs"]
 pub(crate) mod 起動のときの設定def;
 #[path = "エディターdef/道具の層.rs"]
