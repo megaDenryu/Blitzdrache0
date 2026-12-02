@@ -288,7 +288,7 @@ crates/blitz_model_editing_core/src/属性の層の形/控えた形の生成erro
 crates/blitz_model_editing_core/src/属性の層の形/控えた形の識別子を揃える計算.rs,cf176454a0b92086f0b3d22193d231af76dc8c1e,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/材質の割り当てdef.rs,0d8da1940a6076963eed6a8ad45f5d7d7292242f,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/材質の割り当てmapdef.rs,58eb35afc0fd54a98332c991f9e613aaaab063d6,2026-12-02
-crates/blitz_model_editing_core/src/属性の層の形/材質の層def.rs,a607631b85c279d3c17e4bd51d6d4f3ba4362e79,2026-12-02
+crates/blitz_model_editing_core/src/属性の層の形/材質の層def.rs,febb7adfe592a27719295aec30a74c9ffb66f4d8,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/材質の層の生成errordef.rs,24f27398ee4476955eecc85af8807d89ef203ff0,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/材質の層の計算.rs,5b27587ab09e5a73bfa146e9a0425706533e80a2,2026-12-02
 crates/blitz_model_editing_core/src/層ごとの計算.rs,894641f786816a9260b1c110c23930791116dfc5,2026-12-02
