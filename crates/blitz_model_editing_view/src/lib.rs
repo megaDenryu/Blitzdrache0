@@ -186,8 +186,8 @@ mod 試しの姿勢の世代番号def;
 mod 試しの姿勢の置き換えdef;
 #[path = "層を足す位置def.rs"]
 mod 層を足す位置def;
-#[path = "層を足す位置の種類def.rs"]
-mod 層を足す位置の種類def;
+#[path = "層を足す位置kinddef.rs"]
+mod 層を足す位置kinddef;
 #[path = "足す骨def.rs"]
 mod 足す骨def;
 #[path = "選ぶ要素の欄の材料def.rs"]
