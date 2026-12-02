@@ -58,6 +58,9 @@ mod 面取りの弧の形def;
 mod 頂点の周りの角の置き換えdef;
 #[path = "面取り/頂点の周りの面の輪def.rs"]
 mod 頂点の周りの面の輪def;
+#[cfg(test)]
+#[path = "面取り/鏡像と面取りの形足場tests.rs"]
+mod 鏡像と面取りの形足場tests;
 
 pub use 当て先の選び方def::当て先の選び方;
 pub use 面取りの分割数def::面取りの分割数;
