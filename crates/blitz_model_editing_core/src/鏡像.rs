@@ -5,14 +5,14 @@
 
 #[path = "鏡像/前の鏡の像def.rs"]
 mod 前の鏡の像def;
+#[path = "鏡像/鏡の出力の並び順.rs"]
+mod 鏡の出力の並び順;
 #[path = "鏡像/鏡像の計算.rs"]
 mod 鏡像の計算;
 #[path = "鏡像/鏡像の設定def.rs"]
 mod 鏡像の設定def;
 #[path = "鏡像/鏡像の設定の生成errordef.rs"]
 mod 鏡像の設定の生成errordef;
-#[path = "鏡像/鏡の出力の並び順.rs"]
-mod 鏡の出力の並び順;
 
 pub(crate) use 前の鏡の像def::前の鏡の像;
 pub use 鏡像の設定def::鏡像の設定;
