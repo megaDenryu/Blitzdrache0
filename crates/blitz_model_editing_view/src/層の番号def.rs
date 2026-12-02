@@ -23,6 +23,11 @@ impl 層の番号 {
         Self(添字.添字() + 2)
     }
 
+    /// この番号の層の、操作の層の列の添字。元の形の層の番号なら None を返す。
+    pub(crate) fn find操作の層の添字(self) -> Option<操作の層の添字> {
+        self.0.checked_sub(2).map(操作の層の添字::from添字)
+    }
+
     /// 積み重ねの中のその層の番号。積み重ねに無い層なら None を返す。
     pub(crate) fn find(積み重ね: &層の積み重ね, 層: 層の識別子) -> Option<Self> {
         if 層 == 元の形の層::識別子 {

@@ -234,6 +234,24 @@ mod 骨の操作の計算errordef;
 mod 骨の木の行def;
 #[path = "骨の部分def.rs"]
 mod 骨の部分def;
+#[path = "層を動かす向きkinddef.rs"]
+mod 層を動かす向きkinddef;
+#[path = "層の差し込み位置def.rs"]
+mod 層の差し込み位置def;
+#[path = "並べ替えの先def.rs"]
+mod 並べ替えの先def;
+#[path = "層の並べ替えの操作def.rs"]
+mod 層の並べ替えの操作def;
+#[path = "層の有効無効の操作def.rs"]
+mod 層の有効無効の操作def;
+#[path = "層の名前の操作def.rs"]
+mod 層の名前の操作def;
+#[path = "失った当て先を外す操作def.rs"]
+mod 失った当て先を外す操作def;
+#[path = "層全体の操作の材料def.rs"]
+mod 層全体の操作の材料def;
+#[path = "当て先の直し方kinddef.rs"]
+mod 当て先の直し方kinddef;
 
 pub use uvのパネルdef::UVのパネル;
 pub use uvのパネルの読み方def::UVのパネルの読み方;
