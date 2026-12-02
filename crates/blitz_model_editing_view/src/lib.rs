@@ -252,6 +252,8 @@ mod 失った当て先を外す操作def;
 mod 層全体の操作の材料def;
 #[path = "当て先の直し方kinddef.rs"]
 mod 当て先の直し方kinddef;
+#[path = "層の一覧の見た目.rs"]
+mod 層の一覧の見た目;
 
 pub use uvのパネルdef::UVのパネル;
 pub use uvのパネルの読み方def::UVのパネルの読み方;
