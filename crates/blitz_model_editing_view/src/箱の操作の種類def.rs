@@ -41,7 +41,7 @@ impl 箱の操作の種類 {
         }
     }
 
-    /// 操作を当てるボタンの文字。
+    /// 操作を実行するボタンの文字。
     pub(crate) fn ボタンの文字(self) -> &'static str {
         match self {
             Self::押し出す => "押し出す",
