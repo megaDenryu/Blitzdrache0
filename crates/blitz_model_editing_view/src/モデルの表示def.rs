@@ -81,7 +81,6 @@ use crate::シーンビューで扱う形def::{シーンビューで扱う形, �
 use crate::モデルの配置::toモデルのワールド位置;
 use crate::値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
 use crate::見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
-use crate::見せる頂点の位置def::見せる頂点の位置;
 
 pub use uvが未設定の画像付きの面の数def::UVが未設定の画像付きの面の数;
 pub use モデルの表示errordef::モデルの表示Error;
