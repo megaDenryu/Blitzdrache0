@@ -15,7 +15,7 @@ impl M不変Data for UVの移動量 {}
 impl MValueObject for UVの移動量 {}
 
 impl UVの移動量 {
-    /// 2つの成分を確かめて、UV の移動量を作る。どちらかが有限でなければ断る。値は変えない。
+    /// 2つの成分が有限かを確認して、UV の移動量を作る。どちらかが有限でなければ断る。値は変えない。
     pub fn try_from成分(u: f32, v: f32) -> Result<Self, UVの移動量の生成Error> {
         if !u.is_finite() || !v.is_finite() {
             return Err(UVの移動量の生成Error::有限でない成分 { u, v });

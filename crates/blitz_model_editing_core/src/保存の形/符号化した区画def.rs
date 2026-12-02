@@ -13,7 +13,7 @@ use super::符号化した区画のparseError;
 use crate::{画像の区画, 画像の寸法};
 
 /// 符号化した区画とは、画像の区画の `Arc` と、その区画の画素を8ビットの RGBA の PNG に符号化したバイト列を持つ識別子の付いた塊の組のことである。
-/// `Arc` は、次の保存で今の区画と同じかを比べる対象として持つ。持ち続けるので、古い区画が解放されて同じアドレスに別の区画が作られ、同じ区画と誤って判定することは起きない。
+/// `Arc` は、次の保存で今の区画と同じかを比べる対象として持つ。持ち続けることで、古い区画が解放されて同じアドレスに別の区画が作られた結果、同じ区画と誤って判定されるのを防ぐ。
 /// 複製は区画も塊もコピーせず、`Arc` の参照カウントを1つずつ増やすだけである。
 #[derive(Clone)]
 pub(super) struct 符号化した区画 {
@@ -28,7 +28,7 @@ impl 符号化した区画 {
         let mut png = Vec::new();
         PngEncoder::new_with_quality(&mut png, CompressionType::Fast, FilterType::Adaptive)
             .write_image(区画.画素(), u32::from(寸法.幅()), u32::from(寸法.高さ()), ExtendedColorType::Rgba8)
-            .unwrap_or_else(|理由| panic!("区画の画素は寸法に合う RGBA8 であり、メモリ上の列へ PNG を書けるはずである(書けなかったのはバグである): {理由}"));
+            .unwrap_or_else(|理由| panic!("区画の画素は寸法に合う RGBA8 であり、メモリ上へ PNG を書き出せるはずである(書けなかったのはバグである): {理由}"));
         Self {
             区画,
             塊: 識別子の付いた塊::from識別子とバイト列(識別子, png),
@@ -36,7 +36,7 @@ impl 符号化した区画 {
     }
 
     // 保存の形から読んだ塊を PNG として読み、その位置の区画が持つべき寸法の区画にする。塊はそのまま持ち、次の保存で使い回す。
-    // PNG のヘッダから寸法を読んで確かめてから画素を読むので、寸法の違う PNG のために大きなメモリを確保しない。
+    // PNG のヘッダから寸法を読んで確認してから画素を読むので、寸法の違う PNG のために大きなメモリを確保しない。
     pub(super) fn try_from塊と位置の寸法(塊: &識別子の付いた塊, 位置の寸法: 画像の寸法) -> Result<Self, 符号化した区画のparseError> {
         let 復号器 = PngDecoder::new(Cursor::new(塊.バイト列())).map_err(符号化した区画のparseError::from画像の復号の失敗)?;
         if 復号器.color_type() != ColorType::Rgba8 {

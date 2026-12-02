@@ -19,22 +19,22 @@ impl 面の角を拾えるUVの層<'_> {
     /// 拾う範囲と選び方から選んだ面の角の識別子の集合。何も拾わなければ空である。
     pub(crate) fn calc選んだ面の角set(&self, 範囲: 拾う範囲, 選び方: UVの選び方) -> BTreeSet<面の角の識別子> {
         let 選んだ番号set = match (範囲, 選び方) {
-            (拾う範囲::点(点), UVの選び方::面の角) => self.find近い面の角(点).map(|拾った| self.calc同じ点の面の角set(拾った)).unwrap_or_default(),
+            (拾う範囲::点(点), UVの選び方::面の角) => self.find近い面の角(点).map(|拾った角| self.calc同じ点の面の角set(拾った角)).unwrap_or_default(),
             (拾う範囲::点(点), UVの選び方::島) => self
                 .find近い面の角(点)
                 .or_else(|| self.find点を含む面の最初の角(点))
-                .map(|拾った| self.控え.calc島の面の角set(&BTreeSet::from([拾った])))
+                .map(|拾った角| self.控え.calc島の面の角set(&BTreeSet::from([拾った角])))
                 .unwrap_or_default(),
             (拾う範囲::矩形(矩形), UVの選び方::面の角) => self.calc矩形の中の面の角set(矩形),
             (拾う範囲::矩形(矩形), UVの選び方::島) => self.控え.calc島の面の角set(&self.calc矩形の中の面の角set(矩形)),
         };
-        self.控え.元の層().to面の角の識別子set(&選んだ番号set)
+        self.控え.映している層().to面の角の識別子set(&選んだ番号set)
     }
 
     // 点から拾う半径の中で一番近い、UV を置いた面の角。同じ距離なら面の角の番号の小さい方である。選んだ面の角を動かすかを決める計算(`find押した点で動かす面の角`)も使う。
     pub(super) fn find近い面の角(&self, 点: 図の点) -> Option<面の角の番号> {
         self.控え
-            .元の層()
+            .映している層()
             .iter_uvを置いた面の角()
             .map(|角| (角.面の角(), 図の上の距離::from二点(点, 図の点へ写す(角.位置()))))
             .filter(|(_, 距離)| *距離 <= self.拾う半径)
@@ -43,21 +43,26 @@ impl 面の角を拾えるUVの層<'_> {
     }
 
     // 拾った面の角と同じ頂点で、同じ UV の位置にある、UV を置いた面の角の集合(拾った面の角を含む)。
-    fn calc同じ点の面の角set(&self, 拾った: 面の角の番号) -> BTreeSet<面の角の番号> {
-        let Some(拾った角) = self.控え.元の層().iter_uvを置いた面の角().find(|角| 角.面の角() == 拾った) else {
+    fn calc同じ点の面の角set(&self, 拾った角: 面の角の番号) -> BTreeSet<面の角の番号> {
+        let Some(基準の角) = self.控え.映している層().iter_uvを置いた面の角().find(|角| 角.面の角() == 拾った角) else {
             return BTreeSet::new();
         };
-        self.控え.元の層().iter_uvを置いた面の角().filter(|角| 角.頂点() == 拾った角.頂点() && 角.位置() == 拾った角.位置()).map(|角| 角.面の角()).collect()
+        self.控え
+            .映している層()
+            .iter_uvを置いた面の角()
+            .filter(|角| 角.頂点() == 基準の角.頂点() && 角.位置() == 基準の角.位置())
+            .map(|角| 角.面の角())
+            .collect()
     }
 
     // 矩形の中にある、UV を置いた面の角の集合。
     fn calc矩形の中の面の角set(&self, 矩形: 図の矩形) -> BTreeSet<面の角の番号> {
-        self.控え.元の層().iter_uvを置いた面の角().filter(|角| 矩形の中か(矩形, 図の点へ写す(角.位置()))).map(|角| 角.面の角()).collect()
+        self.控え.映している層().iter_uvを置いた面の角().filter(|角| 矩形の中か(矩形, 図の点へ写す(角.位置()))).map(|角| 角.面の角()).collect()
     }
 
     // 点を含む面(全部の角に UV を置いた面)の、最初の面の角。重なる面があれば、面の一覧の中で先にある面である。
     fn find点を含む面の最初の角(&self, 点: 図の点) -> Option<面の角の番号> {
-        self.控え.元の層().calc面ごとの角list().into_iter().find_map(|角list| {
+        self.控え.映している層().calc面ごとの角list().into_iter().find_map(|角list| {
             let 頂点list: Option<Vec<図の点>> = 角list
                 .iter()
                 .map(|(_, uv)| match uv {

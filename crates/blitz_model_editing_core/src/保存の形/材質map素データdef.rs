@@ -23,7 +23,7 @@ impl 材質Map素データ {
         }
     }
 
-    // 識別子が重ならず、どれも次に発行する識別子より小さいことを確かめて、材質Mapを作る。
+    // 識別子が重ならず、どれも次に発行する識別子より小さいことを確認して、材質Mapを作る。
     pub(super) fn try_into材質map(self) -> Result<材質Map, 材質の値の確認Error> {
         let 次に発行する識別子 = 材質の識別子::from番号(self.次に発行する識別子);
         let mut 材質map = BTreeMap::new();

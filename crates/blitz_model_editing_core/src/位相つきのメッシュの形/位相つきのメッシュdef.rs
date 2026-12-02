@@ -100,7 +100,7 @@ impl 位相つきのメッシュ {
     // 頂点を複製し、面と辺と属性の `Arc` を共有した、同じ内容のメッシュを返す。頂点の列の複製なので、入力をそのまま渡せるときは `Arc` を共有して使い、これは使わない。入力から作り変えるときは、この複製を1回だけ行い、続けて `with属性を置いた` などで作り変える。
     #[must_use]
     pub(crate) fn 複製する(&self) -> Self {
-        self.with頂点を差し替えて複製した(self.頂点list.clone())
+        self.with頂点を差し替えた(self.頂点list.clone())
     }
 
     // 属性を1つ置いた(同じ鍵があれば置き換えた)メッシュを返す。前提: 値の列の長さが、鍵の領域の要素の数に等しく、値の種類が鍵の名前と領域に合う。満たしていなければプログラムの誤りとして panic する。
@@ -109,7 +109,7 @@ impl 位相つきのメッシュ {
         assert!(値.長さ() == self.calc要素の数(鍵.領域()), "属性の値Listの長さは、領域の要素の数に等しい不変条件が破れている: {鍵:?}");
         assert!(値.鍵に合う種類か(&鍵), "属性の値Listの種類は、鍵の名前と領域に合う不変条件が破れている: {鍵:?}");
         Self {
-            属性: Arc::new(self.属性.with置いた(鍵, 値)),
+            属性: Arc::new(self.属性.with属性を置いた(鍵, 値)),
             ..self
         }
     }
@@ -142,7 +142,7 @@ impl 位相つきのメッシュ {
                 Ok(メッシュの頂点::from識別子と位置(頂点.識別子().clone(), 位置))
             })
             .collect::<Result<Vec<_>, _>>()?;
-        Ok(self.with頂点を差し替えて複製した(頂点list))
+        Ok(self.with頂点を差し替えた(頂点list))
     }
 
     // 頂点の識別子と面と辺と属性をそのまま引き継ぎ、頂点の位置だけを、頂点の列の順に並べた位置へ置き換えたメッシュを返す。前提: 位置の数が頂点の数に等しい。満たしていなければプログラムの誤りとして panic する。
@@ -150,8 +150,8 @@ impl 位相つきのメッシュ {
     pub(crate) fn with位置を置き換えた(&self, 位置list: impl IntoIterator<Item = 位置<ローカル>>) -> Self {
         let mut 位置iter = 位置list.into_iter();
         let 頂点list: Vec<メッシュの頂点> = self.頂点list.iter().zip(位置iter.by_ref()).map(|(頂点, 位置)| メッシュの頂点::from識別子と位置(頂点.識別子().clone(), 位置)).collect();
-        assert!(頂点list.len() == self.頂点list.len() && 位置iter.next().is_none(), "位置の数が頂点の数({}個)と違う", self.頂点list.len());
-        self.with頂点を差し替えて複製した(頂点list)
+        assert!(頂点list.len() == self.頂点list.len() && 位置iter.next().is_none(), "位置の数が頂点の数({}個)と一致しない", self.頂点list.len());
+        self.with頂点を差し替えた(頂点list)
     }
 
     // 要素(頂点の識別子と面と辺)が、他のメッシュと同じか。頂点の位置と属性は比べない。層の結果の要素を使い回せるかを決めるために使う。面と辺は、同じ `Arc` なら中身を比べない。
@@ -178,7 +178,7 @@ impl 位相つきのメッシュ {
     }
 
     // 頂点の列を差し替え、面と辺と属性の `Arc` を共有したメッシュを返す。
-    fn with頂点を差し替えて複製した(&self, 頂点list: Vec<メッシュの頂点>) -> Self {
+    fn with頂点を差し替えた(&self, 頂点list: Vec<メッシュの頂点>) -> Self {
         Self {
             頂点list,
             面list: Arc::clone(&self.面list),

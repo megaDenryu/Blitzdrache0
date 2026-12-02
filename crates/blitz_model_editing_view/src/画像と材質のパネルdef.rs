@@ -15,8 +15,6 @@ mod 下書きへ置く計算;
 mod 描いたときのファイルdef;
 #[path = "画像と材質のパネルdef/材質の欄の材料def.rs"]
 mod 材質の欄の材料def;
-#[path = "画像と材質のパネルdef/欄の値の取り出し.rs"]
-mod 欄の値の取り出し;
 #[path = "画像と材質のパネルdef/欄の操作を当てる計算.rs"]
 mod 欄の操作を当てる計算;
 #[path = "画像と材質のパネルdef/画像と材質のパネルの名乗り.rs"]
@@ -35,6 +33,8 @@ mod 画像と材質の押下resultdef;
 mod 画像と材質の描画材料def;
 #[path = "画像と材質のパネルdef/画像と材質の欄def.rs"]
 mod 画像と材質の欄def;
+#[path = "画像と材質のパネルdef/画像と材質の欄の値の変換.rs"]
+mod 画像と材質の欄の値の変換;
 #[path = "画像と材質のパネルdef/画像と材質の欄の確定errordef.rs"]
 mod 画像と材質の欄の確定errordef;
 #[path = "画像と材質のパネルdef/画像の欄の材料def.rs"]

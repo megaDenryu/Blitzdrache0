@@ -15,8 +15,8 @@ impl MValueObject for 成分の線形の値List {}
 // sRGB で符号化した8ビットの色成分ごとの、対応する線形の値の列。ストロークごとに作り直さず、初めて参照したときに1回だけ作る。
 pub(super) static 符号化した成分の線形の値: LazyLock<成分の線形の値List> = LazyLock::new(|| {
     let mut 線形の値list = [0.0; 256];
-    for (値, 欄) in (0..=u8::MAX).zip(線形の値list.iter_mut()) {
-        *欄 = calc符号化した成分の線形の値(f64::from(値) / 255.0);
+    for (値, 要素) in (0..=u8::MAX).zip(線形の値list.iter_mut()) {
+        *要素 = calc符号化した成分の線形の値(f64::from(値) / 255.0);
     }
     成分の線形の値List(線形の値list)
 });

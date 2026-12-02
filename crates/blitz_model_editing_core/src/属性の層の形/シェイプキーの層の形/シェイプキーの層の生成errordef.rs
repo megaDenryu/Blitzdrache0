@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 /// シェイプキーの層の生成Errorとは、シェイプキーの列と次の識別子から層を作れない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum シェイプキーの層の生成Error {
-    /// 現存するシェイプキーの番号が次の番号以上である。
+    /// 層にあるシェイプキーの番号が次の番号以上である。
     #[error("次に発行する番号がすべてのシェイプキーの番号より大きくなければならない")]
     次の番号を発行できない,
     /// 層内で同じ番号が使われている。

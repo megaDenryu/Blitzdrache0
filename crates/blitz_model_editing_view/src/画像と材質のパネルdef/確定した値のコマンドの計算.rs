@@ -5,8 +5,8 @@
 use blitz_editor_core::欄の値;
 use blitz_model_editing_core::{モデルCommand, モデルの材質Command, 材質, 材質の係数, 材質の名前, 線形の色};
 
-use super::欄の値の取り出し::{try_to倍率, try_to文字列};
 use super::画像と材質の欄def::画像と材質の欄;
+use super::画像と材質の欄の値の変換::{try_to倍率, try_to文字列};
 use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
 use crate::映しているファイルdef::映しているファイル;
 

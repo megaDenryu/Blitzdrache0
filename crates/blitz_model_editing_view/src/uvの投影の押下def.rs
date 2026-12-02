@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 use blitz_model_editing_core::{モデルCommand, モデルのUVCommand};
 
-use crate::形の層の一覧のパネル;
+use crate::モデル編集のパネル;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;
 
@@ -26,8 +26,8 @@ impl UVの投影の押下 {
 
     /// この押下を、パネルの値と映しているファイル(なければ None)へ当てた結果。映しているファイルが描いたときと同じで、その層がまだ UV の層のときだけ、UV を投影するコマンドを求める。パネルの値は変えない。
     pub(crate) fn calcパネルの新しい値と求める操作(
-        &self, パネル: &形の層の一覧のパネル, ファイル: Option<&映しているファイル<'_>>
-    ) -> ファイルを映すパネルの新しい値と求める操作<形の層の一覧のパネル> {
+        &self, パネル: &モデル編集のパネル, ファイル: Option<&映しているファイル<'_>>
+    ) -> ファイルを映すパネルの新しい値と求める操作<モデル編集のパネル> {
         let Some(ファイル) = ファイル.filter(|ファイル| self.層.映しているファイルで有効か(ファイル) && ファイル.モデルのファイル().積み重ね().find操作の層の中身(self.層.層()).is_some_and(|中身| 中身.find_uvの層().is_some()))
         else {
             return ファイルを映すパネルの新しい値と求める操作::from新しい値(パネル.clone());

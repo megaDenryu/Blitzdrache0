@@ -8,7 +8,7 @@ use blitz_math::try_to単精度の無次元量;
 use super::{UVの位置の生成Error, UVの移動量};
 
 /// UVの位置とは、面の角がテクスチャの画像のどの位置に当たるかを表す、有限の2成分 (u, v) のことである。v は上に向かって増える。
-/// 0 から 1 の外も許し、作るときに丸めず、範囲へ収めない。どちらの成分も有限であることは、作るときに確かめる。
+/// 0 から 1 の外も許し、作るときに丸めず、範囲へ収めない。どちらの成分も有限であることを、作るときに確認する。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct UVの位置 {
     u: f32,
@@ -19,7 +19,7 @@ impl M不変Data for UVの位置 {}
 impl MValueObject for UVの位置 {}
 
 impl UVの位置 {
-    /// 2つの成分を確かめて、UV の位置を作る。どちらかが有限でなければ断る。値は変えない。
+    /// 2つの成分が有限かを確認して、UV の位置を作る。どちらかが有限でなければ断る。値は変えない。
     pub fn try_from成分(u: f32, v: f32) -> Result<Self, UVの位置の生成Error> {
         if !u.is_finite() || !v.is_finite() {
             return Err(UVの位置の生成Error::有限でない成分 { u, v });

@@ -20,7 +20,7 @@ pub(crate) fn calc6方向へ投影したuvlist(メッシュ: &位相つきのメ
     let マスlist = calc島を置くマスlist(&島list);
     let 続きの島の数 = match u32::try_from(マスlist.iter().filter(|マス| matches!(マス, 島を置くマス::続きのマス { .. })).count()) {
         Ok(数) => 数,
-        Err(理由) => panic!("島の数は、層の計算の頂点数の上限から u32 に収まる不変条件が破れている: {理由}"),
+        Err(理由) => panic!("島の数は、層の計算の頂点数の上限から u32 に収まるという不変条件が破れている: {理由}"),
     };
     let 並べ方 = 島の並べ方::from続きの島の数と最大の島の大きさ(続きの島の数, 最大の大きさ);
     for (島, マス) in 島list.iter().zip(マスlist) {

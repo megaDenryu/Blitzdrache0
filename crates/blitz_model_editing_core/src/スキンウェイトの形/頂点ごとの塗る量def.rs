@@ -18,7 +18,7 @@ impl M不変Data for 頂点ごとの塗る量 {}
 impl MValueObject for 頂点ごとの塗る量 {}
 
 impl 頂点ごとの塗る量 {
-    /// 頂点と量の組の列を確かめて、頂点ごとの塗る量を作る。同じ頂点が2回現れれば断る。
+    /// 頂点と量の組の列を確認して、頂点ごとの塗る量を作る。同じ頂点が2回現れれば断る。
     pub fn try_from組list(組list: Vec<(頂点の識別子, スキンの重み)>) -> Result<Self, 頂点ごとの塗る量の生成Error> {
         let mut 現れた頂点set: HashSet<&頂点の識別子> = HashSet::with_capacity(組list.len());
         for (頂点, _) in &組list {

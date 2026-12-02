@@ -28,7 +28,7 @@ impl UVの層素データ {
         }
     }
 
-    // 由来の表の番号の参照・控えた形の不変条件・UV の成分の有限性・UV の数と面の角の数の一致を確かめて、UV の層を作る。値は変えない。
+    // 由来の表の番号の参照・控えた形の不変条件・UV の成分の有限性・UV の数と面の角の数の一致を確認して、UV の層を作る。値は変えない。
     pub(super) fn try_to_uvの層(&self, 表: &読んだ由来の表) -> Result<UVの層, モデルの値の確認Error> {
         let 頂点list = self.頂点list.iter().map(|頂点| 頂点.try_toメッシュの頂点(表)).collect::<Result<Vec<_>, _>>()?;
         let 面list = self.面list.iter().map(|面| 面.try_to控えた面(表)).collect::<Result<Vec<_>, _>>()?;

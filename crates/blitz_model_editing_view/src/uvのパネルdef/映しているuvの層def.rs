@@ -44,7 +44,7 @@ impl<'開いているファイルの管理> 映しているUVの層<'開いて�
     }
 
     /// UV を置いた面の角のうち、選んだ面の角の識別子の集合に入っているものを、面の角の並び順に取り出す。メッシュの全部の面の角の識別子は作らない。
-    pub(crate) fn iter選んだ面の角<'選び>(&'選び self, 選んだ面の角set: &BTreeSet<面の角の識別子>) -> impl Iterator<Item = UVを置いた面の角> + '選び {
+    pub(crate) fn iter選んだ面の角<'選択>(&'選択 self, 選んだ面の角set: &BTreeSet<面の角の識別子>) -> impl Iterator<Item = UVを置いた面の角> + '選択 {
         let 選んだ番号set = self.メッシュ.to面の角の番号set(選んだ面の角set);
         self.iter_uvを置いた面の角().filter(move |角| 選んだ番号set.contains(&角.面の角()))
     }
