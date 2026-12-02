@@ -19,10 +19,10 @@ impl MValueObject for 既約分数 {}
 
 impl 既約分数 {
     /// 0。
-    pub const 零: Self = Self { 分子: 0, 分母: 1 };
+    pub const 値0: Self = Self { 分子: 0, 分母: 1 };
 
     /// 1。
-    pub const 一: Self = Self { 分子: 1, 分母: 1 };
+    pub const 値1: Self = Self { 分子: 1, 分母: 1 };
 
     /// 分子と分母から、約分した分数を作る。分母は0でないことを型が保証する。分子が分母を超えて分数が1を超えるなら拒む。
     pub fn try_from分子と分母(分子: u8, 分母: NonZeroU8) -> Result<Self, 既約分数の生成Error> {

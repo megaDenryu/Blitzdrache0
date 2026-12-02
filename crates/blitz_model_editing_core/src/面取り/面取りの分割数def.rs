@@ -16,7 +16,7 @@ impl MValueObject for 面取りの分割数 {}
 
 impl 面取りの分割数 {
     // 数が1以上32以下なら、面取りの分割数を作る。範囲の外なら無しを返す。面取りの設定を作る関数が、範囲の外を理由つきの失敗にする。
-    pub(super) fn find範囲内の数(数: u32) -> Option<Self> {
+    pub(super) fn from範囲内の数(数: u32) -> Option<Self> {
         u8::try_from(数).ok().filter(|値| *値 <= 分割数の上限).and_then(NonZeroU8::new).map(Self)
     }
 

@@ -40,7 +40,7 @@ impl<'入力> 面取りの計画<'入力> {
             .map(|輪| 輪.as_ref().filter(|輪| 辺set.面取りする辺に触れるか(輪)).map(|輪| 頂点の周りの角の置き換え::from輪と面取りする辺(輪, &辺set)))
             .collect();
         let 弧map = 面取りの弧Map::from置き換えlist(入力, &置き換えlist, &辺set, 分割数);
-        let 網map = 置き換えlist.iter().flatten().filter_map(|置き換え| 面取りの角の網::find(入力, 置き換え, &弧map, 分割数)).map(|網| (網.頂点(), 網)).collect();
+        let 網map = 置き換えlist.iter().flatten().filter_map(|置き換え| 面取りの角の網::from頂点の角の置き換え(入力, 置き換え, &弧map, 分割数)).map(|網| (網.頂点(), 網)).collect();
         Self {
             入力,
             隣接表,
@@ -64,7 +64,7 @@ impl<'入力> 面取りの計画<'入力> {
             let 周りの面list = 置き換え.calc周りの面list();
             match self.網map.get(&置き換え.頂点()) {
                 Some(網) => 網.calc面list(self.入力, 生成操作, &周りの面list),
-                None => 面取りの後の面::find面取りの角の面(self.入力, 置き換え.頂点(), 生成操作, 置き換え.calc角の面の角list(&self.弧map), 周りの面list).into_iter().collect(),
+                None => 面取りの後の面::calc面取りの角の面(self.入力, 置き換え.頂点(), 生成操作, 置き換え.calc角の面の角list(&self.弧map), 周りの面list).into_iter().collect(),
             }
         });
         元の面list.chain(面取りの面list).chain(角の面list).collect()
