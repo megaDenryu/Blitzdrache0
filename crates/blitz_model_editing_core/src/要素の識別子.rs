@@ -27,6 +27,8 @@ mod 面の由来def;
 mod 面の角の識別子def;
 #[path = "要素の識別子/面の識別子def.rs"]
 mod 面の識別子def;
+#[path = "要素の識別子/面取りの角の網の三角形の向きdef.rs"]
+mod 面取りの角の網の三角形の向きdef;
 #[path = "要素の識別子/頂点の役def.rs"]
 mod 頂点の役def;
 #[path = "要素の識別子/頂点の由来def.rs"]
@@ -44,6 +46,7 @@ pub use 面の役def::面の役;
 pub use 面の由来def::面の由来;
 pub use 面の角の識別子def::面の角の識別子;
 pub use 面の識別子def::面の識別子;
+pub use 面取りの角の網の三角形の向きdef::面取りの角の網の三角形の向き;
 pub use 頂点の役def::頂点の役;
 pub use 頂点の由来def::頂点の由来;
 pub use 頂点の識別子def::頂点の識別子;
