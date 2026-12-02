@@ -1,6 +1,6 @@
 //! 面と鏡面の交線上で外周の終点と始点を結び、残る部分ごとに輪を取り出す。
-use super::残る外周def::残る外周;
 use super::切った後の頂点番号def::切った後の頂点番号;
+use super::残る外周def::残る外周;
 use super::鏡面で切った頂点def::鏡面で切った頂点;
 
 pub(super) fn calc切り口でつないだ輪list(mut 外周list: Vec<残る外周>, 頂点list: &[鏡面で切った頂点]) -> Vec<残る外周> {

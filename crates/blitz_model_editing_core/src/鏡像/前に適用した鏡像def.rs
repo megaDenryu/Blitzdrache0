@@ -15,7 +15,13 @@ impl<'前> 前に適用した鏡像<'前> {
         Self { 設定, 入力, 出力 }
     }
 
-    pub(super) fn 設定(&self) -> &'前 鏡像の設定 { self.設定 }
-    pub(super) fn 入力(&self) -> &'前 位相つきのメッシュ { self.入力 }
-    pub(super) fn 出力(&self) -> &'前 位相つきのメッシュ { self.出力 }
+    pub(super) fn 設定(&self) -> &'前 鏡像の設定 {
+        self.設定
+    }
+    pub(super) fn 入力(&self) -> &'前 位相つきのメッシュ {
+        self.入力
+    }
+    pub(super) fn 出力(&self) -> &'前 位相つきのメッシュ {
+        self.出力
+    }
 }

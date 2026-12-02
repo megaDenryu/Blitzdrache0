@@ -21,9 +21,10 @@ impl 鏡面で切った頂点と切り口 {
     }
 
     fn calc辺の切り口list(設定: &鏡像の設定, 入力: &位相つきのメッシュ, 分類list: &[入力頂点の分類], 頂点list: &mut Vec<鏡面で切った頂点>) -> Vec<Option<切った後の頂点番号>> {
-        入力.iter辺の番号と辺().map(|(番号, 辺)| {
-            鏡面で切った頂点::calc辺の切り口(設定, 入力, 分類list, 番号, 辺).map(|点| 切った後の頂点番号::足す(頂点list, 点))
-        }).collect()
+        入力
+            .iter辺の番号と辺()
+            .map(|(番号, 辺)| 鏡面で切った頂点::calc辺の切り口(設定, 入力, 分類list, 番号, 辺).map(|点| 切った後の頂点番号::足す(頂点list, 点)))
+            .collect()
     }
 
     pub(super) fn 残る番号(&self, 番号: 頂点の番号) -> Option<切った後の頂点番号> {
@@ -40,20 +41,25 @@ impl 鏡面で切った頂点と切り口 {
 
     // 外周を一周したときに「切り落とす角から残る角へ」が2回あれば、交点の位置で輪の結び方が変わりうる。
     pub(super) fn 残る外周が複数ある面を含むか(&self, 入力: &位相つきのメッシュ) -> bool {
-        self.辺の切り口.is_some() && 入力.面list().iter().any(|面| {
-            let 角list = 面.角list();
-            if 角list.len() < 4 { return false; }
-            let mut 前は残る = self.残る番号(角list[角list.len() - 1]).is_some();
-            let mut 外周がある = false;
-            for &角 in 角list {
-                let 今は残る = self.残る番号(角).is_some();
-                if 今は残る && !前は残る {
-                    if 外周がある { return true; }
-                    外周がある = true;
+        self.辺の切り口.is_some()
+            && 入力.面list().iter().any(|面| {
+                let 角list = 面.角list();
+                if 角list.len() < 4 {
+                    return false;
                 }
-                前は残る = 今は残る;
-            }
-            false
-        })
+                let mut 前は残る = self.残る番号(角list[角list.len() - 1]).is_some();
+                let mut 外周がある = false;
+                for &角 in 角list {
+                    let 今は残る = self.残る番号(角).is_some();
+                    if 今は残る && !前は残る {
+                        if 外周がある {
+                            return true;
+                        }
+                        外周がある = true;
+                    }
+                    前は残る = 今は残る;
+                }
+                false
+            })
     }
 }

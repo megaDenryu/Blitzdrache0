@@ -20,8 +20,12 @@ mod 鏡像の設定parameterdef;
 #[path = "鏡像/鏡像の設定の生成errordef.rs"]
 mod 鏡像の設定の生成errordef;
 
+#[path = "鏡像/入力頂点の分類def.rs"]
+mod 入力頂点の分類def;
 #[path = "鏡像/分類が同じ鏡像の計算.rs"]
 mod 分類が同じ鏡像の計算;
+#[path = "鏡像/切った後の頂点番号def.rs"]
+mod 切った後の頂点番号def;
 #[path = "鏡像/切った頂点の由来def.rs"]
 mod 切った頂点の由来def;
 #[path = "鏡像/切り口に沿う輪の計算.rs"]
@@ -40,16 +44,12 @@ mod 継ぎ目を持つ鏡像の計算;
 mod 鏡の面からの距離def;
 #[path = "鏡像/鏡面で切った面の計算.rs"]
 mod 鏡面で切った面の計算;
-#[path = "鏡像/切った後の頂点番号def.rs"]
-mod 切った後の頂点番号def;
-#[path = "鏡像/入力頂点の分類def.rs"]
-mod 入力頂点の分類def;
-#[path = "鏡像/鏡面に対する頂点の側def.rs"]
-mod 鏡面に対する頂点の側def;
-#[path = "鏡像/鏡面で切った頂点と切り口def.rs"]
-mod 鏡面で切った頂点と切り口def;
 #[path = "鏡像/鏡面で切った頂点def.rs"]
 mod 鏡面で切った頂点def;
+#[path = "鏡像/鏡面で切った頂点と切り口def.rs"]
+mod 鏡面で切った頂点と切り口def;
+#[path = "鏡像/鏡面に対する頂点の側def.rs"]
+mod 鏡面に対する頂点の側def;
 
 pub(crate) use 前の鏡の像def::前の鏡の像;
 pub use 残す側def::残す側;

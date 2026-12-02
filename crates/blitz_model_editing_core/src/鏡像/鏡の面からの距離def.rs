@@ -1,9 +1,9 @@
 //! 頂点の位置を、残す側が正になる距離と、許容幅を含む三つの側へ変換する。
 //! 距離の分類と辺上の交点の割合は同じ符号付き距離から決まるため、この値型が両方を計算する。
-use crate::{残す側, 鏡像の設定};
-use blitz_math::{ローカル, 位置};
 use super::鏡面に対する頂点の側def::鏡面に対する頂点の側;
+use crate::{残す側, 鏡像の設定};
 use blitz_design::{MValueObject, M不変Data};
+use blitz_math::{ローカル, 位置};
 
 /// 鏡の面からの距離とは、残す側を正とする軸方向の距離と、その距離から決めた側の組である。
 #[derive(Debug, Clone, Copy, PartialEq)]
