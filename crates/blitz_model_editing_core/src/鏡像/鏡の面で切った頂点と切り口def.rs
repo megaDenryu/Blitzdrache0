@@ -17,7 +17,9 @@ impl 鏡の面で切った頂点と切り口 {
         let mut 頂点list = Vec::with_capacity(入力.頂点list().len());
         let 入力頂点list = 入力頂点の分類::calc入力頂点の分類list(設定, 入力, &mut 頂点list);
         let 辺の切り口list = 設定.鏡の面を超えないか().then(|| Self::calc辺の切り口list(設定, 入力, &入力頂点list, &mut 頂点list));
-        Self { 頂点list, 入力頂点list, 辺の切り口list }
+        Self {
+            頂点list, 入力頂点list, 辺の切り口list
+        }
     }
 
     fn calc辺の切り口list(設定: &鏡像の設定, 入力: &位相つきのメッシュ, 分類list: &[入力頂点の分類], 頂点list: &mut Vec<鏡の面で切った頂点>) -> Vec<Option<切った後の頂点番号>> {
