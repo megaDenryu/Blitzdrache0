@@ -6,9 +6,10 @@
 use blitz_design::{MValueObject, M不変Data};
 
 /// 最終結果まで表示の設定とは、下の層を編集しているあいだも積み重ねの一番上まで当てた形をシーンビューに見せるか、見せないかの選びのことである。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum 最終結果まで表示の設定 {
     /// 一番上まで当てた形を見せる。起動したときの既定である。
+    #[default]
     表示する,
     /// 編集している層までの形だけを見せる。
     表示しない,
@@ -17,8 +18,18 @@ pub enum 最終結果まで表示の設定 {
 impl M不変Data for 最終結果まで表示の設定 {}
 impl MValueObject for 最終結果まで表示の設定 {}
 
-impl Default for 最終結果まで表示の設定 {
-    fn default() -> Self {
-        Self::表示する
+impl 最終結果まで表示の設定 {
+    /// 表示と非表示を入れ替えた値を返す。
+    #[must_use]
+    pub fn to入れ替えた値(self) -> Self {
+        match self {
+            Self::表示する => Self::表示しない,
+            Self::表示しない => Self::表示する,
+        }
+    }
+
+    /// 一番上まで当てた形を見せる選びか。
+    pub fn 表示するか(self) -> bool {
+        self == Self::表示する
     }
 }
