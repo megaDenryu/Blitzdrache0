@@ -96,7 +96,7 @@ impl 選んだUVの層と面の角の選択 {
 
     /// ドラッグの途中の値を捨てた値。選んだ面の角は変えない。
     #[must_use]
-    pub(crate) fn withドラッグを取りやめた(&self) -> Self {
+    pub(crate) fn withドラッグを取りやめた値(&self) -> Self {
         Self { ドラッグ: None, ..self.clone() }
     }
 
