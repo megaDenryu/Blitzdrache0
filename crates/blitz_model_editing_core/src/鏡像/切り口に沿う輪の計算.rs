@@ -1,13 +1,13 @@
 //! 面と鏡面の交線上で外周の終点と始点を結び、残る部分ごとに輪を取り出す。
 use super::残る外周def::残る外周;
-use super::鏡面で切った頂点def::鏡面で切った頂点;
+use super::鏡面で切った頂点def::{切った後の頂点番号, 鏡面で切った頂点};
 
 pub(super) fn 切り口でつないだ輪(mut 外周list: Vec<残る外周>, 頂点list: &[鏡面で切った頂点]) -> Vec<残る外周> {
     if 外周list.len() < 2 { return 外周list; }
     let 始点 = |外周: &残る外周| 外周.頂点list[0];
     let 終点 = |外周: &残る外周| 外周.頂点list[外周.頂点list.len() - 1];
-    let 成分 = |点: usize, 軸: usize| {
-        let 位置 = 頂点list[点].位置;
+    let 成分 = |点: 切った後の頂点番号, 軸: usize| {
+        let 位置 = 点.参照(頂点list).位置;
         f64::from([位置.x(), 位置.y(), 位置.z()][軸].値())
     };
     // 交点の広がりが最も大きい成分なら、どの向きの面でも交線上の順番が得られる。
@@ -26,7 +26,7 @@ pub(super) fn 切り口でつないだ輪(mut 外周list: Vec<残る外周>, 頂
     let mut 輪list = Vec::new();
     for 開始 in 0..外周list.len() {
         if 外周list[開始].頂点list.is_empty() { continue; }
-        let mut 輪 = 残る外周 { 最初の角: usize::MAX, 頂点list: Vec::new() };
+        let mut 輪 = 残る外周 { 最初の角: 外周list[開始].最初の角, 頂点list: Vec::new() };
         let mut 今 = 開始;
         loop {
             let 外周 = &mut 外周list[今];

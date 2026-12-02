@@ -22,6 +22,14 @@ mod 鏡像の設定の生成errordef;
 
 #[path = "鏡像/当て先の書き換えdef.rs"]
 pub(crate) mod 当て先の書き換えdef;
+#[path = "鏡像/前に適用した鏡像def.rs"]
+pub(crate) mod 前に適用した鏡像def;
+#[path = "鏡像/切った頂点の由来def.rs"]
+mod 切った頂点の由来def;
+#[path = "鏡像/鏡の面からの距離def.rs"]
+mod 鏡の面からの距離def;
+#[path = "鏡像/分類が同じ鏡像の計算.rs"]
+mod 分類が同じ鏡像の計算;
 #[path = "鏡像/残る外周def.rs"]
 mod 残る外周def;
 #[path = "鏡像/鏡面で切った頂点def.rs"]
