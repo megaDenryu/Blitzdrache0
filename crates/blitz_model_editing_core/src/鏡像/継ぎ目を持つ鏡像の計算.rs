@@ -62,7 +62,7 @@ impl 鏡像の設定 {
         let mut 映す面 = Vec::new();
         let mut 残る角がある = false;
         for (番号, 面) in 入力.iter面の番号と面() {
-            let Some(最初の角) = 面.角list().iter().position(|&角| 残り.残る番号(角).is_some()) else { continue };
+            let Some(最初の角) = 面.角list().iter().position(|&角| 残り.find残した頂点の番号(角).is_some()) else { continue };
             残る角がある = true;
             for 外周 in 残り.calc残る外周list(入力, 面.角list()) {
                 if 外周.頂点list.len() < 3 || (self.継ぎ目をつなぐか() && 外周.頂点list.iter().all(|&点| 点.列の要素(&残り.頂点list).面の上か)) {

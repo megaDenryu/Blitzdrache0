@@ -27,7 +27,7 @@ impl 鏡の面で切った頂点と切り口 {
             .collect()
     }
 
-    pub(super) fn 残る番号(&self, 番号: 頂点の番号) -> Option<切った後の頂点番号> {
+    pub(super) fn find残した頂点の番号(&self, 番号: 頂点の番号) -> Option<切った後の頂点番号> {
         self.入力頂点list[番号.添字()].残した頂点の番号
     }
 
@@ -47,10 +47,10 @@ impl 鏡の面で切った頂点と切り口 {
                 if 角list.len() < 4 {
                     return false;
                 }
-                let mut 前は残る = self.残る番号(角list[角list.len() - 1]).is_some();
+                let mut 前は残る = self.find残した頂点の番号(角list[角list.len() - 1]).is_some();
                 let mut 外周がある = false;
                 for &角 in 角list {
-                    let 今は残る = self.残る番号(角).is_some();
+                    let 今は残る = self.find残した頂点の番号(角).is_some();
                     if 今は残る && !前は残る {
                         if 外周がある {
                             return true;

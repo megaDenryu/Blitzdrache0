@@ -8,11 +8,11 @@ use super::残る外周def::{入力面の角の順, 残る外周};
 
 impl 鏡の面で切った頂点と切り口 {
     pub(super) fn calc残る外周list(&self, 入力: &位相つきのメッシュ, 角list: &[頂点の番号]) -> Vec<残る外周> {
-        let find残した頂点番号 = |角: usize| self.残る番号(角list[角]);
+        let find残した頂点番号 = |角: usize| self.find残した頂点の番号(角list[角]);
         let Some(開始) = (0..角list.len()).find(|&角| find残した頂点番号(角).is_none()) else {
             return vec![残る外周 {
                 最初の角: 入力面の角の順(0),
-                頂点list: 角list.iter().filter_map(|番号| self.残る番号(*番号)).collect(),
+                頂点list: 角list.iter().filter_map(|番号| self.find残した頂点の番号(*番号)).collect(),
             }];
         };
         let mut 外周list = Vec::new();
