@@ -65,16 +65,6 @@ impl 層の行 {
         self.種類
     }
 
-    /// 中身の要約。層の数値を短く書いた文であり、中身が空の層は空である。
-    pub(crate) fn 中身の要約(&self) -> &str {
-        &self.中身の要約
-    }
-
-    /// 層の状態の表記。層の状態が当てたでないときだけある。
-    pub(crate) fn 状態の表記(&self) -> Option<&'static str> {
-        self.状態の表記
-    }
-
     /// 選んでいる層の行か。
     pub(crate) fn 選ばれているか(&self) -> bool {
         self.選ばれているか
