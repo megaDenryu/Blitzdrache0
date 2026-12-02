@@ -162,6 +162,8 @@ mod 材質の層の欄の材料def;
 mod 欄の値の変換;
 #[path = "欄の確定errordef.rs"]
 mod 欄の確定errordef;
+#[path = "二択の選択肢def.rs"]
+mod 二択の選択肢def;
 #[path = "画像と材質のパネルdef.rs"]
 mod 画像と材質のパネルdef;
 #[path = "画面の寸法.rs"]
