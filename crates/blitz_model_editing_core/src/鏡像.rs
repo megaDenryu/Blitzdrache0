@@ -32,14 +32,22 @@ pub(crate) mod 前に適用した鏡像def;
 pub(crate) mod 当て先の書き換えdef;
 #[path = "鏡像/残る外周def.rs"]
 mod 残る外周def;
-#[path = "鏡像/由来から引く鏡の像def.rs"]
-mod 由来から引く鏡の像def;
+#[path = "鏡像/由来と鏡の像の対応def.rs"]
+mod 由来と鏡の像の対応def;
 #[path = "鏡像/継ぎ目を持つ鏡像の計算.rs"]
 mod 継ぎ目を持つ鏡像の計算;
 #[path = "鏡像/鏡の面からの距離def.rs"]
 mod 鏡の面からの距離def;
 #[path = "鏡像/鏡面で切った面の計算.rs"]
 mod 鏡面で切った面の計算;
+#[path = "鏡像/切った後の頂点番号def.rs"]
+mod 切った後の頂点番号def;
+#[path = "鏡像/入力頂点の分類def.rs"]
+mod 入力頂点の分類def;
+#[path = "鏡像/鏡面に対する頂点の側def.rs"]
+mod 鏡面に対する頂点の側def;
+#[path = "鏡像/鏡面で切った頂点と切り口def.rs"]
+mod 鏡面で切った頂点と切り口def;
 #[path = "鏡像/鏡面で切った頂点def.rs"]
 mod 鏡面で切った頂点def;
 
