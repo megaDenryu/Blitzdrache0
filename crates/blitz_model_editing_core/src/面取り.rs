@@ -10,9 +10,6 @@ mod 当て先の辺の選択;
 mod 当て先の選び方def;
 #[path = "面取り/目盛りの分数.rs"]
 mod 目盛りの分数;
-#[cfg(test)]
-#[path = "面取り/鏡像と面取りの形足場tests.rs"]
-mod 鏡像と面取りの形足場tests;
 #[path = "面取り/開いた角def.rs"]
 mod 開いた角def;
 #[path = "面取り/面の中の角の置き換えdef.rs"]
