@@ -1,0 +1,41 @@
+//! 面と鏡面の交線上で外周の終点と始点を結び、残る部分ごとに輪を取り出す。
+use super::残る外周def::残る外周;
+use super::鏡面で切った頂点def::鏡面で切った頂点;
+
+pub(super) fn 切り口でつないだ輪(mut 外周list: Vec<残る外周>, 頂点list: &[鏡面で切った頂点]) -> Vec<残る外周> {
+    if 外周list.len() < 2 { return 外周list; }
+    let 始点 = |外周: &残る外周| 外周.頂点list[0];
+    let 終点 = |外周: &残る外周| 外周.頂点list[外周.頂点list.len() - 1];
+    let 成分 = |点: usize, 軸: usize| {
+        let 位置 = 頂点list[点].位置;
+        f64::from([位置.x(), 位置.y(), 位置.z()][軸].値())
+    };
+    // 交点の広がりが最も大きい成分なら、どの向きの面でも交線上の順番が得られる。
+    let 幅 = |軸| {
+        let (小, 大) = 外周list.iter().flat_map(|外周| [始点(外周), 終点(外周)])
+            .map(|点| 成分(点, 軸)).fold((f64::INFINITY, f64::NEG_INFINITY), |(小, 大), 値| (小.min(値), 大.max(値)));
+        大 - 小
+    };
+    let 軸 = (1..3).fold(0, |最大, 軸| if 幅(軸) > 幅(最大) { 軸 } else { 最大 });
+    let mut 始点順: Vec<_> = (0..外周list.len()).collect();
+    let mut 終点順 = 始点順.clone();
+    始点順.sort_by(|&a, &b| 成分(始点(&外周list[a]), 軸).total_cmp(&成分(始点(&外周list[b]), 軸)));
+    終点順.sort_by(|&a, &b| 成分(終点(&外周list[a]), 軸).total_cmp(&成分(終点(&外周list[b]), 軸)));
+    let mut 次の外周 = vec![0; 外周list.len()];
+    for (終, 始) in 終点順.into_iter().zip(始点順) { 次の外周[終] = 始; }
+    let mut 輪list = Vec::new();
+    for 開始 in 0..外周list.len() {
+        if 外周list[開始].頂点list.is_empty() { continue; }
+        let mut 輪 = 残る外周 { 最初の角: usize::MAX, 頂点list: Vec::new() };
+        let mut 今 = 開始;
+        loop {
+            let 外周 = &mut 外周list[今];
+            輪.最初の角 = 輪.最初の角.min(外周.最初の角);
+            輪.頂点list.append(&mut 外周.頂点list);
+            今 = 次の外周[今];
+            if 今 == 開始 { break; }
+        }
+        輪list.push(輪);
+    }
+    輪list
+}
