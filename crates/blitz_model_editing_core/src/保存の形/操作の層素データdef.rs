@@ -12,7 +12,6 @@ pub(super) struct 操作の層素データ {
     識別子: u32,
     中身: 操作の層の中身素データ,
     名前: Option<String>, // 名前を付けていない層は None
-    #[serde(rename = "効かせる")]
     有効: bool,
 }
 
