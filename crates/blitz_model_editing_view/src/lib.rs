@@ -142,6 +142,8 @@ mod 操作の層の種類def;
 mod 映しているファイルdef;
 #[path = "映している形の材料def.rs"]
 mod 映している形の材料def;
+#[path = "最終結果まで表示の効きdef.rs"]
+mod 最終結果まで表示の効きdef;
 #[path = "木の組み方.rs"]
 mod 木の組み方;
 #[path = "材質の割り当ての押下def.rs"]
