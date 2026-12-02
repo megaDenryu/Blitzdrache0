@@ -19,11 +19,11 @@ use crate::モデル編集のパネル;
 use crate::モデル編集の欄def::モデル編集の欄;
 use crate::層の状態の表記::欄へ出す説明;
 use crate::層の行def::層の行;
+use crate::層を足す位置def::層を足す位置;
 use crate::手作業の箱の欄の材料def::手作業の箱の欄の材料;
 use crate::扱う形を決める材料def::扱う形を決める材料;
 use crate::映しているファイルdef::映しているファイル;
 use crate::映している形の材料def::映している形の材料;
-use crate::層を足す位置def::層を足す位置;
 use crate::選んだ層の欄の材料def::選んだ層の欄の材料;
 use crate::開いているモデルの項目def::開いているモデルの項目;
 

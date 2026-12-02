@@ -6,8 +6,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{元の形の層, 操作の層の添字};
 
 use crate::モデル編集のパネル;
-use crate::層を足す位置kinddef::層を足す位置Kind;
 use crate::層の番号def::層の番号;
+use crate::層を足す位置kinddef::層を足す位置Kind;
 use crate::映しているファイルdef::映しているファイル;
 
 /// 層を足す位置とは、層を足すとき、新しい層を入れる位置を、種類と、操作の層の列の添字で表した値のことである。

@@ -116,6 +116,10 @@ mod 層の種類def;
 mod 層の行def;
 #[path = "層を足すメニューの区分def.rs"]
 mod 層を足すメニューの区分def;
+#[path = "層を足す位置def.rs"]
+mod 層を足す位置def;
+#[path = "層を足す位置kinddef.rs"]
+mod 層を足す位置kinddef;
 #[path = "当て先の表記.rs"]
 mod 当て先の表記;
 #[path = "影響半径の中の頂点def.rs"]
@@ -184,10 +188,6 @@ mod 計算して映す形の控えdef;
 mod 試しの姿勢の世代番号def;
 #[path = "試しの姿勢の置き換えdef.rs"]
 mod 試しの姿勢の置き換えdef;
-#[path = "層を足す位置def.rs"]
-mod 層を足す位置def;
-#[path = "層を足す位置kinddef.rs"]
-mod 層を足す位置kinddef;
 #[path = "足す骨def.rs"]
 mod 足す骨def;
 #[path = "選ぶ要素の欄の材料def.rs"]
@@ -202,12 +202,12 @@ mod 選んだ層def;
 mod 選んだ層の欄の材料def;
 #[path = "選んだ骨def.rs"]
 mod 選んだ骨def;
-#[path = "選んだ骨の親と候補def.rs"]
-mod 選んだ骨の親と候補def;
 #[path = "選んだ骨と試しの姿勢def.rs"]
 mod 選んだ骨と試しの姿勢def;
 #[path = "選んだ骨の置き換えdef.rs"]
 mod 選んだ骨の置き換えdef;
+#[path = "選んだ骨の親と候補def.rs"]
+mod 選んだ骨の親と候補def;
 #[path = "選択の出どころdef.rs"]
 mod 選択の出どころdef;
 #[path = "重ね描きの頂点の配分.rs"]
