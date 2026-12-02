@@ -10,8 +10,8 @@ use blitz_editor_core::開いている編集ファイルの識別子と更新番
 use blitz_model_editing_core::層の識別子;
 
 use crate::モデルの仮の形の世代番号def::モデルの仮の形の世代番号;
-use crate::扱う形の作り方def::扱う形の作り方;
 use crate::扱う層の範囲def::扱う層の範囲;
+use crate::扱う形の作り方def::扱う形の作り方;
 
 /// シーンビューで扱う形の鍵とは、扱う形のファイルの識別子と更新番号と、扱う形の作り方と、当てた仮の形の世代番号(当てていなければ None)の組のことである。前に揃えたメッシュと同じメッシュかを、この鍵の等しさで比べる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

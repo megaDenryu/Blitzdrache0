@@ -7,10 +7,10 @@ use blitz_editor_view::{インスペクターの項目を組む, ファイルを
 use sengen_egui::{ノード, ボタン, 子, 文字表示};
 
 use crate::ファイルを添えた欄の操作def::ファイルを添えた欄の操作;
-use crate::上部ツールバーの操作def::上部ツールバーの操作;
 use crate::モデル編集のパネル;
 use crate::モデル編集のパネルの変更def::モデル編集のパネルの変更;
 use crate::モデル編集の描画材料def::映しているモデルの描画材料;
+use crate::上部ツールバーの操作def::上部ツールバーの操作;
 use crate::選んだ層の欄の材料def::選んだ層の欄の材料;
 
 impl 映しているモデルの描画材料 {

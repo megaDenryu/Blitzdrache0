@@ -80,6 +80,18 @@ mod モデルの配置;
 mod モデルの骨格の欄の材料def;
 #[path = "モデルを指すカーソルdef.rs"]
 mod モデルを指すカーソルdef;
+#[path = "モデル編集のパネルdef.rs"]
+mod モデル編集のパネルdef;
+#[path = "モデル編集のパネルの名乗り.rs"]
+mod モデル編集のパネルの名乗り;
+#[path = "モデル編集のパネルの変更def.rs"]
+mod モデル編集のパネルの変更def;
+#[path = "モデル編集の描画材料def.rs"]
+mod モデル編集の描画材料def;
+#[path = "モデル編集の欄def.rs"]
+mod モデル編集の欄def;
+#[path = "モデル編集の欄の操作の扱いdef.rs"]
+mod モデル編集の欄の操作の扱いdef;
 #[path = "ワールドに置いた形def.rs"]
 mod ワールドに置いた形def;
 #[path = "上部ツールバーの操作def.rs"]
@@ -106,26 +118,14 @@ mod 層の行def;
 mod 層を足すメニューの区分def;
 #[path = "当て先の表記.rs"]
 mod 当て先の表記;
-#[path = "モデル編集のパネルdef.rs"]
-mod モデル編集のパネルdef;
-#[path = "モデル編集のパネルの名乗り.rs"]
-mod モデル編集のパネルの名乗り;
-#[path = "モデル編集のパネルの変更def.rs"]
-mod モデル編集のパネルの変更def;
-#[path = "モデル編集の描画材料def.rs"]
-mod モデル編集の描画材料def;
-#[path = "モデル編集の欄def.rs"]
-mod モデル編集の欄def;
-#[path = "モデル編集の欄の操作の扱いdef.rs"]
-mod モデル編集の欄の操作の扱いdef;
 #[path = "影響半径の中の頂点def.rs"]
 mod 影響半径の中の頂点def;
 #[path = "手作業の箱の欄の材料def.rs"]
 mod 手作業の箱の欄の材料def;
-#[path = "扱う形の作り方def.rs"]
-mod 扱う形の作り方def;
 #[path = "扱う層の範囲def.rs"]
 mod 扱う層の範囲def;
+#[path = "扱う形の作り方def.rs"]
+mod 扱う形の作り方def;
 #[path = "扱う形を決める材料def.rs"]
 mod 扱う形を決める材料def;
 #[path = "拾った要素def.rs"]
@@ -248,16 +248,16 @@ pub use モデルの表示def::モデルの表示;
 pub use モデルの表示def::モデルの表示Error;
 pub use モデルの配置::{toモデルのローカルの変位, toモデルのワールド位置, to倍精度のモデルのワールドの変位};
 pub use モデルを指すカーソルdef::モデルを指すカーソル;
+pub use モデル編集のパネルdef::モデル編集のパネル;
+pub use モデル編集のパネルの名乗り::モデル編集のパネルの名乗り;
 pub use ワールドに置いた形def::{ワールドに置いた形, ワールドの頂点の位置List};
 pub use 仮のモデルの骨格def::仮のモデルの骨格;
 pub use 仮の試しの姿勢def::仮の試しの姿勢;
 pub use 値で塗り分けた面def::値で塗り分けた面;
 pub use 値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
-pub use モデル編集のパネルdef::モデル編集のパネル;
-pub use モデル編集のパネルの名乗り::モデル編集のパネルの名乗り;
 pub use 影響半径の中の頂点def::影響半径の中の頂点;
-pub use 扱う形の作り方def::扱う形の作り方;
 pub use 扱う層の範囲def::扱う層の範囲;
+pub use 扱う形の作り方def::扱う形の作り方;
 pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
 pub use 画像と材質のパネルdef::画像と材質のパネル;

@@ -7,8 +7,8 @@ use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の数値, �
 use blitz_math::メートル;
 use blitz_model_editing_core::{グループの名前, 単独の操作, 層の識別子, 当て先の選び方, 面取りの設定};
 
-use crate::当て先の表記::当て先の表記;
 use crate::モデル編集の欄def::モデル編集の欄;
+use crate::当て先の表記::当て先の表記;
 use crate::欄の値の変換::{try_to当て先の選び方, try_to長さ};
 use crate::欄の確定errordef::欄の確定Error;
 
