@@ -254,7 +254,7 @@ crates/blitz_model_editing_core/src/保存の形/シェイプキーの層素デ�
 crates/blitz_model_editing_core/src/保存の形/スキンの層の値の確認errordef.rs,5f4c7ff39a4f6d0fe6a2910614ce16424eb3490b,2026-12-02
 crates/blitz_model_editing_core/src/保存の形/スキンの層素データdef.rs,9147960c2ed4fafdc5b09c46353e0250ca2f5232,2026-12-02
 crates/blitz_model_editing_core/src/保存の形/モデルのreaderrordef.rs,5c0f1605f83f4fc8265b34a1f07f6fcfd961bda5,2026-12-02
-crates/blitz_model_editing_core/src/保存の形/モデルの値の確認errordef.rs,7cb2097ad4fd9a6f8a1a570aaabd266f548c98d9,2026-12-02
+crates/blitz_model_editing_core/src/保存の形/モデルの値の確認errordef.rs,f43c0a8f1379f24ec9e7d50a02f401d30862ae5c,2026-12-02
 crates/blitz_model_editing_core/src/保存の形/モデルの容れ物の見出しdef.rs,7552cdb217136733b74ea36cd4a0404ee1946fc6,2026-12-02
 crates/blitz_model_editing_core/src/保存の形/モデルの形素データdef.rs,7de330b71fd112a0fe86b7ee424415c4deee099f,2026-12-02
 crates/blitz_model_editing_core/src/保存の形/モデルの符号化結果def.rs,4ef1d325eb1e916a6d8bd8fcf94051ae8f30f869,2026-12-02
@@ -573,7 +573,7 @@ crates/blitz_model_editing_view/src/uvの投影の押下def.rs,f6084ed4e63b8fd62
 crates/blitz_model_editing_view/src/ゲームの形のスキンの控えdef.rs,70c66158a9f1f98184827abe85d84736c43870a8,2026-12-02
 crates/blitz_model_editing_view/src/シェイプキーで選んだ頂点の置き換えdef.rs,4127567c68e64f7628f77cbf9ef52391cc7add60,2026-12-02
 crates/blitz_model_editing_view/src/シェイプキーの名前の下書きの確認.rs,6b6252f7a897b60bbb2910d2d02100dd082fef92,2026-12-02
-crates/blitz_model_editing_view/src/シェイプキーの名前の確認errordef.rs,539a33f17642cf5789c5195508ba7dc912b5fc5b,2026-12-02
+crates/blitz_model_editing_view/src/シェイプキーの名前の確認errordef.rs,2f54fc1e1c3f771aefda7067dde207048207be92,2026-12-02
 crates/blitz_model_editing_view/src/シェイプキーの層の欄の材料def.rs,6ad378dbe8b4e3411523a177b4ff22373f39d3b6,2026-12-02
 crates/blitz_model_editing_view/src/シェイプキーの強さのドラッグdef.rs,a8ea97b76f8cce81f9d2db438811135ef7644f1b,2026-12-02
 crates/blitz_model_editing_view/src/シェイプキーの欄の操作def.rs,9f8164a0f72b78c1d53dd1c6b58817f6bf3e6407,2026-12-02
@@ -589,8 +589,8 @@ crates/blitz_model_editing_view/src/シーンビューで扱う形def/扱う形�
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/扱う形の選択def.rs,9f23a5d1d573d2d4a8b645b5fa387581bbc6bf72,2026-12-02
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/要素の拾い方.rs,e581a0099de03da3d1b9eadd10c440557388f8bd,2026-12-02
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/見せる頂点の位置を求める.rs,19b6ad9f631d3eb744dd2b10aa67bc44aaed93f4,2026-12-02
-crates/blitz_model_editing_view/src/スキンの層の欄の材料def.rs,7f00fe974d509fc90701056ae9b56a20650752b2,2026-12-02
-crates/blitz_model_editing_view/src/スキンの自動付与の押下def.rs,818a9484f1331befc4ab14a2651a9b30d325ce23,2026-12-02
+crates/blitz_model_editing_view/src/スキンの層の欄の材料def.rs,e677ff75d8af595461d5e542d18409a4d653f773,2026-12-02
+crates/blitz_model_editing_view/src/スキンの自動付与の押下def.rs,e90cee6e5a105ed0e385013e285d6cc1632ad1d5,2026-12-02
 crates/blitz_model_editing_view/src/ファイルを添えた欄の操作def.rs,4134bac7e159801cde636b104ec9706617bb72f0,2026-12-02
 crates/blitz_model_editing_view/src/ファイル付きの仮に塗った画像def.rs,8e9508fab6c85272c46bfad89e51f3b3e2e18225,2026-12-02
 crates/blitz_model_editing_view/src/ブラシの当たりdef.rs,483efa784f900f3fa91b7c7e16581d45727c29d2,2026-12-02
@@ -627,7 +627,7 @@ crates/blitz_model_editing_view/src/モデルの表示def/面の三角形分割.
 crates/blitz_model_editing_view/src/モデルの表示def/面の材質の控えdef.rs,dffdbff3c576edaf9abd8a83b45d0b1b9d4702bd,2026-12-02
 crates/blitz_model_editing_view/src/モデルの表示def/面の法線と接線def.rs,8ec7a11ab8442c62134a5b4feb2fb1f55d2ed1f0,2026-12-02
 crates/blitz_model_editing_view/src/モデルの表示def/面の距離の上限.rs,1fbff1071e39ea7b3508c13bebb9a32a8f000115,2026-12-02
-crates/blitz_model_editing_view/src/モデルの道具の名乗りdef.rs,2ec73956c37d0167fadb4642e232cd4ba1094712,2026-12-02
+crates/blitz_model_editing_view/src/モデルの道具の名乗りdef.rs,65ac4ce186895bf1abd60b8737cf256d0ab1fcd6,2026-12-02
 crates/blitz_model_editing_view/src/モデルの配置.rs,7032df6bb285a9806ebde5d602acffb43986c6a4,2026-12-02
 crates/blitz_model_editing_view/src/モデルの骨格の欄の材料def.rs,61dd7027312cb7e0673ff04c46d0ab769df5b746,2026-12-02
 crates/blitz_model_editing_view/src/モデルを指すカーソルdef.rs,8d096ee3318c90a82147fa6a5fbab366e0a2dc69,2026-12-02
@@ -637,7 +637,7 @@ crates/blitz_model_editing_view/src/モデル編集のパネルdef/ファイル�
 crates/blitz_model_editing_view/src/モデル編集のパネルの名乗り.rs,eadfed7bd8c942f3152a02da6020b3fa86be0013,2026-12-02
 crates/blitz_model_editing_view/src/モデル編集のパネルの変更def.rs,34d93836e9af4f712a0ef4c287412b035e382c99,2026-12-02
 crates/blitz_model_editing_view/src/モデル編集の描画材料def.rs,82ee2db7730a778e502f2cee7a88359a65fbfed7,2026-12-02
-crates/blitz_model_editing_view/src/モデル編集の欄def.rs,f22878f334e8754793aee517030450131149b8f2,2026-12-02
+crates/blitz_model_editing_view/src/モデル編集の欄def.rs,3a4689c35a5b339d92fc8f1abc99462b13adef02,2026-12-02
 crates/blitz_model_editing_view/src/モデル編集の欄def/確定した値のコマンドの計算.rs,564d5af3c3edda5013a99290d1df34537934c63d,2026-12-02
 crates/blitz_model_editing_view/src/モデル編集の欄の操作の扱いdef.rs,32dba1d7ee61b136f6d5ac3224c52697f5f6bbd5,2026-12-02
 crates/blitz_model_editing_view/src/ワールドに置いた形def.rs,b6c6d162a5271eefaf09a1beb5bbc8daf5c2ce6c,2026-12-02
@@ -724,9 +724,9 @@ crates/blitz_model_editing_view/src/確定前の欄の入力def.rs,8dd16ec441f25
 crates/blitz_model_editing_view/src/箱の操作の下書きdef.rs,ce5b8247f36dd089c95a2bf6ad638e9c98347837,2026-12-02
 crates/blitz_model_editing_view/src/箱の操作の押下def.rs,94edd3f7499378da14b87ddac49a4ae7d081ba7d,2026-12-02
 crates/blitz_model_editing_view/src/箱の操作の欄の材料def.rs,26485c1f4ebeef1b9eb9c4754e08a0e6d8348e77,2026-12-02
-crates/blitz_model_editing_view/src/箱の操作の種類def.rs,04d193645db11e71979cdd616c23e43280b680ad,2026-12-02
+crates/blitz_model_editing_view/src/箱の操作の種類def.rs,078db822393d0c00514e53a8dfbe19189cd7e2dd,2026-12-02
 crates/blitz_model_editing_view/src/箱の欄def.rs,da38a943f708ac37037a64cfed53fd0a89fe4300,2026-12-02
-crates/blitz_model_editing_view/src/箱へ足す操作の計算errordef.rs,de7806c9653463a0f97e923dfb137c8dabeb67e6,2026-12-02
+crates/blitz_model_editing_view/src/箱へ足す操作の計算errordef.rs,615cfd7418dda90e8882f7b1fb716843918996ec,2026-12-02
 crates/blitz_model_editing_view/src/色で塗り分ける値def.rs,e4b5576cfaa00aba5ef881aea915e17ec0243801,2026-12-02
 crates/blitz_model_editing_view/src/色で塗り分ける値def/色の成分の計算.rs,59d28283e7af0c8707ea93ab56b1e0ac28074f97,2026-12-02
 crates/blitz_model_editing_view/src/要素の領域の表記.rs,5d4a2810541efa6c3340980fc15abbe7258ba6ed,2026-12-02
@@ -756,7 +756,7 @@ crates/blitz_model_editing_view/src/重ね描きの頂点の配分.rs,44053217ad
 crates/blitz_model_editing_view/src/鏡に映す欄def.rs,2a275837cc48881d88f302c9c1c75e02d14af307,2026-12-02
 crates/blitz_model_editing_view/src/開いているモデルの項目def.rs,b81ae59347657ab391e8705dbf03e91a6d81f62e,2026-12-02
 crates/blitz_model_editing_view/src/面の扇の分け方.rs,420de58ef1b841e09e865c57dac5f376e85da22c,2026-12-02
-crates/blitz_model_editing_view/src/面取りの欄def.rs,e3920090d78e571b3ce98264455f69c29a24605a,2026-12-02
+crates/blitz_model_editing_view/src/面取りの欄def.rs,b639992c5cf9dd6c77d129ecde3234db1037cc0d,2026-12-02
 crates/blitz_model_editing_view/src/骨の折れ線listdef.rs,5f8c1f4ca9d836337934f00f8abf110db805fdc2,2026-12-02
 crates/blitz_model_editing_view/src/骨の折れ線listdef/投影した骨def.rs,908d917e5d0585380d4fd3392e8915cc54881c1d,2026-12-02
 crates/blitz_model_editing_view/src/骨の折れ線listdef/骨の拾い方.rs,f91456a7d86c891c5b7104528a4f745de171a827,2026-12-02
