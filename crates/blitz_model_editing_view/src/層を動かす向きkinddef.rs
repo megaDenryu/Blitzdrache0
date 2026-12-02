@@ -39,12 +39,12 @@ impl 層を動かす向きKind {
     pub(crate) fn calc動かした後の添字(self, 動かす前の添字: 操作の層の添字, 操作の層の数: usize) -> Option<操作の層の添字> {
         let 動かす前 = 動かす前の添字.添字();
         let 一番上 = 操作の層の数.checked_sub(1)?;
-        let 動かす先の添字 = match self {
+        let 移動先の添字 = match self {
             Self::一番上へ => 一番上,
             Self::上へ => 動かす前.checked_add(1)?,
             Self::下へ => 動かす前.checked_sub(1)?,
             Self::一番下へ => 0,
         };
-        (動かす先の添字 <= 一番上 && 動かす先の添字 != 動かす前).then_some(操作の層の添字::from添字(動かす先の添字))
+        (移動先の添字 <= 一番上 && 移動先の添字 != 動かす前).then_some(操作の層の添字::from添字(移動先の添字))
     }
 }

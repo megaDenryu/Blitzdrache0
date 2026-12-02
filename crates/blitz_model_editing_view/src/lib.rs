@@ -246,14 +246,14 @@ mod 骨の部分def;
 mod 層を動かす向きkinddef;
 #[path = "層の差し込み位置def.rs"]
 mod 層の差し込み位置def;
-#[path = "層を動かす先def.rs"]
-mod 層を動かす先def;
+#[path = "層の移動先def.rs"]
+mod 層の移動先def;
 #[path = "層の並べ替えの操作def.rs"]
 mod 層の並べ替えの操作def;
-#[path = "層の有効無効の操作def.rs"]
-mod 層の有効無効の操作def;
-#[path = "層の名前の操作def.rs"]
-mod 層の名前の操作def;
+#[path = "層の有効無効を変える操作def.rs"]
+mod 層の有効無効を変える操作def;
+#[path = "層の名前を変える操作def.rs"]
+mod 層の名前を変える操作def;
 #[path = "当て先を失った選択を外す操作def.rs"]
 mod 当て先を失った選択を外す操作def;
 #[path = "層全体の操作の材料def.rs"]

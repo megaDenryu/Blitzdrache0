@@ -29,7 +29,7 @@ impl 層の差し込み位置 {
         if self.0 > 操作の層の数 || self.0 == 動かす前 || self.0 == 動かす前 + 1 {
             return None;
         }
-        let 動かす先の添字 = if self.0 > 動かす前 { self.0.checked_sub(1)? } else { self.0 };
-        Some(操作の層の添字::from添字(動かす先の添字))
+        let 移動先の添字 = if self.0 > 動かす前 { self.0.checked_sub(1)? } else { self.0 };
+        Some(操作の層の添字::from添字(移動先の添字))
     }
 }
