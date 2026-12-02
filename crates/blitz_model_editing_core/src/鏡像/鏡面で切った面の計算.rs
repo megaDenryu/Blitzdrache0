@@ -9,7 +9,10 @@ impl 鏡面で切った頂点列 {
     pub(super) fn calc残る面(&self, 入力: &位相つきのメッシュ, 角list: &[頂点の番号]) -> Vec<残る外周> {
         let 残る = |角: usize| self.残る番号(角list[角]);
         let Some(開始) = (0..角list.len()).find(|&角| 残る(角).is_none()) else {
-            return vec![残る外周 { 最初の角: 入力面の角の順(0), 頂点list: 角list.iter().filter_map(|番号| self.残る番号(*番号)).collect() }];
+            return vec![残る外周 {
+                最初の角: 入力面の角の順(0),
+                頂点list: 角list.iter().filter_map(|番号| self.残る番号(*番号)).collect(),
+            }];
         };
         let 切り口 = |一方, 他方| {
             let 辺 = 入力.find辺の番号(一方, 他方).unwrap_or_else(|| panic!("面の隣り合う角には辺がある"));
@@ -25,7 +28,9 @@ impl 鏡面で切った頂点列 {
             match (残る(前), 残る(今)) {
                 (None, None) => {}
                 (前の点, Some(点)) => {
-                    if 前の点.is_none() { 頂点list.extend(切り口(角list[前], 角list[今])); }
+                    if 前の点.is_none() {
+                        頂点list.extend(切り口(角list[前], 角list[今]));
+                    }
                     頂点list.push(点);
                     let 順 = 入力面の角の順(今);
                     最初の角 = Some(最初の角.map_or(順, |前| 前.min(順)));
@@ -34,9 +39,15 @@ impl 鏡面で切った頂点列 {
                     頂点list.extend(切り口(角list[前], 角list[今]));
                     let 先頭 = 最初の角.take().unwrap_or_else(|| panic!("残る外周は入力の角を含む"));
                     if 頂点list.iter().any(|&点| !点.参照(&self.頂点list).面の上) {
-                        外周list.push(残る外周 { 最初の角: 先頭, 頂点list: std::mem::take(&mut 頂点list) });
+                        外周list.push(残る外周 {
+                            最初の角: 先頭,
+                            頂点list: std::mem::take(&mut 頂点list),
+                        });
                     } else if 頂点list.len() >= 3 {
-                        面上の部分.push(残る外周 { 最初の角: 先頭, 頂点list: std::mem::take(&mut 頂点list) });
+                        面上の部分.push(残る外周 {
+                            最初の角: 先頭,
+                            頂点list: std::mem::take(&mut 頂点list),
+                        });
                     }
                     頂点list.clear();
                 }

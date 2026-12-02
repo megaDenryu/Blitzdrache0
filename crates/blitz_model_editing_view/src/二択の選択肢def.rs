@@ -37,7 +37,9 @@ impl 二択の選択肢 {
         match 選択.今の名前() {
             名前 if 名前 == self.真の名前 => Ok(true),
             名前 if 名前 == self.偽の名前 => Ok(false),
-            名前 => Err(欄の確定Error::選んだ名前が選択肢に無い { 項目: self.項目, 名前: 名前.to_owned() }),
+            名前 => Err(欄の確定Error::選んだ名前が選択肢に無い {
+                項目: self.項目, 名前: 名前.to_owned()
+            }),
         }
     }
 }

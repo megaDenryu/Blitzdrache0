@@ -7,13 +7,13 @@
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::{ファイルを映すパネルの操作, 失敗の文字, 選べる行を組む};
 use blitz_model_editing_core::{層の有効無効, 層の識別子};
-use sengen_egui::{スタイル, ノード, チェックボックス, ドラッグ元, 付け足せる, 文字表示, 論理画素};
+use sengen_egui::{スタイル, チェックボックス, ドラッグ元, ノード, 付け足せる, 文字表示, 論理画素};
 
 use crate::モデル編集のパネルの変更def::モデル編集のパネルの変更;
 use crate::動かす層def::動かす層;
 use crate::層の一覧の見た目::淡い文字;
-use crate::層の行def::層の行;
 use crate::層の有効無効を変える操作def::層の有効無効を変える操作;
+use crate::層の行def::層の行;
 use crate::操作の層の行def::操作の層の行;
 use crate::選んだ層def::選んだ層;
 

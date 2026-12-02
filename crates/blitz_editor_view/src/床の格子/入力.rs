@@ -3,5 +3,5 @@
 #[path = "入力/格子を置く視点def.rs"]
 mod 格子を置く視点def;
 
-pub use 格子を置く視点def::格子を置く視点;
 pub(super) use 格子を置く視点def::格子の面の決め方;
+pub use 格子を置く視点def::格子を置く視点;

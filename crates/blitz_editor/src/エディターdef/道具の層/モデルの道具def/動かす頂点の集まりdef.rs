@@ -11,8 +11,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{開いている編集ファイルの識別子, 開いている編集ファイルの識別子と更新番号};
 use blitz_math::{ローカル, 変位};
 use blitz_model_editing_core::{
-    モデルCommand, モデルのシェイプキーCommand, モデルのファイル, 一番上まで仮に当てる事前計算, 仮に当てた層の結果と一番上の結果, 層の計算の結果, 層の識別子, 箱へ足す操作, 頂点の変位,
-    頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子
+    モデルCommand, モデルのシェイプキーCommand, モデルのファイル, 一番上まで仮に当てる事前計算, 仮に当てた層の結果と一番上の結果, 層の計算の結果, 層の識別子, 箱へ足す操作, 頂点の変位, 頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子,
 };
 use blitz_model_editing_view::{シーンビューで扱う形, モデルの仮の形, モデルの仮の形の世代番号, 扱う層の範囲};
 

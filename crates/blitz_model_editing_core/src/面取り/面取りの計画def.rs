@@ -9,9 +9,9 @@ use super::面取りする辺setdef::面取りする辺Set;
 use super::面取りする辺の両端の弧def::面取りする辺の両端の弧;
 use super::面取りの丸みの形def::面取りの丸みの形;
 use super::面取りの分割数;
+use super::面取りの弧mapdef::面取りの弧Map;
 use super::面取りの後の角def::面取りの後の角;
 use super::面取りの後の面def::面取りの後の面;
-use super::面取りの弧mapdef::面取りの弧Map;
 use super::面取りの角の網def::面取りの角の網;
 use super::頂点の周りの角の置き換えdef::頂点の周りの角の置き換え;
 use super::頂点の周りの面の輪def::頂点の周りの面の輪;
@@ -40,7 +40,12 @@ impl<'入力> 面取りの計画<'入力> {
             .map(|輪| 輪.as_ref().filter(|輪| 辺set.面取りする辺に触れるか(輪)).map(|輪| 頂点の周りの角の置き換え::from輪と面取りする辺(輪, &辺set)))
             .collect();
         let 弧map = 面取りの弧Map::from置き換えlist(入力, &置き換えlist, &辺set, 分割数);
-        let 網map = 置き換えlist.iter().flatten().filter_map(|置き換え| 面取りの角の網::from頂点の角の置き換え(入力, 置き換え, &弧map, 分割数)).map(|網| (網.頂点(), 網)).collect();
+        let 網map = 置き換えlist
+            .iter()
+            .flatten()
+            .filter_map(|置き換え| 面取りの角の網::from頂点の角の置き換え(入力, 置き換え, &弧map, 分割数))
+            .map(|網| (網.頂点(), 網))
+            .collect();
         Self {
             入力,
             隣接表,
@@ -59,7 +64,11 @@ impl<'入力> 面取りの計画<'入力> {
     // 面取りの後の面の全部。入力の面を入力の順に、続けて面取りの面を辺の順(1本の辺の中は弧の目盛りの順)に、面取りの角の面か角の網の面を頂点の順に並べる。
     pub(super) fn calc面取りの後の面list(&self, 生成操作: 要素の生成操作) -> Vec<面取りの後の面> {
         let 元の面list = self.入力.iter面の番号と面().map(|(面, _)| 面取りの後の面::from元の面(self.入力, 面, self.find置き換えた元の面の角list(面)));
-        let 面取りの面list = self.入力.iter辺の番号と辺().filter(|(辺, _)| self.辺set.面取りするか(*辺)).flat_map(|(辺, _)| self.calc両端の弧(辺).calc面取りの面list(self.入力, 生成操作));
+        let 面取りの面list = self
+            .入力
+            .iter辺の番号と辺()
+            .filter(|(辺, _)| self.辺set.面取りするか(*辺))
+            .flat_map(|(辺, _)| self.calc両端の弧(辺).calc面取りの面list(self.入力, 生成操作));
         let 角の面list = self.置き換えlist.iter().flatten().flat_map(|置き換え| {
             let 周りの面list = 置き換え.calc周りの面list();
             match self.網map.get(&置き換え.頂点()) {

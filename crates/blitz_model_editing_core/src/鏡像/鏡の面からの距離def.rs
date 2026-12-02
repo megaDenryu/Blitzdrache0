@@ -1,7 +1,7 @@
 //! 頂点の位置を、残す側が正になる距離と、許容幅を含む三つの側へ変換する。
-use std::cmp::Ordering;
-use blitz_math::{ローカル, 位置};
 use crate::{残す側, 鏡像の設定};
+use blitz_math::{ローカル, 位置};
+use std::cmp::Ordering;
 
 #[derive(Clone, Copy)]
 pub(super) struct 鏡の面からの距離 {
@@ -21,7 +21,10 @@ impl 鏡像の設定 {
     pub(super) fn 鏡の面からの距離(&self, 点: 位置<ローカル>) -> 鏡の面からの距離 {
         let 成分 = [点.x(), 点.y(), 点.z()][self.軸().添字()];
         let 差 = f64::from(成分.値()) - f64::from(self.面の位置().値());
-        let 値 = match self.残す側() { 残す側::正の側 => 差, 残す側::負の側 => -差 };
+        let 値 = match self.残す側() {
+            残す側::正の側 => 差,
+            残す側::負の側 => -差,
+        };
         let 半幅 = f64::from(self.許容の幅().値()) * 0.5;
         let 側 = if 値.abs() <= 半幅 { Ordering::Equal } else { 値.total_cmp(&0.0) };
         鏡の面からの距離 { 値, 側 }

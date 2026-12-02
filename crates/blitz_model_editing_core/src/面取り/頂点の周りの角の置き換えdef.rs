@@ -5,8 +5,8 @@ use blitz_design::M不変Data;
 
 use super::面の中の角の置き換えdef::面の中の角の置き換え;
 use super::面取りする辺setdef::面取りする辺Set;
-use super::面取りの後の角def::面取りの後の角;
 use super::面取りの弧mapdef::面取りの弧Map;
+use super::面取りの後の角def::面取りの後の角;
 use super::頂点の周りの面の輪def::頂点の周りの面の輪;
 use crate::{空でない番号List, 面の番号, 頂点の番号};
 
@@ -27,9 +27,7 @@ impl 頂点の周りの角の置き換え {
         let 面の置き換えlist = (0..角の数)
             .map(|位置| 面の中の角の置き換え::from前の角と角と次の角(&角list[(位置 + 角の数 - 1) % 角の数], &角list[位置], &角list[(位置 + 1) % 角の数], 辺set))
             .collect();
-        Self {
-            頂点: 輪.頂点(), 面の置き換えlist
-        }
+        Self { 頂点: 輪.頂点(), 面の置き換えlist }
     }
 
     // 輪の中心の頂点。

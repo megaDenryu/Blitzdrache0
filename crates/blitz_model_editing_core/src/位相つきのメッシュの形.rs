@@ -18,10 +18,6 @@ mod メッシュの面listdef;
 mod メッシュの頂点def;
 #[path = "位相つきのメッシュの形/位相つきのメッシュdef.rs"]
 mod 位相つきのメッシュdef;
-#[path = "位相つきのメッシュの形/割合を付けた番号listの生成errordef.rs"]
-mod 割合を付けた番号listの生成errordef;
-#[path = "位相つきのメッシュの形/割合を付けた番号listdef.rs"]
-mod 割合を付けた番号listdef;
 #[path = "位相つきのメッシュの形/位相つきのメッシュの生成errordef.rs"]
 mod 位相つきのメッシュの生成errordef;
 #[path = "位相つきのメッシュの形/位相つきのメッシュの要素の読み替え.rs"]
@@ -36,6 +32,10 @@ mod 位相つきのメッシュの面の角の読み取り;
 mod 元の形のメッシュの組み立て器def;
 #[path = "位相つきのメッシュの形/出力の引き継ぎdef.rs"]
 mod 出力の引き継ぎdef;
+#[path = "位相つきのメッシュの形/割合を付けた番号listdef.rs"]
+mod 割合を付けた番号listdef;
+#[path = "位相つきのメッシュの形/割合を付けた番号listの生成errordef.rs"]
+mod 割合を付けた番号listの生成errordef;
 #[path = "位相つきのメッシュの形/属性mapdef.rs"]
 mod 属性mapdef;
 #[path = "位相つきのメッシュの形/属性mapのスキンウェイトとuvの読み取り.rs"]
@@ -99,9 +99,9 @@ pub use メッシュの面def::メッシュの面;
 pub use メッシュの頂点def::メッシュの頂点;
 pub use 位相つきのメッシュdef::位相つきのメッシュ;
 pub use 位相つきのメッシュの生成errordef::位相つきのメッシュの生成Error;
-pub use 割合を付けた番号listの生成errordef::割合を付けた番号Listの生成Error;
-pub use 割合を付けた番号listdef::割合を付けた番号List;
 pub use 元の形のメッシュの組み立て器def::元の形のメッシュの組み立て器;
+pub use 割合を付けた番号listdef::割合を付けた番号List;
+pub use 割合を付けた番号listの生成errordef::割合を付けた番号Listの生成Error;
 pub use 属性mapdef::属性Map;
 pub use 操作のメッシュの組み立て器def::操作のメッシュの組み立て器;
 pub use 混ぜる割合def::混ぜる割合;

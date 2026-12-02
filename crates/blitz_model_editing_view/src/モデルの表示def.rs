@@ -37,12 +37,12 @@ mod モデルの色;
 mod モデルの表示errordef;
 #[path = "モデルの表示def/モデルの辺の線の集まりdef.rs"]
 mod モデルの辺の線の集まりdef;
-#[path = "モデルの表示def/揃え直し方kinddef.rs"]
-mod 揃え直し方kinddef;
 #[path = "モデルの表示def/揃えた形def.rs"]
 mod 揃えた形def;
 #[path = "モデルの表示def/揃えるのに成功した形def.rs"]
 mod 揃えるのに成功した形def;
+#[path = "モデルの表示def/揃え直し方kinddef.rs"]
+mod 揃え直し方kinddef;
 #[path = "モデルの表示def/描画へ貸す区画の画素def.rs"]
 mod 描画へ貸す区画の画素def;
 #[path = "モデルの表示def/描画束の材質listdef.rs"]
@@ -91,9 +91,9 @@ use モデルの描画束def::モデルの描画束;
 use モデルの材質と画像の表示def::モデルの材質と画像の表示;
 use モデルの線list::calcモデルの線list;
 use モデルの線の渡し先def::モデルの線の渡し先;
-use 揃え直し方kinddef::揃え直し方Kind;
 use 揃えた形def::揃えた形;
 use 揃えるのに成功した形def::揃えるのに成功した形;
+use 揃え直し方kinddef::揃え直し方Kind;
 use 面として映す形def::面として映す形;
 use 面の材質の控えdef::面の材質の控え;
 use 面の法線と接線def::面の法線と接線;

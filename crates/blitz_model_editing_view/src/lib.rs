@@ -96,6 +96,8 @@ mod モデル編集の欄の操作の扱いdef;
 mod ワールドに置いた形def;
 #[path = "上部ツールバーの操作def.rs"]
 mod 上部ツールバーの操作def;
+#[path = "二択の選択肢def.rs"]
+mod 二択の選択肢def;
 #[path = "仮のモデルの骨格def.rs"]
 mod 仮のモデルの骨格def;
 #[path = "仮の試しの姿勢def.rs"]
@@ -106,26 +108,44 @@ mod 値で塗り分けた面def;
 mod 値で塗り分けた面の作り直しerrordef;
 #[path = "値で塗り分ける材料def.rs"]
 mod 値で塗り分ける材料def;
+#[path = "動かす層def.rs"]
+mod 動かす層def;
+#[path = "層の一覧の見た目.rs"]
+mod 層の一覧の見た目;
+#[path = "層の並べ替えの操作def.rs"]
+mod 層の並べ替えの操作def;
+#[path = "層の名前を変える操作def.rs"]
+mod 層の名前を変える操作def;
+#[path = "層の差し込み位置def.rs"]
+mod 層の差し込み位置def;
+#[path = "層の有効無効を変える操作def.rs"]
+mod 層の有効無効を変える操作def;
 #[path = "層の状態の表記.rs"]
 mod 層の状態の表記;
 #[path = "層の番号def.rs"]
 mod 層の番号def;
+#[path = "層の移動先def.rs"]
+mod 層の移動先def;
 #[path = "層の種類def.rs"]
 mod 層の種類def;
 #[path = "層の行def.rs"]
 mod 層の行def;
-#[path = "動かす層def.rs"]
-mod 動かす層def;
-#[path = "操作の層の行def.rs"]
-mod 操作の層の行def;
+#[path = "層を動かす向きkinddef.rs"]
+mod 層を動かす向きkinddef;
 #[path = "層を足すメニューの区分def.rs"]
 mod 層を足すメニューの区分def;
 #[path = "層を足す位置def.rs"]
 mod 層を足す位置def;
 #[path = "層を足す位置kinddef.rs"]
 mod 層を足す位置kinddef;
+#[path = "層全体の操作の材料def.rs"]
+mod 層全体の操作の材料def;
+#[path = "当て先の直し方kinddef.rs"]
+mod 当て先の直し方kinddef;
 #[path = "当て先の表記.rs"]
 mod 当て先の表記;
+#[path = "当て先を失った選択を外す操作def.rs"]
+mod 当て先を失った選択を外す操作def;
 #[path = "影響半径の中の頂点def.rs"]
 mod 影響半径の中の頂点def;
 #[path = "手動編集の層の欄の材料def.rs"]
@@ -142,6 +162,8 @@ mod 拾った要素def;
 mod 操作に必要な選択要素def;
 #[path = "操作の層の種類def.rs"]
 mod 操作の層の種類def;
+#[path = "操作の層の行def.rs"]
+mod 操作の層の行def;
 #[path = "映しているファイルdef.rs"]
 mod 映しているファイルdef;
 #[path = "映している形の材料def.rs"]
@@ -162,8 +184,6 @@ mod 材質の層の欄の材料def;
 mod 欄の値の変換;
 #[path = "欄の確定errordef.rs"]
 mod 欄の確定errordef;
-#[path = "二択の選択肢def.rs"]
-mod 二択の選択肢def;
 #[path = "画像と材質のパネルdef.rs"]
 mod 画像と材質のパネルdef;
 #[path = "画面の寸法.rs"]
@@ -244,26 +264,6 @@ mod 骨の操作の計算errordef;
 mod 骨の木の行def;
 #[path = "骨の部分def.rs"]
 mod 骨の部分def;
-#[path = "層を動かす向きkinddef.rs"]
-mod 層を動かす向きkinddef;
-#[path = "層の差し込み位置def.rs"]
-mod 層の差し込み位置def;
-#[path = "層の移動先def.rs"]
-mod 層の移動先def;
-#[path = "層の並べ替えの操作def.rs"]
-mod 層の並べ替えの操作def;
-#[path = "層の有効無効を変える操作def.rs"]
-mod 層の有効無効を変える操作def;
-#[path = "層の名前を変える操作def.rs"]
-mod 層の名前を変える操作def;
-#[path = "当て先を失った選択を外す操作def.rs"]
-mod 当て先を失った選択を外す操作def;
-#[path = "層全体の操作の材料def.rs"]
-mod 層全体の操作の材料def;
-#[path = "当て先の直し方kinddef.rs"]
-mod 当て先の直し方kinddef;
-#[path = "層の一覧の見た目.rs"]
-mod 層の一覧の見た目;
 
 pub use uvのパネルdef::UVのパネル;
 pub use uvのパネルの読み方def::UVのパネルの読み方;

@@ -1,10 +1,12 @@
 //! 残る形と、その頂点を共有するか個別に映して作る像を組み立てる。
-use std::sync::Arc;
-use blitz_design::MEntity;
-use super::鏡面で切った頂点def::鏡面で切った頂点列;
 use super::前に適用した鏡像def::前に適用した鏡像;
 use super::由来から引く鏡の像def::由来から引く鏡の像;
-use crate::{位相つきのメッシュ, 元の要素, 層の状態, 層の計算の結果, 層の識別子, 操作のメッシュの組み立て器, 要素の引き継ぎ, 要素の生成操作, 鏡像の設定, 面の役, 面の由来, 面の識別子, 頂点の識別子};
+use super::鏡面で切った頂点def::鏡面で切った頂点列;
+use crate::{
+    位相つきのメッシュ, 元の要素, 層の状態, 層の計算の結果, 層の識別子, 操作のメッシュの組み立て器, 要素の引き継ぎ, 要素の生成操作, 鏡像の設定, 面の役, 面の由来, 面の識別子, 頂点の識別子
+};
+use blitz_design::MEntity;
+use std::sync::Arc;
 
 impl 鏡像の設定 {
     pub(crate) fn apply鏡像の層(&self, 入力: &Arc<位相つきのメッシュ>, 層: 層の識別子, 前: Option<前に適用した鏡像<'_>>) -> 層の計算の結果 {
@@ -38,16 +40,27 @@ impl 鏡像の設定 {
 
     fn find残る面を映した出力(&self, 入力: &位相つきのメッシュ, 操作: 要素の生成操作, 残り: &鏡面で切った頂点列, 前の像: &由来から引く鏡の像<'_>) -> Option<位相つきのメッシュ> {
         let mut 組み立て器 = 操作のメッシュの組み立て器::from入力(入力);
-        let 元の番号: Vec<_> = 残り.頂点list.iter().map(|点| {
-            let 元 = 点.由来.識別子(入力, 操作);
-            let 番号 = 組み立て器.頂点を足す(元.clone(), 点.位置, 点.由来.引き継ぎ(入力));
-            (番号, 元)
-        }).collect();
-        let 像の番号: Vec<_> = 残り.頂点list.iter().zip(&元の番号).map(|(点, (番号, 元))| {
-            if 点.面の上 && self.継ぎ目をつなぐか() { return *番号; }
-            let 像 = 前の像.頂点map.get(元).copied().cloned().unwrap_or_else(|| 頂点の識別子::from鏡の像(操作, 元.clone()));
-            組み立て器.頂点を足す(像, self.calc鏡に映した位置(点.位置), 点.由来.引き継ぎ(入力))
-        }).collect();
+        let 元の番号: Vec<_> = 残り
+            .頂点list
+            .iter()
+            .map(|点| {
+                let 元 = 点.由来.識別子(入力, 操作);
+                let 番号 = 組み立て器.頂点を足す(元.clone(), 点.位置, 点.由来.引き継ぎ(入力));
+                (番号, 元)
+            })
+            .collect();
+        let 像の番号: Vec<_> = 残り
+            .頂点list
+            .iter()
+            .zip(&元の番号)
+            .map(|(点, (番号, 元))| {
+                if 点.面の上 && self.継ぎ目をつなぐか() {
+                    return *番号;
+                }
+                let 像 = 前の像.頂点map.get(元).copied().cloned().unwrap_or_else(|| 頂点の識別子::from鏡の像(操作, 元.clone()));
+                組み立て器.頂点を足す(像, self.calc鏡に映した位置(点.位置), 点.由来.引き継ぎ(入力))
+            })
+            .collect();
         let mut 映す面 = Vec::new();
         let mut 残る角がある = false;
         for (番号, 面) in 入力.iter面の番号と面() {
@@ -69,7 +82,9 @@ impl 鏡像の設定 {
                 映す面.push((元, 番号, 角list));
             }
         }
-        if !残る角がある && !入力.面list().is_empty() { return None; }
+        if !残る角がある && !入力.面list().is_empty() {
+            return None;
+        }
         for (元, 番号, 角list) in 映す面 {
             let 像 = 前の像.面map.get(&元).copied().cloned().unwrap_or_else(|| 面の識別子::from鏡の像(操作, 元));
             組み立て器.面を頂点の番号で足す(像, 角list.iter().rev().map(|&点| *点.参照(&像の番号)), 要素の引き継ぎ::写す(番号));

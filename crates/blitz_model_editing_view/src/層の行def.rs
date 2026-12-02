@@ -9,7 +9,7 @@ mod 中身の要約を作る;
 use blitz_design::MEntity;
 use blitz_model_editing_core::{元の形の層, 層の名前, 層の状態, 層の識別子, 操作の層, 操作の層の添字};
 
-use crate::層の状態の表記::{失敗を知らせるか, 行へ添える表記, 当て先を失っているか};
+use crate::層の状態の表記::{失敗を知らせるか, 当て先を失っているか, 行へ添える表記};
 use crate::層の番号def::層の番号;
 use crate::層の種類def::層の種類;
 use crate::操作の層の種類def::操作の層の種類;

@@ -7,7 +7,8 @@ use std::sync::Arc;
 use blitz_design::MEntity;
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 use blitz_model_editing_core::{
-    UVの層, シェイプキーの層, スキンの層, モデルCommand, 位相つきのメッシュ, 元の形の層, 単独の操作, 属性の層, 当て先の選び方, 手動編集の層, 操作の層の中身, 材質の層, 残す側, 鏡像の設定, 鏡像の設定Parameter, 鏡像の設定の生成Error, 面取りの設定, 面取りの設定の生成Error,
+    UVの層, シェイプキーの層, スキンの層, モデルCommand, 位相つきのメッシュ, 元の形の層, 単独の操作, 属性の層, 当て先の選び方, 手動編集の層, 操作の層の中身, 材質の層, 残す側, 鏡像の設定, 鏡像の設定Parameter, 鏡像の設定の生成Error, 面取りの設定,
+    面取りの設定の生成Error,
 };
 
 use super::上部ツールバーの操作;

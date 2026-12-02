@@ -23,7 +23,6 @@ impl 編集できるファイル for モデルのファイル {
     fn checkコマンド(&self, コマンド: &モデルCommand) -> Result<モデルの書き換え, モデルのコマンドの確認Error> {
         let 積み重ね = self.積み重ね();
         match コマンド {
-
             モデルCommand::層を足す { 添字, 層, 中身 } => {
                 if let Some(骨) = 中身.find層が指す骨のうちモデルの骨格に無いもの(self.モデルの骨格()) {
                     return Err(モデルのコマンドの確認Error::スキンの層がモデルの骨格に無い骨を指している { 層: *層, 骨 });

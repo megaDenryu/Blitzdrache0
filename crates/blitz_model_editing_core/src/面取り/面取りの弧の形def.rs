@@ -6,8 +6,8 @@ use std::f32::consts::FRAC_PI_2;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, 位置, 変位};
 
-use super::面取りの弧def::面取りの弧;
 use super::面取りの分割数;
+use super::面取りの弧def::面取りの弧;
 use crate::位相つきのメッシュ;
 
 // 面取りの弧の形とは、面取りの弧の零の側の端の位置 A と一の側の端の位置 B を、平行四辺形 v'・A・C・B(C = A + B − v')に内接する楕円の弧 P(θ) = C + (A − C) cos θ + (B − C) sin θ で結び、目盛り k の点を θ = (k / N) × π/2 に置くもののことである。

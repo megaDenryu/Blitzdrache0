@@ -4,9 +4,9 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
+use crate::層の番号def::層の番号;
 use crate::映している形の材料def::映している形の材料;
 use crate::映している範囲の境def::映している範囲の境;
-use crate::層の番号def::層の番号;
 use crate::最終結果まで表示の効きdef::最終結果まで表示の効き;
 
 /// 映している範囲とは、シーンビューが映している形が適用した一番上の層の番号と、積み重ねの一番上の層の番号と、最終結果まで表示の効きの組のことである。

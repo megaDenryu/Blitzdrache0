@@ -41,7 +41,9 @@ impl 格子の置き方 {
     pub fn iter線(&self) -> impl Iterator<Item = 格子の線> + '_ {
         let [一つ目, 二つ目] = self.面.面に乗る軸();
         let 軸の組list = [(一つ目, 二つ目), (二つ目, 一つ目)];
-        let 升目の線 = 軸の組list.into_iter().flat_map(move |(沿う軸, 並ぶ軸)| (-片側の升目の数..=片側の升目の数).filter_map(move |番号| self.升目の線(沿う軸, 並ぶ軸, 番号)));
+        let 升目の線 = 軸の組list
+            .into_iter()
+            .flat_map(move |(沿う軸, 並ぶ軸)| (-片側の升目の数..=片側の升目の数).filter_map(move |番号| self.升目の線(沿う軸, 並ぶ軸, 番号)));
         let 軸の線 = 軸の組list.into_iter().filter_map(move |(沿う軸, 並ぶ軸)| self.軸の線(沿う軸, 並ぶ軸));
         升目の線.chain(軸の線)
     }
@@ -52,7 +54,11 @@ impl 格子の置き方 {
         if 升目の番号 == 0.0 {
             return None;
         }
-        let 種類 = if 升目の番号.rem_euclid(10.0) == 0.0 { 格子の線Kind::十升目ごとの線 } else { 格子の線Kind::升目の線 };
+        let 種類 = if 升目の番号.rem_euclid(10.0) == 0.0 {
+            格子の線Kind::十升目ごとの線
+        } else {
+            格子の線Kind::升目の線
+        };
         Some(self.端から端までの線(沿う軸, (並ぶ軸, 升目の番号 * self.間隔.長さ()), 種類))
     }
 
