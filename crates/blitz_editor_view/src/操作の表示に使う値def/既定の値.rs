@@ -4,13 +4,14 @@
 use std::collections::BTreeMap;
 
 use super::{操作の表示に使う値, 操作の表示に使う再生の値, 選んでいるものの状況};
-use crate::道具の識別子;
+use crate::{最終結果まで表示の設定, 道具の識別子};
 
 impl Default for 操作の表示に使う値 {
     fn default() -> Self {
         Self {
             選んでいるものの状況: 選んでいるものの状況::default(),
             地面に沿わせているか: false,
+            最終結果まで表示の設定: 最終結果まで表示の設定::default(),
             操作中のパネル: None,
             宛先のファイルの情報: None,
             世界のファイルを開いているか: false,

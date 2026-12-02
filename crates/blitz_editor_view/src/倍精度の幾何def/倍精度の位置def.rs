@@ -5,6 +5,7 @@ use std::fmt;
 use std::marker::PhantomData;
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_core::座標軸;
 use blitz_math::{メートル, ローカル, ワールド, 位置, 大域ワールド位置, 空間};
 
 use super::{倍精度の変位, 成分の3つ組};
@@ -22,6 +23,11 @@ impl<空間種: 空間> MValueObject for 倍精度の位置<空間種> {}
 impl<空間種: 空間> 倍精度の位置<空間種> {
     pub(super) const fn from成分(成分: 成分の3つ組) -> Self {
         Self { 成分, _空間: PhantomData }
+    }
+
+    /// 座標の原点。
+    pub const fn 原点() -> Self {
+        Self::from成分(成分の3つ組::new(0.0, 0.0, 0.0))
     }
 
     /// 単精度の位置を倍精度へ広げる。
@@ -49,6 +55,15 @@ impl<空間種: 空間> 倍精度の位置<空間種> {
     /// 高さ(Yの成分、メートル)。
     pub fn 高さ(self) -> f64 {
         self.成分.y()
+    }
+
+    /// 軸の座標(その軸の成分、メートル)。
+    pub fn 軸の座標(self, 軸: 座標軸) -> f64 {
+        match 軸 {
+            座標軸::X => self.成分.x(),
+            座標軸::Y => self.成分.y(),
+            座標軸::Z => self.成分.z(),
+        }
     }
 }
 

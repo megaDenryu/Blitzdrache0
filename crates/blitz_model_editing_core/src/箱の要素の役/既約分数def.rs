@@ -19,10 +19,10 @@ impl MValueObject for 既約分数 {}
 
 impl 既約分数 {
     /// 0。
-    pub const 零: Self = Self { 分子: 0, 分母: 1 };
+    pub const 値0: Self = Self { 分子: 0, 分母: 1 };
 
     /// 1。
-    pub const 一: Self = Self { 分子: 1, 分母: 1 };
+    pub const 値1: Self = Self { 分子: 1, 分母: 1 };
 
     /// 分子と分母から、約分した分数を作る。分母は0でないことを型が保証する。分子が分母を超えて分数が1を超えるなら拒む。
     pub fn try_from分子と分母(分子: u8, 分母: NonZeroU8) -> Result<Self, 既約分数の生成Error> {
@@ -48,6 +48,11 @@ impl 既約分数 {
     /// 約分した後の分母。1以上である。
     pub fn 分母(&self) -> u8 {
         self.分母
+    }
+
+    // 他の分数との和が1より小さいか。面取りの角の網の位置(2つの分数の和が1より小さい)の確認が使う。
+    pub(crate) fn 和が1未満か(&self, 他: Self) -> bool {
+        u32::from(self.分子) * u32::from(他.分母) + u32::from(他.分子) * u32::from(self.分母) < u32::from(self.分母) * u32::from(他.分母)
     }
 
     /// 0から1の分数を、中心を0とする -0.5 から 0.5 の実数へ変える。1/2 を挟んで対称な分数(1/4 と 3/4)は、符号だけが違う実数になる。
