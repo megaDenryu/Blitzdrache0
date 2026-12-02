@@ -27,9 +27,9 @@ impl<番号: Copy> 割合を付けた番号List<番号> {
         let 重みの和: f64 = 組list.iter().map(|(_, 重み)| f64::from(*重み)).sum();
         let mut 割合の組list = 組list.into_iter().map(|(番号, 重み)| (番号, 混ぜる割合::from確認済みの値(f64::from(重み) / 重みの和)));
         match (割合の組list.next(), 割合の組list.next()) {
-            (Some(先頭), Some(二つ目)) => Ok(Self {
+            (Some(先頭), Some(次の要素)) => Ok(Self {
                 先頭,
-                残り: std::iter::once(二つ目).chain(割合の組list).collect(),
+                残り: std::iter::once(次の要素).chain(割合の組list).collect(),
             }),
             _ => Err(割合を付けた番号Listの生成Error::組が2つに満たない { 個数 }),
         }
