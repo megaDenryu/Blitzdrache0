@@ -114,6 +114,10 @@ mod 層の番号def;
 mod 層の種類def;
 #[path = "層の行def.rs"]
 mod 層の行def;
+#[path = "動かす層def.rs"]
+mod 動かす層def;
+#[path = "操作の層の行def.rs"]
+mod 操作の層の行def;
 #[path = "層を足すメニューの区分def.rs"]
 mod 層を足すメニューの区分def;
 #[path = "層を足す位置def.rs"]
@@ -142,6 +146,10 @@ mod 操作の層の種類def;
 mod 映しているファイルdef;
 #[path = "映している形の材料def.rs"]
 mod 映している形の材料def;
+#[path = "映している範囲def.rs"]
+mod 映している範囲def;
+#[path = "映している範囲の境def.rs"]
+mod 映している範囲の境def;
 #[path = "最終結果まで表示の効きdef.rs"]
 mod 最終結果まで表示の効きdef;
 #[path = "木の組み方.rs"]
@@ -238,16 +246,16 @@ mod 骨の部分def;
 mod 層を動かす向きkinddef;
 #[path = "層の差し込み位置def.rs"]
 mod 層の差し込み位置def;
-#[path = "並べ替えの先def.rs"]
-mod 並べ替えの先def;
+#[path = "層を動かす先def.rs"]
+mod 層を動かす先def;
 #[path = "層の並べ替えの操作def.rs"]
 mod 層の並べ替えの操作def;
 #[path = "層の有効無効の操作def.rs"]
 mod 層の有効無効の操作def;
 #[path = "層の名前の操作def.rs"]
 mod 層の名前の操作def;
-#[path = "失った当て先を外す操作def.rs"]
-mod 失った当て先を外す操作def;
+#[path = "当て先を失った選択を外す操作def.rs"]
+mod 当て先を失った選択を外す操作def;
 #[path = "層全体の操作の材料def.rs"]
 mod 層全体の操作の材料def;
 #[path = "当て先の直し方kinddef.rs"]
