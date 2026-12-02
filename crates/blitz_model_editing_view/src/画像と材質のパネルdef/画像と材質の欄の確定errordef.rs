@@ -28,7 +28,7 @@ impl MValueObject for 画像と材質の欄の確定Error {}
 impl fmt::Display for 画像と材質の欄の確定Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::値の種類が合わない { 期待する種類 } => write!(f, "欄の値の種類が{期待する種類}の欄に合わない"),
+            Self::値の種類が合わない { 期待する種類 } => write!(f, "受け取った値の種類が{期待する種類}の欄に合わない"),
             Self::値を使えない { 理由 } => write!(f, "{理由}"),
         }
     }
