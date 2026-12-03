@@ -1,4 +1,5 @@
 //! 型の名前: ゲームの物の型とゲームのコンポーネントを、エディターで利用者へ見せる名前。照らし合わせには使わない(照らし合わせは不変の識別子で行う)。
+//! 注意: この型の形を変えたら、目録の開発バージョンを上げる。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

@@ -1,4 +1,5 @@
 //! コンポーネントの欄の番号: 欄の値のうち、0から始まる番号の値。
+//! 注意: この型の形を変えたら、プレハブの開発バージョンと目録の開発バージョンの両方を上げる(契約B4)。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

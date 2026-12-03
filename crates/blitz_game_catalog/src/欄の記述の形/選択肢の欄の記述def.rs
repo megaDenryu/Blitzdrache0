@@ -1,10 +1,14 @@
 //! 選択肢の欄の記述: 選択肢の欄の、既定値と選べる名前の列。選べる名前は重ならず、既定値は選べる名前のどれかである。
 
+#[path = "選択肢の欄の記述def/選択肢の欄の記述の素データdef.rs"]
+mod 選択肢の欄の記述の素データdef;
+
 use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{選択肢の名前, 選択肢の欄の記述の生成Error};
+pub(crate) use 選択肢の欄の記述の素データdef::選択肢の欄の記述の素データ;
 
 /// 選択肢の欄の記述とは、選択肢の欄1つの既定値と、選べる名前を宣言した順に並べた列の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -1,4 +1,5 @@
 //! 選択肢の名前: 選択肢の欄で選べる名前の1つ。コンポーネントの欄の値として持つのは、選んだ名前だけである。
+//! 注意: この型の形を変えたら、プレハブの開発バージョンと目録の開発バージョンの両方を上げる(契約B4)。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

@@ -18,7 +18,9 @@ mod 目録の生成errordef;
 mod 目録の記述の生成errordef;
 
 pub use ゲームのコンポーネントの記述def::ゲームのコンポーネントの記述;
+pub(crate) use ゲームのコンポーネントの記述def::ゲームのコンポーネントの記述の素データ;
 pub use ゲームの物の型の記述def::ゲームの物の型の記述;
+pub(crate) use ゲームの物の型の記述def::ゲームの物の型の記述の素データ;
 pub use 目録def::目録;
 pub use 目録の生成errordef::目録の生成Error;
 pub use 目録の記述の生成errordef::目録の記述の生成Error;

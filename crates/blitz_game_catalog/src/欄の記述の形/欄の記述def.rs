@@ -1,8 +1,12 @@
 //! 欄の記述: ゲームのコンポーネントの欄1つの、名前と旧名と、値の記述。
 
+#[path = "欄の記述def/欄の記述の素データdef.rs"]
+mod 欄の記述の素データdef;
+
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{欄の値の記述, 欄の名前と旧名};
+pub(crate) use 欄の記述の素データdef::欄の記述の素データ;
 
 /// 欄の記述とは、ゲームのコンポーネントの欄1つの、名前と旧名と、値の種類・既定値・範囲・選択肢の組のことである。
 #[derive(Debug, Clone, PartialEq)]

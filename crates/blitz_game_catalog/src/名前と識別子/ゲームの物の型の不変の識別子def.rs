@@ -1,4 +1,5 @@
 //! ゲームの物の型の不変の識別子: ゲームのコードが derive の属性で書く、ゲームの物の型の名前を変えても変わらない文字列。Copy を求めない(契約B1)。
+//! 注意: この型の形を変えたら、プレハブの開発バージョンと目録の開発バージョンの両方を上げる(契約B4)。
 
 use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

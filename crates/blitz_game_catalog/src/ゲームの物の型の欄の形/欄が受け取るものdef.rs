@@ -1,4 +1,5 @@
 //! 欄が受け取るもの: ゲームの物の型の欄が、ゲームのコードへ何を渡すか。判断11の欄の4種類を選択肢にし、それぞれが求める相手の識別子を持つ。
+//! 注意: この型の形を変えたら、目録の開発バージョンを上げる。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

@@ -1,4 +1,5 @@
 //! ゲームのコンポーネントの不変の識別子: ゲームのコードが derive の属性で書く、ゲームのコンポーネントの型の名前を変えても変わらない文字列。振る舞いのクレートの `コンポーネントの不変の識別子` と同じ文字列を、所有して持つ。
+//! 注意: この型の形を変えたら、プレハブの開発バージョンと目録の開発バージョンの両方を上げる(契約B4)。
 
 use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

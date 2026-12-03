@@ -1,5 +1,6 @@
 //! ゲームの物の型の欄: ゲームの物の型の struct の欄1つの、名前と旧名と、受け取るものと、任意の欄か。Option の欄は任意の欄になる(判断11)。
 //! 欄どうしの関係の不変条件を持たないので、目録のファイルへそのまま書く。
+//! 注意: この型の形を変えたら、目録の開発バージョンを上げる。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

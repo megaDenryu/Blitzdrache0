@@ -19,11 +19,14 @@ mod 選択肢の欄の記述def;
 #[path = "欄の記述の形/選択肢の欄の記述の生成errordef.rs"]
 mod 選択肢の欄の記述の生成errordef;
 
+pub(crate) use 数の欄の記述def::数の欄の記述の素データ;
 pub use 数の欄の記述def::数の欄の記述;
 pub use 欄の値の記述def::欄の値の記述;
 pub use 欄の値の記述の置き換えerrordef::欄の値の記述の置き換えError;
 pub use 欄の記述def::欄の記述;
+pub(crate) use 欄の記述def::欄の記述の素データ;
 pub use 目録に書く欄の型def::目録に書く欄の型;
 pub use 範囲の端の数def::範囲の端の数;
 pub use 選択肢の欄の記述def::選択肢の欄の記述;
+pub(crate) use 選択肢の欄の記述def::選択肢の欄の記述の素データ;
 pub use 選択肢の欄の記述の生成errordef::選択肢の欄の記述の生成Error;
