@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_game_catalog::{ゲームオブジェクトを指す値, ゲームの物の型の不変の識別子, 欄の名前};
+use blitz_game_catalog::{ゲームの物の型の不変の識別子, ゲームオブジェクトを指す値, 欄の名前};
 
 use crate::ゲームオブジェクトの識別子;
 
@@ -48,8 +48,7 @@ impl ゲームの物の型の結び {
         let mut 結んだ後 = self.参照map.clone();
         結んだ後.insert(欄, 先);
         Self {
-            型: self.型.clone(),
-            参照map: 結んだ後,
+            型: self.型.clone(), 参照map: 結んだ後
         }
     }
 
@@ -59,8 +58,7 @@ impl ゲームの物の型の結び {
         let mut 外した後 = self.参照map.clone();
         外した後.remove(欄);
         Some(Self {
-            型: self.型.clone(),
-            参照map: 外した後,
+            型: self.型.clone(), 参照map: 外した後
         })
     }
 

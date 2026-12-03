@@ -5,7 +5,7 @@
 
 use std::collections::BTreeMap;
 
-use blitz_game_catalog::{ゲームオブジェクトを指す値, ゲームの物の型の不変の識別子, 欄の名前};
+use blitz_game_catalog::{ゲームの物の型の不変の識別子, ゲームオブジェクトを指す値, 欄の名前};
 use blitz_math::{クォータニオン, 位置, 軸ごとの倍率};
 use serde::{Deserialize, Serialize};
 
@@ -15,7 +15,9 @@ use コンポーネント素データdef::コンポーネント素データ;
 
 use super::プレハブの値の確認Error;
 use crate::木の形::{先行順のノード, 木のノード};
-use crate::{Transform付きゲームオブジェクト, ゲームオブジェクト, ゲームオブジェクトの名前, ゲームオブジェクトの識別子, ゲームの物の型の結び, コンポーネントList, ローカル変換, 整理用ゲームオブジェクト};
+use crate::{
+    Transform付きゲームオブジェクト, ゲームの物の型の結び, ゲームオブジェクト, ゲームオブジェクトの名前, ゲームオブジェクトの識別子, コンポーネントList, ローカル変換, 整理用ゲームオブジェクト
+};
 
 #[derive(Serialize, Deserialize)]
 pub(super) struct ノード素データ {

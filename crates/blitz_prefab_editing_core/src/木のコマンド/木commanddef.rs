@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断6、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md` の契約2、`任務Bの作戦と境目の契約.md` の契約B2。
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
-use blitz_game_catalog::{ゲームオブジェクトを指す値, ゲームのコンポーネントの不変の識別子, ゲームの物の型の不変の識別子, コンポーネントの欄の値, 欄の名前};
+use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子, ゲームの物の型の不変の識別子, ゲームオブジェクトを指す値, コンポーネントの欄の値, 欄の名前};
 use blitz_model_editing_core::形の識別子;
 
 use super::{コンポーネントの指定, 兄弟の中の添字, 外す値, 新しいゲームオブジェクトの中身, 新しいローカル変換Map};

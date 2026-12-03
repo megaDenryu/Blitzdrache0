@@ -65,8 +65,7 @@ impl Transform付きゲームオブジェクト {
     #[must_use]
     pub fn withゲームの物の型の結び(&self, ゲームの物の型の結び: ゲームの物の型の結び) -> Self {
         Self {
-            ゲームの物の型の結び,
-            ..self.clone()
+            ゲームの物の型の結び, ..self.clone()
         }
     }
 

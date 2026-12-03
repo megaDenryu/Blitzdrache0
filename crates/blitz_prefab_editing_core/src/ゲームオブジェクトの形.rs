@@ -13,6 +13,6 @@ mod ゲームオブジェクトdef;
 mod 整理用ゲームオブジェクトdef;
 
 pub use transform付きゲームオブジェクトdef::Transform付きゲームオブジェクト;
-pub use ゲームオブジェクトdef::ゲームオブジェクト;
 pub use ゲームの物の型の結びdef::ゲームの物の型の結び;
+pub use ゲームオブジェクトdef::ゲームオブジェクト;
 pub use 整理用ゲームオブジェクトdef::整理用ゲームオブジェクト;

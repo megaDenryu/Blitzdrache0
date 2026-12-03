@@ -11,7 +11,9 @@ use crate::{ゲームのコンポーネント, コンポーネント, 形のコ�
 
 #[derive(Serialize, Deserialize)]
 pub(super) enum コンポーネント素データ {
-    形 { 形: u32 },
+    形 {
+        形: u32,
+    },
     ゲーム {
         識別子: ゲームのコンポーネントの不変の識別子,
         欄の値map: BTreeMap<欄の名前, コンポーネントの欄の値>,

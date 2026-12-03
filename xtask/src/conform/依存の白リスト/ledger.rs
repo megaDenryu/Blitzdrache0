@@ -146,7 +146,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 59] = [
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
     ("blitz_model_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "image", "serde", "serde_json", "thiserror"]), // モデル編集の道具のコア(層5)。画面もゲームも知らない。保存の形は層3の容れ物の形式であり、頭と形の塊は serde_json の JSON である。image は画像の PNG と JPEG の復号と符号化(保存の形の区画の塊を含む)に使う(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`、`_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)
-    ("blitz_prefab_editing_core", &["blitz_design", "blitz_editor_core", "blitz_game_catalog", "blitz_math", "blitz_model_editing_core", "serde", "serde_json", "thiserror"]), // プレハブの編集のコア(層5)。ゲームオブジェクトの木・形Map・ファイル全体の値・プレハブのコマンド・保存の形を持つ。画面も描画も egui もゲームのコードも知らない。ゲームのコンポーネントとゲームの物の型の結びは目録のクレートの値と識別子の型で持ち、目録そのものは読まない(契約B1)。頭は serde_json の JSON であり、形とモデルの骨格と区画の塊はモデル編集のコアの部品で読み書きする(参照: `_doc/設計/パーツとゲームの物の木.md` の判断7、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md`)
+    (
+        "blitz_prefab_editing_core",
+        &["blitz_design", "blitz_editor_core", "blitz_game_catalog", "blitz_math", "blitz_model_editing_core", "serde", "serde_json", "thiserror"],
+    ), // プレハブの編集のコア(層5)。ゲームオブジェクトの木・形Map・ファイル全体の値・プレハブのコマンド・保存の形を持つ。画面も描画も egui もゲームのコードも知らない。ゲームのコンポーネントとゲームの物の型の結びは目録のクレートの値と識別子の型で持ち、目録そのものは読まない(契約B1)。頭は serde_json の JSON であり、形とモデルの骨格と区画の塊はモデル編集のコアの部品で読み書きする(参照: `_doc/設計/パーツとゲームの物の木.md` の判断7、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md`)
     (
         "blitz_timeline_editing_view",
         &["blitz_design", "blitz_editor_core", "blitz_editor_view", "blitz_timeline", "blitz_timeline_editing_core", "sengen_egui"],
