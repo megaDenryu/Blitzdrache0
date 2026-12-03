@@ -372,8 +372,9 @@ pub(super) const 白リスト: [(&str, &[&str]); 55] = [
             "blitz_spec_editing_web",      // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_story_editing_web",     // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_timeline_editing_core", // タイムラインのファイルの種類を、Web の変換を持たない種類として登録し、プロジェクトフォルダーのファイルとして作る・開く
-            "blitz_model_editing_core",    // モデルのファイルの種類を、Web の変換を持たない種類として登録する
+            "blitz_model_editing_core",    // 層6の道具が、形のコマンドとファイル全体の値のコマンドを組み、仮に当てる
             "blitz_model_editing_view",    // モデルのパネルの値を、エディターのパネルの層で持つ(層6)
+            "blitz_prefab_editing_core",   // プレハブのファイルの種類を、Web の変換を持たない種類として登録し、開いているプレハブごとの選びを持つ
             "blitz_timeline_editing_view", // タイムラインのパネルの値を、エディターのパネルの層で持つ(層6)
             "blitz_world_execution",       // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
             "sengen_egui",                 // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない

@@ -6,7 +6,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_math::{ローカル, 変位};
-use blitz_model_editing_core::{モデルCommand, 骨の識別子, 骨の配置, 骨の配置の生成Error};
+use blitz_model_editing_core::{モデル全体の値Command, 骨の識別子, 骨の配置, 骨の配置の生成Error};
 use blitz_model_editing_view::{シーンビューで扱う形, 骨の部分};
 
 /// 動かす骨とは、ギズモが動かす骨1本の、ファイルの識別子と、骨の識別子と、動かす部分と、つかんだ時点の配置の組のことである。
@@ -51,7 +51,7 @@ impl 動かす骨 {
     }
 
     /// 動かした配置へ置き換える、骨を動かすコマンド。
-    pub(super) fn to骨を動かすコマンド(&self, 動かした配置: 骨の配置) -> モデルCommand {
-        モデルCommand::骨を動かす { 骨: self.骨, 配置: 動かした配置 }
+    pub(super) fn to骨を動かすコマンド(&self, 動かした配置: 骨の配置) -> モデル全体の値Command {
+        モデル全体の値Command::骨を動かす { 骨: self.骨, 配置: 動かした配置 }
     }
 }

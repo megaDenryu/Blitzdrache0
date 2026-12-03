@@ -5,8 +5,8 @@
 
 use blitz_editor_view::{ギズモの取っ手, ギズモの図形, ギズモの操作量, ギズモの操作開始状態, シーンビューの番号, 視線の光線};
 use blitz_math::{ローカル, ワールド, 変位};
-use blitz_model_editing_core::{モデルCommand, モデルのファイル};
 use blitz_model_editing_view::{toモデルのローカルの変位, 仮のモデルの骨格};
+use blitz_prefab_editing_core::{プレハブ, プレハブCommand};
 
 use super::ドラッグ中の仮のモデルの骨格def::ドラッグ中の仮のモデルの骨格;
 use super::動かす骨def::動かす骨;
@@ -76,16 +76,16 @@ impl 骨を動かすドラッグ {
     }
 
     /// 骨を動かすコマンド。つかんだ時点から動かしていなければ、当てるものが無いので無い。今の変位から配置を作れればその配置で、作れなければ最後に作れた配置で作る。どちらも無ければ無い。
-    pub(super) fn to骨を動かすコマンド(&self) -> Option<モデルCommand> {
+    pub(super) fn to骨を動かすコマンド(&self) -> Option<プレハブCommand> {
         if self.今の変位 == 変位::零() {
             return None;
         }
         let 配置 = self.動かす骨.try_calc動かした配置(self.今の変位).ok().or_else(|| self.仮のモデルの骨格.最後に作れた配置())?;
-        Some(self.動かす骨.to骨を動かすコマンド(配置))
+        Some(プレハブCommand::モデル全体の値(self.動かす骨.to骨を動かすコマンド(配置)))
     }
 
     /// 描く前に、仮のモデルの骨格を今の変位へ揃える(変位が替わったときだけ作り直す)。
-    pub(super) fn 仮のモデルの骨格を揃える(&mut self, ファイル: &モデルのファイル) {
-        self.仮のモデルの骨格.揃える(self.今の変位, &self.動かす骨, ファイル);
+    pub(super) fn 仮のモデルの骨格を揃える(&mut self, プレハブ: &プレハブ) {
+        self.仮のモデルの骨格.揃える(self.今の変位, &self.動かす骨, プレハブ);
     }
 }

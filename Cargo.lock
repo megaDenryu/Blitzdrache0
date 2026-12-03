@@ -594,6 +594,7 @@ dependencies = [
  "blitz_math",
  "blitz_model_editing_core",
  "blitz_model_editing_view",
+ "blitz_prefab_editing_core",
  "blitz_render",
  "blitz_running_world",
  "blitz_scene_conversion",
