@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断8。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
+use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオブジェクトの識別子};
 
 /// 木の落とし先とは、木の一覧でゲームオブジェクトを落とせる場所の種類(行の前・行の中・一覧の末尾)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -18,3 +18,17 @@ pub(super) enum 木の落とし先 {
 
 impl M不変Data for 木の落とし先 {}
 impl MValueObject for 木の落とし先 {}
+
+impl 木の落とし先 {
+    /// この落とし先の、新しい親と、その子の列の中の挿入位置。行の前は、行の親と、その行の位置。行の中は、その行と、子の列の末尾。一覧の末尾は、根と、根の子の列の末尾。木に無い行を指していれば None を返す。挿入位置は、動かすゲームオブジェクトを取り除く前の子の列の中の位置である。
+    pub(super) fn find新しい親と挿入位置(&self, 木: &ゲームオブジェクトの木) -> Option<(ゲームオブジェクトの識別子, usize)> {
+        match *self {
+            Self::行の前(行) => {
+                let 親 = 木.find親(行)?;
+                Some((親, 木.find子list(親)?.iter().position(|子| *子 == 行)?))
+            }
+            Self::行の中(行) => Some((行, 木.find子list(行)?.len())),
+            Self::一覧の末尾 => Some((ゲームオブジェクトの識別子::根, 木.find子list(ゲームオブジェクトの識別子::根)?.len())),
+        }
+    }
+}

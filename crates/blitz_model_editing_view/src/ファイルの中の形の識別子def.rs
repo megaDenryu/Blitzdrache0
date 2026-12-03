@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_editor_view::ファイルを映すパネルが求める操作;
 use blitz_model_editing_core::{形Command, 形の識別子};
-use blitz_prefab_editing_core::{プレハブ, プレハブCommand, プレハブの種類, 映している形};
+use blitz_prefab_editing_core::{プレハブ, プレハブCommand, 映している形};
 
 /// ファイルの中の形の識別子とは、開いているプレハブのファイルの識別子と、そのプレハブの形Mapの形の識別子の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -50,7 +50,7 @@ impl ファイルの中の形の識別子 {
     }
 
     /// この形へ形のコマンドを当てるよう求める操作。映しているファイルからコマンドを求めるときも、欄を描いたときの形へ確定した値を入れるときも、この組み立てを通る。
-    pub(crate) fn into形のコマンドを当てる操作(self, コマンド: 形Command) -> ファイルを映すパネルが求める操作<プレハブの種類> {
+    pub(crate) fn into形のコマンドを当てる操作(self, コマンド: 形Command) -> ファイルを映すパネルが求める操作<プレハブCommand> {
         ファイルを映すパネルが求める操作::コマンドの適用 {
             ファイル: self.ファイル,
             コマンド: self.toプレハブcommand(コマンド),
