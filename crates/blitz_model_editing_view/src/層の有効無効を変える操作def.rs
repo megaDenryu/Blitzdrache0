@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::{モデルCommand, 層の有効無効, 層の識別子};
+use blitz_model_editing_core::{形Command, 層の有効無効, 層の識別子};
 
 use crate::モデル編集のパネル;
 use crate::映しているファイルdef::映しているファイル;
@@ -31,11 +31,11 @@ impl 層の有効無効を変える操作 {
         &self, パネル: &モデル編集のパネル, ファイル: Option<&映しているファイル<'_>>
     ) -> ファイルを映すパネルの新しい値と求める操作<モデル編集のパネル> {
         let 変えるファイル = ファイル.filter(|ファイル| ファイル.識別子() == self.ファイル);
-        let 今と違うか = 変えるファイル.is_some_and(|ファイル| ファイル.モデルのファイル().積み重ね().find操作の層(self.層).is_some_and(|層| 層.有効無効() != self.有効無効));
+        let 今と違うか = 変えるファイル.is_some_and(|ファイル| ファイル.映している形().積み重ね().find操作の層(self.層).is_some_and(|層| 層.有効無効() != self.有効無効));
         match 変えるファイル {
-            Some(ファイル) if 今と違うか => ファイル.calcコマンドを当てる新しい値と求める操作(
+            Some(ファイル) if 今と違うか => ファイル.calc形のコマンドを当てる新しい値と求める操作(
                 パネル.clone(),
-                モデルCommand::層の有効無効を変える {
+                形Command::層の有効無効を変える {
                     層: self.層, 有効無効: self.有効無効
                 },
             ),

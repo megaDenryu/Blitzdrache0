@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::{モデルCommand, 利用者が付ける名前の生成Error, 層の名前, 層の識別子};
+use blitz_model_editing_core::{形Command, 利用者が付ける名前の生成Error, 層の名前, 層の識別子};
 
 use crate::モデル編集のパネル;
 use crate::映しているファイルdef::映しているファイル;
@@ -39,11 +39,11 @@ impl 層の名前を変える操作 {
             Ok(新しい名前) => 新しい名前,
             Err(エラー) => return ファイルを映すパネルの新しい値と求める操作::from新しい値と入力の拒否(パネル.clone(), "層の名前を変えること", 名前にできない理由の文(エラー)),
         };
-        let 今の名前と同じか = ファイル.モデルのファイル().積み重ね().find操作の層(self.層).is_none_or(|層| 層.名前() == 新しい名前.as_ref());
+        let 今の名前と同じか = ファイル.映している形().積み重ね().find操作の層(self.層).is_none_or(|層| 層.名前() == 新しい名前.as_ref());
         if 今の名前と同じか {
             return 何もしない();
         }
-        ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::層の名前を変える { 層: self.層, 名前: 新しい名前 })
+        ファイル.calc形のコマンドを当てる新しい値と求める操作(パネル.clone(), 形Command::層の名前を変える { 層: self.層, 名前: 新しい名前 })
     }
 
     // 確定した入力文字列から作る層の名前。空の文字列は名前を外すこと(None)である。

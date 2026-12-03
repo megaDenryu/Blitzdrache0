@@ -160,12 +160,13 @@ pub(super) const 白リスト: [(&str, &[&str]); 55] = [
             "blitz_engine",
             "blitz_math",
             "blitz_model_editing_core",
+            "blitz_prefab_editing_core",
             "blitz_render",
             "blitz_scene_conversion",
             "sengen_egui",
             "thiserror",
         ],
-    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、モデル編集の道具のコアの操作コマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`)
+    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、プレハブの「映している形」を読み、プレハブのコマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`)
     ("blitz_shader_spirv", &[]),                                                                                            // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                     // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない

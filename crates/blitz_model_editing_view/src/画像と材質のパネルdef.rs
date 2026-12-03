@@ -55,7 +55,7 @@ use blitz_model_editing_core::{材質の識別子, 画像の識別子};
 
 use self::画像と材質の下書きdef::画像と材質の下書き;
 use self::画像と材質の欄def::画像と材質の欄;
-use crate::映しているファイルdef::映しているファイル;
+use crate::映しているプレハブdef::映しているプレハブ;
 
 /// 画像と材質のパネルとは、映しているモデルのファイルの識別子(映していなければ None)と、選んでいる画像と、選んでいる材質と、数の欄をドラッグしている間の確定前の欄の変更と、空の画像と新しい材質の下書きの組のことである。保存しない画面の状態であり、値の持ち主は層6である。
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -73,7 +73,7 @@ impl MValueObject for 画像と材質のパネル {}
 impl 画像と材質のパネル {
     /// ファイルの今の状態に合わせた値。ファイルが無ければ映していない状態にする。映しているファイルに無い画像と材質の選択は外す。
     #[must_use]
-    pub(crate) fn withファイルに揃えた値(&self, ファイル: Option<&映しているファイル<'_>>) -> Self {
+    pub(crate) fn withファイルに揃えた値(&self, ファイル: Option<&映しているプレハブ<'_>>) -> Self {
         let Some(ファイル) = ファイル else {
             return Self {
                 下書き: self.下書き.clone(),
@@ -81,8 +81,8 @@ impl 画像と材質のパネル {
             };
         };
         Self {
-            選んだ画像: self.選んだ画像.filter(|画像| ファイル.モデルのファイル().名前付きの画像map().find画像(*画像).is_some()),
-            選んだ材質: self.選んだ材質.filter(|材質| ファイル.モデルのファイル().材質map().find材質(*材質).is_some()),
+            選んだ画像: self.選んだ画像.filter(|画像| ファイル.モデル全体の値().名前付きの画像map().find画像(*画像).is_some()),
+            選んだ材質: self.選んだ材質.filter(|材質| ファイル.モデル全体の値().材質map().find材質(*材質).is_some()),
             ..self.clone()
         }
     }

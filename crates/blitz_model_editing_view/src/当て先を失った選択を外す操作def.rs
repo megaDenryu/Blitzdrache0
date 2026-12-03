@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::{モデルCommand, 層の識別子};
+use blitz_model_editing_core::{形Command, 層の識別子};
 
 use crate::モデル編集のパネル;
 use crate::映しているファイルdef::映しているファイル;
@@ -31,7 +31,7 @@ impl 当て先を失った選択を外す操作 {
         &self, パネル: &モデル編集のパネル, ファイル: Option<&映しているファイル<'_>>
     ) -> ファイルを映すパネルの新しい値と求める操作<モデル編集のパネル> {
         match ファイル.filter(|ファイル| ファイル.識別子() == self.ファイル) {
-            Some(ファイル) => ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::当て先を失った選択を外す { 層: self.層 }),
+            Some(ファイル) => ファイル.calc形のコマンドを当てる新しい値と求める操作(パネル.clone(), 形Command::当て先を失った選択を外す { 層: self.層 }),
             None => ファイルを映すパネルの新しい値と求める操作::from新しい値(パネル.clone()),
         }
     }

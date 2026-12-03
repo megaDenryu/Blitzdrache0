@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::モデルCommand;
+use blitz_model_editing_core::形Command;
 
 use crate::モデル編集のパネル;
 use crate::動かす層def::動かす層;
@@ -36,16 +36,16 @@ impl 層の並べ替えの操作 {
         let Some(ファイル) = ファイル.filter(|ファイル| ファイル.識別子() == self.動かす層.ファイル()) else {
             return 何もしない();
         };
-        let 積み重ね = ファイル.モデルのファイル().積み重ね();
+        let 積み重ね = ファイル.映している形().積み重ね();
         let Some(動かした後の添字) = 積み重ね
             .find操作の層の添字(self.動かす層.層())
             .and_then(|動かす前の添字| self.移動先.calc動かした後の添字(動かす前の添字, 積み重ね.操作の層list().len()))
         else {
             return 何もしない();
         };
-        ファイル.calcコマンドを当てる新しい値と求める操作(
+        ファイル.calc形のコマンドを当てる新しい値と求める操作(
             パネル.with選んだ層(Some(選んだ層::fromファイルと層(self.動かす層.ファイル(), self.動かす層.層()))),
-            モデルCommand::層を動かす {
+            形Command::層を動かす {
                 層: self.動かす層.層(),
                 添字: 動かした後の添字,
             },
