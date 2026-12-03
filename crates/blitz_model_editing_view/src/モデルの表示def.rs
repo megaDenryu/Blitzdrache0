@@ -71,8 +71,10 @@ mod 面の材質の控えdef;
 mod 面の法線と接線def;
 #[path = "モデルの表示def/面の距離の上限.rs"]
 mod 面の距離の上限;
+#[path = "モデルの表示def/薄く描く形の表示def.rs"]
+mod 薄く描く形の表示def;
 
-use blitz_editor_draw_bundle::描画束の借用;
+use blitz_editor_draw_bundle::{描画束の借用, 描画束の番号の割り当て};
 use blitz_engine::{メッシュデータ, 世界の境界箱};
 use blitz_render::重ね描きの頂点;
 
@@ -83,6 +85,7 @@ use crate::見せる位置つきのメッシュdef::見せる位置つきのメ�
 
 pub use uvが未設定の画像付きの面の数def::UVが未設定の画像付きの面の数;
 pub use モデルの表示errordef::モデルの表示Error;
+pub use 薄く描く形の表示def::薄く描く形の表示;
 
 use ウェイトの色の材料def::ウェイトの色の材料;
 use モデルのウェイトの色def::モデルのウェイトの色;
@@ -112,7 +115,7 @@ impl モデルの表示 {
     /// 何も映していない値。出どころを開かず、描画束も無い。
     pub fn empty() -> Self {
         Self {
-            描画束: モデルの描画束::default(),
+            描画束: モデルの描画束::from番号(描画束の番号の割り当て::モデル),
             線: モデルの線の渡し先::default(),
             ウェイトの色: モデルのウェイトの色::default(),
             スキンの控え: ゲームの形のスキンの控え::default(),
