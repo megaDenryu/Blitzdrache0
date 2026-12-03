@@ -5,6 +5,7 @@
 //! 開いている編集ファイルの識別子は順序を持たないので、表と集まりはハッシュで持つ。どれも順に並べて使わない。
 //! 参照: `_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md` の契約6。
 
+use std::collections::hash_map::Entry;
 use std::collections::{HashMap, HashSet};
 
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
@@ -30,8 +31,8 @@ impl プレハブごとの選び {
         self.選びmap.retain(|ファイル, _| 開いているプレハブmap.contains_key(ファイル));
         self.届けていないファイルset.retain(|ファイル| 開いているプレハブmap.contains_key(ファイル));
         for (ファイル, プレハブ) in 開いているプレハブmap {
-            if !self.選びmap.contains_key(&ファイル) {
-                self.選びmap.insert(ファイル, calc初めの選び(プレハブ));
+            if let Entry::Vacant(選びの無いプレハブ) = self.選びmap.entry(ファイル) {
+                選びの無いプレハブ.insert(calc初めの選び(プレハブ));
                 self.届けていないファイルset.insert(ファイル);
             }
         }
