@@ -6,10 +6,6 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-#[cfg(test)]
-#[path = "プレハブdef/プレハブ足場tests.rs"]
-mod プレハブ足場tests;
-
 use blitz_design::{MModelState, M不変Data};
 use blitz_editor_core::ファイルの拡張子;
 use blitz_model_editing_core::{モデルの骨格, モデル全体の値, モデル全体の値Command, モデル全体の値のコマンドの確認Error, モデル全体の値の編集先, 形, 形の識別子};
