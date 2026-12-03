@@ -3,7 +3,9 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::形の識別子;
 
-use super::{コンポーネント, コンポーネントKind, 形のコンポーネント};
+use blitz_game_catalog::ゲームのコンポーネントの不変の識別子;
+
+use super::{ゲームのコンポーネント, コンポーネント, コンポーネントKind, 形のコンポーネント};
 
 /// コンポーネントListとは、Transform付きゲームオブジェクト1つが持つコンポーネントを、付けた順に並べたもののことである。同じ種類のコンポーネントを2つ以上持たない。既定の値は空である。
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -13,7 +15,7 @@ impl M不変Data for コンポーネントList {}
 impl MValueObject for コンポーネントList {}
 
 /// コンポーネントListの生成Errorとは、コンポーネントの並びからコンポーネントListを作れなかった理由のことである。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum コンポーネントListの生成Error {
     /// 同じ種類のコンポーネントを2つ以上持とうとした。
     #[error("同じ種類のコンポーネント({種類:?})を2つ以上持てない")]
@@ -47,8 +49,13 @@ impl コンポーネントList {
     }
 
     /// 名指した種類のコンポーネント。持っていなければ None を返す。
-    pub fn find(&self, 種類: コンポーネントKind) -> Option<&コンポーネント> {
-        self.0.iter().find(|コンポーネント| コンポーネント.種類() == 種類)
+    pub fn find(&self, 種類: &コンポーネントKind) -> Option<&コンポーネント> {
+        self.0.iter().find(|コンポーネント| コンポーネント.種類が同じか(種類))
+    }
+
+    /// 名指した識別子のゲームのコンポーネント。持っていなければ None を返す。
+    pub fn findゲームのコンポーネント(&self, 識別子: &ゲームのコンポーネントの不変の識別子) -> Option<&ゲームのコンポーネント> {
+        self.0.iter().filter_map(コンポーネント::findゲームのコンポーネント).find(|ゲームのコンポーネント| ゲームのコンポーネント.識別子() == 識別子)
     }
 
     /// 形のコンポーネント。画面が映す形を決めるときに使う。持っていなければ None を返す。
@@ -63,8 +70,9 @@ impl コンポーネントList {
 
     /// 末尾にコンポーネントを足した並び。同じ種類をすでに持っていれば断る。
     pub fn try_with足した(&self, コンポーネント: コンポーネント) -> Result<Self, コンポーネントListの生成Error> {
-        if self.find(コンポーネント.種類()).is_some() {
-            return Err(コンポーネントListの生成Error::同じ種類が重なる { 種類: コンポーネント.種類() });
+        let 種類 = コンポーネント.種類();
+        if self.find(&種類).is_some() {
+            return Err(コンポーネントListの生成Error::同じ種類が重なる { 種類 });
         }
         let mut 足した後 = self.0.clone();
         足した後.push(コンポーネント);
@@ -72,9 +80,17 @@ impl コンポーネントList {
     }
 
     /// 名指した種類のコンポーネントを外した並び。持っていなければ None を返す。
-    pub fn find種類を外したlist(&self, 種類: コンポーネントKind) -> Option<Self> {
+    pub fn find種類を外したlist(&self, 種類: &コンポーネントKind) -> Option<Self> {
         self.find(種類)?;
-        Some(Self(self.0.iter().filter(|コンポーネント| コンポーネント.種類() != 種類).cloned().collect()))
+        Some(Self(self.0.iter().filter(|コンポーネント| !コンポーネント.種類が同じか(種類)).cloned().collect()))
+    }
+
+    // 同じ識別子のゲームのコンポーネントを、並びの同じ位置で置き換えた並び。持っていなければ None を返す。
+    pub(crate) fn findゲームのコンポーネントを置き換えたlist(&self, 置き換える: ゲームのコンポーネント) -> Option<Self> {
+        let 位置 = self.0.iter().position(|コンポーネント| コンポーネント.findゲームのコンポーネント().is_some_and(|今| 今.識別子() == 置き換える.識別子()))?;
+        let mut 置き換えた後 = self.0.clone();
+        置き換えた後[位置] = コンポーネント::ゲーム(置き換える);
+        Some(Self(置き換えた後))
     }
 
     // 指す形を、渡した対応で置き換えた並び。部分木を複製するときに使う。

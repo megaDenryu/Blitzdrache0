@@ -6,7 +6,7 @@ use blitz_model_editing_core::{モデル全体の値のコマンドの確認Erro
 use crate::木のコマンドの確認Error;
 
 /// プレハブのコマンドの確認Errorとは、プレハブCommandを今のプレハブへ当てられない理由のことである。確認に落ちたコマンドはプレハブを変えない。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum プレハブのコマンドの確認Error {
     /// 木のコマンドの確認を通らなかった。
     #[error(transparent)]

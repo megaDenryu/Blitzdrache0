@@ -17,10 +17,11 @@ impl 木の編集先<'_> {
         Ok(self.into書き換え(組み立て))
     }
 
-    pub(super) fn checkコンポーネントを外す(&self, 識別子: ゲームオブジェクトの識別子, 種類: コンポーネントKind) -> Result<木の書き換え, 木のコマンドの確認Error> {
+    pub(super) fn checkコンポーネントを外す(&self, 識別子: ゲームオブジェクトの識別子, 種類: &コンポーネントKind) -> Result<木の書き換え, 木のコマンドの確認Error> {
         let (ノード, transform付き) = self.try_find_transform付きのノード(識別子)?;
-        let 外した後 = transform付き.コンポーネントlist().find種類を外したlist(種類).ok_or(木のコマンドの確認Error::コンポーネントが無い {
-            ゲームオブジェクト: 識別子, 種類
+        let 外した後 = transform付き.コンポーネントlist().find種類を外したlist(種類).ok_or_else(|| 木のコマンドの確認Error::コンポーネントが無い {
+            ゲームオブジェクト: 識別子,
+            種類: 種類.clone(),
         })?;
         let mut 組み立て = 木の書き換えの組み立て::default();
         組み立て.setノード(識別子, ノード.withゲームオブジェクト(ゲームオブジェクト::Transform付き(transform付き.withコンポーネントlist(外した後))));
