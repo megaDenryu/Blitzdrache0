@@ -4,19 +4,25 @@
 
 use std::collections::BTreeSet;
 
-use super::{try_calc子listに識別子を入れた, check深さ, 木の編集先};
+use super::{check深さ, try_calc子listに識別子を入れた, 木の編集先};
 use crate::木のコマンド::{木の書き換え, 木の書き換えの組み立て};
 use crate::木の形::木のノード;
 use crate::{ゲームオブジェクト, ゲームオブジェクトの識別子, 兄弟の中の添字, 新しいローカル変換Map, 木のコマンドの確認Error};
 
 impl 木の編集先<'_> {
     pub(super) fn check親を付け替える(
-        &self, 識別子: ゲームオブジェクトの識別子, 新しい親: ゲームオブジェクトの識別子, 位置: 兄弟の中の添字, 新しいローカル変換map: &新しいローカル変換Map
+        &self,
+        識別子: ゲームオブジェクトの識別子,
+        新しい親: ゲームオブジェクトの識別子,
+        位置: 兄弟の中の添字,
+        新しいローカル変換map: &新しいローカル変換Map,
     ) -> Result<木の書き換え, 木のコマンドの確認Error> {
         let (ノード, 前の親) = self.try_find根でないノードと親(識別子)?;
         let 新しい親のノード = self.try_findノード(新しい親)?;
         if self.木.calc部分木の識別子list(識別子).contains(&新しい親) {
-            return Err(木のコマンドの確認Error::閉路を作る付け替え { ゲームオブジェクト: 識別子, 新しい親 });
+            return Err(木のコマンドの確認Error::閉路を作る付け替え {
+                ゲームオブジェクト: 識別子, 新しい親
+            });
         }
         check深さ(self.木.calc深さ(新しい親).unwrap_or_default() + 1 + self.木.calc部分木の高さ(識別子))?;
         let 取り除く = |子list: &[ゲームオブジェクトの識別子]| -> Vec<ゲームオブジェクトの識別子> { 子list.iter().copied().filter(|子| *子 != 識別子).collect() };

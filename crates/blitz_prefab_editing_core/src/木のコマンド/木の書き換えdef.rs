@@ -80,8 +80,11 @@ impl 木の書き換えの組み立て {
         }
         let 消す候補: Vec<形の識別子> = 前に指していた形.difference(&後に指す形).copied().collect();
         if !消す候補.is_empty() {
-            let 差し替えないノードが指す形: BTreeSet<形の識別子> =
-                木.iterノード().filter(|(識別子, _)| !self.ノードの差し替えmap.contains_key(識別子)).flat_map(|(_, ノード)| ノード.ゲームオブジェクト().iter指す形()).collect();
+            let 差し替えないノードが指す形: BTreeSet<形の識別子> = 木
+                .iterノード()
+                .filter(|(識別子, _)| !self.ノードの差し替えmap.contains_key(識別子))
+                .flat_map(|(_, ノード)| ノード.ゲームオブジェクト().iter指す形())
+                .collect();
             形の出し入れlist.extend(消す候補.into_iter().filter(|形| !差し替えないノードが指す形.contains(形)).map(|形| 形の出し入れ::消す { 形 }));
         }
         木の書き換え {

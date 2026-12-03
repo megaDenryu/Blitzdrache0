@@ -5,7 +5,7 @@ use crate::{ゲームオブジェクト, ゲームオブジェクトの識別子
 
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 木のノード {
-    親: Option<ゲームオブジェクトの識別子>, // 根だけが None
+    親: Option<ゲームオブジェクトの識別子>,  // 根だけが None
     子list: Vec<ゲームオブジェクトの識別子>, // 兄弟の順
     ゲームオブジェクト: ゲームオブジェクト,
 }

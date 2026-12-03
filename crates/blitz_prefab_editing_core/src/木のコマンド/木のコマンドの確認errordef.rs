@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{形の識別子, 形をまたぐ不変条件の確認Error};
 
-use crate::{コンポーネントKind, ゲームオブジェクトの識別子};
+use crate::{ゲームオブジェクトの識別子, コンポーネントKind};
 
 /// 木のコマンドの確認Errorとは、木Commandを今のプレハブへ当てられない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]

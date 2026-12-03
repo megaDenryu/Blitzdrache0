@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 
 use blitz_editor_core::{塊の識別子の発行元, 識別子の付いた塊};
-use blitz_model_editing_core::{画像の区画の符号化結果, 形の識別子};
+use blitz_model_editing_core::{形の識別子, 画像の区画の符号化結果};
 
 use crate::{プレハブ, モデルの骨格の更新番号, 形の更新番号};
 
@@ -37,8 +37,21 @@ impl プレハブの符号化結果 {
     pub(crate) fn from読んだ塊(区画: 画像の区画の符号化結果, 形の塊map: BTreeMap<形の識別子, 識別子の付いた塊>, モデルの骨格の塊: 識別子の付いた塊, 発行元: 塊の識別子の発行元) -> Self {
         Self {
             区画,
-            形の塊map: 形の塊map.into_iter().map(|(形, 塊)| (形, 組んだ塊 { 更新番号: 形の更新番号::default(), 塊 })).collect(),
-            モデルの骨格の塊: Some(組んだ塊 { 更新番号: モデルの骨格の更新番号::default(), 塊: モデルの骨格の塊 }),
+            形の塊map: 形の塊map
+                .into_iter()
+                .map(|(形, 塊)| {
+                    (
+                        形,
+                        組んだ塊 {
+                            更新番号: 形の更新番号::default(), 塊
+                        },
+                    )
+                })
+                .collect(),
+            モデルの骨格の塊: Some(組んだ塊 {
+                更新番号: モデルの骨格の更新番号::default(),
+                塊: モデルの骨格の塊,
+            }),
             発行元,
         }
     }
@@ -58,7 +71,10 @@ impl プレハブの符号化結果 {
             Some(前) if 前.更新番号 == 骨格の更新番号 => 前.塊,
             Some(_) | None => 識別子の付いた塊::from識別子とバイト列(self.発行元.次の識別子を発行する(), プレハブ.モデル全体の値().モデルの骨格().to保存の形のバイト列()),
         };
-        self.モデルの骨格の塊 = Some(組んだ塊 { 更新番号: 骨格の更新番号, 塊: 骨格の塊.clone() });
+        self.モデルの骨格の塊 = Some(組んだ塊 {
+            更新番号: 骨格の更新番号,
+            塊: 骨格の塊.clone(),
+        });
         let 区画の塊list = self.区画.set今の名前付きの画像mapの塊(プレハブ.モデル全体の値().名前付きの画像map(), &mut self.発行元).cloned().collect();
         今のプレハブの塊 {
             形の塊list: self.形の塊map.iter().map(|(形, 組んだ)| (*形, 組んだ.塊.clone())).collect(),

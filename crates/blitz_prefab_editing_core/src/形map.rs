@@ -11,8 +11,8 @@ mod 形の更新番号def;
 #[path = "形map/形の項目def.rs"]
 mod 形の項目def;
 
-pub(crate) use 形mapdef::形の出し入れ;
 pub use 共有される形def::共有される形;
 pub use 形mapdef::形Map;
+pub(crate) use 形mapdef::形の出し入れ;
 pub use 形の更新番号def::形の更新番号;
 pub use 形の項目def::形の項目;

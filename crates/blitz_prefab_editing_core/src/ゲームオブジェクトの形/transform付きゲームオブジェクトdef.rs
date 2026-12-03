@@ -3,7 +3,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{コンポーネントList, ゲームオブジェクトの名前, ローカル変換};
+use crate::{ゲームオブジェクトの名前, コンポーネントList, ローカル変換};
 
 /// Transform付きゲームオブジェクトとは、名前・ローカル変換・コンポーネントの並びを持つゲームオブジェクトの中身のことである。形を持たないものは、子をまとめて動かす軸に使う。
 #[derive(Debug, Clone, PartialEq)]
@@ -19,7 +19,9 @@ impl MValueObject for Transform付きゲームオブジェクト {}
 impl Transform付きゲームオブジェクト {
     /// 名前とローカル変換とコンポーネントの並びから作る。
     pub fn from名前とローカル変換とコンポーネントlist(名前: ゲームオブジェクトの名前, ローカル変換: ローカル変換, コンポーネントlist: コンポーネントList) -> Self {
-        Self { 名前, ローカル変換, コンポーネントlist }
+        Self {
+            名前, ローカル変換, コンポーネントlist
+        }
     }
 
     /// 名前。

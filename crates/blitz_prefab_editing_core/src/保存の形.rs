@@ -22,7 +22,7 @@ mod 保存の形からの組み立て;
 
 pub use プレハブのreaderrordef::プレハブのreadError;
 pub use プレハブの値の確認errordef::プレハブの値の確認Error;
-pub use プレハブの符号化結果def::プレハブの符号化結果;
 use プレハブの容れ物の見出しdef::プレハブの容れ物の見出し;
+pub use プレハブの符号化結果def::プレハブの符号化結果;
 use プレハブの符号化結果def::今のプレハブの塊;
 use プレハブの頭素データdef::プレハブの頭素データ;

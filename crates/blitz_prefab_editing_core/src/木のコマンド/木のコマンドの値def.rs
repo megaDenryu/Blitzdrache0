@@ -7,7 +7,7 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::形の識別子;
 
-use crate::{コンポーネント, ゲームオブジェクトの名前, ローカル変換, 共有される形, 形の名前};
+use crate::{ゲームオブジェクトの名前, コンポーネント, ローカル変換, 共有される形, 形の名前};
 
 /// 兄弟の中の添字とは、親の子の列の中の位置(0から数える)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::塊の識別子の発行元の生成Error;
 use blitz_model_editing_core::{モデルのreadError, モデルの値の確認Error, 利用者が付ける名前の生成Error, 形の識別子, 形をまたぐ不変条件の確認Error};
 
-use crate::{アセットの識別子の生成Error, コンポーネントListの生成Error, ゲームオブジェクトの木の生成Error, ゲームオブジェクトの識別子};
+use crate::{アセットの識別子の生成Error, ゲームオブジェクトの木の生成Error, ゲームオブジェクトの識別子, コンポーネントListの生成Error};
 
 /// プレハブの値の確認Errorとは、保存の内容から読んだ値が、プレハブの値として使えない理由のことである。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]

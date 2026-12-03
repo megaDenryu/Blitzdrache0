@@ -5,8 +5,8 @@
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use blitz_model_editing_core::形の識別子;
 
-use super::{コンポーネントの指定, 新しいゲームオブジェクトの中身, 兄弟の中の添字, 新しいローカル変換Map};
-use crate::{コンポーネントKind, ゲームオブジェクトの名前, ゲームオブジェクトの識別子, ローカル変換, 形の名前};
+use super::{コンポーネントの指定, 兄弟の中の添字, 新しいゲームオブジェクトの中身, 新しいローカル変換Map};
+use crate::{ゲームオブジェクトの名前, ゲームオブジェクトの識別子, コンポーネントKind, ローカル変換, 形の名前};
 
 /// 木Commandとは、ゲームオブジェクトの木と形Mapを変える1回の操作のことである。形を指すゲームオブジェクトが無くなる操作(部分木を消す・形のコンポーネントを外す)は、同じコマンドの中で形Mapからその形を消し、取り消すと戻す。
 #[derive(Debug, Clone, PartialEq)]
