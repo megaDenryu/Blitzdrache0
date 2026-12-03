@@ -56,7 +56,7 @@ impl ゲームのコンポーネント {
     }
 
     // 名指した欄の値を外した値。その欄の値を持っていなければ None を返す。
-    pub(crate) fn find欄の値を外した(&self, 欄: &欄の名前) -> Option<Self> {
+    pub(crate) fn with欄の値を外した(&self, 欄: &欄の名前) -> Option<Self> {
         self.欄の値map.get(欄)?;
         let mut 外した後 = self.欄の値map.clone();
         外した後.remove(欄);
