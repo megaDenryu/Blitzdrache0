@@ -1,0 +1,38 @@
+//! 選択肢の欄の記述: 選択肢の欄の、既定値と選べる名前の列。選べる名前は重ならず、既定値は選べる名前のどれかである。
+
+use std::collections::BTreeSet;
+
+use crate::{選択肢の名前, 選択肢の欄の記述の生成Error};
+
+/// 選択肢の欄の記述とは、選択肢の欄1つの既定値と、選べる名前を宣言した順に並べた列の組のことである。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct 選択肢の欄の記述 {
+    既定値: 選択肢の名前,
+    選べる名前List: Vec<選択肢の名前>,
+}
+
+impl 選択肢の欄の記述 {
+    /// 既定値と選べる名前の列から作る。選べる名前が重なるか、既定値が選べる名前に無ければ拒む。選べる名前が空なら、既定値が無いとして拒む。
+    pub fn try_from既定値と選べる名前List(既定値: 選択肢の名前, 選べる名前List: Vec<選択肢の名前>) -> Result<Self, 選択肢の欄の記述の生成Error> {
+        let mut 見た名前Set = BTreeSet::new();
+        for 名前 in &選べる名前List {
+            if !見た名前Set.insert(名前) {
+                return Err(選択肢の欄の記述の生成Error::選べる名前が重なる(名前.clone()));
+            }
+        }
+        if !見た名前Set.contains(&既定値) {
+            return Err(選択肢の欄の記述の生成Error::既定値が選べる名前に無い(既定値));
+        }
+        Ok(Self { 既定値, 選べる名前List })
+    }
+
+    /// 既定値。
+    pub fn 既定値(&self) -> &選択肢の名前 {
+        &self.既定値
+    }
+
+    /// 選べる名前を、宣言した順に並べた列。
+    pub fn 選べる名前List(&self) -> &[選択肢の名前] {
+        &self.選べる名前List
+    }
+}

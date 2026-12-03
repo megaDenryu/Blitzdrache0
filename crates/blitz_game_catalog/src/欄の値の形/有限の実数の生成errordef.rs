@@ -1,0 +1,29 @@
+//! 有限の実数の生成Error: コンポーネントの欄の長さかコンポーネントの欄の角度にする数が、非数か無限であること。
+
+use std::fmt;
+
+/// 有限の実数の生成Errorとは、コンポーネントの欄の長さかコンポーネントの欄の角度にする数が、非数か無限であることである。
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct 有限の実数の生成Error {
+    有限でない実数: f64,
+}
+
+impl 有限の実数の生成Error {
+    // 拒んだ数から作る。
+    pub(crate) fn from有限でない実数(有限でない実数: f64) -> Self {
+        Self { 有限でない実数 }
+    }
+
+    /// 拒んだ数。
+    pub fn 有限でない実数(&self) -> f64 {
+        self.有限でない実数
+    }
+}
+
+impl fmt::Display for 有限の実数の生成Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "欄の数 {} が有限でない", self.有限でない実数)
+    }
+}
+
+impl std::error::Error for 有限の実数の生成Error {}

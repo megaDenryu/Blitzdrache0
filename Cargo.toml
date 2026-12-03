@@ -38,6 +38,8 @@ members = [
     "crates/blitz_scene_conversion",
     "crates/blitz_world_execution",
     "crates/blitz_running_world",
+    "crates/blitz_component_behavior",
+    "crates/blitz_game_catalog",
     "crates/blitz_game_rules",
     "crates/blitz_engine_shared",
     "crates/blitz_game_rules_dll",
