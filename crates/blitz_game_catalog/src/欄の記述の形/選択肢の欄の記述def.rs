@@ -44,4 +44,9 @@ impl 選択肢の欄の記述 {
     pub fn 選べる名前list(&self) -> &[選択肢の名前] {
         &self.選べる名前list
     }
+
+    /// 名前が、選べる名前のどれかか。
+    pub fn 選べる名前にあるか(&self, 名前: &選択肢の名前) -> bool {
+        self.選べる名前list.contains(名前)
+    }
 }
