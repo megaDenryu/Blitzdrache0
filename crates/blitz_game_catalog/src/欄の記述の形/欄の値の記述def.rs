@@ -80,9 +80,9 @@ impl 欄の値の記述 {
     pub fn try_with下限(self, 下限: 範囲の端の数) -> Result<Self, 欄の値の記述の置き換えError> {
         let 種類 = self.種類();
         match self {
-            Self::長さ(記述) => 記述.try_with下限(下限.try_toコンポーネントの欄の長さ()?).map(Self::長さ),
-            Self::角度(記述) => 記述.try_with下限(下限.try_toコンポーネントの欄の角度()?).map(Self::角度),
-            Self::番号(記述) => 記述.try_with下限(下限.try_toコンポーネントの欄の番号()?).map(Self::番号),
+            Self::長さ(記述) => 記述.try_with下限(下限.try_intoコンポーネントの欄の長さ()?).map(Self::長さ),
+            Self::角度(記述) => 記述.try_with下限(下限.try_intoコンポーネントの欄の角度()?).map(Self::角度),
+            Self::番号(記述) => 記述.try_with下限(下限.try_intoコンポーネントの欄の番号()?).map(Self::番号),
             Self::選択肢(_) | Self::文(_) => Err(欄の値の記述の置き換えError::範囲を持たない種類(種類)),
         }
     }
@@ -91,9 +91,9 @@ impl 欄の値の記述 {
     pub fn try_with上限(self, 上限: 範囲の端の数) -> Result<Self, 欄の値の記述の置き換えError> {
         let 種類 = self.種類();
         match self {
-            Self::長さ(記述) => 記述.try_with上限(上限.try_toコンポーネントの欄の長さ()?).map(Self::長さ),
-            Self::角度(記述) => 記述.try_with上限(上限.try_toコンポーネントの欄の角度()?).map(Self::角度),
-            Self::番号(記述) => 記述.try_with上限(上限.try_toコンポーネントの欄の番号()?).map(Self::番号),
+            Self::長さ(記述) => 記述.try_with上限(上限.try_intoコンポーネントの欄の長さ()?).map(Self::長さ),
+            Self::角度(記述) => 記述.try_with上限(上限.try_intoコンポーネントの欄の角度()?).map(Self::角度),
+            Self::番号(記述) => 記述.try_with上限(上限.try_intoコンポーネントの欄の番号()?).map(Self::番号),
             Self::選択肢(_) | Self::文(_) => Err(欄の値の記述の置き換えError::範囲を持たない種類(種類)),
         }
     }

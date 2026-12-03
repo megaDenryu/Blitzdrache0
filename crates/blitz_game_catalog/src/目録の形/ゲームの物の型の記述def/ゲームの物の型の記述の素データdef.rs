@@ -5,7 +5,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::ゲームの物の型の記述;
-use crate::{ゲームの物の型の不変の識別子, ゲームの物の型の欄, 型の名前, 目録の記述の生成Error};
+use crate::{ゲームの物の型の不変の識別子, ゲームの物の型の欄, 型の名前, 型とコンポーネントの記述の生成Error};
 
 // ゲームの物の型の記述の素データとは、目録のファイルに書く、ゲームの物の型1つの不変の識別子と名前と欄の列の形のことである。
 #[derive(Serialize, Deserialize)]
@@ -27,7 +27,7 @@ impl ゲームの物の型の記述の素データ {
     }
 
     // ファイルから読んだ形を、ゲームの物の型の記述の作り方を通してゲームの物の型の記述にする。
-    pub(crate) fn try_into記述(self) -> Result<ゲームの物の型の記述, 目録の記述の生成Error> {
+    pub(crate) fn try_into記述(self) -> Result<ゲームの物の型の記述, 型とコンポーネントの記述の生成Error> {
         let Self { 識別子, 名前, 欄list } = self;
         ゲームの物の型の記述::try_from識別子と名前と欄list(識別子, 名前, 欄list)
     }

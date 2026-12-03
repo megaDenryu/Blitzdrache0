@@ -19,17 +19,17 @@ impl MValueObject for 範囲の端の数 {}
 
 impl 範囲の端の数 {
     // 長さの欄の範囲の端として読む。単位はメートル。
-    pub(crate) fn try_toコンポーネントの欄の長さ(self) -> Result<コンポーネントの欄の長さ, 欄の値の記述の置き換えError> {
-        コンポーネントの欄の長さ::try_fromメートル(self.to実数()).map_err(欄の値の記述の置き換えError::範囲の端が有限でない)
+    pub(crate) fn try_intoコンポーネントの欄の長さ(self) -> Result<コンポーネントの欄の長さ, 欄の値の記述の置き換えError> {
+        コンポーネントの欄の長さ::try_fromメートル(self.into実数()).map_err(欄の値の記述の置き換えError::範囲の端が有限でない)
     }
 
     // 角度の欄の範囲の端として読む。単位はラジアン。
-    pub(crate) fn try_toコンポーネントの欄の角度(self) -> Result<コンポーネントの欄の角度, 欄の値の記述の置き換えError> {
-        コンポーネントの欄の角度::try_fromラジアン(self.to実数()).map_err(欄の値の記述の置き換えError::範囲の端が有限でない)
+    pub(crate) fn try_intoコンポーネントの欄の角度(self) -> Result<コンポーネントの欄の角度, 欄の値の記述の置き換えError> {
+        コンポーネントの欄の角度::try_fromラジアン(self.into実数()).map_err(欄の値の記述の置き換えError::範囲の端が有限でない)
     }
 
     // 番号の欄の範囲の端として読む。0以上の整数だけを受ける。
-    pub(crate) fn try_toコンポーネントの欄の番号(self) -> Result<コンポーネントの欄の番号, 欄の値の記述の置き換えError> {
+    pub(crate) fn try_intoコンポーネントの欄の番号(self) -> Result<コンポーネントの欄の番号, 欄の値の記述の置き換えError> {
         match self {
             Self::整数(整数) => u32::try_from(整数).map(コンポーネントの欄の番号::from番号).map_err(|_| 欄の値の記述の置き換えError::番号の範囲の端が負である(整数)),
             Self::実数(実数) => Err(欄の値の記述の置き換えError::番号の範囲の端が整数でない(実数)),
@@ -37,7 +37,7 @@ impl 範囲の端の数 {
     }
 
     // 書いた数を倍精度の数として読む。
-    fn to実数(self) -> f64 {
+    fn into実数(self) -> f64 {
         match self {
             Self::整数(整数) => f64::from(整数),
             Self::実数(実数) => 実数,

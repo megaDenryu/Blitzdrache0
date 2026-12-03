@@ -5,7 +5,7 @@ use std::fmt;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::目録のファイルのJSONのparseError;
-use crate::{欄の値の記述の置き換えError, 目録の生成Error, 目録の記述の生成Error, 選択肢の欄の記述の生成Error};
+use crate::{欄の値の記述の置き換えError, 目録の生成Error, 型とコンポーネントの記述の生成Error, 選択肢の欄の記述の生成Error};
 
 /// 目録のファイルの壊れ方とは、目録のファイルを目録として読めない理由のうち、形式のバージョンが合わないこと以外のもののことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -17,7 +17,7 @@ pub enum 目録のファイルの壊れ方 {
     /// 選択肢の欄の選べる名前が重なるか、既定値が選べる名前に無い。
     選択肢の欄の記述が合わない(選択肢の欄の記述の生成Error),
     /// 1つの記述の中で、欄の名前と旧名が重なる。
-    記述が合わない(目録の記述の生成Error),
+    記述が合わない(型とコンポーネントの記述の生成Error),
     /// 不変の識別子が重なるか、欄が目録に無い相手を求める。
     目録が合わない(目録の生成Error),
 }
@@ -43,8 +43,8 @@ impl From<選択肢の欄の記述の生成Error> for 目録のファイルの�
     }
 }
 
-impl From<目録の記述の生成Error> for 目録のファイルの壊れ方 {
-    fn from(理由: 目録の記述の生成Error) -> Self {
+impl From<型とコンポーネントの記述の生成Error> for 目録のファイルの壊れ方 {
+    fn from(理由: 型とコンポーネントの記述の生成Error) -> Self {
         Self::記述が合わない(理由)
     }
 }
