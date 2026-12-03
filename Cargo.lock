@@ -878,9 +878,23 @@ dependencies = [
  "blitz_engine",
  "blitz_math",
  "blitz_model_editing_core",
+ "blitz_prefab_editing_core",
  "blitz_render",
  "blitz_scene_conversion",
  "sengen_egui",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_prefab_editing_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_math",
+ "blitz_model_editing_core",
+ "serde",
+ "serde_json",
  "thiserror 2.0.19",
 ]
 
