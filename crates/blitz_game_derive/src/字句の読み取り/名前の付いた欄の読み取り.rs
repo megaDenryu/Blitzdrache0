@@ -1,9 +1,9 @@
-//! 名前の付いた欄の読み取り: derive の入力が、型引数を持たず、名前の付いた欄を持つ struct であることを確かめ、その欄の列を返す工程。ゲームのコンポーネントとゲームの物の型の derive が使う。
+//! 名前の付いた欄の読み取り: derive の入力が、型引数を持たず、名前の付いた欄を持つ struct であるかを見て、そうでなければ断り、その欄の列を返す工程。ゲームのコンポーネントとゲームの物の型の derive が使う。
 //! 型引数を持つ型を断るのは、目録の宣言が型1つにつき1つであり、型引数ごとに別の型の宣言を書けないためである。
 
 use syn::{Data, DeriveInput, Field, Fields};
 
-// 型引数と where を持たないことを確かめる。持てば型引数を指すコンパイルの誤りにする。
+// 型引数と where を持たないかを見る。持てば型引数を指すコンパイルの誤りにする。
 pub(crate) fn check型引数を持たない(入力: &DeriveInput, deriveの名前: &str) -> syn::Result<()> {
     if 入力.generics.params.is_empty() && 入力.generics.where_clause.is_none() {
         return Ok(());
