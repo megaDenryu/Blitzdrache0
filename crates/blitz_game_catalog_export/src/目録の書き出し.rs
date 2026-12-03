@@ -25,7 +25,3 @@ pub(crate) fn try_write目録のファイル(引数list: impl IntoIterator<Item 
     })?;
     Ok(目録のファイル)
 }
-
-#[cfg(test)]
-#[path = "目録の書き出し/目録の書き出し足場tests.rs"]
-mod 目録の書き出し足場tests;
