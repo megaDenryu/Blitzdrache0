@@ -21,7 +21,7 @@ mod 結び方の属性def;
 pub(crate) use 不変の識別子の属性::try_parse不変の識別子の属性;
 pub(crate) use 名前の付いた欄の読み取り::{check型引数を持たない, try_名前の付いた欄list};
 pub(crate) use 型のパスの読み取り::{try_find型の引数, 括弧を外した型};
-pub(crate) use 旧名の属性::try_parse旧名list;
+pub(crate) use 旧名の属性::try_parse旧名の属性list;
 pub(crate) use 欄の名前の重なりの確認::check欄の名前が重ならない;
 pub(crate) use 範囲の属性def::範囲の属性;
 pub(crate) use 結び方の属性def::{check結び方が無い, 結び方の属性};

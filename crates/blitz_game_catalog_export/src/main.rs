@@ -14,7 +14,7 @@ mod 目録の書き出し;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    match 目録の書き出し::try_引数のプロジェクトフォルダーへ目録を書き出す(std::env::args_os().skip(1)) {
+    match 目録の書き出し::try_write目録のファイル(std::env::args_os().skip(1)) {
         Ok(書いたファイル) => {
             println!("目録を書き出した: {書いたファイル}");
             ExitCode::SUCCESS

@@ -7,7 +7,7 @@ use syn::ext::IdentExt;
 use syn::spanned::Spanned;
 use syn::{Field, LitStr, Type};
 
-use crate::字句の読み取り::{try_parse旧名list, 範囲の属性};
+use crate::字句の読み取り::{try_parse旧名の属性list, 範囲の属性};
 
 // コンポーネントの欄の字句とは、ゲームのコンポーネントの欄1つの、名前と型と旧名と範囲の字句の組のことである。
 pub(crate) struct コンポーネントの欄の字句 {
@@ -26,7 +26,7 @@ impl コンポーネントの欄の字句 {
         Ok(Self {
             名前: LitStr::new(&名前.unraw().to_string(), 名前.span()),
             型: 欄.ty.clone(),
-            旧名list: try_parse旧名list(&欄.attrs)?,
+            旧名list: try_parse旧名の属性list(&欄.attrs)?,
             範囲: 範囲の属性::try_parse欄の属性list(&欄.attrs)?,
         })
     }

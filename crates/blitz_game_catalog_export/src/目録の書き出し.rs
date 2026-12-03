@@ -9,7 +9,7 @@ use blitz_game_catalog::目録のファイルのパス;
 use crate::目録のwriteerrordef::目録のwriteError;
 
 // 起動引数のプロジェクトフォルダーへ目録を書き出す。引数がプロジェクトフォルダーの1つでないか、フォルダーが無いか、目録を作れないか、書けなければ断る。
-pub(crate) fn try_引数のプロジェクトフォルダーへ目録を書き出す(引数list: impl IntoIterator<Item = OsString>) -> Result<絶対ファイルパス, 目録のwriteError> {
+pub(crate) fn try_write目録のファイル(引数list: impl IntoIterator<Item = OsString>) -> Result<絶対ファイルパス, 目録のwriteError> {
     let mut 引数list = 引数list.into_iter();
     let (Some(プロジェクトフォルダーの引数), None) = (引数list.next(), 引数list.next()) else {
         return Err(目録のwriteError::引数が合わない);

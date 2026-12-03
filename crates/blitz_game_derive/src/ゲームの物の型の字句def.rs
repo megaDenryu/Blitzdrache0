@@ -1,6 +1,6 @@
 //! ゲームの物の型の字句: ゲームの物の型の derive が struct から読んだ、型の名前と不変の識別子と欄の列。読むときに書き誤りを断り、展開する実装のトークン列を書く。
 //! 書く実装は2つである。振る舞いのクレートの `ゲームの物の型の基本的な振る舞い`(配布するゲームにも入る)と、展開先の feature editor のときだけの目録のクレートの `目録に載せる型` である。
-//! 目録の側の実装は、欄の型が derive の見分けた種類の型と同じであることも確かめる。名前だけで見分けた型が、振る舞いのクレートのハンドルや `Option` と別の型であれば、そこでコンパイルの誤りになる。
+//! 目録の側の実装には、欄の型を derive の見分けた種類の型と比べる文も書く。名前だけで見分けた型が、振る舞いのクレートのハンドルや `Option` と別の型であれば、そこでコンパイルの誤りになる。
 
 #[path = "ゲームの物の型の字句def/ゲームの物の型の欄の字句def.rs"]
 mod ゲームの物の型の欄の字句def;
@@ -37,17 +37,17 @@ impl ゲームの物の型の字句 {
     pub(crate) fn toトークン列(&self) -> TokenStream {
         let Self { 型, 不変の識別子, 欄list } = self;
         let 名前 = LitStr::new(&型.unraw().to_string(), 型.span());
-        let 欄の型の確かめlist = 欄list.iter().map(ゲームの物の型の欄の字句::to欄の型の確かめ);
+        let 欄の型を比べる文list = 欄list.iter().map(ゲームの物の型の欄の字句::to欄の型を見分けた型と比べる文);
         let 欄の宣言list = 欄list.iter().map(ゲームの物の型の欄の字句::to欄の宣言);
         quote! {
             impl ::blitz_component_behavior::ゲームの物の型の基本的な振る舞い for #型 {
-                const 不変の識別子: ::blitz_component_behavior::ゲームの物の型の不変の識別子 = ::blitz_component_behavior::ゲームの物の型の不変の識別子::from文字列(#不変の識別子);
+                const 不変の識別子: ::blitz_component_behavior::コードに書いたゲームの物の型の識別子 = ::blitz_component_behavior::コードに書いたゲームの物の型の識別子::from文字列(#不変の識別子);
             }
 
             #[cfg(feature = "editor")]
             impl ::blitz_game_catalog::目録に載せる型 for #型 {
                 fn 目録に載せる型の宣言() -> ::blitz_game_catalog::目録に載せる型の宣言 {
-                    #(#欄の型の確かめlist)*
+                    #(#欄の型を比べる文list)*
                     ::blitz_game_catalog::目録に載せる型の宣言::ゲームの物の型(
                         ::blitz_game_catalog::ゲームの物の型の宣言::from不変の識別子(#不変の識別子).with名前(#名前) #(.with欄(#欄の宣言list))*
                     )

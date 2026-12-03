@@ -7,7 +7,7 @@ use syn::spanned::Spanned;
 use syn::{Field, Ident, LitStr};
 
 use super::欄が受け取るものの字句def::欄が受け取るものの字句;
-use crate::字句の読み取り::try_parse旧名list;
+use crate::字句の読み取り::try_parse旧名の属性list;
 
 // ゲームの物の型の欄の字句とは、ゲームの物の型の欄1つの、名前と旧名と受け取るものの字句の組のことである。
 pub(crate) struct ゲームの物の型の欄の字句 {
@@ -26,7 +26,7 @@ impl ゲームの物の型の欄の字句 {
         Ok(Self {
             名前: 名前.clone(),
             名前の文字列: LitStr::new(&名前.unraw().to_string(), 名前.span()),
-            旧名list: try_parse旧名list(&欄.attrs)?,
+            旧名list: try_parse旧名の属性list(&欄.attrs)?,
             受け取るもの: 欄が受け取るものの字句::try_from欄の型と属性(&欄.ty, &欄.attrs)?,
         })
     }
@@ -36,8 +36,8 @@ impl ゲームの物の型の欄の字句 {
         std::iter::once(self.名前の文字列.clone()).chain(self.旧名list.iter().cloned())
     }
 
-    // 欄の型が、見分けた種類の型と同じであることを、コンパイラに確かめさせる文。
-    pub(super) fn to欄の型の確かめ(&self) -> TokenStream {
+    // 欄の型を、見分けた種類の型とコンパイラに比べさせる文。違う型なら、展開した実装がコンパイルの誤りになる。
+    pub(super) fn to欄の型を見分けた型と比べる文(&self) -> TokenStream {
         let 名前 = &self.名前;
         let 見分けた型 = self.受け取るもの.to見分けた型();
         quote!(let _: fn(&Self) -> &#見分けた型 = |値| &値.#名前;)
