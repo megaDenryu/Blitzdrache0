@@ -1,0 +1,101 @@
+// 三次の正方行列: 変換の線形の部分を、列(x・y・z の軸の像)で持つ行列。極分解で回転の部分を取り出すためだけに使う、近似したローカル変換の中の計算の値である。
+// 列は、変換で原点と3つの軸の先の点を写した位置の差から作る。`blitz_math` の変換の行列の中身を読まずに済ませるためである。
+
+use blitz_math::{ローカル, 位置, 変換, メートル};
+
+// 極分解の繰り返しの上限と、止める差。回転と大きさの比が1万倍ほどまでの行列は、20回ほどで単精度の丸めの幅に収まる。
+const 繰り返しの上限: usize = 64;
+const 止める差: f32 = 1.0e-7;
+// 行列式がこれ以下なら、線形の部分が潰れているとみなす。
+const 潰れた行列式: f32 = 1.0e-12;
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct 三成分([f32; 3]);
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct 三次の正方行列 {
+    列list: [三成分; 3],
+}
+
+impl 三成分 {
+    pub(super) fn calc内積(&self, 相手: 三成分) -> f32 {
+        self.0.iter().zip(相手.0).map(|(a, b)| a * b).sum()
+    }
+
+    // 長さを1にした成分。長さが0に近ければ None を返す。
+    pub(super) fn calc長さを1にした成分(&self) -> Option<[f32; 3]> {
+        let 長さ = self.calc内積(*self).sqrt();
+        (長さ > 潰れた行列式).then(|| self.0.map(|成分| 成分 / 長さ))
+    }
+
+    fn calc外積(&self, 相手: 三成分) -> 三成分 {
+        let [ax, ay, az] = self.0;
+        let [bx, by, bz] = 相手.0;
+        三成分([ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx])
+    }
+
+    fn calc倍(&self, 倍率: f32) -> 三成分 {
+        三成分(self.0.map(|成分| 成分 * 倍率))
+    }
+
+    fn calc和(&self, 相手: 三成分) -> 三成分 {
+        三成分([0, 1, 2].map(|軸| self.0[軸] + 相手.0[軸]))
+    }
+
+    fn calc差の最大(&self, 相手: 三成分) -> f32 {
+        [0, 1, 2].map(|軸| (self.0[軸] - 相手.0[軸]).abs()).into_iter().fold(0.0, f32::max)
+    }
+}
+
+impl 三次の正方行列 {
+    // 変換が原点を写した位置と、線形の部分の行列。
+    pub(super) fn from変換の位置と線形の部分(変換: &変換<ローカル, ローカル>) -> (位置<ローカル>, Self) {
+        let 原点 = 変換.適用する(位置::zero());
+        let 原点の成分 = 成分(原点);
+        let 軸の先 = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]].map(|[x, y, z]| 成分(変換.適用する(位置::new(メートル::new(x), メートル::new(y), メートル::new(z)))));
+        let 列list = 軸の先.map(|先| 先.calc和(原点の成分.calc倍(-1.0)));
+        (原点, Self { 列list })
+    }
+
+    pub(super) fn 列(&self, 軸: usize) -> 三成分 {
+        self.列list[軸]
+    }
+
+    // 極分解の回転の部分。行列とその逆の転置の平均を繰り返し取る(ニュートン法)。行列式が正でなければ None を返す。
+    pub(super) fn calc極分解の回転(&self) -> Option<Self> {
+        let mut 回転 = *self;
+        for _ in 0..繰り返しの上限 {
+            let 逆の転置 = 回転.calc逆の転置()?;
+            let 次 = Self {
+                列list: [0, 1, 2].map(|軸| 回転.列list[軸].calc和(逆の転置.列list[軸]).calc倍(0.5)),
+            };
+            let 差 = [0, 1, 2].map(|軸| 次.列list[軸].calc差の最大(回転.列list[軸])).into_iter().fold(0.0, f32::max);
+            回転 = 次;
+            if 差 <= 止める差 {
+                break;
+            }
+        }
+        Some(回転)
+    }
+
+    // 回転の列に大きさを掛けた列が、この行列の列と許容差の中で一致するか。許容差は列の長さとの比であり、1より短い列では差そのものと比べる。
+    pub(super) fn ずれが許容差以下か(&self, 回転: &Self, 大きさ: [f32; 3], 許容差: f32) -> bool {
+        (0..3).all(|軸| {
+            let 列 = self.列list[軸];
+            回転.列list[軸].calc倍(大きさ[軸]).calc差の最大(列) <= 許容差 * 列.calc内積(列).sqrt().max(1.0)
+        })
+    }
+
+    // 逆行列の転置。列 a・b・c の逆の転置の列は、b×c・c×a・a×b を行列式で割ったものである。行列式が正でなければ None を返す。
+    fn calc逆の転置(&self) -> Option<Self> {
+        let [a, b, c] = self.列list;
+        let 行列式 = a.calc内積(b.calc外積(c));
+        (行列式 > 潰れた行列式).then(|| Self {
+            列list: [b.calc外積(c), c.calc外積(a), a.calc外積(b)].map(|列| 列.calc倍(1.0 / 行列式)),
+        })
+    }
+}
+
+fn 成分(位置: 位置<ローカル>) -> 三成分 {
+    三成分([位置.x().値(), 位置.y().値(), 位置.z().値()])
+}
