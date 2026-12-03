@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use crate::{欄の名前, 型とコンポーネントの記述の生成Error};
+use crate::{型とコンポーネントの記述の生成Error, 欄の名前};
 
 // 名前の列に同じ名前が2つあれば、2つ目に出てきた名前で拒む。
 pub(super) fn check欄の名前が重ならない<'a>(名前list: impl Iterator<Item = &'a 欄の名前>) -> Result<(), 型とコンポーネントの記述の生成Error> {

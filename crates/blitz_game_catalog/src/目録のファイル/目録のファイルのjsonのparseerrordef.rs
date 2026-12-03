@@ -8,8 +8,8 @@ use blitz_design::{MValueObject, M不変Data};
 /// 目録のファイルのJSONのparseErrorとは、目録のファイルの中身を JSON の目録のファイルの形として読めなかった、行と列と理由の文の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 目録のファイルのJSONのparseError {
-    行: usize, // 1から数える。serde_json が位置を持たないときは0
-    列: usize, // 1から数える。serde_json が位置を持たないときは0
+    行: usize,    // 1から数える。serde_json が位置を持たないときは0
+    列: usize,    // 1から数える。serde_json が位置を持たないときは0
     説明: String, // serde_json が書いた理由の文。行と列を含む
 }
 

@@ -5,7 +5,7 @@ use std::fmt;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::目録のファイルのJSONのparseError;
-use crate::{欄の値の記述の置き換えError, 目録の生成Error, 型とコンポーネントの記述の生成Error, 選択肢の欄の記述の生成Error};
+use crate::{型とコンポーネントの記述の生成Error, 欄の値の記述の置き換えError, 目録の生成Error, 選択肢の欄の記述の生成Error};
 
 /// 目録のファイルの壊れ方とは、目録のファイルを目録として読めない理由のうち、形式のバージョンが合わないこと以外のもののことである。
 #[derive(Debug, Clone, PartialEq)]

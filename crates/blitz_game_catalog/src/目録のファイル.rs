@@ -6,10 +6,10 @@
 mod 目録のファイルのjsonのparseerrordef;
 #[path = "目録のファイル/目録のファイルのparseerrordef.rs"]
 mod 目録のファイルのparseerrordef;
-#[path = "目録のファイル/目録のファイルの壊れ方def.rs"]
-mod 目録のファイルの壊れ方def;
 #[path = "目録のファイル/目録のファイルのパスの宣言.rs"]
 mod 目録のファイルのパスの宣言;
+#[path = "目録のファイル/目録のファイルの壊れ方def.rs"]
+mod 目録のファイルの壊れ方def;
 #[path = "目録のファイル/目録の形式のバージョンdef.rs"]
 mod 目録の形式のバージョンdef;
 
