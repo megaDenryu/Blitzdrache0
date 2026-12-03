@@ -47,11 +47,6 @@ impl モデル全体の値の置き換え {
         }
     }
 
-    // 3つの部品のどれも置き換えないか。層の積み重ねだけを書き換える操作かどうかを見分けるときに使う。
-    pub(crate) fn 何も置き換えないか(&self) -> bool {
-        self.モデルの骨格.is_none() && self.名前付きの画像map.is_none() && self.材質map.is_none()
-    }
-
     // 名前付きの画像Mapの置き換え。置き換えなければ None を返す。取り消しの材料が持つ前の名前付きの画像Mapから、消した画像を探すときに使う。
     pub(crate) fn 名前付きの画像map(&self) -> Option<&名前付きの画像Map> {
         self.名前付きの画像map.as_ref()

@@ -5,7 +5,7 @@ use std::collections::{BTreeSet, HashMap};
 
 use super::操作の層の編集に使う参照def::操作の層の編集に使う参照;
 use crate::uvの投影::calc6方向へ投影したuvlist;
-use crate::{UVのコマンドの確認Error, UVの層, UVの移動量, モデルのUVCommand, モデルの書き換え, 層の状態, 操作の層の中身, 面の角のUV, 面の角の識別子};
+use crate::{UVのコマンドの確認Error, UVの層, UVの移動量, モデルのUVCommand, 形の書き換え, 層の状態, 操作の層の中身, 面の角のUV, 面の角の識別子};
 
 /// 書き込み先のUVの層とは、確認を通った UV の層と、その層の今の UV を持つ値のことである。
 #[derive(Debug)]
@@ -40,7 +40,7 @@ impl<'a> 書き込み先のUVの層<'a> {
 
 impl 書き込み先のUVの層<'_> {
     // UV のコマンドを選択肢ごとの確認へ振り分ける。
-    pub(super) fn checkコマンド(&self, コマンド: &モデルのUVCommand) -> Result<モデルの書き換え, UVのコマンドの確認Error> {
+    pub(super) fn checkコマンド(&self, コマンド: &モデルのUVCommand) -> Result<形の書き換え, UVのコマンドの確認Error> {
         match コマンド {
             モデルのUVCommand::UVを投影する { .. } => self.check_uvを投影する(),
             モデルのUVCommand::UVを動かす { 面の角set, 移動量, .. } => self.check_uvを動かす(面の角set, *移動量),
@@ -49,7 +49,7 @@ impl 書き込み先のUVの層<'_> {
 
     // 新しい UV の列で控えを取り直した UV の層へ、操作の層を置き換える書き換えを作る。UV の列が今と同じなら、控えを取り直さない。
     // 前提: UV の列の長さが、今の結果の面の角の数に等しい。
-    fn to控えを取り直した書き換え(&self, uvlist: Vec<面の角のUV>) -> モデルの書き換え {
+    fn to控えを取り直した書き換え(&self, uvlist: Vec<面の角のUV>) -> 形の書き換え {
         let uvの層 = if uvlist == self.今のuvlist {
             self.uvの層.clone()
         } else {
@@ -59,14 +59,14 @@ impl 書き込み先のUVの層<'_> {
     }
 
     // 今の結果のメッシュにある全部の面の角へ 6 方向から UV を投影し直し、その結果で控えを取り直した UV の層への置き換えを作る。今の UV は引き継がない。
-    fn check_uvを投影する(&self) -> Result<モデルの書き換え, UVのコマンドの確認Error> {
+    fn check_uvを投影する(&self) -> Result<形の書き換え, UVのコマンドの確認Error> {
         let uvlist = calc6方向へ投影したuvlist(self.参照.今の結果().メッシュ());
         Ok(self.to控えを取り直した書き換え(uvlist))
     }
 
     // 今の UV のうち、指定された面の角の UV を移動量だけ動かし、その UV で控えを取り直した UV の層への置き換えにする。
     // 動かす面の角が無いとき・移動量が零のとき・面の角が今の結果に無いとき・UV が未設定のとき・動かした UV が有限でないときは断る。
-    fn check_uvを動かす(&self, 面の角set: &BTreeSet<面の角の識別子>, 移動量: UVの移動量) -> Result<モデルの書き換え, UVのコマンドの確認Error> {
+    fn check_uvを動かす(&self, 面の角set: &BTreeSet<面の角の識別子>, 移動量: UVの移動量) -> Result<形の書き換え, UVのコマンドの確認Error> {
         if 面の角set.is_empty() {
             return Err(UVのコマンドの確認Error::動かす面の角が無い);
         }
