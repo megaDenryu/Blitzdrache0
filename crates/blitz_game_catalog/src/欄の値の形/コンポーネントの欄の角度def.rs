@@ -1,5 +1,6 @@
 //! コンポーネントの欄の角度: 欄の値のうち角度の値。単位はラジアンであり、有限の数だけを持つ。欄で度へ直して見せるのは層5である(契約B1)。
 
+use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use super::有限の実数def::有限の実数;
@@ -9,6 +10,9 @@ use crate::有限の実数の生成Error;
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct コンポーネントの欄の角度(有限の実数);
+
+impl M不変Data for コンポーネントの欄の角度 {}
+impl MValueObject for コンポーネントの欄の角度 {}
 
 impl コンポーネントの欄の角度 {
     /// ラジアンの数から作る。非数か無限なら拒む。

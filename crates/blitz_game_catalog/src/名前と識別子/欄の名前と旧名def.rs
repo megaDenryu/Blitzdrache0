@@ -1,6 +1,7 @@
 //! 欄の名前と旧名: 欄1つの今の名前と、前に使っていた名前の列。プレハブに保存した欄の名前が今の名前か旧名に当たれば、同じ欄とみなす(判断11)。
 //! 同じ記述の中で名前と旧名が重ならないことは、ゲームの物の型の記述とゲームのコンポーネントの記述を作るときに見る。
 
+use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use crate::欄の名前;
@@ -11,6 +12,9 @@ pub struct 欄の名前と旧名 {
     名前: 欄の名前,
     旧名list: Vec<欄の名前>, // 属性で書いた順
 }
+
+impl M不変Data for 欄の名前と旧名 {}
+impl MValueObject for 欄の名前と旧名 {}
 
 impl 欄の名前と旧名 {
     /// 今の名前から作る。旧名は持たない。

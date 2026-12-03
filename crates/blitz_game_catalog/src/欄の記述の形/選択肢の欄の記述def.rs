@@ -2,6 +2,8 @@
 
 use std::collections::BTreeSet;
 
+use blitz_design::{MValueObject, M不変Data};
+
 use crate::{選択肢の名前, 選択肢の欄の記述の生成Error};
 
 /// 選択肢の欄の記述とは、選択肢の欄1つの既定値と、選べる名前を宣言した順に並べた列の組のことである。
@@ -10,6 +12,9 @@ pub struct 選択肢の欄の記述 {
     既定値: 選択肢の名前,
     選べる名前list: Vec<選択肢の名前>,
 }
+
+impl M不変Data for 選択肢の欄の記述 {}
+impl MValueObject for 選択肢の欄の記述 {}
 
 impl 選択肢の欄の記述 {
     /// 既定値と選べる名前の列から作る。選べる名前が重なるか、既定値が選べる名前に無ければ拒む。選べる名前が空なら、既定値が無いとして拒む。

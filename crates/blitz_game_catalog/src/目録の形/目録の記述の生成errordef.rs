@@ -2,6 +2,8 @@
 
 use std::fmt;
 
+use blitz_design::{MValueObject, M不変Data};
+
 use crate::欄の名前;
 
 /// 目録の記述の生成Errorとは、ゲームの物の型の記述かゲームのコンポーネントの記述を、渡した欄から作れない理由のことである。
@@ -10,6 +12,9 @@ pub enum 目録の記述の生成Error {
     /// 1つの記述の欄の名前と旧名の中に、同じ名前が2つある。プレハブに保存した名前がどの欄に当たるかが決まらない。
     欄の名前が重なる(欄の名前),
 }
+
+impl M不変Data for 目録の記述の生成Error {}
+impl MValueObject for 目録の記述の生成Error {}
 
 impl fmt::Display for 目録の記述の生成Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

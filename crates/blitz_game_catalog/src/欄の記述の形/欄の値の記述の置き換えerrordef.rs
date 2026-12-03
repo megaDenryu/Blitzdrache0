@@ -2,6 +2,8 @@
 
 use std::fmt;
 
+use blitz_design::{MValueObject, M不変Data};
+
 use crate::{コンポーネントの欄の値Kind, 有限の実数の生成Error};
 
 /// 欄の値の記述の置き換えErrorとは、欄の値の記述へ下限か上限を置いた記述を作れない理由のことである。
@@ -18,6 +20,9 @@ pub enum 欄の値の記述の置き換えError {
     /// 番号の範囲の端が負の整数である。
     番号の範囲の端が負である(i32),
 }
+
+impl M不変Data for 欄の値の記述の置き換えError {}
+impl MValueObject for 欄の値の記述の置き換えError {}
 
 impl fmt::Display for 欄の値の記述の置き換えError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

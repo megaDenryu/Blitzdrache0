@@ -533,6 +533,9 @@ dependencies = [
 [[package]]
 name = "blitz_component_behavior"
 version = "0.1.0"
+dependencies = [
+ "blitz_design",
+]
 
 [[package]]
 name = "blitz_design"
@@ -798,6 +801,7 @@ dependencies = [
 name = "blitz_game_catalog"
 version = "0.1.0"
 dependencies = [
+ "blitz_design",
  "serde",
  "serde_json",
 ]

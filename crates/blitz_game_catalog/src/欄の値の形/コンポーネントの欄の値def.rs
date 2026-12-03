@@ -2,6 +2,7 @@
 //! 保存の形では、選択肢の名前(長さ・角度など)を鍵に持つ JSON になるので、目録が無くても種類が分かる(契約B4)。
 //! 注意: この型の形を変えたら、プレハブの開発バージョンと目録の開発バージョンの両方を上げる(契約B4)。
 
+use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use crate::{コンポーネントの欄の値Kind, コンポーネントの欄の番号, コンポーネントの欄の角度, コンポーネントの欄の長さ, 選択肢の名前};
@@ -20,6 +21,9 @@ pub enum コンポーネントの欄の値 {
     /// 文。
     文(String),
 }
+
+impl M不変Data for コンポーネントの欄の値 {}
+impl MValueObject for コンポーネントの欄の値 {}
 
 impl コンポーネントの欄の値 {
     /// この値の種類。

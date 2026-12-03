@@ -4,6 +4,8 @@
 
 use std::collections::BTreeSet;
 
+use blitz_design::{MValueObject, M不変Data};
+
 use super::欄が求める相手の検査::check欄が求める相手が目録にある;
 use crate::{ゲームのコンポーネントの不変の識別子, ゲームのコンポーネントの記述, ゲームの物の型の不変の識別子, ゲームの物の型の記述, 目録の生成Error};
 
@@ -13,6 +15,9 @@ pub struct 目録 {
     ゲームの物の型の記述list: Vec<ゲームの物の型の記述>,                 // 目録に載せる型の一覧の順
     ゲームのコンポーネントの記述list: Vec<ゲームのコンポーネントの記述>, // 目録に載せる型の一覧の順
 }
+
+impl M不変Data for 目録 {}
+impl MValueObject for 目録 {}
 
 impl 目録 {
     /// ゲームの物の型の記述の列とゲームのコンポーネントの記述の列から作る。識別子が重なるか、欄が目録に無い相手を求めれば拒む。

@@ -2,11 +2,16 @@
 
 use std::fmt;
 
+use blitz_design::{MValueObject, M不変Data};
+
 /// 有限の実数の生成Errorとは、コンポーネントの欄の長さかコンポーネントの欄の角度にする数が、非数か無限であることである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 有限の実数の生成Error {
     有限でない実数: f64,
 }
+
+impl M不変Data for 有限の実数の生成Error {}
+impl MValueObject for 有限の実数の生成Error {}
 
 impl 有限の実数の生成Error {
     // 拒んだ数から作る。

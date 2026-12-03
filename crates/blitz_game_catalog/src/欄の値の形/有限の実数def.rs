@@ -1,6 +1,7 @@
 //! 有限の実数: コンポーネントの欄の長さとコンポーネントの欄の角度の中身にする、非数でも無限でもない倍精度の数。有限であることを、この型の1か所で守る。
 //! ファイルから読むときも、同じ作り方を通す(serde の try_from)。
 
+use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use crate::有限の実数の生成Error;
@@ -9,6 +10,9 @@ use crate::有限の実数の生成Error;
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Serialize, Deserialize)]
 #[serde(try_from = "f64")]
 pub(crate) struct 有限の実数(f64);
+
+impl M不変Data for 有限の実数 {}
+impl MValueObject for 有限の実数 {}
 
 impl 有限の実数 {
     // 倍精度の数から作る。非数か無限なら拒む。

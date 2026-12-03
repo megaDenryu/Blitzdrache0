@@ -1,5 +1,6 @@
 //! 型の名前: ゲームの物の型とゲームのコンポーネントを、エディターで利用者へ見せる名前。照らし合わせには使わない(照らし合わせは不変の識別子で行う)。
 
+use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use super::空でない文字列def::空でない文字列;
@@ -9,6 +10,9 @@ use crate::空でない文字列の生成Error;
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct 型の名前(空でない文字列);
+
+impl M不変Data for 型の名前 {}
+impl MValueObject for 型の名前 {}
 
 impl 型の名前 {
     /// 文字列から作る。空なら拒む。

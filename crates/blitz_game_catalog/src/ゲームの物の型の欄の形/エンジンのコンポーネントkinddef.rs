@@ -2,6 +2,7 @@
 //! 今は形だけを持つ。光源・当たり判定は、作る先の第7段階ができたときに足す(任務Bの作戦の「命令が決めたこと」)。
 //! 注意: 選択肢を足したら、目録の開発バージョンを上げる。
 
+use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 /// エンジンのコンポーネントKindとは、エンジンが持つコンポーネントの種類を数え上げた列挙のことである。
@@ -10,3 +11,6 @@ pub enum エンジンのコンポーネントKind {
     /// 形のコンポーネント。
     形,
 }
+
+impl M不変Data for エンジンのコンポーネントKind {}
+impl MValueObject for エンジンのコンポーネントKind {}

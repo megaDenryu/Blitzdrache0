@@ -2,6 +2,8 @@
 
 use std::fmt;
 
+use blitz_design::{MValueObject, M不変Data};
+
 use crate::{ゲームのコンポーネントの不変の識別子, ゲームの物の型の不変の識別子, 欄の名前};
 
 /// 目録の生成Errorとは、ゲームの物の型の記述とゲームのコンポーネントの記述の列から、目録を作れない理由のことである。
@@ -30,6 +32,9 @@ pub enum 目録の生成Error {
         求める型: ゲームの物の型の不変の識別子,
     },
 }
+
+impl M不変Data for 目録の生成Error {}
+impl MValueObject for 目録の生成Error {}
 
 impl fmt::Display for 目録の生成Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

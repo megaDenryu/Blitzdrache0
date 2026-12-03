@@ -1,5 +1,6 @@
 //! コンポーネントの欄の長さ: 欄の値のうち長さの値。単位はメートルであり、有限の数だけを持つ。欄で見せる単位へ直すのは層5である。
 
+use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use super::有限の実数def::有限の実数;
@@ -9,6 +10,9 @@ use crate::有限の実数の生成Error;
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct コンポーネントの欄の長さ(有限の実数);
+
+impl M不変Data for コンポーネントの欄の長さ {}
+impl MValueObject for コンポーネントの欄の長さ {}
 
 impl コンポーネントの欄の長さ {
     /// メートルの数から作る。非数か無限なら拒む。

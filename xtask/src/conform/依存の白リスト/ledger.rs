@@ -81,8 +81,8 @@
 //! blitz_art_nouveau_ornament はミュシャ風の装飾の核(クレート名は裁定待ちの語)であり、植物と二重線の輪郭を Canvas の描き方を写した描く操作の列へ書く。blitz_design と thiserror だけを知り、egui を知らないことをこの表が課す。
 //! blitz_art_nouveau_ornament_egui はその描く操作の列を egui の図形へ変えるクレート(裁定待ちの語)であり、核と blitz_design と egui だけを知る。Canvas の再現の判断をこの1か所に閉じる。
 //! どちらもエディターだけが使い、ゲームの実行ファイルの側の行(blitz_app と共有の層)に書かないことが、ゲームの実行ファイルに入らないことの強制である(参照: `_doc/設計/ミュシャ風の装飾/任務Aの設計.md` の節2と判断1)。
-//! blitz_component_behavior はコンポーネントの基本的な振る舞い(trait)と不変の識別子だけを持つクレートであり、配布するゲームに入るので何にも依存しない。
-//! blitz_game_catalog はゲームの物とコンポーネントの目録の型と目録のファイルの読み書きのクレートであり、serde と serde_json だけを知り、エンジンにもエディターにも依存しない。ゲームのクレートは feature editor のときだけ、プレハブのコアと層5の画面と層6は常に使う(参照: `_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md` の「持ち主と依存の向き」)。
+//! blitz_component_behavior はコンポーネントの基本的な振る舞い(trait)と不変の識別子だけを持つクレートであり、配布するゲームに入るので、設計解釈マーカーのための blitz_design(依存ゼロ)のほかには依存しない。
+//! blitz_game_catalog はゲームの物とコンポーネントの目録の型と目録のファイルの読み書きのクレートであり、serde と serde_json と設計解釈マーカーのための blitz_design(依存ゼロ)だけを知り、エンジンにもエディターにも依存しない。ゲームのクレートは feature editor のときだけ、プレハブのコアと層5の画面と層6は常に使う(参照: `_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md` の「持ち主と依存の向き」)。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -174,8 +174,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 57] = [
     ("blitz_art_nouveau_ornament", &["blitz_design", "thiserror"]),                                                        // ミュシャ風の装飾の核。egui もエディターの層もゲームも知らない
     ("blitz_art_nouveau_ornament_egui", &["blitz_art_nouveau_ornament", "blitz_design", "egui"]),                          // ミュシャ風の装飾を egui の図形へ変える。sengen_egui もエディターの層もゲームも知らない
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
-    ("blitz_component_behavior", &[]),                                                                                     // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存ゼロ
-    ("blitz_game_catalog", &["serde", "serde_json"]),                                                                      // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
+    ("blitz_component_behavior", &["blitz_design"]),                                                                       // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存は設計解釈マーカーだけ
+    ("blitz_game_catalog", &["blitz_design", "serde", "serde_json"]),                                                      // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
     ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
     (
         "blitz_engine_shared",

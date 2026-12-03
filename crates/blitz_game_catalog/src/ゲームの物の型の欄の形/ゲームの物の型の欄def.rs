@@ -1,6 +1,7 @@
 //! ゲームの物の型の欄: ゲームの物の型の struct の欄1つの、名前と旧名と、受け取るものと、任意の欄か。Option の欄は任意の欄になる(判断11)。
 //! 欄どうしの関係の不変条件を持たないので、目録のファイルへそのまま書く。
 
+use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use crate::{欄が受け取るもの, 欄の名前と旧名};
@@ -12,6 +13,9 @@ pub struct ゲームの物の型の欄 {
     受け取るもの: 欄が受け取るもの,
     任意か: bool, // Option の欄なら真
 }
+
+impl M不変Data for ゲームの物の型の欄 {}
+impl MValueObject for ゲームの物の型の欄 {}
 
 impl ゲームの物の型の欄 {
     /// 名前と旧名と受け取るものから作る。任意の欄でない(必ず要る)欄になる。
