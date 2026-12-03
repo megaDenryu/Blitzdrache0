@@ -7,15 +7,13 @@ use crate::{ゲームオブジェクト, ゲームオブジェクトの名前, �
 impl 木の編集先<'_> {
     pub(super) fn checkゲームオブジェクトの名前を付ける(&self, 識別子: ゲームオブジェクトの識別子, 名前: &ゲームオブジェクトの名前) -> Result<木の書き換え, 木のコマンドの確認Error> {
         let ノード = self.try_findノード(識別子)?;
-        let mut 組み立て = 木の書き換えの組み立て::default();
-        組み立て.setノード(識別子, ノード.withゲームオブジェクト(ノード.ゲームオブジェクト().with名前(名前.clone())));
-        Ok(self.into書き換え(組み立て))
+        let 中身 = ノード.ゲームオブジェクト().with名前(名前.clone());
+        Ok(self.into中身を置き換えた書き換え(木の書き換えの組み立て::default(), 識別子, ノード, 中身))
     }
 
     pub(super) fn checkローカル変換を置き換える(&self, 識別子: ゲームオブジェクトの識別子, ローカル変換: ローカル変換) -> Result<木の書き換え, 木のコマンドの確認Error> {
         let (ノード, transform付き) = self.try_find_transform付きのノード(識別子)?;
-        let mut 組み立て = 木の書き換えの組み立て::default();
-        組み立て.setノード(識別子, ノード.withゲームオブジェクト(ゲームオブジェクト::Transform付き(transform付き.withローカル変換(ローカル変換))));
-        Ok(self.into書き換え(組み立て))
+        let 中身 = ゲームオブジェクト::Transform付き(transform付き.withローカル変換(ローカル変換));
+        Ok(self.into中身を置き換えた書き換え(木の書き換えの組み立て::default(), 識別子, ノード, 中身))
     }
 }

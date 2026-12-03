@@ -49,8 +49,8 @@ impl 木の編集先<'_> {
         let (ノード, transform付き) = self.try_find_transform付きのノード(識別子)?;
         let mut 組み立て = 木の書き換えの組み立て::default();
         let コンポーネントlist = self.checkコンポーネントを組む(transform付き.コンポーネントlist(), std::slice::from_ref(付ける), 識別子, &mut 組み立て)?;
-        組み立て.setノード(識別子, ノード.withゲームオブジェクト(ゲームオブジェクト::Transform付き(transform付き.withコンポーネントlist(コンポーネントlist))));
-        Ok(self.into書き換え(組み立て))
+        let 中身 = ゲームオブジェクト::Transform付き(transform付き.withコンポーネントlist(コンポーネントlist));
+        Ok(self.into中身を置き換えた書き換え(組み立て, 識別子, ノード, 中身))
     }
 
     // 今のコンポーネントの並びの末尾へ、指定したコンポーネントを順に足した並びを組む。形を指さないコンポーネントは、形を指していれば断る。新しい形は、識別子を発行できてファイル全体の値と合うことを確かめ、組み立てへ渡す。

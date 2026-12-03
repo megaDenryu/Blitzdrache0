@@ -23,8 +23,7 @@ impl 木の編集先<'_> {
             ゲームオブジェクト: 識別子,
             種類: 種類.clone(),
         })?;
-        let mut 組み立て = 木の書き換えの組み立て::default();
-        組み立て.setノード(識別子, ノード.withゲームオブジェクト(ゲームオブジェクト::Transform付き(transform付き.withコンポーネントlist(外した後))));
-        Ok(self.into書き換え(組み立て))
+        let 中身 = ゲームオブジェクト::Transform付き(transform付き.withコンポーネントlist(外した後));
+        Ok(self.into中身を置き換えた書き換え(木の書き換えの組み立て::default(), 識別子, ノード, 中身))
     }
 }

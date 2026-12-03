@@ -5,8 +5,7 @@ use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子,
 
 use super::木の編集先;
 use crate::木のコマンド::{木の書き換え, 木の書き換えの組み立て};
-use crate::木の形::木のノード;
-use crate::{Transform付きゲームオブジェクト, ゲームオブジェクト, ゲームオブジェクトの識別子, コンポーネントKind, 外す値, 木のコマンドの確認Error};
+use crate::{ゲームオブジェクト, ゲームオブジェクトの識別子, コンポーネントKind, 外す値, 木のコマンドの確認Error};
 
 impl 木の編集先<'_> {
     pub(super) fn checkゲームのコンポーネントの欄の値を置き換える(
@@ -43,13 +42,13 @@ impl 木の編集先<'_> {
         }
         let 置き換えた = 今のコンポーネント.with欄の値を置き換えた(保存してある欄の名前, 今の欄の名前, 値.clone());
         let 置き換えたlist = コンポーネントlist.findゲームのコンポーネントを置き換えたlist(置き換えた).ok_or_else(コンポーネントが無い)?;
-        Ok(self.into中身を置き換えた書き換え(識別子, ノード, transform付き.withコンポーネントlist(置き換えたlist)))
+        Ok(self.into中身を置き換えた書き換え(木の書き換えの組み立て::default(), 識別子, ノード, ゲームオブジェクト::Transform付き(transform付き.withコンポーネントlist(置き換えたlist))))
     }
 
     pub(super) fn checkゲームの物の型を置き換える(&self, 識別子: ゲームオブジェクトの識別子, 型: &Option<ゲームの物の型の不変の識別子>) -> Result<木の書き換え, 木のコマンドの確認Error> {
         let (ノード, transform付き) = self.try_find_transform付きのノード(識別子)?;
         let 結び = transform付き.ゲームの物の型の結び().with型(型.clone());
-        Ok(self.into中身を置き換えた書き換え(識別子, ノード, transform付き.withゲームの物の型の結び(結び)))
+        Ok(self.into中身を置き換えた書き換え(木の書き換えの組み立て::default(), 識別子, ノード, ゲームオブジェクト::Transform付き(transform付き.withゲームの物の型の結び(結び))))
     }
 
     pub(super) fn checkゲームの物の型の参照を結ぶ(
@@ -66,7 +65,7 @@ impl 木の編集先<'_> {
             });
         }
         let 結び = transform付き.ゲームの物の型の結び().with参照を結んだ(欄.clone(), 先.clone());
-        Ok(self.into中身を置き換えた書き換え(識別子, ノード, transform付き.withゲームの物の型の結び(結び)))
+        Ok(self.into中身を置き換えた書き換え(木の書き換えの組み立て::default(), 識別子, ノード, ゲームオブジェクト::Transform付き(transform付き.withゲームの物の型の結び(結び))))
     }
 
     // 参照を外すコマンドは、参照1つだけを外す値として、使われていない値を外すコマンドと同じ確認を通る。
@@ -84,13 +83,6 @@ impl 木の編集先<'_> {
                 外す値: 外す値.clone(),
             })?;
         }
-        Ok(self.into中身を置き換えた書き換え(識別子, ノード, 外した後))
-    }
-
-    // Transform付きゲームオブジェクト1つの中身だけを置き換えた書き換え。親と子の列は変えない。
-    fn into中身を置き換えた書き換え(&self, 識別子: ゲームオブジェクトの識別子, ノード: &木のノード, 中身: Transform付きゲームオブジェクト) -> 木の書き換え {
-        let mut 組み立て = 木の書き換えの組み立て::default();
-        組み立て.setノード(識別子, ノード.withゲームオブジェクト(ゲームオブジェクト::Transform付き(中身)));
-        self.into書き換え(組み立て)
+        Ok(self.into中身を置き換えた書き換え(木の書き換えの組み立て::default(), 識別子, ノード, ゲームオブジェクト::Transform付き(外した後)))
     }
 }
