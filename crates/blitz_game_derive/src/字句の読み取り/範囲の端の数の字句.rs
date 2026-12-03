@@ -28,7 +28,12 @@ pub(crate) fn try_parse範囲の端の字句(入力: ParseStream) -> syn::Result
             return Err(syn::Error::new(小数.span(), "範囲の端の小数には単位(メートル・度・ラジアン)を付ける。番号の欄の端は単位を付けない整数で書く"));
         }
         Lit::Float(小数) => (小数.span(), 小数.suffix().to_owned(), 小数.base10_parse::<f64>()?),
-        ほかの字句 => return Err(syn::Error::new_spanned(ほかの字句, "範囲の端には数を書く。長さと角度の端は単位を付け(2メートル・90度・1.5ラジアン)、番号の端は単位を付けない整数で書く")),
+        ほかの字句 => {
+            return Err(syn::Error::new_spanned(
+                ほかの字句,
+                "範囲の端には数を書く。長さと角度の端は単位を付け(2メートル・90度・1.5ラジアン)、番号の端は単位を付けない整数で書く",
+            ));
+        }
     };
     let 選択肢 = try_単位の選択肢(&単位, 位置)?;
     if !数.is_finite() {
