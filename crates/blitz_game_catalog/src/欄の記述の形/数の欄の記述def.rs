@@ -6,7 +6,7 @@ mod 数の欄の記述の素データdef;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::欄の値の記述の置き換えError;
+use crate::{欄の値の記述の置き換えError, 範囲の端と比べる数};
 pub(crate) use 数の欄の記述の素データdef::数の欄の記述の素データ;
 
 /// 数の欄の記述とは、数の欄1つの既定値と、利用者が動かせる範囲の下限と上限の組のことである。下限と上限はどちらも持たなくてよい。
@@ -20,7 +20,7 @@ pub struct 数の欄の記述<数> {
 impl<数: Clone> M不変Data for 数の欄の記述<数> {}
 impl<数: Clone + PartialEq> MValueObject for 数の欄の記述<数> {}
 
-impl<数: PartialOrd + Copy> 数の欄の記述<数> {
+impl<数: 範囲の端と比べる数> 数の欄の記述<数> {
     /// 既定値から作る。範囲は持たない。
     pub fn from既定値(既定値: 数) -> Self {
         Self { 既定値, 下限: None, 上限: None }
@@ -51,9 +51,9 @@ impl<数: PartialOrd + Copy> 数の欄の記述<数> {
         self.上限
     }
 
-    /// 値が下限以上かつ上限以下か。持たない端は見ない。
+    /// 値が下限以上かつ上限以下か。持たない端は見ない。比べ方は数の型が決める(`範囲の端と比べる数`)。
     pub fn 範囲に入るか(&self, 値: 数) -> bool {
-        self.下限.is_none_or(|下限| 下限 <= 値) && self.上限.is_none_or(|上限| 値 <= 上限)
+        self.下限.is_none_or(|下限| 値.下限以上か(下限)) && self.上限.is_none_or(|上限| 値.上限以下か(上限))
     }
 
     // 既定値が範囲に入ることを見て、入らなければ拒む。

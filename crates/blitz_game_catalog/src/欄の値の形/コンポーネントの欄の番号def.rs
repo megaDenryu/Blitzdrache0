@@ -4,6 +4,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
+use crate::範囲の端と比べる数;
+
 /// コンポーネントの欄の番号とは、欄の値のうち、0から始まる番号のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
@@ -21,5 +23,16 @@ impl コンポーネントの欄の番号 {
     /// 番号。
     pub const fn 番号(&self) -> u32 {
         self.0
+    }
+}
+
+// 番号は整数なので、範囲の端とそのまま比べる。
+impl 範囲の端と比べる数 for コンポーネントの欄の番号 {
+    fn 下限以上か(self, 下限: Self) -> bool {
+        self >= 下限
+    }
+
+    fn 上限以下か(self, 上限: Self) -> bool {
+        self <= 上限
     }
 }

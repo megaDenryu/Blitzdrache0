@@ -13,6 +13,8 @@ mod 欄の値の記述def;
 mod 欄の値の記述の置き換えerrordef;
 #[path = "欄の記述の形/欄の記述def.rs"]
 mod 欄の記述def;
+#[path = "欄の記述の形/範囲の端と比べる数def.rs"]
+mod 範囲の端と比べる数def;
 #[path = "欄の記述の形/範囲の端の数def.rs"]
 mod 範囲の端の数def;
 #[path = "欄の記述の形/選択肢の欄の記述def.rs"]
@@ -27,6 +29,7 @@ pub use 欄の値の記述def::欄の値の記述;
 pub use 欄の値の記述の置き換えerrordef::欄の値の記述の置き換えError;
 pub use 欄の記述def::欄の記述;
 pub(crate) use 欄の記述def::欄の記述の素データ;
+pub use 範囲の端と比べる数def::範囲の端と比べる数;
 pub use 範囲の端の数def::範囲の端の数;
 pub use 選択肢の欄の記述def::選択肢の欄の記述;
 pub(crate) use 選択肢の欄の記述def::選択肢の欄の記述の素データ;

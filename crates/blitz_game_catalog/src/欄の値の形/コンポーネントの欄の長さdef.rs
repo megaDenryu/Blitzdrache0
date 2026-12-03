@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use super::有限の実数def::有限の実数;
-use crate::有限の実数の生成Error;
+use crate::{有限の実数の生成Error, 範囲の端と比べる数};
 
 /// コンポーネントの欄の長さとは、欄の値のうち、メートルで測った有限の長さのことである。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Serialize, Deserialize)]
@@ -24,5 +24,16 @@ impl コンポーネントの欄の長さ {
     /// 長さをメートルで測った数。
     pub fn メートル(&self) -> f64 {
         self.0.値()
+    }
+}
+
+// 範囲の端とは、単精度の丸めの幅の差を同じ長さとみなして比べる。ゲームの欄の型が単精度で持つ既定値を、属性に書いた端と同じ数として通すためである。
+impl 範囲の端と比べる数 for コンポーネントの欄の長さ {
+    fn 下限以上か(self, 下限: Self) -> bool {
+        self.0.単精度の丸めの幅で以上か(下限.0)
+    }
+
+    fn 上限以下か(self, 上限: Self) -> bool {
+        self.0.単精度の丸めの幅で以下か(上限.0)
     }
 }

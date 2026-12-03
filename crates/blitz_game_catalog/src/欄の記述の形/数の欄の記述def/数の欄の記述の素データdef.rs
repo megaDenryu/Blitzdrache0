@@ -5,7 +5,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::数の欄の記述;
-use crate::欄の値の記述の置き換えError;
+use crate::{欄の値の記述の置き換えError, 範囲の端と比べる数};
 
 // 数の欄の記述の素データとは、目録のファイルに書く、数の欄1つの既定値と下限と上限の形のことである。
 #[derive(Serialize, Deserialize)]
@@ -15,7 +15,7 @@ pub(crate) struct 数の欄の記述の素データ<数> {
     上限: Option<数>,
 }
 
-impl<数: PartialOrd + Copy> 数の欄の記述の素データ<数> {
+impl<数: 範囲の端と比べる数> 数の欄の記述の素データ<数> {
     // 数の欄の記述から、ファイルに書く形を作る。
     pub(crate) fn from記述(記述: &数の欄の記述<数>) -> Self {
         let 数の欄の記述 { 既定値, 下限, 上限 } = *記述;
