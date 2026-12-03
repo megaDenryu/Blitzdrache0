@@ -21,7 +21,7 @@ Blitzdrache0 は、Rust で書くゲームエンジンとエディターであ�
 3. `C:/devs/Blitzdrache0/_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md` の契約1・5・7と、節「A5 へ渡すこと」
 4. 前の単位の報告: `C:/devs/Blitzdrache0/_一時/373/A5aの報告.md`(特に「A5b が知るべきこと」)
 5. 今のシーンビューのモデルの描き方: `crates/blitz_editor/src/シーンビューの集まりdef/シーンビューが映すモデルdef.rs` と、そこが持つ `crates/blitz_model_editing_view/src/モデルの表示def.rs`・`モデルの表示def/モデルの描画束def.rs`。描画束の約束は `crates/blitz_editor_draw_bundle`
-6. Rust のコードを書くので `~/.claude/skills/rust/SKILL.md`(ファイルを分けるときは9節)。足場テストを書くので `C:/devs/Blitzdrache0/.claude/規約/テストの方針.md`。新しく描く物を足すので `C:/devs/Blitzdrache0/_doc/設計/画面に描く物の作り.md`
+6. Rust のコードを書くので `~/.claude/skills/rust/SKILL.md`(ファイルを分けるときは9節)。足場テストを書くので `C:/devs/Blitzdrache0/.claude/規約/テストの方針.md`。新しく描く物を足すので `C:/devs/Blitzdrache0/_doc/設計/画面に描く物の作り.md`。エディターのシーンビューを直すので `~/.claude/skills/editor-building/SKILL.md`
 7. 語彙: `C:/devs/Blitzdrache0/_doc/計画/ユビキタス言語/README.md` の読み方に従い、触るモジュールの裁定待ちの語
 
 ## 触ってよい範囲

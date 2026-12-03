@@ -21,7 +21,7 @@ Blitzdrache0 は、Rust で書くゲームエンジンとエディターであ�
 3. `C:/devs/Blitzdrache0/_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md` の契約5・6・7と、節「A5 へ渡すこと」
 4. 前の単位の報告: `C:/devs/Blitzdrache0/_一時/373/A4の報告.md` と `A4の直しの報告.md`
 5. 今のモデルの配置と呼び手: `crates/blitz_model_editing_view/src/モデルの配置.rs` と、そこの関数を呼ぶ全部の場所(`grep -rn 'toモデルのワールド位置\|to倍精度のモデルのワールド\|toモデルのローカル\|to描画対象のローカル位置' crates`)。ワールド変換は `crates/blitz_prefab_editing_core/src/木の形/ワールド変換の計算.rs` の `calcワールド変換map`、変換の型は `blitz_math` の `変換`
-6. Rust のコードを書くので `~/.claude/skills/rust/SKILL.md`(ファイルを分けるときは9節)。足場テストを書くので `C:/devs/Blitzdrache0/.claude/規約/テストの方針.md`
+6. Rust のコードを書くので `~/.claude/skills/rust/SKILL.md`(ファイルを分けるときは9節)。足場テストを書くので `C:/devs/Blitzdrache0/.claude/規約/テストの方針.md`。エディターのシーンビューとギズモを直すので `~/.claude/skills/editor-building/SKILL.md` と `C:/devs/Blitzdrache0/_doc/設計/画面に描く物の作り.md`
 7. 語彙: `C:/devs/Blitzdrache0/_doc/計画/ユビキタス言語/README.md` の読み方に従い、触るモジュールの裁定待ちの語
 
 ## 触ってよい範囲
