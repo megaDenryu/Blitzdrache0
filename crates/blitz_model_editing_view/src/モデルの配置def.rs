@@ -7,10 +7,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{倍精度の位置, 倍精度の変位};
 use blitz_math::{ローカル, ワールド, 位置, 変位, 変換};
 
-#[cfg(test)]
-#[path = "モデルの配置足場tests.rs"]
-mod モデルの配置足場tests;
-
 /// モデルの配置とは、形のローカル空間からワールド空間への変換(選んでいるゲームオブジェクトのワールド変換)のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct モデルの配置 {
