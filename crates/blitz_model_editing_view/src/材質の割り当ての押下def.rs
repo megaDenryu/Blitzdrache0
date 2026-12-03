@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::{形Command, モデルの材質の層Command, 材質の識別子, 面の材質};
+use blitz_model_editing_core::{モデルの材質の層Command, 形Command, 材質の識別子, 面の材質};
 
 use crate::モデル編集のパネル;
 use crate::映しているファイルdef::映しているファイル;

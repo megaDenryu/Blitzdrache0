@@ -5,7 +5,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::{シェイプキーの識別子, 形Command, モデルのシェイプキーCommand, 層の中のシェイプキー};
+use blitz_model_editing_core::{シェイプキーの識別子, モデルのシェイプキーCommand, 層の中のシェイプキー, 形Command};
 
 use crate::シェイプキーの名前の下書きの確認::try_toシェイプキーの名前;
 use crate::シェイプキーの欄の状態def::シェイプキーの欄の状態;

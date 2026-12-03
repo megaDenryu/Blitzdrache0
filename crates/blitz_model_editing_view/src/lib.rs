@@ -58,6 +58,8 @@ mod シーンビューで扱う形def;
 mod スキンの層の欄の材料def;
 #[path = "スキンの自動付与の押下def.rs"]
 mod スキンの自動付与の押下def;
+#[path = "ファイルの中の形の識別子def.rs"]
+mod ファイルの中の形の識別子def;
 #[path = "ファイルを添えた欄の操作def.rs"]
 mod ファイルを添えた欄の操作def;
 #[path = "ブラシの当たりdef.rs"]
@@ -164,20 +166,18 @@ mod 操作に必要な選択要素def;
 mod 操作の層の種類def;
 #[path = "操作の層の行def.rs"]
 mod 操作の層の行def;
-#[path = "ファイルの中の形の識別子def.rs"]
-mod ファイルの中の形の識別子def;
 #[path = "映しているファイルdef.rs"]
 mod 映しているファイルdef;
 #[path = "映しているプレハブdef.rs"]
 mod 映しているプレハブdef;
-#[path = "映す形の選びdef.rs"]
-mod 映す形の選びdef;
 #[path = "映している形の材料def.rs"]
 mod 映している形の材料def;
 #[path = "映している範囲def.rs"]
 mod 映している範囲def;
 #[path = "映している範囲の境def.rs"]
 mod 映している範囲の境def;
+#[path = "映す形の選びdef.rs"]
+mod 映す形の選びdef;
 #[path = "最終結果まで表示の効きdef.rs"]
 mod 最終結果まで表示の効きdef;
 #[path = "木の組み方.rs"]

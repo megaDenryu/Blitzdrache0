@@ -3,7 +3,7 @@
 //! 名前と基本色と粗さと金属度は、コアの入力を確認して作る関数(`材質の名前::try_from文字列`・`線形の色::try_from成分`・`材質の係数::try_from値`)を通る。画面は範囲の規則を持たない。
 
 use blitz_editor_core::欄の値;
-use blitz_model_editing_core::{モデル全体の値Command, モデルの材質Command, 材質, 材質の係数, 材質の名前, 線形の色};
+use blitz_model_editing_core::{モデルの材質Command, モデル全体の値Command, 材質, 材質の係数, 材質の名前, 線形の色};
 
 use super::画像と材質の欄def::画像と材質の欄;
 use super::画像と材質の欄の値の変換::{try_to倍率, try_to文字列};

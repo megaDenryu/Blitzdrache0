@@ -4,7 +4,7 @@
 //! 押下は、`画像と材質のパネルの変更::ボタンを押した` の選択肢のデータであり、同じ役の `材質の割り当ての押下` などと同じく、設計解釈マーカーを付ける。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_model_editing_core::{モデル全体の値Command, モデルの材質Command, モデルの画像Command, 材質, 材質の名前, 材質の識別子, 画像, 画像の名前, 画像の識別子};
+use blitz_model_editing_core::{モデルの材質Command, モデルの画像Command, モデル全体の値Command, 材質, 材質の名前, 材質の識別子, 画像, 画像の名前, 画像の識別子};
 
 use super::画像と材質の下書きdef::画像と材質の下書き;
 use super::画像と材質の押下resultdef::画像と材質の押下Result;

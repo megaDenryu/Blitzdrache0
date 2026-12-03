@@ -6,7 +6,7 @@
 use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_engine::世界の境界箱;
 use blitz_math::{メートル, ローカル, 位置, 変位};
-use blitz_model_editing_core::{モデル全体の値Command, モデルの骨格, 位相つきのメッシュ, 骨の識別子, 骨の配置, 骨の配置の生成Error};
+use blitz_model_editing_core::{モデルの骨格, モデル全体の値Command, 位相つきのメッシュ, 骨の識別子, 骨の配置, 骨の配置の生成Error};
 
 use crate::モデルの配置::{toモデルのローカル位置, toモデルのワールド位置};
 

@@ -9,8 +9,8 @@ use blitz_editor_view::{
     テクスチャのブラシの設定の変更, ファイルを映すパネルが求める操作, ファイルを映すパネルの値, ファイルを映すパネルの変更, ファイルを映すパネルの操作, ファイルを映すパネルの新しい値と求める操作, 道具の設定の変更
 };
 use blitz_model_editing_core::画像の識別子;
-use sengen_egui::{ポインタのボタン, 二次元の描画の欄の出来事};
 use blitz_prefab_editing_core::プレハブの種類;
+use sengen_egui::{ポインタのボタン, 二次元の描画の欄の出来事};
 
 use super::UVのパネル;
 use super::uvの選び方def::UVの選び方;

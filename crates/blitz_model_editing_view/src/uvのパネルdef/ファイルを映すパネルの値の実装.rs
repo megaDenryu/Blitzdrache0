@@ -5,7 +5,6 @@ use blitz_editor_core::{開いているファイルの管理, 開いている編
 use blitz_editor_view::{ファイルを映すパネルの値, ファイルを映すパネルの名乗り, ファイルを映すパネルの変更, ファイルを映すパネルの新しい値と求める操作};
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブの種類};
 
-
 use super::UVのパネル;
 use super::uvのパネルの名乗り::UVのパネルの名乗り;
 use super::uvのパネルの変更def::UVのパネルの変更;

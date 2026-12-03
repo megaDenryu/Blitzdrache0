@@ -4,7 +4,7 @@
 
 use blitz_design::MEntity;
 use blitz_editor_core::欄の値;
-use blitz_model_editing_core::{形Command, モデルのシェイプキーCommand, 元の形の層, 単独の操作, 操作の層の中身};
+use blitz_model_editing_core::{モデルのシェイプキーCommand, 元の形の層, 単独の操作, 形Command, 操作の層の中身};
 
 use super::モデル編集の欄;
 use crate::映しているファイルdef::映しているファイル;

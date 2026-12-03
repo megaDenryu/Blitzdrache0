@@ -3,7 +3,7 @@
 //! 復号はコアの `画像::try_from符号化したバイト列` が行い、寸法は復号の前に先頭のヘッダから読み取って確認する(境目の契約の設計の判断12)。名前は、ファイルの名前から拡張子を除いた文字列である。名前にできなければ、断る(別の名前を黙って付けない)。
 
 use blitz_editor_view::{ファイルを映すパネルの新しい値と求める操作, 読み込んだ画像ファイル};
-use blitz_model_editing_core::{モデル全体の値Command, モデルの画像Command, 画像, 画像の名前};
+use blitz_model_editing_core::{モデルの画像Command, モデル全体の値Command, 画像, 画像の名前};
 
 use super::画像と材質のパネル;
 use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;

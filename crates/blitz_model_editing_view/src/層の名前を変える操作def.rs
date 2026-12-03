@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::{形Command, 利用者が付ける名前の生成Error, 層の名前, 層の識別子};
+use blitz_model_editing_core::{利用者が付ける名前の生成Error, 層の名前, 層の識別子, 形Command};
 
 use crate::モデル編集のパネル;
 use crate::映しているファイルdef::映しているファイル;

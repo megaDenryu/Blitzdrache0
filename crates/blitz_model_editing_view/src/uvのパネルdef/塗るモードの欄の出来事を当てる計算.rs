@@ -8,8 +8,8 @@ use std::sync::Arc;
 
 use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの新しい値と求める操作, 画像を塗る位置, 画像を塗る操作};
 
-use sengen_egui::{ポインタのボタン, 二次元の描画の欄の出来事, 図の点};
 use blitz_prefab_editing_core::プレハブの種類;
+use sengen_egui::{ポインタのボタン, 二次元の描画の欄の出来事, 図の点};
 
 use super::UVのパネル;
 use super::uvの図の座標::calc図の点に対応する画像を塗る位置;

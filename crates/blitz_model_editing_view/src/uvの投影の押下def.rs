@@ -3,7 +3,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::{形Command, モデルのUVCommand};
+use blitz_model_editing_core::{モデルのUVCommand, 形Command};
 
 use crate::モデル編集のパネル;
 use crate::映しているファイルdef::映しているファイル;
