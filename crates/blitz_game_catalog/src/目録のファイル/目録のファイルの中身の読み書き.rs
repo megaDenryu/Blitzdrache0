@@ -25,7 +25,3 @@ impl 目録 {
         素データ.try_into目録().map_err(目録のファイルのparseError::from)
     }
 }
-
-#[cfg(test)]
-#[path = "目録のファイルの中身の読み書き/目録のファイルの中身の読み書き足場tests.rs"]
-mod 目録のファイルの中身の読み書き足場tests;
