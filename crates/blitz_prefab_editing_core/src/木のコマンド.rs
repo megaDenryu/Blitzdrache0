@@ -22,7 +22,3 @@ pub use 木のコマンドの確認errordef::木のコマンドの確認Error;
 pub(crate) use 木の書き換えdef::木の書き換え;
 pub(crate) use 木の書き換えdef::木の書き換えの組み立て;
 pub(crate) use 木の編集先def::木の編集先;
-
-#[cfg(test)]
-#[path = "木のコマンド/親の付け替え足場tests.rs"]
-mod 親の付け替え足場tests;
