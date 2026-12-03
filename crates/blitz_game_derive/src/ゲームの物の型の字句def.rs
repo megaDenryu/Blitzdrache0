@@ -41,7 +41,7 @@ impl ゲームの物の型の字句 {
         let 欄の宣言list = 欄list.iter().map(ゲームの物の型の欄の字句::to欄の宣言);
         quote! {
             impl ::blitz_component_behavior::ゲームの物の型の基本的な振る舞い for #型 {
-                const 不変の識別子: ::blitz_component_behavior::コードに書いたゲームの物の型の識別子 = ::blitz_component_behavior::コードに書いたゲームの物の型の識別子::from文字列(#不変の識別子);
+                const 不変の識別子: ::blitz_component_behavior::コードに書いたゲームの物の型の不変の識別子 = ::blitz_component_behavior::コードに書いたゲームの物の型の不変の識別子::from文字列(#不変の識別子);
             }
 
             #[cfg(feature = "editor")]
