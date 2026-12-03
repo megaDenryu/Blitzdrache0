@@ -10,8 +10,8 @@ use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_model_editing_core::層の識別子;
 
 use crate::ファイルの中の形の識別子と更新番号def::ファイルの中の形の識別子と更新番号;
-use crate::モデルの配置def::モデルの配置;
 use crate::モデルの仮の形の世代番号def::モデルの仮の形の世代番号;
+use crate::モデルの配置def::モデルの配置;
 use crate::扱う層の範囲def::扱う層の範囲;
 use crate::扱う形の作り方def::扱う形の作り方;
 
