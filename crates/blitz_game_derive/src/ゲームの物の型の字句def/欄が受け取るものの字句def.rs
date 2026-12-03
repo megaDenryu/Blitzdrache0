@@ -2,10 +2,12 @@
 //! 見分け方: `Option<…>` で包めば任意の欄であり、中を見分ける。`ゲームの物のハンドル<型>` は、属性 `#[入れ子]` なら欄の種類3、`#[エディターで結ぶ]` なら欄の種類4である。`部分木から集めた物のハンドル<コンポーネント>` は欄の種類2である。ほかの型はゲームのコンポーネントの型とみなし、欄の種類1である。
 //! 見分けは型の名前の最後の段で行う。手続きマクロは型の中身を知れないためである。名前だけが同じ別の型であれば、展開した実装の型の確かめでコンパイルの誤りになる。
 
-use proc_macro2::{Span, TokenStream};
+use proc_macro2::TokenStream;
 use quote::{quote, quote_spanned};
 use syn::spanned::Spanned;
-use syn::{Attribute, GenericArgument, PathArguments, Type, TypePath};
+use syn::{Attribute, Type};
+
+use crate::字句の読み取り::{check結び方が無い, try_find型の引数, 括弧を外した型, 結び方の属性};
 
 // 欄が受け取るものの字句とは、ゲームの物の型の欄1つが受け取るものの種類と相手の型と、任意の欄かの組のことである。
 pub(crate) struct 欄が受け取るものの字句 {
@@ -21,16 +23,10 @@ enum 欄の種類 {
     エディターで結ぶ参照(Type), // 相手のゲームの物の型
 }
 
-// 欄に書いた結び方の属性と、その属性の字句の位置。
-enum 結び方の属性 {
-    入れ子(Span),
-    エディターで結ぶ(Span),
-}
-
 impl 欄が受け取るものの字句 {
     // 欄の型と属性から見分ける。Option を重ねるか、ハンドルに結び方が無いか、結び方が要らない欄に結び方を書くか、パスでない型なら断る。
     pub(super) fn try_from欄の型と属性(型: &Type, 属性list: &[Attribute]) -> syn::Result<Self> {
-        let 結び方 = try_parse結び方の属性(属性list)?;
+        let 結び方 = 結び方の属性::try_parse欄の属性list(属性list)?;
         let (中身, 任意か) = match try_find型の引数(型, "Option")? {
             Some(中身) => (中身, true),
             None => (型, false),
@@ -103,58 +99,4 @@ fn コンポーネントの識別子の式(型: &Type) -> TokenStream {
 // ゲームの物の型の不変の識別子の文字列を読む式。
 fn ゲームの物の型の識別子の式(型: &Type) -> TokenStream {
     quote_spanned! {型.span()=> <#型 as ::blitz_component_behavior::ゲームの物の型の基本的な振る舞い>::不変の識別子.as文字列() }
-}
-
-// 欄の属性から結び方を読む。中身を持つ書き方か、2つ書けば断る。
-fn try_parse結び方の属性(属性list: &[Attribute]) -> syn::Result<Option<結び方の属性>> {
-    let mut 結び方 = None;
-    for 属性 in 属性list {
-        let 読んだ結び方 = if 属性.path().is_ident("入れ子") {
-            結び方の属性::入れ子(属性.span())
-        } else if 属性.path().is_ident("エディターで結ぶ") {
-            結び方の属性::エディターで結ぶ(属性.span())
-        } else {
-            continue;
-        };
-        属性.meta.require_path_only()?;
-        if 結び方.is_some() {
-            return Err(syn::Error::new_spanned(属性, "#[入れ子] と #[エディターで結ぶ] は、どちらか1つを1回だけ書く"));
-        }
-        結び方 = Some(読んだ結び方);
-    }
-    Ok(結び方)
-}
-
-// ハンドルでない欄に結び方を書いていないことを確かめる。書いていれば、その属性を指して断る。
-fn check結び方が無い(結び方: Option<&結び方の属性>) -> syn::Result<()> {
-    match 結び方 {
-        None => Ok(()),
-        Some(結び方の属性::入れ子(位置) | 結び方の属性::エディターで結ぶ(位置)) => Err(syn::Error::new(*位置, "#[入れ子] と #[エディターで結ぶ] は、ゲームの物のハンドルの欄にだけ書く")),
-    }
-}
-
-// 型の名前の最後の段が名前と同じなら、その段の型の引数(ちょうど1つでなければ断る)。同じでなければ無い。
-fn try_find型の引数<'a>(型: &'a Type, 名前: &str) -> syn::Result<Option<&'a Type>> {
-    let Type::Path(TypePath { qself: None, path, .. }) = 括弧を外した型(型) else { return Ok(None) };
-    let Some(最後の段) = path.segments.last() else { return Ok(None) };
-    if 最後の段.ident != 名前 {
-        return Ok(None);
-    }
-    let 引数をちょうど1つ書いていない = || syn::Error::new_spanned(最後の段, format!("{名前} には型の引数をちょうど1つ書く"));
-    let PathArguments::AngleBracketed(引数) = &最後の段.arguments else {
-        return Err(引数をちょうど1つ書いていない());
-    };
-    match (引数.args.len(), 引数.args.first()) {
-        (1, Some(GenericArgument::Type(引数の型))) => Ok(Some(引数の型)),
-        _ => Err(引数をちょうど1つ書いていない()),
-    }
-}
-
-// マクロの展開が包んだ見えない括弧と、書いた丸括弧を外した型。
-fn 括弧を外した型(型: &Type) -> &Type {
-    match 型 {
-        Type::Group(包んだ型) => 括弧を外した型(&包んだ型.elem),
-        Type::Paren(包んだ型) => 括弧を外した型(&包んだ型.elem),
-        ほかの型 => ほかの型,
-    }
 }
