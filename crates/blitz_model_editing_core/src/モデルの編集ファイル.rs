@@ -34,6 +34,18 @@ mod モデル全体の値の生成errordef;
 mod モデル全体の値の編集先def;
 #[path = "モデルの編集ファイル/名前付きの画像mapの編集先def.rs"]
 mod 名前付きの画像mapの編集先def;
+#[path = "モデルの編集ファイル/層が指す先def.rs"]
+mod 層が指す先def;
+#[path = "モデルの編集ファイル/形def.rs"]
+mod 形def;
+#[path = "モデルの編集ファイル/形のコマンドの仮の適用errordef.rs"]
+mod 形のコマンドの仮の適用errordef;
+#[path = "モデルの編集ファイル/形の書き換えの当て先def.rs"]
+mod 形の書き換えの当て先def;
+#[path = "モデルの編集ファイル/形の編集先def.rs"]
+mod 形の編集先def;
+#[path = "モデルの編集ファイル/形をまたぐ不変条件の確認errordef.rs"]
+mod 形をまたぐ不変条件の確認errordef;
 #[path = "モデルの編集ファイル/手動編集の層の編集先def.rs"]
 mod 手動編集の層の編集先def;
 #[path = "モデルの編集ファイル/操作の層の編集に使う参照def.rs"]
@@ -46,18 +58,6 @@ mod 書き込み先のスキンの層def;
 mod 書き込み先の材質の層def;
 #[path = "モデルの編集ファイル/材質mapの編集先def.rs"]
 mod 材質mapの編集先def;
-#[path = "モデルの編集ファイル/形def.rs"]
-mod 形def;
-#[path = "モデルの編集ファイル/形のコマンドの仮の適用errordef.rs"]
-mod 形のコマンドの仮の適用errordef;
-#[path = "モデルの編集ファイル/形の書き換えの当て先def.rs"]
-mod 形の書き換えの当て先def;
-#[path = "モデルの編集ファイル/形の編集先def.rs"]
-mod 形の編集先def;
-#[path = "モデルの編集ファイル/形をまたぐ不変条件の確認errordef.rs"]
-mod 形をまたぐ不変条件の確認errordef;
-#[path = "モデルの編集ファイル/層が指す先def.rs"]
-mod 層が指す先def;
 
 pub use コマンドの仮の適用errordef::コマンドの仮の適用Error;
 pub use 一番上まで仮に当てる事前計算def::一番上まで仮に当てる事前計算;

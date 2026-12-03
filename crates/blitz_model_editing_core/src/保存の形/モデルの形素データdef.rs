@@ -21,11 +21,7 @@ impl モデルの形素データ {
         let 積み重ね = 形.積み重ね();
         let mut 書き手 = 由来の表の書き手::default();
         let 元の形の層 = 元の形の層素データ::from元の形の層(積み重ね.元の形の層());
-        let 操作の層list = 形
-            .積み重ねと計算の結果()
-            .iter操作の層と結果()
-            .map(|(層, 結果)| 操作の層素データ::from操作の層(層, 結果.メッシュ(), &mut 書き手))
-            .collect::<Vec<_>>();
+        let 操作の層list = 形.積み重ねと計算の結果().iter操作の層と結果().map(|(層, 結果)| 操作の層素データ::from操作の層(層, 結果.メッシュ(), &mut 書き手)).collect::<Vec<_>>();
         Self {
             由来の表: 書き手.into行list(),
             元の形の層,
@@ -39,7 +35,11 @@ impl モデルの形素データ {
         let 表 = 読んだ由来の表::try_from行list(self.由来の表)?;
         let 元の形 = self.元の形の層.try_into元の形の層()?;
         let 操作の層list = self.操作の層list.into_iter().map(|層| 層.try_into操作の層(&表)).collect::<Result<Vec<_>, _>>()?;
-        Ok(層の積み重ね::try_from元の形の層と操作の層listと次に発行する層の識別子(元の形, 操作の層list, 層の識別子::from番号(self.次に発行する層の識別子))?)
+        Ok(層の積み重ね::try_from元の形の層と操作の層listと次に発行する層の識別子(
+            元の形,
+            操作の層list,
+            層の識別子::from番号(self.次に発行する層の識別子),
+        )?)
     }
 }
 

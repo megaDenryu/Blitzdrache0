@@ -31,12 +31,12 @@ mod モデルの形素データdef;
 mod モデルの符号化結果def;
 #[path = "保存の形/モデルの頭素データdef.rs"]
 mod モデルの頭素データdef;
-#[path = "保存の形/モデル全体の値と区画の符号化結果def.rs"]
-mod モデル全体の値と区画の符号化結果def;
 #[path = "保存の形/モデルの骨格の値の確認errordef.rs"]
 mod モデルの骨格の値の確認errordef;
 #[path = "保存の形/モデルの骨格素データdef.rs"]
 mod モデルの骨格素データdef;
+#[path = "保存の形/モデル全体の値と区画の符号化結果def.rs"]
+mod モデル全体の値と区画の符号化結果def;
 #[path = "保存の形/三成分素データdef.rs"]
 mod 三成分素データdef;
 #[path = "保存の形/元の形の層素データdef.rs"]

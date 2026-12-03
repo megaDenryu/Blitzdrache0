@@ -5,7 +5,7 @@
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use blitz_editor_core::{履歴の大きさの上限, 履歴の項目の大きさ};
 
-use super::{モデル全体の値の書き換え, モデルの材質Command, モデルの画像Command};
+use super::{モデルの材質Command, モデルの画像Command, モデル全体の値の書き換え};
 use crate::{骨の識別子, 骨の配置};
 
 /// モデル全体の値Commandとは、モデル全体の値を変える1回の操作を、骨を足す・骨を消す・骨を動かす・骨の親を変える・画像のコマンド・材質のコマンドのどれかで表したもののことである。

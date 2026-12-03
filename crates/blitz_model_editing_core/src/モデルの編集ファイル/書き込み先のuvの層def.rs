@@ -5,7 +5,7 @@ use std::collections::{BTreeSet, HashMap};
 
 use super::操作の層の編集に使う参照def::操作の層の編集に使う参照;
 use crate::uvの投影::calc6方向へ投影したuvlist;
-use crate::{UVのコマンドの確認Error, UVの層, UVの移動量, モデルのUVCommand, 形の書き換え, 層の状態, 操作の層の中身, 面の角のUV, 面の角の識別子};
+use crate::{UVのコマンドの確認Error, UVの層, UVの移動量, モデルのUVCommand, 層の状態, 形の書き換え, 操作の層の中身, 面の角のUV, 面の角の識別子};
 
 /// 書き込み先のUVの層とは、確認を通った UV の層と、その層の今の UV を持つ値のことである。
 #[derive(Debug)]

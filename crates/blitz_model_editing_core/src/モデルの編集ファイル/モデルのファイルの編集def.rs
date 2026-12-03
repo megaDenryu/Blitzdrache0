@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use blitz_editor_core::{履歴の大きさの上限, 履歴の項目の大きさ, 戻した結果, 編集できるファイル, 適用した結果};
 
 use super::{モデル全体の値の編集先, 形の編集先};
-use crate::{モデル全体の値Command, モデルCommand, モデルのコマンドの確認Error, モデルのファイル, モデルの書き換え, シェイプキーの編集先, 層の識別子, 形, 形のコマンドの確認Error, 形の書き換え, 形の識別子};
+use crate::{
+    シェイプキーの編集先, モデルCommand, モデルのコマンドの確認Error, モデルのファイル, モデルの書き換え, モデル全体の値Command, 層の識別子, 形, 形のコマンドの確認Error, 形の書き換え, 形の識別子
+};
 
 impl 編集できるファイル for モデルのファイル {
     type コマンド = モデルCommand;
