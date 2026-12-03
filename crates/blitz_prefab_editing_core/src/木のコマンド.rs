@@ -4,6 +4,8 @@
 
 #[path = "木のコマンド/ゲームの値の編集def.rs"]
 mod ゲームの値の編集def;
+#[path = "木のコマンド/ゲームの値の編集の適用errordef.rs"]
+mod ゲームの値の編集の適用errordef;
 #[path = "木のコマンド/外す値def.rs"]
 mod 外す値def;
 #[path = "木のコマンド/新しいローカル変換mapdef.rs"]
@@ -20,6 +22,7 @@ mod 木の書き換えdef;
 mod 木の編集先def;
 
 pub use ゲームの値の編集def::ゲームの値の編集;
+pub use ゲームの値の編集の適用errordef::ゲームの値の編集の適用Error;
 pub use 外す値def::外す値;
 pub use 新しいローカル変換mapdef::新しいローカル変換Map;
 pub use 木commanddef::木Command;
