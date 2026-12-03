@@ -53,7 +53,7 @@ impl プレハブの頭素データ {
 fn check形mapの不変条件(木: &ゲームオブジェクトの木, 形map: &形Map) -> Result<(), プレハブの値の確認Error> {
     let mut 指される形 = BTreeSet::new();
     for 識別子 in 木.calc先行順の識別子list() {
-        if let Some(形) = 木.findゲームオブジェクト(識別子).and_then(|ゲームオブジェクト| ゲームオブジェクト.find指す形()) {
+        for 形 in 木.findゲームオブジェクト(識別子).into_iter().flat_map(|ゲームオブジェクト| ゲームオブジェクト.iter指す形()) {
             if 形map.find(形).is_none() {
                 return Err(プレハブの値の確認Error::形が形mapに無い { ゲームオブジェクト: 識別子, 形 });
             }

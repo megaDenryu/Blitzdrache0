@@ -7,9 +7,9 @@ use std::collections::BTreeMap;
 use blitz_model_editing_core::形の識別子;
 
 use super::木の編集先;
-use crate::木のコマンド::木の書き換えの組み立て;
+use crate::木のコマンド::{木の書き換え, 木の書き換えの組み立て};
 use crate::木の形::木のノード;
-use crate::{ゲームオブジェクト, ゲームオブジェクトの識別子, 木のコマンドの確認Error, 木の書き換え};
+use crate::{ゲームオブジェクト, ゲームオブジェクトの識別子, 木のコマンドの確認Error};
 
 impl 木の編集先<'_> {
     pub(super) fn check部分木を複製する(
@@ -28,28 +28,28 @@ impl 木の編集先<'_> {
         for 元 in &元の識別子list {
             let 元のノード = self.findノード(*元)?;
             let コピーの親 = if *元 == 部分木の根 { 親 } else { 元のノード.親().map_or(親, 対応した識別子) };
-            let 中身 = match 元のノード.ゲームオブジェクト() {
-                ゲームオブジェクト::整理用(整理用) => ゲームオブジェクト::整理用(整理用.clone()),
-                ゲームオブジェクト::Transform付き(transform付き) => ゲームオブジェクト::Transform付き(transform付き.withコンポーネントlist(transform付き.コンポーネントlist().with指す形を置き換えた(対応した形))),
+            let 中身 = match 元のノード.ゲームオブジェクト().find_transform付き() {
+                None => 元のノード.ゲームオブジェクト().clone(),
+                Some(transform付き) => ゲームオブジェクト::Transform付き(transform付き.withコンポーネントlist(transform付き.コンポーネントlist().with指す形を置き換えた(対応した形))),
             };
             let コピー = 木のノード::from親と子listとゲームオブジェクト(Some(コピーの親), 元のノード.子list().iter().copied().map(対応した識別子).collect(), 中身);
             組み立て.setノード(対応した識別子(*元), コピー);
         }
         for (元の形, 新しい形) in &形の対応 {
             let 元の項目 = self.find形(*元の形)?;
-            組み立て.set形を入れる(*新しい形, 元の項目.名前().clone(), 元の項目.共有する形().clone());
+            組み立て.set新しい形(*新しい形, 元の項目.名前().clone(), 元の項目.共有する形().clone());
         }
         let 根の位置 = 親のノード.子list().iter().position(|子| *子 == 部分木の根).map_or(0, |位置| 位置 + 1);
         let mut 親の子list = 親のノード.子list().to_vec();
         親の子list.insert(根の位置, 対応した識別子(部分木の根));
         組み立て.setノード(親, 親のノード.with子list(親の子list));
-        Ok(組み立て.into書き換え())
+        Ok(self.into書き換え(組み立て))
     }
 
     // 先行順に並べたゲームオブジェクトが指す形を、最初に現れた順に重なりなく並べた列。
     fn calc部分木の中の形list(&self, 識別子list: &[ゲームオブジェクトの識別子]) -> Vec<形の識別子> {
         let mut 形list: Vec<形の識別子> = Vec::new();
-        for 形 in 識別子list.iter().filter_map(|識別子| self.木.findゲームオブジェクト(*識別子).and_then(ゲームオブジェクト::find指す形)) {
+        for 形 in 識別子list.iter().filter_map(|識別子| self.木.findゲームオブジェクト(*識別子)).flat_map(ゲームオブジェクト::iter指す形) {
             if !形list.contains(&形) {
                 形list.push(形);
             }

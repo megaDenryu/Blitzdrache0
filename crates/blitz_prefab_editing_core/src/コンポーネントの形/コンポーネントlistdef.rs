@@ -3,10 +3,10 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::形の識別子;
 
-use super::{コンポーネント, コンポーネントKind};
+use super::{コンポーネント, コンポーネントKind, 形のコンポーネント};
 
 /// コンポーネントListとは、Transform付きゲームオブジェクト1つが持つコンポーネントを、付けた順に並べたもののことである。同じ種類のコンポーネントを2つ以上持たない。既定の値は空である。
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct コンポーネントList(Vec<コンポーネント>);
 
 impl M不変Data for コンポーネントList {}
@@ -51,9 +51,16 @@ impl コンポーネントList {
         self.0.iter().find(|コンポーネント| コンポーネント.種類() == 種類)
     }
 
-    /// 形のコンポーネントが指す形。形のコンポーネントを持っていなければ None を返す。
-    pub fn find指す形(&self) -> Option<形の識別子> {
-        self.find(コンポーネントKind::形).and_then(コンポーネント::指す形)
+    /// 形のコンポーネント。画面が映す形を決めるときに使う。持っていなければ None を返す。
+    pub fn find形のコンポーネント(&self) -> Option<&形のコンポーネント> {
+        self.0.iter().find_map(|コンポーネント| match コンポーネント {
+            コンポーネント::形(形のコンポーネント) => Some(形のコンポーネント),
+        })
+    }
+
+    /// 全部のコンポーネントが指す形。同じ形を2回以上返すことがある。
+    pub fn iter指す形(&self) -> impl Iterator<Item = 形の識別子> + '_ {
+        self.0.iter().flat_map(|コンポーネント| コンポーネント.指す形list().iter().copied())
     }
 
     /// 末尾にコンポーネントを足した並び。同じ種類をすでに持っていれば断る。
@@ -69,12 +76,12 @@ impl コンポーネントList {
     /// 名指した種類のコンポーネントを外した並び。持っていなければ None を返す。
     pub fn find外した後(&self, 種類: コンポーネントKind) -> Option<Self> {
         self.find(種類)?;
-        Some(Self(self.0.iter().filter(|コンポーネント| コンポーネント.種類() != 種類).copied().collect()))
+        Some(Self(self.0.iter().filter(|コンポーネント| コンポーネント.種類() != 種類).cloned().collect()))
     }
 
     // 指す形を、渡した対応で置き換えた並び。部分木を複製するときに使う。
     #[must_use]
-    pub(crate) fn with指す形を置き換えた(&self, 置き換え: impl Fn(形の識別子) -> 形の識別子 + Copy) -> Self {
-        Self(self.0.iter().map(|コンポーネント| コンポーネント.with指す形を置き換えた(置き換え)).collect())
+    pub(crate) fn with指す形を置き換えた(&self, 置き換え: impl Fn(形の識別子) -> 形の識別子) -> Self {
+        Self(self.0.iter().map(|コンポーネント| コンポーネント.with指す形を置き換えた(&置き換え)).collect())
     }
 }

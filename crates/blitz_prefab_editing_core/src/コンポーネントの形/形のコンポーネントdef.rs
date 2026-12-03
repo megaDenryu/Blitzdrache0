@@ -21,4 +21,9 @@ impl 形のコンポーネント {
     pub const fn 形(&self) -> 形の識別子 {
         self.0
     }
+
+    /// 指す形を1つだけ持つ列。コンポーネントの種類をまたいで指す形を数えるときに使う。
+    pub fn 指す形list(&self) -> &[形の識別子] {
+        std::slice::from_ref(&self.0)
+    }
 }
