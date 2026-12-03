@@ -9,19 +9,19 @@ use crate::欄の名前;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct 欄の名前と旧名 {
     名前: 欄の名前,
-    旧名List: Vec<欄の名前>, // 属性で書いた順
+    旧名list: Vec<欄の名前>, // 属性で書いた順
 }
 
 impl 欄の名前と旧名 {
     /// 今の名前から作る。旧名は持たない。
     pub fn from名前(名前: 欄の名前) -> Self {
-        Self { 名前, 旧名List: Vec::new() }
+        Self { 名前, 旧名list: Vec::new() }
     }
 
     /// 旧名を1つ足した欄の名前と旧名。
     #[must_use]
     pub fn with旧名(mut self, 旧名: 欄の名前) -> Self {
-        self.旧名List.push(旧名);
+        self.旧名list.push(旧名);
         self
     }
 
@@ -31,8 +31,8 @@ impl 欄の名前と旧名 {
     }
 
     /// 旧名の列。
-    pub fn 旧名List(&self) -> &[欄の名前] {
-        &self.旧名List
+    pub fn 旧名list(&self) -> &[欄の名前] {
+        &self.旧名list
     }
 
     /// 名前が、今の名前か旧名のどれかに当たるか。
@@ -42,6 +42,6 @@ impl 欄の名前と旧名 {
 
     /// 今の名前と旧名を、今の名前から順に取り出す。
     pub fn iter名前と旧名(&self) -> impl Iterator<Item = &欄の名前> {
-        std::iter::once(&self.名前).chain(self.旧名List.iter())
+        std::iter::once(&self.名前).chain(self.旧名list.iter())
     }
 }

@@ -10,8 +10,8 @@ use crate::{ゲームのコンポーネントの不変の識別子, ゲームの
 #[derive(Serialize, Deserialize)]
 pub(super) struct 目録のファイルの素データ {
     形式のバージョン: 目録の形式のバージョン,
-    ゲームの物の型の記述List: Vec<ゲームの物の型の記述の素データ>,
-    ゲームのコンポーネントの記述List: Vec<ゲームのコンポーネントの記述の素データ>,
+    ゲームの物の型の記述list: Vec<ゲームの物の型の記述の素データ>,
+    ゲームのコンポーネントの記述list: Vec<ゲームのコンポーネントの記述の素データ>,
 }
 
 // 形式のバージョンだけの素データとは、目録のファイルから形式のバージョンだけを読むときの形のことである。形の残りが変わったファイルでも、バージョンが合わないことを先に言える。
@@ -24,57 +24,57 @@ pub(super) struct 形式のバージョンだけの素データ {
 struct ゲームの物の型の記述の素データ {
     識別子: ゲームの物の型の不変の識別子,
     名前: 型の名前,
-    欄List: Vec<ゲームの物の型の欄>,
+    欄list: Vec<ゲームの物の型の欄>,
 }
 
 #[derive(Serialize, Deserialize)]
 struct ゲームのコンポーネントの記述の素データ {
     識別子: ゲームのコンポーネントの不変の識別子,
     名前: 型の名前,
-    欄の記述List: Vec<欄の記述の素データ>,
+    欄の記述list: Vec<欄の記述の素データ>,
 }
 
 impl 目録のファイルの素データ {
     // 目録から、読み書きするバージョンを付けたファイルの形を作る。
     pub(super) fn from目録(目録: &目録) -> Self {
-        let ゲームの物の型の記述List = 目録
-            .ゲームの物の型の記述List()
+        let ゲームの物の型の記述list = 目録
+            .ゲームの物の型の記述list()
             .iter()
             .map(|記述| ゲームの物の型の記述の素データ {
                 識別子: 記述.識別子().clone(),
                 名前: 記述.名前().clone(),
-                欄List: 記述.欄List().to_vec(),
+                欄list: 記述.欄list().to_vec(),
             })
             .collect();
-        let ゲームのコンポーネントの記述List = 目録
-            .ゲームのコンポーネントの記述List()
+        let ゲームのコンポーネントの記述list = 目録
+            .ゲームのコンポーネントの記述list()
             .iter()
             .map(|記述| ゲームのコンポーネントの記述の素データ {
                 識別子: 記述.識別子().clone(),
                 名前: 記述.名前().clone(),
-                欄の記述List: 記述.欄の記述List().iter().map(欄の記述の素データ::from欄の記述).collect(),
+                欄の記述list: 記述.欄の記述list().iter().map(欄の記述の素データ::from欄の記述).collect(),
             })
             .collect();
         Self {
             形式のバージョン: 目録の形式のバージョン::読み書きするバージョン,
-            ゲームの物の型の記述List,
-            ゲームのコンポーネントの記述List,
+            ゲームの物の型の記述list,
+            ゲームのコンポーネントの記述list,
         }
     }
 
     // ファイルから読んだ形を、目録の作り方を通して目録にする。形式のバージョンは、呼び手が先に見ている。
     pub(super) fn try_into目録(self) -> Result<目録, 目録のファイルの壊れ方> {
-        let ゲームの物の型の記述List = self
-            .ゲームの物の型の記述List
+        let ゲームの物の型の記述list = self
+            .ゲームの物の型の記述list
             .into_iter()
-            .map(|素データ| ゲームの物の型の記述::try_from識別子と名前と欄List(素データ.識別子, 素データ.名前, 素データ.欄List))
+            .map(|素データ| ゲームの物の型の記述::try_from識別子と名前と欄list(素データ.識別子, 素データ.名前, 素データ.欄list))
             .collect::<Result<Vec<_>, _>>()?;
-        let ゲームのコンポーネントの記述List = self
-            .ゲームのコンポーネントの記述List
+        let ゲームのコンポーネントの記述list = self
+            .ゲームのコンポーネントの記述list
             .into_iter()
             .map(ゲームのコンポーネントの記述の素データ::try_into記述)
             .collect::<Result<Vec<_>, _>>()?;
-        目録::try_from記述List(ゲームの物の型の記述List, ゲームのコンポーネントの記述List).map_err(目録のファイルの壊れ方::from)
+        目録::try_from記述list(ゲームの物の型の記述list, ゲームのコンポーネントの記述list).map_err(目録のファイルの壊れ方::from)
     }
 }
 
@@ -88,7 +88,7 @@ impl 形式のバージョンだけの素データ {
 impl ゲームのコンポーネントの記述の素データ {
     // ファイルから読んだ形を、欄の記述を作り直してゲームのコンポーネントの記述にする。
     fn try_into記述(self) -> Result<ゲームのコンポーネントの記述, 目録のファイルの壊れ方> {
-        let 欄の記述List = self.欄の記述List.into_iter().map(欄の記述の素データ::try_into欄の記述).collect::<Result<Vec<_>, _>>()?;
-        ゲームのコンポーネントの記述::try_from識別子と名前と欄の記述List(self.識別子, self.名前, 欄の記述List).map_err(目録のファイルの壊れ方::from)
+        let 欄の記述list = self.欄の記述list.into_iter().map(欄の記述の素データ::try_into欄の記述).collect::<Result<Vec<_>, _>>()?;
+        ゲームのコンポーネントの記述::try_from識別子と名前と欄の記述list(self.識別子, self.名前, 欄の記述list).map_err(目録のファイルの壊れ方::from)
     }
 }

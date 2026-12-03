@@ -8,14 +8,14 @@ use crate::{ゲームの物の型の不変の識別子, ゲームの物の型の
 pub struct ゲームの物の型の記述 {
     識別子: ゲームの物の型の不変の識別子,
     名前: 型の名前,
-    欄List: Vec<ゲームの物の型の欄>, // struct の欄の順
+    欄list: Vec<ゲームの物の型の欄>, // struct の欄の順
 }
 
 impl ゲームの物の型の記述 {
     /// 識別子と名前と欄の列から作る。欄の名前と旧名に同じ名前が2つあれば拒む。
-    pub fn try_from識別子と名前と欄List(識別子: ゲームの物の型の不変の識別子, 名前: 型の名前, 欄List: Vec<ゲームの物の型の欄>) -> Result<Self, 目録の記述の生成Error> {
-        check欄の名前が重ならない(欄List.iter().flat_map(|欄| 欄.名前と旧名().iter名前と旧名()))?;
-        Ok(Self { 識別子, 名前, 欄List })
+    pub fn try_from識別子と名前と欄list(識別子: ゲームの物の型の不変の識別子, 名前: 型の名前, 欄list: Vec<ゲームの物の型の欄>) -> Result<Self, 目録の記述の生成Error> {
+        check欄の名前が重ならない(欄list.iter().flat_map(|欄| 欄.名前と旧名().iter名前と旧名()))?;
+        Ok(Self { 識別子, 名前, 欄list })
     }
 
     /// 不変の識別子。
@@ -29,12 +29,12 @@ impl ゲームの物の型の記述 {
     }
 
     /// 欄を struct の欄の順に並べた列。
-    pub fn 欄List(&self) -> &[ゲームの物の型の欄] {
-        &self.欄List
+    pub fn 欄list(&self) -> &[ゲームの物の型の欄] {
+        &self.欄list
     }
 
     /// 名前が今の名前か旧名に当たる欄。どれにも当たらなければ無い。
     pub fn find欄(&self, 名前: &欄の名前) -> Option<&ゲームの物の型の欄> {
-        self.欄List.iter().find(|欄| 欄.名前と旧名().名前か旧名に当たるか(名前))
+        self.欄list.iter().find(|欄| 欄.名前と旧名().名前か旧名に当たるか(名前))
     }
 }
