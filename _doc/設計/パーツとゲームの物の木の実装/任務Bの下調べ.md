@@ -94,7 +94,7 @@
 
 - `Cargo.lock` のバージョン: `proc-macro2` 1.0.107(`Cargo.lock:3036`)、`quote` 1.0.47(`:3078`)、`syn` 2.0.119(`:3637`)と 3.0.0(`:3648`)の2つ。`syn` 3.0.0 は `serde_derive`・`thiserror-impl` 2.0.19・`tokio-macros` などが使い、`syn` 2.0.119 は `thiserror-impl` 1.0.69・`gltf-derive`・`graphite-macros`・`ts-rs-macros` などが使う。どちらもすでにワークスペースのビルドで組まれている
 - ワークスペースに `proc-macro = true` のクレートは無い(`crates/*/Cargo.toml` に該当なし)
-- 採用の手続き: README の「利用ライブラリ（採用済み）」(`README.md:84`)に、何か・メリット・デメリット・差し替えコストの節を足す。`Cargo.toml` の `[workspace.dependencies]` に、README の採用審査を指す注記と依存するクレートを書く(前例 `Cargo.toml:97-99` の `sengen_egui`、`:130-132` の `graphite`)。白リスト(`conform/依存の白リスト/ledger.rs`)にクレートの行を足し、機能の台帳(`conform/ワークスペースの依存の機能/ledger.rs:22`。今は31件)に依存ごとの機能を足す
+- 採用の手続き: README の「利用ライブラリ（採用済み）」(`README.md:84`)に、何か・メリット・デメリット・差し替えコストを書いた採用審査を足す。`Cargo.toml` の `[workspace.dependencies]` に、README の採用審査を指す注記と依存するクレートを書く(前例 `Cargo.toml:97-99` の `sengen_egui`、`:130-132` の `graphite`)。白リスト(`conform/依存の白リスト/ledger.rs`)にクレートの行を足し、機能の台帳(`conform/ワークスペースの依存の機能/ledger.rs:22`。今は31件)に依存ごとの機能を足す
 - 手続きマクロのクレートにも当たる conform の検査: 1ファイルの行数(`conform/行数.rs`)・`#[path]` の宣言とモジュールの一致(`conform/設計オントロジーの規約検査.rs:7`)・設計解釈マーカーの正規形・不正な allow・禁止文字列。手続きマクロのクレートは `quote!` の中に Rust のコードの形の字句(`impl … for #型` など)を書くので、文字で読む検査が `quote!` の中を本物のコードとして読む恐れがある(推測。読んでいない)
 - 日本語の名前: 判断8(試遊)の「Windows では公開名を日本語にできない」は `no_mangle` の公開名の話(`_doc/設計/試遊.md` の判断8)。derive の名前(`#[proc_macro_derive(ゲームの物の型)]`)はコンパイラが表から引くので当たらないと考えられる(推測。試していない)
 - Windows でのビルド時間: `syn` 3.0.0 はすでに組まれているので、新しく組むのは手続きマクロのクレート1つ(推測で数秒から十数秒)。`[profile.dev.package."*"]` の opt-level 2(`Cargo.toml:136-137`)はワークスペースの外のクレートにだけ効く。derive を付けたクレート(`blitz_game_rules`)は、手続きマクロのクレートを変えるたびに組み直しになる(推測)
