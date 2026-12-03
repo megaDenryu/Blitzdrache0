@@ -26,8 +26,8 @@ impl M不変Data for 木の書き換え {}
 impl 木の書き換え {
     // 木と形Mapへ差し替えと出し入れを当て、当てた後の木と形Mapと、逆の書き換えを返す。
     pub(crate) fn apply木と形map(self, 木: ゲームオブジェクトの木, 形map: 形Map) -> (ゲームオブジェクトの木, 形Map, Self) {
-        let (木, 逆の差し替えlist) = 木.with差し替えた(self.ノードの差し替えlist);
-        let (形map, 逆の出し入れlist) = 形map.with出し入れした(self.形の出し入れlist);
+        let (木, 逆の差し替えlist) = 木.apply差し替え(self.ノードの差し替えlist);
+        let (形map, 逆の出し入れlist) = 形map.apply出し入れ(self.形の出し入れlist);
         let 逆 = Self {
             ノードの差し替えlist: 逆の差し替えlist,
             形の出し入れlist: 逆の出し入れlist,

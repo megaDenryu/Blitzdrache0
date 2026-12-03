@@ -15,8 +15,8 @@ impl 木の編集先<'_> {
     pub(super) fn check部分木を複製する(
         &self, 部分木の根: ゲームオブジェクトの識別子, 識別子の始まり: ゲームオブジェクトの識別子, 形の識別子の始まり: 形の識別子
     ) -> Result<木の書き換え, 木のコマンドの確認Error> {
-        let (_, 親) = self.find根でないノードと親(部分木の根)?;
-        let 親のノード = self.findノード(親)?;
+        let (_, 親) = self.try_find根でないノードと親(部分木の根)?;
+        let 親のノード = self.try_findノード(親)?;
         let 元の識別子list = self.木.calc部分木の識別子list(部分木の根);
         self.checkノードの数(元の識別子list.len())?;
         let 識別子の対応: BTreeMap<_, _> = 元の識別子list.iter().copied().zip(self.check発行できるゲームオブジェクトの識別子list(識別子の始まり, 元の識別子list.len())?).collect();
@@ -26,7 +26,7 @@ impl 木の編集先<'_> {
         let 対応した形 = |元: 形の識別子| 形の対応.get(&元).copied().unwrap_or(元);
         let mut 組み立て = 木の書き換えの組み立て::default();
         for 元 in &元の識別子list {
-            let 元のノード = self.findノード(*元)?;
+            let 元のノード = self.try_findノード(*元)?;
             let コピーの親 = if *元 == 部分木の根 { 親 } else { 元のノード.親().map_or(親, 対応した識別子) };
             let 中身 = match 元のノード.ゲームオブジェクト().find_transform付き() {
                 None => 元のノード.ゲームオブジェクト().clone(),
@@ -36,7 +36,7 @@ impl 木の編集先<'_> {
             組み立て.setノード(対応した識別子(*元), コピー);
         }
         for (元の形, 新しい形) in &形の対応 {
-            let 元の項目 = self.find形(*元の形)?;
+            let 元の項目 = self.try_find形(*元の形)?;
             組み立て.set新しい形(*新しい形, 元の項目.名前().clone(), 元の項目.共有する形().clone());
         }
         let 根の位置 = 親のノード.子list().iter().position(|子| *子 == 部分木の根).map_or(0, |位置| 位置 + 1);

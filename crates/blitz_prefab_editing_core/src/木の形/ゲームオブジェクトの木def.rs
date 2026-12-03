@@ -114,7 +114,7 @@ impl ゲームオブジェクトの木 {
     }
 
     // 確認を通ったノードの差し替えを当て、逆の差し替えを返す。入れた識別子が次に発行する識別子以上なら、次に発行する識別子をその次へ進める。取り消しで戻しても進めた識別子は戻さない。
-    pub(crate) fn with差し替えた(mut self, 差し替えlist: Vec<ノードの差し替え>) -> (Self, Vec<ノードの差し替え>) {
+    pub(crate) fn apply差し替え(mut self, 差し替えlist: Vec<ノードの差し替え>) -> (Self, Vec<ノードの差し替え>) {
         let mut 逆list = Vec::with_capacity(差し替えlist.len());
         for 差し替え in 差し替えlist.into_iter().rev() {
             let 前のノード = match 差し替え.ノード {

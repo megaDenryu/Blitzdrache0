@@ -94,7 +94,7 @@ impl 形Map {
     }
 
     // 確認を通った形の出し入れを当て、逆の出し入れを返す。入れる形には、その識別子に使った最大の更新番号の次(初めてなら0)を当てる。入れた識別子が次に発行する識別子以上なら、次に発行する識別子をその次へ進める。取り消しで戻しても、進めた識別子と使った更新番号は戻さない。
-    pub(crate) fn with出し入れした(mut self, 出し入れlist: Vec<形の出し入れ>) -> (Self, Vec<形の出し入れ>) {
+    pub(crate) fn apply出し入れ(mut self, 出し入れlist: Vec<形の出し入れ>) -> (Self, Vec<形の出し入れ>) {
         let mut 逆list = Vec::with_capacity(出し入れlist.len());
         for 出し入れ in 出し入れlist.into_iter().rev() {
             let 逆 = match 出し入れ {

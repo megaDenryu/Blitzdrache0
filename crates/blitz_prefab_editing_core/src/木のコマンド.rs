@@ -17,7 +17,7 @@ mod 新しいローカル変換mapdef;
 
 pub use 木commanddef::木Command;
 pub use 新しいローカル変換mapdef::新しいローカル変換Map;
-pub use 木のコマンドの値def::{付けるコンポーネント, 作るゲームオブジェクト, 兄弟の中の添字, 新しい形};
+pub use 木のコマンドの値def::{コンポーネントの指定, 新しいゲームオブジェクトの中身, 兄弟の中の添字, 新しい形};
 pub use 木のコマンドの確認errordef::木のコマンドの確認Error;
 pub(crate) use 木の書き換えdef::木の書き換え;
 pub(crate) use 木の書き換えdef::木の書き換えの組み立て;

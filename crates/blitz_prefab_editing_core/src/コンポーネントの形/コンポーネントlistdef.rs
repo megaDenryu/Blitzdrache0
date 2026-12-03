@@ -72,7 +72,7 @@ impl コンポーネントList {
     }
 
     /// 名指した種類のコンポーネントを外した並び。持っていなければ None を返す。
-    pub fn find外した後(&self, 種類: コンポーネントKind) -> Option<Self> {
+    pub fn find種類を外したlist(&self, 種類: コンポーネントKind) -> Option<Self> {
         self.find(種類)?;
         Some(Self(self.0.iter().filter(|コンポーネント| コンポーネント.種類() != 種類).cloned().collect()))
     }
