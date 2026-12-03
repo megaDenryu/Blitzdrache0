@@ -5,6 +5,8 @@
 
 #[path = "確定前の欄の変更def/欄の部品の木.rs"]
 mod 欄の部品の木;
+#[path = "確定前の欄の変更def/数の欄の単位def.rs"]
+mod 数の欄の単位def;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の変更};
