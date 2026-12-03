@@ -56,6 +56,8 @@ mod 形の書き換えの当て先def;
 mod 形の編集先def;
 #[path = "モデルの編集ファイル/形をまたぐ不変条件の確認errordef.rs"]
 mod 形をまたぐ不変条件の確認errordef;
+#[path = "モデルの編集ファイル/層が指す先def.rs"]
+mod 層が指す先def;
 
 pub use コマンドの仮の適用errordef::コマンドの仮の適用Error;
 pub use 一番上まで仮に当てる事前計算def::一番上まで仮に当てる事前計算;
