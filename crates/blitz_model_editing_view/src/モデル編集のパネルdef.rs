@@ -76,11 +76,7 @@ impl モデル編集のパネル {
         };
         let ファイル = self.選び.findプレハブの映し方(プレハブ).into形の材料();
         let (選び, 形が替わったか) = self.選び.with映している形を覚えた値(ファイル.as_ref());
-        let 形を揃えた値 = if 形が替わったか {
-            self.with映している形を替えた値(選び)
-        } else {
-            Self { 選び, ..self.clone() }
-        };
+        let 形を揃えた値 = if 形が替わったか { self.with映している形を替えた値(選び) } else { Self { 選び, ..self.clone() } };
         match ファイル {
             Some(ファイル) => 形を揃えた値.with映している形に揃えた値(&ファイル),
             None => 形を揃えた値,

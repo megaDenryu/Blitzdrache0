@@ -117,11 +117,7 @@ impl UVのパネル {
         };
         let ファイル = self.選び.findプレハブの映し方(プレハブ).into形の材料();
         let (選び, 形が替わったか) = self.選び.with映している形を覚えた値(ファイル.as_ref());
-        let 形を揃えた値 = if 形が替わったか {
-            self.with映している形を替えた値(選び)
-        } else {
-            Self { 選び, ..self.clone() }
-        };
+        let 形を揃えた値 = if 形が替わったか { self.with映している形を替えた値(選び) } else { Self { 選び, ..self.clone() } };
         let 形を揃えた値 = Self {
             下地の画像: 形を揃えた値.下地の画像.filter(|画像| プレハブ.モデル全体の値().名前付きの画像map().find画像(*画像).is_some()),
             ..形を揃えた値
