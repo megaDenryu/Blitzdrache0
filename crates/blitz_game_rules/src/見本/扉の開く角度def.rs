@@ -25,8 +25,7 @@ impl 扉の開く角度 {
 
 #[cfg(feature = "editor")]
 impl blitz_game_catalog::目録に書く欄の型 for 扉の開く角度 {
-    fn 欄の値の記述() -> blitz_game_catalog::欄の値の記述 {
-        let 既定値 = blitz_game_catalog::コンポーネントの欄の角度::try_fromラジアン(f64::from(Self::default().ラジアン().値())).unwrap_or_else(|理由| panic!("扉の開く角度の既定値は有限の角度である(有限でないのはバグである): {理由}"));
-        blitz_game_catalog::欄の値の記述::角度(blitz_game_catalog::数の欄の記述::from既定値(既定値))
+    fn 欄の値の宣言() -> blitz_game_catalog::欄の値の宣言 {
+        blitz_game_catalog::欄の値の宣言::角度(f64::from(Self::default().ラジアン().値()))
     }
 }

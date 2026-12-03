@@ -53,8 +53,8 @@ impl 欄の選択肢の字句 {
         quote! {
             #[cfg(feature = "editor")]
             impl ::blitz_game_catalog::目録に書く欄の型 for #型 {
-                fn 欄の値の記述() -> ::blitz_game_catalog::欄の値の記述 {
-                    ::blitz_game_catalog::欄の値の記述::選択肢(::blitz_game_catalog::選択肢の欄の記述::from選択肢の宣言(#既定値, &[#(#選択肢list),*]))
+                fn 欄の値の宣言() -> ::blitz_game_catalog::欄の値の宣言 {
+                    ::blitz_game_catalog::欄の値の宣言::選択肢 { 既定値: #既定値, 選べる名前list: ::std::vec![#(#選択肢list),*] }
                 }
             }
         }

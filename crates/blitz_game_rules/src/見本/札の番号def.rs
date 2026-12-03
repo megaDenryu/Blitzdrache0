@@ -18,8 +18,7 @@ impl 札の番号 {
 
 #[cfg(feature = "editor")]
 impl blitz_game_catalog::目録に書く欄の型 for 札の番号 {
-    fn 欄の値の記述() -> blitz_game_catalog::欄の値の記述 {
-        let 既定値 = blitz_game_catalog::コンポーネントの欄の番号::from番号(Self::default().番号());
-        blitz_game_catalog::欄の値の記述::番号(blitz_game_catalog::数の欄の記述::from既定値(既定値))
+    fn 欄の値の宣言() -> blitz_game_catalog::欄の値の宣言 {
+        blitz_game_catalog::欄の値の宣言::番号(Self::default().番号())
     }
 }

@@ -35,13 +35,6 @@ impl 選択肢の欄の記述 {
         Ok(Self { 既定値, 選べる名前list })
     }
 
-    /// 選択肢の derive が enum の選択肢から書いた、既定値と選べる名前の列から作る。derive は、名前が空でないことと、名前が重ならないことと、既定値が選べる名前にあることを確かめてから書くので、拒まれたらバグである。
-    pub fn from選択肢の宣言(既定値: &'static str, 選べる名前list: &'static [&'static str]) -> Self {
-        let 名前にする = |名前: &str| 選択肢の名前::try_from文字列(名前.to_owned()).unwrap_or_else(|理由| panic!("選択肢の derive は空の名前を書かない(書いたのはバグである): {理由}"));
-        Self::try_from既定値と選べる名前list(名前にする(既定値), 選べる名前list.iter().map(|名前| 名前にする(名前)).collect())
-            .unwrap_or_else(|理由| panic!("選択肢の derive は重なる名前と選べる名前に無い既定値を書かない(書いたのはバグである): {理由}"))
-    }
-
     /// 既定値。
     pub fn 既定値(&self) -> &選択肢の名前 {
         &self.既定値
