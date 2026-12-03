@@ -41,8 +41,7 @@ impl 映している形の選び {
     #[must_use]
     pub(crate) fn with映すファイル(self, 映すファイル: 開いている編集ファイルの識別子) -> Self {
         Self {
-            映すファイル: Some(映すファイル),
-            ..self
+            映すファイル: Some(映すファイル), ..self
         }
     }
 
