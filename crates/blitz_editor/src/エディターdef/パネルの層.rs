@@ -36,6 +36,8 @@ mod ファイルを映すパネルの登録の行listdef;
 mod ファイルを映すパネルの組def;
 #[path = "パネルの層/ファイルを映す結果def.rs"]
 mod ファイルを映す結果def;
+#[path = "パネルの層/プレハブごとの選びdef.rs"]
+mod プレハブごとの選びdef;
 #[path = "パネルの層/借りたパネルdef.rs"]
 mod 借りたパネルdef;
 #[path = "パネルの層/入力を受けるパネルdef.rs"]
@@ -69,6 +71,7 @@ pub(super) use ファイルを映すパネルの登録の行def::ファイルを
 pub(super) use ファイルを映すパネルの登録の行listdef::ファイルを映すパネルの登録の行List;
 pub(super) use ファイルを映すパネルの組def::ファイルを映すパネルの組;
 pub(super) use ファイルを映す結果def::ファイルを映すResult;
+pub(super) use プレハブごとの選びdef::プレハブごとの選び;
 pub(super) use 借りたパネルdef::借りたパネル;
 pub(super) use 入力を受けるパネルdef::{入力を受けるパネル, 見下ろし図の入力を受けるパネル};
 pub(super) use 入力を受けるパネルの組def::入力を受けるパネルの組;
