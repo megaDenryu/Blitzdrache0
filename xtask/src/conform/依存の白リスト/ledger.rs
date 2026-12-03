@@ -83,6 +83,9 @@
 //! どちらもエディターだけが使い、ゲームの実行ファイルの側の行(blitz_app と共有の層)に書かないことが、ゲームの実行ファイルに入らないことの強制である(参照: `_doc/設計/ミュシャ風の装飾/任務Aの設計.md` の節2と判断1)。
 //! blitz_component_behavior はコンポーネントの基本的な振る舞い(trait)と不変の識別子だけを持つクレートであり、配布するゲームに入るので、設計解釈マーカーのための blitz_design(依存ゼロ)のほかには依存しない。
 //! blitz_game_catalog はゲームの物とコンポーネントの目録の型と目録のファイルの読み書きのクレートであり、serde と serde_json と、設計解釈マーカーのための blitz_design と、目録のファイルのパスを宣言するための blitz_file(どちらも依存ゼロ)だけを知り、エンジンにもエディターにも依存しない。ゲームのクレートは feature editor のときだけ、プレハブのコアと層5の画面と層6は常に使う(参照: `_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md` の「持ち主と依存の向き」)。
+//! blitz_game_derive はゲームの物の型・ゲームのコンポーネント・欄の選択肢の derive を書く手続きマクロのクレートであり、syn・quote・proc-macro2 だけを知る。書く実装が名指す振る舞いのクレートと目録のクレートには依存せず、展開先がそれらに依存する(参照: README「利用ライブラリ」syn + quote + proc-macro2 の採用審査)。
+//! blitz_game_catalog_export は目録を書き出す実行ファイルであり、ゲームのクレートと目録のクレートと、引数のプロジェクトフォルダーを絶対パスにする blitz_file だけを知る。目録のクレートは自分の feature editor のときだけ持つ。
+//! blitz_game_rules の blitz_component_behavior と blitz_game_derive は見本のゲームの物の型とゲームのコンポーネントの derive のため、blitz_game_catalog は feature editor のときだけ持つ任意の依存である。blitz_engine_shared の3つは、共有DLLの依存の包含の検査がゲームのクレートの依存(任意の依存を含む)を包むことを求めるためである。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -95,7 +98,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 57] = [
+pub(super) const 白リスト: [(&str, &[&str]); 59] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -176,17 +179,25 @@ pub(super) const 白リスト: [(&str, &[&str]); 57] = [
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_component_behavior", &["blitz_design"]),                                                                       // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存は設計解釈マーカーだけ
     ("blitz_game_catalog", &["blitz_design", "blitz_file", "serde", "serde_json"]),                                        // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
-    ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
+    ("blitz_game_derive", &["proc-macro2", "quote", "syn"]),                                                               // ゲームの物の型とコンポーネントと欄の選択肢の derive。字句を読む道具だけを知る
+    (
+        "blitz_game_rules",
+        &["blitz_component_behavior", "blitz_design", "blitz_engine", "blitz_game", "blitz_game_catalog", "blitz_game_derive", "blitz_math", "blitz_render", "blitz_world_execution"],
+    ), // 2つのゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
+    ("blitz_game_catalog_export", &["blitz_file", "blitz_game_catalog", "blitz_game_rules"]), // 目録を書き出す実行ファイル。blitz_game_catalog は feature editor のときだけ
     (
         "blitz_engine_shared",
         &[
             "blitz_appearance",
             "blitz_collision",
+            "blitz_component_behavior",
             "blitz_design",
             "blitz_display",
             "blitz_engine",
             "blitz_file",
             "blitz_game",
+            "blitz_game_catalog",
+            "blitz_game_derive",
             "blitz_math",
             "blitz_render",
             "blitz_running_world",

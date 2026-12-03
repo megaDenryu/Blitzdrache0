@@ -6,17 +6,22 @@ version.workspace = true
 [lints]
 workspace = true
 
+# blitz_component_behavior と blitz_game_derive は、見本のゲームの物の型とゲームのコンポーネントの derive のため。blitz_game_catalog は feature editor のときだけ、derive が書く目録の実装と、目録に載せる型の一覧のために使う。
+# 参照: _doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md の「持ち主と依存の向き」
 [dependencies]
+blitz_component_behavior = { path = "../blitz_component_behavior" }
 blitz_design = { path = "../blitz_design" }
+blitz_game_catalog = { path = "../blitz_game_catalog", optional = true }
+blitz_game_derive = { path = "../blitz_game_derive" }
 blitz_world_execution = { path = "../blitz_world_execution" }
 blitz_game = { path = "../blitz_game" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
 
-# 再生中のインスペクターへ見せる処理。開発中のビルド(ゲームのDLL)だけが付け、配布するゲームのビルドは付けない。
+# 再生中のインスペクターへ見せる処理と、目録へ書く実装。開発中のビルド(ゲームのDLL)と目録を書き出す実行ファイルだけが付け、配布するゲームのビルドは付けない。
 [features]
-editor = []
+editor = ["dep:blitz_game_catalog"]
 
 [dev-dependencies]
 blitz_world_execution = { path = "../blitz_world_execution", features = ["test準備"] }

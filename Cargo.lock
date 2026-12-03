@@ -742,11 +742,14 @@ dependencies = [
  "ash-window",
  "blitz_appearance",
  "blitz_collision",
+ "blitz_component_behavior",
  "blitz_design",
  "blitz_display",
  "blitz_engine",
  "blitz_file",
  "blitz_game",
+ "blitz_game_catalog",
+ "blitz_game_derive",
  "blitz_math",
  "blitz_render",
  "blitz_running_world",
@@ -808,6 +811,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_game_catalog_export"
+version = "0.1.0"
+dependencies = [
+ "blitz_file",
+ "blitz_game_catalog",
+ "blitz_game_rules",
+]
+
+[[package]]
+name = "blitz_game_derive"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.0",
+]
+
+[[package]]
 name = "blitz_game_dll_loader"
 version = "0.1.0"
 dependencies = [
@@ -839,9 +860,12 @@ dependencies = [
 name = "blitz_game_rules"
 version = "0.1.0"
 dependencies = [
+ "blitz_component_behavior",
  "blitz_design",
  "blitz_engine",
  "blitz_game",
+ "blitz_game_catalog",
+ "blitz_game_derive",
  "blitz_math",
  "blitz_render",
  "blitz_world_execution",

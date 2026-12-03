@@ -1,0 +1,25 @@
+[package]
+name = "blitz_game_catalog_export"
+edition.workspace = true
+version.workspace = true
+
+# 目録を書き出す実行ファイル。feature editor を付けたときだけ組む。付けないワークスペース全体のビルド(cargo check --workspace)では、この実行ファイルを組まない。
+[[bin]]
+name = "blitz_game_catalog_export"
+path = "src/main.rs"
+required-features = ["editor"]
+
+[lints]
+workspace = true
+
+# ゲームのクレート(blitz_game_rules)が公開する目録に載せる型の一覧を目録にし、引数のプロジェクトフォルダーの中の、目録のクレート(blitz_game_catalog)が宣言したパスへ書く。
+# blitz_file は、引数のプロジェクトフォルダーを絶対ディレクトリパスにするため。
+# 参照: _doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md の「持ち主と依存の向き」と契約B5
+[dependencies]
+blitz_file = { path = "../blitz_file" }
+blitz_game_catalog = { path = "../blitz_game_catalog", optional = true }
+blitz_game_rules = { path = "../blitz_game_rules" }
+
+# ゲームのクレートの目録の実装を組む。今のゲームのDLLと同じく、自分の feature の中でゲームのクレートの editor を付け、ワークスペース全体のビルドに editor を混ぜない。目録のクレートもこの feature のときだけ持つ。
+[features]
+editor = ["dep:blitz_game_catalog", "blitz_game_rules/editor"]
