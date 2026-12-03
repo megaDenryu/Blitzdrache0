@@ -10,7 +10,6 @@ use std::collections::BTreeSet;
 use super::モデルの色::選択の強調の色;
 use super::線の頂点::to線の頂点;
 use super::辺の端の番号の組::calc縁を成す隣り合う組list;
-use crate::モデルの配置::toモデルのワールド位置;
 use crate::見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
 
 /// 縁を面の中心へ寄せる割合。0なら縁と重なり、1なら中心の1点に潰れる。
@@ -25,7 +24,7 @@ pub(super) fn calc選んだ面の内側の線list(見せる位置: &見せる位
 
 // 面の角をモデルの配置でワールド位置へ変換し、面の中心へ寄せて、隣り合う角どうしを結んだ線。
 fn calc面の内側の線list(見せる位置: &見せる位置つきのメッシュ<'_>, 面: &メッシュの面) -> Vec<[重ね描きの頂点; 2]> {
-    let 角list: Vec<位置<ワールド>> = 面.角list().iter().map(|番号| toモデルのワールド位置(見せる位置.位置(*番号))).collect();
+    let 角list: Vec<位置<ワールド>> = 面.角list().iter().map(|番号| 見せる位置.ワールド位置(*番号)).collect();
     let 中心 = calc面の中心(&角list);
     let 寄せた角list: Vec<位置<ワールド>> = 角list.iter().map(|角| 中心.変位を足す((*角 - 中心).比で伸ばす(1.0 - 縁を面の中心へ寄せる割合))).collect();
     calc縁を成す隣り合う組list(&寄せた角list).into_iter().map(|(一方, 他方)| [一方, 他方].map(|角| to線の頂点(角, 選択の強調の色))).collect()
