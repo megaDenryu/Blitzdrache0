@@ -53,7 +53,7 @@ impl ストローク {
             return;
         }
         if let Some(結果) = self.calc仮に当てた層の結果(管理) {
-            self.仮の形.置き換える(self.塗り先.ファイル(), 結果);
+            self.仮の形.置き換える(self.塗り先.形(), 結果);
         }
     }
 
