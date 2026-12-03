@@ -5,7 +5,7 @@
 
 use std::any::TypeId;
 
-use blitz_editor_core::ファイルの種類の名前;
+use blitz_editor_core::{ファイルの種類, ファイルの種類の名前};
 use blitz_editor_view::{ファイルを映すパネルの値, ファイルを映すパネルの名乗り, ファイルを映すパネルの識別子};
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブの種類};
 
