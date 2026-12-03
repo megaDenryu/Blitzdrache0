@@ -7,7 +7,6 @@
 use blitz_editor_view::ギズモの操作Kind;
 use blitz_model_editing_view::モデルの仮の形;
 
-use super::super::開いている形を探す::find開いている形;
 use super::super::{ギズモの線を置くときに借りるもの, 軸ごとの取っ手, 道具が借りるもの};
 use super::控えたギズモの原点def::控えたギズモの原点;
 use super::頂点のギズモのドラッグdef::頂点のギズモのドラッグ;
@@ -80,7 +79,7 @@ impl 頂点のギズモ {
     pub(super) fn 描く前に揃える(&mut self, 借りるもの: &ギズモの線を置くときに借りるもの<'_>) {
         match self {
             Self::つかんでいる(ドラッグ) => {
-                if let Some(今の形) = find開いている形(借りるもの.開いているファイルの管理, ドラッグ.動かす頂点().形()) {
+                if let Some(今の形) = ドラッグ.動かす頂点().形().find映している形(借りるもの.開いているファイルの管理) {
                     ドラッグ.仮の形を揃える(&今の形);
                 }
             }

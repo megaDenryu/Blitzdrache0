@@ -7,8 +7,8 @@ use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_view::{ギズモの操作Kind, 倍精度の位置};
 use blitz_math::ワールド;
 use blitz_model_editing_view::{toモデルのワールド位置, シーンビューで扱う形, 仮のモデルの骨格};
+use blitz_prefab_editing_core::プレハブ;
 
-use super::super::開いている形を探す::find開いているプレハブ;
 use super::super::{ギズモの線を置くときに借りるもの, 軸ごとの取っ手, 道具が借りるもの};
 use super::動かす骨def::動かす骨;
 use super::骨を動かすドラッグdef::骨を動かすドラッグ;
@@ -65,8 +65,8 @@ impl 骨のギズモ {
         let Some(ドラッグ) = self.ドラッグ.as_mut() else {
             return;
         };
-        if let Some(プレハブ) = find開いているプレハブ(開いているファイルの管理, ドラッグ.動かす骨().ファイル()) {
-            ドラッグ.仮のモデルの骨格を揃える(プレハブ);
+        if let Some(開いているプレハブ) = 開いているファイルの管理.開いているファイルlist().find型付きのファイル::<プレハブ>(ドラッグ.動かす骨().ファイル()) {
+            ドラッグ.仮のモデルの骨格を揃える(開いているプレハブ.ファイル());
         }
     }
 

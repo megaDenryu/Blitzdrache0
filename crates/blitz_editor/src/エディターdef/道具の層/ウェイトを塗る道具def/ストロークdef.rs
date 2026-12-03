@@ -9,7 +9,6 @@ use blitz_model_editing_core::{層の計算の結果, 形Command};
 use blitz_model_editing_view::{ブラシの当たり, モデルの仮の形};
 use blitz_prefab_editing_core::{プレハブCommand, 映している形};
 
-use super::super::開いている形を探す::find開いている形;
 use super::ストロークのコマンドの変換errordef::ストロークのコマンドの変換Error;
 use super::ストロークの仮の形def::ストロークの仮の形;
 use super::塗り先def::塗り先;
@@ -61,7 +60,7 @@ impl ストローク {
 
     /// 放したときに当てるコマンド。量が空か、スキンの層の結果に塗った頂点が1つも無ければ、当てるものが無いため None を返す。塗り先の形を持つプレハブが開いていないか、塗り先の形かスキンの層が無いか、量から塗る量を作れなければ、失敗である。
     pub(super) fn try_toウェイトを塗るコマンド(&self, 管理: &開いているファイルの管理) -> Result<Option<プレハブCommand>, ストロークのコマンドの変換Error> {
-        let 今の形 = find開いている形(管理, self.塗り先.形()).ok_or(ストロークのコマンドの変換Error::塗り先の形が無い)?;
+        let 今の形 = self.塗り先.形().find映している形(管理).ok_or(ストロークのコマンドの変換Error::塗り先の形が無い)?;
         Ok(self.try_toコマンドを作る(&今の形)?.map(|コマンド| self.塗り先.形().toプレハブcommand(コマンド)))
     }
 
@@ -72,7 +71,7 @@ impl ストローク {
 
     // 量を塗るコマンドを仮に当てた、積み重ねの一番上の層の結果。塗り先の形が無いか、コマンドを作れないか、コマンドの確認に通らなければ None を返す。
     fn calc仮に当てた層の結果(&self, 管理: &開いているファイルの管理) -> Option<層の計算の結果> {
-        let 今の形 = find開いている形(管理, self.塗り先.形())?;
+        let 今の形 = self.塗り先.形().find映している形(管理)?;
         let コマンド = self.try_toコマンドを作る(&今の形).ok().flatten()?;
         今の形.形の編集先().try_calcコマンドを仮に当てた層の結果(&コマンド, self.塗り先.一番上の層()).ok()
     }

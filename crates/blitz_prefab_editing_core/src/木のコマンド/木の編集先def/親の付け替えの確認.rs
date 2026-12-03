@@ -19,7 +19,7 @@ impl 木の編集先<'_> {
     ) -> Result<木の書き換え, 木のコマンドの確認Error> {
         let (ノード, 前の親) = self.try_find根でないノードと親(識別子)?;
         let 新しい親のノード = self.try_findノード(新しい親)?;
-        if self.木.calc部分木の識別子list(識別子).contains(&新しい親) {
+        if self.木.部分木に含むか(識別子, 新しい親) {
             return Err(木のコマンドの確認Error::閉路を作る付け替え {
                 ゲームオブジェクト: 識別子, 新しい親
             });
