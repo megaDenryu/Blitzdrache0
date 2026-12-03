@@ -315,6 +315,7 @@ pub use モデルの編集モードdef::モデルの編集モード;
 pub use モデルの表示def::UVが未設定の画像付きの面の数;
 pub use モデルの表示def::モデルの表示;
 pub use モデルの表示def::モデルの表示Error;
+pub use モデルの表示def::描けなかった形;
 pub use モデルの表示def::薄く描く形の表示;
 pub use モデルの配置def::モデルの配置;
 pub use モデルを指すカーソルdef::モデルを指すカーソル;
