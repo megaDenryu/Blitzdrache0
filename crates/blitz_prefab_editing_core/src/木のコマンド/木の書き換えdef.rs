@@ -5,7 +5,7 @@
 
 use std::collections::BTreeMap;
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::M不変Data;
 use blitz_model_editing_core::形の識別子;
 
 use crate::形map::{形の出し入れ, 形の項目};
@@ -20,7 +20,6 @@ pub struct 木の書き換え {
 }
 
 impl M不変Data for 木の書き換え {}
-impl MValueObject for 木の書き換え {}
 
 impl 木の書き換え {
     // 木と形Mapへ差し替えと出し入れを当て、当てた後の木と形Mapと、逆の書き換えを返す。

@@ -9,7 +9,7 @@ use blitz_model_editing_core::{モデルの骨格, 形, 形の識別子};
 
 use super::ノード素データdef::ノード素データ;
 use super::{プレハブのreadError, プレハブの値の確認Error, プレハブの符号化結果, プレハブの頭素データ};
-use crate::{アセットの識別子, ゲームオブジェクトの木, ゲームオブジェクトの識別子, プレハブ, 形Map, 形の名前, 形の項目};
+use crate::{アセットの識別子, ゲームオブジェクトの木, ゲームオブジェクトの識別子, プレハブ, 共有される形, 形Map, 形の名前, 形の項目};
 
 impl プレハブの頭素データ {
     pub(super) fn try_intoプレハブと符号化結果(self, 塊list: &[識別子の付いた塊], 発行元: 塊の識別子の発行元) -> Result<ファイルと使い回す符号化結果<プレハブ>, プレハブのreadError> {
@@ -42,7 +42,7 @@ impl プレハブの頭素データ {
                 return Err(プレハブの値の確認Error::形の識別子が使えない { 形 });
             }
             let 形の値 = 形::try_parse保存の形のバイト列(塊.バイト列()).map_err(|理由| プレハブの値の確認Error::形の塊を読めない { 形, 理由 })?;
-            項目map.insert(形, 形の項目::from名前と形(形の名前::try_from文字列(&目次.名前)?, Arc::new(形の値)));
+            項目map.insert(形, 形の項目::from名前と形(形の名前::try_from文字列(&目次.名前)?, Arc::new(共有される形::from形(形の値))));
             形の塊map.insert(形, 塊.clone());
         }
         Ok((形Map::from項目mapと次に発行する識別子(項目map, 次に発行する形), 形の塊map))

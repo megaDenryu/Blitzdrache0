@@ -8,14 +8,14 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{形, 形の書き換え, 形の書き換えの当て先};
 
-use super::形の更新番号;
+use super::{共有される形, 形の更新番号};
 use crate::形の名前;
 
 /// 形の項目とは、形Mapの1項目として持つ、形の名前と、形と、形ごとの更新番号の組のことである。2つの項目は、名前と形が等しければ等しい(更新番号は変わったかを見分けるための番号であり、中身ではない)。
 #[derive(Debug, Clone)]
 pub struct 形の項目 {
     名前: 形の名前,
-    形: Arc<形>,
+    形: Arc<共有される形>,
     更新番号: 形の更新番号,
 }
 
@@ -24,23 +24,23 @@ impl MValueObject for 形の項目 {}
 
 impl PartialEq for 形の項目 {
     fn eq(&self, 他: &Self) -> bool {
-        self.名前 == 他.名前 && (Arc::ptr_eq(&self.形, &他.形) || self.形 == 他.形)
+        self.名前 == 他.名前 && (Arc::ptr_eq(&self.形, &他.形) || self.形.形() == 他.形.形())
     }
 }
 
 impl Borrow<形> for 形の項目 {
     fn borrow(&self) -> &形 {
-        &self.形
+        self.形.形()
     }
 }
 
 impl 形の書き換えの当て先 for 形の項目 {
     // 形を書き換え、更新番号を次へ進める。取り消しの書き換えを当てるときも進める。
     fn apply形の書き換え(self, 書き換え: 形の書き換え) -> (Self, 形の書き換え) {
-        let (形, 逆の書き換え) = self.形.apply形の書き換え(書き換え);
+        let (形, 逆の書き換え) = 共有される形::take書き換える形(self.形).apply書き換え(書き換え);
         let 項目 = Self {
             名前: self.名前,
-            形,
+            形: Arc::new(共有される形::from形(形)),
             更新番号: self.更新番号.次(),
         };
         (項目, 逆の書き換え)
@@ -49,7 +49,7 @@ impl 形の書き換えの当て先 for 形の項目 {
 
 impl 形の項目 {
     // 名前と形から、更新番号を0にした項目を作る。新しく作った形と、ファイルから読んだ形に使う。
-    pub(crate) fn from名前と形(名前: 形の名前, 形: Arc<形>) -> Self {
+    pub(crate) fn from名前と形(名前: 形の名前, 形: Arc<共有される形>) -> Self {
         Self {
             名前,
             形,
@@ -64,11 +64,11 @@ impl 形の項目 {
 
     /// 形。
     pub fn 形(&self) -> &形 {
-        &self.形
+        self.形.形()
     }
 
     /// 形を共有する `Arc`。部分木を複製するときに、形を複製せずに同じ形を持たせるために使う。
-    pub fn 共有する形(&self) -> &Arc<形> {
+    pub fn 共有する形(&self) -> &Arc<共有される形> {
         &self.形
     }
 

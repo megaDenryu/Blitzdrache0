@@ -36,7 +36,6 @@ pub enum プレハブの書き換え {
 }
 
 impl M不変Data for プレハブの書き換え {}
-impl MValueObject for プレハブの書き換え {}
 
 /// 骨格の変化とは、ファイル全体の値のコマンドがモデルの骨格を変えるかどうかのことである。骨のコマンドは変え、画像と材質のコマンドは変えない。取り消しも同じ答えになる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -5,9 +5,9 @@
 use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_model_editing_core::{形, 形の識別子};
+use blitz_model_editing_core::形の識別子;
 
-use crate::{ゲームオブジェクトの名前, ローカル変換, 形の名前};
+use crate::{ゲームオブジェクトの名前, ローカル変換, 共有される形, 形の名前};
 
 /// 兄弟の中の添字とは、親の子の列の中の位置(0から数える)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -28,12 +28,12 @@ impl 兄弟の中の添字 {
     }
 }
 
-/// 新しい形とは、コマンドが形Mapへ新しく入れる形の、識別子・名前・形の組のことである。識別子は、画面がプレハブの次に発行する形の識別子を読んで入れる。形は画面が作る(箱だけの形なら `形::default()`)。
+/// 新しい形とは、コマンドが形Mapへ新しく入れる形の、識別子・名前・形の組のことである。識別子は、画面がプレハブの次に発行する形の識別子を読んで入れる。形は画面が作る(箱だけの形なら `形::default()` を包む)。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 新しい形 {
     識別子: 形の識別子,
     名前: 形の名前,
-    形: Arc<形>,
+    形: Arc<共有される形>,
 }
 
 impl M不変Data for 新しい形 {}
@@ -41,7 +41,7 @@ impl MValueObject for 新しい形 {}
 
 impl 新しい形 {
     /// 識別子と名前と形から作る。
-    pub fn from識別子と名前と形(識別子: 形の識別子, 名前: 形の名前, 形: Arc<形>) -> Self {
+    pub fn from識別子と名前と形(識別子: 形の識別子, 名前: 形の名前, 形: Arc<共有される形>) -> Self {
         Self { 識別子, 名前, 形 }
     }
 
@@ -56,7 +56,7 @@ impl 新しい形 {
     }
 
     /// 形。
-    pub fn 形(&self) -> &Arc<形> {
+    pub fn 形(&self) -> &Arc<共有される形> {
         &self.形
     }
 }
