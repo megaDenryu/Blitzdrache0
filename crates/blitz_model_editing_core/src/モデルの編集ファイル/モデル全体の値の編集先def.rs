@@ -44,27 +44,27 @@ impl<'a, 項目: Borrow<形>> モデル全体の値の編集先<'a, 項目> {
         Ok(書き換え.intoモデルの骨格の置き換え().unwrap_or_else(|| self.全体の値.モデルの骨格().clone()))
     }
 
-    pub(crate) fn check骨を足す(&self, 骨: 骨の識別子, 親: Option<骨の識別子>, 配置: &骨の配置) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
+    fn check骨を足す(&self, 骨: 骨の識別子, 親: Option<骨の識別子>, 配置: &骨の配置) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
         Ok(self.モデルの骨格の編集先().check骨を足す(骨, 親, 配置)?)
     }
 
-    pub(crate) fn check骨を消す(&self, 骨: 骨の識別子) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
+    fn check骨を消す(&self, 骨: 骨の識別子) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
         Ok(self.モデルの骨格の編集先().check骨を消す(骨)?)
     }
 
-    pub(crate) fn check骨を動かす(&self, 骨: 骨の識別子, 配置: &骨の配置) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
+    fn check骨を動かす(&self, 骨: 骨の識別子, 配置: &骨の配置) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
         Ok(self.モデルの骨格の編集先().check骨を動かす(骨, 配置)?)
     }
 
-    pub(crate) fn check骨の親を変える(&self, 骨: 骨の識別子, 親: Option<骨の識別子>) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
+    fn check骨の親を変える(&self, 骨: 骨の識別子, 親: Option<骨の識別子>) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
         Ok(self.モデルの骨格の編集先().check骨の親を変える(骨, 親)?)
     }
 
-    pub(crate) fn check画像のコマンド(&self, コマンド: &モデルの画像Command) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
+    fn check画像のコマンド(&self, コマンド: &モデルの画像Command) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
         Ok(名前付きの画像Mapの編集先::fromモデル全体の値(self.全体の値).checkコマンド(コマンド)?)
     }
 
-    pub(crate) fn check材質のコマンド(&self, コマンド: &モデルの材質Command) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
+    fn check材質のコマンド(&self, コマンド: &モデルの材質Command) -> Result<モデル全体の値の書き換え, モデル全体の値のコマンドの確認Error> {
         Ok(材質Mapの編集先::fromモデル全体の値と形map(self.全体の値, self.形map).checkコマンド(コマンド)?)
     }
 

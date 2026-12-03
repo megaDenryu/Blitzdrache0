@@ -56,7 +56,7 @@ impl<'a> 形の編集先<'a> {
     }
 
     // 足す層がスキンの層ならモデルの骨格にある骨だけを指し、材質の層なら材質Mapにある材質だけを指すかを確認してから、積み重ねの確認を通す。
-    pub(crate) fn check層を足す(&self, 添字: 操作の層の添字, 層: 層の識別子, 中身: &操作の層の中身) -> Result<形の書き換え, 形のコマンドの確認Error> {
+    fn check層を足す(&self, 添字: 操作の層の添字, 層: 層の識別子, 中身: &操作の層の中身) -> Result<形の書き換え, 形のコマンドの確認Error> {
         if let Some(無い指す先) = self.全体の値.find層の中身が指す先のうち無いもの(中身) {
             return Err(match 無い指す先 {
                 層が指す先::骨(骨) => 形のコマンドの確認Error::スキンの層がモデルの骨格に無い骨を指している { 層, 骨 },
@@ -66,27 +66,27 @@ impl<'a> 形の編集先<'a> {
         self.形.積み重ね().check層を足す(添字, 層, 中身).map(形の書き換え::from積み重ねの書き換え)
     }
 
-    pub(crate) fn check箱へ操作を足す(&self, 箱: 層の識別子, 操作: &箱へ足す操作) -> Result<形の書き換え, 形のコマンドの確認Error> {
+    fn check箱へ操作を足す(&self, 箱: 層の識別子, 操作: &箱へ足す操作) -> Result<形の書き換え, 形のコマンドの確認Error> {
         手動編集の層の編集先::try_from操作の層(操作の層の編集に使う参照::try_from名指した層(self.形, 箱)?)?.check箱へ操作を足す(操作)
     }
 
-    pub(crate) fn check当て先を失った選択を外す(&self, 層: 層の識別子) -> Result<形の書き換え, 形のコマンドの確認Error> {
+    fn check当て先を失った選択を外す(&self, 層: 層の識別子) -> Result<形の書き換え, 形のコマンドの確認Error> {
         手動編集の層の編集先::try_from操作の層(操作の層の編集に使う参照::try_from名指した層(self.形, 層)?)?.check当て先を失った選択を外す()
     }
 
-    pub(crate) fn checkスキンウェイトのコマンド(&self, コマンド: &モデルのスキンウェイトCommand) -> Result<形の書き換え, 形のコマンドの確認Error> {
+    fn checkスキンウェイトのコマンド(&self, コマンド: &モデルのスキンウェイトCommand) -> Result<形の書き換え, 形のコマンドの確認Error> {
         Ok(書き込み先のスキンの層::try_from形とモデルの骨格と層(self.形, self.全体の値.モデルの骨格(), コマンド.名指した層())?.checkコマンド(コマンド)?)
     }
 
-    pub(crate) fn checkシェイプキーのコマンド(&self, コマンド: &モデルのシェイプキーCommand) -> Result<形の書き換え, 形のコマンドの確認Error> {
+    fn checkシェイプキーのコマンド(&self, コマンド: &モデルのシェイプキーCommand) -> Result<形の書き換え, 形のコマンドの確認Error> {
         Ok(self.形.try_toシェイプキーの編集先(コマンド.名指した層())?.checkコマンド(コマンド)?)
     }
 
-    pub(crate) fn check_uvのコマンド(&self, コマンド: &モデルのUVCommand) -> Result<形の書き換え, 形のコマンドの確認Error> {
+    fn check_uvのコマンド(&self, コマンド: &モデルのUVCommand) -> Result<形の書き換え, 形のコマンドの確認Error> {
         Ok(書き込み先のUVの層::try_from操作の層(操作の層の編集に使う参照::try_from名指した層(self.形, コマンド.名指した層())?)?.checkコマンド(コマンド)?)
     }
 
-    pub(crate) fn check材質の層のコマンド(&self, コマンド: &モデルの材質の層Command) -> Result<形の書き換え, 形のコマンドの確認Error> {
+    fn check材質の層のコマンド(&self, コマンド: &モデルの材質の層Command) -> Result<形の書き換え, 形のコマンドの確認Error> {
         Ok(書き込み先の材質の層::try_from操作の層(操作の層の編集に使う参照::try_from名指した層(self.形, コマンド.名指した層())?)?.checkコマンド(コマンド, self.全体の値.材質map())?)
     }
 }
