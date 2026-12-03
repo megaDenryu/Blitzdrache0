@@ -7,9 +7,10 @@ use super::{目録のファイルのparseError, 目録のファイルの壊れ�
 use crate::目録;
 
 impl 目録 {
-    /// 目録のファイルへ書く中身。読み書きするバージョンを付けた JSON の文字列である。
-    pub fn try_to目録のファイルの中身(&self) -> Result<String, serde_json::Error> {
+    /// 目録のファイルへ書く中身。読み書きするバージョンを付けた、整形した JSON の文字列である。
+    pub fn to目録のファイルの中身(&self) -> String {
         serde_json::to_string_pretty(&目録のファイルの素データ::from目録(self))
+            .unwrap_or_else(|理由| panic!("目録のファイルの素データは文字列でない鍵の表を持たないので JSON へ書ける(書けなかったのはバグである): {理由}"))
     }
 
     /// 目録のファイルの中身を読んで目録にする。形式のバージョンが合わないか、中身が壊れていれば拒む。

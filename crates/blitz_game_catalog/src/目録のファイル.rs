@@ -4,6 +4,8 @@
 
 #[path = "目録のファイル/欄の記述の素データdef.rs"]
 mod 欄の記述の素データdef;
+#[path = "目録のファイル/目録のファイルのjsonのparseerrordef.rs"]
+mod 目録のファイルのjsonのparseerrordef;
 #[path = "目録のファイル/目録のファイルのparseerrordef.rs"]
 mod 目録のファイルのparseerrordef;
 #[path = "目録のファイル/目録のファイルの中身の読み書き.rs"]
@@ -17,6 +19,7 @@ mod 目録のファイルの素データdef;
 #[path = "目録のファイル/目録の形式のバージョンdef.rs"]
 mod 目録の形式のバージョンdef;
 
+pub use 目録のファイルのjsonのparseerrordef::目録のファイルのJSONのparseError;
 pub use 目録のファイルのparseerrordef::目録のファイルのparseError;
 pub use 目録のファイルのパスの宣言::目録のファイルのパス;
 pub use 目録のファイルの壊れ方def::目録のファイルの壊れ方;
