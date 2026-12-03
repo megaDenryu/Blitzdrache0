@@ -17,7 +17,7 @@ Blitzdrache0 は、Rust で書くゲームエンジンとエディターであ�
 5. 前例として読む: 見せる欄の値 `crates/blitz_world_execution/src/見せる欄def/見せる欄の値def.rs`(型は共有しないが、選択肢をそろえる)、プレハブのアセットの識別子とゲームオブジェクトの識別子(`crates/blitz_prefab_editing_core/src/` の識別子の型)、形式のバージョンの扱い(`crates/blitz_form_version_json` と `.claude/規約/保存の形のバージョン.md`)
 6. Rust のクレートを作るので `~/.claude/skills/rust/SKILL.md`(特に1節と9節)。保存の形式を作るので `~/.claude/規約/保存するデータの形式の版.md`
 7. 語彙: `_doc/計画/ユビキタス言語/README.md` の読み方に従い、触る領域の確定した語と裁定待ちの語。新しい名前は裁定待ちの語へ登録する。新しい語が要るときは `~/.claude/skills/translation-choice/SKILL.md`
-8. 足場テストを書くので、`~/.claude/skills/test-policy/SKILL.md` の足場テストの節と、リポジトリの `.claude/規約/テストの方針.md`(足場テストの名前と置き場所)
+8. 足場テストを書くので、`~/.claude/skills/test-policy/SKILL.md` のうち足場テストを書いた所と、リポジトリの `.claude/規約/テストの方針.md`(足場テストの名前と置き場所)
 
 ## 作るもの
 
