@@ -14,7 +14,7 @@ use blitz_model_editing_core::{
     モデルのシェイプキーCommand, 一番上まで仮に当てる事前計算, 仮に当てた層の結果と一番上の結果, 層の計算の結果, 層の識別子, 形Command, 箱へ足す操作, 頂点の変位, 頂点の変位List, 頂点の変位Listの生成Error, 頂点の識別子
 };
 use blitz_model_editing_view::{シーンビューで扱う形, ファイルの中の形の識別子, ファイルの中の形の識別子と更新番号, モデルの仮の形, モデルの仮の形の世代番号, 扱う層の範囲};
-use blitz_prefab_editing_core::{プレハブCommand, 映している形};
+use blitz_prefab_editing_core::映している形;
 
 use super::放したときのコマンドdef::放したときのコマンド;
 use super::頂点を動かす先def::頂点を動かす先;
@@ -83,10 +83,7 @@ impl 動かす頂点の集まり {
             return 放したときのコマンド::動かしていない;
         }
         match self.try_to頂点の変位list(変位) {
-            Ok(変位list) => 放したときのコマンド::作れた(プレハブCommand::形 {
-                形: self.形.形().形(),
-                コマンド: self.to頂点を動かすコマンド(変位list),
-            }),
+            Ok(変位list) => 放したときのコマンド::作れた(self.形.形().toプレハブcommand(self.to頂点を動かすコマンド(変位list))),
             Err(理由) => 放したときのコマンド::作れなかった(理由),
         }
     }
