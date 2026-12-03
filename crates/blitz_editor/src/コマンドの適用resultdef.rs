@@ -36,6 +36,10 @@ impl コマンドの適用Result {
     pub(crate) fn into通ったら完了を知らせる知らせlist(self, 通ったときの知らせの文: String) -> Vec<お知らせ欄への命令> {
         let 通ったか = matches!(self, Self::当てた { .. });
         let 知らせlist = self.into前の失敗のお知らせを消す知らせlist();
-        if 通ったか { 知らせlist.into_iter().chain(std::iter::once(お知らせ欄への命令::完了を知らせる(通ったときの知らせの文))).collect() } else { 知らせlist }
+        if 通ったか {
+            知らせlist.into_iter().chain(std::iter::once(お知らせ欄への命令::完了を知らせる(通ったときの知らせの文))).collect()
+        } else {
+            知らせlist
+        }
     }
 }
