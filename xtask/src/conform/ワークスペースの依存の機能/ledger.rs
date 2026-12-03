@@ -52,7 +52,7 @@ pub(super) const 機能台帳: [機能台帳の項; 34] = [
     機能台帳の項::new("qrcode", false, &[]),      // Web の画面のパネルの QR コードで新設。blitz_editor_viewのみが依存し、既定機能のimageとsvgを切る
     機能台帳の項::new("winresource", false, &[]), // エディターのアプリのアイコンの埋め込みで新設。blitz_editorのビルドスクリプトのみが使い、既定機能のtomlを切る
     機能台帳の項::new("libloading", true, &[]),   // 試遊のDLLで新設。blitz_game_dll_loaderのみが直接依存し、ゲームのDLLを実行時に読み込む(ashの既定機能loadedも推移する依存として使う)
-    機能台帳の項::new("proc-macro2", true, &[]), // ゲームの物の型とコンポーネントの derive(#373 の任務B)で新設。blitz_game_deriveのみが直接依存する
-    機能台帳の項::new("quote", true, &[]),       // 同上
-    機能台帳の項::new("syn", true, &[]),         // 同上。既定機能の derive と parsing で struct と enum と属性を読む
+    機能台帳の項::new("proc-macro2", true, &[]),  // ゲームの物の型とコンポーネントの derive(#373 の任務B)で新設。blitz_game_deriveのみが直接依存する
+    機能台帳の項::new("quote", true, &[]),        // 同上
+    機能台帳の項::new("syn", true, &[]),          // 同上。既定機能の derive と parsing で struct と enum と属性を読む
 ];

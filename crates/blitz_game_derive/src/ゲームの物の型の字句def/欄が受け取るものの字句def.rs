@@ -15,9 +15,9 @@ pub(crate) struct 欄が受け取るものの字句 {
 
 // 欄の種類とは、判断11の欄の4種類のどれかと、その相手の型のことである。
 enum 欄の種類 {
-    自分の値(Type),          // ゲームのコンポーネントの型
-    部分木から集めた物(Type), // 集めるゲームのコンポーネントの型
-    入れ子のゲームの物(Type), // 相手のゲームの物の型
+    自分の値(Type),             // ゲームのコンポーネントの型
+    部分木から集めた物(Type),   // 集めるゲームのコンポーネントの型
+    入れ子のゲームの物(Type),   // 相手のゲームの物の型
     エディターで結ぶ参照(Type), // 相手のゲームの物の型
 }
 
@@ -141,7 +141,9 @@ fn try_find型の引数<'a>(型: &'a Type, 名前: &str) -> syn::Result<Option<&
         return Ok(None);
     }
     let 引数をちょうど1つ書いていない = || syn::Error::new_spanned(最後の段, format!("{名前} には型の引数をちょうど1つ書く"));
-    let PathArguments::AngleBracketed(引数) = &最後の段.arguments else { return Err(引数をちょうど1つ書いていない()) };
+    let PathArguments::AngleBracketed(引数) = &最後の段.arguments else {
+        return Err(引数をちょうど1つ書いていない());
+    };
     match (引数.args.len(), 引数.args.first()) {
         (1, Some(GenericArgument::Type(引数の型))) => Ok(Some(引数の型)),
         _ => Err(引数をちょうど1つ書いていない()),

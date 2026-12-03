@@ -43,9 +43,7 @@ impl 欄の選択肢の字句 {
             return Err(syn::Error::new(入力.ident.span(), "既定値にする選択肢1つに #[既定値] を書く"));
         };
         Ok(Self {
-            型: 入力.ident.clone(),
-            既定値,
-            選択肢list,
+            型: 入力.ident.clone(), 既定値, 選択肢list
         })
     }
 

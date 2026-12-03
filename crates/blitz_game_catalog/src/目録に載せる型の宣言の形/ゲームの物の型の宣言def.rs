@@ -8,7 +8,7 @@ use crate::{ゲームの物の型の不変の識別子, ゲームの物の型の
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ゲームの物の型の宣言 {
     不変の識別子: &'static str,
-    名前: &'static str,                        // 名前を置かなければ不変の識別子と同じ
+    名前: &'static str,                          // 名前を置かなければ不変の識別子と同じ
     欄の宣言list: Vec<ゲームの物の型の欄の宣言>, // struct の欄の順
 }
 

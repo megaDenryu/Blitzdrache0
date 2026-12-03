@@ -45,7 +45,10 @@ impl ゲームの物の型の欄の字句 {
 
     // ゲームの物の型の欄の宣言を作る式。
     pub(super) fn to欄の宣言(&self) -> TokenStream {
-        let Self { 名前の文字列, 旧名list, 受け取るもの, .. } = self;
+        let Self {
+            名前の文字列, 旧名list, 受け取るもの,
+        ..
+        } = self;
         let 受け取るものの宣言 = 受け取るもの.to宣言();
         let 任意か = 受け取るもの.任意か();
         quote!(::blitz_game_catalog::ゲームの物の型の欄の宣言::from名前と受け取るもの(#名前の文字列, #受け取るものの宣言) #(.with旧名(#旧名list))* .with任意か(#任意か))

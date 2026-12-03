@@ -8,7 +8,7 @@ use crate::{ゲームのコンポーネントの不変の識別子, ゲームの
 #[derive(Debug, Clone, PartialEq)]
 pub struct ゲームのコンポーネントの宣言 {
     不変の識別子: &'static str,
-    名前: &'static str,                       // 名前を置かなければ不変の識別子と同じ
+    名前: &'static str,                          // 名前を置かなければ不変の識別子と同じ
     欄の宣言list: Vec<コンポーネントの欄の宣言>, // struct の欄の順
 }
 
@@ -42,11 +42,7 @@ impl ゲームのコンポーネントの宣言 {
     pub fn try_intoゲームのコンポーネントの記述(self) -> Result<ゲームのコンポーネントの記述, 目録に載せる型の宣言の変換Error> {
         let Self { 不変の識別子, 名前, 欄の宣言list } = self;
         let 欄の記述list = 欄の宣言list.into_iter().map(コンポーネントの欄の宣言::try_into欄の記述).collect::<Result<Vec<_>, _>>()?;
-        let 記述 = ゲームのコンポーネントの記述::try_from識別子と名前と欄の記述list(
-            ゲームのコンポーネントの不変の識別子::try_from文字列(不変の識別子.to_owned())?,
-            型の名前::try_from文字列(名前.to_owned())?,
-            欄の記述list,
-        )?;
+        let 記述 = ゲームのコンポーネントの記述::try_from識別子と名前と欄の記述list(ゲームのコンポーネントの不変の識別子::try_from文字列(不変の識別子.to_owned())?, 型の名前::try_from文字列(名前.to_owned())?, 欄の記述list)?;
         Ok(記述)
     }
 }

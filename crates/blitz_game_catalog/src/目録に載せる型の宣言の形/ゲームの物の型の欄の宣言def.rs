@@ -42,7 +42,9 @@ impl ゲームの物の型の欄の宣言 {
 
     // ゲームの物の型の欄へ変える。名前か旧名か相手の識別子が空なら拒む。
     pub(super) fn try_intoゲームの物の型の欄(self) -> Result<ゲームの物の型の欄, 目録に載せる型の宣言の変換Error> {
-        let Self { 名前, 旧名list, 受け取るもの, 任意か } = self;
+        let Self {
+            名前, 旧名list, 受け取るもの, 任意か
+        } = self;
         let mut 名前と旧名 = 欄の名前と旧名::from名前(欄の名前::try_from文字列(名前.to_owned())?);
         for 旧名 in 旧名list {
             名前と旧名 = 名前と旧名.with旧名(欄の名前::try_from文字列(旧名.to_owned())?);

@@ -29,9 +29,7 @@ impl ゲームの物の型の字句 {
         let 欄list = try_名前の付いた欄list(入力, "ゲームの物の型")?.into_iter().map(ゲームの物の型の欄の字句::try_from欄).collect::<syn::Result<Vec<_>>>()?;
         check欄の名前が重ならない(欄list.iter().flat_map(ゲームの物の型の欄の字句::iter名前と旧名))?;
         Ok(Self {
-            型: 入力.ident.clone(),
-            不変の識別子,
-            欄list,
+            型: 入力.ident.clone(), 不変の識別子, 欄list
         })
     }
 

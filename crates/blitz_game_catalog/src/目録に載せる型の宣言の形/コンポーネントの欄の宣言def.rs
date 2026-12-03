@@ -10,7 +10,7 @@ use crate::{欄の値の記述, 欄の名前, 欄の名前と旧名, 欄の記�
 pub struct コンポーネントの欄の宣言 {
     名前: &'static str,
     旧名list: Vec<&'static str>, // 属性で書いた順
-    値の記述: 欄の値の記述,        // 欄の型が答えた、範囲を持たない記述
+    値の記述: 欄の値の記述,      // 欄の型が答えた、範囲を持たない記述
     下限: Option<範囲の端の数>,
     上限: Option<範囲の端の数>,
 }
@@ -51,7 +51,9 @@ impl コンポーネントの欄の宣言 {
 
     // 欄の記述へ変える。名前か旧名が空か、範囲が値の記述に置けなければ拒む。
     pub(super) fn try_into欄の記述(self) -> Result<欄の記述, 目録に載せる型の宣言の変換Error> {
-        let Self { 名前, 旧名list, 値の記述, 下限, 上限 } = self;
+        let Self {
+            名前, 旧名list, 値の記述, 下限, 上限
+        } = self;
         let 名前 = 欄の名前::try_from文字列(名前.to_owned())?;
         let mut 名前と旧名 = 欄の名前と旧名::from名前(名前.clone());
         for 旧名 in 旧名list {

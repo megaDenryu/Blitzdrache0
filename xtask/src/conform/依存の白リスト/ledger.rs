@@ -182,9 +182,19 @@ pub(super) const 白リスト: [(&str, &[&str]); 59] = [
     ("blitz_game_derive", &["proc-macro2", "quote", "syn"]),                                                               // ゲームの物の型とコンポーネントと欄の選択肢の derive。字句を読む道具だけを知る
     (
         "blitz_game_rules",
-        &["blitz_component_behavior", "blitz_design", "blitz_engine", "blitz_game", "blitz_game_catalog", "blitz_game_derive", "blitz_math", "blitz_render", "blitz_world_execution"],
+        &[
+            "blitz_component_behavior",
+            "blitz_design",
+            "blitz_engine",
+            "blitz_game",
+            "blitz_game_catalog",
+            "blitz_game_derive",
+            "blitz_math",
+            "blitz_render",
+            "blitz_world_execution",
+        ],
     ), // 2つのゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
-    ("blitz_game_catalog_export", &["blitz_file", "blitz_game_catalog", "blitz_game_rules"]), // 目録を書き出す実行ファイル。blitz_game_catalog は feature editor のときだけ
+    ("blitz_game_catalog_export", &["blitz_file", "blitz_game_catalog", "blitz_game_rules"]),                              // 目録を書き出す実行ファイル。blitz_game_catalog は feature editor のときだけ
     (
         "blitz_engine_shared",
         &[
