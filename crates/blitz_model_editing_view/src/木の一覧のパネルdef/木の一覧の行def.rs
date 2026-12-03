@@ -29,7 +29,14 @@ impl 木の一覧の行 {
                 continue;
             };
             let 開いているか = !閉じている行.contains(&識別子);
-            行list.push(Self::from識別子とゲームオブジェクト(識別子, 深さ, ゲームオブジェクト, !子list.is_empty(), 開いているか, 選んだゲームオブジェクト == Some(識別子)));
+            行list.push(Self::from識別子とゲームオブジェクト(
+                識別子,
+                深さ,
+                ゲームオブジェクト,
+                !子list.is_empty(),
+                開いているか,
+                選んだゲームオブジェクト == Some(識別子),
+            ));
             if 開いているか {
                 積み.extend(子list.iter().rev().map(|子| (*子, 深さ + 1)));
             }
