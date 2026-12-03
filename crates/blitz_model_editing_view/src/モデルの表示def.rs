@@ -51,6 +51,8 @@ mod 描画束の材質listdef;
 mod 材質スロットの割り振りdef;
 #[path = "モデルの表示def/線の頂点.rs"]
 mod 線の頂点;
+#[path = "モデルの表示def/薄く描く形の表示def.rs"]
+mod 薄く描く形の表示def;
 #[path = "モデルの表示def/辺の端の番号の組.rs"]
 mod 辺の端の番号の組;
 #[path = "モデルの表示def/辺の線list.rs"]
@@ -71,8 +73,6 @@ mod 面の材質の控えdef;
 mod 面の法線と接線def;
 #[path = "モデルの表示def/面の距離の上限.rs"]
 mod 面の距離の上限;
-#[path = "モデルの表示def/薄く描く形の表示def.rs"]
-mod 薄く描く形の表示def;
 
 use blitz_editor_draw_bundle::{描画束の借用, 描画束の番号の割り当て};
 use blitz_engine::{メッシュデータ, 世界の境界箱};
