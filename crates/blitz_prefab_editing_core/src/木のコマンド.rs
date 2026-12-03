@@ -12,9 +12,12 @@ mod 木のコマンドの確認errordef;
 mod 木の書き換えdef;
 #[path = "木のコマンド/木の編集先def.rs"]
 mod 木の編集先def;
+#[path = "木のコマンド/新しいローカル変換mapdef.rs"]
+mod 新しいローカル変換mapdef;
 
 pub use 木commanddef::木Command;
-pub use 木のコマンドの値def::{付けるコンポーネント, 付け替えた後のローカル変換, 作るゲームオブジェクト, 兄弟の中の添字, 新しい形};
+pub use 新しいローカル変換mapdef::新しいローカル変換Map;
+pub use 木のコマンドの値def::{付けるコンポーネント, 作るゲームオブジェクト, 兄弟の中の添字, 新しい形};
 pub use 木のコマンドの確認errordef::木のコマンドの確認Error;
 pub use 木の書き換えdef::木の書き換え;
 pub(crate) use 木の書き換えdef::木の書き換えの組み立て;

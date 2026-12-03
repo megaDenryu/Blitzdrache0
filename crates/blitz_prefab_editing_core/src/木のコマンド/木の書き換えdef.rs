@@ -4,13 +4,14 @@
 //! 参照: `_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md` の契約2。
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use blitz_design::M不変Data;
 use blitz_model_editing_core::形の識別子;
 
-use crate::形map::{形の出し入れ, 形の項目};
+use crate::形map::形の出し入れ;
 use crate::木の形::{ノードの差し替え, 木のノード};
-use crate::{ゲームオブジェクトの木, ゲームオブジェクトの識別子, 形Map};
+use crate::{ゲームオブジェクトの木, ゲームオブジェクトの識別子, 共有される形, 形Map, 形の名前};
 
 /// 木の書き換えとは、確認を通った木Commandの適用と取り消しに使う、木の表の項目の差し替えと、形Mapの形の出し入れの組のことである。作れるのは確認だけであり、中身は見せない。
 #[derive(Debug, Clone)]
@@ -52,14 +53,14 @@ impl 木の書き換えの組み立て {
         self.set差し替え(識別子, None);
     }
 
-    // 形Mapに無い識別子へ、形の項目を入れる。
-    pub(crate) fn set形を入れる(&mut self, 形: 形の識別子, 項目: 形の項目) {
-        self.形の出し入れlist.push(形の出し入れ { 形, 項目: Some(項目) });
+    // 形Mapに無い識別子へ、名前と形を入れる。更新番号は当てるときに形Mapが発行する。
+    pub(crate) fn set形を入れる(&mut self, 形: 形の識別子, 名前: 形の名前, 共有する形: Arc<共有される形>) {
+        self.形の出し入れlist.push(形の出し入れ::入れる { 形, 名前, 共有する形 });
     }
 
     // 形Mapにある形を消す。
     pub(crate) fn set形を消す(&mut self, 形: 形の識別子) {
-        self.形の出し入れlist.push(形の出し入れ { 形, 項目: None });
+        self.形の出し入れlist.push(形の出し入れ::消す { 形 });
     }
 
     pub(crate) fn into書き換え(self) -> 木の書き換え {

@@ -9,7 +9,7 @@ use blitz_model_editing_core::形の識別子;
 use super::木の編集先;
 use crate::木のコマンド::木の書き換えの組み立て;
 use crate::木の形::木のノード;
-use crate::{ゲームオブジェクト, ゲームオブジェクトの識別子, 形の項目, 木のコマンドの確認Error, 木の書き換え};
+use crate::{ゲームオブジェクト, ゲームオブジェクトの識別子, 木のコマンドの確認Error, 木の書き換え};
 
 impl 木の編集先<'_> {
     pub(super) fn check部分木を複製する(
@@ -37,7 +37,7 @@ impl 木の編集先<'_> {
         }
         for (元の形, 新しい形) in &形の対応 {
             let 元の項目 = self.find形(*元の形)?;
-            組み立て.set形を入れる(*新しい形, 形の項目::from名前と形(元の項目.名前().clone(), 元の項目.共有する形().clone()));
+            組み立て.set形を入れる(*新しい形, 元の項目.名前().clone(), 元の項目.共有する形().clone());
         }
         let 根の位置 = 親のノード.子list().iter().position(|子| *子 == 部分木の根).map_or(0, |位置| 位置 + 1);
         let mut 親の子list = 親のノード.子list().to_vec();
