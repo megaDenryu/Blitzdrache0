@@ -802,6 +802,7 @@ name = "blitz_game_catalog"
 version = "0.1.0"
 dependencies = [
  "blitz_design",
+ "blitz_file",
  "serde",
  "serde_json",
 ]
