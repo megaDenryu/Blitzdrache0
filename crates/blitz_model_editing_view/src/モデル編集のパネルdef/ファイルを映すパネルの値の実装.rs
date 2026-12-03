@@ -28,7 +28,7 @@ impl ファイルを映すパネルの値 for モデル編集のパネル {
     fn with映すファイル(&self, 識別子: 開いている編集ファイルの識別子) -> Self {
         Self {
             映すファイル: Some(識別子),
-            ..self.with映す形を替えた値(self.選び)
+            ..self.with映している形を替えた値(self.選び)
         }
     }
 
