@@ -37,7 +37,8 @@ impl 扱う形の鍵と配置 {
     #[must_use]
     pub(super) fn with仮の形の世代番号(self, 世代番号: モデルの仮の形の世代番号) -> Self {
         Self {
-            鍵: self.鍵.with仮の形の世代番号(世代番号), ..self
+            鍵: self.鍵.with仮の形の世代番号(世代番号),
+            ..self
         }
     }
 
