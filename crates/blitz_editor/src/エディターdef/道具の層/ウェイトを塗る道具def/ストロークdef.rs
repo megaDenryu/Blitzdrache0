@@ -5,7 +5,7 @@
 
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_editor_view::ブラシの設定;
-use blitz_model_editing_core::{形Command, 層の計算の結果};
+use blitz_model_editing_core::{層の計算の結果, 形Command};
 use blitz_model_editing_view::{ブラシの当たり, モデルの仮の形};
 use blitz_prefab_editing_core::{プレハブCommand, 映している形};
 
@@ -62,10 +62,7 @@ impl ストローク {
     /// 放したときに当てるコマンド。量が空か、スキンの層の結果に塗った頂点が1つも無ければ、当てるものが無いため None を返す。塗り先の形を持つプレハブが開いていないか、塗り先の形かスキンの層が無いか、量から塗る量を作れなければ、失敗である。
     pub(super) fn try_toウェイトを塗るコマンド(&self, 管理: &開いているファイルの管理) -> Result<Option<プレハブCommand>, ストロークのコマンドの変換Error> {
         let 今の形 = find開いている形(管理, self.塗り先.形()).ok_or(ストロークのコマンドの変換Error::塗り先の形が無い)?;
-        Ok(self.try_toコマンドを作る(&今の形)?.map(|コマンド| プレハブCommand::形 {
-            形: self.塗り先.形().形(),
-            コマンド,
-        }))
+        Ok(self.try_toコマンドを作る(&今の形)?.map(|コマンド| プレハブCommand::形 { 形: self.塗り先.形().形(), コマンド }))
     }
 
     /// 塗り先のファイルの識別子。
