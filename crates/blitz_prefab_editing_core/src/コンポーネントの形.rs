@@ -10,11 +10,17 @@ mod コンポーネントdef;
 mod コンポーネントkinddef;
 #[path = "コンポーネントの形/コンポーネントlistdef.rs"]
 mod コンポーネントlistdef;
+#[path = "コンポーネントの形/値を置き換える欄def.rs"]
+mod 値を置き換える欄def;
 #[path = "コンポーネントの形/形のコンポーネントdef.rs"]
 mod 形のコンポーネントdef;
+#[path = "コンポーネントの形/欄の値の置き換えerrordef.rs"]
+mod 欄の値の置き換えerrordef;
 
 pub use ゲームのコンポーネントdef::ゲームのコンポーネント;
 pub use コンポーネントdef::コンポーネント;
 pub use コンポーネントkinddef::コンポーネントKind;
 pub use コンポーネントlistdef::{コンポーネントList, コンポーネントListの生成Error};
+pub use 値を置き換える欄def::値を置き換える欄;
 pub use 形のコンポーネントdef::形のコンポーネント;
+pub(crate) use 欄の値の置き換えerrordef::欄の値の置き換えError;
