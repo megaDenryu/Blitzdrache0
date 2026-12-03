@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use crate::{有限の実数の生成Error, コンポーネントの欄の値Kind};
+use crate::{コンポーネントの欄の値Kind, 有限の実数の生成Error};
 
 /// 欄の値の記述の置き換えErrorとは、欄の値の記述へ下限か上限を置いた記述を作れない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

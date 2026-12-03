@@ -28,7 +28,9 @@ impl From<目録のファイルの壊れ方> for 目録のファイルのparseEr
 impl fmt::Display for 目録のファイルのparseError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::形式のバージョンが合わない { 読んだバージョン, 読み書きするバージョン } => write!(
+            Self::形式のバージョンが合わない {
+                読んだバージョン, 読み書きするバージョン
+            } => write!(
                 f,
                 "目録のファイルの形式のバージョン(リリース{}・開発{})が、読み書きするバージョン(リリース{}・開発{})と違うので読まなかった",
                 読んだバージョン.リリースバージョン(),

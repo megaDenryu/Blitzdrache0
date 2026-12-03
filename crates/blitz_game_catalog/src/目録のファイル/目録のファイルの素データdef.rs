@@ -69,11 +69,7 @@ impl 目録のファイルの素データ {
             .into_iter()
             .map(|素データ| ゲームの物の型の記述::try_from識別子と名前と欄list(素データ.識別子, 素データ.名前, 素データ.欄list))
             .collect::<Result<Vec<_>, _>>()?;
-        let ゲームのコンポーネントの記述list = self
-            .ゲームのコンポーネントの記述list
-            .into_iter()
-            .map(ゲームのコンポーネントの記述の素データ::try_into記述)
-            .collect::<Result<Vec<_>, _>>()?;
+        let ゲームのコンポーネントの記述list = self.ゲームのコンポーネントの記述list.into_iter().map(ゲームのコンポーネントの記述の素データ::try_into記述).collect::<Result<Vec<_>, _>>()?;
         目録::try_from記述list(ゲームの物の型の記述list, ゲームのコンポーネントの記述list).map_err(目録のファイルの壊れ方::from)
     }
 }

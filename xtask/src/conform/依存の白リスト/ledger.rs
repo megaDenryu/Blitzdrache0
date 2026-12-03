@@ -174,8 +174,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 57] = [
     ("blitz_art_nouveau_ornament", &["blitz_design", "thiserror"]),                                                        // ミュシャ風の装飾の核。egui もエディターの層もゲームも知らない
     ("blitz_art_nouveau_ornament_egui", &["blitz_art_nouveau_ornament", "blitz_design", "egui"]),                          // ミュシャ風の装飾を egui の図形へ変える。sengen_egui もエディターの層もゲームも知らない
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
-    ("blitz_component_behavior", &[]),                     // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存ゼロ
-    ("blitz_game_catalog", &["serde", "serde_json"]),     // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
+    ("blitz_component_behavior", &[]),                                                                                     // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存ゼロ
+    ("blitz_game_catalog", &["serde", "serde_json"]),                                                                      // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
     ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
     (
         "blitz_engine_shared",
