@@ -9,6 +9,7 @@
 //! - 展開した実装は `::blitz_component_behavior::…` と `::blitz_game_catalog::…` を根からのパスで名指す。そのため展開先は、振る舞いのクレート(`blitz_component_behavior`)に直接依存し、`editor` という名前の feature で目録のクレート(`blitz_game_catalog`)を開く。feature の名前が違うと、目録の側の実装が組まれない。
 //! - 見本(`blitz_game_rules` の `見本`)は、derive の展開の検査を兼ねる。目録の側の実装は feature editor のときだけ組まれるので、見本は feature editor を付けて組む(`cargo xtask verify` の静的解析の段が付ける)。
 //! - 範囲の属性の長さと角度の端には単位を付ける(`2メートル`・`90度`・`1.5ラジアン`)。番号の端は単位を付けない整数で書く。単位が欄の値の種類に合うかと、度からラジアンへの変換は、目録のクレートが受け持つ。
+//!
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断11、`_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md` の契約B5。
 
 #![forbid(unsafe_code)]
