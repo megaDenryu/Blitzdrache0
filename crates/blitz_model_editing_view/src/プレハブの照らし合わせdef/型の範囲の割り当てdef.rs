@@ -10,12 +10,14 @@ use blitz_game_catalog::ゲームの物の型の不変の識別子;
 use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの木, ゲームオブジェクトの識別子, コンポーネントKind};
 
 use super::型の範囲の中身def::型の範囲の中身;
+use super::型の範囲の持ち主def::型の範囲の持ち主;
 
 /// 型の範囲の割り当てとは、木の各ゲームオブジェクトが入る型の範囲の持ち主(型を持つ自分か、いちばん近い型を持つ祖先)と、型を持つゲームオブジェクトごとの型の範囲の中身の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 型の範囲の割り当て {
     持ち主map: BTreeMap<ゲームオブジェクトの識別子, ゲームオブジェクトの識別子>,     // どの型の範囲にも入らないゲームオブジェクトは載せない
     持ち主ごとの範囲の中身map: BTreeMap<ゲームオブジェクトの識別子, 型の範囲の中身>, // 鍵は範囲の持ち主(型を持つゲームオブジェクト)
+    型の範囲の持ち主map: BTreeMap<ゲームオブジェクトの識別子, 型の範囲の持ち主>,
 }
 
 impl M不変Data for 型の範囲の割り当て {}
@@ -25,6 +27,7 @@ impl 型の範囲の割り当て {
     /// 木を根から先行順にたどって、各ゲームオブジェクトの型の範囲の持ち主を決める。
     pub(super) fn from木(木: &ゲームオブジェクトの木) -> Self {
         let mut 持ち主map = BTreeMap::new();
+        let mut 型の範囲の持ち主map = BTreeMap::new();
         let mut 持ち主ごとのコンポーネントの数map: BTreeMap<ゲームオブジェクトの識別子, BTreeMap<コンポーネントKind, usize>> = BTreeMap::new();
         let mut 持ち主ごとの入れ子の型listmap: BTreeMap<ゲームオブジェクトの識別子, Vec<ゲームの物の型の不変の識別子>> = BTreeMap::new();
         let mut 積み = vec![(ゲームオブジェクトの識別子::根, None)];
@@ -39,8 +42,11 @@ impl 型の範囲の割り当て {
                     *数map.entry(コンポーネント.種類()).or_default() += 1;
                 }
             }
-            if let (Some(型), Some(親の持ち主)) = (自分の型, 親の持ち主) {
-                持ち主ごとの入れ子の型listmap.entry(親の持ち主).or_default().push(型.clone());
+            if let Some(型) = 自分の型 {
+                型の範囲の持ち主map.insert(識別子, 型の範囲の持ち主::from識別子と型と外側の持ち主(識別子, 型.clone(), 親の持ち主));
+                if let Some(親の持ち主) = 親の持ち主 {
+                    持ち主ごとの入れ子の型listmap.entry(親の持ち主).or_default().push(型.clone());
+                }
             }
             積み.extend(木.find子list(識別子).into_iter().flatten().map(|子| (*子, 持ち主)));
         }
@@ -49,7 +55,9 @@ impl 型の範囲の割り当て {
             .map(|(持ち主, 数map)| (持ち主, 型の範囲の中身::fromコンポーネントの数と入れ子の型(数map, 持ち主ごとの入れ子の型listmap.remove(&持ち主).unwrap_or_default())))
             .collect();
         Self {
-            持ち主map, 持ち主ごとの範囲の中身map
+            持ち主map,
+            持ち主ごとの範囲の中身map,
+            型の範囲の持ち主map,
         }
     }
 
@@ -61,5 +69,10 @@ impl 型の範囲の割り当て {
     /// 型を持つゲームオブジェクト(範囲の持ち主)の、型の範囲の中身。型を持たなければ無い。
     pub(super) fn 範囲の中身(&self, 持ち主: ゲームオブジェクトの識別子) -> Option<&型の範囲の中身> {
         self.持ち主ごとの範囲の中身map.get(&持ち主)
+    }
+
+    /// 型の範囲の持ち主と入れ子の関係を、照らし合わせの結果へ渡す。
+    pub(super) fn into型の範囲の持ち主map(self) -> BTreeMap<ゲームオブジェクトの識別子, 型の範囲の持ち主> {
+        self.型の範囲の持ち主map
     }
 }
