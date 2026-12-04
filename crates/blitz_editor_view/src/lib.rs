@@ -228,8 +228,8 @@ mod 道具の設定def;
 mod 道具の識別子def;
 #[path = "道具へ渡す操作def.rs"]
 mod 道具へ渡す操作def;
-#[path = "選びを替える求めdef.rs"]
-mod 選びを替える求めdef;
+#[path = "選びを替える要求def.rs"]
+mod 選びを替える要求def;
 #[path = "選んでいるものの操作def.rs"]
 mod 選んでいるものの操作def;
 #[path = "重ねる線.rs"]
@@ -352,6 +352,6 @@ pub use 道具の設定def::{
 };
 pub use 道具の識別子def::道具の識別子;
 pub use 道具へ渡す操作def::道具へ渡す操作;
-pub use 選びを替える求めdef::選びを替える求め;
+pub use 選びを替える要求def::選びを替える要求;
 pub use 選んでいるものの操作def::選んでいるものの操作;
 pub use 重ねる線::{シーンビューへ重ねる線, 重ねる折れ線, 重ねる点, 重ねる色};
