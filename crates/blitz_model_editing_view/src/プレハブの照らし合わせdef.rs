@@ -20,6 +20,7 @@ mod 欄の値の食い違いdef;
 mod 足りない枠def;
 
 pub(crate) use ゲームオブジェクトの照らし合わせdef::ゲームオブジェクトの照らし合わせ;
+pub(crate) use 型の範囲の中身def::型の範囲の中身;
 pub(crate) use 欄の値の食い違いdef::欄の値の食い違い;
 
 use std::collections::BTreeMap;

@@ -34,11 +34,6 @@ impl 型の範囲の中身 {
         self.コンポーネントを持つゲームオブジェクトの数map.get(種類).copied().unwrap_or_default()
     }
 
-    /// 範囲に直接入れ子になった、型を持つゲームオブジェクトの型。
-    pub(super) fn 入れ子の型list(&self) -> &[ゲームの物の型の不変の識別子] {
-        &self.入れ子の型list
-    }
-
     /// その型の入れ子のゲームの物が、範囲にあるか。
     pub(crate) fn 入れ子の型があるか(&self, 型: &ゲームの物の型の不変の識別子) -> bool {
         self.入れ子の型list.contains(型)
