@@ -12,7 +12,7 @@ use blitz_prefab_editing_core::コンポーネントKind;
 #[derive(Debug, Clone, PartialEq, Default)]
 pub(crate) struct 型の範囲の中身 {
     コンポーネントを持つゲームオブジェクトの数map: BTreeMap<コンポーネントKind, usize>, // 範囲の中で、その種類のコンポーネントを持つゲームオブジェクトの数
-    入れ子の型list: Vec<ゲームの物の型の不変の識別子>,                              // 範囲に直接入れ子になった、型を持つゲームオブジェクトの型
+    入れ子の型list: Vec<ゲームの物の型の不変の識別子>,                                  // 範囲に直接入れ子になった、型を持つゲームオブジェクトの型
 }
 
 impl M不変Data for 型の範囲の中身 {}
@@ -20,7 +20,9 @@ impl MValueObject for 型の範囲の中身 {}
 
 impl 型の範囲の中身 {
     /// 数えたコンポーネントの種類ごとの数と、入れ子の型から作る。
-    pub(super) fn fromコンポーネントの数と入れ子の型(コンポーネントを持つゲームオブジェクトの数map: BTreeMap<コンポーネントKind, usize>, 入れ子の型list: Vec<ゲームの物の型の不変の識別子>) -> Self {
+    pub(super) fn fromコンポーネントの数と入れ子の型(
+        コンポーネントを持つゲームオブジェクトの数map: BTreeMap<コンポーネントKind, usize>, 入れ子の型list: Vec<ゲームの物の型の不変の識別子>
+    ) -> Self {
         Self {
             コンポーネントを持つゲームオブジェクトの数map,
             入れ子の型list,

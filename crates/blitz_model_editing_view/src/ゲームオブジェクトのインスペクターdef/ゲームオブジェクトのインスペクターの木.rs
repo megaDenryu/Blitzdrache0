@@ -66,7 +66,14 @@ impl 映しているプレハブの材料 {
         let 設定のノードlist: Vec<ノード<ファイルを映すパネルの操作>> = 変換の欄のノード.into_iter().chain(形の文).chain(枠とメニュー).collect();
         let 配下から集めたもの = 選んだもの.照らし合わせの表示.as_ref().and_then(|表示| 表示.配下から集めたもの.as_ref()).map(|段| 段.木を組む());
         let 設定の見出し = (!設定のノードlist.is_empty()).then(|| -> ノード<ファイルを映すパネルの操作> { 文字表示("この物だけの設定").装飾(見出しの文字).into() });
-        let 縦に積むノードlist = std::iter::once(種類の文).chain(名前の欄のノードlist).chain(型の選び箱).chain(所属する型の行).chain(設定の見出し).chain(設定のノードlist).chain(配下から集めたもの).collect();
+        let 縦に積むノードlist = std::iter::once(種類の文)
+            .chain(名前の欄のノードlist)
+            .chain(型の選び箱)
+            .chain(所属する型の行)
+            .chain(設定の見出し)
+            .chain(設定のノードlist)
+            .chain(配下から集めたもの)
+            .collect();
         縦スクロール("ゲームオブジェクトのインスペクター", 縦に積むノードlist).into()
     }
 }
