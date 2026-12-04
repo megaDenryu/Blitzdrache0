@@ -19,7 +19,6 @@ mod 足りない枠def;
 
 pub(crate) use ゲームオブジェクトの照らし合わせdef::ゲームオブジェクトの照らし合わせ;
 pub(crate) use 欄の値の食い違いdef::欄の値の食い違い;
-pub(crate) use 足りない枠def::足りない枠;
 
 use std::collections::BTreeMap;
 

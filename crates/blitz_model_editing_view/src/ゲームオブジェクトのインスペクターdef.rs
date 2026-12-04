@@ -29,7 +29,6 @@ use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
 use crate::届いた目録と照らし合わせの控えdef::届いた目録と照らし合わせの控え;
-use crate::届いた目録の状態def::届いた目録の状態;
 use crate::映しているゲームオブジェクトの選びdef::映しているゲームオブジェクトの選び;
 use crate::映しているプレハブdef::映しているプレハブ;
 use インスペクターの確定前の入力def::インスペクターの確定前の入力;
@@ -91,14 +90,5 @@ impl ゲームオブジェクトのインスペクター {
     #[must_use]
     pub(crate) fn with確定前の入力(&self, 確定前の入力: インスペクターの確定前の入力) -> Self {
         Self { 確定前の入力, ..self.clone() }
-    }
-
-    /// 層6が届けた目録の状態を持った値。
-    #[must_use]
-    pub(crate) fn with届いた目録(&self, 目録: 届いた目録の状態) -> Self {
-        Self {
-            目録と控え: self.目録と控え.with届いた目録(目録),
-            ..self.clone()
-        }
     }
 }
