@@ -127,6 +127,10 @@ mod 複数のファイルを横断する検査;
 mod 見本の立体の整合;
 #[path = "conform/工程の時間の計測.rs"]
 mod 工程の時間の計測;
+#[path = "conform/検査対象の絞りdef.rs"]
+pub(crate) mod 検査対象の絞りdef;
+#[path = "conform/変えたファイルの取得.rs"]
+mod 変えたファイルの取得;
 #[path = "conform/規約の検査の入口.rs"]
 mod 規約の検査の入口;
 #[path = "conform/親の型を丸ごと受け取る自由関数.rs"]

@@ -78,6 +78,13 @@ pub enum 規約検査Error {
         パス: &'static str,
         宣言名: &'static str,
     },
+    絞りの指定に値が無い {
+        引数: &'static str,
+    }, // `--changed-since` の次に git の参照が無い
+    変えたファイルをgitから得られなかった {
+        参照: String,
+        理由: String,
+    }, // `--changed-since` の参照から先端までの差分を git に問い合わせられなかった
 }
 
 impl std::error::Error for 規約検査Error {}
