@@ -15,7 +15,7 @@ use crate::プレハブの照らし合わせdef::プレハブの照らし合わ�
 use crate::届いた目録の状態def::届いた目録の状態;
 
 /// ゲームの値の材料とは、ゲームの物の型の選び箱の中身と、コンポーネントの枠のListと、コンポーネントを付けるメニューの候補の組のことである。
-pub(super) struct ゲームの値の材料 {
+pub(in super::super) struct ゲームの値の材料 {
     pub(super) 宛先: ゲームの値の宛先,
     pub(super) 今の型の表示: String,
     pub(super) 型の選択肢list: Vec<(String, Option<ゲームの物の型の不変の識別子>)>, // 選び箱に出す文字と、選んだときの型(型を持たないなら無い)
@@ -25,7 +25,7 @@ pub(super) struct ゲームの値の材料 {
 
 impl ゲームの値の材料 {
     /// 選んだゲームオブジェクトから作る。整理用ゲームオブジェクトか、目録が読めていないか、照らし合わせが無ければ無い。
-    pub(super) fn from選んだゲームオブジェクト(
+    pub(in super::super) fn from選んだゲームオブジェクト(
         宛先: ゲームの値の宛先, ゲームオブジェクト: &ゲームオブジェクト, 目録: Option<&届いた目録の状態>, 照らし合わせ: Option<&プレハブの照らし合わせ>
     ) -> Option<Self> {
         let 対象 = ゲームオブジェクト.find_transform付き()?;
