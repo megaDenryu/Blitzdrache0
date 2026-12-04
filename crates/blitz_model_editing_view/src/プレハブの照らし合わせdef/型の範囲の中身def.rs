@@ -8,8 +8,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::ゲームの物の型の不変の識別子;
 use blitz_prefab_editing_core::コンポーネントKind;
 
-/// 型の範囲の中身とは、型を持つゲームオブジェクト1つの型の範囲の中の、コンポーネントの種類ごとのゲームオブジェクトの数と、範囲に直接入れ子になった型のListのことである。型を持たないゲームオブジェクトでは空である。
-#[derive(Debug, Clone, PartialEq, Default)]
+/// 型の範囲の中身とは、型を持つゲームオブジェクト1つの型の範囲の中の、コンポーネントの種類ごとのゲームオブジェクトの数と、範囲に直接入れ子になった型のListのことである。型を持たないゲームオブジェクトは、この値を持たない。
+#[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 型の範囲の中身 {
     コンポーネントを持つゲームオブジェクトの数map: BTreeMap<コンポーネントKind, usize>, // 範囲の中で、その種類のコンポーネントを持つゲームオブジェクトの数
     入れ子の型list: Vec<ゲームの物の型の不変の識別子>,                                  // 範囲に直接入れ子になった、型を持つゲームオブジェクトの型
