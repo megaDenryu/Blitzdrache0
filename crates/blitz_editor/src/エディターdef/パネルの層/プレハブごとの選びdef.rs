@@ -61,7 +61,7 @@ impl プレハブごとの選び {
     }
 
     /// 全部のプレハブの選びを、パネルへ届けたものとする。届ける回の終わりに1回呼ぶ。
-    pub(in super::super) fn 全部を届け済みにする(&mut self) {
+    pub(in super::super) fn set全部を届け済みにする(&mut self) {
         for 選び in self.選びmap.values_mut() {
             選び.届けていないか = false;
         }
