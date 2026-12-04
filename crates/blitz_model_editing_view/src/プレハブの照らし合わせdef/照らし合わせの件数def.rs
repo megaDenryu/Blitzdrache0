@@ -76,7 +76,7 @@ impl 照らし合わせの件数 {
     }
 
     /// 使われていない値が1件以上あるときの表示。
-    pub(crate) fn find使われていない値の件数の表示(&self) -> Option<String> {
+    pub(crate) fn calc使われていない値の件数の表示(&self) -> Option<String> {
         (self.使われていない値の件数 > 0).then(|| 件数の表示("使われていない値", self.使われていない値の件数))
     }
 }

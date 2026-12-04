@@ -42,9 +42,14 @@ impl 木の一覧の描画材料 {
             let mut 括弧map: HashMap<ゲームオブジェクトの識別子, 型の範囲の括弧> = HashMap::new();
             if let Some((目録, 結果)) = 目録と結果 {
                 for 行 in &行list {
-                    if let Some(持ち主) = 結果.find型の範囲の持ち主(行.識別子) {
-                        let 外側の色list: Vec<_> = 行.括弧の持ち主list.iter().skip(1).map(|識別子| 括弧map[識別子].色()).collect();
-                        let 括弧 = 型の範囲の括弧::from型と目録(持ち主.型(), 目録, &外側の色list);
+                    if let Some(始まり) = 結果.find型の範囲の始まり(行.識別子) {
+                        let 外側の色 = 始まり.外側の持ち主().map(|持ち主| {
+                            let Some(外側の括弧) = 括弧map.get(&持ち主) else {
+                                panic!("外側の範囲の持ち主は祖先であり、先行順で先に括弧を作る。持ち主: {持ち主:?}");
+                            };
+                            外側の括弧.色()
+                        });
+                        let 括弧 = 型の範囲の括弧::from型と目録と外側の色(始まり.型(), 目録, 外側の色);
                         括弧map.insert(行.識別子, 括弧);
                     }
                 }
