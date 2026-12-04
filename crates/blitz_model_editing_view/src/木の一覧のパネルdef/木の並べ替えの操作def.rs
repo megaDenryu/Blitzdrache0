@@ -9,8 +9,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオブジェクトの識別子, プレハブCommand, 兄弟の中の添字, 木Command};
 
-use super::木の一覧のパネル;
 use super::木のドロップ先def::木のドロップ先;
+use super::木の一覧のパネル;
 use crate::映しているプレハブdef::映しているプレハブ;
 use crate::木の一覧から運ばれるゲームオブジェクトdef::木の一覧から運ばれるゲームオブジェクト;
 
