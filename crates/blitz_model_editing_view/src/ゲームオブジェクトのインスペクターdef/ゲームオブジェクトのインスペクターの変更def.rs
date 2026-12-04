@@ -7,7 +7,7 @@ use blitz_editor_core::{開いているファイルの管理, 開いている編
 use blitz_editor_view::{ファイルを映すパネルの値, ファイルを映すパネルの変更, ファイルを映すパネルの操作, ファイルを映すパネルの新しい値と求める操作, 欄の操作};
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
-use super::ゲームの値の操作def::ゲームの値の操作;
+use super::ゲームの値def::ゲームの値の操作;
 use super::ゲームオブジェクトのインスペクター;
 use crate::ゲームのコンポーネントの欄def::ゲームのコンポーネントの欄;
 use crate::ゲームオブジェクトの欄def::ゲームオブジェクトの欄;
