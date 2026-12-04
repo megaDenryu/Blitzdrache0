@@ -14,7 +14,14 @@ use crate::ゲームのコンポーネントの欄の入力def::ゲームのコ�
 impl コンポーネントの欄の行の材料 {
     /// 欄の行1つの木を組む。
     pub(super) fn 木を組む(self, 宛先: ゲームの値の宛先, 入力: &ゲームのコンポーネントの欄の入力) -> ノード<ファイルを映すパネルの操作> {
-        let コンポーネントの欄の行の材料 { 見出し, 欄, 値の表記, 注意の文list, 警告の文list, ボタンlist } = self;
+        let コンポーネントの欄の行の材料 {
+            見出し,
+            欄,
+            値の表記,
+            注意の文list,
+            警告の文list,
+            ボタンlist,
+        } = self;
         let 本体: Vec<ノード<ファイルを映すパネルの操作>> = match 欄 {
             Some(欄) => 入力.欄listの木を組む(std::slice::from_ref(&欄)).into_iter().map(|木| 木.写す(move |操作| 宛先.to欄の操作(操作))).collect(),
             None => vec![文字表示(format!("{}: {}", 見出し, 値の表記.unwrap_or_default())).into()],
