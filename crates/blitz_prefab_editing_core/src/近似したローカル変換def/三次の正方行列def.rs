@@ -48,7 +48,7 @@ impl 三成分 {
         三成分([0, 1, 2].map(|軸| self.0[軸] + 相手.0[軸]))
     }
 
-    fn calc成分差の最大(&self, 相手: 三成分) -> f32 {
+    fn calc成分ごとの差の最大(&self, 相手: 三成分) -> f32 {
         [0, 1, 2].map(|軸| (self.0[軸] - 相手.0[軸]).abs()).into_iter().fold(0.0, f32::max)
     }
 }
@@ -75,7 +75,7 @@ impl 三次の正方行列 {
             let 次 = Self {
                 列list: [0, 1, 2].map(|軸| 回転.列list[軸].calc和(逆の転置.列list[軸]).calc倍(0.5)),
             };
-            let 差 = [0, 1, 2].map(|軸| 次.列list[軸].calc成分差の最大(回転.列list[軸])).into_iter().fold(0.0, f32::max);
+            let 差 = [0, 1, 2].map(|軸| 次.列list[軸].calc成分ごとの差の最大(回転.列list[軸])).into_iter().fold(0.0, f32::max);
             回転 = 次;
             if 差 <= 止める差 {
                 break;
@@ -88,7 +88,7 @@ impl 三次の正方行列 {
     pub(super) fn ずれが許容差以下か(&self, 回転: &Self, 大きさ: [f32; 3], 許容差の比: f32) -> bool {
         (0..3).all(|軸| {
             let 列 = self.列list[軸];
-            回転.列list[軸].calc倍(大きさ[軸]).calc成分差の最大(列) <= 許容差の比 * 列.calc長さ()
+            回転.列list[軸].calc倍(大きさ[軸]).calc成分ごとの差の最大(列) <= 許容差の比 * 列.calc長さ()
         })
     }
 
