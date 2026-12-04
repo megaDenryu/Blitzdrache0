@@ -41,8 +41,8 @@ mod 参照の候補mapdef;
 mod 参照の欄の操作def;
 #[path = "ゲームの値/参照の欄の木.rs"]
 mod 参照の欄の木;
-#[path = "ゲームの値/参照の欄の材料def.rs"]
-mod 参照の欄の材料def;
+#[path = "ゲームの値/参照の欄の行listdef.rs"]
+mod 参照の欄の行listdef;
 #[path = "ゲームの値/参照の欄の行の材料def.rs"]
 mod 参照の欄の行の材料def;
 #[path = "ゲームの値/所属する型の行の木.rs"]
