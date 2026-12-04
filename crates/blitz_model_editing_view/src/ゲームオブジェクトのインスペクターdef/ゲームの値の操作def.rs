@@ -6,6 +6,8 @@
 
 #[path = "ゲームの値の操作def/木のコマンドの計算.rs"]
 mod 木のコマンドの計算;
+#[path = "ゲームの値の操作def/押した時点の対象def.rs"]
+mod 押した時点の対象def;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルが求める操作;

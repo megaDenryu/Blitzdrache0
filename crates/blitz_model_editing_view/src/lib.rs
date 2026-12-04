@@ -134,8 +134,6 @@ mod 二択の選択肢def;
 mod 仮のモデルの骨格def;
 #[path = "仮の試しの姿勢def.rs"]
 mod 仮の試しの姿勢def;
-#[path = "保存してある欄の名前の探し方.rs"]
-mod 保存してある欄の名前の探し方;
 #[path = "値で塗り分けた面def.rs"]
 mod 値で塗り分けた面def;
 #[path = "値で塗り分けた面の作り直しerrordef.rs"]
@@ -228,8 +226,6 @@ mod 木の組み方;
 mod 材質の割り当ての押下def;
 #[path = "材質の層の欄の材料def.rs"]
 mod 材質の層の欄の材料def;
-#[path = "欄が受け取るものの読み取り.rs"]
-mod 欄が受け取るものの読み取り;
 #[path = "欄の値の変換.rs"]
 mod 欄の値の変換;
 #[path = "欄の確定errordef.rs"]
