@@ -8,7 +8,7 @@ use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子,
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 欄の値の食い違い {
     コンポーネント: ゲームのコンポーネントの不変の識別子,
-    欄: 欄の名前, // 保存してある欄の名前
+    欄: 欄の名前,             // 保存してある欄の名前
     判定: 欄の値の判定Result, // 合う以外
 }
 
