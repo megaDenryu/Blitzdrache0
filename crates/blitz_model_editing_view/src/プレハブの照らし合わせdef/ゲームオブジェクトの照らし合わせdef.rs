@@ -12,11 +12,11 @@ use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子,
 use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの木, ゲームオブジェクトの識別子, 外す値};
 
 use super::コンポーネントの照らし合わせdef::コンポーネントの照らし合わせ;
+use super::参照の食い違いdef::参照の食い違い;
 use super::型と参照の照らし合わせdef::型と参照の照らし合わせ;
 use super::型の範囲の中身def::型の範囲の中身;
 use super::型の範囲の割り当てdef::型の範囲の割り当て;
 use super::対象が持つ型の記述::find型の記述;
-use super::参照の食い違いdef::参照の食い違い;
 use super::欄の値の食い違いdef::欄の値の食い違い;
 use super::照らし合わせの件数def::照らし合わせの件数;
 use super::足りない枠def::足りない枠;

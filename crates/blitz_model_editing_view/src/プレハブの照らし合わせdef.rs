@@ -8,6 +8,14 @@
 mod ゲームオブジェクトの照らし合わせdef;
 #[path = "プレハブの照らし合わせdef/コンポーネントの照らし合わせdef.rs"]
 mod コンポーネントの照らし合わせdef;
+#[path = "プレハブの照らし合わせdef/参照の候補def.rs"]
+mod 参照の候補def;
+#[path = "プレハブの照らし合わせdef/参照の候補の表def.rs"]
+mod 参照の候補の表def;
+#[path = "プレハブの照らし合わせdef/参照の欄が求める型.rs"]
+mod 参照の欄が求める型;
+#[path = "プレハブの照らし合わせdef/参照の食い違いdef.rs"]
+mod 参照の食い違いdef;
 #[path = "プレハブの照らし合わせdef/型と参照の照らし合わせdef.rs"]
 mod 型と参照の照らし合わせdef;
 #[path = "プレハブの照らし合わせdef/型の範囲の中身def.rs"]
@@ -16,8 +24,6 @@ mod 型の範囲の中身def;
 mod 型の範囲の割り当てdef;
 #[path = "プレハブの照らし合わせdef/対象が持つ型の記述.rs"]
 mod 対象が持つ型の記述;
-#[path = "プレハブの照らし合わせdef/参照の食い違いdef.rs"]
-mod 参照の食い違いdef;
 #[path = "プレハブの照らし合わせdef/欄の値の食い違いdef.rs"]
 mod 欄の値の食い違いdef;
 #[path = "プレハブの照らし合わせdef/照らし合わせの件数def.rs"]
@@ -26,24 +32,29 @@ mod 照らし合わせの件数def;
 mod 足りない枠def;
 
 pub(crate) use ゲームオブジェクトの照らし合わせdef::ゲームオブジェクトの照らし合わせ;
+pub(crate) use 参照の候補def::参照の候補;
+pub(crate) use 参照の欄が求める型::{参照の欄が求める型, 求める型を持つか};
+pub(crate) use 参照の食い違いdef::参照の食い違い;
 pub(crate) use 型の範囲の中身def::型の範囲の中身;
 pub(crate) use 対象が持つ型の記述::find型の記述;
-pub(crate) use 参照の食い違いdef::参照の食い違い;
 pub(crate) use 欄の値の食い違いdef::欄の値の食い違い;
 pub(crate) use 照らし合わせの件数def::照らし合わせの件数;
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use blitz_design::M共有される不変Data;
-use blitz_game_catalog::目録;
+use blitz_game_catalog::{ゲームの物の型の不変の識別子, 目録};
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブ};
 
+use 参照の候補の表def::参照の候補の表;
 use 型の範囲の割り当てdef::型の範囲の割り当て;
 
 /// プレハブの照らし合わせとは、目録とプレハブを照らし合わせた結果を、プレハブの木のゲームオブジェクトごとに持つ値のことである。1回の照らし合わせの結果を、複製せず共有して読む。
 #[derive(Debug, PartialEq)]
 pub(crate) struct プレハブの照らし合わせ {
     ゲームオブジェクトごとの照らし合わせmap: BTreeMap<ゲームオブジェクトの識別子, ゲームオブジェクトの照らし合わせ>,
+    参照の候補の表: 参照の候補の表, // 参照の欄が求める型ごとの、選び箱の候補。結果と同じ1回の走査で作る
 }
 
 impl M共有される不変Data for プレハブの照らし合わせ {}
@@ -53,17 +64,23 @@ impl プレハブの照らし合わせ {
     pub(crate) fn from目録とプレハブ(目録: &目録, プレハブ: &プレハブ) -> Self {
         let 木 = プレハブ.木();
         let 範囲 = 型の範囲の割り当て::from木(木);
-        let ゲームオブジェクトごとの照らし合わせmap = 木
-            .calc先行順の識別子list()
-            .into_iter()
-            .filter_map(|識別子| {
+        let 先行順の識別子list = 木.calc先行順の識別子list();
+        let ゲームオブジェクトごとの照らし合わせmap = 先行順の識別子list
+            .iter()
+            .filter_map(|&識別子| {
                 let ゲームオブジェクト = 木.findゲームオブジェクト(識別子)?;
                 Some((識別子, ゲームオブジェクトの照らし合わせ::from目録と木と範囲(識別子, ゲームオブジェクト, 目録, 木, &範囲)))
             })
             .collect();
         Self {
-            ゲームオブジェクトごとの照らし合わせmap
+            ゲームオブジェクトごとの照らし合わせmap,
+            参照の候補の表: 参照の候補の表::from目録と木(目録, 木, &先行順の識別子list),
         }
+    }
+
+    /// 参照の欄が求める型を持つゲームオブジェクトの候補。木の先行順に並ぶ。照らし合わせの結果と同じ寿命で1回だけ作ってあり、読むだけである。
+    pub(crate) fn find参照の候補list(&self, 求める型: &ゲームの物の型の不変の識別子) -> Arc<[参照の候補]> {
+        self.参照の候補の表.候補list(求める型)
     }
 
     /// ゲームオブジェクトの照らし合わせ。木に無いゲームオブジェクトなら無い。

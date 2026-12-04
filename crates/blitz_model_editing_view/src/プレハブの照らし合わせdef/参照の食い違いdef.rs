@@ -7,6 +7,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::{ゲームの物の型の不変の識別子, ゲームオブジェクトを指す値, 欄の名前};
 use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオブジェクトの識別子};
 
+use super::参照の欄が求める型::求める型を持つか;
+
 /// 参照の食い違いとは、参照の欄に結んだ参照1つが合わない理由(先が木に無い・先が欄の求める型を持たない)と、その欄の名前の組のことである。欄は、保存してある参照の表の欄の名前である。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum 参照の食い違い {
@@ -26,8 +28,7 @@ impl 参照の食い違い {
         let Some(先のゲームオブジェクト) = 木.findゲームオブジェクト(先の識別子) else {
             return Some(Self::先が見つからない { 欄: 欄.clone() });
         };
-        let 先の型 = 先のゲームオブジェクト.find_transform付き().and_then(|transform付き| transform付き.ゲームの物の型の結び().型());
-        (先の型 != Some(求める型)).then(|| Self::先が求める型を持たない { 欄: 欄.clone() })
+        (!求める型を持つか(先のゲームオブジェクト, 求める型)).then(|| Self::先が求める型を持たない { 欄: 欄.clone() })
     }
 
     /// 食い違いのある参照の、保存してある欄の名前。
