@@ -21,7 +21,7 @@ impl コンポーネントの欄の行の材料 {
             警告の文list,
             ボタンlist,
         } = self;
-        let 本体: Vec<ノード<ファイルを映すパネルの操作>> = match 中身 {
+        let 本体list: Vec<ノード<ファイルを映すパネルの操作>> = match 中身 {
             欄の行の中身::部品(欄) => 入力.欄listの木を組む(std::slice::from_ref(&欄)).into_iter().map(|木| 木.写す(move |操作| 宛先.to欄の操作(操作))).collect(),
             欄の行の中身::値の文(文) => vec![文字表示(format!("{}: {}", 見出し, 文)).into()],
         };
@@ -31,6 +31,6 @@ impl コンポーネントの欄の行の材料 {
             let ボタンのノードlist: Vec<ノード<ファイルを映すパネルの操作>> = ボタンlist.into_iter().map(|(文字, 操作)| ボタン(文字, 宛先.to操作(操作)).into()).collect();
             折り返す横並び(ボタンのノードlist).into()
         });
-        縦積み(本体.into_iter().chain(注意).chain(警告).chain(ボタン行).collect()).into()
+        縦積み(本体list.into_iter().chain(注意).chain(警告).chain(ボタン行).collect()).into()
     }
 }
