@@ -15,14 +15,14 @@ impl ゲームオブジェクトの木 {
     /// 全部のゲームオブジェクトのワールド変換(自分の空間からファイルの根の空間への変換)。根は何も動かさない変換であり、整理用ゲームオブジェクトは親と同じワールド変換を持つ。
     pub fn calcワールド変換map(&self) -> BTreeMap<ゲームオブジェクトの識別子, 変換<ローカル, ワールド>> {
         let mut ワールド変換map = BTreeMap::new();
-        let mut 積み = vec![(ゲームオブジェクトの識別子::根, 変換::<ローカル, ワールド>::原点と軸が一致する変換())];
-        while let Some((識別子, 親のワールド変換)) = 積み.pop() {
+        let mut スタック = vec![(ゲームオブジェクトの識別子::根, 変換::<ローカル, ワールド>::原点と軸が一致する変換())];
+        while let Some((識別子, 親のワールド変換)) = スタック.pop() {
             let Some(ノード) = self.findノード(識別子) else {
                 continue;
             };
             let ワールド変換 = calcノードのワールド変換(ノード, 親のワールド変換);
             ワールド変換map.insert(識別子, ワールド変換);
-            積み.extend(ノード.子list().iter().map(|子| (*子, ワールド変換)));
+            スタック.extend(ノード.子list().iter().map(|子| (*子, ワールド変換)));
         }
         ワールド変換map
     }
@@ -60,7 +60,7 @@ impl ゲームオブジェクトの木 {
         let 新しい親のワールド変換の逆 = ワールド変換map.get(&新しい親)?.逆変換する();
         let mut 新しいローカル変換map = BTreeMap::new();
         let mut ずれたゲームオブジェクトlist = Vec::new();
-        for 識別子 in self.calc付け替えで親の空間が変わるlist(動かす) {
+        for 識別子 in self.calc付け替えで親の空間が変わるゲームオブジェクトlist(動かす) {
             let 近似 = 近似したローカル変換::from変換(&ワールド変換map.get(&識別子)?.合成する(新しい親のワールド変換の逆));
             if 近似.ずれ() == 近似のずれ::ある {
                 ずれたゲームオブジェクトlist.push(識別子);
@@ -75,19 +75,19 @@ impl ゲームオブジェクトの木 {
     }
 
     // 名指したゲームオブジェクトの付け替えで親の空間が変わるTransform付きゲームオブジェクトを、先行順に並べた列。動かすものがTransform付きならそれ自身だけであり、整理用なら、整理用だけを通ってたどり着くTransform付きの子孫である(整理用の子のローカル変換は、整理用の親の空間で決まるため)。
-    pub(crate) fn calc付け替えで親の空間が変わるlist(&self, 動かす: ゲームオブジェクトの識別子) -> Vec<ゲームオブジェクトの識別子> {
-        let mut 並び = Vec::new();
-        let mut 積み = vec![動かす];
-        while let Some(識別子) = 積み.pop() {
+    pub(crate) fn calc付け替えで親の空間が変わるゲームオブジェクトlist(&self, 動かす: ゲームオブジェクトの識別子) -> Vec<ゲームオブジェクトの識別子> {
+        let mut 識別子list = Vec::new();
+        let mut スタック = vec![動かす];
+        while let Some(識別子) = スタック.pop() {
             let Some(ノード) = self.findノード(識別子) else {
                 continue;
             };
             match ノード.ゲームオブジェクト().ローカル変換() {
-                Some(_) => 並び.push(識別子),
-                None => 積み.extend(ノード.子list().iter().rev()),
+                Some(_) => 識別子list.push(識別子),
+                None => スタック.extend(ノード.子list().iter().rev()),
             }
         }
-        並び
+        識別子list
     }
 }
 
