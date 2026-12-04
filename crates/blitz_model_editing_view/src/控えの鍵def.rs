@@ -36,9 +36,6 @@ impl 控えの鍵 {
     /// 目録を、今届いている目録に持ち替えた鍵。ファイルの識別子と更新番号は変えない。
     #[must_use]
     pub(crate) fn with届いた目録に持ち替えた値(&self, 目録: Option<&届いた目録の状態>) -> Self {
-        Self {
-            目録: 目録.cloned(),
-            ..self.clone()
-        }
+        Self { 目録: 目録.cloned(), ..self.clone() }
     }
 }

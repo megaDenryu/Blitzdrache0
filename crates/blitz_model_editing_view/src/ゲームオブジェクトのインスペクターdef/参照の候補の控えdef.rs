@@ -16,14 +16,14 @@ use crate::映しているプレハブdef::映しているプレハブ;
 /// 参照の候補の控えとは、前に候補の表を作ったときの鍵(ファイルの識別子と更新番号と届いた目録)と、その表(目録が読めなければ無い)の組のことである。まだ作っていなければ無い。
 #[derive(Debug, Clone, Default)]
 pub(super) struct 参照の候補の控え {
-    控えた候補Map: Option<控えた候補Map>,
+    控えた候補map: Option<控えた候補Map>,
 }
 
 // 控えた候補Mapとは、鍵と、その鍵で作った候補の表の組のことである。
 #[derive(Debug, Clone)]
 struct 控えた候補Map {
     鍵: 控えの鍵,
-    候補Map: Option<Arc<参照の候補Map>>, // 目録が届いていないか読めなければ無い
+    候補map: Option<Arc<参照の候補Map>>, // 目録が届いていないか読めなければ無い
 }
 
 impl M不変Data for 参照の候補の控え {}
@@ -31,7 +31,7 @@ impl M不変Data for 参照の候補の控え {}
 // 控えの等しさは、鍵だけで決める。同じ鍵の候補の表は、同じ入力から決まるので等しい。
 impl PartialEq for 参照の候補の控え {
     fn eq(&self, 相手: &Self) -> bool {
-        match (&self.控えた候補Map, &相手.控えた候補Map) {
+        match (&self.控えた候補map, &相手.控えた候補map) {
             (None, None) => true,
             (Some(自分), Some(他)) => 自分.鍵 == 他.鍵,
             (Some(_), None) | (None, Some(_)) => false,
@@ -49,39 +49,39 @@ impl 参照の候補の控え {
             return self.with届いた目録に持ち替えた値(目録);
         }
         Self {
-            控えた候補Map: Some(控えた候補Map {
+            控えた候補map: Some(控えた候補Map {
                 鍵: 控えの鍵::fromファイルと目録(ファイル, 目録),
-                候補Map: calc参照の候補Map(ファイル, 目録),
+                候補map: calc参照の候補map(ファイル, 目録),
             }),
         }
     }
 
     /// 選び箱の候補の表。目録が届いていないか読めなければ無い。鍵が合う控えがあれば、その表を共有して返し、無ければその場で作る。
-    pub(super) fn find候補Map(&self, ファイル: &映しているプレハブ<'_>, 目録: Option<&届いた目録の状態>) -> Option<Arc<参照の候補Map>> {
-        match &self.控えた候補Map {
-            Some(控えた) if self.鍵が合うか(ファイル, 目録) => 控えた.候補Map.clone(),
-            Some(_) | None => calc参照の候補Map(ファイル, 目録),
+    pub(super) fn find候補map(&self, ファイル: &映しているプレハブ<'_>, 目録: Option<&届いた目録の状態>) -> Option<Arc<参照の候補Map>> {
+        match &self.控えた候補map {
+            Some(控えた) if self.鍵が合うか(ファイル, 目録) => 控えた.候補map.clone(),
+            Some(_) | None => calc参照の候補map(ファイル, 目録),
         }
     }
 
     // 控えの目録を、今届いている目録に持ち替えた値。表とファイルの鍵は変えない。
     fn with届いた目録に持ち替えた値(&self, 目録: Option<&届いた目録の状態>) -> Self {
         Self {
-            控えた候補Map: self.控えた候補Map.as_ref().map(|控えた| 控えた候補Map {
+            控えた候補map: self.控えた候補map.as_ref().map(|控えた| 控えた候補Map {
                 鍵: 控えた.鍵.with届いた目録に持ち替えた値(目録),
-                候補Map: 控えた.候補Map.clone(),
+                候補map: 控えた.候補map.clone(),
             }),
         }
     }
 
     // 控えの鍵が、映しているファイルと届いた目録に合うか。
     fn 鍵が合うか(&self, ファイル: &映しているプレハブ<'_>, 目録: Option<&届いた目録の状態>) -> bool {
-        self.控えた候補Map.as_ref().is_some_and(|控えた| 控えた.鍵.合うか(ファイル, 目録))
+        self.控えた候補map.as_ref().is_some_and(|控えた| 控えた.鍵.合うか(ファイル, 目録))
     }
 }
 
 // 目録が読めていれば、プレハブから選び箱の候補の表を作る。
-fn calc参照の候補Map(ファイル: &映しているプレハブ<'_>, 目録: Option<&届いた目録の状態>) -> Option<Arc<参照の候補Map>> {
+fn calc参照の候補map(ファイル: &映しているプレハブ<'_>, 目録: Option<&届いた目録の状態>) -> Option<Arc<参照の候補Map>> {
     let 読めた目録 = 目録?.find読めた目録()?;
     Some(Arc::new(参照の候補Map::from目録とプレハブ(読めた目録, ファイル.プレハブ())))
 }
