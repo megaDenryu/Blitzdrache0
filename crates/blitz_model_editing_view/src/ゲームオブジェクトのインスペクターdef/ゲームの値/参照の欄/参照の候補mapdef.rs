@@ -12,7 +12,7 @@ use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオ�
 
 use super::参照の候補def::参照の候補;
 use super::参照の候補listdef::参照の候補List;
-use crate::プレハブの照らし合わせdef::{find持つ型, 参照の欄が求める型};
+use crate::プレハブの照らし合わせdef::{findゲームの物の型, 参照の欄が求める型};
 
 /// 参照の候補Mapとは、参照の欄が求める型ごとの、その型を持つゲームオブジェクトの候補Listのことである。
 #[derive(Debug, PartialEq)]
@@ -54,7 +54,7 @@ fn calc先行順の型ごとの候補listmap<'型>(
         };
         根からの名前list.truncate(深さ);
         根からの名前list.push(ゲームオブジェクト.名前().文字列());
-        if let Some(型) = find持つ型(ゲームオブジェクト).and_then(|持つ型| 求められる型set.get(持つ型)) {
+        if let Some(型) = findゲームの物の型(ゲームオブジェクト).and_then(|持つ型| 求められる型set.get(持つ型)) {
             先行順の型ごとの候補listmap.entry(*型).or_default().push(参照の候補::from先と名前の経路(識別子, &根からの名前list));
         }
         探索待ちlist.extend(木.find子list(識別子).into_iter().flatten().rev().map(|子| (*子, 深さ + 1)));

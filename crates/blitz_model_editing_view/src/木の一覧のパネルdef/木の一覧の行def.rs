@@ -31,15 +31,15 @@ impl 木の一覧の行 {
     ) -> Vec<Self> {
         let 木 = プレハブ.木();
         let mut 行list = Vec::new();
-        let mut 積み = vec![(ゲームオブジェクトの識別子::根, 論理画素::ゼロ)];
-        while let Some((識別子, 字下げ)) = 積み.pop() {
+        let mut スタック = vec![(ゲームオブジェクトの識別子::根, 論理画素::ゼロ)];
+        while let Some((識別子, 字下げ)) = スタック.pop() {
             let (Some(ゲームオブジェクト), Some(子list)) = (木.findゲームオブジェクト(識別子), 木.find子list(識別子)) else {
                 continue;
             };
             let 開閉 = 行の開閉::from子を持つかと閉じているか(!子list.is_empty(), 閉じている行.contains(&識別子));
             行list.push(Self::from識別子とゲームオブジェクト(識別子, 字下げ, ゲームオブジェクト, 開閉, 選んだゲームオブジェクト == Some(識別子), 照らし合わせ));
             if 開閉.子の行を出すか() {
-                積み.extend(子list.iter().rev().map(|子| (*子, 字下げ + 木の一覧の行の字下げ)));
+                スタック.extend(子list.iter().rev().map(|子| (*子, 字下げ + 木の一覧の行の字下げ)));
             }
         }
         行list

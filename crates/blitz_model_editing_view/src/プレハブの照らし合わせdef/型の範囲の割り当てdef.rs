@@ -29,9 +29,9 @@ impl 型の範囲の割り当て {
         let mut 持ち主map = BTreeMap::new();
         let mut 型の範囲の始まりmap = BTreeMap::new();
         let mut 持ち主ごとのコンポーネントの数map: BTreeMap<ゲームオブジェクトの識別子, BTreeMap<コンポーネントKind, usize>> = BTreeMap::new();
-        let mut 持ち主ごとの入れ子の型listmap: BTreeMap<ゲームオブジェクトの識別子, Vec<ゲームの物の型の不変の識別子>> = BTreeMap::new();
-        let mut 積み = vec![(ゲームオブジェクトの識別子::根, None)];
-        while let Some((識別子, 親の持ち主)) = 積み.pop() {
+        let mut 持ち主ごとの入れ子の型map: BTreeMap<ゲームオブジェクトの識別子, Vec<ゲームの物の型の不変の識別子>> = BTreeMap::new();
+        let mut スタック = vec![(ゲームオブジェクトの識別子::根, None)];
+        while let Some((識別子, 親の持ち主)) = スタック.pop() {
             let transform付き = 木.findゲームオブジェクト(識別子).and_then(ゲームオブジェクト::find_transform付き);
             let 自分の型 = transform付き.and_then(|transform付き| transform付き.ゲームの物の型と参照().型());
             let 持ち主 = if 自分の型.is_some() { Some(識別子) } else { 親の持ち主 };
@@ -45,14 +45,14 @@ impl 型の範囲の割り当て {
             if let Some(型) = 自分の型 {
                 型の範囲の始まりmap.insert(識別子, 型の範囲の始まり::from識別子と型と外側の持ち主(識別子, 型.clone(), 親の持ち主));
                 if let Some(親の持ち主) = 親の持ち主 {
-                    持ち主ごとの入れ子の型listmap.entry(親の持ち主).or_default().push(型.clone());
+                    持ち主ごとの入れ子の型map.entry(親の持ち主).or_default().push(型.clone());
                 }
             }
-            積み.extend(木.find子list(識別子).into_iter().flatten().map(|子| (*子, 持ち主)));
+            スタック.extend(木.find子list(識別子).into_iter().flatten().map(|子| (*子, 持ち主)));
         }
         let 持ち主ごとの範囲の中身map = 持ち主ごとのコンポーネントの数map
             .into_iter()
-            .map(|(持ち主, 数map)| (持ち主, 型の範囲の中身::fromコンポーネントの数と入れ子の型(数map, 持ち主ごとの入れ子の型listmap.remove(&持ち主).unwrap_or_default())))
+            .map(|(持ち主, 数map)| (持ち主, 型の範囲の中身::fromコンポーネントの数と入れ子の型(数map, 持ち主ごとの入れ子の型map.remove(&持ち主).unwrap_or_default())))
             .collect();
         Self {
             持ち主map,
