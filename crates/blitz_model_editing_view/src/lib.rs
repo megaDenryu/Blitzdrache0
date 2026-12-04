@@ -220,6 +220,8 @@ mod 映している範囲def;
 mod 映している範囲の境def;
 #[path = "最終結果まで表示の効きdef.rs"]
 mod 最終結果まで表示の効きdef;
+#[path = "木の一覧から運ぶゲームオブジェクトdef.rs"]
+mod 木の一覧から運ぶゲームオブジェクトdef;
 #[path = "木の一覧のパネルdef.rs"]
 mod 木の一覧のパネルdef;
 #[path = "木の組み方.rs"]
