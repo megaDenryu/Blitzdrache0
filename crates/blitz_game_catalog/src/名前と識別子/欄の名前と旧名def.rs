@@ -23,7 +23,7 @@ impl 欄の名前と旧名 {
         Self { 名前, 旧名list: Vec::new() }
     }
 
-    /// 旧名を1つ足した欄の名前と旧名。
+    /// 旧名を1つ追加した `欄の名前と旧名` を返す。
     #[must_use]
     pub fn with旧名(mut self, 旧名: 欄の名前) -> Self {
         self.旧名list.push(旧名);

@@ -17,7 +17,7 @@ impl MValueObject for ゲームの物の型の不変の識別子 {}
 impl MEntityIdentifier for ゲームの物の型の不変の識別子 {}
 
 impl ゲームの物の型の不変の識別子 {
-    /// 文字列から作る。空なら拒む。
+    /// 文字列から作る。空の文字列ならエラーを返す。
     pub fn try_from文字列(文字列: String) -> Result<Self, 空でない文字列の生成Error> {
         空でない文字列::try_from文字列(文字列).map(Self)
     }

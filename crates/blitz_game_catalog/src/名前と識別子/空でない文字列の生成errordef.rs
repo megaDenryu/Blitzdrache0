@@ -13,7 +13,7 @@ impl MValueObject for 空でない文字列の生成Error {}
 
 impl fmt::Display for 空でない文字列の生成Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "名前か不変の識別子にする文字列が空である")
+        write!(f, "名前または不変の識別子に使う文字列が空である")
     }
 }
 

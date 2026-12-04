@@ -1,5 +1,5 @@
 //! 空でない文字列: 名前と不変の識別子の中身にする、1文字以上の文字列。空の名前と空の識別子を作れないことを、この型の1か所で守る。
-//! ファイルから読むときも、同じ作り方を通す(serde の try_from)。
+//! ファイルから読み込むときも同じ検証付きの生成手順を通す(serde の try_from)。
 //! 注意: この型の形を変えたら、プレハブの開発バージョンと目録の開発バージョンの両方を上げる(契約B4)。
 
 use blitz_design::{MValueObject, M不変Data};
@@ -16,7 +16,7 @@ impl M不変Data for 空でない文字列 {}
 impl MValueObject for 空でない文字列 {}
 
 impl 空でない文字列 {
-    // 文字列から作る。空なら拒む。
+    // 文字列から作る。空の文字列ならエラーを返す。
     pub(crate) fn try_from文字列(文字列: String) -> Result<Self, 空でない文字列の生成Error> {
         if 文字列.is_empty() {
             return Err(空でない文字列の生成Error);

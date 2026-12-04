@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use super::ゲームのコンポーネントの記述;
 use crate::欄の記述の形::欄の記述の素データ;
-use crate::{ゲームのコンポーネントの不変の識別子, 型の名前, 目録のファイルの壊れ方};
+use crate::{ゲームのコンポーネントの不変の識別子, 型の名前, 目録のファイルの内容破損Error};
 
 // ゲームのコンポーネントの記述の素データとは、目録のファイルに書く、ゲームのコンポーネント1つの不変の識別子と名前と欄の記述の列の形のことである。
 #[derive(Serialize, Deserialize)]
@@ -28,9 +28,9 @@ impl ゲームのコンポーネントの記述の素データ {
     }
 
     // ファイルから読んだ形を、欄の記述を作り直してゲームのコンポーネントの記述にする。
-    pub(crate) fn try_into記述(self) -> Result<ゲームのコンポーネントの記述, 目録のファイルの壊れ方> {
+    pub(crate) fn try_into記述(self) -> Result<ゲームのコンポーネントの記述, 目録のファイルの内容破損Error> {
         let Self { 識別子, 名前, 欄の記述list } = self;
         let 欄の記述list = 欄の記述list.into_iter().map(欄の記述の素データ::try_into欄の記述).collect::<Result<Vec<_>, _>>()?;
-        ゲームのコンポーネントの記述::try_from識別子と名前と欄の記述list(識別子, 名前, 欄の記述list).map_err(目録のファイルの壊れ方::from)
+        ゲームのコンポーネントの記述::try_from識別子と名前と欄の記述list(識別子, 名前, 欄の記述list).map_err(目録のファイルの内容破損Error::from)
     }
 }

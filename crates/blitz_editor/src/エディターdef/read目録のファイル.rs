@@ -4,7 +4,7 @@
 
 use std::io;
 
-use blitz_game_catalog::{目録, 目録のファイルのJSONのparseError, 目録のファイルのparseError, 目録のファイルのパス, 目録のファイルの壊れ方};
+use blitz_game_catalog::{目録, 目録のファイルのJSONのparseError, 目録のファイルのparseError, 目録のファイルのパス, 目録のファイルの内容破損Error};
 use blitz_model_editing_view::{目録のファイルのreadError, 目録の状態};
 use serde::de::Error as _;
 
@@ -24,5 +24,5 @@ pub(super) fn read目録のファイル(パス: &目録のファイルのパス)
 // 文字として読めない中身を、目録のファイルが壊れている理由にする。JSON の位置は分からないので、行と列は0になる。
 fn 文字として読めない中身の理由(理由: &io::Error) -> 目録のファイルのparseError {
     let jsonの理由 = 目録のファイルのJSONのparseError::from(serde_json::Error::custom(理由));
-    目録のファイルのparseError::壊れている(目録のファイルの壊れ方::形が合わない(jsonの理由))
+    目録のファイルのparseError::壊れている(目録のファイルの内容破損Error::JSONや形式が不正(jsonの理由))
 }

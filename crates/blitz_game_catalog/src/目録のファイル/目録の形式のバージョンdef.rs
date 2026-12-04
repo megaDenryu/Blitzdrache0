@@ -6,7 +6,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
-/// 目録の形式のバージョンとは、目録のファイルの形式の、リリースバージョンと開発バージョンの組のことである。比べるときはリリースバージョンを先に、開発バージョンを後に比べる。
+/// 目録の形式のバージョンとは、目録のファイルの形式の、リリースバージョンと開発バージョンの組のことである。比較時はリリースバージョンを先に、同じなら開発バージョンを比べる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub struct 目録の形式のバージョン {
     リリースバージョン: u32,

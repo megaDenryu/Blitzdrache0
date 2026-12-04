@@ -16,7 +16,7 @@ impl M不変Data for 型の名前 {}
 impl MValueObject for 型の名前 {}
 
 impl 型の名前 {
-    /// 文字列から作る。空なら拒む。
+    /// 文字列から作る。空の文字列ならエラーを返す。
     pub fn try_from文字列(文字列: String) -> Result<Self, 空でない文字列の生成Error> {
         空でない文字列::try_from文字列(文字列).map(Self)
     }
