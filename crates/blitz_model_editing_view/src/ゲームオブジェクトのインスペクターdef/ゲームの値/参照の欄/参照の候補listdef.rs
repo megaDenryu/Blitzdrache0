@@ -20,14 +20,14 @@ impl M共有される不変Data for 参照の候補List {}
 impl 参照の候補List {
     /// 木の先行順に並べた候補から作る。文字が同じ候補が複数あれば、その候補だけに番号を添える。
     pub(in super::super) fn from先行順の候補list(候補list: Vec<参照の候補>) -> Self {
-        let mut 文字ごとの数map: BTreeMap<String, usize> = BTreeMap::new();
+        let mut 表示ごとの件数map: BTreeMap<String, usize> = BTreeMap::new();
         for 候補 in &候補list {
-            *文字ごとの数map.entry(候補.表示().to_owned()).or_default() += 1;
+            *表示ごとの件数map.entry(候補.表示().to_owned()).or_default() += 1;
         }
         let 見分けられる候補list = 候補list
             .into_iter()
             .map(|候補| {
-                if 文字ごとの数map.get(候補.表示()).is_some_and(|数| *数 > 1) {
+                if 表示ごとの件数map.get(候補.表示()).is_some_and(|数| *数 > 1) {
                     候補.with番号を添えた値()
                 } else {
                     候補

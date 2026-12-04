@@ -47,8 +47,8 @@ fn calc先行順の型ごとの候補listmap<'型>(
         return 先行順の型ごとの候補listmap;
     }
     let mut 根からの名前list: Vec<&str> = Vec::new(); // 訪ねたゲームオブジェクトの根からの名前。深さの位置までを残して、次のゲームオブジェクトの名前を積む
-    let mut 積み: Vec<(ゲームオブジェクトの識別子, usize)> = vec![(ゲームオブジェクトの識別子::根, 0)];
-    while let Some((識別子, 深さ)) = 積み.pop() {
+    let mut 探索待ちlist: Vec<(ゲームオブジェクトの識別子, usize)> = vec![(ゲームオブジェクトの識別子::根, 0)];
+    while let Some((識別子, 深さ)) = 探索待ちlist.pop() {
         let Some(ゲームオブジェクト) = 木.findゲームオブジェクト(識別子) else {
             continue;
         };
@@ -57,7 +57,7 @@ fn calc先行順の型ごとの候補listmap<'型>(
         if let Some(型) = find持つ型(ゲームオブジェクト).and_then(|持つ型| 求められる型set.get(持つ型)) {
             先行順の型ごとの候補listmap.entry(*型).or_default().push(参照の候補::from先と名前の経路(識別子, &根からの名前list));
         }
-        積み.extend(木.find子list(識別子).into_iter().flatten().rev().map(|子| (*子, 深さ + 1)));
+        探索待ちlist.extend(木.find子list(識別子).into_iter().flatten().rev().map(|子| (*子, 深さ + 1)));
     }
     先行順の型ごとの候補listmap
 }
