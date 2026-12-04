@@ -9,7 +9,7 @@ use blitz_math::回転の角度の組;
 use blitz_prefab_editing_core::{ゲームオブジェクト, プレハブ};
 
 use super::インスペクターの確定前の入力def::インスペクターの確定前の入力;
-use super::ゲームの値def::{ゲームの値の宛先, ゲームの値の材料};
+use super::ゲームの値::{ゲームの値の宛先, ゲームの値の材料};
 use super::ゲームオブジェクトのインスペクター;
 use crate::ゲームオブジェクトの欄def::ゲームオブジェクトの欄;
 use crate::ゲームオブジェクトの種類def::ゲームオブジェクトの種類;
