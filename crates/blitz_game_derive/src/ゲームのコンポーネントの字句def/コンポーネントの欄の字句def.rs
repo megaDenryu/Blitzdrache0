@@ -40,7 +40,7 @@ impl コンポーネントの欄の字句 {
     pub(super) fn to欄の宣言(&self) -> TokenStream {
         let Self { 名前, 型, 旧名list, 範囲 } = self;
         let 値の宣言 = quote_spanned! {型.span()=> <#型 as ::blitz_game_catalog::目録に書く欄の型>::欄の値の宣言() };
-        let 範囲を設定する呼び出し = 範囲.to範囲を設定する呼び出し();
-        quote!(::blitz_game_catalog::コンポーネントの欄の宣言::from名前と値の宣言(#名前, #値の宣言) #(.with旧名(#旧名list))* #範囲を設定する呼び出し)
+        let 範囲を置き換える呼び出し = 範囲.to範囲を置き換える呼び出し();
+        quote!(::blitz_game_catalog::コンポーネントの欄の宣言::from名前と値の宣言(#名前, #値の宣言) #(.with旧名(#旧名list))* #範囲を置き換える呼び出し)
     }
 }
