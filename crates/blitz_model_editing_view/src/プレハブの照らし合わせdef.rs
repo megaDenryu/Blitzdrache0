@@ -29,7 +29,7 @@ mod 照らし合わせの件数def;
 mod 足りない枠def;
 
 pub(crate) use ゲームオブジェクトの照らし合わせdef::ゲームオブジェクトの照らし合わせ;
-pub(crate) use 参照の欄が求める型::参照の欄が求める型;
+pub(crate) use 参照の欄が求める型::{find持つ型, 参照の欄が求める型};
 pub(crate) use 参照の食い違いdef::参照の食い違い;
 pub(crate) use 型の範囲の中身def::型の範囲の中身;
 pub(crate) use 対象が持つ型の記述::find型の記述;
