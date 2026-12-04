@@ -69,12 +69,6 @@ impl 木の一覧のパネル {
         self.届いた目録.as_ref()
     }
 
-    /// 層6が届けた目録の状態を持った値。
-    #[must_use]
-    pub(crate) fn with届いた目録(&self, 状態: 届いた目録の状態) -> Self {
-        Self { 届いた目録: Some(状態), ..self.clone() }
-    }
-
     /// ファイルが開いていなければ映していない値にし、開いていれば同じ値を返す。映していないときは、閉じている行も捨てる。
     #[must_use]
     pub(crate) fn withファイルに揃えた値(&self, ファイル: Option<&映しているプレハブ<'_>>) -> Self {
