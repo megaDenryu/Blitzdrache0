@@ -60,6 +60,8 @@ mod 描画を1回行った結果def;
 mod 画面から求めた操作を行った結果def;
 #[path = "エディターdef/目録の状態の持ち主def.rs"]
 mod 目録の状態の持ち主def;
+#[path = "エディターdef/目録を読んだお知らせ.rs"]
+mod 目録を読んだお知らせ;
 #[path = "エディターdef/編集のドラッグdef.rs"]
 pub(crate) mod 編集のドラッグdef;
 #[path = "エディターdef/編集の表示を揃えて描くときに借りるものdef.rs"]
