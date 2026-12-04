@@ -5,7 +5,7 @@
 use blitz_game_catalog::目録;
 use blitz_prefab_editing_core::Transform付きゲームオブジェクト;
 
-use super::操作::ゲームの値の宛先;
+use super::ゲームの値の宛先def::ゲームの値の宛先;
 use crate::プレハブの照らし合わせdef::ゲームオブジェクトの照らし合わせ;
 
 /// ゲームの値の材料の元とは、選んだ Transform付きゲームオブジェクトと、読めた目録と、そのゲームオブジェクトの照らし合わせと、操作の宛先の組のことである。

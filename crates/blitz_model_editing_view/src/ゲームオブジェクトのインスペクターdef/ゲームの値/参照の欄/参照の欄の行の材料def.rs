@@ -11,7 +11,7 @@ use blitz_game_catalog::{ゲームの物の型の不変の識別子, ゲーム�
 use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオブジェクトの識別子};
 
 use super::super::ゲームの値の材料の元def::ゲームの値の材料の元;
-use super::super::操作::ゲームの値の宛先;
+use super::super::ゲームの値の宛先def::ゲームの値の宛先;
 use super::保存してある参照の鍵def::保存してある参照の鍵;
 use super::参照の候補def::参照の候補;
 use super::参照の候補listdef::参照の候補List;

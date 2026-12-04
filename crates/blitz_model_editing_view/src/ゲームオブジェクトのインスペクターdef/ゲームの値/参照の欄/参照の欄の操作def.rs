@@ -14,7 +14,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::欄の名前;
 use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, ゲームオブジェクトの識別子, 木Command};
 
-use super::super::操作::ゲームの値の操作の計算Error;
+use super::super::ゲームの値の操作の計算errordef::ゲームの値の操作の計算Error;
 use super::参照の欄の今の名前def::参照の欄の今の名前;
 use crate::届いた目録の状態def::届いた目録の状態;
 use crate::映しているプレハブdef::映しているプレハブ;

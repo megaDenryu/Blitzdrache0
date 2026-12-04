@@ -5,7 +5,7 @@
 use blitz_game_catalog::目録;
 use blitz_prefab_editing_core::{ゲームの値の編集, ゲームオブジェクト, ゲームオブジェクトの識別子, プレハブ, 外す値, 木Command};
 
-use super::super::ゲームの値の操作の計算errordef::ゲームの値の操作の計算Error;
+use super::super::super::ゲームの値の操作の計算errordef::ゲームの値の操作の計算Error;
 use super::ゲームの値の操作;
 use super::押した時点の対象def::押した時点の対象;
 use crate::プレハブの照らし合わせdef::プレハブの照らし合わせ;

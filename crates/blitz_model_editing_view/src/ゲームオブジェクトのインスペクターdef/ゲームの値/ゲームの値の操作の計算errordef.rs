@@ -12,7 +12,7 @@ use crate::届いた目録の状態def::届いた目録の状態;
 
 /// ゲームの値の操作の計算Errorとは、ゲームの値の操作を、押した時点のファイルと目録から木のコマンドにできない理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(in super::super) enum ゲームの値の操作の計算Error {
+pub(super) enum ゲームの値の操作の計算Error {
     /// 目録が読めていない。コンポーネントの既定値・使われていない値・参照の欄の保存してある名前と求める型は、目録から決まる。
     目録を読めていない {
         決められないもの: &'static str, // 目録から決まるもののうち、決められなかったもの
@@ -46,7 +46,7 @@ impl MValueObject for ゲームの値の操作の計算Error {}
 
 impl ゲームの値の操作の計算Error {
     /// 目録が読めていれば、読めた目録。読めていなければ、決められないもの(「コンポーネントの既定値」など)を添えた理由を返す。
-    pub(in super::super) fn try_find読めた目録<'届いた>(目録: Option<&'届いた 届いた目録の状態>, 決められないもの: &'static str) -> Result<&'届いた 目録, Self> {
+    pub(super) fn try_find読めた目録<'届いた>(目録: Option<&'届いた 届いた目録の状態>, 決められないもの: &'static str) -> Result<&'届いた 目録, Self> {
         目録.and_then(届いた目録の状態::find読めた目録).ok_or(Self::目録を読めていない { 決められないもの })
     }
 }

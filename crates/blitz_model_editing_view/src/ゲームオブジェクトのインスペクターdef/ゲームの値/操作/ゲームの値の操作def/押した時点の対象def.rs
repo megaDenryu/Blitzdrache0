@@ -8,7 +8,7 @@ use blitz_prefab_editing_core::{
     Transform付きゲームオブジェクト, ゲームのコンポーネント, ゲームの値の編集, ゲームオブジェクトの識別子, コンポーネント, コンポーネントKind, コンポーネントの指定, 値を置き換える欄, 外す値, 木Command
 };
 
-use super::super::ゲームの値の操作の計算errordef::ゲームの値の操作の計算Error;
+use super::super::super::ゲームの値の操作の計算errordef::ゲームの値の操作の計算Error;
 
 /// 押した時点の対象とは、ゲームの値の操作を押した時点の、対象のゲームオブジェクトの識別子と、その Transform付きゲームオブジェクトの組のことである。
 pub(super) struct 押した時点の対象<'プレハブ> {

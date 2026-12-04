@@ -8,7 +8,7 @@ use blitz_game_catalog::ゲームのコンポーネントの不変の識別子;
 use sengen_egui::{ノード, ボタン, 子, 文字表示, 横並び, 縦積み};
 
 use super::super::ゲームの値の見た目::{コンポーネントの枠, 空き枠, 見出しの文字};
-use super::super::操作::ゲームの値の宛先;
+use super::super::ゲームの値の宛先def::ゲームの値の宛先;
 use super::super::操作::ゲームの値の操作;
 use super::コンポーネントの枠の材料def::{コンポーネントの枠の材料, 空き枠の状態};
 use crate::ゲームのコンポーネントの欄の入力def::ゲームのコンポーネントの欄の入力;
