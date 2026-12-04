@@ -10,7 +10,7 @@
 //! モデルを対象にする編集モードの種類(`モデルの編集モード`。要素を選ぶ・モデルの骨格を編集する・姿勢を付ける・ウェイトを塗る・シェイプキーを編集する)も公開する。種類は、道具の名乗り・道具の識別子との相互変換・骨と試しの姿勢を見せるか・扱う形を手動編集の層までにするかを持ち、層6は、この名乗りで道具を登録する。パネルは、あるモデルの編集モードを今のファイルで続けられるかに答える(`モデル編集のパネル::モデルの編集モードを続けられるか`)。
 //!
 //! 注意: 層6は、`apply変更` が返した求める操作を、次の `apply変更` と `木を組む` より前に、1つずつファイルへ当てる。パネルは、選んだ層を、映している形のファイルの中の形の識別子と層の識別子の組で持ち、映す形が替わったら捨て、ファイルを読むたびに(`apply変更` と `with開いているファイルの管理に揃えた値`)映している形が違うか層が見つからなければ捨てる。取り消しを行うと次に発行する層の識別子も元に戻るため、識別子だけを持ち続けると、取り消しの後に足した別の層が意図せず選ばれる。この順序を破ると、選んだ層が別の層を指す。層6は、求める操作を全部当てた直後に `with開いているファイルの管理に揃えた値` を呼んで持ち替える。
-//! 注意: このクレートが依存してよいのは、blitz_design・blitz_display・blitz_editor_core・blitz_editor_draw_bundle・blitz_editor_view・blitz_engine・blitz_math・blitz_model_editing_core・blitz_prefab_editing_core・blitz_render・blitz_scene_conversion・sengen_egui・thiserror であり、`xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。egui は名指さない。
+//! 注意: このクレートが依存してよいのは、blitz_design・blitz_display・blitz_editor_core・blitz_editor_draw_bundle・blitz_editor_view・blitz_engine・blitz_game_catalog・blitz_math・blitz_model_editing_core・blitz_prefab_editing_core・blitz_render・blitz_scene_conversion・sengen_egui・thiserror であり、`xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。egui は名指さない。
 //! 参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md` の判断C2とC3とC5。
 
 #![forbid(unsafe_code)]
@@ -132,6 +132,8 @@ mod 値で塗り分けた面の作り直しerrordef;
 mod 値で塗り分ける材料def;
 #[path = "動かす層def.rs"]
 mod 動かす層def;
+#[path = "届いた目録の状態def.rs"]
+mod 届いた目録の状態def;
 #[path = "層の一覧の見た目.rs"]
 mod 層の一覧の見た目;
 #[path = "層の並べ替えの操作def.rs"]
@@ -220,6 +222,10 @@ mod 欄の確定errordef;
 mod 画像と材質のパネルdef;
 #[path = "画面の寸法.rs"]
 mod 画面の寸法;
+#[path = "目録の状態def.rs"]
+mod 目録の状態def;
+#[path = "目録を読めなかった理由def.rs"]
+mod 目録を読めなかった理由def;
 #[path = "確定前の欄の入力def.rs"]
 mod 確定前の欄の入力def;
 #[path = "箱の操作の下書きdef.rs"]
@@ -327,6 +333,7 @@ pub use 仮のモデルの骨格def::仮のモデルの骨格;
 pub use 仮の試しの姿勢def::仮の試しの姿勢;
 pub use 値で塗り分けた面def::値で塗り分けた面;
 pub use 値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
+pub use 届いた目録の状態def::届いた目録の状態;
 pub use 影響半径の中の頂点def::影響半径の中の頂点;
 pub use 扱う層の範囲def::扱う層の範囲;
 pub use 扱う形の作り方def::扱う形の作り方;
@@ -334,6 +341,8 @@ pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
 pub use 木の一覧のパネルdef::木の一覧のパネル;
 pub use 画像と材質のパネルdef::画像と材質のパネル;
+pub use 目録の状態def::目録の状態;
+pub use 目録を読めなかった理由def::目録を読めなかった理由;
 pub use 色で塗り分ける値def::色で塗り分ける値;
 pub use 薄く描く形listdef::薄く描く形List;
 pub use 見せる位置つきのメッシュdef::見せる位置つきのメッシュ;

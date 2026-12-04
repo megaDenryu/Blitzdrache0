@@ -38,6 +38,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
+use crate::届いた目録の状態def::届いた目録の状態;
 use crate::映しているゲームオブジェクトの選びdef::映しているゲームオブジェクトの選び;
 use crate::映しているプレハブdef::映しているプレハブ;
 
@@ -46,6 +47,7 @@ use crate::映しているプレハブdef::映しているプレハブ;
 pub struct 木の一覧のパネル {
     選び: 映しているゲームオブジェクトの選び,
     閉じている行: BTreeSet<ゲームオブジェクトの識別子>,
+    目録: Option<届いた目録の状態>, // 層6から届いた目録の状態。まだ届いていなければ無い。ファイルを替えても捨てない
 }
 
 impl M不変Data for 木の一覧のパネル {}
@@ -62,12 +64,31 @@ impl 木の一覧のパネル {
         &self.閉じている行
     }
 
+    /// 層6から届いた目録の状態。まだ届いていなければ無い。
+    pub(crate) fn 目録(&self) -> Option<&届いた目録の状態> {
+        self.目録.as_ref()
+    }
+
+    // 何も映していない値のうち、届いた目録の状態だけを残した値。目録の状態はファイルごとの値でなく、層6は変わったときにしか届け直さないため、ファイルを替えても捨てない。
+    fn 目録だけを残した値(&self) -> Self {
+        Self {
+            目録: self.目録.clone(),
+            ..Self::default()
+        }
+    }
+
+    /// 層6が届けた目録の状態を持った値。
+    #[must_use]
+    pub(crate) fn with届いた目録(&self, 目録: 届いた目録の状態) -> Self {
+        Self { 目録: Some(目録), ..self.clone() }
+    }
+
     /// ファイルが開いていなければ映していない値にし、開いていれば同じ値を返す。映していないときは、閉じている行も捨てる。
     #[must_use]
     pub(crate) fn withファイルに揃えた値(&self, ファイル: Option<&映しているプレハブ<'_>>) -> Self {
         match ファイル {
             Some(_) => self.clone(),
-            None => Self::default(),
+            None => self.目録だけを残した値(),
         }
     }
 

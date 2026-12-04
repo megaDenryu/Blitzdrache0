@@ -163,6 +163,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 59] = [
             "blitz_editor_draw_bundle",
             "blitz_editor_view",
             "blitz_engine",
+            "blitz_game_catalog",
             "blitz_math",
             "blitz_model_editing_core",
             "blitz_prefab_editing_core",
@@ -386,6 +387,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 59] = [
             "blitz_engine",
             "blitz_engine_shared", // feature 試遊のときだけ入る任意の依存。ゲームのDLLと同じエンジンの共有DLLを読み込む側のリンクに使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_form_version_json",
+            "blitz_game_catalog", // 目録のファイルを読んで目録の状態にし、プレハブを映すパネルへ届ける(目録のファイルのパスの宣言を使う)
             "blitz_game_dll_loader", // feature 試遊のときだけ入る任意の依存。ゲームのDLLを読み込む(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_game_host",       // feature 試遊のときだけ入る任意の依存。再生のホストの部品(入力の確定・ゲーム画面の板の描画)を使う(参照: `_doc/設計/試遊のホストの部品の実装の設計.md` の2節)
             "blitz_log",             // ログの書き手を作り、プロセス全体の受け手とpanicフックへ登録する
