@@ -55,9 +55,7 @@ impl 参照の欄の操作 {
             return Ok(Vec::new());
         };
         let 欄の対象 = |欄| 押した時点の参照の欄 {
-            識別子: 対象の識別子,
-            transform付き,
-            欄,
+            識別子: 対象の識別子, transform付き, 欄
         };
         match self {
             Self::結んだ { 欄, 先 } => 欄の対象(欄).try_calc結ぶコマンドlist(*先, 木, 目録),

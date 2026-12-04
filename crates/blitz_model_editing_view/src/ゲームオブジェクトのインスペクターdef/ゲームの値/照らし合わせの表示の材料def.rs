@@ -6,8 +6,8 @@
 use blitz_prefab_editing_core::プレハブ;
 
 use super::ゲームの値の宛先def::ゲームの値の宛先;
-use super::所属する型の行の材料def::所属する型の行の材料;
 use super::参照の欄の材料def::参照の欄の材料;
+use super::所属する型の行の材料def::所属する型の行の材料;
 use super::照らし合わせの件数の材料def::照らし合わせの件数の材料;
 use super::配下から集めた物の材料def::配下から集めた物の材料;
 use crate::プレハブの照らし合わせdef::プレハブの照らし合わせ;

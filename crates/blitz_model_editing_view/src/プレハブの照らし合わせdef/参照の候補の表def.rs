@@ -11,12 +11,13 @@ use blitz_game_catalog::{ゲームの物の型の不変の識別子, 目録};
 use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの木, ゲームオブジェクトの識別子};
 
 use super::参照の候補def::参照の候補;
+use super::参照の候補listdef::参照の候補List;
 use super::参照の欄が求める型::参照の欄が求める型;
 
-/// 参照の候補の表とは、参照の欄が求める型ごとの、その型を持つゲームオブジェクトの候補のListのことである。
+/// 参照の候補の表とは、参照の欄が求める型ごとの、その型を持つゲームオブジェクトの候補Listのことである。
 #[derive(Debug, PartialEq)]
 pub(super) struct 参照の候補の表 {
-    型ごとの候補map: BTreeMap<ゲームの物の型の不変の識別子, Arc<[参照の候補]>>,
+    型ごとの候補Listmap: BTreeMap<ゲームの物の型の不変の識別子, Arc<参照の候補List>>,
 }
 
 impl M共有される不変Data for 参照の候補の表 {}
@@ -39,21 +40,12 @@ impl 参照の候補の表 {
             }
         }
         Self {
-            型ごとの候補map: 型ごとの候補listmap.into_iter().map(|(型, 候補list)| (型.clone(), 見分けられるようにした候補list(候補list))).collect(),
+            型ごとの候補Listmap: 型ごとの候補listmap.into_iter().map(|(型, 候補list)| (型.clone(), Arc::new(参照の候補List::from先行順の候補list(候補list)))).collect(),
         }
     }
 
-    /// 型を持つゲームオブジェクトの候補。目録のどの型も、その型を求める参照の欄を持たなければ、空である。
-    pub(super) fn 候補list(&self, 型: &ゲームの物の型の不変の識別子) -> Arc<[参照の候補]> {
-        self.型ごとの候補map.get(型).cloned().unwrap_or_default()
+    /// 型を持つゲームオブジェクトの候補List。目録のどの型も、その型を求める参照の欄を持たなければ、空である。
+    pub(super) fn 候補List(&self, 型: &ゲームの物の型の不変の識別子) -> Arc<参照の候補List> {
+        self.型ごとの候補Listmap.get(型).cloned().unwrap_or_default()
     }
-}
-
-// 文字が同じ候補が複数あるとき、その候補だけに番号を添えて、選び箱で見分けられるようにする。
-fn 見分けられるようにした候補list(候補list: Vec<参照の候補>) -> Arc<[参照の候補]> {
-    let mut 文字ごとの数map: BTreeMap<String, usize> = BTreeMap::new();
-    for 候補 in &候補list {
-        *文字ごとの数map.entry(候補.表示().to_owned()).or_default() += 1;
-    }
-    候補list.into_iter().map(|候補| if 文字ごとの数map.get(候補.表示()).is_some_and(|数| *数 > 1) { 候補.with番号を添えた値() } else { 候補 }).collect()
 }
