@@ -10,8 +10,8 @@ use crate::{型とコンポーネントの記述の生成Error, 欄の値の記�
 /// 目録のファイルの内容破損Errorとは、目録のファイルを目録として読めない理由のうち、形式のバージョンが合わないこと以外のもののことである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 目録のファイルの内容破損Error {
-    /// JSON として読めないか、目録のファイルの形式に合わない。名前と識別子が空のときと、数が有限でないときもこれに当たる。
-    JSONや形式が不正(目録のファイルのJSONのparseError),
+    /// JSON として読めないか、目録のファイルの形に合わない。名前と識別子が空のときと、数が有限でないときもこれに当たる。
+    JSONや形が不正(目録のファイルのJSONのparseError),
     /// 数の欄の既定値が、下限と上限の間に無い。
     数の欄の記述が不正(欄の値の記述の置き換えError),
     /// 選択肢の欄の選べる名前が重なるか、既定値が選べる名前に無い。
@@ -27,7 +27,7 @@ impl MValueObject for 目録のファイルの内容破損Error {}
 
 impl From<serde_json::Error> for 目録のファイルの内容破損Error {
     fn from(理由: serde_json::Error) -> Self {
-        Self::JSONや形式が不正(目録のファイルのJSONのparseError::from(理由))
+        Self::JSONや形が不正(目録のファイルのJSONのparseError::from(理由))
     }
 }
 
@@ -58,7 +58,7 @@ impl From<目録の生成Error> for 目録のファイルの内容破損Error {
 impl fmt::Display for 目録のファイルの内容破損Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::JSONや形式が不正(理由) => write!(f, "目録のファイルの JSON または形式が不正である: {理由}"),
+            Self::JSONや形が不正(理由) => write!(f, "目録のファイルの JSON または形が不正である: {理由}"),
             Self::数の欄の記述が不正(理由) => write!(f, "目録の数の欄の記述が不正である: {理由}"),
             Self::選択肢の欄の記述が不正(理由) => write!(f, "目録の選択肢の欄の記述が不正である: {理由}"),
             Self::型またはコンポーネントの記述が不正(理由) => write!(f, "目録の型またはコンポーネントの記述が不正である: {理由}"),
