@@ -25,7 +25,11 @@ impl 照らし合わせの件数の材料 {
         .map(|(名前, 件数)| 件数の行(名前, 件数));
         let 使われていない値の行 = (self.使われていない値の件数 > 0).then(|| self.使われていない値の行を組む());
         let 内容list: Vec<ノード<ファイルを映すパネルの操作>> = 問題の行list.chain(使われていない値の行).collect();
-        let 内容list = if 内容list.is_empty() { vec![文字表示("問題は見つかっていない").装飾(小さく淡い文字).into()] } else { 内容list };
+        let 内容list = if 内容list.is_empty() {
+            vec![文字表示("問題は見つかっていない").装飾(小さく淡い文字).into()]
+        } else {
+            内容list
+        };
         縦積み(std::iter::once(見出し).chain(内容list).collect()).装飾(照らし合わせの欄).into()
     }
 
