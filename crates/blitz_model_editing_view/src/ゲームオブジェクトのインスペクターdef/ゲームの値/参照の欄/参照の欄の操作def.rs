@@ -15,8 +15,8 @@ use blitz_game_catalog::{ゲームオブジェクトを指す値, 欄の名前};
 use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, ゲームオブジェクトの識別子, 外す値, 木Command};
 
 use super::super::ゲームの値の操作の計算errordef::ゲームの値の操作の計算Error;
+use super::super::使われていない値の計算::calc使われていない値list;
 use super::参照の欄の今の名前def::参照の欄の今の名前;
-use crate::プレハブの照らし合わせdef::プレハブの照らし合わせ;
 use crate::届いた目録の状態def::届いた目録の状態;
 use crate::映しているプレハブdef::映しているプレハブ;
 use crate::木の一覧から運ばれるゲームオブジェクトdef::木の一覧から運ばれるゲームオブジェクト;
@@ -82,10 +82,9 @@ impl 参照の欄の操作 {
                     return Ok(Vec::new());
                 }
                 let 読めた目録 = ゲームの値の操作の計算Error::try_find読めた目録(目録, "使われていない参照")?;
-                let 照らし合わせ = プレハブの照らし合わせ::from目録とプレハブ(読めた目録, ファイル.プレハブ());
-                let 使われていないか = 照らし合わせ
-                    .findゲームオブジェクト(対象の識別子)
-                    .is_some_and(|結果| 結果.使われていない値list().iter().any(|値| matches!(値, 外す値::ゲームの物の型の参照(名前) if 名前 == 欄)));
+                let 使われていないか = calc使われていない値list(読めた目録, ファイル.プレハブ(), 対象の識別子)
+                    .iter()
+                    .any(|値| matches!(値, 外す値::ゲームの物の型の参照(名前) if 名前 == 欄));
                 if !使われていないか {
                     return Ok(Vec::new());
                 }
