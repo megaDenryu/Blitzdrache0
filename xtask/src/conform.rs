@@ -125,6 +125,8 @@ pub(crate) mod 行数の記録の区分def;
 mod 複数のファイルを横断する検査;
 #[path = "conform/見本の立体の整合.rs"]
 mod 見本の立体の整合;
+#[path = "conform/工程の時間の計測.rs"]
+mod 工程の時間の計測;
 #[path = "conform/規約の検査の入口.rs"]
 mod 規約の検査の入口;
 #[path = "conform/親の型を丸ごと受け取る自由関数.rs"]

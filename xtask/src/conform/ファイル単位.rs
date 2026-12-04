@@ -16,6 +16,7 @@ use std::path::{Path, PathBuf};
 use super::error::規約検査Error;
 use super::graphiteのコード::{Graphiteの生成物の振り分け, 対象外にした生成物};
 use super::report::検査の報告;
+use super::工程の時間の計測::工程の時間を測る;
 use super::テストのファイル::行数を数えないテストのファイルか;
 use super::パスの組み立ての検査;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
@@ -30,20 +31,25 @@ use super::{
 const 生成物から外す検査: &str = "行数・1つの宣言へ2行以上積んだ説明の注釈・参照パスの実在";
 
 pub fn try_ファイル単位の検査を行う(読み手: &リポジトリの中のソースの読み手, ファイルlist: &[PathBuf]) -> Result<(検査の報告, Vec<行数::行数の計測>), 規約検査Error> {
-    let mut 並び = Vec::with_capacity(ファイルlist.len());
-    for パス in ファイルlist {
-        let 内容 = 読み手.try_読む(パス)?;
-        並び.push((パス.clone(), 内容));
-    }
+    let 並び = 工程の時間を測る("ファイル単位: 原文の読み込み", || -> Result<_, 規約検査Error> {
+        let mut 並び = Vec::with_capacity(ファイルlist.len());
+        for パス in ファイルlist {
+            let 内容 = 読み手.try_読む(パス)?;
+            並び.push((パス.clone(), 内容));
+        }
+        Ok(並び)
+    })?;
     let 原文一覧 = 走査した原文List::new(並び);
-    let 生成物 = Graphiteの生成物の振り分け::from原文一覧(&原文一覧);
+    let 生成物 = 工程の時間を測る("ファイル単位: Graphiteの生成物の除外の判定", || Graphiteの生成物の振り分け::from原文一覧(&原文一覧));
     let mut 違反list = 生成物.結び付かない見出しの違反list();
     let mut 計測list = Vec::new();
-    for (パス, 内容) in 原文一覧.並び() {
-        let 結果 = 一ファイルの違反を集める(読み手, パス, 内容, &生成物);
-        違反list.extend(結果.違反list);
-        計測list.extend(結果.行数の計測);
-    }
+    工程の時間を測る("ファイル単位: 1ファイルごとの検査", || {
+        for (パス, 内容) in 原文一覧.並び() {
+            let 結果 = 一ファイルの違反を集める(読み手, パス, 内容, &生成物);
+            違反list.extend(結果.違反list);
+            計測list.extend(結果.行数の計測);
+        }
+    });
     let 外した生成物 = 対象外にした生成物::new(生成物から外す検査, 生成物.生成物list().to_vec());
     Ok((検査の報告::new(違反list, Vec::new()).対象外にした生成物を足す(外した生成物), 計測list))
 }
