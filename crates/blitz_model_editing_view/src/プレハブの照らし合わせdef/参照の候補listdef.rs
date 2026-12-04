@@ -26,7 +26,13 @@ impl 参照の候補List {
         }
         let 見分けられる候補list = 候補list
             .into_iter()
-            .map(|候補| if 文字ごとの数map.get(候補.表示()).is_some_and(|数| *数 > 1) { 候補.with番号を添えた値() } else { 候補 })
+            .map(|候補| {
+                if 文字ごとの数map.get(候補.表示()).is_some_and(|数| *数 > 1) {
+                    候補.with番号を添えた値()
+                } else {
+                    候補
+                }
+            })
             .collect();
         Self { 候補list: 見分けられる候補list }
     }

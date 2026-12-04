@@ -17,7 +17,7 @@ use super::参照の欄が求める型::参照の欄が求める型;
 /// 参照の候補の表とは、参照の欄が求める型ごとの、その型を持つゲームオブジェクトの候補Listのことである。
 #[derive(Debug, PartialEq)]
 pub(super) struct 参照の候補の表 {
-    型ごとの候補Listmap: BTreeMap<ゲームの物の型の不変の識別子, Arc<参照の候補List>>,
+    型ごとの候補listmap: BTreeMap<ゲームの物の型の不変の識別子, Arc<参照の候補List>>,
 }
 
 impl M共有される不変Data for 参照の候補の表 {}
@@ -26,7 +26,7 @@ impl 参照の候補の表 {
     /// 目録と木から作る。`先行順の識別子list` は、木の全部のゲームオブジェクトを先行順に並べたものである。目録の型のどれも参照の欄を持たなければ、木を読まない。
     pub(super) fn from目録と木(目録: &目録, 木: &ゲームオブジェクトの木, 先行順の識別子list: &[ゲームオブジェクトの識別子]) -> Self {
         let 求められる型set: BTreeSet<&ゲームの物の型の不変の識別子> = 目録.ゲームの物の型の記述list().iter().flat_map(|記述| 記述.欄list()).filter_map(参照の欄が求める型).collect();
-        let mut 型ごとの候補listmap: BTreeMap<&ゲームの物の型の不変の識別子, Vec<参照の候補>> = BTreeMap::new();
+        let mut 先行順の型ごとの候補listmap: BTreeMap<&ゲームの物の型の不変の識別子, Vec<参照の候補>> = BTreeMap::new();
         if !求められる型set.is_empty() {
             for &識別子 in 先行順の識別子list {
                 let Some(型) = 木.findゲームオブジェクト(識別子).and_then(ゲームオブジェクト::find_transform付き).and_then(|transform付き| transform付き.ゲームの物の型の結び().型()) else {
@@ -35,17 +35,17 @@ impl 参照の候補の表 {
                 if 求められる型set.contains(型)
                     && let Some(候補) = 参照の候補::from木とゲームオブジェクト(木, 識別子)
                 {
-                    型ごとの候補listmap.entry(型).or_default().push(候補);
+                    先行順の型ごとの候補listmap.entry(型).or_default().push(候補);
                 }
             }
         }
         Self {
-            型ごとの候補Listmap: 型ごとの候補listmap.into_iter().map(|(型, 候補list)| (型.clone(), Arc::new(参照の候補List::from先行順の候補list(候補list)))).collect(),
+            型ごとの候補listmap: 先行順の型ごとの候補listmap.into_iter().map(|(型, 候補list)| (型.clone(), Arc::new(参照の候補List::from先行順の候補list(候補list)))).collect(),
         }
     }
 
     /// 型を持つゲームオブジェクトの候補List。目録のどの型も、その型を求める参照の欄を持たなければ、空である。
-    pub(super) fn 候補List(&self, 型: &ゲームの物の型の不変の識別子) -> Arc<参照の候補List> {
-        self.型ごとの候補Listmap.get(型).cloned().unwrap_or_default()
+    pub(super) fn find候補list(&self, 型: &ゲームの物の型の不変の識別子) -> Arc<参照の候補List> {
+        self.型ごとの候補listmap.get(型).cloned().unwrap_or_default()
     }
 }
