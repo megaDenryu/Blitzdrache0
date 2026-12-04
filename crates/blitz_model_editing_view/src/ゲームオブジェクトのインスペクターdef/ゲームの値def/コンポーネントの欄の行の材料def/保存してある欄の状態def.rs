@@ -6,8 +6,8 @@
 use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子, コンポーネントの欄の値, 欄の値の判定Result, 欄の名前, 欄の記述};
 use blitz_prefab_editing_core::ゲームのコンポーネント;
 
-use super::super::ゲームの値の材料の元def::ゲームの値の材料の元;
 use super::super::ゲームの値の操作def::ゲームの値の操作;
+use super::super::ゲームの値の材料の元def::ゲームの値の材料の元;
 use crate::コンポーネントの欄の値の変換::to種類の表記;
 use crate::プレハブの照らし合わせdef::欄の値の食い違い;
 

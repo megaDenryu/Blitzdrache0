@@ -8,7 +8,9 @@
 mod 欄の値のコマンドの計算;
 
 use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子, ゲームの物の型の不変の識別子};
-use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, ゲームのコンポーネント, ゲームの値の編集, ゲームオブジェクトの識別子, コンポーネント, コンポーネントKind, コンポーネントの指定, 木Command};
+use blitz_prefab_editing_core::{
+    Transform付きゲームオブジェクト, ゲームのコンポーネント, ゲームの値の編集, ゲームオブジェクトの識別子, コンポーネント, コンポーネントKind, コンポーネントの指定, 木Command
+};
 
 use super::super::ゲームの値の操作の計算errordef::ゲームの値の操作の計算Error;
 use crate::届いた目録の状態def::届いた目録の状態;
@@ -33,8 +35,7 @@ impl<'プレハブ> 押した時点の対象<'プレハブ> {
     /// ゲームの値の編集を、対象へ当てるコマンドにする。
     pub(super) fn 値を編集するコマンド(&self, 編集: ゲームの値の編集) -> 木Command {
         木Command::ゲームの値を編集する {
-            ゲームオブジェクト: self.識別子,
-            編集,
+            ゲームオブジェクト: self.識別子, 編集
         }
     }
 

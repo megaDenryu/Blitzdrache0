@@ -11,8 +11,8 @@ use blitz_editor_core::インスペクターの欄;
 use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子, ゲームのコンポーネントの記述, コンポーネントの欄の値, 欄の名前, 欄の記述};
 use blitz_prefab_editing_core::ゲームのコンポーネント;
 
-use super::ゲームの値の材料の元def::ゲームの値の材料の元;
 use super::ゲームの値の操作def::ゲームの値の操作;
+use super::ゲームの値の材料の元def::ゲームの値の材料の元;
 use crate::ゲームのコンポーネントの欄def::ゲームのコンポーネントの欄;
 use crate::コンポーネントの欄の値の変換::{to値の表記, to欄に出す値};
 use 保存してある欄の状態def::保存してある欄の状態;
@@ -57,7 +57,9 @@ impl コンポーネントの欄の行の材料 {
             警告の文list: 状態.警告の文list(),
             ボタンlist: 状態.ボタンlist(),
         };
-        let 残っている旧名の行list = 欄の記述.iterほかに保存してある旧名(値map).filter_map(|旧名| 値map.get(旧名).map(|値| Self::from残っている旧名の値(コンポーネントの識別子, 今の名前, 旧名, 値)));
+        let 残っている旧名の行list = 欄の記述
+            .iterほかに保存してある旧名(値map)
+            .filter_map(|旧名| 値map.get(旧名).map(|値| Self::from残っている旧名の値(コンポーネントの識別子, 今の名前, 旧名, 値)));
         std::iter::once(主の行).chain(残っている旧名の行list).collect()
     }
 
