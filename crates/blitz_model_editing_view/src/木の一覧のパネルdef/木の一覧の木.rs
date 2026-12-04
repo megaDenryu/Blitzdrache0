@@ -80,9 +80,9 @@ impl 映しているプレハブの材料 {
             let 括弧 = 先頭.範囲の持ち主.and_then(|持ち主| self.括弧map.get(&持ち主));
             let 行幅 = 括弧.map_or(幅, |括弧| (幅 - 括弧.括弧までの幅()).大きい方(論理画素::ゼロ));
             let 先頭のノード = 行を組む(self.ファイル, 先頭, 行幅, 括弧);
-            let 続くノードlist = 続く行list.iter().flat_map(|行| {
-                find行の前の差し込み先(self.ファイル, 行, 行幅).into_iter().chain(std::iter::once(行を組む(self.ファイル, 行, 行幅, 括弧)))
-            });
+            let 続くノードlist = 続く行list
+                .iter()
+                .flat_map(|行| find行の前の差し込み先(self.ファイル, 行, 行幅).into_iter().chain(std::iter::once(行を組む(self.ファイル, 行, 行幅, 括弧))));
             let 行のノードlist = std::iter::once(先頭のノード).chain(続くノードlist);
             match 括弧 {
                 Some(括弧) => ノードlist.push(括弧.行を囲む(行のノードlist.collect())),

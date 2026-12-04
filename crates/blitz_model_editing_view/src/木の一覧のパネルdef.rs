@@ -68,7 +68,10 @@ impl 木の一覧のパネル {
     #[must_use]
     pub(crate) fn withファイルに揃えた値(&self, ファイル: Option<&映しているプレハブ<'_>>) -> Self {
         match ファイル {
-            Some(ファイル) => Self { 目録と控え: self.目録と控え.withファイルに揃えた値(ファイル), ..self.clone() },
+            Some(ファイル) => Self {
+                目録と控え: self.目録と控え.withファイルに揃えた値(ファイル),
+                ..self.clone()
+            },
             None => Self::default(),
         }
     }
