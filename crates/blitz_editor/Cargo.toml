@@ -24,12 +24,14 @@ blitz_editor_web_core = { path = "../blitz_editor_web_core" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_engine_shared = { path = "../blitz_engine_shared", optional = true }
 blitz_form_version_json = { path = "../blitz_form_version_json" }
+blitz_game_catalog = { path = "../blitz_game_catalog" }
 blitz_game_dll_loader = { path = "../blitz_game_dll_loader", optional = true }
 blitz_game_host = { path = "../blitz_game_host", optional = true }
 blitz_log = { path = "../blitz_log" }
 blitz_math = { path = "../blitz_math" }
 blitz_model_editing_core = { path = "../blitz_model_editing_core" }
 blitz_model_editing_view = { path = "../blitz_model_editing_view" }
+blitz_prefab_editing_core = { path = "../blitz_prefab_editing_core" }
 blitz_render = { path = "../blitz_render", features = ["重ね描き"] }
 blitz_running_world = { path = "../blitz_running_world", optional = true }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }

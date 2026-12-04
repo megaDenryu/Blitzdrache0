@@ -1,0 +1,18 @@
+[package]
+name = "blitz_game_derive"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+proc-macro = true
+
+[lints]
+workspace = true
+
+# ゲームの物の型・ゲームのコンポーネント・欄の選択肢の derive を書く手続きマクロのクレート。struct と enum の字句を読み、振る舞いのクレート(blitz_component_behavior)の trait の実装と、
+# 展開先の feature editor のときだけ目録のクレート(blitz_game_catalog)の trait の実装を書く。手続きマクロはファイルを書かない。目録を書き出すのは書き出す実行ファイル(blitz_game_catalog_export)である。
+# 参照: _doc/設計/パーツとゲームの物の木.md の判断11、_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md の「持ち主と依存の向き」と契約B5
+[dependencies]
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
+syn = { workspace = true }

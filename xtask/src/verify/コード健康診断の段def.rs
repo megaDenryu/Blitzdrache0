@@ -17,8 +17,16 @@ const コンパイルの確認の引数: &[&str] = &["check", "--workspace", "--
 const 型を生成する機能: &str = "editor_server/typescript,blitz_editor_web_core/typescript,blitz_story_editing_web/typescript,blitz_spec_editing_web/typescript";
 /// エディターの機能 `試遊`(共有DLLと読み込み器への依存を開く)と、ゲームのDLLの機能 `editor`(エディターの画面へ状態を見せる処理)。静的解析の2段にだけ足して、機能の下のコードも見る。試験の段に足すと、試験のたびに共有DLLを組む。
 const 試遊の機能: &str = "blitz_editor/試遊,blitz_game_rules_dll/editor";
-const 静的解析の引数: &[&str] = &["clippy", "--all-targets", "--keep-going", "--features", 型を生成する機能, "--features", 試遊の機能, "--", "-D", "warnings"];
-const 静的解析で未使用の宣言を許す引数: &[&str] = &["clippy", "--all-targets", "--keep-going", "--features", 型を生成する機能, "--features", 試遊の機能, "--", "-D", "warnings", "-A", "dead_code"];
+/// 目録を書き出す実行ファイルの機能 `editor`。付けないと実行ファイルを組まない(`required-features`)ので、静的解析の2段にだけ足して中身を見る。
+const 目録の書き出しの機能: &str = "blitz_game_catalog_export/editor";
+// 静的解析の2段の引数を組む。2段は rustc へ渡す末尾の指定だけが違うので、共通の引数をここ1か所に書き、段ごとの指定を末尾へ足す。機能を片方の段にだけ足す取りこぼしを無くすためである。
+macro_rules! 静的解析の引数を組む {
+    ($($段ごとの指定:literal),*) => {
+        &["clippy", "--all-targets", "--keep-going", "--features", 型を生成する機能, "--features", 試遊の機能, "--features", 目録の書き出しの機能, "--", "-D", "warnings", $($段ごとの指定),*]
+    };
+}
+const 静的解析の引数: &[&str] = 静的解析の引数を組む!();
+const 静的解析で未使用の宣言を許す引数: &[&str] = 静的解析の引数を組む!("-A", "dead_code");
 const テストの実行の引数: &[&str] = &["test", "--workspace", "--no-fail-fast", "--features", 型を生成する機能];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

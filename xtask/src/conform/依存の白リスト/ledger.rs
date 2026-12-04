@@ -81,6 +81,11 @@
 //! blitz_art_nouveau_ornament はミュシャ風の装飾の核(クレート名は裁定待ちの語)であり、植物と二重線の輪郭を Canvas の描き方を写した描く操作の列へ書く。blitz_design と thiserror だけを知り、egui を知らないことをこの表が課す。
 //! blitz_art_nouveau_ornament_egui はその描く操作の列を egui の図形へ変えるクレート(裁定待ちの語)であり、核と blitz_design と egui だけを知る。Canvas の再現の判断をこの1か所に閉じる。
 //! どちらもエディターだけが使い、ゲームの実行ファイルの側の行(blitz_app と共有の層)に書かないことが、ゲームの実行ファイルに入らないことの強制である(参照: `_doc/設計/ミュシャ風の装飾/任務Aの設計.md` の節2と判断1)。
+//! blitz_component_behavior はコンポーネントの基本的な振る舞い(trait)と不変の識別子だけを持つクレートであり、配布するゲームに入るので、設計解釈マーカーのための blitz_design(依存ゼロ)のほかには依存しない。
+//! blitz_game_catalog はゲームの物とコンポーネントの目録の型と目録のファイルの読み書きのクレートであり、serde と serde_json と、設計解釈マーカーのための blitz_design と、目録のファイルのパスを宣言するための blitz_file(どちらも依存ゼロ)だけを知り、エンジンにもエディターにも依存しない。ゲームのクレートは feature editor のときだけ、プレハブのコアと層5の画面と層6は常に使う(参照: `_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md` の「持ち主と依存の向き」)。
+//! blitz_game_derive はゲームの物の型・ゲームのコンポーネント・欄の選択肢の derive を書く手続きマクロのクレートであり、syn・quote・proc-macro2 だけを知る。書く実装が名指す振る舞いのクレートと目録のクレートには依存せず、展開先がそれらに依存する(参照: README「利用ライブラリ」syn + quote + proc-macro2 の採用審査)。
+//! blitz_game_catalog_export は目録を書き出す実行ファイルであり、ゲームのクレートと目録のクレートと、引数のプロジェクトフォルダーを絶対パスにする blitz_file だけを知る。目録のクレートは自分の feature editor のときだけ持つ。
+//! blitz_game_rules の blitz_component_behavior と blitz_game_derive は見本のゲームの物の型とゲームのコンポーネントの derive のため、blitz_game_catalog は feature editor のときだけ持つ任意の依存である。blitz_engine_shared の3つは、共有DLLの依存の包含の検査がゲームのクレートの依存(任意の依存を含む)を包むことを求めるためである。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -93,7 +98,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 54] = [
+pub(super) const 白リスト: [(&str, &[&str]); 59] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -142,6 +147,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 54] = [
     ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
     ("blitz_model_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "image", "serde", "serde_json", "thiserror"]), // モデル編集の道具のコア(層5)。画面もゲームも知らない。保存の形は層3の容れ物の形式であり、頭と形の塊は serde_json の JSON である。image は画像の PNG と JPEG の復号と符号化(保存の形の区画の塊を含む)に使う(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`、`_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)
     (
+        "blitz_prefab_editing_core",
+        &["blitz_design", "blitz_editor_core", "blitz_game_catalog", "blitz_math", "blitz_model_editing_core", "serde", "serde_json", "thiserror"],
+    ), // プレハブの編集のコア(層5)。ゲームオブジェクトの木・形Map・ファイル全体の値・プレハブのコマンド・保存の形を持つ。画面も描画も egui もゲームのコードも知らない。ゲームのコンポーネントとゲームの物の型と参照は目録のクレートの値と識別子の型で持ち、目録そのものは読まない(契約B1)。頭は serde_json の JSON であり、形とモデルの骨格と区画の塊はモデル編集のコアの部品で読み書きする(参照: `_doc/設計/パーツとゲームの物の木.md` の判断7、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md`)
+    (
         "blitz_timeline_editing_view",
         &["blitz_design", "blitz_editor_core", "blitz_editor_view", "blitz_timeline", "blitz_timeline_editing_core", "sengen_egui"],
     ), // タイムライン編集の道具の画面(層5)。タイムラインのパネルの木を SengenEgui で組み、操作コマンドだけを作る(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断10)
@@ -154,14 +163,16 @@ pub(super) const 白リスト: [(&str, &[&str]); 54] = [
             "blitz_editor_draw_bundle",
             "blitz_editor_view",
             "blitz_engine",
+            "blitz_game_catalog",
             "blitz_math",
             "blitz_model_editing_core",
+            "blitz_prefab_editing_core",
             "blitz_render",
             "blitz_scene_conversion",
             "sengen_egui",
             "thiserror",
         ],
-    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、モデル編集の道具のコアの操作コマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`)
+    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、プレハブの「映している形」を読み、プレハブのコマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`)
     ("blitz_shader_spirv", &[]),                                                                                            // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                     // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
@@ -170,17 +181,37 @@ pub(super) const 白リスト: [(&str, &[&str]); 54] = [
     ("blitz_art_nouveau_ornament", &["blitz_design", "thiserror"]),                                                        // ミュシャ風の装飾の核。egui もエディターの層もゲームも知らない
     ("blitz_art_nouveau_ornament_egui", &["blitz_art_nouveau_ornament", "blitz_design", "egui"]),                          // ミュシャ風の装飾を egui の図形へ変える。sengen_egui もエディターの層もゲームも知らない
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
-    ("blitz_game_rules", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "blitz_world_execution"]), // 2つのゲームの規則の実装。設計解釈マーカーのためにblitz_designを許す。winit・egui・blitz_display・blitz_appを知らない
+    ("blitz_component_behavior", &["blitz_design"]),                                                                       // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存は設計解釈マーカーだけ
+    ("blitz_game_catalog", &["blitz_design", "blitz_file", "serde", "serde_json"]),                                        // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
+    ("blitz_game_derive", &["proc-macro2", "quote", "syn"]),                                                               // ゲームの物の型とコンポーネントと欄の選択肢の derive。字句を読む道具だけを知る
+    (
+        "blitz_game_rules",
+        &[
+            "blitz_component_behavior",
+            "blitz_design",
+            "blitz_engine",
+            "blitz_game",
+            "blitz_game_catalog",
+            "blitz_game_derive",
+            "blitz_math",
+            "blitz_render",
+            "blitz_world_execution",
+        ],
+    ), // 2つのゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
+    ("blitz_game_catalog_export", &["blitz_file", "blitz_game_catalog", "blitz_game_rules"]),                              // 目録を書き出す実行ファイル。blitz_game_catalog は feature editor のときだけ
     (
         "blitz_engine_shared",
         &[
             "blitz_appearance",
             "blitz_collision",
+            "blitz_component_behavior",
             "blitz_design",
             "blitz_display",
             "blitz_engine",
             "blitz_file",
             "blitz_game",
+            "blitz_game_catalog",
+            "blitz_game_derive",
             "blitz_math",
             "blitz_render",
             "blitz_running_world",
@@ -356,6 +387,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 54] = [
             "blitz_engine",
             "blitz_engine_shared", // feature 試遊のときだけ入る任意の依存。ゲームのDLLと同じエンジンの共有DLLを読み込む側のリンクに使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_form_version_json",
+            "blitz_game_catalog",    // 目録のファイルを読んで目録の状態にし、プレハブを映すパネルへ届ける(目録のファイルのパスの宣言を使う)
             "blitz_game_dll_loader", // feature 試遊のときだけ入る任意の依存。ゲームのDLLを読み込む(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_game_host",       // feature 試遊のときだけ入る任意の依存。再生のホストの部品(入力の確定・ゲーム画面の板の描画)を使う(参照: `_doc/設計/試遊のホストの部品の実装の設計.md` の2節)
             "blitz_log",             // ログの書き手を作り、プロセス全体の受け手とpanicフックへ登録する
@@ -367,8 +399,9 @@ pub(super) const 白リスト: [(&str, &[&str]); 54] = [
             "blitz_spec_editing_web",      // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_story_editing_web",     // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_timeline_editing_core", // タイムラインのファイルの種類を、Web の変換を持たない種類として登録し、プロジェクトフォルダーのファイルとして作る・開く
-            "blitz_model_editing_core",    // モデルのファイルの種類を、Web の変換を持たない種類として登録する
+            "blitz_model_editing_core",    // 層6の道具が、形のコマンドとファイル全体の値のコマンドを組み、仮に当てる
             "blitz_model_editing_view",    // モデルのパネルの値を、エディターのパネルの層で持つ(層6)
+            "blitz_prefab_editing_core",   // プレハブのファイルの種類を、Web の変換を持たない種類として登録し、開いているプレハブごとの選びを持つ
             "blitz_timeline_editing_view", // タイムラインのパネルの値を、エディターのパネルの層で持つ(層6)
             "blitz_world_execution",       // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
             "sengen_egui",                 // 日本語フォントの候補をアプリのウインドウへ渡す。共有の層の行へは書かない

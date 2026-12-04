@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{利用者が付ける名前の生成Error, 材質の係数の生成Error, 線形の色の生成Error};
 
-/// 材質の値の確認Errorとは、保存の形にある材質の識別子・名前・基本色・粗さ・金属度が、材質Mapの条件を満たさない理由のことである。材質が指す画像が名前付きの画像Mapにあるかは、モデルのファイルを作るときに確認する。
+/// 材質の値の確認Errorとは、保存の形にある材質の識別子・名前・基本色・粗さ・金属度が、材質Mapの条件を満たさない理由のことである。材質が指す画像が名前付きの画像Mapにあるかは、モデル全体の値を作るときに確認する。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum 材質の値の確認Error {
     /// 同じ識別子の材質が2つある。

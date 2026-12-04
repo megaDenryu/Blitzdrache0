@@ -1,0 +1,16 @@
+[package]
+name = "blitz_game_catalog"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# ゲームの物とコンポーネントの目録の型と、目録のファイルの読み書きを持つクレート。目録とは、ゲームのビルドが derive から書き出し、エディターが読む、ゲームの物の型とゲームのコンポーネントと欄の記述のことである。
+# 欄の値・不変の識別子・ゲームオブジェクトを指す値は、プレハブの保存の形にもそのまま書く(契約B1・契約B4)。エンジンにもエディターにも依存せず、serde と serde_json と設計解釈マーカー(blitz_design)とパスの宣言(blitz_file)と標準ライブラリだけを知る。blitz_design と blitz_file はどちらも依存ゼロである。
+# 参照: _doc/設計/パーツとゲームの物の木.md の判断11、_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_file = { path = "../blitz_file" }
+serde = { workspace = true }
+serde_json = { workspace = true }

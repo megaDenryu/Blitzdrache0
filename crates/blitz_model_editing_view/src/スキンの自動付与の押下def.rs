@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::{モデルCommand, モデルのスキンウェイトCommand};
+use blitz_model_editing_core::{モデルのスキンウェイトCommand, 形Command};
 
 use crate::モデル編集のパネル;
 use crate::映しているファイルdef::映しているファイル;
@@ -29,10 +29,10 @@ impl スキンの自動付与の押下 {
     pub(crate) fn calcパネルの新しい値と求める操作(
         &self, パネル: &モデル編集のパネル, ファイル: Option<&映しているファイル<'_>>
     ) -> ファイルを映すパネルの新しい値と求める操作<モデル編集のパネル> {
-        let Some(ファイル) = ファイル.filter(|ファイル| self.層.映しているファイルで有効か(ファイル) && ファイル.モデルのファイル().積み重ね().find操作の層の中身(self.層.層()).is_some_and(|中身| 中身.findスキンの層().is_some()))
+        let Some(ファイル) = ファイル.filter(|ファイル| self.層.映しているファイルで有効か(ファイル) && ファイル.映している形().積み重ね().find操作の層の中身(self.層.層()).is_some_and(|中身| 中身.findスキンの層().is_some()))
         else {
             return ファイルを映すパネルの新しい値と求める操作::from新しい値(パネル.clone());
         };
-        ファイル.calcコマンドを当てる新しい値と求める操作(パネル.clone(), モデルCommand::スキンウェイト(モデルのスキンウェイトCommand::スキンウェイトを自動で付ける { 層: self.層.層() }))
+        ファイル.calc形のコマンドを当てる新しい値と求める操作(パネル.clone(), 形Command::スキンウェイト(モデルのスキンウェイトCommand::スキンウェイトを自動で付ける { 層: self.層.層() }))
     }
 }

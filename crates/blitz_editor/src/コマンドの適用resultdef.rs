@@ -24,10 +24,22 @@ impl M不変Data for コマンドの適用Result {}
 impl MResult for コマンドの適用Result {}
 
 impl コマンドの適用Result {
-    /// 当てたか当てられなかったかを問わず、お知らせ欄への命令のListだけを取り出す。
-    pub(crate) fn into知らせlist(self) -> Vec<お知らせ欄への命令> {
+    /// 前の操作の失敗のお知らせを消す命令を先頭に足した、お知らせ欄への命令のList。当てたなら、ファイルを変えた操作が通ったので、先頭に足す。当てられなかったなら、そのまま返す(出している失敗のお知らせは、次のお知らせに置き換わる)。
+    pub(crate) fn into前の失敗のお知らせを消す知らせlist(self) -> Vec<お知らせ欄への命令> {
         match self {
-            Self::当てた { 知らせlist } | Self::当てられなかった { 知らせlist } => 知らせlist,
+            Self::当てた { 知らせlist } => std::iter::once(お知らせ欄への命令::失敗のお知らせを消す).chain(知らせlist).collect(),
+            Self::当てられなかった { 知らせlist } => 知らせlist,
+        }
+    }
+
+    /// 前の失敗のお知らせを消した上で、通ったときだけ末尾に完了のお知らせを足した、お知らせ欄への命令のList。当てられなかったなら、完了も消す命令も足さず、そのまま返す。
+    pub(crate) fn into通ったら完了を知らせる知らせlist(self, 完了のお知らせの文: String) -> Vec<お知らせ欄への命令> {
+        let 通ったか = matches!(self, Self::当てた { .. });
+        let 知らせlist = self.into前の失敗のお知らせを消す知らせlist();
+        if 通ったか {
+            知らせlist.into_iter().chain(std::iter::once(お知らせ欄への命令::完了を知らせる(完了のお知らせの文))).collect()
+        } else {
+            知らせlist
         }
     }
 }

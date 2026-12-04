@@ -14,6 +14,8 @@ mod この描画の貸し手と下地の再描画の要求def;
 mod エディターが振り分けるファイルの操作def;
 #[path = "パネルの層/エディターが振り分ける画面の操作def.rs"]
 mod エディターが振り分ける画面の操作def;
+#[path = "パネルの層/パネルが前に映していたファイルdef.rs"]
+mod パネルが前に映していたファイルdef;
 #[path = "パネルの層/パネルの層が受けた出来事の結果def.rs"]
 mod パネルの層が受けた出来事の結果def;
 #[path = "パネルの層/パネルの層で行った操作の結果def.rs"]
@@ -36,6 +38,8 @@ mod ファイルを映すパネルの登録の行listdef;
 mod ファイルを映すパネルの組def;
 #[path = "パネルの層/ファイルを映す結果def.rs"]
 mod ファイルを映す結果def;
+#[path = "パネルの層/プレハブごとの選びdef.rs"]
+mod プレハブごとの選びdef;
 #[path = "パネルの層/借りたパネルdef.rs"]
 mod 借りたパネルdef;
 #[path = "パネルの層/入力を受けるパネルdef.rs"]
@@ -46,6 +50,10 @@ mod 入力を受けるパネルの組def;
 mod 削除できるものdef;
 #[path = "パネルの層/型を消したファイルを映すパネルの持ち主def.rs"]
 mod 型を消したファイルを映すパネルの持ち主def;
+#[path = "パネルの層/型を消した選びを替える要求def.rs"]
+mod 型を消した選びを替える要求def;
+#[path = "パネルの層/外から届く値の届け先def.rs"]
+mod 外から届く値の届け先def;
 #[path = "パネルの層/押したパネルの状態def.rs"]
 mod 押したパネルの状態def;
 #[path = "パネルの層/登録するファイルを映すパネル.rs"]
@@ -57,6 +65,7 @@ pub(super) use blitz_editor_view::{シーンビューの番号, パネルの番�
 pub(super) use この描画の貸し手と下地の再描画の要求def::この描画の貸し手と下地の再描画の要求;
 pub(super) use エディターが振り分けるファイルの操作def::エディターが振り分けるファイルの操作;
 pub(super) use エディターが振り分ける画面の操作def::エディターが振り分ける画面の操作;
+pub(super) use パネルが前に映していたファイルdef::パネルが前に映していたファイル;
 pub(super) use パネルの層が受けた出来事の結果def::パネルの層が受けた出来事Result;
 pub(super) use パネルの層で行った操作の結果def::パネルの層で行った操作Result;
 pub(super) use パネルの集まりdef::パネルの集まり;
@@ -69,11 +78,14 @@ pub(super) use ファイルを映すパネルの登録の行def::ファイルを
 pub(super) use ファイルを映すパネルの登録の行listdef::ファイルを映すパネルの登録の行List;
 pub(super) use ファイルを映すパネルの組def::ファイルを映すパネルの組;
 pub(super) use ファイルを映す結果def::ファイルを映すResult;
+pub(super) use プレハブごとの選びdef::プレハブごとの選び;
 pub(super) use 借りたパネルdef::借りたパネル;
 pub(super) use 入力を受けるパネルdef::{入力を受けるパネル, 見下ろし図の入力を受けるパネル};
 pub(super) use 入力を受けるパネルの組def::入力を受けるパネルの組;
 pub(super) use 削除できるものdef::削除できるもの;
 pub(super) use 型を消したファイルを映すパネルの持ち主def::型を消したファイルを映すパネルの持ち主;
+pub(super) use 型を消した選びを替える要求def::型を消した選びを替える要求;
+pub(super) use 外から届く値の届け先def::外から届く値の届け先;
 pub(super) use 押したパネルの状態def::押したパネルの状態;
 pub(super) use 登録するファイルを映すパネル::{ファイルを映すパネルを登録する, 道具の初期設定};
 pub(super) use 計算して映す形の持ち主def::計算して映す形の持ち主;

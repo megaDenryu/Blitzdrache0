@@ -3,24 +3,24 @@
 //! 名前と基本色と粗さと金属度は、コアの入力を確認して作る関数(`材質の名前::try_from文字列`・`線形の色::try_from成分`・`材質の係数::try_from値`)を通る。画面は範囲の規則を持たない。
 
 use blitz_editor_core::欄の値;
-use blitz_model_editing_core::{モデルCommand, モデルの材質Command, 材質, 材質の係数, 材質の名前, 線形の色};
+use blitz_model_editing_core::{モデルの材質Command, モデル全体の値Command, 材質, 材質の係数, 材質の名前, 線形の色};
 
 use super::画像と材質の欄def::画像と材質の欄;
 use super::画像と材質の欄の値の変換::{try_to倍率, try_to文字列};
 use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
-use crate::映しているファイルdef::映しているファイル;
+use crate::映しているプレハブdef::映しているプレハブ;
 
 impl 画像と材質の欄 {
     /// 確定した欄の値から、ファイルへ当てるコマンドを計算する。確定した値が今の材質と同じなら `Ok(None)` を返す(同じ値を履歴へ積まないため)。下書きの欄と、ファイルに無い材質の欄は `Ok(None)` を返す。
-    pub(super) fn try_calc確定した値のコマンド(&self, 新しい値: &欄の値, ファイル: &映しているファイル<'_>) -> Result<Option<モデルCommand>, 画像と材質の欄の確定Error> {
+    pub(super) fn try_calc確定した値のコマンド(&self, 新しい値: &欄の値, ファイル: &映しているプレハブ<'_>) -> Result<Option<モデル全体の値Command>, 画像と材質の欄の確定Error> {
         let Some(識別子) = self.材質() else {
             return Ok(None);
         };
-        let Some(今の材質) = ファイル.モデルのファイル().材質map().find材質(識別子) else {
+        let Some(今の材質) = ファイル.モデル全体の値().材質map().find材質(識別子) else {
             return Ok(None);
         };
         let 新しい材質 = self.try_calc置き換えた材質(今の材質, 新しい値)?;
-        Ok((新しい材質 != *今の材質).then_some(モデルCommand::材質(モデルの材質Command::材質を変える { 材質: 識別子, 値: 新しい材質 })))
+        Ok((新しい材質 != *今の材質).then_some(モデル全体の値Command::材質(モデルの材質Command::材質を変える { 材質: 識別子, 値: 新しい材質 })))
     }
 
     // 今の材質の、この欄の項目だけを新しい値へ置き換えた材質。コアの値を作る関数が断った値は、その理由を返す。
