@@ -144,6 +144,8 @@ mod 値で塗り分けた面の作り直しerrordef;
 mod 値で塗り分ける材料def;
 #[path = "動かす層def.rs"]
 mod 動かす層def;
+#[path = "届いた目録と照らし合わせの控えdef.rs"]
+mod 届いた目録と照らし合わせの控えdef;
 #[path = "届いた目録の状態def.rs"]
 mod 届いた目録の状態def;
 #[path = "層の一覧の見た目.rs"]
