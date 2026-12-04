@@ -32,7 +32,7 @@ impl 外す値 {
     // Transform付きゲームオブジェクトから、この値を外した値。名指した値が無ければ None を返す。
     pub(crate) fn apply(&self, transform付き: &Transform付きゲームオブジェクト) -> Option<Transform付きゲームオブジェクト> {
         let コンポーネントlist = transform付き.コンポーネントlist();
-        let 結び = transform付き.ゲームの物の型の結び();
+        let 型と参照 = transform付き.ゲームの物の型と参照();
         match self {
             Self::ゲームのコンポーネント(識別子) => {
                 let 外した後 = コンポーネントlist.with種類のコンポーネントを外した(&コンポーネントKind::ゲーム(識別子.clone()))?;
@@ -40,13 +40,13 @@ impl 外す値 {
             }
             Self::ゲームのコンポーネントの欄の値 { コンポーネント, 欄 } => {
                 let 外した後 = コンポーネントlist.findゲームのコンポーネント(コンポーネント)?.with欄の値を外した(欄)?;
-                Some(transform付き.withコンポーネントlist(コンポーネントlist.findゲームのコンポーネントを置き換えたlist(外した後)?))
+                Some(transform付き.withコンポーネントlist(コンポーネントlist.withゲームのコンポーネントを置き換えた(外した後)?))
             }
             Self::ゲームの物の型 => {
-                結び.型()?;
-                Some(transform付き.withゲームの物の型の結び(結び.with型(None)))
+                型と参照.型()?;
+                Some(transform付き.withゲームの物の型と参照(型と参照.with型(None)))
             }
-            Self::ゲームの物の型の参照(欄) => Some(transform付き.withゲームの物の型の結び(結び.with参照を外した(欄)?)),
+            Self::ゲームの物の型の参照(欄) => Some(transform付き.withゲームの物の型と参照(型と参照.with参照を外した(欄)?)),
         }
     }
 }

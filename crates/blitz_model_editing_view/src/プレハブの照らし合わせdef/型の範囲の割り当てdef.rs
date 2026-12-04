@@ -33,7 +33,7 @@ impl 型の範囲の割り当て {
         let mut 積み = vec![(ゲームオブジェクトの識別子::根, None)];
         while let Some((識別子, 親の持ち主)) = 積み.pop() {
             let transform付き = 木.findゲームオブジェクト(識別子).and_then(ゲームオブジェクト::find_transform付き);
-            let 自分の型 = transform付き.and_then(|transform付き| transform付き.ゲームの物の型の結び().型());
+            let 自分の型 = transform付き.and_then(|transform付き| transform付き.ゲームの物の型と参照().型());
             let 持ち主 = if 自分の型.is_some() { Some(識別子) } else { 親の持ち主 };
             if let Some(持ち主) = 持ち主 {
                 持ち主map.insert(識別子, 持ち主);

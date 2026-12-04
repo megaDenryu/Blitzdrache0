@@ -39,8 +39,8 @@ impl ゲームオブジェクトの識別子 {
         ゲームオブジェクトを指す値::同じファイルの中(ゲームオブジェクトの識別子の番号::from番号(self.0))
     }
 
-    // この識別子から数えて個数だけ先の識別子。番号が u32 を超えるなら None を返す。
-    pub(crate) fn find先の識別子(&self, 個数: u32) -> Option<Self> {
-        self.0.checked_add(個数).map(Self)
+    // この識別子の番号に指定した数を足した識別子。番号が u32 の上限を超えるなら None を返す。
+    pub(crate) fn calc番号を進めた識別子(&self, 進める数: u32) -> Option<Self> {
+        self.0.checked_add(進める数).map(Self)
     }
 }

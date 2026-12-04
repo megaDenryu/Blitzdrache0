@@ -34,7 +34,7 @@ impl 木の編集先<'_> {
                 Some(transform付き) => ゲームオブジェクト::Transform付き(
                     transform付き
                         .withコンポーネントlist(transform付き.コンポーネントlist().with指す形を置き換えた(対応する形))
-                        .withゲームの物の型の結び(transform付き.ゲームの物の型の結び().with参照の先を置き換えた(対応する識別子)),
+                        .withゲームの物の型と参照(transform付き.ゲームの物の型と参照().with参照の先を置き換えた(対応する識別子)),
                 ),
             };
             let コピー = 木のノード::from親と子listとゲームオブジェクト(Some(コピーの親), 元のノード.子list().iter().copied().map(対応する識別子).collect(), 中身);

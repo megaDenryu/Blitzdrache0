@@ -124,7 +124,7 @@ impl ゲームオブジェクトの木 {
         for 差し替え in 差し替えlist.into_iter().rev() {
             let 前のノード = match 差し替え.ノード {
                 Some(ノード) => {
-                    if let Some(次) = 差し替え.識別子.find先の識別子(1) {
+                    if let Some(次) = 差し替え.識別子.calc番号を進めた識別子(1) {
                         self.次に発行する識別子 = self.次に発行する識別子.max(次);
                     }
                     self.ノードmap.insert(差し替え.識別子, ノード)

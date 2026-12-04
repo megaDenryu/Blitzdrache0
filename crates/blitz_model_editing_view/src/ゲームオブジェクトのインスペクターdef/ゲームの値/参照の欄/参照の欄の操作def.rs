@@ -78,7 +78,7 @@ impl 参照の欄の操作 {
             Self::外した { 欄 } => Ok(押した時点の対象と参照の欄::try_from今の名前(対象の識別子, transform付き, 欄, 目録)?.calc参照を外すコマンド().into_iter().collect()),
             Self::旧名の参照を外した { 旧名 } => Ok(calc保存してある参照を外すコマンド(対象の識別子, transform付き, 旧名).into_iter().collect()),
             Self::使われていない参照を外した { 欄, 先 } => {
-                if transform付き.ゲームの物の型の結び().参照map().get(欄) != Some(先) {
+                if transform付き.ゲームの物の型と参照().参照map().get(欄) != Some(先) {
                     return Ok(Vec::new());
                 }
                 let 読めた目録 = ゲームの値の操作の計算Error::try_find読めた目録(目録, "使われていない参照")?;

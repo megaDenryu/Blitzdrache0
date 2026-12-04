@@ -26,7 +26,7 @@ impl 使われていない参照の欄の材料 {
     pub(in super::super) fn from照らし合わせとプレハブ(宛先: ゲームの値の宛先, 結果: &ゲームオブジェクトの照らし合わせ, プレハブ: &プレハブ) -> Option<Self> {
         let 木 = プレハブ.木();
         let 対象 = 木.findゲームオブジェクト(宛先.ゲームオブジェクト()).and_then(ゲームオブジェクト::find_transform付き)?;
-        let 参照map = 対象.ゲームの物の型の結び().参照map();
+        let 参照map = 対象.ゲームの物の型と参照().参照map();
         let 行list: Vec<_> = 結果
             .使われていない値list()
             .iter()
