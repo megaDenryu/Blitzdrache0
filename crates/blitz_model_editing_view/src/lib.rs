@@ -80,6 +80,8 @@ mod ファイルを添えた欄の操作def;
 mod ブラシの当たりdef;
 #[path = "プレハブの映し方def.rs"]
 mod プレハブの映し方def;
+#[path = "プレハブの照らし合わせdef.rs"]
+mod プレハブの照らし合わせdef;
 #[path = "プレハブを映すパネルの上部ツールバーの木.rs"]
 mod プレハブを映すパネルの上部ツールバーの木;
 #[path = "モデルのブラシの設定の初期値.rs"]
@@ -214,10 +216,14 @@ mod 木の組み方;
 mod 材質の割り当ての押下def;
 #[path = "材質の層の欄の材料def.rs"]
 mod 材質の層の欄の材料def;
+#[path = "欄が受け取るものの読み取り.rs"]
+mod 欄が受け取るものの読み取り;
 #[path = "欄の値の変換.rs"]
 mod 欄の値の変換;
 #[path = "欄の確定errordef.rs"]
 mod 欄の確定errordef;
+#[path = "照らし合わせの控えdef.rs"]
+mod 照らし合わせの控えdef;
 #[path = "画像と材質のパネルdef.rs"]
 mod 画像と材質のパネルdef;
 #[path = "画面の寸法.rs"]
