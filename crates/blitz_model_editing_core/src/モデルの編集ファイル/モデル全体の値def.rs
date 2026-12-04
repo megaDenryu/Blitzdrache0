@@ -78,8 +78,8 @@ impl モデル全体の値 {
     pub fn check形をまたぐ不変条件<項目: Borrow<形>>(&self, 形map: &BTreeMap<形の識別子, 項目>) -> Result<(), 形をまたぐ不変条件の確認Error> {
         for (形, 項目) in 形map {
             for 操作の層 in Borrow::<形>::borrow(項目).積み重ね().操作の層list() {
-                if let Some(存在しない指す先) = self.find層の中身が指す先のうち無いもの(操作の層.中身()) {
-                    return Err(形をまたぐ不変条件の確認Error::from形と層と存在しない指す先(*形, *操作の層.識別子(), 存在しない指す先));
+                if let Some(無い指す先) = self.find層の中身が指す先のうち無いもの(操作の層.中身()) {
+                    return Err(形をまたぐ不変条件の確認Error::from形と層と無い指す先(*形, *操作の層.識別子(), 無い指す先));
                 }
             }
         }
