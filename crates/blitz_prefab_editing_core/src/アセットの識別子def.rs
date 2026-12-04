@@ -37,8 +37,8 @@ impl MValueObject for アセットの識別子の生成Error {}
 impl アセットの識別子 {
     /// 今の時刻とプロセスの番号を、乱数で種を決めた2つのハッシュに通して、新しいアセットの識別子を作る。新しいプレハブを作るときだけに呼ぶ。`Default` を実装しないのは、既定値を使う箇所(`#[derive(Default)]` など)へ乱数を黙って入れないためである(契約4)。
     pub fn from乱数() -> Self {
-        let 上位 = Self::乱数の64ビット値();
-        let 下位 = Self::乱数の64ビット値();
+        let 上位 = Self::calc乱数の64ビット値();
+        let 下位 = Self::calc乱数の64ビット値();
         Self((u128::from(上位) << 64) | u128::from(下位))
     }
 
@@ -49,7 +49,7 @@ impl アセットの識別子 {
         }
         表記
             .chars()
-            .try_fold(0_u128, |値, 文字| 小文字の16進数1桁の値(文字).map(|桁| (値 << 4) | u128::from(桁)).ok_or(アセットの識別子の生成Error::使えない文字を含む))
+            .try_fold(0_u128, |値, 文字| calc小文字の16進数1桁の値(文字).map(|桁| (値 << 4) | u128::from(桁)).ok_or(アセットの識別子の生成Error::使えない文字を含む))
             .map(Self)
     }
 
@@ -59,7 +59,7 @@ impl アセットの識別子 {
     }
 
     // 時刻とプロセスの番号を、呼ぶたびに別の種のハッシュへ通した64ビット値。
-    fn 乱数の64ビット値() -> u64 {
+    fn calc乱数の64ビット値() -> u64 {
         let mut ハッシュ = RandomState::new().build_hasher();
         SystemTime::now().hash(&mut ハッシュ);
         std::process::id().hash(&mut ハッシュ);
@@ -68,7 +68,7 @@ impl アセットの識別子 {
 }
 
 // 0から9とaからfの文字が表す値。大文字と16進数でない文字は None を返す。
-fn 小文字の16進数1桁の値(文字: char) -> Option<u32> {
+fn calc小文字の16進数1桁の値(文字: char) -> Option<u32> {
     if 文字.is_ascii_uppercase() {
         return None;
     }
