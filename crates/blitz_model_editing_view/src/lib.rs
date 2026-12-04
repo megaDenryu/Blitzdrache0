@@ -198,6 +198,8 @@ mod 扱う形の作り方def;
 mod 扱う形を決める材料def;
 #[path = "拾った要素def.rs"]
 mod 拾った要素def;
+#[path = "控えの鍵def.rs"]
+mod 控えの鍵def;
 #[path = "操作に必要な選択要素def.rs"]
 mod 操作に必要な選択要素def;
 #[path = "操作の層の種類def.rs"]

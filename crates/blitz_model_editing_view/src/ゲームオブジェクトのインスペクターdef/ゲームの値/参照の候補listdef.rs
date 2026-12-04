@@ -1,4 +1,4 @@
-//! 参照の候補List: 参照の欄が求める1つの型について、木でその型を持つゲームオブジェクトの候補を、木の先行順に並べた値。照らし合わせの結果と一緒に1回だけ作り、`Arc` で共有して読む。
+//! 参照の候補List: 参照の欄が求める1つの型について、木でその型を持つゲームオブジェクトの候補を、木の先行順に並べた値。参照の候補Map が1回だけ作り、`Arc` で共有して読む。
 //! 候補の文字(経路)まで同じ候補が複数あるときは、その候補だけに番号を添えて、選び箱で見分けられるようにする。
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断8と判断11。
 
@@ -11,7 +11,7 @@ use super::参照の候補def::参照の候補;
 
 /// 参照の候補Listとは、参照の欄が求める1つの型を持つゲームオブジェクトの候補を、木の先行順に並べたもののことである。
 #[derive(Debug, PartialEq, Default)]
-pub(crate) struct 参照の候補List {
+pub(super) struct 参照の候補List {
     候補list: Vec<参照の候補>,
 }
 
@@ -38,17 +38,17 @@ impl 参照の候補List {
     }
 
     /// 候補を木の先行順に取り出す。
-    pub(crate) fn iter候補(&self) -> impl Iterator<Item = &参照の候補> {
+    pub(super) fn iter候補(&self) -> impl Iterator<Item = &参照の候補> {
         self.候補list.iter()
     }
 
     /// 結ぶ先のゲームオブジェクトの候補。候補に無ければ無い。
-    pub(crate) fn find候補(&self, 先: ゲームオブジェクトの識別子) -> Option<&参照の候補> {
+    pub(super) fn find候補(&self, 先: ゲームオブジェクトの識別子) -> Option<&参照の候補> {
         self.候補list.iter().find(|候補| 候補.先() == 先)
     }
 
     /// 候補が1つも無いか。
-    pub(crate) fn 候補が無いか(&self) -> bool {
+    pub(super) fn 候補が無いか(&self) -> bool {
         self.候補list.is_empty()
     }
 }

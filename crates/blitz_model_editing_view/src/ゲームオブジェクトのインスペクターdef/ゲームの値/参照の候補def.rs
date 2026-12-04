@@ -7,7 +7,7 @@ use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオ�
 
 /// 参照の候補とは、参照の欄に結べるゲームオブジェクト1つの識別子と、選び箱に出す文字の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct 参照の候補 {
+pub(super) struct 参照の候補 {
     先: ゲームオブジェクトの識別子,
     表示: String,
 }
@@ -17,7 +17,7 @@ impl MValueObject for 参照の候補 {}
 
 impl 参照の候補 {
     /// 木のゲームオブジェクトから、経路を文字にした候補を作る。木に無いゲームオブジェクトなら無い。根の子から数えた経路で書き、根自身のときだけ根の名前を書く。
-    pub(crate) fn from木とゲームオブジェクト(木: &ゲームオブジェクトの木, 先: ゲームオブジェクトの識別子) -> Option<Self> {
+    pub(super) fn from木とゲームオブジェクト(木: &ゲームオブジェクトの木, 先: ゲームオブジェクトの識別子) -> Option<Self> {
         木.findゲームオブジェクト(先)?;
         let mut 名前list: Vec<&str> = std::iter::successors(Some(先), |&現在| 木.find親(現在))
             .filter(|&識別子| 識別子 == 先 || 識別子 != ゲームオブジェクトの識別子::根)
@@ -38,12 +38,12 @@ impl 参照の候補 {
     }
 
     /// 結ぶ先のゲームオブジェクトの識別子。
-    pub(crate) fn 先(&self) -> ゲームオブジェクトの識別子 {
+    pub(super) fn 先(&self) -> ゲームオブジェクトの識別子 {
         self.先
     }
 
     /// 選び箱に出す文字。
-    pub(crate) fn 表示(&self) -> &str {
+    pub(super) fn 表示(&self) -> &str {
         &self.表示
     }
 }
