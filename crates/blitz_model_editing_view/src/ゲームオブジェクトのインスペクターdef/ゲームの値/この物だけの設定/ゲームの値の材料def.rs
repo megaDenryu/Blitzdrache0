@@ -8,8 +8,8 @@ use std::collections::BTreeSet;
 use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子, ゲームの物の型の不変の識別子, 目録};
 use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, ゲームオブジェクト, コンポーネント};
 
-use super::super::ゲームの値の材料の元def::ゲームの値の材料の元;
 use super::super::ゲームの値の宛先def::ゲームの値の宛先;
+use super::super::ゲームの値の材料の元def::ゲームの値の材料の元;
 use super::コンポーネントの枠の材料def::コンポーネントの枠の材料;
 use crate::ゲームの物の型の見せ方::{今の型の表示, 型の記述の表示, 型を持たないときの表示};
 use crate::プレハブの照らし合わせdef::{find型の記述, プレハブの照らし合わせ};

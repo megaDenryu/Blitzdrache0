@@ -8,7 +8,7 @@
 use std::collections::BTreeMap;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_game_catalog::{ゲームオブジェクトを指す値, ゲームの物の型の欄, 欄の名前};
+use blitz_game_catalog::{ゲームの物の型の欄, ゲームオブジェクトを指す値, 欄の名前};
 use blitz_prefab_editing_core::Transform付きゲームオブジェクト;
 
 /// 保存してある参照の鍵とは、参照の欄1つの参照を、プレハブの参照の表から引くときの鍵(欄の名前)のことである。

@@ -6,8 +6,8 @@
 use blitz_editor_view::{ファイルを映すパネルの操作, 失敗の文字};
 use sengen_egui::{ノード, ボタン, 子, 文字表示, 横並び, 縦積み};
 
-use super::super::ゲームの値の見た目::{コンポーネントの枠, 見出しの文字};
 use super::super::ゲームの値の宛先def::ゲームの値の宛先;
+use super::super::ゲームの値の見た目::{コンポーネントの枠, 見出しの文字};
 use super::super::操作::ゲームの値の操作;
 use super::付いているコンポーネントの材料def::付いているコンポーネントの材料;
 use crate::ゲームのコンポーネントの欄の入力def::ゲームのコンポーネントの欄の入力;

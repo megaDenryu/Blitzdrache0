@@ -7,12 +7,12 @@
 mod この物だけの設定;
 #[path = "ゲームの値/ゲームの値の宛先def.rs"]
 mod ゲームの値の宛先def;
+#[path = "ゲームの値/ゲームの値の操作の計算errordef.rs"]
+mod ゲームの値の操作の計算errordef;
 #[path = "ゲームの値/ゲームの値の材料の元def.rs"]
 mod ゲームの値の材料の元def;
 #[path = "ゲームの値/ゲームの値の見た目.rs"]
 mod ゲームの値の見た目;
-#[path = "ゲームの値/ゲームの値の操作の計算errordef.rs"]
-mod ゲームの値の操作の計算errordef;
 #[path = "ゲームの値/件数の欄.rs"]
 mod 件数の欄;
 #[path = "ゲームの値/参照の欄.rs"]
@@ -27,8 +27,8 @@ mod 照らし合わせの表示の材料def;
 mod 配下から集めたもの;
 
 pub(super) use この物だけの設定::ゲームの値の材料;
+pub(super) use ゲームの値の宛先def::ゲームの値の宛先;
 pub(super) use ゲームの値の見た目::見出しの文字;
 pub(super) use 参照の欄::参照の候補Map;
-pub(super) use ゲームの値の宛先def::ゲームの値の宛先;
 pub(super) use 操作::ゲームの値の操作;
 pub(super) use 照らし合わせの表示の材料def::照らし合わせの表示の材料;

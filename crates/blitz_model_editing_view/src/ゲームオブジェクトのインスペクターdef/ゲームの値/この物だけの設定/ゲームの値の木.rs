@@ -7,8 +7,8 @@ use blitz_editor_view::ファイルを映すパネルの操作;
 use blitz_game_catalog::ゲームのコンポーネントの不変の識別子;
 use sengen_egui::{ノード, 子, 文字表示, 縦積み, 選択欄, 選択肢};
 
-use super::super::ゲームの値の見た目::見出しの文字;
 use super::super::ゲームの値の宛先def::ゲームの値の宛先;
+use super::super::ゲームの値の見た目::見出しの文字;
 use super::super::操作::ゲームの値の操作;
 use super::ゲームの値の材料def::ゲームの値の材料;
 use crate::ゲームのコンポーネントの欄の入力def::ゲームのコンポーネントの欄の入力;

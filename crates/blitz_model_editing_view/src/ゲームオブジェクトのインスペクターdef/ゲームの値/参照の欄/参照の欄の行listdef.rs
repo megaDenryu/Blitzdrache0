@@ -6,8 +6,8 @@
 use blitz_game_catalog::目録;
 use blitz_prefab_editing_core::{ゲームオブジェクト, プレハブ};
 
-use super::super::ゲームの値の材料の元def::ゲームの値の材料の元;
 use super::super::ゲームの値の宛先def::ゲームの値の宛先;
+use super::super::ゲームの値の材料の元def::ゲームの値の材料の元;
 use super::参照の候補mapdef::参照の候補Map;
 use super::参照の欄の行の材料def::参照の欄の行の材料;
 use crate::プレハブの照らし合わせdef::{find型の記述, ゲームオブジェクトの照らし合わせ, 参照の欄が求める型};
