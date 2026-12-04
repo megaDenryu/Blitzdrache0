@@ -222,10 +222,10 @@ mod 欄の確定errordef;
 mod 画像と材質のパネルdef;
 #[path = "画面の寸法.rs"]
 mod 画面の寸法;
+#[path = "目録のファイルのreaderrordef.rs"]
+mod 目録のファイルのreaderrordef;
 #[path = "目録の状態def.rs"]
 mod 目録の状態def;
-#[path = "目録を読めなかった理由def.rs"]
-mod 目録を読めなかった理由def;
 #[path = "確定前の欄の入力def.rs"]
 mod 確定前の欄の入力def;
 #[path = "箱の操作の下書きdef.rs"]
@@ -341,8 +341,8 @@ pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
 pub use 木の一覧のパネルdef::木の一覧のパネル;
 pub use 画像と材質のパネルdef::画像と材質のパネル;
+pub use 目録のファイルのreaderrordef::目録のファイルのreadError;
 pub use 目録の状態def::目録の状態;
-pub use 目録を読めなかった理由def::目録を読めなかった理由;
 pub use 色で塗り分ける値def::色で塗り分ける値;
 pub use 薄く描く形listdef::薄く描く形List;
 pub use 見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
