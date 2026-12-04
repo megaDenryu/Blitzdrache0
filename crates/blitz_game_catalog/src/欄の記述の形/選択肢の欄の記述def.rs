@@ -21,15 +21,15 @@ impl M不変Data for 選択肢の欄の記述 {}
 impl MValueObject for 選択肢の欄の記述 {}
 
 impl 選択肢の欄の記述 {
-    /// 既定値と選べる名前の列から作る。選べる名前が重なるか、既定値が選べる名前に無ければ拒む。選べる名前が空なら、既定値が無いとして拒む。
+    /// 既定値と選べる名前の列から作る。選べる名前が重なるか、既定値が選べる名前に無ければエラーを返す。選べる名前が空なら、既定値が無いとしてエラーを返す。
     pub fn try_from既定値と選べる名前list(既定値: 選択肢の名前, 選べる名前list: Vec<選択肢の名前>) -> Result<Self, 選択肢の欄の記述の生成Error> {
-        let mut 見た名前set = BTreeSet::new();
+        let mut 既出の名前set = BTreeSet::new();
         for 名前 in &選べる名前list {
-            if !見た名前set.insert(名前) {
+            if !既出の名前set.insert(名前) {
                 return Err(選択肢の欄の記述の生成Error::選べる名前が重なる(名前.clone()));
             }
         }
-        if !見た名前set.contains(&既定値) {
+        if !既出の名前set.contains(&既定値) {
             return Err(選択肢の欄の記述の生成Error::既定値が選べる名前に無い(既定値));
         }
         Ok(Self { 既定値, 選べる名前list })

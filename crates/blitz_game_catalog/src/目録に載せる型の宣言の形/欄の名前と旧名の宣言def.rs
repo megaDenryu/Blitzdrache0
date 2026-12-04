@@ -27,7 +27,7 @@ impl 欄の名前と旧名の宣言 {
         self
     }
 
-    // 記述の側の欄の名前と旧名へ変える。名前か旧名が空なら拒む。
+    // 記述の側の欄の名前と旧名へ変換する。名前か旧名が空ならエラーを返す。
     pub(crate) fn try_into欄の名前と旧名(self) -> Result<欄の名前と旧名, 空でない文字列の生成Error> {
         let Self { 名前, 旧名list } = self;
         let mut 名前と旧名 = 欄の名前と旧名::from名前(欄の名前::try_from文字列(名前.to_owned())?);
