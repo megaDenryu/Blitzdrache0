@@ -14,6 +14,8 @@ mod 型と参照の照らし合わせdef;
 mod 型の範囲の中身def;
 #[path = "プレハブの照らし合わせdef/型の範囲の割り当てdef.rs"]
 mod 型の範囲の割り当てdef;
+#[path = "プレハブの照らし合わせdef/対象が持つ型の記述.rs"]
+mod 対象が持つ型の記述;
 #[path = "プレハブの照らし合わせdef/欄の値の食い違いdef.rs"]
 mod 欄の値の食い違いdef;
 #[path = "プレハブの照らし合わせdef/照らし合わせの件数def.rs"]
@@ -23,6 +25,7 @@ mod 足りない枠def;
 
 pub(crate) use ゲームオブジェクトの照らし合わせdef::ゲームオブジェクトの照らし合わせ;
 pub(crate) use 型の範囲の中身def::型の範囲の中身;
+pub(crate) use 対象が持つ型の記述::find型の記述;
 pub(crate) use 欄の値の食い違いdef::欄の値の食い違い;
 pub(crate) use 照らし合わせの件数def::照らし合わせの件数;
 
