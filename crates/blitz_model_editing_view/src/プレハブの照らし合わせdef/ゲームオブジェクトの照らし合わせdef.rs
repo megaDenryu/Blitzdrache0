@@ -54,7 +54,10 @@ impl ゲームオブジェクトの照らし合わせ {
         let 範囲の中身 = 範囲.範囲の中身(識別子).cloned();
         let 型側 = 型と参照の照らし合わせ::from型と参照(transform付き, 自分の型, 木, 範囲の中身.as_ref());
         let 集める持ち主 = if 型側.型を外すか() { 木.find親(識別子).and_then(|親| 範囲.持ち主(親)) } else { 範囲の持ち主 };
-        let 集める型 = 集める持ち主.and_then(|持ち主| 木.findゲームオブジェクト(持ち主)).and_then(ゲームオブジェクト::find_transform付き).and_then(|対象| find型の記述(対象, 目録));
+        let 集める型 = 集める持ち主
+            .and_then(|持ち主| 木.findゲームオブジェクト(持ち主))
+            .and_then(ゲームオブジェクト::find_transform付き)
+            .and_then(|対象| find型の記述(対象, 目録));
         let コンポーネント側 = コンポーネントの照らし合わせ::from目録と使われるコンポーネントset(transform付き, 目録, &使われるコンポーネントset(自分の型, 集める型));
         Self {
             足りない枠list: 型側.足りない枠list,
