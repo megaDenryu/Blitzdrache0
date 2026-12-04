@@ -84,6 +84,7 @@ crates/blitz_editor/src/シーンビューの集まりdef/シーンビューが�
 crates/blitz_editor/src/本物の道具を足す工程.rs,5884d499d307c69d8ff3725ec8986bdef9017de3,2026-12-02
 crates/blitz_editor_view/src/ファイルを映すパネルが求める操作def.rs,0a1e53aba39b89ce379d3562619028798b0f47ba,2026-12-04
 crates/blitz_editor_view/src/ファイルを映すパネルの新しい値と求める操作def.rs,55f9e934e7e1a45b835f1513a5cc8bce51f93f53,2026-12-04
+crates/blitz_editor_view/src/画面の装飾/中へドロップできる行を組む.rs,8ebe34dcb05307bd31e34ffae146c7d56ddcef8c,2026-12-04
 crates/blitz_editor_view/src/確定前の欄の変更def/数の欄の単位def.rs,16056c38730626fc880eb413c63dc709d5d8602d,2026-12-04
 crates/blitz_editor_view/src/確定前の欄の変更def/欄の部品の木.rs,e5ff97563c7b22c1eddccd71a20fbaefc7398669,2026-12-04
 crates/blitz_editor_view/src/選びを替える要求def.rs,74502a4502280323848a4ed2a404d96da8683646,2026-12-04
@@ -710,6 +711,8 @@ crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペ�
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームの値/件数の欄/照らし合わせの件数の木.rs,946ced1d682ee00df20e4482ef2bad772b033f17,2026-12-04
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームの値/件数の欄/照らし合わせの件数の材料def.rs,0cb62765694c545c554c410173aadcb4d300d1c9,2026-12-04
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームの値/参照の欄.rs,c551bcca6e8cddaba6d555d0b50d22f2a0d5cce5,2026-12-04
+crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームの値/参照の欄/使われていない参照の区画の木.rs,1cf0920cea2a586598807260fda8154d5e4f0540,2026-12-04
+crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームの値/参照の欄/使われていない参照の区画の材料def.rs,de9bd96bf325f3e0c8b2e7f4f126b874591b32f3,2026-12-04
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームの値/参照の欄/保存してある参照の鍵def.rs,f38118ef90ee6cdf9dcc170d841391c83d93c5c0,2026-12-04
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームの値/参照の欄/参照の候補def.rs,2cde7d6e76821d65685a95854d9211ca4acfb97e,2026-12-04
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームの値/参照の欄/参照の候補listdef.rs,592463ebf537ea3789a82870e1c8ee8110c7eb69,2026-12-04
