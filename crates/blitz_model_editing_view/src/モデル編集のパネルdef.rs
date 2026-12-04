@@ -22,11 +22,11 @@ use blitz_model_editing_core::層の識別子;
 use crate::シェイプキーの欄の状態def::シェイプキーの欄の状態;
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
 use crate::モデルの編集モードdef::モデルの編集モード;
+use crate::届いた目録の状態def::届いた目録の状態;
 use crate::扱う形を決める材料def::扱う形を決める材料;
 use crate::映しているファイルdef::映しているファイル;
 use crate::映しているプレハブdef::映しているプレハブ;
 use crate::映している形の選びdef::映している形の選び;
-use crate::届いた目録の状態def::届いた目録の状態;
 use crate::確定前の欄の入力def::確定前の欄の入力;
 use crate::箱の操作の下書きdef::箱の操作の下書き;
 use crate::箱の操作の種類def::箱の操作の種類;
@@ -71,8 +71,7 @@ impl モデル編集のパネル {
     pub(crate) fn withファイルに揃えた値(&self, 開いているファイルの管理: &開いているファイルの管理) -> Self {
         if 映しているプレハブ::find(開いているファイルの管理, self.選び.映すファイル()).is_none() {
             return Self {
-                目録: self.目録.clone(),
-                ..Self::default()
+                目録: self.目録.clone(), ..Self::default()
             };
         }
         let ファイル = self.選び.find映しているファイル(開いているファイルの管理);
