@@ -7,6 +7,7 @@
 use std::process::Command;
 
 use super::コード健康診断の実行errordef::コード健康診断の実行Error;
+use crate::conform::検査対象の絞りdef::変えたファイルだけを指定する引数;
 use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側;
 use crate::リポジトリのパス::{リポジトリのルート, リポジトリの中の木を組み立てる};
 
@@ -104,12 +105,16 @@ impl コード健康診断の段 {
         }
     }
 
-    pub fn try_命令を作る(self) -> Result<Command, コード健康診断の実行Error> {
+    /// 規約検査の段だけが、変えたファイルの参照を受けて `--changed-since <参照>` を足す。ほかの段は参照を使わない。
+    pub fn try_命令を作る(self, 変えたファイルの参照: Option<&str>) -> Result<Command, コード健康診断の実行Error> {
         match self.走らせ方() {
             段の走らせ方::自分の実行ファイル(名前) => {
                 let 自分の実行ファイル = std::env::current_exe().map_err(コード健康診断の実行Error::自分の実行ファイルの場所を読めなかった)?;
                 let mut 命令 = Command::new(自分の実行ファイル);
                 命令.arg(名前);
+                if let (Self::規約検査, Some(参照)) = (self, 変えたファイルの参照) {
+                    命令.args([変えたファイルだけを指定する引数, 参照]);
+                }
                 Ok(命令)
             }
             段の走らせ方::外の道具の外の道具のcargoで走らせる段(_, 引数) => {

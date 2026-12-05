@@ -26,6 +26,8 @@ pub enum コード健康診断の実行Error {
     段の終了を待てなかった(std::io::Error),
     段の出力を流すスレッドが落ちた,
     知らない引数 { 引数: String },
+    引数に値が無い { 引数: String },
+    一緒に付けられない引数 { 一方: &'static str, 他方: &'static str },
 }
 
 impl std::error::Error for コード健康診断の実行Error {}
@@ -62,7 +64,9 @@ impl std::fmt::Display for コード健康診断の実行Error {
             Self::段の出力を読めなかった(誤り) => write!(書き先, "段の子プロセスの出力を読めなかった: {誤り}"),
             Self::段の終了を待てなかった(誤り) => write!(書き先, "段の子プロセスの終了を待てなかった: {誤り}"),
             Self::段の出力を流すスレッドが落ちた => write!(書き先, "段の出力を端末とログへ流すスレッドが落ちた"),
-            Self::知らない引数 { 引数 } => write!(書き先, "知らない引数 {引数} が渡された。使い方: cargo xtask verify [--before-merge]"),
+            Self::知らない引数 { 引数 } => write!(書き先, "知らない引数 {引数} が渡された。使い方: cargo xtask verify [--before-merge | --changed-since <git の参照>] [--fail-fast]"),
+            Self::引数に値が無い { 引数 } => write!(書き先, "{引数} の次に値が無い。使い方: cargo xtask verify [--before-merge | --changed-since <git の参照>] [--fail-fast]"),
+            Self::一緒に付けられない引数 { 一方, 他方 } => write!(書き先, "{一方} と {他方} は一緒に付けられない(マージの直前は全部のファイルを見るため)"),
         }
     }
 }

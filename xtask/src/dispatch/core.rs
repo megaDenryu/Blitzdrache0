@@ -9,7 +9,7 @@ use crate::{conform, graphiteの生成物の照合, smoke, verify, ブラウザ�
 pub(super) fn 中核コマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
     match 名前 {
         "verify" => Some(verify::コード健康診断を実行する(引数一覧)),
-        "conform" => Some(conform::規約を検査する()),
+        "conform" => Some(conform::規約を検査する(引数一覧)),
         "scaffold-check" => Some(conform::足場テストの残りを検査する()),
         "conform-docs" => Some(conform::ドキュメントの規約を検査する()),
         "graphite-check" => Some(graphiteの生成物の照合::生成物を宣言から生成し直した結果と照合する()),

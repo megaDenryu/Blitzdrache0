@@ -91,16 +91,22 @@ mod 助詞形の参照;
 pub(crate) mod 原文の字句解析;
 #[path = "conform/型の分量の経過観察.rs"]
 pub(crate) mod 型の分量の経過観察;
+#[path = "conform/変えたファイルの取得.rs"]
+mod 変えたファイルの取得;
 #[path = "conform/宣言の間のコメント行.rs"]
 pub(crate) mod 宣言の間のコメント行;
 #[path = "conform/射影関数の宣言の検査.rs"]
 pub(crate) mod 射影関数の宣言の検査;
+#[path = "conform/工程の時間の計測.rs"]
+mod 工程の時間の計測;
 #[path = "conform/抽出器が受理する正規形の検査.rs"]
 mod 抽出器が受理する正規形の検査;
 #[path = "conform/文言の契約.rs"]
 mod 文言の契約;
 #[path = "conform/検査した件数の報告.rs"]
 mod 検査した件数の報告;
+#[path = "conform/検査対象の絞りdef.rs"]
+pub(crate) mod 検査対象の絞りdef;
 #[path = "conform/標準ライブラリを動的に取り込む指定の検査.rs"]
 mod 標準ライブラリを動的に取り込む指定の検査;
 #[path = "conform/注意して見るもの.rs"]

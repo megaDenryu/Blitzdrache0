@@ -34,6 +34,10 @@ impl 参照先のない記録 {
         }
     }
 
+    pub const fn 行数の記録か(&self) -> bool {
+        matches!(self.項目, 記録の項目::行数)
+    }
+
     pub fn 並び順の鍵(&self) -> 並び順の鍵 {
         並び順の鍵::from指す先の名前(self.参照先のパス.clone())
     }
