@@ -20,7 +20,10 @@ pub(crate) struct 工程の所要時間の集計 {
 
 impl 工程の所要時間の集計 {
     pub(crate) fn new() -> Self {
-        Self { 工程一覧: RefCell::new(Vec::new()), 測っている最中の名前: RefCell::new(Vec::new()) }
+        Self {
+            工程一覧: RefCell::new(Vec::new()),
+            測っている最中の名前: RefCell::new(Vec::new()),
+        }
     }
 
     pub(crate) fn 測る<T>(&self, 工程の名前: &str, 工程: impl FnOnce() -> T) -> T {
@@ -37,14 +40,22 @@ impl 工程の所要時間の集計 {
     pub(crate) fn 累計を出す(&self, 工程の名前: &str, 累計: Duration) {
         eprintln!("[xtask] conform の時間: {工程の名前} {}ms", 累計.as_millis());
         let 親 = self.測っている最中の名前.borrow().last().cloned();
-        self.工程一覧.borrow_mut().push(測った工程 { 名前: 工程の名前.to_string(), 親, 所要時間: 累計 });
+        self.工程一覧.borrow_mut().push(測った工程 {
+            名前: 工程の名前.to_string(),
+            親,
+            所要時間: 累計,
+        });
     }
 
     /// 工程を一覧へ足し、今測っている工程にする。一覧の中の位置を返す。
     fn 測り始める(&self, 工程の名前: &str) -> usize {
         let mut 測っている最中の名前 = self.測っている最中の名前.borrow_mut();
         let mut 工程一覧 = self.工程一覧.borrow_mut();
-        工程一覧.push(測った工程 { 名前: 工程の名前.to_string(), 親: 測っている最中の名前.last().cloned(), 所要時間: Duration::ZERO });
+        工程一覧.push(測った工程 {
+            名前: 工程の名前.to_string(),
+            親: 測っている最中の名前.last().cloned(),
+            所要時間: Duration::ZERO,
+        });
         測っている最中の名前.push(工程の名前.to_string());
         工程一覧.len() - 1
     }
