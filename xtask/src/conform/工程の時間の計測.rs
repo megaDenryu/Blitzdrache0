@@ -5,41 +5,65 @@
 use std::cell::RefCell;
 use std::time::{Duration, Instant};
 
-/// 1回の実行で溜めた工程ごとの所要時間。同じ名前の工程は足し合わせ、初めて現れた順に持つ。工程は入れ子になるため、書き換えの借用は足す瞬間だけに限り、工程の本体を走らせている間は持たない。
+/// 測った1つの工程。親は、この工程を測り始めたときにすでに測っていた(入れ子の外側の)工程の名前で、入れ子でなければ無い。
+pub(super) struct 測った工程 {
+    pub(super) 名前: String,
+    pub(super) 親: Option<String>,
+    pub(super) 所要時間: Duration,
+}
+
+/// 1回の実行で測った工程の一覧を、測り始めた順に持つ。今測っている工程の名前を外側から順に持ち、新しい工程の親をそこから決める。工程は入れ子になるため、書き換えの借用は足す瞬間だけに限り、工程の本体を走らせている間は持たない。
 pub(crate) struct 工程の所要時間の集計 {
-    工程一覧: RefCell<Vec<(String, Duration)>>,
+    工程一覧: RefCell<Vec<測った工程>>,
+    測っている最中の名前: RefCell<Vec<String>>,
 }
 
 impl 工程の所要時間の集計 {
     pub(crate) fn new() -> Self {
-        Self { 工程一覧: RefCell::new(Vec::new()) }
+        Self { 工程一覧: RefCell::new(Vec::new()), 測っている最中の名前: RefCell::new(Vec::new()) }
     }
 
     pub(crate) fn 測る<T>(&self, 工程の名前: &str, 工程: impl FnOnce() -> T) -> T {
+        let 位置 = self.測り始める(工程の名前);
         let 始まり = Instant::now();
         let 結果 = 工程();
-        self.累計を出す(工程の名前, 始まり.elapsed());
+        let 所要時間 = 始まり.elapsed();
+        self.測り終える(位置, 所要時間);
+        eprintln!("[xtask] conform の時間: {工程の名前} {}ms", 所要時間.as_millis());
         結果
     }
 
-    /// 累計した時間を、`測る` と同じ形で1行出し、集計へ足す。ファイルごとに繰り返す工程の合計を、最後に1行で出すために使う。
+    /// 累計した時間を、`測る` と同じ形で1行出し、今測っている工程の子として足す。ファイルごとに繰り返す工程の合計を、最後に1行で出すために使う。
     pub(crate) fn 累計を出す(&self, 工程の名前: &str, 累計: Duration) {
         eprintln!("[xtask] conform の時間: {工程の名前} {}ms", 累計.as_millis());
+        let 親 = self.測っている最中の名前.borrow().last().cloned();
+        self.工程一覧.borrow_mut().push(測った工程 { 名前: 工程の名前.to_string(), 親, 所要時間: 累計 });
+    }
+
+    /// 工程を一覧へ足し、今測っている工程にする。一覧の中の位置を返す。
+    fn 測り始める(&self, 工程の名前: &str) -> usize {
+        let mut 測っている最中の名前 = self.測っている最中の名前.borrow_mut();
         let mut 工程一覧 = self.工程一覧.borrow_mut();
-        match 工程一覧.iter_mut().find(|(名前, _)| 名前 == 工程の名前) {
-            Some((_, 溜めた時間)) => *溜めた時間 += 累計,
-            None => 工程一覧.push((工程の名前.to_string(), 累計)),
+        工程一覧.push(測った工程 { 名前: 工程の名前.to_string(), 親: 測っている最中の名前.last().cloned(), 所要時間: Duration::ZERO });
+        測っている最中の名前.push(工程の名前.to_string());
+        工程一覧.len() - 1
+    }
+
+    fn 測り終える(&self, 位置: usize, 所要時間: Duration) {
+        self.測っている最中の名前.borrow_mut().pop();
+        if let Some(工程) = self.工程一覧.borrow_mut().get_mut(位置) {
+            工程.所要時間 = 所要時間;
         }
     }
 
-    /// 工程の名前とミリ秒の組を、初めて現れた順に返す。
-    pub(super) fn ミリ秒の一覧(&self) -> Vec<(String, u64)> {
-        self.工程一覧.borrow().iter().map(|(名前, 時間)| (名前.clone(), ミリ秒へ写す(*時間))).collect()
+    /// 測り始めた順に、名前・親の名前・ミリ秒を返す。
+    pub(super) fn 工程のミリ秒一覧(&self) -> Vec<(String, Option<String>, u64)> {
+        self.工程一覧.borrow().iter().map(|工程| (工程.名前.clone(), 工程.親.clone(), ミリ秒へ写す(工程.所要時間))).collect()
     }
 
     /// 名前の工程のミリ秒。まだ測っていなければ無い。
     pub(super) fn ミリ秒(&self, 工程の名前: &str) -> Option<u64> {
-        self.工程一覧.borrow().iter().find(|(名前, _)| 名前 == 工程の名前).map(|(_, 時間)| ミリ秒へ写す(*時間))
+        self.工程一覧.borrow().iter().find(|工程| 工程.名前 == 工程の名前).map(|工程| ミリ秒へ写す(工程.所要時間))
     }
 }
 

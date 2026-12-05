@@ -109,6 +109,8 @@ mod 抽出器が受理する正規形の検査;
 mod 文言の契約;
 #[path = "conform/検査した件数の報告.rs"]
 mod 検査した件数の報告;
+#[path = "conform/検査の成否def.rs"]
+mod 検査の成否def;
 #[path = "conform/検査対象の絞りdef.rs"]
 pub(crate) mod 検査対象の絞りdef;
 #[path = "conform/標準ライブラリを動的に取り込む指定の検査.rs"]
