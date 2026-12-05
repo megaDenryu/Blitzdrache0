@@ -17,13 +17,13 @@ use std::path::{Path, PathBuf};
 use super::error::規約検査Error;
 use super::graphiteのコード::{Graphiteの生成物の振り分け, 対象外にした生成物};
 use super::report::検査の報告;
-use super::工程の時間の計測::工程の時間を測る;
 use super::テストのファイル::行数を数えないテストのファイルか;
-use super::検査対象の絞りdef::検査対象の絞り;
 use super::パスの組み立ての検査;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
 use super::一ファイルの検査結果def::一ファイルの検査結果;
 use super::宣言の間のコメント行::説明の注釈の行数の検査;
+use super::工程の時間の計測::工程の時間を測る;
+use super::検査対象の絞りdef::検査対象の絞り;
 use super::走査した原文の一覧::走査した原文List;
 use super::{
     drop実装, ecsの抽象名, two_tier_fold_boundary, テストのディレクトリのレイアウト, ドキュメントの参照, モジュールの取り込みの境界, 不正なallow, 剛体の生の3つ組, 宣言の間のコメント行, 禁止文字列, 行数

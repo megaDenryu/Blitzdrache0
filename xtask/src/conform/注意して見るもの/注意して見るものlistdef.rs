@@ -59,7 +59,11 @@ impl 注意して見るものList {
     pub fn 表示の行list(&self) -> Vec<String> {
         let mut 並べた: Vec<&注意して見るもの> = self.項目list.iter().collect();
         並べた.sort_by_cached_key(|項目| 項目.並び順の鍵());
-        let mut 行list = if self.行数は変えたファイルだけ { self.絞ったときの見出しの行list() } else { vec![self.見出しの行()] };
+        let mut 行list = if self.行数は変えたファイルだけ {
+            self.絞ったときの見出しの行list()
+        } else {
+            vec![self.見出しの行()]
+        };
         行list.extend(並べた.into_iter().map(ToString::to_string));
         行list
     }
@@ -108,7 +112,10 @@ impl 注意して見るものList {
         }
         件数.注意の件数の文 = format!(
             "B判定以上か宣言的データリテラルのもの{}件(記録が切れた{}件・記録なし{}件・経過観察中{}件)",
-            件数.記録が切れた + 件数.記録なし + 件数.経過観察中, 件数.記録が切れた, 件数.記録なし, 件数.経過観察中
+            件数.記録が切れた + 件数.記録なし + 件数.経過観察中,
+            件数.記録が切れた,
+            件数.記録なし,
+            件数.経過観察中
         );
         件数
     }

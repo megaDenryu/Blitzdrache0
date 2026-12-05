@@ -22,7 +22,10 @@ pub(super) fn try_変えたファイルを集める(リポジトリ: &リポジ�
         .arg(format!("{参照}...HEAD"))
         .current_dir(リポジトリ.このディレクトリ().外部の道具へ渡すパス())
         .output()
-        .map_err(|誤り| 規約検査Error::変えたファイルをgitから得られなかった { 参照: 参照.to_string(), 理由: 誤り.to_string() })?;
+        .map_err(|誤り| 規約検査Error::変えたファイルをgitから得られなかった {
+            参照: 参照.to_string(),
+            理由: 誤り.to_string(),
+        })?;
     if !出力.status.success() {
         return Err(規約検査Error::変えたファイルをgitから得られなかった {
             参照: 参照.to_string(),

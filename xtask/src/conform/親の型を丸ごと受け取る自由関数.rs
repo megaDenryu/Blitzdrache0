@@ -25,10 +25,10 @@ use super::graphiteのコード::対象外にした生成物;
 use super::report::検査の報告;
 use super::テストのファイル::テストのためのファイルか;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
-use super::工程の時間の計測::{時間を測って足す, 累計の時間を出す, 工程の時間を測る};
+use super::工程の時間の計測::{工程の時間を測る, 時間を測って足す, 累計の時間を出す};
 use crate::型の分量::生成物とテストのコードを除いた観測;
-use std::time::Duration;
 use index::型の定義の索引;
+use std::time::Duration;
 
 /// Graphiteの生成物から外す検査の名前。報告の行がこの名前で外した検査を名乗る。
 const 生成物から外す検査: &str = "親の型を丸ごと受け取る自由関数";
