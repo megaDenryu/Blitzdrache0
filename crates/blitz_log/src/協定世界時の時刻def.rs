@@ -63,6 +63,12 @@ impl 協定世界時の時刻 {
         }
     }
 
+    /// ISO 8601 の UTC の形(`2026-12-05T12:34:56Z`)で表す。
+    pub fn iso8601(&self) -> String {
+        let Self { 年, 月, 日, 時, 分, 秒 } = self;
+        format!("{年:04}-{月:02}-{日:02}T{時:02}:{分:02}:{秒:02}Z")
+    }
+
     /// yyyyMMdd-HHmmssの形で表す。
     pub fn 文字列(&self) -> String {
         let Self { 年, 月, 日, 時, 分, 秒 } = self;

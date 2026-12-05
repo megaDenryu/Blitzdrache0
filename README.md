@@ -198,6 +198,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: 部品の接合点はglTFの`extras`にJSONとして載っており、`gltf`が返すのは生のJSON文字列である。解くには解析器が要る。自作すると、UTF-8とエスケープと数値の解析を書き直すことになり、日本語のキーを使う設計と相性が悪い。**導出マクロは使わず、`Value`として受けて型ガードで絞る**（外部境界はunknownで受ける、のRust版）
 - 再構築判定: (a/c) 公開仕様の実装。書けるが超える余地は無い
 - 差し替えコスト: 低。使うのは`blitz_asset_compiler`の接合点の読みの1箇所だけである
+- xtask での用途(追加): `cargo xtask playtest-build` が読む cargo の JSON の出力の解析と、`cargo xtask conform` が工程ごとの所要時間を1行ずつ書き足す履歴(`conform の時間.jsonl`)の書き出し。どちらも `Value` で受け渡し、導出マクロは使わない
 - 制約: `blitz_asset_compiler`と、`xtask`(`cargo xtask playtest-build`が cargo の `--message-format json` の出力を `Value` で読むためだけに使い、導出マクロは使わない)だけが依存する
 
 ### crossterm — 端末の生モード制御とキー入力読み取り（`cargo xtask menu`で採用）

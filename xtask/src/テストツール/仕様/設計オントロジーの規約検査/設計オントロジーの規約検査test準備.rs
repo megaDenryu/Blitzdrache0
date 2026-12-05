@@ -3,6 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
+use crate::conform::工程の時間の計測::工程の所要時間の集計;
 use crate::conform::設計オントロジーの規約検査::走査の入口::原文一覧を検査する;
 
 pub(super) fn ソース(名前: &str, 内容: &str) -> (PathBuf, String) {
@@ -10,15 +11,15 @@ pub(super) fn ソース(名前: &str, 内容: &str) -> (PathBuf, String) {
 }
 
 pub(super) fn 違反の説明一覧(ソース一覧: Vec<(PathBuf, String)>) -> Vec<String> {
-    原文一覧を検査する(ソース一覧).違反一覧().iter().map(|違反| 違反.説明.clone()).collect()
+    原文一覧を検査する(ソース一覧, &工程の所要時間の集計::new()).違反一覧().iter().map(|違反| 違反.説明.clone()).collect()
 }
 
 pub(super) fn 警告の在り処一覧(ソース一覧: Vec<(PathBuf, String)>) -> Vec<(PathBuf, usize)> {
-    原文一覧を検査する(ソース一覧).警告一覧().iter().map(|警告| (警告.パス.clone(), 警告.行番号)).collect()
+    原文一覧を検査する(ソース一覧, &工程の所要時間の集計::new()).警告一覧().iter().map(|警告| (警告.パス.clone(), 警告.行番号)).collect()
 }
 
 pub(super) fn 警告の説明一覧(ソース一覧: Vec<(PathBuf, String)>) -> Vec<String> {
-    原文一覧を検査する(ソース一覧).警告一覧().iter().map(|警告| 警告.説明.clone()).collect()
+    原文一覧を検査する(ソース一覧, &工程の所要時間の集計::new()).警告一覧().iter().map(|警告| 警告.説明.clone()).collect()
 }
 
 pub(super) fn 違反の説明が期待どおりであることを確かめる(見本の名前: &str, ソース一覧: Vec<(&str, String)>, 期待する説明: &[&[&str]]) {
