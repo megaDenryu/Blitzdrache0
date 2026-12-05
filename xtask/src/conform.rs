@@ -97,12 +97,12 @@ mod 変えたファイルの取得;
 pub(crate) mod 宣言の間のコメント行;
 #[path = "conform/射影関数の宣言の検査.rs"]
 pub(crate) mod 射影関数の宣言の検査;
-#[path = "conform/工程の時間の計測.rs"]
-pub(crate) mod 工程の時間の計測;
-#[path = "conform/工程の時間の履歴.rs"]
-mod 工程の時間の履歴;
 #[path = "conform/履歴を書き足せなかった理由def.rs"]
 mod 履歴を書き足せなかった理由def;
+#[path = "conform/工程の時間の履歴.rs"]
+mod 工程の時間の履歴;
+#[path = "conform/工程の時間の計測.rs"]
+pub(crate) mod 工程の時間の計測;
 #[path = "conform/抽出器が受理する正規形の検査.rs"]
 mod 抽出器が受理する正規形の検査;
 #[path = "conform/文言の契約.rs"]

@@ -6,14 +6,14 @@ use std::process::ExitCode;
 use super::error::規約検査Error;
 use super::report::検査の報告;
 use super::リポジトリの中のソースの読み手def::リポジトリの中のソースの読み手;
+use super::工程の時間の履歴::{try_履歴へ書き足す, 全体の工程の名前};
 use super::工程の時間の計測::工程の所要時間の集計;
 use super::検査対象の絞りdef::検査対象の絞り;
-use super::工程の時間の履歴::{try_履歴へ書き足す, 全体の工程の名前};
 use super::経過観察の記録;
 use super::行数の経過観察::行数を経過観察する;
 use super::{ファイル単位, 複数のファイルを横断する検査};
-use crate::ファイルの走査;
 use crate::verify::コード健康診断の出力ルート;
+use crate::ファイルの走査;
 use crate::リポジトリのパス::{リポジトリの中のパス, リポジトリの中の木を組み立てる};
 
 const 検査対象拡張子一覧: [&str; 4] = ["rs", "slang", "md", "ts"];
