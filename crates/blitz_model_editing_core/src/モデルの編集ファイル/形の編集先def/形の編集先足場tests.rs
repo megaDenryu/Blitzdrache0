@@ -3,6 +3,7 @@
 
 use std::collections::HashMap;
 
+use blitz_design::MEntity;
 use blitz_editor_core::座標軸;
 use blitz_math::{メートル, ローカル, 位置, 変位};
 
