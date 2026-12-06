@@ -101,6 +101,8 @@ pub(crate) mod 射影関数の宣言の検査;
 mod 履歴を書き足せなかった理由def;
 #[path = "conform/工程の時間の履歴.rs"]
 mod 工程の時間の履歴;
+#[path = "conform/工程の時間の履歴の古い行.rs"]
+mod 工程の時間の履歴の古い行;
 #[path = "conform/工程の時間の計測.rs"]
 pub(crate) mod 工程の時間の計測;
 #[path = "conform/抽出器が受理する正規形の検査.rs"]
