@@ -3,16 +3,17 @@ use crate::ログを出した場所def::受け取るログの場所の接頭辞;
 use crate::{ログの1件, ログの書き手, ログの重要度, ログを出した場所};
 
 impl log::Log for ログの書き手 {
-    fn enabled(&self, 情報: &log::Metadata<'_>) -> bool {
-        情報.target().starts_with(受け取るログの場所の接頭辞) && ログの重要度::from外部の重さ(情報.level()).is_some()
+    fn enabled(&self, メタデータ: &log::Metadata<'_>) -> bool {
+        メタデータ.target().starts_with(受け取るログの場所の接頭辞)
+            && ログの重要度::from外部の重要度(メタデータ.level()).is_some()
     }
 
-    fn log(&self, 内容: &log::Record<'_>) {
-        if self.enabled(内容.metadata())
-            && let Some(重さ) = ログの重要度::from外部の重さ(内容.level())
+    fn log(&self, 記録: &log::Record<'_>) {
+        if self.enabled(記録.metadata())
+            && let Some(重要度) = ログの重要度::from外部の重要度(記録.level())
         {
-            let 出力元 = self.出力元.with場所(ログを出した場所::from文字列(内容.target()));
-            self.writeログの1件(ログの1件::from内容(&出力元, 重さ, *内容.args()));
+            let 出力元 = self.出力元.with場所(ログを出した場所::from文字列(記録.target()));
+            self.writeログの1件(ログの1件::from内容(&出力元, 重要度, *記録.args()));
         }
     }
 
