@@ -18,8 +18,8 @@ use blitz_log::協定世界時の時刻;
 use serde_json::{Value, json};
 
 use super::履歴を書き足せなかった理由def::履歴を書き足せなかった理由;
-use super::工程の時間の計測::工程の所要時間の集計;
 use super::工程の時間の履歴の古い行::try_古い行を消す;
+use super::工程の時間の計測::工程の所要時間の集計;
 use super::検査の成否def::検査の成否;
 use super::検査対象の絞りdef::変えたファイルだけを指定する引数;
 use crate::verify::コード健康診断の出力ルート;
