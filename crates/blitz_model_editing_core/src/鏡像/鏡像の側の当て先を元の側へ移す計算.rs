@@ -88,7 +88,7 @@ impl<'層> 当て先の書き換え<'層> {
         self.面の像を剥がす(元).into要素()
     }
 
-    fn 面の像を剥がす(&mut self, 元: &面の識別子) -> 像を剥がした要素<'層, 面の識別子> {
+    pub(crate) fn 面の像を剥がす(&mut self, 元: &面の識別子) -> 像を剥がした要素<'層, 面の識別子> {
         if let Some(済み) = self.面map.get(元) {
             return 済み.clone();
         }
