@@ -43,7 +43,10 @@ impl<'a> 効く鏡像の層List<'a> {
             .iter()
             .flat_map(|(設定, 入力)| {
                 let 添字map = &添字map;
-                入力.頂点list().iter().filter_map(move |頂点| 添字map.get(頂点.識別子()).map(|添字| 鏡の面での縛り::from動かす頂点の添字と設定と位置(*添字, *設定, 頂点.位置())))
+                入力
+                    .頂点list()
+                    .iter()
+                    .filter_map(move |頂点| 添字map.get(頂点.識別子()).map(|添字| 鏡の面での縛り::from動かす頂点の添字と設定と位置(*添字, *設定, 頂点.位置())))
             })
             .collect();
         鏡の面での縛りList::from下の鏡像の層から順の縛りlist(縛りlist)

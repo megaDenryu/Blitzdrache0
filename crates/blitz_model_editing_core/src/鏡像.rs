@@ -25,6 +25,8 @@ mod 鏡像の設定parameterdef;
 #[path = "鏡像/鏡像の設定の生成errordef.rs"]
 mod 鏡像の設定の生成errordef;
 
+#[path = "鏡像/像を剥がした要素def.rs"]
+mod 像を剥がした要素def;
 #[path = "鏡像/入力頂点の分類def.rs"]
 mod 入力頂点の分類def;
 #[path = "鏡像/切った後の頂点番号def.rs"]
@@ -35,8 +37,8 @@ mod 切った頂点の由来def;
 mod 切り口に沿う輪の計算;
 #[path = "鏡像/前に適用した鏡像def.rs"]
 pub(crate) mod 前に適用した鏡像def;
-#[path = "鏡像/像を剥がした要素def.rs"]
-mod 像を剥がした要素def;
+#[path = "鏡像/変位を鏡の面で縛る計算.rs"]
+mod 変位を鏡の面で縛る計算;
 #[path = "鏡像/当て先の書き換えdef.rs"]
 mod 当て先の書き換えdef;
 #[path = "鏡像/残る外周def.rs"]
@@ -47,8 +49,6 @@ mod 由来と鏡の像の対応def;
 mod 継ぎ目の頂点の表def;
 #[path = "鏡像/継ぎ目を持つ鏡像の計算.rs"]
 mod 継ぎ目を持つ鏡像の計算;
-#[path = "鏡像/変位を鏡の面で縛る計算.rs"]
-mod 変位を鏡の面で縛る計算;
 #[path = "鏡像/鏡の面からの距離def.rs"]
 mod 鏡の面からの距離def;
 #[path = "鏡像/鏡の面での縛りdef.rs"]
@@ -71,11 +71,11 @@ mod 頂点の側が同じ鏡像の計算;
 pub(crate) use またいだ鏡像の層def::またいだ鏡像の層;
 pub(crate) use 前の鏡の像def::前の鏡の像;
 pub(crate) use 当て先の書き換えdef::当て先の書き換え;
+pub use 残す側def::残す側;
 pub(crate) use 継ぎ目の頂点の表def::継ぎ目の頂点の表;
 pub(crate) use 鏡の面での縛りdef::鏡の面での縛り;
 pub(crate) use 鏡の面での縛りlistdef::鏡の面での縛りList;
 pub(crate) use 鏡の面での縛り方def::鏡の面での縛り方;
-pub use 残す側def::残す側;
 pub use 鏡像の設定def::鏡像の設定;
 pub use 鏡像の設定parameterdef::鏡像の設定Parameter;
 pub use 鏡像の設定の生成errordef::鏡像の設定の生成Error;

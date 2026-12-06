@@ -6,8 +6,8 @@
 use std::collections::HashMap;
 
 use super::シェイプキーの編集先;
-use crate::要素の識別子::識別子のSet;
 use crate::属性の層の形::{編集時の控え, 頂点を動かした後の変位Listの計算Error};
+use crate::要素の識別子::識別子のSet;
 use crate::鏡像::鏡の面での縛り方;
 use crate::{
     シェイプキー, シェイプキーのコマンドの確認Error, シェイプキーの識別子, シェイプキーの頂点を動かす事前計算, 層の中のシェイプキー, 形のコマンドの確認Error, 編集時の控えの生成Error, 頂点の変位, 頂点の変位List, 頂点の番号, 頂点の識別子

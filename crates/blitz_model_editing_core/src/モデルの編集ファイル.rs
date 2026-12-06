@@ -25,6 +25,8 @@ mod 効く鏡像の層listdef;
 mod 名前付きの画像mapの編集先def;
 #[path = "モデルの編集ファイル/層が指す先def.rs"]
 mod 層が指す先def;
+#[path = "モデルの編集ファイル/層を動かすコマンドの確認.rs"]
+mod 層を動かすコマンドの確認;
 #[path = "モデルの編集ファイル/形def.rs"]
 mod 形def;
 #[path = "モデルの編集ファイル/形のコマンドの仮の適用errordef.rs"]
@@ -33,8 +35,6 @@ mod 形のコマンドの仮の適用errordef;
 mod 形の書き換えの当て先def;
 #[path = "モデルの編集ファイル/形の編集先def.rs"]
 mod 形の編集先def;
-#[path = "モデルの編集ファイル/層を動かすコマンドの確認.rs"]
-mod 層を動かすコマンドの確認;
 #[path = "モデルの編集ファイル/形をまたぐ不変条件の確認errordef.rs"]
 mod 形をまたぐ不変条件の確認errordef;
 #[path = "モデルの編集ファイル/手動編集の層の編集先def.rs"]
