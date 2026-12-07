@@ -10,7 +10,7 @@ impl M不変Data for 種類の名前 {}
 impl MValueObject for 種類の名前 {}
 
 impl 種類の名前 {
-    /// 文字列が空でないことを確かめて、種類の名前を作る。種類が無いことは名前の無さ(`Option`)で表し、空の文字列では表さない。
+    /// 文字列が空でないことを確認して、種類の名前を作る。種類が無いことは名前の無さ(`Option`)で表し、空の文字列では表さない。
     pub fn try_from文字列(文字列: String) -> Result<Self, 種類の名前の生成Error> {
         if 文字列.is_empty() {
             return Err(種類の名前の生成Error::空である);

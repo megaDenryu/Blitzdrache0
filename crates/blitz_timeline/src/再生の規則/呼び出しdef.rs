@@ -38,7 +38,7 @@ impl MValueObject for 呼び出し {}
 
 impl 呼び出し {
     /// この呼び出しを呼ぶ順に並べるための鍵を作る。
-    pub(crate) fn 呼び出し順の鍵(&self) -> 呼び出し順の鍵 {
+    pub(crate) fn to呼び出し順の鍵(&self) -> 呼び出し順の鍵 {
         match self {
             Self::クリップへ {
                 起きる時刻, トラック, クリップ, 内容
