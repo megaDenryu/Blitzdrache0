@@ -32,7 +32,7 @@ impl<'開いているファイルの管理> 映しているUVの層<'開いて�
 
     /// UV を置いた面の角を、面の角の並び順に取り出す。未設定の面の角は飛ばす。
     pub(crate) fn iter_uvを置いた面の角(&self) -> impl Iterator<Item = UVを置いた面の角> + '_ {
-        self.メッシュ.iter面の角().filter_map(|(面の角, _, 頂点)| match self.uvlist[面の角.添字()] {
+        self.メッシュ.面の角list().iter面の角().filter_map(|(面の角, _, 頂点)| match self.uvlist[面の角.添字()] {
             面の角のUV::置いた(位置) => Some(UVを置いた面の角::new(面の角, 頂点, 位置)),
             面の角のUV::未設定 => None,
         })
@@ -40,18 +40,18 @@ impl<'開いているファイルの管理> 映しているUVの層<'開いて�
 
     /// 面ごとの、面の角の番号と UV の組の列。面の並び順に、各面の角の並び順で並べる。
     pub(crate) fn calc面ごとの角list(&self) -> Vec<Vec<(面の角の番号, 面の角のUV)>> {
-        self.メッシュ.iter面ごとの面の角の番号().map(|角の番号list| 角の番号list.map(|面の角| (面の角, self.uvlist[面の角.添字()])).collect()).collect()
+        self.メッシュ.面の角list().iter面ごとの面の角の番号().map(|角の番号list| 角の番号list.map(|面の角| (面の角, self.uvlist[面の角.添字()])).collect()).collect()
     }
 
     /// UV を置いた面の角のうち、選んだ面の角の識別子の集合に入っているものを、面の角の並び順に取り出す。メッシュの全部の面の角の識別子は作らない。
     pub(crate) fn iter選んだ面の角<'選択>(&'選択 self, 選んだ面の角set: &BTreeSet<面の角の識別子>) -> impl Iterator<Item = UVを置いた面の角> + '選択 {
-        let 選んだ番号set = self.メッシュ.to面の角の番号set(選んだ面の角set);
+        let 選んだ番号set = self.メッシュ.面の角list().to面の角の番号set(選んだ面の角set);
         self.iter_uvを置いた面の角().filter(move |角| 選んだ番号set.contains(&角.面の角()))
     }
 
     /// 面の隣り合う2つの面の角がどちらも UV を置いた面の角のとき、その2つの UV の位置を結ぶ線分を、面の並び順に、面の中の角の並び順で取り出す。面の最後の角は、面の最初の角と組にする。
     pub(crate) fn iter面の線分(&self) -> impl Iterator<Item = UVの線分> + '_ {
-        self.メッシュ.iter面ごとの面の角の番号().flat_map(move |角の番号list| {
+        self.メッシュ.面の角list().iter面ごとの面の角の番号().flat_map(move |角の番号list| {
             let 次の角の番号list = 角の番号list.clone().cycle().skip(1);
             角の番号list.zip(次の角の番号list).filter_map(move |(今, 次)| match (self.uvlist[今.添字()], self.uvlist[次.添字()]) {
                 (面の角のUV::置いた(始点), 面の角のUV::置いた(終点)) => Some(UVの線分::new(始点, 終点)),
@@ -62,12 +62,12 @@ impl<'開いているファイルの管理> 映しているUVの層<'開いて�
 
     /// 面の角の識別子の集合のうち、このメッシュにある面の角の番号の集合。
     pub(crate) fn to面の角の番号set(&self, 識別子set: &BTreeSet<面の角の識別子>) -> BTreeSet<面の角の番号> {
-        self.メッシュ.to面の角の番号set(識別子set)
+        self.メッシュ.面の角list().to面の角の番号set(識別子set)
     }
 
     /// 面の角の番号の集合を、面の角の識別子の集合へ変換する。
     pub(crate) fn to面の角の識別子set(&self, 番号set: &BTreeSet<面の角の番号>) -> BTreeSet<面の角の識別子> {
-        self.メッシュ.to面の角の識別子set(番号set)
+        self.メッシュ.面の角list().to面の角の識別子set(番号set)
     }
 
     /// 拾った面の角のどれかを含む UV のつながりの島の、全部の面の角の番号の集合。

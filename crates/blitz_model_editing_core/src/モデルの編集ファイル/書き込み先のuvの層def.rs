@@ -25,7 +25,7 @@ impl<'a> 書き込み先のUVの層<'a> {
             操作の層の中身::手動編集(_) | 操作の層の中身::単独の操作(_) | 操作の層の中身::属性の層(_) => return Err(UVのコマンドの確認Error::名指した層がUVの層でない { 層: 参照.層() }),
         };
         let 今の結果 = 参照.今の結果();
-        let 全部未設定を作る = || vec![面の角のUV::未設定; 今の結果.メッシュ().calc面の角の数()];
+        let 全部未設定を作る = || vec![面の角のUV::未設定; 今の結果.メッシュ().面の角list().calc面の角の数()];
         let 状態 = 今の結果.状態();
         let 今のuvlist = if uvの層.空か() || 状態 == 層の状態::当て先の全部を失った {
             全部未設定を作る()
@@ -73,7 +73,7 @@ impl 書き込み先のUVの層<'_> {
         if 移動量.零か() {
             return Err(UVのコマンドの確認Error::UVの移動量が零);
         }
-        let 識別子list = self.参照.今の結果().メッシュ().calc面の角の識別子list();
+        let 識別子list = self.参照.今の結果().メッシュ().面の角list().calc面の角の識別子list();
         let 添字map: HashMap<&面の角の識別子, usize> = 識別子list.iter().enumerate().map(|(添字, 識別子)| (識別子, 添字)).collect();
         let mut uvlist = self.今のuvlist.clone();
         for 面の角 in 面の角set {
