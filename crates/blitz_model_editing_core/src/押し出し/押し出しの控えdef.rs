@@ -46,7 +46,7 @@ impl 押し出しの控え {
 
     // 並べ替えで手動編集の層より下へ行った鏡像の層の鏡の面を外した控え。
     #[must_use]
-    pub(crate) fn with鏡像の層を外した(&self, 外す鏡像の層list: &[層の識別子]) -> Self {
-        self.with縛る鏡の面list(self.縛る鏡の面list.with鏡像の層を外した(外す鏡像の層list))
+    pub(crate) fn with鏡像の層の鏡の面を外した(&self, 外す鏡像の層list: &[層の識別子]) -> Self {
+        self.with縛る鏡の面list(self.縛る鏡の面list.with鏡像の層の鏡の面を外した(外す鏡像の層list))
     }
 }
