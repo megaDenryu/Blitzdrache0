@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::{層の識別子, 形のコマンドの確認Error};
 
 /// 形のコマンドの仮の適用Errorとは、形を変えずに形のコマンドを仮に当てて層の結果を作るときの、失敗の理由のことである。コマンドの確認に落ちたか、当てた後に指定した層が無いかである。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 形のコマンドの仮の適用Error {
     /// コマンドの確認に落ちた。
     #[error("コマンドを仮に当てられない: {0}")]

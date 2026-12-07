@@ -142,6 +142,14 @@ mod 値で塗り分けた面def;
 mod 値で塗り分けた面の作り直しerrordef;
 #[path = "値で塗り分ける材料def.rs"]
 mod 値で塗り分ける材料def;
+#[path = "像の側の値を捨てる確認に答える操作def.rs"]
+mod 像の側の値を捨てる確認に答える操作def;
+#[path = "像の側の値を捨てる確認の答えkinddef.rs"]
+mod 像の側の値を捨てる確認の答えkinddef;
+#[path = "像の側の値を捨てる確認の行の材料def.rs"]
+mod 像の側の値を捨てる確認の行の材料def;
+#[path = "像の側の値を捨てる確認待ちの並べ替えdef.rs"]
+mod 像の側の値を捨てる確認待ちの並べ替えdef;
 #[path = "動かす層def.rs"]
 mod 動かす層def;
 #[path = "届いた目録と照らし合わせの控えdef.rs"]

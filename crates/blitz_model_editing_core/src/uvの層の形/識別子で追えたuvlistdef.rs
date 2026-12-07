@@ -22,8 +22,13 @@ impl 識別子で追えたUVList {
     }
 
     // 全部の面の角を識別子で追えたか。追えたなら、位置で写し直す索引は要らない。
-    pub(super) fn into全部追えた列(self) -> Result<crate::面の角のUVList, Self> {
+    pub(super) fn try_into全部追えたuvlist(self) -> Result<crate::面の角のUVList, Self> {
         if self.全部追えたか() { Ok(self.0.into_iter().flatten().collect()) } else { Err(self) }
+    }
+
+    // 今のメッシュの面の角の並び順に、控えの同じ面の角の UV(追えなければ無し)を並べた列。
+    pub(super) fn uvlist(&self) -> &[Option<面の角のUV>] {
+        &self.0
     }
 
     pub(super) fn 全部追えたか(&self) -> bool {
@@ -57,7 +62,7 @@ impl 識別子で追えたUVList {
                     Some(値) => *値,
                     None => match 写し直した値iter.next() {
                         Some(値) => 値,
-                        None => panic!("写し直した UV の数が追えない面の角の数に等しい、という不変条件が破れている"),
+                        None => panic!("「写し直した UV の数が追えない面の角の数と等しい」という不変条件が破れている"),
                     },
                 };
                 面の角のuvlist.push(値);

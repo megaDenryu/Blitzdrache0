@@ -37,7 +37,7 @@ impl M不変Data for 面の角の対応 {}
 impl UVの写し直しの事前計算 {
     // 空でない UV の層と、ドラッグを始める前のその層の入力から作る。
     pub(crate) fn from層と入力(層: &UVの層, 入力: &Arc<位相つきのメッシュ>) -> Self {
-        let 面の角の対応 = match 層.calc識別子で追えたuvlist(入力).into全部追えた列() {
+        let 面の角の対応 = match 層.calc識別子で追えたuvlist(入力).try_into全部追えたuvlist() {
             Ok(列) => 面の角の対応::全部追えた(Arc::new(列)),
             Err(列) => 面の角の対応::位置でも写す(列, ドラッグ開始時の元の面の索引::from層と入力(層, 入力)),
         };
