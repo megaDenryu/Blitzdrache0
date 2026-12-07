@@ -7,7 +7,7 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::UVの層;
-use super::識別子で追えたuvlist::識別子で追えたUVList;
+use super::識別子で追えたuv_list::識別子で追えたUVList;
 use crate::{位相つきのメッシュ, 属性の値List, 属性の名前, 属性の鍵, 属性の領域, 層の状態, 層の計算の結果, 面の角のUV, 面の角のUVList};
 
 // 控えから今のメッシュへ写し直した、面の角の並び順の UV の列と、控えでは `置いた` だった値を持ち越せずに未設定になった面の角の数。UV の層を当てるときも、UVの写し直しの事前計算を使うときも、同じこの値から結果を作る。

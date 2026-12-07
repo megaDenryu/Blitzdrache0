@@ -24,8 +24,8 @@ mod 控えた形の面の角の読み取り;
 mod 控えの面の角の索引def;
 #[path = "uvの層の形/識別子で追う面の角.rs"]
 mod 識別子で追う面の角;
-#[path = "uvの層の形/識別子で追えたuvlist.rs"]
-mod 識別子で追えたuvlist;
+#[path = "uvの層の形/識別子で追えたuv_list.rs"]
+mod 識別子で追えたuv_list;
 
 pub(crate) use uvの写し直しの事前計算def::UVの写し直しの事前計算;
 pub use uvの層def::UVの層;
