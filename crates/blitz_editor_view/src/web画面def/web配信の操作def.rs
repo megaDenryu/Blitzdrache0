@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::web配信の設定def::{Web配信の待ち受け範囲, Web配信の設定};
 
-/// Web画面の変更とは、Web の画面のパネルの部品が通知した、設定の下書きの変更か、操作の求めかのことである。
+/// Web画面の変更とは、Web の画面のパネルの部品が送った、設定の下書きの変更か、操作の求めかのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Web画面の変更 {
     /// 待ち受け範囲の選択肢を選んだ。
