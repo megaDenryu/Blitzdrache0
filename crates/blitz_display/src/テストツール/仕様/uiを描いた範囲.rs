@@ -25,7 +25,7 @@ impl UIを描く画面 for 形を描く画面 {
     }
 }
 
-// 点あたり画素数を倍率にした入力。画面の寸法は論理点で200×200とする。
+// 論理画素あたりの物理画素数を倍率にした入力。画面の寸法は論理画素で200×200とする。
 fn 入力(倍率: f32) -> egui::RawInput {
     let mut 入力 = egui::RawInput {
         screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(200.0, 200.0))),

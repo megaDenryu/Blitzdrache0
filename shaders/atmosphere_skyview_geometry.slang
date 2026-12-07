@@ -1,5 +1,5 @@
 // スカイビューの積分が使う補助: 積分の座標系の組み立て、位相関数の組、多重散乱のベイク済み画像の標本取り。
-// 注意: これらの式は`crates/blitz_render/src/atmosphere`の写しである(skyview_lut.rsの幾何の組み立て、
+// 注意: これらの式は`crates/blitz_render/src/atmosphere`のコピーである(skyview_lut.rsの幾何の組み立て、
 // skyview_march.rsの位相の組、skyview_step.rsの多重散乱の参照の仕方)。正本はRust側にある。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 

@@ -67,7 +67,7 @@ export class 造成パネル extends LV2HtmlComponentBase implements I配線可�
         return (
             div({ class: パネル }).childs([
                 div({ class: 見出し行 }).childs([
-                    span({ text: '地形の筆' }).setTooltip('地形の筆'),
+                    span({ text: '地形のブラシ' }).setTooltip('地形のブラシ'),
                     span({ class: 補助テキスト, text: '[シフト: 削り / 平滑化]' }).setTooltip('[シフト: 削り / 平滑化]')]),
                 div({ class: ボタングループ }).childs(
                     筆致種別一覧.map(({ 種別, ラベル }) => {

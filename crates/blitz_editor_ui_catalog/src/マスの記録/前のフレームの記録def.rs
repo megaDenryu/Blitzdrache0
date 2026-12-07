@@ -5,9 +5,9 @@ use std::collections::BTreeMap;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::描き手が呼ばれた部品の記録def::描き手が呼ばれた部品の記録;
-use super::記録した種類def::記録した種類;
+use super::記録した部品の種類def::記録した部品の種類;
 
-/// 前のフレームの記録とは、前のフレームで、マスの見本が描き手を呼んだ部品の記録を読んだ結果のことである。
+/// 前のフレームの記録とは、前のフレームでマスの見本を描いたときに、描き手が呼ばれたかどうかの結果と、呼ばれた部品の記録のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) enum 前のフレームの記録 {
     /// 前のフレームの記録がまだ出ていない。最初のフレームか、画面のデザインを切り替えた直後である。
@@ -33,12 +33,12 @@ impl 前のフレームの記録 {
 
 // 同じ種類の部品の記録が2つ以上あるマスでは、見出しに種類ごとの番号(呼ばれた順、1から)を付け、どの部品の行かを見分けられるようにする。値が同じ部品は1つの記録にまとまるので、番号は値の違う記録の順である。
 fn 描き手を呼んだときの注記の行list(記録list: &[描き手が呼ばれた部品の記録]) -> Vec<String> {
-    let mut 種類ごとの数: BTreeMap<記録した種類, usize> = BTreeMap::new();
+    let mut 種類ごとの数: BTreeMap<記録した部品の種類, usize> = BTreeMap::new();
     for 記録 in 記録list {
         *種類ごとの数.entry(記録.種類()).or_default() += 1;
     }
-    let 種類の行 = format!("描き手が呼ばれた種類: {}", 種類ごとの数.keys().map(|種類| 種類.名前()).collect::<Vec<_>>().join("・"));
-    let mut 種類ごとの番号: BTreeMap<記録した種類, usize> = BTreeMap::new();
+    let 種類の行 = format!("描き手が呼ばれた部品の種類: {}", 種類ごとの数.keys().map(|種類| 種類.名前()).collect::<Vec<_>>().join("・"));
+    let mut 種類ごとの番号: BTreeMap<記録した部品の種類, usize> = BTreeMap::new();
     let mut 行list = vec![種類の行];
     for 記録 in 記録list {
         let 番号 = 種類ごとの番号.entry(記録.種類()).or_default();

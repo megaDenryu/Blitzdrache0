@@ -42,7 +42,7 @@ impl 楽曲 {
     /// 名簿が成り立ってはじめて、参照の解決が1件に定まる問いになる。
     pub fn check(&self) -> Result<(), 資源の確認Error> {
         if self.形式版 != 楽曲の現在の形式版 {
-            return Err(資源の確認Error::未対応の形式版 {
+            return Err(資源の確認Error::未対応の形式のバージョン {
                 フィールド名: "楽曲",
                 実際: self.形式版,
                 対応: 楽曲の現在の形式版,

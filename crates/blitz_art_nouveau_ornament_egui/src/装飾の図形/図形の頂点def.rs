@@ -4,7 +4,7 @@ use blitz_art_nouveau_ornament::幾何::点;
 use blitz_design::{MValueObject, M不変Data};
 
 // 図形の頂点とは、egui の図形を作る途中の三角形の頂点のことである。egui の点の座標の点と、縁のぼかしの濃さ(ぼかしの外側の端で0、それ以外で1)を持つ。
-// 色は持たない。色の傾きの色は点から求めるので、切り抜きで頂点を足しても色を補わずに済む。
+// 色は持たない。グラデーションの色は点から求めるので、切り抜きで頂点を足しても色を補わずに済む。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 図形の頂点 {
     点: 点,

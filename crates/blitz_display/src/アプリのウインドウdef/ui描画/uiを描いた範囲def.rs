@@ -23,7 +23,7 @@ use blitz_render::{ウィンドウ寸法, 提示画像の中の物理画素の�
 use uiが覆う物理画素の三角形def::UIが覆う物理画素の三角形;
 pub(super) use 図形が描く範囲::図形が描く論理座標の範囲;
 
-use super::{点あたり画素数, 論理座標の矩形};
+use super::{論理座標の矩形, 論理画素あたりの物理画素数};
 
 /// UIを描いた範囲とは、1回のUIの実行が提示画像の上に画素を描いた範囲を覆う、矩形と三角形の集まりのことである。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -45,7 +45,7 @@ impl UIを描いた範囲 {
     }
 
     /// 描画時の倍率で図形を物理座標へ写し、候補の画素をウインドウの内側へ収める。
-    pub(super) fn from図形が描く範囲(図形list: Vec<図形が描く論理座標の範囲>, 倍率: 点あたり画素数, ウィンドウ: ウィンドウ寸法) -> Self {
+    pub(super) fn from図形が描く範囲(図形list: Vec<図形が描く論理座標の範囲>, 倍率: 論理画素あたりの物理画素数, ウィンドウ: ウィンドウ寸法) -> Self {
         let mut 範囲 = Self::default();
         for 図形 in 図形list {
             match 図形 {

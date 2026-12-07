@@ -17,9 +17,9 @@ pub(super) fn try_バイト列から復元する(バイト列: &[u8]) -> Result<
     if ヘッダー.get(0..8) != Some(固定識別値.as_slice()) {
         return Err(地表材質の重み格子ファイルのreadError::固定識別値不一致);
     }
-    let 版 = u32::from_le_bytes(try_ヘッダーの四バイト(ヘッダー, 8)?);
-    if 版 != 形式版 {
-        return Err(地表材質の重み格子ファイルのreadError::未対応形式版(版));
+    let バージョン = u32::from_le_bytes(try_ヘッダーの四バイト(ヘッダー, 8)?);
+    if バージョン != 形式版 {
+        return Err(地表材質の重み格子ファイルのreadError::未対応の形式のバージョン(バージョン));
     }
     let 諸元 = 地表材質の重み格子諸元::try_new(u32::from_le_bytes(try_ヘッダーの四バイト(ヘッダー, 12)?))?;
     let 記録された層数 = usize::from(try_ヘッダーの一バイト(ヘッダー, 16)?);

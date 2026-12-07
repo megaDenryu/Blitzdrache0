@@ -1,13 +1,13 @@
 //! ストリーミング統合の検収の判定。実行どうしの数を突き合わせる比較そのものをここが所有し、
 //! 何と何を突き合わせるかは2つの子が持つ。`lifecycle`は束の出入りと解除後の残留を、`invariance`は
-//! 段と可視の変動が資源を動かさないことと各実行が満たすべき上限を見る。
+//! 詳細段と可視の変動が資源を動かさないことと各実行が満たすべき上限を見る。
 
 #[path = "judgment/invariance.rs"]
 mod invariance;
 #[path = "judgment/lifecycle.rs"]
 mod lifecycle;
 
-pub(super) use invariance::{check可視の変動が資源を動かさないこと, check実行ごとの上限, check段が実際に変わること};
+pub(super) use invariance::{check可視の変動が資源を動かさないこと, check実行ごとの上限, check詳細段が実際に変わること};
 pub(super) use lifecycle::{check束が出入りすること, check残留がないこと};
 
 use crate::acceptance::{判定Error, 判定の名前};

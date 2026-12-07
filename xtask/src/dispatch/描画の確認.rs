@@ -17,7 +17,7 @@ pub(super) fn 描画検収コマンドを割り当てる(名前: &str, 引数一
         "ibl-step" => Some(ibl_step::遠方環境更新境界を実測する()),
         "instance-draw" => Some(個体の描画::植生インスタンスの描画を確認する()),
         "instance-cull" => Some(個体の間引き::植生の可視判定を確認する()),
-        "instance-lod" => Some(個体のlod::植生段の切替を確認する()),
+        "instance-lod" => Some(個体のlod::植生詳細段の切替を確認する()),
         "shader-reload-draw" => Some(シェーダーの再読み込みの描画::シェーダー差し替えの描画を確認する()),
         "instance-stream" => Some(個体のストリーミング::地形植生ストリーミングを確認する()),
         "cloth-night" => Some(布の夜::布ライティングの追従を確認する()),

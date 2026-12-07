@@ -9,7 +9,7 @@ use super::error::物量計測Error;
 
 /// 律速切り分けで振る軸ごとの指定。値つきの軸の値は`blitz_app`の値オブジェクトが検証する。
 /// `個体を影から外す`は群の個体だけを影の候補から外し、地形は影を落とし続ける。`全キャスターを外す`は地形も
-/// 個体も布も積まず、残るのは深度配列の消去と保存だけである。`段選択を止める`が増やすのは投入インデックス数
+/// 個体も布も積まず、残るのは深度配列の消去と保存だけである。`詳細段選択を止める`が増やすのは投入インデックス数
 /// でなくキャスター1体あたりのラスタライズ面積である(代表世界の2段はインデックス数が同じで寸法だけが違う)。
 /// `最大影距離`は段S2-1の品質の選択α、`影の視距離`は同じく品質の選択βであり、後者はカメラからの中心距離がその
 /// 上限を超える個体を影の候補から外す計測専用の単純切断である。`キャスター距離分布を報告する`が出す分布から
@@ -20,7 +20,7 @@ pub(super) struct シャドウ計測指定 {
     キャスター余白: Option<String>,     // `--caster-margin <メートル>`
     個体を影から外す: bool,             // `--no-instance-shadow`
     全キャスターを外す: bool,           // `--no-shadow-casters`
-    段選択を止める: bool,               // `--no-instance-lod`。全個体を最詳細段で描く
+    詳細段選択を止める: bool,           // `--no-instance-lod`。全個体を最詳細段で描く
     カメラ方位度: Option<String>,       // `--camera-yaw <度>`。個体密度分布が違う視点を選ぶ
     カメラずれ: Option<String>,         // `--camera-nudge <メートル>`。方位と組み合わせて別位置へ移す
     最大影距離: Option<String>,         // `--max-shadow-distance <メートル>`。多段設定の最大影距離を差し替える
@@ -41,7 +41,7 @@ impl シャドウ計測指定 {
             "--report-caster-distance" => self.キャスター距離分布を報告する = true,
             "--no-instance-shadow" => self.個体を影から外す = true,
             "--no-shadow-casters" => self.全キャスターを外す = true,
-            "--no-instance-lod" => self.段選択を止める = true,
+            "--no-instance-lod" => self.詳細段選択を止める = true,
             _ => return Ok(false),
         }
         Ok(true)
@@ -66,7 +66,7 @@ impl シャドウ計測指定 {
         let 旗 = [
             ("--no-instance-shadow", self.個体を影から外す),
             ("--no-shadow-casters", self.全キャスターを外す),
-            ("--no-instance-lod", self.段選択を止める),
+            ("--no-instance-lod", self.詳細段選択を止める),
             ("--report-caster-distance", self.キャスター距離分布を報告する),
         ];
         for (名前, 立っているか) in 旗 {

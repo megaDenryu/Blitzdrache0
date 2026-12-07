@@ -20,7 +20,7 @@ use super::heading::生成台帳の見出し;
 use super::内容ハッシュdef::内容ハッシュ;
 
 pub(super) const 形式名: &str = "blitz_generation_ledger";
-pub(super) const 対応版: &str = "1";
+pub(super) const 対応バージョン: &str = "1";
 pub(super) const 種の欄: &str = "seed";
 pub(super) const 種を持たないときの文字列: &str = "none";
 pub(super) const 生成器のバージョンの欄: &str = "generator_version";

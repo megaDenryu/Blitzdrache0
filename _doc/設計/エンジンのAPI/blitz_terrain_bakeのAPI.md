@@ -16,7 +16,7 @@
 
 密度場で散らすアセットコンパイラは、`高さ格子::try_calc地表の面` の傾きを配置の選別に使い、`負でない床をu16にする` の値なしを自身のエラーへ変える。根拠: `crates/blitz_asset_compiler/src/placement/密度場で散らす.rs:50`、`crates/blitz_asset_compiler/src/placement/密度場で散らす.rs:51`、`crates/blitz_asset_compiler/src/placement/密度場で散らす.rs:76`、`crates/blitz_asset_compiler/src/placement/密度場で散らす.rs:79`。
 
-チャンク編集の表示は、高さ格子の諸元が同じ間は `頂点だけのベイク` を使い回し、`try_詳細段ごとの頂点を書き込む` で段ごとの頂点を更新する。根拠: `crates/blitz_chunk_editing_view/src/焼き直した地面の頂点def.rs:35`、`crates/blitz_chunk_editing_view/src/焼き直した地面の頂点def.rs:39`。
+チャンク編集の表示は、高さ格子の諸元が同じ間は `頂点だけのベイク` を使い回し、`try_詳細段ごとの頂点を書き込む` で詳細段ごとの頂点を更新する。根拠: `crates/blitz_chunk_editing_view/src/焼き直した地面の頂点def.rs:35`、`crates/blitz_chunk_editing_view/src/焼き直した地面の頂点def.rs:39`。
 
 チャンク編集の表示は、重みの画像の行を `地表材質の重み格子諸元::iterテクスチャの行順の標本添字z` と同じ順で並べる。根拠: `crates/blitz_chunk_editing_view/src/識別色の地表の材質def/重みの画像の画素列def.rs:21`。
 
@@ -70,13 +70,13 @@
 
 ### 3.1 詳細段と表面
 
-`try_段別メッシュを焼く` は高さ格子を受け取り、最詳細段を先頭、その後ろを粗い順にした `地形LODメッシュ群` を返す。根拠: `terrain/詳細段の焼き.rs:13`、`terrain/詳細段の焼き.rs:19`、`terrain/詳細段の焼き.rs:21`、`terrain/詳細段の焼き.rs:24`。
+`try_詳細段ごとのメッシュを焼く` は高さ格子を受け取り、最詳細段を先頭、その後ろを粗い順にした `地形LODメッシュ群` を返す。根拠: `terrain/詳細段の焼き.rs:13`、`terrain/詳細段の焼き.rs:19`、`terrain/詳細段の焼き.rs:21`、`terrain/詳細段の焼き.rs:24`。
 
-段の数は1以上5以下であり、先頭の辺分割数は入力と同じ、次の段は辺分割数を半分、標本の刻みを2倍とし、辺分割数が4以下になった段か5段目で止まる。根拠: `terrain/地形段諸元def.rs:8`、`terrain/地形段諸元def.rs:11`、`terrain/地形段諸元def.rs:21`、`terrain/地形段諸元def.rs:25`。
+詳細段の数は1以上5以下であり、先頭の辺分割数は入力と同じ、次の段は辺分割数を半分、標本の刻みを2倍とし、辺分割数が4以下になった詳細段か5段目で止まる。根拠: `terrain/地形の詳細段諸元def.rs:8`、`terrain/地形の詳細段諸元def.rs:11`、`terrain/地形の詳細段諸元def.rs:21`、`terrain/地形の詳細段諸元def.rs:25`。
 
-辺分割数1と2の入力も1段を持ち、辺分割数64の入力は64・32・16・8・4の5段を持つ。根拠: `terrain/地形段諸元def.rs:23`、`terrain/地形段諸元def.rs:26`、`terrain/地形段諸元def.rs:27`、`terrain/地形段諸元def.rs:30`。
+辺分割数1と2の入力も1段を持ち、辺分割数64の入力は64・32・16・8・4の5段を持つ。根拠: `terrain/地形の詳細段諸元def.rs:23`、`terrain/地形の詳細段諸元def.rs:26`、`terrain/地形の詳細段諸元def.rs:27`、`terrain/地形の詳細段諸元def.rs:30`。
 
-各段は単一プリミティブのメッシュであり、表面頂点の後ろにスカートの頂点を持ち、プリミティブに個別の材質の指定を持たない。根拠: `terrain/詳細段の焼き.rs:27`、`terrain/詳細段の焼き.rs:28`、`terrain/詳細段の焼き.rs:29`、`crates/blitz_engine/src/asset/メッシュデータdef.rs:26`。
+各詳細段は単一プリミティブのメッシュであり、表面頂点の後ろにスカートの頂点を持ち、プリミティブに個別の材質の指定を持たない。根拠: `terrain/詳細段の焼き.rs:27`、`terrain/詳細段の焼き.rs:28`、`terrain/詳細段の焼き.rs:29`、`crates/blitz_engine/src/asset/メッシュデータdef.rs:26`。
 
 表面頂点はZを外側、Xを内側の昇順で並び、各升目は `(X,Z)` と `(X+1,Z+1)` を対角とする2枚の三角形で、頂点の順を `(手前左, 奥左, 奥右)` と `(手前左, 奥右, 手前右)` にする。根拠: `terrain/surface.rs:23`、`terrain/surface.rs:24`、`terrain/surface.rs:40`、`terrain/surface.rs:44`。
 
@@ -102,7 +102,7 @@
 
 焼きの関数は、標本の参照・格子添字・頂点数・頂点属性の失敗を `地形のベイクError::高さ格子が不正` で返し、詳細段の群の生成失敗を `地形の詳細段のメッシュ群を組めない` で返す。根拠: `terrain/詳細段の焼き.rs:24`、`terrain/surface.rs:25`、`terrain/vertex.rs:20`、`terrain/vertex.rs:21`、`terrain/外周スカート.rs:22`、`terrain/外周スカート.rs:26`、`地形のベイクerrordef.rs:17`、`地形のベイクerrordef.rs:23`。
 
-`try_段別メッシュを焼く` は段一覧が空ならパニックになるが、現在の段一覧の生成は必ず先頭を追加するため、公開の諸元から空の一覧を指定する手段はない。根拠: `terrain/詳細段の焼き.rs:16`、`terrain/詳細段の焼き.rs:17`、`terrain/地形段諸元def.rs:25`、`terrain/地形段諸元def.rs:26`。
+`try_詳細段ごとのメッシュを焼く` は詳細段一覧が空ならパニックになるが、現在の詳細段一覧の生成は必ず先頭を追加するため、公開の諸元から空の一覧を指定する手段はない。根拠: `terrain/詳細段の焼き.rs:16`、`terrain/詳細段の焼き.rs:17`、`terrain/地形の詳細段諸元def.rs:25`、`terrain/地形の詳細段諸元def.rs:26`。
 
 隣り合う詳細段の辺の最大偏差と安全幅の和が有限でなく、スカートの深さをメートルとして作れないときは、パニックにせず `高さ格子エラー::スカートの深さが非有限` で返す。スカートの下げた頂点の位置が有限でないときは、`メッシュ頂点属性の生成Error::位置が非有限` を `高さ格子エラー::頂点属性が不正` で包んで返す。高さだけを焼き直す経路も同じ失敗を `地形のベイクError` で返す。根拠: `terrain/スカートの深さ.rs:37`、`terrain/スカートの深さ.rs:38`、`terrain/外周スカート.rs:24`、`terrain/頂点だけのベイクdef.rs:78`、`crates/blitz_engine/src/asset/メッシュ頂点属性def.rs:34`。
 
@@ -110,9 +110,9 @@
 
 `頂点だけのベイク::try_from諸元` は `高さ格子諸元` を受け取り、同じ諸元で頂点を焼き直すための値を返し、外周の添字の生成失敗を `地形のベイクError::高さ格子が不正` として返す。根拠: `terrain/頂点だけのベイクdef.rs:27`、`terrain/頂点だけのベイクdef.rs:29`、`地形のベイクerrordef.rs:17`。
 
-`諸元` は生成時の諸元、`段の数` は `try_段別メッシュを焼く` と同じ段数を返す。根拠: `terrain/頂点だけのベイクdef.rs:28`、`terrain/頂点だけのベイクdef.rs:34`、`terrain/頂点だけのベイクdef.rs:39`、`terrain/詳細段の焼き.rs:14`。
+`諸元` は生成時の諸元、`詳細段の数` は `try_詳細段ごとのメッシュを焼く` と同じ詳細段数を返す。根拠: `terrain/頂点だけのベイクdef.rs:28`、`terrain/頂点だけのベイクdef.rs:34`、`terrain/頂点だけのベイクdef.rs:39`、`terrain/詳細段の焼き.rs:14`。
 
-`try_詳細段ごとの頂点を書き込む` は、高さ格子・変更可能な `Vec<Vec<頂点>>`・`Fn(&メッシュ頂点属性) -> 頂点` を受け取り、段番号の順に変換した頂点を書き、成功時に `Ok(())` を返す。根拠: `terrain/頂点だけのベイクdef.rs:46`、`terrain/頂点だけのベイクdef.rs:51`、`terrain/頂点だけのベイクdef.rs:57`、`terrain/頂点だけのベイクdef.rs:61`、`terrain/頂点だけのベイクdef.rs:64`。
+`try_詳細段ごとの頂点を書き込む` は、高さ格子・変更可能な `Vec<Vec<頂点>>`・`Fn(&メッシュ頂点属性) -> 頂点` を受け取り、詳細段番号の順に変換した頂点を書き、成功時に `Ok(())` を返す。根拠: `terrain/頂点だけのベイクdef.rs:46`、`terrain/頂点だけのベイクdef.rs:51`、`terrain/頂点だけのベイクdef.rs:57`、`terrain/頂点だけのベイクdef.rs:61`、`terrain/頂点だけのベイクdef.rs:64`。
 
 書き込み先の外側の長さは段数にそろえられ、各段の既存要素は消され、表面頂点とスカート頂点が通常の焼きと同じ順・値で変換関数へ渡される。根拠: `terrain/頂点だけのベイクdef.rs:51`、`terrain/頂点だけのベイクdef.rs:53`、`terrain/頂点だけのベイクdef.rs:55`、`terrain/頂点だけのベイクdef.rs:60`、`terrain/頂点だけのベイクdef.rs:69`、`terrain/頂点だけのベイクdef.rs:74`。
 

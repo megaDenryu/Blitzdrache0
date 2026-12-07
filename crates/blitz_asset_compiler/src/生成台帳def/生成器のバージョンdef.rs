@@ -25,7 +25,7 @@ impl 生成器のバージョン {
     }
 
     pub(super) fn try_from十進の文字列(文字列: &str) -> Result<Self, 生成台帳の読み書きError> {
-        文字列.parse::<u32>().map(Self).map_err(|_| 生成台帳の読み書きError::未対応の版である(文字列.to_string()))
+        文字列.parse::<u32>().map(Self).map_err(|_| 生成台帳の読み書きError::未対応のバージョンである(文字列.to_string()))
     }
 }
 

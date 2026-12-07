@@ -19,7 +19,7 @@ use super::接空間の向き::天頂余弦と方位の割合から接空間の�
 use super::遠方環境の内容def::遠方環境の内容;
 use crate::立方体画像::{calc面と面内位置から向き, テクセル中心の面内位置, 立方体の全面, 立方体の面};
 
-/// 1テクセルあたりの標本数。値を上げると畳み込みのむらが減り、更新の費用が比例して増える。
+/// 1テクセルあたりの標本数。値を上げると畳み込みのむらが減り、更新の計算コストが比例して増える。
 /// 注意: `shaders/diffuse_irradiance.slang`の`diffuseIrradianceSampleCount`と一致させる(`cargo xtask conform`が検査する)。
 pub const 拡散照度の標本数: u32 = 256;
 

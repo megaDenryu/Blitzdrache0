@@ -5,7 +5,7 @@
 // 映し方は即時定数で運ばず、パイプラインを作るときに特殊化定数で受ける(`local_visibility_projection_kind.slang`)。
 // 欄の合計は64バイトであり、8バイト境界の欄(画面寸法と画素内ずらし)を持つ構造体の大きさが切り上がる8の倍数にすでに揃っているため、詰め物を置かない。
 // 注意: 並びと値の意味は`crates/blitz_render/src/局所可視性補正/遮蔽の設定def.rs`と
-// `blur_settings.rs`・`depth_bias.rs`・`distance_falloff.rs`・`same_surface_tolerance.rs`の写しである。
+// `blur_settings.rs`・`depth_bias.rs`・`distance_falloff.rs`・`same_surface_tolerance.rs`のコピーである。
 // 正本はRust側にあり、CPU側の押し込みの並びは`crates/blitz_render/src/vulkan/局所可視性の資源def/setting.rs`が持つ。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 

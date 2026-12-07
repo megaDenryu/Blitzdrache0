@@ -27,7 +27,7 @@ float3 backgroundSrgbToLinear(float3 srgb)
 [shader("vertex")]
 float4 vertexMain(uint vertexID : SV_VertexID) : SV_Position
 {
-    // 全画面三角形: 頂点ID 0,1,2 をクリップ座標 (-1,-1),(3,-1),(-1,3) に写し、深度は0(逆向き深度の遠)に置く。
+    // 全画面三角形: 頂点ID 0,1,2 をクリップ座標 (-1,-1),(3,-1),(-1,3) にコピー、深度は0(逆向き深度の遠)に置く。
     float2 corner = float2(float((vertexID << 1) & 2), float(vertexID & 2));
     return float4(corner * 2.0 - 1.0, 0.0, 1.0);
 }

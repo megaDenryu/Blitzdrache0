@@ -2,7 +2,7 @@
 // 源の項は位相関数つきの一次散乱と、多重散乱のベイク済み画像から参照した等方の項の和である。
 // スカイビューのベイク済み画像と空中遠近ボリュームの両方がこの1つの関数を呼ぶ。源の項が2つで違うと、地平の空と遠景の
 // ジオメトリが同じ媒質に見えないためである。
-// 注意: この式は`crates/blitz_render/src/atmosphere/integration/skyview_step.rs`の写しである。正本はRust側にある。
+// 注意: この式は`crates/blitz_render/src/atmosphere/integration/skyview_step.rs`のコピーである。正本はRust側にある。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import atmosphere_medium;

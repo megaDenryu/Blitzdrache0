@@ -1,5 +1,5 @@
 // 多重散乱の積分が使う補助: ある点の散乱係数と消散係数、球との最近交差、太陽への透過率と地表の遮蔽。
-// 注意: これらの式は`crates/blitz_render/src/atmosphere`の写しである(medium_sample.rs・intersect.rs・
+// 注意: これらの式は`crates/blitz_render/src/atmosphere`のコピーである(medium_sample.rs・intersect.rs・
 // multiscatter_step.rs)。正本はRust側にあり、単調性と値域のユニットテストもそちらが持つ。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 

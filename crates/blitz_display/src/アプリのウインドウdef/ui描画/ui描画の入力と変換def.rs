@@ -23,8 +23,8 @@ pub(in crate::アプリのウインドウdef) struct UI描画の入力と変換 
 impl UI描画の入力と変換 {
     pub(in crate::アプリのウインドウdef) fn new(ウインドウ: Arc<Window>, uiを描いた範囲の計算: UIを描いた範囲の計算の有無, テクスチャの辺の上限: Option<usize>) -> Self {
         let コンテキスト = egui::Context::default();
-        let 初期の点あたり画素数 = egui_winit::pixels_per_point(&コンテキスト, &ウインドウ);
-        let egui_winitの状態 = egui_winit::State::new(コンテキスト.clone(), egui::ViewportId::ROOT, ウインドウ.as_ref(), Some(初期の点あたり画素数), ウインドウ.theme(), None);
+        let 初期の論理画素あたりの物理画素数 = egui_winit::pixels_per_point(&コンテキスト, &ウインドウ);
+        let egui_winitの状態 = egui_winit::State::new(コンテキスト.clone(), egui::ViewportId::ROOT, ウインドウ.as_ref(), Some(初期の論理画素あたりの物理画素数), ウインドウ.theme(), None);
         let mut メインのビューポート情報 = egui::ViewportInfo::default();
         egui_winit::update_viewport_info(&mut メインのビューポート情報, &コンテキスト, &ウインドウ, true);
         Self {
@@ -79,6 +79,6 @@ impl UI描画の入力と変換 {
 
     // メインでないビューポートの1回の実行が描いた図形を、UI描画データにする。変換器が持つ変換済みの使い回すメッシュを書き換えるため`&mut self`である。
     pub(in crate::アプリのウインドウdef) fn 入れ子の図形を描画データにする(&mut self, 図形: 入れ子の描画の図形) -> blitz_render::UI描画データ {
-        self.変換器.図形を描画データにする(図形.図形, 図形.点あたり画素数)
+        self.変換器.図形を描画データにする(図形.図形, 図形.論理画素あたりの物理画素数)
     }
 }

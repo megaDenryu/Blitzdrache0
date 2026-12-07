@@ -3,7 +3,7 @@ import type { プロジェクト保管庫接続 } from '../../境界/通信/inde
 import { 実サーバー接続 } from '../../境界/通信/index.ts'
 import type { チャンク座標 } from '../../生成/編集資源契約.ts'
 import { ワールド編集状態, 初期ワールド状態を生成する } from './編集モデル/index.ts'
-import { チャンク編集画面, type インスペクターパネル, type 筆と置くものの棚 } from './画面/index.ts'
+import { チャンク編集画面, type インスペクターパネル, type ブラシと置くものの棚 } from './画面/index.ts'
 import { 色トークンから三次元の配色を作る, type 三次元の色トークン } from './画面/三次元/三次元の配色.ts'
 import { チャンク編集状態 } from './チャンク編集状態.ts'
 import { チャンク編集同期サービス } from './チャンク編集同期サービス.ts'
@@ -65,8 +65,8 @@ export class チャンク編集ツール extends LV2HtmlComponentBase {
         void 建物外形カタログを注入する(this)
     }
 
-    // これから使う筆と置くものの棚を下パネルへ渡す。外殻はこの口が在るツールでだけ下パネルを開く。
-    public get 下パネル(): 筆と置くものの棚 {
+    // これから使うブラシと置くものの棚を下パネルへ渡す。外殻はこの入口があるツールでだけ下パネルを開く。
+    public get 下パネル(): ブラシと置くものの棚 {
         return this.画面.部品.棚
     }
 

@@ -39,8 +39,6 @@ mod 描く順のメッシュ組み立て器def;
 mod 描画用のテクスチャ識別子def;
 #[path = "ui描画/有限の待ち時間def.rs"]
 mod 有限の待ち時間def;
-#[path = "ui描画/点あたり画素数def.rs"]
-mod 点あたり画素数def;
 #[path = "ui描画/物理画素の実数def.rs"]
 mod 物理画素の実数def;
 #[path = "ui描画/画像の寸法def.rs"]
@@ -55,6 +53,8 @@ mod 画面の描画errordef;
 mod 論理座標の実数def;
 #[path = "ui描画/論理座標の矩形def.rs"]
 mod 論理座標の矩形def;
+#[path = "ui描画/論理画素あたりの物理画素数def.rs"]
+mod 論理画素あたりの物理画素数def;
 #[path = "ui描画/鏡像def.rs"]
 mod 鏡像def;
 
@@ -70,7 +70,6 @@ pub use ui描画の変換器def::{UIを描く画面, UI描画の変換器};
 pub use ui描画の変換結果def::UI描画の変換結果;
 pub use 再描画の要求def::再描画の要求;
 pub use 有限の待ち時間def::{有限の待ち時間, 有限の待ち時間Error};
-pub use 点あたり画素数def::点あたり画素数;
 pub use 物理画素の実数def::物理画素の実数;
 pub use 画像の寸法def::画像の寸法;
 pub use 画像の部分更新def::画像の書き込み位置;
@@ -78,3 +77,4 @@ pub use 画面の応答def::画面の応答;
 pub use 画面の描画errordef::画面の描画Error;
 use 論理座標の実数def::論理座標の実数;
 pub use 論理座標の矩形def::{論理座標の矩形, 論理座標の矩形Error};
+pub use 論理画素あたりの物理画素数def::論理画素あたりの物理画素数;

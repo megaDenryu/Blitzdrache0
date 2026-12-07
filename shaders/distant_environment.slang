@@ -2,7 +2,7 @@
 // 太陽円盤を除いた連続な放射輝度を書き込む。書き込み先は立方体互換の2次元配列であり、奥行きが面の層番号である。
 // 太陽相対座標で焼くため、太陽の方位はこのシェーダーへ1つも入らない。
 // 注意: 数式の正本は`crates/blitz_render/src/atmosphere`(distant_environment_lut.rs・cube_face_mapping.rs・
-// sun_relative_frame.rs・sky_radiance.rs)にあり、ここはその写しである。
+// sun_relative_frame.rs・sky_radiance.rs)にあり、ここはそのコピーである。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import atmosphere_medium;

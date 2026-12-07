@@ -1,5 +1,5 @@
 //! アセット実行時形式の共通ヘッダーと検証済みの読み取り結果。
-//! 形式版の数え上げは`アセット形式版def`が、種別の数え上げは`実行時アセットの種別`が持つ。
+//! 形式版の数え上げは`アセット形式のバージョンdef`が、種別の数え上げは`実行時アセットの種別`が持つ。
 
 #[path = "実行時形式/catalog.rs"]
 pub(crate) mod catalog;
@@ -9,8 +9,8 @@ mod error;
 mod header;
 #[path = "実行時形式/scene.rs"]
 pub(crate) mod scene;
-#[path = "実行時形式/アセット形式版def.rs"]
-mod アセット形式版def;
+#[path = "実行時形式/アセット形式のバージョンdef.rs"]
+mod アセット形式のバージョンdef;
 #[path = "実行時形式/カタログ内容の読み書きerrordef.rs"]
 mod カタログ内容の読み書きerrordef;
 #[path = "実行時形式/チャンク目録の実行時形式の読み書きerrordef.rs"]
@@ -41,7 +41,7 @@ pub(crate) use scene::メッシュ要素のバイト長;
 pub use scene::{
     try_シーンを実行時形式へ格納する, try_実行時形式からシーンを読む, アニメーションの読み書きError, シーン内容の読み書きError, スキンの読み書きError, メッシュの読み書きError, 描画対象の読み書きError, 材質の読み書きError
 };
-pub use アセット形式版def::アセット形式版;
+pub use アセット形式のバージョンdef::アセット形式のバージョン;
 pub use カタログ内容の読み書きerrordef::カタログ内容の読み書きError;
 pub use チャンク目録の版2::{try_チャンク目録を実行時形式へ格納する, try_実行時形式からチャンク目録を読む};
 pub use バイト列の読み書きerrordef::バイト列の読み書きError;
@@ -58,7 +58,7 @@ pub(super) const 固定識別値: [u8; 8] = *b"BLITZAST";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 実行時アセット<'a> {
-    pub 形式版: アセット形式版,
+    pub 形式版: アセット形式のバージョン,
     pub 種別: 実行時アセットKind,
     pub 内容: &'a [u8],
 }

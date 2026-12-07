@@ -1,5 +1,5 @@
 // 自動露出のヒストグラム集計。光のにじみを加える前のHDR中間画像を1画素ずつ読み、ビンと2つの枠へ数え上げる。
-// 注意: 集計の定義の正本は`crates/blitz_engine/src/自動露出/aggregation.rs`にあり、ここはその写しである。
+// 注意: 集計の定義の正本は`crates/blitz_engine/src/自動露出/aggregation.rs`にあり、ここはそのコピーである。
 // アルファは覆いの割合であり、覆いの割合が下限以下の画素(どの色のパスも書かず背景の色が見える画素)はどの枠にも数えない。
 // 規則の正本は`crates/blitz_engine/src/自動露出/aggregation.rs`の`覆いのある画素列から集計する`である。空を描く視点では全画素の覆いの割合が1であり、数える画素は変わらない。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
@@ -19,7 +19,7 @@ struct HistogramExtent
 };
 [[vk::push_constant]] HistogramExtent histogramExtent;
 
-// 数える画素の覆いの割合の下限。CPU正本`crates/blitz_engine/src/自動露出/hdr画素.rs`の`集計対象の覆いの割合の下限`の写しであり、値の一致は`cargo xtask conform`が見る。
+// 数える画素の覆いの割合の下限。CPU正本`crates/blitz_engine/src/自動露出/hdr画素.rs`の`集計対象の覆いの割合の下限`のコピーであり、値の一致は`cargo xtask conform`が見る。
 static const float countedCoverageLowerBound = 0.0;
 
 static const uint threadsPerSide = 16;

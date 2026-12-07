@@ -28,7 +28,7 @@ impl 検査条件 {
     pub(super) fn to起動指定(&self) -> アプリの起動指定 {
         let (x1, z1) = self.一方;
         let (x2, z2) = self.他方;
-        let 組の文字列 = [x1.to_string(), z1.to_string(), self.一方段.to_string(), x2.to_string(), z2.to_string(), self.他方段.to_string()];
+        let 組の文字列 = [x1.to_string(), z1.to_string(), self.一方の詳細段.to_string(), x2.to_string(), z2.to_string(), self.他方の詳細段.to_string()];
         let 指定 = アプリの起動指定::fromシーンと枚数(シーン名, フレーム数)
             .選択肢を足す("--streaming")
             .値を持つ選択肢を足す("--streaming-preload-radius", 先読み半径)

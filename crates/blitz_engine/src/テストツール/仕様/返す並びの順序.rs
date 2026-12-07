@@ -1,5 +1,5 @@
 //! 全登録・全項目・座標の集め方と1フレームの進行が返す並びの順の仕様の回帰テスト。
-//! 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「8. 決定性と費用」
+//! 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「8. 決定性と計算コスト」
 
 use blitz_file::相対ファイルパス;
 
@@ -14,7 +14,7 @@ fn アセットidを作る(名前: &str) -> アセットID {
     }
 }
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「8. 決定性と費用」
+// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「8. 決定性と計算コスト」
 #[test]
 fn チャンク目録の全登録はチャンク座標の順序の小さい順に返す() {
     let 一辺 = match チャンク一辺::try_new(100.0) {
@@ -38,7 +38,7 @@ fn チャンク目録の全登録はチャンク座標の順序の小さい順�
     assert_eq!(座標一覧, 期待);
 }
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「8. 決定性と費用」
+// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「8. 決定性と計算コスト」
 #[test]
 fn カタログの全項目はアセットidの文字列のバイトの昇順に返す() {
     let 生成物 = match 相対ファイルパス::try_from斜線で区切った表記("smoke/quad.blitzasset") {
