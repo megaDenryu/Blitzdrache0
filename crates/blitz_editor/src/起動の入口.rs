@@ -9,8 +9,8 @@ mod gpuの全作業の完了を待った回数def;
 mod この描画の描き方def;
 #[path = "起動の入口/アプリのウインドウの作り方def.rs"]
 mod アプリのウインドウの作り方def;
-#[path = "起動の入口/カメラの向け方kinddef.rs"]
-mod カメラの向け方kinddef;
+#[path = "起動の入口/カメラの向け方kind.rs"]
+mod カメラの向け方kind;
 #[path = "起動の入口/シェーダー定数を書き込んだ視点の数def.rs"]
 mod シェーダー定数を書き込んだ視点の数def;
 #[path = "起動の入口/シーンの3dを描く前の指定def.rs"]
@@ -75,8 +75,8 @@ mod 開発用の起動def;
 mod 開発用の起動が行わせる操作def;
 #[path = "起動の入口/開発用の起動の条件def.rs"]
 mod 開発用の起動の条件def;
-#[path = "起動の入口/開発用の起動の終わり方resultdef.rs"]
-mod 開発用の起動の終わり方resultdef;
+#[path = "起動の入口/開発用の起動の終わり方result.rs"]
+mod 開発用の起動の終わり方result;
 #[path = "起動の入口/開発用の起動の結果def.rs"]
 mod 開発用の起動の結果def;
 
@@ -86,7 +86,7 @@ use blitz_editor_view::ファイルの選び方;
 use blitz_log::ログの起動Kind;
 use blitz_render::背景の色;
 
-use crate::エディターのウィンドウdef::エディターの停止Error;
+use crate::エディターのウインドウdef::エディターの停止Error;
 use crate::エディターの実行::{try_エディターを起動の仕方に従って動かして待つ, try_開発用の起動を実行して待つ};
 use crate::エディターの起動の仕方def::エディターの起動の仕方;
 use crate::エディターの起動エラーdef::エディターの起動Error;
@@ -95,7 +95,7 @@ use crate::ログの書き手とフックの登録::ログの書き手を作っ�
 pub use gpuの全作業の完了を待った回数def::GPUの全作業の完了を待った回数;
 pub use この描画の描き方def::この描画の描き方;
 pub use アプリのウインドウの作り方def::アプリのウインドウの作り方;
-pub use カメラの向け方kinddef::カメラの向け方Kind;
+pub use カメラの向け方kind::カメラの向け方Kind;
 pub use シェーダー定数を書き込んだ視点の数def::シェーダー定数を書き込んだ視点の数;
 pub use シーンの3dを描く前の指定def::シーンの3Dを描く前の指定;
 pub use シーンの3dを描く前の材料def::シーンの3Dを描く前の材料;
@@ -128,7 +128,7 @@ pub use 開いているシーンビューのカメラ状態def::開いている�
 pub use 開発用の起動def::開発用の起動;
 pub use 開発用の起動が行わせる操作def::開発用の起動が行わせる操作;
 pub use 開発用の起動の条件def::開発用の起動の条件;
-pub use 開発用の起動の終わり方resultdef::開発用の起動の終わり方Result;
+pub use 開発用の起動の終わり方result::開発用の起動の終わり方Result;
 pub use 開発用の起動の結果def::開発用の起動の結果;
 
 /// シーンビューの背景の色。空を描かないシーンビュー(平行投影のシーンビューと簡単な描き方のシーンビュー)の空の位置の画素に出る、sRGBで符号化した表示の側の色である。開発用の起動が、読み戻した提示画像の空の位置の画素と比べるために読む。

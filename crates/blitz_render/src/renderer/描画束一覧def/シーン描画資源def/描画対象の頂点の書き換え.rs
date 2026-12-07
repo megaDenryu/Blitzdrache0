@@ -9,7 +9,7 @@ use super::シーン描画資源;
 use crate::error::{レンダラーError, 頂点の書き換えError};
 use crate::vertex::頂点;
 use crate::vulkan::sync::描画完了を待ち終えたスロット;
-use crate::描画束iddef::{描画束の中の対象, 描画束の出どころID};
+use crate::描画束id::{描画束の中の対象, 描画束の出どころID};
 
 impl シーン描画資源 {
     /// 名指した描画対象の、次に描くフレームから使う頂点を受け取る。`詳細段ごとの頂点`は詳細段の昇順に、宣言した描画対象の全詳細段ぶんを並べる。

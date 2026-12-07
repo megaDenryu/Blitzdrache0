@@ -9,7 +9,7 @@
 
 use super::プリミティブ描画発行def::プリミティブ描画発行;
 use super::プリミティブ発行区間::プリミティブ発行区間;
-use crate::描画束iddef::描画束ID;
+use crate::描画束id::描画束ID;
 
 #[derive(Debug, Default)]
 pub struct プリミティブ発行受け皿 {

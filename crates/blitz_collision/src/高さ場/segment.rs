@@ -5,7 +5,7 @@
 //! 端点が有限であることは`高さ場の格子原点からの位置`の生成が保証するため、この型は検査を持たない。
 
 use super::媒介変数の1次式def::媒介変数の1次式;
-use super::線分の問い合わせerrordef::線分の問い合わせError;
+use super::線分の問い合わせerror::線分の問い合わせError;
 use super::高さ場の格子原点からの位置def::高さ場の格子原点からの位置;
 use crate::solver::線分の媒介変数;
 

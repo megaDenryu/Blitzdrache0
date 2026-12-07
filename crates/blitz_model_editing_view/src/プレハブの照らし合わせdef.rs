@@ -27,8 +27,8 @@ mod 対象が持つ型の記述;
 mod 欄の値の食い違いdef;
 #[path = "プレハブの照らし合わせdef/照らし合わせの件数def.rs"]
 mod 照らし合わせの件数def;
-#[path = "プレハブの照らし合わせdef/照らし合わせの問題kinddef.rs"]
-mod 照らし合わせの問題kinddef;
+#[path = "プレハブの照らし合わせdef/照らし合わせの問題kind.rs"]
+mod 照らし合わせの問題kind;
 #[path = "プレハブの照らし合わせdef/足りない枠def.rs"]
 mod 足りない枠def;
 

@@ -11,7 +11,7 @@ use super::super::編集の道具def::編集の道具;
 use super::super::{道具が借りるもの, 道具の操作Result};
 use super::コアの値へ写す::{to画像のブラシ, to画像上の位置};
 use super::ストロークdef::ストローク;
-use super::ストロークの確定resultdef::ストロークの確定Result;
+use super::ストロークの確定result::ストロークの確定Result;
 use super::テクスチャを塗る道具;
 use super::塗り先def::塗り先;
 

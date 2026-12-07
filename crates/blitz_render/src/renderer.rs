@@ -4,12 +4,12 @@
 mod generate;
 #[path = "renderer/presentation.rs"]
 mod presentation;
-#[path = "renderer/ウィンドウのハンドルの元def.rs"]
-mod ウィンドウのハンドルの元def;
+#[path = "renderer/ウインドウのハンドルの元def.rs"]
+mod ウインドウのハンドルの元def;
 #[path = "renderer/ウインドウの描画先def.rs"]
 mod ウインドウの描画先def;
-#[path = "renderer/ウインドウの描画先とuidef.rs"]
-mod ウインドウの描画先とuidef;
+#[path = "renderer/ウインドウの描画先とui.rs"]
+mod ウインドウの描画先とui;
 #[path = "renderer/ウインドウの描画先の表def.rs"]
 mod ウインドウの描画先の表def;
 #[path = "renderer/シェーダー定数の書き込み.rs"]
@@ -80,7 +80,7 @@ mod 読み戻すフレームのバッファdef;
 mod 読み戻す画像の種類def;
 
 pub use generate::{レンダラーの作り方, レンダラーの生成条件, 空中遠近合成の有無, 簡単な描き方の有無};
-pub use ウィンドウのハンドルの元def::ウィンドウのハンドルの元;
+pub use ウインドウのハンドルの元def::ウインドウのハンドルの元;
 pub use ウインドウの描画先の表def::{ウインドウの描画先の番号, 借りたウインドウの描画先の表};
 pub use シーンの側def::シーンの側;
 use シーンの描画寸法の中間画像def::シーンの描画寸法の中間画像;

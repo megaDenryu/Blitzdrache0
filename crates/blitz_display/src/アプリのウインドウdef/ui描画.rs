@@ -9,8 +9,8 @@ mod uiを描いた範囲def;
 mod uiイベントの応答def;
 #[path = "ui描画/uiテクスチャの更新def.rs"]
 mod uiテクスチャの更新def;
-#[path = "ui描画/uiテクスチャの更新の生成errordef.rs"]
-mod uiテクスチャの更新の生成errordef;
+#[path = "ui描画/uiテクスチャの更新の生成error.rs"]
+mod uiテクスチャの更新の生成error;
 #[path = "ui描画/ui入力の扱いdef.rs"]
 mod ui入力の扱いdef;
 #[path = "ui描画/ui実行のテクスチャ差分def.rs"]
@@ -47,8 +47,8 @@ mod 画像の寸法def;
 mod 画像の部分更新def;
 #[path = "ui描画/画面の応答def.rs"]
 mod 画面の応答def;
-#[path = "ui描画/画面の描画errordef.rs"]
-mod 画面の描画errordef;
+#[path = "ui描画/画面の描画error.rs"]
+mod 画面の描画error;
 #[path = "ui描画/論理座標の実数def.rs"]
 mod 論理座標の実数def;
 #[path = "ui描画/論理座標の矩形def.rs"]
@@ -62,7 +62,7 @@ pub use uiの描画出力def::UIの描画出力;
 pub use uiを描いた範囲def::{UIが覆う物理画素の矩形, UIを描いた範囲, UIを描いた範囲の計算の有無};
 pub use uiイベントの応答def::UIイベントの応答;
 pub use uiテクスチャの更新def::UIテクスチャの更新;
-pub use uiテクスチャの更新の生成errordef::UIテクスチャの更新の生成Error;
+pub use uiテクスチャの更新の生成error::UIテクスチャの更新の生成Error;
 pub use ui入力の扱いdef::UI入力の扱い;
 pub(in crate::アプリのウインドウdef) use ui実行のテクスチャ差分def::UI実行のテクスチャ差分;
 pub(super) use ui描画の入力と変換def::UI描画の入力と変換;
@@ -74,7 +74,7 @@ pub use 物理画素の実数def::物理画素の実数;
 pub use 画像の寸法def::画像の寸法;
 pub use 画像の部分更新def::画像の書き込み位置;
 pub use 画面の応答def::画面の応答;
-pub use 画面の描画errordef::画面の描画Error;
+pub use 画面の描画error::画面の描画Error;
 use 論理座標の実数def::論理座標の実数;
 pub use 論理座標の矩形def::{論理座標の矩形, 論理座標の矩形Error};
 pub use 論理画素あたりの物理画素数def::論理画素あたりの物理画素数;

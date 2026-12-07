@@ -9,7 +9,7 @@ mod 複写パス;
 
 use crate::error::レンダラーError;
 use crate::vulkan::graph;
-use crate::vulkan::headless::ウィンドウなし実行GPU環境;
+use crate::vulkan::headless::ウインドウなし実行GPU環境;
 use crate::vulkan::大気のベイク済み画像の資源::{大気のベイク済み画像の描画入力, 大気のベイク済み画像の画像入力, 生成する組, 空中遠近の描画入力};
 
 use super::大気のベイク済み画像の読み戻し;
@@ -18,7 +18,7 @@ use crate::vulkan::gpu命令の積み先::積み込みを開始したコマン�
 use crate::積むパスの名前;
 
 pub(super) fn try_焼いて読み戻す(
-    環境: &ウィンドウなし実行GPU環境,
+    環境: &ウインドウなし実行GPU環境,
     入力: &大気のベイク済み画像の描画入力,
     空中遠近入力: &空中遠近の描画入力,
     受け皿: &読み戻しの受け皿の組,

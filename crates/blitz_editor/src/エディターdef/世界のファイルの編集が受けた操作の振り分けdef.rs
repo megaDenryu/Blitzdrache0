@@ -5,7 +5,7 @@ use blitz_chunk_editing_core::世界のファイルのreadError;
 use blitz_editor_view::ファイルの操作Result;
 
 use super::世界のファイルの編集def::世界のファイルの編集が受けた操作Result;
-use super::部品が求める後始末listdef::部品が求める後始末List;
+use super::部品が求める後始末list::部品が求める後始末List;
 
 /// 世界のファイルの編集が受けた操作の振り分けとは、世界のファイルの編集が受けて行った画面の操作の結果を、後始末の並びと、ファイルの操作Result(ファイルの操作でなければ無い)に分けたもののことである。層4のファイルの操作Result(`ファイルの操作Result`)が複製できず、struct であるため、設計解釈マーカーを付けない。
 #[derive(Debug)]

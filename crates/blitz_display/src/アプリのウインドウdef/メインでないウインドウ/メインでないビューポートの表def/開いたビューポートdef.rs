@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use blitz_render::ウィンドウ寸法;
+use blitz_render::ウインドウ寸法;
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::{Window, WindowAttributes};
@@ -53,8 +53,8 @@ impl 開いたビューポート {
         &self.ウインドウ
     }
 
-    pub(in crate::アプリのウインドウdef) fn 物理寸法(&self) -> ウィンドウ寸法 {
-        ウィンドウ寸法::new(self.ウインドウ.inner_size().width, self.ウインドウ.inner_size().height)
+    pub(in crate::アプリのウインドウdef) fn 物理寸法(&self) -> ウインドウ寸法 {
+        ウインドウ寸法::new(self.ウインドウ.inner_size().width, self.ウインドウ.inner_size().height)
     }
 
     pub(in crate::アプリのウインドウdef) fn 情報(&self) -> &egui::ViewportInfo {

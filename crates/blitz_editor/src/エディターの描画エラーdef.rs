@@ -1,4 +1,4 @@
-//! ウィンドウを開いた後の描画と、描画を終えた後の処理で起こる失敗。
+//! ウインドウを開いた後の描画と、描画を終えた後の処理で起こる失敗。
 
 use blitz_appearance::露出倍率Error;
 use blitz_chunk_editing_view::地面の表示Error;

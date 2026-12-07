@@ -9,7 +9,7 @@ use blitz_model_editing_core::{層の識別子, 残す側, 鏡像の設定};
 use crate::モデル編集の欄def::モデル編集の欄;
 use crate::二択の選択肢def::二択の選択肢;
 use crate::欄の値の変換::{try_to座標軸, try_to長さ};
-use crate::欄の確定errordef::欄の確定Error;
+use crate::欄の確定error::欄の確定Error;
 
 const 継ぎ目の選択肢: 二択の選択肢 = 二択の選択肢::new("鏡の継ぎ目", "つなぐ", "つながない");
 const 切り落としの選択肢: 二択の選択肢 = 二択の選択肢::new("鏡の面を超えた所の扱い", "切り落とす", "切り落とさない");

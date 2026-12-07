@@ -19,7 +19,7 @@ use std::io::{Read, Write};
 use std::process::{Command, Stdio};
 use std::sync::Mutex;
 
-use super::コード健康診断の実行errordef::コード健康診断の実行Error;
+use super::コード健康診断の実行error::コード健康診断の実行Error;
 use 端末への複製::{端末の流れKind, 端末への複製係};
 
 pub struct 端末とログの両方へ流す出力係 {

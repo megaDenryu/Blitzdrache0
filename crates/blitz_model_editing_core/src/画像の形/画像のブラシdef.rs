@@ -3,8 +3,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::減衰の形;
 
-use super::成分の境目listdef::{不透明度の境目, 符号化の境目};
-use super::成分の線形の値listdef::符号化した成分の線形の値;
+use super::成分の境目list::{不透明度の境目, 符号化の境目};
+use super::成分の線形の値list::符号化した成分の線形の値;
 use super::{塗る割合, 画素で数えた半径, 画素で数えた距離の二乗, 画素の色, 線形の色};
 
 /// 画像のブラシとは、画像を塗るブラシの、線形の色・画素で数えた半径・強さ・減衰の形の組のことである。層6がブラシの設定から作り、ストロークを始めるときに渡す。

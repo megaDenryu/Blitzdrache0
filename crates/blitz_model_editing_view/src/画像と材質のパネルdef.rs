@@ -27,16 +27,16 @@ mod 画像と材質のパネルの木;
 mod 画像と材質の下書きdef;
 #[path = "画像と材質のパネルdef/画像と材質の押下def.rs"]
 mod 画像と材質の押下def;
-#[path = "画像と材質のパネルdef/画像と材質の押下resultdef.rs"]
-mod 画像と材質の押下resultdef;
+#[path = "画像と材質のパネルdef/画像と材質の押下result.rs"]
+mod 画像と材質の押下result;
 #[path = "画像と材質のパネルdef/画像と材質の描画材料def.rs"]
 mod 画像と材質の描画材料def;
 #[path = "画像と材質のパネルdef/画像と材質の欄def.rs"]
 mod 画像と材質の欄def;
 #[path = "画像と材質のパネルdef/画像と材質の欄の値の変換.rs"]
 mod 画像と材質の欄の値の変換;
-#[path = "画像と材質のパネルdef/画像と材質の欄の確定errordef.rs"]
-mod 画像と材質の欄の確定errordef;
+#[path = "画像と材質のパネルdef/画像と材質の欄の確定error.rs"]
+mod 画像と材質の欄の確定error;
 #[path = "画像と材質のパネルdef/画像の欄の材料def.rs"]
 mod 画像の欄の材料def;
 #[path = "画像と材質のパネルdef/確定した値のコマンドの計算.rs"]

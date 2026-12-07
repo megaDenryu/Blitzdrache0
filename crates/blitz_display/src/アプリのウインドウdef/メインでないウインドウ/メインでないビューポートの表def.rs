@@ -18,7 +18,7 @@ mod メインでないビューポートの表tests;
 mod 開いたビューポートdef;
 
 use super::super::ui描画::UI実行のテクスチャ差分;
-use blitz_render::ウィンドウ寸法;
+use blitz_render::ウインドウ寸法;
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 use この描画で描いたものdef::この描画で描いたもの;
@@ -113,7 +113,7 @@ impl メインでないビューポートの表 {
     }
 
     /// この描画で OS のウインドウへ描いたビューポートの図形を、描く役が描いた順に、そのウインドウの今の物理寸法と合わせて手元を空にして取り出す。
-    pub(super) fn take描いた順の図形(&mut self) -> Vec<(egui::ViewportId, 入れ子の描画の図形, ウィンドウ寸法)> {
+    pub(super) fn take描いた順の図形(&mut self) -> Vec<(egui::ViewportId, 入れ子の描画の図形, ウインドウ寸法)> {
         let ビューポート = &self.ビューポート;
         let 寸法 = |識別子: &egui::ViewportId| ビューポート.get(識別子)?.開いた().map(開いたビューポート::物理寸法);
         self.描いたもの.take描いた順の図形().into_iter().filter_map(|(識別子, 図形)| Some((識別子, 図形, 寸法(&識別子)?))).collect()

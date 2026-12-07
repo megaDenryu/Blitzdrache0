@@ -8,18 +8,18 @@
 mod メッシュの要素の番号def;
 #[path = "位相つきのメッシュの形/メッシュの辺def.rs"]
 mod メッシュの辺def;
-#[path = "位相つきのメッシュの形/メッシュの辺listdef.rs"]
-mod メッシュの辺listdef;
+#[path = "位相つきのメッシュの形/メッシュの辺list.rs"]
+mod メッシュの辺list;
 #[path = "位相つきのメッシュの形/メッシュの面def.rs"]
 mod メッシュの面def;
-#[path = "位相つきのメッシュの形/メッシュの面listdef.rs"]
-mod メッシュの面listdef;
+#[path = "位相つきのメッシュの形/メッシュの面list.rs"]
+mod メッシュの面list;
 #[path = "位相つきのメッシュの形/メッシュの頂点def.rs"]
 mod メッシュの頂点def;
 #[path = "位相つきのメッシュの形/位相つきのメッシュdef.rs"]
 mod 位相つきのメッシュdef;
-#[path = "位相つきのメッシュの形/位相つきのメッシュの生成errordef.rs"]
-mod 位相つきのメッシュの生成errordef;
+#[path = "位相つきのメッシュの形/位相つきのメッシュの生成error.rs"]
+mod 位相つきのメッシュの生成error;
 #[path = "位相つきのメッシュの形/位相つきのメッシュの要素の読み替え.rs"]
 mod 位相つきのメッシュの要素の読み替え;
 #[path = "位相つきのメッシュの形/位相つきのメッシュの選択の読み取り.rs"]
@@ -32,12 +32,12 @@ mod 位相つきのメッシュの面の角の読み取り;
 mod 元の形のメッシュの組み立て器def;
 #[path = "位相つきのメッシュの形/出力の引き継ぎdef.rs"]
 mod 出力の引き継ぎdef;
-#[path = "位相つきのメッシュの形/割合を付けた番号listdef.rs"]
-mod 割合を付けた番号listdef;
-#[path = "位相つきのメッシュの形/割合を付けた番号listの生成errordef.rs"]
-mod 割合を付けた番号listの生成errordef;
-#[path = "位相つきのメッシュの形/属性mapdef.rs"]
-mod 属性mapdef;
+#[path = "位相つきのメッシュの形/割合を付けた番号list.rs"]
+mod 割合を付けた番号list;
+#[path = "位相つきのメッシュの形/割合を付けた番号listの生成error.rs"]
+mod 割合を付けた番号listの生成error;
+#[path = "位相つきのメッシュの形/属性map.rs"]
+mod 属性map;
 #[path = "位相つきのメッシュの形/属性mapのスキンウェイトとuvの読み取り.rs"]
 mod 属性mapのスキンウェイトとuvの読み取り;
 #[path = "位相つきのメッシュの形/属性mapの面の材質の読み取り.rs"]
@@ -46,8 +46,8 @@ mod 属性mapの面の材質の読み取り;
 mod 操作のメッシュの組み立て器def;
 #[path = "位相つきのメッシュの形/混ぜる割合def.rs"]
 mod 混ぜる割合def;
-#[path = "位相つきのメッシュの形/空でない番号listdef.rs"]
-mod 空でない番号listdef;
+#[path = "位相つきのメッシュの形/空でない番号list.rs"]
+mod 空でない番号list;
 #[path = "位相つきのメッシュの形/要素の引き継ぎdef.rs"]
 mod 要素の引き継ぎdef;
 #[path = "位相つきのメッシュの形/要素の引き継ぎのuv.rs"]
@@ -60,8 +60,8 @@ mod 要素の引き継ぎの材質;
 mod 辺の番号def;
 #[path = "位相つきのメッシュの形/選んだ要素の番号def.rs"]
 mod 選んだ要素の番号def;
-#[path = "位相つきのメッシュの形/選んだ面listの変換errordef.rs"]
-mod 選んだ面listの変換errordef;
+#[path = "位相つきのメッシュの形/選んだ面listの変換error.rs"]
+mod 選んだ面listの変換error;
 #[path = "位相つきのメッシュの形/選択の参照def.rs"]
 mod 選択の参照def;
 #[path = "位相つきのメッシュの形/隣接表の読み取り.rs"]
@@ -70,27 +70,27 @@ pub(crate) mod 隣接表の読み取り;
 mod 面のつながりdef;
 #[path = "位相つきのメッシュの形/面の番号def.rs"]
 mod 面の番号def;
-#[path = "位相つきのメッシュの形/面の角listdef.rs"]
-mod 面の角listdef;
+#[path = "位相つきのメッシュの形/面の角list.rs"]
+mod 面の角list;
 #[path = "位相つきのメッシュの形/面の角の番号def.rs"]
 mod 面の角の番号def;
 #[path = "位相つきのメッシュの形/面の角の確認.rs"]
 mod 面の角の確認;
 #[path = "位相つきのメッシュの形/頂点と面の組み立てdef.rs"]
 mod 頂点と面の組み立てdef;
-#[path = "位相つきのメッシュの形/頂点の位置の計算errordef.rs"]
-mod 頂点の位置の計算errordef;
+#[path = "位相つきのメッシュの形/頂点の位置の計算error.rs"]
+mod 頂点の位置の計算error;
 #[path = "位相つきのメッシュの形/頂点の番号def.rs"]
 mod 頂点の番号def;
 
-use メッシュの辺listdef::メッシュの辺List;
-use メッシュの面listdef::メッシュの面List;
+use メッシュの辺list::メッシュの辺List;
+use メッシュの面list::メッシュの面List;
 use 出力の引き継ぎdef::出力の引き継ぎ;
-use 面の角listdef::面の角List;
+use 面の角list::面の角List;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
 
 pub(crate) use 位相つきのメッシュの面の法線::try_calc角の位置listの法線;
-pub(crate) use 選んだ面listの変換errordef::選んだ面listの変換Error;
+pub(crate) use 選んだ面listの変換error::選んだ面listの変換Error;
 pub(crate) use 面のつながりdef::面のつながり;
 
 pub use メッシュの要素の番号def::メッシュの要素の番号;
@@ -98,14 +98,14 @@ pub use メッシュの辺def::メッシュの辺;
 pub use メッシュの面def::メッシュの面;
 pub use メッシュの頂点def::メッシュの頂点;
 pub use 位相つきのメッシュdef::位相つきのメッシュ;
-pub use 位相つきのメッシュの生成errordef::位相つきのメッシュの生成Error;
+pub use 位相つきのメッシュの生成error::位相つきのメッシュの生成Error;
 pub use 元の形のメッシュの組み立て器def::元の形のメッシュの組み立て器;
-pub use 割合を付けた番号listdef::割合を付けた番号List;
-pub use 割合を付けた番号listの生成errordef::割合を付けた番号Listの生成Error;
-pub use 属性mapdef::属性Map;
+pub use 割合を付けた番号list::割合を付けた番号List;
+pub use 割合を付けた番号listの生成error::割合を付けた番号Listの生成Error;
+pub use 属性map::属性Map;
 pub use 操作のメッシュの組み立て器def::操作のメッシュの組み立て器;
 pub use 混ぜる割合def::混ぜる割合;
-pub use 空でない番号listdef::空でない番号List;
+pub use 空でない番号list::空でない番号List;
 pub use 要素の引き継ぎdef::要素の引き継ぎ;
 pub use 辺の番号def::辺の番号;
 pub use 選んだ要素の番号def::選んだ要素の番号;

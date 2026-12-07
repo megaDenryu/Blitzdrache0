@@ -13,7 +13,7 @@ use super::super::モジュールパスdef::モジュールパス;
 use super::super::モジュールパスdef::囲むモジュール::行の字句位置;
 use super::super::モジュールパスdef::在るモジュールの一覧::在るモジュールSet;
 use super::super::走査したソースdef::走査したソース;
-use super::型名ごとの定義の位置mapdef::{型名ごとの定義の位置Map, 定義の行の位置};
+use super::型名ごとの定義の位置map::{型名ごとの定義の位置Map, 定義の行の位置};
 use super::{型の在り処の問い, 定義ブロックの結果};
 
 pub struct 定義の探索の材料 {

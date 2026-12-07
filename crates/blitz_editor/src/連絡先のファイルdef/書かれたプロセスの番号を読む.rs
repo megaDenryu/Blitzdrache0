@@ -3,7 +3,7 @@
 
 use super::プロセスの番号def::プロセスの番号;
 use super::プロセスの番号の欄;
-use super::書かれたプロセスの番号のreaderrordef::書かれたプロセスの番号のreadError;
+use super::書かれたプロセスの番号のreaderror::書かれたプロセスの番号のreadError;
 use super::連絡先のファイル;
 
 impl 連絡先のファイル {

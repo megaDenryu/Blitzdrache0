@@ -15,7 +15,7 @@ use super::入口の出力def::入口の出力;
 use super::報告の項目def::報告の項目;
 use super::更新されたファイルの走査::更新されたファイルの走査;
 use super::検収の入口def::検収の入口;
-use super::照合errordef::描画の出力の照合Error;
+use super::照合error::描画の出力の照合Error;
 use super::照合フォルダーdef::照合先;
 use super::走査の範囲def::走査の範囲;
 use crate::verify::コード健康診断の出力ルート;

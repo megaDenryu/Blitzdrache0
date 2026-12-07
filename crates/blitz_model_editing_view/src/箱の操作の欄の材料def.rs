@@ -9,7 +9,7 @@ use crate::シーンビューで扱う形def::{シーンビューで扱う形, �
 use crate::モデル編集の欄def::モデル編集の欄;
 use crate::箱の操作の下書きdef::箱の操作の下書き;
 use crate::箱の操作の種類def::箱の操作の種類;
-use crate::箱へ足す操作の計算errordef::箱へ足す操作の計算Error;
+use crate::箱へ足す操作の計算error::箱へ足す操作の計算Error;
 use crate::選んだ層def::選んだ層;
 
 /// 箱の操作の対象とは、同じ形から取り出した、グループを調べるためのメッシュと、その選択の要約の組のことである。

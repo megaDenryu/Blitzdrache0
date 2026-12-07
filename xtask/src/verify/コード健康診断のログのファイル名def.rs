@@ -6,7 +6,7 @@
 
 use std::process::Command;
 
-use super::コード健康診断の実行errordef::コード健康診断の実行Error;
+use super::コード健康診断の実行error::コード健康診断の実行Error;
 use blitz_log::協定世界時の時刻;
 
 const ブランチの名前の問い合わせ: &str = "--abbrev-ref";

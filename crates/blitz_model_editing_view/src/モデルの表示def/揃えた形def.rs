@@ -11,7 +11,7 @@ use blitz_editor_core::開いている編集ファイルの識別子と更新番
 use blitz_model_editing_core::位相つきのメッシュ;
 
 use super::揃えるのに成功した形def::揃えるのに成功した形;
-use super::揃え直し方kinddef::揃え直し方Kind;
+use super::揃え直し方kind::揃え直し方Kind;
 use super::面として映す形def::面として映す形;
 use crate::シーンビューで扱う形def::{シーンビューで扱う形, シーンビューで扱う形の鍵, 扱う形の見せ方の控え, 扱う形の鍵と配置};
 

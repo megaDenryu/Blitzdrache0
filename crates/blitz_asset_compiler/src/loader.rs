@@ -30,8 +30,8 @@ mod テクスチャの復号;
 mod メッシュの境界箱def;
 #[path = "loader/固定物.rs"]
 mod 固定物;
-#[path = "loader/境界箱の読み取りerrordef.rs"]
-mod 境界箱の読み取りerrordef;
+#[path = "loader/境界箱の読み取りerror.rs"]
+mod 境界箱の読み取りerror;
 #[path = "loader/材質スロット.rs"]
 mod 材質スロット;
 #[path = "loader/画像の復号.rs"]

@@ -101,4 +101,4 @@ impl ドラッグ中の仮の地形 {
     }
 }
 
-pub use crate::ブラシのドラッグの確定errordef::ブラシのドラッグの確定Error;
+pub use crate::ブラシのドラッグの確定error::ブラシのドラッグの確定Error;

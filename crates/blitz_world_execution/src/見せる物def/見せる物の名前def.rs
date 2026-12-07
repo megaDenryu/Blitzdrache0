@@ -1,6 +1,6 @@
 //! 見せる物を指す、空でない所有する名前。ゲームのDLLの中の文字列を借りない。
 
-use crate::見せる名前の生成errordef::見せる名前の生成Error;
+use crate::見せる名前の生成error::見せる名前の生成Error;
 
 /// 見せる物を指す、空でない所有する名前。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]

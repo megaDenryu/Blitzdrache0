@@ -22,8 +22,8 @@ mod 重ね描きのパイプラインdef;
 mod 重ね描きのプッシュ定数def;
 #[path = "重ね描き/重ね描きの視点ごとの資源def.rs"]
 mod 重ね描きの視点ごとの資源def;
-#[path = "重ね描き/重ね描きの頂点listdef.rs"]
-mod 重ね描きの頂点listdef;
+#[path = "重ね描き/重ね描きの頂点list.rs"]
+mod 重ね描きの頂点list;
 
 use ash::vk;
 use blitz_math::大域ワールド位置;
@@ -39,7 +39,7 @@ use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::シェーダーの組::シェーダー;
 use crate::フレーム描画入力def::重ね描きの線と面;
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 use 重ね描きのパイプラインdef::重ね描きのパイプライン;
 
 pub(crate) struct 重ね描きの資源 {

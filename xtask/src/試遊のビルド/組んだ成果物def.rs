@@ -5,7 +5,7 @@
 use blitz_file::{ファイル名, 絶対ファイルパス};
 
 use super::cargoの出力def::Cargoの出力;
-use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
+use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
 use crate::開発中のビルドのdllのファイル名::{ゲームのDLLのファイル名, 共有DLLのファイル名};
 

@@ -7,7 +7,7 @@
 use serde_json::Value;
 
 use super::コンパイラの成果物def::コンパイラの成果物;
-use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
+use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 
 pub(crate) struct Cargoの出力(String);
 

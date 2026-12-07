@@ -4,8 +4,8 @@
 
 #[path = "隣接表の読み取り/メッシュの隣接表def.rs"]
 mod メッシュの隣接表def;
-#[path = "隣接表の読み取り/番号ごとの値mapdef.rs"]
-mod 番号ごとの値mapdef;
+#[path = "隣接表の読み取り/番号ごとの値map.rs"]
+mod 番号ごとの値map;
 #[path = "隣接表の読み取り/辺に隣り合う面def.rs"]
 mod 辺に隣り合う面def;
 #[path = "隣接表の読み取り/頂点を角に持つ面def.rs"]

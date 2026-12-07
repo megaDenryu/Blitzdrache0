@@ -9,7 +9,7 @@ use ash::vk;
 
 use super::深度を読むディスクリプタdef::深度を読むセット;
 use super::重ね描きの1フレームの入力;
-use super::重ね描きの頂点listdef::{重ね描きの頂点List, 頂点1つのバイト長};
+use super::重ね描きの頂点list::{重ね描きの頂点List, 頂点1つのバイト長};
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::{GPU資源の確保係, フレームスロットごとのバッファ};
 use crate::vulkan::descriptor::宣言から作ったセットレイアウト;

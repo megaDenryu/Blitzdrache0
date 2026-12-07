@@ -12,8 +12,8 @@ mod position;
 mod projection;
 #[path = "camera/オービットの角度def.rs"]
 mod オービットの角度def;
-#[path = "camera/カメラの操作意図の生成errordef.rs"]
-mod カメラの操作意図の生成errordef;
+#[path = "camera/カメラの操作意図の生成error.rs"]
+mod カメラの操作意図の生成error;
 #[path = "camera/注視点からの距離def.rs"]
 mod 注視点からの距離def;
 #[path = "camera/表示距離.rs"]
@@ -32,21 +32,21 @@ mod 世界の境界箱def;
 mod 平行投影の光線def;
 #[path = "camera/平行投影の視野def.rs"]
 mod 平行投影の視野def;
-#[path = "camera/平行投影の視野の生成errordef.rs"]
-mod 平行投影の視野の生成errordef;
+#[path = "camera/平行投影の視野の生成error.rs"]
+mod 平行投影の視野の生成error;
 #[path = "camera/視線と画面の向きdef.rs"]
 mod 視線と画面の向きdef;
 pub use 世界の境界箱def::世界の境界箱;
 pub use 平行投影の光線def::平行投影の光線;
 pub use 平行投影の視野def::平行投影の視野;
-pub use 平行投影の視野の生成errordef::平行投影の視野の生成Error;
+pub use 平行投影の視野の生成error::平行投影の視野の生成Error;
 pub use 視線と画面の向きdef::視線と画面の向き;
 
 use blitz_math::{メートル, ラジアン, ワールド};
 
 pub use intent::カメラの操作意図;
 use オービットの角度def::オービットの角度;
-pub use カメラの操作意図の生成errordef::カメラの操作意図の生成Error;
+pub use カメラの操作意図の生成error::カメラの操作意図の生成Error;
 use 注視点からの距離def::注視点からの距離;
 pub use 注視点からの距離def::表示距離の書き換えError;
 

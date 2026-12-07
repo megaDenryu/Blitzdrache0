@@ -9,7 +9,7 @@ use std::collections::BTreeMap;
 
 use blitz_collision::shape::直方体の軸ごとの半分の長さ;
 
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::接触の空間と世界def::接触の空間と世界;
 use super::細分の予測::細分の動的剛体;
 use crate::contact::接触に参加する剛体def::接触に参加する剛体;

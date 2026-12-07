@@ -34,10 +34,10 @@ mod 世界を編集する道具def;
 mod 動物の道具def;
 #[path = "道具の層/建物の道具def.rs"]
 mod 建物の道具def;
-#[path = "道具の層/描く前の道具kinddef.rs"]
-mod 描く前の道具kinddef;
-#[path = "道具の層/登録した道具listdef.rs"]
-mod 登録した道具listdef;
+#[path = "道具の層/描く前の道具kind.rs"]
+mod 描く前の道具kind;
+#[path = "道具の層/登録した道具list.rs"]
+mod 登録した道具list;
 #[path = "道具の層/登録する道具.rs"]
 mod 登録する道具;
 #[path = "道具の層/種類で分けた編集の道具def.rs"]
@@ -76,7 +76,7 @@ mod 骨を拾って選ぶ;
 pub(super) use ギズモの線を置くときに借りるものdef::ギズモの線を置くときに借りるもの;
 pub(super) use ドラッグで仮に当てた値def::ドラッグで仮に当てた値;
 pub(super) use パネルの値の変更の依頼def::パネルの値の変更の依頼;
-pub(super) use 登録した道具listdef::登録した道具List;
+pub(super) use 登録した道具list::登録した道具List;
 pub(super) use 登録する道具::チャンク編集の道具を登録する;
 pub(super) use 視点を整えた後に借りるものdef::視点を整えた後に借りるもの;
 pub(super) use 軸ごとの取っ手def::軸ごとの取っ手;

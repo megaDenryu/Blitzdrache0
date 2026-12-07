@@ -16,8 +16,8 @@
 #[path = "押し当ての番号def.rs"]
 mod 押し当ての番号def;
 
-#[path = "ブラシのドラッグの確定errordef.rs"]
-mod ブラシのドラッグの確定errordef;
+#[path = "ブラシのドラッグの確定error.rs"]
+mod ブラシのドラッグの確定error;
 
 #[path = "格子点の番号def.rs"]
 mod 格子点の番号def;
@@ -58,8 +58,8 @@ mod 押した時点のファイルdef;
 mod 押し当てた場所def;
 #[path = "散布の位置の計算.rs"]
 pub mod 散布の位置の計算;
-#[path = "書き換えた資源kinddef.rs"]
-mod 書き換えた資源kinddef;
+#[path = "書き換えた資源kind.rs"]
+mod 書き換えた資源kind;
 #[path = "道路.rs"]
 pub mod 道路;
 #[path = "道路の形の計算.rs"]
@@ -106,7 +106,7 @@ pub use 建物::*;
 pub use 押し当てた場所def::押し当てた場所;
 pub use 押し当ての番号def::押し当ての番号;
 pub use 散布::*;
-pub use 書き換えた資源kinddef::書き換えた資源Kind;
+pub use 書き換えた資源kind::書き換えた資源Kind;
 pub use 造成::*;
 pub use 造成のストロークdef::{造成のストローク, 造成のストロークの生成Error};
 pub use 造成の押し当てdef::造成の押し当て;

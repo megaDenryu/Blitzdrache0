@@ -12,7 +12,7 @@ use super::粗マスから生成した地形def::粗マスから生成した地�
 use super::粗マスの一辺def::粗マスの一辺;
 use super::粗マスの位置def::粗マスの位置;
 use super::粗マスの分割def::粗マスの分割;
-use super::粗マスの制御点listdef::粗マスの制御点List;
+use super::粗マスの制御点list::粗マスの制御点List;
 use super::粗マスの塗りdef::粗マスの塗り;
 use super::粗マスの計算の失敗def::粗マスの計算Error;
 use crate::地表材質::地表材質の重み;

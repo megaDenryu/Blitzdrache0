@@ -9,7 +9,7 @@ use axum::extract::{Path, State};
 use blitz_editor_web_core::{Webの要求, Webの返事, 開いている編集ファイルの識別子の番号};
 
 use crate::ゲートウェイの状態def::ゲートウェイの状態;
-use crate::入口の処理errordef::入口の処理Error;
+use crate::入口の処理error::入口の処理Error;
 
 /// 入口の応答とは、入口が HTTP へ返す、返事の JSON か、答えられなかった理由のことである。
 pub(crate) type 入口の応答 = Result<Json<Webの返事>, 入口の処理Error>;

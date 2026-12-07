@@ -35,7 +35,7 @@ use crate::スキンメッシュ素材def::スキンメッシュ素材;
 use crate::フレーム構成def::フレームの処理位置;
 use crate::布素材def::布素材;
 use crate::描画対象素材def::描画対象素材;
-use crate::描画束iddef::描画対象の添字;
+use crate::描画束id::描画対象の添字;
 use crate::編集する画像def::編集する画像の識別子;
 use 動く個体の宣言def::動く個体の宣言List;
 use 基本色を編集する画像にする宣言def::基本色を編集する画像にする宣言List;

@@ -19,7 +19,7 @@ use blitz_scene_conversion::toレンダラーの頂点;
 
 use super::モデルの描画入力への変換::try_toモデルの描画入力;
 use super::モデルの表示Error;
-use super::描画束の材質listdef::描画束の材質List;
+use super::描画束の材質list::描画束の材質List;
 use super::面の距離の上限::try_calc距離の上限;
 use 足した描画束def::足した描画束;
 

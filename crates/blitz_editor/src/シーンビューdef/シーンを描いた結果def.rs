@@ -12,7 +12,7 @@ use blitz_render::視点の3Dの絵の結果;
 
 use crate::この描画のウインドウdef::{描く視点の番号, 矩形へ描くシーンビュー};
 
-pub(crate) use self::シーンを描いたresultdef::シーンを描いたResult;
+pub(crate) use self::シーンを描いたresult::シーンを描いたResult;
 use self::シーンビューの3dの絵の結果とパスの数def::シーンビューの3Dの絵の結果とパスの数;
 use self::置いた視点ごとの3dの絵の結果def::置いた視点ごとの3Dの絵の結果;
 
@@ -97,8 +97,8 @@ impl シーンを描いた報告 {
     }
 }
 
-#[path = "シーンを描いた結果def/シーンを描いたresultdef.rs"]
-mod シーンを描いたresultdef;
+#[path = "シーンを描いた結果def/シーンを描いたresult.rs"]
+mod シーンを描いたresult;
 #[path = "シーンを描いた結果def/シーンビューの3dの絵の結果とパスの数def.rs"]
 mod シーンビューの3dの絵の結果とパスの数def;
 #[path = "シーンを描いた結果def/置いた視点ごとの3dの絵の結果def.rs"]

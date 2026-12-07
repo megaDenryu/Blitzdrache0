@@ -13,7 +13,7 @@ use super::升目の格子添字def::升目の格子添字;
 use super::升目の横断の走査def::{升目の横断の続き, 升目の横断の走査};
 use super::線分が地表に最初に当たる点def::地表への最初の当たり;
 use super::線分と高さ場の当たりの結果def::線分と高さ場の当たりの結果;
-use super::線分の問い合わせerrordef::線分の問い合わせError;
+use super::線分の問い合わせerror::線分の問い合わせError;
 use super::軸ごとの升目の横断def::軸ごとの升目の横断;
 use crate::solver::線分の媒介変数;
 

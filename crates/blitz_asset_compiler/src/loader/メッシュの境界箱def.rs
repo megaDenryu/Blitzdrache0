@@ -3,7 +3,7 @@
 //! `gltf::Primitive::bounding_box`を呼ばないのは、頂点位置の属性が無いglTFと最小・最大の宣言が欠けたglTFでその関数がpanicするためである。
 //! 部品の読みは壊れた入力を読まされる側であり、壊れ方は型付きの理由で返さなければならない。
 
-use super::境界箱の読み取りerrordef::境界箱の読み取りError;
+use super::境界箱の読み取りerror::境界箱の読み取りError;
 pub(crate) struct メッシュの境界箱 {
     最小: [f32; 3],
     最大: [f32; 3],

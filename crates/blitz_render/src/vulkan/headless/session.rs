@@ -1,23 +1,23 @@
-//! ウィンドウなし実行GPU環境でGPU命令を積んでいる最中の一時コマンドバッファ。担当する局面は
+//! ウインドウなし実行GPU環境でGPU命令を積んでいる最中の一時コマンドバッファ。担当する局面は
 //! 「1本確保して積み込みを開始してから、送信してフェンスで完了を待つまで」であり、この型はその間だけ存在する。
 //!
 //! 検査だけがこの経路を使う。進行中フレームも提示も持たないため、送信ごとに待つことが許される。
 
 use ash::vk;
 
-use super::ウィンドウなし実行GPU環境;
+use super::ウインドウなし実行GPU環境;
 use crate::error::レンダラーError;
 
 /// 注意: `try_送信して完了を待つ`を呼ばずに捨てると、コマンドバッファが解放されず勘定も戻らない。
-/// 残りはウィンドウなし実行GPU環境の`破棄する`が見つけてpanicする。
+/// 残りはウインドウなし実行GPU環境の`破棄する`が見つけてpanicする。
 #[must_use]
 pub(crate) struct GPU命令を積む一時コマンドバッファ<'環境> {
-    環境: &'環境 ウィンドウなし実行GPU環境,
+    環境: &'環境 ウインドウなし実行GPU環境,
     command_buffer: vk::CommandBuffer,
 }
 
 impl<'環境> GPU命令を積む一時コマンドバッファ<'環境> {
-    pub(super) fn try_積み始める(環境: &'環境 ウィンドウなし実行GPU環境) -> Result<Self, レンダラーError> {
+    pub(super) fn try_積み始める(環境: &'環境 ウインドウなし実行GPU環境) -> Result<Self, レンダラーError> {
         let command_buffer = try_一時コマンドバッファを1本確保する(環境)?;
         let 開始情報 = vk::CommandBufferBeginInfo::default().flags(vk::CommandBufferUsageFlags::ONE_TIME_SUBMIT);
         // 安全性: command_bufferは直前に確保したもので、まだ積み込みを始めていない。
@@ -73,7 +73,7 @@ impl<'環境> GPU命令を積む一時コマンドバッファ<'環境> {
     }
 }
 
-fn try_一時コマンドバッファを1本確保する(環境: &ウィンドウなし実行GPU環境) -> Result<vk::CommandBuffer, レンダラーError> {
+fn try_一時コマンドバッファを1本確保する(環境: &ウインドウなし実行GPU環境) -> Result<vk::CommandBuffer, レンダラーError> {
     let 割当情報 = vk::CommandBufferAllocateInfo::default().command_pool(環境.command_pool).level(vk::CommandBufferLevel::PRIMARY).command_buffer_count(1);
     // 安全性: command_poolは生成済みで有効。
     let 一覧 = unsafe { 環境.device.allocate_command_buffers(&割当情報)? };

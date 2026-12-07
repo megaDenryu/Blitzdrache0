@@ -3,9 +3,9 @@
 //! 書き出せたら、変換・ソースを書く・焼くの3つの時間をログへ書く。
 //! 参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の3.2・3.3。
 
-#[path = "編集中の世界の書き出しdef/編集中の世界の書き出しerrordef.rs"]
-mod 編集中の世界の書き出しerrordef;
-pub(super) use 編集中の世界の書き出しerrordef::編集中の世界の書き出しError;
+#[path = "編集中の世界の書き出しdef/編集中の世界の書き出しerror.rs"]
+mod 編集中の世界の書き出しerror;
+pub(super) use 編集中の世界の書き出しerror::編集中の世界の書き出しError;
 
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_chunk_editing_export::{ソースルート, 世界のソースのパス, 世界のファイルの書き出しCommand};

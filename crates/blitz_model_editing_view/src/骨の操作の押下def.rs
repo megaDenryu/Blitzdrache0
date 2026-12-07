@@ -15,7 +15,7 @@ use crate::映しているファイルdef::映しているファイル;
 use crate::足す骨def::足す骨;
 use crate::選んだ骨def::選んだ骨;
 use crate::骨の操作の種類def::骨の操作の種類;
-use crate::骨の操作の計算errordef::骨の操作の計算Error;
+use crate::骨の操作の計算error::骨の操作の計算Error;
 use crate::骨の部分def::骨の部分;
 
 type 新しい値と求める操作 = ファイルを映すパネルの新しい値と求める操作<モデル編集のパネル>;

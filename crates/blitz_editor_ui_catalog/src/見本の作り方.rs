@@ -14,8 +14,8 @@ mod エディターの部品の組み合わせの見本;
 mod タブの行の見本;
 #[path = "見本の作り方/パネルを並べる見本.rs"]
 mod パネルを並べる見本;
-#[path = "見本の作り方/マスの見本resultdef.rs"]
-mod マスの見本resultdef;
+#[path = "見本の作り方/マスの見本result.rs"]
+mod マスの見本result;
 #[path = "見本の作り方/入力の見本.rs"]
 mod 入力の見本;
 #[path = "見本の作り方/分類ごとの見本の作り方def.rs"]
@@ -35,7 +35,7 @@ mod 見本の作り方def;
 #[path = "見本の作り方/部品の組み合わせが使う見本.rs"]
 mod 部品の組み合わせが使う見本;
 
-pub(crate) use マスの見本resultdef::マスの見本Result;
+pub(crate) use マスの見本result::マスの見本Result;
 pub(crate) use 見本の作り方def::見本の作り方;
 
 use crate::カタログの画面の応答def::カタログの画面の応答;

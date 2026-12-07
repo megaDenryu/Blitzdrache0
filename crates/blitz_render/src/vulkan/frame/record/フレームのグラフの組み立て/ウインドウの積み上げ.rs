@@ -14,7 +14,7 @@ use crate::vulkan::frame::{ウインドウの命令を積む材料, 描画方式
 use crate::vulkan::graph;
 use crate::クリアカラーdef::クリアカラー;
 use crate::フレーム構成def::{フレームの処理位置, フレーム構成};
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 
 /// 1つのウインドウを積むのに要る、そのフレームの値。
 pub(super) struct ウインドウの積み方<'材料> {

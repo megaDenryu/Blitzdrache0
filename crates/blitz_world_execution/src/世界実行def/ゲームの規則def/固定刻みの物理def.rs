@@ -7,7 +7,7 @@ mod 物理の結果def;
 
 pub use 物理の結果def::物理の結果;
 
-use super::物理への要求listdef::物理への要求List;
+use super::物理への要求list::物理への要求List;
 
 pub(crate) struct 固定刻みの物理 {}
 

@@ -5,8 +5,8 @@
 
 #[path = "木の形/ゲームオブジェクトの木def.rs"]
 mod ゲームオブジェクトの木def;
-#[path = "木の形/ゲームオブジェクトの木の生成errordef.rs"]
-mod ゲームオブジェクトの木の生成errordef;
+#[path = "木の形/ゲームオブジェクトの木の生成error.rs"]
+mod ゲームオブジェクトの木の生成error;
 #[path = "木の形/ワールド変換の計算.rs"]
 mod ワールド変換の計算;
 #[path = "木の形/ワールド変換を保つローカル変換の近似def.rs"]
@@ -18,7 +18,7 @@ mod 木のノードdef;
 
 pub use ゲームオブジェクトの木def::ゲームオブジェクトの木;
 pub(crate) use ゲームオブジェクトの木def::ノードの差し替え;
-pub use ゲームオブジェクトの木の生成errordef::ゲームオブジェクトの木の生成Error;
+pub use ゲームオブジェクトの木の生成error::ゲームオブジェクトの木の生成Error;
 pub use ワールド変換を保つローカル変換の近似def::ワールド変換を保つローカル変換の近似;
 pub(crate) use 先行順のノードの列からの組み立て::先行順のノード;
 pub(crate) use 木のノードdef::木のノード;

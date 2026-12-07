@@ -3,10 +3,10 @@
 //! `crate::far::設定`のように段が書かれていれば段ごと返す。段を落として型名だけにすると、同じ名前の定義が
 //! 複数あるときにどの定義のimplかを言えなくなる。段の意味を解くのは`型の経路`が行う。
 
-#[path = "実装の行/実装kinddef.rs"]
-mod 実装kinddef;
+#[path = "実装の行/実装kind.rs"]
+mod 実装kind;
 
-pub use 実装kinddef::実装Kind;
+pub use 実装kind::実装Kind;
 
 const 経路の終端文字: [char; 4] = ['<', '{', ' ', '('];
 

@@ -33,20 +33,20 @@ mod モデルの線list;
 mod モデルの線の渡し先def;
 #[path = "モデルの表示def/モデルの色.rs"]
 mod モデルの色;
-#[path = "モデルの表示def/モデルの表示errordef.rs"]
-mod モデルの表示errordef;
+#[path = "モデルの表示def/モデルの表示error.rs"]
+mod モデルの表示error;
 #[path = "モデルの表示def/モデルの辺の線の集まりdef.rs"]
 mod モデルの辺の線の集まりdef;
 #[path = "モデルの表示def/揃えた形def.rs"]
 mod 揃えた形def;
 #[path = "モデルの表示def/揃えるのに成功した形def.rs"]
 mod 揃えるのに成功した形def;
-#[path = "モデルの表示def/揃え直し方kinddef.rs"]
-mod 揃え直し方kinddef;
+#[path = "モデルの表示def/揃え直し方kind.rs"]
+mod 揃え直し方kind;
 #[path = "モデルの表示def/描画へ貸す区画の画素def.rs"]
 mod 描画へ貸す区画の画素def;
-#[path = "モデルの表示def/描画束の材質listdef.rs"]
-mod 描画束の材質listdef;
+#[path = "モデルの表示def/描画束の材質list.rs"]
+mod 描画束の材質list;
 #[path = "モデルの表示def/材質スロットの割り振りdef.rs"]
 mod 材質スロットの割り振りdef;
 #[path = "モデルの表示def/線の頂点.rs"]
@@ -57,8 +57,8 @@ mod 薄く描く形の表示def;
 mod 辺の端の番号の組;
 #[path = "モデルの表示def/辺の線list.rs"]
 mod 辺の線list;
-#[path = "モデルの表示def/送った画像mapdef.rs"]
-mod 送った画像mapdef;
+#[path = "モデルの表示def/送った画像map.rs"]
+mod 送った画像map;
 #[path = "モデルの表示def/選んだ面の内側の線list.rs"]
 mod 選んだ面の内側の線list;
 #[path = "モデルの表示def/選んだ頂点の十字の線list.rs"]
@@ -80,11 +80,11 @@ use blitz_render::重ね描きの頂点;
 
 use crate::ゲームの形のスキンの控えdef::ゲームの形のスキンの控え;
 use crate::シーンビューで扱う形def::{シーンビューで扱う形, シーンビューで扱う形の鍵};
-use crate::値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
+use crate::値で塗り分けた面の作り直しerror::値で塗り分けた面の作り直しError;
 use crate::見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
 
 pub use uvが未設定の画像付きの面の数def::UVが未設定の画像付きの面の数;
-pub use モデルの表示errordef::モデルの表示Error;
+pub use モデルの表示error::モデルの表示Error;
 pub use 薄く描く形の表示def::{描けなかった形, 薄く描く形の表示};
 
 use ウェイトの色の材料def::ウェイトの色の材料;
@@ -95,7 +95,7 @@ use モデルの線list::calcモデルの線list;
 use モデルの線の渡し先def::モデルの線の渡し先;
 use 揃えた形def::揃えた形;
 use 揃えるのに成功した形def::揃えるのに成功した形;
-use 揃え直し方kinddef::揃え直し方Kind;
+use 揃え直し方kind::揃え直し方Kind;
 use 面として映す形def::面として映す形;
 use 面の材質の控えdef::面の材質の控え;
 use 面の法線と接線def::面の法線と接線;

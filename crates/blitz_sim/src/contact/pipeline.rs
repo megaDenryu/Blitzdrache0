@@ -19,8 +19,8 @@ mod 剛体の接触の工程def;
 mod 履歴の引き継ぎ;
 #[path = "pipeline/接触の品質と時間の構成値def.rs"]
 mod 接触の品質と時間の構成値def;
-#[path = "pipeline/接触の工程errordef.rs"]
-mod 接触の工程errordef;
+#[path = "pipeline/接触の工程error.rs"]
+mod 接触の工程error;
 #[path = "pipeline/接触の空間と世界def.rs"]
 mod 接触の空間と世界def;
 #[path = "pipeline/接触の解法ソルバーdef.rs"]
@@ -66,7 +66,7 @@ mod 坂の上の二段の箱の幾何def;
 
 pub use 剛体の接触の工程def::剛体の接触の一刻みの工程;
 pub use 接触の品質と時間の構成値def::接触の品質と時間の構成値;
-pub use 接触の工程errordef::接触の工程Error;
+pub use 接触の工程error::接触の工程Error;
 pub use 接触の空間と世界def::接触の空間と世界;
 pub use 接触の解法ソルバーdef::接触の解法ソルバー;
 pub use 接触履歴の保持def::接触履歴の保持;

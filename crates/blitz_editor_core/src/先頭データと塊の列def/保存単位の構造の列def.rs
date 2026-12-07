@@ -4,7 +4,7 @@ use std::collections::{HashMap, TryReserveError};
 use std::time::SystemTime;
 
 use super::ファイル内の範囲def::ファイル内の範囲;
-use super::保存単位のreaderrordef::保存単位のreadError;
+use super::保存単位のreaderror::保存単位のreadError;
 use super::保存単位の構造def::{保存単位の構造, 保存単位の構造と塊の範囲};
 use super::塊の位置def::塊の位置;
 use super::容れ物の読み込み元def::容れ物の読み込み元;

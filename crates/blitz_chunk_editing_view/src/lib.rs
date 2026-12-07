@@ -31,14 +31,14 @@ mod シーンビューの投影def;
 mod チャンク編集のパネルdef;
 #[path = "チャンク編集のパネルが求める操作def.rs"]
 mod チャンク編集のパネルが求める操作def;
-#[path = "チャンク編集のパネルが求める操作の変換errordef.rs"]
-mod チャンク編集のパネルが求める操作の変換errordef;
+#[path = "チャンク編集のパネルが求める操作の変換error.rs"]
+mod チャンク編集のパネルが求める操作の変換error;
 #[path = "チャンク編集のパネルの変更def.rs"]
 mod チャンク編集のパネルの変更def;
 #[path = "ドラッグ中の仮の状態def.rs"]
 mod ドラッグ中の仮の状態def;
-#[path = "ブラシkinddef.rs"]
-mod ブラシkinddef;
+#[path = "ブラシkind.rs"]
+mod ブラシkind;
 #[path = "ブラシのドラッグdef.rs"]
 mod ブラシのドラッグdef;
 #[path = "ブラシの強さdef.rs"]
@@ -101,8 +101,8 @@ mod 配置情報の描き分けdef;
 mod 配置情報の欄の変更def;
 #[path = "配置情報の箱def.rs"]
 mod 配置情報の箱def;
-#[path = "配置情報の箱listdef.rs"]
-mod 配置情報の箱listdef;
+#[path = "配置情報の箱list.rs"]
+mod 配置情報の箱list;
 #[path = "配置情報の表示def.rs"]
 mod 配置情報の表示def;
 #[path = "配置情報の表示の組def.rs"]
@@ -118,10 +118,10 @@ pub use ギズモ::{ギズモで回せる回転, ギズモで変えられる大�
 pub use シーンビューの投影def::シーンビューの投影;
 pub use チャンク編集のパネルdef::{チャンク編集のパネル, 選択対象パネル};
 pub use チャンク編集のパネルが求める操作def::チャンク編集のパネルが求める操作;
-pub use チャンク編集のパネルが求める操作の変換errordef::チャンク編集のパネルが求める操作の変換Error;
+pub use チャンク編集のパネルが求める操作の変換error::チャンク編集のパネルが求める操作の変換Error;
 pub use チャンク編集のパネルの変更def::チャンク編集のパネルの変更;
 pub use ドラッグ中の仮の状態def::ドラッグ中の仮の状態;
-pub use ブラシkinddef::{シフトキーの状態, ブラシKind};
+pub use ブラシkind::{シフトキーの状態, ブラシKind};
 pub use ブラシのドラッグdef::{ブラシのドラッグ, 描く前の押し当て};
 pub use ブラシの強さdef::ブラシの強さ;
 pub use ブラシの操作の状態def::ブラシの操作の状態;
@@ -149,7 +149,7 @@ pub use 配置情報の一覧とインスペクター::*;
 pub use 配置情報の描き分けdef::{仮のtransformの物, 配置情報の描き分け};
 pub use 配置情報の欄の変更def::配置情報の欄の変更;
 pub use 配置情報の箱def::配置情報の箱;
-pub use 配置情報の箱listdef::配置情報の箱List;
+pub use 配置情報の箱list::配置情報の箱List;
 pub use 配置情報の表示def::{表示を持つ識別子, 配置情報の表示};
 pub use 配置情報の表示の組def::配置情報の表示の組;
 pub use 重ね描きの集め先def::重ね描きの集め先;

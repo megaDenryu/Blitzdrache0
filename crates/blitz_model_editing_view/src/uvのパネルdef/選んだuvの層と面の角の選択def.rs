@@ -19,7 +19,7 @@ use sengen_egui::欄の上の位置;
 
 use super::uvの選び方def::UVの選び方;
 use super::ドラッグの区間def::拾う範囲;
-use super::共有される面の角の識別子setdef::共有される面の角の識別子Set;
+use super::共有される面の角の識別子set::共有される面の角の識別子Set;
 use super::左ボタンのドラッグの途中def::左ボタンのドラッグの途中;
 use super::面の角を拾えるuvの層def::面の角を拾えるUVの層;
 use crate::選んだ層def::選んだ層;

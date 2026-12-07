@@ -6,7 +6,7 @@
 use blitz_game_catalog::{ゲームオブジェクトを指す値, 欄の名前};
 use blitz_prefab_editing_core::ゲームオブジェクトの木;
 
-use super::参照の候補listdef::参照の候補List;
+use super::参照の候補list::参照の候補List;
 use super::参照の欄の行の材料def::参照の今の値;
 use crate::プレハブの照らし合わせdef::参照の食い違い;
 

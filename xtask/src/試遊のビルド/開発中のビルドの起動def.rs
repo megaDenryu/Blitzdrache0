@@ -12,7 +12,7 @@ use blitz_file::絶対ディレクトリパス;
 use super::cargoの出力def::Cargoの出力;
 use super::ホストのターゲット名def::ホストのターゲット名;
 use super::外部の道具の呼び出しdef::外部の道具の呼び出し;
-use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
+use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 use crate::インストーラーの組み立て::{エディターの実行ファイルのクレート, パッケージ名def::パッケージ名};
 use crate::開発中のビルドだけのクレート名::ゲームのDLLのクレート名;
 

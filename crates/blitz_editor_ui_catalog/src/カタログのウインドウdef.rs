@@ -22,7 +22,7 @@ use winit::{event::WindowEvent, event_loop::ActiveEventLoop, window::WindowId};
 pub(crate) use self::アプリの側の再描画の要求def::アプリの側の再描画の要求;
 use self::描いた画面の応答def::描いた画面の応答;
 use crate::ウインドウに求める大きさdef::ウインドウに求める大きさ;
-use crate::カタログerrordef::カタログError;
+use crate::カタログerror::カタログError;
 use crate::カタログの画面def::カタログの画面;
 
 pub(crate) struct カタログのウインドウ {
@@ -37,7 +37,7 @@ impl カタログのウインドウ {
         イベントループ: &ActiveEventLoop, 最初のデザイン: 画面のデザイン, 求めた大きさ: ウインドウに求める大きさ
     ) -> Result<Self, カタログError> {
         let 表示 = crate::カタログ用の表示を作る::try_表示を作る(イベントループ, 最初のデザイン, 求めた大きさ)?;
-        let 間隔 = 前の描画から空ける間隔::from表示の周期(表示の周期::fromウィンドウのモニタ(表示.メインのウインドウ()));
+        let 間隔 = 前の描画から空ける間隔::from表示の周期(表示の周期::fromウインドウのモニタ(表示.メインのウインドウ()));
         Ok(Self {
             表示,
             uiの描画の予定: UIの描画の予定::from前の描画から空ける間隔(間隔),

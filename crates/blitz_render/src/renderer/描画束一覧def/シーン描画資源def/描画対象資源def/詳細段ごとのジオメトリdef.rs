@@ -14,7 +14,7 @@ use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::描画シーン素材def::頂点の原点からの距離の上限;
-use crate::描画束iddef::描画束の中の対象;
+use crate::描画束id::描画束の中の対象;
 use crate::詳細段のメッシュ::メッシュ素材;
 
 pub(super) enum 詳細段ごとのジオメトリ {

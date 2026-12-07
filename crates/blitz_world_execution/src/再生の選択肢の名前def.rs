@@ -1,6 +1,6 @@
 //! DLLの組み直しをまたいでも、番号のずれを起こさず選択肢を指す名前。
 
-use crate::再生の選択肢の名前の生成errordef::再生の選択肢の名前の生成Error;
+use crate::再生の選択肢の名前の生成error::再生の選択肢の名前の生成Error;
 
 /// 再生の選択肢を指す、空でない所有する名前。現行のゲームにあるかはゲーム側で確かめる。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]

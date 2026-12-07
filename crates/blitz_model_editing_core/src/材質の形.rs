@@ -4,12 +4,12 @@
 
 #[path = "材質の形/材質def.rs"]
 mod 材質def;
-#[path = "材質の形/材質mapdef.rs"]
-mod 材質mapdef;
+#[path = "材質の形/材質map.rs"]
+mod 材質map;
 #[path = "材質の形/材質の係数def.rs"]
 mod 材質の係数def;
-#[path = "材質の形/材質の係数の生成errordef.rs"]
-mod 材質の係数の生成errordef;
+#[path = "材質の形/材質の係数の生成error.rs"]
+mod 材質の係数の生成error;
 #[path = "材質の形/材質の名前def.rs"]
 mod 材質の名前def;
 #[path = "材質の形/材質の識別子def.rs"]
@@ -18,9 +18,9 @@ mod 材質の識別子def;
 mod 面の材質def;
 
 pub use 材質def::材質;
-pub use 材質mapdef::材質Map;
+pub use 材質map::材質Map;
 pub use 材質の係数def::材質の係数;
-pub use 材質の係数の生成errordef::材質の係数の生成Error;
+pub use 材質の係数の生成error::材質の係数の生成Error;
 pub use 材質の名前def::材質の名前;
 pub use 材質の識別子def::材質の識別子;
 pub use 面の材質def::面の材質;

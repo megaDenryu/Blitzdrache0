@@ -4,13 +4,13 @@
 //! 起動の指定は引数から読んだ値であり、受け手が描くたびに従う `受け手の描き方` は、この値から作る作業の状態である(書き出しなら、書き出しの段階を持つ)。
 //! 参照: `_doc/設計/カタログの書き出しと測る条件と並びの実装の設計.md` の3.1。
 
-#[path = "起動の指定def/起動の指定のparseerrordef.rs"]
-mod 起動の指定のparseerrordef;
+#[path = "起動の指定def/起動の指定のparseerror.rs"]
+mod 起動の指定のparseerror;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_file::{ルートの生成Error, 絶対ディレクトリパス};
 
-pub(crate) use self::起動の指定のparseerrordef::起動の指定のparseError;
+pub(crate) use self::起動の指定のparseerror::起動の指定のparseError;
 
 /// 書き出しを選ぶ引数。続けて出力フォルダーを1つだけ渡す。
 const 書き出しの引数: &str = "--export";

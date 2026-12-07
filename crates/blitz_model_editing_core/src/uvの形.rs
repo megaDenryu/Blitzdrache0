@@ -5,20 +5,20 @@
 
 #[path = "uvの形/uvの位置def.rs"]
 mod uvの位置def;
-#[path = "uvの形/uvの位置の生成errordef.rs"]
-mod uvの位置の生成errordef;
+#[path = "uvの形/uvの位置の生成error.rs"]
+mod uvの位置の生成error;
 #[path = "uvの形/uvの移動量def.rs"]
 mod uvの移動量def;
-#[path = "uvの形/uvの移動量の生成errordef.rs"]
-mod uvの移動量の生成errordef;
-#[path = "uvの形/面の角のuvdef.rs"]
-mod 面の角のuvdef;
-#[path = "uvの形/面の角のuvlistdef.rs"]
-mod 面の角のuvlistdef;
+#[path = "uvの形/uvの移動量の生成error.rs"]
+mod uvの移動量の生成error;
+#[path = "uvの形/面の角のuv.rs"]
+mod 面の角のuv;
+#[path = "uvの形/面の角のuvlist.rs"]
+mod 面の角のuvlist;
 
 pub use uvの位置def::UVの位置;
-pub use uvの位置の生成errordef::UVの位置の生成Error;
+pub use uvの位置の生成error::UVの位置の生成Error;
 pub use uvの移動量def::UVの移動量;
-pub use uvの移動量の生成errordef::UVの移動量の生成Error;
-pub use 面の角のuvdef::面の角のUV;
-pub use 面の角のuvlistdef::面の角のUVList;
+pub use uvの移動量の生成error::UVの移動量の生成Error;
+pub use 面の角のuv::面の角のUV;
+pub use 面の角のuvlist::面の角のUVList;

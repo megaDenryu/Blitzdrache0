@@ -4,7 +4,7 @@ use crate::asset::実行時形式::{シーン内容の読み書きError, スキ�
 use blitz_math::{クォータニオン, ローカル, 位置, 変換, 軸ごとの倍率};
 
 use super::super::bytes::読取位置;
-use crate::asset::{joint::ジョイント, static_trs::静的TRS, trsの成分の生成errordef::TRSの成分の生成Error, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性};
+use crate::asset::{joint::ジョイント, static_trs::静的TRS, trsの成分の生成error::TRSの成分の生成Error, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性};
 
 const ジョイント最小長: usize = 105;
 

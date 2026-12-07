@@ -4,16 +4,16 @@
 mod 三角形の箱の木def;
 #[path = "位置による写し直し/三角形の索引def.rs"]
 mod 三角形の索引def;
-#[path = "位置による写し直し/三角形の辺kinddef.rs"]
-mod 三角形の辺kinddef;
+#[path = "位置による写し直し/三角形の辺kind.rs"]
+mod 三角形の辺kind;
 #[path = "位置による写し直し/三角形の重心座標def.rs"]
 mod 三角形の重心座標def;
-#[path = "位置による写し直し/今の頂点の位置mapdef.rs"]
-mod 今の頂点の位置mapdef;
+#[path = "位置による写し直し/今の頂点の位置map.rs"]
+mod 今の頂点の位置map;
 #[path = "位置による写し直し/値を写し直す控えdef.rs"]
 mod 値を写し直す控えdef;
-#[path = "位置による写し直し/値を持つ三角形listdef.rs"]
-mod 値を持つ三角形listdef;
+#[path = "位置による写し直し/値を持つ三角形list.rs"]
+mod 値を持つ三角形list;
 #[path = "位置による写し直し/写し直しの三角形def.rs"]
 mod 写し直しの三角形def;
 #[path = "位置による写し直し/写し直しの元の面def.rs"]
@@ -26,8 +26,8 @@ mod 控えた値の頂点def;
 mod 最近点の候補def;
 #[path = "位置による写し直し/最近点の距離と重心座標def.rs"]
 mod 最近点の距離と重心座標def;
-#[path = "位置による写し直し/箱の分割軸kinddef.rs"]
-mod 箱の分割軸kinddef;
+#[path = "位置による写し直し/箱の分割軸kind.rs"]
+mod 箱の分割軸kind;
 #[path = "位置による写し直し/範囲の外の扱いdef.rs"]
 mod 範囲の外の扱いdef;
 #[path = "位置による写し直し/距離の2乗def.rs"]
@@ -41,10 +41,10 @@ mod 面の角の値補間def;
 
 #[path = "位置による写し直し/変位の対応def.rs"]
 mod 変位の対応def;
-#[path = "位置による写し直し/変位の対応listdef.rs"]
-mod 変位の対応listdef;
+#[path = "位置による写し直し/変位の対応list.rs"]
+mod 変位の対応list;
 pub(crate) use 値を写し直す控えdef::値を写し直す控え;
-pub(crate) use 変位の対応listdef::変位の対応List;
+pub(crate) use 変位の対応list::変位の対応List;
 pub(crate) use 控えた値の頂点def::控えた値の頂点;
 pub(crate) use 範囲の外の扱いdef::範囲の外の扱い;
 pub(crate) use 面の上で混ぜる値def::面の上で混ぜる値;

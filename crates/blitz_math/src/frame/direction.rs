@@ -7,7 +7,7 @@ use glam::Vec3;
 
 use super::rotation::クォータニオン;
 use super::space::空間;
-use super::方向の生成errordef::方向の生成Error;
+use super::方向の生成error::方向の生成Error;
 
 /// 長さが1から離れてよい幅。焼かれたf32の丸めと、書き出し器が出力した十進表記の丸めを受け入れ、
 /// 明らかに壊れた値だけを拒む。`instance/placement.rs`の回転ノルム許容差と同じ考え方で置く。

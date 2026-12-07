@@ -1,30 +1,30 @@
 //! glTF読込と画像デコードの型付きエラー。
 mod scatter;
-#[path = "error/ソースのgltfのparseerrordef.rs"]
-mod ソースのgltfのparseerrordef;
-#[path = "error/ソースのgltfのreaderrordef.rs"]
-mod ソースのgltfのreaderrordef;
-#[path = "error/ソースのgltfの値の確認errordef.rs"]
-mod ソースのgltfの値の確認errordef;
-#[path = "error/ソースのファイルのreaderrordef.rs"]
-mod ソースのファイルのreaderrordef;
+#[path = "error/ソースのgltfのparseerror.rs"]
+mod ソースのgltfのparseerror;
+#[path = "error/ソースのgltfのreaderror.rs"]
+mod ソースのgltfのreaderror;
+#[path = "error/ソースのgltfの値の確認error.rs"]
+mod ソースのgltfの値の確認error;
+#[path = "error/ソースのファイルのreaderror.rs"]
+mod ソースのファイルのreaderror;
 #[path = "error/チャンク目録.rs"]
 mod チャンク目録;
-#[path = "error/テクスチャの格納errordef.rs"]
-mod テクスチャの格納errordef;
-#[path = "error/植生の配置errordef.rs"]
-mod 植生の配置errordef;
-#[path = "error/画像の復号errordef.rs"]
-mod 画像の復号errordef;
+#[path = "error/テクスチャの格納error.rs"]
+mod テクスチャの格納error;
+#[path = "error/植生の配置error.rs"]
+mod 植生の配置error;
+#[path = "error/画像の復号error.rs"]
+mod 画像の復号error;
 pub use scatter::散布のコンパイルError;
-pub use ソースのgltfのparseerrordef::ソースのglTFのparseError;
-pub use ソースのgltfのreaderrordef::ソースのglTFのreadError;
-pub use ソースのgltfの値の確認errordef::ソースのglTFの値の確認Error;
-pub use ソースのファイルのreaderrordef::ソースのファイルのreadError;
+pub use ソースのgltfのparseerror::ソースのglTFのparseError;
+pub use ソースのgltfのreaderror::ソースのglTFのreadError;
+pub use ソースのgltfの値の確認error::ソースのglTFの値の確認Error;
+pub use ソースのファイルのreaderror::ソースのファイルのreadError;
 pub(crate) use チャンク目録::チャンク目録のコンパイルError;
-pub use テクスチャの格納errordef::テクスチャの格納のコンパイルError;
-pub use 植生の配置errordef::植生の配置のコンパイルError;
-pub use 画像の復号errordef::画像の復号Error;
+pub use テクスチャの格納error::テクスチャの格納のコンパイルError;
+pub use 植生の配置error::植生の配置のコンパイルError;
+pub use 画像の復号error::画像の復号Error;
 #[derive(Debug, thiserror::Error)]
 pub enum アセットのコンパイルError {
     #[error("アセット実行時形式への変換に失敗した: {0}")]

@@ -23,8 +23,8 @@ mod triangle;
 mod カプセルdef;
 #[path = "shape/カプセルの半径の下限.rs"]
 mod カプセルの半径の下限;
-#[path = "shape/カプセルの生成errordef.rs"]
-mod カプセルの生成errordef;
+#[path = "shape/カプセルの生成error.rs"]
+mod カプセルの生成error;
 #[path = "shape/三角形の内側.rs"]
 mod 三角形の内側;
 #[path = "shape/三角形の面の向きdef.rs"]
@@ -39,8 +39,8 @@ mod 任意姿勢の直方体の倍精度の幾何def;
 mod 任意姿勢の直方体の外接する箱;
 #[path = "shape/全方向へ広げる長さdef.rs"]
 mod 全方向へ広げる長さdef;
-#[path = "shape/全方向へ広げる長さの生成errordef.rs"]
-mod 全方向へ広げる長さの生成errordef;
+#[path = "shape/全方向へ広げる長さの生成error.rs"]
+mod 全方向へ広げる長さの生成error;
 #[path = "shape/動く任意姿勢の直方体def.rs"]
 mod 動く任意姿勢の直方体def;
 #[path = "shape/外向きに丸めて狭める.rs"]
@@ -70,8 +70,8 @@ mod 形test準備;
 mod 形の局所座標の位置def;
 #[path = "shape/形の局所座標の変位def.rs"]
 mod 形の局所座標の変位def;
-#[path = "shape/形の局所座標の生成errordef.rs"]
-mod 形の局所座標の生成errordef;
+#[path = "shape/形の局所座標の生成error.rs"]
+mod 形の局所座標の生成error;
 #[path = "shape/形の局所座標の軸def.rs"]
 mod 形の局所座標の軸def;
 #[path = "shape/形を掃引するカプセルdef.rs"]
@@ -94,20 +94,20 @@ pub use error::直方体の生成Error;
 pub use triangle::局所座標の三角形;
 pub use カプセルdef::カプセル;
 pub use カプセルの半径の下限::カプセルの半径の下限メートル;
-pub use カプセルの生成errordef::カプセルの生成Error;
+pub use カプセルの生成error::カプセルの生成Error;
 pub use 三角形の面の向きdef::三角形の面の向き;
 pub use 三角形の頂点の番号def::三角形の頂点の番号;
 pub use 任意姿勢の直方体def::任意姿勢の直方体;
 pub use 任意姿勢の直方体の倍精度の幾何def::任意姿勢の直方体の倍精度の幾何;
 pub use 全方向へ広げる長さdef::全方向へ広げる長さ;
-pub use 全方向へ広げる長さの生成errordef::全方向へ広げる長さの生成Error;
+pub use 全方向へ広げる長さの生成error::全方向へ広げる長さの生成Error;
 pub use 動く任意姿勢の直方体def::動く任意姿勢の直方体;
 pub use 大域の軸平行の直方体def::大域の軸平行の直方体;
 pub use 局所座標の軸平行の直方体def::局所座標の軸平行の直方体;
 pub use 座標の上限::形状の座標の絶対値の上限メートル;
 pub use 形の局所座標の位置def::形の局所座標の位置;
 pub use 形の局所座標の変位def::形の局所座標の変位;
-pub use 形の局所座標の生成errordef::形の局所座標の生成Error;
+pub use 形の局所座標の生成error::形の局所座標の生成Error;
 pub use 形を掃引するカプセルdef::形を掃引するカプセル;
 pub use 形を貫く線分def::形を貫く線分;
 pub use 直方体の軸ごとの半分の長さdef::直方体の軸ごとの半分の長さ;

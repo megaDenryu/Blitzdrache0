@@ -6,7 +6,7 @@ use std::fmt;
 
 use blitz_file::ファイル名;
 
-use super::ビルドの記録のparseerrordef::ビルドの記録のparseError;
+use super::ビルドの記録のparseerror::ビルドの記録のparseError;
 use super::内容の識別値def::内容の識別値;
 use super::記録されるファイルの役割def::記録されるファイルの役割Kind;
 

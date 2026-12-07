@@ -8,7 +8,7 @@ use std::sync::Arc;
 use blitz_design::{MEntity, M共有される不変Data};
 use blitz_math::{ローカル, 位置, 変位};
 
-use super::頂点の位置の計算errordef::頂点の位置の計算Error;
+use super::頂点の位置の計算error::頂点の位置の計算Error;
 use super::{メッシュの辺, メッシュの辺List, メッシュの面, メッシュの面List, メッシュの頂点, 出力の引き継ぎ, 属性Map, 要素の引き継ぎ, 辺の番号, 面の番号, 頂点の番号};
 use crate::属性::選択の属性;
 use crate::{属性の値List, 属性の鍵};

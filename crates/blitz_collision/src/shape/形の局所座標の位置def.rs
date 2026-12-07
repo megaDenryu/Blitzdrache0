@@ -11,7 +11,7 @@
 
 use super::座標の上限::形状の座標の絶対値の上限メートル;
 use super::形の局所座標の変位def::形の局所座標の変位;
-use super::形の局所座標の生成errordef::形の局所座標の生成Error;
+use super::形の局所座標の生成error::形の局所座標の生成Error;
 
 /// 複数の形が共有する1つの局所座標系での位置。成分の並びはx・y・zであり、単位はメートルである。
 #[derive(Debug, Clone, Copy, PartialEq)]

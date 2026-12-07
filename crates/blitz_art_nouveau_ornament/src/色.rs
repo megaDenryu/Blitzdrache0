@@ -14,12 +14,12 @@ mod 線形グラデーションdef;
 mod 色def;
 #[path = "色/配色点def.rs"]
 mod 配色点def;
-#[path = "色/配色点listdef.rs"]
-mod 配色点listdef;
+#[path = "色/配色点list.rs"]
+mod 配色点list;
 
 pub use 塗りの色def::塗りの色;
 pub use 放射グラデーションdef::放射グラデーション;
 pub use 線形グラデーションdef::線形グラデーション;
 pub use 色def::色;
 pub use 配色点def::配色点;
-pub use 配色点listdef::配色点List;
+pub use 配色点list::配色点List;

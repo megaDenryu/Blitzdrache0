@@ -13,10 +13,10 @@ mod 地表材質の層def;
 mod 地表材質の重みdef;
 #[path = "地表材質/層の重みdef.rs"]
 mod 層の重みdef;
-#[path = "地表材質/材質commanddef.rs"]
-mod 材質commanddef;
-#[path = "地表材質/材質のコマンドの確認errordef.rs"]
-mod 材質のコマンドの確認errordef;
+#[path = "地表材質/材質command.rs"]
+mod 材質command;
+#[path = "地表材質/材質のコマンドの確認error.rs"]
+mod 材質のコマンドの確認error;
 #[path = "地表材質/材質のストロークdef.rs"]
 mod 材質のストロークdef;
 #[path = "地表材質/材質の前の重みdef.rs"]
@@ -37,8 +37,8 @@ pub use ブラシの流量def::{ブラシの流量, ブラシの流量の生成E
 pub use 地表材質の層def::地表材質の層;
 pub use 地表材質の重みdef::{地表材質の重み, 地表材質の重みの生成Error};
 pub use 層の重みdef::{層の重み, 層の重みの生成Error};
-pub use 材質commanddef::材質Command;
-pub use 材質のコマンドの確認errordef::材質のコマンドの確認Error;
+pub use 材質command::材質Command;
+pub use 材質のコマンドの確認error::材質のコマンドの確認Error;
 pub use 材質のストロークdef::材質のストローク;
 pub use 材質の前の重みdef::材質の前の重み;
 pub use 材質の押し当てdef::材質の押し当て;

@@ -4,7 +4,7 @@
 //! 持ち越す状態の器だからである。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断13」「判断16」。
 
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::接触履歴の保持def::接触履歴の保持;
 use super::細分の配置::細分の予測の前の配置Map;
 use crate::contact::contact_batches::接触拘束の2つのバッチ;

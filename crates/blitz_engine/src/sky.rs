@@ -22,8 +22,8 @@ mod 代表天頂余弦def;
 mod 天球の幾何条件def;
 #[path = "sky/天空状態def.rs"]
 mod 天空状態def;
-#[path = "sky/天空状態の計算errordef.rs"]
-mod 天空状態の計算errordef;
+#[path = "sky/天空状態の計算error.rs"]
+mod 天空状態の計算error;
 #[path = "sky/太陽が境目を通過する向きdef.rs"]
 mod 太陽が境目を通過する向きdef;
 #[path = "sky/太陽の位置.rs"]
@@ -73,7 +73,7 @@ pub use 世界の間接照明の方式def::世界の間接照明の方式;
 pub use 代表天頂余弦def::代表天頂余弦;
 pub use 天球の幾何条件def::天球の幾何条件;
 pub use 天空状態def::天空状態;
-pub use 天空状態の計算errordef::天空状態の計算Error;
+pub use 天空状態の計算error::天空状態の計算Error;
 pub use 太陽が境目を通過する向きdef::太陽が境目を通過する向き;
 pub use 太陽光の導出係数def::太陽光の導出係数;
 pub use 太陽光強度def::太陽光強度;

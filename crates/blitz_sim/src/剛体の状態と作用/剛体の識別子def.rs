@@ -26,8 +26,8 @@ impl 剛体の識別子 {
     }
 
     /// 空間索引の識別子を剛体の識別子へ写す(判断23)。
-    pub fn try_from空間索引の識別子(索引: blitz_collision::動く形の空間索引::動く形の識別子) -> Result<Self, super::剛体の操作errordef::剛体の操作Error> {
-        let 番号 = u32::try_from(索引.番号()).map_err(|_| super::剛体の操作errordef::剛体の操作Error::剛体の数が過大)?;
+    pub fn try_from空間索引の識別子(索引: blitz_collision::動く形の空間索引::動く形の識別子) -> Result<Self, super::剛体の操作error::剛体の操作Error> {
+        let 番号 = u32::try_from(索引.番号()).map_err(|_| super::剛体の操作error::剛体の操作Error::剛体の数が過大)?;
         Ok(Self(番号))
     }
 }

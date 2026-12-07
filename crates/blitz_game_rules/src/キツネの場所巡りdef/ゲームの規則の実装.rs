@@ -5,7 +5,7 @@ use blitz_game::プレイヤーの位置と向き;
 
 use super::キツネの場所巡り;
 use super::目的地の地表への置き直し;
-use super::移動と到達判定の有無kinddef::移動と到達判定の有無Kind;
+use super::移動と到達判定の有無kind::移動と到達判定の有無Kind;
 use crate::キツネのプレイヤー::キツネのプレイヤーを刻み境界で確定する;
 use blitz_world_execution::ゲームが使う名前::刻み境界で確定したプレイヤー;
 use blitz_world_execution::ゲームが使う名前::固定刻みの番号;

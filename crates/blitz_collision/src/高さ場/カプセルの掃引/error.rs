@@ -7,7 +7,7 @@
 use thiserror::Error;
 
 use super::super::error::升目の値の生成Error;
-use super::super::高さ場の位置の生成errordef::高さ場の位置の生成Error;
+use super::super::高さ場の位置の生成error::高さ場の位置の生成Error;
 use crate::solver::無次元の媒介変数の生成Error;
 
 /// カプセルの掃引の問い合わせで破れる条件。半径が正の有限でないこと、半径が下限を下回っていること、半径が上限を越えていること、掃引で動けた割合が範囲外になること、掃引が触れる位置を作れないこと、調べる升目の値を作れないことの6つである。

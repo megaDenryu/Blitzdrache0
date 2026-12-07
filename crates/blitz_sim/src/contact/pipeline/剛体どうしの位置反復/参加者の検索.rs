@@ -3,7 +3,7 @@
 //! 工程であり、呼び出し元が中身(配列添字での探索)を知らずに呼べるためである。
 
 use super::super::細分の予測::細分の動的剛体;
-use crate::contact::pipeline::接触の工程errordef::接触の工程Error;
+use crate::contact::pipeline::接触の工程error::接触の工程Error;
 use crate::剛体の状態と作用::{剛体, 剛体の操作Error, 剛体の識別子};
 
 pub(super) fn try_台帳から引く(剛体list: &[剛体], 識別子: 剛体の識別子) -> Result<&剛体, 接触の工程Error> {

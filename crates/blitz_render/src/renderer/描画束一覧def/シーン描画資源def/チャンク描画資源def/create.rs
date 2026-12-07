@@ -8,7 +8,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::可視id列バッファ::可視ID列バッファ;
 use crate::描画対象素材def::描画対象素材;
-use crate::描画束iddef::描画束ID;
+use crate::描画束id::描画束ID;
 
 impl チャンク描画資源 {
     /// 失敗したときは生成途中のGPU資源をすべて解放してからエラーを返すため、呼び出し元は自分が保持中の束をそのまま使い続けられる。

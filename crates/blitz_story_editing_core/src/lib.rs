@@ -43,24 +43,24 @@ mod 本文def;
 mod 物語帳def;
 #[path = "物語帳のコマンドdef.rs"]
 mod 物語帳のコマンドdef;
-#[path = "物語帳のコマンドの確認errordef.rs"]
-mod 物語帳のコマンドの確認errordef;
-#[path = "物語帳の確認errordef.rs"]
-mod 物語帳の確認errordef;
+#[path = "物語帳のコマンドの確認error.rs"]
+mod 物語帳のコマンドの確認error;
+#[path = "物語帳の確認error.rs"]
+mod 物語帳の確認error;
 #[path = "物語帳の編集def.rs"]
 mod 物語帳の編集def;
 #[path = "登場人物def.rs"]
 mod 登場人物def;
-#[path = "登場人物listdef.rs"]
-mod 登場人物listdef;
+#[path = "登場人物list.rs"]
+mod 登場人物list;
 #[path = "登場人物名def.rs"]
 mod 登場人物名def;
 #[path = "登場人物識別子def.rs"]
 mod 登場人物識別子def;
 #[path = "章def.rs"]
 mod 章def;
-#[path = "章listdef.rs"]
-mod 章listdef;
+#[path = "章list.rs"]
+mod 章list;
 #[path = "章識別子def.rs"]
 mod 章識別子def;
 #[path = "表題def.rs"]
@@ -77,8 +77,8 @@ pub use 文の中の位置def::文の中の位置;
 pub use 本文def::本文;
 pub use 物語帳def::{物語帳, 物語帳の書き換え};
 pub use 物語帳のコマンドdef::物語帳Command;
-pub use 物語帳のコマンドの確認errordef::物語帳のコマンドの確認Error;
-pub use 物語帳の確認errordef::物語帳の確認Error;
+pub use 物語帳のコマンドの確認error::物語帳のコマンドの確認Error;
+pub use 物語帳の確認error::物語帳の確認Error;
 pub use 登場人物def::登場人物;
 pub use 登場人物名def::登場人物名;
 pub use 登場人物識別子def::{登場人物識別子, 登場人物識別子の生成Error};
@@ -88,5 +88,5 @@ pub use 表題def::表題;
 
 pub(crate) use 場面区切りの新しいブロックdef::場面区切りの新しいブロック;
 pub(crate) use 新しいブロック識別子def::新しいブロック識別子;
-pub(crate) use 登場人物listdef::登場人物List;
-pub(crate) use 章listdef::{章List, 章Listの書き換え};
+pub(crate) use 登場人物list::登場人物List;
+pub(crate) use 章list::{章List, 章Listの書き換え};

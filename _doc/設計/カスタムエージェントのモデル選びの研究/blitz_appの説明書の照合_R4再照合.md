@@ -33,7 +33,7 @@
 - 2-8 L232: `--indirect-probe <条件>` は値 `diffuse`・`specular-level`・`specular-face` を必ず取る(cli/遠方環境の検収条件の引数.rs:12-14)。派生表現へ解析入力を注入し、板ごとの期待と実測を並べて出す(読み戻しの検証.rs:19)
 - 2-9 L227: `--report-sky-pixel <横,縦;横,縦...>` は値を必ず取り(cli/画面の画素の引数.rs:19-28)、フレームダンプとの併用が要る(読み戻しの検証.rs:4-5)
 - 2-10 L213: 終了時の報告は reports/終了時の報告.rs:19-70 のもの(game・GPU時間・フレーム別GPU標本・パスの並び・大気のパス・メモリ・描画発行・キャスター距離・フレーム時間・個体区間・ストリーミング要約・実表示間隔)だけ。`--report-streaming` は事象のあったフレームごとに出す(reports/streaming.rs:1-12)。空の代表画素・自動露出・動きベクトル・時間再構成・クラスタ・`--indirect-probe`・`--dump-preceding-frame` は最終フレームの読み戻しで出す。`--dump-preceding-frame` は最終の1つ前を `<ベース名>_preceding` へ書き出す(読み戻しの検証.rs:27)
-- 2-11 L85-86: `EventLoop::new` と `set_control_flow` が先で、`アプリ::try_new` が後(main.rs:69-72)。ウィンドウを作る前に失敗するという結論は正しい
+- 2-11 L85-86: `EventLoop::new` と `set_control_flow` が先で、`アプリ::try_new` が後(main.rs:69-72)。ウインドウを作る前に失敗するという結論は正しい
 - 2-12 L201-205: 平面板の計画は `terrain_origin`・名前で選ばれない `terrain_*`・どの名前にも当たらないシーン名でも使われ、リポジトリのシェーダーと生成物を書き換える(smoke/世界ごとの計画.rs:5-6,28-30)。世界の種別より先に、検証計画の引数・`--streaming`・`--object-count 2`・布の引数・`--dev-ui`・`--particles` が計画を決める(smoke/execution/描画機会の動作.rs:55-79,102-112)
 - 2-13 L76-77: フレームダンプと排他なのは `--local-visibility-shape` だけ(cli/parse.rs:34)。空の代表画素・自動露出は逆にフレームダンプを要る。`--lod-crack-missing` を `--lod-crack-pair` より前に書くとエラー(起動設定への反映.rs:45-51)。フレーム組み立ての整合確認は `アプリ::try_new` の中(app/create.rs:21 → app/時間帯/wiring/起動設定からの組み立て.rs:25)
 - 2-14 L147: レイキャストでなく、注視点から理想視点へ球を掃引し、遮蔽が消えた後は復帰の速さで理想距離へ戻す(crates/blitz_game/src/遮蔽と復帰.rs:1-8)

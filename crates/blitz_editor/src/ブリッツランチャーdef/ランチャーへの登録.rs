@@ -1,5 +1,5 @@
 // フォルダーの選択と、目印の有無に応じた承認から、登録するフォルダーを返す工程。
-use super::ランチャーの操作errordef::ランチャーの操作Error;
+use super::ランチャーの操作error::ランチャーの操作Error;
 use crate::プロジェクトの目印def::{プロジェクトの目印, 目印のreadError};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::絶対ディレクトリパス;

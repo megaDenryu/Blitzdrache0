@@ -6,7 +6,7 @@
 //! にもあり、食い違えば生成器が「知らない引数である」で失敗するためである。
 //!
 //! 注意: **ここが役割の型を生の語へ戻す唯一の境界である。** プロセスの引数は文字列でしか渡せない。指定の側は最後まで
-//! 役割の型で運び、写しはこの器の中へ閉じる。値ごとの文字列は`spelling`が、積み方と値の検査は`語listdef`が持つ。
+//! 役割の型で運び、写しはこの器の中へ閉じる。値ごとの文字列は`spelling`が、積み方と値の検査は`語list`が持つ。
 
 #[path = "arguments/bake.rs"]
 mod bake;
@@ -14,8 +14,8 @@ mod bake;
 mod spelling;
 #[path = "arguments/ソースアセット.rs"]
 mod ソースアセット;
-#[path = "arguments/語listdef.rs"]
-mod 語listdef;
+#[path = "arguments/語list.rs"]
+mod 語list;
 
 use std::ffi::OsString;
 use std::process::Command;
@@ -24,7 +24,7 @@ use super::error::生成器の起動Error;
 use super::specification::生成の指定;
 use bake::{try_焼く引数を足す, 焼く材料};
 use ソースアセット::try_ソース生成の引数を足す;
-use 語listdef::語List;
+use 語list::語List;
 
 /// 注意: 値として渡す語が選択肢の文字列に見えないことがこの型の不変条件である。
 /// 構築の口は`try_from指定`だけであり、そこが検証を通す。

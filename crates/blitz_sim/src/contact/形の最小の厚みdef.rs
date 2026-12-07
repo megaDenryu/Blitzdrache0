@@ -4,7 +4,7 @@
 
 use blitz_math::メートル;
 
-use super::接触拘束の生成errordef::接触拘束の生成Error;
+use super::接触拘束の生成error::接触拘束の生成Error;
 
 /// 形が最も薄い向きに持つ厚み。正の有限のメートルである。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

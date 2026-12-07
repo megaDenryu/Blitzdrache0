@@ -1,6 +1,6 @@
 //! 控えた形と入力が同じ形かどうかで決まる変位の写し方。
 use super::シェイプキーの強さ;
-use super::入力へ写した変位listdef::入力へ写した変位List;
+use super::入力へ写した変位list::入力へ写した変位List;
 use super::強さを掛けた変位の和def::強さを掛けた変位の和;
 use crate::位相つきのメッシュ;
 use crate::位置による写し直し::変位の対応List;

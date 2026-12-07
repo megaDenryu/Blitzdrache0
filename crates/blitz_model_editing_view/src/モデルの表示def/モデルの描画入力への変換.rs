@@ -11,7 +11,7 @@ use blitz_math::{ローカル, ワールド, 位置, 変換, 大域ワールド�
 use blitz_render::描画対象の添字;
 use blitz_scene_conversion::{地表の層ごとのタイル素材, 描画入力の変換Error, 描画対象の並べ方, 束の描画入力};
 
-use super::描画束の材質listdef::描画束の材質List;
+use super::描画束の材質list::描画束の材質List;
 
 /// 描画束を載せるチャンク。
 const 描画束のチャンク: チャンク座標 = チャンク座標::new(0, 0);

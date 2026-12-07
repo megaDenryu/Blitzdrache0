@@ -9,7 +9,7 @@ use blitz_math::{try_to単精度の無次元量, クォータニオン, ラジ�
 use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, ゲームオブジェクトの名前, ゲームオブジェクトの識別子, プレハブCommand, ローカル変換, 木Command};
 
 use crate::ゲームオブジェクトの欄def::ゲームオブジェクトの欄;
-use crate::ゲームオブジェクトの欄の確定errordef::ゲームオブジェクトの欄の確定Error;
+use crate::ゲームオブジェクトの欄の確定error::ゲームオブジェクトの欄の確定Error;
 use crate::映しているプレハブdef::映しているプレハブ;
 
 impl ゲームオブジェクトの欄 {

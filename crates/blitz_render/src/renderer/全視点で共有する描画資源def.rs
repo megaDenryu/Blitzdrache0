@@ -28,7 +28,7 @@ use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち�
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原点;
 use crate::フレーム描画入力def::フレーム描画入力;
-use crate::描画束iddef::描画束の出どころID;
+use crate::描画束id::描画束の出どころID;
 
 /// レンダラーが持つ、全視点の命令を積む工程が読み、視点ごとの描画資源がそのセットレイアウトから割り当てるため視点より後に壊す資源の組。
 pub(super) struct 全視点で共有する描画資源 {

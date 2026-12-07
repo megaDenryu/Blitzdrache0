@@ -5,7 +5,7 @@ use std::process::Command;
 
 use blitz_file::{ディレクトリList, 絶対ディレクトリパス, 絶対ファイルパス};
 
-use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
+use super::インストーラーの組み立てerror::インストーラーの組み立てError;
 use super::エディターのバージョンdef::エディターのバージョン;
 use super::ビルドの出力先def::ビルドの出力先;
 use super::リポジトリルートdef::リポジトリルート;

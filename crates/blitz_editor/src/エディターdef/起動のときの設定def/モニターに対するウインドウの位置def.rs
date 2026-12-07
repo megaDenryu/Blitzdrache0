@@ -7,8 +7,8 @@
 mod winitの寸法の境界;
 #[path = "モニターに対するウインドウの位置def/メインのウインドウの計測def.rs"]
 mod メインのウインドウの計測def;
-#[path = "モニターに対するウインドウの位置def/モニターlistdef.rs"]
-mod モニターlistdef;
+#[path = "モニターに対するウインドウの位置def/モニターlist.rs"]
+mod モニターlist;
 #[path = "モニターに対するウインドウの位置def/モニターの範囲def.rs"]
 mod モニターの範囲def;
 
@@ -18,7 +18,7 @@ use winit::window::Window;
 
 use self::winitの寸法の境界::{toウインドウの位置, to物理画素の位置};
 use self::メインのウインドウの計測def::メインのウインドウの計測;
-use self::モニターlistdef::{モニターList, 左上を置くモニター};
+use self::モニターlist::{モニターList, 左上を置くモニター};
 use crate::エディターの利用者ごとの設定def::メインのウインドウの位置と大きさ;
 
 pub(super) struct モニターに対するウインドウの位置<'a> {

@@ -10,8 +10,8 @@
 mod ブロック内容素データdef;
 #[path = "保存の形def/ブロック素データdef.rs"]
 mod ブロック素データdef;
-#[path = "保存の形def/物語帳のreaderrordef.rs"]
-mod 物語帳のreaderrordef;
+#[path = "保存の形def/物語帳のreaderror.rs"]
+mod 物語帳のreaderror;
 #[path = "保存の形def/物語帳素データdef.rs"]
 mod 物語帳素データdef;
 #[path = "保存の形def/登場人物素データdef.rs"]
@@ -28,7 +28,7 @@ use 章素データdef::章素データ;
 
 use crate::物語帳;
 
-pub use 物語帳のreaderrordef::物語帳のreadError;
+pub use 物語帳のreaderror::物語帳のreadError;
 
 impl 保存できるファイル for 物語帳 {
     type 保存の内容のreadError = 物語帳のreadError;

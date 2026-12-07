@@ -5,7 +5,7 @@
 //!
 //! 注意: このクレートが依存してよいのは blitz_display・sengen_egui・egui・層3の blitz_editor_core・数学の型の blitz_math・OS 標準の画面の rfd と、設計解釈マーカーの正本 blitz_design だけであり、`xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。
 //! rfd を呼ぶのは `ファイルの選び方` だけである(判断19)。
-//! エンジン(blitz_render・blitz_engine)・見え方・地形・winit を知らないため、カメラの操作・3Dの描画・ウィンドウの出来事の受け取りは層6(エディターの実行ファイル)が持つ。
+//! エンジン(blitz_render・blitz_engine)・見え方・地形・winit を知らないため、カメラの操作・3Dの描画・ウインドウの出来事の受け取りは層6(エディターの実行ファイル)が持つ。
 //! blitz_design を足すのは、値の型へ設計解釈マーカーを付けるためであり、blitz_design はどのクレートにも依存しない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」と段階Dの手順(9)の契約の7。
 #![forbid(unsafe_code)]
@@ -34,8 +34,8 @@ mod エディターのパネルの並べ方def;
 mod エディターの操作の一覧;
 #[path = "エディターの操作の宣言def.rs"]
 mod エディターの操作の宣言def;
-#[path = "エディターの操作の宣言listdef.rs"]
-mod エディターの操作の宣言listdef;
+#[path = "エディターの操作の宣言list.rs"]
+mod エディターの操作の宣言list;
 #[path = "エディターの画面def.rs"]
 mod エディターの画面def;
 #[path = "ギズモ.rs"]
@@ -52,8 +52,8 @@ mod ゲームビュー欄の前回の状態def;
 mod ショートカットキーdef;
 #[path = "シーンビューが受け取りうる入力def.rs"]
 mod シーンビューが受け取りうる入力def;
-#[path = "シーンビューごとの描画の知らせmapdef.rs"]
-mod シーンビューごとの描画の知らせmapdef;
+#[path = "シーンビューごとの描画の知らせmap.rs"]
+mod シーンビューごとの描画の知らせmap;
 #[path = "シーンビューの中の画素の位置def.rs"]
 mod シーンビューの中の画素の位置def;
 #[path = "シーンビューの右上のボタンの操作def.rs"]
@@ -88,8 +88,8 @@ mod ファイルを映すパネルが求める操作def;
 mod ファイルを映すパネルの値def;
 #[path = "ファイルを映すパネルの名乗りdef.rs"]
 mod ファイルを映すパネルの名乗りdef;
-#[path = "ファイルを映すパネルの名乗りlistdef.rs"]
-mod ファイルを映すパネルの名乗りlistdef;
+#[path = "ファイルを映すパネルの名乗りlist.rs"]
+mod ファイルを映すパネルの名乗りlist;
 #[path = "ファイルを映すパネルの変更def.rs"]
 mod ファイルを映すパネルの変更def;
 #[path = "ファイルを映すパネルの操作def.rs"]
@@ -122,14 +122,14 @@ mod 再生の操作def;
 mod 再生の操作の表示def;
 #[path = "再生の有無def.rs"]
 mod 再生の有無def;
-#[path = "取り込む画像ファイルの読み込みresultdef.rs"]
-mod 取り込む画像ファイルの読み込みresultdef;
+#[path = "取り込む画像ファイルの読み込みresult.rs"]
+mod 取り込む画像ファイルの読み込みresult;
 #[path = "名乗りの行の文言と保存キーdef.rs"]
 mod 名乗りの行の文言と保存キーdef;
 #[path = "図の上の距離def.rs"]
 mod 図の上の距離def;
-#[path = "図の上の距離の生成errordef.rs"]
-mod 図の上の距離の生成errordef;
+#[path = "図の上の距離の生成error.rs"]
+mod 図の上の距離の生成error;
 #[path = "図の視点def.rs"]
 mod 図の視点def;
 #[path = "宛先のファイルの情報def.rs"]
@@ -138,8 +138,8 @@ mod 宛先のファイルの情報def;
 mod 履歴の操作def;
 #[path = "床の格子.rs"]
 mod 床の格子;
-#[path = "押された順の画面から求めた操作listdef.rs"]
-mod 押された順の画面から求めた操作listdef;
+#[path = "押された順の画面から求めた操作list.rs"]
+mod 押された順の画面から求めた操作list;
 #[path = "押すと決まる宛先def.rs"]
 mod 押すと決まる宛先def;
 #[path = "押せる条件def.rs"]
@@ -174,8 +174,8 @@ mod 欄の操作def;
 mod 次の履歴の項目def;
 #[path = "画像を塗る位置def.rs"]
 mod 画像を塗る位置def;
-#[path = "画像を塗る位置の置き換えerrordef.rs"]
-mod 画像を塗る位置の置き換えerrordef;
+#[path = "画像を塗る位置の置き換えerror.rs"]
+mod 画像を塗る位置の置き換えerror;
 #[path = "画像を塗る操作def.rs"]
 mod 画像を塗る操作def;
 #[path = "画面から求めた操作def.rs"]
@@ -218,8 +218,8 @@ mod 道具のパネルdef;
 mod 道具のパネルの新しい値と求める操作def;
 #[path = "道具の名乗りdef.rs"]
 mod 道具の名乗りdef;
-#[path = "道具の名乗りlistdef.rs"]
-mod 道具の名乗りlistdef;
+#[path = "道具の名乗りlist.rs"]
+mod 道具の名乗りlist;
 #[path = "道具の画面が組む部品.rs"]
 mod 道具の画面が組む部品;
 #[path = "道具の設定def.rs"]
@@ -250,7 +250,7 @@ pub use ウインドウの題名def::ウインドウの題名;
 pub use エディターのパネルの並べ方def::{エディターのパネルの並べ方, 見本が決めた見え方, 見本が置いたシーンビュー};
 pub use エディターの操作の一覧::エディターの操作の一覧;
 pub use エディターの操作の宣言def::エディターの操作の宣言;
-pub use エディターの操作の宣言listdef::エディターの操作の宣言List;
+pub use エディターの操作の宣言list::エディターの操作の宣言List;
 pub use エディターの画面def::{エディターの画面, ファイルを映すパネルの知らせ, 借りた資源で描く画面, 再生中のインスペクター, 画面の操作};
 pub use ギズモ::{ギズモの原点と取っ手の長さ, ギズモの取っ手, ギズモの図形, ギズモの操作Kind, ギズモの操作量, ギズモの操作開始状態, ギズモの線, 画素の折れ線};
 pub use クリックとみなす距離def::クリックとみなす距離;
@@ -276,7 +276,7 @@ pub use ファイルを映すパネルdef::ファイルを映すパネル;
 pub use ファイルを映すパネルが求める操作def::{ファイルを映すパネルが求める操作, 種類のコマンド};
 pub use ファイルを映すパネルの値def::ファイルを映すパネルの値;
 pub use ファイルを映すパネルの名乗りdef::ファイルを映すパネルの名乗り;
-pub use ファイルを映すパネルの名乗りlistdef::{ファイルを映すパネルの名乗りList, ファイルを映すパネルの名乗りListの生成Error};
+pub use ファイルを映すパネルの名乗りlist::{ファイルを映すパネルの名乗りList, ファイルを映すパネルの名乗りListの生成Error};
 pub use ファイルを映すパネルの変更def::ファイルを映すパネルの変更;
 pub use ファイルを映すパネルの操作def::ファイルを映すパネルの操作;
 pub use ファイルを映すパネルの新しい値と求める操作def::{パネルが求めたもの, ファイルを映すパネルの新しい値と求める操作};
@@ -293,10 +293,10 @@ pub use 倍精度の幾何def::{倍精度の位置, 倍精度の向き, 倍精�
 pub use 再生の操作def::{再生の操作, 再生の選択肢の位置};
 pub use 再生の操作の表示def::{再生の局面, 再生の操作の表示, 再生の選択肢の名前, 再生の選択肢の説明, 再生の選択肢の項目, 押せない理由の文};
 pub use 再生の有無def::再生の有無;
-pub use 取り込む画像ファイルの読み込みresultdef::取り込む画像ファイルの読み込みResult;
+pub use 取り込む画像ファイルの読み込みresult::取り込む画像ファイルの読み込みResult;
 pub use 名乗りの行の文言と保存キーdef::名乗りの行の文言と保存キー;
 pub use 図の上の距離def::図の上の距離;
-pub use 図の上の距離の生成errordef::図の上の距離の生成Error;
+pub use 図の上の距離の生成error::図の上の距離の生成Error;
 pub use 図の視点def::図の視点;
 pub use 宛先のファイルの情報def::{宛先のファイルの名前, 宛先のファイルの情報};
 pub use 履歴の操作def::履歴の操作;
@@ -321,7 +321,7 @@ pub use 欄の上に重ねたものdef::欄の上に重ねたもの;
 pub use 欄の操作def::欄の操作;
 pub use 次の履歴の項目def::{履歴の操作の名前, 次の履歴の項目};
 pub use 画像を塗る位置def::画像を塗る位置;
-pub use 画像を塗る位置の置き換えerrordef::画像を塗る位置の置き換えError;
+pub use 画像を塗る位置の置き換えerror::画像を塗る位置の置き換えError;
 pub use 画像を塗る操作def::画像を塗る操作;
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面のデザインdef::画面のデザイン;
@@ -345,7 +345,7 @@ pub use 軸の色def::軸の色;
 pub use 道具のパネルdef::道具のパネル;
 pub use 道具のパネルの新しい値と求める操作def::道具のパネルの新しい値と求める操作;
 pub use 道具の名乗りdef::{道具が働くパネル, 道具の名乗り};
-pub use 道具の名乗りlistdef::{道具の名乗りList, 道具の名乗りListの生成Error};
+pub use 道具の名乗りlist::{道具の名乗りList, 道具の名乗りListの生成Error};
 pub use 道具の画面が組む部品::{インスペクターの項目を組む, モードのボタン列を組む, 棚のカードを組む};
 pub use 道具の設定def::{
     テクスチャのブラシの半径, テクスチャのブラシの設定, テクスチャのブラシの設定の変更, ブラシの半径の範囲, ブラシの強さ, ブラシの線形の色, ブラシの設定, ブラシの設定の変更, 道具の設定, 道具の設定の変更

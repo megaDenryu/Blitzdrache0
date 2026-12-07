@@ -11,7 +11,7 @@ use super::ディレクトリ名def::ディレクトリ名;
 use super::ファイル名def::ファイル名;
 use super::ファイル名の雛形def::ファイル名の雛形;
 use super::基準の下の成分;
-use super::相対パスの計算errordef::相対パスの計算Error;
+use super::相対パスの計算error::相対パスの計算Error;
 use super::相対ファイルパスdef::相対ファイルパス;
 use super::相対ファイルパスの雛形def::相対ファイルパスの雛形;
 use super::絶対ディレクトリパスdef::絶対ディレクトリパス;

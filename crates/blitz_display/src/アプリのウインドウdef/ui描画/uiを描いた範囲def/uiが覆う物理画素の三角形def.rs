@@ -1,7 +1,7 @@
 //! メッシュの三角形を物理座標で持ち、問い合わせた画素だけを切り抜きの内側で調べる。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_render::{ウィンドウ寸法, 提示画像の中の物理画素の位置};
+use blitz_render::{ウインドウ寸法, 提示画像の中の物理画素の位置};
 use egui::{Pos2, Rect, pos2};
 
 use super::{UIが覆う物理画素の矩形, 論理座標の矩形, 論理画素あたりの物理画素数};
@@ -18,12 +18,12 @@ impl M不変Data for UIが覆う物理画素の三角形 {}
 impl MValueObject for UIが覆う物理画素の三角形 {}
 
 impl UIが覆う物理画素の三角形 {
-    pub(super) fn from論理座標の頂点(頂点: [Pos2; 3], 切り抜き: Rect, 倍率: 論理画素あたりの物理画素数, ウィンドウ: ウィンドウ寸法) -> Option<Self> {
+    pub(super) fn from論理座標の頂点(頂点: [Pos2; 3], 切り抜き: Rect, 倍率: 論理画素あたりの物理画素数, ウインドウ: ウインドウ寸法) -> Option<Self> {
         let 外接矩形 = Rect::from_points(&頂点).intersect(切り抜き);
         if !外接矩形.is_positive() {
             return None;
         }
-        let 候補の画素 = 論理座標の矩形::try_from_eguiの矩形(外接矩形).ok()?.calcウィンドウの中のuiが覆う矩形(倍率, ウィンドウ)?;
+        let 候補の画素 = 論理座標の矩形::try_from_eguiの矩形(外接矩形).ok()?.calcウインドウの中のuiが覆う矩形(倍率, ウインドウ)?;
         let 物理座標 = |点: Pos2| pos2(点.x * 倍率.eguiへ渡す値(), 点.y * 倍率.eguiへ渡す値());
         let mut 頂点 = 頂点.map(物理座標);
         if !頂点.iter().all(|点| 点.x.is_finite() && 点.y.is_finite()) {

@@ -9,7 +9,7 @@ mod 箱のノードdef;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 位置};
 
-use super::値を持つ三角形listdef::{UVの三角形List, 三角形の通し番号, 値を持つ三角形List};
+use super::値を持つ三角形list::{UVの三角形List, 三角形の通し番号, 値を持つ三角形List};
 use super::座標軸に沿った箱def::座標軸に沿った箱;
 use super::最近点の候補def::最近点の候補;
 use super::距離の2乗def::距離の2乗;

@@ -5,7 +5,7 @@
 
 use blitz_model_editing_core::層の状態;
 
-use crate::当て先の直し方kinddef::当て先の直し方Kind;
+use crate::当て先の直し方kind::当て先の直し方Kind;
 
 /// UV の層の行の名前の後ろへ添える、UV が未設定の面の角の数の表記。数が 0 なら無い。
 pub(crate) fn 未設定の面の角の数の表記(数: usize) -> Option<String> {

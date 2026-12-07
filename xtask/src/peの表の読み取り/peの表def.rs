@@ -5,7 +5,7 @@
 use blitz_file::絶対ファイルパス;
 
 use super::peのイメージdef::PEのイメージ;
-use super::peの表のparseerrordef::PEの表のparseError;
+use super::peの表のparseerror::PEの表のparseError;
 use super::公開表の要約def::公開表の要約;
 use super::取り込みの表def::PEの取り込みの表;
 

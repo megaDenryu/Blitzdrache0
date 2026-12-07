@@ -3,7 +3,7 @@
 use blitz_chunk_editing_core::ファイルの中の編集中のチャンク;
 use blitz_chunk_editing_view::{チャンク編集のパネル, 動かしている建物, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
 
-use super::描く前の道具kinddef::描く前の道具Kind;
+use super::描く前の道具kind::描く前の道具Kind;
 use super::編集の道具def::編集の道具;
 use super::{描く前に借りるもの, 道具が借りるもの, 道具の操作Result};
 

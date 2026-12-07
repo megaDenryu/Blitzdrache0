@@ -7,10 +7,10 @@
 //! このモジュールは feature `重ね描き` を有効にした構成にだけあり、ゲームの実行ファイルには入らない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断20: エディター用の表示は、照明も露出も受けない重ね描きの層で描く」
 
-#[path = "重ね描きの共有の資源def/残る線の集まりmapdef.rs"]
-mod 残る線の集まりmapdef;
+#[path = "重ね描きの共有の資源def/残る線の集まりmap.rs"]
+mod 残る線の集まりmap;
 
-use 残る線の集まりmapdef::残る線の集まりMap;
+use 残る線の集まりmap::残る線の集まりMap;
 
 use crate::error::{レンダラーError, 重ね描きError};
 use crate::vulkan::allocator::GPU資源の確保係;
@@ -19,9 +19,9 @@ use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::重ね描き::{残る線の集まり, 重ね描きの1フレームの入力, 重ね描きの視点ごとの資源, 重ね描きの資源, 重ね描き描画入力};
 use crate::フレーム描画入力def::{重ね描きの線と面, 重ね描きの頂点};
-use crate::描画束iddef::描画束の出どころID;
+use crate::描画束id::描画束の出どころID;
 use crate::残る線の集まりの番号;
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 
 pub(in crate::renderer) struct 重ね描きの共有の資源 {
     パイプラインとレイアウト: 重ね描きの資源, // 線と三角形のパイプラインと、全視点の深度を読むセットのレイアウト

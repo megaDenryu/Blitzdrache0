@@ -9,7 +9,7 @@ use super::gradient::倍精度の1行の2つの符号付き勾配;
 use super::jacobi::倍精度の対称な連立方程式の固有分解;
 use super::manifold_system::倍精度の接触点集合の連立方程式;
 use super::solution::倍精度の接触点集合の同時解;
-use super::倍精度の抜き出した行listdef::倍精度の抜き出した行List;
+use super::倍精度の抜き出した行list::倍精度の抜き出した行List;
 use super::倍精度の連立方程式の有効集合def::倍精度の連立方程式の有効集合;
 use super::擬似逆行列::倍精度の擬似逆行列で解いた増分と捨てた右辺;
 

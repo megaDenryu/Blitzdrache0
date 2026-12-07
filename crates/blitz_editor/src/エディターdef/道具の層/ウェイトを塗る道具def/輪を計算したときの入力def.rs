@@ -7,7 +7,7 @@ use blitz_editor_view::{シーンビューの番号, 視線の光線};
 use blitz_model_editing_view::シーンビューで扱う形;
 
 use super::super::道具が読むもの;
-use super::ブラシの光線の範囲kinddef::ブラシの光線の範囲Kind;
+use super::ブラシの光線の範囲kind::ブラシの光線の範囲Kind;
 
 /// 輪を計算したときの入力とは、輪を計算したときの、カーソルを通る光線(決まらなければ無い)と、ブラシの半径と、マウスの操作の宛先のシーンビュー(無いこともある)の組のことである。
 #[derive(Clone, PartialEq)]

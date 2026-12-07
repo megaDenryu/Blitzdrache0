@@ -11,7 +11,7 @@ use blitz_design::{MValueObject, M不変Data, M共有される不変Data};
 
 use super::区域の形::区域;
 use super::図式::地点と経路の図式::{Graph, 地点Id, 経路Id};
-use super::地図の生成errordef::地図の生成Error;
+use super::地図の生成error::地図の生成Error;
 use super::地図の確認::未検証の地図;
 use super::封鎖できる経路::封鎖できる経路の識別子;
 use super::積み荷::経路の積み荷;

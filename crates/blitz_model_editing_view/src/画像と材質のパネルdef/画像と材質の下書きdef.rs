@@ -8,7 +8,7 @@ use blitz_model_editing_core::{画像の寸法, 画像の寸法の生成Error, �
 
 use super::画像と材質の欄def::画像と材質の欄;
 use super::画像と材質の欄の値の変換::{try_to文字列, try_to番号};
-use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
+use super::画像と材質の欄の確定error::画像と材質の欄の確定Error;
 use super::色の成分def::色の成分;
 
 /// 空の画像の初期の一辺の画素数。

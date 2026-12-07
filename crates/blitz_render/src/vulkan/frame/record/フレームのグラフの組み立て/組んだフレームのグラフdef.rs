@@ -3,7 +3,7 @@
 use crate::vulkan::frame::記録の実績;
 use crate::vulkan::graph;
 use crate::vulkan::パス別gpu計測::積んだパスのクエリ;
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 
 /// 組んだフレームのグラフ。パスの列と、そのフレームで積んだ大気のベイク済み画像生成パスの本数と、視点ごとの3Dのパスの本数を持つ。読み戻すフレームでは読み戻しのコピーのパスまで積み終えている。
 /// 本数を返すのは、生成の更新判定が意図どおりに働いているかを実測で見る計器のためである(参照: `crates/blitz_render/src/renderer/描画の計測def/生成パス数の集計/atmosphere.rs`)。

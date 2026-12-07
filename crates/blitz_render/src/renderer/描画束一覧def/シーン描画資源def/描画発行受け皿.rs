@@ -31,7 +31,7 @@ use crate::vulkan::descriptor::シーンセットレイアウト;
 use crate::vulkan::frame::{シャドウ描画入力, ジオメトリ入力, 点光源の影の描画発行};
 use crate::vulkan::sync::描画完了を待ち終えたスロット;
 use crate::vulkan::点光源の影の描画計画::点光源の影の描画計画;
-use crate::描画束iddef::{描画対象の添字, 描画束の中の対象};
+use crate::描画束id::{描画対象の添字, 描画束の中の対象};
 
 pub(in crate::renderer) use readout::束の外の束縛;
 pub(in crate::renderer) use sort::シーン発行の一覧を整列する;

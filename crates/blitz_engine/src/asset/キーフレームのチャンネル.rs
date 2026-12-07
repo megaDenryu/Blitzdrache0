@@ -2,7 +2,7 @@
 
 use blitz_math::秒;
 
-use super::キーフレームのチャンネルの生成errordef::チャンネルの生成Error;
+use super::キーフレームのチャンネルの生成error::チャンネルの生成Error;
 use super::補間方式::補間Kind;
 
 /// `時刻列`と`値列`は同じ長さで、`時刻列`は有限の時刻の狭義の昇順(glTFのサンプラー入力の規約)。

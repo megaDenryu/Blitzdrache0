@@ -15,7 +15,7 @@ use super::super::升目の格子添字def::升目の格子添字;
 use super::super::升目の隅def::升目の隅;
 use super::super::地表の単位向きdef::地表の単位向き;
 use super::super::高さ場の中の変位def::高さ場の中の変位;
-use super::super::高さ場の位置の生成errordef::高さ場の位置の生成Error;
+use super::super::高さ場の位置の生成error::高さ場の位置の生成Error;
 use super::super::高さ場の格子原点からの位置def::高さ場の格子原点からの位置;
 use super::error::カプセルの掃引の問い合わせError;
 use crate::solver::{掃引が触れうる平面, 掃引が触れうる線分};

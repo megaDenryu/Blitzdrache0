@@ -6,21 +6,21 @@
 mod ゲームのコンポーネントdef;
 #[path = "コンポーネントの形/コンポーネントdef.rs"]
 mod コンポーネントdef;
-#[path = "コンポーネントの形/コンポーネントkinddef.rs"]
-mod コンポーネントkinddef;
-#[path = "コンポーネントの形/コンポーネントlistdef.rs"]
-mod コンポーネントlistdef;
+#[path = "コンポーネントの形/コンポーネントkind.rs"]
+mod コンポーネントkind;
+#[path = "コンポーネントの形/コンポーネントlist.rs"]
+mod コンポーネントlist;
 #[path = "コンポーネントの形/値を置き換える欄def.rs"]
 mod 値を置き換える欄def;
 #[path = "コンポーネントの形/形のコンポーネントdef.rs"]
 mod 形のコンポーネントdef;
-#[path = "コンポーネントの形/欄の値の置き換えerrordef.rs"]
-mod 欄の値の置き換えerrordef;
+#[path = "コンポーネントの形/欄の値の置き換えerror.rs"]
+mod 欄の値の置き換えerror;
 
 pub use ゲームのコンポーネントdef::ゲームのコンポーネント;
 pub use コンポーネントdef::コンポーネント;
-pub use コンポーネントkinddef::コンポーネントKind;
-pub use コンポーネントlistdef::{コンポーネントList, コンポーネントListの生成Error};
+pub use コンポーネントkind::コンポーネントKind;
+pub use コンポーネントlist::{コンポーネントList, コンポーネントListの生成Error};
 pub use 値を置き換える欄def::値を置き換える欄;
 pub use 形のコンポーネントdef::形のコンポーネント;
-pub(crate) use 欄の値の置き換えerrordef::欄の値の置き換えError;
+pub(crate) use 欄の値の置き換えerror::欄の値の置き換えError;

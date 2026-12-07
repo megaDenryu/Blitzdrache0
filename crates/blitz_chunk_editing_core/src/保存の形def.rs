@@ -11,34 +11,34 @@
 mod チャンクごとの区画の順序def;
 #[path = "保存の形def/チャンクの区画の読み進めdef.rs"]
 mod チャンクの区画の読み進めdef;
-#[path = "保存の形def/世界のファイルのreaderrordef.rs"]
-mod 世界のファイルのreaderrordef;
+#[path = "保存の形def/世界のファイルのreaderror.rs"]
+mod 世界のファイルのreaderror;
 #[path = "保存の形def/保存の内容の読み進めdef.rs"]
 mod 保存の内容の読み進めdef;
 #[path = "保存の形def/保存の形の読み取りdef.rs"]
 mod 保存の形の読み取りdef;
-#[path = "保存の形def/動物の区画のreaderrordef.rs"]
-mod 動物の区画のreaderrordef;
+#[path = "保存の形def/動物の区画のreaderror.rs"]
+mod 動物の区画のreaderror;
 #[path = "保存の形def/動物の区画の内容def.rs"]
 mod 動物の区画の内容def;
-#[path = "保存の形def/区画kinddef.rs"]
-mod 区画kinddef;
+#[path = "保存の形def/区画kind.rs"]
+mod 区画kind;
 #[path = "保存の形def/区画の内容def.rs"]
 mod 区画の内容def;
 #[path = "保存の形def/区画の内容の読み書きするバージョンdef.rs"]
 mod 区画の内容の読み書きするバージョンdef;
 #[path = "保存の形def/区画の外枠def.rs"]
 mod 区画の外枠def;
-#[path = "保存の形def/建物の区画のreaderrordef.rs"]
-mod 建物の区画のreaderrordef;
+#[path = "保存の形def/建物の区画のreaderror.rs"]
+mod 建物の区画のreaderror;
 #[path = "保存の形def/建物の区画の内容def.rs"]
 mod 建物の区画の内容def;
 #[path = "保存の形def/散布の区画の内容def.rs"]
 mod 散布の区画の内容def;
 #[path = "保存の形def/泥の被覆の区画の内容def.rs"]
 mod 泥の被覆の区画の内容def;
-#[path = "保存の形def/見下ろし図の下書きの区画のreaderrordef.rs"]
-mod 見下ろし図の下書きの区画のreaderrordef;
+#[path = "保存の形def/見下ろし図の下書きの区画のreaderror.rs"]
+mod 見下ろし図の下書きの区画のreaderror;
 #[path = "保存の形def/見下ろし図の下書きの区画の内容def.rs"]
 mod 見下ろし図の下書きの区画の内容def;
 #[path = "保存の形def/見出しの読み書きするバージョンdef.rs"]
@@ -53,15 +53,15 @@ mod 読んだ区画の集まりdef;
 mod 道路の区画の内容def;
 
 use crate::{世界のファイル, 世界の区画割り};
-use 区画kinddef::区画Kind;
+use 区画kind::区画Kind;
 use 区画の内容def::区画の内容;
 use 見出しの読み書きするバージョンdef::見出しへ書くバージョン;
 
-pub use 世界のファイルのreaderrordef::世界のファイルのreadError;
+pub use 世界のファイルのreaderror::世界のファイルのreadError;
 pub(crate) use 保存の形の読み取りdef::保存の形の読み取り;
-pub use 動物の区画のreaderrordef::動物の区画のreadError;
-pub use 建物の区画のreaderrordef::建物の区画のreadError;
-pub use 見下ろし図の下書きの区画のreaderrordef::見下ろし図の下書きの区画のreadError;
+pub use 動物の区画のreaderror::動物の区画のreadError;
+pub use 建物の区画のreaderror::建物の区画のreadError;
+pub use 見下ろし図の下書きの区画のreaderror::見下ろし図の下書きの区画のreadError;
 
 /// 世界のファイルの、点を除いた拡張子。
 pub(crate) const 世界のファイルの点を除いた拡張子: &str = "blitzchunk";

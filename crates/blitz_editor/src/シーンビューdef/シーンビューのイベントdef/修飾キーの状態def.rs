@@ -22,7 +22,7 @@ impl 修飾キーの状態 {
     }
 
     /// winit が修飾キーの変化の出来事で知らせた状態から作る。
-    pub(crate) fn fromウィンドウの修飾キー(押している: ModifiersState) -> Self {
+    pub(crate) fn fromウインドウの修飾キー(押している: ModifiersState) -> Self {
         Self { 押している }
     }
 

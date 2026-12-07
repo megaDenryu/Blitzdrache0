@@ -2,7 +2,7 @@
 //! 拘束反復・速度再構成・速度段階を解く。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断9」「判断12」「判断13」「判断14」「判断17」。
 
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::細分の予測::細分の動的剛体;
 use super::解法の計器::解法の計器;
 use crate::contact::contact_batches::接触拘束の2つのバッチ;

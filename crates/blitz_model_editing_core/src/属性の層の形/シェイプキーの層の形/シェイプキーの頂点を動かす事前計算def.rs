@@ -9,7 +9,7 @@ use std::sync::Arc;
 use blitz_design::{MEntity, M不変Data};
 use blitz_math::{ローカル, 変位};
 
-use super::入力へ写した変位listdef::入力へ写した変位List;
+use super::入力へ写した変位list::入力へ写した変位List;
 use super::強さを掛けた変位の和def::強さを掛けた変位の和;
 use super::当て先の集計def::当て先の集計;
 use super::{シェイプキー, シェイプキーの層};

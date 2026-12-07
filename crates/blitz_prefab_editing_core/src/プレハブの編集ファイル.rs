@@ -1,12 +1,12 @@
 //! プレハブの編集ファイル: 層3の枠が扱う編集ファイルのプレハブと、そのコマンド・確認を通った書き換え・コマンドを断る理由・画面が読む「映している形」と、層3の `編集できるファイル` と `ファイルの種類` の実装。
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断1〜判断7、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md`。
 
-#[path = "プレハブの編集ファイル/プレハブcommanddef.rs"]
-mod プレハブcommanddef;
+#[path = "プレハブの編集ファイル/プレハブcommand.rs"]
+mod プレハブcommand;
 #[path = "プレハブの編集ファイル/プレハブdef.rs"]
 mod プレハブdef;
-#[path = "プレハブの編集ファイル/プレハブのコマンドの確認errordef.rs"]
-mod プレハブのコマンドの確認errordef;
+#[path = "プレハブの編集ファイル/プレハブのコマンドの確認error.rs"]
+mod プレハブのコマンドの確認error;
 #[path = "プレハブの編集ファイル/プレハブの書き換えdef.rs"]
 mod プレハブの書き換えdef;
 #[path = "プレハブの編集ファイル/プレハブの種類def.rs"]
@@ -18,9 +18,9 @@ mod モデルの骨格の更新番号def;
 #[path = "プレハブの編集ファイル/映している形def.rs"]
 mod 映している形def;
 
-pub use プレハブcommanddef::プレハブCommand;
+pub use プレハブcommand::プレハブCommand;
 pub use プレハブdef::プレハブ;
-pub use プレハブのコマンドの確認errordef::プレハブのコマンドの確認Error;
+pub use プレハブのコマンドの確認error::プレハブのコマンドの確認Error;
 pub use プレハブの書き換えdef::プレハブの書き換え;
 pub(crate) use プレハブの書き換えdef::{プレハブの書き換えの中身, 骨格の変化};
 pub use プレハブの種類def::プレハブの種類;

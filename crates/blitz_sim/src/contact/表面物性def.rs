@@ -5,7 +5,7 @@
 
 use super::反発係数def::反発係数;
 use super::接触物性def::接触物性;
-use super::接触物性の生成errordef::接触物性の生成Error;
+use super::接触物性の生成error::接触物性の生成Error;
 use super::摩擦係数def::摩擦係数;
 
 /// 1つの表面が持つ摩擦と反発の3つの係数。生成が 0 ≤ μ_d ≤ μ_s と 0 ≤ e ≤ 1 を検査する。

@@ -4,7 +4,7 @@ use super::{チャンク台帳, チャンク台帳の項目};
 use crate::チャンク座標;
 
 use crate::streaming::{
-    チャンク台帳の更新errordef::チャンク台帳の更新Error,
+    チャンク台帳の更新error::チャンク台帳の更新Error,
     チャンク状態def::チャンク状態,
     チャンク集合差分def::{GPU転送完了結果, 準備完了結果},
 };

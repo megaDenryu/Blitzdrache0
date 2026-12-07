@@ -6,7 +6,7 @@ use blitz_collision::shape::任意姿勢の直方体;
 use blitz_collision::接触点集合::二つの直方体の重なりの接触点集合;
 
 use super::接触の品質と時間の構成値def::接触の品質と時間の構成値;
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::接触の空間と世界def::接触の空間と世界;
 use super::細分の配置::接触点集合を作る配置;
 use crate::contact::batch_builder::接触拘束のバッチの組み立て;

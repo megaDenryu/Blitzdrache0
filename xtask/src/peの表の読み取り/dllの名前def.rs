@@ -4,7 +4,7 @@
 
 use std::fmt;
 
-use super::dllの名前の生成errordef::DLLの名前の生成Error;
+use super::dllの名前の生成error::DLLの名前の生成Error;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DLLの名前(String);

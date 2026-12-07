@@ -6,7 +6,7 @@ use std::process::Output;
 
 use blitz_file::絶対ファイルパス;
 
-use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
+use super::インストーラーの組み立てerror::インストーラーの組み立てError;
 use super::エディターの実行ファイルのクレートdef::エディターの実行ファイルのクレート;
 use super::ビルドの出力先def::ビルドの出力先;
 use super::リポジトリルートdef::リポジトリルート;

@@ -4,7 +4,7 @@
 
 use blitz_prefab_editing_core::{ゲームの値の編集, ゲームオブジェクト, ゲームオブジェクトの識別子, 木Command};
 
-use super::super::super::ゲームの値の操作の計算errordef::ゲームの値の操作の計算Error;
+use super::super::super::ゲームの値の操作の計算error::ゲームの値の操作の計算Error;
 use super::super::super::使われていない値の計算::calc使われていない値list;
 use super::ゲームの値の操作;
 use super::押した時点の対象def::押した時点の対象;

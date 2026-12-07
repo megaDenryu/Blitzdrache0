@@ -9,7 +9,7 @@ use super::super::メッシュ要素のバイト長::{インデックス長, 頂
 use super::{メッシュのスキン頂点の読み取り, メッシュプリミティブの読み取り};
 use crate::asset::メッシュデータdef::メッシュデータ;
 use crate::asset::メッシュ頂点属性def::メッシュ頂点属性;
-use crate::asset::メッシュ頂点属性の生成errordef::メッシュ頂点属性の生成Error;
+use crate::asset::メッシュ頂点属性の生成error::メッシュ頂点属性の生成Error;
 use crate::asset::頂点の接線def::頂点の接線;
 
 /// 版1から版3のメッシュを読み、単一プリミティブのメッシュへ変換する。

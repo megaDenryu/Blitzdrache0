@@ -7,7 +7,7 @@ use blitz_math::{キログラム, キログラム平方メートル, クォー�
 use super::主慣性def::主慣性;
 use super::主慣性と主軸def::主慣性と主軸;
 use super::質量特性def::質量特性;
-use super::質量特性の生成errordef::質量特性の生成Error;
+use super::質量特性の生成error::質量特性の生成Error;
 
 impl 質量特性 {
     /// 一辺の長さが(横, 縦, 奥)の一様な箱。J_x = m(縦² + 奥²) ÷ 12 の形である。

@@ -9,7 +9,7 @@ use blitz_editor_view::{
 use sengen_egui::{ノード, 大きさを決めた領域, 画素の組, 縦横の論理画素};
 
 use super::タブの行の見本::タブの行を組む;
-use super::マスの見本resultdef::マスの見本Result;
+use super::マスの見本result::マスの見本Result;
 use super::部品の組み合わせが使う見本::{
     インスペクターの欄を組む, カタログの応答へ変換する, 指定した大きさの単色の下地を組む, 絵の上に重ねた部品のシーンビューの番号, 絵の上に重ねた部品を組む, 見本の画面の操作
 };

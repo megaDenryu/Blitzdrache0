@@ -23,7 +23,7 @@ pub use ウインドウの描画先の番号def::ウインドウの描画先の�
 pub use 借りたウインドウの描画先の表def::借りたウインドウの描画先の表;
 
 use super::ウインドウの描画先def::ウインドウの描画先;
-use super::視点ごとの描画資源の表def::番号で指す位置listdef::{古い番号, 番号で指す位置List};
+use super::視点ごとの描画資源の表def::番号で指す位置list::{古い番号, 番号で指す位置List};
 use super::視点ごとの描画資源の表def::破棄待ちの列;
 use crate::error::{ウインドウの描画先Error, レンダラーError};
 use crate::extent::非ゼロ寸法;

@@ -12,7 +12,7 @@ use winit::event_loop::ActiveEventLoop;
 use winit::window::{Window, WindowId};
 
 use blitz_render::{
-    ウィンドウ寸法, ウインドウの描画先の番号, シーンの描画寸法, レンダラー, 完全な描き方, 平行投影を受け取らない完全な描き方, 視点ごとの描画資源の作り方, 視点ごとの描画資源の番号
+    ウインドウの描画先の番号, ウインドウ寸法, シーンの描画寸法, レンダラー, 完全な描き方, 平行投影を受け取らない完全な描き方, 視点ごとの描画資源の作り方, 視点ごとの描画資源の番号
 };
 
 use crate::error::起動Error;
@@ -21,7 +21,7 @@ use crate::smoke::二つのウインドウの計画::二つのウインドウの
 
 /// 2つ目のOSのウインドウと、レンダラーが持つその描画先の番号。
 struct 二つ目のウインドウ {
-    ウィンドウ: Arc<Window>,
+    ウインドウ: Arc<Window>,
     描画先: ウインドウの描画先の番号,
 }
 
@@ -59,13 +59,13 @@ impl 検証の追加の描画先 {
     }
 
     /// 2つ目のOSのウインドウを開き、レンダラーにその描画先を作らせる。イベントループはこの生成のあいだだけ借りる。
-    pub(in crate::app) fn try_二つ目のウインドウを開く(&mut self, event_loop: &ActiveEventLoop, レンダラー: &mut レンダラー, 寸法: ウィンドウ寸法) -> Result<(), 起動Error> {
+    pub(in crate::app) fn try_二つ目のウインドウを開く(&mut self, event_loop: &ActiveEventLoop, レンダラー: &mut レンダラー, 寸法: ウインドウ寸法) -> Result<(), 起動Error> {
         let 属性 = Window::default_attributes().with_title("Blitzdrache 2つ目のウインドウ").with_inner_size(PhysicalSize::new(寸法.幅(), 寸法.高さ()));
-        let ウィンドウ = Arc::new(event_loop.create_window(属性)?);
-        let 実際の寸法 = ウィンドウ寸法::new(ウィンドウ.inner_size().width, ウィンドウ.inner_size().height);
-        let ハンドルの元: Arc<dyn blitz_render::ウィンドウのハンドルの元> = ウィンドウ.clone();
+        let ウインドウ = Arc::new(event_loop.create_window(属性)?);
+        let 実際の寸法 = ウインドウ寸法::new(ウインドウ.inner_size().width, ウインドウ.inner_size().height);
+        let ハンドルの元: Arc<dyn blitz_render::ウインドウのハンドルの元> = ウインドウ.clone();
         let 描画先 = レンダラー.ウインドウの描画先の表mut().try_ウインドウの描画先を作る(ハンドルの元, 実際の寸法)?;
-        self.二つ目のウインドウ = Some(二つ目のウインドウ { ウィンドウ, 描画先 });
+        self.二つ目のウインドウ = Some(二つ目のウインドウ { ウインドウ, 描画先 });
         Ok(())
     }
 
@@ -76,17 +76,17 @@ impl 検証の追加の描画先 {
     /// 二つのウインドウの計画が寸法を変える描画機会なら、2つ目のウインドウの寸法の変更をOSへ頼む。変わった寸法は、後で届く寸法の変更の出来事がレンダラーへ渡す。
     pub(in crate::app) fn 二つ目のウインドウの寸法の変更を頼む(&self, アクション: スモークアクション) {
         if let (Some(開いた), スモークアクション::二つのウインドウ(二つのウインドウの動作::二つ目のウインドウの寸法を変えて描く(寸法))) = (&self.二つ目のウインドウ, アクション) {
-            let _ = 開いた.ウィンドウ.request_inner_size(PhysicalSize::new(寸法.幅(), 寸法.高さ()));
+            let _ = 開いた.ウインドウ.request_inner_size(PhysicalSize::new(寸法.幅(), 寸法.高さ()));
         }
     }
 
     /// 出来事が2つ目のウインドウのものか。2つ目のウインドウの寸法の変更は、ここでレンダラーへ渡す。
     pub(in crate::app) fn try_二つ目のウインドウの出来事を受ける(&self, window_id: WindowId, event: &WindowEvent, レンダラー: &mut レンダラー) -> Result<bool, 起動Error> {
-        let Some(開いた) = self.二つ目のウインドウ.as_ref().filter(|開いた| 開いた.ウィンドウ.id() == window_id) else {
+        let Some(開いた) = self.二つ目のウインドウ.as_ref().filter(|開いた| 開いた.ウインドウ.id() == window_id) else {
             return Ok(false);
         };
         if let WindowEvent::Resized(寸法) = event {
-            レンダラー.ウインドウの描画先の表mut().try_ウインドウの描画先の寸法変更を通知する(&開いた.描画先, ウィンドウ寸法::new(寸法.width, 寸法.height))?;
+            レンダラー.ウインドウの描画先の表mut().try_ウインドウの描画先の寸法変更を通知する(&開いた.描画先, ウインドウ寸法::new(寸法.width, 寸法.height))?;
         }
         Ok(true)
     }

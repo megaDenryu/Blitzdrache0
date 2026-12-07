@@ -18,8 +18,8 @@ mod 固定刻みの物理def;
 mod 物理の前の結果def;
 #[path = "ゲームの規則def/物理への要求def.rs"]
 mod 物理への要求def;
-#[path = "ゲームの規則def/物理への要求listdef.rs"]
-mod 物理への要求listdef;
+#[path = "ゲームの規則def/物理への要求list.rs"]
+mod 物理への要求list;
 
 pub use ゲームの描画への供給def::ゲームの描画への供給;
 pub use ゲームへの刻み入力def::ゲームへの刻み入力;
@@ -28,7 +28,7 @@ pub use 周期def::{周期の宣言, 周期の間隔};
 pub(crate) use 固定刻みの物理def::固定刻みの物理;
 pub use 固定刻みの物理def::物理の結果;
 pub use 物理の前の結果def::物理の前の結果;
-pub use 物理への要求listdef::物理への要求List;
+pub use 物理への要求list::物理への要求List;
 
 use blitz_engine::高さ場::高さ場の読み取り器;
 
@@ -36,7 +36,7 @@ use super::contract::{ゲーム進行の要約, 世界の形を尋ねる口の�
 use super::刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
 use super::観測の記録::移動の観測の要約;
 use crate::時間def::固定刻みの番号;
-use crate::見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
+use crate::見せる欄への書き込みcommand::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
 use crate::見せる物def::見せる物List;
 
 /// 世界実行が回すゲーム。ゲーム固有の状態と、1つの処理の中の順序を持つ。

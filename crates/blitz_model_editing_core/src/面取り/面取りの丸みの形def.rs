@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use blitz_design::M不変Data;
 use blitz_math::{メートル, ローカル, 位置};
 
-use super::面取りの弧mapdef::面取りの弧Map;
+use super::面取りの弧map::面取りの弧Map;
 use super::面取りの弧の形def::面取りの弧の形;
 use super::面取りの角の網def::面取りの角の網;
 use super::面取りの角の網の形def::面取りの角の網の形;

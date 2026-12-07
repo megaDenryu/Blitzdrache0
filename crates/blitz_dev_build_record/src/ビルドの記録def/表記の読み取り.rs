@@ -3,7 +3,7 @@
 //! 入力は文字全体、出力はビルドの記録か、行番号つきの型付きの誤りである。ビルドの記録の型は、この処理の中身を知らずに呼べる。
 //! 版が違う文字と形が壊れた文字は、どちらも読み込みを断る。
 
-use super::super::ビルドの記録のparseerrordef::ビルドの記録のparseError;
+use super::super::ビルドの記録のparseerror::ビルドの記録のparseError;
 use super::super::ファイルの記載def::ファイルの記載;
 use super::{バージョンの行, ビルドの記録};
 

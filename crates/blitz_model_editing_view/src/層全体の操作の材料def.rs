@@ -6,8 +6,8 @@ use blitz_model_editing_core::{層の有効無効, 層の識別子, 操作の層
 
 use crate::ファイルの中の形の識別子def::ファイルの中の形の識別子;
 use crate::動かす層def::動かす層;
-use crate::層を動かす向きkinddef::層を動かす向きKind;
-use crate::当て先の直し方kinddef::当て先の直し方Kind;
+use crate::層を動かす向きkind::層を動かす向きKind;
+use crate::当て先の直し方kind::当て先の直し方Kind;
 use crate::操作の層の種類def::操作の層の種類;
 use crate::映しているファイルdef::映しているファイル;
 

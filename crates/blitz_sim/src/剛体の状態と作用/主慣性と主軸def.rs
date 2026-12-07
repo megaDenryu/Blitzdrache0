@@ -3,7 +3,7 @@
 use blitz_math::{クォータニオン, ローカル, 主軸, 慣性テンソル, 逆キログラム平方メートル, 逆慣性テンソル};
 
 use super::主慣性def::主慣性;
-use super::質量特性の生成errordef::質量特性の生成Error;
+use super::質量特性の生成error::質量特性の生成Error;
 
 /// 検査済みの主慣性と主軸の組。局所の慣性テンソルと逆慣性テンソルを保持し、ワールドの逆慣性は姿勢が変わるたびに使う場所で組む。
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -10,7 +10,7 @@ mod 登場人物のコマンドの変換;
 mod 章のコマンドの変換;
 
 use crate::物語帳のコマンドの素データdef::物語帳のコマンドの素データ;
-use crate::物語帳のコマンドの素データの変換errordef::物語帳のコマンドの素データの変換Error;
+use crate::物語帳のコマンドの素データの変換error::物語帳のコマンドの素データの変換Error;
 use blitz_story_editing_core::物語帳Command;
 
 impl 物語帳のコマンドの素データ {

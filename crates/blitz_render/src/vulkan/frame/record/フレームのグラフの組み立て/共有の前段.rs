@@ -15,7 +15,7 @@ use super::点光源の影と大気の焼き上げdef::点光源の影と大気�
 use crate::vulkan::frame::フレームで共有するベイクの入力def::フレームで共有するベイクの入力;
 use crate::vulkan::frame::{ウインドウに置いた視点の命令を積む材料, ウインドウの命令を積む材料, 視点の命令を積む材料};
 use crate::vulkan::graph;
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 use crate::遠方環境::間接照明生成パス数;
 
 /// 全視点で共有する前段を積んだ結果。

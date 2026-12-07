@@ -14,7 +14,7 @@ use crate::vulkan::descriptor::{シーンセットレイアウト, ジオメト�
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::{フレームスロット添字, 描画完了を待ち終えたスロット};
 use crate::可視個体の選別::個体描画計画;
-use crate::描画束iddef::描画束ID;
+use crate::描画束id::描画束ID;
 
 /// 1つの視点の、1つの描画束の描画対象ごとの可視ID列と、ジオメトリのセットの束専用のプール。
 pub(in crate::renderer) struct 束の可視ID列 {

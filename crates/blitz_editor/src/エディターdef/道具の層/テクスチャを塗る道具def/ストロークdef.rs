@@ -8,7 +8,7 @@ use blitz_model_editing_core::{画像, 画像のストローク, 画像のブラ
 use blitz_model_editing_view::ファイル付きの仮に塗った画像;
 use blitz_prefab_editing_core::プレハブCommand;
 
-use super::ストロークの確定resultdef::ストロークの確定Result;
+use super::ストロークの確定result::ストロークの確定Result;
 use super::塗り先def::塗り先;
 
 /// 押したときのままの塗り先の画像とは、塗り先のファイルが押したときのままであると確認して読んだ、塗る画像の今の値の借用のことである。ストロークの `find塗り先の今の画像` だけが作るので、確認していない画像で塗ることはできない。借用だけを持つため、設計解釈マーカーを付けない。

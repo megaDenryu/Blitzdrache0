@@ -7,7 +7,7 @@ use std::time::Instant;
 use blitz_display::アプリのウインドウdef::UI入力の扱い;
 
 use crate::ウインドウに求める大きさdef::ウインドウに求める大きさ;
-use crate::カタログerrordef::カタログError;
+use crate::カタログerror::カタログError;
 use crate::カタログのウインドウdef::カタログのウインドウ;
 use crate::カタログの書き出しdef::{カタログの書き出し, カタログの書き出しError, 描画の後の動き};
 use crate::カタログの状態def::カタログの状態;

@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{図の単位あたりの論理画素, 図の点, 論理画素};
 
-use crate::図の上の距離の生成errordef::図の上の距離の生成Error;
+use crate::図の上の距離の生成error::図の上の距離の生成Error;
 
 /// 図の上の距離とは、二次元の描画の欄に描く図の単位(見下ろし図ではメートル、UV のパネルでは UV の長さ)で測った、負でない長さのことである。点を拾う半径などを、論理画素の長さから視点の倍率で割って作る。図の点どうしの距離も、この型で持つ。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

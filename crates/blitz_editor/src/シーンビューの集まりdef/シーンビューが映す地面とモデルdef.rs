@@ -15,7 +15,7 @@ use blitz_scene_conversion::{台帳へ戻す発行受け皿, 描画入力の変�
 
 use super::シーンビューが映すモデルdef::シーンビューが映すモデル;
 use super::シーンビューが映す地面def::シーンビューが映す地面;
-use super::モデルの表示を揃えるresultdef::モデルの表示を揃えるResult;
+use super::モデルの表示を揃えるresult::モデルの表示を揃えるResult;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::シーンビューdef::映しているモデルの有無;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;

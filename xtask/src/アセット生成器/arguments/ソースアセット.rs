@@ -3,7 +3,7 @@
 use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, 世界の広がり};
 
 use super::spelling::{南北チャンク数の文字列, 東西チャンク数の文字列, 種の文字列};
-use super::語listdef::語List;
+use super::語list::語List;
 use crate::アセット生成器::error::生成器の起動Error;
 
 const 種の選択肢の文字列: &str = "--game-map-seed";

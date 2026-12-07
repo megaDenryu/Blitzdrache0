@@ -4,7 +4,7 @@ use super::super::出力の相対パスdef::出力の相対パス;
 use super::super::基準の表def::基準Map;
 use super::super::報告の項目def::報告の項目;
 use super::super::検収の入口def::検収の入口;
-use super::super::照合errordef::描画の出力の照合Error;
+use super::super::照合error::描画の出力の照合Error;
 use super::{ファイルの行の見出し語, 入口の行の見出し語, 報告の行の見出し語, 書式の宣言};
 use blitz_asset_compiler::内容ハッシュ;
 use blitz_file::絶対ファイルパス;

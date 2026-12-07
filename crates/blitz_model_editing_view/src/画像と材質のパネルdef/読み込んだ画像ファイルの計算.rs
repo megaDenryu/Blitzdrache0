@@ -6,7 +6,7 @@ use blitz_editor_view::{ファイルを映すパネルの新しい値と求め�
 use blitz_model_editing_core::{モデルの画像Command, モデル全体の値Command, 画像, 画像の名前};
 
 use super::画像と材質のパネル;
-use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
+use super::画像と材質の欄の確定error::画像と材質の欄の確定Error;
 use crate::映しているプレハブdef::映しているプレハブ;
 
 impl 画像と材質のパネル {

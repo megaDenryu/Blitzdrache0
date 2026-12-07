@@ -15,22 +15,22 @@ mod コンポーネントの欄の宣言def;
 mod 欄が受け取るものの宣言def;
 #[path = "目録に載せる型の宣言の形/欄の値の宣言def.rs"]
 mod 欄の値の宣言def;
-#[path = "目録に載せる型の宣言の形/欄の値の宣言の変換errordef.rs"]
-mod 欄の値の宣言の変換errordef;
+#[path = "目録に載せる型の宣言の形/欄の値の宣言の変換error.rs"]
+mod 欄の値の宣言の変換error;
 #[path = "目録に載せる型の宣言の形/欄の名前と旧名の宣言def.rs"]
 mod 欄の名前と旧名の宣言def;
 #[path = "目録に載せる型の宣言の形/目録に書く欄の型def.rs"]
 mod 目録に書く欄の型def;
 #[path = "目録に載せる型の宣言の形/目録に載せる型def.rs"]
 mod 目録に載せる型def;
-#[path = "目録に載せる型の宣言の形/目録に載せる型listdef.rs"]
-mod 目録に載せる型listdef;
-#[path = "目録に載せる型の宣言の形/目録に載せる型listの変換errordef.rs"]
-mod 目録に載せる型listの変換errordef;
+#[path = "目録に載せる型の宣言の形/目録に載せる型list.rs"]
+mod 目録に載せる型list;
+#[path = "目録に載せる型の宣言の形/目録に載せる型listの変換error.rs"]
+mod 目録に載せる型listの変換error;
 #[path = "目録に載せる型の宣言の形/目録に載せる型の宣言def.rs"]
 mod 目録に載せる型の宣言def;
-#[path = "目録に載せる型の宣言の形/目録に載せる型の宣言の変換errordef.rs"]
-mod 目録に載せる型の宣言の変換errordef;
+#[path = "目録に載せる型の宣言の形/目録に載せる型の宣言の変換error.rs"]
+mod 目録に載せる型の宣言の変換error;
 #[path = "目録に載せる型の宣言の形/記述にできなかった宣言def.rs"]
 mod 記述にできなかった宣言def;
 
@@ -40,12 +40,12 @@ pub use ゲームの物の型の欄の宣言def::ゲームの物の型の欄の�
 pub use コンポーネントの欄の宣言def::コンポーネントの欄の宣言;
 pub use 欄が受け取るものの宣言def::欄が受け取るものの宣言;
 pub use 欄の値の宣言def::欄の値の宣言;
-pub use 欄の値の宣言の変換errordef::欄の値の宣言の変換Error;
+pub use 欄の値の宣言の変換error::欄の値の宣言の変換Error;
 pub(crate) use 欄の名前と旧名の宣言def::欄の名前と旧名の宣言;
 pub use 目録に書く欄の型def::目録に書く欄の型;
 pub use 目録に載せる型def::目録に載せる型;
-pub use 目録に載せる型listdef::目録に載せる型List;
-pub use 目録に載せる型listの変換errordef::目録に載せる型Listの変換Error;
+pub use 目録に載せる型list::目録に載せる型List;
+pub use 目録に載せる型listの変換error::目録に載せる型Listの変換Error;
 pub use 目録に載せる型の宣言def::目録に載せる型の宣言;
-pub use 目録に載せる型の宣言の変換errordef::目録に載せる型の宣言の変換Error;
+pub use 目録に載せる型の宣言の変換error::目録に載せる型の宣言の変換Error;
 pub use 記述にできなかった宣言def::記述にできなかった宣言;

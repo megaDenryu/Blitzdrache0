@@ -14,7 +14,7 @@ use blitz_asset_compiler::{内容ハッシュ, 生成台帳のファイル};
 use blitz_file::{ディレクトリの中の項目, 拡張子, 相対ファイルパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::出力の相対パスdef::出力の相対パス;
-use super::照合errordef::描画の出力の照合Error;
+use super::照合error::描画の出力の照合Error;
 use super::走査の範囲def::走査の範囲;
 
 const 照合する拡張子: [拡張子; 8] = [

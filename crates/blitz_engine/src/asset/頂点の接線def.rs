@@ -3,7 +3,7 @@
 use blitz_math::{ローカル, 方向};
 
 use super::掌の向きdef::従法線の向きKind;
-use super::頂点の接線の生成errordef::頂点の接線の生成Error;
+use super::頂点の接線の生成error::頂点の接線の生成Error;
 
 /// w 成分の大きさが1から離れてよい幅。焼いたf32の丸めを受け入れ、明らかに壊れた値だけを拒む。`方向`の長さの許容差と同じ考え方で置く。
 const 掌の向きの許容差: f32 = 1.0e-3;

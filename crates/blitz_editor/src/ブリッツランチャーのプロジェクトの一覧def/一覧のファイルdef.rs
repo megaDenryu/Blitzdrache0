@@ -1,7 +1,7 @@
 //! 一覧のファイルを読む関数と書く関数。書き戻しの可否は、層3の `自動で書き戻すファイル` が読んだ結果から決めて持つ。
 
 use super::一覧の保存の形def::一覧の保存の形;
-use super::登録したプロジェクトlistdef::登録したプロジェクトList;
+use super::登録したプロジェクトlist::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError};
 use crate::自動で書き戻すファイルを作る工程;
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻した結果, 絶対ファイルパス, 自動で書き戻すファイル};

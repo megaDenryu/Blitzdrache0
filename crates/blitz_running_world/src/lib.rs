@@ -34,8 +34,8 @@ mod 再生の構成値def;
 mod 刻みを進める描画の入力を確定する;
 #[path = "動いている世界def.rs"]
 mod 動いている世界def;
-#[path = "動いている世界errordef.rs"]
-mod 動いている世界errordef;
+#[path = "動いている世界error.rs"]
+mod 動いている世界error;
 #[path = "動いている世界の終了時の観測def.rs"]
 mod 動いている世界の終了時の観測def;
 #[path = "動いている世界の起動材料def.rs"]
@@ -96,7 +96,7 @@ pub use 先に確保する標本の本数def::先に確保する標本の本数;
 pub use 再生の構成値def::{レンダラーの生成条件の確認Error, 再生の構成値, 天空の構成値};
 pub use 刻みを進める描画の入力を確定する::刻みを進める描画の入力を確定する;
 pub use 動いている世界def::動いている世界;
-pub use 動いている世界errordef::動いている世界Error;
+pub use 動いている世界error::動いている世界Error;
 pub use 動いている世界の終了時の観測def::動いている世界の終了時の観測;
 pub use 動いている世界の起動材料def::動いている世界の起動材料;
 pub use 動いている世界の部品def::動いている世界の部品;

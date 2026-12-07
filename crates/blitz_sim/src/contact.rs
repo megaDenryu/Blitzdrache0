@@ -53,12 +53,12 @@ pub(crate) mod 接触の射影の行;
 mod 接触の特徴の識別def;
 #[path = "contact/接触の閾値.rs"]
 mod 接触の閾値;
-#[path = "contact/接触を解く品質の生成errordef.rs"]
-mod 接触を解く品質の生成errordef;
+#[path = "contact/接触を解く品質の生成error.rs"]
+mod 接触を解く品質の生成error;
 #[path = "contact/接触を解く品質の設定def.rs"]
 mod 接触を解く品質の設定def;
-#[path = "contact/接触拘束の生成errordef.rs"]
-mod 接触拘束の生成errordef;
+#[path = "contact/接触拘束の生成error.rs"]
+mod 接触拘束の生成error;
 #[cfg(test)]
 #[path = "contact/接触点集合test準備.rs"]
 mod 接触点集合test準備;
@@ -68,8 +68,8 @@ mod 接触点集合の占める範囲def;
 mod 接触物性def;
 #[path = "contact/接触物性の上限.rs"]
 mod 接触物性の上限;
-#[path = "contact/接触物性の生成errordef.rs"]
-mod 接触物性の生成errordef;
+#[path = "contact/接触物性の生成error.rs"]
+mod 接触物性の生成error;
 #[path = "contact/接触生成の余白.rs"]
 mod 接触生成の余白;
 #[path = "contact/摩擦係数def.rs"]
@@ -114,11 +114,11 @@ pub use 反発係数def::反発係数;
 pub use 接触の閾値::{
     try_休止と判定する連続静穏の細分の本数, 休止と判定する並進速度の閾値, 休止と判定する接触余白, 休止と判定する細分の本数の生成Error, 休止と判定する角速度の閾値, 休止と判定する連続静穏の時間, 反発を抑制する法線相対速度の閾値,
 };
-pub use 接触を解く品質の生成errordef::接触を解く品質の生成Error;
+pub use 接触を解く品質の生成error::接触を解く品質の生成Error;
 pub use 接触を解く品質の設定def::接触を解く品質の設定;
-pub use 接触拘束の生成errordef::接触拘束の生成Error;
+pub use 接触拘束の生成error::接触拘束の生成Error;
 pub use 接触物性def::接触物性;
-pub use 接触物性の生成errordef::接触物性の生成Error;
+pub use 接触物性の生成error::接触物性の生成Error;
 pub use 摩擦係数def::摩擦係数;
 pub use 材質の対def::材質の対;
 pub use 材質の識別子def::材質の識別子;

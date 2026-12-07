@@ -26,8 +26,8 @@ mod シグナルのコマンドdef;
 mod シグナルを確かめる係def;
 #[path = "タイムラインのコマンドdef.rs"]
 mod タイムラインのコマンドdef;
-#[path = "タイムラインのコマンドの確認errordef.rs"]
-mod タイムラインのコマンドの確認errordef;
+#[path = "タイムラインのコマンドの確認error.rs"]
+mod タイムラインのコマンドの確認error;
 #[path = "タイムラインのファイルdef.rs"]
 mod タイムラインのファイルdef;
 #[path = "タイムラインのファイルの種類def.rs"]
@@ -46,7 +46,7 @@ mod 保存の形def;
 pub use クリップのコマンドdef::クリップCommand;
 pub use シグナルのコマンドdef::シグナルCommand;
 pub use タイムラインのコマンドdef::タイムラインCommand;
-pub use タイムラインのコマンドの確認errordef::タイムラインのコマンドの確認Error;
+pub use タイムラインのコマンドの確認error::タイムラインのコマンドの確認Error;
 pub use タイムラインのファイルdef::タイムラインのファイル;
 pub use タイムラインのファイルの種類def::タイムラインのファイルの種類;
 pub use タイムラインの書き換えdef::タイムラインの書き換え;

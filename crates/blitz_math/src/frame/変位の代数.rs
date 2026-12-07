@@ -7,7 +7,7 @@ use glam::Vec3;
 use super::direction::方向;
 use super::displacement::変位;
 use super::space::{ワールド, 空間};
-use super::方向の生成errordef::方向の生成Error;
+use super::方向の生成error::方向の生成Error;
 use super::面積ベクトルdef::面積ベクトル;
 use crate::units::メートル;
 

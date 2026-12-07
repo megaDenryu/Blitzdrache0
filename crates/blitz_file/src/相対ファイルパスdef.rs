@@ -7,7 +7,7 @@ use std::fmt;
 
 use super::ファイル名def::ファイル名;
 use super::相対ディレクトリパスdef::相対ディレクトリパス;
-use super::相対パスの計算errordef::相対パスの計算Error;
+use super::相対パスの計算error::相対パスの計算Error;
 use super::絶対ディレクトリパスdef::絶対ディレクトリパス;
 use super::絶対ファイルパスdef::絶対ファイルパス;
 

@@ -8,7 +8,7 @@ use blitz_dev_build_record::{ビルドの記録, ビルドの記録のファイ�
 use blitz_file::{拡張子, 相対ディレクトリパス, 絶対ファイルパス};
 
 use super::フォルダーに置いたファイルdef::フォルダーに置いたファイル;
-use super::フォルダーへの配置errordef::フォルダーへの配置Error;
+use super::フォルダーへの配置error::フォルダーへの配置Error;
 use super::組んだ成果物def::組んだ成果物;
 use super::配置済みフォルダーdef::配置済みフォルダー;
 

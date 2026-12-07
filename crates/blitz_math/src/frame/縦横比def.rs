@@ -6,7 +6,7 @@
 use std::num::NonZeroU16;
 
 use super::射影の量の値域の検査::check有限かつ正;
-use super::射影の量の生成errordef::射影の量の生成Error;
+use super::射影の量の生成error::射影の量の生成Error;
 
 /// 映す範囲の横の長さを縦の長さで割った比。
 /// 不変条件: 有限かつ正である。

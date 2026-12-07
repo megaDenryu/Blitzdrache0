@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::画像を塗る位置の置き換えerrordef::画像を塗る位置の置き換えError;
+use crate::画像を塗る位置の置き換えerror::画像を塗る位置の置き換えError;
 
 /// 画像を塗る位置とは、下地の画像の左上の角を原点とし、右向きを正とする横座標と下向きを正とする縦座標を、画像の画素で数えた有限の2成分の組のことである。画像の外の位置も表す。横と縦は同じ種類の数なので、既定の値(原点)から `try_with横`・`try_with縦` で1つずつ置き換えて作る。
 #[derive(Debug, Clone, Copy, PartialEq, Default)]

@@ -5,7 +5,7 @@
 //! あわせて共有DLLの公開表を読み、公開名の数を報告に渡す。
 
 use super::peの表を読み取った成果物def::PEの表を読み取った成果物;
-use super::取り込みの確認errordef::取り込みの確認Error;
+use super::取り込みの確認error::取り込みの確認Error;
 use super::組んだ成果物def::組んだ成果物;
 use crate::peの表の読み取り::{DLLの名前, 公開表の要約};
 

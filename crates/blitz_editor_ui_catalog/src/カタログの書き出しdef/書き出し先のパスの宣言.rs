@@ -6,7 +6,7 @@
 use blitz_file::{ディレクトリの中の項目, 名前の生成Error, 絶対ファイルパス};
 use blitz_render::読み戻し画像;
 
-use super::カタログの書き出しerrordef::カタログの書き出しError;
+use super::カタログの書き出しerror::カタログの書き出しError;
 use super::書き出す絵の名前def::書き出す絵の名前;
 
 /// 目じるしのファイルの中身。人がフォルダーを開いたときに、何のファイルかが分かるように書く。

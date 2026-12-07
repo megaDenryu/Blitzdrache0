@@ -7,12 +7,12 @@
 mod ギズモで回せる回転def;
 #[path = "ギズモ/ギズモで変えられる大きさdef.rs"]
 mod ギズモで変えられる大きさdef;
-#[path = "ギズモ/ギズモで操作できる選んでいる配置情報のtransformdef.rs"]
-mod ギズモで操作できる選んでいる配置情報のtransformdef;
+#[path = "ギズモ/ギズモで操作できる選んでいる配置情報のtransform.rs"]
+mod ギズモで操作できる選んでいる配置情報のtransform;
 #[path = "ギズモ/配置情報のtransformへ当てられるギズモの操作量def.rs"]
 mod 配置情報のtransformへ当てられるギズモの操作量def;
 
 pub use ギズモで回せる回転def::ギズモで回せる回転;
 pub use ギズモで変えられる大きさdef::ギズモで変えられる大きさ;
-pub use ギズモで操作できる選んでいる配置情報のtransformdef::ギズモで操作できる選んでいる配置情報のTransform;
+pub use ギズモで操作できる選んでいる配置情報のtransform::ギズモで操作できる選んでいる配置情報のTransform;
 pub use 配置情報のtransformへ当てられるギズモの操作量def::配置情報のTransformへ当てられるギズモの操作量;

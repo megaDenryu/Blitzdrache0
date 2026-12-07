@@ -2,7 +2,7 @@
 //! 参照: `xtask/src/描画の出力の照合.rs` の冒頭の説明
 
 use crate::描画の出力の照合::基準のラベルdef::基準のラベル;
-use crate::描画の出力の照合::照合errordef::描画の出力の照合Error;
+use crate::描画の出力の照合::照合error::描画の出力の照合Error;
 use crate::描画の出力の照合::照合の集計def::照合の集計;
 
 struct 違反の見本 {

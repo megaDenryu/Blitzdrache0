@@ -5,7 +5,7 @@
 use blitz_math::大域ワールド位置;
 
 use crate::streaming::{
-    coordinator_error::ストリーミング調停Error, チャンク一辺def::チャンク一辺, チャンク予算候補def::チャンク予算候補, チャンク格子def::チャンク格子, チャンク目録def::チャンク目録, チャンク目録の差し替えerrordef::チャンク目録の差し替えError,
+    coordinator_error::ストリーミング調停Error, チャンク一辺def::チャンク一辺, チャンク予算候補def::チャンク予算候補, チャンク格子def::チャンク格子, チャンク目録def::チャンク目録, チャンク目録の差し替えerror::チャンク目録の差し替えError,
     メモリの見積::try_calcチャンクメモリ量の見積, 観測済み読込量def::観測済み読込量,
 };
 use crate::{アセットID, カタログ, チャンク座標};

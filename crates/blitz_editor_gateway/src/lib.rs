@@ -24,20 +24,20 @@ mod webの画面フォルダーdef;
 mod webの要求の入口;
 #[path = "ゲートウェイの状態def.rs"]
 mod ゲートウェイの状態def;
-#[path = "ゲートウェイの起動errordef.rs"]
-mod ゲートウェイの起動errordef;
+#[path = "ゲートウェイの起動error.rs"]
+mod ゲートウェイの起動error;
 #[path = "プロジェクトの検査の層.rs"]
 mod プロジェクトの検査の層;
-#[path = "プロジェクトの確認errordef.rs"]
-mod プロジェクトの確認errordef;
+#[path = "プロジェクトの確認error.rs"]
+mod プロジェクトの確認error;
 #[path = "ホストとポート番号def.rs"]
 mod ホストとポート番号def;
 #[path = "ポートの方式def.rs"]
 mod ポートの方式def;
 #[path = "ポート番号def.rs"]
 mod ポート番号def;
-#[path = "入口の処理errordef.rs"]
-mod 入口の処理errordef;
+#[path = "入口の処理error.rs"]
+mod 入口の処理error;
 #[path = "動いているゲートウェイdef.rs"]
 mod 動いているゲートウェイdef;
 #[path = "変更の通知の入口.rs"]
@@ -58,11 +58,11 @@ mod 接続元の申告def;
 mod 経路の符号を解く層;
 #[path = "要求の届け先def.rs"]
 mod 要求の届け先def;
-#[path = "配信のurldef.rs"]
-mod 配信のurldef;
+#[path = "配信のurl.rs"]
+mod 配信のurl;
 
 pub use webの画面フォルダーdef::Webの画面フォルダー;
-pub use ゲートウェイの起動errordef::ゲートウェイの起動Error;
+pub use ゲートウェイの起動error::ゲートウェイの起動Error;
 pub use ポートの方式def::ポートの方式;
 pub use ポート番号def::{ポート番号, ポート番号の生成Error};
 pub use 動いているゲートウェイdef::動いているゲートウェイ;
@@ -70,4 +70,4 @@ pub use 届ける要求def::{届ける要求, 要求の返事};
 pub use 待ち受けの設定def::待ち受けの設定;
 pub use 待ち受け範囲def::待ち受け範囲;
 pub use 要求の届け先def::{要求の届け先, 要求の届け先が閉じたError};
-pub use 配信のurldef::配信のURL;
+pub use 配信のurl::配信のURL;

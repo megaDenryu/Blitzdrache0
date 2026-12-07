@@ -11,7 +11,7 @@ use ash::vk;
 use super::types::読み戻しの待機;
 use super::送信と提示の材料def::{提示する画像, 送信と提示の材料};
 use super::送信後の結末def::送信後の結末;
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 
 pub(super) fn 待って提示する(device: &ash::Device, queue: vk::Queue, 材料: &送信と提示の材料<'_>, 読み戻しの待機: 読み戻しの待機) -> 送信後の結末 {
     if let 読み戻しの待機::待つ = 読み戻しの待機 {

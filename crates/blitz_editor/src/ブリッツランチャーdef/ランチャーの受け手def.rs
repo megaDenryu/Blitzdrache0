@@ -1,7 +1,7 @@
 #[path = "ランチャーの受け手def/出来事の受け取り.rs"]
 mod 出来事の受け取り;
 
-use super::ランチャーerrordef::ランチャーError;
+use super::ランチャーerror::ランチャーError;
 use super::ランチャーのイベントループの届け先def::ランチャーのイベントループの届け先;
 use super::ランチャーのウインドウdef::ランチャーのウインドウ;
 use super::ランチャーのプロジェクト管理def::ランチャーのプロジェクト管理;

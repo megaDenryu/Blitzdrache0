@@ -3,7 +3,7 @@
 
 use blitz_file::{ディレクトリの中身のコピー, 絶対ディレクトリパス};
 
-use super::ブラウザ側のビルドerrordef::ブラウザ側のビルドError;
+use super::ブラウザ側のビルドerror::ブラウザ側のビルドError;
 
 /// ブラウザ側のビルド結果とは、`editor_browser` のビルドが書いた、在ることを確かめたディレクトリのことである。
 pub(crate) struct ブラウザ側のビルド結果(絶対ディレクトリパス);

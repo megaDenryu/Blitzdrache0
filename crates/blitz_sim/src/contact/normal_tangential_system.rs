@@ -43,8 +43,8 @@ mod 受理の倍率の届く先def;
 #[cfg(test)]
 #[path = "normal_tangential_system/平行移動tests.rs"]
 mod 平行移動tests;
-#[path = "normal_tangential_system/抜き出した行listdef.rs"]
-mod 抜き出した行listdef;
+#[path = "normal_tangential_system/抜き出した行list.rs"]
+mod 抜き出した行list;
 #[path = "normal_tangential_system/抜き出した連立方程式def.rs"]
 mod 抜き出した連立方程式def;
 #[path = "normal_tangential_system/抜き出す一行の勾配と右辺と刻み依存量def.rs"]

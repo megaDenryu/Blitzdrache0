@@ -3,7 +3,7 @@
 
 use blitz_model_editing_core::{グループの名前, 当て先の選び方};
 
-use crate::欄の確定errordef::欄の確定Error;
+use crate::欄の確定error::欄の確定Error;
 
 const 全部の表記: &str = "全部の辺";
 const グループの表記の接頭辞: &str = "グループ ";

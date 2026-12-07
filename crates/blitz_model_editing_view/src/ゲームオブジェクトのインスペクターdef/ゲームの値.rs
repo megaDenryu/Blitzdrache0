@@ -7,8 +7,8 @@
 mod この物だけの設定;
 #[path = "ゲームの値/ゲームの値の宛先def.rs"]
 mod ゲームの値の宛先def;
-#[path = "ゲームの値/ゲームの値の操作の計算errordef.rs"]
-mod ゲームの値の操作の計算errordef;
+#[path = "ゲームの値/ゲームの値の操作の計算error.rs"]
+mod ゲームの値の操作の計算error;
 #[path = "ゲームの値/ゲームの値の材料の元def.rs"]
 mod ゲームの値の材料の元def;
 #[path = "ゲームの値/ゲームの値の見た目.rs"]

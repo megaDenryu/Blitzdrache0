@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::バイト数をu64へ変換する;
 use super::ファイル内の範囲def::ファイル内の範囲;
-use super::保存単位のreaderrordef::保存単位のreadError;
+use super::保存単位のreaderror::保存単位のreadError;
 use super::保存単位のヘッダーdef::保存単位のヘッダー;
 use super::保存単位の範囲とヘッダーdef::保存単位の範囲とヘッダー;
 use super::塊の表の組def::塊の表の組;

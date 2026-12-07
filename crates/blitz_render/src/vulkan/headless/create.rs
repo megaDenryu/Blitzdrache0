@@ -1,4 +1,4 @@
-//! ウィンドウなし実行GPU環境の生成局面。呼ばれるのは検査の組み立て時の1回だけである。
+//! ウインドウなし実行GPU環境の生成局面。呼ばれるのは検査の組み立て時の1回だけである。
 //!
 //! インスタンスの生成と検証層の有効化は`validation`が担う。論理デバイスの拡張はスワップチェーンを
 //! 要求しない。有効化するのは`synchronization2`だけであり、これはレンダーグラフのバリア発行が
@@ -7,7 +7,7 @@
 use ash::vk;
 
 use super::validation;
-use super::ウィンドウなし実行GPU環境;
+use super::ウインドウなし実行GPU環境;
 use crate::error::レンダラーError;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::未送信のコマンドバッファ数::未送信のコマンドバッファ数;
@@ -24,7 +24,7 @@ struct デバイスの生成結果 {
     command_pool: vk::CommandPool,
 }
 
-impl ウィンドウなし実行GPU環境 {
+impl ウインドウなし実行GPU環境 {
     pub(crate) fn try_new() -> Result<Self, レンダラーError> {
         // 安全性: このプロセスで他にVulkanローダーを読み込んでいないことは、検査が描画と同時に走らないことで保証する。
         let entry = unsafe { ash::Entry::load()? };

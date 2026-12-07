@@ -7,7 +7,7 @@ use std::fmt;
 use std::process::Command;
 
 use super::外部の道具の呼び出しdef::外部の道具の呼び出し;
-use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
+use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 
 const 道具の名前: &str = "rustc -vV";
 const ホストの行の前置き: &str = "host: ";

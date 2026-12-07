@@ -6,10 +6,10 @@
 use super::body::剛体;
 use super::placement::配置;
 use super::transition_reservation::運動種別の状態遷移の予約;
-use super::剛体の操作errordef::剛体の操作Error;
+use super::剛体の操作error::剛体の操作Error;
 use super::剛体の識別子def::剛体の識別子;
 use super::質量特性def::質量特性;
-use super::運動kinddef::運動Kind;
+use super::運動kind::運動Kind;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct 剛体の台帳 {

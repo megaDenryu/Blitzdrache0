@@ -11,7 +11,7 @@ use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 use blitz_editor_web_core::接続先のプロジェクト;
 
-use crate::プロジェクトの確認errordef::プロジェクトの確認Error;
+use crate::プロジェクトの確認error::プロジェクトの確認Error;
 use crate::変更の通知の入口::変更の通知の経路;
 
 /// ブラウザがつながったプロジェクトの識別子を、HTTP の要求に付ける見出しの名前。ブラウザの側の同じ名前との一致は、設計の文書が約束する。

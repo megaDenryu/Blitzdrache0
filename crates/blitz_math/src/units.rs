@@ -29,10 +29,10 @@ mod メートル毎秒def;
 mod メートル毎秒毎秒def;
 #[path = "units/ラジアン毎秒def.rs"]
 mod ラジアン毎秒def;
-#[path = "units/単位の量の生成errordef.rs"]
-mod 単位の量の生成errordef;
-#[path = "units/単位変換errordef.rs"]
-mod 単位変換errordef;
+#[path = "units/単位の量の生成error.rs"]
+mod 単位の量の生成error;
+#[path = "units/単位変換error.rs"]
+mod 単位変換error;
 #[path = "units/大域メートルdef.rs"]
 mod 大域メートルdef;
 #[path = "units/大域秒def.rs"]
@@ -41,8 +41,8 @@ mod 大域秒def;
 mod 平方メートルdef;
 #[path = "units/符号付き逆キログラムdef.rs"]
 mod 符号付き逆キログラムdef;
-#[path = "units/質量の生成errordef.rs"]
-mod 質量の生成errordef;
+#[path = "units/質量の生成error.rs"]
+mod 質量の生成error;
 #[path = "units/逆キログラムdef.rs"]
 mod 逆キログラムdef;
 #[path = "units/逆キログラム平方メートルdef.rs"]
@@ -64,13 +64,13 @@ pub use ニュートン秒def::ニュートン秒;
 pub use メートル毎秒def::メートル毎秒;
 pub use メートル毎秒毎秒def::メートル毎秒毎秒;
 pub use ラジアン毎秒def::ラジアン毎秒;
-pub use 単位の量の生成errordef::単位の量の生成Error;
-pub use 単位変換errordef::単位変換Error;
+pub use 単位の量の生成error::単位の量の生成Error;
+pub use 単位変換error::単位変換Error;
 pub use 大域メートルdef::大域メートル;
 pub use 大域秒def::大域秒;
 pub use 平方メートルdef::平方メートル;
 pub use 符号付き逆キログラムdef::符号付き逆キログラム;
-pub use 質量の生成errordef::質量の生成Error;
+pub use 質量の生成error::質量の生成Error;
 pub use 逆キログラムdef::逆キログラム;
 pub use 逆キログラム平方メートルdef::逆キログラム平方メートル;
 pub use 逆メートルdef::逆メートル;

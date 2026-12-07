@@ -2,7 +2,7 @@
 
 use blitz_design::MEntity;
 
-use super::効く鏡像の層listdef::効く鏡像の層List;
+use super::効く鏡像の層list::効く鏡像の層List;
 use crate::層ごとの計算::層の結果と大きさの合計;
 use crate::{層の計算の結果, 層の識別子, 形, 形のコマンドの確認Error, 形の書き換え, 操作の層, 操作の層の中身, 操作の層の添字, 積み重ねの書き換え};
 

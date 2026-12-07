@@ -3,12 +3,12 @@
 //! 連絡先のファイルを書く・前の起動が残したものを消す操作は、ロックを取れたランチャーだけが呼べるよう、ランチャーの排他ロックが持つ。
 //! 参照: `_doc/設計/起動と複数プロジェクトの実装の設計.md`「判断3」。
 
-#[path = "ランチャーの連絡先def/ランチャーの連絡先のreaderrordef.rs"]
-pub(crate) mod ランチャーの連絡先のreaderrordef;
+#[path = "ランチャーの連絡先def/ランチャーの連絡先のreaderror.rs"]
+pub(crate) mod ランチャーの連絡先のreaderror;
 #[path = "ランチャーの連絡先def/ランチャーの連絡先の保存の形def.rs"]
 mod ランチャーの連絡先の保存の形def;
-#[path = "ランチャーの連絡先def/ランチャーへの前に出す頼みの送信errordef.rs"]
-pub(crate) mod ランチャーへの前に出す頼みの送信errordef;
+#[path = "ランチャーの連絡先def/ランチャーへの前に出す頼みの送信error.rs"]
+pub(crate) mod ランチャーへの前に出す頼みの送信error;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::エディターの設定のディレクトリのパス;
@@ -16,9 +16,9 @@ use blitz_editor_gateway::ポート番号;
 
 use crate::前に出す頼みの通信::前に出す頼みの宛先def::前に出す頼みの宛先;
 use crate::連絡先のファイルdef::{プロセスの番号, 連絡先のファイル};
-use ランチャーの連絡先のreaderrordef::ランチャーの連絡先のreadError;
+use ランチャーの連絡先のreaderror::ランチャーの連絡先のreadError;
 use ランチャーの連絡先の保存の形def::ランチャーの連絡先の保存の形;
-use ランチャーへの前に出す頼みの送信errordef::ランチャーへの前に出す頼みの送信Error;
+use ランチャーへの前に出す頼みの送信error::ランチャーへの前に出す頼みの送信Error;
 
 /// ランチャーの連絡先とは、動いているランチャーの、プロセスの番号と、前に出す頼みを待ち受けているポートの番号の組のことである。
 /// プロセスの番号は、前に出すのが実機で効かないと分かったときに、頼む側が相手のプロセスへ前面にする許可を出すために、今から保存しておく。

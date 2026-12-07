@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::世界のファイルのreadError;
 use super::動物の区画の内容def::try_parse動物の区画の内容;
-use super::区画kinddef::区画Kind;
+use super::区画kind::区画Kind;
 use super::区画の外枠def::区画の外枠;
 use super::建物の区画の内容def::try_parse建物の区画の内容;
 use super::散布の区画の内容def::try_parse散布の区画の内容;

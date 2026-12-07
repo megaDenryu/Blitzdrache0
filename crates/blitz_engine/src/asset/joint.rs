@@ -3,7 +3,7 @@
 use blitz_math::{ローカル, 変換};
 
 use super::static_trs::静的TRS;
-use super::ジョイントの生成errordef::ジョイントの生成Error;
+use super::ジョイントの生成error::ジョイントの生成Error;
 
 /// `親添字`はスキンのジョイント一覧内での添字(ルートは`None`)。
 ///

@@ -13,12 +13,12 @@
 mod into異常停止のメッセージ;
 #[path = "エンジン材質名による層割当.rs"]
 mod エンジン材質名による層割当;
-#[path = "チャンクの変換errordef.rs"]
-mod チャンクの変換errordef;
+#[path = "チャンクの変換error.rs"]
+mod チャンクの変換error;
 #[path = "チャンクの変換元def.rs"]
 mod チャンクの変換元def;
-#[path = "世界のファイルの書き出しerrordef.rs"]
-mod 世界のファイルの書き出しerrordef;
+#[path = "世界のファイルの書き出しerror.rs"]
+mod 世界のファイルの書き出しerror;
 #[path = "世界のファイルの書き出しコマンドdef.rs"]
 mod 世界のファイルの書き出しコマンドdef;
 #[path = "変換したチャンクdef.rs"]
@@ -31,8 +31,8 @@ mod 書き出した世界def;
 mod 書き出しの所要時間観測結果def;
 
 pub use blitz_asset_compiler::{ソースルート, 世界のソースのパス};
-pub use チャンクの変換errordef::チャンクの変換Error;
-pub use 世界のファイルの書き出しerrordef::世界のファイルの書き出しError;
+pub use チャンクの変換error::チャンクの変換Error;
+pub use 世界のファイルの書き出しerror::世界のファイルの書き出しError;
 pub use 世界のファイルの書き出しコマンドdef::世界のファイルの書き出しCommand;
 pub use 書き出した世界def::書き出した世界;
 pub use 書き出しの所要時間観測結果def::書き出しの所要時間観測結果;

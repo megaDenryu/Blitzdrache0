@@ -24,7 +24,7 @@ Blenderの実体は `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe
 "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python <スクリプト.py> -- <スクリプトへの引数>
 ```
 
-3つの引数はいずれも省略できない。`--background` はウィンドウを開かずに終了させる。GUIを開くとプロセスが人の操作を待って戻らず、AIエージェントの実行が止まる。`--factory-startup` は利用者の設定とアドオンを読まずに起動する。設定を読むと、同じスクリプトの結果が実行環境の設定に依存して変わる。`--python` の後に置いたスクリプトを実行し、`--` の後の文字列はBlender自身が解釈せずスクリプトへ渡る。
+3つの引数はいずれも省略できない。`--background` はウインドウを開かずに終了させる。GUIを開くとプロセスが人の操作を待って戻らず、AIエージェントの実行が止まる。`--factory-startup` は利用者の設定とアドオンを読まずに起動する。設定を読むと、同じスクリプトの結果が実行環境の設定に依存して変わる。`--python` の後に置いたスクリプトを実行し、`--` の後の文字列はBlender自身が解釈せずスクリプトへ渡る。
 
 スクリプト側は `sys.argv` から `--` の位置を探して引数を取り出す。引数が想定と違えば `SystemExit` で即座に落とす。無言で既定値を使うと、書き出し先を間違えたまま成功したように見える。
 

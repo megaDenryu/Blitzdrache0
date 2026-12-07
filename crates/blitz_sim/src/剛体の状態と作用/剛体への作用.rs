@@ -8,7 +8,7 @@ use super::body::剛体;
 use super::作用の蓄積器::一刻みの作用の蓄積器;
 use super::作用点def::作用点;
 use super::刻みの入力::{一刻みの入力, 一度だけ適用する衝撃};
-use super::剛体の操作errordef::剛体の操作Error;
+use super::剛体の操作error::剛体の操作Error;
 
 impl 剛体 {
     pub fn try_重心へ力を加える(&mut self, 力: 力<ワールド>) -> Result<(), 剛体の操作Error> {

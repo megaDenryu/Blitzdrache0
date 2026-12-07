@@ -9,12 +9,12 @@
 mod 強さを変える事前計算の控えdef;
 #[path = "計算して映す形の控えdef/計算して映す形の指定def.rs"]
 mod 計算して映す形の指定def;
-#[path = "計算して映す形の控えdef/計算して映す形の計算errordef.rs"]
-mod 計算して映す形の計算errordef;
+#[path = "計算して映す形の控えdef/計算して映す形の計算error.rs"]
+mod 計算して映す形の計算error;
 
 pub(crate) use 強さを変える事前計算の控えdef::強さを変える事前計算の控え;
 pub(crate) use 計算して映す形の指定def::計算して映す形の指定;
-pub use 計算して映す形の計算errordef::計算して映す形の計算Error;
+pub use 計算して映す形の計算error::計算して映す形の計算Error;
 
 use std::sync::Arc;
 

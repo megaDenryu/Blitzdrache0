@@ -15,7 +15,7 @@ use crate::描画の出力の照合::基準の表def::基準Map;
 use crate::描画の出力の照合::基準の表のファイルdef::基準の表のファイル;
 use crate::描画の出力の照合::報告の項目def::報告の項目;
 use crate::描画の出力の照合::検収の入口def::検収の入口;
-use crate::描画の出力の照合::照合errordef::描画の出力の照合Error;
+use crate::描画の出力の照合::照合error::描画の出力の照合Error;
 use crate::描画の出力の照合::照合フォルダーdef::照合先;
 
 struct 破れの見本 {

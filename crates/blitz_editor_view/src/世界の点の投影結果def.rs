@@ -8,10 +8,10 @@ use blitz_math::{try_to単精度の無次元量, メートル};
 
 use crate::シーンビューの中の画素の位置;
 
-#[path = "世界の点の投影結果def/世界の点の投影結果の生成errordef.rs"]
-mod 世界の点の投影結果の生成errordef;
+#[path = "世界の点の投影結果def/世界の点の投影結果の生成error.rs"]
+mod 世界の点の投影結果の生成error;
 
-pub use 世界の点の投影結果の生成errordef::世界の点の投影結果の生成Error;
+pub use 世界の点の投影結果の生成error::世界の点の投影結果の生成Error;
 
 /// 世界の点の投影結果とは、ワールドの点が映る矩形の中の画素の位置と、その点の奥行きで画面に平行な面の1メートルが映る画素の数の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

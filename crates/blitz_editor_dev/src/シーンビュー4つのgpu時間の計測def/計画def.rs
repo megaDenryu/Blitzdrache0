@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::UIを描いた範囲の計算の有無;
 use blitz_editor::起動の入口::{アプリのウインドウの作り方, 開発用の起動の条件};
 use blitz_editor_view::ダイアログへの決め打ちの答え;
-use blitz_render::{ウィンドウ寸法, 提示の方式, 点光源の可視性};
+use blitz_render::{ウインドウ寸法, 提示の方式, 点光源の可視性};
 
 use super::計測フォルダーdef::計測フォルダー;
 use crate::起動の指定def::開発用の起動Kind;
@@ -22,7 +22,7 @@ const メインのウインドウの高さ: u32 = 1080;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct シーンビュー4つのGPU時間の計測の計画 {
     測るフレームの数: u32,
-    ウインドウの寸法: ウィンドウ寸法,
+    ウインドウの寸法: ウインドウ寸法,
 }
 
 impl M不変Data for シーンビュー4つのGPU時間の計測の計画 {}
@@ -32,7 +32,7 @@ impl Default for シーンビュー4つのGPU時間の計測の計画 {
     fn default() -> Self {
         Self {
             測るフレームの数: 既定の測るフレームの数,
-            ウインドウの寸法: ウィンドウ寸法::new(メインのウインドウの幅, メインのウインドウの高さ),
+            ウインドウの寸法: ウインドウ寸法::new(メインのウインドウの幅, メインのウインドウの高さ),
         }
     }
 }
@@ -48,7 +48,7 @@ impl シーンビュー4つのGPU時間の計測の計画 {
     }
 
     /// メインのウインドウの内側の物理寸法。
-    pub(crate) fn ウインドウの寸法(&self) -> ウィンドウ寸法 {
+    pub(crate) fn ウインドウの寸法(&self) -> ウインドウ寸法 {
         self.ウインドウの寸法
     }
 

@@ -3,7 +3,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::super::値を持つ三角形listdef::三角形の通し番号;
+use super::super::値を持つ三角形list::三角形の通し番号;
 use super::super::座標軸に沿った箱def::座標軸に沿った箱;
 
 /// 三角形の番号と箱とは、三角形の通し番号と、その三角形を囲む箱の組のことである。

@@ -41,7 +41,7 @@ impl 開発用の画面 for ゲームの開発用の画面 {
     }
 
     // F3キーを押した瞬間のみ(押しっぱなしの連打を除く)、重ねるかを切り替える。
-    fn onメインのウィンドウのイベント(&mut self, イベント: &WindowEvent) {
+    fn onメインのウインドウのイベント(&mut self, イベント: &WindowEvent) {
         let WindowEvent::KeyboardInput {
             event: KeyEvent {
                 physical_key: PhysicalKey::Code(KeyCode::F3),

@@ -24,8 +24,8 @@ mod 描く状態def;
 mod 楕円の弧def;
 #[path = "描く操作の列/経路def.rs"]
 mod 経路def;
-#[path = "描く操作の列/経路の切り抜きerrordef.rs"]
-mod 経路の切り抜きerrordef;
+#[path = "描く操作の列/経路の切り抜きerror.rs"]
+mod 経路の切り抜きerror;
 #[path = "描く操作の列/経路の区間def.rs"]
 mod 経路の区間def;
 #[path = "描く操作の列/線の形def.rs"]
@@ -50,7 +50,7 @@ pub use 描く操作def::描く操作;
 pub use 描く操作の列def::描く操作の列;
 pub use 楕円の弧def::楕円の弧;
 pub use 経路def::経路;
-pub use 経路の切り抜きerrordef::経路の切り抜きError;
+pub use 経路の切り抜きerror::経路の切り抜きError;
 pub use 経路の区間def::経路の区間;
 pub use 線の形def::線の形;
 pub use 線の端def::線の端;

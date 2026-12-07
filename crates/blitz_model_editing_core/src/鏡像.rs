@@ -26,10 +26,10 @@ mod 鏡像の側の当て先を元の側へ移す計算;
 mod 鏡像の計算;
 #[path = "鏡像/鏡像の設定def.rs"]
 mod 鏡像の設定def;
-#[path = "鏡像/鏡像の設定parameterdef.rs"]
-mod 鏡像の設定parameterdef;
-#[path = "鏡像/鏡像の設定の生成errordef.rs"]
-mod 鏡像の設定の生成errordef;
+#[path = "鏡像/鏡像の設定parameter.rs"]
+mod 鏡像の設定parameter;
+#[path = "鏡像/鏡像の設定の生成error.rs"]
+mod 鏡像の設定の生成error;
 
 #[path = "鏡像/像の側の要素の行き先def.rs"]
 mod 像の側の要素の行き先def;
@@ -63,8 +63,8 @@ mod 継ぎ目を持つ鏡像の計算;
 mod 鏡の面からの距離def;
 #[path = "鏡像/鏡の面での縛りdef.rs"]
 mod 鏡の面での縛りdef;
-#[path = "鏡像/鏡の面での縛りlistdef.rs"]
-mod 鏡の面での縛りlistdef;
+#[path = "鏡像/鏡の面での縛りlist.rs"]
+mod 鏡の面での縛りlist;
 #[path = "鏡像/鏡の面での縛り方def.rs"]
 mod 鏡の面での縛り方def;
 #[path = "鏡像/鏡の面で切った面の計算.rs"]
@@ -88,9 +88,9 @@ pub use 残す側def::残す側;
 pub(crate) use 継ぎ目の頂点の表def::継ぎ目の頂点の表;
 pub(crate) use 鏡の面からの距離def::鏡の面からの距離;
 pub(crate) use 鏡の面での縛りdef::鏡の面での縛り;
-pub(crate) use 鏡の面での縛りlistdef::鏡の面での縛りList;
+pub(crate) use 鏡の面での縛りlist::鏡の面での縛りList;
 pub(crate) use 鏡の面での縛り方def::鏡の面での縛り方;
 pub(crate) use 鏡像の下へ畳んだ値def::鏡像の下へ畳んだ値;
 pub use 鏡像の設定def::鏡像の設定;
-pub use 鏡像の設定parameterdef::鏡像の設定Parameter;
-pub use 鏡像の設定の生成errordef::鏡像の設定の生成Error;
+pub use 鏡像の設定parameter::鏡像の設定Parameter;
+pub use 鏡像の設定の生成error::鏡像の設定の生成Error;

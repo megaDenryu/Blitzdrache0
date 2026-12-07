@@ -11,8 +11,8 @@ mod tee;
 mod コード健康診断のログのファイル名def;
 #[path = "verify/コード健康診断のログ保存先def.rs"]
 mod コード健康診断のログ保存先def;
-#[path = "verify/コード健康診断の実行errordef.rs"]
-mod コード健康診断の実行errordef;
+#[path = "verify/コード健康診断の実行error.rs"]
+mod コード健康診断の実行error;
 #[path = "verify/コード健康診断の指定def.rs"]
 mod コード健康診断の指定def;
 #[path = "verify/コード健康診断の段def.rs"]
@@ -30,7 +30,7 @@ pub(crate) use ビルドのキャッシュの整理::{ビルドの中間デー�
 use sequence::コード健康診断の実行係;
 use コード健康診断のログのファイル名def::コード健康診断のログのファイル名;
 use コード健康診断のログ保存先def::コード健康診断のログ保存先;
-use コード健康診断の実行errordef::コード健康診断の実行Error;
+use コード健康診断の実行error::コード健康診断の実行Error;
 use コード健康診断の指定def::コード健康診断の指定;
 pub(crate) use コード健康診断の指定def::{マージの前を指定する引数, 最初の失敗で止める指定の引数};
 

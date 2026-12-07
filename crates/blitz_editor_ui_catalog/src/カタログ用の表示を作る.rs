@@ -6,13 +6,13 @@ use blitz_editor_view::画面のデザイン;
 use winit::{event_loop::ActiveEventLoop, window::Window};
 
 use crate::ウインドウに求める大きさdef::ウインドウに求める大きさ;
-use crate::カタログerrordef::カタログError;
+use crate::カタログerror::カタログError;
 
 pub(crate) fn try_表示を作る(
     イベントループ: &ActiveEventLoop, 最初のデザイン: 画面のデザイン, 求める大きさ: ウインドウに求める大きさ
 ) -> Result<UIだけを描くアプリのウインドウ, カタログError> {
     let 属性 = 求める大きさ.属性へ大きさを設定する(Window::default_attributes().with_title("UIのカタログ"));
-    let 表示 = UIだけを描くアプリのウインドウ::try_fromイベントループとウィンドウの属性(イベントループ, 属性)?;
+    let 表示 = UIだけを描くアプリのウインドウ::try_fromイベントループとウインドウの属性(イベントループ, 属性)?;
     最初のデザイン.toテーマ().適用する(表示.eguiの本体());
     Ok(表示)
 }

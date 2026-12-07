@@ -4,12 +4,12 @@
 mod 見せる番号def;
 #[path = "見せる欄の値def/見せる選択肢def.rs"]
 mod 見せる選択肢def;
-#[path = "見せる欄の値def/見せる選択肢の生成errordef.rs"]
-mod 見せる選択肢の生成errordef;
+#[path = "見せる欄の値def/見せる選択肢の生成error.rs"]
+mod 見せる選択肢の生成error;
 
 pub use 見せる番号def::見せる番号;
 pub use 見せる選択肢def::見せる選択肢;
-pub use 見せる選択肢の生成errordef::見せる選択肢の生成Error;
+pub use 見せる選択肢の生成error::見せる選択肢の生成Error;
 
 use blitz_math::{ラジアン, 大域メートル};
 

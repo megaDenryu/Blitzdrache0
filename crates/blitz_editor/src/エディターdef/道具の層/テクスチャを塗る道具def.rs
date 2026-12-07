@@ -8,8 +8,8 @@
 mod コアの値へ写す;
 #[path = "テクスチャを塗る道具def/ストロークdef.rs"]
 mod ストロークdef;
-#[path = "テクスチャを塗る道具def/ストロークの確定resultdef.rs"]
-mod ストロークの確定resultdef;
+#[path = "テクスチャを塗る道具def/ストロークの確定result.rs"]
+mod ストロークの確定result;
 #[path = "テクスチャを塗る道具def/塗り先def.rs"]
 mod 塗り先def;
 #[path = "テクスチャを塗る道具def/編集の道具の実装.rs"]

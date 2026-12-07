@@ -26,8 +26,8 @@ mod テストツール;
 mod インスペクターの欄def;
 #[path = "エディターでの使用状況def.rs"]
 mod エディターでの使用状況def;
-#[path = "エディターでの使用状況の判定errordef.rs"]
-mod エディターでの使用状況の判定errordef;
+#[path = "エディターでの使用状況の判定error.rs"]
+mod エディターでの使用状況の判定error;
 #[path = "エディターの利用者ごとの設定のパスの宣言.rs"]
 mod エディターの利用者ごとの設定のパスの宣言;
 #[path = "コマンドの列をファイルへ適用する工程.rs"]
@@ -36,10 +36,10 @@ mod コマンドの列をファイルへ適用する工程;
 mod ファイルと使い回す符号化結果def;
 #[path = "ファイルと操作の履歴def.rs"]
 mod ファイルと操作の履歴def;
-#[path = "ファイルの保存先の変換errordef.rs"]
-mod ファイルの保存先の変換errordef;
-#[path = "ファイルの名前を付けて保存errordef.rs"]
-mod ファイルの名前を付けて保存errordef;
+#[path = "ファイルの保存先の変換error.rs"]
+mod ファイルの保存先の変換error;
+#[path = "ファイルの名前を付けて保存error.rs"]
+mod ファイルの名前を付けて保存error;
 #[path = "ファイルの拡張子def.rs"]
 mod ファイルの拡張子def;
 #[path = "ファイルの書き手def.rs"]
@@ -50,10 +50,10 @@ mod ファイルの種類def;
 mod ファイルの種類の名前def;
 #[path = "ファイルの種類の登録簿def.rs"]
 mod ファイルの種類の登録簿def;
-#[path = "ファイルの追加errordef.rs"]
-mod ファイルの追加errordef;
-#[path = "ファイルを閉じたかresultdef.rs"]
-mod ファイルを閉じたかresultdef;
+#[path = "ファイルの追加error.rs"]
+mod ファイルの追加error;
+#[path = "ファイルを閉じたかresult.rs"]
+mod ファイルを閉じたかresult;
 #[path = "ファイルを開く係def.rs"]
 mod ファイルを開く係def;
 #[path = "ファイル格納先def.rs"]
@@ -76,8 +76,8 @@ mod プロジェクトフォルダーの実体def;
 mod リリースバージョンの番号def;
 #[path = "使用中のプロジェクトフォルダーdef.rs"]
 mod 使用中のプロジェクトフォルダーdef;
-#[path = "使用中のプロジェクトフォルダーの生成errordef.rs"]
-mod 使用中のプロジェクトフォルダーの生成errordef;
+#[path = "使用中のプロジェクトフォルダーの生成error.rs"]
+mod 使用中のプロジェクトフォルダーの生成error;
 #[path = "保存した時点def.rs"]
 mod 保存した時点def;
 #[path = "保存できるファイルdef.rs"]
@@ -88,8 +88,8 @@ mod 保存の内容def;
 mod 保存の内容の形def;
 #[path = "保存の形のバージョンdef.rs"]
 mod 保存の形のバージョンdef;
-#[path = "保存の形のバージョンの確認errordef.rs"]
-mod 保存の形のバージョンの確認errordef;
+#[path = "保存の形のバージョンの確認error.rs"]
+mod 保存の形のバージョンの確認error;
 #[path = "保存の材料def.rs"]
 mod 保存の材料def;
 #[path = "保存先def.rs"]
@@ -100,8 +100,8 @@ mod 保存先から読んだファイルdef;
 mod 保存先と保存した時点def;
 #[path = "保存先にあるファイルの扱いdef.rs"]
 mod 保存先にあるファイルの扱いdef;
-#[path = "保存先の入出力errordef.rs"]
-mod 保存先の入出力errordef;
+#[path = "保存先の入出力error.rs"]
+mod 保存先の入出力error;
 #[path = "保存先の検索結果def.rs"]
 mod 保存先の検索結果def;
 #[path = "先頭データと塊の列def.rs"]
@@ -134,16 +134,16 @@ mod 塊のバイト列def;
 mod 塊の識別子def;
 #[path = "塊の識別子の発行元def.rs"]
 mod 塊の識別子の発行元def;
-#[path = "塊の識別子の発行元の生成errordef.rs"]
-mod 塊の識別子の発行元の生成errordef;
-#[path = "壊れていたファイルの退避errordef.rs"]
-mod 壊れていたファイルの退避errordef;
+#[path = "塊の識別子の発行元の生成error.rs"]
+mod 塊の識別子の発行元の生成error;
+#[path = "壊れていたファイルの退避error.rs"]
+mod 壊れていたファイルの退避error;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
-#[path = "容れ物のreaderrordef.rs"]
-mod 容れ物のreaderrordef;
-#[path = "容れ物のファイルの確認errordef.rs"]
-mod 容れ物のファイルの確認errordef;
+#[path = "容れ物のreaderror.rs"]
+mod 容れ物のreaderror;
+#[path = "容れ物のファイルの確認error.rs"]
+mod 容れ物のファイルの確認error;
 #[path = "容れ物の固定の識別値def.rs"]
 mod 容れ物の固定の識別値def;
 #[path = "容れ物の書き込み済み情報def.rs"]
@@ -170,8 +170,8 @@ mod 履歴の項目の大きさdef;
 mod 座標軸def;
 #[path = "影響半径def.rs"]
 mod 影響半径def;
-#[path = "影響半径の生成errordef.rs"]
-mod 影響半径の生成errordef;
+#[path = "影響半径の生成error.rs"]
+mod 影響半径の生成error;
 #[path = "戻した結果def.rs"]
 mod 戻した結果def;
 #[path = "指摘の内容def.rs"]
@@ -234,14 +234,14 @@ mod 編集できるファイルdef;
 mod 編集ファイルと末尾へ足せる保存先def;
 #[path = "編集ファイルの更新番号def.rs"]
 mod 編集ファイルの更新番号def;
-#[path = "編集ファイルを開くerrordef.rs"]
-mod 編集ファイルを開くerrordef;
+#[path = "編集ファイルを開くerror.rs"]
+mod 編集ファイルを開くerror;
 #[path = "自動で書き戻すファイルdef.rs"]
 mod 自動で書き戻すファイルdef;
-#[path = "自動保存errordef.rs"]
-mod 自動保存errordef;
-#[path = "自動保存errorlistdef.rs"]
-mod 自動保存errorlistdef;
+#[path = "自動保存error.rs"]
+mod 自動保存error;
+#[path = "自動保存errorlist.rs"]
+mod 自動保存errorlist;
 #[path = "自動保存のファイルdef.rs"]
 mod 自動保存のファイルdef;
 #[path = "自動保存のファイルと失敗の通知状態def.rs"]
@@ -250,8 +250,8 @@ mod 自動保存のファイルと失敗の通知状態def;
 mod 自動保存の使い方def;
 #[path = "自動保存の候補def.rs"]
 mod 自動保存の候補def;
-#[path = "自動保存の候補listdef.rs"]
-mod 自動保存の候補listdef;
+#[path = "自動保存の候補list.rs"]
+mod 自動保存の候補list;
 #[path = "自動保存の失敗の通知状態def.rs"]
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
@@ -260,22 +260,22 @@ mod 自動保存の復旧def;
 mod 自動保存の組み方def;
 #[path = "読み書きする保存の形のバージョンdef.rs"]
 mod 読み書きする保存の形のバージョンdef;
-#[path = "読めなかった理由kinddef.rs"]
-mod 読めなかった理由kinddef;
+#[path = "読めなかった理由kind.rs"]
+mod 読めなかった理由kind;
 #[path = "読めなかった理由の判定def.rs"]
 mod 読めなかった理由の判定def;
 #[path = "識別子の付いた塊def.rs"]
 mod 識別子の付いた塊def;
-#[path = "適用したコマンドlistdef.rs"]
-mod 適用したコマンドlistdef;
+#[path = "適用したコマンドlist.rs"]
+mod 適用したコマンドlist;
 #[path = "適用した結果def.rs"]
 mod 適用した結果def;
 #[path = "重大度def.rs"]
 mod 重大度def;
 #[path = "開いた編集ファイルと読み込み情報def.rs"]
 mod 開いた編集ファイルと読み込み情報def;
-#[path = "開いているファイルlistdef.rs"]
-mod 開いているファイルlistdef;
+#[path = "開いているファイルlist.rs"]
+mod 開いているファイルlist;
 #[path = "開いているファイルの知らせの受け手def.rs"]
 mod 開いているファイルの知らせの受け手def;
 #[path = "開いているファイルの管理def.rs"]
@@ -293,17 +293,17 @@ mod 開発バージョンの番号def;
 
 pub use インスペクターの欄def::インスペクターの欄;
 pub use エディターでの使用状況def::エディターでの使用状況;
-pub use エディターでの使用状況の判定errordef::エディターでの使用状況の判定Error;
+pub use エディターでの使用状況の判定error::エディターでの使用状況の判定Error;
 pub use エディターの利用者ごとの設定のパスの宣言::{エディターの利用者ごとの設定のパス, エディターの設定のディレクトリのパス};
 pub use ファイルと使い回す符号化結果def::ファイルと使い回す符号化結果;
-pub use ファイルの保存先の変換errordef::ファイルの保存先の変換Error;
-pub use ファイルの名前を付けて保存errordef::ファイルの名前を付けて保存Error;
+pub use ファイルの保存先の変換error::ファイルの保存先の変換Error;
+pub use ファイルの名前を付けて保存error::ファイルの名前を付けて保存Error;
 pub use ファイルの拡張子def::ファイルの拡張子;
 pub use ファイルの種類def::ファイルの種類;
 pub use ファイルの種類の名前def::ファイルの種類の名前;
 pub use ファイルの種類の登録簿def::{ファイルの種類の登録Error, ファイルの種類の登録簿, ファイルの種類の登録簿のビルダー};
-pub use ファイルの追加errordef::ファイルの追加Error;
-pub use ファイルを閉じたかresultdef::ファイルを閉じたかResult;
+pub use ファイルの追加error::ファイルの追加Error;
+pub use ファイルを閉じたかresult::ファイルを閉じたかResult;
 pub use プロジェクトの名前def::{プロジェクトの名前, プロジェクトの名前の生成Error};
 pub use プロジェクトの見分けdef::プロジェクトの見分け;
 pub use プロジェクトの識別子def::{プロジェクトの識別子, プロジェクトの識別子の生成Error};
@@ -313,15 +313,15 @@ pub use プロジェクトフォルダーの下の保存先def::プロジェク�
 pub use プロジェクトフォルダーの実体def::try_同じプロジェクトフォルダーか;
 pub use リリースバージョンの番号def::リリースバージョンの番号;
 pub use 使用中のプロジェクトフォルダーdef::使用中のプロジェクトフォルダー;
-pub use 使用中のプロジェクトフォルダーの生成errordef::使用中のプロジェクトフォルダーの生成Error;
+pub use 使用中のプロジェクトフォルダーの生成error::使用中のプロジェクトフォルダーの生成Error;
 pub use 保存した時点def::保存した時点;
 pub use 保存できるファイルdef::保存できるファイル;
 pub use 保存の内容def::保存の内容;
 pub use 保存の内容の形def::保存の内容の形;
 pub use 保存の形のバージョンdef::保存の形のバージョン;
-pub use 保存の形のバージョンの確認errordef::保存の形のバージョンの確認Error;
+pub use 保存の形のバージョンの確認error::保存の形のバージョンの確認Error;
 pub use 保存先def::保存先;
-pub use 保存先の入出力errordef::保存先の入出力Error;
+pub use 保存先の入出力error::保存先の入出力Error;
 pub use 保存先の検索結果def::保存先の検索結果;
 pub use 先頭データと塊の列def::先頭データと塊の列;
 pub use 入出力の向きdef::入出力の向き;
@@ -336,9 +336,9 @@ pub use 型を消したファイルdef::型を消したファイル;
 pub use 塊のバイト列def::塊のバイト列;
 pub use 塊の識別子def::塊の識別子;
 pub use 塊の識別子の発行元def::塊の識別子の発行元;
-pub use 塊の識別子の発行元の生成errordef::塊の識別子の発行元の生成Error;
-pub use 壊れていたファイルの退避errordef::壊れていたファイルの退避Error;
-pub use 容れ物のreaderrordef::容れ物のreadError;
+pub use 塊の識別子の発行元の生成error::塊の識別子の発行元の生成Error;
+pub use 壊れていたファイルの退避error::壊れていたファイルの退避Error;
+pub use 容れ物のreaderror::容れ物のreadError;
 pub use 容れ物の固定の識別値def::容れ物の固定の識別値;
 pub use 容れ物の書き込み済み情報def::容れ物の書き込み済み情報;
 pub use 容れ物の見出しdef::容れ物の見出し;
@@ -350,7 +350,7 @@ pub use 履歴の通し番号def::履歴の通し番号;
 pub use 履歴の項目の大きさdef::履歴の項目の大きさ;
 pub use 座標軸def::座標軸;
 pub use 影響半径def::影響半径;
-pub use 影響半径の生成errordef::影響半径の生成Error;
+pub use 影響半径の生成error::影響半径の生成Error;
 pub use 戻した結果def::戻した結果;
 pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
 pub use 操作の名前def::操作の名前;
@@ -377,21 +377,21 @@ pub use 種類の拡張子とプロジェクトフォルダーdef::種類の拡�
 pub use 種類の登録簿とプロジェクトフォルダーdef::種類の登録簿とプロジェクトフォルダー;
 pub use 編集できるファイルdef::編集できるファイル;
 pub use 編集ファイルの更新番号def::編集ファイルの更新番号;
-pub use 編集ファイルを開くerrordef::編集ファイルを開くError;
+pub use 編集ファイルを開くerror::編集ファイルを開くError;
 pub use 自動で書き戻すファイルdef::自動で書き戻すファイル;
-pub use 自動保存errordef::自動保存Error;
-pub use 自動保存errorlistdef::自動保存ErrorList;
+pub use 自動保存error::自動保存Error;
+pub use 自動保存errorlist::自動保存ErrorList;
 pub use 自動保存の使い方def::自動保存の使い方;
-pub use 自動保存の候補listdef::自動保存の候補List;
+pub use 自動保存の候補list::自動保存の候補List;
 pub use 自動保存の復旧def::自動保存の復旧;
 pub use 自動保存の組み方def::自動保存の組み方;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
-pub use 読めなかった理由kinddef::読めなかった理由Kind;
+pub use 読めなかった理由kind::読めなかった理由Kind;
 pub use 読めなかった理由の判定def::読めなかった理由の判定;
 pub use 識別子の付いた塊def::識別子の付いた塊;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;
-pub use 開いているファイルlistdef::開いているファイルList;
+pub use 開いているファイルlist::開いているファイルList;
 pub use 開いているファイルの知らせの受け手def::開いているファイルの知らせの受け手;
 pub use 開いているファイルの管理def::開いているファイルの管理;
 pub use 開いている編集ファイルdef::開いている編集ファイル;

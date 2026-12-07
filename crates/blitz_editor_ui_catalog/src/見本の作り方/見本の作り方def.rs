@@ -8,7 +8,7 @@ use sengen_egui::{入力の部品, 容器, 表示の部品};
 use super::エディターのボタンの見本;
 use super::エディターのボタンの部品def::エディターのボタンの部品;
 use super::エディターの部品の組み合わせの見本;
-use super::マスの見本resultdef::マスの見本Result;
+use super::マスの見本result::マスの見本Result;
 use super::入力の見本;
 use super::分類ごとの見本の作り方def::分類ごとの見本の作り方;
 use super::容器の見本;

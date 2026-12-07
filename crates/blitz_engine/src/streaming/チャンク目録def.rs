@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use super::{チャンク一辺def::チャンク一辺, チャンク目録の登録errordef::チャンク目録の登録Error};
+use super::{チャンク一辺def::チャンク一辺, チャンク目録の登録error::チャンク目録の登録Error};
 use crate::{アセットID, チャンク座標};
 
 #[derive(Debug)]

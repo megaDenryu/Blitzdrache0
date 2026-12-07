@@ -1,5 +1,5 @@
 //! 層が所有する名前付きの変位。
-use super::入力へ写した変位listdef::入力へ写した変位List;
+use super::入力へ写した変位list::入力へ写した変位List;
 use super::変位の写し直しdef::変位の写し直し;
 use super::編集時の控え;
 use super::{シェイプキーの名前, シェイプキーの強さ, シェイプキーの識別子};

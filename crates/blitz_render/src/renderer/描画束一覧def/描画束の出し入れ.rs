@@ -19,7 +19,7 @@ use crate::error::{シーンの差し替えError, レンダラーError};
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::フレーム構成def::フレーム構成;
 use crate::描画シーン素材def::描画シーン素材;
-use crate::描画束iddef::{描画束ID, 描画束の出どころID};
+use crate::描画束id::{描画束ID, 描画束の出どころID};
 
 impl 描画束一覧 {
     /// 新しい描画束の出どころを開き、そのIDを返す。

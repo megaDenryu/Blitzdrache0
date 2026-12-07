@@ -6,20 +6,20 @@
 mod 箱のメッシュの計算;
 #[path = "箱のメッシュ/箱の分割数def.rs"]
 mod 箱の分割数def;
-#[path = "箱のメッシュ/箱の分割数の生成errordef.rs"]
-mod 箱の分割数の生成errordef;
+#[path = "箱のメッシュ/箱の分割数の生成error.rs"]
+mod 箱の分割数の生成error;
 #[path = "箱のメッシュ/箱の寸法def.rs"]
 mod 箱の寸法def;
-#[path = "箱のメッシュ/箱の寸法parameterdef.rs"]
-mod 箱の寸法parameterdef;
-#[path = "箱のメッシュ/箱の寸法の生成errordef.rs"]
-mod 箱の寸法の生成errordef;
+#[path = "箱のメッシュ/箱の寸法parameter.rs"]
+mod 箱の寸法parameter;
+#[path = "箱のメッシュ/箱の寸法の生成error.rs"]
+mod 箱の寸法の生成error;
 #[path = "箱のメッシュ/箱の寸法の項目def.rs"]
 mod 箱の寸法の項目def;
 
 pub use 箱の分割数def::箱の分割数;
-pub use 箱の分割数の生成errordef::箱の分割数の生成Error;
+pub use 箱の分割数の生成error::箱の分割数の生成Error;
 pub use 箱の寸法def::箱の寸法;
-pub use 箱の寸法parameterdef::箱の寸法Parameter;
-pub use 箱の寸法の生成errordef::箱の寸法の生成Error;
+pub use 箱の寸法parameter::箱の寸法Parameter;
+pub use 箱の寸法の生成error::箱の寸法の生成Error;
 pub use 箱の寸法の項目def::箱の寸法の項目;

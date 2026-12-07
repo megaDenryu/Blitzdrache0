@@ -5,7 +5,7 @@
 use blitz_collision::shape::{任意姿勢の直方体, 直方体の軸ごとの半分の長さ};
 
 use super::接触の品質と時間の構成値def::接触の品質と時間の構成値;
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::接触の空間と世界def::接触の空間と世界;
 use super::接触の解法ソルバーdef::接触の解法ソルバー;
 use super::接触履歴の保持def::接触履歴の保持;

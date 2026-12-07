@@ -17,7 +17,7 @@ use blitz_file::絶対ファイルパス;
 use std::process::{Command, ExitCode};
 
 use super::tee::端末とログの両方へ流す出力係;
-use super::コード健康診断の実行errordef::コード健康診断の実行Error;
+use super::コード健康診断の実行error::コード健康診断の実行Error;
 use super::コード健康診断の指定def::{コード健康診断の指定, 失敗後の進め方};
 use super::コード健康診断の段def::コード健康診断の段;
 use super::コード健康診断の経過def::{コード健康診断の経過, 段の経過};

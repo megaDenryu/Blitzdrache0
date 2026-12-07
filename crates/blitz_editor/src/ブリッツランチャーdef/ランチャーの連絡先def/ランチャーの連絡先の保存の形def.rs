@@ -4,7 +4,7 @@ use blitz_editor_core::{リリースバージョンの番号, 読み書きする
 use blitz_editor_gateway::ポート番号;
 
 use super::ランチャーの連絡先;
-use super::ランチャーの連絡先のreaderrordef::ランチャーの連絡先のreadError;
+use super::ランチャーの連絡先のreaderror::ランチャーの連絡先のreadError;
 use crate::連絡先のファイルdef::プロセスの番号の欄;
 use blitz_form_version_json::JSONの書き方;
 

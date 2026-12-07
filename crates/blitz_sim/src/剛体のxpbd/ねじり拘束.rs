@@ -12,7 +12,7 @@ use super::participant::姿勢自由度の参加者;
 use super::rotational_compliance::{回転のコンプライアンス, 回転のコンプライアンスの生成Error};
 use super::ねじり拘束の一回の射影の結果def::ねじり拘束の一回の射影の結果;
 use super::回転のラグランジュ乗数def::回転のラグランジュ乗数;
-use super::回転のラグランジュ乗数の生成errordef::回転のラグランジュ乗数の生成Error;
+use super::回転のラグランジュ乗数の生成error::回転のラグランジュ乗数の生成Error;
 use crate::xpbd::刻み幅;
 
 /// 静的な引数: 静止の相対姿勢(A局所で表したBの姿勢の基準)・共有する軸(A局所)・コンプライアンス。

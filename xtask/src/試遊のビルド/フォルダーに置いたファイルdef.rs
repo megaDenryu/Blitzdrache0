@@ -6,7 +6,7 @@
 use blitz_dev_build_record::{ファイルの記載, 内容の識別値, 記録されるファイルの役割Kind};
 use blitz_file::絶対ファイルパス;
 
-use super::フォルダーへの配置errordef::フォルダーへの配置Error;
+use super::フォルダーへの配置error::フォルダーへの配置Error;
 
 pub(super) struct フォルダーに置いたファイル {
     パス: 絶対ファイルパス,

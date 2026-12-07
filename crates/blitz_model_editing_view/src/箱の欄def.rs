@@ -9,7 +9,7 @@ use blitz_model_editing_core::{箱の寸法, 箱の寸法Parameter};
 
 use crate::モデル編集の欄def::モデル編集の欄;
 use crate::欄の値の変換::{try_to箱の分割数, try_to長さ};
-use crate::欄の確定errordef::欄の確定Error;
+use crate::欄の確定error::欄の確定Error;
 
 /// 箱の項目とは、箱の寸法の欄1つ分の区別(幅・奥行き・高さ・X の分割数・Y の分割数・Z の分割数)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

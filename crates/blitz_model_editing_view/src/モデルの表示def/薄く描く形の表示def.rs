@@ -17,7 +17,7 @@ use blitz_engine::世界の境界箱;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
 use crate::ファイルの中の形の識別子と更新番号def::ファイルの中の形の識別子と更新番号;
-use crate::薄く描く形listdef::薄く描く形List;
+use crate::薄く描く形list::薄く描く形List;
 use 薄く描く形の描画状態def::薄く描く形の描画状態;
 
 pub use 描けなかった形def::描けなかった形;

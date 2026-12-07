@@ -7,7 +7,7 @@ use std::time::SystemTime;
 
 use super::バイト数をu64へ変換する;
 use super::ファイル内の範囲def::ファイル内の範囲;
-use super::保存単位のreaderrordef::保存単位のreadError;
+use super::保存単位のreaderror::保存単位のreadError;
 pub(super) trait 容れ物の読み込み元 {
     type 入出力Error;
     const バッファを使うか: bool = false;

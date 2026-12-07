@@ -30,7 +30,7 @@ pub(in crate::再生の層の実装def) use 受け取りの振り分けの答え
 use blitz_editor_view::ゲームビュー欄の前回の状態;
 use blitz_engine::カメラの操作意図;
 use blitz_game_host::{カメラ操作の適用の方式, 入力状態};
-use blitz_render::{ウィンドウ寸法, シーンの描画寸法, シーンを描く矩形, 提示画像の中のカーソルの位置};
+use blitz_render::{ウインドウ寸法, シーンの描画寸法, シーンを描く矩形, 提示画像の中のカーソルの位置};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
@@ -113,7 +113,7 @@ impl ゲームへの入力の受け取りの状態 {
     }
 
     /// ゲームビューの欄の物理矩形から、ゲームの視点の描画寸法を求める。
-    pub(in crate::再生の層の実装def) fn calcゲームの視点の寸法(&self, 全面の寸法: ウィンドウ寸法) -> シーンの描画寸法 {
+    pub(in crate::再生の層の実装def) fn calcゲームの視点の寸法(&self, 全面の寸法: ウインドウ寸法) -> シーンの描画寸法 {
         self.ゲームビューの欄の物理矩形.calcゲームの視点の寸法(全面の寸法)
     }
 }

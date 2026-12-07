@@ -12,7 +12,7 @@ use crate::vulkan::残しておく3dの絵def::残しておく3Dの絵の画像�
 #[cfg(feature = "重ね描き")]
 use crate::vulkan::重ね描き::重ね描き描画入力;
 use crate::映し方と描き方def::完全な描き方;
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 
 use super::描き方と映し方の組def::描き方と映し方の組;
 use super::空の描き方の材料def::空の描き方の材料;

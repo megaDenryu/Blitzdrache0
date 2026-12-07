@@ -3,7 +3,7 @@
 
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::skinning::スキニングの資源;
-use crate::描画束iddef::描画束の中の対象;
+use crate::描画束id::描画束の中の対象;
 
 pub(in crate::renderer) struct 付けたスキン {
     対象: 描画束の中の対象,

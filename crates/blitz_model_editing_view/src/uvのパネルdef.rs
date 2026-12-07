@@ -47,8 +47,8 @@ mod ファイルを映すパネルの値の実装;
 mod ファイルを映すパネルの実装;
 #[path = "uvのパネルdef/ブラシの色のsrgbの変換.rs"]
 mod ブラシの色のsrgbの変換;
-#[path = "uvのパネルdef/共有される面の角の識別子setdef.rs"]
-mod 共有される面の角の識別子setdef;
+#[path = "uvのパネルdef/共有される面の角の識別子set.rs"]
+mod 共有される面の角の識別子set;
 #[path = "uvのパネルdef/動かす面の角def.rs"]
 mod 動かす面の角def;
 #[path = "uvのパネルdef/塗るモードの欄の出来事を当てる計算.rs"]

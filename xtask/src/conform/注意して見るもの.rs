@@ -11,13 +11,13 @@ mod 参照先のない記録def;
 mod 型の分量の注意def;
 #[path = "注意して見るもの/注意して見るものdef.rs"]
 mod 注意して見るものdef;
-#[path = "注意して見るもの/注意して見るものlistdef.rs"]
-mod 注意して見るものlistdef;
+#[path = "注意して見るもの/注意して見るものlist.rs"]
+mod 注意して見るものlist;
 #[path = "注意して見るもの/行数の注意def.rs"]
 mod 行数の注意def;
 
 pub use 参照先のない記録def::参照先のない記録;
 pub use 型の分量の注意def::型の分量の注意;
 pub use 注意して見るものdef::注意して見るもの;
-pub use 注意して見るものlistdef::注意して見るものList;
+pub use 注意して見るものlist::注意して見るものList;
 pub use 行数の注意def::行数の注意;

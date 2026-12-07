@@ -12,14 +12,14 @@ mod スキンの層の像の側の失われる値の計算;
 mod スキンの層の計算;
 #[path = "属性の層の形/スキンウェイトの控えdef.rs"]
 mod スキンウェイトの控えdef;
-#[path = "属性の層の形/スキンウェイトの控えの生成errordef.rs"]
-mod スキンウェイトの控えの生成errordef;
+#[path = "属性の層の形/スキンウェイトの控えの生成error.rs"]
+mod スキンウェイトの控えの生成error;
 #[path = "属性の層の形/属性の層def.rs"]
 mod 属性の層def;
 #[path = "属性の層の形/控えた形def.rs"]
 mod 控えた形def;
-#[path = "属性の層の形/控えた形の生成errordef.rs"]
-mod 控えた形の生成errordef;
+#[path = "属性の層の形/控えた形の生成error.rs"]
+mod 控えた形の生成error;
 #[path = "属性の層の形/控えた形の畳み方def.rs"]
 mod 控えた形の畳み方def;
 #[path = "属性の層の形/控えた形の畳み方の変位の計算.rs"]
@@ -32,28 +32,28 @@ mod 控えた形の頂点の畳み先def;
 mod 控えた形を鏡像の下へ移す計算;
 #[path = "属性の層の形/材質の割り当てdef.rs"]
 mod 材質の割り当てdef;
-#[path = "属性の層の形/材質の割り当てmapdef.rs"]
-mod 材質の割り当てmapdef;
+#[path = "属性の層の形/材質の割り当てmap.rs"]
+mod 材質の割り当てmap;
 #[path = "属性の層の形/材質の層def.rs"]
 mod 材質の層def;
 #[path = "属性の層の形/材質の層の像の側の失われる値の計算.rs"]
 mod 材質の層の像の側の失われる値の計算;
-#[path = "属性の層の形/材質の層の生成errordef.rs"]
-mod 材質の層の生成errordef;
+#[path = "属性の層の形/材質の層の生成error.rs"]
+mod 材質の層の生成error;
 #[path = "属性の層の形/材質の層の計算.rs"]
 mod 材質の層の計算;
 
 pub use スキンの層def::スキンの層;
 pub(crate) use スキンウェイトの控えdef::スキンウェイトの控え;
-pub use スキンウェイトの控えの生成errordef::スキンウェイトの控えの生成Error;
+pub use スキンウェイトの控えの生成error::スキンウェイトの控えの生成Error;
 pub use 属性の層def::属性の層;
 pub(crate) use 控えた形def::控えた形;
-pub use 控えた形の生成errordef::控えた形の生成Error;
+pub use 控えた形の生成error::控えた形の生成Error;
 pub(crate) use 控えた形の畳み方def::控えた形の畳み方;
 pub use 材質の割り当てdef::材質の割り当て;
-use 材質の割り当てmapdef::材質の割り当てMap;
+use 材質の割り当てmap::材質の割り当てMap;
 pub use 材質の層def::材質の層;
-pub use 材質の層の生成errordef::材質の層の生成Error;
+pub use 材質の層の生成error::材質の層の生成Error;
 
 #[path = "属性の層の形/シェイプキーの層の形.rs"]
 mod シェイプキーの層の形;

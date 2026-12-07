@@ -7,7 +7,7 @@ use std::process::Output;
 
 use blitz_file::絶対ファイルパス;
 
-use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
+use super::インストーラーの組み立てerror::インストーラーの組み立てError;
 use super::ライセンス表示の生成の警告def::ライセンス表示の生成の警告;
 use super::ワークスペースのクレート名の一覧def::ワークスペースのクレート名Set;
 

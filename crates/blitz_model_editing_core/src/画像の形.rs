@@ -11,20 +11,20 @@ mod 仮に塗った画像def;
 mod 区画の位置def;
 #[path = "画像の形/名前付きの画像def.rs"]
 mod 名前付きの画像def;
-#[path = "画像の形/名前付きの画像mapdef.rs"]
-mod 名前付きの画像mapdef;
+#[path = "画像の形/名前付きの画像map.rs"]
+mod 名前付きの画像map;
 #[path = "画像の形/塗る割合def.rs"]
 mod 塗る割合def;
-#[path = "画像の形/塗る割合の生成errordef.rs"]
-mod 塗る割合の生成errordef;
-#[path = "画像の形/成分の境目listdef.rs"]
-mod 成分の境目listdef;
-#[path = "画像の形/成分の線形の値listdef.rs"]
-mod 成分の線形の値listdef;
-#[path = "画像の形/書き換える区画mapdef.rs"]
-mod 書き換える区画mapdef;
-#[path = "画像の形/書き換える区画mapの生成errordef.rs"]
-mod 書き換える区画mapの生成errordef;
+#[path = "画像の形/塗る割合の生成error.rs"]
+mod 塗る割合の生成error;
+#[path = "画像の形/成分の境目list.rs"]
+mod 成分の境目list;
+#[path = "画像の形/成分の線形の値list.rs"]
+mod 成分の線形の値list;
+#[path = "画像の形/書き換える区画map.rs"]
+mod 書き換える区画map;
+#[path = "画像の形/書き換える区画mapの生成error.rs"]
+mod 書き換える区画mapの生成error;
 #[path = "画像の形/画像def.rs"]
 mod 画像def;
 #[path = "画像の形/画像のストロークdef.rs"]
@@ -33,28 +33,28 @@ mod 画像のストロークdef;
 mod 画像のブラシdef;
 #[path = "画像の形/画像の区画def.rs"]
 mod 画像の区画def;
-#[path = "画像の形/画像の区画の生成errordef.rs"]
-mod 画像の区画の生成errordef;
+#[path = "画像の形/画像の区画の生成error.rs"]
+mod 画像の区画の生成error;
 #[path = "画像の形/画像の名前def.rs"]
 mod 画像の名前def;
 #[path = "画像の形/画像の寸法def.rs"]
 mod 画像の寸法def;
-#[path = "画像の形/画像の寸法の生成errordef.rs"]
-mod 画像の寸法の生成errordef;
+#[path = "画像の形/画像の寸法の生成error.rs"]
+mod 画像の寸法の生成error;
 #[path = "画像の形/画像の復号.rs"]
 mod 画像の復号;
-#[path = "画像の形/画像の復号errordef.rs"]
-mod 画像の復号errordef;
+#[path = "画像の形/画像の復号error.rs"]
+mod 画像の復号error;
 #[path = "画像の形/画像の識別子def.rs"]
 mod 画像の識別子def;
 #[path = "画像の形/画像上の位置def.rs"]
 mod 画像上の位置def;
-#[path = "画像の形/画像上の位置の置き換えerrordef.rs"]
-mod 画像上の位置の置き換えerrordef;
+#[path = "画像の形/画像上の位置の置き換えerror.rs"]
+mod 画像上の位置の置き換えerror;
 #[path = "画像の形/画素で数えた半径def.rs"]
 mod 画素で数えた半径def;
-#[path = "画像の形/画素で数えた半径の生成errordef.rs"]
-mod 画素で数えた半径の生成errordef;
+#[path = "画像の形/画素で数えた半径の生成error.rs"]
+mod 画素で数えた半径の生成error;
 #[path = "画像の形/画素で数えた距離の二乗def.rs"]
 mod 画素で数えた距離の二乗def;
 #[path = "画像の形/画素の番号def.rs"]
@@ -65,8 +65,8 @@ mod 画素の範囲def;
 mod 画素の色def;
 #[path = "画像の形/線形の色def.rs"]
 mod 線形の色def;
-#[path = "画像の形/線形の色の生成errordef.rs"]
-mod 線形の色の生成errordef;
+#[path = "画像の形/線形の色の生成error.rs"]
+mod 線形の色の生成error;
 #[path = "画像の形/行の中の横の区間def.rs"]
 mod 行の中の横の区間def;
 #[path = "画像の形/行順の画素def.rs"]
@@ -75,40 +75,40 @@ mod 行順の画素def;
 mod 触れた区画def;
 #[path = "画像の形/足す軌跡def.rs"]
 mod 足す軌跡def;
-#[path = "画像の形/距離が縮んだ画素listdef.rs"]
-mod 距離が縮んだ画素listdef;
+#[path = "画像の形/距離が縮んだ画素list.rs"]
+mod 距離が縮んだ画素list;
 
 use ブラシの軌跡の線分def::ブラシの軌跡の線分;
 pub use 仮に塗った画像def::仮に塗った画像;
 pub use 区画の位置def::区画の位置;
 pub use 名前付きの画像def::名前付きの画像;
-pub use 名前付きの画像mapdef::名前付きの画像Map;
+pub use 名前付きの画像map::名前付きの画像Map;
 pub use 塗る割合def::塗る割合;
-pub use 塗る割合の生成errordef::塗る割合の生成Error;
-pub use 書き換える区画mapdef::書き換える区画Map;
-pub use 書き換える区画mapの生成errordef::書き換える区画Mapの生成Error;
+pub use 塗る割合の生成error::塗る割合の生成Error;
+pub use 書き換える区画map::書き換える区画Map;
+pub use 書き換える区画mapの生成error::書き換える区画Mapの生成Error;
 pub use 画像def::画像;
 pub use 画像のストロークdef::画像のストローク;
 pub use 画像のブラシdef::画像のブラシ;
 pub use 画像の区画def::画像の区画;
-pub use 画像の区画の生成errordef::画像の区画の生成Error;
+pub use 画像の区画の生成error::画像の区画の生成Error;
 pub use 画像の名前def::画像の名前;
 pub use 画像の寸法def::画像の寸法;
-pub use 画像の寸法の生成errordef::画像の寸法の生成Error;
-pub use 画像の復号errordef::画像の復号Error;
+pub use 画像の寸法の生成error::画像の寸法の生成Error;
+pub use 画像の復号error::画像の復号Error;
 pub use 画像の識別子def::画像の識別子;
 pub use 画像上の位置def::画像上の位置;
-pub use 画像上の位置の置き換えerrordef::画像上の位置の置き換えError;
+pub use 画像上の位置の置き換えerror::画像上の位置の置き換えError;
 pub use 画素で数えた半径def::画素で数えた半径;
-pub use 画素で数えた半径の生成errordef::画素で数えた半径の生成Error;
+pub use 画素で数えた半径の生成error::画素で数えた半径の生成Error;
 use 画素で数えた距離の二乗def::画素で数えた距離の二乗;
 use 画素の番号def::画素の番号;
 use 画素の範囲def::画素の範囲;
 pub use 画素の色def::画素の色;
 pub use 線形の色def::線形の色;
-pub use 線形の色の生成errordef::線形の色の生成Error;
+pub use 線形の色の生成error::線形の色の生成Error;
 use 行の中の横の区間def::行の中の横の区間;
 use 行順の画素def::行順の画素;
 use 触れた区画def::触れた区画;
 use 足す軌跡def::足す軌跡;
-use 距離が縮んだ画素listdef::距離が縮んだ画素List;
+use 距離が縮んだ画素list::距離が縮んだ画素List;

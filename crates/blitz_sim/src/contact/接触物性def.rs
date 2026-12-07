@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断15: 接触物性は両表面の物性から混合則で決め、既定則と材質対の上書き表を持つ」
 
 use super::反発係数def::反発係数;
-use super::接触物性の生成errordef::接触物性の生成Error;
+use super::接触物性の生成error::接触物性の生成Error;
 use super::摩擦係数def::摩擦係数;
 use super::表面物性def::表面物性;
 
