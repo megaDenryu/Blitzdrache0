@@ -1,7 +1,7 @@
 //! 開いたプロジェクトを作れなかった理由。利用者へ出す文は、起動の流れが OS の知らせの画面へ出すため、`Display` の文は利用者が読める日本語で書く。
 
 use crate::エディターの連絡先def::エディターの連絡先;
-use crate::エディターの連絡先def::連絡先のreaderror::連絡先のreadError;
+use crate::エディターの連絡先def::連絡先のread_error::連絡先のreadError;
 use crate::プロジェクトの目印def::目印のreadError;
 use crate::前に出す頼みの通信::前に出す頼みの待ち受けの開始error::前に出す頼みの待ち受けの開始Error;
 use crate::連絡先のファイルdef::連絡先のwriteError;

@@ -19,8 +19,8 @@ mod シェイプキーの層素データdef;
 mod スキンの層の値の確認error;
 #[path = "保存の形/スキンの層素データdef.rs"]
 mod スキンの層素データdef;
-#[path = "保存の形/モデルのreaderror.rs"]
-mod モデルのreaderror;
+#[path = "保存の形/モデルのread_error.rs"]
+mod モデルのread_error;
 #[path = "保存の形/モデルの値の確認error.rs"]
 mod モデルの値の確認error;
 #[path = "保存の形/モデルの先頭データの素データdef.rs"]
@@ -87,8 +87,8 @@ mod 画像の値の確認error;
 mod 画像の区画の符号化結果def;
 #[path = "保存の形/符号化した区画def.rs"]
 mod 符号化した区画def;
-#[path = "保存の形/符号化した区画のparseerror.rs"]
-mod 符号化した区画のparseerror;
+#[path = "保存の形/符号化した区画のparse_error.rs"]
+mod 符号化した区画のparse_error;
 #[path = "保存の形/箱の中の操作素データdef.rs"]
 mod 箱の中の操作素データdef;
 #[path = "保存の形/箱素データdef.rs"]
@@ -132,14 +132,14 @@ use 面取りの設定素データdef::面取りの設定素データ;
 use 頂点の移動の控え素データdef::頂点の移動の控え素データ;
 use 骨素データdef::骨素データ;
 
-pub use モデルのreaderror::モデルのreadError;
+pub use モデルのread_error::モデルのreadError;
 pub use モデルの値の確認error::モデルの値の確認Error;
 pub use モデルの先頭データの素データdef::モデルの先頭データの素データ;
 pub use モデル全体の値と区画の符号化結果def::モデル全体の値と区画の符号化結果;
 pub use 材質の値の確認error::材質の値の確認Error;
 pub use 画像の値の確認error::画像の値の確認Error;
 pub use 画像の区画の符号化結果def::画像の区画の符号化結果;
-pub use 符号化した区画のparseerror::符号化した区画のparseError;
+pub use 符号化した区画のparse_error::符号化した区画のparseError;
 
 pub use uvの層の値の確認error::UVの層の値の確認Error;
 pub use シェイプキーの層の値の確認error::シェイプキーの層の値の確認Error;

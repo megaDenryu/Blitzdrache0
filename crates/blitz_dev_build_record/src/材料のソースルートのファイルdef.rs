@@ -9,8 +9,8 @@ use std::path::Path;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::出力先のパスの宣言::開発中のビルド出力先のパス;
-use super::材料のソースルートのreaderror::材料のソースルートのreadError;
-use super::材料のソースルートのwriteerror::材料のソースルートのwriteError;
+use super::材料のソースルートのread_error::材料のソースルートのreadError;
+use super::材料のソースルートのwrite_error::材料のソースルートのwriteError;
 
 /// 出力先の中の材料のソースルートのファイル。
 #[derive(Debug, Clone, PartialEq, Eq)]

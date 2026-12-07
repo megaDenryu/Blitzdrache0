@@ -6,7 +6,7 @@
 use blitz_design::M共有される不変Data;
 use blitz_game_catalog::目録;
 
-use crate::目録のファイルのreaderror::目録のファイルのreadError;
+use crate::目録のファイルのread_error::目録のファイルのreadError;
 
 /// 目録の状態とは、プロジェクトの目録のファイルを読んだ結果であり、読めた目録か、読めなかった理由かのどちらかである。
 #[derive(Debug, PartialEq)]

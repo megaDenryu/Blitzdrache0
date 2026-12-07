@@ -20,8 +20,8 @@ mod エンジン材質名の生成error;
 mod 地表層ごとの材質索引def;
 #[path = "地表層テクスチャ集/地表層テクスチャ集def.rs"]
 mod 地表層テクスチャ集def;
-#[path = "地表層テクスチャ集/地表層テクスチャ集のreaderror.rs"]
-mod 地表層テクスチャ集のreaderror;
+#[path = "地表層テクスチャ集/地表層テクスチャ集のread_error.rs"]
+mod 地表層テクスチャ集のread_error;
 #[path = "地表層テクスチャ集/地表層テクスチャ集の安定id.rs"]
 mod 地表層テクスチャ集の安定id;
 
@@ -32,7 +32,7 @@ pub use エンジン材質名def::エンジン材質名;
 pub use エンジン材質名の生成error::エンジン材質名の生成Error;
 pub use 地表層ごとの材質索引def::地表層ごとの材質索引;
 pub use 地表層テクスチャ集def::地表層テクスチャ集;
-pub use 地表層テクスチャ集のreaderror::地表層テクスチャ集のreadError;
+pub use 地表層テクスチャ集のread_error::地表層テクスチャ集のreadError;
 pub use 地表層テクスチャ集の安定id::世界の地表層テクスチャ集の安定IDの文字列;
 
 /// 実行時形式との往復は`asset/実行時形式/地表層テクスチャ集の版1`が実装し、その入口をここから見せ直す。

@@ -5,7 +5,7 @@ use std::io::{ErrorKind, Read};
 use std::net::TcpStream;
 use std::time::Instant;
 
-use super::行のreaderror::行のreadError;
+use super::行のread_error::行のreadError;
 use super::{行の長さの上限, 通信の時間の上限};
 
 /// 接続から改行までの1行を読む。時間の上限は、1行を読み終えるまでの全体に掛ける通信の時間の上限である。長さの上限は、改行を除いた行の長さの上限である。改行より後ろに届いたバイトは捨てる。

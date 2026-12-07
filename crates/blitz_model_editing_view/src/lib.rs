@@ -250,8 +250,8 @@ mod 照らし合わせの控えdef;
 mod 画像と材質のパネルdef;
 #[path = "画面の寸法.rs"]
 mod 画面の寸法;
-#[path = "目録のファイルのreaderror.rs"]
-mod 目録のファイルのreaderror;
+#[path = "目録のファイルのread_error.rs"]
+mod 目録のファイルのread_error;
 #[path = "目録の状態def.rs"]
 mod 目録の状態def;
 #[path = "確定前の欄の入力def.rs"]
@@ -369,7 +369,7 @@ pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
 pub use 木の一覧のパネルdef::木の一覧のパネル;
 pub use 画像と材質のパネルdef::画像と材質のパネル;
-pub use 目録のファイルのreaderror::目録のファイルのreadError;
+pub use 目録のファイルのread_error::目録のファイルのreadError;
 pub use 目録の状態def::目録の状態;
 pub use 色で塗り分ける値def::色で塗り分ける値;
 pub use 薄く描く形list::薄く描く形List;
