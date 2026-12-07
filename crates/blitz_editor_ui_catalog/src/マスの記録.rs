@@ -19,8 +19,8 @@ mod 文字の計測値def;
 mod 文字の計測結果def;
 #[path = "マスの記録/注記の揃え直しdef.rs"]
 mod 注記の揃え直しdef;
-#[path = "マスの記録/記録した種類def.rs"]
-mod 記録した種類def;
+#[path = "マスの記録/記録した部品の種類def.rs"]
+mod 記録した部品の種類def;
 #[path = "マスの記録/記録を添えた描き手の組def.rs"]
 mod 記録を添えた描き手の組def;
 #[path = "マスの記録/部品の文字の色.rs"]
