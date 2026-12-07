@@ -7,7 +7,7 @@ use super::{建物外形カタログ, 建物外形カタログreadError, 建物�
 impl 建物外形カタログ {
     pub(super) fn check(&self) -> Result<(), 建物外形カタログreadError> {
         if self.形式版 != 建物外形カタログの現在の形式版 {
-            return Err(建物外形カタログreadError::未対応の形式版 {
+            return Err(建物外形カタログreadError::未対応の形式のバージョン {
                 実際: self.形式版,
                 対応: 建物外形カタログの現在の形式版,
             });

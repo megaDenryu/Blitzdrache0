@@ -17,9 +17,9 @@ fn try_バイト列から復元する(バイト列: &[u8]) -> Result<高さ格�
     if ヘッダー.get(0..8) != Some(固定識別値.as_slice()) {
         return Err(高さ格子ファイルのreadError::固定識別値不一致);
     }
-    let 版 = u32::from_le_bytes(try_ヘッダーの四バイト(ヘッダー, 8)?);
-    if 版 != 形式版 {
-        return Err(高さ格子ファイルのreadError::未対応形式版(版));
+    let バージョン = u32::from_le_bytes(try_ヘッダーの四バイト(ヘッダー, 8)?);
+    if バージョン != 形式版 {
+        return Err(高さ格子ファイルのreadError::未対応の形式のバージョン(バージョン));
     }
     let 諸元 = try_諸元を読む(ヘッダー)?;
     let 期待本体長 = 諸元.try_to_usizeの標本数()?.saturating_mul(4);
