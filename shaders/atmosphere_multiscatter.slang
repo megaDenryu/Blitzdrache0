@@ -1,6 +1,6 @@
 // 多重散乱のベイク済み画像の生成。無限回の散乱を、球面64方向で測った「1回の散乱を経ても残る割合」を公比とする等比級数の和で閉じる。
 // 注意: 数式の正本は`crates/blitz_render/src/atmosphere`(multiscatter_lut.rs・multiscatter_march.rs・
-// multiscatter_mapping.rs・sphere_directions.rs)にあり、ここはその写しである。
+// multiscatter_mapping.rs・sphere_directions.rs)にあり、ここはそのコピーである。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import atmosphere_mapping;
@@ -15,7 +15,7 @@ import atmosphere_scatter;
 
 static const uint threadsPerSide = 8;
 // 等比級数の公比が取ってよい上限。正本は`crates/blitz_render/src/atmosphere/integration/多重散乱の等比級数.rs`の`公比の上限`であり、
-// ここはその写しである。両者の値が一致することは`cargo xtask conform`が機械検査する。
+// ここはそのコピーである。両者の値が一致することは`cargo xtask conform`が機械検査する。
 static const float multiScatterRatioLimit = 0.999;
 // 上限を破ったときに書く値。多重散乱は非負であるため、負値は正常な出力に現れない。
 // この値が書かれた事実は読み戻し検査の「負」の件数が捉える。

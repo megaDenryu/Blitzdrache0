@@ -1,7 +1,7 @@
 // 空中遠近ボリュームの生成。ボクセルが表す画面の位置とカメラからの距離について経路を積み、散乱をRGBへ、
 // 代表透過率をAへ書く。太陽の放射照度は1として焼き、合成側が掛ける。
 // 注意: 数式の正本は`crates/blitz_render/src/atmosphere`(bake/aerial_lut.rs・integration/aerial_march.rs・
-// mapping/aerial_mapping.rs)にあり、ここはその写しである。
+// mapping/aerial_mapping.rs)にあり、ここはそのコピーである。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import atmosphere_aerial_mapping;

@@ -1,7 +1,7 @@
 // 天頂を+Yに取った向きと太陽方向から、スカイビューのベイク済み画像の縦横が意味する視線を求める工程。
 // ディスクリプタを1つも宣言しないのは、この写像を空背景パス(画素段)と遠方環境生成(コンピュート)の両方が使い、
 // 束縛の形が消費者ごとに違うためである。
-// 注意: この写像は`crates/blitz_render/src/atmosphere/mapping/skyview_lookup.rs`の写しである。正本はRust側にある。
+// 注意: この写像は`crates/blitz_render/src/atmosphere/mapping/skyview_lookup.rs`のコピーである。正本はRust側にある。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import atmosphere_skyview_mapping;

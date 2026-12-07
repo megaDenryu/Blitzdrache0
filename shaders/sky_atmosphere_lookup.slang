@@ -1,8 +1,8 @@
 // 空パスが大気のベイク済み画像を参照する工程。受け取るのはワールドの視線と観測半径、返すのはスカイビューのベイク済み画像の放射輝度と
 // 太陽方向の透過率である。参照するための資源(媒体のシェーダー定数と2枚のベイク済み画像)もここが宣言する。
 // 注意: 写像の正本は`crates/blitz_render/src/atmosphere`(skyview_lookup.rs・skyview_mapping.rs・
-// transmittance_mapping.rs・intersect.rs)にあり、ここはその写しである。
-// ワールドの視線からベイク済み画像の視線を求める写しは`skyview_ray_lookup`が持つ(遠方環境生成と共有するため)。
+// transmittance_mapping.rs・intersect.rs)にあり、ここはそのコピーである。
+// ワールドの視線からベイク済み画像の視線を求めるコピーは`skyview_ray_lookup`が持つ(遠方環境生成と共有するため)。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import atmosphere_mapping;

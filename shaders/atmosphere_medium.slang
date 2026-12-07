@@ -1,5 +1,5 @@
 // 大気媒体のGPU境界表現と、高度から規格化密度・視線に沿った光学距離・大気上端までの透過率を求める式。
-// 注意: この式は`crates/blitz_render/src/atmosphere`の写しである。正本はRust側(density.rs・optical_length.rs・
+// 注意: この式は`crates/blitz_render/src/atmosphere`のコピーである。正本はRust側(density.rs・optical_length.rs・
 // transmittance.rs・intersect.rs)にあり、閉形式との一致・正規化・単調性のユニットテストもRust側が持つ。
 // ここが正本から外れると、ベイク済み画像の色が静かにずれる。一致はGPU読み戻し検査が代表テクセルで確かめる。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。

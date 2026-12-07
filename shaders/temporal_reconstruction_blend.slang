@@ -1,7 +1,7 @@
 // 1画素ぶんの再構成の合成そのもの。受け取るのは今のフレームの色・履歴の色・近傍の色の範囲・履歴の採否・
 // 今のフレームの寄与率、返すのは再構成後の色である。
 // 注意: 合成の順の正本は`crates/blitz_engine/src/時間再構成/画素ごとの再構成.rs`であり、
-// ここはその写しである。順は採否 → 近傍の範囲で収める → 輝度で重み付けて混ぜるの3段であり、入れ替えられない。
+// ここはそのコピーである。順は採否 → 近傍の範囲で収める → 輝度で重み付けて混ぜるの3段であり、入れ替えられない。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import unfused_arithmetic;
@@ -35,7 +35,7 @@ struct TemporalBlendWeights
 };
 
 // 明るい側の寄与を下げる重み。両者の輝度が等しいとき、この重みで混ぜた値は指数移動平均と一致する。
-// 注意: 重みを作る演算の順もCPU正本(`luminance_weighted_blend.rs`)の写しである。
+// 注意: 重みを作る演算の順もCPU正本(`luminance_weighted_blend.rs`)のコピーである。
 // 割り算は融合の対象にならないため、積と和だけを融合しない演算へ置き換える。
 TemporalBlendWeights temporalLuminanceBlendWeights(float3 history, float3 current, float currentFrameRatio)
 {
@@ -84,7 +84,7 @@ float3 temporalReconstructPixel(
 
 // 1画素ぶんの覆いの割合の再構成。色と同じ採否に従い、近傍の覆いの割合の範囲で収め、色と同じ重みで混ぜる。
 // 同じ重みで混ぜるのは、色が覆いの割合を掛けた値であり、混ぜた色を混ぜた覆いの割合で割り戻した値を混ぜる前の2つの色の間に入れるためである。
-// 注意: 合成の順の正本は`crates/blitz_engine/src/時間再構成/覆いの割合を持つ色の再構成.rs`であり、ここはその写しである。
+// 注意: 合成の順の正本は`crates/blitz_engine/src/時間再構成/覆いの割合を持つ色の再構成.rs`であり、ここはそのコピーである。
 // 重みは収めた履歴の色と今のフレームの色から求める。`temporalReconstructPixel`が色を混ぜる重みと同じ値である。
 float temporalReconstructCoverage(
     float currentCoverage,

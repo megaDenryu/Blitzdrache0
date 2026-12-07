@@ -1,7 +1,7 @@
 // スカイビューのベイク済み画像の生成。テクセルが表す視線について経路を刻み、一次散乱に位相関数を掛けた項と、
 // 多重散乱のベイク済み画像から参照した等方の項を足し込む。太陽の放射照度は1として焼き、描画側が掛ける。
 // 注意: 数式の正本は`crates/blitz_render/src/atmosphere`(skyview_lut.rs・skyview_march.rs・skyview_step.rs・
-// skyview_mapping.rs)にあり、ここはその写しである。
+// skyview_mapping.rs)にあり、ここはそのコピーである。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
 
 import atmosphere_medium;
