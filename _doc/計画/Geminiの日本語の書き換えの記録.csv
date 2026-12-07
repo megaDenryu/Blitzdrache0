@@ -1100,4 +1100,8 @@ crates/blitz_prefab_editing_core/src/木の形/木のノードdef.rs,5925faca7bf
 crates/blitz_prefab_editing_core/src/近似したローカル変換def.rs,7d2440a6c36d8318c709cb752b1f957842cdd9a4,2026-12-04
 crates/blitz_prefab_editing_core/src/近似したローカル変換def/三次の正方行列def.rs,7b1dda1819e27cc682d66630dd37b9e0091cbe60,2026-12-04
 crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs,1f89f26481dbcff378439c1355257f6b4acbe724,2026-12-02
-xtask/src/conform/ドキュメントの節.rs,58cad38e4a718545f207f274d97653541485528b,2026-12-07
+xtask/src/conform.rs,33713eafb07d6da82c513b680d0136f0867e3d35,2026-12-07
+xtask/src/conform/ドキュメントの節.rs,b98ac6fcff591c9035caa8b6d5c746f206209115,2026-12-07
+xtask/src/conform/助詞形の参照.rs,67232d2abb91bd8fa271dc1e342d2220c9ea5dc0,2026-12-07
+xtask/src/conform/節の参照.rs,5f7e09d64d5127fcadb697cd6e31e6d3b04706a9,2026-12-07
+xtask/src/conform/読み取った節の参照def.rs,3686128ea73fef70d0a421f757c5d16ed4b119c6,2026-12-07
