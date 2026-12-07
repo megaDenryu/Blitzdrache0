@@ -4,7 +4,7 @@
 //! 数値は PE の形式どおりリトルエンディアンで読む。
 
 use super::dllの名前def::DLLの名前;
-use super::peの表のparseerror::PEの表のparseError;
+use super::peの表のparse_error::PEの表のparseError;
 use super::ファイル上の位置def::ファイル上の位置;
 use super::相対仮想アドレスdef::相対仮想アドレス;
 

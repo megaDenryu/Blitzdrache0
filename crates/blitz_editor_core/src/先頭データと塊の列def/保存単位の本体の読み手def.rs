@@ -3,7 +3,7 @@
 use std::collections::{HashMap, hash_map::Entry};
 
 use super::バイト数をu64へ変換する;
-use super::保存単位のreaderror::保存単位のreadError;
+use super::保存単位のread_error::保存単位のreadError;
 use super::保存単位の構造の列def::保存単位の候補;
 use super::塊の表の組def::塊の表の組;
 use super::容れ物の読み込み元def::容れ物の読み込み元;

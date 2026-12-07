@@ -10,14 +10,14 @@ mod プロセスの番号def;
 mod プロセスの番号の欄def;
 #[path = "連絡先のファイルdef/書いた連絡先のファイルdef.rs"]
 mod 書いた連絡先のファイルdef;
-#[path = "連絡先のファイルdef/書かれたプロセスの番号のreaderror.rs"]
-mod 書かれたプロセスの番号のreaderror;
+#[path = "連絡先のファイルdef/書かれたプロセスの番号のread_error.rs"]
+mod 書かれたプロセスの番号のread_error;
 #[path = "連絡先のファイルdef/書かれたプロセスの番号を読む.rs"]
 mod 書かれたプロセスの番号を読む;
-#[path = "連絡先のファイルdef/連絡先のwriteerror.rs"]
-mod 連絡先のwriteerror;
-#[path = "連絡先のファイルdef/連絡先のファイルのreaderror.rs"]
-mod 連絡先のファイルのreaderror;
+#[path = "連絡先のファイルdef/連絡先のwrite_error.rs"]
+mod 連絡先のwrite_error;
+#[path = "連絡先のファイルdef/連絡先のファイルのread_error.rs"]
+mod 連絡先のファイルのread_error;
 
 use std::time::{Duration, Instant};
 
@@ -27,8 +27,8 @@ use blitz_editor_core::{絶対ファイルパス, 読み書きする保存の形
 pub(crate) use プロセスの番号def::プロセスの番号;
 pub(crate) use プロセスの番号の欄def::プロセスの番号の欄;
 pub(crate) use 書いた連絡先のファイルdef::書いた連絡先のファイル;
-pub(crate) use 連絡先のwriteerror::連絡先のwriteError;
-pub(crate) use 連絡先のファイルのreaderror::連絡先のファイルのreadError;
+pub(crate) use 連絡先のwrite_error::連絡先のwriteError;
+pub(crate) use 連絡先のファイルのread_error::連絡先のファイルのreadError;
 
 const 読み直しを続ける時間: Duration = Duration::from_secs(2);
 const 読み直しの間隔: Duration = Duration::from_millis(50);

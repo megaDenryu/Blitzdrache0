@@ -7,7 +7,7 @@ use blitz_math::ラジアン;
 use super::チャンクの区画の読み進めdef::{チャンクの区画の内容を書き始める, チャンクの区画の読み進め, 件数の4バイト, 文字列のバイト列};
 use super::世界のファイルのreadError;
 use super::区画kind::区画Kind;
-use super::建物の区画のreaderror::建物の区画のreadError;
+use super::建物の区画のread_error::建物の区画のreadError;
 use crate::{
     チャンクの北西の角から測った水平の位置, チャンクの建物List, チャンクの格子点の範囲, 世界の区画割り, 建物の位置, 建物の基礎の半径, 建物の確認Error, 建物の識別子, 建物の配置, 建物外形定義, 画面に出す名前
 };

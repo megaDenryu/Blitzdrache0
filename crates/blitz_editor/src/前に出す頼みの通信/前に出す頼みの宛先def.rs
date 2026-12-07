@@ -12,7 +12,7 @@ use blitz_editor_gateway::ポート番号;
 use super::前に出す返事の通信の形def::{前に出す返事の種類, 前に出す返事の通信の形};
 use super::前に出す頼みの送信error::前に出す頼みの送信Error;
 use super::前に出す頼みの通信の形def::前に出す頼みの通信の形;
-use super::行のreaderror::行のreadError;
+use super::行のread_error::行のreadError;
 use super::行を読む;
 use super::通信の時間の上限;
 

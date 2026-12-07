@@ -7,9 +7,9 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{ルートの生成Error, 絶対ディレクトリパス};
 
-#[path = "起動の指定def/起動の指定のreaderror.rs"]
-mod 起動の指定のreaderror;
-pub(crate) use 起動の指定のreaderror::起動の指定のreadError;
+#[path = "起動の指定def/起動の指定のread_error.rs"]
+mod 起動の指定のread_error;
+pub(crate) use 起動の指定のread_error::起動の指定のreadError;
 
 /// 編集する起動のプロジェクトフォルダーを指定する引数の語。
 pub(crate) const プロジェクトを指定する語: &str = "--project";

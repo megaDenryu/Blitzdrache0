@@ -4,7 +4,7 @@ use std::fmt;
 
 use blitz_file::絶対ファイルパス;
 
-use super::ビルドの記録のparseerror::ビルドの記録のparseError;
+use super::ビルドの記録のparse_error::ビルドの記録のparseError;
 
 /// ビルドの記録のファイルを読めなかった理由。
 #[derive(Debug, Clone, PartialEq, Eq)]

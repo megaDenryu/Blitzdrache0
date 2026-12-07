@@ -33,7 +33,7 @@ pub(super) enum 読み込み元の入出力を含む容れ物のreadError<入出
 }
 
 impl<入出力> 読み込み元の入出力を含む容れ物のreadError<入出力> {
-    pub(super) fn try_into容れ物のreaderror(self) -> Result<容れ物のreadError, 入出力> {
+    pub(super) fn try_into容れ物のread_error(self) -> Result<容れ物のreadError, 入出力> {
         match self {
             Self::容れ物を読めない(理由) => Ok(理由),
             Self::入出力(理由) => Err(理由),
@@ -42,8 +42,8 @@ impl<入出力> 読み込み元の入出力を含む容れ物のreadError<入出
 }
 
 impl 読み込み元の入出力を含む容れ物のreadError<Infallible> {
-    pub(super) fn into容れ物のreaderror(self) -> 容れ物のreadError {
-        match self.try_into容れ物のreaderror() {
+    pub(super) fn into容れ物のread_error(self) -> 容れ物のreadError {
+        match self.try_into容れ物のread_error() {
             Ok(理由) => 理由,
             Err(起きない失敗) => match 起きない失敗 {},
         }

@@ -4,7 +4,7 @@ use blitz_editor_core::{プロジェクトの識別子, リリースバージョ
 use blitz_editor_gateway::ポート番号;
 
 use super::エディターの連絡先;
-use super::連絡先のreaderror::連絡先のreadError;
+use super::連絡先のread_error::連絡先のreadError;
 use crate::連絡先のファイルdef::プロセスの番号の欄;
 use blitz_form_version_json::JSONの書き方;
 
