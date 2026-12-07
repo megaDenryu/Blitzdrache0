@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/モデル編集の道具のUVの展開/境目の契約の設計.md` の判断6。
 
 use super::UVの層;
-use super::識別子で追えたuvlist::識別子で追えたUVList;
+use super::識別子で追えたuv_list::識別子で追えたUVList;
 use crate::位置による写し直し::面の角の値補間;
 use crate::{位相つきのメッシュ, 面の角のUV};
 
