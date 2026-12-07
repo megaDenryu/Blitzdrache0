@@ -7,10 +7,6 @@
 mod 押し出しでの頂点の扱いdef;
 #[path = "押し出し/押し出しで足した頂点の番号def.rs"]
 mod 押し出しで足した頂点の番号def;
-#[path = "押し出し/押し出しを縛る鏡の面def.rs"]
-mod 押し出しを縛る鏡の面def;
-#[path = "押し出し/押し出しを縛る鏡の面listdef.rs"]
-mod 押し出しを縛る鏡の面listdef;
 #[path = "押し出し/押し出しの控えdef.rs"]
 mod 押し出しの控えdef;
 #[path = "押し出し/押し出しの計画def.rs"]
@@ -23,6 +19,10 @@ mod 押し出しの設定def;
 mod 押し出しの設定の生成errordef;
 #[path = "押し出し/押し出しの頂点数の上限.rs"]
 mod 押し出しの頂点数の上限;
+#[path = "押し出し/押し出しを縛る鏡の面def.rs"]
+mod 押し出しを縛る鏡の面def;
+#[path = "押し出し/押し出しを縛る鏡の面listdef.rs"]
+mod 押し出しを縛る鏡の面listdef;
 #[path = "押し出し/押し出す領域def.rs"]
 mod 押し出す領域def;
 #[path = "押し出し/縁の辺def.rs"]
@@ -30,8 +30,8 @@ mod 縁の辺def;
 #[path = "押し出し/選んだ面の法線listdef.rs"]
 mod 選んだ面の法線listdef;
 
-pub(crate) use 押し出しを縛る鏡の面def::押し出しを縛る鏡の面;
-pub(crate) use 押し出しを縛る鏡の面listdef::押し出しを縛る鏡の面List;
 pub use 押し出しの控えdef::押し出しの控え;
 pub use 押し出しの設定def::押し出しの設定;
 pub use 押し出しの設定の生成errordef::押し出しの設定の生成Error;
+pub(crate) use 押し出しを縛る鏡の面def::押し出しを縛る鏡の面;
+pub(crate) use 押し出しを縛る鏡の面listdef::押し出しを縛る鏡の面List;

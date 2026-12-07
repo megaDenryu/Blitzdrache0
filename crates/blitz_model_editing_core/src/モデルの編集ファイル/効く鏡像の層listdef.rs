@@ -7,8 +7,8 @@ use std::borrow::Cow;
 use blitz_design::MEntity;
 
 use super::形;
-use crate::要素の識別子::識別子を鍵にするMap;
 use crate::押し出し::{押し出しを縛る鏡の面, 押し出しを縛る鏡の面List};
+use crate::要素の識別子::識別子を鍵にするMap;
 use crate::鏡像::{鏡の面での縛り, 鏡の面での縛りList, 鏡の面での縛り方};
 use crate::{位相つきのメッシュ, 層の識別子, 操作の層の添字, 鏡像の設定, 頂点の変位, 頂点の変位List, 頂点の識別子};
 

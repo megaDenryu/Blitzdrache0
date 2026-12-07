@@ -41,6 +41,9 @@ impl 押し出しの控え素データ {
             .iter()
             .map(|鏡の面| Ok(押し出しを縛る鏡の面::from鏡像の層と設定(層の識別子::from番号(鏡の面.鏡像の層), 鏡の面.設定.try_to鏡像の設定()?)))
             .collect::<Result<Vec<_>, モデルの値の確認Error>>()?;
-        Ok(押し出しの控え::from設定と縛る鏡の面list(self.設定.try_to押し出しの設定()?, 押し出しを縛る鏡の面List::from下から順の鏡の面list(鏡の面list)))
+        Ok(押し出しの控え::from設定と縛る鏡の面list(
+            self.設定.try_to押し出しの設定()?,
+            押し出しを縛る鏡の面List::from下から順の鏡の面list(鏡の面list),
+        ))
     }
 }

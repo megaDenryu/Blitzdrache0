@@ -4,8 +4,8 @@
 
 use std::collections::BTreeSet;
 
-use super::押し出しの計画def::押し出しの計画;
 use super::押し出しの控え;
+use super::押し出しの計画def::押し出しの計画;
 use crate::{位相つきのメッシュ, 操作のメッシュの組み立て器, 要素の生成操作, 面の番号};
 
 impl 押し出しの控え {

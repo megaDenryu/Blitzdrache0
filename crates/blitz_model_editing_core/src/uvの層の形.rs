@@ -8,12 +8,12 @@
 mod uvの写し直しの事前計算def;
 #[path = "uvの層の形/uvの層def.rs"]
 mod uvの層def;
+#[path = "uvの層の形/uvの層の像の側の失われる値の計算.rs"]
+mod uvの層の像の側の失われる値の計算;
 #[path = "uvの層の形/uvの層の生成errordef.rs"]
 mod uvの層の生成errordef;
 #[path = "uvの層の形/uvの層の計算.rs"]
 mod uvの層の計算;
-#[path = "uvの層の形/uvの層の像の側の失われる値の計算.rs"]
-mod uvの層の像の側の失われる値の計算;
 #[path = "uvの層の形/位置で写し直す面の角.rs"]
 mod 位置で写し直す面の角;
 #[path = "uvの層の形/位置のビットdef.rs"]

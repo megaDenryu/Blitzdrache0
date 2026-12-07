@@ -4,9 +4,9 @@
 
 use blitz_design::MEntity;
 
+use super::控えた形;
 use super::控えた形の畳み方def::控えた形の畳み方;
 use super::控えた形の頂点の畳み先def::控えた形の頂点の畳み先;
-use super::控えた形;
 use crate::要素の識別子::{識別子のSet, 識別子を鍵にするMap};
 use crate::鏡像::当て先の書き換え;
 use crate::{メッシュの頂点, 位相つきのメッシュ, 頂点の識別子};

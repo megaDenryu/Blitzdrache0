@@ -4,7 +4,7 @@
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
-use super::{像の側の失われる値の扱いKind, モデルのUVCommand, モデルのシェイプキーCommand, モデルのスキンウェイトCommand, モデルの材質の層Command};
+use super::{モデルのUVCommand, モデルのシェイプキーCommand, モデルのスキンウェイトCommand, モデルの材質の層Command, 像の側の失われる値の扱いKind};
 use crate::層の積み重ねの形::{層の名前, 層の有効無効};
 use crate::{元の形の層, 層の識別子, 操作の層の中身, 操作の層の添字, 箱へ足す操作};
 

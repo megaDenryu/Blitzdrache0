@@ -95,14 +95,14 @@ mod 箱の中の操作素データdef;
 mod 箱素データdef;
 #[path = "保存の形/選んだ要素素データdef.rs"]
 mod 選んだ要素素データdef;
+#[path = "保存の形/鏡像の設定素データdef.rs"]
+mod 鏡像の設定素データdef;
 #[path = "保存の形/面の角のuv素データdef.rs"]
 mod 面の角のuv素データdef;
 #[path = "保存の形/面取りの設定素データdef.rs"]
 mod 面取りの設定素データdef;
 #[path = "保存の形/頂点のスキンウェイト素データdef.rs"]
 mod 頂点のスキンウェイト素データdef;
-#[path = "保存の形/鏡像の設定素データdef.rs"]
-mod 鏡像の設定素データdef;
 #[path = "保存の形/頂点の移動の控え素データdef.rs"]
 mod 頂点の移動の控え素データdef;
 #[path = "保存の形/骨の重みの組素データdef.rs"]
