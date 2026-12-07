@@ -20,7 +20,7 @@ pub(super) struct 媒体シェーダー定数 {
 impl 媒体シェーダー定数 {
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let 初期バイト列 = [0u8; 媒体のバイト列::バイト長];
-        let スロットごとのバッファ = 確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&初期バイト列, vk::BufferUsageFlags::UNIFORM_BUFFER)?;
+        let スロットごとのバッファ = フレームスロットごとのバッファ::try_確保して書き込む(確保係, &初期バイト列, vk::BufferUsageFlags::UNIFORM_BUFFER)?;
         Ok(Self { スロットごとのバッファ })
     }
 

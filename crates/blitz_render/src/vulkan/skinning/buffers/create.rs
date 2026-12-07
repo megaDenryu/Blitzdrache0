@@ -9,7 +9,7 @@ use self::属性のバイト列::to属性のバイト列;
 use super::スキニングバッファ;
 use crate::error::レンダラーError;
 use crate::vertex::頂点;
-use crate::vulkan::allocator::確保を巻き戻せる台帳;
+use crate::vulkan::allocator::{フレームスロットごとのバッファ, 確保を巻き戻せる台帳};
 use crate::vulkan::geometry::bytes;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::スキンメッシュ素材def::スキンメッシュ素材;
@@ -28,7 +28,7 @@ impl スキニングバッファ {
         let 属性 = 台帳.try_積む(転送係.try_データからデバイスローカルバッファを確保する(&属性バイト列, vk::BufferUsageFlags::STORAGE_BUFFER))?;
 
         let 行列初期値 = vec![0u8; 素材.ジョイント数() * 行列バイト長];
-        let 行列一覧 = 台帳.try_フレームスロットごとに積む(確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&行列初期値, vk::BufferUsageFlags::STORAGE_BUFFER))?;
+        let 行列一覧 = 台帳.try_フレームスロットごとに積む(フレームスロットごとのバッファ::try_確保して書き込む(確保係, &行列初期値, vk::BufferUsageFlags::STORAGE_BUFFER))?;
 
         // スキン済み頂点: コンピュートが書き、シーン/シャドウが頂点入力として読む(判断44の合流点)。
         let 出力サイズ = u64::try_from(頂点バイト列.len()).unwrap_or_else(|_| panic!("出力バッファ長がu64に収まらない"));

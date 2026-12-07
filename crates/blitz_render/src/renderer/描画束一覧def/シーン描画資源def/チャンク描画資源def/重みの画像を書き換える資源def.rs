@@ -60,7 +60,7 @@ impl 重みの画像を書き換える資源 {
         let Some(原寸の段) = 重み.段ごとのバイト列().first() else {
             panic!("重みの画像が段を1つも持たない(テクスチャ素材の生成の検査が確かめた不変条件が破れている)");
         };
-        let スロットごとの書き込み元 = 確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(原寸の段, vk::BufferUsageFlags::TRANSFER_SRC)?;
+        let スロットごとの書き込み元 = フレームスロットごとのバッファ::try_確保して書き込む(確保係, 原寸の段, vk::BufferUsageFlags::TRANSFER_SRC)?;
         Ok(Self {
             描画対象の添字,
             寸法: vk::Extent2D { width: 重み.幅(), height: 重み.高さ() },

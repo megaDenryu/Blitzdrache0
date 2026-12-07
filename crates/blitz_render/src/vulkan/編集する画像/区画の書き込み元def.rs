@@ -37,7 +37,7 @@ pub(super) struct スロットへ写した区画<'a> {
 impl 区画の書き込み元 {
     pub(super) fn try_確保する(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         Ok(Self {
-            スロットごとの書き込み元: 確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&vec![0; 容量バイト数], vk::BufferUsageFlags::TRANSFER_SRC)?,
+            スロットごとの書き込み元: フレームスロットごとのバッファ::try_確保して書き込む(確保係, &vec![0; 容量バイト数], vk::BufferUsageFlags::TRANSFER_SRC)?,
             待ち行列: 区画の書き換えの待ち行列::from容量(容量バイト数),
             写した区画list: Vec::new(),
         })

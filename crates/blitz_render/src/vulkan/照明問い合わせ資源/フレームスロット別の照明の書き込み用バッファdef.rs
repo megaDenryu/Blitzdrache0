@@ -22,15 +22,15 @@ impl フレームスロット別の照明の書き込み用バッファ {
     /// 3本を順に零で埋めて確保する。途中で失敗したら、そこまでに確保したぶんをその場で逆順に破棄する。
     pub(super) fn try_from確保係(確保係: &GPU資源の確保係<'_>) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
-        let ヘッダ = 確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&[0u8; ヘッダのバイト列::バイト長], vk::BufferUsageFlags::UNIFORM_BUFFER)?;
-        let 方向光列 = match 確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&[0u8; 方向光列のバイト長], vk::BufferUsageFlags::STORAGE_BUFFER) {
+        let ヘッダ = フレームスロットごとのバッファ::try_確保して書き込む(確保係, &[0u8; ヘッダのバイト列::バイト長], vk::BufferUsageFlags::UNIFORM_BUFFER)?;
+        let 方向光列 = match フレームスロットごとのバッファ::try_確保して書き込む(確保係, &[0u8; 方向光列のバイト長], vk::BufferUsageFlags::STORAGE_BUFFER) {
             Ok(値) => 値,
             Err(エラー) => {
                 ヘッダ.破棄する(device);
                 return Err(エラー);
             }
         };
-        let 局所光列 = match 確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&[0u8; 局所光列のバイト長], vk::BufferUsageFlags::STORAGE_BUFFER) {
+        let 局所光列 = match フレームスロットごとのバッファ::try_確保して書き込む(確保係, &[0u8; 局所光列のバイト長], vk::BufferUsageFlags::STORAGE_BUFFER) {
             Ok(値) => 値,
             Err(エラー) => {
                 方向光列.破棄する(device);

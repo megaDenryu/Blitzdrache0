@@ -48,7 +48,7 @@ impl 毎フレーム書き換える詳細段ごとのジオメトリ {
         let インデックス列 = bytes::toインデックスのバイト列(メッシュ.インデックス一覧());
         let インデックス = 転送係.try_データからデバイスローカルバッファを確保する(&インデックス列, vk::BufferUsageFlags::INDEX_BUFFER)?;
         let 頂点列 = bytes::to頂点のバイト列(メッシュ.頂点一覧());
-        let 頂点 = match 転送係.確保係().try_フレームスロットごとのホスト可視バッファを確保して書き込む(&頂点列, vk::BufferUsageFlags::VERTEX_BUFFER) {
+        let 頂点 = match フレームスロットごとのバッファ::try_確保して書き込む(転送係.確保係(), &頂点列, vk::BufferUsageFlags::VERTEX_BUFFER) {
             Ok(値) => 値,
             Err(誤り) => {
                 インデックス.破棄する(転送係.論理デバイス());
