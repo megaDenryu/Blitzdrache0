@@ -20,6 +20,14 @@ mod 控えた形def;
 mod 控えた形の生成errordef;
 #[path = "属性の層の形/控えた形の識別子を揃える計算.rs"]
 mod 控えた形の識別子を揃える計算;
+#[path = "属性の層の形/控えた形の畳み方def.rs"]
+mod 控えた形の畳み方def;
+#[path = "属性の層の形/控えた形の畳み方の変位の計算.rs"]
+mod 控えた形の畳み方の変位の計算;
+#[path = "属性の層の形/控えた形の頂点の畳み先def.rs"]
+mod 控えた形の頂点の畳み先def;
+#[path = "属性の層の形/控えた形を鏡像の下へ移す計算.rs"]
+mod 控えた形を鏡像の下へ移す計算;
 #[path = "属性の層の形/材質の割り当てdef.rs"]
 mod 材質の割り当てdef;
 #[path = "属性の層の形/材質の割り当てmapdef.rs"]
@@ -36,6 +44,7 @@ pub(crate) use スキンウェイトの控えdef::スキンウェイトの控え
 pub use スキンウェイトの控えの生成errordef::スキンウェイトの控えの生成Error;
 pub use 属性の層def::属性の層;
 pub(crate) use 控えた形def::控えた形;
+pub(crate) use 控えた形の畳み方def::控えた形の畳み方;
 pub use 控えた形の生成errordef::控えた形の生成Error;
 pub use 材質の割り当てdef::材質の割り当て;
 use 材質の割り当てmapdef::材質の割り当てMap;

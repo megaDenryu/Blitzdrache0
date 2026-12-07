@@ -9,8 +9,14 @@ mod またいだ鏡像の層def;
 mod 前の鏡の像def;
 #[path = "鏡像/残す側def.rs"]
 mod 残す側def;
+#[path = "鏡像/控えた面を元の側へ畳む計算.rs"]
+mod 控えた面を元の側へ畳む計算;
+#[path = "鏡像/捨てる像の側の値の数def.rs"]
+mod 捨てる像の側の値の数def;
 #[path = "鏡像/鏡に映した変位の計算.rs"]
 mod 鏡に映した変位の計算;
+#[path = "鏡像/鏡像の下へ畳んだ値def.rs"]
+mod 鏡像の下へ畳んだ値def;
 #[path = "鏡像/鏡の出力の並び順.rs"]
 mod 鏡の出力の並び順;
 #[path = "鏡像/鏡像の側の当て先を元の側へ移す計算.rs"]
@@ -70,7 +76,10 @@ mod 頂点の側が同じ鏡像の計算;
 
 pub(crate) use またいだ鏡像の層def::またいだ鏡像の層;
 pub(crate) use 前の鏡の像def::前の鏡の像;
+pub(crate) use 像を剥がした要素def::像を剥がした要素;
 pub(crate) use 当て先の書き換えdef::当て先の書き換え;
+pub(crate) use 捨てる像の側の値の数def::捨てる像の側の値の数;
+pub(crate) use 鏡像の下へ畳んだ値def::鏡像の下へ畳んだ値;
 pub use 残す側def::残す側;
 pub(crate) use 継ぎ目の頂点の表def::継ぎ目の頂点の表;
 pub(crate) use 鏡の面での縛りdef::鏡の面での縛り;
