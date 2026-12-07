@@ -18,7 +18,7 @@ impl スキンの層 {
         let 控え = self.控え();
         let 控えの添字map: 識別子を鍵にするMap<&頂点の識別子, usize> = 控え.形().頂点list().iter().enumerate().map(|(添字, 頂点)| (頂点.識別子(), 添字)).collect();
         let 入力のウェイトlist = 層の入力.属性map().スキンウェイトlist();
-        let 割り当て無し = 頂点のスキンウェイト::割り当て無し;
+        let 割り当て無しのウェイト = 頂点のスキンウェイト::割り当て無し;
         let mut 書き換え = 当て先の書き換え::from層list(またいだ鏡像の層list);
         let mut 数 = 0;
         for (入力の添字, 頂点) in 層の入力.頂点list().iter().enumerate() {
@@ -26,7 +26,7 @@ impl スキンの層 {
                 continue;
             };
             let 控えのウェイト = &控え.ウェイトlist()[控えの添字];
-            let 入力のウェイト = 入力のウェイトlist.map_or(&割り当て無し, |ウェイトlist| &ウェイトlist[入力の添字]);
+            let 入力のウェイト = 入力のウェイトlist.map_or(&割り当て無しのウェイト, |ウェイトlist| &ウェイトlist[入力の添字]);
             if 控えのウェイト == 入力のウェイト {
                 continue;
             }
