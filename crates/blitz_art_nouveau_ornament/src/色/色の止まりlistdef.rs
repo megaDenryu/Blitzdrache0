@@ -4,8 +4,8 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::{色, 色の止まり};
 
-/// 色の止まりListとは、1つの色の傾きの色の止まりを、位置の昇順に並べたもののことである。同じ位置の止まりは足した順に並ぶ(Canvas と同じ)。
-/// 止まりが1つも無い色の傾きは、Canvas と同じく透明な黒で塗る。そう解釈するのは egui の図形の層である。
+/// 色の止まりListとは、1つのグラデーションの色の止まりを、位置の昇順に並べたもののことである。同じ位置の止まりは足した順に並ぶ(Canvas と同じ)。
+/// 止まりが1つも無いグラデーションは、Canvas と同じく透明な黒で塗る。そう解釈するのは egui の図形の層である。
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct 色の止まりList {
     止まりlist: Vec<色の止まり>,

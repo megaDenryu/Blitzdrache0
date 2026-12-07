@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::色;
 
-/// 色の止まりとは、色の傾きの上の位置(0〜1)と、その位置の色の組のことである。Canvas の `addColorStop(位置, 色)` の1回に当たる。
+/// 色の止まりとは、グラデーションの上の位置(0〜1)と、その位置の色の組のことである。Canvas の `addColorStop(位置, 色)` の1回に当たる。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 色の止まり {
     位置: f64,
@@ -20,7 +20,7 @@ impl 色の止まり {
         Self { 位置, 色 }
     }
 
-    /// 色の傾きの上の位置(始めで0・終わりで1)。
+    /// グラデーションの上の位置(始めで0・終わりで1)。
     pub const fn 位置(&self) -> f64 {
         self.位置
     }

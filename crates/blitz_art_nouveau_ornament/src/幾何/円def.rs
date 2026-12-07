@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::点;
 
-/// 円とは、中心の点と半径の組のことである。放射の色の傾きの始めと終わりの円に使う。
+/// 円とは、中心の点と半径の組のことである。放射グラデーションの始めと終わりの円に使う。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 円 {
     中心: 点,

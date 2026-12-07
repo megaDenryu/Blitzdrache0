@@ -1,24 +1,24 @@
-//! 線形の色の傾き。
+//! 線形グラデーション。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use super::{色, 色の止まりList};
 use crate::幾何::点;
 
-/// 線形の色の傾きとは、始点から終点へ向かって、色の止まりの色を順に混ぜていく塗りのことである。Canvas の `createLinearGradient(x0, y0, x1, y1)` に当たる。
+/// 線形グラデーションとは、始点から終点へ向かって、色の止まりの色を順に混ぜていく塗りのことである。Canvas の `createLinearGradient(x0, y0, x1, y1)` に当たる。
 /// 始点と終点の座標は、この塗りで塗るか線を引く操作がその時点で持つ変換の行列で解釈する。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 線形の色の傾き {
+pub struct 線形グラデーション {
     始点: 点,
     終点: 点,
     止まりlist: 色の止まりList,
 }
 
-impl M不変Data for 線形の色の傾き {}
-impl MValueObject for 線形の色の傾き {}
+impl M不変Data for 線形グラデーション {}
+impl MValueObject for 線形グラデーション {}
 
-impl 線形の色の傾き {
-    /// 始点と終点から、色の止まりの無い色の傾きを作る。
+impl 線形グラデーション {
+    /// 始点と終点から、色の止まりの無いグラデーションを作る。
     pub fn from始点と終点(始点: 点, 終点: 点) -> Self {
         Self {
             始点,
@@ -27,7 +27,7 @@ impl 線形の色の傾き {
         }
     }
 
-    /// 色の止まりを1つ足した色の傾き。Canvas の `addColorStop(位置, 色)` に当たる。位置は0〜1である。
+    /// 色の止まりを1つ足したグラデーション。Canvas の `addColorStop(位置, 色)` に当たる。位置は0〜1である。
     #[must_use]
     pub fn with色の止まり(&self, 位置: f64, 色: 色) -> Self {
         Self {
