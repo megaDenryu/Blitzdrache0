@@ -1205,3 +1205,4 @@ xtask/src/conform/ドキュメントの節.rs,58cad38e4a718545f207f274d976535414
 xtask/src/conform/助詞形の参照.rs,67232d2abb91bd8fa271dc1e342d2220c9ea5dc0,2026-12-07
 xtask/src/conform/節の参照.rs,5f7e09d64d5127fcadb697cd6e31e6d3b04706a9,2026-12-07
 xtask/src/conform/読み取った節の参照def.rs,3686128ea73fef70d0a421f757c5d16ed4b119c6,2026-12-07
+crates/blitz_chunk_editing_export/src/エンジン材質名による層割当.rs,e44688df16e0f005f5092f002f29fc8b6039ba29,2026-12-08
