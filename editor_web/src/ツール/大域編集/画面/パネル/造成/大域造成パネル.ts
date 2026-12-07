@@ -67,7 +67,7 @@ export class 大域造成パネル extends LV2HtmlComponentBase implements I配�
         return (
             div({ class: パネル }).childs([
                 div({ class: 見出し行 }).childs([
-                    span({ text: '大域の地形の筆(山脈と盆地)' }).setTooltip('大域の地形の筆(山脈と盆地)'),
+                    span({ text: '大域の地形のブラシ(山脈と盆地)' }).setTooltip('大域の地形のブラシ(山脈と盆地)'),
                     span({ class: 補助テキスト, text: '[シフト: 削り / 平滑化]' }).setTooltip('[シフト: 削り / 平滑化]'),
                 ]),
                 div({ class: ボタングループ }).childs(
