@@ -1,5 +1,5 @@
 //! 画像と画像ビューの作成と、画像へのメモリの結び付け。3つは「画像を作る→メモリを結び付ける→ビューを作る」という1つの流れであり、
-//! バッファの確保が作る・結び付ける・失敗したら片付けるを1つのファイルで持つのと同じく、画像の側もここ1つで持つ。
+//! バッファの確保が「作る・結び付ける・失敗したら片付ける」を1つのファイルで持つのと同じく、画像の側もここ1つで持つ。
 //!
 //! 画像の作り方(形式・用途・段数)も、その画像をどう見るか(ビューの種別・見る段と層の範囲)も、
 //! その資源を持つ階層の都合で決まるため、持つ側が組んでこのメソッドへ渡す。確保のメソッドをここに閉じるのは、
@@ -28,9 +28,9 @@ impl GPU資源の確保係<'_> {
         let 要件 = unsafe { self.device.get_image_memory_requirements(画像) };
         let memory = self.try_要件に合う専用メモリを確保する(要件, メモリ区分::デバイスローカル, メモリ用途)?;
         // 安全性: 画像とmemoryはともに生成済みで、offsetは0(専用確保のため衝突しない)。
-        if let Err(誤り) = unsafe { self.device.bind_image_memory(画像, memory, 0) } {
+        if let Err(エラー) = unsafe { self.device.bind_image_memory(画像, memory, 0) } {
             self.device.メモリを解放する(memory);
-            return Err(誤り.into());
+            return Err(エラー.into());
         }
         Ok(memory)
     }
