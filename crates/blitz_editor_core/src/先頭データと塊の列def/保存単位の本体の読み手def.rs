@@ -1,4 +1,4 @@
-//! 候補の本体の範囲だけを先読みし、識別子ごとの塊として読み込む。塊の表を先に確認した位置と照合し、本体の CRC-32 が保存単位の頭の値と一致するときに中身を返す。
+//! 候補の本体の範囲だけを先読みし、識別子ごとの塊として読み込む。塊の表を先に確認した位置と照合し、本体の CRC-32 が保存単位の先頭データの値と一致するときに中身を返す。
 
 use std::collections::{HashMap, hash_map::Entry};
 
@@ -32,22 +32,22 @@ impl<読み込み元の型: 容れ物の読み込み元> 保存単位の本体�
             return Err(保存単位のreadError::内容破損);
         }
         let 新しい塊map = 読み手.try_read新しい塊map(新しい塊の数, 候補)?;
-        let 頭の長さ = u64::from_le_bytes(読み手.try_read固定長のバイト列()?);
-        let 頭 = 読み手.try_read指定した長さのバイト列(頭の長さ)?;
+        let 先頭データの長さ = u64::from_le_bytes(読み手.try_read固定長のバイト列()?);
+        let 先頭データ = 読み手.try_read指定した長さのバイト列(先頭データの長さ)?;
         let 目録の塊の数 = u32::from_le_bytes(読み手.try_read固定長のバイト列()?);
         let 目録のバイト数 = u64::from(目録の塊の数) * バイト数をu64へ変換する(塊の識別子::バイト数);
         if 範囲.終わり() - 読み手.範囲の読み手.次の位置() != 目録のバイト数 {
             return Err(保存単位のreadError::内容破損);
         }
         let 目録 = 読み手.try_read指定した長さのバイト列(目録のバイト数)?;
-        if !保存単位.頭().照合値が合うか(読み手.照合値の計算器.finalize()) {
+        if !保存単位.先頭データ().照合値が合うか(読み手.照合値の計算器.finalize()) {
             return Err(保存単位のreadError::内容破損);
         }
         let 識別子のバイト列list = 目録.as_chunks::<{ 塊の識別子::バイト数 }>().0;
         let mut 目録の識別子list = Vec::new();
         目録の識別子list.try_reserve_exact(識別子のバイト列list.len())?;
         目録の識別子list.extend(識別子のバイト列list.iter().copied().map(塊の識別子::fromバイト列));
-        Ok(読んだ保存単位::from本体(新しい塊map, 頭, 目録の識別子list))
+        Ok(読んだ保存単位::from本体(新しい塊map, 先頭データ, 目録の識別子list))
     }
 
     fn try_read新しい塊map(&mut self, 新しい塊の数: u32, 候補: &保存単位の候補<'_>) -> Result<HashMap<塊の識別子, 識別子の付いた塊>, 保存単位のreadError<読み込み元の型::入出力Error>> {

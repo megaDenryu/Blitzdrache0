@@ -1,4 +1,4 @@
-// 保存の形からの組み立て: 頭の素データと塊の列から、値を確認してプレハブと符号化結果を作る工程。受け取るのは頭の素データ・塊の列・塊の識別子の発行元、返すのはプレハブと使い回す符号化結果か、読めない理由である。
+// 保存の形からの組み立て: 先頭データの素データと塊の列から、値を確認してプレハブと符号化結果を作る工程。受け取るのは先頭データの素データ・塊の列・塊の識別子の発行元、返すのはプレハブと使い回す符号化結果か、読めない理由である。
 // 全部を読んだ後に、木の不変条件(列から木を作るとき)と、形Mapの不変条件(判断4の5)と、形をまたぐ不変条件(モデル編集のコアの `check形をまたぐ不変条件`)を1回まとめて確認する。材質が名前付きの画像Mapに無い画像を指さないことは、ファイル全体の値を作るときに確認する。
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -8,14 +8,14 @@ use blitz_editor_core::{ファイルと使い回す符号化結果, 塊の識別
 use blitz_model_editing_core::{モデルの骨格, 形, 形の識別子};
 
 use super::ノード素データdef::ノード素データ;
-use super::{プレハブのreadError, プレハブの値の確認Error, プレハブの符号化結果, プレハブの頭素データ};
+use super::{プレハブのreadError, プレハブの値の確認Error, プレハブの符号化結果, プレハブの先頭データの素データ};
 use crate::{アセットの識別子, ゲームオブジェクトの木, ゲームオブジェクトの識別子, プレハブ, 共有される形, 形Map, 形の名前, 形の項目};
 
-impl プレハブの頭素データ {
+impl プレハブの先頭データの素データ {
     pub(super) fn try_intoプレハブと符号化結果(self, 塊list: &[識別子の付いた塊], 発行元: 塊の識別子の発行元) -> Result<ファイルと使い回す符号化結果<プレハブ>, プレハブのreadError> {
-        let (形の塊list, 残りの塊list) = 塊list.split_at_checked(self.形list.len()).ok_or(プレハブの値の確認Error::塊の列が頭と合わない)?;
+        let (形の塊list, 残りの塊list) = 塊list.split_at_checked(self.形list.len()).ok_or(プレハブの値の確認Error::塊の列が先頭データと合わない)?;
         let Some((骨格の塊, 区画の塊list)) = 残りの塊list.split_first().filter(|(骨格の塊, _)| 骨格の塊.識別子().番号() == self.モデルの骨格の塊) else {
-            return Err(プレハブの値の確認Error::塊の列が頭と合わない.into());
+            return Err(プレハブの値の確認Error::塊の列が先頭データと合わない.into());
         };
         let (形map, 形の塊map) = self.try_into形mapと塊map(形の塊list)?;
         let モデルの骨格 = モデルの骨格::try_parse保存の形のバイト列(骨格の塊.バイト列()).map_err(プレハブの値の確認Error::モデルの骨格の塊を読めない)?;
@@ -43,7 +43,7 @@ impl プレハブの頭素データ {
         let mut 形の塊map = BTreeMap::new();
         for ((目次, (形, 塊の識別子)), 塊) in self.形list.iter().zip(self.iter形と塊の識別子()).zip(形の塊list) {
             if 塊.識別子() != 塊の識別子 {
-                return Err(プレハブの値の確認Error::塊の列が頭と合わない);
+                return Err(プレハブの値の確認Error::塊の列が先頭データと合わない);
             }
             if 形 >= 次に発行する形 || 項目map.contains_key(&形) {
                 return Err(プレハブの値の確認Error::形の識別子が使えない { 形 });
