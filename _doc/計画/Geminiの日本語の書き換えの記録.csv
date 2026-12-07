@@ -1235,4 +1235,4 @@ crates/blitz_timeline/src/時刻と区間/クリップの区間def.rs,8b189bd7bd
 crates/blitz_timeline/src/タイムラインの形/トラックdef.rs,dc544a2c35ded19c3bb5f32306eb2d81fc0bac42,2026-12-08
 crates/blitz_timeline/src/再生の規則/再生位置の動きdef.rs,79fa97d6ae6b37c4da84809bf028447892ac4008,2026-12-08
 crates/blitz_timeline/src/種類/種類の名前def.rs,8c0eed06ede9ccdb0695d8b33d00594dc520d5cd,2026-12-08
-crates/blitz_app_dev/src/ゲームの開発用の画面def/ゲームの計器パネル.rs,ab89c150d087e44211ec41be5e22ce08da5e20c2,2026-12-08
+crates/blitz_app_dev/src/ゲームの開発用の画面def/ゲームの計器パネル.rs,9314f0c8be416a747741b1a1f398b6a6ecbac5f4,2026-12-08
