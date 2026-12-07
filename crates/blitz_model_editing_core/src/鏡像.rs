@@ -87,6 +87,7 @@ pub use 像の側の失われる値の数def::像の側の失われる値の数;
 pub(crate) use 鏡像の下へ畳んだ値def::鏡像の下へ畳んだ値;
 pub use 残す側def::残す側;
 pub(crate) use 継ぎ目の頂点の表def::継ぎ目の頂点の表;
+pub(crate) use 鏡の面からの距離def::鏡の面からの距離;
 pub(crate) use 鏡の面での縛りdef::鏡の面での縛り;
 pub(crate) use 鏡の面での縛りlistdef::鏡の面での縛りList;
 pub(crate) use 鏡の面での縛り方def::鏡の面での縛り方;
