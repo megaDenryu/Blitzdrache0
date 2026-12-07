@@ -11,7 +11,7 @@ import { 置ける建物の棚 } from './置ける建物の棚.ts'
 export class 筆と置くものの棚の部品 {
     private constructor(
         public readonly 案内: モードの案内札,
-        public readonly 地形の筆: 造成パネル,
+        public readonly 地形のブラシ: 造成パネル,
         public readonly 地表の材質: 地表ペイントパネル,
         public readonly 置ける建物: 置ける建物の棚,
         public readonly 道を引き始める: 道を引き始めるパネル,
@@ -31,7 +31,7 @@ export class 筆と置くものの棚の部品 {
 
     public delete(): void {
         this.案内.delete()
-        this.地形の筆.delete()
+        this.地形のブラシ.delete()
         this.地表の材質.delete()
         this.置ける建物.delete()
         this.道を引き始める.delete()
