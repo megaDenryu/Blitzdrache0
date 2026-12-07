@@ -41,6 +41,6 @@ impl 層ごとの捨てる像の側の値 {
 
 impl fmt::Display for 層ごとの捨てる像の側の値 {
     fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(書き先, "層{}が像の側に持つ{}({}{})", self.層.番号(), self.種類.値の名前(), self.数.個数(), self.種類.数の単位())
+        write!(書き先, "層{}が像の側に持つ{}({})", self.層.番号(), self.種類.値の名前(), self.種類.数の表記(self.数.個数()))
     }
 }

@@ -38,7 +38,14 @@ impl 頂点の移動の控え {
                 }
             }
         }
-        let 捨てた頂点list = 数える候補の変位list.iter().filter(|候補| 添字map.get(候補.頂点()).is_none_or(|&添字| 頂点list[添字].変位() != 候補.変位())).map(|候補| 候補.頂点().clone()).collect();
+        let 捨てた頂点list = 数える候補の変位list
+            .iter()
+            .filter(|候補| match 添字map.get(候補.頂点()) {
+                Some(&添字) => 頂点list[添字].変位() != 候補.変位(),
+                None => panic!("数える候補の頂点は畳んだ頂点から作るので、畳んだ頂点の添字を必ず持つ不変条件が破れている(バグである)"),
+            })
+            .map(|候補| 候補.頂点().clone())
+            .collect();
         let 留めた頂点list = 頂点list.iter().map(|頂点| 頂点.with継ぎ目の頂点を鏡の面に留めた(表)).collect();
         match Self::try_from頂点と面(留めた頂点list, 書き換え.to畳んだ控えた面list(self.面list())) {
             Ok(控え) => 鏡像の下へ畳んだ控え::from控えと捨てた頂点list(控え, 捨てた頂点list),

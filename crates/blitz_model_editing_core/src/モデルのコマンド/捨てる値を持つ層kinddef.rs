@@ -46,6 +46,14 @@ impl 捨てる値を持つ層Kind {
         }
     }
 
+    /// 失われる値の数の表記(例: 「12頂点」)。シェイプキーの層の数は、キーごとの頂点の数の和なので、「延べ」を付ける(例: 「延べ30頂点」)。
+    pub fn 数の表記(self, 個数: usize) -> String {
+        match self {
+            Self::シェイプキー => format!("延べ{個数}{}", self.数の単位()),
+            Self::手動編集 | Self::スキン | Self::UV | Self::材質 => format!("{個数}{}", self.数の単位()),
+        }
+    }
+
     /// 失われる値を数える単位(「頂点」「面の角」「面」)。
     pub fn 数の単位(self) -> &'static str {
         match self {
