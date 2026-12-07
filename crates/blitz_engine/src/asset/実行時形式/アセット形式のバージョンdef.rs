@@ -15,7 +15,7 @@
 use crate::asset::実行時形式::共通ヘッダーの読み書きError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum アセット形式版 {
+pub enum アセット形式のバージョン {
     V1,
     V2, // シーンは形状の判別値、カタログは個体数
     V3, // シーンはインスタンス群、カタログはテクスチャ格納バイト数
@@ -25,7 +25,7 @@ pub enum アセット形式版 {
     V7, // 静的物理形状のセクション
 }
 
-impl アセット形式版 {
+impl アセット形式のバージョン {
     pub fn 番号(self) -> u32 {
         match self {
             Self::V1 => 1,

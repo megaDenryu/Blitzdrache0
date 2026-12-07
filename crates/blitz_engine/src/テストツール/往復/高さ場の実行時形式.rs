@@ -4,7 +4,7 @@
 
 use crate::テストツール::高さ場の問い合わせtest準備::calc検査用の高さ場;
 use crate::高さ場::{try_実行時形式から高さ場を読む, try_高さ場を実行時形式へ格納する, 高さ場の実行時形式の読み書きError};
-use crate::{try_カタログを実行時形式へ格納する, try_実行時アセットを格納する, アセットの実行時形式の読み書きError, アセット形式版, カタログ, 実行時アセットKind};
+use crate::{try_カタログを実行時形式へ格納する, try_実行時アセットを格納する, アセットの実行時形式の読み書きError, アセット形式のバージョン, カタログ, 実行時アセットKind};
 use crate::{バイト列の読み書きError, 共通ヘッダーの読み書きError};
 
 #[test]
@@ -33,7 +33,7 @@ fn 標本の実体より大きい格子点数を確保前に拒む() {
     内容.extend_from_slice(&1.0_f32.to_le_bytes());
     内容.extend_from_slice(&60_000_u32.to_le_bytes());
     内容.extend_from_slice(&60_000_u32.to_le_bytes());
-    let バイト列 = try_実行時アセットを格納する(アセット形式版::V1, 実行時アセットKind::高さ場, &内容).unwrap();
+    let バイト列 = try_実行時アセットを格納する(アセット形式のバージョン::V1, 実行時アセットKind::高さ場, &内容).unwrap();
     assert!(matches!(
         try_実行時形式から高さ場を読む(&バイト列),
         Err(高さ場の実行時形式の読み書きError::共通形式の失敗(アセットの実行時形式の読み書きError::バイト列(
