@@ -5,7 +5,7 @@
 
 use thiserror::Error;
 
-use crate::描画束iddef::描画束の出どころID;
+use crate::描画束id::描画束の出どころID;
 use crate::残る線の集まりの番号;
 
 /// 重ね描きの線と面か、残る線の集まりを受け付けられないときの失敗。

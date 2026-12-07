@@ -9,7 +9,7 @@
 
 use crate::error::{レンダラーError, 編集する画像の書き換えError};
 use crate::描画シーン素材def::描画束の材質の材料;
-use crate::描画束iddef::描画束ID;
+use crate::描画束id::描画束ID;
 
 use super::super::generation::資源表世代;
 use super::super::ledger::資源表世代台帳;

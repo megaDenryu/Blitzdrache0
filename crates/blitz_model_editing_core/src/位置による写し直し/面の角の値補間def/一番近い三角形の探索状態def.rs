@@ -4,7 +4,7 @@
 
 use blitz_math::{ローカル, 位置};
 
-use super::super::値を持つ三角形listdef::{三角形の並び順, 三角形の通し番号};
+use super::super::値を持つ三角形list::{三角形の並び順, 三角形の通し番号};
 use super::super::距離の2乗def::距離の2乗;
 use super::面の角の値補間;
 use crate::面の角のUV;

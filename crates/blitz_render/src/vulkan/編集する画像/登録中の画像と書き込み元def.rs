@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use super::区画の書き込み元def::{区画の書き込み元, 容量バイト数};
 use super::登録済みの編集する画像def::登録済みの編集する画像;
 use super::編集する画像の転送def::編集する画像の転送;
-use super::編集する画像の転送listdef::編集する画像の転送List;
+use super::編集する画像の転送list::編集する画像の転送List;
 use crate::error::{レンダラーError, 編集する画像の書き換えError};
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;

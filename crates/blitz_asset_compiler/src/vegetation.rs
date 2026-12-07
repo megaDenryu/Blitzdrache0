@@ -16,13 +16,13 @@ mod 地形同居の群def;
 mod 地形同居の配置;
 #[path = "vegetation/床のシーン.rs"]
 mod 床のシーン;
-#[path = "vegetation/植生の世界kinddef.rs"]
-mod 植生の世界kinddef;
+#[path = "vegetation/植生の世界kind.rs"]
+mod 植生の世界kind;
 #[path = "vegetation/群の描画対象.rs"]
 pub(crate) mod 群の描画対象;
 
 pub use 地形同居の群def::同居植生の指定;
-pub use 植生の世界kinddef::植生の世界Kind;
+pub use 植生の世界kind::植生の世界Kind;
 
 use blitz_engine::{アセットID, シーンデータ, チャンク座標};
 

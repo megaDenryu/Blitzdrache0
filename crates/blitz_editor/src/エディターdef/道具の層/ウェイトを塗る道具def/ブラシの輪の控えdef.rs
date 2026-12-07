@@ -9,7 +9,7 @@ use blitz_model_editing_view::{シーンビューで扱う形, ブラシの当�
 use blitz_render::重ね描きの頂点;
 
 use super::super::道具が読むもの;
-use super::ブラシの輪の頂点listdef::ブラシの輪の頂点List;
+use super::ブラシの輪の頂点list::ブラシの輪の頂点List;
 use super::見せる位置の控えdef::見せる位置の控え;
 use super::輪を計算したときの入力def::輪を計算したときの入力;
 

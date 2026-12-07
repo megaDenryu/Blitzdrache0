@@ -20,11 +20,11 @@
 mod ファイル付きの仮に塗った画像def;
 #[path = "仮の区画を重ねた画像def.rs"]
 mod 仮の区画を重ねた画像def;
-#[path = "送った区画listdef.rs"]
-mod 送った区画listdef;
+#[path = "送った区画list.rs"]
+mod 送った区画list;
 pub use ファイル付きの仮に塗った画像def::ファイル付きの仮に塗った画像;
 pub use 仮の区画を重ねた画像def::仮の区画を重ねた画像;
-pub use 送った区画listdef::{送った区画List, 違う区画};
+pub use 送った区画list::{送った区画List, 違う区画};
 
 #[path = "uvのパネルdef.rs"]
 mod uvのパネルdef;
@@ -144,8 +144,8 @@ mod 値で塗り分けた面の作り直しerror;
 mod 値で塗り分ける材料def;
 #[path = "像の側の値を捨てる確認に答える操作def.rs"]
 mod 像の側の値を捨てる確認に答える操作def;
-#[path = "像の側の値を捨てる確認の答えkinddef.rs"]
-mod 像の側の値を捨てる確認の答えkinddef;
+#[path = "像の側の値を捨てる確認の答えkind.rs"]
+mod 像の側の値を捨てる確認の答えkind;
 #[path = "像の側の値を捨てる確認の行の材料def.rs"]
 mod 像の側の値を捨てる確認の行の材料def;
 #[path = "像の側の値を捨てる確認待ちの並べ替えdef.rs"]
@@ -176,18 +176,18 @@ mod 層の移動先def;
 mod 層の種類def;
 #[path = "層の行def.rs"]
 mod 層の行def;
-#[path = "層を動かす向きkinddef.rs"]
-mod 層を動かす向きkinddef;
+#[path = "層を動かす向きkind.rs"]
+mod 層を動かす向きkind;
 #[path = "層を足すメニューの区分def.rs"]
 mod 層を足すメニューの区分def;
 #[path = "層を足す位置def.rs"]
 mod 層を足す位置def;
-#[path = "層を足す位置kinddef.rs"]
-mod 層を足す位置kinddef;
+#[path = "層を足す位置kind.rs"]
+mod 層を足す位置kind;
 #[path = "層全体の操作の材料def.rs"]
 mod 層全体の操作の材料def;
-#[path = "当て先の直し方kinddef.rs"]
-mod 当て先の直し方kinddef;
+#[path = "当て先の直し方kind.rs"]
+mod 当て先の直し方kind;
 #[path = "当て先の表記.rs"]
 mod 当て先の表記;
 #[path = "当て先を失った選択を外す操作def.rs"]
@@ -272,8 +272,8 @@ mod 箱へ足す操作の計算error;
 mod 色で塗り分ける値def;
 #[path = "薄く描く形def.rs"]
 mod 薄く描く形def;
-#[path = "薄く描く形listdef.rs"]
-mod 薄く描く形listdef;
+#[path = "薄く描く形list.rs"]
+mod 薄く描く形list;
 #[path = "要素の領域の表記.rs"]
 mod 要素の領域の表記;
 #[path = "見せる位置つきのメッシュdef.rs"]
@@ -320,8 +320,8 @@ mod 開いているモデルの項目def;
 mod 面の扇の分け方;
 #[path = "面取りの欄def.rs"]
 mod 面取りの欄def;
-#[path = "骨の折れ線listdef.rs"]
-mod 骨の折れ線listdef;
+#[path = "骨の折れ線list.rs"]
+mod 骨の折れ線list;
 #[path = "骨の操作の押下def.rs"]
 mod 骨の操作の押下def;
 #[path = "骨の操作の種類def.rs"]
@@ -372,7 +372,7 @@ pub use 画像と材質のパネルdef::画像と材質のパネル;
 pub use 目録のファイルのreaderror::目録のファイルのreadError;
 pub use 目録の状態def::目録の状態;
 pub use 色で塗り分ける値def::色で塗り分ける値;
-pub use 薄く描く形listdef::薄く描く形List;
+pub use 薄く描く形list::薄く描く形List;
 pub use 見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
 pub use 見せる姿勢と出どころdef::{見せる姿勢と出どころ, 見せる姿勢の世代};
 pub use 見せる頂点の位置def::見せる頂点の位置;
@@ -383,6 +383,6 @@ pub use 選んだ骨def::選んだ骨;
 pub use 選んだ骨と試しの姿勢def::選んだ骨と試しの姿勢;
 pub use 選んだ骨の置き換えdef::選んだ骨の置き換え;
 pub use 選択の出どころdef::選択の出どころ;
-pub use 骨の折れ線listdef::骨の折れ線List;
+pub use 骨の折れ線list::骨の折れ線List;
 pub use 骨の操作の押下def::骨の操作の押下;
 pub use 骨の部分def::骨の部分;

@@ -8,7 +8,7 @@ use crate::vulkan::材質資源表::大域材質id::大域材質ID;
 use crate::vulkan::材質資源表::梱包対象材質::梱包対象材質;
 use crate::描画シーン素材def::描画束の材質の材料;
 use crate::描画対象素材def::描画対象素材;
-use crate::描画束iddef::描画対象の添字;
+use crate::描画束id::描画対象の添字;
 use crate::編集する画像def::編集する画像の識別子;
 
 use super::minting::安定IDの発番器;

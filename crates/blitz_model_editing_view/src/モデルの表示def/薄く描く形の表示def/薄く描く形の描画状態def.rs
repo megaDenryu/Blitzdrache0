@@ -8,7 +8,7 @@ use blitz_engine::{メッシュデータ, 世界の境界箱};
 
 use super::super::モデルの描画束def::モデルの描画束;
 use super::super::モデルの色::薄く描く形の面の材質;
-use super::super::描画束の材質listdef::描画束の材質List;
+use super::super::描画束の材質list::描画束の材質List;
 use super::super::材質スロットの割り振りdef::材質スロットの割り振り;
 use super::super::{モデルの表示Error, 面の三角形分割};
 use super::描けなかった形def::描けなかった形;

@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::メッシュデータ;
 
-use super::super::描画束の材質listdef::描画束の材質List;
+use super::super::描画束の材質list::描画束の材質List;
 
 /// 足した描画束とは、モデルの描画束が描画束の出どころへ足した面のデータ(メッシュデータ)と、描画束の材質Listの組のことである。構築した後に値が変わらない。
 #[derive(Debug, Clone, PartialEq)]

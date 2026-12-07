@@ -23,8 +23,8 @@ mod 確かめた下書きの変更def;
 mod 確かめた正本の生成def;
 #[path = "見下ろし図/確かめた見下ろし図のコマンドdef.rs"]
 mod 確かめた見下ろし図のコマンドdef;
-#[path = "見下ろし図/等値線の線分listdef.rs"]
-mod 等値線の線分listdef;
+#[path = "見下ろし図/等値線の線分list.rs"]
+mod 等値線の線分list;
 #[path = "見下ろし図/等高線def.rs"]
 mod 等高線def;
 #[path = "見下ろし図/等高線から高さ場を生成できない理由def.rs"]
@@ -45,8 +45,8 @@ mod 粗マスの一辺def;
 mod 粗マスの位置def;
 #[path = "見下ろし図/粗マスの分割def.rs"]
 mod 粗マスの分割def;
-#[path = "見下ろし図/粗マスの制御点listdef.rs"]
-mod 粗マスの制御点listdef;
+#[path = "見下ろし図/粗マスの制御点list.rs"]
+mod 粗マスの制御点list;
 #[path = "見下ろし図/粗マスの塗りdef.rs"]
 mod 粗マスの塗りdef;
 #[path = "見下ろし図/粗マスの塗りの一覧def.rs"]

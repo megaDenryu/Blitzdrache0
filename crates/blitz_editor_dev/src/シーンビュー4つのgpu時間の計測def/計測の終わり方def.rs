@@ -7,7 +7,7 @@ use blitz_render::ウィンドウ寸法;
 use thiserror::Error;
 
 use super::gpu時間のミリ秒def::GPU時間のミリ秒の生成Error;
-use super::gpu時間の標本listdef::{GPU時間の標本List, 場面ごとの集計};
+use super::gpu時間の標本list::{GPU時間の標本List, 場面ごとの集計};
 use super::検証層の有無def::検証層の有無;
 use super::検証層の観測def::検証層の観測;
 use super::測ったフレームdef::測ったフレーム;

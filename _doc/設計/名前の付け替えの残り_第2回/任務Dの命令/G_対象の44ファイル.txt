@@ -19,12 +19,12 @@ crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道
 crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ストロークのコマンドの変換error.rs
 crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ストロークの仮の形def.rs
 crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ストロークをファイルへ当てる.rs
-crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ブラシの光線の範囲kinddef.rs
+crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ブラシの光線の範囲kind.rs
 crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ブラシの輪の控えdef.rs
 crates/blitz_editor/src/エディターdef/道具の層/テクスチャを塗る道具def/ストロークdef.rs
 crates/blitz_editor/src/エディターdef/道具の層/テクスチャを塗る道具def/ストロークの確定result.rs
 crates/blitz_editor/src/エディターdef/道具の層/ブラシの道具def.rs
-crates/blitz_editor/src/シーンビュー4つのgpu時間の計測def/gpu時間の標本listdef.rs
+crates/blitz_editor/src/シーンビュー4つのgpu時間の計測def/gpu時間の標本list.rs
 crates/blitz_editor/src/シーンビュー4つのgpu時間の計測def/場面の集計def.rs
 crates/blitz_editor/src/シーンビュー4つのgpu時間の計測def/測ったフレームdef.rs
 crates/blitz_editor_view/src/テクスチャのブラシの半径def.rs

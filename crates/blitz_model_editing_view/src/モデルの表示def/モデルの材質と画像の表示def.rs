@@ -9,7 +9,7 @@ use blitz_model_editing_core::位相つきのメッシュ;
 
 use super::uvが未設定の画像付きの面の数def::UVが未設定の画像付きの面の数;
 use super::モデルの表示Error;
-use super::描画束の材質listdef::描画束の材質List;
+use super::描画束の材質list::描画束の材質List;
 use super::送った画像map::送った画像Map;
 use super::面の材質の控えdef::面の材質の控え;
 use crate::シーンビューで扱う形def::シーンビューで扱う形;

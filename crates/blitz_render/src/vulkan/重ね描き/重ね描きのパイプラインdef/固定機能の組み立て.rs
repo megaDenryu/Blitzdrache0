@@ -3,7 +3,7 @@
 
 use ash::vk;
 
-use super::super::重ね描きの頂点listdef::頂点1つのバイト長;
+use super::super::重ね描きの頂点list::頂点1つのバイト長;
 use crate::error::レンダラーError;
 
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";

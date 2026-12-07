@@ -10,7 +10,7 @@
 
 use super::super::symmetric_system::{対称な連立方程式の固有分解, 擬似逆行列で解いた増分と捨てた右辺, 法線と接線の連立方程式の行の上限};
 use super::system::接触点集合の法線と接線の連立方程式;
-use super::抜き出した行listdef::抜き出した行List;
+use super::抜き出した行list::抜き出した行List;
 use super::抜き出す一行の勾配と右辺と刻み依存量def::抜き出す一行の勾配と右辺と刻み依存量;
 use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 #[cfg(test)]

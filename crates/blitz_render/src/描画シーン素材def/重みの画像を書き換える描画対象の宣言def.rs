@@ -13,7 +13,7 @@
 use crate::error::{レンダラーError, 重みの画像の書き換えError};
 use crate::テクスチャ素材def::テクスチャ格納形式;
 use crate::描画対象素材def::描画対象素材;
-use crate::描画束iddef::描画対象の添字;
+use crate::描画束id::描画対象の添字;
 
 /// 束の中の1つの描画対象の地表の層の重みの画像を、毎フレーム書き換えるという宣言。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

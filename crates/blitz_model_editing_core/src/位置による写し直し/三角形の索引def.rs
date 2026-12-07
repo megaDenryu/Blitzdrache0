@@ -4,7 +4,7 @@
 use blitz_math::{ローカル, 位置};
 
 use super::三角形の箱の木def::三角形の箱の木;
-use super::値を持つ三角形listdef::値を持つ三角形List;
+use super::値を持つ三角形list::値を持つ三角形List;
 use super::座標軸に沿った箱def::座標軸に沿った箱;
 use super::最近点の候補def::最近点の候補;
 use super::面の上で混ぜる値;

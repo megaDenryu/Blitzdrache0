@@ -8,8 +8,8 @@ mod presentation;
 mod ウィンドウのハンドルの元def;
 #[path = "renderer/ウインドウの描画先def.rs"]
 mod ウインドウの描画先def;
-#[path = "renderer/ウインドウの描画先とuidef.rs"]
-mod ウインドウの描画先とuidef;
+#[path = "renderer/ウインドウの描画先とui.rs"]
+mod ウインドウの描画先とui;
 #[path = "renderer/ウインドウの描画先の表def.rs"]
 mod ウインドウの描画先の表def;
 #[path = "renderer/シェーダー定数の書き込み.rs"]

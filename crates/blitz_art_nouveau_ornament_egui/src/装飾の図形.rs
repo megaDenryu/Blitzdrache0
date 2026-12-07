@@ -46,8 +46,8 @@ mod 線の太らせ方def;
 mod 線形の色の区切りdef;
 #[path = "装飾の図形/色の成分def.rs"]
 mod 色の成分def;
-#[path = "装飾の図形/色の計算kinddef.rs"]
-mod 色の計算kinddef;
+#[path = "装飾の図形/色の計算kind.rs"]
+mod 色の計算kind;
 #[path = "装飾の図形/装飾の図形def.rs"]
 mod 装飾の図形def;
 
@@ -65,7 +65,7 @@ use 線の半幅def::線の半幅;
 use 線の太らせ方def::線の太らせ方;
 use 線形の色の区切りdef::線形の色の区切り;
 use 色の成分def::色の成分;
-use 色の計算kinddef::{calc収める前の線形の位置, 色の計算Kind};
+use 色の計算kind::{calc収める前の線形の位置, 色の計算Kind};
 
 pub(crate) use メッシュの容量def::メッシュの容量;
 pub use 作りかけの装飾の図形def::作りかけの装飾の図形;

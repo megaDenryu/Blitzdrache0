@@ -3,7 +3,7 @@
 
 use blitz_math::{ローカル, 位置};
 
-use super::super::値を持つ三角形listdef::UVの三角形List;
+use super::super::値を持つ三角形list::UVの三角形List;
 use super::super::写し直しの元の面def::写し直しの元の面;
 use super::{動いた元の面を差し替えた索引, 面の角の値補間};
 use crate::面の角のUV;

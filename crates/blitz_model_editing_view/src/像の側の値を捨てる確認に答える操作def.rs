@@ -9,7 +9,7 @@ use blitz_model_editing_core::像の側の失われる値の扱いKind;
 
 use crate::ファイルの中の形の識別子def::ファイルの中の形の識別子;
 use crate::モデル編集のパネル;
-use crate::像の側の値を捨てる確認の答えkinddef::像の側の値を捨てる確認の答えKind;
+use crate::像の側の値を捨てる確認の答えkind::像の側の値を捨てる確認の答えKind;
 use crate::像の側の値を捨てる確認待ちの並べ替えdef::像の側の値を捨てる確認待ちの並べ替え;
 use crate::映しているファイルdef::映しているファイル;
 

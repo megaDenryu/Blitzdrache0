@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::操作の層の添字;
 
 use crate::層の差し込み位置def::層の差し込み位置;
-use crate::層を動かす向きkinddef::層を動かす向きKind;
+use crate::層を動かす向きkind::層を動かす向きKind;
 
 /// 層の移動先とは、層の移動先を、ドラッグしてドロップした差し込み先の枠が指す差し込み位置で指すか、選んだ層の欄のボタンの向きで指すかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

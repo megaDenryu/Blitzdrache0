@@ -51,16 +51,16 @@ mod 物語帳の確認error;
 mod 物語帳の編集def;
 #[path = "登場人物def.rs"]
 mod 登場人物def;
-#[path = "登場人物listdef.rs"]
-mod 登場人物listdef;
+#[path = "登場人物list.rs"]
+mod 登場人物list;
 #[path = "登場人物名def.rs"]
 mod 登場人物名def;
 #[path = "登場人物識別子def.rs"]
 mod 登場人物識別子def;
 #[path = "章def.rs"]
 mod 章def;
-#[path = "章listdef.rs"]
-mod 章listdef;
+#[path = "章list.rs"]
+mod 章list;
 #[path = "章識別子def.rs"]
 mod 章識別子def;
 #[path = "表題def.rs"]
@@ -88,5 +88,5 @@ pub use 表題def::表題;
 
 pub(crate) use 場面区切りの新しいブロックdef::場面区切りの新しいブロック;
 pub(crate) use 新しいブロック識別子def::新しいブロック識別子;
-pub(crate) use 登場人物listdef::登場人物List;
-pub(crate) use 章listdef::{章List, 章Listの書き換え};
+pub(crate) use 登場人物list::登場人物List;
+pub(crate) use 章list::{章List, 章Listの書き換え};

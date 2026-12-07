@@ -6,13 +6,13 @@ mod 見せる欄の値def;
 mod 見せる欄の名前def;
 #[path = "見せる欄def/見せる欄の指し先def.rs"]
 mod 見せる欄の指し先def;
-#[path = "見せる欄def/見せる欄の書き換えの可否kinddef.rs"]
-mod 見せる欄の書き換えの可否kinddef;
+#[path = "見せる欄def/見せる欄の書き換えの可否kind.rs"]
+mod 見せる欄の書き換えの可否kind;
 
 pub use 見せる欄の値def::{見せる欄の値, 見せる番号, 見せる選択肢, 見せる選択肢の生成Error};
 pub use 見せる欄の名前def::見せる欄の名前;
 pub use 見せる欄の指し先def::見せる欄の指し先;
-pub use 見せる欄の書き換えの可否kinddef::見せる欄の書き換えの可否Kind;
+pub use 見せる欄の書き換えの可否kind::見せる欄の書き換えの可否Kind;
 
 /// 名前と今の値と、書き換えられるかを持つ、見せる欄1つ。
 #[derive(Debug, Clone, PartialEq)]

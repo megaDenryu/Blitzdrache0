@@ -46,8 +46,8 @@ mod 形の質量特性;
 mod 質量特性def;
 #[path = "剛体の状態と作用/質量特性の生成error.rs"]
 mod 質量特性の生成error;
-#[path = "剛体の状態と作用/運動kinddef.rs"]
-mod 運動kinddef;
+#[path = "剛体の状態と作用/運動kind.rs"]
+mod 運動kind;
 #[path = "剛体の状態と作用/運動学的な速度.rs"]
 mod 運動学的な速度;
 #[path = "剛体の状態と作用/運動状態def.rs"]
@@ -75,7 +75,7 @@ pub use 剛体の識別子def::剛体の識別子;
 pub use 実行状態def::実行状態;
 pub use 質量特性def::質量特性;
 pub use 質量特性の生成error::質量特性の生成Error;
-pub use 運動kinddef::運動Kind;
+pub use 運動kind::運動Kind;
 pub use 運動学的な速度::運動学的回転量の上限;
 pub use 運動状態def::運動状態;
 pub use 静穏が続いた細分の本数def::静穏が続いた細分の本数;

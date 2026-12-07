@@ -18,8 +18,8 @@ mod 固定刻みの物理def;
 mod 物理の前の結果def;
 #[path = "ゲームの規則def/物理への要求def.rs"]
 mod 物理への要求def;
-#[path = "ゲームの規則def/物理への要求listdef.rs"]
-mod 物理への要求listdef;
+#[path = "ゲームの規則def/物理への要求list.rs"]
+mod 物理への要求list;
 
 pub use ゲームの描画への供給def::ゲームの描画への供給;
 pub use ゲームへの刻み入力def::ゲームへの刻み入力;
@@ -28,7 +28,7 @@ pub use 周期def::{周期の宣言, 周期の間隔};
 pub(crate) use 固定刻みの物理def::固定刻みの物理;
 pub use 固定刻みの物理def::物理の結果;
 pub use 物理の前の結果def::物理の前の結果;
-pub use 物理への要求listdef::物理への要求List;
+pub use 物理への要求list::物理への要求List;
 
 use blitz_engine::高さ場::高さ場の読み取り器;
 

@@ -5,7 +5,7 @@ use std::collections::{BTreeSet, HashMap};
 
 use blitz_math::メートル;
 
-use super::面取りする辺setdef::面取りする辺Set;
+use super::面取りする辺set::面取りする辺Set;
 use super::面取りする辺の両端の弧def::面取りする辺の両端の弧;
 use super::面取りの丸みの形def::面取りの丸みの形;
 use super::面取りの分割数;

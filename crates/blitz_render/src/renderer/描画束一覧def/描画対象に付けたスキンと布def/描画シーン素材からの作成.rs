@@ -13,7 +13,7 @@ use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::フレーム構成def::フレーム構成;
 use crate::布素材def::布素材;
 use crate::描画シーン素材def::描画シーン素材;
-use crate::描画束iddef::{描画束ID, 描画束の中の対象};
+use crate::描画束id::{描画束ID, 描画束の中の対象};
 
 // 資源を作るために借りるもの。どれもレンダラーが生成のときに作り、描画束の追加をまたいで変わらない。
 pub(in crate::renderer) struct 付ける資源の材料<'a> {

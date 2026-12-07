@@ -1,6 +1,6 @@
 //! シェイプキーが編集時に控えた形と、その頂点順の変位。
 use super::super::控えた形;
-use super::シェイプキーの変位listdef::シェイプキーの変位List;
+use super::シェイプキーの変位list::シェイプキーの変位List;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 変位};
 use std::sync::Arc;

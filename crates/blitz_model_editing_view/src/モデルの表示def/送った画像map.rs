@@ -12,7 +12,7 @@ use blitz_render::{レンダラーError, 編集する画像の区画, 編集す�
 
 use super::モデルの表示Error;
 use super::描画へ貸す区画の画素def::{to編集する画像の寸法, try_to編集する画像の区画};
-use super::描画束の材質listdef::描画束の材質List;
+use super::描画束の材質list::描画束の材質List;
 use super::材質スロットの割り振りdef::材質スロットの割り振り;
 use crate::シーンビューで扱う形def::扱う形の材質と画像;
 use crate::仮の区画を重ねた画像def::仮の区画を重ねた画像;

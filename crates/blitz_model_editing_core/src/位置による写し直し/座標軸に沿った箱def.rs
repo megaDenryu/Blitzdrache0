@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, 位置};
 
-use super::箱の分割軸kinddef::箱の分割軸Kind;
+use super::箱の分割軸kind::箱の分割軸Kind;
 use super::距離の2乗def::距離の2乗;
 
 #[derive(Debug, Clone, Copy, PartialEq)]

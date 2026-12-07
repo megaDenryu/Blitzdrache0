@@ -20,8 +20,8 @@ mod ランチャーの排他ロックdef;
 mod ランチャーの操作error;
 #[path = "ブリッツランチャーdef/ランチャーの登録行def.rs"]
 mod ランチャーの登録行def;
-#[path = "ブリッツランチャーdef/ランチャーの登録行listdef.rs"]
-mod ランチャーの登録行listdef;
+#[path = "ブリッツランチャーdef/ランチャーの登録行list.rs"]
+mod ランチャーの登録行list;
 #[path = "ブリッツランチャーdef/ランチャーの行を開く.rs"]
 mod ランチャーの行を開く;
 #[path = "ブリッツランチャーdef/ランチャーの連絡先def.rs"]

@@ -1,6 +1,6 @@
 //! DLLの内側のエラーやpanicを、そのDLLの寿命から独立したエラーへ変換する。
 
-use crate::ゲームのdllの操作kinddef::ゲームのDLLの操作Kind;
+use crate::ゲームのdllの操作kind::ゲームのDLLの操作Kind;
 use crate::ビルドの照合Error;
 use thiserror::Error;
 

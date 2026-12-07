@@ -18,7 +18,7 @@ mod 保持テクスチャdef;
 mod 保持材質;
 
 use crate::描画シーン素材def::描画束の材質の材料;
-use crate::描画束iddef::{描画束ID, 描画束の中の対象};
+use crate::描画束id::{描画束ID, 描画束の中の対象};
 use crate::編集する画像def::編集する画像の識別子;
 
 use super::テクスチャid::テクスチャID;

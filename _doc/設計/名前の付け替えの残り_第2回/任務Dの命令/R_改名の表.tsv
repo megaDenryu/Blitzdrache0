@@ -5,8 +5,8 @@ apply前の結果を使い回して	apply前の結果を使い回す操作	*
 揃えたlist	揃えた操作の層list	crates/blitz_model_editing_core/src/層の積み重ねの形/層の積み重ねdef.rs
 現れた識別子set	既出の識別子set	crates/
 find道具の識別子を名乗るもの	find道具の識別子に合うモード	*
-骨の鍵	骨のキー	crates/blitz_model_editing_core/src/スキンウェイトの形/頂点のスキンウェイトdef.rs,crates/blitz_model_editing_core/src/スキンウェイトの形/変形に使う骨の重みの組listdef.rs
-鍵	キー	crates/blitz_model_editing_core/src/スキンウェイトの形/頂点のスキンウェイトdef.rs,crates/blitz_model_editing_core/src/スキンウェイトの形/変形に使う骨の重みの組listdef.rs
+骨の鍵	骨のキー	crates/blitz_model_editing_core/src/スキンウェイトの形/頂点のスキンウェイトdef.rs,crates/blitz_model_editing_core/src/スキンウェイトの形/変形に使う骨の重みの組list.rs
+鍵	キー	crates/blitz_model_editing_core/src/スキンウェイトの形/頂点のスキンウェイトdef.rs,crates/blitz_model_editing_core/src/スキンウェイトの形/変形に使う骨の重みの組list.rs
 from範囲の中の実数	from範囲内の実数	*
 try_from組listの和をそろえて	try_from和をそろえる前の骨の重みの組list	*
 姿勢を当てた骨格def	姿勢を当てたモデルの骨格def	crates/

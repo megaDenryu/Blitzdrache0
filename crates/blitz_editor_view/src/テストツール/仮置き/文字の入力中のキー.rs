@@ -2,7 +2,7 @@
 
 use egui::{Event, Key, Modifiers};
 
-use crate::押された順の画面から求めた操作listdef::押された順の画面から求めた操作List;
+use crate::押された順の画面から求めた操作list::押された順の画面から求めた操作List;
 use crate::{再生の有無, 履歴の操作, 画面から求めた操作, 編集の受け付け};
 
 fn キーを押した出来事を作る(修飾キー: Modifiers, キー: Key) -> Event {

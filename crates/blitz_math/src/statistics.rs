@@ -11,12 +11,12 @@
 mod パーセンタイル順位def;
 #[path = "statistics/全順序で比べられる値def.rs"]
 mod 全順序で比べられる値def;
-#[path = "statistics/昇順に並べた標本listdef.rs"]
-mod 昇順に並べた標本listdef;
+#[path = "statistics/昇順に並べた標本list.rs"]
+mod 昇順に並べた標本list;
 #[path = "statistics/順位から添字を選ぶ規則def.rs"]
 mod 順位から添字を選ぶ規則def;
 
 pub use パーセンタイル順位def::パーセンタイル順位;
 pub use 全順序で比べられる値def::全順序で比べられる値;
-pub use 昇順に並べた標本listdef::昇順に並べた標本List;
+pub use 昇順に並べた標本list::昇順に並べた標本List;
 pub use 順位から添字を選ぶ規則def::順位から添字を選ぶ規則;

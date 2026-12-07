@@ -11,7 +11,7 @@ use blitz_game_catalog::{ゲームの物の型の不変の識別子, 目録};
 use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオブジェクトの識別子, プレハブ};
 
 use super::参照の候補def::参照の候補;
-use super::参照の候補listdef::参照の候補List;
+use super::参照の候補list::参照の候補List;
 use crate::プレハブの照らし合わせdef::{findゲームの物の型, 参照の欄が求める型};
 
 /// 参照の候補Mapとは、参照の欄が求める型ごとの、その型を持つゲームオブジェクトの候補Listのことである。

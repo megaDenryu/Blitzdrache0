@@ -63,7 +63,7 @@ mod 読み戻しの工程;
 use crate::vulkan::frame::フレームの命令を積む材料;
 use crate::vulkan::graph;
 use crate::vulkan::編集する画像;
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 use フレームに1回のパスの持ち越しdef::フレームに1回のパスの持ち越し;
 use 前段を割り当てた視点def::完全な描き方の視点へ渡す前段;
 pub(crate) use 組んだフレームのグラフdef::組んだフレームのグラフ;

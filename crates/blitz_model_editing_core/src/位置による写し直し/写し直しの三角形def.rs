@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 位置, 変位, 方向};
 
-use super::三角形の辺kinddef::三角形の辺Kind;
+use super::三角形の辺kind::三角形の辺Kind;
 use super::三角形の重心座標def::三角形の重心座標;
 use super::最近点の距離と重心座標def::最近点の距離と重心座標;
 use super::距離の2乗def::距離の2乗;

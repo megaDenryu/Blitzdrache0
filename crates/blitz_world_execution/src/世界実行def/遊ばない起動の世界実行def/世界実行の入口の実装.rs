@@ -13,7 +13,7 @@ use blitz_render::フレーム描画入力def::動く個体の大域の位置と
 use blitz_render::{動く個体の宣言, 描画束ID};
 
 use super::遊ばない起動の世界実行;
-use crate::ゲームの操作入力の受け取りkinddef::ゲームの操作入力の受け取りKind;
+use crate::ゲームの操作入力の受け取りkind::ゲームの操作入力の受け取りKind;
 use crate::世界実行def::contract::{
     この描画のカメラの入力, ゲーム用高さ場, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み入力, 刻み結果, 描画供給, 表示距離の指示, 読込済みチャンクの形の出どころ
 };

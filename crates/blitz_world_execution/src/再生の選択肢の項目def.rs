@@ -1,7 +1,7 @@
 //! 項目の名前と説明と遊べる世界を所有し、ゲームのDLLの中の文字列を借りない。
 
 use crate::再生の選択肢の名前def::再生の選択肢の名前;
-use crate::遊べる世界kinddef::遊べる世界Kind;
+use crate::遊べる世界kind::遊べる世界Kind;
 
 /// 選択肢1つを表す、空でない名前と表示用の説明と、遊べる世界。
 #[derive(Debug, Clone, PartialEq, Eq)]

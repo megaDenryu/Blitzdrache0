@@ -36,10 +36,10 @@ mod モデル全体の値のコマンドの確認error;
 mod モデル全体の値の書き換えdef;
 #[path = "モデルのコマンド/モデル全体の値の置き換えdef.rs"]
 mod モデル全体の値の置き換えdef;
-#[path = "モデルのコマンド/像の側の値が失われうる層kinddef.rs"]
-mod 像の側の値が失われうる層kinddef;
-#[path = "モデルのコマンド/像の側の失われる値の扱いkinddef.rs"]
-mod 像の側の失われる値の扱いkinddef;
+#[path = "モデルのコマンド/像の側の値が失われうる層kind.rs"]
+mod 像の側の値が失われうる層kind;
+#[path = "モデルのコマンド/像の側の失われる値の扱いkind.rs"]
+mod 像の側の失われる値の扱いkind;
 #[path = "モデルのコマンド/像の側の失われる値の要約def.rs"]
 mod 像の側の失われる値の要約def;
 #[path = "モデルのコマンド/層ごとの像の側の失われる値def.rs"]
@@ -72,8 +72,8 @@ pub use モデル全体の値command::モデル全体の値Command;
 pub use モデル全体の値のコマンドの確認error::モデル全体の値のコマンドの確認Error;
 pub use モデル全体の値の書き換えdef::モデル全体の値の書き換え;
 pub(crate) use モデル全体の値の置き換えdef::モデル全体の値の置き換え;
-pub use 像の側の値が失われうる層kinddef::像の側の値が失われうる層Kind;
-pub use 像の側の失われる値の扱いkinddef::像の側の失われる値の扱いKind;
+pub use 像の側の値が失われうる層kind::像の側の値が失われうる層Kind;
+pub use 像の側の失われる値の扱いkind::像の側の失われる値の扱いKind;
 pub use 像の側の失われる値の要約def::像の側の失われる値の要約;
 pub use 層ごとの像の側の失われる値def::層ごとの像の側の失われる値;
 pub use 形command::形Command;

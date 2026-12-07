@@ -5,7 +5,7 @@ use std::collections::HashMap;
 
 use blitz_design::{MEntity, M不変Data};
 
-use super::面取りする辺setdef::面取りする辺Set;
+use super::面取りする辺set::面取りする辺Set;
 use super::面取りの分割数;
 use super::面取りの弧def::面取りの弧;
 use super::頂点の周りの角の置き換えdef::頂点の周りの角の置き換え;

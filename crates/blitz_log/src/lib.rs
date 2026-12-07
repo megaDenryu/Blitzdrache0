@@ -25,8 +25,8 @@ mod ログの保存先def;
 mod ログの出力状態def;
 #[path = "ログの書き手def.rs"]
 mod ログの書き手def;
-#[path = "ログの起動kinddef.rs"]
-mod ログの起動kinddef;
+#[path = "ログの起動kind.rs"]
+mod ログの起動kind;
 #[path = "ログの重要度def.rs"]
 mod ログの重要度def;
 #[path = "協定世界時の時刻def.rs"]
@@ -50,7 +50,7 @@ pub use ログのwriteerror::ログのwriteError;
 pub use ログのパスの宣言::{エディターのログのディレクトリのパス, エディターのログのパス, ログのディレクトリのパス};
 pub use ログの出力元def::ログの出力元;
 pub use ログの書き手def::ログの書き手;
-pub use ログの起動kinddef::ログの起動Kind;
+pub use ログの起動kind::ログの起動Kind;
 pub use ログの重要度def::ログの重要度;
 pub use ログを出した場所def::ログを出した場所;
 pub use 協定世界時の時刻def::協定世界時の時刻;

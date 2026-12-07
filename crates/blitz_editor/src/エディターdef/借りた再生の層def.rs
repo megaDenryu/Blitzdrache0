@@ -9,7 +9,7 @@ use blitz_editor_view::再生の操作;
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
-use super::部品が求める後始末listdef::部品が求める後始末List;
+use super::部品が求める後始末list::部品が求める後始末List;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューの集まりdef::この描画の描く対象;
 use crate::再描画の予定def::視点が求める描画;

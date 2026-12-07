@@ -29,7 +29,7 @@ use crate::vulkan::カメラ相対の基準原点::カメラ相対の基準原�
 use crate::コンピュートシェーダーdef::コンピュートシェーダー;
 use crate::フレーム描画入力def::布フレーム入力;
 use crate::布シェーダーdef::布シェーダー;
-use crate::描画束iddef::描画束ID;
+use crate::描画束id::描画束ID;
 
 pub(in crate::renderer) use スキンと布の資源def::スキンと布の資源;
 pub(in crate::renderer) use スキン済み頂点の差し替え先def::スキン済み頂点の差し替え先;

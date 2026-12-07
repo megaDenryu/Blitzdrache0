@@ -7,7 +7,7 @@
 use crate::error::{レンダラーError, 編集する画像の書き換えError};
 use crate::material::マテリアル素材;
 use crate::描画対象素材def::描画対象素材;
-use crate::描画束iddef::描画対象の添字;
+use crate::描画束id::描画対象の添字;
 use crate::編集する画像def::編集する画像の識別子;
 
 /// 束の中の1つの描画対象の1つの材質スロットの基本色を、編集する画像で読むという宣言。

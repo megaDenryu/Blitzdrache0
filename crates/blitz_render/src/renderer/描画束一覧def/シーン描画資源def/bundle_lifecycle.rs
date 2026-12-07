@@ -20,7 +20,7 @@ use crate::renderer::描画束一覧def::描画対象に付けたスキンと布
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::描画対象素材def::描画対象素材;
-use crate::描画束iddef::{描画束ID, 描画束の出どころID};
+use crate::描画束id::{描画束ID, 描画束の出どころID};
 
 pub(in crate::renderer) use pending_bundle::破棄待ち束;
 

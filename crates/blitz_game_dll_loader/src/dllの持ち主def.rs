@@ -1,8 +1,8 @@
 //! Library の最後の持ち主が取り外す。後始末が失敗した DLL は共有の参照を漏らして残す。
 
 use crate::dllに属する値def::DLLに属する値;
-use crate::ゲームのdllの操作kinddef::ゲームのDLLの操作Kind;
-use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
+use crate::ゲームのdllの操作kind::ゲームのDLLの操作Kind;
+use crate::照合済みのゲームdll::照合済みのゲームDLL;
 use crate::{dllの操作, ゲームのDLLの操作Error};
 use blitz_world_execution::ホストが使う名前::ゲームのDLLの入口の関数;
 use libloading::Library;

@@ -11,7 +11,7 @@
 
 use std::ops::ControlFlow;
 
-use super::ウインドウの描画先とuidef::メインのウインドウの作り直し;
+use super::ウインドウの描画先とui::メインのウインドウの作り直し;
 use super::ウインドウの描画先の表def::ウインドウの描画先の場所;
 use super::シーンの側def::シーンの側;
 use super::フレーム進行def::{フレームスロット資源, フレーム結末};

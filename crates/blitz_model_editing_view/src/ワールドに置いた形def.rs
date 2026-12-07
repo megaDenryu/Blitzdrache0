@@ -18,9 +18,9 @@ use crate::モデルの配置def::モデルの配置;
 use crate::影響半径の中の頂点def::影響半径の中の頂点;
 use crate::面の扇の分け方;
 
-#[path = "ワールドに置いた形def/ワールドの頂点の位置listdef.rs"]
-mod ワールドの頂点の位置listdef;
-pub use ワールドの頂点の位置listdef::ワールドの頂点の位置List;
+#[path = "ワールドに置いた形def/ワールドの頂点の位置list.rs"]
+mod ワールドの頂点の位置list;
+pub use ワールドの頂点の位置list::ワールドの頂点の位置List;
 
 #[path = "ワールドに置いた形def/ワールドの三角形def.rs"]
 mod ワールドの三角形def;

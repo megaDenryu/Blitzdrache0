@@ -6,7 +6,7 @@ use std::ops::Range;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 位置, 方向};
 
-use super::値を持つ三角形listdef::UVの三角形List;
+use super::値を持つ三角形list::UVの三角形List;
 use crate::位相つきのメッシュの形::try_calc角の位置listの法線;
 use crate::面の角のUV;
 

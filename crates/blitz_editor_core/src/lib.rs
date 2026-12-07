@@ -250,8 +250,8 @@ mod 自動保存のファイルと失敗の通知状態def;
 mod 自動保存の使い方def;
 #[path = "自動保存の候補def.rs"]
 mod 自動保存の候補def;
-#[path = "自動保存の候補listdef.rs"]
-mod 自動保存の候補listdef;
+#[path = "自動保存の候補list.rs"]
+mod 自動保存の候補list;
 #[path = "自動保存の失敗の通知状態def.rs"]
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
@@ -260,22 +260,22 @@ mod 自動保存の復旧def;
 mod 自動保存の組み方def;
 #[path = "読み書きする保存の形のバージョンdef.rs"]
 mod 読み書きする保存の形のバージョンdef;
-#[path = "読めなかった理由kinddef.rs"]
-mod 読めなかった理由kinddef;
+#[path = "読めなかった理由kind.rs"]
+mod 読めなかった理由kind;
 #[path = "読めなかった理由の判定def.rs"]
 mod 読めなかった理由の判定def;
 #[path = "識別子の付いた塊def.rs"]
 mod 識別子の付いた塊def;
-#[path = "適用したコマンドlistdef.rs"]
-mod 適用したコマンドlistdef;
+#[path = "適用したコマンドlist.rs"]
+mod 適用したコマンドlist;
 #[path = "適用した結果def.rs"]
 mod 適用した結果def;
 #[path = "重大度def.rs"]
 mod 重大度def;
 #[path = "開いた編集ファイルと読み込み情報def.rs"]
 mod 開いた編集ファイルと読み込み情報def;
-#[path = "開いているファイルlistdef.rs"]
-mod 開いているファイルlistdef;
+#[path = "開いているファイルlist.rs"]
+mod 開いているファイルlist;
 #[path = "開いているファイルの知らせの受け手def.rs"]
 mod 開いているファイルの知らせの受け手def;
 #[path = "開いているファイルの管理def.rs"]
@@ -382,16 +382,16 @@ pub use 自動で書き戻すファイルdef::自動で書き戻すファイル;
 pub use 自動保存error::自動保存Error;
 pub use 自動保存errorlist::自動保存ErrorList;
 pub use 自動保存の使い方def::自動保存の使い方;
-pub use 自動保存の候補listdef::自動保存の候補List;
+pub use 自動保存の候補list::自動保存の候補List;
 pub use 自動保存の復旧def::自動保存の復旧;
 pub use 自動保存の組み方def::自動保存の組み方;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
-pub use 読めなかった理由kinddef::読めなかった理由Kind;
+pub use 読めなかった理由kind::読めなかった理由Kind;
 pub use 読めなかった理由の判定def::読めなかった理由の判定;
 pub use 識別子の付いた塊def::識別子の付いた塊;
 pub use 適用した結果def::適用した結果;
 pub use 重大度def::重大度;
-pub use 開いているファイルlistdef::開いているファイルList;
+pub use 開いているファイルlist::開いているファイルList;
 pub use 開いているファイルの知らせの受け手def::開いているファイルの知らせの受け手;
 pub use 開いているファイルの管理def::開いているファイルの管理;
 pub use 開いている編集ファイルdef::開いている編集ファイル;

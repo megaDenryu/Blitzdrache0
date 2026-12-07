@@ -6,7 +6,7 @@ use super::フレームで共有する値def::フレームで共有する値;
 use super::フレームに1回の材料の出どころdef::フレームに1回の材料;
 use super::置いた視点の材料def::置いた視点の材料;
 use crate::vulkan::frame::フレームで共有するベイクの入力def::フレームで共有するベイクの入力;
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 
 /// 取得した後に集めた、全視点で共有する値と、描く順に並べた視点ごとの材料と、1フレームに1回の材料。
 pub(in crate::renderer) struct 集めたシーンの材料<'b> {

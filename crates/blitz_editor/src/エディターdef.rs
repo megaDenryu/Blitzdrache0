@@ -76,8 +76,8 @@ pub(crate) mod 起動のときの設定def;
 pub(crate) mod 道具の層;
 #[path = "エディターdef/部品が求める後始末def.rs"]
 mod 部品が求める後始末def;
-#[path = "エディターdef/部品が求める後始末listdef.rs"]
-mod 部品が求める後始末listdef;
+#[path = "エディターdef/部品が求める後始末list.rs"]
+mod 部品が求める後始末list;
 
 use std::{sync::Arc, time::Instant};
 
@@ -122,7 +122,7 @@ use self::編集モードの調整def::編集モードの調整;
 use self::起動のときの設定def::起動のときの設定;
 use self::道具の層::道具の操作Result;
 use self::部品が求める後始末def::部品が求める後始末;
-use self::部品が求める後始末listdef::部品が求める後始末List;
+use self::部品が求める後始末list::部品が求める後始末List;
 use self::{
     パネルの層::{
         エディターが振り分けるファイルの操作, パネルの層が受けた出来事Result, パネルの層で行った操作Result, パネルの集まり, ファイルを映すパネルの変更の適用結果, ファイルを映すパネルを登録する

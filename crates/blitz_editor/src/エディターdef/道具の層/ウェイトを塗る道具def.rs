@@ -14,12 +14,12 @@ mod ストロークのコマンドの変換error;
 mod ストロークの仮の形def;
 #[path = "ウェイトを塗る道具def/ストロークをファイルへ適用する.rs"]
 mod ストロークをファイルへ適用する;
-#[path = "ウェイトを塗る道具def/ブラシの光線の範囲kinddef.rs"]
-mod ブラシの光線の範囲kinddef;
+#[path = "ウェイトを塗る道具def/ブラシの光線の範囲kind.rs"]
+mod ブラシの光線の範囲kind;
 #[path = "ウェイトを塗る道具def/ブラシの輪の控えdef.rs"]
 mod ブラシの輪の控えdef;
-#[path = "ウェイトを塗る道具def/ブラシの輪の頂点listdef.rs"]
-mod ブラシの輪の頂点listdef;
+#[path = "ウェイトを塗る道具def/ブラシの輪の頂点list.rs"]
+mod ブラシの輪の頂点list;
 #[path = "ウェイトを塗る道具def/塗り先def.rs"]
 mod 塗り先def;
 #[path = "ウェイトを塗る道具def/編集の道具の実装.rs"]
@@ -41,10 +41,10 @@ use blitz_model_editing_view::{シーンビューで扱う形, ブラシの当�
 use super::super::宛先のファイルdef::宛先のファイル;
 use super::モデルのコマンドを適用する::失敗をお知らせ欄へ出す;
 use super::モデルを編集する道具def::モデルを編集する道具;
-use super::描く前の道具kinddef::描く前の道具Kind;
+use super::描く前の道具kind::描く前の道具Kind;
 use super::{ギズモの線を置くときに借りるもの, ドラッグで仮に当てた値, 視点を整えた後に借りるもの, 道具が借りるもの};
 use ストロークdef::ストローク;
-use ブラシの光線の範囲kinddef::ブラシの光線の範囲Kind;
+use ブラシの光線の範囲kind::ブラシの光線の範囲Kind;
 use ブラシの輪の控えdef::ブラシの輪の控え;
 use 塗り先def::塗り先;
 use 見せる位置の控えdef::見せる位置の控え;

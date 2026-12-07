@@ -13,7 +13,7 @@ use sengen_egui::{ノード, ボタン, 折り返す横並び, 文字表示, 検
 use super::super::ゲームの値の宛先def::ゲームの値の宛先;
 use super::super::ゲームの値の見た目::{コンポーネントの枠, 見出しの文字};
 use super::参照の欄の操作def::参照の欄の操作;
-use super::参照の欄の行listdef::参照の欄の行List;
+use super::参照の欄の行list::参照の欄の行List;
 use super::参照の欄の行の材料def::{参照の今の値, 参照の欄の行の材料};
 use super::残っている旧名の参照def::残っている旧名の参照;
 use crate::木の一覧から運ばれるゲームオブジェクトdef::木の一覧から運ばれるゲームオブジェクト;

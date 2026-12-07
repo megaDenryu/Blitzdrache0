@@ -20,7 +20,7 @@ pub(super) mod 描画準備def;
 
 use std::ops::ControlFlow;
 
-use super::ウインドウの描画先とuidef::描画を始めたウインドウの組;
+use super::ウインドウの描画先とui::描画を始めたウインドウの組;
 use super::ウインドウの描画先の表def::ウインドウの描画先の場所;
 use super::フレーム進行def::フレームスロット資源;
 use super::レンダラー;
@@ -32,7 +32,7 @@ use crate::vulkan;
 use crate::vulkan::readback::読み戻し対象;
 use crate::フレーム描画入力def::フレーム描画入力;
 use crate::描画結果def::{フレームの描画の報告, 描画結果, 見送り理由, 視点ごとの描画の集計};
-use crate::要素が1つなら確保しないlistdef::要素が1つなら確保しないList;
+use crate::要素が1つなら確保しないlist::要素が1つなら確保しないList;
 use crate::読み戻し画像def::{読み戻し画像, 読み戻し結果};
 use フレームの実行結果def::フレームの実行結果;
 use 入力と取得したウインドウdef::入力と取得したウインドウ;

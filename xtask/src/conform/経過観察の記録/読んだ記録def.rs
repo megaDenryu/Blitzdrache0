@@ -8,7 +8,7 @@ use super::error::{記録の行のparseError, 記録の表のparseError};
 use super::型の分量の記録def::型の分量の記録;
 use super::型の分量の記録map::型の分量の記録Map;
 use super::行数の記録def::行数の記録;
-use super::行数の記録listdef::行数の記録List;
+use super::行数の記録list::行数の記録List;
 use super::表の行の読み方::try_parse原文の見出しの下の表;
 use crate::conform::violation::違反;
 

@@ -21,8 +21,8 @@ mod モデル全体の値def;
 mod モデル全体の値の生成error;
 #[path = "モデルの編集ファイル/モデル全体の値の編集先def.rs"]
 mod モデル全体の値の編集先def;
-#[path = "モデルの編集ファイル/効く鏡像の層listdef.rs"]
-mod 効く鏡像の層listdef;
+#[path = "モデルの編集ファイル/効く鏡像の層list.rs"]
+mod 効く鏡像の層list;
 #[path = "モデルの編集ファイル/名前付きの画像mapの編集先def.rs"]
 mod 名前付きの画像mapの編集先def;
 #[path = "モデルの編集ファイル/層が指す先def.rs"]

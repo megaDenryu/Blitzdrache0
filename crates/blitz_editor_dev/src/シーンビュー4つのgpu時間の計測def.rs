@@ -8,8 +8,8 @@
 
 #[path = "シーンビュー4つのgpu時間の計測def/gpu時間のミリ秒def.rs"]
 mod gpu時間のミリ秒def;
-#[path = "シーンビュー4つのgpu時間の計測def/gpu時間の標本listdef.rs"]
-mod gpu時間の標本listdef;
+#[path = "シーンビュー4つのgpu時間の計測def/gpu時間の標本list.rs"]
+mod gpu時間の標本list;
 #[path = "シーンビュー4つのgpu時間の計測def/シーンビュー4つのgpu時間の観測結果def.rs"]
 mod シーンビュー4つのgpu時間の観測結果def;
 #[path = "シーンビュー4つのgpu時間の計測def/シーンビューの描き直しdef.rs"]

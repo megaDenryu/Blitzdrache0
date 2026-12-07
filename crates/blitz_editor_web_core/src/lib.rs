@@ -121,9 +121,9 @@ pub use 編集ファイルの一覧の返事def::{編集ファイルの一覧の
 pub use 編集ファイルの取得の返事def::編集ファイルの取得の返事;
 pub use 編集ファイルの更新番号の値def::編集ファイルの更新番号の値;
 pub use 要求の処理error::要求の処理Error;
-#[path = "要求の処理errorkinddef.rs"]
-mod 要求の処理errorkinddef;
-pub use 要求の処理errorkinddef::要求の処理ErrorKind;
+#[path = "要求の処理errorkind.rs"]
+mod 要求の処理errorkind;
+pub use 要求の処理errorkind::要求の処理ErrorKind;
 pub use 要求の受け手def::要求の受け手;
 pub use 要求を受けた結果def::要求を受けた結果;
 pub use 起動の印def::起動の印;

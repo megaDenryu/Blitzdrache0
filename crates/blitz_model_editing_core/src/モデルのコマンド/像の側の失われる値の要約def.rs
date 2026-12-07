@@ -4,7 +4,7 @@ use std::fmt;
 
 use blitz_design::{MEntity, MValueObject, M不変Data};
 
-use super::像の側の値が失われうる層kinddef::像の側の値が失われうる層Kind;
+use super::像の側の値が失われうる層kind::像の側の値が失われうる層Kind;
 use super::層ごとの像の側の失われる値def::層ごとの像の側の失われる値;
 use crate::操作の層;
 use crate::鏡像::鏡像の下へ畳んだ値;

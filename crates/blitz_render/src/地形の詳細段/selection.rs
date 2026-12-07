@@ -2,7 +2,7 @@
 //! 参照: `_doc/設計/地形とカメラ相対描画.md`「LOD」
 
 use crate::地形の詳細段::地形詳細段;
-use crate::描画束iddef::描画束ID;
+use crate::描画束id::描画束ID;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 地形詳細段選択 {

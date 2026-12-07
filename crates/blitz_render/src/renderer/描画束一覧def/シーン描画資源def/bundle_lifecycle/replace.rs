@@ -13,7 +13,7 @@ use crate::error::{シーンの差し替えError, レンダラーError};
 use crate::renderer::描画束一覧def::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::描画対象素材def::描画対象素材;
-use crate::描画束iddef::描画束ID;
+use crate::描画束id::描画束ID;
 
 impl シーン描画資源 {
     /// 新しい束は材料が名指す出どころの束になる。その出どころが名指したIDの束を持っていなければ登録の無い描画束として拒む。

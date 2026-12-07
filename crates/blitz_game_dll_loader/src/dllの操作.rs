@@ -2,7 +2,7 @@
 
 use crate::dllに属する値def::DLLに属する値;
 use crate::dllの持ち主def::DLLの持ち主;
-use crate::照合済みのゲームdlldef::照合済みのゲームDLL;
+use crate::照合済みのゲームdll::照合済みのゲームDLL;
 use blitz_world_execution::ホストが使う名前::{ゲームのDLLの入口の公開名, ゲームのDLLの入口の関数};
 use libloading::Library;
 use std::any::Any;

@@ -13,7 +13,7 @@ use blitz_design::M不変Data;
 
 use super::UVの層;
 use super::uvの層の計算::写し直したUV;
-use super::識別子で追えたuvlistdef::識別子で追えたUVList;
+use super::識別子で追えたuvlist::識別子で追えたUVList;
 use crate::{位相つきのメッシュ, 層の状態, 層の計算の結果, 面の角のUVList};
 use ドラッグ開始時の元の面の索引def::ドラッグ開始時の元の面の索引;
 

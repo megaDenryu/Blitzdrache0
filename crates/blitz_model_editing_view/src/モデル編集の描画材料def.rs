@@ -24,7 +24,7 @@ use crate::層の状態の表記::選んだ層の欄へ出す説明;
 use crate::層の行def::層の行;
 use crate::層を足す位置def::層を足す位置;
 use crate::層全体の操作の材料def::層全体の操作の材料;
-use crate::当て先の直し方kinddef::当て先の直し方Kind;
+use crate::当て先の直し方kind::当て先の直し方Kind;
 use crate::形を映していない理由def::形を映していない理由;
 use crate::手動編集の層の欄の材料def::手動編集の層の欄の材料;
 use crate::扱う形を決める材料def::扱う形を決める材料;

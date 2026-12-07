@@ -18,8 +18,8 @@ mod 面の中の角の置き換えdef;
 mod 面の角と2本の辺def;
 #[path = "面取り/面の角の形def.rs"]
 mod 面の角の形def;
-#[path = "面取り/面取りする辺setdef.rs"]
-mod 面取りする辺setdef;
+#[path = "面取り/面取りする辺set.rs"]
+mod 面取りする辺set;
 #[path = "面取り/面取りする辺の両端の弧def.rs"]
 mod 面取りする辺の両端の弧def;
 #[path = "面取り/面取りで足した頂点の索引def.rs"]

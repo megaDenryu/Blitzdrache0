@@ -4,7 +4,7 @@
 use blitz_design::M不変Data;
 
 use super::面の角と2本の辺def::面の角と2本の辺;
-use super::面取りする辺setdef::面取りする辺Set;
+use super::面取りする辺set::面取りする辺Set;
 use super::面取りの後の角def::面取りの後の角;
 use super::面取りの頂点def::面取りの頂点;
 use crate::{辺の番号, 面の番号};

@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::この描画の描き方def::この描画の描き方;
-use super::カメラの向け方kinddef::カメラの向け方Kind;
+use super::カメラの向け方kind::カメラの向け方Kind;
 use super::シーンビューの3dの描き直し方def::シーンビューの3Dの描き直し方;
 
 /// シーンの3Dを描く前の指定とは、この描画の描き方、シーンビューの3Dの描き直し方、全部のシーンビューのカメラの向け方の組のことである。

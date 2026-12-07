@@ -4,7 +4,7 @@ use blitz_math::{ローカル, 位置};
 
 use super::三角形の索引def::三角形の索引;
 use super::今の頂点の位置map::今の頂点の位置Map;
-use super::値を持つ三角形listdef::値を持つ三角形List;
+use super::値を持つ三角形list::値を持つ三角形List;
 use super::距離の2乗def::距離の2乗;
 use super::{控えた値の頂点, 範囲の外の扱い, 面の上で混ぜる値};
 use crate::要素の識別子::識別子を鍵にするMap;

@@ -9,7 +9,7 @@ pub use blitz_render::フレーム描画入力def::動く個体の大域の位�
 pub use blitz_render::{動く個体の宣言, 描画束ID};
 
 pub use crate::ゲームのdllの入口def::{ゲームのDLLの入口, ゲームのDLLの入口の公開名, ゲームのDLLの入口の関数};
-pub use crate::ゲームの操作入力の受け取りkinddef::ゲームの操作入力の受け取りKind;
+pub use crate::ゲームの操作入力の受け取りkind::ゲームの操作入力の受け取りKind;
 pub use crate::ゲーム操作の適用::ゲーム操作の適用の方式;
 pub use crate::ゲーム画面の表示内容def::{ゲーム画面の板, ゲーム画面の板の名前, ゲーム画面の板の配置, ゲーム画面の行, ゲーム画面の表示内容};
 pub use crate::世界実行def::contract::{
@@ -18,7 +18,7 @@ pub use crate::世界実行def::contract::{
 };
 pub use crate::世界実行def::ゲームの報告行def::ゲームの報告行;
 pub use crate::世界実行def::{ゲーム更新の刻みの長さ, 世界実行, 世界実行の入口, 遊ばない起動の世界実行};
-pub use crate::再生の選択肢listdef::再生の選択肢List;
+pub use crate::再生の選択肢list::再生の選択肢List;
 pub use crate::再生の選択肢listの生成error::再生の選択肢Listの生成Error;
 pub use crate::再生の選択肢の名前def::再生の選択肢の名前;
 pub use crate::再生の選択肢の名前の生成error::再生の選択肢の名前の生成Error;
@@ -32,4 +32,4 @@ pub use crate::見せる名前の生成error::見せる名前の生成Error;
 pub use crate::見せる欄def::{見せる欄, 見せる欄の値, 見せる欄の名前, 見せる欄の指し先, 見せる欄の書き換えの可否Kind, 見せる番号, 見せる選択肢, 見せる選択肢の生成Error};
 pub use crate::見せる欄への書き込みcommand::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
 pub use crate::見せる物def::{見せる物, 見せる物List, 見せる物Listの生成Error, 見せる物の名前, 見せる物の生成Error};
-pub use crate::遊べる世界kinddef::遊べる世界Kind;
+pub use crate::遊べる世界kind::遊べる世界Kind;

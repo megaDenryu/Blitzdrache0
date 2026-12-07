@@ -14,7 +14,7 @@ use std::collections::{BTreeMap, btree_map};
 use crate::renderer::視点ごとの描画資源の表def::{破棄を待つ資源, 破棄待ちの列};
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::重ね描き::残る線の集まり;
-use crate::描画束iddef::描画束の出どころID;
+use crate::描画束id::描画束の出どころID;
 use crate::残る線の集まりの番号;
 
 /// 置いた出どころと、その出どころが置いた残る線の集まりの組。

@@ -4,7 +4,7 @@
 //! 読み飛ばすのは、範囲のうち深さ0の項目に付いた属性から作ったものだけである。構造体のフィールドや列挙の選択肢、impl の中のメソッドに付けた属性の範囲は読み飛ばさず、その型は数える。
 
 use super::observation::観測;
-use super::本体kinddef::本体Kind;
+use super::本体kind::本体Kind;
 use super::{定義の行, 実装の行};
 use crate::conform::テストの項目の範囲::テストの項目の範囲List;
 

@@ -1,6 +1,6 @@
 //! 一覧のファイルを読み直した直後の内容へ当てる、一覧の変更。
 
-use super::登録したプロジェクトlistdef::登録したプロジェクトList;
+use super::登録したプロジェクトlist::登録したプロジェクトList;
 use super::{一覧の操作Error, 最後に開いた時刻, 登録したプロジェクト};
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use blitz_editor_core::絶対ディレクトリパス;

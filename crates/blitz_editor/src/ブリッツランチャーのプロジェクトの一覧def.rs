@@ -12,8 +12,8 @@ mod 一覧の変更command;
 mod 最後に開いた時刻def;
 #[path = "ブリッツランチャーのプロジェクトの一覧def/登録したプロジェクトdef.rs"]
 mod 登録したプロジェクトdef;
-#[path = "ブリッツランチャーのプロジェクトの一覧def/登録したプロジェクトlistdef.rs"]
-mod 登録したプロジェクトlistdef;
+#[path = "ブリッツランチャーのプロジェクトの一覧def/登録したプロジェクトlist.rs"]
+mod 登録したプロジェクトlist;
 
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻した結果};
 pub(crate) use 一覧のerror::{一覧のreadError, 一覧のwriteError, 一覧の操作Error};
@@ -21,7 +21,7 @@ use 一覧のファイルdef::一覧のファイル;
 pub(crate) use 一覧の変更command::一覧の変更Command;
 pub(crate) use 最後に開いた時刻def::最後に開いた時刻;
 pub(crate) use 登録したプロジェクトdef::登録したプロジェクト;
-use 登録したプロジェクトlistdef::登録したプロジェクトList;
+use 登録したプロジェクトlist::登録したプロジェクトList;
 
 /// ブリッツランチャーのプロジェクトの一覧とは、登録行と、一覧を保存するファイル(読んだ結果で書き戻しの可否が決まる)の組のことである。
 pub(crate) struct ブリッツランチャーのプロジェクトの一覧 {

@@ -19,8 +19,8 @@ mod 巡る目的地;
 mod 操作意図;
 #[path = "キツネの場所巡りdef/目的地の地表への置き直し.rs"]
 mod 目的地の地表への置き直し;
-#[path = "キツネの場所巡りdef/移動と到達判定の有無kinddef.rs"]
-mod 移動と到達判定の有無kinddef;
+#[path = "キツネの場所巡りdef/移動と到達判定の有無kind.rs"]
+mod 移動と到達判定の有無kind;
 #[path = "キツネの場所巡りdef/進行.rs"]
 mod 進行;
 #[path = "キツネの場所巡りdef/進行段階.rs"]
@@ -33,7 +33,7 @@ use blitz_math::大域ワールド位置;
 
 use self::ゲームの状態::場所巡りのゲームの状態;
 pub(crate) use self::操作意図::ゲームの操作意図;
-use self::移動と到達判定の有無kinddef::移動と到達判定の有無Kind;
+use self::移動と到達判定の有無kind::移動と到達判定の有無Kind;
 use self::道順::場所巡りの道順;
 use super::ゲーム操作の出どころ;
 use super::操作の台本;

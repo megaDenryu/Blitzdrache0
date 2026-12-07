@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::区間の三次式def::区間の三次式;
-use super::弧長listdef::弧長List;
+use super::弧長list::弧長List;
 use super::曲線の点def::曲線の点;
 use super::曲線を区切る数def::{弧長の表の既定の区切る数, 曲線を区切る数};
 use super::道路の中心線の標本def::道路の中心線の標本;

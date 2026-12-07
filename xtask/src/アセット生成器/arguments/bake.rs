@@ -6,7 +6,7 @@
 use blitz_asset_compiler::{ソースルート, テクスチャ格納の方式, 実行時形式の出力ルート};
 
 use super::spelling::テクスチャ格納の方式の文字列;
-use super::語listdef::語List;
+use super::語list::語List;
 use crate::アセット生成器::error::生成器の起動Error;
 use crate::アセット生成器::世界名def::世界名;
 use crate::アセット生成器::同居植生の個体数def::同居植生の個体数;

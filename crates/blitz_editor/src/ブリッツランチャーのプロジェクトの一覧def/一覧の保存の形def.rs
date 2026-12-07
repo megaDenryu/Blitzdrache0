@@ -1,6 +1,6 @@
 //! 一覧のJSONと、型で持つ登録行との変換。
 
-use super::登録したプロジェクトlistdef::登録したプロジェクトList;
+use super::登録したプロジェクトlist::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError, 最後に開いた時刻, 登録したプロジェクト};
 use blitz_editor_core::{リリースバージョンの番号, 絶対ディレクトリパス, 読み書きする保存の形のバージョン, 開発バージョンの番号};
 use blitz_form_version_json::JSONの書き方;

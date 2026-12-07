@@ -8,7 +8,7 @@
 use std::marker::PhantomData;
 
 use crate::error::視点ごとの描画資源Error;
-use crate::renderer::視点ごとの描画資源の表def::番号で指す位置listdef::{位置と世代, 古い番号};
+use crate::renderer::視点ごとの描画資源の表def::番号で指す位置list::{位置と世代, 古い番号};
 use crate::映し方と描き方def::{完全な描き方, 描き方};
 
 /// レンダラーが持つ視点ごとの描画資源の1つを指す番号。複製できず、`視点ごとの描画資源を消す`が使い切る。

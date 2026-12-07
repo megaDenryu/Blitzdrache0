@@ -73,8 +73,8 @@ mod 控えた面の生成error;
 mod 材質の形;
 #[path = "画像の形.rs"]
 mod 画像の形;
-#[path = "確保を抑えたlistdef.rs"]
-mod 確保を抑えたlistdef;
+#[path = "確保を抑えたlist.rs"]
+mod 確保を抑えたlist;
 #[path = "箱のメッシュ.rs"]
 mod 箱のメッシュ;
 #[path = "箱の要素の役.rs"]

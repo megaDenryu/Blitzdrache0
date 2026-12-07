@@ -20,8 +20,8 @@ mod dllの操作;
 mod panicの後始末;
 #[path = "ゲームのdllの操作error.rs"]
 mod ゲームのdllの操作error;
-#[path = "ゲームのdllの操作kinddef.rs"]
-mod ゲームのdllの操作kinddef;
+#[path = "ゲームのdllの操作kind.rs"]
+mod ゲームのdllの操作kind;
 #[path = "ゲームのpanicの本文def.rs"]
 mod ゲームのpanicの本文def;
 #[path = "ビルドのファイルdef.rs"]
@@ -32,15 +32,15 @@ mod ビルドの照合error;
 mod ビルドの記録の識別値def;
 #[path = "動いているビルドの記載def.rs"]
 mod 動いているビルドの記載def;
-#[path = "照合済みのゲームdlldef.rs"]
-mod 照合済みのゲームdlldef;
-#[path = "読み込んだゲームのdlldef.rs"]
-mod 読み込んだゲームのdlldef;
+#[path = "照合済みのゲームdll.rs"]
+mod 照合済みのゲームdll;
+#[path = "読み込んだゲームのdll.rs"]
+mod 読み込んだゲームのdll;
 
 pub use blitz_dev_build_record::開発中のビルド出力先のパス;
 pub use ゲームのdllの操作error::ゲームのDLLの操作Error;
-pub use ゲームのdllの操作kinddef::ゲームのDLLの操作Kind;
+pub use ゲームのdllの操作kind::ゲームのDLLの操作Kind;
 pub use ゲームのpanicの本文def::ゲームのpanicの本文;
 pub use ビルドの照合error::ビルドの照合Error;
 pub use ビルドの記録の識別値def::ビルドの記録の識別値;
-pub use 読み込んだゲームのdlldef::読み込んだゲームのDLL;
+pub use 読み込んだゲームのdll::読み込んだゲームのDLL;

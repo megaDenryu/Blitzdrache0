@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use blitz_design::M不変Data;
 
-use super::入力へ写した変位listdef::入力へ写した変位List;
+use super::入力へ写した変位list::入力へ写した変位List;
 use super::強さを掛けた変位の和def::強さを掛けた変位の和;
 use super::{シェイプキーの層, シェイプキーの強さ, シェイプキーの強さの指定, シェイプキーの識別子};
 use crate::{位相つきのメッシュ, 層の状態, 層の計算の結果};

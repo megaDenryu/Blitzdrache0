@@ -17,10 +17,10 @@ mod 名前付きの画像map;
 mod 塗る割合def;
 #[path = "画像の形/塗る割合の生成error.rs"]
 mod 塗る割合の生成error;
-#[path = "画像の形/成分の境目listdef.rs"]
-mod 成分の境目listdef;
-#[path = "画像の形/成分の線形の値listdef.rs"]
-mod 成分の線形の値listdef;
+#[path = "画像の形/成分の境目list.rs"]
+mod 成分の境目list;
+#[path = "画像の形/成分の線形の値list.rs"]
+mod 成分の線形の値list;
 #[path = "画像の形/書き換える区画map.rs"]
 mod 書き換える区画map;
 #[path = "画像の形/書き換える区画mapの生成error.rs"]
@@ -75,8 +75,8 @@ mod 行順の画素def;
 mod 触れた区画def;
 #[path = "画像の形/足す軌跡def.rs"]
 mod 足す軌跡def;
-#[path = "画像の形/距離が縮んだ画素listdef.rs"]
-mod 距離が縮んだ画素listdef;
+#[path = "画像の形/距離が縮んだ画素list.rs"]
+mod 距離が縮んだ画素list;
 
 use ブラシの軌跡の線分def::ブラシの軌跡の線分;
 pub use 仮に塗った画像def::仮に塗った画像;
@@ -111,4 +111,4 @@ use 行の中の横の区間def::行の中の横の区間;
 use 行順の画素def::行順の画素;
 use 触れた区画def::触れた区画;
 use 足す軌跡def::足す軌跡;
-use 距離が縮んだ画素listdef::距離が縮んだ画素List;
+use 距離が縮んだ画素list::距離が縮んだ画素List;

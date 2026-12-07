@@ -32,8 +32,8 @@ mod ファイルを映すパネルの持ち主def;
 mod ファイルを映すパネルの持ち主の集まりdef;
 #[path = "パネルの層/ファイルを映すパネルの登録の行def.rs"]
 mod ファイルを映すパネルの登録の行def;
-#[path = "パネルの層/ファイルを映すパネルの登録の行listdef.rs"]
-mod ファイルを映すパネルの登録の行listdef;
+#[path = "パネルの層/ファイルを映すパネルの登録の行list.rs"]
+mod ファイルを映すパネルの登録の行list;
 #[path = "パネルの層/ファイルを映すパネルの組def.rs"]
 mod ファイルを映すパネルの組def;
 #[path = "パネルの層/ファイルを映す結果def.rs"]
@@ -75,7 +75,7 @@ pub(super) use ファイルを映すパネルの持ち主def::ファイルを映
 pub(super) use ファイルを映すパネルの持ち主の集まりdef::UVの下地の参照先;
 pub(super) use ファイルを映すパネルの持ち主の集まりdef::ファイルを映すパネルの持ち主の集まり;
 pub(super) use ファイルを映すパネルの登録の行def::ファイルを映すパネルの登録の行;
-pub(super) use ファイルを映すパネルの登録の行listdef::ファイルを映すパネルの登録の行List;
+pub(super) use ファイルを映すパネルの登録の行list::ファイルを映すパネルの登録の行List;
 pub(super) use ファイルを映すパネルの組def::ファイルを映すパネルの組;
 pub(super) use ファイルを映す結果def::ファイルを映すResult;
 pub(super) use プレハブごとの選びdef::プレハブごとの選び;

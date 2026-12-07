@@ -6,7 +6,7 @@
 
 use crate::error::レンダラーError;
 use crate::描画シーン素材def::描画束の材質の材料;
-use crate::描画束iddef::描画束ID;
+use crate::描画束id::描画束ID;
 
 use super::super::registration::束の保持材質;
 use super::super::検査専用供給元::検査専用供給元;

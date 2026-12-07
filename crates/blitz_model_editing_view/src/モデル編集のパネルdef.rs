@@ -31,7 +31,7 @@ use crate::映している形の選びdef::映している形の選び;
 use crate::確定前の欄の入力def::確定前の欄の入力;
 use crate::箱の操作の下書きdef::箱の操作の下書き;
 use crate::箱の操作の種類def::箱の操作の種類;
-use crate::薄く描く形listdef::薄く描く形List;
+use crate::薄く描く形list::薄く描く形List;
 use crate::選んだ層def::選んだ層;
 use crate::選んだ骨と試しの姿勢def::選んだ骨と試しの姿勢;
 use crate::骨の操作の押下def::骨の操作の押下;

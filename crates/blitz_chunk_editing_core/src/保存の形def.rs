@@ -21,8 +21,8 @@ mod 保存の形の読み取りdef;
 mod 動物の区画のreaderror;
 #[path = "保存の形def/動物の区画の内容def.rs"]
 mod 動物の区画の内容def;
-#[path = "保存の形def/区画kinddef.rs"]
-mod 区画kinddef;
+#[path = "保存の形def/区画kind.rs"]
+mod 区画kind;
 #[path = "保存の形def/区画の内容def.rs"]
 mod 区画の内容def;
 #[path = "保存の形def/区画の内容の読み書きするバージョンdef.rs"]
@@ -53,7 +53,7 @@ mod 読んだ区画の集まりdef;
 mod 道路の区画の内容def;
 
 use crate::{世界のファイル, 世界の区画割り};
-use 区画kinddef::区画Kind;
+use 区画kind::区画Kind;
 use 区画の内容def::区画の内容;
 use 見出しの読み書きするバージョンdef::見出しへ書くバージョン;
 
