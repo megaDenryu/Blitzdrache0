@@ -87,8 +87,8 @@ pub(crate) mod 判定付きの数def;
 pub(crate) mod 剛体の生の3つ組;
 #[path = "conform/助詞形の参照.rs"]
 mod 助詞形の参照;
-#[path = "conform/読んだ節の参照def.rs"]
-mod 読んだ節の参照def;
+#[path = "conform/読み取った節の参照def.rs"]
+mod 読み取った節の参照def;
 #[path = "conform/原文の字句解析.rs"]
 pub(crate) mod 原文の字句解析;
 #[path = "conform/型の分量の経過観察.rs"]
