@@ -12,8 +12,8 @@ pub(super) struct 検査条件 {
     pub(super) 名前: String,
     pub(super) 一方: (i32, i32),
     pub(super) 他方: (i32, i32),
-    pub(super) 一方段: u8,
-    pub(super) 他方段: u8,
+    pub(super) 一方の詳細段: u8,
+    pub(super) 他方の詳細段: u8,
     pub(super) 欠落: Option<(i32, i32)>,
     pub(super) 継ぎ目方向: 継ぎ目方向,
 }
@@ -58,25 +58,25 @@ pub(super) fn 全条件() -> Vec<検査条件> {
     for 方向 in 方向一覧 {
         for 段差 in 段差一覧 {
             for 入替 in [false, true] {
-                let (一方段, 他方段) = if 入替 { (段差, 0) } else { (0, 段差) };
+                let (一方の詳細段, 他方の詳細段) = if 入替 { (段差, 0) } else { (0, 段差) };
                 一覧.push(検査条件 {
                     名前: format!("{}_diff{段差}_swap{}", 方向.名前, u8::from(入替)),
                     一方: 方向.一方,
                     他方: 方向.他方,
-                    一方段,
-                    他方段,
+                    一方の詳細段,
+                    他方の詳細段,
                     欠落: None,
                     継ぎ目方向: 方向.継ぎ目方向,
                 });
             }
         }
-        for 存在側段 in [0, 4] {
+        for 存在側詳細段 in [0, 4] {
             一覧.push(検査条件 {
-                名前: format!("{}_missing_level{存在側段}", 方向.名前),
+                名前: format!("{}_missing_level{存在側詳細段}", 方向.名前),
                 一方: 方向.一方,
                 他方: 方向.他方,
-                一方段: 存在側段,
-                他方段: 0,
+                一方の詳細段: 存在側詳細段,
+                他方の詳細段: 0,
                 欠落: Some(方向.他方),
                 継ぎ目方向: 方向.継ぎ目方向,
             });

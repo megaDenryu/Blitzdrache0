@@ -33,11 +33,11 @@ impl 群可視材料台帳 {
         self.登録list.iter_mut()
     }
 
-    pub(super) fn 段切替回数(&self) -> u64 {
-        self.登録list.iter().map(|(_, 登録)| 登録.段切替回数()).sum()
+    pub(super) fn 詳細段切替回数(&self) -> u64 {
+        self.登録list.iter().map(|(_, 登録)| 登録.詳細段切替回数()).sum()
     }
 
-    /// 現在登録されている群の件数。束の解除で材料と段の記憶が漏れなく消えたことを、実行の外からこの数で見る。
+    /// 現在登録されている群の件数。束の解除で材料と詳細段の記憶が漏れなく消えたことを、実行の外からこの数で見る。
     pub(super) fn 登録数(&self) -> usize {
         self.登録list.len()
     }

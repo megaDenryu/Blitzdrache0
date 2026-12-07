@@ -15,7 +15,7 @@ use crate::placement::配置の混合の通し番号;
 use crate::地面へ置く係def::地面へ置く係;
 use crate::組み立てたシーンdef::組み立てたシーン;
 use crate::組み立て中のシーンdef::組み立て中のシーン;
-use blitz_terrain_bake::try_段別メッシュを焼く;
+use blitz_terrain_bake::try_詳細段ごとのメッシュを焼く;
 
 impl 目視見本の指定 {
     pub(super) fn try_シーンを組み立てる(&self, 置く係: &地面へ置く係<'_>, ソースパス: PathBuf) -> Result<組み立てたシーン, アセットのコンパイルError> {
@@ -25,7 +25,7 @@ impl 目視見本の指定 {
             描画対象ID::new(組み立て中のシーン::地面の描画対象番号),
             所有チャンク,
             blitz_math::変換::原点と軸が一致する変換(),
-            描画形状::地形LODメッシュ群(try_段別メッシュを焼く(格子)?),
+            描画形状::地形LODメッシュ群(try_詳細段ごとのメッシュを焼く(格子)?),
             材質集合::from単一材質(calc庭の地面のマテリアル()),
         );
         let mut 組み立て中のシーン = 組み立て中のシーン::from地面と参照ファイル(庭の地面, vec![ソースパス]);
