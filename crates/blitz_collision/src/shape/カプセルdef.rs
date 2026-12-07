@@ -10,7 +10,7 @@
 //! 保証するためである。下限とその算術は `crates/blitz_collision/src/shape/カプセルの半径の下限.rs` にある。
 
 use super::カプセルの半径の下限::カプセルの半径の下限メートル;
-use super::カプセルの生成errordef::カプセルの生成Error;
+use super::カプセルの生成error::カプセルの生成Error;
 use super::座標の上限::形状の座標の絶対値の上限メートル;
 use super::形の局所座標の位置def::形の局所座標の位置;
 use super::形の局所座標の変位def::形の局所座標の変位;

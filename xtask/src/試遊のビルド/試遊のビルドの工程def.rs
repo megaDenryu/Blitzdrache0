@@ -19,7 +19,7 @@ use super::公開名の数の報告def::公開名の数の報告;
 use super::取り込みの確認def::確かめた取り込み;
 use super::標準ライブラリフォルダーdef::標準ライブラリフォルダー;
 use super::組んだ成果物def::組んだ成果物;
-use super::試遊のビルドerrordef::試遊のビルドError;
+use super::試遊のビルドerror::試遊のビルドError;
 use super::配置済みフォルダーdef::配置済みフォルダー;
 use super::開発中のビルドの起動def::開発中のビルドの起動;
 use super::開発中のビルドフォルダーdef::開発中のビルドフォルダー;

@@ -6,7 +6,7 @@ use blitz_design::M不変Data;
 use blitz_editor_view::画面の描き手の組;
 use sengen_egui::{縦横の論理画素, 部品の見た目の状態Kind};
 
-use super::マスの見本resultdef::マスの見本Result;
+use super::マスの見本result::マスの見本Result;
 use super::分類別の部品def::分類別の部品;
 use super::状態ごとの見た目と固定の可否def::状態ごとの見た目と固定の可否;
 use super::見た目を固定したときの表示def::見た目を固定したときの表示;

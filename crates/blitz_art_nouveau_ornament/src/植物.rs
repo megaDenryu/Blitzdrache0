@@ -31,8 +31,8 @@ mod 基準の長さの決め方def;
 mod 場面の定義def;
 #[path = "植物/場面の揺れdef.rs"]
 mod 場面の揺れdef;
-#[path = "植物/場面の配置errordef.rs"]
-mod 場面の配置errordef;
+#[path = "植物/場面の配置error.rs"]
+mod 場面の配置error;
 #[path = "植物/姿を集める条件def.rs"]
 mod 姿を集める条件def;
 #[path = "植物/子の茎の出し方def.rs"]
@@ -93,7 +93,7 @@ pub use 基準の長さdef::基準の長さ;
 pub use 基準の長さの決め方def::基準の長さの決め方;
 pub use 場面の定義def::{場面の定義, 根の茎の定義};
 pub use 場面の揺れdef::{場面の揺れ, 経過秒};
-pub use 場面の配置errordef::場面の配置Error;
+pub use 場面の配置error::場面の配置Error;
 pub use 子の茎の出し方def::{子の茎の出し方, 終点を指す出し方, 長さと向きで指す出し方};
 pub use 後から付ける部品def::{後から付ける中身, 後から付ける器官, 後から付ける茎, 後から付ける部品};
 pub use 成長の割合def::{始まりの遅れ, 成長の割合};

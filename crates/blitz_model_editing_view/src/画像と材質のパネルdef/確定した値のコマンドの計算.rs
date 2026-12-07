@@ -7,7 +7,7 @@ use blitz_model_editing_core::{モデルの材質Command, モデル全体の値C
 
 use super::画像と材質の欄def::画像と材質の欄;
 use super::画像と材質の欄の値の変換::{try_to倍率, try_to文字列};
-use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
+use super::画像と材質の欄の確定error::画像と材質の欄の確定Error;
 use crate::映しているプレハブdef::映しているプレハブ;
 
 impl 画像と材質の欄 {

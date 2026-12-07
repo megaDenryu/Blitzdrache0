@@ -14,12 +14,12 @@ mod コンポーネントの欄の角度def;
 mod コンポーネントの欄の長さdef;
 #[path = "欄の値の形/有限の実数def.rs"]
 mod 有限の実数def;
-#[path = "欄の値の形/有限の実数の生成errordef.rs"]
-mod 有限の実数の生成errordef;
+#[path = "欄の値の形/有限の実数の生成error.rs"]
+mod 有限の実数の生成error;
 
 pub use コンポーネントの欄の値def::コンポーネントの欄の値;
 pub use コンポーネントの欄の値kinddef::コンポーネントの欄の値Kind;
 pub use コンポーネントの欄の番号def::コンポーネントの欄の番号;
 pub use コンポーネントの欄の角度def::コンポーネントの欄の角度;
 pub use コンポーネントの欄の長さdef::コンポーネントの欄の長さ;
-pub use 有限の実数の生成errordef::有限の実数の生成Error;
+pub use 有限の実数の生成error::有限の実数の生成Error;

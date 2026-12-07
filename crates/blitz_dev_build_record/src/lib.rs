@@ -12,44 +12,44 @@
 
 #[path = "ビルドの記録def.rs"]
 mod ビルドの記録def;
-#[path = "ビルドの記録との一致の確認errordef.rs"]
-mod ビルドの記録との一致の確認errordef;
-#[path = "ビルドの記録のparseerrordef.rs"]
-mod ビルドの記録のparseerrordef;
-#[path = "ビルドの記録のreaderrordef.rs"]
-mod ビルドの記録のreaderrordef;
-#[path = "ビルドの記録のwriteerrordef.rs"]
-mod ビルドの記録のwriteerrordef;
+#[path = "ビルドの記録との一致の確認error.rs"]
+mod ビルドの記録との一致の確認error;
+#[path = "ビルドの記録のparseerror.rs"]
+mod ビルドの記録のparseerror;
+#[path = "ビルドの記録のreaderror.rs"]
+mod ビルドの記録のreaderror;
+#[path = "ビルドの記録のwriteerror.rs"]
+mod ビルドの記録のwriteerror;
 #[path = "ビルドの記録のファイルdef.rs"]
 mod ビルドの記録のファイルdef;
-#[path = "ビルドの記録の生成errordef.rs"]
-mod ビルドの記録の生成errordef;
+#[path = "ビルドの記録の生成error.rs"]
+mod ビルドの記録の生成error;
 #[path = "ファイルの記載def.rs"]
 mod ファイルの記載def;
 #[path = "内容の識別値def.rs"]
 mod 内容の識別値def;
 #[path = "出力先のパスの宣言.rs"]
 mod 出力先のパスの宣言;
-#[path = "材料のソースルートのreaderrordef.rs"]
-mod 材料のソースルートのreaderrordef;
-#[path = "材料のソースルートのwriteerrordef.rs"]
-mod 材料のソースルートのwriteerrordef;
+#[path = "材料のソースルートのreaderror.rs"]
+mod 材料のソースルートのreaderror;
+#[path = "材料のソースルートのwriteerror.rs"]
+mod 材料のソースルートのwriteerror;
 #[path = "材料のソースルートのファイルdef.rs"]
 mod 材料のソースルートのファイルdef;
 #[path = "記録されるファイルの役割def.rs"]
 mod 記録されるファイルの役割def;
 
 pub use ビルドの記録def::ビルドの記録;
-pub use ビルドの記録との一致の確認errordef::ビルドの記録との一致の確認Error;
-pub use ビルドの記録のparseerrordef::ビルドの記録のparseError;
-pub use ビルドの記録のreaderrordef::ビルドの記録のreadError;
-pub use ビルドの記録のwriteerrordef::ビルドの記録のwriteError;
+pub use ビルドの記録との一致の確認error::ビルドの記録との一致の確認Error;
+pub use ビルドの記録のparseerror::ビルドの記録のparseError;
+pub use ビルドの記録のreaderror::ビルドの記録のreadError;
+pub use ビルドの記録のwriteerror::ビルドの記録のwriteError;
 pub use ビルドの記録のファイルdef::ビルドの記録のファイル;
-pub use ビルドの記録の生成errordef::ビルドの記録の生成Error;
+pub use ビルドの記録の生成error::ビルドの記録の生成Error;
 pub use ファイルの記載def::ファイルの記載;
 pub use 内容の識別値def::内容の識別値;
 pub use 出力先のパスの宣言::開発中のビルド出力先のパス;
-pub use 材料のソースルートのreaderrordef::材料のソースルートのreadError;
-pub use 材料のソースルートのwriteerrordef::材料のソースルートのwriteError;
+pub use 材料のソースルートのreaderror::材料のソースルートのreadError;
+pub use 材料のソースルートのwriteerror::材料のソースルートのwriteError;
 pub use 材料のソースルートのファイルdef::材料のソースルートのファイル;
 pub use 記録されるファイルの役割def::記録されるファイルの役割Kind;

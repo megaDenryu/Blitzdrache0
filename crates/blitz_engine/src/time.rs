@@ -13,12 +13,12 @@ mod 一日の長さdef;
 mod 一日内時刻def;
 #[path = "time/世界時刻def.rs"]
 mod 世界時刻def;
-#[path = "time/時刻の計算errordef.rs"]
-mod 時刻の計算errordef;
+#[path = "time/時刻の計算error.rs"]
+mod 時刻の計算error;
 
 pub use time_scale::時間倍率;
 pub use ゲーム時計def::{ゲーム時計, 時計進行状態};
 pub use 一日の長さdef::一日の長さ;
 pub use 一日内時刻def::一日内時刻;
 pub use 世界時刻def::世界時刻;
-pub use 時刻の計算errordef::時刻の計算Error;
+pub use 時刻の計算error::時刻の計算Error;

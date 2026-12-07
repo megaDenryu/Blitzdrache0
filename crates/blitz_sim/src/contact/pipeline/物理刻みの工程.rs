@@ -5,7 +5,7 @@
 
 use super::刻みの初めに取り出した作用def::刻みの初めに取り出した作用;
 use super::剛体の接触の工程def::剛体の接触の一刻みの工程;
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::細分の休止の判定::休止の判定の実施;
 #[cfg(test)]
 use crate::contact::contact_batches::接触拘束の2つのバッチ;

@@ -53,10 +53,10 @@ mod 粗マスの塗りdef;
 mod 粗マスの塗りの一覧def;
 #[path = "見下ろし図/粗マスの計算の失敗def.rs"]
 mod 粗マスの計算の失敗def;
-#[path = "見下ろし図/見下ろし図commanddef.rs"]
-mod 見下ろし図commanddef;
-#[path = "見下ろし図/見下ろし図のコマンドの確認errordef.rs"]
-mod 見下ろし図のコマンドの確認errordef;
+#[path = "見下ろし図/見下ろし図command.rs"]
+mod 見下ろし図command;
+#[path = "見下ろし図/見下ろし図のコマンドの確認error.rs"]
+mod 見下ろし図のコマンドの確認error;
 #[path = "見下ろし図/見下ろし図の下書きdef.rs"]
 mod 見下ろし図の下書きdef;
 #[path = "見下ろし図/見下ろし図の取り消しの材料def.rs"]
@@ -82,7 +82,7 @@ pub use 粗マスの位置def::粗マスの位置;
 pub use 粗マスの塗りdef::{粗マスの塗り, 粗マスの塗りの生成Error};
 pub use 粗マスの塗りの一覧def::粗マスの塗りの一覧;
 pub use 粗マスの計算の失敗def::粗マスの計算Error;
-pub use 見下ろし図commanddef::見下ろし図Command;
-pub use 見下ろし図のコマンドの確認errordef::見下ろし図のコマンドの確認Error;
+pub use 見下ろし図command::見下ろし図Command;
+pub use 見下ろし図のコマンドの確認error::見下ろし図のコマンドの確認Error;
 pub use 見下ろし図の下書きdef::見下ろし図の下書き;
 pub use 見下ろし図の取り消しの材料def::見下ろし図の取り消しの材料;

@@ -8,8 +8,8 @@ mod シェイプキーの名前def;
 mod シェイプキーの変位listdef;
 #[path = "シェイプキーの層の形/シェイプキーの層def.rs"]
 mod シェイプキーの層def;
-#[path = "シェイプキーの層の形/シェイプキーの層の生成errordef.rs"]
-mod シェイプキーの層の生成errordef;
+#[path = "シェイプキーの層の形/シェイプキーの層の生成error.rs"]
+mod シェイプキーの層の生成error;
 #[path = "シェイプキーの層の形/シェイプキーの層の適用.rs"]
 mod シェイプキーの層の適用;
 #[path = "シェイプキーの層の形/シェイプキーの強さdef.rs"]
@@ -38,15 +38,15 @@ mod 強さを変える層内の事前計算def;
 mod 強さを掛けた変位の和def;
 #[path = "シェイプキーの層の形/当て先の集計def.rs"]
 mod 当て先の集計def;
-#[path = "シェイプキーの層の形/控えた形ごとの写し直しmapdef.rs"]
-mod 控えた形ごとの写し直しmapdef;
+#[path = "シェイプキーの層の形/控えた形ごとの写し直しmap.rs"]
+mod 控えた形ごとの写し直しmap;
 #[path = "シェイプキーの層の形/編集時の控えdef.rs"]
 mod 編集時の控えdef;
 
 pub use シェイプキーdef::シェイプキー;
 pub use シェイプキーの名前def::シェイプキーの名前;
 pub use シェイプキーの層def::シェイプキーの層;
-pub use シェイプキーの層の生成errordef::シェイプキーの層の生成Error;
+pub use シェイプキーの層の生成error::シェイプキーの層の生成Error;
 pub use シェイプキーの強さdef::シェイプキーの強さ;
 pub use シェイプキーの強さdef::シェイプキーの強さの生成Error;
 pub(crate) use シェイプキーの強さの指定def::シェイプキーの強さの指定;

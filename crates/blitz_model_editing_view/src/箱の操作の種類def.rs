@@ -9,10 +9,10 @@ use blitz_model_editing_core::{グループの名前, 押し出しの設定, 箱
 use crate::モデル編集の欄def::モデル編集の欄;
 use crate::操作に必要な選択要素def::操作に必要な選択要素;
 use crate::欄の値の変換::{try_to分割数の整数, try_to文字列, try_to長さ};
-use crate::欄の確定errordef::欄の確定Error;
+use crate::欄の確定error::欄の確定Error;
 use crate::箱の操作の下書きdef::箱の操作の下書き;
 use crate::箱の操作の欄の材料def::箱の操作の対象;
-use crate::箱へ足す操作の計算errordef::箱へ足す操作の計算Error;
+use crate::箱へ足す操作の計算error::箱へ足す操作の計算Error;
 use crate::面取りの欄def::{面取りの分割数の見出し, 面取りの初めの幅};
 
 /// 箱の操作の種類とは、手動編集の層の欄に出す、押し出す・面取りする・グループにするの3つの操作の区別のことである。

@@ -5,7 +5,7 @@
 //! 覚える形にすると、一時ディレクトリを移した実行でカタログだけが見つかって生成物が見つからない。
 
 use super::catalog::カタログ;
-use super::実行時カタログのreaderrordef::実行時カタログのreadError;
+use super::実行時カタログのreaderror::実行時カタログのreadError;
 use super::実行時形式::try_実行時形式からカタログを読む;
 use super::実行時形式のファイルdef::実行時形式のファイル;
 

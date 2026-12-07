@@ -6,7 +6,7 @@ use super::自動保存と保存先def::自動保存と保存先;
 use super::自動保存の名前def::自動保存の名前;
 use super::自動保存の持ち主def::自動保存の持ち主;
 use crate::組んだ保存の内容def::組んだ保存の内容;
-use crate::自動保存errordef::後始末Error;
+use crate::自動保存error::後始末Error;
 use crate::{プロジェクトフォルダーの下の保存先, 容れ物の書き込み済み情報, 自動保存Error};
 
 pub(crate) struct 使用中の自動保存のファイル {

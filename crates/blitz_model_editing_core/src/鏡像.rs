@@ -28,8 +28,8 @@ mod 鏡像の計算;
 mod 鏡像の設定def;
 #[path = "鏡像/鏡像の設定parameterdef.rs"]
 mod 鏡像の設定parameterdef;
-#[path = "鏡像/鏡像の設定の生成errordef.rs"]
-mod 鏡像の設定の生成errordef;
+#[path = "鏡像/鏡像の設定の生成error.rs"]
+mod 鏡像の設定の生成error;
 
 #[path = "鏡像/像の側の要素の行き先def.rs"]
 mod 像の側の要素の行き先def;
@@ -93,4 +93,4 @@ pub(crate) use 鏡の面での縛り方def::鏡の面での縛り方;
 pub(crate) use 鏡像の下へ畳んだ値def::鏡像の下へ畳んだ値;
 pub use 鏡像の設定def::鏡像の設定;
 pub use 鏡像の設定parameterdef::鏡像の設定Parameter;
-pub use 鏡像の設定の生成errordef::鏡像の設定の生成Error;
+pub use 鏡像の設定の生成error::鏡像の設定の生成Error;

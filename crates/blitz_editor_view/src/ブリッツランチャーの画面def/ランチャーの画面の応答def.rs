@@ -1,4 +1,4 @@
-use super::ランチャーcommanddef::ランチャーCommand;
+use super::ランチャーcommand::ランチャーCommand;
 use super::ランチャーの表示行def::{ランチャーの行の番号, ランチャーの表示文};
 use sengen_egui::{ポインタのボタン, 二次元の描画の欄の出来事};
 

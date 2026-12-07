@@ -8,7 +8,7 @@ use std::process::{Command, Stdio};
 
 use super::本番のビルドdef::本番のビルド;
 use super::本番のビルドの構築::rustcの指定の環境変数を外す;
-use super::本番のビルドの構築errordef::本番のビルドの構築Error;
+use super::本番のビルドの構築error::本番のビルドの構築Error;
 use crate::インストーラーの組み立て::リリースのビルドの指定def::リリースのビルドの指定;
 use crate::リポジトリのパス::リポジトリのルート;
 use crate::試遊のビルド::{Cargoの出力, 外部の道具の呼び出しError};

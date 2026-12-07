@@ -4,7 +4,7 @@
 
 use glam::Vec3;
 
-use super::軸ごとの倍率の生成errordef::軸ごとの倍率の生成Error;
+use super::軸ごとの倍率の生成error::軸ごとの倍率の生成Error;
 
 /// 構築後は値が変わらない。
 #[derive(Debug, Clone, Copy, PartialEq)]

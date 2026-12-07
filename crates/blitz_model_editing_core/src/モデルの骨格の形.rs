@@ -7,8 +7,8 @@
 mod モデルの骨格def;
 #[path = "モデルの骨格の形/モデルの骨格の木の書き換え.rs"]
 mod モデルの骨格の木の書き換え;
-#[path = "モデルの骨格の形/モデルの骨格の生成errordef.rs"]
-mod モデルの骨格の生成errordef;
+#[path = "モデルの骨格の形/モデルの骨格の生成error.rs"]
+mod モデルの骨格の生成error;
 #[path = "モデルの骨格の形/姿勢を当てたモデルの骨格def.rs"]
 mod 姿勢を当てたモデルの骨格def;
 #[path = "モデルの骨格の形/姿勢を当てた骨def.rs"]
@@ -23,15 +23,15 @@ mod 骨def;
 mod 骨の識別子def;
 #[path = "モデルの骨格の形/骨の配置def.rs"]
 mod 骨の配置def;
-#[path = "モデルの骨格の形/骨の配置の生成errordef.rs"]
-mod 骨の配置の生成errordef;
+#[path = "モデルの骨格の形/骨の配置の生成error.rs"]
+mod 骨の配置の生成error;
 
 pub use モデルの骨格def::モデルの骨格;
-pub use モデルの骨格の生成errordef::モデルの骨格の生成Error;
+pub use モデルの骨格の生成error::モデルの骨格の生成Error;
 pub use 姿勢を当てたモデルの骨格def::姿勢を当てたモデルの骨格;
 pub(crate) use 姿勢を当てた骨def::姿勢を当てた骨;
 pub use 試しの姿勢def::試しの姿勢;
 pub use 骨def::骨;
 pub use 骨の識別子def::骨の識別子;
 pub use 骨の配置def::骨の配置;
-pub use 骨の配置の生成errordef::骨の配置の生成Error;
+pub use 骨の配置の生成error::骨の配置の生成Error;

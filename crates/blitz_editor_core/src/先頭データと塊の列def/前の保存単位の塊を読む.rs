@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 
 use super::ファイル内の範囲def::ファイル内の範囲;
-use super::保存単位のreaderrordef::保存単位のreadError;
+use super::保存単位のreaderror::保存単位のreadError;
 use super::塊の位置def::塊の位置;
 use super::容れ物の読み込み元def::容れ物の読み込み元;
 use super::範囲の読み手def::範囲の読み手;

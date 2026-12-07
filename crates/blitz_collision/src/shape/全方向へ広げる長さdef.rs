@@ -11,7 +11,7 @@
 
 use blitz_math::メートル;
 
-use super::全方向へ広げる長さの生成errordef::全方向へ広げる長さの生成Error;
+use super::全方向へ広げる長さの生成error::全方向へ広げる長さの生成Error;
 
 /// 軸平行の箱を全方向へ同じだけ広げる、0以上の有限の長さ。単位はメートル、精度は倍精度である。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

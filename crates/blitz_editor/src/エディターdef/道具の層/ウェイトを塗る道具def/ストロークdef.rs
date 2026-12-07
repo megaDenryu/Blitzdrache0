@@ -9,7 +9,7 @@ use blitz_model_editing_core::{層の計算の結果, 形Command};
 use blitz_model_editing_view::{ブラシの当たり, モデルの仮の形};
 use blitz_prefab_editing_core::{プレハブCommand, 映している形};
 
-use super::ストロークのコマンドの変換errordef::ストロークのコマンドの変換Error;
+use super::ストロークのコマンドの変換error::ストロークのコマンドの変換Error;
 use super::ストロークの仮の形def::ストロークの仮の形;
 use super::塗り先def::塗り先;
 use super::頂点ごとの最大の量def::頂点ごとの最大の量;

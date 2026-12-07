@@ -1,7 +1,7 @@
 //! インストーラーに書く版。Inno Setup の VersionInfoVersion(実行ファイルの版の情報)は数字とピリオドだけを受けるため、
 //! 版の文字列(`0.2.0-beta.1` のような先行版を含みうる)から数字だけのバージョンを別に取り出す。
 
-use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
+use super::インストーラーの組み立てerror::インストーラーの組み立てError;
 
 /// 数字だけのバージョンが持てる、ピリオドで区切った数字の個数の範囲。VersionInfoVersion は4個までを受ける。
 const 数字の個数の範囲: std::ops::RangeInclusive<usize> = 1..=4;

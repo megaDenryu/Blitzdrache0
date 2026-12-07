@@ -5,8 +5,8 @@
 
 use blitz_math::{キログラム平方メートル, 逆キログラム平方メートル};
 
-use super::主慣性の生成errordef::主慣性の生成Error;
-use super::質量特性の生成errordef::質量特性の生成Error;
+use super::主慣性の生成error::主慣性の生成Error;
+use super::質量特性の生成error::質量特性の生成Error;
 
 /// 主慣性の3値。第一から第三の順は主軸の回転の第一軸から第三軸に対応する。
 #[derive(Debug, Clone, Copy, PartialEq)]

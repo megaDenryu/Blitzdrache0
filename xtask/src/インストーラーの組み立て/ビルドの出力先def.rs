@@ -4,7 +4,7 @@
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
+use super::インストーラーの組み立てerror::インストーラーの組み立てError;
 use crate::verify::{コード健康診断の出力ルート, コード健康診断の出力先のパス};
 
 pub(super) struct ビルドの出力先(コード健康診断の出力先のパス);

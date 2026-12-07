@@ -15,26 +15,26 @@ mod コンパイラの成果物def;
 mod ビルドの環境def;
 #[path = "試遊のビルド/フォルダーに置いたファイルdef.rs"]
 mod フォルダーに置いたファイルdef;
-#[path = "試遊のビルド/フォルダーへの配置errordef.rs"]
-mod フォルダーへの配置errordef;
+#[path = "試遊のビルド/フォルダーへの配置error.rs"]
+mod フォルダーへの配置error;
 #[path = "試遊のビルド/ホストのターゲット名def.rs"]
 mod ホストのターゲット名def;
 #[path = "試遊のビルド/公開名の数の報告def.rs"]
 mod 公開名の数の報告def;
 #[path = "試遊のビルド/取り込みの確認def.rs"]
 mod 取り込みの確認def;
-#[path = "試遊のビルド/取り込みの確認errordef.rs"]
-mod 取り込みの確認errordef;
+#[path = "試遊のビルド/取り込みの確認error.rs"]
+mod 取り込みの確認error;
 #[path = "試遊のビルド/外部の道具の呼び出しdef.rs"]
 mod 外部の道具の呼び出しdef;
-#[path = "試遊のビルド/外部の道具の呼び出しerrordef.rs"]
-mod 外部の道具の呼び出しerrordef;
+#[path = "試遊のビルド/外部の道具の呼び出しerror.rs"]
+mod 外部の道具の呼び出しerror;
 #[path = "試遊のビルド/標準ライブラリフォルダーdef.rs"]
 mod 標準ライブラリフォルダーdef;
 #[path = "試遊のビルド/組んだ成果物def.rs"]
 mod 組んだ成果物def;
-#[path = "試遊のビルド/試遊のビルドerrordef.rs"]
-mod 試遊のビルドerrordef;
+#[path = "試遊のビルド/試遊のビルドerror.rs"]
+mod 試遊のビルドerror;
 #[path = "試遊のビルド/試遊のビルドの工程def.rs"]
 mod 試遊のビルドの工程def;
 #[path = "試遊のビルド/配置済みフォルダーdef.rs"]
@@ -47,7 +47,7 @@ mod 開発中のビルドフォルダーdef;
 use std::process::ExitCode;
 
 pub(crate) use cargoの出力def::Cargoの出力;
-pub(crate) use 外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
+pub(crate) use 外部の道具の呼び出しerror::外部の道具の呼び出しError;
 pub(crate) use 試遊のビルドの工程def::試遊のビルドの工程;
 
 /// `playtest-build` の入口。成功の行と失敗の行は、コード健康診断員がログの末尾で照らす形に固定する。

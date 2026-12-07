@@ -13,7 +13,7 @@ use winit::window::{Window, WindowId};
 
 use super::super::アプリのウインドウError;
 use super::メインでないウインドウのUI;
-use super::メインでないウインドウの描画先mapdef::メインでないウインドウの描画先Map;
+use super::メインでないウインドウの描画先map::メインでないウインドウの描画先Map;
 use super::メインでないビューポートの表def::{ビューポートが受けた出来事, メインでないビューポートの表, 入れ子の描画の図形, 開いたビューポート};
 use super::即時のビューポートを描く役::即時のビューポートを描く役を登録する;
 

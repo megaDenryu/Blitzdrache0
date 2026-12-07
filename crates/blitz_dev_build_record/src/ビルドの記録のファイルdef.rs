@@ -6,8 +6,8 @@
 use blitz_file::絶対ファイルパス;
 
 use super::ビルドの記録def::ビルドの記録;
-use super::ビルドの記録のreaderrordef::ビルドの記録のreadError;
-use super::ビルドの記録のwriteerrordef::ビルドの記録のwriteError;
+use super::ビルドの記録のreaderror::ビルドの記録のreadError;
+use super::ビルドの記録のwriteerror::ビルドの記録のwriteError;
 use super::出力先のパスの宣言::開発中のビルド出力先のパス;
 
 /// 出力先の中のビルドの記録のファイル。

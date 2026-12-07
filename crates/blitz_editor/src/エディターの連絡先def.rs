@@ -4,10 +4,10 @@
 
 #[path = "エディターの連絡先def/エディターの連絡先のパスの宣言.rs"]
 mod エディターの連絡先のパスの宣言;
-#[path = "エディターの連絡先def/エディターへの前に出す頼みの送信errordef.rs"]
-pub(crate) mod エディターへの前に出す頼みの送信errordef;
-#[path = "エディターの連絡先def/連絡先のreaderrordef.rs"]
-pub(crate) mod 連絡先のreaderrordef;
+#[path = "エディターの連絡先def/エディターへの前に出す頼みの送信error.rs"]
+pub(crate) mod エディターへの前に出す頼みの送信error;
+#[path = "エディターの連絡先def/連絡先のreaderror.rs"]
+pub(crate) mod 連絡先のreaderror;
 #[path = "エディターの連絡先def/連絡先の保存の形def.rs"]
 mod 連絡先の保存の形def;
 
@@ -18,8 +18,8 @@ use blitz_editor_gateway::ポート番号;
 use crate::前に出す頼みの通信::前に出す頼みの宛先def::前に出す頼みの宛先;
 use crate::連絡先のファイルdef::{プロセスの番号, 書いた連絡先のファイル, 連絡先のwriteError, 連絡先のファイル};
 use エディターの連絡先のパスの宣言::エディターの連絡先のパス;
-use エディターへの前に出す頼みの送信errordef::エディターへの前に出す頼みの送信Error;
-use 連絡先のreaderrordef::連絡先のreadError;
+use エディターへの前に出す頼みの送信error::エディターへの前に出す頼みの送信Error;
+use 連絡先のreaderror::連絡先のreadError;
 use 連絡先の保存の形def::連絡先の保存の形;
 
 /// エディターの連絡先とは、プロジェクトを開いているエディターの、プロジェクトの識別子と、プロセスの番号と、前に出す頼みを待ち受けているポートの番号の組のことである。

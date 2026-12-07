@@ -12,7 +12,7 @@ use blitz_render::編集する画像の識別子;
 use super::モデルの色::{to割り当てた面の材質, 未割り当ての面の材質};
 use super::モデルの表示Error;
 use super::材質スロットの割り振りdef::材質スロットの割り振り;
-use super::送った画像mapdef::送った画像Map;
+use super::送った画像map::送った画像Map;
 
 /// 描画束の材質Listとは、材質スロットの番号の順に並べた、各スロットの材質スロットと描画の材質と基本色として読む編集する画像(なければ None)の組の列のことである。構築した後に値が変わらない。
 #[derive(Debug, Clone, PartialEq)]

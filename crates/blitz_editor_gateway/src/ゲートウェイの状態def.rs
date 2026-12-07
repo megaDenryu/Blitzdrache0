@@ -12,7 +12,7 @@ use tokio::sync::{broadcast, oneshot};
 use crate::{
     Webの画面フォルダー, webの要求の入口,
     プロジェクトの検査の層::プロジェクトを検査する,
-    入口の処理errordef::入口の処理Error,
+    入口の処理error::入口の処理Error,
     変更の通知の入口::{変更の通知の経路, 変更の通知を送り続ける},
     届ける要求,
     接続の検査の層::接続を検査する,

@@ -7,7 +7,7 @@ use std::collections::HashMap;
 
 use super::UI実行のテクスチャ差分;
 use super::uiテクスチャの更新def::UIテクスチャの更新;
-use super::uiテクスチャの更新の生成errordef::UIテクスチャの更新の生成Error;
+use super::uiテクスチャの更新の生成error::UIテクスチャの更新の生成Error;
 use super::テクスチャの補間の変換;
 use super::削除の待ち行列def::削除の待ち行列;
 use super::描画用のテクスチャ識別子def::描画用のテクスチャ識別子;

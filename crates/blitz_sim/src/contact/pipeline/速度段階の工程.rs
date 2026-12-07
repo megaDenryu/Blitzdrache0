@@ -1,7 +1,7 @@
 //! 細分の速度段階の工程(判断14)。
 //! 速度再構成の後に、動摩擦と反発の衝撃を巡回数だけ解く。
 
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::接触の解法ソルバーdef::接触の解法ソルバー;
 use super::細分の予測::細分の動的剛体;
 use crate::contact::contact_batches::接触拘束の2つのバッチ;

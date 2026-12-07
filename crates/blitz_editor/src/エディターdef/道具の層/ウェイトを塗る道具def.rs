@@ -8,8 +8,8 @@
 
 #[path = "ウェイトを塗る道具def/ストロークdef.rs"]
 mod ストロークdef;
-#[path = "ウェイトを塗る道具def/ストロークのコマンドの変換errordef.rs"]
-mod ストロークのコマンドの変換errordef;
+#[path = "ウェイトを塗る道具def/ストロークのコマンドの変換error.rs"]
+mod ストロークのコマンドの変換error;
 #[path = "ウェイトを塗る道具def/ストロークの仮の形def.rs"]
 mod ストロークの仮の形def;
 #[path = "ウェイトを塗る道具def/ストロークをファイルへ適用する.rs"]

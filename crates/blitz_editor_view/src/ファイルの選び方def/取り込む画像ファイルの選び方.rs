@@ -7,7 +7,7 @@ use blitz_editor_core::絶対ファイルパス;
 use rfd::FileDialog;
 
 use super::ファイルの選び方;
-use crate::取り込む画像ファイルの読み込みresultdef::取り込む画像ファイルの読み込みResult;
+use crate::取り込む画像ファイルの読み込みresult::取り込む画像ファイルの読み込みResult;
 use crate::読み込んだ画像ファイルdef::読み込んだ画像ファイル;
 
 /// 取り込める画像の拡張子。コアの復号が読む形式(PNG と JPEG)と同じにする。

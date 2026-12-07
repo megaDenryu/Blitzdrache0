@@ -22,7 +22,7 @@ use winit::{event::WindowEvent, event_loop::ActiveEventLoop, window::WindowId};
 pub(crate) use self::アプリの側の再描画の要求def::アプリの側の再描画の要求;
 use self::描いた画面の応答def::描いた画面の応答;
 use crate::ウインドウに求める大きさdef::ウインドウに求める大きさ;
-use crate::カタログerrordef::カタログError;
+use crate::カタログerror::カタログError;
 use crate::カタログの画面def::カタログの画面;
 
 pub(crate) struct カタログのウインドウ {

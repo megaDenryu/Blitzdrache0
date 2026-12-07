@@ -5,7 +5,7 @@
 use blitz_editor_core::{欄の値, 欄の番号};
 use blitz_math::try_to単精度の無次元量;
 
-use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
+use super::画像と材質の欄の確定error::画像と材質の欄の確定Error;
 
 /// 欄の値を文字列へ変換する。文字列の欄の値だけを受け付ける。
 pub(super) fn try_to文字列(値: &欄の値) -> Result<&str, 画像と材質の欄の確定Error> {

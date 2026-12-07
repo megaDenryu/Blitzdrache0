@@ -15,14 +15,14 @@ mod 鏡像の下へ畳んだ控えdef;
 mod 頂点の変位def;
 #[path = "頂点の移動/頂点の変位listdef.rs"]
 mod 頂点の変位listdef;
-#[path = "頂点の移動/頂点の変位listの生成errordef.rs"]
-mod 頂点の変位listの生成errordef;
+#[path = "頂点の移動/頂点の変位listの生成error.rs"]
+mod 頂点の変位listの生成error;
 #[path = "頂点の移動/頂点の移動の控えdef.rs"]
 mod 頂点の移動の控えdef;
 #[path = "頂点の移動/頂点の移動の控えのメッシュからの作成.rs"]
 mod 頂点の移動の控えのメッシュからの作成;
-#[path = "頂点の移動/頂点の移動の控えの生成errordef.rs"]
-mod 頂点の移動の控えの生成errordef;
+#[path = "頂点の移動/頂点の移動の控えの生成error.rs"]
+mod 頂点の移動の控えの生成error;
 #[path = "頂点の移動/頂点の移動の控えを鏡像の下へ移す計算.rs"]
 mod 頂点の移動の控えを鏡像の下へ移す計算;
 #[path = "頂点の移動/頂点の移動を写し直す計算.rs"]
@@ -33,6 +33,6 @@ use 畳んだ控えた頂点def::畳んだ控えた頂点;
 pub(crate) use 鏡像の下へ畳んだ控えdef::鏡像の下へ畳んだ控え;
 pub use 頂点の変位def::頂点の変位;
 pub use 頂点の変位listdef::頂点の変位List;
-pub use 頂点の変位listの生成errordef::頂点の変位Listの生成Error;
+pub use 頂点の変位listの生成error::頂点の変位Listの生成Error;
 pub use 頂点の移動の控えdef::頂点の移動の控え;
-pub use 頂点の移動の控えの生成errordef::頂点の移動の控えの生成Error;
+pub use 頂点の移動の控えの生成error::頂点の移動の控えの生成Error;

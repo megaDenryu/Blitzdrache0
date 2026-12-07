@@ -8,8 +8,8 @@
 mod error;
 #[path = "経過観察の記録/型の分量の記録def.rs"]
 mod 型の分量の記録def;
-#[path = "経過観察の記録/型の分量の記録mapdef.rs"]
-mod 型の分量の記録mapdef;
+#[path = "経過観察の記録/型の分量の記録map.rs"]
+mod 型の分量の記録map;
 #[path = "経過観察の記録/行数の記録def.rs"]
 mod 行数の記録def;
 #[path = "経過観察の記録/行数の記録listdef.rs"]
@@ -20,7 +20,7 @@ mod 表の行の読み方;
 mod 読んだ記録def;
 
 pub use 型の分量の記録def::型の分量の記録;
-pub use 型の分量の記録mapdef::型の分量の記録Map;
+pub use 型の分量の記録map::型の分量の記録Map;
 pub use 行数の記録def::行数の記録;
 pub use 行数の記録listdef::行数の記録List;
 pub use 読んだ記録def::読んだ記録;

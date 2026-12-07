@@ -57,7 +57,7 @@ use blitz_editor_web_core::道具の通信の変換の登録簿のビルダー;
 use winit::event_loop::EventLoopProxy;
 
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
-use crate::イベントループの終わり方resultdef::イベントループの終わり方Result;
+use crate::イベントループの終わり方result::イベントループの終わり方Result;
 use crate::エディターのイベントループへ送る出来事def::エディターのイベントループへ送る出来事;
 use crate::エディターのウィンドウdef::{エディターのウィンドウ, エディターの停止Error};
 use crate::エディターの起動エラーdef::エディターの起動Error;

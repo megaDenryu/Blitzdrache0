@@ -30,8 +30,8 @@ mod 面取りの丸みの形def;
 mod 面取りの分割数def;
 #[path = "面取り/面取りの弧def.rs"]
 mod 面取りの弧def;
-#[path = "面取り/面取りの弧mapdef.rs"]
-mod 面取りの弧mapdef;
+#[path = "面取り/面取りの弧map.rs"]
+mod 面取りの弧map;
 #[path = "面取り/面取りの弧の形def.rs"]
 mod 面取りの弧の形def;
 #[path = "面取り/面取りの後の角def.rs"]
@@ -48,8 +48,8 @@ mod 面取りの計画def;
 mod 面取りの計算;
 #[path = "面取り/面取りの設定def.rs"]
 mod 面取りの設定def;
-#[path = "面取り/面取りの設定の生成errordef.rs"]
-mod 面取りの設定の生成errordef;
+#[path = "面取り/面取りの設定の生成error.rs"]
+mod 面取りの設定の生成error;
 #[path = "面取り/面取りの頂点def.rs"]
 mod 面取りの頂点def;
 #[path = "面取り/面取りの頂点数の上限.rs"]
@@ -62,4 +62,4 @@ mod 頂点の周りの面の輪def;
 pub use 当て先の選び方def::当て先の選び方;
 pub use 面取りの分割数def::面取りの分割数;
 pub use 面取りの設定def::面取りの設定;
-pub use 面取りの設定の生成errordef::面取りの設定の生成Error;
+pub use 面取りの設定の生成error::面取りの設定の生成Error;

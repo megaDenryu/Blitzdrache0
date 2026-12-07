@@ -6,7 +6,7 @@
 use blitz_editor_core::{保存できるファイル, 編集できるファイル, 開いている編集ファイルの識別子};
 
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
-use crate::コマンドの適用resultdef::コマンドの適用Result;
+use crate::コマンドの適用result::コマンドの適用Result;
 use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::書き換えのために借りた開いているファイルの管理def::書き換えのために借りた開いているファイルの管理;
 

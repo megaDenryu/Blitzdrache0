@@ -30,8 +30,8 @@ mod アイコンのリソースの番号の定義;
 mod アプリのアイコンdef;
 #[path = "イベントループの受け手def.rs"]
 mod イベントループの受け手def;
-#[path = "イベントループの終わり方resultdef.rs"]
-mod イベントループの終わり方resultdef;
+#[path = "イベントループの終わり方result.rs"]
+mod イベントループの終わり方result;
 #[path = "ウインドウのある起動def.rs"]
 mod ウインドウのある起動def;
 #[path = "エディターdef.rs"]
@@ -95,14 +95,14 @@ use 再生の層の実装def::再生の層を作る;
 use 再生を持たない層def::再生の層を作る;
 #[path = "お知らせ欄への命令def.rs"]
 mod お知らせ欄への命令def;
-#[path = "コマンドの適用resultdef.rs"]
-mod コマンドの適用resultdef;
+#[path = "コマンドの適用result.rs"]
+mod コマンドの適用result;
 #[path = "コマンドを適用して知らせを作る流れ.rs"]
 mod コマンドを適用して知らせを作る流れ;
 #[path = "ブリッツランチャーのプロジェクトの一覧def.rs"]
 mod ブリッツランチャーのプロジェクトの一覧def;
-#[path = "プロジェクトの使い始めresultdef.rs"]
-mod プロジェクトの使い始めresultdef;
+#[path = "プロジェクトの使い始めresult.rs"]
+mod プロジェクトの使い始めresult;
 #[path = "プロジェクトの目印def.rs"]
 mod プロジェクトの目印def;
 #[path = "人が編集する起動のプロジェクト.rs"]

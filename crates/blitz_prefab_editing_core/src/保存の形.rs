@@ -5,12 +5,12 @@
 
 #[path = "保存の形/ノード素データdef.rs"]
 mod ノード素データdef;
-#[path = "保存の形/プレハブのreaderrordef.rs"]
-mod プレハブのreaderrordef;
+#[path = "保存の形/プレハブのreaderror.rs"]
+mod プレハブのreaderror;
 #[path = "保存の形/プレハブの保存def.rs"]
 mod プレハブの保存def;
-#[path = "保存の形/プレハブの値の確認errordef.rs"]
-mod プレハブの値の確認errordef;
+#[path = "保存の形/プレハブの値の確認error.rs"]
+mod プレハブの値の確認error;
 #[path = "保存の形/プレハブの先頭データの素データdef.rs"]
 mod プレハブの先頭データの素データdef;
 #[path = "保存の形/プレハブの容れ物の見出しdef.rs"]
@@ -20,8 +20,8 @@ mod プレハブの符号化結果def;
 #[path = "保存の形/保存の形からの組み立て.rs"]
 mod 保存の形からの組み立て;
 
-pub use プレハブのreaderrordef::プレハブのreadError;
-pub use プレハブの値の確認errordef::プレハブの値の確認Error;
+pub use プレハブのreaderror::プレハブのreadError;
+pub use プレハブの値の確認error::プレハブの値の確認Error;
 use プレハブの先頭データの素データdef::プレハブの先頭データの素データ;
 use プレハブの容れ物の見出しdef::プレハブの容れ物の見出し;
 pub use プレハブの符号化結果def::プレハブの符号化結果;

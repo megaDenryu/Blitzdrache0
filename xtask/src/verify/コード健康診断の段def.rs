@@ -6,7 +6,7 @@
 
 use std::process::Command;
 
-use super::コード健康診断の実行errordef::コード健康診断の実行Error;
+use super::コード健康診断の実行error::コード健康診断の実行Error;
 use crate::conform::検査対象の絞りdef::変えたファイルだけを指定する引数;
 use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側;
 use crate::リポジトリのパス::{リポジトリのルート, リポジトリの中の木を組み立てる};

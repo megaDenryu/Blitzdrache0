@@ -5,7 +5,7 @@ use blitz_editor_core::{保存できるファイル, 保存の内容};
 use serde_json::Value;
 
 use super::仕様データ;
-use crate::仕様データのreaderrordef::仕様データのreadError;
+use crate::仕様データのreaderror::仕様データのreadError;
 use crate::保存の形def::{to仕様シート配列のjson値, try_from保存の形の値};
 
 impl 保存できるファイル for 仕様データ {

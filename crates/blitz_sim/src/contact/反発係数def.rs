@@ -3,7 +3,7 @@
 
 use blitz_math::メートル毎秒;
 
-use super::接触物性の生成errordef::接触物性の生成Error;
+use super::接触物性の生成error::接触物性の生成Error;
 
 /// 0以上1以下の有限の無次元量。1を超える値は衝突がエネルギーを生む状態であるため拒む。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

@@ -6,7 +6,7 @@ use super::入力へ写した変位listdef::入力へ写した変位List;
 use super::変位の写し直しdef::変位の写し直し;
 use super::強さを掛けた変位の和def::強さを掛けた変位の和;
 use super::当て先の集計def::当て先の集計;
-use super::控えた形ごとの写し直しmapdef::控えた形ごとの写し直しMap;
+use super::控えた形ごとの写し直しmap::控えた形ごとの写し直しMap;
 use super::{シェイプキー, シェイプキーの層, シェイプキーの強さ, シェイプキーの強さの指定, シェイプキーの識別子, 編集時の控え};
 use crate::{位相つきのメッシュ, 層の状態};
 use blitz_design::MEntity;

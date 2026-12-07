@@ -5,7 +5,7 @@
 
 use super::super::body_transition::剛体の状態の変更;
 use super::super::placement::配置;
-use super::super::剛体の操作errordef::剛体の操作Error;
+use super::super::剛体の操作error::剛体の操作Error;
 use super::super::実行状態def::実行状態;
 use super::super::運動kinddef::運動Kind;
 use super::super::運動状態def::運動状態;

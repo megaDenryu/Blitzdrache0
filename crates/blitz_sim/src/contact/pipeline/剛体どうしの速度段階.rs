@@ -3,7 +3,7 @@
 //! 起きている動的剛体だけがこの細分の予測と再構成した速度を持つ。持たない剛体は動かせない参加者として扱い、速度を零とする。
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断14」「判断18」。
 
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::接触の解法ソルバーdef::接触の解法ソルバー;
 use super::細分の予測::細分の動的剛体;
 use crate::contact::contact_batches::接触拘束の2つのバッチ;

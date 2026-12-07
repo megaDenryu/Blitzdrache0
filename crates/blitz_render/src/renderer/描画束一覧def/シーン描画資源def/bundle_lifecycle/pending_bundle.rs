@@ -6,7 +6,7 @@
 //! 束と同じ回数を待てば使い終えていることが同じ根拠で言えるためである。
 
 use super::super::チャンク描画資源def::チャンク描画資源;
-use super::super::描画束の出どころmapdef::描画束の出どころMap;
+use super::super::描画束の出どころmap::描画束の出どころMap;
 use crate::renderer::描画束一覧def::描画対象に付けたスキンと布def::スキンと布の資源;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::進行中フレーム数;

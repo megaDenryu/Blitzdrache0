@@ -52,8 +52,8 @@ mod ゲームオブジェクトの欄def;
 mod ゲームオブジェクトの欄のコマンドの計算;
 #[path = "ゲームオブジェクトの欄の入力def.rs"]
 mod ゲームオブジェクトの欄の入力def;
-#[path = "ゲームオブジェクトの欄の確定errordef.rs"]
-mod ゲームオブジェクトの欄の確定errordef;
+#[path = "ゲームオブジェクトの欄の確定error.rs"]
+mod ゲームオブジェクトの欄の確定error;
 #[path = "ゲームオブジェクトの種類def.rs"]
 mod ゲームオブジェクトの種類def;
 #[path = "コンポーネントの欄の値の変換.rs"]
@@ -62,8 +62,8 @@ mod コンポーネントの欄の値の変換;
 mod シェイプキーで選んだ頂点の置き換えdef;
 #[path = "シェイプキーの名前の下書きの確認.rs"]
 mod シェイプキーの名前の下書きの確認;
-#[path = "シェイプキーの名前の確認errordef.rs"]
-mod シェイプキーの名前の確認errordef;
+#[path = "シェイプキーの名前の確認error.rs"]
+mod シェイプキーの名前の確認error;
 #[path = "シェイプキーの層の欄の材料def.rs"]
 mod シェイプキーの層の欄の材料def;
 #[path = "シェイプキーの強さのドラッグdef.rs"]
@@ -138,8 +138,8 @@ mod 仮のモデルの骨格def;
 mod 仮の試しの姿勢def;
 #[path = "値で塗り分けた面def.rs"]
 mod 値で塗り分けた面def;
-#[path = "値で塗り分けた面の作り直しerrordef.rs"]
-mod 値で塗り分けた面の作り直しerrordef;
+#[path = "値で塗り分けた面の作り直しerror.rs"]
+mod 値で塗り分けた面の作り直しerror;
 #[path = "値で塗り分ける材料def.rs"]
 mod 値で塗り分ける材料def;
 #[path = "像の側の値を捨てる確認に答える操作def.rs"]
@@ -242,16 +242,16 @@ mod 材質の割り当ての押下def;
 mod 材質の層の欄の材料def;
 #[path = "欄の値の変換.rs"]
 mod 欄の値の変換;
-#[path = "欄の確定errordef.rs"]
-mod 欄の確定errordef;
+#[path = "欄の確定error.rs"]
+mod 欄の確定error;
 #[path = "照らし合わせの控えdef.rs"]
 mod 照らし合わせの控えdef;
 #[path = "画像と材質のパネルdef.rs"]
 mod 画像と材質のパネルdef;
 #[path = "画面の寸法.rs"]
 mod 画面の寸法;
-#[path = "目録のファイルのreaderrordef.rs"]
-mod 目録のファイルのreaderrordef;
+#[path = "目録のファイルのreaderror.rs"]
+mod 目録のファイルのreaderror;
 #[path = "目録の状態def.rs"]
 mod 目録の状態def;
 #[path = "確定前の欄の入力def.rs"]
@@ -266,8 +266,8 @@ mod 箱の操作の欄の材料def;
 mod 箱の操作の種類def;
 #[path = "箱の欄def.rs"]
 mod 箱の欄def;
-#[path = "箱へ足す操作の計算errordef.rs"]
-mod 箱へ足す操作の計算errordef;
+#[path = "箱へ足す操作の計算error.rs"]
+mod 箱へ足す操作の計算error;
 #[path = "色で塗り分ける値def.rs"]
 mod 色で塗り分ける値def;
 #[path = "薄く描く形def.rs"]
@@ -326,8 +326,8 @@ mod 骨の折れ線listdef;
 mod 骨の操作の押下def;
 #[path = "骨の操作の種類def.rs"]
 mod 骨の操作の種類def;
-#[path = "骨の操作の計算errordef.rs"]
-mod 骨の操作の計算errordef;
+#[path = "骨の操作の計算error.rs"]
+mod 骨の操作の計算error;
 #[path = "骨の木の行def.rs"]
 mod 骨の木の行def;
 #[path = "骨の部分def.rs"]
@@ -360,7 +360,7 @@ pub use ワールドの見せる骨の根と先def::ワールドの見せる骨�
 pub use 仮のモデルの骨格def::仮のモデルの骨格;
 pub use 仮の試しの姿勢def::仮の試しの姿勢;
 pub use 値で塗り分けた面def::値で塗り分けた面;
-pub use 値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
+pub use 値で塗り分けた面の作り直しerror::値で塗り分けた面の作り直しError;
 pub use 届いた目録の状態def::届いた目録の状態;
 pub use 影響半径の中の頂点def::影響半径の中の頂点;
 pub use 扱う層の範囲def::扱う層の範囲;
@@ -369,7 +369,7 @@ pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
 pub use 木の一覧のパネルdef::木の一覧のパネル;
 pub use 画像と材質のパネルdef::画像と材質のパネル;
-pub use 目録のファイルのreaderrordef::目録のファイルのreadError;
+pub use 目録のファイルのreaderror::目録のファイルのreadError;
 pub use 目録の状態def::目録の状態;
 pub use 色で塗り分ける値def::色で塗り分ける値;
 pub use 薄く描く形listdef::薄く描く形List;

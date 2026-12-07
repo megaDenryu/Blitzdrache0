@@ -10,7 +10,7 @@
 //! `crates/blitz_collision/src/shape/形を貫く線分def.rs` に書いたものと同じである。
 
 use super::カプセルdef::カプセル;
-use super::カプセルの生成errordef::カプセルの生成Error;
+use super::カプセルの生成error::カプセルの生成Error;
 use super::形の局所座標の位置def::形の局所座標の位置;
 use super::形の局所座標の変位def::形の局所座標の変位;
 

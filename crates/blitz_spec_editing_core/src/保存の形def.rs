@@ -9,7 +9,7 @@ use serde_json::Value;
 
 use crate::仕様シートdef::仕様シート;
 use crate::仕様データ;
-use crate::仕様データのreaderrordef::仕様データのreadError;
+use crate::仕様データのreaderror::仕様データのreadError;
 
 /// 仕様データのファイルの、点を除いた拡張子。
 pub(crate) const 仕様データの点を除いた拡張子: &str = "blitzspec";

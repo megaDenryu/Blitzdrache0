@@ -2,13 +2,13 @@
 
 #[path = "pbr_material_data/features.rs"]
 mod features;
-#[path = "pbr_material_data/材質特徴集合の確認errordef.rs"]
-mod 材質特徴集合の確認errordef;
+#[path = "pbr_material_data/材質特徴集合の確認error.rs"]
+mod 材質特徴集合の確認error;
 
 use super::テクスチャの格納::格納済みテクスチャ;
 
 pub use features::材質特徴集合;
-pub use 材質特徴集合の確認errordef::材質特徴集合の確認Error;
+pub use 材質特徴集合の確認error::材質特徴集合の確認Error;
 
 /// テクスチャは復号済みの画素ではなく、実行時形式が運ぶ形の`格納済みテクスチャ`で持つ。
 /// 格納形式ごとに画素の並びが違い、ブロック圧縮の値をCPUで画素として読む経路は存在しないためである。

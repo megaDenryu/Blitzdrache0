@@ -7,10 +7,10 @@
 mod 本番のビルドdef;
 #[path = "本番のビルド/本番のビルドの構築.rs"]
 mod 本番のビルドの構築;
-#[path = "本番のビルド/本番のビルドの構築errordef.rs"]
-mod 本番のビルドの構築errordef;
+#[path = "本番のビルド/本番のビルドの構築error.rs"]
+mod 本番のビルドの構築error;
 #[path = "本番のビルド/本番のビルドの起動def.rs"]
 mod 本番のビルドの起動def;
 
 pub(crate) use 本番のビルドdef::本番のビルド;
-pub(crate) use 本番のビルドの構築errordef::本番のビルドの構築Error;
+pub(crate) use 本番のビルドの構築error::本番のビルドの構築Error;

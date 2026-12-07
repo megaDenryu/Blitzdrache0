@@ -10,7 +10,7 @@ use blitz_model_editing_core::{グループの名前, 単独の操作, 層の識
 use crate::モデル編集の欄def::モデル編集の欄;
 use crate::当て先の表記::当て先の表記;
 use crate::欄の値の変換::{try_to分割数の整数, try_to当て先の選び方, try_to長さ};
-use crate::欄の確定errordef::欄の確定Error;
+use crate::欄の確定error::欄の確定Error;
 
 /// 面取りの初めの幅。「層を足す」のメニューの「面取り」が足す層の幅と、手動編集の層の「面取りの幅」の欄の初めの値が、同じこの値を使う。コアの `面取りの設定::try_from幅と分割数` を通る。
 pub(crate) const 面取りの初めの幅: メートル = メートル::new(0.02);

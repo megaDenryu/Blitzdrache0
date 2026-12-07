@@ -19,7 +19,7 @@ use super::剛体と静的世界の接触拘束def::剛体と静的世界の接�
 use super::剛体と静的世界の接触拘束の引数def::剛体と静的世界の接触拘束の引数;
 use super::接触に参加する剛体def::接触に参加する剛体;
 use super::接触の特徴の識別def::接触の特徴の識別;
-use super::接触拘束の生成errordef::接触拘束の生成Error;
+use super::接触拘束の生成error::接触拘束の生成Error;
 use super::符号付き貫通量def::符号付き貫通量;
 use super::衝突の問い合わせの基準原点def::共有の座標系::try_接触法線をワールドへ写す;
 use super::静的世界の接触相手def::静的世界の接触相手;

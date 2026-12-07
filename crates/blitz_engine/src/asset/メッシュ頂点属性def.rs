@@ -3,7 +3,7 @@
 
 use blitz_math::{メートル, ローカル, 位置, 方向};
 
-use super::メッシュ頂点属性の生成errordef::メッシュ頂点属性の生成Error;
+use super::メッシュ頂点属性の生成error::メッシュ頂点属性の生成Error;
 use super::頂点の接線def::頂点の接線;
 
 /// 位置・法線・接線・UVを持つ1頂点分の属性(判断25: 法線マップ用に接線を追加)。

@@ -7,10 +7,10 @@ use std::process::Command;
 
 use blitz_file::{ファイル名, 相対ディレクトリパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
-use super::フォルダーへの配置errordef::フォルダーへの配置Error;
+use super::フォルダーへの配置error::フォルダーへの配置Error;
 use super::ホストのターゲット名def::ホストのターゲット名;
 use super::外部の道具の呼び出しdef::外部の道具の呼び出し;
-use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
+use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 use crate::peの表の読み取り::DLLの名前;
 
 const 道具の名前: &str = "rustc --print target-libdir";

@@ -14,5 +14,5 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 植生の配置のコンパイルError | 資産・ストリーミング | 植生の配置のコンパイルErrorとは、植生の個体数・原型の広がり・原型の段の揃い・検収配置の距離を検証して返す失敗を表す型のことである | `crates/blitz_asset_compiler/src/error/植生の配置errordef.rs`(定義)・`crates/blitz_asset_compiler/src/vegetation/` | アセットのコンパイルErrorの選択肢が増えて1ファイル100行を超えたため、植生の配置に閉じた5つの失敗を操作ごとのエラー型へ分けた | o |  |
-| テクスチャの格納のコンパイルError | 資産・ストリーミング | テクスチャの格納のコンパイルErrorとは、縮小段の画素列の長さ・寸法や格納バイト数の添字への収まり・ブロック圧縮で焼くベースカラーの不透明度を検査して返す失敗を表す型のことである | `crates/blitz_asset_compiler/src/error/テクスチャの格納errordef.rs`(定義)・`crates/blitz_asset_compiler/src/テクスチャの格納/` | 同上。テクスチャの格納に閉じた4つの失敗を分けた | o |  |
+| 植生の配置のコンパイルError | 資産・ストリーミング | 植生の配置のコンパイルErrorとは、植生の個体数・原型の広がり・原型の段の揃い・検収配置の距離を検証して返す失敗を表す型のことである | `crates/blitz_asset_compiler/src/error/植生の配置error.rs`(定義)・`crates/blitz_asset_compiler/src/vegetation/` | アセットのコンパイルErrorの選択肢が増えて1ファイル100行を超えたため、植生の配置に閉じた5つの失敗を操作ごとのエラー型へ分けた | o |  |
+| テクスチャの格納のコンパイルError | 資産・ストリーミング | テクスチャの格納のコンパイルErrorとは、縮小段の画素列の長さ・寸法や格納バイト数の添字への収まり・ブロック圧縮で焼くベースカラーの不透明度を検査して返す失敗を表す型のことである | `crates/blitz_asset_compiler/src/error/テクスチャの格納error.rs`(定義)・`crates/blitz_asset_compiler/src/テクスチャの格納/` | 同上。テクスチャの格納に閉じた4つの失敗を分けた | o |  |

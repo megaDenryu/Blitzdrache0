@@ -6,8 +6,8 @@
 
 #![forbid(unsafe_code)]
 
-#[path = "目録のwriteerrordef.rs"]
-mod 目録のwriteerrordef;
+#[path = "目録のwriteerror.rs"]
+mod 目録のwriteerror;
 #[path = "目録の書き出し.rs"]
 mod 目録の書き出し;
 

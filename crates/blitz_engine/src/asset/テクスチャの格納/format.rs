@@ -3,7 +3,7 @@
 //! 形式の選択肢と算術を同じ場所に置く。Vulkanの画像形式への写像はblitz_render側が持ち、ここには現れない。
 //! 参照: `_doc/設計/テクスチャのブロック圧縮と縮小段生成.md`
 
-use super::テクスチャ格納バイト数の計算errordef::テクスチャ格納バイト数の計算Error;
+use super::テクスチャ格納バイト数の計算error::テクスチャ格納バイト数の計算Error;
 use super::ブロック格子def::ブロック格子;
 use super::縮小段の寸法def::縮小段の寸法;
 

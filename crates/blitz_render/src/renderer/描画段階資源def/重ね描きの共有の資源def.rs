@@ -7,10 +7,10 @@
 //! このモジュールは feature `重ね描き` を有効にした構成にだけあり、ゲームの実行ファイルには入らない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断20: エディター用の表示は、照明も露出も受けない重ね描きの層で描く」
 
-#[path = "重ね描きの共有の資源def/残る線の集まりmapdef.rs"]
-mod 残る線の集まりmapdef;
+#[path = "重ね描きの共有の資源def/残る線の集まりmap.rs"]
+mod 残る線の集まりmap;
 
-use 残る線の集まりmapdef::残る線の集まりMap;
+use 残る線の集まりmap::残る線の集まりMap;
 
 use crate::error::{レンダラーError, 重ね描きError};
 use crate::vulkan::allocator::GPU資源の確保係;

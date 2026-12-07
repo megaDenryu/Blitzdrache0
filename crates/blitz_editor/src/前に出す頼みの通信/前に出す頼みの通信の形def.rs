@@ -2,7 +2,7 @@
 
 use blitz_editor_core::プロジェクトの識別子;
 
-use super::前に出す頼みのreaderrordef::前に出す頼みのreadError;
+use super::前に出す頼みのreaderror::前に出す頼みのreadError;
 use super::通信の取り決め;
 use blitz_form_version_json::JSONの書き方;
 

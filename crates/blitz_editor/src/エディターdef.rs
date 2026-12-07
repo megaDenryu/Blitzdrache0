@@ -26,8 +26,8 @@ mod エスケープキーで行うことdef;
 mod エディターの後片付け;
 #[path = "エディターdef/エディター用のアプリのウインドウを作る.rs"]
 mod エディター用のアプリのウインドウを作る;
-#[path = "エディターdef/ネイティブの保存resultdef.rs"]
-mod ネイティブの保存resultdef;
+#[path = "エディターdef/ネイティブの保存result.rs"]
+mod ネイティブの保存result;
 #[path = "エディターdef/パネルの層.rs"]
 mod パネルの層;
 #[path = "エディターdef/パネルを並べる領域の見込み.rs"]
@@ -107,7 +107,7 @@ use self::uiを組むときに借りるものdef::UIを組むときに借りる�
 use self::uiを組んだ結果def::UIを組んだ結果;
 use self::エスケープキーで行うことdef::{エスケープキーで行うこと, エスケープキーを受けたときの状態};
 use self::エディター用のアプリのウインドウを作る::try_エディター用のアプリのウインドウを作る;
-pub(crate) use self::ネイティブの保存resultdef::ネイティブの保存Result;
+pub(crate) use self::ネイティブの保存result::ネイティブの保存Result;
 use self::パネルを並べる領域の見込み::パネルを並べる領域;
 use self::ファイルに揃える表示def::表示を揃える理由;
 use self::世界のファイルの編集が受けた操作の振り分けdef::世界のファイルの編集が受けた操作の振り分け;

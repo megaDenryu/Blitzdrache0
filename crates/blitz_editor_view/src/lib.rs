@@ -52,8 +52,8 @@ mod ゲームビュー欄の前回の状態def;
 mod ショートカットキーdef;
 #[path = "シーンビューが受け取りうる入力def.rs"]
 mod シーンビューが受け取りうる入力def;
-#[path = "シーンビューごとの描画の知らせmapdef.rs"]
-mod シーンビューごとの描画の知らせmapdef;
+#[path = "シーンビューごとの描画の知らせmap.rs"]
+mod シーンビューごとの描画の知らせmap;
 #[path = "シーンビューの中の画素の位置def.rs"]
 mod シーンビューの中の画素の位置def;
 #[path = "シーンビューの右上のボタンの操作def.rs"]
@@ -122,14 +122,14 @@ mod 再生の操作def;
 mod 再生の操作の表示def;
 #[path = "再生の有無def.rs"]
 mod 再生の有無def;
-#[path = "取り込む画像ファイルの読み込みresultdef.rs"]
-mod 取り込む画像ファイルの読み込みresultdef;
+#[path = "取り込む画像ファイルの読み込みresult.rs"]
+mod 取り込む画像ファイルの読み込みresult;
 #[path = "名乗りの行の文言と保存キーdef.rs"]
 mod 名乗りの行の文言と保存キーdef;
 #[path = "図の上の距離def.rs"]
 mod 図の上の距離def;
-#[path = "図の上の距離の生成errordef.rs"]
-mod 図の上の距離の生成errordef;
+#[path = "図の上の距離の生成error.rs"]
+mod 図の上の距離の生成error;
 #[path = "図の視点def.rs"]
 mod 図の視点def;
 #[path = "宛先のファイルの情報def.rs"]
@@ -174,8 +174,8 @@ mod 欄の操作def;
 mod 次の履歴の項目def;
 #[path = "画像を塗る位置def.rs"]
 mod 画像を塗る位置def;
-#[path = "画像を塗る位置の置き換えerrordef.rs"]
-mod 画像を塗る位置の置き換えerrordef;
+#[path = "画像を塗る位置の置き換えerror.rs"]
+mod 画像を塗る位置の置き換えerror;
 #[path = "画像を塗る操作def.rs"]
 mod 画像を塗る操作def;
 #[path = "画面から求めた操作def.rs"]
@@ -293,10 +293,10 @@ pub use 倍精度の幾何def::{倍精度の位置, 倍精度の向き, 倍精�
 pub use 再生の操作def::{再生の操作, 再生の選択肢の位置};
 pub use 再生の操作の表示def::{再生の局面, 再生の操作の表示, 再生の選択肢の名前, 再生の選択肢の説明, 再生の選択肢の項目, 押せない理由の文};
 pub use 再生の有無def::再生の有無;
-pub use 取り込む画像ファイルの読み込みresultdef::取り込む画像ファイルの読み込みResult;
+pub use 取り込む画像ファイルの読み込みresult::取り込む画像ファイルの読み込みResult;
 pub use 名乗りの行の文言と保存キーdef::名乗りの行の文言と保存キー;
 pub use 図の上の距離def::図の上の距離;
-pub use 図の上の距離の生成errordef::図の上の距離の生成Error;
+pub use 図の上の距離の生成error::図の上の距離の生成Error;
 pub use 図の視点def::図の視点;
 pub use 宛先のファイルの情報def::{宛先のファイルの名前, 宛先のファイルの情報};
 pub use 履歴の操作def::履歴の操作;
@@ -321,7 +321,7 @@ pub use 欄の上に重ねたものdef::欄の上に重ねたもの;
 pub use 欄の操作def::欄の操作;
 pub use 次の履歴の項目def::{履歴の操作の名前, 次の履歴の項目};
 pub use 画像を塗る位置def::画像を塗る位置;
-pub use 画像を塗る位置の置き換えerrordef::画像を塗る位置の置き換えError;
+pub use 画像を塗る位置の置き換えerror::画像を塗る位置の置き換えError;
 pub use 画像を塗る操作def::画像を塗る操作;
 pub use 画面から求めた操作def::画面から求めた操作;
 pub use 画面のデザインdef::画面のデザイン;

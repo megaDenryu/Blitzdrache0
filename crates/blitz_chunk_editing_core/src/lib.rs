@@ -16,8 +16,8 @@
 #[path = "押し当ての番号def.rs"]
 mod 押し当ての番号def;
 
-#[path = "ブラシのドラッグの確定errordef.rs"]
-mod ブラシのドラッグの確定errordef;
+#[path = "ブラシのドラッグの確定error.rs"]
+mod ブラシのドラッグの確定error;
 
 #[path = "格子点の番号def.rs"]
 mod 格子点の番号def;

@@ -18,8 +18,8 @@ mod v5;
 mod v6;
 #[path = "scene/v7.rs"]
 mod v7;
-#[path = "scene/シーン内容の読み書きerrordef.rs"]
-mod シーン内容の読み書きerrordef;
+#[path = "scene/シーン内容の読み書きerror.rs"]
+mod シーン内容の読み書きerror;
 #[path = "scene/テクスチャ格納形式のタグ.rs"]
 mod テクスチャ格納形式のタグ;
 #[path = "scene/メッシュ要素のバイト長.rs"]
@@ -33,7 +33,7 @@ pub(crate) mod 要素の書き込み;
 #[path = "scene/要素の読み取り.rs"]
 pub(super) mod 要素の読み取り;
 
-pub use シーン内容の読み書きerrordef::{
+pub use シーン内容の読み書きerror::{
     アニメーションの読み書きError, シーン内容の読み書きError, スキンの読み書きError, メッシュの読み書きError, 描画対象の読み書きError, 材質の読み書きError
 };
 

@@ -6,7 +6,7 @@ use blitz_file::{ファイル名, 拡張子, 絶対ファイルパス};
 use serde_json::Value;
 
 use super::cargoの出力def::Cargoの出力;
-use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
+use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 
 const 成果物の知らせの種類: &str = "compiler-artifact";
 

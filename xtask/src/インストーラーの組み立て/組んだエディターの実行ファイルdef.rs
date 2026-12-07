@@ -3,7 +3,7 @@
 
 use blitz_file::絶対ファイルパス;
 
-use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
+use super::インストーラーの組み立てerror::インストーラーの組み立てError;
 
 pub(super) struct 組んだエディターの実行ファイル(絶対ファイルパス);
 

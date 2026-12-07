@@ -13,24 +13,24 @@ mod 名前を付けて保存する流れ;
 mod 書き終えた保存を当てた結果def;
 #[path = "書き換えのために借りた開いているファイルの管理def/確認対象のファイルの範囲def.rs"]
 mod 確認対象のファイルの範囲def;
-#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの名前を付けて保存errordef.rs"]
-mod 編集中のファイルの名前を付けて保存errordef;
-#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの名前を付けて保存resultdef.rs"]
-mod 編集中のファイルの名前を付けて保存resultdef;
-#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの追加errordef.rs"]
-mod 編集中のファイルの追加errordef;
-#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの追加resultdef.rs"]
-mod 編集中のファイルの追加resultdef;
-#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルへの操作resultdef.rs"]
-mod 編集中のファイルへの操作resultdef;
-#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルへの適用errordef.rs"]
-mod 編集中のファイルへの適用errordef;
+#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの名前を付けて保存error.rs"]
+mod 編集中のファイルの名前を付けて保存error;
+#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの名前を付けて保存result.rs"]
+mod 編集中のファイルの名前を付けて保存result;
+#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの追加error.rs"]
+mod 編集中のファイルの追加error;
+#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの追加result.rs"]
+mod 編集中のファイルの追加result;
+#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルへの操作result.rs"]
+mod 編集中のファイルへの操作result;
+#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルへの適用error.rs"]
+mod 編集中のファイルへの適用error;
 #[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルへ当てた変更def.rs"]
 mod 編集中のファイルへ当てた変更def;
 #[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルを新しく作るか開く流れ.rs"]
 mod 編集中のファイルを新しく作るか開く流れ;
-#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルを閉じたかresultdef.rs"]
-mod 編集中のファイルを閉じたかresultdef;
+#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルを閉じたかresult.rs"]
+mod 編集中のファイルを閉じたかresult;
 
 use std::time::Instant;
 
@@ -46,14 +46,14 @@ use crate::失敗を知らせる文def::失敗を知らせる文;
 
 pub(crate) use 書き終えた保存を当てた結果def::書き終えた保存を当てた結果;
 pub(crate) use 確認対象のファイルの範囲def::確認対象のファイルの範囲;
-pub(crate) use 編集中のファイルの名前を付けて保存errordef::編集中のファイルの名前を付けて保存Error;
-pub(crate) use 編集中のファイルの名前を付けて保存resultdef::編集中のファイルの名前を付けて保存Result;
-pub(crate) use 編集中のファイルの追加errordef::編集中のファイルの追加Error;
-pub(crate) use 編集中のファイルの追加resultdef::編集中のファイルの追加Result;
-pub(crate) use 編集中のファイルへの操作resultdef::編集中のファイルへの操作Result;
-pub(crate) use 編集中のファイルへの適用errordef::編集中のファイルへの適用Error;
+pub(crate) use 編集中のファイルの名前を付けて保存error::編集中のファイルの名前を付けて保存Error;
+pub(crate) use 編集中のファイルの名前を付けて保存result::編集中のファイルの名前を付けて保存Result;
+pub(crate) use 編集中のファイルの追加error::編集中のファイルの追加Error;
+pub(crate) use 編集中のファイルの追加result::編集中のファイルの追加Result;
+pub(crate) use 編集中のファイルへの操作result::編集中のファイルへの操作Result;
+pub(crate) use 編集中のファイルへの適用error::編集中のファイルへの適用Error;
 pub(crate) use 編集中のファイルへ当てた変更def::編集中のファイルへ当てた変更;
-pub(crate) use 編集中のファイルを閉じたかresultdef::編集中のファイルを閉じたかResult;
+pub(crate) use 編集中のファイルを閉じたかresult::編集中のファイルを閉じたかResult;
 
 /// 書き換えのために借りた開いているファイルの管理とは、イベントループの受け手が出来事1つのあいだエディターへ貸す、層3の開いているファイルの管理への可変の参照と、変更の通知を配る Web配信への参照の組のことである。
 pub(crate) struct 書き換えのために借りた開いているファイルの管理<'受け手> {

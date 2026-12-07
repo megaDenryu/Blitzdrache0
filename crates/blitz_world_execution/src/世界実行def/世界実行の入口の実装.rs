@@ -42,7 +42,7 @@ use crate::{
     時間def::{固定刻みの番号, 描画補間の割合},
 };
 use crate::{
-    見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError},
+    見せる欄への書き込みcommand::{見せる欄への書き込みCommand, 見せる欄への書き込みError},
     見せる物def::見せる物List,
 };
 

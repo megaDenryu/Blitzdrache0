@@ -4,7 +4,7 @@
 
 use blitz_collision::shape::{大域の軸平行の直方体, 直方体の軸ごとの半分の長さ};
 
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use crate::contact::衝突の問い合わせの基準原点def::{大域原点に相対な直方体, 衝突の問い合わせの基準原点};
 use crate::剛体のxpbd::{予測の状態, 前の状態};
 use crate::剛体の状態と作用::{剛体の識別子, 運動状態, 配置};

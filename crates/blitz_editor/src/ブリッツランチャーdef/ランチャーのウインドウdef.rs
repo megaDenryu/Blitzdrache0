@@ -1,5 +1,5 @@
 // ランチャーのウインドウ。UIだけを提示するアプリのウインドウと、UIの描画の予定を持つ。描くかを決める規則は `UIの描画の予定` が持ち、ここは出来事と描画の結果を `UIの描画の予定` へ渡し、その答えをイベントループへ伝える。
-use super::ランチャーerrordef::ランチャーError;
+use super::ランチャーerror::ランチャーError;
 use blitz_display::uiの描画の予定def::{UIの描画の予定, 前の描画から空ける間隔, 描画の終わり方, 次の描画の時期Result, 表示の周期};
 use blitz_display::アプリのウインドウdef::{UIだけを描くアプリのウインドウ, UI入力の扱い};
 use blitz_editor_view::ブリッツランチャーの画面def::{ブリッツランチャーの画面, ランチャーCommand};

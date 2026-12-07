@@ -17,8 +17,8 @@ mod シェイプキーの編集先def;
 mod モデルの骨格の編集先def;
 #[path = "モデルの編集ファイル/モデル全体の値def.rs"]
 mod モデル全体の値def;
-#[path = "モデルの編集ファイル/モデル全体の値の生成errordef.rs"]
-mod モデル全体の値の生成errordef;
+#[path = "モデルの編集ファイル/モデル全体の値の生成error.rs"]
+mod モデル全体の値の生成error;
 #[path = "モデルの編集ファイル/モデル全体の値の編集先def.rs"]
 mod モデル全体の値の編集先def;
 #[path = "モデルの編集ファイル/効く鏡像の層listdef.rs"]
@@ -33,14 +33,14 @@ mod 層を動かすコマンドの確認;
 mod 層を鏡像の下へ移す計算;
 #[path = "モデルの編集ファイル/形def.rs"]
 mod 形def;
-#[path = "モデルの編集ファイル/形のコマンドの仮の適用errordef.rs"]
-mod 形のコマンドの仮の適用errordef;
+#[path = "モデルの編集ファイル/形のコマンドの仮の適用error.rs"]
+mod 形のコマンドの仮の適用error;
 #[path = "モデルの編集ファイル/形の書き換えの当て先def.rs"]
 mod 形の書き換えの当て先def;
 #[path = "モデルの編集ファイル/形の編集先def.rs"]
 mod 形の編集先def;
-#[path = "モデルの編集ファイル/形をまたぐ不変条件の確認errordef.rs"]
-mod 形をまたぐ不変条件の確認errordef;
+#[path = "モデルの編集ファイル/形をまたぐ不変条件の確認error.rs"]
+mod 形をまたぐ不変条件の確認error;
 #[path = "モデルの編集ファイル/手動編集の層の編集先def.rs"]
 mod 手動編集の層の編集先def;
 #[path = "モデルの編集ファイル/操作の層の編集に使う参照def.rs"]
@@ -58,13 +58,13 @@ pub use 一番上まで仮に当てる事前計算def::一番上まで仮に当�
 pub use 仮に当てた層の結果と一番上の結果def::仮に当てた層の結果と一番上の結果;
 
 pub use モデル全体の値def::モデル全体の値;
-pub use モデル全体の値の生成errordef::モデル全体の値の生成Error;
+pub use モデル全体の値の生成error::モデル全体の値の生成Error;
 pub use モデル全体の値の編集先def::モデル全体の値の編集先;
 pub use 形def::形;
-pub use 形のコマンドの仮の適用errordef::形のコマンドの仮の適用Error;
+pub use 形のコマンドの仮の適用error::形のコマンドの仮の適用Error;
 pub use 形の書き換えの当て先def::形の書き換えの当て先;
 pub use 形の編集先def::形の編集先;
-pub use 形をまたぐ不変条件の確認errordef::形をまたぐ不変条件の確認Error;
+pub use 形をまたぐ不変条件の確認error::形をまたぐ不変条件の確認Error;
 
 pub use シェイプキーの強さを変える事前計算def::シェイプキーの強さを変える事前計算;
 pub use シェイプキーの編集先def::シェイプキーの編集先;

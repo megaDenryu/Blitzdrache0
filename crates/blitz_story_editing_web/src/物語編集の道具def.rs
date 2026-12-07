@@ -9,7 +9,7 @@ use blitz_editor_web_core::{道具の種類の名前, 道具の通信の変換};
 use blitz_story_editing_core::{物語帳, 物語帳Command};
 
 use crate::物語帳のコマンドの素データdef::物語帳のコマンドの素データ;
-use crate::物語帳のコマンドの素データの変換errordef::物語帳のコマンドの素データの変換Error;
+use crate::物語帳のコマンドの素データの変換error::物語帳のコマンドの素データの変換Error;
 use crate::物語帳の表示用の素データdef::物語帳の表示用の素データ;
 
 /// 物語編集の道具の種類の名前。ブラウザのページの登録は、生成した型の定数でこの名前を使う。xtask が持つ同じ値との一致は `cargo xtask conform` が確かめる。

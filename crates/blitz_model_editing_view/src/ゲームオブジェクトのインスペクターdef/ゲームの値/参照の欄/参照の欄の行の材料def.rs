@@ -15,7 +15,7 @@ use super::super::ゲームの値の材料の元def::ゲームの値の材料の
 use super::保存してある参照の鍵def::保存してある参照の鍵;
 use super::参照の候補def::参照の候補;
 use super::参照の候補listdef::参照の候補List;
-use super::参照の候補mapdef::参照の候補Map;
+use super::参照の候補map::参照の候補Map;
 use super::参照の欄の今の名前def::参照の欄の今の名前;
 use super::残っている旧名の参照def::残っている旧名の参照;
 use crate::ゲームの物の型の見せ方::型の表示;

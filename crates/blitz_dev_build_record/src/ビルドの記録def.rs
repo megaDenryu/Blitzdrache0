@@ -9,8 +9,8 @@ mod 表記の読み取り;
 
 use std::fmt;
 
-use super::ビルドの記録との一致の確認errordef::ビルドの記録との一致の確認Error;
-use super::ビルドの記録の生成errordef::ビルドの記録の生成Error;
+use super::ビルドの記録との一致の確認error::ビルドの記録との一致の確認Error;
+use super::ビルドの記録の生成error::ビルドの記録の生成Error;
 use super::ファイルの記載def::ファイルの記載;
 use super::記録されるファイルの役割def::記録されるファイルの役割Kind;
 

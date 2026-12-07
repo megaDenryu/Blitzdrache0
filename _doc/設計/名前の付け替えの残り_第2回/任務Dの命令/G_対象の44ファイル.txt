@@ -1,5 +1,5 @@
 crates/blitz_chunk_editing_core/src/テストツール/法則/縁の上の材質のブラシと急勾配のベイク.rs
-crates/blitz_chunk_editing_core/src/ブラシのドラッグの確定errordef.rs
+crates/blitz_chunk_editing_core/src/ブラシのドラッグの確定error.rs
 crates/blitz_chunk_editing_core/src/ブラシの半径def.rs
 crates/blitz_chunk_editing_core/src/ブラシの半径を変える向きdef.rs
 crates/blitz_chunk_editing_core/src/ブラシの減衰def.rs
@@ -16,13 +16,13 @@ crates/blitz_chunk_editing_view/src/ブラシの設定def.rs
 crates/blitz_chunk_editing_view/src/ブラシの設定def/ブラシの設定の変更の定義.rs
 crates/blitz_chunk_editing_view/src/材質のブラシの設定def.rs
 crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ストロークdef.rs
-crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ストロークのコマンドの変換errordef.rs
+crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ストロークのコマンドの変換error.rs
 crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ストロークの仮の形def.rs
 crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ストロークをファイルへ当てる.rs
 crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ブラシの光線の範囲kinddef.rs
 crates/blitz_editor/src/エディターdef/道具の層/ウェイトを塗る道具def/ブラシの輪の控えdef.rs
 crates/blitz_editor/src/エディターdef/道具の層/テクスチャを塗る道具def/ストロークdef.rs
-crates/blitz_editor/src/エディターdef/道具の層/テクスチャを塗る道具def/ストロークの確定resultdef.rs
+crates/blitz_editor/src/エディターdef/道具の層/テクスチャを塗る道具def/ストロークの確定result.rs
 crates/blitz_editor/src/エディターdef/道具の層/ブラシの道具def.rs
 crates/blitz_editor/src/シーンビュー4つのgpu時間の計測def/gpu時間の標本listdef.rs
 crates/blitz_editor/src/シーンビュー4つのgpu時間の計測def/場面の集計def.rs

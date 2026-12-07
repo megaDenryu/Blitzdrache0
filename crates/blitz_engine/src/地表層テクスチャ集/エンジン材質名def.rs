@@ -4,7 +4,7 @@
 //! 裸の`String`で運ばないのは、材質名・ファイル名・表示名が同じ型になり、取り違えても型が通るためである。
 //! 生の文字列へ戻るのはファイル名の組み立てと直列化の境界だけであり、その口を`文字列`に限る。
 
-use super::エンジン材質名の生成errordef::エンジン材質名の生成Error;
+use super::エンジン材質名の生成error::エンジン材質名の生成Error;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[repr(transparent)]

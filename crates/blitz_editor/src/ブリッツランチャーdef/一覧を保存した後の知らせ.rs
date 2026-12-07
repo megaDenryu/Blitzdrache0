@@ -1,5 +1,5 @@
 // 一覧を変えて保存した結果から、知らせの行の文を作る工程。
-use super::ランチャーの操作errordef::ランチャーの操作Error;
+use super::ランチャーの操作error::ランチャーの操作Error;
 use crate::ブリッツランチャーのプロジェクトの一覧def::一覧のwriteError;
 use blitz_editor_core::書き戻した結果;
 use blitz_editor_view::ブリッツランチャーの画面def::ランチャーの表示文;

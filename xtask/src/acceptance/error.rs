@@ -10,21 +10,21 @@
 //! 型で固定したシーンや枚数や書き出し先を上書き・重複できてしまうため、起動の組み立ての時点で落とす。
 
 mod display;
-#[path = "error/判定errordef.rs"]
-mod 判定errordef;
-#[path = "error/割合の計算errordef.rs"]
-mod 割合の計算errordef;
-#[path = "error/報告の読み取りerrordef.rs"]
-mod 報告の読み取りerrordef;
-#[path = "error/読み戻しerrordef.rs"]
-mod 読み戻しerrordef;
+#[path = "error/判定error.rs"]
+mod 判定error;
+#[path = "error/割合の計算error.rs"]
+mod 割合の計算error;
+#[path = "error/報告の読み取りerror.rs"]
+mod 報告の読み取りerror;
+#[path = "error/読み戻しerror.rs"]
+mod 読み戻しerror;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
-pub use 判定errordef::{判定Error, 判定ErrorKind};
-pub use 割合の計算errordef::割合の計算Error;
-pub use 報告の読み取りerrordef::報告の読み取りError;
-pub use 読み戻しerrordef::読み戻しError;
+pub use 判定error::{判定Error, 判定ErrorKind};
+pub use 割合の計算error::割合の計算Error;
+pub use 報告の読み取りerror::報告の読み取りError;
+pub use 読み戻しerror::読み戻しError;
 
 use super::検収の実行名def::検収の実行名;
 use crate::生のpng::目視用の絵への変換Error;

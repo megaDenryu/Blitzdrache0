@@ -4,8 +4,8 @@
 mod uvの下地の画素;
 #[path = "uvのパネルの下地のテクスチャdef/登録済みの下地def.rs"]
 mod 登録済みの下地def;
-#[path = "uvのパネルの下地のテクスチャdef/違う区画を下地へ送るresultdef.rs"]
-mod 違う区画を下地へ送るresultdef;
+#[path = "uvのパネルの下地のテクスチャdef/違う区画を下地へ送るresult.rs"]
+mod 違う区画を下地へ送るresult;
 
 use super::ファイルを映すパネルの持ち主の集まり;
 use super::ファイルを映すパネルの持ち主の集まりdef::UVの下地の参照先;
@@ -16,7 +16,7 @@ use blitz_model_editing_view::{ファイル付きの仮に塗った画像, モ�
 use sengen_egui::{差し替えられるテクスチャ, 画素の並び};
 use uvの下地の画素::to画素の配列;
 use 登録済みの下地def::登録済みの下地;
-use 違う区画を下地へ送るresultdef::違う区画を下地へ送るResult;
+use 違う区画を下地へ送るresult::違う区画を下地へ送るResult;
 
 /// UVのパネルの下地のテクスチャとは、選んだ画像に合わせて登録済みの下地を保持し、画像が消えたら手放す持ち主のことである。
 #[derive(Default)]

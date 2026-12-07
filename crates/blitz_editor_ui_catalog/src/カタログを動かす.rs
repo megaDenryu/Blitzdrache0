@@ -2,7 +2,7 @@
 // 待機型のイベントループは、描画を続ける理由(UIの描画の予定が答える)が無いあいだ眠る。
 use winit::event_loop::{ControlFlow, EventLoop};
 
-use crate::カタログerrordef::カタログError;
+use crate::カタログerror::カタログError;
 use crate::カタログの受け手def::カタログの受け手;
 use crate::起動の指定def::起動の指定;
 

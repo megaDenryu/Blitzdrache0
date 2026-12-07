@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use blitz_design::M不変Data;
 
-use super::番号ごとの値mapdef::番号ごとの値Map;
+use super::番号ごとの値map::番号ごとの値Map;
 use super::{辺に隣り合う面, 頂点を角に持つ面};
 use crate::位相つきのメッシュの形::メッシュの辺List;
 use crate::{位相つきのメッシュ, 辺の番号, 頂点の番号};

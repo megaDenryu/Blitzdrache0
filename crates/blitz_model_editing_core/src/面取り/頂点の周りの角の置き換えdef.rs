@@ -5,7 +5,7 @@ use blitz_design::M不変Data;
 
 use super::面の中の角の置き換えdef::面の中の角の置き換え;
 use super::面取りする辺setdef::面取りする辺Set;
-use super::面取りの弧mapdef::面取りの弧Map;
+use super::面取りの弧map::面取りの弧Map;
 use super::面取りの後の角def::面取りの後の角;
 use super::頂点の周りの面の輪def::頂点の周りの面の輪;
 use crate::{空でない番号List, 面の番号, 頂点の番号};

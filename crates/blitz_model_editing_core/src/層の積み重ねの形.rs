@@ -9,8 +9,8 @@ mod 層の名前def;
 mod 層の有効無効def;
 #[path = "層の積み重ねの形/層の積み重ねdef.rs"]
 mod 層の積み重ねdef;
-#[path = "層の積み重ねの形/層の積み重ねの生成errordef.rs"]
-mod 層の積み重ねの生成errordef;
+#[path = "層の積み重ねの形/層の積み重ねの生成error.rs"]
+mod 層の積み重ねの生成error;
 #[path = "層の積み重ねの形/操作の層def.rs"]
 mod 操作の層def;
 #[path = "層の積み重ねの形/操作の層の添字def.rs"]
@@ -19,6 +19,6 @@ mod 操作の層の添字def;
 pub use 層の名前def::層の名前;
 pub use 層の有効無効def::層の有効無効;
 pub use 層の積み重ねdef::層の積み重ね;
-pub use 層の積み重ねの生成errordef::層の積み重ねの生成Error;
+pub use 層の積み重ねの生成error::層の積み重ねの生成Error;
 pub use 操作の層def::操作の層;
 pub use 操作の層の添字def::操作の層の添字;

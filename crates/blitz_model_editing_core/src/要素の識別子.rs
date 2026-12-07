@@ -17,8 +17,8 @@ mod 要素の生成操作def;
 mod 識別子のハッシュ器def;
 #[path = "要素の識別子/辺の両端def.rs"]
 mod 辺の両端def;
-#[path = "要素の識別子/辺の両端の生成errordef.rs"]
-mod 辺の両端の生成errordef;
+#[path = "要素の識別子/辺の両端の生成error.rs"]
+mod 辺の両端の生成error;
 #[path = "要素の識別子/面の役def.rs"]
 mod 面の役def;
 #[path = "要素の識別子/面の由来def.rs"]
@@ -41,7 +41,7 @@ pub use 箱の中の操作の番号def::箱の中の操作の番号;
 pub use 要素の生成操作def::要素の生成操作;
 pub(crate) use 識別子のハッシュ器def::{識別子のSet, 識別子のハッシュ器, 識別子を鍵にするMap};
 pub use 辺の両端def::辺の両端;
-pub use 辺の両端の生成errordef::辺の両端の生成Error;
+pub use 辺の両端の生成error::辺の両端の生成Error;
 pub use 面の役def::面の役;
 pub use 面の由来def::面の由来;
 pub use 面の角の識別子def::面の角の識別子;

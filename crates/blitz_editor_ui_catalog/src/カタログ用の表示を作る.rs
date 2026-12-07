@@ -6,7 +6,7 @@ use blitz_editor_view::画面のデザイン;
 use winit::{event_loop::ActiveEventLoop, window::Window};
 
 use crate::ウインドウに求める大きさdef::ウインドウに求める大きさ;
-use crate::カタログerrordef::カタログError;
+use crate::カタログerror::カタログError;
 
 pub(crate) fn try_表示を作る(
     イベントループ: &ActiveEventLoop, 最初のデザイン: 画面のデザイン, 求める大きさ: ウインドウに求める大きさ

@@ -15,7 +15,7 @@ use winit::event_loop::ActiveEventLoop;
 
 use self::受け手の描き方def::受け手の描き方;
 use self::受け手の段階def::受け手の段階;
-use crate::カタログerrordef::カタログError;
+use crate::カタログerror::カタログError;
 use crate::カタログのウインドウdef::カタログのウインドウ;
 use crate::カタログの書き出しdef::{カタログの書き出しError, 描画の後の動き};
 use crate::カタログの状態def::カタログの状態;

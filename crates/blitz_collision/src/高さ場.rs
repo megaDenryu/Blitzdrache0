@@ -58,8 +58,8 @@ mod 端の正準値tests;
 mod 線分が地表に最初に当たる点def;
 #[path = "高さ場/線分と高さ場の当たりの結果def.rs"]
 mod 線分と高さ場の当たりの結果def;
-#[path = "高さ場/線分の問い合わせerrordef.rs"]
-mod 線分の問い合わせerrordef;
+#[path = "高さ場/線分の問い合わせerror.rs"]
+mod 線分の問い合わせerror;
 #[path = "高さ場/線分の走査が調べた範囲def.rs"]
 mod 線分の走査が調べた範囲def;
 #[path = "高さ場/軸ごとの升目の横断def.rs"]
@@ -70,8 +70,8 @@ mod 長さの上限;
 mod 高さ場の中の変位def;
 #[path = "高さ場/高さ場の中の変位の求解.rs"]
 mod 高さ場の中の変位の求解;
-#[path = "高さ場/高さ場の位置の生成errordef.rs"]
-mod 高さ場の位置の生成errordef;
+#[path = "高さ場/高さ場の位置の生成error.rs"]
+mod 高さ場の位置の生成error;
 #[path = "高さ場/高さ場の格子原点からの位置def.rs"]
 mod 高さ場の格子原点からの位置def;
 #[path = "高さ場/高さ場の格子原点からの位置の求解.rs"]
@@ -99,10 +99,10 @@ pub use 升目の隅def::升目の隅;
 pub use 地表の単位向きdef::地表の単位向き;
 pub use 線分が地表に最初に当たる点def::{地表への最初の当たり, 線分が地表に最初に当たる点};
 pub use 線分と高さ場の当たりの結果def::線分と高さ場の当たりの結果;
-pub use 線分の問い合わせerrordef::線分の問い合わせError;
+pub use 線分の問い合わせerror::線分の問い合わせError;
 pub use 線分の走査が調べた範囲def::線分の走査が調べた範囲;
 pub use 長さの上限::高さ場の問い合わせが受け付ける長さの絶対値の上限メートル;
 pub use 高さ場の中の変位def::高さ場の中の変位;
-pub use 高さ場の位置の生成errordef::高さ場の位置の生成Error;
+pub use 高さ場の位置の生成error::高さ場の位置の生成Error;
 pub use 高さ場の格子原点からの位置def::高さ場の格子原点からの位置;
 pub use 高さ場の線分の問い合わせdef::高さ場の線分の問い合わせ;

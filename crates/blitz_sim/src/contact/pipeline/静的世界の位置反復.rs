@@ -6,7 +6,7 @@
 //! 参照: `_doc/設計/剛体の状態と接触.md`「判断12」「判断13」。
 
 use super::仮の乗数::calc仮の乗数の集まり;
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::接触の解法ソルバーdef::接触の解法ソルバー;
 use super::細分の予測::細分の動的剛体;
 use super::静的世界の行::{法線だけを同時に解く, 法線と接線の連立方程式を組む};

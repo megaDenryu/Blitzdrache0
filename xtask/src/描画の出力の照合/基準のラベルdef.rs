@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use super::照合errordef::描画の出力の照合Error;
+use super::照合error::描画の出力の照合Error;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 基準のラベル(String);

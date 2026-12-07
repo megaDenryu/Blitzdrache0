@@ -4,34 +4,34 @@
 //! 書き換えを適用すると、逆の書き換えが得られる。取り消しは逆の書き換えを適用するだけであり、コマンドの種類を知らない。「箱へ操作を足す」コマンドの確認では、箱の操作の書き換え(末尾への差し込み・最後の操作の削除・最後の操作の置き換え)を作る。
 //! 参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md` の判断A4・A6、`_doc/設計/モデル編集の道具の骨格とスキンウェイト/任務1aの設計.md` の判断9、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md` の契約2。
 
-#[path = "モデルのコマンド/uvのコマンドの確認errordef.rs"]
-mod uvのコマンドの確認errordef;
-#[path = "モデルのコマンド/シェイプキーのコマンドの確認errordef.rs"]
-mod シェイプキーのコマンドの確認errordef;
-#[path = "モデルのコマンド/スキンウェイトのコマンドの確認errordef.rs"]
-mod スキンウェイトのコマンドの確認errordef;
-#[path = "モデルのコマンド/モデルのuvcommanddef.rs"]
-mod モデルのuvcommanddef;
-#[path = "モデルのコマンド/モデルのシェイプキーcommanddef.rs"]
-mod モデルのシェイプキーcommanddef;
-#[path = "モデルのコマンド/モデルのスキンウェイトcommanddef.rs"]
-mod モデルのスキンウェイトcommanddef;
-#[path = "モデルのコマンド/モデルの材質commanddef.rs"]
-mod モデルの材質commanddef;
-#[path = "モデルのコマンド/モデルの材質のコマンドの確認errordef.rs"]
-mod モデルの材質のコマンドの確認errordef;
-#[path = "モデルのコマンド/モデルの材質の層commanddef.rs"]
-mod モデルの材質の層commanddef;
-#[path = "モデルのコマンド/モデルの画像commanddef.rs"]
-mod モデルの画像commanddef;
-#[path = "モデルのコマンド/モデルの画像のコマンドの確認errordef.rs"]
-mod モデルの画像のコマンドの確認errordef;
-#[path = "モデルのコマンド/モデルの骨格のコマンドの確認errordef.rs"]
-mod モデルの骨格のコマンドの確認errordef;
-#[path = "モデルのコマンド/モデル全体の値commanddef.rs"]
-mod モデル全体の値commanddef;
-#[path = "モデルのコマンド/モデル全体の値のコマンドの確認errordef.rs"]
-mod モデル全体の値のコマンドの確認errordef;
+#[path = "モデルのコマンド/uvのコマンドの確認error.rs"]
+mod uvのコマンドの確認error;
+#[path = "モデルのコマンド/シェイプキーのコマンドの確認error.rs"]
+mod シェイプキーのコマンドの確認error;
+#[path = "モデルのコマンド/スキンウェイトのコマンドの確認error.rs"]
+mod スキンウェイトのコマンドの確認error;
+#[path = "モデルのコマンド/モデルのuvcommand.rs"]
+mod モデルのuvcommand;
+#[path = "モデルのコマンド/モデルのシェイプキーcommand.rs"]
+mod モデルのシェイプキーcommand;
+#[path = "モデルのコマンド/モデルのスキンウェイトcommand.rs"]
+mod モデルのスキンウェイトcommand;
+#[path = "モデルのコマンド/モデルの材質command.rs"]
+mod モデルの材質command;
+#[path = "モデルのコマンド/モデルの材質のコマンドの確認error.rs"]
+mod モデルの材質のコマンドの確認error;
+#[path = "モデルのコマンド/モデルの材質の層command.rs"]
+mod モデルの材質の層command;
+#[path = "モデルのコマンド/モデルの画像command.rs"]
+mod モデルの画像command;
+#[path = "モデルのコマンド/モデルの画像のコマンドの確認error.rs"]
+mod モデルの画像のコマンドの確認error;
+#[path = "モデルのコマンド/モデルの骨格のコマンドの確認error.rs"]
+mod モデルの骨格のコマンドの確認error;
+#[path = "モデルのコマンド/モデル全体の値command.rs"]
+mod モデル全体の値command;
+#[path = "モデルのコマンド/モデル全体の値のコマンドの確認error.rs"]
+mod モデル全体の値のコマンドの確認error;
 #[path = "モデルのコマンド/モデル全体の値の書き換えdef.rs"]
 mod モデル全体の値の書き換えdef;
 #[path = "モデルのコマンド/モデル全体の値の置き換えdef.rs"]
@@ -46,46 +46,46 @@ mod 像の側の失われる値の要約def;
 mod 層ごとの像の側の失われる値def;
 #[path = "モデルのコマンド/層の積み重ねのコマンドの確認.rs"]
 mod 層の積み重ねのコマンドの確認;
-#[path = "モデルのコマンド/形commanddef.rs"]
-mod 形commanddef;
-#[path = "モデルのコマンド/形のコマンドの確認errordef.rs"]
-mod 形のコマンドの確認errordef;
+#[path = "モデルのコマンド/形command.rs"]
+mod 形command;
+#[path = "モデルのコマンド/形のコマンドの確認error.rs"]
+mod 形のコマンドの確認error;
 #[path = "モデルのコマンド/形の書き換えdef.rs"]
 mod 形の書き換えdef;
 #[path = "モデルのコマンド/骨を消すコマンドのスキンの層の置き換え.rs"]
 mod 骨を消すコマンドのスキンの層の置き換え;
 
-#[path = "モデルのコマンド/材質の層のコマンドの確認errordef.rs"]
-mod 材質の層のコマンドの確認errordef;
+#[path = "モデルのコマンド/材質の層のコマンドの確認error.rs"]
+mod 材質の層のコマンドの確認error;
 #[path = "モデルのコマンド/積み重ねの書き換えdef.rs"]
 mod 積み重ねの書き換えdef;
 #[path = "モデルのコマンド/箱の操作の書き換えdef.rs"]
 mod 箱の操作の書き換えdef;
 
-pub use モデルのuvcommanddef::モデルのUVCommand;
-pub use モデルのシェイプキーcommanddef::モデルのシェイプキーCommand;
-pub use モデルのスキンウェイトcommanddef::モデルのスキンウェイトCommand;
-pub use モデルの材質commanddef::モデルの材質Command;
-pub use モデルの材質の層commanddef::モデルの材質の層Command;
-pub use モデルの画像commanddef::モデルの画像Command;
-pub use モデル全体の値commanddef::モデル全体の値Command;
-pub use モデル全体の値のコマンドの確認errordef::モデル全体の値のコマンドの確認Error;
+pub use モデルのuvcommand::モデルのUVCommand;
+pub use モデルのシェイプキーcommand::モデルのシェイプキーCommand;
+pub use モデルのスキンウェイトcommand::モデルのスキンウェイトCommand;
+pub use モデルの材質command::モデルの材質Command;
+pub use モデルの材質の層command::モデルの材質の層Command;
+pub use モデルの画像command::モデルの画像Command;
+pub use モデル全体の値command::モデル全体の値Command;
+pub use モデル全体の値のコマンドの確認error::モデル全体の値のコマンドの確認Error;
 pub use モデル全体の値の書き換えdef::モデル全体の値の書き換え;
 pub(crate) use モデル全体の値の置き換えdef::モデル全体の値の置き換え;
 pub use 像の側の値が失われうる層kinddef::像の側の値が失われうる層Kind;
 pub use 像の側の失われる値の扱いkinddef::像の側の失われる値の扱いKind;
 pub use 像の側の失われる値の要約def::像の側の失われる値の要約;
 pub use 層ごとの像の側の失われる値def::層ごとの像の側の失われる値;
-pub use 形commanddef::形Command;
-pub use 形のコマンドの確認errordef::形のコマンドの確認Error;
+pub use 形command::形Command;
+pub use 形のコマンドの確認error::形のコマンドの確認Error;
 pub use 形の書き換えdef::形の書き換え;
 pub use 積み重ねの書き換えdef::積み重ねの書き換え;
 pub(crate) use 箱の操作の書き換えdef::箱の操作の書き換え;
 
-pub use uvのコマンドの確認errordef::UVのコマンドの確認Error;
-pub use シェイプキーのコマンドの確認errordef::シェイプキーのコマンドの確認Error;
-pub use スキンウェイトのコマンドの確認errordef::スキンウェイトのコマンドの確認Error;
-pub use モデルの材質のコマンドの確認errordef::モデルの材質のコマンドの確認Error;
-pub use モデルの画像のコマンドの確認errordef::モデルの画像のコマンドの確認Error;
-pub use モデルの骨格のコマンドの確認errordef::モデルの骨格のコマンドの確認Error;
-pub use 材質の層のコマンドの確認errordef::材質の層のコマンドの確認Error;
+pub use uvのコマンドの確認error::UVのコマンドの確認Error;
+pub use シェイプキーのコマンドの確認error::シェイプキーのコマンドの確認Error;
+pub use スキンウェイトのコマンドの確認error::スキンウェイトのコマンドの確認Error;
+pub use モデルの材質のコマンドの確認error::モデルの材質のコマンドの確認Error;
+pub use モデルの画像のコマンドの確認error::モデルの画像のコマンドの確認Error;
+pub use モデルの骨格のコマンドの確認error::モデルの骨格のコマンドの確認Error;
+pub use 材質の層のコマンドの確認error::材質の層のコマンドの確認Error;

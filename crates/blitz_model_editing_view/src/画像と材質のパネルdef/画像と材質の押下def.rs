@@ -7,8 +7,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{モデルの材質Command, モデルの画像Command, モデル全体の値Command, 材質, 材質の名前, 材質の識別子, 画像, 画像の名前, 画像の識別子};
 
 use super::画像と材質の下書きdef::画像と材質の下書き;
-use super::画像と材質の押下resultdef::画像と材質の押下Result;
-use super::画像と材質の欄の確定errordef::画像と材質の欄の確定Error;
+use super::画像と材質の押下result::画像と材質の押下Result;
+use super::画像と材質の欄の確定error::画像と材質の欄の確定Error;
 use crate::映しているプレハブdef::映しているプレハブ;
 
 /// 画像と材質の押下とは、画像と材質のパネルのボタンのうち、どれを押したかのことである。

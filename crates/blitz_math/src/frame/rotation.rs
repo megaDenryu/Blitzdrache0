@@ -6,7 +6,7 @@ use std::marker::PhantomData;
 use glam::Quat;
 
 use super::space::空間;
-pub(super) use super::クォータニオンの生成errordef::クォータニオンの生成Error;
+pub(super) use super::クォータニオンの生成error::クォータニオンの生成Error;
 
 /// 読み戻した回転の長さが1から離れてよい幅。焼いたf32の丸めを受け入れ、明らかに壊れた値だけを拒む。`方向`の許容差と同じ考え方で置く。
 const 単位長の許容差: f32 = 1.0e-3;

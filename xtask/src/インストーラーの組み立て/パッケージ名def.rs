@@ -7,7 +7,7 @@
 use std::borrow::Cow;
 use std::ffi::OsStr;
 
-use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
+use super::インストーラーの組み立てerror::インストーラーの組み立てError;
 
 /// パッケージ名とは、英数字と `-` と `_` だけから成り、数字で始まらない、空でない名前のことである(Cargo が受ける名前の形)。
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]

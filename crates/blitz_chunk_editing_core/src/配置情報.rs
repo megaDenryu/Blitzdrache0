@@ -30,12 +30,12 @@ mod 選んでいる配置情報のマクロ;
 mod 配置情報def;
 #[path = "配置情報/配置情報のtransformdef.rs"]
 mod 配置情報のtransformdef;
-#[path = "配置情報/配置情報のコマンドの生成errordef.rs"]
-mod 配置情報のコマンドの生成errordef;
+#[path = "配置情報/配置情報のコマンドの生成error.rs"]
+mod 配置情報のコマンドの生成error;
 #[path = "配置情報/配置情報の一覧の行のマクロ.rs"]
 mod 配置情報の一覧の行のマクロ;
-#[path = "配置情報/配置情報の値の生成errordef.rs"]
-mod 配置情報の値の生成errordef;
+#[path = "配置情報/配置情報の値の生成error.rs"]
+mod 配置情報の値の生成error;
 #[path = "配置情報/配置情報の回転def.rs"]
 mod 配置情報の回転def;
 #[path = "配置情報/配置情報の大きさdef.rs"]
@@ -44,8 +44,8 @@ mod 配置情報の大きさdef;
 mod 配置情報の既定の欄def;
 #[path = "配置情報/配置情報の欄のマクロ.rs"]
 mod 配置情報の欄のマクロ;
-#[path = "配置情報/配置情報の欄の適用errordef.rs"]
-mod 配置情報の欄の適用errordef;
+#[path = "配置情報/配置情報の欄の適用error.rs"]
+mod 配置情報の欄の適用error;
 #[path = "配置情報/配置情報の種類の一覧のマクロ.rs"]
 mod 配置情報の種類の一覧のマクロ;
 #[path = "配置情報/配置情報の種類の表示名def.rs"]
@@ -65,12 +65,12 @@ pub use 縦の軸まわりの回転def::縦の軸まわりの回転;
 pub use 軸ごとの大きさdef::軸ごとの大きさ;
 pub use 配置情報def::配置情報;
 pub use 配置情報のtransformdef::配置情報のTransform;
-pub use 配置情報のコマンドの生成errordef::配置情報のコマンドの生成Error;
-pub use 配置情報の値の生成errordef::配置情報の値の生成Error;
+pub use 配置情報のコマンドの生成error::配置情報のコマンドの生成Error;
+pub use 配置情報の値の生成error::配置情報の値の生成Error;
 pub use 配置情報の回転def::配置情報の回転;
 pub use 配置情報の大きさdef::配置情報の大きさ;
 pub use 配置情報の既定の欄def::配置情報の既定の欄;
-pub use 配置情報の欄の適用errordef::配置情報の欄の適用Error;
+pub use 配置情報の欄の適用error::配置情報の欄の適用Error;
 pub use 配置情報の種類の表示名def::配置情報の種類の表示名;
 pub use 配置情報格納先def::配置情報格納先;
 pub use 配置情報格納先の共通手順def::配置情報格納先の共通手順;

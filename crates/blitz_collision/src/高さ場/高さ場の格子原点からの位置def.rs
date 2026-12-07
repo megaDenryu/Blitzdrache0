@@ -12,7 +12,7 @@
 
 use super::長さの上限::高さ場の問い合わせが受け付ける長さの絶対値の上限メートル;
 use super::高さ場の中の変位def::高さ場の中の変位;
-use super::高さ場の位置の生成errordef::高さ場の位置の生成Error;
+use super::高さ場の位置の生成error::高さ場の位置の生成Error;
 
 /// 高さ場の格子原点を基準にした位置。成分の並びは東・天頂・南であり、単位はメートルである。
 #[derive(Debug, Clone, Copy, PartialEq)]

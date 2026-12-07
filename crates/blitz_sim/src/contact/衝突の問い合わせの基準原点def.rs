@@ -35,7 +35,7 @@ pub use 大域原点に相対な直方体def::大域原点に相対な直方体;
 use blitz_collision::shape::{任意姿勢の直方体, 形の局所座標の位置, 直方体の軸ごとの半分の長さ};
 use blitz_math::{クォータニオン, メートル, ローカル, ワールド, 二段の位置, 位置, 大域ワールド位置};
 
-use super::接触拘束の生成errordef::接触拘束の生成Error;
+use super::接触拘束の生成error::接触拘束の生成Error;
 use crate::剛体の状態と作用::{姿勢, 配置};
 use 共有の座標系::try_接触点を基準原点からの変位へ写す;
 

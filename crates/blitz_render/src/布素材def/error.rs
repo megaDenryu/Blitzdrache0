@@ -1,25 +1,25 @@
 //! 布素材の生成が拒む入力。どの前提がどう破れたかを選択肢で言う。粒子と刻み幅の生成が拒む入力はこの列挙が直接持ち、
 //! 長さと添字・彩色・各拘束・目標の更新対応の確認が拒む入力は、確かめる関数ごとの列挙を包む(包む選択肢の文言は中の列挙のまま出る)。
 
-#[path = "error/布の彩色の確認errordef.rs"]
-mod 布の彩色の確認errordef;
-#[path = "error/布の曲げ拘束の確認errordef.rs"]
-mod 布の曲げ拘束の確認errordef;
-#[path = "error/布の目標の更新対応の確認errordef.rs"]
-mod 布の目標の更新対応の確認errordef;
-#[path = "error/布の目標拘束の確認errordef.rs"]
-mod 布の目標拘束の確認errordef;
-#[path = "error/布の距離拘束の確認errordef.rs"]
-mod 布の距離拘束の確認errordef;
-#[path = "error/布の長さと添字の確認errordef.rs"]
-mod 布の長さと添字の確認errordef;
+#[path = "error/布の彩色の確認error.rs"]
+mod 布の彩色の確認error;
+#[path = "error/布の曲げ拘束の確認error.rs"]
+mod 布の曲げ拘束の確認error;
+#[path = "error/布の目標の更新対応の確認error.rs"]
+mod 布の目標の更新対応の確認error;
+#[path = "error/布の目標拘束の確認error.rs"]
+mod 布の目標拘束の確認error;
+#[path = "error/布の距離拘束の確認error.rs"]
+mod 布の距離拘束の確認error;
+#[path = "error/布の長さと添字の確認error.rs"]
+mod 布の長さと添字の確認error;
 
-pub use 布の彩色の確認errordef::布の彩色の確認Error;
-pub use 布の曲げ拘束の確認errordef::布の曲げ拘束の確認Error;
-pub use 布の目標の更新対応の確認errordef::布の目標の更新対応の確認Error;
-pub use 布の目標拘束の確認errordef::布の目標拘束の確認Error;
-pub use 布の距離拘束の確認errordef::布の距離拘束の確認Error;
-pub use 布の長さと添字の確認errordef::布の長さと添字の確認Error;
+pub use 布の彩色の確認error::布の彩色の確認Error;
+pub use 布の曲げ拘束の確認error::布の曲げ拘束の確認Error;
+pub use 布の目標の更新対応の確認error::布の目標の更新対応の確認Error;
+pub use 布の目標拘束の確認error::布の目標拘束の確認Error;
+pub use 布の距離拘束の確認error::布の距離拘束の確認Error;
+pub use 布の長さと添字の確認error::布の長さと添字の確認Error;
 
 use thiserror::Error;
 

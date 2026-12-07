@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::前に出す返事のreaderrordef::前に出す返事のreadError;
+use super::前に出す返事のreaderror::前に出す返事のreadError;
 use super::通信の取り決め;
 use blitz_form_version_json::JSONの書き方;
 

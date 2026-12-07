@@ -6,7 +6,7 @@ use std::ops::{Add, Mul};
 
 use blitz_math::{キログラム平方メートル, ラジアン, 単位の量の生成Error, 逆キログラム平方メートル};
 
-use super::回転のラグランジュ乗数の生成errordef::回転のラグランジュ乗数の生成Error;
+use super::回転のラグランジュ乗数の生成error::回転のラグランジュ乗数の生成Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 #[repr(transparent)]

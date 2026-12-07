@@ -12,7 +12,7 @@ use super::基準のラベルdef::基準のラベル;
 use super::基準の表def::基準Map;
 use super::基準の表のファイルdef::基準の表のファイル;
 use super::検収の入口def::検収の入口;
-use super::照合errordef::描画の出力の照合Error;
+use super::照合error::描画の出力の照合Error;
 use super::照合の集計def::照合の集計;
 #[cfg(test)]
 #[path = "照合係def/基準に無い入口tests.rs"]

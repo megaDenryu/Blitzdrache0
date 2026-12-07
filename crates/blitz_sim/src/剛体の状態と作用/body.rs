@@ -7,7 +7,7 @@ mod 状態の変更;
 
 use super::placement::配置;
 use super::作用の蓄積器::一刻みの作用の蓄積器;
-use super::剛体の操作errordef::剛体の操作Error;
+use super::剛体の操作error::剛体の操作Error;
 use super::剛体の識別子def::剛体の識別子;
 use super::実行状態def::実行状態;
 use super::質量特性def::質量特性;

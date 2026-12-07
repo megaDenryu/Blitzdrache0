@@ -9,7 +9,7 @@
 use super::pipeline_contact_batch::try_接触拘束の二つのバッチを構築する;
 use super::刻みの初めに取り出した作用def::刻みの初めに取り出した作用;
 use super::剛体の接触の工程def::剛体の接触の一刻みの工程;
-use super::接触の工程errordef::接触の工程Error;
+use super::接触の工程error::接触の工程Error;
 use super::細分の予測::{try_calc始点と終点の配置から大域の箱, 細分の動的剛体};
 use super::細分の休止の判定::休止の判定の実施;
 use super::細分の配置::細分の予測の結果;

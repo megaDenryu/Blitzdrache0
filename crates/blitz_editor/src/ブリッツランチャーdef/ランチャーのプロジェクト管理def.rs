@@ -1,11 +1,11 @@
 use super::ランチャーのイベントループの届け先def::ランチャーのイベントループの届け先;
-use super::ランチャーの操作errordef::ランチャーの操作Error;
+use super::ランチャーの操作error::ランチャーの操作Error;
 use super::ランチャーの登録行listdef::ランチャーの登録行List;
 use super::ランチャーの行を開く::{self, ランチャーの行を開くResult};
 use super::ランチャーへの登録::{self, ランチャーへの登録Kind};
 use super::一覧を保存した後の知らせ;
 use super::複製の識別子を振り直す;
-use crate::エディターの連絡先def::エディターへの前に出す頼みの送信errordef::エディターへの前に出す頼みの送信Error;
+use crate::エディターの連絡先def::エディターへの前に出す頼みの送信error::エディターへの前に出す頼みの送信Error;
 use crate::ブリッツランチャーのプロジェクトの一覧def::{ブリッツランチャーのプロジェクトの一覧, 一覧の変更Command};
 use blitz_editor_core::エディターの利用者ごとの設定のパス;
 use blitz_editor_view::ファイルの選び方;

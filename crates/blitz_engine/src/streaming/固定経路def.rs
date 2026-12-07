@@ -4,7 +4,7 @@
 
 use blitz_math::{大域メートル, 大域ワールド位置};
 
-use super::固定経路の生成errordef::固定経路の生成Error;
+use super::固定経路の生成error::固定経路の生成Error;
 
 #[derive(Debug, Clone, Copy)]
 pub struct 固定経路 {

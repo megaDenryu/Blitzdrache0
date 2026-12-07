@@ -6,8 +6,8 @@
 
 #[path = "先頭データと塊の列def/ファイル内の範囲def.rs"]
 mod ファイル内の範囲def;
-#[path = "先頭データと塊の列def/保存単位のreaderrordef.rs"]
-mod 保存単位のreaderrordef;
+#[path = "先頭データと塊の列def/保存単位のreaderror.rs"]
+mod 保存単位のreaderror;
 #[path = "先頭データと塊の列def/保存単位のヘッダーdef.rs"]
 mod 保存単位のヘッダーdef;
 #[path = "先頭データと塊の列def/保存単位の本体def.rs"]
@@ -44,7 +44,7 @@ mod 追記前に取得したファイルの状態def;
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{容れ物のreadError, 容れ物の見出し, 容れ物の読み込み結果, 識別子の付いた塊};
-use 保存単位のreaderrordef::読み込み元の入出力を含む容れ物のreadError;
+use 保存単位のreaderror::読み込み元の入出力を含む容れ物のreadError;
 pub(crate) use 保存単位の範囲とヘッダーdef::保存単位の範囲とヘッダー;
 pub(crate) use 保存単位を1つだけ持つ容れ物def::保存単位を1つだけ持つ容れ物;
 use 容れ物の読み手def::容れ物の読み手;

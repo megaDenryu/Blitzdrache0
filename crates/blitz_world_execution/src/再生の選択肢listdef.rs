@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use crate::再生の選択肢listの生成errordef::再生の選択肢Listの生成Error;
+use crate::再生の選択肢listの生成error::再生の選択肢Listの生成Error;
 use crate::再生の選択肢の項目def::再生の選択肢の項目;
 
 /// 名前が重ならない1つ以上の選択肢の項目。

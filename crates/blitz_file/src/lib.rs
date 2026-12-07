@@ -16,8 +16,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "コピー先の確認errordef.rs"]
-mod コピー先の確認errordef;
+#[path = "コピー先の確認error.rs"]
+mod コピー先の確認error;
 #[cfg(test)]
 #[path = "テストツール.rs"]
 mod テストツール;
@@ -55,8 +55,8 @@ mod 拡張子def;
 mod 斜線で区切った表記の読み取り;
 #[path = "相対ディレクトリパスdef.rs"]
 mod 相対ディレクトリパスdef;
-#[path = "相対パスの計算errordef.rs"]
-mod 相対パスの計算errordef;
+#[path = "相対パスの計算error.rs"]
+mod 相対パスの計算error;
 #[path = "相対ファイルパスdef.rs"]
 mod 相対ファイルパスdef;
 #[path = "相対ファイルパスの雛形def.rs"]
@@ -72,7 +72,7 @@ mod 絶対ファイルパスの雛形def;
 #[path = "親のディレクトリの扱いdef.rs"]
 mod 親のディレクトリの扱いdef;
 
-pub use コピー先の確認errordef::コピー先の確認Error;
+pub use コピー先の確認error::コピー先の確認Error;
 pub use ディレクトリlistdef::ディレクトリList;
 pub use ディレクトリの中の項目def::ディレクトリの中の項目;
 pub use ディレクトリの中身のコピーdef::ディレクトリの中身のコピー;
@@ -86,7 +86,7 @@ pub use 一時ファイル経由の書き込みdef::一時ファイル経由の�
 pub use 名前を作れない理由def::名前の生成Error;
 pub use 拡張子def::拡張子;
 pub use 相対ディレクトリパスdef::相対ディレクトリパス;
-pub use 相対パスの計算errordef::相対パスの計算Error;
+pub use 相対パスの計算error::相対パスの計算Error;
 pub use 相対ファイルパスdef::相対ファイルパス;
 pub use 相対ファイルパスの雛形def::相対ファイルパスの雛形;
 pub use 絶対ディレクトリパスdef::絶対ディレクトリパス;

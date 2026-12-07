@@ -1,13 +1,13 @@
 //! ランチャーに登録したプロジェクトと、利用者ごとの設定への読み書き。
 
-#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧のerrordef.rs"]
-mod 一覧のerrordef;
+#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧のerror.rs"]
+mod 一覧のerror;
 #[path = "ブリッツランチャーのプロジェクトの一覧def/一覧のファイルdef.rs"]
 mod 一覧のファイルdef;
 #[path = "ブリッツランチャーのプロジェクトの一覧def/一覧の保存の形def.rs"]
 mod 一覧の保存の形def;
-#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧の変更commanddef.rs"]
-mod 一覧の変更commanddef;
+#[path = "ブリッツランチャーのプロジェクトの一覧def/一覧の変更command.rs"]
+mod 一覧の変更command;
 #[path = "ブリッツランチャーのプロジェクトの一覧def/最後に開いた時刻def.rs"]
 mod 最後に開いた時刻def;
 #[path = "ブリッツランチャーのプロジェクトの一覧def/登録したプロジェクトdef.rs"]
@@ -16,9 +16,9 @@ mod 登録したプロジェクトdef;
 mod 登録したプロジェクトlistdef;
 
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻した結果};
-pub(crate) use 一覧のerrordef::{一覧のreadError, 一覧のwriteError, 一覧の操作Error};
+pub(crate) use 一覧のerror::{一覧のreadError, 一覧のwriteError, 一覧の操作Error};
 use 一覧のファイルdef::一覧のファイル;
-pub(crate) use 一覧の変更commanddef::一覧の変更Command;
+pub(crate) use 一覧の変更command::一覧の変更Command;
 pub(crate) use 最後に開いた時刻def::最後に開いた時刻;
 pub(crate) use 登録したプロジェクトdef::登録したプロジェクト;
 use 登録したプロジェクトlistdef::登録したプロジェクトList;

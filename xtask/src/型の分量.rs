@@ -61,8 +61,8 @@ pub(crate) mod 実装ブロックの引き当てdef;
 mod 宣言の分量def;
 #[path = "型の分量/引き当ての材料def.rs"]
 pub(crate) mod 引き当ての材料def;
-#[path = "型の分量/所在ごとの計測mapdef.rs"]
-mod 所在ごとの計測mapdef;
+#[path = "型の分量/所在ごとの計測map.rs"]
+mod 所在ごとの計測map;
 #[path = "型の分量/所在に現れた宣言listdef.rs"]
 mod 所在に現れた宣言listdef;
 #[path = "型の分量/本体kinddef.rs"]

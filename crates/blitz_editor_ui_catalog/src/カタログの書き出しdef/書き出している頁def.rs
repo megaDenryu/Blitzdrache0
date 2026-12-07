@@ -7,7 +7,7 @@ use std::collections::VecDeque;
 
 use blitz_editor_view::画面のデザイン;
 
-use super::カタログの書き出しerrordef::カタログの書き出しError;
+use super::カタログの書き出しerror::カタログの書き出しError;
 use super::描いている絵def::描いている絵;
 use super::書き出す絵の名前def::書き出す絵の名前;
 use super::節の頁分けdef::節の頁分け;

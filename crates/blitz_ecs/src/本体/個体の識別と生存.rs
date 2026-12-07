@@ -9,8 +9,8 @@ mod 個体の生存状態def;
 mod 生存台帳def;
 #[path = "個体の識別と生存/生存台帳のスロットdef.rs"]
 mod 生存台帳のスロットdef;
-#[path = "個体の識別と生存/生存台帳の書き換えerrordef.rs"]
-mod 生存台帳の書き換えerrordef;
+#[path = "個体の識別と生存/生存台帳の書き換えerror.rs"]
+mod 生存台帳の書き換えerror;
 
 pub use ゲーム世界の実行時個体iddef::ゲーム世界の実行時個体ID;
 pub use 個体の生存状態def::個体の生存状態;

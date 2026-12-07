@@ -12,8 +12,8 @@
 
 #[path = "ウインドウに求める大きさdef.rs"]
 mod ウインドウに求める大きさdef;
-#[path = "カタログerrordef.rs"]
-mod カタログerrordef;
+#[path = "カタログerror.rs"]
+mod カタログerror;
 #[path = "カタログのウインドウdef.rs"]
 mod カタログのウインドウdef;
 #[path = "カタログの受け手def.rs"]
@@ -47,7 +47,7 @@ mod 起動の指定def;
 
 use std::process::ExitCode;
 
-use crate::カタログerrordef::カタログError;
+use crate::カタログerror::カタログError;
 use crate::起動の指定def::起動の指定;
 
 fn main() -> ExitCode {

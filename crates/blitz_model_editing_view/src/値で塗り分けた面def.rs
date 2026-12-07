@@ -10,7 +10,7 @@
 use blitz_math::大域ワールド位置;
 use blitz_render::重ね描きの頂点;
 
-use crate::値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
+use crate::値で塗り分けた面の作り直しerror::値で塗り分けた面の作り直しError;
 use crate::値で塗り分ける材料def::値で塗り分ける材料;
 use crate::重ね描きの頂点の配分::値で塗り分けた面の頂点の数の上限;
 use crate::面の扇の分け方;

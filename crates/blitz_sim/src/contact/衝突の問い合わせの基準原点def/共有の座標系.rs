@@ -12,7 +12,7 @@ use blitz_collision::shape::形の局所座標の位置;
 use blitz_collision::接触点集合::符号付き貫通量メートル;
 use blitz_math::{try_to単精度の無次元量, メートル, ローカル, ワールド, 位置, 変位, 方向};
 
-use super::super::接触拘束の生成errordef::接触拘束の生成Error;
+use super::super::接触拘束の生成error::接触拘束の生成Error;
 use super::super::符号付き貫通量def::符号付き貫通量;
 
 /// 基準原点からの相対の点を、基準原点からの単精度の変位へ写す。

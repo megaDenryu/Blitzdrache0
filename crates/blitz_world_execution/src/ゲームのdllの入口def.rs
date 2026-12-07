@@ -3,7 +3,7 @@
 use crate::ホストが使う名前::{ゲーム操作の適用の方式, 世界実行の入口, 動く個体の描画先};
 use crate::再生の選択肢listdef::再生の選択肢List;
 use crate::再生の選択肢の名前def::再生の選択肢の名前;
-use crate::再生の選択肢の検索errordef::再生の選択肢の検索Error;
+use crate::再生の選択肢の検索error::再生の選択肢の検索Error;
 
 /// 選択肢と世界実行の構築を公開する、dynで呼べるゲームのDLLの入口。
 pub trait ゲームのDLLの入口 {

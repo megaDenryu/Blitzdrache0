@@ -1,4 +1,4 @@
-use super::ランチャーの操作errordef::ランチャーの操作Error;
+use super::ランチャーの操作error::ランチャーの操作Error;
 use super::ランチャーの登録行def::ランチャーの登録行;
 use crate::ブリッツランチャーのプロジェクトの一覧def::ブリッツランチャーのプロジェクトの一覧;
 use blitz_design::M不変Data;

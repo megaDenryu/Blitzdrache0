@@ -4,7 +4,7 @@
 //! Windows の DLL は公開の項目を65535件までしか持てず、名前の数もアドレスの数もこの上限に近づいていないかを見るために数える。
 
 use super::peのイメージdef::PEのイメージ;
-use super::peの表のparseerrordef::PEの表のparseError;
+use super::peの表のparseerror::PEの表のparseError;
 
 /// 公開表のデータディレクトリの番号。
 const 公開表の番号: u32 = 0;

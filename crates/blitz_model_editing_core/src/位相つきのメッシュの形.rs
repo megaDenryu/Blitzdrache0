@@ -18,8 +18,8 @@ mod メッシュの面listdef;
 mod メッシュの頂点def;
 #[path = "位相つきのメッシュの形/位相つきのメッシュdef.rs"]
 mod 位相つきのメッシュdef;
-#[path = "位相つきのメッシュの形/位相つきのメッシュの生成errordef.rs"]
-mod 位相つきのメッシュの生成errordef;
+#[path = "位相つきのメッシュの形/位相つきのメッシュの生成error.rs"]
+mod 位相つきのメッシュの生成error;
 #[path = "位相つきのメッシュの形/位相つきのメッシュの要素の読み替え.rs"]
 mod 位相つきのメッシュの要素の読み替え;
 #[path = "位相つきのメッシュの形/位相つきのメッシュの選択の読み取り.rs"]
@@ -34,10 +34,10 @@ mod 元の形のメッシュの組み立て器def;
 mod 出力の引き継ぎdef;
 #[path = "位相つきのメッシュの形/割合を付けた番号listdef.rs"]
 mod 割合を付けた番号listdef;
-#[path = "位相つきのメッシュの形/割合を付けた番号listの生成errordef.rs"]
-mod 割合を付けた番号listの生成errordef;
-#[path = "位相つきのメッシュの形/属性mapdef.rs"]
-mod 属性mapdef;
+#[path = "位相つきのメッシュの形/割合を付けた番号listの生成error.rs"]
+mod 割合を付けた番号listの生成error;
+#[path = "位相つきのメッシュの形/属性map.rs"]
+mod 属性map;
 #[path = "位相つきのメッシュの形/属性mapのスキンウェイトとuvの読み取り.rs"]
 mod 属性mapのスキンウェイトとuvの読み取り;
 #[path = "位相つきのメッシュの形/属性mapの面の材質の読み取り.rs"]
@@ -60,8 +60,8 @@ mod 要素の引き継ぎの材質;
 mod 辺の番号def;
 #[path = "位相つきのメッシュの形/選んだ要素の番号def.rs"]
 mod 選んだ要素の番号def;
-#[path = "位相つきのメッシュの形/選んだ面listの変換errordef.rs"]
-mod 選んだ面listの変換errordef;
+#[path = "位相つきのメッシュの形/選んだ面listの変換error.rs"]
+mod 選んだ面listの変換error;
 #[path = "位相つきのメッシュの形/選択の参照def.rs"]
 mod 選択の参照def;
 #[path = "位相つきのメッシュの形/隣接表の読み取り.rs"]
@@ -78,8 +78,8 @@ mod 面の角の番号def;
 mod 面の角の確認;
 #[path = "位相つきのメッシュの形/頂点と面の組み立てdef.rs"]
 mod 頂点と面の組み立てdef;
-#[path = "位相つきのメッシュの形/頂点の位置の計算errordef.rs"]
-mod 頂点の位置の計算errordef;
+#[path = "位相つきのメッシュの形/頂点の位置の計算error.rs"]
+mod 頂点の位置の計算error;
 #[path = "位相つきのメッシュの形/頂点の番号def.rs"]
 mod 頂点の番号def;
 
@@ -90,7 +90,7 @@ use 面の角listdef::面の角List;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
 
 pub(crate) use 位相つきのメッシュの面の法線::try_calc角の位置listの法線;
-pub(crate) use 選んだ面listの変換errordef::選んだ面listの変換Error;
+pub(crate) use 選んだ面listの変換error::選んだ面listの変換Error;
 pub(crate) use 面のつながりdef::面のつながり;
 
 pub use メッシュの要素の番号def::メッシュの要素の番号;
@@ -98,11 +98,11 @@ pub use メッシュの辺def::メッシュの辺;
 pub use メッシュの面def::メッシュの面;
 pub use メッシュの頂点def::メッシュの頂点;
 pub use 位相つきのメッシュdef::位相つきのメッシュ;
-pub use 位相つきのメッシュの生成errordef::位相つきのメッシュの生成Error;
+pub use 位相つきのメッシュの生成error::位相つきのメッシュの生成Error;
 pub use 元の形のメッシュの組み立て器def::元の形のメッシュの組み立て器;
 pub use 割合を付けた番号listdef::割合を付けた番号List;
-pub use 割合を付けた番号listの生成errordef::割合を付けた番号Listの生成Error;
-pub use 属性mapdef::属性Map;
+pub use 割合を付けた番号listの生成error::割合を付けた番号Listの生成Error;
+pub use 属性map::属性Map;
 pub use 操作のメッシュの組み立て器def::操作のメッシュの組み立て器;
 pub use 混ぜる割合def::混ぜる割合;
 pub use 空でない番号listdef::空でない番号List;

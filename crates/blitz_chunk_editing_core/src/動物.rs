@@ -11,8 +11,8 @@ mod 動物のコマンドdef;
 mod 動物の取り消しの材料def;
 #[path = "動物/動物の外接箱def.rs"]
 mod 動物の外接箱def;
-#[path = "動物/動物の確認errordef.rs"]
-mod 動物の確認errordef;
+#[path = "動物/動物の確認error.rs"]
+mod 動物の確認error;
 #[path = "動物/動物の識別子def.rs"]
 mod 動物の識別子def;
 #[path = "動物/動物の配置def.rs"]
@@ -36,7 +36,7 @@ pub use 世界の動物def::世界の動物;
 pub use 動物のコマンドdef::動物Command;
 pub use 動物の取り消しの材料def::動物の取り消しの材料;
 pub use 動物の外接箱def::動物の外接箱;
-pub use 動物の確認errordef::動物の確認Error;
+pub use 動物の確認error::動物の確認Error;
 pub use 動物の識別子def::動物の識別子;
 pub use 動物の配置def::動物の配置;
 pub use 動物の配置情報def::動物の配置情報;

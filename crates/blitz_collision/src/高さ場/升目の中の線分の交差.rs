@@ -10,7 +10,7 @@ use super::升目の中の当たりdef::升目の中の当たり;
 use super::升目の中の比def::升目の中の比;
 use super::升目の四隅の高さdef::升目の四隅の高さ;
 use super::媒介変数の1次式def::媒介変数の1次式;
-use super::線分の問い合わせerrordef::線分の問い合わせError;
+use super::線分の問い合わせerror::線分の問い合わせError;
 
 // 升目の中に居る間の線分を、媒介変数の1次式3本で表したもの。東と南は升目の中の比、天頂はメートルである。
 #[derive(Debug, Clone, Copy)]

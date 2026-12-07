@@ -5,7 +5,7 @@
 use super::マテリアルデータdef::マテリアルデータ;
 use super::材質スロットの識別子::材質スロットID;
 use super::材質スロット割当def::材質スロット割当;
-use super::材質集合の生成errordef::材質集合の生成Error;
+use super::材質集合の生成error::材質集合の生成Error;
 
 /// 単一材質の描画対象は、要素1件でスロット番号0の材質集合として表す。
 const 単一材質のスロット番号: u32 = 0;

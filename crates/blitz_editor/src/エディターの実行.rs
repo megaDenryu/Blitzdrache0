@@ -8,12 +8,12 @@ use winit::event_loop::{ControlFlow, EventLoop};
 
 use crate::イベントループの受け手def::イベントループの受け手;
 use crate::イベントループの受け手def::イベントループの届け先def::イベントループの届け先;
-use crate::イベントループの終わり方resultdef::イベントループの終わり方Result;
+use crate::イベントループの終わり方result::イベントループの終わり方Result;
 use crate::エディターのイベントループへ送る出来事def::エディターのイベントループへ送る出来事;
 use crate::エディターのウィンドウdef::エディターの停止Error;
 use crate::エディターの起動の仕方def::エディターの起動の仕方;
 use crate::エディターの起動エラーdef::エディターの起動Error;
-use crate::プロジェクトの使い始めresultdef::プロジェクトの使い始めResult;
+use crate::プロジェクトの使い始めresult::プロジェクトの使い始めResult;
 use crate::人が編集する起動のプロジェクト;
 use crate::入口ごとの描き終えた値def::入口ごとの描き終えた値;
 use crate::描き終えない起動def::描き終えない起動;

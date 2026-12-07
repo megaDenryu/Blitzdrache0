@@ -2,17 +2,17 @@
 
 #[path = "見せる物def/見せる物listdef.rs"]
 mod 見せる物listdef;
-#[path = "見せる物def/見せる物listの生成errordef.rs"]
-mod 見せる物listの生成errordef;
+#[path = "見せる物def/見せる物listの生成error.rs"]
+mod 見せる物listの生成error;
 #[path = "見せる物def/見せる物の名前def.rs"]
 mod 見せる物の名前def;
-#[path = "見せる物def/見せる物の生成errordef.rs"]
-mod 見せる物の生成errordef;
+#[path = "見せる物def/見せる物の生成error.rs"]
+mod 見せる物の生成error;
 
 pub use 見せる物listdef::見せる物List;
-pub use 見せる物listの生成errordef::見せる物Listの生成Error;
+pub use 見せる物listの生成error::見せる物Listの生成Error;
 pub use 見せる物の名前def::見せる物の名前;
-pub use 見せる物の生成errordef::見せる物の生成Error;
+pub use 見せる物の生成error::見せる物の生成Error;
 
 use std::collections::BTreeSet;
 

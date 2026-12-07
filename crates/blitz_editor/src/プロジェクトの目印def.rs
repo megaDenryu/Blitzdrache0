@@ -4,10 +4,10 @@
 mod プロジェクトの目印のパスの宣言;
 #[path = "プロジェクトの目印def/目印の保存の形def.rs"]
 mod 目印の保存の形def;
-#[path = "プロジェクトの目印def/目印の読み書きerrordef.rs"]
-mod 目印の読み書きerrordef;
-#[path = "プロジェクトの目印def/目印の識別子の振り直しwriteerrordef.rs"]
-mod 目印の識別子の振り直しwriteerrordef;
+#[path = "プロジェクトの目印def/目印の読み書きerror.rs"]
+mod 目印の読み書きerror;
+#[path = "プロジェクトの目印def/目印の識別子の振り直しwriteerror.rs"]
+mod 目印の識別子の振り直しwriteerror;
 #[path = "プロジェクトの目印def/目印の識別子を振り直す.rs"]
 mod 目印の識別子を振り直す;
 #[path = "プロジェクトの目印def/目印を新しく書く.rs"]
@@ -20,8 +20,8 @@ pub(crate) use blitz_editor_core::{プロジェクトの名前, プロジェク�
 use blitz_editor_core::{プロジェクトの見分け, プロジェクトの識別子, 絶対ディレクトリパス};
 use プロジェクトの目印のパスの宣言::プロジェクトの目印のパス;
 use 目印の保存の形def::目印の保存の形;
-pub(crate) use 目印の読み書きerrordef::{目印のreadError, 目印のwriteError};
-pub(crate) use 目印の識別子の振り直しwriteerrordef::目印の識別子の振り直しwriteError;
+pub(crate) use 目印の読み書きerror::{目印のreadError, 目印のwriteError};
+pub(crate) use 目印の識別子の振り直しwriteerror::目印の識別子の振り直しwriteError;
 
 /// プロジェクトの目印とは、目印のファイルの場所を持ち、その目印を読む・新しく書く・識別子を替えて書く口を持つ値のことである。目印のファイルは、プロジェクトフォルダーの直下にあり、プロジェクトの名前と、プロジェクトを見分ける識別子を保存する。
 /// 前提: 識別子を替えて書く口(`try_write識別子を替えた目印`)を呼んでよいのは、そのプロジェクトのロックを取った呼び手だけである。ロックが書き手を1つに絞るので、2つのプロセスが別々の識別子を書く競合や、エディターが同じ目印を読み書きする競合が起きない。識別子は、新しく書くときは型の中で `プロジェクトの識別子::new` が作り、振り直すときは呼び手が渡す。

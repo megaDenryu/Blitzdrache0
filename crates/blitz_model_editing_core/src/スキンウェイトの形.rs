@@ -5,28 +5,28 @@
 
 #[path = "スキンウェイトの形/スキンの重みdef.rs"]
 mod スキンの重みdef;
-#[path = "スキンウェイトの形/スキンの重みの生成errordef.rs"]
-mod スキンの重みの生成errordef;
+#[path = "スキンウェイトの形/スキンの重みの生成error.rs"]
+mod スキンの重みの生成error;
 #[path = "スキンウェイトの形/スキンウェイトdef.rs"]
 mod スキンウェイトdef;
 #[path = "スキンウェイトの形/スキンウェイトの塗り方def.rs"]
 mod スキンウェイトの塗り方def;
-#[path = "スキンウェイトの形/スキンウェイトの生成errordef.rs"]
-mod スキンウェイトの生成errordef;
+#[path = "スキンウェイトの形/スキンウェイトの生成error.rs"]
+mod スキンウェイトの生成error;
 #[path = "スキンウェイトの形/共有される骨の重みの組listdef.rs"]
 mod 共有される骨の重みの組listdef;
 #[path = "スキンウェイトの形/和をそろえる前の重みdef.rs"]
 mod 和をそろえる前の重みdef;
-#[path = "スキンウェイトの形/和をそろえる前の重みの生成errordef.rs"]
-mod 和をそろえる前の重みの生成errordef;
+#[path = "スキンウェイトの形/和をそろえる前の重みの生成error.rs"]
+mod 和をそろえる前の重みの生成error;
 #[path = "スキンウェイトの形/和をそろえる前の骨の重みの組def.rs"]
 mod 和をそろえる前の骨の重みの組def;
 #[path = "スキンウェイトの形/変形に使う骨の重みの組listdef.rs"]
 mod 変形に使う骨の重みの組listdef;
 #[path = "スキンウェイトの形/頂点ごとの塗る量def.rs"]
 mod 頂点ごとの塗る量def;
-#[path = "スキンウェイトの形/頂点ごとの塗る量の生成errordef.rs"]
-mod 頂点ごとの塗る量の生成errordef;
+#[path = "スキンウェイトの形/頂点ごとの塗る量の生成error.rs"]
+mod 頂点ごとの塗る量の生成error;
 #[path = "スキンウェイトの形/頂点のスキンウェイトdef.rs"]
 mod 頂点のスキンウェイトdef;
 #[path = "スキンウェイトの形/頂点のスキンウェイトlistdef.rs"]
@@ -41,17 +41,17 @@ mod 骨の重みの組def;
 mod 骨の重みの組listdef;
 
 pub use スキンの重みdef::スキンの重み;
-pub use スキンの重みの生成errordef::スキンの重みの生成Error;
+pub use スキンの重みの生成error::スキンの重みの生成Error;
 pub use スキンウェイトdef::スキンウェイト;
 pub use スキンウェイトの塗り方def::スキンウェイトの塗り方;
-pub use スキンウェイトの生成errordef::スキンウェイトの生成Error;
+pub use スキンウェイトの生成error::スキンウェイトの生成Error;
 use 共有される骨の重みの組listdef::共有される骨の重みの組List;
 pub use 和をそろえる前の重みdef::和をそろえる前の重み;
-pub use 和をそろえる前の重みの生成errordef::和をそろえる前の重みの生成Error;
+pub use 和をそろえる前の重みの生成error::和をそろえる前の重みの生成Error;
 pub use 和をそろえる前の骨の重みの組def::和をそろえる前の骨の重みの組;
 pub(crate) use 変形に使う骨の重みの組listdef::変形に使う骨の重みの組List;
 pub use 頂点ごとの塗る量def::頂点ごとの塗る量;
-pub use 頂点ごとの塗る量の生成errordef::頂点ごとの塗る量の生成Error;
+pub use 頂点ごとの塗る量の生成error::頂点ごとの塗る量の生成Error;
 pub use 頂点のスキンウェイトdef::頂点のスキンウェイト;
 pub use 頂点のスキンウェイトlistdef::頂点のスキンウェイトList;
 pub use 骨の重みの組def::骨の重みの組;

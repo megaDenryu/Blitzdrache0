@@ -3,7 +3,7 @@
 use blitz_dev_build_record::材料のソースルートのファイル;
 use blitz_file::絶対ディレクトリパス;
 
-use super::super::試遊のビルドerrordef::試遊のビルドError;
+use super::super::試遊のビルドerror::試遊のビルドError;
 
 pub(super) struct 材料のソースルートの記載 {
     ファイル: 材料のソースルートのファイル,

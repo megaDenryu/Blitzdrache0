@@ -34,8 +34,8 @@ pub(crate) mod 報告の項目def;
 pub(crate) mod 更新されたファイルの走査;
 #[path = "描画の出力の照合/検収の入口def.rs"]
 pub(crate) mod 検収の入口def;
-#[path = "描画の出力の照合/照合errordef.rs"]
-pub(crate) mod 照合errordef;
+#[path = "描画の出力の照合/照合error.rs"]
+pub(crate) mod 照合error;
 #[path = "描画の出力の照合/照合の集計def.rs"]
 pub(crate) mod 照合の集計def;
 #[path = "描画の出力の照合/照合フォルダーdef.rs"]
@@ -48,7 +48,7 @@ pub(crate) mod 走査の範囲def;
 use std::process::ExitCode;
 
 pub(crate) use 基準のラベルdef::基準のラベル;
-use 照合errordef::描画の出力の照合Error;
+use 照合error::描画の出力の照合Error;
 use 照合係def::描画の出力の照合係;
 
 /// コマンド行の動作の文字列。コマンドの一覧の引数定義が同じ文字列を選択肢として持つ。

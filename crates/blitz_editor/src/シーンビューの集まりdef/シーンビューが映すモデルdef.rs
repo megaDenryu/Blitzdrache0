@@ -19,7 +19,7 @@ use blitz_engine::世界の境界箱;
 use blitz_model_editing_view::{シーンビューで扱う形, モデルの表示, 薄く描く形List, 薄く描く形の表示};
 use blitz_render::重ね描きの頂点;
 
-use super::モデルの表示を揃えるresultdef::モデルの表示を揃えるResult;
+use super::モデルの表示を揃えるresult::モデルの表示を揃えるResult;
 use crate::シーンビューdef::映しているモデルの有無;
 use 知らせた形の記憶def::知らせた形の記憶;
 

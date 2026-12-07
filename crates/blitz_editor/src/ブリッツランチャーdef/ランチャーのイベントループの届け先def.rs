@@ -5,7 +5,7 @@ use std::sync::Mutex;
 
 use winit::event_loop::EventLoopProxy;
 
-use super::ランチャーのイベントループへの出来事の送信errordef::ランチャーのイベントループへの出来事の送信Error;
+use super::ランチャーのイベントループへの出来事の送信error::ランチャーのイベントループへの出来事の送信Error;
 use super::ランチャーの利用者の出来事def::ランチャーの利用者の出来事;
 use crate::前に出す頼みの届け先def::{前に出す頼みの届け先, 前に出す頼みの届け先が閉じたError};
 

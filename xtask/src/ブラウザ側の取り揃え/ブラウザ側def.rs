@@ -1,8 +1,8 @@
 //! ブラウザ側: `editor_browser` の npm パッケージの、ビルドと検証が要る材料(サブモジュール SengenUI と npm の依存)を揃える係と、npm のスクリプトを走らせる命令を作る係と、揃えてビルドする係。
 //! ビルドする開発用のコマンド(`editor-browser`)とインストーラーの組み立ては、同じ「揃えてビルドする」を使う。
 
-#[path = "ブラウザ側def/ブラウザ側のビルドerrordef.rs"]
-mod ブラウザ側のビルドerrordef;
+#[path = "ブラウザ側def/ブラウザ側のビルドerror.rs"]
+mod ブラウザ側のビルドerror;
 #[path = "ブラウザ側def/ブラウザ側のビルド結果def.rs"]
 mod ブラウザ側のビルド結果def;
 
@@ -12,7 +12,7 @@ use std::process::Command;
 use blitz_file::絶対ディレクトリパス;
 
 use crate::リポジトリのパス::ブラウザのパッケージのパス;
-pub(crate) use ブラウザ側のビルドerrordef::ブラウザ側のビルドError;
+pub(crate) use ブラウザ側のビルドerror::ブラウザ側のビルドError;
 pub(crate) use ブラウザ側のビルド結果def::ブラウザ側のビルド結果;
 
 // ビルド結果を書く npm のスクリプトの名前。

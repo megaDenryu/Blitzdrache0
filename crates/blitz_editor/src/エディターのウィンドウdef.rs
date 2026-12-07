@@ -16,7 +16,7 @@ use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::WindowId;
 
-use super::イベントループの終わり方resultdef::イベントループの終わり方Result;
+use super::イベントループの終わり方result::イベントループの終わり方Result;
 use super::エディターdef::{エディター, 描画を1回行ったResult};
 pub(crate) use super::エディターの停止エラーdef::エディターの停止Error;
 use super::エディターの描画エラーdef::エディターの描画Error;

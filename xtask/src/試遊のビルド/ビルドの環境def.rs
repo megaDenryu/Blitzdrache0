@@ -4,7 +4,7 @@
 //! `CARGO_TARGET_DIR` は出力先を動かし、フォルダーの作り方の前提(`target` の下)が崩れる。黙って外すと、人が付けた指定を気づかず捨てるため、外すよう出して断る。
 //! 環境変数を読むのはこの型を作る1回だけである。
 
-use super::試遊のビルドerrordef::試遊のビルドError;
+use super::試遊のビルドerror::試遊のビルドError;
 
 /// 残っていると、開発中のビルドを食い違わせる環境変数の名前。
 const 食い違わせる環境変数: [&str; 4] = ["RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CARGO_BUILD_RUSTFLAGS", "CARGO_TARGET_DIR"];

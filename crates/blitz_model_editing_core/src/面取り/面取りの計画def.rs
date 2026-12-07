@@ -9,7 +9,7 @@ use super::面取りする辺setdef::面取りする辺Set;
 use super::面取りする辺の両端の弧def::面取りする辺の両端の弧;
 use super::面取りの丸みの形def::面取りの丸みの形;
 use super::面取りの分割数;
-use super::面取りの弧mapdef::面取りの弧Map;
+use super::面取りの弧map::面取りの弧Map;
 use super::面取りの後の角def::面取りの後の角;
 use super::面取りの後の面def::面取りの後の面;
 use super::面取りの角の網def::面取りの角の網;

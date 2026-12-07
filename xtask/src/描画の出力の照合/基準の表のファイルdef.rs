@@ -15,7 +15,7 @@ use super::照合フォルダーdef::照合先;
 use super::基準のラベルdef::基準のラベル;
 use super::基準の表def::基準Map;
 
-use super::照合errordef::描画の出力の照合Error;
+use super::照合error::描画の出力の照合Error;
 
 const 書式の宣言: &str = "render-digest-table 1";
 const 入口の行の見出し語: &str = "入口 ";

@@ -2,7 +2,7 @@
 //! 参照: `xtask/src/描画の出力の照合/基準のラベルdef.rs` の冒頭の説明
 
 use crate::描画の出力の照合::基準のラベルdef::基準のラベル;
-use crate::描画の出力の照合::照合errordef::描画の出力の照合Error;
+use crate::描画の出力の照合::照合error::描画の出力の照合Error;
 
 struct 拒むラベルの見本 {
     名前: &'static str,

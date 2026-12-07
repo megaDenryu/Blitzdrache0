@@ -9,15 +9,15 @@
 
 #[path = "実行時形式のファイルdef/実行時アセットの公開完了印def.rs"]
 mod 実行時アセットの公開完了印def;
-#[path = "実行時形式のファイルdef/実行時形式のファイルの読み取りerrordef.rs"]
-mod 実行時形式のファイルの読み取りerrordef;
+#[path = "実行時形式のファイルdef/実行時形式のファイルの読み取りerror.rs"]
+mod 実行時形式のファイルの読み取りerror;
 
 use std::path::PathBuf;
 
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 pub use 実行時アセットの公開完了印def::実行時アセットの公開完了印;
-pub use 実行時形式のファイルの読み取りerrordef::実行時形式のファイルの読み取りError;
+pub use 実行時形式のファイルの読み取りerror::実行時形式のファイルの読み取りError;
 
 #[repr(transparent)]
 #[derive(Debug, Clone, PartialEq, Eq)]

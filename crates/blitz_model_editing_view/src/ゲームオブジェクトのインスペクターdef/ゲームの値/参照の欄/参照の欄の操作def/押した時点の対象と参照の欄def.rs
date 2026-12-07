@@ -7,7 +7,7 @@
 use blitz_game_catalog::{ゲームの物の型の不変の識別子, 欄の名前, 目録};
 use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, ゲームの値の編集, ゲームオブジェクトの木, ゲームオブジェクトの識別子, 木Command};
 
-use super::super::super::ゲームの値の操作の計算errordef::ゲームの値の操作の計算Error;
+use super::super::super::ゲームの値の操作の計算error::ゲームの値の操作の計算Error;
 use super::super::保存してある参照の鍵def::保存してある参照の鍵;
 use super::super::参照の欄の今の名前def::参照の欄の今の名前;
 use crate::ゲームの物の型の見せ方::型の表示;

@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use super::{見せる物, 見せる物Listの生成Error, 見せる物の名前};
 use crate::見せる欄def::{見せる欄, 見せる欄の書き換えの可否Kind};
-use crate::見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
+use crate::見せる欄への書き込みcommand::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
 
 /// 名前が重ならない見せる物の並び。ゲームが1回に答える。空でもよい。
 #[derive(Debug, Clone, PartialEq)]

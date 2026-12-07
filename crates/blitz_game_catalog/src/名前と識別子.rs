@@ -14,8 +14,8 @@ mod 欄の名前def;
 mod 欄の名前と旧名def;
 #[path = "名前と識別子/空でない文字列def.rs"]
 mod 空でない文字列def;
-#[path = "名前と識別子/空でない文字列の生成errordef.rs"]
-mod 空でない文字列の生成errordef;
+#[path = "名前と識別子/空でない文字列の生成error.rs"]
+mod 空でない文字列の生成error;
 #[path = "名前と識別子/選択肢の名前def.rs"]
 mod 選択肢の名前def;
 
@@ -24,5 +24,5 @@ pub use ゲームの物の型の不変の識別子def::ゲームの物の型の�
 pub use 型の名前def::型の名前;
 pub use 欄の名前def::欄の名前;
 pub use 欄の名前と旧名def::欄の名前と旧名;
-pub use 空でない文字列の生成errordef::空でない文字列の生成Error;
+pub use 空でない文字列の生成error::空でない文字列の生成Error;
 pub use 選択肢の名前def::選択肢の名前;

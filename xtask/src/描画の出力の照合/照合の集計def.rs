@@ -6,7 +6,7 @@
 use super::入口の照合の結果def::入口の照合の結果;
 use super::基準のラベルdef::基準のラベル;
 use super::検収の入口def::検収の入口;
-use super::照合errordef::描画の出力の照合Error;
+use super::照合error::描画の出力の照合Error;
 
 #[derive(Debug, Default)]
 pub(crate) struct 照合の集計 {

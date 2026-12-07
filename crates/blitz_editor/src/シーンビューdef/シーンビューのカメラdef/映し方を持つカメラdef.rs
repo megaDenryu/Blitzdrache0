@@ -10,8 +10,8 @@ mod シーンビューで使う映し方def;
 mod 映し方ごとの視野def;
 #[path = "映し方を持つカメラdef/映す範囲の縦の長さdef.rs"]
 mod 映す範囲の縦の長さdef;
-#[path = "映し方を持つカメラdef/映す範囲の縦の長さの生成errordef.rs"]
-mod 映す範囲の縦の長さの生成errordef;
+#[path = "映し方を持つカメラdef/映す範囲の縦の長さの生成error.rs"]
+mod 映す範囲の縦の長さの生成error;
 
 use blitz_chunk_editing_view::寄せる距離;
 use blitz_editor_view::視点の向き;
@@ -24,7 +24,7 @@ use super::カメラの向きと距離;
 pub(crate) use シーンビューで使う映し方def::シーンビューで使う映し方;
 pub(crate) use 映し方ごとの視野def::映し方ごとの視野;
 pub(crate) use 映す範囲の縦の長さdef::映す範囲の縦の長さ;
-pub(crate) use 映す範囲の縦の長さの生成errordef::映す範囲の縦の長さの生成Error;
+pub(crate) use 映す範囲の縦の長さの生成error::映す範囲の縦の長さの生成Error;
 
 /// 映し方を持つカメラとは、シーンビューの映し方と、その映し方の見下ろす角の範囲で作ったエンジンのカメラの組のことである。出来事と描画のたびに書き換えるため、設計解釈マーカーを付けない。
 pub(crate) struct 映し方を持つカメラ {

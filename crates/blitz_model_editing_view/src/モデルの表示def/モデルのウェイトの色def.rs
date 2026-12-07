@@ -12,7 +12,7 @@ use blitz_model_editing_core::{モデルの骨格, 位相つきのメッシュ, 
 use blitz_render::重ね描きの頂点;
 
 use crate::値で塗り分けた面def::値で塗り分けた面;
-use crate::値で塗り分けた面の作り直しerrordef::値で塗り分けた面の作り直しError;
+use crate::値で塗り分けた面の作り直しerror::値で塗り分けた面の作り直しError;
 use crate::値で塗り分ける材料def::値で塗り分ける材料;
 use crate::色で塗り分ける値def::色で塗り分ける値;
 

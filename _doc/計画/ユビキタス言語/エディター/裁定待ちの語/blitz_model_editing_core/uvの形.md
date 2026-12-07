@@ -9,9 +9,9 @@
 | uvの形(モジュールの名前) | エディター | uvの形とは、面の角ごとの UV の値の型(UV の位置・UV の移動量・面の角の UV)をまとめたモジュールのことである | `crates/blitz_model_editing_core/src/uvの形.rs` | UV の値の型を、属性やメッシュの形のモジュールから分けて開くモジュールが要った。関数・モジュール・ファイルの名前では、英字の大文字を使えないので `uv` と書く(`3D` と `3d` と同じ扱い) | x |  |
 | UV の位置 | エディター | UV の位置とは、面の角がテクスチャの画像のどの位置に当たるかを表す、有限の2成分 (u, v) のことである。0 から 1 の外も許し、丸めず、範囲へ収めない | `crates/blitz_model_editing_core/src/uvの形/uvの位置def.rs` | 設計正本の用語の UV は座標の概念を指す。有限であることを作るときに確かめる値の型が要るので、名前を置いた | o |  |
 | UV の移動量 | エディター | UV の移動量とは、UV の位置を動かす量を表す、有限の2成分 (u, v) のことである。UV の位置とは別の型である | `crates/blitz_model_editing_core/src/uvの形/uvの移動量def.rs` | 位置と、位置を動かす量を同じ型にすると取り違えを型が止めないので、別の型にした | x |  |
-| UVの位置の生成Error | エディター | UVの位置の生成Errorとは、渡した2つの成分(または動かした後の成分)が、UV の位置として使えない理由のことである | `crates/blitz_model_editing_core/src/uvの形/uvの位置の生成errordef.rs` | 命名の決まりの「失敗を表す型」の末尾 `Error` に当てて作った | x |  |
+| UVの位置の生成Error | エディター | UVの位置の生成Errorとは、渡した2つの成分(または動かした後の成分)が、UV の位置として使えない理由のことである | `crates/blitz_model_editing_core/src/uvの形/uvの位置の生成error.rs` | 命名の決まりの「失敗を表す型」の末尾 `Error` に当てて作った | x |  |
 | 面の角の UV | エディター | 面の角の UV とは、面の角1つの UV であり、まだ置いていないか(未設定)、置いた UV の位置かのどちらかのことである | `crates/blitz_model_editing_core/src/uvの形/面の角のuvdef.rs` | UV が無い状態を (0, 0) のような値で表すと、有効な (0, 0) と区別できないので、未設定を選択肢に持つ型にした | x |  |
-| UVの移動量の生成Error | エディター | UVの移動量の生成Errorとは、渡した2つの成分が、UV の移動量として使えない理由(有限でない)のことである | `crates/blitz_model_editing_core/src/uvの形/uvの移動量の生成errordef.rs` | UV の移動量を作る失敗が UVの位置の生成Error を返していたので、型ごとの失敗に分けた | x |  |
+| UVの移動量の生成Error | エディター | UVの移動量の生成Errorとは、渡した2つの成分が、UV の移動量として使えない理由(有限でない)のことである | `crates/blitz_model_editing_core/src/uvの形/uvの移動量の生成error.rs` | UV の移動量を作る失敗が UVの位置の生成Error を返していたので、型ごとの失敗に分けた | x |  |
 
 ## 出典の節: 2026-11-25 任務B1-3 束B の規約違反の直しと残りの性能(`_codex/B1-3の命令.md`)
 

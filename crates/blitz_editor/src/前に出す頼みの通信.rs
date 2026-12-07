@@ -4,26 +4,26 @@
 //! 注意: 待ち受けが前に出す以外のことをしないことと、接続ごとに読み取りの時間と1行の長さへ上限を掛けることが、同じ PC のどのプロセスからも頼めるようにしてよい根拠である。1つの接続で待ち受けが止まらないようにする。
 //! 参照: `_doc/設計/起動と複数プロジェクトの実装の設計.md`「判断3」。
 
-#[path = "前に出す頼みの通信/前に出す返事のreaderrordef.rs"]
-mod 前に出す返事のreaderrordef;
+#[path = "前に出す頼みの通信/前に出す返事のreaderror.rs"]
+mod 前に出す返事のreaderror;
 #[path = "前に出す頼みの通信/前に出す返事の通信の形def.rs"]
 mod 前に出す返事の通信の形def;
-#[path = "前に出す頼みの通信/前に出す頼みのreaderrordef.rs"]
-mod 前に出す頼みのreaderrordef;
+#[path = "前に出す頼みの通信/前に出す頼みのreaderror.rs"]
+mod 前に出す頼みのreaderror;
 #[path = "前に出す頼みの通信/前に出す頼みの受け手def.rs"]
 mod 前に出す頼みの受け手def;
 #[path = "前に出す頼みの通信/前に出す頼みの宛先def.rs"]
 pub(crate) mod 前に出す頼みの宛先def;
 #[path = "前に出す頼みの通信/前に出す頼みの待ち受けdef.rs"]
 pub(crate) mod 前に出す頼みの待ち受けdef;
-#[path = "前に出す頼みの通信/前に出す頼みの待ち受けの開始errordef.rs"]
-pub(crate) mod 前に出す頼みの待ち受けの開始errordef;
-#[path = "前に出す頼みの通信/前に出す頼みの送信errordef.rs"]
-pub(crate) mod 前に出す頼みの送信errordef;
+#[path = "前に出す頼みの通信/前に出す頼みの待ち受けの開始error.rs"]
+pub(crate) mod 前に出す頼みの待ち受けの開始error;
+#[path = "前に出す頼みの通信/前に出す頼みの送信error.rs"]
+pub(crate) mod 前に出す頼みの送信error;
 #[path = "前に出す頼みの通信/前に出す頼みの通信の形def.rs"]
 mod 前に出す頼みの通信の形def;
-#[path = "前に出す頼みの通信/行のreaderrordef.rs"]
-mod 行のreaderrordef;
+#[path = "前に出す頼みの通信/行のreaderror.rs"]
+mod 行のreaderror;
 #[path = "前に出す頼みの通信/行を読む.rs"]
 mod 行を読む;
 #[path = "前に出す頼みの通信/通信の取り決め.rs"]

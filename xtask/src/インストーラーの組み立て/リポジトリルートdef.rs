@@ -9,7 +9,7 @@ use std::process::Command;
 
 use blitz_file::{ディレクトリ名, 相対ディレクトリパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
-use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
+use super::インストーラーの組み立てerror::インストーラーの組み立てError;
 use super::パスの置き換えdef::{パスの置き換え, 置き換え後の表記};
 use super::パッケージ名def::パッケージ名;
 use crate::ブラウザ側の取り揃え::ブラウザ側def::ブラウザ側;

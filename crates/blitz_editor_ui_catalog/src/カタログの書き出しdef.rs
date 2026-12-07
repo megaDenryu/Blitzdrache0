@@ -6,8 +6,8 @@
 //! 書き出しの段階は、頁を描いているか、全部の頁を書き出したかの区別である。受け手は、全部の頁を書き出したときだけを成功にする。
 //! 参照: `_doc/設計/カタログの書き出しと測る条件と並びの実装の設計.md` の判断1・判断2・3.1。
 
-#[path = "カタログの書き出しdef/カタログの書き出しerrordef.rs"]
-mod カタログの書き出しerrordef;
+#[path = "カタログの書き出しdef/カタログの書き出しerror.rs"]
+mod カタログの書き出しerror;
 #[path = "カタログの書き出しdef/描いている絵def.rs"]
 mod 描いている絵def;
 #[path = "カタログの書き出しdef/描画の後の動きdef.rs"]
@@ -31,13 +31,13 @@ use std::time::Instant;
 
 use blitz_file::絶対ディレクトリパス;
 
-pub(crate) use self::カタログの書き出しerrordef::カタログの書き出しError;
+pub(crate) use self::カタログの書き出しerror::カタログの書き出しError;
 use self::描いている絵def::{次の描画の描き方, 絵1枚を描く回数の上限, 絵を描いた後の扱い};
 pub(crate) use self::描画の後の動きdef::描画の後の動き;
 use self::書き出している頁def::{書き出している頁, 頁を書いた後の続き};
 use self::書き出しの時計def::書き出しの時計;
 use self::書き出し先のパスの宣言::カタログの書き出し先;
-use crate::カタログerrordef::カタログError;
+use crate::カタログerror::カタログError;
 use crate::カタログのウインドウdef::カタログのウインドウ;
 use crate::カタログの状態def::カタログの状態;
 use crate::カタログの画面def::カタログの画面;

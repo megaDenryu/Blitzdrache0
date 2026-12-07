@@ -4,10 +4,10 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
-#[path = "寄せる距離def/寄せる距離の生成errordef.rs"]
-mod 寄せる距離の生成errordef;
+#[path = "寄せる距離def/寄せる距離の生成error.rs"]
+mod 寄せる距離の生成error;
 
-pub use 寄せる距離の生成errordef::寄せる距離の生成Error;
+pub use 寄せる距離の生成error::寄せる距離の生成Error;
 
 /// 寄せる距離とは、選んだものへ寄せたあとに映す大きさを決める、有限の正の長さのことである。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]

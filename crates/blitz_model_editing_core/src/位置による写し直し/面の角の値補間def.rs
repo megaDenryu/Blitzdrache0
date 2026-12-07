@@ -16,7 +16,7 @@ use blitz_design::{MEntity, M不変Data};
 use blitz_math::{ローカル, 位置};
 
 use super::三角形の箱の木def::三角形の箱の木;
-use super::今の頂点の位置mapdef::今の頂点の位置Map;
+use super::今の頂点の位置map::今の頂点の位置Map;
 use super::値を持つ三角形listdef::{UVの三角形List, 三角形の通し番号};
 use super::写し直しの元の面def::写し直しの元の面;
 use crate::位相つきのメッシュの形::try_calc角の位置listの法線;

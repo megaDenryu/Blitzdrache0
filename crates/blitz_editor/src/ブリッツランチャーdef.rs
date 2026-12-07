@@ -1,11 +1,11 @@
 //! ランチャー専用のイベントループ。プロジェクトの保存と表示は層6で持ち、画面は層4へ渡す。ランチャーは1つだけ動く。
 //! 入口は、利用者ごとの設定のフォルダーの `ブリッツランチャー.lock` を排他で取る。取れたら、ランチャーを動かす。取れなければ、先に動いているランチャーがあるため、その連絡先を読んで前に出すよう頼み、ウインドウを作らずに終わる。
-#[path = "ブリッツランチャーdef/ランチャーerrordef.rs"]
-mod ランチャーerrordef;
+#[path = "ブリッツランチャーdef/ランチャーerror.rs"]
+mod ランチャーerror;
 #[path = "ブリッツランチャーdef/ランチャーのイベントループの届け先def.rs"]
 mod ランチャーのイベントループの届け先def;
-#[path = "ブリッツランチャーdef/ランチャーのイベントループへの出来事の送信errordef.rs"]
-mod ランチャーのイベントループへの出来事の送信errordef;
+#[path = "ブリッツランチャーdef/ランチャーのイベントループへの出来事の送信error.rs"]
+mod ランチャーのイベントループへの出来事の送信error;
 #[path = "ブリッツランチャーdef/ランチャーのウインドウdef.rs"]
 mod ランチャーのウインドウdef;
 #[path = "ブリッツランチャーdef/ランチャーのプロジェクト管理def.rs"]
@@ -16,8 +16,8 @@ mod ランチャーの利用者の出来事def;
 mod ランチャーの受け手def;
 #[path = "ブリッツランチャーdef/ランチャーの排他ロックdef.rs"]
 mod ランチャーの排他ロックdef;
-#[path = "ブリッツランチャーdef/ランチャーの操作errordef.rs"]
-mod ランチャーの操作errordef;
+#[path = "ブリッツランチャーdef/ランチャーの操作error.rs"]
+mod ランチャーの操作error;
 #[path = "ブリッツランチャーdef/ランチャーの登録行def.rs"]
 mod ランチャーの登録行def;
 #[path = "ブリッツランチャーdef/ランチャーの登録行listdef.rs"]
@@ -40,7 +40,7 @@ mod 複製の識別子を振り直す;
 use crate::エディターのウィンドウdef::エディターの停止Error;
 use blitz_editor_core::エディターの利用者ごとの設定のパス;
 use blitz_editor_view::ファイルの選び方;
-pub(crate) use ランチャーerrordef::ランチャーError;
+pub(crate) use ランチャーerror::ランチャーError;
 use ランチャーの排他ロックdef::{ランチャーの排他ロック, ランチャーの排他ロックの取得Result};
 use ランチャーの連絡先def::ランチャーの連絡先;
 

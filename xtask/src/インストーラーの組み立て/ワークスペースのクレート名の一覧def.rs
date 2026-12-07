@@ -8,7 +8,7 @@ use std::collections::BTreeSet;
 
 use blitz_file::ディレクトリの中の項目;
 
-use super::インストーラーの組み立てerrordef::インストーラーの組み立てError;
+use super::インストーラーの組み立てerror::インストーラーの組み立てError;
 use super::パッケージ名def::パッケージ名;
 use super::リポジトリルートdef::リポジトリルート;
 use crate::conform::cargo設定ファイルの解析::クレート名を取り出す;

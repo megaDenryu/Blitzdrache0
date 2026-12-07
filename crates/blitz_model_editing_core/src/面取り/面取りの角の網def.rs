@@ -5,7 +5,7 @@ use blitz_design::{MEntity, MValueObject, M不変Data};
 
 use super::面取りの分割数;
 use super::面取りの弧def::面取りの弧;
-use super::面取りの弧mapdef::面取りの弧Map;
+use super::面取りの弧map::面取りの弧Map;
 use super::面取りの後の角def::面取りの後の角;
 use super::面取りの後の面def::面取りの後の面;
 use super::面取りの頂点def::面取りの頂点;

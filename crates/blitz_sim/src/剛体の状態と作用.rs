@@ -20,8 +20,8 @@ mod transition_reservation;
 mod 主慣性def;
 #[path = "剛体の状態と作用/主慣性と主軸def.rs"]
 mod 主慣性と主軸def;
-#[path = "剛体の状態と作用/主慣性の生成errordef.rs"]
-mod 主慣性の生成errordef;
+#[path = "剛体の状態と作用/主慣性の生成error.rs"]
+mod 主慣性の生成error;
 #[path = "剛体の状態と作用/休止から起きた理由def.rs"]
 mod 休止から起きた理由def;
 #[path = "剛体の状態と作用/作用の蓄積器.rs"]
@@ -30,8 +30,8 @@ mod 作用の蓄積器;
 mod 作用点def;
 #[path = "剛体の状態と作用/刻みの入力.rs"]
 mod 刻みの入力;
-#[path = "剛体の状態と作用/剛体の操作errordef.rs"]
-mod 剛体の操作errordef;
+#[path = "剛体の状態と作用/剛体の操作error.rs"]
+mod 剛体の操作error;
 #[path = "剛体の状態と作用/剛体の識別子def.rs"]
 mod 剛体の識別子def;
 #[path = "剛体の状態と作用/剛体への作用.rs"]
@@ -44,8 +44,8 @@ mod 実行状態def;
 mod 形の質量特性;
 #[path = "剛体の状態と作用/質量特性def.rs"]
 mod 質量特性def;
-#[path = "剛体の状態と作用/質量特性の生成errordef.rs"]
-mod 質量特性の生成errordef;
+#[path = "剛体の状態と作用/質量特性の生成error.rs"]
+mod 質量特性の生成error;
 #[path = "剛体の状態と作用/運動kinddef.rs"]
 mod 運動kinddef;
 #[path = "剛体の状態と作用/運動学的な速度.rs"]
@@ -65,16 +65,16 @@ pub use transition_error::運動種別の状態遷移Error;
 pub use transition_reservation::運動種別の状態遷移の予約;
 pub use 主慣性def::主慣性;
 pub use 主慣性と主軸def::主慣性と主軸;
-pub use 主慣性の生成errordef::主慣性の生成Error;
+pub use 主慣性の生成error::主慣性の生成Error;
 pub use 休止から起きた理由def::休止から起きた理由;
 pub use 作用の蓄積器::一刻みの作用の蓄積器;
 pub use 作用点def::作用点;
 pub use 刻みの入力::{一刻みの入力, 一度だけ適用する衝撃};
-pub use 剛体の操作errordef::剛体の操作Error;
+pub use 剛体の操作error::剛体の操作Error;
 pub use 剛体の識別子def::剛体の識別子;
 pub use 実行状態def::実行状態;
 pub use 質量特性def::質量特性;
-pub use 質量特性の生成errordef::質量特性の生成Error;
+pub use 質量特性の生成error::質量特性の生成Error;
 pub use 運動kinddef::運動Kind;
 pub use 運動学的な速度::運動学的回転量の上限;
 pub use 運動状態def::運動状態;

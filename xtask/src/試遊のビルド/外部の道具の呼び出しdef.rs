@@ -4,7 +4,7 @@
 
 use std::process::Command;
 
-use super::外部の道具の呼び出しerrordef::外部の道具の呼び出しError;
+use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 
 pub(super) struct 外部の道具の呼び出し {
     道具: &'static str, // 失敗の文言に出す道具の名前

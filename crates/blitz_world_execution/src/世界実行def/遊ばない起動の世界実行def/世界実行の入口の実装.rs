@@ -20,7 +20,7 @@ use crate::世界実行def::contract::{
 use crate::世界実行def::世界実行の入口;
 use crate::世界実行def::刻みごとの操作入力;
 use crate::時間def::{固定刻みの番号, 描画補間の割合};
-use crate::見せる欄への書き込みcommanddef::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
+use crate::見せる欄への書き込みcommand::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
 use crate::見せる物def::見せる物List;
 
 impl 世界実行の入口 for 遊ばない起動の世界実行 {

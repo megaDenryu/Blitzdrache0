@@ -8,14 +8,14 @@
 
 #[path = "peの表の読み取り/dllの名前def.rs"]
 mod dllの名前def;
-#[path = "peの表の読み取り/dllの名前の生成errordef.rs"]
-mod dllの名前の生成errordef;
+#[path = "peの表の読み取り/dllの名前の生成error.rs"]
+mod dllの名前の生成error;
 #[path = "peの表の読み取り/peのイメージdef.rs"]
 mod peのイメージdef;
 #[path = "peの表の読み取り/peの表def.rs"]
 mod peの表def;
-#[path = "peの表の読み取り/peの表のparseerrordef.rs"]
-mod peの表のparseerrordef;
+#[path = "peの表の読み取り/peの表のparseerror.rs"]
+mod peの表のparseerror;
 #[path = "peの表の読み取り/バイト列の読み手def.rs"]
 mod バイト列の読み手def;
 #[path = "peの表の読み取り/ファイル上の位置def.rs"]
@@ -31,6 +31,6 @@ mod 相対仮想アドレスdef;
 
 pub(crate) use dllの名前def::DLLの名前;
 pub(crate) use peの表def::PEの表;
-pub use peの表のparseerrordef::PEの表のparseError;
+pub use peの表のparseerror::PEの表のparseError;
 pub use 公開表の要約def::公開表の要約;
 pub use 取り込みの表def::PEの取り込みの表;

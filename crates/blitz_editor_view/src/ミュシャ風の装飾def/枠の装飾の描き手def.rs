@@ -6,7 +6,7 @@ use blitz_art_nouveau_ornament::飾りの形::飾りの見た目::画面の色::
 use blitz_art_nouveau_ornament_egui::飾りの図形の控え::飾りの図形の控え;
 use sengen_egui::{eguiの図形, タブの色を決める材料, 余白の画素, 余白画素, 枠の寸法, 枠の描き手, 枠を描く材料, 色, 論理画素, 論理画素の矩形};
 
-use super::パネルごとの植物の絵の控えmapdef::パネルごとの植物の絵の控えMap;
+use super::パネルごとの植物の絵の控えmap::パネルごとの植物の絵の控えMap;
 use super::控えをロックする::控えをロックする;
 use super::描画1回の状態def::描画1回の状態;
 use super::枠の入力を作る::枠の入力を作る;

@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};
 
-use crate::影響半径の生成errordef::影響半径の生成Error;
+use crate::影響半径の生成error::影響半径の生成Error;
 
 /// 影響半径とは、ブラシやつかんで引く操作の中心から、その操作が届く距離の上限のことであり、正の有限のメートルである。
 #[derive(Debug, Clone, Copy, PartialEq)]

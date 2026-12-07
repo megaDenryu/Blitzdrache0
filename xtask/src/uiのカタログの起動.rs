@@ -6,14 +6,14 @@
 //! ファイル名はカタログのパスの宣言だけが決める。この入口はファイル名を組み立てず、出力フォルダーの中を生の画素の拡張子で探し、拡張子を除いた名前を `生のpng::try_to目視用の絵` へ渡す。出力フォルダーにほかの書き出しの残りが無いことは、カタログが出力フォルダーを空にして保つ。
 //! 参照: `_doc/設計/UIのカタログの実装の設計.md` の判断8、`_doc/設計/カタログの書き出しと測る条件と並びの実装の設計.md` の3.1。
 
-#[path = "uiのカタログの起動/uiのカタログの起動errordef.rs"]
-mod uiのカタログの起動errordef;
+#[path = "uiのカタログの起動/uiのカタログの起動error.rs"]
+mod uiのカタログの起動error;
 
 use std::process::{Command, ExitCode};
 
 use blitz_file::{ディレクトリの中の項目, 絶対ディレクトリパス};
 
-use self::uiのカタログの起動errordef::UIのカタログの起動Error;
+use self::uiのカタログの起動error::UIのカタログの起動Error;
 use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
 use crate::生のpng::{try_to目視用の絵, 生の画素の拡張子};
 

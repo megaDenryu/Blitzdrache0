@@ -15,10 +15,10 @@ mod 泥の焼き直しの前def;
 mod 確かめた道路のコマンドdef;
 #[path = "道路/範囲の格子点の位置def.rs"]
 mod 範囲の格子点の位置def;
-#[path = "道路/道路commanddef.rs"]
-mod 道路commanddef;
-#[path = "道路/道路のコマンドの確認errordef.rs"]
-mod 道路のコマンドの確認errordef;
+#[path = "道路/道路command.rs"]
+mod 道路command;
+#[path = "道路/道路のコマンドの確認error.rs"]
+mod 道路のコマンドの確認error;
 #[path = "道路/道路の下の泥を焼き直すかdef.rs"]
 mod 道路の下の泥を焼き直すかdef;
 #[path = "道路/道路の取り消しの材料def.rs"]
@@ -44,8 +44,8 @@ pub use 世界の道路def::世界の道路;
 pub use 泥の焼き直しの前def::泥の焼き直しの前;
 pub use 確かめた道路のコマンドdef::確かめた道路のコマンド;
 pub(crate) use 範囲の格子点の位置def::範囲の格子点の位置;
-pub use 道路commanddef::道路Command;
-pub use 道路のコマンドの確認errordef::道路のコマンドの確認Error;
+pub use 道路command::道路Command;
+pub use 道路のコマンドの確認error::道路のコマンドの確認Error;
 pub use 道路の下の泥を焼き直すかdef::道路の下の泥を焼き直すか;
 pub use 道路の取り消しの材料def::道路の取り消しの材料;
 pub use 道路の変更def::道路の変更;
