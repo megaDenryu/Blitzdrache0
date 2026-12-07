@@ -33,6 +33,10 @@ mod 鏡像の設定の生成errordef;
 
 #[path = "鏡像/像を剥がした要素def.rs"]
 mod 像を剥がした要素def;
+#[path = "鏡像/像の側の要素の行き先def.rs"]
+mod 像の側の要素の行き先def;
+#[path = "鏡像/像の側の要素の行き先を調べる計算.rs"]
+mod 像の側の要素の行き先を調べる計算;
 #[path = "鏡像/入力頂点の分類def.rs"]
 mod 入力頂点の分類def;
 #[path = "鏡像/切った後の頂点番号def.rs"]
@@ -77,8 +81,9 @@ mod 頂点の側が同じ鏡像の計算;
 pub(crate) use またいだ鏡像の層def::またいだ鏡像の層;
 pub(crate) use 前の鏡の像def::前の鏡の像;
 pub(crate) use 像を剥がした要素def::像を剥がした要素;
+pub(crate) use 像の側の要素の行き先def::像の側の要素の行き先;
 pub(crate) use 当て先の書き換えdef::当て先の書き換え;
-pub(crate) use 捨てる像の側の値の数def::捨てる像の側の値の数;
+pub use 捨てる像の側の値の数def::捨てる像の側の値の数;
 pub(crate) use 鏡像の下へ畳んだ値def::鏡像の下へ畳んだ値;
 pub use 残す側def::残す側;
 pub(crate) use 継ぎ目の頂点の表def::継ぎ目の頂点の表;

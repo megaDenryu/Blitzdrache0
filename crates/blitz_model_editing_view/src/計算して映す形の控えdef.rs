@@ -55,7 +55,7 @@ impl 計算して映す形の控え {
             self.控え = None;
             return None;
         };
-        let 失敗 = 結果.as_ref().err().copied();
+        let 失敗 = 結果.as_ref().err().cloned();
         self.控え = Some(控えた計算 { 鍵: 出どころ.鍵(), 結果 });
         失敗
     }

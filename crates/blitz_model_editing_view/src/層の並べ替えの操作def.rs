@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_model_editing_core::形Command;
+use blitz_model_editing_core::{形Command, 捨てる像の側の値の扱いKind};
 
 use crate::モデル編集のパネル;
 use crate::動かす層def::動かす層;
@@ -48,6 +48,7 @@ impl 層の並べ替えの操作 {
             形Command::層を動かす {
                 層: self.動かす層.層(),
                 添字: 動かした後の添字,
+                捨てる値の扱い: 捨てる像の側の値の扱いKind::断る,
             },
         )
     }

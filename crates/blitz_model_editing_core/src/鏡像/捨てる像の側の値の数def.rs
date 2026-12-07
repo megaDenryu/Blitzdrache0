@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 /// 捨てる像の側の値の数とは、層を鏡像の層の下へ並べ替えるとき、元の側の値の鏡で置き換わって失われる像の側の値(頂点の移動・シェイプキーの変位)の数のことである。
 /// 零なら、並べ替えで失われる像の側の値は無い。
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub(crate) struct 捨てる像の側の値の数(usize);
+pub struct 捨てる像の側の値の数(usize);
 
 impl M不変Data for 捨てる像の側の値の数 {}
 impl MValueObject for 捨てる像の側の値の数 {}
@@ -15,8 +15,14 @@ impl 捨てる像の側の値の数 {
         Self(個数)
     }
 
-    pub(crate) fn 個数(self) -> usize {
+    /// 数を整数で返す。
+    pub fn 個数(self) -> usize {
         self.0
+    }
+
+    // 零か。零なら、並べ替えで失われる像の側の値は無い。
+    pub(crate) fn 零か(self) -> bool {
+        self.0 == 0
     }
 
     // 2つの数を足した数。シェイプキーの層は、キーごとの数を足して層の数にする。

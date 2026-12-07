@@ -14,14 +14,7 @@ impl UVの層 {
     // 今のメッシュの面の角の並び順に、控えの同じ面の角の UV を並べる。控えに無い面の角は None である。
     pub(super) fn calc識別子で追えたuvlist(&self, 入力: &位相つきのメッシュ) -> 識別子で追えたUVList {
         let 控えの面list = self.形().面list();
-        let 控えの面の最初の角list: Vec<usize> = 控えの面list
-            .iter()
-            .scan(0_usize, |次の添字, 面| {
-                let 最初の角 = *次の添字;
-                *次の添字 += 面.角の頂点list().len();
-                Some(最初の角)
-            })
-            .collect();
+        let 控えの面の最初の角list = self.形().calc面ごとの最初の角の添字list();
         let mut 面の添字map: Option<識別子を鍵にするMap<&面の識別子, usize>> = None;
         let mut 追えたuvlist = Vec::with_capacity(self.uvlist().len());
         for (添字, 面) in 入力.面list().iter().enumerate() {

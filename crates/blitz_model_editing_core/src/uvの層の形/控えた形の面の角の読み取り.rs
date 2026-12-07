@@ -9,4 +9,16 @@ impl 控えた形 {
     pub(crate) fn calc面の角の数(&self) -> usize {
         self.面list().iter().map(|面| 面.角の頂点list().len()).sum()
     }
+
+    // 面ごとに、その面の最初の角が、面の角の並び順の何番目かを並べた列。面の並び順である。
+    pub(crate) fn calc面ごとの最初の角の添字list(&self) -> Vec<usize> {
+        self.面list()
+            .iter()
+            .scan(0_usize, |次の添字, 面| {
+                let 最初の角 = *次の添字;
+                *次の添字 += 面.角の頂点list().len();
+                Some(最初の角)
+            })
+            .collect()
+    }
 }

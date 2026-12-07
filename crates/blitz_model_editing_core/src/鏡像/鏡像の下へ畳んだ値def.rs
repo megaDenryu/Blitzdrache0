@@ -28,6 +28,10 @@ impl<値> 鏡像の下へ畳んだ値<値> {
         self.捨てる数
     }
 
+    pub(crate) fn 値(&self) -> &値 {
+        &self.値
+    }
+
     pub(crate) fn into値(self) -> 値 {
         self.値
     }

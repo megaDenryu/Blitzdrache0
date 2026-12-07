@@ -26,6 +26,11 @@ impl 識別子で追えたUVList {
         if self.全部追えたか() { Ok(self.0.into_iter().flatten().collect()) } else { Err(self) }
     }
 
+    // 今のメッシュの面の角の並び順に、控えの同じ面の角の UV(追えなければ無し)を並べた列。
+    pub(super) fn uvlist(&self) -> &[Option<面の角のUV>] {
+        &self.0
+    }
+
     pub(super) fn 全部追えたか(&self) -> bool {
         self.0.iter().all(Option::is_some)
     }

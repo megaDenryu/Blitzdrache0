@@ -12,12 +12,16 @@ mod uvの層def;
 mod uvの層の生成errordef;
 #[path = "uvの層の形/uvの層の計算.rs"]
 mod uvの層の計算;
+#[path = "uvの層の形/uvの層の捨てる像の側の値の計算.rs"]
+mod uvの層の捨てる像の側の値の計算;
 #[path = "uvの層の形/位置で写し直す面の角.rs"]
 mod 位置で写し直す面の角;
 #[path = "uvの層の形/位置のビットdef.rs"]
 mod 位置のビットdef;
 #[path = "uvの層の形/控えた形の面の角の読み取り.rs"]
 mod 控えた形の面の角の読み取り;
+#[path = "uvの層の形/控えの面の角の索引def.rs"]
+mod 控えの面の角の索引def;
 #[path = "uvの層の形/識別子で追う面の角.rs"]
 mod 識別子で追う面の角;
 #[path = "uvの層の形/識別子で追えたuvlistdef.rs"]
