@@ -2,7 +2,7 @@
 
 use blitz_art_nouveau_ornament::幾何::点;
 use blitz_art_nouveau_ornament::描く操作の列::変換の行列;
-use blitz_art_nouveau_ornament::色::{塗りの色, 放射グラデーション, 線形グラデーション, 色の止まり};
+use blitz_art_nouveau_ornament::色::{塗りの色, 放射グラデーション, 線形グラデーション, 配色点};
 use blitz_design::{MValueObject, M不変Data};
 
 use super::色の成分;
@@ -39,9 +39,9 @@ impl 色の計算Kind {
     pub(super) fn calc色(&self, 点: 点) -> 色の成分 {
         match self {
             Self::単色(色) => *色,
-            Self::線形 { 画面から局所へ, グラデーション } => calc止まりの間の色(グラデーション.色の止まりlist().止まりlist(), calc収める前の線形の位置(グラデーション, 画面から局所へ.calc写した点(点)).clamp(0.0, 1.0)),
+            Self::線形 { 画面から局所へ, グラデーション } => calc配色点の間の色(グラデーション.配色点list().配色点list(), calc収める前の線形の位置(グラデーション, 画面から局所へ.calc写した点(点)).clamp(0.0, 1.0)),
             Self::放射 { 画面から局所へ, グラデーション } => match calc放射の位置(グラデーション, 画面から局所へ.calc写した点(点)) {
-                Some(位置) => calc止まりの間の色(グラデーション.色の止まりlist().止まりlist(), 位置),
+                Some(位置) => calc配色点の間の色(グラデーション.配色点list().配色点list(), 位置),
                 None => 色の成分::透明,
             },
         }
@@ -76,13 +76,13 @@ fn calc放射の位置(グラデーション: &放射グラデーション, 局�
     広がり.map(|広がり| 広がり.clamp(0.0, 1.0))
 }
 
-// グラデーションの上の位置の色。最初の止まりより前は最初の色、最後より後は最後の色、間は前後の止まりの色を混ぜる。同じ位置の止まりは後に足したものが勝つ。止まりが無ければ透明な黒(Canvas と同じ)。
-fn calc止まりの間の色(止まりlist: &[色の止まり], 位置: f64) -> 色の成分 {
-    let 次の番号 = 止まりlist.partition_point(|止まり| 止まり.位置() <= 位置);
-    let 前の止まり = 次の番号.checked_sub(1).and_then(|番号| 止まりlist.get(番号));
-    match (前の止まり, 止まりlist.get(次の番号)) {
+// グラデーションの上の位置の色。最初の配色点より前は最初の色、最後より後は最後の色、間は前後の配色点の色を混ぜる。同じ位置の配色点は後に足したものが勝つ。配色点が無ければ透明な黒(Canvas と同じ)。
+fn calc配色点の間の色(配色点list: &[配色点], 位置: f64) -> 色の成分 {
+    let 次の番号 = 配色点list.partition_point(|配色点| 配色点.位置() <= 位置);
+    let 前の配色点 = 次の番号.checked_sub(1).and_then(|番号| 配色点list.get(番号));
+    match (前の配色点, 配色点list.get(次の番号)) {
         (None, None) => 色の成分::透明,
-        (Some(止まり), None) | (None, Some(止まり)) => 色の成分::from色(止まり.色()),
+        (Some(配色点), None) | (None, Some(配色点)) => 色の成分::from色(配色点.色()),
         (Some(前), Some(次)) => 色の成分::from色(前.色()).calc間の色(&色の成分::from色(次.色()), (位置 - 前.位置()) / (次.位置() - 前.位置())),
     }
 }
