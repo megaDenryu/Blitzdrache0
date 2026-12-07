@@ -67,7 +67,7 @@
 | try_from番号 | エディター | try_from番号とは、区画の種類の番号から区画の種類を作ることであり、失敗すると理由を返す。旧称は「try_番号から読む」(区画Kind の関連関数) | `crates/blitz_chunk_editing_core/src/保存の形def/区画kind.rs` | 材料は番号であり、ファイルから読むのではない。「から読む」は使わず from〜を使う | o |  |
 | 高さデータが不正 | エディター | 高さデータが不正とは、世界のファイルを読めない理由のうち、高さの格子データが寸法と合わないか有限でない高さを持つ理由のことである。旧称は「高さの並びが不正」 | `crates/blitz_chunk_editing_core/src/保存の形def/世界のファイルのreaderror.rs` | 高さの格子データを「並び」と呼ぶのは非推奨語の一覧に当たる | o |  |
 | チャンクごとの区画の順序def | エディター | チャンクごとの区画の順序defとは、チャンクごとの区画を保存の形へ書き出す順序を決める、モジュールのことである。旧称は「チャンクごとの区画の並びdef」 | `crates/blitz_chunk_editing_core/src/保存の形def/チャンクごとの区画の順序def.rs` | 区画の順序づけを「並び」と呼ぶのは非推奨語の一覧に当たる。ファイル名の末尾の def は型を持つモジュールの決まりに従う | o |  |
-| 世界のファイルのreaderror | エディター | 世界のファイルのreaderrordefとは、世界のファイルのreadErrorを定義するモジュールのことである。旧称は「世界のファイルを読めない理由def」 | `crates/blitz_chunk_editing_core/src/保存の形def/世界のファイルのreaderror.rs` | 型の名前 readError と揃え、モジュール名に型の役割を言う | o |  |
+| 世界のファイルのreaderror | エディター | 世界のファイルのreaderrorとは、世界のファイルのreadErrorを定義するモジュールのことである。旧称は「世界のファイルを読めない理由def」 | `crates/blitz_chunk_editing_core/src/保存の形def/世界のファイルのreaderror.rs` | 型の名前 readError と揃え、モジュール名に型の役割を言う | o |  |
 | to保存の形のバイト列 | エディター | to保存の形のバイト列とは、世界のファイルを保存の形のバイト列へ変換する関数のことである。旧称は「世界のファイルを書く」 | `crates/blitz_chunk_editing_core/src/保存の形def.rs` | 戻り値はメモリ上のバイト列であり、ファイルへは書かない。操作の言葉 to〜を使う | o |  |
 | from区画割り | エディター | from区画割りとは、区画割りから保存の形の書き出しを作ることである。旧称は「見出しと区画割りから書き始める」 | `crates/blitz_chunk_editing_core/src/保存の形def.rs` | 材料から作るコンストラクタは from〜と書く | o |  |
 | try_parseバイト列 | エディター | try_parseバイト列とは、保存の形のバイト列を読み取り、世界のファイルを作ることであり、失敗すると理由を返す。旧称は「try_世界のファイルを読む」 | `crates/blitz_chunk_editing_core/src/保存の形def/保存の形の読み取りdef.rs` | 入力がバイト列の解析であり、操作の言葉 parse を使う。旧称は入力と出力を取り違えていた | o |  |
