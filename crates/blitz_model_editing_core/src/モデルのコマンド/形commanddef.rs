@@ -4,7 +4,7 @@
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
-use super::{モデルのUVCommand, モデルのシェイプキーCommand, モデルのスキンウェイトCommand, モデルの材質の層Command, 捨てる像の側の値の扱いKind};
+use super::{像の側の失われる値の扱いKind, モデルのUVCommand, モデルのシェイプキーCommand, モデルのスキンウェイトCommand, モデルの材質の層Command};
 use crate::層の積み重ねの形::{層の名前, 層の有効無効};
 use crate::{元の形の層, 層の識別子, 操作の層の中身, 操作の層の添字, 箱へ足す操作};
 
@@ -45,7 +45,7 @@ pub enum 形Command {
         /// 動かした後の操作の層の列での添字。
         添字: 操作の層の添字,
         /// 像の側に持つ値が失われるときの扱い。失われる値が無い並べ替えには影響しない。
-        捨てる値の扱い: 捨てる像の側の値の扱いKind,
+        捨てる値の扱い: 像の側の失われる値の扱いKind,
     },
     /// 操作の層の名前を変える。`None` は名前を外す。今の名前と同じなら断る。
     層の名前を変える {

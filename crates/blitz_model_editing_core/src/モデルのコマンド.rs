@@ -38,14 +38,14 @@ mod モデル全体の値の書き換えdef;
 mod モデル全体の値の置き換えdef;
 #[path = "モデルのコマンド/層の積み重ねのコマンドの確認.rs"]
 mod 層の積み重ねのコマンドの確認;
-#[path = "モデルのコマンド/層ごとの捨てる像の側の値def.rs"]
-mod 層ごとの捨てる像の側の値def;
-#[path = "モデルのコマンド/捨てる像の側の値の扱いkinddef.rs"]
-mod 捨てる像の側の値の扱いkinddef;
-#[path = "モデルのコマンド/捨てる像の側の値の要約def.rs"]
-mod 捨てる像の側の値の要約def;
-#[path = "モデルのコマンド/捨てる値を持つ層kinddef.rs"]
-mod 捨てる値を持つ層kinddef;
+#[path = "モデルのコマンド/層ごとの像の側の失われる値def.rs"]
+mod 層ごとの像の側の失われる値def;
+#[path = "モデルのコマンド/像の側の失われる値の扱いkinddef.rs"]
+mod 像の側の失われる値の扱いkinddef;
+#[path = "モデルのコマンド/像の側の失われる値の要約def.rs"]
+mod 像の側の失われる値の要約def;
+#[path = "モデルのコマンド/像の側の値が失われうる層kinddef.rs"]
+mod 像の側の値が失われうる層kinddef;
 #[path = "モデルのコマンド/形commanddef.rs"]
 mod 形commanddef;
 #[path = "モデルのコマンド/形のコマンドの確認errordef.rs"]
@@ -72,13 +72,13 @@ pub use モデル全体の値commanddef::モデル全体の値Command;
 pub use モデル全体の値のコマンドの確認errordef::モデル全体の値のコマンドの確認Error;
 pub use モデル全体の値の書き換えdef::モデル全体の値の書き換え;
 pub(crate) use モデル全体の値の置き換えdef::モデル全体の値の置き換え;
-pub use 層ごとの捨てる像の側の値def::層ごとの捨てる像の側の値;
+pub use 層ごとの像の側の失われる値def::層ごとの像の側の失われる値;
 pub use 形commanddef::形Command;
 pub use 形のコマンドの確認errordef::形のコマンドの確認Error;
 pub use 形の書き換えdef::形の書き換え;
-pub use 捨てる像の側の値の扱いkinddef::捨てる像の側の値の扱いKind;
-pub use 捨てる像の側の値の要約def::捨てる像の側の値の要約;
-pub use 捨てる値を持つ層kinddef::捨てる値を持つ層Kind;
+pub use 像の側の失われる値の扱いkinddef::像の側の失われる値の扱いKind;
+pub use 像の側の失われる値の要約def::像の側の失われる値の要約;
+pub use 像の側の値が失われうる層kinddef::像の側の値が失われうる層Kind;
 pub use 積み重ねの書き換えdef::積み重ねの書き換え;
 pub(crate) use 箱の操作の書き換えdef::箱の操作の書き換え;
 

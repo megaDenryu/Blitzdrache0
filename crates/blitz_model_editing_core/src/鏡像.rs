@@ -11,8 +11,8 @@ mod 前の鏡の像def;
 mod 残す側def;
 #[path = "鏡像/控えた面を元の側へ畳む計算.rs"]
 mod 控えた面を元の側へ畳む計算;
-#[path = "鏡像/捨てる像の側の値の数def.rs"]
-mod 捨てる像の側の値の数def;
+#[path = "鏡像/像の側の失われる値の数def.rs"]
+mod 像の側の失われる値の数def;
 #[path = "鏡像/鏡に映した変位の計算.rs"]
 mod 鏡に映した変位の計算;
 #[path = "鏡像/鏡像の下へ畳んだ値def.rs"]
@@ -83,7 +83,7 @@ pub(crate) use 前の鏡の像def::前の鏡の像;
 pub(crate) use 像を剥がした要素def::像を剥がした要素;
 pub(crate) use 像の側の要素の行き先def::像の側の要素の行き先;
 pub(crate) use 当て先の書き換えdef::当て先の書き換え;
-pub use 捨てる像の側の値の数def::捨てる像の側の値の数;
+pub use 像の側の失われる値の数def::像の側の失われる値の数;
 pub(crate) use 鏡像の下へ畳んだ値def::鏡像の下へ畳んだ値;
 pub use 残す側def::残す側;
 pub(crate) use 継ぎ目の頂点の表def::継ぎ目の頂点の表;
