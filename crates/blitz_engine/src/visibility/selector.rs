@@ -10,18 +10,18 @@
 //!
 //! 走査そのものは`可視判定と詳細段の選択`と`キャスター距離分布の走査`がこの型のメソッドとして持つ。
 
-use blitz_render::詳細段ごとの描画範囲;
+use blitz_render::段別描画範囲;
 
 use super::キャスター距離分布def::キャスター距離分布;
 use super::詳細段別の受け皿::詳細段別IDバッファ;
 
 #[derive(Default)]
-pub struct 可視個体と詳細段の選別係 {
+pub struct 可視個体と段の選別係 {
     pub(super) 詳細段別: 詳細段別IDバッファ,
     pub(super) 距離分布: キャスター距離分布,
 }
 
-impl 可視個体と詳細段の選別係 {
+impl 可視個体と段の選別係 {
     pub fn new() -> Self {
         Self::default()
     }
@@ -38,7 +38,7 @@ impl 可視個体と詳細段の選別係 {
     }
 
     /// そのフレームに積んだ全群の詳細段のパス別区間。
-    pub fn 詳細段範囲列(&self) -> &[詳細段ごとの描画範囲] {
+    pub fn 詳細段範囲列(&self) -> &[段別描画範囲] {
         self.詳細段別.詳細段範囲列()
     }
 

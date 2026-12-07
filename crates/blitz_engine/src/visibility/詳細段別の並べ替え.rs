@@ -16,7 +16,7 @@
 #[path = "詳細段別の並べ替え/tally.rs"]
 mod tally;
 
-use blitz_render::詳細段ごとの描画範囲;
+use blitz_render::段別描画範囲;
 
 use super::count::群のパス別可視数;
 use super::可視パス集合def::可視パス集合;
@@ -59,7 +59,7 @@ impl 詳細段ごとの並べ替え {
         }
     }
 
-    pub(super) fn 書き出す(&mut self, id列: &mut Vec<u32>, 詳細段範囲列: &mut Vec<詳細段ごとの描画範囲>) {
+    pub(super) fn 書き出す(&mut self, id列: &mut Vec<u32>, 詳細段範囲列: &mut Vec<段別描画範囲>) {
         let 基準 = id列.len();
         let 総数 = self.集計.書込位置を更新して描画範囲を積む(詳細段範囲列);
         id列.resize(基準 + calc書込位置のusize(総数), 0);

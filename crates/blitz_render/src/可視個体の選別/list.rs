@@ -1,11 +1,11 @@
-//! 選択の一覧と、その選択が指す可視ID列・詳細段ごとの描画範囲の本体。3つを1つの型にまとめるのは、
+//! 選択の一覧と、その選択が指す可視ID列・段別描画範囲の本体。3つを1つの型にまとめるのは、
 //! 区間が本体の内側に収まることとパス別の区間が列を隙間なく埋めることを生成の時点で確かめ、
 //! 以降の引き当てが範囲外も重なりも持ち得ないようにするためである。
 
 use super::selection::可視個体選択;
 use super::パス区間の配置::checkパス区間が列を隙間なく埋めるか;
 use super::可視ID列Error;
-use super::詳細段ごとの描画範囲def::詳細段ごとの描画範囲;
+use super::段別描画範囲def::段別描画範囲;
 use crate::error::レンダラーError;
 use crate::描画束iddef::描画束ID;
 
@@ -13,18 +13,18 @@ use crate::描画束iddef::描画束ID;
 #[derive(Clone, Copy)]
 pub(crate) struct 個体描画計画<'a> {
     pub(crate) id列: &'a [u32],
-    pub(crate) 詳細段範囲一覧: &'a [詳細段ごとの描画範囲],
+    pub(crate) 詳細段範囲一覧: &'a [段別描画範囲],
 }
 
 #[derive(Debug, Clone, Copy)]
 pub struct 可視個体選択一覧<'a> {
     選択一覧: &'a [可視個体選択],
     id列: &'a [u32],
-    詳細段範囲列: &'a [詳細段ごとの描画範囲],
+    詳細段範囲列: &'a [段別描画範囲],
 }
 
 impl<'a> 可視個体選択一覧<'a> {
-    pub fn try_new(選択一覧: &'a [可視個体選択], id列: &'a [u32], 詳細段範囲列: &'a [詳細段ごとの描画範囲]) -> Result<Self, レンダラーError> {
+    pub fn try_new(選択一覧: &'a [可視個体選択], id列: &'a [u32], 詳細段範囲列: &'a [段別描画範囲]) -> Result<Self, レンダラーError> {
         for 選択 in 選択一覧 {
             let 一覧 = Self { 選択一覧, id列, 詳細段範囲列 };
             一覧.check選択1件(*選択)?;

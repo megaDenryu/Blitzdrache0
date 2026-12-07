@@ -11,12 +11,12 @@ use super::パス別描画範囲def::パス別描画範囲;
 use super::可視パスdef::{可視ID列を読むパス数, 可視パス};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct 詳細段ごとの描画範囲 {
+pub struct 段別描画範囲 {
     個体数: u32,
     パス別: [パス別描画範囲; 可視ID列を読むパス数],
 }
 
-impl 詳細段ごとの描画範囲 {
+impl 段別描画範囲 {
     pub fn new(個体数: u32, パス別: [パス別描画範囲; 可視ID列を読むパス数]) -> Self {
         Self { 個体数, パス別 }
     }

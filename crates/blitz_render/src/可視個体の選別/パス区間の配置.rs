@@ -11,10 +11,10 @@
 
 use super::可視ID列Error;
 use super::可視パスdef::可視パス;
-use super::詳細段ごとの描画範囲def::詳細段ごとの描画範囲;
+use super::段別描画範囲def::段別描画範囲;
 use crate::error::レンダラーError;
 
-pub(super) fn checkパス区間が列を隙間なく埋めるか(詳細段範囲一覧: &[詳細段ごとの描画範囲], 列の長さ: usize) -> Result<(), レンダラーError> {
+pub(super) fn checkパス区間が列を隙間なく埋めるか(詳細段範囲一覧: &[段別描画範囲], 列の長さ: usize) -> Result<(), レンダラーError> {
     if 詳細段範囲一覧.is_empty() {
         return Err(可視ID列Error::詳細段なし.into());
     }
