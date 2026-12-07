@@ -18,7 +18,7 @@ mod 視線の光線の作り方;
 use std::time::Instant;
 
 use blitz_chunk_editing_view::画面の面の向き;
-use blitz_display::アプリのウインドウdef::{論理画素あたりの物理画素数, 物理画素の実数, 論理座標の矩形Error};
+use blitz_display::アプリのウインドウdef::{物理画素の実数, 論理座標の矩形Error, 論理画素あたりの物理画素数};
 use blitz_editor_view::{シーンビュー欄の前回の状態, 倍精度の位置, 軸の三脚, 軸の三脚の向き};
 use blitz_engine::世界の境界箱;
 use blitz_math::ワールド;

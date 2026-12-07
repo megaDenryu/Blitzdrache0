@@ -9,8 +9,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{お知らせ, エディターの画面};
 use blitz_editor_web_core::自動保存ErrorList;
 
-use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::再描画の予定def::再描画の予定;
+use crate::失敗を知らせる文def::失敗を知らせる文;
 
 /// お知らせ欄への命令とは、エディターの画面のお知らせ欄へ、お知らせを出すか、完了(済んだことの文)を知らせるか、失敗(できなかったことと理由)を知らせるか、起動のときの失敗(出している失敗のお知らせの文へつなぐ)を知らせるか、出している失敗のお知らせを消すかの命令のことである。
 #[derive(Debug, Clone, PartialEq)]

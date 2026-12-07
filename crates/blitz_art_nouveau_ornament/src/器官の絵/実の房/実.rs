@@ -4,7 +4,7 @@ use std::f64::consts::TAU;
 
 use crate::幾何::{円, 点, 角};
 use crate::描く操作の列::描く操作の列;
-use crate::色::{放射グラデーション, リトグラフの色};
+use crate::色::{リトグラフの色, 放射グラデーション};
 use crate::補間と乱数::{行き過ぎの量, 補間};
 
 const 零の角: 角 = 角::fromラジアン(0.0);

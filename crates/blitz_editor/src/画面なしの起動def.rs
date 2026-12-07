@@ -17,13 +17,13 @@ use blitz_editor_gateway::{Webの画面フォルダー, ポートの方式, ポ�
 use blitz_editor_web_core::道具の通信の変換の登録簿のビルダー;
 use winit::event_loop::EventLoopProxy;
 
-use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::イベントループの受け手def::web配信def::Web配信;
 use crate::イベントループの受け手def::自動保存の復旧の仕方def::自動保存の復旧の仕方;
 use crate::エディターのイベントループへ送る出来事def::エディターのイベントループへ送る出来事;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::使い始めたプロジェクトdef::使い始めたプロジェクト;
 use crate::使い始めたプロジェクトフォルダーdef::使い始めたプロジェクトフォルダー;
+use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::本物の道具を足す工程::本物の道具を足す;
 use crate::自動保存の扱いdef::自動保存の扱い;
 use crate::起動の指定def::起動の指定のreadError;

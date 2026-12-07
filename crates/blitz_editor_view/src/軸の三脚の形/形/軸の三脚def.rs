@@ -5,7 +5,7 @@
 //! 長さは論理画素で決め、その描画の論理画素あたりの物理画素数で物理画素へ直す。画面の倍率が高くても同じ大きさに見えるためである。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::アプリのウインドウdef::{論理画素あたりの物理画素数, 物理画素の実数};
+use blitz_display::アプリのウインドウdef::{物理画素の実数, 論理画素あたりの物理画素数};
 use blitz_editor_core::座標軸;
 use blitz_math::ワールド;
 

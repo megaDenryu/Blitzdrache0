@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「配置情報の約束」の「ギズモ」の4・8。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::アプリのウインドウdef::{論理画素あたりの物理画素数, 物理画素の実数};
+use blitz_display::アプリのウインドウdef::{物理画素の実数, 論理画素あたりの物理画素数};
 use blitz_math::ワールド;
 
 use crate::{ギズモの原点と取っ手の長さ, ギズモの取っ手, ギズモの線};

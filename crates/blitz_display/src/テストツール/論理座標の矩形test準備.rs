@@ -2,7 +2,7 @@
 
 use blitz_render::ウィンドウ寸法;
 
-use crate::アプリのウインドウdef::{論理画素あたりの物理画素数, 論理座標の矩形};
+use crate::アプリのウインドウdef::{論理座標の矩形, 論理画素あたりの物理画素数};
 
 pub(crate) fn 矩形(最小: [f32; 2], 最大: [f32; 2]) -> 論理座標の矩形 {
     let eguiの矩形 = egui::Rect::from_min_max(egui::pos2(最小[0], 最小[1]), egui::pos2(最大[0], 最大[1]));

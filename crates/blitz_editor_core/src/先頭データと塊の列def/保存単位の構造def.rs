@@ -7,8 +7,8 @@ use blitz_design::{MValueObject, M不変Data};
 use super::バイト数をu64へ変換する;
 use super::ファイル内の範囲def::ファイル内の範囲;
 use super::保存単位のreaderrordef::保存単位のreadError;
-use super::保存単位の範囲とヘッダーdef::保存単位の範囲とヘッダー;
 use super::保存単位のヘッダーdef::保存単位のヘッダー;
+use super::保存単位の範囲とヘッダーdef::保存単位の範囲とヘッダー;
 use super::塊の表の組def::塊の表の組;
 use super::容れ物の読み込み元def::容れ物の読み込み元;
 use crate::塊の識別子;
@@ -69,7 +69,10 @@ impl 保存単位の構造 {
         }
         Ok(保存単位の構造と塊の範囲 {
             構造: Self {
-                ヘッダー, 保存単位の範囲, 本体の範囲, 新しい塊の数
+                ヘッダー,
+                保存単位の範囲,
+                本体の範囲,
+                新しい塊の数,
             },
             塊の範囲map,
         })

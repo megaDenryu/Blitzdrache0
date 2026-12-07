@@ -20,7 +20,7 @@ pub(super) struct シャドウ計測指定 {
     キャスター余白: Option<String>,     // `--caster-margin <メートル>`
     個体を影から外す: bool,             // `--no-instance-shadow`
     全キャスターを外す: bool,           // `--no-shadow-casters`
-    詳細段選択を止める: bool,               // `--no-instance-lod`。全個体を最詳細段で描く
+    詳細段選択を止める: bool,           // `--no-instance-lod`。全個体を最詳細段で描く
     カメラ方位度: Option<String>,       // `--camera-yaw <度>`。個体密度分布が違う視点を選ぶ
     カメラずれ: Option<String>,         // `--camera-nudge <メートル>`。方位と組み合わせて別位置へ移す
     最大影距離: Option<String>,         // `--max-shadow-distance <メートル>`。多段設定の最大影距離を差し替える

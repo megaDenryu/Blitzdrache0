@@ -7,7 +7,7 @@ use super::保存単位のreaderrordef::保存単位のreadError;
 use super::保存単位の構造の列def::保存単位の候補;
 use super::前の保存単位の塊を読む::try_read前の保存単位の塊;
 use super::容れ物の読み込み元def::容れ物の読み込み元;
-use crate::{塊の識別子, 容れ物の読み込み結果, 識別子の付いた塊, 先頭データと塊の列};
+use crate::{先頭データと塊の列, 塊の識別子, 容れ物の読み込み結果, 識別子の付いた塊};
 
 // 候補の本体を読み切り、CRC-32 を確かめた値。
 pub(super) struct 読んだ保存単位 {
@@ -18,7 +18,9 @@ pub(super) struct 読んだ保存単位 {
 
 impl 読んだ保存単位 {
     pub(super) fn from本体(新しい塊map: HashMap<塊の識別子, 識別子の付いた塊>, 先頭データ: Vec<u8>, 目録の識別子list: Vec<塊の識別子>) -> Self {
-        Self { 新しい塊map, 先頭データ, 目録の識別子list }
+        Self {
+            新しい塊map, 先頭データ, 目録の識別子list
+        }
     }
 
     pub(super) fn try_into容れ物の読み込み結果<読み込み元の型: 容れ物の読み込み元>(
@@ -26,7 +28,9 @@ impl 読んだ保存単位 {
         読み込み元: &mut 読み込み元の型,
         候補: &保存単位の候補<'_>,
     ) -> Result<容れ物の読み込み結果, 保存単位のreadError<読み込み元の型::入出力Error>> {
-        let Self { 新しい塊map, 先頭データ, 目録の識別子list } = self;
+        let Self {
+            新しい塊map, 先頭データ, 目録の識別子list
+        } = self;
         let mut 前の保存単位の識別子set = HashSet::new();
         let mut 前の保存単位の塊の位置list = Vec::new();
         for &識別子 in &目録の識別子list {

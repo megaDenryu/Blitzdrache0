@@ -12,16 +12,16 @@ use std::time::SystemTime;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::容れ物のファイルの確認errordef::容れ物のファイルの確認Error;
 use crate::先頭データと塊の列def::{保存単位の範囲とヘッダー, 保存単位を1つだけ持つ容れ物, 書く保存単位, 追記前に取得したファイルの状態};
-use crate::{塊の識別子, 先頭データと塊の列};
+use crate::容れ物のファイルの確認errordef::容れ物のファイルの確認Error;
+use crate::{先頭データと塊の列, 塊の識別子};
 
 /// 容れ物の書き込み済み情報とは、容れ物のファイルにすでに書いてある塊の識別子の集まりと、最後の保存単位の範囲とヘッダーと、ファイルの最終更新時刻を持つ値のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 容れ物の書き込み済み情報 {
-    識別子set: HashSet<塊の識別子>,     // ファイルの中の全部の塊。目録が指さない古い塊を含む
+    識別子set: HashSet<塊の識別子>,           // ファイルの中の全部の塊。目録が指さない古い塊を含む
     最後の保存単位: 保存単位の範囲とヘッダー, // 最後に書いた保存単位、または読んで採った最後の保存単位
-    最終更新時刻: Option<SystemTime>,   // 書いた直後か読んだときのファイルの最終更新時刻。無ければ末尾へ足さない
+    最終更新時刻: Option<SystemTime>,         // 書いた直後か読んだときのファイルの最終更新時刻。無ければ末尾へ足さない
 }
 
 impl M不変Data for 容れ物の書き込み済み情報 {}
@@ -48,7 +48,9 @@ impl 容れ物の書き込み済み情報 {
     }
 
     // 採った保存単位までの新しい塊の識別子と、採った保存単位の範囲とヘッダーと、読んだファイルの最終更新時刻から作る。
-    pub(crate) fn try_from読んだ識別子と最後の保存単位(識別子iter: impl Iterator<Item = 塊の識別子>, 最後の保存単位: 保存単位の範囲とヘッダー, 最終更新時刻: Option<SystemTime>) -> Result<Self, TryReserveError> {
+    pub(crate) fn try_from読んだ識別子と最後の保存単位(
+        識別子iter: impl Iterator<Item = 塊の識別子>, 最後の保存単位: 保存単位の範囲とヘッダー, 最終更新時刻: Option<SystemTime>
+    ) -> Result<Self, TryReserveError> {
         let mut 識別子set = HashSet::new();
         for 識別子 in 識別子iter {
             識別子set.try_reserve(1)?;

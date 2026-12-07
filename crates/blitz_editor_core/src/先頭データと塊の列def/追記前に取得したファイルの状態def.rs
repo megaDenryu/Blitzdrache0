@@ -9,8 +9,8 @@ use std::time::SystemTime;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_file::ファイルの大きさと最終更新時刻;
 
-use super::保存単位の範囲とヘッダーdef::保存単位の範囲とヘッダー;
 use super::保存単位のヘッダーdef::保存単位のヘッダー;
+use super::保存単位の範囲とヘッダーdef::保存単位の範囲とヘッダー;
 
 /// 追記前に取得したファイルの状態とは、末尾へ追記する前に開いたファイルから取った、大きさと最終更新時刻と、最後の保存単位の位置から読んだ保存単位のヘッダーの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

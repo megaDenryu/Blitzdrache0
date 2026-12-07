@@ -6,7 +6,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_render::{UIシザー矩形px, ウィンドウ寸法, シーンの描画寸法, シーンを描く矩形, 提示画像の中の物理画素の位置};
 
-use super::super::{UIが覆う物理画素の矩形, 論理画素あたりの物理画素数, 論理座標の実数};
+use super::super::{UIが覆う物理画素の矩形, 論理座標の実数, 論理画素あたりの物理画素数};
 
 // 左上の角は右下の角より右や下にあってもよく、その場合の幅と高さは0として扱う。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

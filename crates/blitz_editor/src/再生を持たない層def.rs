@@ -13,13 +13,13 @@ use blitz_editor_view::{ゲームビューの欄へ重ねるもの, 再生の操
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
-use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューの集まりdef::この描画の描く対象;
 use crate::再生の層def::{
     ゲームの1フレームの描画報告, 再生の停止の答え, 再生の層, 再生の層が借りるもの, 再生の選択肢Listの読み直しResult, 再生を始める準備, 出来事の振り分けResult, 描画の生成条件がゲームと合うかの判定Result, 編集中の世界の書き出しResult,
     遊ぶ世界の出どころ, 遊ぶ世界の生成Error,
 };
+use crate::失敗を知らせる文def::失敗を知らせる文;
 
 /// 再生を持たない層とは、再生を持たないエディターの、何もしない再生の層のことである。
 pub(crate) struct 再生を持たない層;

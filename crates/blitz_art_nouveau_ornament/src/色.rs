@@ -2,12 +2,12 @@
 //!
 //! グラデーションは Canvas の `createLinearGradient` と `createRadialGradient` の写しであり、座標は、塗る操作か線を引く操作がその時点で持つ変換の行列で解釈する。
 
+#[path = "色/リトグラフの色.rs"]
+pub mod リトグラフの色;
 #[path = "色/塗りの色def.rs"]
 mod 塗りの色def;
 #[path = "色/放射グラデーションdef.rs"]
 mod 放射グラデーションdef;
-#[path = "色/リトグラフの色.rs"]
-pub mod リトグラフの色;
 #[path = "色/線形グラデーションdef.rs"]
 mod 線形グラデーションdef;
 #[path = "色/色def.rs"]

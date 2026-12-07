@@ -8,6 +8,8 @@
 mod ファイル内の範囲def;
 #[path = "先頭データと塊の列def/保存単位のreaderrordef.rs"]
 mod 保存単位のreaderrordef;
+#[path = "先頭データと塊の列def/保存単位のヘッダーdef.rs"]
+mod 保存単位のヘッダーdef;
 #[path = "先頭データと塊の列def/保存単位の本体def.rs"]
 mod 保存単位の本体def;
 #[path = "先頭データと塊の列def/保存単位の本体の読み手def.rs"]
@@ -18,8 +20,6 @@ mod 保存単位の構造def;
 mod 保存単位の構造の列def;
 #[path = "先頭データと塊の列def/保存単位の範囲とヘッダーdef.rs"]
 mod 保存単位の範囲とヘッダーdef;
-#[path = "先頭データと塊の列def/保存単位のヘッダーdef.rs"]
-mod 保存単位のヘッダーdef;
 #[path = "先頭データと塊の列def/保存単位を1つだけ持つ容れ物def.rs"]
 mod 保存単位を1つだけ持つ容れ物def;
 #[path = "先頭データと塊の列def/前の保存単位の塊を読む.rs"]

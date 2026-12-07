@@ -4,7 +4,7 @@ use std::f64::consts::TAU;
 
 use crate::幾何::{円, 点, 角};
 use crate::描く操作の列::描く操作の列;
-use crate::色::{放射グラデーション, リトグラフの色, 色};
+use crate::色::{リトグラフの色, 放射グラデーション, 色};
 use crate::補間と乱数::補間;
 
 pub(super) fn 影を描く(列: &mut 描く操作の列, 咲き具合: f64) {

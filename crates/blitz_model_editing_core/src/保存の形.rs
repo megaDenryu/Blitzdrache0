@@ -23,10 +23,10 @@ mod スキンの層素データdef;
 mod モデルのreaderrordef;
 #[path = "保存の形/モデルの値の確認errordef.rs"]
 mod モデルの値の確認errordef;
-#[path = "保存の形/モデルの形素データdef.rs"]
-mod モデルの形素データdef;
 #[path = "保存の形/モデルの先頭データの素データdef.rs"]
 mod モデルの先頭データの素データdef;
+#[path = "保存の形/モデルの形素データdef.rs"]
+mod モデルの形素データdef;
 #[path = "保存の形/モデルの骨格の値の確認errordef.rs"]
 mod モデルの骨格の値の確認errordef;
 #[path = "保存の形/モデルの骨格素データdef.rs"]

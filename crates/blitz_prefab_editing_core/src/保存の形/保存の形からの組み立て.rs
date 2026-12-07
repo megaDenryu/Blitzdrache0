@@ -8,7 +8,7 @@ use blitz_editor_core::{ファイルと使い回す符号化結果, 塊の識別
 use blitz_model_editing_core::{モデルの骨格, 形, 形の識別子};
 
 use super::ノード素データdef::ノード素データ;
-use super::{プレハブのreadError, プレハブの値の確認Error, プレハブの符号化結果, プレハブの先頭データの素データ};
+use super::{プレハブのreadError, プレハブの値の確認Error, プレハブの先頭データの素データ, プレハブの符号化結果};
 use crate::{アセットの識別子, ゲームオブジェクトの木, ゲームオブジェクトの識別子, プレハブ, 共有される形, 形Map, 形の名前, 形の項目};
 
 impl プレハブの先頭データの素データ {

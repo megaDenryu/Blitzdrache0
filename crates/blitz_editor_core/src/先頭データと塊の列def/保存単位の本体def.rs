@@ -9,7 +9,7 @@ use std::collections::HashSet;
 use super::バイト数をu64へ変換する;
 use super::保存単位のヘッダーdef::保存単位のヘッダー;
 use super::塊の表の組def::塊の表の組;
-use crate::{塊の識別子, 識別子の付いた塊, 先頭データと塊の列};
+use crate::{先頭データと塊の列, 塊の識別子, 識別子の付いた塊};
 
 // 新しい塊の数と目録の塊の数を書く u32 のバイト数。
 const 塊の数のバイト数: usize = 4;

@@ -13,7 +13,7 @@ mod 骨の拾い方;
 mod 骨の描き方;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_display::アプリのウインドウdef::{論理画素あたりの物理画素数, 物理画素の実数};
+use blitz_display::アプリのウインドウdef::{物理画素の実数, 論理画素あたりの物理画素数};
 use blitz_editor_view::{シーンビューの中の画素の位置, シーンビューへ重ねる線, 世界の点を映せる投影};
 
 use crate::ワールドの見せる骨の根と先def::ワールドの見せる骨の根と先;
@@ -43,7 +43,9 @@ impl 骨の折れ線List {
         let 丸の半径 = 倍率.calc論理画素の長さの物理画素(論理画素での丸の半径)?;
         let 骨list = 根と先list.iter().filter_map(|骨| 投影した骨::from見せる骨と投影(骨, 投影, 丸の半径)).collect();
         Some(Self {
-            骨list, 選び, 一論理画素あたりの物理画素の長さ
+            骨list,
+            選び,
+            一論理画素あたりの物理画素の長さ,
         })
     }
 

@@ -21,9 +21,7 @@ impl 線形グラデーション {
     /// 始点と終点から、配色点の無いグラデーションを作る。
     pub fn from始点と終点(始点: 点, 終点: 点) -> Self {
         Self {
-            始点,
-            終点,
-            配色点list: 配色点List::default(),
+            始点, 終点, 配色点list: 配色点List::default()
         }
     }
 
