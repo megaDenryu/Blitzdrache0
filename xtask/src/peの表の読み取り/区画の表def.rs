@@ -2,7 +2,7 @@
 //!
 //! 区画の中でも、ファイルに実体が無い範囲(区画の大きさがファイル上の実体より大きい部分)を指すアドレスは、直さずにエラーを返す。
 
-use super::peの表のparseerror::PEの表のparseError;
+use super::peの表のparse_error::PEの表のparseError;
 use super::バイト列の読み手def::バイト列の読み手;
 use super::ファイル上の位置def::ファイル上の位置;
 use super::相対仮想アドレスdef::相対仮想アドレス;

@@ -7,7 +7,7 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::目録;
 
-use crate::目録のファイルのreaderror::目録のファイルのreadError;
+use crate::目録のファイルのread_error::目録のファイルのreadError;
 use crate::目録の状態def::目録の状態;
 
 /// 届いた目録の状態とは、層6が1回の読み込みで作った目録の状態を、複製時のコピーを避けるために共有した値のことである。中身が同じ目録の状態を持つ値どうしは等しい。

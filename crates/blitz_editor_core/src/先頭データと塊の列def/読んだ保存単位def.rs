@@ -3,7 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use super::保存単位のreaderror::保存単位のreadError;
+use super::保存単位のread_error::保存単位のreadError;
 use super::保存単位の構造の列def::保存単位の候補;
 use super::前の保存単位の塊を読む::try_read前の保存単位の塊;
 use super::容れ物の読み込み元def::容れ物の読み込み元;

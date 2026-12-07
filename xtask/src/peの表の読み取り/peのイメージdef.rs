@@ -4,7 +4,7 @@
 //! 表の相対仮想アドレスをファイルの範囲へ直して借りることである。表の中身(公開表・取り込みの表)の意味は、それぞれの表の型が読む。
 //! 読めるのは64ビットの形(任意ヘッダの魔法の数が 0x020b)だけである。32ビットの形は合格にせず、対応しない形のエラーで返す。
 
-use super::peの表のparseerror::PEの表のparseError;
+use super::peの表のparse_error::PEの表のparseError;
 use super::バイト列の読み手def::バイト列の読み手;
 use super::ファイル上の位置def::ファイル上の位置;
 use super::区画の表def::区画の表;

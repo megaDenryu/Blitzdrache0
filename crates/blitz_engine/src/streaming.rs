@@ -48,8 +48,8 @@ mod リセット世代def;
 mod 固定経路def;
 #[path = "streaming/固定経路の生成error.rs"]
 mod 固定経路の生成error;
-#[path = "streaming/実行時チャンク目録のreaderror.rs"]
-mod 実行時チャンク目録のreaderror;
+#[path = "streaming/実行時チャンク目録のread_error.rs"]
+mod 実行時チャンク目録のread_error;
 #[path = "streaming/実行時チャンク目録のファイルdef.rs"]
 mod 実行時チャンク目録のファイルdef;
 #[path = "streaming/観測済み読込量def.rs"]
@@ -85,7 +85,7 @@ pub use メモリの見積::{try_calcチャンクメモリ量の見積, スト�
 pub use リセット世代def::リセット世代;
 pub use 固定経路def::固定経路;
 pub use 固定経路の生成error::固定経路の生成Error;
-pub use 実行時チャンク目録のreaderror::実行時チャンク目録のreadError;
+pub use 実行時チャンク目録のread_error::実行時チャンク目録のreadError;
 pub use 実行時チャンク目録のファイルdef::実行時チャンク目録のファイル;
 pub use 観測済み読込量def::観測済み読込量;
 pub use 退避結果def::退避結果;

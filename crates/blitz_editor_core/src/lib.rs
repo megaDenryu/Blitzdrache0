@@ -140,8 +140,8 @@ mod 塊の識別子の発行元の生成error;
 mod 壊れていたファイルの退避error;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
-#[path = "容れ物のreaderror.rs"]
-mod 容れ物のreaderror;
+#[path = "容れ物のread_error.rs"]
+mod 容れ物のread_error;
 #[path = "容れ物のファイルの確認error.rs"]
 mod 容れ物のファイルの確認error;
 #[path = "容れ物の固定の識別値def.rs"]
@@ -240,8 +240,8 @@ mod 編集ファイルを開くerror;
 mod 自動で書き戻すファイルdef;
 #[path = "自動保存error.rs"]
 mod 自動保存error;
-#[path = "自動保存errorlist.rs"]
-mod 自動保存errorlist;
+#[path = "自動保存error_list.rs"]
+mod 自動保存error_list;
 #[path = "自動保存のファイルdef.rs"]
 mod 自動保存のファイルdef;
 #[path = "自動保存のファイルと失敗の通知状態def.rs"]
@@ -338,7 +338,7 @@ pub use 塊の識別子def::塊の識別子;
 pub use 塊の識別子の発行元def::塊の識別子の発行元;
 pub use 塊の識別子の発行元の生成error::塊の識別子の発行元の生成Error;
 pub use 壊れていたファイルの退避error::壊れていたファイルの退避Error;
-pub use 容れ物のreaderror::容れ物のreadError;
+pub use 容れ物のread_error::容れ物のreadError;
 pub use 容れ物の固定の識別値def::容れ物の固定の識別値;
 pub use 容れ物の書き込み済み情報def::容れ物の書き込み済み情報;
 pub use 容れ物の見出しdef::容れ物の見出し;
@@ -380,7 +380,7 @@ pub use 編集ファイルの更新番号def::編集ファイルの更新番号;
 pub use 編集ファイルを開くerror::編集ファイルを開くError;
 pub use 自動で書き戻すファイルdef::自動で書き戻すファイル;
 pub use 自動保存error::自動保存Error;
-pub use 自動保存errorlist::自動保存ErrorList;
+pub use 自動保存error_list::自動保存ErrorList;
 pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補list::自動保存の候補List;
 pub use 自動保存の復旧def::自動保存の復旧;

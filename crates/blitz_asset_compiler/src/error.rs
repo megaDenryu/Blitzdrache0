@@ -1,13 +1,13 @@
 //! glTF読込と画像デコードの型付きエラー。
 mod scatter;
-#[path = "error/ソースのgltfのparseerror.rs"]
-mod ソースのgltfのparseerror;
-#[path = "error/ソースのgltfのreaderror.rs"]
-mod ソースのgltfのreaderror;
+#[path = "error/ソースのgltfのparse_error.rs"]
+mod ソースのgltfのparse_error;
+#[path = "error/ソースのgltfのread_error.rs"]
+mod ソースのgltfのread_error;
 #[path = "error/ソースのgltfの値の確認error.rs"]
 mod ソースのgltfの値の確認error;
-#[path = "error/ソースのファイルのreaderror.rs"]
-mod ソースのファイルのreaderror;
+#[path = "error/ソースのファイルのread_error.rs"]
+mod ソースのファイルのread_error;
 #[path = "error/チャンク目録.rs"]
 mod チャンク目録;
 #[path = "error/テクスチャの格納error.rs"]
@@ -17,10 +17,10 @@ mod 植生の配置error;
 #[path = "error/画像の復号error.rs"]
 mod 画像の復号error;
 pub use scatter::散布のコンパイルError;
-pub use ソースのgltfのparseerror::ソースのglTFのparseError;
-pub use ソースのgltfのreaderror::ソースのglTFのreadError;
+pub use ソースのgltfのparse_error::ソースのglTFのparseError;
+pub use ソースのgltfのread_error::ソースのglTFのreadError;
 pub use ソースのgltfの値の確認error::ソースのglTFの値の確認Error;
-pub use ソースのファイルのreaderror::ソースのファイルのreadError;
+pub use ソースのファイルのread_error::ソースのファイルのreadError;
 pub(crate) use チャンク目録::チャンク目録のコンパイルError;
 pub use テクスチャの格納error::テクスチャの格納のコンパイルError;
 pub use 植生の配置error::植生の配置のコンパイルError;

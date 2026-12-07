@@ -6,7 +6,7 @@
 use super::catalog::カタログ;
 use super::id::アセットID;
 use super::シーンデータdef::シーンデータ;
-use super::実行時シーンのreaderror::実行時シーンのreadError;
+use super::実行時シーンのread_error::実行時シーンのreadError;
 use super::実行時形式::try_実行時形式からシーンを読む;
 use super::実行時形式のファイルdef::実行時形式のファイル;
 
