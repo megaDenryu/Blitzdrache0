@@ -1101,3 +1101,7 @@ crates/blitz_prefab_editing_core/src/近似したローカル変換def.rs,7d2440
 crates/blitz_prefab_editing_core/src/近似したローカル変換def/三次の正方行列def.rs,7b1dda1819e27cc682d66630dd37b9e0091cbe60,2026-12-04
 crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs,1f89f26481dbcff378439c1355257f6b4acbe724,2026-12-02
 xtask/src/conform/ドキュメントの節.rs,58cad38e4a718545f207f274d97653541485528b,2026-12-07
+crates/blitz_log/src/プロセス番号def.rs,5ce4b3f7197133cc89c4bc4528977ff0e49bd5ee,2026-12-07
+crates/blitz_log/src/ログの出力元def.rs,985992c6bcf297b943fba3f56e0be7c63acdc005,2026-12-07
+crates/blitz_log/src/ログの書き手def/ログの受け手の実装.rs,95f62bd13a94dc731f374a47186f3f9b232a142c,2026-12-07
+crates/blitz_log/src/ログの重要度def.rs,0479fe18ac7c93b8a0261d4c760c7250c2268b69,2026-12-07
