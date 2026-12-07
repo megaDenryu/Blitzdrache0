@@ -4,8 +4,7 @@ use crate::{ログの1件, ログの書き手, ログの重要度, ログを出�
 
 impl log::Log for ログの書き手 {
     fn enabled(&self, メタデータ: &log::Metadata<'_>) -> bool {
-        メタデータ.target().starts_with(受け取るログの場所の接頭辞)
-            && ログの重要度::from外部の重要度(メタデータ.level()).is_some()
+        メタデータ.target().starts_with(受け取るログの場所の接頭辞) && ログの重要度::from外部の重要度(メタデータ.level()).is_some()
     }
 
     fn log(&self, 記録: &log::Record<'_>) {
