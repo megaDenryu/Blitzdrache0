@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_render::{ウィンドウ寸法, 提示画像の中の物理画素の位置};
 use egui::{Pos2, Rect, pos2};
 
-use super::{UIが覆う物理画素の矩形, 点あたり画素数, 論理座標の矩形};
+use super::{UIが覆う物理画素の矩形, 論理画素あたりの物理画素数, 論理座標の矩形};
 
 /// UIが覆う物理画素の三角形とは、提示画像の物理座標に写した3頂点と、切り抜きの内側で候補になる範囲を持つ値である。
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -18,7 +18,7 @@ impl M不変Data for UIが覆う物理画素の三角形 {}
 impl MValueObject for UIが覆う物理画素の三角形 {}
 
 impl UIが覆う物理画素の三角形 {
-    pub(super) fn from論理座標の頂点(頂点: [Pos2; 3], 切り抜き: Rect, 倍率: 点あたり画素数, ウィンドウ: ウィンドウ寸法) -> Option<Self> {
+    pub(super) fn from論理座標の頂点(頂点: [Pos2; 3], 切り抜き: Rect, 倍率: 論理画素あたりの物理画素数, ウィンドウ: ウィンドウ寸法) -> Option<Self> {
         let 外接矩形 = Rect::from_points(&頂点).intersect(切り抜き);
         if !外接矩形.is_positive() {
             return None;

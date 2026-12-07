@@ -3,12 +3,12 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::点あたり画素数;
+use super::論理画素あたりの物理画素数;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 enum テクスチャKind {
     共有(egui::TextureId),
-    グリフアトラス(点あたり画素数),
+    グリフアトラス(論理画素あたりの物理画素数),
 }
 
 impl M不変Data for テクスチャKind {}
@@ -24,7 +24,7 @@ impl M不変Data for 描画用のテクスチャ識別子 {}
 impl MValueObject for 描画用のテクスチャ識別子 {}
 
 impl 描画用のテクスチャ識別子 {
-    pub(super) fn from_eguiの識別子と倍率(識別子: egui::TextureId, 倍率: 点あたり画素数) -> Self {
+    pub(super) fn from_eguiの識別子と倍率(識別子: egui::TextureId, 倍率: 論理画素あたりの物理画素数) -> Self {
         let 種類 = match 識別子 {
             egui::TextureId::Managed(0) => テクスチャKind::グリフアトラス(倍率),
             共有の識別子 => テクスチャKind::共有(共有の識別子),
@@ -32,7 +32,7 @@ impl 描画用のテクスチャ識別子 {
         Self { 種類 }
     }
 
-    pub(super) fn グリフアトラスの倍率(self) -> Option<点あたり画素数> {
+    pub(super) fn グリフアトラスの倍率(self) -> Option<論理画素あたりの物理画素数> {
         match self.種類 {
             テクスチャKind::グリフアトラス(倍率) => Some(倍率),
             テクスチャKind::共有(_) => None,
