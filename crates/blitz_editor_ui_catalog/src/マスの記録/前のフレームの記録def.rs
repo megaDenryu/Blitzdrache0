@@ -37,7 +37,7 @@ fn 描き手を呼んだときの注記の行list(記録list: &[描き手が呼�
     for 記録 in 記録list {
         *種類ごとの数.entry(記録.種類()).or_default() += 1;
     }
-    let 種類の行 = format!("描き手が呼ばれた部品: {}", 種類ごとの数.keys().map(|種類| 種類.名前()).collect::<Vec<_>>().join("・"));
+    let 種類の行 = format!("描き手が呼ばれた部品の種類: {}", 種類ごとの数.keys().map(|種類| 種類.名前()).collect::<Vec<_>>().join("・"));
     let mut 種類ごとの番号: BTreeMap<記録した部品の種類, usize> = BTreeMap::new();
     let mut 行list = vec![種類の行];
     for 記録 in 記録list {
