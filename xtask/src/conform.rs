@@ -87,8 +87,6 @@ pub(crate) mod 判定付きの数def;
 pub(crate) mod 剛体の生の3つ組;
 #[path = "conform/助詞形の参照.rs"]
 mod 助詞形の参照;
-#[path = "conform/読み取った節の参照def.rs"]
-mod 読み取った節の参照def;
 #[path = "conform/原文の字句解析.rs"]
 pub(crate) mod 原文の字句解析;
 #[path = "conform/型の分量の経過観察.rs"]
@@ -149,6 +147,8 @@ pub(crate) mod 親の型を丸ごと受け取る自由関数;
 pub(crate) mod 記録の状態def;
 #[path = "conform/設計オントロジーの規約検査.rs"]
 pub(crate) mod 設計オントロジーの規約検査;
+#[path = "conform/読み取った節の参照def.rs"]
+mod 読み取った節の参照def;
 #[path = "conform/走査した原文の一覧.rs"]
 pub(crate) mod 走査した原文の一覧;
 #[path = "conform/足場テストの検査.rs"]
