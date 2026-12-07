@@ -11,7 +11,7 @@ use std::time::Instant;
 use blitz_chunk_editing_core::{チャンク編集の変更の範囲, 世界のファイル, 世界のファイルCommand};
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_core::{履歴の上限の件数, 開いている編集ファイル};
-use blitz_editor_view::{ウィンドウの題名, エディターの画面, ファイルの操作Result, ファイルの選び方, ファイルの開閉, 履歴の操作};
+use blitz_editor_view::{ウインドウの題名, エディターの画面, ファイルの操作Result, ファイルの選び方, ファイルの開閉, 履歴の操作};
 
 use super::super::パネルの層::エディターが振り分けるファイルの操作;
 use super::super::取り消しとやり直しを行う流れ::履歴を戻した結果;
@@ -51,7 +51,7 @@ impl 世界のファイルの開閉 {
     }
 
     /// 世界のファイルの題名(名前と未保存の印)。
-    pub(in super::super) fn 題名(&self) -> ウィンドウの題名 {
+    pub(in super::super) fn 題名(&self) -> ウインドウの題名 {
         self.開閉.題名()
     }
 
