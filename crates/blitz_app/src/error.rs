@@ -22,7 +22,7 @@ pub(crate) enum 起動Error {
     動いている世界Error(#[from] blitz_running_world::動いている世界Error),
     #[error("イベントループの生成・実行に失敗した: {0}")]
     イベントループ失敗(#[from] winit::error::EventLoopError),
-    #[error("ウィンドウの生成に失敗した: {0}")]
+    #[error("ウインドウの生成に失敗した: {0}")]
     ウインドウ生成失敗(#[from] winit::error::OsError),
     #[error("レンダラーの生成・描画に失敗した: {0}")]
     レンダラー失敗(#[from] blitz_render::レンダラーError),

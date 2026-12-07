@@ -37,7 +37,7 @@ mod 一覧を保存した後の知らせ;
 #[path = "ブリッツランチャーdef/複製の識別子を振り直す.rs"]
 mod 複製の識別子を振り直す;
 
-use crate::エディターのウィンドウdef::エディターの停止Error;
+use crate::エディターのウインドウdef::エディターの停止Error;
 use blitz_editor_core::エディターの利用者ごとの設定のパス;
 use blitz_editor_view::ファイルの選び方;
 pub(crate) use ランチャーerror::ランチャーError;

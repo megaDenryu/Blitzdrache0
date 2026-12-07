@@ -1,4 +1,4 @@
-//! ウィンドウの中のカーソルの位置: OSが知らせるカーソルの位置を、ウィンドウの内容の左上を原点とし、右と下へ物理画素の実数で測って持つ値。
+//! ウインドウの中のカーソルの位置: OSが知らせるカーソルの位置を、ウインドウの内容の左上を原点とし、右と下へ物理画素の実数で測って持つ値。
 //! winit の倍精度の位置を受けて物理画素の実数へ狭めるのは、この型の `from_winitの位置` の1か所だけであり、ほかの場所はこの型で受け渡す。
 
 use blitz_design::{MValueObject, M不変Data};
@@ -7,17 +7,17 @@ use blitz_editor_view::シーンビューの中の画素の位置;
 use blitz_render::シーンを描く矩形;
 use winit::dpi::PhysicalPosition;
 
-/// ウィンドウの中のカーソルの位置とは、ウィンドウの内容の左上を原点として、右と下へ物理画素の実数で測ったカーソルの位置のことである。
+/// ウインドウの中のカーソルの位置とは、ウインドウの内容の左上を原点として、右と下へ物理画素の実数で測ったカーソルの位置のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct ウィンドウの中のカーソルの位置 {
+pub(crate) struct ウインドウの中のカーソルの位置 {
     横: 物理画素の実数,
     縦: 物理画素の実数,
 }
 
-impl M不変Data for ウィンドウの中のカーソルの位置 {}
-impl MValueObject for ウィンドウの中のカーソルの位置 {}
+impl M不変Data for ウインドウの中のカーソルの位置 {}
+impl MValueObject for ウインドウの中のカーソルの位置 {}
 
-impl ウィンドウの中のカーソルの位置 {
+impl ウインドウの中のカーソルの位置 {
     /// winit が知らせた物理画素の位置から作る。OSが単精度の有限の値に収まらない位置を知らせたら、カーソルの位置にならないため無い。
     pub(crate) fn from_winitの位置(位置: PhysicalPosition<f64>) -> Option<Self> {
         let 狭める = |値: f64| blitz_math::try_to単精度の無次元量(値).ok().and_then(物理画素の実数::new);

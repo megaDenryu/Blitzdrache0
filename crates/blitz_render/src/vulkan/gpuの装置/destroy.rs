@@ -6,7 +6,7 @@
 //! 前提: ウインドウの描画先の破棄と、GPU作業完了の待機と、専用メモリの全解放確認は、呼び出し元がここより前に済ませる。
 
 use super::GPUの装置;
-use crate::vulkan::surface::ウィンドウに結び付く描画面;
+use crate::vulkan::surface::ウインドウに結び付く描画面;
 use crate::vulkan::デバッグメッセンジャー::デバッグメッセンジャー;
 
 impl GPUの装置 {
@@ -22,7 +22,7 @@ impl GPUの装置 {
 
 // 描画面→メッセンジャー→instanceの順に破棄する。論理デバイスは、呼び出し元が作っていないか、破棄を済ませている。
 // まだ作っていない子と、持ち主が別に破棄する描画面は`None`で渡す。
-pub(super) fn インスタンスの子とインスタンスを破棄する(instance: &ash::Instance, メッセンジャー: Option<&デバッグメッセンジャー>, 描画面: Option<&ウィンドウに結び付く描画面>) {
+pub(super) fn インスタンスの子とインスタンスを破棄する(instance: &ash::Instance, メッセンジャー: Option<&デバッグメッセンジャー>, 描画面: Option<&ウインドウに結び付く描画面>) {
     if let Some(描画面) = 描画面 {
         描画面.破棄する();
     }

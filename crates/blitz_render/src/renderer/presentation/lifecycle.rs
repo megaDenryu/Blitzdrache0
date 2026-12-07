@@ -6,15 +6,15 @@
 
 use super::{提示, 要求寸法への追従の状況};
 use crate::error::レンダラーError;
-use crate::extent::{ウィンドウ寸法, 非ゼロ寸法};
+use crate::extent::{ウインドウ寸法, 非ゼロ寸法};
 use crate::renderer::提示資源::{提示資源, 退役した提示資源};
 use crate::vulkan::gpuの装置::GPUの装置;
-use crate::vulkan::surface::ウィンドウに結び付く描画面;
+use crate::vulkan::surface::ウインドウに結び付く描画面;
 use crate::提示の方式def::提示の方式;
 
 impl 提示 {
     /// 要求寸法と提示の方式で資源を作る。作った直後の資源はその寸法に追従しているため、非ゼロ寸法なら描画可能から始まる。
-    pub(in crate::renderer) fn try_new(装置: &GPUの装置, 描画面: &ウィンドウに結び付く描画面, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーError> {
+    pub(in crate::renderer) fn try_new(装置: &GPUの装置, 描画面: &ウインドウに結び付く描画面, 要求寸法: ウインドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーError> {
         Ok(Self {
             資源: 提示資源::try_new(装置, 描画面, 要求寸法, 提示の方式)?,
             追従の状況: 要求寸法への追従の状況::生成直後(要求寸法),
@@ -25,7 +25,7 @@ impl 提示 {
     ///
     /// 前提: 呼び出し元は`陳腐化`から取り出した寸法を渡す。そのため作り直した資源の寸法と状態の要求寸法は一致する。
     /// 注意: 作り直しが失敗したときは状態を動かさない。資源は使用不能なまま陳腐化として残り、呼び出し元がエラーを上位へ伝える。
-    pub(in crate::renderer) fn try_作り直す(&mut self, 装置: &GPUの装置, 描画面: &ウィンドウに結び付く描画面, 要求寸法: 非ゼロ寸法) -> Result<退役した提示資源, レンダラーError> {
+    pub(in crate::renderer) fn try_作り直す(&mut self, 装置: &GPUの装置, 描画面: &ウインドウに結び付く描画面, 要求寸法: 非ゼロ寸法) -> Result<退役した提示資源, レンダラーError> {
         let 退役 = self.資源.try_作り直して古い資源を退役させる(装置, 描画面, 要求寸法)?;
         self.追従の状況 = self.追従の状況.再構築を終えた();
         Ok(退役)

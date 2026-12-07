@@ -11,14 +11,14 @@ use std::ops::ControlFlow;
 use super::presentation::{取得済み提示, 描画の始まりに行うこと, 描画許可, 提示};
 use super::提示資源::退役した提示資源;
 use crate::error::レンダラーError;
-use crate::extent::{ウィンドウ寸法, シーンを描く矩形, 提示の寸法, 非ゼロ寸法};
+use crate::extent::{ウインドウ寸法, シーンを描く矩形, 提示の寸法, 非ゼロ寸法};
 use crate::ui描画データ::UI描画データ;
 use crate::vulkan;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::readback::読み戻し対象;
-use crate::vulkan::surface::ウィンドウに結び付く描画面;
+use crate::vulkan::surface::ウインドウに結び付く描画面;
 use crate::vulkan::sync::{フレームスロット添字, 取得同期, 描画完了を待ち終えたスロット};
 use crate::vulkan::ui::{UIジオメトリバッファ, UIリソース};
 use crate::フレーム描画入力def::型を消した視点ごとの入力;
@@ -27,7 +27,7 @@ use crate::描画結果def::見送り理由;
 use crate::提示の方式def::提示の方式;
 
 pub(in crate::renderer) struct ウインドウの描画先 {
-    描画面: ウィンドウに結び付く描画面,
+    描画面: ウインドウに結び付く描画面,
     提示: 提示,
     取得同期: 取得同期,
     uiの頂点: UIジオメトリバッファ, // このウインドウのUIのメッシュを進行中フレームのスロットごとに置く頂点とインデックスのバッファ
@@ -35,7 +35,7 @@ pub(in crate::renderer) struct ウインドウの描画先 {
 
 impl ウインドウの描画先 {
     /// 描画面を受け取り、スワップチェーンと取得セマフォを作る。途中で失敗したら、作ったものと受け取った描画面を破棄してから返す。
-    pub(in crate::renderer) fn try_new(装置: &GPUの装置, 描画面: ウィンドウに結び付く描画面, 要求寸法: ウィンドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーError> {
+    pub(in crate::renderer) fn try_new(装置: &GPUの装置, 描画面: ウインドウに結び付く描画面, 要求寸法: ウインドウ寸法, 提示の方式: 提示の方式) -> Result<Self, レンダラーError> {
         let 提示 = match 提示::try_new(装置, &描画面, 要求寸法, 提示の方式) {
             Ok(値) => 値,
             Err(エラー) => {
@@ -66,7 +66,7 @@ impl ウインドウの描画先 {
         self.提示.描画許可()
     }
 
-    pub(in crate::renderer) fn on寸法変更(&mut self, 寸法: ウィンドウ寸法) {
+    pub(in crate::renderer) fn on寸法変更(&mut self, 寸法: ウインドウ寸法) {
         self.提示.on寸法変更(寸法);
     }
 

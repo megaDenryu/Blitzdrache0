@@ -13,7 +13,7 @@ impl 開発用の画面 for 何も重ねない開発用の画面 {
         false
     }
 
-    fn onメインのウィンドウのイベント(&mut self, _イベント: &WindowEvent) {}
+    fn onメインのウインドウのイベント(&mut self, _イベント: &WindowEvent) {}
 
     fn on描画機会の始まり(&mut self) {}
 

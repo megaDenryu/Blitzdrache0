@@ -28,7 +28,7 @@ enum 起動指定の布 {
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum 起動指定の検証計画 {
     指定なし,
-    ウィンドウ再構築,             // --window-rebuild。ポスト処理を有効に保ったままリサイズ・最小化・復帰を踏み、ピクセル判定を行わない
+    ウインドウ再構築,             // --window-rebuild。ポスト処理を有効に保ったままリサイズ・最小化・復帰を踏み、ピクセル判定を行わない
     描画束の往復,                 // --bundle-roundtrip。起動時の描画束を外して0個で描き、載せ直して描き、また外して0個で描く
     シーンの矩形,                 // --scene-rect。シーンを提示画像の中の矩形へ描き、原点を動かし、寸法を変える
     UIだけの描画との交互,         // --ui-only-alternation。3Dの描画と、3Dを描かずにUIだけを描く描画を交互に行う
@@ -99,7 +99,7 @@ impl 起動設定 {
             (self.ポスト処理を外すか, "--no-post"),
             (self.付ける布 == 起動指定の布::吊るし布, "--cloth"),
             (self.付ける布 == 起動指定の布::マント, "--cloth-cape"),
-            (self.検証計画 == 起動指定の検証計画::ウィンドウ再構築, "--window-rebuild"),
+            (self.検証計画 == 起動指定の検証計画::ウインドウ再構築, "--window-rebuild"),
             (self.検証計画 == 起動指定の検証計画::描画束の往復, "--bundle-roundtrip"),
             (self.検証計画 == 起動指定の検証計画::シーンの矩形, "--scene-rect"),
             (self.検証計画 == 起動指定の検証計画::UIだけの描画との交互, "--ui-only-alternation"),

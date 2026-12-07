@@ -1,7 +1,7 @@
 //! UIを描いた範囲が、形の描く画素を外向きに丸めて覆うことと、形ごとに切り抜きの中で描いた画素だけを覆うことを、egui の形を組んで確かめる。
 //! 参照: `_doc/設計/エンジンのAPI/blitz_displayのAPI.md`「6. 物理画素への変換とUIを描いた範囲」
 
-use blitz_render::{ウィンドウ寸法, 提示画像の中の物理画素の位置};
+use blitz_render::{ウインドウ寸法, 提示画像の中の物理画素の位置};
 use egui::epaint::{RectShape, Shape};
 use egui::{Color32, CornerRadius, Rect, Stroke, StrokeKind, pos2, vec2};
 
@@ -40,7 +40,7 @@ fn 範囲を取り出す(形: Vec<Shape>, 切り抜き: Rect, 倍率: f32) -> Op
     let mut 変換器 = UI描画の変換器::new(egui::Context::default(), UIを描いた範囲の計算の有無::計算する);
     let mut 画面 = 形を描く画面 { 形, 切り抜き };
     let 成果 = 変換器.try_画面を描いて変換する(&mut 画面, 入力(倍率)).unwrap_or_else(|失敗| panic!("{失敗}"));
-    成果.into_uiの描画出力(ウィンドウ寸法::new(400, 400)).takeメインのuiを描いた範囲()
+    成果.into_uiの描画出力(ウインドウ寸法::new(400, 400)).takeメインのuiを描いた範囲()
 }
 
 fn 塗った矩形(最小x: f32, 最小y: f32, 最大x: f32, 最大y: f32) -> Shape {

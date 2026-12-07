@@ -7,7 +7,7 @@ use super::ランチャーの利用者の出来事def::ランチャーの利用�
 use super::ランチャーの受け手def::ランチャーの受け手;
 use super::ランチャーの排他ロックdef::ランチャーの排他ロック;
 use super::ランチャーの連絡先def::ランチャーの連絡先;
-use crate::エディターのウィンドウdef::エディターの停止Error;
+use crate::エディターのウインドウdef::エディターの停止Error;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::前に出す頼みの通信::前に出す頼みの待ち受けdef::前に出す頼みの待ち受け;
 use blitz_editor_core::エディターの利用者ごとの設定のパス;

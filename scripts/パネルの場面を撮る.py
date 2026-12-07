@@ -145,7 +145,7 @@ class 場面:
 # エディターの側の値の写し(エディターのコードが決める値。エディターの側が変わったら、ここを直す)
 # ---------------------------------------------------------------------------
 
-エディターのウインドウの題名の一部 = "Blitzdrache0 エディター"  # crates/blitz_editor_view/src/ウィンドウの題名def.rs
+エディターのウインドウの題名の一部 = "Blitzdrache0 エディター"  # crates/blitz_editor_view/src/ウインドウの題名def.rs
 プロジェクトの目印のリリースバージョン = 0  # crates/blitz_editor/src/プロジェクトの目印def/目印の保存の形def.rs
 プロジェクトの目印の開発バージョン = 2  # 同上。エディターは同じ版の目印だけを開く
 目録を書き出す実行ファイルの名前 = "blitz_game_catalog_export.exe"  # crates/blitz_game_catalog_export。cargo run -p blitz_game_catalog_export --features editor で組む

@@ -3,20 +3,20 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::論理画素あたりの物理画素数;
-use blitz_render::ウィンドウ寸法;
+use blitz_render::ウインドウ寸法;
 
 /// ウインドウの倍率と寸法とは、1つのウインドウについて、egui がその描画で図形の分割に使った論理画素あたりの物理画素数と、そのウインドウの物理寸法の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct ウインドウの倍率と寸法 {
     倍率: 論理画素あたりの物理画素数,
-    寸法: ウィンドウ寸法,
+    寸法: ウインドウ寸法,
 }
 
 impl M不変Data for ウインドウの倍率と寸法 {}
 impl MValueObject for ウインドウの倍率と寸法 {}
 
 impl ウインドウの倍率と寸法 {
-    pub(crate) fn new(倍率: 論理画素あたりの物理画素数, 寸法: ウィンドウ寸法) -> Self {
+    pub(crate) fn new(倍率: 論理画素あたりの物理画素数, 寸法: ウインドウ寸法) -> Self {
         Self { 倍率, 寸法 }
     }
 
@@ -24,7 +24,7 @@ impl ウインドウの倍率と寸法 {
         self.倍率
     }
 
-    pub(crate) fn 寸法(&self) -> ウィンドウ寸法 {
+    pub(crate) fn 寸法(&self) -> ウインドウ寸法 {
         self.寸法
     }
 }

@@ -2,7 +2,7 @@
 //! 参照: `_doc/設計/エンジンのAPI/blitz_displayのAPI.md`「6. 物理画素への変換とUIを描いた範囲」
 #![allow(clippy::unwrap_used)]
 
-use blitz_render::{ウィンドウ寸法, 提示画像の中の物理画素の位置};
+use blitz_render::{ウインドウ寸法, 提示画像の中の物理画素の位置};
 use egui::{Color32, CornerRadius, Rect, pos2, vec2};
 
 use super::super::{UIを描く画面, UI描画の変換器, 再描画の要求, 画面の応答};
@@ -33,7 +33,7 @@ fn 変換器が描画成果に載せた範囲(計算: UIを描いた範囲の計
         ..Default::default()
     };
     let 成果 = 変換器.try_画面を描いて変換する(&mut 塗った矩形を描く画面, 入力).unwrap_or_else(|失敗| panic!("{失敗}"));
-    成果.into_uiの描画出力(ウィンドウ寸法::new(200, 200)).takeメインのuiを描いた範囲()
+    成果.into_uiの描画出力(ウインドウ寸法::new(200, 200)).takeメインのuiを描いた範囲()
 }
 
 /// 反証: 変換器が計算した範囲を描画成果へ写す配線を落とすと、確かめる側がUIの画素を3Dの絵として比べる。計算しない変換器は、描画ごとの走査と確保をしないため範囲を持たない。

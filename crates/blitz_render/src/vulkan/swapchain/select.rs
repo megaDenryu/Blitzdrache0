@@ -3,7 +3,7 @@
 use ash::vk;
 
 use crate::error::レンダラーError;
-use crate::extent::ウィンドウ寸法;
+use crate::extent::ウインドウ寸法;
 use crate::提示の方式def::提示の方式;
 
 pub(super) fn try_形式を選ぶ(候補一覧: &[vk::SurfaceFormatKHR]) -> Result<vk::SurfaceFormatKHR, レンダラーError> {
@@ -11,7 +11,7 @@ pub(super) fn try_形式を選ぶ(候補一覧: &[vk::SurfaceFormatKHR]) -> Resu
     優先形式.or_else(|| 候補一覧.first()).copied().ok_or(レンダラーError::サーフェス形式なし)
 }
 
-pub(super) fn calc寸法(能力: &vk::SurfaceCapabilitiesKHR, 要求寸法: ウィンドウ寸法) -> vk::Extent2D {
+pub(super) fn calc寸法(能力: &vk::SurfaceCapabilitiesKHR, 要求寸法: ウインドウ寸法) -> vk::Extent2D {
     if 能力.current_extent.width != u32::MAX {
         return 能力.current_extent;
     }

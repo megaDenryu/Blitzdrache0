@@ -18,7 +18,7 @@ pub use uiが覆う物理画素の矩形def::UIが覆う物理画素の矩形;
 pub use uiを描いた範囲の計算の有無def::UIを描いた範囲の計算の有無;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_render::{ウィンドウ寸法, 提示画像の中の物理画素の位置};
+use blitz_render::{ウインドウ寸法, 提示画像の中の物理画素の位置};
 
 use uiが覆う物理画素の三角形def::UIが覆う物理画素の三角形;
 pub(super) use 図形が描く範囲::図形が描く論理座標の範囲;
@@ -45,18 +45,18 @@ impl UIを描いた範囲 {
     }
 
     /// 描画時の倍率で図形を物理座標へ写し、候補の画素をウインドウの内側へ収める。
-    pub(super) fn from図形が描く範囲(図形list: Vec<図形が描く論理座標の範囲>, 倍率: 論理画素あたりの物理画素数, ウィンドウ: ウィンドウ寸法) -> Self {
+    pub(super) fn from図形が描く範囲(図形list: Vec<図形が描く論理座標の範囲>, 倍率: 論理画素あたりの物理画素数, ウインドウ: ウインドウ寸法) -> Self {
         let mut 範囲 = Self::default();
         for 図形 in 図形list {
             match 図形 {
-                図形が描く論理座標の範囲::矩形(矩形) => 範囲.矩形list.extend(矩形.calcウィンドウの中のuiが覆う矩形(倍率, ウィンドウ)),
+                図形が描く論理座標の範囲::矩形(矩形) => 範囲.矩形list.extend(矩形.calcウインドウの中のuiが覆う矩形(倍率, ウインドウ)),
                 図形が描く論理座標の範囲::メッシュ { メッシュ, 切り抜き } => {
                     for 番号 in メッシュ.triangles() {
                         let [Some(始), Some(次), Some(終)] = 番号.map(|番号| usize::try_from(番号).ok().and_then(|番号| メッシュ.vertices.get(番号))) else {
                             continue;
                         };
                         let 頂点 = [始.pos, 次.pos, 終.pos];
-                        範囲.三角形list.extend(UIが覆う物理画素の三角形::from論理座標の頂点(頂点, 切り抜き, 倍率, ウィンドウ));
+                        範囲.三角形list.extend(UIが覆う物理画素の三角形::from論理座標の頂点(頂点, 切り抜き, 倍率, ウインドウ));
                     }
                 }
             }

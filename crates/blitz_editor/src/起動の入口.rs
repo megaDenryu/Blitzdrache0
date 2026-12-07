@@ -86,7 +86,7 @@ use blitz_editor_view::ファイルの選び方;
 use blitz_log::ログの起動Kind;
 use blitz_render::背景の色;
 
-use crate::エディターのウィンドウdef::エディターの停止Error;
+use crate::エディターのウインドウdef::エディターの停止Error;
 use crate::エディターの実行::{try_エディターを起動の仕方に従って動かして待つ, try_開発用の起動を実行して待つ};
 use crate::エディターの起動の仕方def::エディターの起動の仕方;
 use crate::エディターの起動エラーdef::エディターの起動Error;

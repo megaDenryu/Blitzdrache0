@@ -5,7 +5,7 @@
 //!
 //! 注意: このクレートが依存してよいのは blitz_display・sengen_egui・egui・層3の blitz_editor_core・数学の型の blitz_math・OS 標準の画面の rfd と、設計解釈マーカーの正本 blitz_design だけであり、`xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。
 //! rfd を呼ぶのは `ファイルの選び方` だけである(判断19)。
-//! エンジン(blitz_render・blitz_engine)・見え方・地形・winit を知らないため、カメラの操作・3Dの描画・ウィンドウの出来事の受け取りは層6(エディターの実行ファイル)が持つ。
+//! エンジン(blitz_render・blitz_engine)・見え方・地形・winit を知らないため、カメラの操作・3Dの描画・ウインドウの出来事の受け取りは層6(エディターの実行ファイル)が持つ。
 //! blitz_design を足すのは、値の型へ設計解釈マーカーを付けるためであり、blitz_design はどのクレートにも依存しない。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」と段階Dの手順(9)の契約の7。
 #![forbid(unsafe_code)]

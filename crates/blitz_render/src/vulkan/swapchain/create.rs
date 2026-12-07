@@ -4,7 +4,7 @@ use ash::vk;
 
 use super::{select, スワップチェーン};
 use crate::error::レンダラーError;
-use crate::extent::ウィンドウ寸法;
+use crate::extent::ウインドウ寸法;
 use crate::提示の方式def::提示の方式;
 
 impl スワップチェーン {
@@ -15,7 +15,7 @@ impl スワップチェーン {
         surface_loader: &ash::khr::surface::Instance,
         surface: vk::SurfaceKHR,
         swapchain_loader: &ash::khr::swapchain::Device,
-        要求寸法: ウィンドウ寸法,
+        要求寸法: ウインドウ寸法,
         旧スワップチェーン: vk::SwapchainKHR,
         提示の方式: 提示の方式,
     ) -> Result<Self, レンダラーError> {

@@ -40,7 +40,7 @@ pub use 表示の生成条件def::{粒子のシェーダーKind, 粒子の描画
 
 use std::sync::Arc;
 
-use blitz_render::{ウィンドウ寸法, シーンの側, シーンを描く資源, レンダラー};
+use blitz_render::{ウインドウ寸法, シーンの側, シーンを描く資源, レンダラー};
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::{Window, WindowAttributes, WindowId};
@@ -66,9 +66,9 @@ impl アプリのウインドウ {
 
 impl<S: シーンの側> アプリのウインドウ<S> {
     // メインのウインドウを OS に作らせ、今の物理寸法と合わせて返す。シーンの側によらない生成の最初の工程である。
-    fn try_メインのウインドウを作る(イベントループ: &ActiveEventLoop, 属性: WindowAttributes) -> Result<(Arc<Window>, ウィンドウ寸法), アプリのウインドウError> {
+    fn try_メインのウインドウを作る(イベントループ: &ActiveEventLoop, 属性: WindowAttributes) -> Result<(Arc<Window>, ウインドウ寸法), アプリのウインドウError> {
         let ウインドウ = Arc::new(イベントループ.create_window(属性)?);
-        let 寸法 = ウィンドウ寸法::new(ウインドウ.inner_size().width, ウインドウ.inner_size().height);
+        let 寸法 = ウインドウ寸法::new(ウインドウ.inner_size().width, ウインドウ.inner_size().height);
         Ok((ウインドウ, 寸法))
     }
 
@@ -147,8 +147,8 @@ impl<S: シーンの側> アプリのウインドウ<S> {
     }
 
     /// 所有するメインのウインドウの現在の物理寸法を返す。
-    pub fn 物理寸法(&self) -> ウィンドウ寸法 {
-        ウィンドウ寸法::new(self.ui.メインのウインドウ().inner_size().width, self.ui.メインのウインドウ().inner_size().height)
+    pub fn 物理寸法(&self) -> ウインドウ寸法 {
+        ウインドウ寸法::new(self.ui.メインのウインドウ().inner_size().width, self.ui.メインのウインドウ().inner_size().height)
     }
 
     /// 画面を描き、OSへの出力とUIテクスチャの更新を反映して、UI描画データ・最後の画面の応答・再描画の要求・OS のウインドウを開いたメインでないウインドウのUIと、(生成条件で計算する指定になっていれば)メインのウインドウにUIを描いた範囲を返す。

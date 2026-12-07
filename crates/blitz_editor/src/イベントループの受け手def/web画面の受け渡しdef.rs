@@ -8,7 +8,7 @@
 use blitz_editor_view::{Web配信の操作, Web配信の設定};
 
 use super::イベントループの受け手;
-use super::ウィンドウと選び方def::ウィンドウと選び方;
+use super::ウインドウと選び方def::ウインドウと選び方;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
 use crate::入口ごとの描き終えた値def::入口ごとの描き終えた値;
 
@@ -33,7 +33,7 @@ impl<値: 入口ごとの描き終えた値> イベントループの受け手<�
     fn web配信の設定を変える(&mut self, 新しい設定: &Web配信の設定) {
         let 失敗list = self.web配信.設定を変える(新しい設定);
         if 失敗list.is_empty()
-            && let Some(エディター) = self.ウィンドウと選び方.as_mut().and_then(ウィンドウと選び方::開いているエディターmut)
+            && let Some(エディター) = self.ウインドウと選び方.as_mut().and_then(ウインドウと選び方::開いているエディターmut)
         {
             エディター.お知らせ欄へ通知する(お知らせ欄への命令::失敗のお知らせを消す, std::time::Instant::now());
         }
