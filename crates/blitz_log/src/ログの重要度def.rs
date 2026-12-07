@@ -1,4 +1,4 @@
-/// ログの1件に書き手が付ける分類。
+/// ログ1件ごとに書き手が付ける分類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ログの重要度 {
     /// できなかったこと。
@@ -10,7 +10,7 @@ pub enum ログの重要度 {
 }
 
 impl ログの重要度 {
-    /// 保存する重さだけを外部の分類から選ぶ。詳細なログは保存しない。
+    /// 保存する重要度だけを外部の分類から選ぶ。詳細なログは保存しない。
     pub fn from外部の重さ(重さ: log::Level) -> Option<Self> {
         match 重さ {
             log::Level::Error => Some(Self::エラー),
