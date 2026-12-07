@@ -54,12 +54,12 @@ mod 世界の由来def;
 mod 地形詳細段のメッシュ群;
 #[path = "asset/実行時アセットのパスの宣言.rs"]
 mod 実行時アセットのパスの宣言;
-#[path = "asset/実行時カタログのreaderror.rs"]
-mod 実行時カタログのreaderror;
+#[path = "asset/実行時カタログのread_error.rs"]
+mod 実行時カタログのread_error;
 #[path = "asset/実行時カタログのファイルdef.rs"]
 mod 実行時カタログのファイルdef;
-#[path = "asset/実行時シーンのreaderror.rs"]
-mod 実行時シーンのreaderror;
+#[path = "asset/実行時シーンのread_error.rs"]
+mod 実行時シーンのread_error;
 #[path = "asset/実行時シーンのファイルdef.rs"]
 mod 実行時シーンのファイルdef;
 #[path = "asset/実行時形式.rs"]
@@ -117,9 +117,9 @@ pub use メッシュ頂点属性の生成error::メッシュ頂点属性の生�
 pub use 世界の由来def::{世界の乱数の種, 世界の生成器のバージョン, 世界の由来};
 pub use 地形詳細段のメッシュ群::{地形LODメッシュ群, 地形LODメッシュ群の生成Error};
 pub use 実行時アセットのパスの宣言::{実行時アセットのパス, 生成物のファイル名の雛形};
-pub use 実行時カタログのreaderror::実行時カタログのreadError;
+pub use 実行時カタログのread_error::実行時カタログのreadError;
 pub use 実行時カタログのファイルdef::実行時カタログのファイル;
-pub use 実行時シーンのreaderror::実行時シーンのreadError;
+pub use 実行時シーンのread_error::実行時シーンのreadError;
 pub use 実行時シーンのファイルdef::{実行時シーンのファイル, 実行時シーンの内容};
 pub(crate) use 実行時形式::メッシュ要素のバイト長;
 pub use 実行時形式::{

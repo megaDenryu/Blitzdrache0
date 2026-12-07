@@ -6,8 +6,8 @@
 
 #[path = "先頭データと塊の列def/ファイル内の範囲def.rs"]
 mod ファイル内の範囲def;
-#[path = "先頭データと塊の列def/保存単位のreaderror.rs"]
-mod 保存単位のreaderror;
+#[path = "先頭データと塊の列def/保存単位のread_error.rs"]
+mod 保存単位のread_error;
 #[path = "先頭データと塊の列def/保存単位のヘッダーdef.rs"]
 mod 保存単位のヘッダーdef;
 #[path = "先頭データと塊の列def/保存単位の本体def.rs"]
@@ -44,7 +44,7 @@ mod 追記前に取得したファイルの状態def;
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{容れ物のreadError, 容れ物の見出し, 容れ物の読み込み結果, 識別子の付いた塊};
-use 保存単位のreaderror::読み込み元の入出力を含む容れ物のreadError;
+use 保存単位のread_error::読み込み元の入出力を含む容れ物のreadError;
 pub(crate) use 保存単位の範囲とヘッダーdef::保存単位の範囲とヘッダー;
 pub(crate) use 保存単位を1つだけ持つ容れ物def::保存単位を1つだけ持つ容れ物;
 use 容れ物の読み手def::容れ物の読み手;
@@ -87,7 +87,7 @@ impl 先頭データと塊の列 {
     pub fn try_parse容れ物のバイト列(バイト列: &[u8], 見出し: &容れ物の見出し) -> Result<容れ物の読み込み結果, 容れ物のreadError> {
         容れ物の読み手::from読み込み元(メモリの読み込み元::fromバイト列(バイト列))
             .try_read容れ物(見出し)
-            .map_err(読み込み元の入出力を含む容れ物のreadError::into容れ物のreaderror)
+            .map_err(読み込み元の入出力を含む容れ物のreadError::into容れ物のread_error)
     }
 
     /// 保存単位を1つだけ持つ容れ物として全部書き直したときのファイルの大きさ。保存先が末尾へ足すか全部を書き直すかを選ぶ判断に使う、今有効な中身の大きさである。保存単位を組む前の各部分の長さの和で計算する。
@@ -105,7 +105,7 @@ impl 先頭データと塊の列 {
         容れ物の読み手::from読み込み元(ファイルの読み込み元::try_fromファイル(ファイル)?)
             .try_read容れ物(見出し)
             .map(Ok)
-            .or_else(|理由| 理由.try_into容れ物のreaderror().map(Err))
+            .or_else(|理由| 理由.try_into容れ物のread_error().map(Err))
     }
 }
 

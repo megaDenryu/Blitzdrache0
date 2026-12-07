@@ -6,7 +6,7 @@ use std::ffi::OsString;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 use blitz_game_catalog::目録のファイルのパス;
 
-use crate::目録のwriteerror::目録のwriteError;
+use crate::目録のwrite_error::目録のwriteError;
 
 // 起動引数のプロジェクトフォルダーへ目録を書き出す。引数が1つでないか、フォルダーが無いか、目録を作れないか、書き込めなければエラーを返す。
 pub(crate) fn try_write目録のファイル(引数list: impl IntoIterator<Item = OsString>) -> Result<絶対ファイルパス, 目録のwriteError> {

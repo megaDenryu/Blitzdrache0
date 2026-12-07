@@ -2,7 +2,7 @@
 
 use super::バイト数をu64へ変換する;
 use super::ファイル内の範囲def::ファイル内の範囲;
-use super::保存単位のreaderror::保存単位のreadError;
+use super::保存単位のread_error::保存単位のreadError;
 use super::容れ物の読み込み元def::{try_範囲の長さのバイト列を確保する, 容れ物の読み込み元};
 
 pub(super) struct 範囲の読み手<'読み込み元, 読み込み元の型: 容れ物の読み込み元> {

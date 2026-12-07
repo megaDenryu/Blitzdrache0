@@ -5,7 +5,7 @@
 
 use super::dllの名前def::DLLの名前;
 use super::peのイメージdef::PEのイメージ;
-use super::peの表のparseerror::PEの表のparseError;
+use super::peの表のparse_error::PEの表のparseError;
 
 /// 取り込みの表を指すデータディレクトリの番号。
 const データディレクトリの番号: u32 = 1;

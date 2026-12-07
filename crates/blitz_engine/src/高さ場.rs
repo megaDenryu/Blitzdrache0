@@ -38,8 +38,8 @@ mod 線分が最初に当たる地表の問い合わせ結果def;
 mod 線分と地表の当たりdef;
 #[path = "高さ場/遠景地形の安定id.rs"]
 mod 遠景地形の安定id;
-#[path = "高さ場/高さ場のreaderror.rs"]
-mod 高さ場のreaderror;
+#[path = "高さ場/高さ場のread_error.rs"]
+mod 高さ場のread_error;
 #[path = "高さ場/高さ場のカプセルの掃引.rs"]
 mod 高さ場のカプセルの掃引;
 #[path = "高さ場/高さ場の升目の四隅の供給元.rs"]
@@ -66,7 +66,7 @@ pub use 格子点の添字def::格子点の添字;
 pub use 線分が最初に当たる地表の問い合わせ結果def::線分が最初に当たる地表の問い合わせ結果;
 pub use 線分と地表の当たりdef::{線分が最初に当たる地表, 線分と地表の当たり};
 pub use 遠景地形の安定id::世界の遠景地形の安定IDの文字列;
-pub use 高さ場のreaderror::高さ場のreadError;
+pub use 高さ場のread_error::高さ場のreadError;
 pub use 高さ場の安定id::世界の高さ場の安定IDの文字列;
 
 pub use crate::asset::{try_実行時形式から高さ場を読む, try_高さ場を実行時形式へ格納する, 高さ場の実行時形式の読み書きError};

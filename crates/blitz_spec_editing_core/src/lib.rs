@@ -34,8 +34,8 @@ mod 仕様シートの識別子def;
 mod 仕様シート名def;
 #[path = "仕様データdef.rs"]
 mod 仕様データdef;
-#[path = "仕様データのreaderror.rs"]
-mod 仕様データのreaderror;
+#[path = "仕様データのread_error.rs"]
+mod 仕様データのread_error;
 #[path = "仕様データの置き換えのコマンドdef.rs"]
 mod 仕様データの置き換えのコマンドdef;
 #[path = "仕様バリアントdef.rs"]
@@ -59,7 +59,7 @@ pub use 仕様シートの説明def::仕様シートの説明;
 pub use 仕様シートの識別子def::仕様シートの識別子;
 pub use 仕様シート名def::仕様シート名;
 pub use 仕様データdef::仕様データ;
-pub use 仕様データのreaderror::仕様データのreadError;
+pub use 仕様データのread_error::仕様データのreadError;
 pub use 仕様データの置き換えのコマンドdef::仕様データの置き換えCommand;
 pub use 仕様バリアントdef::仕様バリアント;
 pub use 値オブジェクトの基底型def::値オブジェクトの基底型Kind;

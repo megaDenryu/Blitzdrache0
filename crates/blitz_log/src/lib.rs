@@ -15,8 +15,8 @@ mod 通知するログの件数def;
 
 #[path = "ログの1件def.rs"]
 mod ログの1件def;
-#[path = "ログのwriteerror.rs"]
-mod ログのwriteerror;
+#[path = "ログのwrite_error.rs"]
+mod ログのwrite_error;
 #[path = "ログのパスの宣言.rs"]
 mod ログのパスの宣言;
 #[path = "ログの保存先def.rs"]
@@ -46,7 +46,7 @@ mod 開発用の起動のログ名の先頭def;
 
 pub use プロセス番号def::プロセス番号;
 pub use ログの1件def::ログの1件;
-pub use ログのwriteerror::ログのwriteError;
+pub use ログのwrite_error::ログのwriteError;
 pub use ログのパスの宣言::{エディターのログのディレクトリのパス, エディターのログのパス, ログのディレクトリのパス};
 pub use ログの出力元def::ログの出力元;
 pub use ログの書き手def::ログの書き手;
