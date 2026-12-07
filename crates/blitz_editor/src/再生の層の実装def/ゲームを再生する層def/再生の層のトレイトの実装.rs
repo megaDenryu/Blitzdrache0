@@ -17,7 +17,7 @@ use super::super::再生の層のお知らせ;
 use super::super::再生の層のお知らせ::{ゲームが止まったことを知らせる, 動いている世界の失敗でゲームが止まったことを知らせる};
 use super::super::再生中の状態def::ゲームのフレームの結末;
 use super::ゲームを再生する層;
-use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
+use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューの集まりdef::この描画の描く対象;
 use crate::再生の層def::{
@@ -73,7 +73,7 @@ impl 再生の層 for ゲームを再生する層 {
         self.選び方.ビルドの記録に合わせて読み直す()
     }
 
-    fn take前回の再生の選択肢のバージョン不一致の失敗(&mut self) -> Option<お知らせ欄へ出す失敗> {
+    fn take前回の再生の選択肢のバージョン不一致の失敗(&mut self) -> Option<失敗を知らせる文> {
         self.選び方.take前回の再生の選択肢のバージョン不一致の失敗()
     }
 

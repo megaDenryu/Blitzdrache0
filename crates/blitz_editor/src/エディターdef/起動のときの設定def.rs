@@ -19,7 +19,7 @@ use winit::window::Window;
 use self::モニターに対するウインドウの位置def::モニターに対するウインドウの位置;
 use super::パネルの層::パネルの集まり;
 use super::並べ方へ揃えるときに借りるものdef::並べ方へ揃えるときに借りるもの;
-use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
+use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::エディターの利用者ごとの設定def::{エディターの利用者ごとの設定, メインのウインドウの位置と大きさ, 設定のreadError};
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::再生の層def::再生の選択肢Listの読み直しResult;
@@ -96,7 +96,7 @@ impl 起動のときの設定 {
         画面: &mut エディターの画面<チャンク編集のパネル>,
         並べ方を書き戻してよいか: bool,
         再生の選択肢list: &再生の選択肢Listの読み直しResult,
-        バージョン不一致の失敗: Option<お知らせ欄へ出す失敗>,
+        バージョン不一致の失敗: Option<失敗を知らせる文>,
         今: Instant,
     ) {
         if let Some(理由) = &self.パネルの並べ方のreadエラー {

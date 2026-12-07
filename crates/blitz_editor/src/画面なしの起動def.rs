@@ -17,7 +17,7 @@ use blitz_editor_gateway::{Webの画面フォルダー, ポートの方式, ポ�
 use blitz_editor_web_core::道具の通信の変換の登録簿のビルダー;
 use winit::event_loop::EventLoopProxy;
 
-use crate::お知らせ欄へ出す失敗def::お知らせ欄へ出す失敗;
+use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::イベントループの受け手def::web配信def::Web配信;
 use crate::イベントループの受け手def::自動保存の復旧の仕方def::自動保存の復旧の仕方;
 use crate::エディターのイベントループへ送る出来事def::エディターのイベントループへ送る出来事;
@@ -93,7 +93,7 @@ impl 画面なしの起動の指定 {
         let 設定 = 待ち受けの設定::new(待ち受け範囲::このPCだけ, self.ポートの方式());
         let 登録簿 = 本物の道具を足す(道具の通信の変換の登録簿のビルダー::default()).try_into登録簿()?;
         let (mut web配信, mut 開いているファイルの管理) = Web配信::new(登録簿, フォルダー, プロジェクトの見分け, 出来事の送り手.clone(), None, Ok(画面のフォルダー));
-        web配信.自動保存を復旧する(&mut 開いているファイルの管理).iter().for_each(お知らせ欄へ出す失敗::print失敗の行);
+        web配信.自動保存を復旧する(&mut 開いているファイルの管理).iter().for_each(失敗を知らせる文::print失敗の行);
         let 配信のurl = web配信.try_ゲートウェイを起動する(設定)?;
         標準入力の見張りdef::標準入力が閉じたら終えるよう知らせる(出来事の送り手).map_err(エディターの起動Error::標準入力の見張りを始められなかった)?;
         println!("{配信のURLの行の前置き}{配信のurl}");
