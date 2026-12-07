@@ -1,8 +1,8 @@
-//! JSONの書き方: 保存形式のバージョンを付けて書き出すときの、JSON 整形方法の選択肢。
+//! JSONの書き方: 保存の形のバージョンを付けて書くときの、JSON の整え方の選択肢。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// JSON の書き方とは、保存形式のバージョン欄を付けて書き出すときの JSON 整形方法の選択肢である。
+/// JSON の書き方とは、保存の形のバージョンの欄を付けて書くときの、JSON の整え方の選択肢のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum JSONの書き方 {
     /// 字下げと改行で整えた JSON。
