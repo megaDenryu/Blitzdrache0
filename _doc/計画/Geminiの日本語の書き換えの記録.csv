@@ -182,6 +182,7 @@ crates/blitz_model_editing_core/src/uvの層の形.rs,37cebfe2c519dad3c535f4353c
 crates/blitz_model_editing_core/src/uvの層の形/uvの写し直しの事前計算def.rs,f15fe4625b60e501f30ebd69b144c1248ac6b6b6,2026-12-07
 crates/blitz_model_editing_core/src/uvの層の形/uvの写し直しの事前計算def/ドラッグ開始時の元の面の索引def.rs,8dc22603898594a4ec3414c038a838239ef30afc,2026-12-02
 crates/blitz_model_editing_core/src/uvの層の形/uvの層def.rs,5acfcbf1731611aaad7bc4361dcda52c341c2cd4,2026-12-02
+crates/blitz_model_editing_core/src/uvの層の形/uvの層の像の側の失われる値の計算.rs,2579a1376fd27b00c59a4ba703fdc8bfa89a401f,2026-12-07
 crates/blitz_model_editing_core/src/uvの層の形/uvの層の生成errordef.rs,33f5a4a8b154899bdd79fb4d0893abc79dc9e8f5,2026-12-02
 crates/blitz_model_editing_core/src/uvの層の形/uvの層の計算.rs,abd6eb715472f96cc0c0e88a19474464007de2d8,2026-12-02
 crates/blitz_model_editing_core/src/uvの層の形/位置で写し直す面の角.rs,4d96a560ee90fbe7e701ad409e7b2e981083cda2,2026-12-02
@@ -247,6 +248,7 @@ crates/blitz_model_editing_core/src/モデルのコマンド/モデル全体の�
 crates/blitz_model_editing_core/src/モデルのコマンド/モデル全体の値のコマンドの確認errordef.rs,bfef84e6fb1af4edf5095f0fbc1e2c77a9e54dad,2026-12-04
 crates/blitz_model_editing_core/src/モデルのコマンド/モデル全体の値の書き換えdef.rs,c7a6ca690be608bd345a4afacfbc6baee058d2a0,2026-12-04
 crates/blitz_model_editing_core/src/モデルのコマンド/モデル全体の値の置き換えdef.rs,e2abe773b9b041aa3345bd9d70e9d2287d2dfa6d,2026-12-02
+crates/blitz_model_editing_core/src/モデルのコマンド/像の側の値が失われうる層kinddef.rs,2e206faa96d32a290684de7522a0e889d32cb060,2026-12-07
 crates/blitz_model_editing_core/src/モデルのコマンド/像の側の失われる値の扱いkinddef.rs,53cf5a97ccf799f2eb9be5ed5b6dba28aa8811a9,2026-12-07
 crates/blitz_model_editing_core/src/モデルのコマンド/像の側の失われる値の要約def.rs,8045d4c6afa0d21fb76b8e9fafa8595b9eff0d6f,2026-12-07
 crates/blitz_model_editing_core/src/モデルのコマンド/層ごとの像の側の失われる値def.rs,9ed5086b3dbf245c5463c1c74d40b979ae4125d4,2026-12-07
@@ -472,6 +474,7 @@ crates/blitz_model_editing_core/src/属性の層の形/シェイプキーの層�
 crates/blitz_model_editing_core/src/属性の層の形/シェイプキーの層の形/控えた形ごとの写し直しmapdef.rs,96c9adc4a5d0f940a0c4639797d97a5c2ddf33a6,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/シェイプキーの層の形/編集時の控えdef.rs,dafebceed81dba5a42f237ffdfed6d7625c140ed,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/スキンの層def.rs,cbad0a1535c41ec917181591d41c83d0b1a584c2,2026-12-02
+crates/blitz_model_editing_core/src/属性の層の形/スキンの層の像の側の失われる値の計算.rs,1abd0f007dfdb24b6d9d526886b0c8b6226c1042,2026-12-07
 crates/blitz_model_editing_core/src/属性の層の形/スキンの層の計算.rs,672364dd616b63da6089eb1ecd94b5d6aa298487,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/スキンウェイトの控えdef.rs,c54d07773d7d5529055eb2833d2898faf3b2eee4,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/スキンウェイトの控えの生成errordef.rs,99f5ad011f604aab3b0aaa6d74f37eb69dd1b7b4,2026-12-02
@@ -486,6 +489,7 @@ crates/blitz_model_editing_core/src/属性の層の形/控えた形を鏡像の�
 crates/blitz_model_editing_core/src/属性の層の形/材質の割り当てdef.rs,0d8da1940a6076963eed6a8ad45f5d7d7292242f,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/材質の割り当てmapdef.rs,58eb35afc0fd54a98332c991f9e613aaaab063d6,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/材質の層def.rs,febb7adfe592a27719295aec30a74c9ffb66f4d8,2026-12-02
+crates/blitz_model_editing_core/src/属性の層の形/材質の層の像の側の失われる値の計算.rs,d66f9120e6faf22e43b3b52770a0a618403161d4,2026-12-07
 crates/blitz_model_editing_core/src/属性の層の形/材質の層の生成errordef.rs,24f27398ee4476955eecc85af8807d89ef203ff0,2026-12-02
 crates/blitz_model_editing_core/src/属性の層の形/材質の層の計算.rs,33364baab693bb8a9edb1f0aa14304e432098053,2026-12-07
 crates/blitz_model_editing_core/src/層ごとの計算.rs,a1f5867c81402841d7f8459b279f6143493485d6,2026-12-02
@@ -636,6 +640,7 @@ crates/blitz_model_editing_core/src/要素の識別子/頂点の由来def.rs,040
 crates/blitz_model_editing_core/src/要素の識別子/頂点の識別子def.rs,e86bae3032d9536acfc0a488f8c2c7fdbd037fd4,2026-12-02
 crates/blitz_model_editing_core/src/鏡像.rs,c929e46ccd712d67fb863f7f122af01a88ad7d91,2026-12-07
 crates/blitz_model_editing_core/src/鏡像/またいだ鏡像の層def.rs,02ec9ed5ab13bd5980cc75880cd6076c52f1777c,2026-12-07
+crates/blitz_model_editing_core/src/鏡像/像の側の失われる値の数def.rs,b35901ddb3d8b7265bf7bea38a1eec530bf5ea75,2026-12-07
 crates/blitz_model_editing_core/src/鏡像/像の側の要素の行き先def.rs,7c16097a427b4181fbb967a681ff8a9cb3d625d9,2026-12-07
 crates/blitz_model_editing_core/src/鏡像/像の側の要素の行き先を調べる計算.rs,b5697d6c08185ddb686bbcece1e35fa59eb4ec89,2026-12-07
 crates/blitz_model_editing_core/src/鏡像/像を剥がした要素def.rs,238fc21d07b975d106118c49cc11eb503a29efbf,2026-12-07
