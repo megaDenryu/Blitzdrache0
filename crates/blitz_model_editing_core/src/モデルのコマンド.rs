@@ -10,8 +10,8 @@ mod uvのコマンドの確認error;
 mod シェイプキーのコマンドの確認error;
 #[path = "モデルのコマンド/スキンウェイトのコマンドの確認error.rs"]
 mod スキンウェイトのコマンドの確認error;
-#[path = "モデルのコマンド/モデルのuvcommand.rs"]
-mod モデルのuvcommand;
+#[path = "モデルのコマンド/モデルのuv_command.rs"]
+mod モデルのuv_command;
 #[path = "モデルのコマンド/モデルのシェイプキーcommand.rs"]
 mod モデルのシェイプキーcommand;
 #[path = "モデルのコマンド/モデルのスキンウェイトcommand.rs"]
@@ -62,7 +62,7 @@ mod 積み重ねの書き換えdef;
 #[path = "モデルのコマンド/箱の操作の書き換えdef.rs"]
 mod 箱の操作の書き換えdef;
 
-pub use モデルのuvcommand::モデルのUVCommand;
+pub use モデルのuv_command::モデルのUVCommand;
 pub use モデルのシェイプキーcommand::モデルのシェイプキーCommand;
 pub use モデルのスキンウェイトcommand::モデルのスキンウェイトCommand;
 pub use モデルの材質command::モデルの材質Command;

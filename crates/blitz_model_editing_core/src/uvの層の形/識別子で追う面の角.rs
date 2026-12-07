@@ -6,7 +6,7 @@
 use blitz_design::MEntity;
 
 use super::UVの層;
-use super::識別子で追えたuvlist::識別子で追えたUVList;
+use super::識別子で追えたuv_list::識別子で追えたUVList;
 use crate::要素の識別子::識別子を鍵にするMap;
 use crate::{位相つきのメッシュ, 面の識別子};
 
