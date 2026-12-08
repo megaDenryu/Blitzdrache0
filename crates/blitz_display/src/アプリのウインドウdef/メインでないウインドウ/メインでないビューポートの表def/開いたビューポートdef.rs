@@ -79,8 +79,8 @@ impl 開いたビューポート {
         self.egui_winitの状態.on_window_event(&self.ウインドウ, 出来事).repaint
     }
 
-    /// egui がこのウインドウへ求めた命令(積み重ねた設定の変化から出た題名・最小の大きさや、中身を組む関数が送った位置・最大化など)を、このウインドウへ当てる。スクリーンショットと切り取り・コピー・貼り付けの求めは、egui-winit が当てずに返す求めであり、受け取る先が無いため捨てる。
-    pub(in crate::アプリのウインドウdef) fn 命令を当てる(&mut self, 本体: &egui::Context, 命令: Vec<egui::ViewportCommand>) {
+    /// egui がこのウインドウへ求めた命令(積み重ねた設定の変化から出た題名・最小の大きさや、中身を組む関数が送った位置・最大化など)を、このウインドウへ適用する。スクリーンショットと切り取り・コピー・貼り付けの求めは、egui-winit が適用せずに返す求めであり、受け取る先が無いため捨てる。
+    pub(in crate::アプリのウインドウdef) fn 命令を適用する(&mut self, 本体: &egui::Context, 命令: Vec<egui::ViewportCommand>) {
         if 命令.is_empty() {
             return;
         }
