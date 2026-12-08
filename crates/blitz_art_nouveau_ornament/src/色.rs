@@ -1,6 +1,6 @@
 //! 色と塗り。色・ミュシャのリトグラフの色・配色点・線形と放射のグラデーション・塗りの色を持つ。
 //!
-//! グラデーションは Canvas の `createLinearGradient` と `createRadialGradient` の写しであり、座標は、塗る操作か線を引く操作がその時点で持つ変換の行列で解釈する。
+//! グラデーションは Canvas の `createLinearGradient` と `createRadialGradient` のコピーであり、座標は、塗る操作か線を引く操作がその時点で持つ変換の行列で解釈する。
 
 #[path = "色/リトグラフの色.rs"]
 pub mod リトグラフの色;

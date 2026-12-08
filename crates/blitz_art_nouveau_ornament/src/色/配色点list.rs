@@ -1,4 +1,4 @@
-//! 配色点の並び。
+//! 配色点List。
 
 use blitz_design::{MValueObject, M不変Data};
 
@@ -15,7 +15,7 @@ impl M不変Data for 配色点List {}
 impl MValueObject for 配色点List {}
 
 impl 配色点List {
-    /// 配色点を1つ足した並び。Canvas の `addColorStop(位置, 色)` に当たる。
+    /// 配色点を1つ足した配色点List。Canvas の `addColorStop(位置, 色)` に当たる。
     /// 注意: 位置は0〜1の有限の数でなければならない。Canvas はそれ以外を例外にする。位置はコードに書いた定数なので、外れたら書き手の誤りとして止める。
     #[must_use]
     pub fn with配色点(&self, 位置: f64, 色: 色) -> Self {

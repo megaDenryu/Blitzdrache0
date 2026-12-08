@@ -51,7 +51,7 @@ impl<ファイル: 編集できるファイル + 保存できるファイル> �
 
     /// 未保存のファイルがあれば確認を通し、保存先を選び、渡された新しいファイルをまだ保存していないファイルとして開く。保存先の名前に拡張子が無ければ足す。
     pub fn 新しく作る(&mut self, 新しいファイル: ファイル) -> ファイルの操作Result<ファイル::保存の内容のreadError> {
-        if let ControlFlow::Break(結果) = self.未保存なら確かめる() {
+        if let ControlFlow::Break(結果) = self.未保存なら確認する() {
             return 結果;
         }
         let Some(保存先) = self.選び方.新しく作る保存先を選ぶ(&self.拡張子) else {
@@ -64,7 +64,7 @@ impl<ファイル: 編集できるファイル + 保存できるファイル> �
 
     /// 未保存のファイルがあれば確認を通し、開くファイルを選んで開く。開けなければ理由と場所を失敗の結果で返し、今のファイルを残す。
     pub fn 開く(&mut self) -> ファイルの操作Result<ファイル::保存の内容のreadError> {
-        if let ControlFlow::Break(結果) = self.未保存なら確かめる() {
+        if let ControlFlow::Break(結果) = self.未保存なら確認する() {
             return 結果;
         }
         let Some(保存先) = self.選び方.開く保存先を選ぶ(&self.拡張子) else {
@@ -95,7 +95,7 @@ impl<ファイル: 編集できるファイル + 保存できるファイル> �
         if self.開いているファイル.is_none() {
             return ファイルの操作Result::何も変えなかった;
         }
-        if let ControlFlow::Break(結果) = self.未保存なら確かめる() {
+        if let ControlFlow::Break(結果) = self.未保存なら確認する() {
             return 結果;
         }
         self.開いているファイル = None;
@@ -103,7 +103,7 @@ impl<ファイル: 編集できるファイル + 保存できるファイル> �
     }
 
     // 未保存のファイルがあれば手放す前の確認を出す。手放してよければ続け、キャンセルか「保存する」の保存の失敗なら、その結果で操作を止める。
-    fn 未保存なら確かめる(&mut self) -> ControlFlow<ファイルの操作Result<ファイル::保存の内容のreadError>> {
+    fn 未保存なら確認する(&mut self) -> ControlFlow<ファイルの操作Result<ファイル::保存の内容のreadError>> {
         let Some(開いた) = self.開いているファイル.as_mut().filter(|開いた| !開いた.保存済みか()) else {
             return ControlFlow::Continue(());
         };
