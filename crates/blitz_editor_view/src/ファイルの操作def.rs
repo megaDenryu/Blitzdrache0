@@ -37,13 +37,3 @@ pub enum 対象ファイルKind {
 
 impl M不変Data for 対象ファイルKind {}
 impl MValueObject for 対象ファイルKind {}
-
-impl 対象ファイルKind {
-    /// この種類のファイルを映すパネルの識別子。世界のファイルは、ファイルを映すパネルが映さないため無い。
-    pub fn intoファイルを映すパネルの識別子(self) -> Option<ファイルを映すパネルの識別子> {
-        match self {
-            Self::世界のファイル => None,
-            Self::パネルが映すファイル(識別子) => Some(識別子),
-        }
-    }
-}
