@@ -59,7 +59,7 @@ impl ドラッグ開始時の元の面の索引 {
         for (元の面の添字, 角の範囲) in 動いた面list {
             let 角の頂点の添字list = &self.面の角の頂点の添字list[角の範囲.clone()];
             角の位置list.clear();
-            角の位置list.extend(角の頂点の添字list.iter().flatten().map(|頂点の添字| 今の入力.頂点list()[*頂点の添字].位置()));
+            角の位置list.extend(角の頂点の添字list.iter().flatten().map(|頂点の添字| 今の入力.頂点list().as_slice()[*頂点の添字].位置()));
             組み立て器.元の面を足す(元の面の添字, &角の位置list, &self.層.uvlist()[角の範囲]);
         }
         Some(組み立て器.into動いた元の面を差し替えた索引(&self.索引))

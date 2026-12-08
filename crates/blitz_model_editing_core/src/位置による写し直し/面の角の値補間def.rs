@@ -21,7 +21,7 @@ use super::値を持つ三角形list::{UVの三角形List, 三角形の通し番
 use super::写し直しの元の面def::写し直しの元の面;
 use crate::位相つきのメッシュの形::try_calc角の位置listの法線;
 use crate::要素の識別子::識別子を鍵にするMap;
-use crate::{UVの層, メッシュの頂点, 面の角のUV, 頂点の識別子};
+use crate::{UVの層, メッシュの頂点List, 面の角のUV, 頂点の識別子};
 use 一番近い三角形の探索状態def::一番近い三角形の探索状態;
 pub(crate) use 動いた元の面を差し替えた索引def::動いた元の面を差し替えた索引;
 pub(crate) use 面の角の値補間の組み立て器def::面の角の値補間の組み立て器;
@@ -58,7 +58,7 @@ impl 面の角の値補間 {
 
     // UV の層が持つ控えた形の全部の元の面と、形の面の角の並び順の UV の列から索引を作る。UV の列の長さが形の面の角の数に等しいことは、UV の層の不変条件である。
     // 識別子の表には識別子のハッシュ器を使い、控えた位置の表は今のメッシュに無い頂点を初めて見たときだけ作る。面の角の位置は、面ごとに確保せず1本の列を使い回す。
-    pub(crate) fn from_uvの層(層: &UVの層, 今の頂点list: &[メッシュの頂点]) -> Self {
+    pub(crate) fn from_uvの層(層: &UVの層, 今の頂点list: &メッシュの頂点List) -> Self {
         let (形, uvlist) = (層.形(), 層.uvlist());
         let 今の位置map = 今の頂点の位置Map::from今の頂点list(今の頂点list);
         let 控えの位置map: OnceCell<識別子を鍵にするMap<&頂点の識別子, 位置<ローカル>>> = OnceCell::new();

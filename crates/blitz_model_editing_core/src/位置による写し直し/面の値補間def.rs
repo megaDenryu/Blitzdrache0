@@ -8,7 +8,7 @@ use super::値を持つ三角形list::値を持つ三角形List;
 use super::距離の2乗def::距離の2乗;
 use super::{控えた値の頂点, 範囲の外の扱い, 面の上で混ぜる値};
 use crate::要素の識別子::識別子を鍵にするMap;
-use crate::{メッシュの頂点, 控えた面, 頂点の識別子};
+use crate::{メッシュの頂点List, 控えた面, 頂点の識別子};
 
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct 面の値補間<'a, 値> {
@@ -17,7 +17,7 @@ pub(super) struct 面の値補間<'a, 値> {
 }
 
 impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
-    pub(super) fn from頂点と面(頂点list: &[控えた値の頂点<'a, 値>], 面list: &[控えた面], 今の頂点list: &[メッシュの頂点], 範囲の外: &範囲の外の扱い<値::写し直した値>) -> Self {
+    pub(super) fn from頂点と面(頂点list: &[控えた値の頂点<'a, 値>], 面list: &[控えた面], 今の頂点list: &メッシュの頂点List, 範囲の外: &範囲の外の扱い<値::写し直した値>) -> Self {
         let 三角形list = calc全部の面を扇形に分けた三角形list(頂点list, 面list, 今の頂点list);
         let 許容距離の2乗 = 範囲の外.calc許容距離の2乗(頂点list.iter().map(|頂点| 頂点.位置()));
         Self {
@@ -33,7 +33,7 @@ impl<'a, 値: 面の上で混ぜる値> 面の値補間<'a, 値> {
 
 // 控えた面の全部を、面の順に、最初の角を共有する扇形の三角形へ分けて、三角形の列へ足す。面の角の位置は `今の頂点の位置Map` の規則で決め、角の値は控えた頂点の値である。
 // 前提: 控えた面の角は、控えた頂点の列にある。
-fn calc全部の面を扇形に分けた三角形list<'a, 値: 面の上で混ぜる値>(頂点list: &[控えた値の頂点<'a, 値>], 面list: &[控えた面], 今の頂点list: &[メッシュの頂点]) -> 値を持つ三角形List<'a, 値> {
+fn calc全部の面を扇形に分けた三角形list<'a, 値: 面の上で混ぜる値>(頂点list: &[控えた値の頂点<'a, 値>], 面list: &[控えた面], 今の頂点list: &メッシュの頂点List) -> 値を持つ三角形List<'a, 値> {
     let 頂点map: 識別子を鍵にするMap<&頂点の識別子, &控えた値の頂点<'a, 値>> = 頂点list.iter().map(|頂点| (頂点.識別子(), 頂点)).collect();
     let 今の位置map = 今の頂点の位置Map::from今の頂点list(今の頂点list);
     let mut 三角形list = 値を持つ三角形List::from見込み数(面list.len() * 2);

@@ -36,7 +36,7 @@ fn calc_uvでつながる面のつながり(メッシュ: &位相つきのメッ
     let 端のuv = |隣: &辺に隣り合う面, 端: 頂点の番号| uvlist[calc端の面の角(隣, &面ごとの角list[隣.面().添字()], 端).添字()];
     let mut つながり = 面のつながり::from面の数(面ごとの角list.len());
     let 隣接表 = メッシュの隣接表::from位相つきのメッシュ(メッシュ);
-    for (辺, 両端) in メッシュ.iter辺の番号と辺() {
+    for (辺, 両端) in メッシュ.辺list().iter辺の番号と辺() {
         let 隣list = 隣接表.辺に隣り合う面list(辺);
         for (添字, 隣) in 隣list.iter().enumerate().filter(|(_, 隣)| 置いた面かlist[隣.面().添字()]) {
             for 前の面 in 隣list[..添字].iter().filter(|前の面| 置いた面かlist[前の面.面().添字()]) {

@@ -22,9 +22,9 @@ impl 鏡の面で切った頂点と切り口 {
 
 // 出力の前半は残った面と欠片で、後半はそれぞれの像である。欠片は由来の先頭の入力面から属性を写す。
 fn calc前の面の引き継ぎ(入力: &位相つきのメッシュ, 前: &位相つきのメッシュ, 操作: 要素の生成操作) -> Vec<要素の引き継ぎ<面の番号>> {
-    let mut 元の面iter = 入力.iter面の番号と面().peekable();
+    let mut 元の面iter = 入力.面list().iter面の番号と面().peekable();
     let mut 引き継ぎ = Vec::with_capacity(前.面list().len());
-    for 面 in &前.面list()[..前.面list().len() / 2] {
+    for 面 in &前.面list().as_slice()[..前.面list().len() / 2] {
         let 元 = 面.識別子();
         let 由来 = 元.由来();
         let 入力の面 = match (由来.役(), 由来.元の要素list()) {

@@ -26,8 +26,8 @@ pub(super) fn calc辺の線list(見せる位置: &見せる位置つきのメッ
 // 強調する辺の、両端の頂点の番号の組。選んだ辺はその辺であり、選んだ面は縁を成す辺である。
 fn calc強調する辺の端の番号の組set(メッシュ: &位相つきのメッシュ, 選択: Option<&選んだ要素の番号>) -> HashSet<辺の端の番号の組> {
     match 選択 {
-        Some(選んだ要素の番号::辺(辺)) => 辺.iter().map(|番号| from辺(メッシュ.辺(*番号))).collect(),
-        Some(選んだ要素の番号::面(面)) => 面.iter().flat_map(|番号| calc面の縁の端の番号の組list(メッシュ.面(*番号))).collect(),
+        Some(選んだ要素の番号::辺(辺)) => 辺.iter().map(|番号| from辺(メッシュ.辺list().辺(*番号))).collect(),
+        Some(選んだ要素の番号::面(面)) => 面.iter().flat_map(|番号| calc面の縁の端の番号の組list(メッシュ.面list().面(*番号))).collect(),
         Some(選んだ要素の番号::頂点(_)) | None => HashSet::new(),
     }
 }

@@ -10,7 +10,7 @@ impl 位相つきのメッシュ {
     // 面の単位法線を計算する。角を反時計回りに見る側が表である。
     // 失敗: 面積が0の面(全部の角が一直線に並ぶか、1点に重なる面)は向きを持たない。前提: 面がこのメッシュの面である。
     pub(crate) fn try_calc面の法線(&self, 面: 面の番号) -> Result<方向<ローカル>, 方向の生成Error> {
-        let 角の位置list: Vec<_> = self.面(面).角list().iter().map(|角| self.頂点(*角).位置()).collect();
+        let 角の位置list: Vec<_> = self.面list().面(面).角list().iter().map(|角| self.頂点list().頂点(*角).位置()).collect();
         try_calc角の位置listの法線(&角の位置list)
     }
 }

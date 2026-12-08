@@ -23,7 +23,7 @@ impl<'a> 面の当て先の索引<'a> {
     pub(super) fn from今のメッシュ(今のメッシュ: &'a 位相つきのメッシュ) -> Self {
         Self {
             今のメッシュ,
-            番号map: 今のメッシュ.iter面の番号と面().map(|(番号, 面)| (面.識別子(), 番号)).collect(),
+            番号map: 今のメッシュ.面list().iter面の番号と面().map(|(番号, 面)| (面.識別子(), 番号)).collect(),
             由来の種類ごとの面map: OnceCell::new(),
             ハッシュ値ごとの面map: OnceCell::new(),
         }
@@ -34,7 +34,7 @@ impl<'a> 面の当て先の索引<'a> {
         if let Some(番号) = self.番号map.get(覚えた) {
             return BTreeSet::from([*番号]);
         }
-        let 含まれる細かい面: BTreeSet<面の番号> = self.同じ由来の種類の面の番号list(覚えた).iter().copied().filter(|番号| 覚えた.含むか(self.今のメッシュ.面(*番号).識別子())).collect();
+        let 含まれる細かい面: BTreeSet<面の番号> = self.同じ由来の種類の面の番号list(覚えた).iter().copied().filter(|番号| 覚えた.含むか(self.今のメッシュ.面list().面(*番号).識別子())).collect();
         if !含まれる細かい面.is_empty() {
             return 含まれる細かい面;
         }
@@ -54,7 +54,7 @@ impl<'a> 面の当て先の索引<'a> {
         let 同じ値の番号list = self.ハッシュ値ごとの面map.get_or_init(|| calcハッシュ値ごとの面map(self.今のメッシュ)).find番号list(ハッシュ値);
         let 回数と番号list: Vec<(usize, 面の番号)> = 同じ値の番号list
             .iter()
-            .filter_map(|番号| 計算器.calc面の置き換えの回数(self.今のメッシュ.面(*番号).識別子(), 覚えた).map(|回数| (回数, *番号)))
+            .filter_map(|番号| 計算器.calc面の置き換えの回数(self.今のメッシュ.面list().面(*番号).識別子(), 覚えた).map(|回数| (回数, *番号)))
             .collect();
         let 最小の回数 = 回数と番号list.iter().map(|(回数, _)| *回数).min();
         回数と番号list.iter().filter(|(回数, _)| Some(*回数) == 最小の回数).map(|(_, 番号)| *番号).collect()
@@ -64,7 +64,7 @@ impl<'a> 面の当て先の索引<'a> {
 // 今のメッシュの面を、由来の種類ごとに集める。
 fn calc由来の種類ごとの面map(今のメッシュ: &位相つきのメッシュ) -> HashMap<面の由来の種類, Vec<面の番号>> {
     let mut 面map: HashMap<面の由来の種類, Vec<面の番号>> = HashMap::new();
-    for (番号, 面) in 今のメッシュ.iter面の番号と面() {
+    for (番号, 面) in 今のメッシュ.面list().iter面の番号と面() {
         面map.entry(面の由来の種類::from識別子(面.識別子())).or_default().push(番号);
     }
     面map
@@ -73,5 +73,5 @@ fn calc由来の種類ごとの面map(今のメッシュ: &位相つきのメッ
 // 今のメッシュの面を、置き換えを除いたハッシュ値ごとに集める。
 fn calcハッシュ値ごとの面map(今のメッシュ: &位相つきのメッシュ) -> 置き換えを除いたハッシュ値ごとの番号Map<面の番号> {
     let mut 計算器 = 置き換えの回数の計算器::default();
-    置き換えを除いたハッシュ値ごとの番号Map::from番号とハッシュ値の組list(今のメッシュ.iter面の番号と面().map(|(番号, 面)| (番号, 計算器.calc面のハッシュ値(面.識別子()))))
+    置き換えを除いたハッシュ値ごとの番号Map::from番号とハッシュ値の組list(今のメッシュ.面list().iter面の番号と面().map(|(番号, 面)| (番号, 計算器.calc面のハッシュ値(面.識別子()))))
 }

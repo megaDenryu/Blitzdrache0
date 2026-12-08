@@ -52,7 +52,7 @@ impl 識別子で追えたUVList {
                 continue;
             }
             角の位置list.clear();
-            角の位置list.extend(面.角list().iter().map(|角| 今の入力.頂点(*角).位置()));
+            角の位置list.extend(面.角list().iter().map(|角| 今の入力.頂点list().頂点(*角).位置()));
             写し直す位置list.clear();
             写し直す位置list.extend(角の位置list.iter().zip(追えた値list).filter(|(_, 追えた値)| 追えた値.is_none()).map(|(位置, _)| *位置));
             let 写し直した値list = 写し直す(&角の位置list, &写し直す位置list).unwrap_or_else(|| vec![面の角のUV::未設定; 写し直す位置list.len()]);

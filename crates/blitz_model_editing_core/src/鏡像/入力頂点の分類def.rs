@@ -21,7 +21,7 @@ impl MValueObject for 入力頂点の分類 {}
 impl 入力頂点の分類 {
     pub(super) fn calc入力頂点の分類list(設定: &鏡像の設定, 入力: &位相つきのメッシュ, 頂点list: &mut Vec<鏡の面で切った頂点>) -> Vec<Self> {
         let mut 分類list = Vec::with_capacity(入力.頂点list().len());
-        for (番号, 頂点) in 入力.iter頂点の番号と頂点() {
+        for (番号, 頂点) in 入力.頂点list().iter頂点の番号と頂点() {
             let 元の位置 = 頂点.位置();
             let 距離 = 鏡の面からの距離::from設定と位置(設定, 元の位置);
             let 残すか = match 距離.側 {

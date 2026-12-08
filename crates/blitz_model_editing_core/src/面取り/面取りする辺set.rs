@@ -24,7 +24,7 @@ impl 面取りする辺Set {
     pub(super) fn from選んだ辺(入力: &位相つきのメッシュ, 隣接表: &メッシュの隣接表, 輪list: &[Option<頂点の周りの面の輪>], 対象の辺set: &BTreeSet<辺の番号>) -> Self {
         let mut 面取りするかlist = vec![false; 入力.辺list().len()];
         for 辺 in 対象の辺set {
-            let 両端 = 入力.辺(*辺);
+            let 両端 = 入力.辺list().辺(*辺);
             let 両端が輪に並ぶか = 輪list[両端.小さい方の端().添字()].is_some() && 輪list[両端.大きい方の端().添字()].is_some();
             面取りするかlist[辺.添字()] = 隣接表.辺に隣り合う面list(*辺).len() == 2 && 両端が輪に並ぶか;
         }

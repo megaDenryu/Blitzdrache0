@@ -63,7 +63,7 @@ impl 鏡像の設定 {
             })
             .collect();
         let mut 映す面 = Vec::new();
-        for (番号, 面) in 入力.iter面の番号と面() {
+        for (番号, 面) in 入力.面list().iter面の番号と面() {
             let Some(最初の角) = 面.角list().iter().position(|&角| 残り.find残した頂点の番号(角).is_some()) else {
                 continue;
             };

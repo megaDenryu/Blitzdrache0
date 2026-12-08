@@ -23,7 +23,7 @@ impl M不変Data for 選んだ面の法線List {}
 impl 選んだ面の法線List {
     // 入力のメッシュの、押し出す領域の選んだ面の単位法線を計算する。
     pub(super) fn from選んだ面(入力: &位相つきのメッシュ, 領域: &押し出す領域) -> Self {
-        let 法線list = 入力.iter面の番号と面().map(|(面, _)| if 領域.選んだ面か(面) { 入力.try_calc面の法線(面).ok() } else { None }).collect();
+        let 法線list = 入力.面list().iter面の番号と面().map(|(面, _)| if 領域.選んだ面か(面) { 入力.try_calc面の法線(面).ok() } else { None }).collect();
         Self { 法線list }
     }
 

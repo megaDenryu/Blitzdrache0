@@ -31,21 +31,21 @@ impl<'前> 前の鏡の像<'前> {
 
     // 今の入力の添字にある頂点(識別子が「元」)を前に映した頂点の識別子。前の入力の同じ添字の頂点が同じ識別子ならその像を使い、違えば前の入力から識別子で探す。前の入力に無ければ None を返す。
     pub(super) fn find映した頂点の識別子(&self, 添字: usize, 元: &頂点の識別子) -> Option<&'前 頂点の識別子> {
-        let 前の頂点list = self.入力.頂点list();
+        let 前の頂点list = self.入力.頂点list().as_slice();
         let 前の添字 = match 前の頂点list.get(添字) {
             Some(前の頂点) if 前の頂点.識別子() == 元 => 添字,
             Some(_) | None => *self.頂点の添字map.get_or_init(|| 前の頂点list.iter().enumerate().map(|(添字, 頂点)| (頂点.識別子(), 添字)).collect()).get(元)?,
         };
-        self.出力.頂点list().get(calc出力での鏡の像の添字(前の頂点list.len(), 前の添字)).map(MEntity::識別子)
+        self.出力.頂点list().as_slice().get(calc出力での鏡の像の添字(前の頂点list.len(), 前の添字)).map(MEntity::識別子)
     }
 
     // 今の入力の添字にある面(識別子が「元」)を前に映した面の識別子。探し方は頂点と同じである。
     pub(super) fn find映した面の識別子(&self, 添字: usize, 元: &面の識別子) -> Option<&'前 面の識別子> {
-        let 前の面list = self.入力.面list();
+        let 前の面list = self.入力.面list().as_slice();
         let 前の添字 = match 前の面list.get(添字) {
             Some(前の面) if 前の面.識別子() == 元 => 添字,
             Some(_) | None => *self.面の添字map.get_or_init(|| 前の面list.iter().enumerate().map(|(添字, 面)| (面.識別子(), 添字)).collect()).get(元)?,
         };
-        self.出力.面list().get(calc出力での鏡の像の添字(前の面list.len(), 前の添字)).map(MEntity::識別子)
+        self.出力.面list().as_slice().get(calc出力での鏡の像の添字(前の面list.len(), 前の添字)).map(MEntity::識別子)
     }
 }

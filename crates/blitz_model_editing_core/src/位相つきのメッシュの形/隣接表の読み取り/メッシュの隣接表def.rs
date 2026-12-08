@@ -28,7 +28,7 @@ impl メッシュの隣接表 {
         let 面の角の数: usize = メッシュ.面list().iter().map(|面| 面.角list().len()).sum();
         let mut 辺と面list = Vec::with_capacity(面の角の数);
         let mut 頂点と面list = Vec::with_capacity(面の角の数);
-        for (面, 面の値) in メッシュ.iter面の番号と面() {
+        for (面, 面の値) in メッシュ.面list().iter面の番号と面() {
             let 角list = 面の値.角list();
             for (角の添字, 始点) in 角list.iter().enumerate() {
                 let 終点 = 角list[(角の添字 + 1) % 角list.len()];
@@ -40,7 +40,7 @@ impl メッシュの隣接表 {
             }
         }
         Self {
-            辺ごとの面: 番号ごとの値Map::from番号と値list(辺list.辺list().len(), &辺と面list),
+            辺ごとの面: 番号ごとの値Map::from番号と値list(辺list.len(), &辺と面list),
             頂点ごとの面: 番号ごとの値Map::from番号と値list(メッシュ.頂点list().len(), &頂点と面list),
             辺list,
         }

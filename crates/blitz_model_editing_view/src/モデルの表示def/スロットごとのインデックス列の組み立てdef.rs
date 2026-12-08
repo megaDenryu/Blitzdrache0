@@ -3,7 +3,7 @@
 //! 先にスロットごとのインデックスの数を数えて区間を決め、インデックスの列を1回だけ確保する。面の並び順に来るインデックスを、その面のスロットの区間の次の位置へ置く。
 
 use blitz_engine::{メッシュプリミティブ, 材質スロットID};
-use blitz_model_editing_core::メッシュの面;
+use blitz_model_editing_core::メッシュの面List;
 
 use super::モデルの表示Error;
 use super::材質スロットの割り振りdef::材質スロットの割り振り;
@@ -19,7 +19,7 @@ pub(super) struct スロットごとのインデックス列の組み立て<'割
 
 impl<'割り振り> スロットごとのインデックス列の組み立て<'割り振り> {
     /// 面ごとの三角形のインデックスの数((角の数 - 2)× 3)をスロットごとに数え、スロットの番号の順に続けた区間を決める。インデックスの数の合計が32ビットの符号なし整数に収まらなければ断る。
-    pub(super) fn try_from面list(面list: &[メッシュの面], 割り振り: &'割り振り 材質スロットの割り振り) -> Result<Self, モデルの表示Error> {
+    pub(super) fn try_from面list(面list: &メッシュの面List, 割り振り: &'割り振り 材質スロットの割り振り) -> Result<Self, モデルの表示Error> {
         let mut 区間の長さlist = vec![0_usize; 割り振り.スロットの数()];
         for (面の添字, 面) in 面list.iter().enumerate() {
             区間の長さlist[割り振り.面のスロット(面の添字)] += 面.角list().len().saturating_sub(2) * 3;

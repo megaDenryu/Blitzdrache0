@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 位置};
 
-use crate::メッシュの頂点;
+use crate::メッシュの頂点List;
 
 /// 位置のビットとは、位置の3つの成分(x・y・z)の単精度の値のビットの組のことである。この値は、2つの位置の3成分のビット列がすべて同じときだけ等しくなる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -20,7 +20,7 @@ impl 位置のビット {
     }
 
     // 2つの頂点の列が同じ数の頂点を持ち、同じ添字の頂点の位置がビット単位で同じか。識別子は比べない(呼び出し側が要素の一致を先に確認する)。
-    pub(crate) fn 二つの頂点listの位置がビットまで同じか(左の頂点list: &[メッシュの頂点], 右の頂点list: &[メッシュの頂点]) -> bool {
+    pub(crate) fn 二つの頂点listの位置がビットまで同じか(左の頂点list: &メッシュの頂点List, 右の頂点list: &メッシュの頂点List) -> bool {
         左の頂点list.len() == 右の頂点list.len() && 左の頂点list.iter().zip(右の頂点list).all(|(左, 右)| Self::from位置(左.位置()) == Self::from位置(右.位置()))
     }
 }

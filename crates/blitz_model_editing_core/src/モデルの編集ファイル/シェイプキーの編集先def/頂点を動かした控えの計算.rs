@@ -54,7 +54,7 @@ impl シェイプキーの編集先<'_> {
         if 頂点list.len() == 0 {
             return Err(シェイプキーのコマンドの確認Error::シェイプキーで動かす頂点が無い);
         }
-        let 頂点の番号map: HashMap<&頂点の識別子, 頂点の番号> = self.入力().iter頂点の番号と頂点().map(|(頂点の番号, 頂点)| (頂点.識別子(), 頂点の番号)).collect();
+        let 頂点の番号map: HashMap<&頂点の識別子, 頂点の番号> = self.入力().頂点list().iter頂点の番号と頂点().map(|(頂点の番号, 頂点)| (頂点.識別子(), 頂点の番号)).collect();
         頂点list
             .map(|頂点| 頂点の番号map.get(頂点).copied().ok_or(シェイプキーのコマンドの確認Error::シェイプキーの層の入力に無い頂点を動かそうとした { 層: self.層() }))
             .collect()
