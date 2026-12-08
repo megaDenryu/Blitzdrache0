@@ -9,7 +9,7 @@ use crate::smoke::シーンの矩形の画素の判定::画素を読める提示
 /// 行優先で画素を並べた正方形のテスト用の提示画像。
 pub(super) struct テスト用の提示画像 {
     一辺: u32,
-    画素の並び: Vec<[u8; 4]>,
+    画素列: Vec<[u8; 4]>,
 }
 
 impl テスト用の提示画像 {
@@ -20,13 +20,13 @@ impl テスト用の提示画像 {
     pub(super) fn 一辺を決めて黒で作る(一辺: u32) -> Self {
         Self {
             一辺,
-            画素の並び: vec![[0, 0, 0, 255]; usize::try_from(一辺 * 一辺).unwrap()],
+            画素列: vec![[0, 0, 0, 255]; usize::try_from(一辺 * 一辺).unwrap()],
         }
     }
 
     pub(super) fn 画素を置く(mut self, 位置: 提示画像の中の物理画素の位置) -> Self {
         let 添字 = usize::try_from(位置.縦() * self.一辺 + 位置.横()).unwrap();
-        self.画素の並び[添字] = [10, 20, 30, 255];
+        self.画素列[添字] = [10, 20, 30, 255];
         self
     }
 
@@ -46,7 +46,7 @@ impl 画素を読める提示画像 for テスト用の提示画像 {
         if 位置.横() >= self.一辺 || 位置.縦() >= self.一辺 {
             return None;
         }
-        self.画素の並び.get(usize::try_from(位置.縦() * self.一辺 + 位置.横()).unwrap()).copied()
+        self.画素列.get(usize::try_from(位置.縦() * self.一辺 + 位置.横()).unwrap()).copied()
     }
 }
 

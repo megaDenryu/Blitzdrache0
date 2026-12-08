@@ -23,8 +23,8 @@ fn printチャンク座標の一覧(名前: &str, 座標一覧: &[チャンク�
     if 座標一覧.is_empty() {
         return;
     }
-    let 並び: Vec<String> = 座標一覧.iter().map(|座標| format!("(x={}, z={})", 座標.x(), 座標.z())).collect();
-    println!("  {名前}: {}", 並び.join(" "));
+    let 一覧: Vec<String> = 座標一覧.iter().map(|座標| format!("(x={}, z={})", 座標.x(), 座標.z())).collect();
+    println!("  {名前}: {}", 一覧.join(" "));
 }
 
 fn print予算判定(判定: &予算判定) {

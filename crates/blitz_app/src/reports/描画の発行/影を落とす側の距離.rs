@@ -23,6 +23,6 @@ pub(crate) fn printキャスター距離分布(分布: &キャスター距離分
 
 /// 階級番号と件数の対を階級番号の昇順で並べた1行。件数が0の階級も落とさず出す。落とすと階級番号と距離の対応が読み手側で崩れる。
 fn 階級別を並べる(階級別: &[u64]) -> String {
-    let 並び: Vec<String> = 階級別.iter().enumerate().map(|(番号, 件数)| format!("{番号}={件数}")).collect();
-    並び.join(" ")
+    let 一覧: Vec<String> = 階級別.iter().enumerate().map(|(番号, 件数)| format!("{番号}={件数}")).collect();
+    一覧.join(" ")
 }
