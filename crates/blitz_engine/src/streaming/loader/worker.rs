@@ -43,7 +43,7 @@ fn try_ワーカーを起動する(
     std::thread::Builder::new()
         .name(format!("blitz-chunk-loader-{番号}"))
         .spawn(move || ワーカーを走らせる(&要求受信, &完了送信, &停止))
-        .map_err(|誤り| チャンクのreadError::ワーカー起動失敗(誤り.to_string()))
+        .map_err(|エラー| チャンクのreadError::ワーカー起動失敗(エラー.to_string()))
 }
 
 fn ワーカーを走らせる(要求受信: &Mutex<mpsc::Receiver<読込ジョブ>>, 完了送信: &mpsc::SyncSender<チャンク読込完了>, 停止: &AtomicBool) {

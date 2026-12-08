@@ -12,7 +12,7 @@ impl 格納済みテクスチャ {
     pub(crate) fn fromテスト用の原寸だけのrgba8(幅: u32, 高さ: u32, rgba8: Vec<u8>) -> Self {
         match Self::try_from_rgba8の原寸(&テクスチャデータ { 幅, 高さ, rgba8 }) {
             Ok(値) => 値,
-            Err(誤り) => panic!("検査用のテクスチャを格納済みの形にできなかった: {誤り}"),
+            Err(エラー) => panic!("検査用のテクスチャを格納済みの形にできなかった: {エラー}"),
         }
     }
 }

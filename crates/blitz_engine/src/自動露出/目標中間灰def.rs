@@ -13,7 +13,7 @@ pub struct 目標中間灰(正の相対輝度);
 impl Default for 目標中間灰 {
     /// 定数から作るため、ここでの失敗は定数が不正であることを意味する(プログラムのバグ)。
     fn default() -> Self {
-        Self::try_new(既定の線形輝度).unwrap_or_else(|誤り| panic!("目標中間灰の既定値が不正だった: {誤り}"))
+        Self::try_new(既定の線形輝度).unwrap_or_else(|エラー| panic!("目標中間灰の既定値が不正だった: {エラー}"))
     }
 }
 

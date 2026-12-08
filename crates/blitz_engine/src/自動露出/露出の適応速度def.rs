@@ -42,6 +42,6 @@ impl 露出の適応速度 {
 
 impl 補正段毎秒 {
     fn from既定の速さの値(値: f32) -> Self {
-        Self::try_new(値).unwrap_or_else(|誤り| panic!("露出の適応速度の既定値が不正だった: {誤り}"))
+        Self::try_new(値).unwrap_or_else(|エラー| panic!("露出の適応速度の既定値が不正だった: {エラー}"))
     }
 }
