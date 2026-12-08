@@ -1293,3 +1293,12 @@ xtask/src/conform/ドキュメントの節.rs,58cad38e4a718545f207f274d976535414
 xtask/src/conform/助詞形の参照.rs,67232d2abb91bd8fa271dc1e342d2220c9ea5dc0,2026-12-07
 xtask/src/conform/節の参照.rs,5f7e09d64d5127fcadb697cd6e31e6d3b04706a9,2026-12-07
 xtask/src/conform/読み取った節の参照def.rs,3686128ea73fef70d0a421f757c5d16ed4b119c6,2026-12-07
+crates/blitz_dev_build_record/src/lib.rs,3d223ab15dd4e248bfd40b289dfdb2bc631f82ae,2026-12-08
+crates/blitz_dev_build_record/src/ビルドの記録def.rs,41973e504e19bcd388459d25c59f42436303d0f5,2026-12-08
+crates/blitz_dev_build_record/src/ビルドの記録のparse_error.rs,76725ec1c66c96e728d4a5724b56da6ea8fc58af,2026-12-08
+crates/blitz_dev_build_record/src/ビルドの記録のファイルdef.rs,8aa14734bc1bf69242183f591e62a81641070c56,2026-12-08
+crates/blitz_dev_build_record/src/ビルドの記録の生成error.rs,c1608be927bdf21dada1a7525a8f17406aa62972,2026-12-08
+crates/blitz_dev_build_record/src/ファイルの記載def.rs,0ec5ae552b92eb27d5ff4a068b9d0b857210b0f8,2026-12-08
+crates/blitz_dev_build_record/src/内容の識別値def.rs,9c4f265cccb0c8badb151003c4863061a1869d7d,2026-12-08
+crates/blitz_dev_build_record/src/材料のソースルートのファイルdef.rs,e1ca0adf9c925fb323544a017e77be5ecfb75141,2026-12-08
+crates/blitz_dev_build_record/src/ビルドの記録def/表記の読み取り.rs,127cf3cb65b4c9ad22b9272db324bb98d73fb1d9,2026-12-08
