@@ -28,8 +28,8 @@ impl 世界のファイルの編集が受けた操作の振り分け {
         }
     }
 
-    /// ファイルの操作Resultが無い、後始末の並びだけの振り分け。
-    pub(super) fn from後始末list(後始末list: 部品が求める後始末List) -> Self {
+    /// ファイルの操作Resultが無い、後始末の並びだけの振り分け。世界のファイルの編集が受けた操作のうち、ファイルの操作でないものを分けるときだけ使う。
+    fn from後始末list(後始末list: 部品が求める後始末List) -> Self {
         Self {
             後始末list, ファイルの操作result: None
         }
