@@ -1376,3 +1376,16 @@ crates/blitz_game_catalog/src/欄の値の形/有限の実数def.rs,f9305306a23c
 crates/blitz_game_catalog/src/名前と識別子/欄の名前def.rs,fee69c92aa1776052b8331d0d1ed66a2e71c9e04,2026-12-08
 crates/blitz_game_catalog/src/目録に載せる型の宣言の形/目録に書く欄の型def.rs,45fb9d9c76657609e2464d82eb765250f60ef19e,2026-12-08
 crates/blitz_game_catalog/src/名前と識別子/空でない文字列def.rs,744810532006638f867cf1064c3b8c11f6d9a294,2026-12-08
+crates/blitz_game/src/操作意図の命令/ジャンプ.rs,a01a3f314f1e376dcbe5a31949dd0d1cd482311f,2026-12-08
+crates/blitz_game/src/プレイヤー.rs,9d4a2e94ea09ba3b780b55220ae9e0ce454c50b8,2026-12-08
+crates/blitz_game/src/前の描画.rs,1dd8ba2ad242a96ec31a0e497b2aab16b24be46b,2026-12-08
+crates/blitz_game/src/移動/動き方.rs,5cf8c9941249a59204dd1f467dc6fee014460c5d,2026-12-08
+crates/blitz_game/src/確定済みの入力/押した瞬間の操作.rs,b29426d1a74fd9bec93547b5af1637cc16cc2d1e,2026-12-08
+crates/blitz_game/src/確定済みの入力/押しっぱなし操作.rs,ed6e16a9a48dd2bfe8767d9abbf16c777c26c837,2026-12-08
+crates/blitz_game/src/掃引で動けた割合.rs,bb99ebffbdcfa2909c7b9ea10636bbda69a3e76c,2026-12-08
+crates/blitz_game/src/移動/段差の持ち上げの掃引.rs,316b9c8cc796191c412ba77f9b0b8f7396bd853f,2026-12-08
+crates/blitz_game/src/操作意図の命令/水平移動.rs,68736419d39629911536c3e783448c0d9927354b,2026-12-08
+crates/blitz_game/src/移動/移動の入力.rs,4a64b243153d47fce9a16edf486709cd3ebc8494,2026-12-08
+crates/blitz_game/src/移動/観測.rs,ecc67521857881805006051df00c678c9339216e,2026-12-08
+crates/blitz_game/src/遮蔽と復帰.rs,12ab1143f32656ea8e874b9491e4205d9255fb82,2026-12-08
+crates/blitz_game/src/遮蔽の入力.rs,6f289ad8fbd1fb4a6f524ac3b62991da703ae54b,2026-12-08

@@ -35,5 +35,5 @@ impl ジャンプCommand {
     }
 }
 
-// from確定済みの操作入力 が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
+// from確定済みの操作入力 が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確認させる。
 const _: M解釈関数<確定済みの操作入力, ジャンプCommand> = M解釈関数::new(ジャンプCommand::from確定済みの操作入力);

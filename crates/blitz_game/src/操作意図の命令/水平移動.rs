@@ -54,5 +54,5 @@ impl 水平移動Command {
     }
 }
 
-// from確定済みの操作入力 が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確かめさせる。
+// from確定済みの操作入力 が解釈の役割(MUninterpretedInput から MCommand)を満たすことをコンパイラに確認させる。
 const _: M解釈関数<確定済みの操作入力, 水平移動Command> = M解釈関数::new(水平移動Command::from確定済みの操作入力);

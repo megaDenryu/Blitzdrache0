@@ -3,7 +3,7 @@
 use blitz_design::{MNormalizedInput, MUninterpretedInput, M不変Data};
 
 /// 押しっぱなし操作を、それぞれ押しているかどうかで持つ値。
-/// 同じ真偽の5つを位置の引数で受ける生成の口を置かず、`無操作` から操作ごとの口で1つずつ置き換えるのは、取り違えても型が通るためである。
+/// 同じ真偽の5つを位置の引数で受ける生成の関数を置かず、`無操作` から操作ごとのメソッドで1つずつ置き換えるのは、取り違えても型が通るためである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct 押しっぱなし操作入力 {
     前へ進む操作を押しているか: bool,
