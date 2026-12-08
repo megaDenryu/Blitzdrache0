@@ -1268,3 +1268,4 @@ crates/blitz_render/src/vulkan/照明問い合わせ資源/フレームスロッ
 crates/blitz_render/src/vulkan/編集する画像/区画の書き込み元def.rs,d9e7e20117a909617f42cf5c8e279bb3a91ea4ad,2026-12-08
 crates/blitz_render/src/vulkan/重ね描き/重ね描きの視点ごとの資源def.rs,16ead500582301e3926ef64f27a6ed170235c15e,2026-12-08
 crates/blitz_engine_shared/src/lib.rs,00182547ebc728085f8c8526ae61721fbeb3e549,2026-12-08
+crates/blitz_editor_draw_bundle/src/描画束の番号の割り当て.rs,4e2c1c680b60eaf643fcd234d378170d4e529571,2026-12-08
