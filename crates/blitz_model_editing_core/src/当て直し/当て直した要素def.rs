@@ -25,9 +25,9 @@ impl 当て直した要素 {
     // 当て直して見つかった番号の要素だけが真で、同じ領域のほかの要素が偽になる選択の属性。値の列の長さは今のメッシュのその領域の要素数に等しい。
     pub(crate) fn to選択の属性(&self, 今のメッシュ: &位相つきのメッシュ) -> 選択の属性 {
         match self {
-            Self::頂点(番号set) => 選択の属性::from領域と値list(要素の領域::頂点, 属性の値List::真偽(今のメッシュ.iter頂点の番号と頂点().map(|(番号, _)| 番号set.contains(&番号)).collect())),
-            Self::辺(番号set) => 選択の属性::from領域と値list(要素の領域::辺, 属性の値List::真偽(今のメッシュ.iter辺の番号と辺().map(|(番号, _)| 番号set.contains(&番号)).collect())),
-            Self::面(番号set) => 選択の属性::from領域と値list(要素の領域::面, 属性の値List::真偽(今のメッシュ.iter面の番号と面().map(|(番号, _)| 番号set.contains(&番号)).collect())),
+            Self::頂点(番号set) => 選択の属性::from領域と値list(要素の領域::頂点, 属性の値List::真偽(今のメッシュ.頂点list().iter頂点の番号と頂点().map(|(番号, _)| 番号set.contains(&番号)).collect())),
+            Self::辺(番号set) => 選択の属性::from領域と値list(要素の領域::辺, 属性の値List::真偽(今のメッシュ.辺list().iter辺の番号と辺().map(|(番号, _)| 番号set.contains(&番号)).collect())),
+            Self::面(番号set) => 選択の属性::from領域と値list(要素の領域::面, 属性の値List::真偽(今のメッシュ.面list().iter面の番号と面().map(|(番号, _)| 番号set.contains(&番号)).collect())),
         }
     }
 }

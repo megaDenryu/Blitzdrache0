@@ -63,9 +63,10 @@ impl<'入力> 面取りの計画<'入力> {
 
     // 面取りの後の面の全部。入力の面を入力の順に、続けて面取りの面を辺の順(1本の辺の中は弧の目盛りの順)に、面取りの角の面か角の網の面を頂点の順に並べる。
     pub(super) fn calc面取りの後の面list(&self, 生成操作: 要素の生成操作) -> Vec<面取りの後の面> {
-        let 元の面list = self.入力.iter面の番号と面().map(|(面, _)| 面取りの後の面::from元の面(self.入力, 面, self.find置き換えた元の面の角list(面)));
+        let 元の面list = self.入力.面list().iter面の番号と面().map(|(面, _)| 面取りの後の面::from元の面(self.入力, 面, self.find置き換えた元の面の角list(面)));
         let 面取りの面list = self
             .入力
+            .辺list()
             .iter辺の番号と辺()
             .filter(|(辺, _)| self.辺set.面取りするか(*辺))
             .flat_map(|(辺, _)| self.calc両端の弧(辺).calc面取りの面list(self.入力, 生成操作));
@@ -86,11 +87,11 @@ impl<'入力> 面取りの計画<'入力> {
 
     // 入力の面の角を、角ごとに置き換えた面取りの後の角。面取りする辺に触れない頂点の角は、元の頂点のままである。面取りする辺の端をふさぐ面は、弧の点を挟む。角の頂点がどれも面取りする辺に触れない面は、置き換える角が無いので無し。
     fn find置き換えた元の面の角list(&self, 面: 面の番号) -> Option<Vec<面取りの後の角>> {
-        if self.入力.面(面).角list().iter().all(|頂点| self.置き換えlist[頂点.添字()].is_none()) {
+        if self.入力.面list().面(面).角list().iter().all(|頂点| self.置き換えlist[頂点.添字()].is_none()) {
             return None;
         }
-        let mut 角list = Vec::with_capacity(self.入力.面(面).角list().len());
-        for 頂点 in self.入力.面(面).角list() {
+        let mut 角list = Vec::with_capacity(self.入力.面list().面(面).角list().len());
+        for 頂点 in self.入力.面list().面(面).角list() {
             match &self.置き換えlist[頂点.添字()] {
                 Some(置き換え) => 角list.extend(置き換え.iter弧の点を挟んだ角(面, &self.弧map)),
                 None => 角list.push(面取りの後の角::元の頂点(*頂点)),
@@ -112,8 +113,12 @@ impl<'入力> 面取りの計画<'入力> {
 fn calc選んだ辺に触れる頂点の輪list(入力: &位相つきのメッシュ, 隣接表: &メッシュの隣接表, 対象の辺set: &BTreeSet<辺の番号>) -> Vec<Option<頂点の周りの面の輪>> {
     let mut 触れるかlist = vec![false; 入力.頂点list().len()];
     for 辺 in 対象の辺set {
-        触れるかlist[入力.辺(*辺).小さい方の端().添字()] = true;
-        触れるかlist[入力.辺(*辺).大きい方の端().添字()] = true;
+        触れるかlist[入力.辺list().辺(*辺).小さい方の端().添字()] = true;
+        触れるかlist[入力.辺list().辺(*辺).大きい方の端().添字()] = true;
     }
-    入力.iter頂点の番号と頂点().map(|(頂点, _)| if 触れるかlist[頂点.添字()] { 頂点の周りの面の輪::find(入力, 隣接表, 頂点) } else { None }).collect()
+    入力
+        .頂点list()
+        .iter頂点の番号と頂点()
+        .map(|(頂点, _)| if 触れるかlist[頂点.添字()] { 頂点の周りの面の輪::find(入力, 隣接表, 頂点) } else { None })
+        .collect()
 }

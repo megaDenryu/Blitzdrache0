@@ -26,7 +26,7 @@ impl UVの層 {
                     .copied(),
             };
             for (角の添字, 角) in 面.角list().iter().enumerate() {
-                let 頂点 = 入力.頂点(*角).識別子();
+                let 頂点 = 入力.頂点list().頂点(*角).識別子();
                 追えたuvlist.push(控えの添字.and_then(|控えの添字| {
                     let 控えの角list = 控えの面list[控えの添字].角の頂点list();
                     let 控えの角の添字 = if 控えの角list.get(角の添字) == Some(頂点) {

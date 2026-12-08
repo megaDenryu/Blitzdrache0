@@ -51,7 +51,7 @@ fn calc島を置くマスlist(島list: &[投影した島]) -> Vec<島を置く�
 
 // 面ごとに投影の方向を選び、同じ方向で辺を共有する面を1つの島にまとめる。島の順は、島に入る一番小さい面の番号の順である。
 fn calc投影した島list(メッシュ: &位相つきのメッシュ) -> Vec<投影した島> {
-    let 方向list: Vec<Option<投影の方向>> = メッシュ.iter面の番号と面().map(|(番号, _)| メッシュ.try_calc面の法線(番号).ok().map(|向き| 投影の方向::from面の向き(&向き))).collect();
+    let 方向list: Vec<Option<投影の方向>> = メッシュ.面list().iter面の番号と面().map(|(番号, _)| メッシュ.try_calc面の法線(番号).ok().map(|向き| 投影の方向::from面の向き(&向き))).collect();
     let mut つながり = calc同じ方向で辺を共有する面のつながり(メッシュ, &方向list);
     let mut 代表ごとの島の添字map: HashMap<面の番号, usize> = HashMap::new();
     let mut 島の材料list = Vec::new();
@@ -64,7 +64,7 @@ fn calc投影した島list(メッシュ: &位相つきのメッシュ) -> Vec<�
             島の材料list.push((方向, Vec::new()));
             島の材料list.len() - 1
         });
-        島の材料list[島の添字].1.push((面の角, 方向.calc投影した点(メッシュ.頂点(頂点).位置())));
+        島の材料list[島の添字].1.push((面の角, 方向.calc投影した点(メッシュ.頂点list().頂点(頂点).位置())));
     }
     島の材料list.into_iter().map(|(方向, 面の角list)| 投影した島::from方向と面の角list(方向, 面の角list)).collect()
 }
@@ -73,7 +73,7 @@ fn calc投影した島list(メッシュ: &位相つきのメッシュ) -> Vec<�
 fn calc同じ方向で辺を共有する面のつながり(メッシュ: &位相つきのメッシュ, 方向list: &[Option<投影の方向>]) -> 面のつながり {
     let mut つながり = 面のつながり::from面の数(方向list.len());
     let 隣接表 = メッシュの隣接表::from位相つきのメッシュ(メッシュ);
-    for (辺, _) in メッシュ.iter辺の番号と辺() {
+    for (辺, _) in メッシュ.辺list().iter辺の番号と辺() {
         let 隣list = 隣接表.辺に隣り合う面list(辺);
         for (添字, 隣) in 隣list.iter().enumerate() {
             let Some(方向) = 方向list[隣.面().添字()] else {

@@ -18,6 +18,8 @@ mod メッシュの面list;
 mod メッシュの面の角list;
 #[path = "位相つきのメッシュの形/メッシュの頂点def.rs"]
 mod メッシュの頂点def;
+#[path = "位相つきのメッシュの形/メッシュの頂点list.rs"]
+mod メッシュの頂点list;
 #[path = "位相つきのメッシュの形/位相つきのメッシュdef.rs"]
 mod 位相つきのメッシュdef;
 #[path = "位相つきのメッシュの形/位相つきのメッシュの生成error.rs"]
@@ -83,8 +85,6 @@ mod 頂点の位置の計算error;
 #[path = "位相つきのメッシュの形/頂点の番号def.rs"]
 mod 頂点の番号def;
 
-use メッシュの辺list::メッシュの辺List;
-use メッシュの面list::メッシュの面List;
 use 出力の引き継ぎdef::出力の引き継ぎ;
 use 面の角list::面の角List;
 use 頂点と面の組み立てdef::頂点と面の組み立て;
@@ -95,9 +95,12 @@ pub(crate) use 面のつながりdef::面のつながり;
 
 pub use メッシュの要素の番号def::メッシュの要素の番号;
 pub use メッシュの辺def::メッシュの辺;
+pub use メッシュの辺list::メッシュの辺List;
 pub use メッシュの面def::メッシュの面;
+pub use メッシュの面list::メッシュの面List;
 pub use メッシュの面の角list::メッシュの面の角List;
 pub use メッシュの頂点def::メッシュの頂点;
+pub use メッシュの頂点list::メッシュの頂点List;
 pub use 位相つきのメッシュdef::位相つきのメッシュ;
 pub use 位相つきのメッシュの生成error::位相つきのメッシュの生成Error;
 pub use 元の形のメッシュの組み立て器def::元の形のメッシュの組み立て器;

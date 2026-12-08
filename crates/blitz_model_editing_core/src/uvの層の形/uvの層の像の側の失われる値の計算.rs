@@ -34,7 +34,7 @@ impl UVの層 {
                 if 入力のuvlist.map_or(面の角のUV::未設定, |uvlist| uvlist[角の添字]) == 控えのuv {
                     continue;
                 }
-                let 頂点 = 層の入力.頂点(*角).識別子();
+                let 頂点 = 層の入力.頂点list().頂点(*角).識別子();
                 let 頂点の行き先 = 書き換え.find頂点の行き先(頂点);
                 if 索引.角のuvが失われるか(控えのuv, 面の行き先.as_ref(), 頂点, 頂点の行き先.as_ref()) {
                     数 += 1;

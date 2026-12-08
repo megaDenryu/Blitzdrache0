@@ -56,7 +56,7 @@ impl UVの写し直しの事前計算 {
         match &self.面の角の対応 {
             面の角の対応::全部追えた(列) => Some(UVの層::calc入力へuvの列を置いた結果(今の入力, Arc::clone(列), 層の状態::当てた)),
             面の角の対応::位置でも写す(列, 索引) => {
-                let uvlist = match 索引.find動いた元の面を差し替えた索引(今の入力) {
+                let uvlist = match 索引.calc動いた元の面を差し替えた索引(今の入力) {
                     Some(差し替えた索引) => 列.calc位置で写し直したuvlist(今の入力, |角, 対象| 差し替えた索引.calc今の面のuvlist(角, 対象)),
                     None => self.層.calc位置で写し直した面の角のuvlist(今の入力, 列),
                 };
