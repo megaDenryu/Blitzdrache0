@@ -3,6 +3,7 @@
 //! 参照: `_doc/設計/エディターの部品の型の実装の設計.md`。
 
 use blitz_design::{MResult, MValueObject, M不変Data};
+use blitz_display::アプリのウインドウdef::再描画の要求;
 
 use super::ファイルを映すResult;
 
@@ -19,3 +20,14 @@ pub(in super::super) enum パネルの層で行った操作Result {
 impl M不変Data for パネルの層で行った操作Result {}
 impl MValueObject for パネルの層で行った操作Result {}
 impl MResult for パネルの層で行った操作Result {}
+
+impl パネルの層で行った操作Result {
+    /// パネルを描き直すために求める再描画の要求。最終結果まで表示を切り替えたときと、目録を読み直すよう求めたときは直ちに(この描画の木は操作を適用する前に組んだので、切り替えた後のボタンの印と、読み直した結果のお知らせとパネルの値を、次の描画ですぐ出す)、ファイルを作ったか開いたときはその結果が決め、ほかは要求なし。
+    pub(in super::super) fn 求める再描画(&self) -> 再描画の要求 {
+        match self {
+            Self::パネルの層で行った | Self::ブリッツランチャーの起動を求めた => 再描画の要求::要求なし,
+            Self::最終結果まで表示を切り替えた | Self::目録を読み直すよう求めた => 再描画の要求::直ちに,
+            Self::ファイルを作ったか開いた(結果) => 結果.求める再描画(),
+        }
+    }
+}
