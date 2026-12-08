@@ -325,8 +325,8 @@ pub use 次の履歴の項目def::{履歴の操作の名前, 次の履歴の項�
 pub use 画像を塗る位置def::画像を塗る位置;
 pub use 画像を塗る位置の置き換えerror::画像を塗る位置の置き換えError;
 pub use 画像を塗る操作def::画像を塗る操作;
-pub use 画面だけで行う操作def::画面だけで行う操作;
 pub use 画面から求めた操作def::画面から求めた操作;
+pub use 画面だけで行う操作def::画面だけで行う操作;
 pub use 画面のデザインdef::画面のデザイン;
 pub use 画面の描き手の組def::画面の描き手の組;
 pub use 画面の装飾::{
