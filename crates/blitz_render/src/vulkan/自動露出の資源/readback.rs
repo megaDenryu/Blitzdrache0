@@ -18,7 +18,7 @@ impl 自動露出のバッファ {
     }
 }
 
-/// 読み戻した語の列を意味づけへ写す。並びの正本は`shaders/auto_exposure_scale.slang`と`shaders/auto_exposure_state.slang`である。
+/// 読み戻した語の列を意味づけへ写す。列の正本は`shaders/auto_exposure_scale.slang`と`shaders/auto_exposure_state.slang`である。
 fn 観測へ組む(ヒストグラム: &[u32], 状態: &[u32]) -> 自動露出の観測 {
     let mut ビンの件数 = [0u32; ビン数];
     ビンの件数.copy_from_slice(&ヒストグラム[..ビン数]);

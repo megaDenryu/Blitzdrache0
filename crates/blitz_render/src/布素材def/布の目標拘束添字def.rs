@@ -4,7 +4,7 @@
 
 use std::fmt;
 
-/// 目標拘束の添字。並びは目標拘束の引数バイト列の拘束の順である。
+/// 目標拘束の添字。列は目標拘束の引数バイト列の拘束の順である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(transparent)]
 pub struct 布の目標拘束添字(u32);

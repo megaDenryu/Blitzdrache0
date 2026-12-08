@@ -26,10 +26,10 @@ impl 粒子描画パイプライン {
         let 頂点モジュール = 確保係.try_シェーダーモジュールを生成する(頂点spirv)?;
         let 画素段モジュール = match 確保係.try_シェーダーモジュールを生成する(画素段spirv) {
             Ok(モジュール) => モジュール,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: 頂点モジュールはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_shader_module(頂点モジュール, None) };
-                return Err(誤り);
+                return Err(エラー);
             }
         };
 

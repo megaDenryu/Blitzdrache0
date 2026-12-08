@@ -15,7 +15,7 @@
 //! 最遠距離を出典の固定値でなくカメラの遠クリップ面に取るのは、この世界の見えるジオメトリが遠クリップ面の内側に
 //! 収まっており、固定の数キロメートル刻みでは全ジオメトリが先頭の1スライスへ入ってしまうためである。
 //!
-//! 注意: この写像は`shaders/atmosphere_aerial_mapping.slang`の写しを持つ。ここが正本である。
+//! 注意: この写像は`shaders/atmosphere_aerial_mapping.slang`のコピーを持つ。ここが正本である。
 
 use crate::atmosphere::mapping::テクセルの単位位置;
 

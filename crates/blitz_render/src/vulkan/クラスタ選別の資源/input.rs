@@ -19,7 +19,7 @@ use crate::映し方と描き方def::映し方Kind;
 /// `格子`と`光添字列`はレンダーグラフへ登録して用途を宣言する2本であり、書き込みの宣言がこの2本に立つ
 /// ことで画素段の読みとの間へバリアが立つ。`即時定数`はカメラ相対ワールドからビュー空間への変換の3行。
 ///
-/// 参照: `即時定数`の並びは`shaders/cluster_light_assignment.slang`の宣言と一致させる。
+/// 参照: `即時定数`の列は`shaders/cluster_light_assignment.slang`の宣言と一致させる。
 #[derive(Clone, Copy)]
 pub(crate) struct クラスタ選別の描画入力 {
     pub(crate) 格子: vk::Buffer,

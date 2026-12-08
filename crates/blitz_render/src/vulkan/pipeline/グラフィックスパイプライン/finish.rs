@@ -15,6 +15,6 @@ pub(in crate::vulkan::pipeline) fn try_パイプラインを取り出す(生成�
             };
             Ok(handle)
         }
-        Err((_, 誤り)) => Err(誤り.into()),
+        Err((_, エラー)) => Err(エラー.into()),
     }
 }

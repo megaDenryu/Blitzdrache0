@@ -15,22 +15,22 @@ impl 多重散乱ディスクリプタ {
         let sampler = 確保係.try_線形サンプラーを作る()?;
         let layout = match binding::try_レイアウトを作る(device) {
             Ok(layout) => layout,
-            Err(誤り) => return Err(サンプラーを片付けて返す(device, sampler, 誤り)),
+            Err(エラー) => return Err(サンプラーを片付けて返す(device, sampler, エラー)),
         };
         let pool = match binding::try_プールを作る(device) {
             Ok(pool) => pool,
-            Err(誤り) => {
+            Err(エラー) => {
                 layout.破棄する(device);
-                return Err(サンプラーを片付けて返す(device, sampler, 誤り));
+                return Err(サンプラーを片付けて返す(device, sampler, エラー));
             }
         };
         let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(set一覧) => set一覧,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 layout.破棄する(device);
-                return Err(サンプラーを片付けて返す(device, sampler, 誤り));
+                return Err(サンプラーを片付けて返す(device, sampler, エラー));
             }
         };
         for 添字 in フレームスロット添字::全スロット() {
@@ -40,8 +40,8 @@ impl 多重散乱ディスクリプタ {
     }
 }
 
-fn サンプラーを片付けて返す(device: &ash::Device, sampler: vk::Sampler, 誤り: レンダラーError) -> レンダラーError {
+fn サンプラーを片付けて返す(device: &ash::Device, sampler: vk::Sampler, エラー: レンダラーError) -> レンダラーError {
     // 安全性: samplerはこのスコープの唯一の所有者で、以降使用しない。
     unsafe { device.destroy_sampler(sampler, None) };
-    誤り
+    エラー
 }

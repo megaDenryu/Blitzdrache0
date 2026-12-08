@@ -26,10 +26,10 @@ impl 生成パイプライン {
         let layout = try_レイアウトを作る(device, ディスクリプタlayout, 押し込み)?;
         match 確保係.try_コンピュートパイプラインを生成する(layout, spirv, c"computeMain") {
             Ok(handle) => Ok(Self { handle, layout }),
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: layoutはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_pipeline_layout(layout, None) };
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

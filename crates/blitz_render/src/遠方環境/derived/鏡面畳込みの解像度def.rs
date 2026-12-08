@@ -36,7 +36,7 @@ impl 鏡面畳込みの解像度 {
 
 impl Default for 鏡面畳込みの解像度 {
     fn default() -> Self {
-        Self::try_new(128, 6).unwrap_or_else(|誤り| panic!("鏡面畳込みの既定の解像度が値域を外れた: {誤り}"))
+        Self::try_new(128, 6).unwrap_or_else(|エラー| panic!("鏡面畳込みの既定の解像度が値域を外れた: {エラー}"))
     }
 }
 
@@ -52,7 +52,7 @@ impl 鏡面畳込みの解像度 {
 
     pub fn 段の一辺(self, 段: 粗さ段) -> 立方体画像の一辺 {
         let 一辺 = self.最詳細段の一辺.値() >> 段.番号();
-        立方体画像の一辺::try_new(一辺).unwrap_or_else(|誤り| panic!("段{}の一辺が値域を外れた: {誤り}", 段.番号()))
+        立方体画像の一辺::try_new(一辺).unwrap_or_else(|エラー| panic!("段{}の一辺が値域を外れた: {エラー}", 段.番号()))
     }
 
     /// 段番号を0から1までの粗さへ写す。最詳細段が0、最も粗い段が1である。
@@ -60,6 +60,6 @@ impl 鏡面畳込みの解像度 {
         let 分子 = u16::try_from(段.番号()).unwrap_or_else(|_| panic!("粗さ段の番号{}がu16に収まらない", 段.番号()));
         let 分母 = u16::try_from(self.粗さ段数 - 1).unwrap_or_else(|_| panic!("粗さ段数{}がu16に収まらない", self.粗さ段数));
         let 値 = f32::from(分子) / f32::from(分母);
-        粗さ::try_new(値).unwrap_or_else(|誤り| panic!("段{}の粗さが値域を外れた: {誤り}", 段.番号()))
+        粗さ::try_new(値).unwrap_or_else(|エラー| panic!("段{}の粗さが値域を外れた: {エラー}", 段.番号()))
     }
 }

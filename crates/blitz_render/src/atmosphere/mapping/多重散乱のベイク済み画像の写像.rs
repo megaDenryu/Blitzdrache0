@@ -6,7 +6,7 @@
 //! 参照: Sebastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (EGSR 2020)の
 //! `NewMultiScattCS`の画像上の位置の導出(`fromSubUvsToUnit`によりテクセル中心が0から1へ引き伸ばされる)。
 //!
-//! 注意: この写像は`shaders/atmosphere_multiscatter.slang`の写しを持つ。ここが正本である。
+//! 注意: この写像は`shaders/atmosphere_multiscatter.slang`のコピーを持つ。ここが正本である。
 
 use blitz_math::メートル;
 

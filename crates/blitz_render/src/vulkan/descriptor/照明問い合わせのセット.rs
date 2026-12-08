@@ -41,7 +41,7 @@ pub(crate) const ヘッダの束縛番号: 束縛番号 = 束縛番号::new(1);
 pub(crate) const 方向光列の束縛番号: 束縛番号 = 束縛番号::new(2);
 pub(crate) const 局所光列の束縛番号: 束縛番号 = 束縛番号::new(3);
 
-/// 束縛レイアウトの選択肢ごとに宣言する束縛の並びを変える。定数近似の選択肢へ未使用のダミー束縛を強制しない。
+/// 束縛レイアウトの選択肢ごとに宣言する束縛の列を変える。定数近似の選択肢へ未使用のダミー束縛を強制しない。
 pub(super) fn try_レイアウトを生成する(device: &ash::Device, 束縛レイアウト: 照明束縛レイアウト) -> Result<vk::DescriptorSetLayout, レンダラーError> {
     let mut 束縛一覧 = vec![
         画素段の束縛(シャドウマップの束縛番号, vk::DescriptorType::COMBINED_IMAGE_SAMPLER),

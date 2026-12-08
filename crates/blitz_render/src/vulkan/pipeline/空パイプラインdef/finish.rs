@@ -17,10 +17,10 @@ impl 空パイプライン {
                 };
                 Ok(Self { handle, layout })
             }
-            Err((_, 誤り)) => {
+            Err((_, エラー)) => {
                 // 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
                 unsafe { device.destroy_pipeline_layout(layout, None) };
-                Err(誤り.into())
+                Err(エラー.into())
             }
         }
     }

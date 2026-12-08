@@ -6,7 +6,7 @@
 //! 散乱係数を掛けた等方の項である。前者だけでは空が暗く、後者だけでは太陽周辺と地平線の色が消える。
 //!
 //! 注意: この式は`shaders/atmosphere_skyview_march.slang`と`shaders/atmosphere_skyview_geometry.slang`の
-//! 写しを持つ。正本はこちらである。
+//! コピーを持つ。正本はこちらである。
 
 use super::太陽の見え方::{太陽が地表に遮られるか, 太陽への透過率を参照する};
 use crate::atmosphere::geometry::vector3::{内積, 単位化, 長さ};

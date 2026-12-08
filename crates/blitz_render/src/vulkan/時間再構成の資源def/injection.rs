@@ -58,9 +58,9 @@ impl 合成入力の注入 {
             let 結果 = 確保係.try_ホスト可視バッファを確保して書き込む(バイト列, vk::BufferUsageFlags::TRANSFER_SRC);
             match 結果 {
                 Ok(組) => 確保済み.push(組),
-                Err(誤り) => {
+                Err(エラー) => {
                     注入のバッファ一覧を片付ける(device, &確保済み);
-                    return Err(誤り);
+                    return Err(エラー);
                 }
             }
         }

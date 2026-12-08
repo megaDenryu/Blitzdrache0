@@ -28,9 +28,9 @@ impl ジオメトリバッファ {
         let インデックスバイト列 = bytes::toインデックスのバイト列(インデックス一覧);
         let インデックスバッファ = match 転送係.try_データからデバイスローカルバッファを確保する(&インデックスバイト列, vk::BufferUsageFlags::INDEX_BUFFER) {
             Ok(結果) => 結果,
-            Err(誤り) => {
+            Err(エラー) => {
                 頂点バッファ.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
 

@@ -26,10 +26,10 @@ impl スキニングパイプライン {
         // 安全性: deviceは生成済みで有効。layout_infoは本関数内で構築した値のみを参照する。
         let layout = match unsafe { device.create_pipeline_layout(&layout_info, None) } {
             Ok(layout) => layout,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: モジュールはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_shader_module(モジュール, None) };
-                return Err(誤り.into());
+                return Err(エラー.into());
             }
         };
 
@@ -47,10 +47,10 @@ impl スキニングパイプライン {
                 };
                 Ok(Self { handle, layout })
             }
-            Err((_, 誤り)) => {
+            Err((_, エラー)) => {
                 // 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
                 unsafe { device.destroy_pipeline_layout(layout, None) };
-                Err(誤り.into())
+                Err(エラー.into())
             }
         }
     }

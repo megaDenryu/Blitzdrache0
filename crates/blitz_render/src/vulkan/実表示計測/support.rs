@@ -1,4 +1,4 @@
-//! VK_KHR_present_id / VK_KHR_present_wait の対応判定。拡張の有無と機能フラグの両方を確かめる。
+//! VK_KHR_present_id / VK_KHR_present_wait の対応判定。拡張の有無と機能フラグの両方を確認する。
 
 use std::ffi::CStr;
 

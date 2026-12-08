@@ -36,10 +36,10 @@ impl クラスタ選別のディスクリプタ {
                 }
                 Ok(Self { pool, スロットごとのセット })
             }
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: プールはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

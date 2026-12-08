@@ -6,8 +6,8 @@
 //! 参照: Sebastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (EGSR 2020)の
 //! `UvToLutTransmittanceParams`および`LutTransmittanceParamsToUv`。
 //!
-//! 注意: この写像は`shaders/atmosphere_mapping.slang`の写しを持つ。ここが正本であり、ずれるとベイク済み画像を焼いた座標と
-//! 参照する座標が食い違って空の色が静かにずれる。一致はGPU読み戻し検査が代表テクセルで確かめる。
+//! 注意: この写像は`shaders/atmosphere_mapping.slang`のコピーを持つ。ここが正本であり、ずれるとベイク済み画像を焼いた座標と
+//! 参照する座標が食い違って空の色が静かにずれる。一致はGPU読み戻し検査が代表テクセルで確認する。
 
 use crate::atmosphere::geometry::intersect::上端までの距離の生値;
 use crate::atmosphere::narrowing;

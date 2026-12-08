@@ -64,6 +64,6 @@ fn try_提示結果を待機判定へ判定する(結果: ash::prelude::VkResult
         Ok(()) | Err(vk::Result::SUBOPTIMAL_KHR) => Ok(待機判定::表示された),
         Err(vk::Result::TIMEOUT) => Ok(待機判定::まだ表示されていない),
         Err(vk::Result::ERROR_OUT_OF_DATE_KHR) => Ok(待機判定::スワップチェーンが陳腐化した),
-        Err(誤り) => Err(誤り.into()),
+        Err(エラー) => Err(エラー.into()),
     }
 }

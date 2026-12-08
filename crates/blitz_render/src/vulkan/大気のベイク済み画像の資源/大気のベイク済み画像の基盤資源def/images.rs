@@ -15,11 +15,11 @@ pub(super) fn try_順に作る<const 枚数: usize>(確保係: &GPU資源の確�
     for 形 in 形一覧 {
         match 大気のベイク済み画像::try_new(確保係, 形) {
             Ok(画像) => 作った.push(画像),
-            Err(誤り) => {
+            Err(エラー) => {
                 while let Some(画像) = 作った.pop() {
                     画像.破棄する(device);
                 }
-                return Err(誤り);
+                return Err(エラー);
             }
         }
     }

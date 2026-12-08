@@ -16,7 +16,7 @@ const 束縛数: u32 = 4;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 const 記憶: vk::DescriptorType = vk::DescriptorType::STORAGE_BUFFER;
 
-/// 束縛の並び。レスト頂点・スキン属性・スキン行列・スキン済み頂点の順である。
+/// 束縛の列。レスト頂点・スキン属性・スキン行列・スキン済み頂点の順である。
 pub(super) const 束縛の宣言: 宣言した束縛List<4> = 宣言した束縛List::new([(束縛番号::new(0), 記憶, 計算段), (束縛番号::new(1), 記憶, 計算段), (束縛番号::new(2), 記憶, 計算段), (束縛番号::new(3), 記憶, 計算段)]);
 
 pub(super) struct スキニングディスクリプタ {
@@ -54,19 +54,19 @@ impl スキニングディスクリプタ {
         // 安全性: deviceは生成済みで有効。失敗時はlayoutを片付ける。
         let pool = match unsafe { device.create_descriptor_pool(&pool_info, None) } {
             Ok(pool) => pool,
-            Err(誤り) => {
+            Err(エラー) => {
                 layout.破棄する(device);
-                return Err(誤り.into());
+                return Err(エラー.into());
             }
         };
 
         let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(set一覧) => set一覧,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 layout.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
 

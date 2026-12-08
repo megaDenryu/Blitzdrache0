@@ -13,17 +13,17 @@ impl フレームシェーダー定数 {
         let ビュー = 定数バッファ::try_new(確保係, ビュー定数のバイト列::バイト長)?;
         let 多段影 = match 定数バッファ::try_new(確保係, 多段影定数のバイト列::バイト長) {
             Ok(値) => 値,
-            Err(誤り) => {
+            Err(エラー) => {
                 ビュー.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let 空パス = match 定数バッファ::try_new(確保係, 空パス定数のバイト列::バイト長) {
             Ok(値) => 値,
-            Err(誤り) => {
+            Err(エラー) => {
                 多段影.破棄する(device);
                 ビュー.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         Ok(Self { ビュー, 多段影, 空パス })

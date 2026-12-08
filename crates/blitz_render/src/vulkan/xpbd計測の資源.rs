@@ -45,17 +45,17 @@ impl XPBD計測の資源 {
         let バッファ = buffers::XPBD計測バッファ::try_new(転送係, 素材)?;
         let ディスクリプタ = match descriptor::XPBD計測ディスクリプタ::try_new(device, &バッファ) {
             Ok(一式) => 一式,
-            Err(誤り) => {
+            Err(エラー) => {
                 バッファ.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let パイプライン群 = match pipelines::XPBD計測パイプライン群::try_new(転送係.確保係(), ディスクリプタ.レイアウトのハンドル(), シェーダー, 条件.方式) {
             Ok(群) => 群,
-            Err(誤り) => {
+            Err(エラー) => {
                 ディスクリプタ.破棄する(device);
                 バッファ.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         Ok(Self {

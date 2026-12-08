@@ -11,7 +11,7 @@ use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, �
 
 const 画素段: vk::ShaderStageFlags = vk::ShaderStageFlags::FRAGMENT;
 
-/// 束縛の並び。HDR画像・光のにじみ結果・GPU上の露出状態の順である。
+/// 束縛の列。HDR画像・光のにじみ結果・GPU上の露出状態の順である。
 pub(super) const 束縛の宣言: 宣言した束縛List<3> = 宣言した束縛List::new([
     (束縛番号::new(0), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, 画素段),
     (束縛番号::new(1), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, 画素段),
@@ -44,9 +44,9 @@ impl 明るさの圧縮ディスクリプタ {
         // 安全性: deviceは生成済みで有効。失敗時はlayoutを片付ける。
         let pool = match unsafe { device.create_descriptor_pool(&pool_info, None) } {
             Ok(pool) => pool,
-            Err(誤り) => {
+            Err(エラー) => {
                 layout.破棄する(device);
-                return Err(誤り.into());
+                return Err(エラー.into());
             }
         };
 
@@ -57,11 +57,11 @@ impl 明るさの圧縮ディスクリプタ {
                 };
                 Ok(Self { layout, pool, set })
             }
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 layout.破棄する(device);
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

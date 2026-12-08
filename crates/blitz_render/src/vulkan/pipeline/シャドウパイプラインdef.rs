@@ -37,9 +37,9 @@ impl シャドウパイプライン {
         let layout = パイプラインレイアウト::try_確保する(確保係, ディスクリプタlayout一覧, シャドウ描画定数::プッシュ定数範囲())?;
         match create::try_シャドウパイプラインを生成する(確保係, シャドウマップ形式, super::描画の標本数, layout.レイアウトのハンドル(), シェーダー) {
             Ok(handle) => Ok(Self { handle, layout }),
-            Err(誤り) => {
+            Err(エラー) => {
                 layout.破棄する(確保係.論理デバイス());
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

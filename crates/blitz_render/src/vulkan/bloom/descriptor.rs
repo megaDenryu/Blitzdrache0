@@ -39,7 +39,7 @@ impl 光のにじみセット群 {
         }
     }
 
-    /// フレームの命令を積む工程が束縛するセットのハンドル。前処理・縮小の並び・拡大の並びの順で返る。
+    /// フレームの命令を積む工程が束縛するセットのハンドル。前処理・縮小の列・拡大の列の順で返る。
     pub(crate) fn 束縛するセットのハンドル(&self) -> (vk::DescriptorSet, Vec<vk::DescriptorSet>, Vec<vk::DescriptorSet>) {
         (
             self.前処理セット.セットのハンドル(),
@@ -60,9 +60,9 @@ pub(super) fn try_レイアウト2種を作る(device: &ash::Device) -> Result<(
     let 単一読み = 単一読みの宣言.try_セットレイアウトを確保する(device)?;
     match 二読みの宣言.try_セットレイアウトを確保する(device) {
         Ok(二読み) => Ok((単一読み, 二読み)),
-        Err(誤り) => {
+        Err(エラー) => {
             単一読み.破棄する(device);
-            Err(誤り)
+            Err(エラー)
         }
     }
 }

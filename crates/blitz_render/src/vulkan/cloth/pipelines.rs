@@ -54,7 +54,7 @@ pub(super) fn try_布パイプライン群を生成する(
     });
     match 結果 {
         Ok(工程ごと) => Ok(布パイプライン群 { レイアウト, 工程ごと }),
-        Err(誤り) => {
+        Err(エラー) => {
             // 安全性: 生成済みパイプラインとレイアウトはこのスコープの唯一の所有者で、以降使用しない。
             unsafe {
                 for &handle in &生成済み {
@@ -62,7 +62,7 @@ pub(super) fn try_布パイプライン群を生成する(
                 }
                 device.destroy_pipeline_layout(レイアウト, None);
             }
-            Err(誤り)
+            Err(エラー)
         }
     }
 }

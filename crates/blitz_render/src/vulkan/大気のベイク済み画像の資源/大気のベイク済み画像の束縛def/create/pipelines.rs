@@ -32,11 +32,11 @@ pub(super) fn try_五本の生成パイプラインを作る(
     for (layout, 押し込み, コード) in 仕様一覧 {
         match 生成パイプライン::try_new(確保係, layout, 押し込み, コード) {
             Ok(パイプライン) => 作った.push(パイプライン),
-            Err(誤り) => {
+            Err(エラー) => {
                 while let Some(パイプライン) = 作った.pop() {
                     パイプライン.破棄する(device);
                 }
-                return Err(誤り);
+                return Err(エラー);
             }
         }
     }

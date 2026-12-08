@@ -4,7 +4,7 @@
 //! 位相関数を使わず等方(1/4π)で扱うのがHillaire 2020の多重散乱近似である。多重散乱を何度も経た光は
 //! 向きの偏りを失うため、位相の形を持ち込まずに済み、散乱の総量だけを1つの伝達率にまとめられる。
 //!
-//! 注意: この積分は`shaders/atmosphere_multiscatter.slang`の写しを持つ。ここが正本である。
+//! 注意: この積分は`shaders/atmosphere_multiscatter.slang`のコピーを持つ。ここが正本である。
 
 use super::多重散乱の区間を積む::{区間の条件, 区間を積む, 地面の照り返しを足す};
 use crate::atmosphere::geometry::intersect::最近の球交差距離;

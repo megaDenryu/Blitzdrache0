@@ -22,9 +22,9 @@ impl 取得同期 {
             // 安全性: deviceは生成済みで有効。
             match unsafe { device.create_semaphore(&セマフォ生成情報, None) } {
                 Ok(セマフォ) => 取得同期.取得セマフォ一覧[添字] = セマフォ,
-                Err(誤り) => {
+                Err(エラー) => {
                     取得同期.破棄する(device);
-                    return Err(誤り.into());
+                    return Err(エラー.into());
                 }
             }
         }

@@ -29,10 +29,10 @@ impl 検証つきインスタンス {
             検証層の状況::環境に無い => None,
             検証層の状況::有効 => match デバッグメッセンジャー::try_new(entry, &instance, カウンタ) {
                 Ok(メッセンジャー) => Some(メッセンジャー),
-                Err(誤り) => {
+                Err(エラー) => {
                     // 安全性: instanceはこのスコープの唯一の所有者で、以降使用しない。
                     unsafe { instance.destroy_instance(None) };
-                    return Err(誤り);
+                    return Err(エラー);
                 }
             },
         };
@@ -71,7 +71,7 @@ fn try_拡張があるか(entry: &ash::Entry, 層名: Option<&std::ffi::CStr>) -
 }
 
 /// 層を有効にできるときだけ、層名とdebug utils拡張と同期検証を要求する。
-/// 同期検証を足すのは、この検査がレンダーグラフのバリア導出そのものを確かめる経路だからである。
+/// 同期検証を足すのは、この検査がレンダーグラフのバリア導出そのものを確認する経路だからである。
 fn try_インスタンスを作る(entry: &ash::Entry, 状況: 検証層の状況) -> Result<ash::Instance, レンダラーError> {
     let アプリ情報 = vk::ApplicationInfo::default().api_version(vk::make_api_version(0, 1, 3, 0));
     let 層一覧 = [検証層名.as_ptr()];

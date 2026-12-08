@@ -5,8 +5,8 @@
 //! この位相の形が担っており、等方で置くと太陽周辺の明るさと地平線の色が失われる。1区間ぶんの積み方は
 //! `skyview_step`が持ち、ここは経路の刻みと終わりの決め方だけを持つ。
 //!
-//! 注意: この積分は`shaders/atmosphere_skyview_march.slang`の写しを持つ。ここが正本であり、
-//! 一致はGPU読み戻し検査が代表テクセルで確かめる。
+//! 注意: この積分は`shaders/atmosphere_skyview_march.slang`のコピーを持つ。ここが正本であり、
+//! 一致はGPU読み戻し検査が代表テクセルで確認する。
 
 use super::multiscatter_march::calc経路長;
 use super::skyview_step::{区間を積む, 視線の幾何};

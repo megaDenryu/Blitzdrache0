@@ -8,7 +8,7 @@ use crate::atmosphere::大気数学Error;
 /// 指数分布も線形のテント関数も同じ4つの係数で表せるため、成分ごとに別の式を持たずに済む。
 /// `幅`はこの層が担当する高度の上限であり、大気上端まで伸びる最後の層では読まれない。
 /// 不変条件: 5つの係数はすべて有限であり、幅は0以上である。
-/// 参照: Eric Bruneton, "Precomputed Atmospheric Scattering" (2017改訂実装)の`DensityProfileLayer`。同じ係数の並びを採る。
+/// 参照: Eric Bruneton, "Precomputed Atmospheric Scattering" (2017改訂実装)の`DensityProfileLayer`。同じ係数の列を採る。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 密度分布層 {
     幅: メートル,

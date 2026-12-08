@@ -15,7 +15,7 @@ pub(crate) struct 提示する画像 {
     pub(crate) 提示id: Option<u64>,         // 実表示時刻を計測しているウインドウだけ`Some`。提示に付ける単調増加のID
 }
 
-/// 1回の送信と提示の材料。`画像一覧`は空でなく、提示の結末はこの並びの順に返る。
+/// 1回の送信と提示の材料。`画像一覧`は空でなく、提示の結末はこの列の順に返る。
 pub(crate) struct 送信と提示の材料<'a> {
     pub(crate) loader: &'a ash::khr::swapchain::Device,
     pub(crate) 描画完了フェンス: vk::Fence,
