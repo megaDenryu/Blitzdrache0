@@ -1741,3 +1741,4 @@ crates/blitz_spec_editing_core/src/テストツール/往復/壊れた仕様デ�
 crates/blitz_spec_editing_core/src/テストツール/往復.rs,f0936a7e8e829a60e13819354f4ff369d362492b,2026-12-08
 crates/blitz_spec_editing_core/src/仕様データdef/編集できるファイルの実装.rs,35ce9ceb19ca8a953b4b4a5bba93698e7ddb212a,2026-12-08
 crates/blitz_spec_editing_web/src/仕様バリアント素データdef.rs,d30efd940dc7a5d8efb1d8d2f788d19fded8654b,2026-12-08
+crates/blitz_spec_editing_web/src/仕様データの素データdef.rs,09fd6f3ead7a0d8c1de125ecd69d20fec9c05c06,2026-12-08
