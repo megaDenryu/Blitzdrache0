@@ -2,7 +2,7 @@
 
 use syn::{Attribute, LitStr};
 
-// 旧名の属性を全部読む。空の文字列はコンパイルの誤りにする。
+// 旧名の属性を全部読む。空の文字列はコンパイルエラーにする。
 pub(crate) fn try_parse旧名の属性list(属性list: &[Attribute]) -> syn::Result<Vec<LitStr>> {
     let mut 旧名list = Vec::new();
     for 属性 in 属性list.iter().filter(|属性| 属性.path().is_ident("旧名")) {
