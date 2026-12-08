@@ -28,7 +28,7 @@ use blitz_assembly::接合点;
 use serde_json::Value;
 
 use declaration::接合点の宣言;
-use ノードの追加情報の走査::try_接合点の宣言の並びを取り出す;
+use ノードの追加情報の走査::try_接合点の宣言一覧を取り出す;
 
 pub use error::{接合点の読み取りError, 部品の読み取りError, 部品カタログのreadError};
 pub use outcome::接合点の読み取りの成否;
@@ -47,7 +47,7 @@ impl 部品の接合点の読み取り {
     }
 
     pub fn try_ノードから読み取る(ノード: &gltf::Node<'_>) -> Result<Self, 接合点の読み取りError> {
-        let 宣言一覧 = try_接合点の宣言の並びを取り出す(ノード)?;
+        let 宣言一覧 = try_接合点の宣言一覧を取り出す(ノード)?;
         let mut 宣言ごとの結果 = Vec::with_capacity(宣言一覧.len());
         for (添字, 宣言) in 宣言一覧.into_iter().enumerate() {
             宣言ごとの結果.push(宣言1件を読み取る(添字, 宣言));
@@ -64,7 +64,7 @@ impl 部品の接合点の読み取り {
     }
 
     /// 全件が読めていれば接合点の列を返す。1件でも読めなければ最初の破れを返す。
-    /// カタログを組む側は半端な列を受け取ってはならないため、こちらの口を使う。
+    /// カタログを組む側は半端な列を受け取ってはならないため、こちらのメソッドを使う。
     pub fn try_全件の接合点(&self) -> Result<Vec<接合点>, 接合点の読み取りError> {
         let mut 接合点一覧 = Vec::with_capacity(self.宣言ごとの結果.len());
         for 成否 in &self.宣言ごとの結果 {

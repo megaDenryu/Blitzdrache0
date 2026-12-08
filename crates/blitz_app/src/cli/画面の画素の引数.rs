@@ -29,10 +29,10 @@ pub(super) fn try_report_sky_pixel引数を処理する(引数: &mut Iter<String
 }
 
 fn try_一組を読む(組: &str) -> Result<画面画素位置, 検収の指定の解析Error> {
-    let 誤り = || 検収の指定の解析Error::空の代表画素不正(format!("横,縦の形でない: {組}"));
-    let (横, 縦) = 組.split_once(',').ok_or_else(誤り)?;
+    let エラー = || 検収の指定の解析Error::空の代表画素不正(format!("横,縦の形でない: {組}"));
+    let (横, 縦) = 組.split_once(',').ok_or_else(エラー)?;
     Ok(画面画素位置 {
-        横: 横.trim().parse::<u32>().map_err(|_| 誤り())?,
-        縦: 縦.trim().parse::<u32>().map_err(|_| 誤り())?,
+        横: 横.trim().parse::<u32>().map_err(|_| エラー())?,
+        縦: 縦.trim().parse::<u32>().map_err(|_| エラー())?,
     })
 }

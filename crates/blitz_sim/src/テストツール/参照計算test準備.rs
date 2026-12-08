@@ -11,8 +11,8 @@ use crate::{
 
 pub(crate) const 判断8の刻み幅の秒: f32 = 1.0 / 480.0;
 
-fn 材料を作る<値, 誤り: std::fmt::Display>(結果: Result<値, 誤り>) -> 値 {
-    結果.unwrap_or_else(|誤り| panic!("検査の材料を作れない: {誤り}"))
+fn 材料を作る<値, エラー: std::fmt::Display>(結果: Result<値, エラー>) -> 値 {
+    結果.unwrap_or_else(|エラー| panic!("検査の材料を作れない: {エラー}"))
 }
 
 impl 質量特性 {
@@ -20,7 +20,7 @@ impl 質量特性 {
     pub(crate) fn from質量と主慣性の三成分(質量: f32, 第一: f32, 第二: f32, 第三: f32) -> Self {
         let [a, b, c] = [第一, 第二, 第三].map(キログラム平方メートル::new);
         let 主慣性と主軸 = 材料を作る(主慣性と主軸::try_new(
-            主慣性::try_new(a, b, c).unwrap_or_else(|誤り| panic!("テストの主慣性の成分は有限である: {誤り}")),
+            主慣性::try_new(a, b, c).unwrap_or_else(|エラー| panic!("テストの主慣性の成分は有限である: {エラー}")),
             クォータニオン::軸が一致する回転(),
         ));
         材料を作る(Self::try_new(材料を作る(キログラム::try_new(質量)), 変位::零(), 主慣性と主軸))

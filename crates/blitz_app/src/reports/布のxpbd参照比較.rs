@@ -23,11 +23,11 @@ pub(crate) fn print布の参照比較(比較: &布の参照比較, 読み戻し:
     let 読み戻し = match 読み戻し {
         Ok(Some(読み戻し)) => 読み戻し,
         Ok(None) => return lines::print中止の行("レンダラーが布を持っていない"),
-        Err(誤り) => return lines::print中止の行(&format!("読み戻しに失敗した: {誤り}")),
+        Err(エラー) => return lines::print中止の行(&format!("読み戻しに失敗した: {エラー}")),
     };
     let 参照 = match 比較.try_参照計算を回す() {
         Ok(参照) => 参照,
-        Err(誤り) => return lines::print中止の行(&format!("CPUの参照計算を作れない: {誤り}")),
+        Err(エラー) => return lines::print中止の行(&format!("CPUの参照計算を作れない: {エラー}")),
     };
     let 突き合わせ = comparison::突き合わせる(&読み戻し, &参照);
     lines::print参照との差の行(&突き合わせ);

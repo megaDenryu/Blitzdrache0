@@ -1,4 +1,4 @@
-//! CLI引数から得る型: 起動モード・起動設定一式。既定値の組み立ては`default`にある。
+//! CLI引数から得る型: 起動モード・起動設定。既定値の組み立ては`default`にある。
 
 mod default;
 mod launch_mode;
@@ -36,7 +36,7 @@ use crate::app::frame::描画の計測つまみ;
 /// - `フレームダンプ先`: `--dump-frame <ベース名>`と`--dump-hdr-frame <ベース名>`指定で、最終フレーム(--frames必須)の読み戻しを書き出す。書き出す画像と外部形式と、同時指定を拒むことは指定の型が持つ。既定は指定なし。
 /// - `露出`: `--exposure <倍率>`指定で変更。既定は1.0(明るさの圧縮前にHDR輝度へ掛ける露出倍率、判断39)。
 /// - `ブレンド`: `--blend <0..1>`指定で変更。既定は0.0(アニメーションクリップ2本のブレンド係数、判断45)。
-/// - `布の作り方`: 布シミュレーションの方式(判断52・56)。`--cloth`=吊るし布(全シーン可)、`--cloth-cape`=マント(fox限定、キャラ追従)、`--cloth-xpbd-reference <コンプライアンス>`=CPUの参照計算と突き合わせる吊るし布(Issue #36の検証)、`--cloth-xpbd-reference-below-floor <コンプライアンス>`=同じ突き合わせで、目標が床の下にある世界固定点を1本持つ布(Issue #37の是正)。参照比較の後ろに`--cloth-xpbd-reference-bending <曲げのコンプライアンス>`(既定10)と`--cloth-xpbd-reference-shape <vertical-top-row|horizontal-top-row|horizontal-two-edges|horizontal-one-point>`(既定vertical-top-row)を足せる(Issue #38)。既定はなし。
+/// - `布の作り方`: 布シミュレーションの方式(判断52・56)。`--cloth`=吊るし布(全シーン可)、`--cloth-cape`=マント(fox限定、キャラ追従)、`--cloth-xpbd-reference <コンプライアンス>`=CPUの参照計算と突き合わせる吊るし布(Issue #36の確認)、`--cloth-xpbd-reference-below-floor <コンプライアンス>`=同じ突き合わせで、目標が床の下にある世界固定点を1本持つ布(Issue #37の是正)。参照比較の後ろに`--cloth-xpbd-reference-bending <曲げのコンプライアンス>`(既定10)と`--cloth-xpbd-reference-shape <vertical-top-row|horizontal-top-row|horizontal-two-edges|horizontal-one-point>`(既定vertical-top-row)を足せる(Issue #38)。既定はなし。
 /// - `検証計画`: 起動指定が直に選ぶ検証計画。`--window-rebuild`と`--shader-reload`がそれぞれの選択肢を選び、どちらもピクセル判定を持たない(合否は検収側のxtaskが決める)。
 /// - `ストリーミング`: チャンクストリーミングの有効化と容量上限。既定は無効(既存のスモークとベンチの挙動を変えない)。
 /// - `遊ぶゲーム`: `--game`で選ぶ遊ぶゲーム。指定が無ければ「ゲームを遊ばない」であり、ゲーム更新が1つも走らない。

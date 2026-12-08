@@ -8,7 +8,7 @@ use crate::ラグランジュ乗数;
 
 #[test]
 fn 長さを逆質量で割って乗数を作り逆質量を掛けると長さへ戻る() {
-    let 逆質量 = 逆キログラム::try_new(0.5).unwrap_or_else(|誤り| panic!("{誤り}"));
+    let 逆質量 = 逆キログラム::try_new(0.5).unwrap_or_else(|エラー| panic!("{エラー}"));
     let 乗数 = ラグランジュ乗数::from長さと逆質量(メートル::new(-2.0), 逆質量);
     assert_eq!(乗数.値(), -4.0);
     assert_eq!(乗数 * 逆質量, メートル::new(-2.0));

@@ -18,10 +18,10 @@ impl 吊り下げの質点 {
     /// 静止長1メートル・刻み数400の質点。逆質量と重力と刻み幅と反復回数だけを指定する。
     pub(super) fn new(逆質量の値: f32, 重力の大きさ: f32, 刻み幅の秒: f32, 反復回数: usize) -> Self {
         Self {
-            静止長: 静止長::try_new(メートル::new(1.0)).unwrap_or_else(|誤り| panic!("{誤り}")),
-            逆質量: 逆キログラム::try_new(逆質量の値).unwrap_or_else(|誤り| panic!("{誤り}")),
+            静止長: 静止長::try_new(メートル::new(1.0)).unwrap_or_else(|エラー| panic!("{エラー}")),
+            逆質量: 逆キログラム::try_new(逆質量の値).unwrap_or_else(|エラー| panic!("{エラー}")),
             重力: メートル毎秒毎秒::new(重力の大きさ),
-            刻み幅: 刻み幅::try_new(秒::new(刻み幅の秒)).unwrap_or_else(|誤り| panic!("{誤り}")),
+            刻み幅: 刻み幅::try_new(秒::new(刻み幅の秒)).unwrap_or_else(|エラー| panic!("{エラー}")),
             反復回数,
             刻み数: 400,
         }

@@ -7,14 +7,14 @@ use blitz_math::{キログラム, メートル, 位置};
 use crate::{布の生成条件, 布データ};
 
 fn テスト用布() -> 布データ {
-    let 仕様 = 布の生成条件::try_new(
+    let 生成条件 = 布の生成条件::try_new(
         4,
         メートル::new(1.0),
-        キログラム::try_new(10.0).unwrap_or_else(|誤り| panic!("{誤り}")),
+        キログラム::try_new(10.0).unwrap_or_else(|エラー| panic!("{エラー}")),
         位置::new(メートル::new(0.0), メートル::new(0.0), メートル::new(0.0)),
     )
     .unwrap();
-    布データ::try_from布の生成条件(&仕様).unwrap()
+    布データ::try_from布の生成条件(&生成条件).unwrap()
 }
 
 #[test]

@@ -52,5 +52,5 @@ impl メッシュの境界箱 {
 
 fn try_宣言を3つの小数として読む(宣言: Option<gltf::json::Value>) -> Result<[f32; 3], 境界箱の読み取りError> {
     let 値 = 宣言.ok_or(境界箱の読み取りError::頂点位置の最小か最大の宣言が無い)?;
-    gltf::json::deserialize::from_value(値).map_err(|_誤り| 境界箱の読み取りError::頂点位置の最小か最大を3つの小数として読めない)
+    gltf::json::deserialize::from_value(値).map_err(|_エラー| 境界箱の読み取りError::頂点位置の最小か最大を3つの小数として読めない)
 }

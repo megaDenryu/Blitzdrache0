@@ -12,13 +12,13 @@ pub(super) fn 彩色済みの布(一辺粒子数: u32) -> 布の彩色済み拘�
         &布の生成条件::try_new(
             一辺粒子数,
             メートル::new(0.05),
-            キログラム::try_new(4.0).unwrap_or_else(|誤り| panic!("{誤り}")),
+            キログラム::try_new(4.0).unwrap_or_else(|エラー| panic!("{エラー}")),
             位置::new(メートル::new(0.0), メートル::new(1.0), メートル::new(0.0)),
         )
-        .unwrap_or_else(|誤り| panic!("{誤り}")),
+        .unwrap_or_else(|エラー| panic!("{エラー}")),
     )
-    .unwrap_or_else(|誤り| panic!("{誤り}"));
-    布の彩色済み拘束::try_new(&布, &布の物性::硬い()).unwrap_or_else(|誤り| panic!("{誤り}"))
+    .unwrap_or_else(|エラー| panic!("{エラー}"));
+    布の彩色済み拘束::try_new(&布, &布の物性::硬い()).unwrap_or_else(|エラー| panic!("{エラー}"))
 }
 
 /// 色の区間ごとに、区間の拘束それぞれが触る点の列を返す。
@@ -27,7 +27,7 @@ pub(super) fn 色ごとの拘束の点<T>(区間一覧: &[色の区間], 拘束�
         .iter()
         .map(|区間| {
             let 開始 = 区間.開始.配列添字();
-            let 本数 = usize::try_from(区間.本数).unwrap_or_else(|誤り| panic!("{誤り}"));
+            let 本数 = usize::try_from(区間.本数).unwrap_or_else(|エラー| panic!("{エラー}"));
             拘束一覧[開始..開始 + 本数].iter().map(&触る点).collect()
         })
         .collect()
@@ -48,7 +48,7 @@ pub(super) fn calc色の中で点が重なった文(名前: &str, 色ごと: &[V
 }
 
 pub(super) fn calc区間の本数の合計(区間一覧: &[色の区間]) -> usize {
-    区間一覧.iter().map(|区間| usize::try_from(区間.本数).unwrap_or_else(|誤り| panic!("{誤り}"))).sum()
+    区間一覧.iter().map(|区間| usize::try_from(区間.本数).unwrap_or_else(|エラー| panic!("{エラー}"))).sum()
 }
 
 pub(super) fn 元の拘束の集合(グラフ: &拘束グラフ) -> BTreeSet<(u32, u32)> {
@@ -61,10 +61,10 @@ pub(super) struct 彩色の見本 {
 }
 
 pub(super) fn 彩色の見本一覧() -> [彩色の見本; 2] {
-    let 逆質量 = 逆キログラム::try_new(100.0).unwrap_or_else(|誤り| panic!("{誤り}"));
-    let コンプライアンス = コンプライアンス::try_new(0.005).unwrap_or_else(|誤り| panic!("{誤り}"));
-    let 格子 = 拘束グラフ::try_from規則格子の生成条件(&規則格子の生成条件::new(16 * 16, メートル::new(0.05), 逆質量, コンプライアンス)).unwrap_or_else(|誤り| panic!("{誤り}"));
-    let 不規則 = 拘束グラフ::try_from不規則グラフの生成条件(&不規則グラフの生成条件::new(256, 7, メートル::new(2.0), 逆質量, コンプライアンス)).unwrap_or_else(|誤り| panic!("{誤り}"));
+    let 逆質量 = 逆キログラム::try_new(100.0).unwrap_or_else(|エラー| panic!("{エラー}"));
+    let コンプライアンス = コンプライアンス::try_new(0.005).unwrap_or_else(|エラー| panic!("{エラー}"));
+    let 格子 = 拘束グラフ::try_from規則格子の生成条件(&規則格子の生成条件::new(16 * 16, メートル::new(0.05), 逆質量, コンプライアンス)).unwrap_or_else(|エラー| panic!("{エラー}"));
+    let 不規則 = 拘束グラフ::try_from不規則グラフの生成条件(&不規則グラフの生成条件::new(256, 7, メートル::new(2.0), 逆質量, コンプライアンス)).unwrap_or_else(|エラー| panic!("{エラー}"));
     [
         彩色の見本 { 名前: "規則格子", グラフ: 格子 },
         彩色の見本 {

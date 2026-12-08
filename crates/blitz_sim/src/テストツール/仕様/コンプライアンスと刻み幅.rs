@@ -97,7 +97,7 @@ fn 刻み幅は0以下と非有限の長さを拒み正の有限の長さを通�
 // 参照: `_doc/設計/エンジンのAPI/blitz_simのAPI_XPBDと布.md`「2.1 コンプライアンスと曲げのコンプライアンス」
 #[test]
 fn 刻み依存量が単精度の範囲を外れる組み合わせは非有限の値のまま返さず型付きエラーにする() {
-    let 刻み幅が極小 = 刻み幅::try_new(秒::new(1.0e-30)).unwrap_or_else(|誤り| panic!("{誤り}"));
-    let 結果 = コンプライアンス::try_new(1.0).unwrap_or_else(|誤り| panic!("{誤り}")).try_刻み依存量(刻み幅が極小);
+    let 刻み幅が極小 = 刻み幅::try_new(秒::new(1.0e-30)).unwrap_or_else(|エラー| panic!("{エラー}"));
+    let 結果 = コンプライアンス::try_new(1.0).unwrap_or_else(|エラー| panic!("{エラー}")).try_刻み依存量(刻み幅が極小);
     assert!(matches!(結果, Err(コンプライアンスの生成Error::刻み依存量が範囲を外れた { .. })), "結果{結果:?}");
 }

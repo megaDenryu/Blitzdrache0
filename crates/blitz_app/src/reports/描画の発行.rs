@@ -36,11 +36,11 @@ fn printパス別描画発行(パス名: &str, 発行: &blitz_render::パス別�
 
 /// 詳細段番号と個体数の対を詳細段番号の昇順で並べた1行。詳細段を1つしか使わない世界でも同じ形で出る。
 fn 詳細段ごとの個体数を並べる(詳細段ごとの: &blitz_render::詳細段ごとの個体数) -> String {
-    let 並び: Vec<String> = 詳細段ごとの.詳細段ごと().iter().enumerate().map(|(詳細段番号, 個体数)| format!("{詳細段番号}={個体数}")).collect();
-    if 並び.is_empty() {
+    let 一覧: Vec<String> = 詳細段ごとの.詳細段ごと().iter().enumerate().map(|(詳細段番号, 個体数)| format!("{詳細段番号}={個体数}")).collect();
+    if 一覧.is_empty() {
         return "なし".to_string();
     }
-    並び.join(" ")
+    一覧.join(" ")
 }
 
 /// ディスクから実行時シーンを読んだ回数。詳細段の選択がディスクI/Oを起こさないことを、起動後の数が0であることで見る。
@@ -78,8 +78,8 @@ pub(crate) fn print距離区分の世界メートル毎テクセル(密度: Opti
     match 密度 {
         Some(解像度密度) => {
             let 長さ一覧 = 解像度密度.距離区分ごとの世界メートル毎テクセル();
-            let 並び: Vec<String> = 長さ一覧.iter().enumerate().map(|(番号, 長さ)| format!("{番号}={:.6}", 長さ.値())).collect();
-            println!("  距離区分の世界メートル毎テクセル: {}", 並び.join(" "));
+            let 一覧: Vec<String> = 長さ一覧.iter().enumerate().map(|(番号, 長さ)| format!("{番号}={:.6}", 長さ.値())).collect();
+            println!("  距離区分の世界メートル毎テクセル: {}", 一覧.join(" "));
         }
         None => println!("  距離区分の世界メートル毎テクセル: 1フレームも可視判定を行っていないため測っていない"),
     }
@@ -87,6 +87,6 @@ pub(crate) fn print距離区分の世界メートル毎テクセル(密度: Opti
 
 /// 距離区分番号と可視数の対を距離区分番号の昇順で並べた1行。
 fn 距離区分別の可視数を並べる(距離区分別: [usize; blitz_render::cascade::距離区分数]) -> String {
-    let 並び: Vec<String> = 距離区分別.iter().enumerate().map(|(番号, 可視数)| format!("{番号}={可視数}")).collect();
-    並び.join(" ")
+    let 一覧: Vec<String> = 距離区分別.iter().enumerate().map(|(番号, 可視数)| format!("{番号}={可視数}")).collect();
+    一覧.join(" ")
 }
