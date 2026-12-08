@@ -49,9 +49,9 @@ impl 材料のソースルートのファイル {
             ErrorKind::NotFound => 材料のソースルートのreadError::ファイルが無い(self.パス.clone()),
             _ => 材料のソースルートのreadError::ファイルを読めなかった { ファイル: self.パス.clone(), 原因 },
         })?;
-        let mut 行の並び = 本文.lines();
-        let 表記 = 行の並び.next().filter(|表記| Path::new(表記).is_absolute());
-        let Some(表記) = 表記.filter(|_| 行の並び.next().is_none()) else {
+        let mut 各行 = 本文.lines();
+        let 表記 = 各行.next().filter(|表記| Path::new(表記).is_absolute());
+        let Some(表記) = 表記.filter(|_| 各行.next().is_none()) else {
             return Err(材料のソースルートのreadError::中身が絶対パスでない(self.パス.clone()));
         };
         let ディレクトリ = 絶対ディレクトリパス::try_from開発中のビルドに記されたパス(表記).map_err(材料のソースルートのreadError::絶対パスを作れなかった)?;
