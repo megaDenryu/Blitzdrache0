@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_timeline::{クリップの区間の生成Error, クリップの番号, シグナルの番号, トラックの番号};
 
-/// タイムラインのコマンドの確認Errorとは、タイムラインCommandを今のタイムラインへ適用できない理由のことである。確かめに落ちたコマンドはタイムラインを変えない。番号は0から数える。
+/// タイムラインのコマンドの確認Errorとは、タイムラインCommandを今のタイムラインへ適用できない理由のことである。確認に落ちたコマンドはタイムラインを変えない。番号は0から数える。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum タイムラインのコマンドの確認Error {
     /// 名指したトラックがタイムラインの範囲の外にある。
