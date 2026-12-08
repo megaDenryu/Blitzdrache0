@@ -6439,7 +6439,7 @@ crates/blitz_render/src/vulkan/パス別gpu計測/readback.rs,d7889c583ae61ad8b6
 crates/blitz_render/src/可視個体の選別/パス区間の配置.rs,90358dece6dd17ae74dad737593c7ab9ec750734,2026-12-08
 crates/blitz_render/src/vulkan/クラスタ選別の資源/ビューの行.rs,651c7d21e682d297d55155518361f2859a638519,2026-12-08
 crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs,8c3e0bc3e5af12a73a622b235bd5a383c8d286f4,2026-12-08
-crates/blitz_render/src/vulkan/uniform/ビュー定数内容def.rs,040d6a251c9b0a6f87554c0e80ea3307defe81d7,2026-12-08
+crates/blitz_render/src/vulkan/uniform/ビュー定数内容def.rs,838cfea9267aa688077e879a03ff767c2e154dcd,2026-12-08
 crates/blitz_render/src/描画視点def/ビュー射影の組def.rs,88707c6559d7b14bd3e166237aa4da8023c4043b,2026-12-08
 crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/フレームに1回のパスを積んだ状態def.rs,cfca1154d9dfdec5ef79cec713e53afd3cc49a34,2026-12-08
 crates/blitz_render/src/renderer/一フレームの描画/フレームの実行結果def.rs,6bb1ded344173d8657205e43a90882750820742e,2026-12-08
@@ -6539,7 +6539,7 @@ crates/blitz_render/src/テストツール/契約/遠方環境の反射率積分
 crates/blitz_render/src/クラスタ多光源/奥行きの薄切り.rs,06e3962d90b3a73dccc0815d05aae3ffc4a6388d,2026-12-08
 crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/媒体のバイト列.rs,041af728dd45528432c0fbe97bdc63249b601d4e,2026-12-08
 crates/blitz_render/src/vulkan/uniform/定数バッファdef.rs,e361f8a5fec387c250cd694df77417c80401c868,2026-12-08
-crates/blitz_render/src/vulkan/descriptor/宣言した束縛/宣言から作ったセットレイアウトdef.rs,8d620b77c67b17a10ff06917a1ae42aa0e1dced9,2026-12-08
+crates/blitz_render/src/vulkan/descriptor/宣言した束縛/宣言から作ったセットレイアウトdef.rs,fb546b9075fe9ff0c5cf4879a674dc861872b960,2026-12-08
 crates/blitz_render/src/vulkan/descriptor/宣言した束縛.rs,72c6231f1cab6df7692247352a94e0d22235fcba,2026-12-08
 crates/blitz_render/src/vulkan/descriptor/宣言した束縛/宣言どおりに結ぶ書き込み先def.rs,77bf8d09e77ce499dea1c09a26159aa4d6841444,2026-12-08
 crates/blitz_render/src/atmosphere/medium/密度分布層.rs,2d4b6b4667572b844a6fd139b843a662f0310137,2026-12-08
@@ -6555,7 +6555,7 @@ crates/blitz_render/src/テストツール/契約/局所可視性の即時定数
 crates/blitz_render/src/vulkan/局所可視性の資源def.rs,1e7706bab3984cf701b3504d58e3ad2f376927f0,2026-12-08
 crates/blitz_render/src/vulkan/局所可視性の資源def/descriptor.rs,1d1d1687b8ddd05dd6a3d12cd1a18ba19214a842,2026-12-08
 crates/blitz_render/src/vulkan/局所可視性の資源def/images.rs,004c7c4cadd9fab9713e2cbcc9de05ebd83b6426,2026-12-08
-crates/blitz_render/src/vulkan/局所可視性の資源def/input.rs,bfc4536a308612b1f5fe765684b93e82a8e640b5,2026-12-08
+crates/blitz_render/src/vulkan/局所可視性の資源def/input.rs,250b737ec416dd4fe2fb7c7503824f4fb54e2cd0,2026-12-08
 crates/blitz_render/src/vulkan/局所可視性の資源def/pipelines.rs,bb62ecf3d98a83187c38d72801ffb1033e4ec4c5,2026-12-08
 crates/blitz_render/src/vulkan/局所可視性の資源def/setting.rs,25b90e6e2e60f06c747ee3fc1ebd5292b23a55a5,2026-12-08
 crates/blitz_render/src/vulkan/局所可視性の資源def/映し方ごとのパイプラインdef.rs,573dd0d27a81ad3e4239680cdc45ba03ac90ca57,2026-12-08
@@ -6615,7 +6615,7 @@ crates/blitz_render/src/renderer/描画束一覧def/シーン描画資源def/描
 crates/blitz_render/src/renderer/描画束一覧def/シーン描画資源def/描画対象資源def/list.rs,dd6115ad4806096e783e6cc7084fdf8d1a1db337,2026-12-08
 crates/blitz_render/src/描画束id/描画束の中の対象def.rs,fbad1fc6b99f21ff551b3a8ba6b9a026bc2ca4ba,2026-12-08
 crates/blitz_render/src/renderer/描画束一覧def/描画束の出し入れ.rs,83055ac9f1dec19e11236081b34f5282777bbd3f,2026-12-08
-crates/blitz_render/src/描画シーン素材def/描画束の材質の材料def.rs,3277f0b0d8247934a5c38f7614f86db441d2a7b9,2026-12-08
+crates/blitz_render/src/描画シーン素材def/描画束の材質の材料def.rs,3c95c89b1558107cba62e3421749299bd86fd4b7,2026-12-08
 crates/blitz_render/src/renderer/描画束一覧def.rs,a32cfc31483159912960f34e7444e2537e1c4533,2026-12-08
 crates/blitz_render/src/renderer/描画束一覧def/シーン描画資源def/描画発行受け皿/描画段階の発行/材質の引き当て.rs,74240cdbc7687fc779d23f7e34ada86429293e5a,2026-12-08
 crates/blitz_render/src/renderer/描画段階資源def/atmosphere.rs,3fa8a8695bc37557494ff2c1e0e1a47c3c102951,2026-12-08
@@ -6768,13 +6768,13 @@ crates/blitz_render/src/atmosphere/mapping/透過率のベイク済み画像の�
 crates/blitz_render/src/atmosphere/bake/透過率のベイク済み画像を焼く.rs,52970d95234be3fd2f8240ce32ec52ccc76c2540,2026-12-08
 crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/透過率ディスクリプタ/create.rs,f0f174917c6fe9e79eca10996589c3c77a2c6d61,2026-12-08
 crates/blitz_render/src/遠方環境/probe.rs,c6e4f48ed55b0b89a409789e83e17d92f58428f9,2026-12-08
-crates/blitz_render/src/テストツール/契約/遠方環境のハンマーズリー列.rs,d6686119948d98c67779023d7a794c50e18d7932,2026-12-08
+crates/blitz_render/src/テストツール/契約/遠方環境のハンマーズリー列.rs,61be7fc8bc3c112e60f9da34d2edc5d3acbdd52c,2026-12-08
 crates/blitz_render/src/vulkan/派生表現の資源/probe/遠方環境のバイト列.rs,a3e50baf2a889ec2218a0de950ce891a653c3b07,2026-12-08
 crates/blitz_render/src/遠方環境/derived/遠方環境の内容def.rs,bfd98e204e3b6ff6e0ac8ead7f19b1596e52f686,2026-12-08
 crates/blitz_render/src/テストツール/法則/遠方環境の定数の環境.rs,772c267a17abc17ea729e886eeedb158878f333f,2026-12-08
 crates/blitz_render/src/遠方環境/遠方環境の焼かせる解析入力def.rs,f508ee015796e718e0e9913a4b364db954097d65,2026-12-08
 crates/blitz_render/src/vulkan/遠方環境の照明資源/create.rs,25aafb6b3957250046496d2cbefefd622f08f7b6,2026-12-08
-crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs,843cf9cff43e2c51ed16b91d7b5847df76daf0bc,2026-12-08
+crates/blitz_render/src/vulkan/遠方環境の照明資源/injection.rs,03e77e8711391eb38f6a9c338243a7a34df17909,2026-12-08
 crates/blitz_render/src/vulkan/遠方環境の照明資源/描画入力.rs,f6c92ea20f49ab1e8f4af17bcded234a2f8942f9,2026-12-08
 crates/blitz_render/src/atmosphere/mapping/遠方環境の解像度.rs,4516128f6d5de3dd8c11862f205b67f7bfe3dd26,2026-12-08
 crates/blitz_render/src/遠方環境/遠方環境の解析入力def.rs,f6ab01a596941c08a2dacf01302d617fccf7527e,2026-12-08
