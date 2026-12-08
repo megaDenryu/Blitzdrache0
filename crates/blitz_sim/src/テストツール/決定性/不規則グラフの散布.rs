@@ -11,14 +11,14 @@ fn 不規則の生成条件(点の数: u32) -> 不規則グラフの生成条件
         点の数,
         7,
         メートル::new(2.0),
-        逆キログラム::try_new(100.0).unwrap_or_else(|誤り| panic!("{誤り}")),
-        コンプライアンス::try_new(0.005).unwrap_or_else(|誤り| panic!("{誤り}")),
+        逆キログラム::try_new(100.0).unwrap_or_else(|エラー| panic!("{エラー}")),
+        コンプライアンス::try_new(0.005).unwrap_or_else(|エラー| panic!("{エラー}")),
     )
 }
 
 #[test]
 fn 同じ種からは同じ不規則グラフが出る() {
-    let 一回目 = 拘束グラフ::try_from不規則グラフの生成条件(&不規則の生成条件(256)).unwrap_or_else(|誤り| panic!("{誤り}"));
-    let 二回目 = 拘束グラフ::try_from不規則グラフの生成条件(&不規則の生成条件(256)).unwrap_or_else(|誤り| panic!("{誤り}"));
+    let 一回目 = 拘束グラフ::try_from不規則グラフの生成条件(&不規則の生成条件(256)).unwrap_or_else(|エラー| panic!("{エラー}"));
+    let 二回目 = 拘束グラフ::try_from不規則グラフの生成条件(&不規則の生成条件(256)).unwrap_or_else(|エラー| panic!("{エラー}"));
     assert_eq!(一回目, 二回目);
 }
