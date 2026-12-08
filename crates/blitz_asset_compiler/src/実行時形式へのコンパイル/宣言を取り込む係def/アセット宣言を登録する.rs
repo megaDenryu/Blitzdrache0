@@ -23,11 +23,11 @@ impl 宣言を取り込む係<'_> {
             let Some(ソースのファイル) = self.try_宣言のソースを開ける形で参照する(&定義)? else {
                 continue;
             };
-            let id = アセットID::try_new(定義.名前).map_err(|誤り| 誤り.to_string())?;
+            let id = アセットID::try_new(定義.名前).map_err(|エラー| エラー.to_string())?;
             self.コンパイル時カタログ.登録する(id.clone(), ソースのファイル);
             if 定義.実行時へ焼くか {
                 self.対象list
-                    .push(コンパイル対象::try_new(id, 原点チャンク, 定義.種別, self.出力ルート, 台帳での扱いKind::毎回焼く).map_err(|誤り| 誤り.to_string())?);
+                    .push(コンパイル対象::try_new(id, 原点チャンク, 定義.種別, self.出力ルート, 台帳での扱いKind::毎回焼く).map_err(|エラー| エラー.to_string())?);
             }
         }
         Ok(())
@@ -35,7 +35,7 @@ impl 宣言を取り込む係<'_> {
 
     /// 未取得の任意の宣言は値なしを返して飛ばす。必須の宣言のソースが無ければ失敗にする。
     fn try_宣言のソースを開ける形で参照する(&self, 定義: &アセット定義) -> Result<Option<絶対ファイルパス>, String> {
-        let ソースのファイル = self.ソースルート.try_宣言したソースのファイル(定義.ソース).map_err(|誤り| 誤り.to_string())?;
+        let ソースのファイル = self.ソースルート.try_宣言したソースのファイル(定義.ソース).map_err(|エラー| エラー.to_string())?;
         if ソースのファイル.在るか() {
             return Ok(Some(ソースのファイル));
         }

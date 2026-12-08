@@ -15,11 +15,11 @@ pub enum 実行時アセットのコンパイルError {
 }
 
 impl 実行時アセットのコンパイルError {
-    pub(crate) fn ソースが不正(誤り: impl ToString) -> Self {
-        Self::ソース不正(誤り.to_string())
+    pub(crate) fn ソースが不正(エラー: impl ToString) -> Self {
+        Self::ソース不正(エラー.to_string())
     }
 
-    pub(crate) fn 入出力に失敗(誤り: impl ToString) -> Self {
-        Self::入出力(誤り.to_string())
+    pub(crate) fn 入出力に失敗(エラー: impl ToString) -> Self {
+        Self::入出力(エラー.to_string())
     }
 }
