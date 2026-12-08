@@ -29,7 +29,7 @@ impl 光線の区切り方 {
     }
 
     /// 始点に近い順に並べた区切り。
-    pub(super) fn 区切りの並び(self) -> impl Iterator<Item = 倍精度の区間> {
+    pub(super) fn 区切りlist(self) -> impl Iterator<Item = 倍精度の区間> {
         std::iter::successors(Some(self.区切りを始める(self.区切る区間.下限())), move |前| {
             (前.上限() < self.区切る区間.上限()).then(|| self.区切りを始める(前.上限()))
         })

@@ -13,7 +13,7 @@ impl M不変Data for ブラシの強さ {}
 impl MValueObject for ブラシの強さ {}
 
 impl ブラシの強さ {
-    /// 高さが正の有限値であることを確かめて作る。満たさなければ無い。
+    /// 高さが正の有限値であることを確認して作る。満たさなければ無い。
     pub fn new(高さ: メートル) -> Option<Self> {
         (高さ.値().is_finite() && 高さ.値() > 0.0).then_some(Self(高さ))
     }

@@ -30,7 +30,7 @@ impl 配置情報の一覧のパネル {
         self.行list.as_deref().map(共有される配置情報の一覧の行List::行list)
     }
 
-    /// 行のListを、層6が作り直した並びへ替えた値。絞り込みは残し、残る行を求め直す。
+    /// 行のListを、層6が作り直したListへ替えた値。絞り込みは残し、残る行を求め直す。
     #[must_use]
     pub fn with行list(&self, 行list: Arc<共有される配置情報の一覧の行List>) -> Self {
         Self::from行listと絞り込み(Some(行list), self.絞り込み.clone())

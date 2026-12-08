@@ -23,7 +23,7 @@ impl 押した一覧の行 {
         Self { 行list, 添字 }
     }
 
-    /// 押した行が指す物。添字が並びの外なら無い。
+    /// 押した行が指す物。添字がListの外なら無い。
     pub fn 対象(&self) -> Option<&選んでいる配置情報> {
         self.行list.行list().行list().get(self.添字).map(|行| 行.対象())
     }
