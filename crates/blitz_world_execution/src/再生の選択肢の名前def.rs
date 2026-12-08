@@ -2,7 +2,7 @@
 
 use crate::再生の選択肢の名前の生成error::再生の選択肢の名前の生成Error;
 
-/// 再生の選択肢を指す、空でない所有する名前。現行のゲームにあるかはゲーム側で確かめる。
+/// 再生の選択肢を指す、空でない所有する名前。現行のゲームにあるかはゲーム側で確認する。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 再生の選択肢の名前 {
     名前: String,

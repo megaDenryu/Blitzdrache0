@@ -27,7 +27,7 @@ impl 履歴の項目の大きさ {
 impl Add for 履歴の項目の大きさ {
     type Output = Self;
 
-    // 和が u64 を超えるのは、項目の大きさの数え方の誤りである(メモリに載る値のバイト数は u64 に収まる)。
+    // 和が u64 を超えるのは、項目の大きさの数え方の間違いである(メモリに載る値のバイト数は u64 に収まる)。
     fn add(self, 他: Self) -> Self {
         match self.0.checked_add(他.0) {
             Some(和) => Self(和),
@@ -39,7 +39,7 @@ impl Add for 履歴の項目の大きさ {
 impl Sub for 履歴の項目の大きさ {
     type Output = Self;
 
-    // 和から、和に含めた項目の大きさを引く。引く側が大きいのは勘定の誤りである。
+    // 和から、和に含めた項目の大きさを引く。引く側が大きいのは勘定の間違いである。
     fn sub(self, 他: Self) -> Self {
         match self.0.checked_sub(他.0) {
             Some(差) => Self(差),
