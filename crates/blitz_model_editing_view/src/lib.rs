@@ -300,6 +300,8 @@ mod 選んだシェイプキーと頂点の選択def;
 mod 選んだ層def;
 #[path = "選んだ層の欄の材料def.rs"]
 mod 選んだ層の欄の材料def;
+#[path = "選んだ層と層を替えると捨てる状態def.rs"]
+mod 選んだ層と層を替えると捨てる状態def;
 #[path = "選んだ骨def.rs"]
 mod 選んだ骨def;
 #[path = "選んだ骨と試しの姿勢def.rs"]
