@@ -1262,3 +1262,17 @@ xtask/src/conform/ドキュメントの節.rs,58cad38e4a718545f207f274d976535414
 xtask/src/conform/助詞形の参照.rs,67232d2abb91bd8fa271dc1e342d2220c9ea5dc0,2026-12-07
 xtask/src/conform/節の参照.rs,5f7e09d64d5127fcadb697cd6e31e6d3b04706a9,2026-12-07
 xtask/src/conform/読み取った節の参照def.rs,3686128ea73fef70d0a421f757c5d16ed4b119c6,2026-12-07
+crates/blitz_timeline/src/再生の規則/呼び出しdef.rs,37aab05046a33112ce8bcbbedd1cb03b89ec8f2b,2026-12-08
+crates/blitz_timeline/src/タイムラインの形/タイムラインdef.rs,35ada718c3b3822452e2bc4b12173b490efb0de5,2026-12-08
+crates/blitz_timeline/src/再生の規則/クリップの通過を判定する工程.rs,bdfbfa1dee73602aa383bbdfefeefa1a4b36669d,2026-12-08
+crates/blitz_timeline/src/再生の規則/トラックの呼び出しを積む工程.rs,f89ae3a63e0fb2fd0fa7fbd8d815957723624521,2026-12-08
+crates/blitz_timeline/src/時刻と区間/クリップの区間def.rs,8b189bd7bd4d9bf732127d9b2f9946524fb471fe,2026-12-08
+crates/blitz_timeline/src/タイムラインの形/トラックdef.rs,dc544a2c35ded19c3bb5f32306eb2d81fc0bac42,2026-12-08
+crates/blitz_timeline/src/再生の規則/再生位置の動きdef.rs,79fa97d6ae6b37c4da84809bf028447892ac4008,2026-12-08
+crates/blitz_timeline/src/種類/種類の名前def.rs,8c0eed06ede9ccdb0695d8b33d00594dc520d5cd,2026-12-08
+crates/blitz_app_dev/src/ゲームの開発用の画面def/ゲームの計器パネル.rs,9314f0c8be416a747741b1a1f398b6a6ecbac5f4,2026-12-08
+crates/blitz_shader_spirv/src/lib.rs,91078718212d05a507ad4e70bad6dab670cd6219,2026-12-08
+crates/blitz_shader_spirv/src/spirvの形の検査.rs,e43d1cf208599f75c8196b9188e8b62d7bbfe6b0,2026-12-08
+crates/blitz_shader_spirv/src/コンピュートシェーダー.rs,924f8352f39505ed3630730bd435ef526a35c88f,2026-12-08
+crates/blitz_shader_spirv/src/画素段.rs,9bedb66209e9ea4ac337dfc025c3838b1141b90a,2026-12-08
+crates/blitz_shader_spirv/src/頂点段.rs,ba0452d11fa3f9d910841e0324c9002325e95cd7,2026-12-08
