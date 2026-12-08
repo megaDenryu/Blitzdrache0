@@ -15,7 +15,7 @@ impl M不変Data for 配色点 {}
 impl MValueObject for 配色点 {}
 
 impl 配色点 {
-    /// 位置と色から作る。作るのは配色点の並びだけであり、位置が0〜1にあることはそこで確かめる。
+    /// 位置と色から作る。作るのは配色点Listだけであり、位置が0〜1にあることはそこで検査する。
     pub(super) const fn from位置と色(位置: f64, 色: 色) -> Self {
         Self { 位置, 色 }
     }
