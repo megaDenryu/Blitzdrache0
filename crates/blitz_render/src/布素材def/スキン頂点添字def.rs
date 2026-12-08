@@ -3,7 +3,7 @@
 
 use std::fmt;
 
-/// スキン済み頂点の添字。並びはスキンメッシュ素材の頂点の順である。
+/// スキン済み頂点の添字。列はスキンメッシュ素材の頂点の順である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(transparent)]
 pub struct スキン頂点添字(u32);

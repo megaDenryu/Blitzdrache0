@@ -9,7 +9,7 @@
 //! この組み方でワールドの向きを写すと、写した向きと太陽相対の太陽(第三軸成分が0)から求めたスカイビューの視線が、
 //! ワールドのまま求めた視線と一致する。
 //!
-//! 注意: この写像は`shaders/sun_relative_frame.slang`の写しを持つ。ここが正本である。
+//! 注意: この写像は`shaders/sun_relative_frame.slang`のコピーを持つ。ここが正本である。
 
 use crate::atmosphere::geometry::vector3::{内積, 単位化, 長さ};
 use crate::atmosphere::mapping::skyview_lookup::方位を決められない水平成分の長さ;

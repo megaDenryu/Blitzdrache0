@@ -70,9 +70,9 @@ impl 時間再構成の資源 {
         let device = 確保係.論理デバイス();
         let 画像組 = images::時間再構成の画像組::try_new(確保係, 画面.寸法, 履歴の組)?;
         let 一式 = assemble::try_組み上げる(確保係, 設定, 画像組)?;
-        if let Err(誤り) = 一式.try_履歴の初期値を書く(転送環境, &一式.画像組) {
+        if let Err(エラー) = 一式.try_履歴の初期値を書く(転送環境, &一式.画像組) {
             一式.破棄する(device);
-            return Err(誤り);
+            return Err(エラー);
         }
         一式.資源を束縛する(device, 画面.深度ビュー);
         Ok(一式)

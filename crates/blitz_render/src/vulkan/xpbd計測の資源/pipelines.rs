@@ -11,7 +11,7 @@ use crate::xpbdソルバーの計測::XPBD並列方式;
 /// 彩色の区間(開始と本数)をプッシュ定数で運ぶバイト数。
 pub(super) const プッシュ定数のバイト数: u32 = 8;
 
-/// 方式ごとの工程のパイプライン。並びはその方式が1反復で積む順である。
+/// 方式ごとの工程のパイプライン。列はその方式が1反復で積む順である。
 pub(super) enum 方式の工程 {
     原子加算 { 拘束: vk::Pipeline, 適用: vk::Pipeline },
     グラフ彩色 { 拘束: vk::Pipeline },
@@ -38,9 +38,9 @@ impl XPBD計測パイプライン群 {
         for (spirv, エントリ名) in 仕様一覧 {
             match 確保係.try_コンピュートパイプラインを生成する(レイアウト, spirv, エントリ名) {
                 Ok(handle) => 生成済み.push(handle),
-                Err(誤り) => {
+                Err(エラー) => {
                     破棄する(device, レイアウト, &生成済み);
-                    return Err(誤り);
+                    return Err(エラー);
                 }
             }
         }

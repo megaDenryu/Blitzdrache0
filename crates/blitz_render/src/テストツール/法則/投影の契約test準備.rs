@@ -8,8 +8,8 @@ use crate::点光源の影::投影の契約;
 use crate::立方体画像::立方体の面;
 
 pub(in crate::テストツール) fn 遠面を指定した契約(遠面: f32) -> 投影の契約 {
-    let 半径 = 影響半径::try_new(メートル::new(遠面)).unwrap_or_else(|誤り| panic!("検査の影響半径{遠面}を作れない: {誤り}"));
-    投影の契約::try_from影響半径(半径).unwrap_or_else(|誤り| panic!("検査の投影の契約を作れない: {誤り}"))
+    let 半径 = 影響半径::try_new(メートル::new(遠面)).unwrap_or_else(|エラー| panic!("検査の影響半径{遠面}を作れない: {エラー}"));
+    投影の契約::try_from影響半径(半径).unwrap_or_else(|エラー| panic!("検査の投影の契約を作れない: {エラー}"))
 }
 
 pub(in crate::テストツール) fn to位置(値: [f32; 3]) -> 位置<ワールド> {

@@ -17,10 +17,10 @@ impl 光のにじみの資源 {
                 二読みレイアウト,
                 セット群: None,
             }),
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: samplerはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_sampler(サンプラー, None) };
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

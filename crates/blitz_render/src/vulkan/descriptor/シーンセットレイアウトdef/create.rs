@@ -22,9 +22,9 @@ impl シーンセットレイアウト {
         let 材質サンプラー = 材質テクスチャ表のサンプラー::try_確保する(確保係)?;
         let 一覧 = match try_順に生成する(device, 表容量, 材質サンプラー.サンプラーのハンドル(), 照明束縛) {
             Ok(値) => 値,
-            Err(誤り) => {
+            Err(エラー) => {
                 材質サンプラー.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         Ok(Self {
@@ -47,12 +47,12 @@ fn try_順に生成する(
     for 添字 in 0..レイアウト数 {
         match try_番号で生成する(device, 添字, 表容量, 材質サンプラー, 照明束縛) {
             Ok(値) => 一覧[添字] = 値,
-            Err(誤り) => {
+            Err(エラー) => {
                 for 生成済み in 一覧.iter().take(添字) {
                     // 安全性: 生成途中のレイアウトはこのスコープの唯一の所有者で、以降使用しない。
                     unsafe { device.destroy_descriptor_set_layout(*生成済み, None) };
                 }
-                return Err(誤り);
+                return Err(エラー);
             }
         }
     }

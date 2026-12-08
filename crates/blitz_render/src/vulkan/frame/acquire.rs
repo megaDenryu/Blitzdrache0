@@ -28,7 +28,7 @@ impl GPUの装置 {
                 劣化,
             }),
             Err(vk::Result::ERROR_OUT_OF_DATE_KHR) => Ok(取得結果::再構築が必要),
-            Err(誤り) => Err(誤り.into()),
+            Err(エラー) => Err(エラー.into()),
         }
     }
 }

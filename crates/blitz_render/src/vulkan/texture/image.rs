@@ -24,10 +24,10 @@ pub(super) fn try_生成する(確保係: &GPU資源の確保係<'_>, 幅: u32, 
 
     let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(image, GPUメモリ用途::テクスチャ画像) {
         Ok(memory) => memory,
-        Err(誤り) => {
+        Err(エラー) => {
             // 安全性: imageはこのスコープの唯一の所有者で、以降使用しない。
             unsafe { device.destroy_image(image, None) };
-            return Err(誤り);
+            return Err(エラー);
         }
     };
     Ok((image, memory))

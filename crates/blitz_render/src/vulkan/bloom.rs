@@ -34,9 +34,9 @@ impl 光のにじみの資源 {
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, hdrビュー: vk::ImageView, ピラミッド: &光のにじみピラミッド) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let mut 資源 = Self::try_サンプラーとレイアウトから作る(確保係)?;
-        if let Err(誤り) = 資源.try_ディスクリプタを作り直す(device, hdrビュー, ピラミッド) {
+        if let Err(エラー) = 資源.try_ディスクリプタを作り直す(device, hdrビュー, ピラミッド) {
             資源.破棄する(device);
-            return Err(誤り);
+            return Err(エラー);
         }
         Ok(資源)
     }

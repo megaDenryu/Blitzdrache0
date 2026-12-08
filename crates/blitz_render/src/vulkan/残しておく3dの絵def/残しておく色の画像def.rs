@@ -22,10 +22,10 @@ impl 残しておく色の画像 {
         let 画像 = try_画像を作る(確保係, 範囲, 形式)?;
         match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
             Ok(memory) => Ok(Self { 画像, memory }),
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

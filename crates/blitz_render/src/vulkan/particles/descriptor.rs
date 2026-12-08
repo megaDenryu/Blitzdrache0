@@ -38,10 +38,10 @@ impl 粒子ディスクリプタ {
         let pool = pool::try_粒子のディスクリプタプールを生成する(device)?;
         let set一覧 = match self.layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(set一覧) => set一覧,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         for フレーム添字 in フレームスロット添字::全スロット() {

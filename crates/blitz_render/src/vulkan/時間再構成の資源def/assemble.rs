@@ -18,9 +18,9 @@ pub(super) fn try_組み上げる(確保係: &GPU資源の確保係<'_>, 設定:
     let device = 確保係.論理デバイス();
     let 標本器 = match 確保係.try_線形サンプラーを作る() {
         Ok(標本器) => 標本器,
-        Err(誤り) => {
+        Err(エラー) => {
             画像組.破棄する(device);
-            return Err(誤り);
+            return Err(エラー);
         }
     };
     match 時間再構成のディスクリプタ::try_new(device, 画像組.履歴.種類()) {
@@ -32,10 +32,10 @@ pub(super) fn try_組み上げる(確保係: &GPU資源の確保係<'_>, 設定:
             合成入力の注入: None,
             設定,
         }),
-        Err(誤り) => {
+        Err(エラー) => {
             標本器を片付ける(device, 標本器);
             画像組.破棄する(device);
-            Err(誤り)
+            Err(エラー)
         }
     }
 }

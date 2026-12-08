@@ -25,21 +25,21 @@ impl 重ね描きのパイプライン {
         let layout = try_レイアウトを作る(device, 深度のレイアウト)?;
         let 頂点モジュール = match 確保係.try_シェーダーモジュールを生成する(シェーダー.頂点コード()) {
             Ok(値) => 値,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: layoutはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_pipeline_layout(layout, None) };
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let 画素段モジュール = match 確保係.try_シェーダーモジュールを生成する(シェーダー.画素段コード()) {
             Ok(値) => 値,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: 頂点モジュールとlayoutはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe {
                     device.destroy_shader_module(頂点モジュール, None);
                     device.destroy_pipeline_layout(layout, None);
                 }
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let モジュール = [頂点モジュール, 画素段モジュール];
@@ -51,10 +51,10 @@ impl 重ね描きのパイプライン {
         }
         match 結果 {
             Ok([線, 三角形]) => Ok(Self { 線, 三角形, layout }),
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: パイプラインの生成に失敗したため、layoutを参照するパイプラインは存在しない。
                 unsafe { device.destroy_pipeline_layout(layout, None) };
-                Err(誤り)
+                Err(エラー)
             }
         }
     }
@@ -84,10 +84,10 @@ fn try_パイプラインの組を作る(device: &ash::Device, 色形式: vk::Fo
     let 線 = 固定機能の組み立て::try_描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::LINE_LIST)?;
     match 固定機能の組み立て::try_描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::TRIANGLE_LIST) {
         Ok(三角形) => Ok([線, 三角形]),
-        Err(誤り) => {
+        Err(エラー) => {
             // 安全性: 線のパイプラインはこのスコープの唯一の所有者で、以降使用しない。
             unsafe { device.destroy_pipeline(線, None) };
-            Err(誤り)
+            Err(エラー)
         }
     }
 }

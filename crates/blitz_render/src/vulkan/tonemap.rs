@@ -29,10 +29,10 @@ impl 明るさの圧縮の資源 {
         let sampler = 確保係.try_線形サンプラーを作る()?;
         let ディスクリプタ = match descriptor::明るさの圧縮ディスクリプタ::try_new(device) {
             Ok(ディスクリプタ) => ディスクリプタ,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: samplerはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_sampler(sampler, None) };
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let 資源 = Self { sampler, ディスクリプタ };

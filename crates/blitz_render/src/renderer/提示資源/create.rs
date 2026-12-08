@@ -18,9 +18,9 @@ impl 提示資源 {
         let swapchain = 装置.try_スワップチェーンを作る(描画面, 要求寸法, None, 提示の方式)?;
         let 提示同期 = match vulkan::sync::提示同期::try_new(device, swapchain.画像数()) {
             Ok(値) => 値,
-            Err(誤り) => {
+            Err(エラー) => {
                 swapchain.破棄する(device, 装置.swapchain_loader());
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         Ok(Self { swapchain, 提示同期, 提示の方式 })
@@ -36,9 +36,9 @@ impl 提示資源 {
         let swapchain = 装置.try_スワップチェーンを作る(描画面, 要求寸法.ウインドウ寸法へ(), Some(&self.swapchain), self.提示の方式)?;
         let 提示同期 = match vulkan::sync::提示同期::try_new(装置.device(), swapchain.画像数()) {
             Ok(値) => 値,
-            Err(誤り) => {
+            Err(エラー) => {
                 swapchain.破棄する(装置.device(), 装置.swapchain_loader());
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let 古いスワップチェーン = std::mem::replace(&mut self.swapchain, swapchain);

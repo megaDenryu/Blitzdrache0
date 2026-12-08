@@ -1,5 +1,5 @@
 //! 選別のコンピュートが押し込む即時定数の組み立て。受け取るのはカメラ相対ワールドからビュー空間への変換、
-//! 返すのは`shaders/cluster_light_assignment.slang`の`ClusterAssignmentViewRows`と同じ並びのバイト列である。
+//! 返すのは`shaders/cluster_light_assignment.slang`の`ClusterAssignmentViewRows`と同じ順のバイト列である。
 //!
 //! 変換を即時定数で運ぶのは、この値を読むのが選別のコンピュートだけだからである。照明問い合わせヘッダは
 //! 画素段と選別の両方が読む値だけを運ぶ約束であり、片方しか読まない値をそこへ足すとその約束が崩れる。

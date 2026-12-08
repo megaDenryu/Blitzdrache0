@@ -21,7 +21,7 @@ use crate::時間再構成::時間再構成が読む射影の量;
 /// `履歴読み`は前のフレームの結果を持つ側の履歴の組でパスが標本器で参照し、`履歴書き`はこのフレームの結果を書き込む側の履歴の組で第2のカラー添付から先へ束ねる。
 /// 2つの組の種類は同じであり、`pipeline`と`layout`はその種類の変種である。`セット`は履歴の読み側に対応するディスクリプタセットである。
 ///
-/// 参照: `即時定数`の並びは`shaders/temporal_reconstruction_setting.slang`の`TemporalReconstructionSetting`と一致させる。
+/// 参照: `即時定数`の列は`shaders/temporal_reconstruction_setting.slang`の`TemporalReconstructionSetting`と一致させる。
 #[derive(Clone)]
 pub(crate) struct 時間再構成の描画入力 {
     pub(crate) 今のフレームの色: 画像とビュー,

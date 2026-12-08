@@ -1,5 +1,5 @@
-//! 布シミュレーション用ディスクリプタ(判断54): b0=定数UBO、b1〜b13=ストレージ13本の統一レイアウトと、
-//! UBO・介入だけが異なる進行中フレーム2セット。束縛番号の正本はこのファイルの定数であり、
+//! 布シミュレーション用ディスクリプタ(判断54): b0=定数バッファ、b1〜b13=ストレージ13本の統一レイアウトと、
+//! 定数バッファ・介入だけが異なる進行中フレーム2セット。束縛番号の正本はこのファイルの定数であり、
 //! cloth_step.slang冒頭の表と各シェーダーの宣言を`cargo xtask conform`が突き合わせる。
 
 use ash::vk;
@@ -28,7 +28,7 @@ pub(super) const 束縛の本数: usize = 14;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 const ストレージバッファ: vk::DescriptorType = vk::DescriptorType::STORAGE_BUFFER;
 
-/// 束縛の並び。`write`が結ぶ現物の並びはこの順である。
+/// 束縛の列。`write`が結ぶ現物の列はこの順である。
 pub(super) const 束縛の宣言: 宣言した束縛List<束縛の本数> = 宣言した束縛List::new([
     (定数の束縛番号, vk::DescriptorType::UNIFORM_BUFFER, 計算段),
     (粒子の束縛番号, ストレージバッファ, 計算段),
@@ -79,19 +79,19 @@ impl 布ディスクリプタ {
         // 安全性: deviceは生成済みで有効。失敗時はレイアウトを片付ける。
         let プール = match unsafe { device.create_descriptor_pool(&pool_info, None) } {
             Ok(プール) => プール,
-            Err(誤り) => {
+            Err(エラー) => {
                 レイアウト.破棄する(device);
-                return Err(誤り.into());
+                return Err(エラー.into());
             }
         };
 
         let セット一覧 = match レイアウト.try_進行中フレームスロットごとのセットを割り当てる(device, プール) {
             Ok(セット一覧) => セット一覧,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: プールはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(プール, None) };
                 レイアウト.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
 

@@ -1,4 +1,4 @@
-//! 計測用ディスクリプタ: b0=定数UBO、b1〜b8=ストレージ8本の統一レイアウトと、1枚だけのセット。
+//! 計測用ディスクリプタ: b0=定数バッファ、b1〜b8=ストレージ8本の統一レイアウトと、1枚だけのセット。
 //! 束縛番号の正本はこのファイルの定数であり、`shaders/xpbd_step.slang`冒頭の表と`cargo xtask conform`が突き合わせる。
 //! セットを1枚にするのは、刻みごとに送信して完了を待つため進行中のフレームが常に1つだからである。
 
@@ -48,19 +48,19 @@ impl XPBD計測ディスクリプタ {
         // 安全性: deviceは生成済みで有効。失敗時はレイアウトを片付ける。
         let プール = match unsafe { device.create_descriptor_pool(&プールの生成情報, None) } {
             Ok(プール) => プール,
-            Err(誤り) => {
+            Err(エラー) => {
                 レイアウト.破棄する(device);
-                return Err(誤り.into());
+                return Err(エラー.into());
             }
         };
         let セット = match レイアウト.try_プールからセットを割り当てる(device, プール, 1).map(|mut 一覧| 一覧.pop()) {
             Ok(Some(セット)) => セット,
             Ok(None) => panic!("1枚要求したセットの割り当てが0枚で成功した(Vulkan実装の契約違反)"),
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: プールはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(プール, None) };
                 レイアウト.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         セット.書き込み先(device).並びの位置ごとに結ぶ([

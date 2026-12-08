@@ -37,10 +37,10 @@ impl 深度を読むセット {
         let pool = unsafe { device.create_descriptor_pool(&プール情報, None)? };
         match レイアウト.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(セット一覧) => Ok(Self { pool, セット一覧 }),
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: プールはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

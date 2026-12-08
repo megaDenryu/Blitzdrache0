@@ -25,14 +25,14 @@ impl 反射率積分表ディスクリプタ {
         let layout = try_レイアウトを作る(device)?;
         let pool = match try_プールを作る(device) {
             Ok(pool) => pool,
-            Err(誤り) => return Err(レイアウトを片付けて返す(device, &layout, 誤り)),
+            Err(エラー) => return Err(レイアウトを片付けて返す(device, &layout, エラー)),
         };
         let set一覧 = match layout.try_プールからセットを割り当てる(device, pool, 1) {
             Ok(set一覧) => set一覧,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                return Err(レイアウトを片付けて返す(device, &layout, 誤り));
+                return Err(レイアウトを片付けて返す(device, &layout, エラー));
             }
         };
         let Some(set) = set一覧.into_iter().next() else {
@@ -76,7 +76,7 @@ fn 画像を束縛へ書き込む(device: &ash::Device, セット: &宣言から
     }]);
 }
 
-fn レイアウトを片付けて返す(device: &ash::Device, layout: &宣言から作ったセットレイアウト<1>, 誤り: レンダラーError) -> レンダラーError {
+fn レイアウトを片付けて返す(device: &ash::Device, layout: &宣言から作ったセットレイアウト<1>, エラー: レンダラーError) -> レンダラーError {
     layout.破棄する(device);
-    誤り
+    エラー
 }

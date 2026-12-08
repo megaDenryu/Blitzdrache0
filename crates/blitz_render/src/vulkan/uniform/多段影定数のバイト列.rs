@@ -1,7 +1,7 @@
 //! 多段影定数をバイト列へ組み立てる工程。受け取るのは定数内容、返すのは
-//! shaders/cascade_shadow_uniform.slangのCascadeShadowUniformと同じ並びのバイト列である。
+//! shaders/cascade_shadow_uniform.slangのCascadeShadowUniformと同じ順のバイト列である。
 //!
-//! 注意: 並びはシェーダー側の宣言順と完全に一致させること。ここを崩すと値化けとして現れる。
+//! 注意: 列はシェーダー側の宣言順と完全に一致させること。ここを崩すと値化けとして現れる。
 
 use super::バイト列の書き込み::{vec4を書き込む, ベクトル3をvec4化, 行列を書き込む};
 use super::多段影定数内容def::多段影定数内容;

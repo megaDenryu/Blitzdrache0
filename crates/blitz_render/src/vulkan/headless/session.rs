@@ -21,10 +21,10 @@ impl<'環境> GPU命令を積む一時コマンドバッファ<'環境> {
         let command_buffer = try_一時コマンドバッファを1本確保する(環境)?;
         let 開始情報 = vk::CommandBufferBeginInfo::default().flags(vk::CommandBufferUsageFlags::ONE_TIME_SUBMIT);
         // 安全性: command_bufferは直前に確保したもので、まだ積み込みを始めていない。
-        if let Err(誤り) = unsafe { 環境.device.begin_command_buffer(command_buffer, &開始情報) } {
+        if let Err(エラー) = unsafe { 環境.device.begin_command_buffer(command_buffer, &開始情報) } {
             // 安全性: command_bufferはこのスコープの唯一の所有者で、積み込みを始めていないため以降使用しない。
             unsafe { 環境.device.free_command_buffers(環境.command_pool, &[command_buffer]) };
-            return Err(誤り.into());
+            return Err(エラー.into());
         }
         環境.未送信のコマンドバッファ数.積み始めた1本を加える();
         Ok(Self { 環境, command_buffer })

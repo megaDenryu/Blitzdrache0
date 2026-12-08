@@ -51,7 +51,7 @@ pub(super) fn try_描き方を決めて作る(device: &ash::Device, 色形式: v
             Some(&pipeline) => Ok(pipeline),
             None => panic!("create_graphics_pipelinesが成功したのにパイプラインが0本だった"),
         },
-        Err((_, 誤り)) => Err(誤り.into()),
+        Err((_, エラー)) => Err(エラー.into()),
     }
 }
 

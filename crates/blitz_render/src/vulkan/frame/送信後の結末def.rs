@@ -18,7 +18,7 @@ impl 送信後の結末 {
     pub(crate) fn try_into提示劣化list(self) -> Result<要素が1つなら確保しないList<bool>, レンダラーError> {
         match self {
             Self::提示まで成功 { 提示劣化一覧 } => Ok(提示劣化一覧),
-            Self::送信後に失敗(誤り) => Err(誤り),
+            Self::送信後に失敗(エラー) => Err(エラー),
         }
     }
 }

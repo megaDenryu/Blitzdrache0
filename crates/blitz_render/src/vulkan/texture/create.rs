@@ -26,7 +26,7 @@ pub(super) enum 縮小段の積み方 {
 }
 
 impl テクスチャ {
-    /// 注意: `原寸だけ`を渡すのは、格納形式がRGBA8で段を1本だけ持つ素材に限る。宣言の受け付けがその形を確かめている。
+    /// 注意: `原寸だけ`を渡すのは、格納形式がRGBA8で段を1本だけ持つ素材に限る。宣言の受け付けがその形を確認している。
     pub(crate) fn try_new(転送係: ステージング経由の転送係<'_>, 問い合わせ: 物理デバイス問い合わせ<'_>, 素材: &テクスチャ素材, 縮小段の有無: 縮小段の有無) -> Result<Self, レンダラーError> {
         let 確保係 = 転送係.確保係();
         let device = 確保係.論理デバイス();
@@ -37,16 +37,16 @@ impl テクスチャ {
         let 縮小段数 = calc縮小段数(素材, 積み方);
         let (image, memory) = image::try_生成する(確保係, 素材.幅(), 素材.高さ(), 縮小段数, 形式, 画像の使い道(積み方))?;
 
-        if let Err(誤り) = upload::try_素材の縮小段を画像へ転送する(転送係, image, 素材, 縮小段数, 積み方) {
+        if let Err(エラー) = upload::try_素材の縮小段を画像へ転送する(転送係, image, 素材, 縮小段数, 積み方) {
             画像を破棄する(device, image, memory);
-            return Err(誤り);
+            return Err(エラー);
         }
 
         let image_view = match view::try_画像ビューを作る(確保係, image, 縮小段数, 形式) {
             Ok(view) => view,
-            Err(誤り) => {
+            Err(エラー) => {
                 画像を破棄する(device, image, memory);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         Ok(Self::from部品(image, memory, image_view))
@@ -63,15 +63,15 @@ impl テクスチャ {
         形式の対応::check_blitフィルタ対応(問い合わせ, 形式)?;
         let 縮小段数 = calc縮小段数の上限(幅, 高さ);
         let (image, memory) = image::try_生成する(確保係, 幅, 高さ, 縮小段数, 形式, 画像の使い道(縮小段の積み方::原寸の転送とGPUのblit))?;
-        if let Err(誤り) = upload::try_原寸の画素を置いたバッファから縮小段まで作る(転送係.転送環境(), ステージングバッファ, image, 幅, 高さ, 縮小段数) {
+        if let Err(エラー) = upload::try_原寸の画素を置いたバッファから縮小段まで作る(転送係.転送環境(), ステージングバッファ, image, 幅, 高さ, 縮小段数) {
             画像を破棄する(device, image, memory);
-            return Err(誤り);
+            return Err(エラー);
         }
         match view::try_画像ビューを作る(確保係, image, 縮小段数, 形式) {
             Ok(image_view) => Ok(Self::from部品(image, memory, image_view)),
-            Err(誤り) => {
+            Err(エラー) => {
                 画像を破棄する(device, image, memory);
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

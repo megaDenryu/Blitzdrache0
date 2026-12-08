@@ -44,12 +44,12 @@ pub(super) fn try_進行中フレーム別のタイムスタンプクエリプ�
         // 安全性: deviceは生成済みで有効。
         match unsafe { device.create_query_pool(&create_info, None) } {
             Ok(pool) => プール一覧[添字] = pool,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: これまでに生成済みのプールはこのスコープの唯一の所有者で、以降使用しない。
                 for &生成済み in &プール一覧[..添字] {
                     unsafe { device.destroy_query_pool(生成済み, None) };
                 }
-                return Err(誤り.into());
+                return Err(エラー.into());
             }
         }
     }
