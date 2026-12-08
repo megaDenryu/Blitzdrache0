@@ -31,7 +31,7 @@ impl Default for 固定経路起動設定 {
 }
 
 impl 固定経路起動設定 {
-    /// 固定経路へ写す。端点か移動量が不正なら誤りを返す。
+    /// 固定経路へ写す。端点か移動量が不正ならエラーを返す。
     pub fn try_into固定経路(self) -> Result<固定経路, blitz_engine::固定経路の生成Error> {
         固定経路::try_new(
             try_経路端点を組み立てる(self.始点東メートル, self.始点南メートル)?,

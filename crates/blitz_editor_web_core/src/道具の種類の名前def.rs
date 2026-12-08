@@ -1,4 +1,4 @@
-//! 道具の種類の名前。型を作るときに、TypeScript の識別子の先頭に使えることを確かめる。
+//! 道具の種類の名前。型を作るときに、TypeScript の識別子の先頭に使えることを確認する。
 
 use crate::道具の種類の名前の生成Error;
 use blitz_design::{MValueObject, M不変Data};
@@ -21,7 +21,7 @@ impl 道具の種類の名前 {
         Self(Cow::Borrowed(名前))
     }
 
-    /// 外部の名前を確かめる。英字・下線・ドル記号・ひらがな・カタカナ・漢字と、先頭以外の ASCII 数字を受け付ける。
+    /// 外部の名前を検査する。英字・下線・ドル記号・ひらがな・カタカナ・漢字と、先頭以外の ASCII 数字を受け付ける。
     pub fn try_new(名前: &str) -> Result<Self, 道具の種類の名前の生成Error> {
         if !識別子に使える名前か(名前) {
             return Err(道具の種類の名前の生成Error::from名前(名前));

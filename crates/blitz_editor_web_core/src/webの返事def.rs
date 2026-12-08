@@ -1,4 +1,4 @@
-//! Web の返事。要求の受け手は Web の要求の選択肢と同じ並びの選択肢で返し、ゲートウェイは中身をそのまま JSON にして HTTP の本文へ書く。
+//! Web の返事。要求の受け手は Web の要求の選択肢と同じ順番の選択肢で返し、ゲートウェイは中身をそのまま JSON にして HTTP の本文へ書く。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::Serialize;

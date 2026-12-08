@@ -27,7 +27,7 @@ pub(crate) enum 数Listの戻し {
 }
 
 #[derive(Debug, thiserror::Error)]
-#[error("位置 {0} は並びの外にある")]
+#[error("位置 {0} は範囲の外にある")]
 pub(crate) struct 数Listのコマンドの確認Error(usize);
 
 impl 編集できるファイル for 数List {
