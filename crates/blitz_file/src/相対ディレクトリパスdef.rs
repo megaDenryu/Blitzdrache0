@@ -62,7 +62,7 @@ impl 相対ディレクトリパス {
         Ok(ディレクトリ)
     }
 
-    pub(crate) fn ディレクトリ名の並び(&self) -> &[ディレクトリ名] {
+    pub(crate) fn ディレクトリ名list(&self) -> &[ディレクトリ名] {
         &self.0
     }
 }
