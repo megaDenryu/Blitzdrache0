@@ -40,7 +40,7 @@ impl M不変Data for 場面の集計 {}
 impl MValueObject for 場面の集計 {}
 
 impl 場面の集計 {
-    /// 場面のフレームのGPU時間の並びから集計する。1件も無ければ集計しない。
+    /// 場面のフレームのGPU時間の列から集計する。1件も無ければ集計しない。
     pub(super) fn from場面の時間list(場面: 場面, mut 時間list: Vec<GPU時間のミリ秒>) -> Option<Self> {
         時間list.sort_by(GPU時間のミリ秒::時間の長さを比べる);
         let 件数 = 時間list.len();
