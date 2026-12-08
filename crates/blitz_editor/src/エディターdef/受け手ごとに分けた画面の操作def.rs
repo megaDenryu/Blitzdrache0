@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/エディターの作り直しの実装の設計.md` の判断3・契約C1。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::{ファイルの操作, 再生の操作, 画面から求めた操作, 画面だけで行う操作, 対象ファイルKind, 選んでいるものの操作};
+use blitz_editor_view::{ファイルの操作, 再生の操作, 対象ファイルKind, 画面から求めた操作, 画面だけで行う操作, 選んでいるものの操作};
 
 use super::パネルの層::パネルの層が受ける操作;
 use super::世界のファイルの編集def::世界のファイルの編集が受ける操作;
