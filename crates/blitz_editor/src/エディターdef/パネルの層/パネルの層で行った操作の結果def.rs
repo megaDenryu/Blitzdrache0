@@ -3,6 +3,7 @@
 //! 参照: `_doc/設計/エディターの部品の型の実装の設計.md`。
 
 use blitz_design::{MResult, MValueObject, M不変Data};
+use blitz_editor_view::画面だけで行う操作;
 
 use super::{エディターが振り分ける画面の操作, ファイルを映すResult};
 
@@ -22,3 +23,14 @@ pub(in super::super) enum パネルの層で行った操作Result {
 impl M不変Data for パネルの層で行った操作Result {}
 impl MValueObject for パネルの層で行った操作Result {}
 impl MResult for パネルの層で行った操作Result {}
+
+impl From<画面だけで行う操作> for パネルの層で行った操作Result {
+    /// 画面へ適用し終えた画面だけで行う操作の結果。デザインと植物の揺れは、エディターが続きを行うため別の結果にする。
+    fn from(操作: 画面だけで行う操作) -> Self {
+        match 操作 {
+            画面だけで行う操作::植物の揺れを切り替える => Self::植物の揺れを切り替えた,
+            画面だけで行う操作::デザインを切り替える => Self::デザインを切り替えた,
+            画面だけで行う操作::操作の一覧を出す | 画面だけで行う操作::ミュシャ風のデザインの設定を開く | 画面だけで行う操作::エディターを終了する | 画面だけで行う操作::道具(_) => Self::パネルの層で行った,
+        }
+    }
+}
