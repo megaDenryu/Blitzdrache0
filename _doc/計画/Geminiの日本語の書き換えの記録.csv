@@ -1275,3 +1275,7 @@ crates/blitz_spec_editing_web/src/仕様編集の道具def.rs,1ee4e72aac5a16a332
 crates/blitz_spec_editing_web/src/仕様データの素データdef.rs,44b7d05accc98f06fe37b458cab036241a76109f,2026-12-08
 crates/blitz_game_derive/src/字句の読み取り/旧名の属性.rs,f6f2c7703ea7d58bdc4429b95e2150e9c9439651,2026-12-08
 crates/blitz_game_derive/src/字句の読み取り/欄の名前の重なりの確認.rs,99d24911575c4cd0639292dd95a836696c54b78f,2026-12-08
+crates/blitz_story_editing_web/src/物語帳のコマンドの素データdef.rs,41caf1f6d9ea5c49b6ad0e466787044d3cbc7f47,2026-12-08
+crates/blitz_story_editing_web/src/物語帳のコマンドの素データの変換error.rs,c608474e3e9511b4c2ebae4cea057b2915f75c2c,2026-12-08
+crates/blitz_story_editing_web/src/物語編集の道具def.rs,278896c2595aae9cd000affcfdc6639b474cb105,2026-12-08
+crates/blitz_story_editing_web/src/章の表示用の素データdef.rs,0db83ae6a9896bcb8ffda1987f8fc59c84baa73d,2026-12-08
