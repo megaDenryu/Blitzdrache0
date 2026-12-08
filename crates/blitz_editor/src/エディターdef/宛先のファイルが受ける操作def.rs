@@ -7,7 +7,7 @@ use blitz_editor_view::履歴の操作;
 
 /// 宛先のファイルが受ける操作とは、宛先のファイルを保存する・名前を付けて保存する・閉じる・履歴の操作(取り消し・やり直し)のどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(in super::super) enum 宛先のファイルが受ける操作 {
+pub(super) enum 宛先のファイルが受ける操作 {
     保存する,
     名前を付けて保存する,
     閉じる,

@@ -50,6 +50,8 @@ mod 借りた再生の層def;
 mod 取り消しとやり直しを行う流れ;
 #[path = "エディターdef/地面を映す前の完了待ちの累計def.rs"]
 mod 地面を映す前の完了待ちの累計def;
+#[path = "エディターdef/宛先のファイルが受ける操作def.rs"]
+mod 宛先のファイルが受ける操作def;
 #[path = "エディターdef/宛先のファイルdef.rs"]
 pub(crate) mod 宛先のファイルdef;
 #[path = "エディターdef/宛先のファイルの持ち主def.rs"]
