@@ -16,7 +16,7 @@ impl M不変Data for 道路の細分割数 {}
 impl MValueObject for 道路の細分割数 {}
 
 impl 道路の細分割数 {
-    /// 1以上であることを確かめて作る。
+    /// 1以上であることを検査して作る。
     pub fn try_new(数: u16) -> Result<Self, 道路の細分割数の生成Error> {
         if 数 == 0 {
             return Err(道路の細分割数の生成Error::零である);

@@ -9,7 +9,7 @@ pub struct 一回に削る高さ(メートル);
 impl M不変Data for 一回に削る高さ {}
 impl MValueObject for 一回に削る高さ {}
 impl 一回に削る高さ {
-    /// 量が0以上の有限値であることを確かめる。
+    /// 量が0以上の有限値であることを確認する。
     pub fn try_new(高さ: メートル) -> Result<Self, 一回に削る高さの生成Error> {
         if !高さ.値().is_finite() || 高さ.値() < 0.0 {
             return Err(一回に削る高さの生成Error::負か有限値でない { 高さ });

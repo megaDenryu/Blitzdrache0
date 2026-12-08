@@ -18,7 +18,7 @@ impl MValueObject for 建物の識別子 {}
 impl MEntityIdentifier for 建物の識別子 {}
 
 impl 建物の識別子 {
-    /// 名前が空でないことを確かめて作る。
+    /// 名前が空でないことを検査して作る。
     pub fn try_new(名前: String) -> Result<Self, 建物の確認Error> {
         if 名前.is_empty() {
             return Err(建物の確認Error::識別子が空);

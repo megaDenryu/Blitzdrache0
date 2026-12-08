@@ -9,7 +9,7 @@ pub struct 水平にする高さ(メートル);
 impl M不変Data for 水平にする高さ {}
 impl MValueObject for 水平にする高さ {}
 impl 水平にする高さ {
-    /// 目標高さが有限値であることを確かめる。
+    /// 目標高さが有限値であることを確認する。
     pub fn try_new(高さ: メートル) -> Result<Self, 水平にする高さの生成Error> {
         if !高さ.値().is_finite() {
             return Err(水平にする高さの生成Error::有限値でない { 高さ });

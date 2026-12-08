@@ -18,7 +18,7 @@ impl M不変Data for 道路の制御点 {}
 impl MValueObject for 道路の制御点 {}
 
 impl 道路の制御点 {
-    /// どの成分も有限であることを確かめて制御点を作る。
+    /// どの成分も有限であることを検査して制御点を作る。
     pub fn try_new(東へ測った長さ: メートル, 南へ測った長さ: メートル, 高さ: メートル) -> Result<Self, 道路の制御点の生成Error> {
         if [東へ測った長さ, 南へ測った長さ, 高さ].iter().any(|成分| !成分.値().is_finite()) {
             return Err(道路の制御点の生成Error::有限でない成分がある);

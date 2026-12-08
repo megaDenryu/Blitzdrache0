@@ -11,7 +11,7 @@ impl M不変Data for 道路の全幅 {}
 impl MValueObject for 道路の全幅 {}
 
 impl 道路の全幅 {
-    /// 長さが正の有限値であることを確かめて作る。
+    /// 長さが正の有限値であることを検査して作る。
     pub fn try_new(長さ: メートル) -> Result<Self, 道路の全幅の生成Error> {
         if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
             return Err(道路の全幅の生成Error::正の有限値でない { 長さ });

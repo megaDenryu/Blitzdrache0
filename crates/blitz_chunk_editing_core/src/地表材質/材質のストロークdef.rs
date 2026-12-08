@@ -13,7 +13,7 @@ impl M不変Data for 材質のストローク {}
 impl MValueObject for 材質のストローク {}
 
 impl 材質のストローク {
-    /// 押し当てが1つ以上あることを確かめて作る。
+    /// 押し当てが1つ以上あることを検査して作る。
     pub fn try_new(押し当ての列: Vec<材質の押し当て>) -> Result<Self, 造成のストロークの生成Error> {
         if 押し当ての列.is_empty() {
             return Err(造成のストロークの生成Error::押し当てが1つも無い);
