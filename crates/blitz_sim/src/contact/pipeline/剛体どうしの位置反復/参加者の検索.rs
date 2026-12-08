@@ -6,7 +6,7 @@ use super::super::細分の予測::細分の動的剛体;
 use crate::contact::pipeline::接触の工程error::接触の工程Error;
 use crate::剛体の状態と作用::{剛体, 剛体の操作Error, 剛体の識別子};
 
-pub(super) fn try_台帳から引く(剛体list: &[剛体], 識別子: 剛体の識別子) -> Result<&剛体, 接触の工程Error> {
+pub(super) fn try_台帳から検索する(剛体list: &[剛体], 識別子: 剛体の識別子) -> Result<&剛体, 接触の工程Error> {
     Ok(剛体list.get(識別子.配列添字()).ok_or(剛体の操作Error::剛体が登録されていない { 識別子 })?)
 }
 

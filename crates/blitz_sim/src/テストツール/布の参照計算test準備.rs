@@ -10,9 +10,9 @@ pub(crate) const 間隔: f32 = 0.05;
 
 pub(crate) fn 条件() -> 布の参照計算の条件 {
     布の参照計算の条件::new(
-        刻み幅::try_new(秒::new(1.0 / 60.0)).unwrap_or_else(|誤り| panic!("{誤り}")),
+        刻み幅::try_new(秒::new(1.0 / 60.0)).unwrap_or_else(|エラー| panic!("{エラー}")),
         一様な加速度::from成分(メートル毎秒毎秒::new(0.0), メートル毎秒毎秒::new(-9.8), メートル毎秒毎秒::new(0.0)),
-        速度減衰係数::try_new(0.99).unwrap_or_else(|誤り| panic!("{誤り}")),
+        速度減衰係数::try_new(0.99).unwrap_or_else(|エラー| panic!("{エラー}")),
     )
 }
 
@@ -22,12 +22,12 @@ pub(crate) fn 上端行を固定する目標拘束(布: &布データ, 追加: V
         .上端行の粒子添字一覧()
         .iter()
         .map(|&添字| {
-            let 粒子 = 布.粒子一覧()[usize::try_from(添字).unwrap_or_else(|誤り| panic!("{誤り}"))];
+            let 粒子 = 布.粒子一覧()[usize::try_from(添字).unwrap_or_else(|エラー| panic!("{エラー}"))];
             (添字付き目標拘束::new(点添字::new(添字), 目標拘束の引数::硬い()), 目標拘束の目標::有効な位置(粒子.ワールド位置()))
         })
         .collect();
     一覧.extend(追加);
-    目標拘束のバッチ::try_new(布.粒子一覧().len(), 一覧).unwrap_or_else(|誤り| panic!("{誤り}"))
+    目標拘束のバッチ::try_new(布.粒子一覧().len(), 一覧).unwrap_or_else(|エラー| panic!("{エラー}"))
 }
 
 /// 上端の行を固定して原点から垂らした布の参照計算。
@@ -36,14 +36,14 @@ pub(crate) fn 吊るした布(一辺: u32, 原点y: f32, 物性: &布の物性, 
         &布の生成条件::try_new(
             一辺,
             メートル::new(間隔),
-            キログラム::try_new(4.0).unwrap_or_else(|誤り| panic!("{誤り}")),
+            キログラム::try_new(4.0).unwrap_or_else(|エラー| panic!("{エラー}")),
             位置::new(メートル::new(0.0), メートル::new(原点y), メートル::new(0.0)),
         )
-        .unwrap_or_else(|誤り| panic!("{誤り}")),
+        .unwrap_or_else(|エラー| panic!("{エラー}")),
     )
-    .unwrap_or_else(|誤り| panic!("{誤り}"));
+    .unwrap_or_else(|エラー| panic!("{エラー}"));
     let 目標 = 上端行を固定する目標拘束(&布, 追加の目標拘束);
-    布の参照計算::try_new(&布の彩色済み拘束::try_new(&布, 物性).unwrap_or_else(|誤り| panic!("{誤り}")), &目標, 条件()).unwrap_or_else(|誤り| panic!("{誤り}"))
+    布の参照計算::try_new(&布の彩色済み拘束::try_new(&布, 物性).unwrap_or_else(|エラー| panic!("{エラー}")), &目標, 条件()).unwrap_or_else(|エラー| panic!("{エラー}"))
 }
 
 /// 水平に敷いた布の上端の行(原点の側の縁)を固定した参照計算。固定した縁から垂れ落ちるときに面の外へ曲がる。
@@ -52,18 +52,18 @@ pub(crate) fn 水平に敷いて縁を固定した布(一辺: u32, 高さ: f32, 
         &布の生成条件::try_new水平(
             一辺,
             メートル::new(間隔),
-            キログラム::try_new(4.0).unwrap_or_else(|誤り| panic!("{誤り}")),
+            キログラム::try_new(4.0).unwrap_or_else(|エラー| panic!("{エラー}")),
             位置::new(メートル::new(0.0), メートル::new(高さ), メートル::new(0.0)),
         )
-        .unwrap_or_else(|誤り| panic!("{誤り}")),
+        .unwrap_or_else(|エラー| panic!("{エラー}")),
     )
-    .unwrap_or_else(|誤り| panic!("{誤り}"));
+    .unwrap_or_else(|エラー| panic!("{エラー}"));
     let 目標 = 上端行を固定する目標拘束(&布, Vec::new());
-    布の参照計算::try_new(&布の彩色済み拘束::try_new(&布, 物性).unwrap_or_else(|誤り| panic!("{誤り}")), &目標, 条件()).unwrap_or_else(|誤り| panic!("{誤り}"))
+    布の参照計算::try_new(&布の彩色済み拘束::try_new(&布, 物性).unwrap_or_else(|エラー| panic!("{エラー}")), &目標, 条件()).unwrap_or_else(|エラー| panic!("{エラー}"))
 }
 
 pub(crate) fn calc下端の行の平均y(参照: &布の参照計算, 一辺: usize) -> f32 {
     let 一覧 = 参照.位置一覧();
     let 下端 = &一覧[一覧.len() - 一辺..];
-    下端.iter().map(|位置| 位置.y().値()).sum::<f32>() / f32::from(u8::try_from(一辺).unwrap_or_else(|誤り| panic!("{誤り}")))
+    下端.iter().map(|位置| 位置.y().値()).sum::<f32>() / f32::from(u8::try_from(一辺).unwrap_or_else(|エラー| panic!("{エラー}")))
 }

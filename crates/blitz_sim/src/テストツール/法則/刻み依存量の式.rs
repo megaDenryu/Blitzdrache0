@@ -7,19 +7,19 @@ use blitz_math::{秒, 逆キログラム, 逆キログラム平方メートル};
 use crate::{コンプライアンス, 刻み幅, 曲げのコンプライアンス};
 
 fn 刻み幅の半秒() -> 刻み幅 {
-    刻み幅::try_new(秒::new(0.5)).unwrap_or_else(|誤り| panic!("{誤り}"))
+    刻み幅::try_new(秒::new(0.5)).unwrap_or_else(|エラー| panic!("{エラー}"))
 }
 
 #[test]
 fn コンプライアンスの刻み依存量は刻み幅の2乗で割った量になる() {
-    let コンプライアンス = コンプライアンス::try_new(0.5).unwrap_or_else(|誤り| panic!("{誤り}"));
-    assert_eq!(コンプライアンス.try_刻み依存量(刻み幅の半秒()), Ok(逆キログラム::try_new(2.0).unwrap_or_else(|誤り| panic!("{誤り}"))));
-    assert!(crate::コンプライアンス::硬い().try_刻み依存量(刻み幅の半秒()).unwrap_or_else(|誤り| panic!("{誤り}")).零か());
+    let コンプライアンス = コンプライアンス::try_new(0.5).unwrap_or_else(|エラー| panic!("{エラー}"));
+    assert_eq!(コンプライアンス.try_刻み依存量(刻み幅の半秒()), Ok(逆キログラム::try_new(2.0).unwrap_or_else(|エラー| panic!("{エラー}"))));
+    assert!(crate::コンプライアンス::硬い().try_刻み依存量(刻み幅の半秒()).unwrap_or_else(|エラー| panic!("{エラー}")).零か());
 }
 
 #[test]
 fn 曲げのコンプライアンスの刻み依存量は刻み幅の2乗で割った量になる() {
-    let コンプライアンス = 曲げのコンプライアンス::try_new(0.5).unwrap_or_else(|誤り| panic!("{誤り}"));
-    assert_eq!(コンプライアンス.try_刻み依存量(刻み幅の半秒()), Ok(逆キログラム平方メートル::try_new(2.0).unwrap_or_else(|誤り| panic!("{誤り}"))));
-    assert!(曲げのコンプライアンス::硬い().try_刻み依存量(刻み幅の半秒()).unwrap_or_else(|誤り| panic!("{誤り}")).零か());
+    let コンプライアンス = 曲げのコンプライアンス::try_new(0.5).unwrap_or_else(|エラー| panic!("{エラー}"));
+    assert_eq!(コンプライアンス.try_刻み依存量(刻み幅の半秒()), Ok(逆キログラム平方メートル::try_new(2.0).unwrap_or_else(|エラー| panic!("{エラー}"))));
+    assert!(曲げのコンプライアンス::硬い().try_刻み依存量(刻み幅の半秒()).unwrap_or_else(|エラー| panic!("{エラー}")).零か());
 }

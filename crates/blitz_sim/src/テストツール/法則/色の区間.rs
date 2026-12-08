@@ -18,14 +18,14 @@ fn 布の距離拘束の色の区間は全拘束を覆い同じ色の中で粒�
 fn 布の曲げ拘束の色の区間は全拘束を覆い同じ色の中で粒子を共有しない() {
     let 布 = 彩色済みの布(8);
     let 彩色 = 布.曲げ拘束の彩色();
-    let 合計: usize = 彩色.色の区間list().iter().map(|区間| usize::try_from(区間.本数).unwrap_or_else(|誤り| panic!("{誤り}"))).sum();
+    let 合計: usize = 彩色.色の区間list().iter().map(|区間| usize::try_from(区間.本数).unwrap_or_else(|エラー| panic!("{エラー}"))).sum();
     assert_eq!(合計, 彩色.拘束の数());
     let 色ごと: Vec<Vec<Vec<点添字>>> = 彩色
         .色の区間list()
         .iter()
         .map(|区間| {
             let 開始 = 区間.開始.配列添字();
-            let 本数 = usize::try_from(区間.本数).unwrap_or_else(|誤り| panic!("{誤り}"));
+            let 本数 = usize::try_from(区間.本数).unwrap_or_else(|エラー| panic!("{エラー}"));
             彩色.拘束一覧()[開始..開始 + 本数].iter().map(|c| c.点一覧().to_vec()).collect()
         })
         .collect();
