@@ -1316,3 +1316,15 @@ crates/blitz_scene_conversion/src/描画対象数def.rs,ac8f50fd7db49befa93929ed
 crates/blitz_scene_conversion/src/描画入力/材質スロット.rs,dc5a5d8b2ce773377ca3438246b66e492c0c00f4,2026-12-08
 crates/blitz_scene_conversion/src/テストツール/契約/縮小段の格納バイト数の一致.rs,40618ed8f2f495a8b21a56f749de1e6e40c1f07b,2026-12-08
 crates/blitz_scene_conversion/src/群可視材料の登録def.rs,741cb4e084e2e9480f7f7242b1853db95ebcdabd,2026-12-08
+crates/blitz_game_host/src/input/カメラの操作意図tests.rs,8e3bfc2f67fa615269b6fd6f81dbcc097608f684,2026-12-08
+crates/blitz_game_host/src/input/ゲーム操作のキー.rs,6b207bdd932e0cac35f70ae0a5d94edd798e252e,2026-12-08
+crates/blitz_game_host/src/再生の構成値の組み立て/シーンの既定def.rs,4603ab3828de495e1cded49f4a3996f0364ec9bb,2026-12-08
+crates/blitz_game_host/src/ビルドの出力のパスdef.rs,1922d5106fa01adcaf0222623595c739ecab3e48,2026-12-08
+crates/blitz_game_host/src/再生の構成値の組み立て/ホストの上書きdef.rs,feeab3163544c0562604458ca2e95d360d92766a,2026-12-08
+crates/blitz_game_host/src/再生の構成値の組み立て/ホストの上書きdef/ライティングの上書きdef.rs,e2d4402fe0bc5787e64090a25aff476a1f5c7916,2026-12-08
+crates/blitz_game_host/src/input/入力状態test準備.rs,a220bb45d2207e0ec1c91808977cc4214b8ff9df,2026-12-08
+crates/blitz_game_host/src/再生の構成値の組み立て.rs,ec7dac3bf4012030597311b47a14fe540ae45eae,2026-12-08
+crates/blitz_game_host/src/再生の構成値の組み立て/再生の構成値への変換error.rs,1d419806906df763538208e8d0410f042209ef1f,2026-12-08
+crates/blitz_game_host/src/再生の構成値の組み立て/再生の構成値を組む.rs,8924474335b8fecaf5aecd3e5591cab35711b35a,2026-12-08
+crates/blitz_game_host/src/input/刻みと入力の確定の順序tests.rs,35a39b4aeac35abbaec1a34fd011eabecdc00555,2026-12-08
+crates/blitz_game_host/src/再生の構成値の組み立て/ホストの上書きdef/見え方の上書きdef/見え方の方式への適用.rs,9822adcbdf06fc10a862acf9ae0ea853ad193b00,2026-12-08
