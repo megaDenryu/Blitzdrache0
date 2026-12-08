@@ -29,16 +29,16 @@ impl<'de> Visitor<'de> for 最上位の区切りListの読み手 {
     }
 
     fn visit_map<A: MapAccess<'de>>(self, mut 入口: A) -> Result<Self::Value, A::Error> {
-        let mut 区切りList: Vec<(String, Value)> = Vec::new();
+        let mut 区切りlist: Vec<(String, Value)> = Vec::new();
         while let Some((名前, 値)) = 入口.next_entry::<String, Value>()? {
             if 名前 == 前の書き方の組の鍵 {
                 return Err(serde::de::Error::custom("組の鍵は リリースバージョン と 開発バージョン で書く(前の書き方の鍵 版 は使えない)"));
             }
-            if 区切りList.iter().any(|(既に読んだ名前, _)| *既に読んだ名前 == 名前) {
+            if 区切りlist.iter().any(|(既に読んだ名前, _)| *既に読んだ名前 == 名前) {
                 return Err(serde::de::Error::custom(format!("区切り {名前} が2回書かれている")));
             }
-            区切りList.push((名前, 値));
+            区切りlist.push((名前, 値));
         }
-        Ok(最上位の区切りList(区切りList))
+        Ok(最上位の区切りList(区切りlist))
     }
 }
