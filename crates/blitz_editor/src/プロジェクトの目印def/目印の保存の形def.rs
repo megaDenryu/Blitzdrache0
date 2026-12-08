@@ -19,7 +19,7 @@ pub(super) struct 目印の保存の形 {
 }
 
 impl 目印の保存の形 {
-    /// 内容の保存の形のバージョンを確かめ、読み書きするバージョンと同じときだけ、目印の形として読む。
+    /// 内容の保存の形のバージョンを確認し、読み書きするバージョンと同じときだけ、目印の形として読む。
     pub(super) fn try_from_jsonバイト列(jsonバイト列: &[u8]) -> Result<Self, 目印のreadError> {
         blitz_form_version_json::try_parse_jsonバイト列(目印の読み書きするバージョン, jsonバイト列)
     }
@@ -36,7 +36,7 @@ impl 目印の保存の形 {
         Self { 識別子: 識別子.to表記(), ..self }
     }
 
-    /// 識別子の表記と名前を確かめて、プロジェクトの見分けへ変える。
+    /// 識別子の表記と名前を確認して、プロジェクトの見分けへ変える。
     pub(super) fn try_to見分け(&self) -> Result<プロジェクトの見分け, 目印のreadError> {
         let 識別子 = プロジェクトの識別子::try_from表記(&self.識別子)?;
         let 名前 = プロジェクトの名前::try_from文字列(self.名前.clone())?;

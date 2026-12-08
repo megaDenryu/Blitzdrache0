@@ -78,7 +78,7 @@ impl 設定の保存の形 {
         blitz_form_version_json::try_to_jsonバイト列(読み書きする設定のバージョン, self, JSONの書き方::整形).unwrap_or_else(|エラー| panic!("設定の保存の形は文字列のキーと有限の数だけを持ち、JSON へ書けないことは無い: {エラー}"))
     }
 
-    /// JSON のバイト列に書かれた保存の形のバージョンが読み書きするバージョンと同じか確かめ、同じなら設定を読む。違えば、古いか新しいかの理由を返し、本体を読まない。
+    /// JSON のバイト列に書かれた保存の形のバージョンが読み書きするバージョンと同じか確認し、同じなら設定を読む。違えば、古いか新しいかの理由を返し、本体を読まない。
     pub(super) fn try_from_jsonバイト列(jsonバイト列: &[u8]) -> Result<エディターの利用者ごとの設定, 設定のreadError> {
         blitz_form_version_json::try_parse_jsonバイト列::<Self, 設定のreadError>(読み書きする設定のバージョン, jsonバイト列)?.try_into設定()
     }

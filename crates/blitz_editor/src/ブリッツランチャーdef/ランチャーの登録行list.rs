@@ -10,7 +10,7 @@ use blitz_editor_view::ブリッツランチャーの画面def::{ランチャー
 pub(super) struct ランチャーの登録行List(Vec<ランチャーの登録行>);
 impl M不変Data for ランチャーの登録行List {}
 impl ランチャーの登録行List {
-    /// 一覧の各行のフォルダーと目印を確かめて作る。ファイルは読まない。
+    /// 一覧の各行のフォルダーと目印を確認して作る。ファイルは読まない。
     pub(super) fn from一覧(一覧: &ブリッツランチャーのプロジェクトの一覧) -> Self {
         let 行list = 一覧.新しい順の行().into_iter().enumerate().map(|(番号, 行)| ランチャーの登録行::from一覧の行(ランチャーの行の番号::from表示順(番号), 行)).collect();
         Self(行list)
