@@ -14,7 +14,7 @@ pub struct 経路 {
 impl M共有される不変Data for 経路 {}
 
 impl 経路 {
-    /// 部分経路の並びから作る。作るのは作りかけの経路だけである。
+    /// 部分経路listから作る。作るのは作りかけの経路だけである。
     pub(super) fn from部分経路list(部分経路list: Vec<部分経路>) -> Self {
         Self { 部分経路list }
     }
