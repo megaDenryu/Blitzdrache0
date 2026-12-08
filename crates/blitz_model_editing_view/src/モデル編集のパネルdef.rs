@@ -196,8 +196,7 @@ impl モデル編集のパネル {
     #[must_use]
     pub(crate) fn with選んだ層と一時状態(&self, 状態: 選んだ層と一時状態) -> Self {
         Self {
-            選んだ層と一時状態: 状態,
-            ..self.clone()
+            選んだ層と一時状態: 状態, ..self.clone()
         }
     }
 }
