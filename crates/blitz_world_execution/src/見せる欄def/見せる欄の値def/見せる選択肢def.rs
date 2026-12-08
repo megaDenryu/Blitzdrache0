@@ -1,8 +1,8 @@
-//! 今の名前と、選べる名前の並び。
+//! 今の名前と、選べる名前の一覧。
 
 use super::見せる選択肢の生成Error;
 
-/// 今選んでいる名前と、選べる名前の並び。今の名前は、選べる名前の並びの中にある。
+/// 今選んでいる名前と、選べる名前の一覧。今の名前は、選べる名前の一覧の中にある。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 見せる選択肢 {
     今の名前: String,
@@ -13,7 +13,7 @@ impl blitz_design::M不変Data for 見せる選択肢 {}
 impl blitz_design::MValueObject for 見せる選択肢 {}
 
 impl 見せる選択肢 {
-    /// 今の名前と選べる名前の並びから作る。今の名前が並びに無ければ断る。
+    /// 今の名前と選べる名前の一覧から作る。今の名前が一覧に無ければ断る。
     pub fn try_from今の名前と選べる名前list(今の名前: String, 選べる名前list: Vec<String>) -> Result<Self, 見せる選択肢の生成Error> {
         if !選べる名前list.contains(&今の名前) {
             return Err(見せる選択肢の生成Error::今の名前が選べる名前に無い { 今の名前 });

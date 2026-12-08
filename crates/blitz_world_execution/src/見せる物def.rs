@@ -18,7 +18,7 @@ use std::collections::BTreeSet;
 
 use crate::見せる欄def::{見せる欄, 見せる欄の名前, 見せる欄の指し先};
 
-/// 名前と、名前が重ならない見せる欄の並びを持つ、見せる物1つ。
+/// 名前と、名前が重ならない見せる欄の一覧を持つ、見せる物1つ。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 見せる物 {
     名前: 見せる物の名前,
@@ -28,7 +28,7 @@ pub struct 見せる物 {
 impl blitz_design::M不変Data for 見せる物 {}
 
 impl 見せる物 {
-    /// 名前と欄の並びから見せる物を作る。欄の名前が重なれば断り、欄の順序を保つ。
+    /// 名前と欄の一覧から見せる物を作る。欄の名前が重なれば断り、欄の順序を保つ。
     pub fn try_from名前と欄list(名前: 見せる物の名前, 欄list: Vec<見せる欄>) -> Result<Self, 見せる物の生成Error> {
         let mut 名前set = BTreeSet::new();
         for 欄 in &欄list {
