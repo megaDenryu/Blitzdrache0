@@ -19,7 +19,7 @@ use blitz_world_execution::ホストが使う名前::動く個体の描画先;
 pub(crate) const 起動時シーンの所有チャンク: チャンク座標 = チャンク座標::new(0, 0);
 
 /// ゲームが起動時のシーンへ割り当てる描画束の番号。レンダラーは番号を予約しないため、この番号を決めるのはゲームである。
-/// ゲームは遠景へ1を割り当て(`persistent_bundles::遠景の束ID`)、チャンクの束の番号がこの2つと重ならないことを`streaming::bundle_sync`が確かめる。
+/// ゲームは遠景へ1を割り当て(`persistent_bundles::遠景の束ID`)、チャンクの束の番号がこの2つと重ならないことを`streaming::bundle_sync`が検査する。
 pub(crate) const 起動時シーンの束ID: blitz_render::描画束ID = blitz_render::描画束ID::new(0);
 
 /// プレイヤーの動く個体の描画先。起動時シーンの束の最初の描画対象の最初の個体である。今の2つのゲームはどちらもキツネをこの描画先で描く。
