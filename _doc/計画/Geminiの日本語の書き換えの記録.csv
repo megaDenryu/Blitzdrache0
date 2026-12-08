@@ -6360,7 +6360,7 @@ crates/blitz_render/src/vulkan/ui/pipeline.rs,4b9cc28d19d0ebd4f0693f31641fa1bbd5
 crates/blitz_render/src/vulkan/ui/texture.rs,9c73a77d9b197231843d626db934f7024f4fbcf2,2026-12-08
 crates/blitz_render/src/renderer/ウインドウの描画先とui/uiだけの描画のウインドウの側def.rs,914c3a03504078e53c1e71fe3797e003ef519862,2026-12-08
 crates/blitz_render/src/renderer/ウインドウの描画先とui/uiだけの描画の作業領域def.rs,73feeeb11171e892cf81f00ec7df6ccf2022f3bd,2026-12-08
-crates/blitz_render/src/renderer/ウインドウの描画先の表def/uiだけを描くメインでないウインドウの取得.rs,f8cb5afb605349775be11d049bc5985dc4f5940e,2026-12-08
+crates/blitz_render/src/renderer/ウインドウの描画先の表def/uiだけを描くメインでないウインドウの取得.rs,0a81cddfdd61865c58c9cf326fc77c51446bc704,2026-12-08
 crates/blitz_render/src/uiテクスチャ素材.rs,84fe0a176df68ce98d6f27c628fb0202175f1ea4,2026-12-08
 crates/blitz_render/src/vulkan/uniform/create.rs,6a3b72a2e27d29615bc8edb9a4dd3a3c6eadc2e3,2026-12-08
 crates/blitz_render/src/vulkan/texture/upload/copy.rs,ab4f4f71e56fba07176cd732695953ed55e73f95,2026-12-08
@@ -6394,7 +6394,7 @@ crates/blitz_render/src/クラスタ多光源/クラスタ格子のセル添字d
 crates/blitz_render/src/クラスタ多光源/クラスタ格子の分割数def.rs,81023caadb3088a9e5215356c88f0a0e0193be88,2026-12-08
 crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ格子の読み戻し.rs,965272b51e15f84af55ea212ea6213bc7f0406e8,2026-12-08
 crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ格子の資源.rs,2b09ab64c75b3747e36c6003e8c32c1dbf55fc65,2026-12-08
-crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ選別の束縛.rs,9aa238aafdc0b63991f2a157150ac6019afca7ec,2026-12-08
+crates/blitz_render/src/vulkan/照明問い合わせ資源/クラスタ選別の束縛.rs,fcb149cd00afbd4c6493c57b07379351e7a1f3e6,2026-12-08
 crates/blitz_render/src/vulkan/クラスタ選別の資源.rs,934220c8f52d5a15e7bbf309069fb06f84a0ef6c,2026-12-08
 crates/blitz_render/src/vulkan/クラスタ選別の資源/descriptor.rs,dfdddeeadc90d66e8cc67700f9f2263f21da79a7,2026-12-08
 crates/blitz_render/src/vulkan/クラスタ選別の資源/input.rs,5eb0f97d3ef1bbede2c0fe1827ab18e02ff8f963,2026-12-08
@@ -6414,7 +6414,7 @@ crates/blitz_render/src/vulkan/pipeline/シャドウパイプラインdef.rs,5d2
 crates/blitz_render/src/vulkan/pipeline/シャドウパイプラインdef/create.rs,01442f1deaaf4afb95027fe124fc60b1810cb59f,2026-12-08
 crates/blitz_render/src/vulkan/pipeline/シャドウパイプラインdef/finish.rs,5fe56c05f8a8195913f2405c506e2c6b12a23f2a,2026-12-08
 crates/blitz_render/src/vulkan/シャドウマップ/create.rs,17ecad1b456ae7af38b6e4d79907f9b678745724,2026-12-08
-crates/blitz_render/src/renderer/シーンの側に依らない1フレームの描画.rs,bf30f381bd260b7ab28806743841c812da23a05d,2026-12-08
+crates/blitz_render/src/renderer/シーンの側に依らない1フレームの描画.rs,895f09211fed75a8e9a829db173095fb573816e1,2026-12-08
 crates/blitz_render/src/renderer/シーンの描画寸法の中間画像def.rs,42549b3ce6dcf99d37bdcfb045f6d8cccd36b639,2026-12-08
 crates/blitz_render/src/extent/シーンを描く矩形def.rs,2bbe4eb3f7ab7e80b02e38c071f20985321d3570,2026-12-08
 crates/blitz_render/src/vulkan/descriptor/シーンセットレイアウトdef.rs,4687a9de2269f819e5a16b819eac4cf359481873,2026-12-08
@@ -6435,7 +6435,7 @@ crates/blitz_render/src/テクスチャ素材def.rs,52d927534b425e529a88e610f991
 crates/blitz_render/src/atmosphere/mapping/テクセルの単位位置.rs,326c82da65d3c37a4bd0abbdeca26f7fbba2c63e,2026-12-08
 crates/blitz_render/src/vulkan/パイプライン台帳/create.rs,bc18c6628646a8fd8a65127b2ea7b8f88285aebf,2026-12-08
 crates/blitz_render/src/vulkan/パイプライン台帳/パイプライン記載表def.rs,d18e14a07368246f588cd4ed08c4172543c1edba,2026-12-08
-crates/blitz_render/src/vulkan/パス別gpu計測/readback.rs,d7889c583ae61ad8b6b8c152d6f3594f864a4730,2026-12-08
+crates/blitz_render/src/vulkan/パス別gpu計測/readback.rs,2ea2bc6215f2c1b05f2f0be2e5d57bf85d851c1f,2026-12-08
 crates/blitz_render/src/可視個体の選別/パス区間の配置.rs,90358dece6dd17ae74dad737593c7ab9ec750734,2026-12-08
 crates/blitz_render/src/vulkan/クラスタ選別の資源/ビューの行.rs,651c7d21e682d297d55155518361f2859a638519,2026-12-08
 crates/blitz_render/src/vulkan/uniform/ビュー定数のバイト列.rs,8c3e0bc3e5af12a73a622b235bd5a383c8d286f4,2026-12-08
@@ -6459,7 +6459,7 @@ crates/blitz_render/src/renderer/generate/レンダラーの生成条件def.rs,8
 crates/blitz_render/src/renderer/レンダラーの観測def.rs,fa819ce2f3279f24a4e3f93558fc6435d7462e83,2026-12-08
 crates/blitz_render/src/renderer/一フレームの描画.rs,fa9207d08ceff9b414cf8b48e2fa7d058538d8d0,2026-12-08
 crates/blitz_render/src/vulkan/ui/一部の書き換え/一部の書き換えの書き込み元def.rs,6323e53bd0b240f98e9540f2a5c00c6e8a6705f6,2026-12-08
-crates/blitz_render/src/シェーダーの組/位置の不変装飾/不変装飾の走査.rs,fb518cd3226152454aea005171bf35f8d1dbd1a6,2026-12-08
+crates/blitz_render/src/シェーダーの組/位置の不変装飾/不変装飾の走査.rs,e2c4c938ece89677f1281c50fbda6bdc052463ba,2026-12-08
 crates/blitz_render/src/vulkan/材質資源表/世代の常駐枚数.rs,eb5a699322a4f77d1eb8c22a15dc0e853bfc50a5,2026-12-08
 crates/blitz_render/src/vulkan/材質資源表/デバイス常駐供給元/世代束縛資源def.rs,5d17be29a7c5f84ca7a6cf087d948e2808fedc8b,2026-12-08
 crates/blitz_render/src/局所可視性補正/両側ぼかしの設定def.rs,65a99152566aa38807f17f8101787156f62d8419,2026-12-08
@@ -6477,7 +6477,7 @@ crates/blitz_render/src/renderer/借りた編集する画像の登録簿def.rs,3
 crates/blitz_render/src/renderer/借りた視点ごとの描画資源格納先def.rs,9ca901b34ae01b06aed076fe837fb83f95fd8037,2026-12-08
 crates/blitz_render/src/vulkan/bloom/光のにじみのパイプラインdef.rs,69402e2e3ad856ff3db85456fa82985a503b9a0d,2026-12-08
 crates/blitz_render/src/vulkan/光のにじみピラミッド.rs,87ed8a51839111a880bc0b82f7900704359b5751,2026-12-08
-crates/blitz_render/src/renderer/一フレームの描画/入力と取得したウインドウdef.rs,2a30c377128d0d889fd1a5ef6e470217ad3634a4,2026-12-08
+crates/blitz_render/src/renderer/一フレームの描画/入力と取得したウインドウdef.rs,93d3b08e76afcc4d8f2a765a6873aff3f769db1e,2026-12-08
 crates/blitz_render/src/vulkan/frame/record/全画面の描画.rs,396dabe6d2d298ed6dcfa752ad7ac538f28f072b,2026-12-08
 crates/blitz_render/src/vulkan/全画面パスのパイプライン.rs,5020ef9e12310db14271e08018543b7b0f7a68cc,2026-12-08
 crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/共有の前段.rs,250285fbd0fe92496a1310b8046c0ee9d3183f90,2026-12-08
@@ -6485,7 +6485,7 @@ crates/blitz_render/src/vulkan/descriptor/共有ディスクリプタセットde
 crates/blitz_render/src/renderer/generate/シーンの資源の組み立て/基礎資源def/shared/共有資源の生成.rs,042057d15fd473e49a9058eca507034f3c9b94f4,2026-12-08
 crates/blitz_render/src/テストツール/法則/凹面の可視度.rs,bbc6e73064e8b21f66326c290fac7dd31d5d8371,2026-12-08
 crates/blitz_render/src/時間再構成/出現領域の許容def.rs,1097faf2ce81b18ca1d44ee507c2a3f89ba3f232,2026-12-08
-crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/前段を割り当てた視点def.rs,ae4ed17bdb2b28b3db6f8d5993d245e51236bf57,2026-12-08
+crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/前段を割り当てた視点def.rs,42a7848bbbac51176922aa4d4c935e6d9a6f1466,2026-12-08
 crates/blitz_render/src/クラスタ多光源/割り当ての突き合わせ.rs,64000babb02db43e6526c557f5713436d7ded8b8,2026-12-08
 crates/blitz_render/src/描画シーン素材def/動く個体の宣言def.rs,1b8ac586201a306f1166c93703a1e9e9375a10cd,2026-12-08
 crates/blitz_render/src/vulkan/編集する画像/区画の書き込み元def.rs,2c022dfae3821fdc79dea868169b5495aa98c774,2026-12-08
@@ -6567,11 +6567,11 @@ crates/blitz_render/src/vulkan/時間再構成の資源def/履歴の組def.rs,25
 crates/blitz_render/src/vulkan/時間再構成の資源def/履歴の組ごとのパイプラインdef.rs,a933ebb413a0201c461d7512ed1ef45052affed9,2026-12-08
 crates/blitz_render/src/vulkan/frame/布描画の型/布のシミュレーションのバッファdef.rs,ff947e5ccff140d2eb147752b74290e7c9c54fef,2026-12-08
 crates/blitz_render/src/布素材def/布の刻み幅def.rs,ce1dcc0f960ef8d5d64038c4ecb6b4cc0ecd26bf,2026-12-08
-crates/blitz_render/src/布シェーダーdef/布の工程def.rs,9d50ae249cac5d96d1df5afee14a83173223812e,2026-12-08
+crates/blitz_render/src/布シェーダーdef/布の工程def.rs,2b6ff9e68e37c71e2115352b617aef42e76235b6,2026-12-08
 crates/blitz_render/src/布素材def/布の目標拘束添字def.rs,a64422c7c320bf4fd25cfc6d22b5eb02cadf0011,2026-12-08
 crates/blitz_render/src/布素材def.rs,b7cd263acc45cef23eb7cdef8ab021e99a075a03,2026-12-08
 crates/blitz_render/src/布素材def/error.rs,f7864627ee00fef084d8fcd053aeaf4c6928a0c2,2026-12-08
-crates/blitz_render/src/布素材def/readback.rs,a9fd0d58d02c58901da5be945bd16a2d89ad553a,2026-12-08
+crates/blitz_render/src/布素材def/readback.rs,2559a6955bd602a8c4a568bf72192023dd61b762,2026-12-08
 crates/blitz_render/src/布素材def/布素材の曲げ拘束def.rs,641af2d38aa87b08e20b2fa12a9f21c71d435775,2026-12-08
 crates/blitz_render/src/布素材def/布素材の目標拘束def.rs,e52253118f3a590120a540a11f5a7b2258b6427f,2026-12-08
 crates/blitz_render/src/布素材def/布素材の粒子def.rs,65714e42cac8ca85be09c8031a28b5f010bad8b9,2026-12-08
@@ -6668,7 +6668,7 @@ crates/blitz_render/src/vulkan/重ね描き/深度を読むディスクリプタ
 crates/blitz_render/src/局所可視性補正/深度画像def.rs,1dbdf6bb9aa4cd1e430c6b7d90736e56da1bfa99,2026-12-08
 crates/blitz_render/src/テストツール/仕様/点光源の宣言test準備.rs,d75240ea4e423d70ca91158a28c50fdf27475ee8,2026-12-08
 crates/blitz_render/src/vulkan/pipeline/点光源の影のパイプラインdef.rs,bb10c0abb2d6157985ba5ddce0be808225416f18,2026-12-08
-crates/blitz_render/src/vulkan/点光源の影の描画計画.rs,7e7b449657590e26037c4f98b3d1bebab380412f,2026-12-08
+crates/blitz_render/src/vulkan/点光源の影の描画計画.rs,8d48ac8ce8285b03fae4315e83011c9217971fa8,2026-12-08
 crates/blitz_render/src/vulkan/点光源の影の立方体配列/create.rs,f667123feffe7cd442bea8d432f8c3c26c9dc934,2026-12-08
 crates/blitz_render/src/クラスタ多光源/点光源の放射def.rs,acf5af9ac2ee6f89bd57def99662229887b14249,2026-12-08
 crates/blitz_render/src/ライティング入力def/点光源入力def.rs,38b87875f30bc98a2cf9c00046b252ac81ebb234,2026-12-08
@@ -6682,14 +6682,14 @@ crates/blitz_render/src/atmosphere/geometry/球面の向き.rs,91a9ed3ad408fe9c2
 crates/blitz_render/src/vulkan/大気のベイク済み画像の資源/inputs/生成の即時定数def.rs,72d17f971a0a65801f0bd2b5762ae97fbb96590b,2026-12-08
 crates/blitz_render/src/renderer/描画の計測def/生成パス数の集計/atmosphere.rs,2fd5368c250d6f2208304e5514e08154823a1515,2026-12-08
 crates/blitz_render/src/局所可視性補正/画像の寸法def.rs,a5a5721751e2f15cd9aae5555d4c8cbde40bfbac,2026-12-08
-crates/blitz_render/src/vulkan/readback/read/画素の並び.rs,ebd7484e39f48afe44c568db15776cb461446491,2026-12-08
+crates/blitz_render/src/vulkan/readback/read/画素の並び.rs,f7fb42d1fbf198c7e3eababc48b20651a0481ec0,2026-12-08
 crates/blitz_render/src/局所可視性補正/画素へ写す射影def.rs,7aef3fdf28620cb95a2c2fafe22bea3093bea0ef,2026-12-08
 crates/blitz_render/src/クラスタ多光源/画面のタイル.rs,e8d8443144c3c3027f5195f098ef8b7e90719377,2026-12-08
 crates/blitz_render/src/renderer/視点ごとの描画資源の表def/番号で指す位置list.rs,6581e073a8844e63fb4f62ad71bb64915b821682,2026-12-08
 crates/blitz_render/src/vulkan/ui/registry/登録したuiテクスチャdef.rs,bb5b2c1af8949ecff01ad60780091085407def4f,2026-12-08
 crates/blitz_render/src/vulkan/編集する画像/登録する区画の重なりの確認.rs,96828621dc364952056b95d4bb02c6bab2202d94,2026-12-08
 crates/blitz_render/src/vulkan/編集する画像/登録中の画像と書き込み元def.rs,b81201c2e6d2fd8bddfe68b281680905602bb417,2026-12-08
-crates/blitz_render/src/vulkan/編集する画像/登録済みの編集する画像def.rs,28a7c2efd1b1485d3697140c7f68a25e0911f26d,2026-12-08
+crates/blitz_render/src/vulkan/編集する画像/登録済みの編集する画像def.rs,672327637425029a4ba66aed595d9656d2736e68,2026-12-08
 crates/blitz_render/src/布素材def/目標拘束の確認.rs,71d063d2e68b303dd86446b008b815d819d89db4,2026-12-08
 crates/blitz_render/src/renderer/視点ごとの描画資源の表def/確かめた視点の位置def.rs,624a37088ab5963bcce1592ec62138cdbe093b22,2026-12-08
 crates/blitz_render/src/extent/確保した中間画像の扱いdef.rs,e702de005181cf93554c857a2053826b8d7cc5cc,2026-12-08
@@ -6786,7 +6786,7 @@ crates/blitz_render/src/vulkan/遠方環境の照明資源/injection/遠方環�
 crates/blitz_render/src/局所可視性補正/遮蔽の標本抽出.rs,ef2178690559f2701fce07e36c23e879d6206834,2026-12-08
 crates/blitz_render/src/局所可視性補正/遮蔽の設定def.rs,4623af29f87e757806b6fceee298f0c39d406eeb,2026-12-08
 crates/blitz_render/src/vulkan/ui/一部の書き換え/部分転送def.rs,4b27d144069b91bc17c141fb3f8f9b07390a30e9,2026-12-08
-crates/blitz_render/src/vulkan/ui/一部の書き換え/部分転送のパスdef.rs,7b5b946eb082d2aa636aef29fd7c1ddc0004ce2c,2026-12-08
+crates/blitz_render/src/vulkan/ui/一部の書き換え/部分転送のパスdef.rs,ee72dca82965aaa31c68a53ef609e54b1d2abe48,2026-12-08
 crates/blitz_render/src/vulkan/重ね描き.rs,4d66a89f91c7042d765dbde4bdfc949170d63648,2026-12-08
 crates/blitz_render/src/vulkan/重ね描き/重ね描きのパイプラインdef.rs,f78b7369579cc66659a16089ee64a53615ad9f5e,2026-12-08
 crates/blitz_render/src/renderer/描画段階資源def/重ね描きの共有の資源def.rs,73d359a3501372d7d448454755983ee46175859e,2026-12-08
