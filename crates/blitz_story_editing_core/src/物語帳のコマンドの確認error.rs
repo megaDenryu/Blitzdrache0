@@ -3,7 +3,7 @@
 use crate::{ブロック識別子, 文の中の位置, 登場人物名, 登場人物識別子, 章識別子};
 use blitz_design::{MValueObject, M不変Data};
 
-/// 物語帳のコマンドの確認Errorとは、物語帳Commandを今の物語帳へ適用できない理由のことである。確かめに落ちたコマンドは物語帳を変えない。
+/// 物語帳のコマンドの確認Errorとは、物語帳Commandを今の物語帳へ適用できない理由のことである。確認に落ちたコマンドは物語帳を変えない。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 物語帳のコマンドの確認Error {
     /// 名指した章が物語帳に無い。

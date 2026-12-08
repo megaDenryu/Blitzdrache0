@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use super::ブロック内容素データ;
 use crate::{ブロック, ブロック識別子, 物語帳の確認Error, 章識別子};
 
-// 欄の名前と並びは移植元の保存の形と同じである。変えると移植元のデータを読めなくなる。
+// 欄の名前と並び順は移植元の保存の形と同じである。変えると移植元のデータを読めなくなる。
 #[derive(Serialize, Deserialize)]
 pub(super) struct ブロック素データ {
     識別子: String,

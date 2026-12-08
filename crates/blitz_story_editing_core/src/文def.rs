@@ -3,7 +3,7 @@
 use crate::文の中の位置;
 use blitz_design::{MValueObject, M不変Data};
 
-/// 文とは、地の文と台詞のブロックが持つ、読者へ見せる文章のことである。空でもよく、機械の検証を求めない。
+/// 文とは、地の文と台詞のブロックが持つ、読者へ見せる文章のことである。空でもよく、機械の確認を求めない。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct 文 {
     文字列: String,
