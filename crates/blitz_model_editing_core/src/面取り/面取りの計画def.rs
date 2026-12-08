@@ -66,7 +66,8 @@ impl<'入力> 面取りの計画<'入力> {
         let 元の面list = self.入力.面list().iter面の番号と面().map(|(面, _)| 面取りの後の面::from元の面(self.入力, 面, self.find置き換えた元の面の角list(面)));
         let 面取りの面list = self
             .入力
-            .辺list().iter辺の番号と辺()
+            .辺list()
+            .iter辺の番号と辺()
             .filter(|(辺, _)| self.辺set.面取りするか(*辺))
             .flat_map(|(辺, _)| self.calc両端の弧(辺).calc面取りの面list(self.入力, 生成操作));
         let 角の面list = self.置き換えlist.iter().flatten().flat_map(|置き換え| {
@@ -115,5 +116,9 @@ fn calc選んだ辺に触れる頂点の輪list(入力: &位相つきのメッ�
         触れるかlist[入力.辺list().辺(*辺).小さい方の端().添字()] = true;
         触れるかlist[入力.辺list().辺(*辺).大きい方の端().添字()] = true;
     }
-    入力.頂点list().iter頂点の番号と頂点().map(|(頂点, _)| if 触れるかlist[頂点.添字()] { 頂点の周りの面の輪::find(入力, 隣接表, 頂点) } else { None }).collect()
+    入力
+        .頂点list()
+        .iter頂点の番号と頂点()
+        .map(|(頂点, _)| if 触れるかlist[頂点.添字()] { 頂点の周りの面の輪::find(入力, 隣接表, 頂点) } else { None })
+        .collect()
 }
