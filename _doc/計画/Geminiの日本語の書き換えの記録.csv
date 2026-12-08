@@ -1370,3 +1370,4 @@ crates/blitz_editor_ui_catalog/src/見本の行/エディターのボタンの�
 crates/blitz_editor_ui_catalog/src/見本の行/マスの鍵def.rs,6b45bdc831a723f823f38c75fb19a3031ca93eb0,2026-12-08
 crates/blitz_prefab_editing_core/src/コンポーネントの形/コンポーネントkind.rs,7cf9bb988db49fa6d0b2ed9f4536d35d40349157,2026-12-08
 crates/blitz_prefab_editing_core/src/コンポーネントの形/コンポーネントlist.rs,cc7cc77d09b85f89cd8a3e3d5f9a8b081f457bd0,2026-12-08
+crates/blitz_form_version_json/src/parseバイト列.rs,66d2bfd4b2de0fff2d5bb76fb579e0a98dce5a8a,2026-12-08
