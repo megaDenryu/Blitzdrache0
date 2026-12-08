@@ -49,7 +49,7 @@ macro_rules! 埋め込みシェーダーの対応表を展開する {
                     pub static $名前: crate::$型 = crate::$型::from埋め込みバイト列(include_bytes!(concat!(env!("OUT_DIR"), "/", $出力)));
                 )*
 
-                /// この分野の各SPIR-Vを焼くSlangのソースのファイル名。名前は静的値と同じである。
+                /// この分野の各SPIR-Vの元になるSlangのソースのファイル名。名前は静的値と同じである。
                 pub mod ソースのファイル名 {
                     $(
                         $(#[$説明])*

@@ -10,11 +10,11 @@ impl 画素段のSPIRV {
     // 注意: バイト列がSPIR-Vの形をしていなければ、静的値の初期化でコンパイルエラーになる。
     pub(crate) const fn from埋め込みバイト列(バイト列: &'static [u8]) -> Self {
         Self {
-            バイト列: crate::spirvの形の検査::spirvの形を確かめる(バイト列),
+            バイト列: crate::spirvの形の検査::spirvの形を検査する(バイト列),
         }
     }
 
-    /// このSPIR-Vは、組み立て境界または生成物の検査へバイト列を渡す。
+    /// 組み立て境界または生成物の検査へ渡すバイト列を返す。
     pub const fn バイト列(&self) -> &'static [u8] {
         self.バイト列
     }
