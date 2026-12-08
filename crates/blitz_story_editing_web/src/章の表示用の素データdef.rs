@@ -5,7 +5,7 @@ use serde::Serialize;
 
 use crate::ブロックの表示用の素データdef::ブロックの表示用の素データ;
 
-/// 章の表示用の素データとは、ブラウザへ送る、章1つの識別子と表題と意図メモと本文(ブロックの並び)のことである。
+/// 章の表示用の素データとは、ブラウザへ送る、章1つの識別子と表題と意図メモと本文(ブロックを並べたもの)のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 章の表示用の素データ {
