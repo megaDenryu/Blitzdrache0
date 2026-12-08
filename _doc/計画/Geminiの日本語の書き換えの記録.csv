@@ -1357,3 +1357,12 @@ crates/blitz_chunk_editing_export/src/チャンクの変換元def/建物配置�
 crates/blitz_chunk_editing_export/src/チャンクの変換元def/散布の群の変換.rs,c4484677ab5f5bbe93e8f01d0aef1ac09d25818a,2026-12-08
 crates/blitz_chunk_editing_export/src/書き出しの所要時間観測結果def.rs,d85cae30d13495e94e6da1dbcfc5fea43174c88b,2026-12-08
 crates/blitz_chunk_editing_export/src/チャンクの変換元def/格子の変換.rs,dfbe4d23c1c6d224579ef57c94178e6db0761a44,2026-12-08
+crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/ぼかしを付けた台形def.rs,20f1ddc1b0fbc8afc008ce47e9d7cde9a4c5094e,2026-12-08
+crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/凸の多角形def.rs,e89625ea41b07b967f64d4ce36303c4ca86b59a3,2026-12-08
+crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/台形に分けた塗り.rs,3527ec2c17db44ae3db9e27c220fee3d7427e288,2026-12-08
+crates/blitz_art_nouveau_ornament_egui/src/植物の絵の控え/植物の絵の控えdef.rs,7408e074c6509daa6b75e65f8acb0dab522d1b66,2026-12-08
+crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/画素の倍率def.rs,46fd9a00faf79a7562175881c8cafbb59f27e56f,2026-12-08
+crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/台形に分けた塗り/縁のぼかし.rs,1debcf4b1d0948cff34b1c8321c5037d8f412047,2026-12-08
+crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/台形に分けた塗り/辺の交わる高さ.rs,7202165d5db82f6e2561805deb078f63f5bf3080,2026-12-08
+crates/blitz_art_nouveau_ornament_egui/src/飾りの図形の控え/飾りの図形の控えdef.rs,3d4d0ebfd6249df6b2ab4f31e733b381f76749f2,2026-12-08
+crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/台形に分けた塗り/高さの区間def.rs,c8b19f105e23d09a4c22210b778b4e962363ce23,2026-12-08

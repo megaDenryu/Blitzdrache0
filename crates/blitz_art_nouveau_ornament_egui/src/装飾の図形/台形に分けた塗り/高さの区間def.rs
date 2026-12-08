@@ -14,7 +14,7 @@ impl M不変Data for 高さの区間 {}
 impl MValueObject for 高さの区間 {}
 
 impl 高さの区間 {
-    // 区切る高さの並びの、隣り合う2つ(上から順)から作る。
+    // 区切る高さの列の、隣り合う2つ(上から順)から作る。
     pub(super) const fn from上から順の2つの高さ([上, 下]: [f64; 2]) -> Self {
         Self { 上, 下 }
     }
