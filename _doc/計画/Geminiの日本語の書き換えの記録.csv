@@ -1302,3 +1302,17 @@ crates/blitz_dev_build_record/src/ファイルの記載def.rs,0ec5ae552b92eb27d5
 crates/blitz_dev_build_record/src/内容の識別値def.rs,9c4f265cccb0c8badb151003c4863061a1869d7d,2026-12-08
 crates/blitz_dev_build_record/src/材料のソースルートのファイルdef.rs,e1ca0adf9c925fb323544a017e77be5ecfb75141,2026-12-08
 crates/blitz_dev_build_record/src/ビルドの記録def/表記の読み取り.rs,127cf3cb65b4c9ad22b9272db324bb98d73fb1d9,2026-12-08
+crates/blitz_scene_conversion/src/描画入力/anchor.rs,602ec69cdc8257146ea6d904dff7654b36737143,2026-12-08
+crates/blitz_scene_conversion/src/convert.rs,9cad7c95fe6fe699ac8869689e13784460781bf5,2026-12-08
+crates/blitz_scene_conversion/src/lib.rs,19eacd9bc1ebbc60949d2b7de093733d7a1afe09,2026-12-08
+crates/blitz_scene_conversion/src/convert/material.rs,9e68a34f76328009dac1c1ccc599c7912faeef2e,2026-12-08
+crates/blitz_scene_conversion/src/描画入力/tray.rs,e4f2053f2544add19f7a2cc5bcbb6eec8967d694,2026-12-08
+crates/blitz_scene_conversion/src/描画入力/可視判定の材料.rs,b9e39983a8e7119aa6c5a1811ea9b41f395a93cc,2026-12-08
+crates/blitz_scene_conversion/src/地表の層ごとのタイル素材def.rs,e268f2eb4d23738c90eb0b2b83326b983805a21a,2026-12-08
+crates/blitz_scene_conversion/src/変換test準備.rs,cb14c6fbf7817a4b2b137d7879d0ed47d86ebbc6,2026-12-08
+crates/blitz_scene_conversion/src/描画入力.rs,62b6701d5700042af9dfddaa3e771c1474c711a9,2026-12-08
+crates/blitz_scene_conversion/src/描画対象の走査順def.rs,d01e929e0d791675750e21378988c80ffb4d5d2b,2026-12-08
+crates/blitz_scene_conversion/src/描画対象数def.rs,ac8f50fd7db49befa93929ed07aa7879e5c54fe1,2026-12-08
+crates/blitz_scene_conversion/src/描画入力/材質スロット.rs,dc5a5d8b2ce773377ca3438246b66e492c0c00f4,2026-12-08
+crates/blitz_scene_conversion/src/テストツール/契約/縮小段の格納バイト数の一致.rs,40618ed8f2f495a8b21a56f749de1e6e40c1f07b,2026-12-08
+crates/blitz_scene_conversion/src/群可視材料の登録def.rs,741cb4e084e2e9480f7f7242b1853db95ebcdabd,2026-12-08
