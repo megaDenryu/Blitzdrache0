@@ -9,7 +9,7 @@ use blitz_running_world::固定経路起動設定;
 
 pub(super) fn try_apply固定経路引数(設定: &mut 固定経路起動設定, 引数: &mut Iter<String>, 引数名: &str) -> Result<(), ストリーミングの指定の解析Error> {
     let 値 = try_次の値を読む(引数, 引数名, ストリーミングの指定の解析Error::固定経路不正)?;
-    let メートル値 = 値.parse::<f64>().map_err(|誤り| ストリーミングの指定の解析Error::固定経路不正(format!("{引数名}: {誤り}")))?;
+    let メートル値 = 値.parse::<f64>().map_err(|エラー| ストリーミングの指定の解析Error::固定経路不正(format!("{引数名}: {エラー}")))?;
     if !メートル値.is_finite() {
         return Err(ストリーミングの指定の解析Error::固定経路不正(format!("{引数名}は有限値でなければならない")));
     }
@@ -29,7 +29,7 @@ pub(super) fn try_apply固定経路引数(設定: &mut 固定経路起動設定,
 
 pub(super) fn try_apply読込引数(現在: チャンク読込設定, 引数: &mut Iter<String>, 引数名: &str) -> Result<チャンク読込設定, ストリーミングの指定の解析Error> {
     let 値 = try_次の値を読む(引数, 引数名, ストリーミングの指定の解析Error::チャンク読込設定不正)?;
-    let 数 = 値.parse::<usize>().map_err(|誤り| ストリーミングの指定の解析Error::チャンク読込設定不正(format!("{引数名}: {誤り}")))?;
+    let 数 = 値.parse::<usize>().map_err(|エラー| ストリーミングの指定の解析Error::チャンク読込設定不正(format!("{引数名}: {エラー}")))?;
     let (ワーカー, 要求, 完了) = match 引数名 {
         "--streaming-loader-workers" => (数, 現在.要求キュー容量(), 現在.完了キュー容量()),
         "--streaming-request-capacity" => (現在.ワーカー本数(), 数, 現在.完了キュー容量()),
@@ -38,7 +38,7 @@ pub(super) fn try_apply読込引数(現在: チャンク読込設定, 引数: &m
             return Err(ストリーミングの指定の解析Error::チャンク読込設定不正(format!("知らない引数である: {引数名}")));
         }
     };
-    チャンク読込設定::try_new(ワーカー, 要求, 完了).map_err(|誤り| ストリーミングの指定の解析Error::チャンク読込設定不正(誤り.to_string()))
+    チャンク読込設定::try_new(ワーカー, 要求, 完了).map_err(|エラー| ストリーミングの指定の解析Error::チャンク読込設定不正(エラー.to_string()))
 }
 
 /// `--streaming-ram-limit` `--streaming-vram-limit`のバイト数を読む。予算は1バイト以上でなければ生成できないため0を拒否する。

@@ -37,8 +37,8 @@ const 検査する太陽天頂余弦: f32 = 0.866_025_4;
 pub(crate) fn print遠方環境の表() -> ExitCode {
     match try_報告する() {
         Ok(()) => ExitCode::SUCCESS,
-        Err(誤り) => {
-            eprintln!("遠方環境報告に失敗した: {誤り}");
+        Err(エラー) => {
+            eprintln!("遠方環境報告に失敗した: {エラー}");
             ExitCode::FAILURE
         }
     }

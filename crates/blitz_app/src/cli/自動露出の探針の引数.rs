@@ -21,7 +21,7 @@ pub(super) fn try_parse引数(引数: &mut Iter<String>) -> Result<[f32; 3], 検
 
 /// クリア色の成分は0.0から1.0であり、範囲を外れた値はクリアカラーの生成が拒む。ここで名指しして落とす。
 fn try_成分を読む(語: &str, 全体: &str) -> Result<f32, 検収の指定の解析Error> {
-    let 値: f32 = 語.trim().parse().map_err(|誤り| 検収の指定の解析Error::自動露出の探り色不正(format!("{全体}の成分を数として読めない: {誤り}")))?;
+    let 値: f32 = 語.trim().parse().map_err(|エラー| 検収の指定の解析Error::自動露出の探り色不正(format!("{全体}の成分を数として読めない: {エラー}")))?;
     if !(0.0..=1.0).contains(&値) {
         return Err(検収の指定の解析Error::自動露出の探り色不正(format!("成分が0.0から1.0の外にある: {値}")));
     }

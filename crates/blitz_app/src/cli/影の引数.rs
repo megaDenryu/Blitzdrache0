@@ -16,7 +16,7 @@ use blitz_render::cascade::影の一辺解像度;
 use super::値の引数::try_次の値を読む;
 use super::描画の指定の解析Error;
 
-/// 多段シャドウの計算コストを測るための起動指定一式。指定を1つも与えない実行は既定の多段設定と1ビットも違わない。
+/// 多段シャドウの計算コストを測るための起動指定。指定を1つも与えない実行は既定の多段設定と1ビットも違わない。
 ///
 /// - `キャスター余白`: `--caster-margin <メートル>`で選ぶ。`None`なら世界の多段設定の余白のままである。余白は正射影のZ範囲へ入って距離区分の光空間直方体の区間を延ばすため、縮めるとカリング候補が直接減る。
 /// - `最大影距離`: `--max-shadow-distance <メートル>`で選ぶ。`None`なら世界の多段影の設定の距離のままである。この値は距離区分3の候補数だけでなく4区分の分割深度・正射影幅・世界メートル毎テクセルをすべて変え、受影可能な最遠距離そのものを縮める(段S2-1の品質の選択αの計測)。
@@ -30,15 +30,15 @@ pub(crate) struct シャドウ計測起動設定 {
     pub(crate) 明示境界を使わない: bool,           // --no-explicit-shadow-bands
 }
 
-/// `--shadow-resolution <テクセル数>`の値を読む。2の冪と範囲の検証は値オブジェクトが持つため、ここは数の解釈だけを行う。
+/// `--shadow-resolution <テクセル数>`の値を読む。2の冪と範囲の検査は値オブジェクトが持つため、ここは数の解釈だけを行う。
 pub(super) fn try_shadow_resolution引数を処理する(引数: &mut Iter<String>) -> Result<影の一辺解像度, 描画の指定の解析Error> {
     let 値 = try_次の値を読む(引数, "--shadow-resolution", 描画の指定の解析Error::影の一辺解像度不正)?;
     let テクセル数 = 値.parse::<u32>().map_err(|_| 描画の指定の解析Error::影の一辺解像度不正(値.clone()))?;
-    影の一辺解像度::try_new(テクセル数).map_err(|誤り| 描画の指定の解析Error::影の一辺解像度不正(format!("{値}: {誤り}")))
+    影の一辺解像度::try_new(テクセル数).map_err(|エラー| 描画の指定の解析Error::影の一辺解像度不正(format!("{値}: {エラー}")))
 }
 
 /// `--max-shadow-distance <メートル>`の値を読む。正の有限であることは多段設定の`try_with最大影距離`が不変条件として持つが、
-/// 起動指定は外から来る値であるため、境界であるここで拒んで型付きエラーにする(中で拒むと回復可能な入力の誤りが停止になる)。
+/// 起動指定は外から来る値であるため、境界であるここで拒んで型付きエラーにする(中で拒むと回復可能な入力エラーが停止になる)。
 pub(super) fn try_max_shadow_distance引数を処理する(引数: &mut Iter<String>) -> Result<メートル, 描画の指定の解析Error> {
     let 値 = try_次の値を読む(引数, "--max-shadow-distance", 描画の指定の解析Error::最大影距離不正)?;
     let 長さ = 値.parse::<f32>().map_err(|_| 描画の指定の解析Error::最大影距離不正(値.clone()))?;
@@ -48,12 +48,12 @@ pub(super) fn try_max_shadow_distance引数を処理する(引数: &mut Iter<Str
     Ok(メートル::new(長さ))
 }
 
-/// `--shadow-caster-range <メートル>`の値を読む。正の有限であることは値オブジェクトが検証するため、ここは数の解釈と語の翻訳だけを行う。
+/// `--shadow-caster-range <メートル>`の値を読む。正の有限であることは値オブジェクトが検査するため、ここは数の解釈と語の翻訳だけを行う。
 pub(super) fn try_shadow_caster_range引数を処理する(引数: &mut Iter<String>) -> Result<影の視距離, 描画の指定の解析Error> {
     let 値 = try_次の値を読む(引数, "--shadow-caster-range", 描画の指定の解析Error::影の視距離不正)?;
     let 長さ = 値.parse::<f32>().map_err(|_| 描画の指定の解析Error::影の視距離不正(値.clone()))?;
-    let 長さ = メートル::try_new(長さ).map_err(|誤り| 描画の指定の解析Error::影の視距離不正(format!("{値}: {誤り}")))?;
-    影の視距離::try_new(長さ).map_err(|誤り| 描画の指定の解析Error::影の視距離不正(format!("{値}: {誤り}")))
+    let 長さ = メートル::try_new(長さ).map_err(|エラー| 描画の指定の解析Error::影の視距離不正(format!("{値}: {エラー}")))?;
+    影の視距離::try_new(長さ).map_err(|エラー| 描画の指定の解析Error::影の視距離不正(format!("{値}: {エラー}")))
 }
 
 /// `--caster-margin <メートル>`の値を読む。0を許すのは、余白の寄与そのものを消した対照の計測が必要であるためである。
