@@ -35,7 +35,7 @@ pub async fn ソースアセットを書き出す(State(状態): State<サーバ
     match tokio::task::spawn_blocking(move || try_ソースアセットの書き出しとベイクを実行する(&状態, &本文)).await {
         Ok(Ok(応答)) => Json(応答).into_response(),
         Ok(Err(応答)) => *応答,
-        Err(誤り) => 失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, "内部エラー", 誤り.to_string()),
+        Err(エラー) => 失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, "内部エラー", エラー.to_string()),
     }
 }
 
@@ -44,14 +44,14 @@ fn try_ソースアセットの書き出しとベイクを実行する(状態: &
     let _排他権 = 状態
         .ソースアセット書き出しの排他権()
         .lock()
-        .map_err(|誤り| Box::new(失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, "内部エラー", 誤り.to_string())))?;
+        .map_err(|エラー| Box::new(失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, "内部エラー", エラー.to_string())))?;
     let 要求 = try_要求本体を解く(本文)?;
     let 世界名 = 出力世界名::try_new(要求.出力先の世界名).map_err(|エラー| Box::new(エラー.into_response()))?;
     if !世界名.エディターの世界か() {
         return Err(Box::new(失敗応答を組み立てる(StatusCode::BAD_REQUEST, "世界名エラー", "同期ベイクの対象はeditor_worldだけである".to_string())));
     }
     let 出力先 = 世界ソース出力先::new(状態.リポジトリルート(), &世界名);
-    // カタログと格子を同じ錠の中で写し取るのは、書き出しの最中に保存が走っても、この1回が同じ世代のカタログと格子だけを見るようにするためである。
+    // カタログと格子を同じロックの中でコピーするのは、書き出しの最中に保存が走っても、この1回が同じ世代のカタログと格子だけを見るようにするためである。
     let (カタログ, 格子の台帳) = {
         let 保存係 = 状態.try_建物の格子の保存係を借りる()?;
         (保存係.現在のカタログ().clone(), 保存係.格子の台帳().clone())
@@ -65,18 +65,18 @@ fn try_ソースアセットの書き出しとベイクを実行する(状態: &
     })
 }
 
-fn toベイク失敗の応答(誤り: 実行時アセットのコンパイルError) -> Box<Response> {
-    let 状態 = match 誤り {
+fn toベイク失敗の応答(エラー: 実行時アセットのコンパイルError) -> Box<Response> {
+    let 状態 = match エラー {
         実行時アセットのコンパイルError::ソース不正(_) => StatusCode::UNPROCESSABLE_ENTITY,
         実行時アセットのコンパイルError::入出力(_) => StatusCode::INTERNAL_SERVER_ERROR,
         実行時アセットのコンパイルError::後始末失敗 { .. } => StatusCode::INTERNAL_SERVER_ERROR,
     };
-    Box::new(失敗応答を組み立てる(状態, "ベイクエラー", format!("ソースアセットは書き出したが、ベイクに失敗した: {誤り}")))
+    Box::new(失敗応答を組み立てる(状態, "ベイクエラー", format!("ソースアセットは書き出したが、ベイクに失敗した: {エラー}")))
 }
 
 fn try_要求本体を解く(本文: &[u8]) -> Result<要求本体, Box<Response>> {
     if 本文.is_empty() {
         return Ok(要求本体::default());
     }
-    serde_json::from_slice(本文).map_err(|誤り| Box::new(失敗応答を組み立てる(StatusCode::BAD_REQUEST, "JSON解析エラー", 誤り.to_string())))
+    serde_json::from_slice(本文).map_err(|エラー| Box::new(失敗応答を組み立てる(StatusCode::BAD_REQUEST, "JSON解析エラー", エラー.to_string())))
 }

@@ -1,7 +1,7 @@
 //! `PUT /api/建物/{建物定義ID}/格子`: 受け取った格子を解いて建物外形カタログを組み直し、
 //! 通ったときだけ正本を書き換える。落ちたときは正本も現在のカタログも動かさない。
 //!
-//! 経路の識別子と本文が名乗る識別子の一致を課すのは、置き場のディレクトリ名とファイルの名乗りが
+//! 経路の識別子と本文が名乗る識別子の一致を課すのは、保存先ディレクトリ名とファイルの名乗りが
 //! 食い違った保存物を作らないためである。食い違いは起動時の台帳の読みで初めて露見する。
 
 use axum::{body::Bytes, extract::Path, extract::State, http::StatusCode, response::IntoResponse, response::Response};
@@ -12,7 +12,7 @@ pub async fn 建物の格子を保存する(State(状態): State<サーバー状
     match tokio::task::spawn_blocking(move || try_検査して保存する(&状態, &識別子の文字列, &本文)).await {
         Ok(Ok(())) => StatusCode::NO_CONTENT.into_response(),
         Ok(Err(応答)) => *応答,
-        Err(誤り) => 失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, "内部エラー", 誤り.to_string()),
+        Err(エラー) => 失敗応答を組み立てる(StatusCode::INTERNAL_SERVER_ERROR, "内部エラー", エラー.to_string()),
     }
 }
 
@@ -30,6 +30,6 @@ fn try_検査して保存する(状態: &サーバー状態, 識別子の文字�
     保存係.try_検査して保存する(&格子).map_err(to拒否応答)
 }
 
-fn to拒否応答(誤り: impl Into<建物の格子の保存Error>) -> Box<Response> {
-    Box::new(誤り.into().into_response())
+fn to拒否応答(エラー: impl Into<建物の格子の保存Error>) -> Box<Response> {
+    Box::new(エラー.into().into_response())
 }

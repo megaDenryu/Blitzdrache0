@@ -1,4 +1,4 @@
-//! `GET /api/建物一覧`: 格子を保存済みの建物を識別子の昇順で返す。1件も無ければ空の並びを返す。
+//! `GET /api/建物一覧`: 格子を保存済みの建物を識別子の昇順で返す。1件も無ければ空の一覧を返す。
 
 use axum::{Json, extract::State, response::IntoResponse, response::Response};
 

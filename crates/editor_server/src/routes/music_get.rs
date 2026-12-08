@@ -7,10 +7,10 @@ use crate::{resource::楽曲ID, storage::プロジェクト保管庫, サーバ�
 pub async fn 楽曲を返す(State(状態): State<サーバー状態>, Path(名乗りの文字列): Path<String>) -> Response {
     let 名乗り = match 楽曲ID::try_new(名乗りの文字列) {
         Ok(名乗り) => 名乗り,
-        Err(誤り) => return 失敗応答を組み立てる(StatusCode::BAD_REQUEST, "識別子エラー", 誤り.to_string()),
+        Err(エラー) => return 失敗応答を組み立てる(StatusCode::BAD_REQUEST, "識別子エラー", エラー.to_string()),
     };
     match 状態.保管庫().try_楽曲を読む(&名乗り) {
         Ok(データ) => Json(データ).into_response(),
-        Err(誤り) => 誤り.into_response(),
+        Err(エラー) => エラー.into_response(),
     }
 }
