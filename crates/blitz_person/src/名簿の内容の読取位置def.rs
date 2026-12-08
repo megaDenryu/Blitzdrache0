@@ -17,9 +17,9 @@ impl<'内容> 名簿の内容の読取位置<'内容> {
     }
 
     // 件数を読み、1件あたりの最小バイト数をかけた量が残りを超えるなら、確保の前に断る。
-    pub(crate) fn try_read件数(&mut self, 1件の最小バイト数: usize) -> Result<usize, バイト列の読み書きError> {
+    pub(crate) fn try_read件数(&mut self, 一件の最小バイト数: usize) -> Result<usize, バイト列の読み書きError> {
         let 宣言件数 = usize::try_from(self.try_readu32()?).map_err(|_| バイト列の読み書きError::長さ表現不能)?;
-        let 必要なバイト数 = 宣言件数.checked_mul(1件の最小バイト数).ok_or(バイト列の読み書きError::長さ表現不能)?;
+        let 必要なバイト数 = 宣言件数.checked_mul(一件の最小バイト数).ok_or(バイト列の読み書きError::長さ表現不能)?;
         if 必要なバイト数 > self.残り.len() {
             return Err(バイト列の読み書きError::件数過大 { 宣言件数, 残りバイト数: self.残り.len() });
         }
