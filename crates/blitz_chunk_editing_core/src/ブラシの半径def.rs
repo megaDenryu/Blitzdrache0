@@ -13,7 +13,7 @@ impl M不変Data for ブラシの半径 {}
 impl MValueObject for ブラシの半径 {}
 
 impl ブラシの半径 {
-    /// 長さが正の有限値であることを確かめてブラシの半径を作る。
+    /// 長さが正の有限値であることを検査してブラシの半径を作る。
     pub fn try_new(長さ: メートル) -> Result<Self, ブラシの半径の生成Error> {
         if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
             return Err(ブラシの半径の生成Error::正の有限値でない { 長さ });

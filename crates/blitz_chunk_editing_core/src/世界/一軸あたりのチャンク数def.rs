@@ -12,7 +12,7 @@ impl M不変Data for 一軸あたりのチャンク数 {}
 impl MValueObject for 一軸あたりのチャンク数 {}
 
 impl 一軸あたりのチャンク数 {
-    /// 数が1以上であることを確かめて作る。
+    /// 数が1以上であることを検査して作る。
     pub fn try_new(数: u16) -> Result<Self, 世界の区画割りの生成Error> {
         if 数 == 0 {
             return Err(世界の区画割りの生成Error::チャンク数が0);

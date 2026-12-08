@@ -13,7 +13,7 @@ impl M不変Data for チャンクあたりの格子解像度 {}
 impl MValueObject for チャンクあたりの格子解像度 {}
 
 impl チャンクあたりの格子解像度 {
-    /// 升目の数が2の冪であることを確かめて作る。
+    /// 升目の数が2の冪であることを検査して作る。
     pub fn try_new(升目の数: u16) -> Result<Self, 世界の区画割りの生成Error> {
         if !升目の数.is_power_of_two() {
             return Err(世界の区画割りの生成Error::格子解像度が2の冪でない { 升目の数 });

@@ -10,7 +10,7 @@ impl M不変Data for 曲線を区切る数 {}
 impl MValueObject for 曲線を区切る数 {}
 
 impl 曲線を区切る数 {
-    /// 1以上であることを確かめて作る。0では区間の長さが決まらないため作らない。
+    /// 1以上であることを検査して作る。0では区間の長さが決まらないため作らない。
     pub fn new(数: u32) -> Option<Self> {
         if 数 == 0 { None } else { Some(Self(数)) }
     }

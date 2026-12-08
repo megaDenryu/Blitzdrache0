@@ -12,7 +12,7 @@ impl M不変Data for 散布除外バッファ {}
 impl MValueObject for 散布除外バッファ {}
 
 impl 散布除外バッファ {
-    /// 長さが0以上の有限値であることを確かめて作る。
+    /// 長さが0以上の有限値であることを検査して作る。
     pub fn try_new(長さ: メートル) -> Result<Self, 散布除外バッファの生成Error> {
         if !長さ.値().is_finite() || 長さ.値() < 0.0 {
             return Err(散布除外バッファの生成Error::零以上の有限値でない { 長さ });

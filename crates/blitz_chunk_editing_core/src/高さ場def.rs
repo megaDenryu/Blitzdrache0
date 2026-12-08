@@ -19,7 +19,7 @@ impl M不変Data for 高さ場 {}
 impl MValueObject for 高さ場 {}
 
 impl 高さ場 {
-    /// 高さlistが格子点の総数と同じ長さで、どの高さも有限であることを確かめて高さ場を作る。
+    /// 高さlistが格子点の総数と同じ長さで、どの高さも有限であることを検査して高さ場を作る。
     pub fn try_from高さlist(寸法: 高さ場の格子の寸法, 高さlist: Vec<メートル>) -> Result<Self, 高さ場の生成Error> {
         if 高さlist.len() != 寸法.格子点の総数() {
             return Err(高さ場の生成Error::高さの数が格子点の総数と合わない {

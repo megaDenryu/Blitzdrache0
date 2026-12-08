@@ -13,7 +13,7 @@ impl M不変Data for 一回に盛る高さ {}
 impl MValueObject for 一回に盛る高さ {}
 
 impl 一回に盛る高さ {
-    /// 高さが0以上の有限値であることを確かめて作る。
+    /// 高さが0以上の有限値であることを検査して作る。
     pub fn try_new(高さ: メートル) -> Result<Self, 一回に盛る高さの生成Error> {
         if !高さ.値().is_finite() {
             return Err(一回に盛る高さの生成Error::有限値でない { 高さ });

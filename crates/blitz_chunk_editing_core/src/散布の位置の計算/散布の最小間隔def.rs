@@ -11,7 +11,7 @@ impl M不変Data for 散布の最小間隔 {}
 impl MValueObject for 散布の最小間隔 {}
 
 impl 散布の最小間隔 {
-    /// 長さが正の有限値であることを確かめて作る。
+    /// 長さが正の有限値であることを検査して作る。
     pub fn try_new(長さ: メートル) -> Result<Self, 散布の最小間隔の生成Error> {
         if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
             return Err(散布の最小間隔の生成Error::正の有限値でない { 長さ });
