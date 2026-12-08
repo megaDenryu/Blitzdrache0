@@ -8,8 +8,8 @@ const 基底型の字面 = { string: 'string', number: 'double', boolean: 'bool'
 
 export function CSharp型定義を生成する(シート: 仕様シート, 共用体名: string): string {
     const 列挙定義一覧 = 列挙の素一覧を集める(シート).map(列挙 => {
-        const 枝一覧 = 列挙.選択肢.map(項目 => `    ${識別子にする(項目)},`)
-        return `public enum ${列挙.名前} {\n${枝一覧.join('\n')}\n}`
+        const 選択肢一覧 = 列挙.選択肢.map(項目 => `    ${識別子にする(項目)},`)
+        return `public enum ${列挙.名前} {\n${選択肢一覧.join('\n')}\n}`
     })
 
     const 値オブジェクト型一覧 = 単一値の値オブジェクト一覧(シート).map(

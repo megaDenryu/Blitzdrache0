@@ -10,10 +10,10 @@ const 導出属性 = '#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 
 export function Rust型定義を生成する(シート: 仕様シート, 共用体名: string): string {
     const 列挙定義一覧 = 列挙の素一覧を集める(シート).map(列挙 => {
-        const 枝一覧 = 列挙.選択肢.map(
+        const 選択肢一覧 = 列挙.選択肢.map(
             項目 => `    #[serde(rename = "${項目}")]\n    ${識別子にする(項目)},`,
         )
-        return `${導出属性}\npub enum ${列挙.名前} {\n${枝一覧.join('\n')}\n}`
+        return `${導出属性}\npub enum ${列挙.名前} {\n${選択肢一覧.join('\n')}\n}`
     })
 
     const 値オブジェクト型一覧 = 単一値の値オブジェクト一覧(シート).map(
@@ -21,7 +21,7 @@ export function Rust型定義を生成する(シート: 仕様シート, 共用�
             `#[derive(Debug, Clone, Serialize, Deserialize)]\npub struct ${値オブジェクト.名前}(pub ${基底型の字面[値オブジェクト.基底型]});`,
     )
 
-    const 枝一覧 = シート.バリアント一覧.map(バリアント => {
+    const 選択肢一覧 = シート.バリアント一覧.map(バリアント => {
         const フィールド一覧 = バリアント.カラム一覧.map(
             カラム => `        pub ${カラム.キー}: ${フィールド型の字面(カラムを分類する(シート, バリアント, カラム))},`,
         )
@@ -29,8 +29,8 @@ export function Rust型定義を生成する(シート: 仕様シート, 共用�
     })
 
     const 共用体enum =
-        枝一覧.length > 0
-            ? `${導出属性}\n#[serde(tag = "type")]\npub enum ${共用体名} {\n${枝一覧.join('\n')}\n}`
+        選択肢一覧.length > 0
+            ? `${導出属性}\n#[serde(tag = "type")]\npub enum ${共用体名} {\n${選択肢一覧.join('\n')}\n}`
             : ''
 
     return 節を連ねる([
