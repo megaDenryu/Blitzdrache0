@@ -27,8 +27,7 @@ impl スロットごとのコマンドバッファと描画完了フェンス {
     pub(crate) fn try_確保する(確保係: &GPU資源の確保係<'_>, キューファミリ添字: u32) -> Result<Self, レンダラーError> {
         let command_pool = 確保係.try_コマンドプールを生成する(キューファミリ添字)?;
         let device = 確保係.論理デバイス();
-        let 割り当てと同期 = try_進行中フレーム数ぶんのコマンドバッファを割り当てる(device, command_pool)
-            .and_then(|command_buffer一覧| Ok((command_buffer一覧, フレーム同期::try_new(device)?)));
+        let 割り当てと同期 = try_進行中フレーム数ぶんのコマンドバッファを割り当てる(device, command_pool).and_then(|command_buffer一覧| Ok((command_buffer一覧, フレーム同期::try_new(device)?)));
         match 割り当てと同期 {
             Ok((command_buffer一覧, フレーム同期)) => Ok(Self {
                 command_pool,

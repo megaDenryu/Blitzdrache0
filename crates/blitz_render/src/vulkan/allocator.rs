@@ -18,10 +18,10 @@ mod image;
 mod sampler;
 #[path = "allocator/ウインドウなしの環境で書き換えるホスト可視バッファdef.rs"]
 mod ウインドウなしの環境で書き換えるホスト可視バッファdef;
-#[path = "allocator/コンピュートパイプラインの生成.rs"]
-mod コンピュートパイプラインの生成;
 #[path = "allocator/コマンドプールの生成.rs"]
 mod コマンドプールの生成;
+#[path = "allocator/コンピュートパイプラインの生成.rs"]
+mod コンピュートパイプラインの生成;
 #[path = "allocator/シェーダーモジュールの生成.rs"]
 mod シェーダーモジュールの生成;
 #[path = "allocator/スロットごとのコマンドバッファと描画完了フェンスdef.rs"]
