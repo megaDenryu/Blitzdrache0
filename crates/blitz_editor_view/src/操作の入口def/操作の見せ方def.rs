@@ -14,7 +14,7 @@ pub(super) struct 操作の見せ方 {
 }
 
 impl 操作の見せ方 {
-    /// 全部の操作の宣言から、表示に使う値が初めの値の見せ方を作る。
+    /// 全部の操作の宣言から、表示に使う値が初期値の操作の見せ方を作る。
     pub(super) fn from宣言list(宣言list: エディターの操作の宣言List) -> Self {
         Self {
             宣言list,
