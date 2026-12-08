@@ -12,7 +12,7 @@ use crate::{位相つきのメッシュ, 面の番号, 面の角のUV};
 
 // メッシュの面の角の並び順の、6方向へ投影した UV の列を返す。
 pub(crate) fn calc6方向へ投影したuvlist(メッシュ: &位相つきのメッシュ) -> Vec<面の角のUV> {
-    let mut uvlist = vec![面の角のUV::未設定; メッシュ.calc面の角の数()];
+    let mut uvlist = vec![面の角のUV::未設定; メッシュ.面の角list().calc面の角の数()];
     let 島list = calc投影した島list(メッシュ);
     let Some(最大の大きさ) = 島list.iter().map(投影した島::calc大きさ).reduce(f64::max) else {
         return uvlist;
@@ -55,7 +55,7 @@ fn calc投影した島list(メッシュ: &位相つきのメッシュ) -> Vec<�
     let mut つながり = calc同じ方向で辺を共有する面のつながり(メッシュ, &方向list);
     let mut 代表ごとの島の添字map: HashMap<面の番号, usize> = HashMap::new();
     let mut 島の材料list = Vec::new();
-    for (面の角, 面, 頂点) in メッシュ.iter面の角() {
+    for (面の角, 面, 頂点) in メッシュ.面の角list().iter面の角() {
         let Some(方向) = 方向list[面.添字()] else {
             continue;
         };

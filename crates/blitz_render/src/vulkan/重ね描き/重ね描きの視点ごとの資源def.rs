@@ -28,15 +28,15 @@ impl 重ね描きの視点ごとの資源 {
         let device = 確保係.論理デバイス();
         let 深度のセット = 深度を読むセット::try_new(device, 深度のレイアウト)?;
         let 空の頂点 = vec![0u8; 重ね描きで1フレームに描ける頂点の数 * 頂点1つのバイト長];
-        match 確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&空の頂点, vk::BufferUsageFlags::VERTEX_BUFFER) {
+        match フレームスロットごとのバッファ::try_確保して書き込む(確保係, &空の頂点, vk::BufferUsageFlags::VERTEX_BUFFER) {
             Ok(頂点格納領域) => Ok(Self {
                 深度のセット,
                 頂点格納領域,
                 頂点list: 重ね描きの頂点List::容量ぶん確保して作る(重ね描きで1フレームに描ける頂点の数),
             }),
-            Err(誤り) => {
+            Err(エラー) => {
                 深度のセット.破棄する(device);
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

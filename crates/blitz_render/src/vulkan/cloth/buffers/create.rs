@@ -11,7 +11,7 @@ use ash::vk;
 
 use super::布バッファ;
 use crate::error::レンダラーError;
-use crate::vulkan::allocator::確保を巻き戻せる台帳;
+use crate::vulkan::allocator::{フレームスロットごとのバッファ, 確保を巻き戻せる台帳};
 use crate::vulkan::frame::布のシミュレーションのバッファ;
 use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::布素材def::布素材;
@@ -43,8 +43,8 @@ impl 布バッファ {
         let 曲げ拘束の引数 = 台帳.try_積む(転送係.try_データからデバイスローカルバッファを確保する(&目標拘束のバッファ::ダミーで埋める(素材.曲げ拘束.引数バイト列(), 曲げ拘束1件のダミーのバイト数), ストレージ))?;
 
         let 介入初期値 = vec![0u8; usize::try_from(params::介入上限件数).unwrap_or_else(|_| panic!("介入上限件数がusizeに収まらない")) * 32];
-        let 介入一覧 = 台帳.try_フレームスロットごとに積む(確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&介入初期値, ストレージ))?;
-        let 定数一覧 = 台帳.try_フレームスロットごとに積む(確保係.try_フレームスロットごとのホスト可視バッファを確保して書き込む(&[0u8; params::バイト長], vk::BufferUsageFlags::UNIFORM_BUFFER))?;
+        let 介入一覧 = 台帳.try_フレームスロットごとに積む(フレームスロットごとのバッファ::try_確保して書き込む(確保係, &介入初期値, ストレージ))?;
+        let 定数一覧 = 台帳.try_フレームスロットごとに積む(フレームスロットごとのバッファ::try_確保して書き込む(確保係, &[0u8; params::バイト長], vk::BufferUsageFlags::UNIFORM_BUFFER))?;
 
         Ok(Self {
             シミュレーション: 布のシミュレーションのバッファ {
