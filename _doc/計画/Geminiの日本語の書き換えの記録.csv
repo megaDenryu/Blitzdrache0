@@ -1347,3 +1347,4 @@ crates/blitz_editor_gateway/src/lib.rs,a2fc9c47c6597a6f9c0c1db7112f46db755c1bcc,
 crates/blitz_editor_gateway/src/テストツール/契約/全体置換型のダミーの道具test準備.rs,e3331b6f8f07794b842bf0b192f9a0c9cd3a4032,2026-12-08
 crates/blitz_editor_gateway/Cargo.toml,6e0b0cc00aef2c600cfa0fb66939f194741123ac,2026-12-08
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_gateway/src.md,afce367ec1caba40fc03fad90439a15125a2d06d,2026-12-08
+crates/blitz_design/src/設計解釈マーカー.rs,a8b93f7326a23028986b57ab588424794863354f,2026-12-08

@@ -101,5 +101,5 @@ pub trait MEntityIdentifier: MValueObject + Eq + Hash {}
 /// 変更可能性: 同一性とライフサイクルを持つこと(`MEntity`)と自己変更を禁じること(`M不変Data`)の合成。新しい哲学ではなく、2つの既存の概念の合成である。
 pub trait M不変Entity: MEntity + M不変Data {}
 
-/// 変更可能性: 同一性を維持したまま内部の状態を更新する設計を意図していることを示す分類の印。`M不変Entity` と排他である。強い追加の法則を持たない。
+/// 変更可能性: 同一性を維持したまま内部の状態を更新する設計を意図していることを示す分類のマーカー。`M不変Entity` と排他である。強い追加の法則を持たない。
 pub trait M可変Entity: MEntity {}
