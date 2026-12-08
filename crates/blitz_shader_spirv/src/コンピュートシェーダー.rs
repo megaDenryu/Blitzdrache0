@@ -10,7 +10,7 @@ impl コンピュートシェーダーのSPIRV {
     // 注意: バイト列がSPIR-Vの形をしていなければ、静的値の初期化でコンパイルエラーになる。
     pub(crate) const fn from埋め込みバイト列(バイト列: &'static [u8]) -> Self {
         Self {
-            バイト列: crate::spirvの形の検査::spirvの形を確かめる(バイト列),
+            バイト列: crate::spirvの形の検査::spirvの形を検査する(バイト列),
         }
     }
 

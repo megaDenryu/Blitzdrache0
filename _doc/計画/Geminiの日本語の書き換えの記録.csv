@@ -1236,3 +1236,8 @@ crates/blitz_timeline/src/タイムラインの形/トラックdef.rs,dc544a2c35
 crates/blitz_timeline/src/再生の規則/再生位置の動きdef.rs,79fa97d6ae6b37c4da84809bf028447892ac4008,2026-12-08
 crates/blitz_timeline/src/種類/種類の名前def.rs,8c0eed06ede9ccdb0695d8b33d00594dc520d5cd,2026-12-08
 crates/blitz_app_dev/src/ゲームの開発用の画面def/ゲームの計器パネル.rs,9314f0c8be416a747741b1a1f398b6a6ecbac5f4,2026-12-08
+crates/blitz_shader_spirv/src/lib.rs,91078718212d05a507ad4e70bad6dab670cd6219,2026-12-08
+crates/blitz_shader_spirv/src/spirvの形の検査.rs,e43d1cf208599f75c8196b9188e8b62d7bbfe6b0,2026-12-08
+crates/blitz_shader_spirv/src/コンピュートシェーダー.rs,924f8352f39505ed3630730bd435ef526a35c88f,2026-12-08
+crates/blitz_shader_spirv/src/画素段.rs,9bedb66209e9ea4ac337dfc025c3838b1141b90a,2026-12-08
+crates/blitz_shader_spirv/src/頂点段.rs,ba0452d11fa3f9d910841e0324c9002325e95cd7,2026-12-08
