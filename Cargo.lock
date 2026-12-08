@@ -929,6 +929,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_person"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_engine",
+ "blitz_file",
+ "blitz_math",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_person_editing_core"
+version = "0.1.0"
+dependencies = [
+ "blitz_chunk_editing_core",
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_file",
+ "blitz_form_version_json",
+ "blitz_math",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_prefab_editing_core"
 version = "0.1.0"
 dependencies = [
