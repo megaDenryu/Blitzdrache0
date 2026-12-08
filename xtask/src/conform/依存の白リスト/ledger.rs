@@ -86,6 +86,7 @@
 //! blitz_game_derive はゲームの物の型・ゲームのコンポーネント・欄の選択肢の derive を書く手続きマクロのクレートであり、syn・quote・proc-macro2 だけを知る。書く実装が名指す振る舞いのクレートと目録のクレートには依存せず、展開先がそれらに依存する(参照: README「利用ライブラリ」syn + quote + proc-macro2 の採用審査)。
 //! blitz_game_catalog_export は目録を書き出す実行ファイルであり、ゲームのクレートと目録のクレートと、引数のプロジェクトフォルダーを絶対パスにする blitz_file だけを知る。目録のクレートは自分の feature editor のときだけ持つ。
 //! blitz_game_rules の blitz_component_behavior と blitz_game_derive は見本のゲームの物の型とゲームのコンポーネントの derive のため、blitz_game_catalog は feature editor のときだけ持つ任意の依存である。blitz_engine_shared の3つは、共有DLLの依存の包含の検査がゲームのクレートの依存(任意の依存を含む)を包むことを求めるためである。
+//! blitz_person は実行時の人物の名簿であり、配布するゲームに入る。エディターの核も serde も知らない。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -98,7 +99,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 59] = [
+pub(super) const 白リスト: [(&str, &[&str]); 60] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -183,6 +184,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 59] = [
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_component_behavior", &["blitz_design"]),                                                                       // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存は設計解釈マーカーだけ
     ("blitz_game_catalog", &["blitz_design", "blitz_file", "serde", "serde_json"]),                                        // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
+    ("blitz_person", &["blitz_design", "blitz_engine", "blitz_file", "blitz_math", "thiserror"]),                          // 実行時の人物の名簿。配布するゲームに入る。エディターの核も serde も知らない
     ("blitz_game_derive", &["proc-macro2", "quote", "syn"]),                                                               // ゲームの物の型とコンポーネントと欄の選択肢の derive。字句を読む道具だけを知る
     (
         "blitz_game_rules",
