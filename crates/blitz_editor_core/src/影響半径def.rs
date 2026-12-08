@@ -14,7 +14,7 @@ impl M不変Data for 影響半径 {}
 impl MValueObject for 影響半径 {}
 
 impl 影響半径 {
-    /// 長さが正の有限値であることを確かめて影響半径を作る。
+    /// 長さが正の有限値であることを確認して影響半径を作る。
     pub fn try_new(長さ: メートル) -> Result<Self, 影響半径の生成Error> {
         if !長さ.値().is_finite() || 長さ.値() <= 0.0 {
             return Err(影響半径の生成Error::正の有限値でない { 長さ });

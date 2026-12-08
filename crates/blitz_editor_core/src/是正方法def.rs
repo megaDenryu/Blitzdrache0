@@ -12,7 +12,7 @@ impl M不変Data for 是正方法 {}
 impl MValueObject for 是正方法 {}
 
 impl 是正方法 {
-    /// 文が空でないことを確かめて是正方法として包む。
+    /// 文が空でないことを確認して是正方法として包む。
     pub fn try_new(本文: String) -> Result<Self, 是正方法の生成Error> {
         if 本文.is_empty() {
             return Err(是正方法の生成Error::本文が空);

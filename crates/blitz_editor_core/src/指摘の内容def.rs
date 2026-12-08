@@ -12,7 +12,7 @@ impl M不変Data for 指摘の内容 {}
 impl MValueObject for 指摘の内容 {}
 
 impl 指摘の内容 {
-    /// 文が空でないことを確かめて指摘の内容として包む。
+    /// 文が空でないことを確認して指摘の内容として包む。
     pub fn try_new(本文: String) -> Result<Self, 指摘の内容の生成Error> {
         if 本文.is_empty() {
             return Err(指摘の内容の生成Error::本文が空);
