@@ -14,18 +14,10 @@ pub(super) struct 画面から求めた操作を行った結果 {
 }
 
 impl 画面から求めた操作を行った結果 {
-    /// ファイルの操作Result(ファイルの操作でなければ無い)から作る。再描画は求めない。
-    pub(super) fn fromファイルの操作result(ファイルの操作result: Option<ファイルの操作Result<世界のファイルのreadError>>) -> Self {
+    /// 受け手の結果から分けた、求める再描画の要求と、ファイルの操作Result(ファイルの操作でなければ無い)から作る。
+    pub(super) fn from求める再描画とファイルの操作result(求める再描画: 再描画の要求, ファイルの操作result: Option<ファイルの操作Result<世界のファイルのreadError>>) -> Self {
         Self {
-            ファイルの操作result,
-            求める再描画: 再描画の要求::要求なし,
-        }
-    }
-
-    /// ファイルの操作でない操作の、求める再描画の要求から作る。
-    pub(super) fn from求める再描画(求める再描画: 再描画の要求) -> Self {
-        Self {
-            ファイルの操作result: None, 求める再描画
+            ファイルの操作result, 求める再描画
         }
     }
 
