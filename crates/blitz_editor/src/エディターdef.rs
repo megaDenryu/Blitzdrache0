@@ -411,7 +411,7 @@ impl<値: 入口ごとの描き終えた値> エディター<値> {
         self.再生.画面が積んだ再生中の世界への書き込みを受ける(&mut self.画面);
         // ドラッグの途中は適用しない。押されたボタンの操作は次の描画の `apply操作list` が捨てる(視点の向きのボタンと同じく、途中に効くのは Esc だけ)。
         if !self.編集.ドラッグの途中か(&self.画面) {
-            self.パネル.入力を受けるパネルの組mut(&mut self.画面).apply押された右上のボタンの操作(&mut self.表示, 今);
+            self.パネル.シーンビューmut().apply押された右上のボタンの操作(&mut self.画面, &mut self.表示, 今);
         }
         self.パネル.try_並べ方へ揃える(&self.画面, None, &Default::default(), self.編集.並べ方へ揃えるときに貸す(&mut self.表示))?;
         Ok(())
