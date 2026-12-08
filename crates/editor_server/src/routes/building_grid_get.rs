@@ -7,8 +7,8 @@ use crate::{サーバー状態def::サーバー状態, 失敗の応答::失敗�
 pub async fn 建物の格子を返す(State(状態): State<サーバー状態>, Path(識別子の文字列): Path<String>) -> Response {
     let 識別子 = match crate::resource::建物定義ID::try_new(識別子の文字列) {
         Ok(識別子) => 識別子,
-        Err(誤り) => {
-            return 失敗応答を組み立てる(axum::http::StatusCode::BAD_REQUEST, "識別子エラー", 誤り.to_string());
+        Err(エラー) => {
+            return 失敗応答を組み立てる(axum::http::StatusCode::BAD_REQUEST, "識別子エラー", エラー.to_string());
         }
     };
     let 保存係 = match 状態.try_建物の格子の保存係を借りる() {
@@ -17,6 +17,6 @@ pub async fn 建物の格子を返す(State(状態): State<サーバー状態>, 
     };
     match 保存係.try_格子を読む(&識別子) {
         Ok(格子) => Json(格子).into_response(),
-        Err(誤り) => 誤り.into_response(),
+        Err(エラー) => エラー.into_response(),
     }
 }
