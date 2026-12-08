@@ -1349,3 +1349,11 @@ crates/blitz_editor_gateway/Cargo.toml,6e0b0cc00aef2c600cfa0fb66939f194741123ac,
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_gateway/src.md,afce367ec1caba40fc03fad90439a15125a2d06d,2026-12-08
 crates/blitz_design/src/設計解釈マーカー.rs,a8b93f7326a23028986b57ab588424794863354f,2026-12-08
 crates/blitz_log/src/協定世界時の時刻def.rs,e09308cac60109522a32a4aec238049fd73c307e,2026-12-08
+crates/blitz_chunk_editing_export/src/lib.rs,2a4e45c7801a71bdbc59de7baf5387c5bdbf92bb,2026-12-08
+crates/blitz_chunk_editing_export/src/チャンクの変換error.rs,4f26473737a98954f72f8af2a99fb779e3df8af6,2026-12-08
+crates/blitz_chunk_editing_export/src/世界のファイルの書き出しコマンドdef.rs,20fd5f41d6e1b4ce01691b12c76ae2415fc235f4,2026-12-08
+crates/blitz_chunk_editing_export/src/実行時のチャンク内座標def.rs,8ff1bf22f1bd0583a9bb5d06314a011b7f1855dd,2026-12-08
+crates/blitz_chunk_editing_export/src/チャンクの変換元def/建物配置の変換.rs,ac699cb5ce1afbe0f92f7586647c5b8f8c0b080e,2026-12-08
+crates/blitz_chunk_editing_export/src/チャンクの変換元def/散布の群の変換.rs,c4484677ab5f5bbe93e8f01d0aef1ac09d25818a,2026-12-08
+crates/blitz_chunk_editing_export/src/書き出しの所要時間観測結果def.rs,d85cae30d13495e94e6da1dbcfc5fea43174c88b,2026-12-08
+crates/blitz_chunk_editing_export/src/チャンクの変換元def/格子の変換.rs,dfbe4d23c1c6d224579ef57c94178e6db0761a44,2026-12-08
