@@ -50,12 +50,12 @@ impl M不変Data for 計測の終わり方 {}
 impl MValueObject for 計測の終わり方 {}
 
 impl 計測の終わり方 {
-    /// 測ったフレームの並びから決める。時間が不正か、共有のベイクを含まないフレームが1件も無ければ、測れなかった終わり方にする。
-    pub(super) fn from測ったフレームの並び(測ったフレームの並び: impl IntoIterator<Item = 測ったフレーム>) -> Self {
-        match GPU時間の標本List::try_from測ったフレームlist(測ったフレームの並び) {
+    /// 測ったフレームの列から決める。時間が不正か、共有のベイクを含まないフレームが1件も無ければ、測れなかった終わり方にする。
+    pub(super) fn from測ったフレームlist(測ったフレームlist: impl IntoIterator<Item = 測ったフレーム>) -> Self {
+        match GPU時間の標本List::try_from測ったフレームlist(測ったフレームlist) {
             Err(エラー) => Self::測れなかった(計測Error::標本の時間が不正(エラー)),
-            Ok(標本の並び) => {
-                let 集計 = 標本の並び.into場面ごとの集計();
+            Ok(標本list) => {
+                let 集計 = 標本list.into場面ごとの集計();
                 if 集計.ベイクを含まないフレームがあるか() {
                     Self::測れた(集計)
                 } else {
