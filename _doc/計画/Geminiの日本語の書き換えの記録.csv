@@ -1269,3 +1269,5 @@ crates/blitz_render/src/vulkan/編集する画像/区画の書き込み元def.rs
 crates/blitz_render/src/vulkan/重ね描き/重ね描きの視点ごとの資源def.rs,16ead500582301e3926ef64f27a6ed170235c15e,2026-12-08
 crates/blitz_engine_shared/src/lib.rs,00182547ebc728085f8c8526ae61721fbeb3e549,2026-12-08
 crates/blitz_editor_draw_bundle/src/描画束の番号の割り当て.rs,4e2c1c680b60eaf643fcd234d378170d4e529571,2026-12-08
+crates/blitz_game_dll_loader/src/ビルドの照合error.rs,e76a73c9be141f6dfe60720db856428e33b39e76,2026-12-08
+crates/blitz_game_dll_loader/src/読み込んだゲームのdll.rs,948152db41fb27791fe3072a1615f7b42fb7c257,2026-12-08
