@@ -9,7 +9,7 @@ use crate::自動露出::{try_calc次の適応状態, 露出の適応速度, 露
 
 pub(crate) const 刻み幅: f32 = 0.1;
 
-pub(crate) fn 段(値: f32) -> 露出補正段 {
+pub(crate) fn 補正段(値: f32) -> 露出補正段 {
     露出補正段::try_new(値).unwrap()
 }
 

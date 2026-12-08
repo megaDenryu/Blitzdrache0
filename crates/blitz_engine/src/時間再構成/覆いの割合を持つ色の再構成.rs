@@ -2,7 +2,7 @@
 //!
 //! 色の側は`try_一画素を再構成する`と同じ順(採否 → 近傍の範囲で収める → 輝度で重み付けて混ぜる)で求め、同じ値を返す。覆いの割合は、色と同じ採否に従い、近傍の覆いの割合の範囲で収め、色と同じ重みで混ぜる。
 //! 同じ重みで混ぜるのは、色が覆いの割合を掛けた値であり、混ぜた色を混ぜた覆いの割合で割り戻した値が、混ぜる前の2つの色を覆いの割合で割り戻した値の間に入るためである。
-//! 注意: slangの写しは`shaders/temporal_reconstruction_blend.slang`の`temporalReconstructCoverage`である。順と演算はこの関数と一致させる。
+//! 注意: slangのコピーは`shaders/temporal_reconstruction_blend.slang`の`temporalReconstructCoverage`である。順と演算はこの関数と一致させる。
 
 use super::error::時間再構成の計算Error;
 use super::今のフレームの寄与率def::今のフレームの寄与率;

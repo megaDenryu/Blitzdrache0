@@ -13,8 +13,8 @@ pub(crate) fn 壊れた生成物の世界を作る(名前: &str, 座標一覧: &
     for (x, z) in 座標一覧 {
         let 名称 = calc名称(名前, *x, *z);
         let パス = 一時ディレクトリ.テストの生成物(&format!("{名称}_broken"));
-        if let Err(誤り) = パス.try_一時ファイル経由で書き込む(b"broken") {
-            panic!("テスト用の壊れた生成物を書けなかった: {誤り}");
+        if let Err(エラー) = パス.try_一時ファイル経由で書き込む(b"broken") {
+            panic!("テスト用の壊れた生成物を書けなかった: {エラー}");
         }
         let Ok(id) = アセットID::try_new(&名称) else {
             panic!("テスト用アセットIDを作れなかった");

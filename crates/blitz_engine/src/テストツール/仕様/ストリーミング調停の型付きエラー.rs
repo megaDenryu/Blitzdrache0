@@ -33,13 +33,13 @@ fn 一フレーム進める手続きは読んだチャンクのファイルが�
     let (パス一覧, カタログ, 目録) = 壊れた生成物の世界を作る("coordinator_broken", &[(0, 0)]);
     let mut 調停 = 起動する(目録, 上限(), 0);
     let 期限 = Instant::now() + Duration::from_secs(5);
-    let 誤り = loop {
+    let エラー = loop {
         match 調停.try_一フレーム進める(位置(50.0), &カタログ) {
             Ok(_) => assert!(Instant::now() < 期限, "壊れた生成物の読み込みの失敗が期限内に届かなかった"),
-            Err(誤り) => break 誤り,
+            Err(エラー) => break エラー,
         }
     };
-    assert!(matches!(誤り, ストリーミング調停Error::シーン読込失敗(_)));
+    assert!(matches!(エラー, ストリーミング調停Error::シーン読込失敗(_)));
     後始末する(&パス一覧);
 }
 
