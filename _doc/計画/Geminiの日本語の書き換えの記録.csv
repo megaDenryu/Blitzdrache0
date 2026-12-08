@@ -1371,3 +1371,8 @@ crates/blitz_editor_ui_catalog/src/見本の行/マスの鍵def.rs,6b45bdc831a72
 crates/blitz_prefab_editing_core/src/コンポーネントの形/コンポーネントkind.rs,7cf9bb988db49fa6d0b2ed9f4536d35d40349157,2026-12-08
 crates/blitz_prefab_editing_core/src/コンポーネントの形/コンポーネントlist.rs,cc7cc77d09b85f89cd8a3e3d5f9a8b081f457bd0,2026-12-08
 crates/blitz_form_version_json/src/parseバイト列.rs,66d2bfd4b2de0fff2d5bb76fb579e0a98dce5a8a,2026-12-08
+crates/blitz_game_catalog/src/lib.rs,97d0386814e6de66ef3ee8e8b587bee2842eee80,2026-12-08
+crates/blitz_game_catalog/src/欄の値の形/有限の実数def.rs,f9305306a23cdf611ef68698d20a2292e16d15dc,2026-12-08
+crates/blitz_game_catalog/src/名前と識別子/欄の名前def.rs,fee69c92aa1776052b8331d0d1ed66a2e71c9e04,2026-12-08
+crates/blitz_game_catalog/src/目録に載せる型の宣言の形/目録に書く欄の型def.rs,45fb9d9c76657609e2464d82eb765250f60ef19e,2026-12-08
+crates/blitz_game_catalog/src/名前と識別子/空でない文字列def.rs,744810532006638f867cf1064c3b8c11f6d9a294,2026-12-08
