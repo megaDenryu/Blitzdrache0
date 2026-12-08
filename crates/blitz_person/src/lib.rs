@@ -1,0 +1,54 @@
+//! 置いた人物の名簿(ベイクした1つの世界に置く人物の並び)の、ゲームの側が読む実行時の形。
+//! 人物定義の核(エディターの側)を知らず、ベイクが書いたバイト列とカタログの安定IDだけを通して名簿を受け取る。
+//! 参照: `_doc/設計/人物定義の形式とベイクの実装の設計.md`「実行時の形の型(任務2との境目の契約)」
+
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
+
+#[path = "チャンクの北西の角から測った単精度の位置def.rs"]
+mod チャンクの北西の角から測った単精度の位置def;
+#[path = "チャンクの北西の角から測った単精度の位置の生成error.rs"]
+mod チャンクの北西の角から測った単精度の位置の生成error;
+#[path = "人物の名前def.rs"]
+mod 人物の名前def;
+#[path = "人物の名前の生成error.rs"]
+mod 人物の名前の生成error;
+#[path = "人物の識別子def.rs"]
+mod 人物の識別子def;
+#[path = "人物の識別子の生成error.rs"]
+mod 人物の識別子の生成error;
+#[path = "人物を置いた位置def.rs"]
+mod 人物を置いた位置def;
+#[path = "名簿の内容の書込先def.rs"]
+mod 名簿の内容の書込先def;
+#[path = "名簿の内容の読取位置def.rs"]
+mod 名簿の内容の読取位置def;
+#[path = "置いた人物def.rs"]
+mod 置いた人物def;
+#[path = "置いた人物の名簿def.rs"]
+mod 置いた人物の名簿def;
+#[path = "置いた人物の名簿のread_error.rs"]
+mod 置いた人物の名簿のread_error;
+#[path = "置いた人物の名簿のカタログでの安定id.rs"]
+mod 置いた人物の名簿のカタログでの安定id;
+#[path = "置いた人物の名簿の実行時のバイト列.rs"]
+mod 置いた人物の名簿の実行時のバイト列;
+#[path = "置いた人物の名簿の生成error.rs"]
+mod 置いた人物の名簿の生成error;
+
+pub use チャンクの北西の角から測った単精度の位置def::チャンクの北西の角から測った単精度の位置;
+pub use チャンクの北西の角から測った単精度の位置の生成error::チャンクの北西の角から測った単精度の位置の生成Error;
+pub use 人物の名前def::人物の名前;
+pub use 人物の名前の生成error::人物の名前の生成Error;
+pub use 人物の識別子def::人物の識別子;
+pub use 人物の識別子の生成error::人物の識別子の生成Error;
+pub use 人物を置いた位置def::人物を置いた位置;
+pub use 置いた人物def::置いた人物;
+pub use 置いた人物の名簿def::置いた人物の名簿;
+pub use 置いた人物の名簿のread_error::置いた人物の名簿のreadError;
+pub use 置いた人物の名簿のカタログでの安定id::置いた人物の名簿の安定IDの文字列;
+pub use 置いた人物の名簿の生成error::置いた人物の名簿の生成Error;
