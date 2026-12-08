@@ -9,6 +9,7 @@ use blitz_editor_view::ファイルの操作Result;
 use super::パネルの層::パネルの層で行った操作Result;
 use super::世界のファイルの編集def::世界のファイルの編集が受けた操作Result;
 use super::宛先のファイルの持ち主def::宛先のファイルで行った操作Result;
+use super::画面から求めた操作を行った結果def::画面から求めた操作を行った結果;
 use super::画面だけで行った操作の結果def::画面だけで行った操作Result;
 use super::道具の層::道具の操作Result;
 use super::部品が求める後始末def::部品が求める後始末;
@@ -17,9 +18,9 @@ use super::部品が求める後始末list::部品が求める後始末List;
 /// 受け手が行った操作の振り分けとは、画面から求めた操作の受け手が行った結果を、エディターが続けて行う後始末Listと、求める再描画の要求と、ファイルの操作Result(世界のファイルのファイルの操作でなければ無い)に分けたもののことである。層4のファイルの操作Result(`ファイルの操作Result`)が複製できず、struct であるため、設計解釈マーカーを付けない。
 #[derive(Debug)]
 pub(super) struct 受け手が行った操作の振り分け {
-    pub(super) 後始末list: 部品が求める後始末List,
-    pub(super) 求める再描画: 再描画の要求,
-    pub(super) ファイルの操作result: Option<ファイルの操作Result<世界のファイルのreadError>>,
+    後始末list: 部品が求める後始末List,
+    求める再描画: 再描画の要求,
+    ファイルの操作result: Option<ファイルの操作Result<世界のファイルのreadError>>,
 }
 
 impl 受け手が行った操作の振り分け {
@@ -68,6 +69,11 @@ impl 受け手が行った操作の振り分け {
     /// 再生の層が再生の操作を行って返した後始末Listから作る。再描画は求めない。
     pub(super) fn from再生の層の後始末list(後始末list: 部品が求める後始末List) -> Self {
         Self::from後始末listと求める再描画(後始末list, 再描画の要求::要求なし)
+    }
+
+    /// 振り分けを使い切り、エディターが続けて行う後始末Listと、後始末の後に呼び出し側へ返す結果(求める再描画とファイルの操作Result)の2つに分ける。後始末Listを先に行い、その後で結果を返す。
+    pub(super) fn into後始末listと画面から求めた操作を行った結果(self) -> (部品が求める後始末List, 画面から求めた操作を行った結果) {
+        (self.後始末list, 画面から求めた操作を行った結果::from求める再描画とファイルの操作result(self.求める再描画, self.ファイルの操作result))
     }
 
     // ファイルの操作Resultが無い振り分け。世界のファイルのファイルの操作でない結果を分けるときだけ使う。
