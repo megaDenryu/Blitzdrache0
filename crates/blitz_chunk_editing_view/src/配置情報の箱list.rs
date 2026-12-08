@@ -42,9 +42,7 @@ impl<識別子: PartialEq + Clone, 箱: 配置情報の箱> 配置情報の箱Li
     {
         let list: Vec<_> = 並び.into_iter().map(|物| 表示している配置情報::from配置情報(&物)).collect();
         let 映す範囲の外の選んでいる物 = 映す範囲の外の選んでいる物.filter(|外| list.iter().all(|表示| &表示.識別子 != 外.識別子())).map(|外| 表示している配置情報::from配置情報(&外));
-        Self {
-            list, 映す範囲の外の選んでいる物
-        }
+        Self { list, 映す範囲の外の選んでいる物 }
     }
 
     /// Listの件数。映す範囲の外の選んでいる物は数えない。
