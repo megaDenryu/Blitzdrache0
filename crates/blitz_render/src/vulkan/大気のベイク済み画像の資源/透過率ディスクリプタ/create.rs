@@ -19,18 +19,18 @@ impl 透過率ディスクリプタ {
         let layout = try_レイアウトを作る(device)?;
         let pool = match try_プールを作る(device) {
             Ok(pool) => pool,
-            Err(誤り) => {
+            Err(エラー) => {
                 layout.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(set一覧) => set一覧,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 layout.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         for 添字 in フレームスロット添字::全スロット() {

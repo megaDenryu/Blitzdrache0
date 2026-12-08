@@ -50,7 +50,7 @@ impl 画像の寸法 {
     }
 
     /// 行優先で数えた画素の位置。
-    /// 前提: 呼び出し元は`含むか`で範囲を確かめている。
+    /// 前提: 呼び出し元は`含むか`で範囲を確認している。
     pub fn 通し番号(self, 横: u32, 縦: u32) -> usize {
         let 幅 = usize::try_from(self.幅).unwrap_or_else(|_| panic!("画像の幅{}がusizeに収まらない", self.幅));
         let 横 = usize::try_from(横).unwrap_or_else(|_| panic!("横位置{横}がusizeに収まらない"));

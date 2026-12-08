@@ -36,10 +36,10 @@ impl 仕上げのセット {
         let pool = unsafe { device.create_descriptor_pool(&プール情報, None)? };
         let セット一覧 = match レイアウト.try_プールからセットを割り当てる(device, pool, 1) {
             Ok(一覧) => 一覧,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: プールはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let Some(セット) = セット一覧.into_iter().next() else {

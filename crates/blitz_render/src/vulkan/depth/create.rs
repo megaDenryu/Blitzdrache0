@@ -13,19 +13,19 @@ impl 深度バッファ {
         let 画像 = try_深度画像を作る(確保係, 寸法)?;
         let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
             Ok(memory) => memory,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let 画像ビュー = match try_画像ビューを作る(確保係, 画像) {
             Ok(view) => view,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 device.メモリを解放する(memory);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         Ok(Self { 画像, 画像ビュー, memory })

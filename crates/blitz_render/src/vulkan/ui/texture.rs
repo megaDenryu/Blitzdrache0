@@ -26,16 +26,16 @@ impl UIテクスチャ {
         let device = 確保係.論理デバイス();
         let (image, memory) = image::try_uiテクスチャの画像を生成する(確保係, 素材.幅(), 素材.高さ())?;
 
-        if let Err(誤り) = upload::try_ホストの画素列を画像へ転送する(転送係, image, 素材.幅(), 素材.高さ(), 素材.rgba8()) {
+        if let Err(エラー) = upload::try_ホストの画素列を画像へ転送する(転送係, image, 素材.幅(), 素材.高さ(), 素材.rgba8()) {
             画像を破棄する(device, image, memory);
-            return Err(誤り);
+            return Err(エラー);
         }
 
         let image_view = match view::try_画像ビューを作る(確保係, image) {
             Ok(view) => view,
-            Err(誤り) => {
+            Err(エラー) => {
                 画像を破棄する(device, image, memory);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
 

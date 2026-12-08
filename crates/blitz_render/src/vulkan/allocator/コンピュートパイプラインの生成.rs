@@ -41,7 +41,7 @@ impl GPU資源の確保係<'_> {
                 };
                 Ok(handle)
             }
-            Err((_, 誤り)) => Err(誤り.into()),
+            Err((_, エラー)) => Err(エラー.into()),
         }
     }
 }

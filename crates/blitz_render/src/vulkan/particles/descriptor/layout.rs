@@ -10,7 +10,7 @@ use ash::vk;
 use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言した束縛List, 束縛番号};
 
-/// 束縛の並び。ビュー定数と粒子ストレージバッファの順である。番号が連番でないのは、粒子のバッファを
+/// 束縛の列。ビュー定数と粒子ストレージバッファの順である。番号が連番でないのは、粒子のバッファを
 /// scene系が使わない番号3へ置いているからである。
 pub(super) const 束縛の宣言: 宣言した束縛List<2> = 宣言した束縛List::new([
     (束縛番号::new(0), vk::DescriptorType::UNIFORM_BUFFER, vk::ShaderStageFlags::VERTEX),

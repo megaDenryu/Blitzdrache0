@@ -20,20 +20,20 @@ pub(super) struct 派生表現ディスクリプタ {
 }
 
 impl 派生表現ディスクリプタ {
-    /// 書き込み先の一覧を受け取り、その並びのままセットを割り当てる。返るセットの並びは書き込み先の並びと一致する。
+    /// 書き込み先の一覧を受け取り、その列のままセットを割り当てる。返るセットの列は書き込み先の列と一致する。
     pub(super) fn try_new(device: &ash::Device, 遠方環境の配列ビュー: vk::ImageView, 書き込み先一覧: &[vk::ImageView]) -> Result<Self, レンダラーError> {
         let セット数 = u32::try_from(書き込み先一覧.len()).unwrap_or_else(|_| panic!("派生表現の書き込み先の数がu32に収まらない"));
         let layout = binding::try_レイアウトを作る(device)?;
         let pool = match binding::try_プールを作る(device, セット数) {
             Ok(pool) => pool,
-            Err(誤り) => return Err(レイアウトを片付けて返す(device, &layout, 誤り)),
+            Err(エラー) => return Err(レイアウトを片付けて返す(device, &layout, エラー)),
         };
         let set一覧 = match layout.try_プールからセットを割り当てる(device, pool, 書き込み先一覧.len()) {
             Ok(set一覧) => set一覧,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                return Err(レイアウトを片付けて返す(device, &layout, 誤り));
+                return Err(レイアウトを片付けて返す(device, &layout, エラー));
             }
         };
         for (set, 書き込み先) in set一覧.iter().zip(書き込み先一覧) {
@@ -61,7 +61,7 @@ impl 派生表現ディスクリプタ {
     }
 }
 
-fn レイアウトを片付けて返す(device: &ash::Device, layout: &宣言から作ったセットレイアウト<2>, 誤り: レンダラーError) -> レンダラーError {
+fn レイアウトを片付けて返す(device: &ash::Device, layout: &宣言から作ったセットレイアウト<2>, エラー: レンダラーError) -> レンダラーError {
     layout.破棄する(device);
-    誤り
+    エラー
 }

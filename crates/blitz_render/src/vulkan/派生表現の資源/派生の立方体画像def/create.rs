@@ -15,10 +15,10 @@ impl 派生の立方体画像 {
         let 画像 = try_画像を作る(確保係, 最詳細段の一辺, 段数)?;
         let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
             Ok(memory) => memory,
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         match try_全ビューを作る(確保係, 画像, 段数) {
@@ -30,11 +30,11 @@ impl 派生の立方体画像 {
                 段数,
                 memory,
             }),
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 device.メモリを解放する(memory);
-                Err(誤り)
+                Err(エラー)
             }
         }
     }
@@ -47,19 +47,19 @@ fn try_全ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::
     for 段 in 0..段数 {
         match try_段の配列ビューを作る(確保係, 画像, 段) {
             Ok(ビュー) => 段ごと.push(ビュー),
-            Err(誤り) => return Err(ビュー一覧を片付けて返す(確保係.論理デバイス(), &段ごと, 誤り)),
+            Err(エラー) => return Err(ビュー一覧を片付けて返す(確保係.論理デバイス(), &段ごと, エラー)),
         }
     }
     match try_立方体ビューを作る(確保係, 画像, 段数) {
         Ok(立方体ビュー) => Ok((段ごと, 立方体ビュー)),
-        Err(誤り) => Err(ビュー一覧を片付けて返す(確保係.論理デバイス(), &段ごと, 誤り)),
+        Err(エラー) => Err(ビュー一覧を片付けて返す(確保係.論理デバイス(), &段ごと, エラー)),
     }
 }
 
-fn ビュー一覧を片付けて返す(device: &ash::Device, 一覧: &[vk::ImageView], 誤り: レンダラーError) -> レンダラーError {
+fn ビュー一覧を片付けて返す(device: &ash::Device, 一覧: &[vk::ImageView], エラー: レンダラーError) -> レンダラーError {
     for ビュー in 一覧 {
         // 安全性: ビューはこのスコープの唯一の所有者で、以降使用しない。
         unsafe { device.destroy_image_view(*ビュー, None) };
     }
-    誤り
+    エラー
 }

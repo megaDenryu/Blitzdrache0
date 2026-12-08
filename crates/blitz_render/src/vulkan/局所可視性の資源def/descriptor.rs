@@ -2,7 +2,7 @@
 //!
 //! 遮蔽の標本化とぼかしで1つのセットを共有するのは、どちらがどれを触るかを宣言するのがレンダーグラフのパス宣言だからである。
 //! セットを2つへ分けると同じ事実が2箇所に住み、片方だけを直した食い違いが同期の欠陥として絵にだけ現れる。
-//! 束縛の並びは深度画像・生の可視度・ぼかし後の可視度であり、各シェーダーは自分が使う番号だけを宣言する。
+//! 束縛の列は深度画像・生の可視度・ぼかし後の可視度であり、各シェーダーは自分が使う番号だけを宣言する。
 
 use ash::vk;
 
@@ -12,7 +12,7 @@ use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, �
 const 記憶画像: vk::DescriptorType = vk::DescriptorType::STORAGE_IMAGE;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 
-/// 束縛の並び。深度画像・生の可視度・ぼかし後の可視度の順である。
+/// 束縛の列。深度画像・生の可視度・ぼかし後の可視度の順である。
 pub(super) const 束縛の宣言: 宣言した束縛List<3> = 宣言した束縛List::new([(束縛番号::new(0), vk::DescriptorType::SAMPLED_IMAGE, 計算段), (束縛番号::new(1), 記憶画像, 計算段), (束縛番号::new(2), 記憶画像, 計算段)]);
 
 pub(crate) struct 局所可視性のディスクリプタ {
@@ -26,9 +26,9 @@ impl 局所可視性のディスクリプタ {
         let レイアウト = try_局所可視性のセットレイアウトを作る(device)?;
         match try_プールから割り当てる(device, &レイアウト) {
             Ok((pool, セット)) => Ok(Self { レイアウト, pool, セット }),
-            Err(誤り) => {
+            Err(エラー) => {
                 レイアウト.破棄する(device);
-                Err(誤り)
+                Err(エラー)
             }
         }
     }
@@ -59,10 +59,10 @@ fn try_プールから割り当てる(device: &ash::Device, レイアウト: &�
             Some(セット) => Ok((pool, セット)),
             None => panic!("要求した1つのセットが返らなかった"),
         },
-        Err(誤り) => {
+        Err(エラー) => {
             // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
             unsafe { device.destroy_descriptor_pool(pool, None) };
-            Err(誤り)
+            Err(エラー)
         }
     }
 }

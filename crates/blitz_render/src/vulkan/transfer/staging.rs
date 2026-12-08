@@ -48,17 +48,17 @@ impl<'借用> ステージング経由の転送係<'借用> {
         let バイト数 = u64::try_from(データ.len()).unwrap_or_else(|_| panic!("転送データ長がu64に収まらない"));
         let 転送先 = match self.確保係.try_デバイスローカルバッファを確保する(バイト数, 用途 | vk::BufferUsageFlags::TRANSFER_DST) {
             Ok(転送先) => 転送先,
-            Err(誤り) => {
+            Err(エラー) => {
                 ステージング.破棄する(self.論理デバイス());
-                return Err(誤り);
+                return Err(エラー);
             }
         };
 
         let コピー結果 = self.try_バッファ間をコピーする(ステージング.バッファのハンドル(), 転送先.バッファのハンドル(), バイト数);
         ステージング.破棄する(self.論理デバイス());
-        if let Err(誤り) = コピー結果 {
+        if let Err(エラー) = コピー結果 {
             転送先.破棄する(self.論理デバイス());
-            return Err(誤り);
+            return Err(エラー);
         }
         Ok(転送先)
     }

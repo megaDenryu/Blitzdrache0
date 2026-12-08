@@ -17,9 +17,9 @@ pub(super) fn try_生成する(確保係: &GPU資源の確保係<'_>, 寸法: vk
     let hdr = HDRターゲット::try_new(確保係, 寸法)?;
     match 光のにじみピラミッド::try_new(確保係, 寸法) {
         Ok(ピラミッド) => Ok((hdr, ピラミッド)),
-        Err(誤り) => {
+        Err(エラー) => {
             hdr.破棄する(device);
-            Err(誤り)
+            Err(エラー)
         }
     }
 }

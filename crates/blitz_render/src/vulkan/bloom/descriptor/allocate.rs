@@ -24,10 +24,10 @@ impl 光のにじみセット群 {
 
         match try_段ごとのセットを取り出す(device, pool, 単一読みレイアウト, 二読みレイアウト, 拡大段数) {
             Ok(群) => Ok(群),
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

@@ -11,16 +11,16 @@ use crate::vulkan::descriptor::{alloc, シーンセットレイアウト};
 use crate::vulkan::sync::{フレームスロット添字, 進行中フレーム数};
 
 impl 描画対象ディスクリプタプール {
-    /// `ジオメトリ参照一覧`の並びが束の中での描画対象添字である。
+    /// `ジオメトリ参照一覧`の列が束の中での描画対象添字である。
     pub(crate) fn try_new(device: &ash::Device, レイアウト: &シーンセットレイアウト, ジオメトリ参照一覧: &[ジオメトリセット参照]) -> Result<Self, レンダラーError> {
         let 描画対象数 = ジオメトリ参照一覧.len();
         let pool = try_プールを生成する(device, セット数を数える(描画対象数))?;
         match try_ジオメトリのセットを割り当てて書き込む(device, pool, レイアウト, ジオメトリ参照一覧) {
             Ok(ジオメトリset一覧) => Ok(Self::束ねる(pool, ジオメトリset一覧, 描画対象数)),
-            Err(誤り) => {
+            Err(エラー) => {
                 // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
-                Err(誤り)
+                Err(エラー)
             }
         }
     }

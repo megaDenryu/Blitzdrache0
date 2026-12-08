@@ -27,7 +27,7 @@ pub struct XPBD計測の刻みの定数 {
     pub 刻み幅の2乗の逆数: f32,
 }
 
-/// 計測の条件。刻みの定数の並びの長さが刻み数である。
+/// 計測の条件。刻みの定数の列の長さが刻み数である。
 #[derive(Debug, Clone)]
 pub struct XPBD計測の条件 {
     pub 方式: XPBD並列方式,

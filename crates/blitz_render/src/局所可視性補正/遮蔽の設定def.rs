@@ -42,11 +42,11 @@ impl Default for 遮蔽の設定 {
     /// 画面に対して75度まで傾いた面を同じ面と認める広さにあたる。
     fn default() -> Self {
         Self::new(
-            遮蔽半径::try_new(メートル::new(0.5)).unwrap_or_else(|誤り| panic!("既定の遮蔽半径が作れない: {誤り}")),
-            遮蔽の深度バイアス::try_new(2.0).unwrap_or_else(|誤り| panic!("既定の深度バイアスが作れない: {誤り}")),
-            遮蔽の距離減衰::try_new(1.0, 2.0).unwrap_or_else(|誤り| panic!("既定の距離減衰が作れない: {誤り}")),
-            遮蔽の標本数::try_new(16).unwrap_or_else(|誤り| panic!("既定の標本数が作れない: {誤り}")),
-            同一面の許容倍率::try_new(4.0).unwrap_or_else(|誤り| panic!("既定の同一面の許容が作れない: {誤り}")),
+            遮蔽半径::try_new(メートル::new(0.5)).unwrap_or_else(|エラー| panic!("既定の遮蔽半径が作れない: {エラー}")),
+            遮蔽の深度バイアス::try_new(2.0).unwrap_or_else(|エラー| panic!("既定の深度バイアスが作れない: {エラー}")),
+            遮蔽の距離減衰::try_new(1.0, 2.0).unwrap_or_else(|エラー| panic!("既定の距離減衰が作れない: {エラー}")),
+            遮蔽の標本数::try_new(16).unwrap_or_else(|エラー| panic!("既定の標本数が作れない: {エラー}")),
+            同一面の許容倍率::try_new(4.0).unwrap_or_else(|エラー| panic!("既定の同一面の許容が作れない: {エラー}")),
         )
     }
 }

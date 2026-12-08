@@ -32,17 +32,17 @@ impl 光のにじみピラミッド {
             let 寸法 = ピラミッド.寸法一覧[添字];
             match HDRターゲット::try_new(確保係, 寸法) {
                 Ok(画像) => ピラミッド.縮小一覧.push(画像),
-                Err(誤り) => {
+                Err(エラー) => {
                     ピラミッド.破棄する(device);
-                    return Err(誤り);
+                    return Err(エラー);
                 }
             }
             if 添字 + 1 < ピラミッド.寸法一覧.len() {
                 match HDRターゲット::try_new(確保係, 寸法) {
                     Ok(画像) => ピラミッド.拡大一覧.push(画像),
-                    Err(誤り) => {
+                    Err(エラー) => {
                         ピラミッド.破棄する(device);
-                        return Err(誤り);
+                        return Err(エラー);
                     }
                 }
             }

@@ -1,7 +1,7 @@
 //! 方向光レコードをバイト列へ組み立てる工程。受け取るのはレコード内容、返すのは
-//! shaders/lighting_query.slangのDirectionalLightRecordと同じ並びのバイト列である。
+//! shaders/lighting_query.slangのDirectionalLightRecordと同じ順のバイト列である。
 //!
-//! 注意: 並びはシェーダー側の宣言順と完全に一致させること。ここを崩すと値化けとして現れる。
+//! 注意: 列はシェーダー側の宣言順と完全に一致させること。ここを崩すと値化けとして現れる。
 
 use super::方向光レコード内容def::方向光レコード内容;
 use crate::vulkan::uniform::バイト列の書き込み::{uvec4を書き込む, vec4を書き込む, ベクトル3をvec4化};

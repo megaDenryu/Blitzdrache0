@@ -23,17 +23,17 @@ impl スキニングの資源 {
         let バッファ = buffers::スキニングバッファ::try_new(転送係, 頂点一覧, 素材)?;
         let ディスクリプタ = match descriptor::スキニングディスクリプタ::try_new(device, &バッファ) {
             Ok(ディスクリプタ) => ディスクリプタ,
-            Err(誤り) => {
+            Err(エラー) => {
                 バッファ.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         let パイプライン = match pipeline::スキニングパイプライン::try_new(確保係, ディスクリプタ.レイアウトのハンドル(), シェーダー.コード()) {
             Ok(パイプライン) => パイプライン,
-            Err(誤り) => {
+            Err(エラー) => {
                 ディスクリプタ.破棄する(device);
                 バッファ.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         Ok(Self {

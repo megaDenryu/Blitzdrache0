@@ -30,7 +30,7 @@ impl 反射率積分表の解像度 {
 
 impl Default for 反射率積分表の解像度 {
     fn default() -> Self {
-        Self::try_new(256, 256).unwrap_or_else(|誤り| panic!("反射率積分表の既定の解像度が値域を外れた: {誤り}"))
+        Self::try_new(256, 256).unwrap_or_else(|エラー| panic!("反射率積分表の既定の解像度が値域を外れた: {エラー}"))
     }
 }
 

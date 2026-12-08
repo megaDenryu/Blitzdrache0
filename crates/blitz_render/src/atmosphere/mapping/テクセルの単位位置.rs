@@ -6,7 +6,7 @@
 //!
 //! 注意: 2つの関数は互いの逆であり、往復が恒等であることを`テストツール`の回帰テストが検査する。
 //! 注意: この写像は`shaders/atmosphere_skyview_mapping.slang`の`endToEndUnitPosition`と`texelCenterUvFromUnit`の
-//! 写しを持つ。ここが正本である。
+//! コピーを持つ。ここが正本である。
 
 use crate::atmosphere::narrowing;
 

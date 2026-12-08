@@ -22,7 +22,7 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 宣言した束縛List, 束縛番号};
 use 補間ごとのサンプラーdef::補間ごとのサンプラー;
 
-/// 束縛の並び。UIテクスチャ1枚を読むcombined image samplerが1本だけである。
+/// 束縛の列。UIテクスチャ1枚を読むcombined image samplerが1本だけである。
 pub(super) const 束縛の宣言: 宣言した束縛List<1> = 宣言した束縛List::new([(束縛番号::new(0), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, vk::ShaderStageFlags::FRAGMENT)]);
 
 /// 同時に保持できるUIテクスチャ数の上限。
@@ -40,17 +40,17 @@ impl UIテクスチャのディスクリプタ資源 {
         let サンプラー = 補間ごとのサンプラー::try_確保する(確保係)?;
         let layout = match 束縛の宣言.try_セットレイアウトを確保する(device) {
             Ok(layout) => layout,
-            Err(誤り) => {
+            Err(エラー) => {
                 サンプラー.破棄する(device);
-                return Err(誤り);
+                return Err(エラー);
             }
         };
         match try_uiテクスチャのディスクリプタプールを作る(device) {
             Ok(pool) => Ok(Self { layout, pool, サンプラー }),
-            Err(誤り) => {
+            Err(エラー) => {
                 layout.破棄する(device);
                 サンプラー.破棄する(device);
-                Err(誤り)
+                Err(エラー)
             }
         }
     }
