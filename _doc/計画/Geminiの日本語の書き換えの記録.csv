@@ -1729,3 +1729,14 @@ crates/blitz_editor_core/src/欄の選択肢def.rs,0ba2a4a17e54051959693b3eb5984
 crates/blitz_editor_core/src/欄の番号def.rs,682b36881f8daa04a2482e439bfe85642a339f24,2026-12-08
 crates/blitz_editor_core/src/開いているファイルlist.rs,6baec912018793c15ca419aed27f99da249adeea,2026-12-08
 crates/blitz_editor_core/src/編集できるファイルdef.rs,326dcf88bed85d3128a85b7ad576213469cbcf74,2026-12-08
+crates/blitz_spec_editing_core/src/lib.rs,5bace405460af1dddd878b95c8af3152deab86c7,2026-12-08
+crates/blitz_spec_editing_core/src/仕様カラムdef.rs,382534ecbb2fd6564f446e9df910c7f3d6a0d9f6,2026-12-08
+crates/blitz_spec_editing_core/src/仕様シートdef.rs,24f42db2264948a6791a4724f0dce2bf46d7ba03,2026-12-08
+crates/blitz_spec_editing_core/src/仕様データdef.rs,695c051affa7bfe1453bef1621414220b057617f,2026-12-08
+crates/blitz_spec_editing_core/src/仕様データの置き換えのコマンドdef.rs,43054b32e238049e6e88ab4d2b85d42d02ea38be,2026-12-08
+crates/blitz_spec_editing_core/src/仕様バリアントdef.rs,a537aeb9616e2dc4dc3071a7722a7e06c7b192f3,2026-12-08
+crates/blitz_spec_editing_core/src/仕様データdef/保存できるファイルの実装.rs,62a202ddfdd0a23664f05cdd229c70d69394110a,2026-12-08
+crates/blitz_spec_editing_core/src/保存の形def.rs,264e49cb647953c3a37241f36810f2c379a0d0fe,2026-12-08
+crates/blitz_spec_editing_core/src/テストツール/往復/壊れた仕様データ.rs,5ac86df3987b53ff6c36353fce67ca0cf513a8af,2026-12-08
+crates/blitz_spec_editing_core/src/テストツール/往復.rs,f0936a7e8e829a60e13819354f4ff369d362492b,2026-12-08
+crates/blitz_spec_editing_core/src/仕様データdef/編集できるファイルの実装.rs,35ce9ceb19ca8a953b4b4a5bba93698e7ddb212a,2026-12-08
