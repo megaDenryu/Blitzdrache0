@@ -1273,3 +1273,5 @@ crates/blitz_game_dll_loader/src/ビルドの照合error.rs,e76a73c9be141f6dfe60
 crates/blitz_game_dll_loader/src/読み込んだゲームのdll.rs,948152db41fb27791fe3072a1615f7b42fb7c257,2026-12-08
 crates/blitz_spec_editing_web/src/仕様編集の道具def.rs,1ee4e72aac5a16a332d4f0ddb469a79df3d651b4,2026-12-08
 crates/blitz_spec_editing_web/src/仕様データの素データdef.rs,44b7d05accc98f06fe37b458cab036241a76109f,2026-12-08
+crates/blitz_game_derive/src/字句の読み取り/旧名の属性.rs,f6f2c7703ea7d58bdc4429b95e2150e9c9439651,2026-12-08
+crates/blitz_game_derive/src/字句の読み取り/欄の名前の重なりの確認.rs,99d24911575c4cd0639292dd95a836696c54b78f,2026-12-08
