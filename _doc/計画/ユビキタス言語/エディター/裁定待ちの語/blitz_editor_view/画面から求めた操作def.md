@@ -4,7 +4,7 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| ブリッツランチャー・ブリッツランチャーを開く | エディター | ブリッツランチャーとは、プロジェクトを作る・追加する・開く・一覧から外すために、エディターと同じ実行ファイルを `--launcher` で起動する別のプロセスのことである。ブリッツランチャーを開くとは、層4が求め、層6がそのプロセスを起動する操作のことである | `crates/blitz_editor_view/src/画面から求めた操作def.rs`・`crates/blitz_editor_view/src/エディターの操作の一覧.rs`・`crates/blitz_editor_view/src/操作の表示の文言def.rs`・`crates/blitz_editor_view/src/操作の入口def/操作のボタン.rs`・`crates/blitz_editor/src/エディターdef.rs`・`crates/blitz_editor/src/エディターの起動の仕方def.rs` | オーナーが命名した、プロジェクトを選ぶ専用のアプリであり、エディターやファイルを開く操作とは別である | o |  |
+| ブリッツランチャー・ブリッツランチャーを開く | エディター | ブリッツランチャーとは、プロジェクトを作る・追加する・開く・一覧から外すために、エディターと同じ実行ファイルを `--launcher` で起動する別のプロセスのことである。ブリッツランチャーを開くとは、層4が求め、層6がそのプロセスを起動する操作のことである | `crates/blitz_editor_view/src/画面から求めた操作def.rs`・`crates/blitz_editor_view/src/エディターの操作の一覧.rs`・`crates/blitz_editor_view/src/操作の表示の文言def.rs`・`crates/blitz_editor_view/src/操作の入口def/操作の見せ方def/操作のボタン.rs`・`crates/blitz_editor/src/エディターdef.rs`・`crates/blitz_editor/src/エディターの起動の仕方def.rs` | オーナーが命名した、プロジェクトを選ぶ専用のアプリであり、エディターやファイルを開く操作とは別である | o |  |
 
 裁定待ちの語とは、実装の途中でAIが作り、オーナーの裁定をまだ受けていない語のことである。合意済みの語彙ではない。書き方は `_doc/計画/ユビキタス言語/README.md` にある。
 
