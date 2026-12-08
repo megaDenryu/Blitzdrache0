@@ -12,8 +12,8 @@ pub(crate) fn try_絶対パスへ直す(パス: PathBuf) -> Result<PathBuf, ル�
     if パス.as_os_str().is_empty() {
         return Err(ルートの生成Error::空である);
     }
-    std::path::absolute(&パス).map_err(|誤り| ルートの生成Error::絶対パスにできない {
+    std::path::absolute(&パス).map_err(|エラー| ルートの生成Error::絶対パスにできない {
         元のパス: パス.display().to_string(),
-        事由: 誤り.to_string(),
+        事由: エラー.to_string(),
     })
 }
