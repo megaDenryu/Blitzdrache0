@@ -1366,3 +1366,5 @@ crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/台形に分けた塗
 crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/台形に分けた塗り/辺の交わる高さ.rs,7202165d5db82f6e2561805deb078f63f5bf3080,2026-12-08
 crates/blitz_art_nouveau_ornament_egui/src/飾りの図形の控え/飾りの図形の控えdef.rs,3d4d0ebfd6249df6b2ab4f31e733b381f76749f2,2026-12-08
 crates/blitz_art_nouveau_ornament_egui/src/装飾の図形/台形に分けた塗り/高さの区間def.rs,c8b19f105e23d09a4c22210b778b4e962363ce23,2026-12-08
+crates/blitz_editor_ui_catalog/src/見本の行/エディターのボタンの行def.rs,f42e57c7f25c77a24e8f32b1a7c80c6130dc3e06,2026-12-08
+crates/blitz_editor_ui_catalog/src/見本の行/マスの鍵def.rs,6b45bdc831a723f823f38c75fb19a3031ca93eb0,2026-12-08
