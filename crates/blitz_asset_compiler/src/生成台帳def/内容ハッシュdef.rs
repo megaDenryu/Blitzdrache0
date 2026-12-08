@@ -28,11 +28,11 @@ impl 内容ハッシュ {
     /// ファイルの中身を先頭から一区切りずつ読んで畳む。読んだ区切りは次の区切りで捨てるため、
     /// 保持するメモリはファイルの大きさに依らず一定である。
     pub fn try_fromファイルの中身(パス: &Path) -> Result<Self, 生成台帳の読み書きError> {
-        let mut ファイル = std::fs::File::open(パス).map_err(|誤り| 読み取り失敗(パス, &誤り))?;
+        let mut ファイル = std::fs::File::open(パス).map_err(|エラー| 読み取り失敗(パス, &エラー))?;
         let mut 区切り = vec![0_u8; 読み取りの一区切りのバイト数];
         let mut 畳んだ値 = 畳み込みの開始値;
         loop {
-            let 読み取ったバイト数 = ファイル.read(&mut 区切り).map_err(|誤り| 読み取り失敗(パス, &誤り))?;
+            let 読み取ったバイト数 = ファイル.read(&mut 区切り).map_err(|エラー| 読み取り失敗(パス, &エラー))?;
             if 読み取ったバイト数 == 0 {
                 return Ok(Self(畳んだ値));
             }
@@ -68,9 +68,9 @@ fn 畳み込む(開始値: u64, バイト列: impl Iterator<Item = u8>) -> u64 {
     畳んだ値
 }
 
-fn 読み取り失敗(パス: &Path, 誤り: &std::io::Error) -> 生成台帳の読み書きError {
+fn 読み取り失敗(パス: &Path, エラー: &std::io::Error) -> 生成台帳の読み書きError {
     生成台帳の読み書きError::ファイルの読み取りに失敗した {
         パス: パス.to_path_buf(),
-        事由: 誤り.to_string(),
+        事由: エラー.to_string(),
     }
 }

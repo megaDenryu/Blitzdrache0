@@ -36,7 +36,7 @@ pub(super) fn try_必ず入れるはめ口(はめ口の文字列: &str, 部品�
 }
 
 /// 候補が1つだけのはめ口で、入った壁の外面へ必ず出窓が差し込まれる。
-/// **候補を1つに固定するのは、絵に写ったものが突き合わせで確かめた組み立てと同じであることを言えるようにするためである。**
+/// **候補を1つに固定するのは、絵に写ったものが突き合わせで確認した組み立てと同じであることを言えるようにするためである。**
 pub(super) fn try_外面へ出窓を差し込むはめ口(はめ口の文字列: &str, 部品の識別子: &str) -> Result<はめ口の指定, String> {
     try_指定を組む(はめ口の文字列, vec![try_壁をはめる(部品の識別子, try_出窓を必ず差し込む()?)?])
 }
@@ -65,22 +65,22 @@ pub(super) fn try_床を張る宣言() -> Result<骨格へ張る床, String> {
 }
 
 pub(super) fn check接合点名(文字列: &str) -> Result<接合点名, String> {
-    接合点名::try_new(文字列).map_err(|誤り| 誤り.to_string())
+    接合点名::try_new(文字列).map_err(|エラー| エラー.to_string())
 }
 
 pub(super) fn check部品識別子(文字列: &str) -> Result<部品ID, String> {
-    部品ID::try_new(文字列).map_err(|誤り| 誤り.to_string())
+    部品ID::try_new(文字列).map_err(|エラー| エラー.to_string())
 }
 
 fn try_指定を組む(はめ口の文字列: &str, 候補一覧: Vec<はめ口へ入れるもの>) -> Result<はめ口の指定, String> {
-    はめ口の指定::try_new(check接合点名(はめ口の文字列)?, 候補一覧).map_err(|誤り| 誤り.to_string())
+    はめ口の指定::try_new(check接合点名(はめ口の文字列)?, 候補一覧).map_err(|エラー| エラー.to_string())
 }
 
 fn try_壁をはめる(部品の識別子: &str, 外面の飾り: 壁の外面の飾りの指定) -> Result<はめ口へ入れるもの, String> {
     Ok(はめ口へ入れるもの::壁をはめる {
         部品: check部品識別子(部品の識別子)?,
         外枠: check接合点名(壁の外枠)?,
-        法線方向のずらし: 法線方向のずらし::try_from食い込ませる量(メートル::new(食い込ませる量)).map_err(|誤り| 誤り.to_string())?,
+        法線方向のずらし: 法線方向のずらし::try_from食い込ませる量(メートル::new(食い込ませる量)).map_err(|エラー| エラー.to_string())?,
         外面の飾り,
     })
 }

@@ -12,7 +12,7 @@ use blitz_engine::{アセットID, チャンク座標};
 fn テスト用カタログ() -> (コンパイル時カタログ, アセットID) {
     let id = match アセットID::try_new("fox") {
         Ok(id) => id,
-        Err(誤り) => panic!("テスト用IDの生成に失敗した: {誤り}"),
+        Err(エラー) => panic!("テスト用IDの生成に失敗した: {エラー}"),
     };
     let mut カタログ = コンパイル時カタログ::default();
     カタログ.登録する(id.clone(), crate::テストツール::テストディレクトリtest準備::リポジトリの宣言したソース(宣言したソース::キツネの見本));
@@ -29,7 +29,7 @@ fn foxのスキンとアニメーションを読み込める() {
 
     let シーン = match コンパイル係.読み込み係().try_寸法を合わせる倍率を与えてソースシーンを読み込む(&id, チャンク座標::new(0, 0), 寸法を合わせる一様倍率::等倍()) {
         Ok(シーン) => シーン,
-        Err(誤り) => panic!("assets/samples/Fox/Fox.glbの読込に失敗した(cargo xtask fetch-assetsで取得済みか確認): {誤り}"),
+        Err(エラー) => panic!("assets/samples/Fox/Fox.glbの読込に失敗した(cargo xtask fetch-assetsで取得済みか確認): {エラー}"),
     };
     let メッシュ = シーン.先頭の描画対象().形状().最詳細メッシュ();
 

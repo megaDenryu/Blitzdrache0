@@ -56,7 +56,7 @@ pub(super) fn try_横に二ベイ継いだ骨格の規則を組む() -> Result<�
             はめ口一覧: try_右のベイのはめ口一覧()?,
         }],
     )
-    .map_err(|誤り| 誤り.to_string())?;
+    .map_err(|エラー| エラー.to_string())?;
     try_骨格を連ねた規則を組む(骨格へ張る床::張らない, try_左のベイのはめ口一覧()?, vec![右のベイ])
 }
 
@@ -73,7 +73,7 @@ fn try_上面へ屋根を載せる段() -> Result<継ぎ足しの指定, String>
 }
 
 fn try_上面の段を組む(候補: 骨格へ継ぎ足すもの) -> Result<継ぎ足しの指定, String> {
-    継ぎ足しの指定::try_new(check接合点名("骨格の上面")?, vec![候補]).map_err(|誤り| 誤り.to_string())
+    継ぎ足しの指定::try_new(check接合点名("骨格の上面")?, vec![候補]).map_err(|エラー| エラー.to_string())
 }
 
 fn try_骨格を連ねた規則を組む(根の床: 骨格へ張る床, 根のはめ口一覧: Vec<はめ口の指定>, 連なり: Vec<継ぎ足しの指定>) -> Result<組み立て規則, String> {

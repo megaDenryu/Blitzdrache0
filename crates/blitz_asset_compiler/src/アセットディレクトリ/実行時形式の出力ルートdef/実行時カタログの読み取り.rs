@@ -15,8 +15,8 @@ impl 実行時形式の出力ルート {
     pub fn try_実行時カタログを読む(&self) -> Result<ファイルに書くカタログ, アセットの配置Error> {
         let カタログ = self.パス.カタログ();
         let 読めなかった = |事由: String| アセットの配置Error::宣言したファイルを読めなかった { ファイル: カタログ.clone(), 事由 };
-        let バイト列 = カタログ.try_readバイト列().map_err(|誤り| 読めなかった(誤り.to_string()))?;
-        try_実行時形式からカタログを読む(&バイト列).map_err(|誤り| 読めなかった(誤り.to_string()))
+        let バイト列 = カタログ.try_readバイト列().map_err(|エラー| 読めなかった(エラー.to_string()))?;
+        try_実行時形式からカタログを読む(&バイト列).map_err(|エラー| 読めなかった(エラー.to_string()))
     }
 
     pub fn try_世界の乱数の種を読む(&self) -> Result<Option<マップ生成の乱数の種>, アセットの配置Error> {
