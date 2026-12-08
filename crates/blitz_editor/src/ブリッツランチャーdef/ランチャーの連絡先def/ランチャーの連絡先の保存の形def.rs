@@ -22,7 +22,7 @@ pub(super) struct ランチャーの連絡先の保存の形 {
 }
 
 impl ランチャーの連絡先の保存の形 {
-    /// 保存した内容から読む。保存の形のバージョンを先に確かめ、読み書きするバージョンと違えば残りを読まない。
+    /// 保存した内容から読む。保存の形のバージョンを先に確認し、読み書きするバージョンと違えば残りを読まない。
     pub(super) fn try_from_jsonバイト列(jsonバイト列: &[u8]) -> Result<Self, ランチャーの連絡先のreadError> {
         blitz_form_version_json::try_parse_jsonバイト列(読み書きするバージョン, jsonバイト列)
     }

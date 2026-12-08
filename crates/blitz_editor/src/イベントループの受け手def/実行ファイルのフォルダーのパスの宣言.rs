@@ -8,7 +8,7 @@
 use blitz_editor_core::{ルートの生成Error, 絶対ディレクトリパス};
 use blitz_editor_gateway::Webの画面フォルダー;
 
-/// Web の画面フォルダーのフォルダの名前。xtask の開発用のコマンドとインストーラーの組み立てが持つ同じ名前との一致は `cargo xtask conform` が確かめる。
+/// Web の画面フォルダーのフォルダの名前。xtask の開発用のコマンドとインストーラーの組み立てが持つ同じ名前との一致は `cargo xtask conform` が確認する。
 const WEBの画面のフォルダーの名前: &str = "editor_browser";
 
 blitz_editor_core::パスの木! {
