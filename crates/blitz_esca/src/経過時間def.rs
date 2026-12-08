@@ -11,7 +11,7 @@ impl M不変Data for 経過時間 {}
 impl MValueObject for 経過時間 {}
 
 impl 経過時間 {
-    /// 値が有限かつ0以上であることを確かめて経過時間を作る。
+    /// 値が有限かつ0以上であることを確認して経過時間を作る。
     pub fn new(値: 秒) -> Result<Self, 経過時間の生成Error> {
         let 生値 = 値.値();
         if !生値.is_finite() || 生値 < 0.0 {
