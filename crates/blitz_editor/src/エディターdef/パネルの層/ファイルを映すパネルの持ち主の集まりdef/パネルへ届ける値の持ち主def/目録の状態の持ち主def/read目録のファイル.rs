@@ -16,13 +16,13 @@ pub(super) fn read目録のファイル(パス: &目録のファイルのパス)
             Err(理由) => 目録の状態::読めなかった(目録のファイルのreadError::中身を読めない(理由)),
         },
         Err(理由) if 理由.kind() == io::ErrorKind::NotFound => 目録の状態::読めなかった(目録のファイルのreadError::ファイルが無い),
-        Err(理由) if 理由.kind() == io::ErrorKind::InvalidData => 目録の状態::読めなかった(目録のファイルのreadError::中身を読めない(文字として読めない理由(&理由))),
+        Err(理由) if 理由.kind() == io::ErrorKind::InvalidData => 目録の状態::読めなかった(目録のファイルのreadError::中身を読めない(文字として読めない内容をparseエラーにする(&理由))),
         Err(理由) => 目録の状態::読めなかった(目録のファイルのreadError::ファイルを読めない(理由.to_string())),
     }
 }
 
 // 文字として読めない中身を、目録のファイルが壊れている理由にする。JSON の位置は分からないので、行と列は0になる。
-fn 文字として読めない理由(理由: &io::Error) -> 目録のファイルのparseError {
+fn 文字として読めない内容をparseエラーにする(理由: &io::Error) -> 目録のファイルのparseError {
     let jsonの理由 = 目録のファイルのJSONのparseError::from(serde_json::Error::custom(理由));
     目録のファイルのparseError::壊れている(目録のファイルの内容破損Error::JSONや形が不正(jsonの理由))
 }
