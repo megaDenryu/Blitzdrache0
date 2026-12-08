@@ -9,7 +9,7 @@ use blitz_design::{MValueObject, M不変Data};
 /// 映し直すチャンクとは、次の描画の前に焼き直して映し直すチャンクの座標の、重なりの無い並びのことである。
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct 映し直すチャンク {
-    座標の並び: Vec<チャンク座標>,
+    座標list: Vec<チャンク座標>,
 }
 
 impl M不変Data for 映し直すチャンク {}
@@ -31,13 +31,13 @@ impl 映し直すチャンク {
     #[must_use]
     pub fn 座標を足した値(mut self, 座標: チャンク座標) -> Self {
         if !self.座標を含むか(座標) {
-            self.座標の並び.push(座標);
+            self.座標list.push(座標);
         }
         self
     }
 
     /// チャンク座標のチャンクを映し直すか。
     pub fn 座標を含むか(&self, 座標: チャンク座標) -> bool {
-        self.座標の並び.contains(&座標)
+        self.座標list.contains(&座標)
     }
 }

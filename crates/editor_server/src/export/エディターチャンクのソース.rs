@@ -21,7 +21,7 @@ mod placement;
 mod scatter;
 
 /// 書き出す形式版。読み手はblitz_asset_compilerの`エディターチャンク/source.rs`にあり、
-/// 両者の版が食い違うと焼きが必ず「形式版に対応していない」で落ちる。一致は`cargo xtask conform`の定数の組が見る。
+/// 両者の形式バージョンが食い違うとベイクが必ず「形式版に対応していない」で落ちる。一致は`cargo xtask conform`の定数の組が見る。
 pub(super) const エディターチャンクソースの形式版: u32 = 4;
 
 #[derive(Serialize)]

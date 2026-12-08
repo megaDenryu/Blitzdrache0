@@ -10,28 +10,28 @@ use crate::倍精度の向き;
 pub(super) const 単精度の丸めの単位: f32 = f32::EPSILON / 2.0;
 /// 単精度の丸めの単位(2^-24)を倍精度の数で表した値。
 pub(super) const 倍精度で表した単精度の丸めの単位: f64 = 1.0 / 16_777_216.0;
-/// 倍精度で長さを1に直した2つの向きの内積が1から欠ける量を、倍精度で求めるときの丸めの上限。正規化2回で積へ 3×2^-53、3つの積と2つの和で 5×2^-53 の、合わせて 8×2^-53 である。
-pub(super) const 倍精度で求めた内積の欠けの丸めの上限: f64 = 4.0 * f64::EPSILON;
+/// 倍精度で長さを1に直した2つの向きの内積の1からの差を、倍精度で求めるときの丸めの上限。正規化2回で積へ 3×2^-53、3つの積と2つの和で 5×2^-53 の、合わせて 8×2^-53 である。
+pub(super) const 倍精度で求めた内積の1からの差の丸めの上限: f64 = 4.0 * f64::EPSILON;
 
-pub(super) fn calc最大の誤差(誤差の並び: impl IntoIterator<Item = f64>) -> f64 {
-    誤差の並び.into_iter().fold(0.0, |最大, 誤差| if 最大.is_nan() || 誤差.is_nan() { f64::NAN } else { 最大.max(誤差) })
+pub(super) fn calc最大の誤差(誤差list: impl IntoIterator<Item = f64>) -> f64 {
+    誤差list.into_iter().fold(0.0, |最大, 誤差| if 最大.is_nan() || 誤差.is_nan() { f64::NAN } else { 最大.max(誤差) })
 }
 
-pub(super) fn calc最大の単精度の誤差(誤差の並び: impl IntoIterator<Item = f32>) -> f32 {
-    誤差の並び.into_iter().fold(0.0, |最大, 誤差| if 最大.is_nan() || 誤差.is_nan() { f32::NAN } else { 最大.max(誤差) })
+pub(super) fn calc最大の単精度の誤差(誤差list: impl IntoIterator<Item = f32>) -> f32 {
+    誤差list.into_iter().fold(0.0, |最大, 誤差| if 最大.is_nan() || 誤差.is_nan() { f32::NAN } else { 最大.max(誤差) })
 }
 
-// 負の値も含む並びの最大。並びが空なら負の無限大である。
-pub(super) fn calc最大の単精度の値(値の並び: impl IntoIterator<Item = f32>) -> f32 {
-    値の並び.into_iter().fold(f32::NEG_INFINITY, |最大, 値| if 最大.is_nan() || 値.is_nan() { f32::NAN } else { 最大.max(値) })
+// 負の値も含む一覧の最大。一覧が空なら負の無限大である。
+pub(super) fn calc最大の単精度の値(値list: impl IntoIterator<Item = f32>) -> f32 {
+    値list.into_iter().fold(f32::NEG_INFINITY, |最大, 値| if 最大.is_nan() || 値.is_nan() { f32::NAN } else { 最大.max(値) })
 }
 
-pub(super) fn calc最小の値(値の並び: impl IntoIterator<Item = f64>) -> f64 {
-    値の並び.into_iter().fold(f64::INFINITY, |最小, 値| if 最小.is_nan() || 値.is_nan() { f64::NAN } else { 最小.min(値) })
+pub(super) fn calc最小の値(値list: impl IntoIterator<Item = f64>) -> f64 {
+    値list.into_iter().fold(f64::INFINITY, |最小, 値| if 最小.is_nan() || 値.is_nan() { f64::NAN } else { 最小.min(値) })
 }
 
-// 2つの向きを倍精度で長さ1に直し直してから求めた、内積が1から欠ける量。角度のずれ δ に対して δ²/2 であり、向きの長さの丸めの誤差を含まない。どちらかを長さ1に直せなければ非数である。
-pub(super) fn calc長さを1に直した向きの内積の欠け(実際: 倍精度の向き<ワールド>, 期待: 倍精度の向き<ワールド>) -> f64 {
+// 2つの向きを倍精度で長さ1に直し直してから求めた、内積の1からの差。角度のずれ δ に対して δ²/2 であり、向きの長さの丸めの誤差を含まない。どちらかを長さ1に直せなければ非数である。
+pub(super) fn calc長さを1に直した向きの内積の1からの差(実際: 倍精度の向き<ワールド>, 期待: 倍精度の向き<ワールド>) -> f64 {
     let 長さを1に直す = |向き: 倍精度の向き<ワールド>| 向き.長さ1の変位().正規化する().map(|直した| 直した.長さ1の変位());
     match (長さを1に直す(実際), 長さを1に直す(期待)) {
         (Some(実際), Some(期待)) => 1.0 - 実際.内積(期待),

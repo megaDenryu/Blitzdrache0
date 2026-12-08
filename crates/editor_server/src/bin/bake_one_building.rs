@@ -16,8 +16,8 @@ fn main() -> std::process::ExitCode {
             println!("一棟検証の世界のソース: {文字列}");
             std::process::ExitCode::SUCCESS
         }
-        Err(誤り) => {
-            eprintln!("[bake-one-building] {誤り}");
+        Err(エラー) => {
+            eprintln!("[bake-one-building] {エラー}");
             std::process::ExitCode::FAILURE
         }
     }
