@@ -15,7 +15,7 @@ impl MValueObject for プロジェクトの名前 {}
 pub struct プロジェクトの名前の生成Error;
 
 impl プロジェクトの名前 {
-    /// 空でないことを確かめて名前を作る。空白だけの文字列も空として断る。
+    /// 空でないことを確認して名前を作る。空白だけの文字列も空として断る。
     pub fn try_from文字列(名前: String) -> Result<Self, プロジェクトの名前の生成Error> {
         if 名前.trim().is_empty() {
             return Err(プロジェクトの名前の生成Error);

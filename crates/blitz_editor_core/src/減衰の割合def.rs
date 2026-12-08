@@ -11,7 +11,7 @@ impl M不変Data for 減衰の割合 {}
 impl MValueObject for 減衰の割合 {}
 
 impl 減衰の割合 {
-    /// 割合が0以上1以下であることを確かめて作る。満たさなければ(非数を含む)無い。
+    /// 割合が0以上1以下であることを確認して作る。満たさなければ(非数を含む)無い。
     pub fn from割合(割合: f64) -> Option<Self> {
         (0.0..=1.0).contains(&割合).then_some(Self(割合))
     }
