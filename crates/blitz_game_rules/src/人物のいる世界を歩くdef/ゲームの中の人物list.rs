@@ -2,7 +2,7 @@
 //! 振った番号は変えない。高さ場を差し替えたときは、同じ人物の同じ水平位置を新しい地表へ置き直した並びを返し、番号と順序は保つ。
 //! 参照: `_doc/設計/人物をゲームに出す実装の設計.md`「判断G3」「判断G8」「判断G10」。
 
-use blitz_design::{MModelState, M不変Data};
+use blitz_design::M不変Data;
 use blitz_engine::高さ場::高さ場の読み取り器;
 use blitz_person::置いた人物の名簿;
 use blitz_world_execution::ゲームが使う名前::{エンティティID, ゲームの報告行, 刻み境界で確定した動く個体};
@@ -19,7 +19,6 @@ pub(super) struct ゲームの中の人物List {
 }
 
 impl M不変Data for ゲームの中の人物List {}
-impl MModelState for ゲームの中の人物List {}
 
 impl ゲームの中の人物List {
     /// 名簿の人物にエンティティIDを1から順に振り、読み口の地表へ置いた並び。
