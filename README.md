@@ -390,6 +390,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 cargo build             # 全クレート（blitz_shader_spirv の build.rs が shaders/ を slangc で SPIR-V へコンパイル）
 cargo xtask compile-assets  # glTF・画像・高さ格子からtarget/runtime_assets（板の世界）とtarget/terrain_assets（地形世界）へ実行時形式を生成
 cargo xtask watch-assets    # ソース依存を監視し、変更時に実行時アセットを再生成
+cargo xtask bake-project --project <プロジェクトフォルダー> --world <世界のファイル> --out <出力>  # プロジェクトの世界のファイル(.blitzchunk)と人物のフォルダーを、エディターの再生と同じ書き出しの関数で<出力>/実行時アセット へベイクする(GUI 無しでゲームを作るため。--assets で材料のソースルートを替えられる。起動は blitz_app --scene terrain_editor_world --game walk_with_people --asset-root <出力>/実行時アセット --streaming。人物定義の書き方.md の6節)
 cargo run -p blitz_app  # 実行(本番のゲームの実行ファイル。--scene <id> / --particles / --report-gpu-times 等はcli.rs参照）
 cargo run -p blitz_app_dev  # 開発用の実行ファイル(本番と同じ起動引数で起動し、開発用の画面を起動の時点から出して F3 で隠す)
 cargo xtask             # 開発ツールの一覧表示（xtask のツールの一覧。Python と bash の道具は scripts/ にある）
