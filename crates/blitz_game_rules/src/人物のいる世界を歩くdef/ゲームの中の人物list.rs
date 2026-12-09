@@ -22,20 +22,20 @@ impl M不変Data for ゲームの中の人物List {}
 
 impl ゲームの中の人物List {
     /// 名簿の人物にエンティティIDを1から順に振り、読み口の地表へ置いた並び。
-    pub(super) fn from名簿と地表の読み口(名簿: &置いた人物の名簿, 読み口: &高さ場の読み取り器) -> Self {
+    pub(super) fn from名簿と高さ場の読み取り器(名簿: &置いた人物の名簿, 読み口: &高さ場の読み取り器) -> Self {
         let 人物list = 名簿
             .iter人物と大域の水平位置()
             .zip(1_u32..)
-            .map(|((人物, 水平位置), 番号)| ゲームの中の人物::new(人物, エンティティID::new(番号), 水平位置).with地表の高さ(読み口))
+            .map(|((人物, 水平位置), 番号)| ゲームの中の人物::new(人物, エンティティID::new(番号), 水平位置).地表へ置き直す(読み口))
             .collect();
         Self { 人物list }
     }
 
     /// 番号と順序と水平位置を保ち、新しい読み口の地表へ置き直した並び。
     #[must_use]
-    pub(super) fn with地表の読み口へ置き直した位置(&self, 読み口: &高さ場の読み取り器) -> Self {
+    pub(super) fn 高さ場の地表へ置き直す(&self, 読み口: &高さ場の読み取り器) -> Self {
         Self {
-            人物list: self.人物list.iter().map(|人物| 人物.with地表の高さ(読み口)).collect(),
+            人物list: self.人物list.iter().map(|人物| 人物.地表へ置き直す(読み口)).collect(),
         }
     }
 

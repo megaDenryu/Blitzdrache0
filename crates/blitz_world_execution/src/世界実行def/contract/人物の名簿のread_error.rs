@@ -4,9 +4,9 @@
 
 use blitz_person::置いた人物の名簿のreadError;
 
-/// 人物の名簿を読めなかったErrorとは、カタログが載せた置いた人物の名簿を読めなかった失敗のことである。
+/// 人物の名簿のreadErrorとは、カタログが載せた置いた人物の名簿を読めなかった失敗のことである。
 #[derive(Debug, thiserror::Error)]
-pub enum 人物の名簿を読めなかったError {
+pub enum 人物の名簿のreadError {
     /// カタログが載せた名簿のファイルを読めないか、中身が壊れていた。
     #[error("カタログから置いた人物の名簿を読めない")]
     カタログから読めない(#[source] 置いた人物の名簿のreadError),
