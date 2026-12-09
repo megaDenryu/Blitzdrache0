@@ -19,14 +19,14 @@ pub(super) fn 使い方() -> String {
 }
 
 pub(super) fn try_parse引数list(引数list: &[String]) -> Result<コマンドの指定, String> {
-    let (mut 値map, 出力) = try_parse値と出力(引数list)?;
+    let (mut 値map, 出力) = try_parse引数の文字列list(引数list)?;
     let 実行時アセット = 絶対ディレクトリパス::try_from起動引数(try_take必須の値(&mut 値map, "--asset-root")?).map_err(|エラー| format!("--asset-root: {エラー}"))?;
     let 章 = 章の名前::try_new(try_take必須の値(&mut 値map, "--chapter")?).map_err(|エラー| format!("--chapter: {エラー}"))?;
     let 時間帯 = 時間帯の名前::try_new(try_take必須の値(&mut 値map, "--time")?).map_err(|エラー| format!("--time: {エラー}"))?;
     Ok(コマンドの指定 { 実行時アセット, 章, 時間帯, 出力 })
 }
 
-fn try_parse値と出力(引数list: &[String]) -> Result<(BTreeMap<String, String>, 出力の形), String> {
+fn try_parse引数の文字列list(引数list: &[String]) -> Result<(BTreeMap<String, String>, 出力の形), String> {
     let (mut 値map, mut 出力) = (BTreeMap::new(), 出力の形::人が読む文);
     let mut 残りの引数 = 引数list.iter();
     while let Some(引数名) = 残りの引数.next() {

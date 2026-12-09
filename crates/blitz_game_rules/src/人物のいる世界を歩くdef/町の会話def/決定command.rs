@@ -1,4 +1,4 @@
-//! 決定Command: 町の会話が決定を押されたときに受け取る命令。目の前に話しかけられる相手がいるかを運ぶ。
+//! 決定Command: 決定が押されたときに町の会話へ渡す命令。目の前に話しかけられる相手がいるかを運ぶ。
 //! 参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md`「判断6」
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
