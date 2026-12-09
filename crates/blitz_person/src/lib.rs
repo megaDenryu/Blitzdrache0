@@ -30,8 +30,12 @@ mod 人物の名簿と台本def;
 mod 人物の名簿と台本のread_error;
 #[path = "人物の名簿と台本のカタログからの読み込み.rs"]
 mod 人物の名簿と台本のカタログからの読み込み;
+#[path = "人物の名簿と台本のカタログに載せるバイト列.rs"]
+mod 人物の名簿と台本のカタログに載せるバイト列;
 #[path = "人物の名簿と台本の生成error.rs"]
 mod 人物の名簿と台本の生成error;
+#[path = "人物の台本def.rs"]
+mod 人物の台本def;
 #[path = "台本def.rs"]
 mod 台本def;
 #[path = "台本のread_error.rs"]
@@ -46,12 +50,18 @@ mod 台本の内容の書き手def;
 mod 台本の内容の読み手def;
 #[path = "台本の台詞の行def.rs"]
 mod 台本の台詞の行def;
+#[path = "台本の話者def.rs"]
+mod 台本の話者def;
 #[path = "台本の生成error.rs"]
 mod 台本の生成error;
 #[path = "台本の場面def.rs"]
 mod 台本の場面def;
 #[path = "番号付きの台本の場面def.rs"]
 mod 番号付きの台本の場面def;
+#[path = "内容の書き手def.rs"]
+mod 内容の書き手def;
+#[path = "内容の読み手def.rs"]
+mod 内容の読み手def;
 #[path = "名簿の内容の書き手def.rs"]
 mod 名簿の内容の書き手def;
 #[path = "名簿の内容の読み手def.rs"]
@@ -79,11 +89,13 @@ pub use 人物を置いた位置def::人物を置いた位置;
 pub use 人物の名簿と台本def::人物の名簿と台本;
 pub use 人物の名簿と台本のread_error::人物の名簿と台本のreadError;
 pub use 人物の名簿と台本の生成error::人物の名簿と台本の生成Error;
+pub use 人物の台本def::人物の台本;
 pub use 台本def::台本;
 pub use 台本のread_error::台本のreadError;
 pub use 台本のカタログでの安定id::台本の安定IDの文字列;
 pub use 台本の台詞の行def::台本の台詞の行;
 pub use 台本の生成error::台本の生成Error;
+pub use 台本の話者def::台本の話者;
 pub use 台本の場面def::台本の場面;
 pub use 番号付きの台本の場面def::番号付きの台本の場面;
 pub use 置いた人物def::置いた人物;

@@ -1,72 +1,51 @@
-//! 名簿の内容(共通ヘッダーの後ろ)を、リトルエンディアンで決定的に書く入れ物。
+//! 名簿の内容(共通ヘッダーの後ろ)の並べ方を書く入れ物。値の書き方の土台は内容の書き手が持つ。
 //! 参照: `_doc/設計/アセット実行時形式.md`「人物の名簿内容の版1」
 
-use blitz_engine::バイト列の読み書きError;
+use blitz_engine::{チャンク一辺, バイト列の読み書きError};
 use blitz_math::メートル;
 
+use crate::内容の書き手def::内容の書き手;
 use crate::置いた人物;
 
-/// 名簿の内容の書き手とは、名簿の内容のバイト列を先頭から書き足していく入れ物のことである。
+/// 名簿の内容の書き手とは、名簿の内容のバイト列を、人物の件数・チャンクの一辺(人物が1人以上のときだけ)・人物ごとの値の順に書く入れ物のことである。
 pub(crate) struct 名簿の内容の書き手 {
-    バイト列: Vec<u8>,
+    書き手: 内容の書き手,
 }
 
 impl 名簿の内容の書き手 {
+    // 人物1人が最も短いときのバイト数。`try_write人物` の並びを数えた量である。識別子と名前が1バイトずつ(長さ4バイトを含め各5バイト)と、チャンクの番号2つと長さ2つ(各4バイト)である。並べ方を変えたら、この値も合わせる。読み手が件数の検査に使う。
+    pub(crate) const 人物1人の最小バイト数: usize = 26;
+
     pub(crate) fn new() -> Self {
-        Self { バイト列: Vec::new() }
+        Self { 書き手: 内容の書き手::new() }
     }
 
-    // 件数と文字列のバイト長は4バイトで書く。u32に収まらなければ断る。
-    pub(crate) fn try_write件数(&mut self, 件数: usize) -> Result<(), バイト列の読み書きError> {
-        self.try_writeu32(件数)
-    }
-
-    // 4バイトの符号なし整数を書く。章や時間帯の番号のように、件数でない値にも使う。
-    pub(crate) fn try_writeu32(&mut self, 値: usize) -> Result<(), バイト列の読み書きError> {
-        let 値 = u32::try_from(値).map_err(|_| バイト列の読み書きError::件数表現不能)?;
-        self.バイト列.extend_from_slice(&値.to_le_bytes());
-        Ok(())
-    }
-
-    pub(crate) fn writeu64(&mut self, 値: u64) {
-        self.バイト列.extend_from_slice(&値.to_le_bytes());
-    }
-
-    // 有無は1バイトで書く。無いなら0、あるなら1である。
-    pub(crate) fn write有無(&mut self, あるか: bool) {
-        self.バイト列.push(u8::from(あるか));
-    }
-
-    pub(crate) fn try_write文字列(&mut self, 文字列: &str) -> Result<(), バイト列の読み書きError> {
-        self.try_write件数(文字列.len())?;
-        self.バイト列.extend_from_slice(文字列.as_bytes());
-        Ok(())
+    // 人物がいないときは件数0だけを書く。いるときは、件数・チャンクの一辺・人物ごとの値の順に書く。
+    pub(crate) fn try_write名簿(mut self, 一辺と人物list: Option<(チャンク一辺, &[置いた人物])>) -> Result<Vec<u8>, バイト列の読み書きError> {
+        let Some((一辺, 人物list)) = 一辺と人物list else {
+            self.書き手.try_write件数(0)?;
+            return Ok(self.書き手.intoバイト列());
+        };
+        self.書き手.try_write件数(人物list.len())?;
+        self.書き手.writef32(一辺.f32値());
+        for 人物 in 人物list {
+            self.try_write人物(人物)?;
+        }
+        Ok(self.書き手.intoバイト列())
     }
 
     // 人物1人は、識別子・名前・チャンクの番号(東西・南北)・チャンクの中の東と南の長さの順に書く。
-    pub(crate) fn try_write人物(&mut self, 人物: &置いた人物) -> Result<(), バイト列の読み書きError> {
-        self.try_write文字列(人物.識別子().文字列())?;
-        self.try_write文字列(人物.名前().文字列())?;
-        self.writeチャンクの番号(人物.置いた位置().チャンク().x());
-        self.writeチャンクの番号(人物.置いた位置().チャンク().z());
+    fn try_write人物(&mut self, 人物: &置いた人物) -> Result<(), バイト列の読み書きError> {
+        self.書き手.try_write文字列(人物.識別子().文字列())?;
+        self.書き手.try_write文字列(人物.名前().文字列())?;
+        self.書き手.writei32(人物.置いた位置().チャンク().x());
+        self.書き手.writei32(人物.置いた位置().チャンク().z());
         self.write長さ(人物.置いた位置().チャンクの中の位置().東へ測った長さ());
         self.write長さ(人物.置いた位置().チャンクの中の位置().南へ測った長さ());
         Ok(())
     }
 
-    pub(crate) fn writeチャンクの番号(&mut self, 番号: i32) {
-        self.バイト列.extend_from_slice(&番号.to_le_bytes());
-    }
-
-    pub(crate) fn write長さ(&mut self, 長さ: メートル) {
-        self.write単精度の小数(長さ.値());
-    }
-
-    pub(crate) fn write単精度の小数(&mut self, 値: f32) {
-        self.バイト列.extend_from_slice(&値.to_le_bytes());
-    }
-
-    pub(crate) fn intoバイト列(self) -> Vec<u8> {
-        self.バイト列
+    fn write長さ(&mut self, 長さ: メートル) {
+        self.書き手.writef32(長さ.値());
     }
 }
