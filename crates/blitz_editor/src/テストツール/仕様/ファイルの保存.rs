@@ -2,7 +2,9 @@
 #![allow(clippy::unwrap_used)]
 
 use blitz_chunk_editing_core::世界のファイル;
-use blitz_editor_view::{ダイアログへの決め打ちの答え, ファイルの操作Error, ファイルの操作Result, ファイルの開閉, 未保存の確認の答え};
+#[cfg(windows)]
+use blitz_editor_view::ファイルの操作Error;
+use blitz_editor_view::{ダイアログへの決め打ちの答え, ファイルの操作Result, ファイルの開閉, 未保存の確認の答え};
 
 use super::ファイルの扱いtest準備::{キツネを置く, テストフォルダー, 未保存の世界のファイルを開いた開閉, 準備の履歴の上限の件数};
 
