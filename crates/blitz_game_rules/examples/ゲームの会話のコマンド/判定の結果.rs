@@ -21,13 +21,16 @@ impl 判定の結果 {
     /// 章か時間帯の名前が台本の進行の定義に無いときは、理由の文を返す。
     pub(super) fn try_new(組: 人物の名簿と台本, 章: &章の名前, 時間帯: &時間帯の名前) -> Result<Self, String> {
         let (名簿, 台本) = 組.into名簿と台本();
-        let mut 会話 = 町の会話::from台本(台本);
-        会話.try_時点を名前で合わせる(章, 時間帯).map_err(|エラー| エラー.to_string())?;
+        let 会話 = 町の会話::from台本(台本).try_時点を名前で合わせる(章, 時間帯).map_err(|エラー| エラー.to_string())?;
         let Some(時点) = 会話.今の時点() else {
             return Err("台本の進行の定義に、章か時間帯が1つも無い".to_string());
         };
         let (章の番号, 時間帯の番号) = (時点.時点().章().位置(), 時点.時点().時間帯().位置());
-        let 人物list = 名簿.人物list().iter().map(|人物| 人物の結果::new(&mut 会話, 人物.識別子(), 人物.名前())).collect();
+        let (人物list, _) = 名簿.人物list().iter().fold((Vec::new(), 会話), |(mut 人物list, 会話), 人物| {
+            let (結果, 次の会話) = 人物の結果::new(会話, 人物.識別子(), 人物.名前());
+            人物list.push(結果);
+            (人物list, 次の会話)
+        });
         Ok(Self { 章: 章.文字列().to_string(), 章の番号, 時間帯: 時間帯.文字列().to_string(), 時間帯の番号, 人物list })
     }
 
