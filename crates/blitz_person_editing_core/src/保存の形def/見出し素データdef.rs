@@ -1,4 +1,4 @@
-//! 見出しの保存の形。鍵は日本語の名前で固定し、Rust の欄の名前を変えても形式が変わらないようにする。
+//! 見出しの保存の形。キーは日本語の名前で固定し、Rust の欄の名前を変えても形式が変わらないようにする。
 
 use blitz_editor_core::{リリースバージョンの番号, 読み書きする保存の形のバージョン, 開発バージョンの番号};
 use serde::de::IgnoredAny;
@@ -11,7 +11,7 @@ use crate::{人物の名前, 人物の見出し, 人物の識別子, 空でな�
 #[serde(deny_unknown_fields)]
 pub(super) struct 見出し素データ {
     #[serde(rename = "リリースバージョン", skip_serializing)]
-    _読み捨てるリリースバージョン: Option<IgnoredAny>, // 区切りの組の鍵。組は読む前に確認済みなので、ここでは読み捨てる。
+    _読み捨てるリリースバージョン: Option<IgnoredAny>, // 区切りの組のキー。組は読む前に確認済みなので、ここでは読み捨てる。
     #[serde(rename = "開発バージョン", skip_serializing)]
     _読み捨てる開発バージョン: Option<IgnoredAny>,
     #[serde(rename = "キャラのID")]

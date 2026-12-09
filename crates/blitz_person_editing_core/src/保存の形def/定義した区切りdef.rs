@@ -24,7 +24,7 @@ impl MValueObject for 定義した区切り {}
 impl 定義した区切り {
     const 全部: [Self; 4] = [Self::見出し, Self::プロフィール, Self::つながり, Self::RPGの会話];
 
-    /// ファイルの最上位の鍵として書く、区切りの名前。
+    /// ファイルの最上位のキーとして書く、区切りの名前。
     pub const fn 名前(self) -> &'static str {
         match self {
             Self::見出し => "見出し",
@@ -34,7 +34,7 @@ impl 定義した区切り {
         }
     }
 
-    // 最上位の鍵が定義した区切りの名前なら、その区切りを返す。
+    // 最上位のキーが定義した区切りの名前なら、その区切りを返す。
     pub(super) fn find名前が一致する区切り(名前: &str) -> Option<Self> {
         Self::全部.into_iter().find(|区切り| 区切り.名前() == 名前)
     }

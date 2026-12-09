@@ -10,7 +10,7 @@ use crate::人物の配置ファイル;
 #[serde(deny_unknown_fields)]
 pub(super) struct 配置ファイル素データ {
     #[serde(rename = "リリースバージョン")]
-    _読み捨てるリリースバージョン: Option<IgnoredAny>, // 組の鍵。組は読む前に確認済みなので、ここでは読み捨てる。
+    _読み捨てるリリースバージョン: Option<IgnoredAny>, // 組のキー。組は読む前に確認済みなので、ここでは読み捨てる。
     #[serde(rename = "開発バージョン")]
     _読み捨てる開発バージョン: Option<IgnoredAny>,
     #[serde(rename = "配置", default)]
