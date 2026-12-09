@@ -9,12 +9,12 @@ use std::process::{Command, ExitCode};
 use crate::リポジトリのパス::リポジトリの中の木を組み立てる;
 
 const ベイクのクレート: &str = "blitz_chunk_editing_export";
-const ベイクのexample: &str = "プロジェクトのベイク";
+const ベイクの例: &str = "プロジェクトのベイク";
 
 pub fn プロジェクトをベイクする(引数一覧: &[String]) -> ExitCode {
     let リポジトリ = リポジトリの中の木を組み立てる();
     let 状態 = Command::new("cargo")
-        .args(["run", "--quiet", "-p", ベイクのクレート, "--example", ベイクのexample, "--"])
+        .args(["run", "--quiet", "-p", ベイクのクレート, "--example", ベイクの例, "--"])
         .args(引数一覧)
         .current_dir(リポジトリ.このディレクトリ().外部の道具へ渡すパス())
         .status();
@@ -25,7 +25,7 @@ pub fn プロジェクトをベイクする(引数一覧: &[String]) -> ExitCode
             None => ExitCode::FAILURE,
         },
         Err(誤り) => {
-            eprintln!("[xtask] bake-project: {ベイクのクレート} の example {ベイクのexample} を起こせなかった: {誤り}");
+            eprintln!("[xtask] bake-project: {ベイクのクレート} の example {ベイクの例} を起こせなかった: {誤り}");
             ExitCode::FAILURE
         }
     }
