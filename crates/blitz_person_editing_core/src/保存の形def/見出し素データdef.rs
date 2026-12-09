@@ -10,9 +10,8 @@ use crate::{人物の名前, 人物の識別子, 人物の見出し, 空でな�
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct 見出し素データ {
-    // 区切りの組の鍵。組は読む前に確認済みなので、ここでは読み捨てる。
     #[serde(rename = "リリースバージョン", skip_serializing)]
-    _読み捨てるリリースバージョン: Option<IgnoredAny>,
+    _読み捨てるリリースバージョン: Option<IgnoredAny>, // 区切りの組の鍵。組は読む前に確認済みなので、ここでは読み捨てる。
     #[serde(rename = "開発バージョン", skip_serializing)]
     _読み捨てる開発バージョン: Option<IgnoredAny>,
     #[serde(rename = "キャラのID")]
