@@ -74,14 +74,14 @@ impl 人物のいる世界を歩く {
         let 開いていた = self.町の会話.開いている会話().is_some();
         self.町の会話 = std::mem::take(&mut self.町の会話).apply進行の動き(&進行の動きを解釈する(&入力.開発用の進行の操作()));
         if 入力.押した瞬間の操作().決定操作を押した瞬間か() {
-            let 決定 = self.calc決定Command();
+            let 決定 = self.calc決定command();
             self.町の会話 = std::mem::take(&mut self.町の会話).apply決定(&決定);
         }
         (開いていた || self.町の会話.開いている会話().is_some()).then(|| 刻み.with操作入力を止めた())
     }
 
     // 決定を押した刻みの、目の前の相手を添えた決定の命令。相手を選ぶ計算は、決定を押した刻みだけ行う。
-    fn calc決定Command(&self) -> 決定Command {
+    fn calc決定command(&self) -> 決定Command {
         match self.find目の前の人物() {
             Some(人物) => 決定Command::相手の前で決定する(人物.clone()),
             None => 決定Command::相手無しで決定する,
