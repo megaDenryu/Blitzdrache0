@@ -1,0 +1,60 @@
+//! 進行の定義: 章の名前の一覧と時間帯の名前の一覧。名前を番号へ解く規則を持つ。
+
+use blitz_design::{MValueObject, M不変Data};
+
+use crate::{名前の重なり, 時間帯の名前, 時間帯の番号, 章の名前, 章の番号, 進行の定義の生成Error, 進行の時点, 進行の時点の特定Error};
+
+/// 進行の定義とは、章の名前を物語の順に並べた一覧と、時間帯の名前を1日の順に並べた一覧のことである。それぞれの一覧の中で名前は重ならない。章の一覧と時間帯の一覧の間で同じ名前があってよい。既定の値は、章も時間帯も無い定義である。
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct 進行の定義 {
+    章list: Vec<章の名前>,
+    時間帯list: Vec<時間帯の名前>,
+}
+
+impl M不変Data for 進行の定義 {}
+impl MValueObject for 進行の定義 {}
+
+impl 進行の定義 {
+    /// 章の一覧と時間帯の一覧から作る。それぞれの一覧の中で名前が重なっていれば、重なった名前を全部並べて断る。
+    pub fn try_new(章list: Vec<章の名前>, 時間帯list: Vec<時間帯の名前>) -> Result<Self, 進行の定義の生成Error> {
+        let mut 重なりlist = 名前の重なり::find章の重なり(&章list);
+        重なりlist.extend(名前の重なり::find時間帯の重なり(&時間帯list));
+        if !重なりlist.is_empty() {
+            return Err(進行の定義の生成Error::new(重なりlist));
+        }
+        Ok(Self { 章list, 時間帯list })
+    }
+
+    /// 章の名前の一覧。物語の順であり、位置が章の番号になる。
+    pub fn 章list(&self) -> &[章の名前] {
+        &self.章list
+    }
+
+    /// 時間帯の名前の一覧。1日の順であり、位置が時間帯の番号になる。
+    pub fn 時間帯list(&self) -> &[時間帯の名前] {
+        &self.時間帯list
+    }
+
+    /// 章の名前に当たる章の番号。一覧に無ければ無い。
+    pub fn find章の番号(&self, 名前: &章の名前) -> Option<章の番号> {
+        self.章list.iter().position(|章| 章 == 名前).map(章の番号::from位置)
+    }
+
+    /// 時間帯の名前に当たる時間帯の番号。一覧に無ければ無い。
+    pub fn find時間帯の番号(&self, 名前: &時間帯の名前) -> Option<時間帯の番号> {
+        self.時間帯list.iter().position(|時間帯| 時間帯 == 名前).map(時間帯の番号::from位置)
+    }
+
+    /// 章の名前と時間帯の名前から、進行の時点を決める。一覧に無い名前があれば、無かった名前を全部返して断る。
+    pub fn try_時点を解く(&self, 章: &章の名前, 時間帯: &時間帯の名前) -> Result<進行の時点, 進行の時点の特定Error> {
+        match (self.find章の番号(章), self.find時間帯の番号(時間帯)) {
+            (Some(見つけた章), Some(見つけた時間帯)) => Ok(進行の時点::new(見つけた章, 見つけた時間帯)),
+            (None, Some(_)) => Err(進行の時点の特定Error::章が無い { 章: 章.clone() }),
+            (Some(_), None) => Err(進行の時点の特定Error::時間帯が無い { 時間帯: 時間帯.clone() }),
+            (None, None) => Err(進行の時点の特定Error::章も時間帯も無い {
+                章: 章.clone(),
+                時間帯: 時間帯.clone(),
+            }),
+        }
+    }
+}

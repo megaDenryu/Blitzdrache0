@@ -1,0 +1,13 @@
+[package]
+name = "blitz_rpg_conversation"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 会話の場面の判定の規則と、台詞の識別子の値の型。本番のゲームとエディターの両方が使うため、設計解釈マーカーの blitz_design と、進行の条件の blitz_progress だけを知る。serde・エディターの核・エンジンは知らない。
+# 参照: _doc/設計/進行の定義の実装の設計.md の判断6・7
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_progress = { path = "../blitz_progress" }
