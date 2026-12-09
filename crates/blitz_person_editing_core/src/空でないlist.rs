@@ -4,12 +4,17 @@
 
 /// 空でないListとは、先頭の要素と、残りの要素の List の組のことである。要素は1件以上ある。先頭は `Box` で持つ。要素が大きくても、失敗の側に置く値が clippy の `result_large_err` の大きさを超えないようにするためである。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct 空でないList<要素> {
+pub struct 空でないList<要素> {
     先頭: Box<要素>,
     残り: Vec<要素>,
 }
 
 impl<要素> 空でないList<要素> {
+    /// 要素を、先頭から順に参照で並べる。1件以上ある。
+    pub fn iter要素(&self) -> impl Iterator<Item = &要素> {
+        std::iter::once(&*self.先頭).chain(self.残り.iter())
+    }
+
     // 要素1件だけの List を作る。
     pub(crate) fn from要素(先頭: 要素) -> Self {
         Self { 先頭: Box::new(先頭), 残り: Vec::new() }
