@@ -10,10 +10,10 @@
 mod カメラの入力;
 #[path = "contract/ゲームへ渡す人物の名簿と台本def.rs"]
 mod ゲームへ渡す人物の名簿と台本def;
-#[path = "contract/ゲーム用高さ場def.rs"]
-mod ゲーム用高さ場def;
 #[path = "contract/ゲームへ渡す人物の名簿と台本のread_error.rs"]
 mod ゲームへ渡す人物の名簿と台本のread_error;
+#[path = "contract/ゲーム用高さ場def.rs"]
+mod ゲーム用高さ場def;
 #[path = "contract/人物の名簿と台本の差し替えの準備def.rs"]
 mod 人物の名簿と台本の差し替えの準備def;
 #[path = "contract/刻み入力def.rs"]
@@ -27,8 +27,8 @@ mod 表示距離;
 
 pub use カメラの入力::この描画のカメラの入力;
 pub use ゲームへ渡す人物の名簿と台本def::ゲームへ渡す人物の名簿と台本;
-pub use ゲーム用高さ場def::ゲーム用高さ場;
 pub use ゲームへ渡す人物の名簿と台本のread_error::ゲームへ渡す人物の名簿と台本のreadError;
+pub use ゲーム用高さ場def::ゲーム用高さ場;
 pub use 人物の名簿と台本の差し替えの準備def::人物の名簿と台本の差し替えの準備;
 pub use 刻み入力def::刻み入力;
 pub use 刻み結果def::刻み結果;

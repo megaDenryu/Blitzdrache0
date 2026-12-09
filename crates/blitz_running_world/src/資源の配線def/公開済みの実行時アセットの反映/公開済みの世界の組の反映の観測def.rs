@@ -7,10 +7,10 @@
 mod チャンクの反映def;
 #[path = "公開済みの世界の組の反映の観測def/人物の名簿と台本の反映def.rs"]
 mod 人物の名簿と台本の反映def;
-#[path = "公開済みの世界の組の反映の観測def/台本の反映def.rs"]
-mod 台本の反映def;
 #[path = "公開済みの世界の組の反映の観測def/人物の箱の付け替えerror.rs"]
 mod 人物の箱の付け替えerror;
+#[path = "公開済みの世界の組の反映の観測def/台本の反映def.rs"]
+mod 台本の反映def;
 
 pub use チャンクの反映def::チャンクの反映;
 pub use 人物の名簿と台本の反映def::人物の名簿と台本の反映;
