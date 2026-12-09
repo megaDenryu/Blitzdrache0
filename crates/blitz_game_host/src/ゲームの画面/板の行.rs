@@ -28,14 +28,20 @@ pub(super) fn render行(ui: &mut egui::Ui, 行: &ゲーム画面の行) {
         }
         ゲーム画面の行::見出しの後の空き => ui.add_space(見出しの後の空きの量),
         ゲーム画面の行::まとまりの間の空き => ui.add_space(まとまりの間の空きの量),
-        ゲーム画面の行::台詞の話者(文) => {
-            ui.label(egui::RichText::new(文).size(台詞の話者の文字の大きさ).color(台詞の話者の色).strong());
-        }
+        ゲーム画面の行::台詞の話者(文) => render台詞の話者(ui, 文),
         ゲーム画面の行::台詞の文(文) => {
             ui.add(egui::Label::new(egui::RichText::new(文).size(台詞の文の文字の大きさ).color(文字の色)).wrap_mode(egui::TextWrapMode::Wrap));
         }
-        ゲーム画面の行::台詞の送り(文) => {
-            ui.label(egui::RichText::new(文).size(台詞の送りの文字の大きさ).color(台詞の送りの色));
-        }
+        ゲーム画面の行::台詞の送り(文) => render台詞の送り(ui, 文),
     }
+}
+
+// 台詞の話者の描き方は1か所に置く。会話の板は、話者の行の高さを空けるために行の値を作らず、この関数を直接呼ぶ。
+pub(super) fn render台詞の話者(ui: &mut egui::Ui, 文: &str) {
+    ui.label(egui::RichText::new(文).size(台詞の話者の文字の大きさ).color(台詞の話者の色).strong());
+}
+
+// 台詞の送りの描き方は1か所に置く。会話の板は、右下へ寄せる配置だけを自分で持ち、文字の見た目はこの関数に任せる。
+pub(super) fn render台詞の送り(ui: &mut egui::Ui, 文: &str) {
+    ui.label(egui::RichText::new(文).size(台詞の送りの文字の大きさ).color(台詞の送りの色));
 }

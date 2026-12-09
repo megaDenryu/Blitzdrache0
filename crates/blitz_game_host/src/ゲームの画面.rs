@@ -14,7 +14,7 @@ mod 見た目の値;
 
 use 会話の板::{calc会話の板の内側の幅, is会話の板, render会話の板};
 use 板の行::render板の行;
-use 見た目の値::{敷く板の色, 板の内側の余白, 板の端からの距離, 板の角の丸み};
+use 見た目の値::{板の背景の色, 板の内側の余白, 板の端からの距離, 板の角の丸み};
 
 /// 宣言された板を、`範囲`の中へ描く。範囲の外には描かない。
 pub fn renderゲームの画面(ctx: &egui::Context, 範囲: egui::Rect, 表示内容: &ゲーム画面の表示内容) {
@@ -25,9 +25,10 @@ pub fn renderゲームの画面(ctx: &egui::Context, 範囲: egui::Rect, 表示�
             ゲーム画面の板の配置::下 => (egui::Align2::CENTER_BOTTOM, egui::vec2(0.0, -板の端からの距離)),
         };
         // 置き位置の基準と範囲の外の切り取りは、egui が `constrain_to` の範囲で決める。範囲が画面全体なら、constrain_to を呼ばない既定と同じ絵になる。
-        egui::Area::new(egui::Id::new(板.名前().as文字列())).constrain_to(範囲).anchor(基準, ずらし量).show(ctx, |ui| {
-            // 地面の明るさは時刻と自動露出で動くため、板を敷かないと読める時刻と読めない時刻ができる。
-            egui::Frame::NONE.fill(敷く板の色).inner_margin(板の内側の余白).corner_radius(板の角の丸み).show(ui, |ui| render板の中身(ui, 範囲, 板));
+        // 板は入力を受けない。エディターのゲームビューの上で、板の下のドラッグとクリックがゲームビューへ届くようにするためである。
+        egui::Area::new(egui::Id::new(板.名前().as文字列())).constrain_to(範囲).anchor(基準, ずらし量).interactable(false).show(ctx, |ui| {
+            // 地面の明るさは時刻と自動露出で動くため、板の背景を置かないと読める時刻と読めない時刻ができる。
+            egui::Frame::NONE.fill(板の背景の色).inner_margin(板の内側の余白).corner_radius(板の角の丸み).show(ui, |ui| render板の中身(ui, 範囲, 板));
         });
     }
 }
