@@ -8,6 +8,7 @@ pub use crate::世界実行def::ゲームの規則def::{
 };
 pub use crate::世界実行def::個体の識別子::エンティティID;
 pub use crate::世界実行def::刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
+pub use crate::世界実行def::刻み境界で確定した動く個体def::刻み境界で確定した動く個体;
 pub use crate::世界実行def::地面の高さ;
 pub use crate::世界実行def::観測の記録::移動の観測の要約;
 pub use crate::時間def::固定刻みの番号;

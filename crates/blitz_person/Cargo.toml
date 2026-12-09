@@ -1,0 +1,16 @@
+[package]
+name = "blitz_person"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 置いた人物の名簿(ベイクした世界に置く人物の並び)の実行時の形(ゲームの側)。配布するゲームに入る。エンジンの語彙と設計解釈マーカーと数学の単位とファイルの基盤と失敗の型の thiserror だけを知る。エディターの核も serde も知らない。
+# 参照: _doc/設計/人物定義の形式とベイクの実装の設計.md の「持ち主と依存の向き」
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_file = { path = "../blitz_file" }
+blitz_math = { path = "../blitz_math" }
+thiserror = { workspace = true }

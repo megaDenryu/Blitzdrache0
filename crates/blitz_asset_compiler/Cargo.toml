@@ -12,6 +12,7 @@ blitz_file = { path = "../blitz_file" }
 blitz_collision = { path = "../blitz_collision" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
+blitz_person = { path = "../blitz_person" }
 blitz_terrain_bake = { path = "../blitz_terrain_bake" }
 thiserror = { workspace = true }
 gltf = { workspace = true }

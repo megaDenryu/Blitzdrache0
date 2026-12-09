@@ -7,7 +7,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
-use blitz_editor_core::{再生中の世界の見せ方, 再生中の世界への書き込み};
+use blitz_editor_core::{プロジェクトフォルダー, 再生中の世界の見せ方, 再生中の世界への書き込み};
 use blitz_editor_view::{ゲームビューの欄へ重ねるもの, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
@@ -81,8 +81,10 @@ impl 再生の層 for ゲームを再生する層 {
         self.始めるまでの状態.生成条件を判定して構成値を残す(表示)
     }
 
-    fn try_編集中の世界を書き出す(&mut self, ファイル: Option<&世界のファイル>, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant) -> 編集中の世界の書き出しResult {
-        self.選び方.編集中の世界を書き出して出どころを答える(ファイル, 借りるもの, 今)
+    fn try_編集中の世界を書き出す(
+        &mut self, ファイル: Option<&世界のファイル>, プロジェクトフォルダー: &プロジェクトフォルダー, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant
+    ) -> 編集中の世界の書き出しResult {
+        self.選び方.編集中の世界を書き出して出どころを答える(ファイル, プロジェクトフォルダー, 借りるもの, 今)
     }
 
     fn try_遊ぶ世界を作る(&mut self, 準備: 再生を始める準備, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant) -> Result<(), 遊ぶ世界の生成Error> {

@@ -1,0 +1,83 @@
+//! 会話の場面: 進行の条件ごとの、人物の居場所と様子と会話。
+
+use blitz_design::{MValueObject, M不変Data};
+
+use crate::{会話, 場所の名前, 場面の条件, 空でない文字列};
+
+/// 会話の場面とは、ある進行の条件が合うときの、人物の居場所と様子と会話を持つ値のことである。会話は必ず持ち、行が0件でもよい。
+/// 進行条件に2つ以上の場面が当てはまったときは、ファイルの中で後に書いた場面が優先される。この約束は、進行に当てはまる場面を選ぶ処理(Issue #496 の第3段階で作る予定)が使い、この値は書いた順を保つだけである。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct 会話の場面 {
+    条件: 場面の条件,
+    居場所: Option<場所の名前>,
+    様子: Option<空でない文字列>,
+    会話: 会話,
+    再度の会話: Option<会話>,
+}
+
+impl M不変Data for 会話の場面 {}
+impl MValueObject for 会話の場面 {}
+
+impl 会話の場面 {
+    /// 会話から作る。条件は持たず(どの進行にも合う)、居場所も様子も2回目の会話も持たない。
+    pub fn new(会話: 会話) -> Self {
+        Self {
+            条件: 場面の条件::default(),
+            居場所: None,
+            様子: None,
+            会話,
+            再度の会話: None,
+        }
+    }
+
+    /// 条件を置き換えた場面。
+    #[must_use]
+    pub fn with条件(self, 条件: 場面の条件) -> Self {
+        Self { 条件, ..self }
+    }
+
+    /// 居場所を置き換えた場面。
+    #[must_use]
+    pub fn with居場所(self, 居場所: 場所の名前) -> Self {
+        Self { 居場所: Some(居場所), ..self }
+    }
+
+    /// 様子を置き換えた場面。
+    #[must_use]
+    pub fn with様子(self, 様子: 空でない文字列) -> Self {
+        Self { 様子: Some(様子), ..self }
+    }
+
+    /// 2回目の会話を置き換えた場面。識別子は数字で始められないため、名前に漢数字を使う。
+    #[must_use]
+    pub fn with再度の会話(self, 再度の会話: 会話) -> Self {
+        Self {
+            再度の会話: Some(再度の会話), ..self
+        }
+    }
+
+    /// 場面が合う進行の条件。
+    pub fn 条件(&self) -> &場面の条件 {
+        &self.条件
+    }
+
+    /// 居場所。書いていなければ無い。
+    pub fn 居場所(&self) -> Option<&場所の名前> {
+        self.居場所.as_ref()
+    }
+
+    /// 様子。書いていなければ無い。
+    pub fn 様子(&self) -> Option<&空でない文字列> {
+        self.様子.as_ref()
+    }
+
+    /// 会話。
+    pub fn 会話(&self) -> &会話 {
+        &self.会話
+    }
+
+    /// 2回目の会話。書いていなければ無い。
+    pub fn 再度の会話(&self) -> Option<&会話> {
+        self.再度の会話.as_ref()
+    }
+}

@@ -21,6 +21,7 @@ pub use blitz_file;
 pub use blitz_game;
 pub use blitz_game_catalog;
 pub use blitz_math;
+pub use blitz_person;
 pub use blitz_render;
 pub use blitz_running_world;
 pub use blitz_scene_conversion;

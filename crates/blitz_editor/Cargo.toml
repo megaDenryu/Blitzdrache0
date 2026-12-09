@@ -31,6 +31,7 @@ blitz_log = { path = "../blitz_log" }
 blitz_math = { path = "../blitz_math" }
 blitz_model_editing_core = { path = "../blitz_model_editing_core" }
 blitz_model_editing_view = { path = "../blitz_model_editing_view" }
+blitz_person_editing_core = { path = "../blitz_person_editing_core", optional = true }
 blitz_prefab_editing_core = { path = "../blitz_prefab_editing_core" }
 blitz_render = { path = "../blitz_render", features = ["重ね描き"] }
 blitz_running_world = { path = "../blitz_running_world", optional = true }
@@ -49,10 +50,10 @@ thiserror = { workspace = true }
 tokio = { workspace = true, features = ["sync"] }
 winit = { workspace = true }
 
-# 試遊: feature `試遊` のときだけ、エンジンの共有DLLとゲームのDLLの読み込み器とホストの部品と動いている世界と世界実行と、編集中の世界の書き出しと開発中のビルドの記録のクレートへの依存を開く(配るエディターには入れない)。
+# 試遊: feature `試遊` のときだけ、エンジンの共有DLLとゲームのDLLの読み込み器とホストの部品と動いている世界と世界実行と、編集中の世界の書き出しと開発中のビルドの記録と、再生の前の書き出しへ渡す人物のフォルダーのクレートへの依存を開く(配るエディターには入れない)。
 # 参照: _doc/設計/試遊のDLLの実装の設計.md の判断1、_doc/設計/試遊のホストの部品の実装の設計.md の2節、_doc/設計/試遊の編集した世界の再生の実装の設計.md の2節
 [features]
-"試遊" = ["dep:blitz_chunk_editing_export", "dep:blitz_dev_build_record", "dep:blitz_engine_shared", "dep:blitz_game_dll_loader", "dep:blitz_game_host", "dep:blitz_running_world", "dep:blitz_world_execution"]
+"試遊" = ["dep:blitz_chunk_editing_export", "dep:blitz_dev_build_record", "dep:blitz_engine_shared", "dep:blitz_game_dll_loader", "dep:blitz_game_host", "dep:blitz_person_editing_core", "dep:blitz_running_world", "dep:blitz_world_execution"]
 
 # Windows 向けのビルドで、実行ファイルへアプリのアイコンをリソースとして埋め込む(build.rs)。
 [build-dependencies]

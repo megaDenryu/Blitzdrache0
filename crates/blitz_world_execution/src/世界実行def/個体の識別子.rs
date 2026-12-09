@@ -4,7 +4,7 @@
 //! 参照: `_doc/計画/ユビキタス言語/エディター/ゲーム制作/確定した語.md`「エンティティID」。
 
 /// 描画先や位置を持たず、動く個体の同一性だけを表す番号。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct エンティティID(u32);
 
 impl エンティティID {

@@ -2,12 +2,14 @@
 
 use blitz_engine::高さ場::高さ場の読み取り器;
 use blitz_game::プレイヤーの位置と向き;
+use blitz_person::置いた人物の名簿;
 
 use super::キツネの場所巡り;
 use super::目的地の地表への置き直し;
 use super::移動と到達判定の有無kind::移動と到達判定の有無Kind;
 use crate::キツネのプレイヤー::キツネのプレイヤーを刻み境界で確定する;
 use blitz_world_execution::ゲームが使う名前::刻み境界で確定したプレイヤー;
+use blitz_world_execution::ゲームが使う名前::刻み境界で確定した動く個体;
 use blitz_world_execution::ゲームが使う名前::固定刻みの番号;
 use blitz_world_execution::ゲームが使う名前::移動の観測の要約;
 use blitz_world_execution::ゲームが使う名前::{ゲームの報告行, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
@@ -54,6 +56,13 @@ impl ゲームの規則 for キツネの場所巡り {
         let 高さ = 読み口.calc大域の水平位置の地表高さ(self.状態.プレイヤーの大域位置());
         let 足元の地面の高さ = blitz_world_execution::ゲームが使う名前::地面の高さ::足元の地面の高さへ写す(高さ);
         self.状態 = self.状態.apply足元の地面の高さ(足元の地面の高さ);
+    }
+
+    // キツネの場所巡りは人物を持たないゲームであり、名簿を受け取っても何もしない。
+    fn on置いた人物の名簿を受け取った(&mut self, _名簿: 置いた人物の名簿, _読み口: &高さ場の読み取り器) {}
+
+    fn iter刻み境界で確定したプレイヤー以外の動く個体(&self) -> impl Iterator<Item = 刻み境界で確定した動く個体> {
+        std::iter::empty()
     }
 
     fn to進行の要約(&self, 移動の観測: 移動の観測の要約, 終了時の固定刻みの番号: 固定刻みの番号) -> Option<ゲーム進行の要約> {

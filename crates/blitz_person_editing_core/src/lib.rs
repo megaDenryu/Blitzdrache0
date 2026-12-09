@@ -1,0 +1,119 @@
+//! 人物定義の道具のコア(ネイティブ版エディターの層5のうち、画面を持たない側)。
+//!
+//! 人物定義とは、1人の人物が誰かを表す定義であり、見出し(識別子と名前と作者)・プロフィール・つながり・RPG の会話の4つの区切りを持つ。位置と見た目は持たない。
+//! 1人1ファイルで、拡張子は `blitzperson`、中身は JSON である。人物定義は層3の `保存できるファイル` を実装する。
+//! 保存の形は、リリースバージョンと開発バージョンの組を、枠と定義した区切りごとに持つ。定義していない区切り(見た目など)は、読み飛ばし、名前を `読んだ人物定義` に残す。
+//! 人物のフォルダーを読む処理は、プロジェクトフォルダーの `人物/` の下の人物定義を全部読み、識別子の重なりと、暫定の配置ファイル `人物/人物の配置.json` が指す人物の存在を確認する。この処理は、最初の1件で止めずに、見つかった問題をすべてまとめて返す。
+//! 配置で指定したチャンクが世界にあるかと、位置がそのチャンクの中にあるかは、世界のファイルを読む書き出し処理で確認する。
+//!
+//! 注意: このクレートはエンジンも描画もゲームも実行時の形も世界のファイルも知らない。直接の依存の向きは、`xtask/src/conform/依存の白リスト/ledger.rs` の白リストを使った検査で機械的に制限している。
+//! 参照: `_doc/設計/人物定義の形式とベイクの実装の設計.md` の判断A0〜A5・B1〜B4・C1・D1・E1。
+
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
+
+#[path = "つながりの相手def.rs"]
+mod つながりの相手def;
+#[path = "ファイルごとの読み飛ばした区切りdef.rs"]
+mod ファイルごとの読み飛ばした区切りdef;
+#[path = "人物のrpgの会話def.rs"]
+mod 人物のrpgの会話def;
+#[path = "人物のつながりdef.rs"]
+mod 人物のつながりdef;
+#[path = "人物のフォルダーdef.rs"]
+mod 人物のフォルダーdef;
+#[path = "人物のフォルダーのread_error.rs"]
+mod 人物のフォルダーのread_error;
+#[path = "人物のフォルダーのパスの宣言.rs"]
+mod 人物のフォルダーのパスの宣言;
+#[path = "人物のフォルダーの問題def.rs"]
+mod 人物のフォルダーの問題def;
+#[path = "人物のプロフィールdef.rs"]
+mod 人物のプロフィールdef;
+#[path = "人物の名前def.rs"]
+mod 人物の名前def;
+#[path = "人物の見出しdef.rs"]
+mod 人物の見出しdef;
+#[path = "人物の識別子def.rs"]
+mod 人物の識別子def;
+#[path = "人物の識別子の生成error.rs"]
+mod 人物の識別子の生成error;
+#[path = "人物の配置def.rs"]
+mod 人物の配置def;
+#[path = "人物の配置ファイルdef.rs"]
+mod 人物の配置ファイルdef;
+#[path = "人物定義def.rs"]
+mod 人物定義def;
+#[path = "会話def.rs"]
+mod 会話def;
+#[path = "会話の場面def.rs"]
+mod 会話の場面def;
+#[path = "会話の行def.rs"]
+mod 会話の行def;
+#[path = "保存の形def.rs"]
+mod 保存の形def;
+#[path = "場所の名前def.rs"]
+mod 場所の名前def;
+#[path = "場面の条件def.rs"]
+mod 場面の条件def;
+#[path = "改行を含まない文字列def.rs"]
+mod 改行を含まない文字列def;
+#[path = "文字列の生成error.rs"]
+mod 文字列の生成error;
+#[path = "時間帯の名前def.rs"]
+mod 時間帯の名前def;
+#[path = "空でない文字列def.rs"]
+mod 空でない文字列def;
+#[path = "章の名前def.rs"]
+mod 章の名前def;
+#[path = "章の範囲def.rs"]
+mod 章の範囲def;
+#[path = "置く人物def.rs"]
+mod 置く人物def;
+#[path = "読み込み中の人物のフォルダーdef.rs"]
+mod 読み込み中の人物のフォルダーdef;
+#[path = "読んだ人物のファイルdef.rs"]
+mod 読んだ人物のファイルdef;
+#[path = "読んだ人物のフォルダーdef.rs"]
+mod 読んだ人物のフォルダーdef;
+#[path = "配置ファイルの保存の形def.rs"]
+mod 配置ファイルの保存の形def;
+
+pub use つながりの相手def::つながりの相手;
+pub use ファイルごとの読み飛ばした区切りdef::ファイルごとの読み飛ばした区切り;
+pub use 人物のrpgの会話def::人物のRPGの会話;
+pub use 人物のつながりdef::人物のつながり;
+pub use 人物のフォルダーdef::人物のフォルダー;
+pub use 人物のフォルダーのread_error::人物のフォルダーのreadError;
+pub use 人物のフォルダーの問題def::人物のフォルダーの問題;
+pub use 人物のプロフィールdef::人物のプロフィール;
+pub use 人物の名前def::人物の名前;
+pub use 人物の見出しdef::人物の見出し;
+pub use 人物の識別子def::人物の識別子;
+pub use 人物の識別子の生成error::人物の識別子の生成Error;
+pub use 人物の配置def::人物の配置;
+pub use 人物の配置ファイルdef::人物の配置ファイル;
+pub use 人物定義def::人物定義;
+pub use 会話def::会話;
+pub use 会話の場面def::会話の場面;
+pub use 会話の行def::会話の行;
+pub use 保存の形def::{人物定義のreadError, 定義した区切り, 読んだ人物定義};
+pub use 場所の名前def::場所の名前;
+pub use 場面の条件def::場面の条件;
+pub use 改行を含まない文字列def::改行を含まない文字列;
+pub use 文字列の生成error::文字列の生成Error;
+pub use 時間帯の名前def::時間帯の名前;
+pub use 空でない文字列def::空でない文字列;
+pub use 章の名前def::章の名前;
+pub use 章の範囲def::章の範囲;
+pub use 置く人物def::置く人物;
+pub use 読んだ人物のフォルダーdef::読んだ人物のフォルダー;
+pub use 配置ファイルの保存の形def::人物の配置ファイルのreadError;
+
+use 人物のフォルダーのパスの宣言::人物定義のパス;
+use 読み込み中の人物のフォルダーdef::読み込み中の人物のフォルダー;
+use 読んだ人物のファイルdef::読んだ人物のファイル;
