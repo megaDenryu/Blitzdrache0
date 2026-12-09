@@ -10,7 +10,7 @@ use super::super::super::内容ハッシュdef::内容ハッシュ;
 use super::super::チャンクの欄;
 
 /// 形式宣言と見出しが占める行数。チャンクの行の行番号はこの次から始まる。
-const 見出しが占める行数: usize = 5;
+pub(super) const 見出しが占める行数: usize = 5;
 
 pub(super) fn try_チャンクの行一覧を読む(行一覧: &[&str]) -> Result<BTreeMap<チャンク座標, 内容ハッシュ>, 生成台帳の読み書きError> {
     let mut 記録 = BTreeMap::new();
