@@ -4,7 +4,7 @@
 use blitz_person_editing_core::{人物のフォルダー, 人物のフォルダーのreadError, 読んだ人物のフォルダー};
 
 /// 人物のフォルダーを読んだ結果とは、人物のフォルダーを1回読んで得た、確認済みのフォルダーか、読めなかった理由のことである。
-#[derive(Debug, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub(in crate::再生の層の実装def) struct 人物のフォルダーを読んだ結果(Result<読んだ人物のフォルダー, 人物のフォルダーのreadError>);
 
 impl 人物のフォルダーを読んだ結果 {

@@ -12,14 +12,14 @@ use super::主スレッドの知らせdef::主スレッドの知らせ;
 use super::人物の見張り;
 use super::人物の焼き直し;
 use super::焼き直しのスレッドの本体def::焼き直しのスレッドの本体;
-use super::焼き直しの結果def::焼き直しの結果;
+use super::試みを添えた結果def::試みを添えた結果;
 
 const スレッドの名前: &str = "人物の焼き直し";
 const 文字列でない本文の代わりの文: &str = "本文が文字列でない異常停止だった";
 
 /// スレッドとの口とは、焼き直しのスレッドから結果を受ける口と、扱い終えたと知らせる口と、スレッドの終わりを待つ口の組のことである。スレッドを始めたときに作り、止めるときに使い切る。設計解釈マーカーを付けない。
 pub(super) struct スレッドとの口 {
-    結果の受け口: Receiver<焼き直しの結果>,
+    結果の受け口: Receiver<試みを添えた結果>,
     扱い終えた知らせの送り口: Sender<主スレッドの知らせ>,
     スレッド: JoinHandle<()>,
 }
@@ -39,7 +39,7 @@ impl スレッドとの口 {
     }
 
     /// 届いている結果を1つ受け取る。何も届いていなければ無い。スレッドが終わっていて、もう届かないなら失敗を返す。
-    pub(super) fn try_受け取る(&self) -> Result<Option<焼き直しの結果>, RecvError> {
+    pub(super) fn try_受け取る(&self) -> Result<Option<試みを添えた結果>, RecvError> {
         match self.結果の受け口.try_recv() {
             Ok(結果) => Ok(Some(結果)),
             Err(TryRecvError::Empty) => Ok(None),
