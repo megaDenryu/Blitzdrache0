@@ -870,6 +870,7 @@ dependencies = [
  "blitz_component_behavior",
  "blitz_design",
  "blitz_engine",
+ "blitz_file",
  "blitz_game",
  "blitz_game_catalog",
  "blitz_game_derive",

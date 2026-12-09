@@ -25,5 +25,7 @@ blitz_render = { path = "../blitz_render" }
 [features]
 editor = ["dep:blitz_game_catalog"]
 
+# blitz_file は、完了条件のテストが一時ディレクトリへ名簿とカタログのファイルを作るため。
 [dev-dependencies]
+blitz_file = { path = "../blitz_file" }
 blitz_world_execution = { path = "../blitz_world_execution", features = ["test準備"] }
