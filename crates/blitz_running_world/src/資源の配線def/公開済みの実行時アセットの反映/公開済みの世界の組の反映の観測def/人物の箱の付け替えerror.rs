@@ -8,3 +8,9 @@
 pub struct 人物の箱の付け替えError {
     レンダラーの失敗: blitz_render::レンダラーError,
 }
+
+impl 人物の箱の付け替えError {
+    pub(crate) fn fromレンダラーの失敗(レンダラーの失敗: blitz_render::レンダラーError) -> Self {
+        Self { レンダラーの失敗 }
+    }
+}
