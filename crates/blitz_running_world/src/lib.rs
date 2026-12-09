@@ -26,6 +26,8 @@ mod スキンと布の入力の出どころdef;
 mod フレーム間隔計測def;
 #[path = "プレイヤー位置源def.rs"]
 mod プレイヤー位置源def;
+#[path = "人物の箱の描画束def.rs"]
+mod 人物の箱の描画束def;
 #[path = "先に確保する標本の本数def.rs"]
 mod 先に確保する標本の本数def;
 #[path = "再生の構成値def.rs"]
