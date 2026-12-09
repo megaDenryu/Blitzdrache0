@@ -5,11 +5,11 @@ use std::process::ExitCode;
 use blitz_editor_core::プロジェクトフォルダー;
 use blitz_file::絶対ディレクトリパス;
 use blitz_person_editing_core::{人物のフォルダー, 人物のフォルダーのreadError, 読んだ人物のフォルダー};
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
-use crate::引数::出力の形;
 use crate::出力::{print結果のjson, 出力の接頭辞};
 use crate::問題の出力::問題をjsonにする;
+use crate::引数::出力の形;
 
 pub(super) fn try_読む(プロジェクト: &絶対ディレクトリパス) -> Result<読んだ人物のフォルダー, 人物のフォルダーのreadError> {
     人物のフォルダー::fromプロジェクトフォルダー(&プロジェクトフォルダー::new(プロジェクト.clone())).try_読む()

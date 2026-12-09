@@ -5,7 +5,7 @@ use blitz_editor_core::プロジェクトフォルダー;
 use blitz_file::絶対ファイルパス;
 use blitz_progress::進行の定義;
 
-use crate::{進行のパス, 進行の定義のファイル, 進行の定義のreadError};
+use crate::{進行のパス, 進行の定義のreadError, 進行の定義のファイル};
 
 /// 進行のフォルダーとは、プロジェクトフォルダーの中の、進行の定義のファイルの場所のことである。パスは `パスの木!` で1か所に宣言する。
 #[derive(Debug, Clone, PartialEq, Eq)]

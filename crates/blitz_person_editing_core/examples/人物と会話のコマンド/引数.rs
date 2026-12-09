@@ -83,7 +83,9 @@ fn try_parse残りの引数list(引数list: &[String], 受け付ける引数名l
 fn try_take共通の指定(値: &mut 引数の値) -> Result<共通の指定, String> {
     let プロジェクト = 絶対ディレクトリパス::try_from起動引数(try_take必須の値(&mut 値.値map, "--project")?).map_err(|エラー| format!("--project: {エラー}"))?;
     let 人物 = 値.値map.remove("--person").map(|文字列| 人物の識別子::try_new(文字列).map_err(|エラー| format!("--person: {エラー}"))).transpose()?;
-    Ok(共通の指定 { プロジェクト, 出力: 値.出力, 人物 })
+    Ok(共通の指定 {
+        プロジェクト, 出力: 値.出力, 人物
+    })
 }
 
 fn try_take必須の値(値map: &mut BTreeMap<String, String>, 引数名: &str) -> Result<String, String> {

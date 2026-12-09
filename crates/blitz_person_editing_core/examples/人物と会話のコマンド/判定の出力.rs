@@ -2,7 +2,7 @@
 
 use blitz_person_editing_core::{進行に照らした人物, 進行に照らした場面};
 use blitz_rpg_conversation::会話の場面の判定;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use crate::会話の出力::{print会話, 会話をjsonにする};
 

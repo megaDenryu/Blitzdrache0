@@ -72,22 +72,22 @@ mod 文字列の生成error;
 mod 空でないlist;
 #[path = "空でない文字列def.rs"]
 mod 空でない文字列def;
-#[path = "進行の条件を持つ人物定義def.rs"]
-mod 進行の条件を持つ人物定義def;
 #[path = "章の範囲def.rs"]
 mod 章の範囲def;
 #[path = "置く人物def.rs"]
 mod 置く人物def;
-#[path = "進行に照らした人物def.rs"]
-mod 進行に照らした人物def;
-#[path = "進行に照らした場面def.rs"]
-mod 進行に照らした場面def;
 #[path = "読み込み中の人物のフォルダーdef.rs"]
 mod 読み込み中の人物のフォルダーdef;
 #[path = "読んだ人物のファイルdef.rs"]
 mod 読んだ人物のファイルdef;
 #[path = "読んだ人物のフォルダーdef.rs"]
 mod 読んだ人物のフォルダーdef;
+#[path = "進行に照らした人物def.rs"]
+mod 進行に照らした人物def;
+#[path = "進行に照らした場面def.rs"]
+mod 進行に照らした場面def;
+#[path = "進行の条件を持つ人物定義def.rs"]
+mod 進行の条件を持つ人物定義def;
 #[path = "配置ファイルの保存の形def.rs"]
 mod 配置ファイルの保存の形def;
 
@@ -118,13 +118,13 @@ pub use 文字列の生成error::文字列の生成Error;
 pub use 空でない文字列def::空でない文字列;
 pub use 章の範囲def::章の範囲;
 pub use 置く人物def::置く人物;
+pub use 読んだ人物のフォルダーdef::読んだ人物のフォルダー;
 pub use 進行に照らした人物def::進行に照らした人物;
 pub use 進行に照らした場面def::進行に照らした場面;
-pub use 読んだ人物のフォルダーdef::読んだ人物のフォルダー;
 pub use 配置ファイルの保存の形def::人物の配置ファイルのreadError;
 
 use 人物のフォルダーのパスの宣言::人物定義のパス;
 use 台詞の識別子の畳み込みdef::台詞の識別子の畳み込み;
-use 進行の条件を持つ人物定義def::進行の条件を持つ人物定義;
 use 読み込み中の人物のフォルダーdef::読み込み中の人物のフォルダー;
 use 読んだ人物のファイルdef::読んだ人物のファイル;
+use 進行の条件を持つ人物定義def::進行の条件を持つ人物定義;

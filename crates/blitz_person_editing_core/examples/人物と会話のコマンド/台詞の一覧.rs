@@ -3,12 +3,12 @@
 use std::process::ExitCode;
 
 use blitz_person_editing_core::進行に照らした人物;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
-use crate::引数::{出力の形, 共通の指定};
+use crate::人物の選択::try_人物を選ぶ;
 use crate::会話の出力::{print会話, 会話をjsonにする, 条件をjsonにする, 条件を文にする};
 use crate::出力::{print結果のjson, 出力の接頭辞, 失敗を出して終わる};
-use crate::人物の選択::try_人物を選ぶ;
+use crate::引数::{共通の指定, 出力の形};
 use crate::読み込み::{try_読む, 読めなかった結果を出して終わる};
 
 const コマンド名: &str = "list-dialogue";

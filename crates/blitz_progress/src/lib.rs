@@ -10,16 +10,16 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "空でない文字列def.rs"]
-mod 空でない文字列def;
 #[path = "名前の重なりdef.rs"]
 mod 名前の重なりdef;
-#[path = "時間帯の指定def.rs"]
-mod 時間帯の指定def;
 #[path = "時間帯の名前def.rs"]
 mod 時間帯の名前def;
+#[path = "時間帯の指定def.rs"]
+mod 時間帯の指定def;
 #[path = "時間帯の番号def.rs"]
 mod 時間帯の番号def;
+#[path = "空でない文字列def.rs"]
+mod 空でない文字列def;
 #[path = "章の名前def.rs"]
 mod 章の名前def;
 #[path = "章の番号def.rs"]
@@ -28,8 +28,6 @@ mod 章の番号def;
 mod 章の番号の範囲def;
 #[path = "章の番号の範囲の生成error.rs"]
 mod 章の番号の範囲の生成error;
-#[path = "進行の条件def.rs"]
-mod 進行の条件def;
 #[path = "進行の名前の生成error.rs"]
 mod 進行の名前の生成error;
 #[path = "進行の定義def.rs"]
@@ -40,20 +38,22 @@ mod 進行の定義の生成error;
 mod 進行の時点def;
 #[path = "進行の時点の特定error.rs"]
 mod 進行の時点の特定error;
+#[path = "進行の条件def.rs"]
+mod 進行の条件def;
 
 pub use 名前の重なりdef::名前の重なり;
-pub use 時間帯の指定def::時間帯の指定;
 pub use 時間帯の名前def::時間帯の名前;
+pub use 時間帯の指定def::時間帯の指定;
 pub use 時間帯の番号def::時間帯の番号;
 pub use 章の名前def::章の名前;
 pub use 章の番号def::章の番号;
 pub use 章の番号の範囲def::章の番号の範囲;
 pub use 章の番号の範囲の生成error::章の番号の範囲の生成Error;
-pub use 進行の条件def::進行の条件;
 pub use 進行の名前の生成error::進行の名前の生成Error;
 pub use 進行の定義def::進行の定義;
 pub use 進行の定義の生成error::進行の定義の生成Error;
 pub use 進行の時点def::進行の時点;
 pub use 進行の時点の特定error::進行の時点の特定Error;
+pub use 進行の条件def::進行の条件;
 
 use 空でない文字列def::空でない文字列;

@@ -5,10 +5,10 @@ use std::process::ExitCode;
 use blitz_editor_core::プロジェクトフォルダー;
 use blitz_person_editing_core::読んだ人物のフォルダー;
 use blitz_progress_editing_core::進行のフォルダー;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
-use crate::引数::{出力の形, 共通の指定};
 use crate::出力::{print結果のjson, 出力の接頭辞};
+use crate::引数::{共通の指定, 出力の形};
 use crate::読み込み::{try_読む, 読めなかった結果を出して終わる};
 
 const コマンド名: &str = "check-people";
@@ -56,7 +56,11 @@ fn 成功のjson(進行の定義のファイルの欄map: Map<String, Value>, �
 
 fn print成功(進行: &進行のフォルダー, フォルダー: &読んだ人物のフォルダー) {
     let 定義 = フォルダー.進行の定義();
-    let ファイルの状態 = if 進行.ファイル().在るか() { "ある" } else { "無い。章も時間帯も0件の進行の定義として読んだ" };
+    let ファイルの状態 = if 進行.ファイル().在るか() {
+        "ある"
+    } else {
+        "無い。章も時間帯も0件の進行の定義として読んだ"
+    };
     println!("{出力の接頭辞} {コマンド名} 検査に通った");
     println!("進行の定義のファイル: {}({ファイルの状態})", 進行.ファイル());
     println!("章: {}件、時間帯: {}件", 定義.章list().len(), 定義.時間帯list().len());

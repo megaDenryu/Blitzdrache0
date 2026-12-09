@@ -52,8 +52,7 @@ impl 進行の定義 {
             (None, Some(_)) => Err(進行の時点の特定Error::章が無い { 章: 章.clone() }),
             (Some(_), None) => Err(進行の時点の特定Error::時間帯が無い { 時間帯: 時間帯.clone() }),
             (None, None) => Err(進行の時点の特定Error::章も時間帯も無い {
-                章: 章.clone(),
-                時間帯: 時間帯.clone(),
+                章: 章.clone(), 時間帯: 時間帯.clone()
             }),
         }
     }

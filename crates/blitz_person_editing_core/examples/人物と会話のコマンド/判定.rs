@@ -4,12 +4,12 @@ use std::process::ExitCode;
 
 use blitz_progress::{時間帯の名前, 章の名前};
 use blitz_rpg_conversation::会話の場面の判定;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
-use crate::引数::{出力の形, 共通の指定};
+use crate::人物の選択::try_人物を選ぶ;
 use crate::出力::{print結果のjson, 出力の接頭辞, 失敗を出して終わる};
 use crate::判定の出力::{print人物の判定, 人物の判定をjsonにする};
-use crate::人物の選択::try_人物を選ぶ;
+use crate::引数::{共通の指定, 出力の形};
 use crate::読み込み::{try_読む, 読めなかった結果を出して終わる};
 
 const コマンド名: &str = "judge-scenes";
@@ -42,7 +42,14 @@ pub(super) fn 場面を判定する(指定: &共通の指定, 章: &章の名前
             }));
         }
         出力の形::人が読む => {
-            println!("{出力の接頭辞} {コマンド名} 章「{}」(番号{})・時間帯「{}」(番号{})で判定した: {}人", 章.文字列(), 時点.章().位置(), 時間帯.文字列(), 時点.時間帯().位置(), 判定list.len());
+            println!(
+                "{出力の接頭辞} {コマンド名} 章「{}」(番号{})・時間帯「{}」(番号{})で判定した: {}人",
+                章.文字列(),
+                時点.章().位置(),
+                時間帯.文字列(),
+                時点.時間帯().位置(),
+                判定list.len()
+            );
             for (人物, 判定) in &判定list {
                 print人物の判定(人物, 判定);
             }

@@ -17,7 +17,7 @@ impl 時間帯の名前 {
     /// 文字列から作る。空か空白だけなら断る。
     pub fn try_new(文字列: String) -> Result<Self, 進行の名前の生成Error> {
         Ok(Self {
-            本体: 空でない文字列::try_new(文字列)?,
+            本体: 空でない文字列::try_new(文字列)?
         })
     }
 

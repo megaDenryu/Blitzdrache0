@@ -9,13 +9,13 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "会話の場面の判定対象def.rs"]
-mod 会話の場面の判定対象def;
 #[path = "会話の場面の判定def.rs"]
 mod 会話の場面の判定def;
+#[path = "会話の場面の判定対象def.rs"]
+mod 会話の場面の判定対象def;
 #[path = "台詞の識別子def.rs"]
 mod 台詞の識別子def;
 
-pub use 会話の場面の判定対象def::会話の場面の判定対象;
 pub use 会話の場面の判定def::会話の場面の判定;
+pub use 会話の場面の判定対象def::会話の場面の判定対象;
 pub use 台詞の識別子def::台詞の識別子;

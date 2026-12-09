@@ -1,6 +1,6 @@
 //! 人物のフォルダーの問題の出力。問題の種類と表示の文を全部に持たせ、場面の条件の問題には欄を足す。
 
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 use blitz_person_editing_core::{人物のフォルダーの問題, 場面の条件の誤り};
 
