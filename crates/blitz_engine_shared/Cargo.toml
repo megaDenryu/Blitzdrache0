@@ -31,7 +31,9 @@ blitz_game_catalog = { path = "../blitz_game_catalog" }
 blitz_game_derive = { path = "../blitz_game_derive" }
 blitz_math = { path = "../blitz_math" }
 blitz_person = { path = "../blitz_person" }
+blitz_progress = { path = "../blitz_progress" }
 blitz_render = { path = "../blitz_render" }
+blitz_rpg_conversation = { path = "../blitz_rpg_conversation" }
 blitz_running_world = { path = "../blitz_running_world" }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_shader_spirv = { path = "../blitz_shader_spirv" }

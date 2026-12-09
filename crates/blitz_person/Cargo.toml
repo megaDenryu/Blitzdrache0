@@ -6,11 +6,13 @@ version.workspace = true
 [lints]
 workspace = true
 
-# 置いた人物の名簿(ベイクした世界に置く人物の並び)の実行時の形(ゲームの側)。配布するゲームに入る。エンジンの語彙と設計解釈マーカーと数学の単位とファイルの基盤と失敗の型の thiserror だけを知る。エディターの核も serde も知らない。
-# 参照: _doc/設計/人物定義の形式とベイクの実装の設計.md の「持ち主と依存の向き」
+# 置いた人物の名簿(ベイクした世界に置く人物の並び)と台本(進行の定義と人物ごとの会話の場面)の実行時の形(ゲームの側)。配布するゲームに入る。エンジンの語彙と設計解釈マーカーと数学の単位とファイルの基盤と進行の定義と会話の判定の規則と失敗の型の thiserror だけを知る。エディターの核も serde も知らない。
+# 参照: _doc/設計/人物定義の形式とベイクの実装の設計.md の「持ち主と依存の向き」、_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md の判断1
 [dependencies]
 blitz_design = { path = "../blitz_design" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_file = { path = "../blitz_file" }
 blitz_math = { path = "../blitz_math" }
+blitz_progress = { path = "../blitz_progress" }
+blitz_rpg_conversation = { path = "../blitz_rpg_conversation" }
 thiserror = { workspace = true }

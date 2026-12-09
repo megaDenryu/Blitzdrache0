@@ -89,8 +89,8 @@ pub(crate) mod 観測の記録;
 #[path = "世界実行def/遊ばない起動の世界実行def.rs"]
 mod 遊ばない起動の世界実行def;
 #[cfg(test)]
-#[path = "世界実行def/順序を確かめるテスト用のゲームdef.rs"]
-mod 順序を確かめるテスト用のゲームdef;
+#[path = "世界実行def/順序を観測するテスト用のゲームdef.rs"]
+mod 順序を観測するテスト用のゲームdef;
 
 pub(crate) use crate::ゲーム画面の表示内容def::ゲーム画面の表示内容;
 pub(crate) use crate::操作入力の分配::刻みごとの操作入力;

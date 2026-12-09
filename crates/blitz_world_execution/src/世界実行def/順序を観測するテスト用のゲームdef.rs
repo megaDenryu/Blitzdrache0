@@ -3,7 +3,7 @@
 
 use blitz_engine::高さ場::高さ場の読み取り器;
 use blitz_game::移動の観測結果;
-use blitz_person::置いた人物の名簿;
+use blitz_person::{人物の名簿と台本, 置いた人物の名簿};
 
 use super::contract::{ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
 use super::ゲームの規則;
@@ -31,18 +31,18 @@ impl 物理の前が渡す値 {
     }
 }
 
-pub(super) struct 順序を確かめるテスト用のゲーム {
+pub(super) struct 順序を観測するテスト用のゲーム {
     記録: 呼ばれた処理の記録,
     物理の前を呼んだ回数: u64,
 }
 
-impl 順序を確かめるテスト用のゲーム {
+impl 順序を観測するテスト用のゲーム {
     pub(super) fn new(記録: 呼ばれた処理の記録) -> Self {
         Self { 記録, 物理の前を呼んだ回数: 0 }
     }
 }
 
-impl ゲームの規則 for 順序を確かめるテスト用のゲーム {
+impl ゲームの規則 for 順序を観測するテスト用のゲーム {
     type 周期 = テスト用の周期Kind;
     type 物理の後へ渡す値 = 物理の前が渡す値;
 
@@ -77,7 +77,7 @@ impl ゲームの規則 for 順序を確かめるテスト用のゲーム {
         0
     }
 
-    fn on人物の名簿を差し替えた(&mut self, _名簿: 置いた人物の名簿, _読み口: &高さ場の読み取り器) {}
+    fn on人物の名簿を差し替えた(&mut self, _名簿と台本: 人物の名簿と台本, _読み口: &高さ場の読み取り器) {}
 
     fn iter刻み境界で確定したプレイヤー以外の動く個体(&self) -> impl Iterator<Item = 刻み境界で確定した動く個体> {
         std::iter::empty()
