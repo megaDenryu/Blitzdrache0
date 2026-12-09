@@ -30,7 +30,7 @@ impl 声の受け渡し所 {
     pub(super) fn take次の命令(&self) -> Option<番号付きの声の命令> {
         match self.次の命令.try_lock() {
             Ok(mut 枠) => 枠.take(),
-            Err(TryLockError::Poisoned(破損した枠)) => 破損した枠.into_inner().take(),
+            Err(TryLockError::Poisoned(毒された枠)) => 毒された枠.into_inner().take(),
             Err(TryLockError::WouldBlock) => None,
         }
     }
