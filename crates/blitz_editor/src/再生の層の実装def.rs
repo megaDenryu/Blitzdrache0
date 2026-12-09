@@ -23,6 +23,8 @@ mod 再生中の状態def;
 mod 前回の再生の選択肢def;
 #[path = "再生の層の実装def/動いている世界のエラーの変換.rs"]
 mod 動いている世界のエラーの変換;
+#[path = "再生の層の実装def/書き出しの決まりdef.rs"]
+mod 書き出しの決まりdef;
 #[path = "再生の層の実装def/焼き場の写しdef.rs"]
 mod 焼き場の写しdef;
 #[path = "再生の層の実装def/編集中の世界の書き出しdef.rs"]
