@@ -1,6 +1,5 @@
 //! 進行に照らした場面: 名前で書いた会話の場面と、それを進行の定義の番号へ解いた条件の組。
 
-use blitz_design::{MValueObject, M不変Data};
 use blitz_progress::解いた進行の条件;
 use blitz_rpg_conversation::会話で選ぶ場面;
 
@@ -13,9 +12,6 @@ pub struct 進行に照らした場面<'人物> {
     場面: &'人物 会話の場面,
     条件: &'人物 解いた進行の条件,
 }
-
-impl M不変Data for 進行に照らした場面<'_> {}
-impl MValueObject for 進行に照らした場面<'_> {}
 
 impl<'人物> 進行に照らした場面<'人物> {
     // 条件が場面の条件を解いたものであることは、読んだ人物のフォルダーを作る側が確認済みである。
