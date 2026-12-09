@@ -8,8 +8,8 @@
 
 #[path = "draw_bundle_ledger.rs"]
 mod draw_bundle_ledger;
-#[path = "persistent_bundles.rs"]
-mod persistent_bundles;
+#[path = "常駐する描画束の状態def.rs"]
+mod 常駐する描画束の状態def;
 #[path = "streaming.rs"]
 mod streaming;
 #[path = "visibility.rs"]
