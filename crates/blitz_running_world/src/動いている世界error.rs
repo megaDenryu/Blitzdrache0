@@ -24,7 +24,7 @@ pub enum 動いている世界Error {
     高さ場読込失敗(#[from] blitz_engine::高さ場::高さ場のreadError),
     /// 置いた人物の名簿をカタログから読み込めなかった。人物を持たないゲームでも、壊れた名簿は起動を止める。
     #[error("置いた人物の名簿の読込に失敗した: {0}")]
-    人物の名簿読込失敗(#[from] blitz_world_execution::ホストが使う名前::人物の名簿のreadError),
+    人物の名簿読込失敗(#[from] blitz_world_execution::ホストが使う名前::ゲームへ渡す人物の名簿と台本のreadError),
     /// 人物の箱の描画束を組めなかった。
     #[error("人物の箱の描画束を組めない: {0}")]
     人物の箱の描画束の組み立て失敗(#[from] crate::人物の箱の描画束def::人物の箱の描画束の生成Error),
