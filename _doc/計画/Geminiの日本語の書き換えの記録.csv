@@ -2804,7 +2804,7 @@ crates/blitz_editor/src/再生の層の実装def/ゲームへの入力の受け�
 crates/blitz_editor/src/再生の層の実装def/ゲームを再生する層def.rs,0893716c17a38e5d4fc9163c16c525fa278a2155,2026-12-08
 crates/blitz_editor/src/再生の層の実装def/ゲームを再生する層def/再生の層のトレイトの実装.rs,4d0e5fe5c6b778c67d87c513cb0fc7da73df0840,2026-12-09
 crates/blitz_editor/src/再生の層の実装def/ゲームを再生する層def/再生を始めるまでの状態def.rs,9d59e8d2152965bebd99b208b2fa9a6b8d3423ce,2026-12-08
-crates/blitz_editor/src/再生の層の実装def/再生の層のお知らせ.rs,b5c68071f692f96f4a2cfc9a1c6f93778534a0f9,2026-12-09
+crates/blitz_editor/src/再生の層の実装def/再生の層のお知らせ.rs,c26af7782a2dbbda85f979b81b75c63f2adfabc6,2026-12-09
 crates/blitz_editor/src/再生の層の実装def/再生の選択肢listの状態def.rs,b67113b08560ede0290c8308b7ec6b6353ba7533,2026-12-08
 crates/blitz_editor/src/再生の層の実装def/再生の選択肢listの状態def/再生の選択肢listを読んだ結果def.rs,39a0b3635da4e95da96ed6d93ba3ff974e56c633,2026-12-08
 crates/blitz_editor/src/再生の層の実装def/再生の選択肢listの状態def/遊べる世界の説明の文.rs,5e4c66289efab4290dc696bdf43d438bf33181dc,2026-12-08
@@ -4391,7 +4391,7 @@ crates/blitz_game_rules/src/テストツール/仕様/人物の高さの置き�
 crates/blitz_game_rules/src/プレイヤーを見せる.rs,44144d3df797ae2837125f4e05b2ad6fd6037668,2026-12-08
 crates/blitz_game_rules/src/人物のいる世界を歩くdef.rs,95d40b754f3c46330502d2c1d2b54540dbcf992f,2026-12-09
 crates/blitz_game_rules/src/人物のいる世界を歩くdef/ゲームの中の人物def.rs,8161ffd9a089591bc0d2909ca6d2c5306fcb346d,2026-12-09
-crates/blitz_game_rules/src/人物のいる世界を歩くdef/ゲームの中の人物list.rs,4f0c46842815e88db82505769674da45f6a85c96,2026-12-09
+crates/blitz_game_rules/src/人物のいる世界を歩くdef/ゲームの中の人物list.rs,ffd0606a669e471ac24ef9870d74a750efb3e61a,2026-12-09
 crates/blitz_game_rules/src/人物のいる世界を歩くdef/ゲームの規則の実装.rs,ac09b53d8529f95a623fcfe009e97360becddca0,2026-12-09
 crates/blitz_game_rules/src/再生の選択肢def.rs,9c8aeda0cc30d7909f6d8b9b6eedbcefe9d12f61,2026-12-09
 crates/blitz_game_rules/src/歩くだけdef.rs,45aa50d49429c0a4551a3ac71469468f20bc829a,2026-12-09
