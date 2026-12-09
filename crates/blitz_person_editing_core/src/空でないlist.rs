@@ -20,6 +20,13 @@ impl<要素> 空でないList<要素> {
         Self { 先頭: Box::new(先頭), 残り: Vec::new() }
     }
 
+    // 要素を先頭から順に集めた List にする。要素が0件なら None を返す。
+    pub(crate) fn from要素のiter(要素の列: impl IntoIterator<Item = 要素>) -> Option<Self> {
+        let mut 要素の列 = 要素の列.into_iter();
+        let 先頭 = 要素の列.next()?;
+        Some(Self { 先頭: Box::new(先頭), 残り: 要素の列.collect() })
+    }
+
     // 後ろへ別の List をつなげる。
     pub(crate) fn 連結する(mut self, 後ろ: Self) -> Self {
         self.残り.push(*後ろ.先頭);
