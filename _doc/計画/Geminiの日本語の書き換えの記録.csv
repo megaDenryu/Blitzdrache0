@@ -17,7 +17,7 @@ _doc/設計/エディターの部品の型の実装の設計.md,575c0f98465e5578
 _doc/設計/カタログの口の実装の設計.md,f47d142074de5ec4812cdf6cd4a6c03a0b6d7a92,2026-12-09
 _doc/設計/パネルの層の分解の実装の設計.md,4b0ed9bb1a91947b79b4f228862418b3c75c2232,2026-12-09
 _doc/設計/人物定義.md,69351ef6779e70355b742b575661ed27bbfdef57,2026-12-09
-_doc/設計/人物定義の形式とベイクの実装の設計.md,54663690ff8631bfa79b8ff02924af0287836c92,2026-12-09
+_doc/設計/人物定義の形式とベイクの実装の設計.md,45d1c94340e0bfe5bdc0d61914316c642ff1322b,2026-12-09
 _doc/設計/人物定義の書き方.md,ee180084b6d287f3ce8c3975defdcf3dad7f2ce5,2026-12-09
 crates/blitz_app/src/app.rs,87d006bd760d6fa3e65a54e656fc82a560de6d1f,2026-12-08
 crates/blitz_app/src/app/create.rs,c1c9ed3aa68effe72b31a15620e5244cef8fccea,2026-12-08
