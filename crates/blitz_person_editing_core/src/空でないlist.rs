@@ -2,12 +2,17 @@
 //!
 //! 失敗を List で返す関数が、失敗なのに List が空という状態を作れないようにするために使う。先頭を必ず持つので、空の List は作れない。
 
-/// 空でないListとは、先頭の要素と、残りの要素の List の組のことである。要素は1件以上ある。先頭は `Box` で持つ。要素が大きくても、失敗の側に置く値が clippy の `result_large_err` の大きさを超えないようにするためである。
+use blitz_design::{MValueObject, M不変Data};
+
+/// 空でないListとは、先頭の要素と、残りの要素の List の組のことである。要素は1件以上ある。要素が不変な値のときだけ、この List も `M不変Data` と `MValueObject` を名乗る(要素が参照を持つ型のときは名乗らない)。先頭は `Box` で持つ。要素が大きくても、失敗の側に置く値が clippy の `result_large_err` の大きさを超えないようにするためである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 空でないList<要素> {
     先頭: Box<要素>,
     残り: Vec<要素>,
 }
+
+impl<要素: M不変Data> M不変Data for 空でないList<要素> {}
+impl<要素: MValueObject> MValueObject for 空でないList<要素> {}
 
 impl<要素> 空でないList<要素> {
     /// 要素を、先頭から順に参照で並べる。1件以上ある。

@@ -56,9 +56,9 @@ impl 会話の場面 {
         }
     }
 
-    /// 話す順に会話を並べる。会話、続けて書いてあれば2回目の会話である。話した回数から会話を選ぶ規則(`blitz_rpg_conversation` の `話した回数::会話を選ぶ`)へ渡す。
+    /// 話す順に会話を並べる。会話、続けて行のある2回目の会話である。2回目の会話を省いたときと、空の配列で書いたときは、会話だけを並べる。話した回数から会話を選ぶ規則(`blitz_rpg_conversation` の `話した回数::会話を選ぶ`)へ渡す。
     pub fn iter話す順の会話(&self) -> impl Iterator<Item = &会話> {
-        std::iter::once(&self.会話).chain(self.再度の会話.as_ref())
+        std::iter::once(&self.会話).chain(self.再度の会話.as_ref().filter(|会話| !会話.行list().is_empty()))
     }
 
     /// 場面の条件(章と時間帯を名前で書いたもの)。
