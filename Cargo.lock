@@ -882,6 +882,7 @@ dependencies = [
  "blitz_render",
  "blitz_rpg_conversation",
  "blitz_world_execution",
+ "serde_json",
 ]
 
 [[package]]
