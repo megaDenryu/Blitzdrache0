@@ -67,8 +67,25 @@ impl<'内容> 名簿の内容の読み手<'内容> {
         Err(バイト列の読み書きError::未読末尾(self.残り.len()))
     }
 
-    fn try_readu32(&mut self) -> Result<u32, バイト列の読み書きError> {
+    pub(crate) fn try_readu32(&mut self) -> Result<u32, バイト列の読み書きError> {
         Ok(u32::from_le_bytes(self.try_read4バイト()?))
+    }
+
+    pub(crate) fn try_readu64(&mut self) -> Result<u64, バイト列の読み書きError> {
+        let (先頭, 残り) = self.残り.split_first_chunk::<8>().ok_or(バイト列の読み書きError::内容終端)?;
+        self.残り = 残り;
+        Ok(u64::from_le_bytes(*先頭))
+    }
+
+    // 有無を1バイトから読む。0と1以外は断る。
+    pub(crate) fn try_read有無(&mut self) -> Result<bool, バイト列の読み書きError> {
+        let (先頭, 残り) = self.残り.split_first().ok_or(バイト列の読み書きError::内容終端)?;
+        self.残り = 残り;
+        match *先頭 {
+            0 => Ok(false),
+            1 => Ok(true),
+            不正な値 => Err(バイト列の読み書きError::不正な有無判別値(不正な値)),
+        }
     }
 
     fn try_read4バイト(&mut self) -> Result<[u8; 4], バイト列の読み書きError> {

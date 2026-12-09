@@ -15,7 +15,7 @@ use crate::{人物の識別子, 台本の場面, 台本の生成Error, 番号付
 #[derive(Debug, Clone, PartialEq)]
 pub struct 台本 {
     進行の定義: 進行の定義,
-    場面Map: BTreeMap<人物の識別子, Vec<台本の場面>>,
+    人物ごとの場面: BTreeMap<人物の識別子, Vec<台本の場面>>,
 }
 
 impl M不変Data for 台本 {}
@@ -26,24 +26,24 @@ impl 台本 {
     pub fn 空の台本() -> Self {
         Self {
             進行の定義: 進行の定義::default(),
-            場面Map: BTreeMap::new(),
+            人物ごとの場面: BTreeMap::new(),
         }
     }
 
     /// 進行の定義と人物ごとの場面の並びから作る。人物の識別子が重なるか、場面の条件が進行の定義の外の番号を指せば断る。
     /// 人物は識別子の昇順に並べ直す。人物ごとの場面の並びは書いた順のまま変えず、場面の条件が重なることは断らない(後に書いた場面が勝つ約束のため)。
-    pub fn try_new(進行の定義: 進行の定義, 人物ごとの場面: Vec<(人物の識別子, Vec<台本の場面>)>) -> Result<Self, 台本の生成Error> {
-        let mut 場面Map = BTreeMap::new();
-        for (人物, 場面list) in 人物ごとの場面 {
+    pub fn try_new(進行の定義: 進行の定義, 人物ごとの場面list: Vec<(人物の識別子, Vec<台本の場面>)>) -> Result<Self, 台本の生成Error> {
+        let mut 人物ごとの場面 = BTreeMap::new();
+        for (人物, 場面list) in 人物ごとの場面list {
             for 場面 in &場面list {
                 check場面が進行の定義の中にあること(&進行の定義, &人物, 場面)?;
             }
-            if 場面Map.contains_key(&人物) {
+            if 人物ごとの場面.contains_key(&人物) {
                 return Err(台本の生成Error::人物の識別子が重なる { 識別子: 人物 });
             }
-            場面Map.insert(人物, 場面list);
+            人物ごとの場面.insert(人物, 場面list);
         }
-        Ok(Self { 進行の定義, 場面Map })
+        Ok(Self { 進行の定義, 人物ごとの場面 })
     }
 
     /// 場面の進行の条件の番号が指す進行の定義。
@@ -53,7 +53,7 @@ impl 台本 {
 
     /// 人物の場面の並び(書いた順)。台本に無い人物なら None を返す。
     pub fn 場面list(&self, 人物: &人物の識別子) -> Option<&[台本の場面]> {
-        self.場面Map.get(人物).map(Vec::as_slice)
+        self.人物ごとの場面.get(人物).map(Vec::as_slice)
     }
 
     /// 人物の場面を、書いた順に、並びでの番号(1から数える)と組にして返す。台本に無い人物は何も返さない。
@@ -63,7 +63,7 @@ impl 台本 {
 
     /// 台本に載っている人物の識別子(昇順)。
     pub fn iter人物の識別子(&self) -> impl Iterator<Item = &人物の識別子> {
-        self.場面Map.keys()
+        self.人物ごとの場面.keys()
     }
 }
 

@@ -40,6 +40,10 @@ mod 台本のread_error;
 mod 台本のカタログでの安定id;
 #[path = "台本の実行時のバイト列.rs"]
 mod 台本の実行時のバイト列;
+#[path = "台本の内容の書き手def.rs"]
+mod 台本の内容の書き手def;
+#[path = "台本の内容の読み手def.rs"]
+mod 台本の内容の読み手def;
 #[path = "台本の台詞の行def.rs"]
 mod 台本の台詞の行def;
 #[path = "台本の生成error.rs"]

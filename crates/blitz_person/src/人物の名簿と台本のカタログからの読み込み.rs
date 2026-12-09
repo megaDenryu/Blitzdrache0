@@ -4,13 +4,19 @@
 
 use blitz_engine::カタログ;
 
-use crate::{人物の名簿と台本, 人物の名簿と台本のreadError};
+use crate::{人物の名簿と台本, 人物の名簿と台本のreadError, 台本, 置いた人物の名簿};
 
 impl 人物の名簿と台本 {
     /// カタログの `world_people` と `world_script` を読む。どちらも載っていなければ人物のいない組を返す。
     /// 片方だけが載っているか、2つの人物の集合が違えば、壊れた生成物として型付きの失敗を返す。
     pub fn try_カタログから読む(カタログ: &カタログ) -> Result<Self, 人物の名簿と台本のreadError> {
-        let _ = カタログ;
-        todo!("単位2 が2つの生成物を読み、組を作る")
+        let 名簿 = 置いた人物の名簿::try_カタログから読む(カタログ).map_err(人物の名簿と台本のreadError::名簿を読めない)?;
+        let 台本 = 台本::try_カタログから読む(カタログ).map_err(人物の名簿と台本のreadError::台本を読めない)?;
+        match (名簿.人物list().is_empty(), 台本) {
+            (true, None) => Ok(Self::人物のいない組()),
+            (false, None) => Err(人物の名簿と台本のreadError::名簿だけが載っている),
+            (true, Some(_)) => Err(人物の名簿と台本のreadError::台本だけが載っている),
+            (false, Some(台本)) => Ok(Self::try_new(名簿, 台本)?),
+        }
     }
 }

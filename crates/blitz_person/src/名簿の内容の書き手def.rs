@@ -18,9 +18,23 @@ impl 名簿の内容の書き手 {
 
     // 件数と文字列のバイト長は4バイトで書く。u32に収まらなければ断る。
     pub(crate) fn try_write件数(&mut self, 件数: usize) -> Result<(), バイト列の読み書きError> {
-        let 値 = u32::try_from(件数).map_err(|_| バイト列の読み書きError::件数表現不能)?;
+        self.try_writeu32(件数)
+    }
+
+    // 4バイトの符号なし整数を書く。章や時間帯の番号のように、件数でない値にも使う。
+    pub(crate) fn try_writeu32(&mut self, 値: usize) -> Result<(), バイト列の読み書きError> {
+        let 値 = u32::try_from(値).map_err(|_| バイト列の読み書きError::件数表現不能)?;
         self.バイト列.extend_from_slice(&値.to_le_bytes());
         Ok(())
+    }
+
+    pub(crate) fn writeu64(&mut self, 値: u64) {
+        self.バイト列.extend_from_slice(&値.to_le_bytes());
+    }
+
+    // 有無は1バイトで書く。無いなら0、あるなら1である。
+    pub(crate) fn write有無(&mut self, あるか: bool) {
+        self.バイト列.push(u8::from(あるか));
     }
 
     pub(crate) fn try_write文字列(&mut self, 文字列: &str) -> Result<(), バイト列の読み書きError> {
