@@ -25,8 +25,8 @@ mod 区画割りからエンジンのチャンク一辺を作る;
 mod 置けなかった人物def;
 #[path = "置けなかった人物list.rs"]
 mod 置けなかった人物list;
-#[path = "変換した人物def.rs"]
-mod 変換した人物def;
+#[path = "人物の変換結果def.rs"]
+mod 人物の変換結果def;
 #[path = "エンジン材質名による層割当.rs"]
 mod エンジン材質名による層割当;
 #[path = "チャンクの変換error.rs"]
