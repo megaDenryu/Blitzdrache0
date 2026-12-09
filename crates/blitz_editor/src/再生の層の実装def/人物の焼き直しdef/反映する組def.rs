@@ -6,7 +6,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_export::書き出した世界;
 use blitz_render::レンダラー;
-use blitz_running_world::{公開済みの世界の組, 動いている世界, 人物の名簿の反映};
+use blitz_running_world::{人物の名簿の反映, 公開済みの世界の組, 動いている世界};
 
 use super::super::再生の層のお知らせ::読み飛ばした区切りの文を作ってログへ書く;
 use super::super::焼き場の写しdef::生成台帳のバイト列;

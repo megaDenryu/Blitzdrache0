@@ -9,8 +9,8 @@ use std::thread::JoinHandle;
 
 use super::主スレッドからの知らせの受け口def::主スレッドからの知らせの受け口;
 use super::主スレッドの知らせdef::主スレッドの知らせ;
-use super::人物の見張り;
 use super::人物の焼き直し;
+use super::人物の見張り;
 use super::焼き直しのスレッドの本体def::焼き直しのスレッドの本体;
 use super::試みを添えた結果def::試みを添えた結果;
 

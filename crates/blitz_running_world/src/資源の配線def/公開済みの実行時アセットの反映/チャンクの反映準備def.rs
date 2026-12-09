@@ -7,8 +7,8 @@ use blitz_engine::チャンク目録;
 use blitz_render::{出どころを名指したレンダラー, 描画束ID};
 
 use super::error::実行時アセットの反映Error;
-use super::前の公開から残すものdef::前のまま残すか;
 use super::公開済みの世界の組の反映の観測def::チャンクの反映;
+use super::前の公開から残すものdef::前のまま残すか;
 use crate::draw_bundle_ledger::描画束の台帳;
 use crate::streaming::ストリーミングの有無;
 

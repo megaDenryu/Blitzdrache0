@@ -15,9 +15,6 @@ impl MValueObject for 生成台帳のバイト列 {}
 impl 生成台帳のバイト列 {
     /// 生成台帳のファイルを読む。
     pub(super) fn try_read(ファイル: &絶対ファイルパス) -> Result<Self, 写しError> {
-        ファイル
-            .try_readバイト列()
-            .map(Self)
-            .map_err(|原因| 写しError::ファイルを読めなかった { ファイル: ファイル.clone(), 原因 })
+        ファイル.try_readバイト列().map(Self).map_err(|原因| 写しError::ファイルを読めなかった { ファイル: ファイル.clone(), 原因 })
     }
 }

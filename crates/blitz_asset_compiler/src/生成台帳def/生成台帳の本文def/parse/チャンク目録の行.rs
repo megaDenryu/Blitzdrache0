@@ -9,12 +9,16 @@ use super::行の種類ごとの一覧def::番号付きの行;
 
 pub(super) fn try_行一覧を確かめる(行一覧: &[番号付きの行]) -> Result<(), 生成台帳の読み書きError> {
     if let Some((行番号, 行)) = 行一覧.get(1) {
-        return Err(生成台帳の読み書きError::行を読めない { 行番号: *行番号, 内容: (*行).to_string() });
+        return Err(生成台帳の読み書きError::行を読めない {
+            行番号: *行番号, 内容: (*行).to_string()
+        });
     }
     let Some((行番号, 行)) = 行一覧.first() else {
         return Ok(());
     };
-    let 行不正 = || 生成台帳の読み書きError::行を読めない { 行番号: *行番号, 内容: (*行).to_string() };
+    let 行不正 = || 生成台帳の読み書きError::行を読めない {
+        行番号: *行番号, 内容: (*行).to_string()
+    };
     let 欄一覧: Vec<&str> = 行.split_whitespace().collect();
     let [名前, ハッシュの文字列] = 欄一覧.as_slice() else {
         return Err(行不正());

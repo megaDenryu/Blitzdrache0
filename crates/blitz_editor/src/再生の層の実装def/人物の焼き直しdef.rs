@@ -8,30 +8,30 @@
 mod やり直しの数えdef;
 #[path = "人物の焼き直しdef/スレッドとの口def.rs"]
 mod スレッドとの口def;
-#[path = "人物の焼き直しdef/人物のフォルダーを読んだ結果def.rs"]
-mod 人物のフォルダーを読んだ結果def;
-#[path = "人物の焼き直しdef/人物の見張りdef.rs"]
-mod 人物の見張りdef;
 #[path = "人物の焼き直しdef/主スレッドからの知らせの受け口def.rs"]
 mod 主スレッドからの知らせの受け口def;
 #[path = "人物の焼き直しdef/主スレッドの知らせdef.rs"]
 mod 主スレッドの知らせdef;
-#[path = "人物の焼き直しdef/反映の結末def.rs"]
-mod 反映の結末def;
+#[path = "人物の焼き直しdef/人物のフォルダーを読んだ結果def.rs"]
+mod 人物のフォルダーを読んだ結果def;
+#[path = "人物の焼き直しdef/人物の見張りdef.rs"]
+mod 人物の見張りdef;
 #[path = "人物の焼き直しdef/反映する組def.rs"]
 mod 反映する組def;
+#[path = "人物の焼き直しdef/反映の結末def.rs"]
+mod 反映の結末def;
 #[path = "人物の焼き直しdef/扱い終えた後の動きdef.rs"]
 mod 扱い終えた後の動きdef;
 #[path = "人物の焼き直しdef/焼き直しのスレッドの本体def.rs"]
 mod 焼き直しのスレッドの本体def;
 #[path = "人物の焼き直しdef/焼き直しの係def.rs"]
 mod 焼き直しの係def;
-#[path = "人物の焼き直しdef/焼き直しの答えdef.rs"]
-mod 焼き直しの答えdef;
 #[path = "人物の焼き直しdef/焼き直しの失敗def.rs"]
 mod 焼き直しの失敗def;
 #[path = "人物の焼き直しdef/焼き直しの材料def.rs"]
 mod 焼き直しの材料def;
+#[path = "人物の焼き直しdef/焼き直しの答えdef.rs"]
+mod 焼き直しの答えdef;
 #[path = "人物の焼き直しdef/焼き直しの結果def.rs"]
 mod 焼き直しの結果def;
 #[path = "人物の焼き直しdef/試みdef.rs"]
@@ -50,13 +50,13 @@ use blitz_chunk_editing_export::書き出した世界;
 use blitz_running_world::公開済みの世界の組の読み方;
 
 use super::再生の層のお知らせ::置いた人物をログへ書く;
-use super::焼き場の写しdef::{生成台帳のバイト列, 写す場面};
+use super::焼き場の写しdef::{写す場面, 生成台帳のバイト列};
 use super::編集中の世界の書き出しdef::{編集中の世界の書き出し, 編集中の世界の書き出しError};
 use 主スレッドからの知らせの受け口def::主スレッドからの知らせの受け口;
 use 人物の見張りdef::人物の見張り;
 use 反映する組def::反映する組;
-use 焼き直しの答えdef::焼き直しの答え;
 use 焼き直しの失敗def::焼き直しの失敗;
+use 焼き直しの答えdef::焼き直しの答え;
 use 焼き直しの結果def::焼き直しの結果;
 
 /// 人物の焼き直しとは、再生を始めたときの世界のファイルの写しと、焼き場で焼いて写す書き出しと、公開済みの世界の組の読み方と、最後に世界へ反映できた生成台帳の組のことである。焼き直しのたびに書き換えるため、設計解釈マーカーを付けない。

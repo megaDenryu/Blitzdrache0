@@ -12,11 +12,11 @@ use blitz_running_world::動いている世界;
 
 use super::スレッドとの口def::スレッドとの口;
 use super::主スレッドの知らせdef::主スレッドの知らせ;
-use super::反映の結末def::反映の結末;
 use super::反映する組def::反映する組;
+use super::反映の結末def::反映の結末;
+use super::焼き直しの材料;
 use super::焼き直しの結果def::焼き直しの結果;
 use super::試みdef::試み;
-use super::焼き直しの材料;
 use super::重ならないお知らせの出し手def::重ならないお知らせの出し手;
 use crate::再生の層def::再生の層が借りるもの;
 use crate::失敗を知らせる文def::失敗を知らせる文;

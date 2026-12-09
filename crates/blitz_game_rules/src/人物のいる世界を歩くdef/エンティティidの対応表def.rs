@@ -20,7 +20,7 @@ const 最初の人物の番号: u32 = 1;
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct エンティティIDの対応表 {
     識別子ごとの番号map: BTreeMap<人物の識別子, エンティティID>, // 消えた人物の行も残す
-    次に振る番号: u32,                                            // 減らさない
+    次に振る番号: u32,                                           // 減らさない
 }
 
 impl M不変Data for エンティティIDの対応表 {}

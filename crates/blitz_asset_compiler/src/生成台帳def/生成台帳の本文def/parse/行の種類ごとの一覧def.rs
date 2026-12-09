@@ -16,7 +16,11 @@ pub(super) struct 行の種類ごとの一覧<'a> {
 
 impl<'a> 行の種類ごとの一覧<'a> {
     pub(super) fn from見出しより後ろの行(行一覧: &[&'a str]) -> Self {
-        let mut 一覧 = Self { チャンクの行: Vec::new(), チャンク目録の行: Vec::new(), 世界に1つ置くアセットの行: Vec::new() };
+        let mut 一覧 = Self {
+            チャンクの行: Vec::new(),
+            チャンク目録の行: Vec::new(),
+            世界に1つ置くアセットの行: Vec::new(),
+        };
         for (添字, 行) in 行一覧.iter().enumerate() {
             let 番号付き = (添字 + 見出しが占める行数 + 1, *行);
             let 先頭の欄 = 行.split_whitespace().next();
