@@ -5,21 +5,29 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "wavの中身def.rs"]
+mod wavの中身def;
 #[path = "wavを読めないerror.rs"]
 mod wavを読めないerror;
 #[path = "チャンネルの数def.rs"]
 mod チャンネルの数def;
+#[path = "共有される標本列def.rs"]
+mod 共有される標本列def;
+#[path = "声の混ぜ手def.rs"]
+mod 声の混ぜ手def;
 #[path = "標本化周波数def.rs"]
 mod 標本化周波数def;
+#[path = "音の出口の形def.rs"]
+mod 音の出口の形def;
 #[path = "音の波形def.rs"]
 mod 音の波形def;
-#[path = "音の波形のwav読み込み.rs"]
-mod 音の波形のwav読み込み;
 #[path = "音の波形の作成error.rs"]
 mod 音の波形の作成error;
 
 pub use wavを読めないerror::WAVを読めないError;
 pub use チャンネルの数def::チャンネルの数;
+pub use 声の混ぜ手def::声の混ぜ手;
 pub use 標本化周波数def::標本化周波数;
+pub use 音の出口の形def::音の出口の形;
 pub use 音の波形def::音の波形;
 pub use 音の波形の作成error::音の波形の作成Error;
