@@ -91,6 +91,7 @@
 //! blitz_progress は章と時間帯の名前の一覧(進行の定義)と、名前から番号を特定する規則と、番号で書いた進行の条件の判定を持ち、配布するゲームとエディターの両方が使う。設計解釈マーカーのための blitz_design と thiserror だけを知り、serde・エディターの核・エンジン・会話を知らない。
 //! blitz_rpg_conversation は会話の場面の判定の規則と台詞の識別子の値の型を持ち、配布するゲームとエディターの両方が使う。blitz_design と blitz_progress だけを知り、serde・エディターの核・エンジンを知らない。
 //! blitz_progress_editing_core は進行の定義のファイルの保存の形と読み込みを持つ(層5)。進行の定義の型を持つ blitz_progress と層3と保存の形の serde と serde_json と thiserror だけを知り、エンジン・ゲーム・人物を知らない。
+//! blitz_audio_output が cpal に依存するのは Windows のビルドだけである(参照: `_doc/設計/声の再生の最小の通しの実装の設計.md` の判断2)。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -100,25 +101,28 @@ pub(super) const 台帳のファイル: &str = file!();
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new(
     "blitz_app",
-    &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
+    &["blitz_appearance", "blitz_audio", "blitz_audio_output", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 64] = [
+pub(super) const 白リスト: [(&str, &[&str]); 66] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
     ("blitz_collision", &["blitz_math", "thiserror"]),                                               // 衝突数学層。世界もチャンクもアセットもGPUも知らない
     ("blitz_file", &[]),                                                                             // 一時ファイル経由の書き込みの正本。依存ゼロ
     ("blitz_log", &["blitz_file", "log"]),                                                           // 同期ログとUTCの書式の共有の最下層。登録はblitz_editorだけが行う
-    ("blitz_engine", &["blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため
+    ("blitz_engine", &["blitz_audio", "blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため。blitz_audio は音の波形の実行時形式のため
     ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
     ("blitz_timeline", &["blitz_design", "thiserror"]),                                              // タイムラインの形と再生の規則。本番のゲームとエディターが使う。serde もエディターも知らない
     ("blitz_progress", &["blitz_design", "thiserror"]),                                              // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
     ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]),                                 // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
+    ("blitz_audio", &["blitz_design", "thiserror"]), // 音の世界の核。波形・WAV の読み方・混ぜ手。OS も機器もカタログもゲームも知らない
+    ("blitz_audio_output", &["blitz_audio", "blitz_design", "cpal", "thiserror"]), // 音の世界の出口。cpal は Windows のビルドだけ。ゲームの実行ファイルとエディターの両方が、ホストの部品を通して使う
     (
         "blitz_asset_compiler",
         &[
             "blitz_assembly",
+            "blitz_audio", // 声を実行時形式へ書くため
             "blitz_file",
             "blitz_collision",
             "blitz_engine",
@@ -148,6 +152,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
         "blitz_chunk_editing_export",
         &[
             "blitz_asset_compiler",
+            "blitz_audio",
             "blitz_chunk_editing_core",
             "blitz_design",
             "blitz_engine",
@@ -157,11 +162,12 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "blitz_person_editing_core",
             "thiserror",
         ],
-    ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へ焼く。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)
+    ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へ焼く。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)。blitz_audio は声を焼く世界の指定へ渡すため
     ("blitz_story_editing_core", &["blitz_design", "blitz_editor_core", "ron", "serde", "thiserror"]), // 物語編集の道具のコア(層5)。blitz_design は型に設計解釈マーカーを付けるため。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
     (
         "blitz_person_editing_core",
         &[
+            "blitz_audio",
             "blitz_chunk_editing_core",
             "blitz_design",
             "blitz_editor_core",
@@ -175,7 +181,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "serde_json",
             "thiserror",
         ],
-    ), // 人物定義の核(層5)。エンジンも描画もゲームも実行時の形も知らない
+    ), // 人物定義の核(層5)。エンジンも描画もゲームも実行時の形も知らない。blitz_audio は声のフォルダーの WAV を読むため
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "serde", "serde_json", "thiserror"]), // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
@@ -246,6 +252,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
         "blitz_engine_shared",
         &[
             "blitz_appearance",
+            "blitz_audio",
             "blitz_collision",
             "blitz_component_behavior",
             "blitz_design",
@@ -276,7 +283,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "thiserror",
             "winit",
         ],
-    ), // エンジンの共有DLL。blitz_progress と blitz_rpg_conversation は、ゲームへ渡す人物の名簿の中身の型のコードを共有のDLLに置くために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の14.1の5)。ソースは依存の再公開だけで、エディターとゲームのDLLが同じエンジンを共有する。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
+    ), // エンジンの共有DLL。blitz_progress と blitz_rpg_conversation は、ゲームへ渡す人物の名簿の中身の型のコードを共有のDLLに置くために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の14.1の5)。ソースは依存の再公開だけで、エディターとゲームのDLLが同じエンジンを共有する。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)。blitz_audio はエンジンの依存を包むため
     ("blitz_dev_build_record", &["blitz_file"]), // 開発中のビルドの記録の形と内容の識別値の計算。xtask と読み込み器が依存する。ゲーム・エンジン・エディターを知らない(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節「ビルドの記録のクレート」)
     ("blitz_game_dll_loader", &["blitz_world_execution", "blitz_dev_build_record", "blitz_file", "libloading", "thiserror"]), // ゲームのDLLの読み込み器。開発中のエディターだけが依存する(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
     ("blitz_game_rules_dll", &["blitz_engine_shared", "blitz_game_rules"]), // ゲームの規則の実装をDLLとして組む。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
@@ -284,6 +291,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
         "blitz_running_world",
         &[
             "blitz_appearance",
+            "blitz_audio",
             "blitz_engine",
             "blitz_game",
             "blitz_math",
@@ -293,11 +301,13 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "blitz_world_execution",
             "thiserror",
         ],
-    ), // 動いている世界。ウインドウ・イベントループ・画面へ重ねるUI・起動引数・具体のゲームを知らない
+    ), // 動いている世界。ウインドウ・イベントループ・画面へ重ねるUI・起動引数・具体のゲームを知らない。blitz_audio はカタログから声を読んで返すため
     (
         "blitz_game_host",
         &[
             "blitz_appearance",
+            "blitz_audio",
+            "blitz_audio_output",
             "blitz_engine",
             "blitz_file", // 既定の実行時アセットフォルダーを求める入口 `ビルドの出力のパス` を blitz_app から移したため(任務1b-3b-B の U6)
             "blitz_game",
@@ -309,11 +319,13 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "thiserror",
             "winit",
         ],
-    ), // ホストの部品。winit の出来事のゲームとカメラへの入力への確定・ゲーム画面の板の描画・シーンの既定からの再生の構成値の組み立て。ウインドウ・イベントループ・起動引数・具体のゲーム・エディターを知らない。ゲームの実行ファイルとエディターの両方が使う(参照: `_doc/設計/試遊のホストの部品の実装の設計.md` の2節)
+    ), // ホストの部品。winit の出来事のゲームとカメラへの入力への確定・ゲーム画面の板の描画・シーンの既定からの再生の構成値の組み立て。ウインドウ・イベントループ・起動引数・具体のゲーム・エディターを知らない。ゲームの実行ファイルとエディターの両方が使う(参照: `_doc/設計/試遊のホストの部品の実装の設計.md` の2節)。blitz_audio と blitz_audio_output は声の出口のため
     (
         "blitz_app",
         &[
             "blitz_appearance",
+            "blitz_audio", // 共有の層の行を包むため
+            "blitz_audio_output", // 共有の層の行を包むため
             "blitz_file",   // ホットリロードの検収が生成台帳を書き戻すとき、資産のコンパイラと同じ一時ファイル経由の書き込みを使う
             "blitz_design", // 設計解釈マーカーを付けるため。共有の層のblitz_displayの行を包むためにも要る
             "blitz_display",
@@ -328,6 +340,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "blitz_shader_spirv",
             "blitz_sim",
             "blitz_world_execution", // 世界実行。ホストが毎描画に呼んでゲームの世界を進める
+            "cpal", // 共有の層の行を包むため
             "winit",
             "thiserror",
             "egui",
