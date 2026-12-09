@@ -17,6 +17,7 @@ pub fn renderゲームの画面(ctx: &egui::Context, 範囲: egui::Rect, 表示�
         let (基準, ずらし量) = match 板.配置() {
             ゲーム画面の板の配置::中央 => (egui::Align2::CENTER_CENTER, egui::vec2(0.0, 0.0)),
             ゲーム画面の板の配置::左上 => (egui::Align2::LEFT_TOP, egui::vec2(24.0, 24.0)),
+            ゲーム画面の板の配置::下 => (egui::Align2::CENTER_BOTTOM, egui::vec2(0.0, -24.0)),
         };
         // 置き位置の基準と範囲の外の切り取りは、egui が `constrain_to` の範囲で決める。範囲が画面全体なら、constrain_to を呼ばない既定と同じ絵になる。
         egui::Area::new(egui::Id::new(板.名前().as文字列())).constrain_to(範囲).anchor(基準, ずらし量).show(ctx, |ui| {
@@ -26,6 +27,7 @@ pub fn renderゲームの画面(ctx: &egui::Context, 範囲: egui::Rect, 表示�
                     ui.vertical_centered(|ui| render板の行(ui, 板));
                 }
                 ゲーム画面の板の配置::左上 => render板の行(ui, 板),
+                ゲーム画面の板の配置::下 => render板の行(ui, 板),
             });
         });
     }
@@ -45,6 +47,15 @@ fn render板の行(ui: &mut egui::Ui, 板: &ゲーム画面の板) {
             }
             ゲーム画面の行::見出しの後の空き => ui.add_space(16.0),
             ゲーム画面の行::まとまりの間の空き => ui.add_space(12.0),
+            ゲーム画面の行::台詞の話者(文) => {
+                ui.label(egui::RichText::new(文).size(案内の文字の大きさ).color(文字の色));
+            }
+            ゲーム画面の行::台詞の文(文) => {
+                ui.label(egui::RichText::new(文).size(案内の文字の大きさ).color(文字の色));
+            }
+            ゲーム画面の行::台詞の送り(文) => {
+                ui.label(egui::RichText::new(文).size(案内の文字の大きさ).color(文字の色));
+            }
         }
     }
 }
