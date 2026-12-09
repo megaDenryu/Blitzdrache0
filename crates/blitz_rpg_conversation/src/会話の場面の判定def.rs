@@ -16,8 +16,8 @@ pub enum 会話の場面の判定<場面> {
     話しかけられる(場面),
 }
 
-impl<場面: Clone> M不変Data for 会話の場面の判定<場面> {}
-impl<場面: Clone + PartialEq> MValueObject for 会話の場面の判定<場面> {}
+impl<場面: M不変Data> M不変Data for 会話の場面の判定<場面> {}
+impl<場面: MValueObject> MValueObject for 会話の場面の判定<場面> {}
 
 impl<場面: 会話で選ぶ場面> 会話の場面の判定<場面> {
     /// 書いた順の場面の List から、今の進行に合う最後の場面を選ぶ。同じ進行に2つ以上の場面が合ったときは、後に書いた場面が優先される。

@@ -68,8 +68,12 @@ mod 場面の条件の誤りdef;
 mod 改行を含まない文字列def;
 #[path = "文字列の生成error.rs"]
 mod 文字列の生成error;
+#[path = "空でないlist.rs"]
+mod 空でないlist;
 #[path = "空でない文字列def.rs"]
 mod 空でない文字列def;
+#[path = "条件を解いた人物定義def.rs"]
+mod 条件を解いた人物定義def;
 #[path = "章の範囲def.rs"]
 mod 章の範囲def;
 #[path = "置く人物def.rs"]
@@ -121,5 +125,6 @@ pub use 配置ファイルの保存の形def::人物の配置ファイルのread
 
 use 人物のフォルダーのパスの宣言::人物定義のパス;
 use 台詞の識別子の畳み込みdef::台詞の識別子の畳み込み;
+use 条件を解いた人物定義def::条件を解いた人物定義;
 use 読み込み中の人物のフォルダーdef::読み込み中の人物のフォルダー;
 use 読んだ人物のファイルdef::読んだ人物のファイル;

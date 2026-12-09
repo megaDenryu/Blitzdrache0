@@ -48,7 +48,7 @@ fn 成功のjson(進行の定義のファイルの欄: Map<String, Value>, フ�
     欄の表.extend(進行の定義のファイルの欄);
     欄の表.insert("章の数".to_string(), json!(定義.章list().len()));
     欄の表.insert("時間帯の数".to_string(), json!(定義.時間帯list().len()));
-    欄の表.insert("人物の数".to_string(), json!(フォルダー.人物定義list().len()));
+    欄の表.insert("人物の数".to_string(), json!(フォルダー.iter人物定義().len()));
     欄の表.insert("読み飛ばした区切り".to_string(), Value::from(読み飛ばした区切りlist));
     欄の表.insert("問題".to_string(), json!([]));
     Value::Object(欄の表)
@@ -60,7 +60,7 @@ fn print成功(進行: &進行のフォルダー, フォルダー: &読んだ人
     println!("{出力の接頭辞} {コマンド名} 検査に通った");
     println!("進行の定義のファイル: {}({ファイルの状態})", 進行.ファイル());
     println!("章: {}件、時間帯: {}件", 定義.章list().len(), 定義.時間帯list().len());
-    println!("人物: {}人", フォルダー.人物定義list().len());
+    println!("人物: {}人", フォルダー.iter人物定義().len());
     for 読み飛ばし in フォルダー.読み飛ばした区切りlist() {
         println!("人物定義の知らない区切りを読み飛ばした: {}: {}", 読み飛ばし.ファイル(), 読み飛ばし.区切りの名前list().join("、"));
     }

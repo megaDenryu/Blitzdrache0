@@ -16,8 +16,6 @@ mod 名前の本文def;
 mod 名前の重なりdef;
 #[path = "時間帯の指定def.rs"]
 mod 時間帯の指定def;
-#[path = "時間帯の指定の生成error.rs"]
-mod 時間帯の指定の生成error;
 #[path = "時間帯の名前def.rs"]
 mod 時間帯の名前def;
 #[path = "時間帯の番号def.rs"]
@@ -45,7 +43,6 @@ mod 進行の時点の特定error;
 
 pub use 名前の重なりdef::名前の重なり;
 pub use 時間帯の指定def::時間帯の指定;
-pub use 時間帯の指定の生成error::時間帯の指定の生成Error;
 pub use 時間帯の名前def::時間帯の名前;
 pub use 時間帯の番号def::時間帯の番号;
 pub use 章の名前def::章の名前;
