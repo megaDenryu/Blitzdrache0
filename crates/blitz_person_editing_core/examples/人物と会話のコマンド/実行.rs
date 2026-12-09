@@ -5,14 +5,14 @@ use std::process::ExitCode;
 use blitz_person_editing_core::読んだ人物のフォルダー;
 
 use crate::コマンドの指定::{コマンドの指定, 共通の指定};
-use crate::出力::{出力できる結果, print結果};
+use crate::出力::{print結果, 出力できる結果};
+use crate::判定::判定の結果;
+use crate::台詞の一覧::台詞の一覧の結果;
 use crate::場面の表::場面の表の結果;
 use crate::失敗の結果::{失敗の内容, 失敗の結果};
-use crate::台詞の一覧::台詞の一覧の結果;
-use crate::判定::判定の結果;
 use crate::検査::検査の結果;
-use crate::進行の定義のファイルの案内::進行の定義のファイルの案内;
 use crate::読み込み::{try_読む, 進行のフォルダーを指す};
+use crate::進行の定義のファイルの案内::進行の定義のファイルの案内;
 
 /// この関数は、コマンドの指定を実行し、結果を出力して終了コードを返す。
 pub(super) fn 指定を実行する(指定: &コマンドの指定) -> ExitCode {

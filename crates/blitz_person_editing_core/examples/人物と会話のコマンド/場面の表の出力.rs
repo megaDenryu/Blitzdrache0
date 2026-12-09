@@ -15,7 +15,11 @@ pub(super) struct 人物の表<'フォルダー> {
 
 impl<'フォルダー> 人物の表<'フォルダー> {
     pub(super) fn from人物(人物: 進行に照らした人物<'フォルダー>) -> Self {
-        Self { 人物, 時点ごとの判定list: 人物.時点ごとの判定list(), 警告list: 人物.場面の警告list() }
+        Self {
+            人物,
+            時点ごとの判定list: 人物.時点ごとの判定list(),
+            警告list: 人物.場面の警告list(),
+        }
     }
 
     pub(super) fn 警告list(&self) -> &[場面の警告<'フォルダー>] {

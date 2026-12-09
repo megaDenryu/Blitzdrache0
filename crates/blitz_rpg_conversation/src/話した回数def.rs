@@ -27,9 +27,7 @@ impl 話した回数 {
     /// 次の回数。上限に達していれば同じ回数を返す。
     #[must_use]
     pub fn 次の回数(&self) -> Self {
-        Self {
-            回数: self.回数.saturating_add(1),
-        }
+        Self { 回数: self.回数.saturating_add(1) }
     }
 
     /// 話す順に並べた会話から、この回数の会話を選ぶ。n 回目の会話があればそれを、無ければ最後の会話を返す。会話が1つも無いときだけ None を返す。

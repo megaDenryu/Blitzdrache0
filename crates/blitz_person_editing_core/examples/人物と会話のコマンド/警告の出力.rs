@@ -22,7 +22,9 @@ pub(super) fn 警告をjsonにする(警告: &場面の警告<'_>) -> Value {
             let 時点のjson: Vec<Value> = 時点.iter要素().map(|時点| json!({ "章": 時点.章().文字列(), "時間帯": 時点.時間帯().文字列() })).collect();
             欄map.insert("時点".to_string(), Value::from(時点のjson));
         }
-        場面の警告::選ばれない場面 { 識別子, 場面番号, 代わりに選ばれる場面 } => {
+        場面の警告::選ばれない場面 {
+            識別子, 場面番号, 代わりに選ばれる場面
+        } => {
             欄map.insert("人物の識別子".to_string(), json!(識別子.文字列()));
             欄map.insert("場面番号".to_string(), json!(場面番号));
             欄map.insert("代わりに選ばれる場面".to_string(), json!(代わりに選ばれる場面.iter要素().collect::<Vec<_>>()));

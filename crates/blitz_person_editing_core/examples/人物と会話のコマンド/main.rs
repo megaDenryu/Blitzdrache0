@@ -18,16 +18,16 @@ mod 判定;
 mod 判定の出力;
 #[path = "台詞の一覧.rs"]
 mod 台詞の一覧;
-#[path = "失敗の結果.rs"]
-mod 失敗の結果;
-#[path = "実行.rs"]
-mod 実行;
 #[path = "問題の出力.rs"]
 mod 問題の出力;
 #[path = "場面の表.rs"]
 mod 場面の表;
 #[path = "場面の表の出力.rs"]
 mod 場面の表の出力;
+#[path = "失敗の結果.rs"]
+mod 失敗の結果;
+#[path = "実行.rs"]
+mod 実行;
 #[path = "引数.rs"]
 mod 引数;
 #[path = "検査.rs"]

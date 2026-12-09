@@ -29,7 +29,10 @@ impl<要素> 空でないList<要素> {
     pub(crate) fn from要素の列(要素の列: impl IntoIterator<Item = 要素>) -> Option<Self> {
         let mut 要素の列 = 要素の列.into_iter();
         let 先頭 = 要素の列.next()?;
-        Some(Self { 先頭: Box::new(先頭), 残り: 要素の列.collect() })
+        Some(Self {
+            先頭: Box::new(先頭),
+            残り: 要素の列.collect(),
+        })
     }
 
     // 後ろへ別の List をつなげる。

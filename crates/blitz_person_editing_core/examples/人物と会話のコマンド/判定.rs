@@ -1,6 +1,6 @@
 //! `judge-scenes`: 章と時間帯の名前を進行の定義の番号へ変換して出し、人物ごとに、判定(当たる場面が無い・当たったが話しかけられない・話しかけられる)と当たった場面と、1回目と2回目に出る会話と、警告を出す。
 
-use blitz_person_editing_core::{人物の識別子, 場面の警告, 進行に照らした人物, 進行に照らした場面, 読んだ人物のフォルダー};
+use blitz_person_editing_core::{人物の識別子, 場面の警告, 読んだ人物のフォルダー, 進行に照らした人物, 進行に照らした場面};
 use blitz_progress::{時間帯の名前, 章の名前, 進行の時点};
 use blitz_rpg_conversation::会話の場面の判定;
 use serde_json::{Value, json};
@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use crate::コマンド名::コマンド名;
 use crate::人物の選択::try_人物を選ぶ;
 use crate::出力::{出力できる結果, 出力の接頭辞, 成功結果の欄map};
-use crate::判定の出力::{人物の判定を行listにする, 人物の判定をjsonにする};
+use crate::判定の出力::{人物の判定をjsonにする, 人物の判定を行listにする};
 use crate::警告の出力::{警告listをjsonにする, 警告listを行listにする};
 
 /// 判定の結果とは、章と時間帯の名前と、その時点での人物ごとの判定と、その人物たちの警告の組のことである。
@@ -32,7 +32,13 @@ impl<'フォルダー> 判定の結果<'フォルダー> {
             })
             .collect();
         let 警告list = 判定list.iter().flat_map(|(人物, _)| 人物.場面の警告list()).collect();
-        Ok(Self { 章: 章.文字列().to_string(), 時間帯: 時間帯.文字列().to_string(), 時点, 判定list, 警告list })
+        Ok(Self {
+            章: 章.文字列().to_string(),
+            時間帯: 時間帯.文字列().to_string(),
+            時点,
+            判定list,
+            警告list,
+        })
     }
 }
 

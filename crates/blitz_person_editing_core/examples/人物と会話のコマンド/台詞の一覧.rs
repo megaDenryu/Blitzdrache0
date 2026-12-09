@@ -1,6 +1,6 @@
 //! `list-dialogue`: 人物ごと・場面ごとに、場面の番号・名前で書いた条件・会話と2回目の会話の行(行の番号・話者・文・台詞の識別子)を出す。
 
-use blitz_person_editing_core::{人物の識別子, 進行に照らした人物, 読んだ人物のフォルダー};
+use blitz_person_editing_core::{人物の識別子, 読んだ人物のフォルダー, 進行に照らした人物};
 use serde_json::{Value, json};
 
 use crate::コマンド名::コマンド名;
@@ -16,7 +16,9 @@ pub(super) struct 台詞の一覧の結果<'フォルダー> {
 impl<'フォルダー> 台詞の一覧の結果<'フォルダー> {
     /// 指定の人物がフォルダーに無いときは、理由の文を返す。
     pub(super) fn try_new(フォルダー: &'フォルダー 読んだ人物のフォルダー, 指定: Option<&人物の識別子>) -> Result<Self, String> {
-        Ok(Self { 人物list: try_人物を選ぶ(フォルダー, 指定)? })
+        Ok(Self {
+            人物list: try_人物を選ぶ(フォルダー, 指定)?
+        })
     }
 }
 

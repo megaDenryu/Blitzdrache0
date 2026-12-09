@@ -4,8 +4,8 @@ use std::process::ExitCode;
 
 use serde_json::{Map, Value, json};
 
-use crate::コマンド名::コマンド名;
 use crate::コマンドの指定::出力の形;
+use crate::コマンド名::コマンド名;
 
 pub(super) const 出力の接頭辞: &str = "[人物と会話のコマンド]";
 

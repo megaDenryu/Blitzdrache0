@@ -54,26 +54,24 @@ mod 会話def;
 mod 会話の場面def;
 #[path = "会話の行def.rs"]
 mod 会話の行def;
-#[path = "時点ごとの判定def.rs"]
-mod 時点ごとの判定def;
 #[path = "保存の形def.rs"]
 mod 保存の形def;
 #[path = "台詞の識別子の畳み込みdef.rs"]
 mod 台詞の識別子の畳み込みdef;
 #[path = "場所の名前def.rs"]
 mod 場所の名前def;
-#[path = "場面の警告def.rs"]
-mod 場面の警告def;
 #[path = "場面の条件def.rs"]
 mod 場面の条件def;
-#[path = "選ばれた場面の集計def.rs"]
-mod 選ばれた場面の集計def;
 #[path = "場面の条件の誤りdef.rs"]
 mod 場面の条件の誤りdef;
+#[path = "場面の警告def.rs"]
+mod 場面の警告def;
 #[path = "改行を含まない文字列def.rs"]
 mod 改行を含まない文字列def;
 #[path = "文字列の生成error.rs"]
 mod 文字列の生成error;
+#[path = "時点ごとの判定def.rs"]
+mod 時点ごとの判定def;
 #[path = "空でないlist.rs"]
 mod 空でないlist;
 #[path = "空でない文字列def.rs"]
@@ -94,6 +92,8 @@ mod 進行に照らした人物def;
 mod 進行に照らした場面def;
 #[path = "進行の条件を持つ人物定義def.rs"]
 mod 進行の条件を持つ人物定義def;
+#[path = "選ばれた場面の集計def.rs"]
+mod 選ばれた場面の集計def;
 #[path = "配置ファイルの保存の形def.rs"]
 mod 配置ファイルの保存の形def;
 
@@ -115,16 +115,16 @@ pub use 人物定義def::人物定義;
 pub use 会話def::会話;
 pub use 会話の場面def::会話の場面;
 pub use 会話の行def::会話の行;
-pub use 時点ごとの判定def::時点ごとの判定;
 pub use 保存の形def::{人物定義のreadError, 定義した区切り, 読んだ人物定義};
 pub use 場所の名前def::場所の名前;
-pub use 場面の警告def::場面の警告;
 pub use 場面の条件def::場面の条件;
 pub use 場面の条件の誤りdef::場面の条件の誤り;
+pub use 場面の警告def::場面の警告;
 pub use 改行を含まない文字列def::改行を含まない文字列;
 pub use 文字列の生成error::文字列の生成Error;
-pub use 空でない文字列def::空でない文字列;
+pub use 時点ごとの判定def::時点ごとの判定;
 pub use 空でないlist::空でないList;
+pub use 空でない文字列def::空でない文字列;
 pub use 章の範囲def::章の範囲;
 pub use 置く人物def::置く人物;
 pub use 読んだ人物のフォルダーdef::読んだ人物のフォルダー;
@@ -134,7 +134,7 @@ pub use 配置ファイルの保存の形def::人物の配置ファイルのread
 
 use 人物のフォルダーのパスの宣言::人物定義のパス;
 use 台詞の識別子の畳み込みdef::台詞の識別子の畳み込み;
-use 選ばれた場面の集計def::選ばれた場面の集計;
 use 読み込み中の人物のフォルダーdef::読み込み中の人物のフォルダー;
 use 読んだ人物のファイルdef::読んだ人物のファイル;
 use 進行の条件を持つ人物定義def::進行の条件を持つ人物定義;
+use 選ばれた場面の集計def::選ばれた場面の集計;
