@@ -758,7 +758,9 @@ dependencies = [
  "blitz_game_derive",
  "blitz_math",
  "blitz_person",
+ "blitz_progress",
  "blitz_render",
+ "blitz_rpg_conversation",
  "blitz_running_world",
  "blitz_scene_conversion",
  "blitz_shader_spirv",
@@ -876,7 +878,9 @@ dependencies = [
  "blitz_game_derive",
  "blitz_math",
  "blitz_person",
+ "blitz_progress",
  "blitz_render",
+ "blitz_rpg_conversation",
  "blitz_world_execution",
 ]
 
@@ -944,6 +948,8 @@ dependencies = [
  "blitz_engine",
  "blitz_file",
  "blitz_math",
+ "blitz_progress",
+ "blitz_rpg_conversation",
  "thiserror 2.0.19",
 ]
 
