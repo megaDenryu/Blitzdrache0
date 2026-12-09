@@ -19,12 +19,12 @@ mod 進行のフォルダーのパスの宣言;
 mod 進行の定義のファイルのread_error;
 #[path = "進行の定義のファイルdef.rs"]
 mod 進行の定義のファイルdef;
-#[path = "進行の定義を読めないdef.rs"]
-mod 進行の定義を読めないdef;
+#[path = "進行の定義のread_error.rs"]
+mod 進行の定義のread_error;
 
 pub use 進行のフォルダーdef::進行のフォルダー;
 pub use 進行の定義のファイルdef::進行の定義のファイル;
 pub use 進行の定義のファイルのread_error::進行の定義のファイルのreadError;
-pub use 進行の定義を読めないdef::進行の定義を読めない;
+pub use 進行の定義のread_error::進行の定義のreadError;
 
 use 進行のフォルダーのパスの宣言::進行のパス;

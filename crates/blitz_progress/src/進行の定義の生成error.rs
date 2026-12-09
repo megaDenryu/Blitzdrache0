@@ -29,7 +29,7 @@ impl 進行の定義の生成Error {
 
 impl fmt::Display for 進行の定義の生成Error {
     fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(書き先, "進行の定義の名前が重なっている({}件)", self.重なりlist.len())?;
+        write!(書き先, "進行の定義の中で名前が重なっている({}件)", self.重なりlist.len())?;
         for 重なり in &self.重なりlist {
             write!(書き先, "\n{重なり}")?;
         }

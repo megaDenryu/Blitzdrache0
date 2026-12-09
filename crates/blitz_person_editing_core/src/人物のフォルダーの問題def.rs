@@ -4,7 +4,7 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
-use blitz_progress_editing_core::進行の定義を読めない;
+use blitz_progress_editing_core::進行の定義のreadError;
 
 use crate::{人物の名前, 人物の識別子, 人物の配置ファイルのreadError, 人物定義のreadError, 場面の条件の誤り};
 
@@ -82,7 +82,7 @@ pub enum 人物のフォルダーの問題 {
     /// 進行の定義のファイルを読めなかった。この問題があるときは、場面の条件の名前を検査しない。
     進行の定義を読めない {
         /// 読めなかった理由。
-        理由: 進行の定義を読めない,
+        理由: 進行の定義のreadError,
     },
     /// 場面の条件の名前が進行の定義に無いか、章の範囲が逆向きである。誤り1つにつき1件を並べるので、1つの場面に誤りが複数あれば、同じ場面番号の問題が複数並ぶ。
     場面の条件が進行の定義に合わない {

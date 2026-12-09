@@ -10,20 +10,20 @@ mod 問題を見つける工程;
 
 use blitz_file::絶対ファイルパス;
 use blitz_progress::進行の定義;
-use blitz_progress_editing_core::進行の定義を読めない;
+use blitz_progress_editing_core::進行の定義のreadError;
 
 use crate::{人物のフォルダーの問題, 人物の配置ファイル, 読んだ人物のファイル, 読んだ人物定義};
 
 pub(crate) struct 読み込み中の人物のフォルダー {
     人物のファイルlist: Vec<読んだ人物のファイル>,
     配置ファイル: Option<人物の配置ファイル>,
-    進行の定義: Result<進行の定義, 進行の定義を読めない>,
+    進行の定義: Result<進行の定義, 進行の定義のreadError>,
     問題list: Vec<人物のフォルダーの問題>,
 }
 
 impl 読み込み中の人物のフォルダー {
     // 進行の定義を読んだ結果を必ず受け取る。読めなかった理由は、確認するときに問題として並べる。
-    pub(crate) fn new(進行の定義: Result<進行の定義, 進行の定義を読めない>) -> Self {
+    pub(crate) fn new(進行の定義: Result<進行の定義, 進行の定義のreadError>) -> Self {
         Self {
             人物のファイルlist: Vec::new(),
             配置ファイル: None,

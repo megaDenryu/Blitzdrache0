@@ -3,7 +3,7 @@
 //! 場面と条件を2本の並びに分けて同じ数・同じ順の約束でそろえず、人物ごとに1つの値で持つ。値は、人物定義の全部の場面を解いたときだけ作れるので、場面と条件の数はずれない。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_progress::{解いた進行の条件, 進行の定義};
+use blitz_progress::{進行の条件, 進行の定義};
 
 use crate::空でないlist::{try_全部集める, 空でないList};
 use crate::{人物のフォルダーの問題, 人物定義, 会話の場面, 読んだ人物のファイル, 進行に照らした場面};
@@ -12,7 +12,7 @@ use crate::{人物のフォルダーの問題, 人物定義, 会話の場面, �
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 条件を解いた人物定義 {
     定義: 人物定義,
-    条件list: Vec<解いた進行の条件>,
+    条件list: Vec<進行の条件>,
 }
 
 impl M不変Data for 条件を解いた人物定義 {}
