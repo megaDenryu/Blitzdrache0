@@ -19,3 +19,7 @@ blitz_person = { path = "../blitz_person" }
 blitz_person_editing_core = { path = "../blitz_person_editing_core" }
 thiserror = { workspace = true }
 
+
+# 回帰テストだけが使う。人物の置き場を読むために、プロジェクトフォルダーの型を使う。
+[dev-dependencies]
+blitz_editor_core = { path = "../blitz_editor_core" }

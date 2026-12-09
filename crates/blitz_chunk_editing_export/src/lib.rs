@@ -9,6 +9,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(test)]
+#[path = "テストツール.rs"]
+mod テストツール;
+
 #[path = "into異常停止のメッセージ.rs"]
 mod into異常停止のメッセージ;
 #[path = "人物の変換error.rs"]
