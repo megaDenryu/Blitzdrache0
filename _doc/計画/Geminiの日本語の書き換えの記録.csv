@@ -5289,12 +5289,12 @@ crates/blitz_person_editing_core/src/テストツール/仕様/人物の置き�
 crates/blitz_person_editing_core/src/テストツール/往復.rs,f6c8dca51da54d6dcbe87d23dd2dde1486733c3f,2026-12-09
 crates/blitz_person_editing_core/src/テストツール/往復/人物定義の見本の往復.rs,7c3c046461beda45e55186738ba77f66ed5558b4,2026-12-09
 crates/blitz_person_editing_core/src/テストツール/往復/読めない人物定義の断り.rs,1148a414af3cb1514ad2c2dba69af3f5d49bf289,2026-12-09
-crates/blitz_person_editing_core/src/テストツール/見本test準備.rs,893e0d5081240b7cdbf04f49b8a4b8c6b6729891,2026-12-09
+crates/blitz_person_editing_core/src/テストツール/見本test準備.rs,3edc7abe2ce206ab9b07d98ba08bc7f76757f98f,2026-12-09
 crates/blitz_person_editing_core/src/ファイルごとの読み飛ばした区切りdef.rs,3bbd9f17b547065fa7d4e95555ef2fce77e107e2,2026-12-09
 crates/blitz_person_editing_core/src/人物のrpgの会話def.rs,7ef5f0ef7fe933f644dc274d34cda9648a096be9,2026-12-09
 crates/blitz_person_editing_core/src/人物のつながりdef.rs,a0f157bc9cdf01afa5376b81836b602c3856f87f,2026-12-09
-crates/blitz_person_editing_core/src/人物のフォルダーdef.rs,92051014e7b000fd01540e69fc0e06dedf901557,2026-12-09
-crates/blitz_person_editing_core/src/人物のフォルダーのパスの宣言.rs,1e08e570e42f88a99e0e7f8dbfa411754b9471ed,2026-12-09
+crates/blitz_person_editing_core/src/人物のフォルダーdef.rs,657013d3682fd67d8cac71e3bc59781001a45f75,2026-12-09
+crates/blitz_person_editing_core/src/人物のフォルダーのパスの宣言.rs,7981236b1b69038723f5b5b6dd36656415fabc92,2026-12-09
 crates/blitz_person_editing_core/src/人物のフォルダーの問題def.rs,c8a8e175bef7185b6f07ed8153d4bf30fb1e57ed,2026-12-09
 crates/blitz_person_editing_core/src/人物のプロフィールdef.rs,10374141c96e4a3591d1785d1f2ba4398fab8747,2026-12-09
 crates/blitz_person_editing_core/src/人物の名前def.rs,09a2eebe8359ea2c310aceaef6f1dc2f4b8565cd,2026-12-09
