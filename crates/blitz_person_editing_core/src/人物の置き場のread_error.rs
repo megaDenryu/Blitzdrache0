@@ -16,7 +16,7 @@ impl M不変Data for 人物の置き場のreadError {}
 impl MValueObject for 人物の置き場のreadError {}
 
 impl 人物の置き場のreadError {
-    // 問題が1つ以上あることは、呼ぶ側が確かめ済みである。
+    // 問題が1つ以上あることは、呼ぶ側が確認済みである。
     pub(crate) fn new(問題list: Vec<人物の置き場の問題>) -> Self {
         Self { 問題list }
     }

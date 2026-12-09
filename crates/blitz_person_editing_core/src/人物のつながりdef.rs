@@ -1,4 +1,4 @@
-//! 人物のつながり: 人物定義の区切りの1つ。ほかの人物への片方向のつながりの並びを持つ。
+//! 人物のつながり: 人物定義の区切りの1つ。ほかの人物への片方向のつながりの List を持つ。
 
 use blitz_design::{MValueObject, M不変Data};
 
@@ -14,12 +14,12 @@ impl M不変Data for 人物のつながり {}
 impl MValueObject for 人物のつながり {}
 
 impl 人物のつながり {
-    /// つながりの並びから作る。
+    /// つながりの List から作る。
     pub fn new(相手list: Vec<つながりの相手>) -> Self {
         Self { 相手list }
     }
 
-    /// つながりの相手の並び。書いた順である。
+    /// つながりの相手の List。書いた順である。
     pub fn 相手list(&self) -> &[つながりの相手] {
         &self.相手list
     }

@@ -1,4 +1,4 @@
-//! 会話: 場面で人物と話し手が交わす、会話の行の並び。
+//! 会話: 場面で人物と相手(プレイヤーなど)が交わす、会話の行の List。
 
 use blitz_design::{MValueObject, M不変Data};
 
@@ -14,12 +14,12 @@ impl M不変Data for 会話 {}
 impl MValueObject for 会話 {}
 
 impl 会話 {
-    /// 会話の行の並びから作る。
+    /// 会話の行の List から作る。
     pub fn new(行list: Vec<会話の行>) -> Self {
         Self { 行list }
     }
 
-    /// 会話の行の並び。書いた順である。
+    /// 会話の行の List。書いた順である。
     pub fn 行list(&self) -> &[会話の行] {
         &self.行list
     }
