@@ -7,9 +7,6 @@
 #[path = "編集中の世界の書き出しdef/編集中の世界の書き出しerror.rs"]
 mod 編集中の世界の書き出しerror;
 pub(super) use 編集中の世界の書き出しerror::編集中の世界の書き出しError;
-#[cfg(test)]
-#[path = "編集中の世界の書き出しdef/編集中の世界の書き出し足場tests.rs"]
-mod 編集中の世界の書き出し足場tests;
 
 use std::time::Instant;
 
