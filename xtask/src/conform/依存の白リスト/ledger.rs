@@ -222,7 +222,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_person", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。実行時の人物の名簿(blitz_person)を読んでゲームへ渡す。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_component_behavior", &["blitz_design"]),                                                                                       // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存は設計解釈マーカーだけ
     ("blitz_game_catalog", &["blitz_design", "blitz_file", "serde", "serde_json"]),                                                        // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
-    ("blitz_person", &["blitz_design", "blitz_engine", "blitz_file", "blitz_math", "thiserror"]),                                          // 実行時の人物の名簿。配布するゲームに入る。エディターの核も serde も知らない
+    ("blitz_person", &["blitz_design", "blitz_engine", "blitz_file", "blitz_math", "blitz_progress", "blitz_rpg_conversation", "thiserror"]), // 実行時の人物の名簿。配布するゲームに入る。人物の台本が、進行の条件(blitz_progress)と会話の場面の判定の規則(blitz_rpg_conversation)の型を持つために、この2つを知る。エディターの核も serde も知らない
     ("blitz_game_derive", &["proc-macro2", "quote", "syn"]),                                                                               // ゲームの物の型とコンポーネントと欄の選択肢の derive。字句を読む道具だけを知る
     (
         "blitz_game_rules",
@@ -235,10 +235,12 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "blitz_game_derive",
             "blitz_math",
             "blitz_person",
+            "blitz_progress",
             "blitz_render",
+            "blitz_rpg_conversation",
             "blitz_world_execution",
         ],
-    ), // 2つのゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
+    ), // blitz_progress と blitz_rpg_conversation は、町の会話が今の時点を持ち、台本の場面を判定して会話を選ぶために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の3節)。2つのゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
     ("blitz_game_catalog_export", &["blitz_file", "blitz_game_catalog", "blitz_game_rules"]),                                              // 目録を書き出す実行ファイル。blitz_game_catalog は feature editor のときだけ
     (
         "blitz_engine_shared",
@@ -255,7 +257,9 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "blitz_game_derive",
             "blitz_math",
             "blitz_person",
+            "blitz_progress",
             "blitz_render",
+            "blitz_rpg_conversation",
             "blitz_running_world",
             "blitz_scene_conversion",
             "blitz_shader_spirv",
@@ -272,7 +276,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "thiserror",
             "winit",
         ],
-    ), // エンジンの共有DLL。ソースは依存の再公開だけで、エディターとゲームのDLLが同じエンジンを共有する。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
+    ), // エンジンの共有DLL。blitz_progress と blitz_rpg_conversation は、ゲームへ渡す人物の名簿の中身の型のコードを共有のDLLに置くために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の14.1の5)。ソースは依存の再公開だけで、エディターとゲームのDLLが同じエンジンを共有する。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
     ("blitz_dev_build_record", &["blitz_file"]), // 開発中のビルドの記録の形と内容の識別値の計算。xtask と読み込み器が依存する。ゲーム・エンジン・エディターを知らない(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節「ビルドの記録のクレート」)
     ("blitz_game_dll_loader", &["blitz_world_execution", "blitz_dev_build_record", "blitz_file", "libloading", "thiserror"]), // ゲームのDLLの読み込み器。開発中のエディターだけが依存する(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
     ("blitz_game_rules_dll", &["blitz_engine_shared", "blitz_game_rules"]), // ゲームの規則の実装をDLLとして組む。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
