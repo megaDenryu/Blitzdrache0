@@ -1,5 +1,7 @@
 //! 音の波形とその部品(標本化周波数・チャンネルの数)を作れなかったときの失敗。
 
+use blitz_design::{MValueObject, M不変Data};
+
 /// 音の波形の作成Errorとは、標本化周波数・チャンネルの数・標本の列のどれかが音の波形の不変条件を破っていた失敗のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 音の波形の作成Error {
@@ -31,3 +33,6 @@ pub enum 音の波形の作成Error {
         チャンネルの数: u16,
     },
 }
+
+impl M不変Data for 音の波形の作成Error {}
+impl MValueObject for 音の波形の作成Error {}

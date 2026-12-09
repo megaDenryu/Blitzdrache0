@@ -7,7 +7,7 @@ mod 声を出した回def;
 
 pub use 声を出した回def::声を出した回;
 
-use blitz_design::M不変Data;
+use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::声の素材の識別子;
 
 /// 声の再生の指示とは、今鳴っているべき声の素材の識別子と、その声を出した回の組のことである。会話が開いている間はある。ホストは、前に合わせた指示と違うときだけ、鳴らし直すか止める。
@@ -18,6 +18,7 @@ pub struct 声の再生の指示 {
 }
 
 impl M不変Data for 声の再生の指示 {}
+impl MValueObject for 声の再生の指示 {}
 
 impl 声の再生の指示 {
     /// 鳴らす声の素材と、その声を出した回から作る。

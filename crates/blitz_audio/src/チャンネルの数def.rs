@@ -1,6 +1,6 @@
 //! チャンネルの数: 音の波形が持つ音の通り道の数。受け取るのはモノラルとステレオだけである(判断3)。
 
-use blitz_design::M不変Data;
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::音の波形の作成Error;
 
@@ -14,6 +14,7 @@ pub enum チャンネルの数 {
 }
 
 impl M不変Data for チャンネルの数 {}
+impl MValueObject for チャンネルの数 {}
 
 impl チャンネルの数 {
     /// 数から作る。1か2でなければ断る。

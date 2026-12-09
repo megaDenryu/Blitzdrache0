@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use blitz_design::M不変Data;
+use blitz_design::{MValueObject, M不変Data};
 
 use crate::wavの中身def::WAVの中身;
 use crate::共有される標本列def::共有される標本列;
@@ -18,6 +18,7 @@ pub struct 音の波形 {
 }
 
 impl M不変Data for 音の波形 {}
+impl MValueObject for 音の波形 {}
 
 impl 音の波形 {
     /// 標本化周波数とチャンネルの数と標本の列から作る。標本が無いか、標本の数がチャンネルの数の倍数でなければ断る。

@@ -1,5 +1,7 @@
 //! WAV のバイト列から音の波形を読めなかったときの失敗。受け取る形でないときは、どこがどう違うかを文で返す。
 
+use blitz_design::{MValueObject, M不変Data};
+
 use crate::音の波形の作成Error;
 
 /// WAVを読めないErrorとは、WAV のバイト列が、受け取る形(16ビットの整数の PCM・チャンネル1か2・標本化周波数 8000〜192000)でなかった失敗のことである。
@@ -68,3 +70,6 @@ pub enum WAVを読めないError {
     #[error("WAVの中身が音の波形として成り立たない: {0}")]
     波形を作れない(#[from] 音の波形の作成Error),
 }
+
+impl M不変Data for WAVを読めないError {}
+impl MValueObject for WAVを読めないError {}
