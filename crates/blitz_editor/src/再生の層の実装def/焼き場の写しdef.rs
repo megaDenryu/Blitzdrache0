@@ -111,7 +111,7 @@ impl 焼き場の写し {
     }
 
     fn 安定id一覧(カタログ: &カタログ) -> BTreeSet<アセットID> {
-        カタログ.全項目を走査().map(|(安定id, _)| 安定id.clone()).collect()
+        カタログ.全項目を走査する().map(|(安定id, _)| 安定id.clone()).collect()
     }
 
     fn try_焼き場に無くなった生成物を消す(&self, 古い安定id一覧: &BTreeSet<アセットID>, 現行の安定id一覧: &BTreeSet<アセットID>) -> Result<(), 写しError> {
