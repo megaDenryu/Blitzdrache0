@@ -21,7 +21,7 @@ impl 人物の結果 {
         })
     }
 
-    /// この人物の結果を、人が読む読む行listにする。
+    /// この人物の結果を、人が読む行のListにする。
     pub(super) fn to行list(&self) -> Vec<String> {
         let mut 行list = vec![format!("人物 {} {}(配置あり): {}", self.識別子.文字列(), self.名前.文字列(), self.判定の名前)];
         let Some(場面番号) = self.場面番号 else {
