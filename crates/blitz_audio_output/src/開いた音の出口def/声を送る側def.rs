@@ -20,20 +20,20 @@ pub(super) struct 声を送る側 {
 impl 声を送る側 {
     /// まだ何も送っていない送る側を作る。
     pub(super) fn new(受け渡し所: Arc<声の受け渡し所>) -> Self {
-        Self { 受け渡し所, 次の番号: 声の命令の番号::default().次(), 渡した複製list: Vec::new() }
+        Self { 受け渡し所, 次の番号: 声の命令の番号::default().次の番号(), 渡した複製list: Vec::new() }
     }
 
     /// 命令に番号を付けて枠へ置く。音を出すスレッドがもう持っていない波形の複製は、ここで捨てる。
-    pub(super) fn 送る(&mut self, 命令: 声の命令) {
+    pub(super) fn 命令を送る(&mut self, 命令: 声の命令) {
         let 番号付き = 番号付きの声の命令::new(self.次の番号, 命令);
-        self.次の番号 = self.次の番号.次();
+        self.次の番号 = self.次の番号.次の番号();
         if 番号付き.鳴らす命令か() {
             self.渡した複製list.push(番号付き.clone());
         }
         if let Some(取られなかった命令) = self.受け渡し所.set次の命令(番号付き) {
             self.渡した複製list.retain(|複製| 複製.番号() != 取られなかった命令.番号());
         }
-        let 下限 = self.受け渡し所.手放した下限();
+        let 下限 = self.受け渡し所.手放した番号の下限();
         self.渡した複製list.retain(|複製| 複製.番号() >= 下限);
     }
 }

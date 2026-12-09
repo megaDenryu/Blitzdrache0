@@ -116,7 +116,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 66] = [
     ("blitz_timeline", &["blitz_design", "thiserror"]),                                              // タイムラインの形と再生の規則。本番のゲームとエディターが使う。serde もエディターも知らない
     ("blitz_progress", &["blitz_design", "thiserror"]),                                              // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
     ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]),                                 // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
-    ("blitz_audio", &["blitz_design", "thiserror"]), // 音の世界の核。波形・WAV の読み方・混ぜ手。OS も機器もカタログもゲームも知らない
+    ("blitz_audio", &["blitz_design", "thiserror"]), // 音の世界の核。波形・WAV の読み方・ミキサー。OS も機器もカタログもゲームも知らない
     ("blitz_audio_output", &["blitz_audio", "blitz_design", "cpal", "thiserror"]), // 音の世界の出口。cpal は Windows のビルドだけ。ゲームの実行ファイルとエディターの両方が、ホストの部品を通して使う
     (
         "blitz_asset_compiler",

@@ -1,4 +1,4 @@
-//! WAVの中身: WAV のバイト列を解析して取り出した、形式と標本のバイト列。音の波形を WAV から作る工程の中間の値である(判断3)。
+//! WAVの中身: WAV のバイト列を解析して取り出した、形式と標本のバイト列。WAV から音の波形を作る途中の中間データである(判断3)。
 //! RIFF の見出しを読み、本体の塊のうち最初の `fmt ` と最初の `data` を使い、ほかの塊(LIST・fact など)は飛ばす。途中で切れたファイルは断る。
 
 #[path = "wavの中身def/riffの塊def.rs"]
@@ -26,11 +26,11 @@ pub(crate) struct WAVの中身<'a> {
 }
 
 impl<'a> WAVの中身<'a> {
-    /// WAV のバイト列を解析する。受け取る形でなければ、どこがどう違うかを書いた失敗で断る。
+    /// WAV のバイト列を解析する。受け取る形でなければ、どこがどう違うかを表すエラーを返す。
     pub(crate) fn try_parseバイト列(バイト列: &'a [u8]) -> Result<Self, WAVを読めないError> {
         let mut 形式 = None;
         let mut 標本のバイト列 = None;
-        for 塊 in RIFFの塊の読み手::new(try_parseriffの見出し(バイト列)?) {
+        for 塊 in RIFFの塊の読み手::new(try_parse_riffの見出し(バイト列)?) {
             let 塊 = 塊?;
             if 形式.is_none() && 塊.名前が一致するか(b"fmt ") {
                 形式 = Some(WAVの形式::try_parse形式の塊(塊.中身())?);
@@ -44,28 +44,28 @@ impl<'a> WAVの中身<'a> {
         })
     }
 
-    /// 標本のバイト列を16ビットの整数の標本の列に読み替え、音の波形にする。標本の途中で終わっているか、音の波形の不変条件を破るなら断る。
+    /// 標本のバイト列を16ビットの整数の標本列に読み替え、音の波形にする。標本の途中で終わっているか、音の波形の不変条件を破るならエラーを返す。
     pub(crate) fn try_into音の波形(self) -> Result<音の波形, WAVを読めないError> {
-        let (組list, 余り) = self.標本のバイト列.as_chunks::<2>();
+        let (標本バイトの組list, 余り) = self.標本のバイト列.as_chunks::<2>();
         if !余り.is_empty() {
             return Err(WAVを読めないError::標本が途中で切れている { バイト数: self.標本のバイト列.len() });
         }
-        let 標本列 = 組list.iter().map(|組| i16::from_le_bytes(*組)).collect();
+        let 標本列 = 標本バイトの組list.iter().map(|組| i16::from_le_bytes(*組)).collect();
         Ok(音の波形::try_new(self.形式.標本化周波数(), self.形式.チャンネルの数(), 標本列)?)
     }
 }
 
 // RIFF の見出し(名前 `RIFF` と長さの宣言)と形式の種類 `WAVE` を解析し、その後ろの本体を返す。長さの宣言より後ろのバイトは読まない。
-fn try_parseriffの見出し(バイト列: &[u8]) -> Result<&[u8], WAVを読めないError> {
+fn try_parse_riffの見出し(バイト列: &[u8]) -> Result<&[u8], WAVを読めないError> {
     let 見出し = リトルエンディアンのバイト列::new(バイト列);
     if 見出し.塊の名前(0) != Some(*b"RIFF") {
         return Err(WAVを読めないError::RIFFの塊で始まっていない);
     }
-    let Some(宣言) = 見出し.u32の値(4) else {
+    let Some(宣言した長さ) = 見出し.u32の値(4) else {
         return Err(WAVを読めないError::塊が途中で切れている { 塊の名前: "RIFF".to_owned(), 宣言したバイト数: RIFFの見出しの長さ, 残りのバイト数: バイト列.len() });
     };
-    let 長さ = usize::try_from(宣言).unwrap_or(usize::MAX);
-    let Some(中身) = 見出し.部分(RIFFの見出しの長さ, 長さ) else {
+    let 長さ = usize::try_from(宣言した長さ).unwrap_or(usize::MAX);
+    let Some(中身) = 見出し.部分バイト列(RIFFの見出しの長さ, 長さ) else {
         return Err(WAVを読めないError::塊が途中で切れている { 塊の名前: "RIFF".to_owned(), 宣言したバイト数: 長さ, 残りのバイト数: バイト列.len().saturating_sub(RIFFの見出しの長さ) });
     };
     中身.strip_prefix(b"WAVE".as_slice()).ok_or(WAVを読めないError::WAVEの形式でない)

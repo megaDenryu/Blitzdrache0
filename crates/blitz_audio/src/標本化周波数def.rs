@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::音の波形の作成Error;
+use crate::音の波形の生成Error;
 
 const 下限: u32 = 8000;
 const 上限: u32 = 192000;
@@ -18,11 +18,11 @@ impl MValueObject for 標本化周波数 {}
 
 impl 標本化周波数 {
     /// 毎秒の標本の数から作る。8000以上192000以下でなければ断る。
-    pub fn try_new(毎秒の標本の数: u32) -> Result<Self, 音の波形の作成Error> {
+    pub fn try_new(毎秒の標本の数: u32) -> Result<Self, 音の波形の生成Error> {
         if (下限..=上限).contains(&毎秒の標本の数) {
             Ok(Self { 毎秒の標本の数 })
         } else {
-            Err(音の波形の作成Error::標本化周波数が範囲外 { 毎秒の標本の数, 下限, 上限 })
+            Err(音の波形の生成Error::標本化周波数が範囲外 { 毎秒の標本の数, 下限, 上限 })
         }
     }
 

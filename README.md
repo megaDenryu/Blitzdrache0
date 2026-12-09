@@ -33,8 +33,8 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_art_nouveau_ornament_egui` | ミュシャ風の装飾を egui の図形へ変えるクレート(クレート名は裁定待ちの語)。エディターだけが使う。描く操作の列から、曲線の分割・塗りの三角形分け・グラデーション・縁のなめらかさ・切り抜きを済ませた egui の図形を作り、植物の絵の控えと飾りの図形の控えを持つ。Canvas の再現の判断をこの1か所に閉じる | unsafe禁止。blitz_art_nouveau_ornament・blitz_design・egui 以外に依存しない。ゲームの実行ファイルの側のクレートはこのクレートに依存しない |
 | `crates/blitz_assembly` | 部品の接合点・カタログ・接合の計算・展開。glTFもファイルシステムも知らない純粋計算 | unsafe禁止。gltfとimageに依存しない |
 | `crates/blitz_asset_compiler` | glTFと画像を検証してアセット実行時形式へ変換する開発時層 | unsafe禁止。gltf/image型を公開APIへ露出しない |
-| `crates/blitz_audio` | 音の世界の純粋な核。音の波形(標本化周波数・チャンネルの数・16ビットの整数の標本の列)と、WAV のバイト列から音の波形を読むことと、声の混ぜ手(鳴らしている波形を音の出口の形へ周波数を合わせて書き込む計算)を持つ。OS も機器も知らない。設計は `_doc/設計/音の世界と声の再生.md` | unsafe禁止。blitz_design・thiserror 以外に依存しない |
-| `crates/blitz_audio_output` | 音の世界の出口。OS の音の出口を開き、混ぜ手を別のスレッドで回し、主スレッドから声を鳴らす・止めるを受け取る `音の世界` を持つ。音を出すスレッドで確保・解放・ロックの待ち・ファイルの読み込みをしない。設計は `_doc/設計/音の世界と声の再生.md` | unsafe禁止。blitz_audio・blitz_design・thiserror と、Windows のビルドでだけ cpal に依存する。Windows 以外では音の出口を開けないとして声を鳴らさない |
+| `crates/blitz_audio` | 音の世界の純粋な核。音の波形(標本化周波数・チャンネルの数・16ビットの整数の標本の列)と、WAV のバイト列から音の波形を読むことと、声のミキサー(鳴らしている波形を音の出口の形へ周波数を合わせて書き込む計算)を持つ。OS も機器も知らない。設計は `_doc/設計/音の世界と声の再生.md` | unsafe禁止。blitz_design・thiserror 以外に依存しない |
+| `crates/blitz_audio_output` | 音の世界の出口。OS の音の出口を開き、ミキサーを別のスレッドで回し、主スレッドから声を鳴らす・止めるを受け取る `音の世界` を持つ。音を出すスレッドで確保・解放・ロックの待ち・ファイルの読み込みをしない。設計は `_doc/設計/音の世界と声の再生.md` | unsafe禁止。blitz_audio・blitz_design・thiserror と、Windows のビルドでだけ cpal に依存する。Windows 以外では音の出口を開けないとして声を鳴らさない |
 | `crates/blitz_file` | ファイルの読み書きの基盤。パスの宣言の基底の型(ディレクトリ名・ファイル名・拡張子・相対と絶対のパス)と宣言のマクロ `パスの木!`、アトミック書き込み(同じディレクトリの一時ファイルへ書いてから改名する書き込み)と一時ファイルの接尾辞の正本。資産のコンパイラ・editor_server・エディター基盤のコア・blitz_engine・blitz_app が使う(参照: `_doc/設計/パスの宣言.md`) | unsafe禁止。依存ゼロ |
 | `crates/blitz_chunk_editing_core` | チャンク編集の道具のコア(ネイティブ版エディターの層5のうち画面を持たない側)の最小の縦切り。チャンク1つの高さ場の編集ファイル・盛る・削る・平す・水平にするの4つの押し当てと、押し当ての列を持つ造成Command・ドラッグ中の仮の地形・保存の形。チャンク座標を自分の型で持つ | unsafe禁止。blitz_design・blitz_editor_core・blitz_math・thiserror 以外に依存しない。blitz_engine と画面と描画を推移的にも知らない |
 | `crates/blitz_chunk_editing_export` | 編集中の世界のファイルを書き出すクレート(開発中のビルドだけが使う。エディターの feature `試遊` の下の依存)。チャンク編集の道具のコアの世界のファイルを、コンパイラのエディターの世界の材料の形へ変換し、再生のための書き出し先へ焼く。保存していない編集を含む世界を再生で遊ぶために使う。設計は `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の3.2 |
@@ -384,7 +384,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 何か: OS の音の出口(Windows では WASAPI)を、標本の列を書き込む関数1つで開く、Rust の音の入出力の薄い層。RustAudio が保守し、rodio・kira・Bevy の音の下で使われている。版は `0.18`
 - メリット: 欲しいのは「機器を開いて、標本を書き込む関数を呼んでもらう」ことだけであり、それだけを持つ。復号・混ぜ方・周波数の変換は `blitz_audio` が自分で持つ
 - デメリット: Linux では ALSA の開発用のライブラリ(libasound2-dev)をビルドに要する。推移的依存として `windows` 系のパッケージが増える
-- 採用理由: rodio と kira は、その上に混ぜ手と復号を持ち、使わない機能と依存を増やす。WASAPI を `windows` のクレートで直に書く案は、cpal と同じことを unsafe の FFI で自分で書くだけで、得るものが無い(判断基準5の(b))
+- 採用理由: rodio と kira は、その上にミキサーと復号を持ち、使わない機能と依存を増やす。WASAPI を `windows` のクレートで直に書く案は、cpal と同じことを unsafe の FFI で自分で書くだけで、得るものが無い(判断基準5の(b))
 - 再構築判定: (b) OS ごとの音の出口の事例(標本の形式・機器の既定・スレッドの決まり)という経験的知識の蓄積。自作の費用が採用より高い
 - 差し替えコスト: 低。cpal を名指すのは `blitz_audio_output` の中の1つのモジュールだけで、ほかの層は `音の世界` の公開の口だけを知る
 - 制約: `blitz_audio_output` だけが、しかも Windows 向けのビルドでだけ依存する(`[target.'cfg(windows)'.dependencies]`)。Linux の VM でワークスペースのビルドを落とさないためである。設計は `_doc/設計/音の世界と声の再生.md`

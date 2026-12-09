@@ -24,7 +24,7 @@ impl 声の命令の番号 {
 
     /// 次の番号。
     #[must_use]
-    pub(super) fn 次(&self) -> Self {
+    pub(super) fn 次の番号(&self) -> Self {
         Self { 値: self.値.saturating_add(1) }
     }
 }

@@ -1,5 +1,5 @@
-//! RIFFの塊の読み手: RIFF の本体を先頭から読み、塊を1つずつ返す。長さが奇数の塊の後ろの詰め物の1バイトを飛ばす。
-//! 長さの宣言が残りのバイト数より大きい塊は、途中で切れたファイルとして断り、そこで読むのを終える。
+//! RIFFの塊の読み手: RIFF の本体を先頭から読み、塊を1つずつ返す。長さが奇数の塊の末尾に付く詰め物の1バイトは読み飛ばす。
+//! 宣言された長さが残りのバイト数より大きい塊は、途中で切れたファイルとしてエラーを返し、そこで読み取りを終える。
 
 use super::riffの塊def::RIFFの塊;
 use super::リトルエンディアンのバイト列def::リトルエンディアンのバイト列;
@@ -19,8 +19,8 @@ impl<'a> RIFFの塊の読み手<'a> {
         Self { 残り: 本体 }
     }
 
-    // 失敗を返した後は何も返さないよう、残りを空にする。
-    fn 途中で切れている(&mut self, 塊の名前: String, 宣言したバイト数: usize, 残りのバイト数: usize) -> WAVを読めないError {
+    // エラーを返した後は何も返さないよう、残りを空にする。
+    fn 読み取りを終えてエラーにする(&mut self, 塊の名前: String, 宣言したバイト数: usize, 残りのバイト数: usize) -> WAVを読めないError {
         self.残り = &[];
         WAVを読めないError::塊が途中で切れている { 塊の名前, 宣言したバイト数, 残りのバイト数 }
     }
@@ -34,14 +34,14 @@ impl<'a> Iterator for RIFFの塊の読み手<'a> {
             return None;
         }
         let 残り = リトルエンディアンのバイト列::new(self.残り);
-        let (Some(名前), Some(宣言)) = (残り.塊の名前(0), 残り.u32の値(4)) else {
+        let (Some(名前), Some(宣言した長さ)) = (残り.塊の名前(0), 残り.u32の値(4)) else {
             let 残りのバイト数 = self.残り.len();
-            return Some(Err(self.途中で切れている("塊の見出し".to_owned(), 見出しの長さ, 残りのバイト数)));
+            return Some(Err(self.読み取りを終えてエラーにする("塊の見出し".to_owned(), 見出しの長さ, 残りのバイト数)));
         };
-        let 長さ = usize::try_from(宣言).unwrap_or(usize::MAX);
-        let Some(中身) = 残り.部分(見出しの長さ, 長さ) else {
+        let 長さ = usize::try_from(宣言した長さ).unwrap_or(usize::MAX);
+        let Some(中身) = 残り.部分バイト列(見出しの長さ, 長さ) else {
             let 残りのバイト数 = self.残り.len().saturating_sub(見出しの長さ);
-            return Some(Err(self.途中で切れている(String::from_utf8_lossy(&名前).into_owned(), 長さ, 残りのバイト数)));
+            return Some(Err(self.読み取りを終えてエラーにする(String::from_utf8_lossy(&名前).into_owned(), 長さ, 残りのバイト数)));
         };
         let 詰め物 = 長さ % 2;
         self.残り = self.残り.get(見出しの長さ + 長さ + 詰め物..).unwrap_or(&[]);
