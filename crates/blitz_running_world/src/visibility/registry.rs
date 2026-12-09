@@ -24,11 +24,6 @@ impl 群可視材料台帳 {
         self.登録list.retain(|(登録済みid, _)| *登録済みid != 束id);
     }
 
-    /// シーン差し替えは全束を作り直すため、材料も全部捨てる。
-    pub(super) fn 全束を解除する(&mut self) {
-        self.登録list.clear();
-    }
-
     pub(super) fn 走査する(&mut self) -> impl Iterator<Item = &mut (描画束ID, 群可視材料の登録)> {
         self.登録list.iter_mut()
     }
