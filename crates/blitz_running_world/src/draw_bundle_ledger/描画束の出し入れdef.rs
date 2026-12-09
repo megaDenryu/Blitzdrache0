@@ -9,9 +9,9 @@ use blitz_engine::シーンデータ;
 use blitz_render::{レンダラーError, 出どころを名指したレンダラー, 描画束ID};
 
 use super::描画束の台帳;
-use crate::常駐する描画束の状態def::人物の箱の束ID;
 use crate::人物の箱の描画束def::人物の箱の描画束;
 use crate::動いている世界Error;
+use crate::常駐する描画束の状態def::人物の箱の束ID;
 use blitz_scene_conversion::束の描画入力;
 
 pub struct 描画束の出し入れ<'a> {

@@ -3,7 +3,7 @@
 
 use blitz_audio::{チャンネルの数, 標本化周波数, 音の波形};
 
-use super::scene::bytes::{読取位置, 書込先};
+use super::scene::bytes::{書込先, 読取位置};
 use super::音の波形の実行時形式の読み書きerror::音の波形の実行時形式の読み書きError;
 use super::{try_実行時アセットを格納する, try_実行時アセットを開く, アセット形式のバージョン, 実行時アセットKind};
 use crate::asset::実行時形式::共通ヘッダーの読み書きError;

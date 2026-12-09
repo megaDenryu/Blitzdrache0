@@ -2,7 +2,7 @@
 //! `blitz_app` とエディターの再生が同じ部品を使う。遊ぶ起動だけが音の世界を開く。音の世界を開けないときは声を鳴らさずに続け、理由を持つ。
 //! 参照: `_doc/設計/音の世界と声の再生.md`
 
-use blitz_audio_output::{音の出口を開けないError, 音の世界};
+use blitz_audio_output::{音の世界, 音の出口を開けないError};
 use blitz_running_world::{動いている世界, 音の波形を読めないError};
 use blitz_world_execution::ホストが使う名前::声の再生の指示;
 
@@ -24,7 +24,11 @@ enum 出口の状態 {
 
 impl 声の出口 {
     fn from出口(出口: 出口の状態) -> Self {
-        Self { 出口, 受け取った指示: None, 反映済みの指示: None }
+        Self {
+            出口,
+            受け取った指示: None,
+            反映済みの指示: None,
+        }
     }
 
     /// 音の世界を開く。開けなければ音を出さない出口になり、理由を持つ。

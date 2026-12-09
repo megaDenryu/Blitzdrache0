@@ -33,7 +33,9 @@ fn try_開く(受け渡し所: Arc<声の受け渡し所>) -> Result<cpal::Strea
     let 機器 = cpal::default_host().default_output_device().ok_or(音の出口を開けないError::出力機器が無い)?;
     let 既定の設定 = 機器.default_output_config().map_err(|エラー| 開けない理由("既定の設定を読めない", &エラー))?;
     let 標本化周波数 = 標本化周波数::try_new(既定の設定.sample_rate()).map_err(|エラー| 開けない理由("既定の標本化周波数を扱えない", &エラー))?;
-    let チャンネルの数 = NonZeroU16::new(既定の設定.channels()).ok_or(音の出口を開けないError::機器を開けない { 理由: "既定のチャンネルの数が0である".to_owned() })?;
+    let チャンネルの数 = NonZeroU16::new(既定の設定.channels()).ok_or(音の出口を開けないError::機器を開けない {
+        理由: "既定のチャンネルの数が0である".to_owned(),
+    })?;
     let 受け取る側 = 声を受け取る側::new(受け渡し所, 音の出口の形::new(標本化周波数, チャンネルの数));
     let ストリーム設定 = 既定の設定.config();
     let ストリーム = match 既定の設定.sample_format() {
@@ -49,7 +51,11 @@ fn try_開く(受け渡し所: Arc<声の受け渡し所>) -> Result<cpal::Strea
         SampleFormat::U64 => try_ストリームを作る::<u64>(&機器, ストリーム設定, 受け取る側),
         SampleFormat::F32 => try_ストリームを作る::<f32>(&機器, ストリーム設定, 受け取る側),
         SampleFormat::F64 => try_ストリームを作る::<f64>(&機器, ストリーム設定, 受け取る側),
-        扱えない形式 => return Err(音の出口を開けないError::機器を開けない { 理由: format!("既定の標本の形式 {扱えない形式:?} を扱えない") }),
+        扱えない形式 => {
+            return Err(音の出口を開けないError::機器を開けない {
+                理由: format!("既定の標本の形式 {扱えない形式:?} を扱えない"),
+            });
+        }
     }?;
     ストリーム.play().map_err(|エラー| 開けない理由("再生を始められない", &エラー))?;
     Ok(ストリーム)
@@ -62,10 +68,17 @@ where
     T: SizedSample + FromSample<f64> + 'static,
 {
     機器
-        .build_output_stream::<T, _, _>(設定, move |出口の標本列: &mut [T], _: &cpal::OutputCallbackInfo| 受け取る側.出口の標本列へ書き込む(出口の標本列, <T as Sample>::from_sample::<f64>), |_: cpal::Error| {}, None)
+        .build_output_stream::<T, _, _>(
+            設定,
+            move |出口の標本列: &mut [T], _: &cpal::OutputCallbackInfo| 受け取る側.出口の標本列へ書き込む(出口の標本列, <T as Sample>::from_sample::<f64>),
+            |_: cpal::Error| {},
+            None,
+        )
         .map_err(|エラー| 開けない理由("ストリームを作れない", &エラー))
 }
 
 fn 開けない理由(何をしていて: &str, エラー: &dyn std::fmt::Display) -> 音の出口を開けないError {
-    音の出口を開けないError::機器を開けない { 理由: format!("{何をしていて}: {エラー}") }
+    音の出口を開けないError::機器を開けない {
+        理由: format!("{何をしていて}: {エラー}")
+    }
 }

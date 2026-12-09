@@ -19,7 +19,9 @@ pub struct 音の世界 {
 impl 音の世界 {
     /// 既定の出力機器を開く。Windows 以外では常に失敗する。
     pub fn try_開く() -> Result<Self, 音の出口を開けないError> {
-        Ok(Self { 出口: このOSの音の出口::try_開く()? })
+        Ok(Self {
+            出口: このOSの音の出口::try_開く()?
+        })
     }
 
     /// 鳴っている声を止め、この波形を頭から鳴らす。

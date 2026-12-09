@@ -27,7 +27,7 @@ pub(in crate::app) struct 描画の工程が借りるアプリのフィールド
     pub(in crate::app) 検収の起動設定: &'a 検収の起動設定,
     pub(in crate::app) 検収の観測: &'a mut 検収の観測,
     pub(in crate::app) 表示設定: &'a mut 表示設定, // 画面が返した設定操作をUIの組み立てが適用する
-    pub(in crate::app) 声の出口: &'a mut 声の出口,  // 描画供給の指示を受け取り、描画のセッションを閉じた後に音の世界へ反映する
+    pub(in crate::app) 声の出口: &'a mut 声の出口, // 描画供給の指示を受け取り、描画のセッションを閉じた後に音の世界へ反映する
     pub(in crate::app) クリア色: クリアカラー,
     pub(in crate::app) 計測つまみ: 描画の計測つまみ,
     pub(in crate::app) ストリーミングの進行を報告するか: bool, // --report-streaming

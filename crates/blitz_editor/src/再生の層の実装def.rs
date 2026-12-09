@@ -9,6 +9,8 @@ mod ゲームの場所def;
 mod ゲームへの入力の受け取りの状態def;
 #[path = "再生の層の実装def/ゲームを再生する層def.rs"]
 mod ゲームを再生する層def;
+#[path = "再生の層の実装def/ベイク結果のコピーdef.rs"]
+mod ベイク結果のコピーdef;
 #[path = "再生の層の実装def/人物の再ベイクdef.rs"]
 mod 人物の再ベイクdef;
 #[path = "再生の層の実装def/再生の層のお知らせ.rs"]
@@ -25,8 +27,6 @@ mod 前回の再生の選択肢def;
 mod 動いている世界のエラーの変換;
 #[path = "再生の層の実装def/書き出しの決定def.rs"]
 mod 書き出しの決定def;
-#[path = "再生の層の実装def/ベイク結果のコピーdef.rs"]
-mod ベイク結果のコピーdef;
 #[path = "再生の層の実装def/編集中の世界の書き出しdef.rs"]
 mod 編集中の世界の書き出しdef;
 #[path = "再生の層の実装def/遊ぶ世界def.rs"]

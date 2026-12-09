@@ -18,8 +18,7 @@ pub(crate) struct 読み込み中の声のフォルダー {
 impl 読み込み中の声のフォルダー {
     pub(crate) fn new() -> Self {
         Self {
-            声map: BTreeMap::new(),
-            問題list: Vec::new(),
+            声map: BTreeMap::new(), 問題list: Vec::new()
         }
     }
 

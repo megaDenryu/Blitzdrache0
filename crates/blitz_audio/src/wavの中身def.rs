@@ -48,7 +48,9 @@ impl<'a> WAVの中身<'a> {
     pub(crate) fn try_into音の波形(self) -> Result<音の波形, WAVを読めないError> {
         let (標本バイトの組list, 余り) = self.標本のバイト列.as_chunks::<2>();
         if !余り.is_empty() {
-            return Err(WAVを読めないError::標本が途中で切れている { バイト数: self.標本のバイト列.len() });
+            return Err(WAVを読めないError::標本が途中で切れている {
+                バイト数: self.標本のバイト列.len()
+            });
         }
         let 標本列 = 標本バイトの組list.iter().map(|組| i16::from_le_bytes(*組)).collect();
         Ok(音の波形::try_new(self.形式.標本化周波数(), self.形式.チャンネルの数(), 標本列)?)
@@ -62,11 +64,19 @@ fn try_parse_riffの見出し(バイト列: &[u8]) -> Result<&[u8], WAVを読め
         return Err(WAVを読めないError::RIFFの塊で始まっていない);
     }
     let Some(宣言した長さ) = 見出し.u32の値(4) else {
-        return Err(WAVを読めないError::塊が途中で切れている { 塊の名前: "RIFF".to_owned(), 宣言したバイト数: RIFFの見出しの長さ, 残りのバイト数: バイト列.len() });
+        return Err(WAVを読めないError::塊が途中で切れている {
+            塊の名前: "RIFF".to_owned(),
+            宣言したバイト数: RIFFの見出しの長さ,
+            残りのバイト数: バイト列.len(),
+        });
     };
     let 長さ = usize::try_from(宣言した長さ).unwrap_or(usize::MAX);
     let Some(中身) = 見出し.部分バイト列(RIFFの見出しの長さ, 長さ) else {
-        return Err(WAVを読めないError::塊が途中で切れている { 塊の名前: "RIFF".to_owned(), 宣言したバイト数: 長さ, 残りのバイト数: バイト列.len().saturating_sub(RIFFの見出しの長さ) });
+        return Err(WAVを読めないError::塊が途中で切れている {
+            塊の名前: "RIFF".to_owned(),
+            宣言したバイト数: 長さ,
+            残りのバイト数: バイト列.len().saturating_sub(RIFFの見出しの長さ),
+        });
     };
     中身.strip_prefix(b"WAVE".as_slice()).ok_or(WAVを読めないError::WAVEの形式でない)
 }

@@ -55,5 +55,5 @@ pub(super) const 機能台帳: [機能台帳の項; 35] = [
     機能台帳の項::new("proc-macro2", true, &[]),  // ゲームの物の型とコンポーネントの derive(#373 の任務B)で新設。blitz_game_deriveのみが直接依存する
     機能台帳の項::new("quote", true, &[]),        // 同上
     機能台帳の項::new("syn", true, &[]),          // 同上。既定機能の derive と parsing で struct と enum と属性を読む
-    機能台帳の項::new("cpal", true, &[]),       // 声の再生の最小の通し(#517)で新設。blitz_audio_outputのみが Windows のビルドでだけ依存し、OS の音の出口を開く
+    機能台帳の項::new("cpal", true, &[]),         // 声の再生の最小の通し(#517)で新設。blitz_audio_outputのみが Windows のビルドでだけ依存し、OS の音の出口を開く
 ];

@@ -101,22 +101,32 @@ pub(super) const 台帳のファイル: &str = file!();
 /// ゲームの実行ファイルとエディターの両方が使う共有の層のクレートと、その依存を包まなければならないゲームの実行ファイルのクレート。
 pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::new(
     "blitz_app",
-    &["blitz_appearance", "blitz_audio", "blitz_audio_output", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
+    &[
+        "blitz_appearance",
+        "blitz_audio",
+        "blitz_audio_output",
+        "blitz_display",
+        "blitz_game_host",
+        "blitz_running_world",
+        "blitz_scene_conversion",
+        "blitz_shader_spirv",
+        "blitz_timeline",
+    ],
 );
 
 pub(super) const 白リスト: [(&str, &[&str]); 66] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
-    ("blitz_collision", &["blitz_math", "thiserror"]),                                               // 衝突数学層。世界もチャンクもアセットもGPUも知らない
-    ("blitz_file", &[]),                                                                             // 一時ファイル経由の書き込みの正本。依存ゼロ
-    ("blitz_log", &["blitz_file", "log"]),                                                           // 同期ログとUTCの書式の共有の最下層。登録はblitz_editorだけが行う
+    ("blitz_collision", &["blitz_math", "thiserror"]),                                                              // 衝突数学層。世界もチャンクもアセットもGPUも知らない
+    ("blitz_file", &[]),                                                                                            // 一時ファイル経由の書き込みの正本。依存ゼロ
+    ("blitz_log", &["blitz_file", "log"]),                                                                          // 同期ログとUTCの書式の共有の最下層。登録はblitz_editorだけが行う
     ("blitz_engine", &["blitz_audio", "blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため。blitz_audio は音の波形の実行時形式のため
-    ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
-    ("blitz_timeline", &["blitz_design", "thiserror"]),                                              // タイムラインの形と再生の規則。本番のゲームとエディターが使う。serde もエディターも知らない
-    ("blitz_progress", &["blitz_design", "thiserror"]),                                              // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
-    ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]),                                 // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
-    ("blitz_audio", &["blitz_design", "thiserror"]), // 音の世界の核。波形・WAV の読み方・ミキサー。OS も機器もカタログもゲームも知らない
+    ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                               // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
+    ("blitz_timeline", &["blitz_design", "thiserror"]),                                                             // タイムラインの形と再生の規則。本番のゲームとエディターが使う。serde もエディターも知らない
+    ("blitz_progress", &["blitz_design", "thiserror"]), // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
+    ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]), // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
+    ("blitz_audio", &["blitz_design", "thiserror"]),    // 音の世界の核。波形・WAV の読み方・ミキサー。OS も機器もカタログもゲームも知らない
     ("blitz_audio_output", &["blitz_audio", "blitz_design", "cpal", "thiserror"]), // 音の世界の出口。cpal は Windows のビルドだけ。ゲームの実行ファイルとエディターの両方が、ホストの部品を通して使う
     (
         "blitz_asset_compiler",
@@ -324,10 +334,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 66] = [
         "blitz_app",
         &[
             "blitz_appearance",
-            "blitz_audio", // 共有の層の行を包むため
+            "blitz_audio",        // 共有の層の行を包むため
             "blitz_audio_output", // 共有の層の行を包むため
-            "blitz_file",   // ホットリロードの検収が生成台帳を書き戻すとき、資産のコンパイラと同じ一時ファイル経由の書き込みを使う
-            "blitz_design", // 設計解釈マーカーを付けるため。共有の層のblitz_displayの行を包むためにも要る
+            "blitz_file",         // ホットリロードの検収が生成台帳を書き戻すとき、資産のコンパイラと同じ一時ファイル経由の書き込みを使う
+            "blitz_design",       // 設計解釈マーカーを付けるため。共有の層のblitz_displayの行を包むためにも要る
             "blitz_display",
             "blitz_engine",
             "blitz_game",
@@ -340,7 +350,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 66] = [
             "blitz_shader_spirv",
             "blitz_sim",
             "blitz_world_execution", // 世界実行。ホストが毎描画に呼んでゲームの世界を進める
-            "cpal", // 共有の層の行を包むため
+            "cpal",                  // 共有の層の行を包むため
             "winit",
             "thiserror",
             "egui",

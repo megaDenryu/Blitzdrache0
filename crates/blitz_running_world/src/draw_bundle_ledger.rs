@@ -20,8 +20,8 @@ use blitz_engine::世界の境界箱;
 use blitz_math::大域ワールド位置;
 use blitz_render::{ライティング入力, 映し方};
 
-use super::常駐する描画束の状態def::常駐する描画束の状態;
 use super::visibility::{可視選択受け皿, 選別のつまみ};
+use super::常駐する描画束の状態def::常駐する描画束の状態;
 use crate::動いている世界Error;
 use blitz_scene_conversion::{シーンを描画入力へ写す材料, 地表の層ごとのタイル素材};
 

@@ -4,7 +4,7 @@
 use blitz_game_host::声の出口;
 use blitz_world_execution::ホストが使う名前::ゲーム操作の適用の方式;
 
-use crate::cli::{遊ぶゲームの指定, 起動設定};
+use crate::cli::{起動設定, 遊ぶゲームの指定};
 
 impl 起動設定 {
     /// 起動設定が選ぶ声の出口。ゲームを選んでいて、操作を対話入力で適用する起動だけが音の世界を開く。
