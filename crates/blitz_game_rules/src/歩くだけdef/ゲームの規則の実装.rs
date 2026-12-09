@@ -3,11 +3,13 @@
 
 use crate::キツネの場所巡りdef::ゲームの操作意図;
 use blitz_engine::高さ場::高さ場の読み取り器;
+use blitz_person::置いた人物の名簿;
 
 use super::歩くだけ;
 use super::歩くだけのゲーム::歩くだけのゲームの状態;
 use crate::キツネのプレイヤー::キツネのプレイヤーを刻み境界で確定する;
 use blitz_world_execution::ゲームが使う名前::刻み境界で確定したプレイヤー;
+use blitz_world_execution::ゲームが使う名前::刻み境界で確定した動く個体;
 use blitz_world_execution::ゲームが使う名前::固定刻みの番号;
 use blitz_world_execution::ゲームが使う名前::地面の高さ;
 use blitz_world_execution::ゲームが使う名前::移動の観測の要約;
@@ -53,6 +55,13 @@ impl ゲームの規則 for 歩くだけ {
         }
         let 高さ = 読み口.calc大域の水平位置の地表高さ(self.状態.プレイヤーの位置と向き().大域位置());
         self.状態 = self.状態.apply足元の地面の高さ(地面の高さ::足元の地面の高さへ写す(高さ));
+    }
+
+    // 歩くだけは人物を持たないゲームであり、名簿を受け取っても何もしない。
+    fn on置いた人物の名簿を受け取った(&mut self, _名簿: 置いた人物の名簿, _読み口: &高さ場の読み取り器) {}
+
+    fn iter刻み境界で確定したプレイヤー以外の動く個体(&self) -> impl Iterator<Item = 刻み境界で確定した動く個体> {
+        std::iter::empty()
     }
 
     // 報告する対象を持たない。

@@ -63,6 +63,8 @@ mod 刻みの秒数;
 #[cfg(test)]
 #[path = "世界実行def/刻み入力tests.rs"]
 mod 刻み入力tests;
+#[path = "世界実行def/刻み境界で確定した動く個体def.rs"]
+pub(crate) mod 刻み境界で確定した動く個体def;
 #[path = "世界実行def/刻み境界で確定したプレイヤーdef.rs"]
 pub(crate) mod 刻み境界で確定したプレイヤーdef;
 #[cfg(test)]
