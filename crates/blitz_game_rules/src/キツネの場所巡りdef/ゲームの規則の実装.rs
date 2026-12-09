@@ -2,7 +2,7 @@
 
 use blitz_engine::高さ場::高さ場の読み取り器;
 use blitz_game::プレイヤーの位置と向き;
-use blitz_person::置いた人物の名簿;
+use blitz_person::{人物の名簿と台本, 置いた人物の名簿};
 
 use super::キツネの場所巡り;
 use super::目的地の地表への置き直し;
@@ -63,7 +63,7 @@ impl ゲームの規則 for キツネの場所巡り {
         0
     }
 
-    fn on人物の名簿を差し替えた(&mut self, _名簿: 置いた人物の名簿, _読み口: &高さ場の読み取り器) {}
+    fn on人物の名簿を差し替えた(&mut self, _名簿と台本: 人物の名簿と台本, _読み口: &高さ場の読み取り器) {}
 
     fn iter刻み境界で確定したプレイヤー以外の動く個体(&self) -> impl Iterator<Item = 刻み境界で確定した動く個体> {
         std::iter::empty()
