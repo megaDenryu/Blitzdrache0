@@ -68,7 +68,7 @@ fn to何番目かの表示(位置list: &[usize]) -> String {
     位置list.iter().map(|位置| format!("{}番目", 位置 + 1)).collect::<Vec<_>>().join("と")
 }
 
-// 同じ値が2か所以上に並んでいる要素ごとに、その位置の全部を、最初の位置の昇順で返す。
+// 2か所以上に並んでいる値ごとに、その位置の全部を、最初の位置の昇順で返す。
 fn find重なる位置list<T: Eq + Hash>(list: &[T]) -> Vec<Vec<usize>> {
     let mut 値ごとの位置map: HashMap<&T, Vec<usize>> = HashMap::new();
     for (位置, 値) in list.iter().enumerate() {
