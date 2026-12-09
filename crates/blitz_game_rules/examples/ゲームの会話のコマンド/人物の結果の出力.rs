@@ -21,7 +21,7 @@ impl 人物の結果 {
         })
     }
 
-    /// この人物の結果を、人が読む行のListにする。
+    /// この人物の結果を、人が読む読む行listにする。
     pub(super) fn to行list(&self) -> Vec<String> {
         let mut 行list = vec![format!("人物 {} {}(配置あり): {}", self.識別子.文字列(), self.名前.文字列(), self.判定の名前)];
         let Some(場面番号) = self.場面番号 else {
@@ -31,8 +31,8 @@ impl 人物の結果 {
         行list.push(format!("    居場所: {}", self.居場所.as_deref().unwrap_or("(書いていない)")));
         行list.push(format!("    様子: {}", self.様子.as_deref().unwrap_or("(書いていない)")));
         for (見出し, 会話) in [("1回目に出る会話", &self.一回目の会話), ("2回目に出る会話", &self.二回目の会話)] {
-            if let Some(行のList) = 会話 {
-                行list.extend(会話の行list(見出し, 行のList, "    "));
+            if let Some(読む行list) = 会話 {
+                行list.extend(会話の行list(見出し, 読む行list, "    "));
             }
         }
         行list

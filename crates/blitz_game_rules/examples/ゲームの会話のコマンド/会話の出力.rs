@@ -8,12 +8,12 @@ pub(super) fn 会話をjsonにする(会話: Option<&[台本の台詞の行]>) -
     let Some(行list) = 会話 else {
         return Value::Null;
     };
-    let 行のjsonList: Vec<Value> = 行list
+    let 行のjsonlist: Vec<Value> = 行list
         .iter()
         .enumerate()
         .map(|(位置, 行)| json!({ "行番号": 位置 + 1, "話者": 行.話者(), "文": 行.文(), "台詞の識別子": 行.台詞の識別子().to_string() }))
         .collect();
-    Value::from(行のjsonList)
+    Value::from(行のjsonlist)
 }
 
 /// この関数は、会話の行を、見出しの行と行ごとの1行にする。字下げは、見出しの行の頭へ付ける空白であり、行ごとの1行はさらに2字下げる。

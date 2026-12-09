@@ -8,7 +8,10 @@ use blitz_progress::{時間帯の名前, 章の名前};
 
 use crate::コマンドの指定::{コマンドの指定, 出力の形};
 
-const 値を伴う引数名list: [&str; 3] = ["--asset-root", "--chapter", "--time"];
+/// この関数は、値を伴う引数の名前の全部を返す。`--json` は値を伴わないので含めない。
+fn 値を伴う引数名list() -> &'static [&'static str] {
+    &["--asset-root", "--chapter", "--time"]
+}
 
 /// この関数は、引数の誤りのときに出す使い方の文を返す。
 pub(super) fn 使い方() -> String {
@@ -31,7 +34,7 @@ fn try_parse値と出力(引数list: &[String]) -> Result<(BTreeMap<String, Stri
             出力 = 出力の形::Json;
             continue;
         }
-        if !値を伴う引数名list.contains(&引数名.as_str()) {
+        if !値を伴う引数名list().contains(&引数名.as_str()) {
             return Err(format!("不明な引数: {引数名}"));
         }
         let 値 = 残りの引数.next().ok_or_else(|| format!("{引数名} の後に値が指定されていない"))?;
