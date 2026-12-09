@@ -2,7 +2,9 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::空でない文字列;
+use blitz_rpg_conversation::台詞の識別子;
+
+use crate::{人物の識別子, 空でない文字列};
 
 /// 会話の行とは、会話の中の1行であり、話者の名前と台詞の文の組のことである。どちらも空でない文字列である。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -28,5 +30,11 @@ impl 会話の行 {
     /// 台詞の文。
     pub fn 文(&self) -> &空でない文字列 {
         &self.文
+    }
+
+    /// この行の台詞の識別子。人物の識別子・話者・文から導き、行の位置を使わない。
+    pub fn to台詞の識別子(&self, 人物: &人物の識別子) -> 台詞の識別子 {
+        let _ = 人物;
+        todo!("人物の識別子・話者・文から、64ビットの値を導く")
     }
 }

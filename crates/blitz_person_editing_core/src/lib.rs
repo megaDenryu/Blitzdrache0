@@ -60,20 +60,22 @@ mod 保存の形def;
 mod 場所の名前def;
 #[path = "場面の条件def.rs"]
 mod 場面の条件def;
+#[path = "場面の条件の誤りdef.rs"]
+mod 場面の条件の誤りdef;
 #[path = "改行を含まない文字列def.rs"]
 mod 改行を含まない文字列def;
 #[path = "文字列の生成error.rs"]
 mod 文字列の生成error;
-#[path = "時間帯の名前def.rs"]
-mod 時間帯の名前def;
 #[path = "空でない文字列def.rs"]
 mod 空でない文字列def;
-#[path = "章の名前def.rs"]
-mod 章の名前def;
 #[path = "章の範囲def.rs"]
 mod 章の範囲def;
 #[path = "置く人物def.rs"]
 mod 置く人物def;
+#[path = "進行に照らした人物def.rs"]
+mod 進行に照らした人物def;
+#[path = "進行に照らした場面def.rs"]
+mod 進行に照らした場面def;
 #[path = "読み込み中の人物のフォルダーdef.rs"]
 mod 読み込み中の人物のフォルダーdef;
 #[path = "読んだ人物のファイルdef.rs"]
@@ -104,13 +106,14 @@ pub use 会話の行def::会話の行;
 pub use 保存の形def::{人物定義のreadError, 定義した区切り, 読んだ人物定義};
 pub use 場所の名前def::場所の名前;
 pub use 場面の条件def::場面の条件;
+pub use 場面の条件の誤りdef::場面の条件の誤り;
 pub use 改行を含まない文字列def::改行を含まない文字列;
 pub use 文字列の生成error::文字列の生成Error;
-pub use 時間帯の名前def::時間帯の名前;
 pub use 空でない文字列def::空でない文字列;
-pub use 章の名前def::章の名前;
 pub use 章の範囲def::章の範囲;
 pub use 置く人物def::置く人物;
+pub use 進行に照らした人物def::進行に照らした人物;
+pub use 進行に照らした場面def::進行に照らした場面;
 pub use 読んだ人物のフォルダーdef::読んだ人物のフォルダー;
 pub use 配置ファイルの保存の形def::人物の配置ファイルのreadError;
 

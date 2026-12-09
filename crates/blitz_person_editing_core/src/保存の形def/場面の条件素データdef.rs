@@ -1,9 +1,10 @@
 //! 会話の場面の条件の保存の形。
 
+use blitz_progress::時間帯の名前;
 use serde::{Deserialize, Serialize};
 
 use super::{人物定義のreadError, 定義した区切り, 章の範囲素データ};
-use crate::{場面の条件, 時間帯の名前};
+use crate::場面の条件;
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
