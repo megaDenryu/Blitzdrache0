@@ -59,7 +59,7 @@ fn try_開く(受け渡し所: Arc<声の受け渡し所>) -> Result<cpal::Strea
 // ストリームのエラーのコールバックは何もしない。最小の通しでは、出口が止まったら黙って鳴らない(判断7)。
 fn try_ストリームを作る<T>(機器: &cpal::Device, 設定: cpal::StreamConfig, mut 受け取る側: 声を受け取る側) -> Result<cpal::Stream, 音の出口を開けないError>
 where
-    T: SizedSample + FromSample<f64>,
+    T: SizedSample + FromSample<f64> + 'static,
 {
     機器
         .build_output_stream::<T, _, _>(設定, move |出口の標本列: &mut [T], _: &cpal::OutputCallbackInfo| 受け取る側.出口の標本列へ書き込む(出口の標本列, <T as Sample>::from_sample::<f64>), |_: cpal::Error| {}, None)

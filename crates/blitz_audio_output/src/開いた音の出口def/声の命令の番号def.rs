@@ -2,8 +2,8 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 声の命令の番号とは、主スレッドが送った声の命令に、送った順に付ける番号のことである。最初の命令が1であり、0は「まだ1つも受け取っていない」を表す。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+/// 声の命令の番号とは、主スレッドが送った声の命令に、送った順に付ける番号のことである。最初の命令が1であり、既定の値の0は「まだ1つも受け取っていない」を表す。
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) struct 声の命令の番号 {
     値: u64,
 }
@@ -12,11 +12,6 @@ impl M不変Data for 声の命令の番号 {}
 impl MValueObject for 声の命令の番号 {}
 
 impl 声の命令の番号 {
-    /// まだ1つも受け取っていないことを表す番号。
-    pub(super) fn zero() -> Self {
-        Self { 値: 0 }
-    }
-
     /// 原子的な数から読んだ値から作る。
     pub(super) fn from値(値: u64) -> Self {
         Self { 値 }

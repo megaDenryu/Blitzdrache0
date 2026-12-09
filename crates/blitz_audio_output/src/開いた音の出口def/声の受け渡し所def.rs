@@ -18,7 +18,7 @@ pub(super) struct 声の受け渡し所 {
 impl 声の受け渡し所 {
     /// 枠が空で、まだ何も手放していない受け渡し所を作る。
     pub(super) fn new() -> Self {
-        Self { 次の命令: Mutex::new(None), 手放した下限: AtomicU64::new(声の命令の番号::zero().値()) }
+        Self { 次の命令: Mutex::new(None), 手放した下限: AtomicU64::new(声の命令の番号::default().値()) }
     }
 
     /// 主スレッドが呼ぶ。枠の命令をこの命令に置き換え、音を出すスレッドがまだ取っていなかった前の命令を返す。
