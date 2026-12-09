@@ -10,7 +10,7 @@ use crate::人物のRPGの会話;
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct RPGの会話素データ {
-    // 区切りの組の鍵。組は読む前に確かめ済みなので、ここでは読み捨てる。
+    // 区切りの組の鍵。組は読む前に確認済みなので、ここでは読み捨てる。
     #[serde(rename = "リリースバージョン", skip_serializing)]
     _読み捨てるリリースバージョン: Option<IgnoredAny>,
     #[serde(rename = "開発バージョン", skip_serializing)]

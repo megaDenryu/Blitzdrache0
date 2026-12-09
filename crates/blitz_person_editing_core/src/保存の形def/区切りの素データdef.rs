@@ -11,7 +11,7 @@ pub(super) trait 区切りの素データ: Serialize + DeserializeOwned + Sized 
     const 区切り: 定義した区切り;
     const 組: 読み書きする保存の形のバージョン;
 
-    // 区切りの値から、区切りの組を確かめて素データを読む。組の大小は自分で比べず、層3の確認に任せる。
+    // 区切りの値から、区切りの組を確認して素データを読む。組の大小は自分で比べず、層3の確認に任せる。
     fn try_parse値(値: serde_json::Value) -> Result<Self, 人物定義のreadError> {
         let 読んだ組 = blitz_form_version_json::try_parse_json値(&値).map_err(|理由| 人物定義のreadError::区切りの形が違う { 区切り: Self::区切り, 説明: 理由.to_string() })?;
         Self::組.check読み込み可能(読んだ組).map_err(|理由| 人物定義のreadError::区切りのバージョン不一致 { 区切り: Self::区切り, 理由 })?;
