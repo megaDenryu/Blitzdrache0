@@ -6,6 +6,8 @@ use blitz_asset_compiler::{地表材質の重み格子エラー, 高さ格子エ
 use blitz_chunk_editing_core::散布の位置の計算::散布の位置の計算Error;
 use blitz_file::名前の生成Error;
 
+use crate::実行時のチャンク内座標の生成Error;
+
 /// チャンクの変換Errorとは、世界のファイルのチャンク1件を、チャンクのソースへ変換できなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub enum チャンクの変換Error {
@@ -39,4 +41,10 @@ pub enum チャンクの変換Error {
     /// チャンクのJSONを整形済みの形にできなかった。
     #[error("チャンクのJSONを作れない: {0}")]
     チャンクのJSONを作れない(整形済みJSONへの変換Error),
+}
+
+impl From<実行時のチャンク内座標の生成Error> for チャンクの変換Error {
+    fn from(_: 実行時のチャンク内座標の生成Error) -> Self {
+        Self::位置を単精度に狭められない
+    }
 }

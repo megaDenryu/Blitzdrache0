@@ -41,6 +41,8 @@ mod 世界のファイルの書き出しコマンドdef;
 mod 変換したチャンクdef;
 #[path = "実行時のチャンク内座標def.rs"]
 mod 実行時のチャンク内座標def;
+#[path = "実行時のチャンク内座標の生成error.rs"]
+mod 実行時のチャンク内座標の生成error;
 #[path = "書き出した世界def.rs"]
 mod 書き出した世界def;
 #[path = "書き出しの所要時間観測結果def.rs"]
@@ -55,3 +57,4 @@ pub use 世界のファイルの書き出しerror::世界のファイルの書�
 pub use 世界のファイルの書き出しコマンドdef::世界のファイルの書き出しCommand;
 pub use 書き出した世界def::書き出した世界;
 pub use 書き出しの所要時間観測結果def::書き出しの所要時間観測結果;
+pub(crate) use 実行時のチャンク内座標の生成error::実行時のチャンク内座標の生成Error;
