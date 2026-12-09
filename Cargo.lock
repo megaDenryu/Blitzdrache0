@@ -470,6 +470,7 @@ dependencies = [
  "blitz_engine",
  "blitz_file",
  "blitz_math",
+ "blitz_person",
  "blitz_terrain_bake",
  "gltf",
  "image",
@@ -496,9 +497,12 @@ dependencies = [
  "blitz_asset_compiler",
  "blitz_chunk_editing_core",
  "blitz_design",
+ "blitz_editor_core",
  "blitz_engine",
  "blitz_file",
  "blitz_math",
+ "blitz_person",
+ "blitz_person_editing_core",
  "thiserror 2.0.19",
 ]
 
@@ -602,6 +606,7 @@ dependencies = [
  "blitz_math",
  "blitz_model_editing_core",
  "blitz_model_editing_view",
+ "blitz_person_editing_core",
  "blitz_prefab_editing_core",
  "blitz_render",
  "blitz_running_world",
@@ -752,6 +757,7 @@ dependencies = [
  "blitz_game_catalog",
  "blitz_game_derive",
  "blitz_math",
+ "blitz_person",
  "blitz_render",
  "blitz_running_world",
  "blitz_scene_conversion",
@@ -868,6 +874,7 @@ dependencies = [
  "blitz_game_catalog",
  "blitz_game_derive",
  "blitz_math",
+ "blitz_person",
  "blitz_render",
  "blitz_world_execution",
 ]
@@ -1123,6 +1130,7 @@ dependencies = [
  "blitz_engine",
  "blitz_game",
  "blitz_math",
+ "blitz_person",
  "blitz_render",
  "thiserror 2.0.19",
 ]
