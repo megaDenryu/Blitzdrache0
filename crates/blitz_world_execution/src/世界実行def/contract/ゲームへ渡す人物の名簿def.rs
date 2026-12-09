@@ -13,6 +13,7 @@ pub struct ゲームへ渡す人物の名簿 {
 }
 
 impl blitz_design::M不変Data for ゲームへ渡す人物の名簿 {}
+impl blitz_design::MValueObject for ゲームへ渡す人物の名簿 {}
 
 impl ゲームへ渡す人物の名簿 {
     pub(crate) fn from置いた人物の名簿(名簿: 置いた人物の名簿) -> Self {
