@@ -20,33 +20,33 @@ fn 問題の種類(問題: &人物のフォルダーの問題) -> &'static str {
     }
 }
 
-fn 誤りの欄を足す(欄の表: &mut Map<String, Value>, 誤り: &場面の条件の誤り) {
+fn 誤りの欄を足す(欄map: &mut Map<String, Value>, 誤り: &場面の条件の誤り) {
     let (種類, 名前) = match 誤り {
         場面の条件の誤り::始まりの章が進行の定義に無い(章) => ("始まりの章が進行の定義に無い", Some(章.文字列())),
         場面の条件の誤り::終わりの章が進行の定義に無い(章) => ("終わりの章が進行の定義に無い", Some(章.文字列())),
         場面の条件の誤り::時間帯が進行の定義に無い(時間帯) => ("時間帯が進行の定義に無い", Some(時間帯.文字列())),
         場面の条件の誤り::始まりの章が終わりの章より後 { 始まり, 終わり } => {
-            欄の表.insert("始まり".to_string(), json!(始まり.文字列()));
-            欄の表.insert("終わり".to_string(), json!(終わり.文字列()));
+            欄map.insert("始まり".to_string(), json!(始まり.文字列()));
+            欄map.insert("終わり".to_string(), json!(終わり.文字列()));
             ("始まりの章が終わりの章より後", None)
         }
     };
-    欄の表.insert("誤りの種類".to_string(), json!(種類));
+    欄map.insert("誤りの種類".to_string(), json!(種類));
     if let Some(名前) = 名前 {
-        欄の表.insert("名前".to_string(), json!(名前));
+        欄map.insert("名前".to_string(), json!(名前));
     }
 }
 
-/// この関数は、問題1件を JSON にする。種類と表示の文は全部に持たせ、場面の条件の問題には、人物の識別子・ファイル・場面の番号・誤りの種類・名前を欄で足す。
+/// この関数は、問題1件を JSON にする。種類と表示の文は全部に持たせ、場面の条件の問題には、人物の識別子・ファイル・場面の番号・誤りの種類・名前を欄として足す。
 pub(super) fn 問題をjsonにする(問題: &人物のフォルダーの問題) -> Value {
-    let mut 欄の表 = Map::new();
-    欄の表.insert("種類".to_string(), json!(問題の種類(問題)));
-    欄の表.insert("表示".to_string(), json!(問題.to_string()));
+    let mut 欄map = Map::new();
+    欄map.insert("種類".to_string(), json!(問題の種類(問題)));
+    欄map.insert("表示".to_string(), json!(問題.to_string()));
     if let 人物のフォルダーの問題::場面の条件が進行の定義に合わない { ファイル, 識別子, 場面番号, 誤り } = 問題 {
-        欄の表.insert("人物の識別子".to_string(), json!(識別子.文字列()));
-        欄の表.insert("ファイル".to_string(), json!(ファイル.to_string()));
-        欄の表.insert("場面番号".to_string(), json!(場面番号));
-        誤りの欄を足す(&mut 欄の表, 誤り);
+        欄map.insert("人物の識別子".to_string(), json!(識別子.文字列()));
+        欄map.insert("ファイル".to_string(), json!(ファイル.to_string()));
+        欄map.insert("場面番号".to_string(), json!(場面番号));
+        誤りの欄を足す(&mut 欄map, 誤り);
     }
-    Value::Object(欄の表)
+    Value::Object(欄map)
 }

@@ -1,7 +1,7 @@
 //! 場面の条件: 会話の場面が合う進行(章と時間帯)の指定。
 
-#[path = "場面の条件def/名前を解く工程.rs"]
-mod 名前を解く工程;
+#[path = "場面の条件def/進行の条件へ変換する工程.rs"]
+mod 進行の条件へ変換する工程;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_progress::時間帯の名前;

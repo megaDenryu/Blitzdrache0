@@ -1,4 +1,4 @@
-//! `judge-scenes`: 章と時間帯の名前を番号へ解いて出し、人物ごとに、判定(当たる場面が無い・当たったが話しかけられない・話しかけられる)と当たった場面を出す。
+//! `judge-scenes`: 章と時間帯の名前を進行の定義の番号へ変換して出し、人物ごとに、判定(当たる場面が無い・当たったが話しかけられない・話しかけられる)と当たった場面を出す。
 
 use std::process::ExitCode;
 
@@ -9,7 +9,7 @@ use serde_json::{json, Map, Value};
 use crate::引数::{出力の形, 共通の指定};
 use crate::出力::{print結果のjson, 出力の接頭辞, 失敗を出して終わる};
 use crate::判定の出力::{print人物の判定, 人物の判定をjsonにする};
-use crate::人物の選択::try_選ぶ;
+use crate::人物の選択::try_人物を選ぶ;
 use crate::読み込み::{try_読む, 読めなかった結果を出して終わる};
 
 const コマンド名: &str = "judge-scenes";
@@ -23,7 +23,7 @@ pub(super) fn 場面を判定する(指定: &共通の指定, 章: &章の名前
         Ok(時点) => 時点,
         Err(エラー) => return 失敗を出して終わる(コマンド名, 指定.出力, &エラー.to_string()),
     };
-    let 人物list = match try_選ぶ(&フォルダー, 指定.人物.as_ref()) {
+    let 人物list = match try_人物を選ぶ(&フォルダー, 指定.人物.as_ref()) {
         Ok(人物list) => 人物list,
         Err(理由) => return 失敗を出して終わる(コマンド名, 指定.出力, &理由),
     };

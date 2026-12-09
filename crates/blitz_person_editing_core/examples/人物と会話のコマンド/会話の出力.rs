@@ -32,7 +32,7 @@ pub(super) fn 条件をjsonにする(条件: &場面の条件) -> Value {
 }
 
 /// この関数は、名前で書いた場面の条件を、人が読む1行の文にする。
-pub(super) fn 条件の文(条件: &場面の条件) -> String {
+pub(super) fn 条件を文にする(条件: &場面の条件) -> String {
     let 章 = match (条件.章().始まりの章(), 条件.章().終わりの章()) {
         (None, None) => "どの章でも".to_string(),
         (Some(始まり), None) => format!("{}から", 始まり.文字列()),

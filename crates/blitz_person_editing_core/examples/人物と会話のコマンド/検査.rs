@@ -15,12 +15,12 @@ const コマンド名: &str = "check-people";
 
 pub(super) fn 人物のフォルダーを検査する(指定: &共通の指定) -> ExitCode {
     let 進行 = 進行のフォルダー::fromプロジェクトフォルダー(&プロジェクトフォルダー::new(指定.プロジェクト.clone()));
-    let 進行の定義のファイルの欄 = 進行の定義のファイルの欄を作る(&進行);
+    let 進行の定義のファイルの欄map = 進行の定義のファイルの欄mapを作る(&進行);
     match try_読む(&指定.プロジェクト) {
-        Err(エラー) => 読めなかった結果を出して終わる(コマンド名, 指定.出力, 進行の定義のファイルの欄, &エラー),
+        Err(エラー) => 読めなかった結果を出して終わる(コマンド名, 指定.出力, 進行の定義のファイルの欄map, &エラー),
         Ok(フォルダー) => {
             match 指定.出力 {
-                出力の形::Json => print結果のjson(&成功のjson(進行の定義のファイルの欄, &フォルダー)),
+                出力の形::Json => print結果のjson(&成功のjson(進行の定義のファイルの欄map, &フォルダー)),
                 出力の形::人が読む => print成功(&進行, &フォルダー),
             }
             ExitCode::SUCCESS
@@ -28,30 +28,30 @@ pub(super) fn 人物のフォルダーを検査する(指定: &共通の指定) 
     }
 }
 
-fn 進行の定義のファイルの欄を作る(進行: &進行のフォルダー) -> Map<String, Value> {
-    let mut 欄の表 = Map::new();
-    欄の表.insert("進行の定義のファイル".to_string(), json!(進行.ファイル().to_string()));
-    欄の表.insert("進行の定義のファイルがある".to_string(), json!(進行.ファイル().在るか()));
-    欄の表
+fn 進行の定義のファイルの欄mapを作る(進行: &進行のフォルダー) -> Map<String, Value> {
+    let mut 欄map = Map::new();
+    欄map.insert("進行の定義のファイル".to_string(), json!(進行.ファイル().to_string()));
+    欄map.insert("進行の定義のファイルがある".to_string(), json!(進行.ファイル().在るか()));
+    欄map
 }
 
-fn 成功のjson(進行の定義のファイルの欄: Map<String, Value>, フォルダー: &読んだ人物のフォルダー) -> Value {
+fn 成功のjson(進行の定義のファイルの欄map: Map<String, Value>, フォルダー: &読んだ人物のフォルダー) -> Value {
     let 定義 = フォルダー.進行の定義();
     let 読み飛ばした区切りlist: Vec<Value> = フォルダー
         .読み飛ばした区切りlist()
         .iter()
         .map(|読み飛ばし| json!({ "ファイル": 読み飛ばし.ファイル().to_string(), "区切りの名前": 読み飛ばし.区切りの名前list() }))
         .collect();
-    let mut 欄の表 = Map::new();
-    欄の表.insert("コマンド".to_string(), json!(コマンド名));
-    欄の表.insert("成功".to_string(), json!(true));
-    欄の表.extend(進行の定義のファイルの欄);
-    欄の表.insert("章の数".to_string(), json!(定義.章list().len()));
-    欄の表.insert("時間帯の数".to_string(), json!(定義.時間帯list().len()));
-    欄の表.insert("人物の数".to_string(), json!(フォルダー.iter人物定義().len()));
-    欄の表.insert("読み飛ばした区切り".to_string(), Value::from(読み飛ばした区切りlist));
-    欄の表.insert("問題".to_string(), json!([]));
-    Value::Object(欄の表)
+    let mut 欄map = Map::new();
+    欄map.insert("コマンド".to_string(), json!(コマンド名));
+    欄map.insert("成功".to_string(), json!(true));
+    欄map.extend(進行の定義のファイルの欄map);
+    欄map.insert("章の数".to_string(), json!(定義.章list().len()));
+    欄map.insert("時間帯の数".to_string(), json!(定義.時間帯list().len()));
+    欄map.insert("人物の数".to_string(), json!(フォルダー.iter人物定義().len()));
+    欄map.insert("読み飛ばした区切り".to_string(), Value::from(読み飛ばした区切りlist));
+    欄map.insert("問題".to_string(), json!([]));
+    Value::Object(欄map)
 }
 
 fn print成功(進行: &進行のフォルダー, フォルダー: &読んだ人物のフォルダー) {

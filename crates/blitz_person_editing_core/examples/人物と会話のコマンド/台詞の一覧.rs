@@ -6,19 +6,19 @@ use blitz_person_editing_core::進行に照らした人物;
 use serde_json::{json, Map, Value};
 
 use crate::引数::{出力の形, 共通の指定};
-use crate::会話の出力::{print会話, 会話をjsonにする, 条件の文, 条件をjsonにする};
+use crate::会話の出力::{print会話, 会話をjsonにする, 条件をjsonにする, 条件を文にする};
 use crate::出力::{print結果のjson, 出力の接頭辞, 失敗を出して終わる};
-use crate::人物の選択::try_選ぶ;
+use crate::人物の選択::try_人物を選ぶ;
 use crate::読み込み::{try_読む, 読めなかった結果を出して終わる};
 
 const コマンド名: &str = "list-dialogue";
 
-pub(super) fn 台詞を一覧する(指定: &共通の指定) -> ExitCode {
+pub(super) fn 台詞の一覧を出す(指定: &共通の指定) -> ExitCode {
     let フォルダー = match try_読む(&指定.プロジェクト) {
         Ok(フォルダー) => フォルダー,
         Err(エラー) => return 読めなかった結果を出して終わる(コマンド名, 指定.出力, Map::new(), &エラー),
     };
-    let 人物list = match try_選ぶ(&フォルダー, 指定.人物.as_ref()) {
+    let 人物list = match try_人物を選ぶ(&フォルダー, 指定.人物.as_ref()) {
         Ok(人物list) => 人物list,
         Err(理由) => return 失敗を出して終わる(コマンド名, 指定.出力, &理由),
     };
@@ -55,7 +55,7 @@ fn print人物(人物: &進行に照らした人物<'_>) {
     let 識別子 = 人物.定義().識別子();
     println!("人物 {} {}", 識別子.文字列(), 人物.定義().名前().文字列());
     for 場面 in 人物.iter場面() {
-        println!("  場面{}({})", 場面.場面番号(), 条件の文(場面.場面().条件()));
+        println!("  場面{}({})", 場面.場面番号(), 条件を文にする(場面.場面().条件()));
         print会話("会話", 場面.場面().会話(), 識別子);
         if let Some(再度) = 場面.場面().再度の会話() {
             print会話("2回目の会話", 再度, 識別子);

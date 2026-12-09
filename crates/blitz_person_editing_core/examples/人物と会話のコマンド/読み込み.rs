@@ -15,16 +15,16 @@ pub(super) fn try_読む(プロジェクト: &絶対ディレクトリパス) ->
     人物のフォルダー::fromプロジェクトフォルダー(&プロジェクトフォルダー::new(プロジェクト.clone())).try_読む()
 }
 
-/// この関数は、読めなかった理由の問題の一覧を、標準出力へ出力する。終了コード1を返す。追加欄は、コマンドが成功のときと同じく出したい欄(JSON のときだけ使う)である。
-pub(super) fn 読めなかった結果を出して終わる(コマンド名: &str, 出力: 出力の形, 追加欄: Map<String, Value>, エラー: &人物のフォルダーのreadError) -> ExitCode {
+/// この関数は、読めなかった理由の問題の一覧を、標準出力へ出力する。終了コード1を返す。追加の欄mapは、コマンドが成功のときと同じく出したい欄(JSON のときだけ使う)である。
+pub(super) fn 読めなかった結果を出して終わる(コマンド名: &str, 出力: 出力の形, 追加の欄map: Map<String, Value>, エラー: &人物のフォルダーのreadError) -> ExitCode {
     match 出力 {
         出力の形::Json => {
-            let mut 欄の表 = Map::new();
-            欄の表.insert("コマンド".to_string(), json!(コマンド名));
-            欄の表.insert("成功".to_string(), json!(false));
-            欄の表.extend(追加欄);
-            欄の表.insert("問題".to_string(), Value::from(エラー.問題list().iter().map(問題をjsonにする).collect::<Vec<_>>()));
-            print結果のjson(&Value::Object(欄の表));
+            let mut 欄map = Map::new();
+            欄map.insert("コマンド".to_string(), json!(コマンド名));
+            欄map.insert("成功".to_string(), json!(false));
+            欄map.extend(追加の欄map);
+            欄map.insert("問題".to_string(), Value::from(エラー.問題list().iter().map(問題をjsonにする).collect::<Vec<_>>()));
+            print結果のjson(&Value::Object(欄map));
         }
         出力の形::人が読む => {
             println!("{出力の接頭辞} {コマンド名} が失敗した: 人物のフォルダーを読めない({}件の問題)", エラー.問題list().len());

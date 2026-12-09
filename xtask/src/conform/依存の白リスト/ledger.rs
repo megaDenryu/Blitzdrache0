@@ -88,7 +88,7 @@
 //! blitz_game_rules の blitz_component_behavior と blitz_game_derive は見本のゲームの物の型とゲームのコンポーネントの derive のため、blitz_game_catalog は feature editor のときだけ持つ任意の依存である。blitz_engine_shared の3つは、共有DLLの依存の包含の検査がゲームのクレートの依存(任意の依存を含む)を包むことを求めるためである。
 //! blitz_person は実行時の人物の名簿であり、配布するゲームに入る。エディターの核も serde も知らない。
 //! blitz_person_editing_core は人物定義の核(層5)であり、エンジンも描画もゲームも実行時の形も知らない。
-//! blitz_progress は章と時間帯の名前の一覧(進行の定義)と、名前を番号へ解く規則と、番号で書いた進行の条件の判定を持ち、配布するゲームとエディターの両方が使う。設計解釈マーカーのための blitz_design と thiserror だけを知り、serde・エディターの核・エンジン・会話を知らない。
+//! blitz_progress は章と時間帯の名前の一覧(進行の定義)と、名前から番号を特定する規則と、番号で書いた進行の条件の判定を持ち、配布するゲームとエディターの両方が使う。設計解釈マーカーのための blitz_design と thiserror だけを知り、serde・エディターの核・エンジン・会話を知らない。
 //! blitz_rpg_conversation は会話の場面の判定の規則と台詞の識別子の値の型を持ち、配布するゲームとエディターの両方が使う。blitz_design と blitz_progress だけを知り、serde・エディターの核・エンジンを知らない。
 //! blitz_progress_editing_core は進行の定義のファイルの保存の形と読み込みを持つ(層5)。進行の定義の型を持つ blitz_progress と層3と保存の形の serde と serde_json と thiserror だけを知り、エンジン・ゲーム・人物を知らない。
 

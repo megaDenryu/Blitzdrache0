@@ -2,7 +2,7 @@
 //!
 //! 失敗を List で返す関数が、失敗なのに List が空という状態を作れないようにするために使う。先頭を必ず持つので、空の List は作れない。
 
-/// 空でないListとは、先頭の要素と、残りの要素の List の組のことである。要素は1件以上ある。先頭は箱に入れる。要素が大きくても、失敗の側に置く値が clippy の `result_large_err` の大きさを超えないようにするためである。
+/// 空でないListとは、先頭の要素と、残りの要素の List の組のことである。要素は1件以上ある。先頭は `Box` で持つ。要素が大きくても、失敗の側に置く値が clippy の `result_large_err` の大きさを超えないようにするためである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 空でないList<要素> {
     先頭: Box<要素>,
@@ -16,7 +16,7 @@ impl<要素> 空でないList<要素> {
     }
 
     // 後ろへ別の List をつなげる。
-    pub(crate) fn 連結(mut self, 後ろ: Self) -> Self {
+    pub(crate) fn 連結する(mut self, 後ろ: Self) -> Self {
         self.残り.push(*後ろ.先頭);
         self.残り.extend(後ろ.残り);
         self
@@ -46,12 +46,12 @@ pub(crate) fn try_組にして失敗を集める<左, 右, 失敗>(左: Result<�
     match (左, 右) {
         (Ok(左の値), Ok(右の値)) => Ok((左の値, 右の値)),
         (Ok(_), Err(失敗list)) | (Err(失敗list), Ok(_)) => Err(失敗list),
-        (Err(左の失敗list), Err(右の失敗list)) => Err(左の失敗list.連結(右の失敗list)),
+        (Err(左の失敗list), Err(右の失敗list)) => Err(左の失敗list.連結する(右の失敗list)),
     }
 }
 
 // 結果の列を、順番どおりの値の List にする。1つでも失敗があれば、全部の失敗を順番どおりにつなげた1つの失敗を返す。
-pub(crate) fn try_全部集める<値, 失敗>(結果の列: impl IntoIterator<Item = Result<値, 空でないList<失敗>>>) -> Result<Vec<値>, 空でないList<失敗>> {
+pub(crate) fn try_結果を集める<値, 失敗>(結果の列: impl IntoIterator<Item = Result<値, 空でないList<失敗>>>) -> Result<Vec<値>, 空でないList<失敗>> {
     let mut 値list = Vec::new();
     let mut 失敗の集まり: Option<空でないList<失敗>> = None;
     for 結果 in 結果の列 {
@@ -59,7 +59,7 @@ pub(crate) fn try_全部集める<値, 失敗>(結果の列: impl IntoIterator<I
             Ok(値) => 値list.push(値),
             Err(今回の失敗list) => {
                 失敗の集まり = Some(match 失敗の集まり {
-                    Some(これまでの失敗list) => これまでの失敗list.連結(今回の失敗list),
+                    Some(これまでの失敗list) => これまでの失敗list.連結する(今回の失敗list),
                     None => 今回の失敗list,
                 });
             }
