@@ -15,8 +15,8 @@ use crate::app::自己操作の配線def::自己操作の配線;
 use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use crate::画面へ重ねるui::表示設定;
-use blitz_game_host::入力状態;
-use blitz_running_world::{ストリーミングを進めた描画, 描画機会の番号};
+use blitz_game_host::{入力状態, 声の出口};
+use blitz_running_world::{ストリーミングを進めた描画, 動いている世界, 描画機会の番号};
 use blitz_world_execution::ホストが使う名前::描画供給;
 
 pub(in crate::app) struct 描画の工程が借りるアプリのフィールド<'a> {
@@ -27,6 +27,7 @@ pub(in crate::app) struct 描画の工程が借りるアプリのフィールド
     pub(in crate::app) 検収の起動設定: &'a 検収の起動設定,
     pub(in crate::app) 検収の観測: &'a mut 検収の観測,
     pub(in crate::app) 表示設定: &'a mut 表示設定, // 画面が返した設定操作をUIの組み立てが適用する
+    pub(in crate::app) 声の出口: &'a mut 声の出口,  // 描画供給の指示を受け取り、描画のセッションを閉じた後に音の世界へ合わせる
     pub(in crate::app) クリア色: クリアカラー,
     pub(in crate::app) 計測つまみ: 描画の計測つまみ,
     pub(in crate::app) ストリーミングの進行を報告するか: bool, // --report-streaming
@@ -61,6 +62,14 @@ impl 描画の工程が借りるアプリのフィールド<'_> {
     /// 画面へ重ねるUIの1フレームぶんの描画データを組む。ゲームの画面と計器は世界実行が作った描画供給で受け取り、画面が返した設定操作を表示設定へ適用する。
     /// 重ねるものが1つも無いフレームは`None`(UIの側がeguiを実行せずに答える)。
     fn try_ui描画データを組み立てる(&mut self, 描画供給: 描画供給) -> Result<Option<UI描画データ>, 起動Error> {
+        self.声の出口.受け取る(描画供給.声の再生の指示);
         self.ゲームのウインドウ.try_ui描画データを作る(描画供給.画面へ重ねる表示内容, 描画供給.移動とカメラの計器, self.表示設定)
+    }
+
+    /// 受け取った声の再生の指示を音の世界へ合わせる。描画のセッションを閉じた後に呼ぶ。失敗は起きるたびに標準エラー出力へ1行書き、鳴らした・素材が無いは書かない。
+    pub(in crate::app) fn 声を合わせる(&mut self, 世界: &動いている世界) {
+        if let Err(失敗) = self.声の出口.try_合わせる(世界) {
+            eprintln!("[声] 声を読めなかった: {失敗}");
+        }
     }
 }
