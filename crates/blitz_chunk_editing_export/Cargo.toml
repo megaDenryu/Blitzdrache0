@@ -6,7 +6,7 @@ version.workspace = true
 [lints]
 workspace = true
 
-# 編集中の世界(世界のファイル)と読んだ人物の置き場を、アセットのコンパイラが読むチャンクのソースと実行時の人物の名簿へ書き出し、実行時形式へベイクするクレート。エディターの層(blitz_editor*)と描画を知らない。
+# 編集中の世界(世界のファイル)と読んだ人物のフォルダーを、アセットのコンパイラが読むチャンクのソースと実行時の人物の名簿へ書き出し、実行時形式へベイクするクレート。エディターの層(blitz_editor*)と描画を知らない。
 # 参照: _doc/設計/試遊の編集した世界の再生の実装の設計.md の2節と3.2
 [dependencies]
 blitz_asset_compiler = { path = "../blitz_asset_compiler" }
@@ -20,6 +20,6 @@ blitz_person_editing_core = { path = "../blitz_person_editing_core" }
 thiserror = { workspace = true }
 
 
-# 回帰テストだけが使う。人物の置き場を読むために、プロジェクトフォルダーの型を使う。
+# 回帰テストだけが使う。人物のフォルダーを読むために、プロジェクトフォルダーの型を使う。
 [dev-dependencies]
 blitz_editor_core = { path = "../blitz_editor_core" }

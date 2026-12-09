@@ -7,7 +7,7 @@ use std::time::Instant;
 use blitz_chunk_editing_export::書き出した世界;
 use blitz_editor_view::お知らせ;
 use blitz_game_dll_loader::{ゲームのDLLの操作Error, ゲームのpanicの本文, 読み込んだゲームのDLL};
-use blitz_person_editing_core::読んだ人物の置き場;
+use blitz_person_editing_core::読んだ人物のフォルダー;
 use blitz_world_execution::ホストが使う名前::ゲーム進行の要約;
 
 use super::編集中の世界の書き出しdef::編集中の世界の書き出しError;
@@ -67,9 +67,9 @@ pub(super) fn 世界を作れなかったことを知らせて視点を戻す(�
     }
 }
 
-/// 書き出しに渡した置き場のうち、置いた人物(配置を持つ人物)の件数と名前を、識別子の昇順に「置いた人物: 3件(トウジ、ミル、ナギ)」の形でログへ書く。0人なら「置いた人物: 0件」である。
-pub(super) fn 置いた人物をログへ書く(置き場: &読んだ人物の置き場) {
-    let 名前list: Vec<&str> = 置き場.iter置く人物().map(|人物| 人物.定義().名前().文字列()).collect();
+/// 書き出しに渡したフォルダーのうち、置いた人物(配置を持つ人物)の件数と名前を、識別子の昇順に「置いた人物: 3件(トウジ、ミル、ナギ)」の形でログへ書く。0人なら「置いた人物: 0件」である。
+pub(super) fn 置いた人物をログへ書く(フォルダー: &読んだ人物のフォルダー) {
+    let 名前list: Vec<&str> = フォルダー.iter置く人物().map(|人物| 人物.定義().名前().文字列()).collect();
     if 名前list.is_empty() {
         log::info!("[blitz_editor] 置いた人物: 0件");
     } else {
