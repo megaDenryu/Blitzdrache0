@@ -16,7 +16,7 @@ const 最初の人物の番号: u32 = 1;
 /// エンティティIDの対応表とは、人物の識別子ごとにゲームが振ったエンティティIDと、次に振る番号を持つ表のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct エンティティIDの対応表 {
-    識別子ごとの番号Map: BTreeMap<人物の識別子, エンティティID>, // 消えた人物の行も残す
+    識別子ごとの番号map: BTreeMap<人物の識別子, エンティティID>, // 消えた人物の行も残す
     次に振る番号: u32,                                            // 減らさない
 }
 
@@ -32,7 +32,7 @@ impl エンティティIDの対応表 {
     /// 1人も振っていない表。次に振る番号は1である。
     pub(super) fn new() -> Self {
         Self {
-            識別子ごとの番号Map: BTreeMap::new(),
+            識別子ごとの番号map: BTreeMap::new(),
             次に振る番号: 最初の人物の番号,
         }
     }
@@ -41,22 +41,27 @@ impl エンティティIDの対応表 {
     /// 名簿に無い識別子の行も新しい表に残る。
     #[must_use]
     pub(super) fn 名簿の人物へ番号を振る(&self, 名簿: &置いた人物の名簿) -> (Self, Vec<エンティティID>) {
-        let mut 新しい表 = self.clone();
-        let 番号list = 名簿.人物list().iter().map(|人物| 新しい表.識別子の番号を引いて足す(人物.識別子())).collect();
-        (新しい表, 番号list)
+        let mut 表 = self.clone();
+        let mut 番号list = Vec::new();
+        for 人物 in 名簿.人物list() {
+            let (次の表, 番号) = 表.with識別子の番号(人物.識別子());
+            表 = 次の表;
+            番号list.push(番号);
+        }
+        (表, 番号list)
     }
 
-    // 識別子が表にあればその番号を返し、無ければ次の番号を振って表へ足す。番号を使い切ったら、振り直しを許さないので止める。
-    fn 識別子の番号を引いて足す(&mut self, 識別子: &人物の識別子) -> エンティティID {
-        if let Some(番号) = self.識別子ごとの番号Map.get(識別子) {
-            return *番号;
+    // 識別子が表にあればその番号と同じ表を返し、無ければ次の番号を振って足した表と、その番号を返す。番号を使い切ったら、振り直しを許さないので止める。
+    fn with識別子の番号(mut self, 識別子: &人物の識別子) -> (Self, エンティティID) {
+        if let Some(番号) = self.識別子ごとの番号map.get(識別子).copied() {
+            return (self, 番号);
         }
         let Some(次の番号) = self.次に振る番号.checked_add(1) else {
             panic!("エンティティIDの対応表が振る番号を使い切った。消えた人物の番号を別の人物へ振り直せない");
         };
         let 番号 = エンティティID::new(self.次に振る番号);
-        self.識別子ごとの番号Map.insert(識別子.clone(), 番号);
+        self.識別子ごとの番号map.insert(識別子.clone(), 番号);
         self.次に振る番号 = 次の番号;
-        番号
+        (self, 番号)
     }
 }
