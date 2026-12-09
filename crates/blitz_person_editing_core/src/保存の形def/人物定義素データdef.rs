@@ -66,7 +66,7 @@ impl 人物定義素データ {
             if 枠の組の鍵.contains(&名前.as_str()) {
                 continue;
             }
-            match 定義した区切り::find名前(&名前) {
+            match 定義した区切り::find名前が一致する区切り(&名前) {
                 Some(定義した区切り::見出し) => 見出し = Some(見出し素データ::try_parse値(値)?),
                 Some(定義した区切り::プロフィール) => プロフィール = Some(プロフィール素データ::try_parse値(値)?),
                 Some(定義した区切り::つながり) => つながり = Some(つながり素データ::try_parse値(値)?),

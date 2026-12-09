@@ -45,7 +45,7 @@ impl 読み込み中の人物の置き場 {
             return Vec::new();
         };
         let mut 問題list = Vec::new();
-        let mut 置かれた位置map: BTreeMap<&人物の識別子, Vec<usize>> = BTreeMap::new();
+        let mut 人物ごとの配置番号map: BTreeMap<&人物の識別子, Vec<usize>> = BTreeMap::new();
         for (位置, 配置) in 配置ファイル.配置list().iter().enumerate() {
             let 配置番号 = 位置 + 1;
             match (self.find人物定義(配置.識別子()), 配置.名前()) {
@@ -55,9 +55,9 @@ impl 読み込み中の人物の置き場 {
                 }
                 _ => {}
             }
-            置かれた位置map.entry(配置.識別子()).or_default().push(配置番号);
+            人物ごとの配置番号map.entry(配置.識別子()).or_default().push(配置番号);
         }
-        for (識別子, 配置番号list) in 置かれた位置map.into_iter().filter(|(_, 配置番号list)| 配置番号list.len() >= 2) {
+        for (識別子, 配置番号list) in 人物ごとの配置番号map.into_iter().filter(|(_, 配置番号list)| 配置番号list.len() >= 2) {
             問題list.push(人物の置き場の問題::人物が複数回置かれた { 識別子: 識別子.clone(), 配置番号list });
         }
         問題list

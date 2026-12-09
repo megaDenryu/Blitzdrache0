@@ -35,7 +35,7 @@ impl 定義した区切り {
     }
 
     // 最上位の鍵が定義した区切りの名前なら、その区切りを返す。
-    pub(super) fn find名前(名前: &str) -> Option<Self> {
+    pub(super) fn find名前が一致する区切り(名前: &str) -> Option<Self> {
         Self::全部.into_iter().find(|区切り| 区切り.名前() == 名前)
     }
 }

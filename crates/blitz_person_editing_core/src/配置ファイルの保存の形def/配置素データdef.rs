@@ -40,8 +40,8 @@ struct チャンクの中の位置素データ {
 
 impl 配置素データ {
     // 何番目は、配置の並びの何番目か(1から数える)であり、失敗に添える。
-    pub(super) fn try_into人物の配置(self, 何番目: usize) -> Result<人物の配置, 人物の配置ファイルのreadError> {
-        let 欄の失敗 = |欄: &'static str, 理由: String| 人物の配置ファイルのreadError::欄の値が正しくない { 何番目, 欄, 理由 };
+    pub(super) fn try_into人物の配置(self, 配置番号: usize) -> Result<人物の配置, 人物の配置ファイルのreadError> {
+        let 欄の失敗 = |欄: &'static str, 理由: String| 人物の配置ファイルのreadError::欄の値が正しくない { 配置番号, 欄, 理由 };
         let 識別子 = 人物の識別子::try_new(self.人物).map_err(|理由| 欄の失敗("人物", 理由.to_string()))?;
         let 東 = 大域メートル::try_new(self.チャンクの中の位置.東へ測った長さ).map_err(|理由| 欄の失敗("チャンクの中の位置の東へ測った長さ", 理由.to_string()))?;
         let 南 = 大域メートル::try_new(self.チャンクの中の位置.南へ測った長さ).map_err(|理由| 欄の失敗("チャンクの中の位置の南へ測った長さ", 理由.to_string()))?;
