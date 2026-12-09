@@ -62,7 +62,10 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_game_rules_dll` | ゲームのDLL(dylib)を組むクレート。ゲームのクレート `blitz_game_rules` を、入口の関数 `blitz_game_dll_entry` 1つで外へ公開する。開発中のビルドだけに入る | 入口の関数1つだけが unsafe を許す(`#[unsafe(no_mangle)]`)。blitz_game_rules と共有DLLのクレート以外に依存しない。本番のビルドに入らない |
 | `crates/blitz_math` | 座標系フレームと単位を区別する数学型 | unsafe禁止。glam型を公開APIへ露出しない |
 | `crates/blitz_person` | 実行時の人物の名簿(クレート名は裁定待ちの語)。ベイクした世界に置いた人物(識別子・名前・チャンク座標・チャンクの中の位置)の並びと、実行時のバイト列の読み書きと、カタログからの読み込みを持つ。配布するゲームに入る。設計は `_doc/設計/人物定義.md` | unsafe禁止。blitz_design・blitz_engine・blitz_file・blitz_math・thiserror 以外に依存しない。エディターの核と serde を知らない |
-| `crates/blitz_person_editing_core` | 人物定義の核(ネイティブ版エディターの層5のうち画面を持たない側。クレート名は裁定待ちの語)。人物定義(拡張子 `blitzperson`)と暫定の配置ファイルの形と保存の形と組・プロジェクトフォルダーの `人物/` のフォルダーの読み込みと確かめを持つ。エンジンもゲームも実行時の形も知らない。設計は `_doc/設計/人物定義.md` | unsafe禁止。blitz_chunk_editing_core・blitz_design・blitz_editor_core・blitz_file・blitz_form_version_json・blitz_math・serde・serde_json・thiserror 以外に依存しない |
+| `crates/blitz_person_editing_core` | 人物定義の核(ネイティブ版エディターの層5のうち画面を持たない側。クレート名は裁定待ちの語)。人物定義(拡張子 `blitzperson`)と暫定の配置ファイルの形と保存の形と組・プロジェクトフォルダーの `人物/` のフォルダーの読み込みと検査(場面が指す章と時間帯の名前が進行の定義にあるか)・台詞の識別子の導き方を持つ。エンジンもゲームも実行時の形も知らない。設計は `_doc/設計/人物定義.md` | unsafe禁止。blitz_chunk_editing_core・blitz_design・blitz_editor_core・blitz_file・blitz_form_version_json・blitz_math・blitz_progress・blitz_progress_editing_core・blitz_rpg_conversation・serde・serde_json・thiserror 以外に依存しない |
+| `crates/blitz_progress` | 進行の語彙(クレート名は裁定待ちの語)。章と時間帯の名前・進行の定義(名前の一覧)・名前から番号を特定する関数・進行の時点・進行の条件が時点に合うかの判定を持つ。エディターとゲームが共有する。設計は `_doc/設計/進行の定義.md` | unsafe禁止。blitz_design・thiserror 以外に依存しない。serde もエディターの核もエンジンも知らない |
+| `crates/blitz_progress_editing_core` | 進行の定義のファイル(`進行/進行の定義.json`)の保存の形と組・プロジェクトフォルダーからの読み込みを持つ(層5の核。クレート名は裁定待ちの語)。設計は `_doc/設計/進行の定義.md` | unsafe禁止。blitz_design・blitz_editor_core・blitz_file・blitz_form_version_json・blitz_progress・serde・serde_json・thiserror 以外に依存しない |
+| `crates/blitz_rpg_conversation` | RPG の会話の語彙(クレート名は裁定待ちの語)。場面の判定(最後に当たった場面・話しかけられるか)と台詞の識別子の値の型を持つ。エディターとゲームが共有する。設計は `_doc/設計/進行の定義.md` | unsafe禁止。blitz_design・blitz_progress 以外に依存しない。エンジンを知らない |
 | `crates/blitz_editor_draw_bundle` | 道具の画面(層5)が共有する、レンダラーへ描画束を登録するエディターだけの部品。クレート名は裁定待ちの語。描画束の出どころの持ち主と台帳を対で持つ型・借りた登録先・エディターが使う描画束の番号の範囲を持つ | unsafe禁止。blitz_engine・blitz_render・blitz_scene_conversion・thiserror 以外に依存しない |
 | `crates/blitz_model_editing_view` | モデル編集の道具の画面(ネイティブ版エディターの層5のうち画面を持つ側。クレート名は裁定待ちの語)。層4の「ファイルを映すパネル」を実装し、モデル編集のパネル(層の行・選んだ層の欄・鏡に写す層の足し引き)・UV のパネル・画像と材質のパネル・木の一覧のパネル・ゲームオブジェクトのインスペクターの木を SengenEgui で組み、選んでいるゲームオブジェクトの形と薄く描く形の表示を持つ。確定した欄の変更は、プレハブのコマンドにして返し、層の積み重ねを直に書き換えない | blitz_design・blitz_display・blitz_editor_core・blitz_editor_draw_bundle・blitz_editor_view・blitz_engine・blitz_math・blitz_model_editing_core・blitz_prefab_editing_core・blitz_render・blitz_scene_conversion・sengen_egui・thiserror 以外に依存しない |
 | `crates/blitz_prefab_editing_core` | プレハブ(ゲームオブジェクトの木・形Map・ファイル全体の値(モデルの骨格・画像・材質)・アセットの識別子)の編集のコア(ネイティブ版エディターの層5のうち画面を持たない側。クレート名は裁定待ちの語)。ゲームオブジェクトの木の不変条件・木のコマンド・形のコマンドとファイル全体の値のコマンドを包んだプレハブのコマンド・ワールド変換と親の付け替えの近似・保存の形(拡張子 `blitzprefab`・固定識別値 `BLITZPFB`)・層3のファイルの種類の実装を持つ。画面も描画も egui もゲームも知らない。設計は `_doc/設計/パーツとゲームの物の木.md` | blitz_design・blitz_editor_core・blitz_math・blitz_model_editing_core・serde・serde_json・thiserror 以外に依存しない |
@@ -391,6 +394,9 @@ cargo build             # 全クレート（blitz_shader_spirv の build.rs が 
 cargo xtask compile-assets  # glTF・画像・高さ格子からtarget/runtime_assets（板の世界）とtarget/terrain_assets（地形世界）へ実行時形式を生成
 cargo xtask watch-assets    # ソース依存を監視し、変更時に実行時アセットを再生成
 cargo xtask bake-project --project <プロジェクトフォルダー> --world <世界のファイル> --out <出力>  # プロジェクトの世界のファイルと人物のフォルダーを、GUI 無しで <出力>/実行時アセット へベイクする(使い方は _doc/設計/人物定義の書き方.md の6節)
+cargo xtask check-people --project <フォルダー> [--json]  # 人物のフォルダーと進行の定義を検査し、問題を全部並べる(使い方は _doc/設計/人物定義の書き方.md の6節)
+cargo xtask judge-scenes --project <フォルダー> --chapter <章> --time <時間帯> [--person <ID>] [--json]  # 章と時間帯で、人物ごとに当たる場面と話しかけられるかと台詞を出す(同じ6節)
+cargo xtask list-dialogue --project <フォルダー> [--person <ID>] [--json]  # 台詞と台詞の識別子の一覧を出す(同じ6節)
 cargo run -p blitz_app  # 実行(本番のゲームの実行ファイル。--scene <id> / --particles / --report-gpu-times 等はcli.rs参照）
 cargo run -p blitz_app_dev  # 開発用の実行ファイル(本番と同じ起動引数で起動し、開発用の画面を起動の時点から出して F3 で隠す)
 cargo xtask             # 開発ツールの一覧表示（xtask のツールの一覧。Python と bash の道具は scripts/ にある）
@@ -641,6 +647,9 @@ git-lfs-rclone-storage doctor   # 全項目が [OK] になれば導入は完了�
 - [ファイル形式のバージョンの設計](_doc/設計/ファイル形式のバージョンの設計.md) — エディターが保存するファイルの形式ごとに、リリースバージョンと開発バージョンの組をどう書き、どう確かめるかの実装の形。組の書き方・枠の口・形式ごとの組の書き方と定数の場所を持つ
 - [人物定義](_doc/設計/人物定義.md) — 街の人物の1人1ファイルの人物定義の設計正本。人物定義の形・フォルダー・識別子と物語帳の登場人物との関係・失敗の扱い・版・暫定の配置ファイル・実行時の名簿へのベイクの経路・ゲームの側(名簿の受け取り・台帳・箱・高さ・報告)
 - [人物定義の書き方](_doc/設計/人物定義の書き方.md) — 手で書く人と AI のための、人物定義と暫定の配置ファイルの書き方の説明書。見本のファイルは同じ名前のフォルダーの下にある
+- [進行の定義](_doc/設計/進行の定義.md) — 章と時間帯の名前の一覧(進行の定義)の層・判断・見込む変更。名前の検査・名前から番号を特定する関数・場面の判定・台詞の識別子の置き場を定める
+- [進行の定義の書き方](_doc/設計/進行の定義の書き方.md) — 進行の定義のファイルの置き場と書き方の説明書(草案)
+- [進行の定義の実装の設計](_doc/設計/進行の定義の実装の設計.md) — #508(工程3-1)の任務の設計書。持ち主と依存の向き・境目の契約・単位の分け方と命令・検査の計画・進み具合
 - [人物定義の形式とベイクの実装の設計](_doc/設計/人物定義の形式とベイクの実装の設計.md) — 大河 #496 の工程1(#497)の任務1の設計書。単位の境目の契約(実行時の形の型)と判断の表と単位ごとの命令を持つ。判断の詳しい理由・比べた案・参謀部の中の反論は [経緯](_doc/設計/人物定義の形式とベイクの実装の設計の経緯.md) にある
 - [人物をゲームに出す実装の設計](_doc/設計/人物をゲームに出す実装の設計.md) — 大河 #496 の工程1(#497)の任務2の設計書。ゲームが名簿を受け取り、人物を名前付きの個体として台帳に載せ、箱で描き、地面の高さに置き、エディターの再生で通すまでの、単位の境目の契約(世界実行の入口とゲームの規則に足す口・人物の箱の描画束・再生の層)と判断の表と単位ごとの命令を持つ。判断の詳しい理由・比べた案・参謀部の中の反論は [経緯](_doc/設計/人物をゲームに出す実装の設計の経緯.md) にある
 - [保存の形のバージョンの組への移し替えの実装の設計](_doc/設計/保存の形のバージョンの組への移し替えの実装の設計.md) — 保存するファイルの形式の「版」を、リリースバージョンと開発バージョンの組へ移す変更(仕事の候補187)の実装の設計。層3の枠の型と共有の型の付け替え、各形式の組の書き方、古い移行と版1の型を消す単位の分け方と完了の条件と進み具合を持つ。決まりの正本は規約 `.claude/規約/保存の形のバージョン.md`、枠の口と形式ごとの表の正本は「ファイル形式のバージョンの設計」にある

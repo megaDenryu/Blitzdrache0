@@ -1,9 +1,10 @@
 //! 場面の条件の章の範囲の保存の形。
 
+use blitz_progress::章の名前;
 use serde::{Deserialize, Serialize};
 
 use super::{人物定義のreadError, 定義した区切り};
-use crate::{章の名前, 章の範囲};
+use crate::章の範囲;
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]

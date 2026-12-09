@@ -88,6 +88,9 @@
 //! blitz_game_rules の blitz_component_behavior と blitz_game_derive は見本のゲームの物の型とゲームのコンポーネントの derive のため、blitz_game_catalog は feature editor のときだけ持つ任意の依存である。blitz_engine_shared の3つは、共有DLLの依存の包含の検査がゲームのクレートの依存(任意の依存を含む)を包むことを求めるためである。
 //! blitz_person は実行時の人物の名簿であり、配布するゲームに入る。エディターの核も serde も知らない。
 //! blitz_person_editing_core は人物定義の核(層5)であり、エンジンも描画もゲームも実行時の形も知らない。
+//! blitz_progress は章と時間帯の名前の一覧(進行の定義)と、名前から番号を特定する規則と、番号で書いた進行の条件の判定を持ち、配布するゲームとエディターの両方が使う。設計解釈マーカーのための blitz_design と thiserror だけを知り、serde・エディターの核・エンジン・会話を知らない。
+//! blitz_rpg_conversation は会話の場面の判定の規則と台詞の識別子の値の型を持ち、配布するゲームとエディターの両方が使う。blitz_design と blitz_progress だけを知り、serde・エディターの核・エンジンを知らない。
+//! blitz_progress_editing_core は進行の定義のファイルの保存の形と読み込みを持つ(層5)。進行の定義の型を持つ blitz_progress と層3と保存の形の serde と serde_json と thiserror だけを知り、エンジン・ゲーム・人物を知らない。
 
 use super::共有の層の包含の検査::共有の層の宣言;
 
@@ -100,7 +103,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     &["blitz_appearance", "blitz_display", "blitz_game_host", "blitz_running_world", "blitz_scene_conversion", "blitz_shader_spirv", "blitz_timeline"],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 61] = [
+pub(super) const 白リスト: [(&str, &[&str]); 64] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -110,6 +113,8 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
     ("blitz_engine", &["blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため
     ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
     ("blitz_timeline", &["blitz_design", "thiserror"]),                                              // タイムラインの形と再生の規則。本番のゲームとエディターが使う。serde もエディターも知らない
+    ("blitz_progress", &["blitz_design", "thiserror"]),                                              // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
+    ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]),                                 // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
     (
         "blitz_asset_compiler",
         &[
@@ -163,6 +168,9 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
             "blitz_file",
             "blitz_form_version_json",
             "blitz_math",
+            "blitz_progress",
+            "blitz_progress_editing_core",
+            "blitz_rpg_conversation",
             "serde",
             "serde_json",
             "thiserror",
@@ -172,6 +180,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "serde", "serde_json", "thiserror"]), // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
+    (
+        "blitz_progress_editing_core",
+        &["blitz_design", "blitz_editor_core", "blitz_file", "blitz_form_version_json", "blitz_progress", "serde", "serde_json", "thiserror"],
+    ), // 進行の定義の道具のコア(層5)。エンジンもゲームも人物も知らない。保存の形は serde_json の JSON である
     ("blitz_model_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "image", "serde", "serde_json", "thiserror"]), // モデル編集の道具のコア(層5)。画面もゲームも知らない。保存の形は層3の容れ物の形式であり、頭と形の塊は serde_json の JSON である。image は画像の PNG と JPEG の復号と符号化(保存の形の区画の塊を含む)に使う(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`、`_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)
     (
         "blitz_prefab_editing_core",
