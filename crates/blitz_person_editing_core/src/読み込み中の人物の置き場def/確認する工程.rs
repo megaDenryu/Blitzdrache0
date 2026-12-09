@@ -5,11 +5,11 @@
 use std::collections::BTreeMap;
 
 use super::読み込み中の人物の置き場;
-use crate::{人物の識別子, 人物の置き場のreadError, 人物の置き場の問題, 人物定義, 読んだ人物の置き場, 読み飛ばした区切り};
+use crate::{人物の識別子, 人物の置き場のreadError, 人物の置き場の問題, 人物定義, 読んだ人物の置き場, ファイルごとの読み飛ばした区切り};
 
 impl 読み込み中の人物の置き場 {
     /// 識別子の重なりと配置の指し先を確かめ、問題が1つも無ければ読んだ人物の置き場にする。問題があれば、それまでの問題と合わせて全部を返す。
-    pub(crate) fn try_確かめて読んだ置き場にする(mut self) -> Result<読んだ人物の置き場, 人物の置き場のreadError> {
+    pub(crate) fn try_確認して読んだ置き場にする(mut self) -> Result<読んだ人物の置き場, 人物の置き場のreadError> {
         self.人物のファイルlist.sort_by(|左, 右| 左.識別子().cmp(右.識別子()).then_with(|| 左.ファイル().cmp(右.ファイル())));
         let 識別子の重なり = self.find識別子の重なり();
         // 読めなかった人物を指す配置を、置き場に無い人物を指すと誤って数えないため、読めないファイルがあるときは指し先を確かめない。
@@ -19,12 +19,12 @@ impl 読み込み中の人物の置き場 {
         if !self.問題list.is_empty() {
             return Err(人物の置き場のreadError::new(self.問題list));
         }
-        let mut 読み飛ばした区切りlist = self.人物のファイルlist.iter().filter(|ファイル| !ファイル.読んだ().読み飛ばした区切りの名前list().is_empty()).map(|ファイル| 読み飛ばした区切り::new(ファイル.ファイル().clone(), ファイル.読んだ().読み飛ばした区切りの名前list().to_vec())).collect::<Vec<_>>();
+        let mut 読み飛ばした区切りlist = self.人物のファイルlist.iter().filter(|ファイル| !ファイル.読んだ人物定義().読み飛ばした区切りの名前list().is_empty()).map(|ファイル| ファイルごとの読み飛ばした区切り::new(ファイル.ファイル().clone(), ファイル.読んだ人物定義().読み飛ばした区切りの名前list().to_vec())).collect::<Vec<_>>();
         読み飛ばした区切りlist.sort_by(|左, 右| 左.ファイル().cmp(右.ファイル()));
         let mut 配置list = self.配置ファイル.map(|配置ファイル| 配置ファイル.配置list().to_vec()).unwrap_or_default();
         配置list.sort_by(|左, 右| 左.識別子().cmp(右.識別子()));
-        let 人物定義list = self.人物のファイルlist.into_iter().map(|ファイル| ファイル.読んだ().定義().clone()).collect();
-        Ok(読んだ人物の置き場::from確かめ済みのもの(人物定義list, 配置list, 読み飛ばした区切りlist))
+        let 人物定義list = self.人物のファイルlist.into_iter().map(|ファイル| ファイル.読んだ人物定義().定義().clone()).collect();
+        Ok(読んだ人物の置き場::from確認済みの組(人物定義list, 配置list, 読み飛ばした区切りlist))
     }
 
     // 同じ識別子を持つファイルが2つ以上あれば、識別子ごとに1件の問題にする。人物のファイルは識別子の昇順に並べ終えている。
@@ -40,25 +40,25 @@ impl 読み込み中の人物の置き場 {
     }
 
     // 配置の指し先と、書き添えた名前と、2回置かれた人物を調べる。指し先は、読めないファイルが無いときだけ確かめる。
-    fn find配置の問題(&self, 指し先を確かめるか: bool) -> Vec<人物の置き場の問題> {
+    fn find配置の問題(&self, 参照先を確認するか: bool) -> Vec<人物の置き場の問題> {
         let Some(配置ファイル) = &self.配置ファイル else {
             return Vec::new();
         };
         let mut 問題list = Vec::new();
         let mut 置かれた位置map: BTreeMap<&人物の識別子, Vec<usize>> = BTreeMap::new();
         for (位置, 配置) in 配置ファイル.配置list().iter().enumerate() {
-            let 何番目 = 位置 + 1;
+            let 配置番号 = 位置 + 1;
             match (self.find人物定義(配置.識別子()), 配置.名前()) {
-                (None, _) if 指し先を確かめるか => 問題list.push(人物の置き場の問題::配置が置き場に無い人物を指す { 識別子: 配置.識別子().clone(), 何番目 }),
+                (None, _) if 参照先を確認するか => 問題list.push(人物の置き場の問題::配置が置き場に無い人物を指す { 識別子: 配置.識別子().clone(), 配置番号 }),
                 (Some(人物), Some(配置の名前)) if 配置の名前 != 人物.名前() => {
-                    問題list.push(人物の置き場の問題::配置の名前が人物の名前と合わない { 識別子: 配置.識別子().clone(), 配置の名前: 配置の名前.clone(), 人物の名前: 人物.名前().clone(), 何番目 });
+                    問題list.push(人物の置き場の問題::配置の名前が人物の名前と合わない { 識別子: 配置.識別子().clone(), 配置の名前: 配置の名前.clone(), 人物の名前: 人物.名前().clone(), 配置番号 });
                 }
                 _ => {}
             }
-            置かれた位置map.entry(配置.識別子()).or_default().push(何番目);
+            置かれた位置map.entry(配置.識別子()).or_default().push(配置番号);
         }
-        for (識別子, 何番目list) in 置かれた位置map.into_iter().filter(|(_, 何番目list)| 何番目list.len() >= 2) {
-            問題list.push(人物の置き場の問題::人物が2回置かれた { 識別子: 識別子.clone(), 何番目list });
+        for (識別子, 配置番号list) in 置かれた位置map.into_iter().filter(|(_, 配置番号list)| 配置番号list.len() >= 2) {
+            問題list.push(人物の置き場の問題::人物が複数回置かれた { 識別子: 識別子.clone(), 配置番号list });
         }
         問題list
     }
@@ -66,6 +66,6 @@ impl 読み込み中の人物の置き場 {
     // 識別子の昇順に並べ終えた人物のファイルから、識別子が合う人物定義を探す。
     fn find人物定義(&self, 識別子: &人物の識別子) -> Option<&人物定義> {
         let 位置 = self.人物のファイルlist.binary_search_by(|ファイル| ファイル.識別子().cmp(識別子)).ok()?;
-        self.人物のファイルlist.get(位置).map(|ファイル| ファイル.読んだ().定義())
+        self.人物のファイルlist.get(位置).map(|ファイル| ファイル.読んだ人物定義().定義())
     }
 }

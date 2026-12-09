@@ -53,7 +53,7 @@ impl 人物定義素データ {
             定義 = 定義.withつながり(つながり.try_into人物のつながり()?);
         }
         if let Some(rpgの会話) = self.rpgの会話 {
-            定義 = 定義.withrpgの会話(rpgの会話.try_into人物のrpgの会話()?);
+            定義 = 定義.with_rpgの会話(rpgの会話.try_into人物のrpgの会話()?);
         }
         Ok(読んだ人物定義::new(定義, self.読み飛ばした区切りの名前list))
     }

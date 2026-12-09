@@ -12,7 +12,7 @@ pub struct 会話の場面 {
     居場所: Option<場所の名前>,
     様子: Option<空でない文字列>,
     会話: 会話,
-    二回目の会話: Option<会話>,
+    再度の会話: Option<会話>,
 }
 
 impl M不変Data for 会話の場面 {}
@@ -21,7 +21,7 @@ impl MValueObject for 会話の場面 {}
 impl 会話の場面 {
     /// 会話から作る。条件は持たず(どの進行にも合う)、居場所も様子も2回目の会話も持たない。
     pub fn new(会話: 会話) -> Self {
-        Self { 条件: 場面の条件::default(), 居場所: None, 様子: None, 会話, 二回目の会話: None }
+        Self { 条件: 場面の条件::default(), 居場所: None, 様子: None, 会話, 再度の会話: None }
     }
 
     /// 条件を置き換えた場面。
@@ -44,8 +44,8 @@ impl 会話の場面 {
 
     /// 2回目の会話を置き換えた場面。識別子は数字で始められないため、名前に漢数字を使う。
     #[must_use]
-    pub fn with二回目の会話(self, 二回目の会話: 会話) -> Self {
-        Self { 二回目の会話: Some(二回目の会話), ..self }
+    pub fn with再度の会話(self, 再度の会話: 会話) -> Self {
+        Self { 再度の会話: Some(再度の会話), ..self }
     }
 
     /// 場面が合う進行の条件。
@@ -69,7 +69,7 @@ impl 会話の場面 {
     }
 
     /// 2回目の会話。書いていなければ無い。
-    pub fn 二回目の会話(&self) -> Option<&会話> {
-        self.二回目の会話.as_ref()
+    pub fn 再度の会話(&self) -> Option<&会話> {
+        self.再度の会話.as_ref()
     }
 }

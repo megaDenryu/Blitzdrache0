@@ -74,8 +74,8 @@ mod 空でない文字列def;
 mod 置く人物def;
 #[path = "読み込み中の人物の置き場def.rs"]
 mod 読み込み中の人物の置き場def;
-#[path = "読み飛ばした区切りdef.rs"]
-mod 読み飛ばした区切りdef;
+#[path = "ファイルごとの読み飛ばした区切りdef.rs"]
+mod ファイルごとの読み飛ばした区切りdef;
 #[path = "読んだ人物のファイルdef.rs"]
 mod 読んだ人物のファイルdef;
 #[path = "読んだ人物の置き場def.rs"]
@@ -110,7 +110,7 @@ pub use 章の名前def::章の名前;
 pub use 章の範囲def::章の範囲;
 pub use 空でない文字列def::空でない文字列;
 pub use 置く人物def::置く人物;
-pub use 読み飛ばした区切りdef::読み飛ばした区切り;
+pub use ファイルごとの読み飛ばした区切りdef::ファイルごとの読み飛ばした区切り;
 pub use 読んだ人物の置き場def::読んだ人物の置き場;
 pub use 配置ファイルの保存の形def::人物の配置ファイルのreadError;
 

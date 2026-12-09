@@ -49,7 +49,7 @@ impl 人物定義 {
 
     /// RPG の会話を置き換えた人物定義。
     #[must_use]
-    pub fn withrpgの会話(self, rpgの会話: 人物のRPGの会話) -> Self {
+    pub fn with_rpgの会話(self, rpgの会話: 人物のRPGの会話) -> Self {
         Self { rpgの会話, ..self }
     }
 

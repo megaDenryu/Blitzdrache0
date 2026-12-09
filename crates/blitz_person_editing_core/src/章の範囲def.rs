@@ -8,8 +8,8 @@ use crate::章の名前;
 /// 章の並びの中の前後は進行の定義が持ち、この値は名前だけを持つ。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct 章の範囲 {
-    から: Option<章の名前>,
-    まで: Option<章の名前>,
+    始まりの章: Option<章の名前>,
+    終わりの章: Option<章の名前>,
 }
 
 impl M不変Data for 章の範囲 {}
@@ -18,23 +18,23 @@ impl MValueObject for 章の範囲 {}
 impl 章の範囲 {
     /// 始まりの章を置き換えた範囲。
     #[must_use]
-    pub fn withから(self, から: 章の名前) -> Self {
-        Self { から: Some(から), ..self }
+    pub fn with始まりの章(self, 始まりの章: 章の名前) -> Self {
+        Self { 始まりの章: Some(始まりの章), ..self }
     }
 
     /// 終わりの章を置き換えた範囲。
     #[must_use]
-    pub fn withまで(self, まで: 章の名前) -> Self {
-        Self { まで: Some(まで), ..self }
+    pub fn with終わりの章(self, 終わりの章: 章の名前) -> Self {
+        Self { 終わりの章: Some(終わりの章), ..self }
     }
 
     /// 始まりの章。省いていれば無い。
-    pub fn から(&self) -> Option<&章の名前> {
-        self.から.as_ref()
+    pub fn 始まりの章(&self) -> Option<&章の名前> {
+        self.始まりの章.as_ref()
     }
 
     /// 終わりの章。省いていれば無い。
-    pub fn まで(&self) -> Option<&章の名前> {
-        self.まで.as_ref()
+    pub fn 終わりの章(&self) -> Option<&章の名前> {
+        self.終わりの章.as_ref()
     }
 }

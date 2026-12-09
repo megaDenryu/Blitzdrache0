@@ -3,7 +3,7 @@
 
 use blitz_design::M不変Data;
 use blitz_person::置いた人物の名簿;
-use blitz_person_editing_core::読み飛ばした区切り;
+use blitz_person_editing_core::ファイルごとの読み飛ばした区切り;
 
 use crate::人物の変換元def::人物の変換元;
 use crate::世界のファイルの書き出しError;
@@ -12,7 +12,7 @@ use crate::世界のファイルの書き出しError;
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 人物の変換結果 {
     名簿: 置いた人物の名簿,
-    読み飛ばした区切りlist: Vec<読み飛ばした区切り>,
+    読み飛ばした区切りlist: Vec<ファイルごとの読み飛ばした区切り>,
 }
 
 impl M不変Data for 人物の変換結果 {}
@@ -32,7 +32,7 @@ impl 人物の変換結果 {
     }
 
     /// 置き場が読み飛ばした区切り。ファイルのパスの昇順である。
-    pub(crate) fn 読み飛ばした区切りlist(&self) -> &[読み飛ばした区切り] {
+    pub(crate) fn 読み飛ばした区切りlist(&self) -> &[ファイルごとの読み飛ばした区切り] {
         &self.読み飛ばした区切りlist
     }
 }

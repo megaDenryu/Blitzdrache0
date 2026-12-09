@@ -5,15 +5,15 @@ use blitz_file::絶対ファイルパス;
 
 /// 読み飛ばした区切りとは、1つの人物定義のファイルが持っていた、工程1 が定義しない区切りの名前の並びと、そのファイルのパスの組のことである。読み飛ばしを黙って行わないために、ベイクの結果で知らせる。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct 読み飛ばした区切り {
+pub struct ファイルごとの読み飛ばした区切り {
     ファイル: 絶対ファイルパス,
     区切りの名前list: Vec<String>,
 }
 
-impl M不変Data for 読み飛ばした区切り {}
-impl MValueObject for 読み飛ばした区切り {}
+impl M不変Data for ファイルごとの読み飛ばした区切り {}
+impl MValueObject for ファイルごとの読み飛ばした区切り {}
 
-impl 読み飛ばした区切り {
+impl ファイルごとの読み飛ばした区切り {
     /// ファイルと、読み飛ばした区切りの名前(ファイルの中の並び順)から作る。
     pub fn new(ファイル: 絶対ファイルパス, 区切りの名前list: Vec<String>) -> Self {
         Self { ファイル, 区切りの名前list }

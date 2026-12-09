@@ -9,9 +9,9 @@ use crate::{章の名前, 章の範囲};
 #[serde(deny_unknown_fields)]
 pub(super) struct 章の範囲素データ {
     #[serde(rename = "から", skip_serializing_if = "Option::is_none")]
-    から: Option<String>,
+    始まりの章: Option<String>,
     #[serde(rename = "まで", skip_serializing_if = "Option::is_none")]
-    まで: Option<String>,
+    終わりの章: Option<String>,
 }
 
 impl 章の範囲素データ {
@@ -20,18 +20,18 @@ impl 章の範囲素データ {
         if *範囲 == 章の範囲::default() {
             return None;
         }
-        Some(Self { から: 範囲.から().map(|章| 章.文字列().to_owned()), まで: 範囲.まで().map(|章| 章.文字列().to_owned()) })
+        Some(Self { 始まりの章: 範囲.始まりの章().map(|章| 章.文字列().to_owned()), 終わりの章: 範囲.終わりの章().map(|章| 章.文字列().to_owned()) })
     }
 
     // 場面の位置は、場面の並びの0から数えた位置であり、失敗の欄の名前に添える。
     pub(super) fn try_into章の範囲(self, 場面の位置: usize) -> Result<章の範囲, 人物定義のreadError> {
         let 欄の名前 = |欄: &str| format!("場面{}の条件の章の{欄}", 場面の位置 + 1);
         let mut 範囲 = 章の範囲::default();
-        if let Some(から) = self.から {
-            範囲 = 範囲.withから(章の名前::try_new(から).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 欄の名前("から"), 理由))?);
+        if let Some(始まりの章) = self.始まりの章 {
+            範囲 = 範囲.with始まりの章(章の名前::try_new(始まりの章).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 欄の名前("から"), 理由))?);
         }
-        if let Some(まで) = self.まで {
-            範囲 = 範囲.withまで(章の名前::try_new(まで).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 欄の名前("まで"), 理由))?);
+        if let Some(終わりの章) = self.終わりの章 {
+            範囲 = 範囲.with終わりの章(章の名前::try_new(終わりの章).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 欄の名前("まで"), 理由))?);
         }
         Ok(範囲)
     }
