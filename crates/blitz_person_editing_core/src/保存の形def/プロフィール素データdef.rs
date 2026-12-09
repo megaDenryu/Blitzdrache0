@@ -11,7 +11,7 @@ use crate::{人物のプロフィール, 改行を含まない文字列, 空で�
 #[serde(deny_unknown_fields)]
 pub(super) struct プロフィール素データ {
     #[serde(rename = "リリースバージョン", skip_serializing)]
-    _読み捨てるリリースバージョン: Option<IgnoredAny>, // 区切りの組の鍵。組は読む前に確認済みなので、ここでは読み捨てる。
+    _読み捨てるリリースバージョン: Option<IgnoredAny>, // 区切りの組のキー。組は読む前に確認済みなので、ここでは読み捨てる。
     #[serde(rename = "開発バージョン", skip_serializing)]
     _読み捨てる開発バージョン: Option<IgnoredAny>,
     #[serde(rename = "設定", skip_serializing_if = "Option::is_none")]
