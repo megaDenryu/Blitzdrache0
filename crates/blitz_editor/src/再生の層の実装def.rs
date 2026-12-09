@@ -9,6 +9,8 @@ mod ゲームの場所def;
 mod ゲームへの入力の受け取りの状態def;
 #[path = "再生の層の実装def/ゲームを再生する層def.rs"]
 mod ゲームを再生する層def;
+#[path = "再生の層の実装def/人物の焼き直しdef.rs"]
+mod 人物の焼き直しdef;
 #[path = "再生の層の実装def/再生の層のお知らせ.rs"]
 mod 再生の層のお知らせ;
 #[path = "再生の層の実装def/再生の選択肢listの状態def.rs"]
@@ -21,6 +23,8 @@ mod 再生中の状態def;
 mod 前回の再生の選択肢def;
 #[path = "再生の層の実装def/動いている世界のエラーの変換.rs"]
 mod 動いている世界のエラーの変換;
+#[path = "再生の層の実装def/焼き場の写しdef.rs"]
+mod 焼き場の写しdef;
 #[path = "再生の層の実装def/編集中の世界の書き出しdef.rs"]
 mod 編集中の世界の書き出しdef;
 #[path = "再生の層の実装def/遊ぶ世界def.rs"]
