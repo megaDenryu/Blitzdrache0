@@ -3,7 +3,7 @@
 use blitz_person_editing_core::{人物の識別子, 会話, 場面の条件};
 use serde_json::{Value, json};
 
-/// この関数は、会話の行を、行の番号(1から)・話者・文・台詞の識別子の並びの JSON にする。
+/// この関数は、会話の行を、行の番号(1から)・話者・文・台詞の識別子の一覧の JSON にする。
 pub(super) fn 会話をjsonにする(対象: &会話, 人物: &人物の識別子) -> Value {
     let 行list: Vec<Value> = 対象
         .行list()
