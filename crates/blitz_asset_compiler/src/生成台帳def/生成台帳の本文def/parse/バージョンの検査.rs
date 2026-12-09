@@ -6,7 +6,7 @@
 use super::super::super::error::生成台帳の読み書きError;
 use super::super::{リリースバージョン, 形式名, 読み書きするバージョンの欄, 開発バージョン};
 
-pub(super) fn try_形式宣言を検査する(宣言行: &str) -> Result<(), 生成台帳の読み書きError> {
+pub(super) fn check形式宣言(宣言行: &str) -> Result<(), 生成台帳の読み書きError> {
     let 欄一覧: Vec<&str> = 宣言行.split_whitespace().collect();
     let [名前, バージョンの欄 @ ..] = 欄一覧.as_slice() else {
         return Err(生成台帳の読み書きError::形式宣言が違う(宣言行.to_string()));

@@ -14,15 +14,15 @@ use super::行の種類ごとの一覧def::番号付きの行;
 pub(super) const 見出しが占める行数: usize = 5;
 
 pub(super) fn try_チャンクの行一覧を読む(行一覧: &[番号付きの行]) -> Result<BTreeMap<チャンク座標, 内容ハッシュ>, 生成台帳の読み書きError> {
-    let mut 記録 = BTreeMap::new();
+    let mut ハッシュmap = BTreeMap::new();
     for (行番号, 行) in 行一覧 {
         if 行.trim().is_empty() {
             continue;
         }
         let (座標, ハッシュ) = try_一行を読む(*行番号, 行)?;
-        記録.insert(座標, ハッシュ);
+        ハッシュmap.insert(座標, ハッシュ);
     }
-    Ok(記録)
+    Ok(ハッシュmap)
 }
 
 fn try_一行を読む(行番号: usize, 行: &str) -> Result<(チャンク座標, 内容ハッシュ), 生成台帳の読み書きError> {

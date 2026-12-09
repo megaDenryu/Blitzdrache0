@@ -36,11 +36,11 @@ fn 台帳の文字列が固定の書式と一致する() {
         内容ハッシュ::fromバイト列(b"generator image"),
         内容ハッシュ::fromバイト列(b"bake options"),
     );
-    let mut 記録 = BTreeMap::new();
+    let mut ハッシュmap = BTreeMap::new();
     for (東, 南) in 挿入する順の座標一覧 {
-        記録.insert(チャンク座標::new(東, 南), 内容ハッシュ::fromバイト列(b"chunk source"));
+        ハッシュmap.insert(チャンク座標::new(東, 南), 内容ハッシュ::fromバイト列(b"chunk source"));
     }
-    assert_eq!(生成台帳の本文::組み立てる(見出し, &記録).文字列(), 期待する台帳の文字列);
+    assert_eq!(生成台帳の本文::組み立てる(見出し, &ハッシュmap).文字列(), 期待する台帳の文字列);
 }
 
 /// 種を持たない台帳の文字列も固定する。欄を空にせず`none`と書くのは、種の欄が消えると行の位置が動くためである。
