@@ -7,7 +7,9 @@ use std::time::Instant;
 use blitz_chunk_editing_export::書き出した世界;
 use blitz_editor_view::お知らせ;
 use blitz_game_dll_loader::{ゲームのDLLの操作Error, ゲームのpanicの本文, 読み込んだゲームのDLL};
+use blitz_game_host::{声の出口, 声を合わせた結果};
 use blitz_person_editing_core::読んだ人物のフォルダー;
+use blitz_running_world::音の波形を読めないError;
 use blitz_world_execution::ホストが使う名前::ゲーム進行の要約;
 
 use super::編集中の世界の書き出しdef::編集中の世界の書き出しError;
@@ -106,5 +108,24 @@ pub(super) fn 人物の箱の個体数をログへ書く(個体数: usize) {
 pub(super) fn ゲームの進行の報告行をログへ書く(要約: &ゲーム進行の要約) {
     for 行 in 要約.報告行一覧() {
         log::info!("[blitz_editor] ゲームの進行: {}: {}", 行.見出し(), 行.値());
+    }
+}
+
+/// 声の出口が音の世界を開けなかったときだけ、「[声] 音の出口を開けなかったため、声を鳴らさない: <理由>」を警告のログへ1回書く。お知らせ欄には出さない。再生を始めるときに1回だけ呼ぶ。
+pub(super) fn 声の出口を開けなかった理由をログへ書く(出口: &声の出口) {
+    if let Some(理由) = 出口.開けなかった理由() {
+        log::warn!("[blitz_editor] [声] 音の出口を開けなかったため、声を鳴らさない: {理由}");
+    }
+}
+
+/// 声の出口を合わせた結果を、変わらない以外は1行ずつログへ書く。「[声] 鳴らした: voice_<16桁>」「[声] 止めた」「[声] 声が無い: voice_<16桁>」「[声] 出口が無いので鳴らさない: voice_<16桁>」は情報で、「[声] 声を読めなかった: <理由>」は誤りである。お知らせ欄には出さない。
+pub(super) fn 声を合わせた結果をログへ書く(結果: Result<声を合わせた結果, 音の波形を読めないError>) {
+    match 結果 {
+        Ok(声を合わせた結果::変わらない) => {}
+        Ok(声を合わせた結果::止めた) => log::info!("[blitz_editor] [声] 止めた"),
+        Ok(声を合わせた結果::鳴らした(素材)) => log::info!("[blitz_editor] [声] 鳴らした: {}", 素材.toアセットid()),
+        Ok(声を合わせた結果::素材が無い(素材)) => log::info!("[blitz_editor] [声] 声が無い: {}", 素材.toアセットid()),
+        Ok(声を合わせた結果::出口が無いので鳴らさない(素材)) => log::info!("[blitz_editor] [声] 出口が無いので鳴らさない: {}", 素材.toアセットid()),
+        Err(失敗) => log::error!("[blitz_editor] [声] 声を読めなかった: {失敗}"),
     }
 }
