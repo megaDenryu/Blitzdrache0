@@ -20,6 +20,6 @@ blitz_person_editing_core = { path = "../blitz_person_editing_core" }
 thiserror = { workspace = true }
 
 
-# 回帰テストだけが使う。人物のフォルダーを読むために、プロジェクトフォルダーの型を使う。
+# 回帰テストと example `プロジェクトのベイク` だけが使う。人物のフォルダーと世界のファイルを読むために、プロジェクトフォルダーと保存先の型を使う。ライブラリの本体はエディターの層を知らない。
 [dev-dependencies]
 blitz_editor_core = { path = "../blitz_editor_core" }
