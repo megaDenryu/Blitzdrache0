@@ -6,8 +6,8 @@ use blitz_person::{人物の名簿と台本, 置いた人物の名簿};
 use blitz_person_editing_core::ファイルごとの読み飛ばした区切り;
 
 use crate::世界のファイルの書き出しError;
-use crate::台本の変換元def::台本の変換元;
 use crate::人物の変換元def::人物の変換元;
+use crate::台本の変換元def::台本の変換元;
 
 /// 人物の変換結果とは、読んだ人物のフォルダーを変換した、人物の名簿と台本の組と、フォルダーの読み込み時に読み飛ばした区切りの組のことである。
 #[derive(Debug, Clone, PartialEq)]

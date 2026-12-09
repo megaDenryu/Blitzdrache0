@@ -2,7 +2,9 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{名前のある時点, 名前の重なり, 時間帯の動きCommand, 時間帯の名前, 時間帯の番号, 章の動きCommand, 章の名前, 章の番号, 進行の動きCommands, 進行の定義の生成Error, 進行の時点, 進行の時点の特定Error};
+use crate::{
+    名前のある時点, 名前の重なり, 時間帯の動きCommand, 時間帯の名前, 時間帯の番号, 章の動きCommand, 章の名前, 章の番号, 進行の動きCommands, 進行の定義の生成Error, 進行の時点, 進行の時点の特定Error
+};
 
 /// 進行の定義とは、章の名前を物語の順に並べた一覧と、時間帯の名前を1日の順に並べた一覧のことである。それぞれの一覧の中で名前は重ならない。章の一覧と時間帯の一覧の間で同じ名前があってよい。既定の値は、章も時間帯も無い定義である。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

@@ -36,10 +36,10 @@ mod 章の番号def;
 mod 章の番号の範囲def;
 #[path = "章の番号の範囲の生成error.rs"]
 mod 章の番号の範囲の生成error;
-#[path = "進行の名前の生成error.rs"]
-mod 進行の名前の生成error;
 #[path = "進行の動きcommands.rs"]
 mod 進行の動きcommands;
+#[path = "進行の名前の生成error.rs"]
+mod 進行の名前の生成error;
 #[path = "進行の定義def.rs"]
 mod 進行の定義def;
 #[path = "進行の定義の生成error.rs"]
@@ -62,8 +62,8 @@ pub use 章の名前def::章の名前;
 pub use 章の番号def::章の番号;
 pub use 章の番号の範囲def::章の番号の範囲;
 pub use 章の番号の範囲の生成error::章の番号の範囲の生成Error;
-pub use 進行の名前の生成error::進行の名前の生成Error;
 pub use 進行の動きcommands::進行の動きCommands;
+pub use 進行の名前の生成error::進行の名前の生成Error;
 pub use 進行の定義def::進行の定義;
 pub use 進行の定義の生成error::進行の定義の生成Error;
 pub use 進行の時点def::進行の時点;

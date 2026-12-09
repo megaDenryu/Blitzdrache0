@@ -15,12 +15,12 @@ mod ゲームの中の人物def;
 mod ゲームの中の人物list;
 #[path = "人物のいる世界を歩くdef/ゲームの規則の実装.rs"]
 mod ゲームの規則の実装;
+#[path = "人物のいる世界を歩くdef/町の会話def.rs"]
+mod 町の会話def;
 #[path = "人物のいる世界を歩くdef/番号を振った人物def.rs"]
 mod 番号を振った人物def;
 #[path = "人物のいる世界を歩くdef/番号を振った名簿def.rs"]
 mod 番号を振った名簿def;
-#[path = "人物のいる世界を歩くdef/町の会話def.rs"]
-mod 町の会話def;
 #[path = "人物のいる世界を歩くdef/話しかけの届く範囲def.rs"]
 mod 話しかけの届く範囲def;
 #[path = "人物のいる世界を歩くdef/開いている会話の様子def.rs"]
@@ -34,8 +34,8 @@ use blitz_world_execution::ゲームが使う名前::ゲームへの刻み入力
 
 use self::エンティティidの対応表def::エンティティIDの対応表;
 use self::ゲームの中の人物list::ゲームの中の人物List;
-use self::開発用の進行の操作の解釈::進行の動きを解釈する;
 use self::話しかけの届く範囲def::話しかけの届く範囲;
+use self::開発用の進行の操作の解釈::進行の動きを解釈する;
 use super::歩くだけ;
 
 pub use self::町の会話def::{決定Command, 町の会話};

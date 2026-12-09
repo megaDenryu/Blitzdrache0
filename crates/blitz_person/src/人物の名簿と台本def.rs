@@ -34,7 +34,10 @@ impl 人物の名簿と台本 {
         }
         let 名簿だけにいる人物list = 名簿の人物list.iter().copied().filter(|人物| 台本.場面list(人物).is_none()).cloned().collect();
         let 台本だけにいる人物list = 台本の人物list.iter().copied().filter(|人物| 名簿の人物list.binary_search(人物).is_err()).cloned().collect();
-        Err(人物の名簿と台本の生成Error::人物の集合が違う { 名簿だけにいる人物list, 台本だけにいる人物list })
+        Err(人物の名簿と台本の生成Error::人物の集合が違う {
+            名簿だけにいる人物list,
+            台本だけにいる人物list,
+        })
     }
 
     /// 名簿。

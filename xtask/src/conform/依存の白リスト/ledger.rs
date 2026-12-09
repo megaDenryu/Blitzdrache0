@@ -223,7 +223,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
     ("blitz_component_behavior", &["blitz_design"]),                                                                                       // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存は設計解釈マーカーだけ
     ("blitz_game_catalog", &["blitz_design", "blitz_file", "serde", "serde_json"]),                                                        // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
     ("blitz_person", &["blitz_design", "blitz_engine", "blitz_file", "blitz_math", "blitz_progress", "blitz_rpg_conversation", "thiserror"]), // 実行時の人物の名簿。配布するゲームに入る。人物の台本が、進行の条件(blitz_progress)と会話の場面の判定の規則(blitz_rpg_conversation)の型を持つために、この2つを知る。エディターの核も serde も知らない
-    ("blitz_game_derive", &["proc-macro2", "quote", "syn"]),                                                                               // ゲームの物の型とコンポーネントと欄の選択肢の derive。字句を読む道具だけを知る
+    ("blitz_game_derive", &["proc-macro2", "quote", "syn"]),                                                                                  // ゲームの物の型とコンポーネントと欄の選択肢の derive。字句を読む道具だけを知る
     (
         "blitz_game_rules",
         &[
@@ -241,7 +241,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 64] = [
             "blitz_world_execution",
         ],
     ), // blitz_progress と blitz_rpg_conversation は、町の会話が今の時点を持ち、台本の場面を判定して会話を選ぶために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の3節)。2つのゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
-    ("blitz_game_catalog_export", &["blitz_file", "blitz_game_catalog", "blitz_game_rules"]),                                              // 目録を書き出す実行ファイル。blitz_game_catalog は feature editor のときだけ
+    ("blitz_game_catalog_export", &["blitz_file", "blitz_game_catalog", "blitz_game_rules"]), // 目録を書き出す実行ファイル。blitz_game_catalog は feature editor のときだけ
     (
         "blitz_engine_shared",
         &[

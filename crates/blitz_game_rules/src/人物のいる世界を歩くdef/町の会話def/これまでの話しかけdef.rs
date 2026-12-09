@@ -29,8 +29,7 @@ impl これまでの話しかけ {
     #[must_use]
     pub(super) fn with次の行を見せた(self, 行: &台本の台詞の行) -> Self {
         Self {
-            最後に出た台詞: Some(行.clone()),
-            ..self
+            最後に出た台詞: Some(行.clone()), ..self
         }
     }
 

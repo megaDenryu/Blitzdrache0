@@ -14,16 +14,12 @@ mod テストツール;
 mod チャンクの北西の角から測った単精度の位置def;
 #[path = "チャンクの北西の角から測った単精度の位置の生成error.rs"]
 mod チャンクの北西の角から測った単精度の位置の生成error;
+#[path = "人物の台本def.rs"]
+mod 人物の台本def;
 #[path = "人物の名前def.rs"]
 mod 人物の名前def;
 #[path = "人物の名前の生成error.rs"]
 mod 人物の名前の生成error;
-#[path = "人物の識別子def.rs"]
-mod 人物の識別子def;
-#[path = "人物の識別子の生成error.rs"]
-mod 人物の識別子の生成error;
-#[path = "人物を置いた位置def.rs"]
-mod 人物を置いた位置def;
 #[path = "人物の名簿と台本def.rs"]
 mod 人物の名簿と台本def;
 #[path = "人物の名簿と台本のread_error.rs"]
@@ -34,38 +30,42 @@ mod 人物の名簿と台本のカタログからの読み込み;
 mod 人物の名簿と台本のカタログに載せるバイト列;
 #[path = "人物の名簿と台本の生成error.rs"]
 mod 人物の名簿と台本の生成error;
-#[path = "人物の台本def.rs"]
-mod 人物の台本def;
+#[path = "人物の識別子def.rs"]
+mod 人物の識別子def;
+#[path = "人物の識別子の生成error.rs"]
+mod 人物の識別子の生成error;
+#[path = "人物を置いた位置def.rs"]
+mod 人物を置いた位置def;
+#[path = "内容の書き手def.rs"]
+mod 内容の書き手def;
+#[path = "内容の読み手def.rs"]
+mod 内容の読み手def;
 #[path = "台本def.rs"]
 mod 台本def;
 #[path = "台本のread_error.rs"]
 mod 台本のread_error;
 #[path = "台本のカタログでの安定id.rs"]
 mod 台本のカタログでの安定id;
-#[path = "台本の実行時のバイト列.rs"]
-mod 台本の実行時のバイト列;
 #[path = "台本の内容の書き手def.rs"]
 mod 台本の内容の書き手def;
 #[path = "台本の内容の読み手def.rs"]
 mod 台本の内容の読み手def;
 #[path = "台本の台詞の行def.rs"]
 mod 台本の台詞の行def;
-#[path = "台本の話者def.rs"]
-mod 台本の話者def;
-#[path = "台本の生成error.rs"]
-mod 台本の生成error;
 #[path = "台本の場面def.rs"]
 mod 台本の場面def;
-#[path = "番号付きの台本の場面def.rs"]
-mod 番号付きの台本の場面def;
-#[path = "内容の書き手def.rs"]
-mod 内容の書き手def;
-#[path = "内容の読み手def.rs"]
-mod 内容の読み手def;
+#[path = "台本の実行時のバイト列.rs"]
+mod 台本の実行時のバイト列;
+#[path = "台本の生成error.rs"]
+mod 台本の生成error;
+#[path = "台本の話者def.rs"]
+mod 台本の話者def;
 #[path = "名簿の内容の書き手def.rs"]
 mod 名簿の内容の書き手def;
 #[path = "名簿の内容の読み手def.rs"]
 mod 名簿の内容の読み手def;
+#[path = "番号付きの台本の場面def.rs"]
+mod 番号付きの台本の場面def;
 #[path = "置いた人物def.rs"]
 mod 置いた人物def;
 #[path = "置いた人物の名簿def.rs"]
@@ -81,22 +81,22 @@ mod 置いた人物の名簿の生成error;
 
 pub use チャンクの北西の角から測った単精度の位置def::チャンクの北西の角から測った単精度の位置;
 pub use チャンクの北西の角から測った単精度の位置の生成error::チャンクの北西の角から測った単精度の位置の生成Error;
+pub use 人物の台本def::人物の台本;
 pub use 人物の名前def::人物の名前;
 pub use 人物の名前の生成error::人物の名前の生成Error;
-pub use 人物の識別子def::人物の識別子;
-pub use 人物の識別子の生成error::人物の識別子の生成Error;
-pub use 人物を置いた位置def::人物を置いた位置;
 pub use 人物の名簿と台本def::人物の名簿と台本;
 pub use 人物の名簿と台本のread_error::人物の名簿と台本のreadError;
 pub use 人物の名簿と台本の生成error::人物の名簿と台本の生成Error;
-pub use 人物の台本def::人物の台本;
+pub use 人物の識別子def::人物の識別子;
+pub use 人物の識別子の生成error::人物の識別子の生成Error;
+pub use 人物を置いた位置def::人物を置いた位置;
 pub use 台本def::台本;
 pub use 台本のread_error::台本のreadError;
 pub use 台本のカタログでの安定id::台本の安定IDの文字列;
 pub use 台本の台詞の行def::台本の台詞の行;
+pub use 台本の場面def::台本の場面;
 pub use 台本の生成error::台本の生成Error;
 pub use 台本の話者def::台本の話者;
-pub use 台本の場面def::台本の場面;
 pub use 番号付きの台本の場面def::番号付きの台本の場面;
 pub use 置いた人物def::置いた人物;
 pub use 置いた人物の名簿def::置いた人物の名簿;

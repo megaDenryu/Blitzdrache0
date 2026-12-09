@@ -31,7 +31,13 @@ impl 判定の結果 {
             人物list.push(結果);
             (人物list, 次の会話)
         });
-        Ok(Self { 章: 章.文字列().to_string(), 章の番号, 時間帯: 時間帯.文字列().to_string(), 時間帯の番号, 人物list })
+        Ok(Self {
+            章: 章.文字列().to_string(),
+            章の番号,
+            時間帯: 時間帯.文字列().to_string(),
+            時間帯の番号,
+            人物list,
+        })
     }
 
     pub(super) fn to_json(&self) -> Value {

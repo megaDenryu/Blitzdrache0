@@ -13,12 +13,12 @@ mod 人物の結果の出力;
 mod 会話の出力;
 #[path = "出力.rs"]
 mod 出力;
+#[path = "判定の結果.rs"]
+mod 判定の結果;
 #[path = "実行.rs"]
 mod 実行;
 #[path = "引数.rs"]
 mod 引数;
-#[path = "判定の結果.rs"]
-mod 判定の結果;
 #[path = "読み込み.rs"]
 mod 読み込み;
 

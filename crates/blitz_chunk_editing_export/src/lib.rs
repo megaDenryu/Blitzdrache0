@@ -31,10 +31,10 @@ mod 人物の変換error;
 mod 人物の変換元def;
 #[path = "人物の変換結果def.rs"]
 mod 人物の変換結果def;
-#[path = "台本の変換元def.rs"]
-mod 台本の変換元def;
 #[path = "区画割りからエンジンのチャンク一辺を作る.rs"]
 mod 区画割りからエンジンのチャンク一辺を作る;
+#[path = "台本の変換元def.rs"]
+mod 台本の変換元def;
 #[path = "変換したチャンクdef.rs"]
 mod 変換したチャンクdef;
 #[path = "実行時のチャンク内座標def.rs"]
