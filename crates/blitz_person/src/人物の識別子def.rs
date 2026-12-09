@@ -1,6 +1,6 @@
 //! 人物の識別子: 人物定義の識別子と同じ文字列で、実行時の名簿で人物を区別する唯一の鍵。
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
 use crate::人物の識別子の生成Error;
 
@@ -12,6 +12,7 @@ pub struct 人物の識別子 {
 
 impl M不変Data for 人物の識別子 {}
 impl MValueObject for 人物の識別子 {}
+impl MEntityIdentifier for 人物の識別子 {}
 
 impl 人物の識別子 {
     /// 空でない文字列から作る。空なら断る。
