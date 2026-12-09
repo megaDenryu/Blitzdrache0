@@ -5493,13 +5493,13 @@ crates/blitz_progress/src/進行の時点def.rs,b7b26fb1eda394347e28288030974f5f
 crates/blitz_progress/src/進行の時点の特定error.rs,2ee9c76b9d188322b3094927fce25e0a9afb2524,2026-12-09
 crates/blitz_progress/src/進行の条件def.rs,f904e28e11f16f4e00ae1a576cdee4db9485d66d,2026-12-09
 crates/blitz_progress_editing_core/src/lib.rs,f6ae75f8d223ddca34a3f95ba6127eab34b23340,2026-12-09
-crates/blitz_progress_editing_core/src/保存の形def.rs,ccdf13880864c0e0c3b74b7295f97c2ac2d6749f,2026-12-09
-crates/blitz_progress_editing_core/src/保存の形def/進行の定義素データdef.rs,195dbc8afc42a847dc7ea292a956b1122961f5be,2026-12-09
+crates/blitz_progress_editing_core/src/保存の形def.rs,3307fa40c88e8d78cda8b55c0743b0bfbc4749be,2026-12-10
+crates/blitz_progress_editing_core/src/保存の形def/進行の定義素データdef.rs,be7c1b09ee2b7737413b8382c1c70f224f965b41,2026-12-10
 crates/blitz_progress_editing_core/src/進行のフォルダーdef.rs,f76cb01986b03a53084baa0c726bafdda0476e97,2026-12-09
 crates/blitz_progress_editing_core/src/進行のフォルダーのパスの宣言.rs,52dca468860ed8d883ccdf2ceca9a2088d217287,2026-12-09
 crates/blitz_progress_editing_core/src/進行の定義のread_error.rs,447a7a64c6dc0e9c81fb1ccf7f4040edc412d96e,2026-12-09
 crates/blitz_progress_editing_core/src/進行の定義のファイルdef.rs,c8d93fb73b88d9643e5cf660f2ac3b4e719d088e,2026-12-09
-crates/blitz_progress_editing_core/src/進行の定義のファイルのread_error.rs,49a705a7b120509b9f1fc6b2a45d10b8a37ee489,2026-12-09
+crates/blitz_progress_editing_core/src/進行の定義のファイルのread_error.rs,519c2378f8bb9c049f5b0cc1b15b312c5ef67730,2026-12-10
 crates/blitz_progress_editing_core/src/進行の定義のファイルの状態def.rs,e31414ae5bb388c6058b78d59fceb0d5d84848c4,2026-12-09
 crates/blitz_render/src/atmosphere.rs,14a7e4b5ed7e0c3fcfd2dab8a7b3e7d8bb675be4,2026-12-08
 crates/blitz_render/src/atmosphere/bake.rs,c90bbab76d42a2117499eef067edd041550994df,2026-12-08

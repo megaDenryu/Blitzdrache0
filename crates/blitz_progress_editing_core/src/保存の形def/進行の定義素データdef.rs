@@ -1,4 +1,4 @@
-//! 進行の定義のファイルの保存の形の全体。鍵は日本語の名前で固定し、Rust の欄の名前を変えても形式が変わらないようにする。
+//! 進行の定義のファイルの保存の形の全体。キーは日本語の名前で固定し、Rust の欄の名前を変えても形式が変わらないようにする。
 
 use blitz_editor_core::{保存の内容, 読み書きする保存の形のバージョン};
 use blitz_form_version_json::JSONの書き方;
@@ -12,7 +12,7 @@ use crate::{進行の定義のファイル, 進行の定義のファイルのrea
 #[serde(deny_unknown_fields)]
 pub(super) struct 進行の定義素データ {
     #[serde(rename = "リリースバージョン", skip_serializing)]
-    _読み捨てるリリースバージョン: Option<IgnoredAny>, // 組の鍵。組は読む前に確認済みなので、ここでは読み捨てる。
+    _読み捨てるリリースバージョン: Option<IgnoredAny>, // 組のキー。組は読む前に確認済みなので、ここでは読み捨てる。
     #[serde(rename = "開発バージョン", skip_serializing)]
     _読み捨てる開発バージョン: Option<IgnoredAny>,
     #[serde(rename = "章", default)]
