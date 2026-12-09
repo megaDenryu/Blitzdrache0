@@ -21,7 +21,7 @@ impl 声のフォルダーのreadError {
         Self { 問題list }
     }
 
-    /// 見つかった問題のList。声のファイルのパスの昇順である。
+    /// 見つかった問題のList。パスの昇順である。
     pub fn 問題list(&self) -> &[声のフォルダーの問題] {
         &self.問題list
     }

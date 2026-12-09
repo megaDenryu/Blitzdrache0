@@ -5,7 +5,7 @@ use super::アセットID;
 
 const 声の素材の安定IDの接頭辞: &str = "voice_";
 
-/// 声の素材の識別子とは、声の素材を指す64ビットの値のことである。カタログの安定IDは、接頭辞 `voice_` に16桁の小文字の16進数の値を続けたものである。
+/// 声の素材の識別子とは、声の素材を指す64ビットの値のことである。カタログの安定IDは、接頭辞 `voice_` に16桁の小文字の16進数を続けたものである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct 声の素材の識別子 {
     値: u64,
