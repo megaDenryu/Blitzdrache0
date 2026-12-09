@@ -2,17 +2,37 @@
 //!
 //! 失敗を List で返す関数が、失敗なのに List が空という状態を作れないようにするために使う。先頭を必ず持つので、空の List は作れない。
 
-/// 空でないListとは、先頭の要素と、残りの要素の List の組のことである。要素は1件以上ある。先頭は `Box` で持つ。要素が大きくても、失敗の側に置く値が clippy の `result_large_err` の大きさを超えないようにするためである。
+use blitz_design::{MValueObject, M不変Data};
+
+/// 空でないListとは、先頭の要素と、残りの要素の List の組のことである。要素は1件以上ある。要素が不変な値のときだけ、この List も `M不変Data` と `MValueObject` を名乗る(要素が参照を持つ型のときは名乗らない)。先頭は `Box` で持つ。要素が大きくても、失敗の側に置く値が clippy の `result_large_err` の大きさを超えないようにするためである。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct 空でないList<要素> {
+pub struct 空でないList<要素> {
     先頭: Box<要素>,
     残り: Vec<要素>,
 }
 
+impl<要素: M不変Data> M不変Data for 空でないList<要素> {}
+impl<要素: MValueObject> MValueObject for 空でないList<要素> {}
+
 impl<要素> 空でないList<要素> {
+    /// 要素の参照を先頭から順に返す。1件以上ある。
+    pub fn iter要素(&self) -> impl Iterator<Item = &要素> {
+        std::iter::once(&*self.先頭).chain(self.残り.iter())
+    }
+
     // 要素1件だけの List を作る。
     pub(crate) fn from要素(先頭: 要素) -> Self {
         Self { 先頭: Box::new(先頭), 残り: Vec::new() }
+    }
+
+    // 要素を先頭から順に集めた List にする。要素が0件なら None を返す。
+    pub(crate) fn from要素の列(要素の列: impl IntoIterator<Item = 要素>) -> Option<Self> {
+        let mut 要素の列 = 要素の列.into_iter();
+        let 先頭 = 要素の列.next()?;
+        Some(Self {
+            先頭: Box::new(先頭),
+            残り: 要素の列.collect(),
+        })
     }
 
     // 後ろへ別の List をつなげる。
@@ -23,7 +43,7 @@ impl<要素> 空でないList<要素> {
     }
 
     // 各要素を変換した、同じ順・同じ件数の List にする。
-    pub(crate) fn into変換したlist<新しい要素>(self, 変換: impl FnMut(要素) -> 新しい要素) -> 空でないList<新しい要素> {
+    pub(crate) fn into変換後のlist<新しい要素>(self, 変換: impl FnMut(要素) -> 新しい要素) -> 空でないList<新しい要素> {
         let mut 変換 = 変換;
         空でないList {
             先頭: Box::new(変換(*self.先頭)),
