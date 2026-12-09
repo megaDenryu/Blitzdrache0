@@ -15,7 +15,7 @@ impl<'内容> 内容の読み手<'内容> {
 
     // 件数を読み、1件あたりの最小バイト数をかけた量が残りを超えるなら、確保の前に断る。
     pub(crate) fn try_read件数(&mut self, 一件の最小バイト数: usize) -> Result<usize, バイト列の読み書きError> {
-        let 宣言件数 = usize::try_from(self.try_readu32()?).map_err(|_| バイト列の読み書きError::長さ表現不能)?;
+        let 宣言件数 = usize::try_from(self.try_read_u32()?).map_err(|_| バイト列の読み書きError::長さ表現不能)?;
         let 必要なバイト数 = 宣言件数.checked_mul(一件の最小バイト数).ok_or(バイト列の読み書きError::長さ表現不能)?;
         if 必要なバイト数 > self.残り.len() {
             return Err(バイト列の読み書きError::件数過大 {
@@ -32,19 +32,19 @@ impl<'内容> 内容の読み手<'内容> {
         std::str::from_utf8(文字列のバイト列).map_err(|_| バイト列の読み書きError::不正な文字列)
     }
 
-    pub(crate) fn try_readi32(&mut self) -> Result<i32, バイト列の読み書きError> {
+    pub(crate) fn try_read_i32(&mut self) -> Result<i32, バイト列の読み書きError> {
         Ok(i32::from_le_bytes(self.try_read4バイト()?))
     }
 
-    pub(crate) fn try_readf32(&mut self) -> Result<f32, バイト列の読み書きError> {
+    pub(crate) fn try_read_f32(&mut self) -> Result<f32, バイト列の読み書きError> {
         Ok(f32::from_le_bytes(self.try_read4バイト()?))
     }
 
-    pub(crate) fn try_readu32(&mut self) -> Result<u32, バイト列の読み書きError> {
+    pub(crate) fn try_read_u32(&mut self) -> Result<u32, バイト列の読み書きError> {
         Ok(u32::from_le_bytes(self.try_read4バイト()?))
     }
 
-    pub(crate) fn try_readu64(&mut self) -> Result<u64, バイト列の読み書きError> {
+    pub(crate) fn try_read_u64(&mut self) -> Result<u64, バイト列の読み書きError> {
         let (先頭, 残り) = self.残り.split_first_chunk::<8>().ok_or(バイト列の読み書きError::内容終端)?;
         self.残り = 残り;
         Ok(u64::from_le_bytes(*先頭))

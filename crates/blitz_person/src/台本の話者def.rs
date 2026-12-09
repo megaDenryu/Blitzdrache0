@@ -12,7 +12,7 @@ impl M不変Data for 台本の話者 {}
 impl MValueObject for 台本の話者 {}
 
 impl 台本の話者 {
-    /// 表示名から作る。人物定義の読み込みが空でないことを確認済みの値を渡す。
+    /// 表示名から作る。人物定義を読み込むときに空でないと確認済みの値を渡す。
     pub fn new(文字列: String) -> Self {
         Self { 文字列 }
     }

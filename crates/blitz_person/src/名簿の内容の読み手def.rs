@@ -25,7 +25,7 @@ impl<'内容> 名簿の内容の読み手<'内容> {
             self.読み手.check末尾まで読んだこと()?;
             return Ok(置いた人物の名簿::人物のいない名簿());
         }
-        let 一辺 = チャンク一辺::try_new(self.読み手.try_readf32()?)?;
+        let 一辺 = チャンク一辺::try_new(self.読み手.try_read_f32()?)?;
         let mut 人物list = Vec::with_capacity(人物の件数);
         for _ in 0..人物の件数 {
             人物list.push(self.try_read人物()?);
@@ -38,12 +38,12 @@ impl<'内容> 名簿の内容の読み手<'内容> {
     fn try_read人物(&mut self) -> Result<置いた人物, 置いた人物の名簿のreadError> {
         let 識別子 = 人物の識別子::try_new(self.読み手.try_read文字列()?.to_owned())?;
         let 名前 = 人物の名前::try_new(self.読み手.try_read文字列()?.to_owned())?;
-        let チャンク = チャンク座標::new(self.読み手.try_readi32()?, self.読み手.try_readi32()?);
+        let チャンク = チャンク座標::new(self.読み手.try_read_i32()?, self.読み手.try_read_i32()?);
         let チャンクの中の位置 = チャンクの北西の角から測った単精度の位置::try_from東と南へ測った長さ(self.try_read長さ()?, self.try_read長さ()?)?;
         Ok(置いた人物::new(識別子, 名前, 人物を置いた位置::new(チャンク, チャンクの中の位置)))
     }
 
     fn try_read長さ(&mut self) -> Result<メートル, 置いた人物の名簿のreadError> {
-        Ok(メートル::try_new(self.読み手.try_readf32()?)?)
+        Ok(メートル::try_new(self.読み手.try_read_f32()?)?)
     }
 }

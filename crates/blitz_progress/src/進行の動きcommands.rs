@@ -5,7 +5,7 @@ use blitz_design::{MCommandTuple, MStateMachineCommandInput, M不変Data};
 use crate::{時間帯の動きCommand, 章の動きCommand};
 
 /// 進行の動きCommandsとは、同じ刻みに届いた、章の動きの命令と時間帯の動きの命令の組のことである。
-/// 章と時間帯は独立に動かせるので、2つの選択を1つの列挙へ掛け合わせず、組のまま持つ。
+/// 章と時間帯は独立に動かせるので、2つの選択を1つの列挙へまとめず、組のまま持つ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 進行の動きCommands {
     章の動き: 章の動きCommand,

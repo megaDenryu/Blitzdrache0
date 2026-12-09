@@ -15,25 +15,25 @@ impl 内容の書き手 {
 
     // 件数と文字列のバイト長は4バイトで書く。u32に収まらなければ断る。
     pub(crate) fn try_write件数(&mut self, 件数: usize) -> Result<(), バイト列の読み書きError> {
-        self.try_writeu32(件数)
+        self.try_write_u32(件数)
     }
 
     // 4バイトの符号なし整数を書く。章や時間帯の番号のように、件数でない値にも使う。
-    pub(crate) fn try_writeu32(&mut self, 値: usize) -> Result<(), バイト列の読み書きError> {
+    pub(crate) fn try_write_u32(&mut self, 値: usize) -> Result<(), バイト列の読み書きError> {
         let 値 = u32::try_from(値).map_err(|_| バイト列の読み書きError::件数表現不能)?;
         self.バイト列.extend_from_slice(&値.to_le_bytes());
         Ok(())
     }
 
-    pub(crate) fn writeu64(&mut self, 値: u64) {
+    pub(crate) fn write_u64(&mut self, 値: u64) {
         self.バイト列.extend_from_slice(&値.to_le_bytes());
     }
 
-    pub(crate) fn writei32(&mut self, 値: i32) {
+    pub(crate) fn write_i32(&mut self, 値: i32) {
         self.バイト列.extend_from_slice(&値.to_le_bytes());
     }
 
-    pub(crate) fn writef32(&mut self, 値: f32) {
+    pub(crate) fn write_f32(&mut self, 値: f32) {
         self.バイト列.extend_from_slice(&値.to_le_bytes());
     }
 

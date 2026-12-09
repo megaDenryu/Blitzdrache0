@@ -1,4 +1,4 @@
-//! 台本の内容(共通ヘッダーの後ろ)の並べ方を、境界の外へ進まずに読む位置。どんなバイト列でも panic しない。値の読み方の土台は内容の読み手が持つ。
+//! 台本の内容(共通ヘッダーの後ろ)を、境界の外へ進まずに読む位置。どんなバイト列でも panic しない。値の読み方の土台は内容の読み手が持つ。
 //! 参照: `_doc/設計/アセット実行時形式.md`「台本の内容の版1」
 
 use blitz_engine::バイト列の読み書きError;
@@ -78,7 +78,7 @@ impl<'内容> 台本の内容の読み手<'内容> {
 
     // 0は章の番号が無いことを、1以上は位置に1を足した値を表す。
     fn try_read章の番号(&mut self) -> Result<Option<章の番号>, 台本のreadError> {
-        let 値 = self.読み手.try_readu32()?;
+        let 値 = self.読み手.try_read_u32()?;
         let Some(位置の値) = 値.checked_sub(1) else {
             return Ok(None);
         };
@@ -100,7 +100,7 @@ impl<'内容> 台本の内容の読み手<'内容> {
     }
 
     fn try_read時間帯の番号(&mut self) -> Result<時間帯の番号, 台本のreadError> {
-        let 位置 = usize::try_from(self.読み手.try_readu32()?).map_err(|_| バイト列の読み書きError::長さ表現不能)?;
+        let 位置 = usize::try_from(self.読み手.try_read_u32()?).map_err(|_| バイト列の読み書きError::長さ表現不能)?;
         Ok(時間帯の番号::from位置(位置))
     }
 
@@ -115,7 +115,7 @@ impl<'内容> 台本の内容の読み手<'内容> {
         let 行の件数 = self.読み手.try_read件数(台本の内容の書き手::台詞の行1つの最小バイト数)?;
         let mut 行list = Vec::with_capacity(行の件数);
         for _ in 0..行の件数 {
-            let 識別子 = 台詞の識別子::from導いた値(self.読み手.try_readu64()?);
+            let 識別子 = 台詞の識別子::from導いた値(self.読み手.try_read_u64()?);
             let 話者 = self.読み手.try_read文字列()?.to_owned();
             let 文 = self.読み手.try_read文字列()?.to_owned();
             行list.push(台本の台詞の行::new(識別子, 台本の話者::new(話者), 文));

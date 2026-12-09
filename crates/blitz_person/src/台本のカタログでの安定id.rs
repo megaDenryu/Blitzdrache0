@@ -9,7 +9,7 @@ use crate::{台本, 台本のreadError};
 pub const 台本の安定IDの文字列: &str = "world_script";
 
 impl 台本 {
-    /// カタログが安定ID `world_script` に載せた生成物を読む。カタログに載っていなければ無しを返す。
+    /// カタログに安定ID `world_script` で載っている生成物を読む。カタログに載っていなければ無しを返す。
     /// 載っていてファイルを読めないか壊れていれば、型付きの失敗を返す。載っていないことを失敗にするかは、名簿と一緒に読む `人物の名簿と台本` が決める。
     pub(crate) fn try_カタログから読む(カタログ: &カタログ) -> Result<Option<Self>, 台本のreadError> {
         let id = アセットID::try_new(台本の安定IDの文字列)?;
