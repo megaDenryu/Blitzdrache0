@@ -184,7 +184,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
     ("blitz_editor_draw_bundle", &["blitz_engine", "blitz_render", "blitz_scene_conversion", "thiserror"]),
     ("blitz_art_nouveau_ornament", &["blitz_design", "thiserror"]),                                                        // ミュシャ風の装飾の核。egui もエディターの層もゲームも知らない
     ("blitz_art_nouveau_ornament_egui", &["blitz_art_nouveau_ornament", "blitz_design", "egui"]),                          // ミュシャ風の装飾を egui の図形へ変える。sengen_egui もエディターの層もゲームも知らない
-    ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
+    ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_person", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。実行時の人物の名簿(blitz_person)を読んでゲームへ渡す。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
     ("blitz_component_behavior", &["blitz_design"]),                                                                       // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存は設計解釈マーカーだけ
     ("blitz_game_catalog", &["blitz_design", "blitz_file", "serde", "serde_json"]),                                        // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
     ("blitz_person", &["blitz_design", "blitz_engine", "blitz_file", "blitz_math", "thiserror"]),                          // 実行時の人物の名簿。配布するゲームに入る。エディターの核も serde も知らない
@@ -199,6 +199,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
             "blitz_game_catalog",
             "blitz_game_derive",
             "blitz_math",
+            "blitz_person",
             "blitz_render",
             "blitz_world_execution",
         ],
@@ -218,6 +219,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
             "blitz_game_catalog",
             "blitz_game_derive",
             "blitz_math",
+            "blitz_person",
             "blitz_render",
             "blitz_running_world",
             "blitz_scene_conversion",
