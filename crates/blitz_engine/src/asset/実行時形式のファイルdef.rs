@@ -11,8 +11,8 @@
 mod 公開完了印の内訳def;
 #[path = "実行時形式のファイルdef/公開完了印の比較結果def.rs"]
 mod 公開完了印の比較結果def;
-#[path = "実行時形式のファイルdef/読めた内訳def.rs"]
-mod 読めた内訳def;
+#[path = "実行時形式のファイルdef/分かった内訳def.rs"]
+mod 分かった内訳def;
 #[path = "実行時形式のファイルdef/同じ形式で書かれた2つの内訳def.rs"]
 mod 同じ形式で書かれた2つの内訳def;
 #[path = "実行時形式のファイルdef/実行時アセットの公開完了印def.rs"]

@@ -16,13 +16,13 @@ use super::super::アセットID;
 use super::実行時アセットの公開完了印;
 
 #[derive(Debug)]
-pub(super) struct 読めた内訳 {
+pub(super) struct 分かった内訳 {
     世界に1つ置くアセット以外の部分: String,                            // 世界に1つ置くアセットの行を除いた台帳の本文
     世界に1つ置くアセットの内容ハッシュ: BTreeMap<アセットID, String>, // 台帳の文字列のまま持つ。解析した値で比べない
     台帳の要約: 台帳のバイト列の要約,                                  // 分けた台帳のバイト列全体の要約
 }
 
-impl 読めた内訳 {
+impl 分かった内訳 {
     /// UTF-8 でないか、世界に1つ置くアセットの行が形を成さなければ値なしを返す。
     pub(super) fn from台帳のバイト列(バイト列: &[u8]) -> Option<Self> {
         let 本文 = std::str::from_utf8(バイト列).ok()?;
