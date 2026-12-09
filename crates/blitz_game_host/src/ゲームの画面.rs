@@ -12,17 +12,17 @@ mod 板の行;
 #[path = "ゲームの画面/見た目の値.rs"]
 mod 見た目の値;
 
-use 会話の板::{calc会話の板の内側の幅, is会話の板, render会話の板};
+use 会話の板::{calc会話の板の内側の幅, 会話の板か, render会話の板};
 use 板の行::render板の行;
-use 見た目の値::{板の背景の色, 板の内側の余白, 板の端からの距離, 板の角の丸み};
+use 見た目の値::{板の背景の色, 板の内側の余白, 描画範囲の端からの距離, 板の角の丸み};
 
 /// 宣言された板を、`範囲`の中へ描く。範囲の外には描かない。
 pub fn renderゲームの画面(ctx: &egui::Context, 範囲: egui::Rect, 表示内容: &ゲーム画面の表示内容) {
     for 板 in 表示内容.板一覧() {
         let (基準, ずらし量) = match 板.配置() {
             ゲーム画面の板の配置::中央 => (egui::Align2::CENTER_CENTER, egui::vec2(0.0, 0.0)),
-            ゲーム画面の板の配置::左上 => (egui::Align2::LEFT_TOP, egui::vec2(板の端からの距離, 板の端からの距離)),
-            ゲーム画面の板の配置::下 => (egui::Align2::CENTER_BOTTOM, egui::vec2(0.0, -板の端からの距離)),
+            ゲーム画面の板の配置::左上 => (egui::Align2::LEFT_TOP, egui::vec2(描画範囲の端からの距離, 描画範囲の端からの距離)),
+            ゲーム画面の板の配置::下 => (egui::Align2::CENTER_BOTTOM, egui::vec2(0.0, -描画範囲の端からの距離)),
         };
         // 置き位置の基準と範囲の外の切り取りは、egui が `constrain_to` の範囲で決める。範囲が画面全体なら、constrain_to を呼ばない既定と同じ絵になる。
         // 板は入力を受けない。エディターのゲームビューの上で、板の下のドラッグとクリックがゲームビューへ届くようにするためである。
@@ -34,7 +34,7 @@ pub fn renderゲームの画面(ctx: &egui::Context, 範囲: egui::Rect, 表示�
 }
 
 fn render板の中身(ui: &mut egui::Ui, 範囲: egui::Rect, 板: &ゲーム画面の板) {
-    if is会話の板(板) {
+    if 会話の板か(板) {
         render会話の板(ui, 板, calc会話の板の内側の幅(範囲));
         return;
     }

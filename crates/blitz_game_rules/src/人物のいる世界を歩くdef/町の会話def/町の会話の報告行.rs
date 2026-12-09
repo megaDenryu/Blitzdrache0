@@ -13,7 +13,7 @@ const 時点が無いときの値: &str = "なし";
 impl 町の会話 {
     /// 報告行「進行」。値は今の時点の文字であり、時点が無ければ「なし」である。
     pub fn to進行の報告行(&self) -> ゲームの報告行 {
-        let 値 = self.to今の時点の文字().unwrap_or_else(|| 時点が無いときの値.to_owned());
+        let 値 = self.to今の時点の表記().unwrap_or_else(|| 時点が無いときの値.to_owned());
         ゲームの報告行::from見出し(進行の見出し.to_owned()).with値(値)
     }
 

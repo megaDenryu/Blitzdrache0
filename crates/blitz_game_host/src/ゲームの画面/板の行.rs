@@ -37,8 +37,8 @@ pub(super) fn render行(ui: &mut egui::Ui, 行: &ゲーム画面の行) {
 }
 
 // 台詞の話者の描き方は1か所に置く。会話の板は、話者の行の高さを空けるために行の値を作らず、この関数を直接呼ぶ。
-pub(super) fn render台詞の話者(ui: &mut egui::Ui, 文: &str) {
-    ui.label(egui::RichText::new(文).size(台詞の話者の文字の大きさ).color(台詞の話者の色).strong());
+pub(super) fn render台詞の話者(ui: &mut egui::Ui, 話者: &str) {
+    ui.label(egui::RichText::new(話者).size(台詞の話者の文字の大きさ).color(台詞の話者の色).strong());
 }
 
 // 台詞の送りの描き方は1か所に置く。会話の板は、右下へ寄せる配置だけを自分で持ち、文字の見た目はこの関数に任せる。

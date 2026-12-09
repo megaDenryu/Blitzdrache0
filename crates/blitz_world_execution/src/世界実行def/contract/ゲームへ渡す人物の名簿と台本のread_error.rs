@@ -6,7 +6,7 @@ use blitz_person::人物の名簿と台本のreadError;
 
 /// 人物の名簿のreadErrorとは、カタログが載せた置いた人物の名簿と台本の組を読めなかった失敗のことである。
 #[derive(Debug, thiserror::Error)]
-pub enum 人物の名簿のreadError {
+pub enum ゲームへ渡す人物の名簿と台本のreadError {
     /// カタログが載せた名簿か台本のファイルを読めないか、中身が壊れているか、2つが同じベイクの組でなかった。
     #[error("カタログから置いた人物の名簿と台本を読めない")]
     カタログから読めない(#[source] 人物の名簿と台本のreadError),
