@@ -1,0 +1,13 @@
+[package]
+name = "blitz_progress"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 進行の定義(章と時間帯の名前の一覧)の型と、名前から番号を特定する規則と、番号で書いた進行の条件の判定。本番のゲームとエディターの両方が使うため、設計解釈マーカーの blitz_design と thiserror だけを知る。serde・エディターの核・エンジン・会話は知らない。
+# 参照: _doc/設計/進行の定義の実装の設計.md の判断1・2
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+thiserror = { workspace = true }
