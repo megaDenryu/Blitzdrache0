@@ -6,12 +6,12 @@ use blitz_math::メートル;
 
 use crate::置いた人物;
 
-/// 名簿の内容の書込先とは、名簿の内容のバイト列を先頭から書き足していく入れ物のことである。
-pub(crate) struct 名簿の内容の書込先 {
+/// 名簿の内容の書き手とは、名簿の内容のバイト列を先頭から書き足していく入れ物のことである。
+pub(crate) struct 名簿の内容の書き手 {
     バイト列: Vec<u8>,
 }
 
-impl 名簿の内容の書込先 {
+impl 名簿の内容の書き手 {
     pub(crate) fn new() -> Self {
         Self { バイト列: Vec::new() }
     }
@@ -52,7 +52,7 @@ impl 名簿の内容の書込先 {
         self.バイト列.extend_from_slice(&値.to_le_bytes());
     }
 
-    pub(crate) fn 完了する(self) -> Vec<u8> {
+    pub(crate) fn intoバイト列(self) -> Vec<u8> {
         self.バイト列
     }
 }

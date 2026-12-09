@@ -23,10 +23,10 @@ mod 人物の識別子def;
 mod 人物の識別子の生成error;
 #[path = "人物を置いた位置def.rs"]
 mod 人物を置いた位置def;
-#[path = "名簿の内容の書込先def.rs"]
-mod 名簿の内容の書込先def;
-#[path = "名簿の内容の読取位置def.rs"]
-mod 名簿の内容の読取位置def;
+#[path = "名簿の内容の書き手def.rs"]
+mod 名簿の内容の書き手def;
+#[path = "名簿の内容の読み手def.rs"]
+mod 名簿の内容の読み手def;
 #[path = "置いた人物def.rs"]
 mod 置いた人物def;
 #[path = "置いた人物の名簿def.rs"]
