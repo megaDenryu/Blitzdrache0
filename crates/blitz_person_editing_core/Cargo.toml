@@ -6,9 +6,10 @@ version.workspace = true
 [lints]
 workspace = true
 
-# 人物定義の道具のコア(層5のうち画面を持たない側)。人物定義の形と保存の形・暫定の配置ファイル・人物のフォルダーの読み込みを持つ。チャンク編集のコア(チャンク座標と位置)と層3のコアと、保存の形のバージョンの JSON のクレートと、パスの基盤と、設計解釈マーカーと数学の単位と、進行の定義の型(blitz_progress)と進行の定義のファイルの読み込み(blitz_progress_editing_core)と会話の場面の判定と台詞の識別子(blitz_rpg_conversation)と、保存の形の serde と serde_json と、thiserror だけを知る。エンジンも描画もゲームも実行時の形も知らない。
+# 人物定義の道具のコア(層5のうち画面を持たない側)。人物定義の形と保存の形・暫定の配置ファイル・人物のフォルダーの読み込みを持つ。チャンク編集のコア(チャンク座標と位置)と層3のコアと、保存の形のバージョンの JSON のクレートと、パスの基盤と、設計解釈マーカーと数学の単位と、進行の定義の型(blitz_progress)と進行の定義のファイルの読み込み(blitz_progress_editing_core)と会話の場面の判定と台詞の識別子(blitz_rpg_conversation)と、音の波形と WAV の読み方(blitz_audio)と、保存の形の serde と serde_json と、thiserror だけを知る。エンジンも描画もゲームも実行時の形も知らない。
 # 参照: _doc/設計/人物定義の形式とベイクの実装の設計.md の「持ち主と依存の向き」
 [dependencies]
+blitz_audio = { path = "../blitz_audio" }
 blitz_chunk_editing_core = { path = "../blitz_chunk_editing_core" }
 blitz_design = { path = "../blitz_design" }
 blitz_editor_core = { path = "../blitz_editor_core" }
