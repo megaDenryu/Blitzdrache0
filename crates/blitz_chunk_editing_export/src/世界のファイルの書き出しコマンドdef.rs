@@ -10,7 +10,6 @@ use std::time::Instant;
 use blitz_asset_compiler::{ソースルート, チャンク目録ソース, 世界のソースのパス, 地表材質の層割当, 実行時アセットのコンパイル, 実行時形式の出力ルート, 焼く世界の指定};
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_engine::実行時アセットのパス;
-use blitz_person::置いた人物の名簿;
 use blitz_person_editing_core::読んだ人物のフォルダー;
 
 use crate::into異常停止のメッセージ::into異常停止のメッセージ;
@@ -77,7 +76,7 @@ impl 世界のファイルの書き出しCommand {
         let 書くのにかかった時間 = 書く開始.elapsed();
 
         let 焼く開始 = Instant::now();
-        self.try_ベイクする(変換結果.名簿())?;
+        self.try_ベイクする(&変換結果)?;
         let 所要時間 = 書き出しの所要時間観測結果::from変換にかかった時間とソースを書くのにかかった時間と焼くのにかかった時間(変換にかかった時間, 書くのにかかった時間, 焼く開始.elapsed());
         Ok(書き出した世界::from実行時アセット出力先と所要時間と読み飛ばした区切り(
             self.出力先.clone(),
@@ -104,14 +103,15 @@ impl 世界のファイルの書き出しCommand {
             })
     }
 
-    fn try_ベイクする(&self, 名簿: &置いた人物の名簿) -> Result<(), 世界のファイルの書き出しError> {
+    fn try_ベイクする(&self, 変換結果: &人物の変換結果) -> Result<(), 世界のファイルの書き出しError> {
         let 指定 = 焼く世界の指定::from材料のソースルートとチャンクのソースと出力ルートと層割当(
             self.材料のソースルート.clone(),
             self.チャンクのソースのパス.clone(),
             self.出力先.このディレクトリ().clone(),
             self.層割当.clone(),
         )
-        .with置いた人物の名簿(名簿.clone());
+        .with置いた人物の名簿(変換結果.名簿().clone())
+        .with台本(変換結果.台本().clone());
         実行時アセットのコンパイル::try_fromベイクする世界の指定(指定)
             .and_then(実行時アセットのコンパイル::try_世界を焼く)
             .map_err(世界のファイルの書き出しError::焼けなかった)
