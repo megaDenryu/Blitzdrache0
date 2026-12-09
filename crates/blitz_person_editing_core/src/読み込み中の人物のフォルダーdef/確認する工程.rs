@@ -16,6 +16,8 @@ impl 読み込み中の人物のフォルダー {
         let 配置の問題 = self.find配置の問題(self.問題list.is_empty());
         self.問題list.extend(識別子の重なり);
         self.問題list.extend(配置の問題);
+        let (場面の条件の問題, 解いた条件listのlist) = self.solve場面の条件();
+        self.問題list.extend(場面の条件の問題);
         if !self.問題list.is_empty() {
             return Err(人物のフォルダーのreadError::new(self.問題list));
         }
@@ -29,7 +31,13 @@ impl 読み込み中の人物のフォルダー {
         let mut 配置list = self.配置ファイル.map(|配置ファイル| 配置ファイル.配置list().to_vec()).unwrap_or_default();
         配置list.sort_by(|左, 右| 左.識別子().cmp(右.識別子()));
         let 人物定義list = self.人物のファイルlist.into_iter().map(|ファイル| ファイル.読んだ人物定義().定義().clone()).collect();
-        Ok(読んだ人物のフォルダー::from確認済みの組(人物定義list, 配置list, 読み飛ばした区切りlist))
+        Ok(読んだ人物のフォルダー::from確認済みの組(
+            人物定義list,
+            配置list,
+            読み飛ばした区切りlist,
+            self.進行の定義.unwrap_or_default(),
+            解いた条件listのlist,
+        ))
     }
 
     // 同じ識別子を持つファイルが2つ以上あれば、識別子ごとに1件の問題にする。人物のファイルは識別子の昇順に並べ終えている。
