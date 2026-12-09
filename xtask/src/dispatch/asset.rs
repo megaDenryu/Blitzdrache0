@@ -9,7 +9,9 @@ pub(super) fn アセットコマンドを割り当てる(名前: &str, 引数一
     match 名前 {
         "compile-assets" => Some(アセットのコンパイル::実行時アセットを生成する(引数一覧)),
         "bake-project" => Some(プロジェクトのベイク::プロジェクトをベイクする(引数一覧)),
-        "check-people" | "judge-scenes" | "list-dialogue" => Some(人物と会話のコマンド::人物と会話のコマンドを実行する(名前, 引数一覧)),
+        "check-people" => Some(人物と会話のコマンド::人物と会話のコマンドを実行する("check-people", 引数一覧)),
+        "judge-scenes" => Some(人物と会話のコマンド::人物と会話のコマンドを実行する("judge-scenes", 引数一覧)),
+        "list-dialogue" => Some(人物と会話のコマンド::人物と会話のコマンドを実行する("list-dialogue", 引数一覧)),
         "watch-assets" => Some(アセットの監視::アセットを監視して再生成する(引数一覧)),
         "gen-source-assets" => Some(ソースアセットの生成::検証用ソースアセットを生成する()),
         "supply-source-assets" => Some(ソースアセットの生成::生成物のソースアセットを揃える()),

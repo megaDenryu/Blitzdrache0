@@ -19,12 +19,12 @@ pub(super) fn try_読む(プロジェクト: &絶対ディレクトリパス) ->
 pub(super) fn 読めなかった結果を出して終わる(コマンド名: &str, 出力: 出力の形, 追加欄: Map<String, Value>, エラー: &人物のフォルダーのreadError) -> ExitCode {
     match 出力 {
         出力の形::Json => {
-            let mut 欄Map = Map::new();
-            欄Map.insert("コマンド".to_string(), json!(コマンド名));
-            欄Map.insert("成功".to_string(), json!(false));
-            欄Map.extend(追加欄);
-            欄Map.insert("問題".to_string(), Value::from(エラー.問題list().iter().map(問題をjsonにする).collect::<Vec<_>>()));
-            print結果のjson(&Value::Object(欄Map));
+            let mut 欄の表 = Map::new();
+            欄の表.insert("コマンド".to_string(), json!(コマンド名));
+            欄の表.insert("成功".to_string(), json!(false));
+            欄の表.extend(追加欄);
+            欄の表.insert("問題".to_string(), Value::from(エラー.問題list().iter().map(問題をjsonにする).collect::<Vec<_>>()));
+            print結果のjson(&Value::Object(欄の表));
         }
         出力の形::人が読む => {
             println!("{出力の接頭辞} {コマンド名} が失敗した: 人物のフォルダーを読めない({}件の問題)", エラー.問題list().len());

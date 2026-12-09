@@ -36,7 +36,7 @@ pub(super) enum コマンド {
 }
 
 struct 引数の値 {
-    値Map: BTreeMap<String, String>,
+    値の表: BTreeMap<String, String>,
     出力: 出力の形,
 }
 
@@ -53,8 +53,8 @@ pub(super) fn try_parse引数list(引数list: &[String]) -> Result<コマンド,
     match 名前.as_str() {
         "check-people" => Ok(コマンド::検査(共通)),
         "judge-scenes" => {
-            let 章 = 章の名前::try_new(take必須(&mut 値.値Map, "--chapter")?).map_err(|エラー| format!("--chapter: {エラー}"))?;
-            let 時間帯 = 時間帯の名前::try_new(take必須(&mut 値.値Map, "--time")?).map_err(|エラー| format!("--time: {エラー}"))?;
+            let 章 = 章の名前::try_new(take必須(&mut 値.値の表, "--chapter")?).map_err(|エラー| format!("--chapter: {エラー}"))?;
+            let 時間帯 = 時間帯の名前::try_new(take必須(&mut 値.値の表, "--time")?).map_err(|エラー| format!("--time: {エラー}"))?;
             Ok(コマンド::判定 { 共通, 章, 時間帯 })
         }
         _ => Ok(コマンド::台詞の一覧(共通)),
@@ -62,7 +62,7 @@ pub(super) fn try_parse引数list(引数list: &[String]) -> Result<コマンド,
 }
 
 fn try_parse引数の値(引数list: &[String], 受け付ける名前: &[&str]) -> Result<引数の値, String> {
-    let (mut 値Map, mut 出力) = (BTreeMap::new(), 出力の形::人が読む);
+    let (mut 値の表, mut 出力) = (BTreeMap::new(), 出力の形::人が読む);
     let mut 残りの引数 = 引数list.iter();
     while let Some(引数名) = 残りの引数.next() {
         if 引数名 == "--json" {
@@ -73,19 +73,19 @@ fn try_parse引数の値(引数list: &[String], 受け付ける名前: &[&str]) 
             return Err(format!("不明な引数: {引数名}"));
         }
         let 値 = 残りの引数.next().ok_or_else(|| format!("{引数名} の後に値が指定されていない"))?;
-        if 値Map.insert(引数名.clone(), 値.clone()).is_some() {
+        if 値の表.insert(引数名.clone(), 値.clone()).is_some() {
             return Err(format!("{引数名} が重複して指定されている"));
         }
     }
-    Ok(引数の値 { 値Map, 出力 })
+    Ok(引数の値 { 値の表, 出力 })
 }
 
 fn try_take共通の指定(値: &mut 引数の値) -> Result<共通の指定, String> {
-    let プロジェクト = 絶対ディレクトリパス::try_from起動引数(take必須(&mut 値.値Map, "--project")?).map_err(|エラー| format!("--project: {エラー}"))?;
-    let 人物 = 値.値Map.remove("--person").map(|文字列| 人物の識別子::try_new(文字列).map_err(|エラー| format!("--person: {エラー}"))).transpose()?;
+    let プロジェクト = 絶対ディレクトリパス::try_from起動引数(take必須(&mut 値.値の表, "--project")?).map_err(|エラー| format!("--project: {エラー}"))?;
+    let 人物 = 値.値の表.remove("--person").map(|文字列| 人物の識別子::try_new(文字列).map_err(|エラー| format!("--person: {エラー}"))).transpose()?;
     Ok(共通の指定 { プロジェクト, 出力: 値.出力, 人物 })
 }
 
-fn take必須(値Map: &mut BTreeMap<String, String>, 引数名: &str) -> Result<String, String> {
-    値Map.remove(引数名).ok_or_else(|| format!("{引数名} が指定されていない"))
+fn take必須(値の表: &mut BTreeMap<String, String>, 引数名: &str) -> Result<String, String> {
+    値の表.remove(引数名).ok_or_else(|| format!("{引数名} が指定されていない"))
 }

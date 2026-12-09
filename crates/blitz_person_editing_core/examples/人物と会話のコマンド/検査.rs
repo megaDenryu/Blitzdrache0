@@ -29,10 +29,10 @@ pub(super) fn 人物のフォルダーを検査する(指定: &共通の指定) 
 }
 
 fn 進行の定義のファイルの欄を作る(進行: &進行のフォルダー) -> Map<String, Value> {
-    let mut 欄Map = Map::new();
-    欄Map.insert("進行の定義のファイル".to_string(), json!(進行.ファイル().to_string()));
-    欄Map.insert("進行の定義のファイルがある".to_string(), json!(進行.ファイル().在るか()));
-    欄Map
+    let mut 欄の表 = Map::new();
+    欄の表.insert("進行の定義のファイル".to_string(), json!(進行.ファイル().to_string()));
+    欄の表.insert("進行の定義のファイルがある".to_string(), json!(進行.ファイル().在るか()));
+    欄の表
 }
 
 fn 成功のjson(進行の定義のファイルの欄: Map<String, Value>, フォルダー: &読んだ人物のフォルダー) -> Value {
@@ -42,16 +42,16 @@ fn 成功のjson(進行の定義のファイルの欄: Map<String, Value>, フ�
         .iter()
         .map(|読み飛ばし| json!({ "ファイル": 読み飛ばし.ファイル().to_string(), "区切りの名前": 読み飛ばし.区切りの名前list() }))
         .collect();
-    let mut 欄Map = Map::new();
-    欄Map.insert("コマンド".to_string(), json!(コマンド名));
-    欄Map.insert("成功".to_string(), json!(true));
-    欄Map.extend(進行の定義のファイルの欄);
-    欄Map.insert("章の数".to_string(), json!(定義.章list().len()));
-    欄Map.insert("時間帯の数".to_string(), json!(定義.時間帯list().len()));
-    欄Map.insert("人物の数".to_string(), json!(フォルダー.人物定義list().len()));
-    欄Map.insert("読み飛ばした区切り".to_string(), Value::from(読み飛ばした区切りlist));
-    欄Map.insert("問題".to_string(), json!([]));
-    Value::Object(欄Map)
+    let mut 欄の表 = Map::new();
+    欄の表.insert("コマンド".to_string(), json!(コマンド名));
+    欄の表.insert("成功".to_string(), json!(true));
+    欄の表.extend(進行の定義のファイルの欄);
+    欄の表.insert("章の数".to_string(), json!(定義.章list().len()));
+    欄の表.insert("時間帯の数".to_string(), json!(定義.時間帯list().len()));
+    欄の表.insert("人物の数".to_string(), json!(フォルダー.人物定義list().len()));
+    欄の表.insert("読み飛ばした区切り".to_string(), Value::from(読み飛ばした区切りlist));
+    欄の表.insert("問題".to_string(), json!([]));
+    Value::Object(欄の表)
 }
 
 fn print成功(進行: &進行のフォルダー, フォルダー: &読んだ人物のフォルダー) {
