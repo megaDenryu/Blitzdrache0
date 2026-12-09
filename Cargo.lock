@@ -488,6 +488,7 @@ name = "blitz_asset_compiler"
 version = "0.1.0"
 dependencies = [
  "blitz_assembly",
+ "blitz_audio",
  "blitz_collision",
  "blitz_engine",
  "blitz_file",
@@ -1002,6 +1003,7 @@ dependencies = [
 name = "blitz_person_editing_core"
 version = "0.1.0"
 dependencies = [
+ "blitz_audio",
  "blitz_chunk_editing_core",
  "blitz_design",
  "blitz_editor_core",
