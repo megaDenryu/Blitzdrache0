@@ -5326,7 +5326,7 @@ crates/blitz_person/src/名簿の内容の書き手def.rs,c5d82dccb86b6f6ab60902
 crates/blitz_person/src/名簿の内容の読み手def.rs,6f70c392f7eced50279fd6bbdf104a7f5ce3641d,2026-12-10
 crates/blitz_person/src/番号付きの台本の場面def.rs,f652b43c0e64e2c9b3f7a3c603e1581f10aec592,2026-12-10
 crates/blitz_person/src/置いた人物def.rs,2f5d5bad911be97ca9f08a1100fb86b2377668fd,2026-12-09
-crates/blitz_person/src/置いた人物の名簿def.rs,701b5796abf16cfb6c6433ffa712c60681fcc083,2026-12-10
+crates/blitz_person/src/置いた人物の名簿def.rs,eb899e818e9610de7b9555f0f99680816cdf96d8,2026-12-10
 crates/blitz_person/src/置いた人物の名簿のread_error.rs,759cab269247800b62ff8e0657fd4a896eead983,2026-12-09
 crates/blitz_person/src/置いた人物の名簿のカタログでの安定id.rs,0611d871a47c11d5865318c29310c6fb086e8d29,2026-12-09
 crates/blitz_person/src/置いた人物の名簿の実行時のバイト列.rs,c10727b0c8a0b7de12325104369f6f5058570814,2026-12-10
