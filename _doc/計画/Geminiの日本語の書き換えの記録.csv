@@ -5280,7 +5280,7 @@ crates/blitz_person/src/置いた人物の名簿のread_error.rs,759cab269247800
 crates/blitz_person/src/置いた人物の名簿のカタログでの安定id.rs,0611d871a47c11d5865318c29310c6fb086e8d29,2026-12-09
 crates/blitz_person/src/置いた人物の名簿の実行時のバイト列.rs,ae243fd68f636dc7f3a6231e382108beb581e941,2026-12-09
 crates/blitz_person/src/置いた人物の名簿の生成error.rs,a01b7dbcafdaa0c4229db26e1a4708cf3cb44abb,2026-12-09
-crates/blitz_person_editing_core/src/lib.rs,cad0d8aa2cd5dacc6aae25145668a05e516a85ab,2026-12-09
+crates/blitz_person_editing_core/src/lib.rs,56786d3781b333e0aaefeecf67a5020dea9fe0ef,2026-12-09
 crates/blitz_person_editing_core/src/つながりの相手def.rs,6ab457c014092c5d08697f5bf99a4bf23b6ba520,2026-12-09
 crates/blitz_person_editing_core/src/テストツール.rs,66bb5c6ea2db15fe145c84ee796494bb1faabdc8,2026-12-09
 crates/blitz_person_editing_core/src/テストツール/仕様.rs,fbeeef22a946d1a41a4d1e5726173c4efbe61c26,2026-12-09
