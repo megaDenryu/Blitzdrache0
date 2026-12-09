@@ -11,6 +11,7 @@ pub use crate::世界実行def::刻み境界で確定したプレイヤーdef::�
 pub use crate::世界実行def::刻み境界で確定した動く個体def::刻み境界で確定した動く個体;
 pub use crate::世界実行def::地面の高さ;
 pub use crate::世界実行def::観測の記録::移動の観測の要約;
+pub use crate::声の再生の指示def::{声の再生の指示, 声を出した回};
 pub use crate::時間def::固定刻みの番号;
 pub use crate::見せる名前の生成error::見せる名前の生成Error;
 pub use crate::見せる欄def::{見せる欄, 見せる欄の値, 見せる欄の名前, 見せる欄の指し先, 見せる欄の書き換えの可否Kind, 見せる番号, 見せる選択肢, 見せる選択肢の生成Error};

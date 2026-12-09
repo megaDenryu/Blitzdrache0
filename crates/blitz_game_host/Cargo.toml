@@ -13,6 +13,8 @@ workspace = true
 # 参照: _doc/設計/試遊のホストの部品の実装の設計.md の2節
 [dependencies]
 blitz_appearance = { path = "../blitz_appearance" }
+blitz_audio = { path = "../blitz_audio" }
+blitz_audio_output = { path = "../blitz_audio_output" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_file = { path = "../blitz_file" }
 blitz_game = { path = "../blitz_game" }

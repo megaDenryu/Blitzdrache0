@@ -27,6 +27,7 @@ pub use crate::再生の選択肢の検索error::再生の選択肢の検索Erro
 pub use crate::再生の選択肢の項目def::再生の選択肢の項目;
 pub use crate::刻み数ぶんの固定刻みを回す::try_刻み数ぶんの固定刻みを回す;
 pub use crate::動く個体の描画先def::動く個体の描画先;
+pub use crate::声の再生の指示def::{声の再生の指示, 声を出した回};
 pub use crate::操作入力の分配::刻みごとの操作入力;
 pub use crate::時間def::{固定刻みの番号, 固定刻みの番号の持ち主, 固定刻みの進め方, 実時間の蓄積器, 描画補間の割合, 時間進行の構成値, 正の刻みの本数, 進める刻み数};
 pub use crate::見せる名前の生成error::見せる名前の生成Error;

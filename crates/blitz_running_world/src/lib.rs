@@ -76,6 +76,8 @@ mod 視点の配線def;
 mod 詳細段継ぎ目検査設定def;
 #[path = "資源の配線def.rs"]
 mod 資源の配線def;
+#[path = "音の波形を読めないerror.rs"]
+mod 音の波形を読めないerror;
 #[path = "起動時に載せた世界の観測def.rs"]
 mod 起動時に載せた世界の観測def;
 #[path = "載せ直す起動時の描画束の材料def.rs"]
@@ -102,6 +104,7 @@ pub use 動いている世界error::動いている世界Error;
 pub use 動いている世界の終了時の観測def::動いている世界の終了時の観測;
 pub use 動いている世界の起動材料def::動いている世界の起動材料;
 pub use 動いている世界の部品def::動いている世界の部品;
+pub use 音の波形を読めないerror::音の波形を読めないError;
 pub use 参照比較の題材の形def::参照比較の題材の形;
 pub use 固定経路起動設定def::固定経路起動設定;
 pub(crate) use 天空配線def::天空の終了時の観測;

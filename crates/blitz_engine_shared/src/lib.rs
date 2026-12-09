@@ -8,6 +8,7 @@
 #![forbid(unsafe_code)]
 
 pub use blitz_appearance;
+pub use blitz_audio;
 pub use blitz_collision;
 pub use blitz_component_behavior;
 // blitz_design(設計解釈マーカー)はここで名指さない。conform の設計オントロジーの検査は、マーカーのクレートの再公開も別名での取り込みも認めない。
