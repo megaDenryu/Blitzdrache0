@@ -2,8 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::{人物定義のreadError, 定義した区切り, 場面の条件素データ};
-use crate::{場所の名前, 会話, 会話の場面, 会話の行, 空でない文字列};
+use super::{人物定義のreadError, 場面の条件素データ, 定義した区切り};
+use crate::{会話, 会話の場面, 会話の行, 場所の名前, 空でない文字列};
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]

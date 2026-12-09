@@ -24,7 +24,9 @@ impl<'内容> 名簿の内容の読み手<'内容> {
         let 宣言件数 = usize::try_from(self.try_readu32()?).map_err(|_| バイト列の読み書きError::長さ表現不能)?;
         let 必要なバイト数 = 宣言件数.checked_mul(一件の最小バイト数).ok_or(バイト列の読み書きError::長さ表現不能)?;
         if 必要なバイト数 > self.残り.len() {
-            return Err(バイト列の読み書きError::件数過大 { 宣言件数, 残りバイト数: self.残り.len() });
+            return Err(バイト列の読み書きError::件数過大 {
+                宣言件数, 残りバイト数: self.残り.len()
+            });
         }
         Ok(宣言件数)
     }

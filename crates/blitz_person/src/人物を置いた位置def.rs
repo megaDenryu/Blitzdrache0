@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::{チャンク一辺, チャンク座標};
-use blitz_math::{大域ワールド位置, 大域メートル};
+use blitz_math::{大域メートル, 大域ワールド位置};
 
 use crate::チャンクの北西の角から測った単精度の位置;
 

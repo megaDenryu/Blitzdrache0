@@ -8,9 +8,9 @@
 //! 各工程は1つの世界につき高々1回呼ばれ、宣言しない世界では1度も呼ばない。
 //! 参照: `_doc/設計/大規模世界の生成と遠景.md`
 
-use blitz_engine::{アセットID, アセットメタデータ};
 use blitz_engine::地表層テクスチャ集::世界の地表層テクスチャ集の安定IDの文字列;
 use blitz_engine::高さ場::{世界の遠景地形の安定IDの文字列, 世界の高さ場の安定IDの文字列};
+use blitz_engine::{アセットID, アセットメタデータ};
 use blitz_math::メートル;
 use blitz_person::置いた人物の名簿の安定IDの文字列;
 

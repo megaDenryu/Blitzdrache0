@@ -18,12 +18,12 @@ mod テストツール;
 
 #[path = "つながりの相手def.rs"]
 mod つながりの相手def;
+#[path = "ファイルごとの読み飛ばした区切りdef.rs"]
+mod ファイルごとの読み飛ばした区切りdef;
 #[path = "人物のrpgの会話def.rs"]
 mod 人物のrpgの会話def;
 #[path = "人物のつながりdef.rs"]
 mod 人物のつながりdef;
-#[path = "人物のプロフィールdef.rs"]
-mod 人物のプロフィールdef;
 #[path = "人物のフォルダーdef.rs"]
 mod 人物のフォルダーdef;
 #[path = "人物のフォルダーのread_error.rs"]
@@ -32,18 +32,20 @@ mod 人物のフォルダーのread_error;
 mod 人物のフォルダーのパスの宣言;
 #[path = "人物のフォルダーの問題def.rs"]
 mod 人物のフォルダーの問題def;
+#[path = "人物のプロフィールdef.rs"]
+mod 人物のプロフィールdef;
+#[path = "人物の名前def.rs"]
+mod 人物の名前def;
+#[path = "人物の見出しdef.rs"]
+mod 人物の見出しdef;
 #[path = "人物の識別子def.rs"]
 mod 人物の識別子def;
 #[path = "人物の識別子の生成error.rs"]
 mod 人物の識別子の生成error;
-#[path = "人物の見出しdef.rs"]
-mod 人物の見出しdef;
 #[path = "人物の配置def.rs"]
 mod 人物の配置def;
 #[path = "人物の配置ファイルdef.rs"]
 mod 人物の配置ファイルdef;
-#[path = "人物の名前def.rs"]
-mod 人物の名前def;
 #[path = "人物定義def.rs"]
 mod 人物定義def;
 #[path = "会話def.rs"]
@@ -64,18 +66,16 @@ mod 改行を含まない文字列def;
 mod 文字列の生成error;
 #[path = "時間帯の名前def.rs"]
 mod 時間帯の名前def;
+#[path = "空でない文字列def.rs"]
+mod 空でない文字列def;
 #[path = "章の名前def.rs"]
 mod 章の名前def;
 #[path = "章の範囲def.rs"]
 mod 章の範囲def;
-#[path = "空でない文字列def.rs"]
-mod 空でない文字列def;
 #[path = "置く人物def.rs"]
 mod 置く人物def;
 #[path = "読み込み中の人物のフォルダーdef.rs"]
 mod 読み込み中の人物のフォルダーdef;
-#[path = "ファイルごとの読み飛ばした区切りdef.rs"]
-mod ファイルごとの読み飛ばした区切りdef;
 #[path = "読んだ人物のファイルdef.rs"]
 mod 読んだ人物のファイルdef;
 #[path = "読んだ人物のフォルダーdef.rs"]
@@ -84,18 +84,19 @@ mod 読んだ人物のフォルダーdef;
 mod 配置ファイルの保存の形def;
 
 pub use つながりの相手def::つながりの相手;
+pub use ファイルごとの読み飛ばした区切りdef::ファイルごとの読み飛ばした区切り;
 pub use 人物のrpgの会話def::人物のRPGの会話;
 pub use 人物のつながりdef::人物のつながり;
-pub use 人物のプロフィールdef::人物のプロフィール;
 pub use 人物のフォルダーdef::人物のフォルダー;
 pub use 人物のフォルダーのread_error::人物のフォルダーのreadError;
 pub use 人物のフォルダーの問題def::人物のフォルダーの問題;
+pub use 人物のプロフィールdef::人物のプロフィール;
+pub use 人物の名前def::人物の名前;
+pub use 人物の見出しdef::人物の見出し;
 pub use 人物の識別子def::人物の識別子;
 pub use 人物の識別子の生成error::人物の識別子の生成Error;
-pub use 人物の見出しdef::人物の見出し;
 pub use 人物の配置def::人物の配置;
 pub use 人物の配置ファイルdef::人物の配置ファイル;
-pub use 人物の名前def::人物の名前;
 pub use 人物定義def::人物定義;
 pub use 会話def::会話;
 pub use 会話の場面def::会話の場面;
@@ -106,11 +107,10 @@ pub use 場面の条件def::場面の条件;
 pub use 改行を含まない文字列def::改行を含まない文字列;
 pub use 文字列の生成error::文字列の生成Error;
 pub use 時間帯の名前def::時間帯の名前;
+pub use 空でない文字列def::空でない文字列;
 pub use 章の名前def::章の名前;
 pub use 章の範囲def::章の範囲;
-pub use 空でない文字列def::空でない文字列;
 pub use 置く人物def::置く人物;
-pub use ファイルごとの読み飛ばした区切りdef::ファイルごとの読み飛ばした区切り;
 pub use 読んだ人物のフォルダーdef::読んだ人物のフォルダー;
 pub use 配置ファイルの保存の形def::人物の配置ファイルのreadError;
 

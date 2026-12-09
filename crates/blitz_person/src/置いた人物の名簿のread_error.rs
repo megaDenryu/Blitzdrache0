@@ -4,7 +4,7 @@ use blitz_engine::{アセットIDの生成Error, チャンク一辺の生成Erro
 use blitz_file::絶対ファイルパス;
 use blitz_math::単位の量の生成Error;
 
-use crate::{人物の名前の生成Error, 人物の識別子の生成Error, 置いた人物の名簿の生成Error, チャンクの北西の角から測った単精度の位置の生成Error};
+use crate::{チャンクの北西の角から測った単精度の位置の生成Error, 人物の名前の生成Error, 人物の識別子の生成Error, 置いた人物の名簿の生成Error};
 
 /// 置いた人物の名簿のreadErrorとは、置いた人物の名簿を実行時のバイト列かカタログから読めなかった失敗のことである。
 #[derive(Debug, thiserror::Error)]

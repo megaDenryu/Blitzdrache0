@@ -15,18 +15,6 @@ mod テストツール;
 
 #[path = "into異常停止のメッセージ.rs"]
 mod into異常停止のメッセージ;
-#[path = "人物の変換error.rs"]
-mod 人物の変換error;
-#[path = "人物の変換元def.rs"]
-mod 人物の変換元def;
-#[path = "区画割りからエンジンのチャンク一辺を作る.rs"]
-mod 区画割りからエンジンのチャンク一辺を作る;
-#[path = "置けなかった人物def.rs"]
-mod 置けなかった人物def;
-#[path = "置けなかった人物list.rs"]
-mod 置けなかった人物list;
-#[path = "人物の変換結果def.rs"]
-mod 人物の変換結果def;
 #[path = "エンジン材質名による層割当.rs"]
 mod エンジン材質名による層割当;
 #[path = "チャンクの変換error.rs"]
@@ -37,6 +25,14 @@ mod チャンクの変換元def;
 mod 世界のファイルの書き出しerror;
 #[path = "世界のファイルの書き出しコマンドdef.rs"]
 mod 世界のファイルの書き出しコマンドdef;
+#[path = "人物の変換error.rs"]
+mod 人物の変換error;
+#[path = "人物の変換元def.rs"]
+mod 人物の変換元def;
+#[path = "人物の変換結果def.rs"]
+mod 人物の変換結果def;
+#[path = "区画割りからエンジンのチャンク一辺を作る.rs"]
+mod 区画割りからエンジンのチャンク一辺を作る;
 #[path = "変換したチャンクdef.rs"]
 mod 変換したチャンクdef;
 #[path = "実行時のチャンク内座標def.rs"]
@@ -47,14 +43,18 @@ mod 実行時のチャンク内座標の生成error;
 mod 書き出した世界def;
 #[path = "書き出しの所要時間観測結果def.rs"]
 mod 書き出しの所要時間観測結果def;
+#[path = "置けなかった人物def.rs"]
+mod 置けなかった人物def;
+#[path = "置けなかった人物list.rs"]
+mod 置けなかった人物list;
 
 pub use blitz_asset_compiler::{ソースルート, 世界のソースのパス};
 pub use チャンクの変換error::チャンクの変換Error;
-pub use 人物の変換error::人物の変換Error;
-pub use 置けなかった人物def::置けなかった人物;
-pub use 置けなかった人物list::置けなかった人物List;
 pub use 世界のファイルの書き出しerror::世界のファイルの書き出しError;
 pub use 世界のファイルの書き出しコマンドdef::世界のファイルの書き出しCommand;
+pub use 人物の変換error::人物の変換Error;
+pub(crate) use 実行時のチャンク内座標の生成error::実行時のチャンク内座標の生成Error;
 pub use 書き出した世界def::書き出した世界;
 pub use 書き出しの所要時間観測結果def::書き出しの所要時間観測結果;
-pub(crate) use 実行時のチャンク内座標の生成error::実行時のチャンク内座標の生成Error;
+pub use 置けなかった人物def::置けなかった人物;
+pub use 置けなかった人物list::置けなかった人物List;

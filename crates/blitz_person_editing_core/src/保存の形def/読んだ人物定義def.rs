@@ -18,7 +18,9 @@ impl MValueObject for 読んだ人物定義 {}
 
 impl 読んだ人物定義 {
     pub(super) fn new(定義: 人物定義, 読み飛ばした区切りの名前list: Vec<String>) -> Self {
-        Self { 定義, 読み飛ばした区切りの名前list }
+        Self {
+            定義, 読み飛ばした区切りの名前list
+        }
     }
 
     /// 人物定義のファイルの中身(JSON のバイト列)を読む。定義していない区切りは読み飛ばし、名前を結果に残す。

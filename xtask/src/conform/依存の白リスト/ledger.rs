@@ -141,10 +141,33 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
     ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]),                              // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ
     (
         "blitz_chunk_editing_export",
-        &["blitz_asset_compiler", "blitz_chunk_editing_core", "blitz_design", "blitz_engine", "blitz_file", "blitz_math", "blitz_person", "blitz_person_editing_core", "thiserror"],
+        &[
+            "blitz_asset_compiler",
+            "blitz_chunk_editing_core",
+            "blitz_design",
+            "blitz_engine",
+            "blitz_file",
+            "blitz_math",
+            "blitz_person",
+            "blitz_person_editing_core",
+            "thiserror",
+        ],
     ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へ焼く。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)
     ("blitz_story_editing_core", &["blitz_design", "blitz_editor_core", "ron", "serde", "thiserror"]), // 物語編集の道具のコア(層5)。blitz_design は型に設計解釈マーカーを付けるため。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
-    ("blitz_person_editing_core", &["blitz_chunk_editing_core", "blitz_design", "blitz_editor_core", "blitz_file", "blitz_form_version_json", "blitz_math", "serde", "serde_json", "thiserror"]), // 人物定義の核(層5)。エンジンも描画もゲームも実行時の形も知らない
+    (
+        "blitz_person_editing_core",
+        &[
+            "blitz_chunk_editing_core",
+            "blitz_design",
+            "blitz_editor_core",
+            "blitz_file",
+            "blitz_form_version_json",
+            "blitz_math",
+            "serde",
+            "serde_json",
+            "thiserror",
+        ],
+    ), // 人物定義の核(層5)。エンジンも描画もゲームも実行時の形も知らない
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "serde", "serde_json", "thiserror"]), // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
@@ -182,13 +205,13 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
     ("blitz_scene_conversion", &["blitz_design", "blitz_engine", "blitz_math", "blitz_render", "thiserror"]),               // 描画の形式への変換。カタログもファイルも起動引数もゲームもエディターも知らない
     ("blitz_editor_draw_bundle", &["blitz_engine", "blitz_render", "blitz_scene_conversion", "thiserror"]),
-    ("blitz_art_nouveau_ornament", &["blitz_design", "thiserror"]),                                                        // ミュシャ風の装飾の核。egui もエディターの層もゲームも知らない
-    ("blitz_art_nouveau_ornament_egui", &["blitz_art_nouveau_ornament", "blitz_design", "egui"]),                          // ミュシャ風の装飾を egui の図形へ変える。sengen_egui もエディターの層もゲームも知らない
+    ("blitz_art_nouveau_ornament", &["blitz_design", "thiserror"]),                               // ミュシャ風の装飾の核。egui もエディターの層もゲームも知らない
+    ("blitz_art_nouveau_ornament_egui", &["blitz_art_nouveau_ornament", "blitz_design", "egui"]), // ミュシャ風の装飾を egui の図形へ変える。sengen_egui もエディターの層もゲームも知らない
     ("blitz_world_execution", &["blitz_design", "blitz_engine", "blitz_game", "blitz_math", "blitz_person", "blitz_render", "thiserror"]), // 世界実行。ゲームの世界を固定刻みで進めて描画への供給を答える。実行時の人物の名簿(blitz_person)を読んでゲームへ渡す。winit・egui・blitz_display・blitz_app・具体のゲームの規則の実装を知らない
-    ("blitz_component_behavior", &["blitz_design"]),                                                                       // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存は設計解釈マーカーだけ
-    ("blitz_game_catalog", &["blitz_design", "blitz_file", "serde", "serde_json"]),                                        // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
-    ("blitz_person", &["blitz_design", "blitz_engine", "blitz_file", "blitz_math", "thiserror"]),                          // 実行時の人物の名簿。配布するゲームに入る。エディターの核も serde も知らない
-    ("blitz_game_derive", &["proc-macro2", "quote", "syn"]),                                                               // ゲームの物の型とコンポーネントと欄の選択肢の derive。字句を読む道具だけを知る
+    ("blitz_component_behavior", &["blitz_design"]),                                                                                       // コンポーネントの基本的な振る舞い。配布するゲームに入るので依存は設計解釈マーカーだけ
+    ("blitz_game_catalog", &["blitz_design", "blitz_file", "serde", "serde_json"]),                                                        // ゲームの物とコンポーネントの目録。エンジンもエディターも知らない
+    ("blitz_person", &["blitz_design", "blitz_engine", "blitz_file", "blitz_math", "thiserror"]),                                          // 実行時の人物の名簿。配布するゲームに入る。エディターの核も serde も知らない
+    ("blitz_game_derive", &["proc-macro2", "quote", "syn"]),                                                                               // ゲームの物の型とコンポーネントと欄の選択肢の derive。字句を読む道具だけを知る
     (
         "blitz_game_rules",
         &[
@@ -204,7 +227,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
             "blitz_world_execution",
         ],
     ), // 2つのゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
-    ("blitz_game_catalog_export", &["blitz_file", "blitz_game_catalog", "blitz_game_rules"]),                              // 目録を書き出す実行ファイル。blitz_game_catalog は feature editor のときだけ
+    ("blitz_game_catalog_export", &["blitz_file", "blitz_game_catalog", "blitz_game_rules"]),                                              // 目録を書き出す実行ファイル。blitz_game_catalog は feature editor のときだけ
     (
         "blitz_engine_shared",
         &[
@@ -408,7 +431,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 61] = [
             "blitz_timeline_editing_core", // タイムラインのファイルの種類を、Web の変換を持たない種類として登録し、プロジェクトフォルダーのファイルとして作る・開く
             "blitz_model_editing_core",    // 層6の道具が、形のコマンドとファイル全体の値のコマンドを組み、仮に当てる
             "blitz_model_editing_view",    // モデルのパネルの値を、エディターのパネルの層で持つ(層6)
-            "blitz_person_editing_core", // feature 試遊のときだけ入る任意の依存。再生の前の書き出しへフォルダーを渡す
+            "blitz_person_editing_core",   // feature 試遊のときだけ入る任意の依存。再生の前の書き出しへフォルダーを渡す
             "blitz_prefab_editing_core",   // プレハブのファイルの種類を、Web の変換を持たない種類として登録し、開いているプレハブごとの選びを持つ
             "blitz_timeline_editing_view", // タイムラインのパネルの値を、エディターのパネルの層で持つ(層6)
             "blitz_world_execution",       // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める

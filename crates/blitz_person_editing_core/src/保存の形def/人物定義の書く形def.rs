@@ -2,7 +2,7 @@
 
 use serde::Serialize;
 
-use super::{プロフィール素データ, RPGの会話素データ, つながり素データ, 区切りの素データ, 組つきで書く区切り, 見出し素データ};
+use super::{RPGの会話素データ, つながり素データ, プロフィール素データ, 区切りの素データ, 組つきで書く区切り, 見出し素データ};
 
 #[derive(Serialize)]
 pub(super) struct 人物定義の書く形<'a> {
@@ -17,12 +17,7 @@ pub(super) struct 人物定義の書く形<'a> {
 }
 
 impl<'a> 人物定義の書く形<'a> {
-    pub(super) fn new(
-        見出し: &'a 見出し素データ,
-        プロフィール: Option<&'a プロフィール素データ>,
-        つながり: Option<&'a つながり素データ>,
-        rpgの会話: Option<&'a RPGの会話素データ>,
-    ) -> Self {
+    pub(super) fn new(見出し: &'a 見出し素データ, プロフィール: Option<&'a プロフィール素データ>, つながり: Option<&'a つながり素データ>, rpgの会話: Option<&'a RPGの会話素データ>) -> Self {
         Self {
             見出し: 見出し.to組つきの書く形(),
             プロフィール: プロフィール.map(|素データ| 素データ.to組つきの書く形()),

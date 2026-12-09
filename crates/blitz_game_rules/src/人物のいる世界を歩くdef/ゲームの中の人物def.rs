@@ -6,7 +6,7 @@
 use blitz_design::M不変Data;
 use blitz_engine::高さ場::高さ場の読み取り器;
 use blitz_game::足元の地面の高さ;
-use blitz_math::{ラジアン, 大域ワールド位置, 大域メートル};
+use blitz_math::{ラジアン, 大域メートル, 大域ワールド位置};
 use blitz_person::{人物の名前, 置いた人物};
 use blitz_render::フレーム描画入力def::読込時の向きから天頂軸まわりに回す角;
 use blitz_world_execution::ゲームが使う名前::{エンティティID, 刻み境界で確定した動く個体, 地面の高さ};

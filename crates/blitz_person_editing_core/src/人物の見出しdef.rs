@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{人物の識別子, 人物の名前, 空でない文字列};
+use crate::{人物の名前, 人物の識別子, 空でない文字列};
 
 /// 人物の見出しとは、人物を指す識別子と、ゲームで見せる名前と、省いてよい作者を持つ、人物定義の区切りのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

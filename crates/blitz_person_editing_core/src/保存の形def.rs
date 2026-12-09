@@ -6,12 +6,18 @@
 
 #[path = "保存の形def/rpgの会話素データdef.rs"]
 mod rpgの会話素データdef;
-#[path = "保存の形def/プロフィール素データdef.rs"]
-mod プロフィール素データdef;
 #[path = "保存の形def/つながりの相手素データdef.rs"]
 mod つながりの相手素データdef;
 #[path = "保存の形def/つながり素データdef.rs"]
 mod つながり素データdef;
+#[path = "保存の形def/プロフィール素データdef.rs"]
+mod プロフィール素データdef;
+#[path = "保存の形def/人物定義のread_error.rs"]
+mod 人物定義のread_error;
+#[path = "保存の形def/人物定義の書く形def.rs"]
+mod 人物定義の書く形def;
+#[path = "保存の形def/人物定義素データdef.rs"]
+mod 人物定義素データdef;
 #[path = "保存の形def/区切りの素データdef.rs"]
 mod 区切りの素データdef;
 #[path = "保存の形def/場面の条件素データdef.rs"]
@@ -30,18 +36,14 @@ mod 組つきで書く区切りdef;
 mod 見出し素データdef;
 #[path = "保存の形def/読んだ人物定義def.rs"]
 mod 読んだ人物定義def;
-#[path = "保存の形def/人物定義のread_error.rs"]
-mod 人物定義のread_error;
-#[path = "保存の形def/人物定義の書く形def.rs"]
-mod 人物定義の書く形def;
-#[path = "保存の形def/人物定義素データdef.rs"]
-mod 人物定義素データdef;
 
 use blitz_editor_core::{保存できるファイル, 保存の内容};
 use rpgの会話素データdef::RPGの会話素データ;
 use つながりの相手素データdef::つながりの相手素データ;
 use つながり素データdef::つながり素データ;
 use プロフィール素データdef::プロフィール素データ;
+use 人物定義の書く形def::人物定義の書く形;
+use 人物定義素データdef::人物定義素データ;
 use 区切りの素データdef::区切りの素データ;
 use 場面の条件素データdef::場面の条件素データ;
 use 場面素データdef::場面素データ;
@@ -49,14 +51,12 @@ use 最上位の区切りlist::最上位の区切りList;
 use 章の範囲素データdef::章の範囲素データ;
 use 組つきで書く区切りdef::組つきで書く区切り;
 use 見出し素データdef::見出し素データ;
-use 人物定義の書く形def::人物定義の書く形;
-use 人物定義素データdef::人物定義素データ;
 
 use crate::人物定義;
 
+pub use 人物定義のread_error::人物定義のreadError;
 pub use 定義した区切りdef::定義した区切り;
 pub use 読んだ人物定義def::読んだ人物定義;
-pub use 人物定義のread_error::人物定義のreadError;
 
 impl 保存できるファイル for 人物定義 {
     type 保存の内容のreadError = 人物定義のreadError;

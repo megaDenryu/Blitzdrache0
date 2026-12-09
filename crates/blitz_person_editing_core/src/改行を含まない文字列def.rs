@@ -19,7 +19,9 @@ impl 改行を含まない文字列 {
         if 文字列.contains(['\n', '\r']) {
             return Err(文字列の生成Error::改行を含む);
         }
-        Ok(Self { 本体: 空でない文字列::try_new(文字列)? })
+        Ok(Self {
+            本体: 空でない文字列::try_new(文字列)?
+        })
     }
 
     /// 文字列。

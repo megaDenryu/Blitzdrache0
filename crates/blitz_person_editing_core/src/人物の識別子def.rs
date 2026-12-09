@@ -34,12 +34,9 @@ impl 人物の識別子 {
 
     fn 形が合うか(文字列: &str) -> bool {
         文字列.len() == 文字数
-            && 文字列.bytes().enumerate().all(|(位置, 字)| {
-                if ハイフンの位置.contains(&位置) {
-                    字 == b'-'
-                } else {
-                    字.is_ascii_digit() || (b'a'..=b'f').contains(&字)
-                }
-            })
+            && 文字列
+                .bytes()
+                .enumerate()
+                .all(|(位置, 字)| if ハイフンの位置.contains(&位置) { 字 == b'-' } else { 字.is_ascii_digit() || (b'a'..=b'f').contains(&字) })
     }
 }

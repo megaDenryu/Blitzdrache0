@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{文字列の生成Error, 改行を含まない文字列};
+use crate::{改行を含まない文字列, 文字列の生成Error};
 
 /// 人物の名前とは、ゲームで見せる、空でも空白だけでもなく改行を含まない文字列のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -16,7 +16,9 @@ impl MValueObject for 人物の名前 {}
 impl 人物の名前 {
     /// 文字列から作る。空か空白だけか改行を含むなら断る。
     pub fn try_new(文字列: String) -> Result<Self, 文字列の生成Error> {
-        Ok(Self { 本体: 改行を含まない文字列::try_new(文字列)? })
+        Ok(Self {
+            本体: 改行を含まない文字列::try_new(文字列)?
+        })
     }
 
     /// 文字列。

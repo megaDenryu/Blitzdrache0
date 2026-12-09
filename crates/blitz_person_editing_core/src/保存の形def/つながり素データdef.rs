@@ -4,7 +4,7 @@ use blitz_editor_core::{リリースバージョンの番号, 読み書きする
 use serde::de::IgnoredAny;
 use serde::{Deserialize, Serialize};
 
-use super::{つながりの相手素データ, 区切りの素データ, 人物定義のreadError, 定義した区切り};
+use super::{つながりの相手素データ, 人物定義のreadError, 区切りの素データ, 定義した区切り};
 use crate::人物のつながり;
 
 #[derive(Serialize, Deserialize)]

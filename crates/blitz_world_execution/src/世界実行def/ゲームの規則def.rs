@@ -38,8 +38,8 @@ use blitz_engine::高さ場::高さ場の読み取り器;
 use blitz_person::置いた人物の名簿;
 
 use super::contract::{ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 刻み結果};
-use super::刻み境界で確定した動く個体def::刻み境界で確定した動く個体;
 use super::刻み境界で確定したプレイヤーdef::刻み境界で確定したプレイヤー;
+use super::刻み境界で確定した動く個体def::刻み境界で確定した動く個体;
 use super::観測の記録::移動の観測の要約;
 use crate::時間def::固定刻みの番号;
 use crate::見せる欄への書き込みcommand::{見せる欄への書き込みCommand, 見せる欄への書き込みError};

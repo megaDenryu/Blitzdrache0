@@ -1,7 +1,7 @@
 //! 暫定の配置ファイルの保存の形の全体。
 
-use serde::de::IgnoredAny;
 use serde::Deserialize;
+use serde::de::IgnoredAny;
 
 use super::{人物の配置ファイルのreadError, 配置素データ};
 use crate::人物の配置ファイル;

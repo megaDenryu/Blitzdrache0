@@ -19,13 +19,17 @@ impl 章の範囲 {
     /// 始まりの章を置き換えた範囲。
     #[must_use]
     pub fn with始まりの章(self, 始まりの章: 章の名前) -> Self {
-        Self { 始まりの章: Some(始まりの章), ..self }
+        Self {
+            始まりの章: Some(始まりの章), ..self
+        }
     }
 
     /// 終わりの章を置き換えた範囲。
     #[must_use]
     pub fn with終わりの章(self, 終わりの章: 章の名前) -> Self {
-        Self { 終わりの章: Some(終わりの章), ..self }
+        Self {
+            終わりの章: Some(終わりの章), ..self
+        }
     }
 
     /// 始まりの章。省いていれば無い。

@@ -10,15 +10,14 @@ use blitz_engine::カタログ;
 use blitz_engine::高さ場::高さ場のreadError;
 use blitz_game::確定済みの操作入力;
 use blitz_math::{ラジアン, 大域ワールド位置, 秒};
-use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
 use blitz_person::置いた人物の名簿;
+use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
 use blitz_render::{動く個体の宣言, 描画束ID, 描画束の中の対象};
 
 use super::遊ばない起動の世界実行;
 use crate::ゲームの操作入力の受け取りkind::ゲームの操作入力の受け取りKind;
 use crate::世界実行def::contract::{
-    この描画のカメラの入力, ゲームへ渡す人物の名簿, ゲーム用高さ場, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 人物の名簿のreadError, 刻み入力, 刻み結果, 描画供給, 表示距離の指示,
-    読込済みチャンクの形の出どころ,
+    この描画のカメラの入力, ゲームへ渡す人物の名簿, ゲーム用高さ場, ゲーム進行の要約, 世界の形を尋ねる口の実装Error, 人物の名簿のreadError, 刻み入力, 刻み結果, 描画供給, 表示距離の指示, 読込済みチャンクの形の出どころ,
 };
 use crate::世界実行def::世界実行の入口;
 use crate::世界実行def::刻みごとの操作入力;

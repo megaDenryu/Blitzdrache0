@@ -62,7 +62,9 @@ impl From<serde_json::Error> for 人物定義のreadError {
 impl 人物定義のreadError {
     // 区切りの欄の値を作れなかった理由から、欄の値が正しくない失敗を作る。
     pub(super) fn from欄の値の失敗(区切り: 定義した区切り, 欄: impl Into<String>, 理由: impl fmt::Display) -> Self {
-        Self::欄の値が正しくない { 区切り, 欄: 欄.into(), 理由: 理由.to_string() }
+        Self::欄の値が正しくない {
+            区切り, 欄: 欄.into(), 理由: 理由.to_string()
+        }
     }
 }
 

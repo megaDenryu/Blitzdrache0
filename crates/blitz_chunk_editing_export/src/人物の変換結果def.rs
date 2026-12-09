@@ -5,8 +5,8 @@ use blitz_design::M不変Data;
 use blitz_person::置いた人物の名簿;
 use blitz_person_editing_core::ファイルごとの読み飛ばした区切り;
 
-use crate::人物の変換元def::人物の変換元;
 use crate::世界のファイルの書き出しError;
+use crate::人物の変換元def::人物の変換元;
 
 /// 人物の変換結果とは、読んだ人物のフォルダーを変換した、置いた人物の名簿と、フォルダーが読み飛ばした区切りの組のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -23,7 +23,10 @@ impl 人物の変換結果 {
     pub(crate) fn try_from変換元(変換元: &人物の変換元<'_>) -> Result<Self, 世界のファイルの書き出しError> {
         let 置いた人物list = 変換元.try_to置いた人物list().map_err(世界のファイルの書き出しError::人物を置けなかった)?;
         let 名簿 = 置いた人物の名簿::try_from一辺と人物list(変換元.チャンク一辺(), 置いた人物list).map_err(世界のファイルの書き出しError::名簿を作れなかった)?;
-        Ok(Self { 名簿, 読み飛ばした区切りlist: 変換元.読み飛ばした区切りlist().to_vec() })
+        Ok(Self {
+            名簿,
+            読み飛ばした区切りlist: 変換元.読み飛ばした区切りlist().to_vec(),
+        })
     }
 
     /// 焼く世界の指定へ渡す名簿。

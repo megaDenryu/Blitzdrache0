@@ -16,7 +16,9 @@ impl MValueObject for 章の名前 {}
 impl 章の名前 {
     /// 文字列から作る。空か空白だけなら断る。
     pub fn try_new(文字列: String) -> Result<Self, 文字列の生成Error> {
-        Ok(Self { 本体: 空でない文字列::try_new(文字列)? })
+        Ok(Self {
+            本体: 空でない文字列::try_new(文字列)?
+        })
     }
 
     /// 文字列。

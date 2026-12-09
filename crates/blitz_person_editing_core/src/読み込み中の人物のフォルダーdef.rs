@@ -18,7 +18,11 @@ pub(crate) struct 読み込み中の人物のフォルダー {
 
 impl 読み込み中の人物のフォルダー {
     pub(crate) fn new() -> Self {
-        Self { 人物のファイルlist: Vec::new(), 配置ファイル: None, 問題list: Vec::new() }
+        Self {
+            人物のファイルlist: Vec::new(),
+            配置ファイル: None,
+            問題list: Vec::new(),
+        }
     }
 
     // 読めたファイルは List に加え、読めなければ問題として加える。
