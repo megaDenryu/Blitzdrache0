@@ -35,7 +35,7 @@ impl 出力できる結果 for 失敗の結果 {
         欄map.insert("コマンド".to_string(), json!(self.コマンド.文字列()));
         欄map.insert("成功".to_string(), json!(false));
         if let Some(案内) = &self.案内 {
-            案内.欄を足す(&mut 欄map);
+            案内.欄mapへ足す(&mut 欄map);
         }
         match &self.内容 {
             失敗の内容::人物のフォルダーを読めない(エラー) => {

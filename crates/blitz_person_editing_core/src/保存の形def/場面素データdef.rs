@@ -17,7 +17,7 @@ pub(super) struct 場面素データ {
     #[serde(rename = "会話")]
     会話: Vec<(String, String)>,
     #[serde(rename = "2回目の会話", skip_serializing_if = "Option::is_none")]
-    再度の会話: Option<Vec<(String, String)>>,
+    もう一度話すときの会話: Option<Vec<(String, String)>>,
 }
 
 impl 場面素データ {
@@ -27,7 +27,7 @@ impl 場面素データ {
             居場所: 場面.居場所().map(|居場所| 居場所.文字列().to_owned()),
             様子: 場面.様子().map(|様子| 様子.文字列().to_owned()),
             会話: Self::to会話の行list(場面.会話()),
-            再度の会話: 場面.再度の会話().map(Self::to会話の行list),
+            もう一度話すときの会話: 場面.もう一度話すときの会話().map(Self::to会話の行list),
         }
     }
 
@@ -44,8 +44,8 @@ impl 場面素データ {
         if let Some(様子) = self.様子 {
             場面 = 場面.with様子(空でない文字列::try_new(様子).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 欄の名前("様子"), 理由))?);
         }
-        if let Some(再度の会話) = self.再度の会話 {
-            場面 = 場面.with再度の会話(Self::try_行listから会話を作る(再度の会話, &欄の名前("2回目の会話"))?);
+        if let Some(もう一度話すときの会話) = self.もう一度話すときの会話 {
+            場面 = 場面.withもう一度話すときの会話(Self::try_行listから会話を作る(もう一度話すときの会話, &欄の名前("2回目の会話"))?);
         }
         Ok(場面)
     }

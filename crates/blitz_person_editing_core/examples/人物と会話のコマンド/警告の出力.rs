@@ -11,7 +11,7 @@ fn 警告の種類(警告: &場面の警告<'_>) -> &'static str {
     }
 }
 
-/// この関数は、警告1件を JSON にする。種類と表示の文は全部に持たせ、人物の識別子と、警告の種類が持つ場面の番号・隠す場面・時点を欄として足す。
+/// この関数は、警告1件を JSON にする。種類と表示の文はすべての警告に持たせ、人物の識別子と、警告の種類に応じた情報(場面の番号・代わりに選ばれる場面・時点)を欄として足す。
 pub(super) fn 警告をjsonにする(警告: &場面の警告<'_>) -> Value {
     let mut 欄map = Map::new();
     欄map.insert("種類".to_string(), json!(警告の種類(警告)));
@@ -22,10 +22,10 @@ pub(super) fn 警告をjsonにする(警告: &場面の警告<'_>) -> Value {
             let 時点のjson: Vec<Value> = 時点.iter要素().map(|時点| json!({ "章": 時点.章().文字列(), "時間帯": 時点.時間帯().文字列() })).collect();
             欄map.insert("時点".to_string(), Value::from(時点のjson));
         }
-        場面の警告::選ばれない場面 { 識別子, 場面番号, 隠す場面 } => {
+        場面の警告::選ばれない場面 { 識別子, 場面番号, 代わりに選ばれる場面 } => {
             欄map.insert("人物の識別子".to_string(), json!(識別子.文字列()));
             欄map.insert("場面番号".to_string(), json!(場面番号));
-            欄map.insert("隠す場面".to_string(), json!(隠す場面.iter要素().collect::<Vec<_>>()));
+            欄map.insert("代わりに選ばれる場面".to_string(), json!(代わりに選ばれる場面.iter要素().collect::<Vec<_>>()));
         }
         場面の警告::会話が空なのに2回目の会話がある { 識別子, 場面番号 } => {
             欄map.insert("人物の識別子".to_string(), json!(識別子.文字列()));
@@ -35,13 +35,13 @@ pub(super) fn 警告をjsonにする(警告: &場面の警告<'_>) -> Value {
     Value::Object(欄map)
 }
 
-/// この関数は、警告の並びを JSON の配列にする。
+/// この関数は、警告のListを JSON の配列にする。
 pub(super) fn 警告listをjsonにする(警告list: &[場面の警告<'_>]) -> Value {
     Value::from(警告list.iter().map(警告をjsonにする).collect::<Vec<_>>())
 }
 
-/// この関数は、警告の並びを、件数の行と1件ずつの行にする。字下げは、行の頭へ付ける空白である。
-pub(super) fn 警告の行list(警告list: &[場面の警告<'_>], 字下げ: &str) -> Vec<String> {
+/// この関数は、警告のListを、件数の行と1件ずつの行にする。字下げは、行の先頭へ付ける空白である。
+pub(super) fn 警告listを行listにする(警告list: &[場面の警告<'_>], 字下げ: &str) -> Vec<String> {
     let mut 行list = vec![format!("{字下げ}警告: {}件", 警告list.len())];
     行list.extend(警告list.iter().map(|警告| format!("{字下げ}  - {警告}")));
     行list

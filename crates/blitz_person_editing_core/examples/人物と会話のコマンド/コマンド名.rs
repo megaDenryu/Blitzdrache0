@@ -23,7 +23,7 @@ impl コマンド名 {
     }
 
     /// 文字列が指すコマンド名を探す。どのコマンドの名前とも違えば None を返す。
-    pub(super) fn find文字列(文字列: &str) -> Option<Self> {
+    pub(super) fn from文字列(文字列: &str) -> Option<Self> {
         Self::全部.into_iter().find(|名前| 名前.文字列() == 文字列)
     }
 

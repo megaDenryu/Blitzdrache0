@@ -24,7 +24,7 @@ struct 引数の値 {
 
 pub(super) fn try_parse引数list(引数list: &[String]) -> Result<コマンドの指定, String> {
     let (名前, 残り) = 引数list.split_first().ok_or("コマンドの名前が指定されていない")?;
-    let コマンド = コマンド名::find文字列(名前).ok_or_else(|| format!("不明なコマンド: {名前}"))?;
+    let コマンド = コマンド名::from文字列(名前).ok_or_else(|| format!("不明なコマンド: {名前}"))?;
     let mut 値 = try_parse残りの引数list(残り, コマンド.受け付ける引数名list())?;
     let 共通 = try_take共通の指定(&mut 値)?;
     match コマンド {
@@ -40,7 +40,7 @@ pub(super) fn try_parse引数list(引数list: &[String]) -> Result<コマンド�
 }
 
 fn try_parse残りの引数list(引数list: &[String], 受け付ける引数名list: &[&str]) -> Result<引数の値, String> {
-    let (mut 値map, mut 出力) = (BTreeMap::new(), 出力の形::人が読む);
+    let (mut 値map, mut 出力) = (BTreeMap::new(), 出力の形::人が読む文);
     let mut 残りの引数 = 引数list.iter();
     while let Some(引数名) = 残りの引数.next() {
         if 引数名 == "--json" {

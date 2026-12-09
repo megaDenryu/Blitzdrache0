@@ -15,7 +15,7 @@ impl<要素: M不変Data> M不変Data for 空でないList<要素> {}
 impl<要素: MValueObject> MValueObject for 空でないList<要素> {}
 
 impl<要素> 空でないList<要素> {
-    /// 要素を、先頭から順に参照で並べる。1件以上ある。
+    /// 要素の参照を先頭から順に返す。1件以上ある。
     pub fn iter要素(&self) -> impl Iterator<Item = &要素> {
         std::iter::once(&*self.先頭).chain(self.残り.iter())
     }
@@ -26,7 +26,7 @@ impl<要素> 空でないList<要素> {
     }
 
     // 要素を先頭から順に集めた List にする。要素が0件なら None を返す。
-    pub(crate) fn from要素のiter(要素の列: impl IntoIterator<Item = 要素>) -> Option<Self> {
+    pub(crate) fn from要素の列(要素の列: impl IntoIterator<Item = 要素>) -> Option<Self> {
         let mut 要素の列 = 要素の列.into_iter();
         let 先頭 = 要素の列.next()?;
         Some(Self { 先頭: Box::new(先頭), 残り: 要素の列.collect() })
@@ -40,7 +40,7 @@ impl<要素> 空でないList<要素> {
     }
 
     // 各要素を変換した、同じ順・同じ件数の List にする。
-    pub(crate) fn into変換したlist<新しい要素>(self, 変換: impl FnMut(要素) -> 新しい要素) -> 空でないList<新しい要素> {
+    pub(crate) fn into変換後のlist<新しい要素>(self, 変換: impl FnMut(要素) -> 新しい要素) -> 空でないList<新しい要素> {
         let mut 変換 = 変換;
         空でないList {
             先頭: Box::new(変換(*self.先頭)),

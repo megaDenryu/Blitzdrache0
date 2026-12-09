@@ -4,9 +4,9 @@ use blitz_person_editing_core::{場面の警告, 読んだ人物のフォルダ�
 use serde_json::{Value, json};
 
 use crate::コマンド名::コマンド名;
-use crate::出力::{出力できる結果, 出力の接頭辞, 成功の欄map};
+use crate::出力::{出力できる結果, 出力の接頭辞, 成功結果の欄map};
 use crate::進行の定義のファイルの案内::進行の定義のファイルの案内;
-use crate::警告の出力::{警告listをjsonにする, 警告の行list};
+use crate::警告の出力::{警告listをjsonにする, 警告listを行listにする};
 
 /// 検査の結果とは、検査に通ったフォルダーと、進行の定義のファイルの案内と、全員の警告の組のことである。
 pub(super) struct 検査の結果<'フォルダー> {
@@ -32,8 +32,8 @@ impl<'フォルダー> 検査の結果<'フォルダー> {
 
 impl 出力できる結果 for 検査の結果<'_> {
     fn to出力のjson(&self) -> Value {
-        let mut 欄map = 成功の欄map(コマンド名::検査);
-        self.案内.欄を足す(&mut 欄map);
+        let mut 欄map = 成功結果の欄map(コマンド名::検査);
+        self.案内.欄mapへ足す(&mut 欄map);
         欄map.insert("章".to_string(), json!(self.章の名前list()));
         欄map.insert("時間帯".to_string(), json!(self.時間帯の名前list()));
         欄map.insert("章の数".to_string(), json!(self.章の名前list().len()));
@@ -62,7 +62,7 @@ impl 出力できる結果 for 検査の結果<'_> {
         for 読み飛ばし in self.フォルダー.読み飛ばした区切りlist() {
             行list.push(format!("人物定義の知らない区切りを読み飛ばした: {}: {}", 読み飛ばし.ファイル(), 読み飛ばし.区切りの名前list().join("、")));
         }
-        行list.extend(警告の行list(&self.警告list, ""));
+        行list.extend(警告listを行listにする(&self.警告list, ""));
         行list
     }
 }

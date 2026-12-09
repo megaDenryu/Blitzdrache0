@@ -7,9 +7,9 @@ use serde_json::{Value, json};
 
 use crate::コマンド名::コマンド名;
 use crate::人物の選択::try_人物を選ぶ;
-use crate::出力::{出力できる結果, 出力の接頭辞, 成功の欄map};
-use crate::判定の出力::{人物の判定の行list, 人物の判定をjsonにする};
-use crate::警告の出力::{警告listをjsonにする, 警告の行list};
+use crate::出力::{出力できる結果, 出力の接頭辞, 成功結果の欄map};
+use crate::判定の出力::{人物の判定を行listにする, 人物の判定をjsonにする};
+use crate::警告の出力::{警告listをjsonにする, 警告listを行listにする};
 
 /// 判定の結果とは、章と時間帯の名前と、その時点での人物ごとの判定と、その人物たちの警告の組のことである。
 pub(super) struct 判定の結果<'フォルダー> {
@@ -38,7 +38,7 @@ impl<'フォルダー> 判定の結果<'フォルダー> {
 
 impl 出力できる結果 for 判定の結果<'_> {
     fn to出力のjson(&self) -> Value {
-        let mut 欄map = 成功の欄map(コマンド名::判定);
+        let mut 欄map = 成功結果の欄map(コマンド名::判定);
         欄map.insert("章".to_string(), json!(self.章));
         欄map.insert("章の番号".to_string(), json!(self.時点.章().位置()));
         欄map.insert("時間帯".to_string(), json!(self.時間帯));
@@ -59,9 +59,9 @@ impl 出力できる結果 for 判定の結果<'_> {
             self.判定list.len()
         )];
         for (人物, 判定) in &self.判定list {
-            行list.extend(人物の判定の行list(人物, 判定));
+            行list.extend(人物の判定を行listにする(人物, 判定));
         }
-        行list.extend(警告の行list(&self.警告list, ""));
+        行list.extend(警告listを行listにする(&self.警告list, ""));
         行list
     }
 }

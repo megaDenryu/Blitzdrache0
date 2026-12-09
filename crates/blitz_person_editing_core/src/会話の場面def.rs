@@ -12,7 +12,7 @@ pub struct 会話の場面 {
     居場所: Option<場所の名前>,
     様子: Option<空でない文字列>,
     会話: 会話,
-    再度の会話: Option<会話>,
+    もう一度話すときの会話: Option<会話>,
 }
 
 impl M不変Data for 会話の場面 {}
@@ -26,7 +26,7 @@ impl 会話の場面 {
             居場所: None,
             様子: None,
             会話,
-            再度の会話: None,
+            もう一度話すときの会話: None,
         }
     }
 
@@ -50,15 +50,15 @@ impl 会話の場面 {
 
     /// 2回目の会話を置き換えた場面。
     #[must_use]
-    pub fn with再度の会話(self, 再度の会話: 会話) -> Self {
+    pub fn withもう一度話すときの会話(self, もう一度話すときの会話: 会話) -> Self {
         Self {
-            再度の会話: Some(再度の会話), ..self
+            もう一度話すときの会話: Some(もう一度話すときの会話), ..self
         }
     }
 
     /// 話す順に会話を並べる。会話、続けて行のある2回目の会話である。2回目の会話を省いたときと、空の配列で書いたときは、会話だけを並べる。話した回数から会話を選ぶ規則(`blitz_rpg_conversation` の `話した回数::会話を選ぶ`)へ渡す。
     pub fn iter話す順の会話(&self) -> impl Iterator<Item = &会話> {
-        std::iter::once(&self.会話).chain(self.再度の会話.as_ref().filter(|会話| !会話.行list().is_empty()))
+        std::iter::once(&self.会話).chain(self.もう一度話すときの会話.as_ref().filter(|会話| !会話.行list().is_empty()))
     }
 
     /// 場面の条件(章と時間帯を名前で書いたもの)。
@@ -82,7 +82,7 @@ impl 会話の場面 {
     }
 
     /// 2回目の会話。書いていなければ無い。
-    pub fn 再度の会話(&self) -> Option<&会話> {
-        self.再度の会話.as_ref()
+    pub fn もう一度話すときの会話(&self) -> Option<&会話> {
+        self.もう一度話すときの会話.as_ref()
     }
 }
