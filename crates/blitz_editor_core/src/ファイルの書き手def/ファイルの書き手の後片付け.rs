@@ -4,7 +4,7 @@
 
 use super::{ファイルの書き手, 書き手のスレッド};
 
-impl Drop for ファイルの書き手 {
+impl<書き換え> Drop for ファイルの書き手<書き換え> {
     fn drop(&mut self) {
         let 書き手のスレッド::起こした(スレッド) = std::mem::replace(&mut self.スレッド, 書き手のスレッド::起こしていない) else {
             return;
