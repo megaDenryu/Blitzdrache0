@@ -7,7 +7,7 @@ use std::collections::{HashMap, HashSet};
 
 use blitz_design::MEntity;
 
-use super::{消した骨の重みの移し先Map, 重みを読む骨, 骨格の読み方の生成Error};
+use super::{消した骨の重みの移し先, 消した骨の重みの移し先Map, 重みを読む骨, 骨格の読み方の生成Error};
 use crate::{モデルの骨格, 骨の識別子};
 
 // 今ある骨は自分を、消した骨は移し先を辿った結果を、重みを読む骨とした表。表に無い骨はどこにも無い骨である。消した骨が今ある骨と重なるか、移し先がどこにも無いか、辿ると輪になれば断る。
@@ -15,12 +15,12 @@ pub(super) fn try_calc骨ごとの重みを読む骨map(モデルの骨格: &モ
     let 今ある骨set: HashSet<骨の識別子> = モデルの骨格.骨list().iter().map(|骨| *骨.識別子()).collect();
     let mut 読む骨map: HashMap<骨の識別子, 重みを読む骨> = HashMap::with_capacity(今ある骨set.len() + 移し先map.行の数());
     読む骨map.extend(今ある骨set.iter().map(|骨| (*骨, 重みを読む骨::今ある骨(*骨))));
-    if let Some((消した骨, _)) = 移し先map.iter行().find(|(消した骨, _)| 今ある骨set.contains(消した骨)) {
-        return Err(骨格の読み方の生成Error::消した骨が今ある骨と重なる { 消した骨 });
+    if let Some(行) = 移し先map.iter行().find(|行| 今ある骨set.contains(&行.消した骨())) {
+        return Err(骨格の読み方の生成Error::消した骨が今ある骨と重なる { 消した骨: 行.消した骨() });
     }
-    for (消した骨, _) in 移し先map.iter行() {
-        let 読む骨 = try_calc移し先を辿った骨(消した骨, &今ある骨set, 移し先map)?;
-        読む骨map.insert(消した骨, 読む骨);
+    for 行 in 移し先map.iter行() {
+        let 読む骨 = try_calc移し先を辿った骨(行.消した骨(), &今ある骨set, 移し先map)?;
+        読む骨map.insert(行.消した骨(), 読む骨);
     }
     Ok(読む骨map)
 }
@@ -32,7 +32,7 @@ fn try_calc移し先を辿った骨(消した骨: 骨の識別子, 今ある骨s
         let Some(移し先) = 移し先map.find移し先(今の骨) else {
             panic!("辿っている骨{}は表の行にあるはずである(破れたのはバグである)", 今の骨.番号());
         };
-        let Some(移し先) = 移し先 else {
+        let 消した骨の重みの移し先::骨へ移す(移し先) = 移し先 else {
             return Ok(重みを読む骨::移し先が無い);
         };
         if 今ある骨set.contains(&移し先) {
