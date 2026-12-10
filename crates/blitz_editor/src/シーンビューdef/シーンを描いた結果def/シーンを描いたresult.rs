@@ -71,4 +71,12 @@ impl シーンを描いたResult {
             Self::提示した | Self::見送った(_) => None,
         }
     }
+
+    /// 読み戻した提示画像を、複製せずに取り出す。読み戻さなかった描画と見送った描画では無い。
+    pub(crate) fn into読み戻した提示画像(self) -> Option<読み戻し画像> {
+        match self {
+            Self::提示して読み戻した(画像) => Some(画像),
+            Self::提示した | Self::見送った(_) => None,
+        }
+    }
 }

@@ -386,6 +386,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 66] = [
             "blitz_log",
             "blitz_math",
             "blitz_render",
+            "image", // 再生の台本が、読み戻したゲームビューの絵を PNG に符号化する
             "thiserror",
             "winit", // 再生の台本のキーを、ゲームの入力の台本と同じ winit のキーで表す
         ],
