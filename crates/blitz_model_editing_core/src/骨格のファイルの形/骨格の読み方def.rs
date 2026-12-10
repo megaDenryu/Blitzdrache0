@@ -5,7 +5,7 @@
 use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::アセットの識別子;
+use blitz_editor_core::{アセットの識別子, 乱数の128ビット値};
 
 use super::共有されるモデルの骨格def::共有されるモデルの骨格;
 use super::読んだ頂点のスキンウェイトの計算;
@@ -98,7 +98,7 @@ impl 骨格の読み方 {
     /// 新しい骨の識別子を乱数で作る。使われている識別子(今ある骨と消した骨の重みの移し先Mapのキー)に重なれば引き直す。骨を足すコマンドを組む者(層5の画面か層6)が、組むときに1回呼ぶ。
     pub fn calc乱数で作った新しい骨の識別子(&self) -> 骨の識別子 {
         loop {
-            let 候補 = 骨の識別子::from乱数();
+            let 候補 = 骨の識別子::from乱数の128ビット値(乱数の128ビット値::new());
             if !self.骨の識別子が使われているか(候補) {
                 return 候補;
             }
