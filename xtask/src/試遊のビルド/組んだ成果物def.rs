@@ -7,7 +7,7 @@ use blitz_file::{ファイル名, 絶対ファイルパス};
 use super::cargoの出力def::Cargoの出力;
 use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 use crate::インストーラーの組み立て::エディターの実行ファイルのクレート;
-use crate::開発中のビルドだけのクレート名::開発用のエディターのクレート名;
+use crate::エディターの開発用の実行ファイルのクレート名::エディターの開発用の実行ファイルのクレート名;
 use crate::開発中のビルドのdllのファイル名::{ゲームのDLLのファイル名, 共有DLLのファイル名};
 
 pub(super) struct 組んだ成果物 {
@@ -22,6 +22,7 @@ impl 組んだ成果物 {
     /// cargo の出力(1行に1つのJSONの知らせ)から、4つの成果物を選ぶ。
     pub(super) fn try_from_cargoの出力(出力: &Cargoの出力) -> Result<Self, 外部の道具の呼び出しError> {
         let エディターのクレート名 = エディターの実行ファイルのクレート::クレート名().to_string();
+        let 開発用のエディターのクレート名 = エディターの開発用の実行ファイルのクレート名.to_string();
         let (共有dllの名前, ゲームのdllの名前) = (const { ファイル名::new(共有DLLのファイル名) }, const { ファイル名::new(ゲームのDLLのファイル名) });
         let (mut エディター, mut 開発用のエディター, mut 共有dll, mut ゲームのdll, mut デバッグ情報list) = (None, None, None, None, Vec::new());
         for 成果物 in 出力.try_to成果物list()? {

@@ -15,7 +15,8 @@ use super::ホストのターゲット名def::ホストのターゲット名;
 use super::外部の道具の呼び出しdef::外部の道具の呼び出し;
 use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 use crate::インストーラーの組み立て::{エディターの実行ファイルのクレート, パッケージ名def::パッケージ名};
-use crate::開発中のビルドだけのクレート名::{ゲームのDLLのクレート名, 開発用のエディターのクレート名};
+use crate::エディターの開発用の実行ファイルのクレート名::エディターの開発用の実行ファイルのクレート名;
+use crate::開発中のビルドだけのクレート名::ゲームのDLLのクレート名;
 
 /// 開発中のビルドだけが rustc へ渡す指定。標準ライブラリをDLLにし、panic をDLLの境目をまたいで巻き戻せる形にする。
 const 子へ渡すRUSTCの指定: &str = "-C prefer-dynamic -C panic=unwind";
@@ -41,6 +42,7 @@ impl<'参照> 開発中のビルドの起動<'参照> {
     /// cargo に開発中のビルドを1回組ませ、標準出力(1行に1つのJSON)を返す。
     pub(super) fn try_組む(&self) -> Result<Cargoの出力, 外部の道具の呼び出しError> {
         let エディター = エディターの実行ファイルのクレート::クレート名();
+        let 開発用のエディター = エディターの開発用の実行ファイルのクレート名;
         let mut 命令 = Command::new("cargo");
         命令
             .current_dir(self.リポジトリ.外部の道具へ渡すパス())
@@ -51,9 +53,9 @@ impl<'参照> 開発中のビルドの起動<'参照> {
             .arg("--features")
             .arg(format!("{エディター}/{エディターの試遊の機能}"))
             .arg("-p")
-            .arg(開発用のエディターのクレート名)
+            .arg(&開発用のエディター)
             .arg("--features")
-            .arg(format!("{開発用のエディターのクレート名}/{開発用のエディターの試遊の機能}"))
+            .arg(format!("{開発用のエディター}/{開発用のエディターの試遊の機能}"))
             .arg("-p")
             .arg(ゲームのDLLのクレート)
             .arg("--features")
@@ -62,7 +64,7 @@ impl<'参照> 開発中のビルドの起動<'参照> {
             .env("RUSTFLAGS", 子へ渡すRUSTCの指定)
             .stderr(Stdio::inherit());
         println!(
-            "> RUSTFLAGS=\"{子へ渡すRUSTCの指定}\" cargo build --target {} -p {エディター} --features {エディター}/{エディターの試遊の機能} -p {開発用のエディターのクレート名} --features {開発用のエディターのクレート名}/{開発用のエディターの試遊の機能} -p {ゲームのDLLのクレート} --features {ゲームのDLLのクレート名}/{ゲームのDLLのエディターの機能}",
+            "> RUSTFLAGS=\"{子へ渡すRUSTCの指定}\" cargo build --target {} -p {エディター} --features {エディター}/{エディターの試遊の機能} -p {開発用のエディター} --features {開発用のエディター}/{開発用のエディターの試遊の機能} -p {ゲームのDLLのクレート} --features {ゲームのDLLのクレート名}/{ゲームのDLLのエディターの機能}",
             self.ホスト
         );
         外部の道具の呼び出し::new(Cargoの出力::道具の名前, 命令).try_read標準出力().map(Cargoの出力::from標準出力)
