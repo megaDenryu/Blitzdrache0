@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use gltf::{Document, Node};
 
-/// ノードの到達範囲とは、ファイルのどれかのシーンの根から、子をたどって届くノードの集まりのことである。閉路や2つの親を持つ壊れた木でも、数えるだけで止まる。
+/// ノードの到達範囲とは、ファイルのどれかのシーンの根から、子をたどって届くノードの集まりのことである。閉路や2つの親を持つ壊れた木でも、無限に回らずに数え終える。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct ノードの到達範囲 {
     届いたか: Vec<bool>,
@@ -14,11 +14,11 @@ impl M不変Data for ノードの到達範囲 {}
 impl MValueObject for ノードの到達範囲 {}
 
 impl ノードの到達範囲 {
-    /// ファイルの全部のシーンの根から届くノードを求める。
-    pub(crate) fn from全部のシーン(文書: &Document) -> Self {
-        let ノードlist: Vec<Node> = 文書.nodes().collect();
+    /// ファイルの全部のシーンの根からたどれるノードを集める。
+    pub(crate) fn from全部のシーン(gltf: &Document) -> Self {
+        let ノードlist: Vec<Node> = gltf.nodes().collect();
         let mut 届いたか = vec![false; ノードlist.len()];
-        let mut 積んだ番号: Vec<usize> = 文書.scenes().flat_map(|シーン| シーン.nodes().map(|ノード| ノード.index()).collect::<Vec<_>>()).collect();
+        let mut 積んだ番号: Vec<usize> = gltf.scenes().flat_map(|シーン| シーン.nodes().map(|ノード| ノード.index()).collect::<Vec<_>>()).collect();
         while let Some(番号) = 積んだ番号.pop() {
             if 届いたか[番号] {
                 continue;

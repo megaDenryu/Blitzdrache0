@@ -14,8 +14,8 @@
 mod シーンの取り込みerror;
 #[path = "シーンの木のread_error.rs"]
 mod シーンの木のread_error;
-#[path = "シーンの木の歩き手def.rs"]
-mod シーンの木の歩き手def;
+#[path = "シーンの木の走査器def.rs"]
+mod シーンの木の走査器def;
 #[path = "ノードの到達範囲def.rs"]
 mod ノードの到達範囲def;
 #[path = "ノードの材料def.rs"]
@@ -30,8 +30,8 @@ mod ノードの親def;
 mod ノードの持ち込みの組み立てdef;
 #[path = "メッシュのread_error.rs"]
 mod メッシュのread_error;
-#[path = "メッシュの形づくりdef.rs"]
-mod メッシュの形づくりdef;
+#[path = "メッシュの読み込み器def.rs"]
+mod メッシュの読み込み器def;
 #[path = "メッシュの組み立て器def.rs"]
 mod メッシュの組み立て器def;
 #[path = "三角形def.rs"]
@@ -74,26 +74,26 @@ mod 画像の持ち込みの組み立てdef;
 mod 識別子の起点def;
 #[path = "外部の参照def.rs"]
 mod 外部の参照def;
-#[path = "外部の参照の中身mapdef.rs"]
-mod 外部の参照の中身mapdef;
+#[path = "外部の参照の中身map.rs"]
+mod 外部の参照の中身map;
 #[path = "外部の参照の解決error.rs"]
 mod 外部の参照の解決error;
 #[path = "形の材料def.rs"]
 mod 形の材料def;
-#[path = "形の材料の仕上げdef.rs"]
-mod 形の材料の仕上げdef;
+#[path = "形の材料の組み立てdef.rs"]
+mod 形の材料の組み立てdef;
 #[path = "形の材料の番号def.rs"]
 mod 形の材料の番号def;
-#[path = "形の集め手def.rs"]
-mod 形の集め手def;
+#[path = "形の収集器def.rs"]
+mod 形の収集器def;
 #[path = "捨てた頂点の属性kind.rs"]
 mod 捨てた頂点の属性kind;
-#[path = "文書全体の知らせ.rs"]
-mod 文書全体の知らせ;
+#[path = "ファイル全体の知らせ.rs"]
+mod ファイル全体の知らせ;
 #[path = "書かれた参照def.rs"]
 mod 書かれた参照def;
-#[path = "材質と画像の集め手def.rs"]
-mod 材質と画像の集め手def;
+#[path = "材質と画像の収集器def.rs"]
+mod 材質と画像の収集器def;
 #[path = "材質のread_error.rs"]
 mod 材質のread_error;
 #[path = "材質の捨てた欄kind.rs"]
@@ -102,16 +102,16 @@ mod 材質の捨てた欄kind;
 mod 材質の材料def;
 #[path = "材質の材料の番号def.rs"]
 mod 材質の材料の番号def;
-#[path = "歩いたノードdef.rs"]
-mod 歩いたノードdef;
-#[path = "画像の中身の取り出しdef.rs"]
-mod 画像の中身の取り出しdef;
+#[path = "読んだノードdef.rs"]
+mod 読んだノードdef;
+#[path = "画像のバイト列の解決器def.rs"]
+mod 画像のバイト列の解決器def;
 #[path = "画像の材料def.rs"]
 mod 画像の材料def;
 #[path = "画像の材料の番号def.rs"]
 mod 画像の材料の番号def;
-#[path = "知らせの集め手def.rs"]
-mod 知らせの集め手def;
+#[path = "知らせの収集器def.rs"]
+mod 知らせの収集器def;
 #[path = "解決したバッファdef.rs"]
 mod 解決したバッファdef;
 #[path = "読んだgltfdef.rs"]
@@ -129,24 +129,24 @@ pub use 取り込みの結果def::取り込みの結果;
 pub use 取り込みの知らせdef::取り込みの知らせ;
 pub use 取り込むgltfのparse_error::取り込むglTFのparseError;
 pub use 外部の参照def::外部の参照;
-pub use 外部の参照の中身mapdef::外部の参照の中身Map;
+pub use 外部の参照の中身map::外部の参照の中身Map;
 pub use 外部の参照の解決error::外部の参照の解決Error;
 pub use 捨てた頂点の属性kind::捨てた頂点の属性Kind;
 pub use 材質のread_error::材質のreadError;
 pub use 材質の捨てた欄kind::材質の捨てた欄Kind;
 pub use 読んだgltfdef::読んだglTF;
 
-pub(crate) use シーンの木の歩き手def::シーンの木の歩き手;
+pub(crate) use シーンの木の走査器def::シーンの木の走査器;
 pub(crate) use ノードの到達範囲def::ノードの到達範囲;
 pub(crate) use ノードの材料def::ノードの材料;
 pub(crate) use ノードの番号def::ノードの番号;
 pub(crate) use ノードの行列def::ノードの行列;
 pub(crate) use ノードの親def::ノードの親;
-pub(crate) use メッシュの形づくりdef::メッシュの形づくり;
+pub(crate) use メッシュの読み込み器def::メッシュの読み込み器;
 pub(crate) use メッシュの組み立て器def::メッシュの組み立て器;
 pub(crate) use ノードの持ち込みの組み立てdef::ノードの持ち込みの組み立て;
 pub(crate) use 三角形def::三角形;
-pub(crate) use 三角形の並べ方::三角形のmodeか;
+pub(crate) use 三角形の並べ方::三角形を作れる形式か;
 pub(crate) use 中間の形の組み立てdef::中間の形の組み立て;
 pub(crate) use 仕上がったメッシュdef::仕上がったメッシュ;
 pub(crate) use 使うデータdef::使うデータ;
@@ -157,20 +157,20 @@ pub(crate) use 形の持ち込みの組み立てdef::形の持ち込みの組み
 pub(crate) use 材質の持ち込みの組み立てdef::材質の持ち込みの組み立て;
 pub(crate) use 画像の持ち込みの組み立てdef::画像の持ち込みの組み立て;
 pub(crate) use 識別子の起点def::識別子の起点;
-pub(crate) use 基本色の画像の選び方::写す基本色の画像;
+pub(crate) use 基本色の画像の選び方::取り込む基本色の画像;
 pub(crate) use 形の材料def::形の材料;
-pub(crate) use 形の材料の仕上げdef::形の材料の仕上げ;
+pub(crate) use 形の材料の組み立てdef::形の材料の組み立て;
 pub(crate) use 形の材料の番号def::形の材料の番号;
-pub(crate) use 形の集め手def::形の集め手;
+pub(crate) use 形の収集器def::形の収集器;
 pub(crate) use 書かれた参照def::書かれた参照;
-pub(crate) use 材質と画像の集め手def::材質と画像の集め手;
+pub(crate) use 材質と画像の収集器def::材質と画像の収集器;
 pub(crate) use 材質の材料def::材質の材料;
 pub(crate) use 材質の材料の番号def::材質の材料の番号;
-pub(crate) use 歩いたノードdef::歩いたノード;
-pub(crate) use 画像の中身の取り出しdef::画像の中身の取り出し;
+pub(crate) use 読んだノードdef::読んだノード;
+pub(crate) use 画像のバイト列の解決器def::画像のバイト列の解決器;
 pub(crate) use 画像の材料def::画像の材料;
 pub(crate) use 画像の材料の番号def::画像の材料の番号;
-pub(crate) use 知らせの集め手def::知らせの集め手;
+pub(crate) use 知らせの収集器def::知らせの収集器;
 pub(crate) use 解決したバッファdef::解決したバッファ;
 pub(crate) use 読んだプリミティブdef::読んだプリミティブ;
 pub(crate) use 鏡写しの偶奇def::鏡写しの偶奇;

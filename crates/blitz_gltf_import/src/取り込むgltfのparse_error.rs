@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 /// 取り込むglTFのparseErrorとは、glTF のバイト列を読んで「読んだ glTF」を作れなかった理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 取り込むglTFのparseError {
-    /// ファイルが壊れているか、glTF 2.0 の検証を通らない。
+    /// ファイルが壊れているか、glTF 2.0 の形式の検査を通らない。
     #[error("glTF を読めない: {理由}")]
     読めない {
         /// 読めなかった理由。

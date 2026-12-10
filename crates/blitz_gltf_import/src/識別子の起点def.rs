@@ -32,26 +32,26 @@ impl 識別子の起点 {
 
     /// 起点から数えて添字番目のゲームオブジェクトの識別子。
     pub(crate) fn try_calcゲームオブジェクトの識別子(&self, 添字: usize) -> Result<ゲームオブジェクトの識別子, 取り込みのコマンドの生成Error> {
-        連番(self.ゲームオブジェクト, 添字, "ゲームオブジェクト").map(ゲームオブジェクトの識別子::from番号)
+        try_calc連番(self.ゲームオブジェクト, 添字, "ゲームオブジェクト").map(ゲームオブジェクトの識別子::from番号)
     }
 
     /// 起点から数えて添字番目の形の識別子。
     pub(crate) fn try_calc形の識別子(&self, 添字: usize) -> Result<形の識別子, 取り込みのコマンドの生成Error> {
-        連番(self.形, 添字, "形").map(形の識別子::from番号)
+        try_calc連番(self.形, 添字, "形").map(形の識別子::from番号)
     }
 
     /// 起点から数えて添字番目の画像の識別子。
     pub(crate) fn try_calc画像の識別子(&self, 添字: usize) -> Result<画像の識別子, 取り込みのコマンドの生成Error> {
-        連番(self.画像, 添字, "画像").map(画像の識別子::from番号)
+        try_calc連番(self.画像, 添字, "画像").map(画像の識別子::from番号)
     }
 
     /// 起点から数えて添字番目の材質の識別子。
     pub(crate) fn try_calc材質の識別子(&self, 添字: usize) -> Result<材質の識別子, 取り込みのコマンドの生成Error> {
-        連番(self.材質, 添字, "材質").map(材質の識別子::from番号)
+        try_calc連番(self.材質, 添字, "材質").map(材質の識別子::from番号)
     }
 }
 
 // 起点に添字を足した番号。足した結果が u32 に収まらなければ断る。
-fn 連番(起点: u32, 添字: usize, 種類: &'static str) -> Result<u32, 取り込みのコマンドの生成Error> {
+fn try_calc連番(起点: u32, 添字: usize, 種類: &'static str) -> Result<u32, 取り込みのコマンドの生成Error> {
     u32::try_from(添字).ok().and_then(|差| 起点.checked_add(差)).ok_or(取り込みのコマンドの生成Error::識別子を発行しきれない { 種類 })
 }

@@ -15,8 +15,8 @@ mod ワールド変換を保つローカル変換の近似def;
 mod 共有の数def;
 #[path = "木の形/先行順のノードの列からの組み立て.rs"]
 mod 先行順のノードの列からの組み立て;
-#[path = "木の形/形ごとの共有の数mapdef.rs"]
-mod 形ごとの共有の数mapdef;
+#[path = "木の形/形ごとの共有の数map.rs"]
+mod 形ごとの共有の数map;
 #[path = "木の形/形ごとの共有の数の計算.rs"]
 mod 形ごとの共有の数の計算;
 #[path = "木の形/木のノードdef.rs"]
@@ -27,6 +27,6 @@ pub(crate) use ゲームオブジェクトの木def::ノードの差し替え;
 pub use ゲームオブジェクトの木の生成error::ゲームオブジェクトの木の生成Error;
 pub use ワールド変換を保つローカル変換の近似def::ワールド変換を保つローカル変換の近似;
 pub use 共有の数def::共有の数;
-pub use 形ごとの共有の数mapdef::形ごとの共有の数Map;
+pub use 形ごとの共有の数map::形ごとの共有の数Map;
 pub(crate) use 先行順のノードの列からの組み立て::先行順のノード;
 pub(crate) use 木のノードdef::木のノード;

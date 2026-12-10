@@ -9,7 +9,7 @@ use gltf::{
 use crate::三角形の並べ方::並べる;
 use crate::{メッシュのreadError, 解決したバッファ};
 
-/// 読んだプリミティブとは、三角形のプリミティブ1つの、位置(f32 の3成分で有限)・三角形の索引の組・TEXCOORD_0(有れば。位置と同じ数で有限)のことである。索引は、頂点の数より小さいことを確かめてある。
+/// 読んだプリミティブとは、三角形のプリミティブ1つの、位置(f32 の3成分で有限)・三角形の索引の組・TEXCOORD_0(有れば。位置と同じ数で有限)のことである。索引は、頂点の数より小さいことを確認してある。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 読んだプリミティブ {
     位置list: Vec<[f32; 3]>,
@@ -40,8 +40,8 @@ impl 読んだプリミティブ {
             Some(_) => 読み手.read_indices().ok_or_else(索引を読めない)?.into_u32().collect(),
             None => (0..u32::try_from(位置list.len()).map_err(|_| 位置を読めない())?).collect(),
         };
-        if let Some(範囲の外) = 索引list.iter().find(|索引| !usize::try_from(**索引).is_ok_and(|添字| 添字 < 位置list.len())) {
-            return Err(メッシュのreadError::索引が頂点の数を超える { メッシュ名: 名前(), 索引: *範囲の外, 頂点の数: 位置list.len() });
+        if let Some(範囲外の索引) = 索引list.iter().find(|索引| !usize::try_from(**索引).is_ok_and(|添字| 添字 < 位置list.len())) {
+            return Err(メッシュのreadError::索引が範囲の外 { メッシュ名: 名前(), 索引: *範囲外の索引, 頂点の数: 位置list.len() });
         }
         let 三角形list = 並べる(プリミティブ.mode(), &索引list).ok_or_else(|| メッシュのreadError::三角形の索引の数が3の倍数でない { メッシュ名: 名前(), 索引の数: 索引list.len() })?;
         let uvを読めない = || メッシュのreadError::UVを読めない { メッシュ名: 名前() };
@@ -75,12 +75,12 @@ impl 読んだプリミティブ {
     }
 }
 
-// 索引として読める accessor(スカラーの符号なし整数)か。`gltf` の読み手は、これ以外の型を読むと panic するため、先に確かめる。
+// 索引として読める accessor(スカラーの符号なし整数)か。`gltf` の読み手は、これ以外の型を読むと panic するため、先に確認する。
 fn 索引のaccessorか(accessor: &Accessor) -> bool {
     accessor.dimensions() == Dimensions::Scalar && matches!(accessor.data_type(), DataType::U8 | DataType::U16 | DataType::U32)
 }
 
-// TEXCOORD_0 として読める accessor(2成分で、f32 か正規化した符号なし整数)か。`gltf` の読み手は、これ以外の型を読むと panic するため、先に確かめる。
+// TEXCOORD_0 として読める accessor(2成分で、f32 か正規化した符号なし整数)か。`gltf` の読み手は、これ以外の型を読むと panic するため、先に確認する。
 fn uvのaccessorか(accessor: &Accessor) -> bool {
     accessor.dimensions() == Dimensions::Vec2 && matches!(accessor.data_type(), DataType::F32 | DataType::U8 | DataType::U16)
 }

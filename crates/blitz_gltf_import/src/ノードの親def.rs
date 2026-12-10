@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::ノードの番号;
 
-/// ノードの親とは、ノードの材料の親のことであり、呼び出し側が作る取り込む根か、列の中の前にあるノードのどちらかである。
+/// ノードの親とは、ノードの材料の親のことであり、取り込む根か、列の中の前にあるノードのどちらかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum ノードの親 {
     /// シーンの根のノードであり、親は取り込む根である。

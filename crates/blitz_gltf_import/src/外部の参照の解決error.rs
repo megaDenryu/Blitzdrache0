@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 外部の参照の解決Error {
     /// URI が `data:` 以外の scheme を持つか、絶対パスで、外の場所を指す。
-    #[error("外の場所を指す参照は読まない: {参照の表記}")]
+    #[error("外の場所(絶対パスや別スキーム)を指す参照は読まない: {参照の表記}")]
     外の場所を指す参照 {
         /// glTF に書かれた URI。
         参照の表記: String,

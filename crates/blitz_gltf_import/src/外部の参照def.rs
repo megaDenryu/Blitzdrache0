@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 外部の参照とは、glTF が buffer か画像の中身を別のファイルとして指す参照のことであり、glTF に書かれた URI と、URI の `%` の符号化を戻した相対パスの表記の組である。
+/// 外部の参照とは、glTF で buffer か画像の中身として別のファイルを指す参照のことであり、glTF に書かれた URI と、URI の `%` の符号化を戻した相対パスの表記の組である。
 /// 呼び出し側は、選んだファイルのフォルダーから相対パスの表記でファイルを読み、書かれた URI からバイト列への表にして渡す。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 外部の参照 {

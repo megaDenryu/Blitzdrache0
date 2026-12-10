@@ -1,4 +1,4 @@
-//! 画像の持ち込みの組み立て: 画像の材料の列を、持ち込む画像の列にする。画像の数の上限は、どの画像も復号する前に確かめる(決め8)。
+//! 画像の持ち込みの組み立て: 画像の材料の列を、持ち込む画像の列にする。画像の数の上限は、どの画像も復号する前に確認する(決め8)。
 
 use blitz_model_editing_core::{画像, 画像の寸法, 画素の色, 名前付きの画像Map};
 use blitz_prefab_editing_core::持ち込む画像;
@@ -20,18 +20,18 @@ impl<'a> 画像の持ち込みの組み立て<'a> {
 
     /// 持ち込む画像の列を作る。画像の数が上限を超えれば、復号せずに断る。復号できない画像は、名前を添えて断る。
     pub(crate) fn try_組み立てる(&self) -> Result<Vec<持ち込む画像>, 取り込みのコマンドの生成Error> {
-        self.try_画像の数を確かめる()?;
+        self.check画像の数()?;
         self.画像list.iter().enumerate().map(|(添字, 材料)| self.try_持ち込む画像にする(添字, 材料)).collect()
     }
 
-    /// 取り込む画像と同じ識別子と名前を持つ、中身が1画素の仮の画像の列。復号の前に、画像を除いたコマンドの決まりを確かめるために使う。
+    /// 取り込む画像と同じ識別子と名前を持つ、中身が1画素の仮の画像の列。復号の前に、画像を除いたコマンドの決まりを確認するために使う。
     pub(crate) fn try_to仮の持ち込む画像list(&self) -> Result<Vec<持ち込む画像>, 取り込みのコマンドの生成Error> {
         let 仮の中身 = 画像::from一色(画像の寸法::default(), 画素の色::default());
         self.画像list.iter().enumerate().map(|(添字, 材料)| Ok(持ち込む画像::from識別子と名前と中身(self.起点.try_calc画像の識別子(添字)?, 材料.名前().clone(), 仮の中身.clone()))).collect()
     }
 
     /// 取り込む画像の数に、プレハブが今持つ数を足すと上限を超えるなら断る。どの画像も復号しない。
-    pub(crate) fn try_画像の数を確かめる(&self) -> Result<(), 取り込みのコマンドの生成Error> {
+    pub(crate) fn check画像の数(&self) -> Result<(), 取り込みのコマンドの生成Error> {
         let 上限 = 名前付きの画像Map::画像の数の上限;
         if self.今の画像の数.saturating_add(self.画像list.len()) > 上限 {
             return Err(取り込みのコマンドの生成Error::画像が多すぎる { 今の数: self.今の画像の数, 足す数: self.画像list.len(), 上限 });

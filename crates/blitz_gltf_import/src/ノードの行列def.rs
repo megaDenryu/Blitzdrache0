@@ -13,7 +13,7 @@ impl M不変Data for ノードの行列 {}
 impl MValueObject for ノードの行列 {}
 
 impl ノードの行列 {
-    /// 列優先の4×4の配列から作る。glTF の `Node::transform().matrix()` の戻り値がこの並びである。
+    /// 列優先の4×4の配列から作る。glTF の `Node::transform().matrix()` の戻り値がこの並び順である。
     pub(crate) fn from列優先配列(列: [[f32; 4]; 4]) -> Self {
         Self { 列 }
     }
@@ -23,7 +23,7 @@ impl ノードの行列 {
         self.列.iter().flatten().all(|成分| 成分.is_finite())
     }
 
-    /// 左上の3×3(線形の部分)の行列式。倍精度で求める。
+    /// 左上の3×3(線形の部分)の行列式。倍精度で計算する。
     pub(crate) fn 線形の部分の行列式(&self) -> f64 {
         let [x, y, z] = [0, 1, 2].map(|c| [0, 1, 2].map(|r| f64::from(self.列[c][r])));
         x[0] * (y[1] * z[2] - y[2] * z[1]) - x[1] * (y[0] * z[2] - y[2] * z[0]) + x[2] * (y[0] * z[1] - y[1] * z[0])

@@ -19,14 +19,14 @@ impl<'a> 形の持ち込みの組み立て<'a> {
         Self { 形list, 起点 }
     }
 
-    /// 新しい形の列を作る。識別子は、起点から材料の並びの順に連番で当てる。
+    /// 新しい形の列を作る。識別子は、起点から材料の列の順に連番で当てる。
     pub(crate) fn try_組み立てる(&self) -> Result<Vec<新しい形>, 取り込みのコマンドの生成Error> {
         self.形list.iter().enumerate().map(|(添字, 材料)| self.try_新しい形にする(添字, 材料)).collect()
     }
 
     fn try_新しい形にする(&self, 添字: usize, 材料: &形の材料) -> Result<新しい形, 取り込みのコマンドの生成Error> {
         let 形名 = 材料.名前().文字列();
-        let 面list = 材料.面list().iter().map(|面| try_頂点の番号の列にする(面, 形名)).collect::<Result<Vec<_>, _>>()?;
+        let 面list = 材料.面list().iter().map(|面| try_to頂点の番号list(面, 形名)).collect::<Result<Vec<_>, _>>()?;
         let メッシュ = 取り込んだメッシュ::try_from頂点と面(材料.頂点の位置list().to_vec(), 面list)
             .map_err(|理由| 取り込みのコマンドの生成Error::取り込んだメッシュを作れない { 形名: 形名.to_owned(), 理由 })?;
         let 材質list = self.try_面の材質の列にする(材料)?;
@@ -54,7 +54,7 @@ impl<'a> 形の持ち込みの組み立て<'a> {
 }
 
 // 三角形の頂点の添字3つを、取り込んだ頂点の番号の列にする。
-fn try_頂点の番号の列にする(面: &三角形, 形名: &str) -> Result<Vec<取り込んだ頂点の番号>, 取り込みのコマンドの生成Error> {
+fn try_to頂点の番号list(面: &三角形, 形名: &str) -> Result<Vec<取り込んだ頂点の番号>, 取り込みのコマンドの生成Error> {
     面.頂点の添字()
         .into_iter()
         .map(|添字| u32::try_from(添字).map(取り込んだ頂点の番号::from番号).map_err(|_| 取り込みのコマンドの生成Error::頂点の番号が数えられる数を超える { 形名: 形名.to_owned() }))

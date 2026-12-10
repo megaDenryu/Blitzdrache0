@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use gltf::{image::Source, Accessor, Document, Primitive, Semantic};
 
-use crate::{三角形のmodeか, 写す基本色の画像, 歩いたノード};
+use crate::{三角形を作れる形式か, 取り込む基本色の画像, 読んだノード};
 
 /// 使うデータとは、取り込むシーンのノードが指すメッシュから、取り込む(三角形の)プリミティブが読む accessor の buffer と、取り込む材質が使う基本色の画像と、その画像が bufferView で指す buffer を集めたもののことである。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -14,22 +14,22 @@ pub(crate) struct 使うデータ {
 }
 
 impl 使うデータ {
-    /// 歩いたノードが指すメッシュから集める。
-    pub(crate) fn from歩いたノード(文書: &Document, ノードlist: &[歩いたノード]) -> Self {
-        let mut 使う = Self::default();
+    /// 読んだノードが指すメッシュから集める。
+    pub(crate) fn from読んだノード(gltf: &Document, ノードlist: &[読んだノード]) -> Self {
+        let mut データ = Self::default();
         let メッシュの番号set: BTreeSet<usize> = ノードlist.iter().filter_map(|ノード| ノード.gltfのメッシュの番号()).collect();
-        for メッシュ in 文書.meshes().filter(|メッシュ| メッシュの番号set.contains(&メッシュ.index())) {
-            for プリミティブ in メッシュ.primitives().filter(|プリミティブ| 三角形のmodeか(プリミティブ.mode())) {
-                使う.プリミティブのbufferを足す(&プリミティブ);
-                if let Some(画像) = 写す基本色の画像(&プリミティブ.material()) {
-                    使う.画像の番号set.insert(画像.index());
+        for メッシュ in gltf.meshes().filter(|メッシュ| メッシュの番号set.contains(&メッシュ.index())) {
+            for プリミティブ in メッシュ.primitives().filter(|プリミティブ| 三角形を作れる形式か(プリミティブ.mode())) {
+                データ.プリミティブのbufferを足す(&プリミティブ);
+                if let Some(画像) = 取り込む基本色の画像(&プリミティブ.material()) {
+                    データ.画像の番号set.insert(画像.index());
                     if let Source::View { view, .. } = 画像.source() {
-                        使う.bufferの番号set.insert(view.buffer().index());
+                        データ.bufferの番号set.insert(view.buffer().index());
                     }
                 }
             }
         }
-        使う
+        データ
     }
 
     /// 使う buffer の番号。
@@ -43,8 +43,8 @@ impl 使うデータ {
     }
 
     fn プリミティブのbufferを足す(&mut self, プリミティブ: &Primitive) {
-        let 読むaccessorlist = [プリミティブ.get(&Semantic::Positions), プリミティブ.indices(), プリミティブ.get(&Semantic::TexCoords(0))];
-        for accessor in 読むaccessorlist.iter().flatten() {
+        let 使うaccessorlist = [プリミティブ.get(&Semantic::Positions), プリミティブ.indices(), プリミティブ.get(&Semantic::TexCoords(0))];
+        for accessor in 使うaccessorlist.iter().flatten() {
             self.accessorのbufferを足す(accessor);
         }
     }
@@ -53,9 +53,9 @@ impl 使うデータ {
         if let Some(view) = accessor.view() {
             self.bufferの番号set.insert(view.buffer().index());
         }
-        if let Some(疎) = accessor.sparse() {
-            self.bufferの番号set.insert(疎.indices().view().buffer().index());
-            self.bufferの番号set.insert(疎.values().view().buffer().index());
+        if let Some(疎データ) = accessor.sparse() {
+            self.bufferの番号set.insert(疎データ.indices().view().buffer().index());
+            self.bufferの番号set.insert(疎データ.values().view().buffer().index());
         }
     }
 }
