@@ -1,6 +1,6 @@
 export { 位置がずれるか, 位置で指すか } from './コマンドの性質.ts'
 export { 適用後に選ぶ場面 } from './適用後に選ぶ場面.ts'
-export type { 送る要求 } from './送る要求.ts'
+export type { 送る要求, 場面を複写して足す要求 } from './送る要求.ts'
 export { type 文の判定結果, 文を判定する } from './文を判定する.ts'
 export { 文を変えるコマンド } from './文を変えるコマンド.ts'
 export { type 会話の行の宛先, type 欄の鍵, type 文字の欄の宛先, 位置で指す宛先か, 宛先の鍵, 無しにできる宛先か } from './文字の欄の宛先.ts'

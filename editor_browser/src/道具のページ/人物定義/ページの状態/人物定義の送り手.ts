@@ -1,8 +1,8 @@
 import type { 人物定義の道具のコマンドの素データ } from '../../../生成/人物定義.ts'
-import { type 文字の欄の宛先, 位置がずれるか, 位置で指す宛先か, 位置で指すか, 適用後に選ぶ場面, 文を変えるコマンド, 文を判定する, type 送る要求 } from '../操作/index.ts'
-import type { 下書き帳 } from './下書き帳.ts'
+import { 位置がずれるか, 位置で指すか, type 場面を複写して足す要求, 場面を複写して足すコマンド, 適用後に選ぶ場面, type 送る要求 } from '../操作/index.ts'
 import type { 位置がずれた回数 } from './位置がずれた回数.ts'
 import type { 映した内容と窓口, 送り先 } from './映した内容と窓口.ts'
+import type { 文字の欄の確定の送り手 } from './文字の欄の確定の送り手.ts'
 import type { 送信結果の反映 } from './送信結果の反映.ts'
 import type { 見せ方の状態 } from './見せ方の状態.ts'
 
@@ -17,9 +17,9 @@ export class 人物定義の送り手 {
 
     constructor(
         private readonly 映し: 映した内容と窓口,
-        private readonly 下書き帳: 下書き帳,
         private readonly 見せ方: 見せ方の状態,
         private readonly ずれ: 位置がずれた回数,
+        private readonly 文字の欄の送り手: 文字の欄の確定の送り手,
         private readonly 反映: 送信結果の反映,
         private readonly 変化の知らせ先: () => void,
     ) {}
@@ -60,46 +60,21 @@ export class 人物定義の送り手 {
     // 処理が投げても、列を止めない。列に残る後続の要求を送れなくするより、投げた要求1つを捨てて、誤りを見えるところへ出す。
     private async 要求を1つ処理する(要求: 送る要求, 先: 送り先): Promise<void> {
         try {
-            if (要求.種類 === '文字の欄の確定') await this.文字の欄を送る(要求.宛先, 要求.文, 先)
-            else await this.操作を送る(要求.コマンド, 要求.受けたときの位置がずれた回数, 先)
+            switch (要求.種類) {
+                case '文字の欄の確定':
+                    await this.文字の欄の送り手.送る(要求.宛先, 要求.文, 先)
+                    break
+                case '操作':
+                    await this.操作を送る(要求.コマンド, 要求.受けたときの位置がずれた回数, 先)
+                    break
+                case '場面を複写して足す':
+                    await this.場面の複写を送る(要求, 先)
+                    break
+            }
         } catch (誤り) {
             console.error('人物定義の要求を送れなかった', 誤り)
         }
         this.変化の知らせ先()
-    }
-
-    private async 文字の欄を送る(宛先: 文字の欄の宛先, 文: string, 先: 送り先): Promise<void> {
-        const 下書き = this.下書き帳.探す(宛先)
-        if (下書き === undefined) return
-        if (位置で指す宛先か(宛先) && 下書き.打ち始めたときの位置がずれた回数 < this.ずれ.今()) {
-            this.反映.食い違った(宛先)
-            return
-        }
-        switch (文を判定する(宛先, 文, 下書き.コピー, 先.素データ)) {
-            case '素データと同じ':
-                this.反映.文が素データへ入った(宛先, 文)
-                return
-            case '食い違った':
-                this.反映.食い違った(宛先)
-                return
-            case '送る':
-                await this.変えるコマンドを送る(宛先, 文, 先)
-        }
-    }
-
-    private async 変えるコマンドを送る(宛先: 文字の欄の宛先, 文: string, 先: 送り先): Promise<void> {
-        const コマンド = 文を変えるコマンド(先.素データ, 宛先, 文)
-        if (コマンド === undefined) {
-            this.反映.食い違った(宛先)
-            return
-        }
-        const 結果 = await 先.窓口.コマンドの列を送る([コマンド])
-        if (結果.種類 === '適用した') {
-            this.反映.文が素データへ入った(宛先, 文)
-            return
-        }
-        this.反映.文が適用されなかった(宛先)
-        this.ずれ.送信の結果を受けて増やす(結果)
     }
 
     private async 操作を送る(コマンド: 人物定義の道具のコマンドの素データ, 受けた回数: number, 先: 送り先): Promise<void> {
@@ -107,6 +82,20 @@ export class 人物定義の送り手 {
             this.反映.操作を送らなかった()
             return
         }
+        await this.コマンドを送る(コマンド, 先)
+    }
+
+    // 送る直前の素データから場面を写す。元の場面が素データに無いか、位置がずれていれば、別の場面を写すおそれがあるため、送らずに知らせる。
+    private async 場面の複写を送る(要求: 場面を複写して足す要求, 先: 送り先): Promise<void> {
+        const コマンド = 場面を複写して足すコマンド(先.素データ, 要求.元の番号)
+        if (コマンド === undefined || 要求.受けたときの位置がずれた回数 < this.ずれ.今()) {
+            this.反映.操作を送らなかった()
+            return
+        }
+        await this.コマンドを送る(コマンド, 先)
+    }
+
+    private async コマンドを送る(コマンド: 人物定義の道具のコマンドの素データ, 先: 送り先): Promise<void> {
         const 選ぶ場面 = 適用後に選ぶ場面(コマンド, this.見せ方.場面の番号(), 先.素データ.場面list.length)
         const 結果 = await 先.窓口.コマンドの列を送る([コマンド])
         if (結果.種類 !== '適用した') {

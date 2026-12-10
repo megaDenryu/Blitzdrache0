@@ -1,7 +1,6 @@
 import { DivC } from 'sengen-ui'
 import { 押せるボタン } from '../../../シェル/道具のページの契約/index.ts'
 import type { 人物定義の表示用の素データ } from '../../../生成/人物定義.ts'
-import { 場面を複写して足すコマンド } from '../操作/index.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
 import { 文のラベル } from '../共通/文のラベル.ts'
 import { 確認つきの場面を消すボタン } from './確認つきの場面を消すボタン.ts'
@@ -43,8 +42,8 @@ export class 場面の操作帯 extends DivC {
     }
 
     private 複写する(): void {
-        const 選択 = this.状態.選んでいる場面()
-        if (選択 !== undefined) this.状態.操作を渡す(場面を複写して足すコマンド(選択.場面, 選択.番号))
+        const 番号 = this.状態.選んでいる場面()?.番号
+        if (番号 !== undefined) this.状態.場面を複写して足す(番号)
     }
 
     private 消す(): void {
