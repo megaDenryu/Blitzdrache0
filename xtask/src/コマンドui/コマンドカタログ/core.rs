@@ -5,7 +5,7 @@
 use super::argument::省略したときの扱い::受け付けずに聞き直す;
 use super::argument::{引数定義, 選択肢};
 use super::entry::コマンド項目;
-use crate::verify::{マージの前を指定する引数, 最初の失敗で止める指定の引数, 消さずに一覧だけ出す旗};
+use crate::verify::{マージの前を指定する引数, 定期の全部を指定する引数, 最初の失敗で止める指定の引数, 消さずに一覧だけ出す旗};
 use crate::描画の出力の照合::{基準の表を書き出す動作, 照合の動作};
 
 const 描画の出力の照合の動作の選択肢一覧: &[選択肢] = &[
@@ -21,9 +21,16 @@ const 描画の出力の照合の引数定義: &[引数定義] = &[
 pub(super) const 一覧: &[コマンド項目] = &[
     コマンド項目::from引数定義(
         "コード健康診断の標準列",
-        "  verify [--before-merge] [--fail-fast]  コード健康診断の標準列 (conform -> design-verify -> graphite-check -> browser-contract-export -> browser-supply -> browser-type-check -> browser-lint -> fmt --check -> check -> clippy -D warnings -A dead_code -> test) を実行する。--before-merge を付けると、conform の次に scaffold-check の段が入り、clippy が dead_code も数える (-D warnings)。マージの前の最後のコード健康診断で付ける。clippy は試遊の機能 (blitz_editor/試遊) とゲームのDLLの機能 (blitz_game_rules_dll/editor) と目録を書き出す実行ファイルの機能 (blitz_game_catalog_export/editor) も付けて、機能の下のコードも見る。既定は落ちた段があっても全部の段を走らせ、最後に落ちた段を一覧で出す。--fail-fast を付けると最初に落ちた段で止める",
+        "  verify [--before-merge | --full] [--fail-fast]  コード健康診断の標準列。指定なし(任務の区切り)は conform -> design-verify -> graphite-check -> clippy -D warnings -A dead_code。--before-merge(マージの前)は scaffold-check と fmt --check を足し、clippy で dead_code も数える。どちらもビルドしない。--full(定期)はブラウザ側の4つ・ソースアセットの取り揃え・test も足した全部を回す",
         &[
-            引数定義::有無だけの旗を定義する(マージの前を指定する引数, "マージの前の最後のコード健康診断として回す。足場テストの消し忘れを調べる段を足し、clippy で dead_code も数える"),
+            引数定義::有無だけの旗を定義する(
+                マージの前を指定する引数,
+                "マージの前の最後のコード健康診断として回す。足場テストの消し忘れを調べる段と書式の確認を足し、clippy で dead_code も数える。ビルドとテストはしない",
+            ),
+            引数定義::有無だけの旗を定義する(
+                定期の全部を指定する引数,
+                "定期の全部の健康診断として回す。マージの前の段に、ブラウザ側の4つの段・ソースアセットの取り揃え・テストを足す。メインセッションが main で定期に回す",
+            ),
             引数定義::有無だけの旗を定義する(
                 最初の失敗で止める指定の引数,
                 "最初に落ちた段で止める。落ちた段があっても全部を見たいふつうのコード健康診断では付けない。前の段が落ちたら後ろの段の結果が直しの後に変わる見込みが高いときと、通ったかだけを早く知りたいときに付ける",
