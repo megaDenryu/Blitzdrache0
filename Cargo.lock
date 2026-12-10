@@ -697,7 +697,9 @@ dependencies = [
  "blitz_log",
  "blitz_math",
  "blitz_render",
+ "image",
  "thiserror 2.0.19",
+ "winit",
 ]
 
 [[package]]
