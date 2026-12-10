@@ -25,6 +25,11 @@ impl 声のフォルダーのreadError {
     pub fn 問題list(&self) -> &[声のフォルダーの問題] {
         &self.問題list
     }
+
+    /// 見つかった問題が全部、入出力の問題か(`声のフォルダーの問題::入出力の問題か`)。1つでも内容の問題があれば偽を返す。
+    pub fn 入出力の問題だけか(&self) -> bool {
+        self.問題list.iter().all(声のフォルダーの問題::入出力の問題か)
+    }
 }
 
 impl fmt::Display for 声のフォルダーのreadError {

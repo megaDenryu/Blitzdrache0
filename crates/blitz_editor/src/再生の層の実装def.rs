@@ -11,14 +11,14 @@ mod ゲームへの入力の受け取りの状態def;
 mod ゲームを再生する層def;
 #[path = "再生の層の実装def/ベイク結果のコピーdef.rs"]
 mod ベイク結果のコピーdef;
-#[path = "再生の層の実装def/人物の再ベイクdef.rs"]
-mod 人物の再ベイクdef;
 #[path = "再生の層の実装def/再生の層のお知らせ.rs"]
 mod 再生の層のお知らせ;
 #[path = "再生の層の実装def/再生の選択肢listの状態def.rs"]
 mod 再生の選択肢listの状態def;
 #[path = "再生の層の実装def/再生の選択肢の選び方def.rs"]
 mod 再生の選択肢の選び方def;
+#[path = "再生の層の実装def/再生中の再ベイクdef.rs"]
+mod 再生中の再ベイクdef;
 #[path = "再生の層の実装def/再生中の状態def.rs"]
 mod 再生中の状態def;
 #[path = "再生の層の実装def/前回の再生の選択肢def.rs"]
