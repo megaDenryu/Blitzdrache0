@@ -63,6 +63,6 @@ export function シェルを起動する(外部: シェルの外部, プロジ�
     モデル.通信の接続の状態を置く(外部.接続.状態())
     映す()
     外部.接続.開始する()
-    window.addEventListener('focus', () => void 中身係.取得し直す())
+    window.addEventListener('focus', () => void 受け手.ウインドウへ戻った())
     void 中身係.取得し直す()
 }
