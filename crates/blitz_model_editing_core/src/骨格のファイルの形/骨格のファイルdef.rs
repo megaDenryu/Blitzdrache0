@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use blitz_design::{MModelState, M不変Data};
 use blitz_editor_core::{アセットの識別子, ファイルの拡張子, 乱数の128ビット値};
 
-use super::アニメーションクリップmapの編集先def::アニメーションクリップmapの編集先;
+use super::アニメーションクリップmapの編集先def::アニメーションクリップMapの編集先;
 use super::骨格の読み方の編集先def::骨格の読み方の編集先;
 use super::{
     アニメーションクリップMap, 消した骨の重みの移し先Map, 骨格のファイルCommand, 骨格のファイルのコマンドの確認Error, 骨格のファイルの書き換え, 骨格のファイルの更新番号, 骨格のファイルの生成Error, 骨格の読み方, 骨格の読み方の生成Error,
@@ -123,7 +123,7 @@ impl 骨格のファイル {
     pub(super) fn check骨格のファイルのコマンド(&self, コマンド: &骨格のファイルCommand) -> Result<骨格のファイルの書き換え, 骨格のファイルのコマンドの確認Error> {
         let 置き換える読み方 = 骨格の読み方の編集先::from骨格の読み方(&self.読み方).checkコマンド(コマンド)?;
         let アニメーションクリップの置き換えlist = match コマンド {
-            骨格のファイルCommand::アニメーションクリップの操作(操作) => vec![アニメーションクリップmapの編集先::fromアニメーションクリップmapとモデルの骨格(&self.アニメーションクリップmap, self.モデルの骨格()).checkコマンド(操作)?],
+            骨格のファイルCommand::アニメーションクリップの操作(操作) => vec![アニメーションクリップMapの編集先::fromアニメーションクリップmapとモデルの骨格(&self.アニメーションクリップmap, self.モデルの骨格()).checkコマンド(操作)?],
             骨格のファイルCommand::骨を消す { 骨 } => self.アニメーションクリップmap.calc骨のチャンネルを消した置き換えlist(*骨),
             骨格のファイルCommand::骨を足す { .. } | 骨格のファイルCommand::骨を動かす { .. } | 骨格のファイルCommand::骨の親を変える { .. } => Vec::new(),
         };
