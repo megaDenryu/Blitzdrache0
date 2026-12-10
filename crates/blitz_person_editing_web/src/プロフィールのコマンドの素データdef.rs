@@ -5,7 +5,7 @@ use serde::Deserialize;
 
 use crate::人物定義のコマンドの素データの変換error::人物定義のコマンドの素データの変換Error;
 
-/// プロフィールのコマンドの素データとは、ブラウザが送る、人物定義のプロフィールの設定・口調・劇薬の種のどれか1つを変える操作の、検証の前の形のことである。選択肢と欄の名前は道具のコアの `プロフィールCommand` と同じである。
+/// プロフィールのコマンドの素データとは、ブラウザが送る、人物定義のプロフィールの設定・口調・劇薬の種のどれか1つを変える操作の、確認の前の形のことである。選択肢と欄の名前は道具のコアの `プロフィールCommand` と同じである。
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "種類")]

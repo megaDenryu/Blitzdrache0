@@ -154,6 +154,8 @@ mod 像の側の値を捨てる確認の答えkind;
 mod 像の側の値を捨てる確認の行の材料def;
 #[path = "像の側の値を捨てる確認待ちの並べ替えdef.rs"]
 mod 像の側の値を捨てる確認待ちの並べ替えdef;
+#[path = "元の形の欄def.rs"]
+mod 元の形の欄def;
 #[path = "動かす層def.rs"]
 mod 動かす層def;
 #[path = "届いた目録と照らし合わせの控えdef.rs"]
@@ -268,8 +270,6 @@ mod 箱の操作の押下def;
 mod 箱の操作の欄の材料def;
 #[path = "箱の操作の種類def.rs"]
 mod 箱の操作の種類def;
-#[path = "箱の欄def.rs"]
-mod 箱の欄def;
 #[path = "箱へ足す操作の計算error.rs"]
 mod 箱へ足す操作の計算error;
 #[path = "色で塗り分ける値def.rs"]
