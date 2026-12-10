@@ -63,7 +63,10 @@ impl コード健康診断の出力ルート {
         match &self.環境が指定した木 {
             None => false,
             Some(値) if Path::new(値).is_relative() => true,
-            Some(_) => self.try_いま使っている出力の木().map_or(true, |木| &木 != self.既定の出力の木()),
+            Some(_) => match self.try_いま使っている出力の木() {
+                Ok(木) => &木 != self.既定の出力の木(),
+                Err(_) => true,
+            },
         }
     }
 
