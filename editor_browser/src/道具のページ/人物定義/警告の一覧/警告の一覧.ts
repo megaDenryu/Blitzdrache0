@@ -1,15 +1,27 @@
-import { DivC } from 'sengen-ui'
+import { div, DivC } from 'sengen-ui'
 import type { 人物定義の表示用の素データ } from '../../../生成/人物定義.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
+import { 警告の行 } from './警告の行.ts'
+import { 警告の一覧のクラス, 警告の行の列のクラス, 見出しのクラス } from './style.css.ts'
 
-// 警告の一覧とは、右サイドバーに出す、警告の種類と文の一覧のことである。
-// 今は、素データを映す口の形だけを持ち、画面には何も出さない(印の属性だけを付ける)。
+// 警告の一覧とは、右サイドバーに出す、警告の種類と文の一覧のことである。場面を指す警告には、その場面を選ぶボタンを出す。
+// 警告は核が求めて素データに載せたものであり、ここでは数えない。件数は、素データの警告の並びの長さである。
+// 行は入力欄を持たないので、警告の並びが変わったときだけ作り直す(押したボタンのフォーカスを、映し直しで失わないため)。
 export class 警告の一覧 extends DivC {
+    private readonly 見出し = div({ class: 見出しのクラス })
+    private readonly 行の列 = div({ class: 警告の行の列のクラス })
+    private 警告の指紋 = ''
+
     constructor(private readonly 状態: 人物定義のページの状態) {
-        super()
+        super({ class: 警告の一覧のクラス })
+        this.childs([this.見出し, this.行の列])
     }
 
     映す(素データ: 人物定義の表示用の素データ): void {
-        this.setAttribute('data-scene-count', String(素データ.場面list.length))
+        this.見出し.setTextContent(`警告 ${素データ.警告list.length}件`)
+        const 指紋 = JSON.stringify(素データ.警告list)
+        if (指紋 === this.警告の指紋) return
+        this.警告の指紋 = 指紋
+        this.行の列.clearChildren().childs(素データ.警告list.map((警告) => new 警告の行(警告, this.状態)))
     }
 }
