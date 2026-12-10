@@ -276,6 +276,8 @@ mod 読み書きする保存の形のバージョンdef;
 mod 読めなかった理由kind;
 #[path = "読めなかった理由の判定def.rs"]
 mod 読めなかった理由の判定def;
+#[path = "読めずに飛ばした項目の内訳def.rs"]
+mod 読めずに飛ばした項目の内訳def;
 #[path = "識別子の付いた塊def.rs"]
 mod 識別子の付いた塊def;
 #[path = "適用したコマンドlist.rs"]
