@@ -2,14 +2,17 @@ import type { 人物定義の道具のコマンドの素データ } from '../../
 import type { 文字の欄の宛先 } from '../操作/index.ts'
 import type { 下書き帳 } from './下書き帳.ts'
 import { type 操作を送らなかった知らせ, 送らなかった操作の知らせの文 } from './操作を送らなかった知らせ.ts'
-import type { 足す欄の書きかけ帳 } from './足す欄の書きかけ帳.ts'
+import { type 足す欄の書きかけの口, 足す欄の書きかけ帳 } from './足す欄の書きかけ帳.ts'
 
 // 送信結果の反映とは、コマンドを送った結果を、下書きと足す欄の書きかけと選んでいる場面と送らなかった操作の知らせへ反映する係のことである。
+// 足す欄の書きかけは、この係が持つ。画面の部品へは、読み書きだけの口を渡し、空へ戻す口はこの係だけが持つ。
 // 反映の後の購読者への知らせは、呼んだ側(送り手)が1回出す。
 export class 送信結果の反映 {
+    private readonly 書きかけ帳 = new 足す欄の書きかけ帳()
+    readonly 足す欄の書きかけ: 足す欄の書きかけの口 = this.書きかけ帳
+
     constructor(
         private readonly 下書き帳: 下書き帳,
-        private readonly 書きかけ帳: 足す欄の書きかけ帳,
         private readonly 場面を選ぶ: (番号: number) => void,
         private readonly 知らせ: 操作を送らなかった知らせ,
     ) {}
