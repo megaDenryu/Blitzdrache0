@@ -2,7 +2,7 @@ import type { 人物定義の道具のコマンドの素データ } from '../../
 import type { コマンド送信の結果 } from '../../../シェル/道具のページの契約/index.ts'
 import { type 文字の欄の宛先, 位置がずれるか, 位置で指すか, 適用後に選ぶ場面, 文を変えるコマンド, 文を確かめる, type 送る要求 } from '../操作/index.ts'
 import type { 下書き帳 } from './下書き帳.ts'
-import type { 位置のずれの記録 } from './位置のずれの記録.ts'
+import type { 位置がずれた回数 } from './位置がずれた回数.ts'
 import type { 映した内容と窓口, 送り先 } from './映した内容と窓口.ts'
 import type { 送信結果の反映 } from './送信結果の反映.ts'
 import type { 見せ方の状態 } from './見せ方の状態.ts'
@@ -20,7 +20,7 @@ export class 人物定義の送り手 {
         private readonly 映し: 映した内容と窓口,
         private readonly 下書き帳: 下書き帳,
         private readonly 見せ方: 見せ方の状態,
-        private readonly ずれ: 位置のずれの記録,
+        private readonly ずれ: 位置がずれた回数,
         private readonly 反映: 送信結果の反映,
         private readonly 変化の知らせ先: () => void,
     ) {}
@@ -100,7 +100,7 @@ export class 人物定義の送り手 {
     }
 
     private async 操作を送る(コマンド: 人物定義の道具のコマンドの素データ, 受けた回数: number, 先: 送り先): Promise<void> {
-        if (位置で指すか(コマンド) && 受けた回数 < this.ずれ.回数()) {
+        if (位置で指すか(コマンド) && 受けた回数 < this.ずれ.今()) {
             this.反映.操作を送らなかった()
             return
         }
@@ -110,13 +110,13 @@ export class 人物定義の送り手 {
             this.結果から位置のずれを見る(結果)
             return
         }
-        if (位置がずれるか(コマンド)) this.ずれ.ずれた()
+        if (位置がずれるか(コマンド)) this.ずれ.増やす()
         this.反映.操作が適用された(選ぶ場面)
     }
 
     // 基準が古くて断られたか結果が分からないときは、素データが変わっているかもしれないため、位置がずれたものとして扱う。
     // 切れていて送れなかったか、ほかの失敗のときは、何も変わっていない。
     private 結果から位置のずれを見る(結果: コマンド送信の結果): void {
-        if (結果.種類 === '基準が古くて断られた' || 結果.種類 === '結果が分からない') this.ずれ.ずれた()
+        if (結果.種類 === '基準が古くて断られた' || 結果.種類 === '結果が分からない') this.ずれ.増やす()
     }
 }

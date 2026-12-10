@@ -11,11 +11,11 @@ export class 操作を送らなかった知らせ欄 extends DivC {
 
     constructor(private readonly 状態: 人物定義のページの状態) {
         super({ class: 知らせ欄のクラス })
-        this.childs([this.文言, new 押せるボタン('閉じる').onClick(() => 状態.知らせを閉じる())])
+        this.childs([this.文言, new 押せるボタン('閉じる').onClick(() => 状態.送らなかった操作の知らせ.消す())])
     }
 
     映す(): void {
-        const 文 = this.状態.送らなかった操作の知らせ()
+        const 文 = this.状態.送らなかった操作の知らせ.文()
         this.文言.setTextContent(文 ?? '')
         this.toggleAttribute(知らせの表示の属性.attribute, 文 !== undefined, 知らせの表示の属性.value.表示)
     }
