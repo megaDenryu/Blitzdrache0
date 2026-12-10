@@ -57,14 +57,14 @@ mod 会話の場面def;
 mod 会話の行def;
 #[path = "保存の形def.rs"]
 mod 保存の形def;
-#[path = "台詞の識別子の畳み込みdef.rs"]
-mod 台詞の識別子の畳み込みdef;
-#[path = "場所の名前def.rs"]
-mod 場所の名前def;
 #[path = "動機def.rs"]
 mod 動機def;
 #[path = "動機の生成error.rs"]
 mod 動機の生成error;
+#[path = "台詞の識別子の畳み込みdef.rs"]
+mod 台詞の識別子の畳み込みdef;
+#[path = "場所の名前def.rs"]
+mod 場所の名前def;
 #[path = "場面の条件def.rs"]
 mod 場面の条件def;
 #[path = "場面の条件の誤りdef.rs"]
