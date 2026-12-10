@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|
 | 新しいプロジェクトの雛形・try_無いものだけ書く | エディター | 新しいプロジェクトの雛形とは、プロジェクトフォルダーの直下へ書く素材のフォルダーと `.gitattributes` と `.gitignore` を、無いものだけ書く値のことである。すでにあるものは中身を読まず書き換えない。try_無いものだけ書くは、素材のフォルダー・`.gitattributes`・`.gitignore` の順に書く操作である | `crates/blitz_editor/src/プロジェクトの雛形def.rs` | 目印は「プロジェクトである」印だけを持ち、素材の管理(Git LFS)と一時の物の除外の設定を書く場所が無い | o |  |
 | 雛形のパス・素材・gitattributes・gitignore(パスの木の型と項目の名前) | エディター | 雛形のパスとは、新しいプロジェクトの雛形が書くフォルダーとファイルの名前を宣言するパスの木のことである。素材はゲームが読む素材を置くフォルダー、gitattributes と gitignore は Git が読む2つの設定のファイルである | `crates/blitz_editor/src/プロジェクトの雛形def/雛形のパスの宣言.rs` | Git が決めたファイル名は外部の名前であり、訳さずに項目の名前にした | o |  |
-| 雛形のwriteError | エディター | 雛形のwriteErrorとは、新しいプロジェクトの雛形のフォルダーかファイルを書けなかった理由のことである。素材フォルダーを作れない・gitattributesを書けない・gitignoreを書けない、に分ける | `crates/blitz_editor/src/プロジェクトの雛形def/雛形のwrite_error.rs` | 目印のwriteErrorは目印を保存できない理由であり、雛形の3か所の失敗を分けられない | o |  |
+| 雛形のwriteError | エディター | 雛形のwriteErrorとは、新しいプロジェクトの雛形のフォルダーかファイルを書けなかった理由のことである。素材フォルダーを作れない・Gitattributesを書けない・Gitignoreを書けない、に分ける | `crates/blitz_editor/src/プロジェクトの雛形def/雛形のwrite_error.rs` | 目印のwriteErrorは目印を保存できない理由であり、雛形の3か所の失敗を分けられない | o |  |
 | calc大文字と小文字の両方に当たるパターン | エディター | 拡張子の表記から、英字を `[pP]` の形にして大文字と小文字の両方に当たるようにした `.gitattributes` のパターンを作る計算である | `crates/blitz_editor/src/プロジェクトの雛形def/gitattributesの内容を作る.rs` | Git の属性の照合が、大文字と小文字を区別する環境で動くため | o |  |
 
 ## 出典の節: 2026-12-10 エクスプローラーの実ファイルの木の直し(任務B の単位1の検収の直し。Gemini 未判定)

@@ -48,8 +48,8 @@ impl 新しいプロジェクトの雛形 {
 
     fn try_無いものだけ書く(&self) -> Result<(), 雛形のwriteError> {
         self.パス.素材().このディレクトリ().try_ディレクトリを作る().map_err(雛形のwriteError::素材フォルダーを作れない)?;
-        Self::try_無ければ書く(self.パス.gitattributes(), &gitattributesの内容を作る::calc内容()).map_err(雛形のwriteError::gitattributesを書けない)?;
-        Self::try_無ければ書く(self.パス.gitignore(), &gitignoreの内容を作る::calc内容()).map_err(雛形のwriteError::gitignoreを書けない)
+        Self::try_無ければ書く(self.パス.gitattributes(), &gitattributesの内容を作る::calc内容()).map_err(雛形のwriteError::Gitattributesを書けない)?;
+        Self::try_無ければ書く(self.パス.gitignore(), &gitignoreの内容を作る::calc内容()).map_err(雛形のwriteError::Gitignoreを書けない)
     }
 
     fn try_無ければ書く(ファイル: &絶対ファイルパス, 内容: &str) -> std::io::Result<()> {
