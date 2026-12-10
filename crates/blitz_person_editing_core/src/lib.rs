@@ -27,8 +27,8 @@ mod 人物1人を進行に照らした結果def;
 mod 人物のrpgの会話def;
 #[path = "人物のつながりdef.rs"]
 mod 人物のつながりdef;
-#[path = "人物のファイルの並びdef.rs"]
-mod 人物のファイルの並びdef;
+#[path = "人物のファイルlist.rs"]
+mod 人物のファイルlist;
 #[path = "人物のフォルダーdef.rs"]
 mod 人物のフォルダーdef;
 #[path = "人物のフォルダーのread_error.rs"]
@@ -201,7 +201,7 @@ pub use 進行に照らした場面def::進行に照らした場面;
 pub use 配置ファイルの保存の形def::人物の配置ファイルのreadError;
 
 use 人物のフォルダーのパスの宣言::人物定義のパス;
-use 人物のファイルの並びdef::人物のファイルの並び;
+use 人物のファイルlist::人物のファイルList;
 use 台詞の識別子の畳み込みdef::台詞の識別子の畳み込み;
 use 声のフォルダーのパスの宣言::声のパス;
 use 読み込み中の人物のフォルダーdef::読み込み中の人物のフォルダー;

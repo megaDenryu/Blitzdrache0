@@ -43,7 +43,7 @@ impl 書かれた区切りList {
 
     /// 定義に中身ができたのに、Listに無い定義した区切りを足したList。足す位置は、Listにある定義した区切りのうち、定義した順で直前のものの直後である。
     #[must_use]
-    pub(crate) fn with中身のできた区切りを足した(self, 定義: &人物定義) -> Self {
+    pub(crate) fn with中身ができた区切りを足した(self, 定義: &人物定義) -> Self {
         let mut 区切りlist = self.0;
         for 区切り in 定義した区切り::全部 {
             let 書かれているか = 区切りlist.iter().any(|書かれた| 書かれた.find定義した区切り() == Some(区切り));

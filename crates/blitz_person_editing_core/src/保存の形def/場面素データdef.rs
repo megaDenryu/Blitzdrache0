@@ -9,7 +9,7 @@ use crate::{会話, 会話の場面, 会話の行, 場所の名前, 空でない
 #[serde(deny_unknown_fields)]
 pub(super) struct 場面素データ {
     #[serde(rename = "条件")]
-    条件: Option<場面の条件素データ>, // 書くときは必ず値を入れ、条件が無い場面も `{}` と書く。鍵が無いことと null は、条件が無いこととして読む。
+    条件: Option<場面の条件素データ>, // 書くときは必ず値を入れ、条件が無い場面も `{}` と書く。キーが無いことと null は、条件が無いこととして読む。
     #[serde(rename = "居場所", skip_serializing_if = "Option::is_none")]
     居場所: Option<String>,
     #[serde(rename = "様子", skip_serializing_if = "Option::is_none")]

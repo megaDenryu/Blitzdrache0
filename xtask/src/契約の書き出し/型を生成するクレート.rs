@@ -75,8 +75,8 @@ impl 型を生成するクレート {
             .current_dir(リポジトリのルート.外部の道具へ渡すパス())
             .stderr(std::process::Stdio::inherit())
             .output()
-            .map_err(|誤り| 型の本文の生成Error::起動できなかった {
-                クレート: self.クレートの名前, 誤り
+            .map_err(|原因| 型の本文の生成Error::起動できなかった {
+                クレート: self.クレートの名前, 原因
             })?;
         if !出力.status.success() {
             return Err(型の本文の生成Error::失敗した {
@@ -91,7 +91,7 @@ impl 型を生成するクレート {
 /// 型の本文の生成Errorとは、型を生成するクレートから TypeScript の本文を受け取れない理由のことである。
 #[derive(Debug)]
 pub(crate) enum 型の本文の生成Error {
-    起動できなかった { クレート: &'static str, 誤り: std::io::Error },
+    起動できなかった { クレート: &'static str, 原因: std::io::Error },
     失敗した { クレート: &'static str, 終了状態: std::process::ExitStatus },
     本文がutf8でない { クレート: &'static str },
     生成物の名前が規則を破る(名前の生成Error),
@@ -100,10 +100,10 @@ pub(crate) enum 型の本文の生成Error {
 impl fmt::Display for 型の本文の生成Error {
     fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::起動できなかった { クレート, 誤り } => write!(書き先, "{クレート} の型の本文を出す cargo run を起動できなかった({誤り})"),
+            Self::起動できなかった { クレート, 原因 } => write!(書き先, "{クレート} の型の本文を出す cargo run を起動できなかった({原因})"),
             Self::失敗した { クレート, 終了状態 } => write!(書き先, "{クレート} の型の本文を出す cargo run が失敗した({終了状態})"),
             Self::本文がutf8でない { クレート } => write!(書き先, "{クレート} が出した型の本文が UTF-8 でない"),
-            Self::生成物の名前が規則を破る(誤り) => write!(書き先, "生成した型のファイルの名前を作れない({誤り})"),
+            Self::生成物の名前が規則を破る(理由) => write!(書き先, "生成した型のファイルの名前を作れない({理由})"),
         }
     }
 }

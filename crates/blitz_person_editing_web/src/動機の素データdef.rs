@@ -5,7 +5,7 @@ use serde::Serialize;
 
 use crate::変える手の素データdef::変える手の素データ;
 
-/// 動機の素データとは、ブラウザへ送る、動機の核と、核を変える手の並び(書いた順)のことである。
+/// 動機の素データとは、ブラウザへ送る、動機の核と、核を変える手の List(書いた順)のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 動機の素データ {
