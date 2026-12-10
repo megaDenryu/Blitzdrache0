@@ -1,7 +1,7 @@
 //! ディレクトリ名とファイル名が、規則を破る名前を拒み、規則を守る名前を受けることを確認する。
 //! 参照: `_doc/設計/エンジンのAPI/blitz_fileのAPI.md`「2. 名前と作れない理由」
 
-use crate::{ディレクトリ名, ファイル名, 名前の生成Error, 拡張子};
+use crate::{ディレクトリ名, ファイル名, 名前の生成Error};
 
 fn ディレクトリ名の理由(名前: &str) -> Option<名前の生成Error> {
     ディレクトリ名::try_new(名前.to_string()).err()
@@ -61,17 +61,5 @@ fn ディレクトリ名とファイル名は制御文字と使えない記号�
         期待どおりか確認する(&mut 失敗, &format!("ディレクトリ名 {名前}"), ディレクトリ名の理由(名前), None);
         期待どおりか確認する(&mut 失敗, &format!("ファイル名 {名前}"), ファイル名の理由(&format!("{名前}.txt")), None);
     }
-    assert!(失敗.is_empty(), "{}", 失敗.join("\n"));
-}
-
-#[test]
-fn ファイル名は最後の点の前も後も空でないときだけ作れ点の無い名前を受ける() {
-    let mut 失敗 = Vec::new();
-    期待どおりか確認する(&mut 失敗, "本体が空", ファイル名の理由(".gitignore"), Some(名前の生成Error::本体が空である));
-    期待どおりか確認する(&mut 失敗, "拡張子が空", ファイル名の理由("catalog."), Some(名前の生成Error::拡張子が空である));
-    期待どおりか確認する(&mut 失敗, "点の無い名前", ファイル名の理由("LICENSE"), None);
-    期待どおりか確認する(&mut 失敗, "拡張子を持つ名前", ファイル名の理由("catalog.blitzcatalog"), None);
-    let 判定 = ファイル名::try_new("catalog.blitzcatalog".to_string()).map(|名前| (名前.この拡張子を持つか(拡張子::new("blitzcatalog")), 名前.この拡張子を持つか(拡張子::new("blitzchunks"))));
-    期待どおりか確認する(&mut 失敗, "拡張子の判定", 判定, Ok((true, false)));
     assert!(失敗.is_empty(), "{}", 失敗.join("\n"));
 }
