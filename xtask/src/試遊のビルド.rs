@@ -1,6 +1,6 @@
 //! `playtest-build` コマンド: エディター・エンジンの共有DLL・ゲームのDLLを同じ指定の1回の cargo の起動で組み、取り込みの表を確かめ、開発中のビルドフォルダーへ並べ、ビルドの記録を書き、再生が遊ぶ場所巡りの世界の実行時形式を焼く。
 //!
-//! 流れは `試遊のビルドの工程` が持つ。環境変数 `RUSTFLAGS`・`CARGO_ENCODED_RUSTFLAGS`・`CARGO_BUILD_RUSTFLAGS`・`CARGO_TARGET_DIR` が残っていれば、外すよう出して断る。
+//! 流れは `試遊のビルドの工程` が持つ。環境変数 `RUSTFLAGS`・`CARGO_ENCODED_RUSTFLAGS`・`CARGO_BUILD_RUSTFLAGS` が残っていれば、外すよう出して断る。`CARGO_TARGET_DIR` は、出力先をリポジトリの既定の出力の木から動かすときだけ断る(同じ場所を指すなら通す)。
 //! 成功の行は `[xtask] playtest-build成功`、失敗の行は `[xtask] playtest-build失敗: <理由>` である(健康診断の入口がログの末尾で照らす)。
 //! フォルダーは `target` の下の1つのディレクトリであり、エディターの実行ファイルは PATH を足さずに起動できる。
 //! 参照: `_doc/設計/試遊のDLLの実装の設計.md` の3.4と判断6、`_doc/設計/試遊のDLLの実装の設計/命令/U2b.md`。
