@@ -14,7 +14,6 @@ use std::iter::Peekable;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{プロジェクトの見分け, ルートの生成Error, 絶対ディレクトリパス, 開いているファイルの管理};
 use blitz_editor_gateway::{Webの画面フォルダー, ポートの方式, ポート番号, 待ち受けの設定, 待ち受け範囲};
-use blitz_editor_web_core::道具の通信の変換の登録簿のビルダー;
 use winit::event_loop::EventLoopProxy;
 
 use crate::イベントループの受け手def::web配信def::Web配信;
@@ -24,7 +23,6 @@ use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::使い始めたプロジェクトdef::使い始めたプロジェクト;
 use crate::使い始めたプロジェクトフォルダーdef::使い始めたプロジェクトフォルダー;
 use crate::失敗を知らせる文def::失敗を知らせる文;
-use crate::本物の道具を足す工程::本物の道具を足す;
 use crate::自動保存の扱いdef::自動保存の扱い;
 use crate::起動の指定def::起動の指定のreadError;
 use crate::開発用と画面なしの起動のプロジェクト;
@@ -91,7 +89,7 @@ impl 画面なしの起動の指定 {
         画面のフォルダー: Webの画面フォルダー,
     ) -> Result<(Web配信, 開いているファイルの管理), エディターの起動Error> {
         let 設定 = 待ち受けの設定::new(待ち受け範囲::このPCだけ, self.ポートの方式());
-        let 登録簿 = 本物の道具を足す(道具の通信の変換の登録簿のビルダー::default(), フォルダー.プロジェクトフォルダー()).try_into登録簿()?;
+        let 登録簿 = フォルダー.try_to本物の道具の登録簿()?;
         let (mut web配信, mut 開いているファイルの管理) = Web配信::new(登録簿, フォルダー, プロジェクトの見分け, 出来事の送り手.clone(), None, Ok(画面のフォルダー));
         web配信.自動保存を復旧する(&mut 開いているファイルの管理).iter().for_each(失敗を知らせる文::print失敗の行);
         let 配信のurl = web配信.try_ゲートウェイを起動する(設定)?;
