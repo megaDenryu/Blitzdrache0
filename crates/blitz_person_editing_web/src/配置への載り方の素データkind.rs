@@ -16,7 +16,7 @@ pub enum 配置への載り方の素データKind {
 }
 
 impl 配置への載り方の素データKind {
-    pub(crate) fn from配置への載り方Kind(載り方: 配置への載り方Kind) -> Self {
+    pub(crate) fn from配置への載り方kind(載り方: 配置への載り方Kind) -> Self {
         match 載り方 {
             配置への載り方Kind::載っている => Self::載っている,
             配置への載り方Kind::載っていない => Self::載っていない,

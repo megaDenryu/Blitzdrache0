@@ -16,7 +16,7 @@ pub enum 声の有無の素データKind {
 }
 
 impl 声の有無の素データKind {
-    pub(crate) fn from声の有無Kind(有無: 声の有無Kind) -> Self {
+    pub(crate) fn from声の有無kind(有無: 声の有無Kind) -> Self {
         match 有無 {
             声の有無Kind::有る => Self::有る,
             声の有無Kind::無い => Self::無い,

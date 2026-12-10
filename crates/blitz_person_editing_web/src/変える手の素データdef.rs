@@ -16,7 +16,7 @@ pub struct 変える手の素データ {
 impl 変える手の素データ {
     pub(crate) fn from変える手(手: &変える手) -> Self {
         Self {
-            種類: 変える手の素データKind::from変える手Kind(手.種類()),
+            種類: 変える手の素データKind::from変える手kind(手.種類()),
             中身: 手.中身().文字列().to_string(),
         }
     }

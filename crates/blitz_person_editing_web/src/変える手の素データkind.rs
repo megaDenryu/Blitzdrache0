@@ -16,7 +16,7 @@ pub enum 変える手の素データKind {
 }
 
 impl 変える手の素データKind {
-    pub(crate) fn from変える手Kind(種類: 変える手Kind) -> Self {
+    pub(crate) fn from変える手kind(種類: 変える手Kind) -> Self {
         match 種類 {
             変える手Kind::言い回しを変える => Self::言い回しを変える,
             変える手Kind::核だけ残す => Self::核だけ残す,
@@ -24,7 +24,7 @@ impl 変える手の素データKind {
         }
     }
 
-    pub(crate) fn into変える手Kind(self) -> 変える手Kind {
+    pub(crate) fn into変える手kind(self) -> 変える手Kind {
         match self {
             Self::言い回しを変える => 変える手Kind::言い回しを変える,
             Self::核だけ残す => 変える手Kind::核だけ残す,

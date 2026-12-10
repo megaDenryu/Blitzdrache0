@@ -14,7 +14,7 @@ pub enum 会話の種類の素データKind {
 }
 
 impl 会話の種類の素データKind {
-    pub(crate) fn into会話の種類Kind(self) -> 会話の種類Kind {
+    pub(crate) fn into会話の種類kind(self) -> 会話の種類Kind {
         match self {
             Self::最初の会話 => 会話の種類Kind::最初の会話,
             Self::もう一度話すときの会話 => 会話の種類Kind::もう一度話すときの会話,
