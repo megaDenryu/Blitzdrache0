@@ -17,7 +17,7 @@ impl MValueObject for 足す基準 {}
 
 impl 足す基準 {
     /// 基準のゲームオブジェクト。今の選びなら、渡された選びである。
-    pub(super) fn find基準のゲームオブジェクト(&self, 今の選び: Option<ゲームオブジェクトの識別子>) -> Option<ゲームオブジェクトの識別子> {
+    pub(super) fn calc基準のゲームオブジェクト(&self, 今の選び: Option<ゲームオブジェクトの識別子>) -> Option<ゲームオブジェクトの識別子> {
         match self {
             Self::今の選び => 今の選び,
             Self::右クリックした行(行) => Some(*行),
