@@ -18,12 +18,16 @@ mod 人物定義のread_error;
 mod 人物定義の書く形def;
 #[path = "保存の形def/人物定義素データdef.rs"]
 mod 人物定義素データdef;
+#[path = "保存の形def/動機素データdef.rs"]
+mod 動機素データdef;
 #[path = "保存の形def/区切りの素データdef.rs"]
 mod 区切りの素データdef;
 #[path = "保存の形def/場面の条件素データdef.rs"]
 mod 場面の条件素データdef;
 #[path = "保存の形def/場面素データdef.rs"]
 mod 場面素データdef;
+#[path = "保存の形def/変える手素データdef.rs"]
+mod 変える手素データdef;
 #[path = "保存の形def/定義した区切りdef.rs"]
 mod 定義した区切りdef;
 #[path = "保存の形def/最上位の区切りlist.rs"]
@@ -44,9 +48,11 @@ use つながり素データdef::つながり素データ;
 use プロフィール素データdef::プロフィール素データ;
 use 人物定義の書く形def::人物定義の書く形;
 use 人物定義素データdef::人物定義素データ;
+use 動機素データdef::動機素データ;
 use 区切りの素データdef::区切りの素データ;
 use 場面の条件素データdef::場面の条件素データ;
 use 場面素データdef::場面素データ;
+use 変える手素データdef::変える手素データ;
 use 最上位の区切りlist::最上位の区切りList;
 use 章の範囲素データdef::章の範囲素データ;
 use 組つきで書く区切りdef::組つきで書く区切り;
