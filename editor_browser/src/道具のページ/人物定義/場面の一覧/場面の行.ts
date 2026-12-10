@@ -1,7 +1,7 @@
 import { ButtonC } from 'sengen-ui'
 import { ボタンのクラス } from '../../../シェル/道具のページの契約/index.ts'
 import type { 場面の表示用の素データ } from '../../../生成/人物定義.ts'
-import { 文のラベル } from '../進行の表/文のラベル.ts'
+import { 文のラベル } from '../共通/文のラベル.ts'
 import { 居場所のクラス, 場面の名前のクラス, 場面の行のクラス, 行の誤りのクラス, 行の誤りの属性, 行の選択の属性, 覆うマスの数のクラス } from './style.css.ts'
 import { 場面の色見本 } from './場面の色見本.ts'
 

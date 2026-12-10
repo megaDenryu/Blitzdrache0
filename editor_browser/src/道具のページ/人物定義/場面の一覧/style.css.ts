@@ -1,17 +1,6 @@
 import { globalStyle, style } from '@vanilla-extract/css'
 import { 見た目 } from '../../../シェル/道具のページの契約/共通の見た目.css.ts'
 
-export const 場面の一覧のクラス = style({
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-    minWidth: 0,
-    padding: '8px',
-    border: `1px solid ${見た目.色.線}`,
-    borderRadius: 見た目.寸法.角丸,
-    backgroundColor: 見た目.色.面,
-})
-
 export const 一覧の見出しのクラス = style({ fontSize: 見た目.文字.小さい, fontWeight: 'bold', color: 見た目.色.弱い文字 })
 
 export const 補足のクラス = style({ fontSize: 見た目.文字.小さい, color: 見た目.色.弱い文字, lineHeight: 1.6, overflowWrap: 'anywhere' })

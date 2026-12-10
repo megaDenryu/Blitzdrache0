@@ -3,22 +3,11 @@ import { 見た目 } from '../../../シェル/道具のページの契約/共通
 
 export const 場面なしの属性 = { attribute: 'data-no-selected-scene', value: { 場面なし: 'true' } } as const
 
-export const 場面の設定のクラス = style({
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-    minWidth: 0,
-    padding: '8px',
-    border: `1px solid ${見た目.色.線}`,
-    borderRadius: 見た目.寸法.角丸,
-    backgroundColor: 見た目.色.面,
-})
-
 export const 設定の内容のクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 })
 
 export const 場面が無い案内のクラス = style({ display: 'none', color: 見た目.色.弱い文字, lineHeight: 1.6 })
 
-const 場面なしの時の設定 = `${場面の設定のクラス}[${場面なしの属性.attribute}="${場面なしの属性.value.場面なし}"]`
+const 場面なしの時の設定 = `[${場面なしの属性.attribute}="${場面なしの属性.value.場面なし}"]`
 
 globalStyle(`${場面なしの時の設定} > ${設定の内容のクラス}`, { display: 'none' })
 

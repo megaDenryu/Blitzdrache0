@@ -1,10 +1,10 @@
 import { DivC } from 'sengen-ui'
 import { 押せるボタン } from '../../../シェル/道具のページの契約/index.ts'
 import type { 人物定義の表示用の素データ } from '../../../生成/人物定義.ts'
+import { このマスだけの場面を足すコマンド } from '../操作/index.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
-import { このマスだけの場面を足すコマンド } from './このマスだけの場面を足すコマンド.ts'
 import { マスの説明のクラス, 操作帯のクラス } from './style.css.ts'
-import { 文のラベル } from './文のラベル.ts'
+import { 文のラベル } from '../共通/文のラベル.ts'
 
 // このマスの操作帯とは、進行の表の上に置く、選んでいるマスの呼び名と、「このマスだけの場面を足す」ボタンを並べた帯のことである。
 // ボタンは、マスを選んでいるときだけ押せる。

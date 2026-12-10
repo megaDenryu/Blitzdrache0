@@ -6,19 +6,11 @@ import type { 会話の列の内容 } from './会話の列の内容.ts'
 import { 話者の候補欄 } from './話者の候補欄.ts'
 import { 行を足す欄のクラス, 説明のクラス, 足す文の欄のクラス, 話者の欄の枠のクラス, 話者の行のクラス } from './style.css.ts'
 
-// 送った足す操作とは、「行を足す」を押したときの、場面と会話の行の数のことである。送った後に同じ場面の行が増えたら足せたと分かり、欄を空にする。
-interface 送った足す操作 {
-    readonly 場面: number
-    readonly 行の数: number
-}
-
 // 行を足す欄とは、会話の末尾へ行を足すために、話者と文を書いて「行を足す」を押す欄のことである。
 // 核は空か空白だけの話者と文を断るので、話者と文を書いてから足せる。話者の初めの値は、この人物の名前である。
-// 書いた話者と文は、行が足されたと素データで分かるまで残す(位置がずれて送らなかったときや、断られたときに、書いた文を失わないため)。
+// 書いた話者と文は、ページの状態の書きかけが持ち、行を足す操作が適用されるまで残す(位置がずれて送らなかったときや、断られたときや、配置が作り直されたときに、書いた文を失わないため)。
 export class 行を足す欄 extends DivC {
     private 内容: 会話の列の内容 | undefined
-    private 話者を書いたか = false
-    private 送った操作: 送った足す操作 | undefined
     private readonly 話者入力 = new TextInputC({ class: 入力欄のクラス, placeholder: '話者(1行)' })
     private readonly 文入力 = new TextAreaC({ class: 足す文の欄のクラス, rows: 2, placeholder: '台詞の文。改行を含んでよい', spellcheck: false })
     private readonly 候補欄: 話者の候補欄
@@ -31,8 +23,8 @@ export class 行を足す欄 extends DivC {
     ) {
         super({ class: 行を足す欄のクラス })
         this.候補欄 = new 話者の候補欄((話者) => this.話者を選んだ(話者))
-        this.話者入力.onInput(() => this.書いた(true))
-        this.文入力.onInput(() => this.書いた(false))
+        this.話者入力.onInput(() => this.話者を書いた(this.話者入力.getValue()))
+        this.文入力.onInput(() => this.文を書いた())
         this.足すボタン.onClick(() => this.足す())
         this.childs([div({ class: 話者の行のクラス }).childs([div({ class: 話者の欄の枠のクラス }).child(this.話者入力), this.候補欄]), this.文入力, this.足すボタン, this.注意書き])
     }
@@ -40,19 +32,26 @@ export class 行を足す欄 extends DivC {
     映す(内容: 会話の列の内容): void {
         this.内容 = 内容
         this.候補欄.映す(内容.話者の候補List)
-        this.足せたなら欄を空にする(内容)
-        if (!this.話者を書いたか && this.話者入力.getValue() !== 内容.人物の名前) this.話者入力.setValue(内容.人物の名前)
+        const 書きかけ = this.状態.足す欄の書きかけ.行(this.会話の種類)
+        const 話者 = 書きかけ.話者 ?? 内容.人物の名前
+        if (this.話者入力.getValue() !== 話者) this.話者入力.setValue(話者)
+        if (this.文入力.getValue() !== 書きかけ.文) this.文入力.setValue(書きかけ.文)
         this.足すボタンを合わせる()
     }
 
-    private 書いた(話者か: boolean): void {
-        if (話者か) this.話者を書いたか = true
+    private 話者を書いた(話者: string): void {
+        this.状態.足す欄の書きかけ.行の話者を置く(this.会話の種類, 話者)
+        this.足すボタンを合わせる()
+    }
+
+    private 文を書いた(): void {
+        this.状態.足す欄の書きかけ.行の文を置く(this.会話の種類, this.文入力.getValue())
         this.足すボタンを合わせる()
     }
 
     private 話者を選んだ(話者: string): void {
         this.話者入力.setValue(話者)
-        this.書いた(true)
+        this.話者を書いた(話者)
     }
 
     private 足せるか(): boolean {
@@ -69,7 +68,6 @@ export class 行を足す欄 extends DivC {
     private 足す(): void {
         if (this.内容 === undefined || !this.足せるか()) return
         const { 場面, 行List } = this.内容
-        this.送った操作 = { 場面, 行の数: 行List.length }
         this.状態.操作を渡す({
             領域: '会話の行',
             種類: '会話の行を足す',
@@ -79,19 +77,5 @@ export class 行を足す欄 extends DivC {
             話者: this.話者入力.getValue(),
             文: this.文入力.getValue(),
         })
-    }
-
-    private 足せたなら欄を空にする(内容: 会話の列の内容): void {
-        const 送った = this.送った操作
-        if (送った === undefined) return
-        if (送った.場面 !== 内容.場面) {
-            this.送った操作 = undefined
-            return
-        }
-        if (内容.行List.length <= 送った.行の数) return
-        this.送った操作 = undefined
-        this.文入力.setValue('')
-        this.話者を書いたか = false
-        this.話者入力.setValue(内容.人物の名前)
     }
 }

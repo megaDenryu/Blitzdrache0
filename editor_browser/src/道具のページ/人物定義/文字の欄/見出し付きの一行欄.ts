@@ -22,8 +22,8 @@ export class 見出し付きの一行欄 extends DivC {
         this.状態欄.映す(宛先)
     }
 
-    // 入力位置を欄へ置く。
-    入力位置を置く(): void {
-        this.入力欄.focus()
+    // 入力位置を欄へ置く。置けたか。
+    入力位置を置く(): boolean {
+        return this.入力欄.入力位置を置く()
     }
 }

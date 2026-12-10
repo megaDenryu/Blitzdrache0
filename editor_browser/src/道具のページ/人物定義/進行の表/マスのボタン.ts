@@ -3,8 +3,8 @@ import { ボタンのクラス } from '../../../シェル/道具のページの�
 import type { マスの表示用の素データ } from '../../../生成/人物定義.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
 import { マスの属性, マスの隠れた場面のクラス, マスのクラス } from './style.css.ts'
-import { 場面の色, 場面の色の上の文字の色 } from './場面の色.ts'
-import { 文のラベル } from './文のラベル.ts'
+import { 場面の色, 場面の色の上の文字の色 } from '../共通/場面の色.ts'
+import { 文のラベル } from '../共通/文のラベル.ts'
 
 // マスの見せ方とは、マスのボタンへ映すとき、素データのマスのほかに要る、選択の状況と呼び名のことである。
 export interface マスの見せ方 {

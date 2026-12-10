@@ -1,7 +1,7 @@
 import { div, DivC } from 'sengen-ui'
 import type { 場面の条件の素データ, 場面の表示用の素データ, 進行の表の表示用の素データ } from '../../../生成/人物定義.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
-import { 文のラベル } from '../進行の表/文のラベル.ts'
+import { 文のラベル } from '../共通/文のラベル.ts'
 import { 条件の欄のクラス, 条件の誤りのクラス, 条件の誤りの属性, 条件を選ぶ欄のクラス, 欄の見出しのクラス, 要約のクラス, 選べないの属性 } from './style.css.ts'
 import { 始まりの章を置いた条件, 終わりの章を置いた条件, 時間帯を切り替えた条件 } from './条件の変え方.ts'
 import { 条件の要約 } from './条件の要約.ts'
@@ -42,9 +42,10 @@ export class 条件の欄 extends DivC {
         this.誤り.文を置く(場面.条件の誤りlist.join('\n'))
         this.誤り.toggleAttribute(条件の誤りの属性.attribute, 場面.条件の誤りlist.length > 0, 条件の誤りの属性.value.誤りあり)
         if (表.状態.種類 !== '読めた') return
-        this.始まりの選択欄.映す(表.章の名前list, 場面.条件.始まりの章, '(省く。最初の章から)')
-        this.終わりの選択欄.映す(表.章の名前list, 場面.条件.終わりの章, '(省く。最後の章まで)')
-        this.時間帯の列.映す(表.時間帯の名前list, 場面.条件.時間帯list)
+        const 使えるか = !this.状態.送信中か()
+        this.始まりの選択欄.映す(表.章の名前list, 場面.条件.始まりの章, '(省く。最初の章から)', 使えるか)
+        this.終わりの選択欄.映す(表.章の名前list, 場面.条件.終わりの章, '(省く。最後の章まで)', 使えるか)
+        this.時間帯の列.映す(表.時間帯の名前list, 場面.条件.時間帯list, 使えるか)
     }
 
     private 時間帯を切り替える(名前: string): void {

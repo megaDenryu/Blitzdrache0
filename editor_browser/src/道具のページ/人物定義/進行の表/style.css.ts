@@ -3,24 +3,13 @@ import { 見た目 } from '../../../シェル/道具のページの契約/共通
 
 export const 表なしの属性 = { attribute: 'data-no-table', value: { 表なし: 'true' } } as const
 
-export const 進行の表のクラス = style({
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-    minWidth: 0,
-    padding: '8px',
-    border: `1px solid ${見た目.色.線}`,
-    borderRadius: 見た目.寸法.角丸,
-    backgroundColor: 見た目.色.面,
-})
-
 export const 表の見出しのクラス = style({ fontSize: 見た目.文字.小さい, fontWeight: 'bold', color: 見た目.色.弱い文字 })
 
 export const 案内のクラス = style({ display: 'none', color: 見た目.色.弱い文字, lineHeight: 1.6, overflowWrap: 'anywhere' })
 
 export const 表の中身のクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 })
 
-const 表なしの時の表 = `${進行の表のクラス}[${表なしの属性.attribute}="${表なしの属性.value.表なし}"]`
+const 表なしの時の表 = `[${表なしの属性.attribute}="${表なしの属性.value.表なし}"]`
 
 globalStyle(`${表なしの時の表} > ${案内のクラス}`, { display: 'block' })
 

@@ -3,7 +3,8 @@ import type { 文字の欄の宛先 } from '../操作/index.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
 import { 見出し付きの一行欄 } from '../文字の欄/見出し付きの一行欄.ts'
 import { 見出し付きの複数行欄 } from '../文字の欄/見出し付きの複数行欄.ts'
-import { 区画のクラス, 区画の見出しのクラス } from './style.css.ts'
+import { 区画の枠のクラス } from '../共通/区画の枠.css.ts'
+import { 区画の見出しのクラス } from './style.css.ts'
 
 const 名前の宛先: 文字の欄の宛先 = { 種類: '名前' }
 const 作者の宛先: 文字の欄の宛先 = { 種類: '作者' }
@@ -14,7 +15,7 @@ export class 見出しの欄 extends DivC {
     private readonly 作者の欄: 見出し付きの複数行欄
 
     constructor(状態: 人物定義のページの状態) {
-        super({ class: 区画のクラス })
+        super({ class: 区画の枠のクラス })
         this.名前の欄 = new 見出し付きの一行欄(状態, '名前', 'ゲームで見せる名前(1行)')
         this.作者の欄 = new 見出し付きの複数行欄(状態, '作者', '省いてよい')
         this.childs([div({ class: 区画の見出しのクラス, text: '見出し' }), this.名前の欄, this.作者の欄])
@@ -25,7 +26,7 @@ export class 見出しの欄 extends DivC {
         this.作者の欄.映す(作者の宛先)
     }
 
-    名前の欄へ入力位置を置く(): void {
-        this.名前の欄.入力位置を置く()
+    名前の欄へ入力位置を置く(): boolean {
+        return this.名前の欄.入力位置を置く()
     }
 }

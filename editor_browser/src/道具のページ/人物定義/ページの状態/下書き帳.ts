@@ -22,6 +22,11 @@ export class 下書き帳 {
         return this.集まり.get(宛先の鍵(宛先))
     }
 
+    // 入力中かの条件は、ここだけが持つ。確定の出来事を受けたときと、配置を片付けるときの両方が、この問いから確定するかを決める。
+    入力中か(宛先: 文字の欄の宛先): boolean {
+        return this.探す(宛先)?.状態 === '入力中'
+    }
+
     すべて(): readonly 下書き[] {
         return Array.from(this.集まり.values())
     }

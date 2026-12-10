@@ -1,8 +1,9 @@
-import { div, DivC, SpanC } from 'sengen-ui'
+import { div, DivC } from 'sengen-ui'
 import { 押せるボタン } from '../../../シェル/道具のページの契約/index.ts'
 import type { 会話の種類の素データKind } from '../../../生成/人物定義.ts'
 import type { 会話の行の宛先 } from '../操作/index.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
+import { 文のラベル } from '../共通/文のラベル.ts'
 import { 見出し付きの一行欄 } from '../文字の欄/見出し付きの一行欄.ts'
 import { 見出し付きの複数行欄 } from '../文字の欄/見出し付きの複数行欄.ts'
 import type { 会話の列の内容 } from './会話の列の内容.ts'
@@ -14,7 +15,7 @@ import { 行の欄のクラス, 行の見出しのクラス, 行の名前のク�
 // 行は識別子を持たず、会話の中の位置(0から)で指す。この部品は同じ位置の行を映し続け、位置を持つ宛先とコマンドは、最後に映した内容から組む。
 export class 会話の行の欄 extends DivC {
     private 内容: 会話の列の内容 | undefined
-    private readonly 行の名前 = new SpanC({ class: 行の名前のクラス })
+    private readonly 行の名前 = new 文のラベル({ class: 行の名前のクラス })
     private readonly 声の印 = new 声の印()
     private readonly 話者欄: 見出し付きの一行欄
     private readonly 候補欄: 話者の候補欄
@@ -45,7 +46,7 @@ export class 会話の行の欄 extends DivC {
         this.内容 = 内容
         const 行 = 内容.行List[this.行]
         if (行 === undefined) return
-        this.行の名前.setTextContent(`${this.行 + 1}行目`)
+        this.行の名前.文を置く(`${this.行 + 1}行目`)
         this.声の印.映す(行.声)
         this.話者欄.映す(this.宛先('会話の行の話者', 内容))
         this.文欄.映す(this.宛先('会話の行の文', 内容))

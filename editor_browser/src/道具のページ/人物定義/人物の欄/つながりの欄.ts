@@ -1,7 +1,8 @@
 import { div, DivC } from 'sengen-ui'
 import type { 人物定義の表示用の素データ } from '../../../生成/人物定義.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
-import { 区画のクラス, 区画の見出しのクラス, 説明のクラス } from './style.css.ts'
+import { 区画の枠のクラス } from '../共通/区画の枠.css.ts'
+import { 区画の見出しのクラス, 説明のクラス } from './style.css.ts'
 import { つながりの行の列 } from './つながりの行の列.ts'
 import { つながりの相手を足す欄 } from './つながりの相手を足す欄.ts'
 
@@ -11,7 +12,7 @@ export class つながりの欄 extends DivC {
     private readonly 足す欄: つながりの相手を足す欄
 
     constructor(状態: 人物定義のページの状態) {
-        super({ class: 区画のクラス })
+        super({ class: 区画の枠のクラス })
         this.行の列 = new つながりの行の列(状態)
         this.足す欄 = new つながりの相手を足す欄(状態)
         this.childs([

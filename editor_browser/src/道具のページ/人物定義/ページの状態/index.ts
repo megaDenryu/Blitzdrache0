@@ -1,4 +1,6 @@
 export type { 下書き, 下書きの状態 } from './下書き帳.ts'
+export type { 変える手の書きかけ, 行の書きかけ } from './足す欄の書きかけ帳.ts'
 export type { 人物定義の窓口 } from './映した内容と窓口.ts'
-export { type 購読の解除, 人物定義のページの状態 } from './人物定義のページの状態.ts'
+export { 人物定義のページの状態 } from './人物定義のページの状態.ts'
+export type { 購読の解除 } from './変化の購読者.ts'
 export type { 表示, 選んでいるマス, 選んでいる場面 } from './見せ方の状態.ts'

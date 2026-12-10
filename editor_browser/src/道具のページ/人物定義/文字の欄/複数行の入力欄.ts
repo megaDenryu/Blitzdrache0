@@ -1,7 +1,6 @@
 import { DivC, TextAreaC } from 'sengen-ui'
 import type { 文字の欄の宛先 } from '../操作/index.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
-import { 入力中なら確定する, 欄に映す文 } from './下書きの扱い.ts'
 import { 自動で伸びる枠のクラス, 重ねる文の属性, 複数行の欄のクラス } from './style.css.ts'
 
 // 複数行の入力欄とは、文字の欄1つの複数行の入力欄のことである。設定・口調・動機の核・関係・会話の文など、改行を含んでよい欄に使う。
@@ -27,7 +26,7 @@ export class 複数行の入力欄 extends DivC {
 
     映す(宛先: 文字の欄の宛先): void {
         this.宛先 = 宛先
-        const 文 = 欄に映す文(this.状態, 宛先)
+        const 文 = this.状態.欄の文(宛先)
         if (this.欄.getValue() === 文) return
         this.欄.setValue(文)
         this.重ねる文を合わせる()
@@ -39,7 +38,7 @@ export class 複数行の入力欄 extends DivC {
     }
 
     private 確定した(): void {
-        if (this.宛先 !== undefined) 入力中なら確定する(this.状態, this.宛先)
+        if (this.宛先 !== undefined) this.状態.欄が確定の出来事を受けた(this.宛先)
     }
 
     private 重ねる文を合わせる(): void {

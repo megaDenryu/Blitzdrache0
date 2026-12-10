@@ -12,7 +12,9 @@ export class 章の選択欄 extends SelectC {
         this.onSelectChange(() => 選んだ(this.getValue() === '' ? null : this.getValue()))
     }
 
-    映す(進行の定義の章の名前list: readonly string[], 今の章: string | null, 省くときの文: string): void {
+    // 使えるかが偽のとき(送信中)は選べない。前の条件の変更の結果が映る前に選ぶと、古い条件から新しい条件を作って上書きするためである。
+    映す(進行の定義の章の名前list: readonly string[], 今の章: string | null, 省くときの文: string, 使えるか: boolean): void {
+        this.setDisabled(!使えるか)
         const 定義に無い名前 = 今の章 !== null && !進行の定義の章の名前list.includes(今の章) ? 今の章 : undefined
         const 並び = JSON.stringify([進行の定義の章の名前list, 定義に無い名前, 省くときの文])
         if (並び !== this.並びの今) {

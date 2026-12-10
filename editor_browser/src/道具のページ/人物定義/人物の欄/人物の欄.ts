@@ -29,7 +29,6 @@ export class 人物の欄 extends DivC {
 
     // 名前の欄へ入力位置を置けたか。
     名前の欄へ入力位置を置く(): boolean {
-        this.見出しの欄.名前の欄へ入力位置を置く()
-        return true
+        return this.見出しの欄.名前の欄へ入力位置を置く()
     }
 }

@@ -1,12 +1,13 @@
 import { div, DivC } from 'sengen-ui'
 import { 押せるボタン } from '../../../シェル/道具のページの契約/index.ts'
 import type { 人物定義の表示用の素データ } from '../../../生成/人物定義.ts'
+import { 全部のマスに合う場面を足すコマンド } from '../操作/index.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
-import { 文のラベル } from '../進行の表/文のラベル.ts'
+import { 文のラベル } from '../共通/文のラベル.ts'
+import { 区画の枠のクラス } from '../共通/区画の枠.css.ts'
 import { 場面の操作帯 } from './場面の操作帯.ts'
 import { 場面の行の列 } from './場面の行の列.ts'
-import { 全部のマスに合う場面を足すコマンド } from './場面を足すコマンド.ts'
-import { 一覧の見出しのクラス, 場面の一覧のクラス, 場面が無い案内のクラス, 案内の属性, 補足のクラス, 足す帯のクラス } from './style.css.ts'
+import { 一覧の見出しのクラス, 場面が無い案内のクラス, 案内の属性, 補足のクラス, 足す帯のクラス } from './style.css.ts'
 
 const 優先の説明 = '下の場面ほど優先する(同じマスに合う場面が2つ以上あれば、後の場面が選ばれる)'
 const 足すボタンの説明 = '全部のマスに合う場面を、一覧の末尾へ足す。末尾なので、ほかの場面より優先する'
@@ -20,7 +21,7 @@ export class 場面の一覧 extends DivC {
     private readonly 場面が無い案内 = new 文のラベル({ class: 場面が無い案内のクラス })
 
     constructor(private readonly 状態: 人物定義のページの状態) {
-        super({ class: 場面の一覧のクラス })
+        super({ class: 区画の枠のクラス })
         this.行の列 = new 場面の行の列(状態)
         this.操作帯 = new 場面の操作帯(状態)
         this.childs([
@@ -45,7 +46,7 @@ export class 場面の一覧 extends DivC {
     }
 
     private 足す(): void {
-        const 場面の数 = this.状態.映した素データ()?.場面list.length
-        if (場面の数 !== undefined) this.状態.操作を渡す(全部のマスに合う場面を足すコマンド(場面の数))
+        const 素データ = this.状態.映した素データ()
+        if (素データ !== undefined) this.状態.操作を渡す(全部のマスに合う場面を足すコマンド(素データ))
     }
 }

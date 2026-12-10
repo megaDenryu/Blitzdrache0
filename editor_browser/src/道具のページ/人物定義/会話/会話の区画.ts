@@ -1,6 +1,7 @@
-import { div, DivC } from 'sengen-ui'
+import { DivC } from 'sengen-ui'
 import type { 人物定義の表示用の素データ } from '../../../生成/人物定義.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
+import { 文のラベル } from '../共通/文のラベル.ts'
 import { 会話の列 } from './会話の列.ts'
 import { 話者の候補を集める } from './話者の候補を集める.ts'
 import { 会話の区画のクラス, 案内のクラス } from './style.css.ts'
@@ -11,7 +12,7 @@ const もう一度話すときの会話の説明 = '2回目から出る。書か
 // 会話の区画とは、「会話」の表示で、選んでいる場面の2つの会話(最初の会話・もう一度話すときの会話)の行を編集する区画のことである。
 // 場面を選んでいないときは、場面を選ぶ案内を出す。会話の行の増減は、会話の行の欄の列が、位置が同じ欄を作り直さずに合わせる。
 export class 会話の区画 extends DivC {
-    private readonly 案内 = div({ class: 案内のクラス })
+    private readonly 案内 = new 文のラベル({ class: 案内のクラス })
     private readonly 最初の会話: 会話の列
     private readonly もう一度話すときの会話: 会話の列
 
@@ -24,7 +25,7 @@ export class 会話の区画 extends DivC {
 
     映す(素データ: 人物定義の表示用の素データ): void {
         const 選択 = this.状態.選んでいる場面()
-        this.案内.setTextContent(選択 === undefined ? this.選ぶ案内(素データ) : `場面${選択.番号 + 1}の会話を編集している`)
+        this.案内.文を置く(選択 === undefined ? this.選ぶ案内(素データ) : `場面${選択.番号 + 1}の会話を編集している`)
         this.最初の会話.表示するかを決める(選択 !== undefined)
         this.もう一度話すときの会話.表示するかを決める(選択 !== undefined)
         if (選択 === undefined) return

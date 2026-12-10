@@ -1,5 +1,5 @@
 import { SpanC } from 'sengen-ui'
-import { 場面の色 } from '../進行の表/場面の色.ts'
+import { 場面の色 } from '../共通/場面の色.ts'
 import { 色見本のクラス } from './style.css.ts'
 
 // 場面の色見本とは、場面の一覧の行に付ける、表のマスと同じ色の小さな四角のことである。表のマスと一覧の行を、色でも結び付ける。

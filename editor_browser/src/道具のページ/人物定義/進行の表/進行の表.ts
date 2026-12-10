@@ -1,11 +1,12 @@
 import { div, DivC } from 'sengen-ui'
 import type { 人物定義の表示用の素データ } from '../../../生成/人物定義.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
+import { 区画の枠のクラス } from '../共通/区画の枠.css.ts'
 import { このマスの操作帯 } from './このマスの操作帯.ts'
-import { 案内のクラス, 進行の表のクラス, 表なしの属性, 表の中身のクラス, 表の見出しのクラス } from './style.css.ts'
+import { 案内のクラス, 表なしの属性, 表の中身のクラス, 表の見出しのクラス } from './style.css.ts'
 import { 章と時間帯の格子 } from './章と時間帯の格子.ts'
 import { 表を出せない理由の文 } from './表を出せない理由.ts'
-import { 文のラベル } from './文のラベル.ts'
+import { 文のラベル } from '../共通/文のラベル.ts'
 
 // 進行の表とは、「会話」の表示の上に固定して出す、章×時間帯の表のことである。マスに、選ばれる場面の番号と場面ごとの色を出し、選んだ場面が合うマスを縁取る。
 // どのマスでどの場面が選ばれるかは、素データが持つ。この部品は判定せず、映すだけである。進行の定義が無い・読めないときは、表の代わりに理由を出す。
@@ -15,7 +16,7 @@ export class 進行の表 extends DivC {
     private readonly 操作帯: このマスの操作帯
 
     constructor(private readonly 状態: 人物定義のページの状態) {
-        super({ class: 進行の表のクラス })
+        super({ class: 区画の枠のクラス })
         this.格子 = new 章と時間帯の格子(状態)
         this.操作帯 = new このマスの操作帯(状態)
         this.childs([
