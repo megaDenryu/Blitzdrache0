@@ -1,0 +1,11 @@
+{
+  "リリースバージョン": 0,
+  "開発バージョン": 0,
+  "話者ごとの声": [
+    { "話者": "トウジ", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } },
+    { "話者": "客", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } },
+    { "話者": "セツ", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } },
+    { "話者": "ミル", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } },
+    { "話者": "旅人", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } }
+  ]
+}

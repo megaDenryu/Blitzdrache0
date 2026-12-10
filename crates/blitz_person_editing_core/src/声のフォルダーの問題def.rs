@@ -43,6 +43,16 @@ pub enum 声のフォルダーの問題 {
 impl M不変Data for 声のフォルダーの問題 {}
 impl MValueObject for 声のフォルダーの問題 {}
 
+impl 声のフォルダーの問題 {
+    /// 入出力の問題(フォルダーの中身を並べられない・ファイルを読めない)か。名前の誤りと WAV として読めないことは、ファイルを直すまで変わらない内容の問題であり、偽を返す。入出力の問題は、ほかの道具がファイルを一時的に開いているだけでも起きるので、呼ぶ側が時間を置いて試し直せる。
+    pub fn 入出力の問題か(&self) -> bool {
+        match self {
+            Self::フォルダーを読めない { .. } | Self::ファイルを読めない { .. } => true,
+            Self::名前が台詞の識別子でない { .. } | Self::WAVを読めない { .. } => false,
+        }
+    }
+}
+
 impl fmt::Display for 声のフォルダーの問題 {
     fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
