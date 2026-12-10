@@ -6,25 +6,35 @@
 use std::sync::{Condvar, Mutex, MutexGuard, PoisonError};
 
 use super::明示の保存の仕事def::明示の保存の仕事;
+use super::書き換えを添えた明示の保存def::書き換えを添えた明示の保存;
 use super::書き手との受け渡しdef::{書き手との受け渡し, 書き手の終了指示};
 use super::書き終えた明示の保存def::書き終えた明示の保存;
 use super::自動保存の仕事def::自動保存の仕事;
 use crate::{プロジェクトフォルダーの下の保存先, 自動保存Error, 自動保存ErrorList};
 
-#[derive(Default)]
-pub(super) struct 受け渡し口 {
-    受け渡し: Mutex<書き手との受け渡し>,
+pub(super) struct 受け渡し口<書き換え> {
+    受け渡し: Mutex<書き手との受け渡し<書き換え>>,
     仕事が来た: Condvar,             // 待つのは書き手だけである
     明示の保存を書き終えた: Condvar, // 待つのは UI のスレッドである。書き手が止まったときにも起こす
 }
 
-impl 受け渡し口 {
-    pub(super) fn ロックする(&self) -> MutexGuard<'_, 書き手との受け渡し> {
+impl<書き換え> Default for 受け渡し口<書き換え> {
+    fn default() -> Self {
+        Self {
+            受け渡し: Mutex::new(書き手との受け渡し::default()),
+            仕事が来た: Condvar::new(),
+            明示の保存を書き終えた: Condvar::new(),
+        }
+    }
+}
+
+impl<書き換え> 受け渡し口<書き換え> {
+    pub(super) fn ロックする(&self) -> MutexGuard<'_, 書き手との受け渡し<書き換え>> {
         self.受け渡し.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
     // 書き手が、ロックを放して仕事が来るのを待ち、起こされたらロックし直して返す。
-    pub(super) fn 仕事が来るまで待つ<'a>(&'a self, 受け渡し: MutexGuard<'a, 書き手との受け渡し>) -> MutexGuard<'a, 書き手との受け渡し> {
+    pub(super) fn 仕事が来るまで待つ<'a>(&'a self, 受け渡し: MutexGuard<'a, 書き手との受け渡し<書き換え>>) -> MutexGuard<'a, 書き手との受け渡し<書き換え>> {
         self.仕事が来た.wait(受け渡し).unwrap_or_else(PoisonError::into_inner)
     }
 
@@ -41,16 +51,22 @@ impl 受け渡し口 {
         失敗
     }
 
-    // 明示の保存の仕事を、列の末尾と同じ実体の保存先なら畳んで、列へ入れ、書き手を起こす。
-    pub(super) fn 明示の保存を列へ入れる(&self, 仕事: 明示の保存の仕事) {
-        let 畳んだ仕事 = self.ロックする().明示の保存mut().畳んで列へ入れる(仕事);
+    // 明示の保存の仕事を、名前を付けて保存の書き換え(あれば)と組で、列の末尾と同じ実体の保存先で同じ扱いなら畳んで、列へ入れ、書き手を起こす。
+    pub(super) fn 明示の保存を列へ入れる(&self, 仕事: 明示の保存の仕事, 書き換え: Option<書き換え>) {
+        let 畳んだ仕事 = self.ロックする().明示の保存mut().畳んで列へ入れる(仕事, 書き換え);
         self.仕事が来た.notify_one();
         drop(畳んだ仕事);
     }
 
-    // 書き終えた明示の保存を入れ、待っている UI のスレッドを起こす。
+    // 書き手のスレッドが書き終えた明示の保存を入れ、待っている UI のスレッドを起こす。
     pub(super) fn 書き終えた明示の保存を入れる(&self, 保存結果: 書き終えた明示の保存) {
         self.ロックする().明示の保存mut().書き終えた明示の保存を足す(保存結果);
+        self.明示の保存を書き終えた.notify_all();
+    }
+
+    // 書き手のスレッドを起こしていないときに、呼んだスレッドで書き終えた明示の保存を、頼んだときの書き換えと組で入れる。
+    pub(super) fn 呼んだスレッドで書き終えた明示の保存を入れる(&self, 保存結果: 書き終えた明示の保存, 書き換え: Option<書き換え>) {
+        self.ロックする().明示の保存mut().呼んだスレッドで書き終えた明示の保存を足す(保存結果, 書き換え);
         self.明示の保存を書き終えた.notify_all();
     }
 
@@ -71,7 +87,7 @@ impl 受け渡し口 {
         self.ロックする().明示の保存().最後に頼んだ保存先().cloned()
     }
 
-    pub(super) fn take書き終えた明示の保存(&self) -> Vec<書き終えた明示の保存> {
+    pub(super) fn take書き終えた明示の保存(&self) -> Vec<書き換えを添えた明示の保存<書き終えた明示の保存, 書き換え>> {
         self.ロックする().明示の保存mut().take書き終えたlist()
     }
 
@@ -103,5 +119,12 @@ impl 受け渡し口 {
 
     pub(super) fn 書き手が止まったか(&self) -> bool {
         self.ロックする().書き手が止まったか()
+    }
+}
+
+impl<書き換え: Clone> 受け渡し口<書き換え> {
+    // その保存先と同じ実体の、結果を当てていない明示の保存が持つ名前を付けて保存の書き換えのコピー。ロックはコピーを作るあいだだけ持つ。
+    pub(super) fn find書き換え(&self, 保存先: &プロジェクトフォルダーの下の保存先) -> Option<書き換え> {
+        self.ロックする().明示の保存().find書き換え(保存先).cloned()
     }
 }

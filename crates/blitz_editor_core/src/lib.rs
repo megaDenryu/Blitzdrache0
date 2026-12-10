@@ -84,8 +84,12 @@ mod プロジェクトフォルダーの実体def;
 mod プロジェクトフォルダーをたどった結果def;
 #[path = "リリースバージョンの番号def.rs"]
 mod リリースバージョンの番号def;
+#[path = "中身のハッシュdef.rs"]
+mod 中身のハッシュdef;
 #[path = "乱数の128ビット値def.rs"]
 mod 乱数の128ビット値def;
+#[path = "利用者のファイルの控えdef.rs"]
+mod 利用者のファイルの控えdef;
 #[path = "使用中のプロジェクトフォルダーdef.rs"]
 mod 使用中のプロジェクトフォルダーdef;
 #[path = "使用中のプロジェクトフォルダーの生成error.rs"]
@@ -138,6 +142,10 @@ mod 半径に対する距離の比def;
 mod 型を消したファイルdef;
 #[path = "型を消したファイルの種類def.rs"]
 mod 型を消したファイルの種類def;
+#[path = "外の書き換えkind.rs"]
+mod 外の書き換えkind;
+#[path = "外の書き換えの扱いdef.rs"]
+mod 外の書き換えの扱いdef;
 #[path = "塊のバイト列def.rs"]
 mod 塊のバイト列def;
 #[path = "塊の識別子def.rs"]
@@ -190,6 +198,8 @@ mod 指摘の内容def;
 mod 操作の名前def;
 #[path = "操作の履歴def.rs"]
 mod 操作の履歴def;
+#[path = "明示の保存error.rs"]
+mod 明示の保存error;
 #[path = "是正方法def.rs"]
 mod 是正方法def;
 #[path = "書き戻した結果def.rs"]
@@ -242,8 +252,8 @@ mod 素材kind;
 mod 組んだ保存の内容def;
 #[path = "編集できるファイルdef.rs"]
 mod 編集できるファイルdef;
-#[path = "編集ファイルと末尾へ足せる保存先def.rs"]
-mod 編集ファイルと末尾へ足せる保存先def;
+#[path = "編集ファイルと保存先の控えdef.rs"]
+mod 編集ファイルと保存先の控えdef;
 #[path = "編集ファイルの更新番号def.rs"]
 mod 編集ファイルの更新番号def;
 #[path = "編集ファイルを開くerror.rs"]
@@ -353,6 +363,8 @@ pub use 再生中の物def::再生中の物;
 pub use 再生中の物の名前def::再生中の物の名前;
 pub use 半径に対する距離の比def::半径に対する距離の比;
 pub use 型を消したファイルdef::型を消したファイル;
+pub use 外の書き換えkind::外の書き換えKind;
+pub use 外の書き換えの扱いdef::外の書き換えの扱い;
 pub use 塊のバイト列def::塊のバイト列;
 pub use 塊の識別子def::塊の識別子;
 pub use 塊の識別子の発行元def::塊の識別子の発行元;
@@ -374,6 +386,7 @@ pub use 影響半径の生成error::影響半径の生成Error;
 pub use 戻した結果def::戻した結果;
 pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
 pub use 操作の名前def::操作の名前;
+pub use 明示の保存error::明示の保存Error;
 pub use 是正方法def::{是正方法, 是正方法の生成Error};
 pub use 書き戻した結果def::書き戻した結果;
 pub(crate) use 書き戻しの可否def::書き戻しの可否;
