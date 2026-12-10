@@ -16,10 +16,6 @@ pub struct 保存する要求 {
 impl M不変Data for 保存する要求 {}
 impl MValueObject for 保存する要求 {}
 impl 保存する要求 {
-    /// 基準と外の書き換えの扱いから作る。
-    pub fn new(基準: 基準, 外の書き換えの扱い: 外の書き換えの扱いの表記) -> Self {
-        Self { 基準, 外の書き換えの扱い }
-    }
     /// 照合する基準。
     pub fn 基準(&self) -> &基準 {
         &self.基準
