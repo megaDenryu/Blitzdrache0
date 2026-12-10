@@ -26,7 +26,7 @@ impl 円柱の項目 {
     pub fn 名前(&self) -> &'static str {
         match self {
             Self::半径 => "半径",
-            Self::高さ => "高さ",
+            Self::高さ => "高さ(Y)",
             Self::周の分割数 => "周の分割数",
             Self::高さの分割数 => "高さの分割数",
         }
