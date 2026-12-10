@@ -11,7 +11,7 @@ pub(crate) fn 三角形のmodeか(mode: Mode) -> bool {
 pub(crate) fn 並べる(mode: Mode, 索引list: &[u32]) -> Option<Vec<[u32; 3]>> {
     match mode {
         Mode::Triangles => {
-            if 索引list.len() % 3 != 0 {
+            if !索引list.len().is_multiple_of(3) {
                 return None;
             }
             Some(索引list.chunks_exact(3).map(|三つ| [三つ[0], 三つ[1], 三つ[2]]).collect())

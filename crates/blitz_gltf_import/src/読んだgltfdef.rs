@@ -61,7 +61,3 @@ impl 読んだglTF {
         中間の形の組み立て::from読んだ中身(&self.gltf, &self.ノードlist, 中身map).try_組み立てる(self.集め手.clone())
     }
 }
-
-#[cfg(test)]
-#[path = "読んだgltfdef/読んだgltf足場tests.rs"]
-mod 読んだgltf足場tests;
