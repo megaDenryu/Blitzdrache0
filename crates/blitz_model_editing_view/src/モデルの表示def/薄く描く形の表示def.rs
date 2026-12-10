@@ -45,7 +45,7 @@ impl 薄く描く形の表示 {
     pub(super) fn setゲームオブジェクトの形list(
         &mut self, 形list: &ゲームオブジェクトの形List<'_>, 描き方: 選んでいない形の描き方<'_>, 送った画像: &mut 送った画像Map, 借用: &mut 描画束の借用<'_>
     ) {
-        let 外す識別子list: Vec<ゲームオブジェクトの識別子> = self.描いた形map.keys().filter(|識別子| !形list.選んでいない形を含むか(**識別子)).copied().collect();
+        let 外す識別子list: Vec<ゲームオブジェクトの識別子> = self.描いた形map.keys().filter(|識別子| !形list.選んでいない形に含まれるか(**識別子)).copied().collect();
         let mut 替わった = !外す識別子list.is_empty();
         for 識別子 in 外す識別子list {
             if let Some(描いた形) = self.描いた形map.remove(&識別子) {
