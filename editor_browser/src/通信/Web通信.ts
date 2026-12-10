@@ -96,8 +96,8 @@ export class Web通信 {
             const 理由 = await this.失敗の理由を読む(応答)
             中止.signal.throwIfAborted()
             return 状態の番号から失敗を作る<値>(応答.status, 理由)
-        } catch (誤り) {
-            return 届かなかった<値>(誤り instanceof Error ? 誤り.message : String(誤り))
+        } catch (エラー) {
+            return 届かなかった<値>(エラー instanceof Error ? エラー.message : String(エラー))
         } finally {
             clearTimeout(予約)
         }
