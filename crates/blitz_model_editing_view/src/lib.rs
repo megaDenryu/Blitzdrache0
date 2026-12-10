@@ -304,6 +304,8 @@ mod 選んだ層def;
 mod 選んだ層と一時状態def;
 #[path = "選んだ層の欄の材料def.rs"]
 mod 選んだ層の欄の材料def;
+#[path = "選んだ層の枠の材料def.rs"]
+mod 選んだ層の枠の材料def;
 #[path = "選んだ骨def.rs"]
 mod 選んだ骨def;
 #[path = "選んだ骨と試しの姿勢def.rs"]
