@@ -9,8 +9,8 @@ use std::thread::JoinHandle;
 
 use super::主スレッドからの知らせの受け口def::主スレッドからの知らせの受け口;
 use super::主スレッドの知らせdef::主スレッドの知らせ;
+use super::人物と声の見張りdef::人物と声の見張り;
 use super::再生中の再ベイク;
-use super::人物フォルダーの見張り;
 use super::再ベイクのスレッド本体def::再ベイクのスレッド本体;
 use super::試みを添えた結果def::試みを添えた結果;
 
@@ -26,7 +26,7 @@ pub(super) struct スレッドとの窓口 {
 
 impl スレッドとの窓口 {
     /// 1回の再ベイクと見張りを持つスレッドを1本始める。始められなければ、その失敗を返す。
-    pub(super) fn try_始める(再ベイク: 再生中の再ベイク, 見張り: 人物フォルダーの見張り) -> std::io::Result<Self> {
+    pub(super) fn try_始める(再ベイク: 再生中の再ベイク, 見張り: 人物と声の見張り) -> std::io::Result<Self> {
         let (結果の送り口, 結果の受け口) = mpsc::channel();
         let (扱い終えた知らせの送り口, 知らせの受け口) = mpsc::channel();
         let 本体 = 再ベイクのスレッド本体::from再ベイクと見張りと送受信(再ベイク, 見張り, 結果の送り口, 主スレッドからの知らせの受け口::from受け口(知らせの受け口));
