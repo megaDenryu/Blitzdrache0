@@ -1,0 +1,52 @@
+//! 入力の台本: 起動引数 `--input-script <台本のファイル>` で渡された台本の文から作る、描画機会ごとにゲームへ与えるキーの操作のList。本体の開発用の入力の台本を実装する。
+//! 台本の文は、AI と人がテキストで書けるように、1行に「描画機会の番号 操作 キー」を空白で区切って書く。書き方は定数 `台本の文の書き方` の1か所にあり、README の「ビルドとツール」の行が同じ書き方を案内する。
+//! 台本は終わりを決めない。全部の行を与え終えた後も起動は続き、終わりは `--frames` が決める。
+//! 参照: `_doc/計画/実機で確かめること.md` の「AI が通すときは」の文。
+
+#[path = "入力の台本def/キーの名前.rs"]
+mod キーの名前;
+#[path = "入力の台本def/入力の台本のparse_error.rs"]
+mod 入力の台本のparse_error;
+#[path = "入力の台本def/台本の描画機会の番号def.rs"]
+mod 台本の描画機会の番号def;
+#[path = "入力の台本def/台本の行def.rs"]
+mod 台本の行def;
+
+pub(crate) use 入力の台本のparse_error::入力の台本のparseError;
+
+use blitz_app::{キーの操作, 開発用の入力の台本};
+use blitz_running_world::描画機会の番号;
+
+use 台本の行def::台本の行;
+
+/// 台本の文の書き方。`--input-script` の説明と解析の誤りの文が、この1か所を見せる。
+pub(crate) const 台本の文の書き方: &str = "1行に「描画機会の番号 操作 キー」を空白で区切って書く。操作は 押す・離す・押して離す のどれか。キーは Enter・Escape・Space・ArrowUp・ArrowDown・ArrowLeft・ArrowRight・ShiftLeft・F4〜F8・KeyW・KeyA・KeyS・KeyD・KeyQ・KeyE のどれか。空の行と # で始まる行は読み飛ばす";
+
+/// 入力の台本とは、台本の文の行を描画機会の番号の順に並べたものと、どの行まで与えたかの進みのことである。
+pub(crate) struct 入力の台本 {
+    行list: Vec<台本の行>, // 描画機会の番号の順。同じ番号の行は文に書いた順
+    次に与える行の位置: usize,
+}
+
+impl 入力の台本 {
+    /// 台本の文を行ごとに解析して作る。読めない行が1つでもあれば、行番号と行を名指したエラーを返す。
+    pub(crate) fn try_parse台本の文(文: &str) -> Result<Self, 入力の台本のparseError> {
+        let mut 行list = 文
+            .lines()
+            .enumerate()
+            .filter_map(|(位置, 行)| 台本の行::try_parse行(位置 + 1, 行).transpose())
+            .collect::<Result<Vec<_>, _>>()?;
+        行list.sort_by_key(台本の行::描画機会);
+        Ok(Self { 行list, 次に与える行の位置: 0 })
+    }
+}
+
+impl 開発用の入力の台本 for 入力の台本 {
+    // まだ与えていない行のうち、描画機会の番号がこの描画機会以前のものを全部与える。番号を飛ばした起動でも、行を取りこぼさない。
+    fn on描画機会の前(&mut self, 描画機会の番号: 描画機会の番号) -> Vec<キーの操作> {
+        let 与える行の数 = self.行list[self.次に与える行の位置..].iter().take_while(|行| 行.描画機会().この描画機会までに与えるか(描画機会の番号)).count();
+        let 与える行 = &self.行list[self.次に与える行の位置..self.次に与える行の位置 + 与える行の数];
+        self.次に与える行の位置 += 与える行の数;
+        与える行.iter().flat_map(台本の行::キーの操作list).collect()
+    }
+}
