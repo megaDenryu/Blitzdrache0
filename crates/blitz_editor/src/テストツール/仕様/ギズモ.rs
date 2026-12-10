@@ -79,20 +79,21 @@ fn ギズモで動かす操作と回す操作と大きさを変える操作は�
         let つかむ前のファイル = 開いた.ファイル().clone();
         let 元 = 対象.find_transform(開いた.ファイル()).unwrap();
         let 取り消せる件数 = 開いた.取り消せる件数();
-        let mut 最後のtransform = ギズモで動かす対象::配置情報(元.clone());
+        let mut 最後の対象 = ギズモで動かす対象::配置情報(元.clone());
         let (mut ドラッグ, 光線list) = 取っ手をつかんで2回動かす光線を作る(種類, 元.clone());
         for 光線 in 光線list {
-            let 動かした先 = ドラッグ.calc動かした先(&光線).unwrap();
-            assert_ne!(動かした先, 最後のtransform);
-            最後のtransform = 動かした先.clone();
-            ドラッグ = ドラッグ.with今の対象(動かした先);
+            ドラッグ = ドラッグ.calc動かしたドラッグ(&光線).unwrap();
+            assert_ne!(ドラッグ.今の対象(), &最後の対象);
+            最後の対象 = ドラッグ.今の対象().clone();
         }
-        let ギズモで置き換えるコマンド::世界のファイル(コマンド) = ドラッグ.try_into置き換えるコマンド(Some(開いた.ファイル())).unwrap().unwrap();
+        let ギズモで置き換えるコマンド::世界のファイル(コマンド) = ドラッグ.try_into置き換えるコマンド(Some(開いた.ファイル())).unwrap().unwrap() else {
+            panic!("配置情報のギズモが世界のファイルのコマンドでない")
+        };
 
         開いた.try_applyコマンド(コマンド).unwrap();
         assert_eq!(開いた.取り消せる件数(), 取り消せる件数 + 1);
         assert_ne!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
-        assert_eq!(ギズモで動かす対象::配置情報(対象.find_transform(開いた.ファイル()).unwrap()), 最後のtransform);
+        assert_eq!(ギズモで動かす対象::配置情報(対象.find_transform(開いた.ファイル()).unwrap()), 最後の対象);
         開いた.取り消す().unwrap();
         assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
         assert_eq!(開いた.ファイル(), &つかむ前のファイル);
