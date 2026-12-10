@@ -216,6 +216,8 @@ mod 拾った要素def;
 mod 指す先を替えられるかの控えdef;
 #[path = "指す先を替えられるかの答えdef.rs"]
 mod 指す先を替えられるかの答えdef;
+#[path = "指す骨格のファイルの控えdef.rs"]
+mod 指す骨格のファイルの控えdef;
 #[path = "控えの鍵def.rs"]
 mod 控えの鍵def;
 #[path = "操作に必要な選択要素def.rs"]
