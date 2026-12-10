@@ -18,21 +18,21 @@ use blitz_file::絶対ファイルパス;
 use std::process::{Command, ExitCode};
 
 use super::tee::端末とログの両方へ流す出力係;
-use super::ビルドの出力の全消去def::ビルドの出力の全消去;
 use super::コード健康診断の実行error::コード健康診断の実行Error;
 use super::コード健康診断の指定def::{コード健康診断の指定, 失敗後の進め方};
 use super::コード健康診断の時間の履歴def::コード健康診断の時間の履歴;
 use super::コード健康診断の段def::コード健康診断の段;
 use super::コード健康診断の経過def::{コード健康診断の経過, 段の経過};
+use super::ビルドの出力の全消去def::ビルドの出力の全消去;
 use super::工程の時間def::{工程の時間, 計測の始まり};
 use 裏の段::裏で走る段;
 
+#[path = "sequence/全消去の実行.rs"]
+mod 全消去の実行;
 #[path = "sequence/段の時間の計測.rs"]
 mod 段の時間の計測;
 #[path = "sequence/裏の段.rs"]
 mod 裏の段;
-#[path = "sequence/全消去の実行.rs"]
-mod 全消去の実行;
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
@@ -44,7 +44,7 @@ pub struct コード健康診断の実行係 {
     ログのパス: 絶対ファイルパス,
     指定: コード健康診断の指定,
     時間の履歴: Option<コード健康診断の時間の履歴>, // 持たないときは、時間の行をログへ告げるだけで履歴へ書かない
-    全消去: Option<ビルドの出力の全消去>,            // 持つのは、ビルドの出力を全消去してから回す指定のときだけ。組み立てる側が指定と対にして渡す
+    全消去: Option<ビルドの出力の全消去>,           // 持つのは、ビルドの出力を全消去してから回す指定のときだけ。組み立てる側が指定と対にして渡す
 }
 
 impl コード健康診断の実行係 {

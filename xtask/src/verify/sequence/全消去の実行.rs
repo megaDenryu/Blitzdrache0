@@ -3,10 +3,10 @@
 
 use std::time::SystemTime;
 
+use super::super::tee::端末とログの両方へ流す出力係;
 use super::super::コード健康診断の実行error::コード健康診断の実行Error;
 use super::super::コード健康診断の指定def::コード健康診断の指定;
 use super::super::ビルドの出力の全消去def::{ビルドの出力の全消去, ビルドの出力の全消去Error};
-use super::super::tee::端末とログの両方へ流す出力係;
 use super::コード健康診断の実行係;
 
 impl コード健康診断の実行係 {

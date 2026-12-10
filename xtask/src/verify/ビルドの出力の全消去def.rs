@@ -12,6 +12,8 @@
 
 #[path = "ビルドの出力の全消去def/ビルドの出力の全消去error.rs"]
 mod ビルドの出力の全消去error;
+#[path = "ビルドの出力の全消去def/全消去の報告def.rs"]
+mod 全消去の報告def;
 #[path = "ビルドの出力の全消去def/動いている自分の実行ファイルdef.rs"]
 mod 動いている自分の実行ファイルdef;
 #[path = "ビルドの出力の全消去def/古いログの整理.rs"]
@@ -20,8 +22,6 @@ mod 古いログの整理;
 mod 消せなかった項目def;
 #[path = "ビルドの出力の全消去def/消せるだけ消す.rs"]
 mod 消せるだけ消す;
-#[path = "ビルドの出力の全消去def/全消去の報告def.rs"]
-mod 全消去の報告def;
 
 use std::time::SystemTime;
 
@@ -54,8 +54,10 @@ impl ビルドの出力の全消去 {
     pub fn try_消す(&self, いま: SystemTime) -> Result<全消去の報告, ビルドの出力の全消去Error> {
         self.出力の木.try_ディレクトリを作る().map_err(|エラー| ビルドの出力の全消去Error::出力の木を作れなかった { 木: self.出力の木.clone(), エラー })?;
         let 項目list = self.出力の木.try_中身を並べる().map_err(|エラー| ビルドの出力の全消去Error::出力の木の中身を読めなかった { 木: self.出力の木.clone(), エラー })?;
-        let 古いログを消した数 = 古いログの整理::try_古いログを消す(&self.ログのフォルダー, いま)
-            .map_err(|エラー| ビルドの出力の全消去Error::古いログを消せなかった { フォルダー: self.ログのフォルダー.clone(), エラー })?;
+        let 古いログを消した数 = 古いログの整理::try_古いログを消す(&self.ログのフォルダー, いま).map_err(|エラー| ビルドの出力の全消去Error::古いログを消せなかった {
+            フォルダー: self.ログのフォルダー.clone(),
+            エラー,
+        })?;
         let mut 消した項目の数 = 0;
         let mut 消せなかった項目list: Vec<消せなかった項目> = Vec::new();
         for 項目 in 項目list.into_iter().filter(|項目| !self.ログのフォルダーか(項目)) {
@@ -67,7 +69,9 @@ impl ビルドの出力の全消去 {
         if !ほかの項目list.is_empty() {
             return Err(ビルドの出力の全消去Error::消せない項目が残った { 項目list: ほかの項目list });
         }
-        self.出力の木.try_writeビルドの出力先の印().map_err(|エラー| ビルドの出力の全消去Error::キャッシュディレクトリのタグを書けなかった { 木: self.出力の木.clone(), エラー })?;
+        self.出力の木
+            .try_writeビルドの出力先の印()
+            .map_err(|エラー| ビルドの出力の全消去Error::キャッシュディレクトリのタグを書けなかった { 木: self.出力の木.clone(), エラー })?;
         Ok(全消去の報告::new(消した項目の数, 自分の実行ファイルlist.len(), 古いログを消した数))
     }
 
