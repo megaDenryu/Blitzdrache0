@@ -3130,6 +3130,7 @@ crates/blitz_editor_dev/src/再生の台本def.rs,f93fd115daae26f5556f176f9bf8b2
 crates/blitz_editor_dev/src/再生の台本def/再生の台本のparse_error.rs,f205a9437cdb1701e1d601da76f618fce4ea4d75,2026-12-10
 crates/blitz_editor_dev/src/再生の台本def/再生の台本の観測結果def.rs,bd2127852603528efb53142b3529fa053d444a5a,2026-12-10
 crates/blitz_editor_dev/src/再生の台本def/再生の台本の進みdef.rs,91bba1e2cdd650d134491762090b46c8a782db99,2026-12-11
+crates/blitz_editor_dev/src/再生の台本def/再生の台本の進みdef/台本の絵の書き出しdef.rs,db1237ffed42c050770d8a6a7b1a4aae2d2e560f,2026-12-11
 crates/blitz_editor_dev/src/再生の台本def/再生の台本の進みdef/開発用の起動の実装.rs,abf7e7b6fdb2aa14620747c3ccaf2cdc7863cc96,2026-12-11
 crates/blitz_editor_dev/src/再生の台本def/再生の選択肢の検索error.rs,f7e23dfb4eaf628ee9f48ed346a4bb90152054ad,2026-12-10
 crates/blitz_editor_dev/src/再生の台本def/台本によるエディターへの操作def.rs,48090c21d4c65a5a929e9361b6a781c711af5f47,2026-12-11
