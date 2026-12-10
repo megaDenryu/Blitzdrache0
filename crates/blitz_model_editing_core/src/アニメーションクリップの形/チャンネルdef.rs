@@ -7,7 +7,7 @@ use std::collections::BTreeSet;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{クォータニオン, 骨の局所};
 
-use super::{アニメーションクリップの中の時刻, キーフレーム, キーフレームの補間Kind, チャンネルの生成Error};
+use super::{アニメーションクリップの中の時刻, キーフレーム, キーフレームの移動Error, キーフレームの補間Kind, チャンネルの生成Error};
 
 /// チャンネルとは、アニメーションクリップの中の、動かす対象1つ(今は1本の骨の回転)のキーフレームの列のことである。不変条件は、時刻の順に並び、時刻が全部違い、キーフレームを1つ以上持つことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -25,8 +25,8 @@ impl チャンネル {
         if キーフレームlist.is_empty() {
             return Err(チャンネルの生成Error::キーフレームが無い);
         }
-        if let Some(重なり) = キーフレームlist.windows(2).find(|組| 組[0].時刻() == 組[1].時刻()) {
-            return Err(チャンネルの生成Error::時刻が重なる { 時刻: 重なり[0].時刻() });
+        if let Some(時刻) = find重なる時刻(&キーフレームlist) {
+            return Err(チャンネルの生成Error::時刻が重なる { 時刻 });
         }
         Ok(Self { キーフレームlist })
     }
@@ -72,8 +72,20 @@ impl チャンネル {
     }
 
     // 名指した時刻のキーフレームを、同じ時間差だけ動かしたチャンネル。動かした先が、ほかのキーフレームの時刻と重なれば断る(上書きしてキーフレームを黙って失わないため)。
-    pub(crate) fn try_withキーフレームを動かした(self, 時刻set: &BTreeSet<アニメーションクリップの中の時刻>, 時間差: アニメーションクリップの中の時刻) -> Result<Self, チャンネルの生成Error> {
-        let 動かした後 = self.キーフレームlist.into_iter().map(|キーフレーム| if 時刻set.contains(&キーフレーム.時刻()) { キーフレーム.with時刻(キーフレーム.時刻().calc時間差を足した時刻(時間差)) } else { キーフレーム });
-        Self::try_fromキーフレームlist(動かした後.collect())
+    // 動かしてもキーフレームの数は変わらないので、列は空にならない。
+    pub(crate) fn try_withキーフレームを動かした(mut self, 時刻set: &BTreeSet<アニメーションクリップの中の時刻>, 時間差: アニメーションクリップの中の時刻) -> Result<Self, キーフレームの移動Error> {
+        for キーフレーム in self.キーフレームlist.iter_mut().filter(|キーフレーム| 時刻set.contains(&キーフレーム.時刻())) {
+            *キーフレーム = キーフレーム.with時刻(キーフレーム.時刻().calc時間差を足した時刻(時間差));
+        }
+        self.キーフレームlist.sort_by_key(キーフレーム::時刻);
+        match find重なる時刻(&self.キーフレームlist) {
+            Some(時刻) => Err(キーフレームの移動Error::動かした先が重なる { 時刻 }),
+            None => Ok(self),
+        }
     }
+}
+
+// 時刻の順に並べた列の中で、同じ時刻を持つ最初の隣り合う組の時刻を探す。
+fn find重なる時刻(キーフレームlist: &[キーフレーム]) -> Option<アニメーションクリップの中の時刻> {
+    キーフレームlist.windows(2).find(|組| 組[0].時刻() == 組[1].時刻()).map(|組| 組[0].時刻())
 }

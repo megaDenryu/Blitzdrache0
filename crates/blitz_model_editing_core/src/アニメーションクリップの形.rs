@@ -22,6 +22,8 @@ mod キーフレームdef;
 mod キーフレームの時刻の範囲def;
 #[path = "アニメーションクリップの形/キーフレームの書き換えerror.rs"]
 mod キーフレームの書き換えerror;
+#[path = "アニメーションクリップの形/キーフレームの移動error.rs"]
+mod キーフレームの移動error;
 #[path = "アニメーションクリップの形/キーフレームの補間kind.rs"]
 mod キーフレームの補間kind;
 #[path = "アニメーションクリップの形/チャンネルdef.rs"]
@@ -49,6 +51,7 @@ pub use アニメーションクリップの長さの生成error::アニメー�
 pub use キーフレームdef::キーフレーム;
 pub(crate) use キーフレームの時刻の範囲def::キーフレームの時刻の範囲;
 pub(crate) use キーフレームの書き換えerror::キーフレームの書き換えError;
+pub(crate) use キーフレームの移動error::キーフレームの移動Error;
 pub use キーフレームの補間kind::キーフレームの補間Kind;
 pub use チャンネルdef::チャンネル;
 pub(crate) use チャンネルmap::チャンネルMap;
