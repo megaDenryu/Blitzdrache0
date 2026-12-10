@@ -60,6 +60,8 @@ mod 操作中のパネルの計算;
 mod 登録するファイルを映すパネル;
 #[path = "パネルの層/計算して映す形の持ち主def.rs"]
 mod 計算して映す形の持ち主def;
+#[path = "パネルの層/層6が当てる求めdef.rs"]
+mod 層6が当てる求めdef;
 
 pub(super) use blitz_editor_view::{シーンビューの番号, パネルの番号};
 pub(super) use この描画の貸し手と下地の再描画の要求def::この描画の貸し手と下地の再描画の要求;
@@ -78,6 +80,7 @@ pub(super) use ファイルを映すパネルの登録の行list::ファイル�
 pub(super) use ファイルを映すパネルの組def::ファイルを映すパネルの組;
 pub(super) use ファイルを映す結果def::ファイルを映すResult;
 pub(super) use プレハブごとの選びdef::プレハブごとの選び;
+use 層6が当てる求めdef::層6が当てる求め;
 pub(super) use 借りたパネルdef::借りたパネル;
 pub(super) use 入力を受けるパネルdef::{入力を受けるパネル, 見下ろし図の入力を受けるパネル};
 pub(super) use 入力を受けるパネルの組def::入力を受けるパネルの組;
