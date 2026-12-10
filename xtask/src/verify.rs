@@ -19,6 +19,7 @@ mod コード健康診断の指定def;
 mod コード健康診断の段def;
 #[path = "verify/コード健康診断の経過def.rs"]
 mod コード健康診断の経過def;
+#[path = "verify/裏の子プロセスdef.rs"]
 mod 裏の子プロセスdef;
 #[path = "verify/ビルドのキャッシュの整理.rs"]
 mod ビルドのキャッシュの整理;
