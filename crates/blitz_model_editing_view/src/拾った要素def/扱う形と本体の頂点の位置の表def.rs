@@ -5,7 +5,7 @@
 use std::collections::HashMap;
 
 use blitz_design::MEntity;
-use blitz_math::{ローカル, メートル, 位置};
+use blitz_math::{メートル, ローカル, 位置};
 use blitz_model_editing_core::{位相つきのメッシュ, 頂点の識別子};
 
 /// 扱う形と本体の頂点の位置の表とは、扱う形と本体のそれぞれの、頂点の識別子から位置への表と、同じ位置とみなす許容の距離の組のことである。押したときだけ作る、借りた値の組であるため、設計解釈マーカーを付けない。
@@ -20,7 +20,11 @@ impl<'形> 扱う形と本体の頂点の位置の表<'形> {
     pub(super) fn from扱う形と本体(扱う形: &'形 位相つきのメッシュ, 本体: &'形 位相つきのメッシュ) -> Self {
         let 扱う形の位置map = calc頂点の位置map(扱う形);
         let 許容の距離 = calc広がり(扱う形) * 1.0e-3;
-        Self { 扱う形の位置map, 本体の位置map: calc頂点の位置map(本体), 許容の距離 }
+        Self {
+            扱う形の位置map,
+            本体の位置map: calc頂点の位置map(本体),
+            許容の距離,
+        }
     }
 
     /// 頂点が扱う形にあるか。
