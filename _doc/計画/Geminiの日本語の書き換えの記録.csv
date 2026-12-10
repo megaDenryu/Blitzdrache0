@@ -4952,10 +4952,10 @@ crates/blitz_model_editing_core/src/要素の識別子/辺の両端def.rs,af7722
 crates/blitz_model_editing_core/src/要素の識別子/面の役def.rs,d00d8fad44a2d9a4c589f9246dfdf398483f211f,2026-12-08
 crates/blitz_model_editing_core/src/要素の識別子/面の由来def.rs,7c3ccdf6fb12f51fc1989e224b8b90b3cce39d79,2026-12-02
 crates/blitz_model_editing_core/src/要素の識別子/面の角の識別子def.rs,5ec9b082a76e9328a80e9480562027f763e30649,2026-12-02
-crates/blitz_model_editing_core/src/要素の識別子/面の識別子def.rs,c7f97ad47c42b41ce65126e91fc61f757e74139b,2026-12-02
+crates/blitz_model_editing_core/src/要素の識別子/面の識別子def.rs,042fef36bdf7bb77f94944552e6e82e183a9c96e,2026-12-10
 crates/blitz_model_editing_core/src/要素の識別子/頂点の役def.rs,83299b117d6b403c77ab78e30a0cb7ad92ba415a,2026-12-02
 crates/blitz_model_editing_core/src/要素の識別子/頂点の由来def.rs,040d30e5bd363e6cfa0fba4fe7bcff385d65f06a,2026-12-02
-crates/blitz_model_editing_core/src/要素の識別子/頂点の識別子def.rs,e86bae3032d9536acfc0a488f8c2c7fdbd037fd4,2026-12-02
+crates/blitz_model_editing_core/src/要素の識別子/頂点の識別子def.rs,d1ccd71a2d756132984058057d0fe787b264061e,2026-12-10
 crates/blitz_model_editing_core/src/鏡像.rs,c929e46ccd712d67fb863f7f122af01a88ad7d91,2026-12-07
 crates/blitz_model_editing_core/src/鏡像/またいだ鏡像の層def.rs,02ec9ed5ab13bd5980cc75880cd6076c52f1777c,2026-12-07
 crates/blitz_model_editing_core/src/鏡像/像の側の失われる値の数def.rs,b35901ddb3d8b7265bf7bea38a1eec530bf5ea75,2026-12-07
@@ -5131,7 +5131,7 @@ crates/blitz_model_editing_view/src/シーンビューで扱う形def/扱う形�
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/扱う形の選択def.rs,9f23a5d1d573d2d4a8b645b5fa387581bbc6bf72,2026-12-08
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/扱う形の鍵と配置def.rs,263b7b75bd81da4b6788c4d54a3d4abf271ce4e4,2026-12-08
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/本体の出どころdef.rs,3ec7d481ef6c70588777f3fb02e937f71fc2f39b,2026-12-08
-crates/blitz_model_editing_view/src/シーンビューで扱う形def/要素の拾い方.rs,209edd994cb5cb237e742d878d8037f12bfd28ec,2026-12-08
+crates/blitz_model_editing_view/src/シーンビューで扱う形def/要素の拾い方.rs,793dafebd34df0925ca73ac986bd164dd2d1b782,2026-12-10
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/見せる頂点の位置を求める.rs,15f8eecdd3a89fb277e6f05290153496744ee78c,2026-12-08
 crates/blitz_model_editing_view/src/スキンの層の欄の材料def.rs,451c13e137d9a5f4d6ed97fb4269088606477981,2026-12-08
 crates/blitz_model_editing_view/src/スキンの自動付与の押下def.rs,5fac3ec04815e5175aafe32ad48f55d50bd01641,2026-12-08
@@ -5255,7 +5255,9 @@ crates/blitz_model_editing_view/src/扱う形の作り方def/扱う形の作り�
 crates/blitz_model_editing_view/src/扱う形の作り方def/最終結果まで表示の効きを決める規則.rs,c2e46e2b0c1a66fa4d11fa8ae33a78fab975a001,2026-12-08
 crates/blitz_model_editing_view/src/扱う形を決める材料def.rs,bc706ac753e7590d410e629a368b30be1b45c90d,2026-12-08
 crates/blitz_model_editing_view/src/扱う形を決める材料def/最終結果まで表示の読み方def.rs,4b5d5636b7e29a5daa39e5d41a82c3a21466ef55,2026-12-08
-crates/blitz_model_editing_view/src/拾った要素def.rs,670b2d9b3dad0c773ba0b44a0df4209d22926ddb,2026-12-08
+crates/blitz_model_editing_view/src/拾った要素def.rs,191cd3325396b45039288ecde6c53bf5731dad41,2026-12-10
+crates/blitz_model_editing_view/src/拾った要素def/像の側から元の側へたどる計算.rs,99066412c6cd6512e5b9d8b7edf1a17cf736bb4b,2026-12-10
+crates/blitz_model_editing_view/src/拾った要素def/扱う形と本体の頂点の位置の表def.rs,522096c55c74acd198c155b1c30e43bfcddc1db9,2026-12-10
 crates/blitz_model_editing_view/src/控えの鍵def.rs,e4bca8bafd8da63a784ef2d38dc8c4c33704e08e,2026-12-08
 crates/blitz_model_editing_view/src/操作に必要な選択要素def.rs,0fbcb9ac7e82ca3aeb3cbc6a96a9b14c74ff1698,2026-12-08
 crates/blitz_model_editing_view/src/操作の層の種類def.rs,01c272ae7a1eef3c3736ee31d29aaa2a94bb0d03,2026-12-08
