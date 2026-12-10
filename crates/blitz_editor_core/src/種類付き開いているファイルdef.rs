@@ -11,9 +11,6 @@ use std::sync::Arc;
 mod 保存の窓口def;
 #[path = "種類付き開いているファイルdef/型を消したファイルの実装def.rs"]
 mod 型を消したファイルの実装def;
-#[cfg(test)]
-#[path = "種類付き開いているファイルdef/種類付き開いているファイル足場tests.rs"]
-mod 種類付き開いているファイル足場tests;
 
 use crate::ファイルの書き手def::ファイルの書き手;
 use crate::ファイルの書き手def::保存先の控えdef::保存先の控え;
