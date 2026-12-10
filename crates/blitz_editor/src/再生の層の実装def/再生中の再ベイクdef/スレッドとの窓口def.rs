@@ -66,7 +66,7 @@ impl スレッドとの窓口 {
         スレッド.join().err().map(Self::into本文)
     }
 
-    // スレッドの panic の運び物から、本文の文字列を取り出す。文字列でなければ決まった文を返す。
+    // スレッドの panic の値から、本文の文字列を取り出す。文字列でなければ決まった文を返す。
     fn into本文(原因: Box<dyn Any + Send>) -> String {
         if let Some(本文) = 原因.downcast_ref::<&str>() {
             return (*本文).to_string();
