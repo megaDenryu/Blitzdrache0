@@ -4,6 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::num::NonZeroU8;
 
+use blitz_design::MEntity;
 use blitz_math::メートル;
 
 use crate::{
@@ -116,7 +117,7 @@ fn check形の要素(メッシュ: &位相つきのメッシュ, 閉じている
     for (法線, 重心) in 面の法線と重心list(メッシュ) {
         let 長さ = 法線.iter().map(|成分| 成分 * 成分).sum::<f32>().sqrt();
         assert!(長さ > 1.0e-6, "{名前}: 面積が0の面がある");
-        let 外向きか = if 閉じているか { 法線.iter().zip(重心).map(|(n, c)| n * c).sum::<f32>() > 0.0 } else { 法線[1] > 0.0 };
+        let 外向きか = if 閉じているか { 法線.iter().zip(重心).map(|(法線の成分, 重心の成分)| 法線の成分 * 重心の成分).sum::<f32>() > 0.0 } else { 法線[1] > 0.0 };
         assert!(外向きか, "{名前}: 内向きの面がある(法線 {法線:?}・重心 {重心:?})");
     }
     let 位置 = 位置list(メッシュ);
