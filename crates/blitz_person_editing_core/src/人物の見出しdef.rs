@@ -27,6 +27,24 @@ impl 人物の見出し {
         Self { 作者: Some(作者), ..self }
     }
 
+    /// 名前を置き換えた見出し。
+    #[must_use]
+    pub fn with名前(self, 名前: 人物の名前) -> Self {
+        Self { 名前, ..self }
+    }
+
+    /// 作者の欄を置き換えた見出し。無しを渡すと作者を書かない見出しになる。
+    #[must_use]
+    pub fn with作者の欄(self, 作者: Option<空でない文字列>) -> Self {
+        Self { 作者, ..self }
+    }
+
+    /// 識別子を置き換えた見出し。
+    #[must_use]
+    pub fn with識別子(self, 識別子: 人物の識別子) -> Self {
+        Self { 識別子, ..self }
+    }
+
     /// 人物の識別子。
     pub fn 識別子(&self) -> &人物の識別子 {
         &self.識別子

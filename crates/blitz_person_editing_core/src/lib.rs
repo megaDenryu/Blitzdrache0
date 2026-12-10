@@ -51,8 +51,16 @@ mod 人物の配置def;
 mod 人物の配置ファイルdef;
 #[path = "人物定義def.rs"]
 mod 人物定義def;
+#[path = "人物定義のコマンドdef.rs"]
+mod 人物定義のコマンドdef;
+#[path = "人物定義のコマンドの確認error.rs"]
+mod 人物定義のコマンドの確認error;
 #[path = "人物定義のファイルdef.rs"]
 mod 人物定義のファイルdef;
+#[path = "人物定義の書き換えdef.rs"]
+mod 人物定義の書き換えdef;
+#[path = "人物定義の編集def.rs"]
+mod 人物定義の編集def;
 #[path = "会話def.rs"]
 mod 会話def;
 #[path = "会話の場面def.rs"]
@@ -150,7 +158,10 @@ pub use 人物の識別子の生成error::人物の識別子の生成Error;
 pub use 人物の配置def::人物の配置;
 pub use 人物の配置ファイルdef::人物の配置ファイル;
 pub use 人物定義def::人物定義;
+pub use 人物定義のコマンドdef::{つながりの相手の番号, 会話の種類Kind, 会話の行の番号, 人物定義Command};
+pub use 人物定義のコマンドの確認error::人物定義のコマンドの確認Error;
 pub use 人物定義のファイルdef::人物定義のファイル;
+pub use 人物定義の書き換えdef::人物定義の書き換え;
 pub use 会話def::会話;
 pub use 会話の場面def::会話の場面;
 pub use 会話の行def::会話の行;
