@@ -13,7 +13,7 @@ use blitz_file::ファイルの大きさと最終更新時刻;
 use blitz_person::台本の台詞の行;
 use blitz_person_editing_core::読んだ声のフォルダー;
 
-use crate::{世界のファイルの書き出しError, ベイクした声の数, 書き出した世界};
+use crate::{ベイクした声の数, 世界のファイルの書き出しError, 書き出した世界};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(crate) struct ベイクした声の控え {
@@ -40,9 +40,7 @@ impl 今回ベイクする声 {
 
 impl ベイクした声の控え {
     // 書き出しとベイクの結果を当てる。成功したら、その回の声に置き換えた控えにする。失敗したら、出力先が消えたかもしれないときだけ空にし、ほかは保つ。結果の書き出した世界か失敗を、そのまま返す。
-    pub(crate) fn apply書き出しの結果(
-        &mut self, 結果: Result<(書き出した世界, Self), 世界のファイルの書き出しError>
-    ) -> Result<書き出した世界, 世界のファイルの書き出しError> {
+    pub(crate) fn apply書き出しの結果(&mut self, 結果: Result<(書き出した世界, Self), 世界のファイルの書き出しError>) -> Result<書き出した世界, 世界のファイルの書き出しError> {
         match 結果 {
             Ok((書き出した世界, 成功したときの控え)) => {
                 *self = 成功したときの控え;

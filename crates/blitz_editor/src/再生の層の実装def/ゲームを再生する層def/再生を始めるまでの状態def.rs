@@ -5,8 +5,8 @@
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_running_world::再生の構成値;
 
-use super::super::再生中の再ベイクdef::再ベイクの材料;
 use super::super::再生の選択肢の選び方def::再生の選択肢の選び方;
+use super::super::再生中の再ベイクdef::再ベイクの材料;
 use super::super::再生中の状態def::再生中の状態;
 use super::super::遊ぶ世界def::遊ぶ世界;
 use crate::再生の層def::{再生の層が借りるもの, 再生を始める準備, 描画の生成条件がゲームと合うかの判定Result, 遊ぶ世界の生成Error};

@@ -10,8 +10,8 @@ use std::thread::JoinHandle;
 use super::主スレッドからの知らせの受け口def::主スレッドからの知らせの受け口;
 use super::主スレッドの知らせdef::主スレッドの知らせ;
 use super::人物と声の見張りdef::人物と声の見張り;
-use super::再生中の再ベイク;
 use super::再ベイクのスレッド本体def::再ベイクのスレッド本体;
+use super::再生中の再ベイク;
 use super::試みを添えた結果def::試みを添えた結果;
 
 const スレッドの名前: &str = "再生中の再ベイク";

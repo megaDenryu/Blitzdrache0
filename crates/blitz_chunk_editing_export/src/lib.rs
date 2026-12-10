@@ -17,14 +17,14 @@ mod テストツール;
 mod into異常停止のメッセージ;
 #[path = "エンジン材質名による層割当.rs"]
 mod エンジン材質名による層割当;
-#[path = "ベイクした声の控えdef.rs"]
-mod ベイクした声の控えdef;
-#[path = "ベイクした声の数def.rs"]
-mod ベイクした声の数def;
 #[path = "チャンクの変換error.rs"]
 mod チャンクの変換error;
 #[path = "チャンクの変換元def.rs"]
 mod チャンクの変換元def;
+#[path = "ベイクした声の控えdef.rs"]
+mod ベイクした声の控えdef;
+#[path = "ベイクした声の数def.rs"]
+mod ベイクした声の数def;
 #[path = "世界のファイルの書き出しerror.rs"]
 mod 世界のファイルの書き出しerror;
 #[path = "世界のファイルの書き出しコマンドdef.rs"]
@@ -55,8 +55,8 @@ mod 置けなかった人物def;
 mod 置けなかった人物list;
 
 pub use blitz_asset_compiler::{ソースルート, 世界のソースのパス};
-pub use ベイクした声の数def::ベイクした声の数;
 pub use チャンクの変換error::チャンクの変換Error;
+pub use ベイクした声の数def::ベイクした声の数;
 pub use 世界のファイルの書き出しerror::世界のファイルの書き出しError;
 pub use 世界のファイルの書き出しコマンドdef::世界のファイルの書き出しCommand;
 pub use 人物の変換error::人物の変換Error;

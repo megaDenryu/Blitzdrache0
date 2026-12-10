@@ -12,9 +12,9 @@ use super::主スレッドからの知らせの受け口def::主スレッドか�
 use super::主スレッドの知らせdef::主スレッドの知らせ;
 use super::人物と声の見張りdef::人物と声の見張り;
 use super::人物と声を読んだ結果def::人物と声を読んだ結果;
-use super::再生中の再ベイク;
 use super::再ベイクの答えdef::再ベイクの答え;
 use super::再ベイクの結果def::再ベイクの結果;
+use super::再生中の再ベイク;
 use super::扱い終えた後の動作def::扱い終えた後の動作;
 use super::試みdef::試み;
 use super::試みを添えた結果def::試みを添えた結果;
