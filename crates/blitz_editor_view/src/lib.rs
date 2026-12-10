@@ -172,6 +172,8 @@ mod 格子の表示def;
 mod 欄の操作def;
 #[path = "次の履歴の項目def.rs"]
 mod 次の履歴の項目def;
+#[path = "物のモードと形の編集のモードの操作def.rs"]
+mod 物のモードと形の編集のモードの操作def;
 #[path = "画像を塗る位置def.rs"]
 mod 画像を塗る位置def;
 #[path = "画像を塗る位置の置き換えerror.rs"]
@@ -230,8 +232,6 @@ mod 道具の設定def;
 mod 道具の識別子def;
 #[path = "道具へ渡す操作def.rs"]
 mod 道具へ渡す操作def;
-#[path = "物のモードと形の編集のモードの操作def.rs"]
-mod 物のモードと形の編集のモードの操作def;
 #[path = "選びを替える要求def.rs"]
 mod 選びを替える要求def;
 #[path = "選んでいるものの操作def.rs"]
@@ -326,6 +326,7 @@ pub use 格子の表示def::格子の表示;
 pub use 欄の上に重ねたものdef::欄の上に重ねたもの;
 pub use 欄の操作def::欄の操作;
 pub use 次の履歴の項目def::{履歴の操作の名前, 次の履歴の項目};
+pub use 物のモードと形の編集のモードの操作def::物のモードと形の編集のモードの操作;
 pub use 画像を塗る位置def::画像を塗る位置;
 pub use 画像を塗る位置の置き換えerror::画像を塗る位置の置き換えError;
 pub use 画像を塗る操作def::画像を塗る操作;
@@ -359,7 +360,6 @@ pub use 道具の設定def::{
 };
 pub use 道具の識別子def::道具の識別子;
 pub use 道具へ渡す操作def::道具へ渡す操作;
-pub use 物のモードと形の編集のモードの操作def::物のモードと形の編集のモードの操作;
 pub use 選びを替える要求def::選びを替える要求;
 pub use 選んでいるものの操作def::選んでいるものの操作;
 pub use 重ねる線::{シーンビューへ重ねる線, 重ねる折れ線, 重ねる点, 重ねる色};

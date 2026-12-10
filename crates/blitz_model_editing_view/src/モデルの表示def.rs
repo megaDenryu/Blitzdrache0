@@ -39,20 +39,20 @@ mod モデルの色;
 mod モデルの表示error;
 #[path = "モデルの表示def/モデルの辺の線の集まりdef.rs"]
 mod モデルの辺の線の集まりdef;
+#[path = "モデルの表示def/原点の十字.rs"]
+mod 原点の十字;
 #[path = "モデルの表示def/揃えた形def.rs"]
 mod 揃えた形def;
 #[path = "モデルの表示def/揃えるのに成功した形def.rs"]
 mod 揃えるのに成功した形def;
 #[path = "モデルの表示def/揃え直し方kind.rs"]
 mod 揃え直し方kind;
-#[path = "モデルの表示def/原点の十字.rs"]
-mod 原点の十字;
-#[path = "モデルの表示def/映しているプレハブの形の表示def.rs"]
-mod 映しているプレハブの形の表示def;
 #[path = "モデルの表示def/描画へ貸す区画の画素def.rs"]
 mod 描画へ貸す区画の画素def;
 #[path = "モデルの表示def/描画束の材質list.rs"]
 mod 描画束の材質list;
+#[path = "モデルの表示def/映しているプレハブの形の表示def.rs"]
+mod 映しているプレハブの形の表示def;
 #[path = "モデルの表示def/材質スロットの割り振りdef.rs"]
 mod 材質スロットの割り振りdef;
 #[path = "モデルの表示def/線の頂点.rs"]

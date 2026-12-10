@@ -24,8 +24,8 @@ use blitz_model_editing_core::画像の識別子;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
 use super::送った画像map::送った画像Map;
-use crate::ファイルの中の形の識別子と更新番号def::ファイルの中の形の識別子と更新番号;
 use crate::ゲームオブジェクトの形list::ゲームオブジェクトの形List;
+use crate::ファイルの中の形の識別子と更新番号def::ファイルの中の形の識別子と更新番号;
 use crate::薄く描く形def::薄く描く形;
 use 薄く描く形の描画状態def::薄く描く形の描画状態;
 
@@ -36,7 +36,7 @@ pub(super) use 選んでいない形の描き方def::選んでいない形の描
 #[derive(Default)]
 pub struct 薄く描く形の表示 {
     描いた形map: BTreeMap<ゲームオブジェクトの識別子, 薄く描く形の描画状態>,
-    境界箱: Option<世界の境界箱>,                // 描いた形が替わったときだけ求め直す
+    境界箱: Option<世界の境界箱>,            // 描いた形が替わったときだけ求め直す
     参照する画像set: BTreeSet<画像の識別子>, // 材質付きで描いた形が替わったときだけ求め直す
 }
 
