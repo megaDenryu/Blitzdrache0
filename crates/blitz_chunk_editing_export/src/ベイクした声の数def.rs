@@ -5,7 +5,7 @@
 use blitz_design::M不変Data;
 
 /// ベイクした声の数とは、1回のベイクで、波形を読んでベイクした声の件数と、前回のベイクから持ち越した声の件数の組のことである。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct ベイクした声の数 {
     読んでベイクした件数: usize,
     持ち越した件数: usize,
@@ -14,11 +14,15 @@ pub struct ベイクした声の数 {
 impl M不変Data for ベイクした声の数 {}
 
 impl ベイクした声の数 {
-    pub(crate) fn from読んでベイクした件数と持ち越した件数(読んでベイクした件数: usize, 持ち越した件数: usize) -> Self {
-        Self {
-            読んでベイクした件数,
-            持ち越した件数,
-        }
+    // 2つの件数は、名前の付いたメソッドで1つずつ置き換える(同じ型の件数を位置の引数で渡すと、取り違えを型が止めないため)。
+    #[must_use]
+    pub(crate) fn with読んでベイクした件数(self, 読んでベイクした件数: usize) -> Self {
+        Self { 読んでベイクした件数, ..self }
+    }
+
+    #[must_use]
+    pub(crate) fn with持ち越した件数(self, 持ち越した件数: usize) -> Self {
+        Self { 持ち越した件数, ..self }
     }
 
     /// 波形を読んでベイクした声の件数。

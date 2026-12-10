@@ -77,6 +77,10 @@ mod 声のフォルダーのパスの宣言;
 mod 声のフォルダーの問題def;
 #[path = "声のフォルダーの目録def.rs"]
 mod 声のフォルダーの目録def;
+#[path = "声のフォルダーの目録を読む.rs"]
+mod 声のフォルダーの目録を読む;
+#[path = "声の読みの基準def.rs"]
+mod 声の読みの基準def;
 #[path = "改行を含まない文字列def.rs"]
 mod 改行を含まない文字列def;
 #[path = "文字列の生成error.rs"]
@@ -141,6 +145,7 @@ pub use 声のフォルダーdef::声のフォルダー;
 pub use 声のフォルダーのread_error::声のフォルダーのreadError;
 pub use 声のフォルダーの問題def::声のフォルダーの問題;
 pub use 声のフォルダーの目録def::声のフォルダーの目録;
+pub use 声の読みの基準def::声の読みの基準;
 pub use 改行を含まない文字列def::改行を含まない文字列;
 pub use 文字列の生成error::文字列の生成Error;
 pub use 時点ごとの判定def::時点ごとの判定;
@@ -149,6 +154,7 @@ pub use 空でない文字列def::空でない文字列;
 pub use 章の範囲def::章の範囲;
 pub use 置く人物def::置く人物;
 pub use 読んだ人物のフォルダーdef::読んだ人物のフォルダー;
+pub use 読んだ声のファイルdef::読んだ声のファイル;
 pub use 読んだ声のフォルダーdef::読んだ声のフォルダー;
 pub use 進行に照らした人物def::進行に照らした人物;
 pub use 進行に照らした場面def::進行に照らした場面;
