@@ -1,6 +1,6 @@
 //! 場面の警告の出力。`check-people`・`judge-scenes`・`scene-table` が同じ形で出す。
 
-use blitz_person_editing_core::場面の警告;
+use blitz_person_editing_core::{場面の番号, 場面の警告};
 use serde_json::{Map, Value, json};
 
 fn 警告の種類(警告: &場面の警告<'_>) -> &'static str {
@@ -26,12 +26,12 @@ pub(super) fn 警告をjsonにする(警告: &場面の警告<'_>) -> Value {
             識別子, 場面番号, 代わりに選ばれる場面
         } => {
             欄map.insert("人物の識別子".to_string(), json!(識別子.文字列()));
-            欄map.insert("場面番号".to_string(), json!(場面番号));
-            欄map.insert("代わりに選ばれる場面".to_string(), json!(代わりに選ばれる場面.iter要素().collect::<Vec<_>>()));
+            欄map.insert("場面番号".to_string(), json!(場面番号.to1始まりの場面番号()));
+            欄map.insert("代わりに選ばれる場面".to_string(), json!(代わりに選ばれる場面.iter要素().map(場面の番号::to1始まりの場面番号).collect::<Vec<_>>()));
         }
         場面の警告::会話が空なのに2回目の会話がある { 識別子, 場面番号 } => {
             欄map.insert("人物の識別子".to_string(), json!(識別子.文字列()));
-            欄map.insert("場面番号".to_string(), json!(場面番号));
+            欄map.insert("場面番号".to_string(), json!(場面番号.to1始まりの場面番号()));
         }
     }
     Value::Object(欄map)

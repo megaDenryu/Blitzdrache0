@@ -57,6 +57,30 @@ impl 会話の場面 {
         }
     }
 
+    /// 居場所の欄を置き換えた場面。無しを渡すと居場所を書かない場面になる。
+    #[must_use]
+    pub fn with居場所の欄(self, 居場所: Option<場所の名前>) -> Self {
+        Self { 居場所, ..self }
+    }
+
+    /// 様子の欄を置き換えた場面。無しを渡すと様子を書かない場面になる。
+    #[must_use]
+    pub fn with様子の欄(self, 様子: Option<空でない文字列>) -> Self {
+        Self { 様子, ..self }
+    }
+
+    /// 会話を置き換えた場面。
+    #[must_use]
+    pub fn with会話(self, 会話: 会話) -> Self {
+        Self { 会話, ..self }
+    }
+
+    /// 2回目の会話の欄を置き換えた場面。無しを渡すと2回目の会話を書かない場面になる。
+    #[must_use]
+    pub fn withもう一度話すときの会話の欄(self, もう一度話すときの会話: Option<会話>) -> Self {
+        Self { もう一度話すときの会話, ..self }
+    }
+
     /// 話す順に会話を並べる。会話、続けて行のある2回目の会話である。2回目の会話を省いたときと、空の配列で書いたときは、会話だけを並べる。話した回数から会話を選ぶ規則(`blitz_rpg_conversation` の `話した回数::会話を選ぶ`)へ渡す。
     pub fn iter話す順の会話(&self) -> impl Iterator<Item = &会話> {
         std::iter::once(&self.会話).chain(self.もう一度話すときの会話.as_ref().filter(|会話| !会話.行list().is_empty()))

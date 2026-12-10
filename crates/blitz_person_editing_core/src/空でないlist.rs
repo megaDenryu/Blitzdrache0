@@ -41,15 +41,6 @@ impl<要素> 空でないList<要素> {
         self.残り.extend(後ろ.残り);
         self
     }
-
-    // 各要素を変換した、同じ順・同じ件数の List にする。
-    pub(crate) fn into変換後のlist<新しい要素>(self, 変換: impl FnMut(要素) -> 新しい要素) -> 空でないList<新しい要素> {
-        let mut 変換 = 変換;
-        空でないList {
-            先頭: Box::new(変換(*self.先頭)),
-            残り: self.残り.into_iter().map(変換).collect(),
-        }
-    }
 }
 
 impl<要素> IntoIterator for 空でないList<要素> {
