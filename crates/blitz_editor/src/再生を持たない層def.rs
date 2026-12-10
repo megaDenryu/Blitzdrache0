@@ -20,6 +20,7 @@ use crate::再生の層def::{
     遊ぶ世界の出どころ, 遊ぶ世界の生成Error,
 };
 use crate::失敗を知らせる文def::失敗を知らせる文;
+use crate::起動の入口::メインのウインドウへのキーの操作;
 
 /// 再生を持たない層とは、再生を持たないエディターの、何もしない再生の層のことである。
 pub(crate) struct 再生を持たない層;
@@ -82,6 +83,12 @@ impl 再生の層 for 再生を持たない層 {
 
     fn try_ウインドウの出来事を振り分ける(
         &mut self, _ウインドウ: WindowId, _出来事: &WindowEvent, _借りるもの: &mut 再生の層が借りるもの<'_>, _今: Instant
+    ) -> Result<出来事の振り分けResult, エディターの描画Error> {
+        Ok(出来事の振り分けResult::エディターへ渡す)
+    }
+
+    fn try_キーの操作を振り分ける(
+        &mut self, _ウインドウ: WindowId, _操作: メインのウインドウへのキーの操作, _借りるもの: &mut 再生の層が借りるもの<'_>, _今: Instant
     ) -> Result<出来事の振り分けResult, エディターの描画Error> {
         Ok(出来事の振り分けResult::エディターへ渡す)
     }

@@ -1,12 +1,14 @@
-//! メインのウインドウへの人の入力: 開発用の起動が、人がメインのウインドウの上でカーソルを動かすか、カーソルをウインドウの外へ出すか、ホイールを回したときと同じ入力を行わせるための、winit の型を持たない値。
+//! メインのウインドウへの人の入力: 開発用の起動が、人がメインのウインドウの上でカーソルを動かすか、カーソルをウインドウの外へ出すか、ホイールを回すか、マウスのボタンを押すか離したときと同じ入力を行わせるための、winit の型を持たない値。
 //! 本体は、この値から winit のウインドウの出来事を作り、人の入力と同じ出来事の受け取りへ流す。winit の出来事には内部可変性を持つ寸法の書き手を持つ選択肢があり、不変の値として公開できないためである。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_render::提示画像の中の物理画素の位置;
 use winit::dpi::PhysicalPosition;
-use winit::event::{DeviceId, MouseScrollDelta, TouchPhase, WindowEvent};
+use winit::event::{DeviceId, ElementState, MouseScrollDelta, TouchPhase, WindowEvent};
 
-/// メインのウインドウへの人の入力とは、メインのウインドウの提示画像の中の物理画素の位置へカーソルを動かすことか、カーソルをウインドウの外へ出すことか、ホイールを奥へ1目盛り回すことのことである。
+use super::マウスのボタンkind::マウスのボタンKind;
+
+/// メインのウインドウへの人の入力とは、メインのウインドウの提示画像の中の物理画素の位置へカーソルを動かすことか、カーソルをウインドウの外へ出すことか、ホイールを奥へ1目盛り回すことか、マウスのボタンを1つ押すか離すことのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum メインのウインドウへの人の入力 {
     /// カーソルを、メインのウインドウの提示画像の左上の角から測った物理画素の位置へ動かす。
@@ -15,6 +17,10 @@ pub enum メインのウインドウへの人の入力 {
     カーソルがウインドウを出る,
     /// ホイールを奥へ1目盛り回す。
     ホイールを奥へ1目盛り回す,
+    /// マウスのボタンを押す。押した位置は、直前にカーソルを動かした位置である。
+    マウスのボタンを押す(マウスのボタンKind),
+    /// マウスのボタンを離す。
+    マウスのボタンを離す(マウスのボタンKind),
 }
 
 impl M不変Data for メインのウインドウへの人の入力 {}
@@ -33,6 +39,16 @@ impl メインのウインドウへの人の入力 {
                 device_id: DeviceId::dummy(),
                 delta: MouseScrollDelta::LineDelta(0.0, 1.0),
                 phase: TouchPhase::Moved,
+            },
+            Self::マウスのボタンを押す(ボタン) => WindowEvent::MouseInput {
+                device_id: DeviceId::dummy(),
+                state: ElementState::Pressed,
+                button: ボタン.to_winitのボタン(),
+            },
+            Self::マウスのボタンを離す(ボタン) => WindowEvent::MouseInput {
+                device_id: DeviceId::dummy(),
+                state: ElementState::Released,
+                button: ボタン.to_winitのボタン(),
             },
         }
     }

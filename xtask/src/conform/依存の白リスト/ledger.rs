@@ -387,6 +387,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 66] = [
             "blitz_math",
             "blitz_render",
             "thiserror",
+            "winit", // 再生の台本のキーを、ゲームの入力の台本と同じ winit のキーで表す
         ],
     ),
     (

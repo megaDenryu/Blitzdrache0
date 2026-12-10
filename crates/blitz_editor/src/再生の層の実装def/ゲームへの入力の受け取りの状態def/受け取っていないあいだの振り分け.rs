@@ -9,6 +9,7 @@ use winit::event::{ElementState, WindowEvent};
 
 use super::受け取りの前から押していたキーを放させる::try_受け取りの前から押していたキーを放させる;
 use super::欄の中で押しているボタンdef::欄の中で押しているボタンList;
+use super::振り分ける出来事def::振り分ける入力;
 use super::{受け取りの振り分けResult, 振り分ける出来事, 直前に見たカーソルと修飾キー};
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::再生の層def::再生の層が借りるもの;
@@ -29,11 +30,11 @@ pub(super) fn try_受け取っていないあいだに振り分ける(
     入力層: &mut 入力状態,
     借りるもの: &mut 再生の層が借りるもの<'_>,
 ) -> Result<受け取り開始の判定, エディターの描画Error> {
-    let WindowEvent::MouseInput {
+    let 振り分ける入力::ウインドウの出来事(WindowEvent::MouseInput {
         device_id,
         state: ElementState::Pressed,
         button,
-    } = 出来事.出来事()
+    }) = 出来事.入力()
     else {
         return Ok(受け取り開始の判定::始めない);
     };

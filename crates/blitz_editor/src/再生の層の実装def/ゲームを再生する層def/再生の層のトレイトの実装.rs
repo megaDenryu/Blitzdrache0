@@ -12,7 +12,7 @@ use blitz_editor_view::{ゲームビューの欄へ重ねるもの, 再生の操
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
-use super::super::ゲームへの入力の受け取りの状態def::受け取りの振り分けResult;
+use super::super::ゲームへの入力の受け取りの状態def::振り分ける入力;
 use super::super::再生の層のお知らせ;
 use super::super::再生の層のお知らせ::{ゲームが止まったことを知らせる, 動いている世界の失敗でゲームが止まったことを知らせる};
 use super::super::再生中の状態def::ゲームのフレームの結末;
@@ -25,6 +25,7 @@ use crate::再生の層def::{
     遊ぶ世界の生成Error,
 };
 use crate::失敗を知らせる文def::失敗を知らせる文;
+use crate::起動の入口::メインのウインドウへのキーの操作;
 use blitz_game_dll_loader::ゲームのpanicの本文;
 
 impl 再生の層 for ゲームを再生する層 {
@@ -103,18 +104,13 @@ impl 再生の層 for ゲームを再生する層 {
     fn try_ウインドウの出来事を振り分ける(
         &mut self, ウインドウ: WindowId, 出来事: &WindowEvent, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant
     ) -> Result<出来事の振り分けResult, エディターの描画Error> {
-        let Some(状態) = self.再生中.as_mut() else {
-            return Ok(出来事の振り分けResult::エディターへ渡す);
-        };
-        // 出来事が来たウインドウが並べ方に無い(閉じたウインドウから遅れて届いた出来事)なら、ゲームへ渡さずエディターへ渡す。
-        let Some(欄) = 借りるもの.出来事のウインドウから見たゲームビュー欄の前回の状態(ウインドウ) else {
-            return Ok(出来事の振り分けResult::エディターへ渡す);
-        };
-        let 答え = 状態.try_出来事を振り分ける(ウインドウ, 出来事, 欄, 借りるもの)?;
-        if 答え == 受け取りの振り分けResult::再生を止める求め {
-            self.止めて知らせる(借りるもの, 今);
-        }
-        Ok(答え.to出来事の振り分け())
+        self.try_入力を振り分ける(ウインドウ, 振り分ける入力::fromウインドウの出来事(出来事), 借りるもの, 今)
+    }
+
+    fn try_キーの操作を振り分ける(
+        &mut self, ウインドウ: WindowId, 操作: メインのウインドウへのキーの操作, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant
+    ) -> Result<出来事の振り分けResult, エディターの描画Error> {
+        self.try_入力を振り分ける(ウインドウ, 振り分ける入力::fromキーの操作(操作), 借りるもの, 今)
     }
 
     fn try_ゲームの1フレームを進めて描く(
