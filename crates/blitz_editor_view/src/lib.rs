@@ -172,6 +172,8 @@ mod 格子の表示def;
 mod 欄の操作def;
 #[path = "次の履歴の項目def.rs"]
 mod 次の履歴の項目def;
+#[path = "物のモードと形の編集のモードの操作def.rs"]
+mod 物のモードと形の編集のモードの操作def;
 #[path = "画像を塗る位置def.rs"]
 mod 画像を塗る位置def;
 #[path = "画像を塗る位置の置き換えerror.rs"]
@@ -324,6 +326,7 @@ pub use 格子の表示def::格子の表示;
 pub use 欄の上に重ねたものdef::欄の上に重ねたもの;
 pub use 欄の操作def::欄の操作;
 pub use 次の履歴の項目def::{履歴の操作の名前, 次の履歴の項目};
+pub use 物のモードと形の編集のモードの操作def::物のモードと形の編集のモードの操作;
 pub use 画像を塗る位置def::画像を塗る位置;
 pub use 画像を塗る位置の置き換えerror::画像を塗る位置の置き換えError;
 pub use 画像を塗る操作def::画像を塗る操作;
