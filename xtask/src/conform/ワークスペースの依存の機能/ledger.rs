@@ -19,7 +19,7 @@ impl 機能台帳の項 {
 }
 
 /// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeの4件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogとegui-winitの8件である。
-pub(super) const 機能台帳: [機能台帳の項; 35] = [
+pub(super) const 機能台帳: [機能台帳の項; 37] = [
     機能台帳の項::new("arrayvec", true, &[]),
     機能台帳の項::new("ash", true, &[]),
     機能台帳の項::new("ash-window", true, &[]),
@@ -29,6 +29,8 @@ pub(super) const 機能台帳: [機能台帳の項; 35] = [
     機能台帳の項::new("thiserror", true, &[]),
     機能台帳の項::new("log", true, &["std"]),
     機能台帳の項::new("gltf", true, &["extras"]),
+    機能台帳の項::new("base64", true, &[]),      // glTF の取り込みで新設。blitz_gltf_importのみが依存し、.gltf の中の data: の URI を読む
+    機能台帳の項::new("urlencoding", true, &[]), // 同上。URI の % の符号化を戻す
     機能台帳の項::new("image", false, &["png", "jpeg"]),
     機能台帳の項::new("serde_json", true, &["raw_value"]),
     機能台帳の項::new("rayon", true, &[]),
