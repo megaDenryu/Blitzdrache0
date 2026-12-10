@@ -11,6 +11,8 @@ use blitz_engine::{カメラ, ピッチの範囲, 世界の境界箱, 平行投�
 use blitz_math::{メートル, ラジアン, 大域メートル, 大域ワールド位置};
 use blitz_render::シーンの描画寸法;
 
+use crate::エディターdef::道具の層::ギズモの道具def::ギズモで動かす対象def::ギズモで動かす対象;
+use crate::エディターdef::道具の層::ギズモの道具def::ギズモで置き換えるコマンドdef::ギズモで置き換えるコマンド;
 use crate::エディターdef::道具の層::ギズモの道具def::ギズモのドラッグdef::ギズモのドラッグ;
 
 blitz_editor_core::パスの木! {
@@ -66,7 +68,7 @@ fn 取っ手をつかんで2回動かす光線を作る(種類: ギズモの操�
     };
     let [つかむ, 途中, 最後] = 点list.map(|点| 投影.calc画素を通る光線(投影.calc世界の点の投影結果(点).unwrap().位置()).unwrap());
     assert_eq!(図形.find当たった取っ手(投影.calc世界の点の投影結果(点list[0]).unwrap().位置()), Some(取っ手));
-    (ギズモのドラッグ::fromつかんだ取っ手と光線(シーンビューの番号::最初の番号, 取っ手, &図形, &つかむ, 元).unwrap(), [途中, 最後])
+    (ギズモのドラッグ::fromつかんだ取っ手と光線(シーンビューの番号::最初の番号, 取っ手, &図形, &つかむ, ギズモで動かす対象::配置情報(元)).unwrap(), [途中, 最後])
 }
 
 // 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「5.8 ギズモ」
@@ -77,20 +79,20 @@ fn ギズモで動かす操作と回す操作と大きさを変える操作は�
         let つかむ前のファイル = 開いた.ファイル().clone();
         let 元 = 対象.find_transform(開いた.ファイル()).unwrap();
         let 取り消せる件数 = 開いた.取り消せる件数();
-        let mut 最後のtransform = 元.clone();
+        let mut 最後のtransform = ギズモで動かす対象::配置情報(元.clone());
         let (mut ドラッグ, 光線list) = 取っ手をつかんで2回動かす光線を作る(種類, 元.clone());
         for 光線 in 光線list {
             let 動かした先 = ドラッグ.calc動かした先(&光線).unwrap();
             assert_ne!(動かした先, 最後のtransform);
             最後のtransform = 動かした先.clone();
-            ドラッグ = ドラッグ.with今のtransform(動かした先);
+            ドラッグ = ドラッグ.with今の対象(動かした先);
         }
-        let コマンド = ドラッグ.try_into置き換えるコマンド(開いた.ファイル()).unwrap().unwrap();
+        let ギズモで置き換えるコマンド::世界のファイル(コマンド) = ドラッグ.try_into置き換えるコマンド(Some(開いた.ファイル())).unwrap().unwrap();
 
         開いた.try_applyコマンド(コマンド).unwrap();
         assert_eq!(開いた.取り消せる件数(), 取り消せる件数 + 1);
         assert_ne!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
-        assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 最後のtransform);
+        assert_eq!(ギズモで動かす対象::配置情報(対象.find_transform(開いた.ファイル()).unwrap()), 最後のtransform);
         開いた.取り消す().unwrap();
         assert_eq!(対象.find_transform(開いた.ファイル()).unwrap(), 元);
         assert_eq!(開いた.ファイル(), &つかむ前のファイル);
