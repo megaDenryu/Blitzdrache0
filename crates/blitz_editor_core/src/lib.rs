@@ -90,6 +90,8 @@ mod プロジェクトフォルダーの実体def;
 mod プロジェクトフォルダーをたどった結果def;
 #[path = "リリースバージョンの番号def.rs"]
 mod リリースバージョンの番号def;
+#[path = "中身のハッシュdef.rs"]
+mod 中身のハッシュdef;
 #[path = "乱数の128ビット値def.rs"]
 mod 乱数の128ビット値def;
 #[path = "使用中のプロジェクトフォルダーdef.rs"]
@@ -140,6 +142,12 @@ mod 再生中の欄の識別子def;
 mod 再生中の物def;
 #[path = "再生中の物の名前def.rs"]
 mod 再生中の物の名前def;
+#[path = "利用者のファイルの控えdef.rs"]
+mod 利用者のファイルの控えdef;
+#[path = "利用者のファイルの控えの持ち主def.rs"]
+mod 利用者のファイルの控えの持ち主def;
+#[path = "利用者のファイルの控えの読み取り.rs"]
+mod 利用者のファイルの控えの読み取り;
 #[path = "半径に対する距離の比def.rs"]
 mod 半径に対する距離の比def;
 #[path = "型を消したファイルdef.rs"]
@@ -156,6 +164,12 @@ mod 塊の識別子の発行元def;
 mod 塊の識別子の発行元の生成error;
 #[path = "壊れていたファイルの退避error.rs"]
 mod 壊れていたファイルの退避error;
+#[path = "外の書き換えkind.rs"]
+mod 外の書き換えkind;
+#[path = "外の書き換えの判定.rs"]
+mod 外の書き換えの判定;
+#[path = "外の書き換えの扱いdef.rs"]
+mod 外の書き換えの扱いdef;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
 #[path = "容れ物のread_error.rs"]
@@ -190,6 +204,8 @@ mod 座標軸def;
 mod 影響半径def;
 #[path = "影響半径の生成error.rs"]
 mod 影響半径の生成error;
+#[path = "後から確定する控えdef.rs"]
+mod 後から確定する控えdef;
 #[path = "戻した結果def.rs"]
 mod 戻した結果def;
 #[path = "指摘の内容def.rs"]
@@ -198,6 +214,8 @@ mod 指摘の内容def;
 mod 操作の名前def;
 #[path = "操作の履歴def.rs"]
 mod 操作の履歴def;
+#[path = "明示の保存error.rs"]
+mod 明示の保存error;
 #[path = "是正方法def.rs"]
 mod 是正方法def;
 #[path = "書き戻した結果def.rs"]
@@ -236,8 +254,8 @@ mod 欄の選択肢def;
 mod 減衰の割合def;
 #[path = "減衰の形def.rs"]
 mod 減衰の形def;
-#[path = "確かめた新しい保存先def.rs"]
-mod 確かめた新しい保存先def;
+#[path = "確認済みの新しい保存先def.rs"]
+mod 確認済みの新しい保存先def;
 #[path = "種類の拡張子とプロジェクトフォルダーdef.rs"]
 mod 種類の拡張子とプロジェクトフォルダーdef;
 #[path = "種類の登録簿とプロジェクトフォルダーdef.rs"]
@@ -250,8 +268,8 @@ mod 素材kind;
 mod 組んだ保存の内容def;
 #[path = "編集できるファイルdef.rs"]
 mod 編集できるファイルdef;
-#[path = "編集ファイルと末尾へ足せる保存先def.rs"]
-mod 編集ファイルと末尾へ足せる保存先def;
+#[path = "編集ファイルと保存先の控えdef.rs"]
+mod 編集ファイルと保存先の控えdef;
 #[path = "編集ファイルの更新番号def.rs"]
 mod 編集ファイルの更新番号def;
 #[path = "編集ファイルを開くerror.rs"]
@@ -370,6 +388,8 @@ pub use 塊の識別子def::塊の識別子;
 pub use 塊の識別子の発行元def::塊の識別子の発行元;
 pub use 塊の識別子の発行元の生成error::塊の識別子の発行元の生成Error;
 pub use 壊れていたファイルの退避error::壊れていたファイルの退避Error;
+pub use 外の書き換えkind::外の書き換えKind;
+pub use 外の書き換えの扱いdef::外の書き換えの扱い;
 pub use 容れ物のread_error::容れ物のreadError;
 pub use 容れ物の固定の識別値def::容れ物の固定の識別値;
 pub use 容れ物の書き込み済み情報def::容れ物の書き込み済み情報;
@@ -386,6 +406,7 @@ pub use 影響半径の生成error::影響半径の生成Error;
 pub use 戻した結果def::戻した結果;
 pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
 pub use 操作の名前def::操作の名前;
+pub use 明示の保存error::明示の保存Error;
 pub use 是正方法def::{是正方法, 是正方法の生成Error};
 pub use 書き戻した結果def::書き戻した結果;
 pub(crate) use 書き戻しの可否def::書き戻しの可否;
@@ -404,7 +425,7 @@ pub use 欄の見出しdef::欄の見出し;
 pub use 欄の選択肢def::欄の選択肢;
 pub use 減衰の割合def::減衰の割合;
 pub use 減衰の形def::減衰の形;
-pub use 確かめた新しい保存先def::確かめた新しい保存先;
+pub use 確認済みの新しい保存先def::確認済みの新しい保存先;
 pub use 種類の拡張子とプロジェクトフォルダーdef::種類の拡張子とプロジェクトフォルダー;
 pub use 種類の登録簿とプロジェクトフォルダーdef::種類の登録簿とプロジェクトフォルダー;
 pub use 素材kind::素材Kind;

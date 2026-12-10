@@ -7,7 +7,9 @@ import type {
     編集ファイルの一覧の返事,
     編集ファイルの取得の返事,
     名前を付けて保存する要求,
+    外の書き換えの扱いの表記,
     プロジェクトの中身の返事,
+    保存する要求,
     閉じる要求,
 } from '../生成/Webの契約.ts'
 import { プロジェクトの見出し, 経路, type 失敗の本文 } from './経路と失敗の本文.ts'
@@ -57,8 +59,15 @@ export class Web通信 {
         return this.呼ぶ(経路.やり直す, this.本文つきのPOST(今の基準))
     }
 
-    保存する(今の基準: 基準): Promise<通信の結果<基準と保存の状態>> {
-        return this.呼ぶ(経路.保存する, this.本文つきのPOST(今の基準))
+    // 保存先が外で書き換えられていたとき、扱いが「比べて断る」なら書かずに断り(412)、「捨てて書く」なら比べずに書く。
+    保存する(今の基準: 基準, 扱い: 外の書き換えの扱いの表記): Promise<通信の結果<基準と保存の状態>> {
+        const 要求: 保存する要求 = { ...今の基準, 外の書き換えの扱い: 扱い }
+        return this.呼ぶ(経路.保存する, this.本文つきのPOST(要求))
+    }
+
+    // 開いている編集ファイルの中身を保存先から読み直す。保存していない変更と取り消しの履歴は捨てる。
+    読み直す(今の基準: 基準): Promise<通信の結果<基準と保存の状態>> {
+        return this.呼ぶ(経路.読み直す, this.本文つきのPOST(今の基準))
     }
 
     // 閉じた編集ファイルの基準を返す。
@@ -70,7 +79,7 @@ export class Web通信 {
         return this.呼ぶ(経路.名前を付けて保存する, this.本文つきのPOST(要求))
     }
 
-    private 本文つきのPOST(本文: 基準 | 道具と保存先の指定 | コマンドの送信の要求 | 閉じる要求 | 名前を付けて保存する要求): RequestInit {
+    private 本文つきのPOST(本文: 基準 | 道具と保存先の指定 | コマンドの送信の要求 | 保存する要求 | 閉じる要求 | 名前を付けて保存する要求): RequestInit {
         return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(本文) }
     }
 
@@ -87,8 +96,8 @@ export class Web通信 {
             const 理由 = await this.失敗の理由を読む(応答)
             中止.signal.throwIfAborted()
             return 状態の番号から失敗を作る<値>(応答.status, 理由)
-        } catch (誤り) {
-            return 届かなかった<値>(誤り instanceof Error ? 誤り.message : String(誤り))
+        } catch (エラー) {
+            return 届かなかった<値>(エラー instanceof Error ? エラー.message : String(エラー))
         } finally {
             clearTimeout(予約)
         }
