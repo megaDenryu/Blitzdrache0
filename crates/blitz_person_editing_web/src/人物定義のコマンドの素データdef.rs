@@ -16,7 +16,7 @@ use crate::動機のコマンドの素データdef::動機のコマンドの素�
 use crate::場面のコマンドの素データdef::場面のコマンドの素データ;
 use crate::見出しのコマンドの素データdef::見出しのコマンドの素データ;
 
-/// 人物定義のコマンドの素データとは、ブラウザが送る、人物定義を変える1回の操作の、検証の前の形のことである。
+/// 人物定義のコマンドの素データとは、ブラウザが送る、人物定義を変える1回の操作の、確認の前の形のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "領域")]
