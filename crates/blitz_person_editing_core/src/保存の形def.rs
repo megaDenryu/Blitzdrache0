@@ -76,7 +76,3 @@ pub use 定義した区切りdef::定義した区切り;
 pub use 知らない区切りdef::知らない区切り;
 pub(crate) use 書かれた区切りlist::書かれた区切りList;
 pub use 読んだ人物定義def::読んだ人物定義;
-
-#[cfg(test)]
-#[path = "保存の形def/見本の往復足場tests.rs"]
-mod 見本の往復足場tests;

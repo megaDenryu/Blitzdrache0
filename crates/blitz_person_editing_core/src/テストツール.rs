@@ -9,4 +9,4 @@ mod 仕様;
 #[path = "テストツール/往復.rs"]
 mod 往復;
 #[path = "テストツール/見本test準備.rs"]
-pub(crate) mod 見本test準備;
+mod 見本test準備;
