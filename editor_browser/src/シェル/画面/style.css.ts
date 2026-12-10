@@ -7,10 +7,13 @@ export const 画面のクラス = style({ display: 'flex', flexDirection: 'colum
 
 export const 広い画面のクラス = style({ display: 'flex', flex: '1 1 0', minHeight: 0 })
 
+// 左の列は縦に伸ばし、エクスプローラーに縦を使い切らせる。スクロールするのはエクスプローラーの木の領域だけで、この列は自分ではスクロールしない。
 export const 広い画面の左のクラス = style({
+    display: 'flex',
+    flexDirection: 'column',
     flex: '0 0 auto',
     width: '280px',
-    overflowY: 'auto',
+    minHeight: 0,
     backgroundColor: 見た目.色.面,
     borderRight: 区切りの線,
 })

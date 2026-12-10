@@ -23,13 +23,16 @@ export const 背景幕のクラス = style({
     transition: 'opacity 0.2s ease',
 })
 
+// パネルは縦に使い切る。中身のエクスプローラーが縦の残りを埋め、木の領域だけがスクロールする。開いているファイルの一覧は、増えうるので自分でスクロールする(ファイルタブバーのクラス)。
 export const パネルのクラス = style({
     position: 'absolute',
     top: 0,
     bottom: 0,
     left: 0,
+    display: 'flex',
+    flexDirection: 'column',
     width: 'min(86vw, 360px)',
-    overflowY: 'auto',
+    overflow: 'hidden',
     backgroundColor: 見た目.色.面,
     borderRight: `1px solid ${見た目.色.線}`,
     transform: 'translateX(-100%)',

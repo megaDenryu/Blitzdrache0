@@ -1,14 +1,13 @@
 import { div, LV2HtmlComponentBase, textInput, 配線ポート, type DivC, type I配線可能 } from 'sengen-ui'
-import type { 拡張子の表記, プロジェクトフォルダーからの相対パスの表記 } from '../../生成/Webの契約.ts'
+import type { 拡張子の表記 } from '../../生成/Webの契約.ts'
 import { 入力欄のクラス, 押せるボタン } from '../道具のページの契約/index.ts'
 import { フォームのクラス, 小見出しのクラス } from './style.css.ts'
-import { 保存先の表記 } from './保存先の表記.ts'
 
 export interface I名前を付けて保存するフォーム配線 {
-    on保存する(保存先: プロジェクトフォルダーからの相対パスの表記): void
+    on保存する(拡張子: 拡張子の表記, 名前: string): void
 }
 
-// 名前を付けて保存するフォームとは、選んでいるファイルの新しい保存先の名前を打って、その名前で保存する入力のことである。拡張子は、選んでいるファイルの道具の拡張子になる。
+// 名前を付けて保存するフォームとは、選んでいるファイルの新しい保存先の名前を打って、その名前で保存する入力のことである。置き先の場所は、エクスプローラーが木の選択から決めるので、このフォームは名前と拡張子だけを渡す。拡張子は、選んでいるファイルの道具の拡張子になる。名前に斜線を含めると、場所の下のフォルダーへ保存する。
 // 名前の打ちかけは、画面の幅の区分が変わっても、押した後も残る(新しく作るフォームと同じ)。選んでいるファイルが無いときと、拡張子が分からないときは、押せない。
 export class 名前を付けて保存するフォーム extends LV2HtmlComponentBase implements I配線可能<I名前を付けて保存するフォーム配線> {
     protected _componentRoot: DivC
@@ -41,6 +40,6 @@ export class 名前を付けて保存するフォーム extends LV2HtmlComponent
 
     private 保存する(名前: string): void {
         if (名前 === '' || this.拡張子の今 === null) return
-        this._配線.先.on保存する(保存先の表記(名前, this.拡張子の今))
+        this._配線.先.on保存する(this.拡張子の今, 名前)
     }
 }
