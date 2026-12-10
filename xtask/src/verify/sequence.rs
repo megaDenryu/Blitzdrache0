@@ -108,7 +108,7 @@ impl コード健康診断の実行係 {
     }
 
     fn try_全段を走らせる(&self) -> Result<ExitCode, コード健康診断の実行Error> {
-        self.try_必要なら全消去する()?;
+        全消去の実行::try_必要なら全消去する(&self.出力係, &self.指定, self.全消去.as_ref())?;
         let 始まり = 計測の始まり::fromいま();
         let mut 経過 = コード健康診断の経過::new();
         let 終了コード = self.try_段の列を回して要約を告げる(&mut 経過)?;

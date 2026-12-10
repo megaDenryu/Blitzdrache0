@@ -13,7 +13,7 @@ const ビルドの出力先の印のファイルの名前: &str = "CACHEDIR.TAG"
 
 /// cargo が印のファイルへ書く中身の行。Cache Directory Tagging Specification が決めた先頭の署名の行と、cargo が足す説明の2行である。
 /// 1つの文字列にせず行ごとに持つのは、改行の記号を含む文字列を、conform のファイル名らしい文字列の重複の検査がファイル名と読み違えないためである。
-const ビルドの出力先の印の中身の行list: [&str; 3] = [
+const ビルドの出力先の印の中身の各行: [&str; 3] = [
     "Signature: 8a477f597d28d172789f06886806bc55",
     "# This file is a cache directory tag created by cargo.",
     "# For information about cache directory tags see https://bford.info/cachedir/",
@@ -23,7 +23,7 @@ impl 絶対ディレクトリパス {
     /// このディレクトリの直下へ、cargo が作るのと同じ中身の印のファイルを書く。印が在れば上書きする。
     /// cargo は、出力先のディレクトリを自分で作るときにだけ印を書くため、出力先の中身を消した後に印を残したいときは呼び出し側が書き直す。
     pub fn try_ビルドの出力先の印を書く(&self) -> std::io::Result<()> {
-        std::fs::write(self.直下のパス(ビルドの出力先の印のファイルの名前), format!("{}\n", ビルドの出力先の印の中身の行list.join("\n")))
+        std::fs::write(self.直下のパス(ビルドの出力先の印のファイルの名前), format!("{}\n", ビルドの出力先の印の中身の各行.join("\n")))
     }
 
     /// このディレクトリ自身から親へ順にたどり、cargo のビルドの出力先の印のファイルを直下に持つ最も近いディレクトリを返す。根までたどっても無ければ失敗する。
