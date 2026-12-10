@@ -7874,7 +7874,7 @@ crates/blitz_story_editing_core/src/章list/章listの書き換えdef.rs,31f6994
 crates/blitz_story_editing_core/src/章list/章の位置def.rs,0a7873daea384ea95efbb53356fb8f7582e65c9c,2026-12-08
 crates/blitz_story_editing_core/src/章list/章の所在def.rs,cce616478e2bc9d07cedd0c11aa9091cd95bdea5,2026-12-08
 crates/blitz_story_editing_core/src/表題def.rs,4ed6c72914ffe11f3caf0fce62443ffaaebacbfb,2026-12-08
-crates/blitz_story_editing_web/src/物語帳のコマンドの素データdef.rs,41caf1f6d9ea5c49b6ad0e466787044d3cbc7f47,2026-12-08
+crates/blitz_story_editing_web/src/物語帳のコマンドの素データdef.rs,0e032498ff477be313251e6cf3f2a6c64ea24754,2026-12-11
 crates/blitz_story_editing_web/src/物語帳のコマンドの素データの変換error.rs,c608474e3e9511b4c2ebae4cea057b2915f75c2c,2026-12-08
 crates/blitz_story_editing_web/src/物語編集の道具def.rs,278896c2595aae9cd000affcfdc6639b474cb105,2026-12-08
 crates/blitz_story_editing_web/src/章の表示用の素データdef.rs,0db83ae6a9896bcb8ffda1987f8fc59c84baa73d,2026-12-08
@@ -8338,3 +8338,9 @@ crates/blitz_person_editing_web/src/警告の表示用の素データdef.rs,8af3
 crates/blitz_person_editing_web/src/進行の定義の状態の素データdef.rs,7ec43c5f227a3301ff29a99c9c0398a6599e812e,2026-12-11
 crates/blitz_person_editing_web/src/進行の表の表示用の素データdef.rs,14cc6fec21abee04a0a06e614fb35cf11ef2b1d9,2026-12-11
 crates/blitz_person_editing_web/src/配置への載り方の素データkind.rs,a4b83b954dc3c43777a3801f718f5405735e1037,2026-12-11
+_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_web_core/src.md,c7aa7e5c86531ff2a942a8cd374308b251883202,2026-12-11
+_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_person_editing_web/src.md,07dd154a3eab24a079c8e8e115f3132e0ae9d0c8,2026-12-11
+_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_story_editing_core/保存の形def.md,40f343cfa1b1757ee43fe9ef01743707fa99b13d,2026-12-11
+_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_story_editing_web/src.md,81a9ff1a5cab37bdead1128acefaec21b90ebaa4,2026-12-11
+_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_core/保存の形def.md,a31147968653592e495e86b47bc7b6e9b209e7dc,2026-12-11
+_doc/設計/エディターのWeb配信基盤.md,6353ba85f1ea458e022090a4e0745eb2672200aa,2026-12-11
