@@ -3,16 +3,14 @@
 """
 
 import os
-import re
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
+from 声のファイルの名前の決まり import to声のファイルの名前, to書きかけの名前
 from 声の型 import 台詞の識別子
 
 声のフォルダー名 = "声"
-書きかけの拡張子 = ".書きかけ"
-台詞の識別子の名前の形 = re.compile(r"[0-9a-f]{16}\.wav")
 
 
 class 置いた結果(Enum):
@@ -37,8 +35,8 @@ class 声のフォルダー:
     def write声(self, 識別子: 台詞の識別子, wavのバイト列: bytes) -> 置いた結果:
         """既にある声は上書きしない。書くのに失敗したら OSError を送出し、書きかけを残さない。"""
         self.パス.mkdir(exist_ok=True)
-        書きかけ = self.パス / f"{識別子}.{os.getpid()}{書きかけの拡張子}"
-        置き先 = self.パス / f"{識別子}.wav"
+        書きかけ = self.パス / to書きかけの名前(識別子, os.getpid())
+        置き先 = self.パス / to声のファイルの名前(識別子)
         try:
             書きかけ.write_bytes(wavのバイト列)
             return self._名前を変える(書きかけ, 置き先)

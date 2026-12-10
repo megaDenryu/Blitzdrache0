@@ -6,11 +6,10 @@ HTTP の形は .claude/GlobalAI/skills/音声素材を生成する.md の節「�
 import base64
 import binascii
 import json
-import socket
 import urllib.error
 import urllib.request
 
-from 声の型 import 失敗の原因, 声の指定, 声を受け取った, 頼みの失敗
+from 声の型 import 失敗の原因, 声の指定, 声を受け取った, 声の依頼Error
 
 ONE_O_NETの場所 = "http://localhost:7601"
 健康確認の時間切れ秒 = 10
@@ -23,13 +22,13 @@ def count文字数(文: str) -> int:
     return len(文.encode("utf-16-le")) // 2
 
 
-def check健康(場所: str | None = None) -> 頼みの失敗 | None:
+def check健康() -> 声の依頼Error | None:
     """GET /api/health を呼び、返った `アプリ` が ONE.O.NET であることを確かめる。"""
-    宛先 = (場所 or ONE_O_NETの場所) + "/api/health"
+    宛先 = ONE_O_NETの場所 + "/api/health"
     try:
         with urllib.request.urlopen(宛先, timeout=健康確認の時間切れ秒) as 応答:
             本文 = _jsonとして読む(応答.read())
-    except (urllib.error.URLError, OSError, socket.timeout) as 失敗:
+    except (urllib.error.URLError, OSError) as 失敗:
         return _全体の失敗(f"ONE.O.NET につながらない({宛先}): {失敗}")
     アプリ = 本文.get("アプリ") if isinstance(本文, dict) else None
     if アプリ != "ONE.O.NET":
@@ -37,10 +36,10 @@ def check健康(場所: str | None = None) -> 頼みの失敗 | None:
     return None
 
 
-def request声(指定: 声の指定, 文: str) -> 声を受け取った | 頼みの失敗:
+def request声(指定: 声の指定, 文: str) -> 声を受け取った | 声の依頼Error:
     """POST /api/voice-exports で声を1つ頼む。"""
     if count文字数(文) > 文の上限:
-        return 頼みの失敗(原因=失敗の原因.行, 説明=f"文が{文の上限}文字を超える({count文字数(文)}文字)ので送らなかった")
+        return 声の依頼Error(原因=失敗の原因.行, 説明=f"文が{文の上限}文字を超える({count文字数(文)}文字)ので送らなかった")
     要求 = urllib.request.Request(
         ONE_O_NETの場所 + "/api/voice-exports",
         data=json.dumps(_要求の本文(指定, 文), ensure_ascii=False).encode("utf-8"),
@@ -52,7 +51,7 @@ def request声(指定: 声の指定, 文: str) -> 声を受け取った | 頼み
             return _成功の応答を読み替える(応答.status, 応答.read())
     except urllib.error.HTTPError as 失敗の応答:
         return _失敗の応答を読み替える(失敗の応答.code, 失敗の応答.read())
-    except (urllib.error.URLError, OSError, socket.timeout) as 失敗:
+    except (urllib.error.URLError, OSError) as 失敗:
         return _全体の失敗(f"ONE.O.NET に頼めない(つながらないか時間切れ): {失敗}")
 
 
@@ -63,8 +62,8 @@ def _要求の本文(指定: 声の指定, 文: str) -> dict[str, str]:
     return 本文
 
 
-def _全体の失敗(説明: str) -> 頼みの失敗:
-    return 頼みの失敗(原因=失敗の原因.ONE_O_NETの全体, 説明=説明)
+def _全体の失敗(説明: str) -> 声の依頼Error:
+    return 声の依頼Error(原因=失敗の原因.ONE_O_NETの全体, 説明=説明)
 
 
 def _jsonとして読む(バイト列: bytes) -> object:
@@ -74,7 +73,7 @@ def _jsonとして読む(バイト列: bytes) -> object:
         return None
 
 
-def _成功の応答を読み替える(状態コード: int, バイト列: bytes) -> 声を受け取った | 頼みの失敗:
+def _成功の応答を読み替える(状態コード: int, バイト列: bytes) -> 声を受け取った | 声の依頼Error:
     本文 = _jsonとして読む(バイト列)
     if 状態コード != 200 or not isinstance(本文, dict) or 本文.get("成功") is not True:
         return _全体の失敗(f"ONE.O.NET の応答の形が読めない(状態コード{状態コード})")
@@ -84,16 +83,18 @@ def _成功の応答を読み替える(状態コード: int, バイト列: bytes
     try:
         return 声を受け取った(wavのバイト列=base64.b64decode(音声, validate=True))
     except (binascii.Error, ValueError) as 失敗:
-        return 頼みの失敗(原因=失敗の原因.行, 説明=f"音声を base64 として復号できない: {失敗}")
+        return 声の依頼Error(原因=失敗の原因.行, 説明=f"音声を base64 として復号できない: {失敗}")
 
 
-def _失敗の応答を読み替える(状態コード: int, バイト列: bytes) -> 頼みの失敗:
-    原因 = _状態コードの原因(状態コード)
+def _失敗の応答を読み替える(状態コード: int, バイト列: bytes) -> 声の依頼Error:
     本文 = _jsonとして読む(バイト列)
-    説明 = _失敗の文(本文) if isinstance(本文, dict) else f"形の読めない応答({バイト列[:200]!r})"
+    if not isinstance(本文, dict):  # 状態コードによらず、形の読めない応答は ONE.O.NET の全体の失敗として止まる(判断10)
+        return _全体の失敗(f"ONE.O.NET の失敗の応答の本文が JSON のオブジェクトとして読めない(状態コード{状態コード}): {バイト列[:200]!r}")
+    原因 = _状態コードの原因(状態コード)
+    説明 = _失敗の文(本文)
     if 原因 is None:  # 表に無い状態コードは、全体の失敗として止まる
         return _全体の失敗(f"ONE.O.NET が想定外の状態コード{状態コード}を返した: {説明}")
-    return 頼みの失敗(原因=原因, 説明=f"状態コード{状態コード}: {説明}")
+    return 声の依頼Error(原因=原因, 説明=f"状態コード{状態コード}: {説明}")
 
 
 def _状態コードの原因(状態コード: int) -> 失敗の原因 | None:

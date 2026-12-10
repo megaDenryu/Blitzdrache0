@@ -25,13 +25,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "声を作る"))  # 部品は同名のフォルダーに置く(入口のパスは変えない)
 
-import ONE_O_NETに頼む  # noqa: E402
 from 声のフォルダー import 声のフォルダー  # noqa: E402
-from 声の型 import 作る声, 道具の失敗  # noqa: E402
+from 声の型 import 道具のError  # noqa: E402
 from 台詞の一覧を得る import read台詞の一覧  # noqa: E402
 from 声の指定の表を読む import read声の指定の表  # noqa: E402
-from 声を作って置く import 作った結果, 作って置く, 進み具合の出力  # noqa: E402
-from 揃い具合を決める import 判定する揃い具合  # noqa: E402
+from 声を作って置く import 作って置く  # noqa: E402
+from 揃い具合を決める import calc揃い具合  # noqa: E402
 from 揃い具合を出す import print作った結果, print揃い具合  # noqa: E402
 
 リポジトリのルート = Path(__file__).resolve().parent.parent
@@ -44,7 +43,7 @@ def main(引数List: list[str]) -> int:
     プロジェクトフォルダー = Path(引数.project).resolve()
     try:
         return _走らせる(プロジェクトフォルダー, 引数.list)
-    except 道具の失敗 as 失敗:
+    except 道具のError as 失敗:
         print("\n".join(失敗.文List), file=sys.stderr)
         return 1
 
@@ -60,23 +59,14 @@ def _走らせる(プロジェクトフォルダー: Path, 一覧だけか: bool
     台詞 = read台詞の一覧(リポジトリのルート, プロジェクトフォルダー)
     表 = read声の指定の表(プロジェクトフォルダー)
     置き場 = 声のフォルダー.fromプロジェクトフォルダー(プロジェクトフォルダー)
-    最初の状況 = 判定する揃い具合(台詞, 表, 置き場.iter名前())
+    最初の状況 = calc揃い具合(台詞, 表, 置き場.iter名前())
     if 一覧だけか:
         print揃い具合(最初の状況)
         return 0
-    結果 = _声を作る(最初の状況.作る声List, 置き場)
+    結果 = 作って置く(最初の状況.作る声List, 置き場)
     print作った結果(結果)
-    print揃い具合(判定する揃い具合(台詞, 表, 置き場.iter名前()))
+    print揃い具合(calc揃い具合(台詞, 表, 置き場.iter名前()))
     return 1 if 結果.作れなかった行List or 結果.全体の失敗 is not None else 0
-
-
-def _声を作る(声List: tuple[作る声, ...], 置き場: 声のフォルダー) -> 作った結果:
-    if not 声List:
-        return 作った結果(0, 0, (), 0, None)
-    失敗 = ONE_O_NETに頼む.check健康()
-    if 失敗 is not None:
-        return 作った結果(0, 0, (), len(声List), 失敗.説明)
-    return 作って置く(声List, 置き場, 進み具合の出力())
 
 
 if __name__ == "__main__":

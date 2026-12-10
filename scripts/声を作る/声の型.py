@@ -50,7 +50,6 @@ class 声の指定の表の項目:
 @dataclass(frozen=True)
 class 声の指定の表:
     項目List: tuple[声の指定の表の項目, ...]
-    パス: Path
 
     def find声の指定(self, 対象: 話者) -> 声の指定 | None:
         for 項目 in self.項目List:
@@ -80,7 +79,7 @@ class 失敗の原因(Enum):
 
 
 @dataclass(frozen=True)
-class 頼みの失敗:
+class 声の依頼Error:
     原因: 失敗の原因
     説明: str
 
@@ -90,7 +89,7 @@ class 声を受け取った:
     wavのバイト列: bytes
 
 
-class 道具の失敗(Exception):
+class 道具のError(Exception):
     """終了コード1で止まる失敗。行ごとに1つの文を持つ。"""
 
     def __init__(self, 文List: list[str]) -> None:
