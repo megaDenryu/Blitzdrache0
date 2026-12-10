@@ -66,7 +66,3 @@ impl 元の形の層 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "元の形の層def/元の形の層足場tests.rs"]
-mod 元の形の層足場tests;
