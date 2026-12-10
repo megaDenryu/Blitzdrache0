@@ -85,6 +85,7 @@ impl ゲートウェイの状態 {
             .route("/api/取り消す", post(webの要求の入口::取り消す))
             .route("/api/やり直す", post(webの要求の入口::やり直す))
             .route("/api/保存する", post(webの要求の入口::保存する))
+            .route("/api/読み直す", post(webの要求の入口::読み直す))
             .route("/api/閉じる", post(webの要求の入口::閉じる))
             .route("/api/名前を付けて保存する", post(webの要求の入口::名前を付けて保存する))
             .route(変更の通知の経路, get(変更の通知を送り続ける))

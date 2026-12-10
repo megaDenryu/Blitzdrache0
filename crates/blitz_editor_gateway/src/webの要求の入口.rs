@@ -61,10 +61,16 @@ pub(crate) async fn やり直す(State(状態): State<ゲートウェイの状�
     状態.try_届けて返事を待つ(Webの要求::やり直す(基準)).await.map(Json)
 }
 
-/// POST `/api/保存する`。本文は基準である。
+/// POST `/api/保存する`。本文は基準に、保存先が外で書き換えられていたときの扱いを足したものである。扱いの欄が無い本文(基準だけの本文)は、書かずに断る扱いとして読む。
 pub(crate) async fn 保存する(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の応答 {
+    let 要求 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::保存する(要求)).await.map(Json)
+}
+
+/// POST `/api/読み直す`。本文は基準である。
+pub(crate) async fn 読み直す(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の応答 {
     let 基準 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
-    状態.try_届けて返事を待つ(Webの要求::保存する(基準)).await.map(Json)
+    状態.try_届けて返事を待つ(Webの要求::読み直す(基準)).await.map(Json)
 }
 
 /// POST `/api/閉じる`。本文は閉じる要求である。

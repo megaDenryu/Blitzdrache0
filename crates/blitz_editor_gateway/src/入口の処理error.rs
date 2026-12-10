@@ -32,6 +32,7 @@ impl 入口の処理Error {
             Self::要求を処理できない(失敗) => match 失敗.分類() {
                 要求の処理ErrorKind::今の状態と食い違う => StatusCode::CONFLICT,
                 要求の処理ErrorKind::見つからない => StatusCode::NOT_FOUND,
+                要求の処理ErrorKind::外で書き換えられていた => StatusCode::PRECONDITION_FAILED,
                 要求の処理ErrorKind::受け付けられない => StatusCode::UNPROCESSABLE_ENTITY,
                 要求の処理ErrorKind::内部で失敗した => StatusCode::INTERNAL_SERVER_ERROR,
             },

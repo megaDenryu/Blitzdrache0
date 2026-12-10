@@ -14,6 +14,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "保存する要求def.rs"]
+mod 保存する要求def;
+#[path = "外の書き換えの扱いの表記def.rs"]
+mod 外の書き換えの扱いの表記def;
 #[path = "名前を付けて保存する要求def.rs"]
 mod 名前を付けて保存する要求def;
 #[path = "基準の照合.rs"]
@@ -28,6 +32,8 @@ mod 編集ファイルの開閉;
 mod 編集ファイルを閉じた通知def;
 #[path = "閉じる要求def.rs"]
 mod 閉じる要求def;
+pub use 保存する要求def::保存する要求;
+pub use 外の書き換えの扱いの表記def::外の書き換えの扱いの表記;
 pub use 名前を付けて保存する要求def::名前を付けて保存する要求;
 pub use 未保存の変更の扱いdef::未保存の変更の扱い;
 pub use 編集ファイルの保存先の通知def::編集ファイルの保存先の通知;
