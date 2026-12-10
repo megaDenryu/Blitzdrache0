@@ -27,10 +27,14 @@ mod コード健康診断の段def;
 mod コード健康診断の経過def;
 #[path = "verify/ビルドのキャッシュの整理.rs"]
 mod ビルドのキャッシュの整理;
+#[path = "verify/ログ付きの出力係def.rs"]
+mod ログ付きの出力係def;
 #[path = "verify/ビルドの出力の全消去def.rs"]
 mod ビルドの出力の全消去def;
 #[path = "verify/工程の時間def.rs"]
 mod 工程の時間def;
+#[path = "verify/裏の段の管理def.rs"]
+mod 裏の段の管理def;
 #[path = "verify/裏の子プロセスdef.rs"]
 mod 裏の子プロセスdef;
 
