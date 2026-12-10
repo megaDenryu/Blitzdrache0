@@ -2,8 +2,8 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use gltf::{
-    accessor::{DataType, Dimensions},
     Accessor, Primitive, Semantic,
+    accessor::{DataType, Dimensions},
 };
 
 use crate::三角形の並べ方::並べる;
@@ -41,9 +41,15 @@ impl 読んだプリミティブ {
             None => (0..u32::try_from(位置list.len()).map_err(|_| 位置を読めない())?).collect(),
         };
         if let Some(範囲外の索引) = 索引list.iter().find(|索引| !usize::try_from(**索引).is_ok_and(|添字| 添字 < 位置list.len())) {
-            return Err(メッシュのreadError::索引が範囲の外 { メッシュ名: 名前(), 索引: *範囲外の索引, 頂点の数: 位置list.len() });
+            return Err(メッシュのreadError::索引が範囲の外 {
+                メッシュ名: 名前(),
+                索引: *範囲外の索引,
+                頂点の数: 位置list.len(),
+            });
         }
-        let 三角形list = 並べる(プリミティブ.mode(), &索引list).ok_or_else(|| メッシュのreadError::三角形の索引の数が3の倍数でない { メッシュ名: 名前(), 索引の数: 索引list.len() })?;
+        let 三角形list = 並べる(プリミティブ.mode(), &索引list).ok_or_else(|| メッシュのreadError::三角形の索引の数が3の倍数でない {
+            メッシュ名: 名前(), 索引の数: 索引list.len()
+        })?;
         let uvを読めない = || メッシュのreadError::UVを読めない { メッシュ名: 名前() };
         let uvlist = match プリミティブ.get(&Semantic::TexCoords(0)) {
             None => None,

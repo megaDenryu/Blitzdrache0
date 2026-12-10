@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 
-use super::{モデルの値の確認Error, 取り込んだメッシュ素データ, 円柱素データ, 平面素データ, 球素データ, 箱素データ};
+use super::{モデルの値の確認Error, 円柱素データ, 取り込んだメッシュ素データ, 平面素データ, 球素データ, 箱素データ};
 use crate::元の形の層;
 
 #[derive(Serialize, Deserialize)]

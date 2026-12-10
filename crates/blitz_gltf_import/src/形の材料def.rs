@@ -23,11 +23,13 @@ impl MValueObject for 形の材料 {}
 
 impl 形の材料 {
     /// 名前・頂点の位置・面・面の角の UV・面ごとの材質から作る。
-    pub(crate) fn from材料(
-        名前: 形の名前, 頂点の位置list: Vec<位置<ローカル>>, 面list: Vec<三角形>, 角のuvlist: Option<Vec<面の角のUV>>, 面の材質list: Option<Vec<Option<材質の材料の番号>>>,
-    ) -> Self {
+    pub(crate) fn from材料(名前: 形の名前, 頂点の位置list: Vec<位置<ローカル>>, 面list: Vec<三角形>, 角のuvlist: Option<Vec<面の角のUV>>, 面の材質list: Option<Vec<Option<材質の材料の番号>>>) -> Self {
         Self {
-            名前, 頂点の位置list, 面list, 角のuvlist, 面の材質list
+            名前,
+            頂点の位置list,
+            面list,
+            角のuvlist,
+            面の材質list,
         }
     }
 

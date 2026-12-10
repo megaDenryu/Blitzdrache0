@@ -33,7 +33,7 @@ impl ノードの行列 {
     #[must_use]
     pub(crate) fn with左から鏡映を掛けた(self) -> Self {
         Self {
-            列: self.列.map(|[x, y, z, w]| [-x, y, z, w]),
+            列: self.列.map(|[x, y, z, w]| [-x, y, z, w])
         }
     }
 

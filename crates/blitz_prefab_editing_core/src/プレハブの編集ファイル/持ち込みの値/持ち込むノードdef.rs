@@ -93,7 +93,11 @@ impl 持ち込むノードの中身 {
                     Some(形) => コンポーネントList::fromコンポーネント1つ(コンポーネント::形(形のコンポーネント::from形(*形))),
                     None => コンポーネントList::default(),
                 };
-                ゲームオブジェクト::Transform付き(Transform付きゲームオブジェクト::from名前とローカル変換とコンポーネントlist(名前.clone(), *ローカル変換, コンポーネントlist))
+                ゲームオブジェクト::Transform付き(Transform付きゲームオブジェクト::from名前とローカル変換とコンポーネントlist(
+                    名前.clone(),
+                    *ローカル変換,
+                    コンポーネントlist,
+                ))
             }
         }
     }

@@ -26,7 +26,9 @@ impl 取り込んだメッシュ {
     pub fn try_from頂点と面(頂点の位置list: Vec<位置<ローカル>>, 面list: Vec<Vec<取り込んだ頂点の番号>>) -> Result<Self, 取り込んだメッシュの生成Error> {
         let 上限 = 層の計算の結果::計算したメッシュの頂点数の上限;
         if !u64::try_from(頂点の位置list.len()).is_ok_and(|頂点の数| 頂点の数 <= 上限) {
-            return Err(取り込んだメッシュの生成Error::頂点が多すぎる { 頂点の数: 頂点の位置list.len(), 上限 });
+            return Err(取り込んだメッシュの生成Error::頂点が多すぎる {
+                頂点の数: 頂点の位置list.len(), 上限
+            });
         }
         if 面list.is_empty() {
             return Err(取り込んだメッシュの生成Error::面が無い);
@@ -35,7 +37,9 @@ impl 取り込んだメッシュ {
             return Err(取り込んだメッシュの生成Error::面が多すぎる { 面の数: 面list.len() });
         }
         let (角list, 面の終わりlist) = try_to詰めた角list(&面list, 頂点の位置list.len())?;
-        Ok(Self { 頂点の位置list, 角list, 面の終わりlist })
+        Ok(Self {
+            頂点の位置list, 角list, 面の終わりlist
+        })
     }
 
     /// 頂点の数。

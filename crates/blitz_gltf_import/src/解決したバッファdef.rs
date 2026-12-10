@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use gltf::{buffer::Source, Document};
+use gltf::{Document, buffer::Source};
 
 use crate::{外部の参照の中身Map, 外部の参照の解決Error, 書かれた参照};
 

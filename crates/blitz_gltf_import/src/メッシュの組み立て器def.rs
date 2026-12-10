@@ -1,6 +1,6 @@
 //! メッシュの組み立て器: メッシュのプリミティブを順に足し、位置がちょうど同じ頂点を1つにまとめ、潰れた三角形を捨てて、仕上がったメッシュにする。
 
-use std::collections::{hash_map::Entry, HashMap};
+use std::collections::{HashMap, hash_map::Entry};
 
 use crate::{仕上がったメッシュ, 知らせの収集器, 読んだプリミティブ};
 

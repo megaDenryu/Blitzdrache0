@@ -56,14 +56,19 @@ impl 木の編集先<'_> {
         let mut 深さmap: BTreeMap<ゲームオブジェクトの識別子, usize> = BTreeMap::new();
         let mut 子listmap: BTreeMap<ゲームオブジェクトの識別子, Vec<ゲームオブジェクトの識別子>> = BTreeMap::new();
         for (添字, ノード) in 持ち込み.ノードlist().iter().enumerate() {
-            let 合わない = 部分木の持ち込みの確認Error::親が並び順の決まりに合わない { ゲームオブジェクト: ノード.識別子() };
+            let 合わない = 部分木の持ち込みの確認Error::親が並び順の決まりに合わない {
+                ゲームオブジェクト: ノード.識別子()
+            };
             let 深さ = match ノード.親() {
                 持ち込むノードの親::足す先の親 if 添字 == 0 => 足す先の親の深さ + 1,
                 持ち込むノードの親::列の中(親) if 添字 > 0 => 深さmap.get(&親).map(|親の深さ| 親の深さ + 1).ok_or(合わない)?,
                 _ => return Err(合わない.into()),
             };
             if 深さmap.insert(ノード.識別子(), 深さ).is_some() {
-                return Err(部分木の持ち込みの確認Error::ゲームオブジェクトの識別子が重なる { ゲームオブジェクト: ノード.識別子() }.into());
+                return Err(部分木の持ち込みの確認Error::ゲームオブジェクトの識別子が重なる {
+                    ゲームオブジェクト: ノード.識別子()
+                }
+                .into());
             }
             if let 持ち込むノードの親::列の中(親) = ノード.親() {
                 子listmap.entry(親).or_default().push(ノード.識別子());

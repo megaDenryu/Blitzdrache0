@@ -21,7 +21,11 @@ impl 取り込んだ中間の形 {
     /// 5つの列から作る。
     pub(crate) fn from列(ノードlist: Vec<ノードの材料>, 形list: Vec<形の材料>, 材質list: Vec<材質の材料>, 画像list: Vec<画像の材料>, 知らせlist: Vec<取り込みの知らせ>) -> Self {
         Self {
-            ノードlist, 形list, 材質list, 画像list, 知らせlist
+            ノードlist,
+            形list,
+            材質list,
+            画像list,
+            知らせlist,
         }
     }
 

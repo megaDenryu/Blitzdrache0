@@ -1,6 +1,6 @@
 //! 書かれた参照: glTF の buffer と画像が持つ URI を、data: の URI・外部の参照・外の場所に分け、中身を取る。
 
-use base64::{engine::general_purpose::STANDARD, Engine};
+use base64::{Engine, engine::general_purpose::STANDARD};
 
 use crate::{参照の種類, 外部の参照, 外部の参照の中身Map, 外部の参照の解決Error};
 
@@ -46,10 +46,7 @@ impl<'a> 書かれた参照<'a> {
     pub(crate) fn try_中身を解決する(&self, 参照元: &str, 中身map: &外部の参照の中身Map) -> Result<Vec<u8>, 外部の参照の解決Error> {
         match self.種類を判定する() {
             参照の種類::データURI => self.try_データを読む(参照元),
-            参照の種類::相対パス => 中身map
-                .中身(self.0)
-                .map(<[u8]>::to_vec)
-                .ok_or_else(|| 外部の参照の解決Error::参照の中身が渡されていない { 参照の表記: self.0.to_owned() }),
+            参照の種類::相対パス => 中身map.中身(self.0).map(<[u8]>::to_vec).ok_or_else(|| 外部の参照の解決Error::参照の中身が渡されていない { 参照の表記: self.0.to_owned() }),
             参照の種類::許可しない参照先 => Err(外部の参照の解決Error::外の場所を指す参照 { 参照の表記: self.0.to_owned() }),
         }
     }

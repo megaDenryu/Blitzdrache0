@@ -18,8 +18,8 @@ mod 取り込んだ面の番号def;
 #[path = "取り込んだメッシュの形/取り込んだ頂点の番号def.rs"]
 mod 取り込んだ頂点の番号def;
 
-pub use 取り込んだメッシュdef::取り込んだメッシュ;
 use 取り込んだメッシュdef::to面の番号;
+pub use 取り込んだメッシュdef::取り込んだメッシュ;
 pub use 取り込んだメッシュの生成error::取り込んだメッシュの生成Error;
 pub use 取り込んだ形の積み重ねの生成error::取り込んだ形の積み重ねの生成Error;
 pub use 取り込んだ面の番号def::取り込んだ面の番号;

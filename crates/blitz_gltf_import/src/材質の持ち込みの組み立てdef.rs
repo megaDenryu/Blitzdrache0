@@ -3,7 +3,7 @@
 use blitz_model_editing_core::材質;
 use blitz_prefab_editing_core::持ち込む材質;
 
-use crate::{取り込みのコマンドの生成Error, 識別子の起点, 材質の材料};
+use crate::{取り込みのコマンドの生成Error, 材質の材料, 識別子の起点};
 
 /// 材質の持ち込みの組み立てとは、取り込む材質の材料の列と識別子の起点を持ち、持ち込む材質の列を作る値のことである。
 pub(crate) struct 材質の持ち込みの組み立て<'a> {

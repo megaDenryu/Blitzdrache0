@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::履歴の項目の大きさ;
 use blitz_model_editing_core::{モデルの材質Command, モデルの画像Command, モデル全体の値Command};
 
-use super::{持ち込む先, 持ち込む材質, 持ち込む画像, 持ち込むノード};
+use super::{持ち込むノード, 持ち込む先, 持ち込む材質, 持ち込む画像};
 use crate::新しい形;
 
 /// 部分木の持ち込みとは、外で作った部分木を足すコマンドの値のことである。持ち込む先・ノードの列・新しい形の列・足す画像の列・足す材質の列の組であり、どの識別子も値として持つ。
@@ -71,7 +71,11 @@ impl 部分木の持ち込み {
                 中身: 画像.中身().clone(),
             })
         });
-        let 材質のコマンド = self.材質list.iter().map(|材質| モデル全体の値Command::材質(モデルの材質Command::材質を足す { 材質: 材質.識別子(), 値: 材質.値().clone() }));
+        let 材質のコマンド = self.材質list.iter().map(|材質| {
+            モデル全体の値Command::材質(モデルの材質Command::材質を足す {
+                材質: 材質.識別子(), 値: 材質.値().clone()
+            })
+        });
         画像のコマンド.chain(材質のコマンド).collect()
     }
 

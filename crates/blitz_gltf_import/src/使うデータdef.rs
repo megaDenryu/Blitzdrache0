@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use gltf::{image::Source, Accessor, Document, Primitive, Semantic};
+use gltf::{Accessor, Document, Primitive, Semantic, image::Source};
 
 use crate::{三角形を作れる形式か, 取り込む基本色の画像, 読んだノード};
 

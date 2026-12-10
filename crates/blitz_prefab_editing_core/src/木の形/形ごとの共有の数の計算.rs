@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use blitz_model_editing_core::形の識別子;
 
-use super::{ゲームオブジェクトの木, 形ごとの共有の数Map, 共有の数};
+use super::{ゲームオブジェクトの木, 共有の数, 形ごとの共有の数Map};
 
 impl ゲームオブジェクトの木 {
     /// 形ごとの、その形を指すゲームオブジェクトの数の表。木を1回だけ走査する。

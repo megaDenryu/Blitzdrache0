@@ -2,11 +2,13 @@
 
 use std::collections::HashMap;
 
-use blitz_model_editing_core::{材質の名前, 材質の係数, 画像の名前, 線形の色};
-use gltf::{image::Source, material::AlphaMode, Image, Material};
+use blitz_model_editing_core::{材質の係数, 材質の名前, 画像の名前, 線形の色};
+use gltf::{Image, Material, image::Source, material::AlphaMode};
 
-use crate::{シーンの取り込みError, 取り込みの知らせ, 知らせの収集器, 材質のreadError, 材質の材料, 材質の材料の番号, 材質の捨てた欄Kind, 画像のバイト列の解決器, 画像の材料, 画像の材料の番号};
-use crate::{書かれた参照, 参照の種類, 取り込む基本色の画像};
+use crate::{
+    シーンの取り込みError, 取り込みの知らせ, 材質のreadError, 材質の捨てた欄Kind, 材質の材料, 材質の材料の番号, 画像のバイト列の解決器, 画像の材料, 画像の材料の番号, 知らせの収集器
+};
+use crate::{参照の種類, 取り込む基本色の画像, 書かれた参照};
 
 /// 材質と画像の収集器とは、使われた glTF の材質と、基本色の画像を、初めて使われた順に集める可変の作業用の値のことである。同じ材質と同じ画像は、1つだけ足す。
 pub(crate) struct 材質と画像の収集器<'a> {

@@ -14,9 +14,7 @@ impl 取り込んだメッシュ {
     /// この取り込んだメッシュを元の形の層に持ち、その上に UV の層と材質の層を積んだ層の積み重ねを作る。
     /// UV の列は、元の形の層が作るメッシュの面の角の順番(面の順 × 面の中の角の順)に並べ、UV が1つでも置かれていれば UV の層を積む。材質の列は面の順番に並べ、材質を割り当てた面が1つでもあれば材質の層を積む。どちらの列も無いことがある。
     /// 材質の識別子が材質Mapにあるかは確認しない(材質Mapを持つプレハブの確認が確認する)。列の長さが面の角の数か面の数と違えば断る。層には名前を付けない。
-    pub fn try_to層の積み重ね(
-        self: &Arc<Self>, uvlist: Option<Vec<面の角のUV>>, 材質list: Option<Vec<面の材質>>
-    ) -> Result<層の積み重ね, 取り込んだ形の積み重ねの生成Error> {
+    pub fn try_to層の積み重ね(self: &Arc<Self>, uvlist: Option<Vec<面の角のUV>>, 材質list: Option<Vec<面の材質>>) -> Result<層の積み重ね, 取り込んだ形の積み重ねの生成Error> {
         let 元の形の層 = 元の形の層::取り込んだメッシュ(Arc::clone(self));
         let mut 操作の層list = Vec::new();
         let メッシュ = 元の形の層.toメッシュ();
@@ -38,7 +36,10 @@ impl 取り込んだメッシュ {
             return Ok(None);
         };
         if uvlist.len() != self.面の角の数() {
-            return Err(取り込んだ形の積み重ねの生成Error::UVの数が面の角の数と違う { uvの数: uvlist.len(), 面の角の数: self.面の角の数() });
+            return Err(取り込んだ形の積み重ねの生成Error::UVの数が面の角の数と違う {
+                uvの数: uvlist.len(),
+                面の角の数: self.面の角の数(),
+            });
         }
         if uvlist.iter().all(|uv| matches!(uv, 面の角のUV::未設定)) {
             return Ok(None);
@@ -55,7 +56,10 @@ impl 取り込んだメッシュ {
             return Ok(None);
         };
         if 材質list.len() != self.面の数() {
-            return Err(取り込んだ形の積み重ねの生成Error::材質の数が面の数と違う { 材質の数: 材質list.len(), 面の数: self.面の数() });
+            return Err(取り込んだ形の積み重ねの生成Error::材質の数が面の数と違う {
+                材質の数: 材質list.len(),
+                面の数: self.面の数(),
+            });
         }
         let 割り当てlist: Vec<材質の割り当て> = メッシュ
             .面list()

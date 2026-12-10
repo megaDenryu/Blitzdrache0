@@ -1,6 +1,6 @@
 //! 画像のバイト列の解決器: 画像の符号化したバイト列を、bufferView・data: の URI・外部の参照のどれかから取る。
 
-use gltf::{image::Source, Image};
+use gltf::{Image, image::Source};
 
 use crate::{外部の参照の中身Map, 外部の参照の解決Error, 書かれた参照, 解決したバッファ};
 

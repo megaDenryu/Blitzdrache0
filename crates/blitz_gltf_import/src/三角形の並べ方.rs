@@ -16,13 +16,7 @@ pub(crate) fn 並べる(形式: Mode, 索引list: &[u32]) -> Option<Vec<[u32; 3]
             }
             Some(索引list.chunks_exact(3).map(|三つ| [三つ[0], 三つ[1], 三つ[2]]).collect())
         }
-        Mode::TriangleStrip => Some(
-            索引list
-                .windows(3)
-                .enumerate()
-                .map(|(順番, 三つ)| if 順番 % 2 == 0 { [三つ[0], 三つ[1], 三つ[2]] } else { [三つ[1], 三つ[0], 三つ[2]] })
-                .collect(),
-        ),
+        Mode::TriangleStrip => Some(索引list.windows(3).enumerate().map(|(順番, 三つ)| if 順番 % 2 == 0 { [三つ[0], 三つ[1], 三つ[2]] } else { [三つ[1], 三つ[0], 三つ[2]] }).collect()),
         Mode::TriangleFan => Some(索引list.windows(2).skip(1).map(|二つ| [索引list[0], 二つ[0], 二つ[1]]).collect()),
         Mode::Points | Mode::Lines | Mode::LineLoop | Mode::LineStrip => Some(Vec::new()),
     }

@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::利用者が付ける名前の生成Error;
 
-use crate::{シーンの木のreadError, メッシュのreadError, 外部の参照の解決Error, 取り込むglTFのparseError, 材質のreadError};
+use crate::{シーンの木のreadError, メッシュのreadError, 取り込むglTFのparseError, 外部の参照の解決Error, 材質のreadError};
 
 /// シーンの取り込みErrorとは、glTF のシーンを中間の形にできなかった理由のことである。F2 は、文をそのまま利用者へ出す。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]

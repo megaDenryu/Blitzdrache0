@@ -1,6 +1,6 @@
 //! ファイル全体の知らせ: シーンの木をたどる前に決まる、ファイル全体についての知らせ(捨てるシーンとノード・読まない光源とアニメーションと拡張・写さないサンプラーと両面の指定)を収集器へ足す。
 
-use gltf::{texture::WrappingMode, Document};
+use gltf::{Document, texture::WrappingMode};
 
 use crate::{ノードの到達範囲, 取り込みの知らせ, 知らせの収集器};
 

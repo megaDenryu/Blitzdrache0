@@ -2,8 +2,8 @@
 
 use blitz_model_editing_core::利用者が付ける名前の生成Error;
 
-use crate::名前の直し::try_規則に合わせて作る;
 use crate::取り込みの知らせ;
+use crate::名前の直し::try_規則に合わせて作る;
 
 // 直した名前の例として、元の名前を先頭から何文字まで残すか。
 const 例の文字数の上限: usize = 40;

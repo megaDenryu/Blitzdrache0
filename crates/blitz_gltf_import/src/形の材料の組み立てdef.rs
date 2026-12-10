@@ -7,7 +7,7 @@ use blitz_model_editing_core::{UVの位置, 面の角のUV};
 use blitz_prefab_editing_core::形の名前;
 use gltf::Material;
 
-use crate::{シーンの取り込みError, メッシュのreadError, 三角形, 仕上がったメッシュ, 知らせの収集器, 材質と画像の収集器, 材質の材料, 材質の材料の番号, 形の材料, 画像の材料};
+use crate::{シーンの取り込みError, メッシュのreadError, 三角形, 仕上がったメッシュ, 形の材料, 材質と画像の収集器, 材質の材料, 材質の材料の番号, 画像の材料, 知らせの収集器};
 
 /// 形の材料の組み立てとは、glTF の材質の列と、材質と画像の収集器を持ち、形の下書きを形の材料にする可変の作業用の値のことである。形を組み立てる順に、材質は初めて使われた順に集まる。
 pub(crate) struct 形の材料の組み立て<'a> {
@@ -28,7 +28,9 @@ impl<'a> 形の材料の組み立て<'a> {
             .iter()
             .map(|成分| 位置::<ローカル>::try_from_xyz配列(*成分))
             .collect::<Result<Vec<_>, _>>()
-            .map_err(|_| メッシュのreadError::位置が有限でない { メッシュ名: 名前.文字列().to_owned() })?;
+            .map_err(|_| メッシュのreadError::位置が有限でない {
+                メッシュ名: 名前.文字列().to_owned()
+            })?;
         let 面list = メッシュ.面list().iter().map(|添字| 三角形::from頂点の添字(*添字)).collect();
         let 角のuvlist = 角のuvlistを作る(メッシュ.角のuvlist());
         let 面の材質list = self.try_面の材質を割り当てる(メッシュ.面の材質list(), 収集器)?;
