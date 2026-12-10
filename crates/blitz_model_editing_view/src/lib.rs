@@ -212,6 +212,10 @@ mod 扱う形の作り方def;
 mod 扱う形を決める材料def;
 #[path = "拾った要素def.rs"]
 mod 拾った要素def;
+#[path = "指す先を替えられるかの控えdef.rs"]
+mod 指す先を替えられるかの控えdef;
+#[path = "指す先を替えられるかの答えdef.rs"]
+mod 指す先を替えられるかの答えdef;
 #[path = "控えの鍵def.rs"]
 mod 控えの鍵def;
 #[path = "操作に必要な選択要素def.rs"]
@@ -324,6 +328,8 @@ mod 重ね描きの頂点の配分;
 mod 鏡像の欄def;
 #[path = "開いているモデルの項目def.rs"]
 mod 開いているモデルの項目def;
+#[path = "開いていない案内def.rs"]
+mod 開いていない案内def;
 #[path = "面の扇の分け方.rs"]
 mod 面の扇の分け方;
 #[path = "面取りの欄def.rs"]
@@ -342,6 +348,8 @@ mod 骨の木の行def;
 mod 骨の部分def;
 #[path = "骨格のファイルの行の材料def.rs"]
 mod 骨格のファイルの行の材料def;
+#[path = "骨格のファイルの行の状態def.rs"]
+mod 骨格のファイルの行の状態def;
 #[path = "骨格のファイルの操作の押下def.rs"]
 mod 骨格のファイルの操作の押下def;
 
