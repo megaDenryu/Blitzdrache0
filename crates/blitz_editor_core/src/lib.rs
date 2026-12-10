@@ -90,6 +90,10 @@ mod 中身のハッシュdef;
 mod 乱数の128ビット値def;
 #[path = "利用者のファイルの控えdef.rs"]
 mod 利用者のファイルの控えdef;
+#[path = "利用者のファイルの控えの持ち主def.rs"]
+mod 利用者のファイルの控えの持ち主def;
+#[path = "利用者のファイルの控えの読み取り.rs"]
+mod 利用者のファイルの控えの読み取り;
 #[path = "後から確定する控えdef.rs"]
 mod 後から確定する控えdef;
 #[path = "使用中のプロジェクトフォルダーdef.rs"]
@@ -148,6 +152,8 @@ mod 型を消したファイルの種類def;
 mod 外の書き換えkind;
 #[path = "外の書き換えの扱いdef.rs"]
 mod 外の書き換えの扱いdef;
+#[path = "外の書き換えの判定.rs"]
+mod 外の書き換えの判定;
 #[path = "塊のバイト列def.rs"]
 mod 塊のバイト列def;
 #[path = "塊の識別子def.rs"]
