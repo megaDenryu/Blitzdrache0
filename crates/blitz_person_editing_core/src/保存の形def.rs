@@ -10,6 +10,8 @@ mod rpgの会話素データdef;
 mod つながりの相手素データdef;
 #[path = "保存の形def/つながり素データdef.rs"]
 mod つながり素データdef;
+#[path = "保存の形def/動機素データdef.rs"]
+mod 動機素データdef;
 #[path = "保存の形def/プロフィール素データdef.rs"]
 mod プロフィール素データdef;
 #[path = "保存の形def/人物定義のread_error.rs"]
@@ -34,6 +36,8 @@ mod 章の範囲素データdef;
 mod 組つきで書く区切りdef;
 #[path = "保存の形def/見出し素データdef.rs"]
 mod 見出し素データdef;
+#[path = "保存の形def/変える手素データdef.rs"]
+mod 変える手素データdef;
 #[path = "保存の形def/読んだ人物定義def.rs"]
 mod 読んだ人物定義def;
 
@@ -42,6 +46,8 @@ use rpgの会話素データdef::RPGの会話素データ;
 use つながりの相手素データdef::つながりの相手素データ;
 use つながり素データdef::つながり素データ;
 use プロフィール素データdef::プロフィール素データ;
+use 動機素データdef::動機素データ;
+use 変える手素データdef::変える手素データ;
 use 人物定義の書く形def::人物定義の書く形;
 use 人物定義素データdef::人物定義素データ;
 use 区切りの素データdef::区切りの素データ;
