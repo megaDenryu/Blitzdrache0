@@ -88,14 +88,6 @@ mod リリースバージョンの番号def;
 mod 中身のハッシュdef;
 #[path = "乱数の128ビット値def.rs"]
 mod 乱数の128ビット値def;
-#[path = "利用者のファイルの控えdef.rs"]
-mod 利用者のファイルの控えdef;
-#[path = "利用者のファイルの控えの持ち主def.rs"]
-mod 利用者のファイルの控えの持ち主def;
-#[path = "利用者のファイルの控えの読み取り.rs"]
-mod 利用者のファイルの控えの読み取り;
-#[path = "後から確定する控えdef.rs"]
-mod 後から確定する控えdef;
 #[path = "使用中のプロジェクトフォルダーdef.rs"]
 mod 使用中のプロジェクトフォルダーdef;
 #[path = "使用中のプロジェクトフォルダーの生成error.rs"]
@@ -142,18 +134,18 @@ mod 再生中の欄の識別子def;
 mod 再生中の物def;
 #[path = "再生中の物の名前def.rs"]
 mod 再生中の物の名前def;
+#[path = "利用者のファイルの控えdef.rs"]
+mod 利用者のファイルの控えdef;
+#[path = "利用者のファイルの控えの持ち主def.rs"]
+mod 利用者のファイルの控えの持ち主def;
+#[path = "利用者のファイルの控えの読み取り.rs"]
+mod 利用者のファイルの控えの読み取り;
 #[path = "半径に対する距離の比def.rs"]
 mod 半径に対する距離の比def;
 #[path = "型を消したファイルdef.rs"]
 mod 型を消したファイルdef;
 #[path = "型を消したファイルの種類def.rs"]
 mod 型を消したファイルの種類def;
-#[path = "外の書き換えkind.rs"]
-mod 外の書き換えkind;
-#[path = "外の書き換えの扱いdef.rs"]
-mod 外の書き換えの扱いdef;
-#[path = "外の書き換えの判定.rs"]
-mod 外の書き換えの判定;
 #[path = "塊のバイト列def.rs"]
 mod 塊のバイト列def;
 #[path = "塊の識別子def.rs"]
@@ -164,6 +156,12 @@ mod 塊の識別子の発行元def;
 mod 塊の識別子の発行元の生成error;
 #[path = "壊れていたファイルの退避error.rs"]
 mod 壊れていたファイルの退避error;
+#[path = "外の書き換えkind.rs"]
+mod 外の書き換えkind;
+#[path = "外の書き換えの判定.rs"]
+mod 外の書き換えの判定;
+#[path = "外の書き換えの扱いdef.rs"]
+mod 外の書き換えの扱いdef;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
 #[path = "容れ物のread_error.rs"]
@@ -198,6 +196,8 @@ mod 座標軸def;
 mod 影響半径def;
 #[path = "影響半径の生成error.rs"]
 mod 影響半径の生成error;
+#[path = "後から確定する控えdef.rs"]
+mod 後から確定する控えdef;
 #[path = "戻した結果def.rs"]
 mod 戻した結果def;
 #[path = "指摘の内容def.rs"]
@@ -371,13 +371,13 @@ pub use 再生中の物def::再生中の物;
 pub use 再生中の物の名前def::再生中の物の名前;
 pub use 半径に対する距離の比def::半径に対する距離の比;
 pub use 型を消したファイルdef::型を消したファイル;
-pub use 外の書き換えkind::外の書き換えKind;
-pub use 外の書き換えの扱いdef::外の書き換えの扱い;
 pub use 塊のバイト列def::塊のバイト列;
 pub use 塊の識別子def::塊の識別子;
 pub use 塊の識別子の発行元def::塊の識別子の発行元;
 pub use 塊の識別子の発行元の生成error::塊の識別子の発行元の生成Error;
 pub use 壊れていたファイルの退避error::壊れていたファイルの退避Error;
+pub use 外の書き換えkind::外の書き換えKind;
+pub use 外の書き換えの扱いdef::外の書き換えの扱い;
 pub use 容れ物のread_error::容れ物のreadError;
 pub use 容れ物の固定の識別値def::容れ物の固定の識別値;
 pub use 容れ物の書き込み済み情報def::容れ物の書き込み済み情報;

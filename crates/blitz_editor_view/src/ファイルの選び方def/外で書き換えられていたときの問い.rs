@@ -42,7 +42,12 @@ impl ファイルの選び方 {
 
     // OS 標準のメッセージの画面を、はい・いいえ・キャンセルの3つのボタンで出す。ボタンの文言は OS が決める。どのボタンが何を意味するかは説明の文が言う。
     fn はいといいえとキャンセルで聞く(説明: String) -> MessageDialogResult {
-        MessageDialog::new().set_level(MessageLevel::Warning).set_title("保存しなかった").set_description(説明).set_buttons(MessageButtons::YesNoCancel).show()
+        MessageDialog::new()
+            .set_level(MessageLevel::Warning)
+            .set_title("保存しなかった")
+            .set_description(説明)
+            .set_buttons(MessageButtons::YesNoCancel)
+            .show()
     }
 
     // 何が起きたかの文、まだ書いていないこと、1つ目の画面の3つのボタンの意味、画面を閉じたときの扱いを並べた説明。

@@ -22,10 +22,7 @@ impl M不変Data for 中身のハッシュ {}
 impl 中身のハッシュ {
     // バイト列の列を先頭から順に足したハッシュ。
     pub(crate) fn fromバイト列iter<'a>(バイト列iter: impl IntoIterator<Item = &'a [u8]>) -> Self {
-        Self {
-            ハッシュ計算機: DefaultHasher::new(),
-        }
-        .withバイト列iterを足した(バイト列iter)
+        Self { ハッシュ計算機: DefaultHasher::new() }.withバイト列iterを足した(バイト列iter)
     }
 
     // 開いたファイルの今の位置から終わりまでを少しずつ読んで足したハッシュと、読んだバイト数。

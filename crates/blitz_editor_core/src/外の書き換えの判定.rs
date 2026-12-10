@@ -11,10 +11,10 @@ use std::io::ErrorKind;
 
 use blitz_file::{ファイルの大きさと最終更新時刻, 絶対ファイルパス};
 
-use crate::利用者のファイルの控えの読み取り::try_read利用者のファイルの控え;
 use crate::中身のハッシュdef::中身のハッシュ;
-use crate::外の書き換えKind;
 use crate::利用者のファイルの控えdef::利用者のファイルの控え;
+use crate::利用者のファイルの控えの読み取り::try_read利用者のファイルの控え;
+use crate::外の書き換えKind;
 
 // 保存先の今のファイルを控えと比べた結果。
 pub(crate) enum 控えと比べた結果 {

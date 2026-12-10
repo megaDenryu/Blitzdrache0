@@ -6,8 +6,8 @@
 use std::sync::{Condvar, Mutex, MutexGuard, PoisonError};
 
 use super::明示の保存の仕事def::明示の保存の仕事;
-use super::書き換えを添えた明示の保存def::書き換えを添えた明示の保存;
 use super::書き手との受け渡しdef::{書き手との受け渡し, 書き手の終了指示};
+use super::書き換えを添えた明示の保存def::書き換えを添えた明示の保存;
 use super::書き終えた明示の保存def::書き終えた明示の保存;
 use super::自動保存の仕事def::自動保存の仕事;
 use crate::{プロジェクトフォルダーの下の保存先, 自動保存Error, 自動保存ErrorList};
