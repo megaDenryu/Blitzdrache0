@@ -3,7 +3,7 @@
 use crate::エディターでの使用状況def::エディターでの使用状況;
 use crate::エディターでの使用状況の判定error::エディターでの使用状況の判定Error;
 use crate::使用中のプロジェクトフォルダーの生成error::使用中のプロジェクトフォルダーの生成Error;
-use crate::{プロジェクトフォルダー, ファイル名, 自動保存の使い方};
+use crate::{ファイル名, プロジェクトフォルダー, 自動保存の使い方};
 use std::fs::{File, OpenOptions, TryLockError};
 use std::io::ErrorKind;
 use std::time::{Duration, Instant};

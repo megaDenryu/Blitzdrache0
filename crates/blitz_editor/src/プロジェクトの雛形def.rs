@@ -2,20 +2,20 @@
 //! アセットを大きさにかかわらず Git LFS で管理する決まりを、利用者のプロジェクトで最初のアセットより前に効かせるためである。
 //! 参照: `_doc/設計/エクスプローラーの実ファイルの木の実装の設計.md`「判断3」「判断6」。
 
-#[path = "プロジェクトの雛形def/新しいプロジェクトのwrite_error.rs"]
-mod 新しいプロジェクトのwrite_error;
-#[path = "プロジェクトの雛形def/雛形のパスの宣言.rs"]
-mod 雛形のパスの宣言;
-#[path = "プロジェクトの雛形def/雛形のwrite_error.rs"]
-mod 雛形のwrite_error;
 #[path = "プロジェクトの雛形def/gitattributesの内容を作る.rs"]
 mod gitattributesの内容を作る;
 #[path = "プロジェクトの雛形def/gitignoreの内容を作る.rs"]
 mod gitignoreの内容を作る;
+#[path = "プロジェクトの雛形def/新しいプロジェクトのwrite_error.rs"]
+mod 新しいプロジェクトのwrite_error;
+#[path = "プロジェクトの雛形def/雛形のwrite_error.rs"]
+mod 雛形のwrite_error;
+#[path = "プロジェクトの雛形def/雛形のパスの宣言.rs"]
+mod 雛形のパスの宣言;
 
+use crate::プロジェクトの目印def::プロジェクトの目印;
 use blitz_design::M不変Data;
 use blitz_editor_core::{絶対ディレクトリパス, 絶対ファイルパス};
-use crate::プロジェクトの目印def::プロジェクトの目印;
 pub(crate) use 新しいプロジェクトのwrite_error::新しいプロジェクトのwriteError;
 use 雛形のwrite_error::雛形のwriteError;
 use 雛形のパスの宣言::雛形のパス;

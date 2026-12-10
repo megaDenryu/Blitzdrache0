@@ -6,8 +6,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_file::相対ファイルパス;
 
-use crate::プロジェクトフォルダーの中のフォルダーの位置def::表記にドットで始まる成分があるか;
 use crate::ファイルの拡張子;
+use crate::プロジェクトフォルダーの中のフォルダーの位置def::表記にドットで始まる成分があるか;
 
 /// プロジェクトフォルダーの中のファイルの位置とは、プロジェクトフォルダーの下のファイル1つの、プロジェクトフォルダーからの相対のパスのことである。ファイルの拡張子を問わない。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]

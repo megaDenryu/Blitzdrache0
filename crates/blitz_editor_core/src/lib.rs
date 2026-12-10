@@ -58,6 +58,10 @@ mod ファイルを閉じたかresult;
 mod ファイルを開く係def;
 #[path = "ファイル格納先def.rs"]
 mod ファイル格納先def;
+#[path = "プロジェクトの中身def.rs"]
+mod プロジェクトの中身def;
+#[path = "プロジェクトの中身のファイルdef.rs"]
+mod プロジェクトの中身のファイルdef;
 #[path = "プロジェクトの名前def.rs"]
 mod プロジェクトの名前def;
 #[path = "プロジェクトの見分けdef.rs"]
@@ -78,10 +82,6 @@ mod プロジェクトフォルダーの中のフォルダーの位置def;
 mod プロジェクトフォルダーの実体def;
 #[path = "プロジェクトフォルダーをたどった結果def.rs"]
 mod プロジェクトフォルダーをたどった結果def;
-#[path = "プロジェクトの中身def.rs"]
-mod プロジェクトの中身def;
-#[path = "プロジェクトの中身のファイルdef.rs"]
-mod プロジェクトの中身のファイルdef;
 #[path = "リリースバージョンの番号def.rs"]
 mod リリースバージョンの番号def;
 #[path = "乱数の128ビット値def.rs"]
@@ -178,8 +178,6 @@ mod 履歴の項目def;
 mod 履歴の項目の大きさdef;
 #[path = "座標軸def.rs"]
 mod 座標軸def;
-#[path = "素材kind.rs"]
-mod 素材kind;
 #[path = "影響半径def.rs"]
 mod 影響半径def;
 #[path = "影響半径の生成error.rs"]
@@ -238,6 +236,8 @@ mod 種類の拡張子とプロジェクトフォルダーdef;
 mod 種類の登録簿とプロジェクトフォルダーdef;
 #[path = "種類付き開いているファイルdef.rs"]
 mod 種類付き開いているファイルdef;
+#[path = "素材kind.rs"]
+mod 素材kind;
 #[path = "組んだ保存の内容def.rs"]
 mod 組んだ保存の内容def;
 #[path = "編集できるファイルdef.rs"]
@@ -260,8 +260,6 @@ mod 自動保存のファイルdef;
 mod 自動保存のファイルと失敗の通知状態def;
 #[path = "自動保存の使い方def.rs"]
 mod 自動保存の使い方def;
-#[path = "自動保存の有無def.rs"]
-mod 自動保存の有無def;
 #[path = "自動保存の候補def.rs"]
 mod 自動保存の候補def;
 #[path = "自動保存の候補list.rs"]
@@ -270,16 +268,18 @@ mod 自動保存の候補list;
 mod 自動保存の失敗の通知状態def;
 #[path = "自動保存の復旧def.rs"]
 mod 自動保存の復旧def;
+#[path = "自動保存の有無def.rs"]
+mod 自動保存の有無def;
 #[path = "自動保存の組み方def.rs"]
 mod 自動保存の組み方def;
 #[path = "読み書きする保存の形のバージョンdef.rs"]
 mod 読み書きする保存の形のバージョンdef;
+#[path = "読めずに飛ばした項目の内訳def.rs"]
+mod 読めずに飛ばした項目の内訳def;
 #[path = "読めなかった理由kind.rs"]
 mod 読めなかった理由kind;
 #[path = "読めなかった理由の判定def.rs"]
 mod 読めなかった理由の判定def;
-#[path = "読めずに飛ばした項目の内訳def.rs"]
-mod 読めずに飛ばした項目の内訳def;
 #[path = "識別子の付いた塊def.rs"]
 mod 識別子の付いた塊def;
 #[path = "適用したコマンドlist.rs"]
@@ -320,6 +320,8 @@ pub use ファイルの種類の名前def::ファイルの種類の名前;
 pub use ファイルの種類の登録簿def::{ファイルの種類の登録Error, ファイルの種類の登録簿, ファイルの種類の登録簿のビルダー};
 pub use ファイルの追加error::ファイルの追加Error;
 pub use ファイルを閉じたかresult::ファイルを閉じたかResult;
+pub use プロジェクトの中身def::プロジェクトの中身;
+pub use プロジェクトの中身のファイルdef::プロジェクトの中身のファイル;
 pub use プロジェクトの名前def::{プロジェクトの名前, プロジェクトの名前の生成Error};
 pub use プロジェクトの見分けdef::プロジェクトの見分け;
 pub use プロジェクトの識別子def::{プロジェクトの識別子, プロジェクトの識別子の生成Error};
@@ -329,8 +331,6 @@ pub use プロジェクトフォルダーの下の保存先def::プロジェク�
 pub use プロジェクトフォルダーの中のファイルの位置def::プロジェクトフォルダーの中のファイルの位置;
 pub use プロジェクトフォルダーの中のフォルダーの位置def::プロジェクトフォルダーの中のフォルダーの位置;
 pub use プロジェクトフォルダーの実体def::try_同じプロジェクトフォルダーか;
-pub use プロジェクトの中身def::プロジェクトの中身;
-pub use プロジェクトの中身のファイルdef::プロジェクトの中身のファイル;
 pub use リリースバージョンの番号def::リリースバージョンの番号;
 pub use 乱数の128ビット値def::乱数の128ビット値;
 pub use 使用中のプロジェクトフォルダーdef::使用中のプロジェクトフォルダー;
@@ -369,7 +369,6 @@ pub use 履歴の大きさの上限def::履歴の大きさの上限;
 pub use 履歴の通し番号def::履歴の通し番号;
 pub use 履歴の項目の大きさdef::履歴の項目の大きさ;
 pub use 座標軸def::座標軸;
-pub use 素材kind::素材Kind;
 pub use 影響半径def::影響半径;
 pub use 影響半径の生成error::影響半径の生成Error;
 pub use 戻した結果def::戻した結果;
@@ -396,6 +395,7 @@ pub use 減衰の形def::減衰の形;
 pub use 確かめた新しい保存先def::確かめた新しい保存先;
 pub use 種類の拡張子とプロジェクトフォルダーdef::種類の拡張子とプロジェクトフォルダー;
 pub use 種類の登録簿とプロジェクトフォルダーdef::種類の登録簿とプロジェクトフォルダー;
+pub use 素材kind::素材Kind;
 pub use 編集できるファイルdef::編集できるファイル;
 pub use 編集ファイルの更新番号def::編集ファイルの更新番号;
 pub use 編集ファイルを開くerror::編集ファイルを開くError;
@@ -403,9 +403,9 @@ pub use 自動で書き戻すファイルdef::自動で書き戻すファイル;
 pub use 自動保存error::自動保存Error;
 pub use 自動保存error_list::自動保存ErrorList;
 pub use 自動保存の使い方def::自動保存の使い方;
-pub use 自動保存の有無def::自動保存の有無;
 pub use 自動保存の候補list::自動保存の候補List;
 pub use 自動保存の復旧def::自動保存の復旧;
+pub use 自動保存の有無def::自動保存の有無;
 pub use 自動保存の組み方def::自動保存の組み方;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
 pub use 読めなかった理由kind::読めなかった理由Kind;
@@ -423,4 +423,4 @@ pub use 開いている編集ファイルの識別子の発行元def::開いて�
 pub use 開発バージョンの番号def::開発バージョンの番号;
 
 /// パスの基盤の型と宣言のマクロ。保存先が絶対ファイルパスを持つため、層3より上の層(道具のコアと画面とエディターの実行ファイル)はこの再公開からパスの基盤を使う。
-pub use blitz_file::{ディレクトリ名, ファイル名, パスの木, ルートの生成Error, 名前の生成Error, 拡張子, 相対ディレクトリパス, 絶対ディレクトリパス, 絶対ファイルパス};
+pub use blitz_file::{ディレクトリ名, パスの木, ファイル名, ルートの生成Error, 名前の生成Error, 拡張子, 相対ディレクトリパス, 絶対ディレクトリパス, 絶対ファイルパス};

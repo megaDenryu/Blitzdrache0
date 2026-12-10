@@ -47,24 +47,18 @@ mod webの要求def;
 mod webの返事def;
 #[path = "webの道具から見る開いているファイルdef.rs"]
 mod webの道具から見る開いているファイルdef;
-#[path = "コマンドの送信の要求def.rs"]
-mod コマンドの送信の要求def;
-#[path = "プロジェクトフォルダーからの相対パスの表記def.rs"]
-mod プロジェクトフォルダーからの相対パスの表記def;
 #[path = "エクスプローラーのファイルの項目def.rs"]
 mod エクスプローラーのファイルの項目def;
-#[path = "ファイルの項目の種類def.rs"]
-mod ファイルの項目の種類def;
+#[path = "コマンドの送信の要求def.rs"]
+mod コマンドの送信の要求def;
 #[path = "ファイルの種類の名前の表記def.rs"]
 mod ファイルの種類の名前の表記def;
+#[path = "ファイルの項目の種類def.rs"]
+mod ファイルの項目の種類def;
 #[path = "プロジェクトの中身の返事def.rs"]
 mod プロジェクトの中身の返事def;
-#[path = "素材の種類の表記def.rs"]
-mod 素材の種類の表記def;
-#[path = "自動保存の有無の表記def.rs"]
-mod 自動保存の有無の表記def;
-#[path = "道具と拡張子def.rs"]
-mod 道具と拡張子def;
+#[path = "プロジェクトフォルダーからの相対パスの表記def.rs"]
+mod プロジェクトフォルダーからの相対パスの表記def;
 #[path = "借りた編集ファイルdef.rs"]
 mod 借りた編集ファイルdef;
 #[path = "取り消しとやり直しの返事def.rs"]
@@ -85,12 +79,16 @@ mod 接続先のプロジェクトdef;
 mod 書き換えのために借りた編集ファイルdef;
 #[path = "未保存の編集ファイルの保存の結果def.rs"]
 mod 未保存の編集ファイルの保存の結果def;
+#[path = "素材の種類の表記def.rs"]
+mod 素材の種類の表記def;
 #[path = "編集ファイルの一覧の返事def.rs"]
 mod 編集ファイルの一覧の返事def;
 #[path = "編集ファイルの取得の返事def.rs"]
 mod 編集ファイルの取得の返事def;
 #[path = "編集ファイルの更新番号の値def.rs"]
 mod 編集ファイルの更新番号の値def;
+#[path = "自動保存の有無の表記def.rs"]
+mod 自動保存の有無の表記def;
 #[path = "要求の処理error.rs"]
 mod 要求の処理error;
 #[path = "要求の受け手def.rs"]
@@ -101,6 +99,8 @@ mod 要求を受けた結果def;
 mod 起動の印def;
 #[path = "道具と保存先の指定def.rs"]
 mod 道具と保存先の指定def;
+#[path = "道具と拡張子def.rs"]
+mod 道具と拡張子def;
 #[path = "道具と開いているファイルの管理def.rs"]
 mod 道具と開いているファイルの管理def;
 #[path = "道具の種類の名前def.rs"]
@@ -119,15 +119,12 @@ pub use typescriptの本文def::TypeScriptの本文;
 pub use webの要求def::Webの要求;
 pub use webの返事def::Webの返事;
 pub(crate) use webの道具から見る開いているファイルdef::Webの道具から見る開いているファイル;
-pub use コマンドの送信の要求def::コマンドの送信の要求;
-pub use プロジェクトフォルダーからの相対パスの表記def::プロジェクトフォルダーからの相対パスの表記;
 pub use エクスプローラーのファイルの項目def::エクスプローラーのファイルの項目;
-pub use ファイルの項目の種類def::ファイルの項目の種類;
+pub use コマンドの送信の要求def::コマンドの送信の要求;
 pub use ファイルの種類の名前の表記def::ファイルの種類の名前の表記;
+pub use ファイルの項目の種類def::ファイルの項目の種類;
 pub use プロジェクトの中身の返事def::プロジェクトの中身の返事;
-pub use 素材の種類の表記def::素材の種類の表記;
-pub use 自動保存の有無の表記def::自動保存の有無の表記;
-pub use 道具と拡張子def::道具と拡張子;
+pub use プロジェクトフォルダーからの相対パスの表記def::プロジェクトフォルダーからの相対パスの表記;
 pub use 取り消しとやり直しの返事def::取り消しとやり直しの返事;
 pub use 基準def::基準;
 pub use 基準と保存の状態def::基準と保存の状態;
@@ -135,10 +132,13 @@ pub use 変更の通知def::{変更の通知, 編集ファイルの変更の通�
 pub use 拡張子の表記def::拡張子の表記;
 pub use 接続先のプロジェクトdef::接続先のプロジェクト;
 pub use 未保存の編集ファイルの保存の結果def::未保存の編集ファイルの保存の結果;
+pub use 素材の種類の表記def::素材の種類の表記;
 pub use 編集ファイルの一覧の返事def::{編集ファイルの一覧の返事, 編集ファイルの一覧の項目};
 pub use 編集ファイルの取得の返事def::編集ファイルの取得の返事;
 pub use 編集ファイルの更新番号の値def::編集ファイルの更新番号の値;
+pub use 自動保存の有無の表記def::自動保存の有無の表記;
 pub use 要求の処理error::要求の処理Error;
+pub use 道具と拡張子def::道具と拡張子;
 #[path = "要求の処理error_kind.rs"]
 mod 要求の処理error_kind;
 pub use 要求の処理error_kind::要求の処理ErrorKind;

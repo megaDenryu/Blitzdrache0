@@ -18,8 +18,7 @@ impl 読めずに飛ばした項目の内訳 {
     #[must_use]
     pub(crate) fn with自動保存の候補になり得た数(self, 数: usize) -> Self {
         Self {
-            自動保存の候補になり得た数: 数,
-            ..self
+            自動保存の候補になり得た数: 数, ..self
         }
     }
 

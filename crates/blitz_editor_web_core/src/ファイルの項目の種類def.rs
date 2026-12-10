@@ -3,7 +3,7 @@
 //! 種類を決める判断は、道具の登録を知る Web の契約が持つ。ブラウザは判断を持たず、返った種類を映す。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{プロジェクトフォルダーの中のファイルの位置, 素材Kind, 種類の登録簿とプロジェクトフォルダー};
+use blitz_editor_core::{プロジェクトフォルダーの中のファイルの位置, 種類の登録簿とプロジェクトフォルダー, 素材Kind};
 use serde::{Deserialize, Serialize};
 
 use crate::道具の通信の変換の登録簿def::登録した道具List;
@@ -41,7 +41,7 @@ impl ファイルの項目の種類 {
     pub(crate) fn calc位置の種類(位置: &プロジェクトフォルダーの中のファイルの位置, 道具list: &登録した道具List, 登録簿: &種類の登録簿とプロジェクトフォルダー) -> Self {
         if let Some(道具) = 道具list.iter道具().find(|道具| 位置.拡張子で終わるか(道具.拡張子())) {
             return Self::道具で開ける {
-                道具の種類: 道具.道具の種類の名前().clone(),
+                道具の種類: 道具.道具の種類の名前().clone()
             };
         }
         let 型付きの種類の名前 = 登録簿.iter登録した拡張子().find(|拡張子| 位置.拡張子で終わるか(拡張子)).and_then(|拡張子| 登録簿.find拡張子の種類の名前(拡張子));
