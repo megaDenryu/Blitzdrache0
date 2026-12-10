@@ -21,6 +21,8 @@ mod コード健康診断の段def;
 mod コード健康診断の経過def;
 #[path = "verify/ビルドのキャッシュの整理.rs"]
 mod ビルドのキャッシュの整理;
+#[path = "verify/裏の子プロセスdef.rs"]
+mod 裏の子プロセスdef;
 
 use std::process::ExitCode;
 

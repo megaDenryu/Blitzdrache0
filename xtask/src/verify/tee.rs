@@ -9,6 +9,9 @@
 #[path = "tee/端末への複製.rs"]
 mod 端末への複製;
 
+#[path = "tee/溜めた出力.rs"]
+mod 溜めた出力;
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 #[path = "tee/端末の失敗tests.rs"]

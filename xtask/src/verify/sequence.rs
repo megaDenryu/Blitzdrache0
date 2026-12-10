@@ -21,6 +21,10 @@ use super::コード健康診断の実行error::コード健康診断の実行Er
 use super::コード健康診断の指定def::{コード健康診断の指定, 失敗後の進め方};
 use super::コード健康診断の段def::コード健康診断の段;
 use super::コード健康診断の経過def::{コード健康診断の経過, 段の経過};
+use 裏の段::裏で走る段;
+
+#[path = "sequence/裏の段.rs"]
+mod 裏の段;
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
@@ -88,8 +92,10 @@ impl コード健康診断の実行係 {
 
     fn try_全段を走らせる(&self) -> Result<ExitCode, コード健康診断の実行Error> {
         let mut 経過 = コード健康診断の経過::new();
-        for 段 in self.指定.段の列() {
-            let この段の経過 = self.try_段を走らせるか飛ばす(段, &経過)?;
+        let 列 = self.指定.段の列();
+        let mut 裏 = self.try_裏で走らせる段を起動する(&列)?;
+        for 段 in 列 {
+            let この段の経過 = self.try_段を走らせるか飛ばす(段, &経過, &mut 裏)?;
             経過.記録する(段, この段の経過);
             if この段の経過 == 段の経過::落ちた && self.指定.失敗後の進め方() == 失敗後の進め方::最初の失敗で止める {
                 return Ok(ExitCode::FAILURE);
@@ -98,16 +104,18 @@ impl コード健康診断の実行係 {
         self.try_要約を告げる(&経過)
     }
 
-    fn try_段を走らせるか飛ばす(&self, 段: コード健康診断の段, 経過: &コード健康診断の経過) -> Result<段の経過, コード健康診断の実行Error> {
+    fn try_段を走らせるか飛ばす(&self, 段: コード健康診断の段, 経過: &コード健康診断の経過, 裏: &mut Option<裏で走る段>) -> Result<段の経過, コード健康診断の実行Error> {
         let この段の経過 = match 経過.通らなかった前提の段(段) {
             Some(落ちていた段) => 段の経過::飛ばした { 落ちていた段 },
             None => {
-                let mut 命令 = 段.try_命令を作る(self.指定.変えたファイルの参照())?;
-                if self.try_段を走らせる(&段.実行の表示(), &mut 命令)? {
-                    段の経過::通った
-                } else {
-                    段の経過::落ちた
-                }
+                let 成否 = match self.try_裏で走った段なら流す(段, 裏)? {
+                    Some(成否) => 成否,
+                    None => {
+                        let mut 命令 = 段.try_命令を作る(self.指定.変えたファイルの参照())?;
+                        self.try_段を走らせる(&段.実行の表示(), &mut 命令)?
+                    }
+                };
+                if 成否 { 段の経過::通った } else { 段の経過::落ちた }
             }
         };
         if let Some(行) = この段の経過.告げる行(段, self.指定.失敗後の進め方()) {
