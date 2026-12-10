@@ -75,7 +75,7 @@ mod 骨を拾って選ぶ;
 
 pub(super) use ギズモの線を置くときに借りるものdef::ギズモの線を置くときに借りるもの;
 pub(super) use ドラッグで仮に当てた値def::ドラッグで仮に当てた値;
-pub(super) use パネルの値の変更の依頼def::パネルの値の変更の依頼;
+pub(super) use パネルの値の変更の依頼def::{パネルの値の変更の依頼, パネルの値の変更の適用先};
 pub(super) use 登録した道具list::登録した道具List;
 pub(super) use 登録する道具::チャンク編集の道具を登録する;
 pub(super) use 視点を整えた後に借りるものdef::視点を整えた後に借りるもの;
