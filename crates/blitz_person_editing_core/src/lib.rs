@@ -87,6 +87,8 @@ mod 場所の名前def;
 mod 場面の条件def;
 #[path = "場面の条件の誤りdef.rs"]
 mod 場面の条件の誤りdef;
+#[path = "場面の表示の材料def.rs"]
+mod 場面の表示の材料def;
 #[path = "場面の警告def.rs"]
 mod 場面の警告def;
 #[path = "声のフォルダーdef.rs"]
@@ -171,10 +173,11 @@ pub use 保存の形def::{人物定義のreadError, 定義した区切り, 知�
 pub use 動機def::動機;
 pub use 動機の生成error::動機の生成Error;
 pub use 参照先の読み手def::{人物の一覧, 参照先の読み手, 一覧に載せた人物, 進行の定義の読み込みの状態, 配置への載り方Kind, 読んだ参照先, 読んだ進行の定義, 読んだ配置};
-pub use 台詞の声の有無def::{台詞の声の有無, 場面の声の有無, 声の有無Kind};
+pub use 台詞の声の有無def::{台詞の声の有無, 場面の声の有無, 声つきの会話の行, 声の有無Kind};
 pub use 場所の名前def::場所の名前;
 pub use 場面の条件def::場面の条件;
 pub use 場面の条件の誤りdef::場面の条件の誤り;
+pub use 場面の表示の材料def::場面の表示の材料;
 pub use 場面の警告def::場面の警告;
 pub use 声のフォルダーdef::声のフォルダー;
 pub use 声のフォルダーのread_error::声のフォルダーのreadError;

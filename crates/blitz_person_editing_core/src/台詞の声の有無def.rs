@@ -4,6 +4,8 @@
 
 #[path = "台詞の声の有無def/場面の声の有無def.rs"]
 mod 場面の声の有無def;
+#[path = "台詞の声の有無def/声つきの会話の行def.rs"]
+mod 声つきの会話の行def;
 #[path = "台詞の声の有無def/声の有無kind.rs"]
 mod 声の有無kind;
 
@@ -12,6 +14,7 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::{人物定義, 声のフォルダーの目録};
 
 pub use 場面の声の有無def::場面の声の有無;
+pub use 声つきの会話の行def::声つきの会話の行;
 pub use 声の有無kind::声の有無Kind;
 
 /// 台詞の声の有無とは、人物定義の会話の場面ごとに、1回目と2回目の会話の行ごとの声の有無を並べた値のことである。場面は人物定義の場面と同じ数で同じ順に並び、条件に誤りのある場面も含む。
