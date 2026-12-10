@@ -3139,7 +3139,6 @@ crates/blitz_editor_dev/src/再生の台本def/台本の操作def.rs,0fcac4cfd22
 crates/blitz_editor_dev/src/再生の台本def/台本の操作の変換error.rs,d75766d3e49761c50fcd50dbdfdad42f37423260,2026-12-11
 crates/blitz_editor_dev/src/再生の台本def/台本の経過時間def.rs,31635152ef477a57b3897c4706e02d9e9ad99427,2026-12-10
 crates/blitz_editor_dev/src/再生の台本def/台本の絵のwrite_error.rs,47428724084e7bc6cd5d08a5f384b34c163758e7,2026-12-11
-crates/blitz_editor_dev/src/再生の台本def/台本の絵の書き出しdef.rs,db1237ffed42c050770d8a6a7b1a4aae2d2e560f,2026-12-11
 crates/blitz_editor_dev/src/再生の台本def/台本の行def.rs,9ff8e36040417ca508da8af2ccd305885ca91648,2026-12-10
 crates/blitz_editor_dev/src/再生の台本def/描画の前に行うことdef.rs,5118c2548950191ef431b376b8a238b765904efd,2026-12-11
 crates/blitz_editor_dev/src/再生の台本def/描画の前の照合材料def.rs,5faedfd2129a400f9ab924185e8ffb9f5589e7c5,2026-12-11
