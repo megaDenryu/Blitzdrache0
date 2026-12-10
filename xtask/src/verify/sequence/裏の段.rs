@@ -4,6 +4,7 @@
 use super::super::コード健康診断の実行error::コード健康診断の実行Error;
 use super::super::コード健康診断の指定def::失敗後の進め方;
 use super::super::コード健康診断の段def::コード健康診断の段;
+use super::super::工程の時間def::工程の時間;
 use super::super::裏の子プロセスdef::裏の子プロセス;
 use super::コード健康診断の実行係;
 
@@ -25,8 +26,8 @@ impl コード健康診断の実行係 {
         Ok(Some(裏で走る段 { 段, 子 }))
     }
 
-    /// 番が来た段が裏で走っていれば、`Some(成否)` を返す。実行の行は表で走らせた段と同じに出す。
-    pub(super) fn try_裏で走った段なら流す(&self, 段: コード健康診断の段, 裏: &mut Option<裏で走る段>) -> Result<Option<bool>, コード健康診断の実行Error> {
+    /// 番が来た段が裏で走っていれば、`Some((成否, 子が走っていた時間))` を返す。実行の行は表で走らせた段と同じに出す。
+    pub(super) fn try_裏で走った段なら流す(&self, 段: コード健康診断の段, 裏: &mut Option<裏で走る段>) -> Result<Option<(bool, 工程の時間)>, コード健康診断の実行Error> {
         if !裏.as_ref().is_some_and(|走っている| 走っている.段 == 段) {
             return Ok(None);
         }
@@ -34,7 +35,7 @@ impl コード健康診断の実行係 {
             return Ok(None);
         };
         self.出力係.try_標準出力へ行を流す(&format!("[xtask] {} を実行", 段.実行の表示()))?;
-        let 出力 = 走っている.子.try_終わりを待つ()?;
-        Ok(Some(self.出力係.try_溜めた出力を流す(&出力)?))
+        let (出力, 時間) = 走っている.子.try_終わりを待つ()?;
+        Ok(Some((self.出力係.try_溜めた出力を流す(&出力)?, 時間)))
     }
 }

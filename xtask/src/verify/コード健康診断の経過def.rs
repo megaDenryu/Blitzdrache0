@@ -5,6 +5,7 @@
 
 use super::コード健康診断の指定def::失敗後の進め方;
 use super::コード健康診断の段def::コード健康診断の段;
+use super::工程の時間def::工程の時間;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum 段の経過 {
@@ -30,6 +31,7 @@ impl 段の経過 {
 struct 段の記録 {
     段: コード健康診断の段,
     経過: 段の経過,
+    時間: Option<工程の時間>, // 飛ばした段は走っていないので無い
 }
 
 #[derive(Default)]
@@ -42,8 +44,13 @@ impl コード健康診断の経過 {
         Self::default()
     }
 
-    pub fn 記録する(&mut self, 段: コード健康診断の段, 経過: 段の経過) {
-        self.記録一覧.push(段の記録 { 段, 経過 });
+    pub fn 記録する(&mut self, 段: コード健康診断の段, 経過: 段の経過, 時間: Option<工程の時間>) {
+        self.記録一覧.push(段の記録 { 段, 経過, 時間 });
+    }
+
+    /// 走らせた順に、段・経過・時間を並べる。
+    pub fn 記録の一覧(&self) -> impl Iterator<Item = (コード健康診断の段, 段の経過, Option<工程の時間>)> + '_ {
+        self.記録一覧.iter().map(|記録| (記録.段, 記録.経過, 記録.時間))
     }
 
     /// 段が前提の段のうち、通らなかった(落ちたか、飛ばした)最初の段を答える。無ければ、その段は走らせてよい。
