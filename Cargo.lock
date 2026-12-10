@@ -440,10 +440,13 @@ version = "0.1.0"
 dependencies = [
  "blitz_app",
  "blitz_appearance",
+ "blitz_design",
+ "blitz_file",
  "blitz_game",
  "blitz_running_world",
  "blitz_world_execution",
  "egui",
+ "thiserror 2.0.19",
  "winit",
 ]
 

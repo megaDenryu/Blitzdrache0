@@ -5,9 +5,9 @@
 
 use winit::dpi::PhysicalPosition;
 use winit::event::{ElementState, KeyEvent, MouseButton, MouseScrollDelta, WindowEvent};
-use winit::keyboard::{KeyCode, PhysicalKey};
+use winit::keyboard::PhysicalKey;
 
-use super::入力状態;
+use super::{キーの操作, 入力状態};
 use blitz_render::{提示画像の中のカーソルの位置, 提示画像の中の物理画素の位置};
 
 /// PixelDelta(トラックパッド等)を1行相当のホイール量へ換算する係数。
@@ -55,18 +55,11 @@ fn applyホイール(状態: &mut 入力状態, delta: &MouseScrollDelta) {
     }
 }
 
+// 人がキーを操作したときのイベントをキーの操作にし、台本が与えるキーの操作と同じ道で反映する。
 fn applyキー入力(状態: &mut 入力状態, event: &KeyEvent) {
     let PhysicalKey::Code(コード) = event.physical_key else {
         return;
     };
-    let 押下中 = event.state == ElementState::Pressed;
-    match コード {
-        KeyCode::KeyA => 状態.a押下中 = 押下中,
-        KeyCode::KeyD => 状態.d押下中 = 押下中,
-        KeyCode::KeyW => 状態.w押下中 = 押下中,
-        KeyCode::KeyS => 状態.s押下中 = 押下中,
-        KeyCode::KeyQ => 状態.q押下中 = 押下中,
-        KeyCode::KeyE => 状態.e押下中 = 押下中,
-        カメラが読まないコード => 状態.ゲーム操作のキー.applyキーコード(カメラが読まないコード, 押下中),
-    }
+    let 操作 = if event.state == ElementState::Pressed { キーの操作::押す(コード) } else { キーの操作::離す(コード) };
+    状態.applyキーの操作(操作);
 }

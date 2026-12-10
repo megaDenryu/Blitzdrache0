@@ -55,7 +55,7 @@ crates/blitz_app/src/app/frame/ゲームの刻みtests.rs,3853c9fa1ce68b1ddb8704
 crates/blitz_app/src/app/frame/ホットリロードを確認し終える.rs,acb43ea7349c54f1cc5d00bc907fbe95049408ea,2026-12-08
 crates/blitz_app/src/app/frame/描画の工程が借りるアプリのフィールドdef.rs,7c224e8a818d0600b52be38abd91b8ec095a26fe,2026-12-10
 crates/blitz_app/src/app/frame/描画入力.rs,d532f4473d284881be1221df6ef6fa0d38abb5b7,2026-12-08
-crates/blitz_app/src/app/frame/描画機会を通す.rs,a4bf9b3596273790b163bee70010a772a38d56cf,2026-12-10
+crates/blitz_app/src/app/frame/描画機会を通す.rs,f637705453f8d9100515978aa89fa79d03063db2,2026-12-10
 crates/blitz_app/src/app/handler.rs,580b46aa5a78b5d85808ad1009026d788b14445a,2026-12-08
 crates/blitz_app/src/app/handler/resume.rs,31191ef372733f02a07169c0544957dc359f7262,2026-12-10
 crates/blitz_app/src/app/handler/メインでないウインドウの出来事.rs,b72eb1077e46e16e2f53e025379058ca24078be0,2026-12-08
@@ -127,7 +127,7 @@ crates/blitz_app/src/app/検収の起動設定def/route.rs,fca679d4f672b5c73d28a
 crates/blitz_app/src/app/検収の起動設定def/書き出しの経路.rs,6baf8a0144af65d3af3e0ef37e33c93bf77ab8a8,2026-12-08
 crates/blitz_app/src/app/終了時の報告.rs,abebbc9ef760af5c4f86c48f2bcaca863b4765aa,2026-12-08
 crates/blitz_app/src/app/終了時の観測.rs,0cf6bbaca916ca44ce3c4d82fa6934cc32747373,2026-12-08
-crates/blitz_app/src/app/自己操作の配線def.rs,8deb81615113d373cac1f65fb01429c2d244bdac,2026-12-08
+crates/blitz_app/src/app/自己操作の配線def.rs,9ab8d0e56bf378a281ed2342dcbe7bffbe72490a,2026-12-10
 crates/blitz_app/src/app/自己操作の配線def/個体詳細段探査def.rs,fb259d2c8410b9409383fe1d24c019a2f82317d5,2026-12-08
 crates/blitz_app/src/app/自己操作の配線def/描画束の往復.rs,4d1e3e91aaa0564d3c7c8088724e5032416d2c93,2026-12-08
 crates/blitz_app/src/app/起動時に一度だけ使う設定def.rs,f59d2c363ea0cc48be696d4fb10f9f85c30ec366,2026-12-10
@@ -394,8 +394,17 @@ crates/blitz_app/src/画面へ重ねるui/開発用の画面def.rs,f0f6a36292a32
 crates/blitz_app/src/画面へ重ねるui/開発用の画面の材料def.rs,1827b40335c985a4dd641147a01377804b117a1e,2026-12-08
 crates/blitz_app/src/起動の入口.rs,c8aa2afe025a318940972d65ee8e4ebd8eb77a5f,2026-12-08
 crates/blitz_app/src/起動の入口/ゲームの実行.rs,654573866bcea60baac04cdd0924fecfa4a551cf,2026-12-08
-crates/blitz_app/src/開発の道具def.rs,516f8404dea5cae73fbc0588c9690cb25c7e2690,2026-12-08
+crates/blitz_app/src/開発の道具def.rs,3d353440bff0dbac42deac41e78fa73fbafa65cc,2026-12-10
+crates/blitz_app/src/開発用の入力の台本def.rs,4e9647ea6b8196f7d71868419dd35dbbdf0ff3d1,2026-12-10
+crates/blitz_app/src/開発用の入力の台本def/何も与えない入力の台本def.rs,ce6116bdf521f61389ab25535c08d4f63b4ccd27,2026-12-10
+crates/blitz_app_dev/src/main.rs,6845dc02e39b969b29a247ccfba2007146c7fdb3,2026-12-10
 crates/blitz_app_dev/src/ゲームの開発用の画面def/ゲームの計器パネル.rs,9314f0c8be416a747741b1a1f398b6a6ecbac5f4,2026-12-08
+crates/blitz_app_dev/src/入力の台本def.rs,299f798b8baa76b5ee17e42b1fcc4ad1eb93a569,2026-12-10
+crates/blitz_app_dev/src/入力の台本def/キーの名前.rs,3a62777d7938fb7affc5bcc1119f6bf611963d21,2026-12-10
+crates/blitz_app_dev/src/入力の台本def/入力の台本のparse_error.rs,f6d6d3891032f32d633d51da91cf5198b51254e9,2026-12-10
+crates/blitz_app_dev/src/入力の台本def/台本の描画機会の番号def.rs,369cb02ae716b1da905cbb136d9cac546e5233b3,2026-12-10
+crates/blitz_app_dev/src/入力の台本def/台本の行def.rs,7933292f00b3f26b22e31871f9b7801037f8deea,2026-12-10
+crates/blitz_app_dev/src/入力の台本の引数.rs,bfcf959b50804ae7a5bf9eed0ae556fb73a09284,2026-12-10
 crates/blitz_appearance/src/lib.rs,8a016954cd3ed02506afb9cad8ac3d4e38e48837,2026-12-08
 crates/blitz_appearance/src/テストツール.rs,67fc9195f0834979ac674946f0d8d09764a17a6a,2026-12-08
 crates/blitz_appearance/src/テストツール/仕様/カメラ大域位置.rs,3b93c557637161487eccb421f476ae875e763c03,2026-12-08
@@ -4443,7 +4452,10 @@ crates/blitz_game_derive/src/欄の選択肢の字句def.rs,dab3fbeb07c27cbd1e15
 crates/blitz_game_dll_loader/src/dllの世界実行def.rs,ce9b32821679c04dc9176193dbb2859b26b3888a,2026-12-10
 crates/blitz_game_dll_loader/src/ビルドの照合error.rs,e76a73c9be141f6dfe60720db856428e33b39e76,2026-12-08
 crates/blitz_game_dll_loader/src/読み込んだゲームのdll.rs,948152db41fb27791fe3072a1615f7b42fb7c257,2026-12-08
+crates/blitz_game_host/src/input.rs,5d99f90a202091e9e18a3e80f1f707a107c5e8a5,2026-12-10
+crates/blitz_game_host/src/input/ingest.rs,8daeb4df911a2662226a37f91a884a084b08c35d,2026-12-10
 crates/blitz_game_host/src/input/カメラの操作意図tests.rs,8e3bfc2f67fa615269b6fd6f81dbcc097608f684,2026-12-08
+crates/blitz_game_host/src/input/キーの操作def.rs,bc6caf439f1a7d365346519f79c75fdd6c1f791b,2026-12-10
 crates/blitz_game_host/src/input/ゲーム操作のキー.rs,611e606042df599f690c4e7ea39c9108e830ed80,2026-12-10
 crates/blitz_game_host/src/input/入力状態test準備.rs,a220bb45d2207e0ec1c91808977cc4214b8ff9df,2026-12-08
 crates/blitz_game_host/src/input/刻みと入力の確定の順序tests.rs,35a39b4aeac35abbaec1a34fd011eabecdc00555,2026-12-08
