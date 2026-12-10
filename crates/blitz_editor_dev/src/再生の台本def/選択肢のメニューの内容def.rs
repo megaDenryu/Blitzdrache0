@@ -1,5 +1,5 @@
 //! 選択肢のメニューの内容: 再生の操作の表示から読んだ、再生の選択肢のメニューに上から順に出ている選択肢の名前と、今選んでいる名前と、選択肢が無いときの理由。
-//! 台本を書く AI と人が番号を知る手段として、起動したときに標準出力へ出す。台本の「再生の選択肢を選ぶ」の番号が、メニューのどの名前に当たるかを確かめるためにも使う。
+//! この内容は、台本を書く AI と人が番号を知れるよう、起動したときに標準出力へ出す。台本の「再生の選択肢を選ぶ」の番号が、メニューのどの名前に当たるかを確認するためにも使う。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{再生の操作の表示, 再生の選択肢の位置, 再生の選択肢の名前, 押せない理由の文};
@@ -32,14 +32,14 @@ impl 選択肢のメニューの内容 {
         if self.名前list.is_empty() {
             return vec![format!("再生の選択肢のメニューは空: {}", self.空の理由())];
         }
-        let mut 行list = vec![format!("再生の選択肢のメニュー({}つ。番号は上から0番)", self.名前list.len())];
+        let mut 行list = vec![format!("再生の選択肢のメニュー({}つ。番号は上から0始まり)", self.名前list.len())];
         行list.extend(self.名前list.iter().enumerate().map(|(番号, 名前)| format!("  {番号}番「{}」", 名前.表記())));
         行list.extend(self.選んでいる名前.iter().map(|名前| format!("  今選んでいる選択肢は「{}」", 名前.表記())));
         行list
     }
 
     /// 番号の位置に出ている選択肢の名前。メニューの範囲の外か、メニューが空なら、その理由を返す。
-    pub(super) fn try_find位置の名前(&self, 位置: 再生の選択肢の位置) -> Result<&再生の選択肢の名前, 再生の選択肢の検索Error> {
+    pub(super) fn try_find選択肢の名前(&self, 位置: 再生の選択肢の位置) -> Result<&再生の選択肢の名前, 再生の選択肢の検索Error> {
         let 番号 = 位置.番号();
         self.名前list.get(番号).ok_or_else(|| {
             if self.名前list.is_empty() {
