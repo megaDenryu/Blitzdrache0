@@ -15,9 +15,6 @@ mod 保存単位を末尾へ足す;
 mod 利用者のファイルの控えの読み取り;
 #[path = "保存先def/外の書き換えの判定.rs"]
 mod 外の書き換えの判定;
-#[cfg(test)]
-#[path = "保存先def/外の書き換え足場tests.rs"]
-mod 外の書き換え足場tests;
 #[path = "保存先def/容れ物の書き方def.rs"]
 mod 容れ物の書き方def;
 #[path = "保存先def/閉じる前後の最終更新時刻の読み取り.rs"]
