@@ -37,6 +37,14 @@ mod クォータニオンの生成error;
 mod ベクトル量;
 #[path = "frame/位置と変位.rs"]
 mod 位置と変位;
+#[path = "frame/区間の式kind.rs"]
+mod 区間の式kind;
+#[path = "frame/区間の式の計算error.rs"]
+mod 区間の式の計算error;
+#[path = "frame/区間内の割合def.rs"]
+mod 区間内の割合def;
+#[path = "frame/区間内の割合の生成error.rs"]
+mod 区間内の割合の生成error;
 #[path = "frame/回転の力学.rs"]
 mod 回転の力学;
 #[cfg(test)]
@@ -70,8 +78,16 @@ mod 慣性テンソルdef;
 mod 方向の代数;
 #[path = "frame/方向の生成error.rs"]
 mod 方向の生成error;
+#[path = "frame/毎秒の接線def.rs"]
+mod 毎秒の接線def;
+#[path = "frame/毎秒の接線の代数.rs"]
+mod 毎秒の接線の代数;
+#[path = "frame/毎秒の接線の生成error.rs"]
+mod 毎秒の接線の生成error;
 #[path = "frame/画素内ずらしdef.rs"]
 mod 画素内ずらしdef;
+#[path = "frame/相手と同じ側へそろえた回転.rs"]
+mod 相手と同じ側へそろえた回転;
 #[path = "frame/立方体の面の変換の生成.rs"]
 mod 立方体の面の変換の生成;
 #[path = "frame/符号付きの座標軸def.rs"]
@@ -111,6 +127,10 @@ pub use two_tier_position_error::二段の位置の生成Error;
 pub use velocity::速度;
 pub use カメラ相対位置def::{カメラ相対位置, 大域ワールド位置の変換Error};
 pub use クォータニオンの生成error::クォータニオンの生成Error;
+pub use 区間の式kind::区間の式Kind;
+pub use 区間の式の計算error::区間の式の計算Error;
+pub use 区間内の割合def::区間内の割合;
+pub use 区間内の割合の生成error::区間内の割合の生成Error;
 pub use 回転の角度の組def::回転の角度の組;
 pub use 回転ベクトルdef::回転ベクトル;
 pub use 回転衝撃def::回転衝撃;
@@ -119,6 +139,8 @@ pub use 射影の量の生成error::射影の量の生成Error;
 pub use 平行投影の量def::平行投影の量;
 pub use 慣性テンソルdef::慣性テンソル;
 pub use 方向の生成error::方向の生成Error;
+pub use 毎秒の接線def::毎秒の接線;
+pub use 毎秒の接線の生成error::毎秒の接線の生成Error;
 pub use 画素内ずらしdef::{画素内ずらし, 画素内ずらしの生成Error};
 pub use 符号付きの座標軸def::符号付きの座標軸;
 pub use 縦横比def::縦横比;
