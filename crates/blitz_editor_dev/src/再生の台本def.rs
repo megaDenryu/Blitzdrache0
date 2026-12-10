@@ -6,12 +6,16 @@
 //! 台本は終える行をいちばん後に1つだけ持つ。終える行の無い台本は人がウインドウを閉じるまで終わらず、AI が起動の引数とログだけで「実機で確かめること」の項目を通せないためである。
 //! 参照: `_doc/計画/実機で確かめること.md` の「AI が通すときは」の文。
 
+#[path = "再生の台本def/エディターへの台本の操作def.rs"]
+mod エディターへの台本の操作def;
 #[path = "再生の台本def/キーかボタンdef.rs"]
 mod キーかボタンdef;
 #[path = "再生の台本def/ゲームビューの中の位置def.rs"]
 mod ゲームビューの中の位置def;
 #[path = "再生の台本def/ゲームビューの絵のwrite_error.rs"]
 mod ゲームビューの絵のwrite_error;
+#[path = "再生の台本def/ファイルの台本の操作def.rs"]
+mod ファイルの台本の操作def;
 #[path = "再生の台本def/再生の台本のparse_error.rs"]
 mod 再生の台本のparse_error;
 #[path = "再生の台本def/再生の台本の観測結果def.rs"]
@@ -30,6 +34,8 @@ mod 台本の経過時間def;
 mod 台本の行def;
 #[path = "再生の台本def/台本の行のparse_error.rs"]
 mod 台本の行のparse_error;
+#[path = "再生の台本def/描画の前に行うことdef.rs"]
+mod 描画の前に行うことdef;
 #[path = "再生の台本def/描画の前の照合def.rs"]
 mod 描画の前の照合def;
 #[path = "再生の台本def/書き出し待ちの絵def.rs"]
