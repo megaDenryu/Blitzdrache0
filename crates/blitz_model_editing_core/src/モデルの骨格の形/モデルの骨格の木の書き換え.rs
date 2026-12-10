@@ -52,7 +52,9 @@ impl モデルの骨格 {
         let mut 部分木list: Vec<骨> = 骨list.drain(位置..終わり).collect();
         部分木list[0] = 部分木list[0].with親を置き換えた(親);
         let 入れる位置 = find親の最後の子の次の位置(&骨list, 親);
-        骨list.splice(入れる位置..入れる位置, 部分木list);
+        let 後ろの骨list = 骨list.split_off(入れる位置);
+        骨list.extend(部分木list);
+        骨list.extend(後ろの骨list);
         Self::from不変条件を保つ骨list(骨list)
     }
 

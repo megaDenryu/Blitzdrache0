@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::アセットの識別子の生成Error;
 
-use crate::骨格のファイル::骨格の読み方の生成Error;
+use crate::骨格のファイルの形::骨格の読み方の生成Error;
 use crate::{モデルの値の確認Error, モデルの骨格の生成Error};
 
 /// 骨格のファイルの値の確認Errorとは、先頭データの JSON を読めたが、値が骨格のファイルとして使えない理由のことである。アセットの識別子の表記・骨1本の値・モデルの骨格の不変条件・骨格の読み方の不変条件のどれかが破れているか、同じ消した骨の行が2つある。

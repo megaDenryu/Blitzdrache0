@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use super::{骨格のファイルのreadError, 骨格のファイルの値の確認Error};
 use crate::保存の形::骨素データ;
-use crate::骨格のファイル::{消した骨の重みの移し先Map, 骨格のファイル, 骨格の読み方};
+use crate::骨格のファイルの形::{消した骨の重みの移し先Map, 骨格のファイル, 骨格の読み方};
 use crate::{モデルの骨格, 骨の識別子};
 
 #[derive(Serialize, Deserialize)]
