@@ -6,7 +6,7 @@
 
 use serde::Deserialize;
 
-/// 物語帳のコマンドの素データとは、ブラウザが送る、物語帳を変える1回の操作の、検証の前の形のことである。
+/// 物語帳のコマンドの素データとは、ブラウザが送る、物語帳を変える1回の操作の、確認の前の形のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "種類")]
