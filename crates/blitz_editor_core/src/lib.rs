@@ -90,6 +90,8 @@ mod 中身のハッシュdef;
 mod 乱数の128ビット値def;
 #[path = "利用者のファイルの控えdef.rs"]
 mod 利用者のファイルの控えdef;
+#[path = "後から確定する控えdef.rs"]
+mod 後から確定する控えdef;
 #[path = "使用中のプロジェクトフォルダーdef.rs"]
 mod 使用中のプロジェクトフォルダーdef;
 #[path = "使用中のプロジェクトフォルダーの生成error.rs"]
