@@ -10,9 +10,9 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::道具の識別子;
 
 use super::選んでいる世界の物def::選んでいる世界の物;
+use crate::建物と散布のパネル;
 use crate::見下ろし図の編集::見下ろし図のパネル;
 use crate::道路の編集::道路のパネル;
-use crate::建物と散布のパネル;
 
 /// 選択対象パネルとは、選んでいる配置情報と、建物と散布のパネル・道路のパネル・見下ろし図のパネルの組であり、そのうち選んでいるものを持つのが多くとも1つであるもののことである。
 #[derive(Debug, Clone, PartialEq, Default)]

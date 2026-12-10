@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::座標軸;
 use blitz_math::ワールド;
 
-use crate::{倍精度の変位, 倍精度の向き};
+use crate::{倍精度の向き, 倍精度の変位};
 
 /// 直交する右手系の組とみなす、内積と外積の誤差の上限。
 const 直交とみなす誤差: f64 = 1.0e-6;

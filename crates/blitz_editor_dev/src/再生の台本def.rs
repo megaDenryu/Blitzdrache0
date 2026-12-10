@@ -8,10 +8,6 @@
 
 #[path = "再生の台本def/キーかボタンdef.rs"]
 mod キーかボタンdef;
-#[path = "再生の台本def/欄の中の位置def.rs"]
-mod 欄の中の位置def;
-#[path = "再生の台本def/台本の絵のwrite_error.rs"]
-mod 台本の絵のwrite_error;
 #[path = "再生の台本def/再生の台本のparse_error.rs"]
 mod 再生の台本のparse_error;
 #[path = "再生の台本def/再生の台本の観測結果def.rs"]
@@ -34,6 +30,8 @@ mod 台本の操作def;
 mod 台本の操作の変換error;
 #[path = "再生の台本def/台本の経過時間def.rs"]
 mod 台本の経過時間def;
+#[path = "再生の台本def/台本の絵のwrite_error.rs"]
+mod 台本の絵のwrite_error;
 #[path = "再生の台本def/台本の行def.rs"]
 mod 台本の行def;
 #[path = "再生の台本def/台本の行のparse_error.rs"]
@@ -44,6 +42,8 @@ mod 描画の前に行うことdef;
 mod 描画の前の照合材料def;
 #[path = "再生の台本def/書き出し待ちの絵def.rs"]
 mod 書き出し待ちの絵def;
+#[path = "再生の台本def/欄の中の位置def.rs"]
+mod 欄の中の位置def;
 #[path = "再生の台本def/選択肢のメニューの内容def.rs"]
 mod 選択肢のメニューの内容def;
 

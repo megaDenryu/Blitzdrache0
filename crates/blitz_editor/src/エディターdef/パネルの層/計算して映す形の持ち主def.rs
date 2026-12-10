@@ -5,7 +5,9 @@
 
 use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_view::{最終結果まで表示の設定, 道具の識別子};
-use blitz_model_editing_view::{ゲームオブジェクトの仮のローカル変換, ゲームオブジェクトの形List, ゲームオブジェクトの置き方Map, シーンビューで扱う形, モデル編集のパネル, 計算して映す形の控え, 計算して映す形の計算Error};
+use blitz_model_editing_view::{
+    ゲームオブジェクトの仮のローカル変換, ゲームオブジェクトの形List, ゲームオブジェクトの置き方Map, シーンビューで扱う形, モデル編集のパネル, 計算して映す形の控え, 計算して映す形の計算Error
+};
 
 use super::ファイルを映すパネルの登録の行List;
 

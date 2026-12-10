@@ -9,7 +9,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::座標軸;
 use blitz_editor_view::{倍精度の位置, 倍精度の変位, 視線の光線};
 use blitz_engine::世界の境界箱;
-use blitz_math::{ローカル, メートル, 位置};
+use blitz_math::{メートル, ローカル, 位置};
 use blitz_model_editing_core::位相つきのメッシュ;
 
 use crate::モデルの配置def::モデルの配置;

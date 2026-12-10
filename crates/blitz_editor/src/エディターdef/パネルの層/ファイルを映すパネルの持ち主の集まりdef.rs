@@ -10,10 +10,10 @@
 
 #[path = "ファイルを映すパネルの持ち主の集まりdef/uvの下地の参照先def.rs"]
 mod uvの下地の参照先def;
-#[path = "ファイルを映すパネルの持ち主の集まりdef/前回見た世界の選択def.rs"]
-mod 前回見た世界の選択def;
 #[path = "ファイルを映すパネルの持ち主の集まりdef/パネルへ届ける値の持ち主def.rs"]
 mod パネルへ届ける値の持ち主def;
+#[path = "ファイルを映すパネルの持ち主の集まりdef/前回見た世界の選択def.rs"]
+mod 前回見た世界の選択def;
 pub(in crate::エディターdef) use uvの下地の参照先def::UVの下地の参照先;
 
 use std::any::Any;

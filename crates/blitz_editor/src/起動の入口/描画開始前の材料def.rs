@@ -49,8 +49,7 @@ impl<'借用> 描画開始前の材料<'借用> {
     #[must_use]
     pub(crate) fn with編集の状態の観測(self, 観測: 編集の状態の観測) -> Self {
         Self {
-            編集の状態の観測: Some(観測),
-            ..self
+            編集の状態の観測: Some(観測), ..self
         }
     }
 

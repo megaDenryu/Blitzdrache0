@@ -1,6 +1,6 @@
 //! ギズモの取っ手の画素: 表示中のギズモの、座標軸ごとの取っ手をつかめる点の、メインのウインドウの提示画像の中の位置。台本の「ギズモの取っ手を指す」が、カーソルをこの位置へ動かす。
 
-use blitz_design::{M観測結果, M不変Data};
+use blitz_design::{M不変Data, M観測結果};
 use blitz_editor_core::座標軸;
 use blitz_render::提示画像の中の物理画素の位置;
 

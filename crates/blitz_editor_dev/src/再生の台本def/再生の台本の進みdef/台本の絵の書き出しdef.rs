@@ -35,9 +35,7 @@ impl 台本の絵の書き出し {
         }
     }
 
-    pub(super) fn write待ちの絵(
-        &mut self, 欄: 絵を書き出す欄, 画像: Option<&読み戻し画像>, 矩形: Option<シーンを描く矩形>
-    ) -> Vec<(台本の行, Result<(), 台本の絵のwriteError>)> {
+    pub(super) fn write待ちの絵(&mut self, 欄: 絵を書き出す欄, 画像: Option<&読み戻し画像>, 矩形: Option<シーンを描く矩形>) -> Vec<(台本の行, Result<(), 台本の絵のwriteError>)> {
         self.書き出し待ちmut(欄).write待ちの絵(画像, 矩形)
     }
 
