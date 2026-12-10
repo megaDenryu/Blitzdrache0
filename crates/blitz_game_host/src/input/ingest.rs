@@ -5,7 +5,7 @@
 
 use winit::dpi::PhysicalPosition;
 use winit::event::{ElementState, KeyEvent, MouseButton, MouseScrollDelta, WindowEvent};
-use winit::keyboard::{KeyCode, PhysicalKey};
+use winit::keyboard::PhysicalKey;
 
 use super::{キーの操作, 入力状態};
 use blitz_render::{提示画像の中のカーソルの位置, 提示画像の中の物理画素の位置};
@@ -61,21 +61,5 @@ fn applyキー入力(状態: &mut 入力状態, event: &KeyEvent) {
         return;
     };
     let 操作 = if event.state == ElementState::Pressed { キーの操作::押す(コード) } else { キーの操作::離す(コード) };
-    applyキーの操作(状態, 操作);
-}
-
-pub(super) fn applyキーの操作(状態: &mut 入力状態, 操作: キーの操作) {
-    let (コード, 押下中) = match 操作 {
-        キーの操作::押す(コード) => (コード, true),
-        キーの操作::離す(コード) => (コード, false),
-    };
-    match コード {
-        KeyCode::KeyA => 状態.a押下中 = 押下中,
-        KeyCode::KeyD => 状態.d押下中 = 押下中,
-        KeyCode::KeyW => 状態.w押下中 = 押下中,
-        KeyCode::KeyS => 状態.s押下中 = 押下中,
-        KeyCode::KeyQ => 状態.q押下中 = 押下中,
-        KeyCode::KeyE => 状態.e押下中 = 押下中,
-        カメラが読まないコード => 状態.ゲーム操作のキー.applyキーコード(カメラが読まないコード, 押下中),
-    }
+    状態.applyキーの操作(操作);
 }
