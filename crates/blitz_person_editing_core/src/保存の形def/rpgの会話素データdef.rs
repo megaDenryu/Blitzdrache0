@@ -24,16 +24,13 @@ impl 区切りの素データ for RPGの会話素データ {
 }
 
 impl RPGの会話素データ {
-    // 場面が0件なら、区切りを書かないことと同じなので、素データを作らない。
-    pub(super) fn from人物のrpgの会話(会話: &人物のRPGの会話) -> Option<Self> {
-        if 会話.場面list().is_empty() {
-            return None;
-        }
-        Some(Self {
+    // 場面が0件でも、場面は空の配列で書く。区切りを書くかは、書かれた区切りListが決める。
+    pub(super) fn from人物のrpgの会話(会話: &人物のRPGの会話) -> Self {
+        Self {
             _読み捨てるリリースバージョン: None,
             _読み捨てる開発バージョン: None,
             場面list: 会話.場面list().iter().map(場面素データ::from会話の場面).collect(),
-        })
+        }
     }
 
     pub(super) fn try_into人物のrpgの会話(self) -> Result<人物のRPGの会話, 人物定義のreadError> {
