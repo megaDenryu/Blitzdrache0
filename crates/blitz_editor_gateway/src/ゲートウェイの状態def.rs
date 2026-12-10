@@ -76,7 +76,7 @@ impl ゲートウェイの状態 {
         let 画面のルーター = Arc::clone(&self.画面フォルダー).into画面のルーター();
         let 接続先のプロジェクト = Arc::clone(&self.プロジェクト);
         let 入口を並べたルーター = Router::new()
-            .route("/api/保存先の一覧", get(webの要求の入口::保存先を一覧する))
+            .route("/api/プロジェクトの中身", get(webの要求の入口::プロジェクトの中身を読む))
             .route("/api/開く", post(webの要求の入口::開く))
             .route("/api/新しく作る", post(webの要求の入口::新しく作る))
             .route("/api/編集ファイルの一覧", get(webの要求の入口::編集ファイルを一覧する))
