@@ -39,6 +39,8 @@ mod ファイルの開き方def;
 mod ファイル名def;
 #[path = "ファイル名の雛形def.rs"]
 mod ファイル名の雛形def;
+#[path = "リンクを区別した直下の項目def.rs"]
+mod リンクを区別した直下の項目def;
 #[path = "ルートを作れない理由def.rs"]
 mod ルートを作れない理由def;
 #[path = "一時ファイル経由の書き込みdef.rs"]
@@ -81,6 +83,7 @@ pub use ファイルの大きさと最終更新時刻def::ファイルの大き�
 pub use ファイルの開き方def::ファイルの開き方;
 pub use ファイル名def::ファイル名;
 pub use ファイル名の雛形def::ファイル名の雛形;
+pub use リンクを区別した直下の項目def::リンクを区別した直下の項目;
 pub use ルートを作れない理由def::ルートの生成Error;
 pub use 一時ファイル経由の書き込みdef::一時ファイル経由の書き込み;
 pub use 名前を作れない理由def::名前の生成Error;
