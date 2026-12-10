@@ -1074,7 +1074,7 @@ crates/blitz_asset_compiler/src/地面へ置く係def/固定物を置く.rs,0372
 crates/blitz_asset_compiler/src/地面へ置く係def/部品ごとの群を作る.rs,99f49e206691953a1257b771b8b28815e3a3f9d3,2026-12-08
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル.rs,a12afb26cef90c8db443edcf7b343d1c18fedcdc,2026-12-10
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/archetype_identity.rs,ddd2c9a9baa6b8e72112f275a91d8e3b9cd8388f,2026-12-08
-crates/blitz_asset_compiler/src/実行時形式へのコンパイル/compilation.rs,8d7ce660bbb26e69b2dfd4ac2622ef1e826dc821,2026-12-10
+crates/blitz_asset_compiler/src/実行時形式へのコンパイル/compilation.rs,0a946dda91aa08bae4b74b09baa6e919e13cff7e,2026-12-10
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/compilation/construction.rs,76081b62cf1f656f22f6139bacaadc1954843ed1,2026-12-10
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/compilation/wiring.rs,e22b9f58c12be0fe8dc270ab976c596b07b920a4,2026-12-08
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/error.rs,be3d8c9cdd62b3f7e2235fc7d2c64d1b32bc1d2b,2026-12-08
