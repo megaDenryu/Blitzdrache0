@@ -21,7 +21,7 @@ use blitz_world_execution::ホストが使う名前::描画供給;
 
 pub(in crate::app) struct 描画の工程が借りるアプリのフィールド<'a> {
     pub(in crate::app) ゲームのウインドウ: &'a mut ゲームのウインドウ,
-    pub(in crate::app) 自己操作: &'a mut 自己操作の配線, // 探査がカメラを動かすため可変で借りる
+    pub(in crate::app) 自己操作: &'a mut 自己操作の配線, // 探査がカメラを動かし、入力の台本が自分の進みを持つため可変で借りる
     pub(in crate::app) 入力状態: &'a mut 入力状態,       // カメラの操作意図の確定と刻みの入力の確定が蓄積を書き換える
     pub(in crate::app) 段差走査: &'a 段差走査の有無,     // 走査しない実行も同じ型で借りる
     pub(in crate::app) 検収の起動設定: &'a 検収の起動設定,

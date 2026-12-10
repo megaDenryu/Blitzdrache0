@@ -24,16 +24,13 @@ impl 区切りの素データ for つながり素データ {
 }
 
 impl つながり素データ {
-    // つながりが0件なら、区切りを書かないことと同じなので、素データを作らない。
-    pub(super) fn from人物のつながり(つながり: &人物のつながり) -> Option<Self> {
-        if つながり.相手list().is_empty() {
-            return None;
-        }
-        Some(Self {
+    // つながりが0件でも、相手は空の配列で書く。区切りを書くかは、書かれた区切りListが決める。
+    pub(super) fn from人物のつながり(つながり: &人物のつながり) -> Self {
+        Self {
             _読み捨てるリリースバージョン: None,
             _読み捨てる開発バージョン: None,
             相手list: つながり.相手list().iter().map(つながりの相手素データ::fromつながりの相手).collect(),
-        })
+        }
     }
 
     pub(super) fn try_into人物のつながり(self) -> Result<人物のつながり, 人物定義のreadError> {

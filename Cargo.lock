@@ -440,10 +440,13 @@ version = "0.1.0"
 dependencies = [
  "blitz_app",
  "blitz_appearance",
+ "blitz_design",
+ "blitz_file",
  "blitz_game",
  "blitz_running_world",
  "blitz_world_execution",
  "egui",
+ "thiserror 2.0.19",
  "winit",
 ]
 
@@ -648,6 +651,7 @@ dependencies = [
  "blitz_model_editing_core",
  "blitz_model_editing_view",
  "blitz_person_editing_core",
+ "blitz_person_editing_web",
  "blitz_prefab_editing_core",
  "blitz_render",
  "blitz_running_world",
@@ -694,7 +698,9 @@ dependencies = [
  "blitz_log",
  "blitz_math",
  "blitz_render",
+ "image",
  "thiserror 2.0.19",
+ "winit",
 ]
 
 [[package]]
@@ -1016,6 +1022,19 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_person_editing_web"
+version = "0.1.0"
+dependencies = [
+ "blitz_editor_core",
+ "blitz_editor_web_core",
+ "blitz_person_editing_core",
+ "blitz_progress",
+ "serde",
+ "thiserror 2.0.19",
+ "ts-rs",
 ]
 
 [[package]]

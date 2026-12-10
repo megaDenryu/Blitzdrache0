@@ -10,7 +10,7 @@ opencode.json
 assets/one_building_world/
 
 # glTFの文書がuriで指す共有バッファ。cargo xtask gen-source-assetsとcargo xtask gen-game-mapが書き出す生成物であり、
-# 欠けていればcargo xtask supply-source-assetsの工程が生成して揃える(参照: README「大容量資産の保管とclone」)
+# 欠けていればcargo xtask supply-source-assetsの工程が生成して揃える(参照: README「アセットの保管(Git LFS)とclone」)
 assets/**/*.bin
 
 # 生成の指紋の台帳。最後に共有バッファを揃えたときの生成器と入力を1つの値で覚える。生成器の実行ファイルの内容ハッシュを

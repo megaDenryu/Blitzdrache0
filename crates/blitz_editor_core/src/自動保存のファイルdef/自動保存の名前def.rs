@@ -32,4 +32,12 @@ impl 自動保存の名前 {
         // 「.blitzsaved」だけのファイル名は拡張子を持たない。
         表記.strip_suffix(&末尾).filter(|元| !元.is_empty() && !元.ends_with('/')).map(str::to_owned)
     }
+
+    // 復旧の候補の名前なら、自動保存の拡張子を除いた元の保存先の表記を返す。保存済み用の名前と、自動保存の拡張子で終わらない名前は無い。`calc元の保存先の表記` と対であり、見せる中身と復旧が、自動保存のファイルの名前をこの2つで読み解く。
+    pub(crate) fn calc復旧の候補の元の保存先の表記(相対パス: &プロジェクトフォルダーからの相対パス) -> Option<String> {
+        if Self::calc元の保存先の表記(相対パス).is_some() {
+            return None;
+        }
+        相対パス.to斜線で区切った表記().strip_suffix(&format!(".{}", 自動保存のファイル::拡張子)).map(str::to_owned)
+    }
 }

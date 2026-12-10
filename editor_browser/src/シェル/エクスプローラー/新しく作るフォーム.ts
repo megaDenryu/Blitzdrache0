@@ -1,15 +1,14 @@
 import { div, LV2HtmlComponentBase, textInput, 配線ポート, type DivC, type I配線可能, type TextInputC } from 'sengen-ui'
-import type { プロジェクトフォルダーからの相対パスの表記, 道具の種類の名前 } from '../../生成/Webの契約.ts'
 import { 入力欄のクラス, 押せるボタン } from '../道具のページの契約/index.ts'
 import { 道具の選択, type 新しく作れる道具 } from './道具の選択.ts'
 import { フォームのクラス, 小見出しのクラス } from './style.css.ts'
-import { 保存先の表記 } from './保存先の表記.ts'
 
 export interface I新しく作るフォーム配線 {
-    on作る(道具: 道具の種類の名前, 保存先: プロジェクトフォルダーからの相対パスの表記): void
+    on作る(道具: 新しく作れる道具, 名前: string): void
 }
 
-// 新しく作るフォームとは、道具を選び、名前を打って、新しい編集ファイルを作る入力のことである。名前の打ちかけは、画面の幅の区分が変わっても残る(同じ部品を差し替えず移すため)。
+// 新しく作るフォームとは、道具を選び、名前を打って、新しい編集ファイルを作る入力のことである。置き先の場所は、エクスプローラーが木の選択から決めるので、このフォームは名前と道具だけを渡す。
+// 名前の打ちかけは、画面の幅の区分が変わっても残る(同じ部品を差し替えず移すため)。名前に斜線を含めると、場所の下のフォルダーへ作る。
 export class 新しく作るフォーム extends LV2HtmlComponentBase implements I配線可能<I新しく作るフォーム配線> {
     protected _componentRoot: DivC
     private readonly _配線 = new 配線ポート<I新しく作るフォーム配線>('新しく作るフォーム')
@@ -40,6 +39,6 @@ export class 新しく作るフォーム extends LV2HtmlComponentBase implements
         const 名前 = 名前の入力.getValue().trim()
         const 道具 = this._道具の選択.選んでいる道具()
         if (名前 === '' || 道具 === null) return
-        this._配線.先.on作る(道具.道具の種類, 保存先の表記(名前, 道具.拡張子))
+        this._配線.先.on作る(道具, 名前)
     }
 }

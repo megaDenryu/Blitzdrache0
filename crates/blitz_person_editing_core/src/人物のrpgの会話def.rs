@@ -19,6 +19,11 @@ impl 人物のRPGの会話 {
         Self { 場面list }
     }
 
+    /// 会話の場面の List を取り出す。書いた順である。
+    pub fn into場面list(self) -> Vec<会話の場面> {
+        self.場面list
+    }
+
     /// 会話の場面の List。書いた順である。
     pub fn 場面list(&self) -> &[会話の場面] {
         &self.場面list

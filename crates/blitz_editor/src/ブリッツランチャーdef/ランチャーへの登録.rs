@@ -1,6 +1,7 @@
 // フォルダーの選択と、目印の有無に応じた承認から、登録するフォルダーを返す工程。
 use super::ランチャーの操作error::ランチャーの操作Error;
 use crate::プロジェクトの目印def::{プロジェクトの目印, 目印のreadError};
+use crate::プロジェクトの雛形def::新しいプロジェクトの雛形;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::絶対ディレクトリパス;
 use blitz_editor_view::ファイルの選び方;
@@ -26,7 +27,7 @@ pub(super) fn try_登録するフォルダーを選ぶ(選び方: &ファイル�
             if !作るか {
                 return Ok(None);
             }
-            目印.try_write新しい目印()?;
+            新しいプロジェクトの雛形::fromプロジェクトフォルダー(&フォルダー).try_write雛形と目印()?;
             // 作成と競合した既存の目印も、読める場合だけ登録する。
             目印.try_read().map_err(|理由| ランチャーの操作Error::目印を読めない {
                 フォルダー: フォルダー.clone(), 理由

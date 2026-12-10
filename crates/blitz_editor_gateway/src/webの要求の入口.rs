@@ -14,9 +14,9 @@ use crate::入口の処理error::入口の処理Error;
 /// 入口の応答とは、入口が HTTP へ返す、返事の JSON か、答えられなかった理由のことである。
 pub(crate) type 入口の応答 = Result<Json<Webの返事>, 入口の処理Error>;
 
-/// GET `/api/保存先の一覧`。
-pub(crate) async fn 保存先を一覧する(State(状態): State<ゲートウェイの状態>) -> 入口の応答 {
-    状態.try_届けて返事を待つ(Webの要求::保存先を一覧する).await.map(Json)
+/// GET `/api/プロジェクトの中身`。
+pub(crate) async fn プロジェクトの中身を読む(State(状態): State<ゲートウェイの状態>) -> 入口の応答 {
+    状態.try_届けて返事を待つ(Webの要求::プロジェクトの中身を読む).await.map(Json)
 }
 
 /// POST `/api/開く`。本文は道具と保存先の指定である。
