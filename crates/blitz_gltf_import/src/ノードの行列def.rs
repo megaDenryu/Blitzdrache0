@@ -1,5 +1,6 @@
 //! ノードの行列: glTF のノードの変換を、平行移動を含む4×4の行列(列優先)で持つ。鏡写しの規則(決め7)で、x の鏡映を左右から掛けるために使う。
 
+use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 変換};
 
 /// ノードの行列とは、ノードのローカル変換を表す、平行移動を含む4×4の行列(列優先。`列[c][r]` は c 列 r 行)のことである。
@@ -7,6 +8,9 @@ use blitz_math::{ローカル, 変換};
 pub(crate) struct ノードの行列 {
     列: [[f32; 4]; 4],
 }
+
+impl M不変Data for ノードの行列 {}
+impl MValueObject for ノードの行列 {}
 
 impl ノードの行列 {
     /// 列優先の4×4の配列から作る。glTF の `Node::transform().matrix()` の戻り値がこの並びである。

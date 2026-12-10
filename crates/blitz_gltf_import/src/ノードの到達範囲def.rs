@@ -1,5 +1,7 @@
 //! ノードの到達範囲: どのシーンの根からも、子をたどって届くノードの集まり。
 
+use blitz_design::{MValueObject, M不変Data};
+
 use gltf::{Document, Node};
 
 /// ノードの到達範囲とは、ファイルのどれかのシーンの根から、子をたどって届くノードの集まりのことである。閉路や2つの親を持つ壊れた木でも、数えるだけで止まる。
@@ -7,6 +9,9 @@ use gltf::{Document, Node};
 pub(crate) struct ノードの到達範囲 {
     届いたか: Vec<bool>,
 }
+
+impl M不変Data for ノードの到達範囲 {}
+impl MValueObject for ノードの到達範囲 {}
 
 impl ノードの到達範囲 {
     /// ファイルの全部のシーンの根から届くノードを求める。

@@ -17,7 +17,7 @@ impl 使うデータ {
     /// 歩いたノードが指すメッシュから集める。
     pub(crate) fn from歩いたノード(文書: &Document, ノードlist: &[歩いたノード]) -> Self {
         let mut 使う = Self::default();
-        let メッシュの番号set: BTreeSet<usize> = ノードlist.iter().filter_map(|ノード| ノード.gltfのメッシュの番号).collect();
+        let メッシュの番号set: BTreeSet<usize> = ノードlist.iter().filter_map(|ノード| ノード.gltfのメッシュの番号()).collect();
         for メッシュ in 文書.meshes().filter(|メッシュ| メッシュの番号set.contains(&メッシュ.index())) {
             for プリミティブ in メッシュ.primitives().filter(|プリミティブ| 三角形のmodeか(プリミティブ.mode())) {
                 使う.プリミティブのbufferを足す(&プリミティブ);

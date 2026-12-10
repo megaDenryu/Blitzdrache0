@@ -36,7 +36,7 @@ impl<'a> 中間の形の組み立て<'a> {
             形list.push(仕上げ.try_仕上げる(名前, &メッシュ, &mut 集め手)?);
         }
         let (材質list, 画像list) = 仕上げ.into材質と画像の列();
-        let ノードlist = self.ノードlist.iter().zip(形の番号list).map(|(ノード, 形)| ノードの材料::from親と名前と変換と形(ノード.親, ノード.名前.clone(), ノード.ローカル変換, 形)).collect();
+        let ノードlist = self.ノードlist.iter().zip(形の番号list).map(|(ノード, 形)| ノードの材料::from親と名前と変換と形(ノード.親(), ノード.名前().clone(), ノード.ローカル変換(), 形)).collect();
         Ok(取り込んだ中間の形::from列(ノードlist, 形list, 材質list, 画像list, 集め手.into知らせlist()))
     }
 }

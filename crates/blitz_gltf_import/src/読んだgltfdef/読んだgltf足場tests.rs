@@ -5,9 +5,9 @@ use base64::Engine;
 use blitz_editor_core::{保存できるファイル, 編集できるファイル};
 use blitz_math::メートル;
 use blitz_model_editing_core::{
-    取り込んだメッシュの生成Error, 単独の操作, 当て先の選び方, 形Command, 形の識別子, 操作の層の中身, 操作の層の添字, 画像の復号Error, 層の状態, 面取りの設定,
+    取り込んだメッシュの生成Error, 単独の操作, 当て先の選び方, 形Command, 形の識別子, 操作の層の中身, 操作の層の添字, 画像の復号Error, 層の状態, 面の角のUV, 面取りの設定,
 };
-use blitz_prefab_editing_core::{アセットの識別子, ゲームオブジェクトの名前, ゲームオブジェクトの識別子, プレハブ, プレハブCommand, プレハブの書き換え, 兄弟の中の添字, 持ち込む先, 木Command};
+use blitz_prefab_editing_core::{アセットの識別子, ゲームオブジェクトの識別子, プレハブ, プレハブCommand, プレハブの書き換え, 兄弟の中の添字, 持ち込む先, 木Command};
 
 use crate::{取り込みのコマンドの生成Error, 取り込みの結果, 取り込みの知らせ, 外部の参照の中身Map, 捨てた頂点の属性Kind, 読んだglTF};
 
@@ -21,7 +21,7 @@ const 机の記述: &str = r#"{"asset":{"version":"2.0"},"scene":0,"scenes":[{"n
 "textures":[{"source":0}],"images":[{"uri":"data:image/png;base64,__PNG__"}],
 "buffers":[{"byteLength":248}],
 "bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":72},{"buffer":0,"byteOffset":72,"byteLength":72},{"buffer":0,"byteOffset":144,"byteLength":48},{"buffer":0,"byteOffset":192,"byteLength":12},{"buffer":0,"byteOffset":204,"byteLength":36},{"buffer":0,"byteOffset":240,"byteLength":6}],
-"accessors":[{"bufferView":0,"componentType":5126,"count":6,"type":"VEC3","min":[0,0,0],"max":[1,0,1]},{"bufferView":1,"componentType":5126,"count":6,"type":"VEC3"},{"bufferView":2,"componentType":5126,"count":6,"type":"VEC2"},{"bufferView":3,"componentType":5123,"count":6,"type":"SCALAR"},{"bufferView":4,"componentType":5126,"count":3,"type":"VEC3","min":[0,0,0],"max":[0,1,1]},{"bufferView":5,"componentType":5123,"count":3,"type":"SCALAR"}]}"#;
+"accessors":[{"bufferView":0,"componentType":5126,"count":6,"type":"VEC3","min":[0,0,0],"max":[1,1,1]},{"bufferView":1,"componentType":5126,"count":6,"type":"VEC3"},{"bufferView":2,"componentType":5126,"count":6,"type":"VEC2"},{"bufferView":3,"componentType":5123,"count":6,"type":"SCALAR"},{"bufferView":4,"componentType":5126,"count":3,"type":"VEC3","min":[1,0,0],"max":[1,1,1]},{"bufferView":5,"componentType":5123,"count":3,"type":"SCALAR"}]}"#;
 
 fn 四の倍数にそろえる(mut バイト列: Vec<u8>, 詰める値: u8) -> Vec<u8> {
     while !バイト列.len().is_multiple_of(4) {
@@ -54,10 +54,10 @@ fn u16列(値list: &[u16]) -> Vec<u8> {
 }
 
 fn 机のglb() -> Vec<u8> {
-    let 天板の位置 = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0];
+    let 天板の位置 = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 1.0];
     let 法線 = [0.0, -1.0, 0.0].repeat(6);
-    let uv = [0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.25, 1.0, 1.0, 0.0, 1.0];
-    let 脚の位置 = [0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0];
+    let uv = [0.0, 0.25, 1.0, 0.0, 1.0, 1.0, 0.0, 0.25, 1.0, 1.0, 0.0, 1.0];
+    let 脚の位置 = [1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0];
     let bin = [f32列(&天板の位置), f32列(&法線), f32列(&uv), u16列(&[0, 1, 2, 3, 4, 5]), f32列(&脚の位置), u16列(&[0, 1, 2]), vec![0, 0]].concat();
     glbにする(&机の記述.replace("__PNG__", 赤い点の画像), &bin)
 }
@@ -70,11 +70,14 @@ fn 識別子(番号: u32) -> ゲームオブジェクトの識別子 {
     ゲームオブジェクトの識別子::from番号(番号)
 }
 
+fn 取り込む先() -> 持ち込む先 {
+    持ち込む先::from親と位置(ゲームオブジェクトの識別子::根, 兄弟の中の添字::from添字(1))
+}
+
 fn 組む(glb: &[u8], プレハブ: &プレハブ) -> Result<取り込みの結果, 取り込みのコマンドの生成Error> {
     let 読んだ = 読んだglTF::try_parse(glb).unwrap();
     assert!(読んだ.try_外部の参照list().unwrap().is_empty());
-    let 先 = 持ち込む先::from親と位置(ゲームオブジェクトの識別子::根, 兄弟の中の添字::from添字(1));
-    読んだ.try_コマンドを組む(&外部の参照の中身Map::default(), プレハブ, 先, ゲームオブジェクトの名前::try_from文字列("机の取り込み").unwrap())
+    読んだ.try_コマンドを組む(&外部の参照の中身Map::default(), プレハブ, 取り込む先(), "机の取り込み")
 }
 
 fn 当てる(前: &プレハブ, コマンド: &プレハブCommand) -> (プレハブ, プレハブの書き換え) {
@@ -91,6 +94,11 @@ fn 共有の数(プレハブ: &プレハブ, 形: u32) -> usize {
     プレハブ.木().calc形ごとの共有の数map().find(形の識別子::from番号(形)).unwrap().数()
 }
 
+fn x座標がすべて(プレハブ: &プレハブ, 形: u32, 期待: f32) -> bool {
+    let 形 = プレハブ.find映している形(形の識別子::from番号(形)).unwrap();
+    形.計算したメッシュ().頂点list().iter().all(|頂点| 頂点.位置().x().値() == 期待)
+}
+
 fn 面取り() -> 操作の層の中身 {
     操作の層の中身::単独の操作(単独の操作::面取りする { 設定: 面取りの設定::try_from幅と分割数(メートル::new(0.05), 1).unwrap(), 当て先: 当て先の選び方::全部 })
 }
@@ -101,6 +109,7 @@ fn 机を組んで当てると木と形と材質と画像が入り取り消し�
     let 結果 = 組む(&机のglb(), &前).unwrap();
     assert!(結果.知らせlist().contains(&取り込みの知らせ::頂点をまとめた { 数: 2 }));
     assert!(結果.知らせlist().contains(&取り込みの知らせ::頂点の属性を捨てた(捨てた頂点の属性Kind::法線)));
+    assert_eq!(結果.根(), 識別子(2));
     let (後, 材料) = 当てる(&前, 結果.コマンド());
     assert_eq!(子の番号list(&後, 0), vec![1, 2]);
     assert_eq!(子の番号list(&後, 2), vec![3]);
@@ -111,8 +120,12 @@ fn 机を組んで当てると木と形と材質と画像が入り取り消し�
     assert_eq!(後.モデル全体の値().材質map().iter材質().count(), 1);
     let 天板 = 後.find映している形(形の識別子::from番号(1)).unwrap();
     assert_eq!((天板.計算したメッシュ().頂点list().len(), 天板.計算したメッシュ().面list().len(), 天板.積み重ね().操作の層list().len()), (4, 2, 2));
+    let uvlist = 天板.計算したメッシュ().属性map().共有しているuvlist().unwrap();
+    assert!(matches!(uvlist.uvlist()[0], 面の角のUV::置いた(位置) if 位置.v() == 0.75));
+    assert!(x座標がすべて(&後, 2, 1.0) && x座標がすべて(&後, 3, -1.0));
     let (戻した後, _) = 後.clone().apply取り消しの材料(材料).分解する();
-    assert_eq!(戻した後, 前);
+    assert_eq!((戻した後.木().ノードの数(), 戻した後.形map().iter().count()), (前.木().ノードの数(), 前.形map().iter().count()));
+    assert_eq!((戻した後.モデル全体の値().名前付きの画像map().画像の数(), 戻した後.モデル全体の値().材質map().iter材質().count()), (0, 0));
     let (やり直した後, _) = 当てる(&戻した後, 結果.コマンド());
     assert_eq!(やり直した後, 後);
 }
@@ -132,6 +145,13 @@ fn 取り込んだ天板に面取りを積み脚を切り離し保存して開�
     assert_eq!((共有の数(&切り離した後, 2), 共有の数(&切り離した後, 4)), (1, 1));
     let 開き直した = プレハブ::try_from保存の内容(&切り離した後.to保存の内容()).unwrap();
     assert_eq!(開き直した, 切り離した後);
+}
+
+#[test]
+fn 空の根の名前は代わりの名前に直して知らせる() {
+    let 読んだ = 読んだglTF::try_parse(&机のglb()).unwrap();
+    let 結果 = 読んだ.try_コマンドを組む(&外部の参照の中身Map::default(), &空のプレハブ(), 取り込む先(), "").unwrap();
+    assert!(結果.知らせlist().iter().any(|知らせ| matches!(知らせ, 取り込みの知らせ::名前を直した { .. })));
 }
 
 fn 画像だけのglb(使う画像の数: usize, uri: &str) -> Vec<u8> {

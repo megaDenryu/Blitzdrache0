@@ -1,5 +1,6 @@
 //! 読んだプリミティブ: glTF のメッシュのプリミティブ1つから読んだ、頂点の位置・三角形・TEXCOORD_0。継ぎ目をまとめる前の、glTF の頂点の番号のままの値である。
 
+use blitz_design::{MValueObject, M不変Data};
 use gltf::{
     accessor::{DataType, Dimensions},
     Accessor, Primitive, Semantic,
@@ -15,6 +16,9 @@ pub(crate) struct 読んだプリミティブ {
     三角形list: Vec<[u32; 3]>,
     uvlist: Option<Vec<[f32; 2]>>,
 }
+
+impl M不変Data for 読んだプリミティブ {}
+impl MValueObject for 読んだプリミティブ {}
 
 impl 読んだプリミティブ {
     /// プリミティブの位置・索引・TEXCOORD_0 を読む。読めなければ、メッシュの名前を添えて断る。

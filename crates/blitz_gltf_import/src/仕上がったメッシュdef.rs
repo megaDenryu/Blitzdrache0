@@ -1,5 +1,7 @@
 //! 仕上がったメッシュ: glTF のメッシュ1つの、継ぎ目をまとめた後の頂点・三角形・面の角の UV・面ごとの材質。材質はまだ glTF の番号のままで、鏡写しの形はここから作る。
 
+use blitz_design::{MValueObject, M不変Data};
+
 /// 仕上がったメッシュとは、メッシュのプリミティブをまとめた後の、頂点の位置・三角形・面の角ごとの UV(glTF のまま。v は反転前)・面ごとの glTF の材質の番号のことである。三角形は1つ以上あり、頂点はどれも三角形から使われる。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 仕上がったメッシュ {
@@ -8,6 +10,9 @@ pub(crate) struct 仕上がったメッシュ {
     角のuvlist: Vec<[Option<[f32; 2]>; 3]>,
     面の材質list: Vec<Option<usize>>,
 }
+
+impl M不変Data for 仕上がったメッシュ {}
+impl MValueObject for 仕上がったメッシュ {}
 
 impl 仕上がったメッシュ {
     /// 頂点・三角形・面の角ごとの UV・面ごとの材質から作る。3つの面の列は同じ長さである。
