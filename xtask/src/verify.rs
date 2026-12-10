@@ -15,28 +15,28 @@ mod コード健康診断のログ保存先def;
 mod コード健康診断の実行error;
 #[path = "verify/コード健康診断の指定def.rs"]
 mod コード健康診断の指定def;
-#[path = "verify/コード健康診断の範囲def.rs"]
-mod コード健康診断の範囲def;
 #[path = "verify/コード健康診断の時間の履歴def.rs"]
 mod コード健康診断の時間の履歴def;
 #[path = "verify/コード健康診断の時間の行def.rs"]
 mod コード健康診断の時間の行def;
 #[path = "verify/コード健康診断の段def.rs"]
 mod コード健康診断の段def;
+#[path = "verify/コード健康診断の範囲def.rs"]
+mod コード健康診断の範囲def;
 #[path = "verify/コード健康診断の経過def.rs"]
 mod コード健康診断の経過def;
 #[path = "verify/ビルドのキャッシュの整理.rs"]
 mod ビルドのキャッシュの整理;
-#[path = "verify/ログ付きの出力係def.rs"]
-mod ログ付きの出力係def;
 #[path = "verify/ビルドの出力の全消去def.rs"]
 mod ビルドの出力の全消去def;
+#[path = "verify/ログ付きの出力係def.rs"]
+mod ログ付きの出力係def;
 #[path = "verify/工程の時間def.rs"]
 mod 工程の時間def;
-#[path = "verify/裏の段の管理def.rs"]
-mod 裏の段の管理def;
 #[path = "verify/裏の子プロセスdef.rs"]
 mod 裏の子プロセスdef;
+#[path = "verify/裏の段の管理def.rs"]
+mod 裏の段の管理def;
 
 use std::process::ExitCode;
 
@@ -49,8 +49,8 @@ use コード健康診断のログ保存先def::コード健康診断のログ�
 use コード健康診断の実行error::コード健康診断の実行Error;
 use コード健康診断の指定def::コード健康診断の指定;
 pub(crate) use コード健康診断の指定def::最初の失敗で止める指定の引数;
-pub(crate) use コード健康診断の範囲def::{マージの前を指定する引数, 定期のクリーンビルドを指定する引数};
 use コード健康診断の時間の履歴def::コード健康診断の時間の履歴;
+pub(crate) use コード健康診断の範囲def::{マージの前を指定する引数, 定期のクリーンビルドを指定する引数};
 use ビルドの出力の全消去def::ビルドの出力の全消去;
 
 pub fn コード健康診断を実行する(引数list: &[String]) -> ExitCode {
