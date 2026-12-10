@@ -5,7 +5,7 @@ export const 一覧の見出しのクラス = style({ fontSize: 見た目.文字
 
 export const 補足のクラス = style({ fontSize: 見た目.文字.小さい, color: 見た目.色.弱い文字, lineHeight: 1.6, overflowWrap: 'anywhere' })
 
-export const 足す欄のクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-start' })
+export const 場面を足すボタンの並びのクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-start' })
 
 export const 案内の属性 = { attribute: 'data-no-scene', value: { 場面なし: 'true' } } as const
 

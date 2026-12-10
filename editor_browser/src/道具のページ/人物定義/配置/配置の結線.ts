@@ -43,14 +43,14 @@ export class 配置の結線 {
         try {
             do {
                 this.映し直しを求められた = false
-                this.映して入力位置を置く()
+                this.映して予約があれば入力位置を置く()
             } while (this.映し直しを求められた)
         } finally {
             this.映し直している = false
         }
     }
 
-    private 映して入力位置を置く(): void {
+    private 映して予約があれば入力位置を置く(): void {
         const 素データ = this.状態.映した素データ()
         if (素データ === undefined) return
         this.画面を映す(素データ)
