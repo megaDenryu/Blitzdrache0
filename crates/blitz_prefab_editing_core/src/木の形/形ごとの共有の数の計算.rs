@@ -9,7 +9,7 @@ use super::{ゲームオブジェクトの木, 形ごとの共有の数Map, 共�
 
 impl ゲームオブジェクトの木 {
     /// 形ごとの、その形を指すゲームオブジェクトの数の表。木を1回だけ走査する。
-    pub fn calc形ごとの共有の数Map(&self) -> 形ごとの共有の数Map {
+    pub fn calc形ごとの共有の数map(&self) -> 形ごとの共有の数Map {
         let mut 数map: BTreeMap<形の識別子, usize> = BTreeMap::new();
         for (_, ノード) in self.iterノード() {
             let 指す形set: BTreeSet<形の識別子> = ノード.ゲームオブジェクト().iter指す形().collect();

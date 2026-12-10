@@ -12,7 +12,7 @@ impl 木の編集先<'_> {
     pub(super) fn check形をこのゲームオブジェクトだけのものにする(&self, 識別子: ゲームオブジェクトの識別子, 新しい形の識別子: 形の識別子) -> Result<木の書き換え, 木のコマンドの確認Error> {
         let (ノード, transform付き) = self.try_find_transform付きのノード(識別子)?;
         let 元の形 = ノード.ゲームオブジェクト().find形のコンポーネントが指す形().ok_or(木のコマンドの確認Error::形を持たない { ゲームオブジェクト: 識別子 })?;
-        if !self.木.calc形ごとの共有の数Map().find(元の形).is_some_and(|数| 数.共有しているか()) {
+        if !self.木.calc形ごとの共有の数map().find(元の形).is_some_and(|数| 数.共有しているか()) {
             return Err(木のコマンドの確認Error::形を共有していない { ゲームオブジェクト: 識別子, 形: 元の形 });
         }
         self.check発行できる形の識別子list(新しい形の識別子, 1)?;

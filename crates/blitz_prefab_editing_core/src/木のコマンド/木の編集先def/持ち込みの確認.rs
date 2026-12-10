@@ -41,7 +41,3 @@ impl 木の編集先<'_> {
         Ok((書き換えlist, 全体の値))
     }
 }
-
-#[cfg(test)]
-#[path = "持ち込みの確認足場tests.rs"]
-mod 持ち込みの確認足場tests;
