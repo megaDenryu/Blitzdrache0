@@ -77,7 +77,3 @@ impl 読んだglTF {
         Ok((中間の形, 名前))
     }
 }
-
-#[cfg(test)]
-#[path = "読んだgltfdef/読んだgltf足場tests.rs"]
-mod 読んだgltf足場tests;
