@@ -12,8 +12,6 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "アセットの識別子def.rs"]
-mod アセットの識別子def;
 #[path = "ゲームオブジェクトの名前def.rs"]
 mod ゲームオブジェクトの名前def;
 #[path = "ゲームオブジェクトの形.rs"]
@@ -39,7 +37,7 @@ mod 木の形;
 #[path = "近似したローカル変換def.rs"]
 mod 近似したローカル変換def;
 
-pub use アセットの識別子def::{アセットの識別子, アセットの識別子の生成Error};
+pub use blitz_editor_core::{アセットの識別子, アセットの識別子の生成Error};
 pub use ゲームオブジェクトの名前def::ゲームオブジェクトの名前;
 pub use ゲームオブジェクトの形::{Transform付きゲームオブジェクト, ゲームの物の型と参照, ゲームオブジェクト, 整理用ゲームオブジェクト};
 pub use ゲームオブジェクトの識別子def::ゲームオブジェクトの識別子;

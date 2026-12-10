@@ -8,10 +8,10 @@ use serde::{Deserialize, Serialize};
 
 use super::ノード素データdef::ノード素データ;
 use super::{プレハブのreadError, 今のプレハブの塊};
-use crate::プレハブ;
+use crate::{アセットの識別子, アセットの識別子の生成Error, プレハブ};
 
 #[derive(Serialize, Deserialize)]
-pub(super) struct プレハブの先頭データの素データ {
+pub(crate) struct プレハブの先頭データの素データ {
     pub(super) アセットの識別子: String,
     pub(super) ノードlist: Vec<ノード素データ>,
     pub(super) 次に発行するゲームオブジェクトの識別子: u32,
@@ -62,12 +62,26 @@ impl プレハブの先頭データの素データ {
         }
     }
 
-    pub(super) fn toバイト列(&self) -> Vec<u8> {
+    pub(crate) fn toバイト列(&self) -> Vec<u8> {
         serde_json::to_vec(self).unwrap_or_else(|理由| panic!("プレハブの先頭データの素データは JSON へ書ける(書けなかったのはバグである): {理由}"))
     }
 
-    pub(super) fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, プレハブのreadError> {
+    pub(crate) fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, プレハブのreadError> {
         Ok(serde_json::from_slice(バイト列)?)
+    }
+
+    // 先頭データに書いてあるアセットの識別子。32桁の16進の表記でなければ断る。
+    pub(crate) fn try_toアセットの識別子(&self) -> Result<アセットの識別子, アセットの識別子の生成Error> {
+        アセットの識別子::try_from表記(&self.アセットの識別子)
+    }
+
+    // アセットの識別子だけを替えた先頭データの素データ。ほかの項目は変えない。
+    #[must_use]
+    pub(crate) fn withアセットの識別子(self, 識別子: アセットの識別子) -> Self {
+        Self {
+            アセットの識別子: 識別子.to表記(),
+            ..self
+        }
     }
 
     // 形の目次の、形の識別子と塊の識別子。
