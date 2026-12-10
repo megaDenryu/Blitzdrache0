@@ -162,7 +162,7 @@ pub use 人物の識別子の生成error::人物の識別子の生成Error;
 pub use 人物の配置def::人物の配置;
 pub use 人物の配置ファイルdef::人物の配置ファイル;
 pub use 人物定義def::人物定義;
-pub use 人物定義のコマンドdef::{つながりの相手の番号, 会話の種類Kind, 会話の行の番号, 人物定義Command};
+pub use 人物定義のコマンドdef::{つながりCommand, つながりの相手の番号, プロフィールCommand, 会話の種類Kind, 会話の行Command, 会話の行の番号, 動機Command, 場面Command, 人物定義Command, 見出しCommand};
 pub use 人物定義のコマンドの確認error::人物定義のコマンドの確認Error;
 pub use 人物定義のファイルdef::人物定義のファイル;
 pub use 人物定義の書き換えdef::人物定義の書き換え;
