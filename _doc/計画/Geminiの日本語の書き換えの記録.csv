@@ -21,7 +21,7 @@ _doc/設計/カタログの口の実装の設計.md,f47d142074de5ec4812cdf6cd4a6
 _doc/設計/パネルの層の分解の実装の設計.md,4b0ed9bb1a91947b79b4f228862418b3c75c2232,2026-12-09
 _doc/設計/人物定義.md,c8f3927aba8280311aa62f2275868d5f67b3feee,2026-12-09
 _doc/設計/人物定義の形式とベイクの実装の設計.md,0ef49dde340fe9c9fcc93e8fa86721a3168614bb,2026-12-09
-_doc/設計/人物定義の書き方.md,b8570ca9db801fb54d46fdf62558fc77e4d8e442,2026-12-10
+_doc/設計/人物定義の書き方.md,4fbf3ad1b25e2b8512063dc278e3d43903532901,2026-12-10
 _doc/設計/機能配置の指針.md,5f30618cbb7680651879d6b90ef44ffad16414a0,2026-12-09
 _doc/設計/音の世界と声の再生.md,c5f1ace61e0245dfb405857533dd01d076bfee3c,2026-12-10
 crates/blitz_app/src/app.rs,2eb8abc60426a94ccd23b0222b033d2fe6d3c5a1,2026-12-10
@@ -1072,9 +1072,9 @@ crates/blitz_asset_compiler/src/地面へ置く係def.rs,79216f2ce74e8fff7067186
 crates/blitz_asset_compiler/src/地面へ置く係def/原型の群を置く.rs,6e50c2921b929ea307e5ac91cb56f17913ee39b0,2026-12-08
 crates/blitz_asset_compiler/src/地面へ置く係def/固定物を置く.rs,0372a6fae8f6df74da1c29cc98a758274e443547,2026-12-08
 crates/blitz_asset_compiler/src/地面へ置く係def/部品ごとの群を作る.rs,99f49e206691953a1257b771b8b28815e3a3f9d3,2026-12-08
-crates/blitz_asset_compiler/src/実行時形式へのコンパイル.rs,876fe20e60760e8e26c9f5c720336438991bda0a,2026-12-10
+crates/blitz_asset_compiler/src/実行時形式へのコンパイル.rs,a12afb26cef90c8db443edcf7b343d1c18fedcdc,2026-12-10
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/archetype_identity.rs,ddd2c9a9baa6b8e72112f275a91d8e3b9cd8388f,2026-12-08
-crates/blitz_asset_compiler/src/実行時形式へのコンパイル/compilation.rs,8d7ce660bbb26e69b2dfd4ac2622ef1e826dc821,2026-12-10
+crates/blitz_asset_compiler/src/実行時形式へのコンパイル/compilation.rs,0a946dda91aa08bae4b74b09baa6e919e13cff7e,2026-12-10
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/compilation/construction.rs,76081b62cf1f656f22f6139bacaadc1954843ed1,2026-12-10
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/compilation/wiring.rs,e22b9f58c12be0fe8dc270ab976c596b07b920a4,2026-12-08
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/error.rs,be3d8c9cdd62b3f7e2235fc7d2c64d1b32bc1d2b,2026-12-08
@@ -1115,12 +1115,13 @@ crates/blitz_asset_compiler/src/実行時形式へのコンパイル/コンパ�
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/ソースの形式.rs,7977034c24963bd49eb622bd4264c210fabffe04,2026-12-08
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/ソースの形式/地面の高さ格子の台帳.rs,61a673a6bf9fad4daa7c44e75925e69fc65454a2,2026-12-08
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/ベイクする声の素材def.rs,f700c6124f3541ad1560b45c00ecd2a4578e5b72,2026-12-10
-crates/blitz_asset_compiler/src/実行時形式へのコンパイル/世界に1つ置くアセット.rs,f110c7aa00ff69cc1e94a61817d76a0deba34ad7,2026-12-10
+crates/blitz_asset_compiler/src/実行時形式へのコンパイル/世界に1つ置くアセット.rs,b98cd246329c04679650a5eea7f298755284f2b7,2026-12-10
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/個体数の勘定def.rs,d8379b25eb1a10a758402eb2ae022538e30b8aef,2026-12-08
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/出力ルートへの書き込みの有無def.rs,7688f5d01b5a98d715c7b39ec9d29e511622099d,2026-12-08
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/前回のベイクdef.rs,7eb790f8cbab19668fd0dc6c06fc39f66ffb59c9,2026-12-10
-crates/blitz_asset_compiler/src/実行時形式へのコンパイル/声の素材のベイク.rs,f1d0dd2f2fbb1fb72c82084c064860fbc426924c,2026-12-10
-crates/blitz_asset_compiler/src/実行時形式へのコンパイル/実行時形式の書き出し係def.rs,868c17db737c44949fa556731b3376a5977b28ac,2026-12-10
+crates/blitz_asset_compiler/src/実行時形式へのコンパイル/台帳への記録kind.rs,c3bd1932e9d8564087b1c01a31ae10de91a9d0ae,2026-12-10
+crates/blitz_asset_compiler/src/実行時形式へのコンパイル/声の素材のベイク.rs,93dcd60379d57736d446659f4adfe33cd66f0d83,2026-12-10
+crates/blitz_asset_compiler/src/実行時形式へのコンパイル/実行時形式の書き出し係def.rs,0c1c21646a77abd63a188df3ce397561370ba77c,2026-12-10
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/宣言を取り込む係def.rs,76762830177dff12995517a65f290a93070192c6,2026-12-08
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/宣言を取り込む係def/アセット宣言を登録する.rs,f17ac6b93f1931a469a43390ee606a7fb8accf14,2026-12-08
 crates/blitz_asset_compiler/src/実行時形式へのコンパイル/宣言を取り込む係def/チャンク世界の取り込み.rs,68bef43304c7a89a5681bad8de4586b2dcd99ac5,2026-12-08
