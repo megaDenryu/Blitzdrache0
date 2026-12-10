@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{単位の量の生成Error, 単位変換Error};
 use blitz_model_editing_core::{利用者が付ける名前の生成Error, 押し出しの設定の生成Error, 元の形の項目の置き換えError, 鏡像の設定の生成Error, 面取りの設定の生成Error};
 
-/// 欄の確定Errorとは、利用者が欄で確定した値を、元の形の層・鏡像の設定・押し出しの設定・面取りの設定・グループの名前のどれかにできない理由のことである。
+/// 欄の確定Errorとは、利用者が欄で確定した値を、元の形の層・鏡像の設定・押し出しの設定・面取りの設定・グループの名前・シェイプキーの強さのどれかにできない理由のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) enum 欄の確定Error {
     /// 欄の値の種類が、その欄に合わない。欄の記述と確定した値の変換が同じ項目から作られているため、起きるのは配線の誤りである。
