@@ -6,6 +6,7 @@
     { "話者": "客", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } },
     { "話者": "セツ", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } },
     { "話者": "ミル", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } },
-    { "話者": "旅人", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } }
+    { "話者": "旅人", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } },
+    { "話者": "カヤ", "声の指定": { "software": "CeVIO AI", "speaker": "OИE" } }
   ]
 }
