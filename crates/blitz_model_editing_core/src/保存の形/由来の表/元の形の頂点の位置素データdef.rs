@@ -3,8 +3,8 @@
 use serde::{Deserialize, Serialize};
 
 use super::円柱の頂点の位置素データdef::円柱の頂点の位置素データ;
-use super::球の頂点の位置素データdef::球の頂点の位置素データ;
 use super::平面の頂点の位置素データdef::平面の頂点の位置素データ;
+use super::球の頂点の位置素データdef::球の頂点の位置素データ;
 use super::箱の頂点の位置素データdef::箱の頂点の位置素データ;
 use crate::{モデルの値の確認Error, 元の形の頂点の位置};
 

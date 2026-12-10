@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{既約分数の区間, 平面の頂点の位置};
+use crate::{平面の頂点の位置, 既約分数の区間};
 
 /// 平面のマス目とは、平面の、x(幅の向き)の上の既約分数の区間と z(奥行きの向き)の上の既約分数の区間の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]

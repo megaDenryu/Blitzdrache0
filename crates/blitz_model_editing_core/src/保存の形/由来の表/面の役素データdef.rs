@@ -2,9 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+use super::元の形の面の位置素データdef::元の形の面の位置素データ;
 use super::既約分数の区間素データdef::既約分数の区間素データ;
 use super::既約分数素データdef::既約分数素データ;
-use super::元の形の面の位置素データdef::元の形の面の位置素データ;
 use super::面取りの角の網の三角形の向き素データdef::面取りの角の網の三角形の向き素データ;
 use crate::{モデルの値の確認Error, 面の役};
 

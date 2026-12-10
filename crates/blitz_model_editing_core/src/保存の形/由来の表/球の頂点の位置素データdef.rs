@@ -2,18 +2,15 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::既約分数素データdef::既約分数素データ;
 use super::周の比素データdef::周の比素データ;
+use super::既約分数素データdef::既約分数素データ;
 use crate::{モデルの値の確認Error, 球の格子の点, 球の頂点の位置};
 
 #[derive(Serialize, Deserialize)]
 pub(crate) enum 球の頂点の位置素データ {
     南の極,
     北の極,
-    格子の点 {
-        経度の比: 周の比素データ,
-        緯度の比: 既約分数素データ,
-    },
+    格子の点 { 経度の比: 周の比素データ, 緯度の比: 既約分数素データ },
 }
 
 impl 球の頂点の位置素データ {

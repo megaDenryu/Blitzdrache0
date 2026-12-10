@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_model_editing_core::{利用者が付ける名前の生成Error, 基本形の種類, 形, 層の積み重ね};
+use blitz_model_editing_core::{利用者が付ける名前の生成Error, 基本形の種類, 層の積み重ね, 形};
 use blitz_prefab_editing_core::{
     ゲームオブジェクトの名前, ゲームオブジェクトの識別子, コンポーネントの指定, プレハブ, ローカル変換, 兄弟の中の添字, 共有される形, 形の名前, 新しいゲームオブジェクトの中身, 新しい形, 木Command
 };

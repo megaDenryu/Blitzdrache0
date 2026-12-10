@@ -3,8 +3,8 @@
 use serde::{Deserialize, Serialize};
 
 use super::円柱の面の位置素データdef::円柱の面の位置素データ;
-use super::球のマス目素データdef::球のマス目素データ;
 use super::平面のマス目素データdef::平面のマス目素データ;
+use super::球のマス目素データdef::球のマス目素データ;
 use super::箱の面のマス目素データdef::箱の面のマス目素データ;
 use crate::{モデルの値の確認Error, 元の形の面の位置};
 

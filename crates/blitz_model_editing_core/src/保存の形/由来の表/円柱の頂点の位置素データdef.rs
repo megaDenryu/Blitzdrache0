@@ -2,8 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::既約分数素データdef::既約分数素データ;
 use super::周の比素データdef::周の比素データ;
+use super::既約分数素データdef::既約分数素データ;
 use crate::{モデルの値の確認Error, 円柱の頂点の位置};
 
 #[derive(Serialize, Deserialize)]

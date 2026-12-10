@@ -5,18 +5,18 @@
 
 #[path = "層の中身/元の形の層def.rs"]
 mod 元の形の層def;
-#[path = "層の中身/基本形の種類def.rs"]
-mod 基本形の種類def;
 #[path = "層の中身/単独の操作def.rs"]
 mod 単独の操作def;
+#[path = "層の中身/基本形の種類def.rs"]
+mod 基本形の種類def;
 #[path = "層の中身/操作の層の中身def.rs"]
 mod 操作の層の中身def;
 #[path = "層の中身/要素と属性が位置に依らない操作def.rs"]
 mod 要素と属性が位置に依らない操作def;
 
 pub use 元の形の層def::元の形の層;
-pub use 基本形の種類def::基本形の種類;
 pub use 単独の操作def::単独の操作;
+pub use 基本形の種類def::基本形の種類;
 pub use 操作の層の中身def::操作の層の中身;
 
 pub(crate) use 要素と属性が位置に依らない操作def::要素と属性が位置に依らない操作;

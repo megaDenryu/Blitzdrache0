@@ -25,8 +25,8 @@ use crate::ファイルの中の形の識別子def::ファイルの中の形の�
 use crate::ファイルの中の形の識別子と更新番号def::ファイルの中の形の識別子と更新番号;
 use crate::モデルの配置def::モデルの配置;
 use crate::モデル編集の欄def::モデル編集の欄;
-use crate::映しているプレハブdef::映しているプレハブ;
 use crate::元の形の欄def::to元の形の層の欄list;
+use crate::映しているプレハブdef::映しているプレハブ;
 use crate::鏡像の欄def::鏡像の項目;
 use crate::面取りの欄def::面取りの項目;
 

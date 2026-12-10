@@ -4,7 +4,7 @@ use std::num::NonZeroU8;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{既約分数, 既約分数の区間, 元の形の分割数の生成Error};
+use crate::{元の形の分割数の生成Error, 既約分数, 既約分数の区間};
 
 const 分割数の上限: u8 = 64;
 

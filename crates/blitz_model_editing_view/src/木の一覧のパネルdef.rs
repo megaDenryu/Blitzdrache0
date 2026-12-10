@@ -33,12 +33,12 @@ mod 木の一覧の行の木;
 mod 木の並べ替えの操作def;
 #[path = "木の一覧のパネルdef/行の開閉def.rs"]
 mod 行の開閉def;
+#[path = "木の一覧のパネルdef/足すメニューの項目の木.rs"]
+mod 足すメニューの項目の木;
 #[path = "木の一覧のパネルdef/足す基準def.rs"]
 mod 足す基準def;
 #[path = "木の一覧のパネルdef/足す項目def.rs"]
 mod 足す項目def;
-#[path = "木の一覧のパネルdef/足すメニューの項目の木.rs"]
-mod 足すメニューの項目の木;
 
 use std::collections::BTreeSet;
 
