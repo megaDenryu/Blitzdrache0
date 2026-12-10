@@ -26,6 +26,8 @@ mod テストツール;
 mod アセットの識別子def;
 #[path = "アセットの識別子で開くerror.rs"]
 mod アセットの識別子で開くerror;
+#[path = "アセットの識別子で開く窓口def.rs"]
+mod アセットの識別子で開く窓口def;
 #[path = "アセットの識別子の表def.rs"]
 mod アセットの識別子の表def;
 #[path = "インスペクターの欄def.rs"]
