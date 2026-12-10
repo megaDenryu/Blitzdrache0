@@ -49,7 +49,11 @@ impl 再生の台本 {
         行list.sort_by_key(台本の行::経過時間);
         let 終える行の位置list: Vec<usize> = 行list.iter().enumerate().filter(|(_, 行)| 行.終える行か()).map(|(位置, _)| 位置).collect();
         let &[終える行の位置] = 終える行の位置list.as_slice() else {
-            return Err(if 終える行の位置list.is_empty() { 再生の台本のparseError::終える行が無い } else { 再生の台本のparseError::終える行が2つ以上ある });
+            return Err(if 終える行の位置list.is_empty() {
+                再生の台本のparseError::終える行が無い
+            } else {
+                再生の台本のparseError::終える行が2つ以上ある
+            });
         };
         match 行list.get(終える行の位置 + 1) {
             Some(後の行) => Err(再生の台本のparseError::終える行の後に行がある { 行番号: 後の行.行番号() }),

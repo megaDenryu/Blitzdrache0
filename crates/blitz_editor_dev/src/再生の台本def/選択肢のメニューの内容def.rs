@@ -45,7 +45,9 @@ impl 選択肢のメニューの内容 {
             if self.名前list.is_empty() {
                 再生の選択肢の検索Error::メニューが空 { 番号, 理由: self.空の理由() }
             } else {
-                再生の選択肢の検索Error::番号が範囲の外 { 番号, 選択肢の数: self.名前list.len() }
+                再生の選択肢の検索Error::番号が範囲の外 {
+                    番号, 選択肢の数: self.名前list.len()
+                }
             }
         })
     }

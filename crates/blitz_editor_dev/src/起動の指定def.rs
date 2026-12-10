@@ -2,14 +2,14 @@
 //! 引数の語を英字にするのは、`cargo xtask editor-four-views-gpu-time` と `cargo xtask editor-smoke` が渡す外部との約束であり、再生の台本の語は AI と人が本番の起動引数と並べて打つ外部との約束だからである。
 //! 描く回数の既定はこのファイルの `既定の描く回数` の1か所が持ち、`cargo xtask editor-smoke` は語とフォルダーだけを渡す。回数のコピーを2か所に持つと、片方だけを直した食い違いが起きるためである。
 
-#[path = "起動の指定def/画面の自動テストの計画def.rs"]
-mod 画面の自動テストの計画def;
-#[path = "起動の指定def/画面の自動テストの起動の指定def.rs"]
-mod 画面の自動テストの起動の指定def;
 #[path = "起動の指定def/再生の台本の引数のparse_error.rs"]
 mod 再生の台本の引数のparse_error;
 #[path = "起動の指定def/再生の台本の起動の指定def.rs"]
 mod 再生の台本の起動の指定def;
+#[path = "起動の指定def/画面の自動テストの計画def.rs"]
+mod 画面の自動テストの計画def;
+#[path = "起動の指定def/画面の自動テストの起動の指定def.rs"]
+mod 画面の自動テストの起動の指定def;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::ルートの生成Error;
@@ -20,9 +20,9 @@ use crate::シーンビュー4つのgpu時間の計測def::計測フォルダー
 use crate::描く回数def::{描く回数, 描く回数の生成Error};
 use crate::画面の自動テストdef::{シーンビュー4つの自動テストに要る描画の数, 通しの自動テストフォルダー};
 
+pub(crate) use 再生の台本の起動の指定def::再生の台本の起動の指定;
 pub(crate) use 画面の自動テストの計画def::画面の自動テストの計画;
 pub(crate) use 画面の自動テストの起動の指定def::画面の自動テストの起動の指定;
-pub(crate) use 再生の台本の起動の指定def::再生の台本の起動の指定;
 
 const シーンビュー4つのGPU時間の計測の語: &str = "--four-views-gpu-time";
 /// 画面の自動テストの語とは、画面の自動テストの起動を選ぶ引数 `--screen-check` を表す定数のことである。
