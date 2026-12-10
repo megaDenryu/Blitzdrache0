@@ -18,9 +18,13 @@ export const ファイルタブバーのクラス = style({
     overflowX: 'auto',
 })
 
+// 縦に並べるのは引き出しの中であり、そこでは開いているファイルが増えるので、高さを引き出しの4割までにして、その中でスクロールする。
 globalStyle(`${ファイルタブバーのクラス}[${向きの状態.attribute}="${向きの状態.value.縦}"]`, {
     flexDirection: 'column',
-    overflowX: 'visible',
+    flex: '0 0 auto',
+    maxHeight: '40%',
+    overflowX: 'hidden',
+    overflowY: 'auto',
 })
 
 export const タブの見出しのクラス = style({

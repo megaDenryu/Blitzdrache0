@@ -1,10 +1,15 @@
 import { style } from '@vanilla-extract/css'
 import { 見た目 } from '../道具のページの契約/共通の見た目.css.ts'
 
+// エクスプローラーは、左の列か引き出しの縦を使い切る。操作欄・場所・フォームは固定し、木の領域だけが縦の残りを埋めてスクロールする。
+// 画面が低すぎて固定の部分だけで縦が埋まるときだけ、最後の手段としてエクスプローラー全体がスクロールする。
 export const エクスプローラーのクラス = style({
     display: 'flex',
     flexDirection: 'column',
-    gap: '16px',
+    gap: '12px',
+    flex: '1 1 0',
+    minHeight: 0,
+    overflowY: 'auto',
     padding: 見た目.寸法.余白,
 })
 

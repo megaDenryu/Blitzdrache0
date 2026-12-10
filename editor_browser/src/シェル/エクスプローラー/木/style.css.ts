@@ -13,13 +13,22 @@ export const 選択の状態 = {
     value: { 選択中: 'true' },
 } as const
 
-// 木の領域だけをスクロールさせる。件数が増えうるのは木だけであり、場所とフォームは画面に残す。
+// 木の領域は、エクスプローラーの縦の残りを埋め、その中だけをスクロールさせる。件数が増えうるのは木だけであり、場所とフォームは固定して画面に残す。
+// 高さの下限は、操作欄とフォームだけで縦が埋まる低い画面でも、木の行が数行は見えるようにするためである。
 export const 領域のクラス = style({
     display: 'flex',
     flexDirection: 'column',
     gap: '2px',
-    maxHeight: '50dvh',
+    flex: '1 1 0',
+    minHeight: '8em',
     overflowY: 'auto',
+})
+
+export const 行の入れ物のクラス = style({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px',
+    flex: '0 0 auto',
 })
 
 export const 行の外枠のクラス = style({ display: 'flex', flexDirection: 'column' })

@@ -1,41 +1,39 @@
-import type { プロジェクトの中身の返事, プロジェクトフォルダーからの相対パスの表記 } from '../../../生成/Webの契約.ts'
-import type { 木のファイル, 木のフォルダー, 木のフォルダーの中身 } from './木の項目.ts'
-import { 木の組み立て, type 組み上がった木 } from './木の組み立て.ts'
-import { 種類の見出し } from './項目の文.ts'
+import { エクスプローラーのフォルダーの中身, type エクスプローラーのフォルダー } from './エクスプローラーのフォルダー.ts'
+import type { エクスプローラーのファイル } from './エクスプローラーのファイル.ts'
+import type { 木の位置 } from './木の位置.ts'
+import { 位置Map } from './位置Map.ts'
 
-// プロジェクトの木とは、プロジェクトの中身の返事(フォルダーとファイルの平らな2つの列)から組んだ、フォルダーの入れ子と、位置から項目を引く表のことである。
-// 入れ子は通信の形にせず、ブラウザが開閉と選択を持つために、ここで組む。
+// プロジェクトの木とは、プロジェクトの中身の返事(フォルダーとファイルの平らな2つの列)から組んだ、フォルダーの入れ子と、位置から項目を探す表のことである。
+// 入れ子は通信の形にせず、ブラウザが開閉と選択を持つために、木の組み立てが組む。
 export class プロジェクトの木 {
-    // 空の木とは、まだ中身を取得していないときの、項目が1つも無い木のことである。
-    static readonly 空 = new プロジェクトの木({ 直下: { フォルダーList: [], ファイルList: [] }, フォルダーMap: new Map(), ファイルMap: new Map() }, [])
+    // 空の木とは、まだ中身を取得していないか、取得に失敗したときの、項目が1つも無い木のことである。
+    static readonly 空 = new プロジェクトの木(new エクスプローラーのフォルダーの中身(), new 位置Map(), new 位置Map())
 
-    private constructor(
-        private readonly 組み上がり: 組み上がった木,
-        private readonly 種類の見出しList: readonly string[],
-    ) {}
+    private readonly 見出しList: readonly string[]
 
-    static 作る(返事: プロジェクトの中身の返事): プロジェクトの木 {
-        const 組み立て = new 木の組み立て()
-        返事.フォルダーlist.forEach((位置) => 組み立て.フォルダーを足す(位置))
-        返事.ファイルlist.forEach((ファイル) => 組み立て.ファイルを足す(ファイル.位置, ファイル))
-        const 見出しList = [...new Set(返事.ファイルlist.map((ファイル) => 種類の見出し(ファイル.種類)))].sort((左, 右) => 左.localeCompare(右, 'ja'))
-        return new プロジェクトの木(組み立て.並べて組み上げる(), 見出しList)
+    constructor(
+        private readonly 直下の中身: エクスプローラーのフォルダーの中身,
+        private readonly フォルダー表: 位置Map<エクスプローラーのフォルダー>,
+        private readonly ファイル表: 位置Map<エクスプローラーのファイル>,
+    ) {
+        const 見出しSet = new Set(ファイル表.値List().map((ファイル) => ファイル.種類の見出し()))
+        this.見出しList = [...見出しSet].sort((左, 右) => 左.localeCompare(右, 'ja'))
     }
 
-    直下(): 木のフォルダーの中身 {
-        return this.組み上がり.直下
+    直下(): エクスプローラーのフォルダーの中身 {
+        return this.直下の中身
     }
 
-    フォルダーを探す(位置: プロジェクトフォルダーからの相対パスの表記): 木のフォルダー | undefined {
-        return this.組み上がり.フォルダーMap.get(位置)
+    フォルダーを探す(位置: 木の位置): エクスプローラーのフォルダー | undefined {
+        return this.フォルダー表.探す(位置)
     }
 
-    ファイルを探す(位置: プロジェクトフォルダーからの相対パスの表記): 木のファイル | undefined {
-        return this.組み上がり.ファイルMap.get(位置)
+    ファイルを探す(位置: 木の位置): エクスプローラーのファイル | undefined {
+        return this.ファイル表.探す(位置)
     }
 
-    // 木のファイルに出てくる種類の見出しの、重複の無い並びである。種類の絞り込みの候補になる。
+    // 木に出てくるファイルの種類の見出しを、重複なく集めたものである。種類の絞り込みの候補になる。
     ファイルの種類の見出しList(): readonly string[] {
-        return this.種類の見出しList
+        return this.見出しList
     }
 }
