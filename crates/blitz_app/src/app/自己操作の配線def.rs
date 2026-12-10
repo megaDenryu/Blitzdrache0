@@ -21,25 +21,23 @@ use blitz_file::絶対ファイルパス;
 use blitz_math::メートル;
 
 use crate::error::起動Error;
-use crate::開発用の入力の台本def::開発用の入力の台本;
-use blitz_game_host::入力状態;
 use crate::smoke::平行投影の完全な描き方の計画::平行投影の自動テストの世界;
 use crate::smoke::{スモークアクション, スモーク実行, 書き換えの適用の待ち合わせ};
+use crate::開発用の入力の台本def::開発用の入力の台本;
+use blitz_game_host::入力状態;
 use blitz_running_world::描画機会の番号;
 use 個体詳細段探査def::個体詳細段探査;
 
 pub(in crate::app) struct 自己操作の配線 {
-    スモーク実行: Option<スモーク実行>,     // `--frames`で起動したときだけ`Some`
-    個体詳細段探査: Option<個体詳細段探査>, // `--lod-probe-step`指定時だけ`Some`
+    スモーク実行: Option<スモーク実行>,      // `--frames`で起動したときだけ`Some`
+    個体詳細段探査: Option<個体詳細段探査>,  // `--lod-probe-step`指定時だけ`Some`
     入力の台本: Box<dyn 開発用の入力の台本>, // 差し込まれなければ何も与えない入力の台本
 }
 
 impl 自己操作の配線 {
     /// `--frames`か`--smoke`で起動したときだけスモーク実行を受け取り、`--lod-probe-step`を指定したときだけ探査の刻みを受け取る。入力の台本は、開発の道具が差し込んだもの(本番では何も与えない入力の台本)を受け取る。
     pub(in crate::app) fn fromスモーク実行と個体詳細段探査刻みと入力の台本(
-        スモーク実行: Option<スモーク実行>,
-        個体詳細段探査刻み: Option<メートル>,
-        入力の台本: Box<dyn 開発用の入力の台本>,
+        スモーク実行: Option<スモーク実行>, 個体詳細段探査刻み: Option<メートル>, 入力の台本: Box<dyn 開発用の入力の台本>
     ) -> Self {
         Self {
             スモーク実行,

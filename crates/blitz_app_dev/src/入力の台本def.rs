@@ -31,11 +31,7 @@ pub(crate) struct 入力の台本 {
 impl 入力の台本 {
     /// 台本の文字列を行ごとに解析して作る。読めない行が1つでもあれば、行番号とその行を含むエラーを返す。
     pub(crate) fn try_parse文字列(文字列: &str) -> Result<Self, 入力の台本のparseError> {
-        let mut 行list = 文字列
-            .lines()
-            .enumerate()
-            .filter_map(|(位置, 行)| 台本の行::try_parse行(位置 + 1, 行).transpose())
-            .collect::<Result<Vec<_>, _>>()?;
+        let mut 行list = 文字列.lines().enumerate().filter_map(|(位置, 行)| 台本の行::try_parse行(位置 + 1, 行).transpose()).collect::<Result<Vec<_>, _>>()?;
         行list.sort_by_key(台本の行::描画機会);
         Ok(Self { 行list, 次に与える行の位置: 0 })
     }
