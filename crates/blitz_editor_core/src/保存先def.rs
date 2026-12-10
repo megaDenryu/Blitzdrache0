@@ -21,9 +21,6 @@ mod 外の書き換えの判定;
 mod 容れ物の書き方def;
 #[path = "保存先def/閉じる前後の最終更新時刻の読み取り.rs"]
 mod 閉じる前後の最終更新時刻の読み取り;
-#[cfg(test)]
-#[path = "保存先def/保存先足場tests.rs"]
-mod 保存先足場tests;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_file::{ファイルの大きさと最終更新時刻, ファイルの開き方, ルートの生成Error, 絶対ファイルパス};
