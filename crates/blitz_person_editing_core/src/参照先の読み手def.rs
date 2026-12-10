@@ -9,8 +9,6 @@
 mod ファイルの版def;
 #[path = "参照先の読み手def/一覧に載せた人物def.rs"]
 mod 一覧に載せた人物def;
-#[path = "参照先の読み手def/人物のファイルの並びdef.rs"]
-mod 人物のファイルの並びdef;
 #[path = "参照先の読み手def/人物の一覧def.rs"]
 mod 人物の一覧def;
 #[path = "参照先の読み手def/人物の覚えdef.rs"]

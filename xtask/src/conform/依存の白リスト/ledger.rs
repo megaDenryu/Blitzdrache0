@@ -52,7 +52,7 @@
 //! blitz_editor_core はネイティブ版エディターの層3であり、画面(egui・sengen_egui)も描画(blitz_render・blitz_engine)もゲームドメインも知らない。
 //! 保存に一時ファイル経由の書き込みを、型の設計上の役割の宣言に blitz_design を使う(参照: 同「判断3」「判断17」)。
 //! blitz_editor_web_core は Web の契約(クレート名は仮の名前)であり、層3と、パスの基盤と、通信の形の serde と serde_json だけを知り、axum・tokio・画面・ゲートウェイを知らない(参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」)。
-//! blitz_editor_web_core と blitz_spec_editing_web と blitz_story_editing_web の ts-rs は、機能 typescript のときだけ、ブラウザが使う TypeScript の型を Rust の型から生成するための依存である(参照: `_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md`「持ち主と依存の向き」)。
+//! blitz_editor_web_core と blitz_spec_editing_web と blitz_story_editing_web と blitz_person_editing_web の ts-rs は、機能 typescript のときだけ、ブラウザが使う TypeScript の型を Rust の型から生成するための依存である(参照: `_doc/設計/エディターのWeb配信基盤の第2段の実装の設計.md`「持ち主と依存の向き」)。
 //! blitz_editor_gateway は Web ゲートウェイであり、Web の契約と、HTTP の axum と非同期の tokio と、通知を JSON にする serde_json と thiserror と、Web の画面フォルダーのファイルを配る tower-http と、そのフォルダーを絶対パスの型で持つ blitz_file だけを知り、層3・道具・画面・ゲームを知らない(参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」「判断1」「判断9」)。
 //! blitz_story_editing_core は物語編集の道具のコア(層5のうち画面と Web を持たない側)であり、層3と、保存の形の ron と serde と、失敗の型の thiserror だけを知り、Web の契約と ts-rs を知らない。ron は移植元の保存の形(RON)を変換せずに読み書きするための依存であり、この行にだけ書く(参照: `_doc/設計/エディターのWeb配信基盤の第3段前半の実装の設計.md`「持ち主と依存の向き」)。
 //! blitz_story_editing_web は物語編集の道具の通信の変換であり、道具のコアと層3と Web の契約と通信の形の serde と、失敗の型の thiserror だけを知る。保存の形の素データはコアの中に閉じるため、通信の形の素データは別の型にし、コアは Web の契約を知らない(参照: 同「持ち主と依存の向き」「道具の通信の変換と通信の形」)。
@@ -193,6 +193,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 66] = [
         ],
     ), // 人物定義の核(層5)。エンジンも描画もゲームも実行時の形も知らない。blitz_audio は声のフォルダーの WAV を読むため
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
+    ("blitz_person_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_person_editing_core", "blitz_progress", "serde", "thiserror", "ts-rs"]), // 人物定義の道具の通信の変換(層5)。表示用の素データのために、人物の核の参照先の読み手と判定を使う。ts-rs は機能 typescript のときだけ
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "serde", "serde_json", "thiserror"]), // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)
@@ -470,6 +471,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 66] = [
             "blitz_render",
             "blitz_running_world", // feature 試遊のときだけ入る任意の依存。再生の層の実装が動いている世界を起動して進める
             "blitz_scene_conversion",
+            "blitz_person_editing_web",    // 人物定義の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_spec_editing_web",      // 仕様編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_story_editing_web",     // 物語編集の道具を、ビルドの種類と起動の仕方に依らず登録する
             "blitz_timeline_editing_core", // タイムラインのファイルの種類を、Web の変換を持たない種類として登録し、プロジェクトフォルダーのファイルとして作る・開く

@@ -18,11 +18,6 @@ impl 場面の番号 {
         Self { 位置 }
     }
 
-    // 1から数える場面番号から作る。場面番号は1以上であり、0が来ても最初の場面として扱う。
-    pub(crate) fn from1始まりの場面番号(場面番号: usize) -> Self {
-        Self { 位置: 場面番号.saturating_sub(1) }
-    }
-
     /// 0から数えた位置。
     pub fn 位置(&self) -> usize {
         self.位置
@@ -30,6 +25,6 @@ impl 場面の番号 {
 
     /// 1から数える場面番号。警告の文と `場面の警告` の `場面番号` と同じ数え方である。
     pub fn to1始まりの場面番号(&self) -> usize {
-        self.位置.saturating_add(1)
+        self.位置 + 1
     }
 }

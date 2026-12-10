@@ -44,7 +44,7 @@ pub(super) const 一覧: &[コマンド項目] = &[
     ),
     コマンド項目::new(
         "型契約の書き出し",
-        "  contract-export  editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを、型を生成するクレート(blitz_editor_web_core・blitz_story_editing_web・blitz_spec_editing_web)の型からeditor_browser/src/生成配下のファイルを生成し直す",
+        "  contract-export  editor_serverのRust側の型からeditor_web/src/生成配下のTypeScript契約ファイルを、型を生成するクレート(blitz_editor_web_core・blitz_story_editing_web・blitz_spec_editing_web・blitz_person_editing_web)の型からeditor_browser/src/生成配下のファイルを生成し直す",
     ),
     コマンド項目::new(
         "エディターのインストーラーの組み立て",

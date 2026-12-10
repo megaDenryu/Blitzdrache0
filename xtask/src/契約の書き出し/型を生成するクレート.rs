@@ -29,7 +29,7 @@ pub(crate) struct 型を生成するクレート {
 }
 
 /// 型を生成するクレートの一覧。生成物の名前は互いに重ならない。クレートを足すときは、`verify/コード健康診断の段def.rs` の `型を生成する機能` にもそのクレートの機能 `typescript` を足す(足さないと clippy と test がそのクレートの derive と bin を見ない)。
-pub(crate) const 型を生成するクレートの一覧: [型を生成するクレート; 3] = [
+pub(crate) const 型を生成するクレートの一覧: [型を生成するクレート; 4] = [
     型を生成するクレート {
         クレートの名前: "blitz_editor_web_core",
         実行ファイルの名前: "web_core_typescript",
@@ -44,6 +44,11 @@ pub(crate) const 型を生成するクレートの一覧: [型を生成するク
         クレートの名前: "blitz_spec_editing_web",
         実行ファイルの名前: "spec_editing_typescript",
         生成物の名前: 生成物の名前("仕様編集"),
+    },
+    型を生成するクレート {
+        クレートの名前: "blitz_person_editing_web",
+        実行ファイルの名前: "person_editing_typescript",
+        生成物の名前: 生成物の名前("人物定義"),
     },
 ];
 
