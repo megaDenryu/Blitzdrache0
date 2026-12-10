@@ -4,7 +4,7 @@
 //! 開く・保存するときは、外の層が表記を `プロジェクトフォルダーからの相対パス` へ検査して読み直す。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_file::{名前の生成Error, 相対ファイルパス};
+use blitz_file::相対ファイルパス;
 
 use crate::プロジェクトフォルダーの中のフォルダーの位置def::表記にドットで始まる成分があるか;
 use crate::ファイルの拡張子;
@@ -21,11 +21,6 @@ impl MValueObject for プロジェクトフォルダーの中のファイルの�
 impl プロジェクトフォルダーの中のファイルの位置 {
     pub(crate) fn from相対ファイルパス(ファイル: 相対ファイルパス) -> Self {
         Self { ファイル }
-    }
-
-    // 斜線で区切った表記から作る。成分のどれかが名前の規則を破れば作れない理由を返す。
-    pub(crate) fn try_from斜線で区切った表記(表記: &str) -> Result<Self, 名前の生成Error> {
-        Ok(Self::from相対ファイルパス(相対ファイルパス::try_from斜線で区切った表記(表記)?))
     }
 
     /// 斜線で区切った表記。外の層が通信の型へ写すときに読む。
