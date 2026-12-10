@@ -2,7 +2,7 @@ import type { 基準, 取り消しとやり直しの返事, プロジェクト�
 import type { Web通信, 通信の結果 } from '../../通信/index.ts'
 import type { ファイルタブ } from '../モデル/ファイルタブ.ts'
 import type { シェルのモデル } from '../モデル/シェルのモデル.ts'
-import type { 保存先の一覧の取得係 } from './保存先の一覧の取得係.ts'
+import type { プロジェクトの中身の取得係 } from './プロジェクトの中身の取得係.ts'
 import type { ファイルタブの同期係 } from './ファイルタブの同期係.ts'
 import type { 送信の失敗を扱う係 } from './送信の失敗を扱う係.ts'
 
@@ -14,7 +14,7 @@ export class 編集の操作係 {
         private readonly モデル: シェルのモデル,
         private readonly 同期係: ファイルタブの同期係,
         private readonly 失敗の扱い: 送信の失敗を扱う係,
-        private readonly 一覧係: 保存先の一覧の取得係,
+        private readonly 中身係: プロジェクトの中身の取得係,
     ) {}
 
     取り消す(): Promise<void> {
@@ -36,10 +36,10 @@ export class 編集の操作係 {
         }
         タブ.保存済みかを写す(結果.値.基準, 結果.値.保存済みか)
         this.モデル.知らせる(`「${タブ.名前()}」を保存した`)
-        await this.一覧係.取得し直す()
+        await this.中身係.取得し直す()
     }
 
-    // 名前を付けて保存した編集ファイルは、版を進めずに保存先が替わる。返事の保存先をタブへ写し、保存先の一覧を取り直す。古い保存先のファイルは残る。
+    // 名前を付けて保存した編集ファイルは、版を進めずに保存先が替わる。返事の保存先をタブへ写し、プロジェクトの中身を取り直す。古い保存先のファイルは残る。
     async 名前を付けて保存する(保存先: プロジェクトフォルダーからの相対パスの表記): Promise<void> {
         const タブ = this.送れるタブ()
         if (タブ === null) return
@@ -55,7 +55,7 @@ export class 編集の操作係 {
         }
         タブ.保存先を写す(結果.値.基準, 保存先, 結果.値.保存済みか)
         this.モデル.知らせる(`「${保存先}」へ名前を付けて保存した`)
-        await this.一覧係.取得し直す()
+        await this.中身係.取得し直す()
     }
 
     private async 取り消しかやり直す(
