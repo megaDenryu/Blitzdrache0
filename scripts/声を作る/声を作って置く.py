@@ -10,7 +10,7 @@ import wavの形を調べる
 from 作った結果 import 作った結果, 作れなかった行
 from 声のフォルダー import 声のフォルダー, 置いた結果
 from 声の型 import 作る声, 失敗の原因, 声の依頼Error, 声の指定, 声を受け取った
-from 揃い具合を出す import print進み具合の行
+from 過不足の一覧を出す import print進み具合の行
 
 
 def 作って置く(声List: tuple[作る声, ...], 置き場: 声のフォルダー) -> 作った結果:

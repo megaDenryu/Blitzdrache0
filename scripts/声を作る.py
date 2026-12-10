@@ -1,8 +1,8 @@
-"""声を作る: 台詞の行ごとの声(WAV)を ONE.O.NET に頼んで `声/` へそろえ、声の揃い具合を出す。
+"""声を作る: 台詞の行ごとの声(WAV)を ONE.O.NET に頼んで `声/` へそろえ、声の過不足の一覧を出す。
 
 呼び出し側との約束:
-  python scripts/声を作る.py --project <プロジェクトフォルダー>          声の無い台詞の声を作ってから、揃い具合を出す
-  python scripts/声を作る.py --project <プロジェクトフォルダー> --list   ONE.O.NET に触らず、声のフォルダーを変えず、揃い具合だけを出す
+  python scripts/声を作る.py --project <プロジェクトフォルダー>          声の無い台詞の声を作ってから、過不足の一覧を出す
+  python scripts/声を作る.py --project <プロジェクトフォルダー> --list   ONE.O.NET に触らず、声のフォルダーを変えず、声の過不足の一覧だけを出す
   リポジトリのルートで走らせる。相対パスの --project は、走らせた場所を基準にする。Python 3.11 以上、標準ライブラリだけで動く。
   先に ONE.O.NET(http://localhost:7601 に固定)と音声ソフトを起動しておく(既定の使い方で、作る声があるとき)。
 読むもの:
@@ -10,7 +10,7 @@
   `cargo xtask list-dialogue --project <絶対パス> --json` の標準出力(この道具が子プロセスで1回走らせる。cargo のビルドが走るので時間がかかる)
 書くもの:
   <プロジェクトフォルダー>/声/<台詞の識別子>.wav  まだ無い識別子だけ。書きかけは `<識別子>.<プロセスの番号>.書きかけ` に書き終えてから名前を変える
-標準出力: 進み具合と揃い具合の文(UTF-8)。機械で読む出力は無い。
+標準出力: 進み具合と声の過不足の一覧の文(UTF-8)。機械で読む出力は無い。
 終了コード:
   0  頼まれたことを全部した(声の指定が無い話者・台詞の一覧に無い声などがあっても、並べるだけで0である)
   1  台詞の一覧を得られない・声の指定の表を読めない・ONE.O.NET に頼めない・1行でも声を作れなかった
@@ -30,8 +30,8 @@ from 声の型 import 道具のError  # noqa: E402
 from 台詞の一覧を得る import read台詞の一覧  # noqa: E402
 from 声の指定の表を読む import read声の指定の表  # noqa: E402
 from 声を作って置く import 作って置く  # noqa: E402
-from 揃い具合を決める import calc揃い具合  # noqa: E402
-from 揃い具合を出す import print作った結果, print揃い具合  # noqa: E402
+from 過不足の一覧を作る import calc声の過不足の一覧  # noqa: E402
+from 過不足の一覧を出す import print作った結果, print声の過不足の一覧  # noqa: E402
 
 リポジトリのルート = Path(__file__).resolve().parent.parent
 
@@ -49,9 +49,9 @@ def main(引数List: list[str]) -> int:
 
 
 def _引数を解釈する(引数List: list[str]) -> argparse.Namespace:
-    解釈器 = argparse.ArgumentParser(description="台詞の行ごとの声を ONE.O.NET に頼んで声/ へそろえ、揃い具合を出す")
+    解釈器 = argparse.ArgumentParser(description="台詞の行ごとの声を ONE.O.NET に頼んで声/ へそろえ、過不足の一覧を出す")
     解釈器.add_argument("--project", required=True, help="プロジェクトフォルダー")
-    解釈器.add_argument("--list", action="store_true", help="ONE.O.NET に触らず、揃い具合だけを出す")
+    解釈器.add_argument("--list", action="store_true", help="ONE.O.NET に触らず、声の過不足の一覧だけを出す")
     return 解釈器.parse_args(引数List)
 
 
@@ -59,13 +59,13 @@ def _走らせる(プロジェクトフォルダー: Path, 一覧だけか: bool
     台詞 = read台詞の一覧(リポジトリのルート, プロジェクトフォルダー)
     表 = read声の指定の表(プロジェクトフォルダー)
     置き場 = 声のフォルダー.fromプロジェクトフォルダー(プロジェクトフォルダー)
-    最初の状況 = calc揃い具合(台詞, 表, 置き場.iter名前())
+    最初の状況 = calc声の過不足の一覧(台詞, 表, 置き場.iter名前())
     if 一覧だけか:
-        print揃い具合(最初の状況)
+        print声の過不足の一覧(最初の状況)
         return 0
     結果 = 作って置く(最初の状況.作る声List, 置き場)
     print作った結果(結果)
-    print揃い具合(calc揃い具合(台詞, 表, 置き場.iter名前()))
+    print声の過不足の一覧(calc声の過不足の一覧(台詞, 表, 置き場.iter名前()))
     return 1 if 結果.作れなかった行List or 結果.全体の失敗 is not None else 0
 
 
