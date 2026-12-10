@@ -3,7 +3,7 @@ import type { Web通信 } from '../../通信/index.ts'
 import type { シェルのモデル } from '../モデル/シェルのモデル.ts'
 import type { プロジェクトの中身の取得係 } from './プロジェクトの中身の取得係.ts'
 import type { ファイルタブの同期係 } from './ファイルタブの同期係.ts'
-import type { 送る前の確かめ } from './送る前の確かめ.ts'
+import type { 送る前の確認 } from './送る前の確認.ts'
 import type { 送信の失敗を扱う係 } from './送信の失敗を扱う係.ts'
 
 // 保存と読み直しの係とは、選んでいるファイルタブの保存(比べて断る・上書きする)と、保存先からの読み直しを送る係のことである。
@@ -15,7 +15,7 @@ export class 保存と読み直しの係 {
         private readonly 同期係: ファイルタブの同期係,
         private readonly 失敗の扱い: 送信の失敗を扱う係,
         private readonly 中身係: プロジェクトの中身の取得係,
-        private readonly 送る前: 送る前の確かめ,
+        private readonly 送る前: 送る前の確認,
     ) {}
 
     async 保存する(扱い: 外の書き換えの扱いの表記): Promise<void> {
