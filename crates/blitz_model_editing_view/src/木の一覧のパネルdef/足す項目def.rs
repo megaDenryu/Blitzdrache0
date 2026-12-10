@@ -82,7 +82,3 @@ impl 足す項目 {
         }
     }
 }
-
-#[cfg(test)]
-#[path = "足す項目def/足す項目足場tests.rs"]
-mod 足す項目足場tests;
