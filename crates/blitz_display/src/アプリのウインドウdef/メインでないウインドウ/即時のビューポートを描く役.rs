@@ -43,6 +43,10 @@ pub(in crate::アプリのウインドウdef) struct 表へ実行の開始を知
 impl<画面: UIを描く画面 + ?Sized> UIを描く画面 for 表へ実行の開始を知らせる画面<'_, 画面> {
     type 操作 = 画面::操作;
 
+    fn on_eguiの実行前に入力を受けた(&mut self, 入力: &mut egui::RawInput) {
+        self.画面.on_eguiの実行前に入力を受けた(入力);
+    }
+
     fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作> {
         self.表.borrow_mut().画面の実行を始める();
         self.画面.render_ui(コンテキスト)
