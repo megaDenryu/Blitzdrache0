@@ -3,19 +3,19 @@
 //! 参照: `_doc/設計/ゲームオブジェクトのギズモの実装の設計.md` の契約K3・K4。
 
 use blitz_chunk_editing_core::選んでいる配置情報のTransform;
-use blitz_model_editing_view::ゲームオブジェクトの仮のローカル変換;
+use blitz_model_editing_view::{ゲームオブジェクトのギズモの対象, ゲームオブジェクトの仮のローカル変換};
 
-/// 描く側へ渡すギズモの仮の値とは、ファイルに揃える表示へ渡す配置情報の仮のTransformか、置き方Mapへ渡すゲームオブジェクトの仮のローカル変換のことである。
-pub(crate) enum 描く側へ渡すギズモの仮の値 {
-    配置情報の仮のtransform(選んでいる配置情報のTransform),
-    ゲームオブジェクトの仮のローカル変換(ゲームオブジェクトの仮のローカル変換),
+/// 描く側へ渡すギズモの仮の値とは、ファイルに揃える表示へ渡す配置情報のTransformか、置き方Mapへ渡すローカル変換を作るゲームオブジェクトの対象を借りた値のことである。
+pub(crate) enum 描く側へ渡すギズモの仮の値<'借り> {
+    配置情報の仮のtransform(&'借り 選んでいる配置情報のTransform),
+    ゲームオブジェクトの仮のローカル変換(&'借り ゲームオブジェクトのギズモの対象),
 }
 
-impl 描く側へ渡すギズモの仮の値 {
+impl 描く側へ渡すギズモの仮の値<'_> {
     /// ファイルに揃える表示へ渡す、配置情報の仮のTransform。置き方Mapへ渡す値なら無い。
     pub(super) fn into配置情報の仮のtransform(self) -> Option<選んでいる配置情報のTransform> {
         match self {
-            Self::配置情報の仮のtransform(transform) => Some(transform),
+            Self::配置情報の仮のtransform(transform) => Some(transform.clone()),
             Self::ゲームオブジェクトの仮のローカル変換(_) => None,
         }
     }
@@ -24,7 +24,7 @@ impl 描く側へ渡すギズモの仮の値 {
     pub(super) fn ゲームオブジェクトの仮のローカル変換(&self) -> Option<ゲームオブジェクトの仮のローカル変換> {
         match self {
             Self::配置情報の仮のtransform(_) => None,
-            Self::ゲームオブジェクトの仮のローカル変換(仮のローカル変換) => Some(*仮のローカル変換),
+            Self::ゲームオブジェクトの仮のローカル変換(対象) => Some(対象.to仮のローカル変換()),
         }
     }
 }
