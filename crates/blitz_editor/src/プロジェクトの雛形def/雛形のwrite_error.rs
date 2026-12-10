@@ -6,7 +6,7 @@ pub(crate) enum 雛形のwriteError {
     #[error("素材フォルダーを作れない: {0}")]
     素材フォルダーを作れない(std::io::Error),
     #[error(".gitattributes を書けない: {0}")]
-    属性のファイルを書けない(std::io::Error),
+    gitattributesを書けない(std::io::Error),
     #[error(".gitignore を書けない: {0}")]
-    無視のファイルを書けない(std::io::Error),
+    gitignoreを書けない(std::io::Error),
 }

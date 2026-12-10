@@ -18,11 +18,11 @@ export class 編集の操作係 {
     ) {}
 
     取り消す(): Promise<void> {
-        return this.取り消しかやり直す('取り消し', (基準) => this.通信.取り消す(基準), '取り消せる項目が無い')
+        return this.取り消しかやり直しを送る('取り消し', (基準) => this.通信.取り消す(基準), '取り消せる項目が無い')
     }
 
     やり直す(): Promise<void> {
-        return this.取り消しかやり直す('やり直し', (基準) => this.通信.やり直す(基準), 'やり直せる項目が無い')
+        return this.取り消しかやり直しを送る('やり直し', (基準) => this.通信.やり直す(基準), 'やり直せる項目が無い')
     }
 
     async 保存する(): Promise<void> {
@@ -58,7 +58,7 @@ export class 編集の操作係 {
         await this.中身係.取得し直す()
     }
 
-    private async 取り消しかやり直す(
+    private async 取り消しかやり直しを送る(
         操作: string,
         呼ぶ: (基準: 基準) => Promise<通信の結果<取り消しとやり直しの返事>>,
         項目が無いときの文: string,

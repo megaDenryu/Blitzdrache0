@@ -30,11 +30,11 @@ impl プロジェクトの中身 {
     // 登録した拡張子の列は、復旧の候補の元のファイルが、登録した種類のファイルかを決めるために使う。
     pub(crate) fn fromたどった結果(結果: プロジェクトフォルダーをたどった結果, 登録した拡張子list: &[ファイルの拡張子]) -> Self {
         let (フォルダーlist, 通常のファイルlist, 自動保存のファイルlist, 内訳) = 結果.into列の組();
-        let mut フォルダーlist: Vec<_> = フォルダーlist.into_iter().filter(|フォルダー| !フォルダー.隠しか()).collect();
+        let mut フォルダーlist: Vec<_> = フォルダーlist.into_iter().filter(|フォルダー| !フォルダー.隠し項目か()).collect();
         フォルダーlist.sort_by_cached_key(プロジェクトフォルダーの中のフォルダーの位置::to斜線で区切った表記);
         let (自動保存のある位置set, 結びつけられなかった数) = 復旧の候補の元のファイルの位置を集める(&自動保存のファイルlist, 登録した拡張子list);
         let mut ファイルlist = 元のファイルが無い項目を作る(&自動保存のある位置set, &通常のファイルlist);
-        ファイルlist.extend(通常のファイルlist.into_iter().filter(|位置| !位置.隠しか()).map(|位置| {
+        ファイルlist.extend(通常のファイルlist.into_iter().filter(|位置| !位置.隠し項目か()).map(|位置| {
             let 自動保存 = if 自動保存のある位置set.contains(&位置) { 自動保存の有無::ある } else { 自動保存の有無::無い };
             プロジェクトの中身のファイル::from位置と自動保存の有無(位置, 自動保存)
         }));
@@ -90,7 +90,7 @@ fn 元のファイルが無い項目を作る(自動保存のある位置set: &H
     let 通常のファイルの位置set: HashSet<&プロジェクトフォルダーの中のファイルの位置> = 通常のファイルlist.iter().collect();
     自動保存のある位置set
         .iter()
-        .filter(|位置| !位置.隠しか() && !通常のファイルの位置set.contains(*位置))
+        .filter(|位置| !位置.隠し項目か() && !通常のファイルの位置set.contains(*位置))
         .map(|位置| プロジェクトの中身のファイル::from位置と自動保存の有無(位置.clone(), 自動保存の有無::元のファイルが無い))
         .collect()
 }

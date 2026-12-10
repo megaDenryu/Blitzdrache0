@@ -5,7 +5,7 @@ blitz_editor_core::パスの木! {
     pub(super) 雛形のパス {
         /// ゲームが読む素材を置くフォルダー。
         素材: ディレクトリ(素材フォルダーのパス) = "素材" {},
-        /// 素材の拡張子を Git LFS の追跡の対象にする属性のファイル。
+        /// 素材の拡張子を Git LFS の追跡の対象にする設定ファイル。
         gitattributes: ファイル = ".gitattributes",
         /// エディターが作る一時の物を Git の管理から外すファイル。
         gitignore: ファイル = ".gitignore",
