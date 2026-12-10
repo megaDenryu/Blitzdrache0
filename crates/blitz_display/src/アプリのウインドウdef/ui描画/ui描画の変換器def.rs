@@ -18,6 +18,8 @@ use super::{UIを描いた範囲の計算の有無, UI実行のテクスチャ�
 pub trait UIを描く画面 {
     /// 画面から呼び出し側へ渡す操作の型。
     type 操作;
+    /// egui を実行する前に1回、egui へ渡す入力を受ける。画面が、入力のキーのうち自分が操作として受けるものを取り除くために使う。egui は実行の初めに入力の Tab を焦点の移動として処理するため、実行の中で消しても間に合わない。既定では何もしない。
+    fn on実行の前に入力を受けた(&mut self, _入力: &mut egui::RawInput) {}
     /// eguiが複数回呼ぶ場合も編集値を持ち続け、最後の実行の応答を返す。
     fn render_ui(&mut self, コンテキスト: &egui::Context) -> 画面の応答<Self::操作>;
 }
@@ -50,9 +52,10 @@ impl UI描画の変換器 {
     pub(in crate::アプリのウインドウdef) fn try_画面を描き入れ子の差分とあわせて変換する<画面: UIを描く画面 + ?Sized>(
         &mut self,
         画面: &mut 画面,
-        入力: egui::RawInput,
+        mut 入力: egui::RawInput,
         take入れ子の差分: impl FnOnce() -> Vec<UI実行のテクスチャ差分>,
     ) -> Result<UI描画の変換結果<画面::操作>, 画面の描画Error<画面::操作>> {
+        画面.on実行の前に入力を受けた(&mut 入力);
         let mut 応答 = None;
         let mut 出力 = self.コンテキスト.run(入力, |コンテキスト| 応答 = Some(画面.render_ui(コンテキスト)));
         // egui::Context::runは少なくとも1回画面を構築する。各回の操作を連結すると同じ設定を重複適用するため、最後の応答だけを残す。
