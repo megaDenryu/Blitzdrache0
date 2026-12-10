@@ -61,6 +61,7 @@ impl アセットの識別子の表 {
     }
 
     // 見つかったファイルの項目だけ残し、入れなかったファイルの控えを空にした表。無くなったファイルの識別子の開けなかった理由は、ファイルが戻ったときに前の理由が残らないよう、項目と一緒に捨てる。
+    #[must_use]
     fn with見つかったファイルだけ残す<'相対パス>(mut self, 見つかった相対パスiter: impl Iterator<Item = &'相対パス プロジェクトフォルダーからの相対パス>) -> Self {
         let 見つかった相対パスset: BTreeSet<_> = 見つかった相対パスiter.collect();
         let (残す項目list, 消える項目list): (Vec<_>, Vec<_>) = self.項目list.into_iter().partition(|項目| 見つかった相対パスset.contains(項目.相対パス()));
