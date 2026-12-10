@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{モデル全体の値のコマンドの確認Error, 形のコマンドの確認Error, 形の識別子};
 
-use crate::木のコマンドの確認Error;
+use crate::{木のコマンドの確認Error, 部分木の持ち込みの確認Error};
 
 /// プレハブのコマンドの確認Errorとは、プレハブCommandを今のプレハブへ当てられない理由のことである。確認を通らなかったコマンドはプレハブを変えない。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -28,6 +28,9 @@ pub enum プレハブのコマンドの確認Error {
     /// ファイル全体の値のコマンドの確認を通らなかった。
     #[error(transparent)]
     モデル全体の値のコマンドの確認(#[from] モデル全体の値のコマンドの確認Error),
+    /// 部分木を持ち込むコマンドの値が、ノードの並びか新しい形の指され方の決まりを破っている。
+    #[error(transparent)]
+    部分木の持ち込みの確認(#[from] 部分木の持ち込みの確認Error),
 }
 
 impl M不変Data for プレハブのコマンドの確認Error {}
