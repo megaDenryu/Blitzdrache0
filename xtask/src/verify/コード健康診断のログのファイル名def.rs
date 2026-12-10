@@ -63,7 +63,7 @@ pub(super) fn try_先端のハッシュを読む() -> Result<String, コード�
     try_ブランチまたは先端をgitから読む(先端の完全なハッシュを読む引数)
 }
 
-/// `git rev-parse <引数> HEAD`の答えを1行として読む。引数でブランチ名と先端の短いハッシュのどちらを読むかを選ぶ。
+/// `git rev-parse <引数> HEAD`の答えを1行として読む。引数でブランチ名・先端の短いハッシュ・先端の完全なハッシュのどれを読むかを選ぶ。
 fn try_ブランチまたは先端をgitから読む(引数: &'static str) -> Result<String, コード健康診断の実行Error> {
     let 結果 = Command::new("git")
         .args(["rev-parse", 引数, "HEAD"])
