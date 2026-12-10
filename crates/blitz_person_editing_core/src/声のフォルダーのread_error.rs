@@ -17,7 +17,7 @@ impl MValueObject for 声のフォルダーのreadError {}
 
 impl 声のフォルダーのreadError {
     // 問題が1つ以上あることは、呼ぶ側が確認済みである。
-    pub(crate) fn new(問題list: Vec<声のフォルダーの問題>) -> Self {
+    pub(crate) fn from問題list(問題list: Vec<声のフォルダーの問題>) -> Self {
         Self { 問題list }
     }
 

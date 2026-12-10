@@ -16,13 +16,13 @@ pub(super) fn try_parse行一覧(行一覧: &[番号付きの行]) -> Result<BTr
         if 行.trim().is_empty() {
             continue;
         }
-        let (id, ハッシュ) = try_parse一行(*行番号, 行)?;
+        let (id, ハッシュ) = try_parse1行(*行番号, 行)?;
         内容ハッシュmap.insert(id, ハッシュ);
     }
     Ok(内容ハッシュmap)
 }
 
-fn try_parse一行(行番号: usize, 行: &str) -> Result<(アセットID, 内容ハッシュ), 生成台帳の読み書きError> {
+fn try_parse1行(行番号: usize, 行: &str) -> Result<(アセットID, 内容ハッシュ), 生成台帳の読み書きError> {
     let 不正な行エラー = || 生成台帳の読み書きError::行を読めない { 行番号, 内容: 行.to_string() };
     let 欄一覧: Vec<&str> = 行.split_whitespace().collect();
     let [名前, idの文字列, ハッシュの文字列] = 欄一覧.as_slice() else {
