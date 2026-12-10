@@ -4,12 +4,14 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::素材Kind;
 use serde::{Deserialize, Serialize};
 
-/// 素材の種類の表記とは、ブラウザと Web の契約がやり取りする、生の素材の画像・音・モデル・地形・フォントの5つの種類のことである。
+/// 素材の種類の表記とは、ブラウザと Web の契約がやり取りする、生の素材の画像・動画・音・モデル・地形・フォントの6つの種類のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 素材の種類の表記 {
     /// 絵の素材。
     画像,
+    /// 動く絵の素材。
+    動画,
     /// 音の素材。
     音,
     /// 立体の形の素材。
@@ -28,6 +30,7 @@ impl 素材の種類の表記 {
     pub fn from素材kind(素材: 素材Kind) -> Self {
         match 素材 {
             素材Kind::画像 => Self::画像,
+            素材Kind::動画 => Self::動画,
             素材Kind::音 => Self::音,
             素材Kind::モデル => Self::モデル,
             素材Kind::地形 => Self::地形,
