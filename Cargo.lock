@@ -950,6 +950,7 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "blitz_design",
+ "blitz_editor_core",
  "blitz_math",
  "blitz_model_editing_core",
  "blitz_prefab_editing_core",

@@ -26,6 +26,8 @@ mod ノードの番号def;
 mod ノードの行列def;
 #[path = "ノードの親def.rs"]
 mod ノードの親def;
+#[path = "ノードの持ち込みの組み立てdef.rs"]
+mod ノードの持ち込みの組み立てdef;
 #[path = "メッシュのread_error.rs"]
 mod メッシュのread_error;
 #[path = "メッシュの形づくりdef.rs"]
@@ -44,6 +46,12 @@ mod 仕上がったメッシュdef;
 mod 使うデータdef;
 #[path = "参照の種類def.rs"]
 mod 参照の種類def;
+#[path = "取り込みのコマンドの組み立てdef.rs"]
+mod 取り込みのコマンドの組み立てdef;
+#[path = "取り込みのコマンドの生成error.rs"]
+mod 取り込みのコマンドの生成error;
+#[path = "取り込みの結果def.rs"]
+mod 取り込みの結果def;
 #[path = "取り込みの知らせdef.rs"]
 mod 取り込みの知らせdef;
 #[path = "取り込みの知らせの文.rs"]
@@ -56,6 +64,14 @@ mod 取り込んだ中間の形def;
 mod 名前の直し;
 #[path = "基本色の画像の選び方.rs"]
 mod 基本色の画像の選び方;
+#[path = "形の持ち込みの組み立てdef.rs"]
+mod 形の持ち込みの組み立てdef;
+#[path = "材質の持ち込みの組み立てdef.rs"]
+mod 材質の持ち込みの組み立てdef;
+#[path = "画像の持ち込みの組み立てdef.rs"]
+mod 画像の持ち込みの組み立てdef;
+#[path = "識別子の起点def.rs"]
+mod 識別子の起点def;
 #[path = "外部の参照def.rs"]
 mod 外部の参照def;
 #[path = "外部の参照の中身mapdef.rs"]
@@ -108,6 +124,8 @@ mod 鏡写しの偶奇def;
 pub use シーンの取り込みerror::シーンの取り込みError;
 pub use シーンの木のread_error::シーンの木のreadError;
 pub use メッシュのread_error::メッシュのreadError;
+pub use 取り込みのコマンドの生成error::取り込みのコマンドの生成Error;
+pub use 取り込みの結果def::取り込みの結果;
 pub use 取り込みの知らせdef::取り込みの知らせ;
 pub use 取り込むgltfのparse_error::取り込むglTFのparseError;
 pub use 外部の参照def::外部の参照;
@@ -126,13 +144,19 @@ pub(crate) use ノードの行列def::ノードの行列;
 pub(crate) use ノードの親def::ノードの親;
 pub(crate) use メッシュの形づくりdef::メッシュの形づくり;
 pub(crate) use メッシュの組み立て器def::メッシュの組み立て器;
+pub(crate) use ノードの持ち込みの組み立てdef::ノードの持ち込みの組み立て;
 pub(crate) use 三角形def::三角形;
 pub(crate) use 三角形の並べ方::三角形のmodeか;
 pub(crate) use 中間の形の組み立てdef::中間の形の組み立て;
 pub(crate) use 仕上がったメッシュdef::仕上がったメッシュ;
 pub(crate) use 使うデータdef::使うデータ;
 pub(crate) use 参照の種類def::参照の種類;
+pub(crate) use 取り込みのコマンドの組み立てdef::取り込みのコマンドの組み立て;
 pub(crate) use 取り込んだ中間の形def::取り込んだ中間の形;
+pub(crate) use 形の持ち込みの組み立てdef::形の持ち込みの組み立て;
+pub(crate) use 材質の持ち込みの組み立てdef::材質の持ち込みの組み立て;
+pub(crate) use 画像の持ち込みの組み立てdef::画像の持ち込みの組み立て;
+pub(crate) use 識別子の起点def::識別子の起点;
 pub(crate) use 基本色の画像の選び方::写す基本色の画像;
 pub(crate) use 形の材料def::形の材料;
 pub(crate) use 形の材料の仕上げdef::形の材料の仕上げ;
