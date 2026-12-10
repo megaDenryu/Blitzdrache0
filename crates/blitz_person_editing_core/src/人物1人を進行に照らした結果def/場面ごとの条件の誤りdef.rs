@@ -2,8 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::場面の番号def::場面の番号;
-use crate::{場面の条件の誤り, 空でないList};
+use crate::{場面の条件の誤り, 場面の番号, 空でないList};
 
 /// 場面ごとの条件の誤りとは、場面の条件を進行の定義の番号へ変換できなかった場面の番号と、見つかった誤りの全部のことである。誤りのある場面は、時点ごとの判定と場面の警告に入らない。
 #[derive(Debug, Clone, PartialEq, Eq)]

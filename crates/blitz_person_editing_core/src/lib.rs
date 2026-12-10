@@ -148,7 +148,7 @@ mod 配置ファイルの保存の形def;
 
 pub use つながりの相手def::つながりの相手;
 pub use ファイルごとの読み飛ばした区切りdef::ファイルごとの読み飛ばした区切り;
-pub use 人物1人を進行に照らした結果def::{人物1人を進行に照らした結果, 場面ごとの条件の誤り, 場面の番号, 時点ごとの場面の番号};
+pub use 人物1人を進行に照らした結果def::{人物1人を進行に照らした結果, 場面ごとの条件の誤り, 時点ごとの場面の番号};
 pub use 人物のrpgの会話def::人物のRPGの会話;
 pub use 人物のつながりdef::人物のつながり;
 pub use 人物のフォルダーdef::人物のフォルダー;
@@ -162,7 +162,7 @@ pub use 人物の識別子の生成error::人物の識別子の生成Error;
 pub use 人物の配置def::人物の配置;
 pub use 人物の配置ファイルdef::人物の配置ファイル;
 pub use 人物定義def::人物定義;
-pub use 人物定義のコマンドdef::{つながりCommand, つながりの相手の番号, プロフィールCommand, 会話の種類Kind, 会話の行Command, 会話の行の番号, 動機Command, 場面Command, 人物定義Command, 見出しCommand};
+pub use 人物定義のコマンドdef::{つながりCommand, つながりの相手の番号, プロフィールCommand, 会話の種類Kind, 会話の行Command, 会話の行の番号, 動機Command, 場面Command, 場面の番号, 人物定義Command, 見出しCommand};
 pub use 人物定義のコマンドの確認error::人物定義のコマンドの確認Error;
 pub use 人物定義のファイルdef::人物定義のファイル;
 pub use 人物定義の書き換えdef::人物定義の書き換え;
