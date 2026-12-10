@@ -16,6 +16,7 @@ import { type 表示, type 選んでいるマス, type 選んでいる場面, �
 // 最後に映した素データとは、シェルが最後に映した、エディターの人物定義の表示用の素データである。「編集中の人物定義」は別に持たない。書き換えるのはエディターだけであり、ページはコマンドを送る。
 // 購読者へは、映した素データ・下書き・送信中か・見せ方・送らなかった操作の知らせのどれかが変わるたびに知らせる。
 export class 人物定義のページの状態 {
+    private readonly 購読者 = new 変化の購読者()
     private readonly 見せ方 = new 見せ方の状態()
     private readonly 下書き帳 = new 下書き帳()
     private readonly 映し = new 映した内容と窓口()
@@ -25,7 +26,6 @@ export class 人物定義のページの状態 {
     private readonly 反映 = new 送信結果の反映(this.下書き帳, (番号) => this.場面を選ぶ(番号), this.送らなかった操作の知らせ)
     readonly 足す欄の書きかけ = this.反映.足す欄の書きかけ
     private readonly 送り手 = new 人物定義の送り手(this.映し, this.見せ方, this.ずれ, new 文字の欄の確定の送り手(this.下書き帳, this.ずれ, this.反映), this.反映, () => this.購読者.知らせる())
-    private readonly 購読者 = new 変化の購読者()
 
     映した素データ(): 人物定義の表示用の素データ | undefined {
         return this.映し.映した素データ()
