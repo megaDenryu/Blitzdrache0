@@ -4,7 +4,7 @@ use thiserror::Error;
 
 /// 台本の行のparseErrorとは、経過秒か操作の語か引数を読めなかったか、ゲームが押している間だけ読むキーを「押して離す」に書いたことである。
 #[derive(Debug, Error)]
-pub(super) enum 台本の行のparseError {
+pub(crate) enum 台本の行のparseError {
     #[error("経過秒か操作の語か引数を読めない")]
     読めない,
     #[error("{名前} は、ゲームが押している間だけ読むキーなので、同じ描画で押して離すと何も起きない。押す と 離す を別の行に分け、間に秒を空ける")]
