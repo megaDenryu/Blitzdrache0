@@ -3,7 +3,7 @@
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use blitz_editor_core::操作の名前;
 
-use crate::{場面の番号, 会話の種類Kind, 会話の行の番号, 空でない文字列};
+use crate::{会話の種類Kind, 会話の行の番号, 場面の番号, 空でない文字列};
 
 /// 会話の行Commandとは、人物定義の会話の場面が持つ会話の行を足す・変える・消す・動かす操作を、名前と欄を持つ値で表したもののことである。場面の番号か行の番号が List の範囲の外のときは、確認で断る。
 #[derive(Debug, Clone, PartialEq, Eq)]

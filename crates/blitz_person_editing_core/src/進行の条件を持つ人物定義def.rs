@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_progress::{進行の定義, 進行の条件};
 
 use crate::空でないlist::{try_結果を集める, 空でないList};
-use crate::{人物のフォルダーの問題, 人物定義, 場面の条件の誤り, 場面の番号, 会話の場面, 読んだ人物のファイル, 進行に照らした場面};
+use crate::{人物のフォルダーの問題, 人物定義, 会話の場面, 場面の条件の誤り, 場面の番号, 読んだ人物のファイル, 進行に照らした場面};
 
 /// 進行の条件を持つ人物定義とは、人物定義1つと、その人物の会話の場面ごとに進行の定義の番号へ変換した結果の List の組のことである。変換の結果は、会話の場面と同じ数で同じ順に並び、進行の条件か、変換できなかった誤りである。
 #[derive(Debug, Clone, PartialEq)]
@@ -23,8 +23,7 @@ impl 進行の条件を持つ人物定義 {
     pub(crate) fn from定義と進行(定義: &人物定義, 進行: &進行の定義) -> Self {
         let 場面ごとの変換結果list = 定義.rpgの会話().場面list().iter().map(|場面| 場面.条件().try_to進行の条件(進行)).collect();
         Self {
-            定義: 定義.clone(),
-            場面ごとの変換結果list,
+            定義: 定義.clone(), 場面ごとの変換結果list
         }
     }
 
@@ -57,11 +56,18 @@ impl 進行の条件を持つ人物定義 {
     // 変換できた場面だけを、書いた順に、変換した進行の条件と場面の番号を添えて並べる。外した場面があっても、場面の番号は人物定義の場面の List での番号のままである。
     pub(crate) fn iter場面(&self) -> impl Iterator<Item = 進行に照らした場面<'_>> {
         let 場面list: &[会話の場面] = self.定義.rpgの会話().場面list();
-        場面list.iter().zip(&self.場面ごとの変換結果list).enumerate().filter_map(|(位置, (場面, 変換結果))| 変換結果.as_ref().ok().map(|条件| 進行に照らした場面::new(場面の番号::from位置(位置), 場面, 条件)))
+        場面list
+            .iter()
+            .zip(&self.場面ごとの変換結果list)
+            .enumerate()
+            .filter_map(|(位置, (場面, 変換結果))| 変換結果.as_ref().ok().map(|条件| 進行に照らした場面::new(場面の番号::from位置(位置), 場面, 条件)))
     }
 
     // 変換できなかった場面と、その誤りを、場面の順に並べる。
     pub(crate) fn iter場面の条件の誤り(&self) -> impl Iterator<Item = (場面の番号, &空でないList<場面の条件の誤り>)> {
-        self.場面ごとの変換結果list.iter().enumerate().filter_map(|(位置, 変換結果)| 変換結果.as_ref().err().map(|誤りlist| (場面の番号::from位置(位置), 誤りlist)))
+        self.場面ごとの変換結果list
+            .iter()
+            .enumerate()
+            .filter_map(|(位置, 変換結果)| 変換結果.as_ref().err().map(|誤りlist| (場面の番号::from位置(位置), 誤りlist)))
     }
 }

@@ -21,7 +21,9 @@ impl 読んだ人物定義 {
     pub(super) fn new(定義: 人物定義, 書かれた区切りlist: 書かれた区切りList) -> Self {
         let 読み飛ばした区切りの名前list = 書かれた区切りlist.to知らない区切りの名前list();
         Self {
-            定義, 書かれた区切りlist, 読み飛ばした区切りの名前list
+            定義,
+            書かれた区切りlist,
+            読み飛ばした区切りの名前list,
         }
     }
 

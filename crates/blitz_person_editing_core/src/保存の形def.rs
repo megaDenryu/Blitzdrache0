@@ -73,6 +73,6 @@ use 見出し素データdef::見出し素データ;
 
 pub use 人物定義のread_error::人物定義のreadError;
 pub use 定義した区切りdef::定義した区切り;
-pub use 知らない区切りdef::知らない区切り;
 pub(crate) use 書かれた区切りlist::書かれた区切りList;
+pub use 知らない区切りdef::知らない区切り;
 pub use 読んだ人物定義def::読んだ人物定義;

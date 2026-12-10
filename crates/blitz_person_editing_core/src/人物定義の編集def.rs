@@ -3,20 +3,20 @@
 
 #[path = "人物定義の編集def/つながりの確認def.rs"]
 mod つながりの確認def;
+#[path = "人物定義の編集def/会話の行の確認def.rs"]
+mod 会話の行の確認def;
 #[path = "人物定義の編集def/動機の確認def.rs"]
 mod 動機の確認def;
 #[path = "人物定義の編集def/場面の確認def.rs"]
 mod 場面の確認def;
-#[path = "人物定義の編集def/会話の行の確認def.rs"]
-mod 会話の行の確認def;
 
 use blitz_editor_core::{戻した結果, 編集できるファイル, 適用した結果};
 
 use crate::{人物定義Command, 人物定義のコマンドの確認Error, 人物定義のファイル, 人物定義の書き換え};
 use つながりの確認def::つながりの確認;
+use 会話の行の確認def::会話の行の確認;
 use 動機の確認def::動機の確認;
 use 場面の確認def::場面の確認;
-use 会話の行の確認def::会話の行の確認;
 
 impl 編集できるファイル for 人物定義のファイル {
     type コマンド = 人物定義Command;

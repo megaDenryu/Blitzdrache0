@@ -1,6 +1,6 @@
 //! 会話の行の表示用の素データ: 会話の行1つの通信の形。話者と文と、声の有無を持つ。
 
-use blitz_person_editing_core::{声の有無Kind, 会話の行};
+use blitz_person_editing_core::{会話の行, 声の有無Kind};
 use serde::Serialize;
 
 use crate::声の有無の素データkind::声の有無の素データKind;

@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_file::絶対ファイルパス;
 
 use super::配置への載り方kind::配置への載り方Kind;
-use crate::{人物のフォルダーの問題, 人物の配置ファイル, 人物の識別子};
+use crate::{人物のフォルダーの問題, 人物の識別子, 人物の配置ファイル};
 
 /// 読んだ配置とは、暫定の配置ファイル(`人物/人物の配置.json`)を読んだ結果のことである。ファイルが無いか、読めた配置ファイルか、読めなかった問題のどれかである。
 #[derive(Debug, Clone, PartialEq)]

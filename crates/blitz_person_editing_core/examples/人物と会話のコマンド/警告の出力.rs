@@ -1,6 +1,6 @@
 //! 場面の警告の出力。`check-people`・`judge-scenes`・`scene-table` が同じ形で出す。
 
-use blitz_person_editing_core::{場面の警告, 場面の番号};
+use blitz_person_editing_core::{場面の番号, 場面の警告};
 use serde_json::{Map, Value, json};
 
 fn 警告の種類(警告: &場面の警告<'_>) -> &'static str {

@@ -31,8 +31,12 @@ impl 見出しのコマンドの素データ {
     pub(crate) fn try_into見出しcommand(self) -> Result<見出しCommand, 人物定義のコマンドの素データの変換Error> {
         Ok(match self {
             Self::名前を変える { 名前 } => 見出しCommand::名前を変える { 名前: 人物の名前::try_new(名前)? },
-            Self::作者を変える { 作者 } => 見出しCommand::作者を変える { 作者: 作者.map(空でない文字列::try_new).transpose()? },
-            Self::キャラのIDを振り直す { 新しい識別子 } => 見出しCommand::キャラのIDを振り直す { 新しい識別子: 人物の識別子::try_new(新しい識別子)? },
+            Self::作者を変える { 作者 } => 見出しCommand::作者を変える {
+                作者: 作者.map(空でない文字列::try_new).transpose()?,
+            },
+            Self::キャラのIDを振り直す { 新しい識別子 } => 見出しCommand::キャラのIDを振り直す {
+                新しい識別子: 人物の識別子::try_new(新しい識別子)?,
+            },
         })
     }
 }

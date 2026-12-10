@@ -1,6 +1,6 @@
 //! 場面の表示用の素データ: 会話の場面1つの通信の形。条件と居場所と様子と、声の有無つきの2つの会話と、判定から外した理由(条件の誤り)を持つ。
 
-use blitz_person_editing_core::{声つきの会話の行, 場面の表示の材料};
+use blitz_person_editing_core::{場面の表示の材料, 声つきの会話の行};
 use serde::Serialize;
 
 use crate::会話の行の表示用の素データdef::会話の行の表示用の素データ;

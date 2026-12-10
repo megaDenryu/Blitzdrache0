@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use blitz_editor_core::{プロジェクトフォルダー, プロジェクトフォルダーからの相対パス};
-use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス, 相対ファイルパス};
+use blitz_file::{相対ファイルパス, 絶対ディレクトリパス, 絶対ファイルパス};
 
 use super::ファイルの更新情報def::ファイルの更新情報;
 use super::一覧に載せた人物def::一覧に載せた人物;

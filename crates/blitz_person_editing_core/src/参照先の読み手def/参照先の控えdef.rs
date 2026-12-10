@@ -5,8 +5,8 @@ use std::sync::Arc;
 use blitz_editor_core::プロジェクトフォルダー;
 
 use super::人物の控えdef::人物の控え;
-use super::進行の定義の控えdef::進行の定義の控え;
 use super::読んだ参照先def::読んだ参照先;
+use super::進行の定義の控えdef::進行の定義の控え;
 use super::配置の控えdef::配置の控え;
 use crate::声のフォルダー;
 

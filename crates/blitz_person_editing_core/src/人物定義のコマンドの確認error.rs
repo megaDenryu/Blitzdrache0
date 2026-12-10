@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{つながりの相手の番号, 動機の生成Error, 会話の種類Kind, 会話の行の番号, 場面の番号, 変える手Kind};
+use crate::{つながりの相手の番号, 会話の種類Kind, 会話の行の番号, 動機の生成Error, 場面の番号, 変える手Kind};
 
 /// 人物定義のコマンドの確認Errorとは、人物定義Commandを今の人物定義のファイルへ適用できない理由のことである。確認に落ちたコマンドは人物定義を変えない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]

@@ -30,9 +30,15 @@ pub enum プロフィールのコマンドの素データ {
 impl プロフィールのコマンドの素データ {
     pub(crate) fn try_intoプロフィールcommand(self) -> Result<プロフィールCommand, 人物定義のコマンドの素データの変換Error> {
         Ok(match self {
-            Self::設定を変える { 設定 } => プロフィールCommand::設定を変える { 設定: 設定.map(空でない文字列::try_new).transpose()? },
-            Self::口調を変える { 口調 } => プロフィールCommand::口調を変える { 口調: 口調.map(空でない文字列::try_new).transpose()? },
-            Self::劇薬の種を変える { 劇薬の種 } => プロフィールCommand::劇薬の種を変える { 劇薬の種: 劇薬の種.map(改行を含まない文字列::try_new).transpose()? },
+            Self::設定を変える { 設定 } => プロフィールCommand::設定を変える {
+                設定: 設定.map(空でない文字列::try_new).transpose()?,
+            },
+            Self::口調を変える { 口調 } => プロフィールCommand::口調を変える {
+                口調: 口調.map(空でない文字列::try_new).transpose()?,
+            },
+            Self::劇薬の種を変える { 劇薬の種 } => プロフィールCommand::劇薬の種を変える {
+                劇薬の種: 劇薬の種.map(改行を含まない文字列::try_new).transpose()?,
+            },
         })
     }
 }

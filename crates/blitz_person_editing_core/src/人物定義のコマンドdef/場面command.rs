@@ -3,7 +3,7 @@
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use blitz_editor_core::操作の名前;
 
-use crate::{場所の名前, 場面の条件, 場面の番号, 会話の場面, 空でない文字列};
+use crate::{会話の場面, 場所の名前, 場面の条件, 場面の番号, 空でない文字列};
 
 /// 場面Commandとは、人物定義の会話の場面を足す・消す・動かす操作と、場面の条件・居場所・様子を変える操作を、名前と欄を持つ値で表したもののことである。番号が List の範囲の外のときは、確認で断る。
 #[derive(Debug, Clone, PartialEq, Eq)]

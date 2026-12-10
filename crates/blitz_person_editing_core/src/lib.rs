@@ -27,14 +27,14 @@ mod 人物1人を進行に照らした結果def;
 mod 人物のrpgの会話def;
 #[path = "人物のつながりdef.rs"]
 mod 人物のつながりdef;
-#[path = "人物のフォルダーの中身を並べた結果def.rs"]
-mod 人物のフォルダーの中身を並べた結果def;
 #[path = "人物のフォルダーdef.rs"]
 mod 人物のフォルダーdef;
 #[path = "人物のフォルダーのread_error.rs"]
 mod 人物のフォルダーのread_error;
 #[path = "人物のフォルダーのパスの宣言.rs"]
 mod 人物のフォルダーのパスの宣言;
+#[path = "人物のフォルダーの中身を並べた結果def.rs"]
+mod 人物のフォルダーの中身を並べた結果def;
 #[path = "人物のフォルダーの問題def.rs"]
 mod 人物のフォルダーの問題def;
 #[path = "人物のプロフィールdef.rs"]
@@ -162,7 +162,9 @@ pub use 人物の識別子の生成error::人物の識別子の生成Error;
 pub use 人物の配置def::人物の配置;
 pub use 人物の配置ファイルdef::人物の配置ファイル;
 pub use 人物定義def::人物定義;
-pub use 人物定義のコマンドdef::{つながりCommand, つながりの相手の番号, プロフィールCommand, 会話の種類Kind, 会話の行Command, 会話の行の番号, 動機Command, 場面Command, 場面の番号, 人物定義Command, 見出しCommand};
+pub use 人物定義のコマンドdef::{
+    つながりCommand, つながりの相手の番号, プロフィールCommand, 人物定義Command, 会話の種類Kind, 会話の行Command, 会話の行の番号, 動機Command, 場面Command, 場面の番号, 見出しCommand
+};
 pub use 人物定義のコマンドの確認error::人物定義のコマンドの確認Error;
 pub use 人物定義のファイルdef::人物定義のファイル;
 pub use 人物定義の書き換えdef::人物定義の書き換え;
@@ -172,7 +174,7 @@ pub use 会話の行def::会話の行;
 pub use 保存の形def::{人物定義のreadError, 定義した区切り, 知らない区切り, 読んだ人物定義};
 pub use 動機def::動機;
 pub use 動機の生成error::動機の生成Error;
-pub use 参照先の読み手def::{人物の一覧, 参照先の読み手, 一覧に載せた人物, 進行の定義の読み込みの状態, 配置への載り方Kind, 読んだ参照先, 読んだ進行の定義, 読んだ配置};
+pub use 参照先の読み手def::{一覧に載せた人物, 人物の一覧, 参照先の読み手, 読んだ参照先, 読んだ進行の定義, 読んだ配置, 進行の定義の読み込みの状態, 配置への載り方Kind};
 pub use 場所の名前def::場所の名前;
 pub use 場面の声の有無def::{場面の声の有無, 声つきの会話の行, 声の有無Kind};
 pub use 場面の条件def::場面の条件;

@@ -40,9 +40,17 @@ pub enum 動機のコマンドの素データ {
 impl 動機のコマンドの素データ {
     pub(crate) fn try_into動機command(self) -> Result<動機Command, 人物定義のコマンドの素データの変換Error> {
         Ok(match self {
-            Self::動機の核を変える { 核 } => 動機Command::動機の核を変える { 核: 核.map(空でない文字列::try_new).transpose()? },
-            Self::変える手を足す { 手, 中身 } => 動機Command::変える手を足す { 手: 手.into変える手kind(), 中身: 空でない文字列::try_new(中身)? },
-            Self::変える手の中身を変える { 手, 中身 } => 動機Command::変える手の中身を変える { 手: 手.into変える手kind(), 中身: 空でない文字列::try_new(中身)? },
+            Self::動機の核を変える { 核 } => 動機Command::動機の核を変える {
+                核: 核.map(空でない文字列::try_new).transpose()?,
+            },
+            Self::変える手を足す { 手, 中身 } => 動機Command::変える手を足す {
+                手: 手.into変える手kind(),
+                中身: 空でない文字列::try_new(中身)?,
+            },
+            Self::変える手の中身を変える { 手, 中身 } => 動機Command::変える手の中身を変える {
+                手: 手.into変える手kind(),
+                中身: 空でない文字列::try_new(中身)?,
+            },
             Self::変える手を消す { 手 } => 動機Command::変える手を消す { 手: 手.into変える手kind() },
         })
     }

@@ -7,10 +7,10 @@
 
 use blitz_editor_core::{ファイルの種類の名前, プロジェクトフォルダー};
 use blitz_editor_web_core::{道具の種類の名前, 道具の通信の変換};
-use blitz_person_editing_core::{参照先の読み手, 人物定義Command, 人物定義のファイル};
+use blitz_person_editing_core::{人物定義Command, 人物定義のファイル, 参照先の読み手};
 
-use crate::人物定義のコマンドの素データの変換error::人物定義のコマンドの素データの変換Error;
 use crate::人物定義のコマンドの素データdef::人物定義のコマンドの素データ;
+use crate::人物定義のコマンドの素データの変換error::人物定義のコマンドの素データの変換Error;
 use crate::人物定義の表示用の素データdef::人物定義の表示用の素データ;
 
 /// 人物定義の道具の種類の名前。ブラウザのページの登録は、生成した型の定数でこの名前を使う。xtask はこの名前を持たないので、一致の検査は無い。

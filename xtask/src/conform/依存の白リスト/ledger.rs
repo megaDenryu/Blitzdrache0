@@ -193,7 +193,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 67] = [
         ],
     ), // 人物定義の核(層5)。エンジンも描画もゲームも実行時の形も知らない。blitz_audio は声のフォルダーの WAV を読むため
     ("blitz_story_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_story_editing_core", "serde", "thiserror", "ts-rs"]), // 物語編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
-    ("blitz_person_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_person_editing_core", "blitz_progress", "serde", "thiserror", "ts-rs"]), // 人物定義の道具の通信の変換(層5)。表示用の素データのために、人物の核の参照先の読み手と判定を使う。ts-rs は機能 typescript のときだけ
+    (
+        "blitz_person_editing_web",
+        &["blitz_editor_core", "blitz_editor_web_core", "blitz_person_editing_core", "blitz_progress", "serde", "thiserror", "ts-rs"],
+    ), // 人物定義の道具の通信の変換(層5)。表示用の素データのために、人物の核の参照先の読み手と判定を使う。ts-rs は機能 typescript のときだけ
     ("blitz_spec_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "serde", "serde_json", "thiserror"]), // 仕様編集の道具のコア(層5)。Web の契約も ts-rs も知らない
     ("blitz_spec_editing_web", &["blitz_editor_core", "blitz_editor_web_core", "blitz_spec_editing_core", "serde", "serde_json", "ts-rs"]), // 仕様編集の道具の通信の変換(層5)。ts-rs は機能 typescript のときだけ
     ("blitz_timeline_editing_core", &["blitz_design", "blitz_editor_core", "blitz_form_version_json", "blitz_timeline", "serde", "serde_json", "thiserror"]), // タイムライン編集の道具のコア(層5)。画面も Web の契約も知らない。保存の形は serde_json の JSON である(参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断9)

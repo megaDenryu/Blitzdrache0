@@ -13,24 +13,24 @@ mod 一覧に載せた人物def;
 mod 人物の一覧def;
 #[path = "参照先の読み手def/人物の控えdef.rs"]
 mod 人物の控えdef;
-#[path = "参照先の読み手def/更新情報つきの控えdef.rs"]
-mod 更新情報つきの控えdef;
 #[path = "参照先の読み手def/参照先の控えdef.rs"]
 mod 参照先の控えdef;
-#[path = "参照先の読み手def/進行の定義の控えdef.rs"]
-mod 進行の定義の控えdef;
-#[path = "参照先の読み手def/進行の定義の読み込みの状態def.rs"]
-mod 進行の定義の読み込みの状態def;
-#[path = "参照先の読み手def/配置への載り方kind.rs"]
-mod 配置への載り方kind;
-#[path = "参照先の読み手def/配置の控えdef.rs"]
-mod 配置の控えdef;
+#[path = "参照先の読み手def/更新情報つきの控えdef.rs"]
+mod 更新情報つきの控えdef;
 #[path = "参照先の読み手def/読んだ参照先def.rs"]
 mod 読んだ参照先def;
 #[path = "参照先の読み手def/読んだ進行の定義def.rs"]
 mod 読んだ進行の定義def;
 #[path = "参照先の読み手def/読んだ配置def.rs"]
 mod 読んだ配置def;
+#[path = "参照先の読み手def/進行の定義の控えdef.rs"]
+mod 進行の定義の控えdef;
+#[path = "参照先の読み手def/進行の定義の読み込みの状態def.rs"]
+mod 進行の定義の読み込みの状態def;
+#[path = "参照先の読み手def/配置の控えdef.rs"]
+mod 配置の控えdef;
+#[path = "参照先の読み手def/配置への載り方kind.rs"]
+mod 配置への載り方kind;
 
 use std::sync::{Mutex, PoisonError};
 
@@ -39,11 +39,11 @@ use 参照先の控えdef::参照先の控え;
 
 pub use 一覧に載せた人物def::一覧に載せた人物;
 pub use 人物の一覧def::人物の一覧;
-pub use 進行の定義の読み込みの状態def::進行の定義の読み込みの状態;
-pub use 配置への載り方kind::配置への載り方Kind;
 pub use 読んだ参照先def::読んだ参照先;
 pub use 読んだ進行の定義def::読んだ進行の定義;
 pub use 読んだ配置def::読んだ配置;
+pub use 進行の定義の読み込みの状態def::進行の定義の読み込みの状態;
+pub use 配置への載り方kind::配置への載り方Kind;
 
 /// 参照先の読み手とは、プロジェクトフォルダーから作り、呼ぶたびに参照先の最新の内容を返す値のことである。スレッドをまたいで共有できる。控えは `Mutex` で守り、読み込みは同時に1つだけ進む。
 pub struct 参照先の読み手 {
