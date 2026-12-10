@@ -7,7 +7,7 @@ use blitz_render::{シーンの描画寸法, 視点ごとの描画資源の作�
 use blitz_running_world::再生の構成値;
 
 use super::super::ゲームへの入力の受け取りの状態def::ゲームへの入力の受け取りの状態;
-use super::super::人物の再ベイクdef::{再ベイクの係, 再ベイクの材料};
+use super::super::再生中の再ベイクdef::{再ベイクの係, 再ベイクの材料};
 use super::super::再生の層のお知らせ::声の出口を開けなかった理由をログへ書く;
 use super::super::遊ぶ世界def::遊ぶ世界;
 use super::super::選んだ再生の選択肢def::選んだ再生の選択肢;

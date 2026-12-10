@@ -5,7 +5,7 @@
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_running_world::再生の構成値;
 
-use super::super::人物の再ベイクdef::再ベイクの材料;
+use super::super::再生中の再ベイクdef::再ベイクの材料;
 use super::super::再生の選択肢の選び方def::再生の選択肢の選び方;
 use super::super::再生中の状態def::再生中の状態;
 use super::super::遊ぶ世界def::遊ぶ世界;

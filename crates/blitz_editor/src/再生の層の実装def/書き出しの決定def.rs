@@ -5,7 +5,7 @@
 
 use std::time::Instant;
 
-use super::人物の再ベイクdef::再ベイクの材料;
+use super::再生中の再ベイクdef::再ベイクの材料;
 use super::再生の層のお知らせ::編集中の世界を書き出せなかったことを知らせる;
 use super::編集中の世界の書き出しdef::編集中の世界の書き出しError;
 use crate::再生の層def::{再生の層が借りるもの, 編集中の世界の書き出しResult, 遊ぶ世界の出どころ};
