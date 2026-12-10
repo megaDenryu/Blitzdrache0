@@ -20,7 +20,7 @@ use blitz_running_world::描画機会の番号;
 use 台本の行def::台本の行;
 
 /// 台本の書き方。解析エラーの文がこの1か所の文を使う。README の `--input-script` の行は、同じ書き方を手で写している。
-pub(crate) const 台本の書き方: &str = "1行に「描画機会の番号 操作 キー」を空白で区切って書く。操作は 押す・離す・押して離す のどれか。キーは Enter・Escape・Space・ArrowUp・ArrowDown・ArrowLeft・ArrowRight・ShiftLeft・F4〜F8・KeyW・KeyA・KeyS・KeyD・KeyQ・KeyE のどれか。空の行と # で始まる行は読み飛ばす";
+pub(crate) const 台本の書き方: &str = "1行に「描画機会の番号 操作 キー」を空白で区切って書く。操作は 押す・離す・押して離す のどれか。キーは Enter・Escape・Space・ArrowUp・ArrowDown・ArrowLeft・ArrowRight・ShiftLeft・F4〜F8・KeyW・KeyA・KeyS・KeyD・KeyQ・KeyE のどれか。空の行と # で始まる行は読み飛ばす。押して離すを同じ描画機会に与えて1回の押下として届くのは、押下を旗で覚えるキー(Enter・Escape・Space・F4〜F8)だけである。ArrowUp・ArrowDown・ArrowLeft・ArrowRight・ShiftLeft・KeyW・KeyA・KeyS・KeyD・KeyQ・KeyE は押している間だけを見るため、押す行と離す行の描画機会を分けて書く。--frames を付けた起動ではカメラの操作が固定姿勢になるため、KeyW・KeyA・KeyS・KeyD・KeyQ・KeyE を与えてもカメラは動かない";
 
 /// 入力の台本とは、台本の行を描画機会の番号の順に並べたものと、どの行まで与えたかの現在位置のことである。
 pub(crate) struct 入力の台本 {
