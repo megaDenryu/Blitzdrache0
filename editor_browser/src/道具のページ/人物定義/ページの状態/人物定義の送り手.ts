@@ -1,6 +1,6 @@
 import type { 人物定義の道具のコマンドの素データ } from '../../../生成/人物定義.ts'
 import type { コマンド送信の結果 } from '../../../シェル/道具のページの契約/index.ts'
-import { type 文字の欄の宛先, 位置がずれるか, 位置で指すか, 適用後に選ぶ場面, 文を変えるコマンド, 文を確かめる, type 送る要求 } from '../操作/index.ts'
+import { type 文字の欄の宛先, 位置がずれるか, 位置で指すか, 適用後に選ぶ場面, 文を変えるコマンド, 文を判定する, type 送る要求 } from '../操作/index.ts'
 import type { 下書き帳 } from './下書き帳.ts'
 import type { 位置がずれた回数 } from './位置がずれた回数.ts'
 import type { 映した内容と窓口, 送り先 } from './映した内容と窓口.ts'
@@ -72,7 +72,7 @@ export class 人物定義の送り手 {
     private async 文字の欄を送る(宛先: 文字の欄の宛先, 文: string, 先: 送り先): Promise<void> {
         const 下書き = this.下書き帳.探す(宛先)
         if (下書き === undefined) return
-        switch (文を確かめる(宛先, 文, 下書き.コピー, 先.素データ)) {
+        switch (文を判定する(宛先, 文, 下書き.コピー, 先.素データ)) {
             case '素データと同じ':
                 this.反映.文が素データへ入った(宛先, 文)
                 return

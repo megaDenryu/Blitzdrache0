@@ -12,7 +12,7 @@ function 比べる文(宛先: 文字の欄の宛先, 文: string): string {
     return 無しにできる宛先か(宛先) && 文.trim() === '' ? '' : 文
 }
 
-export function 文を確かめる(宛先: 文字の欄の宛先, 送る文: string, コピー: string, 素データ: 人物定義の表示用の素データ): 文の判定結果 {
+export function 文を判定する(宛先: 文字の欄の宛先, 送る文: string, コピー: string, 素データ: 人物定義の表示用の素データ): 文の判定結果 {
     const 今の値 = 宛先の値を読む(素データ, 宛先)
     if (今の値 === undefined) return '食い違った'
     if (今の値 === 比べる文(宛先, 送る文)) return '素データと同じ'
