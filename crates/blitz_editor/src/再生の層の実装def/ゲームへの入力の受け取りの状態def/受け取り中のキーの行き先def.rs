@@ -1,5 +1,5 @@
 //! 受け取り中のキーの行き先: ゲームへの入力を受け取っているあいだ、キーの出来事がゲームへ行くか、エディターが扱うか、再生を止める求めか、読み捨てるかの区別。
-//! 受け取っているあいだ、キーは全部ゲームへ行く。ただし、エディターの近道のうち Ctrl+P だけは再生を止める求めにし、Alt+F4 は OS が閉じる要求にするためゲームへ渡さない(説明書「11.6 入力の振り分け」)。
+//! 受け取っているあいだ、キーは全部ゲームへ行く。ただし、エディターのショートカットキーのうち Ctrl+P だけは再生を止める求めにし、Alt+F4 は OS が閉じる要求にするためゲームへ渡さない(説明書「11.6 入力の振り分け」)。
 use blitz_design::{MValueObject, M不変Data};
 use winit::event::ElementState;
 use winit::keyboard::{KeyCode, ModifiersState, PhysicalKey};
@@ -22,7 +22,7 @@ impl M不変Data for 受け取り中のキーの行き先 {}
 impl MValueObject for 受け取り中のキーの行き先 {}
 
 impl 受け取り中のキーの行き先 {
-    /// 押している修飾キーとキーの出来事から、行き先を決める。キーはキーボードの上の位置で読む。
+    /// 押している修飾キーとキーの出来事から、行き先を決める。キーはキーボード上の物理位置で判定する。
     pub(super) fn from修飾キーとキー(修飾キー: ModifiersState, キー: &振り分けるキーの出来事) -> Self {
         match (キー.キー(), キー.状態()) {
             (PhysicalKey::Code(KeyCode::KeyP), ElementState::Pressed) if 修飾キー.control_key() => {

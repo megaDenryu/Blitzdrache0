@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor::起動の入口::{マウスのボタンKind, メインのウインドウへのキーの操作, メインのウインドウへの人の入力, 開発用の起動が行わせる操作};
 use winit::keyboard::KeyCode;
 
-/// キーかボタンとは、台本が押すか離す、キーボードのキー1つ(キーボードの上の位置)かマウスのボタン1つのことである。
+/// キーかボタンとは、台本が押すか離す、キーボードのキー1つ(キーボード上の物理位置)かマウスのボタン1つのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum キーかボタン {
     キー(KeyCode),
