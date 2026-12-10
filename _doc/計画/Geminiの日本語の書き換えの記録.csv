@@ -15,6 +15,7 @@ _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_edito
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/エディターの画面def.md,1403bc0696c70e98ceaea2bcda675b8bdbff5515,2026-12-09
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/物のモードと形の編集のモードの操作def.md,ca3255f84404cf8bdc988771db53c3e19bffc6d1,2026-12-11
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_web_core/src.md,c7aa7e5c86531ff2a942a8cd374308b251883202,2026-12-11
+_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_gltf_import/lib.md,b10e4fe73c1011a1a5103f96230f0b14b0b7f026,2026-12-11
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_editing_core/uvの層の形.md,400dab49ed4200edb1b5dae4743a31468697c65f,2026-12-08
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_editing_core/位相つきのメッシュの形.md,95132a61d1197346749c45fd98d3dc61c50079b9,2026-12-08
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_editing_view/ゲームオブジェクトの形list.md,bbd6c9d9f1d1654c20bf6bb3dd9966c71d9c1bd2,2026-12-11
@@ -29,6 +30,7 @@ _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_story
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_core/保存の形def.md,a31147968653592e495e86b47bc7b6e9b209e7dc,2026-12-11
 _doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/vulkan.md,eb2ebb46e9b0757ebb9439193ffd81428c0cc9d6,2026-12-08
 _doc/設計/GPU資源の確保係と位相つきのメッシュの分解の実装の設計.md,60fd6133f1d96190c32a6a6634e76092b550fde2,2026-12-08
+_doc/設計/glTFの取り込みの実装の設計.md,852d5de8000729e9a92aea1ec09382bf73bc5308,2026-12-11
 _doc/設計/エディターのWeb配信基盤.md,6353ba85f1ea458e022090a4e0745eb2672200aa,2026-12-11
 _doc/設計/エディターの作り直しの実装の設計.md,48b68dafbeb4b283bea6885cc9acd13fc561ed63,2026-12-09
 _doc/設計/エディターの操作の入口の実装の設計.md,565efef1aea77e7381c355091c7f14a68768235a,2026-12-09
