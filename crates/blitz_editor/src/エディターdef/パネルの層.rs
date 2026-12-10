@@ -38,6 +38,8 @@ mod ファイルを映すパネルの組def;
 mod ファイルを映す結果def;
 #[path = "パネルの層/プレハブごとの選びdef.rs"]
 mod プレハブごとの選びdef;
+#[path = "パネルの層/選びの替わりを添えた適用結果def.rs"]
+mod 選びの替わりを添えた適用結果def;
 #[path = "パネルの層/借りたパネルdef.rs"]
 mod 借りたパネルdef;
 #[path = "パネルの層/入力を受けるパネルdef.rs"]
@@ -79,6 +81,7 @@ pub(super) use ファイルを映すパネルの組def::ファイルを映すパ
 pub(super) use ファイルを映す結果def::ファイルを映すResult;
 pub(super) use プレハブごとの選びdef::プレハブごとの選び;
 pub(super) use 借りたパネルdef::借りたパネル;
+use 選びの替わりを添えた適用結果def::選びの替わりを添えた適用結果;
 pub(super) use 入力を受けるパネルdef::{入力を受けるパネル, 見下ろし図の入力を受けるパネル};
 pub(super) use 入力を受けるパネルの組def::入力を受けるパネルの組;
 pub(super) use 削除できるものdef::削除できるもの;
