@@ -27,7 +27,7 @@ impl 台本の行 {
         if 中身.is_empty() || 中身.starts_with('#') {
             return Ok(None);
         }
-        let (経過時間, 操作) = try_parse経過秒と操作(中身).map_err(|理由| 再生の台本のparseError::行を読めない { 行番号, 行: 中身.to_string(), 理由 })?;
+        let (経過時間, 操作) = try_parse行の中身(中身).map_err(|理由| 再生の台本のparseError::行を読めない { 行番号, 行: 中身.to_string(), 理由 })?;
         Ok(Some(Self {
             行番号,
             文字列: 中身.to_string(),
@@ -63,7 +63,7 @@ impl 台本の行 {
 }
 
 // 空白で区切った行の中身を、先頭の経過秒の語と、残りの操作の語と引数として読む。
-fn try_parse経過秒と操作(中身: &str) -> Result<(台本の経過時間, 台本の操作), 台本の行のparseError> {
+fn try_parse行の中身(中身: &str) -> Result<(台本の経過時間, 台本の操作), 台本の行のparseError> {
     let 語list: Vec<&str> = 中身.split_whitespace().collect();
     let (秒の語, 残りの語list) = 語list.split_first().ok_or(台本の行のparseError::読めない)?;
     let 経過時間 = 台本の経過時間::parse秒の語(秒の語).ok_or(台本の行のparseError::読めない)?;
