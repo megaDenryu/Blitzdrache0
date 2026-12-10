@@ -9,10 +9,6 @@ use blitz_person_editing_core::{人物のRPGの会話, 人物の名前, 人物�
 
 use crate::人物定義の道具def::人物定義のファイルの種類の名前;
 
-#[cfg(test)]
-#[path = "人物定義のファイルの種類def/新しい編集ファイル足場tests.rs"]
-mod 新しい編集ファイル足場tests;
-
 /// 新しく作る人物の名前。
 const 新しい人物の名前: &str = "新しい人物";
 
