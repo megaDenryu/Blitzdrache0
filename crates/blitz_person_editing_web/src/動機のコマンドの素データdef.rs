@@ -6,7 +6,7 @@ use serde::Deserialize;
 use crate::人物定義のコマンドの素データの変換error::人物定義のコマンドの素データの変換Error;
 use crate::変える手の素データkind::変える手の素データKind;
 
-/// 動機のコマンドの素データとは、ブラウザが送る、人物定義の動機の核と変える手を変える操作の、検証の前の形のことである。選択肢と欄の名前は道具のコアの `動機Command` と同じである。
+/// 動機のコマンドの素データとは、ブラウザが送る、人物定義の動機の核と変える手を変える操作の、確認の前の形のことである。選択肢と欄の名前は道具のコアの `動機Command` と同じである。
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "種類")]
