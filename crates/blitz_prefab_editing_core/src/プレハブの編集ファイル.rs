@@ -13,8 +13,6 @@ mod プレハブの書き換えdef;
 mod プレハブの種類def;
 #[path = "プレハブの編集ファイル/プレハブの編集def.rs"]
 mod プレハブの編集def;
-#[path = "プレハブの編集ファイル/モデルの骨格の更新番号def.rs"]
-mod モデルの骨格の更新番号def;
 #[path = "プレハブの編集ファイル/映している形def.rs"]
 mod 映している形def;
 
@@ -22,7 +20,6 @@ pub use プレハブcommand::プレハブCommand;
 pub use プレハブdef::プレハブ;
 pub use プレハブのコマンドの確認error::プレハブのコマンドの確認Error;
 pub use プレハブの書き換えdef::プレハブの書き換え;
-pub(crate) use プレハブの書き換えdef::{プレハブの書き換えの中身, 骨格の変化};
+pub(crate) use プレハブの書き換えdef::プレハブの書き換えの中身;
 pub use プレハブの種類def::プレハブの種類;
-pub use モデルの骨格の更新番号def::モデルの骨格の更新番号;
 pub use 映している形def::映している形;
