@@ -21,6 +21,8 @@ mod テストツール;
 mod つながりの相手def;
 #[path = "ファイルごとの読み飛ばした区切りdef.rs"]
 mod ファイルごとの読み飛ばした区切りdef;
+#[path = "人物1人を進行に照らした結果def.rs"]
+mod 人物1人を進行に照らした結果def;
 #[path = "人物のrpgの会話def.rs"]
 mod 人物のrpgの会話def;
 #[path = "人物のつながりdef.rs"]
@@ -61,6 +63,10 @@ mod 保存の形def;
 mod 動機def;
 #[path = "動機の生成error.rs"]
 mod 動機の生成error;
+#[path = "参照先の読み手def.rs"]
+mod 参照先の読み手def;
+#[path = "台詞の声の有無def.rs"]
+mod 台詞の声の有無def;
 #[path = "台詞の識別子の畳み込みdef.rs"]
 mod 台詞の識別子の畳み込みdef;
 #[path = "場所の名前def.rs"]
@@ -128,6 +134,7 @@ mod 配置ファイルの保存の形def;
 
 pub use つながりの相手def::つながりの相手;
 pub use ファイルごとの読み飛ばした区切りdef::ファイルごとの読み飛ばした区切り;
+pub use 人物1人を進行に照らした結果def::{人物1人を進行に照らした結果, 場面ごとの条件の誤り, 場面の番号, 時点ごとの場面の番号};
 pub use 人物のrpgの会話def::人物のRPGの会話;
 pub use 人物のつながりdef::人物のつながり;
 pub use 人物のフォルダーdef::人物のフォルダー;
@@ -147,6 +154,8 @@ pub use 会話の行def::会話の行;
 pub use 保存の形def::{人物定義のreadError, 定義した区切り, 読んだ人物定義};
 pub use 動機def::動機;
 pub use 動機の生成error::動機の生成Error;
+pub use 参照先の読み手def::{人物の一覧, 参照先の読み手, 一覧に載せた人物, 進行の定義の読み込みの状態, 配置への載り方Kind, 読んだ参照先, 読んだ進行の定義, 読んだ配置};
+pub use 台詞の声の有無def::{台詞の声の有無, 場面の声の有無, 声の有無Kind};
 pub use 場所の名前def::場所の名前;
 pub use 場面の条件def::場面の条件;
 pub use 場面の条件の誤りdef::場面の条件の誤り;
