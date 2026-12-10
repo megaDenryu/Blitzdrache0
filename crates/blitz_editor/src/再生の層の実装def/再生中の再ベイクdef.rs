@@ -50,7 +50,6 @@ mod 試みを添えた結果def;
 mod 重複を抑えるお知らせの出し手def;
 
 pub(super) use 人物と声のフォルダーdef::人物と声のフォルダー;
-pub(super) use 人物と声を読んだ結果def::人物と声を読んだ結果;
 pub(super) use 再ベイクの係def::再ベイクの係;
 pub(super) use 再ベイクの材料def::再ベイクの材料;
 
