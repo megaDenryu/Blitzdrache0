@@ -66,7 +66,7 @@ impl std::fmt::Display for コード健康診断の実行Error {
             Self::段の出力を流すスレッドが落ちた => write!(書き先, "段の出力を端末とログへ流すスレッドが落ちた"),
             Self::知らない引数 { 引数 } => write!(書き先, "知らない引数 {引数} が渡された。使い方: cargo xtask verify [--before-merge | --changed-since <git の参照>] [--fail-fast]"),
             Self::引数に値が無い { 引数 } => write!(書き先, "{引数} の次に値が無い。使い方: cargo xtask verify [--before-merge | --changed-since <git の参照>] [--fail-fast]"),
-            Self::一緒に付けられない引数 { 一方, 他方 } => write!(書き先, "{一方} と {他方} は一緒に付けられない(マージの直前は全部のファイルを見るため)"),
+            Self::一緒に付けられない引数 { 一方, 他方 } => write!(書き先, "{一方} と {他方} は一緒に付けられない(範囲を決める指定は1つだけ付け、全部のファイルを見る指定は変えたファイルだけを見る指定と両立しないため)"),
         }
     }
 }
