@@ -19,6 +19,11 @@ impl 人物のつながり {
         Self { 相手list }
     }
 
+    /// つながりの相手の List を取り出す。書いた順である。
+    pub fn into相手list(self) -> Vec<つながりの相手> {
+        self.相手list
+    }
+
     /// つながりの相手の List。書いた順である。
     pub fn 相手list(&self) -> &[つながりの相手] {
         &self.相手list

@@ -8,7 +8,7 @@ use std::time::Instant;
 use blitz_display::アプリのウインドウdef::UIを描いた範囲;
 use blitz_editor_view::シーンビューの番号;
 use blitz_engine::世界の境界箱;
-use blitz_render::視点の3Dの絵の結果;
+use blitz_render::{視点の3Dの絵の結果, 読み戻し画像};
 
 use crate::この描画のウインドウdef::{描く視点の番号, 矩形へ描くシーンビュー};
 
@@ -35,6 +35,11 @@ impl シーンを描いた報告 {
 
     pub(crate) fn 結果(&self) -> &シーンを描いたResult {
         &self.結果
+    }
+
+    /// 読み戻した提示画像を、報告を使い切って複製せずに取り出す。読み戻さなかった描画と見送った描画では無い。
+    pub(crate) fn into読み戻した提示画像(self) -> Option<読み戻し画像> {
+        self.結果.into読み戻した提示画像()
     }
 
     /// 描いたシーンビューが期限を改めた後の、開いているシーンビューの収束を待つ期限のうち最も遅いものを添えた報告。

@@ -55,7 +55,7 @@ pub(super) const 一覧: &[コマンド項目] = &[
     ),
     コマンド項目::new(
         "ブラウザ側の型の書き出し",
-        "  browser-contract-export  型を生成するクレート(blitz_editor_web_core・blitz_story_editing_web・blitz_spec_editing_web)の型から editor_browser/src/生成 の下のTypeScriptのファイルを生成し直す (コミットしない生成物。editor_server と editor_web の側は触らない)。verify の手順として、ブラウザ側の型を使う手順より前に走る",
+        "  browser-contract-export  型を生成するクレート(blitz_editor_web_core・blitz_story_editing_web・blitz_spec_editing_web・blitz_person_editing_web)の型から editor_browser/src/生成 の下のTypeScriptのファイルを生成し直す (コミットしない生成物。editor_server と editor_web の側は触らない)。verify の手順として、ブラウザ側の型を使う手順より前に走る",
     ),
     コマンド項目::new(
         "ブラウザ側の取り揃え",
