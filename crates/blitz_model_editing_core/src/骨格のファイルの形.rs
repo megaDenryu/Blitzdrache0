@@ -75,7 +75,7 @@ pub use 重みを読む骨def::重みを読む骨;
 pub use 骨格のファイルcommand::骨格のファイルCommand;
 pub use 骨格のファイルdef::骨格のファイル;
 pub use 骨格のファイルのコマンドの確認error::骨格のファイルのコマンドの確認Error;
-pub use 骨格のファイルの保存の形::{骨格のファイルのreadError, 骨格のファイルの値の確認Error};
+pub use 骨格のファイルの保存の形::{アニメーションクリップの値の確認Error, 骨格のファイルのreadError, 骨格のファイルの符号化結果, 骨格のファイルの値の確認Error};
 pub use 骨格のファイルの書き換えdef::骨格のファイルの書き換え;
 pub use 骨格のファイルの更新番号def::骨格のファイルの更新番号;
 pub use 骨格のファイルの生成error::骨格のファイルの生成Error;
