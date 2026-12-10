@@ -19,16 +19,16 @@ use std::process::{Command, ExitCode};
 use super::tee::端末とログの両方へ流す出力係;
 use super::コード健康診断の実行error::コード健康診断の実行Error;
 use super::コード健康診断の指定def::{コード健康診断の指定, 失敗後の進め方};
-use super::コード健康診断の段def::コード健康診断の段;
 use super::コード健康診断の時間の履歴def::コード健康診断の時間の履歴;
+use super::コード健康診断の段def::コード健康診断の段;
 use super::コード健康診断の経過def::{コード健康診断の経過, 段の経過};
 use super::工程の時間def::{工程の時間, 計測の始まり};
 use 裏の段::裏で走る段;
 
-#[path = "sequence/裏の段.rs"]
-mod 裏の段;
 #[path = "sequence/段の時間の計測.rs"]
 mod 段の時間の計測;
+#[path = "sequence/裏の段.rs"]
+mod 裏の段;
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]

@@ -29,9 +29,7 @@ impl 裏の子プロセス {
     /// 子が終わるまで待ち、溜めた出力と終了状態と、子が走っていた時間を返す。
     pub fn try_終わりを待つ(self) -> Result<(Output, 工程の時間), コード健康診断の実行Error> {
         let Self { 始まり, 待ち手 } = self;
-        let (結果, 終わり) = 待ち手
-            .join()
-            .unwrap_or_else(|_| (Err(std::io::Error::other("裏の子プロセスを待つスレッドが落ちた")), 計測の終わり::fromいま()));
+        let (結果, 終わり) = 待ち手.join().unwrap_or_else(|_| (Err(std::io::Error::other("裏の子プロセスを待つスレッドが落ちた")), 計測の終わり::fromいま()));
         let 出力 = 結果.map_err(コード健康診断の実行Error::段の子プロセスを起動できなかった)?;
         Ok((出力, 始まり.終わりまでの時間(終わり)))
     }

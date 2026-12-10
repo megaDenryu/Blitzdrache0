@@ -15,18 +15,18 @@ mod コード健康診断のログ保存先def;
 mod コード健康診断の実行error;
 #[path = "verify/コード健康診断の指定def.rs"]
 mod コード健康診断の指定def;
-#[path = "verify/コード健康診断の段def.rs"]
-mod コード健康診断の段def;
-#[path = "verify/コード健康診断の経過def.rs"]
-mod コード健康診断の経過def;
 #[path = "verify/コード健康診断の時間の履歴def.rs"]
 mod コード健康診断の時間の履歴def;
 #[path = "verify/コード健康診断の時間の行def.rs"]
 mod コード健康診断の時間の行def;
-#[path = "verify/工程の時間def.rs"]
-mod 工程の時間def;
+#[path = "verify/コード健康診断の段def.rs"]
+mod コード健康診断の段def;
+#[path = "verify/コード健康診断の経過def.rs"]
+mod コード健康診断の経過def;
 #[path = "verify/ビルドのキャッシュの整理.rs"]
 mod ビルドのキャッシュの整理;
+#[path = "verify/工程の時間def.rs"]
+mod 工程の時間def;
 #[path = "verify/裏の子プロセスdef.rs"]
 mod 裏の子プロセスdef;
 
@@ -39,9 +39,9 @@ use sequence::コード健康診断の実行係;
 use コード健康診断のログのファイル名def::コード健康診断のログのファイル名;
 use コード健康診断のログ保存先def::コード健康診断のログ保存先;
 use コード健康診断の実行error::コード健康診断の実行Error;
-use コード健康診断の時間の履歴def::コード健康診断の時間の履歴;
 use コード健康診断の指定def::コード健康診断の指定;
 pub(crate) use コード健康診断の指定def::{マージの前を指定する引数, 定期の全部を指定する引数, 最初の失敗で止める指定の引数};
+use コード健康診断の時間の履歴def::コード健康診断の時間の履歴;
 
 pub fn コード健康診断を実行する(引数一覧: &[String]) -> ExitCode {
     match try_ログを開いてコード健康診断を走らせる(引数一覧) {

@@ -27,7 +27,10 @@ pub struct 工程の時間 {
 
 impl 計測の始まり {
     pub fn fromいま() -> Self {
-        Self { 壁時計: SystemTime::now(), 単調時計: Instant::now() }
+        Self {
+            壁時計: SystemTime::now(),
+            単調時計: Instant::now(),
+        }
     }
 
     pub fn 終わりまでの時間(self, 終わり: 計測の終わり) -> 工程の時間 {
@@ -41,7 +44,10 @@ impl 計測の始まり {
 
 impl 計測の終わり {
     pub fn fromいま() -> Self {
-        Self { 壁時計: SystemTime::now(), 単調時計: Instant::now() }
+        Self {
+            壁時計: SystemTime::now(),
+            単調時計: Instant::now(),
+        }
     }
 }
 
