@@ -4,6 +4,8 @@
 mod ギズモの原点と取っ手の長さdef;
 #[path = "形/ギズモの図形def.rs"]
 mod ギズモの図形def;
+#[path = "形/ギズモの図形の生成error.rs"]
+mod ギズモの図形の生成error;
 #[path = "形/ギズモの線def.rs"]
 mod ギズモの線def;
 #[path = "形/画素の折れ線def.rs"]
@@ -11,5 +13,6 @@ mod 画素の折れ線def;
 
 pub use ギズモの原点と取っ手の長さdef::ギズモの原点と取っ手の長さ;
 pub use ギズモの図形def::ギズモの図形;
+pub use ギズモの図形の生成error::ギズモの図形の生成Error;
 pub use ギズモの線def::ギズモの線;
 pub use 画素の折れ線def::画素の折れ線;
