@@ -22,7 +22,9 @@ use std::collections::BTreeMap;
 
 use blitz_display::アプリのウインドウdef::{UIの描画出力, UIを描いた範囲, ViewportId, アプリのウインドウ, メインでないウインドウのUI, 画面の応答};
 use blitz_editor_view::{エディターのパネルの並べ方, ゲームビュー欄の前回の状態};
-use blitz_render::{UIだけの描画の結果, UIだけを描くメインでないウインドウ, UI描画データ, ウインドウ寸法, シーンを描く場所, シーンを描く矩形, レンダラーError, 寸法を決めたシーンを描く場所};
+use blitz_render::{
+    UIだけの描画の結果, UIだけを描くメインでないウインドウ, UI描画データ, ウインドウ寸法, シーンを描く場所, シーンを描く矩形, レンダラーError, 寸法を決めたシーンを描く場所
+};
 use sengen_egui::{ウインドウの番号, ウインドウの識別子};
 use ゲームビューを描く場所def::ゲームビューを描く場所;
 

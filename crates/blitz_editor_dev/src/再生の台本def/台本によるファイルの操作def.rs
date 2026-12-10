@@ -21,7 +21,10 @@ impl 台本によるファイルの操作 {
     pub(super) fn try_parse語list(語list: &[&str]) -> Result<Option<Self>, 台本の行のparseError> {
         let try_parseパス = |パス: &str| 絶対ファイルパス::try_from起動引数(パス).map_err(|_| 台本の行のparseError::読めない);
         Ok(Some(match 語list {
-            ["コピーする", 元, 先] => Self::コピーする { 元: try_parseパス(元)?, 先: try_parseパス(先)? },
+            ["コピーする", 元, 先] => Self::コピーする {
+                元: try_parseパス(元)?,
+                先: try_parseパス(先)?,
+            },
             ["消す", ファイル] => Self::消す(try_parseパス(ファイル)?),
             _ => return Ok(None),
         }))
