@@ -47,13 +47,13 @@ fn 台帳の文字列が固定の書式と一致する() {
 #[test]
 fn 種を持たない台帳の文字列が固定の書式と一致する() {
     let 見出し = 生成台帳の見出し::from読み取った値(種の由来::種を持たない, 生成器のバージョン::new(1), 内容ハッシュ::fromバイト列(b"generator image"), 内容ハッシュ::fromバイト列(b"bake options"));
-    let 文字列 = 生成台帳の本文::組み立てる(見出し, &BTreeMap::new());
-    assert_eq!(文字列.文字列(), "blitz_generation_ledger 1\nseed none\ngenerator_version 1\ngenerator_image dd041024dfeb38eb\nbake_options 4fb560225adbe2fe\n");
+    let 本文 = 生成台帳の本文::組み立てる(見出し, &BTreeMap::new());
+    assert_eq!(本文.文字列(), "blitz_generation_ledger 1\nseed none\ngenerator_version 1\ngenerator_image dd041024dfeb38eb\nbake_options 4fb560225adbe2fe\n");
 }
 
 /// 固定した文字列が今の解析でそのまま読めることも確認する。書式だけを変えて解析を直し忘れる退行を止める。
 #[test]
-fn 固定の書式の文字列を今の解析が読める() {
+fn 固定の書式の文字列を今の解析処理で読める() {
     let 中身 = 生成台帳の本文::from読み取った文字列(期待する台帳の文字列.to_string()).try_解析する().unwrap();
     assert_eq!(中身.チャンクごとの内容ハッシュ.len(), 挿入する順の座標一覧.len());
     assert!(中身.チャンクごとの内容ハッシュ.contains_key(&チャンク座標::new(1, -2)));

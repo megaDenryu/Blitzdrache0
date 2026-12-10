@@ -16,10 +16,13 @@ mod 会話の場面の判定def;
 mod 会話の場面の判定対象def;
 #[path = "台詞の識別子def.rs"]
 mod 台詞の識別子def;
+#[path = "台詞の識別子のparse_error.rs"]
+mod 台詞の識別子のparse_error;
 #[path = "話した回数def.rs"]
 mod 話した回数def;
 
 pub use 会話の場面の判定def::会話の場面の判定;
 pub use 会話の場面の判定対象def::会話の場面の判定対象;
 pub use 台詞の識別子def::台詞の識別子;
+pub use 台詞の識別子のparse_error::台詞の識別子のparseError;
 pub use 話した回数def::話した回数;

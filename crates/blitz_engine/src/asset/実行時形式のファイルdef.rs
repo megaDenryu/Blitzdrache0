@@ -9,8 +9,8 @@
 
 #[path = "実行時形式のファイルdef/公開完了印の内訳def.rs"]
 mod 公開完了印の内訳def;
-#[path = "実行時形式のファイルdef/公開完了印の比べた結果def.rs"]
-mod 公開完了印の比べた結果def;
+#[path = "実行時形式のファイルdef/公開完了印の比較結果def.rs"]
+mod 公開完了印の比較結果def;
 #[path = "実行時形式のファイルdef/分かった内訳def.rs"]
 mod 分かった内訳def;
 #[path = "実行時形式のファイルdef/同じ形式で書かれた2つの内訳def.rs"]
@@ -25,7 +25,7 @@ use std::path::PathBuf;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 
 pub use 公開完了印の内訳def::公開完了印の内訳;
-pub use 公開完了印の比べた結果def::公開完了印の比べた結果;
+pub use 公開完了印の比較結果def::公開完了印の比較結果;
 pub use 同じ形式で書かれた2つの内訳def::同じ形式で書かれた2つの内訳;
 pub use 実行時アセットの公開完了印def::実行時アセットの公開完了印;
 pub use 実行時形式のファイルの読み取りerror::実行時形式のファイルの読み取りError;

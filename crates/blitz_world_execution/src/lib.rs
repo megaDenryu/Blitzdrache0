@@ -41,6 +41,8 @@ mod 刻み数ぶんの固定刻みを回す;
 mod 刻み数ぶんの固定刻みを回すtests;
 #[path = "動く個体の描画先def.rs"]
 mod 動く個体の描画先def;
+#[path = "声の再生の指示def.rs"]
+mod 声の再生の指示def;
 #[path = "操作入力の分配.rs"]
 mod 操作入力の分配;
 #[cfg(feature = "test準備")]

@@ -15,9 +15,9 @@ use blitz_render::{出どころを名指したレンダラー, 描画束ID};
 
 use super::ストリーミング配線;
 use crate::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
-use crate::persistent_bundles::{人物の箱の束ID, 遠景の束ID};
 use crate::シーンの読み込み::起動時シーンの束ID;
 use crate::動いている世界Error;
+use crate::常駐する描画束の状態def::{人物の箱の束ID, 遠景の束ID};
 
 use 描画なしの転送::try_描画せず転送を完了する;
 use 旧世界の解除::try_差し替え前の実破棄を処理する;

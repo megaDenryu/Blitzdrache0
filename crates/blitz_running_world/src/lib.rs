@@ -8,8 +8,6 @@
 
 #[path = "draw_bundle_ledger.rs"]
 mod draw_bundle_ledger;
-#[path = "persistent_bundles.rs"]
-mod persistent_bundles;
 #[path = "streaming.rs"]
 mod streaming;
 #[path = "visibility.rs"]
@@ -60,6 +58,8 @@ mod 布の参照比較def;
 mod 布の曲げのコンプライアンス指定def;
 #[path = "布の組み立て.rs"]
 mod 布の組み立て;
+#[path = "常駐する描画束の状態def.rs"]
+mod 常駐する描画束の状態def;
 #[path = "描画のセッション.rs"]
 mod 描画のセッション;
 #[path = "描画入力が借りる受け皿def.rs"]
@@ -80,6 +80,8 @@ mod 資源の配線def;
 mod 起動時に載せた世界の観測def;
 #[path = "載せ直す起動時の描画束の材料def.rs"]
 mod 載せ直す起動時の描画束の材料def;
+#[path = "音の波形を読めないerror.rs"]
+mod 音の波形を読めないerror;
 
 pub use draw_bundle_ledger::描画束の台帳;
 pub(crate) use draw_bundle_ledger::{描画束の出し入れ, 描画束の終了時の観測};
@@ -123,6 +125,7 @@ pub use 資源の配線def::{
 };
 pub(crate) use 起動時に載せた世界の観測def::起動時に載せた世界の観測;
 pub use 載せ直す起動時の描画束の材料def::載せ直す起動時の描画束の材料;
+pub use 音の波形を読めないerror::音の波形を読めないError;
 
 use 布の参照比較def::参照比較の題材;
 use 布の組み立て::掴み写像;

@@ -27,16 +27,16 @@ pub(super) fn try_チャンクの行一覧を読む(行一覧: &[番号付きの
 
 fn try_一行を読む(行番号: usize, 行: &str) -> Result<(チャンク座標, 内容ハッシュ), 生成台帳の読み書きError> {
     let 欄一覧: Vec<&str> = 行.split_whitespace().collect();
-    let 行不正 = || 生成台帳の読み書きError::行を読めない { 行番号, 内容: 行.to_string() };
+    let 不正な行エラー = || 生成台帳の読み書きError::行を読めない { 行番号, 内容: 行.to_string() };
     let [名前, 東の文字列, 南の文字列, ハッシュの文字列] = 欄一覧.as_slice() else {
-        return Err(行不正());
+        return Err(不正な行エラー());
     };
     let (Ok(東), Ok(南)) = (東の文字列.parse::<i32>(), 南の文字列.parse::<i32>()) else {
-        return Err(行不正());
+        return Err(不正な行エラー());
     };
     if *名前 != チャンクの欄 {
-        return Err(行不正());
+        return Err(不正な行エラー());
     }
-    let ハッシュ = 内容ハッシュ::from十六進の文字列(ハッシュの文字列).ok_or_else(行不正)?;
+    let ハッシュ = 内容ハッシュ::from十六進の文字列(ハッシュの文字列).ok_or_else(不正な行エラー)?;
     Ok((チャンク座標::new(東, 南), ハッシュ))
 }

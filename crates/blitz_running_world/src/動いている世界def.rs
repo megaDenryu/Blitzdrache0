@@ -8,6 +8,8 @@
 
 #[path = "動いている世界def/起動.rs"]
 mod 起動;
+#[path = "動いている世界def/音の波形の読み込み.rs"]
+mod 音の波形の読み込み;
 
 use blitz_render::{レンダラー, 描画束の出どころID};
 

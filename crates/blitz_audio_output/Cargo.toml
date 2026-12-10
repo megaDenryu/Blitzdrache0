@@ -1,0 +1,20 @@
+[package]
+name = "blitz_audio_output"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# 音の世界の出口。OS の音の出口を開き、別のスレッドでミキサーを回し、主スレッドから声を鳴らす・止める指示を受ける。
+# 参照: _doc/設計/声の再生の最小の通しの実装の設計.md の判断1・判断2・判断7
+[dependencies]
+blitz_audio = { path = "../blitz_audio" }
+blitz_design = { path = "../blitz_design" }
+thiserror = { workspace = true }
+
+# cpal は Windows のビルドでだけ依存する。cpal は Linux で ALSA の開発用のライブラリをビルドに要し、Linux の VM でワークスペースのビルドが落ちるためである。
+# Windows 以外では `音の世界::try_開く` が「この OS では開けない」を返し、ゲームは声を鳴らさずに続く。
+# 参照: _doc/設計/声の再生の最小の通しの実装の設計.md の判断2
+[target.'cfg(windows)'.dependencies]
+cpal = { workspace = true }

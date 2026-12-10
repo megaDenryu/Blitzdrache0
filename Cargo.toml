@@ -27,6 +27,8 @@ members = [
     "crates/blitz_spec_editing_core",
     "crates/blitz_spec_editing_web",
     "crates/blitz_math",
+    "crates/blitz_audio",
+    "crates/blitz_audio_output",
     "crates/blitz_collision",
     "crates/blitz_render",
     "crates/blitz_engine",
@@ -132,6 +134,8 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "
 tower = "0.5"
 tower-http = { version = "0.6", features = ["fs"] }
 ts-rs = "12"
+# 参照: README「利用ライブラリ」cpal の採用審査。OS の音の出口(Windows では WASAPI)を開き、標本を書き込む関数を呼んでもらう専用、blitz_audio_output のみが、Windows 向けのビルドでだけ依存する(Linux では ALSA の開発用のライブラリが要るため。参照: _doc/設計/声の再生の最小の通しの実装の設計.md の判断2)
+cpal = "0.18"
 # 参照: README「利用ライブラリ」ron の採用審査。物語編集の道具のコア(blitz_story_editing_core)の保存の形を、移植元と同じ RON のまま読み書きする専用、同クレートのみが依存する。版は移植元(GameScriptingTheory)にそろえる
 ron = "0.10"
 # 参照: README「利用ライブラリ」crc32fast の採用審査。エディター基盤のコア(blitz_editor_core)の容れ物の形式で、保存単位の照合値(CRC-32)を計算する専用、同クレートのみが直接依存する。バージョンは png が推移して使う 1.5 にそろえ、依存の木を増やさない
