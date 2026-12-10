@@ -19,7 +19,7 @@ impl M不変Data for 変える手Kind {}
 impl MValueObject for 変える手Kind {}
 
 impl 変える手Kind {
-    /// 3つの手の種類。ファイルに書く名前の一覧を作るときの順である。
+    /// 3つの手の種類。ファイルに書く手の名前を並べるときの順である。
     pub const 全部: [Self; 3] = [Self::言い回しを変える, Self::核だけ残す, Self::別の場所や人に渡す];
 
     /// ファイルに書く、手の名前。

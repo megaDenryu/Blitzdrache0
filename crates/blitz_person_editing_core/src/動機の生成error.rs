@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::変える手Kind;
 
-/// 動機の生成Errorとは、変える手の並びが決まりに合わず、動機を作れなかった失敗のことである。
+/// 動機の生成Errorとは、変える手の列が決まりに合わず、動機を作れなかった失敗のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 動機の生成Error {
     /// 同じ種類の手が2回以上書かれている。

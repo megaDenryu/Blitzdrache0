@@ -26,8 +26,8 @@ impl 変える手素データ {
     pub(super) fn try_into変える手(self, 手の位置: usize) -> Result<変える手, 人物定義のreadError> {
         let 欄の名前 = |欄: &str| format!("動機の変える手{}の{欄}", 手の位置 + 1);
         let 種類 = 変える手Kind::find名前が一致する種類(&self.手の名前).ok_or_else(|| {
-            let 名前の一覧 = 変える手Kind::全部.map(変える手Kind::名前).join("・");
-            人物定義のreadError::from欄の値の失敗(定義した区切り::プロフィール, 欄の名前("手"), format!("「{}」は手の名前でない。{名前の一覧}のどれかを書く", self.手の名前))
+            let 選べる手の名前 = 変える手Kind::全部.map(変える手Kind::名前).join("・");
+            人物定義のreadError::from欄の値の失敗(定義した区切り::プロフィール, 欄の名前("手"), format!("「{}」は手の名前でない。{選べる手の名前}のどれかを書く", self.手の名前))
         })?;
         let 中身 = 空でない文字列::try_new(self.中身).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::プロフィール, 欄の名前("中身"), 理由))?;
         Ok(変える手::new(種類, 中身))
