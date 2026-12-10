@@ -7,11 +7,11 @@ export const 設定の内容のクラス = style({ display: 'flex', flexDirectio
 
 export const 場面が無い案内のクラス = style({ display: 'none', color: 見た目.色.弱い文字, lineHeight: 1.6 })
 
-const 場面なしの時の設定 = `[${場面なしの属性.attribute}="${場面なしの属性.value.場面なし}"]`
+const 場面なしの属性セレクタ = `[${場面なしの属性.attribute}="${場面なしの属性.value.場面なし}"]`
 
-globalStyle(`${場面なしの時の設定} > ${設定の内容のクラス}`, { display: 'none' })
+globalStyle(`${場面なしの属性セレクタ} > ${設定の内容のクラス}`, { display: 'none' })
 
-globalStyle(`${場面なしの時の設定} > ${場面が無い案内のクラス}`, { display: 'block' })
+globalStyle(`${場面なしの属性セレクタ} > ${場面が無い案内のクラス}`, { display: 'block' })
 
 export const 設定の見出しのクラス = style({ fontSize: 見た目.文字.小さい, fontWeight: 'bold', color: 見た目.色.弱い文字 })
 
@@ -34,11 +34,11 @@ export const 条件の誤りのクラス = style({
 
 globalStyle(`${条件の誤りのクラス}[${条件の誤りの属性.attribute}="${条件の誤りの属性.value.誤りあり}"]`, { display: 'block' })
 
-export const 選べないの属性 = { attribute: 'data-choices-unavailable', value: { 選べない: 'true' } } as const
+export const 条件を選べない属性 = { attribute: 'data-choices-unavailable', value: { 選べない: 'true' } } as const
 
 export const 条件を選ぶ欄のクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 })
 
-globalStyle(`${条件の欄のクラス}[${選べないの属性.attribute}="${選べないの属性.value.選べない}"] > ${条件を選ぶ欄のクラス}`, { display: 'none' })
+globalStyle(`${条件の欄のクラス}[${条件を選べない属性.attribute}="${条件を選べない属性.value.選べない}"] > ${条件を選ぶ欄のクラス}`, { display: 'none' })
 
 export const 欄の枠のクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px', minWidth: 0 })
 

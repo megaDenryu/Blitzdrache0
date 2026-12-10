@@ -4,11 +4,11 @@ import type { 人物定義の表示用の素データ } from '../../../生成/�
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
 import { 文のラベル } from '../共通/文のラベル.ts'
 import { 確認つきの場面を消すボタン } from './確認つきの場面を消すボタン.ts'
-import { 選んでいる場面の説明のクラス, 操作帯のクラス } from './style.css.ts'
+import { 選んでいる場面の説明のクラス, 操作欄のクラス } from './style.css.ts'
 
-// 場面の操作帯とは、場面の一覧の、選んでいる場面を並べ替える・複写して足す・消すボタンを並べた帯のことである。
+// 場面の操作欄とは、場面の一覧の、選んでいる場面を並べ替える・複写して足す・消すボタンを並べた欄のことである。
 // 操作の対象は、押したときに選んでいる場面である。場面を選んでいないときは、どのボタンも押せない。
-export class 場面の操作帯 extends DivC {
+export class 場面の操作欄 extends DivC {
     private readonly 説明 = new 文のラベル({ class: 選んでいる場面の説明のクラス })
     private readonly 上へボタン: 押せるボタン
     private readonly 下へボタン: 押せるボタン
@@ -17,7 +17,7 @@ export class 場面の操作帯 extends DivC {
     private 選んでいた番号: number | undefined
 
     constructor(private readonly 状態: 人物定義のページの状態) {
-        super({ class: 操作帯のクラス })
+        super({ class: 操作欄のクラス })
         this.上へボタン = new 押せるボタン('上へ').onClick(() => this.動かす(-1))
         this.下へボタン = new 押せるボタン('下へ').onClick(() => this.動かす(1))
         this.複写ボタン = new 押せるボタン('複写して足す').onClick(() => this.複写する())

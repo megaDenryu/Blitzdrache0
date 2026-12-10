@@ -9,13 +9,13 @@ export const 案内のクラス = style({ display: 'none', color: 見た目.色.
 
 export const 表の中身のクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 })
 
-const 表なしの時の表 = `[${表なしの属性.attribute}="${表なしの属性.value.表なし}"]`
+const 表なしの属性セレクタ = `[${表なしの属性.attribute}="${表なしの属性.value.表なし}"]`
 
-globalStyle(`${表なしの時の表} > ${案内のクラス}`, { display: 'block' })
+globalStyle(`${表なしの属性セレクタ} > ${案内のクラス}`, { display: 'block' })
 
-globalStyle(`${表なしの時の表} > ${表の中身のクラス}`, { display: 'none' })
+globalStyle(`${表なしの属性セレクタ} > ${表の中身のクラス}`, { display: 'none' })
 
-export const 操作帯のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
+export const 操作欄のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
 
 export const マスの説明のクラス = style({ flex: '1 1 12rem', minWidth: 0, color: 見た目.色.弱い文字, overflowWrap: 'anywhere' })
 

@@ -12,21 +12,21 @@ globalStyle(`${区画の場所のクラス}[${場所が隠れる属性.attribute
 export const 上端の場所のクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px', flex: '0 0 auto', minWidth: 0 })
 
 // 広い画面は、左にエディタ領域、右に右サイドバーを置く。スクロールするのは、エディタ領域の人物の欄と会話の区画、右サイドバーだけである。
-export const 広い配置のクラス = style({ display: 'flex', gap: '12px', flex: '1 1 0', minHeight: 0, minWidth: 0 })
+export const 広い画面の配置のクラス = style({ display: 'flex', gap: '12px', flex: '1 1 0', minHeight: 0, minWidth: 0 })
 
-export const 広いエディタ領域のクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px', flex: '1 1 0', minHeight: 0, minWidth: 0 })
+export const 広い画面のエディタ領域のクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px', flex: '1 1 0', minHeight: 0, minWidth: 0 })
 
-export const 広い右サイドバーのクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px', flex: '0 0 320px', minHeight: 0, overflowY: 'auto' })
+export const 広い画面の右サイドバーのクラス = style({ display: 'flex', flexDirection: 'column', gap: '8px', flex: '0 0 320px', minHeight: 0, overflowY: 'auto' })
 
-export const 広い人物の欄の場所のクラス = style({ flex: '1 1 0', minHeight: 0, overflowY: 'auto' })
+export const 広い画面の人物の欄の場所のクラス = style({ flex: '1 1 0', minHeight: 0, overflowY: 'auto' })
 
 // 進行の表は固定である。表が大きくても、会話の区画の高さを全部は使わないように、高さに上限を置き、はみ出す分は表の中でスクロールする。
-export const 広い進行の表の場所のクラス = style({ flex: '0 0 auto', maxHeight: '45%', overflow: 'auto' })
+export const 広い画面の進行の表の場所のクラス = style({ flex: '0 0 auto', maxHeight: '45%', overflow: 'auto' })
 
-export const 広い会話の区画の場所のクラス = style({ flex: '1 1 0', minHeight: 0, overflowY: 'auto' })
+export const 広い画面の会話の区画の場所のクラス = style({ flex: '1 1 0', minHeight: 0, overflowY: 'auto' })
 
 // 狭い画面は1列にし、上から順に区画を並べる。右サイドバーの中身は、エディタ領域の中身の下へ並べる(畳まない)。
-export const 狭い配置のクラス = style({ display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 })
+export const 狭い画面の配置のクラス = style({ display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 })
 
 export const 知らせの表示の属性 = { attribute: 'data-notice-visible', value: { 表示: 'true' } } as const
 

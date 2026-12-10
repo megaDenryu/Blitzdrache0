@@ -2,7 +2,7 @@ import { div, DivC } from 'sengen-ui'
 import type { 場面の条件の素データ, 場面の表示用の素データ, 進行の表の表示用の素データ } from '../../../生成/人物定義.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
 import { 文のラベル } from '../共通/文のラベル.ts'
-import { 条件の欄のクラス, 条件の誤りのクラス, 条件の誤りの属性, 条件を選ぶ欄のクラス, 欄の見出しのクラス, 要約のクラス, 選べないの属性 } from './style.css.ts'
+import { 条件の欄のクラス, 条件の誤りのクラス, 条件の誤りの属性, 条件を選ぶ欄のクラス, 欄の見出しのクラス, 要約のクラス, 条件を選べない属性 } from './style.css.ts'
 import { 始まりの章を置いた条件, 終わりの章を置いた条件, 時間帯を切り替えた条件 } from './条件の変え方.ts'
 import { 条件の要約 } from './条件の要約.ts'
 import { 時間帯のボタンの列 } from './時間帯のボタンの列.ts'
@@ -37,7 +37,7 @@ export class 条件の欄 extends DivC {
     }
 
     映す(場面: 場面の表示用の素データ, 表: 進行の表の表示用の素データ): void {
-        this.toggleAttribute(選べないの属性.attribute, 表.状態.種類 !== '読めた', 選べないの属性.value.選べない)
+        this.toggleAttribute(条件を選べない属性.attribute, 表.状態.種類 !== '読めた', 条件を選べない属性.value.選べない)
         this.要約.文を置く(条件の要約(場面.条件))
         this.誤り.文を置く(場面.条件の誤りlist.join('\n'))
         this.誤り.toggleAttribute(条件の誤りの属性.attribute, 場面.条件の誤りlist.length > 0, 条件の誤りの属性.value.誤りあり)

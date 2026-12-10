@@ -5,7 +5,7 @@ export const 一覧の見出しのクラス = style({ fontSize: 見た目.文字
 
 export const 補足のクラス = style({ fontSize: 見た目.文字.小さい, color: 見た目.色.弱い文字, lineHeight: 1.6, overflowWrap: 'anywhere' })
 
-export const 足す帯のクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-start' })
+export const 足す欄のクラス = style({ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-start' })
 
 export const 案内の属性 = { attribute: 'data-no-scene', value: { 場面なし: 'true' } } as const
 
@@ -13,7 +13,7 @@ export const 場面が無い案内のクラス = style({ display: 'none', color:
 
 globalStyle(`${場面が無い案内のクラス}[${案内の属性.attribute}="${案内の属性.value.場面なし}"]`, { display: 'block' })
 
-export const 操作帯のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
+export const 操作欄のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
 
 export const 選んでいる場面の説明のクラス = style({ flex: '1 1 100%', fontSize: 見た目.文字.小さい, color: 見た目.色.弱い文字 })
 
