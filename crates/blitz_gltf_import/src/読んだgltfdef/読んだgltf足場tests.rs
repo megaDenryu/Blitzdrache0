@@ -19,9 +19,9 @@ const 机の記述: &str = r#"{"asset":{"version":"2.0"},"scene":0,"scenes":[{"n
 "meshes":[{"name":"天板","primitives":[{"attributes":{"POSITION":0,"NORMAL":1,"TEXCOORD_0":2},"indices":3,"material":0}]},{"name":"脚","primitives":[{"attributes":{"POSITION":4},"indices":5}]}],
 "materials":[{"name":"木","pbrMetallicRoughness":{"baseColorTexture":{"index":0},"metallicFactor":0.0,"roughnessFactor":0.5}}],
 "textures":[{"source":0}],"images":[{"uri":"data:image/png;base64,__PNG__"}],
-"buffers":[{"byteLength":248}],
-"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":72},{"buffer":0,"byteOffset":72,"byteLength":72},{"buffer":0,"byteOffset":144,"byteLength":48},{"buffer":0,"byteOffset":192,"byteLength":12},{"buffer":0,"byteOffset":204,"byteLength":36},{"buffer":0,"byteOffset":240,"byteLength":6}],
-"accessors":[{"bufferView":0,"componentType":5126,"count":6,"type":"VEC3","min":[0,0,0],"max":[1,1,1]},{"bufferView":1,"componentType":5126,"count":6,"type":"VEC3"},{"bufferView":2,"componentType":5126,"count":6,"type":"VEC2"},{"bufferView":3,"componentType":5123,"count":6,"type":"SCALAR"},{"bufferView":4,"componentType":5126,"count":3,"type":"VEC3","min":[1,0,0],"max":[1,1,1]},{"bufferView":5,"componentType":5123,"count":3,"type":"SCALAR"}]}"#;
+"buffers":[{"byteLength":452}],
+"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":144},{"buffer":0,"byteOffset":144,"byteLength":144},{"buffer":0,"byteOffset":288,"byteLength":96},{"buffer":0,"byteOffset":384,"byteLength":24},{"buffer":0,"byteOffset":408,"byteLength":36},{"buffer":0,"byteOffset":444,"byteLength":6}],
+"accessors":[{"bufferView":0,"componentType":5126,"count":12,"type":"VEC3","min":[0,0,0],"max":[1,1,1]},{"bufferView":1,"componentType":5126,"count":12,"type":"VEC3"},{"bufferView":2,"componentType":5126,"count":12,"type":"VEC2"},{"bufferView":3,"componentType":5123,"count":12,"type":"SCALAR"},{"bufferView":4,"componentType":5126,"count":3,"type":"VEC3","min":[1,0,0],"max":[1,1,1]},{"bufferView":5,"componentType":5123,"count":3,"type":"SCALAR"}]}"#;
 
 fn 四の倍数にそろえる(mut バイト列: Vec<u8>, 詰める値: u8) -> Vec<u8> {
     while !バイト列.len().is_multiple_of(4) {
@@ -54,11 +54,13 @@ fn u16列(値list: &[u16]) -> Vec<u8> {
 }
 
 fn 机のglb() -> Vec<u8> {
-    let 天板の位置 = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 1.0];
-    let 法線 = [0.0, -1.0, 0.0].repeat(6);
-    let uv = [0.0, 0.25, 1.0, 0.0, 1.0, 1.0, 0.0, 0.25, 1.0, 1.0, 0.0, 1.0];
+    // 四面体の天板。面ごとに頂点を分けて書く(継ぎ目をまとめないと、どの辺も面が1つだけの辺になり、面取りが当たらない)。
+    let (頂点a, 頂点b, 頂点c, 頂点d) = ([0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]);
+    let 天板の位置: Vec<f32> = [頂点a, 頂点b, 頂点c, 頂点a, 頂点d, 頂点b, 頂点a, 頂点c, 頂点d, 頂点b, 頂点d, 頂点c].concat();
+    let 法線 = [0.0, -1.0, 0.0].repeat(12);
+    let uv = [0.0, 0.25, 1.0, 0.0, 0.0, 1.0].repeat(4);
     let 脚の位置 = [1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0];
-    let bin = [f32列(&天板の位置), f32列(&法線), f32列(&uv), u16列(&[0, 1, 2, 3, 4, 5]), f32列(&脚の位置), u16列(&[0, 1, 2]), vec![0, 0]].concat();
+    let bin = [f32列(&天板の位置), f32列(&法線), f32列(&uv), u16列(&[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]), f32列(&脚の位置), u16列(&[0, 1, 2]), vec![0, 0]].concat();
     glbにする(&机の記述.replace("__PNG__", 赤い点の画像), &bin)
 }
 
@@ -107,7 +109,7 @@ fn 面取り() -> 操作の層の中身 {
 fn 机を組んで当てると木と形と材質と画像が入り取り消しで戻る() {
     let 前 = 空のプレハブ();
     let 結果 = 組む(&机のglb(), &前).unwrap();
-    assert!(結果.知らせlist().contains(&取り込みの知らせ::頂点をまとめた { 数: 2 }));
+    assert!(結果.知らせlist().contains(&取り込みの知らせ::頂点をまとめた { 数: 8 }));
     assert!(結果.知らせlist().contains(&取り込みの知らせ::頂点の属性を捨てた(捨てた頂点の属性Kind::法線)));
     assert_eq!(結果.根(), 識別子(2));
     let (後, 材料) = 当てる(&前, 結果.コマンド());
@@ -119,7 +121,7 @@ fn 机を組んで当てると木と形と材質と画像が入り取り消し�
     assert_eq!(後.モデル全体の値().名前付きの画像map().画像の数(), 1);
     assert_eq!(後.モデル全体の値().材質map().iter材質().count(), 1);
     let 天板 = 後.find映している形(形の識別子::from番号(1)).unwrap();
-    assert_eq!((天板.計算したメッシュ().頂点list().len(), 天板.計算したメッシュ().面list().len(), 天板.積み重ね().操作の層list().len()), (4, 2, 2));
+    assert_eq!((天板.計算したメッシュ().頂点list().len(), 天板.計算したメッシュ().面list().len(), 天板.積み重ね().操作の層list().len()), (4, 4, 2));
     let uvlist = 天板.計算したメッシュ().属性map().共有しているuvlist().unwrap();
     assert!(matches!(uvlist.uvlist()[0], 面の角のUV::置いた(位置) if 位置.v() == 0.75));
     assert!(x座標がすべて(&後, 2, 1.0) && x座標がすべて(&後, 3, -1.0));
@@ -139,7 +141,7 @@ fn 取り込んだ天板に面取りを積み脚を切り離し保存して開�
     let (面取り後, _) = 当てる(&後, &面取りする);
     let 面取りした形 = 面取り後.find映している形(形の識別子::from番号(1)).unwrap();
     assert_eq!(面取りした形.一番上の層の計算の結果().状態(), 層の状態::当てた);
-    assert!(面取りした形.計算したメッシュ().面list().len() > 2);
+    assert!(面取りした形.計算したメッシュ().面list().len() > 4, "状態 {:?}", 面取りした形.一番上の層の計算の結果().状態());
     let 切り離す = プレハブCommand::木(木Command::形をこのゲームオブジェクトだけのものにする { ゲームオブジェクト: 識別子(6), 新しい形の識別子: 面取り後.形map().次に発行する識別子() });
     let (切り離した後, _) = 当てる(&面取り後, &切り離す);
     assert_eq!((共有の数(&切り離した後, 2), 共有の数(&切り離した後, 4)), (1, 1));
