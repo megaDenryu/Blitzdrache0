@@ -71,6 +71,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 | `crates/blitz_editor_draw_bundle` | 道具の画面(層5)が共有する、レンダラーへ描画束を登録するエディターだけの部品。クレート名は裁定待ちの語。描画束の出どころの持ち主と台帳を対で持つ型・借りた登録先・エディターが使う描画束の番号の範囲を持つ | unsafe禁止。blitz_engine・blitz_render・blitz_scene_conversion・thiserror 以外に依存しない |
 | `crates/blitz_model_editing_view` | モデル編集の道具の画面(ネイティブ版エディターの層5のうち画面を持つ側。クレート名は裁定待ちの語)。層4の「ファイルを映すパネル」を実装し、モデル編集のパネル(層の行・選んだ層の欄・鏡に写す層の足し引き)・UV のパネル・画像と材質のパネル・木の一覧のパネル・ゲームオブジェクトのインスペクターの木を SengenEgui で組み、選んでいるゲームオブジェクトの形と薄く描く形の表示を持つ。確定した欄の変更は、プレハブのコマンドにして返し、層の積み重ねを直に書き換えない | blitz_design・blitz_display・blitz_editor_core・blitz_editor_draw_bundle・blitz_editor_view・blitz_engine・blitz_math・blitz_model_editing_core・blitz_prefab_editing_core・blitz_render・blitz_scene_conversion・sengen_egui・thiserror 以外に依存しない |
 | `crates/blitz_prefab_editing_core` | プレハブ(ゲームオブジェクトの木・形Map・ファイル全体の値(モデルの骨格・画像・材質)・アセットの識別子)の編集のコア(ネイティブ版エディターの層5のうち画面を持たない側。クレート名は裁定待ちの語)。ゲームオブジェクトの木の不変条件・木のコマンド・形のコマンドとファイル全体の値のコマンドを包んだプレハブのコマンド・ワールド変換と親の付け替えの近似・保存の形(拡張子 `blitzprefab`・固定識別値 `BLITZPFB`)・層3のファイルの種類の実装を持つ。画面も描画も egui もゲームも知らない。設計は `_doc/設計/パーツとゲームの物の木.md` | blitz_design・blitz_editor_core・blitz_math・blitz_model_editing_core・serde・serde_json・thiserror 以外に依存しない |
+| `crates/blitz_gltf_import` | glTF の取り込み(ネイティブ版エディターの層5のうち画面を持たない側。クレート名は裁定待ちの語)。glTF のバイト列(`.glb` と `.gltf`)と外部の参照の中身から、シーンのノードの木・継ぎ目をまとめたメッシュ・材質と画像の材料・知らせの列を作り、プレハブのコマンドへ組む。ファイルシステムにも画面にも描画にも触らない。モデル編集のコアとプレハブのコアは glTF を知らないままにする。設計は `_doc/設計/glTFの取り込みの実装の設計.md` | base64・blitz_design・blitz_math・blitz_model_editing_core・blitz_prefab_editing_core・gltf・thiserror・urlencoding 以外に依存しない |
 | `crates/blitz_render` | レンダーグラフ + リソースシステム。Vulkan の unsafe をここに封じ込め | 公開APIに ash の型を露出しない |
 | `crates/blitz_running_world` | 動いている世界のクレート。ウインドウとイベントループを持たずに、1つのゲームの世界を、ストリーミング調停を含む資源の配線・描画束の台帳・時間進行の固定刻みの部分・視点の配線(カメラの追従)・天空・布とアニメーション時刻と一緒に1描画ずつ進め、描画の材料を貸す。ゲームの操作入力の蓄積(トレイト)と、起動引数の値の型(布の作り方・参照比較の題材の形・アニメーションのブレンド係数など)も持つ。ホスト(blitz_app。試遊ではエディターの再生)から呼ばれる(参照: `_doc/設計/試遊の境目の下ごしらえの実装の設計.md`) | unsafe禁止。blitz_appearance・blitz_audio・blitz_engine・blitz_game・blitz_math・blitz_render・blitz_scene_conversion・blitz_sim・blitz_world_execution・thiserror 以外に依存しない。winit・egui・blitz_display・blitz_app・具体のゲームのクレート・起動引数の読み取りを知らない |
 | `crates/blitz_scene_conversion` | 描画の形式への変換(裁定待ちの語)。エンジンのシーンデータを、レンダラーの描画シーン素材と、アプリの台帳が受け取る登録(可視判定の材料とプリミティブ描画項目)へ写す。ゲームとエディターが同じ変換の関数を呼ぶ | unsafe禁止。blitz_design・blitz_engine・blitz_math・blitz_render・thiserror 以外に依存しない。カタログもファイルも起動引数も知らない。白リストは blitz_app の行に含まれる依存だけを書く |
@@ -159,8 +160,28 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 採用理由: 使う部分集合だけの自作パーサと比較し、M3時点では階層・アクセサ・マテリアル参照の正確な網羅コストが自作の利益を上回る。OW1でglTFパースを`blitz_asset_compiler`へ移し、実行時のアプリとエンジンから分離した
 - 再構築判定: (a/c) 公開仕様の実装。差分テストで再構築可能だが経済性なし
 - 差し替えコスト: 低。安定ID境界により`blitz_asset_compiler`へ局所化し、公開APIにgltfの型を露出しない
-- 制約: `blitz_asset_compiler`だけが依存する
+- 制約: `blitz_asset_compiler`と`blitz_gltf_import`だけが依存する。`blitz_gltf_import`は`gltf::import_slice`を使わず、`Gltf::from_slice`と`Primitive::reader`で読む(画像を寸法の確認の前に全部復号せず、外部の参照を呼び出し側が渡せるようにするため)
 - 機能: 既定に加えて`extras`を有効にする（部品カタログの段1で追加）。この機能は**新しいクレートを1つも足さない**。`gltf/extras`は`gltf-json/extras`へ委譲するだけであり、`gltf-json`は`serde_json`を機能に関わらず無条件で依存している。機能が変えるのは型別名1つで、`Extras`が空の構造体から`Option<Box<RawValue>>`になる。有効にしないと接合点のextrasが読めない（参照: `_doc/設計/部品カタログと接合点.md`「実地で確かめた事実」）
+
+### base64 — data: の URI の復号(glTF の取り込みで採用)
+
+- 何か: base64 の符号化と復号の標準的なライブラリ
+- メリット: **依存の木に増えるクレートが無い。** `gltf` が既定の機能 `import` で別の版(0.13.1)を引いており、Cargo.lock に 0.22.1 も既にある
+- デメリット: 版が2つ入る(gltf が引く 0.13.1 と、このクレートが使う 0.22.1)
+- 採用理由: `.gltf` の中の buffer と画像は `data:` の URI として base64 で埋め込まれることがある。復号を自作すると、仕様の端(パディング・不正な文字)の誤りを書き直すことになる
+- 再構築判定: (a) 公開仕様の実装。再構築の経済性なし
+- 差し替えコスト: 低。使うのは `blitz_gltf_import` の `data:` の URI の復号の1か所だけである
+- 制約: `blitz_gltf_import` だけが依存する
+
+### urlencoding — URI の % の符号化を戻す(glTF の取り込みで採用)
+
+- 何か: URL の % の符号化の復号と符号化の小さなライブラリ
+- メリット: **依存の木に増えるクレートが無い。** `gltf` が既定の機能 `import` で同じ版(2.1.3)を引いている
+- デメリット: 無し(機能は復号と符号化の2つだけ)
+- 採用理由: glTF の外部の参照は URI で書かれ、空白などが `%20` のように符号化される。呼び出し側が相対パスの表記でファイルを読めるよう、符号化を戻した表記を返す
+- 再構築判定: (a) 公開仕様の実装。再構築の経済性なし
+- 差し替えコスト: 低。使うのは `blitz_gltf_import` の外部の参照の相対パスの表記を作る1か所だけである
+- 制約: `blitz_gltf_import` だけが依存する
 
 ### image — 画像デコード（M3で採用、機能を絞る）
 - 何か: Rust 標準の画像デコードライブラリ。**default-features を無効化し png / jpeg のみ有効**
