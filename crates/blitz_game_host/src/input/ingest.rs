@@ -55,7 +55,7 @@ fn applyホイール(状態: &mut 入力状態, delta: &MouseScrollDelta) {
     }
 }
 
-// 人のキーの出来事をキーの操作にして、台本が与えるキーの操作と同じ道で反映する。
+// 人がキーを操作したときのイベントをキーの操作にし、台本が与えるキーの操作と同じ道で反映する。
 fn applyキー入力(状態: &mut 入力状態, event: &KeyEvent) {
     let PhysicalKey::Code(コード) = event.physical_key else {
         return;
