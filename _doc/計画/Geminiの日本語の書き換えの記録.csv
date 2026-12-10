@@ -15,6 +15,7 @@ _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_edito
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/エディターの画面def.md,1403bc0696c70e98ceaea2bcda675b8bdbff5515,2026-12-09
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/物のモードと形の編集のモードの操作def.md,ca3255f84404cf8bdc988771db53c3e19bffc6d1,2026-12-11
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_web_core/src.md,c7aa7e5c86531ff2a942a8cd374308b251883202,2026-12-11
+_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_gltf_import/lib.md,b10e4fe73c1011a1a5103f96230f0b14b0b7f026,2026-12-11
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_editing_core/uvの層の形.md,400dab49ed4200edb1b5dae4743a31468697c65f,2026-12-08
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_editing_core/位相つきのメッシュの形.md,95132a61d1197346749c45fd98d3dc61c50079b9,2026-12-08
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_editing_view/ゲームオブジェクトの形list.md,bbd6c9d9f1d1654c20bf6bb3dd9966c71d9c1bd2,2026-12-11
@@ -29,6 +30,7 @@ _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_story
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_timeline_editing_core/保存の形def.md,a31147968653592e495e86b47bc7b6e9b209e7dc,2026-12-11
 _doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/vulkan.md,eb2ebb46e9b0757ebb9439193ffd81428c0cc9d6,2026-12-08
 _doc/設計/GPU資源の確保係と位相つきのメッシュの分解の実装の設計.md,60fd6133f1d96190c32a6a6634e76092b550fde2,2026-12-08
+_doc/設計/glTFの取り込みの実装の設計.md,852d5de8000729e9a92aea1ec09382bf73bc5308,2026-12-11
 _doc/設計/エディターのWeb配信基盤.md,6353ba85f1ea458e022090a4e0745eb2672200aa,2026-12-11
 _doc/設計/エディターの作り直しの実装の設計.md,48b68dafbeb4b283bea6885cc9acd13fc561ed63,2026-12-09
 _doc/設計/エディターの操作の入口の実装の設計.md,565efef1aea77e7381c355091c7f14a68768235a,2026-12-09
@@ -4603,8 +4605,8 @@ crates/blitz_game_rules/src/見本/札の文def.rs,cc8b7aae5d00b4cc349a141c0f21d
 crates/blitz_game_rules/src/見本/札の番号def.rs,26fbcbfdac4c3711509bbb4bee71a5636da675c7,2026-12-04
 crates/blitz_game_rules/src/読込時の向き.rs,f05e7693acd75dd11100a787fc6bbf8ee45dd3f6,2026-12-08
 crates/blitz_game_rules/src/遊ばない起動tests.rs,54ff428c21a6161f5ebaa8533379f0db57bbcec1,2026-12-08
-crates/blitz_gltf_import/src/lib.rs,7d02ba3c896d1f253e0a79b06416b99b952a4333,2026-12-11
-crates/blitz_gltf_import/src/シーンの取り込みerror.rs,448b882c307025dc708b5d21eb2b805e1cf383cd,2026-12-11
+crates/blitz_gltf_import/src/lib.rs,205d34776fbdd5d0843118c8fa84ca00cd2bff84,2026-12-11
+crates/blitz_gltf_import/src/シーンの取り込みerror.rs,179dfb5615a5fa5c79376935f0933e94a31c5dd1,2026-12-11
 crates/blitz_gltf_import/src/シーンの木のread_error.rs,2f6dff6aab1d5c8710a13ca14ffa8d23eb82ead3,2026-12-11
 crates/blitz_gltf_import/src/シーンの木の走査器def.rs,dcc220558bbcef0f36aa9a7b813cc59b9cc915e4,2026-12-11
 crates/blitz_gltf_import/src/ノードの到達範囲def.rs,51a1455a792e07a9e835c9d53be2016d55b1f5ca,2026-12-11
@@ -4629,7 +4631,7 @@ crates/blitz_gltf_import/src/取り込みの知らせdef.rs,815b9407b403de16f9f8
 crates/blitz_gltf_import/src/取り込みの知らせの文.rs,bdff25637b18b3e6df4ab21a96a057e3c3be8d65,2026-12-11
 crates/blitz_gltf_import/src/取り込みの結果def.rs,0470c5f0068255c62f94cd589fe19887fd574ea0,2026-12-11
 crates/blitz_gltf_import/src/取り込むgltfのparse_error.rs,c971f1bc8fc0861f5450937bd491d84c337f515a,2026-12-11
-crates/blitz_gltf_import/src/取り込んだ中間の形def.rs,669a45b033b6160c8e5569a585180b133c256468,2026-12-11
+crates/blitz_gltf_import/src/取り込んだ中間の形def.rs,d28d0d08d5d26d2ef85e2fae7cc90fe337035921,2026-12-11
 crates/blitz_gltf_import/src/名前の直し.rs,88bd6103cb86de1c07c7dca29c0f15dd5e98ba25,2026-12-11
 crates/blitz_gltf_import/src/基本色の画像の選び方.rs,335c2862028068022ff6d861fd48752d36908e32,2026-12-11
 crates/blitz_gltf_import/src/外部の参照def.rs,92addea52e89844c1011c98640b514704b8c817e,2026-12-11
@@ -4654,7 +4656,7 @@ crates/blitz_gltf_import/src/画像の材料def.rs,32126ac539b3cf8a13d1227ea1a9d
 crates/blitz_gltf_import/src/画像の材料の番号def.rs,2076a29d41734c71ed2842175af3dd5156c93100,2026-12-11
 crates/blitz_gltf_import/src/知らせの収集器def.rs,0ea5762bc7f3d89b4ac35d6265d693afe630eddf,2026-12-11
 crates/blitz_gltf_import/src/解決したバッファdef.rs,0d569cfd3d4ce94ac3dfa048297ea62532eac928,2026-12-11
-crates/blitz_gltf_import/src/読んだgltfdef.rs,fc22c6012e5a4629e412e5e29ae66a37c7ba65fe,2026-12-11
+crates/blitz_gltf_import/src/読んだgltfdef.rs,ce37633f298c76a2ef5e5c733f825ded44dcf1c9,2026-12-11
 crates/blitz_gltf_import/src/読んだノードdef.rs,0805fd2d4fdc69ffc09c42ec67b72f564bacaa33,2026-12-11
 crates/blitz_gltf_import/src/読んだプリミティブdef.rs,792e4d5a5809d71d223c1469763d5651f859aef6,2026-12-11
 crates/blitz_gltf_import/src/識別子の起点def.rs,908ed3c5e871b424ea146b665b52d58cf15fa38b,2026-12-11

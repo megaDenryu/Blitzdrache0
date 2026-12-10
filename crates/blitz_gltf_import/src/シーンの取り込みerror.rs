@@ -1,4 +1,4 @@
-//! シーンの取り込みError: glTF のシーンを取り込めなかった理由。層の境目で、各段の失敗を1つにまとめる。
+//! シーンの取り込みError: glTF のシーンを取り込めなかった理由。層の境目で、各段階の失敗を1つにまとめる。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::利用者が付ける名前の生成Error;
