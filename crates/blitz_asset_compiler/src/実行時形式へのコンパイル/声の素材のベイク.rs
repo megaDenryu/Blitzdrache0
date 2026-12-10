@@ -10,6 +10,7 @@ use blitz_engine::{try_音の波形を実行時形式へ格納する, アセッ�
 
 use super::compilation::実行時アセットのコンパイル;
 use super::前回のベイクdef::前回のベイク;
+use super::台帳への記録の扱いdef::台帳への記録の扱い;
 use super::登録する声def::登録する声Kind;
 use crate::{実行時アセットのコンパイルError, 生成台帳};
 
