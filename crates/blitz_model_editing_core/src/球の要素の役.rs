@@ -3,8 +3,11 @@
 
 #[path = "球の要素の役/球のマス目def.rs"]
 mod 球のマス目def;
+#[path = "球の要素の役/球の格子の点def.rs"]
+mod 球の格子の点def;
 #[path = "球の要素の役/球の頂点の位置def.rs"]
 mod 球の頂点の位置def;
 
 pub use 球のマス目def::球のマス目;
+pub use 球の格子の点def::球の格子の点;
 pub use 球の頂点の位置def::球の頂点の位置;
