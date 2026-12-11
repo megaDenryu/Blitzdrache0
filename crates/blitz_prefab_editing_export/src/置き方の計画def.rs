@@ -23,7 +23,7 @@ impl MValueObject for 置き方の計画 {}
 
 /// 形の最終結果または配置に使う変換から計画を作れない理由。
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
-pub(crate) enum 置き方の計画Error {
+pub enum 置き方の計画Error {
     /// プレハブにその形の計算したメッシュがない。
     #[error("形{}の最終結果を読めない", .0.番号())]
     形の最終結果が無い(形の識別子),

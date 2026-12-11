@@ -5,13 +5,14 @@ use std::collections::{BTreeMap, BTreeSet};
 use blitz_engine::{マテリアルデータ, メッシュデータ, プレハブで描く物, 材質の添字, 根の添字};
 use blitz_math::{ローカル, 変換};
 use blitz_model_editing_core::{位相つきのメッシュ, 形の識別子, 材質の識別子};
-use blitz_model_runtime_mesh::{try_toメッシュデータ, 材質スロットの割り振り};
+use blitz_model_runtime_mesh::{to材質の並び順の鍵, try_toメッシュデータ, 材質スロットの割り振り};
 use blitz_prefab_editing_core::プレハブ;
 
 use crate::プレハブの書き出しError;
 use crate::まとめるメッシュdef::まとめるメッシュ;
 use crate::形の置き場所def::形の置き場所;
-use crate::材質の表を組む::{to材質の並び順の鍵, try_材質の表を組む};
+use crate::材質の表を組む::try_材質の表を組む;
+use crate::置き方の計画Error;
 
 pub(crate) fn try_描く物と材質の表を組む(
     プレハブ: &プレハブ, 置き場所の列: &[形の置き場所],
@@ -20,7 +21,7 @@ pub(crate) fn try_描く物と材質の表を組む(
     let mut 形ごとの材料 = BTreeMap::new();
     let mut 材質の鍵 = BTreeSet::new();
     for 形 in 形の集合 {
-        let メッシュ = プレハブ.find映している形(形).ok_or(プレハブの書き出しError::形の最終結果が無い(形))?.計算したメッシュ();
+        let メッシュ = プレハブ.find映している形(形).ok_or(置き方の計画Error::形の最終結果が無い(形))?.計算したメッシュ();
         let 割り振り = 材質スロットの割り振り::try_from面の材質list(メッシュ.属性map().面の材質list(), メッシュ.面list().len())
             .map_err(|理由| プレハブの書き出しError::メッシュを作れない { 形, 理由 })?;
         材質の鍵.extend(割り振り.iterスロット().map(|(_, 材質)| to材質の並び順の鍵(材質)));

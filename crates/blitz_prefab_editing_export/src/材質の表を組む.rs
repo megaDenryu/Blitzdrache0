@@ -4,18 +4,11 @@ use std::collections::BTreeMap;
 use std::collections::btree_map::Entry;
 
 use blitz_engine::マテリアルデータ;
-use blitz_model_editing_core::{モデル全体の値, 材質の識別子, 面の材質};
+use blitz_model_editing_core::{モデル全体の値, 材質の識別子};
 use blitz_model_runtime_mesh::{to割り当てた面の材質, 未割り当ての面の材質};
 
 use crate::プレハブの書き出しError;
 use crate::基本色の画像の格納::try_基本色の画像を格納する;
-
-pub(crate) fn to材質の並び順の鍵(材質: 面の材質) -> Option<材質の識別子> {
-    match 材質 {
-        面の材質::未割り当て => None,
-        面の材質::割り当てあり(識別子) => Some(識別子),
-    }
-}
 
 /// 鍵の順に、未割り当てを先頭にして使う材質だけを表へ積む。
 pub(crate) fn try_材質の表を組む(

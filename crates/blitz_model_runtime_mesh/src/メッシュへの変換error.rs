@@ -3,10 +3,11 @@
 use std::error::Error;
 use std::fmt;
 
+use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::メッシュ頂点属性の生成Error;
 
 /// メッシュへの変換Errorとは、形からエンジンのメッシュを作れなかった理由のことである。
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum メッシュへの変換Error {
     /// 面が使う材質の数が、32ビットの符号なし整数で表せる上限を超えた。
     材質スロットの数が上限を超えた,
@@ -20,6 +21,9 @@ pub enum メッシュへの変換Error {
         理由: メッシュ頂点属性の生成Error,
     },
 }
+
+impl M不変Data for メッシュへの変換Error {}
+impl MValueObject for メッシュへの変換Error {}
 
 impl fmt::Display for メッシュへの変換Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

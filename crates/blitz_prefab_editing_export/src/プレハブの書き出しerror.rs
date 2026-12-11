@@ -4,7 +4,6 @@ use blitz_asset_compiler::アセットのコンパイルError;
 use blitz_engine::{プレハブの生成Error, 根の添字};
 use blitz_model_editing_core::{形の識別子, 材質の識別子, 画像の識別子, 面の材質};
 use blitz_model_runtime_mesh::メッシュへの変換Error;
-use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 use thiserror::Error;
 
 use crate::置き方の計画def::置き方の計画Error;
@@ -12,12 +11,9 @@ use crate::置き方の計画def::置き方の計画Error;
 /// プレハブの書き出しErrorとは、プレハブを実行用の値へ組めなかった理由である。
 #[derive(Debug, Error)]
 pub enum プレハブの書き出しError {
-    /// プレハブにその形の計算したメッシュがない。
-    #[error("形{}の最終結果を読めない", .0.番号())]
-    形の最終結果が無い(形の識別子),
-    /// 計画で掛け切った変換かその逆変換が非有限である。
-    #[error("ゲームオブジェクト{}の掛け切った変換またはその逆変換が有限でない", .0.番号())]
-    掛け切った変換が不正(ゲームオブジェクトの識別子),
+    /// 形の最終結果を読めないか、掛け切った変換が不正である。
+    #[error(transparent)]
+    置き方の計画(#[from] 置き方の計画Error),
     /// 形の計算結果を描画用のメッシュへ変換できない。
     #[error("形{}のメッシュを作れない: {理由}", .形.番号())]
     メッシュを作れない {
@@ -58,13 +54,4 @@ pub enum プレハブの書き出しError {
     /// エンジンが実行用のプレハブの値を受け付けない。
     #[error(transparent)]
     実行用のプレハブを作れない(#[from] プレハブの生成Error),
-}
-
-impl From<置き方の計画Error> for プレハブの書き出しError {
-    fn from(理由: 置き方の計画Error) -> Self {
-        match 理由 {
-            置き方の計画Error::形の最終結果が無い(形) => Self::形の最終結果が無い(形),
-            置き方の計画Error::掛け切った変換が不正(物) => Self::掛け切った変換が不正(物),
-        }
-    }
 }

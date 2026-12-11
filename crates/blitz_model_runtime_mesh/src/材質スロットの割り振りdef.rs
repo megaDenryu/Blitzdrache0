@@ -24,7 +24,7 @@ impl MValueObject for 材質スロットの割り振り {}
 impl 材質スロットの割り振り {
     /// 面の材質の列(材質の属性が無ければ無し)と面の数から割り振る。スロットの数が32ビットの符号なし整数に収まらなければ断る。
     pub fn try_from面の材質list(面の材質list: Option<&[面の材質]>, 面の数: usize) -> Result<Self, メッシュへの変換Error> {
-        let 面ごとの鍵 = |添字: usize| 面の材質list.and_then(|列| 列.get(添字)).and_then(|面の材質| to並び順の鍵(*面の材質));
+        let 面ごとの鍵 = |添字: usize| 面の材質list.and_then(|列| 列.get(添字)).and_then(|面の材質| to材質の並び順の鍵(*面の材質));
         let mut 鍵set: BTreeSet<Option<材質の識別子>> = BTreeSet::new();
         鍵set.extend((0..面の数).map(&面ごとの鍵)); // 1つずつ足す(collect は面の数の組を並べ替える)
         if 鍵set.is_empty() {
@@ -55,8 +55,8 @@ impl 材質スロットの割り振り {
     }
 }
 
-// 面の材質を、スロットの並び順を決める鍵に変換する。未割り当て(None)が先に、割り当てた材質が識別子の昇順に並ぶ。
-fn to並び順の鍵(面の材質: 面の材質) -> Option<材質の識別子> {
+/// 面の材質を並び順の鍵に変換する。未割り当てが先に、割り当てた材質が識別子の昇順に並ぶ。
+pub fn to材質の並び順の鍵(面の材質: 面の材質) -> Option<材質の識別子> {
     match 面の材質 {
         面の材質::未割り当て => None,
         面の材質::割り当てあり(材質) => Some(材質),
