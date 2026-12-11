@@ -46,17 +46,17 @@ pub(super) const 機能台帳: [機能台帳の項; 38] = [
     機能台帳の項::new("tower", true, &[]),
     機能台帳の項::new("tower-http", true, &["fs"]),
     機能台帳の項::new("ts-rs", true, &[]),
-    機能台帳の項::new("ron", true, &[]),          // 物語編集の道具のコアで新設。blitz_story_editing_coreのみが依存し、移植元の保存の形(RON)を読み書きする
-    機能台帳の項::new("crc32fast", true, &[]),    // テクスチャと材質(#344)の容れ物の形式で新設。blitz_editor_coreのみが直接依存し、保存単位の照合値(CRC-32)を計算する
-    機能台帳の項::new("graphite", true, &[]),     // Issue #187 で新設。blitz_escaのみが依存するgit依存であり、版を綴らない
-    機能台帳の項::new("sengen_egui", true, &[]),  // ネイティブ版エディターの手順(9)で新設。エディターのクレートだけが依存するgit依存であり、rev でコミットを固定する
-    機能台帳の項::new("rfd", true, &[]),          // ネイティブ版エディターの PR #223 のタスク3で新設。blitz_editor_viewのみが依存する(判断19)
-    機能台帳の項::new("qrcode", false, &[]),      // Web の画面のパネルの QR コードで新設。blitz_editor_viewのみが依存し、既定機能のimageとsvgを切る
-    機能台帳の項::new("winresource", false, &[]), // エディターのアプリのアイコンの埋め込みで新設。blitz_editorのビルドスクリプトのみが使い、既定機能のtomlを切る
-    機能台帳の項::new("libloading", true, &[]),   // 試遊のDLLで新設。blitz_game_dll_loaderのみが直接依存し、ゲームのDLLを実行時に読み込む(ashの既定機能loadedも推移する依存として使う)
-    機能台帳の項::new("proc-macro2", true, &[]),  // ゲームの物の型とコンポーネントの derive(#373 の任務B)で新設。blitz_game_deriveのみが直接依存する
-    機能台帳の項::new("quote", true, &[]),        // 同上
-    機能台帳の項::new("syn", true, &[]),          // 同上。既定機能の derive と parsing で struct と enum と属性を読む
-    機能台帳の項::new("cpal", true, &[]),         // 声の再生の最小の通し(#517)で新設。blitz_audio_outputのみが Windows のビルドでだけ依存し、OS の音の出口を開く
+    機能台帳の項::new("ron", true, &[]),                 // 物語編集の道具のコアで新設。blitz_story_editing_coreのみが依存し、移植元の保存の形(RON)を読み書きする
+    機能台帳の項::new("crc32fast", true, &[]),           // テクスチャと材質(#344)の容れ物の形式で新設。blitz_editor_coreのみが直接依存し、保存単位の照合値(CRC-32)を計算する
+    機能台帳の項::new("graphite", true, &[]),            // Issue #187 で新設。blitz_escaのみが依存するgit依存であり、版を綴らない
+    機能台帳の項::new("sengen_egui", true, &[]),         // ネイティブ版エディターの手順(9)で新設。エディターのクレートだけが依存するgit依存であり、rev でコミットを固定する
+    機能台帳の項::new("rfd", true, &[]),                 // ネイティブ版エディターの PR #223 のタスク3で新設。blitz_editor_viewのみが依存する(判断19)
+    機能台帳の項::new("qrcode", false, &[]),             // Web の画面のパネルの QR コードで新設。blitz_editor_viewのみが依存し、既定機能のimageとsvgを切る
+    機能台帳の項::new("winresource", false, &[]),        // エディターのアプリのアイコンの埋め込みで新設。blitz_editorのビルドスクリプトのみが使い、既定機能のtomlを切る
+    機能台帳の項::new("libloading", true, &[]),          // 試遊のDLLで新設。blitz_game_dll_loaderのみが直接依存し、ゲームのDLLを実行時に読み込む(ashの既定機能loadedも推移する依存として使う)
+    機能台帳の項::new("proc-macro2", true, &[]),         // ゲームの物の型とコンポーネントの derive(#373 の任務B)で新設。blitz_game_deriveのみが直接依存する
+    機能台帳の項::new("quote", true, &[]),               // 同上
+    機能台帳の項::new("syn", true, &[]),                 // 同上。既定機能の derive と parsing で struct と enum と属性を読む
+    機能台帳の項::new("cpal", true, &[]),                // 声の再生の最小の通し(#517)で新設。blitz_audio_outputのみが Windows のビルドでだけ依存し、OS の音の出口を開く
     機能台帳の項::new("time", false, &["local-offset"]), // ログとランチャーの時刻を地域の時刻で見せる(#562)ために新設。blitz_logのみが依存し、OSの地域の時差を読む機能だけを有効にする
 ];

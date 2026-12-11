@@ -33,14 +33,14 @@ mod ログの重要度def;
 mod 協定世界時からの時差def;
 #[path = "協定世界時の時刻def.rs"]
 mod 協定世界時の時刻def;
-#[path = "地域の時刻def.rs"]
-mod 地域の時刻def;
 #[path = "古いログの削除.rs"]
 mod 古いログの削除;
-#[path = "書けなかったログの件数def.rs"]
-mod 書けなかったログの件数def;
+#[path = "地域の時刻def.rs"]
+mod 地域の時刻def;
 #[path = "暦の日時def.rs"]
 mod 暦の日時def;
+#[path = "書けなかったログの件数def.rs"]
+mod 書けなかったログの件数def;
 #[path = "起動ごとのログのパスdef.rs"]
 mod 起動ごとのログのパスdef;
 #[path = "起動ごとのログのファイルdef.rs"]
