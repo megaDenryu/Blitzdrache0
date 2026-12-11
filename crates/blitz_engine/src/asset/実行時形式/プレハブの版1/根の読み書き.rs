@@ -19,12 +19,9 @@ pub(super) fn try_根を読む(入力: &mut 読取位置<'_>) -> Result<動く�
         不明 => return Err(バイト列の読み書きError::不正な有無判別値(不明).into()),
     };
     let 親の根から親までの変換 = 変換::from列優先配列(try_行列を読む(入力)?);
-    let 位置 = 位置::try_from_xyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?])
-        .map_err(|_| プレハブの生成Error::位置が非有限)?;
-    let 回転 = クォータニオン::try_from単位長のxyzw配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?])
-        .map_err(プレハブの生成Error::回転が不正)?;
-    let 大きさ = 軸ごとの倍率::try_from_xyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?])
-        .map_err(|_| プレハブの生成Error::大きさが不正)?;
+    let 位置 = 位置::try_from_xyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| プレハブの生成Error::位置が非有限)?;
+    let 回転 = クォータニオン::try_from単位長のxyzw配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(プレハブの生成Error::回転が不正)?;
+    let 大きさ = 軸ごとの倍率::try_from_xyz配列([入力.try_f32()?, 入力.try_f32()?, 入力.try_f32()?]).map_err(|_| プレハブの生成Error::大きさが不正)?;
     Ok(動く部分木の根 {
         親の根と元のゲームオブジェクト,
         親の根から親までの変換,
@@ -42,9 +39,7 @@ pub(super) fn try_根を書く(出力: &mut 書込先, 根: &動く部分木の�
     }
     try_行列を書く(出力, 根.親の根から親までの変換)?;
     let ローカル変換 = 根.ローカル変換;
-    let 成分 = ローカル変換.平行移動().境界用xyz配列().into_iter()
-        .chain(ローカル変換.回転().境界用xyzw配列())
-        .chain(ローカル変換.スケール().境界用xyz配列());
+    let 成分 = ローカル変換.平行移動().境界用xyz配列().into_iter().chain(ローカル変換.回転().境界用xyzw配列()).chain(ローカル変換.スケール().境界用xyz配列());
     for 値 in 成分 {
         出力.try_f32(値)?;
     }

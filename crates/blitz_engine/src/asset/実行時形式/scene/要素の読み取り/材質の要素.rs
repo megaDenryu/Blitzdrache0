@@ -3,8 +3,8 @@
 //! テクスチャ1件の並びは版で変わるため`要素の読み取り::texture`が持つ。
 
 use super::super::bytes::読取位置;
-use crate::asset::実行時形式::シーン内容の読み書きError;
 use super::super::checkマテリアル係数;
+use crate::asset::実行時形式::シーン内容の読み書きError;
 
 /// 金属粗さPBRを表す材質種別の番号。どの版でも同じ番号である。
 pub(super) const 金属粗さPBRの種別番号: u32 = 1;

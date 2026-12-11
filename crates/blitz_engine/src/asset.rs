@@ -40,10 +40,10 @@ pub mod テクスチャの格納;
 mod テクスチャデータdef;
 #[path = "asset/マテリアルデータdef.rs"]
 mod マテリアルデータdef;
-#[path = "asset/メッシュデータdef.rs"]
-mod メッシュデータdef;
 #[path = "asset/メッシュの形の確認.rs"]
 mod メッシュの形の確認;
+#[path = "asset/メッシュデータdef.rs"]
+mod メッシュデータdef;
 #[path = "asset/メッシュプリミティブdef.rs"]
 mod メッシュプリミティブdef;
 #[path = "asset/メッシュ頂点属性def.rs"]
@@ -56,8 +56,6 @@ mod 世界の由来def;
 mod 地形詳細段のメッシュ群;
 #[path = "asset/声の素材の識別子def.rs"]
 mod 声の素材の識別子def;
-#[path = "asset/実行用プレハブdef.rs"]
-mod 実行用プレハブdef;
 #[path = "asset/実行時アセットのパスの宣言.rs"]
 mod 実行時アセットのパスの宣言;
 #[path = "asset/実行時カタログのread_error.rs"]
@@ -72,6 +70,8 @@ mod 実行時シーンのファイルdef;
 pub(crate) mod 実行時形式;
 #[path = "asset/実行時形式のファイルdef.rs"]
 mod 実行時形式のファイルdef;
+#[path = "asset/実行用プレハブdef.rs"]
+mod 実行用プレハブdef;
 #[path = "asset/掌の向きdef.rs"]
 mod 掌の向きdef;
 #[path = "asset/描画対象の識別子.rs"]

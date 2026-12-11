@@ -5,10 +5,10 @@
 mod read;
 #[path = "プレハブの版1/write.rs"]
 mod write;
-#[path = "プレハブの版1/根の読み書き.rs"]
-mod 根の読み書き;
 #[path = "プレハブの版1/プレハブの実行時形式の読み書きerror.rs"]
 mod プレハブの実行時形式の読み書きerror;
+#[path = "プレハブの版1/根の読み書き.rs"]
+mod 根の読み書き;
 
 pub use プレハブの実行時形式の読み書きerror::プレハブの実行時形式の読み書きError;
 

@@ -6,9 +6,9 @@ use std::collections::btree_map::Entry;
 use blitz_model_editing_core::形の識別子;
 use blitz_prefab_editing_core::プレハブ;
 
-use crate::根と形の走査::先行順の配置;
 use crate::動く部分木の根def::計画の根の添字;
 use crate::形の置き場所def::形の置き場所;
+use crate::根と形の走査::先行順の配置;
 use crate::置き方の計画def::置き方の計画Error;
 use crate::{まとめ方の閾値, 出力頂点数, 同じ形の配置数};
 
@@ -39,8 +39,7 @@ impl 最終結果の特徴 {
 }
 
 pub(crate) fn try_形を分類する(
-    プレハブ: &プレハブ, 根: 計画の根の添字, 配置の列: 先行順の配置, 閾値: まとめ方の閾値,
-    特徴map: &mut BTreeMap<形の識別子, 最終結果の特徴>, 出力: &mut Vec<形の置き場所>,
+    プレハブ: &プレハブ, 根: 計画の根の添字, 配置の列: 先行順の配置, 閾値: まとめ方の閾値, 特徴map: &mut BTreeMap<形の識別子, 最終結果の特徴>, 出力: &mut Vec<形の置き場所>
 ) -> Result<(), 置き方の計画Error> {
     let mut 配置数map = BTreeMap::new();
     for (形, _) in &配置の列 {

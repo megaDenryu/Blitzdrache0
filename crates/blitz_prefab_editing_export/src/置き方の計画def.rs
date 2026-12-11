@@ -5,11 +5,11 @@ use blitz_model_editing_core::形の識別子;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブ};
 use thiserror::Error;
 
-use crate::形の分類::try_形を分類する;
-use crate::根と形の走査::try_calc根ごとの配置;
 use crate::まとめ方の閾値;
 use crate::動く部分木の根def::{計画の根, 計画の根の添字};
+use crate::形の分類::try_形を分類する;
 use crate::形の置き場所def::形の置き場所;
+use crate::根と形の走査::try_calc根ごとの配置;
 
 /// 単位4がメッシュを組むために読む根と形の配置。
 #[derive(Debug, Clone, PartialEq)]

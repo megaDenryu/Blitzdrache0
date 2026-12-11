@@ -3,8 +3,8 @@
 
 use super::super::bytes::書込先;
 use super::{メッシュのスキン頂点の書き込み, メッシュプリミティブの書き込み};
-use crate::asset::実行時形式::シーン内容の読み書きError;
 use crate::asset::メッシュの形の確認::check頂点とインデックス;
+use crate::asset::実行時形式::シーン内容の読み書きError;
 use crate::asset::{メッシュデータdef::メッシュデータ, メッシュ頂点属性def::メッシュ頂点属性};
 
 /// 版1から版3のメッシュを書く。旧版で書き出す経路は検査だけが持つ。

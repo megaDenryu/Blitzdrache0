@@ -6,30 +6,30 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "まとめ方の閾値def.rs"]
-mod まとめ方の閾値def;
-#[path = "動く部分木の根def.rs"]
-mod 動く部分木の根def;
-#[path = "形の置き場所def.rs"]
-mod 形の置き場所def;
-#[path = "置き方の計画def.rs"]
-mod 置き方の計画def;
-#[path = "根と形の走査.rs"]
-mod 根と形の走査;
-#[path = "形の分類.rs"]
-mod 形の分類;
-#[path = "プレハブの書き出しerror.rs"]
-mod プレハブの書き出しerror;
 #[path = "まとめるメッシュdef.rs"]
 mod まとめるメッシュdef;
+#[path = "まとめ方の閾値def.rs"]
+mod まとめ方の閾値def;
+#[path = "プレハブの書き出しerror.rs"]
+mod プレハブの書き出しerror;
+#[path = "動く部分木の根def.rs"]
+mod 動く部分木の根def;
 #[path = "基本色の画像の格納.rs"]
 mod 基本色の画像の格納;
 #[path = "実行用のプレハブを組む.rs"]
 mod 実行用のプレハブを組む;
+#[path = "形の分類.rs"]
+mod 形の分類;
+#[path = "形の置き場所def.rs"]
+mod 形の置き場所def;
 #[path = "描く物の組み立て.rs"]
 mod 描く物の組み立て;
 #[path = "材質の表を組む.rs"]
 mod 材質の表を組む;
+#[path = "根と形の走査.rs"]
+mod 根と形の走査;
+#[path = "置き方の計画def.rs"]
+mod 置き方の計画def;
 
 pub use まとめ方の閾値def::{まとめ方の閾値, 出力頂点数, 同じ形の配置数};
 pub use プレハブの書き出しerror::プレハブの書き出しError;

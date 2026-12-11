@@ -3,8 +3,8 @@
 
 #[cfg(test)]
 use super::super::super::材質割当の確認Error;
-use crate::asset::メッシュの形の確認::{checkプリミティブの件数, check区間};
 use super::super::bytes::書込先;
+use crate::asset::メッシュの形の確認::{checkプリミティブの件数, check区間};
 use crate::asset::メッシュデータdef::メッシュデータ;
 use crate::asset::実行時形式::シーン内容の読み書きError;
 
