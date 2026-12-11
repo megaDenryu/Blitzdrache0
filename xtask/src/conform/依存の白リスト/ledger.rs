@@ -173,6 +173,19 @@ pub(super) const 白リスト: [(&str, &[&str]); 68] = [
             "thiserror",
         ],
     ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へベイクする。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)。blitz_audio は声をベイクする世界の指定へ渡すため
+    (
+        "blitz_prefab_editing_export",
+        &[
+            "blitz_asset_compiler",
+            "blitz_design",
+            "blitz_engine",
+            "blitz_math",
+            "blitz_model_editing_core",
+            "blitz_model_runtime_mesh",
+            "blitz_prefab_editing_core",
+            "thiserror",
+        ],
+    ), // プレハブを実行用のデータ構造へコンパイルする書き出し(blitz_chunk_editing_export と同じ位置)。動く部分木の根を割り出し、置き方を掛け切り、形の置き場所をまとめる・インスタンス・スキンに分けた計画から、エンジンの実行用のプレハブの値を組む。画面も egui も描画もゲームのコードも知らず、ファイルを書かない。blitz_asset_compiler は基本色の画像をテクスチャへ格納する公開の関数だけに使う(参照: `_doc/設計/プレハブの実行用のデータ構造へのコンパイルの実装の設計.md` の節「1」)
     ("blitz_story_editing_core", &["blitz_design", "blitz_editor_core", "ron", "serde", "thiserror"]), // 物語編集の道具のコア(層5)。blitz_design は型に設計解釈マーカーを付けるため。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
     (
         "blitz_person_editing_core",
