@@ -19,7 +19,7 @@ impl 編集できるファイル for プレハブ {
 
     fn checkコマンド(&self, コマンド: &プレハブCommand) -> Result<プレハブの書き換え, プレハブのコマンドの確認Error> {
         match コマンド {
-            プレハブCommand::木(コマンド) => Ok(木の編集先::from木と形mapとモデル全体の値(self.木(), self.形map(), self.モデル全体の値()).checkコマンド(コマンド)?),
+            プレハブCommand::木(コマンド) => Ok(木の編集先::from木と形mapとモデル全体の値(self.木(), self.形map(), self.モデル全体の値()).checkコマンド(self.アセットの識別子(), コマンド)?),
             プレハブCommand::形 { 形, コマンド } => {
                 let 項目 = self.形map().find(*形).ok_or(プレハブのコマンドの確認Error::形が無い { 形: *形 })?;
                 check重みを書く骨格の読み方が指す骨格のファイルのものか(self.指す骨格のファイル(), *形, コマンド)?;

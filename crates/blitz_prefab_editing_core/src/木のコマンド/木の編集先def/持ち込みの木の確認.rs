@@ -13,7 +13,7 @@ use crate::{ゲームオブジェクトの識別子, プレハブのコマンド
 impl 木の編集先<'_> {
     pub(super) fn check部分木を足す(&self, 持ち込み: &部分木の持ち込み) -> Result<木の書き換え, プレハブのコマンドの確認Error> {
         let 先 = 持ち込み.持ち込む先();
-        let 親のノード = self.try_findノード(先.親())?;
+        let 親のノード = self.try_find子を持てる親(先.親())?;
         let 根 = 持ち込み.ノードlist().first().ok_or(部分木の持ち込みの確認Error::持ち込むノードが無い)?;
         self.checkノードの数(持ち込み.ノードlist().len())?;
         self.check持ち込む識別子を発行できる(持ち込み)?;

@@ -45,13 +45,19 @@ impl ゲームオブジェクトの木 {
                 return Err(ゲームオブジェクトの木の生成Error::識別子が重なる { 識別子: ノード.識別子 });
             }
             子listmap.entry(親).or_default().push(ノード.識別子);
-            親と中身list.push((ノード.識別子, Some(親), ノード.ゲームオブジェクト));
             祖先の経路.push(ノード.識別子);
+            親と中身list.push((ノード.識別子, Some(親), ノード.ゲームオブジェクト));
         }
         let ノードmap = 親と中身list
             .into_iter()
-            .map(|(識別子, 親, ゲームオブジェクト)| (識別子, 木のノード::from親と子listとゲームオブジェクト(親, 子listmap.remove(&識別子).unwrap_or_default(), ゲームオブジェクト)))
-            .collect();
+            .map(|(識別子, 親, ゲームオブジェクト)| {
+                let 子list = 子listmap.remove(&識別子).unwrap_or_default();
+                if !子list.is_empty() && !ゲームオブジェクト.子を持てるか() {
+                    return Err(ゲームオブジェクトの木の生成Error::子を持てない親(識別子));
+                }
+                Ok((識別子, 木のノード::from親と子listとゲームオブジェクト(親, 子list, ゲームオブジェクト)))
+            })
+            .collect::<Result<_, _>>()?;
         Ok(Self::fromノードmapと次に発行する識別子(ノードmap, 次に発行する識別子))
     }
 }

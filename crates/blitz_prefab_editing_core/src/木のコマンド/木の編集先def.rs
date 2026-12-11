@@ -43,9 +43,9 @@ impl<'a> 木の編集先<'a> {
     }
 
     // 木Commandを確認し、確認を通った書き換えを返す。形の名前を付けるコマンドは形の名前の書き換えを、ほかのコマンドは木の書き換えを返す。
-    pub(crate) fn checkコマンド(&self, コマンド: &木Command) -> Result<プレハブの書き換え, 木のコマンドの確認Error> {
+    pub(crate) fn checkコマンド(&self, 配置先: crate::アセットの識別子, コマンド: &木Command) -> Result<プレハブの書き換え, 木のコマンドの確認Error> {
         let 木の書き換え = match コマンド {
-            木Command::ゲームオブジェクトを作る { 親, 位置, 識別子, 中身 } => self.checkゲームオブジェクトを作る(*親, *位置, *識別子, 中身)?,
+            木Command::ゲームオブジェクトを作る { 親, 位置, 識別子, 中身 } => self.checkゲームオブジェクトを作る(配置先, *親, *位置, *識別子, 中身)?,
             木Command::部分木を消す { ゲームオブジェクト } => self.check部分木を消す(*ゲームオブジェクト)?,
             木Command::親を付け替える {
                 ゲームオブジェクト,
@@ -91,6 +91,14 @@ impl<'a> 木の編集先<'a> {
     }
 
     // 根でないゲームオブジェクトのノードと、その親。根なら断る。
+    fn try_find子を持てる親(&self, 親: ゲームオブジェクトの識別子) -> Result<&'a 木のノード, 木のコマンドの確認Error> {
+        let ノード = self.try_findノード(親)?;
+        if !ノード.ゲームオブジェクト().子を持てるか() {
+            return Err(木のコマンドの確認Error::子を持てない親(親));
+        }
+        Ok(ノード)
+    }
+
     fn try_find根でないノードと親(&self, 識別子: ゲームオブジェクトの識別子) -> Result<(&'a 木のノード, ゲームオブジェクトの識別子), 木のコマンドの確認Error> {
         let ノード = self.try_findノード(識別子)?;
         let 親 = ノード.親().ok_or(木のコマンドの確認Error::根には当てられない)?;
@@ -100,7 +108,7 @@ impl<'a> 木の編集先<'a> {
     // Transform付きゲームオブジェクトのノードと中身。整理用なら断る。ローカル変換とコンポーネントを持つ種類かの問いは、ゲームオブジェクトの `find_transform付き` が答える。
     fn try_find_transform付きのノード(&self, 識別子: ゲームオブジェクトの識別子) -> Result<(&'a 木のノード, &'a Transform付きゲームオブジェクト), 木のコマンドの確認Error> {
         let ノード = self.try_findノード(識別子)?;
-        let transform付き = ノード.ゲームオブジェクト().find_transform付き().ok_or(木のコマンドの確認Error::整理用ゲームオブジェクトに当てた { ゲームオブジェクト: 識別子 })?;
+        let transform付き = ノード.ゲームオブジェクト().find_transform付き().ok_or(木のコマンドの確認Error::Transform付きでない(識別子))?;
         Ok((ノード, transform付き))
     }
 
