@@ -18,6 +18,8 @@ pub mod ブリッツランチャーの画面def;
 #[path = "テストツール.rs"]
 mod テストツール;
 
+#[path = "gltfの参照を読むerror.rs"]
+mod gltfの参照を読むerror;
 #[path = "web画面def.rs"]
 mod web画面def;
 #[path = "お知らせdef.rs"]
@@ -122,12 +124,10 @@ mod 再生の操作def;
 mod 再生の操作の表示def;
 #[path = "再生の有無def.rs"]
 mod 再生の有無def;
-#[path = "取り込む画像ファイルの読み込みresult.rs"]
-mod 取り込む画像ファイルの読み込みresult;
 #[path = "取り込むgltfファイルの読み込みresult.rs"]
 mod 取り込むgltfファイルの読み込みresult;
-#[path = "gltfの参照を読むerror.rs"]
-mod gltfの参照を読むerror;
+#[path = "取り込む画像ファイルの読み込みresult.rs"]
+mod 取り込む画像ファイルの読み込みresult;
 #[path = "名乗りの行の文言と保存キーdef.rs"]
 mod 名乗りの行の文言と保存キーdef;
 #[path = "図の上の距離def.rs"]
@@ -212,10 +212,10 @@ mod 編集対象の見出しdef;
 mod 視点の操作def;
 #[path = "視線の光線def.rs"]
 mod 視線の光線def;
-#[path = "読み込んだ画像ファイルdef.rs"]
-mod 読み込んだ画像ファイルdef;
 #[path = "読み込んだgltfファイルdef.rs"]
 mod 読み込んだgltfファイルdef;
+#[path = "読み込んだ画像ファイルdef.rs"]
+mod 読み込んだ画像ファイルdef;
 #[path = "識別子を添えたファイルを映すパネルの変更def.rs"]
 mod 識別子を添えたファイルを映すパネルの変更def;
 #[path = "軸の三脚の形.rs"]
@@ -252,6 +252,7 @@ mod 道具の操作の表示def;
 pub use 道具の操作の表示def::道具の操作の表示;
 
 pub use blitz_art_nouveau_ornament::飾りの形::輪郭の形::{主ボタンの形の寸法, 主ボタンの形の寸法の項目, 刻み付きの範囲};
+pub use gltfの参照を読むerror::外部の参照の読み込みError;
 pub use web画面def::{Web画面, Web画面の変更, Web画面の表示, Web配信の待ち受け範囲, Web配信の操作, Web配信の状態, Web配信の設定, Web配信中の情報};
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせ欄def::{お知らせ欄, お知らせ欄の持ち主};
@@ -307,9 +308,8 @@ pub use 倍精度の幾何def::{倍精度の位置, 倍精度の向き, 倍精�
 pub use 再生の操作def::{再生の操作, 再生の選択肢の位置};
 pub use 再生の操作の表示def::{再生の局面, 再生の操作の表示, 再生の選択肢の名前, 再生の選択肢の説明, 再生の選択肢の項目, 押せない理由の文};
 pub use 再生の有無def::再生の有無;
-pub use 取り込む画像ファイルの読み込みresult::取り込む画像ファイルの読み込みResult;
 pub use 取り込むgltfファイルの読み込みresult::取り込むglTFファイルの読み込みResult;
-pub use gltfの参照を読むerror::外部の参照の読み込みError;
+pub use 取り込む画像ファイルの読み込みresult::取り込む画像ファイルの読み込みResult;
 pub use 名乗りの行の文言と保存キーdef::名乗りの行の文言と保存キー;
 pub use 図の上の距離def::図の上の距離;
 pub use 図の上の距離の生成error::図の上の距離の生成Error;
@@ -356,8 +356,8 @@ pub use 編集モードの番号def::編集モードの番号;
 pub use 編集対象の見出しdef::編集対象の見出し;
 pub use 視点の操作def::{視点の向き, 視点の操作};
 pub use 視線の光線def::視線の光線;
-pub use 読み込んだ画像ファイルdef::読み込んだ画像ファイル;
 pub use 読み込んだgltfファイルdef::読み込んだglTFファイル;
+pub use 読み込んだ画像ファイルdef::読み込んだ画像ファイル;
 pub use 識別子を添えたファイルを映すパネルの変更def::識別子を添えたファイルを映すパネルの変更;
 pub use 軸の三脚の形::{軸の三脚, 軸の三脚の向き};
 pub use 軸の色def::軸の色;

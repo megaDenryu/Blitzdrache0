@@ -4,8 +4,8 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::像の側の値を捨てる確認待ちの並べ替えdef::像の側の値を捨てる確認待ちの並べ替え;
 use crate::ファイルの中の形の識別子def::ファイルの中の形の識別子;
+use crate::像の側の値を捨てる確認待ちの並べ替えdef::像の側の値を捨てる確認待ちの並べ替え;
 use crate::映しているファイルdef::映しているファイル;
 use crate::確定前の欄の入力def::確定前の欄の入力;
 use crate::選んだ層def::選んだ層;

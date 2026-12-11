@@ -12,10 +12,7 @@ impl ファイルの選び方 {
     /// .glb と .gltf に絞って1つのファイルを選ばせて読む。キャンセルしたときと、決め打ちの答えを使う起動では選ばなかったことを返す。
     pub fn 取り込むgltfファイルを選んで読む(&self) -> 取り込むglTFファイルの読み込みResult {
         let 選んだファイル = match self {
-            Self::OS標準の画面で選ぶ => FileDialog::new()
-                .add_filter("glTF", &["glb", "gltf"])
-                .set_title("取り込む glTF ファイルを選ぶ")
-                .pick_file(),
+            Self::OS標準の画面で選ぶ => FileDialog::new().add_filter("glTF", &["glb", "gltf"]).set_title("取り込む glTF ファイルを選ぶ").pick_file(),
             Self::ダイアログへの決め打ちの答えを使う(_) => None,
         };
         let Some(選んだファイル) = 選んだファイル else {

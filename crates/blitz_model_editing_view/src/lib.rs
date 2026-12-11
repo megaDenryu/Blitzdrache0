@@ -130,8 +130,6 @@ mod モデル編集のパネルの名乗り;
 mod モデル編集のパネルの変更def;
 #[path = "モデル編集のパネルの層6への求めdef.rs"]
 mod モデル編集のパネルの層6への求めdef;
-#[path = "共有の数の行の材料def.rs"]
-mod 共有の数の行の材料def;
 #[path = "モデル編集の描画材料def.rs"]
 mod モデル編集の描画材料def;
 #[path = "モデル編集の欄def.rs"]
@@ -166,6 +164,8 @@ mod 像の側の値を捨てる確認の行の材料def;
 mod 像の側の値を捨てる確認待ちの並べ替えdef;
 #[path = "元の形の欄def.rs"]
 mod 元の形の欄def;
+#[path = "共有の数の行の材料def.rs"]
+mod 共有の数の行の材料def;
 #[path = "動かす層def.rs"]
 mod 動かす層def;
 #[path = "届いた目録と照らし合わせの控えdef.rs"]
@@ -208,12 +208,12 @@ mod 当て先の直し方kind;
 mod 当て先の表記;
 #[path = "当て先を失った選択を外す操作def.rs"]
 mod 当て先を失った選択を外す操作def;
-#[path = "形を映していない理由def.rs"]
-mod 形を映していない理由def;
 #[path = "形ごとの共有の数の控えdef.rs"]
 mod 形ごとの共有の数の控えdef;
 #[path = "形の共有を外す押下def.rs"]
 mod 形の共有を外す押下def;
+#[path = "形を映していない理由def.rs"]
+mod 形を映していない理由def;
 #[path = "影響半径の中の頂点def.rs"]
 mod 影響半径の中の頂点def;
 #[path = "手動編集の層の欄の材料def.rs"]
