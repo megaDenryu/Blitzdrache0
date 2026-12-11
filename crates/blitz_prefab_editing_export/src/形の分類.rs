@@ -1,4 +1,4 @@
-//! 同じ根の中の形の配置と最終結果のメッシュを読み、単位4が組むメッシュの描き方を決める。
+//! 同じ根の中の形の配置と最終結果のメッシュを読み、描く物の組み立てが組むメッシュの描き方を決める。
 
 use std::collections::BTreeMap;
 use std::collections::btree_map::Entry;
