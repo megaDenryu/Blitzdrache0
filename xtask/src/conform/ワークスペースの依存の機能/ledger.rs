@@ -18,8 +18,8 @@ impl 機能台帳の項 {
     }
 }
 
-/// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeの4件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogとegui-winitの8件である。
-pub(super) const 機能台帳: [機能台帳の項; 37] = [
+/// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeとtimeの5件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogとegui-winitとtimeの9件である。
+pub(super) const 機能台帳: [機能台帳の項; 38] = [
     機能台帳の項::new("arrayvec", true, &[]),
     機能台帳の項::new("ash", true, &[]),
     機能台帳の項::new("ash-window", true, &[]),
@@ -58,4 +58,5 @@ pub(super) const 機能台帳: [機能台帳の項; 37] = [
     機能台帳の項::new("quote", true, &[]),        // 同上
     機能台帳の項::new("syn", true, &[]),          // 同上。既定機能の derive と parsing で struct と enum と属性を読む
     機能台帳の項::new("cpal", true, &[]),         // 声の再生の最小の通し(#517)で新設。blitz_audio_outputのみが Windows のビルドでだけ依存し、OS の音の出口を開く
+    機能台帳の項::new("time", false, &["local-offset"]), // ログとランチャーの時刻を地域の時刻で見せる(#562)ために新設。blitz_logのみが依存し、OSの地域の時差を読む機能だけを有効にする
 ];
