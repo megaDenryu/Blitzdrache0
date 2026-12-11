@@ -1085,9 +1085,7 @@ version = "0.1.0"
 dependencies = [
  "blitz_asset_compiler",
  "blitz_design",
- "blitz_editor_core",
  "blitz_engine",
- "blitz_game_catalog",
  "blitz_math",
  "blitz_model_editing_core",
  "blitz_model_runtime_mesh",
