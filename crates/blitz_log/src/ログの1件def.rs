@@ -3,7 +3,7 @@ use std::io::Write;
 use std::panic::PanicHookInfo;
 
 use crate::通知するログの件数def::通知するログの件数;
-use crate::{ログの出力元, ログの重要度, 協定世界時の時刻};
+use crate::{ログの出力元, ログの重要度};
 
 pub(crate) const 上限の通知の文: &str = "上限に達したため、以後は書かない";
 const 符号なし64ビット整数の最大桁数: usize = 20;
@@ -14,10 +14,10 @@ const 時刻失敗の後置き: &str = "秒前)";
 pub struct ログの1件(String);
 
 impl ログの1件 {
-    /// 出力元の時計・場所と、重さ・文から1件を組み立てる。
+    /// 出力元の時計・場所と、重さ・文から1件を組み立てる。時刻は地域の時刻に時差を添えて書く。
     pub fn from内容(出力元: &ログの出力元, 重さ: ログの重要度, 文: fmt::Arguments<'_>) -> Self {
-        let 時刻 = match 協定世界時の時刻::try_from時刻(出力元.時刻()) {
-            Ok(時刻) => 時刻.文字列(),
+        let 時刻 = match 出力元.try_今の地域の時刻() {
+            Ok(時刻) => 時刻.表示の文字列(),
             Err(理由) => format!("{時刻失敗の前置き}{}{時刻失敗の後置き}", 理由.duration().as_secs()),
         };
         Self(format!("{時刻} {重さ} {} {}\n", 出力元.場所().文字列(), 改行を取り除く(&文.to_string())))
@@ -61,7 +61,7 @@ impl ログの1件 {
     }
 
     pub(crate) fn try_calc上限の通知の予約バイト数(出力元: &ログの出力元) -> std::io::Result<u64> {
-        // u64秒から作るUTCの表記も、最大20桁の秒数を付ける時刻失敗の表記より短い。
+        // u64秒から作る地域の時刻の表記(年は最大12桁、時差込みで約34バイト)も、最大20桁の秒数を付ける時刻失敗の表記より短い。
         let 固定部分 = 符号なし64ビット整数の最大桁数 + 時刻失敗の前置き.len() + 時刻失敗の後置き.len() + " 警告  \n".len() + 上限の通知の文.len();
         let 場所の長さ = u64::try_from(出力元.場所().文字列().len()).map_err(std::io::Error::other)?;
         Ok(場所の長さ.saturating_add(u64::try_from(固定部分).map_err(std::io::Error::other)?))
