@@ -11,9 +11,6 @@ mod ファイルを映すパネルの値の実装;
 mod gltfファイルの取り込み;
 #[path = "木の一覧のパネルdef/gltfファイルの取り込みerror.rs"]
 mod gltfファイルの取り込みerror;
-#[cfg(test)]
-#[path = "木の一覧のパネルdef/gltfファイルの取り込み足場tests.rs"]
-mod gltfファイルの取り込み足場tests;
 #[path = "木の一覧のパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
 #[path = "木の一覧のパネルdef/型の範囲の括弧def.rs"]

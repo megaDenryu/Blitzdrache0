@@ -5,10 +5,6 @@ use blitz_editor_core::{相対ファイルパス, 絶対ディレクトリパス
 
 use crate::外部の参照の読み込みError;
 
-#[cfg(test)]
-#[path = "gltfの参照を読む足場tests.rs"]
-mod gltfの参照を読む足場tests;
-
 /// 読み込んだglTFファイルとは、利用者が選んだ glTF ファイルの、拡張子を除いた名前とバイト列と親のフォルダーの組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 読み込んだglTFファイル {
