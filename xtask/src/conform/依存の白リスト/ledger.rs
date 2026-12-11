@@ -210,6 +210,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 68] = [
         &["blitz_design", "blitz_editor_core", "blitz_game_catalog", "blitz_math", "blitz_model_editing_core", "serde", "serde_json", "thiserror"],
     ), // プレハブの編集のコア(層5)。ゲームオブジェクトの木・形Map・ファイル全体の値・プレハブのコマンド・保存の形を持つ。画面も描画も egui もゲームのコードも知らない。ゲームのコンポーネントとゲームの物の型と参照は目録のクレートの値と識別子の型で持ち、目録そのものは読まない(契約B1)。頭は serde_json の JSON であり、形とモデルの骨格と区画の塊はモデル編集のコアの部品で読み書きする(参照: `_doc/設計/パーツとゲームの物の木.md` の判断7、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md`)
     (
+        "blitz_model_runtime_mesh",
+        &["blitz_design", "blitz_engine", "blitz_math", "blitz_model_editing_core"],
+    ), // 形をエンジンのメッシュにする変換(層5のうち画面を持たない側)。面を扇に分ける分け方・面ごとの平らな法線と接線・UV・材質スロットの割り振り・描画の材質を持つ。エディターの表示とプレハブのコンパイルが同じ変換を通り、エディターで見た形とゲームで見える形を食い違わせないために、画面から分けて置く。egui も描画も知らない(参照: `_doc/設計/プレハブの実行用のデータ構造へのコンパイルの実装の設計.md` の決め5)
+    (
         "blitz_gltf_import",
         &[
             "base64",
@@ -240,6 +244,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 68] = [
             "blitz_gltf_import",
             "blitz_math",
             "blitz_model_editing_core",
+            "blitz_model_runtime_mesh",
             "blitz_prefab_editing_core",
             "blitz_render",
             "blitz_scene_conversion",

@@ -20,6 +20,7 @@ members = [
     "crates/blitz_timeline_editing_core",
     "crates/blitz_progress_editing_core",
     "crates/blitz_model_editing_core",
+    "crates/blitz_model_runtime_mesh",
     "crates/blitz_prefab_editing_core",
     "crates/blitz_gltf_import",
     "crates/blitz_model_editing_view",
