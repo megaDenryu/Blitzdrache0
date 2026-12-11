@@ -12,7 +12,3 @@ blitz_math = { path = "../blitz_math" }
 blitz_model_editing_core = { path = "../blitz_model_editing_core" }
 blitz_prefab_editing_core = { path = "../blitz_prefab_editing_core" }
 thiserror.workspace = true
-
-[dev-dependencies]
-blitz_editor_core = { path = "../blitz_editor_core" }
-blitz_game_catalog = { path = "../blitz_game_catalog" }

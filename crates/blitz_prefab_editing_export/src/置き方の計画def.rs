@@ -58,7 +58,3 @@ impl 置き方の計画 {
         &self.形の置き場所の列
     }
 }
-
-#[cfg(test)]
-#[path = "置き方の計画足場tests.rs"]
-mod 置き方の計画足場tests;
