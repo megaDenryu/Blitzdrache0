@@ -999,6 +999,7 @@ dependencies = [
  "blitz_editor_view",
  "blitz_engine",
  "blitz_game_catalog",
+ "blitz_gltf_import",
  "blitz_math",
  "blitz_model_editing_core",
  "blitz_prefab_editing_core",

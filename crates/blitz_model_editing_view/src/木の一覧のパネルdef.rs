@@ -5,6 +5,10 @@
 //! 注意: 層6が、パネルが求める操作を、次の `apply変更` と `木を組む` より前に1つずつファイルへ当てることを前提にする(層4の約束 `ファイルを映すパネルの値`)。
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断8、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md` の契約6。
 
+#[path = "木の一覧のパネルdef/gltfファイルの取り込み.rs"]
+mod gltfファイルの取り込み;
+#[path = "木の一覧のパネルdef/gltfファイルの取り込みerror.rs"]
+mod gltfファイルの取り込みerror;
 #[path = "木の一覧のパネルdef/ファイルを映すパネルの値の実装.rs"]
 mod ファイルを映すパネルの値の実装;
 #[path = "木の一覧のパネルdef/ファイルを映すパネルの実装.rs"]
@@ -31,6 +35,8 @@ mod 木の一覧の行def;
 mod 木の一覧の行の木;
 #[path = "木の一覧のパネルdef/木の並べ替えの操作def.rs"]
 mod 木の並べ替えの操作def;
+#[path = "木の一覧のパネルdef/組んだgltfの取り込みdef.rs"]
+mod 組んだgltfの取り込みdef;
 #[path = "木の一覧のパネルdef/行の開閉def.rs"]
 mod 行の開閉def;
 #[path = "木の一覧のパネルdef/足すメニューの項目の木.rs"]
@@ -40,6 +46,9 @@ mod 足す基準def;
 #[path = "木の一覧のパネルdef/足す項目def.rs"]
 mod 足す項目def;
 
+pub use gltfファイルの取り込みerror::選んだglTFファイルの取り込みError;
+pub use 組んだgltfの取り込みdef::組んだglTFの取り込み;
+
 use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
@@ -47,6 +56,7 @@ use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
 use crate::届いた目録と照らし合わせの控えdef::届いた目録と照らし合わせの控え;
+use crate::形ごとの共有の数の控えdef::形ごとの共有の数の控え;
 use crate::映しているゲームオブジェクトの選びdef::映しているゲームオブジェクトの選び;
 use crate::映しているプレハブdef::映しているプレハブ;
 
@@ -56,6 +66,7 @@ pub struct 木の一覧のパネル {
     選び: 映しているゲームオブジェクトの選び,
     閉じている行: BTreeSet<ゲームオブジェクトの識別子>,
     目録と控え: 届いた目録と照らし合わせの控え,
+    共有の数の控え: 形ごとの共有の数の控え,
 }
 
 impl M不変Data for 木の一覧のパネル {}
@@ -83,6 +94,7 @@ impl 木の一覧のパネル {
         match ファイル {
             Some(ファイル) => Self {
                 目録と控え: self.目録と控え.withファイルに揃えた値(ファイル),
+                共有の数の控え: self.共有の数の控え.withファイルに揃えた値(ファイル),
                 ..self.clone()
             },
             None => Self::default(),

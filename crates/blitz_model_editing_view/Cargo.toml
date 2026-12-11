@@ -20,6 +20,7 @@ blitz_editor_draw_bundle = { path = "../blitz_editor_draw_bundle" }
 blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_engine = { path = "../blitz_engine" }
 blitz_game_catalog = { path = "../blitz_game_catalog" }
+blitz_gltf_import = { path = "../blitz_gltf_import" }
 blitz_math = { path = "../blitz_math" }
 blitz_model_editing_core = { path = "../blitz_model_editing_core" }
 blitz_prefab_editing_core = { path = "../blitz_prefab_editing_core" }

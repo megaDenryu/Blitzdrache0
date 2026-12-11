@@ -4,7 +4,7 @@
 
 use std::collections::BTreeSet;
 
-use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの識別子, プレハブ};
+use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの識別子, プレハブ, 共有の数, 形ごとの共有の数Map};
 use sengen_egui::論理画素;
 
 use super::行の開閉def::行の開閉;
@@ -22,12 +22,17 @@ pub(super) struct 木の一覧の行 {
     pub(super) 選ばれているか: bool,
     pub(super) 括弧の持ち主list: Vec<ゲームオブジェクトの識別子>, // 内側から外側の順
     pub(super) バッジの説明: Option<String>,
+    共有の数: Option<共有の数>,
 }
 
 impl 木の一覧の行 {
     /// プレハブの木から、見える行を先行順に並べる。閉じている行の子孫は出さない。選んでいるゲームオブジェクトの行は、選ばれている行にする。
     pub(super) fn calc見える行list(
-        プレハブ: &プレハブ, 閉じている行: &BTreeSet<ゲームオブジェクトの識別子>, 選んだゲームオブジェクト: Option<ゲームオブジェクトの識別子>, 照らし合わせ: Option<&プレハブの照らし合わせ>
+        プレハブ: &プレハブ,
+        閉じている行: &BTreeSet<ゲームオブジェクトの識別子>,
+        選んだゲームオブジェクト: Option<ゲームオブジェクトの識別子>,
+        照らし合わせ: Option<&プレハブの照らし合わせ>,
+        共有の数map: &形ごとの共有の数Map,
     ) -> Vec<Self> {
         let 木 = プレハブ.木();
         let mut 行list = Vec::new();
@@ -37,12 +42,21 @@ impl 木の一覧の行 {
                 continue;
             };
             let 開閉 = 行の開閉::from子を持つかと閉じているか(!子list.is_empty(), 閉じている行.contains(&識別子));
-            行list.push(Self::from識別子とゲームオブジェクト(識別子, 字下げ, ゲームオブジェクト, 開閉, 選んだゲームオブジェクト == Some(識別子), 照らし合わせ));
+            let 共有の数 = ゲームオブジェクト.find形のコンポーネントが指す形().and_then(|形| 共有の数map.find(形)).filter(共有の数::共有しているか);
+            行list.push(Self {
+                共有の数,
+                ..Self::from識別子とゲームオブジェクト(識別子, 字下げ, ゲームオブジェクト, 開閉, 選んだゲームオブジェクト == Some(識別子), 照らし合わせ)
+            });
             if 開閉.子の行を出すか() {
                 スタック.extend(子list.iter().rev().map(|子| (*子, 字下げ + 木の一覧の行の字下げ)));
             }
         }
         行list
+    }
+
+    /// 形を共有している場合に名前の後ろへ置く文。
+    pub(super) fn find共有の数の表示(&self) -> Option<String> {
+        self.共有の数.map(|数| format!("(形を {} つで共有)", 数.数()))
     }
 
     /// 根の行か(識別子が根か)。根の行には、並べ替えの取っ手と、行の前の差し込み先の枠を置かない。
@@ -71,6 +85,7 @@ impl 木の一覧の行 {
             選ばれているか,
             括弧の持ち主list,
             バッジの説明,
+            共有の数: None,
         }
     }
 }

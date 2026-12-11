@@ -3,17 +3,16 @@
 
 use std::collections::BTreeMap;
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::M共有される不変Data;
 use blitz_model_editing_core::形の識別子;
 
 use super::共有の数;
 
 /// 形ごとの共有の数Mapとは、形の識別子から、その形を指すゲームオブジェクトの共有の数への表のことである。ゲームオブジェクトから指されていない形は載らない。
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, PartialEq, Default)]
 pub struct 形ごとの共有の数Map(BTreeMap<形の識別子, 共有の数>);
 
-impl M不変Data for 形ごとの共有の数Map {}
-impl MValueObject for 形ごとの共有の数Map {}
+impl M共有される不変Data for 形ごとの共有の数Map {}
 
 impl 形ごとの共有の数Map {
     // 形ごとの数の表から作る。木を走査した読み出しだけが作る。

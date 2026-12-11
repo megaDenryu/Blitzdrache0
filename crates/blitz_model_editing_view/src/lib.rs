@@ -164,6 +164,8 @@ mod 像の側の値を捨てる確認の行の材料def;
 mod 像の側の値を捨てる確認待ちの並べ替えdef;
 #[path = "元の形の欄def.rs"]
 mod 元の形の欄def;
+#[path = "共有の数の行の材料def.rs"]
+mod 共有の数の行の材料def;
 #[path = "動かす層def.rs"]
 mod 動かす層def;
 #[path = "届いた目録と照らし合わせの控えdef.rs"]
@@ -206,6 +208,10 @@ mod 当て先の直し方kind;
 mod 当て先の表記;
 #[path = "当て先を失った選択を外す操作def.rs"]
 mod 当て先を失った選択を外す操作def;
+#[path = "形ごとの共有の数の控えdef.rs"]
+mod 形ごとの共有の数の控えdef;
+#[path = "形の共有を外す押下def.rs"]
+mod 形の共有を外す押下def;
 #[path = "形を映していない理由def.rs"]
 mod 形を映していない理由def;
 #[path = "影響半径の中の頂点def.rs"]
@@ -254,6 +260,8 @@ mod 最終結果まで表示の効きdef;
 mod 木の一覧から運ばれるゲームオブジェクトdef;
 #[path = "木の一覧のパネルdef.rs"]
 mod 木の一覧のパネルdef;
+#[path = "木の一覧のパネルの層6への求めdef.rs"]
+mod 木の一覧のパネルの層6への求めdef;
 #[path = "木の組み方.rs"]
 mod 木の組み方;
 #[path = "材質の割り当ての押下def.rs"]
@@ -403,7 +411,8 @@ pub use 扱う層の範囲def::扱う層の範囲;
 pub use 扱う形の作り方def::扱う形の作り方;
 pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
-pub use 木の一覧のパネルdef::木の一覧のパネル;
+pub use 木の一覧のパネルdef::{木の一覧のパネル, 組んだglTFの取り込み, 選んだglTFファイルの取り込みError};
+pub use 木の一覧のパネルの層6への求めdef::木の一覧のパネルの層6への求め;
 pub use 画像と材質のパネルdef::画像と材質のパネル;
 pub use 目録のファイルのread_error::目録のファイルのreadError;
 pub use 目録の状態def::目録の状態;
