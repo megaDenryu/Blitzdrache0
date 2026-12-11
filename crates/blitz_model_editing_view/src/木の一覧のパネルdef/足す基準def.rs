@@ -4,10 +4,9 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオブジェクトの識別子, 兄弟の中の添字};
 
 /// 足す基準とは、足す位置の基準のゲームオブジェクトを、パネルの今の選びから取るか、右クリックした行から取るかの区別のことである。右クリックだけでは選びを替えないので、右クリックの入口は行の識別子を持つ。
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 足す基準 {
     /// パネルの選んでいるゲームオブジェクト(「足す」のメニュー)。
-    #[default]
     今の選び,
     /// 右クリックした行のゲームオブジェクト。
     右クリックした行(ゲームオブジェクトの識別子),

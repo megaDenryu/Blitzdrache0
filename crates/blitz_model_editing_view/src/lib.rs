@@ -258,6 +258,8 @@ mod 最終結果まで表示の効きdef;
 mod 木の一覧から運ばれるゲームオブジェクトdef;
 #[path = "木の一覧のパネルdef.rs"]
 mod 木の一覧のパネルdef;
+#[path = "木の一覧のパネルの層6への求めdef.rs"]
+mod 木の一覧のパネルの層6への求めdef;
 #[path = "木の組み方.rs"]
 mod 木の組み方;
 #[path = "材質の割り当ての押下def.rs"]
@@ -407,7 +409,8 @@ pub use 扱う層の範囲def::扱う層の範囲;
 pub use 扱う形の作り方def::扱う形の作り方;
 pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
-pub use 木の一覧のパネルdef::木の一覧のパネル;
+pub use 木の一覧のパネルdef::{try_選んだgltfファイルの取り込みを組む, 木の一覧のパネル, 選んだglTFファイルの取り込みError};
+pub use 木の一覧のパネルの層6への求めdef::木の一覧のパネルの層6への求め;
 pub use 画像と材質のパネルdef::画像と材質のパネル;
 pub use 目録のファイルのread_error::目録のファイルのreadError;
 pub use 目録の状態def::目録の状態;

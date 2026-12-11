@@ -1,13 +1,21 @@
 //! 読み込んだ glTF ファイルと、その取り込み先から、外部の参照を読んで取り込みのコマンドを組む。
 
+use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_editor_view::{外部の参照の読み込みError, 読み込んだglTFファイル};
-use blitz_gltf_import::{シーンの取り込みError, 取り込みの結果, 外部の参照の中身Map, 外部の参照の解決Error, 読んだglTF};
-use blitz_prefab_editing_core::{プレハブ, 持ち込む先};
+use blitz_gltf_import::{シーンの取り込みError, 外部の参照の中身Map, 外部の参照の解決Error, 読んだglTF};
+use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブCommand, 持ち込む先};
 
 use super::gltfファイルの取り込みerror::選んだglTFファイルの取り込みError;
+use crate::映しているプレハブdef::映しているプレハブ;
 
-/// glTF の外部の参照を読んでから、取り込み先へ部分木を足すコマンドを組む。
-pub(super) fn try_取り込みの結果を組む(gltfファイル: &読み込んだglTFファイル, プレハブ: &プレハブ, 持ち込む先: 持ち込む先) -> Result<取り込みの結果, 選んだglTFファイルの取り込みError> {
+/// 指したプレハブに取り込むために、外部の参照を読み、適用するコマンド、完了のお知らせの文、取り込む根の識別子を返す。
+pub fn try_選んだgltfファイルの取り込みを組む(
+    開いているファイルの管理: &開いているファイルの管理,
+    ファイル: 開いている編集ファイルの識別子,
+    持ち込む先: 持ち込む先,
+    gltfファイル: &読み込んだglTFファイル,
+) -> Result<(プレハブCommand, String, ゲームオブジェクトの識別子), 選んだglTFファイルの取り込みError> {
+    let プレハブ = 映しているプレハブ::find(開いているファイルの管理, Some(ファイル)).ok_or(選んだglTFファイルの取り込みError::宛先のプレハブが無い)?;
     let gltf = 読んだglTF::try_parse(gltfファイル.バイト列())?;
     let 参照list = gltf.try_外部の参照list().map_err(|理由| match 理由 {
         シーンの取り込みError::参照(外部の参照の解決Error::外の場所を指す参照 { 参照の表記 }) => 選んだglTFファイルの取り込みError::参照 {
@@ -25,5 +33,11 @@ pub(super) fn try_取り込みの結果を組む(gltfファイル: &読み込ん
         })?;
         中身map = 中身map.with参照の中身(表記, 中身);
     }
-    Ok(gltf.try_コマンドを組む(&中身map, プレハブ, 持ち込む先, gltfファイル.名前())?)
+    let 結果 = gltf.try_コマンドを組む(&中身map, プレハブ.プレハブ(), 持ち込む先, gltfファイル.名前())?;
+    let mut 完了のお知らせの文 = format!("「{}」を取り込みました。", gltfファイル.名前());
+    for 知らせ in 結果.知らせlist() {
+        完了のお知らせの文.push_str(&知らせ.to_string());
+        完了のお知らせの文.push('。');
+    }
+    Ok((結果.コマンド().clone(), 完了のお知らせの文, 結果.根()))
 }
