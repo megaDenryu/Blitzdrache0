@@ -13,7 +13,7 @@ use crate::asset::実行時形式::{シーン内容の読み書きError, バイ�
 const 縮小段最小長: usize = 12;
 
 /// テクスチャ1件を読む工程の署名。版ごとの組み立てが、自分の版の並びを読む工程をこの形で受け取る。
-pub(in crate::asset::実行時形式::scene) type テクスチャを読む工程 = fn(&mut 読取位置<'_>) -> Result<Option<格納済みテクスチャ>, シーン内容の読み書きError>;
+pub(in crate::asset::実行時形式) type テクスチャを読む工程 = fn(&mut 読取位置<'_>) -> Result<Option<格納済みテクスチャ>, シーン内容の読み書きError>;
 
 pub(in crate::asset::実行時形式::scene) fn try_版4までのテクスチャを読む(入力: &mut 読取位置<'_>) -> Result<Option<格納済みテクスチャ>, シーン内容の読み書きError> {
     let Some((幅, 高さ)) = try_有無と寸法を読む(入力)? else {
