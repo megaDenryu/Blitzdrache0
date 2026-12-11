@@ -11,6 +11,8 @@ mod ファイルを映すパネルの値の実装;
 mod gltfファイルの取り込み;
 #[path = "木の一覧のパネルdef/gltfファイルの取り込みerror.rs"]
 mod gltfファイルの取り込みerror;
+#[path = "木の一覧のパネルdef/組んだgltfの取り込みdef.rs"]
+mod 組んだgltfの取り込みdef;
 #[path = "木の一覧のパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
 #[path = "木の一覧のパネルdef/型の範囲の括弧def.rs"]
@@ -44,7 +46,7 @@ mod 足す基準def;
 #[path = "木の一覧のパネルdef/足す項目def.rs"]
 mod 足す項目def;
 
-pub use gltfファイルの取り込み::try_選んだgltfファイルの取り込みを組む;
+pub use 組んだgltfの取り込みdef::組んだglTFの取り込み;
 pub use gltfファイルの取り込みerror::選んだglTFファイルの取り込みError;
 
 use std::collections::BTreeSet;
