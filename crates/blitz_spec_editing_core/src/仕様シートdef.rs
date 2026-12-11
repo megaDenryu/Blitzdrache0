@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::仕様バリアントdef::仕様バリアント;
 use crate::値オブジェクト定義def::値オブジェクト定義;
-use crate::{仕様シートの共用体名, 仕様シートの説明, 仕様シートの識別子, 仕様シート名};
+use crate::{仕様シートの共用体名, 仕様シートの説明, 仕様シートの識別子, 仕様シート名, 仕様行の差し替え};
 
 /// 仕様シートとは、1つの判別共用体に対応する仕様の1枚の、識別子とシート名と共用体名と説明と値オブジェクトと、バリアントのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -77,6 +77,10 @@ impl 仕様シート {
     /// 値オブジェクトの List。
     pub fn 値オブジェクトlist(&self) -> &[値オブジェクト定義] {
         &self.値オブジェクトlist
+    }
+
+    pub(crate) fn try_バリアントの行を差し替える(&mut self, 差し替え: &仕様行の差し替え) -> Option<()> {
+        self.バリアントlist.get_mut(差し替え.バリアント位置())?.try_行を差し替える(差し替え)
     }
 
     /// バリアントの List。

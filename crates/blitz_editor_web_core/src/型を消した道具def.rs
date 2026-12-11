@@ -16,6 +16,7 @@ pub(crate) trait 型を消した道具: Send + Sync {
     fn 拡張子(&self) -> &ファイルの拡張子;
     // 前提: 開いているファイルは、この道具が扱う種類のファイルである。
     fn try_表示用の素データを作る(&self, 開いているファイル: &(dyn 型を消したファイル + 'static)) -> Result<serde_json::Value, 要求の処理Error>;
+    fn try_指定した表示を作る(&self, 開いているファイル: &(dyn 型を消したファイル + 'static), 指定: serde_json::Value) -> Result<serde_json::Value, 要求の処理Error>;
     // 素データの列を全部道具のコマンドへ変換してから、1つの履歴の項目として適用する。前提は `try_表示用の素データを作る` と同じである。
     fn try_applyコマンドの素データの列(&self, 開いているファイル: &mut (dyn 型を消したファイル + 'static), コマンドの列: Vec<serde_json::Value>) -> Result<(), 要求の処理Error>;
 }
@@ -66,6 +67,11 @@ impl<変換: 道具の通信の変換> 型を消した道具 for 登録した道
     fn try_表示用の素データを作る(&self, 開いているファイル: &(dyn 型を消したファイル + 'static)) -> Result<serde_json::Value, 要求の処理Error> {
         let 開いている = 開いているファイル.開いている編集ファイル::<変換::編集ファイル>();
         serde_json::to_value(self.変換.to表示用の素データ(開いている.ファイル())).map_err(|失敗| 要求の処理Error::表示用の素データを書けない { 説明: 失敗.to_string() })
+    }
+
+    fn try_指定した表示を作る(&self, 開いているファイル: &(dyn 型を消したファイル + 'static), 指定: serde_json::Value) -> Result<serde_json::Value, 要求の処理Error> {
+        let 開いている = 開いているファイル.開いている編集ファイル::<変換::編集ファイル>();
+        self.変換.try_指定した表示を作る(開いている.ファイル(), 指定).map_err(要求の処理Error::表示の指定を受け付けられない)
     }
 
     fn try_applyコマンドの素データの列(&self, 開いているファイル: &mut (dyn 型を消したファイル + 'static), コマンドの列: Vec<serde_json::Value>) -> Result<(), 要求の処理Error> {
