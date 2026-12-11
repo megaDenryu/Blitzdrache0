@@ -945,6 +945,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_gltf_import"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_math",
+ "blitz_model_editing_core",
+ "blitz_prefab_editing_core",
+ "gltf",
+ "thiserror 2.0.19",
+ "urlencoding",
+]
+
+[[package]]
 name = "blitz_log"
 version = "0.1.0"
 dependencies = [

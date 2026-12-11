@@ -21,6 +21,7 @@ members = [
     "crates/blitz_progress_editing_core",
     "crates/blitz_model_editing_core",
     "crates/blitz_prefab_editing_core",
+    "crates/blitz_gltf_import",
     "crates/blitz_model_editing_view",
     "crates/blitz_timeline_editing_view",
     "crates/blitz_story_editing_web",
@@ -97,6 +98,10 @@ log = { version = "0.4.33", features = ["std"] }
 # gltfのextrasは部品の接合点をglTFのextrasから読むために要る。既定に入っておらず、無いとextrasが空の型別名になる
 # (参照: `_doc/設計/部品カタログと接合点.md`「実地で確かめた事実」)。機能一覧はconformの機能台帳が検査する
 gltf = { version = "1", features = ["extras"] }
+# 参照: README「利用ライブラリ」base64 の採用審査。blitz_gltf_import だけが依存し、.gltf の中の data: の URI を読む。gltf が既定の機能 import で別の版(0.13.1)を引いているため、版は別である
+base64 = "0.22"
+# 参照: README「利用ライブラリ」urlencoding の採用審査。blitz_gltf_import だけが依存し、URI の % の符号化を戻して相対パスの表記にする。gltf が既定の機能 import で同じ版を引いている
+urlencoding = "2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 # 参照: README「利用ライブラリ」serde_json の採用審査。接合点のextrasを解くためだけの依存であり、
 # gltf-jsonが無条件で引いているため依存の木に増えるものは無い。blitz_asset_compilerのみが依存する

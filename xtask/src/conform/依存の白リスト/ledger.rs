@@ -114,7 +114,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     ],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 67] = [
+pub(super) const 白リスト: [(&str, &[&str]); 68] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -209,6 +209,20 @@ pub(super) const 白リスト: [(&str, &[&str]); 67] = [
         "blitz_prefab_editing_core",
         &["blitz_design", "blitz_editor_core", "blitz_game_catalog", "blitz_math", "blitz_model_editing_core", "serde", "serde_json", "thiserror"],
     ), // プレハブの編集のコア(層5)。ゲームオブジェクトの木・形Map・ファイル全体の値・プレハブのコマンド・保存の形を持つ。画面も描画も egui もゲームのコードも知らない。ゲームのコンポーネントとゲームの物の型と参照は目録のクレートの値と識別子の型で持ち、目録そのものは読まない(契約B1)。頭は serde_json の JSON であり、形とモデルの骨格と区画の塊はモデル編集のコアの部品で読み書きする(参照: `_doc/設計/パーツとゲームの物の木.md` の判断7、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md`)
+    (
+        "blitz_gltf_import",
+        &[
+            "base64",
+            "blitz_design",
+            "blitz_editor_core",
+            "blitz_math",
+            "blitz_model_editing_core",
+            "blitz_prefab_editing_core",
+            "gltf",
+            "thiserror",
+            "urlencoding",
+        ],
+    ), // glTF の取り込み(層5のうち画面を持たない側)。glTF のバイト列と外部の参照の中身から、ノードの木・材質・画像・メッシュの材料と知らせを作り、プレハブのコマンドへ組む。コアの2つは glTF を知らないままにし、ファイルシステムにも画面にも触らない。base64 は .gltf の中の data: の URI を読み、urlencoding は URI の % の符号化を戻して相対パスの表記にする。blitz_editor_core は組んだコマンドをプレハブの確認(編集できるファイルの checkコマンド)に1回通すため(参照: `_doc/設計/glTFの取り込みの実装の設計.md` の決め1)
     (
         "blitz_timeline_editing_view",
         &["blitz_design", "blitz_editor_core", "blitz_editor_view", "blitz_timeline", "blitz_timeline_editing_core", "sengen_egui"],

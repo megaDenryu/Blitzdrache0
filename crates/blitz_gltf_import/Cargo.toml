@@ -1,0 +1,21 @@
+[package]
+name = "blitz_gltf_import"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+# glTF の取り込み(層5のうち画面を持たない側)。glTF のバイト列と外部の参照の中身から、ノードの木・継ぎ目をまとめたメッシュ・材質と画像の材料・知らせの列を作り、プレハブのコマンドへ組む。
+# ファイルシステムにも画面にも描画にも触らない。プレハブのコアとモデル編集のコアは glTF を知らないまま、このクレートからだけ依存される。
+# 参照: _doc/設計/glTFの取り込みの実装の設計.md の決め1
+[dependencies]
+base64 = { workspace = true }
+blitz_design = { path = "../blitz_design" }
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_math = { path = "../blitz_math" }
+blitz_model_editing_core = { path = "../blitz_model_editing_core" }
+blitz_prefab_editing_core = { path = "../blitz_prefab_editing_core" }
+gltf = { workspace = true }
+thiserror = { workspace = true }
+urlencoding = { workspace = true }

@@ -4,7 +4,7 @@
 use std::collections::BTreeMap;
 
 use super::{操作の表示に使う値, 操作の表示に使う再生の値, 選んでいるものの状況};
-use crate::{最終結果まで表示の設定, 道具の識別子};
+use crate::{ギズモの操作Kind, 最終結果まで表示の設定, 道具の識別子};
 
 impl Default for 操作の表示に使う値 {
     fn default() -> Self {
@@ -19,6 +19,7 @@ impl Default for 操作の表示に使う値 {
             映し方と描き方のボタンの表示: BTreeMap::new(),
             再生の値: 操作の表示に使う再生の値::default(),
             今の編集モード: 道具の識別子::選択,
+            ギズモの操作: ギズモの操作Kind::default(),
         }
     }
 }
