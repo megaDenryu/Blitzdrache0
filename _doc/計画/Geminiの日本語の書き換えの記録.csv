@@ -8486,3 +8486,11 @@ xtask/src/試遊のビルド/配置済みフォルダーdef.rs,1c0c58440b98a2a87
 xtask/src/試遊のビルド/開発中のビルドの起動def.rs,3e263fee8d9e99f47147e81f8041accf5207be73,2026-12-10
 xtask/src/試遊のビルド/開発中のビルドフォルダーdef.rs,a563f0e19658da3ed9816bcbe753c29984383f27,2026-12-10
 xtask/src/開発中のビルドだけのクレート名.rs,cbee24497adc4e4d29a66f5217c06b845c15e989,2026-12-10
+crates/blitz_model_runtime_mesh/src/lib.rs,acad6eb4de1c6c766d65af2a159108faf1734160,2026-12-12
+crates/blitz_model_runtime_mesh/src/スロットごとのインデックス列の組み立てdef.rs,41fa634077acbfaef7f826527fc9dab9213199ce,2026-12-12
+crates/blitz_model_runtime_mesh/src/メッシュへの変換error.rs,649a543113aab5faaf103001b1194eafeb34cbe7,2026-12-12
+crates/blitz_model_runtime_mesh/src/材質スロットの割り振りdef.rs,84b6b87bb650caf87ffa793f91e1bc1af389f1ec,2026-12-12
+crates/blitz_model_runtime_mesh/src/面のマテリアルデータ.rs,35d3573ec3628b2abfcaf71bf026a7f8e7811293,2026-12-12
+crates/blitz_model_runtime_mesh/src/面の三角形分割.rs,4d29cd42418945a9afaa2f015649a7337d633db8,2026-12-12
+crates/blitz_model_runtime_mesh/src/面の扇の分け方.rs,2bfefd3cdfdd279e27651efc8692c365467f7a96,2026-12-12
+crates/blitz_model_runtime_mesh/src/面の法線と接線def.rs,8ec7a11ab8442c62134a5b4feb2fb1f55d2ed1f0,2026-12-12
