@@ -1080,6 +1080,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "blitz_prefab_editing_export"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_editor_core",
+ "blitz_game_catalog",
+ "blitz_math",
+ "blitz_model_editing_core",
+ "blitz_prefab_editing_core",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "blitz_progress"
 version = "0.1.0"
 dependencies = [
