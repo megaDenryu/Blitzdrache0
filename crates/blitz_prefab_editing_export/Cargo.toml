@@ -7,8 +7,15 @@ version.workspace = true
 workspace = true
 
 [dependencies]
+blitz_asset_compiler = { path = "../blitz_asset_compiler" }
 blitz_design = { path = "../blitz_design" }
+blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
 blitz_model_editing_core = { path = "../blitz_model_editing_core" }
+blitz_model_runtime_mesh = { path = "../blitz_model_runtime_mesh" }
 blitz_prefab_editing_core = { path = "../blitz_prefab_editing_core" }
 thiserror.workspace = true
+
+[dev-dependencies]
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_game_catalog = { path = "../blitz_game_catalog" }

@@ -67,3 +67,11 @@ pub(crate) enum 形の置き場所 {
 
 impl M不変Data for 形の置き場所 {}
 impl MValueObject for 形の置き場所 {}
+
+impl 形の置き場所 {
+    pub(crate) fn 根と形(&self) -> (計画の根の添字, 形の識別子) {
+        match *self {
+            Self::まとめる { 根, 形, .. } | Self::インスタンス { 根, 形, .. } | Self::スキン { 根, 形, .. } => (根, 形),
+        }
+    }
+}
