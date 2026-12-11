@@ -1,4 +1,4 @@
-//! 起動ごとの同期ログ。保存先と容量と寿命を持ち、登録は実行ファイルのコンポジションルートへ委ねる。
+//! 起動ごとの同期ログ。保存先と容量と寿命と、時刻の書式(地域の時刻と協定世界時の時刻)を持ち、登録は実行ファイルのコンポジションルートへ委ねる。
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
@@ -29,10 +29,16 @@ mod ログの書き手def;
 mod ログの起動kind;
 #[path = "ログの重要度def.rs"]
 mod ログの重要度def;
+#[path = "協定世界時からの時差def.rs"]
+mod 協定世界時からの時差def;
 #[path = "協定世界時の時刻def.rs"]
 mod 協定世界時の時刻def;
 #[path = "古いログの削除.rs"]
 mod 古いログの削除;
+#[path = "地域の時刻def.rs"]
+mod 地域の時刻def;
+#[path = "暦の日時def.rs"]
+mod 暦の日時def;
 #[path = "書けなかったログの件数def.rs"]
 mod 書けなかったログの件数def;
 #[path = "起動ごとのログのパスdef.rs"]
@@ -53,6 +59,8 @@ pub use ログの書き手def::ログの書き手;
 pub use ログの起動kind::ログの起動Kind;
 pub use ログの重要度def::ログの重要度;
 pub use ログを出した場所def::ログを出した場所;
+pub use 協定世界時からの時差def::協定世界時からの時差;
 pub use 協定世界時の時刻def::協定世界時の時刻;
+pub use 地域の時刻def::地域の時刻;
 pub use 起動ごとのログ名def::起動ごとのログ名;
 pub use 開発用の起動のログ名の先頭def::開発用の起動のログ名の先頭;

@@ -9,3 +9,4 @@ workspace = true
 [dependencies]
 blitz_file = { path = "../blitz_file" }
 log = { workspace = true }
+time = { workspace = true }

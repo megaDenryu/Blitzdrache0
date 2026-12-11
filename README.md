@@ -412,6 +412,16 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 差し替えコスト: 低。cpal を名指すのは `blitz_audio_output` の中の1つのモジュールだけで、ほかの層は `音の世界` の公開の口だけを知る
 - 制約: `blitz_audio_output` だけが、しかも Windows 向けのビルドでだけ依存する(`[target.'cfg(windows)'.dependencies]`)。Linux の VM でワークスペースのビルドを落とさないためである。設計は `_doc/設計/音の世界と声の再生.md`
 
+### time — OS の地域の時差を読む(ログとランチャーの時刻を地域の時刻で見せる #562 で採用、機能を絞る)
+
+- 何か: Rust の日付と時刻のライブラリ。版は `0.3`。既定機能を切り、機能 `local-offset`(ある瞬間に OS の地域の設定が使っていた協定世界時からの時差を返す `UtcOffset::local_offset_at`)だけを使う
+- メリット: Windows では `SystemTimeToTzSpecificLocalTime` を呼び、夏時間を含む時差を、失敗を `Result` で返す形で読める。Windows で増える依存は `time`・`time-core`・`deranged`・`num-conv`・`powerfmt` の小さなクレートだけである
+- デメリット: Linux では、複数のスレッドが動いているプロセスでは時差を答えない(健全性のための制限)。そのときは時差0の協定世界時で書く(表記に `+00:00` が付く)
+- 採用理由: OS の地域の設定を読むには OS の API を呼ぶ unsafe が要り、unsafe を書いてよいのは `blitz_render` などに限られる(`.claude/規約/コード/型と誤り.md` の「unsafe の規律」)。`chrono` の地域の時計は、Windows で OS が答えられないときに panic する(`Local::offset_from_utc_datetime` が内部で unwrap する)ので、panic のフックの中でも時刻を書くログには使えない。暦の変換と書式は `blitz_log` の `暦の日時` が持ち続け、このクレートには時差を読むことだけを任せる
+- 再構築判定: (b) OS ごとの地域の設定の読み方という経験的知識の薄い層。自作は unsafe の FFI を書くことになり、規約の外である
+- 差し替えコスト: 低。`time` を名指すのは `crates/blitz_log/src/協定世界時からの時差def.rs` の `from_osの地域の設定` の1か所だけで、ほかは `協定世界時からの時差` の型だけを知る
+- 制約: `blitz_log` だけが依存する
+
 ## 候補ライブラリ（未採用。採用時に上記方針の審査を通す）
 
 以下は計画上の候補であり、**まだ採用していない**。各節目の着手時に説明責任テストを通し、本節へ移してから使う。

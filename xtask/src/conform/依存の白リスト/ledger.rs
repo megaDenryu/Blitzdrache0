@@ -120,7 +120,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
     ("blitz_math", &["glam"]),
     ("blitz_collision", &["blitz_math", "thiserror"]),                                                              // 衝突数学層。世界もチャンクもアセットもGPUも知らない
     ("blitz_file", &[]),                                                                                            // 一時ファイル経由の書き込みの正本。依存ゼロ
-    ("blitz_log", &["blitz_file", "log"]),                                                                          // 同期ログとUTCの書式の共有の最下層。登録はblitz_editorだけが行う
+    ("blitz_log", &["blitz_file", "log", "time"]),                                                                  // 同期ログと時刻の書式の共有の最下層。登録はblitz_editorだけが行う。timeはOSの地域の時差を読むためだけに使う
     ("blitz_engine", &["blitz_audio", "blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため。blitz_audio は音の波形の実行時形式のため
     ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                               // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
     ("blitz_timeline", &["blitz_design", "thiserror"]),                                                             // タイムラインの形と再生の規則。本番のゲームとエディターが使う。serde もエディターも知らない

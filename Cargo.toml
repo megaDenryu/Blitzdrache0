@@ -96,6 +96,9 @@ glam = "0.30"
 thiserror = "2"
 libloading = "=0.8.9"
 log = { version = "0.4.33", features = ["std"] }
+# 参照: README「利用ライブラリ」time の採用審査。blitz_log だけが依存し、OS の地域の設定から時刻ごとの協定世界時からの時差を読むためだけに使う。
+# 暦の変換と書式は blitz_log が自分で持つので、既定機能を切り、local-offset だけを有効にする
+time = { version = "0.3", default-features = false, features = ["local-offset"] }
 # 参照: README「利用ライブラリ」gltf/image の採用審査(M3)。imageは機能を絞って依存を軽くする
 # gltfのextrasは部品の接合点をglTFのextrasから読むために要る。既定に入っておらず、無いとextrasが空の型別名になる
 # (参照: `_doc/設計/部品カタログと接合点.md`「実地で確かめた事実」)。機能一覧はconformの機能台帳が検査する
