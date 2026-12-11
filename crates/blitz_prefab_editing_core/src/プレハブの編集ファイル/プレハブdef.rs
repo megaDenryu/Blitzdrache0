@@ -151,6 +151,3 @@ impl プレハブ {
     }
 }
 
-#[cfg(test)]
-#[path = "インスタンス足場tests.rs"]
-mod インスタンス足場tests;

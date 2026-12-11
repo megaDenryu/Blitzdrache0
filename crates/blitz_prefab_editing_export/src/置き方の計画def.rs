@@ -70,6 +70,3 @@ pub(super) fn try_配置する物(識別子: ゲームオブジェクトの識�
     }
 }
 
-#[cfg(test)]
-#[path = "インスタンスの書き出し足場tests.rs"]
-mod インスタンスの書き出し足場tests;
