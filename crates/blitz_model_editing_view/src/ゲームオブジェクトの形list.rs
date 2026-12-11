@@ -32,6 +32,10 @@ mod 光線を当てる形def;
 mod 参照先のたどり方kind;
 #[path = "ゲームオブジェクトの形list/参照先の控えdef.rs"]
 mod 参照先の控えdef;
+#[path = "ゲームオブジェクトの形list/参照先の控えの集まりdef.rs"]
+mod 参照先の控えの集まりdef;
+#[path = "ゲームオブジェクトの形list/たどっている道def.rs"]
+mod たどっている道def;
 #[path = "ゲームオブジェクトの形list/展開した形def.rs"]
 mod 展開した形def;
 #[path = "ゲームオブジェクトの形list/展開した形の置き場所def.rs"]
