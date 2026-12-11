@@ -7,11 +7,11 @@
 use std::sync::Arc;
 
 use blitz_model_editing_core::{位相つきのメッシュ, 材質Map, 面の材質List, 面の角のUVList};
+use blitz_model_runtime_mesh::材質スロットの割り振り;
 
 use super::uvが未設定の画像付きの面の数def::UVが未設定の画像付きの面の数;
 use super::モデルの表示Error;
 use super::描画束の材質list::描画束の材質List;
-use super::材質スロットの割り振りdef::材質スロットの割り振り;
 
 /// 面の材質の控えとは、材質スロットの割り振りと、割り振りを作った面の材質の列と面の数と、UV が未設定の画像付きの面の数を数えた結果と数えたときの材質Mapと UV の列の組のことである。数え直すたびに書き換わるため、設計解釈マーカーを付けない。
 pub(super) struct 面の材質の控え {

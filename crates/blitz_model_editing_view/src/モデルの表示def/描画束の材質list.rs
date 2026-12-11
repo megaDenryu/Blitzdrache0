@@ -7,11 +7,10 @@ use std::collections::BTreeSet;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::{マテリアルデータ, 材質スロットID, 材質スロット割当, 材質集合};
 use blitz_model_editing_core::{材質Map, 画像の識別子, 面の材質};
+use blitz_model_runtime_mesh::{to割り当てた面の材質, 未割り当ての面の材質, 材質スロットの割り振り};
 use blitz_render::編集する画像の識別子;
 
-use super::モデルの色::{to割り当てた面の材質, 未割り当ての面の材質};
 use super::モデルの表示Error;
-use super::材質スロットの割り振りdef::材質スロットの割り振り;
 use super::送った画像map::送った画像Map;
 
 /// 描画束の材質Listとは、材質スロットの番号の順に並べた、各スロットの材質スロットと描画の材質と基本色として読む編集する画像(なければ None)の組の列のことである。構築した後に値が変わらない。
