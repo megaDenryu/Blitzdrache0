@@ -202,6 +202,10 @@ mod 当て先の表記;
 mod 当て先を失った選択を外す操作def;
 #[path = "形を映していない理由def.rs"]
 mod 形を映していない理由def;
+#[path = "形ごとの共有の数の控えdef.rs"]
+mod 形ごとの共有の数の控えdef;
+#[path = "形の共有を外す押下def.rs"]
+mod 形の共有を外す押下def;
 #[path = "影響半径の中の頂点def.rs"]
 mod 影響半径の中の頂点def;
 #[path = "手動編集の層の欄の材料def.rs"]
