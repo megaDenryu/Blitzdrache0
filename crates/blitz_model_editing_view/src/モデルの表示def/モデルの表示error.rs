@@ -4,6 +4,7 @@
 use blitz_editor_draw_bundle::描画束の登録Error;
 use blitz_engine::メッシュ頂点属性の生成Error;
 use blitz_model_editing_core::{材質の識別子, 画像の識別子};
+use blitz_model_runtime_mesh::メッシュへの変換Error;
 use blitz_render::レンダラーError;
 use blitz_scene_conversion::描画入力の変換Error;
 use thiserror::Error;
@@ -46,4 +47,14 @@ pub enum モデルの表示Error {
     /// 辺の線の集まりを、レンダラーへ置くか置き換えることができなかった。
     #[error("モデルの辺の線の集まりをレンダラーへ置けなかった: {0}")]
     辺の線の集まりの登録失敗(#[from] レンダラーError),
+}
+
+impl From<メッシュへの変換Error> for モデルの表示Error {
+    fn from(理由: メッシュへの変換Error) -> Self {
+        match 理由 {
+            メッシュへの変換Error::材質スロットの数が上限を超えた => Self::材質スロットの数が上限を超えた,
+            メッシュへの変換Error::頂点かインデックスの数が上限を超えた => Self::頂点かインデックスの数が上限を超えた,
+            メッシュへの変換Error::面の頂点を作れない { 面の添字, 理由 } => Self::面の頂点を作れない { 面の添字, 理由 },
+        }
+    }
 }

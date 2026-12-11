@@ -346,8 +346,6 @@ mod 鏡像の欄def;
 mod 開いていない案内def;
 #[path = "開いているモデルの項目def.rs"]
 mod 開いているモデルの項目def;
-#[path = "面の扇の分け方.rs"]
-mod 面の扇の分け方;
 #[path = "面取りの欄def.rs"]
 mod 面取りの欄def;
 #[path = "骨の折れ線list.rs"]

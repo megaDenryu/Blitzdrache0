@@ -7,10 +7,10 @@ use std::sync::Arc;
 
 use blitz_editor_draw_bundle::描画束の借用;
 use blitz_model_editing_core::{位相つきのメッシュ, 材質Map, 画像の識別子};
+use blitz_model_runtime_mesh::材質スロットの割り振り;
 
 use super::super::モデルの表示Error;
 use super::super::描画束の材質list::描画束の材質List;
-use super::super::材質スロットの割り振りdef::材質スロットの割り振り;
 use super::super::送った画像map::{画像の登録の世代, 送った画像Map};
 use crate::シーンビューで扱う形def::扱う形の材質と画像;
 
