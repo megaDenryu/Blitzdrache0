@@ -981,6 +981,7 @@ dependencies = [
  "blitz_design",
  "blitz_editor_core",
  "blitz_math",
+ "blitz_timeline",
  "image",
  "serde",
  "serde_json",
