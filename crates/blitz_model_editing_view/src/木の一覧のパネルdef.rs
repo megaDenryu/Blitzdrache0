@@ -27,6 +27,9 @@ mod 木の一覧のパネルの変更def;
 mod 木の一覧の押下def;
 #[path = "木の一覧のパネルdef/木の一覧の描画材料def.rs"]
 mod 木の一覧の描画材料def;
+#[cfg(test)]
+#[path = "木の一覧のパネルdef/形の共有足場tests.rs"]
+mod 形の共有足場tests;
 #[path = "木の一覧のパネルdef/木の一覧の木.rs"]
 mod 木の一覧の木;
 #[path = "木の一覧のパネルdef/木の一覧の行def.rs"]
