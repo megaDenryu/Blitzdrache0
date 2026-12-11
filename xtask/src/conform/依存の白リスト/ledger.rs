@@ -207,7 +207,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 67] = [
     ("blitz_model_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "blitz_timeline", "image", "serde", "serde_json", "thiserror"]), // モデル編集の道具のコア(層5)。画面もゲームも知らない。blitz_timeline は、アニメーションクリップの中の時刻の整数の単位(フリック)をタイムラインと共有するために使う。保存の形は層3の容れ物の形式であり、頭と形の塊は serde_json の JSON である。image は画像の PNG と JPEG の復号と符号化(保存の形の区画の塊を含む)に使う(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`、`_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)
     (
         "blitz_prefab_editing_core",
-        &["blitz_design", "blitz_editor_core", "blitz_game_catalog", "blitz_math", "blitz_model_editing_core", "blitz_timeline", "serde", "serde_json", "thiserror"],
+        &["blitz_design", "blitz_editor_core", "blitz_game_catalog", "blitz_math", "blitz_model_editing_core", "serde", "serde_json", "thiserror"],
     ), // プレハブの編集のコア(層5)。ゲームオブジェクトの木・形Map・ファイル全体の値・プレハブのコマンド・保存の形を持つ。画面も描画も egui もゲームのコードも知らない。ゲームのコンポーネントとゲームの物の型と参照は目録のクレートの値と識別子の型で持ち、目録そのものは読まない(契約B1)。頭は serde_json の JSON であり、形とモデルの骨格と区画の塊はモデル編集のコアの部品で読み書きする(参照: `_doc/設計/パーツとゲームの物の木.md` の判断7、`_doc/設計/パーツとゲームの物の木の実装/作戦と境目の契約.md`)
     (
         "blitz_timeline_editing_view",

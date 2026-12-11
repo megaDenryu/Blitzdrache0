@@ -1047,7 +1047,6 @@ dependencies = [
  "blitz_game_catalog",
  "blitz_math",
  "blitz_model_editing_core",
- "blitz_timeline",
  "serde",
  "serde_json",
  "thiserror 2.0.19",

@@ -17,6 +17,3 @@ blitz_model_editing_core = { path = "../blitz_model_editing_core" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
-
-[dev-dependencies]
-blitz_timeline = { path = "../blitz_timeline" }
