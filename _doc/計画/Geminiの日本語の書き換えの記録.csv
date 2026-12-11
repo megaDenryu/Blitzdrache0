@@ -8494,3 +8494,16 @@ crates/blitz_model_runtime_mesh/src/面のマテリアルデータ.rs,35d3573ec3
 crates/blitz_model_runtime_mesh/src/面の三角形分割.rs,4d29cd42418945a9afaa2f015649a7337d633db8,2026-12-12
 crates/blitz_model_runtime_mesh/src/面の扇の分け方.rs,2bfefd3cdfdd279e27651efc8692c365467f7a96,2026-12-12
 crates/blitz_model_runtime_mesh/src/面の法線と接線def.rs,8ec7a11ab8442c62134a5b4feb2fb1f55d2ed1f0,2026-12-12
+crates/blitz_prefab_editing_export/src/lib.rs,41812ac8398f06cf89d4e98c19dd15dac6ef19b1,2026-12-12
+crates/blitz_prefab_editing_export/src/まとめるメッシュdef.rs,1060def395d79cd3be83df2ed942573ccb9f597e,2026-12-12
+crates/blitz_prefab_editing_export/src/まとめ方の閾値def.rs,da1a4c911af87833153a2a94a25e53a8f77b0eca,2026-12-12
+crates/blitz_prefab_editing_export/src/プレハブの書き出しerror.rs,4343e59c06345ca82d22270e1f8e42b26277fbde,2026-12-12
+crates/blitz_prefab_editing_export/src/動く部分木の根def.rs,17f411e2d08e3e4347a3d41ef97aa7753766db76,2026-12-12
+crates/blitz_prefab_editing_export/src/基本色の画像の格納.rs,a8c0eaa3fc94854104f6c4d576512e1343c40670,2026-12-12
+crates/blitz_prefab_editing_export/src/実行用のプレハブを組む.rs,c45fad58be06ab03b423d3c4d9efcd0b92a0d8c3,2026-12-12
+crates/blitz_prefab_editing_export/src/形の分類.rs,37be6587c0fffff119129a1e768e8e5f88984b0c,2026-12-12
+crates/blitz_prefab_editing_export/src/形の置き場所def.rs,00e8ad933c58afbf747738e6d76923b7aa52cd76,2026-12-12
+crates/blitz_prefab_editing_export/src/描く物の組み立て.rs,df89580928bb758664862b3216809d153a806d28,2026-12-12
+crates/blitz_prefab_editing_export/src/材質の表を組む.rs,1d204db31b31f4aec19a37c04666b3c0f38bf7e9,2026-12-12
+crates/blitz_prefab_editing_export/src/根と形の走査.rs,66bb5c8ed134b10fcd0ce9c43c88cdb7f2e94a70,2026-12-12
+crates/blitz_prefab_editing_export/src/置き方の計画def.rs,b5861bdc528285d82c709bb577a6631a3fab7b2e,2026-12-12

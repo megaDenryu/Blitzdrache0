@@ -1,4 +1,4 @@
-//! 置き方の計画は、根と形の配置を単位4へ渡す。木とメッシュの読み取りは作成時に済ませる。
+//! 置き方の計画は、根と形の配置を描く物の組み立てへ渡す。木とメッシュの読み取りは作成時に済ませる。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::形の識別子;
@@ -11,7 +11,7 @@ use crate::形の分類::try_形を分類する;
 use crate::形の置き場所def::形の置き場所;
 use crate::根と形の走査::try_calc根ごとの配置;
 
-/// 単位4がメッシュを組むために読む根と形の配置。
+/// 描く物の組み立てがメッシュを組むために読む根と形の配置。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 置き方の計画 {
     根の列: Vec<計画の根>,
