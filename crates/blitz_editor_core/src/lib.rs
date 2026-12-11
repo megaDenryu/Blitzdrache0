@@ -22,6 +22,14 @@
 #[path = "テストツール.rs"]
 mod テストツール;
 
+#[path = "アセットの識別子def.rs"]
+mod アセットの識別子def;
+#[path = "アセットの識別子で開くerror.rs"]
+mod アセットの識別子で開くerror;
+#[path = "アセットの識別子で開く窓口def.rs"]
+mod アセットの識別子で開く窓口def;
+#[path = "アセットの識別子の表def.rs"]
+mod アセットの識別子の表def;
 #[path = "インスペクターの欄def.rs"]
 mod インスペクターの欄def;
 #[path = "エディターでの使用状況def.rs"]
@@ -118,6 +126,8 @@ mod 保存先にあるファイルの扱いdef;
 mod 保存先の入出力error;
 #[path = "先頭データと塊の列def.rs"]
 mod 先頭データと塊の列def;
+#[path = "先頭データのアセットの識別子error.rs"]
+mod 先頭データのアセットの識別子error;
 #[path = "入出力の向きdef.rs"]
 mod 入出力の向きdef;
 #[path = "共有する符号化結果def.rs"]
@@ -325,6 +335,9 @@ mod 開いている編集ファイルの識別子の発行元def;
 #[path = "開発バージョンの番号def.rs"]
 mod 開発バージョンの番号def;
 
+pub use アセットの識別子def::{アセットの識別子, アセットの識別子の生成Error};
+pub use アセットの識別子で開くerror::アセットの識別子で開くError;
+pub use アセットの識別子の表def::{アセットの識別子の表, アセットの識別子の表の項目, アセットの識別子の表へ入れなかったError, アセットの識別子の表へ入れなかったファイル};
 pub use インスペクターの欄def::インスペクターの欄;
 pub use エディターでの使用状況def::エディターでの使用状況;
 pub use エディターでの使用状況の判定error::エディターでの使用状況の判定Error;
@@ -362,6 +375,7 @@ pub use 保存の形のバージョンの確認error::保存の形のバージ�
 pub use 保存先def::保存先;
 pub use 保存先の入出力error::保存先の入出力Error;
 pub use 先頭データと塊の列def::先頭データと塊の列;
+pub use 先頭データのアセットの識別子error::先頭データのアセットの識別子Error;
 pub use 入出力の向きdef::入出力の向き;
 pub use 再生中の世界の見せ方def::再生中の世界の見せ方;
 pub use 再生中の世界への書き込みdef::再生中の世界への書き込み;

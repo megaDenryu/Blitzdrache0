@@ -5,7 +5,7 @@
 
 use blitz_chunk_editing_core::世界のファイルCommand;
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_prefab_editing_core::プレハブCommand;
+use blitz_prefab_editing_core::{プレハブ, プレハブCommand};
 
 use super::super::モデルのコマンドを適用する::モデルへコマンドを適用して結果を返す;
 use super::super::{道具が借りるもの, 道具の操作Result};
@@ -38,7 +38,9 @@ impl ギズモで置き換えるコマンド {
                     None => 道具の操作Result::表示が変わる,
                 }
             }
-            Self::プレハブ { ファイル, コマンド } => モデルへコマンドを適用して結果を返す(借りるもの, ファイル, コマンド, "ギズモで動かした結果をプレハブへ適用できなかった", 道具の操作Result::表示が変わる),
+            Self::プレハブ { ファイル, コマンド } => {
+                モデルへコマンドを適用して結果を返す::<プレハブ>(借りるもの, ファイル, コマンド, "ギズモで動かした結果をプレハブへ適用できなかった", 道具の操作Result::表示が変わる)
+            }
         }
     }
 }
