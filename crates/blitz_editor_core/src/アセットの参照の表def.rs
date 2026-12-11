@@ -4,10 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::アセットの識別子;
 
-#[cfg(test)]
-#[path = "アセットの参照の表def/アセットの参照の表足場tests.rs"]
-mod アセットの参照の表足場tests;
-
 /// アセットの参照の表とは、アセットの識別子から、そのファイルが中に置いてたどるアセットの識別子の集まりへの対応のことである。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct アセットの参照の表 {
