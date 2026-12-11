@@ -1,6 +1,7 @@
 import { DivC, SelectC, SpanC, TextInputC, div } from 'sengen-ui'
 import type { 仕様バリアント素データ } from '../../../生成/仕様編集.ts'
 import { 押せるボタン } from '../../../シェル/道具のページの契約/index.ts'
+import type { バリアントの位置 } from '../操作/バリアントの位置.ts'
 import { 集計のクラス, 表の操作欄のクラス } from './style.css.ts'
 import { 値ごとの行数, 表示する行 } from './表示する行.ts'
 
@@ -21,7 +22,7 @@ export class 行の表示と集計の欄 extends DivC {
     private ページ = 0
     private 最後のページ = 0
     private 列の並び = ''
-    private シート識別子: string | undefined
+    private 位置: バリアントの位置 | undefined
 
     constructor(映し直す: () => void) {
         super()
@@ -51,10 +52,10 @@ export class 行の表示と集計の欄 extends DivC {
         ])
     }
 
-    映す(シート識別子: string, バリアント: 仕様バリアント素データ): number[] {
+    映す(位置: バリアントの位置, バリアント: 仕様バリアント素データ): number[] {
         this.列を合わせる(バリアント)
-        if (シート識別子 !== this.シート識別子) {
-            this.シート識別子 = シート識別子
+        if (位置.シート識別子 !== this.位置?.シート識別子 || 位置.バリアント位置 !== this.位置?.バリアント位置) {
+            this.位置 = 位置
             this.絞る列.setValue('')
             this.絞る値.setValue('')
             this.並べる列.setValue('')
