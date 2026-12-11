@@ -34,6 +34,8 @@ mod uvのパネルの読み方def;
 mod uvの層の欄の材料def;
 #[path = "uvの投影の押下def.rs"]
 mod uvの投影の押下def;
+#[path = "どこにも無い骨を指す重みの数def.rs"]
+mod どこにも無い骨を指す重みの数def;
 #[path = "ゲームのコンポーネントの欄def.rs"]
 mod ゲームのコンポーネントの欄def;
 #[path = "ゲームのコンポーネントの欄のコマンドの計算.rs"]
@@ -42,8 +44,6 @@ mod ゲームのコンポーネントの欄のコマンドの計算;
 mod ゲームのコンポーネントの欄の入力def;
 #[path = "ゲームの形のスキンの控えdef.rs"]
 mod ゲームの形のスキンの控えdef;
-#[path = "どこにも無い骨を指す重みの数def.rs"]
-mod どこにも無い骨を指す重みの数def;
 #[path = "ゲームの物の型の見せ方.rs"]
 mod ゲームの物の型の見せ方;
 #[path = "ゲームオブジェクトのインスペクターdef.rs"]
@@ -334,10 +334,10 @@ mod 選択の出どころdef;
 mod 重ね描きの頂点の配分;
 #[path = "鏡像の欄def.rs"]
 mod 鏡像の欄def;
-#[path = "開いているモデルの項目def.rs"]
-mod 開いているモデルの項目def;
 #[path = "開いていない案内def.rs"]
 mod 開いていない案内def;
+#[path = "開いているモデルの項目def.rs"]
+mod 開いているモデルの項目def;
 #[path = "面の扇の分け方.rs"]
 mod 面の扇の分け方;
 #[path = "面取りの欄def.rs"]
@@ -354,12 +354,12 @@ mod 骨の操作の計算error;
 mod 骨の木の行def;
 #[path = "骨の部分def.rs"]
 mod 骨の部分def;
+#[path = "骨格のファイルの操作の押下def.rs"]
+mod 骨格のファイルの操作の押下def;
 #[path = "骨格のファイルの行の材料def.rs"]
 mod 骨格のファイルの行の材料def;
 #[path = "骨格のファイルの行の状態def.rs"]
 mod 骨格のファイルの行の状態def;
-#[path = "骨格のファイルの操作の押下def.rs"]
-mod 骨格のファイルの操作の押下def;
 
 pub use uvのパネルdef::UVのパネル;
 pub use uvのパネルの読み方def::UVのパネルの読み方;

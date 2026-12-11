@@ -13,7 +13,7 @@ use crate::映しているファイルdef::映しているファイル;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub(crate) struct どこにも無い骨を指す重みの数 {
     数えた入力: Option<数えた入力>, // 何も映していなければ無い
-    数: Option<usize>,             // 骨格のファイルが開いていなければ無い
+    数: Option<usize>,              // 骨格のファイルが開いていなければ無い
 }
 
 impl M不変Data for どこにも無い骨を指す重みの数 {}

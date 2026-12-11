@@ -5,8 +5,8 @@
 
 use blitz_editor_core::{戻した結果, 編集できるファイル, 適用した結果};
 
-use super::{骨格のファイル, 骨格のファイルCommand, 骨格のファイルの書き換え};
 use super::骨格のファイルのコマンドの確認Error;
+use super::{骨格のファイル, 骨格のファイルCommand, 骨格のファイルの書き換え};
 
 impl 編集できるファイル for 骨格のファイル {
     type コマンド = 骨格のファイルCommand;

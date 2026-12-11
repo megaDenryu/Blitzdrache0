@@ -6,8 +6,8 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::どこにも無い骨を指す重みの数def::どこにも無い骨を指す重みの数;
-use crate::指す先を替えられるかの答えdef::指す先を替えられるかの答え;
 use crate::指す先を替えられるかの控えdef::指す先を替えられるかの控え;
+use crate::指す先を替えられるかの答えdef::指す先を替えられるかの答え;
 use crate::映しているファイルdef::映しているファイル;
 use crate::映しているプレハブdef::映しているプレハブ;
 

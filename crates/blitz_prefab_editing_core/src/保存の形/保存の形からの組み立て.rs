@@ -17,11 +17,7 @@ impl プレハブの先頭データの素データ {
         let (形の塊list, 区画の塊list) = 塊list.split_at_checked(self.形list.len()).ok_or(プレハブの値の確認Error::塊の列が先頭データと合わない)?;
         let (形map, 形の塊map) = self.try_into形mapと塊map(形の塊list)?;
         let 指す骨格のファイル = self.try_to指す骨格のファイル().map_err(プレハブの値の確認Error::from)?;
-        let (全体の値, 区画) = self
-            .モデル
-            .try_intoモデル全体の値と区画の符号化結果(区画の塊list)
-            .map_err(プレハブの値の確認Error::from)?
-            .intoモデル全体の値と区画の符号化結果();
+        let (全体の値, 区画) = self.モデル.try_intoモデル全体の値と区画の符号化結果(区画の塊list).map_err(プレハブの値の確認Error::from)?.intoモデル全体の値と区画の符号化結果();
         let ノードlist = self.ノードlist.into_iter().map(ノード素データ::try_into先行順のノード).collect::<Result<Vec<_>, _>>()?;
         let 木 = ゲームオブジェクトの木::try_from先行順のノードlist(ノードlist, ゲームオブジェクトの識別子::from番号(self.次に発行するゲームオブジェクトの識別子)).map_err(プレハブの値の確認Error::from)?;
         check形mapの不変条件(&木, &形map)?;

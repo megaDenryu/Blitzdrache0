@@ -23,10 +23,10 @@ use blitz_model_editing_core::層の識別子;
 
 use crate::ゲームオブジェクトの形list::{ゲームオブジェクトの形List, ゲームオブジェクトの置き方Map};
 use crate::シェイプキーの欄の状態def::シェイプキーの欄の状態;
-use crate::指す骨格のファイルの控えdef::指す骨格のファイルの控え;
 use crate::シーンビューで扱う形def::シーンビューで扱う形;
 use crate::モデルの編集モードdef::モデルの編集モード;
 use crate::扱う形を決める材料def::扱う形を決める材料;
+use crate::指す骨格のファイルの控えdef::指す骨格のファイルの控え;
 use crate::映しているファイルdef::映しているファイル;
 use crate::映しているプレハブdef::映しているプレハブ;
 use crate::映している形の選びdef::映している形の選び;

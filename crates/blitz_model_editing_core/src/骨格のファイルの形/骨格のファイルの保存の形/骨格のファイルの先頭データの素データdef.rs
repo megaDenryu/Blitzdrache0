@@ -64,8 +64,7 @@ impl 骨格のファイルの先頭データの素データ {
     #[must_use]
     pub(crate) fn withアセットの識別子(self, 識別子: アセットの識別子) -> Self {
         Self {
-            アセットの識別子: 識別子.to表記(),
-            ..self
+            アセットの識別子: 識別子.to表記(), ..self
         }
     }
 

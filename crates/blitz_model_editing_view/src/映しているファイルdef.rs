@@ -22,8 +22,8 @@ use blitz_model_editing_core::{元の形の層, 単独の操作, 層の識別子
 use blitz_prefab_editing_core::映している形;
 
 use crate::ファイルの中の形の識別子def::ファイルの中の形の識別子;
-use crate::プレハブが指す骨格のファイルdef::プレハブが指す骨格のファイル;
 use crate::ファイルの中の形の識別子と更新番号def::ファイルの中の形の識別子と更新番号;
+use crate::プレハブが指す骨格のファイルdef::プレハブが指す骨格のファイル;
 use crate::モデルの配置def::モデルの配置;
 use crate::モデル編集の欄def::モデル編集の欄;
 use crate::元の形の欄def::to元の形の層の欄list;

@@ -3,7 +3,9 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::クォータニオンの生成Error;
 
-use crate::{アニメーションクリップの生成Error, アニメーションクリップの長さの生成Error, チャンネルの生成Error, チャンネルの指す先, 利用者が付ける名前の生成Error, 格子のフレームレートの生成Error};
+use crate::{
+    アニメーションクリップの生成Error, アニメーションクリップの長さの生成Error, チャンネルの指す先, チャンネルの生成Error, 利用者が付ける名前の生成Error, 格子のフレームレートの生成Error
+};
 
 /// アニメーションクリップの値の確認Errorとは、アニメーションクリップの塊の JSON を読めたが、名前・長さ・格子のフレームレート・キーフレームの回転・チャンネル・チャンネルの表・キーフレームの時刻の範囲のどれかが、アニメーションクリップの不変条件を破っている理由のことである。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
