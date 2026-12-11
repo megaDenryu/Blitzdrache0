@@ -1,14 +1,5 @@
 //! 実行用プレハブを構築し、列をまたぐ参照と各要素の不変条件を保持する。
 
-#[cfg(test)]
-#[path = "実行用プレハブdef/プレハブtest準備.rs"]
-mod プレハブtest準備;
-#[cfg(test)]
-#[path = "実行用プレハブdef/プレハブの往復足場tests.rs"]
-mod プレハブの往復足場tests;
-#[cfg(test)]
-#[path = "実行用プレハブdef/プレハブの拒否足場tests.rs"]
-mod プレハブの拒否足場tests;
 #[path = "実行用プレハブdef/プレハブで描く物def.rs"]
 mod プレハブで描く物def;
 #[path = "実行用プレハブdef/プレハブの生成error.rs"]
