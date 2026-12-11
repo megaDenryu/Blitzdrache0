@@ -7,6 +7,13 @@
 
 #[path = "木の一覧のパネルdef/ファイルを映すパネルの値の実装.rs"]
 mod ファイルを映すパネルの値の実装;
+#[path = "木の一覧のパネルdef/gltfファイルの取り込み.rs"]
+mod gltfファイルの取り込み;
+#[path = "木の一覧のパネルdef/gltfファイルの取り込みerror.rs"]
+mod gltfファイルの取り込みerror;
+#[cfg(test)]
+#[path = "木の一覧のパネルdef/gltfファイルの取り込み足場tests.rs"]
+mod gltfファイルの取り込み足場tests;
 #[path = "木の一覧のパネルdef/ファイルを映すパネルの実装.rs"]
 mod ファイルを映すパネルの実装;
 #[path = "木の一覧のパネルdef/型の範囲の括弧def.rs"]
@@ -42,6 +49,8 @@ mod 足す項目def;
 
 use std::collections::BTreeSet;
 
+use self::足す基準def::足す基準;
+
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
@@ -55,6 +64,7 @@ use crate::映しているプレハブdef::映しているプレハブ;
 pub struct 木の一覧のパネル {
     選び: 映しているゲームオブジェクトの選び,
     閉じている行: BTreeSet<ゲームオブジェクトの識別子>,
+    取り込みの足す基準: 足す基準, // ファイルを選んで読む1回の要求の間だけ保持する
     目録と控え: 届いた目録と照らし合わせの控え,
 }
 
