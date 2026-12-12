@@ -12,9 +12,7 @@ pub(super) fn calcメッシュを囲む8つの角(メッシュ: &メッシュデ
     let Some(先頭) = 成分list.next() else {
         panic!("描く物のメッシュは1つ以上の頂点を持つという実行用のプレハブの不変条件に違反した");
     };
-    let (最小, 最大) = 成分list.fold((先頭, 先頭), |(最小, 最大), 成分| {
-        (std::array::from_fn(|軸| 最小[軸].min(成分[軸])), std::array::from_fn(|軸| 最大[軸].max(成分[軸])))
-    });
+    let (最小, 最大) = 成分list.fold((先頭, 先頭), |(最小, 最大), 成分| (std::array::from_fn(|軸| 最小[軸].min(成分[軸])), std::array::from_fn(|軸| 最大[軸].max(成分[軸]))));
     std::array::from_fn(|角の番号| {
         let [東西, 上下, 南北]: [f32; 3] = std::array::from_fn(|軸| if (角の番号 >> 軸) & 1 == 0 { 最小[軸] } else { 最大[軸] });
         位置::new(メートル::new(東西), メートル::new(上下), メートル::new(南北))

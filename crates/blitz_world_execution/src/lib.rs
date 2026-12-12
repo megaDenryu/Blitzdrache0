@@ -22,8 +22,6 @@ mod 世界実行def;
 #[cfg(feature = "test準備")]
 #[path = "共有のtest準備.rs"]
 pub mod 共有のtest準備;
-#[path = "出したコピーの表def.rs"]
-mod 出したコピーの表def;
 #[path = "再生の選択肢list.rs"]
 mod 再生の選択肢list;
 #[path = "再生の選択肢listの生成error.rs"]
@@ -36,6 +34,8 @@ mod 再生の選択肢の名前の生成error;
 mod 再生の選択肢の検索error;
 #[path = "再生の選択肢の項目def.rs"]
 mod 再生の選択肢の項目def;
+#[path = "出したコピーの表def.rs"]
+mod 出したコピーの表def;
 #[path = "刻み数ぶんの固定刻みを回す.rs"]
 mod 刻み数ぶんの固定刻みを回す;
 #[cfg(test)]

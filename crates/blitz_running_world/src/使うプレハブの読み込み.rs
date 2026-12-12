@@ -21,7 +21,9 @@ pub(crate) fn try_使うプレハブを読んで世界実行へ渡す(
     let mut 読んだプレハブlist = Vec::with_capacity(表記list.len());
     for 表記 in 表記list {
         let プレハブ = try_カタログからプレハブを読む(カタログ, &表記)?;
-        check実行用プレハブの材質(&プレハブ, 地表の層のタイル).map_err(|事由| 使うプレハブのreadError::材質を描画の形へ変換できない { 表記: 表記.clone(), 事由: Box::new(事由) })?;
+        check実行用プレハブの材質(&プレハブ, 地表の層のタイル).map_err(|事由| 使うプレハブのreadError::材質を描画の形へ変換できない {
+            表記: 表記.clone(), 事由: Box::new(事由)
+        })?;
         読んだプレハブlist.push(読んだ実行用のプレハブ::new(表記, Arc::new(プレハブ)));
     }
     世界実行.set使うプレハブ(読んだプレハブlist);

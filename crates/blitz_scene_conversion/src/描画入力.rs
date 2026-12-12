@@ -10,10 +10,10 @@ mod error;
 mod layout;
 #[path = "描画入力/tray.rs"]
 mod tray;
-#[path = "描画入力/出したコピー.rs"]
-mod 出したコピー;
 #[path = "描画入力/個体変換列.rs"]
 mod 個体変換列;
+#[path = "描画入力/出したコピー.rs"]
+mod 出したコピー;
 #[path = "描画入力/可視判定の材料.rs"]
 mod 可視判定の材料;
 #[cfg(test)]

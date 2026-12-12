@@ -7,8 +7,8 @@
 
 use std::time::Duration;
 
-use blitz_engine::{アセットの識別子の表記, カタログ};
 use blitz_engine::高さ場::高さ場のreadError;
+use blitz_engine::{アセットの識別子の表記, カタログ};
 use blitz_game::確定済みの操作入力;
 use blitz_math::{ラジアン, 大域ワールド位置, 秒};
 use blitz_person::人物の名簿と台本;

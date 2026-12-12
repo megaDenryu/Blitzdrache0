@@ -8,10 +8,6 @@ mod コピーの置き場所def;
 mod コピーの置き場所の生成error;
 #[path = "出したコピーの表def/プレハブのコピーの追加error.rs"]
 mod プレハブのコピーの追加error;
-#[path = "出したコピーの表def/出し入れの要求def.rs"]
-mod 出し入れの要求def;
-#[path = "出したコピーの表def/出し入れの要求list.rs"]
-mod 出し入れの要求list;
 #[path = "出したコピーの表def/出したコピーdef.rs"]
 mod 出したコピーdef;
 #[path = "出したコピーの表def/出したコピーのハンドルdef.rs"]
@@ -20,17 +16,21 @@ mod 出したコピーのハンドルdef;
 mod 出したコピーの削除error;
 #[path = "出したコピーの表def/出したコピーの枠list.rs"]
 mod 出したコピーの枠list;
+#[path = "出したコピーの表def/出し入れの要求def.rs"]
+mod 出し入れの要求def;
+#[path = "出したコピーの表def/出し入れの要求list.rs"]
+mod 出し入れの要求list;
 #[path = "出したコピーの表def/読んだ実行用のプレハブdef.rs"]
 mod 読んだ実行用のプレハブdef;
 
 pub use コピーの置き場所def::コピーの置き場所;
 pub use コピーの置き場所の生成error::コピーの置き場所の生成Error;
 pub use プレハブのコピーの追加error::プレハブのコピーの追加Error;
-pub use 出し入れの要求def::{コピーを出す要求, 出し入れの要求};
-pub use 出し入れの要求list::出し入れの要求List;
 pub use 出したコピーdef::出したコピー;
 pub use 出したコピーのハンドルdef::出したコピーのハンドル;
 pub use 出したコピーの削除error::出したコピーの削除Error;
+pub use 出し入れの要求def::{コピーを出す要求, 出し入れの要求};
+pub use 出し入れの要求list::出し入れの要求List;
 pub use 読んだ実行用のプレハブdef::読んだ実行用のプレハブ;
 
 use std::collections::BTreeMap;

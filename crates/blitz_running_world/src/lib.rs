@@ -32,10 +32,10 @@ mod 使うプレハブのread_error;
 mod 使うプレハブの読み込み;
 #[path = "先に確保する標本の本数def.rs"]
 mod 先に確保する標本の本数def;
-#[path = "出したコピーの束の表def.rs"]
-mod 出したコピーの束の表def;
 #[path = "再生の構成値def.rs"]
 mod 再生の構成値def;
+#[path = "出したコピーの束の表def.rs"]
+mod 出したコピーの束の表def;
 #[path = "刻みを進める描画の入力を確定する.rs"]
 mod 刻みを進める描画の入力を確定する;
 #[path = "動いている世界def.rs"]

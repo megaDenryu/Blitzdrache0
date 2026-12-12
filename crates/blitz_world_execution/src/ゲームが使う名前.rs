@@ -11,7 +11,9 @@ pub use crate::世界実行def::刻み境界で確定したプレイヤーdef::�
 pub use crate::世界実行def::刻み境界で確定した動く個体def::刻み境界で確定した動く個体;
 pub use crate::世界実行def::地面の高さ;
 pub use crate::世界実行def::観測の記録::移動の観測の要約;
-pub use crate::出したコピーの表def::{コピーの置き場所, コピーの置き場所の生成Error, プレハブのコピーの追加Error, 出したコピー, 出したコピーのハンドル, 出したコピーの削除Error, 出したコピーの表};
+pub use crate::出したコピーの表def::{
+    コピーの置き場所, コピーの置き場所の生成Error, プレハブのコピーの追加Error, 出したコピー, 出したコピーのハンドル, 出したコピーの削除Error, 出したコピーの表
+};
 pub use crate::声の再生の指示def::{声の再生の指示, 声を出した回};
 pub use crate::時間def::固定刻みの番号;
 pub use crate::見せる名前の生成error::見せる名前の生成Error;

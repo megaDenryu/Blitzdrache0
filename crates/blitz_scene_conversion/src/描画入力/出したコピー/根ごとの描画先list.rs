@@ -15,7 +15,7 @@ pub struct 根ごとの描画先List {
 impl 根ごとの描画先List {
     pub(super) fn new(根の数: usize) -> Self {
         Self {
-            根ごとの描画先: vec![Vec::new(); 根の数],
+            根ごとの描画先: vec![Vec::new(); 根の数]
         }
     }
 
