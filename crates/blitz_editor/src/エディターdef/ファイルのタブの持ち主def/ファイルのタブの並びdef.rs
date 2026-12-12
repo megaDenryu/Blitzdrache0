@@ -4,9 +4,8 @@
 use std::collections::HashMap;
 
 use blitz_chunk_editing_core::世界のファイル;
-use blitz_editor_core::{保存先, 保存先の今の様子, 外の書き換えKind, 型を消したファイル, 開いている編集ファイル, 開いている編集ファイルの識別子};
+use blitz_editor_core::{保存先, 保存先の今の様子, 外の書き換えKind, 型を消したファイル, 開いている編集ファイル, 開いている編集ファイルの識別子, 相対ファイルパス};
 use blitz_editor_view::{ファイルのタブの位置の表記, ファイルのタブの名前, ファイルのタブの表示};
-use blitz_file::相対ファイルパス;
 use blitz_model_editing_core::骨格のファイル;
 use blitz_prefab_editing_core::プレハブ;
 use blitz_timeline_editing_core::タイムラインのファイル;

@@ -5,7 +5,7 @@ use std::io;
 use std::path::Path;
 use std::process::Command;
 
-use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
+use blitz_editor_core::{絶対ディレクトリパス, 絶対ファイルパス};
 
 /// OS のエクスプローラーで、ファイルを選んだ形で見せる。起動できなければ理由を返す。
 pub(super) fn try_ファイルを表示する(ファイル: &絶対ファイルパス) -> io::Result<()> {
