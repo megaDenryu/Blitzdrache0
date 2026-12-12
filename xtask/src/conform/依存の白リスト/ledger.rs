@@ -258,10 +258,11 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "blitz_prefab_editing_core",
             "blitz_render",
             "blitz_scene_conversion",
+            "blitz_timeline",
             "sengen_egui",
             "thiserror",
         ],
-    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、プレハブの「映している形」を読み、プレハブのコマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る。glTF の取り込みのクレートを、木の一覧のパネルが取り込むときに呼ぶ(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`・`_doc/設計/glTFの画面からの取り込みの実装の設計.md`)
+    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、プレハブの「映している形」を読み、プレハブのコマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る。アニメーションのパネルが、アニメーションクリップの中の時刻と層4の時間軸の部品の時刻を直すために、時刻と時間差の型(blitz_timeline)も知る。glTF の取り込みのクレートを、木の一覧のパネルが取り込むときに呼ぶ(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`・`_doc/設計/glTFの画面からの取り込みの実装の設計.md`)
     ("blitz_shader_spirv", &[]),                                                                                            // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                     // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない

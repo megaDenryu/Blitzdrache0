@@ -49,7 +49,7 @@ pub use アニメーションクリップの識別子def::アニメーション�
 pub use アニメーションクリップの長さdef::アニメーションクリップの長さ;
 pub use アニメーションクリップの長さの生成error::アニメーションクリップの長さの生成Error;
 pub use キーフレームdef::キーフレーム;
-pub(crate) use キーフレームの時刻の範囲def::キーフレームの時刻の範囲;
+pub use キーフレームの時刻の範囲def::キーフレームの時刻の範囲;
 pub(crate) use キーフレームの書き換えerror::キーフレームの書き換えError;
 pub(crate) use キーフレームの移動error::キーフレームの移動Error;
 pub use キーフレームの補間kind::キーフレームの補間Kind;

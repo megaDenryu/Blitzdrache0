@@ -10,7 +10,7 @@
 //! モデルを対象にする編集モードの種類(`モデルの編集モード`。要素を選ぶ・モデルの骨格を編集する・姿勢を付ける・ウェイトを塗る・シェイプキーを編集する)も公開する。種類は、道具の名乗り・道具の識別子との相互変換・骨と試しの姿勢を見せるか・扱う形を手動編集の層までにするかを持ち、層6は、この名乗りで道具を登録する。パネルは、あるモデルの編集モードを今のファイルで続けられるかに答える(`モデル編集のパネル::モデルの編集モードを続けられるか`)。
 //!
 //! 注意: 層6は、`apply変更` が返した求める操作を、次の `apply変更` と `木を組む` より前に、1つずつファイルへ当てる。パネルは、選んだ層を、映している形のファイルの中の形の識別子と層の識別子の組で持ち、映す形が替わったら捨て、ファイルを読むたびに(`apply変更` と `with開いているファイルの管理に揃えた値`)映している形が違うか層が見つからなければ捨てる。取り消しを行うと次に発行する層の識別子も元に戻るため、識別子だけを持ち続けると、取り消しの後に足した別の層が意図せず選ばれる。この順序を破ると、選んだ層が別の層を指す。層6は、求める操作を全部当てた直後に `with開いているファイルの管理に揃えた値` を呼んで持ち替える。
-//! 注意: このクレートが依存してよいのは、blitz_design・blitz_display・blitz_editor_core・blitz_editor_draw_bundle・blitz_editor_view・blitz_engine・blitz_game_catalog・blitz_math・blitz_model_editing_core・blitz_prefab_editing_core・blitz_render・blitz_scene_conversion・sengen_egui・thiserror であり、`xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。egui は名指さない。
+//! 注意: このクレートが依存してよいのは、blitz_design・blitz_display・blitz_editor_core・blitz_editor_draw_bundle・blitz_editor_view・blitz_engine・blitz_game_catalog・blitz_math・blitz_model_editing_core・blitz_prefab_editing_core・blitz_render・blitz_scene_conversion・blitz_timeline・sengen_egui・thiserror であり、`xtask/src/conform/依存の白リスト/ledger.rs` の白リストが機械で強制する。egui は名指さない。
 //! 参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md` の判断C2とC3とC5。
 
 #![forbid(unsafe_code)]
@@ -20,6 +20,8 @@
 mod ファイル付きの仮に塗った画像def;
 #[path = "仮の区画を重ねた画像def.rs"]
 mod 仮の区画を重ねた画像def;
+#[path = "時間軸の時刻の直し.rs"]
+mod 時間軸の時刻の直し;
 #[path = "送った区画list.rs"]
 mod 送った区画list;
 pub use ファイル付きの仮に塗った画像def::ファイル付きの仮に塗った画像;
@@ -36,6 +38,8 @@ mod uvの層の欄の材料def;
 mod uvの投影の押下def;
 #[path = "どこにも無い骨を指す重みの数def.rs"]
 mod どこにも無い骨を指す重みの数def;
+#[path = "アニメーションクリップの格子def.rs"]
+mod アニメーションクリップの格子def;
 #[path = "インスタンスの止まった所の控えdef.rs"]
 mod インスタンスの止まった所の控えdef;
 #[path = "ゲームのコンポーネントの欄def.rs"]
@@ -387,6 +391,7 @@ mod 骨格のファイルの姿勢とアニメーションの状態def;
 
 pub use uvのパネルdef::UVのパネル;
 pub use uvのパネルの読み方def::UVのパネルの読み方;
+pub use アニメーションクリップの格子def::アニメーションクリップの格子;
 pub use ゲームの形のスキンの控えdef::ゲームの形のスキンの控え;
 pub use ゲームオブジェクトのインスペクターdef::{ゲームオブジェクトのインスペクター, ゲームオブジェクトのインスペクターの層6への求め};
 pub use ゲームオブジェクトのギズモの対象def::ゲームオブジェクトのギズモの対象;
