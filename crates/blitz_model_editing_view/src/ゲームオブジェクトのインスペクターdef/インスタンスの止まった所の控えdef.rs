@@ -10,7 +10,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{アセットの要約, 開いているファイルの管理};
+use blitz_editor_core::開いているファイルの管理;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブのインスタンス, プレハブの型, プレハブの型の材料, プレハブの型の計算};
 
 use crate::ゲームオブジェクトの形list::{
@@ -118,6 +118,6 @@ fn calc受け継ぐ型map(開いているファイルの管理: &開いている
         return 受け継ぐ型Map::new();
     }
     let 要約の表 = 開いているファイルの管理.calcアセットの要約の表();
-    let mut 型の計算 = プレハブの型の計算::new(|識別子| 要約の表.find要約(識別子).and_then(アセットの要約::as中身::<プレハブの型の材料>));
+    let mut 型の計算 = プレハブの型の計算::new(|識別子| 要約の表.find要約(識別子).and_then(プレハブの型の材料::from要約));
     インスタンスlist.into_iter().map(|(識別子, インスタンス)| (識別子, 型の計算.calcインスタンスが受け継ぐ型(インスタンス))).collect()
 }

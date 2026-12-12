@@ -2,6 +2,7 @@
 use crate::{公開パラメータの宣言, 公開パラメータの識別子};
 use std::collections::BTreeMap;
 
+// 公開パラメータの宣言の集まりとは、プレハブが持つ宣言を識別子で引ける表と、次に発行する識別子の組のことである。
 #[derive(Clone, Debug, Default, PartialEq)]
 pub(crate) struct 公開パラメータの宣言の集まり {
     宣言map: BTreeMap<公開パラメータの識別子, 公開パラメータの宣言>,
@@ -11,7 +12,7 @@ impl 公開パラメータの宣言の集まり {
     pub(crate) fn try_from保存した宣言(宣言list: Vec<公開パラメータの宣言>, 次の識別子: 公開パラメータの識別子) -> Result<Self, 公開パラメータの識別子> {
         let mut 宣言map = BTreeMap::new();
         for 宣言 in 宣言list {
-            let 識別子 = 宣言.識別子;
+            let 識別子 = *宣言.識別子();
             if 識別子 >= 次の識別子 || 宣言map.insert(識別子, 宣言).is_some() {
                 return Err(識別子);
             }
@@ -26,14 +27,20 @@ impl 公開パラメータの宣言の集まり {
         self.次の識別子
     }
 
-    // 確認済みの書き換えを当てる。逆向きの書き換えが戻すのは宣言だけである。
-    pub(crate) fn apply書き換え(&mut self, 識別子: 公開パラメータの識別子, 宣言: Option<公開パラメータの宣言>) -> Option<公開パラメータの宣言> {
+    // 確認済みの書き換えを当て、当てた後の集まりと、置き換えられた前の宣言を返す。逆向きの書き換えが戻すのは宣言だけである。
+    #[must_use]
+    pub(crate) fn apply書き換え(self, 識別子: 公開パラメータの識別子, 宣言: Option<公開パラメータの宣言>) -> (Self, Option<公開パラメータの宣言>) {
+        let Self { mut 宣言map, 次の識別子 } = self;
         match 宣言 {
             Some(宣言) => {
-                self.次の識別子 = self.次の識別子.max(公開パラメータの識別子::from番号(識別子.番号() + 1));
-                self.宣言map.insert(識別子, 宣言)
+                let 前 = 宣言map.insert(識別子, 宣言);
+                let 次の識別子 = 次の識別子.max(公開パラメータの識別子::from番号(識別子.番号() + 1));
+                (Self { 宣言map, 次の識別子 }, 前)
             }
-            None => self.宣言map.remove(&識別子),
+            None => {
+                let 前 = 宣言map.remove(&識別子);
+                (Self { 宣言map, 次の識別子 }, 前)
+            }
         }
     }
 }

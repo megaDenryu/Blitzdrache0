@@ -1,3 +1,4 @@
+use blitz_design::M不変Data;
 use std::any::Any;
 use std::fmt::Debug;
 use std::sync::Arc;
@@ -9,8 +10,8 @@ pub struct アセットの要約 {
 }
 
 impl アセットの要約 {
-    /// ファイルの種類が求めた、等値比較できる不変の値を共有できる形に包む。
-    pub fn new<中身: Any + Send + Sync + Debug + Eq>(中身: 中身) -> Self {
+    /// ファイルの種類が求めた、等値比較できる不変の値(`M不変Data`)を共有できる形に包む。
+    pub fn new<中身: Any + Send + Sync + Debug + Eq + M不変Data>(中身: 中身) -> Self {
         Self { 中身: Arc::new(中身) }
     }
 

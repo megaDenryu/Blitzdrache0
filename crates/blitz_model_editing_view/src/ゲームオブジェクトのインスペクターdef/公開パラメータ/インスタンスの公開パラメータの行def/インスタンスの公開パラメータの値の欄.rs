@@ -13,7 +13,7 @@ impl インスタンスの公開パラメータの行 {
     pub(super) fn 値の欄を組む(&self) -> Vec<ノード<ファイルを映すパネルの操作>> {
         let 宛先 = self.宛先;
         let ファイル = self.ファイル;
-        let 範囲 = &self.内側の宣言.許す範囲;
+        let 範囲 = self.内側の宣言.許す範囲();
         if let 公開パラメータの許す範囲::プレハブの参照(_) = 範囲 {
             return vec![
                 文字表示(self.今の値の表示.clone()).into(),

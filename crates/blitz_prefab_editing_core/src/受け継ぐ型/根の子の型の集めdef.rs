@@ -6,12 +6,14 @@ use blitz_game_catalog::ゲームの物の型の不変の識別子;
 
 use super::{プレハブの型, プレハブの型を決められない理由};
 
+// 根の子の型の集めとは、根の子の型の答えを1つずつ受け取って数えた、分かった型の数と、最初の決められない理由の組のことである。
 #[derive(Debug, Clone, PartialEq, Default)]
 pub(super) struct 根の子の型の集め {
     分かった型: 分かった型の数,
     最初の決められない理由: Option<プレハブの型を決められない理由>,
 }
 
+// 分かった型の数とは、型が分かった根の子が、無いか、ちょうど1つか、2つ以上かの別を数え上げた列挙のことである。
 #[derive(Debug, Clone, PartialEq, Default)]
 enum 分かった型の数 {
     #[default]

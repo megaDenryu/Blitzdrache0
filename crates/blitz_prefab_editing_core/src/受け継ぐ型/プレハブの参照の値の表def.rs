@@ -8,6 +8,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{アセットの識別子, 公開パラメータの値, 公開パラメータの値の表, 公開パラメータの識別子};
 
+// プレハブの参照の値の表とは、公開パラメータの識別子から、入ってくるプレハブの参照が指すアセットの識別子への、比べられて順序を持つ表のことである。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub(crate) struct プレハブの参照の値の表(BTreeMap<公開パラメータの識別子, アセットの識別子>);
 

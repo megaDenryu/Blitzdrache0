@@ -4,6 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::{コンポーネントの欄の番号, コンポーネントの欄の角度, コンポーネントの欄の長さ};
 use blitz_prefab_editing_core::公開パラメータの許す範囲;
 
+/// 公開パラメータの範囲の端とは、数の範囲の下限と上限のどちらかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super) enum 公開パラメータの範囲の端 {
     下限,

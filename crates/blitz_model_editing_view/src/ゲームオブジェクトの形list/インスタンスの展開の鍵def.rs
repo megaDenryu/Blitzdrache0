@@ -4,7 +4,7 @@
 //! 何も変えていないフレームは、今の開いているファイルの列と、控えた列を前から1つずつ比べるだけで済ませ、列を集め直さない。
 //! 参照: `_doc/設計/プレハブのインスタンスの実装の設計.md` の決め5の「作り直す時期」と契約4、衝突カード C3。
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::M共有される不変Data;
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子と更新番号};
 use blitz_prefab_editing_core::プレハブ;
 
@@ -17,8 +17,7 @@ pub(crate) struct インスタンスの展開の鍵 {
     開いているプレハブlist: Vec<開いている編集ファイルの識別子と更新番号>,
 }
 
-impl M不変Data for インスタンスの展開の鍵 {}
-impl MValueObject for インスタンスの展開の鍵 {}
+impl M共有される不変Data for インスタンスの展開の鍵 {}
 
 impl インスタンスの展開の鍵 {
     /// 映しているプレハブの置き方の鍵と、今開いている全部のプレハブから作る。

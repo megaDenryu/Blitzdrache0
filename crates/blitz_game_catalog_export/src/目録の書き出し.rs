@@ -18,7 +18,7 @@ pub(crate) fn try_write目録のファイル(引数list: impl IntoIterator<Item 
     if !プロジェクトフォルダー.在るか() {
         return Err(目録のwriteError::プロジェクトフォルダーが無い(プロジェクトフォルダー));
     }
-    let 目録 = blitz_game_rules::見本::with差し込み口の見本(blitz_game_rules::目録に載せる型list())
+    let 目録 = blitz_game_rules::目録に載せる型list()
         .try_into目録()
         .map_err(目録のwriteError::目録を作れない)?;
     let 目録のファイル = 目録のファイルのパス::ルートから組み立てる(プロジェクトフォルダー).目録のファイル().clone();
