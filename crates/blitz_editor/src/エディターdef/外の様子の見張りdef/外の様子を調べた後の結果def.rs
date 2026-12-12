@@ -18,14 +18,12 @@ impl MValueObject for 外の様子を調べた後の結果 {}
 
 impl 外の様子を調べた後の結果 {
     /// 知らせを後ろに足した結果。
-    #[must_use]
     pub(super) fn with知らせを足した結果(mut self, 知らせlist: impl IntoIterator<Item = お知らせ欄への命令>) -> Self {
         self.知らせlist.extend(知らせlist);
         self
     }
 
     /// この結果の後ろに、後の結果の知らせを連ね、世界のファイルを読み直したかを合わせた結果。
-    #[must_use]
     pub(super) fn 連結する(self, 後: Self) -> Self {
         Self {
             知らせlist: self.知らせlist.into_iter().chain(後.知らせlist).collect(),
@@ -34,7 +32,6 @@ impl 外の様子を調べた後の結果 {
     }
 
     /// 世界のファイルを読み直したことにした結果。
-    #[must_use]
     pub(super) fn with世界のファイルを読み直した(self) -> Self {
         Self { 世界のファイルを読み直したか: true, ..self }
     }
