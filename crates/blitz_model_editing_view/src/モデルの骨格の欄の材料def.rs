@@ -3,12 +3,9 @@
 //! 選んだ骨があれば、その骨の今の親と親にできる骨も持つ(`選んだ骨の親と候補`)。骨の操作の行の「親」の選択欄は、この材料だけを読んで組める。
 //! 今の編集モードは、モードのボタンのうち今のモードを強調するために使う。
 
-use std::collections::HashMap;
-
-use blitz_design::MEntity;
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::道具の識別子;
-use blitz_model_editing_core::{モデルの骨格, 骨の識別子};
+use blitz_model_editing_core::モデルの骨格;
 
 use crate::選んだ骨def::選んだ骨;
 use crate::選んだ骨の親と候補def::選んだ骨の親と候補;
@@ -34,17 +31,7 @@ impl モデルの骨格の欄の材料 {
         今の編集モード: 道具の識別子,
         骨格のファイルの行: 骨格のファイルの行の材料,
     ) -> Self {
-        let mut 骨ごとの深さ: HashMap<骨の識別子, usize> = HashMap::new();
-        let 行list = ファイルのモデルの骨格
-            .骨list()
-            .iter()
-            .map(|骨| {
-                // 骨の列は親が先に並ぶので、親の深さは先に求めてある。
-                let 深さ = 骨.親().and_then(|親| 骨ごとの深さ.get(&親)).map_or(0, |親の深さ| 親の深さ + 1);
-                骨ごとの深さ.insert(*骨.識別子(), 深さ);
-                骨の木の行::from骨と深さと選ばれているか(*骨.識別子(), 深さ, 選んだ骨.is_some_and(|選択| 選択.骨() == *骨.識別子()))
-            })
-            .collect();
+        let 行list = 骨の木の行::calc行list(ファイルのモデルの骨格, 選んだ骨);
         Self {
             ファイル,
             行list,
