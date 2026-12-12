@@ -4,6 +4,7 @@ use std::time::Instant;
 
 use blitz_editor_view::ファイルの選び方;
 use blitz_model_editing_view::ゲームオブジェクトのインスペクターの層6への求め;
+use blitz_prefab_editing_core::プレハブ;
 
 use super::super::ファイルを映すパネルの変更の適用結果;
 use super::層6が当てる求め;
@@ -22,9 +23,9 @@ impl 層6が当てる求め for ゲームオブジェクトのインスペクタ
                 ファイルを映すパネルの変更の適用結果::from知らせと宛先にするファイル(Vec::new(), Some(ファイル))
             }
             Self::宣言の無い値を外す { ファイル, コマンドlist } => {
-                let 結果 = match 管理.try_applyプレハブのコマンドの列(ファイル, コマンドlist) {
-                    Ok(自動保存の失敗) => コマンドの適用Result::適用した {
-                        知らせlist: お知らせ欄への命令::from自動保存の失敗(自動保存の失敗),
+                let 結果 = match 管理.try_applyファイルへのコマンドの列::<プレハブ>(ファイル, コマンドlist) {
+                    Ok(変更) => コマンドの適用Result::適用した {
+                        知らせlist: お知らせ欄への命令::from自動保存の失敗(変更.into変更の範囲と自動保存の失敗().1),
                     },
                     Err(理由) => コマンドの適用Result::適用できなかった {
                         知らせlist: vec![お知らせ欄への命令::失敗を知らせる(失敗を知らせる文::new("宣言の無い値を外すこと", 理由))],
