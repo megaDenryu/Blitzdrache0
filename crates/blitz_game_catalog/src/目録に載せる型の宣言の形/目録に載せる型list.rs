@@ -34,11 +34,13 @@ impl 目録に載せる型List {
 
     /// 宣言を全部記述へ変換して、目録にする。記述へ変換できない宣言が1つでもあれば、それらを全部集めてエラーを返す。記述がそろっても、不変の識別子が重なるか、欄が目録に無い相手を求めればエラーを返す。
     pub fn try_into目録(self) -> Result<目録, 目録に載せる型Listの変換Error> {
+        let mut ゲームの物のtraitの記述list = Vec::new();
         let mut ゲームの物の型の記述list = Vec::new();
         let mut ゲームのコンポーネントの記述list = Vec::new();
         let mut 記述にできなかった宣言list = Vec::new();
         for 型の名前の付いた宣言 { rustの型の名前, 宣言 } in self.宣言list {
             let 変換結果 = match 宣言 {
+                目録に載せる型の宣言::ゲームの物のtrait(宣言) => 宣言.try_intoゲームの物のtraitの記述().map(|記述| ゲームの物のtraitの記述list.push(記述)),
                 目録に載せる型の宣言::ゲームの物の型(宣言) => 宣言.try_intoゲームの物の型の記述().map(|記述| ゲームの物の型の記述list.push(記述)),
                 目録に載せる型の宣言::ゲームのコンポーネント(宣言) => 宣言.try_intoゲームのコンポーネントの記述().map(|記述| ゲームのコンポーネントの記述list.push(記述)),
             };
@@ -49,6 +51,6 @@ impl 目録に載せる型List {
         if !記述にできなかった宣言list.is_empty() {
             return Err(目録に載せる型Listの変換Error::宣言を記述にできない(記述にできなかった宣言list));
         }
-        目録::try_from記述list(ゲームの物の型の記述list, ゲームのコンポーネントの記述list).map_err(目録に載せる型Listの変換Error::目録を作れない)
+        目録::try_from記述list(ゲームの物の型の記述list, ゲームのコンポーネントの記述list, ゲームの物のtraitの記述list).map_err(目録に載せる型Listの変換Error::目録を作れない)
     }
 }

@@ -12,6 +12,10 @@ mod 型とコンポーネントの記述の生成error;
 mod 欄が求める相手の検査;
 #[path = "目録の形/欄の名前が重ならないことの検査.rs"]
 mod 欄の名前が重ならないことの検査;
+#[path = "目録の形/ゲームの物のtraitの記述def.rs"]
+mod ゲームの物のtraitの記述def;
+#[path = "目録の形/traitの検査.rs"]
+mod traitの検査;
 #[path = "目録の形/目録def.rs"]
 mod 目録def;
 #[path = "目録の形/目録の生成error.rs"]
@@ -22,5 +26,6 @@ pub(crate) use ゲームのコンポーネントの記述def::ゲームのコン
 pub use ゲームの物の型の記述def::ゲームの物の型の記述;
 pub(crate) use ゲームの物の型の記述def::ゲームの物の型の記述の素データ;
 pub use 型とコンポーネントの記述の生成error::型とコンポーネントの記述の生成Error;
+pub use ゲームの物のtraitの記述def::ゲームの物のtraitの記述;
 pub use 目録def::目録;
 pub use 目録の生成error::目録の生成Error;
