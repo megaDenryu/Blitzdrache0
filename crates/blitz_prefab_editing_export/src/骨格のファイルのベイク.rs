@@ -50,19 +50,12 @@ fn try_番号付きクリップを作る(
     let 書き出し = 書き出したアニメーションクリップ::fromアニメーションクリップ(クリップ);
     let 範囲 = クリップの時刻の範囲::try_from長さとループするか(to実行用の時刻(書き出し.長さ().時間差()), 書き出し.ループするか())
         .map_err(|理由| 骨格のファイルのベイクError::クリップの時刻の範囲を作れない { クリップの番号, 理由 })?;
-    let mut 回転のキーlist: Vec<Option<Vec<実行用のキー<クォータニオン<ローカル, ローカル>>>>> = 関節list.iter().map(|_| None).collect();
+    let mut キーの組list: Vec<ジョイントのキーの組> = 関節list.iter().map(|_| ジョイントのキーの組::empty()).collect();
     for (指す先, チャンネル) in 書き出し.iterチャンネル() {
         let 添字 = find指す骨の関節の添字(関節の添字map, 指す先);
         let バインド時のローカルの回転 = 関節list[添字].ジョイント().バインド時姿勢().回転();
-        回転のキーlist[添字] = Some(チャンネル.キーlist().iter().map(|キー| to実行用のキー(キー, バインド時のローカルの回転)).collect());
+        キーの組list[添字] = ジョイントのキーの組::empty().with回転(チャンネル.キーlist().iter().map(|キー| to実行用のキー(キー, バインド時のローカルの回転)).collect());
     }
-    let キーの組list = 回転のキーlist
-        .into_iter()
-        .map(|キーlist| match キーlist {
-            Some(キーlist) => ジョイントのキーの組::empty().with回転(キーlist),
-            None => ジョイントのキーの組::empty(),
-        })
-        .collect();
     let 実行用のクリップ = blitz_engine::アニメーションクリップ::try_fromジョイントごとのキー(クリップ.名前().文字列().to_owned(), 範囲, キーの組list)
         .map_err(|理由| 骨格のファイルのベイクError::クリップを作れない { クリップの番号, 理由 })?;
     Ok(番号付きクリップ::new(クリップの番号, 実行用のクリップ))
