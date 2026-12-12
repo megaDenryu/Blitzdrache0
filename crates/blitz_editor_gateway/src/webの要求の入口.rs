@@ -43,6 +43,14 @@ pub(crate) async fn 編集ファイルを取得する(State(状態): State<ゲ�
     状態.try_届けて返事を待つ(Webの要求::編集ファイルを取得する(識別子)).await.map(Json)
 }
 
+/// POST `/api/編集ファイル/{識別子}/表示`。本文は道具ごとの表示の指定である。
+pub(crate) async fn 指定した表示を取得する(State(状態): State<ゲートウェイの状態>, Path(識別子の表記): Path<String>, 本文: Bytes) -> 入口の応答 {
+    let 番号 = 識別子の表記.parse::<u64>().map_err(|_| 入口の処理Error::識別子を読めない(識別子の表記))?;
+    let 識別子 = 開いている編集ファイルの識別子の番号::from番号(番号);
+    let 指定 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;
+    状態.try_届けて返事を待つ(Webの要求::指定した表示を取得する(識別子, 指定)).await.map(Json)
+}
+
 /// POST `/api/コマンド`。本文は基準とコマンドの素データの列である。
 pub(crate) async fn コマンドを送信する(State(状態): State<ゲートウェイの状態>, 本文: Bytes) -> 入口の応答 {
     let 要求 = serde_json::from_slice(&本文).map_err(入口の処理Error::本文を読めない)?;

@@ -60,12 +60,15 @@ impl<'集まり> 借りた編集ファイル<'集まり> {
         編集ファイルの一覧の項目::new(self.識別子(), self.道具の種類の名前().clone(), self.保存先の表記(), self.版(), self.保存済みか())
     }
 
-    pub(crate) fn try_取得の返事を作る(&self, 起動の印: &起動の印) -> Result<編集ファイルの取得の返事, 要求の処理Error> {
+    pub(crate) fn try_取得の返事を作る(&self, 起動の印: &起動の印, 指定: Option<serde_json::Value>) -> Result<編集ファイルの取得の返事, 要求の処理Error> {
         Ok(編集ファイルの取得の返事::new(
             self.基準と保存の状態(起動の印),
             self.道具の種類の名前().clone(),
             self.保存先の表記(),
-            self.道具.try_表示用の素データを作る(self.開いているファイル)?,
+            match 指定 {
+                Some(指定) => self.道具.try_指定した表示を作る(self.開いているファイル, 指定)?,
+                None => self.道具.try_表示用の素データを作る(self.開いているファイル)?,
+            },
         ))
     }
 }
