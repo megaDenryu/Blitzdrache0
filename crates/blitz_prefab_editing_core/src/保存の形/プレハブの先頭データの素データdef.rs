@@ -70,6 +70,10 @@ impl プレハブの先頭データの素データ {
         Ok(serde_json::from_slice(バイト列)?)
     }
 
+    pub(crate) fn try_to参照先set(&self) -> Result<std::collections::BTreeSet<アセットの識別子>, アセットの識別子の生成Error> {
+        self.ノードlist.iter().filter_map(ノード素データ::インスタンスの参照先の表記).map(アセットの識別子::try_from表記).collect()
+    }
+
     // 先頭データに書いてあるアセットの識別子。32桁の16進の表記でなければ断る。
     pub(crate) fn try_toアセットの識別子(&self) -> Result<アセットの識別子, アセットの識別子の生成Error> {
         アセットの識別子::try_from表記(&self.アセットの識別子)

@@ -1,0 +1,13 @@
+[package]
+name = "blitz_model_runtime_mesh"
+edition.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blitz_design = { path = "../blitz_design" }
+blitz_engine = { path = "../blitz_engine" }
+blitz_math = { path = "../blitz_math" }
+blitz_model_editing_core = { path = "../blitz_model_editing_core" }

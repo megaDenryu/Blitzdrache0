@@ -40,6 +40,8 @@ pub mod テクスチャの格納;
 mod テクスチャデータdef;
 #[path = "asset/マテリアルデータdef.rs"]
 mod マテリアルデータdef;
+#[path = "asset/メッシュの形の確認.rs"]
+mod メッシュの形の確認;
 #[path = "asset/メッシュデータdef.rs"]
 mod メッシュデータdef;
 #[path = "asset/メッシュプリミティブdef.rs"]
@@ -68,6 +70,8 @@ mod 実行時シーンのファイルdef;
 pub(crate) mod 実行時形式;
 #[path = "asset/実行時形式のファイルdef.rs"]
 mod 実行時形式のファイルdef;
+#[path = "asset/実行用プレハブdef.rs"]
+mod 実行用プレハブdef;
 #[path = "asset/掌の向きdef.rs"]
 mod 掌の向きdef;
 #[path = "asset/描画対象の識別子.rs"]
@@ -131,7 +135,9 @@ pub use 実行時形式::{
     アニメーションの読み書きError, カタログ内容の読み書きError, シーン内容の読み書きError, スキンの読み書きError, バイト列の読み書きError, メッシュの読み書きError, 共通ヘッダーの読み書きError, 実行時アセット, 実行時アセットKind,
     描画対象の読み書きError, 材質の読み書きError, 材質割当の確認Error, 音の波形の実行時形式の読み書きError, 高さ場の実行時形式の読み書きError,
 };
+pub use 実行時形式::{try_プレハブを実行時形式へ格納する, try_実行時形式からプレハブを読む, プレハブの実行時形式の読み書きError};
 pub use 実行時形式のファイルdef::*;
+pub use 実行用プレハブdef::{アセットの識別子の表記, プレハブで描く物, プレハブの生成Error, 元のゲームオブジェクトの番号, 動く部分木の根, 実行用プレハブ, 材質の添字, 根の添字};
 pub use 掌の向きdef::従法線の向きKind;
 pub use 描画対象の識別子::描画対象ID;
 pub use 描画対象データdef::描画対象データ;

@@ -6,9 +6,9 @@ use std::num::NonZeroUsize;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{位相つきのメッシュ, 面の角のUV};
+use blitz_model_runtime_mesh::材質スロットの割り振り;
 
 use super::描画束の材質list::描画束の材質List;
-use super::材質スロットの割り振りdef::材質スロットの割り振り;
 
 /// UVが未設定の画像付きの面の数とは、基本色の画像を持つ材質を割り当てた面のうち、UV を置いていない角(UV の属性が無いメッシュでは全部の角)を持つ面の数(1以上)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

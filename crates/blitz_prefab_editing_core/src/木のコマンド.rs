@@ -30,4 +30,4 @@ pub use 木のコマンドの値def::{コンポーネントの指定, 兄弟の�
 pub use 木のコマンドの確認error::木のコマンドの確認Error;
 pub(crate) use 木の書き換えdef::木の書き換え;
 pub(crate) use 木の書き換えdef::木の書き換えの組み立て;
-pub(crate) use 木の編集先def::木の編集先;
+pub(crate) use 木の編集先def::{持ち込む部分木と木の編集先, 木の編集先};

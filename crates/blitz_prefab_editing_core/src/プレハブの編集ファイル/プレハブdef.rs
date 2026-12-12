@@ -37,6 +37,11 @@ impl PartialEq for プレハブ {
 }
 
 impl プレハブ {
+    /// 木に配置したインスタンスが参照するプレハブの識別子。
+    pub fn 参照先のアセットの識別子set(&self) -> std::collections::BTreeSet<アセットの識別子> {
+        self.木().iterノード().filter_map(|(_, ノード)| ノード.ゲームオブジェクト().インスタンスの参照先()).collect()
+    }
+
     /// プレハブに付ける拡張子。保存先の選択の画面の絞り込みと、保存先へ拡張子を補うときに使う。
     pub const 保存先の拡張子: ファイルの拡張子 = ファイルの拡張子::new("blitzprefab");
 

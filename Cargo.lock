@@ -1003,11 +1003,22 @@ dependencies = [
  "blitz_gltf_import",
  "blitz_math",
  "blitz_model_editing_core",
+ "blitz_model_runtime_mesh",
  "blitz_prefab_editing_core",
  "blitz_render",
  "blitz_scene_conversion",
  "sengen_egui",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_model_runtime_mesh"
+version = "0.1.0"
+dependencies = [
+ "blitz_design",
+ "blitz_engine",
+ "blitz_math",
+ "blitz_model_editing_core",
 ]
 
 [[package]]
@@ -1066,6 +1077,20 @@ dependencies = [
  "blitz_model_editing_core",
  "serde",
  "serde_json",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "blitz_prefab_editing_export"
+version = "0.1.0"
+dependencies = [
+ "blitz_asset_compiler",
+ "blitz_design",
+ "blitz_engine",
+ "blitz_math",
+ "blitz_model_editing_core",
+ "blitz_model_runtime_mesh",
+ "blitz_prefab_editing_core",
  "thiserror 2.0.19",
 ]
 

@@ -11,7 +11,7 @@ use crate::asset::テクスチャの格納::格納済みテクスチャ;
 use crate::asset::実行時形式::{シーン内容の読み書きError, バイト列の読み書きError};
 
 /// テクスチャ1件を書く工程の署名。版ごとの組み立てが、自分の版の並びを書く工程をこの形で受け取る。
-pub(in crate::asset::実行時形式::scene) type テクスチャを書く工程 = fn(&mut 書込先, Option<&格納済みテクスチャ>) -> Result<(), シーン内容の読み書きError>;
+pub(in crate::asset::実行時形式) type テクスチャを書く工程 = fn(&mut 書込先, Option<&格納済みテクスチャ>) -> Result<(), シーン内容の読み書きError>;
 
 /// 版4までの並びで書き出す経路は検査だけが持つ。実行時形式の書き出しは常に最新版で行うためである。
 #[cfg(test)]
