@@ -3,16 +3,17 @@
 
 use blitz_render::描画束ID;
 
-use super::{bundle_sync::try_束idを作る, ストリーミング配線};
+use super::ストリーミング配線;
 use crate::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
 use crate::動いている世界Error;
+use crate::描画束の番号の割り当て::try_チャンクの束idを作る;
 
 impl ストリーミング配線 {
     /// 旧世界がレンダラーへ渡した描画束のID一覧。調停も台帳も書き換えない。
     pub(crate) fn try_旧世界の描画束idlistを集める(&self) -> Result<Vec<描画束ID>, 動いている世界Error> {
         let mut 座標一覧 = Vec::new();
         self.調停.gpu資源を持つ座標を集める(&mut 座標一覧);
-        座標一覧.into_iter().map(try_束idを作る).collect()
+        座標一覧.into_iter().map(try_チャンクの束idを作る).collect()
     }
 
     /// 前提: 新しい目録は`try_チャンク目録の一辺を検査する`を通っており、描画束IDの一覧は`try_旧世界の描画束idlistを集める`が同じ調停の状態から作った。

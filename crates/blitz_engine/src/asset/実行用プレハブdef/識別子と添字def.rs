@@ -1,20 +1,25 @@
 //! 編集側のアセット識別子を解釈せず保持し、プレハブの列の添字と元のゲームオブジェクトの番号を区別する。
 
 use super::プレハブの生成Error;
+use crate::asset::id::アセットID;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct アセットの識別子の表記(String);
+/// 表記で探す表の鍵にするため、等しさに加えて順とハッシュを持つ。順は文字列の辞書の順であり、意味を持たない。
+/// 空でない表記はアセットIDの不変条件と同じなので、中身をアセットIDで持ち、カタログを探す鍵へ失敗せずに変えられるようにする。
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct アセットの識別子の表記(アセットID);
 
 impl アセットの識別子の表記 {
     pub fn try_new(表記: String) -> Result<Self, プレハブの生成Error> {
-        if 表記.is_empty() {
-            return Err(プレハブの生成Error::空のアセットの識別子の表記);
-        }
-        Ok(Self(表記))
+        アセットID::try_new(&表記).map(Self).map_err(|_| プレハブの生成Error::空のアセットの識別子の表記)
     }
 
     pub fn as_str(&self) -> &str {
-        &self.0
+        self.0.文字列を返す()
+    }
+
+    /// 同じ文字列のアセットID。実行用のプレハブをカタログから探す鍵である。
+    pub fn toアセットid(&self) -> アセットID {
+        self.0.clone()
     }
 }
 

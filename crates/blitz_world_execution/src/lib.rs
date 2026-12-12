@@ -34,6 +34,8 @@ mod 再生の選択肢の名前の生成error;
 mod 再生の選択肢の検索error;
 #[path = "再生の選択肢の項目def.rs"]
 mod 再生の選択肢の項目def;
+#[path = "出したコピーの表def.rs"]
+mod 出したコピーの表def;
 #[path = "刻み数ぶんの固定刻みを回す.rs"]
 mod 刻み数ぶんの固定刻みを回す;
 #[cfg(test)]

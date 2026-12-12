@@ -6,8 +6,8 @@ use blitz_engine::{ストリーミング調停, チャンク一辺, チャンク
 use blitz_math::{大域メートル, 大域ワールド位置};
 use blitz_render::{地形詳細段, 地形詳細段選択};
 
-use super::bundle_sync::try_束idを作る;
 use crate::動いている世界Error;
+use crate::描画束の番号の割り当て::try_チャンクの束idを作る;
 
 /// 詳細段を1つ粗くする距離の刻み。検収用の100メートル世界では2チャンクぶんであり、先読み半径1の常駐集合の中で詳細段が1つ変わる。
 const 基準距離メートル: f64 = 200.0;
@@ -45,7 +45,7 @@ impl 地形LOD配線 {
         self.束別選択.clear();
         for (座標, 詳細段) in &self.詳細段受け皿 {
             let 適用段 = super::地形詳細段の上書き::apply検査段(*座標, *詳細段, self.継ぎ目検査);
-            self.束別選択.push(地形詳細段選択::new(try_束idを作る(*座標)?, 適用段));
+            self.束別選択.push(地形詳細段選択::new(try_チャンクの束idを作る(*座標)?, 適用段));
         }
         Ok(())
     }

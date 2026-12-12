@@ -1,5 +1,6 @@
 //! キツネの場所巡りへのトレイト実装を、型の固有のメソッドから分ける。操作・進行段階・移動の順は局所変数の受け渡しで表す。
 
+use blitz_engine::アセットの識別子の表記;
 use blitz_engine::高さ場::高さ場の読み取り器;
 use blitz_game::プレイヤーの位置と向き;
 use blitz_person::{人物の名簿と台本, 置いた人物の名簿};
@@ -8,6 +9,7 @@ use super::キツネの場所巡り;
 use super::目的地の地表への置き直し;
 use super::移動と到達判定の有無kind::移動と到達判定の有無Kind;
 use crate::キツネのプレイヤー::キツネのプレイヤーを刻み境界で確定する;
+use blitz_world_execution::ゲームが使う名前::出したコピーの表;
 use blitz_world_execution::ゲームが使う名前::刻み境界で確定したプレイヤー;
 use blitz_world_execution::ゲームが使う名前::刻み境界で確定した動く個体;
 use blitz_world_execution::ゲームが使う名前::固定刻みの番号;
@@ -20,7 +22,7 @@ impl ゲームの規則 for キツネの場所巡り {
     type 周期 = 周期を持たないKind;
     type 物理の後へ渡す値 = 移動と到達判定の有無Kind;
 
-    fn step周期(&mut self, 周期: 周期を持たないKind, _刻み: &ゲームへの刻み入力<'_>) {
+    fn step周期(&mut self, 周期: 周期を持たないKind, _刻み: &ゲームへの刻み入力<'_>, _出したコピー: &mut 出したコピーの表) {
         match 周期 {}
     }
 
@@ -40,6 +42,10 @@ impl ゲームの規則 for キツネの場所巡り {
             移動と到達判定の有無Kind::移動と到達判定なし => {}
         }
         刻み結果::from終了が決まったか(self.状態.終了が決まったか())
+    }
+
+    fn to使うプレハブlist(&self) -> Vec<アセットの識別子の表記> {
+        Vec::new()
     }
 
     fn 刻み境界で確定したプレイヤー(&self) -> Option<刻み境界で確定したプレイヤー> {
