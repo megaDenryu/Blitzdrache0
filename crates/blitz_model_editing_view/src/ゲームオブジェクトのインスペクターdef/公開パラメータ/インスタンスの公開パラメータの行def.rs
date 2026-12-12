@@ -6,10 +6,10 @@ mod インスタンスの公開パラメータの今の値;
 mod インスタンスの公開パラメータの値の欄;
 
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_editor_view::{ファイルを映すパネルの操作, 失敗の文字};
+use blitz_editor_view::ファイルを映すパネルの操作;
 use blitz_game_catalog::選択肢の名前;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブのインスタンス, 公開パラメータの値, 公開パラメータの宣言, 公開パラメータの対象};
-use sengen_egui::{ノード, ボタン, 文字表示, 縦積み};
+use sengen_egui::{スタイル, ノード, ボタン, 文字表示, 縦積み};
 
 use super::インスタンスの公開パラメータの宛先def::インスタンスの公開パラメータの宛先;
 use super::公開パラメータの値の操作def::公開パラメータの値の操作;
@@ -56,13 +56,13 @@ impl インスタンスの公開パラメータの行 {
             .collect()
     }
 
-    pub(in super::super) fn 木を組む(self) -> ノード<ファイルを映すパネルの操作> {
+    pub(in super::super) fn 木を組む(self, 失敗の文字: スタイル) -> ノード<ファイルを映すパネルの操作> {
         let 既定の表示 = self.インスタンスが値を持つか.then(|| ボタン("既定に戻す", 公開パラメータの値の操作::既定に戻す(self.宛先).intoパネルの操作(self.ファイル)).into());
         let 名前 = self.内側の宣言.名前().文字列();
         let 名前 = if self.インスタンスが値を持つか { 名前.to_owned() } else { format!("{名前} (既定)") };
         let 値の欄list = self.値の欄を組む();
         let 問題 = self.問題.map(|文| 文字表示(文).装飾(失敗の文字).into());
-        let 行list = std::iter::once(文字表示(名前).into()).chain(値の欄list).chain(既定の表示).chain(問題).chain(std::iter::once(self.外側の宣言欄.木を組む())).collect();
+        let 行list = std::iter::once(文字表示(名前).into()).chain(値の欄list).chain(既定の表示).chain(問題).chain(std::iter::once(self.外側の宣言欄.木を組む(失敗の文字))).collect();
         縦積み(行list).into()
     }
 }
