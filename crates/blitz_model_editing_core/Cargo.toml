@@ -17,7 +17,3 @@ image = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
-
-# 書き捨ての example `実行用のクリップの一致足場` を組むためだけの一時の依存。照合したら example と一緒に消す。
-[dev-dependencies]
-blitz_engine = { path = "../blitz_engine" }

@@ -217,7 +217,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
         "blitz_progress_editing_core",
         &["blitz_design", "blitz_editor_core", "blitz_file", "blitz_form_version_json", "blitz_progress", "serde", "serde_json", "thiserror"],
     ), // 進行の定義の道具のコア(層5)。エンジンもゲームも人物も知らない。保存の形は serde_json の JSON である
-    ("blitz_model_editing_core", &["blitz_design", "blitz_editor_core", "blitz_engine", "blitz_math", "blitz_timeline", "image", "serde", "serde_json", "thiserror"]), // モデル編集の道具のコア(層5)。blitz_engine は、書き捨ての example(実行用のクリップの一致足場)を組むためだけの一時の許可であり、照合したら example と一緒に消す。画面もゲームも知らない。blitz_timeline は、アニメーションクリップの中の時刻の整数の単位(フリック)をタイムラインと共有するために使う。保存の形は層3の容れ物の形式であり、頭と形の塊は serde_json の JSON である。image は画像の PNG と JPEG の復号と符号化(保存の形の区画の塊を含む)に使う(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`、`_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)
+    ("blitz_model_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "blitz_timeline", "image", "serde", "serde_json", "thiserror"]), // モデル編集の道具のコア(層5)。画面もゲームも知らない。blitz_timeline は、アニメーションクリップの中の時刻の整数の単位(フリック)をタイムラインと共有するために使う。保存の形は層3の容れ物の形式であり、頭と形の塊は serde_json の JSON である。image は画像の PNG と JPEG の復号と符号化(保存の形の区画の塊を含む)に使う(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`、`_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)
     (
         "blitz_prefab_editing_core",
         &["blitz_design", "blitz_editor_core", "blitz_game_catalog", "blitz_math", "blitz_model_editing_core", "serde", "serde_json", "thiserror"],
