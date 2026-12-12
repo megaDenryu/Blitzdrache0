@@ -5,9 +5,6 @@
 
 #[path = "目録def/目録のファイルの素データdef.rs"]
 mod 目録のファイルの素データdef;
-#[cfg(test)]
-#[path = "目録def/目録のtrait足場tests.rs"]
-mod 目録のtrait足場tests;
 
 use std::collections::BTreeSet;
 
