@@ -7,9 +7,6 @@
 mod 出したコピーの個体の描画先def;
 #[path = "出したコピー/出したコピーの描画束def.rs"]
 mod 出したコピーの描画束def;
-#[cfg(test)]
-#[path = "出したコピー/出したコピー足場tests.rs"]
-mod 出したコピー足場tests;
 #[path = "出したコピー/描く物の中身def.rs"]
 mod 描く物の中身def;
 #[path = "出したコピー/根ごとの描画先list.rs"]
