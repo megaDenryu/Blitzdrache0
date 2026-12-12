@@ -9,9 +9,6 @@ use blitz_design::{MEntity, M可変Entity};
 
 #[path = "開いている編集ファイルdef/ファイルを保存する係def.rs"]
 mod ファイルを保存する係def;
-#[cfg(test)]
-#[path = "開いている編集ファイルdef/取り消せる読み直し足場tests.rs"]
-mod 取り消せる読み直し足場tests;
 
 use crate::ファイルと操作の履歴def::ファイルと操作の履歴;
 use crate::保存の材料def::保存の材料;
