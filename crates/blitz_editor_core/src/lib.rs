@@ -330,8 +330,6 @@ mod 自動保存の組み方def;
 mod 記録する操作def;
 #[path = "読み書きする保存の形のバージョンdef.rs"]
 mod 読み書きする保存の形のバージョンdef;
-#[path = "読み直しで失う編集kind.rs"]
-mod 読み直しで失う編集kind;
 #[path = "読めずに飛ばした項目の内訳def.rs"]
 mod 読めずに飛ばした項目の内訳def;
 #[path = "読めなかった理由kind.rs"]
@@ -483,7 +481,6 @@ pub use 自動保存の復旧def::自動保存の復旧;
 pub use 自動保存の有無def::自動保存の有無;
 pub use 自動保存の組み方def::自動保存の組み方;
 pub use 読み書きする保存の形のバージョンdef::読み書きする保存の形のバージョン;
-pub use 読み直しで失う編集kind::読み直しで失う編集Kind;
 pub use 読めなかった理由kind::読めなかった理由Kind;
 pub use 読めなかった理由の判定def::読めなかった理由の判定;
 pub use 識別子の付いた塊def::識別子の付いた塊;
