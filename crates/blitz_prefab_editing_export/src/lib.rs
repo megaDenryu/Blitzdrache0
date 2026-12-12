@@ -6,8 +6,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "スキンの形の重みの写しdef.rs"]
-mod スキンの形の重みの写しdef;
+#[path = "スキンの形の重みの表def.rs"]
+mod スキンの形の重みの表def;
 #[path = "どこにも無い骨を指す重みの数def.rs"]
 mod どこにも無い骨を指す重みの数def;
 #[path = "まとめるメッシュdef.rs"]
