@@ -12,14 +12,7 @@ use crate::{アセットの識別子, ゲームオブジェクトの名前, ロ�
 #[derive(Debug, Clone, PartialEq)]
 pub enum ゲームオブジェクト {
     /// 別のプレハブを配置する木の葉。
-    プレハブのインスタンス {
-        /// 木の一覧で用いる名前。
-        名前: ゲームオブジェクトの名前,
-        /// 親の空間での置き方。
-        ローカル変換: ローカル変換,
-        /// 配置するプレハブ。
-        参照先: アセットの識別子,
-    },
+    プレハブのインスタンス(super::プレハブのインスタンス),
     /// 整理用ゲームオブジェクト。
     整理用(整理用ゲームオブジェクト),
     /// Transform付きゲームオブジェクト。
@@ -33,7 +26,7 @@ impl ゲームオブジェクト {
     /// 名前。
     pub fn 名前(&self) -> &ゲームオブジェクトの名前 {
         match self {
-            Self::プレハブのインスタンス { 名前, .. } => 名前,
+            Self::プレハブのインスタンス(物) => 物.名前(),
             Self::整理用(整理用) => 整理用.名前(),
             Self::Transform付き(transform付き) => transform付き.名前(),
         }
@@ -42,7 +35,7 @@ impl ゲームオブジェクト {
     /// Transform付きゲームオブジェクトなら、その中身。整理用とインスタンスにはコンポーネントがない。
     pub fn find_transform付き(&self) -> Option<&Transform付きゲームオブジェクト> {
         match self {
-            Self::整理用(_) | Self::プレハブのインスタンス { .. } => None,
+            Self::整理用(_) | Self::プレハブのインスタンス(_) => None,
             Self::Transform付き(transform付き) => Some(transform付き),
         }
     }
@@ -52,7 +45,7 @@ impl ゲームオブジェクト {
         match self {
             Self::整理用(_) => None,
             Self::Transform付き(物) => Some(物.ローカル変換()),
-            Self::プレハブのインスタンス { ローカル変換, .. } => Some(*ローカル変換),
+            Self::プレハブのインスタンス(物) => Some(物.ローカル変換()),
         }
     }
 
@@ -60,7 +53,15 @@ impl ゲームオブジェクト {
     pub fn 子を持てるか(&self) -> bool {
         match self {
             Self::整理用(_) | Self::Transform付き(_) => true,
-            Self::プレハブのインスタンス { .. } => false,
+            Self::プレハブのインスタンス(_) => false,
+        }
+    }
+
+    /// 配置したインスタンスの中身。
+    pub fn findインスタンス(&self) -> Option<&super::プレハブのインスタンス> {
+        match self {
+            Self::プレハブのインスタンス(物) => Some(物),
+            Self::整理用(_) | Self::Transform付き(_) => None,
         }
     }
 
@@ -68,7 +69,7 @@ impl ゲームオブジェクト {
     pub fn インスタンスの参照先(&self) -> Option<アセットの識別子> {
         match self {
             Self::整理用(_) | Self::Transform付き(_) => None,
-            Self::プレハブのインスタンス { 参照先, .. } => Some(*参照先),
+            Self::プレハブのインスタンス(物) => Some(物.参照先()),
         }
     }
 
@@ -76,11 +77,7 @@ impl ゲームオブジェクト {
         match self {
             Self::整理用(_) => None,
             Self::Transform付き(物) => Some(Self::Transform付き(物.withローカル変換(ローカル変換))),
-            Self::プレハブのインスタンス { 名前, 参照先, .. } => Some(Self::プレハブのインスタンス {
-                名前: 名前.clone(),
-                ローカル変換,
-                参照先: *参照先,
-            }),
+            Self::プレハブのインスタンス(物) => Some(Self::プレハブのインスタンス(物.withローカル変換(ローカル変換))),
         }
     }
 
@@ -98,11 +95,7 @@ impl ゲームオブジェクト {
     #[must_use]
     pub fn with名前(&self, 名前: ゲームオブジェクトの名前) -> Self {
         match self {
-            Self::プレハブのインスタンス { ローカル変換, 参照先, .. } => Self::プレハブのインスタンス {
-                名前,
-                ローカル変換: *ローカル変換,
-                参照先: *参照先,
-            },
+            Self::プレハブのインスタンス(物) => Self::プレハブのインスタンス(物.with名前(名前)),
             Self::整理用(_) => Self::整理用(整理用ゲームオブジェクト::from名前(名前)),
             Self::Transform付き(transform付き) => Self::Transform付き(transform付き.with名前(名前)),
         }

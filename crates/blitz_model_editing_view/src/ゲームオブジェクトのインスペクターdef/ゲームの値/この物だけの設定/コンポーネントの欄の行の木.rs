@@ -7,6 +7,7 @@
 use blitz_editor_view::{ファイルを映すパネルの操作, 失敗の文字, 小さく淡い文字};
 use sengen_egui::{ノード, ボタン, 折り返す横並び, 文字表示, 縦積み};
 
+use super::super::super::公開パラメータ::公開パラメータの宣言欄;
 use super::super::ゲームの値の宛先def::ゲームの値の宛先;
 use super::コンポーネントの欄の行の材料def::{コンポーネントの欄の行の材料, 欄の行の中身};
 use crate::ゲームのコンポーネントの欄の入力def::ゲームのコンポーネントの欄の入力;
@@ -17,6 +18,7 @@ impl コンポーネントの欄の行の材料 {
         let コンポーネントの欄の行の材料 {
             見出し,
             中身,
+            公開パラメータの宣言欄,
             注意の文list,
             警告の文list,
             ボタンlist,
@@ -31,6 +33,6 @@ impl コンポーネントの欄の行の材料 {
             let ボタンのノードlist: Vec<ノード<ファイルを映すパネルの操作>> = ボタンlist.into_iter().map(|(文字, 操作)| ボタン(文字, 宛先.toパネルの操作(操作)).into()).collect();
             折り返す横並び(ボタンのノードlist).into()
         });
-        縦積み(本体list.into_iter().chain(注意).chain(警告).chain(ボタン行).collect()).into()
+        縦積み(本体list.into_iter().chain(注意).chain(警告).chain(ボタン行).chain(公開パラメータの宣言欄.map(公開パラメータの宣言欄::木を組む)).collect()).into()
     }
 }
