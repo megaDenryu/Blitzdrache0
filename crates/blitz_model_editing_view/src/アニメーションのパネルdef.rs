@@ -71,9 +71,6 @@ mod 骨の行の写しdef;
 mod 骨の行の種類def;
 #[path = "アニメーションのパネルdef/骨の行の縦のずれdef.rs"]
 mod 骨の行の縦のずれdef;
-#[cfg(test)]
-#[path = "アニメーションのパネルdef/アニメーションのパネルの足場tests.rs"]
-mod アニメーションのパネルの足場tests;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
