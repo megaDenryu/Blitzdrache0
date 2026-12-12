@@ -10,6 +10,10 @@ use blitz_timeline::{タイムラインの時刻, タイムラインの時間差
 
 use super::時間軸の刻みの番号def::時間軸の刻みの番号;
 
+#[cfg(test)]
+#[path = "時間軸の刻みdef/刻みの丸め足場tests.rs"]
+mod 刻みの丸め足場tests;
+
 const 毎秒60刻みの数: NonZeroU32 = match NonZeroU32::new(60) {
     Some(刻み数) => 刻み数,
     None => panic!("60は0でない"),

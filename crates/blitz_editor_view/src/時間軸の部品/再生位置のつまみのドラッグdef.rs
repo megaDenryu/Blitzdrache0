@@ -12,6 +12,10 @@ use super::時間軸の刻みdef::時間軸の刻み;
 use super::時間軸の欄の出来事def::時間軸の欄の出来事;
 use super::時間軸の視点def::時間軸の視点;
 
+#[cfg(test)]
+#[path = "再生位置のつまみのドラッグdef/つまみのドラッグ足場tests.rs"]
+mod つまみのドラッグ足場tests;
+
 /// 再生位置のつまみのドラッグとは、再生位置のつまみを掴んでいないか、押す前の再生位置を持って掴んでいるかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum 再生位置のつまみのドラッグ {
