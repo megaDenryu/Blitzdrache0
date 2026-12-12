@@ -6,6 +6,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "スキンの形の重みの写しdef.rs"]
+mod スキンの形の重みの写しdef;
+#[path = "どこにも無い骨を指す重みの数def.rs"]
+mod どこにも無い骨を指す重みの数def;
 #[path = "まとめるメッシュdef.rs"]
 mod まとめるメッシュdef;
 #[path = "まとめ方の閾値def.rs"]
@@ -16,6 +20,8 @@ mod プレハブの書き出しerror;
 mod 動く部分木の根def;
 #[path = "基本色の画像の格納.rs"]
 mod 基本色の画像の格納;
+#[path = "実行用のプレハブの書き出し結果def.rs"]
+mod 実行用のプレハブの書き出し結果def;
 #[path = "実行用のプレハブを組む.rs"]
 mod 実行用のプレハブを組む;
 #[path = "形の分類.rs"]
@@ -30,8 +36,12 @@ mod 材質の表を組む;
 mod 根と形の走査;
 #[path = "置き方の計画def.rs"]
 mod 置き方の計画def;
+#[path = "骨格のファイルの照合.rs"]
+mod 骨格のファイルの照合;
 
+pub use どこにも無い骨を指す重みの数def::どこにも無い骨を指す重みの数;
 pub use まとめ方の閾値def::{まとめ方の閾値, 出力頂点数, 同じ形の配置数};
 pub use プレハブの書き出しerror::プレハブの書き出しError;
+pub use 実行用のプレハブの書き出し結果def::実行用のプレハブの書き出し結果;
 pub use 実行用のプレハブを組む::try_実行用のプレハブを組む;
 pub use 置き方の計画def::置き方の計画Error;
