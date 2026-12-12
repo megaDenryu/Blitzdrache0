@@ -56,14 +56,14 @@ impl<'a> 写すノードの組み立て<'a> {
         let 親 = self.識別子の対応.calc写しの識別子(木.find親(元)?);
         let 中身 = match 木.findゲームオブジェクト(元)? {
             ゲームオブジェクト::整理用(整理用) => 持ち込むノードの中身::整理用 { 名前: 整理用.名前().clone() },
-            ゲームオブジェクト::Transform付き(transform付き) => 持ち込むノードの中身::Transform付きゲームオブジェクト(self.to写したTransform付き(元, transform付き, 欄に書く値map)),
+            ゲームオブジェクト::Transform付き(transform付き) => 持ち込むノードの中身::Transform付きゲームオブジェクト(self.to写したtransform付き(元, transform付き, 欄に書く値map)),
             ゲームオブジェクト::プレハブのインスタンス(インスタンス) => self.to写したインスタンス(元, インスタンス),
         };
         Some(持ち込むノード::from識別子と親と中身(self.識別子の対応.calc写しの識別子(元), 持ち込むノードの親::列の中(親), 中身))
     }
 
     // 指す形を写しの形へ、参照の先を写しの中の先へ付け替え、入ってきた欄の値を書き込んだTransform付き。書き込む欄のゲームのコンポーネントを持たなければ書かない(捨てる値として組み立てが答える)。
-    fn to写したTransform付き(&self, 元: ゲームオブジェクトの識別子, transform付き: &Transform付きゲームオブジェクト, 欄に書く値map: &欄に書く値Map) -> Transform付きゲームオブジェクト {
+    fn to写したtransform付き(&self, 元: ゲームオブジェクトの識別子, transform付き: &Transform付きゲームオブジェクト, 欄に書く値map: &欄に書く値Map) -> Transform付きゲームオブジェクト {
         let mut コンポーネントlist = transform付き.コンポーネントlist().with指す形を置き換えた(|形| self.写す形.calc写しの形(形));
         for (コンポーネント, 欄, 値) in 欄に書く値map.get(&元).into_iter().flatten() {
             let 書いた後 = コンポーネントlist
