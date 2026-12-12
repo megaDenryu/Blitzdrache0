@@ -56,3 +56,16 @@ impl 材質の添字 {
         self.0
     }
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct 骨格の添字(usize);
+
+impl 骨格の添字 {
+    pub const fn new(添字: usize) -> Self {
+        Self(添字)
+    }
+
+    pub const fn 添字(self) -> usize {
+        self.0
+    }
+}

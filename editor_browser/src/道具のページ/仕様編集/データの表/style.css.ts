@@ -65,3 +65,7 @@ globalStyle(`${メディアの見本のクラス}[${ドロップの印.attribute
 export const 画像の見本のクラス = style({ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '2px' })
 
 export const 音声のクラス = style({ width: '100%', minWidth: '160px', height: '32px' })
+
+export const 表の操作欄のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBlock: '4px' })
+
+export const 集計のクラス = style({ overflowWrap: 'anywhere' })
