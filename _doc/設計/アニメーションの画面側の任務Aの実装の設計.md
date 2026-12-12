@@ -590,8 +590,8 @@ Blitzdrache0 は、ゲームと、そのゲームを作るネイティブ版エ�
 
 | 単位 | 状態 | 備考 |
 |---|---|---|
-| 層5の姿勢とアニメーションの状態と薄く描く形 | 実行中 | 兵士 Opus 5.5・medium |
-| 層6の持ち主と届け道と道具 | 未着手 | |
+| 層5の姿勢とアニメーションの状態と薄く描く形 | 完了 | 兵士 Opus 5.5・medium。検収で1回差し戻し(構造の指摘8件と総合の指摘1件。揃えた状態を型で表す・曲げる規則と選んだ骨の読み替えを1か所に・描いたときの入力を1つの型に、など)、直しは同じ兵士。大佐が `cargo check -p blitz_model_editing_view --all-targets`・足場テスト5件(直しの前後の2回)・絞った clippy を打ち、通った。トークンは直しの回の完了の通知で約77万(最初の回はセッションの再起動で記録が無い)。費用の計測の道具はこの PC に無い |
+| 層6の持ち主と届け道と道具 | 実行中 | 兵士 Sonnet 5.5・high(設計書は援軍兵士 gpt-6.2-sol・high。起動の前に確かめると Codex の利用の上限に当たっていたので、設計書の決めたとおり替えた) |
 
 任務Cへの引き継ぎ:
 
@@ -605,7 +605,7 @@ Blitzdrache0 は、ゲームと、そのゲームを作るネイティブ版エ�
 
 | ファイルか箇所 | 種類 | 消したか |
 |---|---|---|
-| 層5の揃える規則の足場テスト(層5の単位が書く) | 足場テスト | 未 |
-| `crates/blitz_model_editing_view/src/姿勢とアニメーションの状態def.rs` の、足場テストのファイルを取り込む `#[cfg(test)]` と `#[path]` と `mod` の宣言 | 足場テストの宣言 | 未 |
-| `crates/blitz_model_editing_view/Cargo.toml` の `[dev-dependencies]` の `blitz_timeline` と、その上のコメント1行 | 足した開発用の依存 | 未 |
-| 作業ツリーの `Cargo.lock` の未コミットの変更(`blitz_model_editing_view` の依存の `blitz_timeline` の1行)。開発用の依存を消した後に `git restore -- Cargo.lock` で元へ戻し、コミットに入れない | 台帳 | 未 |
+| 層5の揃える規則の足場テスト(層5の単位が書く) | 足場テスト | 消した(消す直前のコミットは 6dbe244025。`Cargo.lock` は戻した) |
+| `crates/blitz_model_editing_view/src/姿勢とアニメーションの状態def.rs` の、足場テストのファイルを取り込む `#[cfg(test)]` と `#[path]` と `mod` の宣言 | 足場テストの宣言 | 消した(消す直前のコミットは 6dbe244025。`Cargo.lock` は戻した) |
+| `crates/blitz_model_editing_view/Cargo.toml` の `[dev-dependencies]` の `blitz_timeline` と、その上のコメント1行 | 足した開発用の依存 | 消した(消す直前のコミットは 6dbe244025。`Cargo.lock` は戻した) |
+| 作業ツリーの `Cargo.lock` の未コミットの変更(`blitz_model_editing_view` の依存の `blitz_timeline` の1行)。開発用の依存を消した後に `git restore -- Cargo.lock` で元へ戻し、コミットに入れない | 台帳 | 消した(消す直前のコミットは 6dbe244025。`Cargo.lock` は戻した) |
