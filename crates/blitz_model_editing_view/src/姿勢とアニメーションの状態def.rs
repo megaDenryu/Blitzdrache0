@@ -13,6 +13,9 @@ mod 手で回した姿勢def;
 mod 手の回転の条件def;
 #[path = "姿勢とアニメーションの状態def/手の姿勢の世代番号def.rs"]
 mod 手の姿勢の世代番号def;
+#[cfg(test)]
+#[path = "姿勢とアニメーションの状態def/姿勢とアニメーションの状態足場tests.rs"]
+mod 姿勢とアニメーションの状態足場tests;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{アニメーションクリップ, アニメーションクリップの中の時刻, アニメーションクリップの識別子, 骨の識別子, 骨格のファイル};

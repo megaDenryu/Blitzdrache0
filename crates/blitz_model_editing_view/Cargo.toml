@@ -29,3 +29,7 @@ blitz_render = { path = "../blitz_render", features = ["重ね描き"] }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 sengen_egui = { workspace = true }
 thiserror = { workspace = true }
+
+# 足場テスト(姿勢とアニメーションの状態足場tests)が、アニメーションクリップの中の時刻を作るためだけに使う。足場テストを消すときに、この節も消す。
+[dev-dependencies]
+blitz_timeline = { path = "../blitz_timeline" }
