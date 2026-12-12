@@ -34,6 +34,10 @@ mod アニメーションのパネルdef;
 mod アニメーションのパネルの層6への求めdef;
 #[path = "映している骨格のファイルdef.rs"]
 mod 映している骨格のファイルdef;
+#[path = "キーフレームを置く対象def.rs"]
+mod キーフレームを置く対象def;
+#[path = "キーフレームを置く対象の生成error.rs"]
+mod キーフレームを置く対象の生成error;
 #[path = "uvのパネルdef.rs"]
 mod uvのパネルdef;
 #[path = "uvのパネルの読み方def.rs"]
@@ -397,6 +401,8 @@ mod 骨格のファイルの姿勢とアニメーションの状態def;
 
 pub use アニメーションのパネルdef::アニメーションのパネル;
 pub use アニメーションのパネルの層6への求めdef::アニメーションのパネルの層6への求め;
+pub use キーフレームを置く対象def::キーフレームを置く対象;
+pub use キーフレームを置く対象の生成error::キーフレームを置く対象の生成Error;
 pub use uvのパネルdef::UVのパネル;
 pub use uvのパネルの読み方def::UVのパネルの読み方;
 pub use アニメーションクリップの格子def::アニメーションクリップの格子;
