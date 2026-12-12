@@ -12,7 +12,7 @@ use blitz_editor_core::{
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 use blitz_model_editing_core::利用者が付ける名前の生成Error;
 use blitz_prefab_editing_core::{
-    ゲームオブジェクトの名前, ゲームオブジェクトの識別子, プレハブ, プレハブCommand, プレハブの種類, ローカル変換, 持ち込む先, 新しいゲームオブジェクトの中身, 木Command
+    ゲームオブジェクトの名前, ゲームオブジェクトの識別子, プレハブ, プレハブCommand, プレハブのインスタンス, プレハブの種類, ローカル変換, 持ち込む先, 新しいゲームオブジェクトの中身, 木Command
 };
 
 use super::木の一覧のパネル;
@@ -128,9 +128,7 @@ impl 足せるプレハブ {
             位置: 足す先.位置(),
             識別子: 新しい識別子,
             中身: 新しいゲームオブジェクトの中身::プレハブのインスタンス {
-                名前: self.名前.clone()?,
-                ローカル変換: ローカル変換::default(),
-                参照先: self.参照先,
+                インスタンス: プレハブのインスタンス::new(self.名前.clone()?, ローカル変換::default(), self.参照先, Default::default()),
                 参照の表: Arc::clone(参照の表),
             },
         })
