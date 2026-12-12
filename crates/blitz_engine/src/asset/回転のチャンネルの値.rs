@@ -4,6 +4,7 @@
 use blitz_math::{クォータニオン, ローカル, 区間の式Kind, 区間の式の計算Error, 区間内の割合, 毎秒の接線, 秒};
 
 use super::trsの成分kind::TRSの成分Kind;
+use super::共通の区間の式kind::共通の区間の式Kind;
 use super::チャンネルの値def::チャンネルの値;
 
 impl チャンネルの値 for クォータニオン<ローカル, ローカル> {
@@ -11,9 +12,22 @@ impl チャンネルの値 for クォータニオン<ローカル, ローカル>
     type 区間の式Kind = 区間の式Kind;
 
     const 成分: TRSの成分Kind = TRSの成分Kind::回転;
-    const 一定の式: 区間の式Kind = 区間の式Kind::一定;
-    const 線形の式: 区間の式Kind = 区間の式Kind::球面線形;
-    const エルミートの式: 区間の式Kind = 区間の式Kind::エルミート;
+
+    fn from共通の区間の式kind(共通の種類: 共通の区間の式Kind) -> 区間の式Kind {
+        match 共通の種類 {
+            共通の区間の式Kind::一定 => 区間の式Kind::一定,
+            共通の区間の式Kind::線形 => 区間の式Kind::球面線形,
+            共通の区間の式Kind::エルミート => 区間の式Kind::エルミート,
+        }
+    }
+
+    fn to共通の区間の式kind(式: 区間の式Kind) -> 共通の区間の式Kind {
+        match 式 {
+            区間の式Kind::一定 => 共通の区間の式Kind::一定,
+            区間の式Kind::球面線形 => 共通の区間の式Kind::線形,
+            区間の式Kind::エルミート => 共通の区間の式Kind::エルミート,
+        }
+    }
 
     fn 有限か(&self) -> bool {
         self.境界用xyzw配列().iter().all(|成分の値| 成分の値.is_finite())

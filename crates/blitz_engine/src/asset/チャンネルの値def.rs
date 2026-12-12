@@ -8,6 +8,7 @@ use std::fmt;
 use blitz_math::{区間の式の計算Error, 区間内の割合, 秒};
 
 use super::trsの成分kind::TRSの成分Kind;
+use super::共通の区間の式kind::共通の区間の式Kind;
 
 /// チャンネルの値とは、アニメーションのチャンネルのキーが持てる値の型が、区間の式とどう結び付くかを決めるトレイトのことである。
 pub trait チャンネルの値: Copy + PartialEq + fmt::Debug {
@@ -18,12 +19,12 @@ pub trait チャンネルの値: Copy + PartialEq + fmt::Debug {
 
     /// この値が、ジョイントのローカル姿勢のどの成分か。
     const 成分: TRSの成分Kind;
-    /// 区間の中で始まりの値を保つ式(glTF の STEP)。
-    const 一定の式: Self::区間の式Kind;
-    /// 区間の中で両端を直線(回転では大円)でつなぐ式(glTF の LINEAR)。
-    const 線形の式: Self::区間の式Kind;
-    /// 両端の値と毎秒の接線から成分ごとの3次エルミート補間で求める式(glTF の CUBICSPLINE)。
-    const エルミートの式: Self::区間の式Kind;
+
+    /// 値の型によらない3つの選択肢から、この値の型の区間の式の種類を作る。
+    fn from共通の区間の式kind(共通の種類: 共通の区間の式Kind) -> Self::区間の式Kind;
+
+    /// この値の型の区間の式の種類を、値の型によらない3つの選択肢へ直す。
+    fn to共通の区間の式kind(式: Self::区間の式Kind) -> 共通の区間の式Kind;
 
     /// 成分が全部有限か。
     fn 有限か(&self) -> bool;

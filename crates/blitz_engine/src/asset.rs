@@ -102,6 +102,8 @@ mod チャンネルの値def;
 mod 回転のチャンネルの値;
 #[path = "asset/実行用のキーdef.rs"]
 mod 実行用のキーdef;
+#[path = "asset/共通の区間の式kind.rs"]
+mod 共通の区間の式kind;
 #[path = "asset/平行移動のチャンネルの値.rs"]
 mod 平行移動のチャンネルの値;
 #[path = "asset/秒で書いたキーの列からの生成error.rs"]
@@ -133,6 +135,7 @@ pub use キーフレームのチャンネル::チャンネル;
 pub use キーフレームのチャンネルの生成error::チャンネルの生成Error;
 pub use クリップの中の時刻def::{クリップの中の時刻, クリップの中の時刻の生成Error};
 pub use チャンネルの値def::チャンネルの値;
+pub use 共通の区間の式kind::共通の区間の式Kind;
 pub use 実行用のキーdef::実行用のキー;
 pub use 秒で書いたキーの列からの生成error::秒で書いたキーの列からの生成Error;
 pub use 秒で書いたチャンネルdef::{秒で書いたキーの補間, 秒で書いたチャンネル};

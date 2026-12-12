@@ -3,6 +3,7 @@
 use blitz_math::{ローカル, 位置, 位置の毎秒の接線, 値の区間の式Kind, 区間の式の計算Error, 区間内の割合, 秒};
 
 use super::trsの成分kind::TRSの成分Kind;
+use super::共通の区間の式kind::共通の区間の式Kind;
 use super::チャンネルの値def::チャンネルの値;
 
 impl チャンネルの値 for 位置<ローカル> {
@@ -10,9 +11,22 @@ impl チャンネルの値 for 位置<ローカル> {
     type 区間の式Kind = 値の区間の式Kind;
 
     const 成分: TRSの成分Kind = TRSの成分Kind::平行移動;
-    const 一定の式: 値の区間の式Kind = 値の区間の式Kind::一定;
-    const 線形の式: 値の区間の式Kind = 値の区間の式Kind::線形;
-    const エルミートの式: 値の区間の式Kind = 値の区間の式Kind::エルミート;
+
+    fn from共通の区間の式kind(共通の種類: 共通の区間の式Kind) -> 値の区間の式Kind {
+        match 共通の種類 {
+            共通の区間の式Kind::一定 => 値の区間の式Kind::一定,
+            共通の区間の式Kind::線形 => 値の区間の式Kind::線形,
+            共通の区間の式Kind::エルミート => 値の区間の式Kind::エルミート,
+        }
+    }
+
+    fn to共通の区間の式kind(式: 値の区間の式Kind) -> 共通の区間の式Kind {
+        match 式 {
+            値の区間の式Kind::一定 => 共通の区間の式Kind::一定,
+            値の区間の式Kind::線形 => 共通の区間の式Kind::線形,
+            値の区間の式Kind::エルミート => 共通の区間の式Kind::エルミート,
+        }
+    }
 
     fn 有限か(&self) -> bool {
         位置::有限か(self)

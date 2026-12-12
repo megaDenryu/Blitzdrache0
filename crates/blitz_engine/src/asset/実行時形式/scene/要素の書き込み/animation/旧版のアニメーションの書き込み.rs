@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版3」
 
 use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError};
-use crate::asset::{アニメーションクリップ, チャンネル, チャンネルの値, 実行用のキー};
+use crate::asset::{アニメーションクリップ, チャンネル, チャンネルの値, 共通の区間の式Kind, 実行用のキー};
 use blitz_math::{クォータニオン, 位置, 軸ごとの倍率};
 
 use super::super::super::bytes::書込先;
@@ -53,10 +53,10 @@ fn try_チャンネルを書く<値: チャンネルの値, const 成分数: usi
 // 次のキーが無い最後のキーを除く全部の区間が一定なら0(STEP)、全部が線形なら1(LINEAR)を返す。混ざるか、エルミートを含めば書けない。
 fn try_補間の判別値を求める<値: チャンネルの値>(キーlist: &[実行用のキー<値>]) -> Result<u8, シーン内容の読み書きError> {
     let 区間のキーlist = &キーlist[..キーlist.len().saturating_sub(1)];
-    if 区間のキーlist.iter().all(|キー| キー.次の区間の式kind() == 値::一定の式) {
+    if 区間のキーlist.iter().all(|キー| 値::to共通の区間の式kind(キー.次の区間の式kind()) == 共通の区間の式Kind::一定) {
         return Ok(0);
     }
-    if 区間のキーlist.iter().all(|キー| キー.次の区間の式kind() == 値::線形の式) {
+    if 区間のキーlist.iter().all(|キー| 値::to共通の区間の式kind(キー.次の区間の式kind()) == 共通の区間の式Kind::線形) {
         return Ok(1);
     }
     Err(アニメーションの読み書きError::旧版の形式で書けない.into())
