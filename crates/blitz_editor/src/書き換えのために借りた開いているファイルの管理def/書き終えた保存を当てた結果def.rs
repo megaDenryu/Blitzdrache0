@@ -52,7 +52,7 @@ impl 書き終えた保存を当てた結果 {
         let mut 新しい断り: Option<(外の書き換えによる保存の断り, 失敗を知らせる文)> = None;
         for 結果 in 結果list {
             match 結果.結果() {
-                Ok(()) => {
+                Ok(_書けたもの) => {
                     保存できた保存先list.push(結果.保存先().clone());
                     新しい断り = None;
                 }

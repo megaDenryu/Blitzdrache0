@@ -128,6 +128,12 @@ mod 保存先と保存した時点def;
 mod 保存先にあるファイルの扱いdef;
 #[path = "保存先の入出力error.rs"]
 mod 保存先の入出力error;
+#[path = "保存先の今の様子def.rs"]
+mod 保存先の今の様子def;
+#[path = "保存先の様子の観測def.rs"]
+mod 保存先の様子の観測def;
+#[path = "保存先の観測の番号def.rs"]
+mod 保存先の観測の番号def;
 #[path = "先頭データと塊の列def.rs"]
 mod 先頭データと塊の列def;
 #[path = "先頭データのアセットの識別子error.rs"]
@@ -176,6 +182,8 @@ mod 外の書き換えkind;
 mod 外の書き換えの判定;
 #[path = "外の書き換えの扱いdef.rs"]
 mod 外の書き換えの扱いdef;
+#[path = "外の様子を調べた結果def.rs"]
+mod 外の様子を調べた結果def;
 #[path = "実体の表記def.rs"]
 mod 実体の表記def;
 #[path = "容れ物のread_error.rs"]
@@ -232,6 +240,8 @@ mod 書き戻しの可否def;
 mod 書き手へ渡す内容def;
 #[path = "書き終えた保存の結果def.rs"]
 mod 書き終えた保存の結果def;
+#[path = "書けた明示の保存kind.rs"]
+mod 書けた明示の保存kind;
 #[path = "最後の保存を捨てて開いたことの知らせdef.rs"]
 mod 最後の保存を捨てて開いたことの知らせdef;
 #[path = "検査した件数def.rs"]
@@ -304,6 +314,8 @@ mod 自動保存の復旧def;
 mod 自動保存の有無def;
 #[path = "自動保存の組み方def.rs"]
 mod 自動保存の組み方def;
+#[path = "記録する操作def.rs"]
+mod 記録する操作def;
 #[path = "読み書きする保存の形のバージョンdef.rs"]
 mod 読み書きする保存の形のバージョンdef;
 #[path = "読めずに飛ばした項目の内訳def.rs"]
@@ -380,6 +392,8 @@ pub use 保存の形のバージョンdef::保存の形のバージョン;
 pub use 保存の形のバージョンの確認error::保存の形のバージョンの確認Error;
 pub use 保存先def::保存先;
 pub use 保存先の入出力error::保存先の入出力Error;
+pub use 保存先の今の様子def::保存先の今の様子;
+pub use 保存先の観測の番号def::保存先の観測の番号;
 pub use 先頭データと塊の列def::先頭データと塊の列;
 pub use 先頭データのアセットの識別子error::先頭データのアセットの識別子Error;
 pub use 入出力の向きdef::入出力の向き;
@@ -398,6 +412,7 @@ pub use 塊の識別子の発行元の生成error::塊の識別子の発行元�
 pub use 壊れていたファイルの退避error::壊れていたファイルの退避Error;
 pub use 外の書き換えkind::外の書き換えKind;
 pub use 外の書き換えの扱いdef::外の書き換えの扱い;
+pub use 外の様子を調べた結果def::外の様子を調べた結果;
 pub use 容れ物のread_error::容れ物のreadError;
 pub use 容れ物の固定の識別値def::容れ物の固定の識別値;
 pub use 容れ物の書き込み済み情報def::容れ物の書き込み済み情報;
@@ -419,6 +434,7 @@ pub use 是正方法def::{是正方法, 是正方法の生成Error};
 pub use 書き戻した結果def::書き戻した結果;
 pub(crate) use 書き戻しの可否def::書き戻しの可否;
 pub use 書き終えた保存の結果def::書き終えた保存の結果;
+pub use 書けた明示の保存kind::書けた明示の保存Kind;
 pub use 最後の保存を捨てて開いたことの知らせdef::最後の保存を捨てて開いたことの知らせ;
 pub use 検査した件数def::検査した件数;
 pub use 検査できるファイルdef::検査できるファイル;
