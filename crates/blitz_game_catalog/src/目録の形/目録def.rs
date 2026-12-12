@@ -13,8 +13,8 @@ use blitz_design::{MValueObject, M不変Data};
 use super::traitの検査::checktraitの記述;
 use super::欄が求める相手の検査::check欄が求める相手が目録にある;
 use crate::{
-    ゲームの物のtraitの記述, ゲームの物のtraitの不変の識別子,
-    ゲームのコンポーネントの不変の識別子, ゲームのコンポーネントの記述, ゲームの物の型の不変の識別子, ゲームの物の型の記述, 目録のファイルのparseError, 目録のファイルの内容破損Error, 目録の形式のバージョン, 目録の生成Error
+    ゲームのコンポーネントの不変の識別子, ゲームのコンポーネントの記述, ゲームの物のtraitの不変の識別子, ゲームの物のtraitの記述, ゲームの物の型の不変の識別子, ゲームの物の型の記述, 目録のファイルのparseError, 目録のファイルの内容破損Error,
+    目録の形式のバージョン, 目録の生成Error,
 };
 use 目録のファイルの素データdef::{形式のバージョンだけの素データ, 目録のファイルの素データ};
 
@@ -32,9 +32,7 @@ impl MValueObject for 目録 {}
 impl 目録 {
     /// 型・コンポーネント・trait の記述から作る。識別子や trait の名前の重なり、目録に無い相手への参照を断る。
     pub fn try_from記述list(
-        ゲームの物の型の記述list: Vec<ゲームの物の型の記述>,
-        ゲームのコンポーネントの記述list: Vec<ゲームのコンポーネントの記述>,
-        ゲームの物のtraitの記述list: Vec<ゲームの物のtraitの記述>,
+        ゲームの物の型の記述list: Vec<ゲームの物の型の記述>, ゲームのコンポーネントの記述list: Vec<ゲームのコンポーネントの記述>, ゲームの物のtraitの記述list: Vec<ゲームの物のtraitの記述>
     ) -> Result<Self, 目録の生成Error> {
         let ゲームの物の型の識別子set = try_from重ならない識別子set(ゲームの物の型の記述list.iter().map(ゲームの物の型の記述::識別子), |識別子| {
             目録の生成Error::ゲームの物の型の識別子が重なる(識別子.clone())

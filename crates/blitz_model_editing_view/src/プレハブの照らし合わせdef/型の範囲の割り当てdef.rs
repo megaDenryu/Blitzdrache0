@@ -9,9 +9,9 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::ゲームの物の型の不変の識別子;
 use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの木, ゲームオブジェクトの識別子, コンポーネントKind};
 
-use super::型を受け継いだインスタンスmap::型を受け継いだインスタンスMap;
 use super::型の範囲の中身def::型の範囲の中身;
 use super::型の範囲の始まりdef::型の範囲の始まり;
+use super::型を受け継いだインスタンスmap::型を受け継いだインスタンスMap;
 
 /// 型の範囲の割り当てとは、木の各ゲームオブジェクトが入る型の範囲の持ち主(型を持つ自分か、いちばん近い型を持つ祖先)と、型を持つゲームオブジェクトごとの型の範囲の中身の組のことである。
 #[derive(Debug, Clone, PartialEq)]

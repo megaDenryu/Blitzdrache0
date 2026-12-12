@@ -4,12 +4,12 @@
 
 #[path = "名前と識別子/ゲームのコンポーネントの不変の識別子def.rs"]
 mod ゲームのコンポーネントの不変の識別子def;
-#[path = "名前と識別子/ゲームの物の型の不変の識別子def.rs"]
-mod ゲームの物の型の不変の識別子def;
 #[path = "名前と識別子/ゲームの物のtraitの不変の識別子def.rs"]
 mod ゲームの物のtraitの不変の識別子def;
 #[path = "名前と識別子/ゲームの物のtraitの名前def.rs"]
 mod ゲームの物のtraitの名前def;
+#[path = "名前と識別子/ゲームの物の型の不変の識別子def.rs"]
+mod ゲームの物の型の不変の識別子def;
 #[path = "名前と識別子/型の名前def.rs"]
 mod 型の名前def;
 #[path = "名前と識別子/欄の名前def.rs"]
@@ -24,9 +24,9 @@ mod 空でない文字列の生成error;
 mod 選択肢の名前def;
 
 pub use ゲームのコンポーネントの不変の識別子def::ゲームのコンポーネントの不変の識別子;
-pub use ゲームの物の型の不変の識別子def::ゲームの物の型の不変の識別子;
 pub use ゲームの物のtraitの不変の識別子def::ゲームの物のtraitの不変の識別子;
 pub use ゲームの物のtraitの名前def::ゲームの物のtraitの名前;
+pub use ゲームの物の型の不変の識別子def::ゲームの物の型の不変の識別子;
 pub use 型の名前def::型の名前;
 pub use 欄の名前def::欄の名前;
 pub use 欄の名前と旧名def::欄の名前と旧名;

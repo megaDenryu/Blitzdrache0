@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{ゲームの物のtraitの宣言, ゲームのコンポーネントの宣言, ゲームの物の型の宣言};
+use crate::{ゲームのコンポーネントの宣言, ゲームの物のtraitの宣言, ゲームの物の型の宣言};
 
 /// 目録に載せる型の宣言とは、derive が書いた、ゲームの物の型・ゲームのコンポーネント・trait のいずれか1つの、検査する前の宣言のことである。
 #[derive(Debug, Clone, PartialEq)]

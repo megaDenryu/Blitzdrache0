@@ -125,6 +125,8 @@ impl ゲームオブジェクトのインスペクター {
     }
 
     fn with差し込み口の候補一覧(&self, 一覧: Option<差し込み口の候補一覧>) -> Self {
-        Self { 差し込み口の候補一覧: 一覧, ..self.clone() }
+        Self {
+            差し込み口の候補一覧: 一覧, ..self.clone()
+        }
     }
 }

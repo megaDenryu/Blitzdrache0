@@ -23,8 +23,7 @@ impl 写しの識別子の対応 {
             対応map.insert(*元, 写し);
         }
         Ok(Self {
-            対応map,
-            写すゲームオブジェクトlist,
+            対応map, 写すゲームオブジェクトlist
         })
     }
 

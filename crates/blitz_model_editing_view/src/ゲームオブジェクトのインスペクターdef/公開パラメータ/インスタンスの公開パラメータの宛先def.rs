@@ -5,7 +5,9 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{アセットの識別子, ファイルの種類, 開いているファイルの管理};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
-use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブ, プレハブCommand, プレハブの種類, 公開パラメータの値の変更, 公開パラメータの宣言, 公開パラメータの対象, 公開パラメータの許す範囲, 公開パラメータの識別子, 木Command};
+use blitz_prefab_editing_core::{
+    ゲームオブジェクトの識別子, プレハブ, プレハブCommand, プレハブの種類, 公開パラメータの値の変更, 公開パラメータの宣言, 公開パラメータの対象, 公開パラメータの許す範囲, 公開パラメータの識別子, 木Command
+};
 
 use super::super::ゲームオブジェクトのインスペクター;
 use super::公開パラメータの材料の元def::find開いている参照先;

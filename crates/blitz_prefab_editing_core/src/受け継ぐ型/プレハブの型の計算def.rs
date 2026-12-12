@@ -91,7 +91,9 @@ impl<'材料, 材料を引く: Fn(アセットの識別子) -> Option<&'材料 �
     fn calc段の鍵の結果(&self, 鍵: 段の鍵, 段list: &[たどる段<'材料>]) -> 根の子を見た結果<'材料> {
         let アセット = 鍵.0;
         if let Some(型) = self.控えmap.get(&鍵) {
-            return 根の子を見た結果::答え { 型: 型.clone(), 閉路に触れたか: false };
+            return 根の子を見た結果::答え {
+                型: 型.clone(), 閉路に触れたか: false
+            };
         }
         if 段list.iter().any(|段| 段.アセット() == アセット) {
             return 根の子を見た結果::答え {

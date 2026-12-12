@@ -1,6 +1,8 @@
 //! 宣言の種類ごとに許す範囲。数は目録と同じ有限な値を持つ。
 use crate::公開パラメータの値の種類;
-use blitz_game_catalog::{ゲームの物のtraitの不変の識別子, コンポーネントの欄の値, コンポーネントの欄の値Kind, コンポーネントの欄の番号, コンポーネントの欄の角度, コンポーネントの欄の長さ, 範囲の端と比べる数};
+use blitz_game_catalog::{
+    ゲームの物のtraitの不変の識別子, コンポーネントの欄の値, コンポーネントの欄の値Kind, コンポーネントの欄の番号, コンポーネントの欄の角度, コンポーネントの欄の長さ, 範囲の端と比べる数
+};
 use serde::{Deserialize, Serialize};
 /// 数の下限と上限はそれぞれ省略できる。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

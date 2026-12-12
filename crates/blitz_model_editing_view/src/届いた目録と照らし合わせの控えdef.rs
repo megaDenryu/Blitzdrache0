@@ -9,8 +9,8 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::プレハブの照らし合わせdef::プレハブの照らし合わせ;
 use crate::届いた目録の状態def::届いた目録の状態;
 use crate::映しているプレハブdef::映しているプレハブ;
-use crate::照らし合わせの控えdef::照らし合わせの控え;
 use crate::映しているプレハブの外の状態def::映しているプレハブの外の状態;
+use crate::照らし合わせの控えdef::照らし合わせの控え;
 
 /// 届いた目録と照らし合わせの控えとは、層6から届いた目録の状態(まだ届いていなければ無い)と、その目録とプレハブの照らし合わせの控えの組のことである。
 #[derive(Debug, Clone, PartialEq, Default)]

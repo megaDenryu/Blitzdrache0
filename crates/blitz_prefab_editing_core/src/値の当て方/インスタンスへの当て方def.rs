@@ -30,7 +30,9 @@ impl インスタンスへの当て方 {
     // 当てなかった入ってくる値を置き換えた値。
     #[must_use]
     pub(super) fn with当てなかった入ってくる値list(self, 当てなかった入ってくる値list: Vec<当てなかった値>) -> Self {
-        Self { 当てなかった入ってくる値list, ..self }
+        Self {
+            当てなかった入ってくる値list, ..self
+        }
     }
 
     /// 実際の参照先。

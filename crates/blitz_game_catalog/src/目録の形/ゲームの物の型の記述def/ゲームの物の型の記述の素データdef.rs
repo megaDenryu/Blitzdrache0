@@ -19,7 +19,12 @@ pub(crate) struct ゲームの物の型の記述の素データ {
 impl ゲームの物の型の記述の素データ {
     // ゲームの物の型の記述から、ファイルに書く形を作る。
     pub(crate) fn from記述(記述: &ゲームの物の型の記述) -> Self {
-        let ゲームの物の型の記述 { 識別子, 名前, 欄list, 実装するtraitの識別子list } = 記述;
+        let ゲームの物の型の記述 {
+            識別子,
+            名前,
+            欄list,
+            実装するtraitの識別子list,
+        } = 記述;
         Self {
             識別子: 識別子.clone(),
             名前: 名前.clone(),
@@ -30,7 +35,12 @@ impl ゲームの物の型の記述の素データ {
 
     // ファイルから読んだ形を、ゲームの物の型の記述の作り方を通してゲームの物の型の記述にする。
     pub(crate) fn try_into記述(self) -> Result<ゲームの物の型の記述, 型とコンポーネントの記述の生成Error> {
-        let Self { 識別子, 名前, 欄list, 実装するtraitの識別子list } = self;
+        let Self {
+            識別子,
+            名前,
+            欄list,
+            実装するtraitの識別子list,
+        } = self;
         ゲームの物の型の記述::try_from識別子と名前と欄list(識別子, 名前, 欄list, 実装するtraitの識別子list)
     }
 }

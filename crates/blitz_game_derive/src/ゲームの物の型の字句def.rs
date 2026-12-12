@@ -16,8 +16,8 @@ use syn::ext::IdentExt;
 use syn::{DeriveInput, Ident, LitStr};
 
 use crate::字句の読み取り::{check欄の名前が重ならない, try_parse不変の識別子の属性, try_名前の付いた欄list};
-use 実装するtraitの字句def::実装するtraitの字句;
 use ゲームの物の型の欄の字句def::ゲームの物の型の欄の字句;
+use 実装するtraitの字句def::実装するtraitの字句;
 
 // ゲームの物の型の字句とは、ゲームの物の型の derive を付けた struct の、型の名前と不変の識別子と欄の字句の列の組のことである。
 pub(crate) struct ゲームの物の型の字句 {
@@ -34,14 +34,18 @@ impl ゲームの物の型の字句 {
         let 欄list = try_名前の付いた欄list(入力, "ゲームの物の型")?.into_iter().map(ゲームの物の型の欄の字句::try_from欄).collect::<syn::Result<Vec<_>>>()?;
         check欄の名前が重ならない(欄list.iter().flat_map(ゲームの物の型の欄の字句::iter名前と旧名))?;
         Ok(Self {
-            型: 入力.ident.clone(), 不変の識別子, 欄list,
+            型: 入力.ident.clone(),
+            不変の識別子,
+            欄list,
             実装するtraitlist: 実装するtraitの字句::try_from型の属性list(&入力.attrs)?,
         })
     }
 
     // 展開する2つの実装のトークン列を生成する。
     pub(crate) fn toトークン列(&self) -> TokenStream {
-        let Self { 型, 不変の識別子, 欄list, 実装するtraitlist } = self;
+        let Self {
+            型, 不変の識別子, 欄list, 実装するtraitlist
+        } = self;
         let 名前 = LitStr::new(&型.unraw().to_string(), 型.span());
         let 欄の型を比べる文list = 欄list.iter().map(ゲームの物の型の欄の字句::to欄の型を見分けた型と比べる文);
         let 欄の宣言list = 欄list.iter().map(ゲームの物の型の欄の字句::to欄の宣言);

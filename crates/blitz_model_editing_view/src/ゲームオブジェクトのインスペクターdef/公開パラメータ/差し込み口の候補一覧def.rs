@@ -3,7 +3,7 @@
 use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::{ファイルの種類, 開いているファイルの管理, 開いている編集ファイルの識別子, 編集できるファイル};
+use blitz_editor_core::{ファイルの種類, 編集できるファイル, 開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_editor_view::{ファイルを映すパネルの操作, 小さく淡い文字};
 use blitz_game_catalog::{ゲームの物のtraitの不変の識別子, 目録};
 use blitz_prefab_editing_core::{プレハブ, プレハブの型, プレハブの型の材料, プレハブの型の計算, プレハブの種類, 公開パラメータの値の変更, 公開パラメータの値の表};
@@ -48,7 +48,11 @@ impl 差し込み口の候補一覧 {
                 差し込み口の候補::from識別子と相対パスと選べない理由(項目.識別子(), 項目.相対パス().clone(), 選べない理由)
             })
             .collect();
-        Self { 宛先, 条件, 候補list: Arc::new(差し込み口の候補List::from候補list(候補list)) }
+        Self {
+            宛先,
+            条件,
+            候補list: Arc::new(差し込み口の候補List::from候補list(候補list)),
+        }
     }
 
     pub(in super::super) fn 宛先(&self) -> インスタンスの公開パラメータの宛先 {

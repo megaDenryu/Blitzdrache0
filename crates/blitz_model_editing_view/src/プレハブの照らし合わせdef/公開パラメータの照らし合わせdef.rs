@@ -11,8 +11,8 @@ use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレ�
 
 use super::値の問題def::値の問題;
 use super::値の照らし合わせdef::値の照らし合わせ;
-use super::宣言の対象の照らし合わせdef::宣言の対象の照らし合わせ;
 use super::宣言の問題def::宣言の問題;
+use super::宣言の対象の照らし合わせdef::宣言の対象の照らし合わせ;
 use super::宣言の範囲の照らし合わせdef::宣言の範囲の照らし合わせ;
 use super::照らし合わせの外の材料def::照らし合わせの外の材料;
 

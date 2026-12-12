@@ -49,7 +49,12 @@ impl ゲームの物の型の宣言 {
 
     /// 記述へ変換する。識別子か名前か欄の名前が空か、欄の名前と旧名が重なればエラーを返す。
     pub fn try_intoゲームの物の型の記述(self) -> Result<ゲームの物の型の記述, 目録に載せる型の宣言の変換Error> {
-        let Self { 不変の識別子, 名前, 欄の宣言list, 実装するtraitの識別子list } = self;
+        let Self {
+            不変の識別子,
+            名前,
+            欄の宣言list,
+            実装するtraitの識別子list,
+        } = self;
         let 欄list = 欄の宣言list.into_iter().map(ゲームの物の型の欄の宣言::try_intoゲームの物の型の欄).collect::<Result<Vec<_>, _>>()?;
         let 実装するtraitの識別子list = 実装するtraitの識別子list
             .into_iter()

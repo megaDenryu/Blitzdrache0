@@ -29,13 +29,11 @@ mod 札の番号def;
 #[path = "見本/札の色def.rs"]
 mod 札の色def;
 
-#[path = "見本/開閉できるdef.rs"]
-mod 開閉できるdef;
 #[path = "見本/通用口def.rs"]
 mod 通用口def;
+#[path = "見本/開閉できるdef.rs"]
+mod 開閉できるdef;
 
-pub use 開閉できるdef::{開閉できる, 開閉できるの目録の印};
-pub use 通用口def::通用口;
 pub use スイッチdef::スイッチ;
 pub use 取っ手def::取っ手;
 pub use 扉def::扉;
@@ -46,3 +44,5 @@ pub use 札def::札;
 pub use 札の文def::札の文;
 pub use 札の番号def::札の番号;
 pub use 札の色def::札の色;
+pub use 通用口def::通用口;
+pub use 開閉できるdef::{開閉できる, 開閉できるの目録の印};

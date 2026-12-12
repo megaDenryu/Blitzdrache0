@@ -4,7 +4,7 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{ゲームの物のtraitの名前, ゲームの物のtraitの不変の識別子, ゲームのコンポーネントの不変の識別子, ゲームの物の型の不変の識別子, 欄の名前};
+use crate::{ゲームのコンポーネントの不変の識別子, ゲームの物のtraitの不変の識別子, ゲームの物のtraitの名前, ゲームの物の型の不変の識別子, 欄の名前};
 
 /// 目録の生成Errorとは、ゲームの物の型の記述とゲームのコンポーネントの記述の列から、目録を作れない理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

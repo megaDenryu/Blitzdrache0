@@ -20,9 +20,7 @@ impl MValueObject for 切り離しの答え {}
 impl 切り離しの答え {
     pub(super) fn from切り離しと捨てる値listと対象を失う宣言list(切り離し: インスタンスの切り離し, 捨てる値list: Vec<捨てる値>, 対象を失う宣言list: Vec<公開パラメータの識別子>) -> Self {
         Self {
-            切り離し,
-            捨てる値list,
-            対象を失う宣言list,
+            切り離し, 捨てる値list, 対象を失う宣言list
         }
     }
 

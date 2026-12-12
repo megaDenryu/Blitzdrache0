@@ -10,8 +10,7 @@ pub struct アセットの要約の表 {
 
 impl アセットの要約の表 {
     pub(crate) fn from保存した要約と開いている要約(
-        保存した要約: impl IntoIterator<Item = (アセットの識別子, アセットの要約)>,
-        開いている要約: impl IntoIterator<Item = (アセットの識別子, Option<アセットの要約>)>,
+        保存した要約: impl IntoIterator<Item = (アセットの識別子, アセットの要約)>, 開いている要約: impl IntoIterator<Item = (アセットの識別子, Option<アセットの要約>)>
     ) -> Self {
         let mut 要約map: BTreeMap<_, _> = 保存した要約.into_iter().collect();
         for (識別子, 要約) in 開いている要約 {

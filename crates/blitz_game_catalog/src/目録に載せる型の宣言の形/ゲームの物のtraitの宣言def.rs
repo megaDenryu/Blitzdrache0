@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{ゲームの物のtraitの名前, ゲームの物のtraitの不変の識別子, ゲームの物のtraitの記述, 目録に載せる型の宣言の変換Error};
+use crate::{ゲームの物のtraitの不変の識別子, ゲームの物のtraitの名前, ゲームの物のtraitの記述, 目録に載せる型の宣言の変換Error};
 
 /// ゲームの物のtraitの宣言とは、属性が書いた、検査する前の trait の識別子と名前の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

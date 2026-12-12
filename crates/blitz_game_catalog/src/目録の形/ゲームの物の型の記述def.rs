@@ -23,9 +23,19 @@ impl MValueObject for ゲームの物の型の記述 {}
 
 impl ゲームの物の型の記述 {
     /// 識別子・名前・欄と、実装する trait の識別子の列から作る。欄の名前と旧名に同じ名前が2つあればエラーを返す。
-    pub fn try_from識別子と名前と欄list(識別子: ゲームの物の型の不変の識別子, 名前: 型の名前, 欄list: Vec<ゲームの物の型の欄>, 実装するtraitの識別子list: Vec<ゲームの物のtraitの不変の識別子>) -> Result<Self, 型とコンポーネントの記述の生成Error> {
+    pub fn try_from識別子と名前と欄list(
+        識別子: ゲームの物の型の不変の識別子,
+        名前: 型の名前,
+        欄list: Vec<ゲームの物の型の欄>,
+        実装するtraitの識別子list: Vec<ゲームの物のtraitの不変の識別子>,
+    ) -> Result<Self, 型とコンポーネントの記述の生成Error> {
         check欄の名前が重ならない(欄list.iter().flat_map(|欄| 欄.名前と旧名().iter名前と旧名()))?;
-        Ok(Self { 識別子, 名前, 欄list, 実装するtraitの識別子list })
+        Ok(Self {
+            識別子,
+            名前,
+            欄list,
+            実装するtraitの識別子list,
+        })
     }
 
     /// 不変の識別子。

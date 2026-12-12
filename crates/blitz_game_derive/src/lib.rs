@@ -56,9 +56,7 @@ pub fn ゲームの物の型の実装を作る(入力: TokenStream) -> TokenStre
 /// 差し込み口の条件に使う trait に `#[ゲームの物のtrait(不変の識別子 = "…", 名前 = "…")]` を付ける。
 #[proc_macro_attribute]
 pub fn ゲームの物のtrait(属性: TokenStream, 入力: TokenStream) -> TokenStream {
-    ゲームの物のtraitの属性def::try_toゲームの物のtraitの展開(属性.into(), 入力.into())
-        .unwrap_or_else(syn::Error::into_compile_error)
-        .into()
+    ゲームの物のtraitの属性def::try_toゲームの物のtraitの展開(属性.into(), 入力.into()).unwrap_or_else(syn::Error::into_compile_error).into()
 }
 
 /// 欄の選択肢の derive。中身を持たない選択肢だけの enum に付け、目録の選択肢の欄の型にする。

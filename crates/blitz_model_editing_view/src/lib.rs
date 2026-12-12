@@ -250,8 +250,6 @@ mod 映しているファイルdef;
 mod 映しているプレハブdef;
 #[path = "映しているプレハブの外の状態def.rs"]
 mod 映しているプレハブの外の状態def;
-#[path = "求めた受け継ぐ型def.rs"]
-mod 求めた受け継ぐ型def;
 #[path = "映している形の材料def.rs"]
 mod 映している形の材料def;
 #[path = "映している形の選びdef.rs"]
@@ -278,6 +276,8 @@ mod 材質の層の欄の材料def;
 mod 欄の値の変換;
 #[path = "欄の確定error.rs"]
 mod 欄の確定error;
+#[path = "求めた受け継ぐ型def.rs"]
+mod 求めた受け継ぐ型def;
 #[path = "照らし合わせの控えdef.rs"]
 mod 照らし合わせの控えdef;
 #[path = "画像と材質のパネルdef.rs"]
