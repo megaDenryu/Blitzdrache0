@@ -12,14 +12,13 @@ _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefa
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/まとめるメッシュdef.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/まとめ方の閾値def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/プレハブの書き出しerror.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/動く部分木の根def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
+_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/計画の根def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/基本色の画像の格納.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/実行用のプレハブを組む.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/形の分類.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/形の置き場所def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/描く物の組み立て.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/材質の表を組む.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/根と形の走査.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/置き方の計画def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/ゲーム実行/裁定待ちの語/blitz_engine/実行用プレハブ.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/設計/アセット実行時形式.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
@@ -272,14 +271,6 @@ crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り/材質
 crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り/版ごとの要素の読み方def.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_engine/src/asset/実行時形式/アセット形式のバージョンdef.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/プレハブの版2.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行時形式/プレハブの版2/read.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行時形式/プレハブの版2/write.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行時形式/プレハブの版2/スキンの頂点の重みの読み書き.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行時形式/プレハブの版2/プレハブの実行時形式の読み書きerror.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行時形式/プレハブの版2/列を読む.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行時形式/プレハブの版2/根の読み書き.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行時形式/プレハブの版2/識別子の表記と骨格への参照の読み書き.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
 crates/blitz_engine/src/asset/実行時形式/地表層テクスチャ集の版1.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_engine/src/asset/実行時形式/実行時アセットの種別.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_engine/src/asset/実行時形式/骨格の版1.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
@@ -539,15 +530,11 @@ crates/blitz_model_editing_view/src/ゲームオブジェクトのギズモの�
 crates/blitz_model_editing_view/src/ゲームオブジェクトのギズモの対象def/親の空間に置いたローカル変換def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/いちばん外側のインスタンスの止まった所def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/たどっている道def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/インスタンスの展開def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/インスタンスの展開のたどりdef.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/インスタンスの展開の鍵def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/ゲームオブジェクトの置き方map.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/光線を当てる形def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/参照先のたどり方kind.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/参照先の控えdef.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/参照先の控えの集まりdef.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/展開した形def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/展開した形の置き場所def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトの形list/展開の通し番号def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
@@ -750,7 +737,7 @@ crates/blitz_prefab_editing_export/src/まとめるメッシュdef.rs,2026-12-11
 crates/blitz_prefab_editing_export/src/まとめ方の閾値def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_prefab_editing_export/src/スキンの形の重みの表def.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
 crates/blitz_prefab_editing_export/src/プレハブの書き出しerror.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/動く部分木の根def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
+crates/blitz_prefab_editing_export/src/計画の根def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_prefab_editing_export/src/基本色の画像の格納.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_prefab_editing_export/src/実行用のプレハブの書き出し結果def.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
 crates/blitz_prefab_editing_export/src/実行用のプレハブを組む.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
@@ -758,7 +745,6 @@ crates/blitz_prefab_editing_export/src/形の分類.rs,2026-12-11,任務G の区
 crates/blitz_prefab_editing_export/src/形の置き場所def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_prefab_editing_export/src/描く物の組み立て.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_prefab_editing_export/src/材質の表を組む.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/根と形の走査.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_prefab_editing_export/src/置き方の計画def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_prefab_editing_export/src/骨格のファイルのベイク.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
 crates/blitz_prefab_editing_export/src/骨格のファイルのベイクerror.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
