@@ -9,7 +9,7 @@ use blitz_timeline_editing_core::タイムラインCommand;
 use crate::ドラッグの対象def::{ドラッグの対象, ドラッグ中の仮位置};
 use crate::映しているファイルdef::映しているファイル;
 use crate::時刻の計算::calc60分の1秒単位へ丸めた移動量;
-use crate::時間軸の視点def::時間軸の視点;
+use blitz_editor_view::時間軸の視点;
 use crate::画面の寸法::動かしたとみなす距離;
 use crate::番号を読んだ時点のファイル識別子と更新番号def::番号を読んだ時点のファイル識別子と更新番号;
 

@@ -9,7 +9,7 @@ use blitz_timeline::{クリップの番号, シグナルの番号, トラック}
 use sengen_egui::論理画素;
 
 use crate::ドラッグの対象def::ドラッグの対象;
-use crate::時間軸の視点def::時間軸の視点;
+use blitz_editor_view::時間軸の視点;
 use crate::画面の寸法::{シグナルの半径, 右端を掴める幅};
 use crate::選択対象def::選んだ対象;
 

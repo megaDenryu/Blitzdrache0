@@ -753,6 +753,7 @@ dependencies = [
  "blitz_display",
  "blitz_editor_core",
  "blitz_math",
+ "blitz_timeline",
  "egui",
  "log",
  "qrcode",

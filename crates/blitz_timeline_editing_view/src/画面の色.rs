@@ -8,11 +8,6 @@ pub(crate) fn 行の背景の色(選んでいるトラックか: bool) -> 色 {
     if 選んでいるトラックか { 色::from_rgb(52, 56, 66) } else { 色::from_rgb(38, 40, 46) }
 }
 
-/// 目盛りの行の背景の色。
-pub(crate) fn 目盛りの背景の色() -> 色 {
-    色::from_rgb(30, 32, 38)
-}
-
 /// クリップの塗りの色。仮の位置のクリップは薄くする。
 pub(crate) fn クリップの塗りの色(仮か: bool) -> 色 {
     色::from_rgba_unmultiplied(64, 110, 180, if 仮か { 110 } else { 235 })
@@ -33,17 +28,7 @@ pub(crate) fn シグナルの塗りの色(仮か: bool) -> 色 {
     色::from_rgba_unmultiplied(240, 200, 80, if 仮か { 110 } else { 255 })
 }
 
-/// 再生位置の線とつまみの色。
-pub(crate) fn 再生位置の色() -> 色 {
-    色::from_rgb(255, 90, 90)
-}
-
 /// 目盛りの線の色。トラックの行の中では、薄く出す。
 pub(crate) fn 目盛りの線の色() -> 色 {
     色::from_rgba_unmultiplied(255, 255, 255, 36)
-}
-
-/// 目盛りの値とクリップの種類の名前の文字の色。
-pub(crate) fn 文字の色() -> 色 {
-    色::from_rgb(210, 214, 222)
 }
