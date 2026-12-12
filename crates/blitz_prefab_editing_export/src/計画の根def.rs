@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 変換};
-use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, ローカル変換};
+use blitz_prefab_editing_core::ローカル変換;
 
 /// 先行順で並ぶ計画の根の列の添字。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -23,7 +23,7 @@ impl M不変Data for 計画の根の添字 {}
 impl MValueObject for 計画の根の添字 {}
 
 /// プレハブ全体の置き場所、または実行中に動かせるゲームオブジェクト。
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub(crate) enum 計画の根 {
     /// 添字0。親とゲームオブジェクトを持たず、変換は恒等変換である。
     プレハブ全体,
@@ -32,7 +32,7 @@ pub(crate) enum 計画の根 {
         /// 最も近い祖先の根。
         親の根: 計画の根の添字,
         /// プレハブ内の識別子。
-        元のゲームオブジェクト: ゲームオブジェクトの識別子,
+        元のゲームオブジェクト: blitz_engine::元のゲームオブジェクトの道,
         /// 自身の親の空間の点を親の根の空間へ写す。
         親の根から親までの変換: 変換<ローカル, ローカル>,
         /// 自身の親からの位置、回転、大きさ。
