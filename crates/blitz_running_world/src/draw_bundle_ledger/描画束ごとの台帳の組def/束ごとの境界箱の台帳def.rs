@@ -26,6 +26,11 @@ impl 束ごとの境界箱の台帳 {
         }
     }
 
+    /// 呼び手が作った箱を、束IDで持つ。出したコピーの束のように、変換が束の箱を返し、シーンを持たない束に使う。同じ束IDの箱が残っていれば置き換える。
+    pub(super) fn 束の箱を登録する(&mut self, 束id: 描画束ID, 箱: 世界の境界箱) {
+        self.箱.insert(束id, 箱);
+    }
+
     pub(super) fn 束を解除する(&mut self, 束id: 描画束ID) {
         self.箱.remove(&束id);
     }
