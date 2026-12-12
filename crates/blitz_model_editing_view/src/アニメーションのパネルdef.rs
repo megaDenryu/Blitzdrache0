@@ -31,6 +31,14 @@ mod キーフレームの選択def;
 mod キーフレームの欄の操作def;
 #[path = "アニメーションのパネルdef/クリップの欄の操作def.rs"]
 mod クリップの欄の操作def;
+#[path = "アニメーションのパネルdef/フレームレートの計算error.rs"]
+mod フレームレートの計算error;
+#[path = "アニメーションのパネルdef/長さの計算error.rs"]
+mod 長さの計算error;
+#[path = "アニメーションのパネルdef/秒の文字列のparse.rs"]
+mod 秒の文字列のparse;
+#[path = "アニメーションのパネルdef/秒の文字列のparse_error.rs"]
+mod 秒の文字列のparse_error;
 #[path = "アニメーションのパネルdef/再生の行の操作def.rs"]
 mod 再生の行の操作def;
 #[path = "アニメーションのパネルdef/キーフレームを置く所の写しdef.rs"]
