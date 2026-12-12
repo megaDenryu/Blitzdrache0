@@ -68,7 +68,9 @@ impl 木の一覧の行 {
             return self;
         };
         let バッジの説明 = self.バッジの説明.iter().chain(表示.理由list()).cloned().collect::<Vec<_>>().join("\n");
-        Self { バッジの説明: Some(バッジの説明), ..self }
+        Self {
+            バッジの説明: Some(バッジの説明), ..self
+        }
     }
 
     /// 根の行か(識別子が根か)。根の行には、並べ替えの取っ手と、行の前の差し込み先の枠を置かない。
