@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{traitの名前, ゲームの物のtraitの不変の識別子, ゲームの物のtraitの記述, 目録に載せる型の宣言の変換Error};
+use crate::{ゲームの物のtraitの名前, ゲームの物のtraitの不変の識別子, ゲームの物のtraitの記述, 目録に載せる型の宣言の変換Error};
 
 /// ゲームの物のtraitの宣言とは、属性が書いた、検査する前の trait の識別子と名前の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -23,7 +23,7 @@ impl ゲームの物のtraitの宣言 {
     /// 識別子と名前を検査して記述へ変換する。
     pub(super) fn try_intoゲームの物のtraitの記述(self) -> Result<ゲームの物のtraitの記述, 目録に載せる型の宣言の変換Error> {
         let 識別子 = ゲームの物のtraitの不変の識別子::try_from文字列(self.不変の識別子.to_owned())?;
-        let 名前 = traitの名前::try_from文字列(self.名前.to_owned())?;
+        let 名前 = ゲームの物のtraitの名前::try_from文字列(self.名前.to_owned())?;
         Ok(ゲームの物のtraitの記述::from識別子と名前(識別子, 名前))
     }
 }

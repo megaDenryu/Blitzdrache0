@@ -6,15 +6,15 @@ use serde::{Deserialize, Serialize};
 use super::空でない文字列def::空でない文字列;
 use crate::空でない文字列の生成Error;
 
-/// traitの名前とは、利用者へ見せる、1文字以上の trait の名前のことである。
+/// ゲームの物のtraitの名前とは、利用者へ見せる、1文字以上の trait の名前のことである。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
-pub struct traitの名前(空でない文字列);
+pub struct ゲームの物のtraitの名前(空でない文字列);
 
-impl M不変Data for traitの名前 {}
-impl MValueObject for traitの名前 {}
+impl M不変Data for ゲームの物のtraitの名前 {}
+impl MValueObject for ゲームの物のtraitの名前 {}
 
-impl traitの名前 {
+impl ゲームの物のtraitの名前 {
     /// 空でない文字列から作る。
     pub fn try_from文字列(文字列: String) -> Result<Self, 空でない文字列の生成Error> {
         空でない文字列::try_from文字列(文字列).map(Self)

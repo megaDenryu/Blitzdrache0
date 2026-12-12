@@ -4,15 +4,15 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{traitの名前, ゲームの物のtraitの不変の識別子, ゲームのコンポーネントの不変の識別子, ゲームの物の型の不変の識別子, 欄の名前};
+use crate::{ゲームの物のtraitの名前, ゲームの物のtraitの不変の識別子, ゲームのコンポーネントの不変の識別子, ゲームの物の型の不変の識別子, 欄の名前};
 
 /// 目録の生成Errorとは、ゲームの物の型の記述とゲームのコンポーネントの記述の列から、目録を作れない理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum 目録の生成Error {
     /// 2つの trait が同じ不変の識別子を持つ。
-    traitの識別子が重なる(ゲームの物のtraitの不変の識別子),
+    ゲームの物のtraitの識別子が重なる(ゲームの物のtraitの不変の識別子),
     /// 2つの trait が同じ表示名を持つ。
-    traitの名前が重なる(traitの名前),
+    ゲームの物のtraitの名前が重なる(ゲームの物のtraitの名前),
     /// 型が、目録に無い trait を実装すると宣言している。
     型が目録に無いtraitを実装する {
         /// 実装を宣言した型。
@@ -50,8 +50,8 @@ impl MValueObject for 目録の生成Error {}
 impl fmt::Display for 目録の生成Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::traitの識別子が重なる(識別子) => write!(f, "trait の不変の識別子 {} が重なる", 識別子.as文字列()),
-            Self::traitの名前が重なる(名前) => write!(f, "trait の名前 {} が重なる", 名前.as文字列()),
+            Self::ゲームの物のtraitの識別子が重なる(識別子) => write!(f, "trait の不変の識別子 {} が重なる", 識別子.as文字列()),
+            Self::ゲームの物のtraitの名前が重なる(名前) => write!(f, "trait の名前 {} が重なる", 名前.as文字列()),
             Self::型が目録に無いtraitを実装する { 型, 実装するtrait } => {
                 write!(f, "ゲームの物の型 {} が、目録に無い trait {} を実装すると宣言している", 型.as文字列(), 実装するtrait.as文字列())
             }

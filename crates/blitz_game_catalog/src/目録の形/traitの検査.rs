@@ -9,10 +9,10 @@ pub(super) fn checktraitの記述(traitの記述list: &[ゲームの物のtrait�
     let mut 名前set = BTreeSet::new();
     for 記述 in traitの記述list {
         if !識別子set.insert(記述.識別子()) {
-            return Err(目録の生成Error::traitの識別子が重なる(記述.識別子().clone()));
+            return Err(目録の生成Error::ゲームの物のtraitの識別子が重なる(記述.識別子().clone()));
         }
         if !名前set.insert(記述.名前()) {
-            return Err(目録の生成Error::traitの名前が重なる(記述.名前().clone()));
+            return Err(目録の生成Error::ゲームの物のtraitの名前が重なる(記述.名前().clone()));
         }
     }
     for 型の記述 in 型の記述list {
