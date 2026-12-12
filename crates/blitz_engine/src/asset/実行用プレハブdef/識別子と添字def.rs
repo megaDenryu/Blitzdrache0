@@ -2,7 +2,8 @@
 
 use super::プレハブの生成Error;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// 表記で探す表の鍵にするため、等しさに加えて順とハッシュを持つ。順は文字列の辞書の順であり、意味を持たない。
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct アセットの識別子の表記(String);
 
 impl アセットの識別子の表記 {

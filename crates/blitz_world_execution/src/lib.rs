@@ -22,6 +22,8 @@ mod 世界実行def;
 #[cfg(feature = "test準備")]
 #[path = "共有のtest準備.rs"]
 pub mod 共有のtest準備;
+#[path = "出したコピーの表def.rs"]
+mod 出したコピーの表def;
 #[path = "再生の選択肢list.rs"]
 mod 再生の選択肢list;
 #[path = "再生の選択肢listの生成error.rs"]
