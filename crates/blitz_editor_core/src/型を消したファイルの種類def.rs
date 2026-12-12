@@ -7,6 +7,7 @@
 
 use std::sync::Arc;
 
+use crate::アセットの識別子と参照先;
 use crate::ファイルの書き手def::ファイルの書き手;
 use crate::ファイルの書き手def::保存先の控えdef::保存先の控え;
 use crate::ファイルを開く係def::ファイルを開く係;
@@ -36,7 +37,7 @@ pub(crate) trait 型を消したファイルの種類: Send + Sync {
     // 種類の `アセットの識別子を持つか` を呼ぶ。アセットの識別子の表が、読む種類を選ぶために使う。
     fn アセットの識別子を持つか(&self) -> bool;
     // 種類の `try_parse先頭データのバイト列` を呼ぶ。
-    fn try_parse先頭データのバイト列(&self, 先頭データ: &[u8]) -> Result<Option<アセットの識別子>, 先頭データのアセットの識別子Error>;
+    fn try_parse先頭データのバイト列(&self, 先頭データ: &[u8]) -> Result<Option<アセットの識別子と参照先>, 先頭データのアセットの識別子Error>;
     // 種類の `try_with先頭データのアセットの識別子` を呼ぶ。
     fn try_with先頭データのアセットの識別子(&self, 先頭データ: &[u8], 識別子: アセットの識別子) -> Result<Vec<u8>, 先頭データのアセットの識別子Error>;
 }
@@ -137,7 +138,7 @@ impl<種類: ファイルの種類> 型を消したファイルの種類 for 登
         self.種類.アセットの識別子を持つか()
     }
 
-    fn try_parse先頭データのバイト列(&self, 先頭データ: &[u8]) -> Result<Option<アセットの識別子>, 先頭データのアセットの識別子Error> {
+    fn try_parse先頭データのバイト列(&self, 先頭データ: &[u8]) -> Result<Option<アセットの識別子と参照先>, 先頭データのアセットの識別子Error> {
         self.種類.try_parse先頭データのバイト列(先頭データ)
     }
 

@@ -41,7 +41,7 @@ impl<値: 入口ごとの描き終えた値> ApplicationHandler<エディター�
             && let Some(組) = &mut self.ウインドウと選び方
         {
             let ウインドウ = 組.ウインドウmut();
-            let mut 開いているファイルの管理 = 書き換えのために借りた開いているファイルの管理::from開いているファイルの管理とweb配信(&mut self.開いているファイルの管理, &self.web配信);
+            let mut 開いているファイルの管理 = 書き換えのために借りた開いているファイルの管理::from管理と控えとweb配信(&mut self.管理と控え, &self.web配信);
             web配信の操作list = ウインドウ.onウインドウの出来事(イベントループ, ウインドウの識別子, ウインドウの出来事, &mut 開いているファイルの管理, self.web配信.画面の表示());
         }
         if 描画の要求か {
@@ -62,7 +62,7 @@ impl<値: 入口ごとの描き終えた値> ApplicationHandler<エディター�
     fn user_event(&mut self, イベントループ: &ActiveEventLoop, 出来事: エディターのイベントループへ送る出来事) {
         match 出来事 {
             エディターのイベントループへ送る出来事::要求が届いた(要求) => {
-                self.出していない失敗list.extend(self.web配信.受けて返す(要求, &mut self.開いているファイルの管理));
+                self.出していない失敗list.extend(self.web配信.受けて返す(要求, self.管理と控え.開いているファイルの管理mut()));
                 self.エディターの題名を揃える();
                 self.出していない失敗を出す();
             }

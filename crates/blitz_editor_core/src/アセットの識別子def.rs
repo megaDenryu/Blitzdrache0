@@ -10,8 +10,8 @@ use crate::乱数の128ビット値;
 // 表記の桁数。128ビットを16進で書くと32桁になる。
 const 表記の桁数: usize = 32;
 
-/// アセットの識別子とは、アセットの識別子を持つファイルを1つずつ見分ける、128ビットの乱数の値のことである。等しいかだけを比べ、中身の数に意味は無い。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+/// アセットの識別子とは、アセットの識別子を持つファイルを1つずつ見分ける、128ビットの乱数の値のことである。大小は表や集まりでの並び順に使う。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct アセットの識別子(u128);
 
 impl M不変Data for アセットの識別子 {}

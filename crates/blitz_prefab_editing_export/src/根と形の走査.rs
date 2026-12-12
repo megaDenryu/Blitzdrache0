@@ -4,31 +4,29 @@ use std::collections::BTreeSet;
 
 use blitz_math::{ローカル, 変換};
 use blitz_model_editing_core::形の識別子;
-use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの木, ゲームオブジェクトの識別子, コンポーネント};
+use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオブジェクトの識別子, コンポーネント};
 
 use crate::動く部分木の根def::{計画の根, 計画の根の添字};
-use crate::置き方の計画def::置き方の計画Error;
+use crate::置き方の計画def::{try_配置する物, 置き方の計画Error};
 
 pub(crate) type 先行順の配置 = Vec<(形の識別子, 変換<ローカル, ローカル>)>;
 
-fn calc根の候補(木: &ゲームオブジェクトの木) -> BTreeSet<ゲームオブジェクトの識別子> {
+fn try_calc根の候補(木: &ゲームオブジェクトの木) -> Result<BTreeSet<ゲームオブジェクトの識別子>, 置き方の計画Error> {
     let mut 候補 = BTreeSet::new();
     for 識別子 in 木.calc先行順の識別子list() {
-        match 木.findゲームオブジェクト(識別子).unwrap_or_else(|| panic!("先行順の識別子は木にある")) {
-            ゲームオブジェクト::整理用(_) => {}
-            ゲームオブジェクト::Transform付き(物) => {
-                let 型と参照 = 物.ゲームの物の型と参照();
-                let 専用worldが変換を持つ = 物.コンポーネントlist().コンポーネントlist().iter().any(|部品| match 部品 {
-                    コンポーネント::形(_) | コンポーネント::ゲーム(_) => false,
-                });
-                if 型と参照.型().is_some() || 専用worldが変換を持つ {
-                    候補.insert(識別子);
-                }
-                候補.extend(型と参照.参照map().values().filter_map(ゲームオブジェクトの識別子::from同じファイルの中を指す値));
+        let 物 = 木.findゲームオブジェクト(識別子).unwrap_or_else(|| panic!("先行順の識別子は木にある"));
+        if let Some(物) = try_配置する物(識別子, 物)? {
+            let 型と参照 = 物.ゲームの物の型と参照();
+            let 専用worldが変換を持つ = 物.コンポーネントlist().コンポーネントlist().iter().any(|部品| match 部品 {
+                コンポーネント::形(_) | コンポーネント::ゲーム(_) => false,
+            });
+            if 型と参照.型().is_some() || 専用worldが変換を持つ {
+                候補.insert(識別子);
             }
+            候補.extend(型と参照.参照map().values().filter_map(ゲームオブジェクトの識別子::from同じファイルの中を指す値));
         }
     }
-    候補
+    Ok(候補)
 }
 
 fn check掛け切った変換(識別子: ゲームオブジェクトの識別子, 値: 変換<ローカル, ローカル>) -> Result<(), 置き方の計画Error> {
@@ -39,14 +37,15 @@ fn check掛け切った変換(識別子: ゲームオブジェクトの識別子
 }
 
 pub(crate) fn try_calc根ごとの配置(木: &ゲームオブジェクトの木) -> Result<Vec<(計画の根, 先行順の配置)>, 置き方の計画Error> {
-    let 候補 = calc根の候補(木);
+    let 候補 = try_calc根の候補(木)?;
     let mut 根ごとの配置 = vec![(計画の根::プレハブ全体, Vec::new())];
     let 恒等変換 = 変換::原点と軸が一致する変換();
     let mut 残り = vec![(ゲームオブジェクトの識別子::根, 計画の根の添字::new(0), 恒等変換)];
     while let Some((識別子, 親の根, 親までの変換)) = 残り.pop() {
-        let (根, 置き方) = match 木.findゲームオブジェクト(識別子).unwrap_or_else(|| panic!("子の識別子は木にある")) {
-            ゲームオブジェクト::整理用(_) => (親の根, 親までの変換),
-            ゲームオブジェクト::Transform付き(物) => {
+        let 物 = 木.findゲームオブジェクト(識別子).unwrap_or_else(|| panic!("子の識別子は木にある"));
+        let (根, 置き方) = match try_配置する物(識別子, 物)? {
+            None => (親の根, 親までの変換),
+            Some(物) => {
                 let ローカル変換 = 物.ローカル変換();
                 let (根, 置き方) = if 候補.contains(&識別子) {
                     check掛け切った変換(識別子, 親までの変換)?;

@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::形の識別子;
-use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブ};
+use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, ゲームオブジェクト, ゲームオブジェクトの識別子, プレハブ};
 use thiserror::Error;
 
 use crate::まとめ方の閾値;
@@ -24,6 +24,9 @@ impl MValueObject for 置き方の計画 {}
 /// 形の最終結果または配置に使う変換から計画を作れない理由。
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 pub enum 置き方の計画Error {
+    /// 実行用の値へ変換できないインスタンス。
+    #[error("ゲームオブジェクト{}はプレハブのインスタンスのため書き出せない", .0.番号())]
+    プレハブのインスタンスを書き出せない(ゲームオブジェクトの識別子),
     /// プレハブにその形の計算したメッシュがない。
     #[error("形{}の最終結果を読めない", .0.番号())]
     形の最終結果が無い(形の識別子),
@@ -56,5 +59,13 @@ impl 置き方の計画 {
     /// 根ごとにまとめる形、インスタンス、スキンの順で並ぶ。
     pub(crate) fn 形の置き場所の列(&self) -> &[形の置き場所] {
         &self.形の置き場所の列
+    }
+}
+
+pub(super) fn try_配置する物(識別子: ゲームオブジェクトの識別子, 物: &ゲームオブジェクト) -> Result<Option<&Transform付きゲームオブジェクト>, 置き方の計画Error> {
+    match 物 {
+        ゲームオブジェクト::整理用(_) => Ok(None),
+        ゲームオブジェクト::Transform付き(物) => Ok(Some(物)),
+        ゲームオブジェクト::プレハブのインスタンス { .. } => Err(置き方の計画Error::プレハブのインスタンスを書き出せない(識別子)),
     }
 }
