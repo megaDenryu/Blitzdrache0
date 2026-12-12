@@ -183,11 +183,6 @@ crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り/材質
 crates/blitz_engine/src/asset/実行時形式/scene/要素の読み取り/版ごとの要素の読み方def.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_engine/src/asset/実行時形式/アセット形式のバージョンdef.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_engine/src/asset/実行時形式/チャンク目録の版2.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/プレハブの版1.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/プレハブの版1/read.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/プレハブの版1/write.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/プレハブの版1/プレハブの実行時形式の読み書きerror.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/プレハブの版1/根の読み書き.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_engine/src/asset/実行時形式/プレハブの版2.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
 crates/blitz_engine/src/asset/実行時形式/プレハブの版2/read.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
 crates/blitz_engine/src/asset/実行時形式/プレハブの版2/write.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
