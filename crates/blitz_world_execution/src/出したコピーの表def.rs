@@ -20,6 +20,8 @@ mod 出したコピーのハンドルdef;
 mod 出したコピーの削除error;
 #[path = "出したコピーの表def/出したコピーの枠list.rs"]
 mod 出したコピーの枠list;
+#[path = "出したコピーの表def/読んだ実行用のプレハブdef.rs"]
+mod 読んだ実行用のプレハブdef;
 
 pub use コピーの置き場所def::コピーの置き場所;
 pub use コピーの置き場所の生成error::コピーの置き場所の生成Error;
@@ -29,6 +31,7 @@ pub use 出し入れの要求list::出し入れの要求List;
 pub use 出したコピーdef::出したコピー;
 pub use 出したコピーのハンドルdef::出したコピーのハンドル;
 pub use 出したコピーの削除error::出したコピーの削除Error;
+pub use 読んだ実行用のプレハブdef::読んだ実行用のプレハブ;
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -58,8 +61,8 @@ impl 出したコピーの表 {
     }
 
     /// 世界実行が起動のときに読んだ実行用のプレハブを、表記と組にして受け取る。同じ表記が2回あれば後のものを使う。
-    pub(crate) fn set使うプレハブ(&mut self, 読んだプレハブlist: Vec<(アセットの識別子の表記, Arc<実行用プレハブ>)>) {
-        self.使うプレハブmap = 読んだプレハブlist.into_iter().collect();
+    pub(crate) fn set使うプレハブ(&mut self, 読んだプレハブlist: Vec<読んだ実行用のプレハブ>) {
+        self.使うプレハブmap = 読んだプレハブlist.into_iter().map(読んだ実行用のプレハブ::into表記とプレハブ).collect();
     }
 
     /// 表記のプレハブのコピーを置き場所に出し、ハンドルを返す。使うプレハブの一覧に無い表記と、番号を使い切ったときは断る。
