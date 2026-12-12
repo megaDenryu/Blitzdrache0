@@ -8,8 +8,8 @@ use glam::{Quat, Vec4};
 
 use super::rotation::クォータニオン;
 use super::space::空間;
-use super::区間の式の計算error::区間の式の計算Error;
 use super::エルミートの重み::calcエルミートの重み;
+use super::区間の式の計算error::区間の式の計算Error;
 use super::区間内の割合def::区間内の割合;
 use super::毎秒の接線def::毎秒の接線;
 use crate::units::秒;

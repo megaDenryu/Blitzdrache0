@@ -2,7 +2,7 @@
 //! 時刻の順と範囲は、秒で書いたキーの列から作る口が確かめる。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版3」
 
-use crate::asset::実行時形式::{アニメーションの読み書きError, バイト列の読み書きError, シーン内容の読み書きError};
+use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError, バイト列の読み書きError};
 use crate::asset::{チャンネルの値, 秒で書いたキーの補間, 秒で書いたチャンネル};
 use blitz_math::秒;
 
@@ -13,7 +13,8 @@ const 時刻長: usize = 4;
 const 単精度長: usize = 4;
 
 pub(super) fn try_読む<値: チャンネルの値, const 成分数: usize>(
-    入力: &mut 読取位置<'_>, 値を作る: fn([f32; 成分数]) -> Result<値, シーン内容の読み書きError>
+    入力: &mut 読取位置<'_>,
+    値を作る: fn([f32; 成分数]) -> Result<値, シーン内容の読み書きError>,
 ) -> Result<Option<秒で書いたチャンネル<値>>, シーン内容の読み書きError> {
     match 入力.try_u8()? {
         0 => Ok(None),

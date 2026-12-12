@@ -37,14 +37,14 @@ mod 版ごとの要素の読み方def;
 mod 静的物理形状の読み取り;
 
 pub(super) use animation::try_旧版の一覧を読む as 旧版のアニメーション一覧を読む;
+pub(in crate::asset::実行時形式) use animation::{try_クリップを読む, クリップ最小長};
 pub(super) use instance::{try_境界を読む, try_配置列を読む};
 pub(super) use material::try_読む as マテリアルを読む;
 pub(in crate::asset::実行時形式) use matrix::try_行列を読む;
 pub(in crate::asset::実行時形式) use mesh::try_プリミティブ付きメッシュを読む;
 pub(super) use mesh::{try_旧版を読む as 旧版のメッシュを読む, try_読む as メッシュを読む};
-pub(in crate::asset::実行時形式) use animation::{クリップ最小長, try_クリップを読む};
 pub(super) use skin::{check頂点属性, try_読む as スキンを読む};
-pub(in crate::asset::実行時形式) use skin::{ジョイント最小長, try_ジョイントを読む};
+pub(in crate::asset::実行時形式) use skin::{try_ジョイントを読む, ジョイント最小長};
 pub(in crate::asset::実行時形式) use texture::try_版5のテクスチャを読む;
 pub(super) use メッシュの列::try_読む as メッシュ列を読む;
 pub(in crate::asset::実行時形式) use 材質の種別::try_版6の材質1件を読む;

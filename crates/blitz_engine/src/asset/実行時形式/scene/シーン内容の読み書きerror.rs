@@ -8,7 +8,9 @@ use super::super::材質割当の確認error::材質割当の確認Error;
 use crate::asset::instance::インスタンス群の生成Error;
 use crate::asset::テクスチャの格納::格納済みテクスチャの生成Error;
 use crate::asset::地形詳細段のメッシュ群::地形LODメッシュ群の生成Error;
-use crate::asset::{TRSの成分の生成Error, アニメーションクリップの生成Error, クリップの時刻の範囲の生成Error, ジョイントの生成Error, チャンネルの生成Error, メッシュ頂点属性の生成Error, 秒で書いたキーの列からの生成Error};
+use crate::asset::{
+    TRSの成分の生成Error, アニメーションクリップの生成Error, クリップの時刻の範囲の生成Error, ジョイントの生成Error, チャンネルの生成Error, メッシュ頂点属性の生成Error, 秒で書いたキーの列からの生成Error
+};
 use crate::静的物理形状::静的物理形状の生成Error;
 
 #[path = "シーン内容の読み書きerror/アニメーションの読み書きerror.rs"]

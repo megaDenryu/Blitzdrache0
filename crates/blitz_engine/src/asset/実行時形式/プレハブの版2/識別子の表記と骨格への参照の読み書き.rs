@@ -1,8 +1,8 @@
 //! アセットの識別子の表記と骨格への参照を、バイト数とUTF-8の文字列、関節の件数と骨の番号の列で読み書きする。
 
 use super::super::scene::bytes::{書込先, 読取位置};
-use super::列を読む::try_列を読む;
 use super::プレハブの実行時形式の読み書きError;
+use super::列を読む::try_列を読む;
 use crate::asset::{アセットの識別子の表記, バイト列の読み書きError, 骨の番号, 骨格への参照};
 
 pub(super) fn try_識別子の表記を読む(入力: &mut 読取位置<'_>) -> Result<アセットの識別子の表記, プレハブの実行時形式の読み書きError> {

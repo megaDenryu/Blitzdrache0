@@ -3,8 +3,8 @@
 use blitz_math::{倍率の毎秒の接線, 値の区間の式Kind, 区間の式の計算Error, 区間内の割合, 秒, 軸ごとの倍率};
 
 use super::trsの成分kind::TRSの成分Kind;
-use super::共通の区間の式kind::共通の区間の式Kind;
 use super::チャンネルの値def::チャンネルの値;
+use super::共通の区間の式kind::共通の区間の式Kind;
 
 impl チャンネルの値 for 軸ごとの倍率 {
     type 接線 = 倍率の毎秒の接線;

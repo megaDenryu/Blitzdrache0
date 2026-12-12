@@ -10,7 +10,9 @@ use crate::error::{ソースのglTFのreadError, ソースのglTFの値の確認
 use super::output::{try_スケール出力を読む, try_回転出力を読む, try_平行移動出力を読む};
 
 pub(super) fn try_平行移動のチャンネルを読む<'a, 's, F>(
-    読み取り器: &gltf::animation::util::Reader<'a, 's, F>, 補間元: gltf::animation::Interpolation, 時刻list: Vec<秒>
+    読み取り器: &gltf::animation::util::Reader<'a, 's, F>,
+    補間元: gltf::animation::Interpolation,
+    時刻list: Vec<秒>,
 ) -> Result<秒で書いたチャンネル<位置<ローカル>>, ソースのglTFのreadError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
@@ -19,7 +21,9 @@ where
 }
 
 pub(super) fn try_回転のチャンネルを読む<'a, 's, F>(
-    読み取り器: &gltf::animation::util::Reader<'a, 's, F>, 補間元: gltf::animation::Interpolation, 時刻list: Vec<秒>
+    読み取り器: &gltf::animation::util::Reader<'a, 's, F>,
+    補間元: gltf::animation::Interpolation,
+    時刻list: Vec<秒>,
 ) -> Result<秒で書いたチャンネル<クォータニオン<ローカル, ローカル>>, ソースのglTFのreadError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
@@ -28,7 +32,9 @@ where
 }
 
 pub(super) fn try_スケールのチャンネルを読む<'a, 's, F>(
-    読み取り器: &gltf::animation::util::Reader<'a, 's, F>, 補間元: gltf::animation::Interpolation, 時刻list: Vec<秒>
+    読み取り器: &gltf::animation::util::Reader<'a, 's, F>,
+    補間元: gltf::animation::Interpolation,
+    時刻list: Vec<秒>,
 ) -> Result<秒で書いたチャンネル<軸ごとの倍率>, ソースのglTFのreadError>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
@@ -72,7 +78,11 @@ fn try_三次スプラインのチャンネルを組み立てる<値: チャン�
         値list.push(値を作る(キーの3要素[1])?);
         出の接線list.push(接線を作る(キーの3要素[2])?);
     }
-    Ok(秒で書いたチャンネル::from時刻listと値listと補間(時刻list, 値list, 秒で書いたキーの補間::三次スプライン { 入りの接線list, 出の接線list }))
+    Ok(秒で書いたチャンネル::from時刻listと値listと補間(
+        時刻list,
+        値list,
+        秒で書いたキーの補間::三次スプライン { 入りの接線list, 出の接線list },
+    ))
 }
 
 fn 平行移動の値を作る(成分: [f32; 3]) -> Result<位置<ローカル>, ソースのglTFのreadError> {

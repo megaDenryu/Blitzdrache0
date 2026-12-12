@@ -17,7 +17,7 @@
 
 use super::rotation::クォータニオン;
 use super::space::空間;
-use super::区間の式kind::{単位化できる長さの2乗の下限, 区間の式Kind};
+use super::区間の式kind::{区間の式Kind, 単位化できる長さの2乗の下限};
 use super::毎秒の接線def::毎秒の接線;
 use crate::units::秒;
 

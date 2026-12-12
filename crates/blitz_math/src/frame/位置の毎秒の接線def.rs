@@ -25,7 +25,10 @@ impl<空間種: 空間> 位置の毎秒の接線<空間種> {
         if let Some(添字) = 成分.iter().position(|値| !値.is_finite()) {
             return Err(三成分の接線の生成Error::非有限成分 { 添字 });
         }
-        Ok(Self { 内部: Vec3::from_array(成分), _空間: PhantomData })
+        Ok(Self {
+            内部: Vec3::from_array(成分),
+            _空間: PhantomData,
+        })
     }
 
     /// 変化しない接線。動きを止めるときと、一定の区間に使う。

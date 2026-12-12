@@ -4,12 +4,12 @@
 
 #[path = "animation/channel.rs"]
 mod channel;
+#[path = "animation/成分の読み取り.rs"]
+mod 成分の読み取り;
 #[path = "animation/旧版のアニメーションの読み取り.rs"]
 mod 旧版のアニメーションの読み取り;
 #[path = "animation/旧版のチャンネルの読み取り.rs"]
 mod 旧版のチャンネルの読み取り;
-#[path = "animation/成分の読み取り.rs"]
-mod 成分の読み取り;
 
 use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError, バイト列の読み書きError};
 use crate::asset::{アニメーションクリップ, クリップの時刻の範囲, ジョイントのキーの組, スキンデータdef::スキンデータ};

@@ -8,8 +8,8 @@ mod channel;
 #[path = "animation/旧版のアニメーションの書き込み.rs"]
 mod 旧版のアニメーションの書き込み;
 
-use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError};
 use crate::asset::アニメーションクリップ;
+use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError};
 use blitz_math::{クォータニオン, 位置, 位置の毎秒の接線, 倍率の毎秒の接線, 毎秒の接線, 軸ごとの倍率};
 
 use super::super::bytes::書込先;

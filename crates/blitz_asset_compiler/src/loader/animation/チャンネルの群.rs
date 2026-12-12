@@ -16,13 +16,11 @@ pub(super) struct 読んだチャンネルの群 {
 }
 
 impl 読んだチャンネルの群 {
-    pub(super) fn try_fromアニメーション(
-        gltf: &読み込んだGltf,
-        アニメーション: &gltf::Animation<'_>,
-        関節添字の対応: &関節添字の対応,
-        ジョイント数: usize,
-    ) -> Result<Self, ソースのglTFのreadError> {
-        let mut 群 = Self { ジョイントごとのチャンネルlist: vec![ジョイントの秒で書いたチャンネル::empty(); ジョイント数], 長さ: 秒::default() };
+    pub(super) fn try_fromアニメーション(gltf: &読み込んだGltf, アニメーション: &gltf::Animation<'_>, 関節添字の対応: &関節添字の対応, ジョイント数: usize) -> Result<Self, ソースのglTFのreadError> {
+        let mut 群 = Self {
+            ジョイントごとのチャンネルlist: vec![ジョイントの秒で書いたチャンネル::empty(); ジョイント数],
+            長さ: 秒::default(),
+        };
         for チャンネル in アニメーション.channels() {
             let 対象ノード添字 = チャンネル.target().node().index();
             let Some(&ジョイント添字) = 関節添字の対応.グローバルノードから新添字.get(&対象ノード添字) else {

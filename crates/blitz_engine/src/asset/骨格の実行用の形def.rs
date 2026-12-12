@@ -3,10 +3,10 @@
 
 #[path = "骨格の実行用の形def/クリップの番号def.rs"]
 mod クリップの番号def;
-#[path = "骨格の実行用の形def/番号付きクリップdef.rs"]
-mod 番号付きクリップdef;
 #[path = "骨格の実行用の形def/番号付きの関節def.rs"]
 mod 番号付きの関節def;
+#[path = "骨格の実行用の形def/番号付きクリップdef.rs"]
+mod 番号付きクリップdef;
 #[path = "骨格の実行用の形def/骨の番号def.rs"]
 mod 骨の番号def;
 #[path = "骨格の実行用の形def/骨格の実行用の形の生成error.rs"]
@@ -17,8 +17,8 @@ use std::collections::BTreeMap;
 use super::スキンデータdef::スキンデータ;
 
 pub use クリップの番号def::クリップの番号;
-pub use 番号付きクリップdef::番号付きクリップ;
 pub use 番号付きの関節def::番号付きの関節;
+pub use 番号付きクリップdef::番号付きクリップ;
 pub use 骨の番号def::骨の番号;
 pub use 骨格の実行用の形の生成error::骨格の実行用の形の生成Error;
 
@@ -103,7 +103,9 @@ fn check番号の重なりとジョイント数(クリップlist: &[番号付き
         クリップの番号の初出.insert(クリップ.クリップの番号(), クリップ添字);
         let チャンネル数 = クリップ.クリップ().ジョイントチャンネルlist().len();
         if チャンネル数 != 関節数 {
-            return Err(骨格の実行用の形の生成Error::クリップのジョイント数不一致 { クリップ添字, チャンネル数, 関節数 });
+            return Err(骨格の実行用の形の生成Error::クリップのジョイント数不一致 {
+                クリップ添字, チャンネル数, 関節数
+            });
         }
     }
     Ok(())

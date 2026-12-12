@@ -1,9 +1,9 @@
 //! アニメーションのキーが持つ値と毎秒の接線の、成分の配列からの読み取り。平行移動・回転・スケールの3つの成分ごとに、値を作る関数と接線を作る関数を持つ。
 //! 版8の読み取りと、値だけを持つ古い版の読み取りが共有する。
 
-use crate::asset::TRSの成分の生成Error;
 use crate::asset::TRSの成分Kind;
-use crate::asset::実行時形式::{アニメーションの読み書きError, バイト列の読み書きError, シーン内容の読み書きError};
+use crate::asset::TRSの成分の生成Error;
+use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError, バイト列の読み書きError};
 use blitz_math::{クォータニオン, ローカル, 位置, 位置の毎秒の接線, 倍率の毎秒の接線, 毎秒の接線, 軸ごとの倍率};
 
 use super::super::super::bytes::読取位置;

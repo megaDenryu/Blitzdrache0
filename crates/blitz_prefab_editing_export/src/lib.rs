@@ -7,14 +7,14 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
-#[path = "スキンの形の重みの表def.rs"]
-mod スキンの形の重みの表def;
 #[path = "どこにも無い骨を指す重みの数def.rs"]
 mod どこにも無い骨を指す重みの数def;
 #[path = "まとめるメッシュdef.rs"]
 mod まとめるメッシュdef;
 #[path = "まとめ方の閾値def.rs"]
 mod まとめ方の閾値def;
+#[path = "スキンの形の重みの表def.rs"]
+mod スキンの形の重みの表def;
 #[path = "プレハブの書き出しerror.rs"]
 mod プレハブの書き出しerror;
 #[path = "動く部分木の根def.rs"]

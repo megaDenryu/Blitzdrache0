@@ -6,5 +6,7 @@ use super::キーフレームのチャンネルの生成error::チャンネル�
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum アニメーションクリップの生成Error {
     #[error("ジョイント{ジョイント添字}の{成分:?}のチャンネルが不変条件を破る: {理由}")]
-    チャンネルの破れ { ジョイント添字: usize, 成分: TRSの成分Kind, 理由: チャンネルの生成Error },
+    チャンネルの破れ {
+        ジョイント添字: usize, 成分: TRSの成分Kind, 理由: チャンネルの生成Error
+    },
 }

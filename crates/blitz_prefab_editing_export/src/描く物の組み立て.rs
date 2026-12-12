@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use blitz_engine::{プレハブで描く物, マテリアルデータ, 材質の添字, 根の添字};
 use blitz_math::{ローカル, 変換};
 use blitz_model_editing_core::{位相つきのメッシュ, 形の識別子, 材質の識別子};
-use blitz_model_runtime_mesh::{to材質の並び順の鍵, try_toメッシュデータと元の頂点の番号, 材質スロットの割り振り, 元の頂点の番号つきのメッシュ};
+use blitz_model_runtime_mesh::{to材質の並び順の鍵, try_toメッシュデータと元の頂点の番号, 元の頂点の番号つきのメッシュ, 材質スロットの割り振り};
 use blitz_prefab_editing_core::プレハブ;
 
 use crate::まとめるメッシュdef::まとめるメッシュ;
@@ -15,7 +15,9 @@ use crate::形の置き場所def::形の置き場所;
 use crate::材質の表を組む::try_材質の表を組む;
 use crate::置き方の計画Error;
 
-pub(crate) fn try_描く物と材質の表を組む(プレハブ: &プレハブ, 置き場所の列: &[形の置き場所], 重みの表: &スキンの形の重みの表) -> Result<(Vec<プレハブで描く物>, Vec<マテリアルデータ>), プレハブの書き出しError> {
+pub(crate) fn try_描く物と材質の表を組む(
+    プレハブ: &プレハブ, 置き場所の列: &[形の置き場所], 重みの表: &スキンの形の重みの表
+) -> Result<(Vec<プレハブで描く物>, Vec<マテリアルデータ>), プレハブの書き出しError> {
     let 形の集合: BTreeSet<_> = 置き場所の列.iter().map(|置き場所| 置き場所.根と形().1).collect();
     let mut 形ごとの材料 = BTreeMap::new();
     let mut 材質の鍵 = BTreeSet::new();

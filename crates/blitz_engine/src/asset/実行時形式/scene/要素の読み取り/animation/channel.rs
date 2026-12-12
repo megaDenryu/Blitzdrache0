@@ -2,7 +2,7 @@
 //! キーの時刻の順と範囲は、アニメーションクリップを整数の時刻のキーから作る口が確かめる。
 //! 参照: `_doc/設計/アセット実行時形式.md`「シーン内容の版8」
 
-use crate::asset::実行時形式::{アニメーションの読み書きError, バイト列の読み書きError, シーン内容の読み書きError};
+use crate::asset::実行時形式::{アニメーションの読み書きError, シーン内容の読み書きError, バイト列の読み書きError};
 use crate::asset::{クリップの中の時刻, チャンネルの値, 実行用のキー};
 use blitz_timeline::タイムラインの時間差;
 
@@ -15,7 +15,9 @@ const 区間の式の判別値長: usize = 1;
 const 単精度長: usize = 4;
 
 pub(super) fn try_読む<値: チャンネルの値, const 成分数: usize>(
-    入力: &mut 読取位置<'_>, 値を作る: fn([f32; 成分数]) -> Result<値, シーン内容の読み書きError>, 接線を作る: fn([f32; 成分数]) -> Result<値::接線, シーン内容の読み書きError>
+    入力: &mut 読取位置<'_>,
+    値を作る: fn([f32; 成分数]) -> Result<値, シーン内容の読み書きError>,
+    接線を作る: fn([f32; 成分数]) -> Result<値::接線, シーン内容の読み書きError>,
 ) -> Result<Option<Vec<実行用のキー<値>>>, シーン内容の読み書きError> {
     match 入力.try_u8()? {
         0 => Ok(None),
@@ -25,7 +27,9 @@ pub(super) fn try_読む<値: チャンネルの値, const 成分数: usize>(
 }
 
 fn try_キーlistを読む<値: チャンネルの値, const 成分数: usize>(
-    入力: &mut 読取位置<'_>, 値を作る: fn([f32; 成分数]) -> Result<値, シーン内容の読み書きError>, 接線を作る: fn([f32; 成分数]) -> Result<値::接線, シーン内容の読み書きError>
+    入力: &mut 読取位置<'_>,
+    値を作る: fn([f32; 成分数]) -> Result<値, シーン内容の読み書きError>,
+    接線を作る: fn([f32; 成分数]) -> Result<値::接線, シーン内容の読み書きError>,
 ) -> Result<Vec<実行用のキー<値>>, シーン内容の読み書きError> {
     let 最小要素長 = 時刻長 + 単精度長 * 成分数 * 3 + 区間の式の判別値長;
     let 件数 = 入力.try_件数(最小要素長)?;
@@ -40,7 +44,9 @@ fn try_キーlistを読む<値: チャンネルの値, const 成分数: usize>(
 }
 
 fn try_キーを読む<値: チャンネルの値, const 成分数: usize>(
-    入力: &mut 読取位置<'_>, 値を作る: fn([f32; 成分数]) -> Result<値, シーン内容の読み書きError>, 接線を作る: fn([f32; 成分数]) -> Result<値::接線, シーン内容の読み書きError>
+    入力: &mut 読取位置<'_>,
+    値を作る: fn([f32; 成分数]) -> Result<値, シーン内容の読み書きError>,
+    接線を作る: fn([f32; 成分数]) -> Result<値::接線, シーン内容の読み書きError>,
 ) -> Result<実行用のキー<値>, シーン内容の読み書きError> {
     let 時刻 = try_時刻を読む(入力)?;
     let キーの値 = 値を作る(try_成分を読む(入力)?)?;
