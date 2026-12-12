@@ -8,10 +8,10 @@ use blitz_engine::チャンク座標;
 use blitz_math::大域ワールド位置;
 use blitz_render::出どころを名指したレンダラー;
 
-use super::try_束idを作る;
 use crate::draw_bundle_ledger::{描画束の出し入れ, 描画束の台帳};
 use crate::streaming::ストリーミング配線;
 use crate::動いている世界Error;
+use crate::描画束の番号の割り当て::try_チャンクの束idを作る;
 
 impl ストリーミング配線 {
     /// 描画対象数へ複製の指定を渡さないのは、複製配置がベンチ専用の機能でありチャンクの実体を歪めるためである。
@@ -19,7 +19,7 @@ impl ストリーミング配線 {
     pub(super) fn try_描画束を追加する(
         &mut self, レンダラー: 出どころを名指したレンダラー<'_>, 台帳: &mut 描画束の台帳, 座標: チャンク座標, 大域ずらし量: 大域ワールド位置
     ) -> Result<(), 動いている世界Error> {
-        let 束id = try_束idを作る(座標)?;
+        let 束id = try_チャンクの束idを作る(座標)?;
         let Some(シーン) = self.調停.try_take_gpu転送するシーンデータ(座標)? else {
             return Err(動いている世界Error::ストリーミング準備済みデータ不在(座標));
         };

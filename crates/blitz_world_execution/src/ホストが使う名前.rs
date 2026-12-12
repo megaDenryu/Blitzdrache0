@@ -1,8 +1,8 @@
 //! ウインドウとイベントループを持つホストが、世界実行を組み立てて進めるための公開の名前。
 
 // 世界実行の入口の全メソッドを実装するホスト側の包みが、下位のクレートへ直接依存せず署名を書けるようにする。
-pub use blitz_engine::カタログ;
 pub use blitz_engine::高さ場::高さ場のreadError;
+pub use blitz_engine::{アセットの識別子の表記, カタログ};
 pub use blitz_game::確定済みの操作入力;
 pub use blitz_math::{ラジアン, 大域ワールド位置, 秒};
 pub use blitz_render::フレーム描画入力def::動く個体の大域の位置と向きの指定;
@@ -25,6 +25,7 @@ pub use crate::再生の選択肢の名前def::再生の選択肢の名前;
 pub use crate::再生の選択肢の名前の生成error::再生の選択肢の名前の生成Error;
 pub use crate::再生の選択肢の検索error::再生の選択肢の検索Error;
 pub use crate::再生の選択肢の項目def::再生の選択肢の項目;
+pub use crate::出したコピーの表def::{コピーの置き場所, コピーを出す要求, 出したコピー, 出したコピーのハンドル, 出し入れの要求, 出し入れの要求List, 読んだ実行用のプレハブ};
 pub use crate::刻み数ぶんの固定刻みを回す::try_刻み数ぶんの固定刻みを回す;
 pub use crate::動く個体の描画先def::動く個体の描画先;
 pub use crate::声の再生の指示def::{声の再生の指示, 声を出した回};

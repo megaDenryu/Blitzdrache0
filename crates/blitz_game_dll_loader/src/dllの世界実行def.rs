@@ -70,6 +70,15 @@ impl 世界実行の入口 for DLLの世界実行 {
     fn 人物の名簿と台本を差し替える(&mut self, 準備: 人物の名簿と台本の差し替えの準備) {
         self.中身.呼び出すmut(|中身| 中身.人物の名簿と台本を差し替える(準備));
     }
+    fn to使うプレハブlist(&self) -> Vec<アセットの識別子の表記> {
+        self.中身.呼び出す(|中身| 中身.to使うプレハブlist())
+    }
+    fn set使うプレハブ(&mut self, 読んだプレハブlist: Vec<読んだ実行用のプレハブ>) {
+        self.中身.呼び出すmut(|中身| 中身.set使うプレハブ(読んだプレハブlist));
+    }
+    fn take出し入れの要求list(&mut self) -> 出し入れの要求List {
+        self.中身.呼び出すmut(|中身| 中身.take出し入れの要求list())
+    }
     fn find描画束の動く個体の宣言(&self, 束id: 描画束ID) -> Vec<動く個体の宣言> {
         self.中身.呼び出す(|中身| 中身.find描画束の動く個体の宣言(束id))
     }
