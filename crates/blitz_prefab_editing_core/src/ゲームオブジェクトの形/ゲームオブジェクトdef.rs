@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::形の識別子;
 
 use super::{Transform付きゲームオブジェクト, 整理用ゲームオブジェクト};
-use crate::{ゲームオブジェクトの名前, ローカル変換};
+use crate::{アセットの識別子, ゲームオブジェクトの名前, ローカル変換};
 
 /// ゲームオブジェクトとは、ゲームオブジェクトの木のノードが持つ種類別の値のことである。
 #[derive(Debug, Clone, PartialEq)]
@@ -18,7 +18,7 @@ pub enum ゲームオブジェクト {
         /// 親の空間での置き方。
         ローカル変換: ローカル変換,
         /// 配置するプレハブ。
-        参照先: crate::アセットの識別子,
+        参照先: アセットの識別子,
     },
     /// 整理用ゲームオブジェクト。
     整理用(整理用ゲームオブジェクト),
@@ -65,7 +65,7 @@ impl ゲームオブジェクト {
     }
 
     /// 配置したプレハブの参照先。
-    pub fn インスタンスの参照先(&self) -> Option<crate::アセットの識別子> {
+    pub fn インスタンスの参照先(&self) -> Option<アセットの識別子> {
         match self {
             Self::整理用(_) | Self::Transform付き(_) => None,
             Self::プレハブのインスタンス { 参照先, .. } => Some(*参照先),

@@ -4,10 +4,11 @@
 
 use std::sync::Arc;
 
+use blitz_editor_core::アセットの参照の表;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::形の識別子;
 
-use crate::{ゲームオブジェクトの名前, コンポーネント, ローカル変換, 共有される形, 形の名前};
+use crate::{アセットの識別子, ゲームオブジェクトの名前, コンポーネント, ローカル変換, 共有される形, 形の名前};
 
 /// 兄弟の中の添字とは、親の子の列の中の位置(0から数える)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -84,9 +85,9 @@ pub enum 新しいゲームオブジェクトの中身 {
         /// 親の空間での置き方。
         ローカル変換: ローカル変換,
         /// 配置するプレハブ。
-        参照先: crate::アセットの識別子,
+        参照先: アセットの識別子,
         /// 配置する直前の閉路の確認に使う表。
-        参照の表: Arc<blitz_editor_core::アセットの参照の表>,
+        参照の表: Arc<アセットの参照の表>,
     },
     /// 整理用ゲームオブジェクトを作る。
     整理用 {

@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::形の識別子;
-use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの識別子, プレハブ};
+use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, ゲームオブジェクト, ゲームオブジェクトの識別子, プレハブ};
 use thiserror::Error;
 
 use crate::まとめ方の閾値;
@@ -62,7 +62,7 @@ impl 置き方の計画 {
     }
 }
 
-pub(super) fn try_配置する物(識別子: ゲームオブジェクトの識別子, 物: &ゲームオブジェクト) -> Result<Option<&blitz_prefab_editing_core::Transform付きゲームオブジェクト>, 置き方の計画Error> {
+pub(super) fn try_配置する物(識別子: ゲームオブジェクトの識別子, 物: &ゲームオブジェクト) -> Result<Option<&Transform付きゲームオブジェクト>, 置き方の計画Error> {
     match 物 {
         ゲームオブジェクト::整理用(_) => Ok(None),
         ゲームオブジェクト::Transform付き(物) => Ok(Some(物)),
