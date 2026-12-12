@@ -83,6 +83,12 @@ impl プレハブの先頭データの素データ {
             .collect()
     }
 
+    // 先頭データから、開かずに型を求めるための材料を作る。根の子は、先行順の列のうち親が根のノードであり、兄弟の順に並ぶ。参照先の表記が正しくなければ断る。
+    pub(crate) fn try_toプレハブの型の材料(&self) -> Result<crate::プレハブの型の材料, アセットの識別子の生成Error> {
+        let 根の子list = self.ノードlist.iter().filter_map(ノード素データ::try_to根の子の型の出どころ).collect::<Result<_, _>>()?;
+        Ok(crate::プレハブの型の材料::from根の子と宣言(根の子list, &self.宣言list))
+    }
+
     // 先頭データに書いてあるアセットの識別子。32桁の16進の表記でなければ断る。
     pub(crate) fn try_toアセットの識別子(&self) -> Result<アセットの識別子, アセットの識別子の生成Error> {
         アセットの識別子::try_from表記(&self.アセットの識別子)
