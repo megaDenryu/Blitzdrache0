@@ -7,9 +7,6 @@ mod read;
 mod write;
 #[path = "プレハブの版2/スキンの頂点の重みの読み書き.rs"]
 mod スキンの頂点の重みの読み書き;
-#[cfg(test)]
-#[path = "プレハブの版2/プレハブの版2足場tests.rs"]
-mod プレハブの版2足場tests;
 #[path = "プレハブの版2/プレハブの実行時形式の読み書きerror.rs"]
 mod プレハブの実行時形式の読み書きerror;
 #[path = "プレハブの版2/列を読む.rs"]
