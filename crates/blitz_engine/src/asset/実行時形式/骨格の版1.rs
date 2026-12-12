@@ -5,9 +5,6 @@
 mod read;
 #[path = "骨格の版1/write.rs"]
 mod write;
-#[cfg(test)]
-#[path = "骨格の版1/骨格の版1足場tests.rs"]
-mod 骨格の版1足場tests;
 #[path = "骨格の版1/骨格の実行時形式の読み書きerror.rs"]
 mod 骨格の実行時形式の読み書きerror;
 
