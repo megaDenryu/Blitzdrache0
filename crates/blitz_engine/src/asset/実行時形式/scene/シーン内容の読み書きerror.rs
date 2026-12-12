@@ -8,7 +8,7 @@ use super::super::材質割当の確認error::材質割当の確認Error;
 use crate::asset::instance::インスタンス群の生成Error;
 use crate::asset::テクスチャの格納::格納済みテクスチャの生成Error;
 use crate::asset::地形詳細段のメッシュ群::地形LODメッシュ群の生成Error;
-use crate::asset::{TRSの成分の生成Error, アニメーションクリップの生成Error, ジョイントの生成Error, チャンネルの生成Error, メッシュ頂点属性の生成Error};
+use crate::asset::{TRSの成分の生成Error, アニメーションクリップの生成Error, ジョイントの生成Error, チャンネルの生成Error, メッシュ頂点属性の生成Error, 秒で書いたキーの列からの生成Error};
 use crate::静的物理形状::静的物理形状の生成Error;
 
 #[path = "シーン内容の読み書きerror/アニメーションの読み書きerror.rs"]
@@ -60,6 +60,8 @@ pub enum シーン内容の読み書きError {
     ジョイント不正(#[from] ジョイントの生成Error),
     #[error("アニメーションクリップが条件を満たさない: {0}")]
     アニメーションクリップ不正(#[from] アニメーションクリップの生成Error),
+    #[error("秒で書いたアニメーションのキーの列が条件を満たさない: {0}")]
+    秒で書いたキーの列不正(#[from] 秒で書いたキーの列からの生成Error),
     #[error("アニメーションのチャンネルが条件を満たさない: {0}")]
     チャンネル不正(#[from] チャンネルの生成Error),
     #[error("静的物理形状が条件を満たさない: {0}")]

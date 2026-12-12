@@ -18,12 +18,16 @@ mod v5;
 mod v6;
 #[path = "scene/v7.rs"]
 mod v7;
+#[path = "scene/v8.rs"]
+mod v8;
 #[path = "scene/シーン内容の読み書きerror.rs"]
 mod シーン内容の読み書きerror;
 #[path = "scene/テクスチャ格納形式のタグ.rs"]
 mod テクスチャ格納形式のタグ;
 #[path = "scene/メッシュ要素のバイト長.rs"]
 pub(crate) mod メッシュ要素のバイト長;
+#[path = "scene/区間の式のタグ.rs"]
+mod 区間の式のタグ;
 #[path = "scene/描画形状のタグ.rs"]
 pub(crate) mod 描画形状のタグ;
 #[path = "scene/複数材質の本体.rs"]
@@ -49,7 +53,7 @@ pub(in crate::asset) fn checkマテリアル係数(値: f32) -> Result<(), 材�
 }
 
 pub fn try_シーンを実行時形式へ格納する(シーン: &シーンデータ) -> Result<Vec<u8>, アセットの実行時形式の読み書きError> {
-    v7::try_シーン内容を格納する(シーン)
+    v8::try_シーン内容を格納する(シーン)
 }
 
 pub fn try_実行時形式からシーンを読む(バイト列: &[u8]) -> Result<シーンデータ, アセットの実行時形式の読み書きError> {
@@ -79,5 +83,6 @@ pub fn try_実行時形式からシーンを読む(バイト列: &[u8]) -> Resul
         アセット形式のバージョン::V5 => Ok(v5::try_シーン内容を読む(アセット.内容)?),
         アセット形式のバージョン::V6 => Ok(v6::try_シーン内容を読む(アセット.内容)?),
         アセット形式のバージョン::V7 => Ok(v7::try_シーン内容を読む(アセット.内容)?),
+        アセット形式のバージョン::V8 => Ok(v8::try_シーン内容を読む(アセット.内容)?),
     }
 }
