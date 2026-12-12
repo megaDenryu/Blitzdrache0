@@ -35,7 +35,7 @@ impl ファイルのタブの領域 {
     }
 
     /// egui を実行する前の入力から、Ctrl+Tab と Ctrl+Shift+Tab のキーを外し、タブを替える求めとして受ける。外さないと、egui が部品の焦点の移動として処理し、Tab の受け手(物のモードと形の編集のモードの切り替え)にも届く。
-    pub(crate) fn Ctrlを押したTabキーを入力から外して受ける(&mut self, 入力: &mut egui::RawInput) {
+    pub(crate) fn ctrlを押したtabキーを入力から外して受ける(&mut self, 入力: &mut egui::RawInput) {
         let mut 外した求めlist = Vec::new();
         入力.events.retain(|出来事| {
             let egui::Event::Key { key: egui::Key::Tab, pressed: true, modifiers, .. } = 出来事 else {
