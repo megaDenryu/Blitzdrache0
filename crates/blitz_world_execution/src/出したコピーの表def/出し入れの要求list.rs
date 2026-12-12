@@ -18,9 +18,4 @@ impl 出し入れの要求List {
     pub fn 要求list(&self) -> &[出し入れの要求] {
         &self.要求list
     }
-
-    /// 要求が1件も無いか。
-    pub fn 空か(&self) -> bool {
-        self.要求list.is_empty()
-    }
 }

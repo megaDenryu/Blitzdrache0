@@ -9,6 +9,9 @@ pub struct 出したコピーの個体の描画先 {
     個体添字: u32, // 描画対象の個体変換列の中での個体の並び順
 }
 
+impl blitz_design::M不変Data for 出したコピーの個体の描画先 {}
+impl blitz_design::MValueObject for 出したコピーの個体の描画先 {}
+
 impl 出したコピーの個体の描画先 {
     pub(super) fn new(描画対象: 描画対象の添字, 個体添字: u32) -> Self {
         Self { 描画対象, 個体添字 }
