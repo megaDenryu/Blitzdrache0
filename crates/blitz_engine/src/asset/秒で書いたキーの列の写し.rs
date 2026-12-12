@@ -62,7 +62,7 @@ impl キーの写し方 {
     // 1つのチャンネルを実行用のキーの列へ写す(規則3〜5)。
     fn try_toキーlist<値: チャンネルの値>(&self, ジョイント添字: usize, チャンネル: 秒で書いたチャンネル<値>) -> Result<Vec<実行用のキー<値>>, 秒で書いたキーの列からの生成Error> {
         let (時刻list, 値list, 補間) = チャンネル.into時刻listと値listと補間();
-        let 接線の組list = to接線の組list::<値>(find三次スプラインの接線list(&補間), 値list.len()).ok_or(秒で書いたキーの列からの生成Error::列の長さが食い違う { ジョイント添字, 成分: 値::成分 })?;
+        let 接線の組list = to接線の組list::<値>(find三次スプラインの接線list::<値>(&補間), 値list.len()).ok_or(秒で書いたキーの列からの生成Error::列の長さが食い違う { ジョイント添字, 成分: 値::成分 })?;
         if 時刻list.len() != 値list.len() {
             return Err(秒で書いたキーの列からの生成Error::列の長さが食い違う { ジョイント添字, 成分: 値::成分 });
         }
@@ -130,8 +130,11 @@ fn calc区間の式kind<値: チャンネルの値>(補間: &秒で書いたキ�
     }
 }
 
+/// キーごとの入りの接線の列と出の接線の列の組。
+type 入りと出の接線の列<'列, 値> = (&'列 [<値 as チャンネルの値>::接線], &'列 [<値 as チャンネルの値>::接線]);
+
 // CUBICSPLINE なら入りと出の接線の列の組、STEP と LINEAR なら None。
-fn find三次スプラインの接線list<接線>(補間: &秒で書いたキーの補間<接線>) -> Option<(&[接線], &[接線])> {
+fn find三次スプラインの接線list<値: チャンネルの値>(補間: &秒で書いたキーの補間<値::接線>) -> Option<入りと出の接線の列<'_, 値>> {
     match 補間 {
         秒で書いたキーの補間::ステップ | 秒で書いたキーの補間::線形 => None,
         秒で書いたキーの補間::三次スプライン { 入りの接線list, 出の接線list } => Some((入りの接線list.as_slice(), 出の接線list.as_slice())),
@@ -139,7 +142,7 @@ fn find三次スプラインの接線list<接線>(補間: &秒で書いたキー
 }
 
 // キーごとの入りと出の接線の組の列。CUBICSPLINE は渡された列をそのまま、STEP と LINEAR は0の接線を使う(規則4)。CUBICSPLINE の列の長さがキーの数と違えば None。
-fn to接線の組list<値: チャンネルの値>(接線の列: Option<(&[値::接線], &[値::接線])>, キーの数: usize) -> Option<Vec<(値::接線, 値::接線)>> {
+fn to接線の組list<値: チャンネルの値>(接線の列: Option<入りと出の接線の列<'_, 値>>, キーの数: usize) -> Option<Vec<(値::接線, 値::接線)>> {
     match 接線の列 {
         None => Some(vec![(値::zeroの接線(), 値::zeroの接線()); キーの数]),
         Some((入りの接線list, 出の接線list)) if 入りの接線list.len() == キーの数 && 出の接線list.len() == キーの数 => Some(入りの接線list.iter().copied().zip(出の接線list.iter().copied()).collect()),
