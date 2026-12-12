@@ -12,7 +12,7 @@ use blitz_editor_core::{保存先の今の様子, 外の書き換えKind};
 
 /// 読み直しを見合わせる事情とは、再生中か・ドラッグの途中か・文字や数を打っている最中かの組のことである。どれかが真なら、読み直しは次の時機へ回る。
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub(super) struct 読み直しを見合わせる事情 {
+pub(in crate::エディターdef) struct 読み直しを見合わせる事情 {
     再生中か: bool,
     ドラッグの途中か: bool,
     文字や数を打っているか: bool,
@@ -28,19 +28,19 @@ impl MValueObject for 読み直しの判定 {}
 impl 読み直しを見合わせる事情 {
     /// 再生中かを置き換えた事情。
     #[must_use]
-    pub(super) fn with再生中か(self, 再生中か: bool) -> Self {
+    pub(in crate::エディターdef) fn with再生中か(self, 再生中か: bool) -> Self {
         Self { 再生中か, ..self }
     }
 
     /// ドラッグの途中かを置き換えた事情。
     #[must_use]
-    pub(super) fn withドラッグの途中か(self, ドラッグの途中か: bool) -> Self {
+    pub(in crate::エディターdef) fn withドラッグの途中か(self, ドラッグの途中か: bool) -> Self {
         Self { ドラッグの途中か, ..self }
     }
 
     /// 文字や数を打っている最中かを置き換えた事情。
     #[must_use]
-    pub(super) fn with文字や数を打っているか(self, 文字や数を打っているか: bool) -> Self {
+    pub(in crate::エディターdef) fn with文字や数を打っているか(self, 文字や数を打っているか: bool) -> Self {
         Self { 文字や数を打っているか, ..self }
     }
 
