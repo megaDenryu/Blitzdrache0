@@ -51,6 +51,10 @@ impl 軸ごとの倍率 {
     pub(crate) fn 内部ベクトル(&self) -> Vec3 {
         Vec3::from_array(self.成分)
     }
+
+    pub(crate) fn from内部(内部: Vec3) -> Self {
+        Self { 成分: 内部.to_array() }
+    }
 }
 
 impl Default for 軸ごとの倍率 {

@@ -112,6 +112,20 @@ mod 逆慣性テンソルdef;
 mod 透視投影の量def;
 #[path = "frame/面積ベクトルdef.rs"]
 mod 面積ベクトルdef;
+#[path = "frame/エルミートの重み.rs"]
+mod エルミートの重み;
+#[path = "frame/エルミート補間の単位化の十分条件.rs"]
+mod エルミート補間の単位化の十分条件;
+#[path = "frame/三成分の接線の生成error.rs"]
+mod 三成分の接線の生成error;
+#[path = "frame/三成分の補間の計算.rs"]
+mod 三成分の補間の計算;
+#[path = "frame/位置の毎秒の接線def.rs"]
+mod 位置の毎秒の接線def;
+#[path = "frame/倍率の毎秒の接線def.rs"]
+mod 倍率の毎秒の接線def;
+#[path = "frame/値の区間の式kind.rs"]
+mod 値の区間の式kind;
 
 pub use direction::方向;
 pub use displacement::変位;
@@ -128,6 +142,7 @@ pub use velocity::速度;
 pub use カメラ相対位置def::{カメラ相対位置, 大域ワールド位置の変換Error};
 pub use クォータニオンの生成error::クォータニオンの生成Error;
 pub use 区間の式kind::区間の式Kind;
+pub use 値の区間の式kind::値の区間の式Kind;
 pub use 区間の式の計算error::区間の式の計算Error;
 pub use 区間内の割合def::区間内の割合;
 pub use 区間内の割合の生成error::区間内の割合の生成Error;
@@ -140,6 +155,9 @@ pub use 平行投影の量def::平行投影の量;
 pub use 慣性テンソルdef::慣性テンソル;
 pub use 方向の生成error::方向の生成Error;
 pub use 毎秒の接線def::毎秒の接線;
+pub use 位置の毎秒の接線def::位置の毎秒の接線;
+pub use 倍率の毎秒の接線def::倍率の毎秒の接線;
+pub use 三成分の接線の生成error::三成分の接線の生成Error;
 pub use 毎秒の接線の生成error::毎秒の接線の生成Error;
 pub use 画素内ずらしdef::{画素内ずらし, 画素内ずらしの生成Error};
 pub use 符号付きの座標軸def::符号付きの座標軸;
