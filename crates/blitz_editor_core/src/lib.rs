@@ -24,6 +24,10 @@ mod テストツール;
 
 #[path = "アセットの参照の表def.rs"]
 mod アセットの参照の表def;
+#[path = "アセットの要約def.rs"]
+mod アセットの要約def;
+#[path = "アセットの要約の表def.rs"]
+mod アセットの要約の表def;
 #[path = "アセットの識別子def.rs"]
 mod アセットの識別子def;
 #[path = "アセットの識別子で開くerror.rs"]
@@ -340,6 +344,8 @@ mod 開いている編集ファイルの識別子の発行元def;
 mod 開発バージョンの番号def;
 
 pub use アセットの参照の表def::アセットの参照の表;
+pub use アセットの要約def::アセットの要約;
+pub use アセットの要約の表def::アセットの要約の表;
 pub use アセットの識別子def::{アセットの識別子, アセットの識別子の生成Error};
 pub use アセットの識別子で開くerror::アセットの識別子で開くError;
 pub use アセットの識別子と参照先def::アセットの識別子と参照先;
