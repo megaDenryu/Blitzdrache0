@@ -10,6 +10,10 @@ mod joint;
 mod pbr_material_data;
 #[path = "asset/static_trs.rs"]
 mod static_trs;
+#[path = "asset/trsの成分kind.rs"]
+mod trsの成分kind;
+#[path = "asset/trsの成分ごとの組def.rs"]
+mod trsの成分ごとの組def;
 #[path = "asset/trsの成分の生成error.rs"]
 mod trsの成分の生成error;
 #[path = "asset/アセットメタデータdef.rs"]
@@ -24,12 +28,16 @@ mod カタログ項目def;
 mod キーフレームのチャンネル;
 #[path = "asset/キーフレームのチャンネルの生成error.rs"]
 mod キーフレームのチャンネルの生成error;
+#[path = "asset/クリップの中の時刻def.rs"]
+mod クリップの中の時刻def;
+#[path = "asset/クリップの時刻の範囲def.rs"]
+mod クリップの時刻の範囲def;
 #[path = "asset/シーンデータdef.rs"]
 mod シーンデータdef;
 #[path = "asset/ジョイントの生成error.rs"]
 mod ジョイントの生成error;
-#[path = "asset/ジョイントアニメーションチャンネルdef.rs"]
-mod ジョイントアニメーションチャンネルdef;
+#[path = "asset/スケールのチャンネルの値.rs"]
+mod スケールのチャンネルの値;
 #[path = "asset/スキンデータdef.rs"]
 mod スキンデータdef;
 #[path = "asset/スキン頂点属性def.rs"]
@@ -88,8 +96,20 @@ mod 材質スロット割当def;
 mod 材質集合def;
 #[path = "asset/材質集合の生成error.rs"]
 mod 材質集合の生成error;
-#[path = "asset/補間方式.rs"]
-mod 補間方式;
+#[path = "asset/チャンネルの値.rs"]
+mod チャンネルの値;
+#[path = "asset/回転のチャンネルの値.rs"]
+mod 回転のチャンネルの値;
+#[path = "asset/実行用のキーdef.rs"]
+mod 実行用のキーdef;
+#[path = "asset/平行移動のチャンネルの値.rs"]
+mod 平行移動のチャンネルの値;
+#[path = "asset/秒で書いたキーの列からの生成error.rs"]
+mod 秒で書いたキーの列からの生成error;
+#[path = "asset/秒で書いたキーの列の写し.rs"]
+mod 秒で書いたキーの列の写し;
+#[path = "asset/秒で書いたチャンネルdef.rs"]
+mod 秒で書いたチャンネルdef;
 #[path = "asset/頂点の接線def.rs"]
 mod 頂点の接線def;
 #[path = "asset/頂点の接線の生成error.rs"]
@@ -102,16 +122,22 @@ pub use instance::{インスタンス群, インスタンス群の生成Error, �
 pub use joint::ジョイント;
 pub use pbr_material_data::{材質特徴集合, 金属粗さの物理ベース材質データ};
 pub use static_trs::静的TRS;
+pub use trsの成分kind::TRSの成分Kind;
 pub use trsの成分の生成error::TRSの成分の生成Error;
+pub use trsの成分ごとの組def::{TRSの成分ごとの組, ジョイントアニメーションチャンネル, ジョイントのキーの組, ジョイントの秒で書いたチャンネル};
 pub use アセットメタデータdef::アセットメタデータ;
 pub use アニメーションクリップdef::アニメーションクリップ;
 pub use アニメーションクリップの生成error::アニメーションクリップの生成Error;
 pub use カタログ項目def::カタログ項目;
 pub use キーフレームのチャンネル::チャンネル;
 pub use キーフレームのチャンネルの生成error::チャンネルの生成Error;
+pub use クリップの中の時刻def::{クリップの中の時刻, クリップの中の時刻の生成Error};
+pub use チャンネルの値::チャンネルの値;
+pub use 実行用のキーdef::実行用のキー;
+pub use 秒で書いたキーの列からの生成error::秒で書いたキーの列からの生成Error;
+pub use 秒で書いたチャンネルdef::{秒で書いたキーの補間, 秒で書いたチャンネル};
 pub use シーンデータdef::シーンデータ;
 pub use ジョイントの生成error::ジョイントの生成Error;
-pub use ジョイントアニメーションチャンネルdef::ジョイントアニメーションチャンネル;
 pub use スキンデータdef::スキンデータ;
 pub use スキン頂点属性def::スキン頂点属性;
 pub use テクスチャデータdef::テクスチャデータ;
@@ -146,7 +172,6 @@ pub use 材質スロットの識別子::材質スロットID;
 pub use 材質スロット割当def::材質スロット割当;
 pub use 材質集合def::材質集合;
 pub use 材質集合の生成error::材質集合の生成Error;
-pub use 補間方式::補間Kind;
 pub use 頂点の接線def::頂点の接線;
 pub use 頂点の接線の生成error::頂点の接線の生成Error;
 pub use 高さ場の標本数def::高さ場の標本数;
