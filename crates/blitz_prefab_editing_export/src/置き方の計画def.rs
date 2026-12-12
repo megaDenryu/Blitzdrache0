@@ -9,7 +9,7 @@ use thiserror::Error;
 
 use crate::まとめ方の閾値;
 use crate::動く部分木の根def::{計画の根, 計画の根の添字};
-use crate::形の分類::try_形を分類する;
+use crate::形の分類::{try_形を分類する, 最終結果の特徴};
 use crate::形の置き場所def::形の置き場所;
 use crate::根と形の走査::try_calc根ごとの配置;
 
@@ -46,7 +46,7 @@ impl<'プレハブ> 置き方の計画<'プレハブ> {
     pub(crate) fn try_fromプレハブ(プレハブ: &'プレハブ プレハブ, 閾値: まとめ方の閾値) -> Result<Self, 置き方の計画Error> {
         let mut 根の列 = Vec::new();
         let mut 形の置き場所の列 = Vec::new();
-        let mut 形の特徴 = BTreeMap::new();
+        let mut 形の特徴: BTreeMap<形の識別子, 最終結果の特徴<'プレハブ>> = BTreeMap::new();
         for (添字, (根, 配置)) in try_calc根ごとの配置(プレハブ.木())?.into_iter().enumerate() {
             根の列.push(根);
             try_形を分類する(プレハブ, 計画の根の添字::new(添字), 配置, 閾値, &mut 形の特徴, &mut 形の置き場所の列)?;

@@ -3,6 +3,7 @@
 use std::collections::{HashMap, HashSet};
 
 use blitz_design::{MEntity, MValueObject, M不変Data};
+use blitz_math::{クォータニオン, ローカル, 骨の局所};
 
 use super::試しの姿勢の計算::calcバインドの変換の逆;
 use super::{モデルの骨格の生成Error, 関節のバインド時のローカル, 関節のバインド時のローカルと逆バインド行列, 関節の添字, 骨, 骨の識別子};
@@ -48,7 +49,7 @@ impl モデルの骨格 {
     /// 関節の列の順に、関節ごとのバインド時のローカル(親の空間での位置と回転)と逆バインド行列(自分のバインドの変換の逆)を計算する。式は試しの姿勢の計算と同じであり、子の関節のバインド時のローカルは「親のバインドの変換の逆 × 自分のバインドの変換」である。
     pub fn calc関節ごとのバインド時のローカルと逆バインド行列list(&self) -> Vec<関節のバインド時のローカルと逆バインド行列> {
         let mut 関節list: Vec<関節のバインド時のローカルと逆バインド行列> = Vec::with_capacity(self.骨list.len());
-        let mut 関節の添字map = HashMap::with_capacity(self.骨list.len());
+        let mut 関節の添字map: HashMap<骨の識別子, (関節の添字, クォータニオン<骨の局所, ローカル>)> = HashMap::with_capacity(self.骨list.len());
         for (位置, 骨) in self.iter関節の順の骨().enumerate() {
             let 配置 = 骨.配置();
             let バインドの回転 = 配置.calcバインドの回転();
