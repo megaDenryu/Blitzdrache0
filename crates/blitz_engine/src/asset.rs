@@ -116,6 +116,8 @@ mod 秒で書いたチャンネルdef;
 mod 頂点の接線def;
 #[path = "asset/頂点の接線の生成error.rs"]
 mod 頂点の接線の生成error;
+#[path = "asset/骨格の実行用の形def.rs"]
+mod 骨格の実行用の形def;
 #[path = "asset/高さ場の標本数def.rs"]
 mod 高さ場の標本数def;
 pub use catalog::{カタログ, ファイルに書くカタログ};
@@ -166,6 +168,7 @@ pub use 実行時形式::{
     描画対象の読み書きError, 材質の読み書きError, 材質割当の確認Error, 音の波形の実行時形式の読み書きError, 高さ場の実行時形式の読み書きError,
 };
 pub use 実行時形式::{try_プレハブを実行時形式へ格納する, try_実行時形式からプレハブを読む, プレハブの実行時形式の読み書きError};
+pub use 実行時形式::{try_実行時形式から骨格を読む, try_骨格を実行時形式へ格納する, 骨格の実行時形式の読み書きError};
 pub use 実行時形式のファイルdef::*;
 pub use 実行用プレハブdef::{アセットの識別子の表記, プレハブで描く物, プレハブの生成Error, 元のゲームオブジェクトの番号, 動く部分木の根, 実行用プレハブ, 材質の添字, 根の添字};
 pub use 掌の向きdef::従法線の向きKind;
@@ -178,4 +181,5 @@ pub use 材質集合def::材質集合;
 pub use 材質集合の生成error::材質集合の生成Error;
 pub use 頂点の接線def::頂点の接線;
 pub use 頂点の接線の生成error::頂点の接線の生成Error;
+pub use 骨格の実行用の形def::{クリップの番号, 番号付きクリップ, 番号付きの関節, 骨の番号, 骨格の実行用の形, 骨格の実行用の形の生成Error};
 pub use 高さ場の標本数def::高さ場の標本数;

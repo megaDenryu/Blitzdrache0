@@ -28,7 +28,7 @@ pub(in crate::asset::実行時形式::scene) fn try_一覧を書く(出力: &mut
     Ok(())
 }
 
-fn try_クリップを書く(出力: &mut 書込先, クリップ: &アニメーションクリップ, ジョイント数: Option<usize>) -> Result<(), シーン内容の読み書きError> {
+pub(crate) fn try_クリップを書く(出力: &mut 書込先, クリップ: &アニメーションクリップ, ジョイント数: Option<usize>) -> Result<(), シーン内容の読み書きError> {
     let ジョイント数 = try_ジョイント数を確かめる(クリップ, ジョイント数)?;
     出力.try_件数(クリップ.名前().len())?;
     出力.バイト列(クリップ.名前().as_bytes());

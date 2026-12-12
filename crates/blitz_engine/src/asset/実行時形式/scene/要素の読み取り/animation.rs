@@ -21,7 +21,7 @@ pub(in crate::asset::実行時形式::scene) use 旧版のアニメーション�
 /// アニメーションの節を読む工程の署名。版ごとの組み立てが、自分の版の並びを読む工程をこの形で受け取る。
 pub(in crate::asset::実行時形式::scene) type アニメーション一覧を読む工程 = fn(&mut 読取位置<'_>, Option<&スキンデータ>) -> Result<Vec<アニメーションクリップ>, シーン内容の読み書きError>;
 
-const クリップ最小長: usize = 17; // 名前の長さ4 + クリップの長さ8 + ループするか1 + ジョイント数4
+pub(in crate::asset::実行時形式) const クリップ最小長: usize = 17; // 名前の長さ4 + クリップの長さ8 + ループするか1 + ジョイント数4
 const 文字バイト長: usize = 1;
 const ジョイントチャンネル最小長: usize = 3;
 
@@ -38,7 +38,7 @@ pub(in crate::asset::実行時形式::scene) fn try_一覧を読む(入力: &mut
     Ok(一覧)
 }
 
-fn try_クリップを読む(入力: &mut 読取位置<'_>, ジョイント数: usize) -> Result<アニメーションクリップ, シーン内容の読み書きError> {
+pub(in crate::asset::実行時形式) fn try_クリップを読む(入力: &mut 読取位置<'_>, ジョイント数: usize) -> Result<アニメーションクリップ, シーン内容の読み書きError> {
     let 名前長 = 入力.try_件数(文字バイト長)?;
     let 名前 = std::str::from_utf8(入力.try_バイト列(名前長)?).map_err(|_| バイト列の読み書きError::不正な文字列)?.to_owned();
     let 長さ = channel::try_時刻を読む(入力)?;

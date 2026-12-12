@@ -6,7 +6,7 @@ use blitz_math::{クォータニオン, ローカル, 位置, 変換, 軸ごと�
 use super::super::bytes::読取位置;
 use crate::asset::{joint::ジョイント, static_trs::静的TRS, trsの成分の生成error::TRSの成分の生成Error, スキンデータdef::スキンデータ, スキン頂点属性def::スキン頂点属性};
 
-const ジョイント最小長: usize = 105;
+pub(in crate::asset::実行時形式) const ジョイント最小長: usize = 105;
 
 pub(in crate::asset::実行時形式::scene) fn try_読む(入力: &mut 読取位置<'_>) -> Result<Option<スキンデータ>, シーン内容の読み書きError> {
     match 入力.try_u8()? {
@@ -26,7 +26,7 @@ pub(in crate::asset::実行時形式::scene) fn try_読む(入力: &mut 読取�
     }
 }
 
-fn try_ジョイントを読む(入力: &mut 読取位置<'_>, ジョイント添字: usize) -> Result<ジョイント, シーン内容の読み書きError> {
+pub(in crate::asset::実行時形式) fn try_ジョイントを読む(入力: &mut 読取位置<'_>, ジョイント添字: usize) -> Result<ジョイント, シーン内容の読み書きError> {
     let 親添字 = match 入力.try_u8()? {
         0 => None,
         1 => Some(入力.try_usize()?),
