@@ -20,7 +20,7 @@ pub(crate) fn try_書く(出力: &mut 書込先, スキン: Option<&スキンデ
     Ok(())
 }
 
-fn try_ジョイントを書く(出力: &mut 書込先, ジョイント: &ジョイント, ジョイント添字: usize) -> Result<(), シーン内容の読み書きError> {
+pub(crate) fn try_ジョイントを書く(出力: &mut 書込先, ジョイント: &ジョイント, ジョイント添字: usize) -> Result<(), シーン内容の読み書きError> {
     match ジョイント.親添字() {
         None => 出力.u8(0),
         Some(親添字) if 親添字 < ジョイント添字 => {

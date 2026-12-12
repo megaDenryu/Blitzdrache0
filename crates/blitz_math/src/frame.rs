@@ -29,14 +29,28 @@ mod two_tier_position_algebra;
 mod two_tier_position_error;
 #[path = "frame/velocity.rs"]
 mod velocity;
+#[path = "frame/エルミートの重み.rs"]
+mod エルミートの重み;
+#[path = "frame/エルミート補間の単位化の十分条件.rs"]
+mod エルミート補間の単位化の十分条件;
 #[path = "frame/カメラ相対位置def.rs"]
 mod カメラ相対位置def;
 #[path = "frame/クォータニオンの生成error.rs"]
 mod クォータニオンの生成error;
 #[path = "frame/ベクトル量.rs"]
 mod ベクトル量;
+#[path = "frame/三成分の接線の生成error.rs"]
+mod 三成分の接線の生成error;
+#[path = "frame/三成分の補間の計算.rs"]
+mod 三成分の補間の計算;
 #[path = "frame/位置と変位.rs"]
 mod 位置と変位;
+#[path = "frame/位置の毎秒の接線def.rs"]
+mod 位置の毎秒の接線def;
+#[path = "frame/倍率の毎秒の接線def.rs"]
+mod 倍率の毎秒の接線def;
+#[path = "frame/値の区間の式kind.rs"]
+mod 値の区間の式kind;
 #[path = "frame/区間の式kind.rs"]
 mod 区間の式kind;
 #[path = "frame/区間の式の計算error.rs"]
@@ -127,6 +141,10 @@ pub use two_tier_position_error::二段の位置の生成Error;
 pub use velocity::速度;
 pub use カメラ相対位置def::{カメラ相対位置, 大域ワールド位置の変換Error};
 pub use クォータニオンの生成error::クォータニオンの生成Error;
+pub use 三成分の接線の生成error::三成分の接線の生成Error;
+pub use 位置の毎秒の接線def::位置の毎秒の接線;
+pub use 倍率の毎秒の接線def::倍率の毎秒の接線;
+pub use 値の区間の式kind::値の区間の式Kind;
 pub use 区間の式kind::区間の式Kind;
 pub use 区間の式の計算error::区間の式の計算Error;
 pub use 区間内の割合def::区間内の割合;
