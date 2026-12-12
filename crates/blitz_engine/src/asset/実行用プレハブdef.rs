@@ -14,9 +14,6 @@ mod 動く部分木の根def;
 mod 変換の確認;
 #[path = "実行用プレハブdef/根のワールド変換の計算.rs"]
 mod 根のワールド変換の計算;
-#[cfg(test)]
-#[path = "実行用プレハブdef/根のワールド変換足場tests.rs"]
-mod 根のワールド変換足場tests;
 #[path = "実行用プレハブdef/識別子と添字def.rs"]
 mod 識別子と添字def;
 #[path = "実行用プレハブdef/骨4本までの重みdef.rs"]

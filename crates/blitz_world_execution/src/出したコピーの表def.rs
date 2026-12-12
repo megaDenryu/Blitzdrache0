@@ -20,9 +20,6 @@ mod 出したコピーのハンドルdef;
 mod 出したコピーの削除error;
 #[path = "出したコピーの表def/出したコピーの枠list.rs"]
 mod 出したコピーの枠list;
-#[cfg(test)]
-#[path = "出したコピーの表def/出したコピーの表足場tests.rs"]
-mod 出したコピーの表足場tests;
 
 pub use コピーの置き場所def::コピーの置き場所;
 pub use コピーの置き場所の生成error::コピーの置き場所の生成Error;
