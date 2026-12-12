@@ -784,6 +784,7 @@ dependencies = [
  "blitz_file",
  "blitz_math",
  "blitz_render",
+ "blitz_timeline",
  "thiserror 2.0.19",
 ]
 
