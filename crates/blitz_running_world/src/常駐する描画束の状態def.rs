@@ -17,15 +17,13 @@
 #[path = "常駐する描画束の状態def/登録の工程.rs"]
 mod 登録の工程;
 
-use blitz_render::{出どころを名指したレンダラー, 描画束ID, 描画束の影の出し方};
+use blitz_render::{出どころを名指したレンダラー, 描画束の影の出し方};
 
 use super::draw_bundle_ledger::描画束ごとの台帳の組;
 use crate::人物の箱の描画束def::人物の箱の描画束;
 use crate::動いている世界Error;
+use crate::描画束の番号の割り当て::人物の箱の束ID;
 use blitz_scene_conversion::{try_to束の描画入力, シーンを描画入力へ写す材料, 可視材料とプリミティブ描画項目の登録, 描画入力の変換Error, 描画対象の並べ方, 束の描画入力};
-
-pub(super) const 遠景の束ID: 描画束ID = 描画束ID::new(1);
-pub(super) const 人物の箱の束ID: 描画束ID = 描画束ID::new(2);
 
 /// 常駐する描画束の状態。遠景を持たない世界では遠景シーンが無いまま起動から終了まで動く。
 pub(super) struct 常駐する描画束の状態 {
