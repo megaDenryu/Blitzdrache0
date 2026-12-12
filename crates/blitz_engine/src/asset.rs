@@ -134,6 +134,7 @@ pub use カタログ項目def::カタログ項目;
 pub use キーフレームのチャンネル::チャンネル;
 pub use キーフレームのチャンネルの生成error::チャンネルの生成Error;
 pub use クリップの中の時刻def::{クリップの中の時刻, クリップの中の時刻の生成Error};
+pub use クリップの時刻の範囲def::{クリップの時刻の範囲, クリップの時刻の範囲の生成Error};
 pub use チャンネルの値def::チャンネルの値;
 pub use 共通の区間の式kind::共通の区間の式Kind;
 pub use 実行用のキーdef::実行用のキー;
