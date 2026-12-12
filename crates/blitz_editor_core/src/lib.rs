@@ -230,6 +230,8 @@ mod 操作の名前def;
 mod 操作の履歴def;
 #[path = "明示の保存error.rs"]
 mod 明示の保存error;
+#[path = "明示の保存kind.rs"]
+mod 明示の保存kind;
 #[path = "是正方法def.rs"]
 mod 是正方法def;
 #[path = "書き戻した結果def.rs"]
