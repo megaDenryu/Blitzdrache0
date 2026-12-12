@@ -373,7 +373,7 @@ crates/blitz_model_editing_view/src/どこにも無い骨を指す重みの数de
 crates/blitz_model_editing_view/src/ゲームの形のスキンの控えdef.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/インスタンスの参照先の表示def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/インスタンスの止まった所の控えdef.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
+crates/blitz_model_editing_view/src/インスタンスの止まった所の控えdef.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームオブジェクトのインスペクターの描画材料def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ゲームオブジェクトのインスペクターの木.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/ゲームオブジェクトのインスペクターdef/ファイルを映すパネルの値の実装.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)

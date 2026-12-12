@@ -36,6 +36,8 @@ mod uvの層の欄の材料def;
 mod uvの投影の押下def;
 #[path = "どこにも無い骨を指す重みの数def.rs"]
 mod どこにも無い骨を指す重みの数def;
+#[path = "インスタンスの止まった所の控えdef.rs"]
+mod インスタンスの止まった所の控えdef;
 #[path = "ゲームのコンポーネントの欄def.rs"]
 mod ゲームのコンポーネントの欄def;
 #[path = "ゲームのコンポーネントの欄のコマンドの計算.rs"]
@@ -246,6 +248,10 @@ mod 映しているゲームオブジェクトの選びdef;
 mod 映しているファイルdef;
 #[path = "映しているプレハブdef.rs"]
 mod 映しているプレハブdef;
+#[path = "映しているプレハブの外の状態def.rs"]
+mod 映しているプレハブの外の状態def;
+#[path = "求めた受け継ぐ型def.rs"]
+mod 求めた受け継ぐ型def;
 #[path = "映している形の材料def.rs"]
 mod 映している形の材料def;
 #[path = "映している形の選びdef.rs"]
