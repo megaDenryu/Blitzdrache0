@@ -6,7 +6,7 @@ use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 use blitz_game_catalog::{ゲームオブジェクトの識別子の番号, ゲームオブジェクトを指す値};
 
 /// ゲームオブジェクトの識別子とは、プレハブの木の中でゲームオブジェクト1つを指す整数のことである。根は0である。木が次に発行する番号を持ち、消した番号を使い回さない。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, serde::Serialize, serde::Deserialize)]
 pub struct ゲームオブジェクトの識別子(u32);
 
 impl M不変Data for ゲームオブジェクトの識別子 {}

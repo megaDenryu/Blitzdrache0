@@ -14,6 +14,8 @@ use crate::{アセットの識別子, アセットの識別子の生成Error, �
 pub(crate) struct プレハブの先頭データの素データ {
     pub(super) アセットの識別子: String,
     pub(super) 骨格のファイル: Option<String>, // 指す骨格のファイルのアセットの識別子の表記。見つからなくても読めなくても、そのまま書き戻す
+    pub(super) 宣言list: Vec<crate::公開パラメータの宣言>,
+    pub(super) 次に発行する公開パラメータの識別子: crate::公開パラメータの識別子,
     pub(super) ノードlist: Vec<ノード素データ>,
     pub(super) 次に発行するゲームオブジェクトの識別子: u32,
     pub(super) 次に発行する形の識別子: u32,
@@ -50,6 +52,8 @@ impl プレハブの先頭データの素データ {
         Self {
             アセットの識別子: プレハブ.アセットの識別子().to表記(),
             骨格のファイル: プレハブ.指す骨格のファイル().map(|識別子| 識別子.to表記()),
+            宣言list: プレハブ.公開パラメータの宣言の表().values().cloned().collect(),
+            次に発行する公開パラメータの識別子: プレハブ.次に発行する公開パラメータの識別子(),
             ノードlist: 木
                 .calc先行順の識別子list()
                 .into_iter()
@@ -71,7 +75,12 @@ impl プレハブの先頭データの素データ {
     }
 
     pub(crate) fn try_to参照先set(&self) -> Result<std::collections::BTreeSet<アセットの識別子>, アセットの識別子の生成Error> {
-        self.ノードlist.iter().filter_map(ノード素データ::インスタンスの参照先の表記).map(アセットの識別子::try_from表記).collect()
+        self.ノードlist
+            .iter()
+            .filter_map(ノード素データ::インスタンスの参照先の表記)
+            .map(アセットの識別子::try_from表記)
+            .chain(self.ノードlist.iter().flat_map(ノード素データ::iter値の参照先).map(Ok))
+            .collect()
     }
 
     // 先頭データに書いてあるアセットの識別子。32桁の16進の表記でなければ断る。
