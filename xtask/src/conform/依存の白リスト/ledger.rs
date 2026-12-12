@@ -123,7 +123,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
     ("blitz_log", &["blitz_file", "log", "time"]),                                                                  // 同期ログと時刻の書式の共有の最下層。登録はblitz_editorだけが行う。timeはOSの地域の時差を読むためだけに使う
     ("blitz_engine", &["blitz_audio", "blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため。blitz_audio は音の波形の実行時形式のため
     ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                               // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
-    ("blitz_timeline", &["blitz_design", "thiserror"]),                                                             // タイムラインの形と再生の規則。本番のゲームとエディターが使う。serde もエディターも知らない
+    ("blitz_timeline", &["blitz_design", "blitz_math", "thiserror"]),                                               // タイムラインの形と再生の規則と、整数の時刻のキーの列の区間探し。本番のゲームとエディターが使う。blitz_math は区間内の割合と秒を返すため。serde もエディターも知らない
     ("blitz_progress", &["blitz_design", "thiserror"]), // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
     ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]), // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
     ("blitz_audio", &["blitz_design", "thiserror"]),    // 音の世界の核。波形・WAV の読み方・ミキサー。OS も機器もカタログもゲームも知らない
