@@ -6,6 +6,7 @@ use blitz_design::MResult;
 
 use super::お知らせ欄へ知らせたファイルの操作Result;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
+use crate::答え待ちの問いdef::答え待ちの問い;
 
 /// 世界のファイルで行った操作Resultとは、世界のファイルの開閉が行った操作が、ファイルの操作だった(お知らせ欄へ知らせた結果を持つ)か、世界のファイルの履歴を戻す操作だった(戻した変更の種類を持つ)かの区別のことである。層4のファイルの操作Result(`ファイルの操作Result`)が複製できないため、`M不変Data` を名乗らない。
 #[derive(Debug)]
@@ -15,3 +16,13 @@ pub(in crate::エディターdef) enum 世界のファイルで行った操作Re
 }
 
 impl MResult for 世界のファイルで行った操作Result {}
+
+impl 世界のファイルで行った操作Result {
+    /// 行った操作が、外の書き換えのために断られた保存の問いを運んでいれば、その問い。
+    pub(in crate::エディターdef) fn 断られた保存の問い(&self) -> Option<&答え待ちの問い> {
+        match self {
+            Self::ファイルの操作を行った(知らせた) => 知らせた.断られた保存の問い(),
+            Self::履歴を戻した(_) => None,
+        }
+    }
+}
