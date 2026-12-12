@@ -7,6 +7,7 @@ use std::collections::BTreeSet;
 use blitz_editor_core::{プロジェクトフォルダーの下の保存先, プロジェクトフォルダーの中のファイルの位置, プロジェクトフォルダーの中のフォルダーの位置};
 
 use super::ファイルを選ぶ画面の目的def::ファイルを選ぶ画面の目的;
+use super::最後に打った欄kind::最後に打った欄Kind;
 use crate::プロジェクトの木::{木のファイル, 木の組み方, 木の行};
 use crate::{エクスプローラーの中身, エクスプローラーの場所, ファイルを選ぶ画面の求め};
 
@@ -21,6 +22,7 @@ pub(super) struct 開いているファイルを選ぶ画面 {
     pub(super) 選んでいる表記: Option<String>,
     pub(super) 名前: String,
     pub(super) 新しいフォルダーの名前: String,
+    pub(super) 最後に打った欄: 最後に打った欄Kind,
     pub(super) 上書きを聞いている求め: Option<ファイルを選ぶ画面の求め>,
     pub(super) 知らせ: Option<String>,
 }
@@ -30,7 +32,7 @@ impl 開いているファイルを選ぶ画面 {
     pub(super) fn new(目的: ファイルを選ぶ画面の目的, 初めの場所: &エクスプローラーの場所, 中身: Option<エクスプローラーの中身>) -> Self {
         let 選んでいる表記 = 初めの場所.親のフォルダー().map(プロジェクトフォルダーの中のフォルダーの位置::to斜線で区切った表記);
         let 開いているフォルダーset = 選んでいる表記.iter().flat_map(|表記| 表記.match_indices('/').map(|(位置, _)| 表記[..位置].to_owned()).chain([表記.clone()])).collect();
-        Self { 目的, 中身, 開いているフォルダーset, 選んでいる表記, 名前: String::new(), 新しいフォルダーの名前: String::new(), 上書きを聞いている求め: None, 知らせ: None }
+        Self { 目的, 中身, 開いているフォルダーset, 選んでいる表記, 名前: String::new(), 新しいフォルダーの名前: String::new(), 最後に打った欄: 最後に打った欄Kind::default(), 上書きを聞いている求め: None, 知らせ: None }
     }
 
     /// 場所。選んでいるフォルダーか、選んでいるファイルの親のフォルダーである。
