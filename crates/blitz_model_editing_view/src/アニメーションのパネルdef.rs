@@ -47,6 +47,8 @@ mod キーフレームを置く所の写しdef;
 mod 再生の写しdef;
 #[path = "アニメーションのパネルdef/選択の写しdef.rs"]
 mod 選択の写しdef;
+#[path = "アニメーションのパネルdef/選択の状態def.rs"]
+mod 選択の状態def;
 #[path = "アニメーションのパネルdef/時間軸の欄def.rs"]
 mod 時間軸の欄def;
 #[path = "アニメーションのパネルdef/再生位置のつまみの状態def.rs"]
