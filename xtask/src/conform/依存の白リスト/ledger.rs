@@ -118,15 +118,15 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
-    ("blitz_collision", &["blitz_math", "thiserror"]),                                                              // 衝突数学層。世界もチャンクもアセットもGPUも知らない
-    ("blitz_file", &[]),                                                                                            // 一時ファイル経由の書き込みの正本。依存ゼロ
-    ("blitz_log", &["blitz_file", "log", "time"]),                                                                  // 同期ログと時刻の書式の共有の最下層。登録はblitz_editorだけが行う。timeはOSの地域の時差を読むためだけに使う
-    ("blitz_engine", &["blitz_audio", "blitz_collision", "blitz_file", "blitz_math", "blitz_render", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため。blitz_audio は音の波形の実行時形式のため
-    ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                               // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
-    ("blitz_timeline", &["blitz_design", "thiserror"]),                                                             // タイムラインの形と再生の規則。本番のゲームとエディターが使う。serde もエディターも知らない
-    ("blitz_progress", &["blitz_design", "thiserror"]), // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
-    ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]), // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
-    ("blitz_audio", &["blitz_design", "thiserror"]),    // 音の世界の核。波形・WAV の読み方・ミキサー。OS も機器もカタログもゲームも知らない
+    ("blitz_collision", &["blitz_math", "thiserror"]),                                                                                // 衝突数学層。世界もチャンクもアセットもGPUも知らない
+    ("blitz_file", &[]),                                                                                                              // 一時ファイル経由の書き込みの正本。依存ゼロ
+    ("blitz_log", &["blitz_file", "log", "time"]),                                                                                    // 同期ログと時刻の書式の共有の最下層。登録はblitz_editorだけが行う。timeはOSの地域の時差を読むためだけに使う
+    ("blitz_engine", &["blitz_audio", "blitz_collision", "blitz_file", "blitz_math", "blitz_render", "blitz_timeline", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため。blitz_audio は音の波形の実行時形式のため。blitz_timeline は、アニメーションクリップの時刻の整数の単位(フリック)と区間探しをエディターと共有するため
+    ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                                                 // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
+    ("blitz_timeline", &["blitz_design", "blitz_math", "thiserror"]), // タイムラインの形と再生の規則と、整数の時刻のキーの列の区間探し。本番のゲームとエディターが使う。blitz_math は区間内の割合と秒を返すため。serde もエディターも知らない
+    ("blitz_progress", &["blitz_design", "thiserror"]),               // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
+    ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]),  // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
+    ("blitz_audio", &["blitz_design", "thiserror"]),                  // 音の世界の核。波形・WAV の読み方・ミキサー。OS も機器もカタログもゲームも知らない
     ("blitz_audio_output", &["blitz_audio", "blitz_design", "cpal", "thiserror"]), // 音の世界の出口。cpal は Windows のビルドだけ。ゲームの実行ファイルとエディターの両方が、ホストの部品を通して使う
     (
         "blitz_asset_compiler",
@@ -185,7 +185,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "blitz_prefab_editing_core",
             "thiserror",
         ],
-    ), // プレハブを実行用のデータ構造へコンパイルする書き出し(blitz_chunk_editing_export と同じ位置)。動く部分木の根を割り出し、置き方を掛け切り、形の置き場所をまとめる・インスタンス・スキンに分けた計画から、エンジンの実行用のプレハブの値を組む。画面も egui も描画もゲームのコードも知らず、ファイルを書かない。blitz_asset_compiler は基本色の画像をテクスチャへ格納する公開の関数だけに使う(参照: `_doc/設計/プレハブの実行用のデータ構造へのコンパイルの実装の設計.md` の節「1」)
+    ), // プレハブを実行用のデータ構造へコンパイルする書き出しと、骨格のファイルを骨格の実行用の形へ変換するベイク(blitz_chunk_editing_export と同じ位置)。動く部分木の根を割り出し、置き方を掛け切り、形の置き場所をまとめる・インスタンス・スキンに分けた計画から、エンジンの実行用のプレハブの値を組む。骨格のファイルのモデルの骨格とアニメーションクリップMapから、関節の木とクリップを持つエンジンの骨格の実行用の形の値を作る。画面も egui も描画もゲームのコードも知らず、ファイルを書かない。blitz_asset_compiler は基本色の画像をテクスチャへ格納する公開の関数だけに使う(参照: `_doc/設計/プレハブの実行用のデータ構造へのコンパイルの実装の設計.md` の節「1」)
     ("blitz_story_editing_core", &["blitz_design", "blitz_editor_core", "ron", "serde", "thiserror"]), // 物語編集の道具のコア(層5)。blitz_design は型に設計解釈マーカーを付けるため。Web の契約も ts-rs も知らない。ron は移植元と同じ保存の形(RON)を読み書きするため
     (
         "blitz_person_editing_core",

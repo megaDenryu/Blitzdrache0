@@ -1,20 +1,13 @@
-//! 時刻列・補間種別のglTF値からアセット語彙への変換。
+//! サンプラーの入力(キーの時刻)を、秒の列として読む。
 
 use blitz_math::秒;
 
-use blitz_engine::補間Kind;
+use crate::error::{ソースのglTFのreadError, ソースのglTFの値の確認Error};
 
-use crate::error::ソースのglTFのreadError;
-
-/// CUBICSPLINEは判断42により型付きエラーで拒否する。
-pub(super) fn try_補間種別を変換する(補間: gltf::animation::Interpolation) -> Result<補間Kind, ソースのglTFのreadError> {
-    match 補間 {
-        gltf::animation::Interpolation::Linear => Ok(補間Kind::線形),
-        gltf::animation::Interpolation::Step => Ok(補間Kind::ステップ),
-        gltf::animation::Interpolation::CubicSpline => Err(ソースのglTFのreadError::補間CUBICSPLINE未対応),
-    }
-}
-
-pub(super) fn try_時刻列を変換する(時刻列: Vec<f32>) -> Result<Vec<秒>, ソースのglTFのreadError> {
-    Ok(時刻列.into_iter().map(秒::try_new).collect::<Result<_, _>>()?)
+pub(super) fn try_時刻listを読む<'a, 's, F>(読み取り器: &gltf::animation::util::Reader<'a, 's, F>) -> Result<Vec<秒>, ソースのglTFのreadError>
+where
+    F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
+{
+    let 時刻列 = 読み取り器.read_inputs().ok_or(ソースのglTFの値の確認Error::アニメーション入力を読めない)?;
+    Ok(時刻列.map(秒::try_new).collect::<Result<_, _>>()?)
 }

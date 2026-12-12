@@ -10,8 +10,6 @@ mod blend;
 mod evaluate;
 #[path = "animation/pose.rs"]
 mod pose;
-#[path = "animation/キーフレームの補間.rs"]
-mod キーフレームの補間;
 #[path = "animation/ジョイントの姿勢.rs"]
 mod ジョイントの姿勢;
 #[path = "animation/スキン行列.rs"]

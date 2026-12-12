@@ -1,5 +1,5 @@
 //! 版をまたいで並びが変わらないシーン要素の読み取り。版ごとの組み立てが共通して使う。
-//! 版で変わるのは描画対象の形状と、メッシュのプリミティブ列・材質の並びだけであり、行列・スキン・アニメーションの並びは変わらない。
+//! 版で変わるのは描画対象の形状と、メッシュのプリミティブ列・材質の並び・アニメーションの節の並びであり、行列とスキンの並びは変わらない。
 
 #[path = "要素の読み取り/animation.rs"]
 mod animation;
@@ -36,13 +36,15 @@ mod 版ごとの要素の読み方def;
 #[path = "要素の読み取り/静的物理形状の読み取り.rs"]
 mod 静的物理形状の読み取り;
 
-pub(super) use animation::try_一覧を読む as アニメーション一覧を読む;
+pub(super) use animation::try_旧版の一覧を読む as 旧版のアニメーション一覧を読む;
+pub(in crate::asset::実行時形式) use animation::{try_クリップを読む, クリップ最小長};
 pub(super) use instance::{try_境界を読む, try_配置列を読む};
 pub(super) use material::try_読む as マテリアルを読む;
 pub(in crate::asset::実行時形式) use matrix::try_行列を読む;
 pub(in crate::asset::実行時形式) use mesh::try_プリミティブ付きメッシュを読む;
 pub(super) use mesh::{try_旧版を読む as 旧版のメッシュを読む, try_読む as メッシュを読む};
 pub(super) use skin::{check頂点属性, try_読む as スキンを読む};
+pub(in crate::asset::実行時形式) use skin::{try_ジョイントを読む, ジョイント最小長};
 pub(in crate::asset::実行時形式) use texture::try_版5のテクスチャを読む;
 pub(super) use メッシュの列::try_読む as メッシュ列を読む;
 pub(in crate::asset::実行時形式) use 材質の種別::try_版6の材質1件を読む;

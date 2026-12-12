@@ -6,6 +6,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{クォータニオン, 区間の式Kind, 毎秒の接線, 骨の局所};
+use blitz_timeline::空でないキーList;
 
 use super::書き出したキー;
 use crate::アニメーションクリップの形::キーフレームの時刻の範囲;
@@ -70,10 +71,13 @@ impl 符号をそろえたキーフレームの列 {
     }
 
     // キーフレームごとの書き出したキーと、ループする動きでは最後に継ぎ目のキーを並べた列を計算する。
-    pub(super) fn calc書き出したキーlist(&self) -> Vec<書き出したキー> {
+    pub(super) fn calc書き出したキーlist(&self) -> 空でないキーList<書き出したキー> {
         let mut 書き出したキーlist: Vec<書き出したキー> = self.そろえたキーlist.iter().enumerate().map(|(添字, キー)| キー.to書き出したキー(self.calc接線(添字))).collect();
         書き出したキーlist.extend(self.calc継ぎ目のキー());
-        書き出したキーlist
+        match 空でないキーList::try_fromキーlist(書き出したキーlist) {
+            Ok(キーlist) => キーlist,
+            Err(理由) => unreachable!("チャンネルはキーフレームを1つ以上持ち、キーフレームごとに書き出したキーを1つ作るので、列は空にならない: {理由}"),
+        }
     }
 
     // 継ぎ目のキーは、時刻と回転を最後のキーの後の隣(最初のキーを長さだけ先へずらし、最後と同じ側へそろえた値)から取り、接線を最初のキーの接線に回転と同じ符号を掛けた値にしたキーである。ループしない動きでは後の隣が無いので作らない。
