@@ -160,6 +160,8 @@ mod 図の上の距離def;
 mod 図の上の距離の生成error;
 #[path = "図の視点def.rs"]
 mod 図の視点def;
+#[path = "宛先のファイルの種類kind.rs"]
+mod 宛先のファイルの種類kind;
 #[path = "宛先のファイルの情報def.rs"]
 mod 宛先のファイルの情報def;
 #[path = "履歴の操作def.rs"]
@@ -350,6 +352,7 @@ pub use 名乗りの行の文言と保存キーdef::名乗りの行の文言と�
 pub use 図の上の距離def::図の上の距離;
 pub use 図の上の距離の生成error::図の上の距離の生成Error;
 pub use 図の視点def::図の視点;
+pub use 宛先のファイルの種類kind::宛先のファイルの種類Kind;
 pub use 宛先のファイルの情報def::{宛先のファイルの名前, 宛先のファイルの情報};
 pub use 履歴の操作def::履歴の操作;
 pub use 床の格子::{格子の線, 格子の置き方, 格子を置く視点};
