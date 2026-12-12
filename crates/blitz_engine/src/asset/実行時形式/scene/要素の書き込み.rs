@@ -38,7 +38,7 @@ mod 版ごとの要素の書き方def;
 mod 静的物理形状の書き込み;
 
 #[cfg(test)]
-pub(crate) use animation::try_旧版の一覧を書く as 旧版のアニメーション一覧を書く;
+pub(crate) use animation::try_旧版の一覧を書く as アニメーション一覧を書く;
 pub(crate) use instance::{try_境界を書く, try_配置listを書く};
 #[cfg(test)]
 pub(crate) use material::書く as マテリアルを書く;
