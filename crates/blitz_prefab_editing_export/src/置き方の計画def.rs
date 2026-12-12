@@ -5,12 +5,12 @@ use std::collections::BTreeMap;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_engine::元のゲームオブジェクトの道;
 use blitz_model_editing_core::スキンウェイトつきのメッシュ;
-use blitz_prefab_editing_core::{アセットの識別子, プレハブ, 出現の木};
+use blitz_prefab_editing_core::{アセットの識別子, プレハブ, 止まった所の無い出現の木};
 use thiserror::Error;
 
 use crate::まとめ方の閾値;
 use crate::出現の配置::try_calc根ごとの配置;
-use crate::動く部分木の根def::{計画の根, 計画の根の添字};
+use crate::計画の根def::{計画の根, 計画の根の添字};
 use crate::形の分類::形の分類;
 use crate::形の置き場所def::形の置き場所;
 use crate::形の鍵;
@@ -38,9 +38,9 @@ impl M不変Data for 置き方の計画Error {}
 impl MValueObject for 置き方の計画Error {}
 
 impl<'プレハブ> 置き方の計画<'プレハブ> {
-    /// 出現の木の先行順と、展開で届いたプレハブの最終結果のメッシュから、根と描き方を決める。前提: 出現の木に止まった出現が無い。
+    /// 止まった所の無い出現の木の先行順と、展開で届いたプレハブの最終結果のメッシュから、根と描き方を決める。
     pub(crate) fn try_from出現の木(
-        木: &出現の木<'プレハブ>, プレハブmap: &BTreeMap<アセットの識別子, &'プレハブ プレハブ>, 閾値: まとめ方の閾値
+        木: 止まった所の無い出現の木<'_, 'プレハブ>, プレハブmap: &BTreeMap<アセットの識別子, &'プレハブ プレハブ>, 閾値: まとめ方の閾値
     ) -> Result<Self, 置き方の計画Error> {
         let mut 根の列 = Vec::new();
         let mut 形の置き場所の列 = Vec::new();

@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 変換};
 
-use crate::動く部分木の根def::計画の根の添字;
+use crate::計画の根def::計画の根の添字;
 use crate::形の鍵;
 
 /// 形からメッシュを組むときの描き方と配置。

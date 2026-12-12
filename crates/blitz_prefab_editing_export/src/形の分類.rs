@@ -7,7 +7,7 @@ use blitz_model_editing_core::スキンウェイトつきのメッシュ;
 use blitz_prefab_editing_core::{アセットの識別子, プレハブ};
 
 use crate::出現の配置::先行順の配置;
-use crate::動く部分木の根def::計画の根の添字;
+use crate::計画の根def::計画の根の添字;
 use crate::形の置き場所def::形の置き場所;
 use crate::形の鍵;
 use crate::置き方の計画def::置き方の計画Error;
@@ -25,15 +25,11 @@ pub(crate) enum 最終結果の特徴<'プレハブ> {
 impl<'プレハブ> 最終結果の特徴<'プレハブ> {
     fn try_from形(プレハブ: &'プレハブ プレハブ, 形: 形の鍵) -> Result<Self, 置き方の計画Error> {
         let 映している形 = プレハブ.find映している形(形.形()).ok_or(置き方の計画Error::形の最終結果が無い(形))?;
-        let メッシュ = 映している形.計算したメッシュ();
-        let 頂点数 = メッシュ.面の角list().calc面の角の数();
-        if 頂点数 == 0 {
-            return Ok(Self::面が無い);
+        if let Some(スキンの形のメッシュ) = 映している形.asスキンの形のメッシュ() {
+            return Ok(Self::スキン(スキンの形のメッシュ));
         }
-        Ok(match スキンウェイトつきのメッシュ::fromメッシュ(メッシュ) {
-            Some(スキンの形のメッシュ) => Self::スキン(スキンの形のメッシュ),
-            None => Self::固定(出力頂点数::new(頂点数)),
-        })
+        let 頂点数 = 映している形.計算したメッシュ().面の角list().calc面の角の数();
+        Ok(if 頂点数 == 0 { Self::面が無い } else { Self::固定(出力頂点数::new(頂点数)) })
     }
 
     // スキンの形なら、決めたときに借りたスキンウェイトつきのメッシュを返す。

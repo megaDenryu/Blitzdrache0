@@ -25,6 +25,16 @@ pub(super) enum 控えのノード {
 impl M不変Data for 控えのノード {}
 impl MValueObject for 控えのノード {}
 
+impl 控えのノード {
+    /// ノードがインスタンスなら、そのインスタンスの識別子。形を持つ物なら None を返す。
+    pub(super) fn findインスタンス(&self) -> Option<ゲームオブジェクトの識別子> {
+        match self {
+            Self::形を持つ物 { .. } => None,
+            Self::インスタンス { ゲームオブジェクト, .. } => Some(*ゲームオブジェクト),
+        }
+    }
+}
+
 /// 参照先ごとの控えとは、借りたプレハブと、そのプレハブのたどるノードを先行順に並べた列の組のことである。プレハブを借りているため、設計解釈マーカーを付けない。
 #[derive(Debug, Clone)]
 pub(super) struct 参照先ごとの控え<'表> {
@@ -63,5 +73,10 @@ impl<'表> 参照先ごとの控え<'表> {
     /// たどるノードを先行順に並べた列。
     pub(super) fn ノードlist(&self) -> &[控えのノード] {
         &self.ノードlist
+    }
+
+    /// 控えの中のインスタンスの識別子を、先行順に並べた列。
+    pub(super) fn calcインスタンスlist(&self) -> Vec<ゲームオブジェクトの識別子> {
+        self.ノードlist.iter().filter_map(控えのノード::findインスタンス).collect()
     }
 }
