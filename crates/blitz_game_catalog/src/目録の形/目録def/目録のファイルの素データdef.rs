@@ -6,12 +6,13 @@ use serde::{Deserialize, Serialize};
 
 use super::目録;
 use crate::目録の形::{ゲームのコンポーネントの記述の素データ, ゲームの物の型の記述の素データ};
-use crate::{目録のファイルの内容破損Error, 目録の形式のバージョン};
+use crate::{ゲームの物のtraitの記述, 目録のファイルの内容破損Error, 目録の形式のバージョン};
 
 // 目録のファイルの素データとは、目録のファイルに書く JSON の形のことである。
 #[derive(Serialize, Deserialize)]
 pub(super) struct 目録のファイルの素データ {
     形式のバージョン: 目録の形式のバージョン,
+    ゲームの物のtraitの記述list: Vec<ゲームの物のtraitの記述>,
     ゲームの物の型の記述list: Vec<ゲームの物の型の記述の素データ>,
     ゲームのコンポーネントの記述list: Vec<ゲームのコンポーネントの記述の素データ>,
 }
@@ -26,11 +27,13 @@ impl 目録のファイルの素データ {
     // 目録から、読み書きするバージョンを付けたファイルの形を作る。
     pub(super) fn from目録(書く目録: &目録) -> Self {
         let 目録 {
+            ゲームの物のtraitの記述list,
             ゲームの物の型の記述list,
             ゲームのコンポーネントの記述list,
         } = 書く目録;
         Self {
             形式のバージョン: 目録の形式のバージョン::読み書きするバージョン,
+            ゲームの物のtraitの記述list: ゲームの物のtraitの記述list.clone(),
             ゲームの物の型の記述list: ゲームの物の型の記述list.iter().map(ゲームの物の型の記述の素データ::from記述).collect(),
             ゲームのコンポーネントの記述list: ゲームのコンポーネントの記述list.iter().map(ゲームのコンポーネントの記述の素データ::from記述).collect(),
         }
@@ -40,12 +43,13 @@ impl 目録のファイルの素データ {
     pub(super) fn try_into目録(self) -> Result<目録, 目録のファイルの内容破損Error> {
         let Self {
             形式のバージョン: _,
+            ゲームの物のtraitの記述list,
             ゲームの物の型の記述list,
             ゲームのコンポーネントの記述list,
         } = self;
         let ゲームの物の型の記述list = ゲームの物の型の記述list.into_iter().map(ゲームの物の型の記述の素データ::try_into記述).collect::<Result<Vec<_>, _>>()?;
         let ゲームのコンポーネントの記述list = ゲームのコンポーネントの記述list.into_iter().map(ゲームのコンポーネントの記述の素データ::try_into記述).collect::<Result<Vec<_>, _>>()?;
-        目録::try_from記述list(ゲームの物の型の記述list, ゲームのコンポーネントの記述list).map_err(目録のファイルの内容破損Error::from)
+        目録::try_from記述list(ゲームの物の型の記述list, ゲームのコンポーネントの記述list, ゲームの物のtraitの記述list).map_err(目録のファイルの内容破損Error::from)
     }
 }
 

@@ -72,6 +72,12 @@ impl 材質の層 {
         Self::from割り当てmap(割り当てmap)
     }
 
+    // 割り当てた材質の識別子を、渡した付け替えで置き換えた材質の層。面と割り当ての数は変えない。材質Mapの識別子の付け方が違う別のファイルへ形を写すときに使う。
+    #[must_use]
+    pub(crate) fn with材質の識別子を付け替えた(&self, 付け替え: &impl Fn(材質の識別子) -> 材質の識別子) -> Self {
+        Self::from割り当てmap(self.割り当てmap().iter().map(|(面, 材質)| (面.clone(), 付け替え(*材質))).collect())
+    }
+
     // 割り当ての表。計算と保存の順の並べ替えが読む。
     pub(super) fn 割り当てmap(&self) -> &識別子を鍵にするMap<面の識別子, 材質の識別子> {
         self.割り当てmap.割り当てmap()

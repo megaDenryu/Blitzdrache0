@@ -56,6 +56,17 @@ impl ゲームのコンポーネント {
         })
     }
 
+    // 名指した欄へ値を入れた値。同じ名前の値があれば置き換える。インスタンスを切り離すときに、置いた先の公開パラメータの値を写しの欄へ書き込むために使う。
+    #[must_use]
+    pub(crate) fn with欄の値を入れた(&self, 欄: &欄の名前, 値: コンポーネントの欄の値) -> Self {
+        let mut 入れた後 = self.欄の値map.clone();
+        入れた後.insert(欄.clone(), 値);
+        Self {
+            識別子: self.識別子.clone(),
+            欄の値map: 入れた後,
+        }
+    }
+
     // 指定した欄の値を外した値。その欄の値を持っていなければ None を返す。
     pub(crate) fn with欄の値を外した(&self, 欄: &欄の名前) -> Option<Self> {
         self.欄の値map.get(欄)?;

@@ -53,15 +53,14 @@ fn check新しい形が重ならない(新しい形list: &[新しい形]) -> Res
 fn check新しい形が指されている(持ち込み: &部分木の持ち込み, 新しい形set: &BTreeSet<形の識別子>) -> Result<(), 部分木の持ち込みの確認Error> {
     let mut 指された形set = BTreeSet::new();
     for ノード in 持ち込み.ノードlist() {
-        let Some(形) = ノード.中身().find指す形() else {
-            continue;
-        };
-        if !新しい形set.contains(&形) {
-            return Err(部分木の持ち込みの確認Error::新しい形の列に無い形を指している {
-                ゲームオブジェクト: ノード.識別子(), 形
-            });
+        for 形 in ノード.中身().iter指す形() {
+            if !新しい形set.contains(&形) {
+                return Err(部分木の持ち込みの確認Error::新しい形の列に無い形を指している {
+                    ゲームオブジェクト: ノード.識別子(), 形
+                });
+            }
+            指された形set.insert(形);
         }
-        指された形set.insert(形);
     }
     match 新しい形set.difference(&指された形set).next() {
         Some(形) => Err(部分木の持ち込みの確認Error::新しい形が指されていない { 形: *形 }),
