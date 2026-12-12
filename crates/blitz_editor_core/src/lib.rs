@@ -130,10 +130,10 @@ mod 保存先から読んだファイルdef;
 mod 保存先と保存した時点def;
 #[path = "保存先にあるファイルの扱いdef.rs"]
 mod 保存先にあるファイルの扱いdef;
-#[path = "保存先の入出力error.rs"]
-mod 保存先の入出力error;
 #[path = "保存先の今の様子def.rs"]
 mod 保存先の今の様子def;
+#[path = "保存先の入出力error.rs"]
+mod 保存先の入出力error;
 #[path = "保存先の様子の観測def.rs"]
 mod 保存先の様子の観測def;
 #[path = "保存先の観測の番号def.rs"]
@@ -405,8 +405,8 @@ pub use 保存の内容の形def::保存の内容の形;
 pub use 保存の形のバージョンdef::保存の形のバージョン;
 pub use 保存の形のバージョンの確認error::保存の形のバージョンの確認Error;
 pub use 保存先def::保存先;
-pub use 保存先の入出力error::保存先の入出力Error;
 pub use 保存先の今の様子def::保存先の今の様子;
+pub use 保存先の入出力error::保存先の入出力Error;
 pub use 保存先の観測の番号def::保存先の観測の番号;
 pub use 先頭データと塊の列def::先頭データと塊の列;
 pub use 先頭データのアセットの識別子error::先頭データのアセットの識別子Error;

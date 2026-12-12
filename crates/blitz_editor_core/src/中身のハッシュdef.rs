@@ -48,8 +48,7 @@ impl 中身のハッシュ {
     #[must_use]
     pub(crate) fn withバイト列iterを足した<'a>(self, バイト列iter: impl IntoIterator<Item = &'a [u8]>) -> Self {
         let Self {
-            mut ハッシュ計算機,
-            mut 足したバイト数,
+            mut ハッシュ計算機, mut 足したバイト数
         } = self;
         for バイト列 in バイト列iter {
             ハッシュ計算機.write(バイト列);

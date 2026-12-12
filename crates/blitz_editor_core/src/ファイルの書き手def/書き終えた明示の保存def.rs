@@ -3,7 +3,9 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{プロジェクトフォルダーの下の保存先, 履歴の位置, 明示の保存Error, 書き終えた保存の結果, 書けた明示の保存Kind, 自動保存Error, 自動保存ErrorList, 開いている編集ファイルの識別子};
+use crate::{
+    プロジェクトフォルダーの下の保存先, 履歴の位置, 明示の保存Error, 書き終えた保存の結果, 書けた明示の保存Kind, 自動保存Error, 自動保存ErrorList, 開いている編集ファイルの識別子
+};
 
 // 書き終えた明示の保存1つ。
 #[derive(Debug, Clone, PartialEq, Eq)]

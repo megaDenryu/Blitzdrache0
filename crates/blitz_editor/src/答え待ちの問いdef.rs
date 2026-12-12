@@ -2,13 +2,13 @@
 //! 問いの相手が世界のファイルでもパネルのファイルでも同じ値で持ち、答え待ちの問いの持ち主が持つ問いの列(`答え待ちの問いの列`)が先頭から画面へ出す。
 //! 参照: `_doc/設計/開いているファイルが外で動いたときの扱いの実装の設計.md`「判断 E7」。
 
-use blitz_design::{MValueObject, M不変Data};
 use blitz_chunk_editing_core::世界のファイル;
-use blitz_editor_core::{外の書き換えKind, 開いている編集ファイル, 開いているファイルの管理};
+use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_core::{外の書き換えKind, 開いているファイルの管理, 開いている編集ファイル};
 use blitz_editor_view::外で書き換えられていたときの答え;
 
-use crate::外の書き換えによる保存の断りdef::外の書き換えによる保存の断り;
 use crate::問いの相手def::問いの相手;
+use crate::外の書き換えによる保存の断りdef::外の書き換えによる保存の断り;
 
 /// 答え待ちの問いとは、断られた保存の相手と、断られた保存先の表記と、断った理由の種類の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -24,11 +24,7 @@ impl MValueObject for 答え待ちの問い {}
 impl 答え待ちの問い {
     /// 断られた保存の相手と保存先の表記と断った理由の種類から作る。
     pub(crate) fn new(相手: 問いの相手, 保存先の表記: String, 起きたこと: 外の書き換えKind) -> Self {
-        Self {
-            相手,
-            保存先の表記,
-            起きたこと,
-        }
+        Self { 相手, 保存先の表記, 起きたこと }
     }
 
     /// パネルのファイルの保存の断りから作る。

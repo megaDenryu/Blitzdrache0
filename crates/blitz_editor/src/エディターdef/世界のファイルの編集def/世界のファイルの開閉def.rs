@@ -16,14 +16,16 @@ use std::time::Instant;
 use blitz_chunk_editing_core::{チャンク編集の変更の範囲, 世界のファイル, 世界のファイルCommand, 世界のファイルのreadError};
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_core::{履歴の上限の件数, 明示の保存Error, 開いている編集ファイル};
-use blitz_editor_view::{ウインドウの題名, エディターの画面, ファイルの操作Error, ファイルの操作Result, ファイルの選び方, ファイルの開閉, 外で書き換えられていたときの答え, 外の書き換えの読み直しResult, 履歴の操作};
+use blitz_editor_view::{
+    ウインドウの題名, エディターの画面, ファイルの操作Error, ファイルの操作Result, ファイルの選び方, ファイルの開閉, 外で書き換えられていたときの答え, 外の書き換えの読み直しResult, 履歴の操作
+};
 
 use super::super::取り消しとやり直しを行う流れ::履歴を戻した結果;
 use super::super::宛先のファイルが受ける操作def::宛先のファイルが受ける操作;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
 use crate::問いの相手def::問いの相手;
-use crate::答え待ちの問いdef::答え待ちの問い;
 use crate::書き換えのために借りた開いているファイルの管理def::開いているファイルの外の様子;
+use crate::答え待ちの問いdef::答え待ちの問い;
 pub(in super::super) use お知らせ欄へ知らせたファイルの操作result::お知らせ欄へ知らせたファイルの操作Result;
 pub(in super::super) use 世界のファイルで行った操作result::世界のファイルで行った操作Result;
 pub(in super::super) use 世界のファイルの開閉が受ける操作def::世界のファイルの開閉が受ける操作;
@@ -74,7 +76,10 @@ impl 世界のファイルの開閉 {
 
     /// 外で書き換えられていたために断られた保存への、利用者が選んだ答えを行い、操作の結果を画面のお知らせ欄へ出して、結果とお知らせ欄が変わったかと(また断られたなら)断られた保存の問いを返す。
     pub(in super::super) fn 断られた保存への答えを行ってお知らせ欄へ通知する(
-        &mut self, 答え: 外で書き換えられていたときの答え, 画面: &mut エディターの画面<チャンク編集のパネル>, 今: Instant
+        &mut self,
+        答え: 外で書き換えられていたときの答え,
+        画面: &mut エディターの画面<チャンク編集のパネル>,
+        今: Instant,
     ) -> お知らせ欄へ知らせたファイルの操作Result {
         let 結果 = self.開閉.外の書き換えの問いに答えて行う(答え);
         self.結果をお知らせ欄へ通知する(結果, 画面, 今)
