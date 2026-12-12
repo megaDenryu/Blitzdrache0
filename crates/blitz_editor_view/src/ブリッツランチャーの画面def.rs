@@ -24,7 +24,6 @@ mod ランチャーの知らせdef;
 
 use crate::装飾を上書きしたボタンKind;
 use blitz_display::アプリのウインドウdef::{UIを描く画面, 再描画の要求, 画面の応答};
-use sengen_egui::付け足せる;
 use sengen_egui::{スタイル, ノード, パネル, パネルの位置, 使える大きさから組む, 大きさを決めた領域, 子, 文字表示, 横並び, 縦スクロール, 縦積み, 重ねる, 重ねる位置};
 pub use ランチャーcommand::ランチャーCommand;
 use ランチャーの画面の応答def::ランチャーの画面の応答;

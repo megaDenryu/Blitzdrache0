@@ -53,6 +53,7 @@ impl ランチャーの知らせ {
         }
     }
     /// 同じ重さのまま、文の前に別の文を添えた知らせ。
+    #[must_use]
     pub fn with前に添える文(&self, 前の文: &str) -> Self {
         Self::new(self.出どころ, self.重さ, format!("{前の文}{}", self.文.文字列()))
     }
