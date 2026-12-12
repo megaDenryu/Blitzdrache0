@@ -15,3 +15,7 @@ blitz_model_editing_core = { path = "../blitz_model_editing_core" }
 blitz_model_runtime_mesh = { path = "../blitz_model_runtime_mesh" }
 blitz_prefab_editing_core = { path = "../blitz_prefab_editing_core" }
 thiserror = { workspace = true }
+
+[dev-dependencies]
+blitz_editor_core = { path = "../blitz_editor_core" }
+blitz_game_catalog = { path = "../blitz_game_catalog" }

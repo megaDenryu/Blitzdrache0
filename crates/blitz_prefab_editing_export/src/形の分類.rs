@@ -1,14 +1,15 @@
-//! 同じ根の中の形の配置と最終結果のメッシュを読み、描く物の組み立てが組むメッシュの描き方を決める。
+//! 同じ根の中の形の配置と最終結果のメッシュを読み、描く物の組み立てが組むメッシュの描き方を決める。形は形の鍵(元のプレハブのアセットの識別子と形の識別子)で数え、別のプレハブの同じ番号の形を混ぜない(設計書の決め5)。
 
 use std::collections::BTreeMap;
 use std::collections::btree_map::Entry;
 
-use blitz_model_editing_core::{スキンウェイトつきのメッシュ, 形の識別子};
-use blitz_prefab_editing_core::プレハブ;
+use blitz_model_editing_core::スキンウェイトつきのメッシュ;
+use blitz_prefab_editing_core::{アセットの識別子, プレハブ};
 
+use crate::出現の配置::先行順の配置;
 use crate::動く部分木の根def::計画の根の添字;
 use crate::形の置き場所def::形の置き場所;
-use crate::根と形の走査::先行順の配置;
+use crate::形の鍵;
 use crate::置き方の計画def::置き方の計画Error;
 use crate::{まとめ方の閾値, 出力頂点数, 同じ形の配置数};
 
@@ -22,8 +23,8 @@ pub(crate) enum 最終結果の特徴<'プレハブ> {
 }
 
 impl<'プレハブ> 最終結果の特徴<'プレハブ> {
-    fn try_from形(プレハブ: &'プレハブ プレハブ, 形: 形の識別子) -> Result<Self, 置き方の計画Error> {
-        let 映している形 = プレハブ.find映している形(形).ok_or(置き方の計画Error::形の最終結果が無い(形))?;
+    fn try_from形(プレハブ: &'プレハブ プレハブ, 形: 形の鍵) -> Result<Self, 置き方の計画Error> {
+        let 映している形 = プレハブ.find映している形(形.形()).ok_or(置き方の計画Error::形の最終結果が無い(形))?;
         let メッシュ = 映している形.計算したメッシュ();
         let 頂点数 = メッシュ.面の角list().calc面の角の数();
         if 頂点数 == 0 {
@@ -44,37 +45,58 @@ impl<'プレハブ> 最終結果の特徴<'プレハブ> {
     }
 }
 
-pub(crate) fn try_形を分類する<'プレハブ>(
-    プレハブ: &'プレハブ プレハブ,
-    根: 計画の根の添字,
-    配置の列: 先行順の配置,
+// 形の分類とは、1回の書き出しのあいだだけ持つ、展開で届いたプレハブの表とまとめ方の閾値と、形の鍵ごとに1回だけ求めた最終結果の特徴の控えの組のことである。借りた参照を持つ作業の値なので、設計解釈マーカーを付けない。
+pub(crate) struct 形の分類<'表, 'プレハブ> {
+    プレハブmap: &'表 BTreeMap<アセットの識別子, &'プレハブ プレハブ>,
     閾値: まとめ方の閾値,
-    特徴map: &mut BTreeMap<形の識別子, 最終結果の特徴<'プレハブ>>,
-    出力: &mut Vec<形の置き場所>,
-) -> Result<(), 置き方の計画Error> {
-    let mut 配置数map = BTreeMap::new();
-    for (形, _) in &配置の列 {
-        let 特徴 = match 特徴map.entry(*形) {
-            Entry::Occupied(項目) => *項目.get(),
-            Entry::Vacant(項目) => *項目.insert(最終結果の特徴::try_from形(プレハブ, *形)?),
-        };
-        if let 最終結果の特徴::固定(_) = 特徴 {
-            *配置数map.entry(*形).or_insert(0) += 1;
+    特徴map: BTreeMap<形の鍵, 最終結果の特徴<'プレハブ>>,
+}
+
+impl<'表, 'プレハブ> 形の分類<'表, 'プレハブ> {
+    pub(crate) fn new(プレハブmap: &'表 BTreeMap<アセットの識別子, &'プレハブ プレハブ>, 閾値: まとめ方の閾値) -> Self {
+        Self {
+            プレハブmap,
+            閾値,
+            特徴map: BTreeMap::new(),
         }
     }
-    let mut インスタンス: BTreeMap<_, Vec<_>> = BTreeMap::new();
-    let mut スキン = Vec::new();
-    for (形, 置き方) in 配置の列 {
-        match 特徴map[&形] {
-            最終結果の特徴::面が無い => {}
-            最終結果の特徴::スキン(_) => スキン.push(形の置き場所::スキン { 根, 形, 置き方 }),
-            最終結果の特徴::固定(頂点数) if 閾値.インスタンスにするか(同じ形の配置数::new(配置数map[&形]), 頂点数) => {
-                インスタンス.entry(形).or_default().push(置き方);
+
+    // 分類したスキンの形ごとの、スキンウェイトつきのメッシュ。形の鍵の順である。
+    pub(crate) fn intoスキンの形map(self) -> BTreeMap<形の鍵, スキンウェイトつきのメッシュ<'プレハブ>> {
+        self.特徴map.into_iter().filter_map(|(形, 特徴)| 特徴.スキンの形のメッシュ().map(|メッシュ| (形, メッシュ))).collect()
+    }
+
+    // 1つの根の配置を、まとめる(先行順)→ インスタンス(形の鍵の順)→ スキン(先行順)の順の置き場所に分ける。インスタンスにするかは、同じ根で同じ形の鍵を指す配置の数と出力頂点数で決める。
+    pub(crate) fn try_形を分類する(&mut self, 根: 計画の根の添字, 配置の列: 先行順の配置) -> Result<Vec<形の置き場所>, 置き方の計画Error> {
+        let mut 配置数map = BTreeMap::new();
+        for (形, _) in &配置の列 {
+            if let 最終結果の特徴::固定(_) = self.try_特徴(*形)? {
+                *配置数map.entry(*形).or_insert(0) += 1;
             }
-            最終結果の特徴::固定(_) => 出力.push(形の置き場所::まとめる { 根, 形, 置き方 }),
         }
+        let mut 出力 = Vec::new();
+        let mut インスタンス: BTreeMap<_, Vec<_>> = BTreeMap::new();
+        let mut スキン = Vec::new();
+        for (形, 置き方) in 配置の列 {
+            match self.特徴map[&形] {
+                最終結果の特徴::面が無い => {}
+                最終結果の特徴::スキン(_) => スキン.push(形の置き場所::スキン { 根, 形, 置き方 }),
+                最終結果の特徴::固定(頂点数) if self.閾値.インスタンスにするか(同じ形の配置数::new(配置数map[&形]), 頂点数) => {
+                    インスタンス.entry(形).or_default().push(置き方);
+                }
+                最終結果の特徴::固定(_) => 出力.push(形の置き場所::まとめる { 根, 形, 置き方 }),
+            }
+        }
+        出力.extend(インスタンス.into_iter().map(|(形, 置き方の列)| 形の置き場所::インスタンス { 根, 形, 置き方の列 }));
+        出力.extend(スキン);
+        Ok(出力)
     }
-    出力.extend(インスタンス.into_iter().map(|(形, 置き方の列)| 形の置き場所::インスタンス { 根, 形, 置き方の列 }));
-    出力.extend(スキン);
-    Ok(())
+
+    // 形の鍵の最終結果の特徴。初めての形なら求めて控える。
+    fn try_特徴(&mut self, 形: 形の鍵) -> Result<最終結果の特徴<'プレハブ>, 置き方の計画Error> {
+        Ok(match self.特徴map.entry(形) {
+            Entry::Occupied(項目) => *項目.get(),
+            Entry::Vacant(項目) => *項目.insert(最終結果の特徴::try_from形(self.プレハブmap[&形.アセット()], 形)?),
+        })
+    }
 }

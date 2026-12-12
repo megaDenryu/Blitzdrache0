@@ -50,6 +50,11 @@ impl<'表> 出現の木<'表> {
         self.出現list.len()
     }
 
+    /// 全部の出現の番号を、たどった順(出現の木の先行順)に返す。
+    pub fn iter出現の番号(&self) -> impl Iterator<Item = 出現の番号> + use<> {
+        (0..self.出現list.len()).map(出現の番号::from添字)
+    }
+
     /// 番号の出現。番号はこの木が作ったものだけを受け取る。
     pub fn 出現(&self, 番号: 出現の番号) -> &インスタンスの出現 {
         &self.出現list[番号.添字()]
