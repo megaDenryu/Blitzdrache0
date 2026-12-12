@@ -6,7 +6,7 @@ use blitz_timeline::空でないキーList;
 use super::キーフレームのチャンネルの生成error::チャンネルの生成Error;
 use super::クリップの時刻の範囲def::クリップの時刻の範囲;
 use super::クリップの中の時刻def::クリップの中の時刻;
-use super::チャンネルの値::チャンネルの値;
+use super::チャンネルの値def::チャンネルの値;
 use super::実行用のキーdef::実行用のキー;
 
 /// チャンネルとは、1つのジョイントの1つの成分の、実行用のキーを時刻の順に並べた列のことである。

@@ -96,8 +96,8 @@ mod 材質スロット割当def;
 mod 材質集合def;
 #[path = "asset/材質集合の生成error.rs"]
 mod 材質集合の生成error;
-#[path = "asset/チャンネルの値.rs"]
-mod チャンネルの値;
+#[path = "asset/チャンネルの値def.rs"]
+mod チャンネルの値def;
 #[path = "asset/回転のチャンネルの値.rs"]
 mod 回転のチャンネルの値;
 #[path = "asset/実行用のキーdef.rs"]
@@ -132,7 +132,7 @@ pub use カタログ項目def::カタログ項目;
 pub use キーフレームのチャンネル::チャンネル;
 pub use キーフレームのチャンネルの生成error::チャンネルの生成Error;
 pub use クリップの中の時刻def::{クリップの中の時刻, クリップの中の時刻の生成Error};
-pub use チャンネルの値::チャンネルの値;
+pub use チャンネルの値def::チャンネルの値;
 pub use 実行用のキーdef::実行用のキー;
 pub use 秒で書いたキーの列からの生成error::秒で書いたキーの列からの生成Error;
 pub use 秒で書いたチャンネルdef::{秒で書いたキーの補間, 秒で書いたチャンネル};

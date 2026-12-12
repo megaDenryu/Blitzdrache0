@@ -4,7 +4,7 @@
 
 use blitz_math::秒;
 
-use super::チャンネルの値::チャンネルの値;
+use super::チャンネルの値def::チャンネルの値;
 
 /// 秒で書いたキーの補間とは、glTF のサンプラーの補間(STEP・LINEAR・CUBICSPLINE)のことである。CUBICSPLINE は、キーごとの入りと出の毎秒の接線を持つ。
 #[derive(Debug, Clone, PartialEq)]

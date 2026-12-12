@@ -4,7 +4,7 @@
 use blitz_math::{クォータニオン, ローカル, 区間の式Kind, 区間の式の計算Error, 区間内の割合, 毎秒の接線, 秒};
 
 use super::trsの成分kind::TRSの成分Kind;
-use super::チャンネルの値::チャンネルの値;
+use super::チャンネルの値def::チャンネルの値;
 
 impl チャンネルの値 for クォータニオン<ローカル, ローカル> {
     type 接線 = 毎秒の接線<ローカル, ローカル>;
