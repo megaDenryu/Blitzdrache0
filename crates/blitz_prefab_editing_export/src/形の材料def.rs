@@ -3,8 +3,8 @@
 use std::collections::BTreeMap;
 
 use blitz_math::{ローカル, 変換};
-use blitz_model_editing_core::{材質の識別子, 位相つきのメッシュ};
-use blitz_model_runtime_mesh::{try_toメッシュデータと元の頂点の番号, to材質の並び順の鍵, 元の頂点の番号つきのメッシュ, 材質スロットの割り振り};
+use blitz_model_editing_core::{位相つきのメッシュ, 材質の識別子};
+use blitz_model_runtime_mesh::{to材質の並び順の鍵, try_toメッシュデータと元の頂点の番号, 元の頂点の番号つきのメッシュ, 材質スロットの割り振り};
 use blitz_prefab_editing_core::{アセットの識別子, プレハブ};
 
 use crate::置き方の計画def::置き方の計画Error;
@@ -23,9 +23,7 @@ impl<'プレハブ> 形の材料<'プレハブ> {
         let 元 = プレハブmap[&形.アセット()].find映している形(形.形()).ok_or(置き方の計画Error::形の最終結果が無い(形))?.計算したメッシュ();
         let 割り振り = 材質スロットの割り振り::try_from面の材質list(元.属性map().面の材質list(), 元.面list().len()).map_err(|理由| プレハブの書き出しError::メッシュを作れない { 形, 理由 })?;
         Ok(Self {
-            元,
-            割り振り,
-            ローカルのメッシュ: None,
+            元, 割り振り, ローカルのメッシュ: None
         })
     }
 

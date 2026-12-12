@@ -7,10 +7,10 @@ use blitz_model_editing_core::スキンウェイトつきのメッシュ;
 use blitz_prefab_editing_core::{アセットの識別子, プレハブ};
 
 use crate::出現の配置::先行順の配置;
-use crate::計画の根def::計画の根の添字;
 use crate::形の置き場所def::形の置き場所;
 use crate::形の鍵;
 use crate::置き方の計画def::置き方の計画Error;
+use crate::計画の根def::計画の根の添字;
 use crate::{まとめ方の閾値, 出力頂点数, 同じ形の配置数};
 
 // 面の角の集計は形の大きさに比例するため、同じ形を複数の根で使っても1回で済ませる。
@@ -51,9 +51,7 @@ pub(crate) struct 形の分類<'表, 'プレハブ> {
 impl<'表, 'プレハブ> 形の分類<'表, 'プレハブ> {
     pub(crate) fn new(プレハブmap: &'表 BTreeMap<アセットの識別子, &'プレハブ プレハブ>, 閾値: まとめ方の閾値) -> Self {
         Self {
-            プレハブmap,
-            閾値,
-            特徴map: BTreeMap::new(),
+            プレハブmap, 閾値, 特徴map: BTreeMap::new()
         }
     }
 

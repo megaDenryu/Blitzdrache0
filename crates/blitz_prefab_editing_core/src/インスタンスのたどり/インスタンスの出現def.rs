@@ -6,8 +6,8 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::たどった控えdef::たどった控え;
-use super::出現を置いた所def::出現を置いた所;
 use super::出現の止まった理由kind::出現の止まった理由Kind;
+use super::出現を置いた所def::出現を置いた所;
 use crate::公開パラメータの値の表;
 
 /// インスタンスの出現とは、1つのプレハブの置かれ方と、そのプレハブの中をどこまでたどったかの組のことである。

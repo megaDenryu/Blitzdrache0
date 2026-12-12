@@ -7,7 +7,9 @@ use super::super::scene::メッシュ要素のバイト長::個体配置長;
 use super::super::scene::要素の書き込み::try_行列を書く;
 use super::super::scene::要素の読み取り::try_行列を読む;
 use super::プレハブの実行時形式の読み書きError;
-use crate::asset::{インスタンスの識別子の番号, バイト列の読み書きError, プレハブの生成Error, 元のゲームオブジェクトの道, 元のゲームオブジェクトの番号, 動く部分木の根, 根の添字, 静的TRS};
+use crate::asset::{
+    インスタンスの識別子の番号, バイト列の読み書きError, プレハブの生成Error, 元のゲームオブジェクトの番号, 元のゲームオブジェクトの道, 動く部分木の根, 根の添字, 静的TRS
+};
 
 pub(super) const 行列長: usize = 16 * size_of::<f32>();
 pub(super) const 根の最小長: usize = 1 + 行列長 + 個体配置長;

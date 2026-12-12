@@ -10,10 +10,10 @@ use thiserror::Error;
 
 use crate::まとめ方の閾値;
 use crate::出現の配置::try_calc根ごとの配置;
-use crate::計画の根def::{計画の根, 計画の根の添字};
 use crate::形の分類::形の分類;
 use crate::形の置き場所def::形の置き場所;
 use crate::形の鍵;
+use crate::計画の根def::{計画の根, 計画の根の添字};
 
 /// 描く物の組み立てがメッシュを組むために読む根と形の配置と、重みの表が読むスキンの形のメッシュ。借りた参照を持ち、1回の書き出しの呼び出しの中だけで生きる作業の値なので、`M不変Data` の定義(参照を持てない)に当たらず、設計解釈マーカーを付けない。
 #[derive(Debug, Clone, PartialEq)]
