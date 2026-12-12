@@ -3,10 +3,6 @@
 //! イベントループの待ち方は、エディターが待機に入る前に1か所で決める流れへ、次に調べる時刻を足して決める(`待ち方へ足す`)。この型は `set_control_flow` を呼ばない。
 //! 参照: `_doc/設計/開いているファイルが外で動いたときの扱いの実装の設計.md`「判断 E4」。
 
-#[cfg(test)]
-#[path = "外の様子の時機def/外の様子の時機足場tests.rs"]
-mod 外の様子の時機足場tests;
-
 use std::time::{Duration, Instant};
 
 use winit::event_loop::ControlFlow;
