@@ -8,6 +8,7 @@ use std::collections::HashMap;
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの識別子};
 
+use super::切り離しの確認def::切り離しの確認;
 use super::型の範囲の括弧def::型の範囲の括弧;
 use super::木の一覧のパネル;
 use super::木の一覧の行def::木の一覧の行;
@@ -29,6 +30,8 @@ pub(super) struct 映しているプレハブの材料 {
     pub(super) 括弧map: HashMap<ゲームオブジェクトの識別子, 型の範囲の括弧>,
     pub(super) 選んだものを消せるか: bool,
     pub(super) プレハブの一覧: Option<足せるプレハブの一覧>,
+    /// 切り離しの確認を開いている場合に描く内容。
+    pub(super) 切り離しの確認: Option<切り離しの確認>,
 }
 
 impl 木の一覧の描画材料 {
@@ -76,6 +79,7 @@ impl 木の一覧の描画材料 {
                 括弧map,
                 選んだものを消せるか: 選んだ.is_some_and(|ゲームオブジェクト| ゲームオブジェクト != ゲームオブジェクトの識別子::根),
                 プレハブの一覧: パネル.プレハブの一覧().cloned(),
+                切り離しの確認: パネル.切り離しの確認.clone(),
             }
         });
         Self {
