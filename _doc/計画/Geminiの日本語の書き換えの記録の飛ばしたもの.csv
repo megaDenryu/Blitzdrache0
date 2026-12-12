@@ -282,6 +282,7 @@ crates/blitz_model_editing_core/src/アニメーションクリップの書き�
 crates/blitz_model_editing_core/src/ゲームの形.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_core/src/ゲームの形/ゲームの形のスキンdef.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_core/src/ゲームの形/ゲームの形の頂点ウェイトの計算.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
+crates/blitz_model_editing_core/src/ゲームの形/スキンウェイトつきのメッシュdef.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
 crates/blitz_model_editing_core/src/スキンウェイトの形.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_core/src/スキンウェイトの形/スキンウェイトdef.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_core/src/スキンウェイトの形/頂点のスキンウェイトdef.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
@@ -305,6 +306,10 @@ crates/blitz_model_editing_core/src/モデルの骨格の形.rs,2026-12-10,#381 
 crates/blitz_model_editing_core/src/モデルの骨格の形/モデルの骨格def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_core/src/モデルの骨格の形/モデルの骨格の木の書き換え.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_core/src/モデルの骨格の形/モデルの骨格の生成error.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
+crates/blitz_model_editing_core/src/モデルの骨格の形/試しの姿勢の計算.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
+crates/blitz_model_editing_core/src/モデルの骨格の形/関節のバインド時のローカルdef.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
+crates/blitz_model_editing_core/src/モデルの骨格の形/関節のバインド時のローカルと逆バインド行列def.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
+crates/blitz_model_editing_core/src/モデルの骨格の形/関節の添字def.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
 crates/blitz_model_editing_core/src/モデルの骨格の形/骨の識別子def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_core/src/保存の形.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_core/src/保存の形/モデルのread_error.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
@@ -528,6 +533,8 @@ crates/blitz_prefab_editing_export/src/描く物の組み立て.rs,2026-12-11,�
 crates/blitz_prefab_editing_export/src/材質の表を組む.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_prefab_editing_export/src/根と形の走査.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_prefab_editing_export/src/置き方の計画def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
+crates/blitz_prefab_editing_export/src/骨格のファイルのベイク.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
+crates/blitz_prefab_editing_export/src/骨格のファイルのベイクerror.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
 crates/blitz_prefab_editing_export/src/骨格のファイルの照合.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
 crates/blitz_running_world/src/スキンと布の入力の出どころdef/アニメーション再生def.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_timeline/src/lib.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
@@ -542,3 +549,4 @@ crates/blitz_timeline/src/時刻と区間/タイムラインの時間差の秒�
 crates/blitz_timeline/src/時刻と区間/フリックと倍精度の変換.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_timeline/src/時刻と区間/正の時間差def.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_timeline_editing_view/src/タイムラインのパネルdef/ファイルを映すパネルの値の実装.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
+xtask/src/conform/依存の白リスト/ledger.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
