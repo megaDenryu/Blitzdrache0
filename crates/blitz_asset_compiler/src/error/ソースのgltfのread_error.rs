@@ -36,8 +36,6 @@ pub enum ソースのglTFのreadError {
     未対応画像形式,
     #[error("スキン付きプリミティブにJOINTS_0またはWEIGHTS_0が無い")]
     スキン頂点属性なし,
-    #[error("CUBICSPLINE補間は未対応(判断42のスコープ外)")]
-    補間CUBICSPLINE未対応,
     #[error("glTFの頂点属性を作れなかった: {0}")]
     頂点属性不正(#[from] blitz_engine::メッシュ頂点属性の生成Error),
     #[error("glTFのバインド時姿勢を作れなかった: {0}")]
@@ -47,9 +45,7 @@ pub enum ソースのglTFのreadError {
     #[error("glTFのジョイントを作れなかった: {0}")]
     ジョイント不正(#[from] blitz_engine::ジョイントの生成Error),
     #[error("glTFのアニメーションクリップを作れなかった: {0}")]
-    アニメーションクリップ不正(#[from] blitz_engine::アニメーションクリップの生成Error),
-    #[error("glTFのアニメーションチャンネルを作れなかった: {0}")]
-    アニメーションチャンネル不正(#[from] blitz_engine::チャンネルの生成Error),
+    アニメーションクリップ不正(#[from] blitz_engine::秒で書いたキーの列からの生成Error),
     #[error("glTFの単位の量を作れなかった: {0}")]
     単位の量不正(#[from] blitz_math::単位の量の生成Error),
     #[error("材質集合の組み立てに失敗した: {0}")]
