@@ -22,7 +22,7 @@ mod 読むだけの開いているファイルdef;
 use std::time::Instant;
 
 use blitz_chunk_editing_core::ファイルの中の編集中のチャンク;
-use blitz_chunk_editing_view::{チャンク編集のパネル, チャンク編集のパネルが求める操作, チャンク編集のパネルの変更, 地面の上の点};
+use blitz_chunk_editing_view::{チャンク編集のパネル, チャンク編集のパネルが求める操作, 地面の上の点};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_view::{エディターの画面, ファイルの選び方, 操作の対象, 画像を塗る操作, 編集の受け付け, 視点の操作, 道具の名乗りList};
