@@ -16,7 +16,7 @@ use blitz_editor_view::{お知らせ, エディターの操作の宣言List, ツ
 use thiserror::Error;
 
 use crate::失敗を知らせる文def::失敗を知らせる文;
-use blitz_form_version_json::JSONの書き方;
+use blitz_form_version_json::{JSONのparseError, JSONの書き方};
 
 /// ツールバーの構成が読み書きする保存の形のバージョン。
 const 読み書きするバージョン: 読み書きする保存の形のバージョン = 読み書きする保存の形のバージョン::fromリリースバージョンと開発バージョン(リリースバージョンの番号::from番号(0), 開発バージョンの番号::from番号(2));
@@ -34,7 +34,7 @@ pub(crate) enum ツールバーの構成のreadError {
     #[error("ファイルを読めなかった: {0}")]
     ファイルを読めなかった(std::io::Error),
     #[error("内容を読めなかった: {0}")]
-    内容を読めなかった(#[from] serde_json::Error),
+    内容を読めなかった(#[from] JSONのparseError),
     #[error("保存の形のバージョンが合わない: {0}")]
     バージョン不一致(#[from] 保存の形のバージョンの確認Error),
 }

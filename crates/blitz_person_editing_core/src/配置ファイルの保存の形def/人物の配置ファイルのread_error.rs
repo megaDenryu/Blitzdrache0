@@ -2,6 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
+use blitz_form_version_json::JSONのparseError;
 
 /// 人物の配置ファイルのreadErrorとは、暫定の配置ファイルの中身を読めない理由のことである。JSON として読めない・バージョン不一致・欄の値が正しくない、の3つに分かれる。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -32,6 +33,12 @@ impl MValueObject for 人物の配置ファイルのreadError {}
 
 impl From<serde_json::Error> for 人物の配置ファイルのreadError {
     fn from(理由: serde_json::Error) -> Self {
+        Self::JSONとして読めない { 説明: 理由.to_string() }
+    }
+}
+
+impl From<JSONのparseError> for 人物の配置ファイルのreadError {
+    fn from(理由: JSONのparseError) -> Self {
         Self::JSONとして読めない { 説明: 理由.to_string() }
     }
 }

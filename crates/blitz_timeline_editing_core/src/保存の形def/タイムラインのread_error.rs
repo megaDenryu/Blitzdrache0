@@ -2,6 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
+use blitz_form_version_json::JSONのparseError;
 
 use super::タイムラインの確認error::タイムラインの確認Error;
 
@@ -27,6 +28,12 @@ impl MValueObject for タイムラインのreadError {}
 
 impl From<serde_json::Error> for タイムラインのreadError {
     fn from(理由: serde_json::Error) -> Self {
+        Self::JSONとして読めない { 説明: 理由.to_string() }
+    }
+}
+
+impl From<JSONのparseError> for タイムラインのreadError {
+    fn from(理由: JSONのparseError) -> Self {
         Self::JSONとして読めない { 説明: 理由.to_string() }
     }
 }

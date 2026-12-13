@@ -28,6 +28,8 @@ mod 枠の入力を作る;
 mod 枠の装飾の描き手def;
 #[path = "ミュシャ風の装飾def/植物を置く場面def.rs"]
 mod 植物を置く場面def;
+#[path = "ミュシャ風の装飾def/植物を置ける空きdef.rs"]
+mod 植物を置ける空きdef;
 #[path = "ミュシャ風の装飾def/画素の倍率にする.rs"]
 mod 画素の倍率にする;
 #[path = "ミュシャ風の装飾def/部品の装飾の描き手def.rs"]
