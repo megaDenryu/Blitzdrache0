@@ -8,10 +8,9 @@
 use std::fmt::Display;
 use std::time::Instant;
 
-use blitz_editor_core::{保存できるファイル, 編集できるファイル};
 
 use super::利用者の操作の控えdef::{お知らせをログへ書く, 利用者の操作の控え};
-use crate::{お知らせ, お知らせ欄, ファイルの操作Result, ファイルの開閉, 利用者の操作の入口};
+use crate::{お知らせ, お知らせ欄, ファイルの操作Result, 利用者の操作の入口};
 
 /// お知らせ欄の持ち主とは、画面が今出しているお知らせ欄を持ち、お知らせ欄を新しい値へ持ち替えながら、利用者へ知らせる操作と、行っている利用者の操作の控えを持つもののことである。
 #[derive(Debug)]
@@ -98,10 +97,8 @@ impl お知らせ欄の持ち主 {
     }
 
     /// ファイルの操作Resultが知らせるお知らせがあれば `お知らせを出す` で出し、出したかを返す。
-    pub fn applyファイルの操作result<ファイル: 編集できるファイル + 保存できるファイル>(
-        &mut self, 結果: &ファイルの操作Result<ファイル::保存の内容のreadError>, 開閉: &ファイルの開閉<ファイル>, 今: Instant
-    ) -> bool {
-        let Some(お知らせ) = お知らせ::fromファイルの操作result(結果, 開閉, 今) else {
+    pub fn applyファイルの操作result<読めない理由: std::error::Error>(&mut self, 結果: &ファイルの操作Result<読めない理由>, 開いているファイルの保存先の表記: Option<&str>, 今: Instant) -> bool {
+        let Some(お知らせ) = お知らせ::fromファイルの操作result(結果, 開いているファイルの保存先の表記, 今) else {
             return false;
         };
         self.お知らせを出す(お知らせ);
