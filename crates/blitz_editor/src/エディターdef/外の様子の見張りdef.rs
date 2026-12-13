@@ -71,7 +71,7 @@ impl 外の様子の見張り {
         今: Instant,
     ) -> 外の様子を調べた後の結果 {
         self.時機.on調べた(今);
-        let 世界 = 世界のファイル.find外の様子();
+        let 世界 = 世界のファイル.外の様子を調べたファイル();
         let パネルlist = 管理.外の様子を調べたファイルlist();
         let 開いている識別子list: Vec<_> = 世界.iter().chain(パネルlist.iter()).map(開いているファイルの外の様子::識別子).collect();
         self.記憶map.retain(|識別子, _| 開いている識別子list.contains(識別子));

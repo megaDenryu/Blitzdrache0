@@ -73,7 +73,7 @@ where
         let (新しい値, mut 求めたもの) = 組.into新しい値と求めたもの();
         self.値 = 新しい値;
         let mut 結果list: Vec<_> = 求めたもの.take求める操作list().into_iter().map(|操作| self.apply求めた操作(操作, 開いているファイルの管理, 選び方, 今)).collect();
-        結果list.extend(求めたもの.take層6への求めlist().into_iter().map(|求め| 求め.処理する(開いているファイルの管理, 選び方, 今)));
+        結果list.extend(求めたもの.take層6への求めlist().into_iter().map(|求め| 求め.apply開いているファイルの管理へ(開いているファイルの管理, 選び方, 今)));
         let 選びを替える要求list = 求めたもの.take選びを替える要求list();
         if !選びを替える要求list.is_empty() {
             結果list.push(ファイルを映すパネルの変更の適用結果::from選びを替える要求list(型を消した選びを替える要求::fromパネルの識別子と要求list(
