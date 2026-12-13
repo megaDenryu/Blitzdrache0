@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{時間軸の刻み, 時間軸の視点};
-use blitz_model_editing_core::{アニメーションクリップの中の時刻, 指すキーフレーム};
+use blitz_model_editing_core::{アニメーションクリップの中の時刻, キーフレームの指定};
 use blitz_timeline::タイムラインの時刻;
 
 use super::アニメーションのパネルの寸法::動かしたとみなす距離;
@@ -18,7 +18,7 @@ pub(super) struct キーフレームのドラッグ {
     掴んだ時刻: タイムラインの時刻,
     今の時刻: タイムラインの時刻,
     動かしたか: bool,
-    押した印: BTreeSet<指すキーフレーム>, // 動かさずに離したとき、選択をこの印だけにする
+    押した印: BTreeSet<キーフレームの指定>, // 動かさずに離したとき、選択をこの印だけにする
 }
 
 impl M不変Data for キーフレームのドラッグ {}
@@ -26,7 +26,7 @@ impl MValueObject for キーフレームのドラッグ {}
 
 impl キーフレームのドラッグ {
     /// 掴んだ直後のドラッグ。今の時刻は掴んだ時刻と同じで、まだ動かしていない。押した印は、押した印のキーフレームである。
-    pub(super) fn from掴んだ時刻と押した印(掴んだ時刻: タイムラインの時刻, 押した印: BTreeSet<指すキーフレーム>) -> Self {
+    pub(super) fn from掴んだ時刻と押した印(掴んだ時刻: タイムラインの時刻, 押した印: BTreeSet<キーフレームの指定>) -> Self {
         Self {
             掴んだ時刻,
             今の時刻: 掴んだ時刻,
@@ -56,7 +56,7 @@ impl キーフレームのドラッグ {
     }
 
     /// 押した印のキーフレームの集まり。
-    pub(super) fn 押した印(&self) -> &BTreeSet<指すキーフレーム> {
+    pub(super) fn 押した印(&self) -> &BTreeSet<キーフレームの指定> {
         &self.押した印
     }
 }

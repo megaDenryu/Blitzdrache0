@@ -4,7 +4,7 @@
 use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_model_editing_core::{アニメーションクリップ, アニメーションクリップの中の時刻, 指すキーフレーム};
+use blitz_model_editing_core::{アニメーションクリップ, アニメーションクリップの中の時刻, キーフレームの指定};
 
 use super::キーフレームの選択def::キーフレームの選択;
 use crate::アニメーションクリップの格子def::アニメーションクリップの格子;
@@ -12,7 +12,7 @@ use crate::アニメーションクリップの格子def::アニメーション�
 /// 選択の写しとは、選んだキーフレームの集まりと、選んだキーフレームを仮に動かしている時間差(動かしていなければ無い)の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct 選択の写し {
-    キーフレームset: BTreeSet<指すキーフレーム>,
+    キーフレームset: BTreeSet<キーフレームの指定>,
     ドラッグの時間差: Option<アニメーションクリップの中の時刻>,
 }
 
@@ -30,7 +30,7 @@ impl 選択の写し {
     }
 
     /// 選んだキーフレームの集まり。
-    pub(super) fn キーフレームset(&self) -> &BTreeSet<指すキーフレーム> {
+    pub(super) fn キーフレームset(&self) -> &BTreeSet<キーフレームの指定> {
         &self.キーフレームset
     }
 

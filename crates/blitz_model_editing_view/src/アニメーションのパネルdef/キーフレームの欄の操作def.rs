@@ -8,7 +8,7 @@ use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{ファイルを映すパネルが求める操作, ファイルを映すパネルの新しい値と求める操作};
-use blitz_model_editing_core::{アニメーションクリップCommand, アニメーションクリップの識別子, キーフレームの補間Kind, 指すキーフレーム, 骨格のファイルCommand};
+use blitz_model_editing_core::{アニメーションクリップCommand, アニメーションクリップの識別子, キーフレームの補間Kind, キーフレームの指定, 骨格のファイルCommand};
 
 use super::アニメーションのパネル;
 use crate::アニメーションのパネルの層6への求めdef::アニメーションのパネルの層6への求め;
@@ -66,7 +66,7 @@ impl キーフレームの欄の操作 {
     fn calc選んだキーフレームのコマンドを求める操作(
         パネル: アニメーションのパネル,
         ファイル: &映している骨格のファイル<'_>,
-        コマンドを組む: impl FnOnce(アニメーションクリップの識別子, BTreeSet<指すキーフレーム>) -> アニメーションクリップCommand,
+        コマンドを組む: impl FnOnce(アニメーションクリップの識別子, BTreeSet<キーフレームの指定>) -> アニメーションクリップCommand,
         選択を残すか: bool,
     ) -> ファイルを映すパネルの新しい値と求める操作<アニメーションのパネル> {
         let Some(選択) = パネル.選択().filter(|選択| !選択.キーフレームset().is_empty()).cloned() else {
