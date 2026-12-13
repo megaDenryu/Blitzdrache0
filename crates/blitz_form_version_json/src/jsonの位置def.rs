@@ -24,9 +24,20 @@ impl JSONの位置 {
             return None;
         }
         let 行のバイト列 = 入力.split(|バイト| *バイト == b'\n').nth(行 - 1).unwrap_or_default();
-        let 手前のバイト列 = &行のバイト列[..理由.column().min(行のバイト列.len())];
-        let 文字目 = String::from_utf8_lossy(手前のバイト列).chars().count().max(1);
-        Some(Self { 行, 文字目 })
+        let mut 残り = 理由.column().min(行のバイト列.len());
+        let mut 文字目 = 0;
+        for 断片 in 行のバイト列.utf8_chunks() {
+            let 正しい文字列 = 断片.valid();
+            if 残り <= 正しい文字列.len() {
+                // 正しい文字の途中で列が終わるなら、その文字の手前までを数える。
+                let 境目 = 正しい文字列.floor_char_boundary(残り);
+                文字目 += 正しい文字列[..境目].chars().count();
+                break;
+            }
+            文字目 += 正しい文字列.chars().count() + usize::from(!断片.invalid().is_empty());
+            残り = 残り.saturating_sub(正しい文字列.len() + 断片.invalid().len());
+        }
+        Some(Self { 行, 文字目: 文字目.max(1) })
     }
 }
 

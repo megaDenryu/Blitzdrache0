@@ -19,11 +19,11 @@ impl M不変Data for シーンビューが映すもの {}
 impl MValueObject for シーンビューが映すもの {}
 
 impl シーンビューが映すもの {
-    /// シーンビューが世界を映すか。映さないあいだは、世界の物を描かず、押しても選ばず、地面にも当たらない。
-    pub(crate) fn 世界を映すか(self) -> bool {
+    /// シーンビューに映す世界の値。プレハブだけを映すあいだは、世界のファイルや地面を渡さない。
+    pub(crate) fn 映す世界<T>(self, 世界: Option<T>) -> Option<T> {
         match self {
-            Self::世界とプレハブ => true,
-            Self::プレハブだけ => false,
+            Self::世界とプレハブ => 世界,
+            Self::プレハブだけ => None,
         }
     }
 

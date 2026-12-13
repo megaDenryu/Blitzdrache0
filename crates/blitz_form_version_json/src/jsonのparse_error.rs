@@ -37,16 +37,11 @@ impl JSONのparseError {
         値
     }
 
-    /// serde_json が返した英語の文。利用者へ見せず、ログへ書くために取り出す。
-    pub fn 詳しい内容(&self) -> &str {
-        &self.詳しい内容
-    }
-
     fn 種類の説明(&self) -> &'static str {
         match self.種類 {
-            Category::Syntax => "JSON の形が壊れている",
+            Category::Syntax => "JSON の書き方が間違っている",
             Category::Eof => "JSON が途中で終わっている",
-            Category::Data => "JSON の形は読めたが、中身が必要な形として読めない",
+            Category::Data => "JSON の項目や値の種類が、読み込みに必要なものと合わない",
             Category::Io => "JSON を読む途中で入出力に失敗した",
         }
     }
