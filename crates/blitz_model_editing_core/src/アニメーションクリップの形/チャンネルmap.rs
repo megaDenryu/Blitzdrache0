@@ -60,7 +60,7 @@ impl チャンネルMap {
 
     // 名指したキーフレームを消した表。最後のキーフレームを消したチャンネルは表から消える。名指したキーフレームが無ければ断る。
     pub(crate) fn try_withキーフレームを消した(mut self, キーフレームの指定set: &BTreeSet<キーフレームの指定>) -> Result<Self, キーフレームの書き換えError> {
-        for (指す先, 時刻set) in self.checkキーフレームの指定がある(キーフレームの指定set)? {
+        for (指す先, 時刻set) in self.check指定したキーフレームがある(キーフレームの指定set)? {
             if let Some(残り) = self.チャンネルmap.remove(&指す先).and_then(|チャンネル| チャンネル.withキーフレームを消した(&時刻set)) {
                 self.チャンネルmap.insert(指す先, 残り);
             }
@@ -70,7 +70,7 @@ impl チャンネルMap {
 
     // 名指したキーフレームの補間Kindを置き換えた表。名指したキーフレームが無ければ断る。
     pub(crate) fn try_with補間kindを変えた(mut self, キーフレームの指定set: &BTreeSet<キーフレームの指定>, 補間kind: キーフレームの補間Kind) -> Result<Self, キーフレームの書き換えError> {
-        for (指す先, 時刻set) in self.checkキーフレームの指定がある(キーフレームの指定set)? {
+        for (指す先, 時刻set) in self.check指定したキーフレームがある(キーフレームの指定set)? {
             if let Some(チャンネル) = self.チャンネルmap.remove(&指す先) {
                 self.チャンネルmap.insert(指す先, チャンネル.with補間kindを変えた(&時刻set, 補間kind));
             }
@@ -82,7 +82,7 @@ impl チャンネルMap {
     pub(crate) fn try_withキーフレームを動かした(
         mut self, キーフレームの指定set: &BTreeSet<キーフレームの指定>, 時間差: アニメーションクリップの中の時刻
     ) -> Result<Self, キーフレームの書き換えError> {
-        for (指す先, 時刻set) in self.checkキーフレームの指定がある(キーフレームの指定set)? {
+        for (指す先, 時刻set) in self.check指定したキーフレームがある(キーフレームの指定set)? {
             let Some(チャンネル) = self.チャンネルmap.remove(&指す先) else { continue };
             let 動かした後 = チャンネル.try_withキーフレームを動かした(&時刻set, 時間差).map_err(|理由| match 理由 {
                 キーフレームの移動Error::動かした先が重なる { 時刻 } => キーフレームの書き換えError::動かした先が重なる {
@@ -102,7 +102,7 @@ impl チャンネルMap {
     }
 
     // 指定したキーフレームが全部あるかを確認し、チャンネルの指す先ごとの時刻の組に分けて返す。
-    fn checkキーフレームの指定がある(
+    fn check指定したキーフレームがある(
         &self,
         キーフレームの指定set: &BTreeSet<キーフレームの指定>,
     ) -> Result<BTreeMap<チャンネルの指す先, BTreeSet<アニメーションクリップの中の時刻>>, キーフレームの書き換えError> {
