@@ -1,13 +1,4 @@
 パス,日付,理由
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_editing_view/モデルの表示def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/lib.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/スロットごとのインデックス列の組み立てdef.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/メッシュへの変換error.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/材質スロットの割り振りdef.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/面のマテリアルデータ.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/面の三角形分割.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/面の扇の分け方.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/面の法線と接線def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_editor/src/lib.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_editor/src/お知らせ欄への命令def.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
 crates/blitz_editor/src/イベントループの受け手def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
@@ -538,27 +529,3 @@ crates/blitz_model_editing_view/src/骨格のファイルの操作の押下def.r
 crates/blitz_model_editing_view/src/骨格のファイルの行の材料def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/骨格のファイルの行の状態def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/骨格のファイルの見せる姿勢の世代def.rs,2026-12-12,#381 任務A の区切り: Gemini の利用上限(429。約6時間後に回復の見込み)
-crates/blitz_model_runtime_mesh/src/lib.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_model_runtime_mesh/src/メッシュへの変換error.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_model_runtime_mesh/src/元の頂点の番号つきのメッシュdef.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_model_runtime_mesh/src/面のマテリアルデータ.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_model_runtime_mesh/src/面の三角形分割.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_model_runtime_mesh/src/面の扇の分け方.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_timeline_editing_view/src/lib.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/クリップとシグナルの図形.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/クリップを置く規則.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/タイムラインのパネルdef/ファイルを映すパネルの値の実装.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-crates/blitz_timeline_editing_view/src/タイムラインのパネルの変更def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/トラックの当たりdef.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/トラックの描画def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/ドラッグの対象def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/ドラッグ中def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/図の行の出来事def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/図の見える範囲def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/左ボタンのドラッグの状態def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/映しているタイムラインのコピーdef.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/時刻の計算.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/木の組み方/トラックの行の木.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/木の組み方/目盛りと行の木.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/画面の寸法.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_timeline_editing_view/src/画面の色.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
