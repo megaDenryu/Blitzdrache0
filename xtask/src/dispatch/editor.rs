@@ -30,11 +30,11 @@ pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数
     }
 }
 
-fn to終了コード<誤りの型: std::fmt::Display>(結果: Result<(), 誤りの型>) -> ExitCode {
+fn to終了コード<エラーの型: std::fmt::Display>(結果: Result<(), エラーの型>) -> ExitCode {
     match 結果 {
         Ok(()) => ExitCode::SUCCESS,
-        Err(誤り) => {
-            eprintln!("[xtask] {誤り}");
+        Err(エラー) => {
+            eprintln!("[xtask] {エラー}");
             ExitCode::FAILURE
         }
     }

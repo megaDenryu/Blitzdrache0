@@ -38,8 +38,8 @@ pub fn スモークを実行する(引数一覧: &[String]) -> ExitCode {
     let 出力ルート = コード健康診断の出力ルート::fromリポジトリのルート();
     let アセットルート = match コピーの準備::try_アセットを一時コピーする() {
         Ok(ソースルート) => ソースルート,
-        Err(誤り) => {
-            eprintln!("[xtask] アセットの一時コピーに失敗した: {誤り}");
+        Err(エラー) => {
+            eprintln!("[xtask] アセットの一時コピーに失敗した: {エラー}");
             return ExitCode::FAILURE;
         }
     };
