@@ -37,7 +37,7 @@ impl 型と参照の照らし合わせ {
         let mut 参照の食い違いlist = Vec::new();
         for (欄, 先) in 型と参照.参照map() {
             match 自分の型.and_then(|記述| 記述.find欄(欄)).and_then(参照の欄が求める型) {
-                Some(求める型) => 参照の食い違いlist.extend(参照の食い違い::find先との食い違いと受け継いだ型(欄, 先, 求める型, 木, 型を受け継いだインスタンスmap)),
+                Some(求める型) => 参照の食い違いlist.extend(参照の食い違い::find先との食い違い(欄, 先, 求める型, 木, 型を受け継いだインスタンスmap)),
                 None => 使われていない値list.push(外す値::ゲームの物の型の参照(欄.clone())),
             }
         }

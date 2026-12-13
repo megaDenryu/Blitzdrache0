@@ -17,7 +17,7 @@ use crate::プレハブの照らし合わせdef::{参照の欄が求める型, �
 /// 参照の候補Mapとは、参照の欄が求める型ごとの、その型を持つゲームオブジェクトの候補Listのことである。
 #[derive(Debug, PartialEq)]
 pub(in super::super::super) struct 参照の候補Map {
-    型ごとの候補listmap: BTreeMap<ゲームの物の型の不変の識別子, Arc<参照の候補List>>,
+    型ごとの候補map: BTreeMap<ゲームの物の型の不変の識別子, Arc<参照の候補List>>,
 }
 
 impl M共有される不変Data for 参照の候補Map {}
@@ -26,27 +26,27 @@ impl 参照の候補Map {
     /// 目録とプレハブと型を受け継いだインスタンスの表から作る。木を根から先行順に1回たどり、たどりながら根からの名前の列を積んで、候補の経路の文字を作る。目録の型のどれも参照の欄を持たなければ、木を読まない。
     pub(in super::super::super) fn from目録とプレハブと受け継いだ型(目録: &目録, プレハブ: &プレハブ, 型を受け継いだインスタンスmap: &型を受け継いだインスタンスMap) -> Self {
         let 求められる型set: BTreeSet<&ゲームの物の型の不変の識別子> = 目録.ゲームの物の型の記述list().iter().flat_map(|記述| 記述.欄list()).filter_map(参照の欄が求める型).collect();
-        let 先行順の型ごとの候補listmap = calc先行順の型ごとの候補listmap(プレハブ.木(), &求められる型set, 型を受け継いだインスタンスmap);
+        let 先行順の型ごとの候補map = calc先行順の型ごとの候補map(プレハブ.木(), &求められる型set, 型を受け継いだインスタンスmap);
         Self {
-            型ごとの候補listmap: 先行順の型ごとの候補listmap.into_iter().map(|(型, 候補list)| (型.clone(), Arc::new(参照の候補List::from先行順の候補list(候補list)))).collect(),
+            型ごとの候補map: 先行順の型ごとの候補map.into_iter().map(|(型, 候補list)| (型.clone(), Arc::new(参照の候補List::from先行順の候補list(候補list)))).collect(),
         }
     }
 
     /// 型を持つゲームオブジェクトの候補List。目録のどの型も、その型を求める参照の欄を持たなければ、空である。
     pub(in super::super) fn find候補list(&self, 型: &ゲームの物の型の不変の識別子) -> Arc<参照の候補List> {
-        self.型ごとの候補listmap.get(型).cloned().unwrap_or_default()
+        self.型ごとの候補map.get(型).cloned().unwrap_or_default()
     }
 }
 
 // 求められる型を持つゲームオブジェクトを、根から先行順に集めた候補。親が先、兄弟は兄弟の順に1回ずつ訪ね、訪ねた時点の根からの名前の列を、候補の経路の文字にする。求められる型が1つも無ければ、木を読まない。
-fn calc先行順の型ごとの候補listmap<'型>(
+fn calc先行順の型ごとの候補map<'型>(
     木: &ゲームオブジェクトの木,
     求められる型set: &BTreeSet<&'型 ゲームの物の型の不変の識別子>,
     型を受け継いだインスタンスmap: &型を受け継いだインスタンスMap,
 ) -> BTreeMap<&'型 ゲームの物の型の不変の識別子, Vec<参照の候補>> {
-    let mut 先行順の型ごとの候補listmap: BTreeMap<&ゲームの物の型の不変の識別子, Vec<参照の候補>> = BTreeMap::new();
+    let mut 先行順の型ごとの候補map: BTreeMap<&ゲームの物の型の不変の識別子, Vec<参照の候補>> = BTreeMap::new();
     if 求められる型set.is_empty() {
-        return 先行順の型ごとの候補listmap;
+        return 先行順の型ごとの候補map;
     }
     let mut 根からの名前list: Vec<&str> = Vec::new(); // 訪ねたゲームオブジェクトの根からの名前。深さの位置までを残して、次のゲームオブジェクトの名前を積む
     let mut 探索待ちlist: Vec<(ゲームオブジェクトの識別子, usize)> = vec![(ゲームオブジェクトの識別子::根, 0)];
@@ -56,10 +56,10 @@ fn calc先行順の型ごとの候補listmap<'型>(
         };
         根からの名前list.truncate(深さ);
         根からの名前list.push(ゲームオブジェクト.名前().文字列());
-        if let Some(型) = 型を受け継いだインスタンスmap.find持つ型(識別子, ゲームオブジェクト).and_then(|持つ型| 求められる型set.get(持つ型)) {
-            先行順の型ごとの候補listmap.entry(*型).or_default().push(参照の候補::from先と名前の経路(識別子, &根からの名前list));
+        if let Some(型) = 型を受け継いだインスタンスmap.findゲームの物の型(識別子, ゲームオブジェクト).and_then(|持つ型| 求められる型set.get(持つ型)) {
+            先行順の型ごとの候補map.entry(*型).or_default().push(参照の候補::from先と名前の経路(識別子, &根からの名前list));
         }
         探索待ちlist.extend(木.find子list(識別子).into_iter().flatten().rev().map(|子| (*子, 深さ + 1)));
     }
-    先行順の型ごとの候補listmap
+    先行順の型ごとの候補map
 }

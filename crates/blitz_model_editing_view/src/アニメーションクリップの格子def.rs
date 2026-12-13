@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::時間軸の刻み;
 use blitz_model_editing_core::{アニメーションクリップ, アニメーションクリップの中の時刻, キーフレームの時刻の範囲};
 
-use crate::時間軸の時刻の直し::{calcアニメーションクリップの中の時刻, calc時間軸の時刻};
+use crate::時間軸の時刻の変換::{calcアニメーションクリップの中の時刻, calc時間軸の時刻};
 
 /// アニメーションクリップの格子とは、アニメーションクリップの、格子のフレームレートの刻みと、キーフレームの時刻の範囲(長さとループするか)の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -1,11 +1,11 @@
-//! 長さの計算Error: 打った長さの文字列を、アニメーションクリップの長さにできない理由。
+//! 長さの計算Error: 入力された長さの文字列を、アニメーションクリップの長さにできないエラー。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::アニメーションクリップの長さの生成Error;
 
 use super::秒の文字列のparse_error::秒の文字列のparseError;
 
-/// 長さの計算Errorとは、打った秒の文字列を、アニメーションクリップの長さ(0より大きい時間差)にできない理由のことである。文字列を秒として読めないか、読めた時間差が長さにできないかのどちらかである。
+/// 長さの計算Errorとは、入力された秒の文字列を、アニメーションクリップの長さ(0より大きい時間差)にできないエラーのことである。文字列を秒として読めないか、読めた時間差が長さにできないかのどちらかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub(super) enum 長さの計算Error {
     /// 秒の文字列を読めない。
