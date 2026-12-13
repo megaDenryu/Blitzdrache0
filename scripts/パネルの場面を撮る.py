@@ -539,6 +539,7 @@ VK_RETURN = 0x0D
 VK_CONTROL = 0x11
 VK_A = 0x41
 VK_DOWN = 0x28
+使われないキーF24 = 0x87  # どのアプリも使わない仮想キー。前面にするための入力に使う
 SM_CXSCREEN = 0
 SM_CYSCREEN = 1
 
@@ -589,6 +590,7 @@ def Win32の関数の型を宣言する():
     user32.AttachThreadInput.argtypes = [wintypes.DWORD, wintypes.DWORD, wintypes.BOOL]
     user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
     user32.SendInput.argtypes = [wintypes.UINT, ctypes.POINTER(INPUT), ctypes.c_int]
+    user32.keybd_event.argtypes = [ctypes.c_ubyte, ctypes.c_ubyte, wintypes.DWORD, ctypes.c_size_t]
     user32.GetDC.argtypes = [wintypes.HWND]
     user32.GetDC.restype = wintypes.HDC
     user32.ReleaseDC.argtypes = [wintypes.HWND, wintypes.HDC]
@@ -671,11 +673,13 @@ def readクライアント領域の原点(ハンドル: int) -> 点:
 
 def 前面にする(ハンドル: int):
     """別のプロセスのウインドウを前面へ出すため、今の前面のウインドウの入力と自分の入力をつなぐ。
-    Alt の押し離しで前面にする方法は、直後の1文字が Alt のメニューの合図に取られて落ちるので使わない。"""
+    Alt の押し離しで前面にする方法は、直後の1文字が Alt のメニューの合図に取られて落ちるので使わない。直前に使われないキー F24 を押して離し、最後の入力をこのプロセスにする(Windows は最後の入力を受けたプロセスでないと前面にするのを断ることがある)。"""
     今の前面 = user32.GetForegroundWindow()
     前面のスレッド = user32.GetWindowThreadProcessId(今の前面, None)
     自分のスレッド = kernel32.GetCurrentThreadId()
     user32.AttachThreadInput(自分のスレッド, 前面のスレッド, True)
+    user32.keybd_event(使われないキーF24, 0, 0, 0)  # 最後の入力をこのプロセスにして、SetForegroundWindow を断られないようにする
+    user32.keybd_event(使われないキーF24, 0, KEYEVENTF_KEYUP, 0)
     user32.ShowWindow(ハンドル, SW_RESTORE)
     user32.BringWindowToTop(ハンドル)
     user32.SetForegroundWindow(ハンドル)
