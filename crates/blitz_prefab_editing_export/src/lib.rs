@@ -45,12 +45,18 @@ mod 描く物の組み立て;
 mod 書き出しの参照先の表def;
 #[path = "材質の表を組む.rs"]
 mod 材質の表を組む;
+#[path = "材質の鍵def.rs"]
+mod 材質の鍵def;
 #[path = "根の描き方def.rs"]
 mod 根の描き方def;
 #[path = "根の配置def.rs"]
 mod 根の配置def;
 #[path = "止まった所の無い木にする.rs"]
 mod 止まった所の無い木にする;
+#[path = "画像の鍵def.rs"]
+mod 画像の鍵def;
+#[path = "組み立て中のテクスチャの表def.rs"]
+mod 組み立て中のテクスチャの表def;
 #[path = "組み立て中のメッシュの表def.rs"]
 mod 組み立て中のメッシュの表def;
 #[path = "置き方の計画def.rs"]

@@ -3,10 +3,11 @@
 use std::collections::BTreeMap;
 
 use blitz_math::{ローカル, 位置, 変換};
-use blitz_model_editing_core::{位相つきのメッシュ, 材質の識別子};
-use blitz_model_runtime_mesh::{to材質の並び順の鍵, try_toメッシュデータと元の頂点の番号, 元の頂点の番号つきのメッシュ, 材質スロットの割り振り};
+use blitz_model_editing_core::位相つきのメッシュ;
+use blitz_model_runtime_mesh::{try_toメッシュデータと元の頂点の番号, 元の頂点の番号つきのメッシュ, 材質スロットの割り振り};
 use blitz_prefab_editing_core::{アセットの識別子, プレハブ};
 
+use crate::材質の鍵def::材質の鍵;
 use crate::置き方の計画def::置き方の計画Error;
 use crate::{プレハブの書き出しError, 形の鍵};
 
@@ -34,9 +35,9 @@ impl<'プレハブ> 形の材料<'プレハブ> {
         &self.割り振り
     }
 
-    /// スロットごとの材質の鍵(割り当てていない面の材質は None、割り当てた材質は形のプレハブのアセットの識別子と材質の識別子の組)。
-    pub(crate) fn iter材質の鍵(&self, 形: 形の鍵) -> impl Iterator<Item = Option<(アセットの識別子, 材質の識別子)>> + '_ {
-        self.割り振り.iterスロット().map(move |(_, 材質)| to材質の並び順の鍵(材質).map(|識別子| (形.アセット(), 識別子)))
+    /// 材質スロットの順の、スロットごとの材質の鍵。
+    pub(crate) fn iter材質の鍵(&self, 形: 形の鍵) -> impl Iterator<Item = 材質の鍵> + '_ {
+        self.割り振り.iterスロット().map(move |(_, 材質)| 材質の鍵::from形とスロットの材質(形, 材質))
     }
 
     /// 形の頂点を出力への変換で写したメッシュを、メッシュの頂点ごとの元の頂点の番号と一緒に作る。まとめる形は根の空間への置き方を、インスタンスとスキンの形が共有するメッシュは恒等の変換を渡す。
