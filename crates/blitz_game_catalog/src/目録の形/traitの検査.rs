@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use crate::{ゲームの物のtraitの記述, ゲームの物の型の記述, 目録の生成Error};
 
-pub(super) fn checktraitの記述(traitの記述list: &[ゲームの物のtraitの記述], 型の記述list: &[ゲームの物の型の記述]) -> Result<(), 目録の生成Error> {
+pub(super) fn check_traitの記述(traitの記述list: &[ゲームの物のtraitの記述], 型の記述list: &[ゲームの物の型の記述]) -> Result<(), 目録の生成Error> {
     let mut 識別子set = BTreeSet::new();
     let mut 名前set = BTreeSet::new();
     for 記述 in traitの記述list {

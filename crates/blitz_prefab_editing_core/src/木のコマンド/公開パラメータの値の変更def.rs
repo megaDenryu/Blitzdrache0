@@ -15,7 +15,7 @@ pub enum 公開パラメータの値の変更 {
     プレハブの参照(アセットの識別子, Arc<アセットの参照の表>),
 }
 impl 公開パラメータの値の変更 {
-    pub(super) fn check入れる値(&self, 配置先: アセットの識別子) -> Result<Option<公開パラメータの値>, 木のコマンドの確認Error> {
+    pub(super) fn check変更後の値(&self, 配置先: アセットの識別子) -> Result<Option<公開パラメータの値>, 木のコマンドの確認Error> {
         match self {
             Self::既定に戻す => Ok(None),
             Self::欄の値(値) => Ok(Some(公開パラメータの値::欄の値(値.clone()))),

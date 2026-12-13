@@ -6,7 +6,7 @@ use serde::de::DeserializeOwned;
 use crate::jsonのparse_error::JSONのparseError;
 use crate::バージョンの欄def::バージョンの欄;
 
-/// JSON のバイト列からバージョンを先に確認して本体を読む。読み書きするバージョンと違うなら、本体を読まずにバージョン確認のエラーを返す。バージョンの欄は本体の型に定義されていないため、読み飛ばされる。JSON の形を読めなかったときは、`JSONのparseError` を返す。
+/// JSON のバイト列からバージョンを先に確認して本体を読む。読み書きするバージョンと違うなら、本体を読まずにバージョン確認のエラーを返す。バージョンの欄は本体の型に定義されていないため、読み飛ばされる。JSON を読めなかったときは、`JSONのparseError` を返す。
 pub fn try_parse_jsonバイト列<形, 失敗>(読み書きするバージョン: 読み書きする保存の形のバージョン, jsonバイト列: &[u8]) -> Result<形, 失敗>
 where
     形: DeserializeOwned,

@@ -23,7 +23,7 @@ mod 開いているファイルの貸し出し;
 use std::ops::ControlFlow;
 
 use blitz_editor_core::{
-    保存できるファイル, 保存先, 外の書き換えの扱い, 履歴の上限の件数, 書けた明示の保存Kind, 編集できるファイル, 開いている編集ファイル, 開いている編集ファイルの識別子の発行元
+    保存できるファイル, 保存先, 外の書き換えの扱い, 履歴の上限の件数, 明示の保存の成功Kind, 編集できるファイル, 開いている編集ファイル, 開いている編集ファイルの識別子の発行元
 };
 
 use crate::{ウインドウの題名, ファイルの選び方, 未保存のファイルの名前List, 未保存の確認の文言, 未保存の確認の答え};
@@ -141,8 +141,8 @@ impl<ファイル: 編集できるファイル + 保存できるファイル> �
             未保存の確認の答え::保存しない => ControlFlow::Continue(None),
             未保存の確認の答え::キャンセル => ControlFlow::Break(ファイルの操作Result::何も変えなかった),
             未保存の確認の答え::保存する => match 開いた.try_保存する(外の書き換えの扱い::比べて消えていれば作り直す) {
-                Ok(書けた明示の保存Kind::書いた) => ControlFlow::Continue(None),
-                Ok(書けた明示の保存Kind::元の場所に作り直した) => ControlFlow::Continue(Some(開いた.保存先().表示用の表記().to_string())),
+                Ok(明示の保存の成功Kind::書いた) => ControlFlow::Continue(None),
+                Ok(明示の保存の成功Kind::元の場所に作り直した) => ControlFlow::Continue(Some(開いた.保存先().表示用の表記().to_string())),
                 Err(失敗) => ControlFlow::Break(ファイルの操作Result::失敗した(ファイルの操作Error::保存できなかった(失敗))),
             },
         }

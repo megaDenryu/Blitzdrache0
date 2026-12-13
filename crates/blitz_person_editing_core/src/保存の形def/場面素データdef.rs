@@ -37,10 +37,10 @@ impl 場面素データ {
         let mut 場面 = 会話の場面::new(Self::try_行listから会話を作る(self.会話, &欄の名前("会話"))?);
         場面 = 場面.with条件(self.条件.unwrap_or_default().try_into場面の条件(場面の位置)?);
         if let Some(居場所) = self.居場所 {
-            場面 = 場面.with居場所(場所の名前::try_new(居場所).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 欄の名前("居場所"), 理由))?);
+            場面 = 場面.with居場所(場所の名前::try_new(居場所).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(定義した区切り::RPGの会話, 欄の名前("居場所"), 理由))?);
         }
         if let Some(様子) = self.様子 {
-            場面 = 場面.with様子(空でない文字列::try_new(様子).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 欄の名前("様子"), 理由))?);
+            場面 = 場面.with様子(空でない文字列::try_new(様子).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(定義した区切り::RPGの会話, 欄の名前("様子"), 理由))?);
         }
         if let Some(もう一度話すときの会話) = self.もう一度話すときの会話 {
             場面 = 場面.withもう一度話すときの会話(Self::try_行listから会話を作る(もう一度話すときの会話, &欄の名前("2回目の会話"))?);
@@ -60,8 +60,8 @@ impl 場面素データ {
             .enumerate()
             .map(|(位置, (話者, 文))| -> Result<会話の行, 人物定義のreadError> {
                 let 行の欄 = |名前: &str| format!("{欄}の{}行目の{名前}", 位置 + 1);
-                let 話者 = 空でない文字列::try_new(話者).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 行の欄("話者"), 理由))?;
-                let 文 = 空でない文字列::try_new(文).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 行の欄("文"), 理由))?;
+                let 話者 = 空でない文字列::try_new(話者).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(定義した区切り::RPGの会話, 行の欄("話者"), 理由))?;
+                let 文 = 空でない文字列::try_new(文).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(定義した区切り::RPGの会話, 行の欄("文"), 理由))?;
                 Ok(会話の行::new(話者, 文))
             })
             .collect::<Result<Vec<_>, 人物定義のreadError>>()?;

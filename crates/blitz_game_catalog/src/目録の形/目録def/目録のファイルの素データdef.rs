@@ -25,12 +25,12 @@ pub(super) struct 形式のバージョンだけの素データ {
 
 impl 目録のファイルの素データ {
     // 目録から、読み書きするバージョンを付けたファイルの形を作る。
-    pub(super) fn from目録(書く目録: &目録) -> Self {
+    pub(super) fn from目録(元の目録: &目録) -> Self {
         let 目録 {
             ゲームの物のtraitの記述list,
             ゲームの物の型の記述list,
             ゲームのコンポーネントの記述list,
-        } = 書く目録;
+        } = 元の目録;
         Self {
             形式のバージョン: 目録の形式のバージョン::読み書きするバージョン,
             ゲームの物のtraitの記述list: ゲームの物のtraitの記述list.clone(),

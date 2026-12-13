@@ -23,7 +23,7 @@ pub(crate) struct メモの確認Error;
 
 impl 編集できるファイル for メモ {
     type コマンド = String;
-    type 確かめた適用 = String;
+    type 確認済みの書き換え = String;
     type 取り消しの材料 = String;
     type 変更の範囲 = ();
     type コマンドの確認Error = メモの確認Error;
@@ -35,8 +35,8 @@ impl 編集できるファイル for メモ {
         Ok(コマンド.clone())
     }
 
-    fn apply確かめた適用(self, 確かめた適用: String) -> 適用した結果<Self> {
-        適用した結果::new(Self { 本文: 確かめた適用 }, self.本文, ())
+    fn apply確認済みの書き換え(self, 書き換え: String) -> 適用した結果<Self> {
+        適用した結果::new(Self { 本文: 書き換え }, self.本文, ())
     }
 
     fn apply取り消しの材料(self, 材料: String) -> 戻した結果<Self> {

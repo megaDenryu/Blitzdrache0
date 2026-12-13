@@ -15,7 +15,7 @@ impl fmt::Display for 毎秒の接線の生成Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::非有限成分 { x, y, z, w } => write!(f, "毎秒の接線の成分が有限値でない(指定値: ({x}, {y}, {z}, {w}))"),
-            Self::間の時間が正でない { 秒 } => write!(f, "毎秒の接線を求める間の時間が0より大きくない(指定値: {秒}秒)"),
+            Self::間の時間が正でない { 秒 } => write!(f, "毎秒の接線を計算する間の時間が0より大きくない(指定値: {秒}秒)"),
         }
     }
 }

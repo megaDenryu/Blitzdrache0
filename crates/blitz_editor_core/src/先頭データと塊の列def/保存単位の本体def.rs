@@ -16,13 +16,13 @@ const 塊の数のバイト数: usize = 4;
 // 先頭データの長さを書く u64 のバイト数。
 const 先頭データの長さのバイト数: usize = 8;
 
-// 保存単位の本体のバイト列の列。塊と先頭データは列から借りる。
+// 保存単位の本体。塊と先頭データは列から借りる。
 pub(super) struct 保存単位の本体<'列> {
     塊の表: Vec<u8>,                          // 新しい塊の数と、塊の表の組の列
     新しい塊list: Vec<&'列 識別子の付いた塊>, // 塊の表の順の、新しい塊
     先頭データの長さ: [u8; 先頭データの長さのバイト数],
     先頭データ: &'列 [u8],
-    目録の識別子list: Vec<u8>, // 目録の塊の数と、並べた順の識別子の列
+    目録のバイト列: Vec<u8>, // 目録の塊の数と、並べた順の識別子の列
 }
 
 impl<'列> 保存単位の本体<'列> {
@@ -30,37 +30,37 @@ impl<'列> 保存単位の本体<'列> {
     pub(super) fn from先頭データと塊の列(列: &'列 先頭データと塊の列, 前の保存単位にあるか: impl Fn(塊の識別子) -> bool) -> Self {
         let 新しい塊list: Vec<&'列 識別子の付いた塊> = Self::iter新しい塊(列, 前の保存単位にあるか).collect();
         let mut 塊の表 = Vec::with_capacity(塊の数のバイト数 + 塊の表の組::バイト数 * 新しい塊list.len());
-        塊の表.extend_from_slice(&to数のバイト列(新しい塊list.len()));
+        塊の表.extend_from_slice(&to塊の数のバイト列(新しい塊list.len()));
         for 塊 in &新しい塊list {
             塊の表.extend_from_slice(&塊の表の組::from識別子と長さ(塊.識別子(), バイト数をu64へ変換する(塊.バイト列().len())).toバイト列());
         }
-        let mut 目録の識別子list = Vec::with_capacity(塊の数のバイト数 + 塊の識別子::バイト数 * 列.塊list().len());
-        目録の識別子list.extend_from_slice(&to数のバイト列(列.塊list().len()));
+        let mut 目録のバイト列 = Vec::with_capacity(塊の数のバイト数 + 塊の識別子::バイト数 * 列.塊list().len());
+        目録のバイト列.extend_from_slice(&to塊の数のバイト列(列.塊list().len()));
         for 塊 in 列.塊list() {
-            目録の識別子list.extend_from_slice(&塊.識別子().toバイト列());
+            目録のバイト列.extend_from_slice(&塊.識別子().toバイト列());
         }
         Self {
             塊の表,
             新しい塊list,
             先頭データの長さ: バイト数をu64へ変換する(列.先頭データ().len()).to_le_bytes(),
             先頭データ: 列.先頭データ(),
-            目録の識別子list,
+            目録のバイト列,
         }
     }
 
     // 新しい塊を持たず、前の保存単位の塊を目録でそのまま指す本体。先頭データを替えるときに、目録の識別子の列を前の保存単位から写して組む。
     pub(super) fn from先頭データと目録の識別子list(先頭データ: &'列 [u8], 目録の識別子list: &[塊の識別子]) -> Self {
         let mut 目録のバイト列 = Vec::with_capacity(塊の数のバイト数 + 塊の識別子::バイト数 * 目録の識別子list.len());
-        目録のバイト列.extend_from_slice(&to数のバイト列(目録の識別子list.len()));
+        目録のバイト列.extend_from_slice(&to塊の数のバイト列(目録の識別子list.len()));
         for 識別子 in 目録の識別子list {
             目録のバイト列.extend_from_slice(&識別子.toバイト列());
         }
         Self {
-            塊の表: to数のバイト列(0).to_vec(),
+            塊の表: to塊の数のバイト列(0).to_vec(),
             新しい塊list: Vec::new(),
             先頭データの長さ: バイト数をu64へ変換する(先頭データ.len()).to_le_bytes(),
             先頭データ,
-            目録の識別子list: 目録のバイト列,
+            目録のバイト列,
         }
     }
 
@@ -86,7 +86,7 @@ impl<'列> 保存単位の本体<'列> {
     pub(super) fn iterバイト列(&self) -> impl Iterator<Item = &[u8]> {
         std::iter::once(self.塊の表.as_slice())
             .chain(self.新しい塊list.iter().map(|塊| 塊.バイト列()))
-            .chain([self.先頭データの長さ.as_slice(), self.先頭データ, self.目録の識別子list.as_slice()])
+            .chain([self.先頭データの長さ.as_slice(), self.先頭データ, self.目録のバイト列.as_slice()])
     }
 
     // 塊の表の順の、この本体が新しく書く塊の識別子。
@@ -107,7 +107,7 @@ impl<'列> 保存単位の本体<'列> {
 }
 
 // 塊の数を u32 で書くバイト列。
-fn to数のバイト列(数: usize) -> [u8; 塊の数のバイト数] {
+fn to塊の数のバイト列(数: usize) -> [u8; 塊の数のバイト数] {
     match u32::try_from(数) {
         Ok(数) => 数.to_le_bytes(),
         Err(_) => panic!("1つの保存単位の塊の数が u32 の上限を超えた。種類が持てる塊の数(モデルは画像16枚の区画と形の塊)はこれよりずっと少ないので、種類の先頭データと塊の列の組み方に不具合がある"),

@@ -4,7 +4,7 @@
 
 use std::collections::BTreeSet;
 
-use super::{check深さ, try_calc子listに識別子を入れた, 木の編集先};
+use super::{check深さ, try_calc識別子を入れた子list, 木の編集先};
 use crate::木のコマンド::{木の書き換え, 木の書き換えの組み立て};
 use crate::木の形::木のノード;
 use crate::{ゲームオブジェクトの識別子, 兄弟の中の添字, 新しいローカル変換Map, 木のコマンドの確認Error};
@@ -31,7 +31,7 @@ impl 木の編集先<'_> {
             let 前の親のノード = self.try_findノード(前の親)?;
             組み立て.setノード(前の親, 前の親のノード.with子list(取り除く(前の親のノード.子list())));
         }
-        let 新しい子list = try_calc子listに識別子を入れた(&取り除く(新しい親のノード.子list()), 位置, 識別子)?;
+        let 新しい子list = try_calc識別子を入れた子list(&取り除く(新しい親のノード.子list()), 位置, 識別子)?;
         組み立て.setノード(新しい親, 新しい親のノード.with子list(新しい子list));
         組み立て.setノード(識別子, ノード.with親(新しい親));
         let 空間が変わるset: BTreeSet<ゲームオブジェクトの識別子> = self.木.calc付け替えで親の空間が変わるゲームオブジェクトlist(識別子).into_iter().collect();
@@ -44,7 +44,7 @@ impl 木の編集先<'_> {
             let 置き換えた中身 = 置き換えるノード
                 .ゲームオブジェクト()
                 .withローカル変換(ローカル変換)
-                .ok_or(木のコマンドの確認Error::整理用ゲームオブジェクトに当てた { ゲームオブジェクト: 置き換える })?;
+                .ok_or(木のコマンドの確認Error::整理用ゲームオブジェクトには適用できない { ゲームオブジェクト: 置き換える })?;
             組み立て.setノード(置き換える, 木のノード::from親と子listとゲームオブジェクト(親, 置き換えるノード.子list().to_vec(), 置き換えた中身));
         }
         Ok(self.into書き換え(組み立て))

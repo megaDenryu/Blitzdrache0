@@ -18,14 +18,14 @@ use super::super::bytes::読取位置;
 
 pub(in crate::asset::実行時形式::scene) use 旧版のアニメーションの読み取り::try_一覧を読む as try_旧版の一覧を読む;
 
-/// アニメーションの節を読む工程の署名。版ごとの組み立てが、自分の版の並びを読む工程をこの形で受け取る。
+/// アニメーションの節を読む工程の署名。版ごとの組み立てが、その形式バージョンの並びを読む工程をこの形で受け取る。
 pub(in crate::asset::実行時形式::scene) type アニメーション一覧を読む工程 = fn(&mut 読取位置<'_>, Option<&スキンデータ>) -> Result<Vec<アニメーションクリップ>, シーン内容の読み書きError>;
 
 pub(in crate::asset::実行時形式) const クリップ最小長: usize = 17; // 名前の長さ4 + クリップの長さ8 + ループするか1 + ジョイント数4
 const 文字バイト長: usize = 1;
 const ジョイントチャンネル最小長: usize = 3;
 
-pub(in crate::asset::実行時形式::scene) fn try_一覧を読む(入力: &mut 読取位置<'_>, スキン: Option<&スキンデータ>) -> Result<Vec<アニメーションクリップ>, シーン内容の読み書きError> {
+pub(in crate::asset::実行時形式::scene) fn try_アニメーション一覧を読む(入力: &mut 読取位置<'_>, スキン: Option<&スキンデータ>) -> Result<Vec<アニメーションクリップ>, シーン内容の読み書きError> {
     let クリップ数 = 入力.try_件数(クリップ最小長)?;
     if クリップ数 > 0 && スキン.is_none() {
         return Err(アニメーションの読み書きError::スキンなしアニメーション.into());

@@ -18,7 +18,7 @@ pub(crate) struct 数List {
 
 impl 編集できるファイル for 数List {
     type コマンド = i64;
-    type 確かめた適用 = i64;
+    type 確認済みの書き換え = i64;
     type 取り消しの材料 = ();
     type 変更の範囲 = ();
     type コマンドの確認Error = Infallible;
@@ -27,8 +27,8 @@ impl 編集できるファイル for 数List {
         Ok(*コマンド)
     }
 
-    fn apply確かめた適用(mut self, 確かめた適用: i64) -> 適用した結果<Self> {
-        self.数list.push(確かめた適用);
+    fn apply確認済みの書き換え(mut self, 書き換え: i64) -> 適用した結果<Self> {
+        self.数list.push(書き換え);
         適用した結果::new(self, (), ())
     }
 
