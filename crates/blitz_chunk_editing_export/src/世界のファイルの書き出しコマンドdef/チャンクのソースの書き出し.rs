@@ -3,9 +3,9 @@
 use blitz_asset_compiler::{チャンク目録ソース, 世界のソースのパス};
 use blitz_chunk_editing_core::世界の区画割り;
 
+use crate::世界のファイルの書き出しError;
 use crate::区画割りからエンジンのチャンク一辺を作る::区画割りからエンジンのチャンク一辺を作る;
 use crate::変換したチャンクdef::変換したチャンク;
-use crate::世界のファイルの書き出しError;
 
 pub(super) fn try_to目録の本文(区画割り: 世界の区画割り, チャンクlist: &[変換したチャンク]) -> Result<String, 世界のファイルの書き出しError> {
     let 一辺 = 区画割りからエンジンのチャンク一辺を作る(区画割り);

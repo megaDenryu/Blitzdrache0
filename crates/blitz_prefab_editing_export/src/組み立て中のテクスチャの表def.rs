@@ -3,8 +3,8 @@
 
 use std::collections::BTreeMap;
 
-use blitz_engine::テクスチャの添字;
 use blitz_engine::テクスチャの格納::格納済みテクスチャ;
+use blitz_engine::テクスチャの添字;
 use blitz_model_editing_core::画像;
 
 use crate::プレハブの書き出しError;
@@ -26,8 +26,7 @@ impl 組み立て中のテクスチャの表 {
                 continue;
             }
             let テクスチャ = try_基本色の画像を格納する(画像).map_err(|理由| プレハブの書き出しError::基本色の画像を格納できない {
-                画像: 鍵.画像(),
-                理由: Box::new(理由),
+                画像: 鍵.画像(), 理由: Box::new(理由)
             })?;
             let 添字 = self.push(テクスチャ);
             self.基本色の添字map.insert(鍵, 添字);

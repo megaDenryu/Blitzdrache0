@@ -22,7 +22,7 @@ pub(super) fn try_to材質スロット素材一覧<'材質>(
 
 /// 各スロットの材質の変換結果から一覧を組み、最初の失敗を返す。組は1つ以上必要である。
 pub(super) fn try_変換済み材質を材質スロット素材一覧へまとめる(
-    番号と材質: impl IntoIterator<Item = (u32, Result<マテリアル素材, 描画入力の変換Error>)>,
+    番号と材質: impl IntoIterator<Item = (u32, Result<マテリアル素材, 描画入力の変換Error>)>
 ) -> Result<材質スロット素材一覧, 描画入力の変換Error> {
     let 組の反復 = 番号と材質.into_iter();
     let mut 素材list = Vec::with_capacity(組の反復.size_hint().0);

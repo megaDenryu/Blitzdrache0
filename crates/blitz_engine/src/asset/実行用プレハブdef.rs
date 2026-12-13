@@ -4,8 +4,12 @@
 mod スキンの頂点の重みdef;
 #[path = "実行用プレハブdef/プレハブで描く物def.rs"]
 mod プレハブで描く物def;
+#[path = "実行用プレハブdef/プレハブの材質def.rs"]
+mod プレハブの材質def;
 #[path = "実行用プレハブdef/プレハブの生成error.rs"]
 mod プレハブの生成error;
+#[path = "実行用プレハブdef/メッシュの表の確認.rs"]
+mod メッシュの表の確認;
 #[path = "実行用プレハブdef/元のゲームオブジェクトへの経路def.rs"]
 mod 元のゲームオブジェクトへの経路def;
 #[path = "実行用プレハブdef/動く部分木の根def.rs"]
@@ -24,15 +28,11 @@ mod 骨4本までの重みdef;
 mod 骨格への参照def;
 #[path = "実行用プレハブdef/骨格への参照の表def.rs"]
 mod 骨格への参照の表def;
-#[path = "実行用プレハブdef/プレハブの材質def.rs"]
-mod プレハブの材質def;
-#[path = "実行用プレハブdef/メッシュの表の確認.rs"]
-mod メッシュの表の確認;
 
 use super::テクスチャの格納::格納済みテクスチャ;
 use super::メッシュデータ;
-use メッシュの表の確認::check描く物の列;
 use プレハブの材質def::check材質の表;
+use メッシュの表の確認::check描く物の列;
 
 pub use スキンの頂点の重みdef::スキンの頂点の重み;
 pub use プレハブで描く物def::プレハブで描く物;

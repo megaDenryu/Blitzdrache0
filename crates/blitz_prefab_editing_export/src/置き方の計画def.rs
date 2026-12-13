@@ -43,9 +43,7 @@ impl<'プレハブ> 置き方の計画<'プレハブ> {
         let mut 分類 = 形の分類::new(プレハブmap, 閾値);
         let 根の描き方list = try_calc根ごとの配置(木)?.into_iter().map(|配置| 分類.try_根の配置を分類する(配置)).collect::<Result<Vec<_>, _>>()?;
         let スキンの形map = 分類.intoスキンの形map();
-        Ok(Self {
-            根の描き方list, スキンの形map
-        })
+        Ok(Self { 根の描き方list, スキンの形map })
     }
 
     /// プレハブ全体の根を先頭とする先行順の、根ごとの形の描き方。

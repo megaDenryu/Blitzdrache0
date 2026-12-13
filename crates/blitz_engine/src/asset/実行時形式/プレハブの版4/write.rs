@@ -2,18 +2,18 @@
 
 use super::super::scene::bytes::書込先;
 use super::super::scene::要素の書き込み::{try_プリミティブ付きメッシュを書く, try_版5のテクスチャを書く, try_行列を書く};
+#[path = "write/材質の書き込み.rs"]
+mod 材質の書き込み;
 #[path = "write/根の書き込み.rs"]
 mod 根の書き込み;
 #[path = "write/骨格への参照の書き込み.rs"]
 mod 骨格への参照の書き込み;
-#[path = "write/材質の書き込み.rs"]
-mod 材質の書き込み;
 
-use 根の書き込み::try_根を書く;
-use 骨格への参照の書き込み::{try_識別子の表記を書く, try_骨格への参照の表を書く, try_頂点の重みを書く};
-use 材質の書き込み::try_材質を書く;
 use super::{まとめたメッシュの判別値, インスタンスで描く形の判別値, スキンの形の判別値, プレハブの実行時形式の読み書きError};
 use crate::asset::{バイト列の読み書きError, プレハブで描く物, 実行用プレハブ, 材質の添字};
+use 材質の書き込み::try_材質を書く;
+use 根の書き込み::try_根を書く;
+use 骨格への参照の書き込み::{try_識別子の表記を書く, try_頂点の重みを書く, try_骨格への参照の表を書く};
 
 pub(super) fn try_プレハブの内容を書く(プレハブ: &実行用プレハブ) -> Result<Vec<u8>, プレハブの実行時形式の読み書きError> {
     let mut 出力 = 書込先::new();

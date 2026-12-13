@@ -5,19 +5,19 @@ use blitz_math::変換;
 use super::super::scene::bytes::読取位置;
 use super::super::scene::メッシュ要素のバイト長::{インデックス長, 頂点長};
 use super::super::scene::要素の読み取り::{try_プリミティブ付きメッシュを読む, try_版5のテクスチャを読む, try_行列を読む};
+#[path = "read/材質の読み取り.rs"]
+mod 材質の読み取り;
 #[path = "read/根の読み取り.rs"]
 mod 根の読み取り;
 #[path = "read/骨格への参照の読み取り.rs"]
 mod 骨格への参照の読み取り;
-#[path = "read/材質の読み取り.rs"]
-mod 材質の読み取り;
 
-use 根の読み取り::{try_根を読む, 根の最小長};
-use 骨格への参照の読み取り::{try_識別子の表記を読む, try_骨格への参照の表を読む, try_頂点の重みを読む};
-use 材質の読み取り::{try_材質を読む, 材質の最小長};
 use super::{まとめたメッシュの判別値, インスタンスで描く形の判別値, スキンの形の判別値, プレハブの実行時形式の読み書きError, 行列長, 頂点の重みの長さ};
 use crate::asset::テクスチャの格納::格納済みテクスチャ;
 use crate::asset::{プレハブで描く物, メッシュの添字, 実行用プレハブ, 材質の添字, 根の添字, 骨格の添字};
+use 材質の読み取り::{try_材質を読む, 材質の最小長};
+use 根の読み取り::{try_根を読む, 根の最小長};
+use 骨格への参照の読み取り::{try_識別子の表記を読む, try_頂点の重みを読む, try_骨格への参照の表を読む};
 
 // 件数3つに加え、頂点1つ、インデックス3つ、プリミティブ1つを持つ。
 const メッシュの最小長: usize = 3 * size_of::<u32>() + 頂点長 + 3 * インデックス長 + 4 * size_of::<u32>();
@@ -84,9 +84,7 @@ fn try_テクスチャ表の項目を読む(入力: &mut 読取位置<'_>) -> Re
 }
 
 fn try_列を読む<T>(
-    入力: &mut 読取位置<'_>,
-    要素の最小長: usize,
-    mut try_要素を読む: impl FnMut(&mut 読取位置<'_>) -> Result<T, プレハブの実行時形式の読み書きError>,
+    入力: &mut 読取位置<'_>, 要素の最小長: usize, mut try_要素を読む: impl FnMut(&mut 読取位置<'_>) -> Result<T, プレハブの実行時形式の読み書きError>
 ) -> Result<Vec<T>, プレハブの実行時形式の読み書きError> {
     let 件数 = 入力.try_件数(要素の最小長)?;
     let mut 列 = Vec::with_capacity(件数);

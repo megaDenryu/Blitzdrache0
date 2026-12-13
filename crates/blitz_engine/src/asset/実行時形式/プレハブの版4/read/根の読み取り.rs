@@ -5,7 +5,9 @@ use blitz_math::{クォータニオン, 位置, 変換, 軸ごとの倍率};
 use crate::asset::実行時形式::scene::bytes::読取位置;
 use crate::asset::実行時形式::scene::メッシュ要素のバイト長::個体配置長;
 use crate::asset::実行時形式::scene::要素の読み取り::try_行列を読む;
-use crate::asset::{インスタンスの識別子の番号, バイト列の読み書きError, プレハブの生成Error, 元のゲームオブジェクトの番号, 元のゲームオブジェクトへの経路, 動く部分木の根, 根の添字, 静的TRS};
+use crate::asset::{
+    インスタンスの識別子の番号, バイト列の読み書きError, プレハブの生成Error, 元のゲームオブジェクトの番号, 元のゲームオブジェクトへの経路, 動く部分木の根, 根の添字, 静的TRS
+};
 
 use super::super::{プレハブの実行時形式の読み書きError, 行列長};
 

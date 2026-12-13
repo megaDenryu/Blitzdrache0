@@ -3,7 +3,7 @@
 use blitz_math::クォータニオンの生成Error;
 
 use super::{アセットの識別子の表記, テクスチャの添字, メッシュの添字, 元のゲームオブジェクトへの経路, 材質の添字, 根の添字, 骨格の添字};
-use crate::asset::{地表の層の重ね合わせデータの生成Error,シーン内容の読み書きError, 材質の読み書きError, 材質スロットID, 骨の番号};
+use crate::asset::{シーン内容の読み書きError, 地表の層の重ね合わせデータの生成Error, 材質の読み書きError, 材質スロットID, 骨の番号};
 
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum プレハブの生成Error {

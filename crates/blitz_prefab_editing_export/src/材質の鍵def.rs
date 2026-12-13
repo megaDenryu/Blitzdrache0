@@ -13,10 +13,7 @@ use crate::形の鍵;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum 材質の鍵 {
     未割り当て,
-    割り当てた材質 {
-        アセット: アセットの識別子,
-        材質: 材質の識別子,
-    },
+    割り当てた材質 { アセット: アセットの識別子, 材質: 材質の識別子 },
 }
 
 impl M不変Data for 材質の鍵 {}
@@ -27,7 +24,9 @@ impl 材質の鍵 {
     pub(crate) fn from形とスロットの材質(形: 形の鍵, 材質: 面の材質) -> Self {
         match to材質の並び順の鍵(材質) {
             None => Self::未割り当て,
-            Some(識別子) => Self::割り当てた材質 { アセット: 形.アセット(), 材質: 識別子 },
+            Some(識別子) => Self::割り当てた材質 {
+                アセット: 形.アセット(), 材質: 識別子
+            },
         }
     }
 }

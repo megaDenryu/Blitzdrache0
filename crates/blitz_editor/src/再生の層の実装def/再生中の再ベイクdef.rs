@@ -8,6 +8,8 @@
 mod やり直し回数def;
 #[path = "再生中の再ベイクdef/スレッドとの窓口def.rs"]
 mod スレッドとの窓口def;
+#[path = "再生中の再ベイクdef/プレハブの有無def.rs"]
+mod プレハブの有無def;
 #[path = "再生中の再ベイクdef/主スレッドからの知らせの受け口def.rs"]
 mod 主スレッドからの知らせの受け口def;
 #[path = "再生中の再ベイクdef/主スレッドの知らせdef.rs"]
@@ -34,12 +36,10 @@ mod 再ベイクの答えdef;
 mod 再ベイクの結果def;
 #[path = "再生中の再ベイクdef/反映する組def.rs"]
 mod 反映する組def;
-#[path = "再生中の再ベイクdef/反映の結果def.rs"]
-mod 反映の結果def;
-#[path = "再生中の再ベイクdef/プレハブの有無def.rs"]
-mod プレハブの有無def;
 #[path = "再生中の再ベイクdef/反映のお知らせdef.rs"]
 mod 反映のお知らせdef;
+#[path = "再生中の再ベイクdef/反映の結果def.rs"]
+mod 反映の結果def;
 #[path = "再生中の再ベイクdef/変わったフォルダーdef.rs"]
 mod 変わったフォルダーdef;
 #[path = "再生中の再ベイクdef/扱い終えた後の動作def.rs"]
