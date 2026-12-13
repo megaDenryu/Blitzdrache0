@@ -87,9 +87,9 @@ fn try_read構成(パス: &絶対ファイルパス, 宣言list: &エディタ�
     };
     let 形: 保存の形 = blitz_form_version_json::try_parse_jsonバイト列::<保存の形, ツールバーの構成のreadError>(読み書きするバージョン, &内容)?;
     let 読んだ構成 = ツールバーの構成::from保存キーlist(宣言list, 形.保存キー.iter().map(String::as_str));
-    let 知らない保存キー: Vec<&str> = 読んだ構成.iter知らない保存キー().collect();
-    if !知らない保存キー.is_empty() {
-        log::warn!("[blitz_editor] 保存したツールバーの構成の保存キー {知らない保存キー:?} はこのエディターが知らないため、そのボタンを出さず、構成には残す");
+    let 未対応の保存キー: Vec<&str> = 読んだ構成.iter知らない保存キー().collect();
+    if !未対応の保存キー.is_empty() {
+        log::warn!("[blitz_editor] 保存したツールバーの構成の保存キー {未対応の保存キー:?} はこのエディターに対応していないため、そのボタンを出さず、構成には残す");
     }
     Ok(Some(読んだ構成))
 }
