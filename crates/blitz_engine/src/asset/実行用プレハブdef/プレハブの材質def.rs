@@ -37,6 +37,7 @@ pub enum プレハブの材質 {
 }
 
 impl blitz_design::M不変Data for プレハブの材質 {}
+impl blitz_design::MValueObject for プレハブの材質 {}
 
 impl プレハブの材質 {
     fn check係数と使用するテクスチャ(&self, 使用済み: &mut [bool]) -> Result<(), プレハブの生成Error> {
