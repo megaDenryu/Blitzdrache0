@@ -324,22 +324,6 @@ crates/blitz_model_editing_view/src/ファイルの中の形の識別子と更�
 crates/blitz_model_editing_view/src/プレハブが指す骨格のファイルdef.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/プレハブが指す骨格のファイルdef/開いていない理由の文.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/プレハブの照らし合わせdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/ゲームオブジェクトの照らし合わせdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/値の問題def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/値の照らし合わせdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/公開パラメータの照らし合わせdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/参照の欄が求める型.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/参照の食い違いdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/型と参照の照らし合わせdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/型の範囲の割り当てdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/型を受け継いだインスタンスmap.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/宣言の問題def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/宣言の対象の照らし合わせdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/宣言の範囲の照らし合わせdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/条件の判定def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/照らし合わせの件数def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/照らし合わせの問題kind.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/プレハブの照らし合わせdef/照らし合わせの外の材料def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
 crates/blitz_model_editing_view/src/モデルの編集モードdef.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
 crates/blitz_model_editing_view/src/モデルの表示def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/モデルの表示def/uvが未設定の画像付きの面の数def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
@@ -400,33 +384,8 @@ crates/blitz_model_editing_view/src/映している形の選びdef.rs,2026-12-11
 crates/blitz_model_editing_view/src/映している骨格のファイルdef.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
 crates/blitz_model_editing_view/src/時間軸の時刻の直し.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
 crates/blitz_model_editing_view/src/木の一覧のパネルdef.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/gltfファイルの取り込み.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/gltfファイルの取り込みerror.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/インスタンスのメニューの操作def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/ファイルを映すパネルの値の実装.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/プレハブの一覧の押下def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/プレハブの一覧の木.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/切り離しの確認def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/木の一覧のパネルの変更def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/木の一覧の押下def.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/木の一覧の描画材料def.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/木の一覧の木.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/木の一覧の行def.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/木の一覧の行の木.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/組んだgltfの取り込みdef.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/足すメニューの項目の木.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/足す基準def.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/足す項目def.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/足せるプレハブの一覧def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_model_editing_view/src/木の一覧のパネルdef/足せるプレハブの名前の計算.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/木の一覧のパネルの層6への求めdef.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
 crates/blitz_model_editing_view/src/木の組み方.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-crates/blitz_model_editing_view/src/木の組み方/スキンの層の欄の木.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-crates/blitz_model_editing_view/src/木の組み方/モデルの骨格の欄の木.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-crates/blitz_model_editing_view/src/木の組み方/共有の数の行の木.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_model_editing_view/src/木の組み方/姿勢の行の木.rs,2026-12-12,#381 任務A の区切り: Gemini の利用上限(429。約6時間後に回復の見込み)
-crates/blitz_model_editing_view/src/木の組み方/骨の操作の木.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-crates/blitz_model_editing_view/src/木の組み方/骨格のファイルの行の木.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/求めた受け継ぐ型def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
 crates/blitz_model_editing_view/src/照らし合わせの控えdef.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
 crates/blitz_model_editing_view/src/画像と材質のパネルdef/ファイルを映すパネルの値の実装.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
