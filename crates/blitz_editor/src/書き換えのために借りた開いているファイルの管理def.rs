@@ -12,10 +12,6 @@
 mod 書き終えた保存を当てた結果def;
 #[path = "書き換えのために借りた開いているファイルの管理def/確認対象のファイルの範囲def.rs"]
 mod 確認対象のファイルの範囲def;
-#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの名前を付けて保存error.rs"]
-mod 編集中のファイルの名前を付けて保存error;
-#[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの名前を付けて保存result.rs"]
-mod 編集中のファイルの名前を付けて保存result;
 #[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの追加error.rs"]
 mod 編集中のファイルの追加error;
 #[path = "書き換えのために借りた開いているファイルの管理def/編集中のファイルの追加result.rs"]
@@ -45,8 +41,6 @@ use crate::開いているファイルの管理と参照先の控えdef::開い�
 
 pub(crate) use 書き終えた保存を当てた結果def::書き終えた保存を当てた結果;
 pub(crate) use 確認対象のファイルの範囲def::確認対象のファイルの範囲;
-pub(crate) use 編集中のファイルの名前を付けて保存error::編集中のファイルの名前を付けて保存Error;
-pub(crate) use 編集中のファイルの名前を付けて保存result::編集中のファイルの名前を付けて保存Result;
 pub(crate) use 編集中のファイルの追加error::編集中のファイルの追加Error;
 pub(crate) use 編集中のファイルの追加result::編集中のファイルの追加Result;
 pub(crate) use 編集中のファイルへの操作result::編集中のファイルへの操作Result;

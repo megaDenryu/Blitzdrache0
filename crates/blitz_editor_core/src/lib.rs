@@ -74,6 +74,8 @@ mod ファイルを閉じたかresult;
 mod ファイルを開く係def;
 #[path = "ファイル格納先def.rs"]
 mod ファイル格納先def;
+#[path = "ファイルの位置の種類kind.rs"]
+mod ファイルの位置の種類kind;
 #[path = "プロジェクトの中身def.rs"]
 mod プロジェクトの中身def;
 #[path = "プロジェクトの中身のファイルdef.rs"]
@@ -383,6 +385,7 @@ pub use ファイルの種類の名前def::ファイルの種類の名前;
 pub use ファイルの種類の登録簿def::{ファイルの種類の登録Error, ファイルの種類の登録簿, ファイルの種類の登録簿のビルダー};
 pub use ファイルの追加error::ファイルの追加Error;
 pub use ファイルを閉じたかresult::ファイルを閉じたかResult;
+pub use ファイルの位置の種類kind::ファイルの位置の種類Kind;
 pub use プロジェクトの中身def::プロジェクトの中身;
 pub use プロジェクトの中身のファイルdef::プロジェクトの中身のファイル;
 pub use プロジェクトの名前def::{プロジェクトの名前, プロジェクトの名前の生成Error};
