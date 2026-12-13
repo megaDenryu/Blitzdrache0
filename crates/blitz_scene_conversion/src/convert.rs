@@ -4,7 +4,7 @@
 #[path = "convert/material.rs"]
 mod material;
 
-pub(super) use material::try_toマテリアル素材;
+pub(super) use material::{try_toプレハブの材質の素材, try_toマテリアル素材};
 
 use blitz_engine::テクスチャの格納::{テクスチャ格納形式, 格納済みテクスチャ};
 use blitz_engine::{メッシュデータ, 描画形状};
