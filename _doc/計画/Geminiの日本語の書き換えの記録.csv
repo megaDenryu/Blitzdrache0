@@ -4554,7 +4554,11 @@ crates/blitz_file/src/絶対ファイルパスdef/名前と拡張子の扱い.rs
 crates/blitz_file/src/絶対ファイルパスdef/外から渡されたファイルの作り方.rs,9f7f92df0ef3bdb4d3927cf81061a77d580a5b3c,2026-12-08
 crates/blitz_file/src/絶対ファイルパスの雛形def.rs,8b8015af9fe190697e45f25775ab52be4793bc64,2026-12-08
 crates/blitz_file/src/親のディレクトリの扱いdef.rs,a80d317e590bdbdb5ad90920bd7bf33d5acd8caf,2026-12-08
-crates/blitz_form_version_json/src/parseバイト列.rs,66d2bfd4b2de0fff2d5bb76fb579e0a98dce5a8a,2026-12-08
+crates/blitz_form_version_json/src/jsonのparse_error.rs,acd8e5bfc853db41eb3f48a0f59b0474f0e96e6d,2026-12-13
+crates/blitz_form_version_json/src/jsonの位置def.rs,8bdf78232f41f74688c1e21f1bc85ab0472cd5e4,2026-12-13
+crates/blitz_form_version_json/src/lib.rs,83a283727e47ca2d0bcece2f58b52a5c990a5645,2026-12-13
+crates/blitz_form_version_json/src/parseオブジェクト値.rs,dffdc5f1af833fb0584b05a84145723937d803f6,2026-12-13
+crates/blitz_form_version_json/src/parseバイト列.rs,d29a80b8dc1cf33b404ea9eb63fb551f5bcc4605,2026-12-13
 crates/blitz_game/src/lib.rs,c4e809ad0b36eeb83e19b5cf0bb2502a574e9b53,2026-12-10
 crates/blitz_game/src/プレイヤー.rs,9d4a2e94ea09ba3b780b55220ae9e0ce454c50b8,2026-12-08
 crates/blitz_game/src/前の描画.rs,1dd8ba2ad242a96ec31a0e497b2aab16b24be46b,2026-12-08
@@ -5879,7 +5883,7 @@ crates/blitz_person_editing_core/src/保存の形def/rpgの会話素データdef
 crates/blitz_person_editing_core/src/保存の形def/つながりの相手素データdef.rs,b0c7eca28293423f77dcc499ccbeab18e335f85d,2026-12-09
 crates/blitz_person_editing_core/src/保存の形def/つながり素データdef.rs,59d3da4ae896edd33412e60336e9e70783d38c70,2026-12-10
 crates/blitz_person_editing_core/src/保存の形def/プロフィール素データdef.rs,d8489b33cb71a65387c3a73f398db8053152d057,2026-12-10
-crates/blitz_person_editing_core/src/保存の形def/人物定義のread_error.rs,0fb3df93f05c42e21aa848f0234e647005ec6036,2026-12-10
+crates/blitz_person_editing_core/src/保存の形def/人物定義のread_error.rs,4dc9c1d6b715f64dcb5a5cf328e947b582960e15,2026-12-13
 crates/blitz_person_editing_core/src/保存の形def/人物定義の書く形def.rs,3e5528d05bf59228ddd70aa9aaa6ebb80e8ffcab,2026-12-09
 crates/blitz_person_editing_core/src/保存の形def/人物定義素データdef.rs,7d041fbf26f7014eb865cc7072f72d95558437ec,2026-12-10
 crates/blitz_person_editing_core/src/保存の形def/動機素データdef.rs,e1b108109e5276ecdb7828beb1fa71451550a0d3,2026-12-10
@@ -5930,7 +5934,7 @@ crates/blitz_person_editing_core/src/進行に照らした場面def.rs,b3c6ea39a
 crates/blitz_person_editing_core/src/進行の条件を持つ人物定義def.rs,71757d1ab31f0b21d248f8b6fc6a483e67fdfe3e,2026-12-09
 crates/blitz_person_editing_core/src/選ばれた場面の集計def.rs,b1cf6eca444ed9098ba8748b9a5d6885da87575d,2026-12-09
 crates/blitz_person_editing_core/src/配置ファイルの保存の形def.rs,522b9c9df98c088e4839db8fb11b417b23ebf21c,2026-12-10
-crates/blitz_person_editing_core/src/配置ファイルの保存の形def/人物の配置ファイルのread_error.rs,218fab0ec4e4d0a126a83189be5674fa41dc04dd,2026-12-10
+crates/blitz_person_editing_core/src/配置ファイルの保存の形def/人物の配置ファイルのread_error.rs,9d38388b4dfa471ff8c85b7e8d57e37c8ca404bd,2026-12-13
 crates/blitz_person_editing_core/src/配置ファイルの保存の形def/配置ファイル素データdef.rs,6df47f983a955196652bb3fa0ceef0f321adb19e,2026-12-10
 crates/blitz_person_editing_core/src/配置ファイルの保存の形def/配置素データdef.rs,bc5b59436412ad931351ad7baac6265d6ee416fe,2026-12-10
 crates/blitz_person_editing_web/src/bin/typescriptの本文を出す.rs,b462392023b5efc37a9446b0d5d31f29f00ac0cc,2026-12-11
@@ -6162,7 +6166,7 @@ crates/blitz_progress_editing_core/src/進行のフォルダーdef.rs,f76cb01986
 crates/blitz_progress_editing_core/src/進行のフォルダーのパスの宣言.rs,52dca468860ed8d883ccdf2ceca9a2088d217287,2026-12-09
 crates/blitz_progress_editing_core/src/進行の定義のread_error.rs,447a7a64c6dc0e9c81fb1ccf7f4040edc412d96e,2026-12-09
 crates/blitz_progress_editing_core/src/進行の定義のファイルdef.rs,c8d93fb73b88d9643e5cf660f2ac3b4e719d088e,2026-12-09
-crates/blitz_progress_editing_core/src/進行の定義のファイルのread_error.rs,519c2378f8bb9c049f5b0cc1b15b312c5ef67730,2026-12-10
+crates/blitz_progress_editing_core/src/進行の定義のファイルのread_error.rs,eac2c97b67a358d10c6b9017afb5721f92a162fd,2026-12-13
 crates/blitz_progress_editing_core/src/進行の定義のファイルの状態def.rs,e31414ae5bb388c6058b78d59fceb0d5d84848c4,2026-12-09
 crates/blitz_render/src/atmosphere.rs,14a7e4b5ed7e0c3fcfd2dab8a7b3e7d8bb675be4,2026-12-08
 crates/blitz_render/src/atmosphere/bake.rs,c90bbab76d42a2117499eef067edd041550994df,2026-12-08
@@ -8496,6 +8500,7 @@ crates/blitz_timeline_editing_core/src/タイムラインのファイルの編�
 crates/blitz_timeline_editing_core/src/タイムラインの書き換えdef.rs,e9d90b88ba51ff7421c2fca3332a711d56725fce,2026-12-13
 crates/blitz_timeline_editing_core/src/テストツール.rs,41eb3203b69c773b167bed6535d50bec97ac8695,2026-12-13
 crates/blitz_timeline_editing_core/src/テストツール/契約/当てて取り消すと元に戻る.rs,b4e6c1873d9306792739ddbe112cb6d56ec9a4d0,2026-12-13
+crates/blitz_timeline_editing_core/src/保存の形def/タイムラインのread_error.rs,1cdaca15c5458269fdd63d3cf983346a85f259a5,2026-12-13
 crates/blitz_timeline_editing_view/src/lib.rs,6a09d305439f0111ccc3fcfa0fea22010c37d476,2026-12-08
 crates/blitz_timeline_editing_view/src/クリップとシグナルの図形.rs,b6dce40425910f37b5c930cfb2487c8294db788c,2026-12-08
 crates/blitz_timeline_editing_view/src/タイムラインのパネルdef.rs,331482b5f27a61ea678a5f0ecfbea6dee076e9ce,2026-12-08
