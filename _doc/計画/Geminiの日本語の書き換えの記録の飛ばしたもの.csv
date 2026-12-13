@@ -14,7 +14,6 @@ _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefa
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/基本色の画像の格納.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/実行用のプレハブを組む.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/形の分類.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/形の置き場所def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/描く物の組み立て.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/材質の表を組む.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/置き方の計画def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
@@ -25,7 +24,6 @@ crates/blitz_asset_compiler/src/error/ソースのgltfの値の確認error.rs,20
 crates/blitz_asset_compiler/src/loader/animation.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_asset_compiler/src/loader/animation/keyframe.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_asset_compiler/src/loader/animation/property.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_asset_compiler/src/loader/animation/チャンネルの群.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_asset_compiler/src/テストツール/往復/キツネのスキンの往復.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_asset_compiler/src/テストツール/法則.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_chunk_editing_core/src/世界/操作の名前def.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
@@ -430,42 +428,5 @@ crates/blitz_model_runtime_mesh/src/元の頂点の番号つきのメッシュde
 crates/blitz_model_runtime_mesh/src/面のマテリアルデータ.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_model_runtime_mesh/src/面の三角形分割.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_model_runtime_mesh/src/面の扇の分け方.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/どこにも無い骨を指す重みの数def.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_prefab_editing_export/src/まとめるメッシュdef.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/まとめ方の閾値def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/スキンの形の重みの表def.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_prefab_editing_export/src/出現の配置/出現の段def.rs,2026-12-13,Gemini の利用の上限(第9段階 任務1 の区切り)
-crates/blitz_prefab_editing_export/src/基本色の画像の格納.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/形の分類.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/形の材料def.rs,2026-12-13,Gemini の利用の上限(第9段階 任務1 の区切り)
-crates/blitz_prefab_editing_export/src/形の置き場所def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/形の鍵def.rs,2026-12-13,Gemini の利用の上限(第9段階 任務1 の区切り)
-crates/blitz_prefab_editing_export/src/描く物の組み立て.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/書き出しの参照先の表def.rs,2026-12-13,Gemini の利用の上限(第9段階 任務1 の区切り)
-crates/blitz_prefab_editing_export/src/材質の表を組む.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_prefab_editing_export/src/骨格のファイルのベイク.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
-crates/blitz_prefab_editing_export/src/骨格のファイルのベイクerror.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
-crates/blitz_prefab_editing_export/src/骨格のファイルの照合.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
 crates/blitz_timeline_editing_view/src/タイムラインのパネルdef/ファイルを映すパネルの値の実装.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-crates/blitz_world_execution/src/lib.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/ゲームが使う名前.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/ホストが使う名前.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/世界実行def.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/世界実行def/create.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/世界実行def/ゲームの規則def.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/世界実行def/世界実行の入口def.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/世界実行def/世界実行の入口の実装.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/世界実行def/遊ばない起動の世界実行def/世界実行の入口の実装.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/世界実行def/順序を観測するテスト用のゲームdef.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/コピーの置き場所def.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/コピーの置き場所の生成error.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/プレハブのコピーの追加error.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/出したコピーdef.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/出したコピーのハンドルdef.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/出したコピーの削除error.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/出したコピーの枠list.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/出し入れの要求def.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/出し入れの要求list.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_world_execution/src/出したコピーの表def/読んだ実行用のプレハブdef.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
 xtask/src/conform/依存の白リスト/ledger.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
