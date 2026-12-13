@@ -8,25 +8,6 @@ _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/面の三角形分割.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/面の扇の分け方.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 _doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_model_runtime_mesh/面の法線と接線def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/lib.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/まとめるメッシュdef.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/まとめ方の閾値def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/基本色の画像の格納.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/実行用のプレハブを組む.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/形の分類.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/描く物の組み立て.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/材質の表を組む.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/置き方の計画def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_prefab_editing_export/計画の根def.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-_doc/設計/プレハブの実行用のデータ構造へのコンパイルの実装の設計.md,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_asset_compiler/src/error/ソースのgltfのread_error.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_asset_compiler/src/error/ソースのgltfの値の確認error.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_asset_compiler/src/loader/animation.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_asset_compiler/src/loader/animation/keyframe.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_asset_compiler/src/loader/animation/property.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_asset_compiler/src/テストツール/往復/キツネのスキンの往復.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_asset_compiler/src/テストツール/法則.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_chunk_editing_core/src/世界/操作の名前def.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
 crates/blitz_editor/src/lib.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_editor/src/お知らせ欄への命令def.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
 crates/blitz_editor/src/イベントループの受け手def.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
@@ -154,8 +135,6 @@ crates/blitz_editor/src/開いているプレハブと骨格のファイルの�
 crates/blitz_editor/src/開いているプレハブと骨格のファイルのつながりdef/ファイルを閉じてよいかの確認error.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_editor/src/開いているプレハブと骨格のファイルのつながりdef/名前を付けて保存してよいかの確認error.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_editor/src/開いているプレハブどうしのつながりdef.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_editor_draw_bundle/src/描画束の番号の割り当て.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_editor_ui_catalog/src/見本の作り方/タブの行の見本.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
 crates/blitz_editor_view/src/gltfの参照を読むerror.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
 crates/blitz_editor_view/src/lib.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
 crates/blitz_editor_view/src/お知らせdef.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
@@ -250,12 +229,6 @@ crates/blitz_editor_view/src/操作の表示の文言def/操作の固定の文�
 crates/blitz_editor_view/src/画面から求めた操作def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
 crates/blitz_editor_view/src/種類のメニュー.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
 crates/blitz_editor_view/src/読み込んだgltfファイルdef.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_editor_web_core/src/ファイルの項目の種類def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_web_core/src/書き換えのために借りた編集ファイルdef.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
-crates/blitz_game_derive/src/lib.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_game_derive/src/ゲームの物のtraitの属性def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_game_derive/src/ゲームの物の型の字句def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
-crates/blitz_game_derive/src/ゲームの物の型の字句def/実装するtraitの字句def.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
 crates/blitz_model_editing_view/Cargo.toml,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
 crates/blitz_model_editing_view/src/lib.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/uvのパネルdef/ファイルを映すパネルの値の実装.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
@@ -429,4 +402,3 @@ crates/blitz_model_runtime_mesh/src/面のマテリアルデータ.rs,2026-12-11
 crates/blitz_model_runtime_mesh/src/面の三角形分割.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_model_runtime_mesh/src/面の扇の分け方.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_timeline_editing_view/src/タイムラインのパネルdef/ファイルを映すパネルの値の実装.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-xtask/src/conform/依存の白リスト/ledger.rs,2026-12-12,任務D の区切り: Gemini の利用枠の上限(429。約13時間後に回復の見込み)
