@@ -405,7 +405,6 @@ crates/blitz_model_editing_view/src/シーンビューで扱う形def.rs,2026-12
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/仮のモデルの骨格と仮の試しの姿勢を当てる.rs,2026-12-12,#381 任務A の区切り: Gemini の利用上限(429。約6時間後に回復の見込み)
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/扱う形の見せ方def.rs,2026-12-12,#381 任務A の区切り: Gemini の利用上限(429。約6時間後に回復の見込み)
 crates/blitz_model_editing_view/src/シーンビューで扱う形def/扱う形の見せ方の控えdef.rs,2026-12-13,agy が headless で write_file の許可を出せず回せなかった(2026-12-13、VM。#381 画面側の任務C)
-crates/blitz_model_editing_view/src/シーンビューで扱う形def/見せる頂点の位置を求める.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/スキンの層の欄の材料def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/スキンの自動付与の押下def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/ファイルの中の形の識別子と更新番号def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
@@ -525,11 +524,9 @@ crates/blitz_model_editing_view/src/見せる姿勢と出どころdef.rs,2026-12
 crates/blitz_model_editing_view/src/見せる姿勢の控えdef.rs,2026-12-12,#381 任務A の区切り: Gemini の利用上限(429。約6時間後に回復の見込み)
 crates/blitz_model_editing_view/src/見せる姿勢の控えdef/書き出しの形の控えdef.rs,2026-12-13,agy が headless で write_file の許可を出せず回せなかった(2026-12-13、VM。#381 画面側の任務C)
 crates/blitz_model_editing_view/src/試しの姿勢の世代番号def.rs,2026-12-12,#381 任務A の区切り: Gemini の利用上限(429。約6時間後に回復の見込み)
-crates/blitz_model_editing_view/src/試しの姿勢の置き換えdef.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/足す骨def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/選んだ層と一時状態def.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
 crates/blitz_model_editing_view/src/選んだ骨def.rs,2026-12-12,#381 任務A の区切り: Gemini の利用上限(429。約6時間後に回復の見込み)
-crates/blitz_model_editing_view/src/選んだ骨の置き換えdef.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/選んでいるゲームオブジェクトの形の持ち方kind.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
 crates/blitz_model_editing_view/src/開いていない案内def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_model_editing_view/src/開いているモデルの項目def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
