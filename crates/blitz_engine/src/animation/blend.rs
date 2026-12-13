@@ -6,26 +6,26 @@ use super::pose::姿勢;
 use super::ジョイントの姿勢::関節TRS;
 use super::姿勢のブレンド係数def::姿勢のブレンド係数;
 
-// 2つの姿勢の成分どうしを混ぜる規則。成分の型ごとに、どう混ぜるかが違う。
-trait 混ぜられる成分: Copy {
-    fn 補間する(&self, 後: &Self, 係数: f32) -> Self;
+// 2つの姿勢の成分どうしを補間する規則。成分の型ごとに補間方法が違う。
+trait 補間できる成分: Copy {
+    fn 補間する(&self, 相手: &Self, 係数: f32) -> Self;
 }
 
-impl 混ぜられる成分 for 位置<ローカル> {
-    fn 補間する(&self, 後: &Self, 係数: f32) -> Self {
-        self.変位を足す((*後 - *self).比で伸ばす(係数))
+impl 補間できる成分 for 位置<ローカル> {
+    fn 補間する(&self, 相手: &Self, 係数: f32) -> Self {
+        self.変位を足す((*相手 - *self).比で伸ばす(係数))
     }
 }
 
-impl 混ぜられる成分 for 軸ごとの倍率 {
-    fn 補間する(&self, 後: &Self, 係数: f32) -> Self {
-        self.線形補間する(後, 係数)
+impl 補間できる成分 for 軸ごとの倍率 {
+    fn 補間する(&self, 相手: &Self, 係数: f32) -> Self {
+        self.線形補間する(相手, 係数)
     }
 }
 
-impl 混ぜられる成分 for クォータニオン<ローカル, ローカル> {
-    fn 補間する(&self, 後: &Self, 係数: f32) -> Self {
-        self.slerp(後, 係数)
+impl 補間できる成分 for クォータニオン<ローカル, ローカル> {
+    fn 補間する(&self, 相手: &Self, 係数: f32) -> Self {
+        self.slerp(相手, 係数)
     }
 }
 

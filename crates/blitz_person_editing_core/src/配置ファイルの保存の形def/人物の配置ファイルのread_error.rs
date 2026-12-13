@@ -7,7 +7,7 @@ use blitz_form_version_json::JSONのparseError;
 /// 人物の配置ファイルのreadErrorとは、暫定の配置ファイルの中身を読めない理由のことである。JSON として読めない・バージョン不一致・欄の値が正しくない、の3つに分かれる。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 人物の配置ファイルのreadError {
-    /// JSON として読めない。UTF-8 でない内容・知らないキー・欄の型の違い・組のキーが無い内容を含む。行と桁は説明の文が持つ。
+    /// JSON として読めない。UTF-8 でない内容・知らないキー・欄の型の違い・組のキーが無い内容を含む。行と文字の位置(または桁)は説明の文に含まれる。
     #[error("JSON として読めない: {説明}")]
     JSONとして読めない {
         /// 読めなかった理由の文。
@@ -23,7 +23,7 @@ pub enum 人物の配置ファイルのreadError {
         配置番号: usize,
         /// 値が正しくなかった欄の名前。
         欄: &'static str,
-        /// どう違うかの文。
+        /// 決まりに合わない理由の文。
         理由: String,
     },
 }

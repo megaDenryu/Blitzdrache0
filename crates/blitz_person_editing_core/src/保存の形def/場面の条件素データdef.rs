@@ -33,10 +33,10 @@ impl 場面の条件素データ {
             None => Default::default(),
         };
         let 時間帯list = match self.時間帯.map(改行なしで書く::into値) {
-            Some(時間帯list) if 時間帯list.is_empty() => return Err(人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 欄の名前, "時間帯は1件以上書く")),
+            Some(時間帯list) if 時間帯list.is_empty() => return Err(人物定義のreadError::from区切りと欄と理由(定義した区切り::RPGの会話, 欄の名前, "時間帯は1件以上書く")),
             Some(時間帯list) => 時間帯list
                 .into_iter()
-                .map(|時間帯| 時間帯の名前::try_new(時間帯).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::RPGの会話, 欄の名前.clone(), 理由)))
+                .map(|時間帯| 時間帯の名前::try_new(時間帯).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(定義した区切り::RPGの会話, 欄の名前.clone(), 理由)))
                 .collect::<Result<Vec<_>, _>>()?,
             None => Vec::new(),
         };

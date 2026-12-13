@@ -8,7 +8,7 @@
 //!
 //! derive を使うクレート(展開先)の前提は次の3つである。
 //! - 展開した実装は `::blitz_component_behavior::…` と `::blitz_game_catalog::…` をクレートの名前から始まる絶対パスで参照する。そのため展開先は、振る舞いのクレート(`blitz_component_behavior`)に直接依存し、`editor` という名前の feature で目録のクレート(`blitz_game_catalog`)を有効にする。feature の名前が違うと、目録の側の実装がビルドされない。
-//! - 見本(`blitz_game_rules` の `見本`)は、derive の展開の検査を兼ねる。目録の側の実装は feature editor を付けたときだけビルドされるので、見本は feature editor を付けてビルドする(`cargo xtask verify` の静的解析の段が付ける)。
+//! - 見本(`blitz_game_rules` の `見本`)は、derive の展開の検査を兼ねる。目録の側の実装は feature editor を付けたときだけビルドされるので、見本は feature editor を付けてビルドする(`cargo xtask verify` の静的解析の段階が付ける)。
 //! - 範囲の属性で長さと角度の端を指定するときは単位を付ける(`2メートル`・`90度`・`1.5ラジアン`)。番号の端は単位を付けない整数で書く。単位が欄の値の種類に合うかと、度からラジアンへの変換は、目録のクレートが受け持つ。
 //!
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断11、`_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md` の契約B5。
@@ -56,7 +56,7 @@ pub fn ゲームの物の型の実装を作る(入力: TokenStream) -> TokenStre
 /// 差し込み口の条件に使う trait に `#[ゲームの物のtrait(不変の識別子 = "…", 名前 = "…")]` を付ける。
 #[proc_macro_attribute]
 pub fn ゲームの物のtrait(属性: TokenStream, 入力: TokenStream) -> TokenStream {
-    ゲームの物のtraitの属性def::try_toゲームの物のtraitの展開(属性.into(), 入力.into()).unwrap_or_else(syn::Error::into_compile_error).into()
+    ゲームの物のtraitの属性def::try_ゲームの物のtraitを展開する(属性.into(), 入力.into()).unwrap_or_else(syn::Error::into_compile_error).into()
 }
 
 /// 欄の選択肢の derive。中身を持たない選択肢だけの enum に付け、目録の選択肢の欄の型にする。

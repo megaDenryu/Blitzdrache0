@@ -6,4 +6,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 明示の保存Kind(crate の中の型)・保存・名前を付けて保存・to記録する操作 | エディター | 明示の保存Kindとは、明示の保存が普通の保存か名前を付けて保存かの区別のことであり、層3 が記録(ログ)へ書く操作の名前を選ぶためだけに使う。to記録する操作とは、その区別を記録へ書く操作へ写すことである | `crates/blitz_editor_core/src/明示の保存kind.rs`・`crates/blitz_editor_core/src/利用者のファイルの控えの持ち主def.rs`・`crates/blitz_editor_core/src/ファイルの書き手def/明示の保存の仕事def.rs`・`crates/blitz_editor_core/src/保存の材料def.rs`・`crates/blitz_editor_core/src/種類付き開いているファイルdef.rs` | 比べて書く1か所が記録を書くので、そこで普通の保存と名前を付けて保存を書き分けるために、頼む側から区別を渡す値が要った(設計の判断 E8)。書き手の仕事は自動保存の付け替えを実体で決め、この区別を使わない | x |  |
+| 明示の保存Kind(crate の中の型)・保存・名前を付けて保存・toログに書く操作 | エディター | 明示の保存Kindとは、明示の保存が普通の保存か名前を付けて保存かの区別のことであり、層3 がログへ書く操作の名前を選ぶためだけに使う。toログに書く操作とは、その区別をログへ書く操作へ写すことである | `crates/blitz_editor_core/src/明示の保存kind.rs`・`crates/blitz_editor_core/src/利用者のファイルの控えの持ち主def.rs`・`crates/blitz_editor_core/src/ファイルの書き手def/明示の保存の仕事def.rs`・`crates/blitz_editor_core/src/保存の材料def.rs`・`crates/blitz_editor_core/src/種類付き開いているファイルdef.rs` | 比べて書く1か所がログを書くので、そこで普通の保存と名前を付けて保存を書き分けるために、頼む側から区別を渡す値が要った(設計の判断 E8)。書き手の仕事は自動保存の付け替えを実体で決め、この区別を使わない | x |  |

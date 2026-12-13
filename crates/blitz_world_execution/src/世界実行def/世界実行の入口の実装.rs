@@ -200,7 +200,7 @@ impl<G: ゲームの規則> 世界実行の入口 for 世界実行<G> {
     }
 
     fn try_apply見せる欄への書き込み(&mut self, 命令: 見せる欄への書き込みCommand) -> Result<(), 見せる欄への書き込みError> {
-        self.try_apply書き込みを確認して当て台帳を合わせる(命令)
+        self.try_apply書き込みを確認し適用して台帳を合わせる(命令)
     }
 }
 

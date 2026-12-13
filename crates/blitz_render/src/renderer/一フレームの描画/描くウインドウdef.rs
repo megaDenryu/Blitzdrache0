@@ -12,7 +12,7 @@ pub(in crate::renderer) use 描く視点の照合def::描く視点の照合;
 
 use super::super::presentation::取得済み提示;
 use super::super::ウインドウの描画先の表def::ウインドウの描画先の場所;
-use super::super::視点ごとの描画資源の表def::描き方ごとの確かめた位置;
+use super::super::視点ごとの描画資源の表def::描き方ごとの確認済み位置;
 use super::super::視点ごとの描画資源格納先def::中間画像を合わせた矩形;
 use crate::extent::提示の寸法;
 use crate::フレーム描画入力def::{フレーム描画入力, 型を消した視点ごとの入力};
@@ -21,12 +21,12 @@ use crate::フレーム描画入力def::{フレーム描画入力, 型を消し�
 pub(in crate::renderer) struct 描くウインドウの予定 {
     pub(in crate::renderer) 在りか: ウインドウの描画先の場所,
     pub(in crate::renderer) 入力の順番: usize,
-    pub(in crate::renderer) 視点の位置一覧: Vec<描き方ごとの確かめた位置>,
+    pub(in crate::renderer) 視点の位置一覧: Vec<描き方ごとの確認済み位置>,
 }
 
 /// そのフレームに描く1つの視点。表の位置と、中間画像を寸法へ合わせ終えた矩形と、3Dを描き直すか残しておいた絵を複写するかを持つ。列の順は入力の視点ごとの入力の順である。
 pub(in crate::renderer) struct 描く視点 {
-    pub(in crate::renderer) 位置: 描き方ごとの確かめた位置,
+    pub(in crate::renderer) 位置: 描き方ごとの確認済み位置,
     pub(in crate::renderer) 矩形: 中間画像を合わせた矩形,
     pub(in crate::renderer) 扱い: この描画での3dの絵def::この描画での3Dの絵,
 }

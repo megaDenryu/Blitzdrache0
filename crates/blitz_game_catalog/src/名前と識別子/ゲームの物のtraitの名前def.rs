@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use super::空でない文字列def::空でない文字列;
 use crate::空でない文字列の生成Error;
 
-/// ゲームの物のtraitの名前とは、利用者へ見せる、1文字以上の trait の名前のことである。
+/// ゲームの物のtraitの名前とは、目録で利用者へ見せる、1文字以上の trait の表示名のことである。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct ゲームの物のtraitの名前(空でない文字列);
