@@ -97,8 +97,8 @@ impl お知らせ欄の持ち主 {
     }
 
     /// ファイルの操作Resultが知らせるお知らせがあれば `お知らせを出す` で出し、出したかを返す。
-    pub fn applyファイルの操作result<読めない理由: std::error::Error>(&mut self, 結果: &ファイルの操作Result<読めない理由>, 開いているファイルの保存先の表記: Option<&str>, 今: Instant) -> bool {
-        let Some(お知らせ) = お知らせ::fromファイルの操作result(結果, 開いているファイルの保存先の表記, 今) else {
+    pub fn applyファイルの操作result<読めない理由: std::error::Error>(&mut self, 結果: &ファイルの操作Result<読めない理由>, 今: Instant) -> bool {
+        let Some(お知らせ) = お知らせ::fromファイルの操作result(結果, 今) else {
             return false;
         };
         self.お知らせを出す(お知らせ);
