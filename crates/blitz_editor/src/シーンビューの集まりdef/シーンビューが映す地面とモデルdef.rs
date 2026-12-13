@@ -9,7 +9,7 @@ use blitz_chunk_editing_view::{ブラシの操作の状態, 使っているブ�
 use blitz_editor_draw_bundle::エディターの描画束の出どころと台帳;
 use blitz_engine::世界の境界箱;
 use blitz_math::{ワールド, 位置};
-use blitz_model_editing_view::{ゲームオブジェクトの形List, この描画の見せる姿勢, シーンビューで扱う形, シーンビューの見せ方};
+use blitz_model_editing_view::{この描画の見せる姿勢, ゲームオブジェクトの形List, シーンビューで扱う形, シーンビューの見せ方};
 use blitz_render::{レンダラー, 重ね描きの頂点};
 use blitz_scene_conversion::{台帳へ戻す発行受け皿, 描画入力の変換Error};
 

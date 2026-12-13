@@ -5,10 +5,10 @@
 use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{ポインタのボタン, 縦横の論理画素};
 
-use blitz_editor_view::時間軸の欄の出来事;
-use blitz_editor_view::時間軸の視点;
 use crate::画面の寸法::行のピッチ;
 use crate::縦のずれdef::縦のずれ;
+use blitz_editor_view::時間軸の欄の出来事;
+use blitz_editor_view::時間軸の視点;
 
 /// 図の見える範囲とは、時間軸の視点と、縦のずれと、中ボタンで図を掴んでいるかの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Default)]

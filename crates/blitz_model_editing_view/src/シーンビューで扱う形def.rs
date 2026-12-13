@@ -17,8 +17,8 @@ use blitz_math::{ワールド, 位置};
 
 use blitz_model_editing_core::{モデルの骨格, 位相つきのメッシュ};
 
-use crate::ゲームオブジェクトの形list::ゲームオブジェクトの形List;
 use crate::ゲームの形のスキンの控えdef::ゲームの形のスキンの控え;
+use crate::ゲームオブジェクトの形list::ゲームオブジェクトの形List;
 use crate::ファイル付きの仮に塗った画像def::ファイル付きの仮に塗った画像;
 use crate::プレハブが指す骨格のファイルdef::プレハブが指す骨格のファイル;
 use crate::モデルの仮の形def::モデルの仮の形;
@@ -26,8 +26,8 @@ use crate::モデルの配置def::モデルの配置;
 use crate::ワールドの見せる骨の根と先def::ワールドの見せる骨の根と先;
 use crate::扱う形を決める材料def::扱う形を決める材料;
 use crate::最終結果まで表示の効きdef::最終結果まで表示の効き;
-use crate::計算して映す形の控えdef::計算して映す形の控え;
 use crate::見せる頂点の位置def::見せる頂点の位置;
+use crate::計算して映す形の控えdef::計算して映す形の控え;
 use 本体の出どころdef::本体の出どころ;
 #[path = "シーンビューで扱う形def/扱う形の選択def.rs"]
 mod 扱う形の選択def;

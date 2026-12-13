@@ -6,8 +6,8 @@
 
 use blitz_editor_core::減衰の形;
 use blitz_editor_view::{テクスチャのブラシの半径, テクスチャのブラシの設定, ファイルを映すパネルの値, ファイルを映すパネルの識別子, ブラシの強さ, ブラシの線形の色, 道具の設定};
-use blitz_model_editing_view::{UVのパネル, ゲームオブジェクトのインスペクター, モデルのブラシの初期設定, モデル編集のパネル, 木の一覧のパネル, 画像と材質のパネル};
 use blitz_model_editing_view::アニメーションのパネル;
+use blitz_model_editing_view::{UVのパネル, ゲームオブジェクトのインスペクター, モデルのブラシの初期設定, モデル編集のパネル, 木の一覧のパネル, 画像と材質のパネル};
 use blitz_timeline_editing_view::タイムラインのパネル;
 
 use super::{ファイルを映すパネルの持ち主の集まり, ファイルを映すパネルの登録の行};

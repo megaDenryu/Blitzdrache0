@@ -16,9 +16,9 @@ use blitz_model_editing_core::位相つきのメッシュ;
 use crate::この描画の見せる姿勢def::この描画の見せる姿勢;
 use crate::ゲームの形のスキンの控えdef::ゲームの形のスキンの控え;
 use crate::ゲームオブジェクトの形list::{ゲームオブジェクトの形, 展開した形};
+use crate::シーンビューの見せ方def::シーンビューの見せ方;
 use crate::ファイルの中の形の識別子と更新番号def::ファイルの中の形の識別子と更新番号;
 use crate::モデルの配置def::モデルの配置;
-use crate::シーンビューの見せ方def::シーンビューの見せ方;
 use crate::見せる頂点の位置def::見せる頂点の位置;
 
 pub(crate) use 薄く描く形を描く入力def::薄く描く形を描く入力;

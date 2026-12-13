@@ -8,7 +8,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{開いている編集ファイル, 開いている編集ファイルの識別子, 開いている編集ファイルの識別子と更新番号};
 use blitz_model_editing_core::骨格のファイル;
 
-use crate::姿勢とアニメーションの状態def::{手の回転の条件, 姿勢とアニメーションの状態};
+use crate::姿勢とアニメーションの状態def::{姿勢とアニメーションの状態, 手の回転の条件};
 use crate::姿勢とアニメーションの状態への求めdef::姿勢とアニメーションの状態の変え方;
 use crate::骨格のファイルの見せる姿勢の世代def::骨格のファイルの見せる姿勢の世代;
 

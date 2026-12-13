@@ -7,9 +7,9 @@
 use blitz_model_editing_core::{試しの姿勢, 骨の識別子};
 
 use super::扱う形の見せ方の控え;
+use crate::この描画の見せる姿勢def::この描画の見せる姿勢;
 use crate::扱う形の作り方def::扱う形の作り方;
 use crate::扱う形を決める材料def::扱う形を決める材料;
-use crate::この描画の見せる姿勢def::この描画の見せる姿勢;
 use crate::見せる姿勢と出どころdef::見せる姿勢と出どころ;
 use crate::選んだ骨def::選んだ骨;
 use crate::選択の出どころdef::選択の出どころ;

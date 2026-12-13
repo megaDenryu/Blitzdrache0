@@ -28,8 +28,6 @@ mod モデルの描画入力への変換;
 mod モデルの描画束def;
 #[path = "モデルの表示def/モデルの材質と画像の表示def.rs"]
 mod モデルの材質と画像の表示def;
-#[path = "モデルの表示def/モデルの面の表示def.rs"]
-mod モデルの面の表示def;
 #[path = "モデルの表示def/モデルの線list.rs"]
 mod モデルの線list;
 #[path = "モデルの表示def/モデルの線の渡し先def.rs"]
@@ -40,6 +38,8 @@ mod モデルの色;
 mod モデルの表示error;
 #[path = "モデルの表示def/モデルの辺の線の集まりdef.rs"]
 mod モデルの辺の線の集まりdef;
+#[path = "モデルの表示def/モデルの面の表示def.rs"]
+mod モデルの面の表示def;
 #[path = "モデルの表示def/原点の十字.rs"]
 mod 原点の十字;
 #[path = "モデルの表示def/揃えた形def.rs"]
@@ -68,10 +68,10 @@ mod 送った画像map;
 mod 選んだ面の内側の線list;
 #[path = "モデルの表示def/選んだ頂点の十字の線list.rs"]
 mod 選んだ頂点の十字の線list;
-#[path = "モデルの表示def/面として映す形def.rs"]
-mod 面として映す形def;
 #[path = "モデルの表示def/面として映す候補の見せる位置def.rs"]
 mod 面として映す候補の見せる位置def;
+#[path = "モデルの表示def/面として映す形def.rs"]
+mod 面として映す形def;
 #[path = "モデルの表示def/面の三角形分割.rs"]
 mod 面の三角形分割;
 #[path = "モデルの表示def/面の揃え方def.rs"]

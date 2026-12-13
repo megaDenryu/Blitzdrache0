@@ -5,7 +5,7 @@
 
 use blitz_editor_view::{ギズモの操作Kind, 倍精度の位置};
 use blitz_math::ワールド;
-use blitz_model_editing_view::{シーンビューで扱う形, ワールドの見せる骨の根と先, 仮の試しの姿勢, 試しの姿勢の世代番号, 見せる姿勢の控え};
+use blitz_model_editing_view::{シーンビューで扱う形, ワールドの見せる骨の根と先, 仮の試しの姿勢, 見せる姿勢の控え, 試しの姿勢の世代番号};
 
 use super::super::{ギズモの線を置くときに借りるもの, 軸ごとの取っ手, 道具が借りるもの};
 use super::回す骨def::{回す骨, 軸まわりの回転};

@@ -8,12 +8,12 @@ use blitz_editor_view::{ファイルを映すパネルの変更, ファイルを
 use blitz_timeline::トラックの番号;
 
 use crate::タイムラインのパネル;
-use blitz_editor_view::時間軸の欄の出来事;
 use crate::上部ツールバーの操作def::上部ツールバーの操作;
 use crate::図の行の出来事def::図の行の出来事;
 use crate::映しているファイルdef::映しているファイル;
 use crate::番号を読んだ時点のファイル識別子と更新番号def::番号を読んだ時点のファイル識別子と更新番号;
 use crate::見出しの操作def::見出しの操作;
+use blitz_editor_view::時間軸の欄の出来事;
 
 /// タイムラインのパネルの変更とは、パネルの木の部品が通知した、上部ツールバーの操作か、トラックの見出しの操作か、目盛りの欄の出来事か、トラックの行の欄の出来事のどれかのことである。
 #[derive(Debug, Clone, PartialEq)]

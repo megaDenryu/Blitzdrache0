@@ -8,16 +8,16 @@ use blitz_timeline::トラックの番号;
 use sengen_egui::{ポインタのボタン, 論理画素};
 
 use crate::タイムラインのパネル;
-use blitz_editor_view::時間軸の欄の出来事;
 use crate::トラックの当たりdef::トラックの当たり;
 use crate::ドラッグ中def::ドラッグ中;
 use crate::左ボタンのドラッグの状態def::左ボタンのドラッグの状態;
 use crate::映しているファイルdef::映しているファイル;
 use crate::時刻の計算::calc60分の1秒単位へ丸めた時刻;
-use blitz_editor_view::時間軸の視点;
 use crate::番号を読んだ時点のファイル識別子と更新番号def::番号を読んだ時点のファイル識別子と更新番号;
 use crate::追加と配置の操作def::追加と配置の操作;
 use crate::選択対象def::{コマンド後の選択, 選択対象};
+use blitz_editor_view::時間軸の欄の出来事;
+use blitz_editor_view::時間軸の視点;
 
 /// 図の行の出来事とは、トラックの行の図の欄が知らせた出来事と、その行のトラックの番号と、描いたときのファイルの識別子と更新番号の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

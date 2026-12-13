@@ -16,7 +16,7 @@ use blitz_chunk_editing_view::重ね描きの集め先;
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_draw_bundle::描画束の借用;
 use blitz_engine::世界の境界箱;
-use blitz_model_editing_view::{ゲームオブジェクトの形List, この描画の見せる姿勢, シーンビューで扱う形, シーンビューの見せ方, 映しているプレハブの形の表示};
+use blitz_model_editing_view::{この描画の見せる姿勢, ゲームオブジェクトの形List, シーンビューで扱う形, シーンビューの見せ方, 映しているプレハブの形の表示};
 use blitz_render::重ね描きの頂点;
 
 use super::モデルの表示を揃えるresult::モデルの表示を揃えるResult;
