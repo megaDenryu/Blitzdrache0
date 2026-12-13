@@ -6,9 +6,9 @@
 
 use std::sync::Arc;
 
-use blitz_chunk_editing_core::配置情報の欄;
+use blitz_chunk_editing_core::{選んでいる配置情報, 配置情報の欄};
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::{インスペクターの項目を組む, 欄の操作, 確定前の欄の変更};
+use blitz_editor_view::{インスペクターの対象, インスペクターの項目を組む, 欄の操作, 確定前の欄の変更};
 use sengen_egui::ノード;
 
 use super::{配置情報のパネルの変更, 配置情報の欄List};
@@ -46,13 +46,14 @@ impl 配置情報の欄のパネル {
         }
     }
 
-    /// インスペクターの先頭へ積む「配置情報」の項目。欄のListが空なら無い。部品が通知した操作は、欄のListを添えて、その対象の物の操作として通知する。
-    pub fn 項目を組む(&self) -> Option<ノード<チャンク編集のパネルの変更>> {
+    /// インスペクターの先頭へ積む「配置情報」の項目。欄のListが空なら無い。部品が通知した操作は、欄を描いたインスペクターの対象と欄のListを添えて、その対象の物の操作として通知する。
+    pub fn 項目を組む(&self, 対象: &インスペクターの対象<選んでいる配置情報>) -> Option<ノード<チャンク編集のパネルの変更>> {
         if self.欄list.欄().is_empty() {
             return None;
         }
         let 欄list = Arc::clone(&self.欄list);
-        let 写す = move |操作| チャンク編集のパネルの変更::配置情報(配置情報のパネルの変更::欄の操作 { 欄list: Arc::clone(&欄list), 操作 });
+        let 対象 = 対象.clone();
+        let 写す = move |操作| チャンク編集のパネルの変更::配置情報(配置情報のパネルの変更::欄の操作 { 対象: 対象.clone(), 欄list: Arc::clone(&欄list), 操作 });
         let 欄 = self.確定前.欄listの木を組む(self.欄list.欄()).into_iter().map(|木| 木.写す(写す.clone())).collect();
         Some(インスペクターの項目を組む("配置情報", 欄))
     }
