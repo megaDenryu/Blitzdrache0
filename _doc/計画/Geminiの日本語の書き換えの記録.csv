@@ -8911,3 +8911,8 @@ xtask/src/試遊のビルド/開発中のビルドの起動def.rs,3e263fee8d9e99
 xtask/src/試遊のビルド/開発中のビルドフォルダーdef.rs,a563f0e19658da3ed9816bcbe753c29984383f27,2026-12-10
 xtask/src/開発中のビルドだけのクレート名.rs,cbee24497adc4e4d29a66f5217c06b845c15e989,2026-12-10
 crates/blitz_editor/build.rs,821d74445bda00c3207b0f07600859de66ad2c46,2026-12-13
+xtask/src/acceptance.rs,602c1a052cf513a28d0e6b7f259c4c6a7dcb9dda,2026-12-13
+xtask/src/acceptance/error.rs,3c2b79f8edd280acf5aba547c7aeb5054c3694dd,2026-12-13
+xtask/src/smoke.rs,5c8ab7c0f49ace15293c8de1e48db766033fc62f,2026-12-13
+xtask/src/bench.rs,7360266d46f45f6e39e252c320363d7848f35bb3,2026-12-13
+xtask/src/dispatch/editor.rs,51a58c1027b0d2e3bcff8970494e15728a38f9f9,2026-12-13

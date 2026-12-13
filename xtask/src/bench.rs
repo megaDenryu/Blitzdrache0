@@ -57,8 +57,8 @@ impl 実表示計測 {
 pub fn 固定の場面を計測する(引数一覧: &[String]) -> ExitCode {
     match ベンチの場面::try_from引数(引数一覧) {
         Ok(場面) => 条件を指定して実行する(場面, 実表示計測::なし),
-        Err(誤り) => {
-            eprintln!("[xtask] benchの{誤り}");
+        Err(エラー) => {
+            eprintln!("[xtask] benchの{エラー}");
             ExitCode::FAILURE
         }
     }
@@ -82,8 +82,8 @@ fn 条件を指定して実行する(場面: ベンチの場面, 実表示計測
             println!("[xtask] bench成功");
             ExitCode::SUCCESS
         }
-        Err(誤り) => {
-            eprintln!("[xtask] benchが失敗した: {誤り}");
+        Err(エラー) => {
+            eprintln!("[xtask] benchが失敗した: {エラー}");
             ExitCode::FAILURE
         }
     }
