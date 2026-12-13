@@ -5,7 +5,7 @@
 use super::animation::try_旧版の一覧を書く;
 use super::animation::{try_一覧を書く, アニメーション一覧を書く工程};
 #[cfg(test)]
-use super::texture::版4までのテクスチャを書く;
+use super::texture::try_版4までのテクスチャを書く;
 use super::texture::{try_版5のテクスチャを書く, テクスチャを書く工程};
 #[cfg(test)]
 use super::材質の種別::版5までの材質1件を書く;
@@ -27,7 +27,7 @@ impl 版ごとの要素の書き方 {
     #[cfg(test)]
     pub(crate) const fn 版4() -> Self {
         Self {
-            テクスチャ1件: 版4までのテクスチャを書く,
+            テクスチャ1件: try_版4までのテクスチャを書く,
             材質1件: 版5までの材質1件を書く,
             アニメーション一覧: try_旧版の一覧を書く,
             静的物理形状の節: 版6までの静的物理形状を書く,
