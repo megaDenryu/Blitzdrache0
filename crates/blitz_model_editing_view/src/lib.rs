@@ -20,8 +20,8 @@
 mod ファイル付きの仮に塗った画像def;
 #[path = "仮の区画を重ねた画像def.rs"]
 mod 仮の区画を重ねた画像def;
-#[path = "時間軸の時刻の直し.rs"]
-mod 時間軸の時刻の直し;
+#[path = "時間軸の時刻の変換.rs"]
+mod 時間軸の時刻の変換;
 #[path = "送った区画list.rs"]
 mod 送った区画list;
 pub use ファイル付きの仮に塗った画像def::ファイル付きの仮に塗った画像;
@@ -370,8 +370,8 @@ mod 選択の出どころdef;
 mod 重ね描きの頂点の配分;
 #[path = "鏡像の欄def.rs"]
 mod 鏡像の欄def;
-#[path = "開いていない案内def.rs"]
-mod 開いていない案内def;
+#[path = "開いていないときの案内def.rs"]
+mod 開いていないときの案内def;
 #[path = "開いているモデルの項目def.rs"]
 mod 開いているモデルの項目def;
 #[path = "面取りの欄def.rs"]
