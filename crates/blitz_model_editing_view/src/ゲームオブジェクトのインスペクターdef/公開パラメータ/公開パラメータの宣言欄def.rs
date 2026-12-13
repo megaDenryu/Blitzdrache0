@@ -20,7 +20,9 @@ pub(in super::super) struct 公開パラメータの宣言欄 {
 }
 
 impl 公開パラメータの宣言欄 {
-    pub(super) fn fromファイルと対象と宣言と問題と目録(ファイル: 開いている編集ファイルの識別子, 対象: Option<公開パラメータの対象>, 宣言: Option<&公開パラメータの宣言>, 問題: Option<String>, 目録: Option<&目録>) -> Self {
+    pub(super) fn fromファイルと対象と宣言と問題と目録(
+        ファイル: 開いている編集ファイルの識別子, 対象: Option<公開パラメータの対象>, 宣言: Option<&公開パラメータの宣言>, 問題: Option<String>, 目録: Option<&目録>
+    ) -> Self {
         let 条件の候補list = if 宣言.is_some_and(|宣言| matches!(宣言.許す範囲(), 公開パラメータの許す範囲::プレハブの参照(_))) {
             目録.into_iter().flat_map(目録::ゲームの物のtraitの記述list).map(|記述| (記述.識別子().clone(), 記述.名前().as文字列().to_owned())).collect()
         } else {

@@ -61,7 +61,9 @@ impl 公開パラメータの値の操作 {
                             .collect::<Vec<プレハブCommand>>(),
                     )
                 });
-                let Some(コマンドlist) = コマンドlist.filter(|コマンドlist| !コマンドlist.is_empty()) else { return 操作なし() };
+                let Some(コマンドlist) = コマンドlist.filter(|コマンドlist| !コマンドlist.is_empty()) else {
+                    return 操作なし();
+                };
                 操作なし().with層6への求め(ゲームオブジェクトのインスペクターの層6への求め::宣言の無い値を外す {
                     ファイル: ファイル.識別子(), コマンドlist
                 })

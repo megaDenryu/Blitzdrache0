@@ -61,12 +61,12 @@ mod 選択の材料def;
 mod 選択の状態def;
 #[path = "アニメーションのパネルdef/長さの計算error.rs"]
 mod 長さの計算error;
-#[path = "アニメーションのパネルdef/骨の行の材料def.rs"]
-mod 骨の行の材料def;
 #[path = "アニメーションのパネルdef/骨の行の出来事def.rs"]
 mod 骨の行の出来事def;
 #[path = "アニメーションのパネルdef/骨の行の描画def.rs"]
 mod 骨の行の描画def;
+#[path = "アニメーションのパネルdef/骨の行の材料def.rs"]
+mod 骨の行の材料def;
 #[path = "アニメーションのパネルdef/骨の行の種類def.rs"]
 mod 骨の行の種類def;
 #[path = "アニメーションのパネルdef/骨の行の縦のずれdef.rs"]
