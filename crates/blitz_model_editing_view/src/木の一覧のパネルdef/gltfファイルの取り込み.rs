@@ -29,7 +29,7 @@ impl 木の一覧のパネルの層6への求め {
         let mut 中身map = 外部の参照の中身Map::default();
         for 参照 in 参照list {
             let 表記 = 参照.参照の表記();
-            let 中身 = gltfファイル.try_外部の参照を読む(参照.相対パスの表記()).map_err(|理由| 選んだglTFファイルの取り込みError::参照 { 表記: 表記.to_owned(), 理由 })?;
+            let 中身 = gltfファイル.try_read外部の参照(参照.相対パスの表記()).map_err(|理由| 選んだglTFファイルの取り込みError::参照 { 表記: 表記.to_owned(), 理由 })?;
             中身map = 中身map.with参照の中身(表記, 中身);
         }
         let 結果 = gltf.try_コマンドを組む(&中身map, プレハブ.プレハブ(), 持ち込む先, gltfファイル.名前())?;

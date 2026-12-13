@@ -30,7 +30,7 @@ pub enum ファイルの操作 {
 impl M不変Data for ファイルの操作 {}
 impl MValueObject for ファイルの操作 {}
 
-/// 対象ファイルKindとは、新しく作るか開くファイルが、世界のファイルか、識別子で指すファイルを映すパネルが映すファイルかのことである。
+/// 対象ファイルKindとは、新しく作るか開くファイルが、世界のファイルか、識別子で指すパネルが映す種類のファイルかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 対象ファイルKind {
     /// 世界のファイル(`.blitzchunk`)。

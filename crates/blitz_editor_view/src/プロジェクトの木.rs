@@ -4,13 +4,13 @@
 
 #[path = "プロジェクトの木/名前の並び順def.rs"]
 mod 名前の並び順def;
-#[path = "プロジェクトの木/木のファイルdef.rs"]
-mod 木のファイルdef;
+#[path = "プロジェクトの木/木に出すファイルdef.rs"]
+mod 木に出すファイルdef;
 #[path = "プロジェクトの木/木の組み方def.rs"]
 mod 木の組み方def;
 #[path = "プロジェクトの木/木の行def.rs"]
 mod 木の行def;
 
-pub use 木のファイルdef::木のファイル;
+pub use 木に出すファイルdef::木に出すファイル;
 pub use 木の組み方def::木の組み方;
 pub use 木の行def::木の行;
