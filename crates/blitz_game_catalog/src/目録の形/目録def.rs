@@ -10,7 +10,7 @@ use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
 
-use super::traitの検査::checktraitの記述;
+use super::traitの検査::check_traitの記述;
 use super::欄が求める相手の検査::check欄が求める相手が目録にある;
 use crate::{
     ゲームのコンポーネントの不変の識別子, ゲームのコンポーネントの記述, ゲームの物のtraitの不変の識別子, ゲームの物のtraitの記述, ゲームの物の型の不変の識別子, ゲームの物の型の記述, 目録のファイルのparseError, 目録のファイルの内容破損Error,
@@ -34,14 +34,14 @@ impl 目録 {
     pub fn try_from記述list(
         ゲームの物の型の記述list: Vec<ゲームの物の型の記述>, ゲームのコンポーネントの記述list: Vec<ゲームのコンポーネントの記述>, ゲームの物のtraitの記述list: Vec<ゲームの物のtraitの記述>
     ) -> Result<Self, 目録の生成Error> {
-        let ゲームの物の型の識別子set = try_from重ならない識別子set(ゲームの物の型の記述list.iter().map(ゲームの物の型の記述::識別子), |識別子| {
+        let ゲームの物の型の識別子set = try_to重ならない識別子set(ゲームの物の型の記述list.iter().map(ゲームの物の型の記述::識別子), |識別子| {
             目録の生成Error::ゲームの物の型の識別子が重なる(識別子.clone())
         })?;
-        let ゲームのコンポーネントの識別子set = try_from重ならない識別子set(ゲームのコンポーネントの記述list.iter().map(ゲームのコンポーネントの記述::識別子), |識別子| {
+        let ゲームのコンポーネントの識別子set = try_to重ならない識別子set(ゲームのコンポーネントの記述list.iter().map(ゲームのコンポーネントの記述::識別子), |識別子| {
             目録の生成Error::ゲームのコンポーネントの識別子が重なる(識別子.clone())
         })?;
         check欄が求める相手が目録にある(&ゲームの物の型の記述list, &ゲームの物の型の識別子set, &ゲームのコンポーネントの識別子set)?;
-        checktraitの記述(&ゲームの物のtraitの記述list, &ゲームの物の型の記述list)?;
+        check_traitの記述(&ゲームの物のtraitの記述list, &ゲームの物の型の記述list)?;
         Ok(Self {
             ゲームの物のtraitの記述list,
             ゲームの物の型の記述list,
@@ -99,7 +99,7 @@ impl 目録 {
 }
 
 // 識別子の列を集合へ集める。同じ識別子が2つあれば、2つ目の識別子から作った Error を返す。
-fn try_from重ならない識別子set<'a, 識別子の型: Ord>(
+fn try_to重ならない識別子set<'a, 識別子の型: Ord>(
     識別子list: impl Iterator<Item = &'a 識別子の型>, 重なりのerrorを作る: fn(&識別子の型) -> 目録の生成Error
 ) -> Result<BTreeSet<&'a 識別子の型>, 目録の生成Error> {
     let mut 識別子set = BTreeSet::new();
