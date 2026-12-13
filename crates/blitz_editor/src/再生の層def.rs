@@ -9,6 +9,8 @@
 mod ゲームの1フレームの描画報告def;
 #[path = "再生の層def/先頭を選んだ結果def.rs"]
 mod 先頭を選んだ結果def;
+#[path = "再生の層def/再生が読む種類の名前list.rs"]
+mod 再生が読む種類の名前list;
 #[path = "再生の層def/再生の停止の答えdef.rs"]
 mod 再生の停止の答えdef;
 #[path = "再生の層def/再生の層が借りるものdef.rs"]
@@ -34,6 +36,7 @@ mod 遊ぶ世界の生成エラーdef;
 
 pub(crate) use ゲームの1フレームの描画報告def::ゲームの1フレームの描画報告;
 pub(crate) use 先頭を選んだ結果def::先頭を選んだ結果;
+pub(crate) use 再生が読む種類の名前list::再生が読む種類の名前List;
 pub(crate) use 再生の停止の答えdef::再生の停止の答え;
 pub(crate) use 再生の層が借りるものdef::再生の層が借りるもの;
 pub(crate) use 再生の選択肢listを読み直した結果def::再生の選択肢Listの読み直しResult;
