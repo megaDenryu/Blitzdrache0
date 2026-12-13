@@ -7,7 +7,6 @@ use blitz_editor_view::{物のモードと形の編集のモードの操作, 道
 use blitz_model_editing_core::要素の領域;
 use blitz_model_editing_view::{シーンビューの見せ方, モデルの編集モード};
 
-
 /// モデル編集のパネルが形を映せない理由とは、プレハブを映していないか、ゲームオブジェクトを選んでいないか、選んだゲームオブジェクトがプレハブのインスタンスか、選んだゲームオブジェクトが形を持たないかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super) enum 形を映せない理由 {

@@ -9,9 +9,9 @@ use sengen_egui::{eguiの図形, タブの色を決める材料, 余白の画素
 use super::パネルごとの植物の絵の控えmap::パネルごとの植物の絵の控えMap;
 use super::印の色の選び方::calc読める印の色;
 use super::控えをロックする::控えをロックする;
-use super::植物を置ける空きdef::植物を置ける空き;
 use super::描画1回の状態def::描画1回の状態;
 use super::枠の入力を作る::枠の入力を作る;
+use super::植物を置ける空きdef::植物を置ける空き;
 use super::画素の倍率にする::画素の倍率にする;
 use crate::パネルの番号;
 use crate::画面の装飾::to_sengen_eguiの色;
@@ -39,7 +39,9 @@ impl 枠の描き手<パネルの番号> for 枠の装飾の描き手 {
         let 枠 = 控えをロックする(&self.飾りの控え).枠の図形(&枠の入力を作る(材料), &倍率, self.状態.番号());
         描画先.push(枠.into図形());
         let Some(パネル) = 材料.前のパネル() else { return };
-        let Some(空き) = 植物を置ける空き::from中身の矩形と使った範囲(材料.中身の矩形(), 材料.中身が使った矩形()) else { return };
+        let Some(空き) = 植物を置ける空き::from中身の矩形と使った範囲(材料.中身の矩形(), 材料.中身が使った矩形()) else {
+            return;
+        };
         let Some(植物) = 控えをロックする(&self.植物の控え).calc図形(パネル, &空き, 倍率, &self.状態) else {
             return;
         };

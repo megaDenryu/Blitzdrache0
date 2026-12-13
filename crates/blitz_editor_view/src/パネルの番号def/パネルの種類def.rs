@@ -47,7 +47,17 @@ enum 表示名の出どころ {
 
 impl パネルの種類 {
     // 「表示」の「パネル」の先頭に並べる、組み込みの全部の種類。
-    const 組み込みの全部の種類: [Self; 9] = [Self::シーンビュー, Self::見下ろし図, Self::インスペクター, Self::編集対象の設定, Self::棚, Self::配置情報の一覧, Self::エクスプローラー, Self::Webの画面, Self::ゲームビュー];
+    const 組み込みの全部の種類: [Self; 9] = [
+        Self::シーンビュー,
+        Self::見下ろし図,
+        Self::インスペクター,
+        Self::編集対象の設定,
+        Self::棚,
+        Self::配置情報の一覧,
+        Self::エクスプローラー,
+        Self::Webの画面,
+        Self::ゲームビュー,
+    ];
 
     /// 「表示」の「パネル」に並べる順の全部の種類。組み込みの種類の後ろに、ファイルを映すパネルの名乗りを登録した順に並べる。
     pub fn 全部(名乗りlist: &ファイルを映すパネルの名乗りList) -> Vec<Self> {
@@ -89,7 +99,9 @@ impl パネルの種類 {
     pub fn 再生を持つときだけ出すか(self) -> bool {
         match self {
             Self::ゲームビュー => true,
-            Self::シーンビュー | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => false,
+            Self::シーンビュー | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
+                false
+            }
         }
     }
 
@@ -97,7 +109,9 @@ impl パネルの種類 {
     pub fn 開くときの既定の隣(self, 名乗りlist: &ファイルを映すパネルの名乗りList) -> Option<パネルの番号> {
         match self {
             Self::ファイルを映すパネル(識別子) => 名乗りlist.既定の隣(識別子),
-            Self::シーンビュー | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::エクスプローラー => None,
+            Self::シーンビュー | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::エクスプローラー => {
+                None
+            }
         }
     }
 

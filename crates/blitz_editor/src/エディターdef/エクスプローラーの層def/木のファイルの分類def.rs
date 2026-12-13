@@ -2,7 +2,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md` の 2.19、`_doc/設計/ネイティブ版のファイルの見せ方とランチャーの直しの実装の設計.md` の判断 F6。
 
 use blitz_chunk_editing_core::世界のファイル;
-use blitz_editor_core::{ファイルの位置の種類Kind, ファイルの種類, ファイルの種類の名前, プロジェクトの中身のファイル, 素材Kind, 種類の登録簿とプロジェクトフォルダー};
+use blitz_editor_core::{ファイルの位置の種類Kind, ファイルの種類, ファイルの種類の名前, プロジェクトの中身のファイル, 種類の登録簿とプロジェクトフォルダー, 素材Kind};
 use blitz_editor_view::木のファイル;
 use blitz_person_editing_web::人物定義のファイルの種類;
 use blitz_spec_editing_web::仕様編集のファイルの種類;
