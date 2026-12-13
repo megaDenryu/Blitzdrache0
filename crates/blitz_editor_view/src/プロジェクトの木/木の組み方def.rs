@@ -6,9 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use blitz_editor_core::プロジェクトフォルダーの中のフォルダーの位置;
 
+use super::名前の並び順def::名前を比べる;
 use super::木のファイルdef::木のファイル;
 use super::木の行def::木の行;
-use super::名前の並び順def::名前を比べる;
 
 /// 木の組み方とは、フォルダーの列とファイルの列と、開いているフォルダーの表記の集まりと、絞り込みの文字から、見えている行を作る手続きの入力のことである。
 pub struct 木の組み方<'入力> {
@@ -27,7 +27,9 @@ enum 子 {
 
 impl<'入力> 木の組み方<'入力> {
     /// 入力から作る。
-    pub fn new(フォルダーlist: &'入力 [プロジェクトフォルダーの中のフォルダーの位置], ファイルlist: &'入力 [木のファイル], 開いているフォルダーset: &'入力 BTreeSet<String>, 絞り込み: &'入力 str) -> Self {
+    pub fn new(
+        フォルダーlist: &'入力 [プロジェクトフォルダーの中のフォルダーの位置], ファイルlist: &'入力 [木のファイル], 開いているフォルダーset: &'入力 BTreeSet<String>, 絞り込み: &'入力 str
+    ) -> Self {
         Self {
             フォルダーlist,
             ファイルlist,

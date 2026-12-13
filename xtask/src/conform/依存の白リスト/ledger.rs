@@ -154,7 +154,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
     ("blitz_game", &["blitz_design", "blitz_math"]),                                         // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
     ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),                // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
     ("blitz_editor_core", &["blitz_file", "blitz_design", "blitz_math", "crc32fast", "log", "thiserror"]), // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない。座標軸と幾何の型のため(任務B のギズモの共有)。crc32fast は容れ物の形式の保存単位の照合値(CRC-32)のため(参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)。log は末尾へ足せなかった理由を警告としてログへ書くため(`log` のマクロだけを呼び、ログをファイルへ書く crate(blitz_log)は知らない)
-    ("blitz_form_version_json", &["blitz_design", "blitz_editor_core", "log", "serde", "serde_json"]),     // 保存の形のバージョンの組を JSON で読み書きする規則(層3の上。層5の核と層6が使う)。log は JSON を読めなかったときの英語の詳しい内容を警告としてログへ書くため
+    ("blitz_form_version_json", &["blitz_design", "blitz_editor_core", "log", "serde", "serde_json"]), // 保存の形のバージョンの組を JSON で読み書きする規則(層3の上。層5の核と層6が使う)。log は JSON を読めなかったときの英語の詳しい内容を警告としてログへ書くため
     ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面フォルダーを配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
     ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]),                              // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ

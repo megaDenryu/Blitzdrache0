@@ -62,7 +62,12 @@ impl インスタンスの公開パラメータの行 {
         let 名前 = if self.インスタンスが値を持つか { 名前.to_owned() } else { format!("{名前} (既定)") };
         let 値の欄list = self.値の欄を組む();
         let 問題 = self.問題.map(|文| 文字表示(文).装飾(失敗の文字).into());
-        let 行list = std::iter::once(文字表示(名前).into()).chain(値の欄list).chain(既定の表示).chain(問題).chain(std::iter::once(self.外側の宣言欄.木を組む(失敗の文字))).collect();
+        let 行list = std::iter::once(文字表示(名前).into())
+            .chain(値の欄list)
+            .chain(既定の表示)
+            .chain(問題)
+            .chain(std::iter::once(self.外側の宣言欄.木を組む(失敗の文字)))
+            .collect();
         縦積み(行list).into()
     }
 }

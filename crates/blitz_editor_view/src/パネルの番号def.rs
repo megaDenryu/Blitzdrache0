@@ -56,7 +56,9 @@ impl パネルの番号 {
     pub fn シーンビューの番号(self) -> Option<シーンビューの番号> {
         match self {
             Self::シーンビュー(番号) => Some(番号),
-            Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::ファイルを映すパネル(_) | Self::エクスプローラー => None,
+            Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
+                None
+            }
         }
     }
 
@@ -64,7 +66,9 @@ impl パネルの番号 {
     pub fn intoファイルを映すパネルの識別子(self) -> Option<ファイルを映すパネルの識別子> {
         match self {
             Self::ファイルを映すパネル(識別子) => Some(識別子),
-            Self::シーンビュー(_) | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::エクスプローラー => None,
+            Self::シーンビュー(_) | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::エクスプローラー => {
+                None
+            }
         }
     }
 
