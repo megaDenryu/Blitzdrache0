@@ -334,30 +334,6 @@ crates/blitz_editor_view/src/種類のメニュー.rs,2026-12-13,#601(#556 ほ�
 crates/blitz_editor_view/src/読み込んだgltfファイルdef.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
 crates/blitz_editor_web_core/src/ファイルの項目の種類def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
 crates/blitz_editor_web_core/src/書き換えのために借りた編集ファイルdef.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
-crates/blitz_engine/src/asset/実行用プレハブdef/変換の確認.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行用プレハブdef/根のワールド変換の計算.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_engine/src/asset/実行用プレハブdef/根のワールド変換を計算した実行用プレハブdef.rs,2026-12-13,第9段階 任務2a の区切り。Gemini の利用の上限(429)で書き換えられなかった
-crates/blitz_engine/src/asset/実行用プレハブdef/識別子と添字def.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行用プレハブdef/骨4本までの重みdef.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行用プレハブdef/骨格への参照def.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行用プレハブdef/骨格への参照の表def.rs,2026-12-13,Gemini の利用の上限(第9段階 任務1 の区切り)
-crates/blitz_engine/src/asset/平行移動のチャンネルの値.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/秒で書いたキーの列からの生成error.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/秒で書いたチャンネルdef.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/骨格の実行用の形def.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/骨格の実行用の形def/クリップの番号def.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/骨格の実行用の形def/番号付きの関節def.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/骨格の実行用の形def/番号付きクリップdef.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/骨格の実行用の形def/骨の番号def.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/骨格の実行用の形def/骨格の実行用の形の生成error.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/テストツール/スキンtest準備.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/テストツール/仕様/アニメーション.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/テストツール/仕様/物理の量の非有限.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/テストツール/仕様/範囲の外の入力.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/テストツール/往復/実行時シーンの複数材質.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/テストツール/往復/旧版の実行時シーンの変換版4から6.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/テストツール/法則.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/テストツール/非有限の量test準備.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
 crates/blitz_file/src/絶対ファイルパスdef.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
 crates/blitz_file/src/絶対ファイルパスdef/ディレクトリの下にある実体の確認.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
 crates/blitz_game_catalog/src/lib.rs,2026-12-12,第8段階(プレハブの公開パラメータ)の区切り。Gemini の利用の上限(約7時間後に戻る)
