@@ -8,16 +8,16 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 開いていない案内 {
     理由の文: String,
-    次の行いの文: &'static str,
+    次にすることの文: &'static str,
 }
 
 impl M不変Data for 開いていない案内 {}
 impl MValueObject for 開いていない案内 {}
 
 impl 開いていない案内 {
-    /// 理由の文と次の行いの文から作る。
-    pub(crate) fn from理由と次の行い(理由の文: String, 次の行いの文: &'static str) -> Self {
-        Self { 理由の文, 次の行いの文 }
+    /// 理由の文と次にすることの文から作る。
+    pub(crate) fn from理由と次にすること(理由の文: String, 次にすることの文: &'static str) -> Self {
+        Self { 理由の文, 次にすることの文 }
     }
 
     /// 開いていない理由の文。句点を付けない。
@@ -26,7 +26,7 @@ impl 開いていない案内 {
     }
 
     /// 利用者が次にすることの文。句点で終わる。
-    pub(crate) fn 次の行いの文(&self) -> &'static str {
-        self.次の行いの文
+    pub(crate) fn 次にすることの文(&self) -> &'static str {
+        self.次にすることの文
     }
 }
