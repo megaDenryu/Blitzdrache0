@@ -24,7 +24,7 @@ impl 公開パラメータの範囲の端 {
         }
     }
 
-    pub(super) fn 欄の値と単位(self, 範囲: &公開パラメータの許す範囲) -> Option<(String, &'static str)> {
+    pub(super) fn find欄の値と単位(self, 範囲: &公開パラメータの許す範囲) -> Option<(String, &'static str)> {
         use 公開パラメータの許す範囲::{プレハブの参照, 文, 番号, 角度, 選択肢, 長さ};
         match 範囲 {
             長さ(下限, 上限) => Some((self.選ぶ(*下限, *上限).map(|値| 値.メートル().to_string()).unwrap_or_default(), "m")),
@@ -38,7 +38,7 @@ impl 公開パラメータの範囲の端 {
         use 公開パラメータの許す範囲::{プレハブの参照, 文, 番号, 角度, 選択肢, 長さ};
         let 入力 = 入力.trim();
         // 角度を度で読み直しただけでラジアンの値が変わることを避ける。
-        if self.欄の値と単位(範囲).is_some_and(|(今の値, _)| 今の値 == 入力) {
+        if self.find欄の値と単位(範囲).is_some_and(|(今の値, _)| 今の値 == 入力) {
             return Ok(範囲.clone());
         }
         match *範囲 {
