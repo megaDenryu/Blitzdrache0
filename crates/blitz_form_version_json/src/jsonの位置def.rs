@@ -1,0 +1,37 @@
+//! JSONの位置: 読めなかった JSON の入力の中の、行と文字の位置。
+//!
+//! serde_json が数える列は、その行の先頭からのバイトの数である。利用者がエディターで数えるのは文字の数なので、読めなかった入力のバイト列から、文字の数へ直す。
+
+use std::fmt;
+
+use blitz_design::{MValueObject, M不変Data};
+
+/// JSONの位置とは、読めなかった JSON の入力の中の、行と、その行の先頭からの文字の位置のことである。どちらも1から数え、文字は Unicode の文字である。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct JSONの位置 {
+    行: usize,
+    文字目: usize,
+}
+
+impl M不変Data for JSONの位置 {}
+impl MValueObject for JSONの位置 {}
+
+impl JSONの位置 {
+    /// serde_json が返した理由の行と列と、読もうとした入力のバイト列から、利用者が数える位置を探す。理由が位置を持たないとき(JSON の値から読んだときなど)は無い。
+    pub(crate) fn find理由の位置(理由: &serde_json::Error, 入力: &[u8]) -> Option<Self> {
+        let 行 = 理由.line();
+        if 行 == 0 {
+            return None;
+        }
+        let 行のバイト列 = 入力.split(|バイト| *バイト == b'\n').nth(行 - 1).unwrap_or_default();
+        let 手前のバイト列 = &行のバイト列[..理由.column().min(行のバイト列.len())];
+        let 文字目 = String::from_utf8_lossy(手前のバイト列).chars().count().max(1);
+        Some(Self { 行, 文字目 })
+    }
+}
+
+impl fmt::Display for JSONの位置 {
+    fn fmt(&self, 書き先: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(書き先, "{}行目の{}文字目", self.行, self.文字目)
+    }
+}
