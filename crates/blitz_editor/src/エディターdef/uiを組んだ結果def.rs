@@ -4,7 +4,7 @@
 //! 参照: エディターの `try_uiを組んで操作を当てる`。
 
 use blitz_display::アプリのウインドウdef::再描画の要求;
-use blitz_editor_view::{画面から求めた操作, 道具の識別子};
+use blitz_editor_view::{入口を添えた操作, 道具の識別子};
 
 use crate::この描画のウインドウdef::この描画のウインドウ;
 
@@ -12,6 +12,6 @@ use crate::この描画のウインドウdef::この描画のウインドウ;
 pub(super) struct UIを組んだ結果 {
     pub(super) ウインドウ: この描画のウインドウ,
     pub(super) uiの要求: 再描画の要求,
-    pub(super) 画面から求めた操作list: Vec<画面から求めた操作>,
+    pub(super) 画面から求めた操作list: Vec<入口を添えた操作>,
     pub(super) 前のモード: 道具の識別子,
 }

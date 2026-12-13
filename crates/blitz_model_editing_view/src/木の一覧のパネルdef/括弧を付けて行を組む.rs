@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::ファイルを映すパネルの操作;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
-use sengen_egui::{ノード, 論理画素};
+use sengen_egui::{スタイル, ノード, 論理画素};
 
 use super::型の範囲の括弧def::型の範囲の括弧;
 use super::木の一覧の行def::木の一覧の行;
@@ -27,6 +27,7 @@ pub(super) fn 括弧を付けて行を組む(
     括弧map: &HashMap<ゲームオブジェクトの識別子, 型の範囲の括弧>,
     幅: 論理画素,
     足せるか: bool,
+    失敗の文字: スタイル,
 ) -> Vec<ノード<ファイルを映すパネルの操作>> {
     let mut 外のノードlist = Vec::new();
     let mut 開いた括弧list: Vec<開いている括弧<'_>> = Vec::new();
@@ -49,9 +50,9 @@ pub(super) fn 括弧を付けて行を組む(
         let 行幅 = 型の範囲の括弧::calc行幅(幅, 開いた括弧list.len());
         let 字下げ = 型の範囲の括弧::calc行の字下げ(行.字下げ, 開いた括弧list.len());
         if let Some(内側) = 開いた括弧list.last_mut() {
-            内側.ノードlist.push(行を組む(ファイル, 行, 行幅, 字下げ, Some(内側.括弧), 足せるか));
+            内側.ノードlist.push(行を組む(ファイル, 行, 行幅, 字下げ, Some(内側.括弧), 足せるか, 失敗の文字));
         } else {
-            外のノードlist.push(行を組む(ファイル, 行, 行幅, 字下げ, None, 足せるか));
+            外のノードlist.push(行を組む(ファイル, 行, 行幅, 字下げ, None, 足せるか, 失敗の文字));
         }
     }
     外のノードlist.extend(take閉じた括弧(&mut 開いた括弧list, 0));

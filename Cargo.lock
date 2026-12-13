@@ -849,6 +849,7 @@ version = "0.1.0"
 dependencies = [
  "blitz_design",
  "blitz_editor_core",
+ "log",
  "serde",
  "serde_json",
 ]
@@ -3725,7 +3726,7 @@ checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 [[package]]
 name = "sengen_egui"
 version = "0.1.0"
-source = "git+https://github.com/megaDenryu/SengenEgui?rev=756d8f5f071595c4f4c5f104c4f50c773c53d778#756d8f5f071595c4f4c5f104c4f50c773c53d778"
+source = "git+https://github.com/megaDenryu/SengenEgui?rev=759fef34ff316d246ce9d6175c9b32c7dd630566#759fef34ff316d246ce9d6175c9b32c7dd630566"
 dependencies = [
  "egui",
  "resvg",

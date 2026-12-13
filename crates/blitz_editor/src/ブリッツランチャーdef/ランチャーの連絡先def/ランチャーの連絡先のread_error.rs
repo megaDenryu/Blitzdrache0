@@ -2,6 +2,7 @@
 
 use blitz_editor_core::保存の形のバージョンの確認Error;
 use blitz_editor_gateway::ポート番号の生成Error;
+use blitz_form_version_json::JSONのparseError;
 
 use crate::連絡先のファイルdef::連絡先のファイルのreadError;
 
@@ -13,7 +14,7 @@ pub(crate) enum ランチャーの連絡先のreadError {
     #[error("ランチャーの連絡先のファイルを読めない: {0}")]
     連絡先のファイルを読めない(#[from] 連絡先のファイルのreadError),
     #[error("ブリッツランチャーの連絡先.json の内容が壊れている: {0}")]
-    内容が壊れている(#[from] serde_json::Error),
+    内容が壊れている(#[from] JSONのparseError),
     #[error("ブリッツランチャーの連絡先.json のポート番号が使えない: {0}")]
     ポート番号が使えない(#[from] ポート番号の生成Error),
     #[error("ブリッツランチャーの連絡先.json の保存の形のバージョンが合わない: {0}")]

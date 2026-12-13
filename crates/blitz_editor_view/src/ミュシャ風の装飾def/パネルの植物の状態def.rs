@@ -3,10 +3,10 @@
 use blitz_art_nouveau_ornament::植物::場面の配置Error;
 use blitz_art_nouveau_ornament_egui::植物の絵の控え::{植物の絵の控え, 植物の絵の注文};
 use blitz_art_nouveau_ornament_egui::装飾の図形::{画素の倍率, 装飾の図形};
-use sengen_egui::論理画素の矩形;
 
 use super::描画1回の状態def::描画1回の状態;
 use super::植物を置く場面def::植物を置く場面;
+use super::植物を置ける空きdef::植物を置ける空き;
 use super::飾りの矩形にする::飾りの矩形にする;
 use crate::パネルの番号;
 
@@ -29,12 +29,12 @@ impl パネルの植物の状態 {
         })
     }
 
-    /// パネルの中身の矩形に描く植物の図形。区画が小さすぎるときと、定義のエラーで描かないときと、この描画だけ配置できないときは None を返す。
-    pub(super) fn calc図形(&mut self, 中身の矩形: 論理画素の矩形, 倍率: 画素の倍率, 状態: &描画1回の状態) -> Option<装飾の図形> {
+    /// パネルの中身の下の空きに描く植物の図形。空きが小さすぎて区画を取れないときと、定義のエラーで描かないときと、この描画だけ配置できないときは None を返す。
+    pub(super) fn calc図形(&mut self, 空き: &植物を置ける空き, 倍率: 画素の倍率, 状態: &描画1回の状態) -> Option<装飾の図形> {
         if self.定義のエラー.is_some() {
             return None;
         }
-        let 区画 = 飾りの矩形にする(self.場面.calc植物の区画(&中身の矩形)?);
+        let 区画 = 飾りの矩形にする(self.場面.calc植物の区画(空き)?);
         let 注文 = 植物の絵の注文::from区画の位置と大きさ(区画.左上(), 区画.幅と高さ(), 倍率, self.場面.成長の割合(状態.成長度()), 状態.揺れ());
         match self.絵の控え.try_calc図形(&注文) {
             Ok(図形) => Some(図形),

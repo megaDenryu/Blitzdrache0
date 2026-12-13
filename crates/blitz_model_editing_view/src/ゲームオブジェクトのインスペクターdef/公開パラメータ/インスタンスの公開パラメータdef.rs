@@ -1,9 +1,9 @@
 //! インスタンスで編集できる値と、参照先へ移る操作をまとめる。
 
 use blitz_editor_core::{アセットの識別子, 開いている編集ファイルの識別子};
-use blitz_editor_view::{ファイルを映すパネルの操作, 失敗の文字};
+use blitz_editor_view::ファイルを映すパネルの操作;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブのインスタンス, 公開パラメータの対象, 公開パラメータの識別子};
-use sengen_egui::{ノード, ボタン, 子, 折り返す横並び, 文字表示, 縦積み};
+use sengen_egui::{スタイル, ノード, ボタン, 子, 折り返す横並び, 文字表示, 縦積み};
 
 use super::super::ゲームの値::見出しの文字;
 use super::インスタンスの公開パラメータの行def::インスタンスの公開パラメータの行;
@@ -47,12 +47,12 @@ impl インスタンスの公開パラメータ {
         }
     }
 
-    pub(super) fn 木を組む(self) -> Vec<ノード<ファイルを映すパネルの操作>> {
-        let mut 行list = vec![self.差し込み口の欄.木を組む()];
+    pub(super) fn 木を組む(self, 失敗の文字: スタイル) -> Vec<ノード<ファイルを映すパネルの操作>> {
+        let mut 行list = vec![self.差し込み口の欄.木を組む(失敗の文字)];
         if !self.内側の行list.is_empty() || !self.宣言の無い値list.is_empty() {
             行list.push(文字表示("公開パラメータ").装飾(見出しの文字).into());
         }
-        行list.extend(self.内側の行list.into_iter().map(インスタンスの公開パラメータの行::木を組む));
+        行list.extend(self.内側の行list.into_iter().map(|行| 行.木を組む(失敗の文字)));
         if !self.宣言の無い値list.is_empty() {
             行list.extend(
                 self.宣言の無い値list
