@@ -26,6 +26,8 @@ mod web画面def;
 mod お知らせdef;
 #[path = "お知らせ欄def.rs"]
 mod お知らせ欄def;
+#[path = "利用者の操作の入口def.rs"]
+mod 利用者の操作の入口def;
 #[path = "インスペクターの欄の木.rs"]
 mod インスペクターの欄の木;
 #[path = "ウインドウの題名def.rs"]
@@ -284,6 +286,7 @@ pub use gltfの参照を読むerror::外部の参照の読み込みError;
 pub use web画面def::{Web画面, Web画面の変更, Web画面の表示, Web配信の待ち受け範囲, Web配信の操作, Web配信の状態, Web配信の設定, Web配信中の情報};
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせ欄def::{お知らせ欄, お知らせ欄の持ち主};
+pub use 利用者の操作の入口def::利用者の操作の入口;
 pub use インスペクターの欄の木::インスペクターの欄の木を表示に使う値から組む;
 pub use ウインドウの題名def::ウインドウの題名;
 pub use エクスプローラーの場所def::エクスプローラーの場所;
