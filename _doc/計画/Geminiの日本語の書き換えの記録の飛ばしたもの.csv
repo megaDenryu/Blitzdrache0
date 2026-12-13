@@ -162,43 +162,6 @@ crates/blitz_editor/src/開いているプレハブと骨格のファイルの�
 crates/blitz_editor/src/開いているプレハブと骨格のファイルのつながりdef/ファイルを閉じてよいかの確認error.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_editor/src/開いているプレハブと骨格のファイルのつながりdef/名前を付けて保存してよいかの確認error.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_editor/src/開いているプレハブどうしのつながりdef.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_editor_view/src/ファイルのタブの領域def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルのタブの領域def/ファイルのタブの文言def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルの操作def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルの選び方def.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_editor_view/src/ファイルの選び方def/ダイアログへの決め打ちの答えdef.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルの選び方def/取り込むgltfファイルの選び方.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_editor_view/src/ファイルの選び方def/外で書き換えられていたときの問い.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
-crates/blitz_editor_view/src/ファイルの選び方def/外で書き換えられていたときの答えdef.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
-crates/blitz_editor_view/src/ファイルの選び方def/編集中のファイルの保存先の選び方.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルの開閉def/名前を付けて保存する流れ.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルの開閉def/外の書き換えで断られた保存への対処.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
-crates/blitz_editor_view/src/ファイルの開閉def/外の書き換えの読み直しresult.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
-crates/blitz_editor_view/src/ファイルの開閉def/外の書き換えを読み直す流れ.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
-crates/blitz_editor_view/src/ファイルを映すパネルの値def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-crates/blitz_editor_view/src/ファイルを映すパネルの名乗りdef.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/ファイルを映すパネルの新しい値と求める操作def.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
-crates/blitz_editor_view/src/ファイルを選ぶ画面.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルを選ぶ画面/ファイルを選ぶ画面の変更def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルを選ぶ画面/ファイルを選ぶ画面の木.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルを選ぶ画面/ファイルを選ぶ画面の状態def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルを選ぶ画面/ファイルを選ぶ画面の目的def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルを選ぶ画面/確認か知らせdef.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ファイルを選ぶ画面の求めdef.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ブリッツランチャーの画面def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ブリッツランチャーの画面def/ランチャーの一覧の読み込みの結果def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ブリッツランチャーの画面def/ランチャーの知らせdef.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ブリッツランチャーの画面def/ランチャーの行の名前def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ブリッツランチャーの画面def/ランチャーの行の色の組def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ブリッツランチャーの画面def/ランチャーの行の見た目def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ブリッツランチャーの画面def/ランチャーの行を組む.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ブリッツランチャーの画面def/ランチャーの表示行def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ブリッツランチャーの画面def/ランチャーの装飾.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/プロジェクトの木.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/プロジェクトの木/名前の並び順def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/プロジェクトの木/木の組み方def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/プロジェクトの木/木の行def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/ミュシャ風の装飾def/植物を置く場面def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
 crates/blitz_editor_view/src/作って開ける種類def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
 crates/blitz_editor_view/src/作って開ける種類def/作って開ける種類の名前def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
 crates/blitz_editor_view/src/作って開ける種類list.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
@@ -231,8 +194,5 @@ crates/blitz_editor_view/src/時間軸の部品/目盛りの図形def.rs,2026-12
 crates/blitz_editor_view/src/時間軸の部品/論理画素から図の点.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
 crates/blitz_editor_view/src/棚の場面def.rs,2026-12-13,任務B(#612)の区切り。#503 の取り決めで、#614 と重なるクレートは #614 のマージの後に回す
 crates/blitz_editor_view/src/画面から求めた操作def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/留めたインスペクターの集まりdef.rs,2026-12-13,任務B(#612)の区切り。#503 の取り決めで、#614 と重なるクレートは #614 のマージの後に回す
-crates/blitz_editor_view/src/留めたインスペクターの集まりdef/留めたインスペクターの名乗りdef.rs,2026-12-13,任務B(#612)の区切り。#503 の取り決めで、#614 と重なるクレートは #614 のマージの後に回す
-crates/blitz_editor_view/src/留めたインスペクターの集まりdef/留めたインスペクターの題名の貸し手def.rs,2026-12-13,任務B(#612)の区切り。#503 の取り決めで、#614 と重なるクレートは #614 のマージの後に回す
 crates/blitz_editor_view/src/種類のメニュー.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
 crates/blitz_editor_view/src/読み込んだgltfファイルdef.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
