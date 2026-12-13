@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 use blitz_model_editing_core::形の識別子;
 
-use super::{check深さ, try_calc子listに識別子を入れた, 木の編集先};
+use super::{check深さ, try_calc識別子を入れた子list, 木の編集先};
 use crate::木のコマンド::公開パラメータの値の変更def::check参照先;
 use crate::木のコマンド::{木の書き換え, 木の書き換えの組み立て};
 use crate::木の形::木のノード;
@@ -27,7 +27,7 @@ impl 木の編集先<'_> {
         self.check発行できるゲームオブジェクトの識別子list(識別子, 1)?;
         self.checkノードの数(1)?;
         check深さ(self.木.calc深さ(親).unwrap_or_default() + 1)?;
-        let 子list = try_calc子listに識別子を入れた(親のノード.子list(), 位置, 識別子)?;
+        let 子list = try_calc識別子を入れた子list(親のノード.子list(), 位置, 識別子)?;
         let mut 組み立て = 木の書き換えの組み立て::default();
         let ゲームオブジェクト = match 中身 {
             新しいゲームオブジェクトの中身::プレハブのインスタンス { インスタンス, 参照の表 } => {

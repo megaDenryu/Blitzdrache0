@@ -2,13 +2,13 @@
 use crate::{公開パラメータの宣言, 公開パラメータの識別子};
 use std::collections::BTreeMap;
 
-// 公開パラメータの宣言の集まりとは、プレハブが持つ宣言を識別子で引ける表と、次に発行する識別子の組のことである。
+// 公開パラメータの宣言Mapとは、プレハブが持つ宣言を識別子で参照できる表と、次に発行する識別子の組のことである。
 #[derive(Clone, Debug, Default, PartialEq)]
-pub(crate) struct 公開パラメータの宣言の集まり {
+pub(crate) struct 公開パラメータの宣言Map {
     宣言map: BTreeMap<公開パラメータの識別子, 公開パラメータの宣言>,
     次の識別子: 公開パラメータの識別子,
 }
-impl 公開パラメータの宣言の集まり {
+impl 公開パラメータの宣言Map {
     pub(crate) fn try_from保存した宣言(宣言list: Vec<公開パラメータの宣言>, 次の識別子: 公開パラメータの識別子) -> Result<Self, 公開パラメータの識別子> {
         let mut 宣言map = BTreeMap::new();
         for 宣言 in 宣言list {
@@ -27,7 +27,7 @@ impl 公開パラメータの宣言の集まり {
         self.次の識別子
     }
 
-    // 確認済みの書き換えを当て、当てた後の集まりと、置き換えられた前の宣言を返す。逆向きの書き換えが戻すのは宣言だけである。
+    // 確認済みの書き換えを適用し、適用後の宣言Mapと、置き換えられた前の宣言を返す。逆向きの書き換えが戻すのは宣言だけである。
     #[must_use]
     pub(crate) fn apply書き換え(self, 識別子: 公開パラメータの識別子, 宣言: Option<公開パラメータの宣言>) -> (Self, Option<公開パラメータの宣言>) {
         let Self { mut 宣言map, 次の識別子 } = self;
@@ -44,5 +44,5 @@ impl 公開パラメータの宣言の集まり {
         }
     }
 }
-impl blitz_design::M不変Data for 公開パラメータの宣言の集まり {}
-impl blitz_design::MValueObject for 公開パラメータの宣言の集まり {}
+impl blitz_design::M不変Data for 公開パラメータの宣言Map {}
+impl blitz_design::MValueObject for 公開パラメータの宣言Map {}
