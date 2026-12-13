@@ -7,7 +7,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
-use blitz_editor_view::{エディターの画面, ファイルの選び方, 識別子を添えたファイルを映すパネルの変更};
+use blitz_editor_view::{エディターの画面, ファイルの選び方, 識別子を添えたファイルを映すパネルの変更, 道具の識別子};
 use blitz_model_editing_view::モデル編集のパネルの名乗り;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
@@ -33,8 +33,9 @@ impl<'借用> 世界の物とゲームオブジェクトの選び<'借用> {
         開いているファイルの管理: &mut 書き換えのために借りた開いているファイルの管理<'_>,
         選び方: &ファイルの選び方,
         今: Instant,
+        今の編集モード: 道具の識別子,
     ) -> ファイルを映すパネルの変更の適用結果 {
-        let 結果 = self.持ち主の集まり.apply変更list(変更list, 開いているファイルの管理, 選び方, 今);
+        let 結果 = self.持ち主の集まり.apply変更list(変更list, 開いているファイルの管理, 選び方, 今, 今の編集モード);
         if 結果.選びが替わったか() {
             self.ゲームオブジェクトを選んだので世界の選択を外す();
         }
