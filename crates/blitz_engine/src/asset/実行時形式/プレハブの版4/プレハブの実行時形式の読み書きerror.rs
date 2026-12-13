@@ -2,6 +2,7 @@
 
 use crate::asset::{シーン内容の読み書きError, バイト列の読み書きError, プレハブの生成Error, 共通ヘッダーの読み書きError};
 
+/// プレハブの実行時形式の読み書きErrorとは、共通ヘッダー、内容の読み書き、プレハブの構築が断った理由のことである。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum プレハブの実行時形式の読み書きError {
     #[error(transparent)]
@@ -12,6 +13,9 @@ pub enum プレハブの実行時形式の読み書きError {
     プレハブ(#[from] プレハブの生成Error),
     #[error("メッシュ・材質・行列の読み書きに失敗した: {0}")]
     要素(#[from] シーン内容の読み書きError),
+    /// テクスチャの表の項目に、有無の「無し」が書かれている。
+    #[error("テクスチャの表の項目にテクスチャがない")]
+    表のテクスチャが無い,
     #[error("描く物の判別値 {0} に対応していない")]
     未知の描く物(u8),
 }

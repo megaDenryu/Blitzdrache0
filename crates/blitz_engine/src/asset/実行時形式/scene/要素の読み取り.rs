@@ -47,7 +47,6 @@ pub(super) use skin::{check頂点属性, try_読む as スキンを読む};
 pub(in crate::asset::実行時形式) use skin::{try_ジョイントを読む, ジョイント最小長};
 pub(in crate::asset::実行時形式) use texture::try_版5のテクスチャを読む;
 pub(super) use メッシュの列::try_読む as メッシュ列を読む;
-pub(in crate::asset::実行時形式) use 材質の種別::try_版6の材質1件を読む;
 pub(super) use 材質集合の読み取り::try_読む as 材質集合を読む;
 pub(super) use 版ごとの要素の読み方def::版ごとの要素の読み方;
 

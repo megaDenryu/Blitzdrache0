@@ -62,6 +62,42 @@ impl 材質の添字 {
     }
 }
 
+/// メッシュの添字とは、実行用プレハブのメッシュの表の中の位置のことである。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct メッシュの添字(usize);
+
+impl blitz_design::M不変Data for メッシュの添字 {}
+
+impl メッシュの添字 {
+    /// メッシュの表の中の位置を添字として持つ。
+    pub const fn new(添字: usize) -> Self {
+        Self(添字)
+    }
+
+    /// メッシュの表の中の位置を返す。
+    pub const fn 添字(self) -> usize {
+        self.0
+    }
+}
+
+/// テクスチャの添字とは、実行用プレハブのテクスチャの表の中の位置のことである。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct テクスチャの添字(usize);
+
+impl blitz_design::M不変Data for テクスチャの添字 {}
+
+impl テクスチャの添字 {
+    /// テクスチャの表の中の位置を添字として持つ。
+    pub const fn new(添字: usize) -> Self {
+        Self(添字)
+    }
+
+    /// テクスチャの表の中の位置を返す。
+    pub const fn 添字(self) -> usize {
+        self.0
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 骨格の添字(usize);
 
