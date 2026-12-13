@@ -3,17 +3,17 @@ use blitz_editor_core::プロジェクトフォルダーの中のファイルの
 
 use super::読めなかった場所;
 
-/// プレハブを読む途中の失敗とは、プレハブや骨格のファイルを探すか読むときに失敗した場所と理由の組のことである。
+/// プロジェクトのプレハブのreadErrorとは、プロジェクトからプレハブや骨格のファイルを探すか読むときに失敗した場所と理由の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, thiserror::Error)]
 #[error("{場所}を読めなかった。{理由}")]
-pub struct プレハブを読む途中の失敗 {
+pub struct プロジェクトのプレハブのreadError {
     場所: 読めなかった場所,
     理由: String,
 }
 
-impl M不変Data for プレハブを読む途中の失敗 {}
+impl M不変Data for プロジェクトのプレハブのreadError {}
 
-impl プレハブを読む途中の失敗 {
+impl プロジェクトのプレハブのreadError {
     pub(super) fn fromプロジェクトフォルダーと理由(理由: impl ToString) -> Self {
         Self { 場所: 読めなかった場所::プロジェクトフォルダー, 理由: 理由.to_string() }
     }

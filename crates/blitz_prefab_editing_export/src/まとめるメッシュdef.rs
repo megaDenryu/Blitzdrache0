@@ -8,7 +8,7 @@ use crate::{プレハブの書き出しError, 形の鍵};
 use blitz_model_runtime_mesh::材質スロットの割り振り;
 use std::collections::BTreeMap;
 
-/// 根の材質ごとのメッシュとは、同じ根へ焼く各配置のプリミティブを材質ごとに集める値である。
+/// 根の材質ごとのメッシュとは、同じ根へベイクする各配置のプリミティブを材質ごとに集める値である。
 #[derive(Default)]
 pub(super) struct 根の材質ごとのメッシュ(BTreeMap<材質の鍵, まとめるメッシュ>);
 
