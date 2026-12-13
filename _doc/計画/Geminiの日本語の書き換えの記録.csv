@@ -8886,3 +8886,4 @@ xtask/src/試遊のビルド/開発中のビルドの起動def.rs,3e263fee8d9e99
 xtask/src/試遊のビルド/開発中のビルドフォルダーdef.rs,a563f0e19658da3ed9816bcbe753c29984383f27,2026-12-10
 xtask/src/開発中のビルドだけのクレート名.rs,cbee24497adc4e4d29a66f5217c06b845c15e989,2026-12-10
 crates/blitz_editor_web_core/src/lib.rs,77221bdca898eb2dc8bf4208590cd3da79cf3722,2026-12-13
+crates/blitz_shader_spirv/build.rs,d74887dd5b58aa96c72183a9fd3bb7262c2aeedd,2026-12-13
