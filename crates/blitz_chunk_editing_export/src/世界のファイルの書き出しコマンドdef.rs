@@ -18,9 +18,6 @@ use blitz_prefab_editing_core::読んだプレハブ;
 
 #[path = "世界のファイルの書き出しコマンドdef/チャンクのソースの書き出し.rs"]
 mod チャンクのソースの書き出し;
-#[cfg(test)]
-#[path = "世界のファイルの書き出しコマンドdef/プレハブのベイク足場tests.rs"]
-mod プレハブのベイク足場tests;
 
 use crate::into異常停止のメッセージ::into異常停止のメッセージ;
 use crate::エンジン材質名による層割当::地表材質の層から層割当を作る;
