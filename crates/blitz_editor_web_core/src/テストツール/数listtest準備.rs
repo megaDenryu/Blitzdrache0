@@ -32,7 +32,7 @@ pub(crate) struct 数Listのコマンドの確認Error(usize);
 
 impl 編集できるファイル for 数List {
     type コマンド = 数Listのコマンド;
-    type 確かめた適用 = 数Listのコマンド;
+    type 確認済みの書き換え = 数Listのコマンド;
     type 取り消しの材料 = 数Listの戻し;
     type 変更の範囲 = ();
     type コマンドの確認Error = 数Listのコマンドの確認Error;
@@ -44,8 +44,8 @@ impl 編集できるファイル for 数List {
         }
     }
 
-    fn apply確かめた適用(mut self, 確かめた適用: 数Listのコマンド) -> 適用した結果<Self> {
-        match 確かめた適用 {
+    fn apply確認済みの書き換え(mut self, 書き換え: 数Listのコマンド) -> 適用した結果<Self> {
+        match 書き換え {
             数Listのコマンド::末尾へ足す(値) => {
                 self.数list.push(値);
                 適用した結果::new(self, 数Listの戻し::末尾を除く, ())

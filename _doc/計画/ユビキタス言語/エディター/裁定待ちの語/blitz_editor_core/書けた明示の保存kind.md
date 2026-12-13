@@ -6,4 +6,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 書けた明示の保存Kind・書いた・元の場所に作り直した | エディター | 書けた明示の保存Kindとは、明示の保存が書けたときの、保存先へ書いたか、外で消されていた保存先を元の場所に作り直して書いたかの区別のことである | `crates/blitz_editor_core/src/書けた明示の保存kind.rs`・`crates/blitz_editor_core/src/書き終えた保存の結果def.rs`・`crates/blitz_editor_core/src/型を消したファイルdef.rs`・`crates/blitz_editor_core/src/開いている編集ファイルdef.rs` | 今の保存の成功は値を持たず、作り直したことを層6 がお知らせ欄に出せなかった(設計の判断 E3・契約4) | x |  |
+| 明示の保存の成功Kind・書いた・元の場所に作り直した | エディター | 明示の保存の成功Kindとは、明示の保存が成功したときの、保存先へそのまま書いたか、外で消されていた保存先を元の場所に作り直して書いたかの区別のことである | `crates/blitz_editor_core/src/明示の保存の成功kind.rs`・`crates/blitz_editor_core/src/書き終えた保存の結果def.rs`・`crates/blitz_editor_core/src/型を消したファイルdef.rs`・`crates/blitz_editor_core/src/開いている編集ファイルdef.rs` | 今の保存の成功は値を持たず、作り直したことを層6 がお知らせ欄に出せなかった(設計の判断 E3・契約4) | x |  |

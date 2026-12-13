@@ -6,4 +6,4 @@
 
 | 語 | 区切られたドメイン | 暫定の定義 | 使っている場所 | 既存語で表せないと考えた理由 | Gemini のチェック | Gemini の改名案 |
 |---|---|---|---|---|---|---|
-| 記録する操作(crate の中の型)・保存・名前を付けて保存・読み直し・閉じる処理・print始めるログ・print済んだログ・print元の場所に作り直して済んだログ・printできなかったログ | エディター | 記録する操作とは、層3 が記録(log の情報の水準のログ)へ前後を1行ずつ書く、利用者のファイルへの操作の区別のことである。print〜ログは、決まった形の1行を書くことである | `crates/blitz_editor_core/src/記録する操作def.rs`・`crates/blitz_editor_core/src/利用者のファイルの控えの持ち主def.rs`・`crates/blitz_editor_core/src/種類付き開いているファイルdef.rs`・`crates/blitz_editor_core/src/開いているファイルlist.rs` | 記録の1行の形を1か所で決め、処理の起きる所がそれぞれ同じ形で書くため(設計の判断 E8) | x |  |
+| ログに書く操作(crate の中の型)・保存・名前を付けて保存・読み直し・閉じる処理・print始めるログ・print済んだログ・print元の場所に作り直して済んだログ・printできなかったログ | エディター | ログに書く操作とは、層3 が情報レベルのログ(`log`)へ前後を1行ずつ書く、利用者のファイルへの操作の区別のことである。print〜ログは、決まった形の1行を書くことである | `crates/blitz_editor_core/src/ログに書く操作def.rs`・`crates/blitz_editor_core/src/利用者のファイルの控えの持ち主def.rs`・`crates/blitz_editor_core/src/種類付き開いているファイルdef.rs`・`crates/blitz_editor_core/src/開いているファイルlist.rs` | ログの1行の形を1か所で決め、処理の起きる所がそれぞれ同じ形で書くため(設計の判断 E8) | x |  |

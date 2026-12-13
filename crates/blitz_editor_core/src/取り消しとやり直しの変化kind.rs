@@ -4,14 +4,14 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 履歴を戻した変化Kindとは、取り消しかやり直しで、開いている編集ファイルの中身が、種類の語彙の範囲で変わったか、丸ごと入れ替わったかの区別のことである。
+/// 取り消しとやり直しの変化Kindとは、取り消しかやり直しで、開いている編集ファイルの中身が、種類の語彙の範囲で変わったか、丸ごと入れ替わったかの区別のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum 履歴を戻した変化Kind<範囲> {
-    /// コマンドの列の項目を戻し、この範囲の列が変わった。
+pub enum 取り消しとやり直しの変化Kind<範囲> {
+    /// コマンドの列の項目を戻したかやり直し、この範囲の列が変わった。
     範囲が変わった(Vec<範囲>),
-    /// 外の書き換えの読み直しの項目を戻し、中身を丸ごと入れ替えた。
+    /// 外の書き換えの読み直しの項目を戻したかやり直し、中身を丸ごと入れ替えた。
     中身を丸ごと入れ替えた,
 }
 
-impl<範囲: Clone> M不変Data for 履歴を戻した変化Kind<範囲> {}
-impl<範囲: Clone + PartialEq> MValueObject for 履歴を戻した変化Kind<範囲> {}
+impl<範囲: Clone> M不変Data for 取り消しとやり直しの変化Kind<範囲> {}
+impl<範囲: Clone + PartialEq> MValueObject for 取り消しとやり直しの変化Kind<範囲> {}
