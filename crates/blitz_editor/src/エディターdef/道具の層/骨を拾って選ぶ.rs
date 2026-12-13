@@ -22,7 +22,7 @@ impl M不変Data for 拾った骨の読み替え {}
 impl MValueObject for 拾った骨の読み替え {}
 
 impl 拾った骨の読み替え {
-    // 拾った骨を、このモードがto選ぶ骨。
+    // 拾った骨を、このモードが選ぶ骨にする。
     fn to選ぶ骨(self, 拾った骨: 選んだ骨) -> 選んだ骨 {
         match self {
             Self::部分をそのまま選ぶ => 拾った骨,
