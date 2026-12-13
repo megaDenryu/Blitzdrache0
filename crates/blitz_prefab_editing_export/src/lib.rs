@@ -33,8 +33,8 @@ mod 展開した参照先def;
 mod 形の分類;
 #[path = "形の材料def.rs"]
 mod 形の材料def;
-#[path = "形の置き場所def.rs"]
-mod 形の置き場所def;
+#[path = "形の描き方def.rs"]
+mod 形の描き方def;
 #[path = "形の鍵def.rs"]
 mod 形の鍵def;
 #[path = "描く物の組み立て.rs"]
@@ -53,8 +53,8 @@ mod 計画の根def;
 mod 骨格のファイルのベイク;
 #[path = "骨格のファイルのベイクerror.rs"]
 mod 骨格のファイルのベイクerror;
-#[path = "骨格のファイルの照合.rs"]
-mod 骨格のファイルの照合;
+#[path = "骨格への参照を作る.rs"]
+mod 骨格への参照を作る;
 
 pub use どこにも無い骨を指す重みの数def::どこにも無い骨を指す重みの数;
 pub use まとめ方の閾値def::{まとめ方の閾値, 出力頂点数, 同じ形の配置数};

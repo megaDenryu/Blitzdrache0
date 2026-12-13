@@ -1,4 +1,4 @@
-//! 形の置き場所は形を単独でまとめる場合、形を共有する場合、スキンを持つ場合の配置を表す。
+//! 形の描き方は形を単独でまとめる場合、形を共有する場合、スキンを持つ場合の描き方と配置を表す。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{ローカル, 変換};
@@ -8,7 +8,7 @@ use crate::計画の根def::計画の根の添字;
 
 /// 形からメッシュを組むときの描き方と配置。
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) enum 形の置き場所 {
+pub(crate) enum 形の描き方 {
     /// 同じ根で面の材質ごとにまとめる。
     まとめる {
         /// 形が属する根。
@@ -38,10 +38,10 @@ pub(crate) enum 形の置き場所 {
     },
 }
 
-impl M不変Data for 形の置き場所 {}
-impl MValueObject for 形の置き場所 {}
+impl M不変Data for 形の描き方 {}
+impl MValueObject for 形の描き方 {}
 
-impl 形の置き場所 {
+impl 形の描き方 {
     pub(crate) fn 根と形(&self) -> (計画の根の添字, 形の鍵) {
         match *self {
             Self::まとめる { 根, 形, .. } | Self::インスタンス { 根, 形, .. } | Self::スキン { 根, 形, .. } => (根, 形),
