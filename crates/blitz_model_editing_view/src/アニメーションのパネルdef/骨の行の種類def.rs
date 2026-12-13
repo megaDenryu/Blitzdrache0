@@ -5,7 +5,7 @@
 use std::collections::BTreeSet;
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_model_editing_core::{アニメーションクリップ, アニメーションクリップの中の時刻, チャンネルの指す先, キーフレームの指定, 骨の識別子};
+use blitz_model_editing_core::{アニメーションクリップ, アニメーションクリップの中の時刻, キーフレームの指定, チャンネルの指す先, 骨の識別子};
 
 /// 骨の行の種類とは、どれかの骨のキーフレームがある時刻を見せる「全部の骨」の行か、骨1本のキーフレームを見せる行かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
