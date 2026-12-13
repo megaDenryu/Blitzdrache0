@@ -53,15 +53,9 @@ impl パネルの番号 {
     pub fn 操作中のパネルになれるか(self) -> bool {
         match self {
             Self::シーンビュー(_) | Self::見下ろし図 => true,
-            Self::インスペクター
-            | Self::留めたインスペクター(_)
-            | Self::編集対象の設定
-            | Self::棚
-            | Self::配置情報の一覧
-            | Self::Webの画面
-            | Self::ゲームビュー
-            | Self::ファイルを映すパネル(_)
-            | Self::エクスプローラー => false,
+            Self::インスペクター | Self::留めたインスペクター(_) | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
+                false
+            }
         }
     }
 
@@ -98,7 +92,9 @@ impl パネルの番号 {
     pub fn 世界を映すパネルか(self) -> bool {
         match self {
             Self::シーンビュー(_) | Self::見下ろし図 | Self::ゲームビュー => true,
-            Self::インスペクター | Self::留めたインスペクター(_) | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => false,
+            Self::インスペクター | Self::留めたインスペクター(_) | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
+                false
+            }
         }
     }
 
@@ -106,15 +102,9 @@ impl パネルの番号 {
     pub fn 再生中の中身を出すか(self, 再生の操作の表示: &再生の操作の表示) -> bool {
         match self {
             Self::インスペクター | Self::ゲームビュー => 再生の操作の表示.再生中か(),
-            Self::シーンビュー(_)
-            | Self::見下ろし図
-            | Self::留めたインスペクター(_)
-            | Self::編集対象の設定
-            | Self::棚
-            | Self::配置情報の一覧
-            | Self::Webの画面
-            | Self::ファイルを映すパネル(_)
-            | Self::エクスプローラー => false,
+            Self::シーンビュー(_) | Self::見下ろし図 | Self::留めたインスペクター(_) | Self::編集対象の設定 | Self::棚 | Self::配置情報の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
+                false
+            }
         }
     }
 

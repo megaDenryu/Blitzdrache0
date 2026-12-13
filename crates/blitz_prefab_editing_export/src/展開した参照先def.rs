@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use blitz_engine::{元のゲームオブジェクトへの経路, 骨格の添字, 骨格への参照の表};
 use blitz_model_editing_core::骨格のファイル;
-use blitz_prefab_editing_core::{アセットの識別子, プレハブ, 値を適用したプレハブ, 出現の番号, 適用しなかった値, 止まった所の無い出現の木};
+use blitz_prefab_editing_core::{アセットの識別子, プレハブ, 値を適用したプレハブ, 出現の番号, 止まった所の無い出現の木, 適用しなかった値};
 
 use crate::元のゲームオブジェクトへの経路の計算::calc出現を置いた物への経路;
 use crate::骨格への参照を作る::try_骨格への参照を作る;

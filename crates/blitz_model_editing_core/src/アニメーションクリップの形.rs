@@ -18,6 +18,8 @@ mod アニメーションクリップの長さdef;
 mod アニメーションクリップの長さの生成error;
 #[path = "アニメーションクリップの形/キーフレームdef.rs"]
 mod キーフレームdef;
+#[path = "アニメーションクリップの形/キーフレームの指定def.rs"]
+mod キーフレームの指定def;
 #[path = "アニメーションクリップの形/キーフレームの時刻の範囲def.rs"]
 mod キーフレームの時刻の範囲def;
 #[path = "アニメーションクリップの形/キーフレームの書き換えerror.rs"]
@@ -34,8 +36,6 @@ mod チャンネルmap;
 mod チャンネルの指す先def;
 #[path = "アニメーションクリップの形/チャンネルの生成error.rs"]
 mod チャンネルの生成error;
-#[path = "アニメーションクリップの形/キーフレームの指定def.rs"]
-mod キーフレームの指定def;
 #[path = "アニメーションクリップの形/格子のフレームレートdef.rs"]
 mod 格子のフレームレートdef;
 #[path = "アニメーションクリップの形/格子のフレームレートの生成error.rs"]
@@ -49,6 +49,7 @@ pub use アニメーションクリップの識別子def::アニメーション�
 pub use アニメーションクリップの長さdef::アニメーションクリップの長さ;
 pub use アニメーションクリップの長さの生成error::アニメーションクリップの長さの生成Error;
 pub use キーフレームdef::キーフレーム;
+pub use キーフレームの指定def::キーフレームの指定;
 pub(crate) use キーフレームの時刻の範囲def::キーフレームの時刻の範囲;
 pub(crate) use キーフレームの書き換えerror::キーフレームの書き換えError;
 pub(crate) use キーフレームの移動error::キーフレームの移動Error;
@@ -57,6 +58,5 @@ pub use チャンネルdef::チャンネル;
 pub(crate) use チャンネルmap::チャンネルMap;
 pub use チャンネルの指す先def::チャンネルの指す先;
 pub use チャンネルの生成error::チャンネルの生成Error;
-pub use キーフレームの指定def::キーフレームの指定;
 pub use 格子のフレームレートdef::格子のフレームレート;
 pub use 格子のフレームレートの生成error::格子のフレームレートの生成Error;

@@ -3,7 +3,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{公開パラメータの識別子, 値を適用しなかった理由};
+use crate::{値を適用しなかった理由, 公開パラメータの識別子};
 
 /// 捨てる値とは、切り離すインスタンスが持つ公開パラメータの値のうち、コピーへ反映できない値1つの、識別子と理由の組のことである。識別子は、インスタンスの参照先が発行した番号である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

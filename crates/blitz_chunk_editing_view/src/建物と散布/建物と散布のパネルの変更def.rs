@@ -1,7 +1,7 @@
 //! 建物と散布のパネルの変更: 建物と散布のパネルの部品か呼び出し側(層6)が通知する、建物と散布のパネルへの1回の変更。
 
-use blitz_chunk_editing_core::{建物の識別子, 建物定義の識別子};
 use blitz_chunk_editing_core::散布の位置の計算::散布の最小間隔;
+use blitz_chunk_editing_core::{建物の識別子, 建物定義の識別子};
 use blitz_design::{MValueObject, M不変Data};
 
 use blitz_editor_view::道具の識別子;

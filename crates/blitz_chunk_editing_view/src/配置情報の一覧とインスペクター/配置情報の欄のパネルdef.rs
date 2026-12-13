@@ -9,7 +9,7 @@ use std::sync::Arc;
 use blitz_chunk_editing_core::配置情報の欄;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{インスペクターの項目を組む, 欄の操作, 確定前の欄の変更};
-use sengen_egui::{ボタン, ノード};
+use sengen_egui::{ノード, ボタン};
 
 use super::{配置情報のパネルの変更, 配置情報の欄List};
 use crate::{チャンク編集のパネルが求める操作, チャンク編集のパネルの変更};

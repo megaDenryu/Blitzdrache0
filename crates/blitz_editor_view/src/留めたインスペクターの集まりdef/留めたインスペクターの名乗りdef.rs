@@ -18,8 +18,7 @@ impl 留めたインスペクターの名乗り {
     #[must_use]
     pub fn with種類の名前(&self, 種類の名前: impl Into<String>) -> Self {
         Self {
-            種類の名前: 種類の名前.into(),
-            ..self.clone()
+            種類の名前: 種類の名前.into(), ..self.clone()
         }
     }
 

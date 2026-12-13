@@ -10,8 +10,8 @@ use blitz_prefab_editing_core::{アセットの識別子, プレハブ};
 use crate::まとめるメッシュdef::{材質の鍵, 根の材質ごとのメッシュ};
 use crate::スキンの形の重みの表def::スキンの形の重みの表;
 use crate::プレハブの書き出しError;
-use crate::形の材料def::形の材料;
 use crate::形の描き方def::形の描き方;
+use crate::形の材料def::形の材料;
 use crate::形の鍵;
 use crate::材質の表を組む::try_材質の表を組む;
 

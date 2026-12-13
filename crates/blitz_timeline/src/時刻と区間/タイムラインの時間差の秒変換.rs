@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{区間内の割合, 区間内の割合の生成Error, 秒};
 
-use super::フリックと倍精度の変換::{to単精度の小数, to倍精度の小数, try_toフリック数, 扱えるフリック数の絶対値の上限};
+use super::フリックと倍精度の変換::{to倍精度の小数, to単精度の小数, try_toフリック数, 扱えるフリック数の絶対値の上限};
 use crate::{タイムラインの時刻, タイムラインの時間差};
 
 impl タイムラインの時間差 {

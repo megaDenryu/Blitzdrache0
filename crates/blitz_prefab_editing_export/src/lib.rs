@@ -31,10 +31,10 @@ mod 実行用のプレハブを組む;
 mod 展開した参照先def;
 #[path = "形の分類.rs"]
 mod 形の分類;
-#[path = "形の材料def.rs"]
-mod 形の材料def;
 #[path = "形の描き方def.rs"]
 mod 形の描き方def;
+#[path = "形の材料def.rs"]
+mod 形の材料def;
 #[path = "形の鍵def.rs"]
 mod 形の鍵def;
 #[path = "描く物の組み立て.rs"]

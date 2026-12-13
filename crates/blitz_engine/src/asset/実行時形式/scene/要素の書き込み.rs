@@ -45,9 +45,9 @@ pub(crate) use instance::{try_境界を書く, try_配置listを書く};
 pub(crate) use material::書く as マテリアルを書く;
 pub(crate) use matrix::try_行列を書く;
 pub(in crate::asset::実行時形式) use mesh::try_プリミティブ付きメッシュを書く;
-pub(super) use mesh::try_書く as メッシュを書く;
 #[cfg(test)]
 pub(crate) use mesh::try_旧版を書く as 旧版のメッシュを書く;
+pub(super) use mesh::try_書く as メッシュを書く;
 pub(crate) use skin::{try_ジョイントを書く, try_書く as スキンを書く};
 pub(in crate::asset::実行時形式) use texture::try_版5のテクスチャを書く;
 pub(crate) use メッシュの列::try_書く as メッシュlistを書く;
