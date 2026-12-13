@@ -9,13 +9,13 @@ use sengen_egui::{図の凸多角形, 図の矩形, 図形, 論理画素};
 use crate::クリップとシグナルの図形::{calcクリップの図形, calcシグナルの図形, 図形の見た目};
 use crate::タイムラインのパネル;
 use crate::ドラッグの対象def::ドラッグ中の仮位置;
-use crate::図の欄の時間軸def::図の欄の時間軸;
 use crate::描画用のトラックdef::描画用のトラック;
 use crate::画面の寸法::行の高さ;
 use crate::画面の色::{目盛りの線の色, 行の背景の色};
-use crate::目盛りの図形def::{calc再生位置の線, 目盛りList};
-use crate::論理画素から図の点::論理画素の位置から図の点を作る;
 use crate::選択対象def::{選んだ対象, 選択対象};
+use blitz_editor_view::図の欄の時間軸;
+use blitz_editor_view::論理画素の位置から図の点を作る;
+use blitz_editor_view::{calc再生位置の線, 目盛りList};
 
 /// トラックの描画情報とは、トラックの行の図を描くための、図の欄の時間軸(視点と図の幅)と目盛りと再生位置と選択対象と仮の位置の組のことである。
 pub(crate) struct トラックの描画情報 {
