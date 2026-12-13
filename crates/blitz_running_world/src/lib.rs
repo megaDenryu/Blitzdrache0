@@ -26,10 +26,16 @@ mod フレーム間隔計測def;
 mod プレイヤー位置源def;
 #[path = "人物の箱の描画束def.rs"]
 mod 人物の箱の描画束def;
+#[path = "使うプレハブのread_error.rs"]
+mod 使うプレハブのread_error;
+#[path = "使うプレハブの読み込み.rs"]
+mod 使うプレハブの読み込み;
 #[path = "先に確保する標本の本数def.rs"]
 mod 先に確保する標本の本数def;
 #[path = "再生の構成値def.rs"]
 mod 再生の構成値def;
+#[path = "出したコピーの束の表def.rs"]
+mod 出したコピーの束の表def;
 #[path = "刻みを進める描画の入力を確定する.rs"]
 mod 刻みを進める描画の入力を確定する;
 #[path = "動いている世界def.rs"]
@@ -66,6 +72,8 @@ mod 描画のセッション;
 mod 描画入力が借りる受け皿def;
 #[path = "描画束の往復.rs"]
 mod 描画束の往復;
+#[path = "描画束の番号の割り当て.rs"]
+mod 描画束の番号の割り当て;
 #[path = "撮影の条件def.rs"]
 mod 撮影の条件def;
 #[path = "時間進行配線def.rs"]
@@ -96,6 +104,7 @@ pub(crate) use スキンと布の入力の出どころdef::アニメーション
 pub use スキンと布の入力の出どころdef::スキンと布の入力の出どころ;
 pub use フレーム間隔計測def::{ウォームアップフレーム数, フレーム時間統計, フレーム間隔から統計を集計する, フレーム間隔計測};
 pub use プレイヤー位置源def::プレイヤー位置源;
+pub use 使うプレハブのread_error::使うプレハブのreadError;
 pub use 先に確保する標本の本数def::先に確保する標本の本数;
 pub use 再生の構成値def::{レンダラーの生成条件の確認Error, 再生の構成値, 天空の構成値};
 pub use 刻みを進める描画の入力を確定する::刻みを進める描画の入力を確定する;

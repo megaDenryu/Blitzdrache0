@@ -12,6 +12,8 @@ mod layout;
 mod tray;
 #[path = "描画入力/個体変換列.rs"]
 mod 個体変換列;
+#[path = "描画入力/出したコピー.rs"]
+mod 出したコピー;
 #[path = "描画入力/可視判定の材料.rs"]
 mod 可視判定の材料;
 #[cfg(test)]
@@ -25,6 +27,7 @@ use blitz_engine::{シーンデータ, チャンク座標, 材質スロットID}
 use blitz_render::{レンダラーError, 動く個体の宣言, 描画シーン素材, 描画対象の添字, 編集する画像の識別子};
 
 pub use error::描画入力の変換Error;
+pub use 出したコピー::{check実行用プレハブの材質, try_to出したコピーの描画入力, 出したコピーの個体の描画先, 出したコピーの描画入力, 出したコピーの描画束, 根ごとの描画先List};
 
 use super::convert;
 use super::シーンを描画入力へ写す材料def::シーンを描画入力へ写す材料;

@@ -782,6 +782,7 @@ version = "0.1.0"
 dependencies = [
  "blitz_audio",
  "blitz_collision",
+ "blitz_design",
  "blitz_file",
  "blitz_math",
  "blitz_render",
