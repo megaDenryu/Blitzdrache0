@@ -5,7 +5,7 @@
 
 use blitz_editor_view::ファイルを映すパネルの操作;
 use blitz_game_catalog::ゲームのコンポーネントの不変の識別子;
-use sengen_egui::{ノード, 子, 文字表示, 縦積み, 選択欄, 選択肢};
+use sengen_egui::{スタイル, ノード, 子, 文字表示, 縦積み, 選択欄, 選択肢};
 
 use super::super::ゲームの値の宛先def::ゲームの値の宛先;
 use super::super::ゲームの値の見た目::見出しの文字;
@@ -29,9 +29,9 @@ impl ゲームの値の材料 {
     }
 
     /// コンポーネントの枠のListと、コンポーネントを付けるメニュー。枠の欄の部品が、確定前の値を出すため、ゲームのコンポーネントの欄の入力を借りる。
-    pub(in super::super::super) fn 枠とメニューを組む(self, 入力: &ゲームのコンポーネントの欄の入力) -> Vec<ノード<ファイルを映すパネルの操作>> {
+    pub(in super::super::super) fn 枠とメニューを組む(self, 入力: &ゲームのコンポーネントの欄の入力, 失敗の文字: スタイル) -> Vec<ノード<ファイルを映すパネルの操作>> {
         let 宛先 = self.宛先;
-        let 枠のノードlist = self.枠list.into_iter().map(|枠| 枠.木を組む(宛先, 入力));
+        let 枠のノードlist = self.枠list.into_iter().map(|枠| 枠.木を組む(宛先, 入力, 失敗の文字));
         let メニュー = コンポーネントを付けるメニューを組む(宛先, self.付けられるコンポーネントlist);
         枠のノードlist.chain(メニュー).collect()
     }

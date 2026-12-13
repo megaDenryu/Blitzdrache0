@@ -2,6 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
+use blitz_form_version_json::JSONのparseError;
 use blitz_progress::{進行の名前の生成Error, 進行の定義の生成Error};
 
 /// 進行の定義のファイルのreadErrorとは、進行の定義のファイルの中身を読めない理由のことである。JSON として読めない・バージョン不一致・章の名前が正しくない・時間帯の名前が正しくない・名前が重なる、の5つに分かれる。
@@ -42,6 +43,12 @@ impl MValueObject for 進行の定義のファイルのreadError {}
 
 impl From<serde_json::Error> for 進行の定義のファイルのreadError {
     fn from(理由: serde_json::Error) -> Self {
+        Self::JSONとして読めない { 説明: 理由.to_string() }
+    }
+}
+
+impl From<JSONのparseError> for 進行の定義のファイルのreadError {
+    fn from(理由: JSONのparseError) -> Self {
         Self::JSONとして読めない { 説明: 理由.to_string() }
     }
 }

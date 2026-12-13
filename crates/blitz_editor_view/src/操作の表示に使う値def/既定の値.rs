@@ -14,6 +14,7 @@ impl Default for 操作の表示に使う値 {
             最終結果まで表示の設定: 最終結果まで表示の設定::default(),
             操作中のパネル: None,
             宛先のファイルの情報: None,
+            宛先に結び付いたパネルlist: Vec::new(),
             世界のファイルを開いているか: false,
             寄せる対象があるか: false,
             映し方と描き方のボタンの表示: BTreeMap::new(),

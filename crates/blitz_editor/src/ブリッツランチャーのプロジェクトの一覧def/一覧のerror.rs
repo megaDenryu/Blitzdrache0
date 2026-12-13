@@ -1,6 +1,7 @@
 //! 一覧の入出力と操作の失敗。
 
 use blitz_editor_core::{ルートの生成Error, 保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
+use blitz_form_version_json::JSONのparseError;
 
 /// 一覧のreadErrorとは、一覧のファイルを読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
@@ -8,7 +9,7 @@ pub(crate) enum 一覧のreadError {
     #[error("一覧のファイルを読めない: {0}")]
     ファイルを読めない(#[from] std::io::Error),
     #[error("一覧の内容が壊れている: {0}")]
-    内容が壊れている(#[from] serde_json::Error),
+    内容が壊れている(#[from] JSONのparseError),
     #[error("一覧の保存の形のバージョンが合わない: {0}")]
     バージョン不一致(#[from] 保存の形のバージョンの確認Error),
     #[error("一覧のフォルダーが絶対パスでない: {0}")]

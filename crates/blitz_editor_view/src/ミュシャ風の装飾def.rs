@@ -12,6 +12,8 @@
 mod パネルごとの植物の絵の控えmap;
 #[path = "ミュシャ風の装飾def/パネルの植物の状態def.rs"]
 mod パネルの植物の状態def;
+#[path = "ミュシャ風の装飾def/印の色の選び方.rs"]
+mod 印の色の選び方;
 #[path = "ミュシャ風の装飾def/成長の時計def.rs"]
 mod 成長の時計def;
 #[path = "ミュシャ風の装飾def/控えをロックする.rs"]
@@ -26,6 +28,8 @@ mod 枠の入力を作る;
 mod 枠の装飾の描き手def;
 #[path = "ミュシャ風の装飾def/植物を置く場面def.rs"]
 mod 植物を置く場面def;
+#[path = "ミュシャ風の装飾def/植物を置ける空きdef.rs"]
+mod 植物を置ける空きdef;
 #[path = "ミュシャ風の装飾def/画素の倍率にする.rs"]
 mod 画素の倍率にする;
 #[path = "ミュシャ風の装飾def/部品の装飾の描き手def.rs"]

@@ -21,6 +21,7 @@ use std::time::Instant;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 保存の形のバージョンの確認Error, 書き戻した結果, 自動で書き戻すファイル, 読めなかった理由Kind, 読めなかった理由の判定};
 use blitz_editor_view::{お知らせ, エディターのパネルの並べ方, シーンビューの番号, 画面の見た目の設定};
+use blitz_form_version_json::JSONのparseError;
 use thiserror::Error;
 use winit::window::Window;
 
@@ -51,7 +52,7 @@ pub(crate) enum 設定のreadError {
     #[error("保存した設定のファイルを読めなかった: {0}")]
     ファイルを読めなかった(std::io::Error),
     #[error("保存した設定の内容を読めなかった: {0}")]
-    内容を読めなかった(#[from] serde_json::Error),
+    内容を読めなかった(#[from] JSONのparseError),
     #[error("保存した設定の保存の形のバージョンが合わない: {0}")]
     バージョン不一致(#[from] 保存の形のバージョンの確認Error),
 }

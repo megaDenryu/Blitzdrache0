@@ -10,7 +10,7 @@ use crate::エディターの連絡先def::エディターへの前に出す頼�
 use crate::起動の指定def::プロジェクトを指定する語;
 use blitz_design::{MResult, MValueObject, M不変Data};
 use blitz_editor_core::{エディターでの使用状況, プロジェクトフォルダー, 使用中のプロジェクトフォルダー, 絶対ディレクトリパス};
-use blitz_editor_view::ブリッツランチャーの画面def::ランチャーの表示文;
+use blitz_editor_view::ブリッツランチャーの画面def::ランチャーの知らせ;
 use std::ffi::OsStr;
 use std::sync::Arc;
 
@@ -55,8 +55,8 @@ fn 前に出す頼みを送って結果をイベントループへ届ける(フ�
 }
 
 /// 別のスレッドで出した前に出す頼みの結果から、知らせの行に出す文を作る。前に出せたときは無しを返す。前に出せなかった理由は、利用者へは出さず、ログへ出す。理由が連絡先の読み取りの失敗でも頼みの送信の失敗でも、利用者へは同じ文を出す。
-pub(super) fn 前に出せなかった知らせを作る(結果: Result<(), エディターへの前に出す頼みの送信Error>) -> Option<ランチャーの表示文> {
+pub(super) fn 前に出せなかった知らせを作る(結果: Result<(), エディターへの前に出す頼みの送信Error>) -> Option<ランチャーの知らせ> {
     let 理由 = 結果.err()?;
     log::warn!("[blitz_launcher] 開いているエディターを前に出せなかった: {理由}");
-    Some(ランチャーの表示文::from文字列(エディターの起動Error::別のエディターを前に出せなかったときの文.to_owned()))
+    Some(ランチャーの知らせ::from操作の失敗(エディターの起動Error::別のエディターを前に出せなかったときの文.to_owned()))
 }

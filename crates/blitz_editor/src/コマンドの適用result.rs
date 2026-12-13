@@ -24,18 +24,17 @@ impl M不変Data for コマンドの適用Result {}
 impl MResult for コマンドの適用Result {}
 
 impl コマンドの適用Result {
-    /// 前の操作の失敗のお知らせを消す命令を先頭に足した、お知らせ欄への命令のList。適用したなら、ファイルを変えた操作が通ったので、先頭に足す。適用できなかったなら、そのまま返す(出している失敗のお知らせは、次のお知らせに置き換わる)。
-    pub(crate) fn into前の失敗のお知らせを消す知らせlist(self) -> Vec<お知らせ欄への命令> {
+    /// 適用の結果が持つ、お知らせ欄への命令のList。前の失敗と案内を消すのは、利用者の次の操作を受けたお知らせ欄の持ち主である。
+    pub(crate) fn into知らせlist(self) -> Vec<お知らせ欄への命令> {
         match self {
-            Self::適用した { 知らせlist } => std::iter::once(お知らせ欄への命令::失敗のお知らせを消す).chain(知らせlist).collect(),
-            Self::適用できなかった { 知らせlist } => 知らせlist,
+            Self::適用した { 知らせlist } | Self::適用できなかった { 知らせlist } => 知らせlist,
         }
     }
 
-    /// 前の失敗のお知らせを消した上で、通ったときだけ末尾に完了のお知らせを足した、お知らせ欄への命令のList。適用できなかったなら、完了も消す命令も足さず、そのまま返す。
+    /// 通ったときだけ末尾に完了のお知らせを足した、お知らせ欄への命令のList。適用できなかったなら、完了も消す命令も足さず、そのまま返す。
     pub(crate) fn into通ったら完了を知らせる知らせlist(self, 完了のお知らせの文: String) -> Vec<お知らせ欄への命令> {
         let 通ったか = matches!(self, Self::適用した { .. });
-        let 知らせlist = self.into前の失敗のお知らせを消す知らせlist();
+        let 知らせlist = self.into知らせlist();
         if 通ったか {
             知らせlist.into_iter().chain(std::iter::once(お知らせ欄への命令::完了を知らせる(完了のお知らせの文))).collect()
         } else {

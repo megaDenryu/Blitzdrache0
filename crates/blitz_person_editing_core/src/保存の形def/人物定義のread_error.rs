@@ -4,6 +4,7 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
+use blitz_form_version_json::JSONのparseError;
 
 use super::定義した区切り;
 
@@ -55,6 +56,12 @@ impl MValueObject for 人物定義のreadError {}
 
 impl From<serde_json::Error> for 人物定義のreadError {
     fn from(理由: serde_json::Error) -> Self {
+        Self::JSONとして読めない { 説明: 理由.to_string() }
+    }
+}
+
+impl From<JSONのparseError> for 人物定義のreadError {
+    fn from(理由: JSONのparseError) -> Self {
         Self::JSONとして読めない { 説明: 理由.to_string() }
     }
 }
