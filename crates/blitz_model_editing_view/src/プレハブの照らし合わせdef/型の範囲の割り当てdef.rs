@@ -35,7 +35,7 @@ impl 型の範囲の割り当て {
         while let Some((識別子, 親の持ち主)) = スタック.pop() {
             let 対象 = 木.findゲームオブジェクト(識別子);
             let transform付き = 対象.and_then(ゲームオブジェクト::find_transform付き);
-            let 自分の型 = 対象.and_then(|物| 型を受け継いだインスタンスmap.find持つ型(識別子, 物));
+            let 自分の型 = 対象.and_then(|物| 型を受け継いだインスタンスmap.findゲームの物の型(識別子, 物));
             let 持ち主 = if 自分の型.is_some() { Some(識別子) } else { 親の持ち主 };
             if let Some(持ち主) = 持ち主 {
                 持ち主map.insert(識別子, 持ち主);

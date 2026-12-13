@@ -56,7 +56,7 @@ fn calc先行順の型ごとの候補map<'型>(
         };
         根からの名前list.truncate(深さ);
         根からの名前list.push(ゲームオブジェクト.名前().文字列());
-        if let Some(型) = 型を受け継いだインスタンスmap.find持つ型(識別子, ゲームオブジェクト).and_then(|持つ型| 求められる型set.get(持つ型)) {
+        if let Some(型) = 型を受け継いだインスタンスmap.findゲームの物の型(識別子, ゲームオブジェクト).and_then(|持つ型| 求められる型set.get(持つ型)) {
             先行順の型ごとの候補map.entry(*型).or_default().push(参照の候補::from先と名前の経路(識別子, &根からの名前list));
         }
         探索待ちlist.extend(木.find子list(識別子).into_iter().flatten().rev().map(|子| (*子, 深さ + 1)));

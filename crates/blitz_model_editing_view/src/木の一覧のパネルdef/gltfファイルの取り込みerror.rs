@@ -7,7 +7,7 @@ use blitz_gltf_import::{シーンの取り込みError, 取り込みのコマン�
 #[derive(Debug, thiserror::Error)]
 pub enum 選んだglTFファイルの取り込みError {
     /// 渡された求めには、glTF の取り込み先が無い。
-    #[error("glTF を取り込む求めがありません。")]
+    #[error("glTF を取り込む要求がありません。")]
     取り込みの求めが無い,
     /// 指したプレハブを開いているファイルの管理で見つけられない。
     #[error("取り込み先のプレハブを開いていません。")]
