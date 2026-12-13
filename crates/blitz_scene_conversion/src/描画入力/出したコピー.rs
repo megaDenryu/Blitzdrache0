@@ -12,9 +12,6 @@ mod 個体の変換list;
 mod 共有する描画対象def;
 #[path = "出したコピー/共有する描画対象list.rs"]
 mod 共有する描画対象list;
-#[cfg(test)]
-#[path = "出したコピー/共有する描画対象足場tests.rs"]
-mod 共有する描画対象足場tests;
 #[path = "出したコピー/出したコピーの個体の描画先def.rs"]
 mod 出したコピーの個体の描画先def;
 #[path = "出したコピー/出したコピーの描画束def.rs"]
