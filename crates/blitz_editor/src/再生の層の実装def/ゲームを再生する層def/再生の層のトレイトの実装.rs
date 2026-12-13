@@ -7,7 +7,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
-use blitz_editor_core::{プロジェクトフォルダー, 再生中の世界の見せ方, 再生中の世界への書き込み};
+use blitz_editor_core::{再生中の世界の見せ方, 再生中の世界への書き込み, 開いているファイルの管理};
 use blitz_editor_view::{ゲームビューの欄へ重ねるもの, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
@@ -84,9 +84,9 @@ impl 再生の層 for ゲームを再生する層 {
     }
 
     fn try_編集中の世界を書き出す(
-        &mut self, ファイル: Option<&世界のファイル>, プロジェクトフォルダー: &プロジェクトフォルダー, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant
+        &mut self, ファイル: Option<&世界のファイル>, 管理: &開いているファイルの管理, 借りるもの: &mut 再生の層が借りるもの<'_>, 今: Instant
     ) -> 編集中の世界の書き出しResult {
-        let (答え, 材料) = 書き出しの決定::from書き出しの結果(self.選び方.try_必要なら編集中の世界を書き出す(ファイル, プロジェクトフォルダー, 借りるもの, 今), 借りるもの, 今).into答えと材料();
+        let (答え, 材料) = 書き出しの決定::from書き出しの結果(self.選び方.try_必要なら編集中の世界を書き出す(ファイル, 管理, 借りるもの, 今), 借りるもの, 今).into答えと材料();
         self.始めるまでの状態.set再ベイクの材料(材料);
         答え
     }

@@ -55,6 +55,7 @@ pub(super) use 再ベイクの材料def::再ベイクの材料;
 
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_chunk_editing_export::書き出した世界;
+use blitz_prefab_editing_core::読んだプレハブ;
 use blitz_running_world::公開済みの世界の組の読み方;
 
 use super::ベイク結果のコピーdef::{コピーする場面, 生成台帳のバイト列};
@@ -103,7 +104,7 @@ impl 再生中の再ベイク {
             Err(失敗) => return Self::失敗を答えにする(&失敗),
         };
         log::info!("[blitz_editor] {}が変わったので、人物と声を再ベイクする", 変化.変わったフォルダー());
-        let 書き出した = match self.書き出し.try_ベイクする(&self.世界のファイル, 人物, 読んだ結果.声の目録()) {
+        let 書き出した = match self.書き出し.try_ベイクする(&self.世界のファイル, 人物, 読んだ結果.声の目録(), &読んだプレハブ::default()) {
             Ok(書き出した) => 書き出した,
             Err(失敗) => return Self::失敗を答えにする(&失敗),
         };
