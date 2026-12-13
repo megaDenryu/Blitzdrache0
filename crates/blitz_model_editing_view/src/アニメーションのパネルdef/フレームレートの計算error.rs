@@ -1,9 +1,9 @@
-//! フレームレートの計算Error: 打ったフレームレートの文字列を、格子のフレームレートにできない理由。
+//! フレームレートの計算Error: 入力されたフレームレートの文字列を、格子のフレームレートにできないエラー。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::格子のフレームレートの生成Error;
 
-/// フレームレートの計算Errorとは、打った文字列を、格子のフレームレート(0より大きい整数の、1秒あたりのフレーム数)にできない理由のことである。
+/// フレームレートの計算Errorとは、入力された文字列を、格子のフレームレート(0より大きい整数の、1秒あたりのフレーム数)にできないエラーのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub(super) enum フレームレートの計算Error {
     /// 正の整数として読めない。
