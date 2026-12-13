@@ -753,6 +753,7 @@ dependencies = [
  "blitz_display",
  "blitz_editor_core",
  "blitz_math",
+ "blitz_timeline",
  "egui",
  "log",
  "qrcode",
@@ -1010,6 +1011,7 @@ dependencies = [
  "blitz_prefab_editing_core",
  "blitz_render",
  "blitz_scene_conversion",
+ "blitz_timeline",
  "sengen_egui",
  "thiserror 2.0.19",
 ]

@@ -73,7 +73,7 @@
 //! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行と blitz_timeline_editing_view の行と blitz_model_editing_view の行と blitz_editor_ui_catalog の行にだけ書く。
 //! blitz_editor_ui_catalog は UI のカタログの実行ファイル(実行ファイルだけのクレート。クレート名は仮の名前であり裁定待ちの語)であり、共有の層ではない。エディターとは別の開発の道具で、エディター基盤の画面(blitz_editor_view)の描き手を借りて、SengenEgui の部品の種類と状態をエディターのデザインで並べる。blitz_editor・エンジン・ゲームのクレートを知らない。blitz_art_nouveau_ornament は、マスの注記に出す計測値の計算と下限の関数を呼ぶためだけに使う。計測の関数を製品のクレートの公開の面に載せないため、blitz_editor_view を通さず直接に依存する。blitz_file は書き出しの出力先のパスを宣言するためだけに使う。blitz_render は描画の失敗の型と、書き出しで読み戻した提示画像の型を名指すためだけに、egui は画面の描画の署名が受ける型と、書き出しで egui が使った領域を読むためだけに使う(参照: `_doc/設計/UIのカタログの実装の設計.md` の2節)。
 //! blitz_editor は Web ゲートウェイ(blitz_editor_gateway)と Web の契約(blitz_editor_web_core)を配線する層でもあり、イベントループの出来事で要求を受けて返すために tokio(機能 sync だけ)を使う。実行時は動かさず、実行時を持つのはゲートウェイである。
-//! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、座標軸と幾何の型の blitz_math と、ミュシャ風の装飾の2つのクレート(blitz_art_nouveau_ornament と blitz_art_nouveau_ornament_egui)と、OS 標準の画面の rfd と、QR コードの升目を作る qrcode だけを知る。rfd と qrcode はこの行にだけ書く(判断19・判断5)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
+//! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、座標軸と幾何の型の blitz_math と、時間軸の部品が受け渡す時刻と時間差の型の blitz_timeline と、ミュシャ風の装飾の2つのクレート(blitz_art_nouveau_ornament と blitz_art_nouveau_ornament_egui)と、OS 標準の画面の rfd と、QR コードの升目を作る qrcode だけを知る。rfd と qrcode はこの行にだけ書く(判断19・判断5)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
 //! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形のベイクと描画の形式への変換を通してレンダラーへ渡す。
 //! 道具の画面だけが描画のクレートを知ってよく、道具のコアの行には書かない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」「判断18」)。
 //! blitz_editor と blitz_engine_shared のビルドスクリプトがアプリのアイコンを埋め込むために使う winresource は組み立て用の依存(`[build-dependencies]`)であり、成果物へ入らないためこの表は数えない(`cargo設定ファイルの解析`)。採否はREADMEの採用審査とワークスペースの依存の機能台帳が持つ。
@@ -258,10 +258,11 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "blitz_prefab_editing_core",
             "blitz_render",
             "blitz_scene_conversion",
+            "blitz_timeline",
             "sengen_egui",
             "thiserror",
         ],
-    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、プレハブの「映している形」を読み、プレハブのコマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る。glTF の取り込みのクレートを、木の一覧のパネルが取り込むときに呼ぶ(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`・`_doc/設計/glTFの画面からの取り込みの実装の設計.md`)
+    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、プレハブの「映している形」を読み、プレハブのコマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る。アニメーションのパネルが、アニメーションクリップの中の時刻と層4の時間軸の部品の時刻を直すために、時刻と時間差の型(blitz_timeline)も知る。glTF の取り込みのクレートを、木の一覧のパネルが取り込むときに呼ぶ(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`・`_doc/設計/glTFの画面からの取り込みの実装の設計.md`)
     ("blitz_shader_spirv", &[]),                                                                                            // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                     // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
@@ -434,6 +435,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "blitz_display",
             "blitz_editor_core", // ファイルの開閉が層3の開いている編集ファイルを持つ
             "blitz_math",        // 座標軸と幾何の型のため(任務B のギズモの共有)
+            "blitz_timeline",    // 時間軸の部品が、時刻と時間差の型だけを受け渡す(タイムラインの形・クリップの種類は知らない)
             "egui",
             "log",    // ログの書き手を知らずに失敗を出す
             "qrcode", // Web の画面のパネルの QR コードの升目を作る。依存してよいのはこの行だけである(判断5)
