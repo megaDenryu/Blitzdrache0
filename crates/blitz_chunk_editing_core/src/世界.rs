@@ -23,6 +23,8 @@ mod 世界のファイルのコマンドの操作の名前;
 mod 世界のファイルのコマンドの確認error;
 #[path = "世界/世界のファイルの取り消しの材料def.rs"]
 mod 世界のファイルの取り消しの材料def;
+#[path = "世界/世界のファイルの種類def.rs"]
+mod 世界のファイルの種類def;
 #[path = "世界/世界の区画割りdef.rs"]
 mod 世界の区画割りdef;
 #[path = "世界/世界の区画割りの生成error.rs"]
@@ -55,6 +57,7 @@ pub use 世界のファイルdef::世界のファイル;
 pub(crate) use 世界のファイルdef::世界の資源の組;
 pub use 世界のファイルのコマンドの確認error::世界のファイルのコマンドの確認Error;
 pub use 世界のファイルの取り消しの材料def::世界のファイルの取り消しの材料;
+pub use 世界のファイルの種類def::世界のファイルの種類;
 pub use 世界の区画割りdef::世界の区画割り;
 pub use 世界の区画割りの生成error::世界の区画割りの生成Error;
 pub use 世界の地表def::世界の地表;
