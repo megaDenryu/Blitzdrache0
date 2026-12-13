@@ -532,7 +532,7 @@ impl<値: 入口ごとの描き終えた値> エディター<値> {
     ) -> Result<(), エディターの描画Error> {
         self.try_後始末を行う(部品が求める後始末List::fromファイルを映すパネルの変更の適用結果(適用結果), 今)?;
         let 借りるもの = &mut 世界のファイルの編集が出来事を受けるときに借りるもの::new(self.パネル.入力を受けるパネルの組mut(&mut self.画面), 開いているファイルの管理, 今);
-        let 結果list = self.編集.on画像を塗る操作list(適用結果.画像を塗る操作list(), self.再生.編集の受け付け(), 借りるもの);
+        let 結果list = self.編集.on画像を塗る操作list(適用結果.画像を塗る操作list().copied(), self.再生.編集の受け付け(), 借りるもの);
         self.try_後始末を行う(結果list.into_iter().flat_map(部品が求める後始末List::from道具の操作の結果).collect(), 今)
     }
 
