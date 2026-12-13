@@ -13,6 +13,8 @@
 mod 展開した形の表示def;
 #[path = "薄く描く形の表示def/描けなかった形def.rs"]
 mod 描けなかった形def;
+#[path = "薄く描く形の表示def/描いた結果def.rs"]
+mod 描いた結果def;
 #[path = "薄く描く形の表示def/薄く描く形の描画状態def.rs"]
 mod 薄く描く形の描画状態def;
 #[path = "薄く描く形の表示def/選んでいない形の描き方def.rs"]
