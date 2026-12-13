@@ -19,7 +19,6 @@ impl MValueObject for 正の刻みの本数 {}
 
 impl 正の刻みの本数 {
     /// テストが周期の間隔を`const`で組むために作る。
-    #[cfg(test)]
     pub(crate) const fn new(本数: NonZeroU64) -> Self {
         Self(本数)
     }
