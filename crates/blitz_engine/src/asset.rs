@@ -108,8 +108,8 @@ mod 材質集合def;
 mod 材質集合の生成error;
 #[path = "asset/秒で書いたキーの列からの生成error.rs"]
 mod 秒で書いたキーの列からの生成error;
-#[path = "asset/秒で書いたキーの列の写し.rs"]
-mod 秒で書いたキーの列の写し;
+#[path = "asset/秒で書いたキーの列の変換.rs"]
+mod 秒で書いたキーの列の変換;
 #[path = "asset/秒で書いたチャンネルdef.rs"]
 mod 秒で書いたチャンネルdef;
 #[path = "asset/頂点の接線def.rs"]
