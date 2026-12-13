@@ -28,7 +28,7 @@ impl プレハブ {
         if !宣言.対象と許す範囲が合うか() {
             return Err(理由::許す範囲の種類が合わない);
         }
-        if 表.values().any(|前| 前.対象() == 宣言.対象()) {
+        if 表.values().any(|既存の宣言| 既存の宣言.対象() == 宣言.対象()) {
             return Err(理由::同じ対象の宣言がある);
         }
         check範囲(宣言)
@@ -37,11 +37,11 @@ impl プレハブ {
     pub(super) fn check公開パラメータの名前と範囲(
         &self, 識別子: 公開パラメータの識別子, 名前: &公開パラメータの名前, 範囲: &公開パラメータの許す範囲
     ) -> Result<プレハブの書き換え, 理由> {
-        let 元 = self.公開パラメータの宣言の表().get(&識別子).ok_or(理由::公開パラメータの宣言が無い)?;
-        if std::mem::discriminant(元.許す範囲()) != std::mem::discriminant(範囲) {
+        let 元の宣言 = self.公開パラメータの宣言の表().get(&識別子).ok_or(理由::公開パラメータの宣言が無い)?;
+        if std::mem::discriminant(元の宣言.許す範囲()) != std::mem::discriminant(範囲) {
             return Err(理由::許す範囲の種類が合わない);
         }
-        check範囲(&元.with名前と許す範囲(名前.clone(), 範囲.clone()))
+        check範囲(&元の宣言.with名前と許す範囲(名前.clone(), 範囲.clone()))
     }
 
     pub(super) fn check公開パラメータの宣言を外す(&self, 識別子: 公開パラメータの識別子) -> Result<プレハブの書き換え, 理由> {
