@@ -23,8 +23,6 @@ mod タイムラインのパネルの名乗り;
 mod タイムラインのパネルの変更def;
 #[path = "タイムラインの描画材料def.rs"]
 mod タイムラインの描画材料def;
-#[path = "タイムラインの欄の出来事def.rs"]
-mod タイムラインの欄の出来事def;
 #[path = "トラックの当たりdef.rs"]
 mod トラックの当たりdef;
 #[path = "トラックの描画def.rs"]
@@ -35,12 +33,8 @@ mod ドラッグの対象def;
 mod ドラッグ中def;
 #[path = "ファイル固有の操作def.rs"]
 mod ファイル固有の操作def;
-#[path = "フリックと倍精度の変換.rs"]
-mod フリックと倍精度の変換;
 #[path = "上部ツールバーの操作def.rs"]
 mod 上部ツールバーの操作def;
-#[path = "図の欄の時間軸def.rs"]
-mod 図の欄の時間軸def;
 #[path = "図の行の出来事def.rs"]
 mod 図の行の出来事def;
 #[path = "図の見える範囲def.rs"]
@@ -55,8 +49,6 @@ mod 映しているタイムラインのコピーdef;
 mod 映しているファイルdef;
 #[path = "時刻の計算.rs"]
 mod 時刻の計算;
-#[path = "時間軸の視点def.rs"]
-mod 時間軸の視点def;
 #[path = "木の組み方.rs"]
 mod 木の組み方;
 #[path = "画面の寸法.rs"]
@@ -65,14 +57,10 @@ mod 画面の寸法;
 mod 画面の色;
 #[path = "番号を読んだ時点のファイル識別子と更新番号def.rs"]
 mod 番号を読んだ時点のファイル識別子と更新番号def;
-#[path = "目盛りの図形def.rs"]
-mod 目盛りの図形def;
 #[path = "縦のずれdef.rs"]
 mod 縦のずれdef;
 #[path = "見出しの操作def.rs"]
 mod 見出しの操作def;
-#[path = "論理画素から図の点.rs"]
-mod 論理画素から図の点;
 #[path = "追加と配置の操作def.rs"]
 mod 追加と配置の操作def;
 #[path = "選択対象def.rs"]
