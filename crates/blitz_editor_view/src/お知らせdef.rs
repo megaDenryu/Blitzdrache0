@@ -83,7 +83,7 @@ impl お知らせ {
             種類: self.種類,
             文: format!("{} / {}", self.文, 足す文),
             出した時刻: self.出した時刻,
-            入口: self.入口.clone(),
+            入口: self.入口,
         }
     }
 

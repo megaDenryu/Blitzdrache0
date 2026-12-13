@@ -12,7 +12,7 @@
 use egui::Key;
 
 use crate::画面から求めた操作def::キーで求めてよい範囲Kind;
-use crate::{エディターの操作の宣言List, ショートカットキー, 再生の有無, 利用者の操作の入口, 文字の入力の状態, 画面から求めた操作, 編集の受け付け};
+use crate::{エディターの操作の宣言List, 再生の有無, 利用者の操作の入口, 文字の入力の状態, 画面から求めた操作, 編集の受け付け};
 #[path = "押された順の画面から求めた操作list/照合result.rs"]
 mod 照合result;
 use 照合result::照合Result;

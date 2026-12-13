@@ -7,7 +7,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::{お知らせ, エディターの画面};
+use blitz_editor_view::{お知らせ, お知らせ欄の持ち主, エディターの画面};
 use blitz_editor_web_core::自動保存ErrorList;
 
 use crate::再描画の予定def::再描画の予定;
@@ -27,6 +27,11 @@ impl M不変Data for お知らせ欄への命令 {}
 impl MValueObject for お知らせ欄への命令 {}
 
 impl お知らせ欄への命令 {
+    /// 前提が足りないので始められなかったことと、足りない前提を「始められなかったこと: 理由」の1つの文にして、案内として知らせる命令。
+    pub(crate) fn from前提が足りない案内(始められなかったこと: &str, 理由: impl Display) -> Self {
+        Self::案内を知らせる(お知らせ欄の持ち主::できなかったことと理由の文を作る(始められなかったこと, 理由))
+    }
+
     /// 自動保存のファイルを書けなかったか消せなかったことを、1件ずつ起きた順に知らせる命令の列。失敗が無ければ空を返す。編集は止めない。
     pub(crate) fn from自動保存の失敗(失敗: 自動保存ErrorList) -> Vec<Self> {
         失敗.iter失敗().map(|失敗| Self::失敗を知らせる(失敗を知らせる文::from自動保存の失敗(失敗))).collect()
