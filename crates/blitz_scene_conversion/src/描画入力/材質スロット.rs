@@ -15,18 +15,18 @@ use super::描画入力の変換Error;
 /// 組ごとに材質を `convert::try_toマテリアル素材` で変換し、スロット番号と組にして並べる。
 /// 前提: 組は1つ以上ある(材質集合は1件以上の材質を持ち、描く物はメッシュのプリミティブと同じ数の1つ以上の材質を持つ)。
 pub(super) fn try_to材質スロット素材一覧<'材質>(
-    番号と材質list: impl IntoIterator<Item = (u32, &'材質 マテリアルデータ)>, 地表の層のタイル: &地表の層ごとのタイル素材
+    番号と材質: impl IntoIterator<Item = (u32, &'材質 マテリアルデータ)>, 地表の層のタイル: &地表の層ごとのタイル素材
 ) -> Result<材質スロット素材一覧, 描画入力の変換Error> {
-    try_変換した材質をスロットに組む(番号と材質list.into_iter().map(|(番号, 材質)| (番号, convert::try_toマテリアル素材(材質, 地表の層のタイル))))
+    try_変換済み材質を材質スロット素材一覧へまとめる(番号と材質.into_iter().map(|(番号, 材質)| (番号, convert::try_toマテリアル素材(材質, 地表の層のタイル))))
 }
 
 /// 各スロットの材質の変換結果から一覧を組み、最初の失敗を返す。組は1つ以上必要である。
-pub(super) fn try_変換した材質をスロットに組む(
-    番号と材質list: impl IntoIterator<Item = (u32, Result<マテリアル素材, 描画入力の変換Error>)>,
+pub(super) fn try_変換済み材質を材質スロット素材一覧へまとめる(
+    番号と材質: impl IntoIterator<Item = (u32, Result<マテリアル素材, 描画入力の変換Error>)>,
 ) -> Result<材質スロット素材一覧, 描画入力の変換Error> {
-    let 組list = 番号と材質list.into_iter();
-    let mut 素材list = Vec::with_capacity(組list.size_hint().0);
-    for (スロット番号, 材質) in 組list {
+    let 組の反復 = 番号と材質.into_iter();
+    let mut 素材list = Vec::with_capacity(組の反復.size_hint().0);
+    for (スロット番号, 材質) in 組の反復 {
         素材list.push(材質スロット素材::new(スロット番号, 材質?));
     }
     let mut 反復 = 素材list.into_iter();

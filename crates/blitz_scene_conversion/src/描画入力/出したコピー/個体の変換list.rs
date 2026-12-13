@@ -21,7 +21,7 @@ impl 個体の変換List {
     }
 
     // 相手の個体を、相手の順のまま自分の末尾へ足す。
-    pub(super) fn push個体の変換list(&mut self, 相手: Self) {
+    pub(super) fn 末尾へ足す(&mut self, 相手: Self) {
         self.残り.reserve(相手.個体数());
         self.残り.push(相手.先頭);
         self.残り.extend(相手.残り);
