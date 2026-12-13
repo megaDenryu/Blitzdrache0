@@ -29,14 +29,14 @@ impl ファイルのタブの領域 {
         self.届いた求めlist.push(求め);
     }
 
-    /// 受けた求めを押された順に渡し、持たない状態に戻す。
+    /// 受けた求めを押された順に取り出し、中身を空にする。
     pub(crate) fn take求めlist(&mut self) -> Vec<ファイルのタブから届いた求め> {
         std::mem::take(&mut self.届いた求めlist)
     }
 
     /// egui を実行する前の入力から、Ctrl+Tab と Ctrl+Shift+Tab のキーを外し、タブを替える求めとして受ける。外さないと、egui が部品の焦点の移動として処理し、Tab の受け手(物のモードと形の編集のモードの切り替え)にも届く。
-    pub(crate) fn ctrlを押したtabキーを入力から外して受ける(&mut self, 入力: &mut egui::RawInput) {
-        let mut 外した求めlist = Vec::new();
+    pub(crate) fn ctrlを伴うtabキーを入力から外して受ける(&mut self, 入力: &mut egui::RawInput) {
+        let mut 取り出した求めlist = Vec::new();
         入力.events.retain(|出来事| {
             let egui::Event::Key {
                 key: egui::Key::Tab, pressed: true, modifiers, ..
@@ -47,14 +47,14 @@ impl ファイルのタブの領域 {
             if !modifiers.ctrl || modifiers.alt {
                 return true;
             }
-            外した求めlist.push(if modifiers.shift {
+            取り出した求めlist.push(if modifiers.shift {
                 ファイルのタブから届いた求め::前のタブへ替える
             } else {
                 ファイルのタブから届いた求め::次のタブへ替える
             });
             false
         });
-        self.届いた求めlist.extend(外した求めlist);
+        self.届いた求めlist.extend(取り出した求めlist);
     }
 
     /// ツールバーのすぐ下に置くファイルのタブの領域のパネル。タブが無ければ置かない。「×」を押せるかは、再生中でないかを呼び出し側が渡す。

@@ -64,7 +64,7 @@ impl Web画面 {
     }
 
     /// 部品が通知した変更を適用する。下書きを持たない起動では、設定の変更は何もしない。
-    pub(crate) fn 変更を当てる(&mut self, 変更: Web画面の変更) {
+    pub(crate) fn apply変更(&mut self, 変更: Web画面の変更) {
         match 変更 {
             Web画面の変更::待ち受け範囲を選んだ(範囲) => {
                 if let Some(下書き) = &mut self.下書き {
