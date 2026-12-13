@@ -34,8 +34,8 @@ mod チャンネルmap;
 mod チャンネルの指す先def;
 #[path = "アニメーションクリップの形/チャンネルの生成error.rs"]
 mod チャンネルの生成error;
-#[path = "アニメーションクリップの形/指すキーフレームdef.rs"]
-mod 指すキーフレームdef;
+#[path = "アニメーションクリップの形/キーフレームの指定def.rs"]
+mod キーフレームの指定def;
 #[path = "アニメーションクリップの形/格子のフレームレートdef.rs"]
 mod 格子のフレームレートdef;
 #[path = "アニメーションクリップの形/格子のフレームレートの生成error.rs"]
@@ -57,6 +57,6 @@ pub use チャンネルdef::チャンネル;
 pub(crate) use チャンネルmap::チャンネルMap;
 pub use チャンネルの指す先def::チャンネルの指す先;
 pub use チャンネルの生成error::チャンネルの生成Error;
-pub use 指すキーフレームdef::指すキーフレーム;
+pub use キーフレームの指定def::キーフレームの指定;
 pub use 格子のフレームレートdef::格子のフレームレート;
 pub use 格子のフレームレートの生成error::格子のフレームレートの生成Error;
