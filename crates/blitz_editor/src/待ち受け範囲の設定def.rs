@@ -12,6 +12,7 @@ mod 画面の設定との変換def;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{保存の形のバージョンの確認Error, 書き戻した結果, 絶対ファイルパス, 自動で書き戻すファイル, 読めなかった理由Kind, 読めなかった理由の判定};
 use blitz_editor_gateway::{ポートの方式, 待ち受けの設定, 待ち受け範囲};
+use blitz_form_version_json::JSONのparseError;
 use thiserror::Error;
 
 use 待ち受け範囲の設定の保存の形def::待ち受け範囲の設定の保存の形;
@@ -32,7 +33,7 @@ pub(crate) enum 待ち受け範囲の設定のreadError {
     #[error("設定のファイルを読めなかった: {0}")]
     ファイルを読めなかった(std::io::Error),
     #[error("設定の内容を読めなかった: {0}")]
-    内容を読めなかった(#[from] serde_json::Error),
+    内容を読めなかった(#[from] JSONのparseError),
     #[error("設定のファイルの保存の形のバージョンが合わない: {0}")]
     バージョン不一致(#[from] 保存の形のバージョンの確認Error),
 }

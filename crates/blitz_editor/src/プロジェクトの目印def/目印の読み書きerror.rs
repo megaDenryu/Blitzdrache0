@@ -2,6 +2,7 @@
 
 use super::プロジェクトの名前の生成Error;
 use blitz_editor_core::{プロジェクトの識別子の生成Error, 保存の形のバージョンの確認Error};
+use blitz_form_version_json::JSONのparseError;
 
 /// 目印のreadErrorとは、プロジェクトの目印を読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
@@ -11,7 +12,7 @@ pub(crate) enum 目印のreadError {
     #[error("プロジェクト.blitzproject を読めない: {0}")]
     ファイルを読めない(std::io::Error),
     #[error("プロジェクト.blitzproject の内容が壊れている: {0}")]
-    内容が壊れている(#[from] serde_json::Error),
+    内容が壊れている(#[from] JSONのparseError),
     #[error("プロジェクト.blitzproject の名前が使えない: {0}")]
     名前が使えない(#[from] プロジェクトの名前の生成Error),
     #[error("プロジェクト.blitzproject の識別子が使えない: {0}")]

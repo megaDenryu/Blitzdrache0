@@ -2,7 +2,7 @@
 
 use blitz_editor_view::ファイルを映すパネルの操作;
 use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの識別子};
-use sengen_egui::{ノード, 子, 文字表示, 縦積み};
+use sengen_egui::{スタイル, ノード, 子, 文字表示, 縦積み};
 
 use super::super::ゲームの値::見出しの文字;
 use super::インスタンスの公開パラメータdef::インスタンスの公開パラメータ;
@@ -28,17 +28,17 @@ impl 公開パラメータの区画 {
         Some(Self::インスタンス(Box::new(インスタンスの公開パラメータ::fromインスタンス(材料の元, 識別子, インスタンス))))
     }
 
-    pub(in super::super) fn 木を組む(self) -> Vec<ノード<ファイルを映すパネルの操作>> {
+    pub(in super::super) fn 木を組む(self, 失敗の文字: スタイル) -> Vec<ノード<ファイルを映すパネルの操作>> {
         let 見出し = || ノード::from(文字表示("公開パラメータ").装飾(見出しの文字));
         match self {
             Self::一覧(宣言欄list) => {
                 let 一覧が空 = 宣言欄list.is_empty();
                 std::iter::once(見出し())
                     .chain(一覧が空.then(|| 文字表示("公開パラメータはありません。").into()))
-                    .chain(宣言欄list.into_iter().map(|(対象, 欄)| 縦積み(子![文字表示(対象), 欄.木を組む()]).into()))
+                    .chain(宣言欄list.into_iter().map(|(対象, 欄)| 縦積み(子![文字表示(対象), 欄.木を組む(失敗の文字)]).into()))
                     .collect()
             }
-            Self::インスタンス(区画) => 区画.木を組む(),
+            Self::インスタンス(区画) => 区画.木を組む(失敗の文字),
         }
     }
 }
