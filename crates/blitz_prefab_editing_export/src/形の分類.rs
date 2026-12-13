@@ -6,11 +6,11 @@ use std::collections::btree_map::Entry;
 use blitz_model_editing_core::スキンウェイトつきのメッシュ;
 use blitz_prefab_editing_core::{アセットの識別子, プレハブ};
 
-use crate::出現の配置::先行順の配置;
 use crate::形の描き方def::形の描き方;
 use crate::形の鍵;
+use crate::根の描き方def::根の描き方;
+use crate::根の配置def::根の配置;
 use crate::置き方の計画def::置き方の計画Error;
-use crate::計画の根def::計画の根の添字;
 use crate::{まとめ方の閾値, 出力頂点数, 同じ形の配置数};
 
 // 面の角の集計は形の大きさに比例するため、同じ形を複数の根で使っても1回で済ませる。
@@ -61,29 +61,31 @@ impl<'表, 'プレハブ> 形の分類<'表, 'プレハブ> {
     }
 
     // 1つの根の配置を、まとめる(先行順)→ インスタンス(形の鍵の順)→ スキン(先行順)の順の描き方に分ける。インスタンスにするかは、同じ根で同じ形の鍵を指す配置の数と出力頂点数で決める。
-    pub(crate) fn try_形を分類する(&mut self, 根: 計画の根の添字, 配置の列: 先行順の配置) -> Result<Vec<形の描き方>, 置き方の計画Error> {
+    pub(crate) fn try_根の配置を分類する(&mut self, 配置: 根の配置) -> Result<根の描き方, 置き方の計画Error> {
         let mut 配置数map = BTreeMap::new();
-        for (形, _) in &配置の列 {
-            if let 最終結果の特徴::固定(_) = self.try_calc特徴(*形)? {
-                *配置数map.entry(*形).or_insert(0) += 1;
+        for 置いた形 in 配置.形の配置list() {
+            if let 最終結果の特徴::固定(_) = self.try_calc特徴(置いた形.形())? {
+                *配置数map.entry(置いた形.形()).or_insert(0) += 1;
             }
         }
         let mut 出力 = Vec::new();
         let mut インスタンス: BTreeMap<_, Vec<_>> = BTreeMap::new();
         let mut スキン = Vec::new();
-        for (形, 置き方) in 配置の列 {
+        for 置いた形 in 配置.形の配置list() {
+            let 形 = 置いた形.形();
+            let 置き方 = 置いた形.置き方();
             match self.特徴map[&形] {
                 最終結果の特徴::面が無い => {}
-                最終結果の特徴::スキン(_) => スキン.push(形の描き方::スキン { 根, 形, 置き方 }),
+                最終結果の特徴::スキン(_) => スキン.push(形の描き方::スキン { 形, 置き方 }),
                 最終結果の特徴::固定(頂点数) if self.閾値.インスタンスにするか(同じ形の配置数::new(配置数map[&形]), 頂点数) => {
                     インスタンス.entry(形).or_default().push(置き方);
                 }
-                最終結果の特徴::固定(_) => 出力.push(形の描き方::まとめる { 根, 形, 置き方 }),
+                最終結果の特徴::固定(_) => 出力.push(形の描き方::まとめる { 形, 置き方 }),
             }
         }
-        出力.extend(インスタンス.into_iter().map(|(形, 置き方の列)| 形の描き方::インスタンス { 根, 形, 置き方の列 }));
+        出力.extend(インスタンス.into_iter().map(|(形, 置き方の列)| 形の描き方::インスタンス { 形, 置き方の列 }));
         出力.extend(スキン);
-        Ok(出力)
+        Ok(根の描き方::from根と描き方list(配置.into計画の根(), 出力))
     }
 
     // 形の鍵の最終結果の特徴。初めての形なら求めて控える。
