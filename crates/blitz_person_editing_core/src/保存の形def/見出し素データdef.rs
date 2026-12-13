@@ -39,11 +39,11 @@ impl 見出し素データ {
     }
 
     pub(super) fn try_into見出し(self) -> Result<人物の見出し, 人物定義のreadError> {
-        let 識別子 = 人物の識別子::try_new(self.キャラのid).map_err(|理由| 人物定義のreadError::from欄の値の失敗(Self::区切り, "キャラのID", 理由))?;
-        let 名前 = 人物の名前::try_new(self.名前).map_err(|理由| 人物定義のreadError::from欄の値の失敗(Self::区切り, "名前", 理由))?;
+        let 識別子 = 人物の識別子::try_new(self.キャラのid).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(Self::区切り, "キャラのID", 理由))?;
+        let 名前 = 人物の名前::try_new(self.名前).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(Self::区切り, "名前", 理由))?;
         let 見出し = 人物の見出し::new(識別子, 名前);
         match self.作者 {
-            Some(作者) => Ok(見出し.with作者(空でない文字列::try_new(作者).map_err(|理由| 人物定義のreadError::from欄の値の失敗(Self::区切り, "作者", 理由))?)),
+            Some(作者) => Ok(見出し.with作者(空でない文字列::try_new(作者).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(Self::区切り, "作者", 理由))?)),
             None => Ok(見出し),
         }
     }

@@ -45,16 +45,16 @@ impl プロフィール素データ {
     pub(super) fn try_into人物のプロフィール(self) -> Result<人物のプロフィール, 人物定義のreadError> {
         let mut プロフィール = 人物のプロフィール::default();
         if let Some(設定) = self.設定 {
-            プロフィール = プロフィール.with設定(空でない文字列::try_new(設定).map_err(|理由| 人物定義のreadError::from欄の値の失敗(Self::区切り, "設定", 理由))?);
+            プロフィール = プロフィール.with設定(空でない文字列::try_new(設定).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(Self::区切り, "設定", 理由))?);
         }
         if let Some(口調) = self.口調 {
-            プロフィール = プロフィール.with口調(空でない文字列::try_new(口調).map_err(|理由| 人物定義のreadError::from欄の値の失敗(Self::区切り, "口調", 理由))?);
+            プロフィール = プロフィール.with口調(空でない文字列::try_new(口調).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(Self::区切り, "口調", 理由))?);
         }
         if let Some(動機) = self.動機 {
             プロフィール = プロフィール.with動機(動機.try_into動機()?);
         }
         if let Some(劇薬の種) = self.劇薬の種 {
-            プロフィール = プロフィール.with劇薬の種(改行を含まない文字列::try_new(劇薬の種).map_err(|理由| 人物定義のreadError::from欄の値の失敗(Self::区切り, "劇薬の種", 理由))?);
+            プロフィール = プロフィール.with劇薬の種(改行を含まない文字列::try_new(劇薬の種).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(Self::区切り, "劇薬の種", 理由))?);
         }
         Ok(プロフィール)
     }
