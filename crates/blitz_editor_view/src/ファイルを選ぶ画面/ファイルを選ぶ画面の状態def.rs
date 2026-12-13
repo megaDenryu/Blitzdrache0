@@ -41,7 +41,7 @@ impl ファイルを選ぶ画面の状態 {
     }
 
     /// 部品が通知した変更を適用する。
-    pub(crate) fn 変更を当てる(&mut self, 変更: ファイルを選ぶ画面の変更) {
+    pub(crate) fn apply変更(&mut self, 変更: ファイルを選ぶ画面の変更) {
         let Some(画面) = &mut self.画面 else {
             return;
         };

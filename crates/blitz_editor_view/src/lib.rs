@@ -20,8 +20,8 @@ pub mod ブリッツランチャーの画面def;
 #[path = "テストツール.rs"]
 mod テストツール;
 
-#[path = "gltfの参照を読むerror.rs"]
-mod gltfの参照を読むerror;
+#[path = "外部の参照の読み込みerror.rs"]
+mod 外部の参照の読み込みerror;
 #[path = "web画面def.rs"]
 mod web画面def;
 #[path = "お知らせdef.rs"]
@@ -294,7 +294,7 @@ mod 道具の操作の表示def;
 pub use 道具の操作の表示def::道具の操作の表示;
 
 pub use blitz_art_nouveau_ornament::飾りの形::輪郭の形::{主ボタンの形の寸法, 主ボタンの形の寸法の項目, 刻み付きの範囲};
-pub use gltfの参照を読むerror::外部の参照の読み込みError;
+pub use 外部の参照の読み込みerror::外部の参照の読み込みError;
 pub use web画面def::{Web画面, Web画面の変更, Web画面の表示, Web配信の待ち受け範囲, Web配信の操作, Web配信の状態, Web配信の設定, Web配信中の情報};
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせ欄def::{お知らせ欄, お知らせ欄の持ち主};
