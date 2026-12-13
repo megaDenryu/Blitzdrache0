@@ -53,6 +53,8 @@ mod 実行時のチャンク内座標の生成error;
 mod 書き出した世界def;
 #[path = "書き出しの所要時間観測結果def.rs"]
 mod 書き出しの所要時間観測結果def;
+#[path = "組んだプレハブdef.rs"]
+mod 組んだプレハブdef;
 #[path = "置けなかった人物def.rs"]
 mod 置けなかった人物def;
 #[path = "置けなかった人物list.rs"]
