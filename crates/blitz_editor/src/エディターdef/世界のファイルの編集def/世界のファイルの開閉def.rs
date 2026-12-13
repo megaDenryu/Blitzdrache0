@@ -16,7 +16,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_core::{チャンク編集の変更の範囲, 世界のファイル, 世界のファイルCommand, 世界のファイルのreadError, 世界のファイルの種類};
 use blitz_chunk_editing_view::チャンク編集のパネル;
-use blitz_editor_core::{ファイルの種類, 型を消したファイル, 外の書き換えの扱い, 明示の保存Error, 明示の保存の成功Kind, 開いているファイルの管理, 開いている編集ファイル, 開いている編集ファイルの識別子};
+use blitz_editor_core::{ファイルの種類, 外の書き換えの扱い, 明示の保存Error, 明示の保存の成功Kind, 開いているファイルの管理, 開いている編集ファイル, 開いている編集ファイルの識別子};
 use blitz_editor_view::{ウインドウの題名, エディターの画面, ファイルの操作Error, ファイルの操作Result, ファイルの選び方, 履歴の操作, 未保存のファイルの名前List, 未保存の確認の文言, 未保存の確認の答え};
 
 use super::super::取り消しとやり直しを行う流れ::履歴を戻した結果;
