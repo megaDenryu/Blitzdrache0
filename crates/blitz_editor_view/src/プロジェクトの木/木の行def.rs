@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::プロジェクトフォルダーの中のフォルダーの位置;
 
-use super::木のファイルdef::木のファイル;
+use super::木に出すファイルdef::木に出すファイル;
 
 /// 木の行とは、プロジェクトの木に今見えているフォルダーの行かファイルの行の1つのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -22,7 +22,7 @@ pub enum 木の行 {
     /// ファイルの行。
     ファイル {
         /// ファイル。
-        ファイル: 木のファイル,
+        ファイル: 木に出すファイル,
         /// 親の下での名前。
         名前: String,
         /// 根からの深さ。直下の項目は0。

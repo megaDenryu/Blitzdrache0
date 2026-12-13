@@ -30,8 +30,8 @@ impl ファイルを選ぶ画面の目的 {
         }
     }
 
-    /// 決めるボタンの名前。
-    pub(super) fn 決めるボタンの名前(&self) -> &'static str {
+    /// 決定ボタンの名前。
+    pub(super) fn 決定ボタンの名前(&self) -> &'static str {
         match self {
             Self::新しく作る(_) => "作る",
             Self::開く(_) => "開く",
@@ -53,7 +53,7 @@ impl ファイルを選ぶ画面の目的 {
     }
 }
 
-/// ファイルを選ぶ画面の決定Errorとは、利用者が決めるを押したのに、決めた内容から求めを作れなかった理由のことである。
+/// ファイルを選ぶ画面の決定Errorとは、利用者が決定ボタンを押したのに、決めた内容から求めを作れなかった理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub(super) enum ファイルを選ぶ画面の決定Error {
     /// 名前の欄が空である。

@@ -3,13 +3,13 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::プロジェクトフォルダーの中のフォルダーの位置;
 
-use crate::プロジェクトの木::木のファイル;
+use crate::プロジェクトの木::木に出すファイル;
 
 /// エクスプローラーの中身とは、エクスプローラーのパネルが木に出す、フォルダーとファイルと、読めずに飛ばした項目の数の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct エクスプローラーの中身 {
     フォルダーlist: Vec<プロジェクトフォルダーの中のフォルダーの位置>,
-    ファイルlist: Vec<木のファイル>,
+    ファイルlist: Vec<木に出すファイル>,
     読めずに飛ばした項目の数: usize,
 }
 
@@ -18,7 +18,7 @@ impl MValueObject for エクスプローラーの中身 {}
 
 impl エクスプローラーの中身 {
     /// フォルダーとファイルと、読めずに飛ばした項目の数から作る。
-    pub fn new(フォルダーlist: Vec<プロジェクトフォルダーの中のフォルダーの位置>, ファイルlist: Vec<木のファイル>, 読めずに飛ばした項目の数: usize) -> Self {
+    pub fn new(フォルダーlist: Vec<プロジェクトフォルダーの中のフォルダーの位置>, ファイルlist: Vec<木に出すファイル>, 読めずに飛ばした項目の数: usize) -> Self {
         Self {
             フォルダーlist,
             ファイルlist,
@@ -32,7 +32,7 @@ impl エクスプローラーの中身 {
     }
 
     /// ファイルのリスト。
-    pub fn ファイルlist(&self) -> &[木のファイル] {
+    pub fn ファイルlist(&self) -> &[木に出すファイル] {
         &self.ファイルlist
     }
 

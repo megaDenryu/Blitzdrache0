@@ -7,13 +7,13 @@ use std::collections::{BTreeMap, BTreeSet};
 use blitz_editor_core::プロジェクトフォルダーの中のフォルダーの位置;
 
 use super::名前の並び順def::名前を比べる;
-use super::木のファイルdef::木のファイル;
+use super::木に出すファイルdef::木に出すファイル;
 use super::木の行def::木の行;
 
 /// 木の組み方とは、フォルダーの列とファイルの列と、開いているフォルダーの表記の集まりと、絞り込みの文字から、見えている行を作る手続きの入力のことである。
 pub struct 木の組み方<'入力> {
     フォルダーlist: &'入力 [プロジェクトフォルダーの中のフォルダーの位置],
-    ファイルlist: &'入力 [木のファイル],
+    ファイルlist: &'入力 [木に出すファイル],
     開いているフォルダーset: &'入力 BTreeSet<String>,
     絞り込み: &'入力 str,
 }
@@ -28,7 +28,7 @@ enum 子 {
 impl<'入力> 木の組み方<'入力> {
     /// 入力から作る。
     pub fn new(
-        フォルダーlist: &'入力 [プロジェクトフォルダーの中のフォルダーの位置], ファイルlist: &'入力 [木のファイル], 開いているフォルダーset: &'入力 BTreeSet<String>, 絞り込み: &'入力 str
+        フォルダーlist: &'入力 [プロジェクトフォルダーの中のフォルダーの位置], ファイルlist: &'入力 [木に出すファイル], 開いているフォルダーset: &'入力 BTreeSet<String>, 絞り込み: &'入力 str
     ) -> Self {
         Self {
             フォルダーlist,
@@ -41,9 +41,9 @@ impl<'入力> 木の組み方<'入力> {
     /// 今見えている行を、上から順に作る。
     pub fn 見えている行list(&self) -> Vec<木の行> {
         let 絞り込んでいるか = !self.絞り込み.is_empty();
-        let 針 = self.絞り込み.to_lowercase();
+        let 絞り込みの小文字 = self.絞り込み.to_lowercase();
         let 見えるファイルset: BTreeSet<usize> = (0..self.ファイルlist.len())
-            .filter(|添字| !絞り込んでいるか || self.ファイルlist[*添字].位置().to斜線で区切った表記().to_lowercase().contains(&針))
+            .filter(|添字| !絞り込んでいるか || self.ファイルlist[*添字].位置().to斜線で区切った表記().to_lowercase().contains(&絞り込みの小文字))
             .collect();
         let 見えるフォルダーset = self.見えるフォルダーを選ぶ(絞り込んでいるか, &見えるファイルset);
         let 子map = self.子mapを作る(&見えるフォルダーset, &見えるファイルset);
@@ -78,9 +78,9 @@ impl<'入力> 木の組み方<'入力> {
 
     // フォルダーが先、同じ種類の中では名前の順。
     fn 子を比べる(&self, 左: 子, 右: 子) -> std::cmp::Ordering {
-        let 左のフォルダーか = matches!(左, 子::フォルダー(_));
-        let 右のフォルダーか = matches!(右, 子::フォルダー(_));
-        右のフォルダーか.cmp(&左のフォルダーか).then_with(|| 名前を比べる(&self.子の名前(左), &self.子の名前(右)))
+        let 左がフォルダーか = matches!(左, 子::フォルダー(_));
+        let 右がフォルダーか = matches!(右, 子::フォルダー(_));
+        右がフォルダーか.cmp(&左がフォルダーか).then_with(|| 名前を比べる(&self.子の名前(左), &self.子の名前(右)))
     }
 
     fn 子の名前(&self, 子: 子) -> String {
