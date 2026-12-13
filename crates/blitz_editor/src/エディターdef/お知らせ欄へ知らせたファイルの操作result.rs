@@ -5,6 +5,7 @@
 use std::time::Instant;
 
 use blitz_chunk_editing_core::世界のファイルのreadError;
+use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_view::{エディターの画面, ファイルの操作Result};
 
@@ -13,17 +14,19 @@ use blitz_editor_view::{エディターの画面, ファイルの操作Result};
 pub(in crate::エディターdef) struct お知らせ欄へ知らせたファイルの操作Result {
     結果: ファイルの操作Result<世界のファイルのreadError>,
     お知らせ欄が変わったか: bool,
+    作ったか開いたファイル: Option<開いている編集ファイルの識別子>, // 置き換えて作ったか開いたとき、足した新しいファイル。宛先にする
 }
 
 impl お知らせ欄へ知らせたファイルの操作Result {
     /// 操作の結果を画面のお知らせ欄へ出し、結果と、お知らせ欄が変わったかの組を作る。操作の途中でお知らせ欄へ出していたなら、先に知らせたかを真で渡す。
     pub(in crate::エディターdef) fn from結果をお知らせ欄へ出して(
-        結果: ファイルの操作Result<世界のファイルのreadError>, 先に知らせたか: bool, 画面: &mut エディターの画面<チャンク編集のパネル>, 今: Instant
+        結果: ファイルの操作Result<世界のファイルのreadError>, 先に知らせたか: bool, 作ったか開いたファイル: Option<開いている編集ファイルの識別子>, 画面: &mut エディターの画面<チャンク編集のパネル>, 今: Instant
     ) -> Self {
         let 結果を知らせたか = 画面.お知らせ欄の持ち主mut().applyファイルの操作result(&結果, 今);
         Self {
             結果,
             お知らせ欄が変わったか: 先に知らせたか || 結果を知らせたか,
+            作ったか開いたファイル,
         }
     }
 
@@ -35,6 +38,11 @@ impl お知らせ欄へ知らせたファイルの操作Result {
     /// ファイルの操作Resultを渡し切る。
     pub(in crate::エディターdef) fn into結果(self) -> ファイルの操作Result<世界のファイルのreadError> {
         self.結果
+    }
+
+    /// 置き換えて作ったか開いたファイル。置き換えなかったときは無い。
+    pub(in crate::エディターdef) fn 作ったか開いたファイル(&self) -> Option<開いている編集ファイルの識別子> {
+        self.作ったか開いたファイル
     }
 
     /// 操作と結果をお知らせ欄へ出したら、お知らせ欄が変わったか。
