@@ -9,13 +9,13 @@ use シェーダーのビルド::{
     シェーダーのコンパイル::シェーダーのコンパイル, シェーダーディレクトリ::シェーダーディレクトリ, シェーダービルドエラー::シェーダーのビルドError, スラングコンパイラの所在::スラングコンパイラの所在, ビルドの出力先::ビルドの出力先,
 };
 
-// mainがResultを返すとCargoには誤りのDebug形式だけが出て、slangcの標準エラー出力の複数行とVULKAN_SDKの案内が読めなくなる。
-// そのため誤りはDisplay形式で標準エラー出力へ書き、失敗の終了コードで終える。
+// mainがResultを返すとCargoにはエラーのDebug形式だけが出て、slangcの標準エラー出力の複数行とVULKAN_SDKの案内が読めなくなる。
+// そのためエラーはDisplay形式で標準エラー出力へ書き、失敗の終了コードで終える。
 fn main() -> ExitCode {
     match try_シェーダーをコンパイルする() {
         Ok(()) => ExitCode::SUCCESS,
-        Err(誤り) => {
-            eprintln!("{誤り}");
+        Err(エラー) => {
+            eprintln!("{エラー}");
             ExitCode::FAILURE
         }
     }
