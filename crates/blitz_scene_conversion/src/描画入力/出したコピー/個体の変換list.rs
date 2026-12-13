@@ -32,9 +32,9 @@ impl 個体の変換List {
         self.残り.iter().fold(calc個体1つの境界箱(&self.先頭, メッシュの8つの角), |箱, 変換| 箱.calc合わせた箱(&calc個体1つの境界箱(変換, メッシュの8つの角)))
     }
 
-    // レンダラーの個体変換列にする。
-    pub(super) fn to個体変換列(&self) -> 個体変換列 {
-        個体変換列::new(self.先頭, self.残り.clone())
+    // 列を所有ごと渡して、レンダラーの個体変換列にする。
+    pub(super) fn into個体変換列(self) -> 個体変換列 {
+        個体変換列::new(self.先頭, self.残り)
     }
 }
 
