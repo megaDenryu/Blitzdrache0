@@ -115,7 +115,7 @@ impl ベイク結果のコピー {
             .map_err(|原因| コピーError::目録を読めなかった(原因.into()))?;
         let 現行の安定id一覧 = Self::安定id一覧(&再ベイク先のカタログ);
         let 台帳 = self.再生が読む出力先.生成台帳();
-        台帳.try_無ければ良しとして消す().map_err(|原因| コピーError::ファイルを消せなかった { ファイル: 台帳.clone(), 原因 })?;
+        台帳.try_あれば消す().map_err(|原因| コピーError::ファイルを消せなかった { ファイル: 台帳.clone(), 原因 })?;
         let mut 件数 = 0;
         for 安定id in 現行の安定id一覧.difference(確認済みの生成物) {
             件数 += usize::from(コピーするファイルの組::try_from生成物(&self.再ベイク先, &self.再生が読む出力先, 安定id)?.try_違えば置き換える()?);
@@ -148,7 +148,7 @@ impl ベイク結果のコピー {
     fn try_再ベイク先に無くなった生成物を消す(&self, 古い安定id一覧: &BTreeSet<アセットID>, 現行の安定id一覧: &BTreeSet<アセットID>) -> Result<(), コピーError> {
         for 安定id in 古い安定id一覧.difference(現行の安定id一覧) {
             let ファイル = self.再生が読む出力先.生成物(安定id).map_err(|原因| コピーError::生成物のファイル名を作れなかった { 安定id: 安定id.clone(), 原因 })?;
-            ファイル.try_無ければ良しとして消す().map_err(|原因| コピーError::ファイルを消せなかった { ファイル, 原因 })?;
+            ファイル.try_あれば消す().map_err(|原因| コピーError::ファイルを消せなかった { ファイル, 原因 })?;
         }
         Ok(())
     }
