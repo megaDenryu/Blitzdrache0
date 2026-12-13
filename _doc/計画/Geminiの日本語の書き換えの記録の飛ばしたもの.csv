@@ -340,46 +340,6 @@ crates/blitz_editor_view/src/種類のメニュー.rs,2026-12-13,#601(#556 ほ�
 crates/blitz_editor_view/src/読み込んだgltfファイルdef.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
 crates/blitz_editor_web_core/src/ファイルの項目の種類def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
 crates/blitz_editor_web_core/src/書き換えのために借りた編集ファイルdef.rs,2026-12-13,#561 の任務の区切り。この PC のエージェントの一覧に キモい日本語チェック修正員 が無い
-crates/blitz_engine/src/animation.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/animation/blend.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/animation/evaluate.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/animation/チャンネルの評価.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/trsの成分kind.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/trsの成分ごとの組def.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/アニメーションクリップdef.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/アニメーションクリップの生成error.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/キーフレームのチャンネル.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/キーフレームのチャンネルの生成error.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/クリップの中の時刻def.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/クリップの時刻の範囲def.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/スケールのチャンネルの値.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/チャンネルの値def.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/メッシュの形の確認.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/共通の区間の式kind.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/回転のチャンネルの値.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/catalog.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/scene.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/scene/v1/read.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/v2/read.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/v3/read.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/v7.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/v8.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/シーン内容の読み書きerror.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/シーン内容の読み書きerror/アニメーションの読み書きerror.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/区間の式のタグ.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/複数材質の本体.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/複数材質の本体/read.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/複数材質の本体/write.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/animation.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/animation/channel.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/animation/旧版のアニメーションの書き込み.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
-crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/mesh.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/skin.rs,2026-12-12,任務C2 の区切り: VM のサブエージェントから Gemini の書き換えのスクリプトを走らせる Bash が権限で拒まれた
-crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/texture.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
-crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/メッシュプリミティブの書き込み.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/材質の種別.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/材質の要素.rs,2026-12-11,任務G の区切り: Gemini の利用枠の上限(12/13 の昼ごろ回復の見込み)。仕事の候補 844 と一緒に通す
 crates/blitz_engine/src/asset/実行時形式/scene/要素の書き込み/版ごとの要素の書き方def.rs,2026-12-12,#381 任務C1 の区切り。agy の利用上限(429 RESOURCE_EXHAUSTED)で Gemini が動かなかった
