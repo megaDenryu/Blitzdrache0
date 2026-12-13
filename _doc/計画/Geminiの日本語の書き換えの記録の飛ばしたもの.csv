@@ -162,37 +162,3 @@ crates/blitz_editor/src/開いているプレハブと骨格のファイルの�
 crates/blitz_editor/src/開いているプレハブと骨格のファイルのつながりdef/ファイルを閉じてよいかの確認error.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_editor/src/開いているプレハブと骨格のファイルのつながりdef/名前を付けて保存してよいかの確認error.rs,2026-12-10,#381 任務A の日本語の付け替え: 修正員の1回目は agy が PATH に無く失敗し、PATH を足した2回目は起動のコマンドを権限の仕組みに理由なしで拒まれたため、Gemini の書き換えを回せなかった(2026-12-10)
 crates/blitz_editor/src/開いているプレハブどうしのつながりdef.rs,2026-12-12,第6段階(プレハブのインスタンス)の区切り。Gemini の利用枠が尽きていて、戻るのは翌日の昼ごろの見込み
-crates/blitz_editor_view/src/作って開ける種類def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/作って開ける種類def/作って開ける種類の名前def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/作って開ける種類list.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/取り込むgltfファイルの読み込みresult.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
-crates/blitz_editor_view/src/宛先のファイルの情報def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/宛先のファイルの種類kind.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の入口def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の入口def/操作のボタンの木.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の入口def/操作のボタンの表示def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の入口def/操作の一覧の行.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の入口def/操作の一覧の表.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の入口def/操作の見せ方def/操作のボタン.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の表示に使う値def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の表示に使う値def/宛先のファイルを添えた名前.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の表示に使う値def/既定の値.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/操作の表示の文言def/操作の固定の文言.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/時間軸の部品.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/フリックと倍精度の変換.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/再生位置のつまみのドラッグdef.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/再生位置のつまみのドラッグの結果def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/図の欄の時間軸def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/時間軸の再生のボタンdef.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/時間軸の刻みdef.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/時間軸の刻みの番号def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/時間軸の欄の出来事def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/時間軸の視点def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/時間軸の部品の寸法.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/時間軸の部品の色.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/目盛りの図形def.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/時間軸の部品/論理画素から図の点.rs,2026-12-13,agy の headless で write_file の許可が出ない(2026-12-13、VM)
-crates/blitz_editor_view/src/棚の場面def.rs,2026-12-13,任務B(#612)の区切り。#503 の取り決めで、#614 と重なるクレートは #614 のマージの後に回す
-crates/blitz_editor_view/src/画面から求めた操作def.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/種類のメニュー.rs,2026-12-13,#601(#556 ほか): 会社の PC に Gemini の書き換えの型が無いため
-crates/blitz_editor_view/src/読み込んだgltfファイルdef.rs,2026-12-11,任務F2 の区切りで Gemini の利用枠の上限(429、約43時間後に回復)に当たったため
