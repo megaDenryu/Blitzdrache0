@@ -8,10 +8,14 @@
 
 #[path = "保存先を聞く窓口def/保存先の聞き方def.rs"]
 mod 保存先の聞き方def;
+#[path = "保存先を聞く窓口def/保存先の聞き方の判定def.rs"]
+mod 保存先の聞き方の判定def;
 #[path = "保存先を聞く窓口def/保存先を聞いて行ったresult.rs"]
 mod 保存先を聞いて行ったresult;
 #[path = "保存先を聞く窓口def/保存先を聞くときに借りるものdef.rs"]
 mod 保存先を聞くときに借りるものdef;
+#[path = "保存先を聞く窓口def/保存先を聞く控えdef.rs"]
+mod 保存先を聞く控えdef;
 #[path = "保存先を聞く窓口def/保存先を聞く目的def.rs"]
 mod 保存先を聞く目的def;
 #[path = "保存先を聞く窓口def/初めの場所の決め方.rs"]
@@ -22,10 +26,6 @@ mod 決まった保存先で行う;
 mod 種類の探し方;
 #[path = "保存先を聞く窓口def/編集中のファイルで行う.rs"]
 mod 編集中のファイルで行う;
-#[path = "保存先を聞く窓口def/保存先を聞く控えdef.rs"]
-mod 保存先を聞く控えdef;
-#[path = "保存先を聞く窓口def/保存先の聞き方の判定def.rs"]
-mod 保存先の聞き方の判定def;
 
 use blitz_editor_core::プロジェクトフォルダーからの相対パス;
 use blitz_editor_view::{ファイルの選び方, ファイルを選ぶ画面の求め, 作って開ける種類List, 対象ファイルKind};
@@ -34,11 +34,11 @@ use super::エクスプローラーの層def::中身を読む;
 use super::宛先のファイルdef::宛先のファイル;
 use super::種類のメニューを開く::種類listと初めに選ぶ振り分け先を作る;
 use 保存先の聞き方def::保存先の聞き方;
+use 保存先の聞き方の判定def::保存先の聞き方の判定;
 pub(in crate::エディターdef) use 保存先を聞いて行ったresult::保存先を聞いて行ったResult;
 pub(in crate::エディターdef) use 保存先を聞くときに借りるものdef::保存先を聞くときに借りるもの;
-pub(in crate::エディターdef) use 保存先を聞く目的def::保存先を聞く目的;
 use 保存先を聞く控えdef::保存先を聞く控え;
-use 保存先の聞き方の判定def::保存先の聞き方の判定;
+pub(in crate::エディターdef) use 保存先を聞く目的def::保存先を聞く目的;
 
 /// 保存先を聞く窓口とは、ファイルを選ぶ画面を開いてから決まるまでの控えのことである。聞くたびに書き換えるため、設計解釈マーカーを付けない。
 #[derive(Debug, Default)]

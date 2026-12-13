@@ -20,8 +20,6 @@ pub mod ブリッツランチャーの画面def;
 #[path = "テストツール.rs"]
 mod テストツール;
 
-#[path = "外部の参照の読み込みerror.rs"]
-mod 外部の参照の読み込みerror;
 #[path = "web画面def.rs"]
 mod web画面def;
 #[path = "お知らせdef.rs"]
@@ -168,6 +166,8 @@ mod 図の上の距離def;
 mod 図の上の距離の生成error;
 #[path = "図の視点def.rs"]
 mod 図の視点def;
+#[path = "外部の参照の読み込みerror.rs"]
+mod 外部の参照の読み込みerror;
 #[path = "宛先のファイルの情報def.rs"]
 mod 宛先のファイルの情報def;
 #[path = "宛先のファイルの種類kind.rs"]
@@ -294,7 +294,6 @@ mod 道具の操作の表示def;
 pub use 道具の操作の表示def::道具の操作の表示;
 
 pub use blitz_art_nouveau_ornament::飾りの形::輪郭の形::{主ボタンの形の寸法, 主ボタンの形の寸法の項目, 刻み付きの範囲};
-pub use 外部の参照の読み込みerror::外部の参照の読み込みError;
 pub use web画面def::{Web画面, Web画面の変更, Web画面の表示, Web配信の待ち受け範囲, Web配信の操作, Web配信の状態, Web配信の設定, Web配信中の情報};
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせ欄def::{お知らせ欄, お知らせ欄の持ち主};
@@ -370,6 +369,7 @@ pub use 名乗りの行の文言と保存キーdef::名乗りの行の文言と�
 pub use 図の上の距離def::図の上の距離;
 pub use 図の上の距離の生成error::図の上の距離の生成Error;
 pub use 図の視点def::図の視点;
+pub use 外部の参照の読み込みerror::外部の参照の読み込みError;
 pub use 宛先のファイルの情報def::{宛先のファイルの名前, 宛先のファイルの情報};
 pub use 宛先のファイルの種類kind::宛先のファイルの種類Kind;
 pub use 履歴の操作def::履歴の操作;
@@ -411,9 +411,7 @@ pub use 画面の装飾::{
 };
 pub use 画面の見た目def::画面の見た目;
 pub use 画面の見た目の設定def::画面の見た目の設定;
-pub use 留めたインスペクターmap::{
-    留めたインスペクターMap, 留めたインスペクターの名乗り, 留めたインスペクターの題名を返さない貸し手, 留めたインスペクターの題名の貸し手
-};
+pub use 留めたインスペクターmap::{留めたインスペクターMap, 留めたインスペクターの名乗り, 留めたインスペクターの題名の貸し手, 留めたインスペクターの題名を返さない貸し手};
 pub use 確定前の欄の変更def::確定前の欄の変更;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
 pub use 編集の受け付けdef::編集の受け付け;
