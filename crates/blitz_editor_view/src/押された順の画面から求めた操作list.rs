@@ -103,11 +103,6 @@ impl 押された順の画面から求めた操作List {
         std::mem::take(&mut self.操作list)
     }
 
-    /// 積んだ操作を押された順に渡し、列を空にする。入口は捨てる。
-    pub(crate) fn take操作list(&mut self) -> Vec<画面から求めた操作> {
-        self.take入口を添えた操作list().into_iter().map(|組| 組.操作()).collect()
-    }
-
     // 照合の結果を受ける。操作に当たったなら操作を積み、入力から外す。入力から消す扱いなら外し、入力へ残す扱いなら残す。入力へ残すなら真を返す。
     fn 照合の結果を受けて入力へ残すか(操作list: &mut Vec<入口を添えた操作>, 結果: 照合Result) -> bool {
         match 結果 {
