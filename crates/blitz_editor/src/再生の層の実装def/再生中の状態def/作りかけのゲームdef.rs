@@ -9,7 +9,7 @@ use blitz_running_world::{動いている世界, 動いている世界の起動�
 use blitz_world_execution::ホストが使う名前::{ゲーム操作の適用の方式, 再生の選択肢の名前};
 
 use super::super::ゲームの場所def::ゲームの場所;
-use super::super::再生の層のお知らせ::人物の箱の個体数をログへ書く;
+use super::super::再生の層のログ::人物の箱の個体数をログへ書く;
 use super::世界実行を作ったゲームdef::世界実行を作ったゲーム;
 use super::動かしているゲームdef::動かしているゲーム;
 use crate::再生の層def::{再生の層が借りるもの, 遊ぶ世界の生成Error};
