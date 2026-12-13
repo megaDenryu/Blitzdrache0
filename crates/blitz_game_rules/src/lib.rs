@@ -23,8 +23,6 @@ mod ゲーム操作の出どころdef;
 mod プレイヤーを見せる;
 #[path = "人物のいる世界を歩くdef.rs"]
 mod 人物のいる世界を歩くdef;
-#[path = "プレハブを出す足場def.rs"]
-mod プレハブを出す足場def;
 #[path = "再生の選択肢def.rs"]
 mod 再生の選択肢def;
 #[path = "操作の台本.rs"]

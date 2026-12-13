@@ -25,6 +25,7 @@ pub struct 周期の宣言<周期> {
 
 impl<周期: Copy> M不変Data for 周期の宣言<周期> {}
 
+#[cfg(test)]
 impl<周期: Copy> 周期の宣言<周期> {
     /// 周期の選択肢と、何刻みに1回回すかの間隔を組にする。
     pub const fn new(周期: 周期, 間隔: 周期の間隔) -> Self {
@@ -50,6 +51,7 @@ pub struct 周期の間隔(正の刻みの本数);
 impl M不変Data for 周期の間隔 {}
 impl MValueObject for 周期の間隔 {}
 
+#[cfg(test)]
 impl 周期の間隔 {
     /// 宣言の並びの定数を組むために`const`で作る。0刻みを渡したら宣言の誤りであり、定数の評価で止める。
     pub const fn from刻みの本数(本数: u64) -> Self {
