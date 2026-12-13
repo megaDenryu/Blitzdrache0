@@ -6,26 +6,26 @@ use syn::ext::IdentExt;
 use syn::parse::{ParseStream, Parser};
 use syn::{Attribute, Ident, LitStr, Token, Visibility};
 
-pub(crate) fn try_toゲームの物のtraitの展開(属性: TokenStream, 入力: TokenStream) -> syn::Result<TokenStream> {
+pub(crate) fn try_ゲームの物のtraitを展開する(属性: TokenStream, 入力: TokenStream) -> syn::Result<TokenStream> {
     let (属性list, 可視性, trait名) = try_parse_traitの見出し.parse2(入力.clone())?;
     let mut 不変の識別子 = None;
     let mut 名前 = None;
     syn::meta::parser(|項目| {
-        let 値の置き場 = if 項目.path.is_ident("不変の識別子") {
+        let 格納先 = if 項目.path.is_ident("不変の識別子") {
             &mut 不変の識別子
         } else if 項目.path.is_ident("名前") {
             &mut 名前
         } else {
             return Err(項目.error("ゲームの物のtraitには不変の識別子と名前を書く"));
         };
-        if 値の置き場.is_some() {
+        if 格納先.is_some() {
             return Err(項目.error("不変の識別子と名前はそれぞれ1回だけ書く"));
         }
         let 値: LitStr = 項目.value()?.parse()?;
         if 値.value().is_empty() {
             return Err(syn::Error::new(値.span(), "不変の識別子と名前は1文字以上で書く"));
         }
-        *値の置き場 = Some(値);
+        *格納先 = Some(値);
         Ok(())
     })
     .parse2(属性)?;

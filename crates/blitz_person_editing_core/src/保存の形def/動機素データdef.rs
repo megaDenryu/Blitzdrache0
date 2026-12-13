@@ -23,8 +23,8 @@ impl 動機素データ {
     }
 
     pub(super) fn try_into動機(self) -> Result<動機, 人物定義のreadError> {
-        let 核 = 空でない文字列::try_new(self.核).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::プロフィール, "動機の核", 理由))?;
+        let 核 = 空でない文字列::try_new(self.核).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(定義した区切り::プロフィール, "動機の核", 理由))?;
         let 変える手list = self.変える手list.into_iter().enumerate().map(|(位置, 手)| 手.into値().try_into変える手(位置)).collect::<Result<Vec<_>, _>>()?;
-        動機::try_new(核, 変える手list).map_err(|理由| 人物定義のreadError::from欄の値の失敗(定義した区切り::プロフィール, "動機の変える手", 理由))
+        動機::try_new(核, 変える手list).map_err(|理由| 人物定義のreadError::from区切りと欄と理由(定義した区切り::プロフィール, "動機の変える手", 理由))
     }
 }

@@ -22,7 +22,7 @@ impl 骨格のファイルの更新番号 {
     pub(crate) fn calc次の更新番号(&self) -> Self {
         match self.0.checked_add(1) {
             Some(番号) => Self(番号),
-            None => panic!("骨格のファイルの更新番号は u64 を使い切らない(破れたのはバグである)"),
+            None => panic!("骨格のファイルの更新番号は u64 を使い切らないはずである(使い切ったのはバグである)"),
         }
     }
 }

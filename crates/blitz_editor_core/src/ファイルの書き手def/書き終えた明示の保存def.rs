@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{
-    プロジェクトフォルダーの下の保存先, 履歴の位置, 明示の保存Error, 書き終えた保存の結果, 書けた明示の保存Kind, 自動保存Error, 自動保存ErrorList, 開いている編集ファイルの識別子
+    プロジェクトフォルダーの下の保存先, 履歴の位置, 明示の保存Error, 明示の保存の成功Kind, 書き終えた保存の結果, 自動保存Error, 自動保存ErrorList, 開いている編集ファイルの識別子
 };
 
 // 書き終えた明示の保存1つ。
@@ -12,7 +12,7 @@ use crate::{
 pub(crate) struct 書き終えた明示の保存 {
     保存先: プロジェクトフォルダーの下の保存先,
     頼んだ位置: 履歴の位置,
-    結果: Result<書けた明示の保存Kind, 明示の保存Error>,
+    結果: Result<明示の保存の成功Kind, 明示の保存Error>,
     自動保存の失敗: 自動保存ErrorList, // 書けた後に自動保存のファイルの保存先を替えたときに前の場所を消せなかった失敗と、書き手のスレッドを起こせなかった失敗
 }
 
@@ -20,7 +20,7 @@ impl M不変Data for 書き終えた明示の保存 {}
 impl MValueObject for 書き終えた明示の保存 {}
 
 impl 書き終えた明示の保存 {
-    pub(crate) fn from保存先と頼んだ位置と結果(保存先: プロジェクトフォルダーの下の保存先, 頼んだ位置: 履歴の位置, 結果: Result<書けた明示の保存Kind, 明示の保存Error>) -> Self {
+    pub(crate) fn from保存先と頼んだ位置と結果(保存先: プロジェクトフォルダーの下の保存先, 頼んだ位置: 履歴の位置, 結果: Result<明示の保存の成功Kind, 明示の保存Error>) -> Self {
         Self {
             保存先,
             頼んだ位置,

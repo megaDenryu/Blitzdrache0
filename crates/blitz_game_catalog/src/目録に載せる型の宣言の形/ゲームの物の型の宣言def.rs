@@ -40,7 +40,7 @@ impl ゲームの物の型の宣言 {
         self
     }
 
-    /// 実装する trait の識別子を、宣言の列の末尾に1つ足す。
+    /// 実装する trait の識別子を、宣言の列の末尾に1つ足した宣言。
     #[must_use]
     pub fn with実装するtrait(mut self, 不変の識別子: &'static str) -> Self {
         self.実装するtraitの識別子list.push(不変の識別子);

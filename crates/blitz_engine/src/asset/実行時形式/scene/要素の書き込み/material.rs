@@ -3,7 +3,7 @@
 
 use super::super::super::材質割当の確認Error;
 use super::super::bytes::書込先;
-use super::texture::版4までのテクスチャを書く as テクスチャを書く;
+use super::texture::try_版4までのテクスチャを書く as テクスチャを書く;
 use super::材質の要素::{try_係数を書く, 金属粗さPBRの種別番号};
 use crate::asset::マテリアルデータdef::マテリアルデータ;
 use crate::asset::実行時形式::シーン内容の読み書きError;

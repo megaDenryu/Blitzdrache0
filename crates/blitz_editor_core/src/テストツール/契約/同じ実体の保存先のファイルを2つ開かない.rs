@@ -19,7 +19,7 @@ struct 空のファイル;
 
 impl 編集できるファイル for 空のファイル {
     type コマンド = ();
-    type 確かめた適用 = ();
+    type 確認済みの書き換え = ();
     type 取り消しの材料 = ();
     type 変更の範囲 = ();
     type コマンドの確認Error = Infallible;
@@ -28,7 +28,7 @@ impl 編集できるファイル for 空のファイル {
         Ok(())
     }
 
-    fn apply確かめた適用(self, _確かめた適用: ()) -> 適用した結果<Self> {
+    fn apply確認済みの書き換え(self, _書き換え: ()) -> 適用した結果<Self> {
         適用した結果::new(self, (), ())
     }
 

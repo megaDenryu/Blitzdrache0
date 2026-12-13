@@ -1,10 +1,10 @@
-//! trait に付けた属性が書く、識別子と表示名の宣言。
+//! trait に付けた属性マクロが生成する、識別子と表示名の宣言。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{ゲームの物のtraitの不変の識別子, ゲームの物のtraitの名前, ゲームの物のtraitの記述, 目録に載せる型の宣言の変換Error};
 
-/// ゲームの物のtraitの宣言とは、属性が書いた、検査する前の trait の識別子と名前の組のことである。
+/// ゲームの物のtraitの宣言とは、属性マクロが生成した、検査する前の trait の識別子と名前の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ゲームの物のtraitの宣言 {
     不変の識別子: &'static str,
