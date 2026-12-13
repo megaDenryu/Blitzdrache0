@@ -2,7 +2,7 @@
 
 use blitz_chunk_editing_view::地面の表示Error;
 
-use super::super::宛先のファイルdef::宛先のファイル;
+use super::super::宛先のファイルdef::宛先にするもの;
 use super::モデルを編集する道具def::モデルを編集する道具;
 use super::世界を編集する道具def::世界を編集する道具;
 use super::描く前の道具kind::描く前の道具Kind;
@@ -47,9 +47,9 @@ impl 種類で分けた編集の道具 {
         }
     }
 
-    pub(super) fn 押し下げで宛先にするファイル(&self, 借りるもの: &道具が借りるもの<'_>) -> Option<宛先のファイル> {
+    pub(super) fn 押し下げで宛先にするファイル(&self, 借りるもの: &道具が借りるもの<'_>) -> Option<宛先にするもの> {
         match self {
-            Self::世界(_) => Some(宛先のファイル::世界のファイル),
+            Self::世界(_) => Some(宛先にするもの::世界を編集するファイル),
             Self::モデル(道具) => 道具.押し下げで宛先にするファイル(借りるもの),
         }
     }
