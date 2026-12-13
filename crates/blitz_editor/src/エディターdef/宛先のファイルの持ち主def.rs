@@ -15,7 +15,7 @@ use std::time::Instant;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_editor_core::{プロジェクトの名前, 開いているファイルの管理, 開いている編集ファイルの識別子};
-use blitz_editor_view::{ウインドウの題名, エディターの画面, ファイルの選び方, 履歴の操作, 宛先のファイルの情報};
+use blitz_editor_view::{ウインドウの題名, エディターの画面, ファイルの選び方, 宛先のファイルの情報};
 use winit::window::Window;
 
 use super::ウインドウに付けた題名の記録def::ウインドウに付けた題名の記録;
