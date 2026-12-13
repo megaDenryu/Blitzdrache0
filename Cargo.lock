@@ -545,8 +545,11 @@ dependencies = [
  "blitz_engine",
  "blitz_file",
  "blitz_math",
+ "blitz_model_editing_core",
  "blitz_person",
  "blitz_person_editing_core",
+ "blitz_prefab_editing_core",
+ "blitz_prefab_editing_export",
  "thiserror 2.0.19",
 ]
 

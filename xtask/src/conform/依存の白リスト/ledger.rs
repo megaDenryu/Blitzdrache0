@@ -168,11 +168,14 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "blitz_engine",
             "blitz_file",
             "blitz_math",
+            "blitz_model_editing_core",
             "blitz_person",
             "blitz_person_editing_core",
+            "blitz_prefab_editing_core",
+            "blitz_prefab_editing_export",
             "thiserror",
         ],
-    ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へベイクする。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)。blitz_audio は声をベイクする世界の指定へ渡すため
+    ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へベイクする。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)。blitz_audio は声をベイクする世界の指定へ渡すため。プレハブのコアと骨格のファイルのコアは、呼び手が読んだプレハブを受け取り書き出しの参照先の表を作るため、blitz_prefab_editing_export はプレハブごとに実行用のプレハブを組むため(参照: `_doc/設計/実行中のプレハブの出し入れと描画の実装の設計.md` の決め1)
     (
         "blitz_prefab_editing_export",
         &[
