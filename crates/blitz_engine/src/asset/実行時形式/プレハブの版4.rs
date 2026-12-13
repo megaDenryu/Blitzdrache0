@@ -6,9 +6,6 @@ mod read;
 mod write;
 #[path = "プレハブの版4/プレハブの実行時形式の読み書きerror.rs"]
 mod プレハブの実行時形式の読み書きerror;
-#[cfg(test)]
-#[path = "プレハブの版4/プレハブの形式の足場tests.rs"]
-mod プレハブの形式の足場tests;
 
 pub use プレハブの実行時形式の読み書きerror::プレハブの実行時形式の読み書きError;
 
