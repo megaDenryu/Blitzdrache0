@@ -17,7 +17,7 @@ impl M不変Data for 元の頂点の番号つきのメッシュ {}
 impl MValueObject for 元の頂点の番号つきのメッシュ {}
 
 impl 元の頂点の番号つきのメッシュ {
-    pub(crate) fn new(メッシュ: メッシュデータ, 元の頂点の番号list: Vec<頂点の番号>) -> Self {
+    pub(crate) fn fromメッシュと元の頂点の番号list(メッシュ: メッシュデータ, 元の頂点の番号list: Vec<頂点の番号>) -> Self {
         assert_eq!(メッシュ.頂点一覧.len(), 元の頂点の番号list.len(), "メッシュの頂点の数と元の頂点の番号の数が違う");
         Self { メッシュ, 元の頂点の番号list }
     }
