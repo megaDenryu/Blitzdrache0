@@ -9,15 +9,15 @@ use super::super::document::読み込んだGltf;
 use super::super::skin::関節添字の対応;
 use super::{keyframe, property};
 
-// 読んだチャンネルの群とは、1つのglTFのアニメーションから読んだ、ジョイントごとの秒で書いたチャンネルと、全チャンネルの最後の時刻の最大のことである。
-pub(super) struct 読んだチャンネルの群 {
+// 読んだアニメーションのチャンネルとは、1つのglTFのアニメーションから読んだ、ジョイントごとの秒で書いたチャンネルと、全チャンネルの最後の時刻の最大のことである。
+pub(super) struct 読んだアニメーションのチャンネル {
     ジョイントごとのチャンネルlist: Vec<ジョイントの秒で書いたチャンネル>,
     長さ: 秒,
 }
 
-impl 読んだチャンネルの群 {
+impl 読んだアニメーションのチャンネル {
     pub(super) fn try_fromアニメーション(gltf: &読み込んだGltf, アニメーション: &gltf::Animation<'_>, 関節添字の対応: &関節添字の対応, ジョイント数: usize) -> Result<Self, ソースのglTFのreadError> {
-        let mut 群 = Self {
+        let mut 読んだチャンネル = Self {
             ジョイントごとのチャンネルlist: vec![ジョイントの秒で書いたチャンネル::empty(); ジョイント数],
             長さ: 秒::default(),
         };
@@ -27,12 +27,12 @@ impl 読んだチャンネルの群 {
                 continue;
             };
             let 読み取り器 = チャンネル.reader(|バッファ| gltf.バッファ一覧.get(バッファ.index()).map(Vec::as_slice));
-            群.try_チャンネルを足す(ジョイント添字, &読み取り器, チャンネル.target().property(), チャンネル.sampler().interpolation())?;
+            読んだチャンネル.try_チャンネルを足す(ジョイント添字, &読み取り器, チャンネル.target().property(), チャンネル.sampler().interpolation())?;
         }
-        Ok(群)
+        Ok(読んだチャンネル)
     }
 
-    // 長さの秒と秒で書いたチャンネルから、エンジンの口で実行用のアニメーションクリップにする。
+    // 長さの秒と秒で書いたチャンネルから、エンジンの関数で実行用のアニメーションクリップにする。
     pub(super) fn try_intoアニメーションクリップ(self, 名前: String) -> Result<アニメーションクリップ, ソースのglTFのreadError> {
         Ok(アニメーションクリップ::try_from秒で書いたキーの列(名前, self.長さ, self.ジョイントごとのチャンネルlist)?)
     }
