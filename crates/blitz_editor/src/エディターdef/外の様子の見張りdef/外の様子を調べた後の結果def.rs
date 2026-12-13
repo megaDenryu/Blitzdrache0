@@ -17,8 +17,8 @@ impl M不変Data for 外の様子を調べた後の結果 {}
 impl MValueObject for 外の様子を調べた後の結果 {}
 
 impl 外の様子を調べた後の結果 {
-    /// 知らせを後ろに足した結果。
-    pub(super) fn with知らせを足した結果(mut self, 知らせlist: impl IntoIterator<Item = お知らせ欄への命令>) -> Self {
+    /// 知らせを末尾に足した結果を返す。
+    pub(super) fn with知らせを足した(mut self, 知らせlist: impl IntoIterator<Item = お知らせ欄への命令>) -> Self {
         self.知らせlist.extend(知らせlist);
         self
     }
