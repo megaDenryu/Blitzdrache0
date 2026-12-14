@@ -73,12 +73,12 @@ impl 区画の内容 {
     }
 
     // 高さの区画の内容のバイト列。
-    pub(super) fn 高さの区画の内容(格子: &世界の高さの格子) -> Vec<u8> {
+    pub(super) fn to高さの区画の内容のバイト列(格子: &世界の高さの格子) -> Vec<u8> {
         格子.高さlist().iter().flat_map(|高さ| 高さ.値().to_le_bytes()).collect()
     }
 
     // 材質の区画の内容のバイト列。
-    pub(super) fn 材質の区画の内容(格子: &世界の材質の格子) -> Vec<u8> {
+    pub(super) fn to材質の区画の内容のバイト列(格子: &世界の材質の格子) -> Vec<u8> {
         格子.重みlist().iter().flat_map(|重み| 重み.草と泥と岩と砂の順の4バイト()).collect()
     }
 }
