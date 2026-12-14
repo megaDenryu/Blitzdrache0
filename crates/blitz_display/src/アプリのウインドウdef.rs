@@ -25,6 +25,9 @@ mod メインでないウインドウ;
 #[path = "アプリのウインドウdef/表示の生成条件def.rs"]
 mod 表示の生成条件def;
 
+/// 読み上げ対応(OS の UI Automation へ部品の名前と矩形を出すこと)の出来事の型を持つモジュール。呼び出し側が AccessKit を直接の依存にせず、`Event` を自分のイベントループへ送る出来事に包み、`WindowEvent` を `アプリのウインドウ::on読み上げ対応の出来事` へ渡すために再公開する。
+#[cfg(feature = "読み上げ対応")]
+pub use egui_winit::accesskit_winit;
 /// egui がビューポートを見分ける識別子。呼び出し側が egui に依存せずにメインでないウインドウを見分けるために再公開する。
 pub use egui::ViewportId;
 pub use uiだけを描くアプリのウインドウの生成::UIだけを描くアプリのウインドウ;
@@ -61,6 +64,20 @@ impl アプリのウインドウ {
         let ui = ui描画::UI描画の入力と変換::new(Arc::clone(&ウインドウ), 条件.uiを描いた範囲の計算(), 条件.テクスチャの辺の上限);
         let レンダラー = 条件.try_intoレンダラー(ウインドウ, 寸法)?;
         Ok(Self::fromレンダラーとui(レンダラー, ui))
+    }
+
+    /// `try_new` と同じ表示を作るが、メインのウインドウを見えない状態で作り、egui-winit へ読み上げ対応をつないでから見せる。AccessKit は、見えるようになったウインドウへはつなげないためである。出来事の送り手へは、読み上げ対応の出来事が届く。
+    #[cfg(feature = "読み上げ対応")]
+    pub fn try_from属性と条件と読み上げ対応の送り手<出来事: From<accesskit_winit::Event> + Send + 'static>(
+        イベントループ: &ActiveEventLoop, 属性: WindowAttributes, 条件: 表示の生成条件, 出来事の送り手: winit::event_loop::EventLoopProxy<出来事>
+    ) -> Result<Self, アプリのウインドウError> {
+        let (ウインドウ, 寸法) = Self::try_メインのウインドウを作る(イベントループ, 属性.with_visible(false))?;
+        let mut ui = ui描画::UI描画の入力と変換::new(Arc::clone(&ウインドウ), 条件.uiを描いた範囲の計算(), 条件.テクスチャの辺の上限);
+        ui.set読み上げ対応(イベントループ, 出来事の送り手);
+        let レンダラー = 条件.try_intoレンダラー(ウインドウ, 寸法)?;
+        let 表示 = Self::fromレンダラーとui(レンダラー, ui);
+        表示.メインのウインドウ().set_visible(true);
+        Ok(表示)
     }
 }
 
@@ -119,6 +136,12 @@ impl<S: シーンの側> アプリのウインドウ<S> {
     /// メインのウインドウのUIへイベントを渡し、UIが消費したかと、UIが求めた再描画を返す。メインのウインドウだけを持つゲームが使う。
     pub fn uiへウインドウの出来事を渡す(&mut self, 出来事: &WindowEvent, 扱い: UI入力の扱い) -> UIイベントの応答 {
         self.ui.uiへウインドウイベントを渡す(出来事, 扱い)
+    }
+
+    /// 読み上げ対応の出来事を、メインのウインドウの egui の状態へ渡す。最初の木の求めには egui の AccessKit を有効にし、動作の求めは egui の入力に積み、どちらも描き直しを求める。読み上げの終わりには egui の AccessKit を無効にする。`try_from属性と条件と読み上げ対応の送り手` で作った表示だけが、この出来事を受ける。
+    #[cfg(feature = "読み上げ対応")]
+    pub fn on読み上げ対応の出来事(&mut self, 出来事: accesskit_winit::WindowEvent) {
+        self.ui.on読み上げ対応の出来事(出来事);
     }
 
     /// OS の出来事が来たウインドウが、メインのウインドウか、開いているメインでないウインドウか、アプリのウインドウが知らないウインドウかを、egui の入力へ何も渡さずに判定する。egui へ渡す前にウインドウで振り分ける呼び出し側と、出来事を渡すこの型が使う。

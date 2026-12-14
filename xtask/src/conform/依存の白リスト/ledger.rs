@@ -66,6 +66,7 @@
 //! 共有の層のクレートを足すときは、白リストの行と宣言の一覧の両方へ書く。
 //! blitz_display はアプリのウインドウのクレート(裁定待ちの語)であり、アプリのウインドウと埋め込みシェーダーの組み立てとUIの描画の予定の3つの部分木を持つ。エンジン・blitz_design・blitz_shader_spirv・
 //! winit・egui・egui-winit・thiserror だけを知り、blitz_appearance・ゲーム・エディター・sengen_egui を知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断16」)。
+//! blitz_display の機能 `読み上げ対応` は、egui-winit の機能 `accesskit` を有効にし、accesskit と accesskit_winit を推移的に引き込む。直接の依存は増えないので、この表の行は変わらない。エディターだけが機能を有効にし、ゲームは有効にしない(README「利用ライブラリ」egui + egui-winit)。
 //! blitz_scene_conversion は描画の形式への変換のクレート(裁定待ちの語)であり、エンジンのシーンデータをレンダラーの描画シーン素材とアプリの台帳が受け取る登録へ写す。
 //! blitz_design・blitz_engine・blitz_math・blitz_render・thiserror だけを知り、カタログ・ファイル・起動引数・ゲーム・エディターを知らない(参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断10」「判断15」)。
 //! blitz_app の行の egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。blitz_display を通してゲームの実行ファイルへ入る。blitz_app の行の blitz_design は、アプリ自身が設計解釈マーカーを付けるためにも使う。

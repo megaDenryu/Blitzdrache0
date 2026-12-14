@@ -201,6 +201,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 再構築判定: (a)寄り。差し替え自由（開発用UIは書き捨て可能。レンダラー側のUI描画語彙は egui 非依存のため、UIライブラリを替えても blitz_render は不変）
 - 差し替えコスト: 低。blitz_display のアプリのウインドウの変換層のみ
 - egui-winit の機能: 既定の機能を外し、`clipboard` だけを有効にする。`clipboard` が無いと、egui-winit はコピーした文をアプリの中の文字列に置くだけで、OS のクリップボードへ渡さない。エディターの利用者が、お知らせ欄の失敗の文などをほかのアプリへ貼るために要る(`_doc/設計/ネイティブ版エディターの使い方.md` の「6.5 お知らせ欄」)。`clipboard` は arboard(Windows と macOS と X11 の OS のクリップボードを読み書きするライブラリ)と smithay-clipboard(Wayland 用)を推移的な依存として引き込む。arboard の画像を扱う機能(tiff などの画像の符号化)も egui-winit が有効にするため、こちらからは外せない
+- 読み上げ対応(AccessKit): egui-winit の機能 `accesskit` を、blitz_display の機能 `読み上げ対応` が有効にする。ワークスペースの宣言の機能一覧(`clipboard` だけ)は変えない。何か: 画面の読み上げの道具が使う OS の標準の仕組み(Windows では UI Automation)へ、画面の部品の名前・種類・矩形を出すライブラリ(accesskit と accesskit_winit。Windows では accesskit_windows と accesskit_consumer を推移的に引き込む)。採用理由: 撮影の道具(`scripts/パネルの場面を撮る.py`)が押す所を、画面の座標でなく部品の名前で探せるようにするため(大河 issue #628)。エディターの実行ファイルは機能を有効にして組むが、読み上げ対応を使うのは、起動の引数 `--project <フォルダー> --読み上げ対応` を渡したときだけである。ゲーム(blitz_app)は機能を有効にしないので、blitz_app だけを組むときの依存の木に accesskit が入らない(ワークスペース全体を1回で組むと、同じ組み立ての中の機能が合わさって入る。確かめは `cargo tree -p blitz_app`)。デメリット: 使う起動では、OS の UI Automation から問い合わせが来たあと、egui が毎フレーム木を作る費用が掛かる(まだ測っていない。使わない起動は、egui が問い合わせを受けるまで木を作らないので、費用が変わらない)。再構築判定: (a) OS の標準の仕組みの実装。自前で作る経済性がない。差し替えコスト: 低。blitz_display の機能 `読み上げ対応` の中と、エディターが出来事を渡す1か所に閉じる
 
 ### thiserror — 型付きエラー定義
 - 何か: エラー enum に Display / Error 実装を導出する proc-macro。作者は dtolnay（serde / syn の作者。Rust で最も信頼される保守者の一人）

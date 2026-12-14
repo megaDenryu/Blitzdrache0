@@ -161,6 +161,10 @@ mod 見下ろし図の下地のテクスチャdef;
 pub mod 起動の入口;
 #[path = "起動の指定def.rs"]
 mod 起動の指定def;
+#[path = "読み上げ対応の求めdef.rs"]
+mod 読み上げ対応の求めdef;
+#[path = "読み上げ対応の指定def.rs"]
+mod 読み上げ対応の指定def;
 #[path = "連絡先のファイルdef.rs"]
 mod 連絡先のファイルdef;
 #[path = "配置情報と散布の表示.rs"]
