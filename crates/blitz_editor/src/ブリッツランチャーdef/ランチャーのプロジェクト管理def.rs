@@ -59,7 +59,7 @@ impl ランチャーのプロジェクト管理 {
     }
 
     pub(super) fn apply操作list(&mut self, 操作list: Vec<ランチャーCommand>) {
-        // 1回の描画の行番号を最後まで同じ宛先へ向け、全操作の後にだけ表示を作り直す。
+        // 1回の描画の行番号が最後まで同じ対象のフォルダーを指すよう、全操作の後にだけ表示を作り直す。
         let mut 一覧を変えたか = false;
         for 操作 in 操作list {
             match self.try_apply操作(操作) {
@@ -76,7 +76,7 @@ impl ランチャーのプロジェクト管理 {
             ランチャーCommand::新しく作る => self.try_登録する(ランチャーへの登録Kind::新しく作る)?,
             ランチャーCommand::既存のフォルダーを追加 => self.try_登録する(ランチャーへの登録Kind::既存のプロジェクトを追加する)?,
             ランチャーCommand::開く(番号) => {
-                let フォルダー = self.行list.try_開ける宛先(番号)?.clone();
+                let フォルダー = self.行list.try_開ける対象のフォルダー(番号)?.clone();
                 match ランチャーの行を開く::try_開く(&フォルダー, &self.届け先)? {
                     ランチャーの行を開くResult::起動した => {
                         self.知らせ = Some(self.try_変更を当てて保存する(一覧の変更Command::最後に開いた時刻を今にする(フォルダー))?);
@@ -86,12 +86,12 @@ impl ランチャーのプロジェクト管理 {
                 }
             }
             ランチャーCommand::一覧から外す(番号) => {
-                let フォルダー = self.行list.try_宛先(番号)?.clone();
+                let フォルダー = self.行list.try_対象のフォルダー(番号)?.clone();
                 self.知らせ = Some(self.try_変更を当てて保存する(一覧の変更Command::外す(フォルダー))?);
                 true
             }
             ランチャーCommand::フォルダーを開く(番号) => {
-                crate::osの既定のアプリで開く::try_開く(self.行list.try_宛先(番号)?.外部の道具へ渡すパス()).map_err(ランチャーの操作Error::フォルダーを開けない)?;
+                crate::osの既定のアプリで開く::try_開く(self.行list.try_対象のフォルダー(番号)?.外部の道具へ渡すパス()).map_err(ランチャーの操作Error::フォルダーを開けない)?;
                 false
             }
         };

@@ -18,10 +18,10 @@ impl ランチャーの登録行List {
     pub(super) fn 表示行list(&self) -> Vec<&ランチャーの表示行> {
         self.0.iter().map(ランチャーの登録行::表示行).collect()
     }
-    pub(super) fn try_宛先(&self, 番号: ランチャーの行の番号) -> Result<&絶対ディレクトリパス, ランチャーの操作Error> {
+    pub(super) fn try_対象のフォルダー(&self, 番号: ランチャーの行の番号) -> Result<&絶対ディレクトリパス, ランチャーの操作Error> {
         self.try_登録行(番号).map(ランチャーの登録行::フォルダー)
     }
-    pub(super) fn try_開ける宛先(&self, 番号: ランチャーの行の番号) -> Result<&絶対ディレクトリパス, ランチャーの操作Error> {
+    pub(super) fn try_開ける対象のフォルダー(&self, 番号: ランチャーの行の番号) -> Result<&絶対ディレクトリパス, ランチャーの操作Error> {
         let 行 = self.try_登録行(番号)?;
         if 行.表示行().状態().開く操作ができるか() {
             Ok(行.フォルダー())

@@ -3,7 +3,7 @@
 
 use blitz_chunk_editing_core::配置情報のコマンドの生成Error;
 
-/// ギズモのコマンドの生成Errorとは、ギズモで動かした値から、宛先のファイルへ適用する置き換えのコマンドを作れない理由のことである。
+/// ギズモのコマンドの生成Errorとは、ギズモで動かした値から、編集中のタブのファイルへ適用する置き換えのコマンドを作れない理由のことである。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub(crate) enum ギズモのコマンドの生成Error {
     /// 配置情報のTransformを置き換えるコマンドを作れない。
