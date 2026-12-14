@@ -7,7 +7,7 @@ use std::time::Instant;
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_core::移った先を探したResult;
+use blitz_editor_core::{プロジェクトフォルダーからの相対パス, 移った先を探したResult};
 use blitz_editor_view::{お知らせ, お知らせ欄の持ち主, エディターの画面};
 use blitz_editor_web_core::自動保存ErrorList;
 
@@ -54,9 +54,15 @@ impl お知らせ欄への命令 {
         }
     }
 
-    /// 重なった識別子をコピーと見なして、新しい識別子を振り直したファイルを知らせる命令。
-    pub(crate) fn from振り直したファイル(保存先の表記: &str) -> Self {
-        Self::完了を知らせる(format!("{保存先の表記} はコピーと見なして、新しい識別子を振った"))
+    /// 重なった識別子をコピーと見なして、新しい識別子を振り直したファイルの場所を、読み直した順にログへ1行ずつ書き、振り直したファイルごとに知らせる命令を1つずつ作る。ウインドウの無い起動は、お知らせ欄が無いので、返した命令を使わず、ログだけを残す。
+    pub(crate) fn from振り直したファイルの場所list(場所list: Vec<プロジェクトフォルダーからの相対パス>) -> Vec<Self> {
+        let mut 命令list = Vec::new();
+        for 場所 in 場所list {
+            let 表記 = 場所.to斜線で区切った表記();
+            log::info!("[blitz_editor] コピーと見なして新しい識別子を振った: {表記}");
+            命令list.push(Self::完了を知らせる(format!("{表記} はコピーと見なして、新しい識別子を振った")));
+        }
+        命令list
     }
 
     /// 外で書き換えられたファイルを、問わずに読み直したことを知らせる命令。

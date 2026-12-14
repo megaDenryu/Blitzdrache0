@@ -11,7 +11,7 @@ mod 手放す前の確認result;
 
 use std::time::Instant;
 
-use blitz_editor_core::{型を消したファイル, 外の書き換えの扱い, 開いている編集ファイルの識別子};
+use blitz_editor_core::{型を消したファイル, 開いている編集ファイルの識別子};
 use blitz_editor_view::ファイルの選び方;
 
 use self::手放す前の確認def::{ファイルの失敗を知らせる命令を作る, 手放す前の確認};
@@ -37,9 +37,10 @@ impl<'借り, '受け手> ファイルの保存と閉じる前の確認の流れ
         if self.findファイル(識別子).is_none() {
             return Vec::new();
         }
-        let mut 知らせlist = 移った先を追う流れ::from借りた管理(&mut *self.借りた管理).保存の前に追う(&[識別子], 今);
-        self.借りた管理.ファイルへ保存を頼む(識別子, 外の書き換えの扱い::比べて消えていれば作り直す);
-        知らせlist.extend(self.借りた管理.apply書き終えた保存().intoお知らせ欄への命令list(今));
+        let 追った知らせlist = 移った先を追う流れ::from借りた管理(&mut *self.借りた管理).追ってから保存を頼む(識別子, 今);
+        let mut 知らせlist = self.借りた管理.apply書き終えた保存().intoお知らせ欄への命令list(今);
+        // お知らせ欄は最後の1件だけを出すため、保存先を替えた知らせは、保存の結果の知らせの後ろに足す。
+        知らせlist.extend(追った知らせlist);
         知らせlist
     }
 
