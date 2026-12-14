@@ -6,11 +6,11 @@
 use egui::{Color32, Pos2, Rect, Stroke, StrokeKind};
 use sengen_egui::{eguiの図形, 部品の描き手, 部品の状態, 部品を描く材料};
 
+use super::斜線の描き方::斜線を足す;
+
 const 角の半径の上限: f32 = 8.0; // 文字との横の余白が4論理画素のボタンでも、角の丸みが文字に掛からない大きさ
 const 輪郭の太さ: f32 = 1.2;
 const 入力中の輪郭の太さ: f32 = 2.0;
-const 斜線の間隔: f32 = 6.0;
-const 斜線の太さ: f32 = 1.0;
 const 押せないときの輪郭の濃さ: f32 = 0.6;
 const 入れてあって押せないときの塗りの濃さ: f32 = 0.55;
 const 印の太さ: f32 = 2.0;
@@ -30,8 +30,7 @@ impl 部品の描き手 for 切り替えの描き手 {
         let 角の半径 = 角の半径の上限.min(矩形.height() / 2.0);
         描画先.push(eguiの図形::rect_filled(矩形, 角の半径, calc塗りの色(状態, 見た目)));
         if 状態.使えないか() {
-            let 斜線の引き方 = Stroke::new(斜線の太さ, calc押せないときの線の色(見た目));
-            描画先.extend(calc斜線の両端list(斜線を引く範囲(矩形, 角の半径)).into_iter().map(|両端| eguiの図形::line_segment(両端, 斜線の引き方)));
+            斜線を足す(描画先, 斜線を引く範囲(矩形, 角の半径), calc押せないときの線の色(見た目));
         }
         if 状態.選ばれているか() {
             描画先.push(eguiの図形::line_segment(calc印の両端(矩形), Stroke::new(印の太さ, calc輪郭(状態, 見た目).color)));
@@ -75,21 +74,4 @@ fn calc印の両端(矩形: Rect) -> [Pos2; 2] {
 // 斜線を引く範囲。丸めた両端の外へ線がはみ出さないよう、左右を角の半径だけ、上下を輪郭の太さだけ内へ入れる。
 fn 斜線を引く範囲(矩形: Rect, 角の半径: f32) -> Rect {
     Rect::from_min_max(Pos2::new(矩形.left() + 角の半径, 矩形.top() + 輪郭の太さ), Pos2::new(矩形.right() - 角の半径, 矩形.bottom() - 輪郭の太さ))
-}
-
-// 範囲の中の、左下から右上へ上る斜線(x + y が一定の線)の両端の一覧。線は斜線の間隔ごとに引き、範囲の縁で切る。範囲に面積が無ければ空を返す。
-fn calc斜線の両端list(範囲: Rect) -> Vec<[Pos2; 2]> {
-    let mut 両端list = Vec::new();
-    if 範囲.width() <= 0.0 || 範囲.height() <= 0.0 {
-        return 両端list;
-    }
-    let 終わりの和 = 範囲.right() + 範囲.bottom();
-    let mut 和 = 範囲.left() + 範囲.top() + 斜線の間隔;
-    while 和 < 終わりの和 {
-        let 左端のx = 範囲.left().max(和 - 範囲.bottom());
-        let 右端のx = 範囲.right().min(和 - 範囲.top());
-        両端list.push([Pos2::new(左端のx, 和 - 左端のx), Pos2::new(右端のx, 和 - 右端のx)]);
-        和 += 斜線の間隔;
-    }
-    両端list
 }
