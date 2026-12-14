@@ -27,3 +27,15 @@ pub enum アセットの識別子の表へ入れなかったError {
 
 impl M不変Data for アセットの識別子の表へ入れなかったError {}
 impl MValueObject for アセットの識別子の表へ入れなかったError {}
+
+impl アセットの識別子の表へ入れなかったError {
+    // 先頭データか、ファイルの中身のうち識別子を書いた部分を読めなかった理由を、文にして包む。
+    pub(super) fn from読めなかった理由(理由: impl std::fmt::Display) -> Self {
+        Self::先頭データを読めない { 説明: 理由.to_string() }
+    }
+
+    // 新しい識別子を書き込めなかった理由を、文にして包む。
+    pub(super) fn from書き込めなかった理由(理由: impl std::fmt::Display) -> Self {
+        Self::新しい識別子を書き込めない { 説明: 理由.to_string() }
+    }
+}
