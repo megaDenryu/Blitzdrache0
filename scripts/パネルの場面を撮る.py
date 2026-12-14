@@ -17,6 +17,7 @@ Windows 専用である(ctypes で Win32 の入力と画面の取り込みを呼
 走らせる間は、マウスとキーボードに触れない。エディターのプロセスにだけ、環境変数 APPDATA を書き出し先の下の「作業用」の中へ、LOCALAPPDATA を書き出し先の下の「ログ」へ向けて渡す(利用者の設定フォルダーを触らず、初めて起動した状態になる。ログは消さずに残す)。
 起動の直後はエディターを前面にしない。入力を送る前と画面を取り込む前(場面・押す・打つ・撮るの各命令)に、エディターのウインドウが前面にあることを確かめ、前面でなければそこで前面にし、前面にできなければ入力を送らずに止まる。「--命令を受ける」だけで起動して「部品の木を書き出す」「題名を読む」だけを送るあいだは、入力も前面の奪取も起こらない。
 押す所は、画面の座標でなく、部品の名前(と、名前の付いた区画の中にあるか)で探す。名前で探せない所は、名前で探した部品の矩形からの相対の位置で書く。
+部品の木の矩形は、橋が節点ごとに読む(まとめて取ると、幅か高さが負の節点が1つあるだけで、木の全部が読めなくなる)。矩形を読めない・空・幅か高さが0以下の節点は、矩形が「無い」節点として扱う。押す所を探すときの候補には入れず(押せないため)、部品の木のファイルには矩形の4つの欄を空にして、矩形のある節点の後ろに書く(名前と種類が一覧との突き合わせに使える。捨てると、名前が出ていないのか大きさが無いのかが分からなくなる)。
 押した直後と起動の直後は、部品の木が次のフレームまで古いので、見つかるまで木を読み直して探し直す。探し直す回数の上限を超えたら、探した名前と区画を書き、そのときの部品の木を「<書き出し先>/部品の木_探せなかった.tsv」へ書いて止まる。
 
 画面の作りが変わったときに直すのは、「エディターの側の値の写し」(プロジェクトの目印の版・起動の引数)と、「場面の表」(変数 `場面List` と、その前の定数)である。部品の名前を変えたら、場面の表の名前の文字を直す。
@@ -88,7 +89,7 @@ class 矩形:
 
 
 class 部品の種類(Enum):
-    """UI Automation の ControlType の名前の末尾。画面の読み上げの役から決まる(egui のボタン・選択ボタンは Button、文字は Text、一行テキスト入力は Edit、チェックボックスは CheckBox、選択欄は ComboBox、数値入力は Spinner と見込んでいる)。"""
+    """UI Automation の ControlType の名前の末尾。画面の読み上げの役から決まる(egui のボタン・選択ボタンは Button、文字は Text、一行テキスト入力は Edit、チェックボックスは CheckBox、選択欄は ComboBox、数値入力は Spinner と見込んでいる)。最初の画面の部品の木を読むと、ボタン・文字・入力欄・チェック・数値欄は見込みどおりの種類で出た(選択欄は最初の画面に無く、まだ読んでいない)。ほかに、枠・区画・枠の境・シーンビューの内側は Custom(区画と枠は名前が「<題名>の枠」)、数値入力に付くスライダーは Slider(名前無し)として出るが、押す相手に選ばないので、この列挙には入れない。"""
     ボタン = "Button"
     文字 = "Text"
     入力欄 = "Edit"
@@ -1100,7 +1101,6 @@ Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public static cl
 $cache = New-Object System.Windows.Automation.CacheRequest
 $cache.Add([System.Windows.Automation.AutomationElement]::NameProperty)
 $cache.Add([System.Windows.Automation.AutomationElement]::ControlTypeProperty)
-$cache.Add([System.Windows.Automation.AutomationElement]::BoundingRectangleProperty)
 $cache.TreeScope = [System.Windows.Automation.TreeScope]::Element
 [Console]::Out.WriteLine('READY')
 [Console]::Out.Flush()
@@ -1114,12 +1114,21 @@ while ($true) {
             $root = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
             $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
             $builder = New-Object System.Text.StringBuilder
+            # 矩形は CacheRequest へ入れない。幅か高さが負の節点が1つあると、System.Windows.Rect へ変える所で FindAll ごと例外になり、木の残りも読めなくなる。矩形は節点ごとに読み、読めない・空の節点は矩形の欄を空にして出す。
             foreach ($element in $all) {
-                $rect = $element.Cached.BoundingRectangle
-                if ($rect.IsEmpty) { continue }
-                $name = ($element.Cached.Name -replace "[`t`r`n]", ' ')
+                $name =($element.Cached.Name -replace "[`t`r`n]", ' ')
                 $type = $element.Cached.ControlType.ProgrammaticName
-                [void]$builder.AppendLine(("{0}`t{1}`t{2}`t{3}`t{4}`t{5}" -f $name, $type, [int][Math]::Round($rect.Left), [int][Math]::Round($rect.Top), [int][Math]::Round($rect.Width), [int][Math]::Round($rect.Height)))
+                $fields = ''
+                try {
+                    $rect = $element.Current.BoundingRectangle
+                    if (-not $rect.IsEmpty) {
+                        $fields = ("{0}`t{1}`t{2}`t{3}" -f [int][Math]::Round($rect.Left), [int][Math]::Round($rect.Top), [int][Math]::Round($rect.Width), [int][Math]::Round($rect.Height))
+                    }
+                } catch {
+                    $fields = ''
+                }
+                if ($fields -eq '') { $fields = "`t`t`t" }
+                [void]$builder.AppendLine(("{0}`t{1}`t{2}" -f $name, $type, $fields))
             }
             [Console]::Out.Write($builder.ToString())
         } finally {
@@ -1139,10 +1148,23 @@ CREATE_NO_WINDOW = 0x08000000  # 子のプロセスが窓を出して前面を�
 
 @dataclass(frozen=True)
 class 節点:
-    """UI Automation の木の節点1つ。矩形は主ディスプレイの物理画素である。"""
+    """UI Automation の木の節点1つで、押せる大きさの矩形を持つもの。矩形は主ディスプレイの物理画素である。"""
     名前: str
     種類: str  # ControlType の名前の末尾(Button・Text など)
     矩形: 矩形
+
+
+@dataclass(frozen=True)
+class 矩形の無い節点:
+    """矩形を読めなかった・空だった・幅か高さが0以下だった節点。押す相手に選べないので、部品の解決には渡さず、部品の木のファイルにだけ矩形を空にして書く(egui の節点には大きさの無いものがある)。"""
+    名前: str
+    種類: str
+
+
+@dataclass(frozen=True)
+class 部品の木:
+    節点List: tuple[節点, ...]
+    矩形の無い節点List: tuple[矩形の無い節点, ...]
 
 
 def 橋の出力を読み続ける(出力: "subprocess.Popen[bytes]", 行Queue: "queue.Queue[str | None]") -> None:
@@ -1153,15 +1175,21 @@ def 橋の出力を読み続ける(出力: "subprocess.Popen[bytes]", 行Queue: 
     行Queue.put(None)
 
 
-def 節点を読み取る(行: str) -> 節点:
+def 節点を読み取る(行: str) -> 節点 | 矩形の無い節点:
     欄List = 行.split("\t")
     if len(欄List) != 6:
         raise 場面の撮影Error(f"UI Automation の橋の出力を読めなかった: {行!r}")
+    名前 = 欄List[0]
+    種類 = 欄List[1].removeprefix("ControlType.")
+    if all(欄 == "" for 欄 in 欄List[2:]):
+        return 矩形の無い節点(名前, 種類)
     try:
         左, 上, 幅, 高さ = (int(欄) for 欄 in 欄List[2:])
     except ValueError as 理由:
         raise 場面の撮影Error(f"UI Automation の橋の出力の矩形を読めなかった: {行!r}") from 理由
-    return 節点(欄List[0], 欄List[1].removeprefix("ControlType."), 矩形(左, 上, 幅, 高さ))
+    if 幅 <= 0 or 高さ <= 0:
+        return 矩形の無い節点(名前, 種類)
+    return 節点(名前, 種類, 矩形(左, 上, 幅, 高さ))
 
 
 class UIAutomationの橋:
@@ -1197,21 +1225,26 @@ class UIAutomationの橋:
             raise 場面の撮影Error(f"UI Automation の橋が準備できなかった: {行!r}")
         return 行
 
-    def 木を読む(self, ウインドウのハンドル: int) -> list[節点]:
+    def 木を読む(self, ウインドウのハンドル: int) -> 部品の木:
         assert self.プロセス.stdin is not None
         try:
             self.プロセス.stdin.write(f"{ウインドウのハンドル}\n".encode("ascii"))
             self.プロセス.stdin.flush()
         except OSError as 理由:
             raise 橋が止まったError(f"UI Automation の橋のプロセスへ書けなかった(橋が終わっている): {理由}") from 理由
-        結果List: list[節点] = []
+        節点List: list[節点] = []
+        矩形の無い節点List: list[矩形の無い節点] = []
         while True:
             行 = self.次の行を待つ(橋の応答を待つ上限秒)
             if 行 == "END":
-                return 結果List
+                return 部品の木(tuple(節点List), tuple(矩形の無い節点List))
             if 行.startswith("ERROR\t"):
                 raise 場面の撮影Error(f"UI Automation で部品の木を読めなかった: {行[6:]}")
-            結果List.append(節点を読み取る(行))
+            読んだ節点 = 節点を読み取る(行)
+            if isinstance(読んだ節点, 節点):
+                節点List.append(読んだ節点)
+            else:
+                矩形の無い節点List.append(読んだ節点)
 
     def 閉じる(self) -> None:
         with contextlib.suppress(OSError):
@@ -1353,7 +1386,7 @@ class 実行中のエディター:
     橋: UIAutomationの橋
     書き出し先: Path
 
-    def 木を読む(self) -> list[節点]:
+    def 木を読む(self) -> 部品の木:
         return self.橋.木を読む(self.ハンドル)
 
     def 脇の位置(self) -> 点:
@@ -1365,32 +1398,34 @@ class 実行中のエディター:
         return 位置
 
 
-def 部品の木をファイルへ書く(節点List: list[節点], 原点: 点, 出力先: Path) -> None:
-    """名前・種類・矩形(クライアント領域の左上を原点にした物理画素)を、タブ区切りで書く。"""
+def 部品の木をファイルへ書く(木: 部品の木, 原点: 点, 出力先: Path) -> None:
+    """名前・種類・矩形(クライアント領域の左上を原点にした物理画素)を、タブ区切りで書く。矩形の無い節点は、矩形の4つの欄を空にして、矩形のある節点の後ろに書く。"""
     行List = ["名前\t種類\t左\t上\t幅\t高さ"]
-    for 今の節点 in 節点List:
+    for 今の節点 in 木.節点List:
         矩形の値 = 今の節点.矩形
         行List.append(f"{今の節点.名前}\t{今の節点.種類}\t{矩形の値.左 - 原点.x}\t{矩形の値.上 - 原点.y}\t{矩形の値.幅}\t{矩形の値.高さ}")
+    for 矩形の無い節 in 木.矩形の無い節点List:
+        行List.append(f"{矩形の無い節.名前}\t{矩形の無い節.種類}\t\t\t\t")
     出力先.write_text("\n".join(行List) + "\n", encoding="utf-8")
 
 
-def 探せなかった理由を書いて止める(エディター: 実行中のエディター, 節点List: list[節点], 位置: 場所) -> 場面の撮影Error:
+def 探せなかった理由を書いて止める(エディター: 実行中のエディター, 木: 部品の木, 位置: 場所) -> 場面の撮影Error:
     出力先 = エディター.書き出し先 / "部品の木_探せなかった.tsv"
-    部品の木をファイルへ書く(節点List, readクライアント領域の原点(エディター.ハンドル), 出力先)
+    部品の木をファイルへ書く(木, readクライアント領域の原点(エディター.ハンドル), 出力先)
     return 場面の撮影Error(f"部品を {探す回数の上限} 回探し直しても見つからなかった: {場所を説明する(位置)}。そのときの部品の木: {出力先}")
 
 
 def 場所の画面の位置を決める(エディター: 実行中のエディター, 位置: 場所) -> 点:
     """木を読み直しながら、場所が見つかるまで探す。押した直後と起動の直後は木が古いので、上限の回数まで待って探し直す。"""
-    節点List: list[節点] = []
+    読んだ木 = 部品の木((), ())
     for _ in range(探す回数の上限):
-        節点List = エディター.木を読む()
-        見つけた位置 = 場所を解決する(節点List, 位置)
+        読んだ木 = エディター.木を読む()
+        見つけた位置 = 場所を解決する(list(読んだ木.節点List), 位置)
         if 見つけた位置 is not None:
             checkクライアント領域の内か(エディター, 見つけた位置, 位置)
             return 見つけた位置
         time.sleep(探し直す待ち秒)
-    raise 探せなかった理由を書いて止める(エディター, 節点List, 位置)
+    raise 探せなかった理由を書いて止める(エディター, 読んだ木, 位置)
 
 
 def checkクライアント領域の内か(エディター: 実行中のエディター, 画面の位置: 点, 位置: 場所) -> None:
@@ -1545,14 +1580,14 @@ def 画像を撮る(エディター: 実行中のエディター, 名前: str, �
 
 def 枠の矩形を待って探す(エディター: 実行中のエディター, 題名: str) -> 矩形:
     """枠の節点が見つかるまで木を読み直す。"""
-    節点List: list[節点] = []
+    読んだ木 = 部品の木((), ())
     for _ in range(探す回数の上限):
-        節点List = エディター.木を読む()
-        見つけた = 枠の節点を探す(節点List, 題名)
+        読んだ木 = エディター.木を読む()
+        見つけた = 枠の節点を探す(list(読んだ木.節点List), 題名)
         if 見つけた is not None:
             return 見つけた.矩形
         time.sleep(探し直す待ち秒)
-    raise 探せなかった理由を書いて止める(エディター, 節点List, 中央(枠(題名)))
+    raise 探せなかった理由を書いて止める(エディター, 読んだ木, 中央(枠(題名)))
 
 
 def 切り出す矩形を求める(エディター: 実行中のエディター, 切り出す枠List: tuple[str, ...], 原点: 点) -> 矩形:
