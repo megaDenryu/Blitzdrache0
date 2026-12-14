@@ -69,7 +69,7 @@ impl 外の様子の見張り {
         今: Instant,
     ) -> 外の様子を調べた後の結果 {
         self.時機.on調べた(今);
-        let ファイルlist = 管理.外の様子を調べたファイルlist();
+        let ファイルlist = 管理.開いているファイルの外の様子list();
         let 開いている識別子list: Vec<_> = ファイルlist.iter().map(開いているファイルの外の様子::識別子).collect();
         self.記憶map.retain(|識別子, _| 開いている識別子list.contains(識別子));
         let mut 結果 = 外の様子を調べた後の結果::default();
