@@ -1,5 +1,5 @@
 import { div, DivC } from 'sengen-ui'
-import type { 文字の欄の宛先 } from '../操作/index.ts'
+import type { 文字の欄の変更先 } from '../操作/index.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
 import { 下書き状態欄 } from './下書き状態欄.ts'
 import { 欄の見出しのクラス, 見出し付きの欄のクラス } from './style.css.ts'
@@ -17,8 +17,8 @@ export class 見出し付きの複数行欄 extends DivC {
         this.childs([div({ class: 欄の見出しのクラス, text: 見出し }), this.入力欄, this.状態欄])
     }
 
-    映す(宛先: 文字の欄の宛先): void {
-        this.入力欄.映す(宛先)
-        this.状態欄.映す(宛先)
+    映す(変更先: 文字の欄の変更先): void {
+        this.入力欄.映す(変更先)
+        this.状態欄.映す(変更先)
     }
 }

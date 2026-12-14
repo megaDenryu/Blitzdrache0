@@ -1,5 +1,5 @@
 export type { 下書き, 下書きの状態 } from './下書き帳.ts'
-export type { 欄の鍵, 文字の欄の宛先 } from './文字の欄の宛先.ts'
+export type { 欄の鍵, 文字の欄の変更先 } from './文字の欄の変更先.ts'
 export type { 仕様の操作 } from './送る操作.ts'
 export type { 消した要素 } from './消した要素.ts'
 export type { 仕様編集の窓口 } from './映した内容と窓口.ts'
