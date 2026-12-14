@@ -18,7 +18,7 @@ export class カラムのチップ extends DivC {
     private readonly 型の選択欄: カラム型の選択欄
     private readonly 接頭辞の枠 = div({ class: チップの項目のクラス })
     private readonly 選択肢の枠 = div({ class: チップの項目のクラス })
-    private 宛先: { readonly 位置: バリアントの位置; readonly カラム位置: number } | undefined
+    private 変更先: { readonly 位置: バリアントの位置; readonly カラム位置: number } | undefined
 
     constructor(状態: 仕様編集のページの状態, 操作: 仕様編集の操作係) {
         super({ class: カラムのチップのクラス })
@@ -28,7 +28,7 @@ export class カラムのチップ extends DivC {
         this.型の選択欄 = new カラム型の選択欄(操作)
         const 削除のボタン = new 押せるボタン('×').addClass(チップの削除のクラス).setAttribute('aria-label', 'カラムを削除')
         削除のボタン.onClick(() => {
-            if (this.宛先 !== undefined) 操作.定義.カラムを削除する(this.宛先.位置, this.宛先.カラム位置)
+            if (this.変更先 !== undefined) 操作.定義.カラムを削除する(this.変更先.位置, this.変更先.カラム位置)
         })
         this.childs([
             div({ class: チップの項目のクラス }).child(this.キーの欄),
@@ -40,7 +40,7 @@ export class カラムのチップ extends DivC {
     }
 
     映す(位置: バリアントの位置, カラム位置: number, カラム: 仕様カラム素データ, 値オブジェクト: readonly 値オブジェクト素データ[], ファイル: 仕様データの素データ): void {
-        this.宛先 = { 位置, カラム位置 }
+        this.変更先 = { 位置, カラム位置 }
         this.キーの欄.映す(new カラムの欄(位置, カラム位置, 'キー'), ファイル)
         this.型の選択欄.映す(位置, カラム位置, カラム.type, 値オブジェクト)
         this.接頭辞の欄.映す(new カラムの欄(位置, カラム位置, '接頭辞'), ファイル)

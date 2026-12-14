@@ -1,6 +1,6 @@
 import { DivC, SpanC } from 'sengen-ui'
 import { 押せるボタン } from '../../../シェル/道具のページの契約/index.ts'
-import type { 文字の欄の宛先 } from '../操作/index.ts'
+import type { 文字の欄の変更先 } from '../操作/index.ts'
 import type { 下書きの状態, 人物定義のページの状態 } from '../ページの状態/index.ts'
 import { 下書きの状態の属性, 下書き状態欄のクラス, 相手の今の値のクラス } from './style.css.ts'
 
@@ -8,7 +8,7 @@ import { 下書きの状態の属性, 下書き状態欄のクラス, 相手の�
 // 未送信は送り直すか捨てるかを、食い違ったは今の値へ付け替えるか捨てるかを選ぶ。入力中と下書きが無いときは何も出さない。
 // 食い違ったときは、相手が書いた今の値も出す(付け替える前に、相手の文を読めるようにするため)。
 export class 下書き状態欄 extends DivC {
-    private 宛先: 文字の欄の宛先 | undefined
+    private 変更先: 文字の欄の変更先 | undefined
     private 状態の今: 下書きの状態 | undefined
     private 相手の今の値の今: string | undefined
     private readonly 文言 = new SpanC()
@@ -19,16 +19,16 @@ export class 下書き状態欄 extends DivC {
 
     constructor(private readonly 状態: 人物定義のページの状態) {
         super({ class: 下書き状態欄のクラス })
-        this.送り直すボタン.onClick(() => this.宛先があれば((宛先) => 状態.確定する(宛先)))
-        this.付け替えるボタン.onClick(() => this.宛先があれば((宛先) => 状態.下書きを今の値へ付け替える(宛先)))
-        this.捨てるボタン.onClick(() => this.宛先があれば((宛先) => 状態.下書きを捨てる(宛先)))
+        this.送り直すボタン.onClick(() => this.変更先があれば((変更先) => 状態.確定する(変更先)))
+        this.付け替えるボタン.onClick(() => this.変更先があれば((変更先) => 状態.下書きを今の値へ付け替える(変更先)))
+        this.捨てるボタン.onClick(() => this.変更先があれば((変更先) => 状態.下書きを捨てる(変更先)))
         this.childs([this.文言, this.相手の今の値, this.送り直すボタン, this.付け替えるボタン, this.捨てるボタン])
     }
 
-    映す(宛先: 文字の欄の宛先): void {
-        this.宛先 = 宛先
-        const 状態 = this.状態.下書き(宛先)?.状態
-        const 相手の値 = 状態 === '食い違った' ? this.状態.映した値(宛先) : undefined
+    映す(変更先: 文字の欄の変更先): void {
+        this.変更先 = 変更先
+        const 状態 = this.状態.下書き(変更先)?.状態
+        const 相手の値 = 状態 === '食い違った' ? this.状態.映した値(変更先) : undefined
         if (状態 === this.状態の今 && 相手の値 === this.相手の今の値の今) return
         this.状態の今 = 状態
         this.相手の今の値の今 = 相手の値
@@ -59,7 +59,7 @@ export class 下書き状態欄 extends DivC {
         }
     }
 
-    private 宛先があれば(操作: (宛先: 文字の欄の宛先) => void): void {
-        if (this.宛先 !== undefined) 操作(this.宛先)
+    private 変更先があれば(操作: (変更先: 文字の欄の変更先) => void): void {
+        if (this.変更先 !== undefined) 操作(this.変更先)
     }
 }

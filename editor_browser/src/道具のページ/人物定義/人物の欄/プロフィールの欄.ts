@@ -1,6 +1,6 @@
 import { div, DivC } from 'sengen-ui'
 import type { 動機の素データ } from '../../../生成/人物定義.ts'
-import type { 文字の欄の宛先 } from '../操作/index.ts'
+import type { 文字の欄の変更先 } from '../操作/index.ts'
 import type { 人物定義のページの状態 } from '../ページの状態/index.ts'
 import { 高い枠のクラス } from '../文字の欄/style.css.ts'
 import { 見出し付きの一行欄 } from '../文字の欄/見出し付きの一行欄.ts'
@@ -9,9 +9,9 @@ import { 区画の枠のクラス } from '../共通/区画の枠.css.ts'
 import { 区画の見出しのクラス } from './style.css.ts'
 import { 動機の欄 } from './動機の欄.ts'
 
-const 設定の宛先: 文字の欄の宛先 = { 種類: '設定' }
-const 口調の宛先: 文字の欄の宛先 = { 種類: '口調' }
-const 劇薬の種の宛先: 文字の欄の宛先 = { 種類: '劇薬の種' }
+const 設定の変更先: 文字の欄の変更先 = { 種類: '設定' }
+const 口調の変更先: 文字の欄の変更先 = { 種類: '口調' }
+const 劇薬の種の変更先: 文字の欄の変更先 = { 種類: '劇薬の種' }
 
 // プロフィールの欄とは、人物の設定・口調・劇薬の種・動機を書く欄のことである。どれも省いてよく、空にすると書かないことになる。劇薬の種は改行を含められない。
 export class プロフィールの欄 extends DivC {
@@ -30,9 +30,9 @@ export class プロフィールの欄 extends DivC {
     }
 
     映す(動機: 動機の素データ | null): void {
-        this.設定の欄.映す(設定の宛先)
-        this.口調の欄.映す(口調の宛先)
-        this.劇薬の種の欄.映す(劇薬の種の宛先)
+        this.設定の欄.映す(設定の変更先)
+        this.口調の欄.映す(口調の変更先)
+        this.劇薬の種の欄.映す(劇薬の種の変更先)
         this.動機の欄.映す(動機)
     }
 }

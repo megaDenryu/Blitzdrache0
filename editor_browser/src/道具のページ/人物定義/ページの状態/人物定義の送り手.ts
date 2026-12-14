@@ -62,7 +62,7 @@ export class 人物定義の送り手 {
         try {
             switch (要求.種類) {
                 case '文字の欄の確定':
-                    await this.文字の欄の送り手.送る(要求.宛先, 要求.文, 先)
+                    await this.文字の欄の送り手.送る(要求.変更先, 要求.文, 先)
                     break
                 case '操作':
                     await this.操作を送る(要求.コマンド, 要求.受けたときの位置がずれた回数, 先)

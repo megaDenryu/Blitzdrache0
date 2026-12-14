@@ -9,7 +9,7 @@ import { 知らない区切りの一覧 } from '../知らない区切りの一�
 import { 表示の切り替え } from '../表示の切り替え/表示の切り替え.ts'
 import { 警告の一覧 } from '../警告の一覧/警告の一覧.ts'
 import { 進行の表 } from '../進行の表/進行の表.ts'
-import { 宛先の無くなった下書きの欄 } from './宛先の無くなった下書きの欄.ts'
+import { 変更先の無くなった下書きの欄 } from './変更先の無くなった下書きの欄.ts'
 import { 操作を送らなかった知らせ欄 } from './操作を送らなかった知らせ欄.ts'
 import { 区画の場所 } from './区画の場所.ts'
 import { 上端の場所のクラス } from './style.css.ts'
@@ -29,7 +29,7 @@ export class 人物定義の部品群 {
     private readonly 上端の欄: 上端の欄
     private readonly 表示の切り替え: 表示の切り替え
     private readonly 知らせ欄: 操作を送らなかった知らせ欄
-    private readonly 下書きの欄: 宛先の無くなった下書きの欄
+    private readonly 下書きの欄: 変更先の無くなった下書きの欄
     private readonly 人物の欄: 人物の欄
     private readonly 知らない区切りの一覧: 知らない区切りの一覧
     private readonly 進行の表: 進行の表
@@ -42,7 +42,7 @@ export class 人物定義の部品群 {
         this.上端の欄 = new 上端の欄(状態)
         this.表示の切り替え = new 表示の切り替え(状態)
         this.知らせ欄 = new 操作を送らなかった知らせ欄(状態)
-        this.下書きの欄 = new 宛先の無くなった下書きの欄(状態)
+        this.下書きの欄 = new 変更先の無くなった下書きの欄(状態)
         this.人物の欄 = new 人物の欄(状態)
         this.知らない区切りの一覧 = new 知らない区切りの一覧(状態)
         this.進行の表 = new 進行の表(状態)

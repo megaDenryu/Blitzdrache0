@@ -15,7 +15,7 @@ export class 値オブジェクトのチップ extends DivC {
     private readonly 選択肢の欄: 文字の欄
     private readonly 基底型の選択欄: 基底型の選択欄
     private readonly 選択肢の枠 = div({ class: チップの項目のクラス })
-    private 宛先: { readonly シート識別子: string; readonly 位置: number } | undefined
+    private 変更先: { readonly シート識別子: string; readonly 位置: number } | undefined
 
     constructor(状態: 仕様編集のページの状態, 操作: 仕様編集の操作係) {
         super({ class: 値オブジェクトのチップのクラス })
@@ -24,7 +24,7 @@ export class 値オブジェクトのチップ extends DivC {
         this.基底型の選択欄 = new 基底型の選択欄(操作)
         const 削除のボタン = new 押せるボタン('×').addClass(チップの削除のクラス).setAttribute('aria-label', '値オブジェクトを削除')
         削除のボタン.onClick(() => {
-            if (this.宛先 !== undefined) 操作.定義.値オブジェクトを削除する(this.宛先.シート識別子, this.宛先.位置)
+            if (this.変更先 !== undefined) 操作.定義.値オブジェクトを削除する(this.変更先.シート識別子, this.変更先.位置)
         })
         this.childs([
             div({ class: チップの項目のクラス }).child(this.名前の欄),
@@ -35,7 +35,7 @@ export class 値オブジェクトのチップ extends DivC {
     }
 
     映す(シート識別子: string, 位置: number, 値オブジェクト: 値オブジェクト素データ, ファイル: 仕様データの素データ): void {
-        this.宛先 = { シート識別子, 位置 }
+        this.変更先 = { シート識別子, 位置 }
         this.名前の欄.映す(new 値オブジェクトの欄(シート識別子, 位置, '名前'), ファイル)
         this.基底型の選択欄.映す(シート識別子, 位置, 値オブジェクト.baseType)
         this.選択肢の欄.映す(new 値オブジェクトの欄(シート識別子, 位置, '選択肢'), ファイル)

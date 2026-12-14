@@ -29,7 +29,7 @@ export const 送れなかった理由欄のクラス = style({
 
 globalStyle(`${送れなかった理由欄のクラス}[hidden]`, { display: 'none' })
 
-export const 宛先の無くなった下書きの通知欄のクラス = style({
+export const 変更先の無くなった下書きの通知欄のクラス = style({
     display: 'flex',
     flexDirection: 'column',
     gap: '8px',
@@ -40,6 +40,6 @@ export const 宛先の無くなった下書きの通知欄のクラス = style({
     ':empty': { display: 'none' },
 })
 
-export const 宛先の無くなった下書きの行のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
+export const 変更先の無くなった下書きの行のクラス = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' })
 
-export const 宛先の無くなった下書きの文のクラス = style({ flex: '1 1 12em', minWidth: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
+export const 変更先の無くなった下書きの文のクラス = style({ flex: '1 1 12em', minWidth: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
