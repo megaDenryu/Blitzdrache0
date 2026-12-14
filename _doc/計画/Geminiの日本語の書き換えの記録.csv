@@ -2526,13 +2526,13 @@ crates/blitz_editor/src/イベントループの受け手def/入口ごとの受�
 crates/blitz_editor/src/イベントループの受け手def/全部保存した結果def.rs,596b3be07db6d41c706439f845f0763521eb5b63,2026-12-14
 crates/blitz_editor/src/イベントループの受け手def/再生の層への入口.rs,7ea855e05add5741a57b48b9c77a016724b76679,2026-12-14
 crates/blitz_editor/src/イベントループの受け手def/再生を始める前の手順def.rs,fffdd1565639e2f68297b46991fd0ca2976f4aa7,2026-12-14
-crates/blitz_editor/src/イベントループの受け手def/再生を始める前の未保存の確認.rs,338351ace35c4520ef41b04d511ccbfc441fbef3,2026-12-14
+crates/blitz_editor/src/イベントループの受け手def/再生を始める前の未保存の確認.rs,a5360fa6a5020237c1b707e44022ba8b76fe203c,2026-12-14
 crates/blitz_editor/src/イベントループの受け手def/実行ファイルのフォルダーのパスの宣言.rs,45847e5e8d216485965208a3569cbfbcd75f24a1,2026-12-08
-crates/blitz_editor/src/イベントループの受け手def/未保存のファイルの保存.rs,539c855e398675e2b9965ac5a4351a36d6733870,2026-12-14
+crates/blitz_editor/src/イベントループの受け手def/未保存のファイルの保存.rs,aeede73138f9b434f980ae87bda0fa5dc12d08be,2026-12-14
 crates/blitz_editor/src/イベントループの受け手def/自動保存の復旧の仕方def.rs,bcc55a1a4f4a3b3508dc88151a483c5bebc82cf5,2026-12-08
 crates/blitz_editor/src/イベントループの受け手def/要求を受けて返す係def.rs,1afc048cfd2c743fba8b95caa479fc53c45810a2,2026-12-08
 crates/blitz_editor/src/イベントループの受け手def/起動のときの自動保存の復旧.rs,d4f78171cd3c0fe977fc400b3c4dd982359ba794,2026-12-14
-crates/blitz_editor/src/イベントループの受け手def/閉じる前に未保存のファイルを確認する流れ.rs,dc1f91b5668a411ecd0ed23c013dc972daca3451,2026-12-14
+crates/blitz_editor/src/イベントループの受け手def/閉じる前に未保存のファイルを確認する流れ.rs,ec1256a98f3a36d24fbe043cc96ee797efdd39a2,2026-12-14
 crates/blitz_editor/src/イベントループの受け手def/閉じる要求の受け付けdef.rs,02b79ebee074e8b731d4542a49606194c4054c83,2026-12-08
 crates/blitz_editor/src/イベントループの終わり方result.rs,e97c14a7d92464e08c0943853c0d69110050396b,2026-12-08
 crates/blitz_editor/src/ウインドウのある起動def.rs,c5aaf57774c5be493486be62a56474cb7b6cb04e,2026-12-14
@@ -2631,7 +2631,7 @@ crates/blitz_editor/src/エディターdef/世界の選択を外す.rs,abb4dfa0d
 crates/blitz_editor/src/エディターdef/並べ方へ揃えるときに借りるものdef.rs,84cfce925073004033d2a982277d79a064e5e301,2026-12-14
 crates/blitz_editor/src/エディターdef/保存先を聞く窓口def.rs,c2edba1363457bcd5759219489f44600e08d43aa,2026-12-14
 crates/blitz_editor/src/エディターdef/保存先を聞く窓口def/ファイルを置き換えて行う.rs,384d22e9be9cdab2afe89320435c98de5b0c7e92,2026-12-14
-crates/blitz_editor/src/エディターdef/保存先を聞く窓口def/ファイルを置き換えて行う操作def.rs,c8adb4c11f36d8d49e8275b665c9c3c9236b7f6a,2026-12-14
+crates/blitz_editor/src/エディターdef/保存先を聞く窓口def/ファイルを置き換えて行う操作def.rs,724dcab142bf915a17cfe9b9ad5d67ff170f08bf,2026-12-14
 crates/blitz_editor/src/エディターdef/保存先を聞く窓口def/保存先の聞き方def.rs,f2e6d7dcea11b4853561196d6e9f1caabe9b98a4,2026-12-14
 crates/blitz_editor/src/エディターdef/保存先を聞く窓口def/保存先の聞き方の判定def.rs,3055948e236554aa0fb5584fc15026b5ab0e726e,2026-12-14
 crates/blitz_editor/src/エディターdef/保存先を聞く窓口def/保存先を聞いて行ったresult.rs,67782662b9c0a672444d5d69ee64ca8ddcdf5b31,2026-12-14
@@ -2964,7 +2964,7 @@ crates/blitz_editor/src/ログの書き手とフックの登録.rs,37a4628676d05
 crates/blitz_editor/src/人が編集する起動のプロジェクト.rs,32af9d6c3cf83331fb54342edd4bb9925f8c4d8d,2026-12-08
 crates/blitz_editor/src/使い始めたプロジェクトdef.rs,fc6cd901dd838cfe57ce5d8df97a0568b1a66b2e,2026-12-08
 crates/blitz_editor/src/使い始めたプロジェクトフォルダーdef.rs,e5a1459bebe789544956c233d275a04831f89330,2026-12-08
-crates/blitz_editor/src/保存先を選ばせる流れdef.rs,f82d75e28b2532b83830e4b071f29205f418e60b,2026-12-14
+crates/blitz_editor/src/保存先を選ばせる流れdef.rs,d97a02258533c0ffdfd81e60c5ff52e952251889,2026-12-14
 crates/blitz_editor/src/入口ごとの描き終えた値def.rs,fab85ef65a2b801fef693ce3377aef02550a4ce3,2026-12-08
 crates/blitz_editor/src/再描画の予定def.rs,658fee4987ab3c182d5cfa90f6ea452e2e95814a,2026-12-08
 crates/blitz_editor/src/再描画の予定def/描画を終えた報告def.rs,3c8f57755c3c2c88e2477dde6ec7c6ed513d77b4,2026-12-08
@@ -3089,9 +3089,10 @@ crates/blitz_editor/src/描く工程の取り決め/シーンビューごとの3
 crates/blitz_editor/src/描く工程の取り決め/先頭の手順の出どころ.rs,72d7d731e4f62abed03e403a528fc986ddbf5d84,2026-12-08
 crates/blitz_editor/src/描く工程の取り決め/描く視点の番号を付けた視点ごとの入力def.rs,9e7058a28041656259f2ce617554e8ba54dd4f18,2026-12-08
 crates/blitz_editor/src/断られた保存への対処を行う流れdef.rs,1b1dc5a60689ab3f301a02cce6e2f530482ec3d0,2026-12-14
-crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def.rs,5da19f5d2e6ce307ec45a401f36a5d4e736dd996,2026-12-14
+crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def.rs,54842e9d3ef9ae69d4d1b3e7707f5c57c6066746,2026-12-14
+crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def/ファイルを足す流れdef.rs,78a0cc4a4e3501c69071863a66cd7b20baed20ad,2026-12-14
 crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def/書き終えた保存を当てた結果def.rs,91fa3abdc73d4124767ab7826ff84bc414319a82,2026-12-13
-crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def/確認対象のファイルの範囲def.rs,6f4cb8c244c020d253577c09f890594191459cae,2026-12-14
+crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def/確認対象のファイルの範囲def.rs,9f4ba106df0a34dd1c9ed946efbc140fa66938e9,2026-12-14
 crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def/編集中のファイルの追加error.rs,3e38cbb549db8950a83e1d49576a6c82798c1eae,2026-12-08
 crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def/編集中のファイルの追加result.rs,332b1df31dda04a0a5bd8ef701a39aad59898723,2026-12-08
 crates/blitz_editor/src/書き換えのために借りた開いているファイルの管理def/編集中のファイルへの操作result.rs,4a46951c7558cf6f32a9e32dac2d9a753ff919b4,2026-12-08
