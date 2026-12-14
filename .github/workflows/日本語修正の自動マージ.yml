@@ -52,7 +52,7 @@ jobs:
           MAX_LINES=6000
 
           files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate \
-            --jq '.[] | [.filename, (.previous_filename // ""), (.additions + .deletions)] | @tsv')
+            --jq '.[] | [.filename, (.previous_filename // "-"), (.additions + .deletions)] | @tsv')
           count=$(printf '%s\n' "$files" | grep -c . || true)
           lines=$(printf '%s\n' "$files" | awk -F'\t' '{s+=$3} END {print s+0}')
           echo "変えたファイル: $count 件、行: $lines"
@@ -64,6 +64,8 @@ jobs:
           printf '%s\n' "$files" | cut -f1 | grep -qxF "$LEDGER" || fail "書き換えの記録の CSV を変えていない"
 
           while IFS=$'\t' read -r path prev _; do
+            # 改名でない行は前の名前が "-"(タブは IFS の空白なので、空の欄は詰められて行の数が前の名前に入ってしまう)
+            [ "$prev" = "-" ] && prev=""
             for p in "$path" $prev; do
               case "$p" in
                 .github/*|.claude/*|*/build.rs|build.rs|Cargo.toml|*/Cargo.toml|Cargo.lock|rust-toolchain*|*/package.json|*/package-lock.json|.gitmodules|*/submodules/*)
