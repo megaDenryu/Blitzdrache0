@@ -33,6 +33,6 @@ fn パネルを置いたウインドウのポインタが矩形の中にある�
             let ビューポート = メインでないウインドウのビューポートの識別子(容器の識別子, 番号);
             画面の部品の状態.input_for(ビューポート, |入力| 入力.pointer.interact_pos()).is_some_and(|位置| 矩形.contains(位置))
         }
-        Some(ウインドウの識別子::メイン) | None => 画面の部品の状態.rect_contains_pointer(パネルを描く層::egui上の層(), 矩形),
+        Some(ウインドウの識別子::メイン) | None => 画面の部品の状態.rect_contains_pointer(パネルを描く層::パネルの地の層(), 矩形),
     }
 }
