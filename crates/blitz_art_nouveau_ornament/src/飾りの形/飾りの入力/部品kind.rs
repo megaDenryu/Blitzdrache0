@@ -41,16 +41,60 @@ impl MValueObject for 部品Kind {}
 impl 部品Kind {
     /// ポインタが乗ったときに塗りと線の色が替わる種類か。ダイアログとウインドウの題の行は、枠でなく中の部品が反応するので替わらない。
     pub const fn ポインタが乗ったときに色が替わるか(&self) -> bool {
-        !matches!(self, Self::ダイアログ | Self::ウインドウの題の行)
+        match self {
+            Self::ダイアログ | Self::ウインドウの題の行 => false,
+            Self::主ボタン
+            | Self::ラジオボタン
+            | Self::メニューを開くボタン
+            | Self::丸いボタン
+            | Self::入力欄
+            | Self::選択の欄
+            | Self::チェックの箱
+            | Self::折りたたみの見出し
+            | Self::金塗りの主ボタン
+            | Self::角の丸いボタン
+            | Self::触れたときだけ線が出る角の丸いボタン
+            | Self::朱色の太い外線の角の丸いボタン => true,
+        }
     }
 
     /// 触れたときだけ線を引く種類か。真の種類は、乗っている・押している・入力中・使えないのどれでもないあいだ、塗りだけを描く。
     pub const fn 触れたときだけ線を引くか(&self) -> bool {
-        matches!(self, Self::触れたときだけ線が出る角の丸いボタン)
+        match self {
+            Self::触れたときだけ線が出る角の丸いボタン => true,
+            Self::主ボタン
+            | Self::ラジオボタン
+            | Self::メニューを開くボタン
+            | Self::ウインドウの題の行
+            | Self::丸いボタン
+            | Self::入力欄
+            | Self::選択の欄
+            | Self::チェックの箱
+            | Self::折りたたみの見出し
+            | Self::ダイアログ
+            | Self::金塗りの主ボタン
+            | Self::角の丸いボタン
+            | Self::朱色の太い外線の角の丸いボタン => false,
+        }
     }
 
     /// 外の線を太く引く種類か。
     pub const fn 外の線を太く引くか(&self) -> bool {
-        matches!(self, Self::朱色の太い外線の角の丸いボタン)
+        match self {
+            Self::朱色の太い外線の角の丸いボタン => true,
+            Self::主ボタン
+            | Self::ラジオボタン
+            | Self::メニューを開くボタン
+            | Self::ウインドウの題の行
+            | Self::丸いボタン
+            | Self::入力欄
+            | Self::選択の欄
+            | Self::チェックの箱
+            | Self::折りたたみの見出し
+            | Self::ダイアログ
+            | Self::金塗りの主ボタン
+            | Self::角の丸いボタン
+            | Self::触れたときだけ線が出る角の丸いボタン => false,
+        }
     }
 }
