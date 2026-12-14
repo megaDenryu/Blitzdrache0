@@ -64,19 +64,19 @@ pub(crate) fn try_組にして失敗を集める<左, 右, 失敗>(左: Result<�
 // 結果の列を、順番どおりの値の List にする。1つでも失敗があれば、全部の失敗を順番どおりにつなげた1つの失敗を返す。
 pub(crate) fn try_結果を集める<値, 失敗>(結果の列: impl IntoIterator<Item = Result<値, 空でないList<失敗>>>) -> Result<Vec<値>, 空でないList<失敗>> {
     let mut 値list = Vec::new();
-    let mut 失敗の集まり: Option<空でないList<失敗>> = None;
+    let mut 失敗list: Option<空でないList<失敗>> = None;
     for 結果 in 結果の列 {
         match 結果 {
             Ok(値) => 値list.push(値),
             Err(今回の失敗list) => {
-                失敗の集まり = Some(match 失敗の集まり {
+                失敗list = Some(match 失敗list {
                     Some(これまでの失敗list) => これまでの失敗list.連結する(今回の失敗list),
                     None => 今回の失敗list,
                 });
             }
         }
     }
-    match 失敗の集まり {
+    match 失敗list {
         Some(失敗list) => Err(失敗list),
         None => Ok(値list),
     }

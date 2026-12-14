@@ -36,7 +36,7 @@ impl 登録した道具List {
     /// 登録した順の道具の一覧から作る。どの道具も押し下げを受けていない。
     pub(super) fn new(道具list: Vec<種類で分けた編集の道具>) -> Self {
         Self {
-            道具list: 編集の道具List::new(道具list),
+            道具list: 編集の道具List::from道具list(道具list),
             ギズモ: ギズモの道具::default(),
         }
     }

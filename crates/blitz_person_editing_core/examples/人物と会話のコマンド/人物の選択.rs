@@ -8,9 +8,9 @@ pub(super) fn try_人物を選ぶ<'フォルダー>(フォルダー: &'フォル
     let Some(指定) = 指定 else {
         return Ok(全員);
     };
-    let 該当: Vec<進行に照らした人物<'フォルダー>> = 全員.into_iter().filter(|人物| 人物.定義().識別子() == 指定).collect();
-    if 該当.is_empty() {
+    let 該当list: Vec<進行に照らした人物<'フォルダー>> = 全員.into_iter().filter(|人物| 人物.定義().識別子() == 指定).collect();
+    if 該当list.is_empty() {
         return Err(format!("人物 {} は人物のフォルダーに無い", 指定.文字列()));
     }
-    Ok(該当)
+    Ok(該当list)
 }
