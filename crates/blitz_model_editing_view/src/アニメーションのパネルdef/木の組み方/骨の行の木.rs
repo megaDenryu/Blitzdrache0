@@ -7,8 +7,8 @@ use sengen_egui::{ノード, 二次元の描画の欄, 余白, 大きさを決�
 
 use super::super::アニメーションのパネルの変更def::アニメーションのパネルの変更;
 use super::super::アニメーションのパネルの寸法::{行のピッチ, 行の高さ, 行を縦に並べる装飾, 見出しと図を横に並べる装飾, 見出しの幅};
-use super::super::時間軸の欄def::時間軸の欄;
 use super::super::映している骨格のファイルの描画材料def::映している骨格のファイルの描画材料;
+use super::super::時間軸の欄def::時間軸の欄;
 use super::super::骨の行の出来事def::骨の行の出来事;
 use super::super::骨の行の描画def::骨の行の描画情報;
 use super::super::骨の行の材料def::骨の行の材料;
