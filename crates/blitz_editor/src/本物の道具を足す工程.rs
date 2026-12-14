@@ -9,7 +9,7 @@
 
 use blitz_chunk_editing_core::世界のファイルの種類;
 use blitz_editor_core::{ファイルの種類, ファイルの種類の名前, プロジェクトフォルダー};
-use blitz_editor_view::宛先のファイルの種類Kind;
+use blitz_editor_view::編集中のタブのファイルの種類Kind;
 use blitz_editor_web_core::道具の通信の変換の登録簿のビルダー;
 use blitz_model_editing_core::骨格のファイルの種類;
 use blitz_person_editing_web::{人物定義のファイルの種類, 人物定義の道具};
@@ -26,11 +26,11 @@ macro_rules! ネイティブで編集する種類の表 {
             ビルダー$(.withファイルの種類($種類))+
         }
 
-        /// 指定した種類の名前がネイティブで編集する種類なら、宛先のファイルの種類の見せ方。表に無い種類(ブラウザで編集する種類)なら無い。
-        pub(crate) fn find種類の見せ方(名前: &ファイルの種類の名前) -> Option<宛先のファイルの種類Kind> {
+        /// 指定した種類の名前がネイティブで編集する種類なら、編集中のタブのファイルの種類の見せ方。表に無い種類(ブラウザで編集する種類)なら無い。
+        pub(crate) fn find種類の見せ方(名前: &ファイルの種類の名前) -> Option<編集中のタブのファイルの種類Kind> {
             $(
                 if *名前 == $種類.種類の名前() {
-                    return Some(宛先のファイルの種類Kind::$見せ方);
+                    return Some(編集中のタブのファイルの種類Kind::$見せ方);
                 }
             )+
             None
