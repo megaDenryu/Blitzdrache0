@@ -7,8 +7,8 @@ use egui::StrokeKind;
 use sengen_egui::{eguiの図形, 部品の描き手, 部品を描く材料};
 
 use super::ボタンの役割def::ボタンの役割;
-use super::標準の役割の面::{calc地の色, calc斜線の色, calc輪郭の線};
 use super::斜線の描き方::斜線を足す;
+use super::標準の役割の面::{calc地の色, calc斜線の色, calc輪郭の線};
 
 const 角の半径の上限: f32 = 4.0; // 標準のテーマの部品の角丸と同じ
 const 縁の太さ: f32 = 1.0; // 斜線を、輪郭の線の内側へ収める幅

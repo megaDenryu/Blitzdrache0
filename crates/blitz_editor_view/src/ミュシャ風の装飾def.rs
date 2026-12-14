@@ -16,6 +16,8 @@ mod パネルの植物の状態def;
 mod 作り手を添えた部品の描き手def;
 #[path = "ミュシャ風の装飾def/印の色の選び方.rs"]
 mod 印の色の選び方;
+#[path = "ミュシャ風の装飾def/役割の見た目を判定する.rs"]
+mod 役割の見た目を判定する;
 #[path = "ミュシャ風の装飾def/成長の時計def.rs"]
 mod 成長の時計def;
 #[path = "ミュシャ風の装飾def/控えをロックする.rs"]
@@ -24,8 +26,6 @@ mod 控えをロックする;
 mod 描画1回の状態def;
 #[path = "ミュシャ風の装飾def/揺れの入切def.rs"]
 mod 揺れの入切def;
-#[path = "ミュシャ風の装飾def/役割の見た目を判定する.rs"]
-mod 役割の見た目を判定する;
 #[path = "ミュシャ風の装飾def/枠の入力を作る.rs"]
 mod 枠の入力を作る;
 #[path = "ミュシャ風の装飾def/枠の装飾の描き手def.rs"]
@@ -50,8 +50,8 @@ use sengen_egui::{枠の描き手, 部品の描き手};
 
 use crate::パネルの番号;
 use crate::ボタンの役割;
-use crate::役割のボタンの見た目;
 use crate::主ボタンの形の寸法の変更;
+use crate::役割のボタンの見た目;
 use パネルごとの植物の絵の控えmap::パネルごとの植物の絵の控えMap;
 pub(crate) use 作り手を添えた部品の描き手def::作り手を添えた部品の描き手;
 use 成長の時計def::成長の時計;

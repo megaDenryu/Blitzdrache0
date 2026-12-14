@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use blitz_display::アプリのウインドウdef::再描画の要求;
-use blitz_editor_view::{ボタンの役割, 画面のデザイン, 画面の描き手の組, 画面の見た目, 役割のボタンの見た目, 部品の入力の作り手};
+use blitz_editor_view::{ボタンの役割, 役割のボタンの見た目, 画面のデザイン, 画面の描き手の組, 画面の見た目, 部品の入力の作り手};
 use sengen_egui::{ノード, 付け足せる, 部品の描き手};
 
 use super::マスに記録する描き手def::マスに記録する描き手;
