@@ -25,11 +25,6 @@ impl 答え待ちの問いを扱った結果 {
         }
     }
 
-    /// 後始末Listを置き換えた結果。
-    pub(in crate::エディターdef) fn with後始末list(self, 後始末list: 部品が求める後始末List) -> Self {
-        Self { 後始末list, ..self }
-    }
-
     /// 知らせを後ろに足した結果。
     pub(in crate::エディターdef) fn with知らせを足した(mut self, 知らせlist: impl IntoIterator<Item = お知らせ欄への命令>) -> Self {
         self.知らせlist.extend(知らせlist);
