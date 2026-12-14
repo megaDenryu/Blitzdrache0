@@ -55,7 +55,12 @@ impl 画面の自動テストの観測結果 {
         if self.通しの自動テスト != 通しの自動テストの観測結果::通った {
             行list.push("[blitz_editor] 不合格の判定: 通しの自動テスト(食い違いの説明は上の通しの自動テストの行)".to_string());
         }
-        行list.extend(self.性能の要求.通らなかった自動テストの名前list().into_iter().map(|名前| format!("[blitz_editor] 不合格の判定: 性能の要求の自動テストの{名前}(説明は上の同じ名前の行)")));
+        行list.extend(
+            self.性能の要求
+                .通らなかった自動テストの名前list()
+                .into_iter()
+                .map(|名前| format!("[blitz_editor] 不合格の判定: 性能の要求の自動テストの{名前}(説明は上の同じ名前の行)")),
+        );
         if !self.シーンビュー4つ.合格したか() {
             行list.push("[blitz_editor] 不合格の判定: シーンビュー4つの自動テスト(食い違いの説明は上のシーンビュー4つの行)".to_string());
         }

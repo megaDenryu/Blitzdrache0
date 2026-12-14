@@ -17,7 +17,9 @@ impl MValueObject for 再生が読む種類の名前List {}
 
 impl Default for 再生が読む種類の名前List {
     fn default() -> Self {
-        Self { 名前list: vec![世界のファイルの種類.種類の名前()] }
+        Self {
+            名前list: vec![世界のファイルの種類.種類の名前()],
+        }
     }
 }
 

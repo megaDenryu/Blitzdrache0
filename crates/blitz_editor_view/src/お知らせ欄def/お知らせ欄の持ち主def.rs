@@ -8,7 +8,6 @@
 use std::fmt::Display;
 use std::time::Instant;
 
-
 use super::利用者の操作の控えdef::{お知らせをログへ書く, 利用者の操作の控え};
 use crate::{お知らせ, お知らせ欄, ファイルの操作Result, 利用者の操作の入口};
 

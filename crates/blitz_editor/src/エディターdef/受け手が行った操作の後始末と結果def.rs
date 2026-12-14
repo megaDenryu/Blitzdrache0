@@ -8,8 +8,8 @@ use blitz_editor_view::ファイルの操作Result;
 
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
 
-use super::パネルの層::パネルの層で行った操作Result;
 use super::お知らせ欄へ知らせたファイルの操作result::お知らせ欄へ知らせたファイルの操作Result;
+use super::パネルの層::パネルの層で行った操作Result;
 use super::世界のファイルの編集def::世界のファイルの編集が受けた操作Result;
 use super::保存先を聞く窓口def::保存先を聞いて行ったResult;
 use super::宛先のファイルの持ち主def::宛先のファイルで行った操作Result;

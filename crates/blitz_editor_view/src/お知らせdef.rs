@@ -91,7 +91,9 @@ impl お知らせ {
     pub fn fromファイルの操作result<読めない理由: std::error::Error>(結果: &ファイルの操作Result<読めない理由>, 今: Instant) -> Option<Self> {
         match 結果 {
             ファイルの操作Result::失敗した(失敗) => Some(Self::失敗を知らせる(失敗.to_string(), 今)),
-            ファイルの操作Result::ファイルを開いた | ファイルの操作Result::ファイルを閉じた | ファイルの操作Result::何も変えなかった | ファイルの操作Result::確認の保存に失敗して何も変えなかった => None,
+            ファイルの操作Result::ファイルを開いた | ファイルの操作Result::ファイルを閉じた | ファイルの操作Result::何も変えなかった | ファイルの操作Result::確認の保存に失敗して何も変えなかった => {
+                None
+            }
         }
     }
 
