@@ -159,14 +159,14 @@ mod 自動で書き戻すファイルを作る工程;
 mod 自動保存の扱いdef;
 #[path = "見下ろし図の下地のテクスチャdef.rs"]
 mod 見下ろし図の下地のテクスチャdef;
+#[path = "読み上げ対応の指定def.rs"]
+mod 読み上げ対応の指定def;
+#[path = "読み上げ対応の求めdef.rs"]
+mod 読み上げ対応の求めdef;
 #[path = "起動の入口.rs"]
 pub mod 起動の入口;
 #[path = "起動の指定def.rs"]
 mod 起動の指定def;
-#[path = "読み上げ対応の求めdef.rs"]
-mod 読み上げ対応の求めdef;
-#[path = "読み上げ対応の指定def.rs"]
-mod 読み上げ対応の指定def;
 #[path = "連絡先のファイルdef.rs"]
 mod 連絡先のファイルdef;
 #[path = "配置情報と散布の表示.rs"]

@@ -8,8 +8,8 @@
 use blitz_editor_core::絶対ディレクトリパス;
 
 use crate::画面なしの起動def::画面なしの起動の指定;
-use crate::起動の指定def::{起動の指定, 起動の指定のreadError};
 use crate::読み上げ対応の求めdef::読み上げ対応の求め;
+use crate::起動の指定def::{起動の指定, 起動の指定のreadError};
 
 /// 画面なしの起動を選ぶ引数の語。続けてプロジェクトフォルダーを渡し、その後にポート番号を渡せる。
 const 画面なしの語: &str = "--headless";

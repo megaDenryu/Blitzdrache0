@@ -5,8 +5,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::アセットの識別子;
 
-use super::世界のファイルのreadError;
 use super::アセットの識別子の区画の内容def::try_parseアセットの識別子の区画の内容;
+use super::世界のファイルのreadError;
 use super::動物の区画の内容def::try_parse動物の区画の内容;
 use super::区画kind::区画Kind;
 use super::区画の外枠def::区画の外枠;

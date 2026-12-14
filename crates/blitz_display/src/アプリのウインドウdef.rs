@@ -25,11 +25,11 @@ mod メインでないウインドウ;
 #[path = "アプリのウインドウdef/表示の生成条件def.rs"]
 mod 表示の生成条件def;
 
+/// egui がビューポートを見分ける識別子。呼び出し側が egui に依存せずにメインでないウインドウを見分けるために再公開する。
+pub use egui::ViewportId;
 /// 読み上げ対応(OS の UI Automation へ部品の名前と矩形を出すこと)の出来事の型を持つモジュール。呼び出し側が AccessKit を直接の依存にせず、`Event` を自分のイベントループへ送る出来事に包み、`WindowEvent` を `アプリのウインドウ::on読み上げ対応の出来事` へ渡すために再公開する。
 #[cfg(feature = "読み上げ対応")]
 pub use egui_winit::accesskit_winit;
-/// egui がビューポートを見分ける識別子。呼び出し側が egui に依存せずにメインでないウインドウを見分けるために再公開する。
-pub use egui::ViewportId;
 pub use uiだけを描くアプリのウインドウの生成::UIだけを描くアプリのウインドウ;
 pub use ui描画::{UIが覆う物理画素の矩形, UIの描画出力, UIを描いた範囲, UIを描いた範囲の計算の有無, 再描画の要求, 有限の待ち時間, 有限の待ち時間Error, 画面の応答, 画面の描画Error};
 pub use ui描画::{
@@ -69,7 +69,10 @@ impl アプリのウインドウ {
     /// `try_new` と同じ表示を作るが、メインのウインドウを見えない状態で作り、egui-winit へ読み上げ対応をつないでから見せる。AccessKit は、見えるようになったウインドウへはつなげないためである。出来事の送り手へは、読み上げ対応の出来事が届く。
     #[cfg(feature = "読み上げ対応")]
     pub fn try_from属性と条件と読み上げ対応の送り手<出来事: From<accesskit_winit::Event> + Send + 'static>(
-        イベントループ: &ActiveEventLoop, 属性: WindowAttributes, 条件: 表示の生成条件, 出来事の送り手: winit::event_loop::EventLoopProxy<出来事>
+        イベントループ: &ActiveEventLoop,
+        属性: WindowAttributes,
+        条件: 表示の生成条件,
+        出来事の送り手: winit::event_loop::EventLoopProxy<出来事>,
     ) -> Result<Self, アプリのウインドウError> {
         let (ウインドウ, 寸法) = Self::try_メインのウインドウを作る(イベントループ, 属性.with_visible(false))?;
         let mut ui = ui描画::UI描画の入力と変換::new(Arc::clone(&ウインドウ), 条件.uiを描いた範囲の計算(), 条件.テクスチャの辺の上限);

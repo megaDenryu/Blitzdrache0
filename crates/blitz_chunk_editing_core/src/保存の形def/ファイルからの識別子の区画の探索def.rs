@@ -8,12 +8,12 @@ use std::io::{Read, Seek, SeekFrom};
 
 use blitz_editor_core::アセットの識別子;
 
+use super::アセットの識別子の区画の内容def::try_parseアセットの識別子の区画の内容;
 use super::世界のファイルのreadError;
 use super::世界のファイルの識別子のreadError;
 use super::保存の形の読み取りdef::{保存の形の読み取り, 最初の区画の前のバイト数};
 use super::区画kind::区画Kind;
 use super::区画の外枠の見出しdef::区画の外枠の見出し;
-use super::アセットの識別子の区画の内容def::try_parseアセットの識別子の区画の内容;
 
 // ファイルからの識別子の区画の探索とは、開いた世界のファイルの、最初の区画から終わりまでを読み進めている途中のことである。残りの長さは、まだ読んでいない区画のバイト数の合計である。
 pub(crate) struct ファイルからの識別子の区画の探索<'ファイル> {
@@ -40,14 +40,14 @@ impl<'ファイル> ファイルからの識別子の区画の探索<'ファイ�
             let 内容の長さ = u64::from(見出し.内容の長さ());
             self.残りの長さ = self.残りの長さ.saturating_sub(to64ビット(区画の外枠の見出し::バイト数));
             if 内容の長さ > self.残りの長さ {
-                return Err(世界のファイルの識別子のreadError::形が合わない(世界のファイルのreadError::区画の内容が足りない { 区画の種類の番号: 見出し.種類の番号() }));
+                return Err(世界のファイルの識別子のreadError::形が合わない(世界のファイルのreadError::区画の内容が足りない {
+                    区画の種類の番号: 見出し.種類の番号(),
+                }));
             }
             if 見出し.種類の番号() == 区画Kind::アセットの識別子.番号() {
                 return self.try_parse識別子の区画の内容(&見出し, 内容の長さ).map(Some);
             }
-            self.ファイル
-                .seek(SeekFrom::Current(i64::from(見出し.内容の長さ())))
-                .map_err(|失敗| 世界のファイルの識別子のreadError::from入出力の失敗(&失敗))?;
+            self.ファイル.seek(SeekFrom::Current(i64::from(見出し.内容の長さ()))).map_err(|失敗| 世界のファイルの識別子のreadError::from入出力の失敗(&失敗))?;
             self.残りの長さ -= 内容の長さ;
         }
         Ok(None)

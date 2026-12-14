@@ -17,6 +17,8 @@ mod チャンクの区画の読み進めdef;
 mod ファイルからの識別子の区画の探索def;
 #[path = "保存の形def/世界のファイルのread_error.rs"]
 mod 世界のファイルのread_error;
+#[path = "保存の形def/世界のファイルのビルダーdef.rs"]
+mod 世界のファイルのビルダーdef;
 #[path = "保存の形def/世界のファイルの識別子のread_error.rs"]
 mod 世界のファイルの識別子のread_error;
 #[path = "保存の形def/保存の内容の読み進めdef.rs"]
@@ -45,8 +47,6 @@ mod 建物の区画の内容def;
 mod 散布の区画の内容def;
 #[path = "保存の形def/泥の被覆の区画の内容def.rs"]
 mod 泥の被覆の区画の内容def;
-#[path = "保存の形def/識別子の区画の差し替えdef.rs"]
-mod 識別子の区画の差し替えdef;
 #[path = "保存の形def/見下ろし図の下書きの区画のread_error.rs"]
 mod 見下ろし図の下書きの区画のread_error;
 #[path = "保存の形def/見下ろし図の下書きの区画の内容def.rs"]
@@ -57,8 +57,8 @@ mod 見出しの読み書きするバージョンdef;
 mod 詰めたバージョンdef;
 #[path = "保存の形def/読めなかった理由の判定の実装.rs"]
 mod 読めなかった理由の判定の実装;
-#[path = "保存の形def/世界のファイルのビルダーdef.rs"]
-mod 世界のファイルのビルダーdef;
+#[path = "保存の形def/識別子の区画の差し替えdef.rs"]
+mod 識別子の区画の差し替えdef;
 #[path = "保存の形def/道路の区画の内容def.rs"]
 mod 道路の区画の内容def;
 
@@ -67,9 +67,9 @@ use 区画kind::区画Kind;
 use 区画の内容def::区画の内容;
 use 見出しの読み書きするバージョンdef::見出しへ書くバージョン;
 
+pub(crate) use ファイルからの識別子の区画の探索def::ファイルからの識別子の区画の探索;
 pub use 世界のファイルのread_error::世界のファイルのreadError;
 pub(crate) use 世界のファイルの識別子のread_error::世界のファイルの識別子のreadError;
-pub(crate) use ファイルからの識別子の区画の探索def::ファイルからの識別子の区画の探索;
 pub(crate) use 保存の形の読み取りdef::保存の形の読み取り;
 pub use 動物の区画のread_error::動物の区画のreadError;
 pub use 建物の区画のread_error::建物の区画のreadError;
