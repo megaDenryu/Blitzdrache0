@@ -3886,7 +3886,7 @@ checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 [[package]]
 name = "sengen_egui"
 version = "0.1.0"
-source = "git+https://github.com/megaDenryu/SengenEgui?rev=a7d7f0c202f1b60e3fc5d7152744ad3b455ca6eb#a7d7f0c202f1b60e3fc5d7152744ad3b455ca6eb"
+source = "git+https://github.com/megaDenryu/SengenEgui?rev=ff717ee9f1d4d2a4f2c74ff744659d63f2a9a95d#ff717ee9f1d4d2a4f2c74ff744659d63f2a9a95d"
 dependencies = [
  "egui",
  "resvg",
