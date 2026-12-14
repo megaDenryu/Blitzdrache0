@@ -3,20 +3,20 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{移った先を探した結果Kind, 開いている編集ファイルの識別子};
+use crate::{移った先を探したResult, 開いている編集ファイルの識別子};
 
 /// 移った先を探した結果とは、外で消えた開いているファイル1つの識別子と、そのファイルの移った先を探した結果の区別の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 移った先を探した結果 {
     識別子: 開いている編集ファイルの識別子,
-    結果: 移った先を探した結果Kind,
+    結果: 移った先を探したResult,
 }
 
 impl M不変Data for 移った先を探した結果 {}
 impl MValueObject for 移った先を探した結果 {}
 
 impl 移った先を探した結果 {
-    pub(crate) fn from識別子と結果(識別子: 開いている編集ファイルの識別子, 結果: 移った先を探した結果Kind) -> Self {
+    pub(crate) fn from識別子と結果(識別子: 開いている編集ファイルの識別子, 結果: 移った先を探したResult) -> Self {
         Self { 識別子, 結果 }
     }
 
@@ -26,7 +26,7 @@ impl 移った先を探した結果 {
     }
 
     /// 移った先を探した結果の区別。
-    pub fn 結果(&self) -> &移った先を探した結果Kind {
+    pub fn 結果(&self) -> &移った先を探したResult {
         &self.結果
     }
 }

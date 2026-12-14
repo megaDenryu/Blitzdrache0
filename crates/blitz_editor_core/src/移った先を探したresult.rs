@@ -3,13 +3,13 @@
 
 use std::fmt;
 
-use blitz_design::{MValueObject, M不変Data};
+use blitz_design::{MResult, MValueObject, M不変Data};
 
 use crate::{プロジェクトフォルダーの下の保存先, 移った先へ替えられない理由Kind, 自動保存ErrorList};
 
-/// 移った先を探した結果Kindとは、外で消えた開いているファイル1つの移った先をアセットの識別子で探した結果が、保存先を移った先へ替えたことか、替えなかった理由かの区別のことである。
+/// 移った先を探したResultとは、外で消えた開いているファイル1つの移った先をアセットの識別子で探した結果が、保存先を移った先へ替えたことか、替えなかった理由かの区別のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum 移った先を探した結果Kind {
+pub enum 移った先を探したResult {
     /// 保存先を移った先へ替えた。控えの保存先と自動保存の場所も一緒に替えた。
     替えた {
         /// 替える前の保存先。
@@ -31,10 +31,11 @@ pub enum 移った先を探した結果Kind {
     開いていない,
 }
 
-impl M不変Data for 移った先を探した結果Kind {}
-impl MValueObject for 移った先を探した結果Kind {}
+impl M不変Data for 移った先を探したResult {}
+impl MValueObject for 移った先を探したResult {}
+impl MResult for 移った先を探したResult {}
 
-impl fmt::Display for 移った先を探した結果Kind {
+impl fmt::Display for 移った先を探したResult {
     fn fmt(&self, フォーマッタ: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::替えた { 前の場所, 新しい場所, .. } => {

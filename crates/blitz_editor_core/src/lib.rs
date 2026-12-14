@@ -294,10 +294,10 @@ mod 確認済みの新しい保存先def;
 mod 確認済みの移った先def;
 #[path = "移った先へ替えられない理由kind.rs"]
 mod 移った先へ替えられない理由kind;
+#[path = "移った先を探したresult.rs"]
+mod 移った先を探したresult;
 #[path = "移った先を探した結果def.rs"]
 mod 移った先を探した結果def;
-#[path = "移った先を探した結果kind.rs"]
-mod 移った先を探した結果kind;
 #[path = "種類の拡張子とプロジェクトフォルダーdef.rs"]
 mod 種類の拡張子とプロジェクトフォルダーdef;
 #[path = "種類の登録簿とプロジェクトフォルダーdef.rs"]
@@ -483,8 +483,8 @@ pub use 減衰の形def::減衰の形;
 pub use 確認済みの新しい保存先def::確認済みの新しい保存先;
 pub use 確認済みの移った先def::確認済みの移った先;
 pub use 移った先へ替えられない理由kind::移った先へ替えられない理由Kind;
+pub use 移った先を探したresult::移った先を探したResult;
 pub use 移った先を探した結果def::移った先を探した結果;
-pub use 移った先を探した結果kind::移った先を探した結果Kind;
 pub use 種類の拡張子とプロジェクトフォルダーdef::種類の拡張子とプロジェクトフォルダー;
 pub use 種類の登録簿とプロジェクトフォルダーdef::種類の登録簿とプロジェクトフォルダー;
 pub use 素材kind::素材Kind;
