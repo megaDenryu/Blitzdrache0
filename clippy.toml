@@ -1,0 +1,2 @@
+# 層は SengenEgui の `重なりの層::egui上の層` から受け取る。egui の層の順位を直接指定する `LayerId::new` は使わない。
+disallowed-methods = ["egui::LayerId::new"]
