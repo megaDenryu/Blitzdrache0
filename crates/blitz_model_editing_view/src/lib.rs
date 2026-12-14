@@ -216,6 +216,8 @@ mod 層の移動先def;
 mod 層の種類def;
 #[path = "層の行def.rs"]
 mod 層の行def;
+#[path = "層の行の領域の材料def.rs"]
+mod 層の行の領域の材料def;
 #[path = "層を動かす向きkind.rs"]
 mod 層を動かす向きkind;
 #[path = "層を足すメニューの区分def.rs"]
