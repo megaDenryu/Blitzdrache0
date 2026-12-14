@@ -145,6 +145,8 @@ mod 書き換えのために借りた開いているファイルの管理def;
 mod 本物の道具を足す工程;
 #[path = "画面なしの起動def.rs"]
 mod 画面なしの起動def;
+#[path = "移った先を追う流れdef.rs"]
+mod 移った先を追う流れdef;
 #[path = "答え待ちの問いdef.rs"]
 mod 答え待ちの問いdef;
 #[path = "答え待ちの問いの列def.rs"]
