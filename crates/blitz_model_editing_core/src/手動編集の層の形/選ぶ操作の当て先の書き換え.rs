@@ -7,9 +7,9 @@ impl 選んだ要素 {
     #[must_use]
     pub(crate) fn with鏡像の側の当て先を元の側へ移した(&self, 書き換え: &mut 当て先の書き換え<'_>) -> Self {
         match self {
-            Self::頂点(集合) => Self::頂点(集合.iter().map(|元| 書き換え.頂点を元の側へ移す(元)).collect()),
-            Self::辺(集合) => Self::辺(集合.iter().map(|元| 書き換え.辺を元の側へ移す(元)).collect()),
-            Self::面(集合) => Self::面(集合.iter().map(|元| 書き換え.面を元の側へ移す(元)).collect()),
+            Self::頂点(識別子set) => Self::頂点(識別子set.iter().map(|元| 書き換え.頂点を元の側へ移す(元)).collect()),
+            Self::辺(両端set) => Self::辺(両端set.iter().map(|元| 書き換え.辺を元の側へ移す(元)).collect()),
+            Self::面(識別子set) => Self::面(識別子set.iter().map(|元| 書き換え.面を元の側へ移す(元)).collect()),
         }
     }
 }

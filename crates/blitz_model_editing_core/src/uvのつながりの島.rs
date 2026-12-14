@@ -17,10 +17,10 @@ pub fn calc_uvのつながりの島list(メッシュ: &位相つきのメッシ�
     };
     let mut つながり = calc_uvでつながる面のつながり(メッシュ, uvlist);
     let mut 島list: Vec<Vec<面の角の番号>> = Vec::new();
-    let mut 代表ごとの島の添字: BTreeMap<面の番号, usize> = BTreeMap::new();
+    let mut 代表ごとの島の添字map: BTreeMap<面の番号, usize> = BTreeMap::new();
     for (面の角, 面, _) in メッシュ.面の角list().iter面の角() {
         let 島の数 = 島list.len();
-        let 添字 = *代表ごとの島の添字.entry(つながり.find組の代表(面)).or_insert(島の数);
+        let 添字 = *代表ごとの島の添字map.entry(つながり.find組の代表(面)).or_insert(島の数);
         if 添字 == 島の数 {
             島list.push(Vec::new());
         }

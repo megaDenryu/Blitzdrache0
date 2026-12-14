@@ -31,7 +31,7 @@ pub(super) struct 編集の道具List {
 }
 
 impl 編集の道具List {
-    pub(super) fn new(道具list: Vec<種類で分けた編集の道具>) -> Self {
+    pub(super) fn from道具list(道具list: Vec<種類で分けた編集の道具>) -> Self {
         Self {
             登録した順の道具list: 登録した順の編集の道具List::new(道具list),
             押し下げを受けた道具: None,
