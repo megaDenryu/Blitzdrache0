@@ -138,6 +138,8 @@ mod 保存先にあるファイルの扱いdef;
 mod 保存先の今の様子def;
 #[path = "保存先の入出力error.rs"]
 mod 保存先の入出力error;
+#[path = "保存先の書き換えerror.rs"]
+mod 保存先の書き換えerror;
 #[path = "保存先の様子の観測def.rs"]
 mod 保存先の様子の観測def;
 #[path = "保存先の観測の番号def.rs"]
@@ -288,6 +290,14 @@ mod 減衰の割合def;
 mod 減衰の形def;
 #[path = "確認済みの新しい保存先def.rs"]
 mod 確認済みの新しい保存先def;
+#[path = "確認済みの移った先def.rs"]
+mod 確認済みの移った先def;
+#[path = "移った先へ替えられない理由kind.rs"]
+mod 移った先へ替えられない理由kind;
+#[path = "移った先を探した結果def.rs"]
+mod 移った先を探した結果def;
+#[path = "移った先を探した結果kind.rs"]
+mod 移った先を探した結果kind;
 #[path = "種類の拡張子とプロジェクトフォルダーdef.rs"]
 mod 種類の拡張子とプロジェクトフォルダーdef;
 #[path = "種類の登録簿とプロジェクトフォルダーdef.rs"]
@@ -411,6 +421,7 @@ pub use 保存の形のバージョンの確認error::保存の形のバージ�
 pub use 保存先def::保存先;
 pub use 保存先の今の様子def::保存先の今の様子;
 pub use 保存先の入出力error::保存先の入出力Error;
+pub use 保存先の書き換えerror::保存先の書き換えError;
 pub use 保存先の観測の番号def::保存先の観測の番号;
 pub use 先頭データと塊の列def::先頭データと塊の列;
 pub use 先頭データのアセットの識別子error::先頭データのアセットの識別子Error;
@@ -470,6 +481,10 @@ pub use 欄の選択肢def::欄の選択肢;
 pub use 減衰の割合def::減衰の割合;
 pub use 減衰の形def::減衰の形;
 pub use 確認済みの新しい保存先def::確認済みの新しい保存先;
+pub use 確認済みの移った先def::確認済みの移った先;
+pub use 移った先へ替えられない理由kind::移った先へ替えられない理由Kind;
+pub use 移った先を探した結果def::移った先を探した結果;
+pub use 移った先を探した結果kind::移った先を探した結果Kind;
 pub use 種類の拡張子とプロジェクトフォルダーdef::種類の拡張子とプロジェクトフォルダー;
 pub use 種類の登録簿とプロジェクトフォルダーdef::種類の登録簿とプロジェクトフォルダー;
 pub use 素材kind::素材Kind;
