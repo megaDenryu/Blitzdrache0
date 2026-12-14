@@ -12,10 +12,10 @@ use super::お知らせ欄へ知らせたファイルの操作result::お知ら�
 use super::パネルの層::パネルの層で行った操作Result;
 use super::世界のファイルの編集def::世界のファイルの編集が受けた操作Result;
 use super::保存先を聞く窓口def::保存先を聞いて行ったResult;
-use super::編集中のタブのファイルの持ち主def::編集中のタブのファイルで行った操作Result;
 use super::画面から求めた操作を行った結果def::画面から求めた操作を行った結果;
 use super::画面だけで行った操作の結果def::画面だけで行った操作Result;
 use super::編集モードの調整def::物のモードと形の編集のモードの行き先;
+use super::編集中のタブのファイルの持ち主def::編集中のタブのファイルで行った操作Result;
 use super::道具の層::道具の操作Result;
 use super::部品が求める後始末def::部品が求める後始末;
 use super::部品が求める後始末list::部品が求める後始末List;
