@@ -1,7 +1,7 @@
 use super::ランチャーの行の名前def::ランチャーの行の名前;
 use blitz_design::{MValueObject, M不変Data};
 
-/// 描画へ渡した行と、その描画で求める操作の宛先を結ぶ番号。
+/// 描画へ渡した行と、その描画で求める操作の対象を結ぶ番号。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ランチャーの行の番号(usize);
 impl M不変Data for ランチャーの行の番号 {}
@@ -11,7 +11,7 @@ impl ランチャーの行の番号 {
     pub fn from表示順(番号: usize) -> Self {
         Self(番号)
     }
-    /// 層6が同じ順の宛先を探すための添字。
+    /// 層6が同じ順の対象を探すための添字。
     pub fn 添字(self) -> usize {
         self.0
     }

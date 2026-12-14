@@ -55,7 +55,7 @@ pub enum 位置かキー {
 pub enum 仕様データの部分変更Error {
     /// 指定した経路・キー・範囲に変更を適用できない。
     #[error("部分変更の{0}番目の経路・キー・配列の範囲を確認してください（0始まり）")]
-    宛先が違う(usize),
+    変更先が違う(usize),
     /// 行の差し替え先のシート・バリアント・範囲が無い。
     #[error("行を差し替えるシート・バリアント・範囲を確認してください")]
     行の範囲が違う,
@@ -67,7 +67,7 @@ pub enum 仕様データの部分変更Error {
 pub(crate) fn try_apply部分変更(ファイル: &仕様データ, 変更の列: &[仕様データの部分変更]) -> Result<仕様データ, 仕様データの部分変更Error> {
     let mut 値 = to仕様シート配列のjson値(ファイル);
     for (位置, 変更) in 変更の列.iter().enumerate() {
-        変更.apply(&mut 値).ok_or(仕様データの部分変更Error::宛先が違う(位置))?;
+        変更.apply(&mut 値).ok_or(仕様データの部分変更Error::変更先が違う(位置))?;
     }
     Ok(try_from保存の形の値(値)?)
 }
@@ -75,22 +75,22 @@ pub(crate) fn try_apply部分変更(ファイル: &仕様データ, 変更の列
 impl 仕様データの部分変更 {
     fn apply(&self, ファイル: &mut Value) -> Option<()> {
         let (Self::欄を置く { 経路, .. } | Self::欄を消す { 経路, .. } | Self::配列を差し替える { 経路, .. }) = self;
-        let mut 宛先 = ファイル;
+        let mut 変更先 = ファイル;
         for 区間 in 経路 {
-            宛先 = match 区間 {
-                位置かキー::位置(位置) => 宛先.as_array_mut()?.get_mut(*位置)?,
-                位置かキー::キー(キー) => 宛先.as_object_mut()?.get_mut(キー)?,
+            変更先 = match 区間 {
+                位置かキー::位置(位置) => 変更先.as_array_mut()?.get_mut(*位置)?,
+                位置かキー::キー(キー) => 変更先.as_object_mut()?.get_mut(キー)?,
             };
         }
         match self {
             Self::欄を置く { キー, 値, .. } => {
-                宛先.as_object_mut()?.insert(キー.clone(), 値.clone());
+                変更先.as_object_mut()?.insert(キー.clone(), 値.clone());
             }
             Self::欄を消す { キー, .. } => {
-                宛先.as_object_mut()?.remove(キー)?;
+                変更先.as_object_mut()?.remove(キー)?;
             }
             Self::配列を差し替える { 開始, 削除数, 挿入, .. } => {
-                let 配列 = 宛先.as_array_mut()?;
+                let 配列 = 変更先.as_array_mut()?;
                 let 終わり = 開始.checked_add(*削除数)?;
                 配列.get(*開始..終わり)?;
                 配列.splice(*開始..終わり, 挿入.iter().cloned());

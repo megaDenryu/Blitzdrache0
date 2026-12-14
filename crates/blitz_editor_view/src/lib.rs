@@ -168,18 +168,14 @@ mod 図の上の距離の生成error;
 mod 図の視点def;
 #[path = "外部の参照の読み込みerror.rs"]
 mod 外部の参照の読み込みerror;
-#[path = "宛先のファイルの情報def.rs"]
-mod 宛先のファイルの情報def;
-#[path = "宛先のファイルの種類kind.rs"]
-mod 宛先のファイルの種類kind;
 #[path = "履歴の操作def.rs"]
 mod 履歴の操作def;
 #[path = "床の格子.rs"]
 mod 床の格子;
 #[path = "押された順の画面から求めた操作list.rs"]
 mod 押された順の画面から求めた操作list;
-#[path = "押すと決まる宛先def.rs"]
-mod 押すと決まる宛先def;
+#[path = "押すと決まる編集中のタブdef.rs"]
+mod 押すと決まる編集中のタブdef;
 #[path = "押せる条件def.rs"]
 mod 押せる条件def;
 #[path = "操作の一覧の絞り込み文字列def.rs"]
@@ -248,6 +244,10 @@ mod 絵を描く欄の前回の状態def;
 mod 編集の受け付けdef;
 #[path = "編集モードの番号def.rs"]
 mod 編集モードの番号def;
+#[path = "編集中のタブのファイルの情報def.rs"]
+mod 編集中のタブのファイルの情報def;
+#[path = "編集中のタブのファイルの種類kind.rs"]
+mod 編集中のタブのファイルの種類kind;
 #[path = "編集対象の見出しdef.rs"]
 mod 編集対象の見出しdef;
 #[path = "視点の操作def.rs"]
@@ -370,11 +370,9 @@ pub use 図の上の距離def::図の上の距離;
 pub use 図の上の距離の生成error::図の上の距離の生成Error;
 pub use 図の視点def::図の視点;
 pub use 外部の参照の読み込みerror::外部の参照の読み込みError;
-pub use 宛先のファイルの情報def::{宛先のファイルの名前, 宛先のファイルの情報};
-pub use 宛先のファイルの種類kind::宛先のファイルの種類Kind;
 pub use 履歴の操作def::履歴の操作;
 pub use 床の格子::{格子の線, 格子の置き方, 格子を置く視点};
-pub use 押すと決まる宛先def::押すと決まる宛先;
+pub use 押すと決まる編集中のタブdef::押すと決まる編集中のタブ;
 pub use 押せる条件def::{押せない理由, 押せる条件, 操作の可否};
 pub use 操作の一覧の絞り込み文字列def::操作の一覧の絞り込み文字列;
 pub use 操作の入口def::{
@@ -416,6 +414,8 @@ pub use 確定前の欄の変更def::確定前の欄の変更;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
 pub use 編集の受け付けdef::編集の受け付け;
 pub use 編集モードの番号def::編集モードの番号;
+pub use 編集中のタブのファイルの情報def::{編集中のタブのファイルの名前, 編集中のタブのファイルの情報};
+pub use 編集中のタブのファイルの種類kind::編集中のタブのファイルの種類Kind;
 pub use 編集対象の見出しdef::編集対象の見出し;
 pub use 視点の操作def::{視点の向き, 視点の操作};
 pub use 視線の光線def::視線の光線;
