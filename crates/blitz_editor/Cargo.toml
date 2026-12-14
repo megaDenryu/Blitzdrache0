@@ -15,7 +15,7 @@ blitz_chunk_editing_export = { path = "../blitz_chunk_editing_export", optional 
 blitz_chunk_editing_view = { path = "../blitz_chunk_editing_view" }
 blitz_design = { path = "../blitz_design" }
 blitz_dev_build_record = { path = "../blitz_dev_build_record", optional = true }
-blitz_display = { path = "../blitz_display", features = ["重ね描き"] }
+blitz_display = { path = "../blitz_display", features = ["重ね描き", "読み上げ対応"] }
 blitz_editor_core = { path = "../blitz_editor_core" }
 blitz_editor_draw_bundle = { path = "../blitz_editor_draw_bundle" }
 blitz_editor_gateway = { path = "../blitz_editor_gateway" }

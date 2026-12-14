@@ -47,7 +47,7 @@ impl 画面なしの起動の指定 {
     /// 画面なしの語の後の引数を読む。プロジェクトフォルダーを1つ読み、続けて番号があれば固定の番号に、無ければランダムにする。続けて `--autosave` があれば自動保存のファイルを使う。余りは拒む。
     pub(crate) fn try_from語の後の引数(mut 引数: Peekable<impl Iterator<Item = String>>) -> Result<Self, 起動の指定のreadError> {
         let プロジェクトフォルダー = match 引数.next().map(絶対ディレクトリパス::try_from起動引数) {
-            None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定のreadError::プロジェクトフォルダーが無い),
+            None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定のreadError::画面なしの後のプロジェクトフォルダーが無い),
             Some(Err(理由)) => return Err(起動の指定のreadError::プロジェクトフォルダーを作れない(理由)),
             Some(Ok(プロジェクトフォルダー)) => プロジェクトフォルダー,
         };

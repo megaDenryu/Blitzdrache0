@@ -145,6 +145,8 @@ mod 書き換えのために借りた開いているファイルの管理def;
 mod 本物の道具を足す工程;
 #[path = "画面なしの起動def.rs"]
 mod 画面なしの起動def;
+#[path = "移った先を追う流れdef.rs"]
+mod 移った先を追う流れdef;
 #[path = "答え待ちの問いdef.rs"]
 mod 答え待ちの問いdef;
 #[path = "答え待ちの問いの列def.rs"]
@@ -157,6 +159,10 @@ mod 自動で書き戻すファイルを作る工程;
 mod 自動保存の扱いdef;
 #[path = "見下ろし図の下地のテクスチャdef.rs"]
 mod 見下ろし図の下地のテクスチャdef;
+#[path = "読み上げ対応の指定def.rs"]
+mod 読み上げ対応の指定def;
+#[path = "読み上げ対応の求めdef.rs"]
+mod 読み上げ対応の求めdef;
 #[path = "起動の入口.rs"]
 pub mod 起動の入口;
 #[path = "起動の指定def.rs"]

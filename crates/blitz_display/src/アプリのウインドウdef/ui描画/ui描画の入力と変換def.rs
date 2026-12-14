@@ -6,6 +6,8 @@ use super::{UIを描いた範囲の計算の有無, UIを描く画面, UIイベ�
 use std::cell::RefCell;
 use std::sync::Arc;
 use winit::event::WindowEvent;
+#[cfg(feature = "読み上げ対応")]
+use winit::event_loop::ActiveEventLoop;
 use winit::window::Window;
 
 use super::super::メインでないウインドウ::{メインでないビューポートの表, 入れ子の描画の図形, 表へ実行の開始を知らせる画面};
@@ -48,6 +50,31 @@ impl UI描画の入力と変換 {
         match 扱い {
             UI入力の扱い::渡す => UIイベントの応答::from_eguiの応答(self.egui_winitの状態.on_window_event(&self.ウインドウ, ウインドウイベント)),
             UI入力の扱い::渡さない => UIイベントの応答::渡さなかった(),
+        }
+    }
+
+    // メインのウインドウの egui-winit の状態へ、読み上げ対応(AccessKit)の受け口をつなぐ。メインのウインドウが見えない間に呼ぶ(見えるウインドウへつなぐと、AccessKit が止まる)。
+    #[cfg(feature = "読み上げ対応")]
+    pub(in crate::アプリのウインドウdef) fn set読み上げ対応<出来事: From<egui_winit::accesskit_winit::Event> + Send + 'static>(
+        &mut self, イベントループ: &ActiveEventLoop, 出来事の送り手: winit::event_loop::EventLoopProxy<出来事>
+    ) {
+        self.egui_winitの状態.init_accesskit(イベントループ, &self.ウインドウ, 出来事の送り手);
+    }
+
+    // 読み上げ対応の出来事を受ける。最初の木の求めと動作の求めは、描き直しを求める(次の描画で egui が木を作って送る・動作を egui の入力として扱う)。読み上げの終わりは見た目に影響しないので、描き直しを求めない。
+    #[cfg(feature = "読み上げ対応")]
+    pub(in crate::アプリのウインドウdef) fn on読み上げ対応の出来事(&mut self, 出来事: egui_winit::accesskit_winit::WindowEvent) {
+        use egui_winit::accesskit_winit::WindowEvent;
+        match 出来事 {
+            WindowEvent::InitialTreeRequested => {
+                self.egui_winitの状態.egui_ctx().enable_accesskit();
+                self.ウインドウ.request_redraw();
+            }
+            WindowEvent::ActionRequested(要求) => {
+                self.egui_winitの状態.on_accesskit_action_request(要求);
+                self.ウインドウ.request_redraw();
+            }
+            WindowEvent::AccessibilityDeactivated => self.egui_winitの状態.egui_ctx().disable_accesskit(),
         }
     }
 
