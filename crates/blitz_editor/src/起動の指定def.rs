@@ -36,7 +36,7 @@ impl 起動の指定 {
         }
         let mut 引数 = 残り.into_iter();
         let プロジェクトフォルダー = match 引数.next().map(絶対ディレクトリパス::try_from起動引数) {
-            None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定のreadError::引数のプロジェクトフォルダーが無い),
+            None | Some(Err(ルートの生成Error::空である)) => return Err(起動の指定のreadError::プロジェクト指定の後のプロジェクトフォルダーが無い),
             Some(Err(理由)) => return Err(起動の指定のreadError::プロジェクトフォルダーを作れない(理由)),
             Some(Ok(フォルダー)) => フォルダー,
         };
