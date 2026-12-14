@@ -62,7 +62,7 @@ impl 区画の内容 {
                 let 格子 = 世界の材質の格子::try_from重みlist(区画割り, 重みlist);
                 Ok(Self::材質(格子.unwrap_or_else(|エラー| panic!("長さを検査した重みlistが区画割りの格子点の数を持つという前提が破られた: {エラー}"))))
             }
-            区画Kind::道路 => try_parse道路の区画の内容(区画割り, 内容).map(|(範囲, 一覧)| Self::道路(範囲, 一覧)),
+            区画Kind::道路 => try_parse道路の区画の内容(区画割り, 内容).map(|(範囲, 道路list)| Self::道路(範囲, 道路list)),
             区画Kind::建物 => try_parse建物の区画の内容(区画割り, 内容).map(|(範囲, 建物list)| Self::建物(範囲, 建物list)),
             区画Kind::散布 => try_parse散布の区画の内容(区画割り, 内容).map(|(範囲, 設定)| Self::散布(範囲, 設定)),
             区画Kind::泥の被覆 => try_parse泥の被覆の区画の内容(区画割り, 内容).map(|(範囲, 被覆)| Self::泥の被覆(範囲, 被覆)),
