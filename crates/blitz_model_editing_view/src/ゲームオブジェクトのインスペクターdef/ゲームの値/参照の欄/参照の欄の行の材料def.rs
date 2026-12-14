@@ -10,7 +10,7 @@ use std::sync::Arc;
 use blitz_game_catalog::{ゲームの物の型の不変の識別子, ゲームの物の型の欄, ゲームオブジェクトを指す値};
 use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオブジェクトの識別子};
 
-use super::super::ゲームの値の宛先def::ゲームの値の宛先;
+use super::super::ゲームの値の対象def::ゲームの値の対象;
 use super::super::ゲームの値の材料の元def::ゲームの値の材料の元;
 use super::保存してある参照の鍵def::保存してある参照の鍵;
 use super::参照の候補def::参照の候補;
@@ -23,7 +23,7 @@ use crate::プレハブの照らし合わせdef::参照の食い違い;
 
 /// 参照の欄の行の材料とは、参照の欄1つの、欄の今の名前と、欄が求める型を見せる文字と、今の値と、選択欄の候補と、旧名でも保存してある参照の組のことである。
 pub(in super::super) struct 参照の欄の行の材料 {
-    pub(in super::super) 宛先: ゲームの値の宛先,
+    pub(in super::super) 操作の対象: ゲームの値の対象,
     pub(in super::super) 今の名前: Arc<参照の欄の今の名前>, // 目録の今の名前。見出しに出し、操作が共有して持つ
     pub(in super::super) 求める型の表示: String,
     pub(in super::super) 今の値: 参照の今の値, // 保存してある参照の鍵(今の名前から順に探した最初の保存してある名前)で探した値
@@ -56,7 +56,7 @@ impl 参照の欄の行の材料 {
             .filter_map(|旧名| 参照map.get(旧名).map(|先| 残っている旧名の参照::from旧名と先と食い違い(旧名, 先, 元.照らし合わせ.find参照の食い違い(旧名), &候補list, 木)))
             .collect();
         Self {
-            宛先: 元.宛先,
+            操作の対象: 元.操作の対象,
             今の名前: Arc::new(参照の欄の今の名前::from欄(欄)),
             求める型の表示: 型の表示(求める型, 元.目録),
             今の値,

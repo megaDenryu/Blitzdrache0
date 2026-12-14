@@ -14,10 +14,10 @@ impl 木の一覧のパネルの層6への求め {
     pub fn try_取り込みを組む(
         &self, 開いているファイルの管理: &開いているファイルの管理, gltfファイル: &読み込んだglTFファイル
     ) -> Result<組んだglTFの取り込み, 選んだglTFファイルの取り込みError> {
-        let Self::取り込むglTFファイルを選んで取り込む { プレハブ: 宛先, 持ち込む先 } = *self else {
+        let Self::取り込むglTFファイルを選んで取り込む { プレハブ: 対象, 持ち込む先 } = *self else {
             return Err(選んだglTFファイルの取り込みError::取り込みの求めが無い);
         };
-        let プレハブ = 映しているプレハブ::find(開いているファイルの管理, Some(宛先)).ok_or(選んだglTFファイルの取り込みError::宛先のプレハブが無い)?;
+        let プレハブ = 映しているプレハブ::find(開いているファイルの管理, Some(対象)).ok_or(選んだglTFファイルの取り込みError::対象のプレハブが無い)?;
         let gltf = 読んだglTF::try_parse(gltfファイル.バイト列())?;
         let 参照list = gltf.try_外部の参照list().map_err(|理由| match 理由 {
             シーンの取り込みError::参照(外部の参照の解決Error::外の場所を指す参照 { 参照の表記 }) => 選んだglTFファイルの取り込みError::参照 {

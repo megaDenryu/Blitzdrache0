@@ -5,12 +5,12 @@
 use blitz_game_catalog::{ゲームオブジェクトを指す値, 欄の名前};
 use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの木, ゲームオブジェクトの識別子, プレハブ, 外す値};
 
-use super::super::ゲームの値の宛先def::ゲームの値の宛先;
+use super::super::ゲームの値の対象def::ゲームの値の対象;
 use crate::プレハブの照らし合わせdef::ゲームオブジェクトの照らし合わせ;
 
 /// 使われていない参照の区画の材料とは、選んだゲームオブジェクトの使われていない参照を個別に表示して外すために、描画ごとにコピーする値のことである。
 pub(in super::super::super) struct 使われていない参照の区画の材料 {
-    pub(super) 宛先: ゲームの値の宛先,
+    pub(super) 操作の対象: ゲームの値の対象,
     pub(super) 行list: Vec<使われていない参照の行>,
 }
 
@@ -23,9 +23,9 @@ pub(super) struct 使われていない参照の行 {
 
 impl 使われていない参照の区画の材料 {
     /// 照らし合わせで使われていないと判定された参照があれば、区画の材料を作る。
-    pub(in super::super) fn from照らし合わせとプレハブ(宛先: ゲームの値の宛先, 結果: &ゲームオブジェクトの照らし合わせ, プレハブ: &プレハブ) -> Option<Self> {
+    pub(in super::super) fn from照らし合わせとプレハブ(操作の対象: ゲームの値の対象, 結果: &ゲームオブジェクトの照らし合わせ, プレハブ: &プレハブ) -> Option<Self> {
         let 木 = プレハブ.木();
-        let 対象 = 木.findゲームオブジェクト(宛先.ゲームオブジェクト()).and_then(ゲームオブジェクト::find_transform付き)?;
+        let 対象 = 木.findゲームオブジェクト(操作の対象.ゲームオブジェクト()).and_then(ゲームオブジェクト::find_transform付き)?;
         let 参照map = 対象.ゲームの物の型と参照().参照map();
         let 行list: Vec<_> = 結果
             .使われていない値list()
@@ -42,7 +42,7 @@ impl 使われていない参照の区画の材料 {
                 })
             })
             .collect();
-        (!行list.is_empty()).then_some(Self { 宛先, 行list })
+        (!行list.is_empty()).then_some(Self { 操作の対象, 行list })
     }
 }
 
