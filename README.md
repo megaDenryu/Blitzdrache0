@@ -515,7 +515,7 @@ cargo xtask fetch-assets     # DamagedHelmet等の標準サンプル取得(smoke
 
 ## アセットの保管(Git LFS)とclone
 
-このリポジトリはアセット(製品やゲームが読む素材のファイル)を、大きさにかかわらず Git LFS（Git Large File Storage。実体の代わりに参照情報をGitへ記録する仕組み）で扱い、実体は共通の保管基盤 [git-lfs-rclone-storage](https://github.com/megaDenryu/git-lfs-rclone-storage) が置く。追跡対象は `.gitattributes` が持つ（`.heightgrid` / `.f32raw` / `.png` / `.glb` / `.jpg` / `.jpeg` / `.ico`）。コミットに入るのは参照情報だけであり、リポジトリは保管先を知らない（`.large-assets.toml` が論理プロファイル名だけを持つ）。アセットを大きさにかかわらず LFS で追跡する決まりは GlobalAI の規約 `作業の進め方` の「アセットは、大きさにかかわらず Git LFS で管理する」にある。新しい種類のアセットを足すときは、その拡張子を `.gitattributes` に足してからコミットする。
+このリポジトリはアセット(製品やゲームが読む素材のファイル)を、大きさにかかわらず Git LFS（Git Large File Storage。実体の代わりに参照情報をGitへ記録する仕組み）で扱い、実体は共通の保管基盤 [git-lfs-rclone-storage](https://github.com/megaDenryu/git-lfs-rclone-storage) が置く。追跡対象は `.gitattributes` が持つ（`.heightgrid` / `.f32raw` / `.png` / `.glb` / `.jpg` / `.jpeg` / `.ico` / `.svg`）。コミットに入るのは参照情報だけであり、リポジトリは保管先を知らない（`.large-assets.toml` が論理プロファイル名だけを持つ）。アセットを大きさにかかわらず LFS で追跡する決まりは GlobalAI の規約 `作業の進め方` の「アセットは、大きさにかかわらず Git LFS で管理する」にある。新しい種類のアセットを足すときは、その拡張子を `.gitattributes` に足してからコミットする。
 
 glTFの文書が `uri` で指す共有バッファ（`.bin`）は追跡しない。あれは `cargo xtask gen-source-assets` が書き出す生成物であり、生成物をGitへ入れると、生成の結果とコミットの中身が食い違ったときにどちらが正しいかを決められなくなるためである。cloneした直後の作業ツリーには共有バッファが1件も無いが、`cargo xtask verify` と `cargo xtask smoke` と `cargo xtask compile-assets` は読む前に `supply-source-assets` の工程を通り、欠けていれば生成器を起こして揃える。
 
