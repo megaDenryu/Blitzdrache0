@@ -15,8 +15,8 @@ use super::上部ツールバーの操作;
 use crate::モデル編集のパネル;
 use crate::層を足す位置def::層を足す位置;
 use crate::映しているファイルdef::映しているファイル;
-use crate::選んだ層def::選んだ層;
 use crate::誤りを画面の理由にする;
+use crate::選んだ層def::選んだ層;
 use crate::面取りの欄def::面取りの初めの幅;
 
 impl 上部ツールバーの操作 {

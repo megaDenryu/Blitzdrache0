@@ -2,7 +2,7 @@
 
 use std::time::Instant;
 
-use blitz_editor_view::{画面の文, ファイルの選び方};
+use blitz_editor_view::{ファイルの選び方, 画面の文};
 use blitz_model_editing_view::ゲームオブジェクトのインスペクターの層6への求め;
 use blitz_prefab_editing_core::プレハブ;
 

@@ -2,8 +2,8 @@
 
 use blitz_editor_view::{利用者が書いた文, 画面に出す理由, 画面の文};
 
-use crate::ゲームの物の型の見せ方::型の表示の画面の文;
 use super::ゲームの値の操作の計算error::ゲームの値の操作の計算Error;
+use crate::ゲームの物の型の見せ方::型の表示の画面の文;
 
 impl 画面に出す理由 for ゲームの値の操作の計算Error {
     fn 理由の文(&self) -> 画面の文 {

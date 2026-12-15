@@ -4,12 +4,12 @@
 //! `blitz_editor` にも同じ名前の読み替えのトレイトがあるが、実装する型が重ならないので、1つの呼び出す所で両方を取り込んでも曖昧にならない。
 //! 参照: `_doc/設計/画面の文を誤りとログの文から分ける実装の設計.md` の判断4。
 
-#[path = "誤りを画面の理由にするdef/blitz_prefab_editing_core.rs"]
-mod blitz_prefab_editing_core;
-#[path = "誤りを画面の理由にするdef/blitz_model_editing_core.rs"]
-mod blitz_model_editing_core;
 #[path = "誤りを画面の理由にするdef/blitz_game_catalog.rs"]
 mod blitz_game_catalog;
+#[path = "誤りを画面の理由にするdef/blitz_model_editing_core.rs"]
+mod blitz_model_editing_core;
+#[path = "誤りを画面の理由にするdef/blitz_prefab_editing_core.rs"]
+mod blitz_prefab_editing_core;
 #[path = "誤りを画面の理由にするdef/blitz_scene_conversion.rs"]
 mod blitz_scene_conversion;
 

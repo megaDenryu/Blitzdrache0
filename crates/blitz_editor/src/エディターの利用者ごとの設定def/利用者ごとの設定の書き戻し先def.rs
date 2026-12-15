@@ -5,7 +5,7 @@
 //! 参照: `_doc/設計/ファイル形式のバージョンの設計.md`「決まり」の1。
 
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 書き戻した結果, 自動で書き戻すファイル};
-use blitz_editor_view::{ツールバーの構成, お知らせの文, 作業ごとの並べ方, 画面の見た目の設定};
+use blitz_editor_view::{お知らせの文, ツールバーの構成, 作業ごとの並べ方, 画面の見た目の設定};
 use winit::window::Window;
 
 use super::エディターの利用者ごとの設定;

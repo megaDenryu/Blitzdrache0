@@ -1,6 +1,6 @@
 //! 明示の保存Errorの画面に出す理由。入出力の失敗は保存先の入出力Errorの理由を使い、外で書き換えられていたときは、何が起きたかを種類で分けて答える。
 
-use blitz_editor_core::{明示の保存Error, 外の書き換えKind};
+use blitz_editor_core::{外の書き換えKind, 明示の保存Error};
 
 use crate::{画面に出す理由, 画面の文};
 

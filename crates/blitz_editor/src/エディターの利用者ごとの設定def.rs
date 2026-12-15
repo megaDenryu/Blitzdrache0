@@ -10,12 +10,12 @@
 pub(crate) mod ツールバーの構成def;
 #[path = "エディターの利用者ごとの設定def/メインのウインドウの位置と大きさdef.rs"]
 mod メインのウインドウの位置と大きさdef;
-#[path = "エディターの利用者ごとの設定def/読めなかった理由の画面に出す理由def.rs"]
-mod 読めなかった理由の画面に出す理由def;
 #[path = "エディターの利用者ごとの設定def/利用者ごとの設定の書き戻し先def.rs"]
 mod 利用者ごとの設定の書き戻し先def;
 #[path = "エディターの利用者ごとの設定def/設定の保存の形def.rs"]
 mod 設定の保存の形def;
+#[path = "エディターの利用者ごとの設定def/読めなかった理由の画面に出す理由def.rs"]
+mod 読めなかった理由の画面に出す理由def;
 
 use std::collections::BTreeMap;
 use std::time::Instant;

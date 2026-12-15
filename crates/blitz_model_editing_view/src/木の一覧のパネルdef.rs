@@ -9,10 +9,8 @@
 mod gltfファイルの取り込み;
 #[path = "木の一覧のパネルdef/gltfファイルの取り込みerror.rs"]
 mod gltfファイルの取り込みerror;
-#[path = "木の一覧のパネルdef/選んだgltfファイルの取り込みerrorの画面に出す理由.rs"]
-mod 選んだgltfファイルの取り込みerrorの画面に出す理由;
-#[path = "木の一覧のパネルdef/取り込みの知らせの画面の文.rs"]
-mod 取り込みの知らせの画面の文;
+#[path = "木の一覧のパネルdef/ずれたゲームオブジェクトのお知らせの文def.rs"]
+mod ずれたゲームオブジェクトのお知らせの文def;
 #[path = "木の一覧のパネルdef/インスタンスのメニューの操作def.rs"]
 mod インスタンスのメニューの操作def;
 #[path = "木の一覧のパネルdef/インスタンスを置いた結果.rs"]
@@ -31,6 +29,8 @@ mod プレハブの一覧の押下def;
 mod プレハブの一覧の木;
 #[path = "木の一覧のパネルdef/切り離しの確認def.rs"]
 mod 切り離しの確認def;
+#[path = "木の一覧のパネルdef/取り込みの知らせの画面の文.rs"]
+mod 取り込みの知らせの画面の文;
 #[path = "木の一覧のパネルdef/型の範囲の括弧def.rs"]
 mod 型の範囲の括弧def;
 #[path = "木の一覧のパネルdef/括弧を付けて行を組む.rs"]
@@ -55,8 +55,6 @@ mod 木の一覧の行def;
 mod 木の一覧の行の木;
 #[path = "木の一覧のパネルdef/木の一覧の行の鍵def.rs"]
 mod 木の一覧の行の鍵def;
-#[path = "木の一覧のパネルdef/ずれたゲームオブジェクトのお知らせの文def.rs"]
-mod ずれたゲームオブジェクトのお知らせの文def;
 #[path = "木の一覧のパネルdef/木の並べ替えの操作def.rs"]
 mod 木の並べ替えの操作def;
 #[path = "木の一覧のパネルdef/組んだgltfの取り込みdef.rs"]
@@ -71,6 +69,8 @@ mod 足す基準def;
 mod 足す項目def;
 #[path = "木の一覧のパネルdef/足せるプレハブの一覧def.rs"]
 mod 足せるプレハブの一覧def;
+#[path = "木の一覧のパネルdef/選んだgltfファイルの取り込みerrorの画面に出す理由.rs"]
+mod 選んだgltfファイルの取り込みerrorの画面に出す理由;
 
 pub use gltfファイルの取り込みerror::選んだglTFファイルの取り込みError;
 pub use 組んだgltfの取り込みdef::組んだglTFの取り込み;

@@ -3,8 +3,8 @@
 
 use blitz_editor_view::{画面に出す理由, 画面の文, 画面の理由};
 
-use crate::誤りを画面の理由にするdef::誤りを画面の理由にする;
 use crate::待ち受け範囲の設定def::{待ち受け範囲の設定のreadError, 待ち受け範囲の設定のwriteError};
+use crate::誤りを画面の理由にするdef::誤りを画面の理由にする;
 
 impl 待ち受け範囲の設定のreadError {
     fn to画面の理由(&self) -> 画面の理由 {

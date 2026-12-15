@@ -4,8 +4,8 @@
 
 use std::time::Instant;
 
+use blitz_editor_view::{お知らせ, お知らせの文, 画面に出す理由, 画面の文, 知らせの強さ};
 use blitz_game_catalog::目録のファイルのパス;
-use blitz_editor_view::{お知らせ, お知らせの文, 画面の文, 画面に出す理由, 知らせの強さ};
 use blitz_model_editing_view::{目録のファイルのreadError, 目録の状態};
 
 /// 目録の状態を、今の時刻に出すお知らせにする。失敗のときは、読めなかった目録のファイルの場所を、画面に出さずに詳しい内容(ログとコピー)へ書き足す。

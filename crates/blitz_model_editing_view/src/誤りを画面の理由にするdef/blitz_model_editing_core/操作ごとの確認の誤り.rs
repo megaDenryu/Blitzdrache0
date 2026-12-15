@@ -2,8 +2,8 @@
 
 use blitz_editor_view::{画面の文, 画面の理由};
 use blitz_model_editing_core::{
-    UVのコマンドの確認Error, アニメーションクリップのコマンドの確認Error, シェイプキーのコマンドの確認Error, スキンウェイトのコマンドの確認Error, モデル全体の値のコマンドの確認Error, モデルの画像のコマンドの確認Error,
-    モデルの材質のコマンドの確認Error, モデルの骨格のコマンドの確認Error, 形をまたぐ不変条件の確認Error, 材質の層のコマンドの確認Error, 骨格のファイルのコマンドの確認Error,
+    UVのコマンドの確認Error, アニメーションクリップのコマンドの確認Error, シェイプキーのコマンドの確認Error, スキンウェイトのコマンドの確認Error, モデルの材質のコマンドの確認Error, モデルの画像のコマンドの確認Error,
+    モデルの骨格のコマンドの確認Error, モデル全体の値のコマンドの確認Error, 形をまたぐ不変条件の確認Error, 材質の層のコマンドの確認Error, 骨格のファイルのコマンドの確認Error,
 };
 
 use super::super::誤りを画面の理由にする;

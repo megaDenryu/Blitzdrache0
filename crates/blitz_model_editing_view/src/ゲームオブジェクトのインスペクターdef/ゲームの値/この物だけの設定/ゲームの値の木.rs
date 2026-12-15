@@ -3,8 +3,8 @@
 //! 切り出しの根拠は、`.claude/規約/コード/分割.md` の「切り出しの根拠義務」の条5(呼び出し連鎖の中の独立した工程)である。ゲームの値の材料を受けて、ノードを返す。
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断8。
 
-use blitz_editor_view::知らせの行の組み手;
 use blitz_editor_view::ファイルを映すパネルの操作;
+use blitz_editor_view::知らせの行の組み手;
 use blitz_game_catalog::ゲームのコンポーネントの不変の識別子;
 use sengen_egui::{ノード, 子, 文字表示, 縦積み, 選択欄, 選択肢};
 

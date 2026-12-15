@@ -2,9 +2,9 @@
 
 #[path = "blitz_prefab_editing_core/プレハブのコマンドの確認の誤り.rs"]
 mod プレハブのコマンドの確認の誤り;
-#[path = "blitz_prefab_editing_core/木のコマンドの確認の誤り.rs"]
-mod 木のコマンドの確認の誤り;
 #[path = "blitz_prefab_editing_core/切り離しと持ち込みの誤り.rs"]
 mod 切り離しと持ち込みの誤り;
+#[path = "blitz_prefab_editing_core/木のコマンドの確認の誤り.rs"]
+mod 木のコマンドの確認の誤り;
 
 use super::断り;

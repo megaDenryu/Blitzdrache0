@@ -2,7 +2,7 @@
 
 use blitz_editor_view::{画面の文, 画面の理由};
 use blitz_model_editing_core::{
-    アニメーションクリップの長さの生成Error, 利用者が付ける名前の生成Error, 骨の配置の生成Error, 格子のフレームレートの生成Error, 頂点ごとの塗る量の生成Error, 頂点の変位Listの生成Error,
+    アニメーションクリップの長さの生成Error, 利用者が付ける名前の生成Error, 格子のフレームレートの生成Error, 頂点ごとの塗る量の生成Error, 頂点の変位Listの生成Error, 骨の配置の生成Error
 };
 
 use super::super::誤りを画面の理由にする;

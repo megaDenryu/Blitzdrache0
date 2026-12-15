@@ -4,22 +4,22 @@
 //! `blitz_model_editing_view` にも同じ名前の読み替えのトレイトがあるが、実装する型が重ならないので、1つの呼び出す所で両方を取り込んでも曖昧にならない。
 //! 参照: `_doc/設計/画面の文を誤りとログの文から分ける実装の設計.md` の判断4。
 
-#[path = "誤りを画面の理由にするdef/標準.rs"]
-mod 標準;
-#[path = "誤りを画面の理由にするdef/blitz_editor_web_core.rs"]
-mod blitz_editor_web_core;
-#[path = "誤りを画面の理由にするdef/blitz_form_version_json.rs"]
-mod blitz_form_version_json;
-#[path = "誤りを画面の理由にするdef/blitz_editor_gateway.rs"]
-mod blitz_editor_gateway;
-#[path = "誤りを画面の理由にするdef/blitz_running_world.rs"]
-mod blitz_running_world;
 #[path = "誤りを画面の理由にするdef/blitz_chunk_editing_core.rs"]
 mod blitz_chunk_editing_core;
 #[path = "誤りを画面の理由にするdef/blitz_chunk_editing_view.rs"]
 mod blitz_chunk_editing_view;
+#[path = "誤りを画面の理由にするdef/blitz_editor_gateway.rs"]
+mod blitz_editor_gateway;
+#[path = "誤りを画面の理由にするdef/blitz_editor_web_core.rs"]
+mod blitz_editor_web_core;
+#[path = "誤りを画面の理由にするdef/blitz_form_version_json.rs"]
+mod blitz_form_version_json;
 #[path = "誤りを画面の理由にするdef/blitz_game_dll_loader.rs"]
 mod blitz_game_dll_loader;
+#[path = "誤りを画面の理由にするdef/blitz_running_world.rs"]
+mod blitz_running_world;
+#[path = "誤りを画面の理由にするdef/標準.rs"]
+mod 標準;
 #[path = "誤りを画面の理由にするdef/編集できるファイルの確認の読み替え.rs"]
 mod 編集できるファイルの確認の読み替え;
 

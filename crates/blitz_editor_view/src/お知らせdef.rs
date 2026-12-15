@@ -9,8 +9,8 @@ use std::time::{Duration, Instant};
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{ファイルの操作Result, 利用者の操作の入口};
 use crate::{お知らせの文, 画面の理由, 知らせの強さ};
+use crate::{ファイルの操作Result, 利用者の操作の入口};
 
 #[path = "お知らせdef/ファイルの操作のerrorから文を作る流れ.rs"]
 mod ファイルの操作のerrorから文を作る流れ;
@@ -73,10 +73,7 @@ impl お知らせ {
 
     fn new(種類: お知らせKind, 文: お知らせの文, 今: Instant) -> Self {
         Self {
-            種類,
-            文,
-            出した時刻: 今,
-            入口: None,
+            種類, 文, 出した時刻: 今, 入口: None
         }
     }
 

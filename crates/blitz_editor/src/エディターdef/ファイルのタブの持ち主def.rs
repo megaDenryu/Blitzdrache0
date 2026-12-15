@@ -13,7 +13,7 @@ mod 開いているファイルの種類の判定;
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_core::開いているファイルの管理;
-use blitz_editor_view::{エディターの画面, お知らせの文, ファイルのタブから届いた求め, ファイルのタブの求め, 画面の文};
+use blitz_editor_view::{お知らせの文, エディターの画面, ファイルのタブから届いた求め, ファイルのタブの求め, 画面の文};
 
 use super::編集中のタブのファイルの持ち主def::編集中のタブのファイルの持ち主;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;

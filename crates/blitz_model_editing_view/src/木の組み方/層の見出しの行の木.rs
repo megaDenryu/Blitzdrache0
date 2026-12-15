@@ -7,8 +7,8 @@ mod 層を足すメニューの木;
 #[path = "層の見出しの行の木/当て先を失った層の行の木.rs"]
 mod 当て先を失った層の行の木;
 
-use blitz_editor_view::知らせの行の組み手;
 use blitz_editor_view::ファイルを映すパネルの操作;
+use blitz_editor_view::知らせの行の組み手;
 use sengen_egui::{ノード, 子, 文字表示, 横並び, 縦積み};
 
 use crate::モデル編集の描画材料def::映しているモデルの描画材料;

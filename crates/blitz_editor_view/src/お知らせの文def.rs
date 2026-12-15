@@ -54,8 +54,7 @@ impl お知らせの文 {
     #[must_use]
     pub fn with次にすること(self, 次にすること: 画面の文) -> Self {
         Self {
-            次にすること: Some(次にすること),
-            ..self
+            次にすること: Some(次にすること), ..self
         }
     }
 
@@ -67,8 +66,7 @@ impl お知らせの文 {
             None => 足す内容.to_owned(),
         };
         Self {
-            詳しい内容: Some(詳しい内容),
-            ..self
+            詳しい内容: Some(詳しい内容), ..self
         }
     }
 
