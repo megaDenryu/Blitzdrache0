@@ -14,8 +14,10 @@ mod blitz_editor_gateway;
 mod blitz_editor_web_core;
 #[path = "誤りを画面の理由にするdef/blitz_form_version_json.rs"]
 mod blitz_form_version_json;
+#[cfg(feature = "試遊")]
 #[path = "誤りを画面の理由にするdef/blitz_game_dll_loader.rs"]
 mod blitz_game_dll_loader;
+#[cfg(feature = "試遊")]
 #[path = "誤りを画面の理由にするdef/blitz_running_world.rs"]
 mod blitz_running_world;
 #[path = "誤りを画面の理由にするdef/標準.rs"]
