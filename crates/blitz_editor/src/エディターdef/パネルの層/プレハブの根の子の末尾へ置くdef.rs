@@ -3,7 +3,7 @@
 //! 置けたら、置いたインスタンスを木の一覧の選びにし、通ったときだけ完了を知らせる。閉路などで断られたら、理由をお知らせ欄に出す。参照: `_doc/設計/世界の木の実装の設計.md` の判断12。
 
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_editor_view::選びを替える要求;
+use blitz_editor_view::{ファイルを映すパネルの値, 選びを替える要求};
 use blitz_model_editing_view::{木の一覧のパネル, 置くプレハブのインスタンス};
 use blitz_prefab_editing_core::{プレハブ, プレハブの種類, ローカル変換, 木を持つ編集ファイル};
 
