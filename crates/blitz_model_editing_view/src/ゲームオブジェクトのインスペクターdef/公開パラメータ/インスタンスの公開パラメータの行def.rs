@@ -6,7 +6,7 @@ mod インスタンスの公開パラメータの今の値;
 mod インスタンスの公開パラメータの値の欄;
 
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_editor_view::ファイルを映すパネルの操作;
+use blitz_editor_view::{ファイルを映すパネルの操作, 見出しと部品の行を組む};
 use blitz_game_catalog::選択肢の名前;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブのインスタンス, 公開パラメータの値, 公開パラメータの宣言, 公開パラメータの対象};
 use sengen_egui::{スタイル, ノード, ボタン, 文字表示, 縦積み};
@@ -63,12 +63,12 @@ impl インスタンスの公開パラメータの行 {
         let 名前 = if self.インスタンスが値を持つか { 名前.to_owned() } else { format!("{名前} (既定)") };
         let 値の欄list = self.値の欄を組む();
         let 問題 = self.問題.map(|文| 文字表示(文).装飾(失敗の文字).into());
-        let 行list = std::iter::once(文字表示(名前).into())
-            .chain(値の欄list)
+        let 行list = 値の欄list
+            .into_iter()
             .chain(既定に戻すボタン)
             .chain(問題)
             .chain(self.外側の宣言欄.map(|欄| 欄.木を組む(失敗の文字)))
             .collect();
-        縦積み(行list).into()
+        見出しと部品の行を組む(&名前, 縦積み(行list).into())
     }
 }
