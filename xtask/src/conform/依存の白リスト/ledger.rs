@@ -476,6 +476,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "blitz_editor_view", // ブラシの設定のパネルを層4の道具のパネルとして差し込む
             "blitz_engine",
             "blitz_math",
+            "blitz_prefab_editing_core", // 選んでいる物に世界の木のゲームオブジェクトの識別子を持つ
             "blitz_render",
             "blitz_scene_conversion",
             "blitz_terrain_bake",

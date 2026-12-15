@@ -706,6 +706,7 @@ dependencies = [
  "blitz_editor_view",
  "blitz_engine",
  "blitz_math",
+ "blitz_prefab_editing_core",
  "blitz_render",
  "blitz_scene_conversion",
  "blitz_terrain_bake",
