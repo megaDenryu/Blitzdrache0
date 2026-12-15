@@ -88,13 +88,13 @@ impl エクスプローラーのパネルの状態 {
         })
     }
 
-    /// パネルへ置く木。
-    pub(crate) fn 木を組む(&self) -> ノード<エクスプローラーのパネルの変更> {
+    /// パネルへ置く木。`プレハブを運べるか` が偽(再生中)なら、プレハブの行をドラッグ元にしない。
+    pub(crate) fn 木を組む(&self, プレハブを運べるか: bool) -> ノード<エクスプローラーのパネルの変更> {
         let 行list = self
             .中身
             .as_ref()
             .map_or_else(Vec::new, |中身| 木の組み方::new(中身.フォルダーlist(), 中身.ファイルlist(), &self.開いているフォルダーset, &self.絞り込み).見えている行list());
-        パネルの木を組む(self.中身.is_some(), &self.絞り込み, &行list, self.選んでいる表記.as_deref(), self.種類list.as_ref())
+        パネルの木を組む(self.中身.is_some(), &self.絞り込み, &行list, self.選んでいる表記.as_deref(), self.種類list.as_ref(), プレハブを運べるか)
     }
 
     // 行を選ぶ。フォルダーなら開閉も替える。
