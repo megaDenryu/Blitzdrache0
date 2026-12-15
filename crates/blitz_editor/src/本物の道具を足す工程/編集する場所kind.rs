@@ -46,4 +46,9 @@ impl 編集する場所Kind {
             Some(_) | None => シーンのファイルかKind::シーンのファイル以外,
         }
     }
+
+    /// ブラウザの画面で開く種類か。
+    pub(crate) fn ブラウザで開くか(self) -> bool {
+        self == Self::ブラウザ
+    }
 }
