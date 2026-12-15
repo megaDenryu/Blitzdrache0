@@ -1,7 +1,7 @@
 //! 編集する場所Kind: ファイルの種類を、このエディターで編集するか、ブラウザの画面で開くかの区別。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::{シーンのファイルかKind, 編集中のタブのファイルの種類Kind};
+use blitz_editor_view::編集中のタブのファイルの種類Kind;
 
 use super::種類のメニューから作るかKind;
 
@@ -36,15 +36,6 @@ impl 編集する場所Kind {
         match self {
             Self::このエディター { 作り方, .. } => 作り方 == 種類のメニューから作るかKind::作る,
             Self::ブラウザ => false,
-        }
-    }
-
-    /// シーンのファイルの種類か。タブの見せ方がシーンのファイルの種類であるものが当たる。ブラウザで開く種類は当たらない。
-    pub(crate) fn シーンのファイルか(self) -> シーンのファイルかKind {
-        if matches!(self.find見せ方(), Some(編集中のタブのファイルの種類Kind::世界のファイル)) {
-            シーンのファイルかKind::シーンのファイル
-        } else {
-            シーンのファイルかKind::シーンのファイル以外
         }
     }
 

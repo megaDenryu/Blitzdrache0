@@ -14,7 +14,7 @@ pub struct 操作の表示の文言(文言の出どころ);
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum 文言の出どころ {
     操作から導く(画面から求めた操作),
-    名乗りが名付ける(画面から求めた操作, &'static str, Option<&'static str>), // 3つ目は、行の右に添える、行が映すパネルの題名
+    名乗りが名付ける(画面から求めた操作, &'static str, Option<&'static str>), // 3つ目は、お知らせの操作の名前に添える、行が映すパネルの題名
 }
 impl M不変Data for 操作の表示の文言 {}
 impl MValueObject for 操作の表示の文言 {}
@@ -32,7 +32,7 @@ impl 操作の表示の文言 {
         Self(文言の出どころ::名乗りが名付ける(操作, 名前, Some(添え書き)))
     }
     /// 行が映すパネルの題名。添え書きを持たない行は None を返す。
-    pub(crate) fn 添え書き(self) -> Option<&'static str> {
+    fn 添え書き(self) -> Option<&'static str> {
         match self.0 {
             文言の出どころ::操作から導く(_) => None,
             文言の出どころ::名乗りが名付ける(_, _, 添え書き) => 添え書き,
