@@ -1,0 +1,4 @@
+この記号の絵は Lucide のリリース 1.91.0 から、中身を変えずにコピーした。
+元の URL: https://github.com/lucide-icons/lucide(タグ 1.91.0)
+ライセンスの本文は同じフォルダーの LICENSE にある(ISC と、Feather から来たアイコンの MIT)。
+ファイルの名前は Lucide の名前のままである。意味の名前との対応は blitz_editor_view の記号def.rs にある。
