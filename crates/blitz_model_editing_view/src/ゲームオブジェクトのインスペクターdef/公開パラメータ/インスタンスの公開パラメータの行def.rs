@@ -9,7 +9,7 @@ use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_editor_view::{ファイルを映すパネルの操作, 画面の文, 知らせの強さ, 知らせの行の組み手, 見出しと部品の行を組む};
 use blitz_game_catalog::選択肢の名前;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブのインスタンス, 公開パラメータの値, 公開パラメータの宣言, 公開パラメータの対象};
-use sengen_egui::{ノード, ボタン, 文字表示, 縦積み};
+use sengen_egui::{ノード, ボタン, 縦積み};
 
 use super::インスタンスの値の材料の元def::インスタンスの値の材料の元;
 use super::インスタンスの公開パラメータの対象def::インスタンスの公開パラメータの対象;

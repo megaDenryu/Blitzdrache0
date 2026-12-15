@@ -2,7 +2,7 @@
 
 use blitz_editor_view::{画面の文, 画面の理由};
 use blitz_model_editing_core::{
-    元の形の項目の置き換えError, 押し出しの設定の生成Error, 材質の係数の生成Error, 画像の寸法の生成Error, 線形の色の生成Error, 鏡像の設定の生成Error, 面取りの設定の生成Error,
+    画像の復号Error, 元の形の項目の置き換えError, 押し出しの設定の生成Error, 材質の係数の生成Error, 画像の寸法の生成Error, 線形の色の生成Error, 鏡像の設定の生成Error, 面取りの設定の生成Error,
 };
 
 use super::super::誤りを画面の理由にする;
@@ -69,6 +69,16 @@ impl 誤りを画面の理由にする for 元の形の項目の置き換えErro
                 .with詳しい内容(self.to_string()),
             Self::形に無い項目 { .. } => 断り("その項目は、今の元の形にありません。", "元の形の欄を確かめてから、もう一度操作してください。", self.to_string()),
             Self::値の種類が違う { .. } => 画面の理由::from想定外の失敗(self),
+        }
+    }
+}
+
+impl 誤りを画面の理由にする for 画像の復号Error {
+    fn to画面の理由(&self) -> 画面の理由 {
+        match self {
+            Self::PNGでもJPEGでもない => 断り("画像の形式が、PNG でも JPEG でもありません。", "PNG か JPEG の画像のファイルを選んでください。", self.to_string()),
+            Self::寸法が範囲の外(理由) => 理由.to画面の理由().with詳しい内容(self.to_string()),
+            Self::復号に失敗した { .. } => 断り("画像のファイルが壊れていて、読めません。", "別の画像のファイルを選ぶか、画像を書き出し直してください。", self.to_string()),
         }
     }
 }
