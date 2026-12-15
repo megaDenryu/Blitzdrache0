@@ -8,8 +8,8 @@ use blitz_editor_view::{パネルの番号, ファイルを映すパネルの名
 pub(crate) const ゲームオブジェクトのインスペクターの名乗り: ファイルを映すパネルの名乗り = ファイルを映すパネルの名乗り::from識別子と題名と3つの行(
     ファイルを映すパネルの識別子::fromキー("prefab_game_object_inspector"),
     "ゲームオブジェクト",
-    名乗りの行の文言と保存キー::from文言と保存キー("ゲームオブジェクトのインスペクターでプレハブを新しく作る", 保存キー::from表記("new_prefab_in_game_object_inspector")),
-    名乗りの行の文言と保存キー::from文言と保存キー("ゲームオブジェクトのインスペクターでプレハブを開く", 保存キー::from表記("open_prefab_in_game_object_inspector")),
+    名乗りの行の文言と保存キー::from文言と保存キー("プレハブを新しく作る", 保存キー::from表記("new_prefab_in_game_object_inspector")),
+    名乗りの行の文言と保存キー::from文言と保存キー("プレハブを開く", 保存キー::from表記("open_prefab_in_game_object_inspector")),
     保存キー::from表記("open_game_object_inspector_panel"),
 )
 .with既定の隣(パネルの番号::インスペクター);

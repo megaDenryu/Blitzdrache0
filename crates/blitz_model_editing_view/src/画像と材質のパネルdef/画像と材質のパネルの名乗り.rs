@@ -8,8 +8,8 @@ use blitz_editor_view::{パネルの番号, ファイルを映すパネルの名
 pub(crate) const 画像と材質のパネルの名乗り: ファイルを映すパネルの名乗り = ファイルを映すパネルの名乗り::from識別子と題名と3つの行(
     ファイルを映すパネルの識別子::fromキー("image_and_material"),
     "画像と材質",
-    名乗りの行の文言と保存キー::from文言と保存キー("画像と材質のパネルでモデルを新しく作る", 保存キー::from表記("new_model_in_image_and_material_panel")),
-    名乗りの行の文言と保存キー::from文言と保存キー("画像と材質のパネルでモデルを開く", 保存キー::from表記("open_model_in_image_and_material_panel")),
+    名乗りの行の文言と保存キー::from文言と保存キー("モデルを新しく作る", 保存キー::from表記("new_model_in_image_and_material_panel")),
+    名乗りの行の文言と保存キー::from文言と保存キー("モデルを開く", 保存キー::from表記("open_model_in_image_and_material_panel")),
     保存キー::from表記("open_image_and_material_panel"),
 )
 .with既定の隣(パネルの番号::インスペクター);
