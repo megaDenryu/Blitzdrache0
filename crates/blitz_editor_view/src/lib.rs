@@ -140,6 +140,10 @@ mod 主ボタンの形の寸法の変更def;
 mod 作って開ける種類def;
 #[path = "作って開ける種類list.rs"]
 mod 作って開ける種類list;
+#[path = "作業ごとの並べ方def.rs"]
+mod 作業ごとの並べ方def;
+#[path = "作業の種類kind.rs"]
+mod 作業の種類kind;
 #[path = "保存キーdef.rs"]
 mod 保存キーdef;
 #[path = "倍精度の幾何def.rs"]
@@ -368,6 +372,8 @@ pub use 並べ方の見本def::並べ方の見本;
 pub use 主ボタンの形の寸法の変更def::主ボタンの形の寸法の変更;
 pub use 作って開ける種類def::{作って開ける種類, 作って開ける種類の名前};
 pub use 作って開ける種類list::作って開ける種類List;
+pub use 作業ごとの並べ方def::作業ごとの並べ方;
+pub use 作業の種類kind::作業の種類Kind;
 pub use 保存キーdef::保存キー;
 pub use 倍精度の幾何def::{倍精度の位置, 倍精度の向き, 倍精度の変位};
 pub use 値の欄の行def::値の欄の行;

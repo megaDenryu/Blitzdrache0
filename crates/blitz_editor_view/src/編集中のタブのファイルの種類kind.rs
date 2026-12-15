@@ -5,7 +5,7 @@
 use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{スタイル, 枠線の色, 画素, 角丸画素};
 
-use crate::記号;
+use crate::{作業の種類Kind, 記号};
 
 /// 編集中のタブのファイルの種類Kindとは、編集中のタブのファイルになりうるファイルの種類を、世界のファイル・タイムライン・プレハブ・骨格のファイルと、ブラウザで編集しているファイル(ネイティブ版で編集中のタブのファイルにできない)に分けた区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -25,6 +25,15 @@ impl M不変Data for 編集中のタブのファイルの種類Kind {}
 impl MValueObject for 編集中のタブのファイルの種類Kind {}
 
 impl 編集中のタブのファイルの種類Kind {
+    /// このファイルが編集中のタブのとき、画面の並べ方がどちらの作業の並べ方になるか。ブラウザで編集しているファイルは編集中のタブにならないので、作業を持たない。
+    pub const fn 作業の種類(self) -> Option<作業の種類Kind> {
+        match self {
+            Self::世界のファイル | Self::タイムライン => Some(作業の種類Kind::シーンの作業),
+            Self::プレハブ | Self::骨格のファイル => Some(作業の種類Kind::モデルの作業),
+            Self::ブラウザで編集しているファイル => None,
+        }
+    }
+
     /// 種類の記号。選択肢と記号の対応は、画面の置き換えと無関係に決まる値の対応である。
     pub const fn 記号(self) -> 記号 {
         match self {
