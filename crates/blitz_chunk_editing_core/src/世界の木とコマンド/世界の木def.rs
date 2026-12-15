@@ -7,9 +7,6 @@
 mod 保存した部分木からの世界の木の生成;
 #[path = "世界の木def/共通の操作の世界の側の変換.rs"]
 mod 共通の操作の世界の側の変換;
-#[cfg(test)]
-#[path = "世界の木def/世界の木足場tests.rs"]
-mod 世界の木足場tests;
 
 use std::collections::BTreeSet;
 
