@@ -1,4 +1,4 @@
-//! スモーク用4x4単色PNGの生成: baseColor用(純青)とホットリロード判定用(純緑、波B用)。
+//! 動作確認用4x4単色PNGの生成: baseColor用(純青)と再読み込み判定用(純緑、波B用)。
 
 use blitz_asset_compiler::動作確認のソースのパス;
 

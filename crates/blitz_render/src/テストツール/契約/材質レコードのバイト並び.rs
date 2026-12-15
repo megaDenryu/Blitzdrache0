@@ -12,7 +12,7 @@ const 材質レコードの原文: &str = include_str!("../../../../../shaders/m
 fn 材質レコードの宣言がcpu側と同じ並びである() {
     let 並び = match 読み取る(材質レコードの原文, "MaterialRecord") {
         Ok(並び) => 並び,
-        Err(誤り) => panic!("MaterialRecordの宣言を読めない: {誤り}"),
+        Err(エラー) => panic!("MaterialRecordの宣言を読めない: {エラー}"),
     };
     assert_eq!(並び.バイト長, bytes::バイト長);
     開始位置を確かめる(&並び, "baseColorFactor", 0);

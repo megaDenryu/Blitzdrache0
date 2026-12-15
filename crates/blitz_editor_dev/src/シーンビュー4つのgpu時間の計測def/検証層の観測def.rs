@@ -15,7 +15,7 @@ impl M不変Data for 検証層の観測 {}
 impl MValueObject for 検証層の観測 {}
 
 impl 検証層の観測 {
-    pub(super) fn new(有無: 検証層の有無, 指摘件数: u64) -> Self {
+    pub(super) fn from有無と指摘件数(有無: 検証層の有無, 指摘件数: u64) -> Self {
         Self { 有無, 指摘件数 }
     }
 

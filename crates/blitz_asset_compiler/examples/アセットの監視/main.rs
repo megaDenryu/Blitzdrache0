@@ -15,8 +15,8 @@ const 監視間隔: Duration = Duration::from_millis(250);
 const 板の世界: &str = "chunk_world";
 
 fn main() {
-    if let Err(誤り) = try_実行する() {
-        eprintln!("[watch_assets] {誤り}");
+    if let Err(エラー) = try_実行する() {
+        eprintln!("[watch_assets] {エラー}");
         std::process::exit(1);
     }
 }
@@ -27,8 +27,8 @@ fn try_実行する() -> Result<(), String> {
         return Err("内部呼出しにはソースルートと出力ルートの2引数が必要である".to_string());
     };
     // 前提: ソースルートと出力ルートは起動引数が名指す。絶対パスへ直すのはこの1回である。
-    let ソース = 絶対ディレクトリパス::try_from起動引数(ソース文字列).map_err(|誤り| 誤り.to_string())?;
-    let 出力 = 実行時アセットのパス::ルートから組み立てる(絶対ディレクトリパス::try_from起動引数(出力文字列).map_err(|誤り| 誤り.to_string())?);
+    let ソース = 絶対ディレクトリパス::try_from起動引数(ソース文字列).map_err(|エラー| エラー.to_string())?;
+    let 出力 = 実行時アセットのパス::ルートから組み立てる(絶対ディレクトリパス::try_from起動引数(出力文字列).map_err(|エラー| エラー.to_string())?);
     let mut 状態 = state::監視状態::try_読み込む(出力.カタログ())?;
     println!("[watch_assets] {}件のソース依存を監視", 状態.件数());
     loop {
@@ -52,7 +52,7 @@ fn try_再コンパイルする(ソース: &絶対ディレクトリパス, 出�
         .arg(出力.外部の道具へ渡すパス())
         .arg(板の世界)
         .status()
-        .map_err(|誤り| format!("cargoの起動に失敗した: {誤り}"))?;
+        .map_err(|エラー| format!("cargoの起動に失敗した: {エラー}"))?;
     if !状態.success() {
         eprintln!("[watch_assets] 再コンパイル失敗。修正後の変更を待つ");
     }

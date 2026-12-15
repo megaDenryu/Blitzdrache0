@@ -63,7 +63,7 @@ impl テクスチャミラー {
         match self.try_差分を更新listへ積む(ui実行のテクスチャ差分list, &mut テクスチャの更新list) {
             Ok(()) => Ok(テクスチャの更新list),
             Err(原因) => {
-                self.次回へ持ち越す削除の待ち行列.取り出した識別子listを戻す(持ち越した識別子list);
+                self.次回へ持ち越す削除の待ち行列.識別子listを先頭へ戻す(持ち越した識別子list);
                 Err(原因)
             }
         }

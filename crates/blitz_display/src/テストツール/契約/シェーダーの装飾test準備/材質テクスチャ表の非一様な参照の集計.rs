@@ -17,19 +17,19 @@ const 命令コード_添字連鎖: u16 = 65;
 const 装飾種別_非一様: u32 = 5300;
 
 pub(in crate::テストツール::契約) fn try_集計する(spirv: &[u8], 変数名: &str) -> Result<非一様装飾の集計, シェーダー中間表現の読み解きError> {
-    let 命令一覧 = try_命令へ読み解く(spirv)?;
-    let 対象id = try_名前からidを参照する(&命令一覧, 変数名)?;
-    let 非一様id一覧 = 装飾の付いたidを集める(&命令一覧, 装飾種別_非一様);
+    let 命令list = try_命令へ読み解く(spirv)?;
+    let 対象id = try_名前からidを参照する(&命令list, 変数名)?;
+    let 非一様id_list = 装飾の付いたidを集める(&命令list, 装飾種別_非一様);
     let mut 集計 = 非一様装飾の集計 {
         参照件数: 0, 非一様装飾付きの件数: 0
     };
-    for 命令 in &命令一覧 {
+    for 命令 in &命令list {
         // OpAccessChainの語は[結果の型, 結果id, 基点id, 添字...]の順に並ぶ。
         if 命令.命令コード != 命令コード_添字連鎖 || 命令.語一覧.len() < 4 || 命令.語一覧[2] != 対象id {
             continue;
         }
         集計.参照件数 += 1;
-        if 非一様id一覧.contains(&命令.語一覧[1]) {
+        if 非一様id_list.contains(&命令.語一覧[1]) {
             集計.非一様装飾付きの件数 += 1;
         }
     }
