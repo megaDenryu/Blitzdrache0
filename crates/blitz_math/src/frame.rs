@@ -80,6 +80,8 @@ mod 変換の生成;
 mod 大域ワールド位置def;
 #[path = "frame/大域ワールド位置と変位.rs"]
 mod 大域ワールド位置と変位;
+#[path = "frame/大域ワールド位置とローカル位置.rs"]
+mod 大域ワールド位置とローカル位置;
 #[path = "frame/射影の量の値域の検査.rs"]
 mod 射影の量の値域の検査;
 #[path = "frame/射影の量の生成error.rs"]
