@@ -16,6 +16,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "誤りを画面の理由にするdef.rs"]
+mod 誤りを画面の理由にするdef;
 #[path = "ファイル付きの仮に塗った画像def.rs"]
 mod ファイル付きの仮に塗った画像def;
 #[path = "仮の区画を重ねた画像def.rs"]
@@ -24,6 +26,7 @@ mod 仮の区画を重ねた画像def;
 mod 時間軸の時刻の変換;
 #[path = "送った区画list.rs"]
 mod 送った区画list;
+pub use 誤りを画面の理由にするdef::誤りを画面の理由にする;
 pub use ファイル付きの仮に塗った画像def::ファイル付きの仮に塗った画像;
 pub use 仮の区画を重ねた画像def::仮の区画を重ねた画像;
 pub use 送った区画list::{送った区画List, 違う区画};
