@@ -9,8 +9,8 @@
 mod gltfファイルの取り込み;
 #[path = "木の一覧のパネルdef/gltfファイルの取り込みerror.rs"]
 mod gltfファイルの取り込みerror;
-#[path = "木の一覧のパネルdef/選んだglTFファイルの取り込みerrorの画面に出す理由.rs"]
-mod 選んだglTFファイルの取り込みerrorの画面に出す理由;
+#[path = "木の一覧のパネルdef/選んだgltfファイルの取り込みerrorの画面に出す理由.rs"]
+mod 選んだgltfファイルの取り込みerrorの画面に出す理由;
 #[path = "木の一覧のパネルdef/取り込みの知らせの画面の文.rs"]
 mod 取り込みの知らせの画面の文;
 #[path = "木の一覧のパネルdef/インスタンスのメニューの操作def.rs"]
