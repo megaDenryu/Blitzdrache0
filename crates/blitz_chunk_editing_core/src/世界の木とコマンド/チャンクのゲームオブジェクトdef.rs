@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/世界の木の実装の設計.md` の判断1、`_doc/設計/パーツとゲームの物の木.md` の判断10。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_prefab_editing_core::{アセットの識別子, 形を持たない木};
+use blitz_prefab_editing_core::{アセットの識別子, ゲームオブジェクト, 形を持たない木};
 
 use crate::チャンク座標;
 
@@ -31,6 +31,12 @@ impl チャンクのゲームオブジェクト {
     /// チャンクの部分木。
     pub fn 木(&self) -> &形を持たない木 {
         &self.木
+    }
+
+    /// 部分木のプレハブのインスタンスが指す参照先のアセットの識別子を、先行順に並べる。同じ参照先は重ねて並ぶ。
+    pub fn iter参照先(&self) -> impl Iterator<Item = アセットの識別子> + '_ {
+        let 木 = self.木.木();
+        木.calc先行順の識別子list().into_iter().filter_map(move |識別子| 木.findゲームオブジェクト(識別子).and_then(ゲームオブジェクト::インスタンスの参照先))
     }
 
     // 部分木を、書き換えが返した木に替えた値と、書き換えが返した結果。

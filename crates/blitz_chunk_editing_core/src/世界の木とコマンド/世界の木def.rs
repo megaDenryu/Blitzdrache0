@@ -11,6 +11,8 @@ mod 共通の操作の世界の側の変換;
 #[path = "世界の木def/世界の木足場tests.rs"]
 mod 世界の木足場tests;
 
+use std::collections::BTreeSet;
+
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::大域ワールド位置;
 use blitz_prefab_editing_core::{アセットの識別子, ゲームオブジェクト, ゲームオブジェクトの識別子, 形を持たない木};
@@ -72,6 +74,11 @@ impl 世界の木 {
     /// チャンクの原点(北西の角)の大域ワールド位置。チャンクの部分木のローカル変換は、この原点から測る。
     pub fn calcチャンクの原点(&self, 座標: チャンク座標) -> 大域ワールド位置 {
         座標.calc北西の角の大域ワールド位置(self.区画割り().チャンクの一辺())
+    }
+
+    /// 世界の木のインスタンスが指す参照先のアセットの識別子の集まり。
+    pub fn calc参照先のアセットの識別子set(&self) -> BTreeSet<アセットの識別子> {
+        self.iterチャンクのゲームオブジェクト().flat_map(チャンクのゲームオブジェクト::iter参照先).collect()
     }
 
     /// 識別子が指すゲームオブジェクトと、それを子孫に持つチャンクの座標。識別子0 はどの部分木の根でもあり世界の中の物を指さないので、無い。
