@@ -15,6 +15,8 @@ mod 世界の木def;
 mod 世界の木の取り消しの材料def;
 #[path = "世界の木とコマンド/世界の木の求めの変換error.rs"]
 mod 世界の木の求めの変換error;
+#[path = "世界の木とコマンド/世界の木の生成error.rs"]
+mod 世界の木の生成error;
 #[path = "世界の木とコマンド/世界の木の確認error.rs"]
 mod 世界の木の確認error;
 #[path = "世界の木とコマンド/大域の置き方def.rs"]
@@ -30,6 +32,7 @@ pub use 世界の木command::世界の木Command;
 pub use 世界の木def::世界の木;
 pub use 世界の木の取り消しの材料def::世界の木の取り消しの材料;
 pub use 世界の木の求めの変換error::世界の木の求めの変換Error;
+pub use 世界の木の生成error::世界の木の生成Error;
 pub use 世界の木の確認error::世界の木の確認Error;
 pub use 大域の置き方def::大域の置き方;
 pub use 大域の置き方の変換error::大域の置き方の変換Error;

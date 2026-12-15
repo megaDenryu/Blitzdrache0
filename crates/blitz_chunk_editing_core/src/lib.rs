@@ -103,7 +103,7 @@ pub use ブラシの半径def::{ブラシの半径, ブラシの半径の生成E
 pub use ブラシの半径を変える向きdef::ブラシの半径を変える向き;
 pub use 世界::*;
 pub use 世界の木とコマンド::*;
-pub use 保存の形def::{世界のファイルのreadError, 動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
+pub use 保存の形def::{世界のファイルのreadError, 世界の木の区画のreadError, 動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
 pub use 動物::*;
 pub use 建物::*;
 pub use 押し当てた場所def::押し当てた場所;

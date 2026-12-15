@@ -24,6 +24,11 @@ impl<'内容> 保存の内容の読み進め<'内容> {
         Some(先頭)
     }
 
+    // 残りを全部切り出す。切り出した後の残りは空になる。
+    pub(super) fn 残りを切り出す(&mut self) -> &'内容 [u8] {
+        std::mem::take(&mut self.残り)
+    }
+
     pub(super) fn 読み終えたか(&self) -> bool {
         self.残り.is_empty()
     }
