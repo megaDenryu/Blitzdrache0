@@ -61,8 +61,6 @@ mod 足す基準def;
 mod 足す項目def;
 #[path = "木の一覧のパネルdef/足せるプレハブの一覧def.rs"]
 mod 足せるプレハブの一覧def;
-#[path = "木の一覧のパネルdef/足せるプレハブの名前の計算.rs"]
-mod 足せるプレハブの名前の計算;
 
 pub use gltfファイルの取り込みerror::選んだglTFファイルの取り込みError;
 pub use 組んだgltfの取り込みdef::組んだglTFの取り込み;

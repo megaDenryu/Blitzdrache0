@@ -300,6 +300,8 @@ mod 木の一覧のパネルdef;
 mod 木の一覧のパネルの層6への求めdef;
 #[path = "木の組み方.rs"]
 mod 木の組み方;
+#[path = "置くプレハブのインスタンスdef.rs"]
+mod 置くプレハブのインスタンスdef;
 #[path = "材質の割り当ての押下def.rs"]
 mod 材質の割り当ての押下def;
 #[path = "材質の層の欄の材料def.rs"]
@@ -464,6 +466,7 @@ pub use 拾った要素def::拾った要素;
 pub use 木の一覧に映す種類def::木の一覧に映す種類;
 pub use 木の一覧のパネルdef::{木の一覧のパネル, 組んだglTFの取り込み, 選んだglTFファイルの取り込みError};
 pub use 木の一覧のパネルの層6への求めdef::木の一覧のパネルの層6への求め;
+pub use 置くプレハブのインスタンスdef::置くプレハブのインスタンス;
 pub use 画像と材質のパネルdef::画像と材質のパネル;
 pub use 目録のファイルのread_error::目録のファイルのreadError;
 pub use 目録の状態def::目録の状態;
