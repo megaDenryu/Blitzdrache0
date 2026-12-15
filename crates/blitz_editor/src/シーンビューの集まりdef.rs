@@ -29,6 +29,7 @@ use 描画が借りるものdef::描画が借りるもの;
 
 pub(crate) use この描画の描く対象def::この描画の描く対象;
 pub(crate) use 映す側def::映す側;
+pub(crate) use 映す側の選びdef::映す側の選び;
 pub(crate) use シーンビューを描く工程::シーンビューの背景の色;
 pub(crate) use モデルの表示を揃えるresult::モデルの表示を揃えるResult;
 pub(crate) use 地面を指すシーンビューdef::{地面を指すシーンビュー, 重ね描きを集めるシーンビュー};
@@ -41,6 +42,8 @@ mod この描画の描く対象def;
 mod ウインドウごとの描画入力の振り分け;
 #[path = "シーンビューの集まりdef/映す側def.rs"]
 mod 映す側def;
+#[path = "シーンビューの集まりdef/映す側の選びdef.rs"]
+mod 映す側の選びdef;
 #[path = "シーンビューの集まりdef/シーンビューが映すモデルdef.rs"]
 mod シーンビューが映すモデルdef;
 #[path = "シーンビューの集まりdef/シーンビューが映す地面def.rs"]
