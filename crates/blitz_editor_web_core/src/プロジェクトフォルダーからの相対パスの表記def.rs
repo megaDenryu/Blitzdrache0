@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{プロジェクトフォルダーからの相対パス, プロジェクトフォルダーの中のファイルの位置, プロジェクトフォルダーの中のフォルダーの位置};
 use serde::{Deserialize, Serialize};
 
-/// プロジェクトフォルダーからの相対パスの表記とは、ブラウザと Web の契約がやり取りする、プロジェクトフォルダーからの相対パスを斜線で区切って書いた文字列のことである。確かめる前であり、プロジェクトフォルダーの外を指しうる。
+/// プロジェクトフォルダーからの相対パスの表記とは、ブラウザと Web の契約がやり取りする、プロジェクトフォルダーからの相対パスを斜線で区切って書いた文字列のことである。確認する前であり、プロジェクトフォルダーの外を指しうる。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(transparent)]
