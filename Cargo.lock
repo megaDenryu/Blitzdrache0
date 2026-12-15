@@ -671,6 +671,7 @@ dependencies = [
  "blitz_design",
  "blitz_editor_core",
  "blitz_math",
+ "blitz_prefab_editing_core",
  "thiserror 2.0.19",
 ]
 
