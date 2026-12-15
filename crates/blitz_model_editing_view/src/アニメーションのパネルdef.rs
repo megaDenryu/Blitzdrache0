@@ -35,6 +35,8 @@ mod ファイルを映すパネルの値の実装;
 mod ファイルを映すパネルの実装;
 #[path = "アニメーションのパネルdef/フレームレートの計算error.rs"]
 mod フレームレートの計算error;
+#[path = "アニメーションのパネルdef/フレームレートの計算errorの画面に出す理由.rs"]
+mod フレームレートの計算errorの画面に出す理由;
 #[path = "アニメーションのパネルdef/再生の材料def.rs"]
 mod 再生の材料def;
 #[path = "アニメーションのパネルdef/再生の行の操作def.rs"]
@@ -61,6 +63,8 @@ mod 選択の材料def;
 mod 選択の状態def;
 #[path = "アニメーションのパネルdef/長さの計算error.rs"]
 mod 長さの計算error;
+#[path = "アニメーションのパネルdef/長さの計算errorの画面に出す理由.rs"]
+mod 長さの計算errorの画面に出す理由;
 #[path = "アニメーションのパネルdef/骨の行の出来事def.rs"]
 mod 骨の行の出来事def;
 #[path = "アニメーションのパネルdef/骨の行の描画def.rs"]

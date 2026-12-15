@@ -9,6 +9,10 @@
 mod gltfファイルの取り込み;
 #[path = "木の一覧のパネルdef/gltfファイルの取り込みerror.rs"]
 mod gltfファイルの取り込みerror;
+#[path = "木の一覧のパネルdef/選んだglTFファイルの取り込みerrorの画面に出す理由.rs"]
+mod 選んだglTFファイルの取り込みerrorの画面に出す理由;
+#[path = "木の一覧のパネルdef/取り込みの知らせの画面の文.rs"]
+mod 取り込みの知らせの画面の文;
 #[path = "木の一覧のパネルdef/インスタンスのメニューの操作def.rs"]
 mod インスタンスのメニューの操作def;
 #[path = "木の一覧のパネルdef/インスタンスを置いた結果.rs"]
@@ -51,6 +55,8 @@ mod 木の一覧の行def;
 mod 木の一覧の行の木;
 #[path = "木の一覧のパネルdef/木の一覧の行の鍵def.rs"]
 mod 木の一覧の行の鍵def;
+#[path = "木の一覧のパネルdef/ずれたゲームオブジェクトのお知らせの文def.rs"]
+mod ずれたゲームオブジェクトのお知らせの文def;
 #[path = "木の一覧のパネルdef/木の並べ替えの操作def.rs"]
 mod 木の並べ替えの操作def;
 #[path = "木の一覧のパネルdef/組んだgltfの取り込みdef.rs"]

@@ -3,7 +3,7 @@
 //! 参照: `_doc/設計/モデル編集の道具の骨格とスキンウェイト/任務2dの設計.md` の決め6。
 
 use blitz_design::{MValueObject, M不変Data};
-use blitz_editor_view::道具の識別子;
+use blitz_editor_view::{画面の文, 道具の識別子};
 use blitz_model_editing_core::骨の識別子;
 
 use crate::モデルの編集モードdef::モデルの編集モード;
@@ -27,11 +27,11 @@ impl MValueObject for 骨の操作の種類 {}
 
 impl 骨の操作の種類 {
     /// 操作を当てられなかったときに、お知らせ欄へ出す「できなかったこと」の文。
-    pub(crate) fn できなかったこと(self) -> &'static str {
+    pub(crate) fn できなかったこと(self) -> 画面の文 {
         match self {
-            Self::骨を足す => "骨を足すこと",
-            Self::選んだ骨を消す => "選んだ骨を消すこと",
-            Self::親を変える { .. } => "選んだ骨の親を変えること",
+            Self::骨を足す => 画面の文::from定数("骨を足せませんでした。"),
+            Self::選んだ骨を消す => 画面の文::from定数("選んだ骨を消せませんでした。"),
+            Self::親を変える { .. } => 画面の文::from定数("選んだ骨の親を変えられませんでした。"),
         }
     }
 }
