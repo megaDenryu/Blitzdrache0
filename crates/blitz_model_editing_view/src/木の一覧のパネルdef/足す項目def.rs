@@ -37,7 +37,7 @@ impl 足す項目 {
     pub(super) fn メニューの名前(&self) -> &'static str {
         match self {
             Self::整理用 => "整理用",
-            Self::空のTransform付き => "空の Transform付き",
+            Self::空のTransform付き => "空のゲームオブジェクト",
             Self::基本形(種類) => 種類.名前(),
         }
     }

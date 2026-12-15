@@ -1,11 +1,10 @@
 //! ファイルの種類の名前。ファイルの種類の登録簿の中で、種類を1つずつ見分ける。
 
 use std::borrow::Cow;
-use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// ファイルの種類の名前とは、ファイルの種類が名乗り、ファイルの種類の登録簿の中で種類を1つずつ見分ける名前のことである。
+/// ファイルの種類の名前とは、ファイルの種類が名乗り、ファイルの種類の登録簿の中で種類を1つずつ見分ける鍵のことである。画面の表記を持たない。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ファイルの種類の名前(Cow<'static, str>);
 
@@ -22,10 +21,9 @@ impl ファイルの種類の名前 {
     pub fn from文字列(名前: &str) -> Self {
         Self(Cow::Owned(名前.to_owned()))
     }
-}
 
-impl fmt::Display for ファイルの種類の名前 {
-    fn fmt(&self, フォーマッタ: &mut fmt::Formatter<'_>) -> fmt::Result {
-        フォーマッタ.write_str(&self.0)
+    /// 鍵の文字列。ログ・開発者向けの誤りの文・Web の契約の表記のために明示して取り出す。画面の文には使わない(画面の呼び名は層6の種類の画面での扱いの表が持つ)。
+    pub fn 鍵の表記(&self) -> &str {
+        &self.0
     }
 }

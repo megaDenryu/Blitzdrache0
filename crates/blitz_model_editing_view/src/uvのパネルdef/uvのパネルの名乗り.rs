@@ -11,7 +11,7 @@ pub(crate) const UVのパネルの識別子: ファイルを映すパネルの�
 pub(crate) const UVのパネルの名乗り: ファイルを映すパネルの名乗り = ファイルを映すパネルの名乗り::from識別子と題名と3つの行(
     UVのパネルの識別子,
     "UV",
-    名乗りの行の文言と保存キー::from文言と保存キー("UV のパネルでモデルを新しく作る", 保存キー::from表記("new_model_in_uv_panel")),
-    名乗りの行の文言と保存キー::from文言と保存キー("UV のパネルでモデルを開く", 保存キー::from表記("open_model_in_uv_panel")),
+    名乗りの行の文言と保存キー::from文言と保存キー("モデルを新しく作る", 保存キー::from表記("new_model_in_uv_panel")),
+    名乗りの行の文言と保存キー::from文言と保存キー("モデルを開く", 保存キー::from表記("open_model_in_uv_panel")),
     保存キー::from表記("open_uv_panel"),
 );

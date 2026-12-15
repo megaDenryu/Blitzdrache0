@@ -8,8 +8,8 @@ use blitz_editor_view::{パネルの番号, ファイルを映すパネルの名
 pub(crate) const 木の一覧のパネルの名乗り: ファイルを映すパネルの名乗り = ファイルを映すパネルの名乗り::from識別子と題名と3つの行(
     ファイルを映すパネルの識別子::fromキー("prefab_tree"),
     "木の一覧",
-    名乗りの行の文言と保存キー::from文言と保存キー("木の一覧のパネルでプレハブを新しく作る", 保存キー::from表記("new_prefab_in_prefab_tree_panel")),
-    名乗りの行の文言と保存キー::from文言と保存キー("木の一覧のパネルでプレハブを開く", 保存キー::from表記("open_prefab_in_prefab_tree_panel")),
+    名乗りの行の文言と保存キー::from文言と保存キー("プレハブを新しく作る", 保存キー::from表記("new_prefab_in_prefab_tree_panel")),
+    名乗りの行の文言と保存キー::from文言と保存キー("プレハブを開く", 保存キー::from表記("open_prefab_in_prefab_tree_panel")),
     保存キー::from表記("open_prefab_tree_panel"),
 )
 .with既定の隣(パネルの番号::インスペクター);

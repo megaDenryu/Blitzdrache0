@@ -46,7 +46,7 @@ impl 種類の名前の控え {
 
     /// 層3のファイルの種類の名前から作る。最大のバイト数を超えれば、切り詰めずに断る。
     pub fn try_from種類の名前(名前: &ファイルの種類の名前) -> Result<Self, 種類の名前の控えの生成Error> {
-        let 表記 = 名前.to_string();
+        let 表記 = 名前.鍵の表記();
         let 元 = 表記.as_bytes();
         if 元.len() > 最大のバイト数 {
             return Err(種類の名前の控えの生成Error::長すぎる(元.len()));
