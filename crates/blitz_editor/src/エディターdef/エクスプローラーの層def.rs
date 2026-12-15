@@ -8,6 +8,8 @@
 mod osのエクスプローラーで表示する;
 #[path = "エクスプローラーの層def/木に出すファイルの分類def.rs"]
 mod 木に出すファイルの分類def;
+#[path = "エクスプローラーの層def/開いているファイルの場所.rs"]
+pub(super) mod 開いているファイルの場所;
 
 use std::collections::BTreeMap;
 use std::time::Instant;
