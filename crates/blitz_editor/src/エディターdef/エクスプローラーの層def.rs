@@ -9,13 +9,15 @@ mod osのエクスプローラーで表示する;
 #[path = "エクスプローラーの層def/木に出すファイルの分類def.rs"]
 mod 木に出すファイルの分類def;
 
+use std::collections::BTreeMap;
 use std::time::Instant;
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_editor_core::プロジェクトフォルダーの中のフォルダーの位置;
 use blitz_editor_core::開いているファイルの管理;
-use blitz_editor_view::{エクスプローラーのパネルの求め, エクスプローラーの中身, エディターの画面, パネルの番号};
+use blitz_prefab_editing_core::プレハブの種類;
+use blitz_editor_view::{エクスプローラーから運ばれるプレハブ, エクスプローラーのパネルの求め, エクスプローラーの中身, エディターの画面, パネルの番号};
 
 use super::パネルの層::パネルの集まり;
 use super::保存先を聞く窓口def::保存先を聞く目的;
@@ -147,8 +149,14 @@ pub(super) fn 中身を読む(
     let 登録簿 = 開いているファイルの管理.種類の登録簿とプロジェクトフォルダー();
     match 登録簿.try_readプロジェクトの中身() {
         Ok(中身) => {
-            let 分類 = 木に出すファイルの分類::from開ける種類の名前list(パネル.ファイルを映すパネル().iter名乗りと映す種類の名前().map(|(_, 種類の名前)| 種類の名前.clone()).collect());
-            let ファイルlist = 中身.ファイルlist().iter().map(|ファイル| 分類.to木に出すファイル(ファイル, 登録簿)).collect();
+            let プレハブの種類の名前 = プレハブの種類.種類の名前();
+            let プレハブの運ぶ値map: BTreeMap<String, エクスプローラーから運ばれるプレハブ> = 開いているファイルの管理
+                .アセットの識別子の表()
+                .iter種類の項目(&プレハブの種類の名前)
+                .map(|項目| (項目.相対パス().to斜線で区切った表記(), エクスプローラーから運ばれるプレハブ::new(項目.識別子(), 項目.相対パス().clone())))
+                .collect();
+            let 分類 = 木に出すファイルの分類::from開ける種類の名前list(パネル.ファイルを映すパネル().iter名乗りと映す種類の名前().map(|(_, 種類の名前)| 種類の名前.clone()).collect()).withプレハブの運ぶ値map(プレハブの運ぶ値map);
+            let ファイルlist = 中身.ファイルlist().iter().map(|ファイル| 分類.運べるプレハブを添える(分類.to木に出すファイル(ファイル, 登録簿))).collect();
             Some(エクスプローラーの中身::new(中身.フォルダーlist().to_vec(), ファイルlist, 中身.読めずに飛ばした項目の数()))
         }
         Err(失敗) => {
