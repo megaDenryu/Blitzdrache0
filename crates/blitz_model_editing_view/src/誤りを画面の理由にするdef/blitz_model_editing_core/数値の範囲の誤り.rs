@@ -1,8 +1,9 @@
 //! 数を入れて作る値(押し出し・面取り・鏡像・材質の係数・画像の寸法・色・元の形の項目)が、使える範囲の外だった断りを画面の理由にする。使える範囲は次にすることに書く。
 
 use blitz_editor_view::{画面の文, 画面の理由};
+// 注意: 同じ名前の画像の復号Error が blitz_asset_compiler にもあり、外のクレートの型は経路で書いても型の分量の計測が絞れないため、核の型は別名で受ける。
 use blitz_model_editing_core::{
-    画像の復号Error, 元の形の項目の置き換えError, 押し出しの設定の生成Error, 材質の係数の生成Error, 画像の寸法の生成Error, 線形の色の生成Error, 鏡像の設定の生成Error, 面取りの設定の生成Error,
+    画像の復号Error as 核の画像の復号Error, 元の形の項目の置き換えError, 押し出しの設定の生成Error, 材質の係数の生成Error, 画像の寸法の生成Error, 線形の色の生成Error, 鏡像の設定の生成Error, 面取りの設定の生成Error,
 };
 
 use super::super::誤りを画面の理由にする;
@@ -73,7 +74,7 @@ impl 誤りを画面の理由にする for 元の形の項目の置き換えErro
     }
 }
 
-impl 誤りを画面の理由にする for 画像の復号Error {
+impl 誤りを画面の理由にする for 核の画像の復号Error {
     fn to画面の理由(&self) -> 画面の理由 {
         match self {
             Self::PNGでもJPEGでもない => 断り("画像の形式が、PNG でも JPEG でもありません。", "PNG か JPEG の画像のファイルを選んでください。", self.to_string()),
