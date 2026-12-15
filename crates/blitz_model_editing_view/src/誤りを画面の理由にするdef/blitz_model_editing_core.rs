@@ -1,0 +1,12 @@
+//! 誤りを画面の理由にするの、`blitz_model_editing_core` の誤りの型の読み替え。値を作れなかった断り(範囲の外・名前・向き)と、コマンドを確認して断った理由を、利用者が次にできる手のある理由にする。層・骨・画像・材質の識別子の番号は画面の文に入れず、詳しい内容(ログとコピー)に残す。
+
+#[path = "blitz_model_editing_core/名前と骨と時間の誤り.rs"]
+mod 名前と骨と時間の誤り;
+#[path = "blitz_model_editing_core/形のコマンドの確認の誤り.rs"]
+mod 形のコマンドの確認の誤り;
+#[path = "blitz_model_editing_core/操作ごとの確認の誤り.rs"]
+mod 操作ごとの確認の誤り;
+#[path = "blitz_model_editing_core/数値の範囲の誤り.rs"]
+mod 数値の範囲の誤り;
+
+use super::断り;

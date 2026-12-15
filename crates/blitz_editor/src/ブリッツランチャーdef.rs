@@ -18,6 +18,8 @@ mod ランチャーの受け手def;
 mod ランチャーの排他ロックdef;
 #[path = "ブリッツランチャーdef/ランチャーの操作error.rs"]
 mod ランチャーの操作error;
+#[path = "ブリッツランチャーdef/ランチャーの操作errorの知らせdef.rs"]
+mod ランチャーの操作errorの知らせdef;
 #[path = "ブリッツランチャーdef/ランチャーの登録行def.rs"]
 mod ランチャーの登録行def;
 #[path = "ブリッツランチャーdef/ランチャーの登録行list.rs"]

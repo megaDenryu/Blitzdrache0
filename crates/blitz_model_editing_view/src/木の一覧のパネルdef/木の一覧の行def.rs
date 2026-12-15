@@ -3,6 +3,7 @@
 //! 描画ごとに作り直すコピーであり、持ち越さないため、設計解釈マーカーを付けない。
 
 use blitz_editor_core::アセットの識別子;
+use blitz_editor_view::画面の文;
 use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジェクトの識別子, 共有の数};
 use sengen_egui::論理画素;
 
@@ -38,7 +39,7 @@ impl 木の一覧の行 {
         let Some(表示) = 表示.filter(|表示| !表示.理由list().is_empty()) else {
             return self;
         };
-        let バッジの説明 = self.バッジの説明.iter().chain(表示.理由list()).cloned().collect::<Vec<_>>().join("\n");
+        let バッジの説明 = self.バッジの説明.iter().map(String::as_str).chain(表示.理由list().iter().map(画面の文::as表示する文字)).collect::<Vec<_>>().join("\n");
         Self {
             バッジの説明: Some(バッジの説明), ..self
         }
@@ -62,7 +63,9 @@ impl 木の一覧の行 {
             .and_then(|プレハブの結果| {
                 let 行の結果 = プレハブの結果.findゲームオブジェクト(識別子)?;
                 let 件数 = 行の結果.calc件数();
-                let バッジの説明 = 件数.バッジを付けるか().then(|| 件数.iter問題の件数().map(|(種類, 件数)| 種類.calc件数の表示(件数)).collect::<Vec<_>>().join("\n"));
+                let バッジの説明 = 件数
+                    .バッジを付けるか()
+                    .then(|| 件数.iter問題の件数().map(|(種類, 件数)| 種類.calc件数の表示(件数).as表示する文字().to_owned()).collect::<Vec<_>>().join("\n"));
                 Some((プレハブの結果.iter括弧の持ち主(行の結果).collect(), バッジの説明))
             })
             .unwrap_or_default();

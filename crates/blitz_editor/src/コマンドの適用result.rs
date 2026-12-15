@@ -1,6 +1,7 @@
 //! コマンドの適用Result: 型付きのコマンドを開いている編集ファイルへ適用した結果の区別。適用したか、適用できなかったかを型で返し、呼ぶ側が適用した後にファイルの中身を調べ直さずに、絵が変わったかを判断できるようにする。
 
 use blitz_design::{MResult, M不変Data};
+use blitz_editor_view::{お知らせの文, 画面の文};
 
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
 
@@ -32,11 +33,11 @@ impl コマンドの適用Result {
     }
 
     /// 通ったときだけ末尾に完了のお知らせを足した、お知らせ欄への命令のList。適用できなかったなら、完了も消す命令も足さず、そのまま返す。
-    pub(crate) fn into通ったら完了を知らせる知らせlist(self, 完了のお知らせの文: String) -> Vec<お知らせ欄への命令> {
+    pub(crate) fn into通ったら完了を知らせる知らせlist(self, 完了のお知らせの文: 画面の文) -> Vec<お知らせ欄への命令> {
         let 通ったか = matches!(self, Self::適用した { .. });
         let 知らせlist = self.into知らせlist();
         if 通ったか {
-            知らせlist.into_iter().chain(std::iter::once(お知らせ欄への命令::完了を知らせる(完了のお知らせの文))).collect()
+            知らせlist.into_iter().chain(std::iter::once(お知らせ欄への命令::完了を知らせる(お知らせの文::from起きたことだけ(完了のお知らせの文)))).collect()
         } else {
             知らせlist
         }

@@ -1,5 +1,9 @@
 //! 編集中のファイルへの適用Error: ネイティブの画面(パネル)が返した型付きのコマンドを、開いているファイルの管理の中の編集中のファイルへ当てられなかった理由。
 
+use blitz_editor_view::{画面に出す理由, 画面の文, 画面の理由};
+
+use crate::誤りを画面の理由にするdef::誤りを画面の理由にする;
+
 /// 編集中のファイルへの適用Errorとは、型付きのコマンドを開いているファイルの管理の中の編集中のファイルへ当てられなかった理由のことである。この失敗を返したときは、編集中のファイルを何も変えていない。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 編集中のファイルへの適用Error<確認Error: std::error::Error> {
@@ -9,4 +13,23 @@ pub(crate) enum 編集中のファイルへの適用Error<確認Error: std::erro
     /// ファイルの種類側の確認でコマンドが弾かれた。
     #[error("ファイルへコマンドを適用できない: {0}")]
     コマンドを適用できない(確認Error),
+}
+
+impl<確認Error: std::error::Error + 誤りを画面の理由にする> 編集中のファイルへの適用Error<確認Error> {
+    fn to画面の理由(&self) -> 画面の理由 {
+        match self {
+            Self::ファイルが無い { .. } => 画面の理由::from想定外の失敗(self),
+            Self::コマンドを適用できない(確認) => 確認.to画面の理由().with詳しい内容(self.to_string()),
+        }
+    }
+}
+
+impl<確認Error: std::error::Error + 誤りを画面の理由にする> 画面に出す理由 for 編集中のファイルへの適用Error<確認Error> {
+    fn 理由の文(&self) -> 画面の文 {
+        self.to画面の理由().理由の文()
+    }
+
+    fn 次にすること(&self) -> Option<画面の文> {
+        self.to画面の理由().次にすること()
+    }
 }

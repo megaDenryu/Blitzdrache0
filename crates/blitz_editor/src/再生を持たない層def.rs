@@ -9,7 +9,7 @@ use std::time::Instant;
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, 再生中の世界の見せ方, 再生中の世界への書き込み, 開いているファイルの管理};
-use blitz_editor_view::{ゲームビューの欄へ重ねるもの, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
+use blitz_editor_view::{お知らせの文, ゲームビューの欄へ重ねるもの, 再生の操作, 再生の操作の表示, 再生の有無, 編集の受け付け};
 use winit::event::WindowEvent;
 use winit::window::WindowId;
 
@@ -19,7 +19,6 @@ use crate::再生の層def::{
     ゲームの1フレームの描画報告, 再生の停止の答え, 再生の層, 再生の層が借りるもの, 再生の選択肢Listの読み直しResult, 再生を始める準備, 出来事の振り分けResult, 描画の生成条件がゲームと合うかの判定Result, 編集中の世界の書き出しResult,
     遊ぶ世界の出どころ, 遊ぶ世界の生成Error,
 };
-use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::起動の入口::{この描画の描き方, メインのウインドウへのキーの操作};
 
 /// 再生を持たない層とは、再生を持たないエディターの、何もしない再生の層のことである。
@@ -59,7 +58,7 @@ impl 再生の層 for 再生を持たない層 {
         再生の選択肢Listの読み直しResult::続ける
     }
 
-    fn take前回の再生の選択肢のバージョン不一致の失敗(&mut self) -> Option<失敗を知らせる文> {
+    fn take前回の再生の選択肢のバージョン不一致の失敗(&mut self) -> Option<お知らせの文> {
         None
     }
 

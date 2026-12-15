@@ -1,10 +1,11 @@
 //! 木の一覧のパネルの求めから、指定されたプレハブに取り込む glTF のコマンドを組む。
 
 use blitz_editor_core::開いているファイルの管理;
-use blitz_editor_view::{外部の参照の読み込みError, 読み込んだglTFファイル};
+use blitz_editor_view::{利用者が書いた文, 外部の参照の読み込みError, 画面の文, 読み込んだglTFファイル};
 use blitz_gltf_import::{シーンの取り込みError, 外部の参照の中身Map, 外部の参照の解決Error, 読んだglTF};
 
 use super::gltfファイルの取り込みerror::選んだglTFファイルの取り込みError;
+use super::取り込みの知らせの画面の文::to画面の文;
 use super::組んだgltfの取り込みdef::組んだglTFの取り込み;
 use crate::映しているプレハブdef::映しているプレハブ;
 use crate::木の一覧のパネルの層6への求めdef::木の一覧のパネルの層6への求め;
@@ -33,11 +34,8 @@ impl 木の一覧のパネルの層6への求め {
             中身map = 中身map.with参照の中身(表記, 中身);
         }
         let 結果 = gltf.try_コマンドを組む(&中身map, プレハブ.プレハブ(), 持ち込む先, gltfファイル.名前())?;
-        let mut 完了のお知らせの文 = format!("「{}」を取り込みました。", gltfファイル.名前());
-        for 知らせ in 結果.知らせlist() {
-            完了のお知らせの文.push_str(&知らせ.to_string());
-            完了のお知らせの文.push('。');
-        }
+        let 取り込んだファイルの名前 = 利用者が書いた文::from利用者が書いた文字列(gltfファイル.名前().to_owned());
+        let 完了のお知らせの文 = 結果.知らせlist().iter().fold(画面の文!("「", 取り込んだファイルの名前, "」を取り込みました。"), |文, 知らせ| 文.続けた文(&to画面の文(知らせ)));
         Ok(組んだglTFの取り込み {
             コマンド: 結果.コマンド().clone(),
             完了のお知らせの文,

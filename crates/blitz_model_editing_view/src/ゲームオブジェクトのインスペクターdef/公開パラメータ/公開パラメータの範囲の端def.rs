@@ -1,8 +1,11 @@
 //! 下限と上限の表示と入力を、保存する範囲の型につなぐ。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::{画面の文, 画面の理由};
 use blitz_game_catalog::{コンポーネントの欄の番号, コンポーネントの欄の角度, コンポーネントの欄の長さ};
 use blitz_prefab_editing_core::公開パラメータの許す範囲;
+
+use super::公開パラメータの値の入力::入力し直す理由;
 
 /// 公開パラメータの範囲の端とは、数の範囲の下限と上限のどちらかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -34,7 +37,7 @@ impl 公開パラメータの範囲の端 {
         }
     }
 
-    pub(super) fn try_calc変更した範囲(self, 範囲: &公開パラメータの許す範囲, 入力: &str) -> Result<公開パラメータの許す範囲, &'static str> {
+    pub(super) fn try_calc変更した範囲(self, 範囲: &公開パラメータの許す範囲, 入力: &str) -> Result<公開パラメータの許す範囲, 画面の理由> {
         use 公開パラメータの許す範囲::{プレハブの参照, 文, 番号, 角度, 選択肢, 長さ};
         let 入力 = 入力.trim();
         // 角度を度で読み直しただけでラジアンの値が変わることを避ける。
@@ -56,11 +59,11 @@ impl 公開パラメータの範囲の端 {
                 let 新しい値 = (!入力.is_empty())
                     .then(|| 入力.parse::<u32>().map(コンポーネントの欄の番号::from番号))
                     .transpose()
-                    .map_err(|_| "番号の範囲には0以上の32ビット整数を入力してください。")?;
+                    .map_err(|_| 入力し直す理由("番号の範囲には0以上の32ビット整数を入力してください。"))?;
                 let (下限, 上限) = self.置き換える(下限, 上限, 新しい値);
                 Ok(番号(下限, 上限))
             }
-            選択肢 | 文 | プレハブの参照(_) => Err("この宣言には数の範囲がありません。"),
+            選択肢 | 文 | プレハブの参照(_) => Err(画面の理由::new(画面の文::from定数("この宣言には数の範囲がありません。"))),
         }
     }
 
@@ -79,10 +82,10 @@ impl 公開パラメータの範囲の端 {
     }
 }
 
-fn try_calc有限な数<T, E>(入力: &str, 作る: impl FnOnce(f64) -> Result<T, E>) -> Result<Option<T>, &'static str> {
+fn try_calc有限な数<T, E>(入力: &str, 作る: impl FnOnce(f64) -> Result<T, E>) -> Result<Option<T>, 画面の理由> {
     if 入力.is_empty() {
         return Ok(None);
     }
-    let 数 = 入力.parse::<f64>().map_err(|_| "有限な数を入力してください。")?;
-    作る(数).map(Some).map_err(|_| "有限な数を入力してください。")
+    let 数 = 入力.parse::<f64>().map_err(|_| 入力し直す理由("有限な数を入力してください。"))?;
+    作る(数).map(Some).map_err(|_| 入力し直す理由("有限な数を入力してください。"))
 }

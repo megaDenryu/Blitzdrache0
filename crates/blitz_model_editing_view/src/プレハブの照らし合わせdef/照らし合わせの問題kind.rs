@@ -1,6 +1,7 @@
 //! 木の一覧のバッジとインスペクターの件数の欄で共有する、問題の種類と表示。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::画面の文;
 
 /// 照らし合わせの問題Kindとは、木の一覧のバッジで知らせる問題の種類を数え上げた列挙のことである。公開パラメータの宣言の問題3種類と、置いた先の値の問題のうち種類が合わない値と範囲の外か選択肢に無い値を除く2種類を含む。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -20,8 +21,8 @@ impl M不変Data for 照らし合わせの問題Kind {}
 impl MValueObject for 照らし合わせの問題Kind {}
 
 impl 照らし合わせの問題Kind {
-    /// 画面で使う種類名と件数。
-    pub(crate) fn calc件数の表示(self, 件数: usize) -> String {
+    /// 画面で使う、種類名と件数を敬体で言う1つの文。
+    pub(crate) fn calc件数の表示(self, 件数: usize) -> 画面の文 {
         let 名前 = match self {
             Self::足りない枠 => "足りない枠",
             Self::見つからない参照 => "見つからない参照",
@@ -37,6 +38,6 @@ impl 照らし合わせの問題Kind {
     }
 }
 
-pub(super) fn calc件数の表示(名前: &str, 件数: usize) -> String {
-    format!("{名前}: {件数}件")
+pub(super) fn calc件数の表示(名前: &'static str, 件数: usize) -> 画面の文 {
+    画面の文!(名前, "が", 件数, "件あります。")
 }

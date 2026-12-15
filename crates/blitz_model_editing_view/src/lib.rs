@@ -22,10 +22,17 @@ mod ファイル付きの仮に塗った画像def;
 mod 仮の区画を重ねた画像def;
 #[path = "時間軸の時刻の変換.rs"]
 mod 時間軸の時刻の変換;
+#[path = "求めの変換を断った理由.rs"]
+mod 求めの変換を断った理由;
+#[path = "画面に出す理由の実装def.rs"]
+mod 画面に出す理由の実装def;
+#[path = "誤りを画面の理由にするdef.rs"]
+mod 誤りを画面の理由にするdef;
 #[path = "送った区画list.rs"]
 mod 送った区画list;
 pub use ファイル付きの仮に塗った画像def::ファイル付きの仮に塗った画像;
 pub use 仮の区画を重ねた画像def::仮の区画を重ねた画像;
+pub use 誤りを画面の理由にするdef::誤りを画面の理由にする;
 pub use 送った区画list::{送った区画List, 違う区画};
 
 #[path = "uvのパネルdef.rs"]

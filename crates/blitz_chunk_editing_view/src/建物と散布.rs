@@ -27,7 +27,7 @@ mod 建物の道具の名乗りdef;
 #[path = "建物と散布/散布の円錐list.rs"]
 mod 散布の円錐list;
 
-pub use コマンドにするためのparameter::{コマンドにするためのParameter, 建物をチャンクの中心へ置いた, 視野の中心が指す地面, 選んでいる建物の有無};
+pub use コマンドにするためのparameter::{コマンドにするためのParameter, 視野の中心が指す地面, 選んでいる建物の有無};
 pub use 動かしている建物def::動かしている建物;
 pub use 動かし終えた建物def::動かし終えた建物;
 pub use 建物と散布のパネルdef::建物と散布のパネル;

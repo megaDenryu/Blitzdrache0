@@ -11,6 +11,7 @@ mod 押した時点の対象と参照の欄def;
 use std::sync::Arc;
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::画面の文;
 use blitz_game_catalog::{ゲームオブジェクトを指す値, 欄の名前};
 use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, ゲームオブジェクトの識別子, 外す値, 木Command};
 
@@ -53,11 +54,11 @@ impl MValueObject for 参照の欄の操作 {}
 
 impl 参照の欄の操作 {
     /// 操作が断られたときの、できなかったこと。
-    pub(in super::super) fn できなかったこと(&self) -> &'static str {
+    pub(in super::super) fn できなかったこと(&self) -> 画面の文 {
         match self {
-            Self::結んだ { .. } | Self::ドロップした { .. } => "参照を結ぶこと",
-            Self::外した { .. } | Self::旧名の参照を外した { .. } => "参照を外すこと",
-            Self::使われていない参照を外した { .. } => "使われていない参照を外すこと",
+            Self::結んだ { .. } | Self::ドロップした { .. } => 画面の文::from定数("参照を結べませんでした。"),
+            Self::外した { .. } | Self::旧名の参照を外した { .. } => 画面の文::from定数("参照を外せませんでした。"),
+            Self::使われていない参照を外した { .. } => 画面の文::from定数("使われていない参照を外せませんでした。"),
         }
     }
 

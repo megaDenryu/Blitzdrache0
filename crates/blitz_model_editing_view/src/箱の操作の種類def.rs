@@ -4,6 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 欄の値, 欄の数値, 欄の見出し};
+use blitz_editor_view::画面の文;
 use blitz_model_editing_core::{グループの名前, 押し出しの設定, 箱へ足す操作, 要素の領域, 面取りの設定};
 
 use crate::モデル編集の欄def::モデル編集の欄;
@@ -48,6 +49,15 @@ impl 箱の操作の種類 {
             Self::押し出す => "押し出す",
             Self::面取りする => "面取りする",
             Self::グループにする => "グループにする",
+        }
+    }
+
+    /// 操作を足せなかったときに、お知らせ欄へ出す「できなかったこと」の文。
+    pub(crate) fn できなかったこと(self) -> 画面の文 {
+        match self {
+            Self::押し出す => 画面の文::from定数("押し出せませんでした。"),
+            Self::面取りする => 画面の文::from定数("面取りできませんでした。"),
+            Self::グループにする => 画面の文::from定数("グループにできませんでした。"),
         }
     }
 
