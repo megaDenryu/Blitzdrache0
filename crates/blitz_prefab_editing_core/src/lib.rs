@@ -58,7 +58,7 @@ mod プレハブの編集ファイル;
 mod ローカル変換def;
 #[path = "保存の形.rs"]
 mod 保存の形;
-#[path = "形を持たない木.rs"]
+#[path = "形を持たない木と部分木.rs"]
 mod 形を持たない木と部分木;
 #[path = "形map.rs"]
 mod 形map;
