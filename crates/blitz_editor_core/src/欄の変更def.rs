@@ -17,7 +17,7 @@ impl<欄の識別子: MValueObject> MValueObject for 欄の変更<欄の識別�
 
 impl<欄の識別子> 欄の変更<欄の識別子> {
     /// 欄の識別子と新しい値から作る。
-    pub fn new(識別子: 欄の識別子, 新しい値: 欄の値) -> Self {
+    pub fn from識別子と新しい値(識別子: 欄の識別子, 新しい値: 欄の値) -> Self {
         Self { 識別子, 新しい値 }
     }
 

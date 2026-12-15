@@ -34,7 +34,7 @@ impl 編集できるファイル for 数List {
 
     fn apply取り消しの材料(mut self, _材料: ()) -> 戻した結果<Self> {
         self.数list.pop();
-        戻した結果::new(self, ())
+        戻した結果::fromファイルと変更の範囲(self, ())
     }
 }
 

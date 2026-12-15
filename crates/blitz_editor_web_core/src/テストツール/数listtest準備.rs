@@ -62,7 +62,7 @@ impl 編集できるファイル for 数List {
             数Listの戻し::末尾を除く => self.数list.truncate(self.数list.len().saturating_sub(1)),
             数Listの戻し::元の値へ戻す { 位置, 値 } => self.数list[位置] = 値,
         }
-        戻した結果::new(self, ())
+        戻した結果::fromファイルと変更の範囲(self, ())
     }
 }
 
