@@ -2,7 +2,7 @@
 
 use std::time::Instant;
 
-use blitz_editor_view::ファイルの選び方;
+use blitz_editor_view::{画面の文, ファイルの選び方};
 use blitz_model_editing_view::ゲームオブジェクトのインスペクターの層6への求め;
 use blitz_prefab_editing_core::プレハブ;
 
@@ -10,7 +10,6 @@ use super::super::ファイルを映すパネルの変更の適用結果;
 use super::層6が処理する求め;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
 use crate::コマンドの適用result::コマンドの適用Result;
-use crate::失敗を知らせる文def::失敗を知らせる文;
 use crate::書き換えのために借りた開いているファイルの管理def::書き換えのために借りた開いているファイルの管理;
 
 impl 層6が処理する求め for ゲームオブジェクトのインスペクターの層6への求め {
@@ -28,7 +27,7 @@ impl 層6が処理する求め for ゲームオブジェクトのインスペク
                         知らせlist: お知らせ欄への命令::from自動保存の失敗(変更.into変更の範囲と自動保存の失敗().1),
                     },
                     Err(理由) => コマンドの適用Result::適用できなかった {
-                        知らせlist: vec![お知らせ欄への命令::失敗を知らせる(失敗を知らせる文::new("宣言の無い値を外すこと", 理由))],
+                        知らせlist: vec![お知らせ欄への命令::from失敗(画面の文::from定数("宣言の無い値を外せませんでした。"), &理由)],
                     },
                 };
                 ファイルを映すパネルの変更の適用結果::from知らせと再描画の要否(結果.into知らせlist(), true)

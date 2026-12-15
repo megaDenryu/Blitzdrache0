@@ -25,7 +25,7 @@ mod 描く側へ渡すギズモの仮の値def;
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイル};
-use blitz_editor_view::エディターの画面;
+use blitz_editor_view::{エディターの画面, 画面の文};
 use blitz_model_editing_view::{ゲームオブジェクトの仮のローカル変換, 動かしている世界のインスタンス};
 
 use super::super::パネルの層::ファイルを映すパネルの持ち主の集まり;
@@ -135,7 +135,7 @@ impl ギズモの道具 {
         let Some(作った結果) = 作った結果.transpose() else {
             return 道具の操作Result::表示が変わる;
         };
-        let Some(コマンド) = 借りるもの.画面.お知らせ欄の持ち主mut().適用の結果を知らせる(作った結果, "ギズモで動かした結果をコマンドにできなかった", 借りるもの.今) else {
+        let Some(コマンド) = 借りるもの.画面.お知らせ欄の持ち主mut().適用の結果を知らせる(作った結果, 画面の文::from定数("ギズモで動かした結果をコマンドにできませんでした。"), 借りるもの.今) else {
             return 道具の操作Result::表示が変わる;
         };
         コマンド.apply編集中のタブのファイルへ(借りるもの)

@@ -8,6 +8,7 @@
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_chunk_editing_view::{toエンジンのチャンク一辺, toエンジンのチャンク座標};
 use blitz_editor_core::開いているファイルの管理;
+use blitz_editor_view::画面の文;
 use blitz_model_editing_view::{世界の木の展開の材料, 動かしている世界のインスタンス, 展開するチャンク};
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 use blitz_render::レンダラー;
@@ -15,7 +16,6 @@ use blitz_render::レンダラー;
 use super::世界のファイルの編集def::読むだけの開いている世界のファイル;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
 use crate::シーンビューの集まりdef::{シーンビューの集まり, 映す側};
-use crate::失敗を知らせる文def::失敗を知らせる文;
 
 /// 映す側が世界なら、開いている世界のファイルの世界の木へ、シーンビューの集まりの世界の木の表示を揃え(動かしているインスタンスは、チャンクの描画束から除いて今の置き方で描く)、描けなかった理由ごとの失敗の知らせを返す。世界のファイルを開いていなければ、世界の木の描画束を全部外す。プレハブを映すか何も映さないあいだは何もしない。
 pub(super) fn 世界の木の表示を揃えて知らせを作る(
@@ -52,5 +52,5 @@ fn calc展開するチャンクlist(中身: &世界のファイル) -> Vec<展�
 
 // 世界の木を描けなかった理由ごとに、失敗の知らせの命令にする。
 fn to知らせlist(理由list: Vec<blitz_model_editing_view::世界の木の描画Error>) -> Vec<お知らせ欄への命令> {
-    理由list.into_iter().map(|理由| お知らせ欄への命令::失敗を知らせる(失敗を知らせる文::new("シーンのインスタンスを描けなかった", 理由))).collect()
+    理由list.into_iter().map(|理由| お知らせ欄への命令::from失敗(画面の文::from定数("シーンのインスタンスを描けませんでした。"), &理由)).collect()
 }

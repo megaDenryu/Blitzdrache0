@@ -20,6 +20,8 @@ mod blitz_chunk_editing_view;
 mod blitz_game_dll_loader;
 #[path = "誤りを画面の理由にするdef/blitz_render.rs"]
 mod blitz_render;
+#[path = "誤りを画面の理由にするdef/編集できるファイルの確認の読み替え.rs"]
+mod 編集できるファイルの確認の読み替え;
 
 use blitz_editor_view::画面の理由;
 

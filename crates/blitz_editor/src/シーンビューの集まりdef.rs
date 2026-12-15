@@ -12,7 +12,7 @@
 use blitz_chunk_editing_core::{世界のファイル, 編集中のチャンク};
 use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の表示Error};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
-use blitz_editor_view::{エディターの画面, シーンビューの番号, シーンビュー欄の前回の状態, パネルの番号, 作業ごとの並べ方, 作業の種類Kind, 軸の三脚};
+use blitz_editor_view::{エディターの画面, シーンビューの番号, シーンビュー欄の前回の状態, パネルの番号, 作業ごとの並べ方, 作業の種類Kind, 軸の三脚, 画面の文, 画面の理由};
 use blitz_engine::世界の境界箱;
 use blitz_math::{ワールド, 位置};
 use blitz_model_editing_view::世界の木の展開;
@@ -227,7 +227,7 @@ impl シーンビューの集まり {
         let 押された操作list: Vec<_> = 開いている番号list.into_iter().flat_map(|番号| 画面.take右上のボタンの操作(番号).into_iter().map(move |操作| (番号, 操作))).collect();
         for &(番号, 操作) in &押された操作list {
             if let Err(エラー) = self.シーンビュー管理.開いているシーンビューmapmut().try_apply右上のボタンの操作(番号, 操作, 表示) {
-                画面.お知らせ欄の持ち主mut().失敗を知らせる("シーンビューの描き方を変えられなかった", エラー, 今);
+                画面.お知らせ欄の持ち主mut().失敗を知らせる(画面の文::from定数("シーンビューの描き方を変えられませんでした。"), &画面の理由::from想定外の失敗(&エラー), 今);
             }
         }
     }
