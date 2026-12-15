@@ -5,6 +5,9 @@
 
 #[path = "世界の木def/共通の操作の世界の側の変換.rs"]
 mod 共通の操作の世界の側の変換;
+#[cfg(test)]
+#[path = "世界の木def/世界の木足場tests.rs"]
+mod 世界の木足場tests;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::大域ワールド位置;
