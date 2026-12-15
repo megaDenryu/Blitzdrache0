@@ -48,6 +48,15 @@ impl<値: Clone> チャンクごとの値<値> {
         Some(Self { 値list, ..self })
     }
 
+    /// チャンク座標のチャンクの値を、今の値を受けて新しい値と結果を返す書き換えで置き換えた値と、その結果を返す。座標が区画割りの外なら無い。今の値を複製せずに書き換えるために使う。
+    pub fn with座標の値を書き換えた<結果>(self, 座標: チャンク座標, 書き換え: impl FnOnce(値) -> (値, 結果)) -> Option<(Self, 結果)> {
+        let 添字 = self.添字(座標)?;
+        let mut 値list = self.値list;
+        let (新しい値, 結果) = 書き換え(値list.remove(添字));
+        値list.insert(添字, 新しい値);
+        Some((Self { 値list, ..self }, 結果))
+    }
+
     // 区画割りの内側のチャンク座標の、値listの中の添字。
     fn 添字(&self, 座標: チャンク座標) -> Option<usize> {
         let 範囲 = self.区画割り.チャンクの格子点の範囲(座標)?;

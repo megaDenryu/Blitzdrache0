@@ -4,9 +4,12 @@
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::アセットの識別子;
+use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, ノード列のバイト列};
 
 use super::アセットの識別子の区画の内容def::try_parseアセットの識別子の区画の内容;
 use super::世界のファイルのreadError;
+use super::世界の木の区画の内容def::try_parse世界の木の区画の内容;
+use super::世界の木の次に発行する識別子の区画の内容def::try_parse世界の木の次に発行する識別子の区画の内容;
 use super::動物の区画の内容def::try_parse動物の区画の内容;
 use super::区画kind::区画Kind;
 use super::区画の外枠def::区画の外枠;
@@ -36,6 +39,8 @@ pub(super) enum 区画の内容 {
     見下ろし図の下書き(チャンクの格子点の範囲, 見下ろし図の下書き),
     動物(世界の動物),
     アセットの識別子(アセットの識別子),
+    世界の木(チャンクの格子点の範囲, ノード列のバイト列), // 部分木のノードの列。解析は世界の木を作るときに行う
+    世界の木の次に発行する識別子(ゲームオブジェクトの識別子),
 }
 
 impl M不変Data for 区画の内容 {}
@@ -69,6 +74,8 @@ impl 区画の内容 {
             区画Kind::見下ろし図の下書き => try_parse見下ろし図の下書きの区画の内容(区画割り, 内容).map(|(範囲, 下書き)| Self::見下ろし図の下書き(範囲, 下書き)),
             区画Kind::動物 => try_parse動物の区画の内容(内容).map(Self::動物),
             区画Kind::アセットの識別子 => try_parseアセットの識別子の区画の内容(内容).map(Self::アセットの識別子),
+            区画Kind::世界の木 => try_parse世界の木の区画の内容(区画割り, 内容).map(|(範囲, ノード列)| Self::世界の木(範囲, ノード列)),
+            区画Kind::世界の木の次に発行する識別子 => try_parse世界の木の次に発行する識別子の区画の内容(内容).map(Self::世界の木の次に発行する識別子),
         }
     }
 

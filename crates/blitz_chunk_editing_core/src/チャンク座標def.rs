@@ -14,6 +14,19 @@ pub struct チャンク座標 {
 impl M不変Data for チャンク座標 {}
 impl MValueObject for チャンク座標 {}
 
+/// 南北の番号を先に、東西の番号を後に比べる順。世界の区画割りがチャンクを並べる順(南北を外側、東西を内側)と同じであり、世界の木の区切りの鍵を表で並べるのに使う。
+impl Ord for チャンク座標 {
+    fn cmp(&self, 相手: &Self) -> std::cmp::Ordering {
+        (self.南北の番号, self.東西の番号).cmp(&(相手.南北の番号, 相手.東西の番号))
+    }
+}
+
+impl PartialOrd for チャンク座標 {
+    fn partial_cmp(&self, 相手: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(相手))
+    }
+}
+
 impl チャンク座標 {
     /// 東西の番号も南北の番号も0のチャンク座標。
     pub const fn 原点() -> Self {

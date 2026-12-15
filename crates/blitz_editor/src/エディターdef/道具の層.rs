@@ -30,6 +30,8 @@ mod モデルの道具def;
 mod モデルの骨格の道具def;
 #[path = "道具の層/モデルを編集する道具def.rs"]
 mod モデルを編集する道具def;
+#[path = "道具の層/世界の木の道具def.rs"]
+mod 世界の木の道具def;
 #[path = "道具の層/世界を編集する道具def.rs"]
 mod 世界を編集する道具def;
 #[path = "道具の層/再生を止める依頼を作る.rs"]
@@ -70,6 +72,8 @@ mod 道具へ渡したセッションdef;
 mod 道具へ渡した出来事の結果def;
 #[path = "道具の層/道路の道具def.rs"]
 mod 道路の道具def;
+#[path = "道具の層/選んだゲームオブジェクトへの操作def.rs"]
+mod 選んだゲームオブジェクトへの操作def;
 #[path = "道具の層/選択の道具def.rs"]
 mod 選択の道具def;
 #[path = "道具の層/骨の線を画面へ置く.rs"]
@@ -89,3 +93,4 @@ pub(super) use 道具が読むものdef::道具が読むもの;
 pub(super) use 道具の操作の結果def::{道具の操作Result, 適用の後に続ける操作};
 pub(super) use 道具へ渡したセッションdef::道具へ渡したセッション;
 pub(super) use 道具へ渡した出来事の結果def::道具へ渡した出来事の結果;
+pub(super) use 選んだゲームオブジェクトへの操作def::{選んだゲームオブジェクトへの操作, 選んだゲームオブジェクトへの操作Kind};

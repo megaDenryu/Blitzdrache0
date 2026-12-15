@@ -3,7 +3,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::区画kind::区画Kind;
-use super::{動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
+use super::{世界の木の区画のreadError, 動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
 use blitz_editor_core::{アセットの識別子の生成Error, 保存の形のバージョンの確認Error};
 use blitz_math::単位の量の生成Error;
 
@@ -13,7 +13,7 @@ use crate::道路の形の計算::{散布除外バッファの生成Error, 道�
 use crate::{世界の区画割りの生成Error, 高さ場の生成Error};
 
 /// 世界のファイルのreadErrorとは、保存の内容が世界のファイルの保存の形に合わない失敗のことである。
-#[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
+#[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum 世界のファイルのreadError {
     /// 先頭の8バイトが固定識別値 `BLITZCHK` でない。
     #[error("チャンクのファイルではない(先頭が固定識別値 BLITZCHK でない)")]
@@ -134,6 +134,9 @@ pub enum 世界のファイルのreadError {
     /// アセットの識別子の区画の内容が、32桁の小文字の16進表記として読めない。
     #[error("アセットの識別子の区画が不正である: {0}")]
     アセットの識別子が不正(アセットの識別子の生成Error),
+    /// 世界の木の区画(種類10と11)の内容が、世界の木として使えない。
+    #[error("{0}")]
+    世界の木の区画が不正(世界の木の区画のreadError),
     /// 保存の内容の数値が、単位の量として有限でない。
     #[error("{0}")]
     単位の量が不正(#[from] 単位の量の生成Error),

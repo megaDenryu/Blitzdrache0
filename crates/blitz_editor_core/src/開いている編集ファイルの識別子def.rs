@@ -4,7 +4,7 @@ use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
 /// 開いている編集ファイルの識別子とは、開いている編集ファイルを開くたびに発行元が発行する、開いている編集ファイルを1つずつ見分ける番号のことである。
 /// 履歴の位置は1つの開いている編集ファイルの中でしか比べられないため、別の開いている編集ファイルの位置と取り違えないようにこの識別子と組で比べる。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 開いている編集ファイルの識別子(u64);
 
 impl M不変Data for 開いている編集ファイルの識別子 {}

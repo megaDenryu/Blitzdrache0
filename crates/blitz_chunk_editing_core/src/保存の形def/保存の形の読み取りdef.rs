@@ -61,17 +61,17 @@ impl 保存の形の読み取り<'_> {
 
     // try_parse本体。区画割りを読み、区画を終わりまで読む。無い区画の扱いと同じ区画が2つあることの拒みは `世界のファイルのビルダー` が持つ。
     fn try_parse本体(mut self) -> Result<世界のファイル, 世界のファイルのreadError> {
-        let 足りない = 世界のファイルのreadError::区画割りが足りない;
-        let 一辺 = メートル::try_new(f32::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or(足りない)?))?;
-        let 数 = 一軸あたりのチャンク数::try_new(u16::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or(足りない)?));
-        let 解像度 = チャンクあたりの格子解像度::try_new(u16::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or(足りない)?));
+        let 足りない = || 世界のファイルのreadError::区画割りが足りない;
+        let 一辺 = メートル::try_new(f32::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or_else(足りない)?))?;
+        let 数 = 一軸あたりのチャンク数::try_new(u16::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or_else(足りない)?));
+        let 解像度 = チャンクあたりの格子解像度::try_new(u16::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or_else(足りない)?));
         let 区画割り = 数.and_then(|数| 世界の区画割り::try_new(一辺, 数, 解像度?)).map_err(世界のファイルのreadError::区画割りが不正)?;
         let mut ビルダー = 世界のファイルのビルダー::from区画割り(区画割り);
         while !self.読み進め.読み終えたか() {
-            let 外枠が足りない = 世界のファイルのreadError::区画の外枠が足りない;
-            let 種類の番号 = u16::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or(外枠が足りない)?);
-            let 内容のバージョン = 詰めたバージョン::from16ビットの値(u16::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or(外枠が足りない)?));
-            let 長さ = u32::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or(外枠が足りない)?);
+            let 外枠が足りない = || 世界のファイルのreadError::区画の外枠が足りない;
+            let 種類の番号 = u16::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or_else(外枠が足りない)?);
+            let 内容のバージョン = 詰めたバージョン::from16ビットの値(u16::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or_else(外枠が足りない)?));
+            let 長さ = u32::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or_else(外枠が足りない)?);
             let 内容が足りない = 世界のファイルのreadError::区画の内容が足りない { 区画の種類の番号: 種類の番号 };
             let 内容 = usize::try_from(長さ).ok().and_then(|長さ| self.読み進め.指定した長さのバイト列を切り出す(長さ)).ok_or(内容が足りない)?;
             let 外枠 = 区画の外枠::try_new(種類の番号, 内容のバージョン, 内容)?;

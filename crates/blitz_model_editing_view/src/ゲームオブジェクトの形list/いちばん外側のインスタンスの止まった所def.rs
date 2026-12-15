@@ -30,13 +30,13 @@ impl Default for いちばん外側のインスタンスの止まった所 {
 
 impl いちばん外側のインスタンスの止まった所 {
     /// 中をたどらずに止まった所(参照先が開いていない・閉路で止めた・中をたどる前に上限で止めた)。描けなかったものの数は0である。
-    pub(super) fn fromたどらなかった理由(たどり方: 参照先のたどり方Kind) -> Self {
+    pub(crate) fn fromたどらなかった理由(たどり方: 参照先のたどり方Kind) -> Self {
         Self { たどり方, ..Self::default() }
     }
 
     /// 途中で上限で止めたことにした値。数はそのまま持つ。
     #[must_use]
-    pub(super) fn with上限で止めた(self) -> Self {
+    pub(crate) fn with上限で止めた(self) -> Self {
         Self {
             たどり方: 参照先のたどり方Kind::上限で止めた,
             ..self
@@ -45,7 +45,7 @@ impl いちばん外側のインスタンスの止まった所 {
 
     /// 中で描けなかった入れ子のインスタンスを1つ足した値。
     #[must_use]
-    pub(super) fn with中で描けなかったインスタンスを1つ足した(self) -> Self {
+    pub(crate) fn with中で描けなかったインスタンスを1つ足した(self) -> Self {
         Self {
             中で描けなかったインスタンスの数: self.中で描けなかったインスタンスの数 + 1,
             ..self
@@ -54,7 +54,7 @@ impl いちばん外側のインスタンスの止まった所 {
 
     /// 置き方が壊れていて描かなかった形を1つ足した値。
     #[must_use]
-    pub(super) fn with置き方が壊れていた形を1つ足した(self) -> Self {
+    pub(crate) fn with置き方が壊れていた形を1つ足した(self) -> Self {
         Self {
             置き方が壊れていて描かなかった形の数: self.置き方が壊れていて描かなかった形の数 + 1,
             ..self

@@ -4,6 +4,8 @@
 use blitz_chunk_editing_core::{世界のファイルのコマンドの確認Error, 配置情報のコマンドの生成Error};
 use blitz_design::{MValueObject, M不変Data};
 
+use crate::世界の木へ置く位置の計算Error;
+
 /// チャンク編集のパネルが求める操作の変換Errorとは、パネルが求める操作を世界のファイルのコマンドへ変換できない理由のことである。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum チャンク編集のパネルが求める操作の変換Error {
@@ -16,6 +18,9 @@ pub enum チャンク編集のパネルが求める操作の変換Error {
     /// 動物の操作が作ったコマンドが、動物のコマンドの検査を通らないか、置く位置を求められない。
     #[error(transparent)]
     動物の操作(世界のファイルのコマンドの確認Error),
+    /// 世界の木へインスタンスを置く位置を求められない。
+    #[error(transparent)]
+    世界の木へ置く位置(#[from] 世界の木へ置く位置の計算Error),
 }
 
 impl M不変Data for チャンク編集のパネルが求める操作の変換Error {}

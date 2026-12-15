@@ -77,6 +77,8 @@ mod 高さ場の格子の寸法def;
 mod ブラウザ版と同じ数値計算;
 #[path = "世界.rs"]
 mod 世界;
+#[path = "世界の木とコマンド.rs"]
+mod 世界の木とコマンド;
 #[path = "動物.rs"]
 mod 動物;
 #[path = "地表材質.rs"]
@@ -100,7 +102,8 @@ pub use ドラッグ中の仮の地形def::{ドラッグ中の仮の地形, ブ�
 pub use ブラシの半径def::{ブラシの半径, ブラシの半径の生成Error};
 pub use ブラシの半径を変える向きdef::ブラシの半径を変える向き;
 pub use 世界::*;
-pub use 保存の形def::{世界のファイルのreadError, 動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
+pub use 世界の木とコマンド::*;
+pub use 保存の形def::{世界のファイルのreadError, 世界の木の区画のreadError, 動物の区画のreadError, 建物の区画のreadError, 見下ろし図の下書きの区画のreadError};
 pub use 動物::*;
 pub use 建物::*;
 pub use 押し当てた場所def::押し当てた場所;

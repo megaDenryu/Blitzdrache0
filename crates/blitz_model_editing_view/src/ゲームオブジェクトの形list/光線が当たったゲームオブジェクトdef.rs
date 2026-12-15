@@ -32,7 +32,7 @@ impl 光線が当たったゲームオブジェクト {
     }
 
     // この当たりが相手より手前か。距離が等しければ、識別子の小さいほうを手前とする。
-    pub(super) fn 相手より手前か(&self, 相手: &Self) -> bool {
+    pub(crate) fn 相手より手前か(&self, 相手: &Self) -> bool {
         match self.距離.値().total_cmp(&相手.距離.値()) {
             std::cmp::Ordering::Less => true,
             std::cmp::Ordering::Greater => false,

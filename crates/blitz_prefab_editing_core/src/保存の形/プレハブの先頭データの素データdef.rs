@@ -7,7 +7,7 @@ use blitz_model_editing_core::{モデルの先頭データの素データ, 形�
 use serde::{Deserialize, Serialize};
 
 use super::ノード素データdef::ノード素データ;
-use super::{プレハブのreadError, 今のプレハブの塊};
+use super::{ノード列の素データ, プレハブのreadError, 今のプレハブの塊};
 use crate::{アセットの識別子, アセットの識別子の生成Error, プレハブ};
 
 #[derive(Serialize, Deserialize)]
@@ -54,11 +54,7 @@ impl プレハブの先頭データの素データ {
             骨格のファイル: プレハブ.指す骨格のファイル().map(|識別子| 識別子.to表記()),
             宣言list: プレハブ.公開パラメータの宣言の表().values().cloned().collect(),
             次に発行する公開パラメータの識別子: プレハブ.次に発行する公開パラメータの識別子(),
-            ノードlist: 木
-                .calc先行順の識別子list()
-                .into_iter()
-                .filter_map(|識別子| 木.findノード(識別子).map(|ノード| ノード素データ::from識別子とノード(識別子, ノード)))
-                .collect(),
+            ノードlist: ノード列の素データ::from木(木).intoノード素データlist(),
             次に発行するゲームオブジェクトの識別子: 木.次に発行する識別子().番号(),
             次に発行する形の識別子: プレハブ.形map().次に発行する識別子().番号(),
             形list: 塊.形の塊list.iter().map(|(形, 形の塊)| 形の目次素データ::from形と塊(プレハブ, *形, 形の塊)).collect(),
