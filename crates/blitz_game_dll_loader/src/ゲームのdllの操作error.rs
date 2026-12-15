@@ -4,7 +4,7 @@ use crate::ゲームのdllの操作kind::ゲームのDLLの操作Kind;
 use crate::ビルドの照合Error;
 use thiserror::Error;
 
-/// 読み込み器の公開の口が返す失敗。DLL の関数の表や借用を持たない。
+/// 読み込み器の公開APIが返す失敗。DLL の関数の表や借用を持たない。
 #[derive(Debug, Error)]
 pub enum ゲームのDLLの操作Error {
     /// DLL を読み込む前の照合で断った。
