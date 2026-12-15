@@ -11,7 +11,7 @@ use blitz_editor_draw_bundle::描画束の借用;
 use blitz_model_editing_core::画像の識別子;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブ};
 
-use super::super::薄く描く形の表示def::{選んでいない形の描き方, 薄く描く形の描画状態};
+use super::super::薄く描く形の表示def::{薄く描く形の描画状態, 選んでいない形の描き方};
 use super::super::送った画像map::送った画像Map;
 use super::世界の木の描画束の番号の控えdef::世界の木の描画束の番号の控え;
 use super::動かしている世界のインスタンスdef::動かしている世界のインスタンス;

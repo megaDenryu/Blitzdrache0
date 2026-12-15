@@ -31,7 +31,9 @@ pub(in super::super) struct インスタンスの公開パラメータの行 {
 }
 
 impl インスタンスの公開パラメータの行 {
-    pub(in super::super) fn from参照先(値の材料: インスタンスの値の材料の元<'_>, 外側: Option<&公開パラメータの材料の元<'_>>, 識別子: ゲームオブジェクトの識別子, インスタンス: &プレハブのインスタンス) -> Vec<Self> {
+    pub(in super::super) fn from参照先(
+        値の材料: インスタンスの値の材料の元<'_>, 外側: Option<&公開パラメータの材料の元<'_>>, 識別子: ゲームオブジェクトの識別子, インスタンス: &プレハブのインスタンス
+    ) -> Vec<Self> {
         let 参照先 = インスタンス.参照先();
         let Some(先) = find開いている参照先(値の材料.管理, 参照先) else { return Vec::new() };
         let 値の表 = インスタンス.公開パラメータの値の表();
@@ -63,12 +65,7 @@ impl インスタンスの公開パラメータの行 {
         let 名前 = if self.インスタンスが値を持つか { 名前.to_owned() } else { format!("{名前} (既定)") };
         let 値の欄list = self.値の欄を組む();
         let 問題 = self.問題.map(|文| 文字表示(文).装飾(失敗の文字).into());
-        let 行list = 値の欄list
-            .into_iter()
-            .chain(既定に戻すボタン)
-            .chain(問題)
-            .chain(self.外側の宣言欄.map(|欄| 欄.木を組む(失敗の文字)))
-            .collect();
+        let 行list = 値の欄list.into_iter().chain(既定に戻すボタン).chain(問題).chain(self.外側の宣言欄.map(|欄| 欄.木を組む(失敗の文字))).collect();
         見出しと部品の行を組む(&名前, 縦積み(行list).into())
     }
 }

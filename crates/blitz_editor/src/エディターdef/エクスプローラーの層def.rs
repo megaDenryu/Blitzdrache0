@@ -16,8 +16,8 @@ use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_display::アプリのウインドウdef::再描画の要求;
 use blitz_editor_core::プロジェクトフォルダーの中のフォルダーの位置;
 use blitz_editor_core::{ファイルの種類, 開いているファイルの管理};
-use blitz_prefab_editing_core::プレハブの種類;
 use blitz_editor_view::{エクスプローラーから運ばれるプレハブ, エクスプローラーのパネルの求め, エクスプローラーの中身, エディターの画面, パネルの番号};
+use blitz_prefab_editing_core::プレハブの種類;
 
 use super::パネルの層::パネルの集まり;
 use super::保存先を聞く窓口def::保存先を聞く目的;

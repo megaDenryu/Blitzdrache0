@@ -6,10 +6,10 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{アセットの識別子, 開いているファイルの管理};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 
-use crate::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
 use super::足す基準def::足す基準;
 use super::足せるプレハブの一覧def::足せるプレハブの一覧;
 use super::{木の一覧に映す種類, 木の一覧のパネル};
+use crate::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
 
 /// プレハブの一覧の押下とは、足せるプレハブの一覧を開く・閉じる・項目の参照先のインスタンスを足す、のうちどれを押したかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

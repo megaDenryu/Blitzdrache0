@@ -9,10 +9,10 @@ use std::io::{Read, Seek, SeekFrom};
 
 use blitz_editor_core::{アセットの識別子, アセットの識別子と参照先};
 
-use super::世界の木の区画の内容def::try_parse世界の木の区画の参照先;
 use super::アセットの識別子の区画の内容def::try_parseアセットの識別子の区画の内容;
 use super::世界のファイルのreadError;
 use super::世界のファイルの識別子のreadError;
+use super::世界の木の区画の内容def::try_parse世界の木の区画の参照先;
 use super::保存の形の読み取りdef::{保存の形の読み取り, 最初の区画の前のバイト数};
 use super::区画kind::区画Kind;
 use super::区画の外枠の見出しdef::区画の外枠の見出し;
@@ -68,18 +68,8 @@ impl<'ファイル> ファイルからの識別子の区画の探索<'ファイ�
                 let 参照先 = self.try_parse世界の木の区画の参照先(&見出し, 内容の長さ)?;
                 self.参照先.extend(参照先);
             }
-            Some(
-                区画Kind::高さ
-                | 区画Kind::材質
-                | 区画Kind::道路
-                | 区画Kind::建物
-                | 区画Kind::散布
-                | 区画Kind::見下ろし図の下書き
-                | 区画Kind::泥の被覆
-                | 区画Kind::動物
-                | 区画Kind::世界の木の次に発行する識別子,
-            )
-            | None => {
+            Some(区画Kind::高さ | 区画Kind::材質 | 区画Kind::道路 | 区画Kind::建物 | 区画Kind::散布 | 区画Kind::見下ろし図の下書き | 区画Kind::泥の被覆 | 区画Kind::動物 | 区画Kind::世界の木の次に発行する識別子) | None =>
+            {
                 self.ファイル.seek(SeekFrom::Current(i64::from(見出し.内容の長さ()))).map_err(|失敗| 世界のファイルの識別子のreadError::from入出力の失敗(&失敗))?;
             }
         }

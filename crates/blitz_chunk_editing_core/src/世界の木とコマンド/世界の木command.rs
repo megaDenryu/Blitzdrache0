@@ -8,7 +8,9 @@ use std::sync::Arc;
 
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use blitz_editor_core::アセットの参照の表;
-use blitz_prefab_editing_core::{アセットの識別子, ゲームオブジェクトの名前, ゲームオブジェクトの識別子, 公開パラメータの値の変更, 公開パラメータの値の表, 公開パラメータの識別子, 兄弟の中の添字};
+use blitz_prefab_editing_core::{
+    アセットの識別子, ゲームオブジェクトの名前, ゲームオブジェクトの識別子, 兄弟の中の添字, 公開パラメータの値の変更, 公開パラメータの値の表, 公開パラメータの識別子
+};
 
 use crate::{大域の置き方, 操作の名前};
 
@@ -94,12 +96,9 @@ impl 世界の木Command {
     pub(crate) fn 識別子を発行するか(&self) -> bool {
         match self {
             Self::インスタンスを置く { .. } | Self::インスタンスを複製する { .. } => true,
-            Self::インスタンスの置き方を置き換える { .. }
-            | Self::インスタンスを消す { .. }
-            | Self::名前を付ける { .. }
-            | Self::チャンクの中の順を変える { .. }
-            | Self::公開パラメータの値を変える { .. }
-            | Self::インスタンスの参照先を替える { .. } => false,
+            Self::インスタンスの置き方を置き換える { .. } | Self::インスタンスを消す { .. } | Self::名前を付ける { .. } | Self::チャンクの中の順を変える { .. } | Self::公開パラメータの値を変える { .. } | Self::インスタンスの参照先を替える { .. } => {
+                false
+            }
         }
     }
 

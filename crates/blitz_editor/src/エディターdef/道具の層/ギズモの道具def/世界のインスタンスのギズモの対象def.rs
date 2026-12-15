@@ -7,7 +7,7 @@ use blitz_chunk_editing_core::{世界のファイル, 世界のファイルComma
 use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::論理画素あたりの物理画素数;
 use blitz_editor_view::{ギズモの図形, ギズモの操作Kind, ギズモの操作量, ギズモの軸の向きの組, 世界の点を映せる投影, 倍精度の位置};
-use blitz_math::{クォータニオン, ローカル, ワールド, 位置, 大域ワールド位置, 変換, 軸ごとの倍率};
+use blitz_math::{クォータニオン, ローカル, ワールド, 位置, 変換, 大域ワールド位置, 軸ごとの倍率};
 use blitz_model_editing_view::{動かしている世界のインスタンス, 親の空間に置いたローカル変換};
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 

@@ -13,10 +13,10 @@ use blitz_engine::世界の境界箱;
 use blitz_render::視点が描かない描画束;
 
 use super::この描画の描く対象;
-use super::映す側;
 use super::シーンビューが映す地面とモデルdef::シーンビューが映す地面とモデル;
 use super::シーンビューを描く工程::{シーンビューを描く材料, 境界箱を反映したシーンビュー管理};
 use super::地面を指すシーンビューdef::重ね描きを集めるシーンビュー;
+use super::映す側;
 use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューdef::{この描画の3dの絵の材料, シーンを描いた報告, シーンビューの見え方, 視点が沿う地面};
 use crate::再描画の予定def::視点が求める描画;

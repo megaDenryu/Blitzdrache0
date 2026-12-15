@@ -40,6 +40,8 @@ mod モデルの表示error;
 mod モデルの辺の線の集まりdef;
 #[path = "モデルの表示def/モデルの面の表示def.rs"]
 mod モデルの面の表示def;
+#[path = "モデルの表示def/世界の木の表示def.rs"]
+mod 世界の木の表示def;
 #[path = "モデルの表示def/原点の十字.rs"]
 mod 原点の十字;
 #[path = "モデルの表示def/揃えた形def.rs"]
@@ -58,8 +60,6 @@ mod 映しているプレハブの形の表示def;
 mod 線の頂点;
 #[path = "モデルの表示def/薄く描く形の表示def.rs"]
 mod 薄く描く形の表示def;
-#[path = "モデルの表示def/世界の木の表示def.rs"]
-mod 世界の木の表示def;
 #[path = "モデルの表示def/辺の端の番号の組.rs"]
 mod 辺の端の番号の組;
 #[path = "モデルの表示def/辺の線list.rs"]
@@ -95,9 +95,9 @@ use crate::値で塗り分けた面の作り直しerror::値で塗り分けた�
 
 pub use uvが未設定の画像付きの面の数def::UVが未設定の画像付きの面の数;
 pub use モデルの表示error::モデルの表示Error;
+pub use 世界の木の表示def::{世界の木の描画Error, 世界の木の表示, 動かしている世界のインスタンス};
 pub use 映しているプレハブの形の表示def::映しているプレハブの形の表示;
 pub use 薄く描く形の表示def::{描けなかった形, 薄く描く形の表示};
-pub use 世界の木の表示def::{世界の木の描画Error, 世界の木の表示, 動かしている世界のインスタンス};
 
 use ウェイトの色の材料def::ウェイトの色の材料;
 use モデルのウェイトの色def::モデルのウェイトの色;

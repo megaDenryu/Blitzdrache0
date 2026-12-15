@@ -5,10 +5,10 @@
 //! 道具の設定の初めの値も、ここで決める。テクスチャを塗るブラシの初めの値は、色を白にし、強さと減衰の形をウェイトを塗るブラシの初めの値(強さ 0.5・滑らか)にならい、半径を 16 画素にする。半径は、4096 四方までの画像を UV のパネルで塗り始めるときに、ストロークが見える太さとして決めた。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.2 すべての機能とツールバー」。
 
+use blitz_chunk_editing_core::世界のファイルの種類;
 use blitz_editor_core::減衰の形;
 use blitz_editor_view::{テクスチャのブラシの半径, テクスチャのブラシの設定, ファイルを映すパネルの値, ファイルを映すパネルの識別子, ブラシの強さ, ブラシの線形の色, 道具の設定};
 use blitz_model_editing_view::アニメーションのパネル;
-use blitz_chunk_editing_core::世界のファイルの種類;
 use blitz_model_editing_view::{UVのパネル, ゲームオブジェクトのインスペクター, モデルのブラシの初期設定, モデル編集のパネル, 木の一覧のパネル, 画像と材質のパネル};
 use blitz_prefab_editing_core::プレハブの種類;
 use blitz_timeline_editing_view::タイムラインのパネル;

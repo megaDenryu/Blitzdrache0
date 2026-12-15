@@ -8,8 +8,8 @@ use blitz_chunk_editing_view::{チャンク編集のパネルが求める操作,
 
 use blitz_editor_view::{ファイルの選び方, ファイルを映すパネルの値, 取り込むglTFファイルの読み込みResult, 選びを替える要求};
 use blitz_model_editing_view::{木の一覧のパネル, 木の一覧のパネルの層6への求め, 組んだglTFの取り込み};
-use blitz_prefab_editing_core::プレハブの種類;
 use blitz_prefab_editing_core::プレハブ;
+use blitz_prefab_editing_core::プレハブの種類;
 
 use super::super::{ファイルを映すパネルの変更の適用結果, 型を消した選びを替える要求};
 use super::別設定のプレハブを作る::別設定のプレハブを作る;

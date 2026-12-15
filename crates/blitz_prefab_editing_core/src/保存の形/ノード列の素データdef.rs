@@ -15,7 +15,12 @@ pub(crate) struct ノード列の素データ(Vec<ノード素データ>);
 impl ノード列の素データ {
     // 木の全部のノードを、根から深さ優先の先行順に並べた列。
     pub(crate) fn from木(木: &ゲームオブジェクトの木) -> Self {
-        Self(木.calc先行順の識別子list().into_iter().filter_map(|識別子| 木.findノード(識別子).map(|ノード| ノード素データ::from識別子とノード(識別子, ノード))).collect())
+        Self(
+            木.calc先行順の識別子list()
+                .into_iter()
+                .filter_map(|識別子| 木.findノード(識別子).map(|ノード| ノード素データ::from識別子とノード(識別子, ノード)))
+                .collect(),
+        )
     }
 
     pub(super) fn intoノード素データlist(self) -> Vec<ノード素データ> {

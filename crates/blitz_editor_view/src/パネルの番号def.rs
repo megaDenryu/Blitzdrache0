@@ -93,9 +93,7 @@ impl パネルの番号 {
     pub fn 世界を映すパネルか(self) -> bool {
         match self {
             Self::シーンビュー(_) | Self::見下ろし図 | Self::ゲームビュー => true,
-            Self::インスペクター | Self::留めたインスペクター(_) | Self::編集対象の設定 | Self::棚 | Self::木の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
-                false
-            }
+            Self::インスペクター | Self::留めたインスペクター(_) | Self::編集対象の設定 | Self::棚 | Self::木の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => false,
         }
     }
 

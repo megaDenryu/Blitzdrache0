@@ -26,28 +26,16 @@ pub(in super::super::super) trait ドックへ木を映す種類: std::fmt::Debu
 
 impl ドックへ木を映す種類 for プレハブの種類 {
     const 映すファイル: ドックの持ち主が映すファイル = ドックの持ち主が映すファイル::映しているプレハブ;
-    const 木の一覧の名乗り: ファイルを映すパネルの名乗り = ファイルを映すパネルの名乗り::from識別子と題名とパネルを開く行(
-        ファイルを映すパネルの識別子::fromキー("dock_prefab_tree"),
-        "プレハブ構造",
-        保存キー::from表記("open_dock_prefab_tree"),
-    );
-    const インスペクターの名乗り: ファイルを映すパネルの名乗り = ファイルを映すパネルの名乗り::from識別子と題名とパネルを開く行(
-        ファイルを映すパネルの識別子::fromキー("dock_prefab_inspector"),
-        "インスペクター",
-        保存キー::from表記("open_dock_prefab_inspector"),
-    );
+    const 木の一覧の名乗り: ファイルを映すパネルの名乗り =
+        ファイルを映すパネルの名乗り::from識別子と題名とパネルを開く行(ファイルを映すパネルの識別子::fromキー("dock_prefab_tree"), "プレハブ構造", 保存キー::from表記("open_dock_prefab_tree"));
+    const インスペクターの名乗り: ファイルを映すパネルの名乗り =
+        ファイルを映すパネルの名乗り::from識別子と題名とパネルを開く行(ファイルを映すパネルの識別子::fromキー("dock_prefab_inspector"), "インスペクター", 保存キー::from表記("open_dock_prefab_inspector"));
 }
 
 impl ドックへ木を映す種類 for 世界のファイルの種類 {
     const 映すファイル: ドックの持ち主が映すファイル = ドックの持ち主が映すファイル::開いている世界のファイル;
-    const 木の一覧の名乗り: ファイルを映すパネルの名乗り = ファイルを映すパネルの名乗り::from識別子と題名とパネルを開く行(
-        ファイルを映すパネルの識別子::fromキー("dock_world_tree"),
-        "シーン構造",
-        保存キー::from表記("open_dock_world_tree"),
-    );
-    const インスペクターの名乗り: ファイルを映すパネルの名乗り = ファイルを映すパネルの名乗り::from識別子と題名とパネルを開く行(
-        ファイルを映すパネルの識別子::fromキー("dock_world_inspector"),
-        "インスペクター",
-        保存キー::from表記("open_dock_world_inspector"),
-    );
+    const 木の一覧の名乗り: ファイルを映すパネルの名乗り =
+        ファイルを映すパネルの名乗り::from識別子と題名とパネルを開く行(ファイルを映すパネルの識別子::fromキー("dock_world_tree"), "シーン構造", 保存キー::from表記("open_dock_world_tree"));
+    const インスペクターの名乗り: ファイルを映すパネルの名乗り =
+        ファイルを映すパネルの名乗り::from識別子と題名とパネルを開く行(ファイルを映すパネルの識別子::fromキー("dock_world_inspector"), "インスペクター", 保存キー::from表記("open_dock_world_inspector"));
 }

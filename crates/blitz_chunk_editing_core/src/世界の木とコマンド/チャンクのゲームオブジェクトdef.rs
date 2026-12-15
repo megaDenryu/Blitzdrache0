@@ -56,6 +56,9 @@ impl チャンクのゲームオブジェクト {
         if self.木.置く側のアセットの識別子() == 置く側 {
             return self;
         }
-        Self { 木: self.木.with置く側のアセットの識別子(置く側), ..self }
+        Self {
+            木: self.木.with置く側のアセットの識別子(置く側),
+            ..self
+        }
     }
 }

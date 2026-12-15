@@ -26,8 +26,8 @@ use blitz_terrain_bake::{try_calc地表の層の重ね合わせの材質, try_ca
 pub use 地面を表示できない理由def::地面の表示Error;
 pub use 焼いた地面def::焼いた地面;
 
-use crate::地面の三角形;
 use crate::エンジンのチャンクの値へ写す::toエンジンのチャンク座標;
+use crate::地面の三角形;
 use crate::識別色の地表の材質def::{try_toベイク用の重み格子, 識別色のタイル};
 use 重なりの添字の寄せ規則def::重なりの添字の寄せ規則;
 
