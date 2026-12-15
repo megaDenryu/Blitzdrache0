@@ -5,7 +5,6 @@ use blitz_editor_view::ファイルを映すパネルの操作;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブのインスタンス, 公開パラメータの対象, 公開パラメータの識別子};
 use sengen_egui::{スタイル, ノード, ボタン, 子, 折り返す横並び, 文字表示, 縦積み};
 
-use super::super::ゲームの値::見出しの文字;
 use super::インスタンスの値の材料の元def::インスタンスの値の材料の元;
 use super::インスタンスの公開パラメータの行def::インスタンスの公開パラメータの行;
 use super::公開パラメータの値の操作def::公開パラメータの値の操作;
@@ -48,11 +47,9 @@ impl インスタンスの公開パラメータ {
         }
     }
 
-    pub(super) fn 木を組む(self, 失敗の文字: スタイル) -> Vec<ノード<ファイルを映すパネルの操作>> {
+    // 区画の見出しの下に置く中身。差し込み口の欄・内側の行・宣言の無い値・参照先を映す操作を、この順に並べる。
+    pub(super) fn 中身を組む(self, 失敗の文字: スタイル) -> Vec<ノード<ファイルを映すパネルの操作>> {
         let mut 行list: Vec<ノード<ファイルを映すパネルの操作>> = self.差し込み口の欄.into_iter().map(|欄| 欄.木を組む(失敗の文字)).collect();
-        if !self.内側の行list.is_empty() || !self.宣言の無い値list.is_empty() {
-            行list.push(文字表示("公開パラメータ").装飾(見出しの文字).into());
-        }
         行list.extend(self.内側の行list.into_iter().map(|行| 行.木を組む(失敗の文字)));
         if !self.宣言の無い値list.is_empty() {
             行list.extend(
