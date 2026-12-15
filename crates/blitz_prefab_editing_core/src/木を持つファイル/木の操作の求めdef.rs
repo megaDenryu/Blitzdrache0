@@ -16,5 +16,5 @@ pub enum 木の操作の求め<鍵> {
     プレハブだけ(プレハブCommand),
 }
 
-impl<鍵: Clone> M不変Data for 木の操作の求め<鍵> {}
-impl<鍵: Clone + PartialEq> MValueObject for 木の操作の求め<鍵> {}
+impl<鍵: M不変Data> M不変Data for 木の操作の求め<鍵> {}
+impl<鍵: MValueObject> MValueObject for 木の操作の求め<鍵> {}
