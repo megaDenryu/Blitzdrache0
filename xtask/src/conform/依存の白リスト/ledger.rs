@@ -72,7 +72,7 @@
 //! blitz_app の行の egui-winit は、アプリ自身が直接使わなくなった後も、blitz_display の行を包むために残す。blitz_display を通してゲームの実行ファイルへ入る。blitz_app の行の blitz_design は、アプリ自身が設計解釈マーカーを付けるためにも使う。
 //! blitz_editor_draw_bundle はエディターだけが使う描画束の登録の部品(クレート名は裁定待ちの語)であり、層4・層5のコア・道具の画面・ゲームを知らない。
 //! blitz_editor はエディターの実行ファイル(層6。コンポジションルート。クレート名は仮の名前)であり、共有の層ではない。sengen_egui は、この行と blitz_editor_view の行と blitz_chunk_editing_view の行と blitz_timeline_editing_view の行と blitz_model_editing_view の行と blitz_editor_ui_catalog の行にだけ書く。
-//! blitz_editor_ui_catalog は UI のカタログの実行ファイル(実行ファイルだけのクレート。クレート名は仮の名前であり裁定待ちの語)であり、共有の層ではない。エディターとは別の開発の道具で、エディター基盤の画面(blitz_editor_view)の描き手を借りて、SengenEgui の部品の種類と状態をエディターのデザインで並べる。blitz_editor・エンジン・ゲームのクレートを知らない。blitz_art_nouveau_ornament は、マスの注記に出す計測値の計算と下限の関数を呼ぶためだけに使う。計測の関数を製品のクレートの公開の面に載せないため、blitz_editor_view を通さず直接に依存する。blitz_file は書き出しの出力先のパスを宣言するためだけに使う。blitz_render は描画の失敗の型と、書き出しで読み戻した提示画像の型を名指すためだけに、egui は画面の描画が引数に取る型と、書き出しで egui が使った領域を読むためだけに使う(参照: `_doc/設計/UIのカタログの実装の設計.md` の2節)。
+//! blitz_editor_ui_catalog は UI のカタログの実行ファイル(実行ファイルだけのクレート。クレート名は仮の名前であり裁定待ちの語)であり、共有の層ではない。エディターとは別の開発の道具で、エディター基盤の画面(blitz_editor_view)の描き手を借りて、SengenEgui の部品の種類と状態をエディターのデザインで並べる。blitz_editor・エンジン・ゲームのクレートを知らない。blitz_art_nouveau_ornament は、マスの注記に出す計測値の計算と下限の関数を呼ぶためだけに使う。計測の関数を製品のクレートの公開の面に載せないため、blitz_editor_view を通さず直接に依存する。blitz_file は書き出しの出力先のパスを宣言するためだけに使う。blitz_editor_core は、値の欄の見本として `確定前の欄の変更::値の欄を組む` へ渡す欄の記述(`インスペクターの欄`・`欄の値`・`欄の色` など層3の型)を作るためだけに使う。blitz_editor_view は層3の型を再公開しないので、同じ型を2つのクレートの道から呼べる形にせず、カタログが層3へ直接依存する(道具から画面の層とその下の層へ向かう1方向)。blitz_render は描画の失敗の型と、書き出しで読み戻した提示画像の型を名指すためだけに、egui は画面の描画が引数に取る型と、書き出しで egui が使った領域を読むためだけに使う(参照: `_doc/設計/UIのカタログの実装の設計.md` の2節)。
 //! blitz_editor は Web ゲートウェイ(blitz_editor_gateway)と Web の契約(blitz_editor_web_core)を配線する層でもあり、イベントループの出来事で要求を受けて返すために tokio(機能 sync だけ)を使う。実行時は動かさず、実行時を持つのはゲートウェイである。
 //! blitz_editor_view はエディター基盤の画面(層4。クレート名は裁定待ちの語)であり、blitz_display・sengen_egui・egui・blitz_design と、層3の blitz_editor_core と、座標軸と幾何の型の blitz_math と、時間軸の部品が受け渡す時刻と時間差の型の blitz_timeline と、ミュシャ風の装飾の2つのクレート(blitz_art_nouveau_ornament と blitz_art_nouveau_ornament_egui)と、OS 標準の画面の rfd と、QR コードの升目を作る qrcode だけを知る。rfd と qrcode はこの行にだけ書く(判断19・判断5)。エンジン・見え方・地形・winit・ゲームドメインを知らないことをこの表が課す。
 //! blitz_chunk_editing_view はチャンク編集の道具の画面(層5のうち画面を持つ側。クレート名は裁定待ちの語)であり、道具のコアのファイルを地形のベイクと描画の形式への変換を通してレンダラーへ渡す。
@@ -158,7 +158,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
     ("blitz_form_version_json", &["blitz_design", "blitz_editor_core", "log", "serde", "serde_json"]), // 保存の形のバージョンの組を JSON で読み書きする規則(層3の上。層5の核と層6が使う)。log は JSON を読めなかったときの英語の詳しい内容を警告としてログへ書くため
     ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面フォルダーを配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
-    ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "thiserror"]),                              // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ
+    ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "blitz_prefab_editing_core", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ。プレハブのコアは、世界の木のチャンクの部分木を形を持たない木で持つため(`_doc/設計/世界の木の実装の設計.md` の3節)
     (
         "blitz_chunk_editing_export",
         &[
@@ -455,6 +455,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "blitz_art_nouveau_ornament", // マスの注記に出す計測の計算と下限の関数を呼ぶために使う
             "blitz_design",
             "blitz_display",
+            "blitz_editor_core", // 値の欄の見本として渡す欄の記述(層3の `インスペクターの欄`・`欄の値`・`欄の色`)を作るために使う
             "blitz_editor_view", // ミュシャ風の装飾の描き手と、画面のデザインと、パネルの並べ方を、エディターの画面と同じ型から得る
             "blitz_file",        // 書き出しの出力先のパスを宣言するために使う(出力フォルダーと、書き出すファイルの名前)
             "blitz_render",      // 描画の失敗の型を名指すためだけに使う。書き出しで読み戻した提示画像の型にも使う
@@ -475,6 +476,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "blitz_editor_view", // ブラシの設定のパネルを層4の道具のパネルとして差し込む
             "blitz_engine",
             "blitz_math",
+            "blitz_prefab_editing_core", // 選んでいる物に世界の木のゲームオブジェクトの識別子を持つ
             "blitz_render",
             "blitz_scene_conversion",
             "blitz_terrain_bake",

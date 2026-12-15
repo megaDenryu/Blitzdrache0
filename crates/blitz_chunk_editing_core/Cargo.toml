@@ -10,4 +10,5 @@ workspace = true
 blitz_design = { path = "../blitz_design" }
 blitz_editor_core = { path = "../blitz_editor_core" }
 blitz_math = { path = "../blitz_math" }
+blitz_prefab_editing_core = { path = "../blitz_prefab_editing_core" }
 thiserror = { workspace = true }

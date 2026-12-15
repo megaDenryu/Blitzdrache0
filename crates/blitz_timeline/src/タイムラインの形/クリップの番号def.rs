@@ -1,8 +1,8 @@
-//! トラックのクリップの並びの中の位置。呼び出しが指すクリップを、トラックの中から探すために使う。
+//! トラックのクリップの列の中の位置。呼び出しが指すクリップを、トラックの中から探すために使う。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// クリップの番号とは、1つのトラックのクリップの並びの中の、0から数えた位置のことである。
+/// クリップの番号とは、1つのトラックのクリップの列の中の、0から数えた位置のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct クリップの番号(usize);
 
@@ -10,12 +10,12 @@ impl M不変Data for クリップの番号 {}
 impl MValueObject for クリップの番号 {}
 
 impl クリップの番号 {
-    /// 並びの中の位置からクリップの番号を作る。
+    /// 列の中の位置からクリップの番号を作る。
     pub const fn from位置(位置: usize) -> Self {
         Self(位置)
     }
 
-    /// クリップの番号を、並びの中の位置で読む。
+    /// クリップの番号を、列の中の位置で読む。
     pub const fn 位置(&self) -> usize {
         self.0
     }

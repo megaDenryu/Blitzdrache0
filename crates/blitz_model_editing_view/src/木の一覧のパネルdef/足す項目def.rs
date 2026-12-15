@@ -8,7 +8,7 @@ use std::sync::Arc;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::{利用者が付ける名前の生成Error, 基本形の種類, 層の積み重ね, 形};
 use blitz_prefab_editing_core::{
-    ゲームオブジェクトの名前, コンポーネントの指定, プレハブ, ローカル変換, 共有される形, 形の名前, 持ち込む先, 新しいゲームオブジェクトの中身, 新しい形, 木Command
+    ゲームオブジェクトの名前, コンポーネントの指定, プレハブ, ローカル変換, 共有される形, 形の名前, 持ち込む先, 新しいゲームオブジェクトの中身, 新しい形, 木Command, 足せるゲームオブジェクトKind
 };
 
 /// 足す項目とは、木の一覧で足せる物の種類(整理用・空の Transform付き・基本形4種)のことである。
@@ -39,6 +39,15 @@ impl 足す項目 {
             Self::整理用 => "整理用",
             Self::空のTransform付き => "空の Transform付き",
             Self::基本形(種類) => 種類.名前(),
+        }
+    }
+
+    /// この項目の物の、木を持つファイルが答える足せる種類。ファイルが足せると答えない種類の項目は、メニューに出さない。
+    pub(super) fn 足せる種類(&self) -> 足せるゲームオブジェクトKind {
+        match self {
+            Self::整理用 => 足せるゲームオブジェクトKind::整理用,
+            Self::空のTransform付き => 足せるゲームオブジェクトKind::形を持たないTransform付き,
+            Self::基本形(_) => 足せるゲームオブジェクトKind::形を持つTransform付き,
         }
     }
 

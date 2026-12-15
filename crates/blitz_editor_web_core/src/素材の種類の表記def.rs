@@ -1,4 +1,4 @@
-//! 通信で運ぶ、素材の種類の表記。層3の `素材Kind` を、通信の形(JSON の文字列)へ写した値である。層3は serde を持たないため、Web の契約が写しを持つ。
+//! 通信で運ぶ、素材の種類の表記。層3の `素材Kind` を、通信の形(JSON の文字列)へ変換した値である。層3は serde を持たないため、Web の契約が対応する型を持つ。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::素材Kind;

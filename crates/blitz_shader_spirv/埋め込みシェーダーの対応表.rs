@@ -44,9 +44,9 @@
     mod シーン描画 {
         /// 4組の画素段が共有するシーンの頂点段。
         頂点SPIRV: 頂点段のSPIRV { ソース: "scene.slang", エントリ: "vertexMain", 出力: "vertex.spv" },
-        /// 定数近似の契約の標準金属粗さPBRの画素段。
+        /// 定数近似の契約の標準金属粗さ物理ベース材質の画素段。
         画素段SPIRV: 画素段のSPIRV { ソース: "scene.slang", エントリ: "fragmentMain", 出力: "fragment.spv" },
-        /// 遠方環境の契約の標準金属粗さPBRの画素段。
+        /// 遠方環境の契約の標準金属粗さ物理ベース材質の画素段。
         遠方環境の画素段SPIRV: 画素段のSPIRV { ソース: "scene_distant_environment.slang", エントリ: "fragmentMain", 出力: "scene_distant_environment_fragment.spv" },
         /// 定数近似の契約の地表の層の重ね合わせの画素段。
         地表の層の画素段SPIRV: 画素段のSPIRV { ソース: "scene_surface_layer.slang", エントリ: "fragmentMain", 出力: "scene_surface_layer_fragment.spv" },

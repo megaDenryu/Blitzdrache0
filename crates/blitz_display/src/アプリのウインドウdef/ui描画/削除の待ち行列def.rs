@@ -21,8 +21,8 @@ impl 削除の待ち行列 {
     }
 
     // 取り出した識別子を、取り出した後に預かった識別子の前へ戻す。削除の更新を出せなかったときに、次回の反映が出し直せるようにする。
-    pub(super) fn 取り出した識別子listを戻す(&mut self, mut 取り出した識別子list: Vec<描画用のテクスチャ識別子>) {
-        取り出した識別子list.append(&mut self.識別子list);
-        self.識別子list = 取り出した識別子list;
+    pub(super) fn 識別子listを先頭へ戻す(&mut self, mut 識別子list: Vec<描画用のテクスチャ識別子>) {
+        識別子list.append(&mut self.識別子list);
+        self.識別子list = 識別子list;
     }
 }

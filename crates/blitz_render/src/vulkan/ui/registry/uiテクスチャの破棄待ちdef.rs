@@ -17,7 +17,7 @@ struct 破棄を待つテクスチャ {
 
 impl 破棄を待つテクスチャ {
     // 残りを1減らし、0になったらGPUから捨てて真を返す。
-    fn 一フレーム進めて待ち終えたら捨てる(&mut self, device: &GPUデバイス, ディスクリプタ資源: &UIテクスチャのディスクリプタ資源) -> bool {
+    fn 一フレーム進めて待ち終えたら捨てる(&mut self, device: &GPUデバイス, ディスクリプタ資源: &mut UIテクスチャのディスクリプタ資源) -> bool {
         self.残りフレーム = self.残りフレーム.saturating_sub(1);
         let 待ち終えたか = self.残りフレーム == 0;
         if 待ち終えたか {
@@ -48,12 +48,12 @@ impl UIテクスチャの破棄待ち {
     }
 
     /// 前提: 提示したフレーム1つにつきちょうど1回呼ぶ。残りが0になったものを捨てる。
-    pub(crate) fn update(&mut self, device: &GPUデバイス, ディスクリプタ資源: &UIテクスチャのディスクリプタ資源) {
+    pub(crate) fn update(&mut self, device: &GPUデバイス, ディスクリプタ資源: &mut UIテクスチャのディスクリプタ資源) {
         self.並び.retain_mut(|待ち| !待ち.一フレーム進めて待ち終えたら捨てる(device, ディスクリプタ資源));
     }
 
     /// 前提: 呼び出し元がGPUの全作業の完了を待っている。提示が止まって`update`が呼ばれない間に溜まったものと、レンダラーの破棄で残ったものを捨てる。
-    pub(crate) fn 全て破棄する(&mut self, device: &GPUデバイス, ディスクリプタ資源: &UIテクスチャのディスクリプタ資源) {
+    pub(crate) fn 全て破棄する(&mut self, device: &GPUデバイス, ディスクリプタ資源: &mut UIテクスチャのディスクリプタ資源) {
         for 待ち in self.並び.drain(..) {
             待ち.テクスチャ.破棄する(device, ディスクリプタ資源);
         }

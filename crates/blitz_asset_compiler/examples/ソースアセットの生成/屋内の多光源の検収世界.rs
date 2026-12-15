@@ -31,10 +31,10 @@ const シーン名: &str = "prop_stone_hut_interior";
 const 格子の名前: &str = "prop_stone_hut_interior";
 
 pub(crate) fn try_write屋内検収世界のソース(世界: &高さ格子の世界のソースのパス) -> Result<(), String> {
-    let 諸元 = 高さ格子諸元::try_new(辺分割数, 重なり幅, 一辺メートル).map_err(|誤り| 誤り.to_string())?;
+    let 諸元 = 高さ格子諸元::try_new(辺分割数, 重なり幅, 一辺メートル).map_err(|エラー| エラー.to_string())?;
     let 座標 = チャンク座標::new(チャンクのX, チャンクのZ);
-    let 格子 = try_高さ格子を切り出す(諸元, 座標, calc平らな地面の高さ).map_err(|誤り| 誤り.to_string())?;
-    let 格子のファイル = 世界.高さ格子(&格子の名前.to_string()).map_err(|誤り| 誤り.to_string())?;
+    let 格子 = try_高さ格子を切り出す(諸元, 座標, calc平らな地面の高さ).map_err(|エラー| エラー.to_string())?;
+    let 格子のファイル = 世界.高さ格子(&格子の名前.to_string()).map_err(|エラー| エラー.to_string())?;
     try_ファイルへ書き込む(&格子のファイル, &高さ格子を格納する(&格子))?;
     let 項目一覧 = vec![目録項目 {
         座標,
