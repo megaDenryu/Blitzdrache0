@@ -6,14 +6,14 @@
 
 #[path = "エクスプローラーの層def/osのエクスプローラーで表示する.rs"]
 mod osのエクスプローラーで表示する;
-#[path = "エクスプローラーの層def/木に出すファイルの分類def.rs"]
-mod 木に出すファイルの分類def;
 #[path = "エクスプローラーの層def/参照元を探す.rs"]
 mod 参照元を探す;
-#[path = "エクスプローラーの層def/開いているファイルの場所.rs"]
-pub(super) mod 開いているファイルの場所;
+#[path = "エクスプローラーの層def/木に出すファイルの分類def.rs"]
+mod 木に出すファイルの分類def;
 #[path = "エクスプローラーの層def/開いているファイルの位置の控えdef.rs"]
 mod 開いているファイルの位置の控えdef;
+#[path = "エクスプローラーの層def/開いているファイルの場所.rs"]
+pub(super) mod 開いているファイルの場所;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Instant;

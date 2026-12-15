@@ -21,7 +21,9 @@ pub(crate) fn try_write目録のファイル(引数list: impl IntoIterator<Item 
     }
     let 目録 = blitz_game_rules::目録に載せる型list().try_into目録().map_err(目録のwriteError::目録を作れない)?;
     let 作業フォルダー = プロジェクトフォルダー::new(プロジェクトのディレクトリ).作業フォルダーのディレクトリ();
-    作業フォルダー.try_ディレクトリを作る().map_err(|理由| 目録のwriteError::作業フォルダーを作れない { フォルダー: 作業フォルダー.clone(), 理由 })?;
+    作業フォルダー.try_ディレクトリを作る().map_err(|理由| 目録のwriteError::作業フォルダーを作れない {
+        フォルダー: 作業フォルダー.clone(), 理由
+    })?;
     let 目録のファイル = 目録のファイルのパス::ルートから組み立てる(作業フォルダー).目録のファイル().clone();
     目録のファイル.try_一時ファイル経由で書き込む(目録.to目録のファイルの中身().as_bytes()).map_err(|理由| 目録のwriteError::ファイルに書けない {
         ファイル: 目録のファイル.clone(), 理由

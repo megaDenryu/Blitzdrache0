@@ -11,8 +11,8 @@ use blitz_editor_core::{開いているファイルの管理, 開いている編
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, 木を持つ編集ファイル, 種類の区切りの鍵};
 
 use super::切り離しの確認def::切り離しの確認;
-use super::映しているファイルの見出しdef::映しているファイルの見出し;
 use super::型の範囲の括弧def::型の範囲の括弧;
+use super::映しているファイルの見出しdef::映しているファイルの見出し;
 use super::木の一覧に並べる行def::{木の一覧に並べる行, 見える行を並べる材料};
 use super::足すメニューの項目の木::足すメニューに出すもの;
 use super::足せるプレハブの一覧def::足せるプレハブの一覧;
