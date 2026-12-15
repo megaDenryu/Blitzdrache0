@@ -16,8 +16,7 @@ use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, �
 use blitz_chunk_editing_view::{チャンク編集のパネル, 動かしている建物, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
 use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_view::{エディターの画面, 画像を塗る操作, 道具の名乗りList};
-use blitz_model_editing_view::世界の木の展開;
-use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
+use blitz_model_editing_view::{世界の木の展開, 動かしている世界のインスタンス};
 
 use super::super::パネルの層::パネルの集まり;
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;
@@ -158,9 +157,9 @@ impl 登録した道具List {
         self.道具list.ドラッグで仮に当てた値()
     }
 
-    /// ギズモが世界のインスタンスをつかんでいれば、その識別子。世界の木を映す流れが、描画束から除くインスタンスとして読む。つかんでいなければ無い。
-    pub(in super::super) fn 世界の木の表示から除くインスタンス(&self) -> Option<ゲームオブジェクトの識別子> {
-        self.ギズモ.世界の木の表示から除くインスタンス()
+    /// ギズモが世界のインスタンスをつかんでいれば、その識別子と動かした今のワールド変換。世界の木を映す流れが読んで世界の木の表示へ渡す。つかんでいなければ無い。
+    pub(in super::super) fn 動かしている世界のインスタンス(&self) -> Option<動かしている世界のインスタンス> {
+        self.ギズモ.動かしている世界のインスタンス()
     }
 
     /// 開発用の起動が行わせる操作として、今の編集モードの道具に、決まった地面の点の列で押して離させる。
