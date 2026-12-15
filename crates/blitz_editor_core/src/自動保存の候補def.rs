@@ -17,7 +17,7 @@ impl M不変Data for 自動保存の候補 {}
 impl MValueObject for 自動保存の候補 {}
 
 impl 自動保存の候補 {
-    pub(crate) fn try_new(種類の名前: ファイルの種類の名前, 保存先: プロジェクトフォルダーの下の保存先) -> Result<Self, 自動保存Error> {
+    pub(crate) fn try_from種類の名前と保存先(種類の名前: ファイルの種類の名前, 保存先: プロジェクトフォルダーの下の保存先) -> Result<Self, 自動保存Error> {
         let 保存先 = 自動保存と保存先::new(保存先);
         let 更新順 = 保存先.try_更新順を判定する().map_err(|失敗| 自動保存Error::from復元失敗(保存先.相対パス().clone(), 失敗))?;
         Ok(Self { 種類の名前, 保存先, 更新順 })

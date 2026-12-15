@@ -34,19 +34,19 @@ impl<ファイル: 編集できるファイル> 適用したコマンドList<フ
     // 材料で後ろから順に戻して、列を適用する前のファイルにする。戻しが変えた範囲は戻した順に、コマンドは適用した順に返す。
     pub(crate) fn 材料で後ろから戻す(self, 元のファイル: ファイル) -> 列を戻した結果<ファイル> {
         let mut 今のファイル = 元のファイル;
-        let mut 範囲の列 = Vec::with_capacity(self.0.len());
-        let mut コマンドの列 = Vec::with_capacity(self.0.len());
+        let mut 範囲list = Vec::with_capacity(self.0.len());
+        let mut コマンドlist = Vec::with_capacity(self.0.len());
         for 対 in self.0.into_iter().rev() {
             let (戻したファイル, 変更の範囲) = 今のファイル.apply取り消しの材料(対.取り消しの材料).分解する();
             今のファイル = 戻したファイル;
-            範囲の列.push(変更の範囲);
-            コマンドの列.push(対.コマンド);
+            範囲list.push(変更の範囲);
+            コマンドlist.push(対.コマンド);
         }
-        コマンドの列.reverse();
+        コマンドlist.reverse();
         列を戻した結果 {
             ファイル: 今のファイル,
-            範囲の列,
-            コマンドの列,
+            範囲list,
+            コマンドlist,
         }
     }
 }
@@ -54,12 +54,12 @@ impl<ファイル: 編集できるファイル> 適用したコマンドList<フ
 // 適用したコマンドListを材料で戻したファイルと、戻しが変えた範囲の列と、戻したコマンドの列。
 pub(crate) struct 列を戻した結果<ファイル: 編集できるファイル> {
     ファイル: ファイル,
-    範囲の列: Vec<ファイル::変更の範囲>,
-    コマンドの列: Vec<ファイル::コマンド>,
+    範囲list: Vec<ファイル::変更の範囲>,
+    コマンドlist: Vec<ファイル::コマンド>,
 }
 
 impl<ファイル: 編集できるファイル> 列を戻した結果<ファイル> {
     pub(crate) fn 分解する(self) -> (ファイル, Vec<ファイル::変更の範囲>, Vec<ファイル::コマンド>) {
-        (self.ファイル, self.範囲の列, self.コマンドの列)
+        (self.ファイル, self.範囲list, self.コマンドlist)
     }
 }
