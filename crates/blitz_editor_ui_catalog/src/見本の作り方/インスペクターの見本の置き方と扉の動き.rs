@@ -4,13 +4,13 @@
 
 use std::ops::RangeInclusive;
 
-use blitz_editor_core::{欄の数値, 欄の書き換えの可否, 欄の値};
+use blitz_editor_core::{欄の値, 欄の数値, 欄の書き換えの可否};
 use blitz_editor_view::{値の欄の行, 折り畳める見出しの行, 見出しと部品の行を組む};
-use sengen_egui::{ノード, スライダー, 数値入力, 横並び, 画素, 論理画素};
+use sengen_egui::{スライダー, ノード, 数値入力, 横並び, 画素, 論理画素};
 
 use super::インスペクターの見本の識別子::区画の識別子;
-use super::値の欄の見本の値::{名前と値の行, 軸3つの行};
 use super::値の欄の見本::値の欄を識別子つきで組む;
+use super::値の欄の見本の値::{名前と値の行, 軸3つの行};
 use super::見本に触れた応答;
 use crate::カタログの画面の応答def::カタログの画面の応答;
 use crate::見本の行::マスの鍵;
