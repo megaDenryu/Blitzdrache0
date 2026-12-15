@@ -138,6 +138,10 @@ mod 並べ方の見本def;
 mod 主ボタンの形の寸法の変更def;
 #[path = "作って開ける種類def.rs"]
 mod 作って開ける種類def;
+#[path = "作業の種類kind.rs"]
+mod 作業の種類kind;
+#[path = "作業ごとの並べ方def.rs"]
+mod 作業ごとの並べ方def;
 #[path = "作って開ける種類list.rs"]
 mod 作って開ける種類list;
 #[path = "保存キーdef.rs"]
@@ -365,6 +369,8 @@ pub use ミュシャ風の装飾def::部品の入力の作り手;
 pub use 世界の点の投影結果def::{世界の点の投影結果, 世界の点の投影結果の生成Error};
 pub use 世界の点を映せる投影def::世界の点を映せる投影;
 pub use 並べ方の見本def::並べ方の見本;
+pub use 作業ごとの並べ方def::作業ごとの並べ方;
+pub use 作業の種類kind::作業の種類Kind;
 pub use 主ボタンの形の寸法の変更def::主ボタンの形の寸法の変更;
 pub use 作って開ける種類def::{作って開ける種類, 作って開ける種類の名前};
 pub use 作って開ける種類list::作って開ける種類List;
