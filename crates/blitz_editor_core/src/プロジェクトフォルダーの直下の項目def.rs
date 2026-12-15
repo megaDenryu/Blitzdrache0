@@ -1,20 +1,11 @@
 //! プロジェクトフォルダーの直下の項目の表: エディターとゲームのビルドが名前で頼る、プロジェクトフォルダー直下の物を、1行に1つずつ並べた表。直下の名前の正本はこの表だけであり、各クレートのパスの木の宣言は、名前を文字で書かずに、ここの `const fn` を括弧の式で読む。
-//! 直下に新しい名前を置くときは、この表に行を足す。直下の項目の中に何を置くかは、その中身の形を定義するクレートのパスの木が持つ。
+//! 直下に新しい名前を置くときは、列挙子を足し、表(`直下の項目の表!` の呼び出し)に行を足す。行を足し忘れた列挙子は、行を答える `match` が網羅にならず組めない。`全部` は表の行から作るので、行を足せば `全部` にも入る。
+//! 直下の項目の中に何を置くかは、その中身の形を定義するクレートのパスの木が持つ。
 //! 参照: `_doc/設計/ブリッツランチャーの設計.md` の「プロジェクトの中身の決まり」、`.claude/規約/コード/依存とパス.md` の「パスの宣言」。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 直下の項目の形Kindとは、直下の項目が、ファイルかフォルダーかの区別のことである。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 直下の項目の形Kind {
-    /// 1つのファイル。
-    ファイル,
-    /// 中に物を置くフォルダー。
-    フォルダー,
-}
-
-impl M不変Data for 直下の項目の形Kind {}
-impl MValueObject for 直下の項目の形Kind {}
+use crate::直下の項目の形kind::直下の項目の形Kind;
 
 /// プロジェクトフォルダーの直下の項目とは、プロジェクトフォルダーの直下に、エディターとゲームのビルドが名前で頼る物の1つのことである。設定のフォルダーはまだ作っていないので、行を持たない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -46,30 +37,48 @@ pub enum プロジェクトフォルダーの直下の項目 {
 impl M不変Data for プロジェクトフォルダーの直下の項目 {}
 impl MValueObject for プロジェクトフォルダーの直下の項目 {}
 
-// 表の1行が答える4つの値。行の書き方を1か所に集める。
+// 表の1行が答える5つの値。
 struct 行 {
     名前: &'static str,
     形: 直下の項目の形Kind,
     gitから外すか: bool,
     エクスプローラーに出すか: bool,
+    下をたどるか: bool,
+}
+
+// 表の行から、行を答える `match` と `全部` を1か所で作る。列挙子と行が1対1でなければ(列挙子に行が無い・行に列挙子が無い)組めず、`全部` に足し忘れた行は作れない。
+macro_rules! 直下の項目の表 {
+    ($($列挙子:ident => { 名前: $名前:expr, 形: $形:expr, gitから外すか: $外す:expr, エクスプローラーに出すか: $出す:expr, 下をたどるか: $たどる:expr }),+ $(,)?) => {
+        impl プロジェクトフォルダーの直下の項目 {
+            const 行の数: usize = [$(Self::$列挙子),+].len();
+
+            /// 表の全部の行。
+            pub const 全部: [Self; Self::行の数] = [$(Self::$列挙子),+];
+
+            const fn 行(self) -> 行 {
+                match self {
+                    $(Self::$列挙子 => 行 { 名前: $名前, 形: $形, gitから外すか: $外す, エクスプローラーに出すか: $出す, 下をたどるか: $たどる }),+
+                }
+            }
+        }
+    };
+}
+
+直下の項目の表! {
+    目印 => { 名前: "プロジェクト.blitzproject", 形: 直下の項目の形Kind::ファイル, gitから外すか: false, エクスプローラーに出すか: false, 下をたどるか: true },
+    作業フォルダー => { 名前: ".blitz", 形: 直下の項目の形Kind::フォルダー, gitから外すか: true, エクスプローラーに出すか: false, 下をたどるか: false },
+    Gitのフォルダー => { 名前: ".git", 形: 直下の項目の形Kind::フォルダー, gitから外すか: false, エクスプローラーに出すか: false, 下をたどるか: false },
+    ロック => { 名前: ".blitz-editor-autosave.lock", 形: 直下の項目の形Kind::ファイル, gitから外すか: true, エクスプローラーに出すか: false, 下をたどるか: true },
+    連絡先 => { 名前: ".blitz-editor-running.json", 形: 直下の項目の形Kind::ファイル, gitから外すか: true, エクスプローラーに出すか: false, 下をたどるか: true },
+    素材のフォルダー => { 名前: "素材", 形: 直下の項目の形Kind::フォルダー, gitから外すか: false, エクスプローラーに出すか: true, 下をたどるか: true },
+    Gitattributesのファイル => { 名前: ".gitattributes", 形: 直下の項目の形Kind::ファイル, gitから外すか: false, エクスプローラーに出すか: false, 下をたどるか: true },
+    Gitignoreのファイル => { 名前: ".gitignore", 形: 直下の項目の形Kind::ファイル, gitから外すか: false, エクスプローラーに出すか: false, 下をたどるか: true },
+    人物のフォルダー => { 名前: "人物", 形: 直下の項目の形Kind::フォルダー, gitから外すか: false, エクスプローラーに出すか: true, 下をたどるか: true },
+    声のフォルダー => { 名前: "声", 形: 直下の項目の形Kind::フォルダー, gitから外すか: false, エクスプローラーに出すか: true, 下をたどるか: true },
+    進行のフォルダー => { 名前: "進行", 形: 直下の項目の形Kind::フォルダー, gitから外すか: false, エクスプローラーに出すか: true, 下をたどるか: true },
 }
 
 impl プロジェクトフォルダーの直下の項目 {
-    /// 表の全部の行。
-    pub const 全部: [Self; 11] = [
-        Self::目印,
-        Self::作業フォルダー,
-        Self::Gitのフォルダー,
-        Self::ロック,
-        Self::連絡先,
-        Self::素材のフォルダー,
-        Self::Gitattributesのファイル,
-        Self::Gitignoreのファイル,
-        Self::人物のフォルダー,
-        Self::声のフォルダー,
-        Self::進行のフォルダー,
-    ];
-
     /// プロジェクトフォルダー直下での名前。パスの木の宣言が括弧の式で読む。
     pub const fn 名前(self) -> &'static str {
         self.行().名前
@@ -90,6 +99,11 @@ impl プロジェクトフォルダーの直下の項目 {
         self.行().エクスプローラーに出すか
     }
 
+    /// プロジェクトの中身を探すとき、そのフォルダーの下をたどるか。たどらないのは、利用者の編集ファイルも自動保存も無く数千のファイルを持ちうる Git のフォルダーと、消してよい物だけを入れる作業フォルダーである。ファイルの行は下が無いので、たどらない理由が無く真を返す。
+    pub const fn 下をたどるか(self) -> bool {
+        self.行().下をたどるか
+    }
+
     /// `.gitignore` に書く行。Git の管理から外さない物は None を返す。フォルダーは名前の後ろに斜線を付け、ファイルは直下だけに当たるよう名前の前に斜線を付ける。
     pub fn gitから外す行(self) -> Option<String> {
         match (self.gitから外すか(), self.形()) {
@@ -97,23 +111,5 @@ impl プロジェクトフォルダーの直下の項目 {
             (true, 直下の項目の形Kind::フォルダー) => Some(format!("{}/", self.名前())),
             (true, 直下の項目の形Kind::ファイル) => Some(format!("/{}", self.名前())),
         }
-    }
-
-    const fn 行(self) -> 行 {
-        use 直下の項目の形Kind::{ファイル, フォルダー};
-        let (名前, 形, 外す, 出す) = match self {
-            Self::目印 => ("プロジェクト.blitzproject", ファイル, false, false),
-            Self::作業フォルダー => (".blitz", フォルダー, true, false),
-            Self::Gitのフォルダー => (".git", フォルダー, false, false),
-            Self::ロック => (".blitz-editor-autosave.lock", ファイル, true, false),
-            Self::連絡先 => (".blitz-editor-running.json", ファイル, true, false),
-            Self::素材のフォルダー => ("素材", フォルダー, false, true),
-            Self::Gitattributesのファイル => (".gitattributes", ファイル, false, false),
-            Self::Gitignoreのファイル => (".gitignore", ファイル, false, false),
-            Self::人物のフォルダー => ("人物", フォルダー, false, true),
-            Self::声のフォルダー => ("声", フォルダー, false, true),
-            Self::進行のフォルダー => ("進行", フォルダー, false, true),
-        };
-        行 { 名前, 形, gitから外すか: 外す, エクスプローラーに出すか: 出す }
     }
 }
