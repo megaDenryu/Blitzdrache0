@@ -64,7 +64,7 @@ impl ランチャーのプロジェクト管理 {
         for 操作 in 操作list {
             match self.try_apply操作(操作) {
                 Ok(変えたか) => 一覧を変えたか |= 変えたか,
-                Err(理由) => self.知らせ = Some(ランチャーの知らせ::from操作の失敗(理由.to_string())),
+                Err(理由) => self.知らせ = Some(理由.to知らせ()),
             }
         }
         if 一覧を変えたか {
