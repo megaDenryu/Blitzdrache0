@@ -45,9 +45,9 @@ pub(super) struct 変換済みの使い回すメッシュ {
 
 impl 変換済みの使い回すメッシュ {
     fn from_eguiのメッシュ(メッシュ: &Mesh, 倍率: 論理画素あたりの物理画素数) -> Self {
-        let 頂点一覧 = メッシュ.vertices.iter().map(|頂点| to_ui頂点(頂点, 倍率)).collect();
+        let 頂点list = メッシュ.vertices.iter().map(|頂点| to_ui頂点(頂点, 倍率)).collect();
         Self {
-            使い回すメッシュ: Arc::new(blitz_render::使い回すUIメッシュ::from頂点とインデックス(頂点一覧, メッシュ.indices.clone())),
+            使い回すメッシュ: Arc::new(blitz_render::使い回すUIメッシュ::from頂点とインデックス(頂点list, メッシュ.indices.clone())),
             外接矩形: メッシュ.calc_bounds(),
             インデックスが頂点配列の範囲内か: メッシュ.is_valid(),
             今回の変換で使ったか: true,
