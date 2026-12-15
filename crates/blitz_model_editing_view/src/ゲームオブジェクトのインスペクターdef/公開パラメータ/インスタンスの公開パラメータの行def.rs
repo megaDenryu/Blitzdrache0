@@ -6,10 +6,10 @@ mod インスタンスの公開パラメータの今の値;
 mod インスタンスの公開パラメータの値の欄;
 
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_editor_view::{ファイルを映すパネルの操作, 見出しと部品の行を組む};
+use blitz_editor_view::{ファイルを映すパネルの操作, 画面の文, 知らせの強さ, 知らせの行の組み手, 見出しと部品の行を組む};
 use blitz_game_catalog::選択肢の名前;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブのインスタンス, 公開パラメータの値, 公開パラメータの宣言, 公開パラメータの対象};
-use sengen_egui::{スタイル, ノード, ボタン, 文字表示, 縦積み};
+use sengen_egui::{ノード, ボタン, 文字表示, 縦積み};
 
 use super::インスタンスの値の材料の元def::インスタンスの値の材料の元;
 use super::インスタンスの公開パラメータの対象def::インスタンスの公開パラメータの対象;
@@ -26,7 +26,7 @@ pub(in super::super) struct インスタンスの公開パラメータの行 {
     今の値の表示: String,
     インスタンスが値を持つか: bool,
     選べる名前list: Option<Vec<選択肢の名前>>,
-    問題: Option<&'static str>,
+    問題: Option<画面の文>,
     外側の宣言欄: Option<公開パラメータの宣言欄>,
 }
 
@@ -59,13 +59,13 @@ impl インスタンスの公開パラメータの行 {
             .collect()
     }
 
-    pub(in super::super) fn 木を組む(self, 失敗の文字: スタイル) -> ノード<ファイルを映すパネルの操作> {
+    pub(in super::super) fn 木を組む(self, 組み手: 知らせの行の組み手) -> ノード<ファイルを映すパネルの操作> {
         let 既定に戻すボタン = self.インスタンスが値を持つか.then(|| ボタン("既定に戻す", 公開パラメータの値の操作::既定に戻す(self.対象).intoパネルの操作(self.ファイル)).into());
         let 名前 = self.内側の宣言.名前().文字列();
         let 名前 = if self.インスタンスが値を持つか { 名前.to_owned() } else { format!("{名前} (既定)") };
         let 値の欄list = self.値の欄を組む();
-        let 問題 = self.問題.map(|文| 文字表示(文).装飾(失敗の文字).into());
-        let 行list = 値の欄list.into_iter().chain(既定に戻すボタン).chain(問題).chain(self.外側の宣言欄.map(|欄| 欄.木を組む(失敗の文字))).collect();
+        let 問題 = self.問題.map(|文| 組み手.行を組む(知らせの強さ::失敗, &文));
+        let 行list = 値の欄list.into_iter().chain(既定に戻すボタン).chain(問題).chain(self.外側の宣言欄.map(|欄| 欄.木を組む(組み手))).collect();
         見出しと部品の行を組む(&名前, 縦積み(行list).into())
     }
 }

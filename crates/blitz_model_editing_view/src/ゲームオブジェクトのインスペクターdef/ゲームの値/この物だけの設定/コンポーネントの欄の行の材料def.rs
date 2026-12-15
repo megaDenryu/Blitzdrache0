@@ -8,6 +8,7 @@
 mod 保存してある欄の状態def;
 
 use blitz_editor_core::インスペクターの欄;
+use blitz_editor_view::画面の文;
 use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子, ゲームのコンポーネントの記述, コンポーネントの欄の値, 欄の名前, 欄の記述};
 use blitz_prefab_editing_core::{ゲームのコンポーネント, 公開パラメータの対象};
 
@@ -32,7 +33,7 @@ pub(in super::super) struct コンポーネントの欄の行の材料 {
     pub(in super::super) 中身: 欄の行の中身,
     pub(in super::super) 公開パラメータの宣言欄: Option<公開パラメータの宣言欄>,
     pub(in super::super) 注意の文list: Vec<String>,
-    pub(in super::super) 警告の文list: Vec<String>,
+    pub(in super::super) 警告の文list: Vec<画面の文>,
     pub(in super::super) ボタンlist: Vec<(String, ゲームの値の操作)>, // ボタンの文字と、押したときの操作
 }
 
@@ -76,7 +77,7 @@ impl コンポーネントの欄の行の材料 {
             見出し: format!("目録に無い欄「{}」", 欄.as文字列()),
             中身: 欄の行の中身::値の文(to値の表記(値)),
             注意の文list: Vec::new(),
-            警告の文list: vec!["目録に無い欄の値であり、使われていない".to_owned()],
+            警告の文list: vec![画面の文::from定数("目録に無い欄の値で、使われていません。")],
             ボタンlist: vec![(
                 "値を外す".to_owned(),
                 ゲームの値の操作::欄の値を外した {

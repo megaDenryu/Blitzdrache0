@@ -5,6 +5,7 @@
 //! 参照: `_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md` の契約B6、`_doc/設計/プレハブの公開パラメータの実装の設計.md` の決め8。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::画面の文;
 use blitz_game_catalog::欄の値の判定Result;
 use blitz_prefab_editing_core::外す値;
 
@@ -140,7 +141,7 @@ impl 照らし合わせの件数 {
     }
 
     /// 使われていない値が1件以上あるときの表示。
-    pub(crate) fn calc使われていない値の件数の表示(&self) -> Option<String> {
+    pub(crate) fn calc使われていない値の件数の表示(&self) -> Option<画面の文> {
         (self.使われていない値の件数 > 0).then(|| calc件数の表示("使われていない値", self.使われていない値の件数))
     }
 }
