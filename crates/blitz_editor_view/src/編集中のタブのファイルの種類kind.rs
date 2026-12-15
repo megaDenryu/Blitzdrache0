@@ -25,9 +25,6 @@ impl M不変Data for 編集中のタブのファイルの種類Kind {}
 impl MValueObject for 編集中のタブのファイルの種類Kind {}
 
 impl 編集中のタブのファイルの種類Kind {
-    /// 全部の種類。宣言の順に並ぶ。カタログが種類の記号を全部並べるために使う。
-    pub const 全部LIST: [Self; 5] = [Self::世界のファイル, Self::タイムライン, Self::プレハブ, Self::骨格のファイル, Self::ブラウザで編集しているファイル];
-
     /// 種類の記号。選択肢と記号の対応は、画面の置き換えと無関係に決まる値の対応である。
     pub const fn 記号(self) -> 記号 {
         match self {
