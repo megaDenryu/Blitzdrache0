@@ -58,6 +58,8 @@ mod 映しているプレハブの形の表示def;
 mod 線の頂点;
 #[path = "モデルの表示def/薄く描く形の表示def.rs"]
 mod 薄く描く形の表示def;
+#[path = "モデルの表示def/世界の木の表示def.rs"]
+mod 世界の木の表示def;
 #[path = "モデルの表示def/辺の端の番号の組.rs"]
 mod 辺の端の番号の組;
 #[path = "モデルの表示def/辺の線list.rs"]
@@ -95,6 +97,7 @@ pub use uvが未設定の画像付きの面の数def::UVが未設定の画像付
 pub use モデルの表示error::モデルの表示Error;
 pub use 映しているプレハブの形の表示def::映しているプレハブの形の表示;
 pub use 薄く描く形の表示def::{描けなかった形, 薄く描く形の表示};
+pub use 世界の木の表示def::{世界の木の描画Error, 世界の木の表示};
 
 use ウェイトの色の材料def::ウェイトの色の材料;
 use モデルのウェイトの色def::モデルのウェイトの色;
