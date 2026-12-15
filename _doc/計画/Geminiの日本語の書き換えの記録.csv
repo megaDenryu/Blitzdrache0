@@ -3292,7 +3292,7 @@ crates/blitz_editor_core/src/テストツール/契約.rs,92a3da7b35abca2e3ea12f
 crates/blitz_editor_core/src/テストツール/契約/エディターの利用者ごとの設定のパス.rs,7b5a4230c492c4bc9c0166c4e964008a7dba25c3,2026-12-15
 crates/blitz_editor_core/src/テストツール/契約/同じ実体の保存先のファイルを2つ開かない.rs,382ff6f01536f97f907d75840e7557ef61f49c19,2026-12-13
 crates/blitz_editor_core/src/テストツール/法則.rs,b724674ebe5d8e08d6f761275ba8aa0cabd95579,2026-12-15
-crates/blitz_editor_core/src/テストツール/法則/保存先の拡張子.rs,7f8f6705a26489c9209a15ebbdff3d8cc34ab5bc,2026-12-15
+crates/blitz_editor_core/src/テストツール/法則/保存先の拡張子.rs,24e2c1b7caa7c40899837359cfdc835fb680d68a,2026-12-15
 crates/blitz_editor_core/src/テストツール/法則/欄の数値の範囲.rs,419f231a45f4fa3608415b7aafd089293ae7718e,2026-12-08
 crates/blitz_editor_core/src/ファイルと使い回す符号化結果def.rs,efa22c98fc7b4fb89bcd592ca4bdf19248e8f491,2026-12-15
 crates/blitz_editor_core/src/ファイルと操作の履歴def.rs,17263f27290cbaa8f835574692f5d1db9d3bcc80,2026-12-13
