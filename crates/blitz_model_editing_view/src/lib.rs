@@ -228,6 +228,8 @@ mod 層を足す位置def;
 mod 層を足す位置kind;
 #[path = "層全体の操作の材料def.rs"]
 mod 層全体の操作の材料def;
+#[path = "展開からコピーした止まった所def.rs"]
+mod 展開からコピーした止まった所def;
 #[path = "当て先の直し方kind.rs"]
 mod 当て先の直し方kind;
 #[path = "当て先の表記.rs"]
@@ -266,6 +268,8 @@ mod 操作に必要な選択要素def;
 mod 操作の層の種類def;
 #[path = "操作の層の行def.rs"]
 mod 操作の層の行def;
+#[path = "映している木を持つ編集ファイルdef.rs"]
+mod 映している木を持つ編集ファイルdef;
 #[path = "映しているゲームオブジェクトの選びdef.rs"]
 mod 映しているゲームオブジェクトの選びdef;
 #[path = "映しているファイルdef.rs"]
@@ -288,6 +292,8 @@ mod 映している骨格のファイルdef;
 mod 最終結果まで表示の効きdef;
 #[path = "木の一覧から運ばれるゲームオブジェクトdef.rs"]
 mod 木の一覧から運ばれるゲームオブジェクトdef;
+#[path = "木の一覧に映す種類def.rs"]
+mod 木の一覧に映す種類def;
 #[path = "木の一覧のパネルdef.rs"]
 mod 木の一覧のパネルdef;
 #[path = "木の一覧のパネルの層6への求めdef.rs"]
@@ -455,7 +461,8 @@ pub use 扱う層の範囲def::扱う層の範囲;
 pub use 扱う形の作り方def::扱う形の作り方;
 pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
-pub use 木の一覧のパネルdef::{木の一覧に映す種類, 木の一覧のパネル, 組んだglTFの取り込み, 選んだglTFファイルの取り込みError};
+pub use 木の一覧に映す種類def::木の一覧に映す種類;
+pub use 木の一覧のパネルdef::{木の一覧のパネル, 組んだglTFの取り込み, 選んだglTFファイルの取り込みError};
 pub use 木の一覧のパネルの層6への求めdef::木の一覧のパネルの層6への求め;
 pub use 画像と材質のパネルdef::画像と材質のパネル;
 pub use 目録のファイルのread_error::目録のファイルのreadError;

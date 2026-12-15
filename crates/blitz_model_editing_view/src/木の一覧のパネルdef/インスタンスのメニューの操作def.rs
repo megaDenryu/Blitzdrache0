@@ -7,7 +7,7 @@ use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 use sengen_egui::{ノード, ボタン, 区切り線};
 
 use super::切り離しの確認def::切り離しの確認;
-use super::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
+use crate::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
 use super::木の一覧のパネルの変更def::木の一覧のパネルの変更;
 use super::{木の一覧に映す種類, 木の一覧のパネル};
 use crate::映しているプレハブdef::映しているプレハブ;

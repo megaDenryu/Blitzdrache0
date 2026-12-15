@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{アセットの識別子, 開いているファイルの管理};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 
-use super::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
+use crate::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
 use super::足す基準def::足す基準;
 use super::足せるプレハブの一覧def::足せるプレハブの一覧;
 use super::{木の一覧に映す種類, 木の一覧のパネル};

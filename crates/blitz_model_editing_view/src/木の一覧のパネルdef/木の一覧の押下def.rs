@@ -9,7 +9,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::ファイルを映すパネルの新しい値と求める操作;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブCommand, 木の共通の操作, 木の操作の求め, 木を持つ編集ファイル};
 
-use super::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
+use crate::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
 use super::足す基準def::足す基準;
 use super::足す項目def::足す項目;
 use super::{木の一覧に映す種類, 木の一覧のパネル};
