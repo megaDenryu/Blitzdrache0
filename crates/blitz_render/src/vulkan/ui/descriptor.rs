@@ -45,9 +45,7 @@ impl UIテクスチャのディスクリプタ資源 {
         let サンプラー = 補間ごとのサンプラー::try_確保する(確保係)?;
         match 束縛の宣言.try_セットレイアウトを確保する(device) {
             Ok(layout) => Ok(Self {
-                layout,
-                プールlist: Vec::new(),
-                サンプラー,
+                layout, プールlist: Vec::new(), サンプラー
             }),
             Err(エラー) => {
                 サンプラー.破棄する(device);

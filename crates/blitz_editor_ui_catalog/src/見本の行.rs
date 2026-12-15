@@ -12,6 +12,8 @@ mod ファイルの種類の記号の行def;
 mod マスの鍵def;
 #[path = "見本の行/並べる行def.rs"]
 mod 並べる行def;
+#[path = "見本の行/値の欄の見本の行def.rs"]
+mod 値の欄の見本の行def;
 #[path = "見本の行/入力の行def.rs"]
 mod 入力の行def;
 #[path = "見本の行/容器の行def.rs"]
@@ -20,24 +22,23 @@ mod 容器の行def;
 mod 役割のボタンの行def;
 #[path = "見本の行/表示の行def.rs"]
 mod 表示の行def;
-#[path = "見本の行/記号の行def.rs"]
-mod 記号の行def;
 #[path = "見本の行/見本の固定の仕方def.rs"]
 mod 見本の固定の仕方def;
 #[path = "見本の行/見本の状態def.rs"]
 mod 見本の状態def;
 #[path = "見本の行/見本の識別子def.rs"]
 mod 見本の識別子def;
-#[path = "見本の行/値の欄の見本の行def.rs"]
-mod 値の欄の見本の行def;
+#[path = "見本の行/記号の行def.rs"]
+mod 記号の行def;
 #[path = "見本の行/選択肢の一覧を宣言するマクロ.rs"]
 mod 選択肢の一覧を宣言するマクロ;
 
 pub(crate) use エディターのボタンの行def::{エディターのボタンKind, エディターのボタンの行, 装飾を上書きしたボタンの行を判定する, 装飾を上書きした選択ボタンの行を判定する};
 pub(crate) use エディターの部品の組み合わせの行def::エディターの部品の組み合わせの行;
-pub(crate) use ファイルの種類の記号の行def::{ファイルの種類の記号の行, ファイルの種類の行を判定する};
+pub(crate) use ファイルの種類の記号の行def::{ファイルの種類の行を判定する, ファイルの種類の記号の行};
 pub(crate) use マスの鍵def::マスの鍵;
 pub(crate) use 並べる行def::並べる行;
+pub(crate) use 値の欄の見本の行def::値の欄の見本の行;
 pub(crate) use 入力の行def::{入力の行, 入力の部品の行を判定する};
 pub(crate) use 容器の行def::{容器の行, 容器の部品の行を判定する};
 pub(crate) use 役割のボタンの行def::{役割のボタンの行, 役割のボタンの行を判定する};
@@ -45,4 +46,3 @@ pub(crate) use 表示の行def::{表示の行, 表示の部品の行を判定す
 pub(crate) use 見本の固定の仕方def::見本の固定の仕方;
 pub(crate) use 見本の状態def::見本の状態;
 pub(crate) use 記号の行def::記号の行;
-pub(crate) use 値の欄の見本の行def::値の欄の見本の行;

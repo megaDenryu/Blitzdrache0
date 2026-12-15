@@ -244,8 +244,6 @@ mod 確定前の欄の変更def;
 mod 種類のメニュー;
 #[path = "絵を描く欄の前回の状態def.rs"]
 mod 絵を描く欄の前回の状態def;
-#[path = "記号def.rs"]
-mod 記号def;
 #[path = "編集の受け付けdef.rs"]
 mod 編集の受け付けdef;
 #[path = "編集モードの番号def.rs"]
@@ -260,6 +258,8 @@ mod 編集対象の見出しdef;
 mod 視点の操作def;
 #[path = "視線の光線def.rs"]
 mod 視線の光線def;
+#[path = "記号def.rs"]
+mod 記号def;
 #[path = "読み込んだgltfファイルdef.rs"]
 mod 読み込んだgltfファイルdef;
 #[path = "読み込んだ画像ファイルdef.rs"]
@@ -423,7 +423,6 @@ pub use 画面の見た目の設定def::画面の見た目の設定;
 pub use 留めたインスペクターmap::{留めたインスペクターMap, 留めたインスペクターの名乗り, 留めたインスペクターの題名の貸し手, 留めたインスペクターの題名を返さない貸し手};
 pub use 確定前の欄の変更def::確定前の欄の変更;
 pub use 絵を描く欄の前回の状態def::絵を描く欄の前回の状態;
-pub use 記号def::記号;
 pub use 編集の受け付けdef::編集の受け付け;
 pub use 編集モードの番号def::編集モードの番号;
 pub use 編集中のタブのファイルの情報def::{編集中のタブのファイルの名前, 編集中のタブのファイルの情報};
@@ -431,6 +430,7 @@ pub use 編集中のタブのファイルの種類kind::編集中のタブのフ
 pub use 編集対象の見出しdef::編集対象の見出し;
 pub use 視点の操作def::{視点の向き, 視点の操作};
 pub use 視線の光線def::視線の光線;
+pub use 記号def::記号;
 pub use 読み込んだgltfファイルdef::読み込んだglTFファイル;
 pub use 読み込んだ画像ファイルdef::読み込んだ画像ファイル;
 pub use 識別子を添えたファイルを映すパネルの変更def::識別子を添えたファイルを映すパネルの変更;
