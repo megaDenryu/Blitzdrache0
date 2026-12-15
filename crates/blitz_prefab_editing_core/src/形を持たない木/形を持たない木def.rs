@@ -5,6 +5,10 @@
 
 use std::collections::BTreeMap;
 
+#[cfg(test)]
+#[path = "形を持たない木def/形を持たない木足場tests.rs"]
+mod 形を持たない木足場tests;
+
 use blitz_design::{MModelState, M不変Data};
 use blitz_editor_core::編集できるファイル;
 use blitz_model_editing_core::{モデル全体の値, 形の識別子};
