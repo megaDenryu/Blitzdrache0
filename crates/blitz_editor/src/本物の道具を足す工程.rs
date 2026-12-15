@@ -17,7 +17,7 @@ mod 編集する場所kind;
 
 use blitz_chunk_editing_core::世界のファイルの種類;
 use blitz_editor_core::{ファイルの種類, ファイルの種類の名前, プロジェクトフォルダー};
-use blitz_editor_view::編集中のタブのファイルの種類Kind;
+use blitz_editor_view::{シーンのファイルかKind, 編集中のタブのファイルの種類Kind};
 use blitz_editor_web_core::道具の通信の変換の登録簿のビルダー;
 use blitz_model_editing_core::骨格のファイルの種類;
 use blitz_person_editing_web::{人物定義のファイルの種類, 人物定義の道具};
@@ -97,4 +97,9 @@ pub(crate) fn find画面の呼び名(鍵: &ファイルの種類の名前) -> Op
 /// 鍵の種類が、ブラウザの画面で開く種類なら真。
 pub(crate) fn ブラウザで開く種類か(鍵: &ファイルの種類の名前) -> bool {
     find種類の行(鍵).is_some_and(|行| 行.編集する場所() == 編集する場所Kind::ブラウザ)
+}
+
+/// 鍵の種類が、シーンのファイルの種類かの区別。表に無い種類は、シーンのファイル以外である。
+pub(crate) fn シーンのファイルかを判定する(鍵: &ファイルの種類の名前) -> シーンのファイルかKind {
+    find種類の行(鍵).map_or(シーンのファイルかKind::シーンのファイル以外, |行| 行.編集する場所().シーンのファイルか())
 }
