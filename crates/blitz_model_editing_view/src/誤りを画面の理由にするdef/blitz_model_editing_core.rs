@@ -9,9 +9,4 @@ mod 形のコマンドの確認の誤り;
 #[path = "blitz_model_editing_core/操作ごとの確認の誤り.rs"]
 mod 操作ごとの確認の誤り;
 
-use blitz_editor_view::{画面の文, 画面の理由};
-
-/// 利用者が取り除ける断りの理由と次にすることと詳しい内容から、画面の理由を作る。
-fn 断り(理由の文: &'static str, 次にすること: &'static str, 詳しい内容: String) -> 画面の理由 {
-    画面の理由::new(画面の文::from定数(理由の文)).with次にすること(画面の文::from定数(次にすること)).with詳しい内容(詳しい内容)
-}
+use super::断り;

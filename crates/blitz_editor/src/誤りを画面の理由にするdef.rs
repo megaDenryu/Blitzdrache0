@@ -12,6 +12,8 @@ mod blitz_editor_web_core;
 mod blitz_form_version_json;
 #[path = "誤りを画面の理由にするdef/blitz_editor_gateway.rs"]
 mod blitz_editor_gateway;
+#[path = "誤りを画面の理由にするdef/blitz_running_world.rs"]
+mod blitz_running_world;
 #[path = "誤りを画面の理由にするdef/blitz_chunk_editing_core.rs"]
 mod blitz_chunk_editing_core;
 #[path = "誤りを画面の理由にするdef/blitz_chunk_editing_view.rs"]
