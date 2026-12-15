@@ -230,6 +230,8 @@ mod 層を足す位置kind;
 mod 層全体の操作の材料def;
 #[path = "展開からコピーした止まった所def.rs"]
 mod 展開からコピーした止まった所def;
+#[path = "展開からコピーした止まった所map.rs"]
+mod 展開からコピーした止まった所map;
 #[path = "当て先の直し方kind.rs"]
 mod 当て先の直し方kind;
 #[path = "当て先の表記.rs"]
