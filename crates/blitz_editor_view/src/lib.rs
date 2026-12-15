@@ -26,6 +26,18 @@ mod web画面def;
 mod お知らせdef;
 #[path = "お知らせ欄def.rs"]
 mod お知らせ欄def;
+#[path = "お知らせの文def.rs"]
+mod お知らせの文def;
+#[path = "画面の文def.rs"]
+mod 画面の文def;
+#[path = "画面に出す理由def.rs"]
+mod 画面に出す理由def;
+#[path = "知らせの強さdef.rs"]
+mod 知らせの強さdef;
+#[path = "知らせの行の組み手def.rs"]
+mod 知らせの行の組み手def;
+#[path = "核の誤りの画面に出す理由.rs"]
+mod 核の誤りの画面に出す理由;
 #[path = "インスペクターの対象def.rs"]
 mod インスペクターの対象def;
 #[path = "インスペクターの欄の木.rs"]
@@ -311,6 +323,11 @@ pub use blitz_art_nouveau_ornament::飾りの形::輪郭の形::{主ボタンの
 pub use web画面def::{Web画面, Web画面の変更, Web画面の表示, Web配信の待ち受け範囲, Web配信の操作, Web配信の状態, Web配信の設定, Web配信中の情報};
 pub use お知らせdef::{お知らせ, お知らせKind};
 pub use お知らせ欄def::{お知らせ欄, お知らせ欄の持ち主};
+pub use お知らせの文def::お知らせの文;
+pub use 画面の文def::{利用者が書いた文, 画面に出す値, 画面の文};
+pub use 画面に出す理由def::{画面に出す理由, 画面の理由};
+pub use 知らせの強さdef::知らせの強さ;
+pub use 知らせの行の組み手def::知らせの行の組み手;
 pub use インスペクターの対象def::{インスペクターに出す中身, インスペクターの対象, ファイルの中の物};
 pub use インスペクターの欄の木::インスペクターの欄の木を表示に使う値から組む;
 pub use ウインドウの題名def::ウインドウの題名;
