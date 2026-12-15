@@ -21,7 +21,7 @@ impl<鍵> Default for ファイルごとの閉じている行<鍵> {
 }
 
 impl<鍵: Clone> M不変Data for ファイルごとの閉じている行<鍵> {}
-impl<鍵: Clone> MValueObject for ファイルごとの閉じている行<鍵> {}
+impl<鍵: Clone + PartialEq> MValueObject for ファイルごとの閉じている行<鍵> {}
 
 impl<鍵: Copy + Ord> ファイルごとの閉じている行<鍵> {
     /// そのファイルで、その行を閉じているか。
