@@ -14,17 +14,17 @@ macro_rules! 三成分の量を定義する {
         }
 
         impl<空間種: $crate::frame::space::空間> $型<空間種> {
-            pub fn 成分から生成する(x: $成分, y: $成分, z: $成分) -> Self {
-                Self::内部から生成する(glam::Vec3::new(x.値(), y.値(), z.値()))
+            pub fn from成分(x: $成分, y: $成分, z: $成分) -> Self {
+                Self::from内部(glam::Vec3::new(x.値(), y.値(), z.値()))
             }
 
             /// 方向へ大きさぶんの量。大きさは負でもよく、そのときは方向の逆を向く。
-            pub fn 方向へ生成する(方向: $crate::frame::direction::方向<空間種>, 大きさ: $成分) -> Self {
-                Self::内部から生成する(方向.内部ベクトル() * 大きさ.値())
+            pub fn from方向と大きさ(方向: $crate::frame::direction::方向<空間種>, 大きさ: $成分) -> Self {
+                Self::from内部(方向.内部ベクトル() * 大きさ.値())
             }
 
             pub fn 零() -> Self {
-                Self::内部から生成する(glam::Vec3::ZERO)
+                Self::from内部(glam::Vec3::ZERO)
             }
 
             pub fn x(&self) -> $成分 {
@@ -52,7 +52,7 @@ macro_rules! 三成分の量を定義する {
                 self.内部
             }
 
-            pub(crate) fn 内部から生成する(内部: glam::Vec3) -> Self {
+            pub(crate) fn from内部(内部: glam::Vec3) -> Self {
                 Self { 内部, _空間: std::marker::PhantomData }
             }
         }
@@ -60,21 +60,21 @@ macro_rules! 三成分の量を定義する {
         impl<空間種: $crate::frame::space::空間> std::ops::Add for $型<空間種> {
             type Output = Self;
             fn add(self, 右辺: Self) -> Self {
-                Self::内部から生成する(self.内部 + 右辺.内部)
+                Self::from内部(self.内部 + 右辺.内部)
             }
         }
 
         impl<空間種: $crate::frame::space::空間> std::ops::Sub for $型<空間種> {
             type Output = Self;
             fn sub(self, 右辺: Self) -> Self {
-                Self::内部から生成する(self.内部 - 右辺.内部)
+                Self::from内部(self.内部 - 右辺.内部)
             }
         }
 
         impl<空間種: $crate::frame::space::空間> std::ops::Neg for $型<空間種> {
             type Output = Self;
             fn neg(self) -> Self {
-                Self::内部から生成する(-self.内部)
+                Self::from内部(-self.内部)
             }
         }
 

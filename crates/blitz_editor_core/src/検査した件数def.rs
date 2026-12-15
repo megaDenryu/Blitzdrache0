@@ -13,7 +13,7 @@ impl MValueObject for 検査した件数 {}
 
 impl 検査した件数 {
     /// 件数を包む。
-    pub fn new(件数: usize) -> Self {
+    pub fn from件数(件数: usize) -> Self {
         Self { 件数 }
     }
 

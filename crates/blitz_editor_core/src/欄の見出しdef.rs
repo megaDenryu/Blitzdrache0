@@ -11,7 +11,7 @@ impl MValueObject for 欄の見出し {}
 
 impl 欄の見出し {
     /// 見出しの文字列から作る。
-    pub fn new(表記: impl Into<String>) -> Self {
+    pub fn from表記(表記: impl Into<String>) -> Self {
         Self(表記.into())
     }
 
