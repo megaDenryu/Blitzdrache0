@@ -61,13 +61,27 @@ impl<'ファイル> ファイルからの識別子の区画の探索<'ファイ�
                 区画の種類の番号: 見出し.種類の番号(),
             }));
         }
-        if 見出し.種類の番号() == 区画Kind::アセットの識別子.番号() {
-            self.識別子 = Some(self.try_parse識別子の区画の内容(&見出し, 内容の長さ)?);
-        } else if 見出し.種類の番号() == 区画Kind::世界の木.番号() {
-            let 参照先 = self.try_parse世界の木の区画の参照先(&見出し, 内容の長さ)?;
-            self.参照先.extend(参照先);
-        } else {
-            self.ファイル.seek(SeekFrom::Current(i64::from(見出し.内容の長さ()))).map_err(|失敗| 世界のファイルの識別子のreadError::from入出力の失敗(&失敗))?;
+        // 知らない番号の区画も、ここでは断らず読み飛ばす(断るのは本体の読み込みである)。
+        match 区画Kind::try_from番号(見出し.種類の番号()).ok() {
+            Some(区画Kind::アセットの識別子) => self.識別子 = Some(self.try_parse識別子の区画の内容(&見出し, 内容の長さ)?),
+            Some(区画Kind::世界の木) => {
+                let 参照先 = self.try_parse世界の木の区画の参照先(&見出し, 内容の長さ)?;
+                self.参照先.extend(参照先);
+            }
+            Some(
+                区画Kind::高さ
+                | 区画Kind::材質
+                | 区画Kind::道路
+                | 区画Kind::建物
+                | 区画Kind::散布
+                | 区画Kind::見下ろし図の下書き
+                | 区画Kind::泥の被覆
+                | 区画Kind::動物
+                | 区画Kind::世界の木の次に発行する識別子,
+            )
+            | None => {
+                self.ファイル.seek(SeekFrom::Current(i64::from(見出し.内容の長さ()))).map_err(|失敗| 世界のファイルの識別子のreadError::from入出力の失敗(&失敗))?;
+            }
         }
         self.残りの長さ -= 内容の長さ;
         Ok(())
