@@ -280,6 +280,10 @@ mod 欄の数値def;
 mod 欄の書き換えの可否def;
 #[path = "欄の番号def.rs"]
 mod 欄の番号def;
+#[path = "欄の色def.rs"]
+mod 欄の色def;
+#[path = "欄の色の成分def.rs"]
+mod 欄の色の成分def;
 #[path = "欄の見出しdef.rs"]
 mod 欄の見出しdef;
 #[path = "欄の選択肢def.rs"]
@@ -476,6 +480,8 @@ pub use 欄の変更def::欄の変更;
 pub use 欄の数値def::{欄の数値, 欄の数値の置き換えError};
 pub use 欄の書き換えの可否def::欄の書き換えの可否;
 pub use 欄の番号def::欄の番号;
+pub use 欄の色def::欄の色;
+pub use 欄の色の成分def::欄の色の成分;
 pub use 欄の見出しdef::欄の見出し;
 pub use 欄の選択肢def::欄の選択肢;
 pub use 減衰の割合def::減衰の割合;

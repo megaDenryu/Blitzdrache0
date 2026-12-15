@@ -42,7 +42,7 @@ impl UIテクスチャ台帳 {
 
     /// テクスチャを新規登録、または既存IDを新しい内容で作り直す。描くときは補間に合うサンプラーで読む。作り直したときの古いテクスチャは破棄待ちへ預ける。
     pub(crate) fn try_反映する(&mut self, 転送係: ステージング経由の転送係<'_>, id: UIテクスチャID, 素材: &UIテクスチャ素材, 補間: UIテクスチャの補間) -> Result<(), レンダラーError> {
-        let 新しいテクスチャ = 登録したUIテクスチャ::try_from素材(転送係, &self.ディスクリプタ資源, 素材, 補間)?;
+        let 新しいテクスチャ = 登録したUIテクスチャ::try_from素材(転送係, &mut self.ディスクリプタ資源, 素材, 補間)?;
         self.書き込み元.テクスチャの書き換えを捨てる(id);
         if let Some(古いテクスチャ) = self.表.insert(id, 新しいテクスチャ) {
             self.破棄待ち.預ける(古いテクスチャ);
@@ -93,7 +93,7 @@ impl UIテクスチャ台帳 {
 
     /// 前提: 提示したフレーム1つにつきちょうど1回呼ぶ。
     pub(crate) fn update破棄待ち(&mut self, device: &GPUデバイス) {
-        self.破棄待ち.update(device, &self.ディスクリプタ資源);
+        self.破棄待ち.update(device, &mut self.ディスクリプタ資源);
     }
 
     pub(crate) fn 破棄待ちの件数(&self) -> usize {
@@ -102,14 +102,14 @@ impl UIテクスチャ台帳 {
 
     /// 前提: 呼び出し元がGPUの全作業の完了を待っている。
     pub(crate) fn 破棄待ちを全て破棄する(&mut self, device: &GPUデバイス) {
-        self.破棄待ち.全て破棄する(device, &self.ディスクリプタ資源);
+        self.破棄待ち.全て破棄する(device, &mut self.ディスクリプタ資源);
     }
 
     /// 前提: 呼び出し元がGPUの全作業の完了を待っている。
     pub(crate) fn 破棄する(&mut self, device: &GPUデバイス) {
         self.破棄待ちを全て破棄する(device);
         for テクスチャ in self.表.values() {
-            テクスチャ.破棄する(device, &self.ディスクリプタ資源);
+            テクスチャ.破棄する(device, &mut self.ディスクリプタ資源);
         }
         self.書き込み元.破棄する(device);
         self.ディスクリプタ資源.破棄する(device);

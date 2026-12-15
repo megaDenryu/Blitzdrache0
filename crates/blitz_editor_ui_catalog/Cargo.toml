@@ -9,13 +9,15 @@ workspace = true
 # UI のカタログの実行ファイル(実行ファイルだけのクレート。クレート名は仮の名前であり裁定待ちの語)。エディターとは別の開発の道具であり、[lib] を持たないため、ほかのクレートはこのクレートに依存できない。
 # SengenEgui の部品の種類と状態を、エディターのデザイン(標準とミュシャ風)で描き、デザインを切り替えて1つずつ見せる。エディター本体(blitz_editor)・エンジン・ゲームのクレートを知らない。
 # blitz_render は、描画の失敗の型と、書き出しで読み戻した提示画像の型を名指すために使う。egui は、画面の描画の署名(`UIを描く画面` が受ける egui の本体)と、書き出しのときに egui が使った領域を読むことだけに使う。
+# blitz_editor_core は、値の欄の見本(`確定前の欄の変更::値の欄を組む` へ渡す欄の記述)を作るために、層3の欄の記述(`インスペクターの欄`・`欄の値`・`欄の色` など)の型を名指すために使う。blitz_editor_view は層3の型を再公開しないので、同じ型を2つのクレートの道から呼べる形にせず、カタログが層3へ直接依存する(カタログは開発の道具であり、道具から画面の層とその下の層へ向かう1方向に合う)。
 # blitz_file は、書き出しの出力フォルダーを起動の引数から絶対パスにし、書き出すファイルの名前を `パスの木!` で宣言するために使う。
 # blitz_art_nouveau_ornament は、マスの注記に出す計測(文字の収まりの余裕・文字と線の隙間・文字と塗りの明るさの比)の計算と下限の関数を呼ぶために使う。計測の関数は blitz_editor_view で再公開せず、製品のクレートの公開の面に載せないため、直接に依存する(計測に渡す部品の入力と矩形の型は、blitz_editor_view の `部品の入力の作り手` が返す)。egui は、描き手が受けた材料の見た目から文字の色を推すことにも使う。
-# 参照: `_doc/設計/UIのカタログの実装の設計.md` の2節と判断1、`_doc/設計/カタログの書き出しと測る条件と並びの実装の設計.md` の1節と判断4・判断5。
+# 参照: `_doc/設計/UIのカタログの実装の設計.md` の2節と判断1・判断15、`_doc/設計/カタログの書き出しと測る条件と並びの実装の設計.md` の1節と判断4・判断5。
 [dependencies]
 blitz_art_nouveau_ornament = { path = "../blitz_art_nouveau_ornament" }
 blitz_design = { path = "../blitz_design" }
 blitz_display = { path = "../blitz_display" }
+blitz_editor_core = { path = "../blitz_editor_core" }
 blitz_file = { path = "../blitz_file" }
 blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_render = { path = "../blitz_render" }
