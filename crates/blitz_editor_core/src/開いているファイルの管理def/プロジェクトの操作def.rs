@@ -3,6 +3,11 @@
 use crate::{プロジェクトフォルダーの中のファイルの位置, プロジェクトフォルダーの中のフォルダーの位置};
 use blitz_design::{MValueObject, M不変Data};
 
+#[path = "プロジェクトの操作def/プロジェクトの操作error.rs"]
+mod プロジェクトの操作error;
+pub use プロジェクトの操作error::プロジェクトの操作Error;
+type 操作Result<値> = Result<値, プロジェクトの操作Error>;
+
 #[path = "プロジェクトの操作def/一緒に動かすファイル.rs"]
 mod 一緒に動かすファイル;
 #[path = "プロジェクトの操作def/位置の検査.rs"]

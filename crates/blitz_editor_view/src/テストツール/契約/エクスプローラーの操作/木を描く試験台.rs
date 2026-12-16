@@ -7,7 +7,7 @@ use egui::{Event, Key, Modifiers, PointerButton, Pos2, RawInput, Rect, Shape};
 #[derive(Default)]
 pub(super) struct 試験台 {
     pub(super) 木: エクスプローラーのパネルの状態,
-    本体: egui::Context,
+    pub(super) 本体: egui::Context,
     時刻: f64,
     文字の入力中か: bool,
     表示: Vec<(String, Pos2)>,

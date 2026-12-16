@@ -20,6 +20,8 @@ mod blitz_game_dll_loader;
 #[cfg(feature = "試遊")]
 #[path = "誤りを画面の理由にするdef/blitz_running_world.rs"]
 mod blitz_running_world;
+#[path = "誤りを画面の理由にするdef/プロジェクトの操作.rs"]
+mod プロジェクトの操作;
 #[path = "誤りを画面の理由にするdef/標準.rs"]
 mod 標準;
 #[path = "誤りを画面の理由にするdef/編集できるファイルの確認の読み替え.rs"]

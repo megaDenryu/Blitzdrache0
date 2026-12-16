@@ -13,6 +13,7 @@ struct 運んでいる行(String);
 // 押した描画だけ名前の矩形を記録し、本当に押されたボタンがドラッグに変わったときに運び始める。
 #[derive(Clone, Default)]
 pub(super) struct 行の運搬 {
+    pub(super) 木の範囲: 部品の矩形の記録,
     押したボタン: Option<(Id, Rect)>,
     名前の矩形: BTreeMap<String, 部品の矩形の記録>,
     候補: Option<(Id, String)>,
@@ -35,7 +36,8 @@ impl 行の運搬 {
     pub(super) fn 入力を受ける(&mut self, 画面: &Context, 中身: &エクスプローラーの中身) {
         let (押した, 運ぶ, 放した) = 画面.input(|入力| (入力.pointer.primary_pressed(), 入力.pointer.is_decidedly_dragging(), !入力.pointer.primary_down()));
         if 押した {
-            self.押したボタン = 押したボタン(画面);
+            // 別のパネルで押したときに、プロジェクトの全項目の記録を作らない。
+            self.押したボタン = 押したボタン(画面).filter(|(_, 矩形)| self.木の範囲.矩形().is_some_and(|木| 木.eguiへ渡す値().contains(矩形.center())));
             self.候補 = None;
             if self.押したボタン.is_some() {
                 let フォルダー = 中身.フォルダーlist().iter().map(|位置| 位置.to斜線で区切った表記());
@@ -43,9 +45,7 @@ impl 行の運搬 {
                 self.名前の矩形 = フォルダー.chain(ファイル).map(|表記| (表記, 部品の矩形の記録::default())).collect();
             }
         } else if let Some((識別子, ボタン)) = self.押したボタン.take() {
-            self.候補 = std::mem::take(&mut self.名前の矩形)
-                .into_iter()
-                .find_map(|(表記, 記録)| 記録.矩形()?.eguiへ渡す値().contains(ボタン.center()).then_some((識別子, 表記)));
+            self.候補 = std::mem::take(&mut self.名前の矩形).into_iter().find_map(|(表記, 記録)| (記録.矩形()?.eguiへ渡す値() == ボタン).then_some((識別子, 表記)));
         }
         if 運ぶ
             && let Some((識別子, 表記)) = self.候補.take()

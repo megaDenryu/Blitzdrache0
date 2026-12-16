@@ -56,6 +56,8 @@ mod 世界の選択を外す;
 mod 並べ方へ揃えるときに借りるものdef;
 #[path = "エディターdef/保存先を聞く窓口def.rs"]
 mod 保存先を聞く窓口def;
+#[cfg(test)]
+pub(crate) use 保存先を聞く窓口def::選んだ場所に作る::try_選んだ場所に作る;
 #[path = "エディターdef/借りた再生の層def.rs"]
 mod 借りた再生の層def;
 #[path = "エディターdef/取り消しとやり直しを行う流れ.rs"]
