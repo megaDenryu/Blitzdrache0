@@ -6,7 +6,6 @@ use std::sync::Arc;
 
 use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_view::{エクスプローラーから運ばれるプレハブ, ファイルを映すパネルの新しい値と求める操作, 画面の文};
-use blitz_prefab_editing_core::木を持つ編集ファイル;
 
 use super::足す基準def::足す基準;
 use super::{木の一覧に映す種類, 木の一覧のパネル};
