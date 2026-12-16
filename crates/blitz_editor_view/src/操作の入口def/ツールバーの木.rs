@@ -65,7 +65,7 @@ fn 区分の隙間を挟む<変更: Clone + 'static>(区分つきのボタンlis
     let mut 直前の区分: Option<操作の区分> = None;
     for (区分, 木) in 区分つきのボタンlist {
         if 直前の区分.is_some_and(|前| 区分.is_some_and(|今| 前 != 今)) {
-            子list.push(余白(画面の装飾::区分の隙間).into());
+            子list.push(余白(画面の装飾::区分の隙間));
         }
         直前の区分 = 区分.or(直前の区分);
         子list.push(木);
