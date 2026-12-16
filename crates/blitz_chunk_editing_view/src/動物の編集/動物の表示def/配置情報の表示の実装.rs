@@ -18,6 +18,10 @@ impl 配置情報の表示 for 動物の表示 {
         &self.箱list
     }
 
+    fn 箱listmut(&mut self) -> &mut 配置情報の箱List<動物の識別子, 動物の箱> {
+        &mut self.箱list
+    }
+
     fn ファイルに合わせる(&mut self, ファイル: Option<&世界のファイル>, _編集中: Option<編集中のチャンク>, _選んでいる: Option<&動物の識別子>) {
         self.箱list = match ファイル {
             Some(ファイル) => 配置情報の箱List::from配置情報(動物の配置情報格納先::from世界のファイル(ファイル).配置情報list(), None),

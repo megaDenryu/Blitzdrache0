@@ -1,4 +1,4 @@
-//! 新しいプロジェクトの雛形: ブリッツランチャーが新しいプロジェクトを作るときに、素材のフォルダー・`.gitattributes`・`.gitignore` を書いてから、最後に目印を書く。
+//! 新しいプロジェクトの雛形: ブリッツランチャーが新しいプロジェクトを作るときに、素材のフォルダー・`.gitattributes`・`.gitignore`・建物と動物の見た目 を書いてから、最後に目印を書く。
 //! アセットを大きさにかかわらず Git LFS で管理する決まりを、利用者のプロジェクトで最初のアセットより前に効かせるためである。
 //! 参照: `_doc/設計/エクスプローラーの実ファイルの木の実装の設計.md`「判断3」「判断6」。
 
@@ -12,6 +12,9 @@ mod 新しいプロジェクトのwrite_error;
 mod 雛形のwrite_error;
 #[path = "プロジェクトの雛形def/雛形のパスの宣言.rs"]
 mod 雛形のパスの宣言;
+
+#[path = "プロジェクトの雛形def/見た目を写す.rs"]
+mod 見た目を写す;
 
 use crate::プロジェクトの目印def::プロジェクトの目印;
 use blitz_design::M不変Data;
@@ -39,7 +42,7 @@ impl 新しいプロジェクトの雛形 {
         }
     }
 
-    /// 素材のフォルダー・`.gitattributes`・`.gitignore` の順に、無いものだけを書き、最後に目印を新しく書く。途中で失敗したら、そこで止めて理由を返し、目印は書かない。
+    /// 素材のフォルダー・`.gitattributes`・`.gitignore`・建物と動物の見た目 の順に、無いものだけを書き、最後に目印を新しく書く。途中で失敗したら、そこで止めて理由を返し、目印は書かない。
     pub(crate) fn try_write雛形と目印(&self) -> Result<(), 新しいプロジェクトのwriteError> {
         self.try_無いものだけ書く()?;
         self.目印.try_write新しい目印()?;
@@ -48,14 +51,25 @@ impl 新しいプロジェクトの雛形 {
 
     fn try_無いものだけ書く(&self) -> Result<(), 雛形のwriteError> {
         self.パス.素材().このディレクトリ().try_ディレクトリを作る().map_err(雛形のwriteError::素材フォルダーを作れない)?;
-        Self::try_無ければ書く(self.パス.gitattributes(), &gitattributesの内容を作る::calc内容()).map_err(雛形のwriteError::Gitattributesを書けない)?;
-        Self::try_無ければ書く(self.パス.gitignore(), &gitignoreの内容を作る::calc内容()).map_err(雛形のwriteError::Gitignoreを書けない)
+        Self::try_無ければ書く(self.パス.gitattributes(), gitattributesの内容を作る::calc内容().as_bytes()).map_err(雛形のwriteError::Gitattributesを書けない)?;
+        Self::try_無ければ書く(self.パス.gitignore(), gitignoreの内容を作る::calc内容().as_bytes()).map_err(雛形のwriteError::Gitignoreを書けない)?;
+        見た目を写す::try_一式を写す(self.パス.このディレクトリ())
     }
 
-    fn try_無ければ書く(ファイル: &絶対ファイルパス, 内容: &str) -> std::io::Result<()> {
-        if ファイル.在るか() {
-            return Ok(());
+    // 事前の有無の確認と作成の間にファイルができても上書きしない。
+    fn try_無ければ書く(ファイル: &絶対ファイルパス, 内容: &[u8]) -> std::io::Result<()> {
+        use std::io::{ErrorKind, Write};
+        let mut 書き手 = match blitz_editor_core::ファイルの開き方::無いときだけ作る形.try_開く(ファイル) {
+            Ok(書き手) => 書き手,
+            Err(理由) if 理由.kind() == ErrorKind::AlreadyExists && ファイル.在るか() => return Ok(()),
+            Err(理由) => return Err(理由),
+        };
+        if let Err(理由) = 書き手.write_all(内容).and_then(|()| 書き手.sync_all()) {
+            // 今作った途中のファイルを再試行で既存のものと取り違えない。
+            drop(書き手);
+            ファイル.try_消す()?;
+            return Err(理由);
         }
-        ファイル.try_一時ファイル経由で書き込む(内容.as_bytes())
+        Ok(())
     }
 }

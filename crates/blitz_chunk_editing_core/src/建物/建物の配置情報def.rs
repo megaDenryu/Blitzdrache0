@@ -6,19 +6,37 @@
 use blitz_design::MEntity;
 
 use crate::配置情報::配置情報;
-use crate::{チャンクの格子点の範囲, 大きさなし, 建物の基礎の半径, 建物の識別子, 建物の配置, 建物定義の識別子, 画面に出す名前, 縦の軸まわりの回転, 配置情報のTransform};
+use crate::{
+    チャンクの格子点の範囲, 世界の高さの格子, 大きさなし, 建物の基礎の半径, 建物の識別子, 建物の配置, 建物定義の識別子, 画面に出す名前, 縦の軸まわりの回転, 配置情報のTransform
+};
 
 /// 建物の配置情報とは、世界のファイルから借りた建物の配置と、その建物があるチャンクの格子点の範囲の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 建物の配置情報<'ファイル> {
     範囲: チャンクの格子点の範囲,
     配置: &'ファイル 建物の配置,
+    transform: 配置情報のTransform<縦の軸まわりの回転, 大きさなし>,
 }
 
 impl<'ファイル> 建物の配置情報<'ファイル> {
     /// 建物のチャンクの格子点の範囲と、そのチャンクの建物の配置から作る。
     pub fn new(範囲: チャンクの格子点の範囲, 配置: &'ファイル 建物の配置) -> Self {
-        Self { 範囲, 配置 }
+        Self {
+            範囲, 配置, transform: 配置.transform(&範囲)
+        }
+    }
+
+    /// モデルと箱を置くための値。格子と範囲が対応しないときだけ編集用の高さのままにする。
+    #[must_use]
+    pub fn with地表の高さ(self, 格子: &世界の高さの格子) -> Self {
+        if let Some(根) = self.配置.位置().find描画の根(&self.範囲, 格子) {
+            Self {
+                transform: self.transform.with位置(根),
+                ..self
+            }
+        } else {
+            self
+        }
     }
 
     /// 建物があるチャンクの格子点の範囲。
@@ -59,7 +77,7 @@ impl 配置情報 for 建物の配置情報<'_> {
     }
 
     fn transform(&self) -> 配置情報のTransform<縦の軸まわりの回転, 大きさなし> {
-        self.配置.transform(&self.範囲)
+        self.transform
     }
 
     fn 画面に出す名前(&self) -> &画面に出す名前 {

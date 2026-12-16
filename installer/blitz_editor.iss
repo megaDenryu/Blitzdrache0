@@ -1,5 +1,5 @@
 ﻿; Blitzdrache0 のエディターの Windows のインストーラーの定義(Inno Setup 6)。
-; cargo xtask installer が ISCC.exe へ AppVersion・NumericVersion・SourceExe・NoticesFile・WebScreenDir・WebScreenDirName・OutputDir の7つを /D で渡して組み立てる。
+; cargo xtask installer が ISCC.exe へ AppVersion・NumericVersion・SourceExe・LookPack・NoticesFile・WebScreenDir・WebScreenDirName・OutputDir の8つを /D で渡して組み立てる。
 ; AppVersion は版の文字列(先行版の印を含みうる)であり、NumericVersion はそこから先行版の印を除いた数字だけのバージョンである。
 ; 実行ファイルの版の情報(VersionInfoVersion)は数字とピリオドだけを受けるため NumericVersion を渡し、利用者に見える版には AppVersion を使う。
 ; 実行ファイルの名前は SourceExe のファイル名から取る。クレート名を持つのは xtask の1か所だけにするためである。
@@ -23,6 +23,9 @@
 #endif
 #ifndef NoticesFile
   #error NoticesFile が渡されていない。cargo xtask installer から組み立てる
+#endif
+#ifndef LookPack
+  #error LookPack が渡されていない。cargo xtask installer から組み立てる
 #endif
 #ifndef WebScreenDir
   #error WebScreenDir が渡されていない。cargo xtask installer から組み立てる
@@ -78,6 +81,7 @@ Type: files; Name: "{autodesktop}\Blitzdrache0 エディター.lnk"
 
 [Files]
 Source: "{#SourceExe}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#LookPack}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#WebScreenDir}\*"; DestDir: "{app}\{#WebScreenDirName}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#NoticesFile}"; DestDir: "{app}"; DestName: "THIRD-PARTY-NOTICES.html"; Flags: ignoreversion
 

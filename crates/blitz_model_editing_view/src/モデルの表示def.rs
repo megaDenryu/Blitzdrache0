@@ -40,6 +40,8 @@ mod モデルの表示error;
 mod モデルの辺の線の集まりdef;
 #[path = "モデルの表示def/モデルの面の表示def.rs"]
 mod モデルの面の表示def;
+#[path = "モデルの表示def/一時の描画束の列def.rs"]
+mod 一時の描画束の列def;
 #[path = "モデルの表示def/世界の木の表示def.rs"]
 mod 世界の木の表示def;
 #[path = "モデルの表示def/原点の十字.rs"]

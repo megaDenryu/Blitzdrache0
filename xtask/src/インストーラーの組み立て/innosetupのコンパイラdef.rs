@@ -79,6 +79,7 @@ impl InnoSetupのコンパイラ {
         実行ファイル: &組んだエディターの実行ファイル,
         ライセンス表示: &作ったライセンス表示,
         画面: &ブラウザ側のビルド結果,
+        見た目: &絶対ファイルパス,
         出力先: &ビルドの出力先,
     ) -> Result<絶対ディレクトリパス, インストーラーの組み立てError> {
         let 保存先 = 出力先.インストーラーの保存先().clone();
@@ -87,6 +88,7 @@ impl InnoSetupのコンパイラ {
             .arg(format!("/DAppVersion={}", 版.文字列()))
             .arg(format!("/DNumericVersion={}", 版.数字だけのバージョン()))
             .arg(format!("/DSourceExe={}", 実行ファイル.パス()))
+            .arg(format!("/DLookPack={見た目}"))
             .arg(format!("/DNoticesFile={}", ライセンス表示.パス()))
             .arg(format!("/DWebScreenDir={}", 画面.ディレクトリ()))
             .arg(format!("/DWebScreenDirName={WEBの画面のフォルダーの名前}"))

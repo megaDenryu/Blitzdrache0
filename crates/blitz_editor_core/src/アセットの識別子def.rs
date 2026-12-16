@@ -39,26 +39,38 @@ impl アセットの識別子 {
     }
 
     /// 32桁の小文字の16進表記からアセットの識別子を作る。大文字・桁数の違い・16進数でない文字は断る。
-    pub fn try_from表記(表記: &str) -> Result<Self, アセットの識別子の生成Error> {
-        if 表記.chars().count() != 表記の桁数 {
+    pub const fn try_from表記(表記: &str) -> Result<Self, アセットの識別子の生成Error> {
+        // 表の定数とファイルの読み込みで同じ検査を使う。桁数の誤りを先に返すので UTF-8 の先頭バイトを数える。
+        let 列 = 表記.as_bytes();
+        let mut 桁数 = 0;
+        let mut 添字 = 0;
+        let mut 文字が不正 = false;
+        while 添字 < 列.len() {
+            let 文字 = 列[添字];
+            if 文字 & 0xc0 != 0x80 {
+                桁数 += 1;
+            }
+            if !matches!(文字, b'0'..=b'9' | b'a'..=b'f') {
+                文字が不正 = true;
+            }
+            添字 += 1;
+        }
+        if 桁数 != 表記の桁数 {
             return Err(アセットの識別子の生成Error::桁数が違う);
         }
-        表記
-            .chars()
-            .try_fold(0_u128, |値, 文字| calc小文字の16進数1桁の値(文字).map(|桁| (値 << 4) | u128::from(桁)).ok_or(アセットの識別子の生成Error::使えない文字を含む))
-            .map(Self)
+        if 文字が不正 {
+            return Err(アセットの識別子の生成Error::使えない文字を含む);
+        }
+        match u128::from_str_radix(表記, 16) {
+            Ok(値) => Ok(Self(値)),
+            Err(_) => Err(アセットの識別子の生成Error::使えない文字を含む),
+        }
     }
 
-    /// 32桁の小文字の16進表記。保存の形に書く形である。
+    /// 先頭を零で埋めた32桁の小文字の16進表記。
     pub fn to表記(&self) -> String {
         format!("{:032x}", self.0)
     }
 }
 
 // 0から9とaからfの文字が表す値。大文字と16進数でない文字は None を返す。
-fn calc小文字の16進数1桁の値(文字: char) -> Option<u32> {
-    if 文字.is_ascii_uppercase() {
-        return None;
-    }
-    文字.to_digit(16)
-}

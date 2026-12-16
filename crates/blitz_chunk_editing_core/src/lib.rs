@@ -13,6 +13,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[path = "配布する見た目の一式def.rs"]
+mod 配布する見た目の一式def;
+pub use 配布する見た目の一式def::{見た目の書き出し先, 配布する見た目のreadError, 配布する見た目の一式};
+
 #[path = "押し当ての番号def.rs"]
 mod 押し当ての番号def;
 
@@ -87,8 +91,8 @@ pub mod 地表材質;
 mod 建物;
 #[path = "散布.rs"]
 mod 散布;
-#[path = "見た目のプレハブの識別子の表記def.rs"]
-mod 見た目のプレハブの識別子の表記def;
+#[path = "見た目のプレハブの識別子.rs"]
+mod 見た目のプレハブの識別子;
 #[path = "見下ろし図.rs"]
 pub mod 見下ろし図;
 #[path = "造成.rs"]

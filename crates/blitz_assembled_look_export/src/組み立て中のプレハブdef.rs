@@ -8,14 +8,14 @@ use crate::見た目のプレハブの書き出しError;
 
 /// 組み立て中のプレハブとは、見た目のプレハブを組み上げる途中の、プレハブと名前の組のことである。名前は、確認に落ちたときの失敗の文に書く。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 組み立て中のプレハブ {
+pub(crate) struct 組み立て中のプレハブ {
     プレハブ: プレハブ,
     名前: String,
 }
 
 impl 組み立て中のプレハブ {
     /// 新しいプレハブから、箱だけの最初の形を消した、根の子が空のプレハブを作る。
-    pub fn try_from識別子と名前(識別子: アセットの識別子, 名前: &str) -> Result<Self, 見た目のプレハブの書き出しError> {
+    pub(crate) fn try_from識別子と名前(識別子: アセットの識別子, 名前: &str) -> Result<Self, 見た目のプレハブの書き出しError> {
         let 空にする = プレハブCommand::木(木Command::部分木を消す {
             ゲームオブジェクト: ゲームオブジェクトの識別子::from番号(1),
         });
@@ -27,7 +27,7 @@ impl 組み立て中のプレハブ {
     }
 
     /// コマンドを確認して適用する。確認に落ちたら、適用せずに理由を返す。
-    pub fn try_applyコマンド(self, コマンド: プレハブCommand) -> Result<Self, 見た目のプレハブの書き出しError> {
+    pub(crate) fn try_applyコマンド(self, コマンド: プレハブCommand) -> Result<Self, 見た目のプレハブの書き出しError> {
         let 書き換え = self.プレハブ.checkコマンド(&コマンド).map_err(|理由| 見た目のプレハブの書き出しError::プレハブを組む途中で確認に落ちた {
             名前: self.名前.clone(),
             理由: 理由.to_string(),
@@ -39,7 +39,7 @@ impl 組み立て中のプレハブ {
     }
 
     /// 親の子の列の位置へ、ゲームオブジェクトを1つ置く。置いたゲームオブジェクトの識別子も返す。
-    pub fn try_子を置く(
+    pub(crate) fn try_子を置く(
         self, 親: ゲームオブジェクトの識別子, 位置: 兄弟の中の添字, 中身: 新しいゲームオブジェクトの中身
     ) -> Result<(Self, ゲームオブジェクトの識別子), 見た目のプレハブの書き出しError> {
         let 識別子 = self.プレハブ.木().次に発行する識別子();
@@ -48,12 +48,12 @@ impl 組み立て中のプレハブ {
     }
 
     /// 組み上がったプレハブ。
-    pub fn intoプレハブ(self) -> プレハブ {
+    pub(crate) fn intoプレハブ(self) -> プレハブ {
         self.プレハブ
     }
 
     /// 今の途中のプレハブ。
-    pub fn プレハブ(&self) -> &プレハブ {
+    pub(crate) fn プレハブ(&self) -> &プレハブ {
         &self.プレハブ
     }
 }

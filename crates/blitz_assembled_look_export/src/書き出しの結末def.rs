@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 /// 書き出しの結末とは、組んだ見た目のプレハブ1つの、書き出しの結果のことである。どの場合も、書いた先か、既にあった先のプロジェクトフォルダーからの相対パスを持つ。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum 書き出しの結末 {
+pub(crate) enum 書き出しの結末 {
     /// 同じアセットの識別子のファイルが無く、新しいファイルへ書いた。
     新しく書いた {
         /// 書いた先の相対パス。
@@ -27,7 +27,7 @@ impl MValueObject for 書き出しの結末 {}
 
 impl 書き出しの結末 {
     /// 報告に書く結末の名前と相対パス。
-    pub fn to報告の文(&self) -> String {
+    pub(crate) fn to報告の文(&self) -> String {
         match self {
             Self::新しく書いた { 相対パス } => format!("新しく書いた({相対パス})"),
             Self::書き換えた { 相対パス } => format!("書き換えた({相対パス})"),
