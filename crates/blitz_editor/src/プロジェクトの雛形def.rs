@@ -8,6 +8,8 @@ mod gitattributesの内容を作る;
 mod gitignoreの内容を作る;
 #[path = "プロジェクトの雛形def/新しいプロジェクトのwrite_error.rs"]
 mod 新しいプロジェクトのwrite_error;
+#[path = "プロジェクトの雛形def/見た目の配布データのread_error.rs"]
+mod 見た目の配布データのread_error;
 #[path = "プロジェクトの雛形def/雛形のwrite_error.rs"]
 mod 雛形のwrite_error;
 #[path = "プロジェクトの雛形def/雛形のパスの宣言.rs"]
@@ -17,28 +19,35 @@ mod 雛形のパスの宣言;
 mod 見た目を写す;
 
 use crate::プロジェクトの目印def::プロジェクトの目印;
+use crate::実行ファイルのフォルダーのパスの宣言::実行ファイルのフォルダーのパス;
 use blitz_design::M不変Data;
-use blitz_editor_core::{絶対ディレクトリパス, 絶対ファイルパス};
+use blitz_editor_core::{ルートの生成Error, 絶対ディレクトリパス, 絶対ファイルパス};
 pub(crate) use 新しいプロジェクトのwrite_error::新しいプロジェクトのwriteError;
-use 雛形のwrite_error::雛形のwriteError;
+pub(crate) use 見た目の配布データのread_error::見た目の配布データのreadError;
+pub(crate) use 雛形のwrite_error::雛形のwriteError;
 use 雛形のパスの宣言::雛形のパス;
 
 /// 新しいプロジェクトの雛形とは、プロジェクトフォルダーの直下へ書く素材のフォルダーと `.gitattributes` と `.gitignore` と目印の組のことである。素材のフォルダーと2つのファイルは、無いものだけ書き、すでにあるものは中身を読まず、書き換えない。利用者のフォルダーにすでにある Git の設定を壊さないためである。
 /// 目印は「プロジェクトである」印なので、雛形を書き終えた後の最後に書く。途中で失敗しても目印が無いので、同じフォルダーでもう一度作ると、無いものだけが続きから揃う。
+/// 建物と動物の見た目は、実行ファイルの隣の配布データから写す。実行ファイルのフォルダーを求められなかった理由も値として持ち、写すときに初めて失敗にする。ランチャーを開くときに求めた1回の結果を使い回すためである。
 #[derive(Debug, Clone)]
 pub(crate) struct 新しいプロジェクトの雛形 {
     パス: 雛形のパス,
     目印: プロジェクトの目印,
+    実行ファイルのフォルダー: Result<実行ファイルのフォルダーのパス, ルートの生成Error>,
 }
 
 impl M不変Data for 新しいプロジェクトの雛形 {}
 
 impl 新しいプロジェクトの雛形 {
-    /// プロジェクトフォルダーの直下に書く雛形と目印を指す。ファイルの有無は確認しない。
-    pub(crate) fn fromプロジェクトフォルダー(フォルダー: &絶対ディレクトリパス) -> Self {
+    /// プロジェクトフォルダーの直下に書く雛形と目印を指し、見た目を写す元の実行ファイルのフォルダーを受け取る。ファイルの有無は確認しない。
+    pub(crate) fn fromプロジェクトフォルダーと実行ファイルのフォルダー(
+        フォルダー: &絶対ディレクトリパス, 実行ファイルのフォルダー: Result<実行ファイルのフォルダーのパス, ルートの生成Error>
+    ) -> Self {
         Self {
             パス: 雛形のパス::ルートから組み立てる(フォルダー.clone()),
             目印: プロジェクトの目印::fromプロジェクトフォルダー(フォルダー),
+            実行ファイルのフォルダー,
         }
     }
 
@@ -53,7 +62,7 @@ impl 新しいプロジェクトの雛形 {
         self.パス.素材().このディレクトリ().try_ディレクトリを作る().map_err(雛形のwriteError::素材フォルダーを作れない)?;
         Self::try_無ければ書く(self.パス.gitattributes(), gitattributesの内容を作る::calc内容().as_bytes()).map_err(雛形のwriteError::Gitattributesを書けない)?;
         Self::try_無ければ書く(self.パス.gitignore(), gitignoreの内容を作る::calc内容().as_bytes()).map_err(雛形のwriteError::Gitignoreを書けない)?;
-        見た目を写す::try_一式を写す(self.パス.このディレクトリ())
+        見た目を写す::try_一式を写す(self.パス.このディレクトリ(), &self.実行ファイルのフォルダー)
     }
 
     // 事前の有無の確認と作成の間にファイルができても上書きしない。

@@ -7,7 +7,7 @@ use winit::event_loop::EventLoopProxy;
 
 use super::web配信def::利用者ごとの待ち受け範囲の設定;
 use super::イベントループの受け手;
-use super::実行ファイルのフォルダーのパスの宣言::実行ファイルのフォルダーのパス;
+use crate::実行ファイルのフォルダーのパスの宣言::実行ファイルのフォルダーのパス;
 use super::閉じる要求の受け付けdef::閉じる要求の受け付け;
 use crate::エディターのイベントループへ送る出来事def::エディターのイベントループへ送る出来事;
 use crate::エディターの起動エラーdef::エディターの起動Error;

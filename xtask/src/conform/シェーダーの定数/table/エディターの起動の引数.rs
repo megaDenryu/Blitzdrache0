@@ -67,7 +67,7 @@ pub(super) const 定数一覧: [定数の組; 11] = [
         コピーの前置き: "const 自動保存の拡張子の語: &str = ",
     },
     定数の組 {
-        正本パス: "crates/blitz_editor/src/イベントループの受け手def/実行ファイルのフォルダーのパスの宣言.rs",
+        正本パス: "crates/blitz_editor/src/実行ファイルのフォルダーのパスの宣言.rs",
         正本の前置き: "const WEBの画面のフォルダーの名前: &str = ",
         コピーのパス: "xtask/src/webの画面のコピー.rs",
         コピーの前置き: "pub(crate) const WEBの画面のフォルダーの名前: &str = ",
