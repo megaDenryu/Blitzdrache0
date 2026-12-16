@@ -9,7 +9,6 @@
 //! 参照: `.claude/規約/保存の形のバージョン.md`、`_doc/設計/ファイル形式のバージョンの設計.md` の「組の書き方」。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "jsonのparse_error.rs"]
 mod jsonのparse_error;

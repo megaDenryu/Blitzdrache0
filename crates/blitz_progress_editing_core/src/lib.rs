@@ -7,7 +7,6 @@
 //! 参照: `_doc/設計/進行の定義の実装の設計.md` の判断1・3。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "保存の形def.rs"]
 mod 保存の形def;

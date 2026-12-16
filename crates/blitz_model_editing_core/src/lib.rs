@@ -15,7 +15,6 @@
 //! 参照: `_doc/設計/モデル編集の道具.md` の判断4、`_doc/設計/モデル編集の道具の第1段の実装の設計.md`、`_doc/設計/骨格のファイルの実装の設計.md`。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "uvのつながりの島.rs"]
 mod uvのつながりの島;

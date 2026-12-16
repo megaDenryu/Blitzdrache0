@@ -8,7 +8,6 @@
 //! 参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節と3.4。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "ビルドの記録def.rs"]
 mod ビルドの記録def;

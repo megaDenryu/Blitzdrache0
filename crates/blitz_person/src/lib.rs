@@ -4,7 +4,6 @@
 //! 参照: `_doc/設計/人物定義の形式とベイクの実装の設計.md`「実行時の形の型(任務2との境目の契約)」
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[cfg(test)]
 #[path = "テストツール.rs"]

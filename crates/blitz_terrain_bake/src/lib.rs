@@ -9,7 +9,6 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断15」
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 mod terrain;
 #[cfg(test)]

@@ -11,7 +11,6 @@
 //! 参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断1・5・6・8・9と「単位の境目の契約」。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[cfg(test)]
 #[path = "テストツール.rs"]

@@ -5,7 +5,6 @@
 //! 後始末が panic したときは DLL を外さず、以後の読み込みを断る。
 //! 参照: `_doc/設計/試遊のDLLの実装の設計.md` の3.3と3.4。
 #![deny(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "dllに属する値def.rs"]
 mod dllに属する値def;

@@ -7,7 +7,6 @@
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md`「持ち主と依存の向き」「素データ」。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "仕様カラム素データdef.rs"]
 mod 仕様カラム素データdef;

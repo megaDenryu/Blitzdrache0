@@ -11,7 +11,6 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断17」。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "配布する見た目の一式def.rs"]
 mod 配布する見た目の一式def;

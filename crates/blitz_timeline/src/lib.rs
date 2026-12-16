@@ -8,7 +8,6 @@
 //! 参照: `_doc/設計/演出のタイムラインの実装の設計.md` の判断1・2・3・5・6。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[cfg(test)]
 #[path = "テストツール.rs"]

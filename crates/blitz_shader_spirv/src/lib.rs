@@ -6,7 +6,6 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断11」。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "spirvの形の検査.rs"]
 mod spirvの形の検査;

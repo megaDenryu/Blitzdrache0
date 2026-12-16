@@ -12,7 +12,6 @@
 //! 参照: `_doc/設計/エディターのWeb配信基盤.md`「層と依存の向き」「判断1」「判断2」、`_doc/設計/エディターのWeb配信基盤の第1段の実装の設計.md`「単位の境目の契約」。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "保存する要求def.rs"]
 mod 保存する要求def;

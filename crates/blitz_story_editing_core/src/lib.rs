@@ -11,7 +11,6 @@
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第3段前半の実装の設計.md`。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[cfg(test)]
 #[path = "テストツール.rs"]

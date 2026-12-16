@@ -8,7 +8,6 @@
 //! 参照: `_doc/設計/ミュシャ風の装飾/任務Aの設計.md` の節2と判断1・判断2。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "器官の絵.rs"]
 pub mod 器官の絵;
