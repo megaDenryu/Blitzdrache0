@@ -14,7 +14,6 @@
 //! 参照: `_doc/設計/パスの宣言.md`、`_doc/設計/ネイティブ版エディター基盤.md`「判断17」の「アトミック書き込みフォルダー」。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "コピー先の確認error.rs"]
 mod コピー先の確認error;

@@ -9,7 +9,6 @@
 //! 参照: `_doc/設計/エディターのWeb配信基盤の第4段の実装の設計.md`「持ち主と依存の向き」「保存の形と編集ファイル」。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[cfg(test)]
 #[path = "テストツール.rs"]

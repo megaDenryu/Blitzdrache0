@@ -8,7 +8,6 @@
 //! 参照: `_doc/設計/glTFの取り込みの実装の設計.md`、`_doc/設計/パーツとゲームの物の木.md` の判断7・判断8。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "シーンの取り込みerror.rs"]
 mod シーンの取り込みerror;

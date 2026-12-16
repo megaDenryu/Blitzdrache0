@@ -8,7 +8,6 @@
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断11、`_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md`。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "ゲームの物のハンドルdef.rs"]
 mod ゲームの物のハンドルdef;

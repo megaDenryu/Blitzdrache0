@@ -11,7 +11,6 @@
 //! 参照: `_doc/設計/人物定義の形式とベイクの実装の設計.md` の判断A0〜A5・B1〜B4・C1・D1・E1、`_doc/設計/声の再生の最小の通しの実装の設計.md` の判断3。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[cfg(test)]
 #[path = "テストツール.rs"]

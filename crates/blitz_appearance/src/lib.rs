@@ -41,7 +41,6 @@
 //! エディターのファイル・egui・winit を知らないことを、依存の白リストが課す。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「層と依存の向き」「判断13」
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[cfg(test)]
 #[path = "テストツール.rs"]

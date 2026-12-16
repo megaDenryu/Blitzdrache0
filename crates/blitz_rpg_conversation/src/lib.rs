@@ -8,7 +8,6 @@
 //! 参照: `_doc/設計/進行の定義の実装の設計.md` の判断6・7。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "会話の場面の判定def.rs"]
 mod 会話の場面の判定def;

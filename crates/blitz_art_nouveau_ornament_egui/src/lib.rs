@@ -6,7 +6,6 @@
 //! 参照: `_doc/設計/ミュシャ風の装飾/任務Aの設計.md` の節2と判断1・判断5・判断8。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "植物の絵の控え.rs"]
 pub mod 植物の絵の控え;

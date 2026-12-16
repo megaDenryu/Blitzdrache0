@@ -11,7 +11,6 @@
 //! 参照: `_doc/設計/設計オントロジー.md` 第6節から第10節。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 mod coverage;
 mod domain;

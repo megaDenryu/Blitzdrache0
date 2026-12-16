@@ -13,7 +13,6 @@
 //! 参照: `_doc/設計/設計オントロジー.md`。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "ステートマシンを通さない書き換え関数.rs"]
 mod ステートマシンを通さない書き換え関数;

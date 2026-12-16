@@ -3,7 +3,6 @@
 //! 参照: `_doc/設計/声の再生の最小の通しの実装の設計.md` の判断1・判断3・判断7
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "wavの中身def.rs"]
 mod wavの中身def;

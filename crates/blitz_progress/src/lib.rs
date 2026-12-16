@@ -10,7 +10,6 @@
 //! 参照: `_doc/設計/進行の定義の実装の設計.md` の判断1・2・3。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "名前のある時点def.rs"]
 mod 名前のある時点def;

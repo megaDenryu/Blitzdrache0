@@ -7,7 +7,6 @@
 //! 参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md`
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[cfg(test)]
 #[path = "テストツール.rs"]

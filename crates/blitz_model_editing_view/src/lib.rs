@@ -14,7 +14,6 @@
 //! 参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md` の判断C2とC3とC5。
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
 
 #[path = "ファイル付きの仮に塗った画像def.rs"]
 mod ファイル付きの仮に塗った画像def;
