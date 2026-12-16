@@ -9,7 +9,7 @@
 
 段階1(2e2c09e0): `renderer/シェーダー定数の書き込み.rs`・`シェーダー定数の書き込み/ビュー定数の書き込み.rs`・新しい試験 `シェーダー定数の書き込み/ビュー定数の書き込み/ビュー定数の書き込みtests.rs`(mod は自分で足した)・`一フレームの描画/prepare.rs`・`描くウインドウdef/描く視点の照合def.rs`(期待を外すだけ)・`視点ごとの描画資源def/簡単な描き方の視点ごとの描画資源def.rs` と `簡単な描き方の中間画像def.rs`(期待を外すだけ)
 
-段階2と3(5482f082): `renderer/draw_dispatch.rs`(mod 3つ)・`draw_dispatch/` の `ウインドウの記録の材料.rs`・`フレームに1回の材料.rs`・`置いた視点の材料.rs`・`視点の材料.rs`・`視点の材料の集め方def.rs`・`視点の記録の材料.rs`、新しいファイル `draw_dispatch/描き方に依らない視点の資源.rs`・`draw_dispatch/簡単な描き方の視点の記録の材料.rs`・`draw_dispatch/重ね描きの1フレームの入力の作り方.rs` とその試験 `重ね描きの1フレームの入力の作り方/重ね描きのビュー射影tests.rs`・`renderer/任意入力の材料.rs`・`error/視点ごとの描画資源error.rs`・大佐の許可を受けた範囲の外の2つ(`描画束置き場def/シーン描画資源def/描画発行受け皿/readout.rs`・`vulkan/簡単な描き方の資源/仕上げのセットdef.rs`)・期待を外すだけの3つ(`vulkan/簡単な描き方の資源.rs`・`vulkan/frame/record/簡単な陰影の共有セット束縛def.rs`・`vulkan/frame/record/ウインドウと視点の記録の材料def.rs`)・`_doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/renderer.md`(語の登録と消した誤りの名前の削除)
+段階2と3(5482f082): `renderer/draw_dispatch.rs`(mod 3つ)・`draw_dispatch/` の `ウインドウの記録の材料.rs`・`フレームに1回の材料.rs`・`置いた視点の材料.rs`・`視点の材料.rs`・`視点の材料の集め方def.rs`・`視点の記録の材料.rs`、新しいファイル `draw_dispatch/描き方に依らない視点の資源.rs`・`draw_dispatch/簡単な描き方の視点の記録の材料.rs`・`draw_dispatch/重ね描きの1フレームの入力の作り方.rs` とその試験 `重ね描きの1フレームの入力の作り方/重ね描きのビュー射影tests.rs`・`renderer/任意入力の材料.rs`・`error/視点ごとの描画資源error.rs`・大佐の許可を受けた範囲の外の2つ(`描画束置き場def/シーン描画資源def/描画発行受け皿/readout.rs`・`vulkan/簡単な描き方の資源/仕上げのセットdef.rs`)・期待を外すだけの3つ(`vulkan/簡単な描き方の資源.rs`・`vulkan/frame/record/簡単な陰影の共有セット束縛def.rs`・`vulkan/frame/record/ウインドウと視点の記録の材料def.rs`)・`_doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/renderer.csv`(語の登録と消した誤りの名前の削除)
 
 ## 2. 完了の条件
 

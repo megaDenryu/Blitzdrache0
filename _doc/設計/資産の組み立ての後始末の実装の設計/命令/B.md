@@ -21,7 +21,7 @@ Blitzdrache0 は Rust のゲームエンジンとエディターのリポジト�
 - `~/.claude-personal/規約/文章と語.md`(コメントと語の登録の文)
 - `~/.claude-personal/skills/rust/SKILL.md` の9節
 - `~/.claude-personal/skills/translation-choice/SKILL.md`(新しい語を足すとき)
-- 語彙: `_doc/計画/ユビキタス言語/README.md` の読み方に従い、`資産ストリーミング/データ/確定した語.md` と `資産ストリーミング/裁定待ちの語/blitz_asset_compiler/実行時形式へのコンパイル.md`
+- 語彙: `_doc/計画/ユビキタス言語/README.md` の読み方に従い、`資産ストリーミング/データ/確定した語.md` と `資産ストリーミング/裁定待ちの語/blitz_asset_compiler/実行時形式へのコンパイル.csv`
 - 現物: `crates/blitz_asset_compiler/src/実行時形式へのコンパイル.rs` と、その下の `compilation.rs`・`compilation/construction.rs`・`compilation/wiring.rs`・`catalog.rs`・`チャンク世界の取り込み.rs`・`生成台帳を見て焼く.rs`・`世界に1つ置くアセット.rs`・`コンパイル対象.rs`。設計正本 `_doc/設計/大規模世界の生成と遠景.md` の「判断j」(依存の配線)
 
 ## 3. 触ってよい範囲と触らない範囲

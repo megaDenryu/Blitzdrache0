@@ -27,7 +27,7 @@ crates/blitz_collision/src/接触点集合/clip_reference_feature.rs:66 | fn fro
 
 ## 裁定待ちの語
 
-- 該当なし。_doc/計画/ユビキタス言語/物理/裁定待ちの語/blitz_collision/shape.md の2語(from二つの端と媒介変数・calc変位を動けた割合まで掃いた箱)は、この区画の識別子に現れない。新しいドメイン概念の検出は、この検査の対象外として省いた。
+- 該当なし。_doc/計画/ユビキタス言語/物理/裁定待ちの語/blitz_collision/shape.csv の2語(from二つの端と媒介変数・calc変位を動けた割合まで掃いた箱)は、この区画の識別子に現れない。新しいドメイン概念の検出は、この検査の対象外として省いた。
 
 ## 検査範囲
 

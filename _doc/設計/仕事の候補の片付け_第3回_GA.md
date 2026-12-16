@@ -43,7 +43,7 @@
 
 ### 2.2 ウインドウなしの証し(単位A2 が作り、A3 が使う)
 
-- 新しい値の型を1つ作る。意味: ウインドウなしの環境では送信のたびに完了を待つので、送信の外で GPU がこの環境の資源を読んでいないこと。作るのは `ウインドウなし実行GPU環境` のメソッドだけで、値の型の作り方は `vulkan::headless` の外から呼べない。値は環境を借りる寿命を持ち、Clone と Copy を付けない。名前は兵士が付け、`_doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/vulkan.md` へ案として登録する。型は何にも依存しない葉のファイル(例: `vulkan/headless/<名前>def.rs`)に置き、sync と allocator はそのファイルだけを読む(headless は allocator の型を返すので、headless の本体を読むとモジュールが循環するため)。説明に「`try_送信して完了を待つ` が Err を返した後は GPU がまだ動いていることがある」を1行書く
+- 新しい値の型を1つ作る。意味: ウインドウなしの環境では送信のたびに完了を待つので、送信の外で GPU がこの環境の資源を読んでいないこと。作るのは `ウインドウなし実行GPU環境` のメソッドだけで、値の型の作り方は `vulkan::headless` の外から呼べない。値は環境を借りる寿命を持ち、Clone と Copy を付けない。名前は兵士が付け、`_doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/vulkan.csv` へ案として登録する。型は何にも依存しない葉のファイル(例: `vulkan/headless/<名前>def.rs`)に置き、sync と allocator はそのファイルだけを読む(headless は allocator の型を返すので、headless の本体を読むとモジュールが循環するため)。説明に「`try_送信して完了を待つ` が Err を返した後は GPU がまだ動いていることがある」を1行書く
 - `描画完了を待ち終えたスロット` に、この値とスロットの添字から作る関連関数を足す。可視性は `pub(in crate::vulkan)` にする。レンダラー(`crate::renderer`)からは呼べない
 - `大気のベイク済み画像の資源::try_使い捨てのフレーム同期で媒体を書き込む` を消し、ウインドウなしの検査の2か所(`vulkan/大気のベイク済み画像の資源/probe.rs`・`vulkan/遠方環境の資源/probe/record.rs`)は、環境から得た証しで `try_媒体を書き込む` を呼ぶ。`フレーム同期` を作るのは、`GPU資源の確保係::try_フレーム記録のコマンド一式を確保する`(`allocator/フレームのコマンドバッファ.rs`)の中へ移し、`フレーム同期::try_new` の可視性を `pub(in crate::vulkan)` へ狭める。これで renderer から使い捨ての同期を作って証しを得る道が消える。vulkan の中から作る道は残り、型では閉じていない(どのフレーム同期のフェンスを待っても同じ型の証しになる)。この残りは任務の要約で新しい候補として返す
 
@@ -108,7 +108,7 @@
 
 **背景**: Blitzdrache0(Rust の自作ゲームエンジンとエディター)の、仕事の候補の一覧の行を片付ける作戦の第3回、任務GA である。目的は、blitz_render の GPU の装置と書き込み口の残りを直すこと(候補246・223・224・212・213)であり、その先の最終目標は、後へ回した細かな直しが溜まらず、エンジンの作りが規約どおりに保たれること、特に GPU が読んでいるメモリへ CPU が書く事故を型で起こせなくすることである。
 
-**読むもの**: 兵士の定義(`~/.claude/agents/兵士.md`)が作業の開始時に読むとするもの全部(非推奨語の一覧と、新しい語を足すときの `~/.claude/skills/translation-choice/SKILL.md` を含む)・`.claude/リポジトリ固有の事情/兵士.md` が挙げる規約・`.claude/規約/テストの方針.md`・`~/.claude/skills/rust/SKILL.md`・この設計書(`C:/devs/Blitzdrache0/_doc/設計/仕事の候補の片付け_第3回_GA.md`)の全文・語彙は `_doc/計画/ユビキタス言語/README.md` の読み方に従い、描画の区切られたドメインの触る題目の `確定した語.md` と、`_doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/vulkan.md`(兵士A)・`renderer.md`(兵士B)。
+**読むもの**: 兵士の定義(`~/.claude/agents/兵士.md`)が作業の開始時に読むとするもの全部(非推奨語の一覧と、新しい語を足すときの `~/.claude/skills/translation-choice/SKILL.md` を含む)・`.claude/リポジトリ固有の事情/兵士.md` が挙げる規約・`.claude/規約/テストの方針.md`・`~/.claude/skills/rust/SKILL.md`・この設計書(`C:/devs/Blitzdrache0/_doc/設計/仕事の候補の片付け_第3回_GA.md`)の全文・語彙は `_doc/計画/ユビキタス言語/README.md` の読み方に従い、描画の区切られたドメインの触る題目の `確定した語.md` と、`_doc/計画/ユビキタス言語/描画/裁定待ちの語/blitz_render/vulkan.csv`(兵士A)・`renderer.md`(兵士B)。
 
 **並んで動く者**: 同じ作業ツリー `C:/devs/Blitzdrache0`・ブランチ `chore/candidates-round3` で、任務E2・F2(`crates/blitz_editor`)・D(`crates/blitz_display`)・F1(`crates/blitz_editor_web_core`・`crates/blitz_editor_core`)と、この任務のもう1体の兵士が書いている。触ってよいのは `crates/blitz_render` の、自分の単位の範囲と、この設計書が挙げる文書と語彙だけである。worktree を使わない。ブランチを切り替えない。ほかの任務の範囲のファイルを書く要があれば、書かずに報告する。
 
