@@ -19,8 +19,9 @@ impl 機能台帳の項 {
 }
 
 /// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeとtimeの5件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogとegui-winitとtimeの9件である。
-pub(super) const 機能台帳: [機能台帳の項; 38] = [
+pub(super) const 機能台帳: [機能台帳の項; 39] = [
     機能台帳の項::new("arrayvec", true, &[]),
+    機能台帳の項::new("trash", false, &["coinit_apartmentthreaded"]),
     機能台帳の項::new("ash", true, &[]),
     機能台帳の項::new("ash-window", true, &[]),
     機能台帳の項::new("winit", true, &[]),

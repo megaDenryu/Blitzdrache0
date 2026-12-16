@@ -15,3 +15,5 @@ thiserror = { workspace = true }
 log = { workspace = true }
 # 容れ物の形式の保存単位の照合値(CRC-32)を計算する専用。参照: README「利用ライブラリ」crc32fast の採用審査
 crc32fast = { workspace = true }
+# エクスプローラーで消したものを OS のごみ箱へ送る専用。参照: README「利用ライブラリ」trash の採用審査
+trash = { workspace = true }

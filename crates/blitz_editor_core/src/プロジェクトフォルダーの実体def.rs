@@ -51,7 +51,7 @@ impl プロジェクトフォルダーの実体 {
 }
 
 // パス自身から根へ向かってたどり、在る一番近いもの(パス自身を含む)を正規化し、その後ろへ無い成分をつなぐ。項目は在るのに正規化できないもの(行き先の無いジャンクションなど)は、外を指しうるため失敗を返す。
-fn try_在る部分を正規化する(パス: &Path) -> std::io::Result<PathBuf> {
+pub(crate) fn try_在る部分を正規化する(パス: &Path) -> std::io::Result<PathBuf> {
     let mut 無い成分list = Vec::new();
     let mut 確認するパス = パス;
     loop {
