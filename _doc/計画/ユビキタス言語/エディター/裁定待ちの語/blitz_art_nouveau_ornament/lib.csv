@@ -1,2 +1,0 @@
-語,区切られたドメイン,暫定の定義,使っている場所,既存語で表せないと考えた理由,旧名,Gemini のチェック,Gemini の改名案
-blitz_art_nouveau_ornament(クレート名),エディター,blitz_art_nouveau_ornament とは、Google ドライブの最終モックのミュシャ風の植物と二重線の輪郭を移した、egui を知らない装飾の核のクレートの名前のことである。植物の核・器官の絵・飾りの形を、Canvas の描き方を写した描く操作の列へ書く。エディターだけが使い、ゲームの実行ファイルは依存しない,`crates/blitz_art_nouveau_ornament/`,既存のクレートはどれも装飾の絵を持たない。アール・ヌーヴォー(art nouveau)の装飾(ornament)を英語1語ずつで表した。egui の図形へ変える側と分けるため、egui を名に含めない,,x,

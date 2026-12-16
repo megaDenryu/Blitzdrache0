@@ -1,2 +1,0 @@
-語,区切られたドメイン,暫定の定義,使っている場所,既存語で表せないと考えた理由,旧名,Gemini のチェック,Gemini の改名案
-ベイクした声の数,エディター,ベイクした声の数とは、1回のベイクで、波形を読んでベイクした声の件数と、前回のベイクから持ち越した声の件数の組のことである。2つの件数は、既定の値から名前付きのメソッド(`with読んでベイクした件数`・`with持ち越した件数`)で置き換えて作り、取り違えを型で止める。,`crates/blitz_chunk_editing_export/src/ベイクした声の数def.rs`・`crates/blitz_chunk_editing_export/src/書き出した世界def.rs`・`crates/blitz_chunk_editing_export/examples/プロジェクトのベイク/main.rs`,変わっていない声をベイクし直していないことを、ログの行で読み取れるようにする値が要る。,,x,

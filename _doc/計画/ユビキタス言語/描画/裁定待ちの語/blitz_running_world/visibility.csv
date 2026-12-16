@@ -1,2 +1,0 @@
-語,区切られたドメイン,暫定の定義,使っている場所,既存語で表せないと考えた理由,旧名,Gemini のチェック,Gemini の改名案
-追加の視点の受け皿を戻す,描画,追加の視点の受け皿を戻すとは、追加の視点へ貸した可視選択受け皿を、追加の視点の受け皿の予備listへ戻す操作のことである,`crates/blitz_running_world/src/visibility.rs`・`crates/blitz_running_world/src/draw_bundle_ledger.rs`・`crates/blitz_running_world/src/draw_bundle_ledger/描画束ごとの台帳の組def.rs`,ゲームの視点の`受け皿を戻す`と戻し先が違うため、分けて名指した,,o,
