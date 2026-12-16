@@ -33,8 +33,7 @@ impl<欄の識別子> 軸3つの欄の行<欄の識別子> {
     #[must_use]
     pub fn with軸の説明(self, 軸の説明list: [String; 3]) -> Self {
         Self {
-            軸の説明list: Some(軸の説明list),
-            ..self
+            軸の説明list: Some(軸の説明list), ..self
         }
     }
 

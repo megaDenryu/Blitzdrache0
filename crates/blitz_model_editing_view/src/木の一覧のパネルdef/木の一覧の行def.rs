@@ -21,7 +21,7 @@ pub(super) struct 木の一覧の行 {
     pub(super) 子を持てるか: bool,
     pub(super) 開閉: 行の開閉,
     pub(super) 選ばれているか: bool,
-    pub(super) 名前を変えているか: bool, // 名前を打って直せる欄にする行か。選ばれている行のうち、名前を変えている行だけが真
+    pub(super) 名前を変えているか: bool,                          // 名前を打って直せる欄にする行か。選ばれている行のうち、名前を変えている行だけが真
     pub(super) 括弧の持ち主list: Vec<ゲームオブジェクトの識別子>, // 内側から外側の順
     pub(super) バッジの説明: Option<String>,
     pub(super) 共有の数: Option<共有の数>,

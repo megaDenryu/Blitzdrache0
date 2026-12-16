@@ -23,7 +23,7 @@ struct 形の編集の相手の添え物 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 編集対象の見出し {
     名前: String,
-    大きさの文: Option<String>,            // 大きさを言わない道具では無い
+    大きさの文: Option<String>,                             // 大きさを言わない道具では無い
     形の編集の相手の添え物: Option<形の編集の相手の添え物>, // 名前の前に添える記号と、ポインタを乗せたときに出す全文。形の編集の相手でない道具では無い
 }
 

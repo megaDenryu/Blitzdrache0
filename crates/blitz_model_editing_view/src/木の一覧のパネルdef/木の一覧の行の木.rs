@@ -14,13 +14,13 @@ use blitz_prefab_editing_core::種類の区切りの鍵;
 use sengen_egui::{アイコン, ドラッグ元, ノード, 付け足せる, 余白, 区切り線, 文字の折り返し方Kind, 文字表示, 横並び, 論理画素};
 
 use super::インスタンスのメニューの操作def::インスタンスのメニューの操作;
+use super::名前の欄の木::{名前の部品を組む, 名前を変えるメニューの項目を組む};
 use super::型の範囲の括弧def::型の範囲の括弧;
 use super::木のドロップ先def::木のドロップ先;
 use super::木の一覧に並べる行def::区切りの行;
 use super::木の一覧に映す種類;
 use super::木の一覧のパネルの変更def::木の一覧のパネルの変更;
 use super::木の一覧の行def::木の一覧の行;
-use super::名前の欄の木::{名前の部品を組む, 名前を変えるメニューの項目を組む};
 use super::木の一覧の行の鍵def::木の一覧の行の鍵;
 use super::木の並べ替えの操作def::木の並べ替えの操作;
 use super::行の開閉def::行の開閉;

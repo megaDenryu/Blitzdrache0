@@ -10,8 +10,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::画面の文;
 use blitz_model_editing_core::{元の形の項目, 層の中のシェイプキー, 層の識別子};
 
-use crate::元の形の欄def::to項目の見出し;
 use crate::モデル編集の欄の操作の扱いdef::モデル編集の欄の操作の扱い;
+use crate::元の形の欄def::to項目の見出し;
 use crate::箱の操作の種類def::箱の操作の種類;
 use crate::鏡像の欄def::鏡像の項目;
 use crate::面取りの欄def::{面取りの分割数の見出し, 面取りの項目};

@@ -7,8 +7,8 @@ use blitz_editor_view::編集対象の見出し;
 use blitz_model_editing_view::シーンビューの見せ方;
 use blitz_prefab_editing_core::プレハブ;
 
-use super::super::ファイルのタブの持ち主def::開いているファイルの種類を判定する;
 use super::super::パネルの層::パネルの集まり;
+use super::super::ファイルのタブの持ち主def::開いているファイルの種類を判定する;
 
 /// 形の編集のモードのときの、編集している相手の見出し。物のモードのとき、モデル編集のパネルがプレハブを映していないとき、ゲームオブジェクトを選んでいないときは無い。
 pub(in super::super) fn find形の編集の相手(見せ方: シーンビューの見せ方, パネル: &パネルの集まり, 管理: &開いているファイルの管理) -> Option<編集対象の見出し> {
