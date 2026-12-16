@@ -1,5 +1,7 @@
 //! 元の形の項目と今の値: 元の形の層の欄に並べる項目1つと、その今の値の組。
 
+use std::borrow::Cow;
+
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::座標軸;
 
@@ -27,7 +29,7 @@ impl 元の形の項目と今の値 {
     }
 
     /// 項目の名前。
-    pub fn 名前(&self) -> &'static str {
+    pub fn 名前(&self) -> Cow<'static, str> {
         self.項目.名前()
     }
 
