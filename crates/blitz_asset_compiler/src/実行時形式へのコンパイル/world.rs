@@ -52,6 +52,7 @@ pub(super) mod 部品で組む散布の宣言def;
 #[path = "world/対象世界def.rs"]
 mod 対象世界def;
 
+pub use キツネの宣言::try_キツネの寸法の一様倍率;
 pub use 対象世界def::対象世界;
 
 #[path = "world/アセット定義def.rs"]

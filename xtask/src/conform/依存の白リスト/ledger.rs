@@ -115,7 +115,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     ],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 70] = [
+pub(super) const 白リスト: [(&str, &[&str]); 71] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -154,7 +154,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
     ("blitz_ecs", &["thiserror"]),                                                           // 個体群の基盤。具体ゲームも物理も描画も知らない
     ("blitz_game", &["blitz_design", "blitz_math"]),                                         // ゲームロジック層。設計解釈マーカーのためにblitz_designを許す
     ("blitz_esca", &["blitz_design", "blitz_math", "thiserror", "graphite"]),                // ゲーム『Esca』のロジック層。地点と経路の型付きのグラフのためにgraphiteを許す
-    ("blitz_editor_core", &["blitz_file", "blitz_design", "blitz_math", "crc32fast", "log", "thiserror"]), // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない。座標軸と幾何の型のため(任務B のギズモの共有)。crc32fast は容れ物の形式の保存単位の照合値(CRC-32)のため(参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)。log は末尾へ足せなかった理由を警告としてログへ書くため(`log` のマクロだけを呼び、ログをファイルへ書く crate(blitz_log)は知らない)
+    ("blitz_editor_core", &["blitz_file", "blitz_design", "blitz_math", "crc32fast", "log", "thiserror", "trash"]), // エディター基盤のコア(層3)。画面もゲームドメインも描画も知らない。trash はエクスプローラーで消したものを OS のごみ箱へ送るため(参照: `_doc/設計/エクスプローラーのファイル操作の実装の設計.md` の判断4)。座標軸と幾何の型のため(任務B のギズモの共有)。crc32fast は容れ物の形式の保存単位の照合値(CRC-32)のため(参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4)。log は末尾へ足せなかった理由を警告としてログへ書くため(`log` のマクロだけを呼び、ログをファイルへ書く crate(blitz_log)は知らない)
     ("blitz_form_version_json", &["blitz_design", "blitz_editor_core", "log", "serde", "serde_json"]), // 保存の形のバージョンの組を JSON で読み書きする規則(層3の上。層5の核と層6が使う)。log は JSON を読めなかったときの英語の詳しい内容を警告としてログへ書くため
     ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面フォルダーを配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
@@ -177,6 +177,21 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "thiserror",
         ],
     ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へベイクする。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)。blitz_audio は声をベイクする世界の指定へ渡すため。プレハブのコアと骨格のファイルのコアは、呼び手が読んだプレハブを受け取り書き出しの参照先の表を作るため、blitz_prefab_editing_export はプレハブごとに実行用のプレハブを組むため(参照: `_doc/設計/実行中のプレハブの出し入れと描画の実装の設計.md` の決め1)
+    (
+        "blitz_assembled_look_export",
+        &[
+            "blitz_assembly",
+            "blitz_asset_compiler",
+            "blitz_chunk_editing_core",
+            "blitz_design",
+            "blitz_editor_core",
+            "blitz_file",
+            "blitz_gltf_import",
+            "blitz_math",
+            "blitz_prefab_editing_core",
+            "thiserror",
+        ],
+    ), // 組んだ見た目の書き出し(開発用。配るエディターに入れず、blitz_editor から辿れない)。置ける建物と動物の見た目のプレハブを、ゲームと同じ組み立て規則(blitz_asset_compiler と blitz_assembly)で部品の glb から組み、blitz_gltf_import の取り込みでプレハブにして、プロジェクトフォルダーへ書く。blitz_chunk_editing_core は置ける建物と動物の表(定義とアセットの識別子)を読むため、blitz_editor_core はプロジェクトフォルダーと保存先を使うため。画面も描画もエディターの層も知らない(参照: `_doc/設計/置いた建物と動物を部品のモデルで描く実装の設計.md` の判断2・判断6と衝突カード1)
     (
         "blitz_prefab_editing_export",
         &[

@@ -15,7 +15,10 @@ impl M不変Data for 自動保存の名前 {}
 impl MValueObject for 自動保存の名前 {}
 
 impl 自動保存の名前 {
-    pub(super) fn calc場所(self, 元の保存先: &保存先) -> 保存先 {
+    /// 元のファイル1つに付きうる自動保存の名前の全部。元のファイルを動かすとき、横の自動保存を一緒に動かすために回す。
+    pub(crate) const 全部: [Self; 2] = [Self::復旧の候補, Self::保存済み用];
+
+    pub(crate) fn calc場所(self, 元の保存先: &保存先) -> 保存先 {
         let 元のファイル = 元の保存先.ファイル();
         let 拡張子 = 自動保存のファイル::拡張子.パスの基盤の拡張子();
         let ファイル = match self {

@@ -62,6 +62,28 @@ impl 相対ディレクトリパス {
         Ok(ディレクトリ)
     }
 
+    /// 親のディレクトリ。根なら無い。
+    pub fn 親(&self) -> Option<Self> {
+        let (_, 親の名前list) = self.0.split_last()?;
+        Some(Self(親の名前list.to_vec()))
+    }
+
+    /// 最後のディレクトリの名前。根なら無い。
+    pub fn 最後の名前(&self) -> Option<&ディレクトリ名> {
+        self.0.last()
+    }
+
+    /// このディレクトリが祖先のディレクトリと同じか、その下にあるか。
+    pub fn 下にあるか(&self, 祖先: &Self) -> bool {
+        self.0.starts_with(&祖先.0)
+    }
+
+    /// 頭の元の頭を新しい頭へ置き換えたディレクトリ。元の頭の下に無ければ無い。フォルダーを動かしたとき、中のファイルの動いた先を求める。
+    pub fn find頭を置き換えたもの(&self, 元の頭: &Self, 新しい頭: &Self) -> Option<Self> {
+        let 残り = self.0.strip_prefix(元の頭.0.as_slice())?;
+        Some(Self(新しい頭.0.iter().chain(残り).cloned().collect()))
+    }
+
     pub(crate) fn ディレクトリ名list(&self) -> &[ディレクトリ名] {
         &self.0
     }
