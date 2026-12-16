@@ -3,7 +3,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 空でないキーListとは、キーを1つ以上並べた列のことである。不変条件は、キーを1つ以上持つことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 空でないキーList<キー> {
     キーlist: Vec<キー>,
@@ -35,10 +34,8 @@ impl<キー> 空でないキーList<キー> {
     }
 }
 
-/// 空でないキーListの生成Errorとは、渡した列が空でないキーListとして使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 空でないキーListの生成Error {
-    /// 渡した列にキーが1つも無い。
     #[error("キーの列が空である")]
     空である,
 }

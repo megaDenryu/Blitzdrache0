@@ -25,12 +25,10 @@ macro_rules! 配置情報の一覧の行を作る [
                 &self.対象
             }
 
-            /// 見出しにまとめる種類の表示名。
             pub fn 種類の表示名(&self) -> $crate::配置情報の種類の表示名 {
                 self.種類の表示名
             }
 
-            /// 行に出す、画面に出す名前。
             pub fn 画面に出す名前(&self) -> &$crate::画面に出す名前 {
                 &self.名前
             }
@@ -44,7 +42,6 @@ macro_rules! 配置情報の一覧の行を作る [
         impl blitz_design::MValueObject for 配置情報の一覧の行List {}
 
         impl 配置情報の一覧の行List {
-            /// 世界のファイルの全部の配置情報から行listを作る。
             pub fn from世界のファイル(ファイル: &$crate::世界のファイル) -> Self {
                 use $crate::配置情報::配置情報 as _;
                 use $crate::配置情報格納先の共通手順 as _;
@@ -60,7 +57,6 @@ macro_rules! 配置情報の一覧の行を作る [
                 Self(行list)
             }
 
-            /// 行list。
             pub fn 行list(&self) -> &[配置情報の一覧の行] {
                 &self.0
             }

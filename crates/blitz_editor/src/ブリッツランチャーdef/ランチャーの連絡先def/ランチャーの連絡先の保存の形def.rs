@@ -8,11 +8,9 @@ use super::ランチャーの連絡先のread_error::ランチャーの連絡先
 use crate::連絡先のファイルdef::プロセスの番号の欄;
 use blitz_form_version_json::JSONの書き方;
 
-/// ランチャーの連絡先が読み書きする保存の形のバージョン。
 pub(super) const 読み書きするバージョン: 読み書きする保存の形のバージョン =
     読み書きする保存の形のバージョン::fromリリースバージョンと開発バージョン(リリースバージョンの番号::from番号(0), 開発バージョンの番号::from番号(2));
 
-/// ランチャーの連絡先の保存の形とは、プロセスの番号と前に出す頼みのポートを持つ、ランチャーの連絡先のJSONの形のことである。
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct ランチャーの連絡先の保存の形 {
     #[serde(flatten)]

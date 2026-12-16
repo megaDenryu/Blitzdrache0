@@ -47,7 +47,6 @@ impl 円盤の対 {
 const 報告の指定: &str = "--report-atmosphere-passes";
 /// 太陽円盤の放射輝度だけを0へ差し替える指定。カメラも時刻も動かさない。
 const 円盤を消す指定: &str = "--sun-disk-off";
-/// ポスト処理を外す指定。
 const ポストを外す指定: &str = "--no-post";
 
 pub(in crate::時刻別の空) fn try_撮る(実行環境: &描画検収の実行環境) -> Result<円盤の対, 検収Error> {

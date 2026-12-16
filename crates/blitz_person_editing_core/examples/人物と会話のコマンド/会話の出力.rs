@@ -27,7 +27,6 @@ pub(super) fn 会話の行list(見出し: &str, 対象: &会話, 人物: &人物
     行list
 }
 
-/// この関数は、名前で書いた場面の条件を JSON にする。
 pub(super) fn 条件をjsonにする(条件: &場面の条件) -> Value {
     let 時間帯の名前list: Vec<&str> = 条件.時間帯list().iter().map(|名前| 名前.文字列()).collect();
     json!({
@@ -36,7 +35,6 @@ pub(super) fn 条件をjsonにする(条件: &場面の条件) -> Value {
     })
 }
 
-/// この関数は、名前で書いた場面の条件を、人が読む1行の文にする。
 pub(super) fn 条件を文にする(条件: &場面の条件) -> String {
     let 章 = match (条件.章().始まりの章(), 条件.章().終わりの章()) {
         (None, None) => "どの章でも".to_string(),

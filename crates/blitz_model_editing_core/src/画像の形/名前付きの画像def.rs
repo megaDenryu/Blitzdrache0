@@ -15,17 +15,14 @@ pub struct 名前付きの画像 {
 impl M共有される不変Data for 名前付きの画像 {}
 
 impl 名前付きの画像 {
-    /// 名前と画像から作る。
     pub fn from名前と画像(名前: 画像の名前, 画像: 画像) -> Self {
         Self { 名前, 画像 }
     }
 
-    /// 画像の名前。
     pub fn 名前(&self) -> &画像の名前 {
         &self.名前
     }
 
-    /// 画像。
     pub fn 画像(&self) -> &画像 {
         &self.画像
     }

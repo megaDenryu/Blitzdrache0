@@ -3,7 +3,6 @@
 
 use crate::vulkan::graph::画像ハンドル;
 
-/// ウインドウの提示画像と、そのウインドウに置いた1つの視点の深度。
 #[derive(Clone, Copy)]
 pub(super) struct 提示画像と視点の深度 {
     pub(super) 提示画像: 画像ハンドル,

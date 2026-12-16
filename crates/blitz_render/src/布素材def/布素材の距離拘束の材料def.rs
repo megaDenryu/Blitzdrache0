@@ -4,7 +4,6 @@ use blitz_design::M不変Data;
 
 use super::coloring::布の彩色の区間;
 
-/// 距離拘束の引数バイト列と、その色の区間listの組。
 #[derive(Debug, Clone)]
 pub struct 布素材の距離拘束の材料 {
     引数バイト列: Vec<u8>, // 彩色で並べ替えた順の距離拘束(点a・点bの添字・静止長・コンプライアンス)

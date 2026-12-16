@@ -9,19 +9,15 @@ use blitz_render::シーンを描く矩形;
 use super::super::super::super::シーンビュー4つの観測結果def::標本の点の数;
 use super::{UIとの重なり, 標本の画素, 矩形の標本};
 
-/// 標本の成分ごとの差として許す上限。
 const 成分の差の上限: u8 = 3;
-/// 食い違いの説明に書く、違う画素の例の数の上限。
 const 例に書く画素の数: usize = 4;
 
-/// 違う画素とは、覚えた標本の画素と、同じ順番の比べた標本の画素の色の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct 違う画素 {
     覚えた: 標本の画素,
     比べた色: [u8; 3],
 }
 
-/// 標本の食い違いとは、覚えた標本と比べた標本の、違う画素の数と比べた画素の数とUIの下で除いた画素の数と成分の差の最大と違う画素の例と、2つの矩形の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(in super::super) struct 標本の食い違い {
     違う画素の数: usize,

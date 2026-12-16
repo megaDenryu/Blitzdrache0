@@ -10,7 +10,6 @@ use crate::vulkan::材質資源表::資源表世代の束縛;
 use crate::vulkan::遠方環境の照明資源::間接照明の描画入力;
 use crate::大気のベイク済み画像の入力::大気のベイク済み画像の生成指示;
 
-/// 全視点が読む、そのフレームの共有の値。
 pub(in crate::renderer) struct フレームで共有する値 {
     pub(in crate::renderer) フレーム添字: フレームスロット添字,
     pub(in crate::renderer) 資源表世代の束縛: 資源表世代の束縛,

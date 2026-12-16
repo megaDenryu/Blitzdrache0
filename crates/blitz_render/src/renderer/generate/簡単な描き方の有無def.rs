@@ -6,7 +6,6 @@
 use crate::error::生成要求不一致Error;
 use crate::フレーム構成def::{フレームの処理位置, フレーム構成};
 
-/// 簡単な描き方を使うかどうか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 簡単な描き方の有無 {
     /// 簡単な描き方のパイプラインを作らない。簡単な描き方の視点ごとの描画資源を作る口は型付きの失敗を返す。

@@ -25,12 +25,10 @@ impl PartialEq for 届いた目録の状態 {
 }
 
 impl 届いた目録の状態 {
-    /// 層6が1回の読み込みで作った目録の状態から作る。
     pub fn from目録の状態(状態: 目録の状態) -> Self {
         Self { 状態: Arc::new(状態) }
     }
 
-    /// 届いた目録の状態の中身。
     pub fn 状態(&self) -> &目録の状態 {
         &self.状態
     }

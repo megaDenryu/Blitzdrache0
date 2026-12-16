@@ -19,7 +19,6 @@ pub struct 麦の葉 {
 impl M不変Data for 麦の葉 {}
 
 impl 麦の葉 {
-    /// 長さと幅、および垂れ具合から麦の葉の絵を作る。
     pub const fn from寸法と垂れ具合(寸法: 器官の寸法, 垂れ具合: 垂れ具合) -> Self {
         Self { 寸法, 垂れ具合 }
     }

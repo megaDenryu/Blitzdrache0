@@ -10,7 +10,6 @@ use crate::error::アセットのコンパイルError;
 use crate::placement::大きさの範囲;
 use crate::実行時形式へのコンパイル::{全植生定義, 植生の実体, 植生定義ID, 識別子から植生定義を参照する};
 
-/// 植生定義1件を焼くのに要る2つ。
 pub(super) struct 焼く原型 {
     pub(super) 原型の安定識別子: アセットID,
     pub(super) 大きさの範囲: 大きさの範囲,

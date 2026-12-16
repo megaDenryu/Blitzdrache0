@@ -18,7 +18,6 @@ impl M不変Data for 描画を終えた材料 {}
 impl MValueObject for 描画を終えた材料 {}
 
 impl 描画を終えた材料 {
-    /// この描画の時刻と、再描画の予定が持つ自動露出の収束を待つ時間から作る。
     pub(crate) fn fromこの描画の時刻と収束を待つ時間(この描画の時刻: Instant, 収束を待つ時間: 自動露出の収束を待つ時間) -> Self {
         Self {
             この描画の時刻,
@@ -26,12 +25,10 @@ impl 描画を終えた材料 {
         }
     }
 
-    /// この描画の時刻。
     pub fn この描画の時刻(&self) -> Instant {
         self.この描画の時刻
     }
 
-    /// 自動露出の収束を待つ時間。
     pub fn 自動露出の収束を待つ時間(&self) -> Duration {
         self.収束を待つ時間
     }

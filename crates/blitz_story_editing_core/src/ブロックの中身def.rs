@@ -3,22 +3,16 @@
 use crate::{文, 登場人物識別子};
 use blitz_design::{MValueObject, M不変Data};
 
-/// ブロックの中身とは、本文の1ブロックが何であるかと、その文のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ブロックの中身 {
-    /// 地の文。話者を持たない。
     地の文 {
-        /// 地の文の文。
         文: 文,
     },
-    /// 台詞。話者は物語帳の登場人物の識別子で指し、決めていないこともある。
     台詞 {
         /// 台詞の話者。`None` は話者を決めていないことを表す。
         話者: Option<登場人物識別子>,
-        /// 台詞の文。
         文: 文,
     },
-    /// 場面の区切り。文を持たない。
     場面区切り,
 }
 
@@ -26,7 +20,6 @@ impl M不変Data for ブロックの中身 {}
 impl MValueObject for ブロックの中身 {}
 
 impl ブロックの中身 {
-    /// 地の文と台詞が持つ文。場面区切りは文を持たない。
     pub fn 文(&self) -> Option<&文> {
         match self {
             Self::地の文 { 文 } | Self::台詞 { 文, .. } => Some(文),

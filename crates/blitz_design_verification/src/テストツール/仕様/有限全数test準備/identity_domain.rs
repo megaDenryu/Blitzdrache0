@@ -18,7 +18,6 @@ const 歩数の名前の空間: &str = "歩数を動かす領域のtest準備";
 // 上限でも下限でも同じ文で失敗する。同じ文面の別の失敗が同じノードへ1つにまとめられないことを見るために、意図して同じ文にしてある。
 const 動けない説明: &str = "これ以上は動けない";
 
-/// この領域の状態。いま何歩目に居るかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct 歩数(u8);
 
@@ -29,7 +28,6 @@ pub enum 歩数Command {
     戻る,
 }
 
-/// この領域の出来事。歩数が1つ動いたことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 歩数Event {
     歩数が1つ動いた,
@@ -44,7 +42,6 @@ pub enum 状態の名指し方 {
     偶奇だけで名指す,
 }
 
-/// 状態の識別用情報への変換の仕方。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 状態の識別用情報への変換の仕方 {
     /// 歩数をそのまま識別用情報にする。異なる歩数が同じ識別用情報へ写ることは無い。
@@ -69,7 +66,6 @@ impl M不変Data for 歩数Event {}
 impl MModelEvent for 歩数Event {}
 
 impl 歩数を動かす領域 {
-    /// 上限の歩数と名指し方と識別用情報への変換の仕方から領域を組む。
     pub fn new(上限の歩数: u8, 名指し方: 状態の名指し方, 写し方: 状態の識別用情報への変換の仕方) -> Self {
         Self { 上限の歩数, 名指し方, 写し方 }
     }

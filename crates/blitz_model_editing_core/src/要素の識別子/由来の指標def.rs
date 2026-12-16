@@ -34,12 +34,10 @@ impl 由来の指標 {
         }
     }
 
-    /// 由来のハッシュの値。
     pub(super) fn ハッシュ値(&self) -> u64 {
         self.ハッシュ値
     }
 
-    /// 由来の深さ。
     pub(super) fn 深さ(&self) -> u32 {
         self.深さ
     }

@@ -7,7 +7,6 @@
 
 use blitz_running_world::描画機会の番号;
 
-/// フレームを1つ進めた後の実行の続き方。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::app) enum 描画機会の続き {
     続ける,                 // 次の描画機会を待つ

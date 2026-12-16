@@ -69,7 +69,6 @@ impl<'開いているファイルの管理> 映しているUVの層<'開いて�
         self.メッシュ.面の角list().to面の角の番号set(識別子set)
     }
 
-    /// 面の角の番号の集合を、面の角の識別子の集合へ変換する。
     pub(crate) fn to面の角の識別子set(&self, 番号set: &BTreeSet<面の角の番号>) -> BTreeSet<面の角の識別子> {
         self.メッシュ.面の角list().to面の角の識別子set(番号set)
     }

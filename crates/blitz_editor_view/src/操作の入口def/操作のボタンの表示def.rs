@@ -42,13 +42,11 @@ impl 操作のボタンの表示 {
         宣言.文言().道具を受けないボタンの表示名().map(|名前| Self::from操作と名前(宣言.操作(), 名前).with記号(宣言.記号()).with区分(Some(宣言.区分())))
     }
 
-    /// 選び方を置き換えた値。
     #[must_use]
     pub fn with選び方(self, 選び方: 操作のボタンの選び方) -> Self {
         Self { 選び方, ..self }
     }
 
-    /// 押せるかを置き換えた値。
     #[must_use]
     pub fn with押せるか(self, 押せるか: bool) -> Self {
         Self { 押せるか, ..self }
@@ -74,7 +72,6 @@ impl 操作のボタンの表示 {
         Self { 記号, ..self }
     }
 
-    /// 操作の区分を置き換えた値。
     #[must_use]
     pub fn with区分(self, 区分: Option<操作の区分>) -> Self {
         Self { 区分, ..self }
@@ -85,7 +82,6 @@ impl 操作のボタンの表示 {
         self.操作
     }
 
-    /// ボタンに書く名前。
     pub fn 名前(&self) -> &str {
         &self.名前
     }
@@ -105,12 +101,10 @@ impl 操作のボタンの表示 {
         self.区分
     }
 
-    /// 選び方。
     pub(crate) fn 選び方(&self) -> 操作のボタンの選び方 {
         self.選び方
     }
 
-    /// 押せるか。
     pub(crate) fn 押せるか(&self) -> bool {
         self.押せるか
     }

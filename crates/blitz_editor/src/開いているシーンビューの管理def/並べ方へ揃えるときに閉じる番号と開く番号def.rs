@@ -27,12 +27,10 @@ impl 並べ方へ揃えるときに閉じる番号と開く番号 {
         Self { 閉じる番号, 開く順の番号 }
     }
 
-    /// 開く前に閉じる番号。
     pub(super) fn 閉じる番号(&self) -> &[シーンビューの番号] {
         &self.閉じる番号
     }
 
-    /// 開く番号を、開く順に並べたもの。
     pub(super) fn iter開く番号(&self) -> impl Iterator<Item = シーンビューの番号> + '_ {
         self.開く順の番号.iter().copied()
     }

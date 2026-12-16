@@ -10,7 +10,6 @@ use blitz_math::ニュートン秒;
 
 use crate::剛体の状態と作用::運動状態;
 
-/// 接触1点の速度段階の結果。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 接触の速度段階の結果 {
     /// 動摩擦と反発を順に適用した。呼び出し側は2つの運動状態を台帳へ書き戻す。

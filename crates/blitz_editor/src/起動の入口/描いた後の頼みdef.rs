@@ -4,7 +4,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 
-/// 描いた後の頼みとは、開発用の起動が描いた後に本体へ頼む書き換え1つのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 描いた後の頼み {
     /// レンダラーにフレームのGPU時間の記録を始めさせる。記録を始めた後に送るフレームから標本になる。
@@ -15,7 +14,6 @@ impl M不変Data for 描いた後の頼み {}
 impl MValueObject for 描いた後の頼み {}
 
 impl 描いた後の頼み {
-    /// この頼みを、アプリのウインドウが持つレンダラーへ当てる。
     pub(crate) fn applyアプリのウインドウへ(self, 表示: &mut アプリのウインドウ) {
         match self {
             Self::フレームのgpu時間の記録を始める => 表示.レンダラーmut().計測mut().フレームのgpu時間の記録を始める(),

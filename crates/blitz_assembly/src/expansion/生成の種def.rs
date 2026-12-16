@@ -30,7 +30,6 @@ impl 生成の種 {
     }
 }
 
-/// 展開が独立した値を必要とする場面の区別。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 展開の用途 {
     節の枝の選択,             // 枝を生やすかと、どの生え口から出すかを候補から選ぶ

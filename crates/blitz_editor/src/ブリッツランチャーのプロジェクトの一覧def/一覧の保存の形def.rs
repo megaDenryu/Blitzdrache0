@@ -6,10 +6,8 @@ use blitz_editor_core::{リリースバージョンの番号, 絶対ディレク
 use blitz_form_version_json::JSONの書き方;
 use std::path::Path;
 
-/// 一覧が読み書きする保存の形のバージョン。
 const 読み書きするバージョン: 読み書きする保存の形のバージョン = 読み書きする保存の形のバージョン::fromリリースバージョンと開発バージョン(リリースバージョンの番号::from番号(0), 開発バージョンの番号::from番号(1));
 
-/// 一覧の保存の形とは、登録行をJSONへ写す形のことである。
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct 一覧の保存の形 {
     #[serde(rename = "プロジェクト")]

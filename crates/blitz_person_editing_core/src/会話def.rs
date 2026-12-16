@@ -14,7 +14,6 @@ impl M不変Data for 会話 {}
 impl MValueObject for 会話 {}
 
 impl 会話 {
-    /// 会話の行の List から作る。
     pub fn new(行list: Vec<会話の行>) -> Self {
         Self { 行list }
     }

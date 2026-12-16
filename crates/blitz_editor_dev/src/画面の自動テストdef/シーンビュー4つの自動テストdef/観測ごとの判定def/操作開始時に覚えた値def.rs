@@ -20,12 +20,10 @@ impl M不変Data for 操作開始時に覚えた値 {}
 impl MValueObject for 操作開始時に覚えた値 {}
 
 impl 操作開始時に覚えた値 {
-    /// 手順を始めた時点の諦めたフレームの数を置き換えた値。
     pub(in super::super) fn with諦めたフレーム数(self, 数: パス別GPU時間の計測を諦めたフレーム数) -> Self {
         Self { 諦めたフレーム数: Some(数), ..self }
     }
 
-    /// 見本を当てる前に操作中だったシーンビュー(無ければ `None`)を置き換えた値。
     pub(in super::super) fn with見本を当てる前の操作中シーンビュー(self, 操作中: Option<シーンビューの番号>) -> Self {
         Self {
             見本を当てる前の操作中シーンビュー: 操作中,

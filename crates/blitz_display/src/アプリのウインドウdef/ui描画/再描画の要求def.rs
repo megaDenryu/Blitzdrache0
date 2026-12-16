@@ -4,14 +4,10 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::有限の待ち時間def::{有限の待ち時間, 有限の待ち時間Error};
 
-/// UIが求める次の描画の時期。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 再描画の要求 {
-    /// 次の描画を求めない。
     要求なし,
-    /// 直ちに次の描画を求める。
     直ちに,
-    /// 有限の待ち時間の後に次の描画を求める。
     待つ(有限の待ち時間),
 }
 

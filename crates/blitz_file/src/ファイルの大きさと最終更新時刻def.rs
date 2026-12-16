@@ -4,7 +4,6 @@
 
 use std::time::SystemTime;
 
-/// ファイルのバイト数と最後に書き換えた時刻。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ファイルの大きさと最終更新時刻 {
     バイト数: u64,
@@ -25,12 +24,10 @@ impl ファイルの大きさと最終更新時刻 {
         Self::try_fromファイルシステムの属性(&ファイル.metadata()?)
     }
 
-    /// ファイルのバイト数。
     pub fn バイト数(&self) -> u64 {
         self.バイト数
     }
 
-    /// ファイルを最後に書き換えた時刻。
     pub fn 最終更新時刻(&self) -> SystemTime {
         self.最終更新時刻
     }

@@ -28,7 +28,6 @@ impl 補間した1組 {
         }
     }
 
-    /// 出口の、添字の位置のチャンネルへ書く値。
     pub(super) fn calc出口のチャンネルの値(&self, 添字: usize, 出口のチャンネルの数: usize) -> f64 {
         match *self {
             Self::モノラル(値) => 値,

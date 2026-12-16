@@ -15,12 +15,10 @@ impl M不変Data for ゲームの物のtraitの名前 {}
 impl MValueObject for ゲームの物のtraitの名前 {}
 
 impl ゲームの物のtraitの名前 {
-    /// 空でない文字列から作る。
     pub fn try_from文字列(文字列: String) -> Result<Self, 空でない文字列の生成Error> {
         空でない文字列::try_from文字列(文字列).map(Self)
     }
 
-    /// 中身の文字列。
     pub fn as文字列(&self) -> &str {
         self.0.as文字列()
     }

@@ -15,7 +15,6 @@ use super::坂の幾何::坂の場面の条件;
 // 受入条件が定める保持の上限。`坂tests` が固定する値と同じである。
 const 保持を要求する変位の上限: f32 = 1.0e-3;
 
-/// 坂の箱の保持と滑走の分類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 坂の箱の保持と滑走 {
     保持,

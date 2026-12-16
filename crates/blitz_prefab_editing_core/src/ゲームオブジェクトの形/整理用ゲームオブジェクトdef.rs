@@ -15,12 +15,10 @@ impl M不変Data for 整理用ゲームオブジェクト {}
 impl MValueObject for 整理用ゲームオブジェクト {}
 
 impl 整理用ゲームオブジェクト {
-    /// 名前から作る。
     pub fn from名前(名前: ゲームオブジェクトの名前) -> Self {
         Self { 名前 }
     }
 
-    /// 名前。
     pub fn 名前(&self) -> &ゲームオブジェクトの名前 {
         &self.名前
     }

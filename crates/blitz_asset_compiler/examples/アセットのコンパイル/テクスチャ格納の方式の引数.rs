@@ -15,7 +15,6 @@ const ベースカラーのブロック圧縮の文字列: &str = "block_compres
 
 const 有効な文字列: [&str; 2] = [全てRGBA8の文字列, ベースカラーのブロック圧縮の文字列];
 
-/// 引数一覧から格納の方式の指定を取り除き、指定があればその格納の方式と残りの引数を返す。
 pub(super) fn try_引数一覧からテクスチャ格納の方式の指定を分離する(引数一覧: &[String]) -> Result<(Option<テクスチャ格納の方式>, Vec<String>), String> {
     let Some(選択肢の位置) = 引数一覧.iter().position(|引数| 引数 == 選択肢の文字列) else {
         return Ok((None, 引数一覧.to_vec()));

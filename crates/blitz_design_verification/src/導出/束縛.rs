@@ -6,7 +6,6 @@ use super::プリミティブな宣言def::型の表記;
 use super::規則の本体の原子::概念の変数;
 use crate::{宣言の出どころ, 設計概念の識別用情報};
 
-/// 規則の本体を当てる途中の割り当て。
 #[derive(Debug, Clone, Default)]
 pub(super) struct 束縛 {
     主語: Option<設計概念の識別用情報>,
@@ -71,7 +70,6 @@ impl 束縛 {
         Some(次)
     }
 
-    /// 当てた型の表記と、その表記が書かれていた場所。
     pub(super) fn 表記(&self) -> Option<&(型の表記, 宣言の出どころ)> {
         self.表記.as_ref()
     }

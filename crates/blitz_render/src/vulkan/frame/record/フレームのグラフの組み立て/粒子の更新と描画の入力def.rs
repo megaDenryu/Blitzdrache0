@@ -4,7 +4,6 @@
 
 use crate::vulkan::frame::粒子描画入力;
 
-/// 1つの視点の粒子の処理位置で、更新を積む粒子の入力と、描く粒子の入力。
 #[derive(Clone, Copy)]
 pub(super) struct 粒子の更新と描画の入力<'a> {
     pub(super) 更新する粒子の入力: Option<&'a 粒子描画入力>, // この視点が粒子の更新を積む番のときだけ持つ

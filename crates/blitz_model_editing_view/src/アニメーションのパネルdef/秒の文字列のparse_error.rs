@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 秒の文字列のparseErrorとは、打った秒の文字列(10進の数)を、時間差へ読めない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub(super) enum 秒の文字列のparseError {
     /// 10進の数として読めない。

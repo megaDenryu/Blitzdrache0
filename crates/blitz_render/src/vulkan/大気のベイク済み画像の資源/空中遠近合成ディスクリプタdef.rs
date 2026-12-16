@@ -42,7 +42,6 @@ pub(crate) struct 空中遠近合成の束縛先 {
 }
 
 impl 空中遠近合成ディスクリプタ {
-    /// パイプラインレイアウトの宣言へ渡す境界。
     pub(crate) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.layout.レイアウトのハンドル()
     }
@@ -58,7 +57,6 @@ impl 空中遠近合成のセット {
         self.set一覧[フレーム添字.配列添字()].セットのハンドル()
     }
 
-    /// そのスロットのセットへ、このフレームの深度画像を結び直す。
     pub(crate) fn 深度を結び直す(&self, device: &ash::Device, 描画完了を待ち終えたスロット: &描画完了を待ち終えたスロット, 深度ビュー: vk::ImageView) {
         binding::深度を書き込む(device, &self.set一覧[描画完了を待ち終えたスロット.添字().配列添字()], self.深度サンプラー, 深度ビュー);
     }

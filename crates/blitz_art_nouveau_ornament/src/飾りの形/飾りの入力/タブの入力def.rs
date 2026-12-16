@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::幾何::矩形;
 
-/// タブの入力とは、枠の上に並ぶ1つのタブの矩形と、ポインタが乗っているかのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct タブの入力 {
     矩形: 矩形,
@@ -20,12 +19,10 @@ impl タブの入力 {
         Self { 矩形, ポインタが乗っているか }
     }
 
-    /// タブの矩形。
     pub const fn 矩形(&self) -> 矩形 {
         self.矩形
     }
 
-    /// ポインタが乗っているか。
     pub const fn ポインタが乗っているか(&self) -> bool {
         self.ポインタが乗っているか
     }

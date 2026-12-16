@@ -17,7 +17,6 @@ impl M不変Data for 揺れの入切 {}
 impl MValueObject for 揺れの入切 {}
 
 impl 揺れの入切 {
-    /// 入と切を切り替えた状態。
     pub(super) const fn 切り替える(self) -> Self {
         match self {
             Self::入 => Self::切,
@@ -25,7 +24,6 @@ impl 揺れの入切 {
         }
     }
 
-    /// 揺らすか。
     pub(super) const fn 揺らすか(self) -> bool {
         matches!(self, Self::入)
     }

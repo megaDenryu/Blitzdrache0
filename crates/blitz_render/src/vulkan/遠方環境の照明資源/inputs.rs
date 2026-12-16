@@ -28,7 +28,6 @@ pub(crate) struct 描画入力の材料 {
     pub(crate) 遠方環境用スカイビューの生成入力: 大気のベイク済み画像の生成入力,
 }
 
-/// グラフへ登録する画像1枚ぶんの値。
 pub(crate) struct 登録する画像 {
     pub(crate) 画像: vk::Image,
     pub(crate) ビュー: vk::ImageView,
@@ -81,7 +80,6 @@ pub(crate) struct 間接照明の描画入力 {
 }
 
 impl 間接照明の焼く組 {
-    /// 遠方環境と派生表現を焼き直すか。
     pub(crate) fn 焼くものがあるか(&self) -> bool {
         match self {
             Self::何も焼かない => false,

@@ -10,7 +10,6 @@ use super::usage::画像用途;
 use super::usage::画像用途の写像::{書き込みを含むか, 状態へ写像する};
 use super::パスリソース使用::パスリソース使用;
 
-/// 1つの画像ハンドルに対する配置切り替え(前状態→今状態)。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 画像バリア記述 {
     pub(crate) ハンドル: 画像ハンドル,

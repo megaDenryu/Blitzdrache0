@@ -29,7 +29,6 @@ impl 声のミキサー {
         self.声 = Some(鳴らしている声::new(波形));
     }
 
-    /// 鳴らしている声を止める。
     pub fn 声を止める(&mut self) {
         self.声 = None;
     }

@@ -4,7 +4,6 @@ use thiserror::Error;
 
 use super::台本の書き方;
 
-/// 入力の台本のparseErrorとは、台本のある行を「描画機会の番号 操作 キー」の形で読めなかったことである。
 #[derive(Debug, Error)]
 #[error("入力の台本の{行番号}行目を読めなかった: 「{行}」。{書き方}", 書き方 = 台本の書き方)]
 pub(crate) struct 入力の台本のparseError {

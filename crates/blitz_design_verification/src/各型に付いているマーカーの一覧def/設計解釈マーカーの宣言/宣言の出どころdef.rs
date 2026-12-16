@@ -3,7 +3,6 @@
 
 use std::path::{Path, PathBuf};
 
-/// 宣言1件が、どのソースのどの行から出たか。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 宣言の出どころ {
     パス: PathBuf, // リポジトリからの相対のソースのパス

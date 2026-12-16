@@ -43,7 +43,6 @@ impl 編集する画像の転送List {
         }
     }
 
-    /// そのフレームの転送。
     pub(super) fn 転送list(&self) -> &[編集する画像の転送] {
         &self.転送list[..self.使っている転送の数]
     }

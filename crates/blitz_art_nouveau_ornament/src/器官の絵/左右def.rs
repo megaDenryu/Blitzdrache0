@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 左右とは、器官を置く側や巻く向きの二通りのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 左右 {
     /// JS の -1 に当たる左側。

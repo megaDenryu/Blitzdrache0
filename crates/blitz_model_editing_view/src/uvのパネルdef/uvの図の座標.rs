@@ -7,7 +7,6 @@ use blitz_math::try_to単精度の無次元量;
 use blitz_model_editing_core::{UVの位置, 画像の寸法};
 use sengen_egui::{図の点, 図の矩形};
 
-/// UV の位置を、UV のパネルの欄の図の点へ写す。
 pub(crate) fn 図の点へ写す(位置: UVの位置) -> 図の点 {
     図の点::生成する(f64::from(位置.u()), -f64::from(位置.v()))
 }
@@ -19,7 +18,6 @@ pub(crate) fn calc図の点に対応する画像を塗る位置(点: 図の点, 
     画像を塗る位置::default().try_with横(横).ok()?.try_with縦(縦).ok()
 }
 
-/// UV の 0 から 1 の四角形を、図の矩形にしたもの。
 pub(crate) fn uvの0から1の四角形() -> 図の矩形 {
     図の矩形::二つの角から作る(図の点::生成する(0.0, -1.0), 図の点::生成する(1.0, 0.0))
 }

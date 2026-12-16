@@ -5,7 +5,6 @@ use serde::Serialize;
 
 use crate::変える手の素データkind::変える手の素データKind;
 
-/// 変える手の素データとは、ブラウザへ送る、動機の変える手1件の種類と中身のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 変える手の素データ {

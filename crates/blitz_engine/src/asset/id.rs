@@ -17,7 +17,6 @@ impl アセットID {
         Ok(Self(名前.to_string()))
     }
 
-    /// 論理名を文字列として返す。
     pub fn 文字列を返す(&self) -> &str {
         &self.0
     }
@@ -29,7 +28,6 @@ impl fmt::Display for アセットID {
     }
 }
 
-/// アセットIDの生成失敗。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum アセットIDの生成Error {
     #[error("アセットIDは空文字にできない")]

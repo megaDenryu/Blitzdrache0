@@ -12,7 +12,6 @@ use super::進行::進行Command;
 use blitz_game::確定済みの操作入力;
 use blitz_game::胴体の移動Commands;
 
-/// 1刻みぶんのゲームの操作意図。進行段階の状態遷移が読む進行の操作と、胴体の移動の状態遷移が読む胴体の移動の命令の組の2つである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ゲームの操作意図 {
     進行の操作: 進行Command,
@@ -29,12 +28,10 @@ impl ゲームの操作意図 {
         }
     }
 
-    /// 何も操作しなかった刻みの意図。
     pub fn 無操作() -> Self {
         Self::new(進行Command::何もしない, 胴体の移動Commands::何もしない())
     }
 
-    /// 確定済みの操作入力を、命令ごとの解釈でこのゲームでの意味へ写す。
     pub fn from確定済みの操作入力(入力: 確定済みの操作入力) -> Self {
         Self::new(進行Command::from確定済みの操作入力(&入力), 胴体の移動Commands::from確定済みの操作入力(&入力))
     }

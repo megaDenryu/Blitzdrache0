@@ -33,7 +33,6 @@ pub(crate) use 連絡先のファイルのread_error::連絡先のファイル�
 const 読み直しを続ける時間: Duration = Duration::from_secs(2);
 const 読み直しの間隔: Duration = Duration::from_millis(50);
 
-/// 連絡先のファイルとは、エディターの連絡先かランチャーの連絡先を保存する1つのファイルと、そのファイルの保存の形が読み書きする保存の形のバージョンの組のことである。
 #[derive(Debug, Clone)]
 pub(crate) struct 連絡先のファイル {
     ファイル: 絶対ファイルパス,
@@ -43,7 +42,6 @@ pub(crate) struct 連絡先のファイル {
 impl M不変Data for 連絡先のファイル {}
 
 impl 連絡先のファイル {
-    /// 連絡先を保存するファイルと、その保存の形が読み書きする保存の形のバージョンから作る。
     pub(crate) fn fromファイルと読み書きするバージョン(ファイル: 絶対ファイルパス, 読み書きするバージョン: 読み書きする保存の形のバージョン) -> Self {
         Self {
             ファイル, 読み書きするバージョン

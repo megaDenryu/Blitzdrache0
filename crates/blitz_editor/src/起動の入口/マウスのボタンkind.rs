@@ -3,12 +3,9 @@
 use blitz_design::{MValueObject, M不変Data};
 use winit::event::MouseButton;
 
-/// マウスのボタンKindとは、マウスの左のボタン・右のボタン・真ん中のボタンのどれかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum マウスのボタンKind {
-    /// 左のボタン。
     左,
-    /// 右のボタン。
     右,
     /// 真ん中のボタン(ホイールを押し込むボタン)。
     真ん中,

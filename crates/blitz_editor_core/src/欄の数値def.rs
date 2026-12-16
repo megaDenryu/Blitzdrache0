@@ -16,7 +16,6 @@ impl M不変Data for 欄の数値 {}
 impl MValueObject for 欄の数値 {}
 
 impl 欄の数値 {
-    /// 下限も上限も持たない値から作る。
     pub fn new(値: f64) -> Self {
         Self { 値, 下限: None, 上限: None }
     }
@@ -37,7 +36,6 @@ impl 欄の数値 {
         Self { 上限: Some(上限), ..self }.check範囲()
     }
 
-    /// 値。
     pub fn 値(&self) -> f64 {
         self.値
     }
@@ -66,18 +64,14 @@ impl 欄の数値 {
     }
 }
 
-/// 欄の数値の置き換えErrorとは、下限か上限を置き換えた欄の数値を作れない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 欄の数値の置き換えError {
     /// 下限か上限が数でない(非数)。
     #[error("欄の数値の範囲の端が数でない")]
     範囲の端が数でない,
-    /// 下限が上限を超える。
     #[error("欄の数値の下限({下限})が上限({上限})を超える")]
     下限が上限を超える {
-        /// 置き換えた後の下限。
         下限: f64,
-        /// 置き換えた後の上限。
         上限: f64,
     },
 }

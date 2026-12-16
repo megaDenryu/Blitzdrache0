@@ -22,7 +22,6 @@ impl M不変Data for 箱の操作の下書き {}
 impl MValueObject for 箱の操作の下書き {}
 
 impl Default for 箱の操作の下書き {
-    /// 3種類の欄と面取りの分割数の欄の初期値を持つ下書き。
     fn default() -> Self {
         Self {
             押し出しの距離: 箱の操作の種類::押し出す.欄の初期値(),
@@ -34,7 +33,6 @@ impl Default for 箱の操作の下書き {
 }
 
 impl 箱の操作の下書き {
-    /// その種類の欄の下書きの値。
     pub(crate) fn 値(&self, 種類: 箱の操作の種類) -> &欄の値 {
         match 種類 {
             箱の操作の種類::押し出す => &self.押し出しの距離,
@@ -43,12 +41,10 @@ impl 箱の操作の下書き {
         }
     }
 
-    /// 面取りの分割数の欄の下書きの値。
     pub(crate) fn 面取りの分割数(&self) -> &欄の値 {
         &self.面取りの分割数
     }
 
-    /// 面取りの分割数の欄の下書きの値を置き換えた新しい下書きを返す。
     #[must_use]
     pub(crate) fn with面取りの分割数(&self, 新しい値: 欄の値) -> Self {
         Self {
@@ -56,7 +52,6 @@ impl 箱の操作の下書き {
         }
     }
 
-    /// 指定した種類の欄の下書きの値を置き換えた新しい下書きを返す。
     #[must_use]
     pub(crate) fn with値(&self, 種類: 箱の操作の種類, 新しい値: 欄の値) -> Self {
         let 下書き = self.clone();

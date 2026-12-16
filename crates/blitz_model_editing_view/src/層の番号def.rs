@@ -13,7 +13,6 @@ impl M不変Data for 層の番号 {}
 impl MValueObject for 層の番号 {}
 
 impl 層の番号 {
-    /// 元の形の層の番号。
     pub(crate) const fn 元の形() -> Self {
         Self(1)
     }
@@ -36,13 +35,11 @@ impl 層の番号 {
         積み重ね.操作の層list().len().checked_sub(1).map_or_else(Self::元の形, |添字| Self::from操作の層の添字(操作の層の添字::from添字(添字)))
     }
 
-    /// 1つ上の層の番号。
     #[must_use]
     pub(crate) fn calc1つ上(self) -> Self {
         Self(self.0 + 1)
     }
 
-    /// 画面へ出す番号の文字。
     pub(crate) fn 表記(self) -> String {
         self.0.to_string()
     }

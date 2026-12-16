@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_display::アプリのウインドウdef::メインでないウインドウの集まり;
 use blitz_render::ウインドウ寸法;
 
-/// メインでないウインドウへの要求とは、OS のウインドウを開いているメインでないウインドウのそれぞれへの、内側の物理寸法の変更を OS へ頼むことか、閉じる要求を渡すことのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum メインでないウインドウへの要求 {
     /// 内側の物理寸法の変更を OS へ頼む。変わった寸法は、後で届く寸法の変更の出来事がそのウインドウの描画先へ知らせる。
@@ -18,7 +17,6 @@ impl M不変Data for メインでないウインドウへの要求 {}
 impl MValueObject for メインでないウインドウへの要求 {}
 
 impl メインでないウインドウへの要求 {
-    /// この要求を、メインでないウインドウの集まりへ渡す。
     pub(crate) fn apply要求をメインでないウインドウの集まりへ(self, 集まり: &メインでないウインドウの集まり) {
         match self {
             Self::寸法を変える(寸法) => 集まり.寸法の変更を頼む(寸法),

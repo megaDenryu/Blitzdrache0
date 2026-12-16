@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::要素の領域;
 use blitz_model_editing_view::モデルの編集モード;
 
-/// モデルの道具が選ぶものとは、手動編集の層の要素(頂点・辺・面のどれかの領域)を選ぶか、シェイプキーを編集する形の頂点を選ぶかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super) enum モデルの道具が選ぶもの {
     手動編集の層の要素(要素の領域),
@@ -17,7 +16,6 @@ impl M不変Data for モデルの道具が選ぶもの {}
 impl MValueObject for モデルの道具が選ぶもの {}
 
 impl モデルの道具が選ぶもの {
-    /// この道具の編集モード。手動編集の層の要素なら、その領域の要素を選ぶモード、シェイプキーの頂点なら、シェイプキーを編集するモードである。
     pub(super) fn 編集モード(self) -> モデルの編集モード {
         match self {
             Self::手動編集の層の要素(領域) => モデルの編集モード::要素を選ぶ(領域),

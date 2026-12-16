@@ -3,7 +3,6 @@
 use blitz_editor_core::{ファイルの種類, 型を消したファイル, 開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_prefab_editing_core::プレハブの種類;
 
-/// 開いているモデルの項目とは、選択欄に並べる、開いているプレハブのファイルの識別子と表示名の組のことである。
 pub(crate) struct 開いているモデルの項目 {
     pub(crate) 識別子: 開いている編集ファイルの識別子,
     pub(crate) 表示名: String,

@@ -5,7 +5,6 @@
 
 #![cfg(test)]
 
-/// 場面の細分の反復が静止摩擦へ使う解き方。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 場面の静止摩擦の解き方 {
     /// 既定。接触点集合1つの接線を1つの連立方程式として同時に解く。

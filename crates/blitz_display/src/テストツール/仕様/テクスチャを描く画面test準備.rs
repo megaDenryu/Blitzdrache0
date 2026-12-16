@@ -23,7 +23,6 @@ impl 固定の画面 {
         }
     }
 
-    /// 固定画像の一部の画素を書き換える。
     pub(super) fn 画像の一部を書き換える(&mut self) {
         let 書き換える画像 = egui::ColorImage::from_rgba_unmultiplied([2, 2], &[255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255, 255, 255, 255, 128]);
         self.画像.set_partial([1, 1], 書き換える画像, egui::TextureOptions::NEAREST);
@@ -52,7 +51,6 @@ pub(super) struct 差分を出す画面 {
 }
 
 impl 差分を出す画面 {
-    /// 画像をまだ持たない画面を作る。
     pub(super) fn new() -> Self {
         Self { 画像: None, 次の差分: None }
     }

@@ -29,18 +29,15 @@ impl PartialOrd for チャンク座標 {
 }
 
 impl チャンク座標 {
-    /// 東西の番号も南北の番号も0のチャンク座標。
     pub const fn 原点() -> Self {
         Self { 東西の番号: 0, 南北の番号: 0 }
     }
 
-    /// 東西の番号だけを置き換えたチャンク座標。
     #[must_use]
     pub const fn with東西の番号(self, 東西の番号: i32) -> Self {
         Self { 東西の番号, ..self }
     }
 
-    /// 南北の番号だけを置き換えたチャンク座標。
     #[must_use]
     pub const fn with南北の番号(self, 南北の番号: i32) -> Self {
         Self { 南北の番号, ..self }

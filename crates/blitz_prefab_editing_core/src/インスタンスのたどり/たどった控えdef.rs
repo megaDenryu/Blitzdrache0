@@ -13,7 +13,6 @@ impl M不変Data for たどった控え {}
 impl MValueObject for たどった控え {}
 
 impl たどった控え {
-    /// 控えの列の添字と、たどったノードの数から作る。
     pub(super) fn from控えの番号とたどったノードの数(控えの番号: usize, たどったノードの数: usize) -> Self {
         Self { 控えの番号, たどったノードの数 }
     }

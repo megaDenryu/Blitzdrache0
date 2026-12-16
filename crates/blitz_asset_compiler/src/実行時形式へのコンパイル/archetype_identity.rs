@@ -10,7 +10,6 @@
 
 use crate::ソースアセットのパスdef::宣言したソース;
 
-/// 原型1つを指す識別。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 原型の識別 {
     安定id: &'static str,

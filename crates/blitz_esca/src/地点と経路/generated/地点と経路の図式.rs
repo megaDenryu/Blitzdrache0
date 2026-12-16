@@ -9,14 +9,8 @@ pub(super) const __GRAPHITE_SCHEMA_FINGERPRINT: [u64; 4] = [
     16254215208916110353u64, 2590492878942778142u64, 2037936642841927191u64,
     15822186187143561731u64,
 ];
-/// `地点` ノードの公開ID。
-///
-/// 宣言: `src/地点と経路/図式.rs` の `node 地点`
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 地点Id(pub String);
-/// `経路` 辺の公開ID。
-///
-/// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 経路Id(pub String);
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -29,12 +23,8 @@ pub struct __地点NamedPosition(__地点InternalPosition, u64);
 #[doc(hidden)]
 #[derive(Clone, Copy)]
 pub struct __経路NamedPosition(__経路InternalPosition, u64);
-/// 構築時に組み立てる `経路` 辺の値。
-///
-/// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
 pub struct 経路 {
     endpoints: graphite::UnorderedPair<地点Id>,
-    /// この辺が運ぶ積み荷。
     pub 積み荷: 経路の積み荷,
 }
 impl 経路 {
@@ -53,9 +43,6 @@ impl 経路 {
     pub fn endpoints(&self) -> (&地点Id, &地点Id) {
         self.endpoints.endpoints()
     }
-    /// この辺値が運ぶ積み荷を借用する。
-    ///
-    /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn payload(&self) -> &経路の積み荷 {
         &self.積み荷
     }
@@ -79,22 +66,15 @@ struct __経路Record {
     endpoints: graphite::UnorderedPair<__地点InternalPosition>,
     積み荷: 経路の積み荷,
 }
-/// 凍結時の図式適合検査が見つけた違反。
-///
-/// 宣言: `src/地点と経路/図式.rs` の `schema 地点と経路の図式`
 #[allow(clippy::enum_variant_names)]
 #[derive(Clone, PartialEq, Eq)]
 pub enum Violation {
-    /// このノード種別のキーが重複している。
     Duplicate地点(地点Id),
-    /// このエッジ種別のキーが重複している。
     経路DuplicateKey(経路Id),
     /// このエッジが未知の端点キーを参照している (無向のため位置の
     /// 区別は無い)。
     経路UnknownEndpoint {
-        /// 未知のキーを参照した辺の公開ID。
         edge: 経路Id,
-        /// この辺が端点として参照した、対応するノードが存在しないキー。
         endpoint: 地点Id,
     },
 }
@@ -183,9 +163,6 @@ impl Graph {
                 internal_position: __地点InternalPosition(position),
             })
     }
-    /// この種別のノードの件数を返す。
-    ///
-    /// 宣言: `src/地点と経路/図式.rs` の `node 地点`
     pub fn 地点_len(&self) -> usize {
         self.__graphite_node_地点.len()
     }
@@ -229,9 +206,6 @@ impl Graph {
                 internal_position: __経路InternalPosition(position),
             })
     }
-    /// この種別の辺の件数を返す。
-    ///
-    /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn 経路_len(&self) -> usize {
         self.経路.len()
     }
@@ -288,9 +262,6 @@ impl<'graph> 経路Ref<'graph> {
         };
         record
     }
-    /// この辺個体の公開IDを借用する。
-    ///
-    /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn id(self) -> &'graph 経路Id {
         let Some((id, _)) = self.graph.経路.get_at(self.internal_position.0) else {
             panic!(
@@ -361,7 +332,6 @@ pub struct Builder {
 /// 実装を持ち、`insert_named_with_id` を経由しない
 /// (`create` のクロージャから許可証なしで呼べる必要があるため)。
 pub trait 地点と経路の図式Insertable: Sized {
-    /// この要素を挿入したときに受け取る公開ID型。
     type Id;
     #[doc(hidden)]
     type NamedPosition;
@@ -372,7 +342,6 @@ pub trait 地点と経路の図式Insertable: Sized {
         id: Self::Id,
         permit: &graphite::NamedInsertPermit,
     ) -> (Self::Id, Self::NamedPosition);
-    /// 型付きの公開IDを指定して、この要素を `Builder` へ挿入する。
     fn insert_with_id(self, b: &mut Builder, id: Self::Id) -> Self::Id;
 }
 /// 束縛名の文字列からスキーマ内限定の既定IDを作れる要素だけが
@@ -385,7 +354,6 @@ pub trait 地点と経路の図式DefaultId: 地点と経路の図式Insertable 
         binding: String,
         permit: &graphite::NamedInsertPermit,
     ) -> (Self::Id, Self::NamedPosition);
-    /// 束縛名の文字列から既定IDを作り、この要素を `Builder` へ挿入する。
     fn insert_with_binding(self, b: &mut Builder, binding: String) -> Self::Id;
 }
 /// ノード挿入で使うトレイト境界。読み取りは `Graph` の種別メソッドと
@@ -450,18 +418,12 @@ impl 地点と経路の図式DefaultId for super::地点 {
     }
 }
 impl 地点と経路の図式Node for super::地点 {}
-/// 完成済みグラフ上の `地点` ノード個体。
-///
-/// 宣言: `src/地点と経路/図式.rs` の `node 地点`
 #[derive(Clone, Copy)]
 pub struct 地点Ref<'graph> {
     graph: &'graph Graph,
     internal_position: __地点InternalPosition,
 }
 impl<'graph> 地点Ref<'graph> {
-    /// このノード個体の公開IDを借用する。
-    ///
-    /// 宣言: `src/地点と経路/図式.rs` の `node 地点`
     pub fn id(self) -> &'graph 地点Id {
         let Some((id, _)) = self
             .graph
@@ -473,9 +435,6 @@ impl<'graph> 地点Ref<'graph> {
         };
         id
     }
-    /// このノード個体のノード値を借用する。
-    ///
-    /// 宣言: `src/地点と経路/図式.rs` の `node 地点`
     pub fn value(self) -> &'graph super::地点 {
         let Some((_, value)) = self
             .graph

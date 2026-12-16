@@ -14,12 +14,10 @@ impl M不変Data for 編集ファイルの更新番号の値 {}
 impl MValueObject for 編集ファイルの更新番号の値 {}
 
 impl 編集ファイルの更新番号の値 {
-    /// 通信で受けた番号を包む。
     pub fn from番号(番号: u64) -> Self {
         Self(番号)
     }
 
-    /// 層3の版の番号を読む。
     pub fn from版(版: 編集ファイルの更新番号) -> Self {
         Self(版.番号())
     }

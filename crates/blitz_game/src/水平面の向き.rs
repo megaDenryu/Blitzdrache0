@@ -9,7 +9,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::ラジアン;
 
-/// 水平面の向きを表す長さ1のベクトル。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 水平面の単位ベクトル {
     東成分: f32,

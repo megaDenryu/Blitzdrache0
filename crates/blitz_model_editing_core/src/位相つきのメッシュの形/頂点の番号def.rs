@@ -11,12 +11,10 @@ impl M不変Data for 頂点の番号 {}
 impl MValueObject for 頂点の番号 {}
 
 impl 頂点の番号 {
-    /// 列の中の添字から頂点の番号を作る。メッシュの組み立て器だけが使う。
     pub(super) const fn from添字(添字: usize) -> Self {
         Self(添字)
     }
 
-    /// 頂点の番号を、列の中の添字で読む。
     pub const fn 添字(&self) -> usize {
         self.0
     }

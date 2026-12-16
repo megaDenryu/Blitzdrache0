@@ -12,7 +12,6 @@ const 生成器のリポジトリ: &str = "https://github.com/megaDenryu/Graphit
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Graphiteの固定バージョン(String);
 
-/// 入れた生成器の出どころが、固定のバージョンと一致しなかった理由。
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) enum 生成器のバージョンの食い違い {
     記録に生成器が無い,

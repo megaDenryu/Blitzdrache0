@@ -2,7 +2,6 @@
 
 use super::検証の方式;
 
-/// 反証済みの根拠。人が再現できる材料を持つ。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 反例 {
     方式: 検証の方式,
@@ -11,17 +10,14 @@ pub struct 反例 {
 }
 
 impl 反例 {
-    /// 反例を見つけた手立てと、何が期待と違ったかを人へ伝える1行と、再現の材料から組む。
     pub fn new(方式: 検証の方式, 説明: String, 再現の材料: Vec<(String, String)>) -> Self {
         Self { 方式, 説明, 再現の材料 }
     }
 
-    /// 反例を見つけた手立て。
     pub fn 方式(&self) -> 検証の方式 {
         self.方式
     }
 
-    /// 何が期待と違ったかを人へ伝える1行。
     pub fn 説明(&self) -> &str {
         &self.説明
     }

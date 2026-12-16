@@ -16,7 +16,6 @@ pub trait ゲームの周期: Copy + 'static {
     const 宣言の並び: &'static [周期の宣言<Self>];
 }
 
-/// 周期の選択肢と、その周期を何刻みに1回回すかの組。
 #[derive(Debug, Clone, Copy)]
 pub struct 周期の宣言<周期> {
     周期: 周期,
@@ -27,7 +26,6 @@ impl<周期: Copy> M不変Data for 周期の宣言<周期> {}
 
 #[cfg(test)]
 impl<周期: Copy> 周期の宣言<周期> {
-    /// 周期の選択肢と、何刻みに1回回すかの間隔を組にする。
     pub const fn new(周期: 周期, 間隔: 周期の間隔) -> Self {
         Self { 周期, 間隔 }
     }

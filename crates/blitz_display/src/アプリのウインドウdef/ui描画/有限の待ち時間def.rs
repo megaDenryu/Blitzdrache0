@@ -11,7 +11,6 @@ pub struct 有限の待ち時間 {
 impl M不変Data for 有限の待ち時間 {}
 impl MValueObject for 有限の待ち時間 {}
 
-/// 有限の待ち時間に当たらない長さ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 有限の待ち時間Error {
     /// 長さがゼロであり、待たずに描く要求に当たる。
@@ -42,7 +41,6 @@ impl 有限の待ち時間 {
         self.長さ
     }
 
-    /// 2つの待ち時間のうち短い方を返す。
     #[must_use]
     pub fn 短い方を選ぶ(self, 他方: Self) -> Self {
         if 他方.長さ < self.長さ { 他方 } else { self }

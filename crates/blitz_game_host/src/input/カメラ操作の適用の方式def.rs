@@ -7,7 +7,6 @@
 
 use blitz_engine::カメラの操作意図;
 
-/// カメラ操作の入力を適用するかどうか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum カメラ操作の適用の方式 {
     /// ドラッグ・ホイール・移動キーをそのフレームのカメラへ適用する。

@@ -16,12 +16,10 @@ impl M不変Data for 円柱の頂点の位置 {}
 impl MValueObject for 円柱の頂点の位置 {}
 
 impl 円柱の頂点の位置 {
-    /// 周の比と高さの比から作る。
     pub fn from周の比と高さの比(周の比: 周の比, 高さの比: 既約分数) -> Self {
         Self { 周の比, 高さの比 }
     }
 
-    /// 周の上の位置。
     pub fn 周の比(&self) -> 周の比 {
         self.周の比
     }

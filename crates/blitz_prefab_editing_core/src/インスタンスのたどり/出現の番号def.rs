@@ -10,7 +10,6 @@ impl M不変Data for 出現の番号 {}
 impl MValueObject for 出現の番号 {}
 
 impl 出現の番号 {
-    /// いちばん外側のプレハブの出現の番号。
     pub const いちばん外側: Self = Self(0);
 
     // 出現の木の出現の列の添字から作る。

@@ -27,14 +27,12 @@ pub enum 地点 {
     乙,
 }
 
-/// この領域のコマンド。どちらの地点へ動くかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 地点Command {
     甲へ動く,
     乙へ動く,
 }
 
-/// この領域の出来事。どちらの地点へ動いたかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 地点Event {
     甲へ動いた,
@@ -70,7 +68,6 @@ pub struct 名指しを選ぶ領域の構成 {
 }
 
 impl 名指しを選ぶ領域の構成 {
-    /// 名指しをどう選ぶかと、初期状態をどう数え上げるかから組む。
     pub fn new(名指しの選び方: 名指しの選び方, 初期状態の数え上げ方: 初期状態の数え上げ方) -> Self {
         Self {
             名指しの選び方, 初期状態の数え上げ方
@@ -92,17 +89,14 @@ impl M不変Data for 地点Event {}
 impl MModelEvent for 地点Event {}
 
 impl 名指しを選ぶ領域 {
-    /// 構成から領域を組む。
     pub fn new(構成: 名指しを選ぶ領域の構成) -> Self {
         Self { 構成 }
     }
 
-    /// この領域が選んだ名指しの選び方。
     pub(super) const fn 名指しの選び方(&self) -> 名指しの選び方 {
         self.構成.名指しの選び方
     }
 
-    /// この領域が選んだ初期状態の数え上げ方。
     pub(super) const fn 初期状態の数え上げ方(&self) -> 初期状態の数え上げ方 {
         self.構成.初期状態の数え上げ方
     }

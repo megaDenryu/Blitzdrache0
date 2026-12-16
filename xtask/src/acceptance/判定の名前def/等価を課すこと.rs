@@ -8,7 +8,6 @@ use crate::acceptance::error::{判定Error, 判定ErrorKind};
 use crate::acceptance::判定が比べる値def::{判定が比べる値, 判定で比べられる値};
 
 impl 判定の名前 {
-    /// 実測が期待と等しいことを課す。
     pub fn check一致<値: 判定で比べられる値>(&self, 実測: 値, 期待: 値) -> Result<(), 判定Error> {
         if 実測 == 期待 {
             return Ok(());
@@ -30,7 +29,6 @@ impl 判定の名前 {
         }))
     }
 
-    /// 報告が真偽で答えた一致が真であることを課す。何と何が一致したかは名前が言う。
     pub fn check真であること(&self, 実測: bool) -> Result<(), 判定Error> {
         if 実測 {
             return Ok(());
@@ -38,7 +36,6 @@ impl 判定の名前 {
         self.check文字列の一致("偽", "真")
     }
 
-    /// 件数が零であることを課す。
     pub fn check零件であること<値: 判定で比べられる値>(&self, 件数: 値) -> Result<(), 判定Error> {
         if 件数 == 値::零 {
             return Ok(());

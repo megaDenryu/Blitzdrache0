@@ -23,7 +23,6 @@ impl M不変Data for 仕様バリアント {}
 impl MValueObject for 仕様バリアント {}
 
 impl 仕様バリアント {
-    /// タグと列と行から作る。
     pub fn new(タグ: String, カラムlist: Vec<仕様カラム>, 行list: Vec<BTreeMap<String, String>>) -> Self {
         Self { タグ, カラムlist, 行list }
     }
@@ -44,17 +43,14 @@ impl 仕様バリアント {
         Some(())
     }
 
-    /// 選択肢のタグ。
     pub fn タグ(&self) -> &str {
         &self.タグ
     }
 
-    /// 列の List。
     pub fn カラムlist(&self) -> &[仕様カラム] {
         &self.カラムlist
     }
 
-    /// 行の List。
     pub fn 行list(&self) -> &[BTreeMap<String, String>] {
         &self.行list
     }

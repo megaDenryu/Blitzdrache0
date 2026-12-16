@@ -14,7 +14,6 @@ impl 出し入れの要求List {
         self.要求list.push(要求);
     }
 
-    /// 受けた順の要求。
     pub fn 要求list(&self) -> &[出し入れの要求] {
         &self.要求list
     }

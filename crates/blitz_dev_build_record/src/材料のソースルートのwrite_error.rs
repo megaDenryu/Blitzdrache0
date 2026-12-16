@@ -4,7 +4,6 @@ use std::fmt;
 
 use blitz_file::絶対ファイルパス;
 
-/// 材料のソースルートのファイルを書けなかった理由。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 材料のソースルートのwriteError {
     ファイル: 絶対ファイルパス, // 材料のソースルートのファイル

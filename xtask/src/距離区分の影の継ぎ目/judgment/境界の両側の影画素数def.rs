@@ -8,7 +8,6 @@
 use super::super::距離区分の地図def::距離区分の地図;
 use super::super::{boundary, 境界の数, 近傍の幅};
 
-/// 境界1つの、両側の影の画素数。
 pub(in crate::距離区分の影の継ぎ目) struct 境界の両側の影画素数 {
     pub(in crate::距離区分の影の継ぎ目) 境界番号: usize,
     pub(in crate::距離区分の影の継ぎ目) 手前側の影画素数: usize,

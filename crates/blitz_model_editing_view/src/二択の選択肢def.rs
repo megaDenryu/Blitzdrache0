@@ -6,7 +6,6 @@ use blitz_editor_core::{欄の値, 欄の選択肢};
 
 use crate::欄の確定error::欄の確定Error;
 
-/// 二択の選択肢とは、どの項目の欄かの名前と、真のときに出す名前と、偽のときに出す名前の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 二択の選択肢 {
     項目: &'static str,

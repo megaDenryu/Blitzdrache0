@@ -5,7 +5,6 @@ use std::path::PathBuf;
 
 use super::生成器のバージョン::生成器のバージョンの食い違い;
 
-/// 照合が失敗した理由。
 #[derive(Debug)]
 pub(super) enum Graphiteの生成物の照合Error {
     ファイルを読めなかった { パス: String, 誤り: std::io::Error },

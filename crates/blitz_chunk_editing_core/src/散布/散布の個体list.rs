@@ -32,12 +32,10 @@ impl 散布の個体List {
         Ok(Self(位置list))
     }
 
-    /// 空の個体List。
     pub fn empty() -> Self {
         Self(Vec::new())
     }
 
-    /// 個体の水平の位置list。
     pub fn 位置list(&self) -> &[チャンクの北西の角から測った水平の位置] {
         &self.0
     }

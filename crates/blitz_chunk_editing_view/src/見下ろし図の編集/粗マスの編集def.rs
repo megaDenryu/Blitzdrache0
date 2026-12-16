@@ -35,7 +35,6 @@ impl MValueObject for 粗マスの編集 {}
 pub type 粗マスの編集の結果 = (粗マスの編集, Option<見下ろし図Command>);
 
 impl 粗マスの編集 {
-    /// 何も選ばず、なぞっていない値。
     pub fn 何もしていない() -> Self {
         Self {
             選んだ粗マス: None,
@@ -50,7 +49,6 @@ impl 粗マスの編集 {
         (表示内容.下書き().粗マスの塗りの一覧().一辺() == 一辺).then_some(位置)
     }
 
-    /// 選んだ粗マスの高さの数値入力を動かしている値。
     #[must_use]
     pub fn 高さを打った値(&self, 高さ: メートル) -> Self {
         Self {

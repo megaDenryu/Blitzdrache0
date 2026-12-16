@@ -19,19 +19,16 @@ pub(crate) use 一次計測が答える観測def::{落ち着くまでの経過, 
 use 観測の一件def::観測の1件;
 pub(crate) use 観測の番号と区間def::{観測の区間, 観測の番号};
 
-/// 自動露出の一次計測とは、描画ごとの自動露出の観測の1件の列のことである。
 #[derive(Debug, Default)]
 pub(crate) struct 自動露出の一次計測 {
     観測list: Vec<観測の1件>,
 }
 
 impl 自動露出の一次計測 {
-    /// 1回の描画の後に読んだ観測を、起動からの経過時間と並べて記録する。
     pub(crate) fn 観測を足す(&mut self, 観測: &自動露出の観測, 経過時間: Duration) {
         self.観測list.push(観測の1件::from観測(観測, 経過時間));
     }
 
-    /// 次に記録する観測の番号。
     pub(crate) fn 次の観測の番号(&self) -> 観測の番号 {
         観測の番号::from記録の件数(self.観測list.len())
     }

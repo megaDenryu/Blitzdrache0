@@ -31,7 +31,6 @@ impl 道路のパネルの表示内容 {
         }
     }
 
-    /// 道路の本数。
     pub fn 本数(&self) -> usize {
         self.本数
     }

@@ -33,7 +33,6 @@ pub struct 型の在り処の問い<'a> {
     pub 参照元の行番号: usize,
 }
 
-/// 型の定義の探索の結果。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum 定義ブロックの結果 {
     見つかった { 定義: String, パス: PathBuf, モジュール: モジュールパス }, // モジュールは定義の位置のモジュールである

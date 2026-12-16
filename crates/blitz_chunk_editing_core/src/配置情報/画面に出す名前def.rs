@@ -13,7 +13,6 @@ impl M不変Data for 画面に出す名前 {}
 impl MValueObject for 画面に出す名前 {}
 
 impl 画面に出す名前 {
-    /// 名前が持てる最大の文字数。
     pub const 最大の文字数: usize = 64;
 
     /// 空でなく、最大の文字数以下で、制御文字を含まないことを検査して作る。
@@ -31,7 +30,6 @@ impl 画面に出す名前 {
         Ok(Self(名前))
     }
 
-    /// 名前の文字列。
     pub fn 表記(&self) -> &str {
         &self.0
     }

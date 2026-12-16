@@ -14,7 +14,6 @@ impl M不変Data for 人物のRPGの会話 {}
 impl MValueObject for 人物のRPGの会話 {}
 
 impl 人物のRPGの会話 {
-    /// 場面の List から作る。
     pub fn new(場面list: Vec<会話の場面>) -> Self {
         Self { 場面list }
     }

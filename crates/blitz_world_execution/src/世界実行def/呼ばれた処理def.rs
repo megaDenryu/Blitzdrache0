@@ -47,7 +47,6 @@ impl 呼ばれた処理の記録 {
         self.0.borrow_mut().push(処理);
     }
 
-    /// 記録を空にして、それまでに足された処理を返す。
     pub(super) fn 呼ばれた処理を取り出して空にする(&self) -> Vec<呼ばれた処理> {
         std::mem::take(&mut *self.0.borrow_mut())
     }

@@ -25,7 +25,6 @@ impl 形の最小の厚み {
         if 相手.0 < self.0 { 相手 } else { self }
     }
 
-    /// 厚みのメートル。
     pub fn 長さ(&self) -> メートル {
         self.0
     }

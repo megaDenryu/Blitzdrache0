@@ -4,7 +4,6 @@
 
 use super::メッシュデータdef::メッシュデータ;
 
-/// 地形の詳細段が満たすべき条件を破ったときの失敗。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 地形LODメッシュ群の生成Error {
     #[error("地形の詳細段{詳細段番号}にスキン頂点属性が含まれている")]

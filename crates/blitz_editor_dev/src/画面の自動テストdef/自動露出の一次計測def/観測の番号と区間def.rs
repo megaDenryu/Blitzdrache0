@@ -14,10 +14,8 @@ impl M不変Data for 観測の番号 {}
 impl MValueObject for 観測の番号 {}
 
 impl 観測の番号 {
-    /// 最初の観測の番号。
     pub(crate) const 最初: Self = Self(0);
 
-    /// 記録した観測の件数を、次に記録する観測の番号にする。
     pub(super) fn from記録の件数(件数: usize) -> Self {
         Self(件数)
     }

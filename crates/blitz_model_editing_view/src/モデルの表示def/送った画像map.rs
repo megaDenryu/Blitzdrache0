@@ -83,7 +83,6 @@ impl 送った画像Map {
         self.画像map.get(&画像).map(送った画像::描画の画像)
     }
 
-    /// 画像を外した世代。
     pub(super) fn 世代(&self) -> 画像の登録の世代 {
         self.世代
     }

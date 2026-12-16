@@ -12,7 +12,6 @@ use crate::vulkan::sync::フレームスロット添字;
 use crate::大気のベイク済み画像の入力::空中遠近の入力;
 
 impl 描画段階資源 {
-    /// 空の処理位置を持つフレーム構成かどうか。フレーム描画入力の空の有無と突き合わせる判定に使う。
     pub(in crate::renderer) fn 空を描くか(&self) -> bool {
         self.空.is_some()
     }

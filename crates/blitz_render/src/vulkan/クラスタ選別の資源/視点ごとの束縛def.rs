@@ -8,7 +8,6 @@ use super::descriptor::クラスタ選別のディスクリプタ;
 use crate::error::レンダラーError;
 use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, 照明問い合わせのバッファ組};
 
-/// 1つのフレームスロットが束縛するものと、そのスロットが書く2本のハンドル。
 pub(super) struct クラスタ選別のスロット束縛 {
     pub(super) セット: vk::DescriptorSet,
     pub(super) 格子: vk::Buffer,

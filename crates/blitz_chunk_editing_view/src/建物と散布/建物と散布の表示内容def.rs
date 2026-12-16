@@ -23,13 +23,11 @@ impl 建物と散布の表示内容 {
         Self::default()
     }
 
-    /// 建物の件数を置き換えた表示内容。
     #[must_use]
     pub fn with建物の件数(self, 件数: usize) -> Self {
         Self { 建物の件数: 件数, ..self }
     }
 
-    /// 散布の設定と個体の本数を置き換えた表示内容。
     #[must_use]
     pub fn with散布(self, 設定: 散布の設定, 本数: usize) -> Self {
         Self {

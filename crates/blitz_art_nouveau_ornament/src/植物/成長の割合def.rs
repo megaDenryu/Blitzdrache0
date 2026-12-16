@@ -41,7 +41,6 @@ impl M不変Data for 始まりの遅れ {}
 impl MValueObject for 始まりの遅れ {}
 
 impl 始まりの遅れ {
-    /// 数から作る。
     pub const fn from値(値: f64) -> Self {
         Self { 値 }
     }

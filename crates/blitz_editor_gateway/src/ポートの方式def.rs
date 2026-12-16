@@ -2,7 +2,6 @@
 
 use crate::ポート番号;
 
-/// ポートの方式とは、ゲートウェイが待ち受けるポート番号の決め方のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ポートの方式 {
     /// OS が空き番号を選ぶ。

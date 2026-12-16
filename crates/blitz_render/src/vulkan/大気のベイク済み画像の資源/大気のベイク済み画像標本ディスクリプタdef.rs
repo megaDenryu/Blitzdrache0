@@ -36,7 +36,6 @@ impl 大気のベイク済み画像標本ディスクリプタ {
         self.set一覧[フレーム添字.配列添字()].セットのハンドル()
     }
 
-    /// パイプラインレイアウトの宣言へ渡す境界。
     pub(crate) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.layout.レイアウトのハンドル()
     }

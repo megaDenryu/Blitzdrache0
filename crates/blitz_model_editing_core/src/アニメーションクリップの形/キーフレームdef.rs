@@ -19,12 +19,10 @@ impl M不変Data for キーフレーム {}
 impl MValueObject for キーフレーム {}
 
 impl キーフレーム {
-    /// 時刻と回転とキーフレームの補間Kindから作る。
     pub fn from時刻と回転と補間kind(時刻: アニメーションクリップの中の時刻, 回転: クォータニオン<骨の局所, 骨の局所>, 補間kind: キーフレームの補間Kind) -> Self {
         Self { 時刻, 回転, 補間kind }
     }
 
-    /// 時刻。
     pub fn 時刻(&self) -> アニメーションクリップの中の時刻 {
         self.時刻
     }

@@ -16,7 +16,6 @@ pub(super) const 赤の重み: f32 = 0.2126;
 pub(super) const 緑の重み: f32 = 0.7152;
 pub(super) const 青の重み: f32 = 0.0722;
 
-/// 1画素の輝度がヒストグラムのどの枠へ入るか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 輝度の区分 {
     ビンへ入る(ビンの添字),

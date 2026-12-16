@@ -32,19 +32,16 @@ impl 台本の場面 {
         }
     }
 
-    /// 居場所を置き換えた場面。
     #[must_use]
     pub fn with居場所(self, 居場所: String) -> Self {
         Self { 居場所: Some(居場所), ..self }
     }
 
-    /// 様子を置き換えた場面。
     #[must_use]
     pub fn with様子(self, 様子: String) -> Self {
         Self { 様子: Some(様子), ..self }
     }
 
-    /// 2回目の会話を置き換えた場面。
     #[must_use]
     pub fn with二回目の会話(self, 二回目の会話: Vec<台本の台詞の行>) -> Self {
         Self {

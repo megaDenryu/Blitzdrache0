@@ -5,7 +5,6 @@ use serde::{Deserialize, Serialize};
 
 use crate::{拡張子の表記, 道具の種類の名前};
 
-/// 道具と拡張子とは、登録した道具1つの、道具の種類の名前と、その道具の編集ファイルの拡張子の表記の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 道具と拡張子 {
@@ -21,7 +20,6 @@ impl 道具と拡張子 {
         Self { 道具の種類, 拡張子 }
     }
 
-    /// 道具の種類の名前。
     pub fn 道具の種類(&self) -> &道具の種類の名前 {
         &self.道具の種類
     }

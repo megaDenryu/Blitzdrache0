@@ -50,12 +50,10 @@ impl 参照の候補 {
         }
     }
 
-    /// 結ぶ先のゲームオブジェクトの識別子。
     pub(in super::super) fn 先(&self) -> ゲームオブジェクトの識別子 {
         self.先
     }
 
-    /// 選択欄に出す文字。
     pub(in super::super) fn 表示(&self) -> &str {
         &self.表示
     }

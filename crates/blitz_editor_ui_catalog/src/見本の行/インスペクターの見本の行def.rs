@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::選択肢の一覧を宣言するマクロ::選択肢の一覧を宣言する;
 
-/// インスペクターの見本の行とは、カタログが並べる、インスペクターの見本の節の行のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum インスペクターの見本の行 {
     扉を選んだインスペクター,

@@ -5,7 +5,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオブジェクトの識別子, 木を持つ編集ファイル};
 
-/// 木のドロップ先とは、木の一覧でゲームオブジェクトをドロップできる場所の種類(行の前・行の中・区切りの行の中・一覧の末尾)のことである。型引数は区切りの鍵の型である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 木のドロップ先<鍵> {
     /// 行の前。行と同じ親の子の列で、その行の前へ入れる。
@@ -21,7 +20,6 @@ pub(super) enum 木のドロップ先<鍵> {
 impl<鍵: M不変Data> M不変Data for 木のドロップ先<鍵> {}
 impl<鍵: MValueObject> MValueObject for 木のドロップ先<鍵> {}
 
-/// ドロップ先の新しい親とは、ドロップ先の区切りの鍵と、その区切りの木と、その木の中の新しい親と、その子の列の中の挿入位置(動かすゲームオブジェクトを取り除く前の位置)の組のことである。
 pub(super) struct ドロップ先の新しい親<'a, 鍵> {
     pub(super) 区切り: 鍵,
     pub(super) 木: &'a ゲームオブジェクトの木,

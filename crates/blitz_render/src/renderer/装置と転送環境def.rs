@@ -8,7 +8,6 @@ use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::gpuの装置::GPUの装置;
 use crate::vulkan::transfer::{ステージング経由の転送係, 転送実行環境};
 
-/// レンダラーが不変で貸す、GPUの装置と転送環境と、装置から借りた資源の確保係。
 pub struct 装置と転送環境<'a> {
     装置: &'a GPUの装置,
     確保係: GPU資源の確保係<'a>,
@@ -36,7 +35,6 @@ impl<'a> 装置と転送環境<'a> {
         self.転送環境
     }
 
-    /// 確保係と転送環境を組にした、ステージングを経由する受け渡しの係を返す。
     pub(in crate::renderer) fn 転送係(&self) -> ステージング経由の転送係<'_> {
         ステージング経由の転送係::new(&self.確保係, self.転送環境)
     }

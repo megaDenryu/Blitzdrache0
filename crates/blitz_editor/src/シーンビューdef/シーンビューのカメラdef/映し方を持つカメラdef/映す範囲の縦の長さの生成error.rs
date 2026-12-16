@@ -3,7 +3,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;
 
-/// 映す範囲の縦の長さの生成で拒む理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub(crate) enum 映す範囲の縦の長さの生成Error {
     #[error("映す範囲の縦の長さ{}メートルが有限の正の長さでない", .長さ.値())]

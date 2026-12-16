@@ -12,12 +12,10 @@ impl M不変Data for 通しの自動テストの食い違い {}
 impl MValueObject for 通しの自動テストの食い違い {}
 
 impl 通しの自動テストの食い違い {
-    /// 説明の文から作る。
     pub(crate) fn new(説明: impl Into<String>) -> Self {
         Self { 説明: 説明.into() }
     }
 
-    /// 人へ見せる説明の文。
     pub(crate) fn 説明(&self) -> &str {
         &self.説明
     }

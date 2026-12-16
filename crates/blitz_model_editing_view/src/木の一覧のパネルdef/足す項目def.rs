@@ -11,14 +11,10 @@ use blitz_prefab_editing_core::{
     ゲームオブジェクトの名前, コンポーネントの指定, プレハブ, ローカル変換, 共有される形, 形の名前, 持ち込む先, 新しいゲームオブジェクトの中身, 新しい形, 木Command, 足せるゲームオブジェクトKind
 };
 
-/// 足す項目とは、木の一覧で足せる物の種類(整理用・空の Transform付き・基本形4種)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 足す項目 {
-    /// 整理用ゲームオブジェクト。
     整理用,
-    /// 形を持たない Transform付きゲームオブジェクト。
     空のTransform付き,
-    /// 基本形(箱・円柱・球・平面)の形を持つ Transform付きゲームオブジェクト。
     基本形(基本形の種類),
 }
 
@@ -33,7 +29,6 @@ impl 足す項目 {
         項目list
     }
 
-    /// メニューの項目に出す名前。
     pub(super) fn メニューの名前(&self) -> &'static str {
         match self {
             Self::整理用 => "整理用",

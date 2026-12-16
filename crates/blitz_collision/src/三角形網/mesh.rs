@@ -46,7 +46,6 @@ impl 三角形網 {
         })
     }
 
-    /// 網が持つ三角形の枚数。
     pub fn 三角形の件数(&self) -> usize {
         self.三角形.len()
     }

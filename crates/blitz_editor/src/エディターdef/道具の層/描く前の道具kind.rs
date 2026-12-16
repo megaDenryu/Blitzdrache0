@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 描く前の道具Kindとは、今の道具（左ボタンの押し下げを受けた道具、押していなければ編集モードの道具）と、ほかの道具の区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 描く前の道具Kind {
     /// 描画前に最後に揃える道具。

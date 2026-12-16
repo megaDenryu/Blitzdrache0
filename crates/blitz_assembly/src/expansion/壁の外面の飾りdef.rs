@@ -60,7 +60,6 @@ impl 壁の外面の飾り {
     }
 }
 
-/// 壁の外面の取付面1つと、そこへ差し込む候補の集まり。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 壁の外面の飾りの指定 {
     飾り取付: 接合点名,

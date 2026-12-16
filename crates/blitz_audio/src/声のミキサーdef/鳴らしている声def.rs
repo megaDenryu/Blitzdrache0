@@ -24,7 +24,6 @@ pub(super) struct 鳴らしている声 {
 }
 
 impl 鳴らしている声 {
-    /// 波形を頭から鳴らす声を作る。
     pub(super) fn new(波形: 音の波形) -> Self {
         Self { 波形, 組の番号: 0, 端数: 0 }
     }

@@ -21,22 +21,18 @@ impl M不変Data for 群の入力 {}
 impl MValueObject for 群の入力 {}
 
 impl 群の入力 {
-    /// 種類・群の矩形・項目の列から作る。
     pub fn from種類と矩形と項目list(種類: 群Kind, 矩形: 矩形, 項目list: Vec<群の項目>) -> Self {
         Self { 種類, 矩形, 項目list }
     }
 
-    /// 群の種類。
     pub const fn 種類(&self) -> 群Kind {
         self.種類
     }
 
-    /// 群の矩形。
     pub const fn 矩形(&self) -> 矩形 {
         self.矩形
     }
 
-    /// 項目の列。
     pub fn 項目list(&self) -> &[群の項目] {
         &self.項目list
     }

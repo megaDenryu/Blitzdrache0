@@ -31,7 +31,6 @@ impl 剣の葉の置き方 {
         Self { 淡い色か: true, ..self }
     }
 
-    /// 茎に付くものにする。
     pub(super) fn to付くもの(&self) -> 付くもの {
         let 葉 = 百合の葉::from寸法と反り(長さと幅の寸法(self.長さ, self.幅), self.反り);
         let 色付きの葉 = if self.淡い色か { 葉.with葉の色(リトグラフの色::淡いセージ) } else { 葉 };

@@ -35,7 +35,6 @@ impl 選んでいない形の材質の控え {
         })
     }
 
-    /// 材質スロットの割り振り。
     pub(super) fn 割り振り(&self) -> &材質スロットの割り振り {
         &self.割り振り
     }
@@ -57,7 +56,6 @@ impl 選んでいない形の材質の控え {
         Ok(材質)
     }
 
-    /// 割り振りのスロットが使う材質が参照する画像を取り出す。
     pub(super) fn iter参照する画像(&self) -> impl Iterator<Item = 画像の識別子> + '_ {
         self.参照する画像set.iter().copied()
     }

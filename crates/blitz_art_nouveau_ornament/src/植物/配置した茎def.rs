@@ -28,12 +28,10 @@ impl 配置した茎 {
         }
     }
 
-    /// 子の茎を足す。
     pub(super) fn 子の茎を足す(&mut self, 子: Self) {
         self.子の茎list.push(子);
     }
 
-    /// 器官を足す。
     pub(super) fn 器官を足す(&mut self, 器官: 配置した器官) {
         self.器官list.push(器官);
     }

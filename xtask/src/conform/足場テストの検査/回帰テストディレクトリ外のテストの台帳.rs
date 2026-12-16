@@ -28,7 +28,6 @@ pub(super) fn 載っている件数(表記: &str) -> Option<usize> {
     台帳.iter().find(|(載っている表記, _)| *載っている表記 == 表記).map(|(_, 件数)| *件数)
 }
 
-/// 台帳に載っているクレートの表記の並び。
 pub(super) fn 載っているクレート() -> impl Iterator<Item = &'static str> {
     台帳.iter().map(|(表記, _)| *表記)
 }

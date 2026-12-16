@@ -10,7 +10,6 @@ use crate::cascade::{距離区分数, 距離区分番号};
 /// 1個体が列へ現れる回数はこの数が上限であり(シーンと全距離区分に可視な個体)、確保する容量は個体数のこの倍数になる。
 pub const 可視ID列を読むパス数: usize = 1 + 距離区分数;
 
-/// 可視ID列の中に自分の区間を持つパス。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 可視パス {
     シーン,

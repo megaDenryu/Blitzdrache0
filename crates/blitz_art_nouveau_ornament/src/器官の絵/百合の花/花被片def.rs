@@ -18,7 +18,6 @@ pub(super) struct 花被片 {
 
 impl M不変Data for 花被片 {}
 
-/// 花弁が内花被片か外花被片かを表す。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 花被片の位置 {
     内側,

@@ -3,7 +3,6 @@
 use super::雛形のwrite_error::雛形のwriteError;
 use crate::プロジェクトの目印def::目印のwriteError;
 
-/// 新しいプロジェクトのwriteErrorとは、新しいプロジェクトの雛形か目印を書けなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 新しいプロジェクトのwriteError {
     #[error("新しいプロジェクトの雛形を書けない: {0}")]

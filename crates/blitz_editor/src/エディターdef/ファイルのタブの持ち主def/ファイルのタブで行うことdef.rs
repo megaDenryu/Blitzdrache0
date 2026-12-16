@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
 use blitz_editor_core::開いている編集ファイルの識別子;
 
-/// ファイルのタブで行うこととは、ファイルのタブの求めから決まる、編集中のタブのファイルを替えるか、そのタブのファイルを閉じるか、そのタブのファイルの場所を見せるか、お知らせ欄へ知らせるかのことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(in crate::エディターdef) enum ファイルのタブで行うこと {
     編集中のタブにする(開いている編集ファイルの識別子),

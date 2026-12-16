@@ -55,7 +55,6 @@ impl コンパイラの成果物 {
         self.実行ファイル.as_ref()
     }
 
-    /// 作ったファイルのうち、名前がこの名前のDLL。
     pub(super) fn find名前のdll(&self, 名前: &ファイル名) -> Option<&絶対ファイルパス> {
         // Windows のファイル名は大文字と小文字を区別しないため、区別せずに比べる。
         let 探す名前 = 名前.to_string();

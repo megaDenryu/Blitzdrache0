@@ -12,7 +12,6 @@ use super::映す範囲の縦の長さ;
 /// 視点の向きのボタン「北から」などが、透視投影で見下ろす角(度)。真横からでは地面の起伏が見えないため、30度見下ろす。平行投影は真横の0度である。
 const 透視投影で横から見るときの俯角度: f32 = 30.0;
 
-/// シーンビューで使う映し方とは、透視投影か平行投影かと、その映し方だけで決まる視点の操作の決まりの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct シーンビューで使う映し方(映し方Kind);
 
@@ -20,12 +19,10 @@ impl M不変Data for シーンビューで使う映し方 {}
 impl MValueObject for シーンビューで使う映し方 {}
 
 impl シーンビューで使う映し方 {
-    /// 映し方から作る。
     pub(crate) fn new(映し方: 映し方Kind) -> Self {
         Self(映し方)
     }
 
-    /// 描画の側の映し方。
     pub(crate) fn as映し方kind(self) -> 映し方Kind {
         self.0
     }

@@ -4,7 +4,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, メートル毎秒, 大域メートル};
 
-/// 旅行者の現在地の座標が不変条件を満たさなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 旅行者の現在地の生成Error {
     #[error("座標(東{東:?}, 北{北:?})が有限な数値でない(NaN または無限大。旅行者の現在地の座標は有限な数値でなければならない)")]
@@ -16,7 +15,6 @@ pub enum 旅行者の現在地の生成Error {
 impl M不変Data for 旅行者の現在地の生成Error {}
 impl MValueObject for 旅行者の現在地の生成Error {}
 
-/// 歩行の規則の速さが不変条件を満たさなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 歩行の規則の生成Error {
     #[error("速さ{速さ:?}が有限な0以上の数値でない(歩行の規則の速さは有限かつ0以上でなければならない)")]

@@ -95,7 +95,6 @@ impl 書き終えた保存を当てた結果 {
         Self::from最後の保存を捨てて開いたことの知らせと書き終えた保存の結果listと自動保存の失敗(None, 断り以外, 自動保存ErrorList::default())
     }
 
-    /// この結果の後ろに、後から当てた結果を連ねた結果を返す。
     pub(crate) fn 連結する(self, 後: Self) -> Self {
         Self {
             保存できた保存先list: self.保存できた保存先list.into_iter().chain(後.保存できた保存先list).collect(),

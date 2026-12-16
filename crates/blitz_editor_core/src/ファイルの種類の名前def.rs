@@ -12,7 +12,6 @@ impl M不変Data for ファイルの種類の名前 {}
 impl MValueObject for ファイルの種類の名前 {}
 
 impl ファイルの種類の名前 {
-    /// 種類が名乗る名前の定数を作る。
     pub const fn from定数(名前: &'static str) -> Self {
         Self(Cow::Borrowed(名前))
     }

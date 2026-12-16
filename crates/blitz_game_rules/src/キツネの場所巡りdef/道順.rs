@@ -13,7 +13,6 @@ impl M不変Data for 目的地番号 {}
 impl MValueObject for 目的地番号 {}
 
 impl 目的地番号 {
-    /// 最初に向かう目的地の番号。
     pub fn 最初() -> Self {
         Self(0)
     }
@@ -28,13 +27,11 @@ impl 目的地番号 {
         Self(添字)
     }
 
-    /// 目的地の列の添字として使うための取り出し。
     pub fn 添字(self) -> usize {
         self.0
     }
 }
 
-/// 巡る目的地を順に並べた道順。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 場所巡りの道順 {
     目的地の列: Vec<目的地>,

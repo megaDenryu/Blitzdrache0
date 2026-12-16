@@ -11,12 +11,10 @@ impl M不変Data for 種類の画面の呼び名 {}
 impl MValueObject for 種類の画面の呼び名 {}
 
 impl 種類の画面の呼び名 {
-    /// 表の行が書いた呼び名の定数から作る。
     pub(crate) const fn from定数(表記: &'static str) -> Self {
         Self(表記)
     }
 
-    /// 画面へ出す表記。
     pub(crate) fn 表記(self) -> &'static str {
         self.0
     }

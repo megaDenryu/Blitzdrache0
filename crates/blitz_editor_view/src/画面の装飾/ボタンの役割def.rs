@@ -3,12 +3,10 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// ボタンの役割とは、押すボタンが画面の中で何の役をする操作かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ボタンの役割 {
     /// 主。区画で1つの、画面でいちばん大事な操作。
     主,
-    /// 普通。ふつうの操作。
     普通,
     /// 控えめ。道具の並びや行の中の小さな操作。
     控えめ,

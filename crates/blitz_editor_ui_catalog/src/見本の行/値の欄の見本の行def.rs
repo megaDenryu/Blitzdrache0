@@ -7,7 +7,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::選択肢の一覧を宣言するマクロ::選択肢の一覧を宣言する;
 
-/// 値の欄の見本の行とは、カタログが並べる、値の欄の節の行のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum 値の欄の見本の行 {
     書き換えられる名前と値の行,

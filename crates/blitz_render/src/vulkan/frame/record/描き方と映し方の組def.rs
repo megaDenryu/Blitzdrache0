@@ -9,7 +9,6 @@ use std::marker::PhantomData;
 
 use crate::映し方と描き方def::{描き方, 描き方と映し方の組の性質, 映し方Kind};
 
-/// 描き方`描`の視点の、映し方の実行時の値。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 描き方と映し方の組<描: 描き方> {
     映し方: 映し方Kind,

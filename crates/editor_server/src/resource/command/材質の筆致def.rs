@@ -15,7 +15,6 @@ pub enum 地表材質層 {
     砂,
 }
 
-/// 材質の筆致とは、地表材質ペイントの1ストロークを表す操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 材質の筆致 {

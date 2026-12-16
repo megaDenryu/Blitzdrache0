@@ -15,12 +15,10 @@ impl M不変Data for 章の番号の範囲 {}
 impl MValueObject for 章の番号の範囲 {}
 
 impl 章の番号の範囲 {
-    /// 始まりの章から最後の章までの範囲を作る。
     pub fn from始まり以降(始まり: 章の番号) -> Self {
         Self { 始まり: Some(始まり), 終わり: None }
     }
 
-    /// 最初から終わりの章までの範囲を作る。
     pub fn from終わりまで(終わり: 章の番号) -> Self {
         Self { 始まり: None, 終わり: Some(終わり) }
     }
@@ -45,7 +43,6 @@ impl 章の番号の範囲 {
         self.終わり
     }
 
-    /// 章が範囲に入るか。
     pub fn 含むか(&self, 章: 章の番号) -> bool {
         self.始まり.is_none_or(|始まり| 始まり <= 章) && self.終わり.is_none_or(|終わり| 章 <= 終わり)
     }

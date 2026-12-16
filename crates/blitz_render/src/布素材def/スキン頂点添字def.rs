@@ -9,7 +9,6 @@ use std::fmt;
 pub struct スキン頂点添字(u32);
 
 impl スキン頂点添字 {
-    /// スキンメッシュ素材の頂点の並びの位置から作る。
     pub const fn new(値: u32) -> Self {
         Self(値)
     }
@@ -24,7 +23,6 @@ impl スキン頂点添字 {
         usize::try_from(self.0).unwrap_or_else(|_| panic!("スキン頂点添字{}がusizeに収まらない", self.0))
     }
 
-    /// 頂点数の範囲内を指しているか。
     pub fn 頂点数の範囲内か(self, 頂点数: u32) -> bool {
         self.0 < 頂点数
     }

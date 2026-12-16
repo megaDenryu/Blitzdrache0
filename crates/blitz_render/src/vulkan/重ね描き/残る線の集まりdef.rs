@@ -28,7 +28,6 @@ pub(crate) enum 残る線の集まり {
     },
 }
 
-/// 1つの残る線の集まりを描くために、重ね描きのパスが命令を積むときに使う値。
 pub(crate) struct 残る線の集まりの描画入力 {
     pub(crate) 頂点バッファ: vk::Buffer,
     pub(crate) 頂点の数: u32,
@@ -50,7 +49,6 @@ impl 残る線の集まり {
         Ok(Self::線あり { バッファ, 基準, 頂点の数 })
     }
 
-    /// 描く線を1本以上持つか。
     pub(crate) fn 線があるか(&self) -> bool {
         matches!(self, Self::線あり { .. })
     }

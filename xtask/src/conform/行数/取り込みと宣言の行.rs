@@ -90,12 +90,10 @@ fn 最初の行(コード行一覧: &[String], 開始: usize, mut 条件: impl F
     (開始..コード行一覧.len()).find(|&添字| 条件(&コード行一覧[添字]))
 }
 
-/// 行が `語` で始まり、その直後が語の続きでないか。
 fn 単語で始まるか(行: &str, 語: &str) -> bool {
     行.strip_prefix(語).is_some_and(|後| 後.chars().next().is_none_or(|文字| !(文字.is_alphanumeric() || 文字 == '_')))
 }
 
-/// `pub`・`pub(crate)` などの可視性を行の頭から除く。
 fn 可視性を除く(行: &str) -> &str {
     let Some(後) = 行.strip_prefix("pub").filter(|後| 後.starts_with(|文字: char| 文字.is_whitespace() || 文字 == '(')) else {
         return 行;

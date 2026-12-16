@@ -19,7 +19,6 @@ impl M不変Data for 編集の受け付け {}
 impl MValueObject for 編集の受け付け {}
 
 impl 編集の受け付け {
-    /// 操作の対象を、いま受け付けるか。
     pub fn 受け付けるか(self, 対象: 操作の対象) -> bool {
         match self {
             Self::いつでも受け付ける => true,

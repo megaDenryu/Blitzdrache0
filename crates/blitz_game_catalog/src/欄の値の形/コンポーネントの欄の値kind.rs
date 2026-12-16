@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// コンポーネントの欄の値Kindとは、コンポーネントの欄の値がどの種類の値かを数え上げた列挙のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum コンポーネントの欄の値Kind {
     /// 長さ。単位はメートル。
@@ -11,9 +10,7 @@ pub enum コンポーネントの欄の値Kind {
     角度,
     /// 0から始まる番号。
     番号,
-    /// 選べる名前の1つ。
     選択肢,
-    /// 文。
     文,
 }
 

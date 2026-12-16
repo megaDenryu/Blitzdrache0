@@ -19,7 +19,6 @@ impl M不変Data for 読んだ人物のフォルダー {}
 impl MValueObject for 読んだ人物のフォルダー {}
 
 impl 読んだ人物のフォルダー {
-    /// 人物が1人もいないフォルダー。
     pub fn 人物のいないフォルダー() -> Self {
         Self::default()
     }
@@ -46,7 +45,6 @@ impl 読んだ人物のフォルダー {
         self.iter人物定義().filter_map(move |定義| self.find配置(定義.識別子()).map(|配置| 置く人物::new(定義, 配置)))
     }
 
-    /// 名前の検査に使った進行の定義。
     pub fn 進行の定義(&self) -> &進行の定義 {
         &self.進行の定義
     }

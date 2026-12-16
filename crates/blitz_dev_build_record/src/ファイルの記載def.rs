@@ -10,7 +10,6 @@ use super::ビルドの記録のparse_error::ビルドの記録のparseError;
 use super::内容の識別値def::内容の識別値;
 use super::記録されるファイルの役割def::記録されるファイルの役割Kind;
 
-/// ある役割のファイルの、出力先の中のファイル名と内容の識別値。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ファイルの記載 {
     役割: 記録されるファイルの役割Kind,
@@ -19,22 +18,18 @@ pub struct ファイルの記載 {
 }
 
 impl ファイルの記載 {
-    /// 役割とファイル名と内容の識別値から作る。
     pub fn new(役割: 記録されるファイルの役割Kind, 名前: ファイル名, 識別値: 内容の識別値) -> Self {
         Self { 役割, ファイル名: 名前, 識別値 }
     }
 
-    /// このファイルの役割。
     pub fn 役割(&self) -> 記録されるファイルの役割Kind {
         self.役割
     }
 
-    /// 出力先の中のファイル名。
     pub fn ファイル名(&self) -> &ファイル名 {
         &self.ファイル名
     }
 
-    /// 内容の識別値。
     pub fn 識別値(&self) -> 内容の識別値 {
         self.識別値
     }

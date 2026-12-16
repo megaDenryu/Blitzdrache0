@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 /// 目印の名前は、ランチャーが新しく作るときにフォルダーの名前から決めた値であり、その後にフォルダーの名前を変えると、2つは違う。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ランチャーの行の名前 {
-    /// 目印のプロジェクトの名前。
     目印の名前(ランチャーの表示文),
     /// フォルダーの名前。目印の名前を読めない行に出す。
     フォルダーの名前(ランチャーの表示文),
@@ -13,7 +12,6 @@ pub enum ランチャーの行の名前 {
 impl M不変Data for ランチャーの行の名前 {}
 impl MValueObject for ランチャーの行の名前 {}
 impl ランチャーの行の名前 {
-    /// 1行目に出す文字列。
     pub fn 文字列(&self) -> &str {
         match self {
             Self::目印の名前(名前) | Self::フォルダーの名前(名前) => 名前.文字列(),

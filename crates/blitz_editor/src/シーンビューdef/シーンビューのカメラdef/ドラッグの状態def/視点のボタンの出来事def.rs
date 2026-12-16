@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::シーンビューdef::押したボタン;
 
-/// 視点のドラッグとは、押したボタンが視点をどう動かすか(その場で見回す・注視点のまわりを回す・平行に動かす・注視点へ寄る)の区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 視点のドラッグ {
     その場で見回す,
@@ -17,7 +16,6 @@ pub(crate) enum 視点のドラッグ {
 impl M不変Data for 視点のドラッグ {}
 impl MValueObject for 視点のドラッグ {}
 
-/// 視点のボタンの出来事とは、視点のボタンを欄の上で押したか、欄の外で押したか、放したか、視点に関わらないボタンの出来事かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 視点のボタンの出来事 {
     欄の上で押した(視点のドラッグ),

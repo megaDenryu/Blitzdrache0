@@ -13,7 +13,6 @@ impl M不変Data for 読めなかったプレハブ {}
 impl MValueObject for 読めなかったプレハブ {}
 
 impl 読めなかったプレハブ {
-    /// 位置と理由から作る。
     pub(crate) fn from位置と理由(位置: String, 理由: String) -> Self {
         Self { 位置, 理由 }
     }
@@ -23,7 +22,6 @@ impl 読めなかったプレハブ {
         &self.位置
     }
 
-    /// 読めなかった理由の文。
     pub(crate) fn 理由(&self) -> &str {
         &self.理由
     }

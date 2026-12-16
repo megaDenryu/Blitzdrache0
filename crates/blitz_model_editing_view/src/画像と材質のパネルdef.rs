@@ -89,17 +89,14 @@ impl 画像と材質のパネル {
         }
     }
 
-    /// 映しているファイルの識別子(映していなければ None)。
     pub(crate) fn 映すファイル(&self) -> Option<開いている編集ファイルの識別子> {
         self.映すファイル
     }
 
-    /// 選んでいる画像。選んでいなければ None。
     pub(crate) fn 選んだ画像(&self) -> Option<画像の識別子> {
         self.選んだ画像
     }
 
-    /// 選んでいる材質。選んでいなければ None。
     pub(crate) fn 選んだ材質(&self) -> Option<材質の識別子> {
         self.選んだ材質
     }
@@ -109,12 +106,10 @@ impl 画像と材質のパネル {
         &self.確定前
     }
 
-    /// 空の画像と新しい材質の下書き。
     pub(crate) fn 下書き(&self) -> &画像と材質の下書き {
         &self.下書き
     }
 
-    /// 選んでいる画像を置き換えた値。
     #[must_use]
     pub(crate) fn with選んだ画像(&self, 選んだ画像: Option<画像の識別子>) -> Self {
         Self { 選んだ画像, ..self.clone() }
@@ -130,13 +125,11 @@ impl 画像と材質のパネル {
         }
     }
 
-    /// 確定前の欄の変更を置き換えた値。
     #[must_use]
     pub(crate) fn with確定前(&self, 確定前: 確定前の欄の変更<画像と材質の欄>) -> Self {
         Self { 確定前, ..self.clone() }
     }
 
-    /// 下書きを置き換えた値。
     #[must_use]
     pub(crate) fn with下書き(&self, 下書き: 画像と材質の下書き) -> Self {
         Self { 下書き, ..self.clone() }

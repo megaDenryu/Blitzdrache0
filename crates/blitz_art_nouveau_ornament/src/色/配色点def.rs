@@ -20,12 +20,10 @@ impl 配色点 {
         Self { 位置, 色 }
     }
 
-    /// グラデーションの上の位置(始めで0・終わりで1)。
     pub const fn 位置(&self) -> f64 {
         self.位置
     }
 
-    /// その位置の色。
     pub const fn 色(&self) -> 色 {
         self.色
     }

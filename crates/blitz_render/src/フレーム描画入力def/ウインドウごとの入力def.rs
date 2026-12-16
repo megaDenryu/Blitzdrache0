@@ -41,13 +41,11 @@ impl<'a> ウインドウごとの入力<'a> {
         Self { ui描画: None, 視点の並び }
     }
 
-    /// そのウインドウのUIの描画データを差し替えた値を返す。
     #[must_use]
     pub fn with_ui描画(self, ui描画: Option<UI描画データ>) -> Self {
         Self { ui描画, ..self }
     }
 
-    /// そのウインドウのUIの描画データ。
     pub fn ui描画(&self) -> Option<&UI描画データ> {
         self.ui描画.as_ref()
     }
@@ -97,7 +95,6 @@ impl<'a> メインでないウインドウの入力<'a> {
         }
     }
 
-    /// そのウインドウのUIの描画データを差し替えた値を返す。
     #[must_use]
     pub fn with_ui描画(self, ui描画: Option<UI描画データ>) -> Self {
         Self { ui描画, ..self }

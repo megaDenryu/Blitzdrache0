@@ -36,17 +36,14 @@ pub struct 結論を導くためのルール {
 }
 
 impl 設計ルール {
-    /// 名前と命題から設計ルールを組む。
     pub fn new(名前: &str, 命題: 命題) -> Self {
         Self { 名前: 名前.to_string(), 命題 }
     }
 
-    /// 設計ルールの名前。
     pub fn 名前(&self) -> &str {
         &self.名前
     }
 
-    /// 検証器へ渡す命題。
     pub fn 命題(&self) -> &命題 {
         &self.命題
     }
@@ -61,12 +58,10 @@ impl 結論を導くためのルール {
         }
     }
 
-    /// ルールの名前。
     pub fn 名前(&self) -> &str {
         &self.名前
     }
 
-    /// ルールが導く結論の命題。
     pub fn 結論(&self) -> &命題 {
         &self.結論
     }

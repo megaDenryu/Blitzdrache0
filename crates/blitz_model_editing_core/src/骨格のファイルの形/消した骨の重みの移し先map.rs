@@ -31,12 +31,10 @@ impl 消した骨の重みの移し先Map {
         self.移し先map.iter().map(|(消した骨, 移し先)| 消した骨の重みの移し先の行::from消した骨と移し先(*消した骨, *移し先))
     }
 
-    /// 消した骨の重みの移し先。表に無い骨なら `None` を返す。
     pub fn find移し先(&self, 消した骨: 骨の識別子) -> Option<消した骨の重みの移し先> {
         self.移し先map.get(&消した骨).copied()
     }
 
-    /// 消した骨の行の数。
     pub fn 行の数(&self) -> usize {
         self.移し先map.len()
     }

@@ -5,7 +5,6 @@ use ash::vk;
 
 use crate::vulkan::frame::画像とビュー;
 
-/// 残しておいた絵の有無とは、残しておく3Dの絵へ書いたフレームを提示まで届けたかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 残しておいた絵の有無 {
     無い, // 確保した直後か、寸法を変えて作り直した直後。中身もレイアウトも定まっていない

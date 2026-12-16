@@ -16,7 +16,6 @@ use super::super::error::規約検査Error;
 use super::super::violation::違反;
 use super::super::原文の字句解析;
 
-/// 鍵と見なす文言の終わりの字。
 const 鍵の終わりの字: char = '=';
 
 pub(super) fn try_find登録の無い鍵(読み手: &リポジトリの中のソースの読み手, 登録済みの文言一覧: &[&str], 対象ファイル一覧: &[&str]) -> Result<Vec<違反>, 規約検査Error> {

@@ -16,7 +16,6 @@ pub(crate) struct 形の材料の組み立て<'a> {
 }
 
 impl<'a> 形の材料の組み立て<'a> {
-    /// glTF の材質の列と、材質と画像の収集器から作る。
     pub(crate) fn from材質と収集器(材質list: Vec<Material<'a>>, 収集器: 材質と画像の収集器<'a>) -> Self {
         Self { 材質list, 収集器 }
     }
@@ -61,7 +60,6 @@ impl<'a> 形の材料の組み立て<'a> {
         Ok(割り当てlist.iter().any(Option::is_some).then_some(割り当てlist))
     }
 
-    /// 集めた材質の材料の列と、画像の材料の列を返す。
     pub(crate) fn into材質と画像の列(self) -> (Vec<材質の材料>, Vec<画像の材料>) {
         self.収集器.into列()
     }

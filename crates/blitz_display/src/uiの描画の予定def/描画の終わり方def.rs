@@ -4,10 +4,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_render::{UIだけの描画の結果, 描画結果, 見送り理由};
 
-/// 描画の終わり方とは、1回の描画が提示したか、最小化中のために見送ったか、ほかの理由で見送ったかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 描画の終わり方 {
-    /// 絵を提示した。
     提示した,
     /// 最小化中以外の理由で見送った。描き直す。
     見送った,

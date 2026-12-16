@@ -13,7 +13,6 @@ impl M不変Data for 拡大の倍率 {}
 impl MValueObject for 拡大の倍率 {}
 
 impl 拡大の倍率 {
-    /// 横の倍率と縦の倍率から作る。
     pub const fn from横と縦(横: f64, 縦: f64) -> Self {
         Self { 横, 縦 }
     }
@@ -23,12 +22,10 @@ impl 拡大の倍率 {
         Self { 横: 倍率, 縦: 倍率 }
     }
 
-    /// 横の向きの倍率。
     pub const fn 横(&self) -> f64 {
         self.横
     }
 
-    /// 縦の向きの倍率。
     pub const fn 縦(&self) -> f64 {
         self.縦
     }

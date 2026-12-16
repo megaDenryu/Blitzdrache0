@@ -9,7 +9,6 @@ use super::super::簡単な描き方のパス::簡単な描き方の背景の色
 use crate::vulkan::frame::record::簡単な描き方の視点の命令を積む材料def::簡単な描き方の視点の命令を積む材料;
 use crate::vulkan::graph;
 
-/// 1つの視点のシーンを描く色の画像と深度の、登録済みのハンドル。
 #[derive(Clone, Copy)]
 pub(super) struct 色と深度の画像ハンドル {
     pub(super) 色: graph::画像ハンドル, // シーンと粒子が描く。簡単な描き方では仕上げが標本する

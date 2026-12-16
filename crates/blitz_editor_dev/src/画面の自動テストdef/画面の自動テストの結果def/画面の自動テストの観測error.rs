@@ -22,7 +22,6 @@ impl M不変Data for 画面の自動テストの観測Error {}
 impl MValueObject for 画面の自動テストの観測Error {}
 
 impl 画面の自動テストの観測Error {
-    /// 自動露出の観測を読み戻したときのレンダラーの失敗から作る。
     pub(crate) fn fromレンダラーerror(理由: &レンダラーError) -> Self {
         Self::自動露出の観測を読み戻せない(理由.to_string())
     }

@@ -36,7 +36,6 @@ impl M不変Data for UIを描いた範囲 {}
 impl MValueObject for UIを描いた範囲 {}
 
 impl UIを描いた範囲 {
-    /// UIが覆う物理画素の矩形のListから作る。
     pub fn from_uiが覆う物理画素の矩形list(矩形list: impl IntoIterator<Item = UIが覆う物理画素の矩形>) -> Self {
         Self {
             矩形list: 矩形list.into_iter().collect(),

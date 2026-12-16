@@ -5,12 +5,9 @@ use std::path::PathBuf;
 use super::絶対ディレクトリパスdef::絶対ディレクトリパス;
 use super::絶対ファイルパスdef::絶対ファイルパス;
 
-/// ディレクトリの直下に在った1件。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ディレクトリの中の項目 {
-    /// 直下のディレクトリ。
     ディレクトリ(絶対ディレクトリパス),
-    /// 直下のファイル(ディレクトリでないもの)。
     ファイル(絶対ファイルパス),
 }
 

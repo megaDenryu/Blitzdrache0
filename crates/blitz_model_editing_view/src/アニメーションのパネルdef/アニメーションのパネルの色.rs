@@ -13,12 +13,10 @@ pub(super) fn 印の塗りの色(仮の位置か: bool) -> 色 {
     色::from_rgba_unmultiplied(240, 200, 80, if 仮の位置か { 110 } else { 255 })
 }
 
-/// キーフレームの印の枠の色。
 pub(super) fn 印の枠の色() -> 色 {
     色::from_rgba_unmultiplied(0, 0, 0, 153)
 }
 
-/// 選んでいるキーフレームの印の枠の色。
 pub(super) fn 選んでいる印の枠の色() -> 色 {
     色::from_rgb(0xf5, 0x9e, 0x0b)
 }

@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::封鎖できる経路::封鎖できる経路の識別子;
 
-/// 経路の指定が地図と食い違った理由。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum 経路の指定Error {
     #[error("経路{経路:?}は地図に無い(経路の開閉の状態と開閉の命令が指す経路は、規則の地図に在る封鎖できる経路でなければならない)")]

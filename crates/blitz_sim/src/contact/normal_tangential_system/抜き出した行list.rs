@@ -9,7 +9,6 @@ use blitz_collision::接触点集合::接触点の上限;
 use super::system::接触点集合の法線と接線の連立方程式;
 use super::法線と接線の連立方程式の有効集合def::法線と接線の連立方程式の有効集合;
 
-/// 抜き出した連立方程式の1行が、どの接触点のどちらの拘束から来たか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 抜き出した行の持ち主 {
     /// その接触点の法線の隔たりを動かさない行である。
@@ -18,7 +17,6 @@ pub(super) enum 抜き出した行の持ち主 {
     接線の行を持つ点(usize),
 }
 
-/// 有効集合に絞った行の並び。
 pub(super) struct 抜き出した行List {
     法線の行のもとの点の番号: [usize; 接触点の上限],
     法線の行の数: usize,

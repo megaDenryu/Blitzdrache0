@@ -22,7 +22,6 @@ impl パイプラインレイアウト {
         Ok(Self(unsafe { 確保係.論理デバイス().create_pipeline_layout(&create_info, None)? }))
     }
 
-    /// パイプライン生成・ディスクリプタセットの束縛・プッシュ定数の積み込みへ渡す境界。
     pub(crate) const fn レイアウトのハンドル(&self) -> vk::PipelineLayout {
         self.0
     }

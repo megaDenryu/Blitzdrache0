@@ -16,7 +16,6 @@ use crate::renderer::ウインドウのハンドルの元;
 use crate::renderer::ウインドウの描画先def::ウインドウの描画先;
 use crate::vulkan::gpuの装置::GPUの装置;
 
-/// ウインドウの描画先を出し入れする間と、ウインドウの寸法の変更を受け取る間だけ、レンダラーの要るフィールドだけを借りた値。
 pub struct 借りたウインドウの描画先の表<'a> {
     pub(in crate::renderer) 装置: &'a GPUの装置,
     pub(in crate::renderer) 表: &'a mut ウインドウの描画先の表,

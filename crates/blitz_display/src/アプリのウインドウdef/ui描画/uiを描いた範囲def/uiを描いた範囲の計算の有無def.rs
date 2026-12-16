@@ -6,7 +6,6 @@ use egui::epaint::ClippedShape;
 
 use super::図形が描く範囲::{calc図形が描く範囲, 図形が描く論理座標の範囲};
 
-/// UIを描いた範囲の計算の有無とは、UIの実行ごとにメインのウインドウにUIを描いた範囲を計算するか、しないかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UIを描いた範囲の計算の有無 {
     /// 計算し、UIの描画出力に載せる。

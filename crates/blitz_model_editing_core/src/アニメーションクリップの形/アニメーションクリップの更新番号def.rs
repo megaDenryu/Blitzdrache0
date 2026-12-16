@@ -12,7 +12,6 @@ impl M不変Data for アニメーションクリップの更新番号 {}
 impl MValueObject for アニメーションクリップの更新番号 {}
 
 impl アニメーションクリップの更新番号 {
-    /// 番号。
     pub const fn 番号(&self) -> u64 {
         self.0
     }

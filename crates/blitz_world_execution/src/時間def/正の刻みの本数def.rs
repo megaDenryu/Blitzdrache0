@@ -9,7 +9,6 @@ use std::num::NonZeroU64;
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 1以上の固定刻みの本数。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(transparent)]
 pub struct 正の刻みの本数(NonZeroU64);

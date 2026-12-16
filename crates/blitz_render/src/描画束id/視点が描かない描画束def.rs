@@ -19,7 +19,6 @@ impl M不変Data for 視点が描かない描画束 {}
 impl MValueObject for 視点が描かない描画束 {}
 
 impl 視点が描かない描画束 {
-    /// その番号の束を、この視点で描かないか。
     pub(crate) fn 描かないか(self, 束id: 描画束ID) -> bool {
         match self {
             Self::無い => false,

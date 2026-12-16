@@ -6,7 +6,6 @@ use super::{成長の割合, 茎の姿};
 use crate::幾何::三次曲線;
 use crate::色::色;
 
-/// 茎の太さと色とは、1本の茎の根元の太さ・先の太さ・芯の色のことである。
 #[derive(Debug, Clone, Copy)]
 pub(super) struct 茎の太さと色 {
     根元の太さ: f64,
@@ -17,7 +16,6 @@ pub(super) struct 茎の太さと色 {
 impl M不変Data for 茎の太さと色 {}
 
 impl 茎の太さと色 {
-    /// 根元の太さ・先の太さ・芯の色から作る。
     pub(super) const fn from根元の太さと先の太さと芯の色(根元の太さ: f64, 先の太さ: f64, 芯の色: 色) -> Self {
         Self { 根元の太さ, 先の太さ, 芯の色 }
     }

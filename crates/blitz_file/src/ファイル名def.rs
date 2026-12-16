@@ -12,7 +12,6 @@ use super::名前の字の検査;
 use super::名前を作れない理由def::名前の生成Error;
 use super::拡張子def::拡張子;
 
-/// ファイル1つの名前。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ファイル名(Cow<'static, str>);
 

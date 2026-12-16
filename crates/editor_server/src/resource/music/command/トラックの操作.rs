@@ -11,7 +11,6 @@ use crate::resource::数値の確認::check小数が範囲内であること;
 use crate::resource::検証error::資源の確認Error;
 use crate::resource::{コード進行参照, 楽器};
 
-/// トラックの楽器を変えるとは、名指したトラックが鳴らす音色を差し替える操作コマンドのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct トラックの楽器を変える {

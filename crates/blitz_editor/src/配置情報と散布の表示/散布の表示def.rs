@@ -12,7 +12,6 @@ pub(crate) struct 散布の表示 {
 }
 
 impl 散布の表示 {
-    /// 散布の個体を映していない表示。
     pub(crate) fn empty() -> Self {
         Self { 散布: 散布の個体List::empty() }
     }
@@ -35,7 +34,6 @@ impl 散布の表示 {
         }
     }
 
-    /// 今の散布の個体List。
     pub(crate) fn 散布の個体list(&self) -> &散布の個体List {
         &self.散布
     }

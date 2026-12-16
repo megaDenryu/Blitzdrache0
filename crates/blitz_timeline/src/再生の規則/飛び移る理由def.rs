@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 飛び移る理由とは、再生位置が連続せずに動いた理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 飛び移る理由 {
     /// 利用者が再生位置のつまみを動かした。飛び越えるシグナルは起こさず、丸ごと越えたクリップの呼び出しも呼ばない。

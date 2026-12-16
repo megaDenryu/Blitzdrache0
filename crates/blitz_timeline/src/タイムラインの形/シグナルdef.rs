@@ -17,12 +17,10 @@ impl M不変Data for シグナル {}
 impl MValueObject for シグナル {}
 
 impl シグナル {
-    /// 時刻と種類の名前と種類のデータから、シグナルを作る。
     pub fn from時刻と種類とデータ(時刻: タイムラインの時刻, 種類: Option<種類の名前>, データ: 種類のデータ) -> Self {
         Self { 時刻, 種類, データ }
     }
 
-    /// シグナルの時刻。
     pub fn 時刻(&self) -> タイムラインの時刻 {
         self.時刻
     }

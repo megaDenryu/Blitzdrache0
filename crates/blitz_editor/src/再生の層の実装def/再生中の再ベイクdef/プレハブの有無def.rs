@@ -14,7 +14,6 @@ pub(in crate::再生の層の実装def) enum プレハブの有無 {
 }
 
 impl プレハブの有無 {
-    /// 読んだプレハブから判定する。
     pub(in crate::再生の層の実装def) fn from読んだプレハブ(プレハブ: &読んだプレハブ) -> Self {
         if プレハブ.プレハブlist().is_empty() { Self::無い } else { Self::ある }
     }

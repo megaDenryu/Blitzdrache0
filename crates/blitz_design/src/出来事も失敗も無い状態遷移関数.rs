@@ -16,12 +16,10 @@ use crate::設計解釈マーカー::{MModelState, MParameter, MStateMachineComm
 pub struct Mコマンドで決まる状態遷移関数<状態: MModelState, コマンド: MStateMachineCommandInput>(fn(状態, &コマンド) -> 状態);
 
 impl<状態: MModelState, コマンド: MStateMachineCommandInput> Mコマンドで決まる状態遷移関数<状態, コマンド> {
-    /// 関数をコマンドで決まる状態遷移の役割で包む。
     pub const fn new(関数: fn(状態, &コマンド) -> 状態) -> Self {
         Self(関数)
     }
 
-    /// 包んだ関数へ状態とコマンドを渡し、次の状態を得る。
     pub fn 呼び出す(&self, 状態: 状態, コマンド: &コマンド) -> 状態 {
         (self.0)(状態, コマンド)
     }
@@ -32,12 +30,10 @@ impl<状態: MModelState, コマンド: MStateMachineCommandInput> Mコマンド
 pub struct M読むだけの入力で決まる状態遷移関数<状態: MModelState, 規則: MStateMachineReadOnlyInput>(fn(状態, &規則) -> 状態);
 
 impl<状態: MModelState, 規則: MStateMachineReadOnlyInput> M読むだけの入力で決まる状態遷移関数<状態, 規則> {
-    /// 関数を読むだけの入力で決まる状態遷移の役割で包む。
     pub const fn new(関数: fn(状態, &規則) -> 状態) -> Self {
         Self(関数)
     }
 
-    /// 包んだ関数へ状態と規則を渡し、次の状態を得る。
     pub fn 呼び出す(&self, 状態: 状態, 規則: &規則) -> 状態 {
         (self.0)(状態, 規則)
     }
@@ -48,12 +44,10 @@ impl<状態: MModelState, 規則: MStateMachineReadOnlyInput> M読むだけの�
 pub struct M読むだけの入力とParameterで決まる状態遷移関数<状態: MModelState, 規則: MStateMachineReadOnlyInput, パラメータ: MParameter>(fn(状態, &規則, パラメータ) -> 状態);
 
 impl<状態: MModelState, 規則: MStateMachineReadOnlyInput, パラメータ: MParameter> M読むだけの入力とParameterで決まる状態遷移関数<状態, 規則, パラメータ> {
-    /// 関数を読むだけの入力とParameterで決まる状態遷移の役割で包む。
     pub const fn new(関数: fn(状態, &規則, パラメータ) -> 状態) -> Self {
         Self(関数)
     }
 
-    /// 包んだ関数へ状態と規則と状態遷移パラメータを渡し、次の状態を得る。
     pub fn 呼び出す(&self, 状態: 状態, 規則: &規則, パラメータ: パラメータ) -> 状態 {
         (self.0)(状態, 規則, パラメータ)
     }

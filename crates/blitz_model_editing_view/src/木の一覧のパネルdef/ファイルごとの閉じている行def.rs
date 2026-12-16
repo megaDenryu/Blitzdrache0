@@ -24,12 +24,10 @@ impl<鍵: Clone> M不変Data for ファイルごとの閉じている行<鍵> {}
 impl<鍵: Clone + PartialEq> MValueObject for ファイルごとの閉じている行<鍵> {}
 
 impl<鍵: Copy + Ord> ファイルごとの閉じている行<鍵> {
-    /// そのファイルで、その行を閉じているか。
     pub(super) fn 閉じているか(&self, ファイル: 開いている編集ファイルの識別子, 行: 木の一覧の行の鍵<鍵>) -> bool {
         self.閉じている行map.get(&ファイル).is_some_and(|行set| 行set.contains(&行))
     }
 
-    /// そのファイルの行の開閉を切り替えた値。閉じていれば開き、開いていれば閉じる。
     #[must_use]
     pub(super) fn with開閉を切り替えた値(&self, ファイル: 開いている編集ファイルの識別子, 行: 木の一覧の行の鍵<鍵>) -> Self {
         let mut 閉じている行map = self.閉じている行map.clone();

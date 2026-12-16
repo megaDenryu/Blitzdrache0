@@ -48,7 +48,6 @@ impl 参照の候補List {
         self.候補list.iter().find(|候補| 候補.先() == 先)
     }
 
-    /// 候補が1つも無いか。
     pub(in super::super) fn 候補が無いか(&self) -> bool {
         self.候補list.is_empty()
     }

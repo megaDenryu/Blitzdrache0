@@ -22,7 +22,6 @@ pub enum 見せる欄の値 {
     角度(ラジアン),
     /// 0から始まる番号。
     番号(見せる番号),
-    /// 今の名前と、選べる名前の一覧。
     選択肢(見せる選択肢),
     /// 表示だけの文。
     文(String),
@@ -37,7 +36,6 @@ impl 見せる欄の値 {
         std::mem::discriminant(self) == std::mem::discriminant(他)
     }
 
-    /// 長さの値なら中身を、そうでなければ `None` を返す。
     pub fn as長さ(&self) -> Option<大域メートル> {
         match self {
             Self::長さ(長さ) => Some(*長さ),
@@ -45,7 +43,6 @@ impl 見せる欄の値 {
         }
     }
 
-    /// 角度の値なら中身を、そうでなければ `None` を返す。
     pub fn as角度(&self) -> Option<ラジアン> {
         match self {
             Self::角度(角度) => Some(*角度),
@@ -53,7 +50,6 @@ impl 見せる欄の値 {
         }
     }
 
-    /// 番号の値なら中身を、そうでなければ `None` を返す。
     pub fn as番号(&self) -> Option<見せる番号> {
         match self {
             Self::番号(番号) => Some(*番号),
@@ -61,7 +57,6 @@ impl 見せる欄の値 {
         }
     }
 
-    /// 選択肢の値なら中身を貸し、そうでなければ `None` を返す。
     pub fn as選択肢(&self) -> Option<&見せる選択肢> {
         match self {
             Self::選択肢(選択肢) => Some(選択肢),
@@ -69,7 +64,6 @@ impl 見せる欄の値 {
         }
     }
 
-    /// 文の値なら中身を貸し、そうでなければ `None` を返す。
     pub fn as文(&self) -> Option<&str> {
         match self {
             Self::文(文) => Some(文),

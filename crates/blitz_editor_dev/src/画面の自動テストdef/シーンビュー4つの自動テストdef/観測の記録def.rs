@@ -30,7 +30,6 @@ impl 観測の記録 {
         self.決めた番号.as_ref()
     }
 
-    /// 待つ観測の判定をまだ終えていないか。
     pub(super) fn まだ受けていないか(&self, 待つ: 待つ観測) -> bool {
         !self.受けた観測.contains(&待つ)
     }

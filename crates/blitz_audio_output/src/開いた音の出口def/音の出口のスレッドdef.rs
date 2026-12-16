@@ -9,7 +9,6 @@ use super::cpalの出口;
 use super::声の受け渡し所def::声の受け渡し所;
 use crate::音の出口を開けないError;
 
-/// 音の出口のスレッドとは、音の出口のストリームを作って持ち続けるスレッドのハンドルと、そのスレッドへ終了を知らせる送信側の組のことである。
 #[derive(Debug)]
 pub(super) struct 音の出口のスレッド {
     終了通知の送信側: Sender<()>,

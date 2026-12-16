@@ -3,7 +3,6 @@
 
 use blitz_editor_view::作業の種類Kind;
 
-/// 作業の保存の形とは、保存したファイルに書く、作業の名前の表記のことである。
 #[derive(Clone, Copy, serde::Serialize, serde::Deserialize)]
 pub(super) enum 作業の保存の形 {
     シーンの作業,
@@ -11,7 +10,6 @@ pub(super) enum 作業の保存の形 {
 }
 
 impl 作業の保存の形 {
-    /// 作業から作る。
     pub(super) fn from作業(作業: 作業の種類Kind) -> Self {
         match 作業 {
             作業の種類Kind::シーンの作業 => Self::シーンの作業,
@@ -19,7 +17,6 @@ impl 作業の保存の形 {
         }
     }
 
-    /// 作業へ変える。
     pub(super) fn to作業(self) -> 作業の種類Kind {
         match self {
             Self::シーンの作業 => 作業の種類Kind::シーンの作業,

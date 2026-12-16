@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::茎の名前;
 
-/// 場面の配置Errorとは、場面の定義をパネルへ当てはめられない理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 場面の配置Error {
     /// 後から付ける部品の付け先の名前が、どの根の茎の名前でもない。

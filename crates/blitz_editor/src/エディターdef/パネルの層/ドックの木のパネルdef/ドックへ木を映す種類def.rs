@@ -7,7 +7,6 @@ use blitz_chunk_editing_core::世界のファイルの種類;
 use blitz_editor_view::{ファイルを映すパネルの名乗り, ファイルを映すパネルの識別子, 保存キー};
 use blitz_prefab_editing_core::プレハブの種類;
 
-/// ドックの持ち主が映すファイルとは、ドックの木の一覧とインスペクターの持ち主が、モデル編集のパネルが映しているプレハブを映すか、開いている世界のファイルを映すかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super::super) enum ドックの持ち主が映すファイル {
     映しているプレハブ,
@@ -16,11 +15,8 @@ pub(in super::super::super) enum ドックの持ち主が映すファイル {
 
 /// ドックへ木を映す種類とは、ゲームオブジェクトの木を持つファイルの種類が、ドックの木の一覧とインスペクターの持ち主の名乗りと、持ち主が映すファイルの決め方を答える約束のことである。
 pub(in super::super::super) trait ドックへ木を映す種類: std::fmt::Debug + Clone + PartialEq + Default + 'static {
-    /// 持ち主が映すファイルの決め方。
     const 映すファイル: ドックの持ち主が映すファイル;
-    /// 木の一覧の持ち主の名乗り。
     const 木の一覧の名乗り: ファイルを映すパネルの名乗り;
-    /// インスペクターの持ち主の名乗り。
     const インスペクターの名乗り: ファイルを映すパネルの名乗り;
 }
 

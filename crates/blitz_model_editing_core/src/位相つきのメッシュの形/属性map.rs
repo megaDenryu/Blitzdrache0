@@ -26,12 +26,10 @@ impl 属性Map {
         Self { map }
     }
 
-    /// 指定した鍵の値の列を返す。無ければ `None` を返す。
     pub fn 値list(&self, 鍵: &属性の鍵) -> Option<&属性の値List> {
         self.map.get(鍵)
     }
 
-    /// 全部の属性を、鍵の順に取り出す。
     pub fn iter鍵と値list(&self) -> impl Iterator<Item = (&属性の鍵, &属性の値List)> {
         self.map.iter()
     }

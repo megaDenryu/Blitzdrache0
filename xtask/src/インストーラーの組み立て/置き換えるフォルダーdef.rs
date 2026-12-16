@@ -8,7 +8,6 @@ use std::path::PathBuf;
 use super::パスの置き換えdef::{パスの置き換え, 置き換え後の表記};
 use super::リポジトリルートdef::リポジトリルート;
 
-/// 利用者のフォルダを指す環境変数。
 const 利用者のフォルダの環境変数: &str = "USERPROFILE";
 /// cargo のフォルダ(依存のソースを展開するフォルダーを含む)を指す環境変数。
 const CARGOのフォルダの環境変数: &str = "CARGO_HOME";

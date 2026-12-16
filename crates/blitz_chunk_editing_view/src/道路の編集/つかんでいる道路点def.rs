@@ -17,12 +17,10 @@ impl M不変Data for つかんでいる道路点 {}
 impl MValueObject for つかんでいる道路点 {}
 
 impl つかんでいる道路点 {
-    /// つかんだ直後の、まだ動かしていない道路点。
     pub(crate) fn つかんだ直後(点の指定: 道路点の指定) -> Self {
         Self { 点の指定, 動かした位置: None }
     }
 
-    /// つかんでいる道路点の指定。
     pub(crate) fn 点の指定(&self) -> 道路点の指定 {
         self.点の指定
     }
@@ -32,7 +30,6 @@ impl つかんでいる道路点 {
         self.動かした位置
     }
 
-    /// 位置へ動かした値。
     pub(crate) fn 位置へ動かした値(self, 位置: 道路の制御点) -> Self {
         Self { 動かした位置: Some(位置), ..self }
     }
@@ -54,12 +51,10 @@ impl M不変Data for 動かした道路点 {}
 impl MValueObject for 動かした道路点 {}
 
 impl 動かした道路点 {
-    /// 動かした道路点の指定。
     pub(crate) fn 点の指定(&self) -> 道路点の指定 {
         self.点の指定
     }
 
-    /// 動かした後の位置。
     pub(crate) fn 位置(&self) -> 道路の制御点 {
         self.位置
     }

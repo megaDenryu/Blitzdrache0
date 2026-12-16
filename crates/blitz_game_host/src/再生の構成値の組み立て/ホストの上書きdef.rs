@@ -48,49 +48,41 @@ pub struct ホストの上書き {
 }
 
 impl ホストの上書き {
-    /// ライティングの上書きを置き換える。
     #[must_use]
     pub fn withライティング(self, ライティング: ライティングの上書き) -> Self {
         Self { ライティング, ..self }
     }
 
-    /// 見え方の上書きを置き換える。
     #[must_use]
     pub fn with見え方(self, 見え方: 見え方の上書き) -> Self {
         Self { 見え方, ..self }
     }
 
-    /// 平行移動の上書きを置き換える。
     #[must_use]
     pub fn with平行移動(self, 平行移動: 平行移動の上書き) -> Self {
         Self { 平行移動, ..self }
     }
 
-    /// 選別の上書きを置き換える。
     #[must_use]
     pub fn with選別(self, 選別: 選別の上書き) -> Self {
         Self { 選別, ..self }
     }
 
-    /// 初期時刻を指定する。
     #[must_use]
     pub fn with初期時刻(self, 初期時刻: 世界時刻) -> Self {
         Self { 初期時刻: Some(初期時刻), ..self }
     }
 
-    /// 時間倍率を指定する。
     #[must_use]
     pub fn with時間倍率(self, 時間倍率: 時間倍率) -> Self {
         Self { 時間倍率: Some(時間倍率), ..self }
     }
 
-    /// 刻みの進め方の上書きを置き換える。
     #[must_use]
     pub fn with刻みの進め方(self, 刻みの進め方: 刻みの進め方の上書き) -> Self {
         Self { 刻みの進め方, ..self }
     }
 
-    /// 自動露出の経過秒の上書きを置き換える。
     #[must_use]
     pub fn with自動露出の経過秒(self, 自動露出の経過秒: 自動露出の経過秒の上書き) -> Self {
         Self { 自動露出の経過秒, ..self }

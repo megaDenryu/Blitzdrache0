@@ -18,7 +18,6 @@ impl 層の名前 {
         利用者が付ける名前::try_from文字列(文字列).map(Self)
     }
 
-    /// 層の名前の文字列。
     pub fn 文字列(&self) -> &str {
         self.0.文字列()
     }

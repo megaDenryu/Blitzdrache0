@@ -26,7 +26,6 @@ pub enum 布の工程 {
 
 impl M不変Data for 布の工程 {}
 
-/// 布の工程の数。
 pub(super) const 工程の数: usize = 13;
 
 impl 布の工程 {
@@ -47,7 +46,6 @@ impl 布の工程 {
         布の工程::頂点生成,
     ];
 
-    /// その工程のシェーダーの入口の関数の名前。
     pub fn エントリ名(self) -> &'static CStr {
         match self {
             布の工程::介入 => c"interventionMain",

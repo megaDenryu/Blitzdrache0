@@ -15,7 +15,6 @@ use blitz_math::ローカル;
 use super::error::静的物理形状の生成Error;
 use super::静的な衝突対象def::静的な衝突対象;
 
-/// 1つのチャンクに属する静的な衝突対象をすべて束ねた集まり。
 #[derive(Debug, Clone, PartialEq)]
 pub struct チャンクの静的物理形状 {
     衝突対象一覧: Vec<静的な衝突対象>,
@@ -57,12 +56,10 @@ impl チャンクの静的物理形状 {
         &self.衝突対象一覧
     }
 
-    /// 束ねている静的な衝突対象の件数。
     pub fn 衝突対象数(&self) -> usize {
         self.衝突対象一覧.len()
     }
 
-    /// 全衝突対象の子形状を合わせた件数。
     pub fn 子形状の総数(&self) -> usize {
         self.衝突対象一覧.iter().map(|対象| 対象.子形状一覧().len()).sum()
     }

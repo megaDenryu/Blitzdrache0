@@ -14,7 +14,6 @@ impl M不変Data for 人物のつながり {}
 impl MValueObject for 人物のつながり {}
 
 impl 人物のつながり {
-    /// つながりの List から作る。
     pub fn new(相手list: Vec<つながりの相手>) -> Self {
         Self { 相手list }
     }

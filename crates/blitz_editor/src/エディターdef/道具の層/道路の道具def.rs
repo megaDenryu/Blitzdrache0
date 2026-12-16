@@ -30,7 +30,6 @@ pub(super) struct 道路の道具 {
 }
 
 impl 道路の道具 {
-    /// 名乗り(道作成か道編集)と道路の操作Kindから作る。
     pub(super) fn new(名乗り: 道具の名乗り, 種類: 道路の操作Kind) -> Self {
         Self {
             名乗り, 種類, 問い合わせた点: None

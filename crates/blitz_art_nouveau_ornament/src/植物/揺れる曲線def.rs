@@ -16,7 +16,6 @@ pub(super) struct 揺れる曲線 {
 impl M不変Data for 揺れる曲線 {}
 
 impl 揺れる曲線 {
-    /// 元の曲線・親の茎の上の付け根・揺れの係数から作る。
     pub(super) const fn from元と付け根と揺れ(元: 三次曲線, 付け根: f64, 揺れ: f64) -> Self {
         Self { 元, 付け根, 揺れ }
     }

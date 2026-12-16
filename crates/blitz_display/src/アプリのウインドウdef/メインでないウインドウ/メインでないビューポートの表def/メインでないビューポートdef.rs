@@ -15,7 +15,6 @@ pub(super) struct メインでないビューポート {
 }
 
 impl メインでないビューポート {
-    /// egui が初めて開くよう求めたときの設定から、OS のウインドウを作る前のビューポートを作る。
     pub(super) fn from設定(設定: egui::ViewportBuilder) -> Self {
         Self {
             積み重ねた設定: 設定,

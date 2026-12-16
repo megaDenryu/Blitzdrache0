@@ -9,7 +9,6 @@
 //! 「同じ操作列なら同じ答え」より強い「同じ集合なら同じ並び」にする。
 //! 参照: `_doc/設計/世界の形と衝突基盤.md`「判断14: 決定性の維持」
 
-/// 索引の利用者が動く形1つへ与える番号。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 動く形の識別子(u64);
 
@@ -19,7 +18,6 @@ impl 動く形の識別子 {
         Self(番号)
     }
 
-    /// 利用者が決めた番号。
     pub fn 番号(&self) -> u64 {
         self.0
     }

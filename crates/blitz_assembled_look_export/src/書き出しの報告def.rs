@@ -10,7 +10,6 @@ pub struct 書き出しの報告 {
 }
 
 impl 書き出しの報告 {
-    /// 項目と、読めなかったプレハブから作る。
     pub(crate) fn from項目listと読めなかったプレハブlist(項目list: Vec<書き出しの項目>, 読めなかったプレハブlist: Vec<読めなかったプレハブ>) -> Self {
         Self {
             項目list, 読めなかったプレハブlist

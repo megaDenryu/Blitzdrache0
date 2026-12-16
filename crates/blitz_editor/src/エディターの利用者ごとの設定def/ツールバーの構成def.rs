@@ -27,7 +27,6 @@ struct 保存の形 {
     保存キー: Vec<String>,
 }
 
-/// ツールバーの構成のreadErrorとは、ツールバーの構成のファイルがあるのに読めなかった理由のことである。
 #[derive(Debug, Error)]
 pub(crate) enum ツールバーの構成のreadError {
     #[error("ファイルを読めなかった: {0}")]
@@ -60,7 +59,6 @@ impl 読めなかった理由の判定 for ツールバーの構成のreadError 
     }
 }
 
-/// ツールバーの構成のwriteErrorとは、ツールバーの構成をファイルへ書けなかった理由のことである。
 #[derive(Debug, Error)]
 pub(crate) enum ツールバーの構成のwriteError {
     #[error("構成を JSON へ書けなかった: {0}")]

@@ -18,7 +18,6 @@ impl ノードの行列 {
         Self { 列 }
     }
 
-    /// すべての成分が有限か。
     pub(crate) fn 全成分が有限か(&self) -> bool {
         self.列.iter().flatten().all(|成分| 成分.is_finite())
     }

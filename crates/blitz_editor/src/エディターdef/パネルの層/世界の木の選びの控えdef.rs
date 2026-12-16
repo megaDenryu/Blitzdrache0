@@ -6,7 +6,6 @@
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
-/// 開いている世界の木の選びとは、開いている世界のファイルの識別子と、そこで選んでいる世界の木のゲームオブジェクト(選んでいなければ無い)の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super) struct 開いている世界の木の選び {
     世界のファイル: 開いている編集ファイルの識別子,

@@ -29,7 +29,6 @@ impl 選択の材料 {
         }
     }
 
-    /// 選んだキーフレーム。
     pub(super) fn キーフレームset(&self) -> &BTreeSet<キーフレームの指定> {
         &self.キーフレームset
     }
@@ -39,7 +38,6 @@ impl 選択の材料 {
         self.ドラッグの時間差
     }
 
-    /// キーフレームを選んでいるか。
     pub(super) fn 選んでいるか(&self) -> bool {
         !self.キーフレームset.is_empty()
     }

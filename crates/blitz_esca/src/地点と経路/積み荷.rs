@@ -9,7 +9,6 @@ use super::種類::経路Kind;
 use super::通り口::通り口の指定;
 use super::開閉の予定::{経路の開閉, 経路の開閉の予定};
 
-/// 経路1本の種類・通り口・開閉の予定。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 経路の積み荷 {
     種類: 経路Kind,

@@ -36,7 +36,6 @@ impl 区域の中の移動Parameter {
     }
 }
 
-/// 区域の中の移動の結果。着いた地点と、着いた点と、途中で境目に遮られたかを持つ。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 区域の中の移動の結果 {
     地点: 地点の識別子,
@@ -65,7 +64,6 @@ impl 区域の中の移動の結果 {
     }
 }
 
-/// 区域の中の移動を始められなかった理由。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum 区域の中の移動Error {
     #[error("地点{地点:?}が地図に無い(旅行者がいる地点は、空間制約の地図に在る地点でなければならない)")]

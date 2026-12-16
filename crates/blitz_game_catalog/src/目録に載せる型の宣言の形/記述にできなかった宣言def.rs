@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::目録に載せる型の宣言の変換Error;
 
-/// 記述にできなかった宣言とは、目録に載せる型の一覧のうち、記述へ変えられなかった宣言1つの、Rust の型の名前と理由の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 記述にできなかった宣言 {
     rustの型の名前: &'static str, // std::any::type_name が返す名前
@@ -27,7 +26,6 @@ impl 記述にできなかった宣言 {
         self.rustの型の名前
     }
 
-    /// 記述へ変えられなかった理由。
     pub fn 理由(&self) -> &目録に載せる型の宣言の変換Error {
         &self.理由
     }

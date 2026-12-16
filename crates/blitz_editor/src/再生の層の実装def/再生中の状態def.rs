@@ -63,7 +63,6 @@ pub(super) struct 再生中の状態 {
 }
 
 impl 再生中の状態 {
-    /// ゲームへの入力を受け取っているか。
     pub(super) fn 入力を受け取っているか(&self) -> bool {
         self.入力.受け取っているか()
     }

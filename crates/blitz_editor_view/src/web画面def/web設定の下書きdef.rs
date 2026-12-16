@@ -3,36 +3,30 @@
 
 use super::web配信の設定def::{Web配信の待ち受け範囲, Web配信の設定};
 
-/// Web設定の下書きとは、作られた元の設定と、選んでいる待ち受け範囲の組のことである。
 pub(super) struct Web設定の下書き {
     元の設定: Web配信の設定,
     範囲: Web配信の待ち受け範囲,
 }
 
 impl Web設定の下書き {
-    /// 当てている設定と同じ内容の下書き。
     pub(super) fn from設定(設定: &Web配信の設定) -> Self {
         Self {
             元の設定: *設定, 範囲: 設定.範囲()
         }
     }
 
-    /// この下書きを作った元の設定。
     pub(super) fn 元の設定(&self) -> &Web配信の設定 {
         &self.元の設定
     }
 
-    /// 下書きを設定にする。
     pub(super) fn to設定(&self) -> Web配信の設定 {
         Web配信の設定::from範囲(self.範囲)
     }
 
-    /// 待ち受け範囲を選び直す。
     pub(super) fn 範囲を選ぶ(&mut self, 範囲: Web配信の待ち受け範囲) {
         self.範囲 = 範囲;
     }
 
-    /// 選んでいる待ち受け範囲。
     pub(super) fn 範囲(&self) -> Web配信の待ち受け範囲 {
         self.範囲
     }

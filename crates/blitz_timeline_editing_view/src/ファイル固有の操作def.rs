@@ -32,18 +32,15 @@ impl ファイル固有の操作 {
         self.選択
     }
 
-    /// 左ボタンで掴んでいるもの。
     pub(crate) fn 左ボタンのドラッグの状態(&self) -> 左ボタンのドラッグの状態 {
         self.左ボタン
     }
 
-    /// 選択対象だけを替えた値。
     #[must_use]
     pub(crate) fn with選択(self, 選択: Option<選択対象>) -> Self {
         Self { 選択, ..self }
     }
 
-    /// 左ボタンで掴んでいるものだけを替えた値。
     #[must_use]
     pub(crate) fn with左ボタン(self, 左ボタン: 左ボタンのドラッグの状態) -> Self {
         Self { 左ボタン, ..self }

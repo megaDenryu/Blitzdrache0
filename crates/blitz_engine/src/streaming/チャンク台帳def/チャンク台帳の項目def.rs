@@ -13,7 +13,6 @@ use crate::streaming::{
     チャンク集合差分def::{GPU転送完了結果, 準備完了結果},
 };
 
-/// 必要でなくなった項目を台帳が扱う行き先。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::streaming) enum 不要項目の反映結果 {
     即時削除,

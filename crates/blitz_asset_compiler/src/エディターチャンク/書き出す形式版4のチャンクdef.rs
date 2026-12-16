@@ -10,7 +10,6 @@ use crate::建物の格子ソース;
 pub const エディターチャンクソースに書く形式版: u32 = super::source::エディターチャンクソースの現在の形式版;
 const _: () = assert!(エディターチャンクソースに書く形式版 == 4);
 
-/// 書き出す形式版4のチャンクとは、高さ・重みのファイル名と建物・散布を持つ、直列化のための値である。
 #[derive(Debug, Serialize)]
 pub struct 書き出す形式版4のチャンク {
     形式版: u32,
@@ -40,7 +39,6 @@ impl 書き出す形式版4のチャンク {
         Self { 建物配置一覧: 建物配置list, ..self }
     }
 
-    /// このチャンクの建物配置が参照する格子の定義を埋め込む。
     #[must_use]
     pub fn with建物の格子list(self, 建物の格子list: Vec<建物の格子ソース>) -> Self {
         Self {
@@ -48,7 +46,6 @@ impl 書き出す形式版4のチャンク {
         }
     }
 
-    /// 植生定義ごとにまとめた個体の群を持つ。
     #[must_use]
     pub fn with散布の群list(self, 散布の群list: Vec<書き出す散布の群>) -> Self {
         Self { 散布の群一覧: 散布の群list, ..self }

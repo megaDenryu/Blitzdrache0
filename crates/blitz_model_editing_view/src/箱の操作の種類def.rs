@@ -16,14 +16,10 @@ use crate::箱の操作の欄の材料def::箱の操作の対象;
 use crate::箱へ足す操作の計算error::箱へ足す操作の計算Error;
 use crate::面取りの欄def::{面取りの分割数の見出し, 面取りの初めの幅};
 
-/// 箱の操作の種類とは、手動編集の層の欄に出す、押し出す・面取りする・グループにするの3つの操作の区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 箱の操作の種類 {
-    /// 選んでいる面を押し出す。
     押し出す,
-    /// 選んでいる辺を面取りする。
     面取りする,
-    /// 今の選択を、名前の付いたグループにする。
     グループにする,
 }
 
@@ -34,7 +30,6 @@ impl 箱の操作の種類 {
     /// 欄に並べる順の、3つの種類。
     pub(crate) const 全部: [Self; 3] = [Self::押し出す, Self::面取りする, Self::グループにする];
 
-    /// 欄の見出し。
     pub(crate) fn 見出し(self) -> &'static str {
         match self {
             Self::押し出す => "押し出しの距離",
@@ -43,7 +38,6 @@ impl 箱の操作の種類 {
         }
     }
 
-    /// 操作を実行するボタンの文字。
     pub(crate) fn ボタンの文字(self) -> &'static str {
         match self {
             Self::押し出す => "押し出す",

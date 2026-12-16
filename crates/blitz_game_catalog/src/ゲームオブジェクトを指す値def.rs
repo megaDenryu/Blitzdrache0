@@ -7,10 +7,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::ゲームオブジェクトの識別子の番号;
 
-/// ゲームオブジェクトを指す値とは、参照の欄がどのゲームオブジェクトを指すかを表す値のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum ゲームオブジェクトを指す値 {
-    /// 参照を持つゲームオブジェクトと同じファイルの中の、ゲームオブジェクト1つ。
     同じファイルの中(ゲームオブジェクトの識別子の番号),
 }
 

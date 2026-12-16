@@ -8,7 +8,6 @@
 use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::進行中フレーム数;
 
-/// 破棄待ちの列へ預けられる資源。破棄する手続きを1つだけ持つ。
 pub(in crate::renderer) trait 破棄を待つ資源 {
     /// 前提: 呼び出し元は、この資源を使った送信がGPUで終わったことを保証する。
     fn 破棄する(&self, device: &GPUデバイス);

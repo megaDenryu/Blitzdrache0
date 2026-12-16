@@ -23,12 +23,10 @@ impl UVの移動量 {
         Ok(Self { u, v })
     }
 
-    /// u の成分。
     pub fn u(&self) -> f32 {
         self.u
     }
 
-    /// v の成分。
     pub fn v(&self) -> f32 {
         self.v
     }

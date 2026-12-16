@@ -10,7 +10,6 @@ use blitz_math::{ローカル, 位置, 変位, 方向, 符号付きの座標軸,
 
 use crate::面の扇の分け方;
 
-/// 面の法線と接線とは、平らな面1つの法線と接線の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 面の法線と接線 {
     法線: 方向<ローカル>,
@@ -31,12 +30,10 @@ impl 面の法線と接線 {
         })
     }
 
-    /// 面の法線。
     pub(super) fn 法線(&self) -> 方向<ローカル> {
         self.法線
     }
 
-    /// 面の接線。
     pub(super) fn 接線(&self) -> 頂点の接線 {
         self.接線
     }

@@ -18,7 +18,6 @@ pub struct 材質Map {
 impl M共有される不変Data for 材質Map {}
 
 impl 材質Map {
-    /// 識別子の材質。無ければ None を返す。
     pub fn find材質(&self, 材質: 材質の識別子) -> Option<&材質> {
         self.材質map.get(&材質)
     }
@@ -28,7 +27,6 @@ impl 材質Map {
         self.材質map.iter().map(|(識別子, 材質)| (*識別子, 材質))
     }
 
-    /// 次に足す材質の識別子。足す材質を、コマンドの中身に持たせるために読む。
     pub fn 次に発行する識別子(&self) -> 材質の識別子 {
         self.次に発行する識別子
     }

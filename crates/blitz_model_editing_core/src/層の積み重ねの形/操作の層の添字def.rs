@@ -11,7 +11,6 @@ impl M不変Data for 操作の層の添字 {}
 impl MValueObject for 操作の層の添字 {}
 
 impl 操作の層の添字 {
-    /// 列の中の添字から操作の層の添字を作る。
     pub const fn from添字(添字: usize) -> Self {
         Self(添字)
     }

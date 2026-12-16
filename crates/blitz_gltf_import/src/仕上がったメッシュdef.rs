@@ -32,12 +32,10 @@ impl 仕上がったメッシュ {
         }
     }
 
-    /// 頂点の位置の列。
     pub(crate) fn 位置list(&self) -> &[[f32; 3]] {
         &self.位置list
     }
 
-    /// 三角形の列。
     pub(crate) fn 面list(&self) -> &[[usize; 3]] {
         &self.面list
     }

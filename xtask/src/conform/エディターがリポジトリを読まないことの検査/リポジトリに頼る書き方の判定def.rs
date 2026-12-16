@@ -35,7 +35,6 @@ use crate::リポジトリのパス::{リポジトリの中のパス, 出力の�
 const ビルド時のパスの環境変数一覧: [&str; 5] = ["CARGO_MANIFEST_DIR", "CARGO_MANIFEST_PATH", "OUT_DIR", "CARGO_TARGET_DIR", "CARGO_TARGET_TMPDIR"];
 /// パスの区切り。Windows の区切りでも書けるため両方を見る。
 const パスの区切り一覧: [char; 2] = ['/', '\\'];
-/// 親のディレクトリの名前。
 const 親のディレクトリ: &str = "..";
 /// 作業ディレクトリを起点にする相対パスの先頭。リポジトリルートの直下の名前と比べる前に除く。
 const 作業ディレクトリを起点にする先頭一覧: [&str; 2] = ["./", ".\\"];

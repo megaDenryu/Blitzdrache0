@@ -20,12 +20,10 @@ impl M不変Data for 向きごとの押し下げ {}
 impl MValueObject for 向きごとの押し下げ {}
 
 impl 向きごとの押し下げ {
-    /// どのキーも押していない。
     pub(crate) fn empty() -> Self {
         Self::default()
     }
 
-    /// その向きのキーを押しているかだけを替えた値。
     pub(crate) fn with押しているか(self, キー: 移動キー, 押しているか: bool) -> Self {
         match キー {
             移動キー::前へ => Self { 前へ: 押しているか, ..self },
@@ -37,7 +35,6 @@ impl 向きごとの押し下げ {
         }
     }
 
-    /// どれかの向きのキーを押しているか。
     pub(crate) fn 押しているか(&self) -> bool {
         self.前へ || self.後ろへ || self.右へ || self.左へ || self.上へ || self.下へ
     }

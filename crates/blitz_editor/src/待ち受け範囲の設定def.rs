@@ -38,7 +38,6 @@ pub(crate) enum 待ち受け範囲の設定のreadError {
     バージョン不一致(#[from] 保存の形のバージョンの確認Error),
 }
 
-/// 待ち受け範囲の設定のwriteErrorとは、設定をファイルへ書けなかった理由のことである。
 #[derive(Debug, Error)]
 pub(crate) enum 待ち受け範囲の設定のwriteError {
     #[error("OS が利用者の設定フォルダーを答えなかったため、保存先が無い")]
@@ -70,17 +69,14 @@ impl Default for 待ち受け範囲の設定 {
 }
 
 impl 待ち受け範囲の設定 {
-    /// 待ち受け範囲から作る。
     pub(crate) fn from範囲(範囲: 待ち受け範囲) -> Self {
         Self { 範囲 }
     }
 
-    /// Web ゲートウェイの待ち受け範囲。
     pub(crate) fn 範囲(&self) -> 待ち受け範囲 {
         self.範囲
     }
 
-    /// ゲートウェイへ渡す待ち受けの設定にする。範囲はこの設定のもの、ポートの方式は渡されたものである。
     pub(crate) fn to待ち受けの設定(&self, ポートの方式: ポートの方式) -> 待ち受けの設定 {
         待ち受けの設定::new(self.範囲, ポートの方式)
     }

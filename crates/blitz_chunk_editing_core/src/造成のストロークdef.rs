@@ -23,7 +23,6 @@ impl 造成のストローク {
 /// 造成のストロークの生成Errorとは、ドラッグで受け付けた押し当てが無い理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 造成のストロークの生成Error {
-    /// 押し当てが1つも無い。
     #[error("ストロークの押し当てが1つも無い")]
     押し当てが1つも無い,
 }

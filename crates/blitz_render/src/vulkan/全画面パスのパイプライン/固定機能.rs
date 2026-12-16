@@ -11,7 +11,6 @@ use super::全画面パスのパイプライン;
 use crate::error::レンダラーError;
 use crate::vulkan::depth::深度形式;
 
-/// 全画面パスが深度の添付をどう扱うか。
 #[derive(Clone, Copy)]
 pub(super) enum 全画面パスの深度 {
     持たない,

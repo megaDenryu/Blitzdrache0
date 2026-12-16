@@ -3,7 +3,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// ブラシの半径を変える向きとは、ブラシの半径を刻みだけ小さくするか大きくするかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ブラシの半径を変える向き {
     /// 刻みだけ小さくする(`[`)。

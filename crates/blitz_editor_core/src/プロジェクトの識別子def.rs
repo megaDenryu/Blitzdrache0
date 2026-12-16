@@ -22,10 +22,8 @@ impl M不変Data for プロジェクトの識別子 {}
 impl MValueObject for プロジェクトの識別子 {}
 impl MEntityIdentifier for プロジェクトの識別子 {}
 
-/// プロジェクトの識別子の生成Errorとは、表記から識別子を作れなかった理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum プロジェクトの識別子の生成Error {
-    /// 表記が32桁でない。
     #[error("プロジェクトの識別子の表記が32桁でない")]
     桁数が違う,
     /// 表記が16進数の小文字(0から9とaからf)以外の文字を含む。

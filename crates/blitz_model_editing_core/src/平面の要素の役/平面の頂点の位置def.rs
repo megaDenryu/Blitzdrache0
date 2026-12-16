@@ -15,7 +15,6 @@ impl M不変Data for 平面の頂点の位置 {}
 impl MValueObject for 平面の頂点の位置 {}
 
 impl 平面の頂点の位置 {
-    /// x と z の比から作る。
     pub fn from2軸の比(x: 既約分数, z: 既約分数) -> Self {
         Self { x, z }
     }

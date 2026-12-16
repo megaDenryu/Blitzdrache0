@@ -40,7 +40,6 @@ impl M不変Data for シーンビュー4つの自動テストError {}
 impl MValueObject for シーンビュー4つの自動テストError {}
 
 impl シーンビュー4つの自動テストError {
-    /// 報告の行に入れる、項目の名前と説明。
     pub(crate) fn 表記(&self) -> String {
         let (項目, 説明) = match self {
             Self::平行投影の空の位置が背景の色でない(説明) => ("平行投影のシーンビューの空の位置の画素が背景の色でない", 説明),
@@ -73,7 +72,6 @@ impl 完全な描き方を4つ並べたフレームのウインドウ寸法の�
         Self { ウインドウ寸法 }
     }
 
-    /// 報告の行に入れる、ウインドウ寸法。
     pub(crate) fn 表記(&self) -> String {
         let 寸法 = self.ウインドウ寸法.map_or_else(|| "提示画像を読み戻していない".to_string(), |寸法| format!("{}x{}", 寸法.幅(), 寸法.高さ()));
         format!("ウインドウ寸法{寸法}")
@@ -92,12 +90,10 @@ impl M不変Data for シーンビュー4つの観測結果 {}
 impl M観測結果 for シーンビュー4つの観測結果 {}
 
 impl シーンビュー4つの観測結果 {
-    /// 通ったか。
     pub(crate) fn 合格したか(&self) -> bool {
         matches!(self, Self::通った(..))
     }
 
-    /// 標準出力へ出す報告の行。
     pub(crate) fn 報告の行(&self) -> String {
         match self {
             Self::通った(寸法, 点の数) => format!(

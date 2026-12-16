@@ -3,7 +3,6 @@
 use blitz_editor_core::{ルートの生成Error, 保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
 use blitz_form_version_json::JSONのparseError;
 
-/// 一覧のreadErrorとは、一覧のファイルを読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 一覧のreadError {
     #[error("一覧のファイルを読めない: {0}")]
@@ -28,7 +27,6 @@ impl 読めなかった理由の判定 for 一覧のreadError {
     }
 }
 
-/// 一覧のwriteErrorとは、一覧を保存できなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 一覧のwriteError {
     #[error("一覧のファイルを書けない: {0}")]

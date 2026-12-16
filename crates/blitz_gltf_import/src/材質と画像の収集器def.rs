@@ -20,7 +20,6 @@ pub(crate) struct 材質と画像の収集器<'a> {
 }
 
 impl<'a> 材質と画像の収集器<'a> {
-    /// 画像のバイト列の解決器から、空の収集器を作る。
     pub(crate) fn from画像の解決器(画像の解決器: 画像のバイト列の解決器<'a>) -> Self {
         Self {
             画像の解決器,
@@ -61,7 +60,6 @@ impl<'a> 材質と画像の収集器<'a> {
         Ok(Some(番号))
     }
 
-    /// 集めた材質の材料の列と、画像の材料の列にして返す。
     pub(crate) fn into列(self) -> (Vec<材質の材料>, Vec<画像の材料>) {
         (self.材質list, self.画像list)
     }

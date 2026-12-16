@@ -15,7 +15,6 @@ use super::assignment;
 use crate::acceptance::{判定の名前, 描画検収の実行環境, 検収Error, 検収の実行名, 終了時報告};
 use crate::多光源の世界::{run, world};
 
-/// 最終フレームの書き出しの基準名。
 const 最終フレームの実行名: 検収の実行名 = 検収の実行名::from定数("night");
 /// 先行フレームの書き出しの基準名。アプリが最終フレームの名前へ`_preceding`を足して書き出す。
 const 先行フレームの実行名: 検収の実行名 = 検収の実行名::from定数("night_preceding");

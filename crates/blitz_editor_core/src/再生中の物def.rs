@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{インスペクターの欄, 再生中の欄の識別子, 再生中の物の名前};
 
-/// 再生中の物とは、再生中のゲームが見せる、名前と、ゲームが答えた順に並ぶインスペクターの欄の並びの組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 再生中の物 {
     名前: 再生中の物の名前,
@@ -16,17 +15,14 @@ impl M不変Data for 再生中の物 {}
 impl MValueObject for 再生中の物 {}
 
 impl 再生中の物 {
-    /// 名前と欄の列から作る。
     pub fn from名前と欄list(名前: 再生中の物の名前, 欄list: Vec<インスペクターの欄<再生中の欄の識別子>>) -> Self {
         Self { 名前, 欄list }
     }
 
-    /// 物の名前。
     pub fn 名前(&self) -> &再生中の物の名前 {
         &self.名前
     }
 
-    /// 欄を、ゲームが答えた順に並べた列。
     pub fn 欄list(&self) -> &[インスペクターの欄<再生中の欄の識別子>] {
         &self.欄list
     }

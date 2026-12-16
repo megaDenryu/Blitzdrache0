@@ -8,7 +8,6 @@
 //! 幅(32ビット等)は直列化の側が決めることであり、その形式は物理アセット変換が持つ。
 //! 参照: `_doc/設計/世界の形と衝突基盤.md`「判断11: 静的衝突メッシュは階層を持ち、事前生成を基本とする」
 
-/// 三角形網が保持する頂点の列の中の位置。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 三角形網の頂点の番号(usize);
 
@@ -18,13 +17,11 @@ impl 三角形網の頂点の番号 {
         Self(列の中の位置)
     }
 
-    /// 列の中の位置。
     pub fn 列の中の位置(&self) -> usize {
         self.0
     }
 }
 
-/// 三角形網が保持する三角形の列の中の位置。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 三角形網の三角形の番号(usize);
 
@@ -34,7 +31,6 @@ impl 三角形網の三角形の番号 {
         Self(列の中の位置)
     }
 
-    /// 列の中の位置。
     pub fn 列の中の位置(&self) -> usize {
         self.0
     }

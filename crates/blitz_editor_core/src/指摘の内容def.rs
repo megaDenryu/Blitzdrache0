@@ -20,13 +20,11 @@ impl 指摘の内容 {
         Ok(Self { 本文 })
     }
 
-    /// 指摘の内容の文。
     pub fn 本文(&self) -> &str {
         &self.本文
     }
 }
 
-/// 指摘の内容の失敗とは、渡した文が指摘の内容として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 指摘の内容の生成Error {
     /// 空の文は、読み手に何が破れているかを伝えない。

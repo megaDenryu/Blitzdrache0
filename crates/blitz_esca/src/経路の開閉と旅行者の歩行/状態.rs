@@ -20,7 +20,6 @@ use crate::居場所::旅行者の居場所;
 use crate::歩行の状態遷移::歩行の状態遷移の規則;
 use crate::状態遷移パラメータ::状態遷移Parameter;
 
-/// 経路の開閉の状態と旅行者の居場所の組。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 経路の開閉と旅行者の歩行の状態 {
     開閉の状態: 経路の開閉の状態,

@@ -54,7 +54,6 @@ impl MValueObject for 道具の操作Result {}
 impl MResult for 道具の操作Result {}
 
 impl 道具の操作Result {
-    /// 表示が変わるかの真偽から作る。
     pub(in super::super) fn from表示の変化の有無(表示が変わるか: bool) -> Self {
         if 表示が変わるか { Self::表示が変わる } else { Self::表示は変わらない }
     }

@@ -5,7 +5,6 @@
 
 use serde::{Deserialize, Serialize};
 
-/// 楽器とは、トラックの音をブラウザが鳴らすときに選ぶ音色の名前のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 楽器 {
@@ -22,7 +21,6 @@ pub enum 楽器 {
     矩形波と雑音のドラム,
 }
 
-/// 打楽器の種類とは、打楽器のトラックの1行が受け持つ打撃音の区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 打楽器Kind {

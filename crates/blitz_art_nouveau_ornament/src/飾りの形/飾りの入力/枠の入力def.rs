@@ -24,7 +24,6 @@ impl M不変Data for 枠の入力 {}
 impl MValueObject for 枠の入力 {}
 
 impl 枠の入力 {
-    /// 枠の矩形・前に出ているタブ(無いこともある)・奥のタブの列・地を塗るかから作る。
     pub fn from枠の矩形とタブ(枠の矩形: 矩形, 前に出ているタブ: Option<タブの入力>, 奥のタブlist: Vec<タブの入力>, 地を塗るか: bool) -> Self {
         Self {
             枠の矩形,
@@ -34,22 +33,18 @@ impl 枠の入力 {
         }
     }
 
-    /// 枠の矩形。
     pub const fn 枠の矩形(&self) -> 矩形 {
         self.枠の矩形
     }
 
-    /// 前に出ているタブ。
     pub const fn 前に出ているタブ(&self) -> Option<タブの入力> {
         self.前に出ているタブ
     }
 
-    /// 奥のタブの列。
     pub fn 奥のタブlist(&self) -> &[タブの入力] {
         &self.奥のタブlist
     }
 
-    /// 枠の地を塗るか。
     pub const fn 地を塗るか(&self) -> bool {
         self.地を塗るか
     }

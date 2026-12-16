@@ -19,7 +19,6 @@ impl 止まった所の確認Error {
         Self(止まった所)
     }
 
-    /// 止まった所。
     pub const fn 止まった所(&self) -> 出現の止まった所 {
         self.0
     }

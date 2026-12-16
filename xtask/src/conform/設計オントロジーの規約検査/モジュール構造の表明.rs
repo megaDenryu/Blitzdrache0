@@ -12,7 +12,6 @@ use super::モジュールパスdef::モジュールパス;
 use super::モジュール宣言def::{パスの指定, モジュール宣言, 宣言を囲む波括弧, 本体の形};
 use super::モジュール宣言の抽出def::モジュール宣言の抽出;
 
-/// 一致が破れる形。
 pub enum 一致の確認Error {
     論理と物理のモジュールパスが違う { 論理: String, 物理: String, 正規形の表記: String },
     波括弧の中の宣言にパスの指定が付いている,
@@ -22,7 +21,6 @@ pub enum 一致の確認Error {
 }
 
 impl 一致の確認Error {
-    /// 人が読む1行の説明。
     pub fn 説明(&self) -> String {
         let 頭 = "設計オントロジー: モジュールの宣言";
         match self {

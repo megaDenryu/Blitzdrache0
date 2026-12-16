@@ -21,7 +21,6 @@ impl 描画群の原点 {
     }
 }
 
-/// 描画群の個体とは、束を置く基準点と、そこからの相対位置で作った個体配置の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 描画群の個体 {
     pub(crate) 原点: 描画群の原点,

@@ -3,7 +3,6 @@
 use std::io;
 use std::net::{IpAddr, Ipv4Addr, UdpSocket};
 
-/// 待ち受け範囲とは、ゲートウェイへ届く機器の範囲のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 待ち受け範囲 {
     /// このPCのブラウザだけが届く。`127.0.0.1` で待ち受ける。
@@ -13,7 +12,6 @@ pub enum 待ち受け範囲 {
 }
 
 impl 待ち受け範囲 {
-    /// 待ち受けに使う IP アドレス。
     pub(crate) fn 待ち受けるアドレス(&self) -> IpAddr {
         match self {
             Self::このPCだけ => IpAddr::V4(Ipv4Addr::LOCALHOST),

@@ -8,9 +8,7 @@ use winit::keyboard::KeyCode;
 /// メインのウインドウへのキーの操作とは、キーボード上の物理位置で指定したキーを1つ押すか、離すかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum メインのウインドウへのキーの操作 {
-    /// キーを押す。
     押す(KeyCode),
-    /// キーを離す。
     離す(KeyCode),
 }
 

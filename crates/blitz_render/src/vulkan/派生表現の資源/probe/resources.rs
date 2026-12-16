@@ -8,7 +8,6 @@ use ash::vk;
 
 use crate::vulkan::派生表現の資源::派生表現の生成入力;
 
-/// グラフへ登録する画像1枚ぶんの値。
 pub(super) struct 登録する画像 {
     pub(super) 画像: vk::Image,
     pub(super) ビュー: vk::ImageView,

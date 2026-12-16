@@ -17,7 +17,6 @@ impl M不変Data for 読み込んだglTFファイル {}
 impl MValueObject for 読み込んだglTFファイル {}
 
 impl 読み込んだglTFファイル {
-    /// 選んだファイルのパスと、読んだバイト列から作る。
     pub fn fromファイルのパスとバイト列(ファイル: &絶対ファイルパス, バイト列: Vec<u8>) -> Self {
         Self {
             名前: ファイル.拡張子を除いたファイル().名前の表記(),
@@ -31,7 +30,6 @@ impl 読み込んだglTFファイル {
         &self.名前
     }
 
-    /// ファイルから読み込んだバイト列。
     pub fn バイト列(&self) -> &[u8] {
         &self.バイト列
     }

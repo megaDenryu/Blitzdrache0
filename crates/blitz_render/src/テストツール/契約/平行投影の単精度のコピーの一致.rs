@@ -8,7 +8,6 @@ use crate::テストツール::契約::平行投影の単精度のコピーtest�
 use blitz_math::メートル;
 
 const 奥行きの分割数: u32 = 24;
-/// 平行投影の奥行きの範囲1つ。
 struct 奥行きの範囲の見本 {
     名前: &'static str,
     近: f32,

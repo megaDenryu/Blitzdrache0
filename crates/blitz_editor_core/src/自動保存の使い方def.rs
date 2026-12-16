@@ -5,7 +5,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 自動保存の使い方とは、起動が自動保存のファイルを書き・戻し・消す(使う)か、書かず戻さず消さない(使わない)かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum 自動保存の使い方 {
     /// 書かず、戻さず、消さない。

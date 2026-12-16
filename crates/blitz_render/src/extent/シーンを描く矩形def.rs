@@ -8,7 +8,6 @@ use thiserror::Error;
 
 use super::{シーンの描画寸法, 提示の寸法, 提示画像の中の物理画素の位置, 確保した中間画像の扱い};
 
-/// シーンを描く矩形を作れなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
 pub enum シーンを描く矩形の生成Error {
     #[error("シーンを描く矩形の幅{幅}高さ{高さ}は面積が0である")]

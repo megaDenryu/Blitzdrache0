@@ -3,8 +3,6 @@
 
 use serde::{Deserialize, Serialize};
 
-/// プロジェクト情報応答とは、編集サーバーがいま開いているプロジェクトのルートパスと
-/// 名前を表す応答のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct プロジェクト情報応答 {

@@ -5,7 +5,6 @@
 use crate::error::生成要求不一致Error;
 use crate::粒子素材def::粒子素材;
 
-/// 粒子をどの素材で使うか、使わないか、まだ指定していないかの区別。
 pub(super) enum 粒子の素材の指定 {
     未指定,
     使わない,

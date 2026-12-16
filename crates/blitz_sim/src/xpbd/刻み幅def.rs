@@ -23,7 +23,6 @@ impl 刻み幅 {
     }
 }
 
-/// 刻み幅の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 刻み幅の生成Error {
     #[error("刻み幅は正の有限値でなければならない(指定値: {長さ:?})")]

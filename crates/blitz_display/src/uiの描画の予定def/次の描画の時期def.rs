@@ -5,12 +5,9 @@ use std::time::Instant;
 use blitz_design::{MResult, MValueObject, M不変Data};
 use winit::event_loop::ControlFlow;
 
-/// 次の描画の時期とは、直ちに描くか、ある時刻まで待ってから描くか、描く理由が無いので出来事を待つかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 次の描画の時期Result {
-    /// 直ちに描く。
     直ちに,
-    /// 指定の時刻まで待ってから描く。
     時刻まで待つ(Instant),
     /// 描く理由が無いので、出来事を待つ。
     予定なし,
@@ -41,7 +38,6 @@ impl 次の描画の時期Result {
         }
     }
 
-    /// 直ちに描くか。
     pub fn 直ちに描くか(&self) -> bool {
         matches!(self, Self::直ちに)
     }

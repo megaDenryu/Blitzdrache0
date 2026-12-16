@@ -83,7 +83,6 @@ impl シェイプキーの欄の状態 {
         self.比べ方
     }
 
-    /// 名前の欄の下書き。
     pub(crate) fn 名前の下書き(&self) -> &欄の値 {
         &self.名前の下書き
     }
@@ -135,7 +134,6 @@ impl シェイプキーの欄の状態 {
         }
     }
 
-    /// 比べ方を、`比べない` と `外した形と比べる` のあいだで切り替えた値。
     #[must_use]
     pub(crate) fn with比べ方を切り替えた(&self) -> Self {
         let 比べ方 = match self.比べ方 {
@@ -145,7 +143,6 @@ impl シェイプキーの欄の状態 {
         Self { 比べ方, ..self.clone() }
     }
 
-    /// 名前の欄の下書きを置き換えた値。
     #[must_use]
     pub(crate) fn with名前の下書き(&self, 名前の下書き: 欄の値) -> Self {
         Self { 名前の下書き, ..self.clone() }

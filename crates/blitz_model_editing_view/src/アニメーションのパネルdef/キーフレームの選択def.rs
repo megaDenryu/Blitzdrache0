@@ -75,7 +75,6 @@ impl キーフレームの選択 {
         }
     }
 
-    /// 選んだキーフレームを、同じ時間差だけ動かした先へ付け替えた選択。
     #[must_use]
     pub(super) fn with動かした先(self, 時間差: アニメーションクリップの中の時刻) -> Self {
         let キーフレームset = self
@@ -86,7 +85,6 @@ impl キーフレームの選択 {
         Self { キーフレームset, ..self }
     }
 
-    /// ドラッグを替えた選択。
     #[must_use]
     pub(super) fn withドラッグ(self, ドラッグ: Option<キーフレームのドラッグ>) -> Self {
         Self { ドラッグ, ..self }
@@ -130,12 +128,10 @@ impl キーフレームの選択 {
         }
     }
 
-    /// 選んでいるアニメーションクリップ。
     pub(super) fn アニメーションクリップ(&self) -> アニメーションクリップの識別子 {
         self.アニメーションクリップ
     }
 
-    /// 選んだキーフレーム。
     pub(super) fn キーフレームset(&self) -> &BTreeSet<キーフレームの指定> {
         &self.キーフレームset
     }
@@ -145,7 +141,6 @@ impl キーフレームの選択 {
         self.ドラッグ.as_ref()
     }
 
-    /// キーフレームを掴んでいるか。
     pub(super) fn 掴んでいるか(&self) -> bool {
         self.ドラッグ.is_some()
     }

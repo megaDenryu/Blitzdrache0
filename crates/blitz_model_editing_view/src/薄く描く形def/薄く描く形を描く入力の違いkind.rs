@@ -3,7 +3,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 薄く描く形を描く入力の違いKindとは、前に描いたときの入力と今の入力が、同じか、配置だけが違うか、姿勢の世代が違うか、それ以外(形の鍵か描き方の見せ方)も違うかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 薄く描く形を描く入力の違いKind {
     同じ,

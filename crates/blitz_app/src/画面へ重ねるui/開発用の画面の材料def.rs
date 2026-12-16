@@ -7,7 +7,6 @@ use blitz_world_execution::ホストが使う名前::移動とカメラの計器
 
 use super::表示設定;
 
-/// 開発用の画面が描くための材料。
 #[derive(Clone)]
 pub struct 開発用の画面の材料 {
     パス別gpu時間list: Vec<(&'static str, パス時間の分布)>, // パス名ごとの移動平均GPU時間(ミリ秒)。計測非対応なら空
@@ -45,7 +44,6 @@ impl 開発用の画面の材料 {
         self.移動とカメラの計器.as_ref()
     }
 
-    /// 今の露出とブレンド。
     pub fn 表示設定(&self) -> 表示設定 {
         self.表示設定
     }

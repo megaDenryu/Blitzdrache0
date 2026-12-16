@@ -15,7 +15,6 @@ impl M不変Data for 麦の葉の位置と寸法 {}
 impl MValueObject for 麦の葉の位置と寸法 {}
 
 impl 麦の葉の位置と寸法 {
-    /// 付け根と寸法から作る。
     pub const fn from付け根と寸法(付け根: f64, 寸法: 器官の寸法) -> Self {
         Self { 付け根, 寸法 }
     }

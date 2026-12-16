@@ -25,7 +25,6 @@ impl チャンクの道路List {
         Self::default()
     }
 
-    /// 道路listから作る。
     pub fn from道路list(道路list: Vec<チャンクの道路>) -> Self {
         Self { 道路list }
     }
@@ -35,7 +34,6 @@ impl チャンクの道路List {
         &self.道路list
     }
 
-    /// 道路の本数。
     pub fn 本数(&self) -> usize {
         self.道路list.len()
     }

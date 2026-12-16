@@ -4,7 +4,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::{上下左右の余白, 余白画素, 画素, 論理画素};
 
-/// 四辺が同じ内余白とは、枠の内側に上下左右とも同じ画素数で空ける余白のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct 四辺が同じ内余白(i8);
 
@@ -15,7 +14,6 @@ impl MValueObject for 四辺が同じ内余白 {}
 pub(super) const 落とし先の枠の内余白: 四辺が同じ内余白 = 四辺が同じ内余白(1);
 
 impl 四辺が同じ内余白 {
-    /// 上下左右に空ける画素数から作る。
     pub(super) const fn from画素数(画素数: i8) -> Self {
         Self(画素数)
     }

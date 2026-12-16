@@ -5,7 +5,6 @@
 use blitz_chunk_editing_view::シフトキーの状態;
 use blitz_design::{MValueObject, M不変Data};
 
-/// 移動キーとは、押しているあいだ視点を前・後ろ・右・左・上・下のどれへ動かすかを決める6つのキーのどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 移動キー {
     前へ,
@@ -41,7 +40,6 @@ pub(crate) enum 移動キーの出来事 {
 impl M不変Data for 移動キーの出来事 {}
 impl MValueObject for 移動キーの出来事 {}
 
-/// 軸の向きとは、1つの軸に沿って負の向きへ動くか、動かないか、正の向きへ動くかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 軸の向き {
     負,
@@ -62,7 +60,6 @@ impl 軸の向き {
         }
     }
 
-    /// 移動の量へ掛ける符号。負は-1、零は0、正は1である。
     pub(crate) fn 符号(self) -> f32 {
         match self {
             Self::負 => -1.0,
@@ -84,7 +81,6 @@ impl M不変Data for キーで求めた移動の向き {}
 impl MValueObject for キーで求めた移動の向き {}
 
 impl キーで求めた移動の向き {
-    /// 前後・左右・上下の軸の向きから作る。
     pub(crate) fn from軸の向き(前後: 軸の向き, 左右: 軸の向き, 上下: 軸の向き) -> Self {
         Self { 前後, 左右, 上下 }
     }

@@ -9,7 +9,6 @@ use super::super::数値の確認::{check小数が範囲内であること, chec
 use super::super::検証error::資源の確認Error;
 use super::値の範囲::{遅延のステップ数の上限, 遅延のステップ数の下限, 音量と効果の比の上限, 音量と効果の比の下限};
 
-/// ミキサー設定とは、曲全体へまとめて掛かる音量と効果の量の指定のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct ミキサー設定 {

@@ -7,7 +7,6 @@
 use std::io::Write;
 use std::sync::Mutex;
 
-/// 端末のどちらの流れへ書くか。
 pub enum 端末の流れKind {
     標準出力,
     標準エラー,

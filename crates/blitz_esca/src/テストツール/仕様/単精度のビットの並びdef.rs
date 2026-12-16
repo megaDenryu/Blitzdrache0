@@ -14,12 +14,10 @@
 pub struct 単精度のビットの並び(u32);
 
 impl 単精度のビットの並び {
-    /// 単精度の値をビットの並びへ変換する。
     pub fn from値(値: f32) -> Self {
         Self(値.to_bits())
     }
 
-    /// 人が読む表記。十進の値とビットの並びを並べて書く。
     pub fn 表記(&self) -> String {
         format!("{}(ビット{:08x})", f32::from_bits(self.0), self.0)
     }

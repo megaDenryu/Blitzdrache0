@@ -16,7 +16,6 @@ use crate::vulkan::transfer::ステージング経由の転送係;
 use crate::vulkan::残しておく3dの絵def::残しておく3Dの絵の画像組;
 use crate::映し方と描き方def::{描き方, 描き方Kind};
 
-/// 表の1つの位置が持つ、どちらかの描き方の視点ごとの描画資源。
 // 視点は呼び出し側のシーンビューの数(多くて数個)しか作らないため、選択肢の大きさの差は表の大きさに効かない。箱に入れて毎フレームの読み出しに間接参照を足すことはしない。
 #[allow(clippy::large_enum_variant)]
 pub(in crate::renderer) enum 描き方ごとの視点の資源 {
@@ -33,7 +32,6 @@ pub(in crate::renderer) enum 描き方ごとの中間画像 {
 }
 
 impl 描き方ごとの視点の資源 {
-    /// この資源の描き方の実行時の値。
     pub(in crate::renderer) fn 描き方(&self) -> 描き方Kind {
         match self {
             Self::完全な描き方(_) => 描き方Kind::完全な描き方,

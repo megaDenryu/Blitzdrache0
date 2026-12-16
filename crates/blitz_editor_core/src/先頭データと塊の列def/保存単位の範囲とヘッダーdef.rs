@@ -10,7 +10,6 @@ use blitz_design::{MValueObject, M不変Data};
 use super::ファイル内の範囲def::ファイル内の範囲;
 use super::保存単位のヘッダーdef::保存単位のヘッダー;
 
-/// 保存単位の範囲とヘッダーとは、容れ物のファイルの中で保存単位が占める範囲と、その保存単位のヘッダーの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 保存単位の範囲とヘッダー {
     範囲: ファイル内の範囲,

@@ -11,7 +11,6 @@ use crate::vulkan::descriptor::結ぶ現物;
 use crate::vulkan::ui::texture::UIテクスチャ;
 
 impl UIテクスチャのディスクリプタ資源 {
-    /// テクスチャの画像を、指定の補間に合うサンプラーと一緒に読むセットを割り当てて書き込む。
     pub(crate) fn try_テクスチャのセットを割り当てて書き込む(
         &mut self, device: &ash::Device, テクスチャ: &UIテクスチャ, 補間: UIテクスチャの補間
     ) -> Result<割り当てたUIテクスチャのセット, レンダラーError> {

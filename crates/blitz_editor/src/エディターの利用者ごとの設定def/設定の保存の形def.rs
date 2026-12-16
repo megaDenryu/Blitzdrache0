@@ -101,7 +101,6 @@ impl 設定の保存の形 {
         blitz_form_version_json::try_parse_jsonバイト列::<Self, 設定のreadError>(読み書きする設定のバージョン, jsonバイト列)?.try_into設定()
     }
 
-    /// 設定へ変える。
     pub(super) fn try_into設定(self) -> Result<エディターの利用者ごとの設定, 設定のreadError> {
         let 並べ方list = self.並べ方.into_iter().map(|保存した| (保存した.作業.to作業(), 保存した.並べ方)).collect();
         let シーンビューの状態 = self.シーンビューの状態list.into_iter().map(シーンビューの状態の保存の形::try_into鍵と保存した状態).collect::<Result<_, _>>()?;

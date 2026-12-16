@@ -2,7 +2,6 @@
 
 use blitz_design::{M不変Data, M観測結果};
 
-/// 取り消せる件数とは、開いているファイルの履歴から取り消せる操作の数のことである。
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 取り消せる件数(usize);

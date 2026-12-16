@@ -19,7 +19,6 @@ impl ランチャーの画面の記憶 {
     pub(super) fn from一時記憶(コンテキスト: &egui::Context) -> Self {
         コンテキスト.data(|記憶域| 記憶域.get_temp::<Self>(Self::識別子())).unwrap_or_default()
     }
-    /// egui の一時記憶へ置く。
     pub(super) fn 一時記憶へ置く(&self, コンテキスト: &egui::Context) {
         コンテキスト.data_mut(|記憶域| 記憶域.insert_temp(Self::識別子(), self.clone()));
     }

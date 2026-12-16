@@ -6,16 +6,12 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::記号;
 use blitz_prefab_editing_core::ゲームオブジェクト;
 
-/// ゲームオブジェクトの種類とは、ゲームオブジェクトが整理用か、形を持たない Transform付きか、形を持つ Transform付きか、プレハブのインスタンスかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum ゲームオブジェクトの種類 {
-    /// 別のプレハブを置いたゲームオブジェクト。
     プレハブのインスタンス,
     /// 整理用ゲームオブジェクト(ローカル変換を持たない)。
     整理用,
-    /// 形のコンポーネントを持たない Transform付きゲームオブジェクト。
     形を持たないTransform付き,
-    /// 形のコンポーネントを持つ Transform付きゲームオブジェクト。
     形を持つTransform付き,
 }
 
@@ -23,7 +19,6 @@ impl M不変Data for ゲームオブジェクトの種類 {}
 impl MValueObject for ゲームオブジェクトの種類 {}
 
 impl ゲームオブジェクトの種類 {
-    /// ゲームオブジェクトの中身から種類を決める。
     pub(crate) fn fromゲームオブジェクト(ゲームオブジェクト: &ゲームオブジェクト) -> Self {
         match ゲームオブジェクト {
             ゲームオブジェクト::整理用(_) => Self::整理用,

@@ -22,12 +22,10 @@ impl M不変Data for 時間軸の欄 {}
 impl MValueObject for 時間軸の欄 {}
 
 impl 時間軸の欄 {
-    /// 時間軸の視点。
     pub(super) fn 時間軸の視点(&self) -> 時間軸の視点 {
         self.範囲.時間軸の視点()
     }
 
-    /// 骨の行の縦のずれ。
     pub(super) fn 縦のずれ(&self) -> 骨の行の縦のずれ {
         self.範囲.縦()
     }

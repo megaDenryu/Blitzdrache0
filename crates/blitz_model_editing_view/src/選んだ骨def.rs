@@ -9,7 +9,6 @@ use blitz_model_editing_core::{モデルの骨格, 骨の識別子};
 
 use crate::骨の部分def::骨の部分;
 
-/// 選んだ骨とは、選んでいる骨の識別子と、その骨のうち選んでいる部分(根・先・骨全体)の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 選んだ骨 {
     骨: 骨の識別子,
@@ -20,12 +19,10 @@ impl M不変Data for 選んだ骨 {}
 impl MValueObject for 選んだ骨 {}
 
 impl 選んだ骨 {
-    /// 今のモードで、この骨をファイルのモデルの骨格から消せるか。
     pub(crate) fn 消せるか(self, モード: 道具の識別子, モデルの骨格: &モデルの骨格) -> bool {
         骨の操作の種類::使えるモードか(モード) && モデルの骨格.find骨(self.骨).is_some()
     }
 
-    /// 骨の識別子と、選んでいる部分から作る。
     pub fn from骨と部分(骨: 骨の識別子, 部分: 骨の部分) -> Self {
         Self { 骨, 部分 }
     }
@@ -36,12 +33,10 @@ impl 選んだ骨 {
         Self { 部分, ..self }
     }
 
-    /// 選んでいる骨の識別子。
     pub fn 骨(&self) -> 骨の識別子 {
         self.骨
     }
 
-    /// その骨のうち、選んでいる部分。
     pub fn 部分(&self) -> 骨の部分 {
         self.部分
     }

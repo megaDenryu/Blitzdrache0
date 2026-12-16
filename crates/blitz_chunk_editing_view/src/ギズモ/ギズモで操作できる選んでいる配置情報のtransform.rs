@@ -9,7 +9,6 @@ use blitz_editor_view::{ギズモの取っ手, ギズモの操作Kind, ギズモ
 
 use super::{ギズモで回せる回転, ギズモで変えられる大きさ, 配置情報のTransformへ当てられるギズモの操作量};
 
-/// ギズモで操作できる選んでいる配置情報のTransformとは、ギズモの操作の種類の取っ手の並びと、操作量を当てた新しいTransformを答える、選んでいる配置情報のTransformのことである。
 pub trait ギズモで操作できる選んでいる配置情報のTransform: Sized {
     /// ギズモの操作の種類の取っ手の並び。回転と大きさの型が決める。
     fn calcギズモの取っ手list(&self, 種類: ギズモの操作Kind) -> Vec<ギズモの取っ手>;

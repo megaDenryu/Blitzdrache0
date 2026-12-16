@@ -32,13 +32,11 @@ impl<空間種: 空間> 倍精度の変位<空間種> {
         Self::from成分(成分の3つ組::new(東, 上, 南))
     }
 
-    /// 2つの変位の和。
     #[must_use]
     pub fn 足す(self, 相手: Self) -> Self {
         Self::from成分(self.成分.足す(相手.成分))
     }
 
-    /// 倍率を掛けた変位。
     #[must_use]
     pub fn 倍にする(self, 倍率: f64) -> Self {
         Self::from成分(self.成分.倍にする(倍率))

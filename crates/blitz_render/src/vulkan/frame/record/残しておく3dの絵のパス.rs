@@ -12,7 +12,6 @@ use crate::extent::シーンを描く矩形;
 use crate::vulkan::graph::{self, パス宣言, パス種別, 画像ハンドル, 画像用途};
 use crate::vulkan::残しておく3dの絵def::残しておく3Dの絵の画像組;
 
-/// 残しておく3Dの絵の色と深度を、グラフへ登録したハンドルの組。
 #[derive(Clone, Copy)]
 pub(super) struct 残しておく3dの絵のハンドル {
     pub(super) 色: 画像ハンドル,

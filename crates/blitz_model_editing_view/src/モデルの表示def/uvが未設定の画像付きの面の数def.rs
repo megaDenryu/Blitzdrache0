@@ -38,7 +38,6 @@ impl UVが未設定の画像付きの面の数 {
         NonZeroUsize::new(面の数).map(|面の数| Self { 面の数 })
     }
 
-    /// UV を置いていない角を持つ画像付きの面の数。
     pub fn 面の数(&self) -> NonZeroUsize {
         self.面の数
     }

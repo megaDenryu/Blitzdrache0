@@ -8,7 +8,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::{描画対象の走査順, 描画対象数};
 
-/// 1つの束へ載せる描画対象を何件・どの向きで並べるかの指定。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 描画対象の並べ方 {
     件数: Option<描画対象数>, // --object-count指定でSome。指定があるときだけ、複製した描画対象を固定カメラ内の格子へ配置する変換を合成する
@@ -34,18 +33,15 @@ impl 描画対象の並べ方 {
         self.件数
     }
 
-    /// 束の中で描画対象を並べる向きを読む。
     pub fn 走査順(&self) -> 描画対象の走査順 {
         self.走査順
     }
 
-    /// 複製する件数を、渡した件数へ置き換えた並べ方を返す。
     #[must_use]
     pub fn with件数(self, 件数: 描画対象数) -> Self {
         Self { 件数: Some(件数), ..self }
     }
 
-    /// 走査順を、渡した走査順へ置き換えた並べ方を返す。
     #[must_use]
     pub fn with走査順(self, 走査順: 描画対象の走査順) -> Self {
         Self { 走査順, ..self }

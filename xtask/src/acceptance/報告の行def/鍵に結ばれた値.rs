@@ -16,7 +16,6 @@ use crate::acceptance::error::{報告の読み取りError, 検収Error};
 use crate::報告の行の鍵def::{報告の行の鍵, 鍵に値が結ばれる形, 鍵に結ばれた語の在り処};
 
 impl 報告の行 {
-    /// 鍵に結ばれた値を数として読む。読む数の型は受け取る側が決める。
     pub fn try_parse鍵に結ばれた語<数: std::str::FromStr>(&self, 鍵: &報告の行の鍵, 形: 鍵に値が結ばれる形) -> Result<数, 検収Error> {
         self.try_parse整えた語(鍵, 形, |語| 語)
     }
@@ -45,7 +44,6 @@ impl 報告の行 {
         }
     }
 
-    /// 鍵の文字列に結ばれた値を数として読む。読む数の型は受け取る側が決める。
     pub fn try_parse鍵の文字列に結ばれた語<数: std::str::FromStr>(&self, 鍵の文字列: &str, 形: 鍵に値が結ばれる形) -> Result<数, 検収Error> {
         self.try_parse鍵に結ばれた語(&報告の行の鍵::from借りた文字列(鍵の文字列), 形)
     }

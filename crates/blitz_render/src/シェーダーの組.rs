@@ -10,7 +10,6 @@ pub use 位置の不変装飾::{try_位置の不変装飾を付ける, 位置の
 
 use thiserror::Error;
 
-/// `シェーダー::try_new` が失敗したときのエラー。
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
 pub enum シェーダーError {
     #[error("シェーダーのSPIR-Vバイト列が空だった")]

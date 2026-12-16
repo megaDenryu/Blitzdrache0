@@ -24,7 +24,6 @@ use crate::左ボタンのドラッグの状態def::左ボタンのドラッグ�
 use crate::映しているファイルdef::映しているファイル;
 use crate::選択対象def::コマンド後の選択;
 
-/// タイムラインのパネルとは、映しているタイムラインのファイルの識別子(映していなければ無い)と、図の見える範囲と、再生位置と、ファイル固有の操作(選択対象と、左ボタンで掴んでいるもの)の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct タイムラインのパネル {
     映すファイル: Option<開いている編集ファイルの識別子>,
@@ -78,34 +77,28 @@ impl タイムラインのパネル {
         }
     }
 
-    /// 図の見える範囲。
     pub(crate) fn 範囲(&self) -> 図の見える範囲 {
         self.範囲
     }
 
-    /// 再生位置。
     pub(crate) fn 再生位置(&self) -> タイムラインの時刻 {
         self.再生位置
     }
 
-    /// ファイル固有の操作(選択対象と、左ボタンで掴んでいるもの)。
     pub(crate) fn 操作(&self) -> ファイル固有の操作 {
         self.操作
     }
 
-    /// 図の見える範囲だけを替えた値。
     #[must_use]
     pub(crate) fn with範囲(&self, 範囲: 図の見える範囲) -> Self {
         Self { 範囲, ..self.clone() }
     }
 
-    /// 再生位置だけを替えた値。
     #[must_use]
     pub(crate) fn with再生位置(&self, 再生位置: タイムラインの時刻) -> Self {
         Self { 再生位置, ..self.clone() }
     }
 
-    /// ファイル固有の操作だけを替えた値。
     #[must_use]
     pub(crate) fn with操作(&self, 操作: ファイル固有の操作) -> Self {
         Self { 操作, ..self.clone() }

@@ -41,7 +41,6 @@ pub struct 検証カウンタ {
 }
 
 impl 検証カウンタ {
-    /// ゼロで初期化したカウンタを生成する。
     pub(crate) fn new() -> Self {
         Self { 件数: Arc::new(AtomicU64::new(0)) }
     }
@@ -55,7 +54,6 @@ impl 検証カウンタ {
         Arc::clone(&self.件数)
     }
 
-    /// 現在までの合計件数を読む。
     pub fn 指摘件数(&self) -> u64 {
         self.件数.load(Ordering::SeqCst)
     }

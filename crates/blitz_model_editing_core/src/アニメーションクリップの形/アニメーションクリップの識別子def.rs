@@ -14,12 +14,10 @@ impl MValueObject for アニメーションクリップの識別子 {}
 impl MEntityIdentifier for アニメーションクリップの識別子 {}
 
 impl アニメーションクリップの識別子 {
-    /// 番号から作る。
     pub const fn from番号(番号: u32) -> Self {
         Self(番号)
     }
 
-    /// 番号。
     pub const fn 番号(&self) -> u32 {
         self.0
     }

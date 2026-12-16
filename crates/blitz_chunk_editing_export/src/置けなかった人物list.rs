@@ -17,7 +17,6 @@ impl 置けなかった人物List {
         (!人物list.is_empty()).then_some(Self { 人物list })
     }
 
-    /// 置けなかった人物の並び。
     pub fn 人物list(&self) -> &[置けなかった人物] {
         &self.人物list
     }

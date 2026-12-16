@@ -12,12 +12,10 @@ pub struct 共有される残る行の添字List {
 impl M共有される不変Data for 共有される残る行の添字List {}
 
 impl 共有される残る行の添字List {
-    /// 添字のListを包む。
     pub fn new(添字list: Vec<usize>) -> Self {
         Self { 添字list }
     }
 
-    /// 包んだ添字のList。
     pub fn 添字list(&self) -> &[usize] {
         &self.添字list
     }

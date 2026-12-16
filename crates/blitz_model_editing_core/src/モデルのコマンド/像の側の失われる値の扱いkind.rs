@@ -8,7 +8,6 @@ use blitz_design::{MValueObject, M不変Data};
 pub enum 像の側の失われる値の扱いKind {
     /// 失われる値があれば、理由を返して動かさない。
     断る,
-    /// 失われる値を捨てて動かす。
     捨てて動かす,
 }
 

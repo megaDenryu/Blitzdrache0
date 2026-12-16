@@ -4,12 +4,9 @@
 /// 入れるか切るかの2つの状態を持つ働きへの上書き。既定は既定に従う。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum 入り切りの上書き {
-    /// 欄の既定に従う。
     #[default]
     既定に従う,
-    /// 働きを入れる。
     入れる,
-    /// 働きを切る。
     切る,
 }
 

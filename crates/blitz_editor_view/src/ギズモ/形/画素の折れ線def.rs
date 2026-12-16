@@ -22,7 +22,6 @@ impl 画素の折れ線 {
         (!点list.is_empty()).then_some(Self { 点list })
     }
 
-    /// 順につなぐ点list。
     pub fn 点list(&self) -> &[シーンビューの中の画素の位置] {
         &self.点list
     }

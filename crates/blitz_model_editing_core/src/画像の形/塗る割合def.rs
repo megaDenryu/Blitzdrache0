@@ -23,7 +23,6 @@ impl 塗る割合 {
         Ok(Self(割合))
     }
 
-    /// 割合の値を返す。
     pub fn 割合(&self) -> f64 {
         self.0
     }

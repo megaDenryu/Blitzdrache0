@@ -10,12 +10,9 @@ use crate::人物定義のコマンドの素データの変換error::人物定�
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "種類")]
 pub enum 見出しのコマンドの素データ {
-    /// 見出しの名前を変える。
     名前を変える {
-        /// 新しい名前。
         名前: String,
     },
-    /// 見出しの作者を変える。
     作者を変える {
         /// 新しい作者。作者を書かないことにするときは null である。
         作者: Option<String>,

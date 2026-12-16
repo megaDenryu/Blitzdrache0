@@ -9,7 +9,6 @@
 use crate::acceptance::{判定の名前, 報告の行, 検収Error, 終了時報告};
 use crate::報告の見出しdef::報告の見出し;
 
-/// 板1枚ぶんの照合結果。
 pub(super) struct 板の行 {
     pub(super) 番号: usize,
     pub(super) 期待: [f64; 3],

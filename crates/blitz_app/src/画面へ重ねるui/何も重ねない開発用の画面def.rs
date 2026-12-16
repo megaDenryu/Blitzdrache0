@@ -5,7 +5,6 @@ use winit::event::WindowEvent;
 
 use super::{表示設定の操作, 開発用の画面, 開発用の画面の材料};
 
-/// 重ねず、何も描かず、操作も返さない開発用の画面。
 pub(crate) struct 何も重ねない開発用の画面;
 
 impl 開発用の画面 for 何も重ねない開発用の画面 {

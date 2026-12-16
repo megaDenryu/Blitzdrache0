@@ -12,7 +12,6 @@ impl M不変Data for 器官の番号 {}
 impl MValueObject for 器官の番号 {}
 
 impl 器官の番号 {
-    /// 番号の数。
     pub const fn 値(&self) -> u32 {
         self.値
     }
@@ -32,7 +31,6 @@ impl 器官の採番 {
         番号
     }
 
-    /// これまでに振った番号の数。
     pub const fn 振った数(&self) -> u32 {
         self.次の番号
     }

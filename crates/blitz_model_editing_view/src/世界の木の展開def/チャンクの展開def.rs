@@ -24,7 +24,6 @@ impl M不変Data for チャンクの展開の世代 {}
 impl MValueObject for チャンクの展開の世代 {}
 
 impl チャンクの展開の世代 {
-    /// 次に振る世代。
     #[must_use]
     pub(super) fn to次の世代(self) -> Self {
         Self(self.0 + 1)
@@ -63,7 +62,6 @@ impl チャンクの展開 {
         self.作った元.今と同じか(中身.木(), 描画するプレハブ)
     }
 
-    /// チャンクの座標。
     pub fn 座標(&self) -> チャンク座標 {
         self.座標
     }

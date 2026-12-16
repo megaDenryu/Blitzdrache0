@@ -5,7 +5,6 @@ use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data, M解釈関�
 
 use crate::確定済みの入力::確定済みの操作入力;
 
-/// 胴体をジャンプさせるかの命令。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ジャンプCommand {
     ジャンプする,

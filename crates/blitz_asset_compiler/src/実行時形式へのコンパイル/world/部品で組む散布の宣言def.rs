@@ -12,14 +12,12 @@ use blitz_engine::アセットID;
 
 use super::組み立て規則の選択肢::部品の組み立て規則Kind;
 
-/// 地面へ部品で組んだ個体を1種散らす宣言。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 部品で組む散布の宣言 {
     pub(crate) 規則の種類: 部品の組み立て規則Kind,
     pub(crate) 密度場の散布: 密度場の散布,
 }
 
-/// 宣言の一覧を、コンパイラが受け取る指定の一覧へ写す。
 pub(crate) fn try_部品で組む散布の指定一覧を作る(宣言一覧: &[部品で組む散布の宣言]) -> Result<Vec<部品で組む散布の指定>, String> {
     宣言一覧.iter().map(try_指定を1件作る).collect()
 }

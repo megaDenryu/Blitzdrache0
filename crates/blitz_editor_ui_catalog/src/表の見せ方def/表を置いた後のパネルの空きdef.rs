@@ -17,7 +17,6 @@ impl M不変Data for 表を置いた後のパネルの空き {}
 impl MValueObject for 表を置いた後のパネルの空き {}
 
 impl 表を置いた後のパネルの空き {
-    /// 表の右に空いている幅を横に、表の下に空いている高さを縦に持つ組から作る。
     pub(crate) const fn from右と下の空き(空き: 縦横の論理画素) -> Self {
         Self { 空き }
     }
@@ -43,7 +42,6 @@ impl fmt::Display for 表を置いた後のパネルの空き {
     }
 }
 
-/// 頁の収まりとは、頁の表が、パネルの右と下に空きを持って収まったか、はみ出したかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 頁の収まり {
     収まった,
@@ -52,7 +50,6 @@ pub(crate) enum 頁の収まり {
 impl M不変Data for 頁の収まり {}
 impl MValueObject for 頁の収まり {}
 
-/// はみ出した向きとは、頁の表が、パネルの右だけにはみ出したか、下だけにはみ出したか、右と下の両方にはみ出したかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum はみ出した向き {
     右,

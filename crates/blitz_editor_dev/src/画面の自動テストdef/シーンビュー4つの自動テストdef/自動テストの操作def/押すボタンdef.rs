@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor::起動の入口::{シーンビューへの操作, 開発用の起動が行わせる操作};
 use blitz_editor_view::{シーンビューの番号, 映し方と描き方を選ぶ操作};
 
-/// 押すボタンとは、映し方と描き方を選ぶ操作と、それを当てるシーンビューの番号の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 押すボタン {
     番号: シーンビューの番号,

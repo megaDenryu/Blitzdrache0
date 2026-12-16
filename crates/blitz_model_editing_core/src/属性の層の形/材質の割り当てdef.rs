@@ -16,17 +16,14 @@ impl M不変Data for 材質の割り当て {}
 impl MValueObject for 材質の割り当て {}
 
 impl 材質の割り当て {
-    /// 面と、その面へ割り当てる材質から作る。
     pub fn from面と材質(面: 面の識別子, 材質: 材質の識別子) -> Self {
         Self { 面, 材質 }
     }
 
-    /// 割り当てた面の識別子。
     pub fn 面(&self) -> &面の識別子 {
         &self.面
     }
 
-    /// 面へ割り当てた材質の識別子。
     pub fn 材質(&self) -> 材質の識別子 {
         self.材質
     }

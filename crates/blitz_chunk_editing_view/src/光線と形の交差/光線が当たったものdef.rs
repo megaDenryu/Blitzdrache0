@@ -15,7 +15,6 @@ impl<もの: Clone> M不変Data for 光線が当たったもの<もの> {}
 impl<もの: Clone + PartialEq> MValueObject for 光線が当たったもの<もの> {}
 
 impl<もの> 光線が当たったもの<もの> {
-    /// 当たった対象と、光線の始点からの距離から作る。
     pub fn new(当たったもの: もの, 距離: 大域メートル) -> Self {
         Self { 当たったもの, 距離 }
     }

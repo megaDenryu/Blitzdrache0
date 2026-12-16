@@ -40,7 +40,6 @@ impl 点光源の影のパイプライン {
         }
     }
 
-    /// ディスクリプタセットの束縛とプッシュ定数の積み込みへ渡す境界。
     pub(crate) const fn パイプラインレイアウトのハンドル(&self) -> vk::PipelineLayout {
         self.layout.レイアウトのハンドル()
     }

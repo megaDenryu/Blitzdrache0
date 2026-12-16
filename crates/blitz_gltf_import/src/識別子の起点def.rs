@@ -19,7 +19,6 @@ impl M不変Data for 識別子の起点 {}
 impl MValueObject for 識別子の起点 {}
 
 impl 識別子の起点 {
-    /// プレハブが次に発行する識別子から作る。
     pub(crate) fn fromプレハブ(プレハブ: &プレハブ) -> Self {
         let 全体の値 = プレハブ.モデル全体の値();
         Self {

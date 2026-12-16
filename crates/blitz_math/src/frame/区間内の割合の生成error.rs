@@ -4,7 +4,6 @@
 
 use std::fmt;
 
-/// 区間内の割合の不変条件のどれが破れたか。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 区間内の割合の生成Error {
     非有限値 { 値: f32 },

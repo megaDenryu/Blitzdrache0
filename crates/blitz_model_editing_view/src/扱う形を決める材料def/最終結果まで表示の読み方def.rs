@@ -6,7 +6,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::最終結果まで表示の設定;
 
-/// 最終結果まで表示の読み方とは、シーンビューで扱う形を決めるときに、利用者の最終結果まで表示の設定を読むか(`読む`)、読まないか(`読まない`)の区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 最終結果まで表示の読み方 {
     /// 利用者の設定を読む。描く形と控えを揃える形を組み立てる層6と、形の要約を出すパネルが選ぶ。

@@ -16,7 +16,6 @@ impl Default for たどるノードの数の上限 {
 }
 
 impl たどるノードの数の上限 {
-    /// 上限の数。
     pub fn 数(self) -> usize {
         self.0
     }

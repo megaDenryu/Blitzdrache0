@@ -20,7 +20,6 @@ impl 材質の係数 {
         Ok(Self(値))
     }
 
-    /// 係数の値。
     pub fn 値(&self) -> f32 {
         self.0
     }

@@ -21,19 +21,16 @@ impl つながりの相手 {
         Self { 識別子, 名前: None, 関係: None }
     }
 
-    /// 名前の控えを置き換えたつながりの相手。
     #[must_use]
     pub fn with名前(self, 名前: 人物の名前) -> Self {
         Self { 名前: Some(名前), ..self }
     }
 
-    /// 関係の文を置き換えた相手。
     #[must_use]
     pub fn with関係(self, 関係: 空でない文字列) -> Self {
         Self { 関係: Some(関係), ..self }
     }
 
-    /// 相手の識別子。
     pub fn 識別子(&self) -> &人物の識別子 {
         &self.識別子
     }
@@ -43,7 +40,6 @@ impl つながりの相手 {
         self.名前.as_ref()
     }
 
-    /// 相手との関係の文。書いていなければ無い。
     pub fn 関係(&self) -> Option<&空でない文字列> {
         self.関係.as_ref()
     }

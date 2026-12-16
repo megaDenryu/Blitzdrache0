@@ -10,7 +10,6 @@
 
 use blitz_math::{二段の位置, 変位, 方向, 空間};
 
-/// 倍精度の3成分のベクトル。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(in crate::contact) struct 倍精度の三次元ベクトル {
     x: f64,

@@ -51,7 +51,6 @@ impl 選んだUVの層と面の角の選択 {
         }
     }
 
-    /// 選んだ層。
     pub(crate) fn 選んだ層(&self) -> 選んだ層 {
         match &self.表示 {
             UVの層の表示::未取得(層) => *層,
@@ -62,12 +61,10 @@ impl 選んだUVの層と面の角の選択 {
         }
     }
 
-    /// 選んだ面の角の識別子の集合。
     pub(crate) fn 面の角set(&self) -> &BTreeSet<面の角の識別子> {
         self.面の角set.面の角set()
     }
 
-    /// 選んだ面の角の数。
     pub(crate) fn 選んだ面の角の数(&self) -> usize {
         self.面の角set.面の角set().len()
     }
@@ -77,7 +74,6 @@ impl 選んだUVの層と面の角の選択 {
         self.ドラッグ.as_ref()
     }
 
-    /// ドラッグの途中を始めた値。
     #[must_use]
     pub(crate) fn withドラッグ(&self, ドラッグ: 左ボタンのドラッグの途中) -> Self {
         Self {

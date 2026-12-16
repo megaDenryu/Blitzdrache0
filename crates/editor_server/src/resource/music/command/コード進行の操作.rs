@@ -16,7 +16,6 @@ pub struct 独自の進行を保存する {
     pub 進行: コード進行,
 }
 
-/// 独自の進行を削除するとは、名指した独自の進行を一覧から取り除く操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 独自の進行を削除する {

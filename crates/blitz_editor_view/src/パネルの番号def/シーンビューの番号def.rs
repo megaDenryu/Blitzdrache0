@@ -17,13 +17,11 @@ impl シーンビューの番号 {
     /// 初めて起動したときに開く、最初のシーンビューの番号。
     pub const 最初の番号: Self = Self { 番号: 0 };
 
-    /// この番号の次の番号。
     #[must_use]
     pub const fn 次の番号(self) -> Self {
         Self { 番号: self.番号.saturating_add(1) }
     }
 
-    /// 使っている番号のどれとも重ならない、いちばん小さい番号。
     pub fn find最初の空いた番号(使っている番号list: &[Self]) -> Self {
         let mut 番号 = Self::最初の番号;
         while 使っている番号list.contains(&番号) {

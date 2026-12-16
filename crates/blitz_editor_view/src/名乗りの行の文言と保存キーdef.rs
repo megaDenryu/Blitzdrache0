@@ -18,12 +18,10 @@ impl M不変Data for 名乗りの行の文言と保存キー {}
 impl MValueObject for 名乗りの行の文言と保存キー {}
 
 impl 名乗りの行の文言と保存キー {
-    /// メニューとボタンに出す文言と、その行の保存キーから作る。
     pub const fn from文言と保存キー(文言: &'static str, 保存キー: 保存キー) -> Self {
         Self { 文言, 保存キー }
     }
 
-    /// メニューとボタンに出す文言。
     pub fn 文言(&self) -> &'static str {
         self.文言
     }

@@ -21,7 +21,6 @@ impl 視点の3Dのパスの数 {
         Self(数)
     }
 
-    /// 視点の3Dのパスが0本だったか。
     pub fn ゼロか(self) -> bool {
         self == Self::zero()
     }

@@ -3,7 +3,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 欄の選択肢とは、インスペクターの欄が持つ、今選んでいる名前と、選べる名前の並びの組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 欄の選択肢 {
     今の名前: String,
@@ -14,7 +13,6 @@ impl M不変Data for 欄の選択肢 {}
 impl MValueObject for 欄の選択肢 {}
 
 impl 欄の選択肢 {
-    /// 今の名前と選べる名前の列から作る。
     pub fn from今の名前と選べる名前list(今の名前: String, 選べる名前list: Vec<String>) -> Self {
         Self { 今の名前, 選べる名前list }
     }
@@ -28,7 +26,6 @@ impl 欄の選択肢 {
         }
     }
 
-    /// 今選んでいる名前。
     pub fn 今の名前(&self) -> &str {
         &self.今の名前
     }

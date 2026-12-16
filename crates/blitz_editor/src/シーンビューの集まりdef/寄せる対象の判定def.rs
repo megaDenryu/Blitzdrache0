@@ -45,19 +45,16 @@ impl M不変Data for 映す側と世界の有無 {}
 impl MValueObject for 映す側と世界の有無 {}
 
 impl 映す側と世界の有無 {
-    /// 映す側と、世界のファイルを開いているかから作る。
     pub(crate) fn from映す側と世界の有無(映す側: 映す側, 世界のファイルを開いているか: bool) -> Self {
         Self {
             映す側, 世界のファイルを開いているか
         }
     }
 
-    /// 映す側。
     pub(crate) fn 映す側(self) -> 映す側 {
         self.映す側
     }
 
-    /// 世界のファイルを開いているか。
     pub(crate) fn 世界のファイルを開いているか(self) -> bool {
         self.世界のファイルを開いているか
     }

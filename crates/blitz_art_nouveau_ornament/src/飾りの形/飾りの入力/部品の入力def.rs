@@ -30,29 +30,24 @@ impl M不変Data for 部品の入力 {}
 impl MValueObject for 部品の入力 {}
 
 impl 部品の入力 {
-    /// 種類・矩形・状態・主ボタンの形の寸法から作る。
     pub const fn from種類と矩形と状態と主ボタンの形の寸法(種類: 部品Kind, 矩形: 矩形, 状態: 部品の状態, 主ボタンの形の寸法: 主ボタンの形の寸法) -> Self {
         Self {
             種類, 矩形, 状態, 主ボタンの形の寸法
         }
     }
 
-    /// 輪郭の形の種類。
     pub const fn 種類(&self) -> 部品Kind {
         self.種類
     }
 
-    /// 部品の矩形。
     pub const fn 矩形(&self) -> 矩形 {
         self.矩形
     }
 
-    /// 部品の状態。
     pub const fn 状態(&self) -> 部品の状態 {
         self.状態
     }
 
-    /// 主ボタンの形の寸法。
     pub const fn 主ボタンの形の寸法(&self) -> 主ボタンの形の寸法 {
         self.主ボタンの形の寸法
     }

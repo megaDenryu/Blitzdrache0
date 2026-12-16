@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::アセットの識別子;
 use blitz_prefab_editing_core::出現の止まった理由Kind;
 
-/// 参照先のたどり方Kindとは、いちばん外側のインスタンスの参照先を最後までたどったか、展開でたどるノードの数の上限で止めたか、参照先が開いていなかったか、参照先が映しているプレハブ自身で閉路になるので止めたかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 参照先のたどり方Kind {
     /// 参照先の中を最後までたどった。中で描けなかったものは、止まった所の数が答える。

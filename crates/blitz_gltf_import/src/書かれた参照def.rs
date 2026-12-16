@@ -12,12 +12,10 @@ const 符号化の印: &str = ";base64";
 pub(crate) struct 書かれた参照<'a>(&'a str);
 
 impl<'a> 書かれた参照<'a> {
-    /// glTF に書かれた URI から作る。
     pub(crate) fn from書かれた表記(書かれた表記: &'a str) -> Self {
         Self(書かれた表記)
     }
 
-    /// URI が指す先の種類を判定する。
     pub(crate) fn 種類を判定する(&self) -> 参照の種類 {
         if self.0.starts_with(データURIの先頭) {
             return 参照の種類::データURI;

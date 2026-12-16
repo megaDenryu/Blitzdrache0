@@ -66,12 +66,10 @@ impl UIだけの描画のウインドウの側<'_> {
         Ok(uiだけを描くウインドウlist)
     }
 
-    /// 送信と提示へ渡す提示する画像を積む空の列を、作業領域から渡す。
     pub(in crate::renderer) fn take提示する画像list(&mut self) -> Vec<提示する画像> {
         self.作業領域.take提示する画像list()
     }
 
-    /// 提示し終えたメインでないウインドウの並びと提示する画像の並びを、作業領域へ書き戻す。
     pub(in crate::renderer) fn set使い終えたlist(&mut self, uiだけを描くウインドウlist: Vec<UIだけを描くウインドウ>, 提示する画像list: Vec<提示する画像>) {
         self.作業領域.set使い終えたlist(uiだけを描くウインドウlist, 提示する画像list);
     }

@@ -7,7 +7,6 @@ use blitz_shader_spirv::{コンピュートシェーダーのSPIRV, 画素段の
 use super::埋め込みシェーダーの組み立てError;
 use super::{契約ごとの画素段のspirv::契約ごとの画素段のSPIRV, 契約と材質変種ごとの画素段のspirv::契約と材質変種ごとの画素段のSPIRV};
 
-/// コンピュート段のバイト列からコンピュートシェーダーを作る。
 pub fn try_コンピュートシェーダーを生成する(spirv: &コンピュートシェーダーのSPIRV) -> Result<コンピュートシェーダー, 埋め込みシェーダーの組み立てError> {
     Ok(コンピュートシェーダー::try_new(spirv.バイト列().to_vec())?)
 }

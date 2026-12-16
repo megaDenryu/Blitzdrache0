@@ -28,7 +28,6 @@ impl UIだけを描くウインドウ {
         self.在りか
     }
 
-    /// 取得したときの提示の寸法。
     pub(in crate::renderer) fn 提示の寸法(&self) -> 提示の寸法 {
         self.提示の寸法
     }

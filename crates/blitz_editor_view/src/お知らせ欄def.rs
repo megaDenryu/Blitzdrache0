@@ -34,7 +34,6 @@ impl M不変Data for お知らせ欄 {}
 impl MValueObject for お知らせ欄 {}
 
 impl お知らせ欄 {
-    /// 何も出していないお知らせ欄。起動した直後のお知らせ欄である。
     pub fn 何も出していない() -> Self {
         Self { 出しているお知らせ: None }
     }
@@ -75,7 +74,6 @@ impl お知らせ欄 {
         Self { 出しているお知らせ: 残す.cloned() }
     }
 
-    /// 出しているお知らせ。何も出していなければ None。
     pub fn 出しているお知らせ(&self) -> Option<&お知らせ> {
         self.出しているお知らせ.as_ref()
     }

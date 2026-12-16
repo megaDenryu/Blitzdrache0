@@ -4,7 +4,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::色;
 
-/// ランチャーの行の色の組とは、行の下地の色と、その下地の上に置く主の文字・補足の文字・印の文字の色のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct ランチャーの行の色の組 {
     pub(super) 下地: 色,

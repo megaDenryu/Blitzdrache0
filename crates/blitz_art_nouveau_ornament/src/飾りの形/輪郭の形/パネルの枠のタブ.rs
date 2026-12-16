@@ -10,7 +10,6 @@ pub(super) const 左のくびれ: f64 = 4.0;
 const 角の半径: f64 = 12.0;
 pub(super) const 間隔: f64 = 3.0;
 
-/// 枠の範囲とは、枠の輪郭を引く左端・右端・下端と、角の半径のことである。
 #[derive(Debug, Clone, Copy)]
 pub(super) struct 枠の範囲 {
     pub(super) 左端: f64,

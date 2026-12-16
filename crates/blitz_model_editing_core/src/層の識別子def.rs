@@ -11,12 +11,10 @@ impl MValueObject for 層の識別子 {}
 impl MEntityIdentifier for 層の識別子 {}
 
 impl 層の識別子 {
-    /// 番号から層の識別子を作る。
     pub const fn from番号(番号: u32) -> Self {
         Self(番号)
     }
 
-    /// 層の識別子の番号。
     pub const fn 番号(&self) -> u32 {
         self.0
     }

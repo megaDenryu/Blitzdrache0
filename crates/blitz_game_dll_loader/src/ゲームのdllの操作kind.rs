@@ -2,14 +2,11 @@
 
 use std::fmt;
 
-/// OSが行うDLLの操作の種類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ゲームのDLLの操作Kind {
-    /// DLLを読み込む。
     読み込み,
     /// 公開名から入口の関数を読む。
     入口の検索,
-    /// DLLをプロセスから外す。
     取り外し,
 }
 

@@ -11,7 +11,6 @@ use blitz_math::{大域メートル, 大域ワールド位置};
 use crate::配置情報::欄の値から単位の値への変換def::欄の値から単位の値への変換;
 use crate::{座標軸, 配置情報の回転, 配置情報の大きさ, 配置情報の既定の欄, 配置情報の欄の適用Error};
 
-/// 配置情報のTransformとは、世界の中の位置と、配置情報の種類が選んだ回転と大きさの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 配置情報のTransform<回転, 大きさ> {
     位置: 大域ワールド位置,
@@ -23,39 +22,32 @@ impl<回転: 配置情報の回転, 大きさ: 配置情報の大きさ> M不変
 impl<回転: 配置情報の回転, 大きさ: 配置情報の大きさ> MValueObject for 配置情報のTransform<回転, 大きさ> {}
 
 impl<回転: 配置情報の回転, 大きさ: 配置情報の大きさ> 配置情報のTransform<回転, 大きさ> {
-    /// 位置と回転と大きさから作る。
     pub fn new(位置: 大域ワールド位置, 回転: 回転, 大きさ: 大きさ) -> Self {
         Self { 位置, 回転, 大きさ }
     }
 
-    /// 世界の中の位置。
     pub fn 位置(&self) -> 大域ワールド位置 {
         self.位置
     }
 
-    /// 回転。
     pub fn 回転(&self) -> 回転 {
         self.回転
     }
 
-    /// 大きさ。
     pub fn 大きさ(&self) -> 大きさ {
         self.大きさ
     }
 
-    /// 位置を置き換えたTransform。
     #[must_use]
     pub fn with位置(self, 位置: 大域ワールド位置) -> Self {
         Self { 位置, ..self }
     }
 
-    /// 回転を置き換えたTransform。
     #[must_use]
     pub fn with回転(self, 回転: 回転) -> Self {
         Self { 回転, ..self }
     }
 
-    /// 大きさを置き換えたTransform。
     #[must_use]
     pub fn with大きさ(self, 大きさ: 大きさ) -> Self {
         Self { 大きさ, ..self }

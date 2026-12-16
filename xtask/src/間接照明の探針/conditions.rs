@@ -5,10 +5,8 @@ use super::run::注入の指定;
 use super::{band, judgment, parse};
 use crate::acceptance::{描画検収の実行環境, 検収Error, 検収の実行名};
 
-/// 破綻防止の許容範囲を測る実行の書き出しの基準名。
 const 破綻防止の許容範囲の実行名: 検収の実行名 = 検収の実行名::from定数("band");
 
-/// 1条件ぶんの判定結果。
 pub(super) struct 条件の結果 {
     pub(super) 行一覧: Vec<parse::板の行>,
     pub(super) 最大符号値差: f64,

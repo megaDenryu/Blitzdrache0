@@ -18,7 +18,6 @@ impl 見た目のモデルの名前 {
         Self(名前)
     }
 
-    /// 名前の表記。
     pub fn 表記(&self) -> &'static str {
         self.0
     }

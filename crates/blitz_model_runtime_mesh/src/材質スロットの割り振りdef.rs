@@ -44,7 +44,6 @@ impl 材質スロットの割り振り {
         self.面のスロットlist[面の添字]
     }
 
-    /// スロットの数。
     pub fn スロットの数(&self) -> usize {
         self.スロットの面の材質list.len()
     }

@@ -25,42 +25,35 @@ pub type ジョイントのキーの組 = TRSの成分ごとの組<Vec<実行用
 pub type ジョイントの秒で書いたチャンネル = TRSの成分ごとの組<秒で書いたチャンネル<位置<ローカル>>, 秒で書いたチャンネル<クォータニオン<ローカル, ローカル>>, 秒で書いたチャンネル<軸ごとの倍率>>;
 
 impl<平行移動, 回転, スケール> TRSの成分ごとの組<平行移動, 回転, スケール> {
-    /// どの成分も持たない組。
     pub fn empty() -> Self {
         Self {
             平行移動: None, 回転: None, スケール: None
         }
     }
 
-    /// 平行移動の中身を置き換えた組。
     #[must_use]
     pub fn with平行移動(self, 平行移動: 平行移動) -> Self {
         Self { 平行移動: Some(平行移動), ..self }
     }
 
-    /// 回転の中身を置き換えた組。
     #[must_use]
     pub fn with回転(self, 回転: 回転) -> Self {
         Self { 回転: Some(回転), ..self }
     }
 
-    /// スケールの中身を置き換えた組。
     #[must_use]
     pub fn withスケール(self, スケール: スケール) -> Self {
         Self { スケール: Some(スケール), ..self }
     }
 
-    /// 平行移動の中身。無ければ None。
     pub fn 平行移動(&self) -> Option<&平行移動> {
         self.平行移動.as_ref()
     }
 
-    /// 回転の中身。無ければ None。
     pub fn 回転(&self) -> Option<&回転> {
         self.回転.as_ref()
     }
 
-    /// スケールの中身。無ければ None。
     pub fn スケール(&self) -> Option<&スケール> {
         self.スケール.as_ref()
     }

@@ -56,7 +56,6 @@ impl<'画像> シーンビュー4つのフレームの観測結果<'画像> {
         }
     }
 
-    /// パス別 GPU 時間の観測を置き換えた値。
     pub(crate) fn withパス別gpu時間(self, パス別gpu時間: パス別gpu時間の観測) -> Self {
         Self { パス別gpu時間, ..self }
     }

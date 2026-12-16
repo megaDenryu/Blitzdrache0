@@ -8,7 +8,6 @@
 
 use crate::shape::{直方体の面の向き, 直方体自身の座標軸};
 
-/// 直方体の6つの面のうち1つ。1本の軸と、その軸のどちら側かで決まる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 直方体の面 {
     軸: 直方体自身の座標軸,
@@ -21,18 +20,15 @@ impl 直方体の面 {
         Self { 軸, 側 }
     }
 
-    /// この面が垂直に交わる、直方体自身の軸。
     pub fn 軸(&self) -> 直方体自身の座標軸 {
         self.軸
     }
 
-    /// この面が軸のどちら側に在るか。
     pub fn 側(&self) -> 直方体の面の向き {
         self.側
     }
 }
 
-/// 直方体の12本の辺のうち1本。1本の軸に沿って伸び、残る2本の軸それぞれについてどちら側に在るかで決まる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 直方体の辺 {
     沿う軸: 直方体自身の座標軸,
@@ -48,7 +44,6 @@ impl 直方体の辺 {
         }
     }
 
-    /// この辺が伸びる、直方体自身の軸。
     pub fn 沿う軸(&self) -> 直方体自身の座標軸 {
         self.沿う軸
     }
@@ -71,7 +66,6 @@ impl 直方体の辺 {
     }
 }
 
-/// 直方体の8つの頂点のうち1つ。3本の軸それぞれについてどちら側に在るかで決まる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 直方体の頂点 {
     軸ごとの側: [直方体の面の向き; 3],
@@ -83,13 +77,11 @@ impl 直方体の頂点 {
         Self { 軸ごとの側 }
     }
 
-    /// 指定した軸についてこの頂点がどちら側に在るか。
     pub fn 軸ごとの側(&self, 軸: 直方体自身の座標軸) -> 直方体の面の向き {
         self.軸ごとの側[軸.配列の中の位置()]
     }
 }
 
-/// カプセルまたは線分が直方体のどの部分に当たったか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum 直方体で当たった特徴 {
     /// 面の内側に当たった。法線はその面の外向きの単位法線である。

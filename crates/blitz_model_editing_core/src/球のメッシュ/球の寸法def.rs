@@ -40,35 +40,29 @@ impl 球の寸法 {
         (self.半径, self.経度の分割数, self.緯度の分割数)
     }
 
-    /// 半径を置き換えた寸法。
     #[must_use]
     pub fn with半径(self, 半径: 元の形の長さ) -> Self {
         Self { 半径, ..self }
     }
 
-    /// 経度の分割数を置き換えた寸法。
     #[must_use]
     pub fn with経度の分割数(self, 経度の分割数: 周の分割数) -> Self {
         Self { 経度の分割数, ..self }
     }
 
-    /// 緯度の分割数を置き換えた寸法。
     #[must_use]
     pub fn with緯度の分割数(self, 緯度の分割数: 緯度の分割数) -> Self {
         Self { 緯度の分割数, ..self }
     }
 
-    /// 半径。
     pub fn 半径(&self) -> 元の形の長さ {
         self.半径
     }
 
-    /// 経度の分割数。
     pub fn 経度の分割数(&self) -> 周の分割数 {
         self.経度の分割数
     }
 
-    /// 緯度の分割数。
     pub fn 緯度の分割数(&self) -> 緯度の分割数 {
         self.緯度の分割数
     }

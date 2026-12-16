@@ -9,7 +9,6 @@ use ash::vk;
 use crate::vulkan::graph::state::画像状態;
 use crate::vulkan::残しておく3dの絵def::残しておいた絵の有無;
 
-/// 残しておく3Dの絵の色の画像の、前フレーム直後を想定した状態。
 pub(crate) fn 残しておく3dの絵の色の前フレーム直後状態(有無: 残しておいた絵の有無) -> 画像状態 {
     match 有無 {
         残しておいた絵の有無::ある => 画像状態::new(vk::PipelineStageFlags2::COPY, vk::AccessFlags2::TRANSFER_READ, vk::ImageLayout::TRANSFER_SRC_OPTIMAL),
@@ -17,7 +16,6 @@ pub(crate) fn 残しておく3dの絵の色の前フレーム直後状態(有無
     }
 }
 
-/// 残しておく3Dの絵の深度の画像の、前フレーム直後を想定した状態。
 pub(crate) fn 残しておく3dの絵の深度の前フレーム直後状態(有無: 残しておいた絵の有無) -> 画像状態 {
     match 有無 {
         残しておいた絵の有無::ある => 画像状態::new(vk::PipelineStageFlags2::FRAGMENT_SHADER, vk::AccessFlags2::SHADER_SAMPLED_READ, vk::ImageLayout::DEPTH_READ_ONLY_OPTIMAL),

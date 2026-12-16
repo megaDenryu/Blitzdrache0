@@ -10,7 +10,6 @@ use crate::縦のずれdef::縦のずれ;
 use blitz_editor_view::時間軸の欄の出来事;
 use blitz_editor_view::時間軸の視点;
 
-/// 図の見える範囲とは、時間軸の視点と、縦のずれと、中ボタンで図を掴んでいるかの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub(crate) struct 図の見える範囲 {
     時間軸: 時間軸の視点,
@@ -22,12 +21,10 @@ impl M不変Data for 図の見える範囲 {}
 impl MValueObject for 図の見える範囲 {}
 
 impl 図の見える範囲 {
-    /// 時間軸の視点。
     pub(crate) fn 時間軸の視点(&self) -> 時間軸の視点 {
         self.時間軸
     }
 
-    /// 縦のずれ。
     pub(crate) fn 縦(&self) -> 縦のずれ {
         self.縦
     }

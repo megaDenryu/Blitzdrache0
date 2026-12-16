@@ -32,7 +32,6 @@ impl 指す先を替えられるかの答え {
         }
     }
 
-    /// 替えられるか。
     pub(crate) fn 替えられるか(&self) -> bool {
         matches!(self, Self::替えられる)
     }

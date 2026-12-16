@@ -14,7 +14,6 @@ pub(crate) enum プロジェクトの使い始めResult {
 impl MResult for プロジェクトの使い始めResult {}
 
 impl プロジェクトの使い始めResult {
-    /// 使い始めたプロジェクトから、使い始めた結果を作る。
     pub(crate) fn from使い始めたプロジェクト(プロジェクト: 使い始めたプロジェクト) -> Self {
         Self::使い始めた(Box::new(プロジェクト))
     }

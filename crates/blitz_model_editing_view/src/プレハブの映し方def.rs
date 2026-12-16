@@ -20,7 +20,6 @@ pub(crate) enum プレハブの映し方<形の材料> {
 }
 
 impl<形の材料> プレハブの映し方<形の材料> {
-    /// 映しているプレハブの識別子。何も映していなければ None を返す。
     pub(crate) fn プレハブ(&self) -> Option<開いている編集ファイルの識別子> {
         match self {
             Self::映していない => None,
@@ -28,7 +27,6 @@ impl<形の材料> プレハブの映し方<形の材料> {
         }
     }
 
-    /// 形を映しているときの形の材料。形を映していなければ None を返す。
     pub(crate) fn into形の材料(self) -> Option<形の材料> {
         match self {
             Self::形を映している { 形, .. } => Some(形),

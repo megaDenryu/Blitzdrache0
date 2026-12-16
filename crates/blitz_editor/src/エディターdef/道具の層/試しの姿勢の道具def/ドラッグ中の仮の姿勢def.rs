@@ -23,7 +23,6 @@ impl ドラッグ中の仮の姿勢 {
         }
     }
 
-    /// 最後に作れた仮の試しの姿勢を返す。無ければ None を返す。
     pub(super) fn 姿勢(&self) -> Option<&仮の試しの姿勢> {
         self.姿勢.as_ref()
     }

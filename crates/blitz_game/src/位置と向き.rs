@@ -16,7 +16,6 @@ use crate::操作意図の命令::胴体の移動Commands;
 use crate::移動::世界の軸で見た倒し量;
 use crate::移動::胴体の移動の状態遷移Parameter;
 
-/// プレイヤーの立ち位置と姿勢の対。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct プレイヤーの位置と向き {
     大域位置: 大域ワールド位置,

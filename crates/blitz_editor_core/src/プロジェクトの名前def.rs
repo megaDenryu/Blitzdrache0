@@ -23,7 +23,6 @@ impl プロジェクトの名前 {
         Ok(Self(名前))
     }
 
-    /// 名前の文字列。
     pub fn 文字列(&self) -> &str {
         &self.0
     }

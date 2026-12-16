@@ -7,7 +7,6 @@ use crate::剛体の状態と作用::剛体の識別子;
 
 use super::island_range::島の拘束の添字区間;
 
-/// 接触拘束で結ばれた動的剛体の連結成分。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 接触島 {
     最小の剛体の識別子: 剛体の識別子,
@@ -62,7 +61,6 @@ impl 接触島 {
         self.剛体どうしの接触点集合の区間
     }
 
-    /// 指定した剛体がこの島に含まれる動的剛体であるか。
     pub fn 動的剛体を含むか(&self, 識別子: 剛体の識別子) -> bool {
         self.含まれる動的剛体.binary_search(&識別子).is_ok()
     }

@@ -12,7 +12,6 @@ use crate::error::布Error;
 /// 時間進行の構成値の一描画で進める刻み数の上限(初期値4)を実測で動かす余地を持たせた値である。
 const 上限の本数: u32 = 8;
 
-/// その描画で布シミュレーションを何本の固定刻みぶん進めるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(transparent)]
 pub struct 布の進める刻み数(u32);

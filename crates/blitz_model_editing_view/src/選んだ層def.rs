@@ -20,17 +20,14 @@ impl M不変Data for 選んだ層 {}
 impl MValueObject for 選んだ層 {}
 
 impl 選んだ層 {
-    /// ファイルの中の形の識別子と層の識別子から作る。
     pub(crate) fn from形と層(形: ファイルの中の形の識別子, 層: 層の識別子) -> Self {
         Self { 形, 層 }
     }
 
-    /// 選んだときに映していた形のファイルの中の形の識別子。
     pub(crate) fn 形(&self) -> ファイルの中の形の識別子 {
         self.形
     }
 
-    /// 選んだ層の識別子。
     pub(crate) fn 層(&self) -> 層の識別子 {
         self.層
     }

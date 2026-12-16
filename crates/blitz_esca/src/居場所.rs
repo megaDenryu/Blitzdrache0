@@ -19,7 +19,6 @@ use crate::歩行の状態遷移::{旅行者の描画位置, 歩行の状態遷�
 use crate::歩行方向def::歩行方向;
 use crate::状態遷移パラメータ::状態遷移Parameter;
 
-/// 旅行者がいる地点と、その地点の区域の中の現在地。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 旅行者の居場所 {
     地点: 地点の識別子,

@@ -91,14 +91,11 @@ pub trait MEntity {
     /// このエンティティを同定する識別子の型。値オブジェクトとして扱う。
     type 識別子: MEntityIdentifier;
 
-    /// このエンティティの識別子。
     fn 識別子(&self) -> &Self::識別子;
 }
 
-/// 存在の分類: エンティティの同一性を担う識別子。値オブジェクトとして扱い、同定に使えるよう完全な同値(`Eq`)とハッシュ(`Hash`)を要求する。
 pub trait MEntityIdentifier: MValueObject + Eq + Hash {}
 
-/// 変更可能性: 同一性とライフサイクルを持つこと(`MEntity`)と自己変更を禁じること(`M不変Data`)の合成。新しい哲学ではなく、2つの既存の概念の合成である。
 pub trait M不変Entity: MEntity + M不変Data {}
 
 /// 変更可能性: 同一性を維持したまま内部の状態を更新する設計を意図していることを示す分類のマーカー。`M不変Entity` と排他である。強い追加の法則を持たない。

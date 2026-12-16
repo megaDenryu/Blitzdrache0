@@ -4,7 +4,6 @@ use crate::{基準, 外の書き換えの扱いの表記};
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
-/// 保存する要求とは、照合する基準と、保存先が外で書き換えられていたときの扱いの組のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 保存する要求 {
@@ -16,11 +15,9 @@ pub struct 保存する要求 {
 impl M不変Data for 保存する要求 {}
 impl MValueObject for 保存する要求 {}
 impl 保存する要求 {
-    /// 照合する基準。
     pub fn 基準(&self) -> &基準 {
         &self.基準
     }
-    /// 保存先が外で書き換えられていたときの扱い。
     pub fn 外の書き換えの扱い(&self) -> 外の書き換えの扱いの表記 {
         self.外の書き換えの扱い
     }

@@ -6,7 +6,6 @@ use sengen_egui::表示の部品;
 
 use super::選択肢の一覧を宣言するマクロ::選択肢の一覧を宣言する;
 
-/// 表示の行とは、カタログが並べる、`表示の部品` の選択肢1つに当たる行のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum 表示の行 {
     文字表示,
@@ -26,7 +25,6 @@ impl MValueObject for 表示の行 {}
     }
 }
 
-/// 表示の部品の選択肢に対応する行を判定する。
 pub(crate) fn 表示の部品の行を判定する(部品: &表示の部品) -> 表示の行 {
     match 部品 {
         表示の部品::文字表示(_) => 表示の行::文字表示,

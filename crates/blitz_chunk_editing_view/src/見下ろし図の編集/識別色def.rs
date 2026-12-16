@@ -19,7 +19,6 @@ impl M不変Data for 識別色 {}
 impl MValueObject for 識別色 {}
 
 impl 識別色 {
-    /// 地表材質の層の識別色。
     pub fn from層(層: 地表材質の層) -> Self {
         let 番号 = match 層 {
             地表材質の層::草 => 0,

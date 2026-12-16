@@ -21,7 +21,6 @@ pub(super) struct 根の表<'a> {
 }
 
 impl<'a> 根の表<'a> {
-    /// 空の表を作る。
     pub(super) fn new() -> Self {
         Self {
             根list: Vec::new(),
@@ -60,12 +59,10 @@ impl<'a> 根の表<'a> {
         Ok(())
     }
 
-    /// これまでに振った器官の数。
     pub(super) const fn 振った器官の数(&self) -> u32 {
         self.採番.振った数()
     }
 
-    /// 配置した根の茎の列を取り出す。
     pub(super) fn into根の茎list(self) -> Vec<配置した茎> {
         self.根list.into_iter().map(|根| 根.茎).collect()
     }

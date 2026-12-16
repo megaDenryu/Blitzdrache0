@@ -16,7 +16,6 @@ pub(super) struct 作り直しのマス {
 }
 
 impl 作り直しのマス {
-    /// 原寸の縮小段の、その画素を含むマス。
     pub(super) fn from原寸の画素(位置: 編集する画像の中の位置) -> Self {
         Self {
             行: 位置.縦() / 作り直しのマスの一辺,
@@ -34,7 +33,6 @@ impl 作り直しのマス {
         Self { 行: self.行 / 2, 列: self.列 / 2 }
     }
 
-    /// `次`が同じ行の右隣のマスか。
     pub(super) fn 次が右隣か(self, 次: Self) -> bool {
         次.行 == self.行 && self.列.checked_add(1) == Some(次.列)
     }

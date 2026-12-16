@@ -11,7 +11,6 @@ use crate::道路::道路Command;
 use crate::{世界のファイル, 世界のファイルのコマンドの確認Error, 確かめた建物のコマンド, 確かめた散布のコマンド, 確かめた造成, 確認済みの世界のファイルのコマンド, 造成Command};
 use crate::{世界の木Command, 動物Command, 建物Command, 散布Command, 確かめた動物のコマンド, 確認済みの世界の木のコマンド, 選んでいる配置情報};
 
-/// 世界のファイルCommandとは、世界のファイルを変える1回の操作を、資源ごとのコマンドの選択肢で表したもののことである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 世界のファイルCommand {
     /// 世界の格子の高さをブラシの1回の動きで変える。

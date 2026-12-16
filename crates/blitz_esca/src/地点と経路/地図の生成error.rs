@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 use super::種類::経路Kind;
 use super::識別子::{地点の識別子, 経路の識別子};
 
-/// 地図の不変条件が破れた理由。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum 地図の生成Error {
     #[error("地点{一方の地点:?}と地点{もう一方の地点:?}の区域の内部が重なっている(区域どうしは境目だけを共有し、内部が重なってはならない)")]

@@ -7,7 +7,6 @@ use sengen_egui::{ノード, モーダル, 子, 文字表示, 画素, 縦積み,
 
 use crate::{作って開ける種類List, 対象ファイルKind, 画面から求めた操作, 画面のデザイン, 画面の操作, 画面の装飾};
 
-/// 種類のメニューの状態とは、種類のメニューが閉じているか、開いていて、並べた種類と選んでいる行の位置を持つかのことである。
 #[derive(Debug, Default)]
 pub(crate) enum 種類のメニューの状態 {
     #[default]
@@ -25,12 +24,10 @@ impl 種類のメニューの状態 {
         *self = Self::開いている { 種類list, 選んでいる位置 };
     }
 
-    /// 種類のメニューを閉じる。
     pub(crate) fn 閉じる(&mut self) {
         *self = Self::閉じている;
     }
 
-    /// 種類のメニューが開いているか。
     pub(crate) fn 開いているか(&self) -> bool {
         matches!(self, Self::開いている { .. })
     }

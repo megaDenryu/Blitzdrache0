@@ -43,7 +43,6 @@ pub struct 升目の複体 {
     pub 升目一覧: Vec<升目の宣言>,
 }
 
-/// 建物の格子とは、建物定義1件を升目の複体として表した編集資源のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(TS))]
 #[allow(non_snake_case)]

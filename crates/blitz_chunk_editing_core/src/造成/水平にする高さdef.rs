@@ -16,18 +16,14 @@ impl 水平にする高さ {
         }
         Ok(Self(高さ))
     }
-    /// 近づける目標高さ。
     pub fn 高さ(&self) -> メートル {
         self.0
     }
 }
-/// 水平にする高さの失敗とは、渡した高さが有限でない理由である。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 水平にする高さの生成Error {
-    /// 目標高さが有限でない。
     #[error("水平にする高さ{高さ:?}が有限値でない")]
     有限値でない {
-        /// 渡した高さ。
         高さ: メートル,
     },
 }

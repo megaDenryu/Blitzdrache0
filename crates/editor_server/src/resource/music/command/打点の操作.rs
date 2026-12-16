@@ -12,7 +12,6 @@ use super::指し先の解決::コマンドの指し先の解決係;
 use crate::resource::パターンID;
 use crate::resource::検証error::資源の確認Error;
 
-/// 打点を置くとは、格子の1つのセルへ音の始まりを置く操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 打点を置く {
@@ -21,7 +20,6 @@ pub struct 打点を置く {
     pub 進行に従うか: bool,
 }
 
-/// 打点を消すとは、格子の1つのセルを打点なしへ戻す操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 打点を消す {
@@ -40,7 +38,6 @@ pub struct 音を伸ばす {
     pub 進行に従うか: bool,
 }
 
-/// 範囲の打点を消すとは、始まりのステップから終わりのステップまでをまとめて打点なしへ戻す操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 範囲の打点を消す {
@@ -49,7 +46,6 @@ pub struct 範囲の打点を消す {
     pub 終わりのステップ: u32,
 }
 
-/// パターンの打点を全部消すとは、名指したパターンの全トラック・全行・全ステップを打点なしへ戻す操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct パターンの打点を全部消す {

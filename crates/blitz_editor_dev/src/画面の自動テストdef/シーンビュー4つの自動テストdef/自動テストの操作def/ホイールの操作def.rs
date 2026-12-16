@@ -9,7 +9,6 @@ use blitz_editor_view::シーンビューの番号;
 
 use super::super::フレームの観測def::開いているシーンビューの様子;
 
-/// ホイールの操作とは、ホイールを回すシーンビューの番号のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct ホイールの操作 {
     番号: シーンビューの番号,
@@ -19,12 +18,10 @@ impl M不変Data for ホイールの操作 {}
 impl MValueObject for ホイールの操作 {}
 
 impl ホイールの操作 {
-    /// ホイールを回すシーンビューの様子から作る。
     pub(super) fn from様子(様子: &開いているシーンビューの様子) -> Self {
         Self { 番号: 様子.番号() }
     }
 
-    /// ホイールを回すシーンビューの番号。
     pub(crate) fn 番号(&self) -> シーンビューの番号 {
         self.番号
     }

@@ -8,7 +8,6 @@ use winit::window::{Icon, WindowAttributes};
 
 use crate::アイコンのリソースの番号の定義::アイコンのリソースの番号;
 
-/// アプリのアイコンとは、実行ファイルに埋め込んだアプリのアイコンを読めたか、読めなかったかの区別のことである。
 pub(crate) enum アプリのアイコン {
     読めた(Icon),
     読めなかった,

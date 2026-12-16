@@ -15,12 +15,10 @@ pub struct 共有される配置情報の一覧の行List {
 impl M共有される不変Data for 共有される配置情報の一覧の行List {}
 
 impl 共有される配置情報の一覧の行List {
-    /// 行のListを包む。
     pub fn new(行list: 配置情報の一覧の行List) -> Self {
         Self { 行list }
     }
 
-    /// 包んだ行のList。
     pub fn 行list(&self) -> &配置情報の一覧の行List {
         &self.行list
     }

@@ -10,7 +10,6 @@ impl M不変Data for 札の番号 {}
 impl MValueObject for 札の番号 {}
 
 impl 札の番号 {
-    /// 番号。
     pub fn 番号(&self) -> u32 {
         self.0
     }

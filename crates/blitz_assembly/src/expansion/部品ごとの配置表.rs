@@ -13,7 +13,6 @@ use blitz_engine::個体配置;
 use super::super::part::部品ID;
 use super::部品ごとの配置def::部品ごとの配置;
 
-/// 置いた1件。どの部品がどこに置かれたかの組である。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 置いた配置 {
     識別子: 部品ID,

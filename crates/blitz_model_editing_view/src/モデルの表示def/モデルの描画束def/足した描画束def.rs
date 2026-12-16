@@ -17,17 +17,14 @@ impl M不変Data for 足した描画束 {}
 impl MValueObject for 足した描画束 {}
 
 impl 足した描画束 {
-    /// 足した面と材質から作る。
     pub(super) fn from面と材質(面: メッシュデータ, 材質: 描画束の材質List) -> Self {
         Self { 面, 材質 }
     }
 
-    /// 足した面のデータ。
     pub(super) fn 面(&self) -> &メッシュデータ {
         &self.面
     }
 
-    /// 足した材質。
     pub(super) fn 材質(&self) -> &描画束の材質List {
         &self.材質
     }
@@ -37,12 +34,10 @@ impl 足した描画束 {
         self.面.インデックス一覧 == 面.インデックス一覧 && self.面.プリミティブ列 == 面.プリミティブ列 && self.面.頂点一覧.len() == 面.頂点一覧.len() && self.同じ材質か(材質)
     }
 
-    /// 面の頂点の値が、足したものと同じか。
     pub(super) fn 同じ頂点か(&self, 面: &メッシュデータ) -> bool {
         self.面.頂点一覧 == 面.頂点一覧
     }
 
-    /// 材質が、足したものと同じか。
     pub(super) fn 同じ材質か(&self, 材質: &描画束の材質List) -> bool {
         self.材質 == *材質
     }
@@ -57,7 +52,6 @@ impl 足した描画束 {
         }
     }
 
-    /// 面はそのままに、材質を替えた値を返す。
     #[must_use]
     pub(super) fn with材質(self, 材質: 描画束の材質List) -> Self {
         Self { 面: self.面, 材質 }

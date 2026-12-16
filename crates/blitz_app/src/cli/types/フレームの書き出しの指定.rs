@@ -79,12 +79,10 @@ impl フレームダンプ指定 {
         Ok(())
     }
 
-    /// フレームダンプを行う指定があるか。
     pub(crate) fn 書き出すか(&self) -> bool {
         self.選ばれた画像の呼び名().is_some()
     }
 
-    /// 書き出す画像の別。指定が無ければ無い。
     pub(crate) fn 書き出す画像(&self) -> Option<書き出す画像> {
         match self {
             Self::指定なし => None,
@@ -94,7 +92,6 @@ impl フレームダンプ指定 {
         }
     }
 
-    /// 書き出し先のベース名。指定が無ければ無い。
     pub(crate) fn 基準名(&self) -> Option<&フレームダンプの書き出し先> {
         match self {
             Self::指定なし => None,

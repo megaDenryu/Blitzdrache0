@@ -44,7 +44,6 @@ impl ゲームの進行段階 {
         }
     }
 
-    /// 今の段階と進行の操作から、この固定刻みで状態遷移した後の進行段階を決める。
     pub(crate) fn apply進行の操作(self, 操作: &進行Command) -> Self {
         let 操作 = *操作;
         match self {

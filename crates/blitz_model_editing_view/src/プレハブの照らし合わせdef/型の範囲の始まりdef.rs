@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::ゲームの物の型の不変の識別子;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
-/// 型の範囲の始まりとは、その範囲を始めるゲームオブジェクトの識別子と型、直接外側にある範囲の持ち主の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 型の範囲の始まり {
     識別子: ゲームオブジェクトの識別子,

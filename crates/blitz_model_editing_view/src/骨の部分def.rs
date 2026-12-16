@@ -4,14 +4,10 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 骨の部分とは、骨1本のうち、選んでいる部分(根の端・先の端・骨全体)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 骨の部分 {
-    /// 骨の根の端。
     根,
-    /// 骨の先の端。
     先,
-    /// 骨全体。
     骨全体,
 }
 

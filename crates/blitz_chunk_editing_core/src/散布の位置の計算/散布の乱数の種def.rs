@@ -31,7 +31,6 @@ impl 散布の乱数の種 {
         Self(if 混ぜた数 == 0 { 散布の塩 } else { 混ぜた数 })
     }
 
-    /// 種の数。
     pub fn 数(&self) -> u64 {
         self.0
     }

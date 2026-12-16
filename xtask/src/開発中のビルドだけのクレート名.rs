@@ -8,7 +8,6 @@ macro_rules! 共有DLLのクレート名の字面 {
         "blitz_engine_shared"
     };
 }
-/// ゲームの規則の実装をDLLとして組むクレートの名前の字面。
 macro_rules! ゲームのDLLのクレート名の字面 {
     () => {
         "blitz_game_rules_dll"
@@ -17,7 +16,5 @@ macro_rules! ゲームのDLLのクレート名の字面 {
 pub(crate) use ゲームのDLLのクレート名の字面;
 pub(crate) use 共有DLLのクレート名の字面;
 
-/// エンジンの共有DLLを組むクレートの名前。
 pub(crate) const 共有DLLのクレート名: &str = 共有DLLのクレート名の字面!();
-/// ゲームの規則の実装をDLLとして組むクレートの名前。
 pub(crate) const ゲームのDLLのクレート名: &str = ゲームのDLLのクレート名の字面!();

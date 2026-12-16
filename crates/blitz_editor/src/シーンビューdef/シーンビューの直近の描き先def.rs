@@ -16,7 +16,6 @@ use super::ウインドウの中のカーソルの位置;
 #[path = "シーンビューの直近の描き先def/直近の矩形から視線の光線を求める.rs"]
 mod 直近の矩形から視線の光線を求める;
 
-/// 描画の行き先とは、この描画でシーンを矩形へ描くか、3Dを描かずにUIだけを描くかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 描画の行き先 {
     シーンを矩形へ描く(シーンを描く矩形),
@@ -60,12 +59,10 @@ impl シーンビューの直近の描き先 {
         self.境界箱
     }
 
-    /// 描く工程が求めた世界の境界箱を受けた描き先を返す。
     pub(crate) fn with世界の境界箱(self, 境界箱: 世界の境界箱) -> Self {
         Self { 境界箱, ..self }
     }
 
-    /// この描画の矩形を with矩形 で受けた描き先を返す。
     pub(crate) fn with矩形(self, 矩形: Option<シーンを描く矩形>) -> Self {
         Self { 矩形, ..self }
     }

@@ -17,12 +17,10 @@ pub(super) struct ミュシャ風のデザインの設定のウインドウ {
 }
 
 impl ミュシャ風のデザインの設定のウインドウ {
-    /// ウインドウを開く。
     pub(super) fn 開く(&mut self) {
         self.開いているか = true;
     }
 
-    /// ウインドウを閉じる。
     pub(super) fn 閉じる(&mut self) {
         self.開いているか = false;
     }

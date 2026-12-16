@@ -12,12 +12,10 @@ impl M不変Data for 表題 {}
 impl MValueObject for 表題 {}
 
 impl 表題 {
-    /// 文字列から表題を作る。
     pub fn new(文字列: String) -> Self {
         Self { 文字列 }
     }
 
-    /// 表題の文字列。
     pub fn 文字列(&self) -> &str {
         &self.文字列
     }

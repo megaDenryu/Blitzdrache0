@@ -6,7 +6,6 @@
 use blitz_design::M共有される不変Data;
 use blitz_game_catalog::{ゲームの物の型の欄, 欄の名前};
 
-/// 参照の欄の今の名前とは、参照の欄1つの、目録の今の名前のことである。
 #[derive(Debug, PartialEq, Eq)]
 pub(in super::super::super) struct 参照の欄の今の名前 {
     名前: 欄の名前,
@@ -15,14 +14,12 @@ pub(in super::super::super) struct 参照の欄の今の名前 {
 impl M共有される不変Data for 参照の欄の今の名前 {}
 
 impl 参照の欄の今の名前 {
-    /// 目録の欄から作る。
     pub(super) fn from欄(欄: &ゲームの物の型の欄) -> Self {
         Self {
             名前: 欄.名前と旧名().名前().clone()
         }
     }
 
-    /// 目録の今の名前。
     pub(super) fn 名前(&self) -> &欄の名前 {
         &self.名前
     }

@@ -17,17 +17,14 @@ impl MStateMachineCommandInput for 進行の動きCommands {}
 impl MCommandTuple for 進行の動きCommands {}
 
 impl 進行の動きCommands {
-    /// 章の動きと時間帯の動きから作る。
     pub fn new(章の動き: 章の動きCommand, 時間帯の動き: 時間帯の動きCommand) -> Self {
         Self { 章の動き, 時間帯の動き }
     }
 
-    /// 章の動き。
     pub fn 章の動き(&self) -> 章の動きCommand {
         self.章の動き
     }
 
-    /// 時間帯の動き。
     pub fn 時間帯の動き(&self) -> 時間帯の動きCommand {
         self.時間帯の動き
     }

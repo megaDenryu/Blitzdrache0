@@ -17,7 +17,6 @@ pub(super) use 計算の班数::calc計算の班数;
 
 use super::大気のベイク済み画像の形;
 
-/// 1本のコンピュートパスが束縛する資源と計算の発行の大きさ。
 pub(crate) struct 大気のベイク済み画像の生成入力 {
     pub(crate) pipeline: vk::Pipeline,
     pub(crate) layout: vk::PipelineLayout,
@@ -26,7 +25,6 @@ pub(crate) struct 大気のベイク済み画像の生成入力 {
     pub(crate) 即時定数: 生成の即時定数,
 }
 
-/// ベイク済み画像1枚の画像としての姿。グラフへ資源を登録するのに要る3つだけを持つ。
 pub(crate) struct 大気のベイク済み画像の画像入力 {
     pub(crate) 画像: vk::Image,
     pub(crate) ビュー: vk::ImageView,
@@ -84,7 +82,6 @@ impl 生成する組 {
 }
 
 impl 大気のベイク済み画像の描画入力 {
-    /// そのフレームで共有の3枚のどれかを焼くか。
     pub(crate) fn 焼くものがあるか(&self) -> bool {
         self.焼く組.焼くものがあるか()
     }

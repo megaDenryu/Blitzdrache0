@@ -17,7 +17,6 @@ use super::描画補間の割合def::描画補間の割合;
 use super::時間進行の構成値def::時間進行の構成値;
 use super::進める刻み数def::進める刻み数;
 
-/// 描画間の経過を貯め、上限までの固定刻みの本数を答える状態。
 pub struct 実時間の蓄積器 {
     前回の実時刻: Option<Instant>,
     貯めた秒: 秒,
@@ -30,7 +29,6 @@ impl Default for 実時間の蓄積器 {
 }
 
 impl 実時間の蓄積器 {
-    /// 実時刻も経過もまだ持たない空の蓄積器を作る。
     pub fn new() -> Self {
         Self {
             前回の実時刻: None, 貯めた秒: 秒::new(0.0)

@@ -14,13 +14,10 @@ pub struct コンポーネントList(Vec<コンポーネント>);
 impl M不変Data for コンポーネントList {}
 impl MValueObject for コンポーネントList {}
 
-/// コンポーネントListの生成Errorとは、コンポーネントの列からコンポーネントListを作れなかった理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum コンポーネントListの生成Error {
-    /// 同じ種類のコンポーネントを2つ以上持とうとした。
     #[error("同じ種類のコンポーネント({種類:?})を2つ以上持てない")]
     同じ種類が重なる {
-        /// 重なった種類。
         種類: コンポーネントKind,
     },
 }

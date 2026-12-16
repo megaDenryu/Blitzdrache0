@@ -19,7 +19,6 @@ impl 切り出した基準 {
         切り出した.map(|断片| Self(断片.to_string())).ok_or_else(|| 確認の失敗::応答が想定と違う(format!("本文に基準が無い: {本文}")))
     }
 
-    /// 基準の識別子の番号。
     pub(super) fn try_識別子の番号(&self) -> Result<u64, 確認の失敗> {
         let 番号 = self.0.split_once(r#""識別子":"#).map(|(_, 後)| 後.chars().take_while(char::is_ascii_digit).collect::<String>());
         番号.and_then(|表記| 表記.parse::<u64>().ok()).ok_or_else(|| 確認の失敗::応答が想定と違う(format!("基準に識別子の番号が無い: {}", self.0)))

@@ -23,7 +23,6 @@ use crate::見せる物def::見せる物List;
 pub(super) struct 物理の前が渡す値(u64);
 
 impl 物理の前が渡す値 {
-    /// 物理の前の処理が呼ばれた通し番号から値を作る。
     fn from通し番号(通し番号: u64) -> Self {
         Self(通し番号)
     }

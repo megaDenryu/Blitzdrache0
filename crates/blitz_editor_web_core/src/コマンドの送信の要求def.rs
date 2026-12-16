@@ -18,7 +18,6 @@ impl M不変Data for コマンドの送信の要求 {}
 impl MValueObject for コマンドの送信の要求 {}
 
 impl コマンドの送信の要求 {
-    /// 基準と、コマンドの素データの列から作る。
     pub fn new(基準: 基準, コマンドの列: Vec<serde_json::Value>) -> Self {
         Self { 基準, コマンドの列 }
     }

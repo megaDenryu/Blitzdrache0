@@ -17,7 +17,6 @@ pub(super) enum ランチャーの行の見た目 {
 impl M不変Data for ランチャーの行の見た目 {}
 impl MValueObject for ランチャーの行の見た目 {}
 impl ランチャーの行の見た目 {
-    /// 選んでいる行か。
     pub(super) const fn 選んでいるか(self) -> bool {
         matches!(self, Self::選んでいる | Self::選んでいてマウスを乗せた)
     }

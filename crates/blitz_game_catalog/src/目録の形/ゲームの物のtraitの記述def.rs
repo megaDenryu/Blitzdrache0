@@ -5,7 +5,6 @@ use serde::{Deserialize, Serialize};
 
 use crate::{ゲームの物のtraitの不変の識別子, ゲームの物のtraitの名前};
 
-/// ゲームの物のtraitの記述とは、目録に載る trait の不変の識別子と名前の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ゲームの物のtraitの記述 {
     識別子: ゲームの物のtraitの不変の識別子,

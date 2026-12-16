@@ -30,25 +30,21 @@ impl 会話の場面 {
         }
     }
 
-    /// 条件を置き換えた場面。
     #[must_use]
     pub fn with条件(self, 条件: 場面の条件) -> Self {
         Self { 条件, ..self }
     }
 
-    /// 居場所を置き換えた場面。
     #[must_use]
     pub fn with居場所(self, 居場所: 場所の名前) -> Self {
         Self { 居場所: Some(居場所), ..self }
     }
 
-    /// 様子を置き換えた場面。
     #[must_use]
     pub fn with様子(self, 様子: 空でない文字列) -> Self {
         Self { 様子: Some(様子), ..self }
     }
 
-    /// 2回目の会話を置き換えた場面。
     #[must_use]
     pub fn withもう一度話すときの会話(self, もう一度話すときの会話: 会話) -> Self {
         Self {
@@ -69,7 +65,6 @@ impl 会話の場面 {
         Self { 様子, ..self }
     }
 
-    /// 会話を置き換えた場面。
     #[must_use]
     pub fn with会話(self, 会話: 会話) -> Self {
         Self { 会話, ..self }
@@ -101,7 +96,6 @@ impl 会話の場面 {
         self.様子.as_ref()
     }
 
-    /// 会話。
     pub fn 会話(&self) -> &会話 {
         &self.会話
     }

@@ -8,7 +8,6 @@ use crate::{
 };
 
 impl 格納済みテクスチャ {
-    /// 検査で使う原寸だけのテクスチャを、格納形式RGBA8の格納済みテクスチャとして作る。
     pub(crate) fn fromテスト用の原寸だけのrgba8(幅: u32, 高さ: u32, rgba8: Vec<u8>) -> Self {
         match Self::try_from_rgba8の原寸(&テクスチャデータ { 幅, 高さ, rgba8 }) {
             Ok(値) => 値,

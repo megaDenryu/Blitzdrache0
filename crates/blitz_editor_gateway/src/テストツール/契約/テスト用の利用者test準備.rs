@@ -5,12 +5,10 @@ use std::net::SocketAddr;
 
 use super::手書きの要求test準備::{手書きの要求, 要求の方法, 要求の種類};
 
-/// テスト用の利用者。ゲートウェイの接続先を持つ。
 pub(crate) struct テスト用の利用者 {
     接続先: SocketAddr,
 }
 
-/// JSON の応答。状態の番号と、JSON として読んだ本文の組。
 pub(crate) struct 本文をjsonで読んだ応答 {
     状態の番号: u16,
     本文: serde_json::Value,

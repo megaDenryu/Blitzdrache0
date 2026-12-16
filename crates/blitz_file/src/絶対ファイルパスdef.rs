@@ -16,7 +16,6 @@ use std::path::{Path, PathBuf};
 use super::ファイルの大きさと最終更新時刻def::ファイルの大きさと最終更新時刻;
 use super::一時ファイル経由の書き込みdef::一時ファイル経由の書き込み;
 
-/// 実際のファイル。常に絶対パスである。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct 絶対ファイルパス(PathBuf);
 
@@ -26,7 +25,6 @@ impl 絶対ファイルパス {
         Self(パス)
     }
 
-    /// 中身をすべて読む。
     pub fn try_readバイト列(&self) -> std::io::Result<Vec<u8>> {
         std::fs::read(&self.0)
     }
@@ -56,7 +54,6 @@ impl 絶対ファイルパス {
         コピー先.try_一時ファイル経由で書き込む(&self.try_readバイト列()?)
     }
 
-    /// このファイルが在るか。
     pub fn 在るか(&self) -> bool {
         self.0.is_file()
     }
@@ -71,7 +68,6 @@ impl 絶対ファイルパス {
         std::fs::rename(&self.0, &移動先.0)
     }
 
-    /// このファイルを消す。
     pub fn try_消す(&self) -> std::io::Result<()> {
         std::fs::remove_file(&self.0)
     }

@@ -29,7 +29,6 @@ impl 最大の記録 {
     }
 }
 
-/// 1つの領域の全境目通過にわたる積み上げ。
 pub(super) struct 領域の集計 {
     pub(super) 名前: String,
     pub(super) 画素数: u64,

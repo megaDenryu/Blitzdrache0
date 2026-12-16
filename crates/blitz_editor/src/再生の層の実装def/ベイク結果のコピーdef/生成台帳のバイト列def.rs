@@ -13,7 +13,6 @@ impl M不変Data for 生成台帳のバイト列 {}
 impl MValueObject for 生成台帳のバイト列 {}
 
 impl 生成台帳のバイト列 {
-    /// 生成台帳のファイルを読む。
     pub(super) fn try_read(ファイル: &絶対ファイルパス) -> Result<Self, コピーError> {
         ファイル.try_readバイト列().map(Self).map_err(|原因| コピーError::ファイルを読めなかった { ファイル: ファイル.clone(), 原因 })
     }

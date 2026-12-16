@@ -4,7 +4,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 操作の対象とは、操作が書き換えるものが、編集のデータか、再生中の世界か、どちらでもないかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 操作の対象 {
     /// 編集中のファイルのデータを書き換える(ファイルを新しく作る・開く・閉じる・履歴・選択・道具・モードなど)。

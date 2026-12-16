@@ -39,7 +39,6 @@ impl テストの項目の範囲List {
         Self { 範囲list: 探索状態.into範囲list() }
     }
 
-    /// 行がどれかの範囲の中に在るか。
     pub(crate) fn 行が範囲の中か(&self, 行番号: usize) -> bool {
         self.範囲list.iter().any(|範囲| 範囲.行の範囲.contains(&行番号))
     }

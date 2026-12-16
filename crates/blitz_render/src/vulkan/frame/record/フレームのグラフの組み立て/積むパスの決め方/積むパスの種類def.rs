@@ -4,7 +4,6 @@
 
 use super::super::フレームに1回のパスを積んだ状態def::フレームに1回のパスKind;
 
-/// 完全な描き方の視点が1つの処理位置で積むパスの種類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) enum 完全な描き方で積むパスKind {
     無し, // UIと読み戻しはウインドウが積み、視点は何も積まない
@@ -19,7 +18,6 @@ pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) en
     重ね描き,
 }
 
-/// 簡単な描き方の視点が1つの処理位置で積むパスの種類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) enum 簡単な描き方で積むパスKind {
     無し, // 影・空・UI・読み戻しの処理位置
@@ -32,7 +30,6 @@ pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) en
     重ね描き,
 }
 
-/// 積むパスの種類が、そのパスに伴う1フレームに1回のパスを答える。
 pub(in crate::vulkan::frame::record::フレームのグラフの組み立て) trait 伴うフレームに1回のパスを答える {
     /// このパスに伴って、そのフレームで積む番の視点だけが積む1フレームに1回のパス。
     fn 伴うフレームに1回のパス(self) -> Option<フレームに1回のパスKind>;

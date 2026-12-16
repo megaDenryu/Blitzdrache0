@@ -9,7 +9,6 @@ use crate::平面の幾何::点と線分::平面の点;
 use crate::旅行者の生成error::{旅行者の現在地の生成Error, 歩行の規則の生成Error};
 use crate::歩行方向def::歩行方向;
 
-/// 旅行者が行おうとするアクション(命令・意図)。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 旅行者の意図Command {
     静止,
@@ -29,7 +28,6 @@ pub struct 旅行者の現在地 {
     北: メートル,
 }
 
-/// 現在地を平行移動する変位。東と北の2成分を、1つの値として持ち運ぶ。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 移動の変位 {
     東: メートル,
@@ -125,7 +123,6 @@ impl 歩行の規則 {
     }
 }
 
-/// 旅行者の行動によって世界に発生した出来事(過去の事実)。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 旅行者Event {
     /// 見回す意図の状態遷移で、旅行者が周囲を観察した事実。

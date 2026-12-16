@@ -9,7 +9,6 @@
 
 use crate::shape::形の局所座標の位置;
 
-/// 2つの形のどちらを参照面の側にしたか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 参照にした側 {
     第1の形,

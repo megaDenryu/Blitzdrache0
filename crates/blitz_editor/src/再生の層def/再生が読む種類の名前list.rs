@@ -6,7 +6,6 @@ use blitz_chunk_editing_core::世界のファイルの種類;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{ファイルの種類, ファイルの種類の名前};
 
-/// 再生が読む種類の名前Listとは、再生が遊ぶ世界を作るために読むファイルの種類の名前を並べたもののことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 再生が読む種類の名前List {
     名前list: Vec<ファイルの種類の名前>,
@@ -24,7 +23,6 @@ impl Default for 再生が読む種類の名前List {
 }
 
 impl 再生が読む種類の名前List {
-    /// その種類の名前の種類を、再生が読むか。
     pub(crate) fn 含むか(&self, 種類の名前: &ファイルの種類の名前) -> bool {
         self.名前list.contains(種類の名前)
     }

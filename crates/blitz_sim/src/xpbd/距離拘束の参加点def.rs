@@ -3,7 +3,6 @@
 
 use blitz_math::{ワールド, 位置, 逆キログラム};
 
-/// 距離拘束の片側の参加点。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 距離拘束の参加点 {
     /// ワールドの位置。反復の途中では直前の反復の補正を足した位置を渡す。

@@ -8,12 +8,10 @@ pub(super) struct RIFFの塊<'a> {
 }
 
 impl<'a> RIFFの塊<'a> {
-    /// 名前と中身から作る。
     pub(super) fn new(名前: [u8; 4], 中身: &'a [u8]) -> Self {
         Self { 名前, 中身 }
     }
 
-    /// 名前がこの4バイトと一致するか。
     pub(super) fn 名前が一致するか(&self, 名前: &[u8; 4]) -> bool {
         &self.名前 == 名前
     }

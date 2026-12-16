@@ -10,7 +10,6 @@ pub enum 実装Kind {
 }
 
 impl 実装Kind {
-    /// 実装対象の定義が、implブロックと同じクレートにあると言えるか。
     pub fn 定義が同じクレートにあるか(self) -> bool {
         matches!(self, Self::固有)
     }

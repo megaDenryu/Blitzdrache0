@@ -33,7 +33,6 @@ impl 静止角 {
     }
 }
 
-/// 静止角の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 静止角の生成Error {
     #[error("静止角は有限値でなければならない(指定値: {角:?})")]

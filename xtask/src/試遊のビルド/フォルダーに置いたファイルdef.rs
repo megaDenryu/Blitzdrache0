@@ -27,18 +27,15 @@ impl フォルダーに置いたファイル {
         }))
     }
 
-    /// コピーし終えたファイルから、識別値を計算して作る。
     pub(super) fn try_fromコピーし終えたファイル(コピー先: 絶対ファイルパス) -> Result<Self, フォルダーへの配置Error> {
         let 識別値 = Self::try_calc識別値(&コピー先)?;
         Ok(Self { パス: コピー先, 識別値 })
     }
 
-    /// フォルダーの中のパス。
     pub(super) fn パス(&self) -> &絶対ファイルパス {
         &self.パス
     }
 
-    /// ビルドの記録に書く、この役割のファイルの記載。
     pub(super) fn try_toファイルの記載(&self, 役割: 記録されるファイルの役割Kind) -> Result<ファイルの記載, フォルダーへの配置Error> {
         let 名前 = self.パス.try_toファイル名().map_err(|理由| フォルダーへの配置Error::ファイル名にできない { パス: self.パス.clone(), 理由 })?;
         Ok(ファイルの記載::new(役割, 名前, self.識別値))

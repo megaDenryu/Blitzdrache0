@@ -15,14 +15,12 @@ pub(super) struct 共有の前段 {
     pub(super) 空パスの二枚: Option<大気のベイク済み画像読みハンドル>,
 }
 
-/// 完全な描き方の1つの視点の空中遠近の焼き上げ。
 #[derive(Clone, Copy)]
 pub(super) struct 視点の空中遠近 {
     pub(super) 合成のボリューム: Option<graph::画像ハンドル>, // 空中遠近を合成する構成の視点だけが持つ
     pub(super) 生成パス数: u32,                               // その視点の3Dのパスの数へ足す
 }
 
-/// 完全な描き方の1つの視点が読む前段。
 #[derive(Clone, Copy)]
 pub(super) struct 視点に割り当てた前段 {
     pub(super) 共有: 共有の前段,
@@ -37,7 +35,6 @@ pub(super) struct 完全な描き方の視点へ渡す前段<'a> {
 }
 
 impl<'a> 完全な描き方の視点へ渡す前段<'a> {
-    /// 共有の前段と、完全な描き方の視点を描く順に並べた空中遠近から作る。
     pub(super) fn from共有と空中遠近list(共有: Option<共有の前段>, 空中遠近の並び: &'a [視点の空中遠近]) -> Self {
         Self {
             共有, 空中遠近: 空中遠近の並び.iter()

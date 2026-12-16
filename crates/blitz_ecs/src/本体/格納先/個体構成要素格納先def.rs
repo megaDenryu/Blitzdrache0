@@ -30,7 +30,6 @@ pub struct 個体構成要素格納先<T: 個体構成要素> {
 }
 
 impl<T: 個体構成要素> 個体構成要素格納先<T> {
-    /// 値を1つも持たない格納先を作る。
     pub fn new() -> Self {
         Self {
             索引: 疎な集合の索引::new(),
@@ -68,7 +67,6 @@ impl<T: 個体構成要素> 個体構成要素格納先<T> {
         Some(self.密な値list.swap_remove(位置))
     }
 
-    /// この型を持つ個体の数。
     pub fn 件数(&self) -> usize {
         self.密な値list.len()
     }

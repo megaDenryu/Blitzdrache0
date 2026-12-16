@@ -13,7 +13,6 @@ pub struct 軸ごとの倍率 {
 }
 
 impl 軸ごとの倍率 {
-    /// どの軸も1倍の倍率。
     pub const fn 等倍() -> Self {
         Self { 成分: [1.0; 3] }
     }

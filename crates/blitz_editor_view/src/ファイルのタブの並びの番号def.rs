@@ -7,7 +7,6 @@ pub struct ファイルのタブの並びの番号(usize);
 impl M不変Data for ファイルのタブの並びの番号 {}
 impl MValueObject for ファイルのタブの並びの番号 {}
 impl ファイルのタブの並びの番号 {
-    /// 列の中の位置から作る。
     pub fn from列の中の位置(位置: usize) -> Self {
         Self(位置)
     }

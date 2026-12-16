@@ -19,7 +19,6 @@ impl 露出補正段 {
         self.0
     }
 
-    /// 自身を係数0、相手を係数1として線形に混ぜる。
     pub fn try_混ぜる(&self, 相手: &Self, 係数: f32) -> Result<Self, 天空状態の計算Error> {
         Self::try_new(self.0 + (相手.0 - self.0) * 係数)
     }

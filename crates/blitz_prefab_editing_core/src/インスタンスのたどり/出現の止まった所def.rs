@@ -21,12 +21,10 @@ impl 出現の止まった所 {
         Self { 出現, 理由 }
     }
 
-    /// 止まった出現。
     pub const fn 出現(&self) -> 出現の番号 {
         self.出現
     }
 
-    /// 止まった理由。
     pub const fn 理由(&self) -> 出現の止まった理由Kind {
         self.理由
     }

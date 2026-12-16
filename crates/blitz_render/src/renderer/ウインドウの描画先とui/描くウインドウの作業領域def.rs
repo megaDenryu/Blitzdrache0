@@ -11,7 +11,6 @@ use super::super::一フレームの描画::描くウインドウdef::{取得し
 use super::super::視点ごとの描画資源の表def::描き方ごとの確認済み位置;
 use super::uiだけの描画の作業領域def::UIだけの描画の作業領域;
 
-/// 描くウインドウの作業領域とは、3Dの1フレームの描画が段階ごとに受け取って書き戻す、描くウインドウの予定・描くウインドウ・取得したウインドウの列と、ウインドウごとの視点の列の予備と、UIだけの描画の作業領域の組のことである。
 #[derive(Default)]
 pub(in crate::renderer) struct 描くウインドウの作業領域 {
     描くウインドウの予定list: Vec<描くウインドウの予定>,
@@ -24,7 +23,6 @@ pub(in crate::renderer) struct 描くウインドウの作業領域 {
 }
 
 impl 描くウインドウの作業領域 {
-    /// 空の予定の列を渡す。
     pub(in crate::renderer) fn take描くウインドウの予定list(&mut self) -> Vec<描くウインドウの予定> {
         std::mem::take(&mut self.描くウインドウの予定list)
     }
@@ -62,7 +60,6 @@ impl 描くウインドウの作業領域 {
         self.描き方ごとの確認済み位置listの予備.push(描き方ごとの確認済み位置list);
     }
 
-    /// 空の描くウインドウの列を渡す。
     pub(in crate::renderer) fn take描くウインドウlist(&mut self) -> Vec<描くウインドウ> {
         std::mem::take(&mut self.描くウインドウlist)
     }
@@ -80,7 +77,6 @@ impl 描くウインドウの作業領域 {
         self.描くウインドウlist = 描くウインドウlist;
     }
 
-    /// 空の取得したウインドウの列を渡す。
     pub(in crate::renderer) fn take取得したウインドウlist(&mut self) -> Vec<取得したウインドウ> {
         std::mem::take(&mut self.取得したウインドウlist)
     }
@@ -93,7 +89,6 @@ impl 描くウインドウの作業領域 {
         self.取得したウインドウlist = 取得したウインドウlist;
     }
 
-    /// UIだけの描画が受け取って書き戻す列を、UIだけの描画の借りた値へ貸す。
     pub(in crate::renderer) fn uiだけの描画の作業領域mut(&mut self) -> &mut UIだけの描画の作業領域 {
         &mut self.uiだけの描画の作業領域
     }

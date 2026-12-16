@@ -7,7 +7,6 @@ use blitz_editor_core::自動保存ErrorList;
 #[must_use]
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum 編集中のファイルへの操作Result {
-    /// 操作を行った。
     操作した {
         /// 自動保存を同期したか捨てたときの失敗。無ければ空。
         自動保存の失敗: 自動保存ErrorList,

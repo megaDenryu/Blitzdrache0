@@ -27,12 +27,10 @@ impl メインのウインドウの計測 {
         })
     }
 
-    /// メインのウインドウの表示倍率。
     pub(super) const fn 倍率(self) -> 拡大率 {
         self.倍率
     }
 
-    /// 論理画素で測った枠の余白。
     pub(super) const fn 枠の余白(self) -> 縦横の論理画素 {
         self.枠の余白
     }

@@ -25,14 +25,12 @@ macro_rules! 選んでいる配置情報のTransformを作る [
         impl blitz_design::MValueObject for 選んでいる配置情報のTransform {}
 
         impl 選んでいる配置情報のTransform {
-            /// Transformを持つ配置情報。
             pub fn 対象(&self) -> 選んでいる配置情報 {
                 match self {
                     $(Self::$種類(識別子, _) => 選んでいる配置情報::$種類(識別子.clone()),)+
                 }
             }
 
-            /// 世界の中の位置。
             pub fn 位置(&self) -> ::blitz_math::大域ワールド位置 {
                 match self {
                     $(Self::$種類(_, transform) => transform.位置(),)+

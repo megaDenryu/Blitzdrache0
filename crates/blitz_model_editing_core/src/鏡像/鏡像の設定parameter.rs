@@ -36,53 +36,44 @@ impl Default for 鏡像の設定Parameter {
 }
 
 impl 鏡像の設定Parameter {
-    /// 軸を置き換えた材料。
     #[must_use]
     pub fn with軸(self, 軸: 座標軸) -> Self {
         Self { 軸, ..self }
     }
 
-    /// 鏡の面の位置を置き換えた材料。
     #[must_use]
     pub fn with面の位置(self, 面の位置: メートル) -> Self {
         Self { 面の位置, ..self }
     }
 
-    /// 継ぎ目をつなぐかを置き換えた材料。
     #[must_use]
     pub fn with継ぎ目をつなぐか(self, 継ぎ目をつなぐか: bool) -> Self {
         Self { 継ぎ目をつなぐか, ..self }
     }
 
-    /// 許容の幅を置き換えた材料。
     #[must_use]
     pub fn with許容の幅(self, 許容の幅: メートル) -> Self {
         Self { 許容の幅, ..self }
     }
 
-    /// 鏡の面を超えないかを置き換えた材料。
     #[must_use]
     pub fn with鏡の面を超えないか(self, 鏡の面を超えないか: bool) -> Self {
         Self { 鏡の面を超えないか, ..self }
     }
 
-    /// 残す側を置き換えた材料。
     #[must_use]
     pub fn with残す側(self, 残す側: 残す側) -> Self {
         Self { 残す側, ..self }
     }
 
-    /// 鏡の面の法線の軸。
     pub fn 軸(&self) -> 座標軸 {
         self.軸
     }
 
-    /// 鏡の面の、軸の上での位置。
     pub fn 面の位置(&self) -> メートル {
         self.面の位置
     }
 
-    /// 継ぎ目をつなぐか。
     pub fn 継ぎ目をつなぐか(&self) -> bool {
         self.継ぎ目をつなぐか
     }
@@ -92,7 +83,6 @@ impl 鏡像の設定Parameter {
         self.許容の幅
     }
 
-    /// 鏡の面を超えないか。
     pub fn 鏡の面を超えないか(&self) -> bool {
         self.鏡の面を超えないか
     }

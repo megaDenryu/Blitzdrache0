@@ -20,22 +20,18 @@ impl M不変Data for 値オブジェクト定義 {}
 impl MValueObject for 値オブジェクト定義 {}
 
 impl 値オブジェクト定義 {
-    /// 名前と基底型と列挙の選択肢から作る。
     pub fn new(名前: String, 基底型: 値オブジェクトの基底型Kind, 列挙の選択肢: Option<Vec<String>>) -> Self {
         Self { 名前, 基底型, 列挙の選択肢 }
     }
 
-    /// 独自型の名前。
     pub fn 名前(&self) -> &str {
         &self.名前
     }
 
-    /// 土台に取る組み込みの型。
     pub fn 基底型(&self) -> 値オブジェクトの基底型Kind {
         self.基底型
     }
 
-    /// 列挙の選択肢。無ければ無い。
     pub fn 列挙の選択肢(&self) -> Option<&[String]> {
         self.列挙の選択肢.as_deref()
     }

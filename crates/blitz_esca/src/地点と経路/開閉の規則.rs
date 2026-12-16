@@ -20,7 +20,6 @@ use super::開閉の状態::経路の開閉の状態;
 use super::開閉の状態の指定::経路の開閉の状態Parameter;
 use crate::状態遷移パラメータ::状態遷移Parameter;
 
-/// 開閉の状態遷移の規則。
 #[derive(Clone)]
 pub struct 経路の開閉の規則 {
     地図: Arc<地点と経路のグラフ>,

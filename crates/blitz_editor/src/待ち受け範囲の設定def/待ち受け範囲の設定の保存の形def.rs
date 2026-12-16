@@ -7,7 +7,6 @@ use blitz_editor_core::{リリースバージョンの番号, 読み書きする
 use blitz_editor_gateway::待ち受け範囲;
 use blitz_form_version_json::JSONの書き方;
 
-/// 待ち受け範囲の設定が読み書きする保存の形のバージョン。
 const 読み書きするバージョン: 読み書きする保存の形のバージョン = 読み書きする保存の形のバージョン::fromリリースバージョンと開発バージョン(リリースバージョンの番号::from番号(0), 開発バージョンの番号::from番号(2));
 
 /// 待ち受け範囲の設定の保存の形とは、待ち受け範囲の項目だけを持つ、JSON の本体の形のことである。
@@ -16,7 +15,6 @@ pub(super) struct 待ち受け範囲の設定の保存の形 {
     待ち受け範囲: 待ち受け範囲の保存の形,
 }
 
-/// 待ち受け範囲の保存の形とは、保存したファイルに書く、待ち受け範囲の表記のことである。
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(super) enum 待ち受け範囲の保存の形 {
     このPCだけ,
@@ -29,7 +27,6 @@ impl 待ち受け範囲の設定の保存の形 {
         Ok(blitz_form_version_json::try_parse_jsonバイト列::<Self, 待ち受け範囲の設定のreadError>(読み書きするバージョン, jsonバイト列)?.into設定())
     }
 
-    /// 設定から、保存の形を作る。
     pub(super) fn from設定(設定: &待ち受け範囲の設定) -> Self {
         Self {
             待ち受け範囲: match 設定.範囲() {

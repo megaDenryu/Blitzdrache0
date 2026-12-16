@@ -22,7 +22,6 @@ const 静止摩擦係数の値: f32 = 0.6;
 const 保持を要求する変位の上限: f32 = 1.0e-3;
 const 振る受理の倍率: &[f32] = &[0.5, 1.0, 2.0];
 
-/// 2段の箱の保持と滑走の分類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum 二段の箱の保持と滑走 {
     保持,

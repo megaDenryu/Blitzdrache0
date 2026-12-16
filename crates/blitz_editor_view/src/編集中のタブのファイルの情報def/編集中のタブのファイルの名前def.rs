@@ -11,7 +11,6 @@ impl 編集中のタブのファイルの名前 {
     pub fn new(表記: String) -> Self {
         Self(表記)
     }
-    /// 名前は画面へ出す表記を返す。
     pub fn 表記(&self) -> &str {
         &self.0
     }

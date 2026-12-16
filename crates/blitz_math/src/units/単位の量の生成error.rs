@@ -2,10 +2,8 @@
 
 use std::fmt;
 
-/// 単位の量の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 単位の量の生成Error {
-    /// 入力が有限値でない(非数・無限大)。
     非有限値 { 値: f64 },
 }
 

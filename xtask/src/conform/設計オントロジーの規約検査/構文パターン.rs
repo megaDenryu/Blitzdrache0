@@ -2,7 +2,6 @@
 
 use super::設計解釈マーカーの一覧::設計解釈マーカー;
 
-/// 型の定義の種別。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Rust型Kind {
     Struct,

@@ -36,7 +36,6 @@ impl 茎の定義 {
         }
     }
 
-    /// 根元の太さを決めた茎の定義。
     #[must_use]
     pub fn with太さ(mut self, 太さ: f64) -> Self {
         self.太さ = 太さ;
@@ -50,14 +49,12 @@ impl 茎の定義 {
         self
     }
 
-    /// 先の太さを決めた茎の定義。
     #[must_use]
     pub fn with先の太さ(mut self, 先の太さ: f64) -> Self {
         self.先の太さ = Some(先の太さ);
         self
     }
 
-    /// 芯の色を決めた茎の定義。
     #[must_use]
     pub fn with芯の色(mut self, 芯の色: 色) -> Self {
         self.芯の色 = Some(芯の色);
@@ -71,7 +68,6 @@ impl 茎の定義 {
         self
     }
 
-    /// 伸び始める時刻の遅れを決めた茎の定義。
     #[must_use]
     pub fn with遅れ(mut self, 遅れ: f64) -> Self {
         self.遅れ = Some(遅れ);
@@ -92,12 +88,10 @@ impl 茎の定義 {
         self
     }
 
-    /// 名前。
     pub fn 名前(&self) -> Option<&茎の名前> {
         self.名前.as_ref()
     }
 
-    /// 根元の太さ。
     pub const fn 太さ(&self) -> f64 {
         self.太さ
     }
@@ -127,7 +121,6 @@ impl 茎の定義 {
         self.速さ.unwrap_or(1.0)
     }
 
-    /// 付くものの列。
     pub fn 付くものlist(&self) -> &[付くもの] {
         &self.付くものlist
     }

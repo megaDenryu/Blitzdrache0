@@ -21,7 +21,6 @@ impl 層を足すメニューの区分 {
     /// メニューに上から並べる順の、全部の区分。
     pub(crate) const 全部: [Self; 2] = [Self::形を変える層, Self::形に情報を足す層];
 
-    /// 区分の名前。メニューの区分の見出しに出す。
     pub(crate) fn 名前(self) -> &'static str {
         match self {
             Self::形を変える層 => "形を変える層",

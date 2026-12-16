@@ -9,7 +9,6 @@ use std::fmt;
 /// ビルドの記録が内容の識別値を書き残すファイルの役割。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum 記録されるファイルの役割Kind {
-    /// 本体のエディターの実行ファイル。
     エディターの実行ファイル,
     /// 開発用のエディターの実行ファイル(`blitz_editor_dev`)。
     開発用のエディターの実行ファイル,

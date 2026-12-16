@@ -27,7 +27,6 @@ impl 箱の寸法の項目 {
         }
     }
 
-    /// この寸法が向く軸。
     pub fn 軸(&self) -> 座標軸 {
         match self {
             Self::幅 => 座標軸::X,

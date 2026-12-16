@@ -30,7 +30,6 @@ blitz_file::パスの木! {
     }
 }
 
-/// Webの画面フォルダーとは、ブラウザのシェルとページのビルド結果を置くディレクトリのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Webの画面フォルダー {
     パス: WEBの画面フォルダーのパス,

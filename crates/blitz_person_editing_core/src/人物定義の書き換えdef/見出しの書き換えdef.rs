@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{人物の名前, 人物の見出し, 人物の識別子, 空でない文字列};
 
-/// 見出しの書き換えとは、人物の見出しの名前・作者・識別子のどれか1つの欄を、新しい値へ置き換える操作を値で表したもののことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum 見出しの書き換え {
     名前を置き換える(人物の名前),

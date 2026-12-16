@@ -12,7 +12,6 @@ use serde::{Deserialize, Serialize};
 use super::chord::和音;
 use table::{既定の進行の宣言, 既定の進行の宣言一覧};
 
-/// 既定のコード進行とは、実装が備え付けで持つコード進行1件(参照に使う識別子・画面に出す表示名・和音の一覧)のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 既定のコード進行 {

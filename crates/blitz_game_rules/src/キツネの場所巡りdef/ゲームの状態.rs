@@ -23,7 +23,6 @@ use blitz_game::{プレイヤーの状態, 動く個体が向いている方位�
 use blitz_game::{世界の形の問い合わせ先の代表, 世界の形を尋ねる口, 口の実装が決める失敗の代表};
 use blitz_game::{移動の観測結果, 移動状態, 胴体の移動, 胴体の移動の状態遷移Parameter};
 
-/// 場所を巡るゲームが1刻みごとに更新する状態。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 場所巡りのゲームの状態 {
     進行段階: ゲームの進行段階,

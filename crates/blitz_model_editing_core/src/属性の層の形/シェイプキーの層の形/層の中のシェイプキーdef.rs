@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 use super::シェイプキーの識別子;
 use crate::層の識別子;
 
-/// 層の中のシェイプキーとは、シェイプキーの層の識別子と、その層の中のシェイプキーの識別子の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 層の中のシェイプキー {
     層: 層の識別子,
@@ -17,17 +16,14 @@ impl M不変Data for 層の中のシェイプキー {}
 impl MValueObject for 層の中のシェイプキー {}
 
 impl 層の中のシェイプキー {
-    /// 層の識別子とシェイプキーの識別子から作る。
     pub fn from層とシェイプキー(層: 層の識別子, シェイプキー: シェイプキーの識別子) -> Self {
         Self { 層, シェイプキー }
     }
 
-    /// シェイプキーの層の識別子。
     pub fn 層(&self) -> 層の識別子 {
         self.層
     }
 
-    /// 層の中のシェイプキーの識別子。
     pub fn シェイプキー(&self) -> シェイプキーの識別子 {
         self.シェイプキー
     }

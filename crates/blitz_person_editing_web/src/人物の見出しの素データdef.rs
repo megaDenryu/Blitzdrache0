@@ -3,7 +3,6 @@
 use blitz_person_editing_core::人物の見出し;
 use serde::Serialize;
 
-/// 人物の見出しの素データとは、ブラウザへ送る、人物のキャラのIDと名前と作者(書いていなければ null)のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 人物の見出しの素データ {

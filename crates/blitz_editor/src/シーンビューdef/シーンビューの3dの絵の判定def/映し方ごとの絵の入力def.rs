@@ -38,7 +38,6 @@ impl 映し方ごとの絵の入力 {
         }
     }
 
-    /// 映し方の実行時の値。
     pub(crate) fn 映し方(&self) -> 映し方Kind {
         match self {
             Self::透視投影 => 映し方Kind::透視投影,

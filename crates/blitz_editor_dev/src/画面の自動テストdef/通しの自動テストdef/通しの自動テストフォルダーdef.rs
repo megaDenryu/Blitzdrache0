@@ -8,7 +8,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{ルートの生成Error, 保存先, 絶対ディレクトリパス};
 
 blitz_editor_core::パスの木! {
-    /// 通しの自動テストフォルダーの中身。
     pub(crate) 通しの自動テストフォルダーのパス {
         /// 通しの自動テストが新しく作って保存するファイル。新しく作る手順が拡張子を補った後の名前である。
         通しの自動テストのファイル: ファイル = "通しの自動テスト.blitzchunk",

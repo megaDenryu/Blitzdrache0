@@ -8,11 +8,9 @@ impl M不変Data for シェイプキーの識別子 {}
 impl MValueObject for シェイプキーの識別子 {}
 impl MEntityIdentifier for シェイプキーの識別子 {}
 impl シェイプキーの識別子 {
-    /// 保存した番号から識別子を作る。
     pub const fn from番号(番号: u32) -> Self {
         Self(番号)
     }
-    /// 保存する番号。
     pub const fn 番号(self) -> u32 {
         self.0
     }

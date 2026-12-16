@@ -6,13 +6,10 @@ use blitz_editor_core::座標軸;
 /// 円柱の項目とは、元の形の層の欄に並べる、円柱の寸法の項目1つのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum 円柱の項目 {
-    /// 半径。
     半径,
     /// 高さ(y の向きの長さ)。
     高さ,
-    /// 周の分割数。
     周の分割数,
-    /// 高さの分割数。
     高さの分割数,
 }
 

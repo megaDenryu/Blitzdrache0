@@ -18,7 +18,6 @@ impl M不変Data for シグナルを起こす条件 {}
 impl MValueObject for シグナルを起こす条件 {}
 
 impl シグナルを起こす条件 {
-    /// 条件が通るか。シグナルの種類とデータを受けて答える。
     pub(crate) fn 通るか<再生先>(&self, 種類: &dyn シグナルの種類<再生先>, データ: &種類のデータ) -> bool {
         match self {
             Self::常に起こす => true,

@@ -36,68 +36,56 @@ impl Default for 箱の寸法Parameter {
 }
 
 impl 箱の寸法Parameter {
-    /// 幅を置き換えた材料。
     #[must_use]
     pub fn with幅(self, 幅: メートル) -> Self {
         Self { 幅, ..self }
     }
 
-    /// 奥行きを置き換えた材料。
     #[must_use]
     pub fn with奥行き(self, 奥行き: メートル) -> Self {
         Self { 奥行き, ..self }
     }
 
-    /// 高さを置き換えた材料。
     #[must_use]
     pub fn with高さ(self, 高さ: メートル) -> Self {
         Self { 高さ, ..self }
     }
 
-    /// 幅の向きの分割数を置き換えた材料。
     #[must_use]
     pub fn with幅の分割数(self, 幅の分割数: 箱の分割数) -> Self {
         Self { 幅の分割数, ..self }
     }
 
-    /// 奥行きの向きの分割数を置き換えた材料。
     #[must_use]
     pub fn with奥行きの分割数(self, 奥行きの分割数: 箱の分割数) -> Self {
         Self { 奥行きの分割数, ..self }
     }
 
-    /// 高さの向きの分割数を置き換えた材料。
     #[must_use]
     pub fn with高さの分割数(self, 高さの分割数: 箱の分割数) -> Self {
         Self { 高さの分割数, ..self }
     }
 
-    /// 幅。
     pub fn 幅(&self) -> メートル {
         self.幅
     }
 
-    /// 奥行き。
     pub fn 奥行き(&self) -> メートル {
         self.奥行き
     }
 
-    /// 高さ。
     pub fn 高さ(&self) -> メートル {
         self.高さ
     }
 
-    /// 幅の向きの分割数。
     pub fn 幅の分割数(&self) -> 箱の分割数 {
         self.幅の分割数
     }
 
-    /// 奥行きの向きの分割数。
     pub fn 奥行きの分割数(&self) -> 箱の分割数 {
         self.奥行きの分割数
     }
 
-    /// 高さの向きの分割数。
     pub fn 高さの分割数(&self) -> 箱の分割数 {
         self.高さの分割数
     }

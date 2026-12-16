@@ -6,7 +6,6 @@ use blitz_chunk_editing_view::シーンビューの投影;
 use blitz_engine::{カメラ, 平行投影の視野};
 use blitz_render::シーンの描画寸法;
 
-/// 映し方ごとの視野とは、透視投影ならエンジンのカメラ、平行投影なら平行投影の視野を持つ選択肢のことである。
 #[derive(Clone, Copy)]
 pub(crate) enum 映し方ごとの視野<'カメラ> {
     透視投影(&'カメラ カメラ), // 視点と視線はエンジンのカメラの姿勢から求める

@@ -11,7 +11,6 @@ use winit::window::WindowAttributes;
 /// 書き出しのときに求める内側の大きさ(論理画素)。よく使われる画面の大きさであり、表が切れるかを確認するための最初の値である。
 const 書き出し用の大きさ: LogicalSize<u32> = LogicalSize { width: 1920, height: 1080 };
 
-/// ウインドウに求める大きさとは、カタログのウインドウを開くときに、内側の大きさを OS に任せるか、決まった論理画素の大きさを求めるかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum ウインドウに求める大きさ {
     /// 内側の大きさを OS に任せる(人が見る起動)。
@@ -24,7 +23,6 @@ impl M不変Data for ウインドウに求める大きさ {}
 impl MValueObject for ウインドウに求める大きさ {}
 
 impl ウインドウに求める大きさ {
-    /// 書き出しのときに求める大きさ。
     pub(crate) const fn 書き出し用() -> Self {
         Self::論理画素の大きさ(書き出し用の大きさ)
     }

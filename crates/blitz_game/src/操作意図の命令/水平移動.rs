@@ -10,7 +10,6 @@ use super::前後左右::前後左右の操作量;
 use crate::操作軸::操作軸の倒し量;
 use crate::確定済みの入力::確定済みの操作入力;
 
-/// 胴体を水平にどう動かすかの命令。歩くと走るは前後左右の操作量を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 水平移動Command {
     止まる,

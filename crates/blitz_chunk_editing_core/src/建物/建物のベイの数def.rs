@@ -15,7 +15,6 @@ impl M不変Data for 建物のベイの数 {}
 impl MValueObject for 建物のベイの数 {}
 
 impl 建物のベイの数 {
-    /// 横1・奥1・1階のベイの数。
     pub const fn 一ベイ四方の一階() -> Self {
         Self { 横: 1, 奥: 1, 階: 1 }
     }
@@ -25,17 +24,14 @@ impl 建物のベイの数 {
         Self { 階, ..self }
     }
 
-    /// 横に並ぶベイの数。
     pub fn 横(&self) -> u8 {
         self.横
     }
 
-    /// 奥に並ぶベイの数。
     pub fn 奥(&self) -> u8 {
         self.奥
     }
 
-    /// 階の数。
     pub fn 階(&self) -> u8 {
         self.階
     }

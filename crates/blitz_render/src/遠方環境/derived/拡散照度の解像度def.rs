@@ -9,7 +9,6 @@
 use super::cube_side::立方体画像の一辺;
 use super::error::派生表現Error;
 
-/// 拡散照度の立方体画像の解像度。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 拡散照度の解像度 {
     面の一辺: 立方体画像の一辺,

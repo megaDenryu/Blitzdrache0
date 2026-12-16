@@ -19,7 +19,6 @@ impl M不変Data for 表の区画 {}
 impl MValueObject for 表の区画 {}
 
 impl 表の区画 {
-    /// 節の、全部の状態の列と全部の行の区画。
     pub(super) fn from頁に分ける節(節: &頁に分ける節) -> Self {
         Self {
             列: 0..見本の状態::全部.len(),

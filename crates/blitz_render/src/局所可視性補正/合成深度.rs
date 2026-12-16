@@ -16,7 +16,6 @@ use super::深度画像def::{深度の消去値, 深度画像};
 use super::画像の寸法def::画像の寸法;
 use blitz_math::透視投影の量;
 
-/// 形が作る深度画像。
 pub fn try_合成深度を焼く(場面: 合成深度の場面, 寸法: 画像の寸法, 射影: 透視投影の量) -> Result<深度画像, 局所可視性Error> {
     let mut 深度list = Vec::with_capacity(寸法.画素数());
     for 縦 in 0..寸法.高さ() {

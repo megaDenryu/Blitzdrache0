@@ -43,17 +43,11 @@ pub use 見出しcommand::見出しCommand;
 /// 欄を無しにする操作は、その欄を書かない状態にする。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum 人物定義Command {
-    /// 見出し(名前・作者・キャラのID)を変える。
     見出し(見出しCommand),
-    /// プロフィール(設定・口調・劇薬の種)を変える。
     プロフィール(プロフィールCommand),
-    /// 動機(核と変える手)を変える。
     動機(動機Command),
-    /// つながりの相手の List を変える。
     つながり(つながりCommand),
-    /// 会話の場面の List と、場面の条件・居場所・様子を変える。
     場面(場面Command),
-    /// 場面の会話の行を変える。
     会話の行(会話の行Command),
 }
 

@@ -31,7 +31,6 @@ pub(super) const fn 使ってよい文字か(文字: u8) -> bool {
     文字.is_ascii_alphanumeric() || 文字 == b'_' || 文字 == b'-'
 }
 
-/// 破れがあればそれを返す。無ければ値なしを返す。
 pub(super) const fn check実行名(文字列: &str) -> Option<実行名の確認Error> {
     let バイト列 = 文字列.as_bytes();
     if バイト列.is_empty() {

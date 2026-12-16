@@ -28,7 +28,6 @@ pub(crate) struct 仕上げのセット {
 }
 
 impl 仕上げのセット {
-    /// セットを割り当て、色の画像とサンプラーを結ぶ。
     pub(super) fn try_new(device: &ash::Device, レイアウト: &宣言から作ったセットレイアウト<1>, 色のビュー: vk::ImageView, サンプラー: vk::Sampler) -> Result<Self, レンダラーError> {
         let 内訳 = 宣言.プールの内訳(1);
         let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&内訳);

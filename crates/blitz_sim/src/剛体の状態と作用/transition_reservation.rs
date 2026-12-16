@@ -11,7 +11,6 @@ use super::transition_error::運動種別の状態遷移Error;
 use super::剛体の識別子def::剛体の識別子;
 use super::運動状態def::運動状態;
 
-/// 1件の運動種別の変更予約。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 運動種別の状態遷移の予約項目 {
     動的にする { 識別子: 剛体の識別子, 初速: 運動状態 },

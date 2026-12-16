@@ -24,7 +24,6 @@ pub(super) fn バイト列へ戻す(語一覧: &[u32]) -> Vec<u8> {
     語一覧.iter().flat_map(|語| 語.to_le_bytes()).collect()
 }
 
-/// 1つの命令が占める語の範囲。
 #[derive(Clone, Copy)]
 pub(super) struct 命令の範囲 {
     pub(super) 命令コード: u16,

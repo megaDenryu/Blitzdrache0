@@ -10,7 +10,6 @@ use blitz_editor_view::外で書き換えられていたときの答え;
 use crate::問いの相手def::問いの相手;
 use crate::外の書き換えによる保存の断りdef::外の書き換えによる保存の断り;
 
-/// 答え待ちの問いとは、断られた保存の相手と、断られた保存先と、断った理由の種類の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 答え待ちの問い {
     相手: 問いの相手,
@@ -22,27 +21,22 @@ impl M不変Data for 答え待ちの問い {}
 impl MValueObject for 答え待ちの問い {}
 
 impl 答え待ちの問い {
-    /// 断られた保存の相手と保存先と断った理由の種類から作る。
     pub(crate) fn new(相手: 問いの相手, 保存先: 保存先, 起きたこと: 外の書き換えKind) -> Self {
         Self { 相手, 保存先, 起きたこと }
     }
 
-    /// パネルのファイルの保存の断りから作る。
     pub(crate) fn fromパネルのファイルの断り(断り: &外の書き換えによる保存の断り) -> Self {
         Self::new(問いの相手::パネルのファイル(断り.識別子()), 断り.保存先().clone(), 断り.起きたこと())
     }
 
-    /// 断られた保存の相手。
     pub(crate) fn 相手(&self) -> 問いの相手 {
         self.相手
     }
 
-    /// 断られた保存先。
     pub(crate) fn 保存先(&self) -> &保存先 {
         &self.保存先
     }
 
-    /// 断った理由の種類。
     pub(crate) fn 起きたこと(&self) -> 外の書き換えKind {
         self.起きたこと
     }

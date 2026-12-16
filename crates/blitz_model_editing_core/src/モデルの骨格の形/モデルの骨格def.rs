@@ -84,7 +84,6 @@ impl モデルの骨格 {
         self.骨list.iter()
     }
 
-    /// 指定した識別子の骨を探す。モデルの骨格に無ければ `None` を返す。
     pub fn find骨(&self, 骨: 骨の識別子) -> Option<&骨> {
         self.骨list.iter().find(|候補| *候補.識別子() == 骨)
     }

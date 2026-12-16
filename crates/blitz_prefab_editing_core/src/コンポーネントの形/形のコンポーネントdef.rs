@@ -12,12 +12,10 @@ impl M不変Data for 形のコンポーネント {}
 impl MValueObject for 形のコンポーネント {}
 
 impl 形のコンポーネント {
-    /// 指す形から作る。
     pub const fn from形(形: 形の識別子) -> Self {
         Self(形)
     }
 
-    /// 指す形。
     pub const fn 形(&self) -> 形の識別子 {
         self.0
     }

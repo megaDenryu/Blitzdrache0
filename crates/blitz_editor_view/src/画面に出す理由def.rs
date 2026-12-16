@@ -44,7 +44,6 @@ impl 画面の理由 {
         }
     }
 
-    /// 理由の後ろに、次にすることを添える。
     #[must_use]
     pub fn with次にすること(self, 次にすること: 画面の文) -> Self {
         Self {

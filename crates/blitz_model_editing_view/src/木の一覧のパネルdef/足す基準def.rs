@@ -6,7 +6,6 @@ use blitz_prefab_editing_core::{ゲームオブジェクトの木, ゲームオ�
 
 use super::木のドロップ先def::{find根の子の末尾の親と位置, find直後の位置, ドロップする物, 木のドロップ先};
 
-/// 足す基準とは、新しい物の挿入位置をどの行から決めるかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 足す基準 {
     今の選び,

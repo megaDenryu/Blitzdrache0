@@ -2,7 +2,6 @@
 use blitz_model_editing_core::{利用者が付ける名前, 利用者が付ける名前の生成Error};
 use serde::{Deserialize, Serialize};
 
-/// 公開した値に利用者が付けた名前。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "String", into = "String")]
 pub struct 公開パラメータの名前(利用者が付ける名前);

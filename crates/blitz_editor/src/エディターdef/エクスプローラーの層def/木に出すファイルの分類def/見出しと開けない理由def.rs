@@ -57,12 +57,10 @@ impl 見出しと開けない理由 {
         }
     }
 
-    /// 種類の見出し。
     pub(super) fn 見出し(self) -> &'static str {
         self.見出し
     }
 
-    /// 種類の記号。
     pub(super) fn 記号(self) -> 記号 {
         self.記号
     }

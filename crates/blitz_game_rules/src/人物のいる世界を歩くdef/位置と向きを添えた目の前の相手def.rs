@@ -26,7 +26,6 @@ impl 位置と向きを添えた目の前の相手 {
         }
     }
 
-    /// 目の前の相手。いなければ None を返す。
     pub(super) fn 相手(&self) -> Option<&目の前の相手> {
         self.相手.as_ref()
     }

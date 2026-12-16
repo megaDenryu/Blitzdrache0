@@ -34,7 +34,6 @@ impl<M> 折り畳める見出しの行型<M> {
         Self { 前の記号: Some(記号), ..self }
     }
 
-    /// 最初に表示したときから開いた状態にする。
     #[must_use]
     pub fn 既定で開く(self) -> Self {
         Self { 既定で開くか: true, ..self }

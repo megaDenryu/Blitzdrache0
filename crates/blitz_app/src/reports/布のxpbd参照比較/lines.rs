@@ -65,7 +65,6 @@ pub(super) fn print曲げの硬さの行(条件: &曲げの硬さの観測) {
     );
 }
 
-/// 曲げの硬さの1条件の観測。
 pub(super) struct 曲げの硬さの観測 {
     pub(super) 曲げのコンプライアンス: f32,
     pub(super) 反復回数: u32,
@@ -86,7 +85,6 @@ pub(super) fn print硬さの行(条件: &硬さの観測) {
     );
 }
 
-/// 硬さの1条件の観測。
 pub(super) struct 硬さの観測 {
     pub(super) 反復回数: u32,
     pub(super) 刻み幅の分母: u32,

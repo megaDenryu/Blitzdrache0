@@ -28,7 +28,6 @@ pub(super) struct 区画の書き込み元 {
     写した区画list: Vec<写した区画>, // 直近に写した区画。写すたびに空にして使い回す
 }
 
-/// スロットの書き込み元へ写した区画と、そのスロットのバッファ。
 pub(super) struct スロットへ写した区画<'a> {
     pub(super) 元のバッファ: vk::Buffer,
     pub(super) 区画list: &'a [写した区画], // 受けた順

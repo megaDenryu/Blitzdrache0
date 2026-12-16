@@ -17,7 +17,6 @@ impl M不変Data for 画面の自動テストの計画 {}
 impl MValueObject for 画面の自動テストの計画 {}
 
 impl 画面の自動テストの計画 {
-    /// 描く回数から、画面の自動テストの計画を作る。
     pub(super) fn from描く回数(描く回数: 描く回数) -> Self {
         Self { 描く回数 }
     }

@@ -78,7 +78,6 @@ impl 自動保存Error {
         &self.保存先
     }
 
-    /// 自動保存で失敗した操作。
     pub fn 失敗した操作(&self) -> &自動保存の操作 {
         &self.操作
     }
@@ -88,7 +87,6 @@ impl 自動保存Error {
         self.操作.to失敗した操作の文(&self.保存先)
     }
 
-    /// できなかった理由の文。
     pub fn 説明(&self) -> &str {
         &self.説明
     }

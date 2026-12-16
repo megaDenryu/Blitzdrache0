@@ -4,14 +4,12 @@
 use std::io::{BufRead, BufReader, Read};
 use std::net::TcpStream;
 
-/// 受け取った応答。状態の番号と、状態行より後を読む読み手を持つ。
 pub(crate) struct 受け取った応答 {
     状態の番号: u16,
     読み手: BufReader<TcpStream>,
 }
 
 impl 受け取った応答 {
-    /// 状態行を読み、状態の番号を取り出す。
     pub(crate) fn from状態行まで読んだ接続(mut 読み手: BufReader<TcpStream>) -> Self {
         let mut 状態行 = String::new();
         読み手.read_line(&mut 状態行).unwrap();

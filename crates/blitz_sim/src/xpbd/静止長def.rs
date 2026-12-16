@@ -33,7 +33,6 @@ impl 静止長 {
     }
 }
 
-/// 静止長の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 静止長の生成Error {
     #[error("静止長は有限値でなければならない(指定値: {長さ:?})")]

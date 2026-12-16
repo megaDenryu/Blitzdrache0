@@ -18,7 +18,6 @@ impl M不変Data for 取り込んだ中間の形 {}
 impl MValueObject for 取り込んだ中間の形 {}
 
 impl 取り込んだ中間の形 {
-    /// 5つの列から作る。
     pub(crate) fn from列(ノードlist: Vec<ノードの材料>, 形list: Vec<形の材料>, 材質list: Vec<材質の材料>, 画像list: Vec<画像の材料>, 知らせlist: Vec<取り込みの知らせ>) -> Self {
         Self {
             ノードlist,
@@ -34,22 +33,18 @@ impl 取り込んだ中間の形 {
         &self.ノードlist
     }
 
-    /// 形の材料の列。
     pub(crate) fn 形list(&self) -> &[形の材料] {
         &self.形list
     }
 
-    /// 材質の材料の列。
     pub(crate) fn 材質list(&self) -> &[材質の材料] {
         &self.材質list
     }
 
-    /// 画像の材料の列。
     pub(crate) fn 画像list(&self) -> &[画像の材料] {
         &self.画像list
     }
 
-    /// 知らせの列。
     pub(crate) fn 知らせlist(&self) -> &[取り込みの知らせ] {
         &self.知らせlist
     }

@@ -7,7 +7,6 @@ use super::graph::拘束グラフ;
 use super::拘束添字def::拘束添字;
 use super::点添字def::点添字;
 
-/// 拘束のどちら側の参加点か。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 隣接の側 {
     A,
@@ -74,14 +73,12 @@ impl 点ごとの拘束の隣接表 {
         &self.項目一覧
     }
 
-    /// その点が参加する拘束の項目。
     pub fn 点の項目(&self, 点: 点添字) -> &[隣接の項目] {
         let 開始 = usize::try_from(self.区間の開始一覧[点.配列添字()]).unwrap_or(0);
         let 終わり = usize::try_from(self.区間の開始一覧[点.配列添字() + 1]).unwrap_or(0);
         &self.項目一覧[開始..終わり]
     }
 
-    /// その点の接続数。
     pub fn 接続数(&self, 点: 点添字) -> u32 {
         self.区間の開始一覧[点.配列添字() + 1] - self.区間の開始一覧[点.配列添字()]
     }

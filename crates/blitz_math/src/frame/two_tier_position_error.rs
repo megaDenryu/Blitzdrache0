@@ -3,7 +3,6 @@
 
 use std::fmt;
 
-/// 二段の位置の生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 二段の位置の生成Error {
     粗い位置が非有限,

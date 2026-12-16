@@ -8,11 +8,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 自動保存の有無の表記 {
-    /// 自動保存のファイルが無い。
     無い,
     /// 元のファイルがあり、復旧の候補になる自動保存のファイルもある。
     ある,
-    /// 復旧の候補になる自動保存のファイルだけがあり、元のファイルが無い。
     元のファイルが無い,
 }
 
@@ -20,7 +18,6 @@ impl M不変Data for 自動保存の有無の表記 {}
 impl MValueObject for 自動保存の有無の表記 {}
 
 impl 自動保存の有無の表記 {
-    /// 層3の自動保存の有無を、通信の表記へ写す。
     pub fn from自動保存の有無(有無: 自動保存の有無) -> Self {
         match 有無 {
             自動保存の有無::無い => Self::無い,

@@ -16,7 +16,6 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 画面の文とは、画面に出すことが決まった1つの文の値のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 画面の文(String);
 
@@ -32,7 +31,6 @@ impl 画面の文 {
         }
     }
 
-    /// 文字列の定数から作る。
     pub fn from定数(文: &'static str) -> Self {
         Self(文.to_owned())
     }

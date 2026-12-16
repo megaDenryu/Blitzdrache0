@@ -66,7 +66,6 @@ impl M不変Data for 先頭データと塊の列 {}
 impl MValueObject for 先頭データと塊の列 {}
 
 impl 先頭データと塊の列 {
-    /// 先頭データと、識別子の付いた塊の列から作る。
     pub fn from先頭データと塊list(先頭データ: Vec<u8>, 塊list: Vec<識別子の付いた塊>) -> Self {
         Self { 先頭データ, 塊list }
     }
@@ -76,7 +75,6 @@ impl 先頭データと塊の列 {
         &self.先頭データ
     }
 
-    /// 識別子の付いた塊を並べた順の列。
     pub fn 塊list(&self) -> &[識別子の付いた塊] {
         &self.塊list
     }

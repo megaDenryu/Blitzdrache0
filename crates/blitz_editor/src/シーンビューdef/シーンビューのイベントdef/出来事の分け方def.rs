@@ -17,7 +17,6 @@ pub(crate) struct シーンビューの出来事の分け方 {
 }
 
 impl シーンビューの出来事の分け方 {
-    /// 修飾キーもボタンも押していない分け方。
     pub(crate) fn empty() -> Self {
         Self {
             修飾キー: 修飾キーの状態::empty(),

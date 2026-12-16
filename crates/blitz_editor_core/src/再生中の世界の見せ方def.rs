@@ -15,22 +15,18 @@ impl M不変Data for 再生中の世界の見せ方 {}
 impl M観測結果 for 再生中の世界の見せ方 {}
 
 impl 再生中の世界の見せ方 {
-    /// 見せる物の列から作る。
     pub fn from物list(物list: Vec<再生中の物>) -> Self {
         Self { 物list }
     }
 
-    /// 見せる物を、ゲームが答えた順に並べた列。
     pub fn 物list(&self) -> &[再生中の物] {
         &self.物list
     }
 
-    /// 名前の見せる物があれば返す。
     pub fn find物(&self, 物の名前: &再生中の物の名前) -> Option<&再生中の物> {
         self.物list.iter().find(|物| 物.名前() == 物の名前)
     }
 
-    /// ゲームが最初に答えた見せる物を返す。列が空なら無い。
     pub fn 先頭の物(&self) -> Option<&再生中の物> {
         self.物list.first()
     }

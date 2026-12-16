@@ -12,12 +12,10 @@ impl M不変Data for 行き過ぎの量 {}
 impl MValueObject for 行き過ぎの量 {}
 
 impl 行き過ぎの量 {
-    /// 数から作る。
     pub const fn from値(値: f64) -> Self {
         Self { 値 }
     }
 
-    /// 行き過ぎの量の数。
     pub const fn 値(&self) -> f64 {
         self.値
     }

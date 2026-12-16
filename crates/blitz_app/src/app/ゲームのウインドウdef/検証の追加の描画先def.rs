@@ -19,7 +19,6 @@ use crate::error::起動Error;
 use crate::smoke::スモークアクション;
 use crate::smoke::二つのウインドウの計画::二つのウインドウの動作;
 
-/// 2つ目のOSのウインドウと、レンダラーが持つその描画先の番号。
 struct 二つ目のウインドウ {
     ウインドウ: Arc<Window>,
     描画先: ウインドウの描画先の番号,

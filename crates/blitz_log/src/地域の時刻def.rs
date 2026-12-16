@@ -8,7 +8,6 @@ use std::time::{SystemTime, SystemTimeError, UNIX_EPOCH};
 use crate::協定世界時からの時差;
 use crate::暦の日時def::暦の日時;
 
-/// ある瞬間を、地域の時計の年月日と時分秒と、協定世界時からの時差で表した値。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 地域の時刻 {
     経過秒: u64,          // 協定世界時の1970年1月1日0時0分0秒からの経過秒。瞬間そのもの

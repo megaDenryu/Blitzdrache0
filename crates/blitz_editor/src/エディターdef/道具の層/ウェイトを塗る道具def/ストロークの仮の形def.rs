@@ -25,7 +25,6 @@ impl ストロークの仮の形 {
         }
     }
 
-    /// 最後に作れた仮の形。無ければ無い。
     pub(super) fn 形(&self) -> Option<&モデルの仮の形> {
         self.形.as_ref()
     }

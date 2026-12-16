@@ -30,7 +30,6 @@ impl 器官の定義 {
         }
     }
 
-    /// 茎の接線からの向きを決めた器官の定義。
     #[must_use]
     pub fn with相対の向き(mut self, 相対の向き: 角) -> Self {
         self.相対の向き = 相対の向き;
@@ -44,14 +43,12 @@ impl 器官の定義 {
         self
     }
 
-    /// 開き始める時刻の遅れを決めた器官の定義。
     #[must_use]
     pub fn with遅れ(mut self, 遅れ: f64) -> Self {
         self.遅れ = 遅れ;
         self
     }
 
-    /// 器官の絵。
     pub(super) fn 絵(&self) -> &Arc<共有される器官の絵> {
         &self.絵
     }
@@ -61,12 +58,10 @@ impl 器官の定義 {
         self.相対の向き
     }
 
-    /// 開き切るまでの時間。
     pub const fn 開く時間(&self) -> f64 {
         self.開く時間
     }
 
-    /// 開き始める時刻の遅れ。
     pub const fn 遅れ(&self) -> f64 {
         self.遅れ
     }

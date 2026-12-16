@@ -18,7 +18,6 @@ pub(super) fn ゲートウェイの配信のurlを開く(ゲートウェイ: &�
     try_既定のブラウザで開く(&配信のurl).err().map(|理由| お知らせの文::from起きたことと理由(配信のurlを開けなかったこと(), &ブラウザの起動Error(理由)))
 }
 
-/// ブラウザの起動Errorとは、配信先を既定のブラウザへ渡せなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 #[error(transparent)]
 struct ブラウザの起動Error(std::io::Error);

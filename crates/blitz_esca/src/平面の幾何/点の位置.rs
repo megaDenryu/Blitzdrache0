@@ -6,7 +6,6 @@
 use super::多角形::単純多角形;
 use super::点と線分::平面の点;
 
-/// 点が多角形に対してどこにあるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 多角形に対する位置 {
     内側,

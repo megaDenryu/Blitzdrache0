@@ -41,25 +41,21 @@ impl Default for 見え方の上書き {
 }
 
 impl 見え方の上書き {
-    /// 空の宣言への上書きを置き換える。
     #[must_use]
     pub fn with空(self, 空: 空の上書き) -> Self {
         Self { 空, ..self }
     }
 
-    /// 自動露出を外すかを置き換える。
     #[must_use]
     pub fn with自動露出(self, 自動露出: 除外の上書き) -> Self {
         Self { 自動露出, ..self }
     }
 
-    /// 太陽円盤を外すかを置き換える。
     #[must_use]
     pub fn with太陽円盤(self, 太陽円盤: 除外の上書き) -> Self {
         Self { 太陽円盤, ..self }
     }
 
-    /// 空中遠近の合成を外すかを置き換える。
     #[must_use]
     pub fn with空中遠近合成(self, 空中遠近合成: 除外の上書き) -> Self {
         Self { 空中遠近合成, ..self }
@@ -71,25 +67,21 @@ impl 見え方の上書き {
         Self { 拡散間接, ..self }
     }
 
-    /// 時間再構成を外すかを置き換える。
     #[must_use]
     pub fn with時間再構成(self, 時間再構成: 除外の上書き) -> Self {
         Self { 時間再構成, ..self }
     }
 
-    /// 深度プリパス方式を指定する。
     #[must_use]
     pub fn with深度プリパス方式(self, 方式: 深度プリパス方式) -> Self {
         Self { 深度プリパス: Some(方式), ..self }
     }
 
-    /// ポスト処理を外すかを置き換える。
     #[must_use]
     pub fn withポスト処理(self, ポスト処理: 除外の上書き) -> Self {
         Self { ポスト処理, ..self }
     }
 
-    /// 局所可視度の固定を置き換える。
     #[must_use]
     pub fn with局所可視度の固定(self, 局所可視度の固定: 局所可視度の上書き) -> Self {
         Self { 局所可視度の固定, ..self }

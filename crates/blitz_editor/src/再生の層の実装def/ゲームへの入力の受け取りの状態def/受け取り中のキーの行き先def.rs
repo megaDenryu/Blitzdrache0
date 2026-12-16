@@ -6,10 +6,8 @@ use winit::keyboard::{KeyCode, ModifiersState, PhysicalKey};
 
 use super::振り分けるキーの出来事def::振り分けるキーの出来事;
 
-/// 受け取り中のキーの行き先とは、受け取っているあいだのキーの出来事の行き先が、ゲームの入力層・エディター(egui)・再生を止める求め・読み捨てのどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 受け取り中のキーの行き先 {
-    /// ゲームの入力層へ渡す。
     ゲームへ渡す,
     /// ゲームへ渡さず、エディターへ渡す(Alt+F4)。
     エディターへ渡す,

@@ -7,12 +7,10 @@ pub(super) struct リトルエンディアンのバイト列<'a> {
 }
 
 impl<'a> リトルエンディアンのバイト列<'a> {
-    /// バイト列を包む。
     pub(super) fn new(バイト列: &'a [u8]) -> Self {
         Self { バイト列 }
     }
 
-    /// 全体のバイト数。
     pub(super) fn 長さ(&self) -> usize {
         self.バイト列.len()
     }

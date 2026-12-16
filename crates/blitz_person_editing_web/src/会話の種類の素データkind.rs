@@ -7,9 +7,7 @@ use serde::Deserialize;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 会話の種類の素データKind {
-    /// 1回目に話しかけたときの会話。
     最初の会話,
-    /// もう一度話しかけたときの会話。
     もう一度話すときの会話,
 }
 

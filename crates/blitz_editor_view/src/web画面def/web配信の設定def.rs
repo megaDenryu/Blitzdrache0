@@ -3,12 +3,9 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// Web配信の待ち受け範囲とは、ゲートウェイへ届く機器の範囲が、このPCだけか同じネットワークかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Web配信の待ち受け範囲 {
-    /// このPCのブラウザだけが届く。
     このPCだけ,
-    /// 同じネットワークの機器が届く。
     同じネットワーク,
 }
 
@@ -19,7 +16,6 @@ impl Web配信の待ち受け範囲 {
     /// 選択肢に並べる順の全部の範囲。
     pub const 全部: [Self; 2] = [Self::このPCだけ, Self::同じネットワーク];
 
-    /// 選択肢と今効いている待ち受けの文に出す名前。
     pub fn 表示名(self) -> &'static str {
         match self {
             Self::このPCだけ => "このPCだけ",
@@ -38,12 +34,10 @@ impl M不変Data for Web配信の設定 {}
 impl MValueObject for Web配信の設定 {}
 
 impl Web配信の設定 {
-    /// 待ち受け範囲から作る。
     pub fn from範囲(範囲: Web配信の待ち受け範囲) -> Self {
         Self { 範囲 }
     }
 
-    /// 待ち受け範囲。
     pub fn 範囲(&self) -> Web配信の待ち受け範囲 {
         self.範囲
     }

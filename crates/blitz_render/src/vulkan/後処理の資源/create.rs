@@ -13,7 +13,6 @@ use crate::vulkan::光のにじみピラミッド::光のにじみピラミッ�
 use crate::vulkan::自動露出の資源::{自動露出のバッファ, 自動露出の資源};
 use crate::自動露出::自動露出の設定;
 
-/// 生成に要る材料一式。
 pub(super) struct 生成材料<'a> {
     pub(super) 転送係: ステージング経由の転送係<'a>,
     pub(super) 寸法: vk::Extent2D,

@@ -31,7 +31,6 @@ impl<'標本列, 標本: 全順序で比べられる値> 昇順に並べた標�
         self.0.get(規則.calc昇順の添字(self.0.len(), 順位)).copied()
     }
 
-    /// 標本の件数。
     pub fn 件数(&self) -> usize {
         self.0.len()
     }

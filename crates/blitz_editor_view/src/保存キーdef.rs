@@ -18,7 +18,6 @@ impl 保存キー {
         Self(表記)
     }
 
-    /// 保存するファイルへ書く文字列。
     pub fn 表記(self) -> &'static str {
         self.0
     }

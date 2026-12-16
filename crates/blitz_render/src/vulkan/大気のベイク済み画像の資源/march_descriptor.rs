@@ -49,7 +49,6 @@ impl 経路生成ディスクリプタ {
         self.セット.set(フレーム添字)
     }
 
-    /// パイプラインレイアウトの宣言へ渡す境界。
     pub(super) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.layout.レイアウトのハンドル()
     }

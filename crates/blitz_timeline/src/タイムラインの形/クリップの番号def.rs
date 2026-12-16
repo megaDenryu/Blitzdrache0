@@ -10,12 +10,10 @@ impl M不変Data for クリップの番号 {}
 impl MValueObject for クリップの番号 {}
 
 impl クリップの番号 {
-    /// 列の中の位置からクリップの番号を作る。
     pub const fn from位置(位置: usize) -> Self {
         Self(位置)
     }
 
-    /// クリップの番号を、列の中の位置で読む。
     pub const fn 位置(&self) -> usize {
         self.0
     }

@@ -6,7 +6,6 @@ use blitz_editor_view::{画面に出す理由, 画面の案内};
 use blitz_render::{レンダラーError, 描き方Kind};
 use thiserror::Error;
 
-/// シーンビューの描き方の変更Errorとは、シーンビューの描き方を変えたかった描き方へ変えられなかったことと、レンダラーが知らせた原因の組のことである。
 #[derive(Debug, Error)]
 #[error("シーンビューの描き方を{変えたかった描き方:?}へ変えられなかった: {原因}")]
 pub(crate) struct シーンビューの描き方の変更Error {
@@ -16,7 +15,6 @@ pub(crate) struct シーンビューの描き方の変更Error {
 }
 
 impl シーンビューの描き方の変更Error {
-    /// 変えたかった描き方と、レンダラーが知らせた原因から作る。
     pub(super) fn new(変えたかった描き方: 描き方Kind, 原因: レンダラーError) -> Self {
         Self { 変えたかった描き方, 原因 }
     }
@@ -29,12 +27,10 @@ pub(crate) struct 返した値を持つシーンビューの描き方の変更Er
 }
 
 impl<値> 返した値を持つシーンビューの描き方の変更Error<値> {
-    /// 使い切らずに返す値と、変えられなかったエラーから作る。
     pub(crate) fn new(返した値: 値, エラー: シーンビューの描き方の変更Error) -> Self {
         Self { 返した値, エラー }
     }
 
-    /// 返した値を写した値と、同じエラー。内側の層が返した値を、外側の層の値へ包み直すために使う。
     pub(crate) fn map値<写した値>(self, 写す: impl FnOnce(値) -> 写した値) -> 返した値を持つシーンビューの描き方の変更Error<写した値> {
         返した値を持つシーンビューの描き方の変更Error::new(写す(self.返した値), self.エラー)
     }

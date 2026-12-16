@@ -16,7 +16,6 @@ use blitz_render::atmosphere::{スカイビュー表, スカイビュー観測�
 use super::srgbの符号化::to_srgbの8ビット相当;
 use super::報告error::空代表画素の照合Error;
 
-/// 期待値の計算に要る材料。引数の列が伸びるのを避けて1つに束ねる。
 pub(super) struct 期待の材料<'a> {
     pub(super) 媒体: &'a 大気散乱媒体,
     pub(super) スカイビュー表: &'a スカイビュー表,

@@ -12,24 +12,20 @@ pub(super) struct 粗い格子点の添字 {
 }
 
 impl 粗い格子点の添字 {
-    /// 東添字だけを置き換えた粗い格子点の添字。
     #[must_use]
     pub(super) const fn with東添字(self, 東添字: u32) -> Self {
         Self { 東添字, ..self }
     }
 
-    /// 南添字だけを置き換えた粗い格子点の添字。
     #[must_use]
     pub(super) const fn with南添字(self, 南添字: u32) -> Self {
         Self { 南添字, ..self }
     }
 
-    /// 東へ数えた粗い格子点の添字。
     pub(super) fn 東添字(&self) -> u32 {
         self.東添字
     }
 
-    /// 南へ数えた粗い格子点の添字。
     pub(super) fn 南添字(&self) -> u32 {
         self.南添字
     }

@@ -22,7 +22,6 @@ impl シーンビューの控えMap {
         self.鍵ごとの控え.insert(鍵, 材料);
     }
 
-    /// 鍵の控え。無ければ無い。
     pub(super) fn find控え(&self, 鍵: シーンビューの控えの鍵) -> Option<&開くシーンビューの材料> {
         self.鍵ごとの控え.get(&鍵)
     }
@@ -32,7 +31,6 @@ impl シーンビューの控えMap {
         self.鍵ごとの控え.remove(&鍵)
     }
 
-    /// 全部の控えの注視点を、渡した注視点へ移す。
     pub(super) fn set全部の注視点(&mut self, 注視点: 位置<ワールド>) {
         self.鍵ごとの控え.values_mut().for_each(|材料| *材料 = 材料.with注視点(注視点));
     }
@@ -56,12 +54,10 @@ impl シーンビューの控えMap {
         }
     }
 
-    /// 全部の控えを、鍵と一緒に並べたもの。
     pub(super) fn 全部の控え(&self) -> &BTreeMap<シーンビューの控えの鍵, 開くシーンビューの材料> {
         &self.鍵ごとの控え
     }
 
-    /// 残す条件に合わない鍵の控えを捨てる。
     pub(super) fn 片付ける(&mut self, 残す: impl Fn(シーンビューの控えの鍵) -> bool) {
         self.鍵ごとの控え.retain(|鍵, _| 残す(*鍵));
     }

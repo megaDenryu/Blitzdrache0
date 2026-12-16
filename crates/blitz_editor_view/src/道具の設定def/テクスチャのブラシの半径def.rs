@@ -27,7 +27,6 @@ impl テクスチャのブラシの半径 {
         (画素の数.is_finite() && 画素の数 > 0.0).then_some(Self(画素の数))
     }
 
-    /// 半径の画素の数。
     pub fn 画素の数(&self) -> f32 {
         self.0
     }

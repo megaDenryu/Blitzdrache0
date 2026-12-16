@@ -19,7 +19,6 @@ pub(crate) async fn 経路の符号を解く(mut 要求: Request, 次: Next) -> 
     }
 }
 
-/// 経路の符号を解けなかった理由。
 #[derive(Debug, thiserror::Error)]
 enum 経路を解けない理由 {
     #[error("パーセント符号が壊れている")]

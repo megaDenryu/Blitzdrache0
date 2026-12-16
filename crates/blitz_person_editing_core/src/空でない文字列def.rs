@@ -27,7 +27,6 @@ impl 空でない文字列 {
         Self { 文字列: 文字列.to_owned() }
     }
 
-    /// 文字列。
     pub fn 文字列(&self) -> &str {
         &self.文字列
     }

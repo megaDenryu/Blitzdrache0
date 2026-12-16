@@ -12,12 +12,10 @@ impl M不変Data for 意図メモ {}
 impl MValueObject for 意図メモ {}
 
 impl 意図メモ {
-    /// 文字列から意図メモを作る。
     pub fn new(文字列: String) -> Self {
         Self { 文字列 }
     }
 
-    /// 意図メモの文字列。
     pub fn 文字列(&self) -> &str {
         &self.文字列
     }

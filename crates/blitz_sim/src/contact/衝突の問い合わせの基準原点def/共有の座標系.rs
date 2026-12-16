@@ -15,7 +15,6 @@ use blitz_math::{try_to単精度の無次元量, メートル, ローカル, ワ
 use super::super::接触拘束の生成error::接触拘束の生成Error;
 use super::super::符号付き貫通量def::符号付き貫通量;
 
-/// 基準原点からの相対の点を、基準原点からの単精度の変位へ写す。
 pub(in crate::contact) fn try_接触点を基準原点からの変位へ写す(点: 形の局所座標の位置) -> Result<変位<ワールド>, 接触拘束の生成Error> {
     Ok(変位::from成分(try_メートルへ狭める(点.xのメートル())?, try_メートルへ狭める(点.yのメートル())?, try_メートルへ狭める(点.zのメートル())?))
 }

@@ -19,7 +19,6 @@ enum 観測した補正段 {
     有限でない,
 }
 
-/// 観測の1件とは、1回の描画の後に読んだ補正段の値と、そのときの起動からの経過時間のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 観測の1件 {
     経過時間: Duration,
@@ -30,7 +29,6 @@ impl M不変Data for 観測の1件 {}
 impl M観測結果 for 観測の1件 {}
 
 impl 観測の1件 {
-    /// 読み戻した自動露出の観測と起動からの経過時間から作る。
     pub(super) fn from観測(観測: &自動露出の観測, 経過時間: Duration) -> Self {
         Self {
             経過時間,
@@ -38,7 +36,6 @@ impl 観測の1件 {
         }
     }
 
-    /// 起動からの経過時間。
     pub(super) fn 経過時間(&self) -> Duration {
         self.経過時間
     }

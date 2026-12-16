@@ -20,7 +20,6 @@ pub struct シーンの描画寸法 {
 }
 
 impl シーンの描画寸法 {
-    /// 物理画素の幅と高さからシーンの描画寸法を作る。
     pub fn new(幅: u32, 高さ: u32) -> Self {
         Self { 幅, 高さ }
     }
@@ -48,7 +47,6 @@ impl シーンの描画寸法 {
         縦横比::from幅と高さ(下限1のu16(self.幅), 下限1のu16(self.高さ))
     }
 
-    /// 幅と高さのどちらかが0か。
     pub fn ゼロ寸法か(&self) -> bool {
         self.幅 == 0 || self.高さ == 0
     }
@@ -69,7 +67,6 @@ impl シーンの描画寸法 {
     }
 }
 
-/// 寸法の1つの軸を、1で下限を取ったNonZeroU16にする。
 fn 下限1のu16(値: u32) -> NonZeroU16 {
     NonZeroU16::new(to_u16丸めなし(値)).unwrap_or(NonZeroU16::MIN)
 }

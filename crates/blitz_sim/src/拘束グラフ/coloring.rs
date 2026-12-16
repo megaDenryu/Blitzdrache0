@@ -12,7 +12,6 @@ pub struct 色の区間 {
     pub 本数: u32,
 }
 
-/// 彩色の結果。拘束を色ごとに連続するよう並べ替えたグラフと、色ごとの区間を持つ。
 #[derive(Debug, Clone, PartialEq)]
 pub struct グラフ彩色 {
     並べ替えたグラフ: 拘束グラフ,

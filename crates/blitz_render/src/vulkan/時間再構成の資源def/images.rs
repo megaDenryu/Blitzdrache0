@@ -39,7 +39,6 @@ pub(crate) const 履歴の覆いの割合の形式: vk::Format = vk::Format::R16
 /// 履歴画像の枚数。前のフレームを読みながら今のフレームを書くため2枚を交互に使う。
 pub(crate) const 履歴の枚数: usize = 2;
 
-/// 画像1枚とその裏付け。
 pub(crate) struct 時間再構成の画像 {
     pub(crate) 画像: vk::Image,
     pub(crate) 画像ビュー: vk::ImageView,
@@ -57,7 +56,6 @@ impl 時間再構成の画像 {
     }
 }
 
-/// 今のフレームの色と動きベクトルと、交互に使う履歴の2組。
 pub(crate) struct 時間再構成の画像組 {
     pub(crate) 今のフレームの色: 時間再構成の画像,
     pub(crate) 動きベクトル: 時間再構成の画像,

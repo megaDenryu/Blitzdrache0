@@ -14,7 +14,6 @@ impl M不変Data for ファイルの種類の名前の表記 {}
 impl MValueObject for ファイルの種類の名前の表記 {}
 
 impl ファイルの種類の名前の表記 {
-    /// 層3のファイルの種類の名前を、通信の表記へ写す。
     pub fn fromファイルの種類の名前(名前: &ファイルの種類の名前) -> Self {
         Self(名前.鍵の表記().to_owned())
     }

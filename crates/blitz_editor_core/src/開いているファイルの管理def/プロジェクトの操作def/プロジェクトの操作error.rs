@@ -4,7 +4,6 @@ use blitz_file::名前の生成Error;
 
 use crate::{ファイルの保存先の変換Error, 保存先の入出力Error};
 
-/// プロジェクトの木の操作を完了できなかった理由。
 #[derive(Debug, thiserror::Error)]
 pub enum プロジェクトの操作Error {
     /// 名前として使えない文字や予約名か、木に出なくなる名前(先頭の点など)。
@@ -49,7 +48,6 @@ pub enum プロジェクトの操作Error {
     /// OS のごみ箱へ送れなかった。何も消していない。
     #[error("OS のごみ箱へ送れませんでした: {0}")]
     ごみ箱へ送れない(#[source] trash::Error),
-    /// ファイルシステムの読み書きの失敗。
     #[error(transparent)]
     読み書き(#[from] std::io::Error),
 }

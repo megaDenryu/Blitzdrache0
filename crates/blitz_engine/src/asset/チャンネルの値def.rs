@@ -14,19 +14,14 @@ use super::共通の区間の式kind::共通の区間の式Kind;
 pub trait チャンネルの値: Copy + PartialEq + fmt::Debug {
     /// キーの入りと出の毎秒の接線の型。
     type 接線: Copy + PartialEq + fmt::Debug;
-    /// 2つのキーの間の値を求める式の種類の型。
     type 区間の式Kind: Copy + PartialEq + Eq + fmt::Debug;
 
-    /// この値が、ジョイントのローカル姿勢のどの成分か。
     const 成分: TRSの成分Kind;
 
-    /// 値の型によらない3つの選択肢から、この値の型の区間の式の種類を作る。
     fn from共通の区間の式kind(共通の種類: 共通の区間の式Kind) -> Self::区間の式Kind;
 
-    /// この値の型の区間の式の種類を、値の型によらない3つの選択肢へ直す。
     fn to共通の区間の式kind(式: Self::区間の式Kind) -> 共通の区間の式Kind;
 
-    /// 成分が全部有限か。
     fn 有限か(&self) -> bool;
 
     /// 変化しない接線。STEP と LINEAR のキーの接線に使う。

@@ -16,7 +16,6 @@ impl M不変Data for 操作の後のフレームError {}
 impl MValueObject for 操作の後のフレームError {}
 
 impl 操作の後のフレームError {
-    /// 報告の行に入れる、項目の名前と説明。
     pub(crate) fn 表記(&self) -> String {
         let (項目, 説明) = match self {
             Self::ホイールで縦の長さが寄らなかった(説明) => ("平行投影のシーンビューの矩形の上でホイールを1目盛り回したのに、映す範囲の縦の長さが1目盛りぶんの比(1.1倍か1.1分の1)にならなかった", 説明),

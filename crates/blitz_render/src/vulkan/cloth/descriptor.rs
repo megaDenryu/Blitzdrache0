@@ -53,12 +53,10 @@ pub(super) struct 布ディスクリプタ {
 }
 
 impl 布ディスクリプタ {
-    /// パイプラインレイアウトの宣言へ渡す境界。
     pub(super) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.レイアウト.レイアウトのハンドル()
     }
 
-    /// パイプラインへの束縛へ渡す境界。
     pub(super) fn セットのハンドル(&self, フレーム添字: フレームスロット添字) -> vk::DescriptorSet {
         self.セット一覧[フレーム添字.配列添字()].セットのハンドル()
     }

@@ -83,7 +83,6 @@ impl 対称な連立方程式の固有分解 {
             .sqrt()
     }
 
-    /// この連立方程式の最大の固有値。固有値の相対分布を数える計器が読む。
     pub(in crate::contact) fn 固有値の最大(&self) -> f32 {
         (0..self.個数).map(|k| self.固有値[k]).fold(0.0, f32::max)
     }

@@ -38,12 +38,10 @@ impl 粗マスの塗りの一覧 {
         Ok(Self { 一辺, 塗りlist })
     }
 
-    /// 粗マスの一辺。
     pub fn 一辺(&self) -> 粗マスの一辺 {
         self.一辺
     }
 
-    /// 粗マスの塗りlist。
     pub fn 塗りlist(&self) -> &[粗マスの塗り] {
         &self.塗りlist
     }

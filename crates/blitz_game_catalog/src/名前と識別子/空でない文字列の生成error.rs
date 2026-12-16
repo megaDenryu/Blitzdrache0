@@ -4,7 +4,6 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 空でない文字列の生成Errorとは、名前か不変の識別子にする文字列が空であることである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 空でない文字列の生成Error;
 

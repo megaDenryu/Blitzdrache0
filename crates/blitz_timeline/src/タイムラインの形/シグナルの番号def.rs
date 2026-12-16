@@ -10,12 +10,10 @@ impl M不変Data for シグナルの番号 {}
 impl MValueObject for シグナルの番号 {}
 
 impl シグナルの番号 {
-    /// 列の中の位置からシグナルの番号を作る。
     pub const fn from位置(位置: usize) -> Self {
         Self(位置)
     }
 
-    /// シグナルの番号を、列の中の位置で読む。
     pub const fn 位置(&self) -> usize {
         self.0
     }

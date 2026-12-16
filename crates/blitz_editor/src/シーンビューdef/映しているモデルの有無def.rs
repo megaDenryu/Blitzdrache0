@@ -3,7 +3,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 映しているモデルの有無とは、シーンビューがモデルを映しているか、いないかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 映しているモデルの有無 {
     ある,

@@ -15,7 +15,6 @@ use crate::error::フレーム入力不一致Error;
 use crate::extent::提示の寸法とシーンを描く矩形;
 use crate::映し方と描き方def::描き方Kind;
 
-/// 読み戻しの対象。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 読み戻し対象 {
     提示画像,         // スワップチェーンへ提示した画像。明るさの圧縮とsRGB符号化を通った後の8ビット4成分である
@@ -45,7 +44,6 @@ pub(crate) enum 読み戻す3Dのパスの画像 {
 }
 
 impl 読み戻し対象 {
-    /// この対象が、ウインドウの提示画像を読むか、先頭の視点の3Dのパスの画像を読むか。
     pub(crate) const fn to転送元kind(self) -> 読み戻しの転送元Kind {
         let 画像 = match self {
             Self::提示画像 => return 読み戻しの転送元Kind::ウインドウの提示画像,
@@ -92,7 +90,6 @@ impl 読み戻し対象 {
         }
     }
 
-    /// 寸法の画像をこの対象の画素の形式で写すのに要るバイト数。
     pub(crate) fn 寸法の画像を写すのに要るバイト数(self, 寸法: vk::Extent2D) -> u64 {
         u64::from(寸法.width) * u64::from(寸法.height) * self.画素あたりバイト数()
     }

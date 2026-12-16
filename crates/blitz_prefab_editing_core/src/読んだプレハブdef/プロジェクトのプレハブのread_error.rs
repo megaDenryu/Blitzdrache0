@@ -3,7 +3,6 @@ use blitz_editor_core::プロジェクトフォルダーの中のファイルの
 
 use super::読めなかった場所;
 
-/// プロジェクトのプレハブのreadErrorとは、プロジェクトからプレハブや骨格のファイルを探すか読むときに失敗した場所と理由の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, thiserror::Error)]
 #[error("{場所}を読めなかった。{理由}")]
 pub struct プロジェクトのプレハブのreadError {
@@ -21,7 +20,6 @@ impl プロジェクトのプレハブのreadError {
         }
     }
 
-    /// たどる途中で読めずに飛ばした項目の数から作る。
     pub(super) fn fromたどる途中で飛ばした項目の数(数: usize) -> Self {
         Self {
             場所: 読めなかった場所::たどる途中で飛ばした項目,
@@ -36,12 +34,10 @@ impl プロジェクトのプレハブのreadError {
         }
     }
 
-    /// 失敗した場所。
     pub fn 場所(&self) -> &読めなかった場所 {
         &self.場所
     }
 
-    /// 読めなかった理由。
     pub fn 理由(&self) -> &str {
         &self.理由
     }

@@ -2,12 +2,9 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// この描画の描き方とは、ある描画が、描くだけか、描いて提示画像を読み戻すかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum この描画の描き方 {
-    /// 描くだけにする。
     描くだけ,
-    /// 描いて、提示画像を読み戻す。
     描いて提示画像を読み戻す,
 }
 

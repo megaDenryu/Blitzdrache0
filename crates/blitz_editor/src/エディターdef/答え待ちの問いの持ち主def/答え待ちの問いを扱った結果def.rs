@@ -16,7 +16,6 @@ pub(in crate::エディターdef) struct 答え待ちの問いを扱った結果
 }
 
 impl 答え待ちの問いを扱った結果 {
-    /// 何も起きなかった結果。
     pub(in crate::エディターdef) fn 何も起きなかった() -> Self {
         Self {
             後始末list: 部品が求める後始末List::default(),
@@ -25,7 +24,6 @@ impl 答え待ちの問いを扱った結果 {
         }
     }
 
-    /// 知らせを後ろに足した結果。
     pub(in crate::エディターdef) fn with知らせを足した(mut self, 知らせlist: impl IntoIterator<Item = お知らせ欄への命令>) -> Self {
         self.知らせlist.extend(知らせlist);
         self
@@ -39,7 +37,6 @@ impl 答え待ちの問いを扱った結果 {
         }
     }
 
-    /// この結果の後ろに、後の結果を連ねた結果。
     pub(in crate::エディターdef) fn 連結する(self, 後: Self) -> Self {
         Self {
             後始末list: self.後始末list.into_iter().chain(後.後始末list).collect(),
@@ -48,7 +45,6 @@ impl 答え待ちの問いを扱った結果 {
         }
     }
 
-    /// 使い切って、後始末Listと知らせの列と求める再描画に分ける。
     pub(in crate::エディターdef) fn into後始末listと知らせlistと求める再描画(self) -> (部品が求める後始末List, Vec<お知らせ欄への命令>, 再描画の要求) {
         (self.後始末list, self.知らせlist, self.求める再描画)
     }

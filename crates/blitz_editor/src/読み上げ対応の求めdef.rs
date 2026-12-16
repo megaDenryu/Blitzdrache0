@@ -8,7 +8,6 @@ use winit::event_loop::EventLoopProxy;
 use crate::エディターのイベントループへ送る出来事def::エディターのイベントループへ送る出来事;
 use crate::読み上げ対応の指定def::読み上げ対応の指定;
 
-/// 読み上げ対応の求めとは、起動の引数が、読み上げ対応を使うことを求めているか求めていないかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 読み上げ対応の求め {
     /// 引数が求めていない。ウインドウは見える状態で作り、AccessKit をつながない。

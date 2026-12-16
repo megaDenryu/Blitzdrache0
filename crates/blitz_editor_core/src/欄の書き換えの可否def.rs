@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 欄の書き換えの可否とは、インスペクターの欄を利用者が書き換えられるか、読むだけかのどちらかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum 欄の書き換えの可否 {
     /// 利用者が書き換えられる。確定した値は `欄の変更` になる。

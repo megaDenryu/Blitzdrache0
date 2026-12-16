@@ -87,7 +87,6 @@ impl 部品の配色 {
         Self::既定の配色(画面の色::紙)
     }
 
-    /// 塗りだけを替えた配色。
     #[must_use]
     pub(super) fn with塗り(self, 塗り: 色) -> Self {
         Self { 塗り, ..self }

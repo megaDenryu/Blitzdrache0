@@ -34,7 +34,6 @@ impl 植物の区画の1辺の取り方 {
         Self { 割合, 上限: None, 下限 }
     }
 
-    /// 論理画素の上限を決めた取り方。
     #[must_use]
     pub(super) const fn with上限(self, 上限: f64) -> Self {
         Self { 上限: Some(上限), ..self }
@@ -60,7 +59,6 @@ impl M不変Data for 植物の区画の取り方 {}
 impl MValueObject for 植物の区画の取り方 {}
 
 impl 植物の区画の取り方 {
-    /// 幅の取り方と高さの取り方と寄せる側から作る。
     pub(super) const fn from幅と高さと寄せる側(幅: 植物の区画の1辺の取り方, 高さ: 植物の区画の1辺の取り方, 寄せる側: 寄せる側) -> Self {
         Self { 幅, 高さ, 寄せる側 }
     }

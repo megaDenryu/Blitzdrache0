@@ -10,7 +10,6 @@ use blitz_prefab_editing_core::{Transform付きゲームオブジェクト, コ�
 
 use super::欄の値の食い違いdef::欄の値の食い違い;
 
-/// コンポーネントの照らし合わせとは、ゲームのコンポーネントを目録と照らし合わせて見つけた、欄の値の食い違いと使われていない値の組のことである。
 pub(super) struct コンポーネントの照らし合わせ {
     pub(super) 欄の値の食い違いlist: Vec<欄の値の食い違い>,
     pub(super) 使われていない値list: Vec<外す値>,

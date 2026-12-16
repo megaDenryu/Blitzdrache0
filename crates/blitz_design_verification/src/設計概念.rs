@@ -27,11 +27,9 @@ mod 設計概念の識別用情報def;
 pub use 設計概念の識別子def::{設計概念の名前空間, 設計概念の識別子};
 pub use 設計概念の識別用情報def::設計概念の識別用情報;
 
-/// 設計関係グラフのノード1つ。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 設計概念ノード(設計概念の識別用情報);
 
-/// 設計概念が型・トレイト・処理・実行時のドメイン概念のどれであるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum 設計概念Kind {
     /// 構造体・列挙・newtype のように、値の形を定める定義。
@@ -58,7 +56,6 @@ pub enum Rustの項目Kind {
 }
 
 impl Rustの項目Kind {
-    /// ノードが持つ種類へ写す。
     pub const fn to設計概念kind(self) -> 設計概念Kind {
         match self {
             Self::型 => 設計概念Kind::型,
@@ -80,17 +77,14 @@ impl 設計概念ノード {
         Self(設計概念の識別用情報::from実行時のドメイン概念の名前の空間と名前(名前の空間, 名前))
     }
 
-    /// 型のノードを組む。
     pub fn from型のモジュールパスと名前(モジュールパス: &str, 名前: &str) -> Self {
         Self(設計概念の識別用情報::from型のモジュールパスと名前(モジュールパス, 名前))
     }
 
-    /// トレイトのノードを組む。
     pub fn fromトレイトのモジュールパスと名前(モジュールパス: &str, 名前: &str) -> Self {
         Self(設計概念の識別用情報::fromトレイトのモジュールパスと名前(モジュールパス, 名前))
     }
 
-    /// 処理のノードを組む。
     pub fn from処理のモジュールパスと名前(モジュールパス: &str, 名前: &str) -> Self {
         Self(設計概念の識別用情報::from処理のモジュールパスと名前(モジュールパス, 名前))
     }
@@ -111,12 +105,10 @@ impl 設計概念ノード {
         &self.0
     }
 
-    /// このノードの同一性。
     pub fn 識別子(&self) -> &設計概念の識別子 {
         self.0.識別子()
     }
 
-    /// このノードが型・トレイト・処理・実行時のドメイン概念のどれであるか。
     pub const fn 種類(&self) -> 設計概念Kind {
         self.0.種類()
     }

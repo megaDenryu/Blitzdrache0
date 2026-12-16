@@ -17,7 +17,6 @@ use crate::描画対象素材def::描画対象素材;
 use crate::描画束id::描画対象の添字;
 use blitz_math::{ローカル, ワールド, 変換};
 
-/// 束の中の1つの描画対象の頂点を毎フレーム書き換えるという宣言。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 頂点を書き換える描画対象の宣言 {
     描画対象の添字: 描画対象の添字,
@@ -54,7 +53,6 @@ impl 頂点を書き換える描画対象の宣言 {
     }
 }
 
-/// 描画シーン素材の中で頂点を書き換えると宣言した描画対象の一覧。
 #[derive(Default)]
 pub(super) struct 頂点を書き換える描画対象の宣言List {
     一覧: Vec<頂点を書き換える描画対象の宣言>,

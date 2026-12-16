@@ -5,7 +5,6 @@ use thiserror::Error;
 use super::点添字def::点添字;
 use crate::xpbd::{コンプライアンスの生成Error, 静止角の生成Error, 静止長の生成Error, 面の曲げ拘束の一回の射影の結果};
 
-/// 拘束グラフの生成と題材の生成で起こりうる失敗。
 #[derive(Debug, Clone, PartialEq, Error)]
 pub enum 拘束グラフの生成Error {
     #[error("拘束が指す点添字{添字:?}が点の数{点の数}の範囲外である")]

@@ -10,7 +10,6 @@ use super::super::文字列の確認::check文字列が空でないこと;
 use super::super::検証error::資源の確認Error;
 use super::chord::和音;
 
-/// コード進行とは、楽曲が独自に登録した、名前の付いた和音の一覧のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct コード進行 {

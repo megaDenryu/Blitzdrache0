@@ -7,7 +7,6 @@ use std::fs::{File, OpenOptions};
 
 use super::絶対ファイルパスdef::絶対ファイルパス;
 
-/// ファイルを開く形。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ファイルの開き方 {
     /// まだ無いときだけ空のファイルを作って開く。在れば種類が `AlreadyExists` の入出力の失敗を返し、既存の中身を触らない。ログフォルダーが同じ秒に始まった別の実行と名前を取り合わないよう、名前を選ぶことと作ることを1つの操作にする。
@@ -23,7 +22,6 @@ pub enum ファイルの開き方 {
 }
 
 impl ファイルの開き方 {
-    /// このファイルをこの形で開き、開いたファイルを返す。
     pub fn try_開く(self, ファイル: &絶対ファイルパス) -> std::io::Result<File> {
         let mut 開く設定 = OpenOptions::new();
         match self {

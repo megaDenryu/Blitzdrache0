@@ -14,7 +14,6 @@ use crate::層の移動先def::層の移動先;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;
 
-/// 層の並べ替えの操作とは、動かす層(描いたときのファイルの中の形の識別子と層の識別子)と、移動先の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 層の並べ替えの操作 {
     動かす層: 動かす層,
@@ -25,12 +24,10 @@ impl M不変Data for 層の並べ替えの操作 {}
 impl MValueObject for 層の並べ替えの操作 {}
 
 impl 層の並べ替えの操作 {
-    /// 動かす層と、移動先から作る。
     pub(crate) fn from動かす層と移動先(動かす層: 動かす層, 移動先: 層の移動先) -> Self {
         Self { 動かす層, 移動先 }
     }
 
-    /// 動かす層。
     pub(crate) fn 動かす層(&self) -> 動かす層 {
         self.動かす層
     }

@@ -9,7 +9,6 @@ use blitz_math::{クォータニオンの生成Error, 単位の量の生成Error
 use blitz_model_editing_core::利用者が付ける名前の生成Error;
 use blitz_prefab_editing_core::ローカル変換の生成Error;
 
-/// ゲームオブジェクトの欄の確定Errorとは、利用者が欄で確定した値を、コアの値にできない理由のことである。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub(crate) enum ゲームオブジェクトの欄の確定Error {
     /// 欄の記述と確定した値の変換は同じ欄から作るため、起きるのは配線の誤りである。

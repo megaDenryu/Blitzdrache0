@@ -20,7 +20,6 @@ impl M不変Data for 世界の木の表示が番号を振る範囲Kind {}
 impl MValueObject for 世界の木の表示が番号を振る範囲Kind {}
 
 impl 世界の木の表示が番号を振る範囲Kind {
-    /// 通し番号を、この範囲の描画束の番号にする。
     pub(super) fn calc描画束の番号(self, 通し番号: u32) -> 描画束ID {
         match self {
             Self::世界の木 => 描画束の番号の割り当て::calc世界の木の描画束の番号(通し番号),

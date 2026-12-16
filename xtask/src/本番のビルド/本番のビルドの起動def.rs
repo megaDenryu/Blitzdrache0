@@ -13,7 +13,6 @@ use crate::インストーラーの組み立て::リリースのビルドの指�
 use crate::リポジトリのパス::リポジトリのルート;
 use crate::試遊のビルド::{Cargoの出力, 外部の道具の呼び出しError};
 
-/// 知らせの形式の指定。
 const 知らせの形式の引数: [&str; 2] = ["--message-format", "json-render-diagnostics"];
 
 pub(super) struct 本番のビルドの起動<'参照> {

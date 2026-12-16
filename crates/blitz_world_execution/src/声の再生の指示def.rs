@@ -21,17 +21,14 @@ impl M不変Data for 声の再生の指示 {}
 impl MValueObject for 声の再生の指示 {}
 
 impl 声の再生の指示 {
-    /// 鳴らす声の素材と、その声を出した回から作る。
     pub fn new(素材: 声の素材の識別子, 出した回: 声を出した回) -> Self {
         Self { 素材, 出した回 }
     }
 
-    /// 鳴らす声の素材の識別子。
     pub fn 素材(&self) -> 声の素材の識別子 {
         self.素材
     }
 
-    /// 声を出した回。
     pub fn 出した回(&self) -> 声を出した回 {
         self.出した回
     }

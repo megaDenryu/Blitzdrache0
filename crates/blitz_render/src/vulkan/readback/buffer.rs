@@ -16,7 +16,6 @@ pub(crate) struct 読み戻しバッファ {
 }
 
 impl 読み戻しバッファ {
-    /// 転送元の画像の寸法と読み戻し対象のぶんの容量を確保し、その寸法を記録する。
     pub(crate) fn try_new(確保係: &GPU資源の確保係<'_>, 寸法: vk::Extent2D, 対象: 読み戻し対象) -> Result<Self, レンダラーError> {
         let バッファ = 確保係.try_読み戻し先のホスト可視バッファを確保する(対象.寸法の画像を写すのに要るバイト数(寸法), vk::BufferUsageFlags::TRANSFER_DST)?;
         Ok(Self { バッファ, 寸法 })
@@ -31,12 +30,10 @@ impl 読み戻しバッファ {
         true
     }
 
-    /// 次のコピーの書き込み先。バッファのハンドルと記録した寸法を対で渡す。
     pub(crate) fn 書き込み先(&self) -> 読み戻しの書き込み先 {
         読み戻しの書き込み先::new(self.バッファ.バッファのハンドル(), self.寸法)
     }
 
-    /// 次のコピーが写す転送元の画像の寸法。
     pub(crate) fn 転送元の寸法(&self) -> vk::Extent2D {
         self.寸法
     }

@@ -8,7 +8,6 @@ use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレ�
 
 use crate::{取り込むモデル, 組み立て中のプレハブ, 見た目のプレハブの書き出しError, 部品のプレハブの識別子};
 
-/// 部品のプレハブとは、部品ID と、その部品のモデルから組んだプレハブの組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 部品のプレハブ {
     部品: 部品ID,
@@ -16,7 +15,6 @@ pub(crate) struct 部品のプレハブ {
 }
 
 impl 部品のプレハブ {
-    /// 組んだ建物が置いた部品1種類の、モデルのファイルから組む。
     pub(crate) fn try_from組んだ建物の部品(部品: &組んだ建物の部品) -> Result<Self, 見た目のプレハブの書き出しError> {
         let 名前 = 部品.部品().文字列();
         let モデル = 取り込むモデル::try_readファイル(部品.ファイル())?;
@@ -28,12 +26,10 @@ impl 部品のプレハブ {
         })
     }
 
-    /// 部品ID。
     pub(crate) fn 部品(&self) -> &部品ID {
         &self.部品
     }
 
-    /// 部品のモデルから組んだプレハブ。
     pub(crate) fn プレハブ(&self) -> &プレハブ {
         &self.プレハブ
     }

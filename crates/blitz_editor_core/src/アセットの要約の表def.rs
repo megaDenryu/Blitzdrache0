@@ -26,7 +26,6 @@ impl アセットの要約の表 {
         Self { 要約map }
     }
 
-    /// 指定したアセットの要約を借りる。
     pub fn find要約(&self, 識別子: アセットの識別子) -> Option<&アセットの要約> {
         self.要約map.get(&識別子)
     }

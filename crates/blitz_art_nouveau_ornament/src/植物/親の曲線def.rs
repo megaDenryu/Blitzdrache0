@@ -14,7 +14,6 @@ pub(super) struct 親の曲線 {
 impl M不変Data for 親の曲線 {}
 
 impl 親の曲線 {
-    /// 元の曲線と揺れた曲線から作る。
     pub(super) const fn from元と揺れた(元: 三次曲線, 揺れた: 三次曲線) -> Self {
         Self { 元, 揺れた }
     }

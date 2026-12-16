@@ -20,7 +20,6 @@ pub struct 間接照明生成パス数 {
 }
 
 impl 間接照明生成パス数 {
-    /// 1本も積まないフレームの内訳。
     pub fn 焼かない() -> Self {
         Self::default()
     }

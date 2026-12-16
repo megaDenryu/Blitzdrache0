@@ -13,9 +13,7 @@ use crate::ゲームの既定パスdef::ゲームの既定パス;
 use crate::ホットリロード::監視するシェーダーの入口ファイル;
 use crate::実行時アセットディレクトリdef::実行時アセットディレクトリ;
 
-/// シェーダーの入口ファイルを渡す選択肢の文字列。
 pub(super) const シェーダー入口の引数名: &str = "--shader-source";
-/// 実行時アセットディレクトリを渡す選択肢の文字列。
 pub(super) const アセットルートの引数名: &str = "--asset-root";
 
 pub(super) fn try_シェーダー入口の指定の引数を処理する(引数: &mut Iter<String>) -> Result<監視するシェーダーの入口ファイル, パスの指定の解析Error> {

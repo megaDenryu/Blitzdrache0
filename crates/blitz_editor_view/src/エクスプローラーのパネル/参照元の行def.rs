@@ -26,7 +26,6 @@ impl 参照元の行 {
         &self.表記
     }
 
-    /// 開けるか。
     pub(super) fn 開けるか(&self) -> bool {
         self.開けるか
     }

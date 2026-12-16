@@ -24,7 +24,6 @@ impl 道路の細分割数 {
         Ok(Self(数))
     }
 
-    /// 細分割数。
     pub fn 数(&self) -> u16 {
         self.0
     }
@@ -56,10 +55,8 @@ impl 道路の細分割数 {
     }
 }
 
-/// 道路の細分割数の失敗とは、渡した数が細分割数として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 道路の細分割数の生成Error {
-    /// 細分割数が0である。
     #[error("道路の細分割数が0である")]
     零である,
 }

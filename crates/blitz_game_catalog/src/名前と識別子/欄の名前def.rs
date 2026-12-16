@@ -7,7 +7,6 @@ use serde::{Deserialize, Serialize};
 use super::空でない文字列def::空でない文字列;
 use crate::空でない文字列の生成Error;
 
-/// 欄の名前とは、ゲームの物の型かゲームのコンポーネントの欄1つを指す、1文字以上の名前のことである。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct 欄の名前(空でない文字列);
@@ -21,7 +20,6 @@ impl 欄の名前 {
         空でない文字列::try_from文字列(文字列).map(Self)
     }
 
-    /// 中身の文字列。
     pub fn as文字列(&self) -> &str {
         self.0.as文字列()
     }

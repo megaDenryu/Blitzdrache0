@@ -8,7 +8,6 @@ use super::コア資源::コア資源;
 use crate::error::レンダラーError;
 use crate::vulkan::パス別gpu計測::{パス別GPU計測, 合成区間の宣言};
 
-/// パス別GPU計測を作るかの指定。
 #[derive(Clone)]
 pub(super) enum パス別GPU計測の指定 {
     作らない,                  // UIだけを描くレンダラー。パスごとのGPU時間を測るシーンのパスを積まない

@@ -17,7 +17,6 @@ impl 描画束の出どころID {
         Self(番号)
     }
 
-    /// 次に開く出どころの番号。
     pub(crate) const fn 次の出どころ(self) -> Self {
         Self(self.0 + 1)
     }

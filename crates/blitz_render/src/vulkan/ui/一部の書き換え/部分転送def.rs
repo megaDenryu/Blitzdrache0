@@ -13,7 +13,6 @@ use crate::uiテクスチャ識別子::UIテクスチャID;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::vulkan::ui::registry::登録したUIテクスチャ;
 
-/// 写す部分1つぶんの、書き込み元の位置と書き込む先の画像と領域。
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct UIテクスチャの部分転送 {
     元のバッファ: vk::Buffer,

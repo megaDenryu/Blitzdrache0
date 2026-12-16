@@ -5,7 +5,6 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 目録のファイルのJSONのparseErrorとは、目録のファイルの中身を JSON の目録のファイルの形として読めなかった、行と列と理由の文字列の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 目録のファイルのJSONのparseError {
     行: usize,    // 1から数える。serde_json が位置情報を持たないときは0
@@ -27,7 +26,6 @@ impl 目録のファイルのJSONのparseError {
         self.列
     }
 
-    /// 読めなかった理由を表す文字列。
     pub fn 説明(&self) -> &str {
         &self.説明
     }

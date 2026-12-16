@@ -14,7 +14,6 @@ use crate::reports::局所可視性::合成深度の形;
 use crate::smoke::スモークアクション;
 use blitz_running_world::描画機会の番号;
 
-/// この描画が進む検収の経路。
 pub(in crate::app) enum 検収の経路<'設定> {
     局所可視性 {
         形: 合成深度の形,

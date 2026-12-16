@@ -4,7 +4,6 @@ use super::プロジェクトの名前の生成Error;
 use blitz_editor_core::{プロジェクトの識別子の生成Error, 保存の形のバージョンの確認Error};
 use blitz_form_version_json::JSONのparseError;
 
-/// 目印のreadErrorとは、プロジェクトの目印を読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 目印のreadError {
     #[error("プロジェクト.blitzproject が無い")]
@@ -31,7 +30,6 @@ fn 登録し直す案内(確認: &保存の形のバージョンの確認Error) 
     }
 }
 
-/// 目印のwriteErrorとは、目印を新しく保存できなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 目印のwriteError {
     #[error(transparent)]

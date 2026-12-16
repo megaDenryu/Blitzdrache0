@@ -29,7 +29,6 @@ impl 線分の媒介変数 {
         Ok(Self(値.clamp(0.0, 1.0)))
     }
 
-    /// 媒介変数そのもの。
     pub fn 値(&self) -> f64 {
         self.0
     }

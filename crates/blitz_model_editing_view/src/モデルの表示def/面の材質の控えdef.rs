@@ -45,7 +45,6 @@ impl 面の材質の控え {
         self.面の数 == メッシュ.面list().len() && self.面の材質list.as_ref().map(Arc::as_ptr) == メッシュ.属性map().共有している面の材質list().map(Arc::as_ptr)
     }
 
-    /// 材質スロットの割り振り。
     pub(super) fn 割り振り(&self) -> &材質スロットの割り振り {
         &self.割り振り
     }

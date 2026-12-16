@@ -10,7 +10,6 @@ use thiserror::Error;
 use crate::shape::形の局所座標の生成Error;
 use crate::solver::無次元の媒介変数の生成Error;
 
-/// 一般の三角形への詳細判定で破れる条件。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 三角形の問い合わせError {
     /// 三角形の面積が零であり、面が乗る平面とその向きが定まらなかった。

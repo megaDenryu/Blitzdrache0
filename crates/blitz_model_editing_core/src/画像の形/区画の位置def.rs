@@ -15,24 +15,20 @@ impl M不変Data for 区画の位置 {}
 impl MValueObject for 区画の位置 {}
 
 impl 区画の位置 {
-    /// 列を置き換えた位置。
     #[must_use]
     pub fn with列(self, 列: u16) -> Self {
         Self { 列, ..self }
     }
 
-    /// 行を置き換えた位置。
     #[must_use]
     pub fn with行(self, 行: u16) -> Self {
         Self { 行, ..self }
     }
 
-    /// 格子の中の列。
     pub fn 列(&self) -> u16 {
         self.列
     }
 
-    /// 格子の中の行。
     pub fn 行(&self) -> u16 {
         self.行
     }

@@ -70,7 +70,6 @@ pub(crate) fn to値の表記(値: &コンポーネントの欄の値) -> String 
     }
 }
 
-/// 値の種類の呼び名。
 pub(crate) fn to種類の表記(種類: コンポーネントの欄の値Kind) -> &'static str {
     match 種類 {
         コンポーネントの欄の値Kind::長さ => "長さ",

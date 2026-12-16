@@ -6,7 +6,6 @@
 use super::super::ウインドウの描画先の表def::UIだけを描くウインドウ;
 use crate::vulkan::frame::提示する画像;
 
-/// UIだけの描画の作業領域とは、UIだけの描画が借りて書き戻す、UIだけを描くウインドウの並びと提示する画像の並びの組のことである。
 #[derive(Default)]
 pub(in crate::renderer) struct UIだけの描画の作業領域 {
     uiだけを描くウインドウlist: Vec<UIだけを描くウインドウ>, // 提示画像を取得してUIを組み立てたメインでないウインドウ
@@ -14,12 +13,10 @@ pub(in crate::renderer) struct UIだけの描画の作業領域 {
 }
 
 impl UIだけの描画の作業領域 {
-    /// メインでないウインドウを積む空の列を渡す。
     pub(in crate::renderer) fn take_uiだけを描くウインドウlist(&mut self) -> Vec<UIだけを描くウインドウ> {
         std::mem::take(&mut self.uiだけを描くウインドウlist)
     }
 
-    /// 提示する画像を積む空の列を渡す。
     pub(in crate::renderer) fn take提示する画像list(&mut self) -> Vec<提示する画像> {
         std::mem::take(&mut self.提示する画像list)
     }

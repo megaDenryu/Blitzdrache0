@@ -12,7 +12,6 @@
 //! 注意: この指定は焼き方の指定へ載り、生成台帳の見出しの一部になる。したがって指定を変えた実行は、
 //! 材料が同じでもチャンク以外の生成物を焼き直す。
 
-/// 遠景地形を焼くかどうか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 遠景地形の焼き方 {
     焼く,
@@ -23,7 +22,6 @@ pub enum 遠景地形の焼き方 {
 const 選択肢の文字列: &str = "--bake-distant-terrain";
 
 impl 遠景地形の焼き方 {
-    /// 引数一覧からこの指定を取り除き、指定と残りの引数を返す。
     pub fn 引数一覧から取り出す(引数一覧: &[String]) -> (Self, Vec<String>) {
         let 残り: Vec<String> = 引数一覧.iter().filter(|引数| 引数.as_str() != 選択肢の文字列).cloned().collect();
         if 残り.len() == 引数一覧.len() { (Self::焼かない, 残り) } else { (Self::焼く, 残り) }

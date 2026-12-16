@@ -16,7 +16,6 @@ impl 取り込んだ頂点の番号 {
         Self(番号)
     }
 
-    /// 番号。
     pub const fn 番号(&self) -> u32 {
         self.0
     }

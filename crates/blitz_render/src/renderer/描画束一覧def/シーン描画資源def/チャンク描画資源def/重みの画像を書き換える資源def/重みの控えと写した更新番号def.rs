@@ -8,7 +8,6 @@
 use crate::error::重みの画像の書き換えError;
 use crate::vulkan::材質資源表::資源表世代ID;
 
-/// 受け取った重みを画像へ写した状態。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum 画像へ写した状態 {
     読込時のまま,                             // 1度も写していない。どの世代の画像も読込時の重み(版0)を持つ

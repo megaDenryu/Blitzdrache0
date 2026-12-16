@@ -22,19 +22,16 @@ impl M不変Data for 読み直しの判定 {}
 impl MValueObject for 読み直しの判定 {}
 
 impl 読み直しを見合わせる事情 {
-    /// 再生中かを置き換えた事情。
     #[must_use]
     pub(in crate::エディターdef) fn with再生中か(self, 再生中か: bool) -> Self {
         Self { 再生中か, ..self }
     }
 
-    /// ドラッグの途中かを置き換えた事情。
     #[must_use]
     pub(in crate::エディターdef) fn withドラッグの途中か(self, ドラッグの途中か: bool) -> Self {
         Self { ドラッグの途中か, ..self }
     }
 
-    /// 文字や数を打っている最中かを置き換えた事情。
     #[must_use]
     pub(in crate::エディターdef) fn with文字や数を打っているか(self, 文字や数を打っているか: bool) -> Self {
         Self { 文字や数を打っているか, ..self }
@@ -46,7 +43,6 @@ impl 読み直しを見合わせる事情 {
     }
 }
 
-/// 読み直しの判定の材料とは、開いているファイル1つの、調べた結果の様子と、安定しているかと、保存済みかと、その観測の番号で試し済みかと、見合わせる事情の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct 読み直しの判定の材料 {
     様子: 保存先の今の様子,
@@ -56,7 +52,6 @@ pub(super) struct 読み直しの判定の材料 {
     事情: 読み直しを見合わせる事情,
 }
 
-/// 読み直しの判定とは、読み直すか、次の時機へ回すか、読み直さないかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 読み直しの判定 {
     読み直す,
@@ -76,31 +71,26 @@ impl 読み直しの判定の材料 {
         }
     }
 
-    /// 安定しているかを置き換えた材料。
     #[must_use]
     pub(super) fn with安定しているか(self, 安定しているか: bool) -> Self {
         Self { 安定しているか, ..self }
     }
 
-    /// 保存済みかを置き換えた材料。
     #[must_use]
     pub(super) fn with保存済みか(self, 保存済みか: bool) -> Self {
         Self { 保存済みか, ..self }
     }
 
-    /// その観測の番号で、読み直しを試し済みかを置き換えた材料。
     #[must_use]
     pub(super) fn with試し済みか(self, 試し済みか: bool) -> Self {
         Self { 試し済みか, ..self }
     }
 
-    /// 見合わせる事情を置き換えた材料。
     #[must_use]
     pub(super) fn with事情(self, 事情: 読み直しを見合わせる事情) -> Self {
         Self { 事情, ..self }
     }
 
-    /// 読み直すか、次の時機へ回すか、読み直さないかを決める。
     pub(super) fn 判定する(self) -> 読み直しの判定 {
         let 外で書き換えられていたか = self.様子 == 保存先の今の様子::外で書き換えられていた(外の書き換えKind::中身が変わっていた);
         if !外で書き換えられていたか || !self.安定しているか || !self.保存済みか || self.試し済みか {

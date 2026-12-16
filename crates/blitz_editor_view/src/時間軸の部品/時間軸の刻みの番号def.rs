@@ -10,12 +10,10 @@ impl M不変Data for 時間軸の刻みの番号 {}
 impl MValueObject for 時間軸の刻みの番号 {}
 
 impl 時間軸の刻みの番号 {
-    /// 整数から作る。
     pub const fn from整数(整数: i64) -> Self {
         Self(整数)
     }
 
-    /// 番号の整数。
     pub const fn 整数(self) -> i64 {
         self.0
     }

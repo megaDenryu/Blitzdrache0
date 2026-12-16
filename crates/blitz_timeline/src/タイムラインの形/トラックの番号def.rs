@@ -10,12 +10,10 @@ impl M不変Data for トラックの番号 {}
 impl MValueObject for トラックの番号 {}
 
 impl トラックの番号 {
-    /// 列の中の位置からトラックの番号を作る。
     pub const fn from位置(位置: usize) -> Self {
         Self(位置)
     }
 
-    /// トラックの番号を、列の中の位置で読む。
     pub const fn 位置(&self) -> usize {
         self.0
     }

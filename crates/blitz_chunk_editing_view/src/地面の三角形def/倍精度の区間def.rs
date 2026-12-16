@@ -28,7 +28,6 @@ impl 倍精度の区間 {
         self.上限
     }
 
-    /// 値を含むまで広げた区間。
     pub(super) fn 値を含むまで広げた区間(self, 値: f64) -> Self {
         Self::from二つの値(self.下限.min(値), self.上限.max(値))
     }
@@ -43,7 +42,6 @@ impl 倍精度の区間 {
         Self::from二つの値(self.下限 / 除数, self.上限 / 除数)
     }
 
-    /// 相手の区間と1点以上を共有するか。
     pub(super) fn 重なるか(self, 相手: Self) -> bool {
         self.下限 <= 相手.上限 && 相手.下限 <= self.上限
     }

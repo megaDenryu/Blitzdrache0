@@ -19,12 +19,10 @@ impl 注視点までの距離の倍率 {
         Self { 倍率 }
     }
 
-    /// 長さにこの倍率を掛けて得られる長さ。
     pub fn calc倍率を掛けた長さ(self, 長さ: メートル) -> メートル {
         長さ * self.倍率
     }
 
-    /// この倍率で伸び縮みした長さを元に戻す倍率。
     #[must_use]
     pub fn 逆数(self) -> Self {
         Self { 倍率: self.倍率.recip() }

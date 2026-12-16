@@ -30,7 +30,6 @@ impl コマンド項目 {
         Self { 日本語名, 説明文, 引数定義一覧 }
     }
 
-    /// 日本語のコマンド名を返す。
     pub(crate) fn 日本語名(&self) -> &'static str {
         self.日本語名
     }

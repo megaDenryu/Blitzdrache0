@@ -10,7 +10,6 @@ impl M不変Data for 札の文 {}
 impl MValueObject for 札の文 {}
 
 impl 札の文 {
-    /// 文。
     pub fn 文(&self) -> &str {
         &self.0
     }

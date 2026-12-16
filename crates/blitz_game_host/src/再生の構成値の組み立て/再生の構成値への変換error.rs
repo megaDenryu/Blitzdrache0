@@ -5,10 +5,8 @@ use blitz_appearance::フレームの組み立ての整合の確認Error;
 use blitz_render::{ライティング入力Error, レンダラーError};
 use thiserror::Error;
 
-/// シーンの既定へホストの上書きを当てて再生の構成値を組めなかった失敗。
 #[derive(Debug, Error)]
 pub enum 再生の構成値への変換Error {
-    /// 上書きを当てた見え方の方式が、互いに組み合わせられない選択を持つ。
     #[error(transparent)]
     見え方の方式が組み合わせられない(#[from] フレームの組み立ての整合の確認Error),
     /// 上書きしたキャスター余白か最大影距離が検証を満たさず、基準ライティングを組めない。

@@ -10,7 +10,6 @@ use crate::層の番号def::層の番号;
 use crate::層を足す位置kind::層を足す位置Kind;
 use crate::映しているファイルdef::映しているファイル;
 
-/// 層を足す位置とは、層を足すとき、新しい層を入れる位置を、種類と、操作の層の列の添字で表した値のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 層を足す位置 {
     種類: 層を足す位置Kind,
@@ -48,12 +47,10 @@ impl 層を足す位置 {
         }
     }
 
-    /// 層を足す位置Kind。「層を足す」のメニューの1行目の文を、種類ごとに作るために読む。
     pub(crate) fn 種類(&self) -> 層を足す位置Kind {
         self.種類
     }
 
-    /// 層を足す位置の、操作の層の列の添字。層を足すコマンドの添字である。
     pub(crate) fn 添字(&self) -> 操作の層の添字 {
         self.添字
     }

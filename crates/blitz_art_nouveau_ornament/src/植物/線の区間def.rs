@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::幾何::点;
 
-/// 線の区間とは、茎の線を折れ線にしたときの、隣り合う2点の間の1本の線分と、その線分を引く太さのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 線の区間 {
     始点: 点,
@@ -21,12 +20,10 @@ impl 線の区間 {
         Self { 始点, 終点, 太さ }
     }
 
-    /// 線分の始点。
     pub const fn 始点(&self) -> 点 {
         self.始点
     }
 
-    /// 線分の終点。
     pub const fn 終点(&self) -> 点 {
         self.終点
     }

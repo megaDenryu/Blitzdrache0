@@ -8,7 +8,6 @@ use blitz_math::ワールド;
 use super::super::見た目の値::{十升目ごとの線の色, 升目の線の色, 軸の線の不透明度};
 use crate::{倍精度の位置, 軸の色};
 
-/// 格子の線とは、床の格子の1本の線分の、ワールドの始点と終点と、線の種類の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 格子の線 {
     始点: 倍精度の位置<ワールド>,
@@ -31,17 +30,14 @@ impl M不変Data for 格子の線Kind {}
 impl MValueObject for 格子の線Kind {}
 
 impl 格子の線 {
-    /// 始点と終点と種類から作る。
     pub(crate) fn new(始点: 倍精度の位置<ワールド>, 終点: 倍精度の位置<ワールド>, 種類: 格子の線Kind) -> Self {
         Self { 始点, 終点, 種類 }
     }
 
-    /// 線分の始点。
     pub fn 始点(&self) -> 倍精度の位置<ワールド> {
         self.始点
     }
 
-    /// 線分の終点。
     pub fn 終点(&self) -> 倍精度の位置<ワールド> {
         self.終点
     }

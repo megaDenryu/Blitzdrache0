@@ -15,17 +15,14 @@ impl M不変Data for 保存の失敗 {}
 impl MValueObject for 保存の失敗 {}
 
 impl 保存の失敗 {
-    /// お知らせの文と、その理由から作る。
     pub(crate) fn new(知らせ: お知らせの文, 理由: 画面の理由) -> Self {
         Self { 知らせ, 理由 }
     }
 
-    /// 保存できなかった理由。
     pub(crate) fn 理由(&self) -> &画面の理由 {
         &self.理由
     }
 
-    /// お知らせの文を渡し切る。
     pub(crate) fn into知らせ(self) -> お知らせの文 {
         self.知らせ
     }

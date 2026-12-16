@@ -47,14 +47,12 @@ impl ファイルのタブの材料<'_> {
     }
 }
 
-/// タブの相手とは、タブが指す開いているファイルの識別子(世界のファイルも同じ)と、ブラウザで編集しているファイルかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::エディターdef) struct タブの相手 {
     pub(in crate::エディターdef) 相手: 開いている編集ファイルの識別子,
     pub(in crate::エディターdef) ブラウザで編集しているか: bool, // 真なら編集中のタブにできず、「×」も無い
 }
 
-/// ファイルのタブListとは、ある描画で作った、タブの相手の列と表示の列のことである。
 #[derive(Debug, Default)]
 pub(in crate::エディターdef) struct ファイルのタブList {
     相手list: Vec<タブの相手>,
@@ -78,17 +76,14 @@ impl ファイルのタブList {
         }
     }
 
-    /// 画面へ渡す、ファイルのタブの表示の列。
     pub(in crate::エディターdef) fn to表示list(&self) -> Vec<ファイルのタブの表示> {
         self.表示list.clone()
     }
 
-    /// Listの位置のタブの相手。位置がListの外なら無い。
     pub(in crate::エディターdef) fn find位置の相手(&self, 位置: usize) -> Option<タブの相手> {
         self.相手list.get(位置).copied()
     }
 
-    /// タブの数。
     pub(in crate::エディターdef) fn タブの数(&self) -> usize {
         self.相手list.len()
     }

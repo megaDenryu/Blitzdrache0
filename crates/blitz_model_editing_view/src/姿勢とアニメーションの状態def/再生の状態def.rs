@@ -6,10 +6,8 @@ use blitz_design::{MValueObject, M不変Data};
 /// 再生の状態とは、姿勢とアニメーションの状態の再生位置を、時計が描画ごとに進めているか(再生している)、進めていないか(止まっている)の区別のことである。既定(`Default`)は、止まっている。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum 再生の状態 {
-    /// 再生位置を進めていない。
     #[default]
     止まっている,
-    /// 時計が描画ごとに再生位置を進めている。
     再生している,
 }
 

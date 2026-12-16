@@ -1,5 +1,4 @@
 // 依存をblitz_fileとlogだけに保つため、DisplayとErrorを手書きにする。
-/// ログの保存先または書き込みを用意できなかった理由。
 #[derive(Debug)]
 pub enum ログのwriteError {
     /// OSの状態保存先が分からない。
@@ -10,7 +9,6 @@ pub enum ログのwriteError {
     名前(blitz_file::名前の生成Error),
     /// 時計が1970年より前を指している。
     時計(std::time::SystemTimeError),
-    /// ファイルシステムが操作に失敗した。
     入出力(std::io::Error),
     /// 衝突を避けるための連番を使い切った。
     名前の連番を使い切った,

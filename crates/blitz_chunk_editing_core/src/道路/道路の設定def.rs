@@ -34,34 +34,28 @@ impl 道路の設定 {
         Self::new(全幅, バッファ, 細分割数)
     }
 
-    /// 全幅。
     pub fn 全幅(&self) -> 道路の全幅 {
         self.全幅
     }
 
-    /// 散布除外バッファ。
     pub fn 散布除外バッファ(&self) -> 散布除外バッファ {
         self.散布除外バッファ
     }
 
-    /// 細分割数。
     pub fn 細分割数(&self) -> 道路の細分割数 {
         self.細分割数
     }
 
-    /// 全幅だけを置き換えた設定。
     #[must_use]
     pub fn with全幅(self, 全幅: 道路の全幅) -> Self {
         Self { 全幅, ..self }
     }
 
-    /// 散布除外バッファだけを置き換えた設定。
     #[must_use]
     pub fn with散布除外バッファ(self, 散布除外バッファ: 散布除外バッファ) -> Self {
         Self { 散布除外バッファ, ..self }
     }
 
-    /// 細分割数だけを置き換えた設定。
     #[must_use]
     pub fn with細分割数(self, 細分割数: 道路の細分割数) -> Self {
         Self { 細分割数, ..self }

@@ -10,7 +10,6 @@ use super::orientation::倍精度の姿勢;
 use super::vector::倍精度の三次元ベクトル;
 use crate::剛体の状態と作用::{姿勢, 配置};
 
-/// 倍精度の剛体の配置。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(in crate::contact) struct 倍精度の剛体の配置 {
     重心の位置: 倍精度の三次元ベクトル,

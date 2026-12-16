@@ -18,7 +18,6 @@ impl M不変Data for 選択肢のメニューの内容 {}
 impl MValueObject for 選択肢のメニューの内容 {}
 
 impl 選択肢のメニューの内容 {
-    /// エディターが再生のメニューに出している表示から作る。
     pub(super) fn from再生の操作の表示(表示: &再生の操作の表示) -> Self {
         Self {
             名前list: 表示.選択肢の項目list().iter().map(|項目| 項目.名前().clone()).collect(),

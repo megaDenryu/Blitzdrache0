@@ -3,7 +3,6 @@
 
 use blitz_editor_view::画面のデザイン;
 
-/// デザインの保存の形とは、保存したファイルに書く、画面のデザインの表記のことである。
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(super) enum デザインの保存の形 {
     標準,
@@ -11,7 +10,6 @@ pub(super) enum デザインの保存の形 {
 }
 
 impl デザインの保存の形 {
-    /// 画面のデザインから、保存ファイルへ書き出す表記を作る。
     pub(super) const fn from画面のデザイン(デザイン: 画面のデザイン) -> Self {
         match デザイン {
             画面のデザイン::標準 => Self::標準,
@@ -19,7 +17,6 @@ impl デザインの保存の形 {
         }
     }
 
-    /// 保存ファイルから読み込んだ表記を、画面のデザインへ変換する。
     pub(super) const fn into画面のデザイン(self) -> 画面のデザイン {
         match self {
             Self::標準 => 画面のデザイン::標準,

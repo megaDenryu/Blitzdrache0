@@ -14,7 +14,6 @@ pub(super) struct 未確定頂点属性 {
     pub(super) テクスチャ座標: [f32; 2],
 }
 
-/// 未確定頂点属性一覧とインデックス一覧の組。
 pub(super) struct 未確定メッシュデータ {
     pub(super) 頂点一覧: Vec<未確定頂点属性>,
     pub(super) インデックス一覧: Vec<u32>,

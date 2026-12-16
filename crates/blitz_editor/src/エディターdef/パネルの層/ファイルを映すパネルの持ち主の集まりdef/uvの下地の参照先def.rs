@@ -7,7 +7,6 @@ use blitz_prefab_editing_core::プレハブ;
 
 use super::ファイルを映すパネルの持ち主の集まり;
 
-/// UVの下地の参照先とは、UV のパネルのファイルと下地の画像を特定する識別子の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(in crate::エディターdef) struct UVの下地の参照先 {
     ファイル: 開いている編集ファイルの識別子,

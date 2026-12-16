@@ -18,7 +18,6 @@ pub struct 百合の蕾 {
 impl M不変Data for 百合の蕾 {}
 
 impl 百合の蕾 {
-    /// 長さと幅から百合の蕾の絵を作る。
     pub const fn from寸法(寸法: 器官の寸法) -> Self {
         Self { 寸法 }
     }

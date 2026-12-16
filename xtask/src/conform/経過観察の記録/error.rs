@@ -3,7 +3,6 @@
 
 use std::fmt;
 
-/// 表の記録の1行を読めなかった理由。
 #[derive(Debug, PartialEq, Eq)]
 pub enum 記録の行のparseError {
     列の数が合わない { 期待: usize, 実際: usize },

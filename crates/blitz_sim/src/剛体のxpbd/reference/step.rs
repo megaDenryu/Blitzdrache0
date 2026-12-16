@@ -10,7 +10,6 @@ use crate::剛体のxpbd::細分数def::細分数;
 use crate::剛体の状態と作用::{一刻みの入力, 剛体の識別子, 運動Kind};
 
 impl 剛体の参照計算 {
-    /// 基本刻み1本を細分数ぶんの細分で進める。
     pub fn try_一刻み進める(&mut self, 細分数: 細分数) -> Result<(), 剛体の参照計算Error> {
         let mut 入力一覧 = vec![一刻みの入力::無し(); self.台帳.剛体list().len()];
         let 動的な識別子一覧: Vec<剛体の識別子> = self.台帳.剛体list().iter().filter(|剛体| matches!(剛体.運動種別(), 運動Kind::動的 { .. })).map(|剛体| 剛体.識別子()).collect();

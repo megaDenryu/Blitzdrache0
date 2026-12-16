@@ -19,7 +19,6 @@ use crate::vulkan::hdrターゲット::HDRターゲット;
 use crate::vulkan::残しておく3dの絵def::{残しておく3Dの絵, 残しておく3Dの絵の画像組};
 use crate::vulkan::簡単な描き方の資源::{仕上げのセット, 簡単な描き方の資源};
 
-/// 簡単な描き方の中間画像を作るのに要る材料。
 pub(in crate::renderer) struct 簡単な描き方の中間画像の材料<'a> {
     pub(in crate::renderer) 寸法: シーンの描画寸法,
     pub(in crate::renderer) 簡単な描き方: &'a 簡単な描き方の資源, // 仕上げのセットのレイアウトとサンプラーを持つ共有の資源

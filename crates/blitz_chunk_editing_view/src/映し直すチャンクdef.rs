@@ -16,12 +16,10 @@ impl M不変Data for 映し直すチャンク {}
 impl MValueObject for 映し直すチャンク {}
 
 impl 映し直すチャンク {
-    /// 映し直すチャンクが1つも無い集まり。
     pub fn 無し() -> Self {
         Self::default()
     }
 
-    /// 変更の範囲が触ったチャンク座標をすべて足した集まりを返す。
     #[must_use]
     pub fn 変更の範囲を足した値(self, 範囲: &チャンク編集の変更の範囲) -> Self {
         範囲.触ったチャンク座標().iter().fold(self, |集まり, 座標| 集まり.座標を足した値(*座標))
@@ -36,7 +34,6 @@ impl 映し直すチャンク {
         self
     }
 
-    /// チャンク座標のチャンクを映し直すか。
     pub fn 座標を含むか(&self, 座標: チャンク座標) -> bool {
         self.座標list.contains(&座標)
     }

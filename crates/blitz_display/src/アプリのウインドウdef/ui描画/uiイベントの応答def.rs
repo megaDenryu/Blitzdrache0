@@ -1,6 +1,5 @@
 use super::super::再描画の要求;
 
-/// UIへ渡した1つのイベントについて、UIが消費したかと、UIが求めた再描画。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct UIイベントの応答 {
     消費したか: bool,
@@ -36,7 +35,6 @@ impl UIイベントの応答 {
         self.消費したか
     }
 
-    /// UIがこのイベントを受けて求めた再描画を返す。
     pub fn 再描画の要求(&self) -> 再描画の要求 {
         self.再描画の要求
     }

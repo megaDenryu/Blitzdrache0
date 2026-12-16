@@ -50,7 +50,6 @@ impl 粒子ディスクリプタ {
         Ok(粒子の視点ごとのセット { pool, set一覧 })
     }
 
-    /// パイプラインレイアウトの宣言へ渡す境界。
     pub(crate) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.layout.レイアウトのハンドル()
     }

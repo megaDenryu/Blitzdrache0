@@ -7,7 +7,6 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::層の番号def::層の番号;
 use crate::最終結果まで表示の効きdef::最終結果まで表示の効き;
 
-/// 映している範囲の境とは、境のすぐ下に置く層(編集している層)の番号と、境の文を決める最終結果まで表示の効きの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 映している範囲の境 {
     編集している層: 層の番号,
@@ -23,12 +22,10 @@ impl 映している範囲の境 {
         Self { 編集している層, 効き }
     }
 
-    /// 境のすぐ下に置く層(編集している層)の番号。
     pub(crate) fn 編集している層(&self) -> 層の番号 {
         self.編集している層
     }
 
-    /// 境の1行の文。
     pub(crate) fn 文(&self) -> &'static str {
         match self.効き {
             最終結果まで表示の効き::効いて一番上を映している => "ここより上の層も重ねて映しています。編集しているのはこの層までの形です",

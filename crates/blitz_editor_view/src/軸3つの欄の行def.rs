@@ -18,7 +18,6 @@ impl<欄の識別子: M不変Data> M不変Data for 軸3つの欄の行<欄の識
 impl<欄の識別子: MValueObject> MValueObject for 軸3つの欄の行<欄の識別子> {}
 
 impl<欄の識別子> 軸3つの欄の行<欄の識別子> {
-    /// 見出しと、読み上げの見出しと、軸の表記3つと、軸の欄3つから作る。
     pub fn new(見出し: 欄の見出し, 読み上げの見出し: 欄の見出し, 軸の表記list: [&'static str; 3], 欄list: [インスペクターの欄<欄の識別子>; 3]) -> Self {
         Self {
             見出し,
@@ -57,7 +56,6 @@ impl<欄の識別子> 軸3つの欄の行<欄の識別子> {
         self.軸の説明list.as_ref()
     }
 
-    /// 3つの軸の欄。
     pub fn 欄list(&self) -> &[インスペクターの欄<欄の識別子>; 3] {
         &self.欄list
     }

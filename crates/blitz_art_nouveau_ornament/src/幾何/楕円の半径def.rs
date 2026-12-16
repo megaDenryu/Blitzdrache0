@@ -13,12 +13,10 @@ impl M不変Data for 楕円の半径 {}
 impl MValueObject for 楕円の半径 {}
 
 impl 楕円の半径 {
-    /// 横の半径と縦の半径から作る。
     pub const fn from横と縦(横: f64, 縦: f64) -> Self {
         Self { 横, 縦 }
     }
 
-    /// 横と縦の半径が等しい楕円の半径(円の半径)を作る。
     pub const fn from円の半径(半径: f64) -> Self {
         Self { 横: 半径, 縦: 半径 }
     }

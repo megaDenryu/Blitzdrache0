@@ -17,17 +17,14 @@ impl M不変Data for 会話の行 {}
 impl MValueObject for 会話の行 {}
 
 impl 会話の行 {
-    /// 話者と文から作る。
     pub fn new(話者: 空でない文字列, 文: 空でない文字列) -> Self {
         Self { 話者, 文 }
     }
 
-    /// 話者の名前。
     pub fn 話者(&self) -> &空でない文字列 {
         &self.話者
     }
 
-    /// 台詞の文。
     pub fn 文(&self) -> &空でない文字列 {
         &self.文
     }

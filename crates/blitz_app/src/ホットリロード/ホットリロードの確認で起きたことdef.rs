@@ -4,7 +4,6 @@
 
 use blitz_design::MResult;
 
-/// 1回のホットリロードの確認で起きたこと。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum ホットリロードの確認Result {
     何も適用しなかった,

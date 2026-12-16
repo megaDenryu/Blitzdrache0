@@ -13,7 +13,6 @@
 
 use crate::shape::{三角形の頂点の番号, 直方体自身の座標軸};
 
-/// 直方体と三角形を分けうる軸のどれか1本。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 直方体と三角形の分離軸 {
     直方体の面の軸(直方体自身の座標軸),

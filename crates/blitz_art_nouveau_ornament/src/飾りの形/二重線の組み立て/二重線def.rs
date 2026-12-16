@@ -16,22 +16,18 @@ impl M不変Data for 二重線 {}
 impl MValueObject for 二重線 {}
 
 impl 二重線 {
-    /// 外の線と内の線から作る。
     pub fn from外の線と内の線(外の線: 折れ線, 内の線: 折れ線) -> Self {
         Self { 外の線, 内の線 }
     }
 
-    /// 外の線。
     pub fn 外の線(&self) -> &折れ線 {
         &self.外の線
     }
 
-    /// 内の線。
     pub fn 内の線(&self) -> &折れ線 {
         &self.内の線
     }
 
-    /// 2本ともずれだけ動かした二重線。
     #[must_use]
     pub fn with平行移動(&self, ずれ: ずれ) -> Self {
         Self {

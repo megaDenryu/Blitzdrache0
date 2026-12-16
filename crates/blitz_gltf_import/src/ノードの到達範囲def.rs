@@ -14,7 +14,6 @@ impl M不変Data for ノードの到達範囲 {}
 impl MValueObject for ノードの到達範囲 {}
 
 impl ノードの到達範囲 {
-    /// ファイルの全部のシーンの根からたどれるノードを集める。
     pub(crate) fn from全部のシーン(gltf: &Document) -> Self {
         let ノードlist: Vec<Node> = gltf.nodes().collect();
         let mut 届いたか = vec![false; ノードlist.len()];
@@ -29,7 +28,6 @@ impl ノードの到達範囲 {
         Self { 届いたか }
     }
 
-    /// どのシーンからも届かないノードの数。
     pub(crate) fn 届かないノードの数(&self) -> usize {
         self.届いたか.iter().filter(|届いた| !**届いた).count()
     }

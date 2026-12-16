@@ -16,12 +16,10 @@ impl M不変Data for 選択の要約 {}
 impl MValueObject for 選択の要約 {}
 
 impl 選択の要約 {
-    /// 選んでいる要素の領域。
     pub(crate) fn 領域(self) -> 要素の領域 {
         self.領域
     }
 
-    /// その領域で選んだ要素の数。
     pub(crate) fn 数(self) -> usize {
         self.数
     }

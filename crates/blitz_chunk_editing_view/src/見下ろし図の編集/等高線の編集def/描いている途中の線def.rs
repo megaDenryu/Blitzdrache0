@@ -21,12 +21,10 @@ impl M不変Data for 描いている途中の線 {}
 impl MValueObject for 描いている途中の線 {}
 
 impl 描いている途中の線 {
-    /// 描いていない線。
     pub fn empty() -> Self {
         Self(Vec::new())
     }
 
-    /// 描いている途中の頂点。
     pub fn 頂点list(&self) -> &[チャンク中心から測った水平の位置] {
         &self.0
     }

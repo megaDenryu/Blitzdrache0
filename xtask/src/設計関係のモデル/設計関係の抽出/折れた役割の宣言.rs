@@ -30,12 +30,10 @@ impl 折れた役割の宣言 {
         Some(Self { 本文, 行の数 })
     }
 
-    /// `;` の手前までを1行へ繋いだ文を読む。
     pub fn 本文(&self) -> &str {
         &self.本文
     }
 
-    /// その文が占める行の数を読む。
     pub fn 行の数(&self) -> usize {
         self.行の数
     }

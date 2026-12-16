@@ -50,7 +50,6 @@ impl 確認済みの取り込み {
         &self.標準ライブラリのdll
     }
 
-    /// 共有DLLの公開表の要約。
     pub(super) fn 共有dllの公開表(&self) -> 公開表の要約 {
         self.共有dllの公開表
     }

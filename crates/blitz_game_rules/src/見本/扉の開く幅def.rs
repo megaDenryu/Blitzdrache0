@@ -17,7 +17,6 @@ impl Default for 扉の開く幅 {
 }
 
 impl 扉の開く幅 {
-    /// 長さ。
     pub fn メートル(&self) -> メートル {
         self.0
     }

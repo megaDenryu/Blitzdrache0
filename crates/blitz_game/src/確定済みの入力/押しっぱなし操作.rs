@@ -18,7 +18,6 @@ impl MUninterpretedInput for 押しっぱなし操作入力 {}
 impl MNormalizedInput for 押しっぱなし操作入力 {}
 
 impl 押しっぱなし操作入力 {
-    /// どの操作も押されていない値。
     pub fn 無操作() -> Self {
         Self::default()
     }

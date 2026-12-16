@@ -5,7 +5,6 @@
 
 use crate::宣言の出どころ;
 
-/// 導出した1件の関係の根拠。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 導出の根拠 {
     規則の名前: &'static str,
@@ -20,7 +19,6 @@ impl 導出の根拠 {
         }
     }
 
-    /// 関係を導いた規則の名前を読む。
     pub fn 規則の名前(&self) -> &'static str {
         self.規則の名前
     }

@@ -17,7 +17,6 @@ impl M不変Data for 新しいローカル変換Map {}
 impl MValueObject for 新しいローカル変換Map {}
 
 impl 新しいローカル変換Map {
-    /// ゲームオブジェクトから新しいローカル変換への表から作る。
     pub fn fromゲームオブジェクトごとのローカル変換(ローカル変換map: BTreeMap<ゲームオブジェクトの識別子, ローカル変換>) -> Self {
         Self(ローカル変換map)
     }

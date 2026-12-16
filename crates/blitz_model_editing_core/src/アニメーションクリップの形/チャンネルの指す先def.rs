@@ -5,10 +5,8 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::骨の識別子;
 
-/// チャンネルの指す先とは、チャンネルが動かす対象の種類と対象のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum チャンネルの指す先 {
-    /// 骨1本の回転。
     骨の回転(骨の識別子),
 }
 

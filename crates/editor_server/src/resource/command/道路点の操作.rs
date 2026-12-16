@@ -24,7 +24,6 @@ pub struct 道路点を挿入する {
     pub 位置: 位置3次元,
 }
 
-/// 道路点を移動するとは、対象の道路の制御点列のうち1点を新しい位置へ差し替える操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 道路点を移動する {
@@ -33,7 +32,6 @@ pub struct 道路点を移動する {
     pub 新しい位置: 位置3次元,
 }
 
-/// 道路点を削除するとは、対象の道路の制御点列のうち1点を取り除く操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 道路点を削除する {

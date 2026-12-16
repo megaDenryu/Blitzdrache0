@@ -8,7 +8,6 @@ use blitz_math::ラジアン;
 
 use super::剛体の識別子def::剛体の識別子;
 
-/// 運動種別の状態遷移が返すエラー。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 運動種別の状態遷移Error {
     #[error("運動学的剛体の1刻みの回転量{回転量}が上限{上限}を超えている")]

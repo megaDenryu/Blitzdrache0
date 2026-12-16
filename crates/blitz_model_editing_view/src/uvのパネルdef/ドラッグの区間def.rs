@@ -35,7 +35,6 @@ impl ドラッグの区間 {
         Self { 押した位置: 位置, 今の位置: 位置 }
     }
 
-    /// ポインタが動いた後の値。
     #[must_use]
     pub(crate) fn with今の位置(self, 位置: 欄の上の位置) -> Self {
         Self { 今の位置: 位置, ..self }
@@ -46,7 +45,6 @@ impl ドラッグの区間 {
         self.押した位置
     }
 
-    /// 今のポインタの位置。
     pub(crate) fn 今の位置(self) -> 欄の上の位置 {
         self.今の位置
     }

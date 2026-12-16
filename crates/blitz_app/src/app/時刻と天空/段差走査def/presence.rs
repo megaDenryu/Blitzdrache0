@@ -6,7 +6,6 @@
 
 use super::shot::撮影指定;
 
-/// この描画と段差の走査の撮影の関係。
 #[derive(Debug, Clone, Copy)]
 pub(in crate::app) enum 撮影の有無 {
     撮っていない,                                                  // 段差の走査でない実行、または撮り終えた後のフレーム

@@ -16,7 +16,6 @@ impl M不変Data for 描画の番号 {}
 impl MValueObject for 描画の番号 {}
 
 impl 描画の番号 {
-    /// 最初の描画の番号。
     pub(crate) const 最初: Self = Self { 番号: 0 };
 
     /// 0から数えた番号から作る。定数の表を書くときと、外の値を読む境目で使う。
@@ -24,17 +23,14 @@ impl 描画の番号 {
         Self { 番号 }
     }
 
-    /// 次の描画の番号。
     pub(crate) const fn 次(self) -> Self {
         Self { 番号: self.番号 + 1 }
     }
 
-    /// 指定した描画の数だけ先の描画の番号。
     pub(crate) const fn 描画の数だけ先の番号(self, 描画の数: u32) -> Self {
         Self { 番号: self.番号 + 描画の数 }
     }
 
-    /// この番号の描画を含めて、最初の描画から数えた描画の数。
     pub(crate) const fn 含めて数えた描画の数(self) -> 描画の数 {
         描画の数::from回数(self.番号 + 1)
     }

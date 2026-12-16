@@ -10,7 +10,6 @@
 
 use blitz_game::確定済みの操作入力;
 
-/// ゲーム操作の入力を適用するかどうか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ゲーム操作の適用の方式 {
     /// 無期限実行。方向キー・決定・キャンセルをそのフレームのゲーム更新へ適用する。

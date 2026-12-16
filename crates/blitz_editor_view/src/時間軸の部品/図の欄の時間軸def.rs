@@ -7,7 +7,6 @@ use sengen_egui::論理画素;
 
 use super::時間軸の視点def::時間軸の視点;
 
-/// 図の欄の時間軸とは、時間軸の視点と、その視点で映す図の欄の幅(論理画素)の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 図の欄の時間軸 {
     視点: 時間軸の視点,
@@ -18,17 +17,14 @@ impl M不変Data for 図の欄の時間軸 {}
 impl MValueObject for 図の欄の時間軸 {}
 
 impl 図の欄の時間軸 {
-    /// 時間軸の視点と図の欄の幅から作る。
     pub fn from視点と幅(視点: 時間軸の視点, 幅: 論理画素) -> Self {
         Self { 視点, 幅 }
     }
 
-    /// 時間軸の視点。
     pub fn 視点(&self) -> 時間軸の視点 {
         self.視点
     }
 
-    /// 図の欄の幅。
     pub fn 幅(&self) -> 論理画素 {
         self.幅
     }
