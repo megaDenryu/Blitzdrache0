@@ -68,8 +68,6 @@ mod 受け手ごとに分けた画面の操作def;
 mod 地面を映す前の完了待ちの累計def;
 #[path = "エディターdef/外の様子の見張りdef.rs"]
 mod 外の様子の見張りdef;
-#[path = "エディターdef/床の面に当たる点の変換error.rs"]
-mod 床の面に当たる点の変換error;
 #[path = "エディターdef/描画を1回行う途中の値def.rs"]
 mod 描画を1回行う途中の値def;
 #[path = "エディターdef/描画を1回行った結果def.rs"]
@@ -98,8 +96,10 @@ pub(crate) mod 編集中のタブのファイルdef;
 mod 編集中のタブのファイルが受ける操作def;
 #[path = "エディターdef/編集中のタブのファイルの持ち主def.rs"]
 mod 編集中のタブのファイルの持ち主def;
-#[path = "エディターdef/落とした光線が床に当たる点の変換.rs"]
-mod 落とした光線が床に当たる点の変換;
+#[path = "エディターdef/置く点def.rs"]
+mod 置く点def;
+#[path = "エディターdef/置く点の生成error.rs"]
+mod 置く点の生成error;
 #[path = "エディターdef/起動のときの設定def.rs"]
 pub(crate) mod 起動のときの設定def;
 #[path = "エディターdef/道具の層.rs"]
