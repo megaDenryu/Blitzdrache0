@@ -11,8 +11,11 @@
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
+#[path = "開いているファイルの管理def/プロジェクトの操作def.rs"]
+mod プロジェクトの操作def;
 #[path = "開いているファイルの管理def/移った先への保存先の付け替えdef.rs"]
 mod 移った先への保存先の付け替えdef;
+pub use プロジェクトの操作def::{プロジェクトの操作, プロジェクトの項目};
 
 use crate::アセットの識別子で開く窓口def::{アセットの識別子で開く窓口, アセットの識別子の指すファイル};
 use crate::ファイルを開く係def::ファイルを開く係;

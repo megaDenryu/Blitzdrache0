@@ -60,6 +60,6 @@ impl プロジェクトフォルダーの中のファイルの位置 {
 
     // エクスプローラーの木に出さないファイルか。
     pub(crate) fn 隠し項目か(&self) -> bool {
-        木に出さない位置の表記か(&self.to斜線で区切った表記())
+        木に出さない位置の表記か(&self.to斜線で区切った表記()) || self.find最後の拡張子の表記().is_some_and(|表記| 表記.eq_ignore_ascii_case("meta"))
     }
 }

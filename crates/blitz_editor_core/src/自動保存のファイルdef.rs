@@ -33,7 +33,7 @@ pub(crate) enum 自動保存のファイル {
 
 impl 自動保存のファイル {
     pub(crate) const 拡張子: ファイルの拡張子 = ファイルの拡張子::new("blitzautosave");
-    const 保存済み用の拡張子: ファイルの拡張子 = ファイルの拡張子::new("blitzsaved");
+    pub(crate) const 保存済み用の拡張子: ファイルの拡張子 = ファイルの拡張子::new("blitzsaved");
 
     // 元の保存先に対応する、復旧の候補になる自動保存のファイルの場所。
     pub(crate) fn calc場所(元の保存先: &保存先) -> 保存先 {
