@@ -39,8 +39,8 @@ crates/blitz_engine/src/streaming/チャンク集合差分def.rs:49 | 台帳か�
 crates/blitz_engine/src/streaming/coordinator_error.rs:30 | 転送完了時に不要化(列挙子) | 疑い: 4 | 動作名詞「不要化」を失敗の名前の部品にしている。誰が不要になったかが名前から読めない | 転送完了時に不要になっていた
 crates/blitz_engine/src/streaming/coordinator_settings.rs:10 | 読込(フィールド。型は チャンク読込設定) | 疑い: 4 | 動作名詞1語で、読込の設定か読込の動作かが読めない | 読込設定
 ## 裁定待ちの語
-優位を進める | 暫定の定義: 優位を進めるとは、チャンク座標ごとの退避の優位を1つ進める処理のことである | 共通/裁定待ちの語/blitz_engine/streaming.md(crates/blitz_engine/src/streaming/退避優位計数def.rs:27 で使用)
-from宣言したファイル | 暫定の定義: 宣言したファイルから作るとは、実行時アセットのパスが宣言した絶対ファイルパスから、エンジンの実行時形式のファイルの読み口を作る関連関数のことである | 共通/裁定待ちの語/blitz_engine/asset.md の 2026-10-07 の節(crates/blitz_engine/src/streaming/実行時チャンク目録のファイルdef.rs:13 で使用)
+優位を進める | 暫定の定義: 優位を進めるとは、チャンク座標ごとの退避の優位を1つ進める処理のことである | 共通/裁定待ちの語/blitz_engine/streaming.csv(crates/blitz_engine/src/streaming/退避優位計数def.rs:27 で使用)
+from宣言したファイル | 暫定の定義: 宣言したファイルから作るとは、実行時アセットのパスが宣言した絶対ファイルパスから、エンジンの実行時形式のファイルの読み口を作る関連関数のことである | 共通/裁定待ちの語/blitz_engine/asset.csv の 2026-10-07 の節(crates/blitz_engine/src/streaming/実行時チャンク目録のファイルdef.rs:13 で使用)
 ## 検査の範囲と結果
 検査したファイルは streaming 配下の .rs 52件、識別子は関数・メソッド 152件(fn 宣言の数)、型 44件(struct・enum)、ほかに列挙子・フィールド・主要な変数を読んだ。同名の識別子が複数箇所にあるときは、最初の宣言箇所の1行にまとめ、他の箇所を括弧で添えた。
 違反は21件、違反の疑いは18件である。違反ゼロのファイルは、違反のある14件を除く38件である。違反のあるファイル(14件)は、coordinator.rs・coordinator/candidates.rs・coordinator_error.rs・loader/worker.rs・ストリーミング予算結果def.rs・退避結果def.rs・チャンク台帳def.rs・退避優位計数def.rs・coordinator/優先度による追い出し.rs・チャンク台帳def/transitions.rs・チャンク台帳def/usage.rs・チャンク格子def.rs・固定経路def.rs・チャンク台帳def/update.rs である。

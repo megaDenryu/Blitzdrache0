@@ -365,7 +365,7 @@ PR の本文の1行: `設計ゲート：フル（宣言表：_doc/設計/ドロ�
 - 層4: `crates/blitz_editor_view/src/エディターの画面def/画面の描き方/借りた資源で描く画面def.rs` の 130〜170行・`crates/blitz_editor_view/src/エクスプローラーのパネル/シーンビューへ落としたプレハブdef.rs`・`エクスプローラーのパネルの状態def.rs`
 - 層5: `crates/blitz_chunk_editing_view/src/世界の木へ置くインスタンスdef.rs`・`crates/blitz_model_editing_view/src/モデルの表示def/世界の木の表示def/動かしているインスタンスの表示def.rs`・`世界の木の描画束の番号の控えdef.rs`・`世界の木の描画束の集まりdef.rs`・`crates/blitz_model_editing_view/src/モデルの表示def/薄く描く形の表示def/薄く描く形の描画状態def.rs`・`crates/blitz_model_editing_view/src/モデルの表示def/世界の木の表示def.rs` の冒頭・`crates/blitz_model_editing_view/src/モデルの表示def/薄く描く形の表示def/展開した形の表示def.rs`。プレハブを映すときに形を描く所は、`モデルの表示def` の下を grep で探して範囲で読む
 - `~/.claude/skills/interface-documents/SKILL.md`(説明書を直すため)
-- `crates/blitz_editor_draw_bundle/src/描画束の番号の割り当て.rs`(番号の範囲の宣言)と、その裁定待ちの語のファイル `_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_draw_bundle/描画束の番号の割り当て.md`(あれば)
+- `crates/blitz_editor_draw_bundle/src/描画束の番号の割り当て.rs`(番号の範囲の宣言)と、その裁定待ちの語のファイル `_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_draw_bundle/描画束の番号の割り当て.csv`(あれば)
 - 共通の読むものの `.claude/skills/設計解釈マーカーの思想/SKILL.md` は、残る新しい型を足すときだけ読む
 
 **すること**:

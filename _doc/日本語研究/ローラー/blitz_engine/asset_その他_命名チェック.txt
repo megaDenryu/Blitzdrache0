@@ -60,7 +60,7 @@ crates/blitz_engine/src/asset/テクスチャの格納/格納済みテクスチ�
 
 ## 検査の範囲と注記
 
-- 読んだファイル: 対象 51 ファイルをすべて読んだ。規約・語彙の参照として、命名.md・命名と語彙.md・文章と語.md・ユビキタス言語 README・2つの deprecated_words.csv・資産ストリーミング/データ/確定した語.md(一部)・共通/裁定待ちの語/blitz_engine/asset.md・streaming.md を読んだ。
+- 読んだファイル: 対象 51 ファイルをすべて読んだ。規約・語彙の参照として、命名.md・命名と語彙.md・文章と語.md・ユビキタス言語 README・2つの deprecated_words.csv・資産ストリーミング/データ/確定した語.md(一部)・共通/裁定待ちの語/blitz_engine/asset.csv・streaming.md を読んだ。
 - 識別子: 宣言(fn・struct・enum・const・mod 等)213行を含み、フィールド・列挙子・引数・主要な局所変数を検査した。
 - 件数: 違反 30 件(ファイル:行の単位)、違反の疑い 18 件(同)。
 - 違反ゼロ(疑いも無し)のファイル: instance.rs、instance/bounds.rs、instance/group.rs、instance/境界球def.rs、instance/軸平行包囲領域def.rs、pbr_material_data/features.rs、pbr_material_data/材質特徴集合の確認errordef.rs、テクスチャの格納/テクスチャ格納バイト数の計算errordef.rs、実行時シーンのファイルdef.rs、実行時シーンのファイルdef/content.rs、実行時形式のファイルdef.rs、実行時形式のファイルdef/実行時アセットの公開完了印def.rs、実行時形式のファイルdef/実行時形式のファイルの読み取りerrordef.rs、実行時形式/header.rs、実行時形式/実行時アセットの種別.rs、実行時形式/材質割当の確認errordef.rs、実行時形式/チャンク目録の実行時形式の読み書きerrordef.rs、実行時形式/地表の層の重ね合わせデータdef.rs(と error.rs)、実行時形式/高さ場の版1.rs(と read.rs・write.rs)、実行時形式/地表層テクスチャ集の版1.rs(と read.rs・write.rs)、実行時形式/チャンク目録の版2.rs(と read.rs・write.rs)、実行時形式/catalog.rs。

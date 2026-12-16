@@ -14,7 +14,7 @@
 
 ## 範囲
 
-- 触ってよい: `crates/blitz_dev_build_record/`・`crates/blitz_game_host/src/`・`xtask/src/試遊のビルド/`・`xtask/src/verify/output/置き場の宣言.rs`、A2a が登録した語彙の `_doc/計画/ユビキタス言語/ゲーム実行/裁定待ちの語/blitz_game_host/材料のソースルートの読み取り.md`(移した先のクレートの裁定待ちの語のファイルへ移す)
+- 触ってよい: `crates/blitz_dev_build_record/`・`crates/blitz_game_host/src/`・`xtask/src/試遊のビルド/`・`xtask/src/verify/output/置き場の宣言.rs`、A2a が登録した語彙の `_doc/計画/ユビキタス言語/ゲーム実行/裁定待ちの語/blitz_game_host/材料のソースルートの読み取り.csv`(移した先のクレートの裁定待ちの語のファイルへ移す)
 - 並行して、別の兵士(A2b)が `crates/blitz_chunk_editing_export/`・`crates/blitz_asset_compiler/src/エディターチャンク/`・ルートの `Cargo.toml` を、別の兵士(B1)が `crates/blitz_world_execution/`・`crates/blitz_game_rules/`・`crates/blitz_game_rules_dll/`・`crates/blitz_game_dll_loader/`・`crates/blitz_running_world/` を書いている。触らず、コミットに入れない
 - `blitz_dev_build_record` の依存を増やすときは、増やす前に大佐へ聞く(白リストは統合員が直す)
 

@@ -4,7 +4,7 @@
 検査範囲: crates/blitz_engine/src/時間再構成/ の .rs 21 ファイル、crates/blitz_engine/src/静的物理形状/ の .rs 15 ファイル(index/ の 6 ファイルを含む)、crates/blitz_engine/src/世界の形への問い合わせ/ の .rs 14 ファイル。計 50 ファイル。親モジュールの crates/blitz_engine/src/時間再構成.rs・静的物理形状.rs・世界の形への問い合わせ.rs(宣言と再公開だけ)も読んだ。計 53 ファイル。
 識別子: 宣言行 212 件(fn・struct・enum・const・type)と、その列挙子・フィールド・再公開名。
 除外: 古い形(生成する()・マーカーと末尾のずれ)、操作の言葉の表だけで決まる付け替え(set・with・from・to・calc・find・check・try_・zero・mut・read・write・parse・print・render・take・名詞・求める・決める・数え上げる・写す など)、失敗型の末尾 Error、集まりの末尾、ファイル名・モジュール名、新しいドメイン概念の検出。
-参照: 物理/世界の形と衝突/確定した語.md、描画/描画/確定した語.md(時間再構成の項)、描画/裁定待ちの語/blitz_engine/時間再構成.md。非推奨語は共通の一覧とこのリポジトリの一覧の両方を照合した。
+参照: 物理/世界の形と衝突/確定した語.md、描画/描画/確定した語.md(時間再構成の項)、描画/裁定待ちの語/blitz_engine/時間再構成.csv。非推奨語は共通の一覧とこのリポジトリの一覧の両方を照合した。
 
 ## 違反
 

@@ -10,7 +10,7 @@
 - `0a5eef716` フレームのGPU時間の記録と読み出し、暖機の状態、視点ごとに区切ったパスの名前の並び、描き方ごとの視点ごとの描画資源の数の観測の口を足す
   - 新: `vulkan/パス別gpu計測/フレームのgpu時間の標本def.rs`・`フレームのgpu時間の記録def.rs`(と試験)、`vulkan/graph/パスの区切りdef.rs`(と試験)、`renderer/描画の計測def/暖機の進みdef.rs`(と試験)、`renderer/描画の計測def/視点ごとに区切ったパスの名前def.rs`(と試験)、`renderer/視点ごとの描画資源の表def/描き方ごとの視点の数def.rs`(と試験)、`renderer/queries/描画の観測の取得.rs`
   - 変: `vulkan/パス別gpu計測.rs`・`create.rs`・`readback.rs`・`クエリプールdef.rs`(パス数上限などの定数をここへ移した)・`パスのクエリの割り当てdef.rs`・`読み取り待ちのクエリ対応表def.rs`、`vulkan/graph.rs`・`builder.rs`・`executor.rs`・`パスの名前listdef.rs`、`vulkan/frame/record.rs`・`…/フレームのグラフの組み立て.rs`・`…/ウインドウの積み上げ.rs`・`…/組んだフレームのグラフdef.rs`、`renderer/描画の計測def.rs`・`…/パスの名前listの記録def.rs`(と試験)・`…/フレームの計測.rs`、`renderer/queries.rs`・`queries/パス別gpu時間の取得.rs`、`renderer/ベンチ計測の有効化.rs`、`renderer/一フレームの描画/submit.rs`、`renderer/draw_dispatch/frame_record.rs`、`renderer/視点ごとの描画資源の表def.rs`・`…/番号で指す位置の並びdef.rs`
-  - 文書: `_doc/設計/レンダーグラフ.md`「GPU計測」に2項、裁定待ちの語 `描画/裁定待ちの語/blitz_render/renderer.md`・`vulkan.md` に節「レンダラーの観測の口(PR #245 の U5r)」
+  - 文書: `_doc/設計/レンダーグラフ.md`「GPU計測」に2項、裁定待ちの語 `描画/裁定待ちの語/blitz_render/renderer.csv`・`vulkan.md` に節「レンダラーの観測の口(PR #245 の U5r)」
 
 パスはどれも `crates/blitz_render/src/` からの相対である。
 
@@ -116,7 +116,7 @@
 13. `フレームのgpu時間の標本def.rs` の説明を「エディターが数える描画機会の番号」に改めた
 14. 節3の `暖機の状態を取得する` の行に、一度だけ立つ印であることと、U5b が使う順(見本を当てる・4つの視点を1度描く・暖機の済みを待つ・記録を始める・焼き上げの印の無い標本だけを数える)を書いた
 
-公開の名前は、命令どおり `視点ごとに区切ったパスの名前`・`視点ごとに区切ったパスの名前を取得する`・`視点のパスの名前` へ改めた。`区切りを持つパスの名前List` は `区切りを持つパスの名前` へ改め、作る口を `to区切りを持つパスの名前` にした。再公開の列(`renderer.rs`・`lib.rs`)の名前も合わせた。裁定待ちの語のファイル(`描画/裁定待ちの語/blitz_render/renderer.md`・`vulkan.md`)の名前も改め、新しい語を `提示の方式def.md`・`gpuの名前def.md`(新規)・`vulkan.md` に登録した。設計正本は `_doc/設計/レンダーグラフ.md`「GPU計測」と `_doc/設計/性能アーキテクチャ方針.md`(エディターの提示の方式の項)を、新しい挙動と同時に真になるよう直した。
+公開の名前は、命令どおり `視点ごとに区切ったパスの名前`・`視点ごとに区切ったパスの名前を取得する`・`視点のパスの名前` へ改めた。`区切りを持つパスの名前List` は `区切りを持つパスの名前` へ改め、作る口を `to区切りを持つパスの名前` にした。再公開の列(`renderer.rs`・`lib.rs`)の名前も合わせた。裁定待ちの語のファイル(`描画/裁定待ちの語/blitz_render/renderer.csv`・`vulkan.md`)の名前も改め、新しい語を `提示の方式def.md`・`gpuの名前def.md`(新規)・`vulkan.md` に登録した。設計正本は `_doc/設計/レンダーグラフ.md`「GPU計測」と `_doc/設計/性能アーキテクチャ方針.md`(エディターの提示の方式の項)を、新しい挙動と同時に真になるよう直した。
 
 ### 命令で決めていない点を自分で判断したこと
 

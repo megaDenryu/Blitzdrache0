@@ -8,7 +8,7 @@
   - `crates/blitz_editor/src/エディターの利用者ごとの設定def/設定の保存の形def/シーンビューの状態の保存の形def.rs`(新規)
   - `crates/blitz_editor/src/エディターの利用者ごとの設定def/設定の保存の形def/版1の設定の保存の形def.rs`(新規)
   - `crates/blitz_editor/src/エディターの利用者ごとの設定def/利用者ごとの設定tests.rs`
-  - `_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターの利用者ごとの設定def.md`(新しい型の名前を案として登録)
+  - `_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor/エディターの利用者ごとの設定def.csv`(新しい型の名前を案として登録)
 - 2bab03bdd 起動のときに保存した状態の表で開くシーンビューの指定を作り、使われなくなった口を消す
   - `crates/blitz_editor/src/エディターdef/起動のときの設定def.rs`(`開くシーンビューの番号ごとの指定::new(設定.シーンビューの状態().clone(), BTreeMap::new())`)
   - `crates/blitz_editor/src/開いているシーンビューの管理def/開くシーンビューのカメラと描き方の決め方def/開くシーンビューの番号ごとの指定def.rs`(`from透視投影の完全な描き方で保存した向きと距離` を消した。命令の「使われなくなったら消す」による)

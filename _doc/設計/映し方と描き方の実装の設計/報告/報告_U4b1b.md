@@ -6,7 +6,7 @@
 - 新規 `crates/blitz_editor_view/src/映し方と描き方のボタンdef.rs`(ボタンの見た目の値と試験)
 - 新規 `crates/blitz_editor_view/src/エディターの画面def/映し方と描き方のボタンの木.rs`・`映し方と描き方のボタンの木tests.rs`
 - 変更 `lib.rs`(新ファイルの `mod` のみ)・`エディターの画面def.rs`・`エディターの画面def/画面の描き方.rs`・`画面の操作def.rs`・`操作の入口def.rs`・`操作の表示に使う値def.rs`
-- 新規 `_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/映し方と描き方のボタンdef.md`
+- 新規 `_doc/計画/ユビキタス言語/エディター/裁定待ちの語/blitz_editor_view/映し方と描き方のボタンdef.csv`
 
 段2(層6): コミットは ebdf6f3d2。変更 `crates/blitz_editor/src/エディターdef/パネルの層/入力を受けるパネルの組def.rs`・`パネルの集まりdef.rs`・`エディターdef/描画を1回行う流れ.rs`。
 
