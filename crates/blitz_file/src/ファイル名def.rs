@@ -7,9 +7,9 @@
 use std::borrow::Cow;
 use std::fmt;
 
+use super::ディレクトリ名def::ディレクトリ名;
 use super::名前の字の検査;
 use super::名前を作れない理由def::名前の生成Error;
-use super::ディレクトリ名def::ディレクトリ名;
 use super::拡張子def::拡張子;
 
 /// ファイル1つの名前。

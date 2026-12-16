@@ -30,8 +30,8 @@ use std::time::Instant;
 
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_display::アプリのウインドウdef::再描画の要求;
-use blitz_editor_core::{プロジェクトフォルダーの中のファイルの位置, プロジェクトフォルダーの中のフォルダーの位置};
 use blitz_editor_core::{ファイルの種類, 開いているファイルの管理};
+use blitz_editor_core::{プロジェクトフォルダーの中のファイルの位置, プロジェクトフォルダーの中のフォルダーの位置};
 use blitz_editor_view::{
     エクスプローラーから運ばれるプレハブ, エクスプローラーのパネルの求め, エクスプローラーの中身, エディターの画面, パネルの番号, 画面に出す値, 画面の文, 画面の理由
 };
