@@ -11,14 +11,14 @@ mod osのエクスプローラーで表示する;
 mod 参照元を探す;
 #[path = "エクスプローラーの層def/木に出すファイルの分類def.rs"]
 mod 木に出すファイルの分類def;
-#[path = "エクスプローラーの層def/開いているファイルの位置の控えdef.rs"]
-mod 開いているファイルの位置の控えdef;
-#[path = "エクスプローラーの層def/開いているファイルの場所.rs"]
-pub(super) mod 開いているファイルの場所;
 #[path = "エクスプローラーの層def/落としたプレハブを置いたresult.rs"]
 mod 落としたプレハブを置いたresult;
 #[path = "エクスプローラーの層def/落としたプレハブを置くときに借りるものdef.rs"]
 mod 落としたプレハブを置くときに借りるものdef;
+#[path = "エクスプローラーの層def/開いているファイルの位置の控えdef.rs"]
+mod 開いているファイルの位置の控えdef;
+#[path = "エクスプローラーの層def/開いているファイルの場所.rs"]
+pub(super) mod 開いているファイルの場所;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Instant;

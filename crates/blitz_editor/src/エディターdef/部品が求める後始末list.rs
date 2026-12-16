@@ -6,8 +6,8 @@ use blitz_chunk_editing_core::チャンク編集の変更の範囲;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_design::{MValueObject, M不変Data};
 
-use super::エクスプローラーの層def::落としたプレハブを置いたResult;
 use super::お知らせ欄へ知らせたファイルの操作result::お知らせ欄へ知らせたファイルの操作Result;
+use super::エクスプローラーの層def::落としたプレハブを置いたResult;
 use super::パネルの層::{ファイルを映すResult, ファイルを映すパネルの変更の適用結果};
 use super::編集中のタブのファイルdef::編集中のタブにするもの;
 use super::道具の層::{道具の操作Result, 道具へ渡した出来事の結果};
