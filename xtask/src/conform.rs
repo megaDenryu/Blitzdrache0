@@ -137,10 +137,14 @@ pub(crate) mod 行数の経過観察;
 pub(crate) mod 行数の記録の区分def;
 #[path = "conform/複数のファイルを横断する検査.rs"]
 mod 複数のファイルを横断する検査;
+#[path = "conform/見出しとの近さ.rs"]
+mod 見出しとの近さ;
 #[path = "conform/見本の立体の整合.rs"]
 mod 見本の立体の整合;
 #[path = "conform/規約の検査の入口.rs"]
 mod 規約の検査の入口;
+#[path = "conform/参照の形kind.rs"]
+mod 参照の形kind;
 #[path = "conform/親の型を丸ごと受け取る自由関数.rs"]
 pub(crate) mod 親の型を丸ごと受け取る自由関数;
 #[path = "conform/記録の状態def.rs"]
