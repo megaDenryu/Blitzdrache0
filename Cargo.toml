@@ -65,6 +65,7 @@ members = [
     "crates/blitz_art_nouveau_ornament_egui",
     "crates/blitz_chunk_editing_view",
     "crates/blitz_chunk_editing_export",
+    "crates/blitz_assembled_look_export",
     "crates/blitz_prefab_editing_export",
     "crates/blitz_editor",
     "crates/blitz_editor_dev",
