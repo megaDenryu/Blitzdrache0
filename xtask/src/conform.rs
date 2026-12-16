@@ -89,6 +89,8 @@ pub(crate) mod 剛体の生の3つ組;
 mod 助詞形の参照;
 #[path = "conform/原文の字句解析.rs"]
 pub(crate) mod 原文の字句解析;
+#[path = "conform/参照の形kind.rs"]
+mod 参照の形kind;
 #[path = "conform/型の分量の経過観察.rs"]
 pub(crate) mod 型の分量の経過観察;
 #[path = "conform/変えたファイルの取得.rs"]
@@ -137,6 +139,8 @@ pub(crate) mod 行数の経過観察;
 pub(crate) mod 行数の記録の区分def;
 #[path = "conform/複数のファイルを横断する検査.rs"]
 mod 複数のファイルを横断する検査;
+#[path = "conform/見出しとの近さ.rs"]
+mod 見出しとの近さ;
 #[path = "conform/見本の立体の整合.rs"]
 mod 見本の立体の整合;
 #[path = "conform/規約の検査の入口.rs"]
