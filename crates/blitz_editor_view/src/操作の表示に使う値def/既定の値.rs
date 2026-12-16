@@ -21,6 +21,7 @@ impl Default for 操作の表示に使う値 {
             再生の値: 操作の表示に使う再生の値::default(),
             今の編集モード: 道具の識別子::選択,
             棚の場面: 棚の場面::default(),
+            形の編集の相手: None,
             ギズモの操作: ギズモの操作Kind::default(),
             今の作業: 作業の種類Kind::default(),
         }

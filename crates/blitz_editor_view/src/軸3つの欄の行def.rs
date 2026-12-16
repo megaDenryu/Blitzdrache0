@@ -4,13 +4,14 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{インスペクターの欄, 欄の見出し};
 
-/// 軸3つの欄の行とは、見出しと、読み上げの見出しと、軸の表記3つと、3つの軸の欄の組のことである。
+/// 軸3つの欄の行とは、見出しと、読み上げの見出しと、軸の表記3つと、3つの軸の欄の組のことである。軸の説明(ポインタを乗せると出す、軸と方角を結ぶ文)は、付けた行だけが持つ。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 軸3つの欄の行<欄の識別子> {
     見出し: 欄の見出し,
     読み上げの見出し: 欄の見出し,
     軸の表記list: [&'static str; 3],
     欄list: [インスペクターの欄<欄の識別子>; 3],
+    軸の説明list: Option<[String; 3]>,
 }
 
 impl<欄の識別子: M不変Data> M不変Data for 軸3つの欄の行<欄の識別子> {}
@@ -24,6 +25,15 @@ impl<欄の識別子> 軸3つの欄の行<欄の識別子> {
             読み上げの見出し,
             軸の表記list,
             欄list,
+            軸の説明list: None,
+        }
+    }
+
+    /// 軸ごとの説明を付けた行。3つの欄は、ポインタを乗せると、欄のListと同じ順の説明を出す。
+    #[must_use]
+    pub fn with軸の説明(self, 軸の説明list: [String; 3]) -> Self {
+        Self {
+            軸の説明list: Some(軸の説明list), ..self
         }
     }
 
@@ -40,6 +50,11 @@ impl<欄の識別子> 軸3つの欄の行<欄の識別子> {
     /// 欄の前に添える軸の表記。欄のListと同じ順である。
     pub fn 軸の表記list(&self) -> &[&'static str; 3] {
         &self.軸の表記list
+    }
+
+    /// 欄の前の軸の説明。欄のListと同じ順であり、付けていなければ無い。
+    pub fn 軸の説明list(&self) -> Option<&[String; 3]> {
+        self.軸の説明list.as_ref()
     }
 
     /// 3つの軸の欄。

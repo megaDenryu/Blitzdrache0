@@ -475,7 +475,7 @@ pub use 扱う形の作り方def::扱う形の作り方;
 pub use 扱う形を決める材料def::扱う形を決める材料;
 pub use 拾った要素def::拾った要素;
 pub use 木の一覧に映す種類def::木の一覧に映す種類;
-pub use 木の一覧のパネルdef::{木の一覧のパネル, 組んだglTFの取り込み, 選んだglTFファイルの取り込みError};
+pub use 木の一覧のパネルdef::{木の一覧のパネル, 組んだglTFの取り込み, 選んだglTFファイルの取り込みError, 選んでいる行の名前を変える求め};
 pub use 木の一覧のパネルの層6への求めdef::木の一覧のパネルの層6への求め;
 pub use 画像と材質のパネルdef::画像と材質のパネル;
 pub use 目録のファイルのread_error::目録のファイルのreadError;
