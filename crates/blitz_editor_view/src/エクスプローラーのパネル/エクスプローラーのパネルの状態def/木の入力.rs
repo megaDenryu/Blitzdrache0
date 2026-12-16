@@ -5,6 +5,17 @@ use super::{エクスプローラーのパネルの変更, エクスプローラ
 use crate::エクスプローラーから運ばれるプレハブ;
 use egui::{Context, Key, Modifiers};
 
+/// 木の入力の受け付けとは、この描画でエクスプローラーの木が利用者の入力をどこまで受けるかのことである。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum 木の入力の受け付け {
+    /// パネルが見えないか、再生中で編集できない。木での作業もやめる。
+    受けない,
+    /// 文字の入力やほかの画面が開いている。行を押すことだけを受け、キーとドラッグは受けない。
+    押すだけ受ける,
+    /// 押す・キー・ドラッグを全部受ける。
+    全部受ける,
+}
+
 #[derive(Debug, Clone, Default)]
 pub(super) struct 木の入力 {
     pub(super) キーを受けるか: bool,
@@ -21,14 +32,15 @@ pub(super) struct 木の入力 {
 }
 
 impl エクスプローラーのパネルの状態 {
-    pub(crate) fn 木の入力を受ける(&mut self, 画面: &Context, 見えるか: bool, 操作できるか: bool, ほかで入力中か: bool) {
+    pub(crate) fn 木の入力を受ける(&mut self, 画面: &Context, 受け付け: 木の入力の受け付け) {
         let (押下, 放した, 時刻) = 画面.input(|入力| (入力.pointer.any_pressed(), 入力.pointer.any_released(), 入力.time));
-        self.入力.操作できるか = 操作できるか;
-        if !見えるか || !操作できるか || !matches!(self.表示, エクスプローラーの表示::木を出している) {
+        if 受け付け == 木の入力の受け付け::受けない || !matches!(self.表示, エクスプローラーの表示::木を出している) {
             self.入力 = 木の入力::default();
             self.作業 = None;
             return;
         }
+        self.入力.操作できるか = true;
+        let ほかで入力中か = 受け付け == 木の入力の受け付け::押すだけ受ける;
         self.入力.作った行まで = std::mem::take(&mut self.作った行に合わせるか);
         if self.入力.作った行まで {
             self.入力.スクロールの番号 = 画面.cumulative_frame_nr();

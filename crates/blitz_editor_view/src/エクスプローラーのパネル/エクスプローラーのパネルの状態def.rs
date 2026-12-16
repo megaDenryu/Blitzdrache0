@@ -13,6 +13,7 @@ mod 木の応答;
 mod 木を示す;
 use std::collections::BTreeSet;
 use 木での作業::行の作業;
+pub(crate) use 木の入力::木の入力の受け付け;
 
 use blitz_editor_core::{プロジェクトの名前, プロジェクトフォルダーからの相対パス};
 
