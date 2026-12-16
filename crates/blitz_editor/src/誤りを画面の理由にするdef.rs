@@ -16,10 +16,10 @@ mod blitz_game_dll_loader;
 #[cfg(feature = "試遊")]
 #[path = "誤りを画面の理由にするdef/blitz_running_world.rs"]
 mod blitz_running_world;
-#[path = "誤りを画面の理由にするdef/シーンの木の一覧に映す種類def.rs"]
-mod シーンの木の一覧に映す種類def;
 #[path = "誤りを画面の理由にするdef/エディターの停止.rs"]
 mod エディターの停止;
+#[path = "誤りを画面の理由にするdef/シーンの木の一覧に映す種類def.rs"]
+mod シーンの木の一覧に映す種類def;
 #[path = "誤りを画面の理由にするdef/プロジェクトの目印と一覧.rs"]
 mod プロジェクトの目印と一覧;
 #[path = "誤りを画面の理由にするdef/標準.rs"]
