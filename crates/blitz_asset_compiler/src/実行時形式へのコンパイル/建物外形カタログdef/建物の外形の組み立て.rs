@@ -7,12 +7,22 @@ mod acceptance;
 mod ベイ構造;
 #[path = "建物の外形の組み立て/建物全体の外接箱.rs"]
 mod 建物全体の外接箱;
+#[path = "建物の外形の組み立て/恒等の姿勢で組んだ建物def.rs"]
+mod 恒等の姿勢で組んだ建物def;
 #[path = "建物の外形の組み立て/恒等配置の展開.rs"]
 mod 恒等配置の展開;
+#[path = "建物の外形の組み立て/組んだ建物の置き方def.rs"]
+mod 組んだ建物の置き方def;
+#[path = "建物の外形の組み立て/組んだ建物の部品def.rs"]
+mod 組んだ建物の部品def;
 #[path = "建物の外形の組み立て/部品の外形def.rs"]
 mod 部品の外形def;
 
 use blitz_assembly::部品ごとの配置List;
+
+pub use self::恒等の姿勢で組んだ建物def::恒等の姿勢で組んだ建物;
+pub use self::組んだ建物の置き方def::組んだ建物の置き方;
+pub use self::組んだ建物の部品def::組んだ建物の部品;
 
 use self::acceptance::check受理条件;
 use self::ベイ構造::try_calc置いた骨格のベイ構造;
