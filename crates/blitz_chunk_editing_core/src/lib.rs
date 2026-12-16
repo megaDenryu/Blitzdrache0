@@ -87,6 +87,8 @@ pub mod 地表材質;
 mod 建物;
 #[path = "散布.rs"]
 mod 散布;
+#[path = "見た目のプレハブの識別子の表記def.rs"]
+mod 見た目のプレハブの識別子の表記def;
 #[path = "見下ろし図.rs"]
 pub mod 見下ろし図;
 #[path = "造成.rs"]
