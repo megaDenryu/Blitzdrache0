@@ -1,6 +1,7 @@
 //! 元の形の項目と今の値: 元の形の層の欄に並べる項目1つと、その今の値の組。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_core::座標軸;
 
 use crate::{元の形の項目, 元の形の項目の値};
 
@@ -28,6 +29,11 @@ impl 元の形の項目と今の値 {
     /// 項目の名前。
     pub fn 名前(&self) -> &'static str {
         self.項目.名前()
+    }
+
+    /// 項目の名前に軸の字を添えるときの軸。
+    pub fn 軸(&self) -> Option<座標軸> {
+        self.項目.軸()
     }
 
     /// 項目の今の値。

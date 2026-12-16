@@ -33,6 +33,15 @@ impl 座標軸 {
         }
     }
 
+    /// 軸の正の向きの方角の語。x は東、y は上、z は南である。画面に軸と方角を結ぶ文を出すときは、この語を使う。
+    pub fn 方角の語(self) -> &'static str {
+        match self {
+            Self::X => "東",
+            Self::Y => "上",
+            Self::Z => "南",
+        }
+    }
+
     /// 軸ごとの値を x・y・z の順に並べた配列の中の、この軸の添字。
     pub fn 添字(self) -> usize {
         match self {

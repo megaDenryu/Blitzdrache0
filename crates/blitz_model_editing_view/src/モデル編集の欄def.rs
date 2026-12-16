@@ -10,6 +10,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::画面の文;
 use blitz_model_editing_core::{元の形の項目, 層の中のシェイプキー, 層の識別子};
 
+use crate::元の形の欄def::to項目の見出し;
 use crate::モデル編集の欄の操作の扱いdef::モデル編集の欄の操作の扱い;
 use crate::箱の操作の種類def::箱の操作の種類;
 use crate::鏡像の欄def::鏡像の項目;
@@ -49,15 +50,15 @@ impl MValueObject for モデル編集の欄 {}
 
 impl モデル編集の欄 {
     /// 欄の見出し。
-    pub(crate) fn 見出し(&self) -> &'static str {
+    pub(crate) fn 見出し(&self) -> String {
         match self {
-            Self::元の形(項目) => 項目.名前(),
-            Self::鏡像 { 項目, .. } => 項目.見出し(),
-            Self::面取り { 項目, .. } => 項目.見出し(),
-            Self::箱の操作(種類) => 種類.見出し(),
-            Self::面取りの分割数の下書き => 面取りの分割数の見出し,
-            Self::シェイプキーの強さ(_) => "強さ",
-            Self::シェイプキーの名前の下書き => "シェイプキーの名前",
+            Self::元の形(項目) => to項目の見出し(項目.名前(), 項目.軸()),
+            Self::鏡像 { 項目, .. } => 項目.見出し().to_owned(),
+            Self::面取り { 項目, .. } => 項目.見出し().to_owned(),
+            Self::箱の操作(種類) => 種類.見出し().to_owned(),
+            Self::面取りの分割数の下書き => 面取りの分割数の見出し.to_owned(),
+            Self::シェイプキーの強さ(_) => "強さ".to_owned(),
+            Self::シェイプキーの名前の下書き => "シェイプキーの名前".to_owned(),
         }
     }
 
