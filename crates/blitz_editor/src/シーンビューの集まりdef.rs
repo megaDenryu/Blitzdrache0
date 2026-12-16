@@ -61,6 +61,8 @@ mod モデルの表示を揃えるresult;
 pub(crate) mod 再生前のシーンビューの視点def;
 #[path = "シーンビューの集まりdef/再生前へ戻した視点の記憶def.rs"]
 mod 再生前へ戻した視点の記憶def;
+#[path = "シーンビューの集まりdef/置いた建物と動物の表示def.rs"]
+mod 置いた建物と動物の表示def;
 #[path = "シーンビューの集まりdef/地面を指すシーンビューdef.rs"]
 mod 地面を指すシーンビューdef;
 #[path = "シーンビューの集まりdef/寄せる対象の判定def.rs"]
