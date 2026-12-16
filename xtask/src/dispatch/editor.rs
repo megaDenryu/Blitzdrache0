@@ -10,8 +10,8 @@ use crate::エディターのweb確認;
 use crate::エディターのシーンビュー4つのgpu時間の計測;
 use crate::エディターの画面の自動テスト;
 use crate::契約の書き出し;
-use crate::見た目の配布データの組み立て;
 use crate::建物を焼く;
+use crate::見た目の配布データの組み立て;
 use crate::試遊のビルド;
 
 pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {

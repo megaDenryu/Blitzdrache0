@@ -33,4 +33,3 @@ pub fn 建物と動物の見た目を書き出す(引数list: &[String]) -> Exit
         }
     }
 }
-

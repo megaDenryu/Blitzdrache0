@@ -6,8 +6,8 @@
 
 use std::collections::BTreeSet;
 
-use blitz_chunk_editing_core::配置情報::配置情報;
 use blitz_chunk_editing_core::世界の高さの格子;
+use blitz_chunk_editing_core::配置情報::配置情報;
 use blitz_engine::世界の境界箱;
 
 use crate::光線と形の交差::光線が当たったもの;
@@ -45,8 +45,7 @@ impl<識別子: Ord + Clone, 箱: 配置情報の箱> 配置情報の箱List<識
         物: 配置情報<識別子 = 識別子, 定義の識別子 = 箱::定義, 回転 = 箱::回転, 大きさ = 箱::大きさ>,
     {
         let list: Vec<_> = 配置情報list.into_iter().map(|物| 表示している配置情報::from配置情報(&物, 格子)).collect();
-        let 映す範囲の外の選んでいる物 =
-            映す範囲の外の選んでいる物.filter(|外| list.iter().all(|表示| &表示.識別子 != 外.識別子())).map(|外| 表示している配置情報::from配置情報(&外, 格子));
+        let 映す範囲の外の選んでいる物 = 映す範囲の外の選んでいる物.filter(|外| list.iter().all(|表示| &表示.識別子 != 外.識別子())).map(|外| 表示している配置情報::from配置情報(&外, 格子));
         Self { list, 映す範囲の外の選んでいる物 }
     }
 

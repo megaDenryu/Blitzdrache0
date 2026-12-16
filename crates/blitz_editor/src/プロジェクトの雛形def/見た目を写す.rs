@@ -6,9 +6,7 @@ use crate::実行ファイルのフォルダーのパスの宣言::実行ファ�
 use blitz_chunk_editing_core::配布する見た目の一式;
 use blitz_editor_core::{プロジェクトフォルダー, ルートの生成Error, 絶対ディレクトリパス};
 
-pub(super) fn try_一式を写す(
-    フォルダー: &絶対ディレクトリパス, 実行ファイルのフォルダー: &Result<実行ファイルのフォルダーのパス, ルートの生成Error>
-) -> Result<(), 雛形のwriteError> {
+pub(super) fn try_一式を写す(フォルダー: &絶対ディレクトリパス, 実行ファイルのフォルダー: &Result<実行ファイルのフォルダーのパス, ルートの生成Error>) -> Result<(), 雛形のwriteError> {
     let 実行ファイルのフォルダー = 実行ファイルのフォルダー.as_ref().map_err(|理由| 見た目の配布データのreadError::場所を決められない(理由.clone()))?;
     let 一式 = try_一式を読む(実行ファイルのフォルダー)?;
     let プロジェクト = プロジェクトフォルダー::new(フォルダー.clone());

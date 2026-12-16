@@ -9,9 +9,9 @@ use blitz_editor_view::{ギズモの取っ手, ギズモの図形, ギズモの�
 use blitz_render::{シーンを描く矩形, 提示画像の中の物理画素の位置};
 
 use super::ギズモで動かす対象def::ギズモで動かす対象;
-use blitz_chunk_editing_core::世界の高さの格子;
 use crate::シーンビューの集まりdef::シーンビューの集まり;
 use crate::起動の入口::ギズモの取っ手の画素;
+use blitz_chunk_editing_core::世界の高さの格子;
 
 /// 対象のギズモを最初のシーンビューの欄へ映した図形の、取っ手ごとのつかめる点の画素。欄を描いていないか、図形が決まらなければ空である。
 pub(super) fn calc表示中のギズモの取っ手の画素list(
