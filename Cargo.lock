@@ -684,6 +684,7 @@ dependencies = [
 name = "blitz_chunk_editing_core"
 version = "0.1.0"
 dependencies = [
+ "blitz_collision",
  "blitz_design",
  "blitz_editor_core",
  "blitz_math",
