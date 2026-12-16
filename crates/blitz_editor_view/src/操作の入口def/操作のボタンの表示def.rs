@@ -81,12 +81,12 @@ impl 操作のボタンの表示 {
     }
 
     /// 押すと求める操作。ボタンの右クリックのメニューが指す操作でもある。
-    pub(crate) fn 操作(&self) -> 画面から求めた操作 {
+    pub fn 操作(&self) -> 画面から求めた操作 {
         self.操作
     }
 
     /// ボタンに書く名前。
-    pub(crate) fn 名前(&self) -> &str {
+    pub fn 名前(&self) -> &str {
         &self.名前
     }
 
