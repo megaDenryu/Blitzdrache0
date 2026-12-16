@@ -13,7 +13,9 @@ pub struct 読み取った節の参照 {
 
 impl 読み取った節の参照 {
     pub fn from節名とバイト範囲と形(節名: String, 行内のバイト範囲: Range<usize>, 参照の形: 参照の形Kind) -> Self {
-        Self { 節名, 行内のバイト範囲, 参照の形 }
+        Self {
+            節名, 行内のバイト範囲, 参照の形
+        }
     }
 
     pub fn 節名(&self) -> &str {

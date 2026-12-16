@@ -89,6 +89,8 @@ pub(crate) mod 剛体の生の3つ組;
 mod 助詞形の参照;
 #[path = "conform/原文の字句解析.rs"]
 pub(crate) mod 原文の字句解析;
+#[path = "conform/参照の形kind.rs"]
+mod 参照の形kind;
 #[path = "conform/型の分量の経過観察.rs"]
 pub(crate) mod 型の分量の経過観察;
 #[path = "conform/変えたファイルの取得.rs"]
@@ -143,8 +145,6 @@ mod 見出しとの近さ;
 mod 見本の立体の整合;
 #[path = "conform/規約の検査の入口.rs"]
 mod 規約の検査の入口;
-#[path = "conform/参照の形kind.rs"]
-mod 参照の形kind;
 #[path = "conform/親の型を丸ごと受け取る自由関数.rs"]
 pub(crate) mod 親の型を丸ごと受け取る自由関数;
 #[path = "conform/記録の状態def.rs"]
