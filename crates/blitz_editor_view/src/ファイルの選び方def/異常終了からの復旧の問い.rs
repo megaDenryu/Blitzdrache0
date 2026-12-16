@@ -18,7 +18,7 @@ impl ファイルの選び方 {
 
     // OS 標準のメッセージの画面で、戻すか捨てるかを聞く。捨てるを選んだと分かる結果だけを捨てると答え、それ以外(画面を閉じたことを含む)は何も消さない戻すと答える。
     fn 復旧の確認の画面で聞く(名前: &未保存のファイルの名前List) -> 異常終了からの復旧の答え {
-        let 説明 = format!("{}には、前に異常終了したエディターが残した、保存していない変更の自動保存がある。\n\nはい: 戻す\nいいえ: 捨てる", 名前.並べた文());
+        let 説明 = format!("{}には、前回エディターが終了したときに自動保存した変更があります。変更を戻しますか？\n\nはい: 戻す\nいいえ: 捨てる", 名前.並べた文());
         let 選んだもの = MessageDialog::new().set_level(MessageLevel::Warning).set_title("異常終了からの復旧").set_description(説明).set_buttons(MessageButtons::YesNo).show();
         match 選んだもの {
             MessageDialogResult::No => 異常終了からの復旧の答え::捨てる,

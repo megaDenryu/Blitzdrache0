@@ -3,6 +3,7 @@
 //! 聞く理由は、保存先を選ぶ OS 標準の画面が上書きを確認したのは利用者が入力した名前であり、拡張子を補った後の名前ではないためである。確認しないと、補った名前の既存のファイルを、誰も確認しないまま最初の保存が置き換える。
 //! ダイアログへの決め打ちの答えを使う起動は、上書きを確認する相手がいないので、いつも上書きを認める。
 
+use crate::画面の文;
 use blitz_editor_core::{ファイルの拡張子, 保存先};
 use rfd::{MessageButtons, MessageDialog, MessageDialogResult, MessageLevel};
 
@@ -23,10 +24,13 @@ impl ファイルの選び方 {
 
     // OS 標準のメッセージの画面で、補った名前の既存のファイルを上書きしてよいかを聞く。はいと分かる結果だけを上書きの許可とし、画面を閉じたことを含むそれ以外は断る。
     fn 補った名前の上書きを聞く(補った保存先: &保存先) -> bool {
-        let 説明 = format!(
-            "ファイル {} が既にある。\nこれは選んだ名前に拡張子を足した名前であり、保存先を選ぶ画面は、この名前の上書きを確認していない。\n\nはい: 上書きする\nいいえ: 保存先を選ばずに戻る",
-            補った保存先.表示用の表記()
-        );
-        MessageDialog::new().set_level(MessageLevel::Warning).set_title("既にあるファイル").set_description(説明).set_buttons(MessageButtons::YesNo).show() == MessageDialogResult::Yes
+        let 説明 = 画面の文!("拡張子を付けた名前「", 補った保存先.clone(), "」のファイルがすでにあります。上書きしますか？\n\nはい: 上書きする\nいいえ: 保存先を選ばずに戻る");
+        MessageDialog::new()
+            .set_level(MessageLevel::Warning)
+            .set_title("既にあるファイル")
+            .set_description(説明.as表示する文字())
+            .set_buttons(MessageButtons::YesNo)
+            .show()
+            == MessageDialogResult::Yes
     }
 }

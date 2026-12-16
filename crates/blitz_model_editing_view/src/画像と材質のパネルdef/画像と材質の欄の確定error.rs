@@ -32,7 +32,7 @@ pub(crate) enum 画像と材質の欄の確定Error {
     /// 単位の変換が値を受け付けなかった。
     値を使えない {
         /// 受け付けなかった理由の文。ログと詳しい内容のための文である。
-        理由: String,
+        理由: 単位変換Error,
     },
 }
 
@@ -87,6 +87,6 @@ impl From<材質の係数の生成Error> for 画像と材質の欄の確定Error
 
 impl From<単位変換Error> for 画像と材質の欄の確定Error {
     fn from(エラー: 単位変換Error) -> Self {
-        Self::値を使えない { 理由: エラー.to_string() }
+        Self::値を使えない { 理由: エラー }
     }
 }

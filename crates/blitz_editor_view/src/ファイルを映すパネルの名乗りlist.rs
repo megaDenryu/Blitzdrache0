@@ -66,7 +66,7 @@ impl ファイルを映すパネルの名乗りList {
     pub fn 題名(&self, 識別子: ファイルを映すパネルの識別子) -> Cow<'static, str> {
         match self.find識別子の名乗り(識別子) {
             Some(名乗り) => Cow::Borrowed(名乗り.題名()),
-            None => Cow::Owned(識別子.表記().to_string()),
+            None => Cow::Borrowed("登録されていないパネル"),
         }
     }
 

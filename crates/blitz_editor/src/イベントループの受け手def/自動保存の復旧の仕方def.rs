@@ -9,7 +9,8 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{お知らせの文, ファイルの選び方, 未保存のファイルの名前List, 異常終了からの復旧の答え};
 use blitz_editor_web_core::自動保存の復旧;
 
-use crate::保存のお知らせの文::{自動保存の失敗のお知らせの文, 自動保存の失敗をログへ書く};
+use crate::保存のお知らせの文::自動保存の失敗のお知らせの文;
+use crate::自動保存の失敗の記録::自動保存の失敗をログへ書く;
 
 /// 自動保存の復旧の仕方とは、自動保存のファイルを使う起動が、前の起動が残したファイルを見つけたときに、利用者へ問うか、問わずに全部戻すかの区別のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]

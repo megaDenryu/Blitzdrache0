@@ -1,6 +1,7 @@
 //! Web画面の表示: 層6が Web の画面のパネルへ渡す、ゲートウェイの動きと、利用者が希望している設定の組。文は層6が組み、層4は並べて出すだけである。
 //! 希望の設定は、今効いている待ち受けと分けて持つ。希望が「同じネットワーク」でも、オフラインで「このPCだけ」へ代えて起動していることがあるためである。
 
+use crate::画面の文;
 use blitz_design::{MValueObject, M不変Data};
 
 use super::web配信の設定def::Web配信の設定;
@@ -10,7 +11,7 @@ use super::web配信の設定def::Web配信の設定;
 pub struct Web配信中の情報 {
     配信のurlの文: String,
     待ち受けの文: String,
-    代えた理由の文list: Vec<String>, // 希望のまま起動したときは空
+    代えた理由の文list: Vec<画面の文>, // 希望のまま起動したときは空
 }
 
 impl M不変Data for Web配信中の情報 {}
@@ -18,7 +19,7 @@ impl MValueObject for Web配信中の情報 {}
 
 impl Web配信中の情報 {
     /// 配信の URL の文と、今効いている待ち受けの文と、代えて起動した理由の文の並び(希望のまま起動したなら空)から作る。
-    pub fn from配信のurlの文と待ち受けの文と代えた理由の文list(配信のurlの文: String, 待ち受けの文: String, 代えた理由の文list: Vec<String>) -> Self {
+    pub fn from配信のurlの文と待ち受けの文と代えた理由の文list(配信のurlの文: String, 待ち受けの文: String, 代えた理由の文list: Vec<画面の文>) -> Self {
         Self {
             配信のurlの文,
             待ち受けの文,
@@ -37,7 +38,7 @@ impl Web配信中の情報 {
     }
 
     /// 希望と違う待ち受けで起動した理由の文の並び。希望のまま起動したなら空。
-    pub fn 代えた理由の文list(&self) -> &[String] {
+    pub fn 代えた理由の文list(&self) -> &[画面の文] {
         &self.代えた理由の文list
     }
 }
@@ -48,7 +49,7 @@ pub enum Web配信の状態 {
     /// 動いている。
     動いている(Web配信中の情報),
     /// 動いていない。理由の文を持つ。
-    動いていない(String),
+    動いていない(画面の文),
 }
 
 impl M不変Data for Web配信の状態 {}

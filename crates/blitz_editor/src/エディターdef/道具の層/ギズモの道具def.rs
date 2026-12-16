@@ -33,7 +33,6 @@ use super::super::ファイルに揃える表示def::ファイルに揃える表
 use super::super::編集中のタブのファイルdef::編集中のタブにするもの;
 use super::{ギズモの線を置くときに借りるもの, 道具が借りるもの, 道具の操作Result};
 use crate::シーンビューの集まりdef::シーンビューの集まり;
-use crate::誤りを画面の理由にするdef::誤りを画面の理由にする;
 use crate::起動の入口::ギズモの取っ手の画素;
 use ギズモで動かす対象def::ギズモで動かす対象;
 use ギズモのドラッグdef::ギズモのドラッグ;
@@ -133,7 +132,7 @@ impl ギズモの道具 {
             return 道具の操作Result::表示は変わらない;
         };
         let 作った結果 = ドラッグ.try_into置き換えるコマンド(借りるもの.開いた.読む(&借りるもの.開いているファイルの管理).map(開いている編集ファイル::ファイル));
-        let Some(作った結果) = 作った結果.map_err(|誤り| 誤り.to画面の理由()).transpose() else {
+        let Some(作った結果) = 作った結果.transpose() else {
             return 道具の操作Result::表示が変わる;
         };
         let Some(コマンド) = 借りるもの

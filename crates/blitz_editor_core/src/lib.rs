@@ -504,7 +504,7 @@ pub use 編集できるファイルdef::編集できるファイル;
 pub use 編集ファイルの更新番号def::編集ファイルの更新番号;
 pub use 編集ファイルを開くerror::編集ファイルを開くError;
 pub use 自動で書き戻すファイルdef::自動で書き戻すファイル;
-pub use 自動保存error::自動保存Error;
+pub use 自動保存error::{自動保存Error, 自動保存の操作};
 pub use 自動保存error_list::自動保存ErrorList;
 pub use 自動保存の使い方def::自動保存の使い方;
 pub use 自動保存の候補list::自動保存の候補List;
