@@ -12,7 +12,6 @@ use blitz_design::{MValueObject, M不変Data};
 pub(crate) use self::表の頁def::表の頁;
 pub(crate) use self::表を置いた後のパネルの空きdef::{はみ出した向き, 表を置いた後のパネルの空き, 頁の収まり};
 
-/// 表の見せ方とは、カタログの画面が、見本の表の全部を両方向スクロールに入れて見せるか、表の頁を1つだけスクロールに入れずに見せるかの区別のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum 表の見せ方 {
     全部をスクロールで見せる,

@@ -7,7 +7,6 @@ use super::骨の行の種類def::骨の行の種類;
 use crate::選んだ骨def::選んだ骨;
 use crate::骨の木の行def::骨の木の行;
 
-/// 骨の行の材料とは、骨の行の種類・見出しに出す文字・親からの深さ・選んでいる骨か・印を出す時刻の組のことである。
 pub(super) struct 骨の行の材料 {
     pub(super) 種類: 骨の行の種類,
     pub(super) 見出し: String,

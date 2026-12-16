@@ -15,7 +15,6 @@ impl 置いた順の位置 {
         Self(位置)
     }
 
-    /// 先頭の位置(0)を返す。
     pub(crate) fn 先頭() -> Self {
         Self(0)
     }

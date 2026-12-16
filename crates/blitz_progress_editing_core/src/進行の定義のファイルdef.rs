@@ -14,12 +14,10 @@ impl M不変Data for 進行の定義のファイル {}
 impl MValueObject for 進行の定義のファイル {}
 
 impl 進行の定義のファイル {
-    /// 進行の定義から作る。
     pub fn new(定義: 進行の定義) -> Self {
         Self { 定義 }
     }
 
-    /// 包んだ進行の定義。
     pub fn 定義(&self) -> &進行の定義 {
         &self.定義
     }

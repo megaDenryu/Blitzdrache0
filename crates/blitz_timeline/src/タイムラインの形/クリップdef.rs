@@ -17,12 +17,10 @@ impl M不変Data for クリップ {}
 impl MValueObject for クリップ {}
 
 impl クリップ {
-    /// 区間と種類の名前と種類のデータから、クリップを作る。
     pub fn from区間と種類とデータ(区間: クリップの区間, 種類: Option<種類の名前>, データ: 種類のデータ) -> Self {
         Self { 区間, 種類, データ }
     }
 
-    /// クリップが占める区間。
     pub fn 区間(&self) -> &クリップの区間 {
         &self.区間
     }

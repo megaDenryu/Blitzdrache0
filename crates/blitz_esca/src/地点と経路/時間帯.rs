@@ -63,7 +63,6 @@ impl 閉じている時間帯 {
     }
 }
 
-/// 閉じている時間帯の指定が不変条件を満たさなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 閉じている時間帯の生成Error {
     #[error("閉じている時間帯の始まり{始まり:?}が終わり{終わり:?}より前でない(始まりは終わりより前でなければならない)")]

@@ -41,7 +41,6 @@ pub(super) struct ファイルに揃える表示 {
 }
 
 impl ファイルに揃える表示 {
-    /// ファイルを開いていない状態の、何も映していない表示。
     pub(super) fn empty() -> Self {
         Self {
             道路: 道路の編集::default(),
@@ -52,7 +51,6 @@ impl ファイルに揃える表示 {
         }
     }
 
-    /// 道路の点を左ボタンで押しているか。
     pub(super) fn 道路の点を押しているか(&self) -> bool {
         self.道路.押しているか()
     }

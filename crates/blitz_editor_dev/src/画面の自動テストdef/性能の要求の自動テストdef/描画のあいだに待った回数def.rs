@@ -17,12 +17,10 @@ impl M不変Data for 描画の後に読んだ完了待ちの累計 {}
 impl MValueObject for 描画の後に読んだ完了待ちの累計 {}
 
 impl 描画の後に読んだ完了待ちの累計 {
-    /// 観測を読み戻す前に読んだ累計を置き換えた値。
     pub(crate) fn with読み戻しの前(self, 読み戻しの前: u64) -> Self {
         Self { 読み戻しの前, ..self }
     }
 
-    /// 観測を読み戻した後に読んだ累計を置き換えた値。
     pub(crate) fn with読み戻しの後(self, 読み戻しの後: u64) -> Self {
         Self { 読み戻しの後, ..self }
     }

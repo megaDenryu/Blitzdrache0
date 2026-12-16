@@ -33,7 +33,6 @@ impl 合成したインスタンスの識別子の控え {
         ゲームオブジェクトの識別子::from番号(self.次の番号.unwrap_or(u32::MAX))
     }
 
-    /// 今の世界にある物に無い物の識別子を捨てる。
     pub(super) fn 無くなった物を捨てる(&mut self, 今の物set: &BTreeSet<&置いた建物か動物の識別子>) {
         self.識別子map.retain(|物, _| 今の物set.contains(物));
     }

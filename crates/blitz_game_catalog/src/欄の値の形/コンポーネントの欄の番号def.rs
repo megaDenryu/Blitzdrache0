@@ -15,12 +15,10 @@ impl M不変Data for コンポーネントの欄の番号 {}
 impl MValueObject for コンポーネントの欄の番号 {}
 
 impl コンポーネントの欄の番号 {
-    /// 番号から作る。
     pub const fn from番号(番号: u32) -> Self {
         Self(番号)
     }
 
-    /// 番号。
     pub const fn 番号(&self) -> u32 {
         self.0
     }

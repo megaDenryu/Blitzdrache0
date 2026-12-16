@@ -43,12 +43,9 @@ impl Web配信中の情報 {
     }
 }
 
-/// Web配信の状態とは、ゲートウェイが動いているか、動いていない(理由の文を持つ)かのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Web配信の状態 {
-    /// 動いている。
     動いている(Web配信中の情報),
-    /// 動いていない。理由の文を持つ。
     動いていない(画面の文),
 }
 
@@ -66,12 +63,10 @@ impl M不変Data for Web画面の表示 {}
 impl MValueObject for Web画面の表示 {}
 
 impl Web画面の表示 {
-    /// ゲートウェイの動きと、希望の設定から作る。
     pub fn new(動き: Web配信の状態, 希望の設定: Option<Web配信の設定>) -> Self {
         Self { 動き, 希望の設定 }
     }
 
-    /// ゲートウェイの動き。
     pub fn 動き(&self) -> &Web配信の状態 {
         &self.動き
     }

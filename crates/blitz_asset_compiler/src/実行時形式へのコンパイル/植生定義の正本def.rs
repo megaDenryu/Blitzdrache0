@@ -25,7 +25,6 @@ pub(crate) enum 植生の実体 {
     部品を組み立てて散らす(部品の組み立て規則Kind), // 樫のように複数の部品から組む木を登録する選択肢
 }
 
-/// 植生定義の正本1件。
 #[derive(Clone, Copy)]
 pub(crate) struct 植生定義の正本 {
     pub 識別子: &'static str,

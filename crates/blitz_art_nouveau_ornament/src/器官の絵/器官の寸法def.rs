@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 器官の寸法とは、器官の長さと幅の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 器官の寸法 {
     長さ: f64,
@@ -18,7 +17,6 @@ impl 器官の寸法 {
         Self { 長さ, 幅: 0.0 }
     }
 
-    /// 幅を指定した寸法を返す。
     #[must_use]
     pub const fn with幅(self, 幅: f64) -> Self {
         Self { 幅, ..self }

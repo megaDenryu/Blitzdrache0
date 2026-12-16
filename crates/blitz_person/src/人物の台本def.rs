@@ -20,7 +20,6 @@ impl 人物の台本 {
         Self { 識別子, 場面list }
     }
 
-    /// 人物の識別子。
     pub fn 識別子(&self) -> &人物の識別子 {
         &self.識別子
     }
@@ -30,7 +29,6 @@ impl 人物の台本 {
         &self.場面list
     }
 
-    /// 識別子と場面のListに分けて渡す。
     pub fn into識別子と場面list(self) -> (人物の識別子, Vec<台本の場面>) {
         (self.識別子, self.場面list)
     }

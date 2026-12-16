@@ -17,7 +17,6 @@ impl<値: Clone> M不変Data for チャンクごとの値<値> {}
 impl<値: Clone + PartialEq> MValueObject for チャンクごとの値<値> {}
 
 impl<値: Clone> チャンクごとの値<値> {
-    /// 区画割りの全部のチャンクの値を、チャンクの格子点の範囲から求めて作る。
     pub fn 範囲ごとに求めて作る(区画割り: 世界の区画割り, 求め方: impl FnMut(チャンクの格子点の範囲) -> 値) -> Self {
         Self {
             区画割り,
@@ -25,7 +24,6 @@ impl<値: Clone> チャンクごとの値<値> {
         }
     }
 
-    /// 区画割り。
     pub fn 区画割り(&self) -> 世界の区画割り {
         self.区画割り
     }

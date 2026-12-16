@@ -11,12 +11,10 @@ impl M不変Data for 面の角の番号 {}
 impl MValueObject for 面の角の番号 {}
 
 impl 面の角の番号 {
-    /// 面の角の列の中の添字から面の角の番号を作る。クレート内部だけが使う。
     pub(crate) const fn from添字(添字: usize) -> Self {
         Self(添字)
     }
 
-    /// 面の角の番号を、列の中の添字で読む。
     pub const fn 添字(&self) -> usize {
         self.0
     }

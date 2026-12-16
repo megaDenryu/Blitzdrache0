@@ -9,7 +9,6 @@ use blitz_editor_core::座標軸;
 
 use crate::ギズモの操作Kind;
 
-/// ギズモの取っ手とは、ギズモの操作の種類と、その種類の取っ手の軸(x・y・z のどれか)の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ギズモの取っ手 {
     種類: ギズモの操作Kind,
@@ -20,12 +19,10 @@ impl M不変Data for ギズモの取っ手 {}
 impl MValueObject for ギズモの取っ手 {}
 
 impl ギズモの取っ手 {
-    /// ギズモの操作の種類と取っ手の軸から作る。
     pub fn new(種類: ギズモの操作Kind, 軸: 座標軸) -> Self {
         Self { 種類, 軸 }
     }
 
-    /// 取っ手のギズモの操作の種類。
     pub fn 操作の種類(&self) -> ギズモの操作Kind {
         self.種類
     }

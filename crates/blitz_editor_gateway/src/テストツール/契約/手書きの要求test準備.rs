@@ -7,7 +7,6 @@ use std::time::Duration;
 
 use super::受け取った応答test準備::受け取った応答;
 
-/// 手書きの要求の方法。
 #[derive(Clone, Copy)]
 pub(crate) enum 要求の方法 {
     Get,

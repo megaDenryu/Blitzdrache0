@@ -8,13 +8,11 @@ use std::collections::HashMap;
 use super::構造変更の予約Error;
 use crate::{ゲーム世界の実行時個体ID, 個体構成要素, 個体構成要素格納先};
 
-/// 積んだ命令を前から適用した後に、その個体がこの型を持つか。
 enum 命令適用後の所持状態 {
     所持あり,
     所持なし,
 }
 
-/// 型Tの予約に積んだ命令を前から適用した後の、個体ごとの所持状態。
 #[derive(Default)]
 pub(super) struct 個体ごとの命令適用後の所持状態 {
     命令適用後の所持状態map: HashMap<ゲーム世界の実行時個体ID, 命令適用後の所持状態>,
@@ -49,7 +47,6 @@ impl 個体ごとの命令適用後の所持状態 {
         self.命令適用後の所持状態map.insert(個体, 命令適用後の所持状態::所持なし);
     }
 
-    /// 保持した所持状態を全部捨てる。
     pub(super) fn 空にする(&mut self) {
         self.命令適用後の所持状態map.clear();
         self.先頭の命令が追加の個体list.clear();

@@ -13,7 +13,6 @@ impl M不変Data for 印のフレームError {}
 impl MValueObject for 印のフレームError {}
 
 impl 印のフレームError {
-    /// 報告の行に入れる、項目の名前と説明。
     pub(crate) fn 表記(&self) -> String {
         let (項目, 説明) = match self {
             Self::地面より上の印が見えなかった(説明) => ("地面より上へ出した注視点の印が平行投影のシーンビューに見えなかった", 説明),

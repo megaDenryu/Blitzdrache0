@@ -16,7 +16,6 @@ pub(crate) struct 止まった所Map {
 impl M共有される不変Data for 止まった所Map {}
 
 impl 止まった所Map {
-    /// インスタンスの識別子とその止まった所の組から作る。
     pub(crate) fn from止まった所list(止まった所list: impl IntoIterator<Item = (ゲームオブジェクトの識別子, いちばん外側のインスタンスの止まった所)>) -> Self {
         Self {
             止まった所map: 止まった所list.into_iter().collect(),

@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::欄の名前;
 
-/// 型とコンポーネントの記述の生成Errorとは、ゲームの物の型の記述かゲームのコンポーネントの記述を、渡した欄から作れない理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum 型とコンポーネントの記述の生成Error {
     /// 1つの記述の欄の名前と旧名の中に、同じ名前が2つある。プレハブに保存した名前がどの欄に当たるかが決まらない。

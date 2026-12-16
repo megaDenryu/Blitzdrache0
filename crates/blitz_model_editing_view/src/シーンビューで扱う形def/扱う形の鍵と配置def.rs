@@ -23,12 +23,10 @@ impl M不変Data for 扱う形の鍵と配置 {}
 impl MValueObject for 扱う形の鍵と配置 {}
 
 impl 扱う形の鍵と配置 {
-    /// 扱う形の鍵と、形を置くモデルの配置から作る。
     pub(crate) fn from鍵と配置(鍵: シーンビューで扱う形の鍵, 配置: モデルの配置) -> Self {
         Self { 鍵, 配置 }
     }
 
-    /// 扱う形の鍵。
     pub fn 鍵(&self) -> シーンビューで扱う形の鍵 {
         self.鍵
     }

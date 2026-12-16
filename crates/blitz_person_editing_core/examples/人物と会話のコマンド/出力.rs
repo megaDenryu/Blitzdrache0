@@ -9,19 +9,14 @@ use crate::コマンド名::コマンド名;
 
 pub(super) const 出力の接頭辞: &str = "[人物と会話のコマンド]";
 
-/// 出力できる結果とは、コマンド1つの結果であり、人が読む行のListと JSON の値の両方に書き表せるもののことである。
 pub(super) trait 出力できる結果 {
-    /// この結果の JSON の値。
     fn to出力のjson(&self) -> Value;
-    /// この結果の、人が読む行のList。
     fn to人が読む行list(&self) -> Vec<String>;
-    /// この結果を出した後の終了コード。
     fn 終了コード(&self) -> ExitCode {
         ExitCode::SUCCESS
     }
 }
 
-/// この関数は、結果を、出力の形に従って標準出力へ書き、結果が決める終了コードを返す。
 pub(super) fn print結果(結果: &dyn 出力できる結果, 形: 出力の形) -> ExitCode {
     match 形 {
         出力の形::Json => println!("{:#}", 結果.to出力のjson()),

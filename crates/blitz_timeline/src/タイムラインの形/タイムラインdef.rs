@@ -16,12 +16,10 @@ impl M不変Data for タイムライン {}
 impl MValueObject for タイムライン {}
 
 impl タイムライン {
-    /// トラックの並びから、タイムラインを作る。
     pub fn fromトラックlist(トラックlist: Vec<トラック>) -> Self {
         Self { トラックlist }
     }
 
-    /// タイムラインのトラックの並び。
     pub fn トラックlist(&self) -> &[トラック] {
         &self.トラックlist
     }

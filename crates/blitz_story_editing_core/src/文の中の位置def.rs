@@ -12,7 +12,6 @@ impl M不変Data for 文の中の位置 {}
 impl MValueObject for 文の中の位置 {}
 
 impl 文の中の位置 {
-    /// 先頭から数えた文字の数から位置を作る。
     pub fn new(先頭から数えた文字数: usize) -> Self {
         Self { 先頭から数えた文字数 }
     }

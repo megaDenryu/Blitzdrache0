@@ -8,19 +8,14 @@ use serde::Serialize;
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "種類")]
 pub enum ブロックの中身の表示用の素データ {
-    /// 地の文。
     地の文 {
-        /// 地の文の文。
         文: String,
     },
-    /// 台詞。
     台詞 {
         /// 台詞の話者の識別子。話者を決めていないときは null である。
         話者識別子: Option<String>,
-        /// 台詞の文。
         文: String,
     },
-    /// 場面の区切り。
     場面区切り,
 }
 

@@ -21,7 +21,6 @@ pub struct 二重線の輪郭 {
 impl M不変Data for 二重線の輪郭 {}
 
 impl 二重線の輪郭 {
-    /// 始点から始まる、区間がまだ無い輪郭を作る。
     pub fn from始点(始点: 点) -> Self {
         Self { 今の点: 始点, 区間list: Vec::new() }
     }
@@ -32,7 +31,6 @@ impl 二重線の輪郭 {
         self.with刻み付きの直線(終点, 直線の既定の刻み数)
     }
 
-    /// 今の点から終点へ、刻み数の点に刻む直線の区間を足した輪郭。
     #[must_use]
     pub fn with刻み付きの直線(mut self, 終点: 点, 刻み数: u32) -> Self {
         self.区間list.push(輪郭の区間::直線 { 始点: self.今の点, 終点, 刻み数 });
@@ -40,7 +38,6 @@ impl 二重線の輪郭 {
         self
     }
 
-    /// 今の点から終点へ、刻み数の点に刻む三次曲線の区間を足した輪郭。
     #[must_use]
     pub fn with曲線(mut self, 制御点1: 点, 制御点2: 点, 終点: 点, 刻み数: u32) -> Self {
         self.区間list.push(輪郭の区間::曲線 {
@@ -59,7 +56,6 @@ impl 二重線の輪郭 {
         self.to二重線(間隔, true)
     }
 
-    /// 外の線と内の線を、どちらも両端を閉じない折れ線にした二重線。
     pub fn to開いた二重線(&self, 間隔: f64) -> 二重線 {
         self.to二重線(間隔, false)
     }

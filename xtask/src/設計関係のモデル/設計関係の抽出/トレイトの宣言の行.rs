@@ -15,7 +15,6 @@ use crate::conform::設計オントロジーの規約検査::行の照合::{先�
 
 use super::保証範囲の外の構文def::保証範囲の外の構文;
 
-/// `trait` の宣言1件。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct トレイトの宣言 {
     名前: String,
@@ -28,7 +27,6 @@ impl トレイトの宣言 {
         Self { 名前, 上位トレイト一覧 }
     }
 
-    /// トレイトの名前を読む。
     pub fn 名前(&self) -> &str {
         &self.名前
     }
@@ -39,12 +37,9 @@ impl トレイトの宣言 {
     }
 }
 
-/// 見出しを読んだ答え。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum トレイトの宣言の読み取り {
-    /// その行は `trait` の見出しの書き出しではない。
     宣言でない,
-    /// 名前と上位トレイトを読めた。
     読めた(トレイトの宣言),
     /// `trait` の宣言ではあるが、抽出器の保証範囲の外である。
     保証範囲の外(保証範囲の外の構文),

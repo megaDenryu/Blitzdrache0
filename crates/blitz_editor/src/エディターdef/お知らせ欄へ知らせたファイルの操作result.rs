@@ -34,12 +34,10 @@ impl お知らせ欄へ知らせたファイルの操作Result {
         }
     }
 
-    /// ファイルの操作Result。
     pub(in crate::エディターdef) fn 結果(&self) -> &ファイルの操作Result<世界のファイルのreadError> {
         &self.結果
     }
 
-    /// ファイルの操作Resultを渡し切る。
     pub(in crate::エディターdef) fn into結果(self) -> ファイルの操作Result<世界のファイルのreadError> {
         self.結果
     }
@@ -49,7 +47,6 @@ impl お知らせ欄へ知らせたファイルの操作Result {
         self.作ったか開いたファイル
     }
 
-    /// 操作と結果をお知らせ欄へ出したら、お知らせ欄が変わったか。
     pub(in crate::エディターdef) fn お知らせ欄が変わったか(&self) -> bool {
         self.お知らせ欄が変わったか
     }

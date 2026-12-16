@@ -57,22 +57,18 @@ impl メッシュの辺List {
         &self.辺list[番号.添字()]
     }
 
-    /// 辺を、番号とともに並び順に取り出す。
     pub fn iter辺の番号と辺(&self) -> impl Iterator<Item = (辺の番号, &メッシュの辺)> {
         self.辺list.iter().enumerate().map(|(添字, 辺)| (辺の番号::from添字(添字), 辺))
     }
 
-    /// 辺を並び順に取り出す。
     pub fn iter(&self) -> std::slice::Iter<'_, メッシュの辺> {
         self.辺list.iter()
     }
 
-    /// 辺の数。
     pub fn len(&self) -> usize {
         self.辺list.len()
     }
 
-    /// 辺が1つも無いか。
     pub fn is_empty(&self) -> bool {
         self.辺list.is_empty()
     }

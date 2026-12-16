@@ -1,6 +1,5 @@
 //! コマンド名: 人物と会話のコマンドの4つの名前と、名前ごとの受け付ける引数と使い方の1行。コマンドの名前の文字列は、このファイルだけが持つ。
 
-/// コマンド名とは、この入口が走らせる4つのコマンドのどれかを表す選択肢のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum コマンド名 {
     検査,
@@ -12,7 +11,6 @@ pub(super) enum コマンド名 {
 impl コマンド名 {
     pub(super) const 全部: [Self; 4] = [Self::検査, Self::判定, Self::場面の表, Self::台詞の一覧];
 
-    /// コマンドを走らせるときに書く名前。
     pub(super) fn 文字列(&self) -> &'static str {
         match self {
             Self::検査 => "check-people",

@@ -11,7 +11,6 @@ use crate::vulkan::個体変換バッファ::個体レコード参照;
 use crate::vulkan::材質資源表::大域材質ID;
 
 impl 描画対象資源 {
-    /// そのスロット番号の材質のIDを返す。持たなければ`None`。
     pub(in crate::renderer::描画束一覧def::シーン描画資源def) fn 材質スロット番号から大域材質idを参照する(&self, スロット番号: u32) -> Option<大域材質ID> {
         self.スロット別材質id.スロット番号で参照する(スロット番号)
     }

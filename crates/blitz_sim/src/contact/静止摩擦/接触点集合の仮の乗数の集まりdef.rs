@@ -12,7 +12,6 @@ use super::接触点の仮の接線の乗数def::接触点の仮の接線の乗�
 use super::接触点集合の円錐::接触点集合の静止摩擦の仮の集計;
 use crate::xpbd::ラグランジュ乗数;
 
-/// 接触点集合1つの仮の乗数の集まり。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 接触点集合の仮の乗数の集まり {
     点ごとの仮の接線の乗数: [接触点の仮の接線の乗数; 接触点の上限],

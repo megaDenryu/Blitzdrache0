@@ -12,12 +12,10 @@ impl M不変Data for 登場人物名 {}
 impl MValueObject for 登場人物名 {}
 
 impl 登場人物名 {
-    /// 文字列から登場人物名を作る。
     pub fn new(文字列: String) -> Self {
         Self { 文字列 }
     }
 
-    /// 名前の文字列。
     pub fn 文字列(&self) -> &str {
         &self.文字列
     }

@@ -8,7 +8,6 @@ use winit::keyboard::PhysicalKey;
 
 use crate::起動の入口::メインのウインドウへのキーの操作;
 
-/// 振り分けるキーの出来事とは、キーボード上の物理位置と、押したか離したかと、押し続けによる繰り返しかの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::再生の層の実装def) struct 振り分けるキーの出来事 {
     キー: PhysicalKey,
@@ -20,7 +19,6 @@ impl M不変Data for 振り分けるキーの出来事 {}
 impl MValueObject for 振り分けるキーの出来事 {}
 
 impl 振り分けるキーの出来事 {
-    /// 人がキーを操作したときの winit のキーの出来事から作る。
     pub(super) fn from_winitのキーの出来事(出来事: &KeyEvent) -> Self {
         Self {
             キー: 出来事.physical_key,
@@ -42,17 +40,14 @@ impl 振り分けるキーの出来事 {
         }
     }
 
-    /// キーボード上の物理位置。
     pub(super) fn キー(&self) -> PhysicalKey {
         self.キー
     }
 
-    /// 押したか離したか。
     pub(super) fn 状態(&self) -> ElementState {
         self.状態
     }
 
-    /// 押し続けたために繰り返し送られた押し下げか。
     pub(super) fn 繰り返しか(&self) -> bool {
         self.繰り返しか
     }

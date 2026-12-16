@@ -10,7 +10,6 @@ use blitz_game_host::{カメラ操作の適用の方式, 刻みの進め方の�
 use blitz_running_world::{ウォームアップフレーム数, 先に確保する標本の本数};
 use blitz_world_execution::ホストが使う名前::ゲーム操作の適用の方式;
 
-/// 起動時に指定できる実行モード。
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum 起動モード {
     無期限実行,                                // ユーザーが閉じるまで無期限に実行する

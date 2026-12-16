@@ -6,7 +6,6 @@ use std::fmt;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct ポート番号(u16);
 
-/// ポート番号の生成Errorとは、ポート番号として受け付けられない理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum ポート番号の生成Error {
     /// 0 は OS に選ばせる指定であり、ポート番号にしない。
@@ -23,7 +22,6 @@ impl ポート番号 {
         Ok(Self(番号))
     }
 
-    /// 番号。
     pub fn 番号(&self) -> u16 {
         self.0
     }

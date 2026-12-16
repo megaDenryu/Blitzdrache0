@@ -16,7 +16,6 @@ use super::usage::バッファ用途の写像::{書き込みを含むか, 状態
 use super::パスリソース使用::パスリソース使用;
 use crate::vulkan::graph::バッファ状態::バッファ状態;
 
-/// 1つのバッファハンドルに対する用途の切り替え(前状態→今状態)。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct バッファバリア記述 {
     pub(crate) ハンドル: バッファハンドル,

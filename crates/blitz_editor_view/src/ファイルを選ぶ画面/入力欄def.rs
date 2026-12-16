@@ -3,7 +3,6 @@
 
 use super::最後に入力した欄kind::最後に入力した欄Kind;
 
-/// 入力欄とは、ファイルを選ぶ画面の名前の欄と新しいフォルダーの名前の欄の文字と、最後に入力した欄のことである。
 #[derive(Debug, Default)]
 pub(super) struct 入力欄 {
     名前: String,
@@ -12,23 +11,19 @@ pub(super) struct 入力欄 {
 }
 
 impl 入力欄 {
-    /// 名前の欄の文字。
     pub(super) fn 名前(&self) -> &str {
         &self.名前
     }
 
-    /// 新しいフォルダーの名前の欄の文字。
     pub(super) fn 新しいフォルダーの名前(&self) -> &str {
         &self.新しいフォルダーの名前
     }
 
-    /// 名前の欄に文字を打った。
     pub(super) fn 名前を打つ(&mut self, 名前: String) {
         self.名前 = 名前;
         self.最後に入力した欄 = 最後に入力した欄Kind::名前の欄;
     }
 
-    /// 新しいフォルダーの名前の欄に文字を打った。
     pub(super) fn 新しいフォルダーの名前を打つ(&mut self, 名前: String) {
         self.新しいフォルダーの名前 = 名前;
         self.最後に入力した欄 = 最後に入力した欄Kind::新しいフォルダーの名前の欄;
@@ -39,7 +34,6 @@ impl 入力欄 {
         self.名前 = 名前;
     }
 
-    /// 新しいフォルダーの名前の欄を空にする。
     pub(super) fn 新しいフォルダーの名前を空にする(&mut self) {
         self.新しいフォルダーの名前.clear();
     }

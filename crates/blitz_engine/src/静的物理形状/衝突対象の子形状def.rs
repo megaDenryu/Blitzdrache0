@@ -12,7 +12,6 @@ use blitz_math::ローカル;
 
 use super::子形状識別子def::子形状識別子;
 
-/// 1つの衝突対象を成す直方体1件と、その対象の中での識別子。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 衝突対象の子形状 {
     識別子: 子形状識別子,
@@ -31,7 +30,6 @@ impl 衝突対象の子形状 {
         }
     }
 
-    /// この子形状が属する衝突対象の中での識別子。
     pub fn 識別子(&self) -> 子形状識別子 {
         self.識別子
     }

@@ -42,7 +42,6 @@ impl 描画アセットの控え {
         self.控えmap.contains_key(&識別子)
     }
 
-    /// 読めたアセットと、それを記録した時点の変更番号。
     pub(crate) fn find読んだアセット(&self, 識別子: アセットの識別子) -> Option<(描画の控えの変更番号, &読んだアセット)> {
         let 控えた = self.控えmap.get(&識別子)?;
         Some((控えた.変更番号, 控えた.結果.as_ref().ok()?))

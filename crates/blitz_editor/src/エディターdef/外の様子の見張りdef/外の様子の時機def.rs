@@ -38,7 +38,6 @@ impl 外の様子の時機 {
         self.フォーカスを得た直後か
     }
 
-    /// 外の様子を調べる時か。
     pub(super) fn 調べる時か(&self, 今: Instant) -> bool {
         self.次に調べる時刻.is_some_and(|時刻| 時刻 <= 今)
     }

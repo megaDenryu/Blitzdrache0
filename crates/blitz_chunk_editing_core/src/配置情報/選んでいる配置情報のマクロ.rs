@@ -21,7 +21,6 @@ macro_rules! 選んでいる配置情報を作る [
         impl blitz_design::MValueObject for 選んでいる配置情報 {}
 
         impl 選んでいる配置情報 {
-            /// 選んでいる配置情報の種類の表示名。
             pub fn 種類の表示名(&self) -> $crate::配置情報の種類の表示名 {
                 match self {
                     $(Self::$種類(_) => <$crate::$格納先 as $crate::配置情報格納先>::種類の表示名,)+

@@ -40,25 +40,21 @@ impl 人物定義 {
         }
     }
 
-    /// プロフィールを置き換えた人物定義。
     #[must_use]
     pub fn withプロフィール(self, プロフィール: 人物のプロフィール) -> Self {
         Self { プロフィール, ..self }
     }
 
-    /// つながりを置き換えた人物定義。
     #[must_use]
     pub fn withつながり(self, つながり: 人物のつながり) -> Self {
         Self { つながり, ..self }
     }
 
-    /// RPG の会話を置き換えた人物定義。
     #[must_use]
     pub fn with_rpgの会話(self, rpgの会話: 人物のRPGの会話) -> Self {
         Self { rpgの会話, ..self }
     }
 
-    /// 4つの区切りから作る。
     pub fn from4つの区切り(見出し: 人物の見出し, プロフィール: 人物のプロフィール, つながり: 人物のつながり, rpgの会話: 人物のRPGの会話) -> Self {
         Self {
             見出し, プロフィール, つながり, rpgの会話
@@ -70,22 +66,18 @@ impl 人物定義 {
         (self.見出し, self.プロフィール, self.つながり, self.rpgの会話)
     }
 
-    /// 見出し。
     pub fn 見出し(&self) -> &人物の見出し {
         &self.見出し
     }
 
-    /// プロフィール。
     pub fn プロフィール(&self) -> &人物のプロフィール {
         &self.プロフィール
     }
 
-    /// つながり。
     pub fn つながり(&self) -> &人物のつながり {
         &self.つながり
     }
 
-    /// RPG の会話。
     pub fn rpgの会話(&self) -> &人物のRPGの会話 {
         &self.rpgの会話
     }

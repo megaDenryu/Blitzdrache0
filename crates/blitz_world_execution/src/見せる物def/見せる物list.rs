@@ -16,7 +16,6 @@ impl blitz_design::M不変Data for 見せる物List {}
 impl blitz_design::M観測結果 for 見せる物List {}
 
 impl 見せる物List {
-    /// 見せる物を1つも持たない一覧。
     pub fn empty() -> Self {
         Self { 物list: Vec::new() }
     }
@@ -37,7 +36,6 @@ impl 見せる物List {
         &self.物list
     }
 
-    /// 名前の見せる物があれば貸す。
     pub fn find物(&self, 物の名前: &見せる物の名前) -> Option<&見せる物> {
         self.物list.iter().find(|物| 物.名前() == 物の名前)
     }

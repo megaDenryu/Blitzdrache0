@@ -17,12 +17,10 @@ blitz_file::パスの木! {
         圧縮前のhdr画像(フレームダンプの名前の頭): ファイルの雛形 = "{}.hdr32",
         /// 最終深度(単精度リトルエンディアン連結)。
         最終深度(フレームダンプの名前の頭): ファイルの雛形 = "{}.depth32",
-        /// 画像の幅と高さ。
         寸法(フレームダンプの名前の頭): ファイルの雛形 = "{}.size",
     }
 }
 
-/// フレームダンプのファイルの名前の、拡張子より前の部分。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct フレームダンプの名前の頭(String);
 
@@ -32,7 +30,6 @@ impl fmt::Display for フレームダンプの名前の頭 {
     }
 }
 
-/// フレームダンプが書き出すディレクトリとファイルの名前の頭。
 #[derive(Debug, Clone)]
 pub(crate) struct フレームダンプの書き出し先 {
     パス: フレームダンプのパス,
@@ -40,7 +37,6 @@ pub(crate) struct フレームダンプの書き出し先 {
 }
 
 impl フレームダンプの書き出し先 {
-    /// 起動引数の基準名から作る。
     pub(crate) fn try_from起動引数(基準名: &str) -> Result<Self, ルートの生成Error> {
         let 基準 = 絶対ファイルパス::try_from起動引数(基準名)?;
         Ok(Self {
@@ -49,7 +45,6 @@ impl フレームダンプの書き出し先 {
         })
     }
 
-    /// 同じディレクトリへ、名前の頭の後ろへ後置きを足した名前で書く書き出し先。
     pub(crate) fn 接尾辞を足した書き出し先(&self, 後置き: &str) -> Self {
         Self {
             パス: self.パス.clone(),
@@ -62,17 +57,14 @@ impl フレームダンプの書き出し先 {
         self.パス.提示画像(&self.名前の頭)
     }
 
-    /// 明るさの圧縮前のHDR中間画像のファイル。
     pub(crate) fn try_圧縮前のhdr画像(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.圧縮前のhdr画像(&self.名前の頭)
     }
 
-    /// 最終深度のファイル。
     pub(crate) fn try_最終深度(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.最終深度(&self.名前の頭)
     }
 
-    /// 画像の幅と高さのファイル。
     pub(crate) fn try_寸法(&self) -> Result<絶対ファイルパス, 名前の生成Error> {
         self.パス.寸法(&self.名前の頭)
     }

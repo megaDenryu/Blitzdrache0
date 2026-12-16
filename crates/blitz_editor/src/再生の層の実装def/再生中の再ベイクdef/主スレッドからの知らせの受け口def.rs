@@ -11,7 +11,6 @@ use super::主スレッドの知らせdef::主スレッドの知らせ;
 pub(super) struct 主スレッドからの知らせの受け口(Receiver<主スレッドの知らせ>);
 
 impl 主スレッドからの知らせの受け口 {
-    /// 受け口から作る。
     pub(super) fn from受け口(受け口: Receiver<主スレッドの知らせ>) -> Self {
         Self(受け口)
     }

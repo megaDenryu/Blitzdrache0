@@ -10,7 +10,6 @@ use super::{基本画像, 後処理の構成};
 use crate::vulkan::frame::視点の命令を積む材料;
 use crate::vulkan::graph;
 
-/// 1つの視点の登録済みの画像のハンドルと、シーンの描画先。
 pub(super) struct 視点の画像<'a> {
     pub(super) 基本: 基本画像ハンドル,
     pub(super) ポスト: Option<後処理の構成::ポスト構成<'a>>,

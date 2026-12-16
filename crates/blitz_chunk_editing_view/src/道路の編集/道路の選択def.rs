@@ -18,17 +18,14 @@ impl M不変Data for 道路点の指定 {}
 impl MValueObject for 道路点の指定 {}
 
 impl 道路点の指定 {
-    /// 道路の番号と道路点の番号から作る。
     pub fn new(道路: 道路の番号, 点: 道路点の番号) -> Self {
         Self { 道路, 点 }
     }
 
-    /// 点のある道路の番号。
     pub fn 道路(&self) -> 道路の番号 {
         self.道路
     }
 
-    /// 道路の中の点の番号。
     pub fn 点(&self) -> 道路点の番号 {
         self.点
     }
@@ -80,12 +77,10 @@ impl 道路の選択 {
         }
     }
 
-    /// アクティブな道路。
     pub fn アクティブな道路(&self) -> Option<道路の番号> {
         self.アクティブな道路
     }
 
-    /// 選択中の点。
     pub fn 選択中の点(&self) -> Option<道路点の指定> {
         self.選択中の点
     }

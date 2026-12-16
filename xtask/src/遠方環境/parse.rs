@@ -6,13 +6,11 @@
 use crate::acceptance::{報告の行, 検収Error, 終了時報告};
 use crate::報告の見出しdef::報告の見出し;
 
-/// 鍵の判定の1行。条件の名前とそのときの指示である。
 pub(super) struct 鍵行 {
     pub(super) 条件: String,
     pub(super) 指示: String,
 }
 
-/// 代表テクセルの1行。期待と実測の3成分を持つ。
 pub(super) struct 代表行 {
     pub(super) 層: u32,
     pub(super) 横: u32,

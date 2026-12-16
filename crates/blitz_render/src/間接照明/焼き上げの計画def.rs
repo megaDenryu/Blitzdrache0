@@ -5,7 +5,6 @@
 
 use crate::遠方環境::間接照明生成パス数;
 
-/// 1フレームぶんの焼き上げの計画。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 焼き上げの計画 {
     遠方環境用スカイビューを焼くか: bool,

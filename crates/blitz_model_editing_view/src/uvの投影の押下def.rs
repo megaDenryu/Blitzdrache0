@@ -19,7 +19,6 @@ impl M不変Data for UVの投影の押下 {}
 impl MValueObject for UVの投影の押下 {}
 
 impl UVの投影の押下 {
-    /// 欄を描いたときの UV の層から作る。
     pub(crate) fn from描いた欄の層(層: 選んだ層) -> Self {
         Self { 層 }
     }

@@ -34,7 +34,6 @@ impl 全方向へ広げる長さ {
         Self::try_new(f64::from(長さ.値()))
     }
 
-    /// 広げる長さのメートル。
     pub fn 値(&self) -> f64 {
         self.0
     }

@@ -3,10 +3,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use thiserror::Error;
 
-/// 描画対象数が受け取れない値だったこと。
 #[derive(Debug, Error, Clone, PartialEq, Eq)]
 pub enum 描画対象数の生成Error {
-    /// 0件を渡した。
     #[error("1以上でなければならない")]
     零件は受けない,
 }
@@ -27,7 +25,6 @@ impl 描画対象数 {
         if 値 == 0 { Err(描画対象数の生成Error::零件は受けない) } else { Ok(Self(値)) }
     }
 
-    /// 走査の件数として使うために`usize`へ写す。
     pub fn to件数(self) -> usize {
         usize::try_from(self.0).unwrap_or_else(|_| panic!("描画対象数がusizeに収まらない: {}", self.0))
     }

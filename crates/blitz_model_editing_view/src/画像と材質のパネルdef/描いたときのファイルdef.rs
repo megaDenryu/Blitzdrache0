@@ -22,12 +22,10 @@ impl M不変Data for 描いたときのファイル {}
 impl MValueObject for 描いたときのファイル {}
 
 impl 描いたときのファイル {
-    /// 映していたプレハブのファイルの識別子から作る。
     pub(super) fn new(識別子: 開いている編集ファイルの識別子) -> Self {
         Self { 識別子 }
     }
 
-    /// 映していたプレハブのファイルの識別子。
     pub(super) fn 識別子(&self) -> 開いている編集ファイルの識別子 {
         self.識別子
     }

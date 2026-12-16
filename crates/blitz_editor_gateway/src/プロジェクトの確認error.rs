@@ -2,7 +2,6 @@
 
 use axum::http::StatusCode;
 
-/// プロジェクトの確認Errorとは、プロジェクトの検査が要求を断った理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub(crate) enum プロジェクトの確認Error {
     #[error("別のプロジェクトのエディターである(要求の見出しの識別子「{要求の識別子}」、このエディターの識別子「{このエディターの識別子}」)")]

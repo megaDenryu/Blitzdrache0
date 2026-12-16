@@ -10,12 +10,10 @@ impl M不変Data for 三角形 {}
 impl MValueObject for 三角形 {}
 
 impl 三角形 {
-    /// 3つの頂点の添字から作る。
     pub(crate) fn from頂点の添字(頂点の添字: [usize; 3]) -> Self {
         Self(頂点の添字)
     }
 
-    /// 3つの頂点の添字。
     pub(crate) fn 頂点の添字(&self) -> [usize; 3] {
         self.0
     }

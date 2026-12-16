@@ -5,7 +5,6 @@
 use crate::extent::非ゼロ寸法;
 use crate::描画結果def::見送り理由;
 
-/// 描画の始まりに、提示の状況から決まる、その描画で行うこと。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::renderer) enum 描画の始まりに行うこと {
     見送る(見送り理由),             // 最小化中。スワップチェーンに触らずにその描画を見送る

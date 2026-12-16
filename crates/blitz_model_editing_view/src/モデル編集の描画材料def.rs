@@ -115,7 +115,6 @@ impl 映しているモデルの描画材料 {
         std::iter::once(&self.層の行の領域.元の形の行).chain(self.層の行の領域.操作の層の行list.iter().rev().map(操作の層の行::行))
     }
 
-    /// 選んでいる層の行。層を選んでいないときは None を返す。
     pub(crate) fn 選んでいる行(&self) -> Option<&層の行> {
         self.下から順の層の行().find(|行| 行.選ばれているか())
     }

@@ -11,7 +11,6 @@ impl 履歴の操作の名前 {
     pub fn new(名前: String) -> Self {
         Self(名前)
     }
-    /// 名前は画面へ出す表記を返す。
     pub fn 表記(&self) -> &str {
         &self.0
     }

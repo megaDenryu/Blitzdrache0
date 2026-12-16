@@ -16,22 +16,18 @@ impl M不変Data for UVを置いた面の角 {}
 impl MValueObject for UVを置いた面の角 {}
 
 impl UVを置いた面の角 {
-    /// 面の角の番号と、角の頂点の番号と、UV の位置から作る。
     pub(crate) fn new(面の角: 面の角の番号, 頂点: 頂点の番号, 位置: UVの位置) -> Self {
         Self { 面の角, 頂点, 位置 }
     }
 
-    /// 面の角の番号。
     pub(crate) fn 面の角(&self) -> 面の角の番号 {
         self.面の角
     }
 
-    /// 角の頂点の番号。
     pub(crate) fn 頂点(&self) -> 頂点の番号 {
         self.頂点
     }
 
-    /// 置いた UV の位置。
     pub(crate) fn 位置(&self) -> UVの位置 {
         self.位置
     }

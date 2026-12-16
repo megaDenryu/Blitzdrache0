@@ -7,7 +7,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{ブラシの設定, 材質のブラシの設定};
 
-/// 使っているブラシとは、左ボタンのドラッグで地面へ押し当てる、造成のブラシの設定か材質のブラシの設定のどちらかのことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 使っているブラシ {
     /// 地形を盛る・削る・平す・水平にする造成のブラシ。

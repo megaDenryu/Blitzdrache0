@@ -26,7 +26,6 @@ impl ゲームの物の型の欄の宣言 {
         }
     }
 
-    /// 旧名を1つ足した宣言。
     #[must_use]
     pub fn with旧名(self, 旧名: &'static str) -> Self {
         Self {
@@ -35,7 +34,6 @@ impl ゲームの物の型の欄の宣言 {
         }
     }
 
-    /// 任意の欄かを置き換えた宣言。
     #[must_use]
     pub fn with任意か(self, 任意か: bool) -> Self {
         Self { 任意か, ..self }

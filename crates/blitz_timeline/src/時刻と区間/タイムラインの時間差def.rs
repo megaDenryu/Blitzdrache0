@@ -14,7 +14,6 @@ impl M不変Data for タイムラインの時間差 {}
 impl MValueObject for タイムラインの時間差 {}
 
 impl タイムラインの時間差 {
-    /// フリックの個数から時間差を作る。
     pub const fn fromフリック数(フリック数: i64) -> Self {
         Self(フリック数)
     }

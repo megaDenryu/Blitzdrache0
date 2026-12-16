@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 参照の種類とは、URI が指す先の種類のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 参照の種類 {
     /// data: の URI であり、中身が URI の中にある。

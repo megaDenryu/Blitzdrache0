@@ -22,7 +22,6 @@ pub(crate) struct 点光源の影の束縛 {
     pub(crate) layout: vk::PipelineLayout,
 }
 
-/// 1つの発行を、1つの灯の位置を原点にした座標で表した値。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 灯を原点にした描画発行の位置 {
     基準原点: 位置<ワールド>,

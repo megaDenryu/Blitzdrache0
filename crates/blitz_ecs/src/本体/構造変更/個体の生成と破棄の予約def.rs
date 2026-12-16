@@ -12,7 +12,6 @@ pub struct 個体の生成と破棄の予約 {
 }
 
 impl 個体の生成と破棄の予約 {
-    /// 何も積んでいない予約を作る。
     pub fn new() -> Self {
         Self::default()
     }
@@ -60,7 +59,6 @@ impl 個体の生成と破棄の予約 {
         self.破棄を予約した個体list.clear();
     }
 
-    /// 生成と破棄の予約の合計件数。
     pub fn 積んだ命令の件数(&self) -> usize {
         self.生成を予約した個体list.len() + self.破棄を予約した個体list.len()
     }

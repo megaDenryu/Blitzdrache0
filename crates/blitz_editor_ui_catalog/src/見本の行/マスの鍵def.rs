@@ -16,17 +16,14 @@ impl M不変Data for マスの鍵 {}
 impl MValueObject for マスの鍵 {}
 
 impl マスの鍵 {
-    /// 行と状態から作る。
     pub(crate) const fn from行と状態(行: 並べる行, 状態: 見本の状態) -> Self {
         Self { 行, 状態 }
     }
 
-    /// マスの行。
     pub(crate) const fn 行(self) -> 並べる行 {
         self.行
     }
 
-    /// マスの状態。
     pub(crate) const fn 状態(self) -> 見本の状態 {
         self.状態
     }

@@ -19,7 +19,6 @@ use sengen_egui::{スライダー, ノード, 子, 文字表示, 横並び};
 
 use crate::{シフトキーの状態, ブラシKind, ブラシの強さ, 地面の上の点};
 
-/// ブラシの設定とは、ブラシの種類とブラシの半径とブラシの強さの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ブラシの設定 {
     種類: ブラシKind,
@@ -47,40 +46,33 @@ impl ブラシの設定 {
     /// パネルで選べる強さの範囲(メートル)。ブラウザ版の造成パネルと同じである。
     pub const 強さの範囲: std::ops::RangeInclusive<f32> = 0.05..=2.0;
 
-    /// ブラシの種類。
     pub fn 種類(&self) -> ブラシKind {
         self.種類
     }
 
-    /// ブラシの半径。
     pub fn 半径(&self) -> ブラシの半径 {
         self.半径
     }
 
-    /// ブラシの強さ。
     pub fn 強さ(&self) -> ブラシの強さ {
         self.強さ
     }
 
-    /// 種類だけを置き換えた設定。
     #[must_use]
     pub fn with種類(self, 種類: ブラシKind) -> Self {
         Self { 種類, ..self }
     }
 
-    /// 半径だけを置き換えた設定。
     #[must_use]
     pub fn with半径(self, 半径: ブラシの半径) -> Self {
         Self { 半径, ..self }
     }
 
-    /// 強さだけを置き換えた設定。
     #[must_use]
     pub fn with強さ(self, 強さ: ブラシの強さ) -> Self {
         Self { 強さ, ..self }
     }
 
-    /// パネルが通知した変更を反映した設定。
     #[must_use]
     pub fn apply変更(self, 変更: ブラシの設定の変更) -> Self {
         match 変更 {

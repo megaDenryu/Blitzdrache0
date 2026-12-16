@@ -17,7 +17,6 @@ use crate::高さ場;
 // 導いた等値線の頂点を間引くときの、両端を結ぶ線分からの距離の許容(メートル)。
 const 頂点の間引きの許容の距離: f64 = 0.5;
 
-/// 等高線の一覧とは、見下ろし図の下書きが持つ等高線の集まりのことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 等高線List(Vec<等高線>);
 
@@ -25,12 +24,10 @@ impl M不変Data for 等高線List {}
 impl MValueObject for 等高線List {}
 
 impl 等高線List {
-    /// 等高線listから等高線Listを作る。
     pub fn new(等高線list: Vec<等高線>) -> Self {
         Self(等高線list)
     }
 
-    /// 等高線list。
     pub fn 等高線list(&self) -> &[等高線] {
         &self.0
     }
@@ -68,7 +65,6 @@ impl 等高線List {
         }
     }
 
-    /// 等高線の本数。
     pub fn 本数(&self) -> usize {
         self.0.len()
     }

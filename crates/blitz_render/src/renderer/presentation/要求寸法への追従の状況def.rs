@@ -12,14 +12,12 @@ use crate::extent::{ウインドウ寸法, 非ゼロ寸法};
 use crate::vulkan::readback::読み戻し対象;
 use crate::描画結果def::見送り理由;
 
-/// 提示資源が要求寸法に追従しているかの状態と、同じ要求寸法で作り直しても揃わない描画の連続の組。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct 要求寸法への追従の状況 {
     状態: 提示状態,
     揃わない描画: 作り直しても揃わない描画の連続,
 }
 
-/// 全面の射影の寸法が提示の寸法と食い違った描画を受けた結果。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 全面の射影の寸法の食い違いを受けた結果 {
     見送る { 次の状況: 要求寸法への追従の状況, 理由: 見送り理由 }, // 作り直しを求めてその描画を見送る
@@ -43,7 +41,6 @@ impl 要求寸法への追従の状況 {
         }
     }
 
-    /// 描画の始まりの分岐に使う状態。
     pub(super) fn 状態(&self) -> 提示状態 {
         self.状態
     }

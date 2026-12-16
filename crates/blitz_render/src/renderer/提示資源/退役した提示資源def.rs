@@ -5,7 +5,6 @@
 
 use crate::vulkan::sync::提示同期;
 
-/// 作り直しで退役させた、古いスワップチェーンと提示同期の組。
 pub(in crate::renderer) struct 退役した提示資源 {
     swapchain: crate::vulkan::swapchain::スワップチェーン,
     提示同期: 提示同期,

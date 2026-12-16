@@ -9,7 +9,6 @@ use blitz_collision::高さ場::地表の傾き;
 
 use crate::error::散布のコンパイルError;
 
-/// その種がどんな傾きの地面を好むか。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 傾きの好み {
     緩い面を好む { 傾きの上限: f32 }, // これより急な面には置かない。斜面で不自然な木に充てる
@@ -17,7 +16,6 @@ pub enum 傾きの好み {
     傾きを見ない,                     // 地面の形と関わりなく現れるものに充てる
 }
 
-/// 個体を地表に対してどう置くか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 地表への置き方Kind {
     垂直に立てる,   // 斜面でも天頂を向く。幹が重力の向きに伸びる木に充てる

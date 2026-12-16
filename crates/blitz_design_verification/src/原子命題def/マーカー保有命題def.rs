@@ -7,7 +7,6 @@
 
 use super::項;
 
-/// その型の付いているマーカーが、その名前の設計解釈マーカーを含む、という原子命題。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct マーカー保有命題 {
     概念: 項,
@@ -22,17 +21,14 @@ impl マーカー保有命題 {
         }
     }
 
-    /// マーカーを持つかを問う対象の概念。
     pub fn 概念(&self) -> &項 {
         &self.概念
     }
 
-    /// 持つかを問う設計解釈マーカーの名前。
     pub fn マーカー名(&self) -> &str {
         &self.マーカー名
     }
 
-    /// 人が読む1行の表記。
     pub fn 表記(&self) -> String {
         format!("{}は{}を持つ", self.概念.表記(), self.マーカー名)
     }

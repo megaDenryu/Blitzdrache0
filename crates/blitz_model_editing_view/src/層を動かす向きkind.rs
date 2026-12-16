@@ -5,14 +5,10 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::操作の層の添字;
 
-/// 層を動かす向きKindとは、選んだ層を、操作の層の列の一番上へ・1つ上へ・1つ下へ・一番下へ動かす、のどれかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 層を動かす向きKind {
-    /// 一番上の位置へ動かす。
     一番上へ,
-    /// 1つ上の位置へ動かす。
     上へ,
-    /// 1つ下の位置へ動かす。
     下へ,
     /// 元の形の層のすぐ上の位置(操作の層の列の先頭)へ動かす。
     一番下へ,
@@ -25,7 +21,6 @@ impl 層を動かす向きKind {
     /// 4つの向き。選んだ層の欄のボタンを、この順に並べる。
     pub(crate) const 全部: [Self; 4] = [Self::一番上へ, Self::上へ, Self::下へ, Self::一番下へ];
 
-    /// ボタンに出す名前。
     pub(crate) fn 名前(self) -> &'static str {
         match self {
             Self::一番上へ => "一番上へ",

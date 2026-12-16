@@ -10,7 +10,6 @@ use blitz_math::{ラジアン, ラジアン毎秒, 秒};
 /// 円周の全角。角を半周の幅へ折り返す計算がこの値だけを使う。
 const 一周のラジアン: f32 = std::f32::consts::TAU;
 
-/// 動く個体が向いている方位角。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 動く個体が向いている方位角(ラジアン);
 

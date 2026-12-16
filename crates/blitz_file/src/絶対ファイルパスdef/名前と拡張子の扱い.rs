@@ -22,7 +22,6 @@ impl 絶対ファイルパス {
         }
     }
 
-    /// 人へ見せるための、ディレクトリを除いたファイルの名前の表記。
     pub fn 名前の表記(&self) -> String {
         self.0.file_name().map_or_else(|| self.0.display().to_string(), |名前| 名前.to_string_lossy().into_owned())
     }

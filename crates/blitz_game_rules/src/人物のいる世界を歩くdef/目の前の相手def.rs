@@ -17,7 +17,6 @@ pub(super) struct 目の前の相手 {
 impl M不変Data for 目の前の相手 {}
 
 impl 目の前の相手 {
-    /// ゲームの中の人物の識別子と名前から作る。
     pub(super) fn from人物(人物: &ゲームの中の人物) -> Self {
         Self {
             識別子: 人物.識別子().clone(),

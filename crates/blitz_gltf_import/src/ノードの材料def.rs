@@ -18,17 +18,14 @@ impl M不変Data for ノードの材料 {}
 impl MValueObject for ノードの材料 {}
 
 impl ノードの材料 {
-    /// 親・名前・ローカル変換・指す形から作る。
     pub(crate) fn from親と名前と変換と形(親: ノードの親, 名前: ゲームオブジェクトの名前, ローカル変換: ローカル変換, 形: Option<形の材料の番号>) -> Self {
         Self { 親, 名前, ローカル変換, 形 }
     }
 
-    /// 親。
     pub(crate) fn 親(&self) -> ノードの親 {
         self.親
     }
 
-    /// ゲームオブジェクトの名前。
     pub(crate) fn 名前(&self) -> &ゲームオブジェクトの名前 {
         &self.名前
     }

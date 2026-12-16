@@ -7,11 +7,9 @@
 
 /// 描き方の型が実装するtrait。型引数を消した後に照合する実行時の値を持つ。`Copy`と`Debug`を求めるのは、描き方を型引数に持つ型が複製と表示を導出で得るためである。
 pub trait 描き方: Copy + Eq + std::fmt::Debug + 'static {
-    /// この描き方の実行時の値。
     const 種類: 描き方Kind;
 }
 
-/// 視点ごとの描画資源が3Dの絵をどう描くかの実行時の値。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 描き方Kind {
     完全な描き方, // ゲームと同じ空・大気・影・照明・後処理で描く

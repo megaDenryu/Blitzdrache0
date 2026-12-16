@@ -35,17 +35,14 @@ impl<番号: Copy> 割合を付けた番号List<番号> {
         }
     }
 
-    /// 先頭の番号。
     pub fn 先頭の番号(&self) -> 番号 {
         self.先頭.0
     }
 
-    /// 先頭から順に、番号と混ぜる割合の組を取り出す。
     pub fn iter番号と割合(&self) -> impl Iterator<Item = (番号, 混ぜる割合)> + Clone {
         std::iter::once(self.先頭).chain(self.残り.iter().copied())
     }
 
-    /// 先頭から順に、全部の番号を取り出す。
     pub fn iter番号(&self) -> impl Iterator<Item = 番号> + Clone {
         self.iter番号と割合().map(|(番号, _)| 番号)
     }

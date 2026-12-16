@@ -17,7 +17,6 @@ use crate::acceptance::error::{判定Error, 判定ErrorKind};
 use crate::acceptance::判定が比べる値def::判定で比べられる値;
 
 impl 判定の名前 {
-    /// 実測が上限以下であることを課す。
     pub fn check上限<値: 判定で比べられる値>(&self, 実測: 値, 上限: 値) -> Result<(), 判定Error> {
         self.check比べられる実測であること(実測)?;
         match 実測.partial_cmp(&上限) {
@@ -30,7 +29,6 @@ impl 判定の名前 {
         }
     }
 
-    /// 実測が下限以上であることを課す。
     pub fn check下限<値: 判定で比べられる値>(&self, 実測: 値, 下限: 値) -> Result<(), 判定Error> {
         self.check比べられる実測であること(実測)?;
         match 実測.partial_cmp(&下限) {

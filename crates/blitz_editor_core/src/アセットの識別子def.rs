@@ -18,7 +18,6 @@ impl M不変Data for アセットの識別子 {}
 impl MValueObject for アセットの識別子 {}
 impl MEntityIdentifier for アセットの識別子 {}
 
-/// アセットの識別子の生成Errorとは、表記からアセットの識別子を作れなかった理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum アセットの識別子の生成Error {
     /// 表記が32桁でない。

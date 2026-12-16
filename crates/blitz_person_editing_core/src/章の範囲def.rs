@@ -15,7 +15,6 @@ impl M不変Data for 章の範囲 {}
 impl MValueObject for 章の範囲 {}
 
 impl 章の範囲 {
-    /// 始まりの章を置き換えた範囲。
     #[must_use]
     pub fn with始まりの章(self, 始まりの章: 章の名前) -> Self {
         Self {
@@ -23,7 +22,6 @@ impl 章の範囲 {
         }
     }
 
-    /// 終わりの章を置き換えた範囲。
     #[must_use]
     pub fn with終わりの章(self, 終わりの章: 章の名前) -> Self {
         Self {
@@ -31,12 +29,10 @@ impl 章の範囲 {
         }
     }
 
-    /// 始まりの章。省いていれば無い。
     pub fn 始まりの章(&self) -> Option<&章の名前> {
         self.始まりの章.as_ref()
     }
 
-    /// 終わりの章。省いていれば無い。
     pub fn 終わりの章(&self) -> Option<&章の名前> {
         self.終わりの章.as_ref()
     }

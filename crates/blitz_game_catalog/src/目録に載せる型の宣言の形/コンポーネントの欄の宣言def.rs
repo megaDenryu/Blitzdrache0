@@ -29,7 +29,6 @@ impl コンポーネントの欄の宣言 {
         }
     }
 
-    /// 旧名を1つ足した宣言。
     #[must_use]
     pub fn with旧名(self, 旧名: &'static str) -> Self {
         Self {
@@ -38,13 +37,11 @@ impl コンポーネントの欄の宣言 {
         }
     }
 
-    /// 範囲の下限を置き換えた宣言。
     #[must_use]
     pub fn with下限(self, 下限: 範囲の端の数) -> Self {
         Self { 下限: Some(下限), ..self }
     }
 
-    /// 範囲の上限を置き換えた宣言。
     #[must_use]
     pub fn with上限(self, 上限: 範囲の端の数) -> Self {
         Self { 上限: Some(上限), ..self }

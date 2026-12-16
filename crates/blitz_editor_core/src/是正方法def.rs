@@ -20,13 +20,11 @@ impl 是正方法 {
         Ok(Self { 本文 })
     }
 
-    /// 是正方法の文。
     pub fn 本文(&self) -> &str {
         &self.本文
     }
 }
 
-/// 是正方法の失敗とは、渡した文が是正方法として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 是正方法の生成Error {
     /// 空の文は、読み手に次の操作を伝えない。

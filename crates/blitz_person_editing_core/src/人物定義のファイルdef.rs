@@ -27,13 +27,11 @@ impl 人物定義のファイル {
         }
     }
 
-    /// 人物定義のファイルの中身(JSON のバイト列)を読む。
     pub fn try_parseバイト列(バイト列: &[u8]) -> Result<Self, 人物定義のreadError> {
         let (定義, 書かれた区切りlist) = 読んだ人物定義::try_parseバイト列(バイト列)?.into定義と書かれた区切りlist();
         Ok(Self { 定義, 書かれた区切りlist })
     }
 
-    /// 人物定義。
     pub fn 定義(&self) -> &人物定義 {
         &self.定義
     }

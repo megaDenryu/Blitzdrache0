@@ -10,7 +10,6 @@ use crate::剛体の状態と作用::{休止から起きた理由, 剛体, 剛�
 use super::contact_island::接触島;
 use super::island_union_find::動的剛体の素集合;
 
-/// 直前の細分が組んだ接触島の分割。
 pub struct 直前の細分の接触島List {
     島一覧: Vec<接触島>,
 }

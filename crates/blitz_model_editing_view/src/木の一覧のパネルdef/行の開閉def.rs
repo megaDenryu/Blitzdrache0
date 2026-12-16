@@ -4,14 +4,10 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 行の開閉とは、木の一覧の行が、子を持たないか、子を持って開いているか、子を持って閉じているかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 行の開閉 {
-    /// 子を持たない。
     子なし,
-    /// 子を持ち、子の行を出している。
     開いている,
-    /// 子を持ち、子の行を出していない。
     閉じている,
 }
 

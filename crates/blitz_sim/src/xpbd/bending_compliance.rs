@@ -25,7 +25,6 @@ impl 曲げのコンプライアンス {
         Ok(Self(値))
     }
 
-    /// 硬い曲げ。
     pub fn 硬い() -> Self {
         Self(0.0)
     }
@@ -44,7 +43,6 @@ impl 曲げのコンプライアンス {
     }
 }
 
-/// 曲げのコンプライアンスの生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 曲げのコンプライアンスの生成Error {
     #[error("曲げのコンプライアンスは有限値でなければならない(指定値: {値})")]

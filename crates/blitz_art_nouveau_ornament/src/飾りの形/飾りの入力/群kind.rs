@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 群Kindとは、いくつかの項目を1つの輪郭にまとめた群の、輪郭の形の種類のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 群Kind {
     /// 切り替えの群。両端の丸い横長の枠を、項目の境目の波打つ仕切りの線で区切る。

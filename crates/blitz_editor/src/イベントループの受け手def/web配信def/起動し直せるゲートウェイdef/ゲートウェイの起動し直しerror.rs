@@ -5,7 +5,6 @@ use blitz_editor_gateway::ゲートウェイの起動Error;
 use blitz_editor_view::{画面に出す理由, 画面の案内};
 use thiserror::Error;
 
-/// ゲートウェイの起動し直しErrorとは、ゲートウェイを起動し直せなかった理由のことである。
 #[derive(Debug, Error)]
 pub(crate) enum ゲートウェイの起動し直しError {
     #[error("Web の画面フォルダーを、実行ファイルのフォルダーから求められなかった: {0}")]

@@ -12,7 +12,6 @@ impl M不変Data for 仕様カラムのキー {}
 impl MValueObject for 仕様カラムのキー {}
 
 impl 仕様カラムのキー {
-    /// 文字列から仕様カラムのキーを作る。
     pub fn new(文字列: String) -> Self {
         Self { 文字列 }
     }

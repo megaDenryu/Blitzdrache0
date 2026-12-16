@@ -9,7 +9,6 @@ use super::封鎖できる経路::封鎖できる経路の識別子;
 use super::開閉の予定::経路の開閉;
 use super::開閉の規則::経路の開閉の変化;
 
-/// 開閉の状態遷移へ与える命令。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum 経路の開閉Command {
     経路を閉じる { 経路: 封鎖できる経路の識別子 },

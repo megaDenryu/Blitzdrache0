@@ -16,7 +16,6 @@ use super::目の前の相手def::目の前の相手;
 use super::話しかけの届く範囲def::話しかけの届く範囲;
 use super::{決定Command, 町の会話};
 
-/// 町の人物と会話とは、人物のListと町の会話と、それらから求めた目の前の相手を持つ、ゲームの状態の一部のことである。
 #[derive(Default)]
 pub(super) struct 町の人物と会話の状態 {
     人物list: ゲームの中の人物List, // 名簿を差し替えるまでは空
@@ -63,7 +62,6 @@ impl 町の人物と会話の状態 {
         }
     }
 
-    /// 名簿から載せた人物のList。
     pub(super) fn 人物list(&self) -> &ゲームの中の人物List {
         &self.人物list
     }
@@ -73,12 +71,10 @@ impl 町の人物と会話の状態 {
         &self.町の会話
     }
 
-    /// 会話が開いているか。
     pub(super) fn 会話が開いているか(&self) -> bool {
         self.町の会話.開いている会話().is_some()
     }
 
-    /// 目の前の相手。いなければ None を返す。
     pub(super) fn 目の前の相手(&self) -> Option<&目の前の相手> {
         self.目の前の相手.相手()
     }

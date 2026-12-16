@@ -4,7 +4,6 @@
 
 use thiserror::Error;
 
-/// 接触の履歴の併走と置き換えが拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 接触の履歴の併走Error {
     /// 渡された一覧の鍵が昇順に並んでいない。併走は2つの昇順の一覧だけを受ける。

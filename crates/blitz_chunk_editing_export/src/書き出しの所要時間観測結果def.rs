@@ -5,7 +5,6 @@ use std::time::Duration;
 
 use blitz_design::{M不変Data, M観測結果};
 
-/// 書き出しの所要時間観測結果とは、変換にかかった時間と、ソースを書くのにかかった時間と、焼くのにかかった時間の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 書き出しの所要時間観測結果 {
     変換にかかった時間: Duration,
@@ -28,17 +27,14 @@ impl 書き出しの所要時間観測結果 {
         }
     }
 
-    /// 世界のファイルをチャンクのソースへ変換するのにかかった時間。
     pub fn 変換にかかった時間(&self) -> Duration {
         self.変換にかかった時間
     }
 
-    /// チャンクのソースと目録をファイルへ書くのにかかった時間。
     pub fn ソースを書くのにかかった時間(&self) -> Duration {
         self.ソースを書くのにかかった時間
     }
 
-    /// コンパイラが実行時形式へ焼くのにかかった時間。
     pub fn 焼くのにかかった時間(&self) -> Duration {
         self.焼くのにかかった時間
     }

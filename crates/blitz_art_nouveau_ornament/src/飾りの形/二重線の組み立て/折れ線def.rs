@@ -15,12 +15,10 @@ impl M不変Data for 折れ線 {}
 impl MValueObject for 折れ線 {}
 
 impl 折れ線 {
-    /// 点の列と、閉じているかから作る。
     pub fn from点list(点list: Vec<点>, 閉じているか: bool) -> Self {
         Self { 点list, 閉じているか }
     }
 
-    /// つなぐ順の点。
     pub fn 点list(&self) -> &[点] {
         &self.点list
     }
@@ -30,7 +28,6 @@ impl 折れ線 {
         self.閉じているか
     }
 
-    /// すべての点をずれだけ動かした折れ線。
     #[must_use]
     pub fn with平行移動(&self, ずれ: ずれ) -> Self {
         Self {

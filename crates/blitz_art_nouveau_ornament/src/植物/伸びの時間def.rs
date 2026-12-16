@@ -14,7 +14,6 @@ pub(super) struct 伸びの時間 {
 impl M不変Data for 伸びの時間 {}
 
 impl 伸びの時間 {
-    /// 開始時刻と伸びる時間から作る。
     pub(super) const fn from開始時刻と伸びる時間(開始時刻: f64, 伸びる時間: f64) -> Self {
         Self { 開始時刻, 伸びる時間 }
     }
@@ -29,7 +28,6 @@ impl 伸びの時間 {
         self.開始時刻 + self.伸びる時間 * 位置
     }
 
-    /// 伸び切る時刻。
     pub(super) fn calc終わる時刻(&self) -> f64 {
         self.開始時刻 + self.伸びる時間
     }

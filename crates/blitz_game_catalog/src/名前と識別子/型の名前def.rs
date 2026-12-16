@@ -21,7 +21,6 @@ impl 型の名前 {
         空でない文字列::try_from文字列(文字列).map(Self)
     }
 
-    /// 中身の文字列。
     pub fn as文字列(&self) -> &str {
         self.0.as文字列()
     }

@@ -19,7 +19,6 @@ impl M不変Data for 植物の絵の注文 {}
 impl MParameter for 植物の絵の注文 {}
 
 impl 植物の絵の注文 {
-    /// 区画の位置・区画の大きさ・画素の倍率・成長の割合・揺れから作る。
     pub const fn from区画の位置と大きさ(区画の位置: 点, 大きさ: 幅と高さ, 画素の倍率: 画素の倍率, 成長: 成長の割合, 揺れ: 場面の揺れ) -> Self {
         Self {
             区画の位置, 大きさ, 画素の倍率, 成長, 揺れ
@@ -31,22 +30,18 @@ impl 植物の絵の注文 {
         self.区画の位置
     }
 
-    /// 区画の大きさ。
     pub const fn 大きさ(&self) -> 幅と高さ {
         self.大きさ
     }
 
-    /// 画素の倍率。
     pub const fn 画素の倍率(&self) -> 画素の倍率 {
         self.画素の倍率
     }
 
-    /// 成長の割合。
     pub const fn 成長(&self) -> 成長の割合 {
         self.成長
     }
 
-    /// 揺れ。
     pub const fn 揺れ(&self) -> 場面の揺れ {
         self.揺れ
     }

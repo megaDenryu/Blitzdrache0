@@ -21,13 +21,11 @@ impl 速度減衰係数 {
         Ok(Self(比))
     }
 
-    /// 速度へ掛ける比の値。
     pub fn 値(&self) -> f32 {
         self.0
     }
 }
 
-/// 速度減衰の生成が拒む入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 速度減衰係数の生成Error {
     #[error("速度減衰が有限でない(指定値: {指定値})")]

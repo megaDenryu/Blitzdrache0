@@ -37,7 +37,6 @@ impl M不変Data for 属性の値List {}
 impl MValueObject for 属性の値List {}
 
 impl 属性の値List {
-    /// 値の列の長さ。
     pub fn 長さ(&self) -> usize {
         match self {
             Self::真偽(列) => 列.len(),

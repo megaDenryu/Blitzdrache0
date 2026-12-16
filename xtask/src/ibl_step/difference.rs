@@ -13,7 +13,6 @@ use crate::acceptance::{圧縮前のHDR画像, 画素の番号};
 use crate::相対輝度::相対輝度;
 use crate::見本の世界の領域::固定領域;
 
-/// 1つの領域の1つの境界での段差。
 pub(super) struct 領域の段差 {
     pub(super) 明るさの露出段一覧: Vec<f64>,
     pub(super) 色の露出段一覧: Vec<f64>,

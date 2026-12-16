@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::正の時間差;
 
-/// 範囲の外の時刻の扱いとは、問い合わせの時刻がキーの列の範囲の外にあるときに、区間探しがどの時刻の区間を探すかを選ぶ値のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 範囲の外の時刻の扱い {
     /// ループしない動き。最初のキーの時刻以前は最初のキー、最後のキーの時刻以後は最後のキーを使う。

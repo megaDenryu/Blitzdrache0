@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::画面から求めた操作def::キーで求めてよい範囲Kind;
 use crate::{再生の有無, 右ボタンの見回しの状態, 編集の受け付け};
 
-/// キーの照合の条件とは、キーで求めてよい範囲と、再生の有無と、編集の受け付けと、右ボタンの見回しの状態の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct キーの照合の条件 {
     範囲: キーで求めてよい範囲Kind,
@@ -19,14 +18,12 @@ impl M不変Data for キーの照合の条件 {}
 impl MValueObject for キーの照合の条件 {}
 
 impl キーの照合の条件 {
-    /// 範囲と再生の有無と編集の受け付けと右ボタンの見回しの状態から作る。
     pub(crate) fn new(範囲: キーで求めてよい範囲Kind, 再生の有無: 再生の有無, 編集の受け付け: 編集の受け付け, 見回し: 右ボタンの見回しの状態) -> Self {
         Self {
             範囲, 再生の有無, 編集の受け付け, 見回し
         }
     }
 
-    /// キーで求めてよい範囲。
     pub(crate) fn 範囲(&self) -> キーで求めてよい範囲Kind {
         self.範囲
     }

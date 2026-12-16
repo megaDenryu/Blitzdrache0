@@ -54,7 +54,6 @@ impl M不変Data for お知らせ {}
 impl MValueObject for お知らせ {}
 
 impl お知らせ {
-    /// 操作が失敗したことを、お知らせの文で今の時刻に知らせるお知らせ。
     pub fn 失敗を知らせる(文: お知らせの文, 今: Instant) -> Self {
         Self::new(お知らせKind::失敗, 文, 今)
     }
@@ -64,7 +63,6 @@ impl お知らせ {
         Self::new(お知らせKind::案内, 文, 今)
     }
 
-    /// 操作が済んだことを、今の時刻に知らせるお知らせ。
     pub fn 完了を知らせる(文: お知らせの文, 今: Instant) -> Self {
         Self::new(お知らせKind::完了, 文, 今)
     }
@@ -96,7 +94,6 @@ impl お知らせ {
         }
     }
 
-    /// 出した操作の入口を添えたお知らせ。
     #[must_use]
     pub fn with入口(self, 入口: 利用者の操作の入口) -> Self {
         Self { 入口: Some(入口), ..self }
@@ -112,7 +109,6 @@ impl お知らせ {
         self.種類 == お知らせKind::案内 && 他.種類 == お知らせKind::案内 && self.文.画面の1行() == 他.文.画面の1行()
     }
 
-    /// 失敗か案内か完了か。
     pub fn 種類(&self) -> お知らせKind {
         self.種類
     }

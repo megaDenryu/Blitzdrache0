@@ -2,8 +2,6 @@
 
 use sengen_egui::スタイル;
 
-/// 見出しの文字。
 pub(super) const 見出し: スタイル = スタイル { 太字: Some(true), ..スタイル::無指定 };
 
-/// 補足と注記の文字。弱く出す。
 pub(super) const 補足: スタイル = スタイル { 弱い: Some(true), ..スタイル::無指定 };

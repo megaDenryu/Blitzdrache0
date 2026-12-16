@@ -16,12 +16,10 @@ impl MValueObject for ゲームの物のtraitの不変の識別子 {}
 impl MEntityIdentifier for ゲームの物のtraitの不変の識別子 {}
 
 impl ゲームの物のtraitの不変の識別子 {
-    /// 空でない文字列から作る。
     pub fn try_from文字列(文字列: String) -> Result<Self, 空でない文字列の生成Error> {
         空でない文字列::try_from文字列(文字列).map(Self)
     }
 
-    /// 中身の文字列。
     pub fn as文字列(&self) -> &str {
         self.0.as文字列()
     }

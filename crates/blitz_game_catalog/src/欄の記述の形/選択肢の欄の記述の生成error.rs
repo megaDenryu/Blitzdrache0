@@ -6,12 +6,9 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::選択肢の名前;
 
-/// 選択肢の欄の記述の生成Errorとは、既定値と選べる名前の列から選択肢の欄の記述を作れない理由のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum 選択肢の欄の記述の生成Error {
-    /// 選べる名前の列に、同じ名前が2つある。
     選べる名前が重なる(選択肢の名前),
-    /// 既定値が選べる名前の列に無い。
     既定値が選べる名前に無い(選択肢の名前),
 }
 

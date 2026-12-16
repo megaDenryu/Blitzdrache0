@@ -17,13 +17,10 @@ pub struct ローカル変換 {
 impl M不変Data for ローカル変換 {}
 impl MValueObject for ローカル変換 {}
 
-/// ローカル変換の生成Errorとは、位置と回転と大きさからローカル変換を作れなかった理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum ローカル変換の生成Error {
-    /// 位置の成分が有限でない。
     #[error("ローカル変換の位置の成分が有限でない")]
     位置が有限でない,
-    /// 大きさの成分が正でない。
     #[error("ローカル変換の大きさの成分(x・y・z の順の{軸の添字}番目)が正でない")]
     大きさが正でない {
         /// 正でない成分の、x・y・z の順の添字。
@@ -66,7 +63,6 @@ impl ローカル変換 {
         self.回転
     }
 
-    /// 軸ごとの大きさ。
     pub fn 大きさ(&self) -> 軸ごとの倍率 {
         self.大きさ
     }

@@ -10,7 +10,6 @@ use super::ビルドの記録のread_error::ビルドの記録のreadError;
 use super::ビルドの記録のwrite_error::ビルドの記録のwriteError;
 use super::出力先のパスの宣言::開発中のビルド出力先のパス;
 
-/// 出力先の中のビルドの記録のファイル。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ビルドの記録のファイル {
     パス: 絶対ファイルパス,

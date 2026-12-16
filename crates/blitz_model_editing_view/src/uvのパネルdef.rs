@@ -180,7 +180,6 @@ impl UVのパネル {
         Self { 下地の画像, ..self.clone() }
     }
 
-    /// 選んでいる UV の層。層を選んでいなければ無い。
     pub(crate) fn 選んだ層(&self) -> Option<選んだ層> {
         self.選択.as_ref().map(選んだUVの層と面の角の選択::選んだ層)
     }

@@ -9,7 +9,6 @@ use std::ffi::OsString;
 use super::アプリの起動指定;
 
 impl アプリの起動指定 {
-    /// 値を持たない選択肢を1つ足す。
     pub fn 選択肢を足す(self, 文字列: &str) -> Self {
         self.名前として積む(文字列)
     }

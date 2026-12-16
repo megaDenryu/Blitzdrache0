@@ -3,7 +3,6 @@
 use blitz_progress_editing_core::{進行のフォルダー, 進行の定義のファイルの状態};
 use serde_json::{Map, Value, json};
 
-/// 進行の定義のファイルの案内とは、進行の定義のファイルの場所の文字列と、ファイルの状態の組のことである。
 #[derive(Clone)]
 pub(super) struct 進行の定義のファイルの案内 {
     場所: String,
@@ -11,7 +10,6 @@ pub(super) struct 進行の定義のファイルの案内 {
 }
 
 impl 進行の定義のファイルの案内 {
-    /// 進行のフォルダーが答えるファイルの場所と状態から作る。
     pub(super) fn from進行のフォルダー(進行: &進行のフォルダー) -> Self {
         Self {
             場所: 進行.ファイル().to_string(),
@@ -30,7 +28,6 @@ impl 進行の定義のファイルの案内 {
         欄map.insert("進行の定義のファイルの状態の表示".to_string(), json!(self.状態.to_string()));
     }
 
-    /// この案内を、人が読む1行にする。
     pub(super) fn to行(&self) -> String {
         format!("{}: {}", self.状態, self.場所)
     }

@@ -25,12 +25,10 @@ impl 種類ごとの新しく作る行 {
         }
     }
 
-    /// 行の操作。
     pub fn 操作(&self) -> 画面から求めた操作 {
         self.操作
     }
 
-    /// 行の名前。
     pub fn 名前(&self) -> &'static str {
         self.名前
     }

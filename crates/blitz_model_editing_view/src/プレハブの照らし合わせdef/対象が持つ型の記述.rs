@@ -5,7 +5,6 @@
 use blitz_game_catalog::{ゲームの物の型の記述, 目録};
 use blitz_prefab_editing_core::Transform付きゲームオブジェクト;
 
-/// 対象が持つ型の、目録の記述。型を持たないか、目録に無ければ無い。
 pub(crate) fn find型の記述<'目録>(対象: &Transform付きゲームオブジェクト, 目録: &'目録 目録) -> Option<&'目録 ゲームの物の型の記述> {
     対象.ゲームの物の型と参照().型().and_then(|型| 目録.findゲームの物の型の記述(型))
 }

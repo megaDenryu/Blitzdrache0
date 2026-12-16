@@ -11,7 +11,6 @@
 
 use blitz_math::メートル;
 
-/// 解けたと見なす許容差に掛ける倍率。
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[repr(transparent)]
 pub struct 解けたと見なす許容差の倍率 {

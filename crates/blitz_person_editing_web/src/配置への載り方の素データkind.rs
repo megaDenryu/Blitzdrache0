@@ -7,11 +7,9 @@ use serde::Serialize;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 配置への載り方の素データKind {
-    /// 配置ファイルの配置に載っている。
     載っている,
     /// 配置ファイルが無いか、配置ファイルの配置に載っていない。
     載っていない,
-    /// 配置ファイルを読めないので、載っているか分からない。
     配置ファイルを読めない,
 }
 

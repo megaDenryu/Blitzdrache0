@@ -12,7 +12,6 @@ impl M不変Data for 形の更新番号 {}
 impl MValueObject for 形の更新番号 {}
 
 impl 形の更新番号 {
-    /// 番号。
     pub const fn 番号(&self) -> u64 {
         self.0
     }

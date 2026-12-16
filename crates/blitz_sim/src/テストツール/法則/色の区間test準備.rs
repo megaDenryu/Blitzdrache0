@@ -21,7 +21,6 @@ pub(super) fn 彩色済みの布(一辺粒子数: u32) -> 布の彩色済み拘�
     布の彩色済み拘束::try_new(&布, &布の物性::硬い()).unwrap_or_else(|エラー| panic!("{エラー}"))
 }
 
-/// 色の区間ごとに、区間の拘束それぞれが触る点の列を返す。
 pub(super) fn 色ごとの拘束の点<T>(区間一覧: &[色の区間], 拘束一覧: &[T], 触る点: impl Fn(&T) -> Vec<点添字>) -> Vec<Vec<Vec<点添字>>> {
     区間一覧
         .iter()
@@ -33,7 +32,6 @@ pub(super) fn 色ごとの拘束の点<T>(区間一覧: &[色の区間], 拘束�
         .collect()
 }
 
-/// 同じ色の中で点が重なった箇所の文を返す。
 pub(super) fn calc色の中で点が重なった文(名前: &str, 色ごと: &[Vec<Vec<点添字>>]) -> Vec<String> {
     let mut 文一覧 = Vec::new();
     for 色 in 色ごと {

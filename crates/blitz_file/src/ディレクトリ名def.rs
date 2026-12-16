@@ -10,7 +10,6 @@ use std::fmt;
 use super::名前の字の検査;
 use super::名前を作れない理由def::名前の生成Error;
 
-/// ディレクトリの名前1つ。
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ディレクトリ名(Cow<'static, str>);
 

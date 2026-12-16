@@ -15,7 +15,6 @@ impl M不変Data for 描画用のクリップ {}
 impl MValueObject for 描画用のクリップ {}
 
 impl 描画用のクリップ {
-    /// クリップが占める区間。
     pub(crate) fn 区間(&self) -> &クリップの区間 {
         &self.区間
     }
@@ -37,7 +36,6 @@ impl M不変Data for 描画用のシグナル {}
 impl MValueObject for 描画用のシグナル {}
 
 impl 描画用のシグナル {
-    /// シグナルの時刻。
     pub(crate) fn 時刻(&self) -> タイムラインの時刻 {
         self.時刻
     }
@@ -48,7 +46,6 @@ impl 描画用のシグナル {
     }
 }
 
-/// 描画用のトラックとは、トラック1本の、名前と描画用のクリップListと描画用のシグナルListの組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 描画用のトラック {
     名前: トラックの名前,
@@ -83,17 +80,14 @@ impl 描画用のトラック {
         }
     }
 
-    /// トラックの名前。
     pub(crate) fn 名前(&self) -> &トラックの名前 {
         &self.名前
     }
 
-    /// 描画用のクリップList。
     pub(crate) fn クリップlist(&self) -> &[描画用のクリップ] {
         &self.クリップlist
     }
 
-    /// 描画用のシグナルList。
     pub(crate) fn シグナルlist(&self) -> &[描画用のシグナル] {
         &self.シグナルlist
     }

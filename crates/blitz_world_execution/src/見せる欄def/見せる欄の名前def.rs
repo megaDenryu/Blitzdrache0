@@ -2,7 +2,6 @@
 
 use crate::見せる名前の生成error::見せる名前の生成Error;
 
-/// 1つの見せる物の中で見せる欄を指す、空でない所有する名前。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 見せる欄の名前 {
     名前: String,
@@ -20,7 +19,6 @@ impl 見せる欄の名前 {
         Ok(Self { 名前 })
     }
 
-    /// 表示と照合に使う名前を貸す。
     pub fn 名前(&self) -> &str {
         &self.名前
     }

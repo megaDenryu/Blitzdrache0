@@ -17,40 +17,33 @@ impl M不変Data for 欄の色 {}
 impl MValueObject for 欄の色 {}
 
 impl 欄の色 {
-    /// 赤・緑・青の成分から作る。
     pub fn from赤と緑と青(赤: 欄の色の成分, 緑: 欄の色の成分, 青: 欄の色の成分) -> Self {
         Self { 赤, 緑, 青 }
     }
 
-    /// 赤だけを置き換えた色。
     #[must_use]
     pub fn with赤(self, 赤: 欄の色の成分) -> Self {
         Self { 赤, ..self }
     }
 
-    /// 緑だけを置き換えた色。
     #[must_use]
     pub fn with緑(self, 緑: 欄の色の成分) -> Self {
         Self { 緑, ..self }
     }
 
-    /// 青だけを置き換えた色。
     #[must_use]
     pub fn with青(self, 青: 欄の色の成分) -> Self {
         Self { 青, ..self }
     }
 
-    /// 赤の成分。
     pub fn 赤(&self) -> 欄の色の成分 {
         self.赤
     }
 
-    /// 緑の成分。
     pub fn 緑(&self) -> 欄の色の成分 {
         self.緑
     }
 
-    /// 青の成分。
     pub fn 青(&self) -> 欄の色の成分 {
         self.青
     }

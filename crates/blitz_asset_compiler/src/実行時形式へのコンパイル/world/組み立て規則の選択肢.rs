@@ -37,7 +37,6 @@ pub(crate) use 部品の一覧::骨格方式の全部品の一覧;
 /// 呼び出し側が自分で文字列を書かないようにここから配る。
 pub(crate) use 骨格方式の部品の表記::try_骨格方式の役割ごとの部品の識別子を組む;
 
-/// どの規則で1件を組むか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 部品の組み立て規則Kind {
     樫の木,
@@ -68,7 +67,6 @@ impl 部品の組み立て規則Kind {
         部品の一覧::部品一覧を選ぶ(self)
     }
 
-    /// その種類の規則と、展開の種の起点を組む。
     pub(crate) fn try_into規則と種の起点(self) -> Result<(組み立て規則, 生成の種), String> {
         match self {
             Self::樫の木 => Ok((木の規則::try_樫の木の規則()?, 木の規則::木の展開の種())),

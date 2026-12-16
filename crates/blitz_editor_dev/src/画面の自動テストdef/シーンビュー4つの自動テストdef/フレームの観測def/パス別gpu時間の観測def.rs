@@ -32,7 +32,6 @@ impl M不変Data for パス別gpu時間の観測 {}
 impl M観測結果 for パス別gpu時間の観測 {}
 
 impl パス別gpu時間の観測 {
-    /// パス別 GPU 時間の有無と、描いた直後の諦めたフレームの数から作る。
     pub(crate) fn new(有無: パス別gpu時間の有無, 描いた直後: パス別GPU時間の計測を諦めたフレーム数) -> Self {
         Self {
             有無, 描いた直後: Some(描いた直後)

@@ -13,12 +13,10 @@ impl M不変Data for 配置情報の一覧の絞り込み {}
 impl MValueObject for 配置情報の一覧の絞り込み {}
 
 impl 配置情報の一覧の絞り込み {
-    /// 絞り込みの欄に入れた文字列から作る。
     pub fn new(文字列: String) -> Self {
         Self(文字列)
     }
 
-    /// 絞り込みの欄に出す文字列。
     pub fn 表記(&self) -> &str {
         &self.0
     }

@@ -6,7 +6,6 @@ use serde_json::{Value, json};
 use crate::判定の出力::{判定の名前, 配置の表示};
 use crate::警告の出力::{警告listをjsonにする, 警告listを行listにする};
 
-/// 人物の表とは、人物1人と、その人物の時点ごとの判定と、その人物の警告の組のことである。
 pub(super) struct 人物の表<'フォルダー> {
     人物: 進行に照らした人物<'フォルダー>,
     時点ごとの判定list: Vec<時点ごとの判定<'フォルダー>>,
@@ -26,7 +25,6 @@ impl<'フォルダー> 人物の表<'フォルダー> {
         &self.警告list
     }
 
-    /// 人物の表を JSON にする。
     pub(super) fn to出力のjson(&self) -> Value {
         json!({
             "人物の識別子": self.人物.定義().識別子().文字列(),
@@ -37,7 +35,6 @@ impl<'フォルダー> 人物の表<'フォルダー> {
         })
     }
 
-    /// 人物の表を、人が読む行のListにする。
     pub(super) fn to行list(&self) -> Vec<String> {
         let 見出し = format!("人物 {} {}({})", self.人物.定義().識別子().文字列(), self.人物.定義().名前().文字列(), 配置の表示(&self.人物));
         let mut 行list = vec![見出し];

@@ -25,7 +25,6 @@ impl 経過時間 {
     }
 }
 
-/// 経過時間の値が不変条件を満たさなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 経過時間の生成Error {
     #[error("経過時間{値:?}が有限な0以上の数値でない(経過時間は有限かつ0以上でなければならない)")]

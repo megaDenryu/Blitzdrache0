@@ -17,12 +17,10 @@ impl M不変Data for 飾りの輪郭 {}
 impl MValueObject for 飾りの輪郭 {}
 
 impl 飾りの輪郭 {
-    /// 二重線だけの輪郭を作る。
     pub fn from二重線(二重線: 二重線) -> Self {
         Self { 二重線, 添える線: 添える線::なし }
     }
 
-    /// 群の項目の境目に引く仕切りの線を添えた輪郭。
     #[must_use]
     pub fn with仕切りの線list(self, 仕切りの線list: Vec<三次曲線>) -> Self {
         Self {
@@ -48,17 +46,14 @@ impl 飾りの輪郭 {
         }
     }
 
-    /// 外の線と内の線の二重線。
     pub fn 二重線(&self) -> &二重線 {
         &self.二重線
     }
 
-    /// 二重線のほかに描く線。
     pub fn 添える線(&self) -> &添える線 {
         &self.添える線
     }
 
-    /// すべての線をずれだけ動かした輪郭。
     #[must_use]
     pub fn with平行移動(&self, ずれ: ずれ) -> Self {
         let 動かした添える線 = match &self.添える線 {

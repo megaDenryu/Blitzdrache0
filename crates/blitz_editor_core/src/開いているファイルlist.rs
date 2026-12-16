@@ -18,7 +18,6 @@ pub struct 開いているファイルList {
 }
 
 impl 開いているファイルList {
-    /// 開いているファイルの数。
     pub fn 開いている数(&self) -> usize {
         self.ファイルlist.len()
     }

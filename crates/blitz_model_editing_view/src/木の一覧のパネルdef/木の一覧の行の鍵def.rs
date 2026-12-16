@@ -4,12 +4,10 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
-/// 木の一覧の行の鍵とは、木の一覧の行が、区切りの行(区切りの鍵)か、ゲームオブジェクトの行(識別子)かを持つ値のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) enum 木の一覧の行の鍵<鍵> {
     /// 区切りの行。区切りの根がゲームオブジェクトでない木(世界)の、区切りの根の行である。
     区切り(鍵),
-    /// ゲームオブジェクトの行。
     ゲームオブジェクト(ゲームオブジェクトの識別子),
 }
 

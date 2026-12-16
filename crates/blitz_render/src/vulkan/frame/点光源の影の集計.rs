@@ -42,7 +42,6 @@ impl 点光源の影の記録計数 {
         self.描画数.set(self.描画数.get().saturating_add(1));
     }
 
-    /// そのフレームの内訳。
     pub(crate) fn to内訳(&self) -> 点光源の影の記録内訳 {
         点光源の影の記録内訳::new(self.記録した面の数.get(), self.判定した発行数.get(), self.候補になった発行数.get(), self.描画数.get())
     }

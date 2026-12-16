@@ -44,25 +44,21 @@ impl 平面の寸法 {
         (self.幅, self.奥行き, self.幅の分割数, self.奥行きの分割数)
     }
 
-    /// 幅を置き換えた寸法。
     #[must_use]
     pub fn with幅(self, 幅: 元の形の長さ) -> Self {
         Self { 幅, ..self }
     }
 
-    /// 奥行きを置き換えた寸法。
     #[must_use]
     pub fn with奥行き(self, 奥行き: 元の形の長さ) -> Self {
         Self { 奥行き, ..self }
     }
 
-    /// 幅の分割数を置き換えた寸法。
     #[must_use]
     pub fn with幅の分割数(self, 幅の分割数: 元の形の分割数<1>) -> Self {
         Self { 幅の分割数, ..self }
     }
 
-    /// 奥行きの分割数を置き換えた寸法。
     #[must_use]
     pub fn with奥行きの分割数(self, 奥行きの分割数: 元の形の分割数<1>) -> Self {
         Self { 奥行きの分割数, ..self }
@@ -78,12 +74,10 @@ impl 平面の寸法 {
         self.奥行き
     }
 
-    /// 幅の分割数。
     pub fn 幅の分割数(&self) -> 元の形の分割数<1> {
         self.幅の分割数
     }
 
-    /// 奥行きの分割数。
     pub fn 奥行きの分割数(&self) -> 元の形の分割数<1> {
         self.奥行きの分割数
     }

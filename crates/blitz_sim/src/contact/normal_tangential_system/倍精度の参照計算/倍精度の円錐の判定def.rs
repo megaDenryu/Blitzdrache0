@@ -12,7 +12,6 @@ use super::super::super::剛体と静的世界の接触拘束def::剛体と静�
 use super::vector::倍精度の三次元ベクトル;
 use super::倍精度の参照の解def::倍精度の参照の解;
 
-/// 倍精度の参照計算が計算した、接触点集合1つの円錐の判定の材料。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct 倍精度の円錐の判定 {
     法線の乗数の合計: f64,

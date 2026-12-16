@@ -31,7 +31,6 @@ impl 表示の周期 {
         }
     }
 
-    /// 周期の半分の長さ。
     pub fn 半分の長さ(&self) -> Duration {
         self.0 / 2
     }

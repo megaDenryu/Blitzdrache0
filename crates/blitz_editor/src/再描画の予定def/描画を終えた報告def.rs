@@ -7,7 +7,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::描画の終わり方;
 
-/// 描画を終えた報告とは、1回の描画の終わり方と、描いた後の開いているシーンビューの収束を待つ期限(無ければ無い)の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 描画を終えた報告 {
     終わり方: 描画の終わり方,
@@ -17,12 +16,10 @@ impl M不変Data for 描画を終えた報告 {}
 impl MValueObject for 描画を終えた報告 {}
 
 impl 描画を終えた報告 {
-    /// 描画の終わり方と収束を待つ期限から作る。
     pub(crate) fn from終わり方と収束を待つ期限(終わり方: 描画の終わり方, 収束を待つ期限: Option<Instant>) -> Self {
         Self { 終わり方, 収束を待つ期限 }
     }
 
-    /// 描画の終わり方。
     pub(crate) fn 終わり方(&self) -> 描画の終わり方 {
         self.終わり方
     }

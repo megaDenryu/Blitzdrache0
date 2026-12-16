@@ -40,7 +40,6 @@ impl 平行投影の自動テストの世界 {
         }
     }
 
-    /// この世界を平行投影で映す視野。
     pub(crate) fn try_視野を作る(self) -> Result<平行投影の視野, 起動Error> {
         match self {
             Self::影の検収世界 => 影の検収世界の視野::try_視野を作る(),

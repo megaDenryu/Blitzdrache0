@@ -56,7 +56,6 @@ impl 照明問い合わせのディスクリプタプール {
         Ok(Self(unsafe { 確保係.論理デバイス().create_descriptor_pool(&create_info, None)? }))
     }
 
-    /// セットの割り当てへ渡す境界。
     pub(crate) fn プールのハンドル(&self) -> vk::DescriptorPool {
         self.0
     }

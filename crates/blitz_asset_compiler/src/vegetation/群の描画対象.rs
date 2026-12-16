@@ -17,7 +17,6 @@ use crate::error::アセットのコンパイルError;
 use crate::loader::原型ソース;
 use crate::置いた個体の数def::置いた個体の数;
 
-/// 群の描画対象と、そこへ置いた個体の数。
 pub(crate) struct 個体を数えた群 {
     pub(crate) 描画対象: 描画対象データ,
     pub(crate) 置いた個体の数: 置いた個体の数,
@@ -35,7 +34,6 @@ pub(crate) fn try_calc群の描画対象(
     })
 }
 
-/// 原型1つ分の群と、そこへ置いた個体の数と、その原型が読んだファイルの一覧。
 pub(crate) struct 原型1つ分の群 {
     pub(crate) 描画対象: 描画対象データ,
     pub(crate) 置いた個体の数: 置いた個体の数,

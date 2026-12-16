@@ -16,7 +16,6 @@ impl M不変Data for 道具が受けた左ボタンの押し下げ {}
 impl MValueObject for 道具が受けた左ボタンの押し下げ {}
 
 impl 道具が受けた左ボタンの押し下げ {
-    /// 押し下げを受けた道具の、登録した順の一覧の中の位置。
     pub(super) fn 道具の位置(self) -> usize {
         match self {
             Self::シーンビューの押し下げ(位置) | Self::画像の上の押し下げ(位置) | Self::左ボタンを放した画像の上の押し下げ(位置) => 位置,

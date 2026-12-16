@@ -4,7 +4,6 @@
 use blitz_chunk_editing_core::{動物の識別子, 建物の識別子};
 use blitz_design::{MValueObject, M不変Data};
 
-/// 置いた建物か動物の識別子とは、置いた建物の識別子か、置いた動物の識別子のどちらかのことである。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum 置いた建物か動物の識別子 {
     建物(建物の識別子),

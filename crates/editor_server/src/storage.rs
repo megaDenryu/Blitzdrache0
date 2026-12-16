@@ -11,7 +11,6 @@ use crate::resource::{チャンクの高さ編集, チャンク座標, チャン
 
 pub use ファイル保管庫def::{チャンクのパス, ファイル保管庫, プロジェクトの中のパス};
 
-/// 読み込みエラーとは、正本ファイルを読んで解釈する際に起きうる失敗のことである。
 #[derive(thiserror::Error, Debug)]
 pub enum 正本ファイルのreadError {
     #[error("正本ファイルの読み込みに失敗した: {0}")]
@@ -30,7 +29,6 @@ pub enum 正本ファイルのreadError {
     名乗りからファイル名を作れない(blitz_file::名前の生成Error),
 }
 
-/// 保存要求エラーとは、`try_検証して保存する`系メソッドが返しうる失敗の区別のことである。
 #[derive(thiserror::Error, Debug)]
 pub enum 保存要求Error {
     #[error("既存の正本を読めないため上書きを拒む: {0}")]

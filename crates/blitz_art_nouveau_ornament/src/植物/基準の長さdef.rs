@@ -12,7 +12,6 @@ impl M不変Data for 基準の長さ {}
 impl MValueObject for 基準の長さ {}
 
 impl 基準の長さ {
-    /// キャンバスの座標の大きさの数から作る。
     pub const fn from値(値: f64) -> Self {
         Self { 値 }
     }

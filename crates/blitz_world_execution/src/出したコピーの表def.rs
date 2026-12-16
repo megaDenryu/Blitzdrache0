@@ -51,7 +51,6 @@ pub struct 出したコピーの表 {
 }
 
 impl 出したコピーの表 {
-    /// 使うプレハブを1つも持たず、コピーも要求も無い表を作る。
     pub(crate) fn new() -> Self {
         Self {
             使うプレハブmap: BTreeMap::new(),

@@ -7,11 +7,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 変える手の素データKind {
-    /// 核の言い回しを変える。
     言い回しを変える,
-    /// 核だけを残し、ほかを抜く。
     核だけ残す,
-    /// 核を別の場所や人に渡す。
     別の場所や人に渡す,
 }
 

@@ -8,13 +8,9 @@ use serde::Serialize;
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "種類")]
 pub enum 進行の定義の状態の素データ {
-    /// 進行の定義のファイルが無い。
     無い,
-    /// 進行の定義のファイルを読めた。
     読めた,
-    /// 進行の定義のファイルを読めなかった。
     読めない {
-        /// 読めなかった理由の文。
         理由: String,
     },
 }

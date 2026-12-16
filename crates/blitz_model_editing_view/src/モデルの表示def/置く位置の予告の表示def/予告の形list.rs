@@ -9,7 +9,6 @@ use blitz_editor_core::{描画アセットの版, 開いているファイルの
 use blitz_math::{ローカル, 変換};
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブ, 出現の番号, 参照先のプレハブの表};
 
-/// 予告の形とは、形を持つプレハブの描画アセットの版と、その中で形を持つゲームオブジェクトと、形の空間から運んでいるプレハブの根の空間への変換の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 予告の形 {
     ファイル: 描画アセットの版,
@@ -21,12 +20,10 @@ impl M不変Data for 予告の形 {}
 impl MValueObject for 予告の形 {}
 
 impl 予告の形 {
-    /// 形を持つプレハブの描画アセットの版。
     pub(super) fn ファイル(&self) -> 描画アセットの版 {
         self.ファイル
     }
 
-    /// 形を持つゲームオブジェクト。
     pub(super) fn ゲームオブジェクト(&self) -> ゲームオブジェクトの識別子 {
         self.ゲームオブジェクト
     }

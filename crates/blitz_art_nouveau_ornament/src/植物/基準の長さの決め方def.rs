@@ -24,19 +24,16 @@ impl Default for 基準の長さの決め方 {
 }
 
 impl 基準の長さの決め方 {
-    /// 幅に掛ける係数を決めた決め方。
     #[must_use]
     pub const fn with幅の係数(&self, 係数: f64) -> Self {
         Self { 幅の係数: Some(係数), ..*self }
     }
 
-    /// 高さに掛ける係数を決めた決め方。
     #[must_use]
     pub const fn with高さの係数(&self, 係数: f64) -> Self {
         Self { 高さの係数: 係数, ..*self }
     }
 
-    /// 幅で制限しない決め方。
     #[must_use]
     pub const fn with幅で制限しない(&self) -> Self {
         Self { 幅の係数: None, ..*self }

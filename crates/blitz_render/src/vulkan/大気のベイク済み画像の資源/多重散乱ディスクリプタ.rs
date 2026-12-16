@@ -33,7 +33,6 @@ impl 多重散乱ディスクリプタ {
         self.set一覧[フレーム添字.配列添字()].セットのハンドル()
     }
 
-    /// パイプラインレイアウトの宣言へ渡す境界。
     pub(super) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.layout.レイアウトのハンドル()
     }

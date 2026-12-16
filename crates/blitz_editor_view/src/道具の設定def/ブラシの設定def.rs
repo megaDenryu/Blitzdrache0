@@ -15,7 +15,6 @@ use crate::ブラシの強さ;
 use crate::ブラシの設定の変更;
 use crate::装飾を上書きした選択ボタンKind;
 
-/// ブラシの設定とは、ブラシの半径(影響半径)とブラシの強さと減衰の形の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ブラシの設定 {
     半径: 影響半径,
@@ -27,45 +26,37 @@ impl M不変Data for ブラシの設定 {}
 impl MValueObject for ブラシの設定 {}
 
 impl ブラシの設定 {
-    /// 半径と強さと減衰の形から作る。
     pub fn from半径と強さと減衰の形(半径: 影響半径, 強さ: ブラシの強さ, 形: 減衰の形) -> Self {
         Self { 半径, 強さ, 減衰の形: 形 }
     }
 
-    /// ブラシの半径。
     pub fn 半径(&self) -> 影響半径 {
         self.半径
     }
 
-    /// ブラシの強さ。
     pub fn 強さ(&self) -> ブラシの強さ {
         self.強さ
     }
 
-    /// 減衰の形。
     pub fn 減衰の形(&self) -> 減衰の形 {
         self.減衰の形
     }
 
-    /// 半径だけを置き換えた設定。
     #[must_use]
     pub fn with半径(self, 半径: 影響半径) -> Self {
         Self { 半径, ..self }
     }
 
-    /// 強さだけを置き換えた設定。
     #[must_use]
     pub fn with強さ(self, 強さ: ブラシの強さ) -> Self {
         Self { 強さ, ..self }
     }
 
-    /// 減衰の形だけを置き換えた設定。
     #[must_use]
     pub fn with減衰の形(self, 形: 減衰の形) -> Self {
         Self { 減衰の形: 形, ..self }
     }
 
-    /// 欄が通知した変更を反映した設定。
     #[must_use]
     pub fn apply変更(self, 変更: ブラシの設定の変更) -> Self {
         match 変更 {

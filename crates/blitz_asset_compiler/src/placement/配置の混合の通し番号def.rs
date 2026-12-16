@@ -21,7 +21,6 @@ impl 配置の混合の通し番号 {
         Self(描画対象番号)
     }
 
-    /// 一覧の次の1件へ進める。
     pub(crate) fn 次の1件へ進める(self) -> Self {
         Self(self.0 + 1)
     }

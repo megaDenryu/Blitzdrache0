@@ -10,14 +10,12 @@
 
 use crate::剛体のxpbd::予測の状態;
 
-/// 反復1回、あるいは接触点集合1つを解いた結果。
 pub(super) struct 一回の反復の結果 {
     pub(super) 予測: 予測の状態,
     pub(super) 粘着の候補が解けなかった接触点集合の数: usize,
 }
 
 impl 一回の反復の結果 {
-    /// 粘着の候補が解けなかった集合が無かった結果。
     pub(super) fn from解けなかった集合を含まない(予測: 予測の状態) -> Self {
         Self {
             予測,

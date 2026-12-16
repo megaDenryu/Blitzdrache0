@@ -6,7 +6,6 @@ use blitz_progress::{時間帯の名前, 章の名前};
 
 use crate::コマンド名::コマンド名;
 
-/// 出力の形とは、結果を人が読む文で出すか、JSON の値1つで出すかの選択のことである。
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum 出力の形 {
     人が読む文,
@@ -20,7 +19,6 @@ pub(super) struct 共通の指定 {
     pub(super) 人物: Option<人物の識別子>,
 }
 
-/// コマンドの指定とは、起動引数が指した4つのコマンドのどれかと、そのコマンドの指定のことである。
 pub(super) enum コマンドの指定 {
     検査(共通の指定),
     判定 { 共通: 共通の指定, 章: 章の名前, 時間帯: 時間帯の名前 },
@@ -29,7 +27,6 @@ pub(super) enum コマンドの指定 {
 }
 
 impl コマンドの指定 {
-    /// 指したコマンドの名前。
     pub(super) fn コマンド(&self) -> コマンド名 {
         match self {
             Self::検査(_) => コマンド名::検査,
@@ -39,7 +36,6 @@ impl コマンドの指定 {
         }
     }
 
-    /// すべてのコマンドが持つ共通の指定。
     pub(super) fn 共通(&self) -> &共通の指定 {
         match self {
             Self::検査(共通) | Self::場面の表(共通) | Self::台詞の一覧(共通) | Self::判定 { 共通, .. } => 共通,

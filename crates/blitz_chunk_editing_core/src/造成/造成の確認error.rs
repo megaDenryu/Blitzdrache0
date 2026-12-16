@@ -3,7 +3,6 @@
 use crate::押し当ての番号;
 use blitz_design::{MValueObject, M不変Data};
 
-/// 造成の確認Errorとは、造成Commandを今の世界のファイルへ適用できない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 造成の確認Error {
     /// 押し当ての列の高さの見積もりが安全な範囲に収まらない。
@@ -18,7 +17,6 @@ pub enum 造成の確認Error {
         /// 外にあった押し当てた場所の、列の中の番号(0から数える)。
         押し当てた場所の番号: usize,
     },
-    /// コマンドの範囲が、ファイルと別の区画割りの範囲である。
     #[error("コマンドの範囲の区画割りが世界のファイルの区画割りと違う")]
     範囲が世界の区画割りと違う,
 }

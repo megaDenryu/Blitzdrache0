@@ -15,7 +15,6 @@ use crate::{数え上げ, 有限に数え上げられる領域, 状態遷移の�
 /// test準備の名前の空間。Rustのソースから抽出した概念と混ざらないようにこの表記だけをここへ入れる。
 const 目盛りの名前の空間: &str = "目盛りを進める領域のtest準備";
 
-/// この領域の状態。いま何番目の目盛りに居るかである。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 目盛りの位置 {
     目盛り: u8,
@@ -28,7 +27,6 @@ pub enum 目盛りCommand {
     止まる,
 }
 
-/// この領域の出来事。目盛りが1つ進んだことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 目盛りEvent {
     目盛りが1つ進んだ,
@@ -48,7 +46,6 @@ impl M不変Data for 目盛りEvent {}
 impl MModelEvent for 目盛りEvent {}
 
 impl 目盛りを進める領域 {
-    /// 上限の目盛りから領域を組む。
     pub fn new(上限の目盛り: u8) -> Self {
         Self { 上限の目盛り }
     }

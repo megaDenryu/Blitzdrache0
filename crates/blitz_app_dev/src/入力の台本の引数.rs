@@ -6,7 +6,6 @@ use thiserror::Error;
 
 use crate::入力の台本def::{入力の台本, 入力の台本のparseError};
 
-/// 入力の台本のファイルを渡す起動引数の名前。
 const 入力の台本の引数名: &str = "--input-script";
 
 /// 入力の台本のreadErrorとは、`--input-script` の後のファイルから入力の台本を作れなかった理由のことである。

@@ -8,14 +8,12 @@ use ash::vk;
 
 use crate::vulkan::時間再構成の資源def::動きベクトルの形式;
 
-/// 色パスが書く色の添付の組。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 色パスの添付 {
     色と動きベクトル, // 第0が色、第1が動きベクトル。完全な描き方の色パス
     色だけ,           // 色の1枚だけ。簡単な描き方の色パス
 }
 
-/// 色を描くパイプラインの描画先の形式。
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct 色パスの描画先 {
     添付: 色パスの添付,

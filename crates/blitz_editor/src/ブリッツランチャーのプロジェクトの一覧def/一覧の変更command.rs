@@ -5,7 +5,6 @@ use super::{一覧の操作Error, 最後に開いた時刻, 登録したプロ�
 use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use blitz_editor_core::絶対ディレクトリパス;
 
-/// 一覧の変更Commandとは、一覧に当てる登録・解除・最後に開いた時刻の更新のどれかのことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum 一覧の変更Command {
     /// 登録済みでなければ、今の時刻でフォルダーを登録する。

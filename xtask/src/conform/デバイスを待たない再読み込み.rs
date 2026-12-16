@@ -15,7 +15,6 @@ use std::path::{Path, PathBuf};
 use super::error::規約検査Error;
 use super::violation::違反;
 
-/// 検査するファイルと、そのうちの見る範囲。
 pub(crate) struct 検査の対象 {
     pub(crate) ファイル: &'static str,
     pub(crate) 範囲: 検査の範囲,

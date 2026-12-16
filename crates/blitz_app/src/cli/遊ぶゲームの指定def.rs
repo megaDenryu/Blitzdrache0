@@ -16,7 +16,6 @@ const 台本つきのキツネの場所巡りの引数値: &str = "fox_tour_scri
 const 歩くだけのゲームの引数値: &str = "walk_only";
 const 人物のいる世界を歩くゲームの引数値: &str = "walk_with_people";
 
-/// 起動時に選んだ、遊ぶゲーム。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 遊ぶゲームの指定 {
     なし, // --gameの指定が無い起動。ゲーム更新を1つも行わない

@@ -4,7 +4,6 @@
 
 use crate::時間再構成::{線形色, 覆いの割合};
 
-/// 高ダイナミックレンジの中間画像の1画素。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 圧縮前の画素 {
     覆いの割合を掛けた色: 線形色,

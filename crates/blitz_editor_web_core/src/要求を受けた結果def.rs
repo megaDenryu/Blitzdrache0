@@ -38,7 +38,6 @@ impl 要求を受けた結果 {
         self.通知.as_ref().map(|(通知, _)| 通知)
     }
 
-    /// 要求への返事。
     pub fn 返事(&self) -> &Webの返事 {
         &self.返事
     }

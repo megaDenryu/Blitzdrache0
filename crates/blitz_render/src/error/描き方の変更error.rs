@@ -20,12 +20,10 @@ impl<番号: std::fmt::Debug> 描き方の変更Error<番号> {
         Self { 番号, 原因 }
     }
 
-    /// 描き方を変えられなかった理由。
     pub fn 原因(&self) -> &レンダラーError {
         &self.原因
     }
 
-    /// 使い切らずに返した番号を取り出す。
     pub fn into番号(self) -> 番号 {
         self.番号
     }

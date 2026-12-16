@@ -8,7 +8,6 @@ use serde::{Deserialize, Serialize};
 
 use crate::resource::チャンクの座標::チャンク座標;
 
-/// 道路に合わせて切土盛土するとは、対象チャンクの道路の形へ地形を切り下げ・盛り上げる操作コマンドのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 道路に合わせて切土盛土する {
@@ -32,8 +31,6 @@ pub struct 急勾配を岩肌へベイクする {
     pub チャンク座標: チャンク座標,
 }
 
-/// 道路下を泥へベイクするとは、対象チャンクの道路が通る範囲の直下を泥の重みへ
-/// 自動で塗り替える操作コマンドのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 道路下を泥へベイクする {

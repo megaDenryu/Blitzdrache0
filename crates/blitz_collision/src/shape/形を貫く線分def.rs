@@ -23,7 +23,6 @@ use super::形の局所座標の位置def::形の局所座標の位置;
 use super::形の局所座標の変位def::形の局所座標の変位;
 use super::形の局所座標の生成error::形の局所座標の生成Error;
 
-/// 形に当たるかを問い合わせる、始点と終点で決まる線分。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 形を貫く線分 {
     始点: 形の局所座標の位置,
@@ -36,12 +35,10 @@ impl 形を貫く線分 {
         Self { 始点, 終点 }
     }
 
-    /// 線分の媒介変数が0の端。
     pub fn 始点(&self) -> 形の局所座標の位置 {
         self.始点
     }
 
-    /// 線分の媒介変数が1の端。
     pub fn 終点(&self) -> 形の局所座標の位置 {
         self.終点
     }

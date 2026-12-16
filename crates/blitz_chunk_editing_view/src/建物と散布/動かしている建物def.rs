@@ -5,7 +5,6 @@
 use blitz_chunk_editing_core::{大きさなし, 建物の識別子, 縦の軸まわりの回転, 配置情報のTransform};
 use blitz_design::{MValueObject, M不変Data};
 
-/// 動かしている建物とは、ドラッグで動かしている建物の識別子と、動かした先の建物の Transform の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 動かしている建物 {
     識別子: 建物の識別子,
@@ -16,17 +15,14 @@ impl M不変Data for 動かしている建物 {}
 impl MValueObject for 動かしている建物 {}
 
 impl 動かしている建物 {
-    /// 動かしている建物の識別子と、動かした先の建物の Transform から作る。
     pub fn from識別子と動かした先(識別子: 建物の識別子, 動かした先: 配置情報のTransform<縦の軸まわりの回転, 大きさなし>) -> Self {
         Self { 識別子, 動かした先 }
     }
 
-    /// 動かしている建物の識別子。
     pub fn 識別子(&self) -> &建物の識別子 {
         &self.識別子
     }
 
-    /// 動かした先の建物の Transform。
     pub fn 動かした先(&self) -> 配置情報のTransform<縦の軸まわりの回転, 大きさなし> {
         self.動かした先
     }

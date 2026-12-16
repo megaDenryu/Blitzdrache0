@@ -7,7 +7,6 @@ use blitz_design::{MValueObject, M不変Data};
 pub struct 同じ形の配置数(usize);
 
 impl 同じ形の配置数 {
-    /// 個数から作る。
     pub const fn new(個数: usize) -> Self {
         Self(個数)
     }
@@ -21,7 +20,6 @@ impl MValueObject for 同じ形の配置数 {}
 pub struct 出力頂点数(usize);
 
 impl 出力頂点数 {
-    /// 個数から作る。
     pub const fn new(個数: usize) -> Self {
         Self(個数)
     }
@@ -41,7 +39,6 @@ impl M不変Data for まとめ方の閾値 {}
 impl MValueObject for まとめ方の閾値 {}
 
 impl まとめ方の閾値 {
-    /// 呼び手が選んだ2つの下限を使う。
     pub const fn new(配置数の下限: 同じ形の配置数, 頂点数の下限: 出力頂点数) -> Self {
         Self { 配置数の下限, 頂点数の下限 }
     }

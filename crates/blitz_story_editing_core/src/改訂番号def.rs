@@ -12,12 +12,10 @@ impl M不変Data for 改訂番号 {}
 impl MValueObject for 改訂番号 {}
 
 impl 改訂番号 {
-    /// 通し番号から改訂番号を作る。
     pub fn new(通し番号: u32) -> Self {
         Self { 通し番号 }
     }
 
-    /// 通し番号。
     pub fn 通し番号(&self) -> u32 {
         self.通し番号
     }

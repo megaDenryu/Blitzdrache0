@@ -14,7 +14,6 @@ pub(super) enum 閉じる要求の受け付け {
 }
 
 impl 閉じる要求の受け付け {
-    /// 今届いた閉じる要求を受け付けるか。
     pub(super) fn 受け付けるか(self) -> bool {
         self == Self::受け付ける
     }

@@ -15,7 +15,6 @@ impl M不変Data for 再生を始める準備 {}
 impl MValueObject for 再生を始める準備 {}
 
 impl 再生を始める準備 {
-    /// 遊ぶ世界の出どころを置いた値を返す。
     #[must_use]
     pub(crate) fn with遊ぶ世界の出どころ(self, 出どころ: 遊ぶ世界の出どころ) -> Self {
         Self {

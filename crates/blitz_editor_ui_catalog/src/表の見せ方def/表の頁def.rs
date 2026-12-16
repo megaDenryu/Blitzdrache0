@@ -18,12 +18,10 @@ impl M不変Data for 表の頁 {}
 impl MValueObject for 表の頁 {}
 
 impl 表の頁 {
-    /// 節の見出しと、切り出した状態の列と行から作る。
     pub(crate) fn from節の見出しと列と行(節の見出し: &'static str, 列list: Vec<見本の状態>, 行list: Vec<並べる行>) -> Self {
         Self { 節の見出し, 列list, 行list }
     }
 
-    /// 節の見出し。
     pub(crate) const fn 節の見出し(&self) -> &'static str {
         self.節の見出し
     }

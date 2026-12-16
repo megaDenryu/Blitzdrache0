@@ -7,7 +7,6 @@ use blitz_design::{MValueObject, M不変Data};
 use super::等高線の一覧def::等高線List;
 use super::粗マスの塗りの一覧def::粗マスの塗りの一覧;
 
-/// 見下ろし図の下書きとは、1つのチャンクの等高線の一覧と粗マスの塗りの一覧の組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 見下ろし図の下書き {
     等高線: 等高線List,
@@ -26,17 +25,14 @@ impl 見下ろし図の下書き {
         }
     }
 
-    /// 等高線の一覧と粗マスの塗りの一覧から作る。
     pub fn new(等高線: 等高線List, 粗マス: 粗マスの塗りの一覧) -> Self {
         Self { 等高線, 粗マス }
     }
 
-    /// 等高線の一覧。
     pub fn 等高線の一覧(&self) -> &等高線List {
         &self.等高線
     }
 
-    /// 粗マスの塗りの一覧。
     pub fn 粗マスの塗りの一覧(&self) -> &粗マスの塗りの一覧 {
         &self.粗マス
     }

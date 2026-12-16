@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 配置情報の種類の表示名とは、配置情報の種類を利用者へ言う名前のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct 配置情報の種類の表示名(&'static str);
 
@@ -15,7 +14,6 @@ impl 配置情報の種類の表示名 {
         Self(表記)
     }
 
-    /// 表示名の文字列。
     pub fn 表記(&self) -> &'static str {
         self.0
     }

@@ -13,7 +13,6 @@ use blitz_collision::接触点集合::接触点の上限;
 use super::倍精度の接線の一行def::倍精度の接線の一行;
 use super::倍精度の法線の一行def::倍精度の法線の一行;
 
-/// 倍精度の、接触点集合1つの法線と接線の連立方程式。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(in crate::contact) struct 倍精度の接触点集合の連立方程式 {
     点ごとの法線の行: [Option<倍精度の法線の一行>; 接触点の上限],

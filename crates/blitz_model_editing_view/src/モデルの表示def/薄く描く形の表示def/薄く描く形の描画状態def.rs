@@ -81,7 +81,6 @@ impl 薄く描く形の描画状態 {
         }
     }
 
-    /// 描画束を登録できたか。
     pub(in super::super) fn 登録できたか(&self) -> bool {
         self.描画束.登録できたか()
     }

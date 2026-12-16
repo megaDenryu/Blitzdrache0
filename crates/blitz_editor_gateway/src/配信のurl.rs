@@ -17,12 +17,10 @@ impl 配信のURL {
         Self { ipアドレス, ポート番号 }
     }
 
-    /// ポート番号。
     pub fn ポート番号(&self) -> ポート番号 {
         self.ポート番号
     }
 
-    /// 標準ライブラリの接続の関数へ渡すソケットアドレス。
     pub fn 外部の道具へ渡すソケットアドレス(&self) -> SocketAddr {
         SocketAddr::new(self.ipアドレス, self.ポート番号.番号())
     }

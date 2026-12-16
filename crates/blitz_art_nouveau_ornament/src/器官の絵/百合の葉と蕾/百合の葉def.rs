@@ -20,7 +20,6 @@ pub struct 百合の葉 {
 impl M不変Data for 百合の葉 {}
 
 impl 百合の葉 {
-    /// 長さと幅、および反りから百合の葉の絵を作る。
     pub const fn from寸法と反り(寸法: 器官の寸法, 反り: f64) -> Self {
         Self {
             寸法, 反り, 葉の色: リトグラフの色::セージ

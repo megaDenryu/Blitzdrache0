@@ -5,7 +5,6 @@
 
 use blitz_engine::静的物理形状::静的物理形状の生成Error;
 
-/// 建物の静的物理形状を焼く工程が拒む理由。
 #[derive(Debug, thiserror::Error)]
 pub enum 静的物理形状のコンパイルError {
     /// 部品のglTFを開けないか、そのアクセサ宣言から境界箱を読めない。

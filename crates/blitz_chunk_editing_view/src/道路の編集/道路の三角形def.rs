@@ -47,7 +47,6 @@ impl 道路の三角形 {
         Some(Self { 路面, 重ね描きの頂点 })
     }
 
-    /// 重ね描きへ足す頂点の数。
     pub fn 頂点の数(&self) -> usize {
         self.重ね描きの頂点.len()
     }

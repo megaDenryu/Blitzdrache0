@@ -20,12 +20,10 @@ impl 割合の点 {
         Self { x, y }
     }
 
-    /// 幅に対する割合の x。
     pub const fn x(&self) -> f64 {
         self.x
     }
 
-    /// 高さに対する割合の y。
     pub const fn y(&self) -> f64 {
         self.y
     }

@@ -8,7 +8,6 @@ use super::秒の文字列のparse_error::秒の文字列のparseError;
 /// 長さの計算Errorとは、入力された秒の文字列を、アニメーションクリップの長さ(0より大きい時間差)にできないエラーのことである。文字列を秒として読めないか、読めた時間差が長さにできないかのどちらかである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub(super) enum 長さの計算Error {
-    /// 秒の文字列を読めない。
     #[error(transparent)]
     秒の文字列を読めない(#[from] 秒の文字列のparseError),
     /// 読めた時間差を、アニメーションクリップの長さにできない(0以下)。

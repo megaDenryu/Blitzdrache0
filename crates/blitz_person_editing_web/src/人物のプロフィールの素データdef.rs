@@ -5,7 +5,6 @@ use serde::Serialize;
 
 use crate::動機の素データdef::動機の素データ;
 
-/// 人物のプロフィールの素データとは、ブラウザへ送る、人物の設定・口調・動機・劇薬の種(どれも書いていなければ null)のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 人物のプロフィールの素データ {

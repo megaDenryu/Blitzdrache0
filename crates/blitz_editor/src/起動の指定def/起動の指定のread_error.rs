@@ -6,7 +6,6 @@ use blitz_editor_core::ルートの生成Error;
 use blitz_editor_gateway::ポート番号の生成Error;
 use thiserror::Error;
 
-/// 起動の指定のreadErrorとは、起動の引数をエディターが読めなかった理由のことである。
 #[derive(Debug, Error)]
 pub(crate) enum 起動の指定のreadError {
     #[error(

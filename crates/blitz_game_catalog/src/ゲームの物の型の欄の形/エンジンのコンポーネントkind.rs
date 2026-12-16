@@ -5,10 +5,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
-/// エンジンのコンポーネントKindとは、エンジンが持つコンポーネントの種類を数え上げた列挙のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub enum エンジンのコンポーネントKind {
-    /// 形のコンポーネント。
     形,
 }
 

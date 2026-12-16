@@ -14,7 +14,6 @@ const 段差を測れた画素: 判定の名前 = 判定の名前::from定数("�
 const 面の代表の順位: f32 = 95.0;
 const 添字を選ぶ規則: 順位から添字を選ぶ規則 = 順位から添字を選ぶ規則::最後の添字を基準にした四捨五入;
 
-/// 1境目通過1領域ぶんの分布。
 pub(in super::super) struct 分布 {
     pub(in super::super) 最大: f64,
     pub(in super::super) 九十五パーセンタイル値: f64,

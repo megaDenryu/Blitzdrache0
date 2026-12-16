@@ -19,7 +19,6 @@ impl M不変Data for 場面の条件 {}
 impl MValueObject for 場面の条件 {}
 
 impl 場面の条件 {
-    /// 章の範囲を置き換えた条件。
     #[must_use]
     pub fn with章(self, 章: 章の範囲) -> Self {
         Self { 章, ..self }
@@ -31,7 +30,6 @@ impl 場面の条件 {
         Self { 時間帯list, ..self }
     }
 
-    /// 章の範囲。
     pub fn 章(&self) -> &章の範囲 {
         &self.章
     }

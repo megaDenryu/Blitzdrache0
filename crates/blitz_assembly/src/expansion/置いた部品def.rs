@@ -9,7 +9,6 @@ use super::super::part::部品ID;
 use super::instruction::置いた部品の番号;
 use super::部品ごとの配置表::部品ごとの配置List;
 
-/// 置かれた部品1件。どの部品がどこに置かれたかの組である。
 pub(super) struct 置いた部品 {
     識別子: 部品ID,
     配置: 個体配置,

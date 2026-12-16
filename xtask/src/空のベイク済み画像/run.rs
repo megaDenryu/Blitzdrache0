@@ -11,7 +11,6 @@ use crate::verify::コード健康診断の出力ルート;
 use blitz_file::絶対ディレクトリパス;
 
 const シーン名: 検収シーン名 = 検収シーン名::new("terrain_origin");
-/// 1条件ぶんに描くフレーム数。
 const 描く枚数: 描画フレーム数 = 描画フレーム数::new(160);
 const 先読み半径: &str = "2";
 const 容量上限バイト: &str = "16777216";

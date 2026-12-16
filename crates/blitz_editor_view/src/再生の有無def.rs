@@ -20,7 +20,6 @@ impl M不変Data for 再生の有無 {}
 impl MValueObject for 再生の有無 {}
 
 impl 再生の有無 {
-    /// 再生を持つか。
     pub fn 持つか(self) -> bool {
         matches!(self, Self::持つ)
     }

@@ -34,12 +34,10 @@ impl 重ね描きの集め先 {
         重ね描きで1フレームに描ける頂点の数.saturating_sub(self.頂点の数())
     }
 
-    /// 2つの頂点を結ぶ線を1本足す。
     pub fn 線を足す(&mut self, 線: [重ね描きの頂点; 2]) {
         self.線の頂点list.extend(線);
     }
 
-    /// 三角形を1つ足す。
     pub fn 三角形を足す(&mut self, 三角形: [重ね描きの頂点; 3]) {
         self.三角形の頂点list.extend(三角形);
     }

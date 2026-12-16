@@ -21,7 +21,6 @@ impl 減衰の割合 {
         Self(値)
     }
 
-    /// 割合の値。
     pub fn 値(&self) -> f64 {
         self.0
     }

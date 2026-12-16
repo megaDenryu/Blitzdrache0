@@ -8,7 +8,6 @@ use crate::モデル編集のパネル;
 use crate::映しているファイルdef::映しているファイル;
 use crate::選んだ層def::選んだ層;
 
-/// 割り当てる材質の行とは、「選んだ面へ割り当てる」ボタン1つに出す、材質の識別子と名前の組のことである。
 pub(crate) struct 割り当てる材質の行 {
     pub(crate) 識別子: 材質の識別子,
     pub(crate) 名前: String,

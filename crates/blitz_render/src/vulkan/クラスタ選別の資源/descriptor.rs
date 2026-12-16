@@ -19,7 +19,6 @@ pub(super) fn try_セットレイアウトを確保する(device: &ash::Device) 
     束縛の宣言.try_セットレイアウトを確保する(device)
 }
 
-/// 1つの視点のスロットごとのセットと、それを割り当てたプール。
 pub(super) struct クラスタ選別のディスクリプタ {
     pool: vk::DescriptorPool,
     スロットごとのセット: Vec<宣言から割り当てたセット<4>>,

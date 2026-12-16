@@ -24,7 +24,6 @@ impl 設計関係の抽出Error {
         }
     }
 
-    /// 人が読む説明。
     pub fn 説明(&self) -> String {
         match self {
             Self::型引数である { 型引数名 } => format!("`{型引数名}` は定義の宣言が導入した型引数であり設計概念ではない"),

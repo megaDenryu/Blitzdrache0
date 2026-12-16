@@ -22,17 +22,14 @@ impl<識別子, 回転: Copy, 大きさ: Copy> Clone for 仮のtransformの物<'
 impl<識別子, 回転: Copy, 大きさ: Copy> Copy for 仮のtransformの物<'_, 識別子, 回転, 大きさ> {}
 
 impl<'物, 識別子, 回転: Copy, 大きさ: Copy> 仮のtransformの物<'物, 識別子, 回転, 大きさ> {
-    /// 仮の Transform で描く物の識別子と、仮の Transform から作る。
     pub fn new(識別子: &'物 識別子, transform: 配置情報のTransform<回転, 大きさ>) -> Self {
         Self { 識別子, transform }
     }
 
-    /// 仮の Transform で描く物の識別子。
     pub fn 識別子(&self) -> &'物 識別子 {
         self.識別子
     }
 
-    /// 仮の Transform。
     pub fn transform(&self) -> 配置情報のTransform<回転, 大きさ> {
         self.transform
     }
@@ -46,7 +43,6 @@ pub struct 配置情報の描き分け<'物, 識別子, 回転, 大きさ> {
 }
 
 impl<'物, 識別子: Ord, 回転: Copy, 大きさ: Copy> 配置情報の描き分け<'物, 識別子, 回転, 大きさ> {
-    /// 選んでいる物と、仮の Transform で描く物から作る。
     pub fn new(選んでいる: Option<&'物 識別子>, 仮のtransformで描く物: Option<仮のtransformの物<'物, 識別子, 回転, 大きさ>>) -> Self {
         Self { 選んでいる, 仮のtransformで描く物 }
     }
@@ -56,7 +52,6 @@ impl<'物, 識別子: Ord, 回転: Copy, 大きさ: Copy> 配置情報の描き�
         if self.選んでいる == Some(識別子) { 箱の縁取り::描く } else { 箱の縁取り::描かない }
     }
 
-    /// 識別子の物を選んでいるか。
     pub fn 選んでいるか(&self, 識別子: &識別子) -> bool {
         self.選んでいる == Some(識別子)
     }
@@ -66,7 +61,6 @@ impl<'物, 識別子: Ord, 回転: Copy, 大きさ: Copy> 配置情報の描き�
         self.仮のtransformで描く物.is_none_or(|物| 物.識別子() != 識別子)
     }
 
-    /// 通常の絵の代わりに仮の Transform で描く物。無ければ無い。
     pub fn 仮のtransformで描く物(&self) -> Option<仮のtransformの物<'物, 識別子, 回転, 大きさ>> {
         self.仮のtransformで描く物
     }

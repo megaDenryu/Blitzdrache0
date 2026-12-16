@@ -38,7 +38,6 @@ impl 仕様データ {
         Self { シートlist }
     }
 
-    /// 仕様シートの List。
     pub fn シートlist(&self) -> &[仕様シート] {
         &self.シートlist
     }

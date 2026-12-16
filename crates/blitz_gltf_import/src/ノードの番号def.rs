@@ -10,12 +10,10 @@ impl M不変Data for ノードの番号 {}
 impl MValueObject for ノードの番号 {}
 
 impl ノードの番号 {
-    /// 列の中の添字から作る。
     pub(crate) fn from添字(添字: usize) -> Self {
         Self(添字)
     }
 
-    /// 列の中の添字。
     pub(crate) fn 添字(&self) -> usize {
         self.0
     }

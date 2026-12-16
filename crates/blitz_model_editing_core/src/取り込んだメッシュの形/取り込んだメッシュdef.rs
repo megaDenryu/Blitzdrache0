@@ -42,12 +42,10 @@ impl 取り込んだメッシュ {
         })
     }
 
-    /// 頂点の数。
     pub fn 頂点の数(&self) -> usize {
         self.頂点の位置list.len()
     }
 
-    /// 面の数。
     pub fn 面の数(&self) -> usize {
         self.面の終わりlist.len()
     }
@@ -66,7 +64,6 @@ impl 取り込んだメッシュ {
         })
     }
 
-    /// 面の角の総数。全部の面の角の数の和である。
     pub fn 面の角の数(&self) -> usize {
         self.角list.len()
     }

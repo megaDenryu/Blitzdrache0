@@ -14,17 +14,14 @@ pub struct 根の茎の定義 {
 impl M不変Data for 根の茎の定義 {}
 
 impl 根の茎の定義 {
-    /// 根の形と茎の定義から作る。
     pub const fn from形と茎(形: 根の形, 茎: 茎の定義) -> Self {
         Self { 形, 茎 }
     }
 
-    /// 根の形。
     pub const fn 形(&self) -> 根の形 {
         self.形
     }
 
-    /// 茎の定義。
     pub const fn 茎(&self) -> &茎の定義 {
         &self.茎
     }
@@ -62,7 +59,6 @@ impl 場面の定義 {
         self
     }
 
-    /// 揺れの位相を決めた場面の定義。
     #[must_use]
     pub fn with揺れの位相(mut self, 揺れの位相: f64) -> Self {
         self.揺れの位相 = 揺れの位相;
@@ -83,27 +79,22 @@ impl 場面の定義 {
         self
     }
 
-    /// 基準の長さの決め方。
     pub const fn 基準の決め方(&self) -> 基準の長さの決め方 {
         self.基準の決め方
     }
 
-    /// 揺れの速さ。
     pub const fn 揺れの速さ(&self) -> f64 {
         self.揺れの速さ
     }
 
-    /// 揺れの位相。
     pub const fn 揺れの位相(&self) -> f64 {
         self.揺れの位相
     }
 
-    /// 根の茎の列。
     pub fn 根の茎list(&self) -> &[根の茎の定義] {
         &self.根の茎list
     }
 
-    /// 後から付ける部品の列。
     pub fn 後から付ける部品list(&self) -> &[後から付ける部品] {
         &self.後から付ける部品list
     }

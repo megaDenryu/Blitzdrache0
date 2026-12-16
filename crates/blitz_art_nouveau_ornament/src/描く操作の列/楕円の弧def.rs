@@ -46,12 +46,10 @@ impl 楕円の弧 {
         self.半径
     }
 
-    /// 楕円を回す角。
     pub const fn 回転(&self) -> 角 {
         self.回転
     }
 
-    /// 弧の始まりの角。
     pub const fn 始めの角(&self) -> 角 {
         self.始めの角
     }
@@ -84,7 +82,6 @@ impl 楕円の弧 {
         self.calc写した周の点(self.始めの角 + self.calc弧が回る角())
     }
 
-    /// 全周の弧か。
     pub fn 全周か(&self) -> bool {
         self.calc弧が回る角().ラジアン() >= TAU
     }

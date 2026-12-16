@@ -9,7 +9,6 @@ use thiserror::Error;
 use crate::shape::形の局所座標の生成Error;
 use crate::solver::無次元の媒介変数の生成Error;
 
-/// 静止したカプセルへの詳細判定で破れる条件。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum カプセルの問い合わせError {
     /// 求解が導いた最近接の点や接触の点を、局所座標の位置として作れなかった。

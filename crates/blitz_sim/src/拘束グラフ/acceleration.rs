@@ -5,7 +5,6 @@ use blitz_math::{メートル毎秒毎秒, ワールド, 変位, 速度};
 
 use crate::xpbd::刻み幅;
 
-/// ワールドの3成分の加速度。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 一様な加速度 {
     x: メートル毎秒毎秒,

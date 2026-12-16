@@ -10,7 +10,6 @@ use blitz_prefab_editing_core::{ゲームオブジェクト, ゲームオブジ�
 
 use super::参照の欄が求める型::findゲームの物の型;
 
-/// 型を受け継いだインスタンスMapとは、インスタンスのゲームオブジェクトの識別子から、そのインスタンスが参照先から受け継いだゲームの物の型への表のことである。
 #[derive(Debug, Default, PartialEq)]
 pub(crate) struct 型を受け継いだインスタンスMap {
     型map: BTreeMap<ゲームオブジェクトの識別子, ゲームの物の型の不変の識別子>, // 型を受け継いだインスタンスだけを載せる

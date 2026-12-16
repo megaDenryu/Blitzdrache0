@@ -7,7 +7,6 @@ use super::編集データディレクトリdef::編集データディレクト�
 use crate::resource::マテリアル台帳;
 use crate::storage::{保存要求Error, 正本ファイルのreadError};
 
-/// マテリアル台帳の保管係とは、マテリアル台帳の正本のファイルを読み書きする係のことである。
 #[derive(Clone)]
 pub(super) struct マテリアル台帳の保管係 {
     ファイル: 絶対ファイルパス,

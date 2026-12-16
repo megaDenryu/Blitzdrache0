@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{再生中の欄の識別子, 欄の値, 欄の変更};
 
-/// 再生中の世界への書き込みとは、再生中の欄の識別子の欄を、新しい欄の値にする組のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 再生中の世界への書き込み {
     識別子: 再生中の欄の識別子,
@@ -22,12 +21,10 @@ impl 再生中の世界への書き込み {
         Self { 識別子, 新しい値 }
     }
 
-    /// 書き込む欄の識別子。
     pub fn 識別子(&self) -> &再生中の欄の識別子 {
         &self.識別子
     }
 
-    /// 新しい欄の値。
     pub fn 新しい値(&self) -> &欄の値 {
         &self.新しい値
     }

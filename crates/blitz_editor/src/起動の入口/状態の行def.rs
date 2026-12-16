@@ -13,7 +13,6 @@ impl M不変Data for 状態の行 {}
 impl MValueObject for 状態の行 {}
 
 impl 状態の行 {
-    /// 1行にした文字列から作る。
     pub fn from表記(表記: String) -> Self {
         Self { 表記 }
     }

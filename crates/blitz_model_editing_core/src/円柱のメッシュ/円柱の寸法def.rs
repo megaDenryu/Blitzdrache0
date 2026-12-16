@@ -43,46 +43,38 @@ impl 円柱の寸法 {
         (self.半径, self.高さ, self.周の分割数, self.高さの分割数)
     }
 
-    /// 半径を置き換えた寸法。
     #[must_use]
     pub fn with半径(self, 半径: 元の形の長さ) -> Self {
         Self { 半径, ..self }
     }
 
-    /// 高さを置き換えた寸法。
     #[must_use]
     pub fn with高さ(self, 高さ: 元の形の長さ) -> Self {
         Self { 高さ, ..self }
     }
 
-    /// 周の分割数を置き換えた寸法。
     #[must_use]
     pub fn with周の分割数(self, 周の分割数: 周の分割数) -> Self {
         Self { 周の分割数, ..self }
     }
 
-    /// 高さの分割数を置き換えた寸法。
     #[must_use]
     pub fn with高さの分割数(self, 高さの分割数: 元の形の分割数<1>) -> Self {
         Self { 高さの分割数, ..self }
     }
 
-    /// 半径。
     pub fn 半径(&self) -> 元の形の長さ {
         self.半径
     }
 
-    /// 高さ。
     pub fn 高さ(&self) -> 元の形の長さ {
         self.高さ
     }
 
-    /// 周の分割数。
     pub fn 周の分割数(&self) -> 周の分割数 {
         self.周の分割数
     }
 
-    /// 高さの分割数。
     pub fn 高さの分割数(&self) -> 元の形の分割数<1> {
         self.高さの分割数
     }

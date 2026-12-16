@@ -19,7 +19,6 @@ impl 健康診断の判定 {
         !matches!(self, Self::A判定)
     }
 
-    /// 判定の記号。指標ごとの判定を括弧の中に書く表示が使う。
     pub const fn 記号(self) -> &'static str {
         match self {
             Self::A判定 => "A",

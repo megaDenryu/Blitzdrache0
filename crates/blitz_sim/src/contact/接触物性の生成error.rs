@@ -4,7 +4,6 @@
 
 use thiserror::Error;
 
-/// 接触物性の生成と、混合則の登録と参照が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 接触物性の生成Error {
     /// 摩擦係数が負であるか有限でない。

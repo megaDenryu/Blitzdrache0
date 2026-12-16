@@ -18,7 +18,6 @@ impl<位置: MValueObject> M不変Data for 検査の指摘<位置> {}
 impl<位置: MValueObject> MValueObject for 検査の指摘<位置> {}
 
 impl<位置> 検査の指摘<位置> {
-    /// 4つの項目から検査の指摘を作る。
     pub fn from重大度と位置と内容と是正方法(重大度: 重大度, 位置: 位置, 内容: 指摘の内容, 是正方法: 是正方法) -> Self {
         Self { 重大度, 位置, 内容, 是正方法 }
     }
@@ -28,17 +27,14 @@ impl<位置> 検査の指摘<位置> {
         self.重大度
     }
 
-    /// 破れがファイルのどこにあるか。
     pub fn 位置(&self) -> &位置 {
         &self.位置
     }
 
-    /// 破れの説明。
     pub fn 内容(&self) -> &指摘の内容 {
         &self.内容
     }
 
-    /// 破れの直し方。
     pub fn 是正方法(&self) -> &是正方法 {
         &self.是正方法
     }

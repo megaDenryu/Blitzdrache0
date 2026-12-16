@@ -34,7 +34,6 @@ impl<'ファイル> 扱う形の材質と画像<'ファイル> {
         }
     }
 
-    /// モデルの材質Map。
     pub fn 材質map(&self) -> &'ファイル Arc<材質Map> {
         self.材質map
     }

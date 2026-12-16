@@ -9,7 +9,6 @@ use blitz_math::{メートル毎秒, ワールド, 方向};
 use super::super::接触物性def::接触物性;
 use crate::xpbd::ラグランジュ乗数;
 
-/// 接触点1つの速度段階の条件。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 速度段階の接触点の条件 {
     接触法線: 方向<ワールド>,

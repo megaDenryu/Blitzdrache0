@@ -37,7 +37,6 @@ impl クリップの中の時刻 {
     }
 }
 
-/// クリップの中の時刻の生成Errorとは、単精度の秒をクリップの中の時刻へ直せなかった理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum クリップの中の時刻の生成Error {
     #[error("秒が非数か無限大である")]

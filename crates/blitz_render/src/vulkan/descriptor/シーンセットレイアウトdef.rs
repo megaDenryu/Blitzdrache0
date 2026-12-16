@@ -47,7 +47,6 @@ impl シーンセットレイアウト {
         self.材質テクスチャ表容量
     }
 
-    /// シーン描画のパイプラインが宣言する4セット。
     pub(crate) fn シーンの並び(&self) -> [vk::DescriptorSetLayout; 4] {
         [self.ビューとパス, self.ジオメトリ, self.材質, self.照明問い合わせ]
     }

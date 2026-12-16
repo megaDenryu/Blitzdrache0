@@ -4,7 +4,6 @@ use super::最後に開いた時刻;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::絶対ディレクトリパス;
 
-/// 登録したプロジェクトとは、一覧の1行にあるフォルダーと最後に開いた時刻の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 登録したプロジェクト {
     フォルダー: 絶対ディレクトリパス,

@@ -15,17 +15,14 @@ impl M不変Data for 変える手 {}
 impl MValueObject for 変える手 {}
 
 impl 変える手 {
-    /// 種類と中身から作る。
     pub fn new(種類: 変える手Kind, 中身: 空でない文字列) -> Self {
         Self { 種類, 中身 }
     }
 
-    /// 手の種類。
     pub fn 種類(&self) -> 変える手Kind {
         self.種類
     }
 
-    /// その手で変えたときの様子の文。
     pub fn 中身(&self) -> &空でない文字列 {
         &self.中身
     }

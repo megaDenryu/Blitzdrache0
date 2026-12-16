@@ -28,7 +28,6 @@ impl Default for 平行移動の上書き {
 }
 
 impl 平行移動の上書き {
-    /// 大域ずらし量を置き換える。
     #[must_use]
     pub fn with大域ずらし量(self, 大域ずらし量: 大域ワールド位置) -> Self {
         Self { 大域ずらし量, ..self }
@@ -40,13 +39,11 @@ impl 平行移動の上書き {
         Self { カメラずれ, ..self }
     }
 
-    /// カメラの俯角の差分を置き換える。
     #[must_use]
     pub fn withカメラ俯角差分(self, カメラ俯角差分: ラジアン) -> Self {
         Self { カメラ俯角差分, ..self }
     }
 
-    /// カメラの方位角の差分を置き換える。
     #[must_use]
     pub fn withカメラ方位差分(self, カメラ方位差分: ラジアン) -> Self {
         Self { カメラ方位差分, ..self }

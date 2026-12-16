@@ -41,7 +41,6 @@ impl 見せる物 {
         Ok(Self { 名前, 欄list })
     }
 
-    /// 見せる物の名前を貸す。
     pub fn 名前(&self) -> &見せる物の名前 {
         &self.名前
     }
@@ -51,7 +50,6 @@ impl 見せる物 {
         &self.欄list
     }
 
-    /// 名前の見せる欄があれば貸す。
     pub fn find欄(&self, 欄の名前: &見せる欄の名前) -> Option<&見せる欄> {
         self.欄list.iter().find(|欄| 欄.名前() == 欄の名前)
     }

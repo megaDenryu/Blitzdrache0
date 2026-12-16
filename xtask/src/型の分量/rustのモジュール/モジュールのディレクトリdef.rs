@@ -20,7 +20,6 @@ impl モジュールのディレクトリ {
         Self(斜線で揃えたパス::fromパス(ディレクトリ).to_string())
     }
 
-    /// 名前の段を1つ進んだ先の、子のモジュールのディレクトリ。
     pub fn 子のモジュールへ進む(&self, 名前: &str) -> Self {
         if self.0.is_empty() {
             return Self(名前.to_string());

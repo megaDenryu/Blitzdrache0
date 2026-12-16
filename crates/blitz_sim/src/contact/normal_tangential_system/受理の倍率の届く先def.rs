@@ -4,7 +4,6 @@
 
 #![cfg(test)]
 
-/// 受理の倍率がどこまで届くか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 受理の倍率の届く先 {
     /// 擬似逆行列が固有の向きを捨てる閾値と、受理の判定の両方へ掛ける(改訂の前からの形)。

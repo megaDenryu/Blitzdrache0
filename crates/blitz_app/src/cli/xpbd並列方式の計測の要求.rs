@@ -18,7 +18,6 @@ const 既定の刻み数: u32 = 240;
 const 既定の点の数: u32 = 1024;
 const 既定の比較の刻み数: u32 = 10;
 
-/// 計測の題材にする拘束グラフの種別。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum XPBD計測のグラフKind {
     規則格子,

@@ -12,7 +12,6 @@ impl M不変Data for 仕様カラムの型の名前 {}
 impl MValueObject for 仕様カラムの型の名前 {}
 
 impl 仕様カラムの型の名前 {
-    /// 文字列から仕様カラムの型の名前を作る。
     pub fn new(文字列: String) -> Self {
         Self { 文字列 }
     }

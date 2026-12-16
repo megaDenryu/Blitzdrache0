@@ -53,12 +53,10 @@ impl 装飾の図形 {
         メッシュの容量::fromメッシュ(&self.メッシュ)
     }
 
-    /// 三角形を1つも持たないか。
     pub fn 空か(&self) -> bool {
         self.メッシュ.is_empty()
     }
 
-    /// egui のメッシュ。
     pub fn mesh(&self) -> &Mesh {
         &self.メッシュ
     }

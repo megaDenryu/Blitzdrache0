@@ -12,12 +12,10 @@ impl MValueObject for 画像の識別子 {}
 impl MEntityIdentifier for 画像の識別子 {}
 
 impl 画像の識別子 {
-    /// 番号から画像の識別子を作る。
     pub const fn from番号(番号: u32) -> Self {
         Self(番号)
     }
 
-    /// 画像の識別子の番号。
     pub const fn 番号(&self) -> u32 {
         self.0
     }

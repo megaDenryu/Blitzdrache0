@@ -11,10 +11,8 @@ use serde::{Deserialize, Deserializer};
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub(crate) struct 配置識別子(String);
 
-/// 配置識別子の生成が拒む理由。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub(crate) enum 配置識別子の生成Error {
-    /// 文字列が空白だけであり、前後の空白を落とすと何も残らない。
     #[error("配置識別子が空白だけであり、前後の空白を落とすと空になる")]
     正準化すると空になる,
 }

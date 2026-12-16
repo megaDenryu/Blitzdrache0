@@ -9,7 +9,6 @@ use sengen_egui::色;
 use crate::画面の装飾::{失敗の色, 注意の色};
 use crate::{画面のデザイン, 画面の文};
 
-/// 知らせの強さとは、画面に出す状態の強さの段のことであり、平常・注意・失敗の3つである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 知らせの強さ {
     /// 平常。色も印も付けない。

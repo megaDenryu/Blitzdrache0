@@ -20,19 +20,16 @@ impl M不変Data for 移った先を追った結果 {}
 impl MValueObject for 移った先を追った結果 {}
 
 impl 移った先を追った結果 {
-    /// 知らせを末尾に足した結果を返す。
     pub(super) fn with知らせを足した(mut self, 知らせlist: impl IntoIterator<Item = お知らせ欄への命令>) -> Self {
         self.知らせlist.extend(知らせlist);
         self
     }
 
-    /// 保存先を替えて調べ直した外の様子を末尾に足した結果を返す。
     pub(super) fn with調べ直した外の様子を足した(mut self, 外の様子: impl IntoIterator<Item = 開いているファイルの外の様子>) -> Self {
         self.調べ直した外の様子list.extend(外の様子);
         self
     }
 
-    /// 今は替えられなかったファイルを末尾に足した結果を返す。
     pub(super) fn with今は替えられなかったファイルを足した(mut self, 識別子: 開いている編集ファイルの識別子) -> Self {
         self.今は替えられなかったファイルlist.push(識別子);
         self
@@ -48,7 +45,6 @@ impl 移った先を追った結果 {
         &self.今は替えられなかったファイルlist
     }
 
-    /// 知らせを使い切って、お知らせ欄へ出す命令の列を返す。
     pub(crate) fn into知らせlist(self) -> Vec<お知らせ欄への命令> {
         self.知らせlist
     }

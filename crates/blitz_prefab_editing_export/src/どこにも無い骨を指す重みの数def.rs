@@ -19,12 +19,10 @@ impl どこにも無い骨を指す重みの数 {
         Self { 形, 組の数 }
     }
 
-    /// 重みを数えたスキンの形。
     pub const fn 形(&self) -> 形の鍵 {
         self.形
     }
 
-    /// 除いた重みの組の数。
     pub const fn 組の数(&self) -> usize {
         self.組の数
     }

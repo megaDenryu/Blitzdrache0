@@ -9,7 +9,6 @@ use blitz_editor_view::ギズモの操作量;
 use super::{ギズモで回せる回転, ギズモで変えられる大きさ};
 use crate::倍精度の位置;
 
-/// 配置情報のTransformへ当てられるギズモの操作量とは、配置情報のTransformへ当てて新しいTransformを答える、ギズモの操作量のことである。
 pub trait 配置情報のTransformへ当てられるギズモの操作量 {
     /// 操作量を当てた新しいTransform。回転や大きさの型がその軸の取っ手を持たないか、結果が値にならなければ無い。
     fn apply操作量<回転: ギズモで回せる回転, 大きさ: ギズモで変えられる大きさ>(&self, transform: 配置情報のTransform<回転, 大きさ>) -> Option<配置情報のTransform<回転, 大きさ>>;

@@ -15,7 +15,6 @@ impl 残る線の集まりの番号 {
         Self(0)
     }
 
-    /// 次に置く集まりの番号。
     pub(crate) const fn 次の番号(self) -> Self {
         Self(self.0 + 1)
     }

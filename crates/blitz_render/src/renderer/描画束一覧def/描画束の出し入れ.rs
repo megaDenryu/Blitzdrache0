@@ -22,7 +22,6 @@ use crate::描画シーン素材def::描画シーン素材;
 use crate::描画束id::{描画束ID, 描画束の出どころID};
 
 impl 描画束一覧 {
-    /// 新しい描画束の出どころを開き、そのIDを返す。
     pub(in crate::renderer) fn 描画束の出どころを開く(&mut self) -> 描画束の出どころID {
         self.シーン描画資源.出どころを開く()
     }

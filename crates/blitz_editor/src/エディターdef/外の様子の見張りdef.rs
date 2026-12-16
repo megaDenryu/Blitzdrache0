@@ -52,7 +52,6 @@ impl 外の様子の見張り {
         self.時機.onフォーカスが変わった(得たか, 今);
     }
 
-    /// 今が外の様子を調べる時か。
     pub(in crate::エディターdef) fn 調べる時か(&self, 今: Instant) -> bool {
         self.時機.調べる時か(今)
     }

@@ -2,7 +2,6 @@
 
 use blitz_math::メートル;
 
-/// 平行投影の視野の生成で拒む理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 平行投影の視野の生成Error {
     /// 映す範囲の縦の長さは有限の正の長さである。0以下か非数の縦の長さでは画面に何も映らない。

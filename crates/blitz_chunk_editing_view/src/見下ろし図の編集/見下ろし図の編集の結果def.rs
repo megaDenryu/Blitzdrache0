@@ -17,7 +17,6 @@ impl<編集した値: Clone> M不変Data for 見下ろし図の編集の結果<�
 impl<編集した値: Clone + PartialEq> MValueObject for 見下ろし図の編集の結果<編集した値> {}
 
 impl<編集した値> 見下ろし図の編集の結果<編集した値> {
-    /// 新しい値と、求めるコマンドと、新しい選んでいる線から作る。
     pub fn new(値: 編集した値, コマンド: Option<見下ろし図Command>, 選んでいる線: Option<等高線の番号>) -> Self {
         Self { 値, コマンド, 選んでいる線 }
     }

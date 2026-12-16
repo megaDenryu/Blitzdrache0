@@ -11,12 +11,10 @@ use crate::設計解釈マーカー::{MCommand, MModelState, MUninterpretedInput
 pub struct M射影関数<状態: MModelState, 射影DTO: M不変Data>(fn(&状態) -> 射影DTO);
 
 impl<状態: MModelState, 射影DTO: M不変Data> M射影関数<状態, 射影DTO> {
-    /// 関数を射影の役割で包む。
     pub const fn new(関数: fn(&状態) -> 射影DTO) -> Self {
         Self(関数)
     }
 
-    /// 包んだ関数を状態へ適用し、射影DTOを得る。
     pub fn 呼び出す(&self, 状態: &状態) -> 射影DTO {
         (self.0)(状態)
     }
@@ -27,12 +25,10 @@ impl<状態: MModelState, 射影DTO: M不変Data> M射影関数<状態, 射影DT
 pub struct M解釈関数<入力: MUninterpretedInput, コマンド: MCommand>(fn(&入力) -> コマンド);
 
 impl<入力: MUninterpretedInput, コマンド: MCommand> M解釈関数<入力, コマンド> {
-    /// 関数を解釈の役割で包む。
     pub const fn new(関数: fn(&入力) -> コマンド) -> Self {
         Self(関数)
     }
 
-    /// 包んだ関数を入力へ適用し、コマンドを得る。
     pub fn 呼び出す(&self, 入力: &入力) -> コマンド {
         (self.0)(入力)
     }

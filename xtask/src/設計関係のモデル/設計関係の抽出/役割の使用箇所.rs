@@ -22,7 +22,6 @@ use super::役割に包まれた関数のパスdef::{役割に包まれた関数
 use super::抽出できなかった行def::設計関係の抽出Error;
 use blitz_design_verification::{型の表記の読み取りError, 関数の役割};
 
-/// 1行から役割の使用箇所を読んだ結果。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum 役割の使用箇所を読んだ結果 {
     使用箇所でない,
@@ -44,7 +43,6 @@ impl<'a> 役割の使用箇所を読む工程<'a> {
         Self { 同じファイルの行一覧 }
     }
 
-    /// その行から役割の使用箇所を読む。
     pub fn 行から読む(&self, 行: &str) -> 役割の使用箇所を読んだ結果 {
         if 役割自身の宣言の行か(行) {
             return 役割の使用箇所を読んだ結果::使用箇所でない;

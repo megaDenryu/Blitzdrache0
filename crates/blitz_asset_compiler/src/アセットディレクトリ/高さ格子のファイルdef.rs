@@ -17,7 +17,6 @@ use blitz_terrain_bake::高さ格子;
 pub struct 高さ格子のファイル(絶対ファイルパス);
 
 impl 高さ格子のファイル {
-    /// パスの宣言か目録の1行が指すファイルから作る。
     pub fn from宣言したファイル(ファイル: 絶対ファイルパス) -> Self {
         Self(ファイル)
     }

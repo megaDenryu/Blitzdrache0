@@ -7,7 +7,6 @@ use crate::resource::building::建物の配置;
 use crate::resource::position::位置3次元;
 use crate::resource::チャンクの座標::チャンク座標;
 
-/// 建物を配置するとは、対象チャンクへ1件の建物を新たに置く操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 建物を配置する {
@@ -25,7 +24,6 @@ pub struct 建物を移動する {
     pub 新しい向きラジアン: f64,
 }
 
-/// 建物を削除するとは、対象チャンクの既存の建物1件を取り除く操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 建物を削除する {

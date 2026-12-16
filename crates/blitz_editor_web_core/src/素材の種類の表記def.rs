@@ -8,17 +8,12 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 素材の種類の表記 {
-    /// 絵の素材。
     画像,
-    /// 動く絵の素材。
     動画,
-    /// 音の素材。
     音,
     /// 立体の形の素材。
     モデル,
-    /// 地形の素材。
     地形,
-    /// 文字の形の素材。
     フォント,
 }
 
@@ -26,7 +21,6 @@ impl M不変Data for 素材の種類の表記 {}
 impl MValueObject for 素材の種類の表記 {}
 
 impl 素材の種類の表記 {
-    /// 層3の素材Kindを、通信の表記へ写す。
     pub fn from素材kind(素材: 素材Kind) -> Self {
         match 素材 {
             素材Kind::画像 => Self::画像,

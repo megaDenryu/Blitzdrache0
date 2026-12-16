@@ -21,7 +21,6 @@ impl M不変Data for スキンの自動付与の押下 {}
 impl MValueObject for スキンの自動付与の押下 {}
 
 impl スキンの自動付与の押下 {
-    /// 欄を描いたときのスキンの層から作る。
     pub(crate) fn from描いた欄の層(層: 選んだ層) -> Self {
         Self { 層 }
     }

@@ -10,24 +10,20 @@ use blitz_prefab_editing_core::{
 
 use super::super::super::ゲームの値の操作の計算error::ゲームの値の操作の計算Error;
 
-/// 押した時点の対象とは、ゲームの値の部品を押した時点の、対象のゲームオブジェクトの識別子と、その Transform付きゲームオブジェクトの組のことである。
 pub(super) struct 押した時点の対象<'プレハブ> {
     識別子: ゲームオブジェクトの識別子,
     transform付き: &'プレハブ Transform付きゲームオブジェクト,
 }
 
 impl<'プレハブ> 押した時点の対象<'プレハブ> {
-    /// 識別子と、そのゲームオブジェクトの Transform付きゲームオブジェクトから作る。
     pub(super) fn from識別子とtransform付き(識別子: ゲームオブジェクトの識別子, transform付き: &'プレハブ Transform付きゲームオブジェクト) -> Self {
         Self { 識別子, transform付き }
     }
 
-    /// 対象が持つゲームの物の型が、指定した型(無ければ型を持たない)と同じか。
     pub(super) fn ゲームの物の型が同じか(&self, 型: Option<&ゲームの物の型の不変の識別子>) -> bool {
         self.transform付き.ゲームの物の型と参照().型() == 型
     }
 
-    /// ゲームの値の編集を、対象へ適用するコマンドにする。
     pub(super) fn 値を編集するコマンド(&self, 編集: ゲームの値の編集) -> 木Command {
         木Command::ゲームの値を編集する {
             ゲームオブジェクト: self.識別子, 編集

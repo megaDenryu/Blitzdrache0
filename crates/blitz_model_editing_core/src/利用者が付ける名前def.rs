@@ -29,7 +29,6 @@ impl 利用者が付ける名前 {
         Ok(Self(文字列.to_owned()))
     }
 
-    /// 名前の文字列。
     pub fn 文字列(&self) -> &str {
         &self.0
     }

@@ -15,17 +15,14 @@ impl M不変Data for UVの線分 {}
 impl MValueObject for UVの線分 {}
 
 impl UVの線分 {
-    /// 始点の位置と終点の位置から作る。
     pub(crate) fn new(始点: UVの位置, 終点: UVの位置) -> Self {
         Self { 始点, 終点 }
     }
 
-    /// 始点の位置。
     pub(crate) fn 始点(&self) -> UVの位置 {
         self.始点
     }
 
-    /// 終点の位置。
     pub(crate) fn 終点(&self) -> UVの位置 {
         self.終点
     }

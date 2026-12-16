@@ -6,7 +6,6 @@ use super::ウインドウの描画先の表;
 use crate::renderer::ウインドウの描画先def::ウインドウの描画先;
 use crate::vulkan::readback::読み戻し対象;
 
-/// そのフレームに描くウインドウの描画先の在りか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::renderer) enum ウインドウの描画先の場所 {
     メイン,          // 表が直接持つメインのウインドウの描画先

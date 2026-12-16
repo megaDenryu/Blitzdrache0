@@ -6,7 +6,6 @@ use blitz_game_catalog::目録に載せる型List;
 
 use crate::見本;
 
-/// このゲームのクレートが目録に載せる型を、並べて書いた一覧。
 pub fn 目録に載せる型list() -> 目録に載せる型List {
     目録に載せる型List::default()
         .with型::<見本::扉>()

@@ -29,7 +29,6 @@ impl ブロック識別子 {
         Ok(Self { 文字列 })
     }
 
-    /// 識別子の文字列。
     pub fn 文字列(&self) -> &str {
         &self.文字列
     }

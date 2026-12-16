@@ -9,7 +9,6 @@ use blitz_editor_core::ファイルの種類の名前;
 
 const 最大のバイト数: usize = 64;
 
-/// 種類の名前の控えの生成Errorとは、種類の名前から種類の名前の控えを作れなかった理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 種類の名前の控えの生成Error {
     /// 名前のバイト数が最大を超えている。値は名前のバイト数。
@@ -56,7 +55,6 @@ impl 種類の名前の控え {
         Ok(Self { バイト列, 長さ: 元.len() })
     }
 
-    /// 層3のファイルの種類の名前へ戻す。
     pub fn to種類の名前(&self) -> ファイルの種類の名前 {
         ファイルの種類の名前::from文字列(&String::from_utf8_lossy(&self.バイト列[..self.長さ]))
     }

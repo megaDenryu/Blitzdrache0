@@ -27,7 +27,6 @@ pub(super) struct 枠の装飾の描き手 {
 }
 
 impl 枠の装飾の描き手 {
-    /// 描画1回の状態と、描画をまたぐ2つの控えから作る。
     pub(super) const fn from状態と控え(状態: 描画1回の状態, 飾りの控え: Arc<Mutex<飾りの図形の控え>>, 植物の控え: Arc<Mutex<パネルごとの植物の絵の控えMap>>) -> Self {
         Self { 状態, 飾りの控え, 植物の控え }
     }

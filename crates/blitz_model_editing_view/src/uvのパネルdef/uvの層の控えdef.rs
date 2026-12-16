@@ -62,7 +62,6 @@ impl UVの層の控え {
         })
     }
 
-    /// 控えの元。
     pub(super) fn 元(&self) -> UVの層の控えの元 {
         self.元
     }
@@ -72,12 +71,10 @@ impl UVの層の控え {
         self.元 == 元 && Arc::ptr_eq(&self.結果のメッシュ, メッシュ)
     }
 
-    /// この控えが、映しているファイルの今の積み重ねの一番上の結果から作ったものか。
     pub(super) fn ファイルの今の一番上の控えか(&self, ファイル: &映しているファイル<'_>) -> bool {
         ファイル.find層の計算の結果の共有メッシュ(None).is_some_and(|メッシュ| self.同じ元とメッシュか(UVの層の控えの元::積み重ねの一番上, メッシュ))
     }
 
-    /// 控えが持つ結果の、UV を置いた層。
     pub(super) fn 映している層(&self) -> 映しているUVの層<'_> {
         映しているUVの層::fromメッシュとuvlist(&self.結果のメッシュ, self.結果のuvlist.uvlist())
     }
@@ -108,12 +105,10 @@ pub(super) struct 選んだUVの位置List(Vec<UVの位置>);
 impl M共有される不変Data for 選んだUVの位置List {}
 
 impl 選んだUVの位置List {
-    /// 強調する点の位置の列から作る。
     pub(super) fn new(位置list: Vec<UVの位置>) -> Self {
         Self(位置list)
     }
 
-    /// 強調する点の位置の列。
     pub(super) fn 位置list(&self) -> &[UVの位置] {
         &self.0
     }

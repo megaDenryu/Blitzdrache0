@@ -18,7 +18,6 @@ impl M不変Data for 押した一覧の行 {}
 impl MValueObject for 押した一覧の行 {}
 
 impl 押した一覧の行 {
-    /// 共有の行のListと、押した行の添字から作る。
     pub fn new(行list: Arc<共有される配置情報の一覧の行List>, 添字: usize) -> Self {
         Self { 行list, 添字 }
     }

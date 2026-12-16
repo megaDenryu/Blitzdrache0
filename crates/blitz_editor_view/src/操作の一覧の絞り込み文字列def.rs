@@ -11,12 +11,10 @@ impl M不変Data for 操作の一覧の絞り込み文字列 {}
 impl MValueObject for 操作の一覧の絞り込み文字列 {}
 
 impl 操作の一覧の絞り込み文字列 {
-    /// 絞り込みの欄に入れた文字列から作る。
     pub fn from文字列(文字列: String) -> Self {
         Self(文字列)
     }
 
-    /// 絞り込みの欄に出す文字列。
     pub fn 表記(&self) -> &str {
         &self.0
     }

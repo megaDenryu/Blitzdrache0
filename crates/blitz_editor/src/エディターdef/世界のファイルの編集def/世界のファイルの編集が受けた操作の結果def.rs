@@ -6,7 +6,6 @@ use blitz_design::MResult;
 
 use super::super::道具の層::道具の操作Result;
 
-/// 世界のファイルの編集が受けた操作Resultとは、世界のファイルの編集が行った画面の操作が、選んでいるものの操作だった(道具の操作の結果を持つ)か、視点の操作だった(カメラか図が動いたかを持つ)かの区別のことである。
 #[derive(Debug)]
 pub(in super::super) enum 世界のファイルの編集が受けた操作Result {
     選んでいるものの操作を行った(道具の操作Result),

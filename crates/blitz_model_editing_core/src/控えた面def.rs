@@ -38,12 +38,10 @@ impl 控えた面 {
         Ok(Self { 識別子, 角の頂点list })
     }
 
-    /// 面の識別子。
     pub fn 識別子(&self) -> &面の識別子 {
         &self.識別子
     }
 
-    /// 面の角の頂点の識別子の列。
     pub fn 角の頂点list(&self) -> &[頂点の識別子] {
         &self.角の頂点list
     }

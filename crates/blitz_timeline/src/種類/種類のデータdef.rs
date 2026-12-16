@@ -10,12 +10,10 @@ impl M不変Data for 種類のデータ {}
 impl MValueObject for 種類のデータ {}
 
 impl 種類のデータ {
-    /// バイト列を種類のデータとして包む。
     pub fn fromバイト列(バイト列: Vec<u8>) -> Self {
         Self(バイト列)
     }
 
-    /// 種類のデータをバイト列で読む。
     pub fn バイト列(&self) -> &[u8] {
         &self.0
     }

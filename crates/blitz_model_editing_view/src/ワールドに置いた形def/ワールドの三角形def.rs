@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{倍精度の位置, 倍精度の向き, 視線の光線};
 use blitz_math::ワールド;
 
-/// ワールドの三角形とは、ワールドの倍精度の位置3つを角にする三角形のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct ワールドの三角形 {
     角list: [倍精度の位置<ワールド>; 3],
@@ -16,7 +15,6 @@ impl M不変Data for ワールドの三角形 {}
 impl MValueObject for ワールドの三角形 {}
 
 impl ワールドの三角形 {
-    /// 3つの角の位置から三角形を作る。
     pub(super) fn from角list(角list: [倍精度の位置<ワールド>; 3]) -> Self {
         Self { 角list }
     }

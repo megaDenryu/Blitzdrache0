@@ -15,7 +15,6 @@ impl M不変Data for 完全な描き方を4つ並べたフレームError {}
 impl MValueObject for 完全な描き方を4つ並べたフレームError {}
 
 impl 完全な描き方を4つ並べたフレームError {
-    /// 報告の行に入れる、項目の名前と説明。
     pub(crate) fn 表記(&self) -> String {
         let (項目, 説明) = match self {
             Self::完全な描き方の平行投影の空の位置が背景の色でない(説明) => ("完全な描き方の平行投影のシーンビューの空の位置の画素が背景の色でない", 説明),

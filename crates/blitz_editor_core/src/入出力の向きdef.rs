@@ -2,12 +2,9 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 入出力の向きとは、保存先の入出力Errorが書き込みで起きたか読み込みで起きたかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 入出力の向き {
-    /// 保存先へ書き込めなかった。
     書き込み,
-    /// 保存先を読めなかった。
     読み込み,
 }
 

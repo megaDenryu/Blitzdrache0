@@ -30,7 +30,6 @@ use crate::vulkan::pipeline::パイプライン;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
 use 作りかけの簡単な描き方の資源def::作りかけの簡単な描き方の資源;
 
-/// 簡単な描き方の資源を作るのに要る、確保係と描画先の形式とセットのレイアウトとシェーダー。
 pub(crate) struct 簡単な描き方の資源の生成要求<'a> {
     pub(crate) 確保係: &'a GPU資源の確保係<'a>,
     pub(crate) 提示の色形式: vk::Format, // 仕上げが書く提示画像の形式
@@ -70,7 +69,6 @@ impl 簡単な描き方の資源 {
         }
     }
 
-    /// 1つの視点の、色の画像を結んだ仕上げのセットを作る。
     pub(crate) fn try_仕上げのセットを作る(&self, device: &ash::Device, 色のビュー: vk::ImageView) -> Result<仕上げのセット, レンダラーError> {
         仕上げのセット::try_new(device, &self.仕上げのセットのレイアウト, 色のビュー, self.サンプラー)
     }

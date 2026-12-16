@@ -6,7 +6,6 @@ use blitz_prefab_editing_core::{プレハブ, 公開パラメータの値, 公�
 use super::super::インスタンスの値の材料の元def::インスタンスの値の材料の元;
 use super::super::公開パラメータの材料の元def::find開いている参照先;
 
-/// インスタンスの今の値とは、置いたインスタンスの宣言1件に見せる値と、その値を選ぶ選択肢の欄で選べる名前の組のことである。
 pub(super) struct インスタンスの今の値<'a> {
     pub(super) 値: Option<公開パラメータの値>,
     pub(super) 選べる名前list: Option<&'a [選択肢の名前]>,

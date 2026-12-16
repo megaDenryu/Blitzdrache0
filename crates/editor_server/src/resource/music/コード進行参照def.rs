@@ -6,7 +6,6 @@
 
 use serde::{Deserialize, Serialize};
 
-/// コード進行参照とは、トラックまたはパターンがどのコード進行に従うかを1つに特定する判別のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "種類")]

@@ -8,7 +8,6 @@ use std::collections::HashMap;
 use blitz_engine::アセットID;
 use blitz_file::絶対ファイルパス;
 
-/// 安定IDからソースのファイルを引く対応表。
 #[derive(Debug, Default)]
 pub struct コンパイル時カタログ {
     ソースのファイル: HashMap<アセットID, 絶対ファイルパス>,

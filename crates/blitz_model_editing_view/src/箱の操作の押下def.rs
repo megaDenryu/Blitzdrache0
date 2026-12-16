@@ -26,7 +26,6 @@ impl M不変Data for 箱の操作の押下 {}
 impl MValueObject for 箱の操作の押下 {}
 
 impl 箱の操作の押下 {
-    /// 欄を描いたときの箱の層と、押した操作の種類から作る。
     pub(crate) fn from描いた欄と種類(箱: 選んだ層, 種類: 箱の操作の種類) -> Self {
         Self { 箱, 種類 }
     }

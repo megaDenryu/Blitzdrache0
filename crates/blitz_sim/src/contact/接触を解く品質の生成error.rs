@@ -3,7 +3,6 @@
 
 use thiserror::Error;
 
-/// 接触を解く品質の設定の生成が拒んだ値。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
 pub enum 接触を解く品質の生成Error {
     /// 位置の反復回数が0である。1回も解かない設定は拘束を外すことと同じであり、品質の設定では表せない。

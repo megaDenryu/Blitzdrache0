@@ -6,7 +6,6 @@ use serde::{Deserialize, Serialize};
 
 use crate::{ファイルの項目の種類, プロジェクトフォルダーからの相対パスの表記, 自動保存の有無の表記};
 
-/// エクスプローラーのファイルの項目とは、プロジェクトフォルダーの下のファイル1つの、位置の表記と、ファイルの項目の種類と、自動保存の有無の表記の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct エクスプローラーのファイルの項目 {
@@ -27,17 +26,14 @@ impl エクスプローラーのファイルの項目 {
         }
     }
 
-    /// プロジェクトフォルダーからの位置の表記。
     pub fn 位置(&self) -> &プロジェクトフォルダーからの相対パスの表記 {
         &self.位置
     }
 
-    /// ファイルの項目の種類。
     pub fn 種類(&self) -> &ファイルの項目の種類 {
         &self.種類
     }
 
-    /// 自動保存の有無の表記。
     pub fn 自動保存(&self) -> 自動保存の有無の表記 {
         self.自動保存
     }

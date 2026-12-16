@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{プロジェクトフォルダーの中のファイルの位置, 自動保存の有無};
 
-/// プロジェクトの中身のファイルとは、エクスプローラーに見せるファイル1つの、位置と自動保存の有無の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct プロジェクトの中身のファイル {
     位置: プロジェクトフォルダーの中のファイルの位置,

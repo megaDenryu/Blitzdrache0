@@ -10,7 +10,6 @@ use crate::error::レンダラーError;
 use crate::vulkan::特殊化定数def::特殊化定数List;
 
 impl GPU資源の確保係<'_> {
-    /// 特殊化定数を与えずにコンピュートパイプラインを作る。
     pub(crate) fn try_コンピュートパイプラインを生成する(&self, layout: vk::PipelineLayout, spirv: &[u8], エントリ名: &std::ffi::CStr) -> Result<vk::Pipeline, レンダラーError> {
         self.try_特殊化定数付きのコンピュートパイプラインを生成する(layout, spirv, エントリ名, &特殊化定数List::default())
     }

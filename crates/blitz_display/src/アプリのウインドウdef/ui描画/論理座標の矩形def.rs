@@ -22,7 +22,6 @@ pub struct 論理座標の矩形 {
 impl M不変Data for 論理座標の矩形 {}
 impl MValueObject for 論理座標の矩形 {}
 
-/// eguiの矩形を論理座標の矩形にできない理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 論理座標の矩形Error {
     /// 角の座標のどれかが非数であり、物理画素のどこへ丸めるかが決まらない。

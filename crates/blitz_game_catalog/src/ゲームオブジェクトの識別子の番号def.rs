@@ -16,12 +16,10 @@ impl MValueObject for ゲームオブジェクトの識別子の番号 {}
 impl MEntityIdentifier for ゲームオブジェクトの識別子の番号 {}
 
 impl ゲームオブジェクトの識別子の番号 {
-    /// 番号から作る。
     pub const fn from番号(番号: u32) -> Self {
         Self(番号)
     }
 
-    /// 番号。
     pub const fn 番号(&self) -> u32 {
         self.0
     }

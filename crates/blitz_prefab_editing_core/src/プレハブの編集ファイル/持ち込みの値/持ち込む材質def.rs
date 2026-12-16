@@ -14,17 +14,14 @@ impl M不変Data for 持ち込む材質 {}
 impl MValueObject for 持ち込む材質 {}
 
 impl 持ち込む材質 {
-    /// 識別子と値から作る。
     pub fn from識別子と値(識別子: 材質の識別子, 値: 材質) -> Self {
         Self { 識別子, 値 }
     }
 
-    /// 材質Mapでの識別子。
     pub fn 識別子(&self) -> 材質の識別子 {
         self.識別子
     }
 
-    /// 材質の値。
     pub fn 値(&self) -> &材質 {
         &self.値
     }

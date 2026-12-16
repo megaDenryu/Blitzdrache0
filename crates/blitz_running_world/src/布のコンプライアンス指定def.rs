@@ -4,7 +4,6 @@
 
 use thiserror::Error;
 
-/// 布のコンプライアンスが受け取れない値だったこと。
 #[derive(Debug, Error)]
 pub enum 布のコンプライアンス指定の生成Error {
     #[error("0以上の有限値でない({実測})")]

@@ -19,7 +19,6 @@ impl MUninterpretedInput for 開発用の進行の操作の入力 {}
 impl MNormalizedInput for 開発用の進行の操作の入力 {}
 
 impl 開発用の進行の操作の入力 {
-    /// どの操作も押されていない値。
     pub fn 無操作() -> Self {
         Self::default()
     }

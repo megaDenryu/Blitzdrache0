@@ -7,9 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 /// 台詞の識別子のparseErrorとは、文字列が、16桁の小文字の16進数でなかった失敗のことである。大文字の16進数も断る。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 台詞の識別子のparseError {
-    /// 文字数が16でなかった。
     桁数が違う {
-        /// 文字列の文字数。
         桁数: usize,
     },
     /// 0から9とaからfの小文字のどれでもない文字があった。

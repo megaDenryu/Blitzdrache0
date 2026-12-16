@@ -17,7 +17,6 @@ impl 台本の話者 {
         Self { 文字列 }
     }
 
-    /// 表示名。
     pub fn 文字列(&self) -> &str {
         &self.文字列
     }

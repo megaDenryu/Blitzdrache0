@@ -15,17 +15,14 @@ impl M不変Data for 属性の鍵 {}
 impl MValueObject for 属性の鍵 {}
 
 impl 属性の鍵 {
-    /// 属性の名前と領域から、属性の鍵を作る。領域は、要素の領域か属性の領域で渡す。
     pub fn from名前と領域(名前: 属性の名前, 領域: impl Into<属性の領域>) -> Self {
         Self { 名前, 領域: 領域.into() }
     }
 
-    /// 属性の名前。
     pub fn 名前(&self) -> &属性の名前 {
         &self.名前
     }
 
-    /// 属性の値を持つ領域。
     pub fn 領域(&self) -> 属性の領域 {
         self.領域
     }

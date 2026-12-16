@@ -31,12 +31,10 @@ impl 頁に分ける節 {
             .collect()
     }
 
-    /// 節の見出し。
     pub(super) const fn 見出し(&self) -> &'static str {
         self.見出し
     }
 
-    /// 節の行の数。
     pub(super) fn 行の数(&self) -> usize {
         self.行list.len()
     }

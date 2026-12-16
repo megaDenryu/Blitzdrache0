@@ -16,7 +16,6 @@ use crate::ブラシの輪を置く面;
 use crate::倍精度の位置;
 use crate::輪の平面の上の変位;
 
-/// 円周を分ける数。
 const 円周の分割の数: usize = 32;
 /// 円環の内周と塗り円の半径の、影響半径に対する比。
 const 内周の半径の比: f64 = 0.9;
@@ -31,7 +30,6 @@ impl M不変Data for ブラシの範囲の輪 {}
 impl MValueObject for ブラシの範囲の輪 {}
 
 impl ブラシの範囲の輪 {
-    /// 影響半径から作る。
     pub fn from影響半径(半径: 影響半径) -> Self {
         Self { 半径 }
     }

@@ -8,7 +8,6 @@
 
 const 依存の名前: &str = "graphite";
 
-/// 本文のどこかで graphite へ依存しているか。
 pub(crate) fn graphiteに依存するか(本文: &str) -> bool {
     let mut 節 = 節Kind::依存の節でない;
     for 行 in 本文.lines().map(str::trim) {
@@ -38,7 +37,6 @@ pub(crate) fn graphiteに依存するか(本文: &str) -> bool {
     false
 }
 
-/// いま読んでいる行が、どの節の中に在るか。
 #[derive(Debug, PartialEq, Eq)]
 enum 節Kind {
     依存の節でない,

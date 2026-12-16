@@ -29,7 +29,6 @@ impl ラジアン {
         Self(値)
     }
 
-    /// 度単位の角度からラジアンを生成する。
     pub fn 度から(度: f32) -> Self {
         Self(度.to_radians())
     }

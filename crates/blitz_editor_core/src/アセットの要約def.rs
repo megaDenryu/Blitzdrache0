@@ -3,19 +3,16 @@ use std::any::Any;
 use std::fmt::Debug;
 use std::sync::Arc;
 
-/// アセットの要約とは、ファイルの種類が求めた不変の値を、元の型を消して共有する値のことである。
 #[derive(Debug, Clone)]
 pub struct アセットの要約 {
     中身: Arc<dyn 要約の中身>,
 }
 
 impl アセットの要約 {
-    /// ファイルの種類が求めた、等値比較できる不変の値(`M不変Data`)を共有できる形に包む。
     pub fn new<中身: Any + Send + Sync + Debug + Eq + M不変Data>(中身: 中身) -> Self {
         Self { 中身: Arc::new(中身) }
     }
 
-    /// 指定した型が中身の型と同じなら、その中身を借りる。
     pub fn as中身<中身: Any>(&self) -> Option<&中身> {
         let 中身: &dyn Any = self.中身.as_ref();
         中身.downcast_ref()

@@ -24,12 +24,10 @@ impl 覆った格子点 {
         Self { 範囲の中の番号, 覆う前の重み }
     }
 
-    /// 範囲の中の格子点の番号。
     pub fn 範囲の中の番号(&self) -> u32 {
         self.範囲の中の番号
     }
 
-    /// 塗り替える直前の重み。
     pub fn 覆う前の重み(&self) -> 層の重み {
         self.覆う前の重み
     }
@@ -45,7 +43,6 @@ impl M不変Data for 道路の泥の被覆 {}
 impl MValueObject for 道路の泥の被覆 {}
 
 impl 道路の泥の被覆 {
-    /// 何も覆っていない被覆。
     pub fn 何も覆っていない被覆() -> Self {
         Self::default()
     }
@@ -55,7 +52,6 @@ impl 道路の泥の被覆 {
         Self { 覆った格子点list }
     }
 
-    /// 覆った格子点list。
     pub fn 覆った格子点list(&self) -> &[覆った格子点] {
         &self.覆った格子点list
     }

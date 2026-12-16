@@ -5,7 +5,6 @@ use serde::Serialize;
 use super::書き出す散布の個体;
 use crate::植生定義ID;
 
-/// 書き出す散布の群とは、同じ植生定義を使う個体の一覧を持つ、直列化のための値である。
 #[derive(Debug, Serialize)]
 #[allow(non_snake_case)]
 pub struct 書き出す散布の群 {

@@ -12,7 +12,6 @@ impl M不変Data for 操作軸の倒し量 {}
 impl MValueObject for 操作軸の倒し量 {}
 
 impl 操作軸の倒し量 {
-    /// どちらの向きへも倒していない状態。
     pub fn 中立() -> Self {
         Self(0.0)
     }

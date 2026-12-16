@@ -16,7 +16,6 @@ pub(super) struct ランチャーのイベントループの届け先 {
 }
 
 impl ランチャーのイベントループの届け先 {
-    /// イベントループへ出来事を送る送り手から作る。
     pub(super) fn from出来事の送り手(出来事の送り手: EventLoopProxy<ランチャーの利用者の出来事>) -> Self {
         Self {
             出来事の送り手: Mutex::new(出来事の送り手)

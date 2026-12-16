@@ -17,7 +17,6 @@ use super::acceptance::残差と受理の許容差;
 #[cfg(test)]
 use super::tolerance_scale::解けたと見なす許容差の倍率;
 
-/// 接触点1つの、錨からの接線変位を零へ戻すことを求める行。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 錨の接線変位を零へ戻す一行 {
     勾配: 一行の二つの符号付き勾配,

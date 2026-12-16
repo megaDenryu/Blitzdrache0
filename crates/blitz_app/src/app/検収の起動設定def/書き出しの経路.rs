@@ -10,7 +10,6 @@ use crate::app::時刻と天空::撮影の有無;
 use crate::smoke::スモークアクション;
 use blitz_running_world::描画機会の番号;
 
-/// 差し替え前のフレームへ足す後置き。
 const 差し替え前の後置き: &str = "_before";
 /// 同一起動内の再現性を見るために撮る、最終フレームの1つ前へ足す後置き。
 const 先行フレームの後置き: &str = "_preceding";

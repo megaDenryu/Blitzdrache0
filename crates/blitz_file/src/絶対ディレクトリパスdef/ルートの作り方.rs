@@ -31,32 +31,27 @@ impl 絶対ディレクトリパス {
         Self::try_fromパス(選ばれたもの.into())
     }
 
-    /// OSの一時ディレクトリ。
     pub fn try_osの一時ディレクトリ() -> Result<Self, ルートの生成Error> {
         Self::try_fromパス(std::env::temp_dir())
     }
 
-    /// OSのフォントのディレクトリ。
     #[cfg(windows)]
     pub fn try_osのフォントのディレクトリ() -> Result<Self, ルートの生成Error> {
         let windowsのディレクトリ = std::env::var_os("WINDIR").ok_or(ルートの生成Error::フォントのディレクトリが分からない)?;
         Self::try_fromパス(PathBuf::from(windowsのディレクトリ).join(フォントを置くディレクトリの名前))
     }
 
-    /// OSのフォントのディレクトリ。
     #[cfg(not(windows))]
     pub fn try_osのフォントのディレクトリ() -> Result<Self, ルートの生成Error> {
         Self::try_fromパス(PathBuf::from(フォントのディレクトリ))
     }
 
-    /// OSが利用者ごとに用意する設定ディレクトリ。
     #[cfg(windows)]
     pub fn try_osの利用者の設定ディレクトリ() -> Result<Self, ルートの生成Error> {
         let ディレクトリ = std::env::var_os("APPDATA").ok_or(ルートの生成Error::利用者の設定ディレクトリが分からない)?;
         Self::try_fromパス(PathBuf::from(ディレクトリ))
     }
 
-    /// OSが利用者ごとに用意する設定ディレクトリ。
     #[cfg(not(windows))]
     pub fn try_osの利用者の設定ディレクトリ() -> Result<Self, ルートの生成Error> {
         let ディレクトリ = match std::env::var_os("XDG_CONFIG_HOME").filter(|値| !値.is_empty()) {
@@ -103,7 +98,6 @@ impl 絶対ディレクトリパス {
         Self::try_fromパス(PathBuf::from(記されたパス))
     }
 
-    /// いま動いている実行ファイルが置かれたディレクトリ。
     pub fn try_実行ファイルのディレクトリ() -> Result<Self, ルートの生成Error> {
         let 実行ファイル = std::env::current_exe().map_err(|エラー| ルートの生成Error::実行ファイルの場所が分からない { 事由: エラー.to_string() })?;
         let ディレクトリ = 実行ファイル.parent().ok_or_else(|| ルートの生成Error::実行ファイルの場所が分からない {

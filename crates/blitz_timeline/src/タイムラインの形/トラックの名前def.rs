@@ -10,12 +10,10 @@ impl M不変Data for トラックの名前 {}
 impl MValueObject for トラックの名前 {}
 
 impl トラックの名前 {
-    /// 文字列をトラックの名前として包む。
     pub fn from文字列(文字列: String) -> Self {
         Self(文字列)
     }
 
-    /// トラックの名前を文字列で読む。
     pub fn 文字列(&self) -> &str {
         &self.0
     }

@@ -12,12 +12,10 @@ impl M不変Data for 経過秒 {}
 impl MValueObject for 経過秒 {}
 
 impl 経過秒 {
-    /// 秒数から作る。
     pub const fn from値(値: f64) -> Self {
         Self { 値 }
     }
 
-    /// 秒数。
     pub const fn 値(&self) -> f64 {
         self.値
     }
@@ -28,7 +26,6 @@ impl 経過秒 {
 pub enum 場面の揺れ {
     /// 揺らさない。茎の曲線は配置したままである。
     揺らさない,
-    /// 経過秒の位置で揺らす。
     経過秒で揺らす(経過秒),
 }
 

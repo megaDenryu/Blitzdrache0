@@ -28,17 +28,14 @@ impl 動物の配置 {
         Ok(Self { 識別子, 定義, transform, 名前 })
     }
 
-    /// 動物定義の識別子。
     pub fn 定義の識別子(&self) -> 動物定義の識別子 {
         self.定義
     }
 
-    /// 世界の中の位置と、回転と大きさ。
     pub fn transform(&self) -> 配置情報のTransform<三次元の回転, 軸ごとの大きさ> {
         self.transform
     }
 
-    /// 画面に出す名前。
     pub fn 画面に出す名前(&self) -> &画面に出す名前 {
         &self.名前
     }

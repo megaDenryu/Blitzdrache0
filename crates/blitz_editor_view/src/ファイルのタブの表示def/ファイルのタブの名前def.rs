@@ -11,7 +11,6 @@ impl ファイルのタブの名前 {
     pub fn from表記(表記: String) -> Self {
         Self(表記)
     }
-    /// 画面へ出す表記。
     pub fn 表記(&self) -> &str {
         &self.0
     }

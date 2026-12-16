@@ -14,7 +14,6 @@ pub struct GPUの名前 {
 }
 
 impl GPUの名前 {
-    /// 物理デバイスの性質が持つ名前から作る。
     pub(crate) fn from物理デバイスの性質(性質: &vk::PhysicalDeviceProperties) -> Self {
         Self {
             名前: 性質.device_name_as_c_str().ok().map(|名前| 名前.to_string_lossy().into_owned()),

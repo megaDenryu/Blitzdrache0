@@ -6,14 +6,10 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::{ゲームの物のtraitの不変の識別子, 目録};
 use blitz_prefab_editing_core::プレハブの型;
 
-/// 条件の判定とは、入れたプレハブの型が差し込み口の条件を満たすか、満たさないか、判定できないかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 条件の判定 {
-    /// 入れたプレハブの型が、条件の trait を実装する。
     満たす,
-    /// 入れたプレハブが、条件の trait を実装する型を持たない。
     満たさない,
-    /// 入れたプレハブの型が決められず、判定できない。
     判定できない,
 }
 
@@ -21,7 +17,6 @@ impl M不変Data for 条件の判定 {}
 impl MValueObject for 条件の判定 {}
 
 impl 条件の判定 {
-    /// 入れたプレハブの型と、条件の trait から判定する。
     pub(super) fn from型と条件(型: &プレハブの型, 目録: &目録, 条件: &ゲームの物のtraitの不変の識別子) -> Self {
         match 型 {
             プレハブの型::型を持つ(型の識別子) if 目録.型がtraitを実装するか(型の識別子, 条件) => Self::満たす,

@@ -24,7 +24,6 @@ impl M不変Data for 画面のデザイン {}
 impl MValueObject for 画面のデザイン {}
 
 impl 画面のデザイン {
-    /// 標準とミュシャ風を入れ替えたデザイン。
     #[must_use]
     pub const fn 切り替える(self) -> Self {
         match self {

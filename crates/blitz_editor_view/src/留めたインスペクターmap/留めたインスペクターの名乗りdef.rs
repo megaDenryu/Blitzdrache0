@@ -14,7 +14,6 @@ impl M不変Data for 留めたインスペクターの名乗り {}
 impl MValueObject for 留めたインスペクターの名乗り {}
 
 impl 留めたインスペクターの名乗り {
-    /// 種類の名前を置き換えた値。
     #[must_use]
     pub fn with種類の名前(&self, 種類の名前: impl Into<String>) -> Self {
         Self {
@@ -22,7 +21,6 @@ impl 留めたインスペクターの名乗り {
         }
     }
 
-    /// 画面に出す名前を置き換えた値。
     #[must_use]
     pub fn with画面に出す名前(&self, 画面に出す名前: impl Into<String>) -> Self {
         Self {
@@ -31,7 +29,6 @@ impl 留めたインスペクターの名乗り {
         }
     }
 
-    /// 物の画面に出す名前。
     pub fn 画面に出す名前(&self) -> &str {
         &self.画面に出す名前
     }

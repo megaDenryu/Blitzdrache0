@@ -16,7 +16,6 @@ pub(in super::super) struct ファイルを映すパネルの登録の行List {
 }
 
 impl ファイルを映すパネルの登録の行List {
-    /// 登録した順の行から作る。
     pub(in super::super) fn new(行list: Vec<ファイルを映すパネルの登録の行>) -> Self {
         Self { 行list }
     }
@@ -26,12 +25,10 @@ impl ファイルを映すパネルの登録の行List {
         ファイルを映すパネルの名乗りList::try_from名乗りlist(self.行list.iter().filter(|行| 行.タブに置くか()).map(ファイルを映すパネルの登録の行::名乗り).collect()).unwrap_or_else(|エラー| panic!("ファイルを映すパネルの登録が誤っている: {エラー}"))
     }
 
-    /// 登録した順に、行を読み取りで並べる。
     pub(in super::super) fn iter行(&self) -> impl Iterator<Item = &ファイルを映すパネルの登録の行> {
         self.行list.iter()
     }
 
-    /// 登録した順に、行を書き換えのために並べる。
     pub(in super::super) fn iter行mut(&mut self) -> impl Iterator<Item = &mut ファイルを映すパネルの登録の行> {
         self.行list.iter_mut()
     }

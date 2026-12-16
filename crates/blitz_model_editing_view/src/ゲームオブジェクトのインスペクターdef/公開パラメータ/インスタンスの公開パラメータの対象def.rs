@@ -14,7 +14,6 @@ use super::公開パラメータの材料の元def::find開いている参照先
 use crate::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
 use crate::木の一覧に映す種類def::木の一覧に映す種類;
 
-/// インスタンスの公開パラメータの対象とは、置いたインスタンスと宣言元のアセットと宣言の識別子の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super) struct インスタンスの公開パラメータの対象 {
     インスタンス: ゲームオブジェクトの識別子,

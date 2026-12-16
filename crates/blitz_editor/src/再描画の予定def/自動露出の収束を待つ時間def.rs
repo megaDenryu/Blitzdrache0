@@ -37,7 +37,6 @@ impl 自動露出の収束を待つ時間 {
         Self { 長さ: Duration::ZERO }
     }
 
-    /// 待つ長さ。
     pub(crate) fn 長さ(self) -> Duration {
         self.長さ
     }

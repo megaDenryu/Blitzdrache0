@@ -15,7 +15,6 @@ use super::配置識別子def::配置識別子;
 use crate::error::アセットのコンパイルError;
 use crate::実行時形式へのコンパイル::植生定義ID;
 
-/// 同じ植生定義を持つ個体をまとめた群1つ分。
 #[derive(Debug, Deserialize)]
 #[allow(non_snake_case)]
 pub(crate) struct 散布の群ソース {

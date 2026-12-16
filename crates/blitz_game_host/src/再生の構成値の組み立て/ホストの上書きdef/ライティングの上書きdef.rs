@@ -25,13 +25,11 @@ pub struct ライティングの上書き {
 }
 
 impl ライティングの上書き {
-    /// ライティングを効かせるかの上書きを置き換える。
     #[must_use]
     pub fn with入り切り(self, 入り切り: 入り切りの上書き) -> Self {
         Self { 入り切り, ..self }
     }
 
-    /// シャドウマップの一辺の解像度を指定する。
     #[must_use]
     pub fn with影の一辺解像度(self, 解像度: 影の一辺解像度) -> Self {
         Self {
@@ -51,7 +49,6 @@ impl ライティングの上書き {
         Self { 最大影距離: Some(距離), ..self }
     }
 
-    /// 大規模世界で明示の距離区分境界へ移るかの上書きを置き換える。
     #[must_use]
     pub fn with明示の距離区分境界(self, 入り切り: 入り切りの上書き) -> Self {
         Self {

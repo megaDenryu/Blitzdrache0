@@ -11,7 +11,6 @@ use super::participant::姿勢自由度の参加者;
 use super::点と剛体の距離拘束の一回の射影の結果def::点と剛体の距離拘束の一回の射影の結果;
 use crate::xpbd::{コンプライアンス, コンプライアンスの生成Error, ラグランジュ乗数, 刻み幅, 向きが定まる最小の距離, 距離拘束の参加点, 静止長};
 
-/// 静的な引数: 剛体の局所点・静止長・コンプライアンス。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 点と剛体の距離拘束の引数 {
     pub 局所点: 変位<ローカル>,

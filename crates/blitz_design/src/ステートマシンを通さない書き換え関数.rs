@@ -15,12 +15,10 @@ use crate::設計解釈マーカー::MModelState;
 pub struct Mステートマシンを通さない書き換え関数<状態: MModelState, 材料>(fn(状態, 材料) -> 状態);
 
 impl<状態: MModelState, 材料> Mステートマシンを通さない書き換え関数<状態, 材料> {
-    /// 関数を規則によらない書き換えの役割で包む。
     pub const fn new(関数: fn(状態, 材料) -> 状態) -> Self {
         Self(関数)
     }
 
-    /// 包んだ関数へ状態と材料を渡し、書き換えた状態を得る。
     pub fn 呼び出す(&self, 状態: 状態, 材料: 材料) -> 状態 {
         (self.0)(状態, 材料)
     }

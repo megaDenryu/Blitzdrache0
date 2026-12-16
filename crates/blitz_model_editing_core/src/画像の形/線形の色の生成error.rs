@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 線形の色の生成Errorとは、渡した赤・緑・青の3成分が、線形の色として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 線形の色の生成Error {
     /// どれかの成分が、0以上1以下の有限値でない。

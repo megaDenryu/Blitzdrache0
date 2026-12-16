@@ -58,7 +58,6 @@ impl メインでないビューポートの表 {
         self.描いたもの.画面の実行を始める();
     }
 
-    /// メインのウインドウの位置と大きさの情報を書き留め、メインのウインドウの入力へ入れる全部のビューポートの情報を返す。
     pub(in crate::アプリのウインドウdef) fn メインのビューポート情報を更新して全ビューポート情報を返す(
         &mut self, メインのビューポート情報: egui::ViewportInfo
     ) -> egui::ViewportIdMap<egui::ViewportInfo> {
@@ -125,12 +124,10 @@ impl メインでないビューポートの表 {
         外す.into_iter().filter(|識別子| self.ビューポート.remove(識別子).is_some_and(|外した| 外した.開いた().is_some())).collect()
     }
 
-    /// OS のウインドウを開いたビューポートの、識別子と開いたビューポートの組のイテレータを返す。
     pub(super) fn iter開いたビューポート(&self) -> impl Iterator<Item = (egui::ViewportId, &開いたビューポート)> {
         self.ビューポート.iter().filter_map(|(識別子, ビューポート)| Some((*識別子, ビューポート.開いた()?)))
     }
 
-    /// OS のウインドウを作る要求のあるビューポートと、その積み重ねた設定。
     pub(super) fn 作る要求(&self) -> Vec<(egui::ViewportId, egui::ViewportBuilder)> {
         self.ビューポート.iter().filter_map(|(識別子, ビューポート)| ビューポート.作る要求().map(|設定| (*識別子, 設定))).collect()
     }

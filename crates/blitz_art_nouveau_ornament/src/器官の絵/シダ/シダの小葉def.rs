@@ -25,7 +25,6 @@ impl シダの小葉 {
         Self { 寸法, 側, 金色の割合: 0.0 }
     }
 
-    /// 金色の割合を設定した絵を返す。
     #[must_use]
     pub const fn with金色の割合(self, 金色の割合: f64) -> Self {
         Self { 金色の割合, ..self }

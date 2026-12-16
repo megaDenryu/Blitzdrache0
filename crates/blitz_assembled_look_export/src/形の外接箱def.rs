@@ -21,13 +21,11 @@ impl 形の外接箱 {
         Self { 最小: 成分, 最大: 成分 }
     }
 
-    /// 点も囲むように広げた箱。
     #[must_use]
     pub(crate) fn with点を含めた(self, 点: 位置<ローカル>) -> Self {
         self.with箱を合わせた(&Self::from点(点))
     }
 
-    /// 2つの箱を両方囲む箱。
     #[must_use]
     pub(crate) fn with箱を合わせた(self, 他: &Self) -> Self {
         Self {

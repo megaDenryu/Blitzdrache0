@@ -15,7 +15,6 @@ impl 像の側の失われる値の数 {
         Self(個数)
     }
 
-    /// 数を整数で返す。
     pub fn 個数(self) -> usize {
         self.0
     }

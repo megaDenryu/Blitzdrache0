@@ -23,7 +23,6 @@ impl 履歴の上限の件数 {
     }
 }
 
-/// 履歴の上限の件数の失敗とは、渡した件数が上限として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 履歴の上限の件数の生成Error {
     /// 上限が0件では、適用した直後の項目さえ取り消せない。

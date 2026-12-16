@@ -11,7 +11,6 @@ use super::出現領域の相対許容def::出現領域の相対許容;
 use super::出現領域の許容def::出現領域の許容;
 use super::画面上の位置def::画面上の位置;
 
-/// その画素で履歴を採るか、捨てるならなぜ捨てるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 履歴の採否 {
     採る,

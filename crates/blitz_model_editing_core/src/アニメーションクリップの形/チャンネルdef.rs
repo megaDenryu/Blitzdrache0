@@ -36,7 +36,6 @@ impl チャンネル {
         &self.キーフレームlist
     }
 
-    /// 名指した時刻のキーフレーム。無ければ `None` を返す。
     pub fn find時刻のキーフレーム(&self, 時刻: アニメーションクリップの中の時刻) -> Option<&キーフレーム> {
         self.キーフレームlist.binary_search_by_key(&時刻, キーフレーム::時刻).ok().map(|添字| &self.キーフレームlist[添字])
     }

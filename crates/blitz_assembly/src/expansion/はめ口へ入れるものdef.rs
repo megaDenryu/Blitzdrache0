@@ -18,7 +18,6 @@ use super::規則のerror::規則の生成Error;
 use super::選択肢の添字::calc添字;
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
-/// はめ口1つへ入れる候補の1つ。
 #[derive(Debug, Clone, PartialEq)]
 pub enum はめ口へ入れるもの {
     入れない,
@@ -56,7 +55,6 @@ impl はめ口へ入れるもの {
     }
 }
 
-/// 骨格のはめ口1つと、そこへ入れる候補の集まり。
 #[derive(Debug, Clone, PartialEq)]
 pub struct はめ口の指定 {
     はめ口: 接合点名,

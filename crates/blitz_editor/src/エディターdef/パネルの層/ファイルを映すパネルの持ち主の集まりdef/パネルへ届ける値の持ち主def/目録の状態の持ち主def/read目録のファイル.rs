@@ -8,7 +8,6 @@ use blitz_game_catalog::{目録, 目録のファイルのJSONのparseError, 目�
 use blitz_model_editing_view::{目録のファイルのreadError, 目録の状態};
 use serde::de::Error as _;
 
-/// 目録のファイルを読んで目録の状態にする。
 pub(super) fn read目録のファイル(パス: &目録のファイルのパス) -> 目録の状態 {
     match パス.目録のファイル().try_read文字列() {
         Ok(中身) => match 目録::try_parse目録のファイルの中身(&中身) {

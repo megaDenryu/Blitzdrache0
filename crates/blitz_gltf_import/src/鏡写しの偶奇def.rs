@@ -26,7 +26,6 @@ impl 鏡写しの偶奇 {
         }
     }
 
-    /// 奇数か。
     pub(crate) fn 奇数か(&self) -> bool {
         matches!(self, Self::奇数)
     }

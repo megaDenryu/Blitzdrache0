@@ -6,7 +6,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{クォータニオン, クォータニオンの生成Error, ラジアン, 空間, 符号付きの座標軸};
 
-/// 座標軸とは、x・y・z の軸のどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum 座標軸 {
     /// x の軸。ワールドでは東の向き。
@@ -21,7 +20,6 @@ impl M不変Data for 座標軸 {}
 impl MValueObject for 座標軸 {}
 
 impl 座標軸 {
-    /// 3つの軸を x・y・z の順に並べたもの。
     pub const 全部: [Self; 3] = [Self::X, Self::Y, Self::Z];
 
     /// 欄の見出しに添える軸の表記。

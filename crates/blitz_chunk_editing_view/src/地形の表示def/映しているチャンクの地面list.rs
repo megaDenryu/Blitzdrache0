@@ -18,7 +18,6 @@ pub(super) struct 映しているチャンクの地面List {
 }
 
 impl 映しているチャンクの地面List {
-    /// チャンク座標のチャンクの地面を映しているか。
     pub(super) fn 座標を映しているか(&self, 座標: チャンク座標) -> bool {
         self.list.iter().any(|表示中| 表示中.チャンク座標() == 座標)
     }

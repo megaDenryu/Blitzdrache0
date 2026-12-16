@@ -48,7 +48,6 @@ impl 画像 {
         Ok(Self::from行順の画素(&try_parse符号化したバイト列(バイト列)?))
     }
 
-    /// 画像の寸法。
     pub fn 寸法(&self) -> 画像の寸法 {
         self.寸法
     }

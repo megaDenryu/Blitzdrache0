@@ -64,7 +64,6 @@ impl カタログのウインドウ {
         self.uiの描画の予定.on_uiの再描画の要求を受けた(応答.再描画の要求(), 今);
     }
 
-    /// 画面を描いて提示する。
     pub(crate) fn try_render画面(&mut self, 画面: カタログの画面<'_>, 今: Instant) -> Result<描いた画面の応答, カタログError> {
         let (応答, データ) = self.try_描画データを作る(画面)?;
         let 結果 = self.表示.レンダラーmut().try_uiだけを描いて提示する(&データ, &[])?;

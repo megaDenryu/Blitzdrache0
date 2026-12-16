@@ -13,12 +13,10 @@ impl M不変Data for シェーダー定数を書き込んだ視点の数 {}
 impl M観測結果 for シェーダー定数を書き込んだ視点の数 {}
 
 impl シェーダー定数を書き込んだ視点の数 {
-    /// シーンを描いた報告が持つ数から作る。
     pub(crate) fn from数(数: u32) -> Self {
         Self { 数 }
     }
 
-    /// 数。
     pub fn 数(self) -> u32 {
         self.数
     }

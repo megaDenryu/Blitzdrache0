@@ -15,7 +15,6 @@ impl 利用者が書いた文 {
         Self(文)
     }
 
-    /// 包んだ文字列。
     pub(super) fn as文字列(&self) -> &str {
         &self.0
     }

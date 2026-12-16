@@ -6,7 +6,6 @@ use blitz_editor_view::{利用者が書いた文, 画面に出す値, 画面の�
 use blitz_game_catalog::{ゲームの物の型の不変の識別子, ゲームの物の型の記述, 目録};
 use blitz_prefab_editing_core::Transform付きゲームオブジェクト;
 
-/// 型を持たないことを表示する文字列。
 pub(crate) fn 型を持たないときの表示() -> &'static str {
     "(型を持たない)"
 }

@@ -6,31 +6,20 @@ use blitz_design::{MCommand, MEntity, MStateMachineCommandInput, M不変Data};
 
 use crate::{三次元の回転, 動物の識別子, 動物の配置, 画面に出す名前, 軸ごとの大きさ, 配置情報のTransform};
 
-/// 動物のコマンドとは、世界の動物を変える1回の操作のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 動物Command {
-    /// 動物を置く。
     置く {
-        /// 置く動物の配置。
         配置: 動物の配置,
     },
-    /// 識別子の動物のTransformを置き換える。
     Transformを置き換える {
-        /// 置き換える動物の識別子。
         識別子: 動物の識別子,
-        /// 新しいTransform。
         transform: 配置情報のTransform<三次元の回転, 軸ごとの大きさ>,
     },
-    /// 識別子の動物の、画面に出す名前を置き換える。
     名前を置き換える {
-        /// 置き換える動物の識別子。
         識別子: 動物の識別子,
-        /// 新しい名前。
         名前: 画面に出す名前,
     },
-    /// 識別子の動物を消す。
     削除する {
-        /// 消す動物の識別子。
         識別子: 動物の識別子,
     },
 }

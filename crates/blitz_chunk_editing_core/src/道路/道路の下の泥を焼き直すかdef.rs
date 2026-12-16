@@ -4,7 +4,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 道路の下の泥を焼き直すかとは、道路の一覧を変えるコマンドが、同じ適用の中で道路の下の泥を焼き直すかどうかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 道路の下の泥を焼き直すか {
     /// 道路を変えた直後に、そのチャンクの道路の下の泥を焼き直す。取り消しは道路と泥を一緒に戻す。

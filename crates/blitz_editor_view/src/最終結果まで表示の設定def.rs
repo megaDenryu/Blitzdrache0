@@ -19,7 +19,6 @@ impl M不変Data for 最終結果まで表示の設定 {}
 impl MValueObject for 最終結果まで表示の設定 {}
 
 impl 最終結果まで表示の設定 {
-    /// 表示と非表示を入れ替えた値を返す。
     #[must_use]
     pub fn 切り替える(self) -> Self {
         match self {
@@ -28,7 +27,6 @@ impl 最終結果まで表示の設定 {
         }
     }
 
-    /// 一番上まで当てた形を見せる選びか。
     pub fn 表示するか(self) -> bool {
         self == Self::表示する
     }

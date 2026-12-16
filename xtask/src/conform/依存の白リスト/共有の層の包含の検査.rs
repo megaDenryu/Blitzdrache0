@@ -11,7 +11,6 @@ use super::super::report::検査の報告;
 use super::super::violation::違反;
 use super::super::検査した件数の報告::検査した件数;
 
-/// 白リストの1行。クレートの名前と、そのクレートに許す依存の名前の並びである。台帳の表と同じ形をとる。
 pub(crate) type 白リストの行 = (&'static str, &'static [&'static str]);
 
 pub(crate) struct 共有の層の宣言 {

@@ -29,7 +29,6 @@ impl Transform付きゲームオブジェクト {
         }
     }
 
-    /// 名前。
     pub fn 名前(&self) -> &ゲームオブジェクトの名前 {
         &self.名前
     }
@@ -39,29 +38,24 @@ impl Transform付きゲームオブジェクト {
         self.ローカル変換
     }
 
-    /// 付けたコンポーネントList。
     pub fn コンポーネントlist(&self) -> &コンポーネントList {
         &self.コンポーネントlist
     }
 
-    /// ゲームの物の型と参照(型の識別子と参照の表)。
     pub fn ゲームの物の型と参照(&self) -> &ゲームの物の型と参照 {
         &self.ゲームの物の型と参照
     }
 
-    /// ローカル変換を置き換えた値。
     #[must_use]
     pub fn withローカル変換(&self, ローカル変換: ローカル変換) -> Self {
         Self { ローカル変換, ..self.clone() }
     }
 
-    /// コンポーネントListを置き換えた値。
     #[must_use]
     pub fn withコンポーネントlist(&self, コンポーネントlist: コンポーネントList) -> Self {
         Self { コンポーネントlist, ..self.clone() }
     }
 
-    /// ゲームの物の型と参照を置き換えた値。
     #[must_use]
     pub fn withゲームの物の型と参照(&self, ゲームの物の型と参照: ゲームの物の型と参照) -> Self {
         Self {
@@ -69,7 +63,6 @@ impl Transform付きゲームオブジェクト {
         }
     }
 
-    /// 名前を置き換えた値。
     #[must_use]
     pub fn with名前(&self, 名前: ゲームオブジェクトの名前) -> Self {
         Self { 名前, ..self.clone() }

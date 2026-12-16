@@ -49,7 +49,6 @@ impl 表面描画状態 {
         Self::new(アルファ様式::不透明, 面の向き::両面, 深度書込::書く)
     }
 
-    /// 失敗の表示で使う、3つの軸の値の名前。
     pub(crate) const fn 名前の組(self) -> (&'static str, &'static str, &'static str) {
         let アルファ = match self.アルファ様式 {
             アルファ様式::不透明 => "不透明",

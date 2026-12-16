@@ -34,7 +34,6 @@ impl 印の区域の画素の内訳 {
         }
     }
 
-    /// 失敗の説明へ添える文。
     pub(crate) fn 説明(&self) -> String {
         let 多い色: Vec<String> = self.中央の区域の多い色.iter().map(|(色, 数)| format!("{色:?}が{数}画素")).collect();
         format!("矩形の全体で印の色に近い画素は{}画素、中央の区域で多い色は{}", self.矩形の全体の印の色の数, 多い色.join("・"))

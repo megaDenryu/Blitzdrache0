@@ -25,7 +25,6 @@ use crate::描画束id::{描画束ID, 描画束の出どころID};
 pub(in crate::renderer) use pending_bundle::破棄待ち束;
 
 impl シーン描画資源 {
-    /// 新しい描画束の出どころを開き、そのIDを返す。
     pub(in crate::renderer) fn 出どころを開く(&mut self) -> 描画束の出どころID {
         self.出どころmap.出どころを開く()
     }

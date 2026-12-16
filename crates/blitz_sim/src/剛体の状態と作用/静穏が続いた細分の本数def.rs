@@ -29,7 +29,6 @@ impl 静穏が続いた細分の本数 {
         Self(self.0.saturating_add(1))
     }
 
-    /// 休止と判定する本数へ達したか。
     pub fn 閾値に達したか(&self, 閾値: 静穏が続いた細分の本数) -> bool {
         self.0 >= 閾値.0
     }

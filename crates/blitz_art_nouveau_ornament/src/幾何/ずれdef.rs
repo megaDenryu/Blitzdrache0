@@ -15,17 +15,14 @@ impl M不変Data for ずれ {}
 impl MValueObject for ずれ {}
 
 impl ずれ {
-    /// x の成分と y の成分からずれを作る。
     pub const fn from成分(x: f64, y: f64) -> Self {
         Self { x, y }
     }
 
-    /// x の成分。
     pub const fn x(&self) -> f64 {
         self.x
     }
 
-    /// y の成分。
     pub const fn y(&self) -> f64 {
         self.y
     }
@@ -35,7 +32,6 @@ impl ずれ {
         self.x.hypot(self.y)
     }
 
-    /// 相手のずれとの内積。
     pub fn calc内積(&self, 相手: ずれ) -> f64 {
         self.x * 相手.x + self.y * 相手.y
     }
@@ -55,7 +51,6 @@ impl ずれ {
 impl Add for ずれ {
     type Output = ずれ;
 
-    /// 2つのずれを成分ごとに足したずれ。
     fn add(self, 相手: ずれ) -> ずれ {
         ずれ::from成分(self.x + 相手.x, self.y + 相手.y)
     }
@@ -64,7 +59,6 @@ impl Add for ずれ {
 impl Mul<f64> for ずれ {
     type Output = ずれ;
 
-    /// 成分ごとに倍率を掛けたずれ。
     fn mul(self, 倍率: f64) -> ずれ {
         ずれ::from成分(self.x * 倍率, self.y * 倍率)
     }

@@ -25,12 +25,10 @@ impl メインのウインドウの位置と大きさ {
         (!中の幅か高さが0か && !最小化中の位置か).then_some(Self { 外側の左上, 中の大きさ })
     }
 
-    /// 外側の左上の角の、画面上の位置。
     pub(crate) fn 外側の左上(&self) -> PhysicalPosition<i32> {
         self.外側の左上
     }
 
-    /// 中の大きさ。
     pub(crate) fn 中の大きさ(&self) -> PhysicalSize<u32> {
         self.中の大きさ
     }

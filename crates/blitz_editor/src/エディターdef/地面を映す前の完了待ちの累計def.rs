@@ -8,7 +8,6 @@ use blitz_render::レンダラー;
 
 use crate::起動の入口::ステージング転送の完了待ちの回数;
 
-/// 地面を映す前の完了待ちの累計とは、地面を映す呼び出しの直前に読んだ、レンダラーがステージング転送の完了を待った回数の累計のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct 地面を映す前の完了待ちの累計 {
     回数: u64,

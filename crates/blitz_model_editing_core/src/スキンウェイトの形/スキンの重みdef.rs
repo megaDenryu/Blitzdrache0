@@ -23,7 +23,6 @@ impl スキンの重み {
         Ok(Self(値))
     }
 
-    /// 重みの実数値。
     pub fn 値(&self) -> f32 {
         self.0
     }

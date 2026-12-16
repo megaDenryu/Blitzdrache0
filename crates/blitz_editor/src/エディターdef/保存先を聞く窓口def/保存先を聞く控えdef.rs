@@ -8,7 +8,6 @@ use blitz_editor_view::ファイルを映すパネルの識別子;
 
 use crate::エディターdef::編集中のタブのファイルdef::編集中のタブのファイル;
 
-/// 保存先を聞く控えとは、控えが無いか、名前を付けて保存の相手のファイルか、作ったか開いたファイルを映すパネルかのことである。
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(in crate::エディターdef) enum 保存先を聞く控え {
     #[default]

@@ -8,7 +8,6 @@ use blitz_model_editing_core::{層の中のシェイプキー, 層の計算の�
 use blitz_model_editing_view::{シーンビューで扱う形, 選択の出どころ};
 use blitz_prefab_editing_core::映している形;
 
-/// 頂点を動かす先とは、ギズモで動かした頂点を当てる先が、手動編集の層か、シェイプキーの層の中の1つのシェイプキーかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 頂点を動かす先 {
     箱(層の識別子),

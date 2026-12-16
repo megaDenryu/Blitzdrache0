@@ -31,7 +31,6 @@ impl M不変Data for 編集対象の見出し {}
 impl MValueObject for 編集対象の見出し {}
 
 impl 編集対象の見出し {
-    /// 大きさの文を持たない、名前だけの値を作る。
     pub fn from名前(名前: impl Into<String>) -> Self {
         Self {
             名前: 名前.into(),
@@ -50,7 +49,6 @@ impl 編集対象の見出し {
         }
     }
 
-    /// with大きさの文を返す。
     #[must_use]
     pub fn with大きさの文(&self, 文: impl Into<String>) -> Self {
         Self {
@@ -58,7 +56,6 @@ impl 編集対象の見出し {
         }
     }
 
-    /// 編集対象の名前。
     pub fn 名前(&self) -> &str {
         &self.名前
     }

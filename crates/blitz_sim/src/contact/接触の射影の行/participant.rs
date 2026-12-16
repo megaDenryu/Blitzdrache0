@@ -12,7 +12,6 @@ use crate::xpbd::ラグランジュ乗数;
 use crate::剛体のxpbd::{姿勢自由度の参加者, 姿勢自由度の補正};
 use crate::剛体の状態と作用::{姿勢, 配置};
 
-/// 接触の射影の片側。参加者とその重心局所の点を持つ。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 接触の射影に参加する点 {
     参加者: 姿勢自由度の参加者,

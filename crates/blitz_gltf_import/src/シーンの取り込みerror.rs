@@ -8,19 +8,15 @@ use crate::{シーンの木のreadError, メッシュのreadError, 取り込むg
 /// シーンの取り込みErrorとは、glTF のシーンを中間の形にできなかった理由のことである。F2 は、文をそのまま利用者へ出す。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum シーンの取り込みError {
-    /// ファイルを読めない。
     #[error(transparent)]
     ファイル(#[from] 取り込むglTFのparseError),
-    /// シーンのノードの木を読めない。
     #[error(transparent)]
     ノードの木(#[from] シーンの木のreadError),
     /// buffer か画像の中身を取れない。
     #[error(transparent)]
     参照(#[from] 外部の参照の解決Error),
-    /// メッシュを読めない。
     #[error(transparent)]
     メッシュ(#[from] メッシュのreadError),
-    /// 材質を読めない。
     #[error(transparent)]
     材質(#[from] 材質のreadError),
     /// 名前を名前の規則に合わせて作れない。

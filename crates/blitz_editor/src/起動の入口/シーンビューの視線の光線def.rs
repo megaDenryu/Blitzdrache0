@@ -4,7 +4,6 @@
 use blitz_design::{M不変Data, M観測結果};
 use blitz_editor_view::{シーンビューの番号, 視線の光線};
 
-/// シーンビューの視線の光線とは、シーンビュー1つの矩形の画素を通る視線の光線と、そのシーンビューの番号の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct シーンビューの視線の光線 {
     番号: シーンビューの番号,
@@ -15,17 +14,14 @@ impl M不変Data for シーンビューの視線の光線 {}
 impl M観測結果 for シーンビューの視線の光線 {}
 
 impl シーンビューの視線の光線 {
-    /// 番号のシーンビューで計算した光線から作る。
     pub(crate) fn from番号と光線(番号: シーンビューの番号, 光線: 視線の光線) -> Self {
         Self { 番号, 光線 }
     }
 
-    /// 光線を計算したシーンビューの番号。
     pub fn 番号(&self) -> シーンビューの番号 {
         self.番号
     }
 
-    /// 視線の光線。
     pub fn 光線(&self) -> 視線の光線 {
         self.光線
     }

@@ -14,7 +14,6 @@
 
 use crate::shape::直方体自身の座標軸;
 
-/// 2つの直方体を分けうる軸のどれか1本。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 直方体どうしの分離軸 {
     第1の直方体の面の軸(直方体自身の座標軸),

@@ -14,12 +14,10 @@ pub struct 共有される形(形);
 impl M共有される不変Data for 共有される形 {}
 
 impl 共有される形 {
-    /// 形を包む。
     pub fn from形(形: 形) -> Self {
         Self(形)
     }
 
-    /// 包んだ形。
     pub fn 形(&self) -> &形 {
         &self.0
     }

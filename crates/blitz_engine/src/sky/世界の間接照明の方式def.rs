@@ -11,7 +11,6 @@
 
 use blitz_render::間接照明::{照明問い合わせ契約, 間接照明契約Error};
 
-/// 世界が宣言する間接照明の供給元。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 世界の間接照明の方式 {
     定数近似,       // 方向も位置も問わない。環境光係数だけが間接光を代表する

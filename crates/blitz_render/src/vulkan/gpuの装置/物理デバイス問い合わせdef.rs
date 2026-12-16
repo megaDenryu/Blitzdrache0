@@ -30,7 +30,6 @@ impl<'a> 物理デバイス問い合わせ<'a> {
         unsafe { self.instance.get_physical_device_format_properties(self.physical_device, 形式) }
     }
 
-    /// ドライバが報告するGPUの名前。
     pub(crate) fn gpuの名前を読み出す(&self) -> GPUの名前 {
         // 安全性: 同上。
         let 性質 = unsafe { self.instance.get_physical_device_properties(self.physical_device) };

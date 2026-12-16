@@ -11,7 +11,6 @@ impl M不変Data for 再生中の欄の名前 {}
 impl MValueObject for 再生中の欄の名前 {}
 
 impl 再生中の欄の名前 {
-    /// 名前の文字列から作る。
     pub fn from文字列(名前: String) -> Self {
         Self(名前)
     }

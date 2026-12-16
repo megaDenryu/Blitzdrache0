@@ -8,12 +8,10 @@ impl blitz_design::M不変Data for 見せる番号 {}
 impl blitz_design::MValueObject for 見せる番号 {}
 
 impl 見せる番号 {
-    /// 0から始まる添字から番号を作る。
     pub fn from添字(添字: usize) -> Self {
         Self(添字)
     }
 
-    /// 0から始まる添字を返す。
     pub fn 添字(self) -> usize {
         self.0
     }

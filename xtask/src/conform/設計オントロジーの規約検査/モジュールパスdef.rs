@@ -21,7 +21,6 @@ pub const ソースのファイルの末尾: &str = ".rs";
 pub struct モジュールパス(String);
 
 impl モジュールパス {
-    /// ファイルのパスからそのファイルのモジュールパスを導く。
     pub fn fromファイルのパス(パス: &Path) -> Self {
         let mut 部品一覧 = パス.components().filter_map(|部品| match 部品 {
             Component::Normal(名前) => 名前.to_str(),
@@ -56,7 +55,6 @@ impl モジュールパス {
         Self(self.0.rsplit_once("::").map_or(self.0.clone(), |(親, _)| 親.to_string()))
     }
 
-    /// 最上位のクレートのモジュールパス。
     pub fn クレート(&self) -> Self {
         Self(self.0.split("::").next().unwrap_or_default().to_string())
     }

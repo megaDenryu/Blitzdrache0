@@ -23,10 +23,8 @@ pub(crate) fn 面取りの分割数の欄の値(分割数: u32) -> 欄の値 {
     欄の値::番号(欄の番号::from添字(usize::try_from(分割数).unwrap_or(usize::MAX)))
 }
 
-/// 面取りの項目とは、単独の面取りの層の欄1つ分の区別(幅・分割数・当て先)のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 面取りの項目 {
-    /// 面取りの幅。
     幅,
     /// 面取りの面を辺に沿って分ける数。
     分割数,
@@ -38,10 +36,8 @@ impl M不変Data for 面取りの項目 {}
 impl MValueObject for 面取りの項目 {}
 
 impl 面取りの項目 {
-    /// 欄に並べる順の、3つの項目。
     pub(crate) const 全部: [Self; 3] = [Self::幅, Self::分割数, Self::当て先];
 
-    /// 欄の見出し。
     pub(crate) fn 見出し(self) -> &'static str {
         match self {
             Self::幅 => "面取りの幅",

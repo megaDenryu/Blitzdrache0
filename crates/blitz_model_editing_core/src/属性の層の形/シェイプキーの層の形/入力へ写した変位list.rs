@@ -14,7 +14,6 @@ pub(crate) struct 入力へ写した変位List(Vec<変位<ローカル>>);
 impl M不変Data for 入力へ写した変位List {}
 impl MValueObject for 入力へ写した変位List {}
 
-/// 頂点を動かした後の変位Listの計算Errorとは、入力へ写した変位Listの指定した頂点へ動かす量を足した列を、変わらないか有限でないために作れない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 頂点を動かした後の変位Listの計算Error {
     変わらない, // 動かした頂点の変位が全部今と同じ

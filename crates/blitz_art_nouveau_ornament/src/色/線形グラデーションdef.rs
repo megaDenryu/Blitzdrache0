@@ -18,7 +18,6 @@ impl M不変Data for 線形グラデーション {}
 impl MValueObject for 線形グラデーション {}
 
 impl 線形グラデーション {
-    /// 始点と終点から、配色点の無いグラデーションを作る。
     pub fn from始点と終点(始点: 点, 終点: 点) -> Self {
         Self {
             始点, 終点, 配色点list: 配色点List::default()
@@ -35,12 +34,10 @@ impl 線形グラデーション {
         }
     }
 
-    /// 位置0の色が来る点。
     pub fn 始点(&self) -> 点 {
         self.始点
     }
 
-    /// 位置1の色が来る点。
     pub fn 終点(&self) -> 点 {
         self.終点
     }

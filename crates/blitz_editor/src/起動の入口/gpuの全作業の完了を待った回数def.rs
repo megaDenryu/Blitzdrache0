@@ -4,7 +4,6 @@
 use blitz_design::{M不変Data, M観測結果};
 use blitz_render::レンダラー;
 
-/// GPUの全作業の完了を待った回数とは、レンダラーが GPU の全作業の完了を待った回数のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct GPUの全作業の完了を待った回数 {
     回数: u64,
@@ -21,7 +20,6 @@ impl GPUの全作業の完了を待った回数 {
         }
     }
 
-    /// 回数。
     pub fn 回数(self) -> u64 {
         self.回数
     }

@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 見た目の持ち主Kindとは、見た目のプレハブが、部品1種類の見た目か、置ける建物の見た目か、置ける動物の見た目かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 見た目の持ち主Kind {
     /// 部品1種類の見た目。建物の見た目のプレハブの中から、インスタンスとして指される。
@@ -17,7 +16,6 @@ impl M不変Data for 見た目の持ち主Kind {}
 impl MValueObject for 見た目の持ち主Kind {}
 
 impl 見た目の持ち主Kind {
-    /// 報告に書く名前。
     pub(crate) fn 報告の名前(self) -> &'static str {
         match self {
             Self::部品 => "部品",

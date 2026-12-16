@@ -7,19 +7,15 @@ use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 
 use crate::{UVの移動量, 層の識別子, 面の角の識別子};
 
-/// モデルのUVCommandとは、UV の層の UV を変える1回の操作を、UV を投影する・UV を動かすのどちらかで表したもののことである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum モデルのUVCommand {
     /// UV の層の今の結果の全部の面の角へ、箱の6方向への投影で UV を付け直す。
     UVを投影する {
-        /// 投影する UV の層の識別子。
         層: 層の識別子,
     },
     /// UV の層の今の結果の、選んだ面の角の UV を、同じ移動量だけ動かす。
     UVを動かす {
-        /// UV を動かす UV の層の識別子。
         層: 層の識別子,
-        /// 動かす面の角。
         面の角set: BTreeSet<面の角の識別子>,
         /// 動かす量。零でない。
         移動量: UVの移動量,
@@ -31,7 +27,6 @@ impl MStateMachineCommandInput for モデルのUVCommand {}
 impl MCommand for モデルのUVCommand {}
 
 impl モデルのUVCommand {
-    /// コマンドが書き換える UV の層の識別子。
     pub(crate) fn 名指した層(&self) -> 層の識別子 {
         match self {
             Self::UVを投影する { 層 } | Self::UVを動かす { 層, .. } => *層,

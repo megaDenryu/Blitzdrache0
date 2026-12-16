@@ -13,10 +13,8 @@ pub(crate) trait 溢れたList: Clone + Debug {
     /// 配列の空きを埋める要素。空きは読まれないので、どの値でもよい。
     fn 空きを埋める要素() -> Self::要素;
 
-    /// 全部の要素を順に並べた `Vec` から作る。
     fn from要素list(要素list: Vec<Self::要素>) -> Self;
 
-    /// 要素の列。
     fn 要素list(&self) -> &[Self::要素];
 }
 
@@ -59,7 +57,6 @@ impl<列: 溢れたList, const 上限: usize> FromIterator<列::要素> for 確�
 }
 
 impl<列: 溢れたList, const 上限: usize> 確保を抑えたList<列, 上限> {
-    /// 要素の列。
     pub(crate) fn 要素list(&self) -> &[列::要素] {
         match self {
             Self::配列に持つ { 要素list, 要素数 } => &要素list[..*要素数],

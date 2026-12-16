@@ -6,7 +6,6 @@
 use super::両側ぼかしの設定def::両側ぼかしの設定;
 use super::遮蔽の設定def::遮蔽の設定;
 
-/// 局所可視性補正の設定の全体。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 局所可視性の設定 {
     遮蔽: 遮蔽の設定,

@@ -23,7 +23,6 @@ impl<'書き込み, const 本数: usize> 宣言どおりに結ぶ書き込み先
         }
     }
 
-    /// 宣言の並び順に現物を結ぶ。
     pub(crate) fn 並びの位置ごとに結ぶ(&self, 現物一覧: [結ぶ現物; 本数]) {
         for (位置, 現物) in 現物一覧.into_iter().enumerate() {
             self.並びの位置へ結ぶ(位置, 現物);

@@ -15,7 +15,6 @@ use super::participant::接触の射影に参加する点;
 use crate::xpbd::ラグランジュ乗数;
 use crate::剛体のxpbd::姿勢自由度の補正;
 
-/// 連立方程式の1行が持つ、2つの参加者に対する符号付きの勾配。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 一行の二つの符号付き勾配 {
     第1の参加点: 接触の射影に参加する点,

@@ -2,7 +2,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 重大度とは、検査の指摘が違反か警告かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 重大度 {
     /// 書き出すとゲームの絵か遊びが壊れることが確定する破れ。

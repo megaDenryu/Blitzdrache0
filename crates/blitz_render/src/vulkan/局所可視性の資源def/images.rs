@@ -20,7 +20,6 @@ use crate::vulkan::gpuデバイス::GPUデバイス;
 /// 前提: R8G8B8A8_UNORMの記憶画像・サンプル・転送はVulkan仕様の必須対応のため、実行時の対応確認は行わない。
 pub(crate) const 局所可視度の形式: vk::Format = vk::Format::R8G8B8A8_UNORM;
 
-/// 画像1枚とその裏付け。
 pub(crate) struct 局所可視度の画像 {
     pub(crate) 画像: vk::Image,
     pub(crate) 画像ビュー: vk::ImageView,

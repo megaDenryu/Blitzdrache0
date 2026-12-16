@@ -6,7 +6,6 @@ use serde::{Deserialize, Serialize};
 use crate::仕様バリアント素データdef::仕様バリアント素データ;
 use crate::値オブジェクト素データdef::値オブジェクト素データ;
 
-/// 仕様シート素データとは、1つの判別共用体に対応する仕様の1枚の、識別子とシート名と共用体名と説明と値オブジェクトと、バリアントの通信の形のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 仕様シート素データ {

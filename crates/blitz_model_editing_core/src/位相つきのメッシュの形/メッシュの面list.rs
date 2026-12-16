@@ -22,22 +22,18 @@ impl メッシュの面List {
         &self.0[番号.添字()]
     }
 
-    /// 面を、番号とともに並び順に取り出す。
     pub fn iter面の番号と面(&self) -> impl Iterator<Item = (面の番号, &メッシュの面)> {
         self.0.iter().enumerate().map(|(添字, 面)| (面の番号::from添字(添字), 面))
     }
 
-    /// 面を並び順に取り出す。
     pub fn iter(&self) -> std::slice::Iter<'_, メッシュの面> {
         self.0.iter()
     }
 
-    /// 面の数。
     pub fn len(&self) -> usize {
         self.0.len()
     }
 
-    /// 面が1つも無いか。
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }

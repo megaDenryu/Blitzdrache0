@@ -9,7 +9,6 @@ use ash::vk;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 use crate::編集する画像def::編集する画像の縮小段;
 
-/// 画像の縮小段の範囲が今どのパイプラインの段階で、どの読み書きに、どの配置で使われているかの組。
 struct 縮小段の使われ方 {
     パイプラインの段階: vk::PipelineStageFlags2,
     読み書き: vk::AccessFlags2,

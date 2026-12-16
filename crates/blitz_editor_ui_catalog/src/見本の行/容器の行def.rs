@@ -6,7 +6,6 @@ use sengen_egui::容器;
 
 use super::選択肢の一覧を宣言するマクロ::選択肢の一覧を宣言する;
 
-/// 容器の行とは、カタログが並べる、`容器` の選択肢1つに当たる行のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum 容器の行 {
     積み,
@@ -61,7 +60,6 @@ impl 容器の行 {
     }
 }
 
-/// 容器の選択肢に対応する行を判定する。
 pub(crate) fn 容器の部品の行を判定する<M>(部品: &容器<M>) -> 容器の行 {
     match 部品 {
         容器::積み(_) => 容器の行::積み,

@@ -16,7 +16,6 @@ use super::値の範囲::{音量と効果の比の上限, 音量と効果の比�
 use super::進行の名簿::進行の名簿;
 use super::音の並びdef::音の並び;
 
-/// トラックの種類とは、そのトラックが曲の中で受け持つ役割の区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum トラックKind {
@@ -37,7 +36,6 @@ impl トラックKind {
     }
 }
 
-/// トラック定義とは、楽曲が持つトラック1本の構成(表示名・種類・音の並び・楽器・音量・進行の割り当て)のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct トラック定義 {

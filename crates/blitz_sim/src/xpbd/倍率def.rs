@@ -35,7 +35,6 @@ impl 倍率 {
     }
 }
 
-/// 倍率の生成が拒む入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 倍率の生成Error {
     #[error("倍率が有限でない(指定値: {指定値})")]

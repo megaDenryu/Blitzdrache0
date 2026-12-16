@@ -11,7 +11,6 @@ use crate::vulkan::局所可視性の資源def::setting::即時定数バイト�
 const 即時定数の原文: &str = include_str!("../../../../../shaders/local_visibility_setting.slang");
 const 射影の原文: &str = include_str!("../../../../../shaders/local_visibility_projection_kind.slang");
 
-/// シェーダーの宣言の1欄。型の名前・欄の名前・構造体の先頭からの開始位置である。
 #[derive(Debug, PartialEq)]
 struct 宣言の欄 {
     型: String,
@@ -19,7 +18,6 @@ struct 宣言の欄 {
     開始位置: usize,
 }
 
-/// シェーダーの構造体1つの宣言の並び。欄を宣言の順に並べたものと、構造体全体のバイト数である。
 struct 宣言の並び {
     欄一覧: Vec<宣言の欄>,
     バイト数: usize,
@@ -71,7 +69,6 @@ fn 欄の一覧(期待: &[(&str, &str, usize)]) -> Vec<宣言の欄> {
         .collect()
 }
 
-/// 局所可視性のシェーダーの構造体1つの宣言と、CPU側の欄の一覧(型・名前・開始位置)とバイト数。
 struct 局所可視性の宣言の見本 {
     名前: &'static str,
     原文: &'static str,

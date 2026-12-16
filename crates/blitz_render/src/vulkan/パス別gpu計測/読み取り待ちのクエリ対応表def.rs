@@ -28,7 +28,6 @@ pub(super) struct 読み取り待ちのクエリ対応表 {
 }
 
 impl 読み取り待ちのクエリ対応表 {
-    /// どのスロットにも読み取り待ちのクエリが無い表。
     pub(super) fn empty() -> Self {
         Self {
             スロットごとのクエリ: std::array::from_fn(|_| スロットに書いたクエリ::default()),

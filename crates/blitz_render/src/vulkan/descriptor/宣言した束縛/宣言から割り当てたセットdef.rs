@@ -23,7 +23,6 @@ impl<const 本数: usize> 宣言から割り当てたセット<本数> {
         宣言どおりに結ぶ書き込み先::new(device, self.セット, self.宣言)
     }
 
-    /// パイプラインへの束縛へ渡す境界。ここから先はVulkanの生のハンドルであり、この木へ戻る関数は無い。
     pub(crate) const fn セットのハンドル(&self) -> vk::DescriptorSet {
         self.セット
     }

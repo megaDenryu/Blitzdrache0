@@ -6,7 +6,6 @@
 use std::any::Any;
 use std::rc::Rc;
 
-/// ドラッグの途中の扱いとは、ドラッグの途中に届いた変更を、層6が当てるか捨てるかの区別のことである。
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum ドラッグの途中の扱い {
     通す,

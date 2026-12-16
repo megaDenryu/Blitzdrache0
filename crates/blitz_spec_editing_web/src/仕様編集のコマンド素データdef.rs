@@ -5,7 +5,6 @@ use serde::Deserialize;
 
 use crate::仕様データの素データ;
 
-/// 仕様編集のコマンドの通信の形。
 #[derive(Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(untagged, deny_unknown_fields)]
@@ -14,13 +13,11 @@ pub enum 仕様編集のコマンド素データ {
     全体(仕様データの素データ),
     /// 行を差し替え、自動 ID を振り直す。
     行 {
-        /// 対象と、差し替える範囲と挿入する行。
         #[cfg_attr(feature = "typescript", ts(type = "{ シート位置: number; バリアント位置: number; 開始: number; 削除数: number; 挿入: 仕様バリアント素データ['rows'] }"))]
         行の差し替え: 仕様行の差し替え,
     },
     /// 個々の変更は列の順に当たり、結果は一度に確定する。
     部分 {
-        /// 変更箇所と新しい値。
         #[cfg_attr(
             feature = "typescript",
             ts(

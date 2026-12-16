@@ -24,12 +24,10 @@ impl 取り消しとやり直しの返事 {
         if 済んだか { Self::済んだ(今) } else { Self::項目が無い(今) }
     }
 
-    /// 取り消しかやり直しを1回行えたか。
     pub fn 済んだか(&self) -> bool {
         matches!(self, Self::済んだ(_))
     }
 
-    /// 返事の後の基準と保存の状態。
     pub fn 基準と保存の状態(&self) -> &基準と保存の状態 {
         match self {
             Self::済んだ(今) | Self::項目が無い(今) => 今,

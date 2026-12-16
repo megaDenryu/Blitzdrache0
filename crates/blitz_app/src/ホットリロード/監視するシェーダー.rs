@@ -36,12 +36,10 @@ impl 監視するシェーダーの入口ファイル {
         self.入口.try_read文字列()
     }
 
-    /// 入口ファイルの本文を差し替える。
     pub(crate) fn try_write本文(&self, 本文: &str) -> std::io::Result<()> {
         self.入口.try_一時ファイル経由で書き込む(本文.as_bytes())
     }
 
-    /// 監視とコンパイルが読む入口ファイル。
     pub(crate) fn 入口(&self) -> &絶対ファイルパス {
         &self.入口
     }

@@ -35,7 +35,6 @@ impl 世界の動物 {
         self.0.is_empty()
     }
 
-    /// 識別子の動物の配置。無ければ無い。
     pub fn find配置(&self, 識別子: &動物の識別子) -> Option<&動物の配置> {
         self.0.iter().find(|配置| 配置.識別子() == 識別子)
     }

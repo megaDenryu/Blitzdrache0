@@ -3,7 +3,6 @@
 use super::見た目の配布データのread_error::見た目の配布データのreadError;
 use blitz_editor_core::プロジェクトフォルダーからの相対パス;
 
-/// 雛形のwriteErrorとは、新しいプロジェクトの雛形のフォルダーかファイルを書けなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 雛形のwriteError {
     #[error("素材フォルダーを作れない: {0}")]

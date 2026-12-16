@@ -49,7 +49,6 @@ pub(super) struct モデルの道具 {
 }
 
 impl モデルの道具 {
-    /// 選ぶものから道具を作る。
     pub(super) fn from選ぶもの(選ぶもの: モデルの道具が選ぶもの) -> Self {
         Self {
             選ぶもの, ギズモ: 頂点のギズモ::default()

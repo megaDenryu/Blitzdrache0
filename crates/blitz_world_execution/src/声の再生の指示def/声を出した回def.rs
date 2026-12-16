@@ -12,12 +12,10 @@ impl M不変Data for 声を出した回 {}
 impl MValueObject for 声を出した回 {}
 
 impl 声を出した回 {
-    /// 番号から作る。
     pub fn from番号(番号: u64) -> Self {
         Self { 番号 }
     }
 
-    /// 番号。
     pub fn 番号(&self) -> u64 {
         self.番号
     }

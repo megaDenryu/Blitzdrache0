@@ -15,7 +15,6 @@ pub(super) enum 受け取りの有無 {
 }
 
 impl 受け取りの有無 {
-    /// ゲームへの入力を受け取っているか。
     pub(super) fn 受け取っているか(&self) -> bool {
         matches!(self, Self::受け取っている { .. })
     }

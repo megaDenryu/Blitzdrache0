@@ -16,25 +16,21 @@ use crate::描画視点def::描画視点;
 pub trait 映し方: Copy + Eq + std::fmt::Debug + 'static {
     /// 深度と画素から位置を戻すのに要る量。描画視点はビュー射影の変換をこの量から作る。
     type 射影の量: Copy + PartialEq + std::fmt::Debug;
-    /// この映し方の実行時の値。
     const 種類: 映し方Kind;
 
     /// その視点のそのフレームの多段を、ライティング入力から組む。多段の組み方は映し方ごとに違うため、`映し方`を実装する型ごとに定義する。
     fn try_calc視点の多段(ライティング: &ライティング入力, 視点: &描画視点<Self>) -> Result<多段, 多段の計算Error>;
 }
 
-/// 視点の映し方の実行時の値。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 映し方Kind {
     透視投影, // 遠くの物ほど小さく映す
     平行投影, // 奥行きに関係なく物を同じ大きさで映す
 }
 
-/// 透視投影とは、遠くの物ほど小さく映す映し方のことである。値を持たない型である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 透視投影 {}
 
-/// 平行投影とは、奥行きに関係なく物を同じ大きさで映す映し方のことである。値を持たない型である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 平行投影 {}
 

@@ -16,7 +16,6 @@ impl 束縛番号 {
         Self(番号)
     }
 
-    /// Vulkanの束縛の宣言と書き込み記述子へ渡す境界。
     pub(crate) fn gpu境界値(self) -> u32 {
         self.0
     }

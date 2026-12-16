@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::操作の層の種類def::操作の層の種類;
 
-/// 層の種類とは、層の積み重ねの層1つの、元の形の層か、操作の層(7種類のどれか)かの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 層の種類 {
     /// 積み重ねの一番下にある、基本形(箱・円柱・球・平面)の大きさと分割数で形を作る層。
@@ -26,7 +25,6 @@ impl 層の種類 {
         }
     }
 
-    /// その種類の層が何をするかの1行の説明。
     pub(crate) fn 説明(self) -> &'static str {
         match self {
             Self::元の形 => "基本形の大きさと分割数で、最初の形を作る",

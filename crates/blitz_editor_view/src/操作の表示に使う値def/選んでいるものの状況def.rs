@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::選んでいるものの操作;
 
-/// 選んでいるものの状況とは、何かを選んでいるか・建物を選んでいるか・削除できるものがあるか・複製できるものがあるか・名前を変えられるものがあるかの組のことである。
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct 選んでいるものの状況 {
     選んでいるものがあるか: bool,
@@ -19,7 +18,6 @@ impl M不変Data for 選んでいるものの状況 {}
 impl MValueObject for 選んでいるものの状況 {}
 
 impl 選んでいるものの状況 {
-    /// 何かを選んでいるかを替えた値を返す。
     #[must_use]
     pub fn with選んでいるものの有無(self, 選んでいるものがあるか: bool) -> Self {
         Self { 選んでいるものがあるか, ..self }
@@ -61,7 +59,6 @@ impl 選んでいるものの状況 {
         self.建物を選んでいるか
     }
 
-    /// 選んでいるものの操作を行えるものがあるか。
     pub(crate) fn 操作を行えるものがあるか(&self, 操作: 選んでいるものの操作) -> bool {
         match 操作 {
             選んでいるものの操作::複製する => self.複製できるものがあるか,

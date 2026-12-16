@@ -4,7 +4,6 @@
 
 use serde::{Deserialize, Serialize};
 
-/// 層割当とは、地表材質の4層それぞれが参照するエンジン材質名を表す値のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 層割当 {

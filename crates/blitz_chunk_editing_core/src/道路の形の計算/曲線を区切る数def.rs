@@ -15,7 +15,6 @@ impl 曲線を区切る数 {
         if 数 == 0 { None } else { Some(Self(数)) }
     }
 
-    /// 区間の数。
     pub fn 数(&self) -> u32 {
         self.0
     }

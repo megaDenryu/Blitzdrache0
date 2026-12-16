@@ -12,12 +12,10 @@ impl M不変Data for 検査した件数 {}
 impl MValueObject for 検査した件数 {}
 
 impl 検査した件数 {
-    /// 件数を包む。
     pub fn from件数(件数: usize) -> Self {
         Self { 件数 }
     }
 
-    /// 件数の値。
     pub fn 値(&self) -> usize {
         self.件数
     }

@@ -8,7 +8,6 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub struct 公開パラメータの識別子(u32);
 impl 公開パラメータの識別子 {
-    /// 保存した番号を読む。
     pub const fn from番号(番号: u32) -> Self {
         Self(番号)
     }
@@ -21,16 +20,13 @@ impl 公開パラメータの識別子 {
 /// 公開する値を持つゲームオブジェクトと、その中で値を指す手がかり。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum 公開パラメータの対象 {
-    /// ゲームオブジェクト、コンポーネント、欄の組。
     ゲームのコンポーネントの欄(ゲームオブジェクトの識別子, ゲームのコンポーネントの不変の識別子, 欄の名前),
     /// 参照先を替えられるインスタンス。
     差し込み口(ゲームオブジェクトの識別子),
-    /// インスタンス、宣言元のプレハブ、その中の宣言の組。
     内側の公開パラメータ(ゲームオブジェクトの識別子, #[serde(with = "アセットの表記")] アセットの識別子, 公開パラメータの識別子),
 }
 
 impl 公開パラメータの対象 {
-    /// 値を当てる先のゲームオブジェクト。
     pub fn ゲームオブジェクト(&self) -> ゲームオブジェクトの識別子 {
         match self {
             Self::ゲームのコンポーネントの欄(物, ..) | Self::差し込み口(物) | Self::内側の公開パラメータ(物, ..) => *物,
@@ -86,7 +82,6 @@ impl 公開パラメータの対象 {
 /// インスタンスに明示的に置いた値。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum 公開パラメータの値 {
-    /// ゲームの欄の値。
     欄の値(コンポーネントの欄の値),
     /// 差し替えるプレハブ。
     プレハブの参照(#[serde(with = "アセットの表記")] アセットの識別子),

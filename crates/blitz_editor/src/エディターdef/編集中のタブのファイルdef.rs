@@ -29,12 +29,10 @@ impl M不変Data for 編集中のタブのファイル {}
 impl MValueObject for 編集中のタブのファイル {}
 
 impl 編集中のタブのファイル {
-    /// 開いているファイルの識別子から作る。
     pub(crate) fn from識別子(識別子: 開いている編集ファイルの識別子) -> Self {
         Self { 識別子 }
     }
 
-    /// 編集中のタブのファイルの識別子。
     pub(crate) fn 識別子(self) -> 開いている編集ファイルの識別子 {
         self.識別子
     }

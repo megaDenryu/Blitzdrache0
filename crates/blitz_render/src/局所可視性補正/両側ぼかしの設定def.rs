@@ -13,7 +13,6 @@ use super::同一面の許容倍率def::同一面の許容倍率;
 /// 誤った桁の設定を止めるための窓の広さの上限。
 const 画素半径の上限: u32 = 16;
 
-/// 両側ぼかしの設定。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 両側ぼかしの設定 {
     画素半径: u32,

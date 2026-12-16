@@ -8,7 +8,6 @@ use crate::コマンドの指定::出力の形;
 
 pub(super) const 出力の接頭辞: &str = "[ゲームの会話のコマンド]";
 
-/// この関数は、結果の JSON と人が読む行のListのうち、出力の形が選ぶほうを標準出力へ書く。
 pub(super) fn print結果(json: &Value, 行list: &[String], 形: 出力の形) {
     match 形 {
         出力の形::Json => println!("{json:#}"),

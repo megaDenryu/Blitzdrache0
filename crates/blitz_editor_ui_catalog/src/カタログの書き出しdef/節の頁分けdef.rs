@@ -28,12 +28,10 @@ impl 節の頁分け {
         }
     }
 
-    /// 節の見出し。
     pub(super) const fn 節の見出し(&self) -> &'static str {
         self.節.見出し()
     }
 
-    /// いま描いている頁の候補を、節から切り出した頁。
     pub(super) fn try_候補の頁(&self) -> Result<表の頁, 区画の切り出しError> {
         self.節.try_区画を切り出す(&self.候補)
     }

@@ -23,17 +23,14 @@ impl 答え待ちの問いの列 {
         }
     }
 
-    /// 列が空か。
     pub(crate) fn 空か(&self) -> bool {
         self.問いlist.is_empty()
     }
 
-    /// 先頭の問い。空なら無い。
     pub(crate) fn 先頭(&self) -> Option<&答え待ちの問い> {
         self.問いlist.first()
     }
 
-    /// 先頭の問いを列から外して渡す。空なら無い。
     pub(crate) fn take先頭(&mut self) -> Option<答え待ちの問い> {
         if self.問いlist.is_empty() { None } else { Some(self.問いlist.remove(0)) }
     }

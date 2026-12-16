@@ -12,7 +12,6 @@ use super::位置を戻す射影の量def::位置を戻す射影の量;
 use super::正規化装置座標の点def::正規化装置座標の点;
 use super::画像の寸法def::画像の寸法;
 
-/// 射影の量と、その射影で深度を書いた画像の寸法の組。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 画素へ写す射影<射: 位置を戻す射影の量> {
     射影: 射,

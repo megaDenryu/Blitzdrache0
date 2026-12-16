@@ -16,12 +16,10 @@ impl M不変Data for 角 {}
 impl MValueObject for 角 {}
 
 impl 角 {
-    /// ラジアンの数から角を作る。
     pub const fn fromラジアン(ラジアン: f64) -> Self {
         Self { ラジアン }
     }
 
-    /// ラジアンの数。
     pub const fn ラジアン(&self) -> f64 {
         self.ラジアン
     }
@@ -35,7 +33,6 @@ impl 角 {
 impl Add for 角 {
     type Output = 角;
 
-    /// 2つの角を足した角。
     fn add(self, 相手: 角) -> 角 {
         角::fromラジアン(self.ラジアン + 相手.ラジアン)
     }
@@ -44,7 +41,6 @@ impl Add for 角 {
 impl Sub for 角 {
     type Output = 角;
 
-    /// この角から相手の角を引いた角。
     fn sub(self, 相手: 角) -> 角 {
         角::fromラジアン(self.ラジアン - 相手.ラジアン)
     }
@@ -53,7 +49,6 @@ impl Sub for 角 {
 impl Neg for 角 {
     type Output = 角;
 
-    /// 向きを逆にした角。
     fn neg(self) -> 角 {
         角::fromラジアン(-self.ラジアン)
     }

@@ -17,7 +17,6 @@ use blitz_editor_view::図の欄の時間軸;
 use blitz_editor_view::論理画素の位置から図の点を作る;
 use blitz_editor_view::{calc再生位置の線, 目盛りList};
 
-/// トラックの描画情報とは、トラックの行の図を描くための、図の欄の時間軸(視点と図の幅)と目盛りと再生位置と選択対象と仮の位置の組のことである。
 pub(crate) struct トラックの描画情報 {
     欄: 図の欄の時間軸,
     デザイン: 画面のデザイン,

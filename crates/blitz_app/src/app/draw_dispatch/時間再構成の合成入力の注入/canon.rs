@@ -17,7 +17,6 @@ use blitz_render::局所可視性補正::画像の寸法;
 
 use super::synthesis::{区画の別, 合成入力の材料};
 
-/// 突き合わせの結果。
 pub(crate) struct 突き合わせの要約 {
     pub(crate) 全画素数: usize,
     pub(crate) 最大の絶対差: f32,            // 成分ごとの差の絶対値の最大

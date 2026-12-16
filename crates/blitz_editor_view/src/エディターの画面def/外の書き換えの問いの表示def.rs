@@ -5,7 +5,6 @@ use crate::画面の文;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::外の書き換えKind;
 
-/// 外の書き換えの問いの表示とは、断られた保存先の表記と、断った理由の種類と、ほかに答え待ちの問いが何件あるかの組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 外の書き換えの問いの表示 {
     保存先の表記: 画面の文,
@@ -24,12 +23,10 @@ impl 外の書き換えの問いの表示 {
         }
     }
 
-    /// 断られた保存先の表記。
     pub(super) fn 保存先の表記(&self) -> &画面の文 {
         &self.保存先の表記
     }
 
-    /// 断った理由の種類。
     pub(super) fn 起きたこと(&self) -> 外の書き換えKind {
         self.起きたこと
     }

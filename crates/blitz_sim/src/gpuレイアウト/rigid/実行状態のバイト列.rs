@@ -41,7 +41,6 @@ impl 運動種別の符号 {
     }
 }
 
-/// 読み手が復元した1件。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 剛体の実行状態の読み取り結果 {
     pub 運動種別: 運動種別の符号,

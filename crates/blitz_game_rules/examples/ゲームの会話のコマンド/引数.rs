@@ -13,7 +13,6 @@ fn 値を伴う引数名list() -> &'static [&'static str] {
     &["--asset-root", "--chapter", "--time"]
 }
 
-/// この関数は、引数の誤りのときに出す使い方の文を返す。
 pub(super) fn 使い方() -> String {
     "使い方: cargo xtask judge-scenes-in-game --asset-root <実行時アセットのフォルダー> --chapter <章の名前> --time <時間帯の名前> [--json]\n  実行時アセットのフォルダーは、bake-project の出力の下の「実行時アセット」である。相対パスは、コマンドを走らせた場所を基準にする。--json を付けると、標準出力へ JSON の値を1つだけ書く。\n  終了コード: 0 は出せた、1 はカタログか組を読めない・章か時間帯の名前が進行の定義に無い、2 は引数の誤り。".to_string()
 }

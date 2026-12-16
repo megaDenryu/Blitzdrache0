@@ -32,7 +32,6 @@ pub(super) struct シーンビューが映すモデル {
 }
 
 impl シーンビューが映すモデル {
-    /// 何も映していない値。
     pub(super) fn empty() -> Self {
         Self {
             表示: 映しているプレハブの形の表示::empty(),

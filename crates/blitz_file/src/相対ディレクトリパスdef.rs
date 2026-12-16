@@ -26,7 +26,6 @@ impl 相対ディレクトリパス {
         Self(Vec::new())
     }
 
-    /// 子のディレクトリを1つ足した相対ディレクトリパス。
     #[must_use]
     pub fn ディレクトリ(mut self, 名前: ディレクトリ名) -> Self {
         self.0.push(名前);

@@ -7,7 +7,6 @@ use ash::vk;
 use super::バッファ用途;
 use crate::vulkan::graph::バッファ状態::バッファ状態;
 
-/// バッファ用途から、その用途でバッファを使うときのVulkan同期状態を導く。
 pub(crate) fn 状態へ写像する(用途: バッファ用途) -> バッファ状態 {
     match 用途 {
         バッファ用途::頂点読み => バッファ状態::new(vk::PipelineStageFlags2::VERTEX_INPUT, vk::AccessFlags2::VERTEX_ATTRIBUTE_READ),

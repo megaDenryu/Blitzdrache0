@@ -21,19 +21,16 @@ impl 提示の寸法 {
         Self(vk::Extent2D { width: 1, height: 1 })
     }
 
-    /// 幅だけを置き換えた寸法。
     #[must_use]
     pub fn 幅を置き換える(self, 幅: u32) -> Self {
         Self(vk::Extent2D { width: 幅, ..self.0 })
     }
 
-    /// 高さだけを置き換えた寸法。
     #[must_use]
     pub fn 高さを置き換える(self, 高さ: u32) -> Self {
         Self(vk::Extent2D { height: 高さ, ..self.0 })
     }
 
-    /// スワップチェーンの生成が決めた寸法から作る。
     pub(crate) fn fromスワップチェーンが決めた範囲(範囲: vk::Extent2D) -> Self {
         Self(範囲)
     }

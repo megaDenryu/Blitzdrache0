@@ -51,13 +51,11 @@ impl 線の形 {
         Self { 太さ, ..*self }
     }
 
-    /// 端の形だけを替えた線の形。
     #[must_use]
     pub const fn with端(&self, 端: 線の端) -> Self {
         Self { 端, ..*self }
     }
 
-    /// 継ぎ目の形だけを替えた線の形。
     #[must_use]
     pub const fn with継ぎ目(&self, 継ぎ目: 線の継ぎ目) -> Self {
         Self { 継ぎ目, ..*self }

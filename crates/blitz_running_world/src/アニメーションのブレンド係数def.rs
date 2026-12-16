@@ -9,7 +9,6 @@ use std::ops::RangeInclusive;
 use blitz_engine::animation::姿勢のブレンド係数;
 use thiserror::Error;
 
-/// ブレンド係数が受け取れない値だったこと。
 #[derive(Debug, Error)]
 pub enum ブレンド係数の生成Error {
     #[error("0から1の範囲でない: {実測}")]

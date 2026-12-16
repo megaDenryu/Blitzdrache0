@@ -14,7 +14,6 @@ use blitz_design::{MValueObject, M不変Data};
 pub use 対象ファイルkind::対象ファイルKind;
 pub use 種類の名前の控えdef::{種類の名前の控え, 種類の名前の控えの生成Error};
 
-/// ファイルの操作とは、利用者が求めた、ファイルの種類を選んで新しく作る・ファイルを選んで開く・種類を決めて新しく作る・種類を決めて開く・保存する・名前を付けて保存する・閉じるのどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ファイルの操作 {
     /// Ctrl+N。作るファイルの種類を選ばせてから、その種類の新しいファイルを作る。

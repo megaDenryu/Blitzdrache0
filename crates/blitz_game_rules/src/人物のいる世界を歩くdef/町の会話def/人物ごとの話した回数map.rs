@@ -24,7 +24,6 @@ impl 人物ごとの話した回数Map {
         self.次に話す回数map.get(人物).copied().unwrap_or_default()
     }
 
-    /// 人物に話しかけたので、次に話しかけたときの話した回数を1つ進めた Map。
     #[must_use]
     pub(super) fn with話した回数を進めた(self, 人物: &人物の識別子) -> Self {
         let 次の回数 = self.次に話すときの回数(人物).次の回数();
@@ -33,7 +32,6 @@ impl 人物ごとの話した回数Map {
         Self { 次に話す回数map }
     }
 
-    /// 渡した人物たちの話した回数を1回目へ戻した Map。渡さなかった人物の回数は保つ。
     #[must_use]
     pub(super) fn with1回目へ戻した<'人物>(self, 人物list: impl IntoIterator<Item = &'人物 人物の識別子>) -> Self {
         let mut 次に話す回数map = self.次に話す回数map;

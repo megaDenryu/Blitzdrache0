@@ -16,7 +16,6 @@ impl ノード列のバイト列 {
         Self(バイト列.to_vec())
     }
 
-    /// 書き込むバイト列。
     pub fn asバイト列(&self) -> &[u8] {
         &self.0
     }

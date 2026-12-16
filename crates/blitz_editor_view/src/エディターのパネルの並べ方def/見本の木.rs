@@ -30,7 +30,6 @@ impl M不変Data for 見本が置いたシーンビュー {}
 impl MValueObject for 見本が置いたシーンビュー {}
 
 impl 見本が置いたシーンビュー {
-    /// 見本が置いたシーンビューの番号。
     pub fn 番号(&self) -> シーンビューの番号 {
         self.番号
     }
@@ -62,17 +61,14 @@ impl 見本が決めた見え方 {
         }
     }
 
-    /// 当てる映し方。
     pub fn 映し方(&self) -> シーンビューの映し方Kind {
         self.映し方
     }
 
-    /// 当てる描き方。
     pub fn 描き方(&self) -> シーンビューの描き方Kind {
         self.描き方
     }
 
-    /// カメラを向ける向き。
     pub fn 向き(&self) -> 視点の向き {
         self.向き
     }

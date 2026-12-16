@@ -12,7 +12,6 @@ impl M不変Data for モデルの仮の形の世代番号 {}
 impl MValueObject for モデルの仮の形の世代番号 {}
 
 impl モデルの仮の形の世代番号 {
-    /// ドラッグを始めて、最初に仮の形を作るときの世代番号。
     pub fn 最初() -> Self {
         Self(0)
     }

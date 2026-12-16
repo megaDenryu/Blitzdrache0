@@ -17,7 +17,6 @@ impl UVの選び方 {
     /// 全部の選び方。上部ツールバーに選択ボタンを並べる順である。
     pub(crate) const 全部: [Self; 2] = [Self::島, Self::面の角];
 
-    /// 選択ボタンに出す文字。
     pub(crate) fn ボタンの文字(self) -> &'static str {
         match self {
             Self::島 => "島で選ぶ",

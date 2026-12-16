@@ -6,7 +6,6 @@ mod usage;
 
 pub use usage::GPUメモリ用途;
 
-/// 1用途の現在確保量。
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct GPUメモリ用途別確保量 {
     用途: GPUメモリ用途,

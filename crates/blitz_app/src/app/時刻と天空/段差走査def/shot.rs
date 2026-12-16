@@ -10,7 +10,6 @@ use blitz_appearance::太陽天頂区間の上書き;
 use blitz_engine::sky::{太陽が境目を通過する向き, 太陽天頂区間};
 use blitz_running_world::撮影の条件;
 
-/// 境界のどちら側の区間で焼いた撮影か。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 撮影の側 {
     下側の区間,

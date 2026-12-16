@@ -11,12 +11,10 @@ impl M不変Data for 辺の番号 {}
 impl MValueObject for 辺の番号 {}
 
 impl 辺の番号 {
-    /// 列の中の添字から辺の番号を作る。クレート内部だけが使う。
     pub(crate) const fn from添字(添字: usize) -> Self {
         Self(添字)
     }
 
-    /// 辺の番号を、列の中の添字で読む。
     pub const fn 添字(&self) -> usize {
         self.0
     }

@@ -40,7 +40,6 @@ impl 足す骨 {
         self.識別子
     }
 
-    /// 骨格のファイルの、骨を足すコマンドにする。
     pub(crate) fn intoコマンド(self) -> 骨格のファイルCommand {
         骨格のファイルCommand::骨を足す {
             骨: self.識別子, 親: self.親, 配置: self.配置

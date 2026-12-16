@@ -3,11 +3,8 @@
 
 use winit::keyboard::KeyCode;
 
-/// キーの操作とは、キーを1つ押す、または離す1回分の操作のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum キーの操作 {
-    /// キーを押す。
     押す(KeyCode),
-    /// キーを離す。
     離す(KeyCode),
 }

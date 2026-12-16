@@ -15,17 +15,14 @@ impl DLLの名前 {
         if 名前.is_ascii() { Ok(Self(名前)) } else { Err(DLLの名前の生成Error::ASCIIでない { 文字列: 名前 }) }
     }
 
-    /// 大文字と小文字を区別せず、名前が全体で等しいか。
     pub fn 大文字と小文字を区別せず等しいか(&self, 他の名前: &str) -> bool {
         self.0.eq_ignore_ascii_case(他の名前)
     }
 
-    /// 大文字と小文字を区別せず、他のDLLの名前と全体で等しいか。
     pub fn 大文字と小文字を区別せず同じ名前か(&self, 他の名前: &Self) -> bool {
         self.0.eq_ignore_ascii_case(&他の名前.0)
     }
 
-    /// 大文字と小文字を区別せず、名前が前置きで始まるか。
     pub fn 大文字と小文字を区別せず前置きで始まるか(&self, 前置き: &str) -> bool {
         self.0.get(..前置き.len()).is_some_and(|先頭| 先頭.eq_ignore_ascii_case(前置き))
     }

@@ -44,7 +44,6 @@ impl 世界の時刻 {
     }
 }
 
-/// 世界の時刻の値が不変条件を満たさなかった理由。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 世界の時刻の生成Error {
     #[error("世界の時刻{値:?}が有限な0以上の数値でない(世界の時刻は有限かつ0以上でなければならない)")]

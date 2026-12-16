@@ -25,7 +25,6 @@ impl 動機 {
         Ok(Self { 核, 変える手list })
     }
 
-    /// 動機の核。
     pub fn 核(&self) -> &空でない文字列 {
         &self.核
     }

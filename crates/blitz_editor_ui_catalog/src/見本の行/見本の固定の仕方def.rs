@@ -4,12 +4,10 @@
 use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::部品の見た目の状態Kind;
 
-/// 見本の固定の仕方とは、見本の状態ごとに、見本の部品をどのように置くか、または見た目をどう固定して見せるかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 見本の固定の仕方 {
     /// 部品をそのまま置く。
     ふだん,
-    /// 選ばれている状態を指定した部品を置く。
     選ばれている,
     /// 使えない範囲の中へ置く。
     使えない,

@@ -6,7 +6,6 @@ use blitz_design::M不変Data;
 
 use super::{メッシュの頂点, 頂点の番号};
 
-/// メッシュの頂点Listとは、1つのメッシュの頂点を、メッシュの中の頂点の番号の順に並べた列のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct メッシュの頂点List(Vec<メッシュの頂点>);
 
@@ -23,22 +22,18 @@ impl メッシュの頂点List {
         &self.0[番号.添字()]
     }
 
-    /// 頂点を、番号とともに並び順に取り出す。
     pub fn iter頂点の番号と頂点(&self) -> impl Iterator<Item = (頂点の番号, &メッシュの頂点)> {
         self.0.iter().enumerate().map(|(添字, 頂点)| (頂点の番号::from添字(添字), 頂点))
     }
 
-    /// 頂点を並び順に取り出す。
     pub fn iter(&self) -> std::slice::Iter<'_, メッシュの頂点> {
         self.0.iter()
     }
 
-    /// 頂点の数。
     pub fn len(&self) -> usize {
         self.0.len()
     }
 
-    /// 頂点が1つも無いか。
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }

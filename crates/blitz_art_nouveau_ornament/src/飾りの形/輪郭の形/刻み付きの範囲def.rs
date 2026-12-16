@@ -20,17 +20,14 @@ impl 刻み付きの範囲 {
         Self { 下端, 上端, 刻み }
     }
 
-    /// 選べる値の下端。
     pub const fn 下端(&self) -> f64 {
         self.下端
     }
 
-    /// 選べる値の上端。
     pub const fn 上端(&self) -> f64 {
         self.上端
     }
 
-    /// 選べる値の間隔。
     pub const fn 刻み(&self) -> f64 {
         self.刻み
     }

@@ -5,7 +5,6 @@ use crate::ログの起動Kind;
 // 利用を終えた先頭だけを登録する。登録した先頭のログは、次にログを作れた起動で消す。
 pub(crate) const 廃止した開発用のログ名の先頭LIST: &[&str] = &[];
 
-/// 開発用の起動がログのファイル名の先頭に使う文字列。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 開発用の起動のログ名の先頭(&'static str);
 

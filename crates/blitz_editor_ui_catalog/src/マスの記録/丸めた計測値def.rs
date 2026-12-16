@@ -7,7 +7,6 @@ use blitz_design::{MValueObject, M不変Data};
 /// 注記に出す小数点以下の桁数。丸めに掛ける倍率と、注記の書式の精度の両方を、この1つから導く。
 const 注記の小数の桁数: u8 = 2;
 
-/// 丸めた計測値とは、何を測ったかの種類と、注記に出す桁へ丸めた計測値と下限と、丸める前の値で下限を割っていたかの組のことである。
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct 丸めた計測値 {
     種類: 測りKind,

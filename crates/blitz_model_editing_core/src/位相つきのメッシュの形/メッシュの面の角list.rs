@@ -25,12 +25,10 @@ impl<'メッシュ> メッシュの面の角List<'メッシュ> {
         Self { 面list, 頂点list }
     }
 
-    /// 面の角の数。全部の面の角の数の和である。
     pub fn calc面の角の数(self) -> usize {
         self.面list.iter().map(|面| 面.角list().len()).sum()
     }
 
-    /// 面の角を、面の角の番号・面の番号・角の頂点の番号とともに、面の角の並び順に取り出す。
     pub fn iter面の角(self) -> impl Iterator<Item = (面の角の番号, 面の番号, 頂点の番号)> + 'メッシュ {
         self.面list
             .iter()
@@ -58,7 +56,6 @@ impl<'メッシュ> メッシュの面の角List<'メッシュ> {
             .collect()
     }
 
-    /// 面の角の番号の集合を、面の角の識別子の集合へ変換する。番号が指す面の角だけ識別子を作る。
     pub fn to面の角の識別子set(self, 番号set: &BTreeSet<面の角の番号>) -> BTreeSet<面の角の識別子> {
         self.iter面の角().filter(|(面の角, _, _)| 番号set.contains(面の角)).map(|(_, 面, 頂点)| self.calc面の角の識別子(面, 頂点)).collect()
     }

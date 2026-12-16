@@ -10,10 +10,8 @@ use std::ops::{Add, AddAssign};
 pub struct ファイル上の位置(u64);
 
 impl ファイル上の位置 {
-    /// ファイルの先頭。
     pub(super) const 先頭: Self = Self(0);
 
-    /// ファイルの先頭から数えた距離(バイト)で表した位置。
     pub(super) const fn from先頭からの距離(距離: u64) -> Self {
         Self(距離)
     }

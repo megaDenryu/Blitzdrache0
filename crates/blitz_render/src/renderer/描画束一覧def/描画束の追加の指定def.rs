@@ -4,7 +4,6 @@
 use crate::描画束id::{描画束ID, 描画束の出どころID};
 use crate::描画束の影の出し方;
 
-/// どの出どころへ、どのIDの束を、どの影の出し方で足すかの指定。
 #[derive(Clone, Copy)]
 pub(in crate::renderer) struct 描画束の追加の指定 {
     出どころ: 描画束の出どころID,

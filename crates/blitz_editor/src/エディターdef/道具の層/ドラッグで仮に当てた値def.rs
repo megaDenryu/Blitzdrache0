@@ -22,17 +22,14 @@ pub(in super::super) struct ドラッグで仮に当てた値<'借用> {
 }
 
 impl<'借用> ドラッグで仮に当てた値<'借用> {
-    /// 仮の形を表示に反映する値を作る。
     pub(super) fn from仮の形(仮の形: Option<&'借用 モデルの仮の形>) -> Self {
         Self { 仮の形, ..Self::default() }
     }
 
-    /// 仮のモデルの骨格を表示に反映する値を作る。
     pub(super) fn from仮のモデルの骨格(仮のモデルの骨格: Option<&'借用 仮のモデルの骨格>) -> Self {
         Self { 仮のモデルの骨格, ..Self::default() }
     }
 
-    /// 仮の試しの姿勢を表示に反映する値を作る。
     pub(super) fn from仮の試しの姿勢(仮の試しの姿勢: Option<&'借用 仮の試しの姿勢>) -> Self {
         Self { 仮の試しの姿勢, ..Self::default() }
     }

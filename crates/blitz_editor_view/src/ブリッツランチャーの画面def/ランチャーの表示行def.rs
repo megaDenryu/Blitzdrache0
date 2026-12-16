@@ -9,7 +9,6 @@ pub struct ランチャーの行の番号(usize);
 impl M不変Data for ランチャーの行の番号 {}
 impl MValueObject for ランチャーの行の番号 {}
 impl ランチャーの行の番号 {
-    /// 表示する順番から作る。
     pub fn from表示順(番号: usize) -> Self {
         Self(番号)
     }
@@ -29,7 +28,6 @@ impl ランチャーの表示文 {
     pub fn from文字列(文: String) -> Self {
         Self(文.replace(['\r', '\n'], " "))
     }
-    /// 表示する文字列。
     pub fn 文字列(&self) -> &str {
         &self.0
     }
@@ -56,7 +54,6 @@ impl ランチャーの行の状態 {
     }
 }
 
-/// 行番号と、行の名前と、フォルダーの表記と、最後に開いた時刻の表記と、開けるかの区別(開けない理由を含む)の組。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ランチャーの表示行 {
     番号: ランチャーの行の番号,
@@ -82,11 +79,9 @@ impl ランチャーの表示行 {
             状態,
         }
     }
-    /// この表示の中での行番号。
     pub fn 番号(&self) -> ランチャーの行の番号 {
         self.番号
     }
-    /// 1行目に出す名前。
     pub fn 名前(&self) -> &ランチャーの行の名前 {
         &self.名前
     }
@@ -98,11 +93,9 @@ impl ランチャーの表示行 {
     pub fn フォルダーの表記(&self) -> &画面の文 {
         &self.フォルダーの表記
     }
-    /// 最後に開いた時刻の表記。
     pub fn 最後に開いた時刻の表記(&self) -> &ランチャーの表示文 {
         &self.最後に開いた時刻の表記
     }
-    /// 開けるかの区別。
     pub fn 状態(&self) -> &ランチャーの行の状態 {
         &self.状態
     }

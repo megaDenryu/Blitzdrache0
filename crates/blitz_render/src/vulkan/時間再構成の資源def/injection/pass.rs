@@ -8,7 +8,6 @@ use ash::vk;
 
 use crate::vulkan::graph::{GPU命令の積み先と宣言済み資源の取り出し口, パス宣言, パス種別, 画像ハンドル, 画像用途};
 
-/// 転送パスが要る4本のハンドルと寸法。
 #[derive(Clone, Copy)]
 pub(crate) struct 合成入力の注入入力 {
     pub(crate) 今のフレームの色: vk::Buffer,

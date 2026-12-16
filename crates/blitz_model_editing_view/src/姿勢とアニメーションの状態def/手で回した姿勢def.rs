@@ -28,7 +28,6 @@ impl M不変Data for 手で回した姿勢 {}
 impl MValueObject for 手で回した姿勢 {}
 
 impl 手で回した姿勢 {
-    /// どの骨も手で回していないか。
     pub fn 空か(&self) -> bool {
         self.骨ごとの手の回転map.is_empty()
     }

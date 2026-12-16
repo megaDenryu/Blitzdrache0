@@ -5,7 +5,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use sengen_egui::部品の種類;
 
-/// 記録した部品の種類とは、描き手が呼ばれた部品の種類の区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum 記録した部品の種類 {
     ボタン,
@@ -25,7 +24,6 @@ impl M不変Data for 記録した部品の種類 {}
 impl MValueObject for 記録した部品の種類 {}
 
 impl 記録した部品の種類 {
-    /// 描き手へ渡された部品の種類の区別を写す。
     pub(crate) fn from部品の種類(種類: 部品の種類<'_>) -> Self {
         match 種類 {
             部品の種類::ボタン => Self::ボタン,

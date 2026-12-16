@@ -18,7 +18,6 @@ impl<欄の識別子: M不変Data> M不変Data for 欄の操作<欄の識別子>
 impl<欄の識別子: MValueObject> MValueObject for 欄の操作<欄の識別子> {}
 
 impl<欄の識別子> 欄の操作<欄の識別子> {
-    /// 確定した変更。動かした途中の変更なら無い。
     pub fn into確定した変更(self) -> Option<欄の変更<欄の識別子>> {
         match self {
             Self::動かした(_) => None,

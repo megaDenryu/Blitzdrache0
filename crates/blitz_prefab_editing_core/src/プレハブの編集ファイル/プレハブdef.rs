@@ -89,7 +89,6 @@ impl プレハブ {
         self.宣言.次の識別子()
     }
 
-    /// アセットの識別子。
     pub fn アセットの識別子(&self) -> アセットの識別子 {
         self.アセットの識別子
     }
@@ -99,7 +98,6 @@ impl プレハブ {
         &self.木
     }
 
-    /// 形Map。
     pub fn 形map(&self) -> &形Map {
         &self.形map
     }

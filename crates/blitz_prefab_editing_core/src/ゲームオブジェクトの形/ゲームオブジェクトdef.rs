@@ -13,9 +13,7 @@ use crate::{アセットの識別子, ゲームオブジェクトの名前, ロ�
 pub enum ゲームオブジェクト {
     /// 別のプレハブを配置する木の葉。
     プレハブのインスタンス(super::プレハブのインスタンス),
-    /// 整理用ゲームオブジェクト。
     整理用(整理用ゲームオブジェクト),
-    /// Transform付きゲームオブジェクト。
     Transform付き(Transform付きゲームオブジェクト),
 }
 
@@ -23,7 +21,6 @@ impl M不変Data for ゲームオブジェクト {}
 impl MValueObject for ゲームオブジェクト {}
 
 impl ゲームオブジェクト {
-    /// 名前。
     pub fn 名前(&self) -> &ゲームオブジェクトの名前 {
         match self {
             Self::プレハブのインスタンス(物) => 物.名前(),
@@ -49,7 +46,6 @@ impl ゲームオブジェクト {
         }
     }
 
-    /// 子を木に配置できるか。
     pub fn 子を持てるか(&self) -> bool {
         match self {
             Self::整理用(_) | Self::Transform付き(_) => true,
@@ -57,7 +53,6 @@ impl ゲームオブジェクト {
         }
     }
 
-    /// 配置したインスタンスの中身。
     pub fn findインスタンス(&self) -> Option<&super::プレハブのインスタンス> {
         match self {
             Self::プレハブのインスタンス(物) => Some(物),
@@ -65,7 +60,6 @@ impl ゲームオブジェクト {
         }
     }
 
-    /// 配置したプレハブの参照先。
     pub fn インスタンスの参照先(&self) -> Option<アセットの識別子> {
         match self {
             Self::整理用(_) | Self::Transform付き(_) => None,
@@ -91,7 +85,6 @@ impl ゲームオブジェクト {
         self.find_transform付き()?.コンポーネントlist().find形のコンポーネント().map(|形のコンポーネント| 形のコンポーネント.形())
     }
 
-    /// 名前を置き換えた値。
     #[must_use]
     pub fn with名前(&self, 名前: ゲームオブジェクトの名前) -> Self {
         match self {

@@ -30,7 +30,6 @@ pub(crate) use 結ぶ現物def::結ぶ現物;
 
 use crate::error::レンダラーError;
 
-/// 束縛1本の宣言。番号・記述子の種別・その束縛を読むシェーダーの段の3つで1つの契約になる。
 pub(crate) type 束縛1本の宣言 = (束縛番号, vk::DescriptorType, vk::ShaderStageFlags);
 
 #[derive(Clone, Copy)]
@@ -54,7 +53,6 @@ impl<const 本数: usize> 宣言した束縛List<本数> {
             .map(|(番号, 種別, 段)| vk::DescriptorSetLayoutBinding::default().binding(番号.gpu境界値()).descriptor_type(種別).descriptor_count(1).stage_flags(段))
     }
 
-    /// プールの生成へ渡す内訳。同じ宣言のセットを`セット数`枚配れるだけの数を種別ごとに数える。
     pub(crate) fn プールの内訳(&self, セット数: u32) -> [vk::DescriptorPoolSize; 本数] {
         self.並び.map(|(_, 種別, _)| vk::DescriptorPoolSize::default().ty(種別).descriptor_count(セット数))
     }

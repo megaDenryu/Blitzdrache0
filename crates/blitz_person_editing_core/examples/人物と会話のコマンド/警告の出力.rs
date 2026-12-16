@@ -37,7 +37,6 @@ pub(super) fn 警告をjsonにする(警告: &場面の警告<'_>) -> Value {
     Value::Object(欄map)
 }
 
-/// この関数は、警告のListを JSON の配列にする。
 pub(super) fn 警告listをjsonにする(警告list: &[場面の警告<'_>]) -> Value {
     Value::from(警告list.iter().map(警告をjsonにする).collect::<Vec<_>>())
 }

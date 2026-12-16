@@ -6,7 +6,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::視点の操作;
 
-/// 世界のファイルの編集が受ける操作とは、視点の操作・選んでいるものを複製する・選んでいるものを削除するのどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super) enum 世界のファイルの編集が受ける操作 {
     視点(視点の操作),

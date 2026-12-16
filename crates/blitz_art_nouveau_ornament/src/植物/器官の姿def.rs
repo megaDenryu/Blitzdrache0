@@ -26,7 +26,6 @@ impl<'a> 器官の姿<'a> {
         }
     }
 
-    /// 配置した場面の中で器官を見分ける番号。
     pub const fn 番号(&self) -> 器官の番号 {
         self.番号
     }
@@ -51,7 +50,6 @@ impl<'a> 器官の姿<'a> {
         self.向き
     }
 
-    /// 開き。
     pub const fn 開き(&self) -> 開き {
         self.開き
     }

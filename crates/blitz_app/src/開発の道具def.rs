@@ -20,13 +20,11 @@ impl Default for 開発の道具 {
 }
 
 impl 開発の道具 {
-    /// 開発用の画面を差し込んだ開発の道具を返す。
     #[must_use]
     pub fn with開発用の画面(self, 開発用の画面: Box<dyn 開発用の画面>) -> Self {
         Self { 開発用の画面, ..self }
     }
 
-    /// 開発用の入力の台本を差し込んだ開発の道具を返す。
     #[must_use]
     pub fn with入力の台本(self, 入力の台本: Box<dyn 開発用の入力の台本>) -> Self {
         Self { 入力の台本, ..self }

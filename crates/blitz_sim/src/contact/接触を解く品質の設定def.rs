@@ -6,7 +6,6 @@
 
 use super::接触を解く品質の生成error::接触を解く品質の生成Error;
 
-/// 細分1本の中で接触を解く回数の設定。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 接触を解く品質の設定 {
     位置の反復回数: u32,

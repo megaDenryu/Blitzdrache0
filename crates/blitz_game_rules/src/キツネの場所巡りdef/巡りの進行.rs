@@ -25,7 +25,6 @@ impl M不変Data for 場所巡りの進行 {}
 impl MModelState for 場所巡りの進行 {}
 
 impl Default for 場所巡りの進行 {
-    /// まだ1つも巡っていない進行。
     fn default() -> Self {
         Self {
             次に向かう目的地の番号: 目的地番号::最初()

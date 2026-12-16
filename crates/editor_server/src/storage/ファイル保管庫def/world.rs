@@ -7,7 +7,6 @@ use super::編集データディレクトリdef::編集データディレクト�
 use crate::resource::{マザーハイトマップ, 大域世界構造, 読み込んだ大域世界構造の版};
 use crate::storage::{保存要求Error, 正本ファイルのreadError};
 
-/// 大域世界の保管係とは、大域世界の構造と高さ格子の2つの正本のファイルを読み書きする係のことである。
 #[derive(Clone)]
 pub(super) struct 大域世界の保管係 {
     構造のファイル: 絶対ファイルパス,

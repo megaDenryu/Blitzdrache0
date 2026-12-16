@@ -9,7 +9,6 @@ use ts_rs::TS;
 
 use super::super::建物定義の識別子::建物定義ID;
 
-/// 建物の格子の一覧項目とは、保存済みの建物1件を一覧に並べるための名乗りのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(TS))]
 pub struct 建物の格子の一覧項目 {

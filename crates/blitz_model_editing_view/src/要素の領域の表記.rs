@@ -2,7 +2,6 @@
 
 use blitz_model_editing_core::要素の領域;
 
-/// 領域を、ボタンと文に出す文字にする。
 pub(crate) fn 領域の表記(領域: 要素の領域) -> &'static str {
     match 領域 {
         要素の領域::頂点 => "頂点",

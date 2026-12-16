@@ -12,7 +12,6 @@ impl M不変Data for 骨格のファイルの更新番号 {}
 impl MValueObject for 骨格のファイルの更新番号 {}
 
 impl 骨格のファイルの更新番号 {
-    /// 番号。
     pub const fn 番号(&self) -> u64 {
         self.0
     }

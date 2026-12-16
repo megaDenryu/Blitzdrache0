@@ -30,18 +30,15 @@ impl 材質の材料 {
         }
     }
 
-    /// 基本色の画像を置き換えた材質の材料。
     #[must_use]
     pub(crate) fn with基本色の画像(self, 基本色の画像: Option<画像の材料の番号>) -> Self {
         Self { 基本色の画像, ..self }
     }
 
-    /// 材質の名前。
     pub(crate) fn 名前(&self) -> &材質の名前 {
         &self.名前
     }
 
-    /// 線形の基本色。
     pub(crate) fn 基本色(&self) -> 線形の色 {
         self.基本色
     }
@@ -51,12 +48,10 @@ impl 材質の材料 {
         self.基本色の画像
     }
 
-    /// 粗さ。
     pub(crate) fn 粗さ(&self) -> 材質の係数 {
         self.粗さ
     }
 
-    /// 金属度。
     pub(crate) fn 金属度(&self) -> 材質の係数 {
         self.金属度
     }

@@ -19,12 +19,10 @@ pub(crate) fn クリップの塗りの色(仮か: bool) -> 色 {
     色::from_rgba_unmultiplied(64, 110, 180, if 仮か { 110 } else { 235 })
 }
 
-/// クリップの枠の色。
 pub(crate) fn クリップの枠の色() -> 色 {
     色::from_rgb(150, 190, 240)
 }
 
-/// 選んでいるクリップとシグナルの枠の色。
 pub(crate) fn 選んでいるものの色() -> 色 {
     色::from_rgb(0xf5, 0x9e, 0x0b)
 }

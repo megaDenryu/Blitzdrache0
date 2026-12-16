@@ -5,7 +5,6 @@ use blitz_game_derive::ゲームのコンポーネント;
 
 use super::{扉の開く幅, 扉の開く角度};
 
-/// 扉の動きとは、見本の扉が開くときに回る角度と横へ動く幅の組のことである。
 #[derive(Debug, Clone, PartialEq, Default, ゲームのコンポーネント)]
 #[不変の識別子("見本/扉の動き")]
 pub struct 扉の動き {
@@ -20,12 +19,10 @@ impl M不変Data for 扉の動き {}
 impl MValueObject for 扉の動き {}
 
 impl 扉の動き {
-    /// 扉が開くときに回る角度。
     pub fn 開く角度(&self) -> 扉の開く角度 {
         self.開く角度
     }
 
-    /// 扉が開くときに横へ動く幅。
     pub fn 開く幅(&self) -> 扉の開く幅 {
         self.開く幅
     }

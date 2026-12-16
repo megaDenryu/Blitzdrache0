@@ -5,20 +5,15 @@
 use blitz_spec_editing_core::値オブジェクトの基底型Kind;
 use serde::{Deserialize, Serialize};
 
-/// 値オブジェクト基底型とは、値オブジェクト素データが土台に取る組み込みの型を、文字列・数値・真偽値・列挙の4つで表した通信の形のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 値オブジェクト基底型 {
-    /// 文字列。
     #[serde(rename = "string")]
     文字列,
-    /// 数値。
     #[serde(rename = "number")]
     数値,
-    /// 真偽値。
     #[serde(rename = "boolean")]
     真偽値,
-    /// 選択肢のうちの1つ。
     #[serde(rename = "enum")]
     列挙,
 }

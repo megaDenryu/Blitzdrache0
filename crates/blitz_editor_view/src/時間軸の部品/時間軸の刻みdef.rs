@@ -28,12 +28,10 @@ impl 時間軸の刻み {
     /// 1秒を60の刻みに分けた格子。タイムラインのパネルが使う。
     pub const 毎秒60刻み: Self = Self { 毎秒の刻み数: 毎秒60刻みの数 };
 
-    /// 1秒あたりの刻みの数から作る。
     pub const fn from毎秒の刻み数(毎秒の刻み数: NonZeroU32) -> Self {
         Self { 毎秒の刻み数 }
     }
 
-    /// 1秒あたりの刻みの数。
     pub const fn 毎秒の刻み数(self) -> NonZeroU32 {
         self.毎秒の刻み数
     }

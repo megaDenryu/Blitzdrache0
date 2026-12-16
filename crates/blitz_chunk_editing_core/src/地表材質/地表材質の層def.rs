@@ -20,7 +20,6 @@ impl M不変Data for 地表材質の層 {}
 impl MValueObject for 地表材質の層 {}
 
 impl 地表材質の層 {
-    /// 4つの層を層の番号の順に並べたもの。
     pub const 層の番号の順: [Self; 4] = [Self::草, Self::泥, Self::岩, Self::砂];
 
     /// 再生への書き出しで、この層に割り当てるエンジン材質名。材料のソースの `surface_layer_textures` の名前と対応する。

@@ -82,7 +82,6 @@ pub use 動物の区画のread_error::動物の区画のreadError;
 pub use 建物の区画のread_error::建物の区画のreadError;
 pub use 見下ろし図の下書きの区画のread_error::見下ろし図の下書きの区画のreadError;
 
-/// 世界のファイルの、点を除いた拡張子。
 pub(crate) const 世界のファイルの点を除いた拡張子: &str = "blitzchunk";
 /// ファイルの先頭に置く固定識別値。アセットの実行時形式の `BLITZAST`、高さ格子の `BLITZHGT` と同じ作りである。
 const 固定識別値: [u8; 8] = *b"BLITZCHK";

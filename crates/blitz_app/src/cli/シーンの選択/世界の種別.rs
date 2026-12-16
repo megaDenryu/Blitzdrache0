@@ -10,7 +10,6 @@ mod family;
 
 pub(crate) use family::{地形世界Kind, 小物世界Kind, 植生の検収世界Kind};
 
-/// 起動時に読むシーンがどの世界か。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 世界Kind {
     平面板,                             // 既定の検収世界。板を1枚だけ置き、ホットリロードの往復をこの世界で検収する

@@ -24,7 +24,6 @@ struct 番号で指す位置<資源> {
     資源: Option<資源>,
 }
 
-/// 番号の位置に並べた資源。
 pub(in crate::renderer) struct 番号で指す位置List<資源> {
     位置一覧: Vec<番号で指す位置<資源>>,
 }

@@ -57,7 +57,6 @@ impl 倍精度の抜き出した行の持ち主 {
     }
 }
 
-/// 有効集合に絞った行の並び。
 pub(in crate::contact) struct 倍精度の抜き出した行List {
     法線の行のもとの点の番号: [usize; 接触点の上限],
     法線の行の数: usize,

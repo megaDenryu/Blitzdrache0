@@ -2,13 +2,11 @@
 
 use blitz_editor_view::{ファイルを映すパネルの識別子, 画面に出す理由, 画面の案内};
 
-/// パネルの登録漏れErrorとは、ファイルを映すよう求められたパネルが登録に無い誤りのことである。
 #[derive(Debug, thiserror::Error)]
 #[error("ファイルを映すパネル「{0}」を登録していない")]
 pub(super) struct パネルの登録漏れError(ファイルを映すパネルの識別子);
 
 impl パネルの登録漏れError {
-    /// 登録に無かったパネルの識別子から作る。
     pub(super) fn from識別子(識別子: ファイルを映すパネルの識別子) -> Self {
         Self(識別子)
     }

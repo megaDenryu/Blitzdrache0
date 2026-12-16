@@ -9,7 +9,6 @@ impl blitz_design::M不変Data for ゲーム画面の板の名前 {}
 impl blitz_design::MValueObject for ゲーム画面の板の名前 {}
 
 impl ゲーム画面の板の名前 {
-    /// 所有する文字列を板の名前にする。
     pub fn from文字列(名前: String) -> Self {
         Self(名前)
     }

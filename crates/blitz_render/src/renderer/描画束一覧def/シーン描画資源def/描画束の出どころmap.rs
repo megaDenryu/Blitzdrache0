@@ -14,7 +14,6 @@ pub(in crate::renderer) struct 描画束の出どころMap {
 }
 
 impl 描画束の出どころMap {
-    /// 出どころを1つも開いていない値を作る。
     pub(in crate::renderer) fn new() -> Self {
         Self {
             次に開く出どころ: 描画束の出どころID::new(0),
@@ -22,7 +21,6 @@ impl 描画束の出どころMap {
         }
     }
 
-    /// 新しい出どころを開き、そのIDを返す。
     pub(in crate::renderer) fn 出どころを開く(&mut self) -> 描画束の出どころID {
         let 出どころ = self.次に開く出どころ;
         self.次に開く出どころ = 出どころ.次の出どころ();

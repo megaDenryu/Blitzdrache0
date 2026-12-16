@@ -10,7 +10,6 @@ use crate::描画対象素材def::描画対象素材;
 use crate::描画束id::描画対象の添字;
 use crate::編集する画像def::編集する画像の識別子;
 
-/// 束の中の1つの描画対象の1つの材質スロットの基本色を、編集する画像で読むという宣言。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 基本色を編集する画像にする宣言 {
     描画対象の添字: 描画対象の添字,
@@ -32,7 +31,6 @@ impl 基本色を編集する画像にする宣言 {
     }
 }
 
-/// 描画シーン素材の中で基本色を編集する画像にすると宣言した材質スロットのlist。
 #[derive(Default)]
 pub(super) struct 基本色を編集する画像にする宣言List {
     宣言list: Vec<基本色を編集する画像にする宣言>,

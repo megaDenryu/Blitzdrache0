@@ -23,7 +23,6 @@ impl コンプライアンス {
         Ok(Self(値))
     }
 
-    /// 硬い拘束。
     pub fn 硬い() -> Self {
         Self(0.0)
     }
@@ -42,7 +41,6 @@ impl コンプライアンス {
     }
 }
 
-/// コンプライアンスの生成が拒んだ入力。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum コンプライアンスの生成Error {
     #[error("コンプライアンスは有限値でなければならない(指定値: {値})")]

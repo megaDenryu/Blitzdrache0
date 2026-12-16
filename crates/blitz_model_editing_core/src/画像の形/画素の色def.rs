@@ -29,25 +29,21 @@ impl 画素の色 {
         Self { 赤, 緑, 青, 不透明度 }
     }
 
-    /// 赤の成分を置き換えた色。
     #[must_use]
     pub fn with赤(self, 赤: u8) -> Self {
         Self { 赤, ..self }
     }
 
-    /// 緑の成分を置き換えた色。
     #[must_use]
     pub fn with緑(self, 緑: u8) -> Self {
         Self { 緑, ..self }
     }
 
-    /// 青の成分を置き換えた色。
     #[must_use]
     pub fn with青(self, 青: u8) -> Self {
         Self { 青, ..self }
     }
 
-    /// 不透明度を置き換えた色。
     #[must_use]
     pub fn with不透明度(self, 不透明度: u8) -> Self {
         Self { 不透明度, ..self }

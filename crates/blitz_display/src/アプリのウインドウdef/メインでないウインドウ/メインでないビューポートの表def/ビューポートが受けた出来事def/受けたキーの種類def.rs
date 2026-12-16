@@ -19,7 +19,6 @@ impl M不変Data for 受けたキーの種類 {}
 impl MValueObject for 受けたキーの種類 {}
 
 impl 受けたキーの種類 {
-    /// OS の出来事と、その出来事を受けた時点の修飾キーから分ける。
     pub(crate) fn from出来事(出来事: &WindowEvent, 修飾キー: egui::Modifiers) -> Self {
         match 出来事 {
             WindowEvent::ModifiersChanged(_) => Self::修飾キーの変化,

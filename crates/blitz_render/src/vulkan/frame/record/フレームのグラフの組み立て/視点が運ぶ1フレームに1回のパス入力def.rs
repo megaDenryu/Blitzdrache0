@@ -9,14 +9,12 @@ use crate::vulkan::frame::record::簡単な描き方の視点の命令を積む�
 use crate::vulkan::frame::{スキニング描画入力, 布描画入力, 粒子描画入力, 視点の命令を積む材料};
 use crate::vulkan::重みの画像の書き換え::重みの画像の転送;
 
-/// 視点が点光源の影の中身を運ぶか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 点光源の影の入力Kind {
     運ばない,                 // 簡単な描き方の視点
     完全な描き方の視点が運ぶ, // 多段影を積む視点の画像一式と描画対象
 }
 
-/// 1つの視点が運ぶ、1フレームに1回のパスの入力。
 pub(super) struct 視点が運ぶ1フレームに1回のパス入力<'a, スキン = スキニング描画入力, 布 = 布描画入力, 粒子 = 粒子描画入力, 転送 = 重みの画像の転送> {
     スキン: Option<&'a スキン>,
     布: Option<&'a 布>,

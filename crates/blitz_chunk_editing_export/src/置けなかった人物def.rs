@@ -6,7 +6,6 @@ use blitz_person_editing_core::人物の識別子;
 
 use crate::人物の変換Error;
 
-/// 置けなかった人物とは、実行時の名簿へ変換できなかった人物の識別子と、変換できなかった理由の組のことである。
 #[derive(Debug)]
 pub struct 置けなかった人物 {
     識別子: 人物の識別子,
@@ -18,12 +17,10 @@ impl 置けなかった人物 {
         Self { 識別子, 理由 }
     }
 
-    /// 置けなかった人物の識別子。
     pub fn 識別子(&self) -> &人物の識別子 {
         &self.識別子
     }
 
-    /// 置けなかった理由。
     pub fn 理由(&self) -> &人物の変換Error {
         &self.理由
     }

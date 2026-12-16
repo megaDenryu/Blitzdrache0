@@ -4,7 +4,6 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子, 欄の値の判定Result, 欄の名前};
 
-/// 欄の値の食い違いとは、ゲームのコンポーネントの保存してある欄の値1つと、その値が目録の欄の記述に合わない理由(判定)の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 欄の値の食い違い {
     コンポーネント: ゲームのコンポーネントの不変の識別子,
@@ -16,22 +15,18 @@ impl M不変Data for 欄の値の食い違い {}
 impl MValueObject for 欄の値の食い違い {}
 
 impl 欄の値の食い違い {
-    /// コンポーネントと保存してある欄の名前と、合わなかった判定から作る。
     pub(super) fn fromコンポーネントと欄と判定(コンポーネント: ゲームのコンポーネントの不変の識別子, 欄: 欄の名前, 判定: 欄の値の判定Result) -> Self {
         Self { コンポーネント, 欄, 判定 }
     }
 
-    /// 食い違いのある値を持つゲームのコンポーネント。
     pub(crate) fn コンポーネント(&self) -> &ゲームのコンポーネントの不変の識別子 {
         &self.コンポーネント
     }
 
-    /// 食い違いのある値の、保存してある欄の名前。
     pub(crate) fn 欄(&self) -> &欄の名前 {
         &self.欄
     }
 
-    /// 合わなかった理由。
     pub(crate) fn 判定(&self) -> 欄の値の判定Result {
         self.判定
     }

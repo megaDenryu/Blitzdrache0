@@ -16,13 +16,11 @@ impl M不変Data for 外の様子を調べた後の結果 {}
 impl MValueObject for 外の様子を調べた後の結果 {}
 
 impl 外の様子を調べた後の結果 {
-    /// 知らせを末尾に足した結果を返す。
     pub(super) fn with知らせを足した(mut self, 知らせlist: impl IntoIterator<Item = お知らせ欄への命令>) -> Self {
         self.知らせlist.extend(知らせlist);
         self
     }
 
-    /// 知らせを使い切って、お知らせ欄へ出す命令の列を返す。
     pub(in crate::エディターdef) fn into知らせlist(self) -> Vec<お知らせ欄への命令> {
         self.知らせlist
     }

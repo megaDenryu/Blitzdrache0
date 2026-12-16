@@ -13,7 +13,6 @@ mod production;
 #[cfg(test)]
 use crate::contact::normal_tangential_system::{テスト用の許容差の適用規則, 接触点集合の法線と接線の連立方程式};
 
-/// 解法が持つ計器。
 #[cfg(test)]
 pub(super) struct 解法の計器 {
     許容差の適用規則: テスト用の許容差の適用規則,

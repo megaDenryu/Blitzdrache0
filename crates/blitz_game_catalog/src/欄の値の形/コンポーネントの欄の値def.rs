@@ -7,18 +7,13 @@ use serde::{Deserialize, Serialize};
 
 use crate::{コンポーネントの欄の値Kind, コンポーネントの欄の番号, コンポーネントの欄の角度, コンポーネントの欄の長さ, 選択肢の名前};
 
-/// コンポーネントの欄の値とは、ゲームのコンポーネントの欄1つが持つ、種類の決まった値のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum コンポーネントの欄の値 {
-    /// 長さ。
     長さ(コンポーネントの欄の長さ),
-    /// 角度。
     角度(コンポーネントの欄の角度),
     /// 0から始まる番号。
     番号(コンポーネントの欄の番号),
-    /// 選んだ名前。
     選択肢(選択肢の名前),
-    /// 文。
     文(String),
 }
 
@@ -26,7 +21,6 @@ impl M不変Data for コンポーネントの欄の値 {}
 impl MValueObject for コンポーネントの欄の値 {}
 
 impl コンポーネントの欄の値 {
-    /// この値の種類。
     pub fn 種類(&self) -> コンポーネントの欄の値Kind {
         match self {
             Self::長さ(_) => コンポーネントの欄の値Kind::長さ,

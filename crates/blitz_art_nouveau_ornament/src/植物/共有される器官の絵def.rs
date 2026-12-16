@@ -14,12 +14,10 @@ pub(super) struct 共有される器官の絵 {
 impl M共有される不変Data for 共有される器官の絵 {}
 
 impl 共有される器官の絵 {
-    /// 器官の絵の値から作る。
     pub(super) fn from絵(絵: impl 器官の絵 + 'static) -> Self {
         Self { 中身: Box::new(絵) }
     }
 
-    /// 包んだ器官の絵を、トレイトの参照として見る。
     pub(super) fn as器官の絵(&self) -> &dyn 器官の絵 {
         &*self.中身
     }

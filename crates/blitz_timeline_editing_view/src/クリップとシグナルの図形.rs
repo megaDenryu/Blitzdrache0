@@ -10,10 +10,8 @@ use blitz_editor_view::図の中の文字の大きさ;
 use blitz_editor_view::図の中の文字の色;
 use blitz_editor_view::論理画素の位置から図の点を作る;
 
-/// 図形の見た目とは、クリップとシグナルを、通常の見た目で描くか、選んでいる見た目で描くか、ドラッグのあいだの仮の位置の見た目で描くかの区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 図形の見た目 {
-    /// 通常の見た目。
     通常,
     /// 選んでいる見た目。枠を太く橙で描く。
     選んでいる,

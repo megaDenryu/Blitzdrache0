@@ -17,7 +17,6 @@ pub struct 位置<空間種> {
 }
 
 impl<空間種: 空間> 位置<空間種> {
-    /// x・y・z成分（メートル）から位置を生成する。
     pub fn new(x: メートル, y: メートル, z: メートル) -> Self {
         Self {
             内部: Vec3::new(x.値(), y.値(), z.値()),
@@ -31,7 +30,6 @@ impl<空間種: 空間> 位置<空間種> {
         Ok(Self::new(メートル::try_new(x)?, メートル::try_new(y)?, メートル::try_new(z)?))
     }
 
-    /// 空間の原点。どの成分も0メートルである。
     pub fn zero() -> Self {
         Self::from内部(Vec3::ZERO)
     }

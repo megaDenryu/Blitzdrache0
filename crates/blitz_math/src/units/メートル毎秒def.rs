@@ -6,7 +6,6 @@ use super::メートル;
 use super::単位の量の生成Error;
 use super::秒;
 
-/// メートル毎秒単位の速度。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 #[repr(transparent)]
 pub struct メートル毎秒(f32);

@@ -54,7 +54,6 @@ impl 動いているゲートウェイ {
         }
     }
 
-    /// 配信の URL。
     pub fn 配信のurl(&self) -> 配信のURL {
         self.配信のurl
     }

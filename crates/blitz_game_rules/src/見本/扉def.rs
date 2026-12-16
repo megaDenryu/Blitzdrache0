@@ -6,7 +6,6 @@ use blitz_game_derive::ゲームの物の型;
 
 use super::{スイッチ, 取っ手, 扉の動き, 札};
 
-/// 扉とは、見本のゲームの物の型であり、開く動きと、任意の札と、部分木の中の取っ手と、エディターで結ぶ開けるスイッチを受け取る物のことである。
 #[derive(Debug, Clone, ゲームの物の型)]
 #[不変の識別子("見本/扉")]
 pub struct 扉 {
@@ -21,7 +20,6 @@ pub struct 扉 {
 impl M不変Data for 扉 {}
 
 impl 扉 {
-    /// 開く動き。
     pub fn 動き(&self) -> &扉の動き {
         &self.動き
     }
@@ -31,7 +29,6 @@ impl 扉 {
         self.札.as_ref()
     }
 
-    /// 部分木の中の取っ手。
     pub fn 取っ手(&self) -> ゲームの物のハンドル<取っ手> {
         self.取っ手
     }

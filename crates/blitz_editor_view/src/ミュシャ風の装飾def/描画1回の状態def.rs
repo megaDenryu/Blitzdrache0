@@ -17,7 +17,6 @@ impl M不変Data for 描画1回の状態 {}
 impl MValueObject for 描画1回の状態 {}
 
 impl 描画1回の状態 {
-    /// 成長度・揺れ・描画の番号から作る。
     pub(super) const fn from成長度と揺れと番号(成長度: f64, 揺れ: 場面の揺れ, 番号: 描画の番号) -> Self {
         Self { 成長度, 揺れ, 番号 }
     }
@@ -27,12 +26,10 @@ impl 描画1回の状態 {
         self.成長度
     }
 
-    /// 植物の揺れ。
     pub(super) const fn 揺れ(&self) -> 場面の揺れ {
         self.揺れ
     }
 
-    /// この描画の番号。
     pub(super) const fn 番号(&self) -> 描画の番号 {
         self.番号
     }

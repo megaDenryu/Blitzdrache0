@@ -6,7 +6,6 @@
 use super::継ぎ目を見る構図;
 
 impl 継ぎ目を見る構図 {
-    /// この構図が要る影の距離区分の分け方。名指しの境界は要らない。
     pub(in crate::距離区分の影の継ぎ目) fn 明示の境界を要るか(self) -> bool {
         match self {
             Self::検証用地形世界 => false,
@@ -20,7 +19,6 @@ impl 継ぎ目を見る構図 {
         }
     }
 
-    /// 距離区分の成立を影の画素で見るか、受光画素で見るか。
     pub(in crate::距離区分の影の継ぎ目) fn 影の画素で四区分の成立を見るか(self) -> bool {
         match self {
             Self::検証用地形世界 => true,

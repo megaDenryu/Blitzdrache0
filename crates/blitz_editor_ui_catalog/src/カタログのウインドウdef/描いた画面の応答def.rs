@@ -27,7 +27,6 @@ impl 描いた画面の応答 {
         }
     }
 
-    /// 頁の表の右と下の空きを、描いた画面が測ったものに置き換えた応答。
     #[must_use]
     pub(crate) fn with頁の表の右と下の空き(self, 頁の表の右と下の空き: Option<表を置いた後のパネルの空き>) -> Self {
         Self { 頁の表の右と下の空き, ..self }
@@ -48,7 +47,6 @@ impl 描いた画面の応答 {
         self.頁の表の右と下の空き
     }
 
-    /// 応答を使い切り、画面が求めた操作のListを渡す。
     pub(crate) fn into操作list(self) -> Vec<カタログの操作> {
         self.操作list
     }

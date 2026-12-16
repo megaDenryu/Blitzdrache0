@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{元の形の頂点の位置, 既約分数};
 
-/// 頂点の役とは、頂点を作った操作の中で、その頂点が果たす役のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum 頂点の役 {
     /// 元の形の頂点。元の形の層が作る頂点であり、形(箱・円柱・球・平面)の中の位置を持つ。元の要素は無い。

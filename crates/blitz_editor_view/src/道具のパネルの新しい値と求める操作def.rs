@@ -15,17 +15,14 @@ impl<道具: Clone, 操作: Clone> M不変Data for 道具のパネルの新し�
 impl<道具: Clone + PartialEq, 操作: Clone + PartialEq> MValueObject for 道具のパネルの新しい値と求める操作<道具, 操作> {}
 
 impl<道具, 操作> 道具のパネルの新しい値と求める操作<道具, 操作> {
-    /// 新しい値と、開いているファイルへ求める操作(求めなければ無い)の組を作る。
     pub fn new(新しい値: 道具, 求める操作: Option<操作>) -> Self {
         Self { 新しい値, 求める操作 }
     }
 
-    /// 開いているファイルへの操作を求めない、新しい値だけの組を作る。
     pub fn from新しい値(新しい値: 道具) -> Self {
         Self { 新しい値, 求める操作: None }
     }
 
-    /// 開いているファイルへ求める操作。求めなければ無い。
     pub fn 求める操作(&self) -> Option<&操作> {
         self.求める操作.as_ref()
     }

@@ -38,22 +38,18 @@ impl 仕様カラム {
         Self::new(仕様カラムのキー::new("id".to_owned()), 仕様カラムの型の名前::new("autoid".to_owned()), Some(仕様カラムの接頭辞::new("No.".to_owned())), None)
     }
 
-    /// 列のキー。
     pub fn キー(&self) -> &str {
         &self.キー
     }
 
-    /// 列の型の名前。
     pub fn 型の名前(&self) -> &str {
         &self.型の名前
     }
 
-    /// 列の接頭辞。無ければ無い。
     pub fn 接頭辞(&self) -> Option<&str> {
         self.接頭辞.as_deref()
     }
 
-    /// 列挙の選択肢。無ければ無い。
     pub fn 列挙の選択肢(&self) -> Option<&[String]> {
         self.列挙の選択肢.as_deref()
     }

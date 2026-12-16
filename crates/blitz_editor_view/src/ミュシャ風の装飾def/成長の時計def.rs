@@ -7,7 +7,6 @@ use blitz_art_nouveau_ornament::植物::経過秒;
 const 育ち切るまでの秒数: f64 = 22.0; // モックの成長の時計と同じ
 const 刻みの上限: Duration = Duration::from_millis(100); // 起動の重い処理で描画が止まったあいだに、育ち切って育つ姿が見えなくなるのを防ぐ
 
-/// 描画の時刻とは、最初に描いた時刻と、前回描いた時刻の組のことである。
 #[derive(Debug, Clone, Copy)]
 struct 描画の時刻 {
     最初: Instant,
@@ -38,7 +37,6 @@ impl 成長の時計 {
         self.成長度
     }
 
-    /// 育っている最中か。
     pub(super) fn 育っているか(&self) -> bool {
         self.成長度 < 1.0
     }

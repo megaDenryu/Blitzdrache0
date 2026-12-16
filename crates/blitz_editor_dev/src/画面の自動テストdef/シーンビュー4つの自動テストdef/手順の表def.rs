@@ -35,7 +35,6 @@ pub(super) enum 前に行う操作 {
 impl M不変Data for 前に行う操作 {}
 impl MValueObject for 前に行う操作 {}
 
-/// 待つ観測の種類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 待つ観測 {
     全部を描き直したフレーム,
@@ -49,7 +48,6 @@ pub(super) enum 待つ観測 {
 impl M不変Data for 待つ観測 {}
 impl MValueObject for 待つ観測 {}
 
-/// 手順とは、始めた描画から数えた描画の番号の範囲(始めと終わりを含む)と、始めの描画の前に行う操作と、範囲の描画で提示画像を読み戻すかと、範囲の描画の後に待つ観測の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct 手順 {
     範囲: RangeInclusive<u32>,
@@ -74,7 +72,6 @@ impl 手順 {
         表.iter().find(|手順| 手順.範囲にあるか(番号))
     }
 
-    /// 始めた描画から数えた番号の描画が、この手順の範囲にあるか。
     pub(super) fn 範囲にあるか(&self, 番号: u32) -> bool {
         self.範囲.contains(&番号)
     }
@@ -84,17 +81,14 @@ impl 手順 {
         self.前に行う操作.filter(|_| 番号 == *self.範囲.start())
     }
 
-    /// 範囲の描画で提示画像を読み戻すか。
     pub(super) fn 読み戻すか(&self) -> bool {
         self.読み戻すか
     }
 
-    /// 範囲の描画の後に待つ観測。
     pub(super) fn 待つ観測(&self) -> Option<待つ観測> {
         self.待つ観測
     }
 
-    /// 範囲の終わりの番号。
     pub(super) fn 終わり(&self) -> u32 {
         *self.範囲.end()
     }

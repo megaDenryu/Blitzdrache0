@@ -12,7 +12,6 @@ pub struct 出現割合の範囲 {
     pub 上限: f32,
 }
 
-/// 個体の大きさの倍率の範囲。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 大きさの範囲 {
     pub 下限: f32,

@@ -6,7 +6,6 @@ use ash::vk;
 
 use crate::vulkan::swapchain::スワップチェーン画像添字;
 
-/// 1つのウインドウへ出す、取得済みの画像1枚ぶんの提示の材料。
 pub(crate) struct 提示する画像 {
     pub(crate) swapchain: vk::SwapchainKHR,
     pub(crate) 画像添字: スワップチェーン画像添字,

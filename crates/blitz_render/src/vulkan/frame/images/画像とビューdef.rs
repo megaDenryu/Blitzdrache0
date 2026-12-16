@@ -4,7 +4,6 @@
 
 use ash::vk;
 
-/// 1枚の画像と、その画像を見るビューの対。
 #[derive(Clone, Copy)]
 pub(crate) struct 画像とビュー {
     画像: vk::Image,

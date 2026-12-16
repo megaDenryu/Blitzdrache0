@@ -15,12 +15,10 @@ pub(crate) struct 共有される面の角の識別子Set {
 impl M共有される不変Data for 共有される面の角の識別子Set {}
 
 impl 共有される面の角の識別子Set {
-    /// 面の角の識別子の集合を包む。
     pub(crate) fn new(面の角set: BTreeSet<面の角の識別子>) -> Self {
         Self { 面の角set }
     }
 
-    /// 包んだ面の角の識別子の集合。
     pub(crate) fn 面の角set(&self) -> &BTreeSet<面の角の識別子> {
         &self.面の角set
     }

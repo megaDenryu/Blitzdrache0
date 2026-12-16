@@ -33,7 +33,6 @@ const 視点を動かすキー: [Key; 10] = [Key::W, Key::A, Key::S, Key::D, Key
 const 数字キー: [Key; 10] = [Key::Num0, Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5, Key::Num6, Key::Num7, Key::Num8, Key::Num9];
 
 impl 押された順の画面から求めた操作List {
-    /// 何も積んでいない、文字を打っていない列。
     pub(crate) fn empty() -> Self {
         Self {
             操作list: Vec::new(),
@@ -72,7 +71,6 @@ impl 押された順の画面から求めた操作List {
         self.直前の描画の文字の入力 = 文字の入力の状態::from描いた後の出力(画面の部品の状態);
     }
 
-    /// 直前の描画の文字の入力の状態。
     pub(crate) fn 直前の描画の文字の入力(&self) -> 文字の入力の状態 {
         self.直前の描画の文字の入力
     }

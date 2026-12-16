@@ -13,12 +13,10 @@ pub(crate) struct 共有される標本列 {
 impl M共有される不変Data for 共有される標本列 {}
 
 impl 共有される標本列 {
-    /// 標本の列を包む。
     pub(crate) fn new(標本列: Vec<i16>) -> Self {
         Self { 標本列 }
     }
 
-    /// 包んだ標本の列。
     pub(crate) fn 標本列(&self) -> &[i16] {
         &self.標本列
     }

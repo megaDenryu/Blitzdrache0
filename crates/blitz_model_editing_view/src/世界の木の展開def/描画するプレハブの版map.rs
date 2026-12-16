@@ -12,7 +12,6 @@ pub(super) struct 描画するプレハブの版Map {
 }
 
 impl 描画するプレハブの版Map {
-    /// 開いているファイルの管理の、描画に使えるプレハブから作る。
     pub(super) fn from開いているファイルの管理(管理: &開いているファイルの管理) -> Self {
         let mut 更新番号map = BTreeMap::new();
         for (版, プレハブ) in 管理.iter描画用のアセット::<プレハブ>() {

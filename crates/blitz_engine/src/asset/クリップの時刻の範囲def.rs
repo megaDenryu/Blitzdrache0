@@ -28,7 +28,6 @@ impl クリップの時刻の範囲 {
         クリップの中の時刻::fromタイムラインの時間差(self.長さ.時間差())
     }
 
-    /// 長さで繰り返す動きか。
     pub fn ループするか(&self) -> bool {
         self.ループするか
     }
@@ -39,7 +38,6 @@ impl クリップの時刻の範囲 {
     }
 }
 
-/// クリップの時刻の範囲の生成Errorとは、渡した長さでクリップの時刻の範囲を作れなかった理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum クリップの時刻の範囲の生成Error {
     /// 長さが1フリック以上でない。

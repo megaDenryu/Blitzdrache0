@@ -7,7 +7,6 @@ use blitz_design::{M不変Data, M観測結果};
 use super::super::シーンビュー4つの観測結果def::シーンビュー4つの自動テストError;
 use super::開いているシーンビューの様子list::開いているシーンビューの様子List;
 
-/// 描き方ごとの描画資源の数の観測結果とは、視点ごとの描画資源かシーンビューを、完全な描き方と簡単な描き方に分けて数えた数の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub(crate) struct 描き方ごとの描画資源の数の観測結果 {
     完全な描き方: usize,
@@ -18,12 +17,10 @@ impl M不変Data for 描き方ごとの描画資源の数の観測結果 {}
 impl M観測結果 for 描き方ごとの描画資源の数の観測結果 {}
 
 impl 描き方ごとの描画資源の数の観測結果 {
-    /// 完全な描き方の数を置き換えた値。
     pub(crate) fn with完全な描き方(self, 完全な描き方: usize) -> Self {
         Self { 完全な描き方, ..self }
     }
 
-    /// 簡単な描き方の数を置き換えた値。
     pub(crate) fn with簡単な描き方(self, 簡単な描き方: usize) -> Self {
         Self { 簡単な描き方, ..self }
     }

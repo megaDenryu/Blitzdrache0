@@ -32,7 +32,6 @@ impl M不変Data for 入力した名前 {}
 impl MValueObject for 入力した名前 {}
 
 impl 入力した名前 {
-    /// 名前の欄に入力された文字列から作る。
     pub fn from入力(入力: String) -> Self {
         Self(入力)
     }

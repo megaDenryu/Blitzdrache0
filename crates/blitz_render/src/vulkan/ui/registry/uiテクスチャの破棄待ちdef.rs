@@ -9,7 +9,6 @@ use crate::vulkan::gpuデバイス::GPUデバイス;
 use crate::vulkan::sync::進行中フレーム数;
 use crate::vulkan::ui::descriptor::UIテクスチャのディスクリプタ資源;
 
-/// 外したテクスチャ1枚と、捨てるまでに待つ残りの提示したフレームの数の組。
 struct 破棄を待つテクスチャ {
     テクスチャ: 登録したUIテクスチャ,
     残りフレーム: usize,

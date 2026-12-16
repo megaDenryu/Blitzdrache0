@@ -9,7 +9,6 @@ use sengen_egui::{ポインタのボタン, 縦横の論理画素};
 use super::アニメーションのパネルの寸法::行のピッチ;
 use super::骨の行の縦のずれdef::骨の行の縦のずれ;
 
-/// 図の見える範囲とは、時間軸の視点と、骨の行の縦のずれと、中ボタンで図を掴んでいるかの組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub(super) struct 図の見える範囲 {
     時間軸: 時間軸の視点,
@@ -21,12 +20,10 @@ impl M不変Data for 図の見える範囲 {}
 impl MValueObject for 図の見える範囲 {}
 
 impl 図の見える範囲 {
-    /// 時間軸の視点。
     pub(super) fn 時間軸の視点(&self) -> 時間軸の視点 {
         self.時間軸
     }
 
-    /// 骨の行の縦のずれ。
     pub(super) fn 縦(&self) -> 骨の行の縦のずれ {
         self.縦
     }

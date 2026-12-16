@@ -14,17 +14,14 @@ pub struct 後から付ける茎 {
 impl M不変Data for 後から付ける茎 {}
 
 impl 後から付ける茎 {
-    /// 出し方と茎の定義から作る。
     pub const fn from出し方と茎(出し方: 終点を指す出し方, 茎: 茎の定義) -> Self {
         Self { 出し方, 茎 }
     }
 
-    /// 終点を指す出し方。
     pub const fn 出し方(&self) -> 終点を指す出し方 {
         self.出し方
     }
 
-    /// 茎の定義。
     pub const fn 茎(&self) -> &茎の定義 {
         &self.茎
     }
@@ -40,28 +37,22 @@ pub struct 後から付ける器官 {
 impl M不変Data for 後から付ける器官 {}
 
 impl 後から付ける器官 {
-    /// 位置と器官の定義から作る。
     pub const fn from位置と器官(位置: 割合の点, 器官: 器官の定義) -> Self {
         Self { 位置, 器官 }
     }
 
-    /// 置きたい位置。
     pub const fn 位置(&self) -> 割合の点 {
         self.位置
     }
 
-    /// 器官の定義。
     pub const fn 器官(&self) -> &器官の定義 {
         &self.器官
     }
 }
 
-/// 後から付ける中身とは、後から付ける部品が付ける子の茎か器官のことである。
 #[derive(Debug, Clone)]
 pub enum 後から付ける中身 {
-    /// 子の茎。
     茎(後から付ける茎),
-    /// 器官。
     器官(後から付ける器官),
 }
 
@@ -92,12 +83,10 @@ impl 後から付ける部品 {
         Self { 付け先list, 中身 }
     }
 
-    /// 付け先の根の茎の名前の列。
     pub fn 付け先list(&self) -> &[茎の名前] {
         &self.付け先list
     }
 
-    /// 付ける中身。
     pub const fn 中身(&self) -> &後から付ける中身 {
         &self.中身
     }

@@ -4,7 +4,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{平面の頂点の位置, 既約分数の区間};
 
-/// 平面のマス目とは、平面の、x(幅の向き)の上の既約分数の区間と z(奥行きの向き)の上の既約分数の区間の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 平面のマス目 {
     xの区間: 既約分数の区間,
@@ -15,17 +14,14 @@ impl M不変Data for 平面のマス目 {}
 impl MValueObject for 平面のマス目 {}
 
 impl 平面のマス目 {
-    /// x の区間と z の区間から作る。
     pub fn from2軸の区間(xの区間: 既約分数の区間, zの区間: 既約分数の区間) -> Self {
         Self { xの区間, zの区間 }
     }
 
-    /// x の上で占める区間。
     pub fn xの区間(&self) -> 既約分数の区間 {
         self.xの区間
     }
 
-    /// z の上で占める区間。
     pub fn zの区間(&self) -> 既約分数の区間 {
         self.zの区間
     }

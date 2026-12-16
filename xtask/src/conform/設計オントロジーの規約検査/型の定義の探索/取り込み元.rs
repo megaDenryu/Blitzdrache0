@@ -8,7 +8,6 @@ use super::super::モジュールパスdef::モジュールパス;
 use super::super::モジュールパスdef::囲むモジュール::行の字句位置;
 use super::super::モジュールパスdef::在るモジュールの一覧::在るモジュールSet;
 
-/// `use` 行から取り込み元を求めた結果。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum 取り込み元を求めた結果 {
     取り込んでいない,

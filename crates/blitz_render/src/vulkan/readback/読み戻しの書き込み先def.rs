@@ -4,7 +4,6 @@
 
 use ash::vk;
 
-/// 読み戻しのコピーが書き込むバッファと、そのバッファが記録した転送元の寸法。
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct 読み戻しの書き込み先 {
     バッファ: vk::Buffer,

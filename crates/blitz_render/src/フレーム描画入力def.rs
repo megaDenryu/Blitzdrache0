@@ -139,7 +139,6 @@ impl<'a> フレーム描画入力<'a> {
         大気 || 遠方環境
     }
 
-    /// その順番のウインドウのUIの描画データ。
     pub(crate) fn ウインドウのui描画(&self, 順番: usize) -> Option<&UI描画データ> {
         match 順番.checked_sub(1) {
             None => self.メインのウインドウ.ui描画(),

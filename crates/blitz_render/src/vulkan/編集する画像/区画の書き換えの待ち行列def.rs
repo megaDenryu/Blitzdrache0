@@ -37,7 +37,6 @@ impl 区画の書き換えの待ち行列 {
         寸法.rgba8のバイト数() <= self.容量バイト数
     }
 
-    /// まだ写していない区画が残っているか。
     pub(super) fn 区画が残っているか(&self) -> bool {
         !self.受けた順list.is_empty()
     }
@@ -82,7 +81,6 @@ impl 区画の書き換えの待ち行列 {
         })
     }
 
-    /// 写した範囲の区画を待ち行列から外す。
     pub(super) fn 今回写した区画を外す(&mut self, 範囲: 今回写す範囲) {
         for 鍵 in self.受けた順list.drain(..範囲.区画の数()) {
             self.預かっている区画map.remove(&鍵);

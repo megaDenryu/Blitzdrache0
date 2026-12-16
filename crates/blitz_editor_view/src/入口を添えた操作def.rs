@@ -17,17 +17,14 @@ impl M不変Data for 入口を添えた操作 {}
 impl MValueObject for 入口を添えた操作 {}
 
 impl 入口を添えた操作 {
-    /// 操作と、その操作が届いた入口から作る。
     pub fn new(操作: 画面から求めた操作, 入口: 利用者の操作の入口) -> Self {
         Self { 操作, 入口 }
     }
 
-    /// 利用者が求めた操作。
     pub fn 操作(&self) -> 画面から求めた操作 {
         self.操作
     }
 
-    /// 操作が届いた入口。
     pub fn 入口(&self) -> 利用者の操作の入口 {
         self.入口
     }

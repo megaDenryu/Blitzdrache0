@@ -6,13 +6,11 @@ use blitz_form_version_json::JSONのparseError;
 
 use super::タイムラインの確認error::タイムラインの確認Error;
 
-/// タイムラインのreadErrorとは、保存の内容をタイムラインのファイルとして読めない理由のことである。JSON として読めない・バージョン不一致・確認に落ちたの3つに分かれる。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum タイムラインのreadError {
     /// JSON として読めない。UTF-8 でない内容と、保存の形の欄に合わない内容を含む。
     #[error("JSON として読めない: {説明}")]
     JSONとして読めない {
-        /// 読めなかった理由の文。
         説明: String,
     },
     /// 保存の形のバージョンが、読み書きするバージョンと違う。古いバージョンと新しいバージョンのどちらであるかは、内側の `保存の形のバージョンの確認Error` が持つ。

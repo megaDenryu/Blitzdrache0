@@ -16,7 +16,6 @@ pub(crate) enum 視点の整えResult {
 impl MResult for 視点の整えResult {}
 
 impl 視点の整えResult {
-    /// 視点が求める次の描画。
     pub(crate) fn 求める描画(&self) -> 視点が求める描画 {
         match self {
             Self::移動キーを押していて描き続ける => 視点が求める描画::描き続ける,

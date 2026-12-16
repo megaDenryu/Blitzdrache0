@@ -36,22 +36,18 @@ impl 台本の行 {
         }))
     }
 
-    /// 台本のファイルの行番号。
     pub(super) fn 行番号(&self) -> usize {
         self.行番号
     }
 
-    /// この行を実行する経過時間。
     pub(super) fn 経過時間(&self) -> 台本の経過時間 {
         self.経過時間
     }
 
-    /// この行が行う操作。
     pub(super) fn 操作(&self) -> &台本の操作 {
         &self.操作
     }
 
-    /// この行が台本を終える行か。
     pub(super) fn 終える行か(&self) -> bool {
         self.操作 == 台本の操作::終える
     }

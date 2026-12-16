@@ -8,7 +8,6 @@ use crate::半径に対する距離の比def::半径に対する距離の比;
 use crate::影響半径def::影響半径;
 use crate::減衰の割合def::減衰の割合;
 
-/// 減衰の形とは、中心からの距離に応じて効果を弱める式の、滑らか・直線・鋭い・一定のどれかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 減衰の形 {
     /// コサインの形であり、中心では傾きが0になる。

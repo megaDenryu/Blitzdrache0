@@ -9,7 +9,6 @@ use blitz_math::ワールド;
 
 use crate::シーンビューdef::シーンビューの視野;
 
-/// 軸ごとの取っ手とは、x・y・z の3本の軸それぞれに、同じギズモの操作の種類の取っ手を1つずつ並べた組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super) struct 軸ごとの取っ手 {
     操作の種類: ギズモの操作Kind,
@@ -19,7 +18,6 @@ impl M不変Data for 軸ごとの取っ手 {}
 impl MValueObject for 軸ごとの取っ手 {}
 
 impl 軸ごとの取っ手 {
-    /// 操作の種類から、3本の軸の取っ手の組を作る。
     pub(in super::super) fn from操作の種類(操作の種類: ギズモの操作Kind) -> Self {
         Self { 操作の種類 }
     }

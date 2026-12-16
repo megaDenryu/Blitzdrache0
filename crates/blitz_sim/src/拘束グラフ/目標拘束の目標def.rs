@@ -11,7 +11,6 @@ pub enum 目標拘束の有効 {
     無効,
 }
 
-/// 目標拘束の1本が指す目標位置と、その拘束の有効と無効。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 目標拘束の目標 {
     pub 位置: 位置<ワールド>,

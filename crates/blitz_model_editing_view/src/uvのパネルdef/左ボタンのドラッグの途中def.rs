@@ -48,7 +48,6 @@ impl 左ボタンのドラッグの途中 {
         Self::囲む(ドラッグの区間::from押した位置(位置))
     }
 
-    /// ポインタが動いた後の値。
     #[must_use]
     pub(crate) fn with今の位置(&self, 位置: 欄の上の位置) -> Self {
         match self {

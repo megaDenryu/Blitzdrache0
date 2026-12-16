@@ -17,7 +17,6 @@ use super::差し込み口の候補list::差し込み口の候補List;
 use crate::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
 use crate::木の一覧に映す種類def::木の一覧に映す種類;
 
-/// 差し込み口の候補一覧とは、どの公開パラメータの候補を開いているか、その条件と、開いた時点の候補の列のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(in super::super) struct 差し込み口の候補一覧 {
     対象: インスタンスの公開パラメータの対象,

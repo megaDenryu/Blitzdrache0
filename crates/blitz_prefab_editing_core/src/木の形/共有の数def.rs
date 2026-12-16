@@ -16,7 +16,6 @@ impl 共有の数 {
         Self(数)
     }
 
-    /// 形を指すゲームオブジェクトの数。
     pub const fn 数(&self) -> usize {
         self.0
     }

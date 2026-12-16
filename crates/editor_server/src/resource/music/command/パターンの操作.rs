@@ -24,7 +24,6 @@ pub struct パターンを追加する {
     pub 進行の参照: コード進行参照,
 }
 
-/// パターンを削除するとは、名指したパターンを一覧から取り除く操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct パターンを削除する {
@@ -32,7 +31,6 @@ pub struct パターンを削除する {
     pub 名乗り: パターンID,
 }
 
-/// パターンの進行を変えるとは、名指したパターンが従うコード進行を差し替える操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct パターンの進行を変える {
@@ -41,7 +39,6 @@ pub struct パターンの進行を変える {
     pub 新しい進行の参照: コード進行参照,
 }
 
-/// パターンの表示名を変えるとは、名指したパターンの画面に出す名前を差し替える操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct パターンの表示名を変える {

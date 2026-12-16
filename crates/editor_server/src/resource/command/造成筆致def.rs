@@ -15,7 +15,6 @@ pub enum 造成筆致Kind {
     水平にする,
 }
 
-/// 造成筆致とは、地形ブラシの1ストロークを表す操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 造成筆致 {

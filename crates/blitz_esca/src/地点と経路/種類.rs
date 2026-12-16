@@ -5,7 +5,6 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 経路1本が何であるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 経路Kind {
     幹線道路,

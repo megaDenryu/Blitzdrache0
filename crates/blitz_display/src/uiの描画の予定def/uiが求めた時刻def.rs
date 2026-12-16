@@ -15,12 +15,10 @@ impl M不変Data for UIが求めた時刻 {}
 impl MValueObject for UIが求めた時刻 {}
 
 impl UIが求めた時刻 {
-    /// 時間を置いた再描画を求めていない値。
     pub(super) fn empty() -> Self {
         Self(None)
     }
 
-    /// 求めた時刻。求めていなければ無い。
     pub(super) fn 時刻(self) -> Option<Instant> {
         self.0
     }

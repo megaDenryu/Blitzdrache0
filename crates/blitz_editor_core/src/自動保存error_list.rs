@@ -5,7 +5,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::自動保存Error;
 
-/// 自動保存ErrorListとは、自動保存のファイルを書けなかったか消せなかった失敗を、起きた順に並べたListのことである。失敗が無ければ空である。
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct 自動保存ErrorList(Vec<自動保存Error>);
 
@@ -13,7 +12,6 @@ impl M不変Data for 自動保存ErrorList {}
 impl MValueObject for 自動保存ErrorList {}
 
 impl 自動保存ErrorList {
-    /// 失敗が1つも無いか。
     pub fn 空か(&self) -> bool {
         self.0.is_empty()
     }

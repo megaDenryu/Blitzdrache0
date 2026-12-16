@@ -35,12 +35,10 @@ impl UVの位置 {
         Self::try_from成分(単精度のu, 単精度のv)
     }
 
-    /// u の成分。
     pub fn u(&self) -> f32 {
         self.u
     }
 
-    /// v の成分。
     pub fn v(&self) -> f32 {
         self.v
     }

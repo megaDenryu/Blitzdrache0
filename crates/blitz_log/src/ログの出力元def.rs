@@ -2,7 +2,6 @@ use std::time::{SystemTime, SystemTimeError};
 
 use crate::{ログを出した場所, 協定世界時からの時差, 地域の時刻};
 
-/// ログを出した場所と、1件ごとの時刻を読む時計と、その時刻の地域の時差を読む関数。
 #[derive(Clone)]
 pub struct ログの出力元 {
     場所: ログを出した場所,
@@ -11,7 +10,6 @@ pub struct ログの出力元 {
 }
 
 impl ログの出力元 {
-    /// 呼び出し元（コンポジションルート）が選んだ場所と時計と時差の読み方を受け取る。
     pub fn new(場所: ログを出した場所, 時刻を読む関数: fn() -> SystemTime, 時差を読む関数: fn(SystemTime) -> 協定世界時からの時差) -> Self {
         Self {
             場所, 時刻を読む関数, 時差を読む関数

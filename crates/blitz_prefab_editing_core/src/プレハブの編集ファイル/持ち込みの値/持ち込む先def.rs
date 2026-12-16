@@ -15,7 +15,6 @@ impl M不変Data for 持ち込む先 {}
 impl MValueObject for 持ち込む先 {}
 
 impl 持ち込む先 {
-    /// 親と位置から作る。
     pub const fn from親と位置(親: ゲームオブジェクトの識別子, 位置: 兄弟の中の添字) -> Self {
         Self { 親, 位置 }
     }
@@ -27,12 +26,10 @@ impl 持ち込む先 {
         Some(Self::from親と位置(親, 兄弟の中の添字::from添字(位置)))
     }
 
-    /// 部分木の根の親。
     pub const fn 親(&self) -> ゲームオブジェクトの識別子 {
         self.親
     }
 
-    /// 親の子の列の中の位置。
     pub const fn 位置(&self) -> 兄弟の中の添字 {
         self.位置
     }

@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{目録の生成Error, 記述にできなかった宣言};
 
-/// 目録に載せる型Listの変換Errorとは、目録に載せる型の一覧から目録を作れない理由のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 目録に載せる型Listの変換Error {
     /// 記述へ変えられなかった宣言がある。中身は、変えられなかった宣言の全部を一覧の順に並べた列である。

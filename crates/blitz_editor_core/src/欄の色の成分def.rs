@@ -15,7 +15,6 @@ impl M不変Data for 欄の色の成分 {}
 impl MValueObject for 欄の色の成分 {}
 
 impl 欄の色の成分 {
-    /// 0〜255 の整数から作る。
     pub fn from整数(整数: u8) -> Self {
         Self(整数)
     }
@@ -25,12 +24,10 @@ impl 欄の色の成分 {
         Self(u8::try_from(欄の番号::from数の欄の値(値).添字()).unwrap_or(u8::MAX))
     }
 
-    /// 0〜255 の整数。
     pub fn 整数(self) -> u8 {
         self.0
     }
 
-    /// 数の欄に出す倍精度の値。
     pub fn to数の欄の値(self) -> f64 {
         f64::from(self.0)
     }

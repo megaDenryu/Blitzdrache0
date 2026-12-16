@@ -31,7 +31,6 @@ impl 格子のフレームレート {
         NonZeroU32::new(毎秒のフレーム数).map(Self).ok_or(格子のフレームレートの生成Error::フレーム数が0である)
     }
 
-    /// 1秒あたりのフレーム数。
     pub const fn 毎秒のフレーム数(self) -> u32 {
         self.0.get()
     }

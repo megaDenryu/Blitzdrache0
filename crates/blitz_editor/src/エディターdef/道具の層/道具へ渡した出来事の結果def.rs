@@ -39,7 +39,6 @@ impl 道具へ渡した出来事の結果 {
         self.押し下げで決まった編集中のタブ
     }
 
-    /// 道具の操作の結果を取り出す。
     pub(in super::super) fn into道具の結果(self) -> 道具の操作Result {
         self.道具の結果
     }

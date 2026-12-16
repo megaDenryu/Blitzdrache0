@@ -7,7 +7,6 @@ use blitz_model_editing_core::層の識別子;
 
 use crate::ファイルの中の形の識別子def::ファイルの中の形の識別子;
 
-/// 動かす層とは、並べ替えで動かす層の識別子と、その層を映していた形のファイルの中の形の識別子の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 動かす層 {
     形: ファイルの中の形の識別子,
@@ -18,17 +17,14 @@ impl M不変Data for 動かす層 {}
 impl MValueObject for 動かす層 {}
 
 impl 動かす層 {
-    /// ファイルの中の形の識別子と層の識別子から作る。
     pub(crate) fn from形と層(形: ファイルの中の形の識別子, 層: 層の識別子) -> Self {
         Self { 形, 層 }
     }
 
-    /// 動かす層を映していた形のファイルの中の形の識別子。
     pub(crate) fn 形(&self) -> ファイルの中の形の識別子 {
         self.形
     }
 
-    /// 動かす層の識別子。
     pub(crate) fn 層(&self) -> 層の識別子 {
         self.層
     }

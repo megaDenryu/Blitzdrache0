@@ -68,7 +68,6 @@ impl 区域の頂点 {
     }
 }
 
-/// 地面を上から見た、地点の範囲。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 区域 {
     多角形: 単純多角形,
@@ -78,7 +77,6 @@ impl M不変Data for 区域 {}
 impl MValueObject for 区域 {}
 
 impl 区域 {
-    /// 区域の形の多角形。区域の中の移動と地図の確認が、多角形の計算を呼ぶために読む。
     pub fn 多角形(&self) -> &単純多角形 {
         &self.多角形
     }

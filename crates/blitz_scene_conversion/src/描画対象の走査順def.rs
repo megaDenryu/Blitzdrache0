@@ -7,12 +7,10 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 同じ描画対象の集合を、束の中でどちらの向きに並べるか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 描画対象の走査順 {
     /// シーンデータに並んでいる順。既定である。
     読込順,
-    /// シーンデータの並び順を逆にした順。
     逆順,
 }
 

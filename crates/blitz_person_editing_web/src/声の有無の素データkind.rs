@@ -7,7 +7,6 @@ use serde::Serialize;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 声の有無の素データKind {
-    /// 台詞の声のファイルがある。
     有る,
     /// 台詞の声のファイルが無い。声のフォルダーが無いときも、これである。
     無い,

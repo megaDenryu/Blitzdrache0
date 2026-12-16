@@ -20,12 +20,10 @@ impl 声つきの会話の行 {
         Self { 行, 声 }
     }
 
-    /// 会話の行。
     pub fn 行(&self) -> &会話の行 {
         &self.行
     }
 
-    /// その行の台詞の声の有無。
     pub fn 声(&self) -> 声の有無Kind {
         self.声
     }

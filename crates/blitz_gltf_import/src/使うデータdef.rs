@@ -14,7 +14,6 @@ pub(crate) struct 使うデータ {
 }
 
 impl 使うデータ {
-    /// 読んだノードが指すメッシュから集める。
     pub(crate) fn from読んだノード(gltf: &Document, ノードlist: &[読んだノード]) -> Self {
         let mut データ = Self::default();
         let メッシュの番号set: BTreeSet<usize> = ノードlist.iter().filter_map(|ノード| ノード.gltfのメッシュの番号()).collect();
@@ -32,12 +31,10 @@ impl 使うデータ {
         データ
     }
 
-    /// 使う buffer の番号。
     pub(crate) fn bufferの番号set(&self) -> &BTreeSet<usize> {
         &self.bufferの番号set
     }
 
-    /// 使う画像の番号。
     pub(crate) fn 画像の番号set(&self) -> &BTreeSet<usize> {
         &self.画像の番号set
     }

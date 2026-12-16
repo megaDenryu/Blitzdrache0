@@ -7,7 +7,6 @@ use blitz_running_world::描画機会の番号;
 
 use super::開発用の入力の台本;
 
-/// どの描画機会にもキーの操作を与えない入力の台本。
 pub(crate) struct 何も与えない入力の台本;
 
 impl 開発用の入力の台本 for 何も与えない入力の台本 {

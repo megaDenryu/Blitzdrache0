@@ -6,7 +6,6 @@ use super::提示状態;
 use crate::extent::非ゼロ寸法;
 use crate::描画結果def::見送り理由;
 
-/// 全面の射影の寸法を作り直しの要求寸法として受けた状態遷移の場合分け。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::renderer) enum 全面の射影の寸法を受けた状態遷移 {
     最小化中へ移った,                                                // 要求寸法が0であり、作り直す先が無い
@@ -15,7 +14,6 @@ pub(in crate::renderer) enum 全面の射影の寸法を受けた状態遷移 {
 }
 
 impl 全面の射影の寸法を受けた状態遷移 {
-    /// 状態遷移が移った先の提示状態。
     pub(in crate::renderer) fn 次の状態(self) -> 提示状態 {
         match self {
             Self::最小化中へ移った => 提示状態::最小化中,
@@ -23,7 +21,6 @@ impl 全面の射影の寸法を受けた状態遷移 {
         }
     }
 
-    /// この状態遷移の後でその描画を見送る理由。
     pub(in crate::renderer) fn 見送り理由(self) -> 見送り理由 {
         match self {
             Self::最小化中へ移った => 見送り理由::最小化中,

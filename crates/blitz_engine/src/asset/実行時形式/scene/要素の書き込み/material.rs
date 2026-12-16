@@ -10,7 +10,6 @@ use crate::asset::実行時形式::シーン内容の読み書きError;
 use crate::asset::材質スロットの識別子::材質スロットID;
 use crate::asset::材質集合def::材質集合;
 
-/// 単一材質を表す材質集合が持つ唯一のスロット番号。
 const 単一材質のスロット番号: u32 = 0;
 
 pub(crate) fn 書く(出力: &mut 書込先, 材質集合: &材質集合) -> Result<(), シーン内容の読み書きError> {

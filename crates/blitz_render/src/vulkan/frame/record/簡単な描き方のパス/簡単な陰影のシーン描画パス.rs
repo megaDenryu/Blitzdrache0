@@ -22,7 +22,6 @@ use crate::vulkan::簡単な描き方の資源::{パイプラインとそのレ�
 use crate::可視個体の選別::可視パス;
 use crate::積むパスの名前;
 
-/// 簡単な陰影のシーン描画が描き先と読みに宣言するハンドル。
 pub(in crate::vulkan::frame::record) struct 簡単な陰影のシーン描画の描き先 {
     pub(in crate::vulkan::frame::record) 色: 画像ハンドル,
     pub(in crate::vulkan::frame::record) 深度: 画像ハンドル,

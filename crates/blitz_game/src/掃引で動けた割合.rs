@@ -15,7 +15,6 @@ pub struct 動けた割合(f32);
 impl M不変Data for 動けた割合 {}
 impl MValueObject for 動けた割合 {}
 
-/// 動けた割合として受理できない値の理由。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 動けた割合の生成Error {
     範囲外,                              // 0以上1以下の有限値でない

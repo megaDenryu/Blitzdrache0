@@ -31,19 +31,16 @@ impl M不変Data for エスケープキーを受けたときの状態 {}
 impl MValueObject for エスケープキーを受けたときの状態 {}
 
 impl エスケープキーを受けたときの状態 {
-    /// ドラッグの途中かを置き換えた値。
     #[must_use]
     pub(super) fn withドラッグの途中か(self, ドラッグの途中か: bool) -> Self {
         Self { ドラッグの途中か, ..self }
     }
 
-    /// 等高線を描いている途中かを置き換えた値。
     #[must_use]
     pub(super) fn with描いている途中か(self, 描いている途中か: bool) -> Self {
         Self { 描いている途中か, ..self }
     }
 
-    /// 何かを選んでいるかを置き換えた値。
     #[must_use]
     pub(super) fn with何かを選んでいるか(self, 何かを選んでいるか: bool) -> Self {
         Self { 何かを選んでいるか, ..self }

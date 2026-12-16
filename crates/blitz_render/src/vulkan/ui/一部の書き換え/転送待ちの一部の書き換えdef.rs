@@ -30,7 +30,6 @@ impl 転送待ちの一部の書き換え {
         self.素材.rgba8().len()
     }
 
-    /// 書き込む領域の幅の画素の数。
     pub(super) fn 幅(&self) -> u32 {
         self.素材.幅()
     }

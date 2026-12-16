@@ -8,7 +8,6 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_game_catalog::ゲームの物の型の不変の識別子;
 use blitz_prefab_editing_core::コンポーネントKind;
 
-/// 型の範囲の中身とは、型を持つゲームオブジェクト1つの型の範囲の中の、コンポーネントの種類ごとのゲームオブジェクトの数と、範囲に直接入れ子になった型のListのことである。型を持たないゲームオブジェクトは、この値を持たない。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 型の範囲の中身 {
     コンポーネントを持つゲームオブジェクトの数map: BTreeMap<コンポーネントKind, usize>, // 範囲の中で、その種類のコンポーネントを持つゲームオブジェクトの数
@@ -19,7 +18,6 @@ impl M不変Data for 型の範囲の中身 {}
 impl MValueObject for 型の範囲の中身 {}
 
 impl 型の範囲の中身 {
-    /// 数えたコンポーネントの種類ごとの数と、入れ子の型から作る。
     pub(super) fn fromコンポーネントの数と入れ子の型(
         コンポーネントを持つゲームオブジェクトの数map: BTreeMap<コンポーネントKind, usize>, 入れ子の型list: Vec<ゲームの物の型の不変の識別子>
     ) -> Self {
@@ -29,12 +27,10 @@ impl 型の範囲の中身 {
         }
     }
 
-    /// 範囲の中で、その種類のコンポーネントを持つゲームオブジェクトの数。
     pub(crate) fn コンポーネントを持つゲームオブジェクトの数(&self, 種類: &コンポーネントKind) -> usize {
         self.コンポーネントを持つゲームオブジェクトの数map.get(種類).copied().unwrap_or_default()
     }
 
-    /// 指定した型の入れ子のゲームの物が、範囲にあるか。
     pub(crate) fn 入れ子の型があるか(&self, 型: &ゲームの物の型の不変の識別子) -> bool {
         self.入れ子の型list.contains(型)
     }

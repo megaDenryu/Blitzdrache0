@@ -82,7 +82,6 @@ impl 端末セッション {
         Ok(())
     }
 
-    /// 直前に書いた行の、前フレームから残っている行末を消してから改行する。
     fn try_行末の残りを消して改行する(&mut self) -> Result<(), メニューの端末制御Error> {
         queue!(self.出力先, Clear(ClearType::UntilNewLine))?;
         write!(self.出力先, "\r\n")?;

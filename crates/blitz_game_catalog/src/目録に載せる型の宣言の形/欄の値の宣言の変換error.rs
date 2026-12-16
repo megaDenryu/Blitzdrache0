@@ -6,7 +6,6 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{有限の実数の生成Error, 空でない文字列の生成Error, 選択肢の欄の記述の生成Error};
 
-/// 欄の値の宣言の変換Errorとは、欄の型が返した欄の値の宣言を、欄の値の記述へ変換できない理由のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 欄の値の宣言の変換Error {
     /// 長さか角度の既定値が有限でない。

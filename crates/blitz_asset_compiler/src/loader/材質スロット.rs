@@ -17,7 +17,6 @@ pub(super) struct 材質スロット語彙 {
     番号一覧: Vec<Option<usize>>,
 }
 
-/// 語彙と材質集合と、材質が参照した外部ファイルの一覧。
 pub(super) struct 材質スロットの解決結果 {
     pub(super) 語彙: 材質スロット語彙,
     pub(super) 材質集合: 材質集合,

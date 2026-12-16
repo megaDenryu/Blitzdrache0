@@ -54,27 +54,22 @@ impl 仕様シート {
         )
     }
 
-    /// シートの識別子。
     pub fn 識別子(&self) -> &str {
         &self.識別子
     }
 
-    /// シート名。
     pub fn シート名(&self) -> &str {
         &self.シート名
     }
 
-    /// 共用体名。
     pub fn 共用体名(&self) -> &str {
         &self.共用体名
     }
 
-    /// シートの説明。
     pub fn 説明(&self) -> &str {
         &self.説明
     }
 
-    /// 値オブジェクトの List。
     pub fn 値オブジェクトlist(&self) -> &[値オブジェクト定義] {
         &self.値オブジェクトlist
     }
@@ -83,7 +78,6 @@ impl 仕様シート {
         self.バリアントlist.get_mut(差し替え.バリアント位置())?.try_行を差し替える(差し替え)
     }
 
-    /// バリアントの List。
     pub fn バリアントlist(&self) -> &[仕様バリアント] {
         &self.バリアントlist
     }

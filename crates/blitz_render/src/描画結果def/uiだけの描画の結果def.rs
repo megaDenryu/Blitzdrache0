@@ -6,7 +6,6 @@
 use crate::extent::提示の寸法;
 use crate::描画結果def::{描画結果, 見送り理由};
 
-/// UIだけの描画の結果とは、UIだけの描画が提示したならそのときの提示の寸法を、見送ったならその理由を持つ区別のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UIだけの描画の結果 {
     /// 提示画像の全面を黒で消去してUIを描き、この提示の寸法の提示画像を提示した。

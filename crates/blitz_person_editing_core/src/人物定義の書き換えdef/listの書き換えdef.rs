@@ -16,7 +16,6 @@ pub(crate) enum Listの書き換え<要素> {
 impl<要素: M不変Data> M不変Data for Listの書き換え<要素> {}
 impl<要素: MValueObject> MValueObject for Listの書き換え<要素> {}
 
-/// 範囲の外の位置とは、`Vec` の件数に合わなかった位置のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 範囲の外の位置 {
     位置: usize,

@@ -14,7 +14,6 @@ pub struct 届ける要求 {
 }
 
 impl 届ける要求 {
-    /// Webの要求と、返事を返す送信側から作る。
     pub fn new(要求: Webの要求, 返事の送信側: oneshot::Sender<要求の返事>) -> Self {
         Self { 要求, 返事の送信側 }
     }

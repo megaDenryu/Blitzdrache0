@@ -18,29 +18,24 @@ impl M不変Data for 欄の名前と旧名 {}
 impl MValueObject for 欄の名前と旧名 {}
 
 impl 欄の名前と旧名 {
-    /// 今の名前から作る。旧名は持たない。
     pub fn from名前(名前: 欄の名前) -> Self {
         Self { 名前, 旧名list: Vec::new() }
     }
 
-    /// 旧名を1つ追加した `欄の名前と旧名` を返す。
     #[must_use]
     pub fn with旧名(mut self, 旧名: 欄の名前) -> Self {
         self.旧名list.push(旧名);
         self
     }
 
-    /// 今の名前。
     pub fn 名前(&self) -> &欄の名前 {
         &self.名前
     }
 
-    /// 旧名の列。
     pub fn 旧名list(&self) -> &[欄の名前] {
         &self.旧名list
     }
 
-    /// 名前が、今の名前か旧名のどれかに当たるか。
     pub fn 名前または旧名に当たるか(&self, 名前: &欄の名前) -> bool {
         self.iter名前と旧名().any(|持っている名前| 持っている名前 == 名前)
     }

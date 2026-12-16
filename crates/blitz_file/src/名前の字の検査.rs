@@ -10,7 +10,6 @@ use super::名前を作れない理由def::名前の生成Error;
 
 const 点: u8 = b'.';
 
-/// ディレクトリ名の1つとして使えるかを検査する。
 pub(crate) const fn checkディレクトリ名(名前: &str) -> Result<(), 名前の生成Error> {
     let 区切りと点の検査 = check区切りと点(名前.as_bytes());
     if 区切りと点の検査.is_err() {

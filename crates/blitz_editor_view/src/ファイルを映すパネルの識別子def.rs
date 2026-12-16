@@ -10,10 +10,8 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 const 最大の長さ: usize = 32;
 
-/// ファイルを映すパネルの識別子の生成Errorとは、文字列からファイルを映すパネルの識別子を作れなかった理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum ファイルを映すパネルの識別子の生成Error {
-    /// 空の文字列である。
     #[error("ファイルを映すパネルの識別子が空である")]
     空である,
     /// 32バイトより長い。値は文字列のバイト数。

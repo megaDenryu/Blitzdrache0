@@ -7,7 +7,6 @@ use blitz_asset_compiler::恒等の姿勢で組んだ建物;
 
 use crate::{見た目のプレハブの書き出しError, 部品のプレハブ};
 
-/// 部品のプレハブMapとは、組んだ建物が置いた部品1種類ごとの部品のプレハブを、部品IDから引ける表にしたもののことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 部品のプレハブMap {
     map: BTreeMap<部品ID, 部品のプレハブ>,

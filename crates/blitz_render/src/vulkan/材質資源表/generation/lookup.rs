@@ -15,7 +15,6 @@ use crate::vulkan::材質資源表::大域材質id::大域材質ID;
 use crate::vulkan::材質資源表::材質gpu参照::材質GPU参照;
 
 impl<画像, 付属> 資源表世代<画像, 付属> {
-    /// 永続する束が持つ材質IDを、この世代の中での位置へ解決する。
     pub(crate) fn try_解決する(&self, 材質id: 大域材質ID) -> Result<材質GPU参照, 材質資源表Error> {
         let Some(解決) = self.材質別解決.get(&材質id) else {
             return Err(材質資源表Error::未知の材質ID { 材質id: 材質id.値() });

@@ -8,7 +8,6 @@ use serde::{Deserialize, Serialize};
 
 use crate::仕様シート素データdef::仕様シート素データ;
 
-/// 仕様データの素データとは、仕様シート素データの List の通信の形のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 仕様データの素データ(Vec<仕様シート素データ>);
@@ -19,7 +18,6 @@ impl 仕様データの素データ {
         Self(ファイル.シートlist().iter().map(仕様シート素データ::from仕様シート).collect())
     }
 
-    /// 素データから仕様データを作る。
     pub fn into仕様データ(self) -> 仕様データ {
         仕様データ::new(self.0.into_iter().map(仕様シート素データ::into仕様シート).collect())
     }

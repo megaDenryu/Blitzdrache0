@@ -24,7 +24,6 @@ pub(crate) enum 拡散間接方式の起動上書き {
     環境のみで描く, // --no-ssao。世界が局所可視性補正を宣言していても環境のみで描く
 }
 
-/// 局所可視性補正の起動指定。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 局所可視性の起動指定 {
     pub(crate) 方式の上書き: 拡散間接方式の起動上書き,

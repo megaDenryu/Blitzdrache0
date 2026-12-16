@@ -9,7 +9,6 @@
 use super::vector::倍精度の三次元ベクトル;
 use super::倍精度の接触の射影に参加する点def::倍精度の接触の射影に参加する点;
 
-/// 倍精度の、1行が持つ2つの参加者に対する符号付きの勾配。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(in crate::contact) struct 倍精度の1行の2つの符号付き勾配 {
     第1の参加点: 倍精度の接触の射影に参加する点,

@@ -10,7 +10,6 @@ use crate::自動保存Error;
 use crate::自動保存の候補def::自動保存の候補;
 use 見つけた保存済みのときの自動保存のファイルdef::見つけた保存済みのときの自動保存のファイル;
 
-/// 自動保存の候補Listとは、復旧できる自動保存の候補、復旧できない理由、保存済みのときの自動保存のファイルと、検索で読めずに飛ばした項目の数をまとめた結果のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 自動保存の候補List {
     候補list: Vec<自動保存の候補>,
@@ -42,7 +41,6 @@ impl 自動保存の候補List {
         self.保存済みのときの自動保存のファイルlist.iter()
     }
 
-    /// 復旧の候補が無いか。
     pub fn 戻せるものが無いか(&self) -> bool {
         self.候補list.is_empty()
     }

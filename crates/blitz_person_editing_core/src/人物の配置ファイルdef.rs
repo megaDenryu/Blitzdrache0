@@ -15,7 +15,6 @@ impl M不変Data for 人物の配置ファイル {}
 impl MValueObject for 人物の配置ファイル {}
 
 impl 人物の配置ファイル {
-    /// 配置の List から作る。
     pub fn new(配置list: Vec<人物の配置>) -> Self {
         Self { 配置list }
     }
@@ -25,7 +24,6 @@ impl 人物の配置ファイル {
         &self.配置list
     }
 
-    /// 人物の識別子が配置に載っているか。
     pub fn 載せているか(&self, 人物: &人物の識別子) -> bool {
         self.配置list.iter().any(|配置| 配置.識別子() == 人物)
     }

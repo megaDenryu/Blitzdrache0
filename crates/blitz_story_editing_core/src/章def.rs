@@ -36,22 +36,18 @@ impl 章 {
         Self::new(識別子, 表題, 意図メモ::default(), 本文::new(vec![ブロック::from識別子の空の地の文(先頭のブロック.into識別子())]))
     }
 
-    /// 章の識別子。
     pub fn 識別子(&self) -> &章識別子 {
         &self.識別子
     }
 
-    /// 章の表題。
     pub fn 表題(&self) -> &表題 {
         &self.表題
     }
 
-    /// 章の意図メモ。
     pub fn 意図メモ(&self) -> &意図メモ {
         &self.意図メモ
     }
 
-    /// 章の本文。
     pub fn 本文(&self) -> &本文 {
         &self.本文
     }

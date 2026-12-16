@@ -11,7 +11,6 @@ impl 再生の選択肢の説明 {
     pub fn from表記(説明: String) -> Self {
         Self(説明)
     }
-    /// 説明は画面へ出す表記を返す。
     pub fn 表記(&self) -> &str {
         &self.0
     }

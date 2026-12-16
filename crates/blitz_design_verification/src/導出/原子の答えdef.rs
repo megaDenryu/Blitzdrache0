@@ -12,32 +12,26 @@ pub(super) struct 原子の答え {
 }
 
 impl 原子の答え {
-    /// 成り立った束縛の一覧と欠けの一覧から組む。
     pub(super) fn new(束縛一覧: Vec<束縛>, 欠け一覧: Vec<導出の欠落>) -> Self {
         Self { 束縛一覧, 欠け一覧 }
     }
 
-    /// 欠けを出さずに成り立った束縛の一覧だけから組む。
     pub(super) fn from束縛一覧(束縛一覧: Vec<束縛>) -> Self {
         Self::new(束縛一覧, Vec::new())
     }
 
-    /// 束縛を残さず、欠けを1件だけ持つ答えを組む。
     pub(super) fn from欠け1件(欠け: 導出の欠落) -> Self {
         Self::new(Vec::new(), vec![欠け])
     }
 
-    /// 成り立った束縛を後ろへ足す。
     pub(super) fn 束縛を足す(&mut self, 束縛一覧: impl IntoIterator<Item = 束縛>) {
         self.束縛一覧.extend(束縛一覧);
     }
 
-    /// 表記を読めずに落とした箇所を1件、後ろへ足す。
     pub(super) fn 欠けを足す(&mut self, 欠け: 導出の欠落) {
         self.欠け一覧.push(欠け);
     }
 
-    /// 別の束縛から得た答えを後ろへ併せる。
     pub(super) fn 併せる(&mut self, 他: Self) {
         self.束縛一覧.extend(他.束縛一覧);
         self.欠け一覧.extend(他.欠け一覧);

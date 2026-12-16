@@ -31,13 +31,11 @@ impl 材質 {
         }
     }
 
-    /// 名前を置き換えた材質。
     #[must_use]
     pub fn with名前(self, 名前: 材質の名前) -> Self {
         Self { 名前, ..self }
     }
 
-    /// 基本色を置き換えた材質。
     #[must_use]
     pub fn with基本色(self, 基本色: 線形の色) -> Self {
         Self { 基本色, ..self }
@@ -49,13 +47,11 @@ impl 材質 {
         Self { 基本色の画像, ..self }
     }
 
-    /// 粗さを置き換えた材質。
     #[must_use]
     pub fn with粗さ(self, 粗さ: 材質の係数) -> Self {
         Self { 粗さ, ..self }
     }
 
-    /// 金属度を置き換えた材質。
     #[must_use]
     pub fn with金属度(self, 金属度: 材質の係数) -> Self {
         Self { 金属度, ..self }
@@ -68,27 +64,22 @@ impl 材質 {
         Self { 基本色の画像, ..self }
     }
 
-    /// 材質の名前。
     pub fn 名前(&self) -> &材質の名前 {
         &self.名前
     }
 
-    /// 線形の基本色。
     pub fn 基本色(&self) -> 線形の色 {
         self.基本色
     }
 
-    /// 基本色の画像の識別子。無ければ None を返す。
     pub fn 基本色の画像(&self) -> Option<画像の識別子> {
         self.基本色の画像
     }
 
-    /// 粗さ。
     pub fn 粗さ(&self) -> 材質の係数 {
         self.粗さ
     }
 
-    /// 金属度。
     pub fn 金属度(&self) -> 材質の係数 {
         self.金属度
     }

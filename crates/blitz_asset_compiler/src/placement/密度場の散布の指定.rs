@@ -15,7 +15,6 @@ use super::地面の好み::{傾きの好み, 地表への置き方Kind};
 use super::散布の範囲::{出現割合の範囲, 大きさの範囲};
 use crate::error::散布のコンパイルError;
 
-/// 密度場で散らす様式の指定。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 密度場の散布 {
     pub 走査の列数: u8, // チャンクの1辺をいくつの走査の区画へ分けるか

@@ -17,7 +17,6 @@ impl Default for 扉の開く角度 {
 }
 
 impl 扉の開く角度 {
-    /// 角度。
     pub fn ラジアン(&self) -> ラジアン {
         self.0
     }

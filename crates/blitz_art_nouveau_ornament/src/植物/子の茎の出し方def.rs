@@ -18,14 +18,12 @@ impl M不変Data for 終点を指す出し方 {}
 impl MValueObject for 終点を指す出し方 {}
 
 impl 終点を指す出し方 {
-    /// 終点だけを決めた出し方を作る。
     pub const fn from終点(終点: 割合の点) -> Self {
         Self {
             終点, 先端の向き: None, 曲がり: None
         }
     }
 
-    /// 先端の向きを決めた出し方。
     #[must_use]
     pub const fn with先端の向き(&self, 先端の向き: 角) -> Self {
         Self {
@@ -39,7 +37,6 @@ impl 終点を指す出し方 {
         Self { 曲がり: Some(曲がり), ..*self }
     }
 
-    /// 終点。
     pub const fn 終点(&self) -> 割合の点 {
         self.終点
     }
@@ -91,7 +88,6 @@ impl 長さと向きで指す出し方 {
     }
 }
 
-/// 子の茎の出し方とは、子の茎の先をどう決めるかの2通り(終点を指す・長さと向きで指す)のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 子の茎の出し方 {
     /// パネルの中の決まった点で指す。

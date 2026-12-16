@@ -18,7 +18,6 @@ impl コンポーネントの不変の識別子 {
         Self(文字列)
     }
 
-    /// 識別子の文字列。
     pub const fn as文字列(&self) -> &'static str {
         self.0
     }

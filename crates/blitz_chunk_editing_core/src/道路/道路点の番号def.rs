@@ -11,12 +11,10 @@ impl M不変Data for 道路点の番号 {}
 impl MValueObject for 道路点の番号 {}
 
 impl 道路点の番号 {
-    /// 制御点の列の中の添字から作る。
     pub const fn new(添字: usize) -> Self {
         Self(添字)
     }
 
-    /// 制御点の列の中の添字。
     pub fn 添字(&self) -> usize {
         self.0
     }

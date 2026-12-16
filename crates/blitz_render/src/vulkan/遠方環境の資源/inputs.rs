@@ -10,7 +10,6 @@ use ash::vk;
 
 use crate::vulkan::sync::進行中フレーム数;
 
-/// 1本のコンピュートパスが束縛する資源と計算の発行の大きさ。
 pub(crate) struct 遠方環境の生成入力 {
     pub(crate) pipeline: vk::Pipeline,
     pub(crate) layout: vk::PipelineLayout,

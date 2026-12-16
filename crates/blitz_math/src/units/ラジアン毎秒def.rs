@@ -8,7 +8,6 @@ use super::ラジアン;
 use super::単位の量の生成Error;
 use super::秒;
 
-/// ラジアン毎秒単位の角速度。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 #[repr(transparent)]
 pub struct ラジアン毎秒(f32);

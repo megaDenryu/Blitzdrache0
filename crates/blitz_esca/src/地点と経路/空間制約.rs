@@ -20,7 +20,6 @@ use super::開閉の状態::経路の開閉の状態;
 use crate::平面の幾何::多角形::単純多角形;
 use crate::平面の幾何::点と線分::平面の点;
 
-/// 地図の区域と、その地図で確認した経路の開閉の状態。
 #[derive(Clone)]
 pub struct 区域の空間制約 {
     地図: Arc<地点と経路のグラフ>,
@@ -75,7 +74,6 @@ impl 区域の空間制約 {
     }
 }
 
-/// 点から地点を1つに決められなかった理由。
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum 点を含む地点の検索Error {
     #[error("点がどの区域にも入らない(世界の外である)")]

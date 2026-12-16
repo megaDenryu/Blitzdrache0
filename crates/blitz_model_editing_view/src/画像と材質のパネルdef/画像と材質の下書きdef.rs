@@ -14,7 +14,6 @@ use super::色の成分def::色の成分;
 /// 空の画像の初期の一辺の画素数。
 const 空の画像の初期の一辺: u32 = 256;
 
-/// 画像と材質の下書きとは、空の画像の名前と寸法と色と、新しい材質の名前のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 画像と材質の下書き {
     空の画像の名前: String,
@@ -43,27 +42,22 @@ impl Default for 画像と材質の下書き {
 }
 
 impl 画像と材質の下書き {
-    /// 空の画像の名前の下書き。
     pub(crate) fn 空の画像の名前(&self) -> &str {
         &self.空の画像の名前
     }
 
-    /// 空の画像の寸法の下書き。
     pub(crate) fn 空の画像の寸法(&self) -> 画像の寸法 {
         self.空の画像の寸法
     }
 
-    /// 空の画像の色の下書き。
     pub(crate) fn 空の画像の色(&self) -> 画素の色 {
         self.空の画像の色
     }
 
-    /// 新しい材質の名前の下書き。
     pub(crate) fn 新しい材質の名前(&self) -> &str {
         &self.新しい材質の名前
     }
 
-    /// 空の画像の名前を置き換えた値。
     #[must_use]
     pub(crate) fn with空の画像の名前(&self, 名前: String) -> Self {
         Self { 空の画像の名前: 名前, ..self.clone() }
@@ -85,7 +79,6 @@ impl 画像と材質の下書き {
         })
     }
 
-    /// 空の画像の色の、1つの成分を置き換えた値。
     #[must_use]
     pub(crate) fn with空の画像の色の成分(&self, 成分: 色の成分, 値: u8) -> Self {
         let 色 = match 成分 {
@@ -96,7 +89,6 @@ impl 画像と材質の下書き {
         Self { 空の画像の色: 色, ..self.clone() }
     }
 
-    /// 新しい材質の名前を置き換えた値。
     #[must_use]
     pub(crate) fn with新しい材質の名前(&self, 名前: String) -> Self {
         Self {

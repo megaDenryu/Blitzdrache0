@@ -6,13 +6,11 @@
 //! 情報を落とさずf32へ写せる幅だからである。
 //! 参照: `_doc/設計/時間の規律.md`「判断3」。
 
-/// その描画で進める固定刻みの本数。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 #[repr(transparent)]
 pub struct 進める刻み数(u16);
 
 impl 進める刻み数 {
-    /// その描画で進める本数を、0本も表せる値にする。
     pub fn new(本数: u16) -> Self {
         Self(本数)
     }
@@ -37,7 +35,6 @@ impl 進める刻み数 {
         self.0
     }
 
-    /// 本数ぶんの倍率。基本刻みへ掛けてその描画で進む時間を作る。
     pub(super) fn to倍率(self) -> f32 {
         f32::from(self.0)
     }

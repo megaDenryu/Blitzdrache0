@@ -6,7 +6,6 @@ use sengen_egui::入力の部品;
 
 use super::選択肢の一覧を宣言するマクロ::選択肢の一覧を宣言する;
 
-/// 入力の行とは、カタログが並べる、`入力の部品` の選択肢1つに当たる行のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum 入力の行 {
     ボタン,
@@ -40,7 +39,6 @@ impl MValueObject for 入力の行 {}
     }
 }
 
-/// 入力の部品の選択肢に対応する行を判定する。
 pub(crate) fn 入力の部品の行を判定する<M>(部品: &入力の部品<M>) -> 入力の行 {
     match 部品 {
         入力の部品::ボタン(_) => 入力の行::ボタン,

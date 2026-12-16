@@ -11,7 +11,6 @@ use blitz_math::{メートル, メートル毎秒, ローカル, ワールド, �
 
 use crate::剛体の状態と作用::運動状態;
 
-/// 接触点集合を作る形1つの、その細分の運動と大きさ。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(in crate::contact) struct 接触生成の余白を導く形の運動 {
     並進速度: 速度<ワールド>,

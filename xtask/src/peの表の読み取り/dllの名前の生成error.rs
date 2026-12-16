@@ -2,12 +2,9 @@
 
 use std::fmt;
 
-/// DLLの名前を作れなかった理由。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DLLの名前の生成Error {
-    /// 文字列に、ASCIIでない文字がある。
     ASCIIでない {
-        /// 受け取った文字列。
         文字列: String,
     },
 }

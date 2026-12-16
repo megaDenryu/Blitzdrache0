@@ -21,7 +21,6 @@ pub struct 混合則の組み立て {
 }
 
 impl 混合則の組み立て {
-    /// 表面物性も上書きも1つも持たない積み上げ。
     pub fn new() -> Self {
         Self::default()
     }

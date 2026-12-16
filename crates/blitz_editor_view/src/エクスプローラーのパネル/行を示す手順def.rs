@@ -25,7 +25,6 @@ impl 行を示す手順 {
         })
     }
 
-    /// 選ぶ行の表記。
     pub(super) fn 行の表記(&self) -> &str {
         &self.行の表記
     }
@@ -35,7 +34,6 @@ impl 行を示す手順 {
         &self.開くフォルダーlist
     }
 
-    /// 絞り込みの文字を消すか。
     pub(super) fn 絞り込みを消すか(&self) -> bool {
         self.絞り込みを消すか
     }

@@ -5,10 +5,8 @@ use blitz_chunk_editing_core::{世界のファイル, 世界のファイルComma
 use blitz_design::{MValueObject, M不変Data};
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
-/// 世界の木のゲームオブジェクトへの操作とは、選んでいる世界のインスタンスを消すか複製するかの、世界の木への操作のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 世界の木のゲームオブジェクトへの操作 {
-    /// 識別子のインスタンスを消す。
     消す(ゲームオブジェクトの識別子),
     /// 識別子のインスタンスを、同じチャンクの元の次の位置へ複製する。
     複製する(ゲームオブジェクトの識別子),

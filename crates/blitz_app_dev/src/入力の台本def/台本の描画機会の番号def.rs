@@ -11,7 +11,6 @@ impl M不変Data for 台本の描画機会の番号 {}
 impl MValueObject for 台本の描画機会の番号 {}
 
 impl 台本の描画機会の番号 {
-    /// 台本の行に書いた番号から作る。
     pub(super) fn from番号(番号: u64) -> Self {
         Self(番号)
     }

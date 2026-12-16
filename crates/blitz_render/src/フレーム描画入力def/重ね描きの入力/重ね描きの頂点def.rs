@@ -6,7 +6,6 @@ use blitz_math::大域ワールド位置;
 
 use super::重ね描きの色;
 
-/// 重ね描きの頂点1つ。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 重ね描きの頂点 {
     位置: 大域ワールド位置,
