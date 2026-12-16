@@ -10,7 +10,13 @@ mod 木に出すファイルdef;
 mod 木の組み方def;
 #[path = "プロジェクトの木/木の行def.rs"]
 mod 木の行def;
+#[path = "プロジェクトの木/木の行の部品の木.rs"]
+mod 木の行の部品の木;
+#[path = "プロジェクトの木/種類の記号の出し方kind.rs"]
+mod 種類の記号の出し方kind;
 
 pub use 木に出すファイルdef::木に出すファイル;
 pub use 木の組み方def::木の組み方;
 pub use 木の行def::木の行;
+pub(crate) use 木の行の部品の木::{名前の選択ボタンを組む, 行の横並びを組む};
+pub(crate) use 種類の記号の出し方kind::種類の記号の出し方Kind;

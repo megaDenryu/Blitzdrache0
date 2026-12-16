@@ -36,6 +36,11 @@ impl ツールバーの構成 {
         初めの構成::初めの構成の行(宣言list).into_iter().fold(Self { 項目list: Vec::new() }, |構成, 行| 構成.with末尾へ行を足した構成(行))
     }
 
+    /// 初めて起動したときに、ツールバーへ左から並べる操作。UI のカタログが、製品と同じ順の見本を並べるために読む。
+    pub fn 初めの構成の操作list() -> impl Iterator<Item = 画面から求めた操作> {
+        初めの構成::初めの構成の操作list()
+    }
+
     /// 保存した保存キーlistから作る。宣言Listに無い保存キーも、知らない保存キーとして元の位置に持つ。同じ保存キーが2回あれば、後のほうを捨てる。空の構成は空のツールバーである。
     pub fn from保存キーlist<'キー>(宣言list: &エディターの操作の宣言List, 保存キーlist: impl IntoIterator<Item = &'キー str>) -> Self {
         let mut 構成 = Self { 項目list: Vec::new() };

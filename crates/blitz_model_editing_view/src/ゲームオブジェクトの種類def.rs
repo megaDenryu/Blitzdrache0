@@ -3,6 +3,7 @@
 //! 参照: `_doc/設計/パーツとゲームの物の木.md` の判断8。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_view::記号;
 use blitz_prefab_editing_core::ゲームオブジェクト;
 
 /// ゲームオブジェクトの種類とは、ゲームオブジェクトが整理用か、形を持たない Transform付きか、形を持つ Transform付きか、プレハブのインスタンスかの区別のことである。
@@ -34,13 +35,13 @@ impl ゲームオブジェクトの種類 {
         }
     }
 
-    /// 木の一覧の行に出す種類の記号。整理用は「◇」、形を持つ Transform付きは「■」、形を持たない Transform付きは「◆」、プレハブのインスタンスは「◎」である。
-    pub(crate) fn 記号(self) -> &'static str {
+    /// 木の一覧の行に出す種類の記号。整理用・形を持つ Transform付き・形を持たない Transform付き・プレハブのインスタンスが、それぞれの記号を持つ。
+    pub(crate) fn 記号(self) -> 記号 {
         match self {
-            Self::プレハブのインスタンス => "◎",
-            Self::整理用 => "◇",
-            Self::形を持つTransform付き => "■",
-            Self::形を持たないTransform付き => "◆",
+            Self::プレハブのインスタンス => 記号::プレハブのインスタンス,
+            Self::整理用 => 記号::整理用のゲームオブジェクト,
+            Self::形を持つTransform付き => 記号::形を持つゲームオブジェクト,
+            Self::形を持たないTransform付き => 記号::形を持たないゲームオブジェクト,
         }
     }
 
