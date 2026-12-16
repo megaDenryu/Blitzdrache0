@@ -20,8 +20,8 @@ use blitz_scene_conversion::{台帳へ戻す発行受け皿, 描画入力の変�
 use super::シーンビューが映すモデルdef::シーンビューが映すモデル;
 use super::シーンビューが映す地面def::シーンビューが映す地面;
 use super::モデルの表示を揃えるresult::モデルの表示を揃えるResult;
-use super::置いた建物と動物の表示def::置いた建物と動物の表示;
 use super::映す側;
+use super::置いた建物と動物の表示def::置いた建物と動物の表示;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::シーンビューdef::映しているモデルの有無;

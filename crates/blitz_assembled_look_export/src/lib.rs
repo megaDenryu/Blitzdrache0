@@ -42,10 +42,10 @@ mod 見た目のプレハブの書き出しerror;
 mod 見た目の持ち主kind;
 #[path = "読めなかったプレハブdef.rs"]
 mod 読めなかったプレハブdef;
-#[path = "部品のプレハブmap.rs"]
-mod 部品のプレハブmap;
 #[path = "部品のプレハブdef.rs"]
 mod 部品のプレハブdef;
+#[path = "部品のプレハブmap.rs"]
+mod 部品のプレハブmap;
 #[path = "部品のプレハブの識別子def.rs"]
 mod 部品のプレハブの識別子def;
 
@@ -67,6 +67,6 @@ pub use 見た目のプレハブの書き出しdef::見た目のプレハブの�
 pub use 見た目のプレハブの書き出しerror::見た目のプレハブの書き出しError;
 pub use 見た目の持ち主kind::見た目の持ち主Kind;
 pub use 読めなかったプレハブdef::読めなかったプレハブ;
-pub use 部品のプレハブmap::部品のプレハブMap;
 pub use 部品のプレハブdef::部品のプレハブ;
+pub use 部品のプレハブmap::部品のプレハブMap;
 pub use 部品のプレハブの識別子def::部品のプレハブの識別子;

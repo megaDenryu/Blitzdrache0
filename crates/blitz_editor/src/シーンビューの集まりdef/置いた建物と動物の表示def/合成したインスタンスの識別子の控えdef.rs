@@ -17,8 +17,7 @@ pub(super) struct 合成したインスタンスの識別子の控え {
 impl Default for 合成したインスタンスの識別子の控え {
     fn default() -> Self {
         Self {
-            識別子map: BTreeMap::new(),
-            次の番号: Some(1),
+            識別子map: BTreeMap::new(), 次の番号: Some(1)
         }
     }
 }

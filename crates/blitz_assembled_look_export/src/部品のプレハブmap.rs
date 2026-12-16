@@ -2,8 +2,8 @@
 
 use std::collections::BTreeMap;
 
-use blitz_asset_compiler::恒等の姿勢で組んだ建物;
 use blitz_assembly::部品ID;
+use blitz_asset_compiler::恒等の姿勢で組んだ建物;
 
 use crate::{見た目のプレハブの書き出しError, 部品のプレハブ};
 

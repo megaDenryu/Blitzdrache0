@@ -1,8 +1,8 @@
 //! 起動引数を解析し、どのプロジェクトフォルダーへ、どの材料のソースルートから、既にあるファイルをどう扱って書くかを読み取る。
 //! 相対パスは、利用者の作業ディレクトリを基準に絶対パスへ変換する。この入口で相対パスを絶対パスへ変換するのは、この1か所だけである。
 
-use blitz_asset_compiler::ソースルート;
 use blitz_assembled_look_export::既存の見た目のプレハブの扱い;
+use blitz_asset_compiler::ソースルート;
 use blitz_file::絶対ディレクトリパス;
 
 pub(super) const 使い方: &str = "使い方: cargo xtask building-prefabs --project <プロジェクトフォルダー> [--上書き] [--assets <材料のソースルート>]
