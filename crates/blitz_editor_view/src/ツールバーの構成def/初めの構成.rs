@@ -33,13 +33,14 @@ const 初めの構成の項目LIST: [初めの構成の項目; 17] = [
     編集モードを選ぶ操作(9),
 ];
 
+/// 初めて起動したときに、ツールバーへ左から並べる操作。
+pub(super) fn 初めの構成の操作list() -> impl Iterator<Item = 画面から求めた操作> {
+    初めの構成の項目LIST.into_iter().map(|項目| match 項目 {
+        初めの構成の項目::組み込みの操作(操作) => 操作,
+    })
+}
+
 /// 初めて起動したときに、ツールバーへ左から並べる行。宣言Listに無い操作の行は並べない。
 pub(super) fn 初めの構成の行(宣言list: &エディターの操作の宣言List) -> Vec<&エディターの操作の宣言> {
-    let mut 行list = Vec::new();
-    for 項目 in 初めの構成の項目LIST {
-        match 項目 {
-            初めの構成の項目::組み込みの操作(操作) => 行list.extend(宣言list.find操作の行(操作)),
-        }
-    }
-    行list
+    初めの構成の操作list().filter_map(|操作| 宣言list.find操作の行(操作)).collect()
 }
