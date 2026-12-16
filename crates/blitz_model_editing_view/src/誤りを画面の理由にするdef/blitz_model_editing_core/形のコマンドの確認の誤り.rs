@@ -3,9 +3,9 @@
 use blitz_editor_view::{画面に出す理由, 画面の文, 画面の案内};
 use blitz_model_editing_core::{形のコマンドの仮の適用Error, 形のコマンドの確認Error};
 
-use super::super::モデル編集の読み替え;
+use super::super::モデル編集の案内の持ち主;
 
-impl 画面に出す理由<モデル編集の読み替え> for 形のコマンドの確認Error {
+impl 画面に出す理由<モデル編集の案内の持ち主> for 形のコマンドの確認Error {
     fn 画面への案内(&self) -> 画面の案内 {
         match self {
             Self::層の識別子が次に発行する識別子と違う { .. } | Self::層の識別子を使い切った { .. } => 画面の案内::想定外の失敗(),
@@ -30,7 +30,7 @@ impl 画面に出す理由<モデル編集の読み替え> for 形のコマン�
     }
 }
 
-impl 画面に出す理由<モデル編集の読み替え> for 形のコマンドの仮の適用Error {
+impl 画面に出す理由<モデル編集の案内の持ち主> for 形のコマンドの仮の適用Error {
     fn 画面への案内(&self) -> 画面の案内 {
         match self {
             Self::確認に落ちた(理由) => 理由.画面への案内(),

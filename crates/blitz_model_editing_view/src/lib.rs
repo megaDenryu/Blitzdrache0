@@ -30,7 +30,7 @@ mod 誤りを画面の理由にするdef;
 mod 送った区画list;
 pub use ファイル付きの仮に塗った画像def::ファイル付きの仮に塗った画像;
 pub use 仮の区画を重ねた画像def::仮の区画を重ねた画像;
-pub use 誤りを画面の理由にするdef::モデル編集の読み替え;
+pub use 誤りを画面の理由にするdef::モデル編集の案内の持ち主;
 pub use 送った区画list::{送った区画List, 違う区画};
 
 #[path = "uvのパネルdef.rs"]

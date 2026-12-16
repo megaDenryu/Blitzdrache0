@@ -3,9 +3,9 @@
 use blitz_editor_view::{画面に出す理由, 画面の案内};
 use blitz_form_version_json::JSONのparseError;
 
-use super::エディターの読み替え;
+use super::エディターの案内の持ち主;
 
-impl 画面に出す理由<エディターの読み替え> for JSONのparseError {
+impl 画面に出す理由<エディターの案内の持ち主> for JSONのparseError {
     fn 画面への案内(&self) -> 画面の案内 {
         画面の案内::from定数("ファイルの内容が正しい形で書かれていません。", "ファイルが壊れていないか確認してください。バックアップがあれば、そのファイルを使ってください。")
     }

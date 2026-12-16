@@ -3,9 +3,9 @@
 use blitz_editor_view::{画面に出す理由, 画面の案内};
 use blitz_scene_conversion::描画入力の変換Error;
 
-use super::モデル編集の読み替え;
+use super::モデル編集の案内の持ち主;
 
-impl 画面に出す理由<モデル編集の読み替え> for 描画入力の変換Error {
+impl 画面に出す理由<モデル編集の案内の持ち主> for 描画入力の変換Error {
     fn 画面への案内(&self) -> 画面の案内 {
         画面の案内::想定外の失敗()
     }

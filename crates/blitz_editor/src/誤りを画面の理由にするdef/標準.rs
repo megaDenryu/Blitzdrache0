@@ -6,9 +6,9 @@ use blitz_editor_core::ルートの生成Error;
 use blitz_editor_view::{画面に出す理由, 画面の文, 画面の案内};
 use std::io::ErrorKind;
 
-use super::エディターの読み替え;
+use super::エディターの案内の持ち主;
 
-impl 画面に出す理由<エディターの読み替え> for std::io::Error {
+impl 画面に出す理由<エディターの案内の持ち主> for std::io::Error {
     fn 画面への案内(&self) -> 画面の案内 {
         // io::ErrorKind は網羅を型で保証できない外部の列挙なので、残りは `_` で受ける。
         let (理由, 次にすること) = match self.kind() {
@@ -30,13 +30,13 @@ impl 画面に出す理由<エディターの読み替え> for std::io::Error {
     }
 }
 
-impl 画面に出す理由<エディターの読み替え> for serde_json::Error {
+impl 画面に出す理由<エディターの案内の持ち主> for serde_json::Error {
     fn 画面への案内(&self) -> 画面の案内 {
         画面の案内::from定数("ファイルの内容が正しい形で書かれていません。", "ファイルが壊れていないか確認してください。バックアップがあれば、そのファイルを使ってください。")
     }
 }
 
-impl 画面に出す理由<エディターの読み替え> for ルートの生成Error {
+impl 画面に出す理由<エディターの案内の持ち主> for ルートの生成Error {
     fn 画面への案内(&self) -> 画面の案内 {
         match self {
             Self::実行ファイルの場所が分からない { .. } | Self::ビルドの出力先が見つからない { .. } => {

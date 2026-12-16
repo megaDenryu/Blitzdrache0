@@ -4,9 +4,9 @@
 use blitz_editor_view::{画面に出す理由, 画面の案内};
 use blitz_game_dll_loader::{ゲームのDLLの操作Error, ビルドの照合Error};
 
-use super::エディターの読み替え;
+use super::エディターの案内の持ち主;
 
-impl 画面に出す理由<エディターの読み替え> for ゲームのDLLの操作Error {
+impl 画面に出す理由<エディターの案内の持ち主> for ゲームのDLLの操作Error {
     fn 画面への案内(&self) -> 画面の案内 {
         match self {
             Self::照合(照合) => 照合.画面への案内(),
@@ -19,7 +19,7 @@ impl 画面に出す理由<エディターの読み替え> for ゲームのDLL�
     }
 }
 
-impl 画面に出す理由<エディターの読み替え> for ビルドの照合Error {
+impl 画面に出す理由<エディターの案内の持ち主> for ビルドの照合Error {
     fn 画面への案内(&self) -> 画面の案内 {
         match self {
             Self::未対応のOS => 画面の案内::from定数("この OS では、再生に使うゲームのDLLを照合できません。", "Windows のエディターで「再生する」をもう一度押してください。"),

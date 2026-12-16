@@ -5,21 +5,21 @@ use blitz_editor_view::{画面に出す理由, 画面の案内};
 use blitz_editor_web_core::要求の処理Error;
 use blitz_editor_web_core::{道具の登録Error, 道具の種類の名前の生成Error};
 
-use super::エディターの読み替え;
+use super::エディターの案内の持ち主;
 
-impl 画面に出す理由<エディターの読み替え> for 道具の登録Error {
+impl 画面に出す理由<エディターの案内の持ち主> for 道具の登録Error {
     fn 画面への案内(&self) -> 画面の案内 {
         画面の案内::想定外の失敗()
     }
 }
 
-impl 画面に出す理由<エディターの読み替え> for 道具の種類の名前の生成Error {
+impl 画面に出す理由<エディターの案内の持ち主> for 道具の種類の名前の生成Error {
     fn 画面への案内(&self) -> 画面の案内 {
         画面の案内::想定外の失敗()
     }
 }
 
-impl 画面に出す理由<エディターの読み替え> for 要求の処理Error {
+impl 画面に出す理由<エディターの案内の持ち主> for 要求の処理Error {
     fn 画面への案内(&self) -> 画面の案内 {
         match self {
             Self::保存できない(失敗) => 失敗.画面への案内(),
