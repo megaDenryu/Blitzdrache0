@@ -23,7 +23,7 @@ impl 箱で描く理由 {
                 None => {}
             }
         }
-        Self::全部は描けなかった(止まった所.map_or_else(Vec::new, |所| 所.calc描けなかった理由list(管理)))
+        Self::全部は描けなかった(止まった所.map_or_else(Vec::new, |所| blitz_model_editing_view::calc描画用の参照先を描けなかった理由list(所, 管理)))
     }
 
     pub(super) fn to理由の文(&self) -> 画面の文 {

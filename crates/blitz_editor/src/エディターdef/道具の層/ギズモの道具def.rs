@@ -158,7 +158,7 @@ impl ギズモの道具 {
     fn setドラッグ(&mut self, ドラッグ: Option<ギズモのドラッグ>, 借りるもの: &mut 道具が借りるもの<'_>) -> Option<ギズモのドラッグ> {
         let 仮 = ドラッグ.as_ref().and_then(ギズモのドラッグ::配置情報の仮のtransform);
         let 世界 = 借りるもの.開いた.読む(&借りるもの.開いているファイルの管理).map(開いている編集ファイル::ファイル);
-        借りるもの.表示.setギズモの仮のtransform(仮.zip(世界).map(|(仮, 世界)| 仮.with描画の根(世界.高さの格子())));
+        借りるもの.表示.setギズモの仮のtransform(仮.zip(世界).map(|(仮, 世界)| blitz_chunk_editing_core::calc地表に合わせた仮の配置(仮, 世界.高さの格子())));
         std::mem::replace(&mut self.ドラッグ, ドラッグ)
     }
 

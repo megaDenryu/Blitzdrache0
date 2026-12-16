@@ -56,6 +56,7 @@ pub use 建物の取り消しの材料def::建物の取り消しの材料;
 pub use 建物の固有の欄def::建物の固有の欄;
 pub use 建物の基礎の半径def::建物の基礎の半径;
 pub use 建物の外接箱def::建物の外接箱;
+pub use 建物の根の高さ::calc地表に合わせた仮の配置;
 pub use 建物の確認error::建物の確認Error;
 pub use 建物の識別子def::建物の識別子;
 pub use 建物の配置def::建物の配置;

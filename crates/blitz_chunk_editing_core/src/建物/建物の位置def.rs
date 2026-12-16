@@ -18,6 +18,12 @@ impl M不変Data for 建物の位置 {}
 impl MValueObject for 建物の位置 {}
 
 impl 建物の位置 {
+    pub(super) fn find描画の根(&self, 範囲: &チャンクの格子点の範囲, 格子: &世界の高さの格子) -> Option<大域ワールド位置> {
+        let 高さ = super::建物の根の高さ::find地表の三角形の高さ(self, 範囲, 格子)?;
+        let 位置 = self.to大域ワールド位置(範囲);
+        Some(大域ワールド位置::new(位置.x(), 大域メートル::fromメートル(高さ), 位置.z()))
+    }
+
     /// 水平の位置と高さがどれも有限であることを検査して作る。
     pub fn try_new(水平の位置: チャンクの北西の角から測った水平の位置, 高さ: メートル) -> Result<Self, 建物の確認Error> {
         let 有限か = 水平の位置.東へ測った長さ().値().is_finite() && 水平の位置.南へ測った長さ().値().is_finite() && 高さ.値().is_finite();
