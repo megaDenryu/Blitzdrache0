@@ -3,19 +3,20 @@
 //! rfd を呼ぶのは `ファイルの選び方` の1か所という判断19の考え方に従い、この局面も `ファイルの選び方` の子として置く。ダイアログへの決め打ちの答えを使う起動は、人が答える画面を持たないため、何も出さない。
 //! 参照: `_doc/設計/起動と複数プロジェクトの実装の設計.md`「判断5」、`_doc/設計/ネイティブ版エディターのログ.md`「致命的な失敗の通知」。
 
+use crate::画面の文;
 use rfd::{MessageButtons, MessageDialog, MessageLevel};
 
 use super::ファイルの選び方;
 
 impl ファイルの選び方 {
     /// エディターが起動できなかったこと(プロジェクトを開けなかったこと・イベントループやウインドウを作れなかったことを含む)を、理由を含む文で知らせる。OS 標準の画面は、利用者が閉じるまで呼び出したスレッドを止める。
-    pub fn 起動できなかったことを知らせる(&self, 理由の文: &str) {
+    pub fn 起動できなかったことを知らせる(&self, 理由の文: &画面の文) {
         match self {
             Self::OS標準の画面で選ぶ => {
                 MessageDialog::new()
                     .set_level(MessageLevel::Error)
-                    .set_title("エディターを起動できない")
-                    .set_description(理由の文)
+                    .set_title("エディターの終了")
+                    .set_description(理由の文.as表示する文字())
                     .set_buttons(MessageButtons::Ok)
                     .show();
             }

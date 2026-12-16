@@ -4,6 +4,7 @@
 #[path = "木に出すファイルの分類def/見出しと開けない理由def.rs"]
 mod 見出しと開けない理由def;
 
+use blitz_editor_view::画面の文;
 use std::collections::{BTreeMap, BTreeSet};
 
 use blitz_editor_core::{ファイルの位置の種類Kind, プロジェクトの中身のファイル, 種類の登録簿とプロジェクトフォルダー};
@@ -52,7 +53,7 @@ impl 木に出すファイルの分類 {
         };
         let 木のファイル = 木に出すファイル::new(ファイル.位置().clone(), ファイル.自動保存(), 見出しと理由.見出し().to_owned(), 見出しと理由.記号());
         match 見出しと理由.開けない理由() {
-            Some(理由) => 木のファイル.with開けない理由(理由.to_owned()),
+            Some(理由) => 木のファイル.with開けない理由(画面の文::from定数(理由)),
             None => 木のファイル,
         }
     }

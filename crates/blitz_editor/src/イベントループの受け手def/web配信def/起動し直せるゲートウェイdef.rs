@@ -13,11 +13,12 @@ mod ゲートウェイの起動し直しerror;
 #[path = "起動し直せるゲートウェイdef/設定の効いているゲートウェイdef.rs"]
 mod 設定の効いているゲートウェイdef;
 
+use blitz_editor_view::お知らせの文;
+use blitz_editor_view::{Web画面の表示, Web配信の状態, 画面の文};
 use std::sync::Arc;
 
 use blitz_editor_core::{プロジェクトの見分け, ルートの生成Error};
 use blitz_editor_gateway::{Webの画面フォルダー, ゲートウェイの起動Error, 動いているゲートウェイ, 待ち受けの設定, 待ち受け範囲, 要求の届け先, 配信のURL};
-use blitz_editor_view::{Web画面の表示, Web配信の状態};
 use blitz_editor_web_core::{変更の通知, 接続先のプロジェクト, 起動の印};
 use tokio::sync::broadcast;
 
@@ -34,7 +35,7 @@ pub(crate) struct 起動し直せるゲートウェイ {
     通知の送信側: broadcast::Sender<変更の通知>,
     画面のフォルダー: Result<Webの画面フォルダー, ルートの生成Error>, // 実行ファイルのフォルダーから求められなかったときは、その理由
     動いている: Option<設定の効いているゲートウェイ>,
-    起動できなかった理由: Option<String>, // 直近の起動が成功したか、まだ起動していなければ無い
+    起動できなかった理由: Option<お知らせの文>, // 直近の起動が成功したか、まだ起動していなければ無い
 }
 
 impl 起動し直せるゲートウェイ {
@@ -70,7 +71,7 @@ impl 起動し直せるゲートウェイ {
     /// 動いているゲートウェイがあれば止めてから、設定で起動し、配信の URL を返す。起動できなければ、ゲートウェイの無い状態のまま理由を返す。
     pub(crate) fn try_起動し直す(&mut self, 設定: 待ち受けの設定) -> Result<配信のURL, ゲートウェイの起動し直しError> {
         self.止める();
-        let 起動した = self.try_起動する(設定).inspect_err(|理由| self.起動できなかった理由 = Some(理由.to_string()))?;
+        let 起動した = self.try_起動する(設定).inspect_err(|理由| self.起動できなかった理由 = Some(理由.起動できなかったお知らせ()))?;
         let 配信のurl = 起動した.配信のurl();
         self.動いている = Some(起動した);
         self.起動できなかった理由 = None;
@@ -106,11 +107,11 @@ impl 起動し直せるゲートウェイ {
     }
 
     // ゲートウェイが動いていない理由の文。直近の起動できなかった理由があればそれを、無ければ起動を試みていない理由を言う。
-    fn 動いていない理由の文(&self, 設定を持つか: bool) -> String {
-        match (self.起動できなかった理由.as_deref(), 設定を持つか) {
-            (Some(理由), _) => format!("起動できなかった: {理由}"),
-            (None, true) => "まだ起動していない".to_string(),
-            (None, false) => "この起動はゲートウェイを動かさない".to_string(),
+    fn 動いていない理由の文(&self, 設定を持つか: bool) -> 画面の文 {
+        match (self.起動できなかった理由.as_ref(), 設定を持つか) {
+            (Some(理由), _) => 理由.画面の1行(),
+            (None, true) => 画面の文::from定数("まだ配信を始めていません。「設定を当てる」を押してください。"),
+            (None, false) => 画面の文::from定数("この起動の仕方では配信しません。"),
         }
     }
 }

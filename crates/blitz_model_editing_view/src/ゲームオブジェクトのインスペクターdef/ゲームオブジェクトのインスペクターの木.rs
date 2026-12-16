@@ -31,7 +31,7 @@ impl ゲームオブジェクトのインスペクターの描画材料 {
         let 区切り = ファイルの材料.as_ref().is_some_and(|材料| 材料.選んだもの.is_some()).then(区切り線);
         let 本体 = match ファイルの材料 {
             Some(材料) => 材料.本体を組む(組み手),
-            None => 文字表示("選んでいるものは無い。").into(),
+            None => 文字表示("何も選んでいません。").into(),
         };
         縦積み(目録の注意.into_iter().chain(件数の欄).chain(区切り).chain(std::iter::once(本体)).collect()).into()
     }

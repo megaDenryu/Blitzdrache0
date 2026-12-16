@@ -12,7 +12,8 @@ pub(super) use 再生の選択肢listを読んだ結果def::再生の選択肢Li
 mod 遊べる世界の説明の文;
 
 use blitz_editor_core::ルートの生成Error;
-use blitz_editor_view::{再生の選択肢の位置, 再生の選択肢の項目, 押せない理由の文};
+use blitz_editor_view::お知らせの文;
+use blitz_editor_view::{再生の選択肢の位置, 再生の選択肢の項目, 押せない理由の文, 画面に出す理由, 画面の文};
 use blitz_game_dll_loader::ビルドの記録の識別値;
 use blitz_world_execution::ホストが使う名前::{再生の選択肢List, 再生の選択肢の名前, 遊べる世界Kind};
 
@@ -39,12 +40,12 @@ impl 再生の選択肢Listの状態 {
     fn read再生の選択肢list(場所: Result<&ゲームの場所, &ルートの生成Error>, 選んでいた名前: Option<&再生の選択肢の名前>) -> Self {
         let 場所 = match 場所 {
             Ok(場所) => 場所,
-            Err(エラー) => return Self::読めない理由から(format!("動いているエディターの場所を読めない: {エラー}"), None),
+            Err(エラー) => return Self::読めない理由から(エラー, None),
         };
         let 記録の識別 = 場所.try_ビルドの記録の識別().ok();
         let ゲームのdll = match 場所.try_readゲームのdll() {
             Ok(ゲームのdll) => ゲームのdll,
-            Err(エラー) => return Self::読めない理由から(エラー.to_string(), 記録の識別),
+            Err(エラー) => return Self::読めない理由から(&エラー, 記録の識別),
         };
         let 再生の選択肢list = ゲームのdll.再生の選択肢list().clone();
         let 記録の識別 = ゲームのdll.ビルドの記録の識別().clone();
@@ -57,10 +58,11 @@ impl 再生の選択肢Listの状態 {
         }
     }
 
-    fn 読めない理由から(理由: String, 記録の識別: Option<ビルドの記録の識別値>) -> Self {
-        log::warn!("[blitz_editor] 再生の選択肢の一覧を読めない: {理由}");
+    fn 読めない理由から<案内の持ち主>(理由: &impl 画面に出す理由<案内の持ち主>, 記録の識別: Option<ビルドの記録の識別値>) -> Self {
+        let 文 = お知らせの文::from起きたことと理由(画面の文::from定数("再生の選択肢の一覧を読めませんでした。"), 理由);
+        log::warn!("[blitz_editor] {}", 文.ログの1行());
         Self::読めない {
-            理由: 押せない理由の文::from表記(理由),
+            理由: 押せない理由の文::from画面の文(文.画面の1行()),
             記録の識別,
         }
     }

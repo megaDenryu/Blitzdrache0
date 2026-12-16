@@ -5,11 +5,9 @@ mod 新しい宣言の計算;
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いているファイルの管理;
-use blitz_editor_view::{ファイルを映すパネルが求める操作, 画面の文};
+use blitz_editor_view::{ファイルを映すパネルが求める操作, 画面の文, 画面の理由};
 use blitz_game_catalog::{ゲームの物のtraitの不変の識別子, 目録};
 use blitz_prefab_editing_core::{プレハブCommand, 公開パラメータの名前, 公開パラメータの対象, 公開パラメータの許す範囲, 公開パラメータの識別子};
-
-use crate::誤りを画面の理由にする;
 
 use super::公開パラメータの材料の元def::find開いている参照先;
 use super::公開パラメータの範囲の端def::公開パラメータの範囲の端;
@@ -47,7 +45,7 @@ impl 公開パラメータの宣言の操作 {
                 let 宣言 = 宣言の表.get(識別子)?;
                 公開パラメータの名前::try_from文字列(入力)
                     .map(|名前| (名前 != *宣言.名前()).then(|| プレハブCommand::公開パラメータの名前と許す範囲を変える(*識別子, 名前, 宣言.許す範囲().clone())))
-                    .map_err(|理由| 理由.to画面の理由())
+                    .map_err(|理由| 画面の理由::from画面に出す理由(&理由))
             }
             Self::範囲の端を変える(識別子, 端, 入力) => {
                 let 宣言 = 宣言の表.get(識別子)?;
