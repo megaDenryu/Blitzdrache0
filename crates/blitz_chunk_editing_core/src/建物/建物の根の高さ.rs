@@ -41,19 +41,19 @@ pub(super) fn find地表の三角形の高さ(位置: &建物の位置, 範囲: 
     Some(メートル::new(面.高さ()))
 }
 
-/// ギズモで動かす建物の、絵と縁取りのためだけの値。ファイルへ渡す操作量は変更しない。動物は動かした高さをそのまま使う。
-#[must_use]
-pub fn calc地表に合わせた仮の配置(仮: 選んでいる配置情報のTransform, 格子: &世界の高さの格子) -> 選んでいる配置情報のTransform {
-    let 選んでいる配置情報のTransform::建物(_, transform) = &仮 else {
-        return 仮;
-    };
-    let Some(範囲) = find根を測る範囲(格子.区画割り(), transform.位置()) else {
-        return 仮;
-    };
-    let Ok(位置) = 建物の位置::try_from大域ワールド位置(&範囲, transform.位置()) else {
-        return 仮;
-    };
-    if let Some(根) = 位置.find描画の根(&範囲, 格子) { 仮.with位置(根) } else { 仮 }
+impl 選んでいる配置情報のTransform {
+    /// ギズモで動かしている物の、絵・縁取り・ギズモの原点のためだけの値。建物は根を地表の高さへ置き直し、動物は動かした高さをそのまま使う。ファイルへ渡す操作量は自分の値のままであり、この値を書かない。
+    #[must_use]
+    pub fn to描く置き方(&self, 格子: &世界の高さの格子) -> Self {
+        let Self::建物(_, transform) = self else {
+            return self.clone();
+        };
+        let 根 = find根を測る範囲(格子.区画割り(), transform.位置()).and_then(|範囲| {
+            let 位置 = 建物の位置::try_from大域ワールド位置(&範囲, transform.位置()).ok()?;
+            位置.find描画の根(&範囲, 格子)
+        });
+        根.map_or_else(|| self.clone(), |根| self.clone().with位置(根))
+    }
 }
 
 // 世界の木に置く座標は右と下の端を含まない。地表を測るときは最終格子点もあるので、

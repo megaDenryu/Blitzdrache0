@@ -7,6 +7,7 @@
 use std::collections::BTreeSet;
 
 use blitz_chunk_editing_core::配置情報::配置情報;
+use blitz_chunk_editing_core::世界の高さの格子;
 use blitz_engine::世界の境界箱;
 
 use crate::光線と形の交差::光線が当たったもの;
@@ -38,13 +39,14 @@ impl<識別子, 箱: 配置情報の箱> Default for 配置情報の箱List<識�
 }
 
 impl<識別子: Ord + Clone, 箱: 配置情報の箱> 配置情報の箱List<識別子, 箱> {
-    /// 映す物の配置情報のListと、映す範囲の外の選んでいる物(無ければ無い)から作る。映す範囲の外の選んでいる物がListにもあれば、Listの1件として持つ。
-    pub fn from配置情報<物>(配置情報list: impl IntoIterator<Item = 物>, 映す範囲の外の選んでいる物: Option<物>) -> Self
+    /// 映す物の配置情報のListと、映す範囲の外の選んでいる物(無ければ無い)から作る。映す範囲の外の選んでいる物がListにもあれば、Listの1件として持つ。箱は、地表の格子から求めた描く置き方に置く。
+    pub fn from配置情報<物>(配置情報list: impl IntoIterator<Item = 物>, 映す範囲の外の選んでいる物: Option<物>, 格子: &世界の高さの格子) -> Self
     where
         物: 配置情報<識別子 = 識別子, 定義の識別子 = 箱::定義, 回転 = 箱::回転, 大きさ = 箱::大きさ>,
     {
-        let list: Vec<_> = 配置情報list.into_iter().map(|物| 表示している配置情報::from配置情報(&物)).collect();
-        let 映す範囲の外の選んでいる物 = 映す範囲の外の選んでいる物.filter(|外| list.iter().all(|表示| &表示.識別子 != 外.識別子())).map(|外| 表示している配置情報::from配置情報(&外));
+        let list: Vec<_> = 配置情報list.into_iter().map(|物| 表示している配置情報::from配置情報(&物, 格子)).collect();
+        let 映す範囲の外の選んでいる物 =
+            映す範囲の外の選んでいる物.filter(|外| list.iter().all(|表示| &表示.識別子 != 外.識別子())).map(|外| 表示している配置情報::from配置情報(&外, 格子));
         Self { list, 映す範囲の外の選んでいる物 }
     }
 
@@ -93,8 +95,8 @@ impl<識別子: Ord + Clone, 箱: 配置情報の箱> 配置情報の箱List<識
 }
 
 impl<識別子: Clone, 箱: 配置情報の箱> 表示している配置情報<識別子, 箱> {
-    // 配置情報の識別子と定義と、ファイルの Transform で置いた箱から作る。
-    fn from配置情報<物>(物: &物) -> Self
+    // 配置情報の識別子と定義と、描く置き方で置いた箱から作る。
+    fn from配置情報<物>(物: &物, 格子: &世界の高さの格子) -> Self
     where
         物: 配置情報<識別子 = 識別子, 定義の識別子 = 箱::定義, 回転 = 箱::回転, 大きさ = 箱::大きさ>,
     {
@@ -102,7 +104,7 @@ impl<識別子: Clone, 箱: 配置情報の箱> 表示している配置情報<�
             識別子: 物.識別子().clone(),
             定義: 物.定義の識別子(),
             面: 箱の面::描く,
-            箱: 箱::from_transformと定義(物.transform(), 物.定義の識別子()),
+            箱: 箱::from_transformと定義(物.描く置き方(格子), 物.定義の識別子()),
         }
     }
 }
