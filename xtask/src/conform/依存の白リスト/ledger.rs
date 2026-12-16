@@ -115,7 +115,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     ],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 70] = [
+pub(super) const 白リスト: [(&str, &[&str]); 71] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -177,6 +177,21 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
             "thiserror",
         ],
     ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へベイクする。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)。blitz_audio は声をベイクする世界の指定へ渡すため。プレハブのコアと骨格のファイルのコアは、呼び手が読んだプレハブを受け取り書き出しの参照先の表を作るため、blitz_prefab_editing_export はプレハブごとに実行用のプレハブを組むため(参照: `_doc/設計/実行中のプレハブの出し入れと描画の実装の設計.md` の決め1)
+    (
+        "blitz_assembled_look_export",
+        &[
+            "blitz_assembly",
+            "blitz_asset_compiler",
+            "blitz_chunk_editing_core",
+            "blitz_design",
+            "blitz_editor_core",
+            "blitz_file",
+            "blitz_gltf_import",
+            "blitz_math",
+            "blitz_prefab_editing_core",
+            "thiserror",
+        ],
+    ), // 組んだ見た目の書き出し(開発用。配るエディターに入れず、blitz_editor から辿れない)。置ける建物と動物の見た目のプレハブを、ゲームと同じ組み立て規則(blitz_asset_compiler と blitz_assembly)で部品の glb から組み、blitz_gltf_import の取り込みでプレハブにして、プロジェクトフォルダーへ書く。blitz_chunk_editing_core は置ける建物と動物の表(定義とアセットの識別子)を読むため、blitz_editor_core はプロジェクトフォルダーと保存先を使うため。画面も描画もエディターの層も知らない(参照: `_doc/設計/置いた建物と動物を部品のモデルで描く実装の設計.md` の判断2・判断6と衝突カード1)
     (
         "blitz_prefab_editing_export",
         &[

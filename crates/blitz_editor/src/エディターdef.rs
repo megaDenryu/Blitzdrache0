@@ -96,6 +96,8 @@ pub(crate) mod 編集中のタブのファイルdef;
 mod 編集中のタブのファイルが受ける操作def;
 #[path = "エディターdef/編集中のタブのファイルの持ち主def.rs"]
 mod 編集中のタブのファイルの持ち主def;
+#[path = "エディターdef/置いた建物と動物を映す流れ.rs"]
+mod 置いた建物と動物を映す流れ;
 #[path = "エディターdef/置く点def.rs"]
 mod 置く点def;
 #[path = "エディターdef/置く点の生成error.rs"]
