@@ -12,7 +12,9 @@
 use blitz_chunk_editing_core::{世界のファイル, 編集中のチャンク};
 use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の表示Error};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
-use blitz_editor_view::{エディターの画面, シーンビューの番号, シーンビュー欄の前回の状態, パネルの番号, 作業ごとの並べ方, 作業の種類Kind, 右ボタンの見回しの状態, 画面の文, 画面の理由, 軸の三脚};
+use blitz_editor_view::{
+    エディターの画面, シーンビューの番号, シーンビュー欄の前回の状態, パネルの番号, 作業ごとの並べ方, 作業の種類Kind, 右ボタンの見回しの状態, 画面の文, 画面の理由, 軸の三脚
+};
 use blitz_engine::世界の境界箱;
 use blitz_math::{ワールド, 位置};
 use blitz_model_editing_view::世界の木の展開;

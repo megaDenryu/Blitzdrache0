@@ -36,10 +36,7 @@ impl エディターの部品の組み合わせの行 {
     pub(crate) const fn 枠の描き手を当てる行か(self) -> bool {
         match self {
             Self::タブの行 | Self::役割のボタンを並べた枠 => true,
-            Self::ツールバー
-            | Self::ツールバーの編集中のタブのファイルが無いとき
-            | Self::インスペクターの欄
-            | Self::絵の上に重ねた部品 => false,
+            Self::ツールバー | Self::ツールバーの編集中のタブのファイルが無いとき | Self::インスペクターの欄 | Self::絵の上に重ねた部品 => false,
         }
     }
 }
