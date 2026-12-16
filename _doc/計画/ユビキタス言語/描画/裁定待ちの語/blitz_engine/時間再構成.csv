@@ -1,3 +1,0 @@
-語,区切られたドメイン,暫定の定義,使っている場所,既存語で表せないと考えた理由,旧名,Gemini のチェック,Gemini の改名案
-今の奥行きに掛ける割合・奥行きに依らない長さ,描画,出現領域の許容の2つの成分。定義は `blitz_render/時間再構成.md` の同じ語を見る,`crates/blitz_engine/src/時間再構成/出現領域の許容def.rs`,同上,,o,
-履歴の奥行きの半精度の相対丸め誤差,描画,定義は `blitz_render/時間再構成.md` の同じ語を見る。正本はこのクレートの `constants.rs` にある,`crates/blitz_engine/src/時間再構成/constants.rs`,同上,,o,

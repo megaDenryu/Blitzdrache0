@@ -1,2 +1,0 @@
-語,区切られたドメイン,暫定の定義,使っている場所,既存語で表せないと考えた理由,旧名,Gemini のチェック,Gemini の改名案
-DLL の持ち主,開発基盤,DLL の持ち主とは、Library を持ち、共有の参照が全部なくなるまで DLL を保つ資源のことである。,`crates/blitz_game_dll_loader/src/dllの持ち主def.rs`,Library の借用だけでは、後始末の失敗時に外さず残す約束を表せない。,,,

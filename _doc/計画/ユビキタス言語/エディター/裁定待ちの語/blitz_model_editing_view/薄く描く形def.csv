@@ -1,2 +1,0 @@
-語,区切られたドメイン,暫定の定義,使っている場所,既存語で表せないと考えた理由,旧名,Gemini のチェック,Gemini の改名案
-同じ・位置だけ違う,エディター,薄く描く形を描く入力の違いKindとは、前に描いたときの入力と今の入力が、同じか、当てる姿勢の世代か配置だけが違うか、それ以外(形の鍵か描き方の見せ方)も違うかの区別のことである。違いを判定するとは、薄く描く形を描く入力から、今の入力との違いを答えるメソッドのことである,`crates/blitz_model_editing_view/src/薄く描く形def.rs`・`crates/blitz_model_editing_view/src/薄く描く形def/薄く描く形を描く入力def.rs`・`crates/blitz_model_editing_view/src/薄く描く形def/薄く描く形を描く入力の違いkind.rs`・`crates/blitz_model_editing_view/src/モデルの表示def/薄く描く形の表示def/薄く描く形の描画状態def.rs`,入力の等しさだけでは、位置だけを書き換えられるとき(姿勢の世代か配置だけが違う)と、描き直すときを分けられなかった,,x,
