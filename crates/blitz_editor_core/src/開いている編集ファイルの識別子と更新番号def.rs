@@ -8,7 +8,7 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::{編集ファイルの更新番号, 開いている編集ファイルの識別子};
 
 /// 開いている編集ファイルの識別子と更新番号とは、開いている編集ファイルの識別子と、その時点の編集ファイルの更新番号の組のことである。更新番号は同じ開いている編集ファイルの中でだけ比べられるため、識別子と組で持つ。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 開いている編集ファイルの識別子と更新番号 {
     識別子: 開いている編集ファイルの識別子,
     更新番号: 編集ファイルの更新番号,

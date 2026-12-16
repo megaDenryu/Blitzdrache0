@@ -158,7 +158,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 71] = [
     ("blitz_form_version_json", &["blitz_design", "blitz_editor_core", "log", "serde", "serde_json"]), // 保存の形のバージョンの組を JSON で読み書きする規則(層3の上。層5の核と層6が使う)。log は JSON を読めなかったときの英語の詳しい内容を警告としてログへ書くため
     ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面フォルダーを配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
-    ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "blitz_prefab_editing_core", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ。プレハブのコアは、世界の木のチャンクの部分木を形を持たない木で持つため(`_doc/設計/世界の木の実装の設計.md` の3節)
+    ("blitz_chunk_editing_core", &["blitz_collision", "blitz_design", "blitz_editor_core", "blitz_math", "blitz_prefab_editing_core", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ。プレハブのコアは、世界の木のチャンクの部分木を形を持たない木で持つため(`_doc/設計/世界の木の実装の設計.md` の3節)。blitz_collisionは、置いた建物の根の高さを、ゲームが焼くときと同じ地表の三角形の式(正本は blitz_collision の 升目の四隅の高さ)で求めるため
     (
         "blitz_chunk_editing_export",
         &[

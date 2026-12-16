@@ -3,25 +3,25 @@
 use super::catalog::{ベイ構造, 建物定義の用途};
 use super::建物の入口方向def::建物の入口方向;
 use crate::実行時形式へのコンパイル::archetype_identity::原型の識別;
-use crate::実行時形式へのコンパイル::world::組み立て規則の選択肢::部品の組み立て規則Kind;
+use crate::実行時形式へのコンパイル::world::組み立て規則の選択肢::姿の決まった建物Kind;
 
 #[derive(Clone, Copy)]
 pub(crate) struct 建物定義の正本 {
     pub 識別子: &'static str,
     pub 表示名: &'static str,
     pub 用途: 建物定義の用途,
-    pub 規則: 部品の組み立て規則Kind,
+    pub 規則: 姿の決まった建物Kind,
     pub ベイ: ベイ構造,
     pub 入口のローカル方向: 建物の入口方向,
 }
 
 pub(crate) fn 全定義() -> [建物定義の正本; 5] {
     [
-        建物定義の正本::new("frame_two_story_skeleton", "二段に積んだ骨格", 建物定義の用途::骨格見本, 部品の組み立て規則Kind::二段に積んだ骨格, 1, 1, 2),
-        建物定義の正本::new("frame_two_bay_skeleton", "横に二ベイ継いだ骨格", 建物定義の用途::骨格見本, 部品の組み立て規則Kind::横に二ベイ継いだ骨格, 2, 1, 1),
-        建物定義の正本::new("frame_house_one_bay", "屋根を載せた一間四方の家", 建物定義の用途::家屋, 部品の組み立て規則Kind::屋根を載せた一間四方の家, 1, 1, 1),
-        建物定義の正本::new("frame_house_two_story", "屋根を載せた二段の家", 建物定義の用途::家屋, 部品の組み立て規則Kind::屋根を載せた二段の家, 1, 1, 2),
-        建物定義の正本::new("frame_house_chimney", "煙突を付けた一間四方の家", 建物定義の用途::家屋, 部品の組み立て規則Kind::煙突を付けた一間四方の家, 1, 1, 1),
+        建物定義の正本::new("frame_two_story_skeleton", "二段に積んだ骨格", 建物定義の用途::骨格見本, 姿の決まった建物Kind::二段に積んだ骨格, 1, 1, 2),
+        建物定義の正本::new("frame_two_bay_skeleton", "横に二ベイ継いだ骨格", 建物定義の用途::骨格見本, 姿の決まった建物Kind::横に二ベイ継いだ骨格, 2, 1, 1),
+        建物定義の正本::new("frame_house_one_bay", "屋根を載せた一間四方の家", 建物定義の用途::家屋, 姿の決まった建物Kind::屋根を載せた一間四方の家, 1, 1, 1),
+        建物定義の正本::new("frame_house_two_story", "屋根を載せた二段の家", 建物定義の用途::家屋, 姿の決まった建物Kind::屋根を載せた二段の家, 1, 1, 2),
+        建物定義の正本::new("frame_house_chimney", "煙突を付けた一間四方の家", 建物定義の用途::家屋, 姿の決まった建物Kind::煙突を付けた一間四方の家, 1, 1, 1),
     ]
 }
 pub(crate) fn 識別子から建物定義を参照する(識別子: &str) -> Option<建物定義の正本> {
@@ -40,7 +40,7 @@ pub(crate) fn 全建物の部品識別一覧() -> Vec<原型の識別> {
 }
 
 impl 建物定義の正本 {
-    fn new(識別子: &'static str, 表示名: &'static str, 用途: 建物定義の用途, 規則: 部品の組み立て規則Kind, 横: u32, 奥: u32, 階: u32) -> Self {
+    fn new(識別子: &'static str, 表示名: &'static str, 用途: 建物定義の用途, 規則: 姿の決まった建物Kind, 横: u32, 奥: u32, 階: u32) -> Self {
         Self {
             識別子,
             表示名,

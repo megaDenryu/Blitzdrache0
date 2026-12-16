@@ -5,7 +5,7 @@
 use blitz_design::MEntity;
 
 use crate::配置情報::配置情報;
-use crate::{三次元の回転, 動物の識別子, 動物の配置, 動物定義の識別子, 画面に出す名前, 軸ごとの大きさ, 配置情報のTransform};
+use crate::{三次元の回転, 世界の高さの格子, 動物の識別子, 動物の配置, 動物定義の識別子, 画面に出す名前, 軸ごとの大きさ, 配置情報のTransform};
 
 /// 動物の配置情報とは、世界のファイルから借りた動物の配置のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -45,6 +45,11 @@ impl 配置情報 for 動物の配置情報<'_> {
     }
 
     fn transform(&self) -> 配置情報のTransform<三次元の回転, 軸ごとの大きさ> {
+        self.0.transform()
+    }
+
+    // 動物は動かした高さをそのまま描く。
+    fn 描く置き方(&self, _格子: &世界の高さの格子) -> 配置情報のTransform<三次元の回転, 軸ごとの大きさ> {
         self.0.transform()
     }
 

@@ -12,14 +12,14 @@ const 素数: u128 = 0x0000000001000000000000000000013b;
 
 /// 部品のプレハブの識別子とは、部品ID 1つにつき1つ決まる、部品のプレハブのアセットの識別子のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct 部品のプレハブの識別子(アセットの識別子);
+pub(crate) struct 部品のプレハブの識別子(アセットの識別子);
 
 impl M不変Data for 部品のプレハブの識別子 {}
 impl MValueObject for 部品のプレハブの識別子 {}
 
 impl 部品のプレハブの識別子 {
     /// 部品ID から、決まった手順で作る。
-    pub fn from部品(部品: &部品ID) -> Self {
+    pub(crate) fn from部品(部品: &部品ID) -> Self {
         let 値 = 部品.文字列().bytes().fold(起点の値, |途中の値, バイト| (途中の値 ^ u128::from(バイト)).wrapping_mul(素数));
         let 表記 = format!("{値:032x}");
         match アセットの識別子::try_from表記(&表記) {
@@ -29,7 +29,7 @@ impl 部品のプレハブの識別子 {
     }
 
     /// 部品のプレハブのアセットの識別子。
-    pub fn アセットの識別子(&self) -> アセットの識別子 {
+    pub(crate) fn アセットの識別子(&self) -> アセットの識別子 {
         self.0
     }
 }

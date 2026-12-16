@@ -42,7 +42,7 @@ impl 合成したインスタンスの識別子の控え {
     pub(super) fn 発行する<'物>(&mut self, 物list: impl Iterator<Item = &'物 置いた建物か動物の識別子>) {
         for 物 in 物list {
             if !self.識別子map.contains_key(物)
-                && let Some(番号) = self.次の番号
+                && let Some(番号) = self.次の番号.filter(|番号| *番号 < u32::MAX)
             {
                 self.識別子map.insert(物.clone(), ゲームオブジェクトの識別子::from番号(番号));
                 self.次の番号 = 番号.checked_add(1);

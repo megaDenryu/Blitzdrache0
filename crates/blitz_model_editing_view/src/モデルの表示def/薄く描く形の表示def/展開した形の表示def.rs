@@ -6,7 +6,7 @@
 //! 描画束の番号は、展開の通し番号から決める(`描画束の番号の割り当て::calc展開した形の描画束の番号`)。インスタンスを足すか消すと後ろの通し番号がずれ、ずれた形は鍵か配置の違いで描き直しになる。
 //! 参照: `_doc/設計/プレハブのインスタンスの実装の設計.md` の決め5の「描き方」「描画束の番号」と契約5、衝突カード C3。
 
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
@@ -14,11 +14,12 @@ use blitz_editor_draw_bundle::{描画束の借用, 描画束の番号の割り�
 use blitz_engine::世界の境界箱;
 use blitz_model_editing_core::画像の識別子;
 
+use super::super::一時の描画束の列def::{一時の形, 一時の描画束の列};
 use super::super::送った画像map::送った画像Map;
 use super::描けなかった形def::描けなかった形;
 use super::薄く描く形の描画状態def::薄く描く形の描画状態;
 use super::選んでいない形の描き方def::選んでいない形の描き方;
-use crate::ゲームオブジェクトの形list::{インスタンスの展開の鍵, ゲームオブジェクトの形List, 展開した形, 展開の通し番号};
+use crate::ゲームオブジェクトの形list::{インスタンスの展開の鍵, ゲームオブジェクトの形List, 展開した形};
 use crate::シーンビューの見せ方def::シーンビューの見せ方;
 use crate::ファイルの中の形の識別子と更新番号def::ファイルの中の形の識別子と更新番号;
 use crate::薄く描く形def::薄く描く形;
@@ -27,7 +28,7 @@ use crate::薄く描く形def::薄く描く形;
 #[derive(Default)]
 pub(super) struct 展開した形の表示 {
     揃えたときの入力: Option<展開した形を揃えたときの入力>, // 出どころを閉じたら忘れる
-    描いた形map: BTreeMap<展開の通し番号, 薄く描く形の描画状態>,
+    描いた形: 一時の描画束の列<開いている編集ファイルの識別子>,
     参照先ごとの送った画像map: HashMap<開いている編集ファイルの識別子, 送った画像Map>, // 参照先ごとの表は互いに独立なので、並びに依らない
     境界箱: Option<世界の境界箱>,                                                      // 揃えたときだけ求め直す
 }
@@ -69,58 +70,44 @@ impl 展開した形の表示 {
 
     /// 展開した形を描いている(描けなかった形を含む)か。
     pub(super) fn 描いている形があるか(&self) -> bool {
-        !self.描いた形map.is_empty()
+        self.描いた形.iter状態().next().is_some()
     }
 
     /// 描けなかった展開した形の鍵と見せ方と理由を、展開の通し番号の順に取り出す。
     pub(super) fn iter描けなかった形(&self) -> impl Iterator<Item = 描けなかった形<'_>> {
-        self.描いた形map.values().filter_map(薄く描く形の描画状態::find描けなかった形)
+        self.描いた形.iter状態().filter_map(薄く描く形の描画状態::find描けなかった形)
     }
 
     /// 描いている(描けなかった形を含む)展開した形の鍵を、展開の通し番号の順に取り出す。
     pub(super) fn iter描いている形の鍵(&self) -> impl Iterator<Item = ファイルの中の形の識別子と更新番号> + '_ {
-        self.描いた形map.values().map(薄く描く形の描画状態::鍵)
+        self.描いた形.iter状態().filter_map(薄く描く形の描画状態::編集の鍵)
     }
 
     /// 層6が描画束の出どころを閉じた後に呼び、何も描いていない値へ戻す。画像は出どころと独立に登録してあるので、参照先ごとの送った画像Mapは持ち続ける。
     pub(super) fn set出どころを閉じた後の状態(&mut self) {
         self.揃えたときの入力 = None;
-        self.描いた形map.clear();
+        self.描いた形.set出どころを閉じた後の状態();
         self.境界箱 = None;
     }
 
     // 今の展開に無い通し番号の描画束を外し、展開した形ごとに、前に描いた形と鍵か配置か描き方が違うものと初めての形だけを、その参照先の送った画像Mapを借りて描き、境界箱を求め直す。
     fn 展開した形を揃える(&mut self, 形list: &ゲームオブジェクトの形List<'_>, 展開した形list: &[展開した形<'_>], 見せ方: シーンビューの見せ方, 借用: &mut 描画束の借用<'_>) {
-        let 今の通し番号set: BTreeSet<展開の通し番号> = 展開した形list.iter().map(展開した形::通し番号).collect();
-        let 外す通し番号list: Vec<展開の通し番号> = self.描いた形map.keys().filter(|通し番号| !今の通し番号set.contains(通し番号)).copied().collect();
-        for 通し番号 in 外す通し番号list {
-            if let Some(描いた形) = self.描いた形map.remove(&通し番号) {
-                描いた形.外す(借用);
-            }
-        }
-        for 置いた形 in 展開した形list {
-            let 送った画像 = self.参照先ごとの送った画像map.entry(置いた形.中身のファイル()).or_default();
-            let 描き方 = 選んでいない形の描き方::from見せ方と材質と画像(見せ方, 形list.find参照先の材質と画像(置いた形.中身のファイル()));
-            let 形 = 薄く描く形::from展開した形(置いた形);
-            match self.描いた形map.get_mut(&置いた形.通し番号()) {
-                Some(描いた形) => {
-                    描いた形.揃える(&形, 描き方, 送った画像, 借用);
-                }
-                None => {
-                    let 番号 = 描画束の番号の割り当て::calc展開した形の描画束の番号(置いた形.通し番号().値());
-                    self.描いた形map.insert(置いた形.通し番号(), 薄く描く形の描画状態::from番号と初めて描く形(番号, &形, 描き方, 送った画像, 借用));
-                }
-            }
-        }
-        self.境界箱 = 世界の境界箱::from箱list(self.描いた形map.values().filter_map(薄く描く形の描画状態::境界箱));
+        let 形の列 = 展開した形list.iter().map(|置いた形| 一時の形 {
+            番号: 描画束の番号の割り当て::calc展開した形の描画束の番号(置いた形.通し番号().値()),
+            画像の持ち主: 置いた形.中身のファイル(),
+            形: 薄く描く形::from展開した形(置いた形),
+            描き方: 選んでいない形の描き方::from見せ方と材質と画像(見せ方, 形list.find参照先の材質と画像(置いた形.中身のファイル())),
+        });
+        self.描いた形.揃える(形の列, &mut self.参照先ごとの送った画像map, 借用);
+        self.境界箱 = 世界の境界箱::from箱list(self.描いた形.iter状態().filter_map(薄く描く形の描画状態::境界箱));
     }
 
     // 展開した形が1つも置かなくなった参照先の画像を全部外して表ごと捨てる。物のモードでは、置いている参照先の画像のうち、その参照先の形のどの描画束も参照しなくなったものを外す。形の編集のモードでは、置いている参照先の画像を外さない(物のモードへ戻ったときに送り直さないため)。
     fn 使われていない画像を外す(&mut self, 参照先set: &HashSet<開いている編集ファイルの識別子>, 見せ方: シーンビューの見せ方, 借用: &mut 描画束の借用<'_>) {
         let 置いている参照先の画像を外すか = matches!(見せ方, シーンビューの見せ方::物のモード);
         let mut 使っている画像map: HashMap<開いている編集ファイルの識別子, BTreeSet<画像の識別子>> = HashMap::new();
-        for 描いた形 in self.描いた形map.values() {
-            使っている画像map.entry(描いた形.鍵().形().ファイル()).or_default().extend(描いた形.iter参照する画像());
+        for (参照先, 画像) in self.描いた形.iter参照する画像() {
+            使っている画像map.entry(参照先).or_default().insert(画像);
         }
         self.参照先ごとの送った画像map.retain(|参照先, 送った画像| {
             if !参照先set.contains(参照先) {

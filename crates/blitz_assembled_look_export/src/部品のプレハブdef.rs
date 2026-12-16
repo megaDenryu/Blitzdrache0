@@ -10,14 +10,14 @@ use crate::{取り込むモデル, 組み立て中のプレハブ, 見た目の�
 
 /// 部品のプレハブとは、部品ID と、その部品のモデルから組んだプレハブの組のことである。
 #[derive(Debug, Clone, PartialEq)]
-pub struct 部品のプレハブ {
+pub(crate) struct 部品のプレハブ {
     部品: 部品ID,
     プレハブ: プレハブ,
 }
 
 impl 部品のプレハブ {
     /// 組んだ建物が置いた部品1種類の、モデルのファイルから組む。
-    pub fn try_from組んだ建物の部品(部品: &組んだ建物の部品) -> Result<Self, 見た目のプレハブの書き出しError> {
+    pub(crate) fn try_from組んだ建物の部品(部品: &組んだ建物の部品) -> Result<Self, 見た目のプレハブの書き出しError> {
         let 名前 = 部品.部品().文字列();
         let モデル = 取り込むモデル::try_readファイル(部品.ファイル())?;
         let 空のプレハブ = 組み立て中のプレハブ::try_from識別子と名前(部品のプレハブの識別子::from部品(部品.部品()).アセットの識別子(), 名前)?;
@@ -29,12 +29,12 @@ impl 部品のプレハブ {
     }
 
     /// 部品ID。
-    pub fn 部品(&self) -> &部品ID {
+    pub(crate) fn 部品(&self) -> &部品ID {
         &self.部品
     }
 
     /// 部品のモデルから組んだプレハブ。
-    pub fn プレハブ(&self) -> &プレハブ {
+    pub(crate) fn プレハブ(&self) -> &プレハブ {
         &self.プレハブ
     }
 }

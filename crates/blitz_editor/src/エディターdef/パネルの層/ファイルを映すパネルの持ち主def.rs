@@ -73,9 +73,19 @@ where
         選び方: &ファイルの選び方,
         今: Instant,
     ) -> Vec<ファイルを映すパネルの変更の適用結果> {
+        let mut 組 = 組;
+        let mut 結果list = Vec::new();
+        if let Some((ファイル, コマンド)) = 組.take前提コマンド() {
+            let 結果 = コマンドを適用する::<パネル>(開いているファイルの管理, ファイル, コマンド);
+            let 通った = matches!(結果, コマンドの適用Result::適用した { .. });
+            結果list.push(ファイルを映すパネルの変更の適用結果::from知らせと再描画の要否(結果.into知らせlist(), true));
+            if !通った {
+                return 結果list;
+            }
+        }
         let (新しい値, mut 求めたもの) = 組.into新しい値と求めたもの();
         self.値 = 新しい値;
-        let mut 結果list: Vec<_> = 求めたもの.take求める操作list().into_iter().map(|操作| self.apply求めた操作(操作, 開いているファイルの管理, 選び方, 今)).collect();
+        結果list.extend(求めたもの.take求める操作list().into_iter().map(|操作| self.apply求めた操作(操作, 開いているファイルの管理, 選び方, 今)));
         結果list.extend(求めたもの.take層6への求めlist().into_iter().map(|求め| 求め.apply開いているファイルの管理へ(開いているファイルの管理, 選び方, 今)));
         let 選びを替える要求list = 求めたもの.take選びを替える要求list();
         if !選びを替える要求list.is_empty() {

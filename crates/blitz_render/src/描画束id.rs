@@ -43,3 +43,6 @@ impl 描画束ID {
         self.0
     }
 }
+
+/// 描画対象のローカルな頂点を、基準原点から測ったワールドへ写す変換。
+pub type 描画対象の変換 = blitz_math::変換<blitz_math::ローカル, blitz_math::ワールド>;
