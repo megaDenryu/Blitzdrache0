@@ -7,7 +7,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 /// 編集ファイルの更新番号とは、開いている編集ファイルが、適用・取り消し・やり直しのたびに1つ進める、増える一方の番号のことである。同じ開いている編集ファイルの中でだけ比べる。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 編集ファイルの更新番号(u64);
 
 impl M不変Data for 編集ファイルの更新番号 {}

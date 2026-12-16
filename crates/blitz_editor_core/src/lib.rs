@@ -474,7 +474,7 @@ pub use 影響半径def::影響半径;
 pub use 影響半径の生成error::影響半径の生成Error;
 pub use 戻した結果def::戻した結果;
 pub use 指摘の内容def::{指摘の内容, 指摘の内容の生成Error};
-pub use 描画アセットの控えdef::{描画の控えの版, 描画アセットの版};
+pub use 描画アセットの控えdef::{描画の控えの変更番号, 描画の控えの版, 描画アセットの版};
 pub use 操作の名前def::操作の名前;
 pub use 明示の保存error::明示の保存Error;
 pub use 明示の保存の成功kind::明示の保存の成功Kind;
