@@ -55,7 +55,7 @@ impl 行の材料<'_> {
         if let (true, 木の行::ファイル { ファイル, .. }) = (選んでいるか, 行)
             && let Some(理由) = ファイル.開けない理由()
         {
-            部品list.push(文字表示(format!("{}    {理由}", "    ".repeat(行.深さ()))).into());
+            部品list.push(文字表示(format!("{}    {}", "    ".repeat(行.深さ()), 理由.as表示する文字())).into());
         }
         部品list
     }

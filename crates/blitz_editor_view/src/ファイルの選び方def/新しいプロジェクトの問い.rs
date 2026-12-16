@@ -1,5 +1,6 @@
 // フォルダーと選び方から、目印を新しく作る承認だけを返す工程。ファイルの入出力は層6が行う。
 use super::ファイルの選び方;
+use crate::画面の文;
 use blitz_editor_core::絶対ディレクトリパス;
 use rfd::{MessageButtons, MessageDialog, MessageDialogResult, MessageLevel};
 
@@ -11,7 +12,7 @@ impl ファイルの選び方 {
                 MessageDialog::new()
                     .set_level(MessageLevel::Info)
                     .set_title("ブリッツランチャー")
-                    .set_description(format!("ここを新しいプロジェクトにしますか\n{フォルダー}"))
+                    .set_description(画面の文!("「", 画面の文::fromフォルダーの名前(フォルダー), "」を新しいプロジェクトにしますか？").as表示する文字())
                     .set_buttons(MessageButtons::YesNo)
                     .show(),
                 MessageDialogResult::Yes

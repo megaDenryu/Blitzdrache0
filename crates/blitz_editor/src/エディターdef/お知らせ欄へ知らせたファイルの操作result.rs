@@ -2,14 +2,12 @@
 //! 操作の結果とお知らせ欄が変わったかは、いつも一緒に後始末Listへ変えるため、1つの値にする(`部品が求める後始末List::fromお知らせ欄へ知らせたファイルの操作result`)。
 //! 保存が外の書き換えのために断られたときの問いは、この値が運ばない。断りは借りた開いているファイルの管理が持ち、エディターが問いにする。
 
+use blitz_editor_view::{エディターの画面, ファイルの操作Result};
 use std::time::Instant;
 
 use blitz_chunk_editing_core::世界のファイルのreadError;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_core::開いている編集ファイルの識別子;
-use blitz_editor_view::{エディターの画面, ファイルの操作Result};
-
-use crate::誤りを画面の理由にするdef::誤りを画面の理由にする;
 
 /// お知らせ欄へ知らせたファイルの操作Resultとは、ファイルの操作Resultと、その操作を行う途中と結果をお知らせ欄へ出したらお知らせ欄が変わったかの組のことである。層4のファイルの操作Result(`ファイルの操作Result`)が複製できないため `M不変Data` を名乗れず、struct であるため `MResult`(列挙だけが名乗る)も名乗れない。そのため設計解釈マーカーを付けない。
 #[derive(Debug)]
@@ -28,7 +26,7 @@ impl お知らせ欄へ知らせたファイルの操作Result {
         画面: &mut エディターの画面<チャンク編集のパネル>,
         今: Instant,
     ) -> Self {
-        let 結果を知らせたか = 画面.お知らせ欄の持ち主mut().applyファイルの操作result(&結果, 今, |理由| 理由.to画面の理由());
+        let 結果を知らせたか = 画面.お知らせ欄の持ち主mut().applyファイルの操作result(&結果, 今);
         Self {
             結果,
             お知らせ欄が変わったか: 先に知らせたか || 結果を知らせたか,

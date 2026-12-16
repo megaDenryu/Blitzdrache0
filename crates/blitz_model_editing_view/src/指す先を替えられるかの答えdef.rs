@@ -4,6 +4,7 @@
 //! 参照: `_doc/設計/骨格のファイルの実装の設計.md` の判断A6。
 
 use blitz_design::{MValueObject, M不変Data};
+use blitz_prefab_editing_core::プレハブのコマンドの確認Error;
 
 use crate::映しているプレハブdef::映しているプレハブ;
 
@@ -15,7 +16,7 @@ pub(crate) enum 指す先を替えられるかの答え {
     /// 確認が断った
     替えられない {
         /// 確認が返した理由の文
-        理由: String,
+        理由: プレハブのコマンドの確認Error,
     },
 }
 
@@ -27,7 +28,7 @@ impl 指す先を替えられるかの答え {
     pub(crate) fn fromプレハブの確認(プレハブ: &映しているプレハブ<'_>) -> Self {
         match プレハブ.check指す先を替えられるか() {
             Ok(()) => Self::替えられる,
-            Err(理由) => Self::替えられない { 理由: 理由.to_string() },
+            Err(理由) => Self::替えられない { 理由 },
         }
     }
 
@@ -37,7 +38,7 @@ impl 指す先を替えられるかの答え {
     }
 
     /// 替えられないときの理由の文。替えられるなら None を返す。
-    pub(crate) fn find押せない理由(&self) -> Option<&str> {
+    pub(crate) fn find押せない理由(&self) -> Option<&プレハブのコマンドの確認Error> {
         match self {
             Self::替えられる => None,
             Self::替えられない { 理由 } => Some(理由),

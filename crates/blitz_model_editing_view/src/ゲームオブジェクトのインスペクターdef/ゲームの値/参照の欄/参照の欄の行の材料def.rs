@@ -79,7 +79,7 @@ impl 参照の今の値 {
                 .find候補(識別子)
                 .cloned()
                 .or_else(|| 参照の候補::from木とゲームオブジェクト(木, 識別子))
-                .map_or_else(|| format!("番号{}", 識別子.番号()), |候補| 候補.表示().to_owned())
+                .map_or_else(|| "参照先が見つかりません".to_owned(), |候補| 候補.表示().to_owned())
         };
         match 食い違い {
             Some(参照の食い違い::先が見つからない { .. }) => Self::先が見つからない,

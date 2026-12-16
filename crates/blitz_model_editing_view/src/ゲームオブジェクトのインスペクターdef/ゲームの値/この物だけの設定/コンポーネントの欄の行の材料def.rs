@@ -8,7 +8,7 @@
 mod 保存してある欄の状態def;
 
 use blitz_editor_core::インスペクターの欄;
-use blitz_editor_view::画面の文;
+use blitz_editor_view::{利用者が書いた文, 画面の文};
 use blitz_game_catalog::{ゲームのコンポーネントの不変の識別子, ゲームのコンポーネントの記述, コンポーネントの欄の値, 欄の名前, 欄の記述};
 use blitz_prefab_editing_core::{ゲームのコンポーネント, 公開パラメータの対象};
 
@@ -32,7 +32,7 @@ pub(in super::super) struct コンポーネントの欄の行の材料 {
     pub(in super::super) 見出し: String,
     pub(in super::super) 中身: 欄の行の中身,
     pub(in super::super) 公開パラメータの宣言欄: Option<公開パラメータの宣言欄>,
-    pub(in super::super) 注意の文list: Vec<String>,
+    pub(in super::super) 注意の文list: Vec<画面の文>,
     pub(in super::super) 警告の文list: Vec<画面の文>,
     pub(in super::super) ボタンlist: Vec<(String, ゲームの値の操作)>, // ボタンの文字と、押したときの操作
 }
@@ -96,7 +96,11 @@ impl コンポーネントの欄の行の材料 {
             公開パラメータの宣言欄: find宣言済みの欄(材料の元, コンポーネントの識別子, 旧名),
             見出し: format!("旧名「{}」の値", 旧名.as文字列()),
             中身: 欄の行の中身::値の文(to値の表記(値)),
-            注意の文list: vec![format!("同じ欄の別の名前の値も保存してあり、今の名前は「{}」である", 今の名前.as文字列())],
+            注意の文list: vec![画面の文!(
+                "同じ欄の別の名前の値も保存してあります。今の名前は「",
+                利用者が書いた文::from利用者が書いた文字列(今の名前.as文字列().to_owned()),
+                "」です。"
+            )],
             警告の文list: Vec::new(),
             ボタンlist: vec![
                 (

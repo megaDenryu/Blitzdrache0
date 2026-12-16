@@ -30,7 +30,7 @@ pub(super) struct 映しているファイルの材料<種類: 木の一覧に�
     pub(super) 種類: PhantomData<種類>, // 部品が通知する変更の型を決める。値は持たない
     pub(super) ファイル: 開いている編集ファイルの識別子,
     pub(super) 見出し: 映しているファイルの見出し,
-    pub(super) 行list: Vec<木の一覧に並べる行<種類の区切りの鍵<種類>>>,
+    pub(super) 行list: Vec<木の一覧に並べる行<種類の区切りの鍵<種類::ファイルの種類>>>,
     pub(super) 括弧map: HashMap<ゲームオブジェクトの識別子, 型の範囲の括弧>,
     pub(super) 選んだものを消せるか: bool,
     pub(super) 足すメニューに出すもの: 足すメニューに出すもの,

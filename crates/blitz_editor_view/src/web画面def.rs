@@ -57,7 +57,7 @@ impl Web画面 {
             return;
         }
         self.qr = match 新しい表示.動き() {
-            Web配信の状態::動いている(情報) => Some(QRのマス目::try_from文(情報.配信のurlの文()).map(Rc::new)),
+            Web配信の状態::動いている(情報) => Some(QRのマス目::try_from文(情報.配信のurlの文()).inspect_err(|理由| log::warn!("[blitz_editor] QR コードを作れなかった: {理由}")).map(Rc::new)),
             Web配信の状態::動いていない(_) => None,
         };
         self.表示 = Some(新しい表示.clone());
