@@ -77,22 +77,3 @@ pub(super) fn 番号別の置き場(親: &Path, 接頭辞: &str) -> io::Result<P
     }
     Err(io::Error::other("空いた番号がありません。"))
 }
-
-pub(super) fn ごみ箱の中の位置(根: &Path, 表記: &str) -> 操作Result<PathBuf> {
-    let mut 親 = 根.to_owned();
-    for 名前 in [プロジェクトフォルダーの直下の項目::作業フォルダー.名前(), "ごみ箱"] {
-        親.push(名前);
-        if 空いているか(&親)? {
-            fs::create_dir(&親)?;
-        }
-        種類を確かめる(&親, true)?;
-    }
-    let mut 置き場 = 番号別の置き場(&親, "")?;
-    if let Some((元の親, _)) = 表記.rsplit_once('/') {
-        for 成分 in 元の親.split('/') {
-            置き場.push(成分);
-            fs::create_dir(&置き場)?;
-        }
-    }
-    Ok(置き場.join(表記.rsplit_once('/').map_or(表記, |(_, 名前)| 名前)))
-}

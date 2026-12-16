@@ -58,6 +58,19 @@ pub(super) fn 一緒に動かす(元: &Path, 先: &Path, フォルダーか: boo
     Ok(())
 }
 
+// 本体と、在る横のファイルを、1回の頼みで OS のごみ箱へ送る。送れなければ何も消さずに失敗を返す。
+pub(super) fn ごみ箱へ送る(元: &Path, フォルダーか: bool) -> 操作Result<()> {
+    let mut 送るもの = Vec::new();
+    for 横 in 横のファイル(元, フォルダーか) {
+        if !空いているか(&横)? {
+            種類を確かめる(&横, false)?;
+            送るもの.push(横);
+        }
+    }
+    送るもの.push(元.to_owned());
+    trash::delete_all(&送るもの).map_err(プロジェクトの操作Error::ごみ箱へ送れない)
+}
+
 fn 一つ動かす(元: &Path, 先: &Path, フォルダーか: bool) -> io::Result<()> {
     if フォルダーか {
         if !空いているか(先)? {

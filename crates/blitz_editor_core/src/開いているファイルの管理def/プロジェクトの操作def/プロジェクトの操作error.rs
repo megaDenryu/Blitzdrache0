@@ -30,6 +30,9 @@ pub enum プロジェクトの操作Error {
     /// 動かした一部を元の位置へ戻せなかった。
     #[error("{0}")]
     戻せなかった(String),
+    /// OS のごみ箱へ送れなかった。何も消していない。
+    #[error("OS のごみ箱へ送れませんでした: {0}")]
+    ごみ箱へ送れない(#[source] trash::Error),
     /// ファイルシステムや保存内容の読み書きの失敗。
     #[error(transparent)]
     読み書き(#[from] std::io::Error),
