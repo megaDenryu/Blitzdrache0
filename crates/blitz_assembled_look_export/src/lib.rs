@@ -6,19 +6,67 @@
 
 #![forbid(unsafe_code)]
 
+#[path = "プレハブの形の測定def.rs"]
+mod プレハブの形の測定def;
 #[path = "プロジェクトのプレハブの表def.rs"]
 mod プロジェクトのプレハブの表def;
+#[path = "動物の見た目のプレハブの組み立てdef.rs"]
+mod 動物の見た目のプレハブの組み立てdef;
+#[path = "取り込むモデルdef.rs"]
+mod 取り込むモデルdef;
+#[path = "建物の見た目のプレハブの組み立てdef.rs"]
+mod 建物の見た目のプレハブの組み立てdef;
+#[path = "形の外接箱def.rs"]
+mod 形の外接箱def;
 #[path = "既存の見た目のプレハブの扱いdef.rs"]
 mod 既存の見た目のプレハブの扱いdef;
+#[path = "書き出しの報告def.rs"]
+mod 書き出しの報告def;
+#[path = "書き出しの結末def.rs"]
+mod 書き出しの結末def;
+#[path = "書き出しの項目def.rs"]
+mod 書き出しの項目def;
+#[path = "書き込みの計画def.rs"]
+mod 書き込みの計画def;
+#[path = "組み立て中のプレハブdef.rs"]
+mod 組み立て中のプレハブdef;
+#[path = "組んだ見た目のプレハブdef.rs"]
+mod 組んだ見た目のプレハブdef;
+#[path = "置き方のローカル変換def.rs"]
+mod 置き方のローカル変換def;
+#[path = "見た目のプレハブの書き出しdef.rs"]
+mod 見た目のプレハブの書き出しdef;
 #[path = "見た目のプレハブの書き出しerror.rs"]
 mod 見た目のプレハブの書き出しerror;
+#[path = "見た目の持ち主kind.rs"]
+mod 見た目の持ち主kind;
 #[path = "読めなかったプレハブdef.rs"]
 mod 読めなかったプレハブdef;
+#[path = "部品のプレハブmap.rs"]
+mod 部品のプレハブmap;
+#[path = "部品のプレハブdef.rs"]
+mod 部品のプレハブdef;
 #[path = "部品のプレハブの識別子def.rs"]
 mod 部品のプレハブの識別子def;
 
+pub use プレハブの形の測定def::プレハブの形の測定;
 pub use プロジェクトのプレハブの表def::プロジェクトのプレハブの表;
+pub use 動物の見た目のプレハブの組み立てdef::動物の見た目のプレハブの組み立て;
+pub use 取り込むモデルdef::取り込むモデル;
+pub use 建物の見た目のプレハブの組み立てdef::建物の見た目のプレハブの組み立て;
+pub use 形の外接箱def::形の外接箱;
 pub use 既存の見た目のプレハブの扱いdef::既存の見た目のプレハブの扱い;
+pub use 書き出しの報告def::書き出しの報告;
+pub use 書き出しの結末def::書き出しの結末;
+pub use 書き出しの項目def::書き出しの項目;
+pub use 書き込みの計画def::書き込みの計画;
+pub use 組み立て中のプレハブdef::組み立て中のプレハブ;
+pub use 組んだ見た目のプレハブdef::組んだ見た目のプレハブ;
+pub use 置き方のローカル変換def::置き方のローカル変換;
+pub use 見た目のプレハブの書き出しdef::見た目のプレハブの書き出し;
 pub use 見た目のプレハブの書き出しerror::見た目のプレハブの書き出しError;
+pub use 見た目の持ち主kind::見た目の持ち主Kind;
 pub use 読めなかったプレハブdef::読めなかったプレハブ;
+pub use 部品のプレハブmap::部品のプレハブMap;
+pub use 部品のプレハブdef::部品のプレハブ;
 pub use 部品のプレハブの識別子def::部品のプレハブの識別子;
