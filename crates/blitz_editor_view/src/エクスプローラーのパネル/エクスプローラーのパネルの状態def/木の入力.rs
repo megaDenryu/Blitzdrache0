@@ -62,15 +62,19 @@ impl エクスプローラーのパネルの状態 {
 
     fn 木のキーを受ける(&mut self, 画面: &Context) {
         if matches!(self.作業, Some(super::行の作業::消すか確かめる(_))) {
-            if 画面.input_mut(|入力| 入力.consume_key(Modifiers::NONE, Key::Escape)) {
+            // 確かめているあいだのキーは、シーンや構造の近道キーへ通さずに捨てる。
+            let [やめる, ..] = 画面.input_mut(|入力| [Key::Escape, Key::F2, Key::Delete, Key::Enter].map(|キー| 入力.consume_key(Modifiers::NONE, キー)));
+            if やめる {
                 self.作業 = None;
             }
-        } else if !self.入力.キーを受けるか || self.作業.is_some() {
+            return;
+        }
+        if !self.入力.キーを受けるか || self.作業.is_some() {
             return;
         }
         // 同時に押したキーの残りが、シーンで選んでいる物にまで効かないようにする。
         let [改名, 削除, 開く] = 画面.input_mut(|入力| [Key::F2, Key::Delete, Key::Enter].map(|キー| 入力.consume_key(Modifiers::NONE, キー)));
-        if self.作業.is_some() || self.入力.取り消したか {
+        if self.入力.取り消したか {
             return;
         }
         let Some(表記) = self.選んでいる表記.clone() else { return };
