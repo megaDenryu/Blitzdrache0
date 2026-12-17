@@ -87,7 +87,7 @@ impl 項目の場所 {
         }
     }
 
-    // 場所の並びを、1回の頼みで OS のごみ箱へ送る。送れなければ何も消さない。
+    // 場所の列を、1回の頼みで OS のごみ箱へ送る。送れなければ何も消さない。
     pub(super) fn try_ごみ箱へ送る(場所list: &[Self]) -> 操作Result<()> {
         trash::delete_all(場所list.iter().map(Self::パス)).map_err(プロジェクトの操作Error::ごみ箱へ送れない)
     }

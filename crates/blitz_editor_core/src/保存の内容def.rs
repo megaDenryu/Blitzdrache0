@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 保存の内容とは、道具が編集ファイルから写した、保存先へそのまま書くバイト列のことである。
+/// 保存の内容とは、道具が編集ファイルからコピーした、保存先へそのまま書くバイト列のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 保存の内容(Vec<u8>);
 
