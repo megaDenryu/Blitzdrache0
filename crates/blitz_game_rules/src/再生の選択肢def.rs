@@ -17,7 +17,7 @@ pub enum 再生の選択肢 {
 }
 
 impl 再生の選択肢 {
-    /// ゲームの選択肢を、DLLの中を指さない所有する一覧へ写す。
+    /// ゲームの選択肢を、DLLの中を指さない所有する一覧へコピーする。
     pub fn calc再生の選択肢list() -> 再生の選択肢List {
         let 項目list = Self::全部の選択肢().iter().copied().map(Self::into再生の選択肢の項目).collect();
         match 再生の選択肢List::try_from項目list(項目list) {
