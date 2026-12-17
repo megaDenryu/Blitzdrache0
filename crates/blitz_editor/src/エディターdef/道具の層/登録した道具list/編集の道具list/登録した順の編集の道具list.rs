@@ -20,7 +20,7 @@ impl 登録した順の編集の道具List {
 
     /// 登録した順の道具の名乗り一覧を返す。同じ識別子の道具を2つ登録しているか、1つも登録していないのは、登録を書いたコードの誤りであるためパニックで止める。
     pub(in super::super) fn 登録した順の名乗り(&self) -> 道具の名乗りList {
-        道具の名乗りList::try_from名乗りlist(self.道具list.iter().map(|道具| 道具.as編集の道具().名乗り()).collect()).unwrap_or_else(|エラー| panic!("編集の道具の登録の並びが誤っている: {エラー}"))
+        道具の名乗りList::try_from名乗りlist(self.道具list.iter().map(|道具| 道具.as編集の道具().名乗り()).collect()).unwrap_or_else(|エラー| panic!("編集の道具の登録順が誤っている: {エラー}"))
     }
 
     pub(super) fn find識別子の位置(&self, 識別子: 道具の識別子) -> Option<usize> {
