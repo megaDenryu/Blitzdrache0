@@ -87,8 +87,6 @@ blitz_file::パスの木! {
         エディター世界の実行時形式: ディレクトリ(エディター世界の実行時形式のパス) = "editor_world_assets" {},
         /// @explain `material-reload-draw` の絵と報告。
         材質の差し替えの描画の検収: ディレクトリ(材質の差し替えの描画の検収のパス) = "material_reload_draw" {},
-        /// @explain `bake-building` が焼く実行時形式。
-        建物一棟の検証世界の実行時形式: ディレクトリ(建物一棟の検証世界の実行時形式のパス) = "one_building_assets" {},
         /// @explain `origin-invariance` の絵と報告。
         原点移動の不変性の検収: ディレクトリ(原点移動の不変性の検収のパス) = "origin_invariance" {},
         /// @explain `ow4-bench` の報告。
@@ -175,8 +173,6 @@ blitz_file::パスの木! {
         テクスチャ圧縮の対照のブロック圧縮の再現の実行時形式: ディレクトリ(テクスチャ圧縮の世界の実行時形式のパス) = "texture_compression_assets_bc1_repeat",
         テクスチャ圧縮のヘルメットの非圧縮の実行時形式: ディレクトリ(テクスチャ圧縮の世界の実行時形式のパス) = "texture_compression_helmet_rgba8",
         テクスチャ圧縮のヘルメットのブロック圧縮の実行時形式: ディレクトリ(テクスチャ圧縮の世界の実行時形式のパス) = "texture_compression_helmet_bc1",
-        /// @explain 場所巡りの世界の実行時形式。`gen-game-map` がここへ焼く。
-        場所巡りの世界の実行時形式: ディレクトリ(場所巡りの世界の実行時形式のパス) = "fox_tour_assets" {},
         /// @explain スモークが焼く前にソースアセットを写す一時コピー。
         スモークのソースアセットの一時コピー: ディレクトリ(スモークのソースアセットの一時コピーのパス) = "smoke_assets" {},
         /// @explain コード健康診断の標準列のログ。いまのビルドが使っている出力の木の下に置く。

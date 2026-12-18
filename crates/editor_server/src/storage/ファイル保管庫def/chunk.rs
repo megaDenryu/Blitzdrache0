@@ -2,7 +2,7 @@
 
 use super::jsonの入出力::{try_json構造体を保存する, try_json構造体を読む, try_バイナリを保存する, try_バイナリを読む};
 use super::編集データディレクトリdef::{チャンクディレクトリの親のパス, 編集データディレクトリ};
-use crate::resource::{チャンクの高さ編集, チャンク座標, チャンク構造, 地表材質の重み, 読み込んだチャンク構造の版};
+use crate::resource::{チャンクの高さ編集, チャンク座標, チャンク構造, 地表材質の重み};
 use crate::storage::{保存要求Error, 正本ファイルのreadError};
 
 #[derive(Clone)]
@@ -17,15 +17,12 @@ impl チャンクの保管係 {
         }
     }
 
-    /// @purpose @explain @see 保存済みのJSONは道路が1本だけだった頃の形のこともあるため、版を判別してから最新の形へ変換する
-    /// (参照: `resource/チャンクの構造の版.rs`)。
+    /// @contract 保存済みのJSONを現在の型で読む。未知の欄を含む正本は拒む。
     pub(super) fn try_構造を読む(&self, 座標: チャンク座標) -> Result<Option<チャンク構造>, 正本ファイルのreadError> {
-        let 読み込んだ版: Option<読み込んだチャンク構造の版> = try_json構造体を読む(self.チャンク置き場.チャンク(座標).構造())?;
-        読み込んだ版.map(読み込んだチャンク構造の版::try_into最新の形).transpose().map_err(Into::into)
+        try_json構造体を読む(self.チャンク置き場.チャンク(座標).構造())
     }
 
-    /// @contract @purpose 上書きの前に既存の正本を読み直し、読めないチャンクへの保存を拒む。移行できない旧版が残っているチャンクは、
-    /// 画面が中身を読めないまま新しい内容で上書きすると、旧版だけが持っていた建物(塔・宝箱)の位置が復元不能に消える。
+    /// @contract @purpose 上書きの前に既存の正本を読み直し、読めないチャンクへの保存を拒む。既存の内容を同じ型で読める場合だけ書き込む。
     pub(super) fn try_構造を検証して保存する(&self, 座標: チャンク座標, データ: チャンク構造) -> Result<(), 保存要求Error> {
         self.try_構造を読む(座標)?;
         データ.check()?;

@@ -16,8 +16,6 @@ pub fn 編集資源契約の本文を組み立てる() -> String {
     let mut 型宣言一覧 = 世界の編集の型::大域とチャンクの編集の型宣言一覧(&設定).to_vec();
     型宣言一覧.extend(楽曲の型::楽曲の型宣言一覧(&設定));
     let mut 本文 = super::本文を組み立てる(&型宣言一覧);
-    本文.push_str(&format!("export const 建物外形カタログ形式版 = {} as const;\n", crate::建物外形カタログの現在の形式版));
-    本文.push_str(&format!("export const 建物の格子の形式版 = {} as const;\n", crate::建物の格子の現在の形式版));
     本文.push_str(&format!("export const 楽曲の形式版 = {} as const;\n", crate::楽曲の現在の形式版));
     本文.push_str(&format!("export const 既定のコード進行一覧: 既定のコード進行[] = {};\n", 既定のコード進行一覧のjson()));
     本文.push_str(&値の範囲の定数());

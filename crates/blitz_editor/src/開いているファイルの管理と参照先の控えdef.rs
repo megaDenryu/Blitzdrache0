@@ -80,7 +80,6 @@ impl 開いているファイルの管理と参照先の控え {
         loop {
             let 開く参照先list = self.次に開く参照先list(&mut 調べ終えたプレハブset);
             if 開く参照先list.is_empty() {
-                self.参照先の控え.見た目を読み込む(&mut self.開いているファイルの管理);
                 return;
             }
             for 参照先 in 開く参照先list {

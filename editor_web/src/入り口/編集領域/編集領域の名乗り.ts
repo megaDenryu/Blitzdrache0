@@ -19,10 +19,9 @@ export class 編集領域の名乗り {
 }
 
 export const 世界の編集領域 = 編集領域の名乗り.create('world', '世界', '世')
-export const 建物の編集領域 = 編集領域の名乗り.create('building', '建物', '建')
 export const 楽曲の編集領域 = 編集領域の名乗り.create('song', '楽曲', '曲')
 
 // アクティビティバーは並びの先頭を初期選択するため、この並びの先頭が起動時に選ばれる領域になる。
-export const 編集領域の名乗り一覧: readonly 編集領域の名乗り[] = [世界の編集領域, 建物の編集領域, 楽曲の編集領域]
+export const 編集領域の名乗り一覧: readonly 編集領域の名乗り[] = [世界の編集領域, 楽曲の編集領域]
 
 export const 起動時に選ばれる編集領域: 編集領域の名乗り = 世界の編集領域

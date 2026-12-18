@@ -12,26 +12,18 @@ mod buffer;
 mod document;
 #[path = "loader/file.rs"]
 mod file;
-#[path = "loader/joint.rs"]
-mod joint;
 #[path = "loader/material.rs"]
 mod material;
 #[path = "loader/mesh.rs"]
 pub(crate) mod mesh;
-#[path = "loader/part_archetype.rs"]
-mod part_archetype;
 #[path = "loader/skin.rs"]
 mod skin;
 #[path = "loader/ソースアセットの読み込み係def.rs"]
 mod ソースアセットの読み込み係def;
 #[path = "loader/テクスチャの復号.rs"]
 mod テクスチャの復号;
-#[path = "loader/メッシュの境界箱def.rs"]
-mod メッシュの境界箱def;
 #[path = "loader/固定物.rs"]
 mod 固定物;
-#[path = "loader/境界箱の読み取りerror.rs"]
-mod 境界箱の読み取りerror;
 #[path = "loader/材質スロット.rs"]
 mod 材質スロット;
 #[path = "loader/画像の復号.rs"]
@@ -40,5 +32,4 @@ pub(crate) mod 画像の復号;
 mod 静的シーン;
 
 pub use archetype::原型ソース;
-pub use joint::{接合点の読み取りError, 接合点の読み取りの成否, 部品のglTFのファイル, 部品の接合点の読み取り, 部品の読み取りError, 部品カタログのreadError, 部品カタログの読み込み係};
 pub(crate) use ソースアセットの読み込み係def::ソースアセットの読み込み係;

@@ -4,7 +4,7 @@ use blitz_file::絶対ファイルパス;
 
 use super::jsonの入出力::{try_json構造体を保存する, try_json構造体を読む, try_バイナリを保存する, try_バイナリを読む};
 use super::編集データディレクトリdef::編集データディレクトリ;
-use crate::resource::{マザーハイトマップ, 大域世界構造, 読み込んだ大域世界構造の版};
+use crate::resource::{マザーハイトマップ, 大域世界構造};
 use crate::storage::{保存要求Error, 正本ファイルのreadError};
 
 #[derive(Clone)]
@@ -21,14 +21,13 @@ impl 大域世界の保管係 {
         }
     }
 
-    /// @purpose @explain @see 保存済みのJSONは広域道路が1本だけだった頃の形のこともあるため、版を判別してから最新の形へ変換する
-    /// (参照: `resource/大域世界構造の版.rs`)。
+    /// @contract 保存済みのJSONを現在の型で読む。未知の欄を含む正本は拒む。
     pub(super) fn try_構造を読む(&self) -> Result<Option<大域世界構造>, 正本ファイルのreadError> {
-        let 読み込んだ版: Option<読み込んだ大域世界構造の版> = try_json構造体を読む(&self.構造のファイル)?;
-        Ok(読み込んだ版.map(読み込んだ大域世界構造の版::into最新の形))
+        try_json構造体を読む(&self.構造のファイル)
     }
 
     pub(super) fn try_構造を検証して保存する(&self, データ: 大域世界構造) -> Result<(), 保存要求Error> {
+        self.try_構造を読む()?;
         データ.check()?;
         try_json構造体を保存する(&self.構造のファイル, &データ)
     }

@@ -1,8 +1,8 @@
-//! @explain @coupled チャンクの区画の読み進め: チャンク1つにつき1つ書く区画(種類3から7)の内容を、先頭のチャンク座標から順に読む値。
+//! @explain @coupled チャンクの区画の読み進め: チャンク1つにつき1つ書く区画(散布・見下ろし図の下書き・世界の木)の内容を、先頭のチャンク座標から順に読む値。
 //! 内容の途中で足りなくなったときと、読み終えた後に余りがあるときの読めない理由を、区画の種類の番号を入れて1か所で作る。
 //! 書く側は、先頭のチャンク座標と件数の並べ方をこのファイルの関数で揃える。
 
-use blitz_math::{メートル, ラジアン, 大域メートル};
+use blitz_math::メートル;
 
 use super::世界のファイルのreadError;
 use super::保存の内容の読み進めdef::保存の内容の読み進め;
@@ -47,23 +47,6 @@ impl<'内容> チャンクの区画の読み進め<'内容> {
         Ok(メートル::try_new(self.try_parse単精度の4バイト()?)?)
     }
 
-    // @explain 単精度の値を読み、ラジアンにする。有限でなければ、単位の量が不正な理由を返す。
-    pub(super) fn try_parseラジアンの4バイト(&mut self) -> Result<ラジアン, 世界のファイルのreadError> {
-        Ok(ラジアン::try_new(self.try_parse単精度の4バイト()?)?)
-    }
-
-    // @explain 倍精度の値を読み、大域メートルにする。有限でなければ、単位の量が不正な理由を返す。
-    pub(super) fn try_parse大域メートルの8バイト(&mut self) -> Result<大域メートル, 世界のファイルのreadError> {
-        Ok(大域メートル::try_new(f64::from_le_bytes(self.try_固定長のバイト列を切り出す()?))?)
-    }
-
-    // @explain u16 のバイト数と UTF-8 のバイト列を読む。バイト列が UTF-8 でなければ無い。
-    pub(super) fn try_parse文字列のバイト列(&mut self) -> Result<Option<String>, 世界のファイルのreadError> {
-        let 長さ = u16::from_le_bytes(self.try_固定長のバイト列を切り出す()?);
-        let バイト列 = (0..長さ).map(|_| self.try_固定長のバイト列を切り出す::<1>().map(|[バイト]| バイト)).collect::<Result<Vec<u8>, _>>()?;
-        Ok(String::from_utf8(バイト列).ok())
-    }
-
     // @explain 先頭のチャンク座標を読み、区画割りの範囲にする。区画割りの外の座標は読めない理由を返す。
     pub(super) fn try_parseチャンク座標の8バイト(&mut self, 区画割り: 世界の区画割り) -> Result<チャンクの格子点の範囲, 世界のファイルのreadError> {
         let 東西の番号 = i32::from_le_bytes(self.try_固定長のバイト列を切り出す()?);
@@ -99,14 +82,6 @@ pub(super) fn チャンクの区画の内容を書き始める(範囲: &チャ�
     let 座標 = 範囲.チャンク座標();
     let mut バイト列 = 座標.東西の番号().to_le_bytes().to_vec();
     バイト列.extend(座標.南北の番号().to_le_bytes());
-    バイト列
-}
-
-// @explain 文字列を区画へ書くバイト列。u16 のバイト数の後に UTF-8 のバイト列を並べる。
-pub(super) fn 文字列のバイト列(文字列: &str) -> Vec<u8> {
-    let 長さ = u16::try_from(文字列.len()).unwrap_or_else(|_| panic!("区画に書く文字列のバイト数が u16 に収まるという不変条件が破られた: {文字列}"));
-    let mut バイト列 = 長さ.to_le_bytes().to_vec();
-    バイト列.extend(文字列.as_bytes());
     バイト列
 }
 

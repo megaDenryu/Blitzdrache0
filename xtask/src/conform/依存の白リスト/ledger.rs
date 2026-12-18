@@ -6,7 +6,6 @@
 //!
 //! 表の行を分断しないため、行末に収まらない採用の経緯はここへ集める。blitz_collision は衝突数学層であり、
 //! 世界もチャンクもアセットもGPUも知らない純粋な数学であることを、ドキュメントでなくこの表で守る
-//! (参照: `_doc/設計/世界の形と衝突基盤.md`)。blitz_assembly は部品の接合と組み立ての層であり、
 //! glTFもファイルシステムも知らない純粋計算である(参照: `_doc/設計/部品カタログと接合点.md`「機械強制の手段」)。
 //! blitz_game はゲームロジック層であり、設計正本が許すのは blitz_engine・blitz_math・blitz_design の3つで、blitz_engine は白リストへ
 //! 実依存になった時点で足す(参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「10項目の到達点」の1項目めと Issue #137)。winit・egui・ashへは依存させない。
@@ -115,7 +114,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     ],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 71] = [
+pub(super) const 白リスト: [(&str, &[&str]); 69] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -123,7 +122,6 @@ pub(super) const 白リスト: [(&str, &[&str]); 71] = [
     ("blitz_file", &[]),                               // 一時ファイル経由の書き込みの正本。依存ゼロ
     ("blitz_log", &["blitz_file", "log", "time"]),     // 同期ログと時刻の書式の共有の最下層。登録はblitz_editorだけが行う。timeはOSの地域の時差を読むためだけに使う
     ("blitz_engine", &["blitz_audio", "blitz_collision", "blitz_design", "blitz_file", "blitz_math", "blitz_render", "blitz_timeline", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため。blitz_audio は音の波形の実行時形式のため。blitz_timeline は、アニメーションクリップの時刻の整数の単位(フリック)と区間探しをエディターと共有するため。blitz_design は、実行用のプレハブに設計解釈マーカー(M共有される不変Data)を付けるため
-    ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                                                                 // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
     ("blitz_timeline", &["blitz_design", "blitz_math", "thiserror"]), // タイムラインの形と再生の規則と、整数の時刻のキーの列の区間探し。本番のゲームとエディターが使う。blitz_math は区間内の割合と秒を返すため。serde もエディターも知らない
     ("blitz_progress", &["blitz_design", "thiserror"]),               // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
     ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]),  // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
@@ -132,7 +130,6 @@ pub(super) const 白リスト: [(&str, &[&str]); 71] = [
     (
         "blitz_asset_compiler",
         &[
-            "blitz_assembly",
             "blitz_audio", // 声を実行時形式へ書くため
             "blitz_file",
             "blitz_collision",
@@ -158,7 +155,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 71] = [
     ("blitz_form_version_json", &["blitz_design", "blitz_editor_core", "log", "serde", "serde_json"]), // 保存の形のバージョンの組を JSON で読み書きする規則(層3の上。層5の核と層6が使う)。log は JSON を読めなかったときの英語の詳しい内容を警告としてログへ書くため
     ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面フォルダーを配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
-    ("blitz_chunk_editing_core", &["blitz_collision", "blitz_design", "blitz_editor_core", "blitz_math", "blitz_prefab_editing_core", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ。プレハブのコアは、世界の木のチャンクの部分木を形を持たない木で持つため(`_doc/設計/世界の木の実装の設計.md` の3節)。blitz_collisionは、置いた建物の根の高さを、ゲームが焼くときと同じ地表の三角形の式(正本は blitz_collision の 升目の四隅の高さ)で求めるため
+    ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "blitz_prefab_editing_core", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ。プレハブのコアは、世界の木のチャンクの部分木を形を持たない木で持つため(`_doc/設計/世界の木の実装の設計.md` の3節)
     (
         "blitz_chunk_editing_export",
         &[
@@ -177,21 +174,6 @@ pub(super) const 白リスト: [(&str, &[&str]); 71] = [
             "thiserror",
         ],
     ), // 編集中の世界をアセットのコンパイラが読むチャンクのソースへ書き出し、実行時形式へベイクする。エディターの層と描画を知らない(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節と3.2)。blitz_audio は声をベイクする世界の指定へ渡すため。プレハブのコアと骨格のファイルのコアは、呼び手が読んだプレハブを受け取り書き出しの参照先の表を作るため、blitz_prefab_editing_export はプレハブごとに実行用のプレハブを組むため(参照: `_doc/設計/実行中のプレハブの出し入れと描画の実装の設計.md` の決め1)
-    (
-        "blitz_assembled_look_export",
-        &[
-            "blitz_assembly",
-            "blitz_asset_compiler",
-            "blitz_chunk_editing_core",
-            "blitz_design",
-            "blitz_editor_core",
-            "blitz_file",
-            "blitz_gltf_import",
-            "blitz_math",
-            "blitz_prefab_editing_core",
-            "thiserror",
-        ],
-    ), // 組んだ見た目の書き出し(開発用。配るエディターに入れず、blitz_editor から辿れない)。置ける建物と動物の見た目のプレハブを、ゲームと同じ組み立て規則(blitz_asset_compiler と blitz_assembly)で部品の glb から組み、blitz_gltf_import の取り込みでプレハブにして、プロジェクトフォルダーへ書く。blitz_chunk_editing_core は置ける建物と動物の表(定義とアセットの識別子)を読むため、blitz_editor_core はプロジェクトフォルダーと保存先を使うため。画面も描画もエディターの層も知らない(参照: `_doc/設計/置いた建物と動物を部品のモデルで描く実装の設計.md` の判断2・判断6と衝突カード1)
     (
         "blitz_prefab_editing_export",
         &[

@@ -18,12 +18,7 @@ impl 出力世界名 {
         Ok(Self(候補, ディレクトリ名))
     }
 
-    /// @purpose 建物1棟だけをベイクして確認する検証の世界を指す名前。エディターの世界と別の名前にするのは、
-    /// 1棟の確認のたびに書き直される使い捨てのソースが、エディターが保存した世界のソースを上書きしないためである。
-    pub fn try_from建物一棟の検証世界() -> Result<Self, 書き出しError> {
-        Self::try_new(Some(blitz_asset_compiler::対象世界::建物一棟の検証世界名().to_string()))
-    }
-
+    /// @explain 書き出し先として選んだ世界名。
     pub fn 文字列(&self) -> &str {
         &self.0
     }

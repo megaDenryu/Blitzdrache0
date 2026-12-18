@@ -31,10 +31,6 @@ mod 世界の木の次に発行する識別子の区画の内容def;
 mod 保存の内容の読み進めdef;
 #[path = "保存の形def/保存の形の読み取りdef.rs"]
 mod 保存の形の読み取りdef;
-#[path = "保存の形def/動物の区画のread_error.rs"]
-mod 動物の区画のread_error;
-#[path = "保存の形def/動物の区画の内容def.rs"]
-mod 動物の区画の内容def;
 #[path = "保存の形def/区画kind.rs"]
 mod 区画kind;
 #[path = "保存の形def/区画の内容def.rs"]
@@ -45,14 +41,8 @@ mod 区画の内容の読み書きするバージョンdef;
 mod 区画の外枠def;
 #[path = "保存の形def/区画の外枠の見出しdef.rs"]
 mod 区画の外枠の見出しdef;
-#[path = "保存の形def/建物の区画のread_error.rs"]
-mod 建物の区画のread_error;
-#[path = "保存の形def/建物の区画の内容def.rs"]
-mod 建物の区画の内容def;
 #[path = "保存の形def/散布の区画の内容def.rs"]
 mod 散布の区画の内容def;
-#[path = "保存の形def/泥の被覆の区画の内容def.rs"]
-mod 泥の被覆の区画の内容def;
 #[path = "保存の形def/見下ろし図の下書きの区画のread_error.rs"]
 mod 見下ろし図の下書きの区画のread_error;
 #[path = "保存の形def/見下ろし図の下書きの区画の内容def.rs"]
@@ -65,8 +55,6 @@ mod 詰めたバージョンdef;
 mod 読めなかった理由の判定の実装;
 #[path = "保存の形def/識別子の区画の差し替えdef.rs"]
 mod 識別子の区画の差し替えdef;
-#[path = "保存の形def/道路の区画の内容def.rs"]
-mod 道路の区画の内容def;
 
 use crate::{世界のファイル, 世界の区画割り};
 use 区画kind::区画Kind;
@@ -78,8 +66,6 @@ pub use 世界のファイルのread_error::世界のファイルのreadError;
 pub(crate) use 世界のファイルの識別子のread_error::世界のファイルの識別子のreadError;
 pub use 世界の木の区画のread_error::世界の木の区画のreadError;
 pub(crate) use 保存の形の読み取りdef::保存の形の読み取り;
-pub use 動物の区画のread_error::動物の区画のreadError;
-pub use 建物の区画のread_error::建物の区画のreadError;
 pub use 見下ろし図の下書きの区画のread_error::見下ろし図の下書きの区画のreadError;
 
 pub(crate) const 世界のファイルの点を除いた拡張子: &str = "blitzchunk";
@@ -92,16 +78,13 @@ pub(crate) struct 保存の形の書き出し {
 }
 
 impl 保存の形の書き出し {
-    // @explain ファイルを保存の形のバイト列へ書き出す。高さと材質の区画の後ろに、チャンクごとの区画を書く順に並べ、動物がいれば動物の区画を、アセットの識別子があればアセットの識別子の区画を、最後に世界の木の区画(子を持つチャンクの区画と、識別子を発行した世界の次に発行する識別子の区画)を書く。
+    // @explain ファイルを保存の形のバイト列へ書き出す。高さと材質の区画の後ろに、チャンクごとの区画を書く順に並べ、アセットの識別子があればアセットの識別子の区画を、最後に世界の木の区画(子を持つチャンクの区画と、識別子を発行した世界の次に発行する識別子の区画)を書く。
     pub(crate) fn to保存の形のバイト列(ファイル: &世界のファイル) -> Vec<u8> {
         let mut 書き出し = Self::from区画割り(ファイル.区画割り());
         書き出し.区画を書く(区画Kind::高さ, 区画の内容::to高さの区画の内容のバイト列(ファイル.高さの格子()));
         書き出し.区画を書く(区画Kind::材質, 区画の内容::to材質の区画の内容のバイト列(ファイル.材質の格子()));
         for (種類, 内容) in チャンクごとの区画の順序def::チャンクごとの区画を書く順に並べる(ファイル) {
             書き出し.区画を書く(種類, 内容);
-        }
-        if !ファイル.動物().空か() {
-            書き出し.区画を書く(区画Kind::動物, 動物の区画の内容def::動物の区画の内容(ファイル.動物()));
         }
         if let Some(識別子) = ファイル.アセットの識別子() {
             書き出し.区画を書く(区画Kind::アセットの識別子, アセットの識別子の区画の内容def::toアセットの識別子の区画の内容のバイト列(識別子));

@@ -9,11 +9,11 @@
 
 use std::cell::Cell;
 
-use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, 内容ハッシュ, 生成物の共有バッファ};
+use blitz_asset_compiler::{ソースルート, 内容ハッシュ, 生成物の共有バッファ};
 use blitz_file::絶対ファイルパス;
 
 use super::error::生成物のソースアセットの取り揃えError;
-use super::バッファの群::{場所巡りの世界の共有バッファ, 検証用の世界一式の共有バッファ};
+use super::バッファの群::検証用の世界一式の共有バッファ;
 use super::生成器の起動::ソースアセットの生成器を起こす係;
 use crate::アセット生成器::生成器の起動Error;
 
@@ -26,7 +26,6 @@ pub(crate) struct 起こされた回数を数える偽の起こし係 {
     pub(super) 実行ファイルの中身: &'static str,
     pub(super) 板のgltfへ書く中身: Option<&'static str>,
     pub(super) 検証用の世界一式を起こした回数: Cell<u32>,
-    pub(super) 場所巡りの世界を起こした回数: Cell<u32>,
 }
 
 impl ソースアセットの生成器を起こす係 for 起こされた回数を数える偽の起こし係 {
@@ -39,16 +38,11 @@ impl ソースアセットの生成器を起こす係 for 起こされた回数�
         self.頼まれた共有バッファを書く(&検証用の世界一式の共有バッファ)?;
         self.頼まれた板のgltfを書く()
     }
-
-    fn try_write種からの場所巡りの世界(&self, _種: マップ生成の乱数の種, _理由: &str) -> Result<(), 生成器の起動Error> {
-        self.場所巡りの世界を起こした回数.set(self.場所巡りの世界を起こした回数.get() + 1);
-        self.頼まれた共有バッファを書く(&場所巡りの世界の共有バッファ)
-    }
 }
 
 impl 起こされた回数を数える偽の起こし係 {
-    pub(super) fn 一式と場所巡りを起こした回数(&self) -> (u32, u32) {
-        (self.検証用の世界一式を起こした回数.get(), self.場所巡りの世界を起こした回数.get())
+    pub(super) fn 一式を起こした回数(&self) -> u32 {
+        self.検証用の世界一式を起こした回数.get()
     }
 
     /// @explain 揃っている状態をテストが作るためにも使う。中身は読まれないため空のファイルを置く。

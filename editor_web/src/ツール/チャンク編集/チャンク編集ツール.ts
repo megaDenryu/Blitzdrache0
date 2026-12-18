@@ -3,12 +3,11 @@ import type { プロジェクト保管庫接続 } from '../../境界/通信/inde
 import { 実サーバー接続 } from '../../境界/通信/index.ts'
 import type { チャンク座標 } from '../../生成/編集資源契約.ts'
 import { ワールド編集状態, 初期ワールド状態を生成する } from './編集モデル/index.ts'
-import { チャンク編集画面, type インスペクターパネル, type ブラシと置くものの棚 } from './画面/index.ts'
+import { チャンク編集画面, type インスペクターパネル } from './画面/index.ts'
 import { 色トークンから三次元の配色を作る, type 三次元の色トークン } from './画面/三次元/三次元の配色.ts'
 import { チャンク編集状態 } from './チャンク編集状態.ts'
 import { チャンク編集同期サービス } from './チャンク編集同期サービス.ts'
 import { チャンク編集操作サービス } from './チャンク編集操作サービス.ts'
-import { 建物外形カタログを注入する } from './チャンク編集建物カタログ配線.ts'
 import { 地表材質色を注入する } from './チャンク編集地表材質色配線.ts'
 import { パネルイベントを配線する } from './チャンク編集配線.ts'
 import { 永続化イベントを配線する, 起動時にワールドを読み込む } from './チャンク編集永続化配線.ts'
@@ -62,12 +61,6 @@ export class チャンク編集ツール extends LV2HtmlComponentBase {
             void 起動時にワールドを読み込む(this.インスペクター.部品.永続化, this.永続化, this.編集状態, this.同期サービス, this.対象座標)
         }
         void 地表材質色を注入する(this.画面, this.保管庫)
-        void 建物外形カタログを注入する(this)
-    }
-
-    // これから使うブラシと置くものの棚を下パネルへ渡す。外殻はこの入口があるツールでだけ下パネルを開く。
-    public get 下パネル(): ブラシと置くものの棚 {
-        return this.画面.部品.棚
     }
 
     public on前面になった(): void {

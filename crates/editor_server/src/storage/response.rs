@@ -13,7 +13,6 @@ impl IntoResponse for 正本ファイルのreadError {
         let 種別 = match &self {
             正本ファイルのreadError::ファイル読み込みに失敗(_) => "読み込みエラー",
             正本ファイルのreadError::Json解釈に失敗(_) => "JSON解析エラー",
-            正本ファイルのreadError::旧版移行に失敗(_) => "旧版移行エラー",
             正本ファイルのreadError::楽曲の版を移行できない(_) => "楽曲の版エラー",
             正本ファイルのreadError::ファイル名を楽曲IDとして読めない { .. } => "置き場の名前エラー",
             正本ファイルのreadError::名乗りとファイル名が食い違う { .. } => "名乗り不一致エラー",

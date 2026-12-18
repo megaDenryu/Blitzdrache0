@@ -618,35 +618,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "blitz_assembled_look_export"
-version = "0.1.0"
-dependencies = [
- "blitz_assembly",
- "blitz_asset_compiler",
- "blitz_chunk_editing_core",
- "blitz_design",
- "blitz_editor_core",
- "blitz_file",
- "blitz_gltf_import",
- "blitz_math",
- "blitz_prefab_editing_core",
- "thiserror 2.0.19",
-]
-
-[[package]]
-name = "blitz_assembly"
-version = "0.1.0"
-dependencies = [
- "blitz_engine",
- "blitz_math",
- "thiserror 2.0.19",
-]
-
-[[package]]
 name = "blitz_asset_compiler"
 version = "0.1.0"
 dependencies = [
- "blitz_assembly",
  "blitz_audio",
  "blitz_collision",
  "blitz_engine",
@@ -684,7 +658,6 @@ dependencies = [
 name = "blitz_chunk_editing_core"
 version = "0.1.0"
 dependencies = [
- "blitz_collision",
  "blitz_design",
  "blitz_editor_core",
  "blitz_math",

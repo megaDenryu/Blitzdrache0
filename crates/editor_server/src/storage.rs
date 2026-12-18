@@ -17,8 +17,6 @@ pub enum 正本ファイルのreadError {
     ファイル読み込みに失敗(#[from] std::io::Error),
     #[error("正本ファイルのJSONとしての解釈に失敗した: {0}")]
     Json解釈に失敗(#[from] serde_json::Error),
-    #[error("旧版の正本ファイルを最新形式へ移行できない: {0}")]
-    旧版移行に失敗(#[from] crate::resource::チャンク構造移行Error),
     #[error("保存済みの楽曲を現在の形へ移行できない: {0}")]
     楽曲の版を移行できない(#[from] crate::resource::楽曲の版の移行Error),
     #[error("置き場のファイル名\"{ファイル名}\"を楽曲IDとして読めない: {説明}")]

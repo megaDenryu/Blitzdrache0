@@ -24,6 +24,13 @@ impl 散布の最小間隔 {
     }
 }
 
+/// @explain 散布の区画を持たないチャンクと、ファイルを開いていないときのつまみに出す最小間隔。5.5メートルである。
+impl Default for 散布の最小間隔 {
+    fn default() -> Self {
+        Self(メートル::new(5.5))
+    }
+}
+
 /// @explain 散布の最小間隔の失敗とは、渡した長さが散布の最小間隔として使えない理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 散布の最小間隔の生成Error {

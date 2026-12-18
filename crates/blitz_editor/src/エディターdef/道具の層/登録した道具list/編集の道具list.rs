@@ -10,8 +10,7 @@ mod 登録した順の編集の道具list;
 #[path = "編集の道具list/道具が受けた左ボタンの押し下げdef.rs"]
 mod 道具が受けた左ボタンの押し下げdef;
 
-use blitz_chunk_editing_core::ファイルの中の編集中のチャンク;
-use blitz_chunk_editing_view::{チャンク編集のパネル, 動かしている建物, 地面の上の点, 地面の表示Error};
+use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の上の点, 地面の表示Error};
 use blitz_editor_view::{画像を塗る位置, 道具の識別子};
 
 use super::super::super::ファイルに揃える表示def::ファイルに揃える表示;
@@ -192,10 +191,6 @@ impl 編集の道具List {
         self.今の道具mut(借りるもの.画面.道具())
             .and_then(種類で分けた編集の道具::世界の道具mut)
             .map_or(道具の操作Result::表示は変わらない, |道具| 道具.決まった点の列で押して離す(点list, 借りるもの))
-    }
-
-    pub(super) fn 動かしている建物(&self, 映している: ファイルの中の編集中のチャンク<'_>) -> Option<動かしている建物> {
-        self.押し下げを受けた道具()?.世界の道具()?.動かしている建物(映している)
     }
 
     /// @explain @contract 描く前に、全部の道具に揃えさせる。今の道具を最後にする。

@@ -1,8 +1,6 @@
 //! @explain @see 編集資源と操作コマンドの型契約。ts-rsの生成元であり、検証をメソッドで持つ。
 //! 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「層の定義」サーバー側の型契約層。
 
-#[path = "resource/building.rs"]
-mod building;
 #[path = "resource/command.rs"]
 mod command;
 #[path = "resource/grid.rs"]
@@ -15,10 +13,6 @@ mod position;
 mod チャンクの座標;
 #[path = "resource/チャンクの構造.rs"]
 mod チャンクの構造;
-#[path = "resource/チャンクの構造の版.rs"]
-mod チャンクの構造の版;
-#[path = "resource/チャンクの道路def.rs"]
-mod チャンクの道路def;
 #[path = "resource/マテリアル台帳def.rs"]
 mod マテリアル台帳def;
 #[path = "resource/マテリアル定義def.rs"]
@@ -27,20 +21,10 @@ mod マテリアル定義def;
 mod 世界の区画割りdef;
 #[path = "resource/大域世界構造def.rs"]
 mod 大域世界構造def;
-#[path = "resource/大域世界構造の版.rs"]
-mod 大域世界構造の版;
 #[path = "resource/層割当def.rs"]
 mod 層割当def;
 #[path = "resource/平面の位置def.rs"]
 mod 平面の位置def;
-#[path = "resource/広域道路def.rs"]
-mod 広域道路def;
-#[path = "resource/建物の格子def.rs"]
-mod 建物の格子def;
-#[path = "resource/建物外形カタログdef.rs"]
-mod 建物外形カタログdef;
-#[path = "resource/建物定義の識別子.rs"]
-mod 建物定義の識別子;
 #[path = "resource/散布の個体def.rs"]
 mod 散布の個体def;
 #[path = "resource/散布の設定def.rs"]
@@ -58,10 +42,8 @@ mod 粗マスの塗りdef;
 #[path = "resource/見下ろし図の下書きdef.rs"]
 mod 見下ろし図の下書きdef;
 
-pub use building::建物の配置;
 pub use command::{
-    地表材質層, 建物を削除する, 建物を移動する, 建物を配置する, 建物基礎を平坦化する, 急勾配を岩肌へベイクする, 散布設定を変更する, 材質の筆致, 等高線から高さ場を生成する, 等高線を削除する, 等高線を変更する, 等高線を追加する,
-    粗マスから地形を生成する, 粗マスを塗る, 編集コマンド, 造成筆致, 造成筆致Kind, 道路に合わせて切土盛土する, 道路を削除する, 道路を追加する, 道路下を泥へベイクする, 道路対象, 道路点を削除する, 道路点を挿入する, 道路点を移動する, 道路点を追加する,
+    地表材質層, 急勾配を岩肌へベイクする, 散布設定を変更する, 材質の筆致, 等高線から高さ場を生成する, 等高線を削除する, 等高線を変更する, 等高線を追加する, 粗マスから地形を生成する, 粗マスを塗る, 編集コマンド, 造成筆致, 造成筆致Kind,
     高さ場から等高線を導く, 高さ場から粗マスを導く,
 };
 pub use grid::{チャンクの高さ編集, マザーハイトマップ, 地表材質の重み};
@@ -77,22 +59,12 @@ pub use music::{
 pub use position::位置3次元;
 pub use チャンクの座標::チャンク座標;
 pub use チャンクの構造::チャンク構造;
-pub use チャンクの構造の版::チャンク構造移行Error;
-pub(crate) use チャンクの構造の版::読み込んだチャンク構造の版;
-pub use チャンクの道路def::チャンクの道路;
 pub use マテリアル台帳def::マテリアル台帳;
 pub use マテリアル定義def::マテリアル定義;
 pub use 世界の区画割りdef::世界の区画割り;
 pub use 大域世界構造def::大域世界構造;
-pub use 大域世界構造の版::読み込んだ大域世界構造の版;
 pub use 層割当def::層割当;
 pub use 平面の位置def::平面の位置;
-pub use 広域道路def::広域道路;
-pub use 建物の格子def::{
-    はめ口の値, 升目の宣言, 升目の屋根, 升目の床, 升目の座標, 升目の複体, 壁Kind, 壁の外面の飾り, 建物の格子, 建物の格子の一覧項目, 建物の格子の現在の形式版, 建物の格子の装飾
-};
-pub use 建物外形カタログdef::{ベイ構造, 建物の入口方向, 建物の外接箱, 建物外形カタログ, 建物外形カタログreadError, 建物外形カタログの現在の形式版, 建物外形定義, 建物定義の用途};
-pub use 建物定義の識別子::建物定義ID;
 pub use 散布の個体def::散布の個体;
 pub use 散布の設定def::散布の設定;
 pub use 検証error::資源の確認Error;

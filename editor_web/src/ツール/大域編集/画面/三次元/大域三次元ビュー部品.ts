@@ -17,7 +17,6 @@ export class 描画キャンバス要素 extends CanvasC {
     }
 }
 
-// 1024m大域地形・4x4境界線・広域道路・マクロブラシを束ねる大域ビュー部品。
 // シーンの内訳の組み立ては大域三次元ビュー部品/シーン構築.ts が持つ。
 export class 大域三次元ビュー部品 extends LV2HtmlComponentBase {
     protected _componentRoot: DivC
@@ -32,8 +31,6 @@ export class 大域三次元ビュー部品 extends LV2HtmlComponentBase {
     public readonly ブラシリング: 大域シーン部品束['ブラシリング']
     public readonly 注視点マーカー: 大域シーン部品束['注視点マーカー']
     public readonly 注視点表示制御: 注視点マーカー表示制御器
-    public readonly 道路帯: 大域シーン部品束['道路帯']
-    public readonly 道路点マーカー: 大域シーン部品束['道路点マーカー']
     public readonly 毎フレーム処理: 大域シーン部品束['毎フレーム処理']
 
     public constructor(編集状態: ワールド編集状態, 初期背景色: string | number = 0x070b14) {
@@ -47,8 +44,6 @@ export class 大域三次元ビュー部品 extends LV2HtmlComponentBase {
         this.ブラシリング = シーン.ブラシリング
         this.注視点マーカー = シーン.注視点マーカー
         this.注視点表示制御 = new 注視点マーカー表示制御器(this.注視点マーカー)
-        this.道路帯 = シーン.道路帯
-        this.道路点マーカー = シーン.道路点マーカー
         this.毎フレーム処理 = シーン.毎フレーム処理
 
         this.キャンバス要素 = new 描画キャンバス要素()
@@ -69,13 +64,10 @@ export class 大域三次元ビュー部品 extends LV2HtmlComponentBase {
         return this
     }
 
-    // テーマ切替時に地形・道路・道路点マーカーの材質色をまとめて差し替える(大域ビューに植生は無い)。
     // 地形は標高グラデーション表示のため、スプラット用の地形色に加えて標高3色も更新する。
     public set三次元の配色(配色: 三次元の配色): this {
         this.地形.地形色を更新する(配色.地形基本色)
         this.地形.標高配色を更新する({ 低色: 配色.標高低色, 中色: 配色.標高中色, 高色: 配色.標高高色 })
-        this.道路帯.道路色を更新する(配色.道路色)
-        this.道路点マーカー.set配色(配色.道路点マーカー配色)
         return this
     }
 

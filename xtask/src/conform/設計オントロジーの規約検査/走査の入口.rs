@@ -12,6 +12,7 @@ use super::super::graphiteのコード::{Graphiteの生成物の振り分け, �
 use super::super::report::検査の報告;
 use super::super::原文の字句解析::コードだけの行一覧;
 use super::super::工程の時間の計測::工程の所要時間の集計;
+use super::super::見本の緩い規約::見本から外す検査Kind;
 use super::super::走査した原文の一覧::走査した原文List;
 use super::マーカーの実装の配置::find定義のファイルの外にある実装の警告;
 use super::モジュール構造の表明::モジュール構造の一致検査;
@@ -57,6 +58,9 @@ pub(crate) fn 原文一覧を検査する(原文一覧: Vec<(PathBuf, String)>, 
     警告list.retain(|警告| !生成物.生成物か(&警告.パス));
     let mut 違反list = 所要時間.測る("設計オントロジー: 調べる(全検査)", || find全検査の違反(&ソース群));
     違反list.extend(モジュール構造の違反list);
+    let 見本 = &super::super::見本の緩い規約::ゲームのルールの見本の区画;
+    違反list.retain(|違反| 見本.当てるか(&違反.パス, 見本から外す検査Kind::設計オントロジーの規約検査));
+    警告list.retain(|警告| 見本.当てるか(&警告.パス, 見本から外す検査Kind::設計オントロジーの規約検査));
     let 外した生成物 = 対象外にした生成物::new(生成物から外す警告, 生成物.生成物list().to_vec());
     検査の報告::new(違反list, 警告list).対象外にした生成物を足す(外した生成物)
 }

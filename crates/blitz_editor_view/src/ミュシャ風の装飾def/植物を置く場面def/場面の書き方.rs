@@ -1,7 +1,6 @@
 //! @explain @purpose @external 場面の定義を書くための小さな部品。モックの場面の定義が使う `茎(…)`・`器官(…)` の書き方に当たり、4つの場面のファイルが同じ形の式を何度も書かずに済むようにする。
 //! 引数に渡す数値の意味は、モックの場面の定義の関数(`G:/マイドライブ/ArtNouveau共有/植物/` の下)と同じである。
 
-use blitz_art_nouveau_ornament::器官の絵::巻きひげ::{巻きひげ, 巻き数};
 use blitz_art_nouveau_ornament::器官の絵::{器官の寸法, 左右};
 use blitz_art_nouveau_ornament::幾何::角;
 use blitz_art_nouveau_ornament::植物::{
@@ -58,9 +57,4 @@ pub(super) fn 子の茎(付け根: f64, 出し方: 子の茎の出し方, 茎: �
 
 pub(super) fn 茎の名前list(名前: &[&str]) -> Vec<茎の名前> {
     名前.iter().map(|一つ| 茎の名前::from文字列(*一つ)).collect()
-}
-
-/// @explain 周の数と巻く向き(符号)から、巻きひげの器官を作る。
-pub(super) fn 巻きひげの器官(半径: f64, 周の数: f64, 巻く向き: f64) -> 器官の定義 {
-    器官の定義::from絵(巻きひげ::from巻き方(半径, 巻き数::from周の数(周の数), 符号から左右にする(巻く向き)))
 }

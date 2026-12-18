@@ -31,10 +31,7 @@ export class 三次元ビュー部品 extends LV2HtmlComponentBase {
     public readonly ブラシリング: チャンクシーン部品束['ブラシリング']
     public readonly 注視点マーカー: チャンクシーン部品束['注視点マーカー']
     public readonly 注視点表示制御: 注視点マーカー表示制御器
-    public readonly 道路帯: チャンクシーン部品束['道路帯']
-    public readonly 道路点マーカー: チャンクシーン部品束['道路点マーカー']
     public readonly 毎フレーム処理: チャンクシーン部品束['毎フレーム処理']
-    public readonly 建物: チャンクシーン部品束['建物']
     public readonly 散布: チャンクシーン部品束['散布']
 
     public constructor(編集状態: ワールド編集状態, 初期背景色: string | number = 0x0b0f19) {
@@ -47,10 +44,7 @@ export class 三次元ビュー部品 extends LV2HtmlComponentBase {
         this.ブラシリング = シーン.ブラシリング
         this.注視点マーカー = シーン.注視点マーカー
         this.注視点表示制御 = new 注視点マーカー表示制御器(this.注視点マーカー)
-        this.道路帯 = シーン.道路帯
-        this.道路点マーカー = シーン.道路点マーカー
         this.毎フレーム処理 = シーン.毎フレーム処理
-        this.建物 = シーン.建物
         this.散布 = シーン.散布
 
         this.キャンバス要素 = new 描画キャンバス要素()
@@ -71,12 +65,9 @@ export class 三次元ビュー部品 extends LV2HtmlComponentBase {
         return this
     }
 
-    // テーマ切替時に植生・道路・道路点マーカーの材質色を差し替える。地表4層の識別色は
     // マテリアル台帳が正本のため、テーマ切替では触れない(判断9。チャンク編集地表材質色配線.ts参照)。
     public set三次元の配色(配色: 三次元の配色): this {
         this.散布.植生色を更新する(配色.植生色)
-        this.道路帯.道路色を更新する(配色.道路色)
-        this.道路点マーカー.set配色(配色.道路点マーカー配色)
         return this
     }
 

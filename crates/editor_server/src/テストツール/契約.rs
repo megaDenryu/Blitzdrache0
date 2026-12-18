@@ -3,10 +3,6 @@
 #[cfg(feature = "typescript")]
 #[path = "契約/契約の鮮度.rs"]
 mod 契約の鮮度;
-#[path = "契約/建物外形カタログ.rs"]
-mod 建物外形カタログ;
-#[path = "契約/旧版の家屋の移行先.rs"]
-mod 旧版の家屋の移行先;
 #[cfg(feature = "typescript")]
 #[path = "契約/楽曲の値の範囲.rs"]
 mod 楽曲の値の範囲;

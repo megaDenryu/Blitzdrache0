@@ -15,14 +15,6 @@ pub(super) fn check正の有限数であること(フィールド名: &'static s
     }
 }
 
-pub(super) fn check非負の有限数であること(フィールド名: &'static str, 値: f64) -> Result<(), 資源の確認Error> {
-    if 値.is_finite() && 値 >= 0.0 {
-        Ok(())
-    } else {
-        Err(資源の確認Error::正の有限数でない { フィールド名, 値 })
-    }
-}
-
 pub(super) fn check最小件数以上であること(フィールド名: &'static str, 値: u32, 最小件数: u32) -> Result<(), 資源の確認Error> {
     if 値 >= 最小件数 { Ok(()) } else { Err(資源の確認Error::最小件数を下回る { フィールド名, 値 }) }
 }
