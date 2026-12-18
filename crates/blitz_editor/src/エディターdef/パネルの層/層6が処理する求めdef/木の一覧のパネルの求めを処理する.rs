@@ -6,11 +6,11 @@ use std::time::Instant;
 use blitz_chunk_editing_core::世界のファイル;
 use blitz_chunk_editing_view::{チャンク編集のパネルが求める操作, 世界の木へ置くインスタンス, 世界の木へ置く位置の決め方};
 
+use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
 use blitz_editor_view::{ファイルの選び方, ファイルを映すパネルの値, 取り込むglTFファイルの読み込みResult, 画面に出す理由, 画面の文, 選びを替える要求};
 use blitz_model_editing_view::{木の一覧のパネル, 木の一覧のパネルの層6への求め, 組んだglTFの取り込み};
-use blitz_editor_core::{開いているファイルの管理, 開いている編集ファイルの識別子};
-use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブ};
 use blitz_prefab_editing_core::プレハブの種類;
+use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, プレハブ};
 
 use super::super::{ファイルを映すパネルの変更の適用結果, 型を消した選びを替える要求};
 use super::別設定のプレハブを作る::別設定のプレハブを作る;
@@ -74,10 +74,8 @@ fn 見出しを押した結果(開いているファイルの管理: &開いて�
         return ファイルを映すパネルの変更の適用結果::from世界のファイルを選ぶ();
     }
     if 開いているファイルlist.find型付きのファイル::<プレハブ>(ファイル).is_some() {
-        let 要求list = 型を消した選びを替える要求::fromパネルの識別子と要求list(
-            木の一覧のパネル::<プレハブの種類>::名乗り.識別子(),
-            vec![選びを替える要求::fromファイルと新しい選び(ファイル, Some(ゲームオブジェクトの識別子::根))],
-        );
+        let 要求list =
+            型を消した選びを替える要求::fromパネルの識別子と要求list(木の一覧のパネル::<プレハブの種類>::名乗り.識別子(), vec![選びを替える要求::fromファイルと新しい選び(ファイル, Some(ゲームオブジェクトの識別子::根))]);
         return ファイルを映すパネルの変更の適用結果::from選びを替える要求list(要求list);
     }
     ファイルを映すパネルの変更の適用結果::default()
