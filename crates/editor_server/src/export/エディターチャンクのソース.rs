@@ -2,6 +2,7 @@
 //! 1つの明示的な入口から参照させる。
 //!
 
+use blitz_asset_compiler::エディターチャンク::エディターチャンクソースの形式版;
 use serde::Serialize;
 
 use self::scatter::散布の群ソース;
@@ -13,10 +14,6 @@ use crate::resource::散布の個体;
 mod coordinates;
 #[path = "エディターチャンクのソース/scatter.rs"]
 mod scatter;
-
-/// @contract @coupled 書き出す形式版。読み手はblitz_asset_compilerの`エディターチャンク/source.rs`にあり、
-/// 両者の形式バージョンが食い違うとベイクが必ず「形式版に対応していない」で落ちる。一致は`cargo xtask conform`の定数の組が見る。
-pub(super) const エディターチャンクソースの形式版: u32 = 5;
 
 #[derive(Serialize)]
 pub(super) struct エディターチャンクソース {

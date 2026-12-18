@@ -10,8 +10,6 @@ mod cloth;
 mod scene;
 #[path = "table/xpbd計測.rs"]
 mod xpbd計測;
-#[path = "table/エディターのチャンクのソース.rs"]
-mod エディターのチャンクのソース;
 #[path = "table/エディターの起動の引数.rs"]
 mod エディターの起動の引数;
 #[path = "table/クラスタ多光源.rs"]
@@ -52,13 +50,12 @@ pub(super) struct 定数の組 {
 }
 
 /// @explain 領域ごとの台帳。並びは検査の順にだけ効く。
-pub(super) const 領域一覧: [&[定数の組]; 20] = [
+pub(super) const 領域一覧: [&[定数の組]; 19] = [
     &atmosphere::定数一覧,
     &自動露出::定数一覧,
     &cloth::定数一覧,
     &クラスタ多光源::定数一覧,
     &遠方環境::定数一覧,
-    &エディターのチャンクのソース::定数一覧,
     &個体の変換::定数一覧,
     &点光源の影::定数一覧,
     &剛体::定数一覧,

@@ -12,7 +12,7 @@ mod 書き出す版付きチャンクdef;
 pub use 整形済みjsonへの変換error::整形済みJSONへの変換Error;
 pub use 書き出す散布の個体def::書き出す散布の個体;
 pub use 書き出す散布の群def::書き出す散布の群;
-pub use 書き出す版付きチャンクdef::{エディターチャンクソースに書く形式版, 書き出す版付きチャンク};
+pub use 書き出す版付きチャンクdef::{エディターチャンクソースの形式版, 書き出す版付きチャンク};
 
 #[path = "エディターチャンク/source.rs"]
 mod source;

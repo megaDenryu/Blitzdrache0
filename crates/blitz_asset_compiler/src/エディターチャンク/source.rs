@@ -1,12 +1,10 @@
-//! @explain @contract 版付きエディターチャンクJSONの最新の形と、版の判別から最新への変換の入口。旧版・欠損・不正値を推測で補わない。
-//! 版の判別は`version_dispatch`が、読み書きする型は`version5`が、素材のパスの解決は`エディターチャンクソースのファイルdef`が、配置識別子の正準化は`配置識別子def`が、散布の群と個体の形と検査は`scatter`が、地表材質の重みの由来は`地表材質の重みのソースdef`が持つ。
+//! @explain @contract 版付きエディターチャンクJSONの形と、読む入口。対応する形式版は1つであり、違う版・欠損・不正値を推測で補わない。
+//! 形式版の確認と素材のパスの解決は`エディターチャンクソースのファイルdef`が、読む型は`version5`が、配置識別子の正準化は`配置識別子def`が、散布の群と個体の形と検査は`scatter`が、地表材質の重みの由来は`地表材質の重みのソースdef`が持つ。
 
 #[path = "source/scatter.rs"]
 mod scatter;
 #[path = "source/version5.rs"]
 mod version5;
-#[path = "source/version_dispatch.rs"]
-mod version_dispatch;
 #[path = "source/エディターチャンクソースのファイルdef.rs"]
 mod エディターチャンクソースのファイルdef;
 #[path = "source/地表材質の重みのソースdef.rs"]
@@ -24,10 +22,6 @@ use blitz_terrain_bake::地表材質の重み格子;
 pub(crate) use scatter::散布の群ソース;
 use 地表材質の重みのソースdef::地表材質の重みのソース;
 
-/// @coupled @contract エディターが書き出すチャンクソースの最新の形式版。書き手はeditor_serverの`export/editor_chunk_source.rs`にあり、
-/// 両者の版が食い違うと焼きが必ず「形式版に対応していない」で落ちる。一致は`cargo xtask conform`の定数の組が見る。
-pub(super) const エディターチャンクソースの現在の形式版: u32 = 5;
-
 pub(crate) struct エディターチャンクソース {
     高さ格子のファイル: 絶対ファイルパス,
     地表材質の重み: 地表材質の重みのソース,
@@ -38,10 +32,11 @@ impl エディターチャンクソース {
     pub(crate) fn try_ファイルから読む(マニフェスト: &絶対ファイルパス) -> Result<Self, アセットのコンパイルError> {
         let ファイル = エディターチャンクソースのファイル::new(マニフェスト);
         let 本文 = ファイル.try_本文を読む()?;
-        Self::try_from形式版を名乗る本文(&ファイル, &本文)
+        ファイル.check形式版(&本文)?;
+        ファイル.try_版の型として解析する::<version5::形式版5のエディターチャンクソース>(&本文)?.try_intoエディターチャンクソース(&ファイル)
     }
 
-    /// @purpose @explain 版ごとの変換だけが呼ぶ組み立て。検査をここへ集めるため、版の側は欄の構成と変換方法だけを持つ。
+    /// @purpose 版の型の変換だけが呼ぶ組み立て。検査をここへ集めるため、版の型は欄の構成と変換方法だけを持つ。
     fn try_組み立てる(
         高さ格子のファイル: 絶対ファイルパス, 地表材質の重み: 地表材質の重みのソース, 散布の群一覧: Vec<散布の群ソース>, ファイル: &エディターチャンクソースのファイル<'_>
     ) -> Result<Self, アセットのコンパイルError> {

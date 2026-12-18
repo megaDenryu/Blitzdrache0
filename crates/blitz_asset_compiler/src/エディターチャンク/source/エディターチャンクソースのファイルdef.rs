@@ -8,6 +8,7 @@ use blitz_file::{ファイル名, 相対ディレクトリパス, 絶対ファ�
 use serde::Deserialize;
 
 use crate::error::アセットのコンパイルError;
+use crate::エディターチャンク::エディターチャンクソースの形式版;
 
 pub(super) struct エディターチャンクソースのファイル<'パス> {
     ファイル: &'パス 絶対ファイルパス,
@@ -33,10 +34,13 @@ impl<'パス> エディターチャンクソースのファイル<'パス> {
         serde_json::from_str(本文).map_err(|原因| self.to読み込み失敗のerror(format!("JSONが不正である: {原因}")))
     }
 
-    /// @explain 本文が名乗る形式版を読む。どの版の型で解析するかを決めるのに先立って要る、ただ1つの欄である。
-    pub(super) fn try_形式版を読む(&self, 本文: &str) -> Result<u32, アセットのコンパイルError> {
+    /// @explain 本文が名乗る形式版が、読み書きする形式版と同じかを確かめる。欄の解析より先に見るのは、違う版を欄の不足として報告しないためである。
+    pub(super) fn check形式版(&self, 本文: &str) -> Result<(), アセットのコンパイルError> {
         let 宣言: 形式版の宣言 = self.try_版の型として解析する(本文)?;
-        Ok(宣言.形式版)
+        if 宣言.形式版 == エディターチャンクソースの形式版 {
+            return Ok(());
+        }
+        Err(self.to読み込み失敗のerror(format!("形式版{}には対応していない（対応バージョン: {エディターチャンクソースの形式版}）", 宣言.形式版)))
     }
 
     /// @explain @contract このファイルと同じディレクトリに並ぶ素材のファイル。区切り文字や親へ遡る名前は、
