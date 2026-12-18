@@ -13,8 +13,20 @@ pub(super) enum 地形の道具 {
 }
 
 impl 地形の道具 {
-    /// @contract 道具の列に並べる順。ツールバーのモードのボタンの順と同じである。
-    pub(super) const 全部: [Self; 4] = [Self::造成, Self::地表ペイント, Self::等高線, Self::粗マス];
+    /// @coupled 道具の列に並べる順。ツールバーのモードのボタンの順と同じである。
+    pub(super) fn 全部() -> impl Iterator<Item = Self> {
+        std::iter::successors(Some(Self::造成), |道具| 道具.次())
+    }
+
+    /// @contract 道具の列の並びで次の道具。道具を足すと、ここを網羅した match に書かないとコンパイルが通らず、全部・道具の列・案内の名前の並びへ自動で入る。
+    fn 次(self) -> Option<Self> {
+        match self {
+            Self::造成 => Some(Self::地表ペイント),
+            Self::地表ペイント => Some(Self::等高線),
+            Self::等高線 => Some(Self::粗マス),
+            Self::粗マス => None,
+        }
+    }
 
     pub(super) fn 名乗り(self) -> 道具の名乗り {
         match self {
@@ -25,13 +37,11 @@ impl 地形の道具 {
         }
     }
 
-    /// @explain 編集モードが地形の道具のどれかに当たるなら、その道具を返す。
     pub(super) fn findモードの道具(モード: 道具の識別子) -> Option<Self> {
-        Self::全部.into_iter().find(|道具| 道具.名乗り().識別子() == モード)
+        Self::全部().find(|道具| 道具.名乗り().識別子() == モード)
     }
 
-    /// @explain 4つの道具の画面の名前を、「・」でつないだ文字列にする。
     pub(super) fn 名前の並び() -> String {
-        Self::全部.map(|道具| 道具.名乗り().識別子().表示名()).join("・")
+        Self::全部().map(|道具| 道具.名乗り().識別子().表示名()).collect::<Vec<_>>().join("・")
     }
 }
