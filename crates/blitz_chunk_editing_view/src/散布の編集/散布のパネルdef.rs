@@ -1,4 +1,4 @@
-//! @see `_doc/設計/ネイティブ版エディターの使い方.md`「4.6 建物」「4.7 植生散布」「5.4 建物を動かす・回す」。
+//! @see `_doc/設計/ネイティブ版エディターの使い方.md`「4.7 植生散布」。
 
 use blitz_chunk_editing_core::散布の位置の計算::散布の最小間隔;
 use blitz_design::{MValueObject, M不変Data};
