@@ -1,6 +1,6 @@
-//! @explain 見本のコードを対象から外す検査の種類と、その表示名。
+//! @explain 見本のコードを対象から外す検査の種類と、種類ごとに外すか・表示名・外した件数をどの入口が表示するか。外す所と表示の一覧は、どちらもこのファイルの答えから作る。
 
-/// @explain 見本のコードを対象から外す検査の種類。ここに無い検査は見本にも当てる。
+/// @explain 見本を外すかを問う検査の種類。見本を外すかは `見本を外すか` だけが決める。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 見本から外す検査Kind {
     行数の計測,
@@ -12,17 +12,50 @@ pub(crate) enum 見本から外す検査Kind {
     設計関係の抽出,
 }
 
+/// @explain 外した件数と外した検査の名前を表示する入口。`cargo xtask conform` の規約の検査と、設計関係の抽出が、それぞれ自分の分を表示する。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum 外した件数を表示する入口 {
+    規約の検査,
+    設計関係の抽出,
+}
+
 impl 見本から外す検査Kind {
-    /// @explain `cargo xtask conform` が1回の表示で名前を挙げる検査。設計関係の抽出は別の入口が自分で表示する。
-    pub(crate) fn conformの検査list() -> &'static [Self] {
-        &[
-            Self::行数の計測,
-            Self::宣言の間のコメント行,
-            Self::個体群の基盤の抽象名,
-            Self::パスの組み立て,
-            Self::型の分量の観測,
-            Self::設計オントロジーの規約検査,
-        ]
+    /// @coupled 選択肢を足したら、この並びにも足す。表示の一覧はこの並びから作る。
+    const 全部: [Self; 7] = [
+        Self::行数の計測,
+        Self::宣言の間のコメント行,
+        Self::個体群の基盤の抽象名,
+        Self::パスの組み立て,
+        Self::型の分量の観測,
+        Self::設計オントロジーの規約検査,
+        Self::設計関係の抽出,
+    ];
+
+    /// @contract @see この検査が見本のコードを外すか。各検査の `見本の区画::当てるか` と表示の一覧が、どちらもこの答えを読む(`.claude/規約/コード/共通.md` の「見本に当てる緩い規約」)。
+    pub(crate) fn 見本を外すか(self) -> bool {
+        match self {
+            Self::行数の計測
+            | Self::宣言の間のコメント行
+            | Self::個体群の基盤の抽象名
+            | Self::パスの組み立て
+            | Self::型の分量の観測
+            | Self::設計オントロジーの規約検査
+            | Self::設計関係の抽出 => true,
+        }
+    }
+
+    fn 表示する入口(self) -> 外した件数を表示する入口 {
+        match self {
+            Self::行数の計測 | Self::宣言の間のコメント行 | Self::個体群の基盤の抽象名 | Self::パスの組み立て | Self::型の分量の観測 | Self::設計オントロジーの規約検査 => {
+                外した件数を表示する入口::規約の検査
+            }
+            Self::設計関係の抽出 => 外した件数を表示する入口::設計関係の抽出,
+        }
+    }
+
+    /// @explain 入口が表示する、見本を外す検査の種類。
+    pub(crate) fn iter表示する検査(入口: 外した件数を表示する入口) -> impl Iterator<Item = Self> {
+        Self::全部.into_iter().filter(move |検査| 検査.見本を外すか() && 検査.表示する入口() == 入口)
     }
 
     pub(crate) fn 表示名(self) -> &'static str {
