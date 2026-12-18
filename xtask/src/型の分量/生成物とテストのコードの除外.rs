@@ -18,6 +18,7 @@ use super::ファイルの観測def::ファイルの観測;
 use crate::conform::graphiteのコード::Graphiteの生成物の振り分け;
 use crate::conform::テストのファイル::テストのためのファイルか;
 use crate::conform::テストのファイルの取り込みdef::テストのファイルの取り込み;
+use crate::conform::見本の緩い規約::{ゲームのルールの見本の区画, 見本から外す検査Kind};
 use crate::conform::走査した原文の一覧::走査した原文List;
 use crate::リポジトリのパス::リポジトリの中のパス;
 
@@ -40,7 +41,7 @@ impl 生成物とテストのコードを除いた観測 {
         let テスト側の取り込み = テストのファイルの取り込み::from原文list(原文list);
         let mut 観測list = Vec::new();
         let mut 除いたテストのファイルlist = Vec::new();
-        for (パス, 内容) in 原文list.並び().filter(|(パス, _)| !生成物.生成物か(パス) && !crate::conform::見本の緩い規約::見本のコードか(パス)) {
+        for (パス, 内容) in 原文list.並び().filter(|(パス, _)| !生成物.生成物か(パス) && ゲームのルールの見本の区画.当てるか(パス, 見本から外す検査Kind::型の分量の観測)) {
             if テストのためのファイルか(パス) || テスト側の取り込み.テストの側だけから取り込まれているか(パス) {
                 除いたテストのファイルlist.push(パス.to_path_buf());
             } else {

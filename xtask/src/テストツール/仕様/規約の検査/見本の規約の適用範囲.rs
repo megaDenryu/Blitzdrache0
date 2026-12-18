@@ -1,6 +1,10 @@
 use std::path::Path;
 
-use crate::conform::見本の緩い規約::見本のコードか;
+use crate::conform::見本の緩い規約::ゲームのルールの見本の区画;
+
+fn 見本のコードか(パス: &Path) -> bool {
+    ゲームのルールの見本の区画.含むか(パス)
+}
 
 #[test]
 fn 見本のコード以外は対象から外さない() {
