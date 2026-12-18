@@ -24,9 +24,7 @@ impl 一回に削る高さ {
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 一回に削る高さの生成Error {
     #[error("一回に削る高さ{高さ:?}が負か有限値でない")]
-    負か有限値でない {
-        高さ: メートル,
-    },
+    負か有限値でない { 高さ: メートル },
 }
 impl M不変Data for 一回に削る高さの生成Error {}
 impl MValueObject for 一回に削る高さの生成Error {}

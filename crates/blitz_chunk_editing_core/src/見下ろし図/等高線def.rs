@@ -74,9 +74,7 @@ impl 等高線 {
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 等高線の生成Error {
     #[error("等高線の高さ{高さ:?}が有限でない")]
-    高さが有限でない {
-        高さ: メートル,
-    },
+    高さが有限でない { 高さ: メートル },
     #[error("等高線の頂点が1つも無い")]
     頂点が無い,
 }

@@ -6,13 +6,7 @@ use blitz_engine::{アセットID, 音の波形の実行時形式の読み書き
 #[derive(Debug, thiserror::Error)]
 pub enum 音の波形を読めないError {
     #[error("声の素材({安定id})のファイルを読めない: {事由}")]
-    ファイルを読めない {
-        安定id: アセットID,
-        事由: std::io::Error,
-    },
+    ファイルを読めない { 安定id: アセットID, 事由: std::io::Error },
     #[error("声の素材({安定id})の形式が壊れている: {事由}")]
-    形式が壊れている {
-        安定id: アセットID,
-        事由: 音の波形の実行時形式の読み書きError,
-    },
+    形式が壊れている { 安定id: アセットID, 事由: 音の波形の実行時形式の読み書きError },
 }

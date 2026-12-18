@@ -9,13 +9,9 @@ use crate::お知らせ欄への命令def::お知らせ欄への命令;
 #[derive(Clone)]
 pub(crate) enum 編集中のファイルを閉じたかResult {
     /// @explain 閉じた。知らせは自動保存の失敗である。
-    閉じた {
-        知らせlist: Vec<お知らせ欄への命令>,
-    },
+    閉じた { 知らせlist: Vec<お知らせ欄への命令> },
     /// @explain 閉じなかった。知らせは保存できなかった理由か、空である。
-    閉じなかった {
-        知らせlist: Vec<お知らせ欄への命令>,
-    },
+    閉じなかった { 知らせlist: Vec<お知らせ欄への命令> },
 }
 
 impl M不変Data for 編集中のファイルを閉じたかResult {}

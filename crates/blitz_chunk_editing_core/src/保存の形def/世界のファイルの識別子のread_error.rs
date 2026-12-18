@@ -10,9 +10,7 @@ use super::世界のファイルのreadError;
 pub enum 世界のファイルの識別子のreadError {
     /// @explain 開いたファイルの大きさを調べるか、読み進めるときの入出力の失敗。
     #[error("ファイルを読めない: {説明}")]
-    ファイルを読めない {
-        説明: String,
-    },
+    ファイルを読めない { 説明: String },
     #[error("{0}")]
     形が合わない(世界のファイルのreadError),
 }

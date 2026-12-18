@@ -37,9 +37,7 @@ impl ブラシの半径 {
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum ブラシの半径の生成Error {
     #[error("ブラシの半径{長さ:?}が正の有限値でない")]
-    正の有限値でない {
-        長さ: メートル,
-    },
+    正の有限値でない { 長さ: メートル },
 }
 
 impl M不変Data for ブラシの半径の生成Error {}

@@ -8,9 +8,7 @@ use crate::頂点の識別子;
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 頂点ごとの塗る量の生成Error {
     #[error("頂点{頂点:?}の塗る量が2つある")]
-    頂点が重なっている {
-        頂点: 頂点の識別子,
-    },
+    頂点が重なっている { 頂点: 頂点の識別子 },
 }
 
 impl M不変Data for 頂点ごとの塗る量の生成Error {}

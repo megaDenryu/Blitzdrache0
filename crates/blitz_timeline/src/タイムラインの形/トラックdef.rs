@@ -65,10 +65,7 @@ fn checkクリップが重ならない(クリップlist: &[クリップ]) -> Res
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum トラックの生成Error {
     #[error("同じトラックのクリップ{先のクリップ:?}とクリップ{後のクリップ:?}が重なっている")]
-    クリップが重なる {
-        先のクリップ: クリップの番号,
-        後のクリップ: クリップの番号,
-    },
+    クリップが重なる { 先のクリップ: クリップの番号, 後のクリップ: クリップの番号 },
 }
 
 impl M不変Data for トラックの生成Error {}

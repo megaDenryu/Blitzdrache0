@@ -8,9 +8,7 @@ use crate::要素の領域;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub(crate) enum 選んだ面listの変換Error {
     #[error("選択が面の領域でなく、{選択の領域:?}の領域にある")]
-    選択が面の領域でない {
-        選択の領域: 要素の領域,
-    },
+    選択が面の領域でない { 選択の領域: 要素の領域 },
 }
 
 impl M不変Data for 選んだ面listの変換Error {}

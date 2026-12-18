@@ -64,9 +64,7 @@ impl 層の重み {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 層の重みの生成Error {
     #[error("4つの層の重みの合計{合計}が255でない")]
-    合計が255でない {
-        合計: u16,
-    },
+    合計が255でない { 合計: u16 },
 }
 
 impl M不変Data for 層の重みの生成Error {}

@@ -8,13 +8,9 @@ use crate::頂点の識別子;
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 頂点の変位Listの生成Error {
     #[error("同じ頂点を2回動かしている: {頂点:?}")]
-    頂点が重なっている {
-        頂点: 頂点の識別子,
-    },
+    頂点が重なっている { 頂点: 頂点の識別子 },
     #[error("頂点{頂点:?}の変位が有限でない")]
-    変位が有限でない {
-        頂点: 頂点の識別子,
-    },
+    変位が有限でない { 頂点: 頂点の識別子 },
 }
 
 impl M不変Data for 頂点の変位Listの生成Error {}

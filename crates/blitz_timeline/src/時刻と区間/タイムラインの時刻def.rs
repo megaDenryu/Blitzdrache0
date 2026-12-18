@@ -55,10 +55,7 @@ impl タイムラインの時刻 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum タイムラインの時刻の計算Error {
     #[error("時刻({時刻:?})に時間差({差:?})を足すと、時刻の整数に収まらない")]
-    整数に収まらない {
-        時刻: タイムラインの時刻,
-        差: タイムラインの時間差,
-    },
+    整数に収まらない { 時刻: タイムラインの時刻, 差: タイムラインの時間差 },
 }
 
 impl M不変Data for タイムラインの時刻の計算Error {}

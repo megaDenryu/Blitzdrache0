@@ -8,8 +8,5 @@ use crate::本体::個体の識別と生存::ゲーム世界の実行時個体ID
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
 pub enum 個体構成要素の追加Error {
     #[error("個体{個体:?}は既に型{型の名前}を持っている(同じ型の2つ目は置けない)")]
-    既に同じ型を持っている {
-        個体: ゲーム世界の実行時個体ID,
-        型の名前: &'static str,
-    },
+    既に同じ型を持っている { 個体: ゲーム世界の実行時個体ID, 型の名前: &'static str },
 }

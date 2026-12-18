@@ -4,9 +4,7 @@ use std::fmt;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DLLの名前の生成Error {
-    ASCIIでない {
-        文字列: String,
-    },
+    ASCIIでない { 文字列: String },
 }
 
 impl fmt::Display for DLLの名前の生成Error {

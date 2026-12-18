@@ -46,9 +46,7 @@ impl 粗マスの塗り {
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 粗マスの塗りの生成Error {
     #[error("粗マスに置いた高さ{高さ:?}が有限でない")]
-    高さが有限でない {
-        高さ: メートル,
-    },
+    高さが有限でない { 高さ: メートル },
 }
 
 impl M不変Data for 粗マスの塗りの生成Error {}

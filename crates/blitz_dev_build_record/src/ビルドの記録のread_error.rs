@@ -15,10 +15,7 @@ pub enum ビルドの記録のreadError {
         事由: String,
     },
     /// @explain ファイルは読めたが、中身がビルドの記録の形でない。版が違う場合を含む。
-    中身が壊れている {
-        ファイル: 絶対ファイルパス,
-        理由: ビルドの記録のparseError,
-    },
+    中身が壊れている { ファイル: 絶対ファイルパス, 理由: ビルドの記録のparseError },
 }
 
 impl fmt::Display for ビルドの記録のreadError {

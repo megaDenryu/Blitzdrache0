@@ -54,7 +54,9 @@ impl 公開パラメータの対象 {
     }
 
     pub(crate) fn find参照先と宣言元が同じプレハブと内側の宣言<'a>(
-        &self, 参照先: アセットの識別子, プレハブを探す: impl FnOnce(アセットの識別子) -> Option<&'a プレハブ>
+        &self,
+        参照先: アセットの識別子,
+        プレハブを探す: impl FnOnce(アセットの識別子) -> Option<&'a プレハブ>,
     ) -> Option<(&'a プレハブ, &'a 公開パラメータの宣言)> {
         matches!(self, Self::内側の公開パラメータ(_, 宣言元, _) if *宣言元 == 参照先).then(|| self.find宣言元のプレハブと内側の宣言(プレハブを探す)).flatten()
     }

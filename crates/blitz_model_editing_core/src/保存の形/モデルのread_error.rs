@@ -9,9 +9,7 @@ use super::モデルの値の確認error::モデルの値の確認Error;
 pub enum モデルのreadError {
     /// @explain 先頭データか形の塊が JSON として読めない。UTF-8 でないバイト列と、保存の形が定める項目に合わないバイト列を含む。
     #[error("JSON として読めない: {説明}")]
-    JSONとして読めない {
-        説明: String,
-    },
+    JSONとして読めない { 説明: String },
     #[error("モデルの値の確認に落ちた: {0}")]
     値の確認に落ちた(#[from] モデルの値の確認Error),
 }

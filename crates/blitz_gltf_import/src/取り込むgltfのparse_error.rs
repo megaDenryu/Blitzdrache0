@@ -6,14 +6,10 @@ use blitz_design::{MValueObject, M不変Data};
 pub enum 取り込むglTFのparseError {
     /// @external ファイルが壊れているか、glTF 2.0 の形式の検査を通らない。
     #[error("glTF を読めない: {理由}")]
-    読めない {
-        理由: String,
-    },
+    読めない { 理由: String },
     /// @external 読まないと正しい形や色にならない拡張が、必須とされている。
     #[error("このファイルは、読まないと正しい形や色にならない拡張を必須としている: {}", .名前list.join("、"))]
-    必須の拡張がある {
-        名前list: Vec<String>,
-    },
+    必須の拡張がある { 名前list: Vec<String> },
 }
 
 impl M不変Data for 取り込むglTFのparseError {}

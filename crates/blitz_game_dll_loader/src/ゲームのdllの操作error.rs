@@ -12,10 +12,7 @@ pub enum ゲームのDLLの操作Error {
     照合(#[from] ビルドの照合Error),
     /// @explain OS の読み込み、公開名の検索、または取り外しの失敗。
     #[error("ゲームの DLL の{操作}に失敗した: {理由}")]
-    ライブラリ {
-        操作: ゲームのDLLの操作Kind,
-        理由: String,
-    },
+    ライブラリ { 操作: ゲームのDLLの操作Kind, 理由: String },
     /// @explain 入口の関数、一覧、または世界実行の生成が panic した。
     #[error("ゲームの DLL の呼び出しが panic した: {本文}")]
     呼び出しのpanic {

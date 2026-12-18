@@ -7,10 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum スキンウェイトの控えの生成Error {
     #[error("控えのウェイトの数{ウェイトの数}が、頂点の数{頂点の数}と違う")]
-    ウェイトの数が頂点の数と違う {
-        ウェイトの数: usize,
-        頂点の数: usize,
-    },
+    ウェイトの数が頂点の数と違う { ウェイトの数: usize, 頂点の数: usize },
 }
 
 impl M不変Data for スキンウェイトの控えの生成Error {}

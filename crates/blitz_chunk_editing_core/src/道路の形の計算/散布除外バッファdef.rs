@@ -33,9 +33,7 @@ impl 散布除外バッファ {
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 散布除外バッファの生成Error {
     #[error("散布除外バッファ{長さ:?}が0以上の有限値でない")]
-    零以上の有限値でない {
-        長さ: メートル,
-    },
+    零以上の有限値でない { 長さ: メートル },
 }
 
 impl M不変Data for 散布除外バッファの生成Error {}

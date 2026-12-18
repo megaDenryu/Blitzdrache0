@@ -10,9 +10,7 @@ use crate::{UVの移動量, 層の識別子, 面の角の識別子};
 #[derive(Debug, Clone, PartialEq)]
 pub enum モデルのUVCommand {
     /// @explain UV の層の今の結果の全部の面の角へ、箱の6方向への投影で UV を付け直す。
-    UVを投影する {
-        層: 層の識別子,
-    },
+    UVを投影する { 層: 層の識別子 },
     /// @explain UV の層の今の結果の、選んだ面の角の UV を、同じ移動量だけ動かす。
     UVを動かす {
         層: 層の識別子,

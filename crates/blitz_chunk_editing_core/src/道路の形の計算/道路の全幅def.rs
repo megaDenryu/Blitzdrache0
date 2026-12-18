@@ -32,9 +32,7 @@ impl 道路の全幅 {
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 道路の全幅の生成Error {
     #[error("道路の全幅{長さ:?}が正の有限値でない")]
-    正の有限値でない {
-        長さ: メートル,
-    },
+    正の有限値でない { 長さ: メートル },
 }
 
 impl M不変Data for 道路の全幅の生成Error {}

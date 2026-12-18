@@ -6,10 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 既約分数の生成Error {
     #[error("分数は0以上1以下にする(分子{分子}が分母{分母}を超える)")]
-    分子が分母を超える {
-        分子: u8,
-        分母: u8,
-    },
+    分子が分母を超える { 分子: u8, 分母: u8 },
 }
 
 impl M不変Data for 既約分数の生成Error {}

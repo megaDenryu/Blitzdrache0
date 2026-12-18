@@ -10,20 +10,11 @@ use crate::幾何::点;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 経路の区間 {
     /// @explain @external 直線(Canvas の `lineTo`)。
-    直線 {
-        終点: 点,
-    },
+    直線 { 終点: 点 },
     /// @explain @external 二次曲線(Canvas の `quadraticCurveTo`)。
-    二次曲線 {
-        制御点: 点,
-        終点: 点,
-    },
+    二次曲線 { 制御点: 点, 終点: 点 },
     /// @explain @external 三次曲線(Canvas の `bezierCurveTo`)。
-    三次曲線 {
-        制御点1: 点,
-        制御点2: 点,
-        終点: 点,
-    },
+    三次曲線 { 制御点1: 点, 制御点2: 点, 終点: 点 },
     /// @explain @external @contract 楕円の弧(Canvas の `arc` と `ellipse`)。今の点から弧の始点までの直線は、別の直線の区間として前に置く。
     楕円の弧(楕円の弧),
 }

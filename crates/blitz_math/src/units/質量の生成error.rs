@@ -4,9 +4,13 @@ use std::fmt;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum 質量の生成Error {
-    非有限値 { 値: f32 },
+    非有限値 {
+        値: f32,
+    },
     /// @contract 入力が負である。質量も逆質量も0以上でなければならない。
-    負の値 { 値: f32 },
+    負の値 {
+        値: f32,
+    },
 }
 
 impl fmt::Display for 質量の生成Error {

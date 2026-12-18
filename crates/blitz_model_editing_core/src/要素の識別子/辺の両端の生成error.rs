@@ -8,9 +8,7 @@ use crate::頂点の識別子;
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 辺の両端の生成Error {
     #[error("辺の両端が同じ頂点である: {頂点:?}")]
-    両端が同じ頂点 {
-        頂点: 頂点の識別子,
-    },
+    両端が同じ頂点 { 頂点: 頂点の識別子 },
 }
 
 impl M不変Data for 辺の両端の生成Error {}

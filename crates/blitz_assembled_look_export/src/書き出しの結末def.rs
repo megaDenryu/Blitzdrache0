@@ -6,17 +6,11 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum 書き出しの結末 {
     /// @explain 同じアセットの識別子のファイルが無く、新しいファイルへ書いた。
-    新しく書いた {
-        相対パス: String,
-    },
+    新しく書いた { 相対パス: String },
     /// @explain 同じアセットの識別子のファイルがあり、上書きの指定で書き換えた。
-    書き換えた {
-        相対パス: String,
-    },
+    書き換えた { 相対パス: String },
     /// @explain 同じアセットの識別子のファイルが既にあり、上書きの指定が無いため書かずに飛ばした。
-    既にあるため飛ばした {
-        相対パス: String,
-    },
+    既にあるため飛ばした { 相対パス: String },
 }
 
 impl M不変Data for 書き出しの結末 {}

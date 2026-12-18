@@ -32,13 +32,9 @@ impl 一回に盛る高さ {
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 一回に盛る高さの生成Error {
     #[error("一回に盛る高さ{高さ:?}が負である")]
-    負の高さである {
-        高さ: メートル,
-    },
+    負の高さである { 高さ: メートル },
     #[error("一回に盛る高さ{高さ:?}が有限値でない")]
-    有限値でない {
-        高さ: メートル,
-    },
+    有限値でない { 高さ: メートル },
 }
 
 impl M不変Data for 一回に盛る高さの生成Error {}

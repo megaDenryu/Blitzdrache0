@@ -8,10 +8,7 @@ use crate::章の番号;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 章の番号の範囲の生成Error {
     #[error("始まりの章(位置 {})が終わりの章(位置 {})より後にある", .始まり.位置(), .終わり.位置())]
-    始まりが終わりより後 {
-        始まり: 章の番号,
-        終わり: 章の番号,
-    },
+    始まりが終わりより後 { 始まり: 章の番号, 終わり: 章の番号 },
 }
 
 impl M不変Data for 章の番号の範囲の生成Error {}

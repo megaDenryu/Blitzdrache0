@@ -6,10 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum UVの移動量の生成Error {
     #[error("UV の移動量の成分が有限でない: u={u}, v={v}")]
-    有限でない成分 {
-        u: f32,
-        v: f32,
-    },
+    有限でない成分 { u: f32, v: f32 },
 }
 
 impl M不変Data for UVの移動量の生成Error {}

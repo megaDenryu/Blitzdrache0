@@ -8,10 +8,7 @@ use crate::{面の識別子, 頂点の識別子};
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 控えた面の生成Error {
     #[error("控えた面{面:?}が、同じ頂点{頂点:?}を2回使っている")]
-    面が同じ頂点を2回使っている {
-        面: 面の識別子,
-        頂点: 頂点の識別子,
-    },
+    面が同じ頂点を2回使っている { 面: 面の識別子, 頂点: 頂点の識別子 },
 }
 
 impl M不変Data for 控えた面の生成Error {}

@@ -10,9 +10,7 @@ use serde::Serialize;
 pub enum 進行の定義の状態の素データ {
     無い,
     読めた,
-    読めない {
-        理由: String,
-    },
+    読めない { 理由: String },
 }
 
 impl 進行の定義の状態の素データ {

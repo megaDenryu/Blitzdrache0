@@ -6,12 +6,8 @@ use super::記録されるファイルの役割def::記録されるファイル�
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ビルドの記録の生成Error {
-    役割が欠けた {
-        役割: 記録されるファイルの役割Kind,
-    },
-    役割が重なった {
-        役割: 記録されるファイルの役割Kind,
-    },
+    役割が欠けた { 役割: 記録されるファイルの役割Kind },
+    役割が重なった { 役割: 記録されるファイルの役割Kind },
 }
 
 impl fmt::Display for ビルドの記録の生成Error {

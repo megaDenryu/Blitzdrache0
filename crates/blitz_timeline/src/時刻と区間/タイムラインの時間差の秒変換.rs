@@ -49,14 +49,10 @@ impl タイムラインの時間差 {
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum タイムラインの時間差の生成Error {
     #[error("秒({秒:?})が有限でない")]
-    非有限 {
-        秒: 秒,
-    },
+    非有限 { 秒: 秒 },
     /// @contract フリックの個数が 2 の 62 乗を超える。
     #[error("秒({秒:?})をフリックへ直すと、扱える範囲を超える")]
-    範囲外 {
-        秒: 秒,
-    },
+    範囲外 { 秒: 秒 },
 }
 
 impl M不変Data for タイムラインの時間差の生成Error {}

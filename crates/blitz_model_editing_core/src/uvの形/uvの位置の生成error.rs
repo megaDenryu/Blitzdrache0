@@ -6,16 +6,10 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum UVの位置の生成Error {
     #[error("UV の成分が有限でない: u={u}, v={v}")]
-    有限でない成分 {
-        u: f32,
-        v: f32,
-    },
+    有限でない成分 { u: f32, v: f32 },
     /// @explain 倍精度の u か v のどちらかが、有限でないか、単精度に収まらない。
     #[error("UV の倍精度の成分が有限の単精度に収まらない: u={u}, v={v}")]
-    単精度に収まらない成分 {
-        u: f64,
-        v: f64,
-    },
+    単精度に収まらない成分 { u: f64, v: f64 },
 }
 
 impl M不変Data for UVの位置の生成Error {}

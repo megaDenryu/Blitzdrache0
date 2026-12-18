@@ -6,9 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 pub enum 塗る割合の生成Error {
     /// @contract 渡された割合が0以上1以下でない(非数を含む)。
     #[error("塗る割合{割合}は、0以上1以下でなければならない")]
-    範囲の外 {
-        割合: f64,
-    },
+    範囲の外 { 割合: f64 },
 }
 
 impl M不変Data for 塗る割合の生成Error {}

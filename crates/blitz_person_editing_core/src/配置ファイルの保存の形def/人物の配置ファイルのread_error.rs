@@ -9,9 +9,7 @@ use blitz_form_version_json::JSONのparseError;
 pub enum 人物の配置ファイルのreadError {
     /// @explain @contract JSON として読めない。UTF-8 でない内容・知らないキー・欄の型の違い・組のキーが無い内容を含む。行と文字の位置(または桁)は説明の文に含まれる。
     #[error("JSON として読めない: {説明}")]
-    JSONとして読めない {
-        説明: String,
-    },
+    JSONとして読めない { 説明: String },
     #[error("人物の配置ファイルのバージョン不一致: {0}")]
     バージョン不一致(#[from] 保存の形のバージョンの確認Error),
     #[error("配置の{配置番号}番目の欄 {欄} の値が正しくない: {理由}")]

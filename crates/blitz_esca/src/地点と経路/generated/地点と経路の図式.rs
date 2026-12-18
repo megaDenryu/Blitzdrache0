@@ -1,4 +1,4 @@
-// @see @contract このファイルは Graphite が生成したため手編集しないこと。
+// このファイルは Graphite が生成したため手編集しないこと。
 // 生成元: src/地点と経路/図式.rs:40
 // 再生成: パッケージのディレクトリで cargo graphite generate を実行してください (Graphite リポジトリ自身の開発では cargo xtask generate)
 
@@ -28,7 +28,7 @@ pub struct 経路 {
     pub 積み荷: 経路の積み荷,
 }
 impl 経路 {
-    /// @see @explain @contract 両端の公開IDと積み荷から構築用の辺値を作る。両端の順序は保たない。
+    /// 両端の公開IDと積み荷から構築用の辺値を作る。両端の順序は保たない。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn new(a: 地点Id, b: 地点Id, payload: 経路の積み荷) -> Self {
@@ -37,7 +37,7 @@ impl 経路 {
             積み荷: payload,
         }
     }
-    /// @see @explain この辺値の両端の公開IDを順序なし対として借用する。
+    /// この辺値の両端の公開IDを順序なし対として借用する。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn endpoints(&self) -> (&地点Id, &地点Id) {
@@ -71,7 +71,7 @@ struct __経路Record {
 pub enum Violation {
     Duplicate地点(地点Id),
     経路DuplicateKey(経路Id),
-    /// @explain このエッジが未知の端点キーを参照している (無向のため位置の
+    /// このエッジが未知の端点キーを参照している (無向のため位置の
     /// 区別は無い)。
     経路UnknownEndpoint {
         edge: 経路Id,
@@ -103,27 +103,27 @@ impl std::fmt::Debug for Violation {
     }
 }
 impl std::error::Error for Violation {}
-/// @see @explain @contract 凍結済み図式グラフ。構築後の構造は不変で、ノード値と辺の積み荷だけを
+/// 凍結済み図式グラフ。構築後の構造は不変で、ノード値と辺の積み荷だけを
 /// `&mut Graph` を要求する種別APIから更新できる。
 ///
 /// 宣言: `src/地点と経路/図式.rs` の `schema 地点と経路の図式`
 pub struct Graph {
     __graphite_node_地点: graphite::KeyedTable<地点Id, super::地点>,
     経路: graphite::KeyedTable<経路Id, __経路Record>,
-    /// @explain 位置0キー -> このキーから (有向: 出る / 無向: 接続する) エッジ
+    /// 位置0キー -> このキーから (有向: 出る / 無向: 接続する) エッジ
     /// キーの一覧 (凍結時に構築)。
     経路_index: graphite::MultipleRoleIndex<__経路InternalPosition>,
     __graphite_経路_by_pair: std::collections::HashMap<
         graphite::UnorderedPair<__地点InternalPosition>,
         Vec<__経路InternalPosition>,
     >,
-    /// @coupled @explain この `Graph` を生んだ構築の構築印。凍結元の `Builder` から
+    /// この `Graph` を生んだ構築の構築印。凍結元の `Builder` から
     /// そのまま引き継ぐ。名前付き位置がこの `Graph` の生成元と一致
     /// するかを `NamedGraphElement::bind` が照合するのに使う。
     __graphite_construction_stamp: u64,
 }
 impl Graph {
-    /// @see @explain @contract 公開IDから完成済みグラフ上のノード個体を平均 O(1) で引く。
+    /// 公開IDから完成済みグラフ上のノード個体を平均 O(1) で引く。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `node 地点`
     pub fn 地点_by_id<'graph>(
@@ -138,19 +138,19 @@ impl Graph {
             internal_position,
         })
     }
-    /// @see @explain グラフの構造を保ったままノード値だけを可変借用する。
+    /// グラフの構造を保ったままノード値だけを可変借用する。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `node 地点`
     pub fn 地点_value_mut(&mut self, id: &地点Id) -> Option<&mut super::地点> {
         self.__graphite_node_地点.get_mut(id)
     }
-    /// @see @explain この種別のノードの公開IDを挿入順に走査する。
+    /// この種別のノードの公開IDを挿入順に走査する。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `node 地点`
     pub fn 地点_ids<'graph>(&'graph self) -> impl Iterator<Item = &'graph 地点Id> {
         self.__graphite_node_地点.ids()
     }
-    /// @see @explain @contract この種別のノード個体を挿入順に走査する。追加確保はしない。
+    /// この種別のノード個体を挿入順に走査する。追加確保はしない。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `node 地点`
     pub fn 地点_iter<'graph>(
@@ -166,7 +166,7 @@ impl Graph {
     pub fn 地点_len(&self) -> usize {
         self.__graphite_node_地点.len()
     }
-    /// @see @explain @contract 公開IDから完成済みグラフ上の辺個体を平均 O(1) で引く。
+    /// 公開IDから完成済みグラフ上の辺個体を平均 O(1) で引く。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn 経路_by_id<'graph>(
@@ -178,7 +178,7 @@ impl Graph {
             internal_position: __経路InternalPosition(self.経路.position(id)?),
         })
     }
-    /// @see @explain 辺の構造を保ったまま積み荷だけを可変借用する。
+    /// 辺の構造を保ったまま積み荷だけを可変借用する。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn 経路_payload_mut(
@@ -187,13 +187,13 @@ impl Graph {
     ) -> Option<&mut 経路の積み荷> {
         self.経路.get_mut(id).map(|record: &mut __経路Record| &mut record.積み荷)
     }
-    /// @see @explain この種別の辺の公開IDを挿入順に走査する。
+    /// この種別の辺の公開IDを挿入順に走査する。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn 経路_ids<'graph>(&'graph self) -> impl Iterator<Item = &'graph 経路Id> {
         self.経路.ids()
     }
-    /// @see @explain @contract この種別の辺個体を挿入順に走査する。追加確保はしない。
+    /// この種別の辺個体を挿入順に走査する。追加確保はしない。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn 経路_iter<'graph>(
@@ -209,7 +209,7 @@ impl Graph {
     pub fn 経路_len(&self) -> usize {
         self.経路.len()
     }
-    /// @explain @contract builder をクロージャに貸し出し、戻ったら凍結して図式適合
+    /// builder をクロージャに貸し出し、戻ったら凍結して図式適合
     /// (端点種別・where 制約) を一括検査する。最初の1件の違反で
     /// `Err` になる (複数の違反を全件見たい場合は
     /// [`Self::create_collecting`] を使う)。
@@ -221,7 +221,7 @@ impl Graph {
         f(&mut builder);
         builder.freeze()
     }
-    /// @coupled @explain @see `graph!` が名前付き要素の名前付き位置を凍結境界の外へ運ぶための
+    /// `graph!` が名前付き要素の名前付き位置を凍結境界の外へ運ぶための
     /// 内部構築経路。`Graph` の凍結に成功した場合だけ名前付き位置を返す。
     /// [`graphite::build_named_graph`] へ薄く委譲するだけで、
     /// [`graphite::NamedInsertPermit`] はそちらでしか作らない
@@ -233,7 +233,7 @@ impl Graph {
     {
         graphite::build_named_graph(Builder::new, f)
     }
-    /// @explain [`Self::create`] の複数違反収集版。builder をクロージャに
+    /// [`Self::create`] の複数違反収集版。builder をクロージャに
     /// 貸し出し、戻ったら凍結して図式適合を検査する点は `create` と
     /// 同じだが、最初の1件で打ち切らず全違反を `Vec` に集めて返す。
     pub fn create_collecting<F>(f: F) -> Result<Self, Vec<Violation>>
@@ -245,7 +245,7 @@ impl Graph {
         builder.freeze_collecting()
     }
 }
-/// @see @explain 完成済みグラフ上の無向辺個体。
+/// 完成済みグラフ上の無向辺個体。
 ///
 /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
 #[derive(Clone, Copy)]
@@ -270,7 +270,7 @@ impl<'graph> 経路Ref<'graph> {
         };
         id
     }
-    /// @see @explain この辺個体の両端を順序なし対として返す。
+    /// この辺個体の両端を順序なし対として返す。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn endpoints(self) -> (地点Ref<'graph>, 地点Ref<'graph>) {
@@ -286,13 +286,13 @@ impl<'graph> 経路Ref<'graph> {
             },
         )
     }
-    /// @see @explain この辺個体が運ぶ積み荷を役割名で借用する。
+    /// この辺個体が運ぶ積み荷を役割名で借用する。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn 積み荷(self) -> &'graph 経路の積み荷 {
         &self.record().積み荷
     }
-    /// @see @explain この辺個体が運ぶ積み荷を、役割名によらない固定名で借用する。
+    /// この辺個体が運ぶ積み荷を、役割名によらない固定名で借用する。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn payload(self) -> &'graph 経路の積み荷 {
@@ -306,19 +306,19 @@ impl<'graph> std::fmt::Debug for 経路Ref<'graph> {
             .finish_non_exhaustive()
     }
 }
-/// @see @explain @contract 凍結前のグラフを組み立てる `Builder`。凍結 (`freeze()`) までは where
+/// 凍結前のグラフを組み立てる `Builder`。凍結 (`freeze()`) までは where
 /// 制約検査を一切行わない。
 ///
 /// 宣言: `src/地点と経路/図式.rs` の `schema 地点と経路の図式`
 pub struct Builder {
     __graphite_node_地点: Vec<(地点Id, super::地点)>,
     経路: Vec<(経路Id, 経路)>,
-    /// @explain この構築を識別する構築印。`Builder::new()` が発行し、この
+    /// この構築を識別する構築印。`Builder::new()` が発行し、この
     /// `Builder` から挿入する全ての名前付き位置と、凍結成功後の
     /// `Graph` へ同じ値を刻む。
     __graphite_construction_stamp: u64,
 }
-/// @see @explain @purpose @contract 型付き ID を受け取るノード・エッジ共通の挿入トレイト。
+/// 型付き ID を受け取るノード・エッジ共通の挿入トレイト。
 ///
 /// 署名が `insert_with_id(self, b, id)` と、挿入される値を receiver に
 /// して `Builder` を引数で受ける向きなのは、`graph!` がノード項の値の
@@ -344,7 +344,7 @@ pub trait 地点と経路の図式Insertable: Sized {
     ) -> (Self::Id, Self::NamedPosition);
     fn insert_with_id(self, b: &mut Builder, id: Self::Id) -> Self::Id;
 }
-/// @explain @contract 束縛名の文字列からスキーマ内限定の既定IDを作れる要素だけが
+/// 束縛名の文字列からスキーマ内限定の既定IDを作れる要素だけが
 /// 実装する。明示ID型には実装せず、文字列変換を要求しない。
 pub trait 地点と経路の図式DefaultId: 地点と経路の図式Insertable {
     #[doc(hidden)]
@@ -356,7 +356,7 @@ pub trait 地点と経路の図式DefaultId: 地点と経路の図式Insertable 
     ) -> (Self::Id, Self::NamedPosition);
     fn insert_with_binding(self, b: &mut Builder, binding: String) -> Self::Id;
 }
-/// @explain @contract ノード挿入で使うトレイト境界。読み取りは `Graph` の種別メソッドと
+/// ノード挿入で使うトレイト境界。読み取りは `Graph` の種別メソッドと
 /// `NodeRef` のメソッドが提供する。利用者がこのトレイトのメソッドを
 /// 直接呼ぶことは想定しない。
 pub trait 地点と経路の図式Node: 地点と経路の図式Insertable {}
@@ -446,7 +446,7 @@ impl<'graph> 地点Ref<'graph> {
         };
         value
     }
-    /// @see @explain @contract 接続辺を O(1) で参照し、追加確保なしで挿入順に走査する。
+    /// 接続辺を O(1) で参照し、追加確保なしで挿入順に走査する。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn 経路_incident(self) -> impl Iterator<Item = 経路Ref<'graph>> + 'graph {
@@ -459,7 +459,7 @@ impl<'graph> 地点Ref<'graph> {
                 internal_position,
             })
     }
-    /// @see @explain @contract 順序なし端点対を平均 O(1)、追加確保なしで検索する。
+    /// 順序なし端点対を平均 O(1)、追加確保なしで検索する。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn 経路_try_between(
@@ -495,7 +495,7 @@ impl<'graph> 地点Ref<'graph> {
                 }),
         )
     }
-    /// @see @contract @explain # Panics
+    /// # Panics
     /// 2つの参照が異なる `Graph` から得られた場合にパニックする。
     /// パニックを避けたい場合は対の [`Self::経路_try_between`] を使う。
     ///
@@ -533,7 +533,7 @@ impl<'graph> std::fmt::Debug for 地点Ref<'graph> {
             .finish_non_exhaustive()
     }
 }
-/// @explain @contract `graph!` の `add` 経由のエッジ挿入で使うトレイト境界。利用者が
+/// `graph!` の `add` 経由のエッジ挿入で使うトレイト境界。利用者が
 /// この trait のメソッドを直接呼ぶことは想定しない
 /// (`{Builder}::add` 経由で使う)。
 pub trait 地点と経路の図式Edge: 地点と経路の図式Insertable {}
@@ -603,21 +603,21 @@ impl Builder {
             __graphite_construction_stamp: graphite::次の構築印を発行する(),
         }
     }
-    /// @see @explain この種別のノードを公開IDと値の組で追加する。検査は凍結時に行う。
+    /// この種別のノードを公開IDと値の組で追加する。検査は凍結時に行う。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `node 地点`
     pub fn 地点(&mut self, id: 地点Id, value: super::地点) -> &mut Self {
         self.__graphite_node_地点.push((id, value));
         self
     }
-    /// @see @explain この種別の辺を公開IDと辺値の組で追加する。検査は凍結時に行う。
+    /// この種別の辺を公開IDと辺値の組で追加する。検査は凍結時に行う。
     ///
     /// 宣言: `src/地点と経路/図式.rs` の `edge 経路 = 地点 -[積み荷: 経路の積み荷]- 地点`
     pub fn 経路(&mut self, id: 経路Id, value: 経路) -> &mut Self {
         self.経路.push((id, value));
         self
     }
-    /// @see @explain @purpose @coupled 型名付きメソッド (`b.#accessor(id, value)` 群、上記
+    /// 型名付きメソッド (`b.#accessor(id, value)` 群、上記
     /// `#node_methods`) の総称版。`graph!` の左辺名付きノード項は
     /// 下記 `insert_named` (名前付き位置を返す許可証付き経路) へ
     /// 脱糖するため、このメソッド自体は `graph!` を経由しない。
@@ -633,7 +633,7 @@ impl Builder {
     {
         value.insert_with_binding(self, key.into())
     }
-    /// @explain @coupled `graph!` が公開IDと名前付き要素の内部位置を同時に受け取る経路。
+    /// `graph!` が公開IDと名前付き要素の内部位置を同時に受け取る経路。
     /// [`graphite::NamedInsertPermit`] を要求する
     /// (許可証は通常の `create` 経路からの直接的・偶発的な誤用を防ぐためのものであり、名前付き位置の持ち出しの検出は構築印の照合が担う。`crates/graphite/src/schema_runtime/named_construction.rs` 参照)。
     #[doc(hidden)]
@@ -648,7 +648,7 @@ impl Builder {
     {
         value.insert_named_with_binding(self, key.into(), permit)
     }
-    /// @explain @coupled 明示ID型と既定ID型のどちらにも使える、ID指定ノード挿入の
+    /// 明示ID型と既定ID型のどちらにも使える、ID指定ノード挿入の
     /// 手書き用API。`graph!` の `@ ID式` を書いたノード項は下記
     /// `insert_named_with_id` へ脱糖するため、このメソッド自体は
     /// `graph!` を経由しない。
@@ -659,7 +659,7 @@ impl Builder {
     ) -> N::Id {
         value.insert_with_id(self, id)
     }
-    /// @explain @coupled `graph!` の `@ ID式` 付きノードを名前付き位置と共に挿入する経路。
+    /// `graph!` の `@ ID式` 付きノードを名前付き位置と共に挿入する経路。
     /// [`graphite::NamedInsertPermit`] を要求する
     /// (許可証は通常の `create` 経路からの直接的・偶発的な誤用を防ぐためのものであり、名前付き位置の持ち出しの検出は構築印の照合が担う。`crates/graphite/src/schema_runtime/named_construction.rs` 参照)。
     #[doc(hidden)]
@@ -671,7 +671,7 @@ impl Builder {
     ) -> (N::Id, N::NamedPosition) {
         value.insert_named_with_id(self, id, permit)
     }
-    /// @explain @see @coupled `insert` のエッジ版。`graph!` の辺行 `key = Kind(from -> to)`
+    /// `insert` のエッジ版。`graph!` の辺行 `key = Kind(from -> to)`
     /// は名前付きフィールドの辺値型を関連コンストラクタで構築したあと、
     /// 下記 `add_named` へ脱糖する (`docs/schema_v4.md` §2/§3.2)。
     /// このメソッド自体は値の型から内部ストレージへ振り分ける総称
@@ -682,7 +682,7 @@ impl Builder {
     {
         value.insert_with_binding(self, key.into())
     }
-    /// @explain @coupled `graph!` が公開IDと名前付き辺の内部位置を同時に受け取る経路。
+    /// `graph!` が公開IDと名前付き辺の内部位置を同時に受け取る経路。
     /// [`graphite::NamedInsertPermit`] を要求する
     /// (許可証は通常の `create` 経路からの直接的・偶発的な誤用を防ぐためのものであり、名前付き位置の持ち出しの検出は構築印の照合が担う。`crates/graphite/src/schema_runtime/named_construction.rs` 参照)。
     #[doc(hidden)]
@@ -697,7 +697,7 @@ impl Builder {
     {
         value.insert_named_with_binding(self, key.into(), permit)
     }
-    /// @explain @coupled 明示ID型と既定ID型のどちらにも使える、ID指定エッジ挿入の
+    /// 明示ID型と既定ID型のどちらにも使える、ID指定エッジ挿入の
     /// 手書き用API。`graph!` の `@ ID式` を書いたエッジ項は下記
     /// `add_named_with_id` へ脱糖するため、このメソッド自体は
     /// `graph!` を経由しない。
@@ -708,7 +708,7 @@ impl Builder {
     ) -> E::Id {
         value.insert_with_id(self, id)
     }
-    /// @explain @coupled `graph!` の `@ ID式` 付き辺を名前付き位置と共に挿入する経路。
+    /// `graph!` の `@ ID式` 付き辺を名前付き位置と共に挿入する経路。
     /// [`graphite::NamedInsertPermit`] を要求する
     /// (許可証は通常の `create` 経路からの直接的・偶発的な誤用を防ぐためのものであり、名前付き位置の持ち出しの検出は構築印の照合が担う。`crates/graphite/src/schema_runtime/named_construction.rs` 参照)。
     #[doc(hidden)]
@@ -720,7 +720,7 @@ impl Builder {
     ) -> (E::Id, E::NamedPosition) {
         value.insert_named_with_id(self, id, permit)
     }
-    /// @explain @purpose @see @coupled `insert`/`add` のイテレータ版 (`docs/bulk_construction.md`、
+    /// `insert`/`add` のイテレータ版 (`docs/bulk_construction.md`、
     /// `docs/graph_splice.md` §2)。実行時データからの構築で for
     /// ループが構築コードに残るのを避けるため、要素単位 API の反復に
     /// 完全に一致する意味論 (挿入順保持・検証は凍結時) をまとめて
@@ -739,7 +739,7 @@ impl Builder {
     {
         items.into_iter().map(|(k, v)| v.insert_with_binding(self, k.into())).collect()
     }
-    /// @explain @purpose 検証ロジックの実体。最初の1件で打ち切らず全違反を `Vec` に
+    /// 検証ロジックの実体。最初の1件で打ち切らず全違反を `Vec` に
     /// 集めて返す。`freeze()` (単一エラー版) はこちらに委譲し先頭の1件を
     /// 取り出すだけの薄いラッパーにすることで、検証ロジックが二重実装に
     /// ならないようにしている。
@@ -844,13 +844,13 @@ impl Builder {
             __graphite_construction_stamp,
         })
     }
-    /// @explain 最初の1件の違反で `Err` になる版。実装は
+    /// 最初の1件の違反で `Err` になる版。実装は
     /// `freeze_collecting` に委譲する。
     fn freeze(self) -> Result<Graph, Violation> {
         self.freeze_collecting().map_err(|mut violations| violations.remove(0))
     }
 }
-/// @explain @purpose [`graphite::build_named_graph`] が `#schema_name`/`#violation_ident`
+/// [`graphite::build_named_graph`] が `#schema_name`/`#violation_ident`
 /// の具体型を知らずに凍結を呼べるようにするための橋渡し。
 /// `freeze_into_graph` は既存の私有 `freeze()` (上記) へそのまま委譲する。
 impl graphite::FreezableBuilder for Builder {

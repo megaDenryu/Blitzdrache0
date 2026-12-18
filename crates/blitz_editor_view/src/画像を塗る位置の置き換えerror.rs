@@ -6,13 +6,9 @@ use blitz_design::{MValueObject, M不変Data};
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 画像を塗る位置の置き換えError {
     #[error("画像を塗る位置の横 {横} が有限値でない")]
-    横が有限値でない {
-        横: f32,
-    },
+    横が有限値でない { 横: f32 },
     #[error("画像を塗る位置の縦 {縦} が有限値でない")]
-    縦が有限値でない {
-        縦: f32,
-    },
+    縦が有限値でない { 縦: f32 },
 }
 
 impl M不変Data for 画像を塗る位置の置き換えError {}

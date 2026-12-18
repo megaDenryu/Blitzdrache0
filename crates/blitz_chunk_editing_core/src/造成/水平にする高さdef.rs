@@ -23,9 +23,7 @@ impl 水平にする高さ {
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 水平にする高さの生成Error {
     #[error("水平にする高さ{高さ:?}が有限値でない")]
-    有限値でない {
-        高さ: メートル,
-    },
+    有限値でない { 高さ: メートル },
 }
 impl M不変Data for 水平にする高さの生成Error {}
 impl MValueObject for 水平にする高さの生成Error {}

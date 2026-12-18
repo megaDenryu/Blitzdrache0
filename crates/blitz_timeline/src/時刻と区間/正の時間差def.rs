@@ -27,9 +27,7 @@ impl 正の時間差 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 正の時間差の生成Error {
     #[error("時間差({時間差:?})が0より大きくない")]
-    正でない {
-        時間差: タイムラインの時間差,
-    },
+    正でない { 時間差: タイムラインの時間差 },
 }
 
 impl M不変Data for 正の時間差の生成Error {}

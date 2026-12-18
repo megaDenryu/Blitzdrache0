@@ -17,9 +17,7 @@ impl MValueObject for コンポーネントList {}
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum コンポーネントListの生成Error {
     #[error("同じ種類のコンポーネント({種類:?})を2つ以上持てない")]
-    同じ種類が重なる {
-        種類: コンポーネントKind,
-    },
+    同じ種類が重なる { 種類: コンポーネントKind },
 }
 
 impl M不変Data for コンポーネントListの生成Error {}
