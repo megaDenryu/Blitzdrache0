@@ -155,7 +155,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
     ("blitz_form_version_json", &["blitz_design", "blitz_editor_core", "log", "serde", "serde_json"]), // 保存の形のバージョンの組を JSON で読み書きする規則(層3の上。層5の核と層6が使う)。log は JSON を読めなかったときの英語の詳しい内容を警告としてログへ書くため
     ("blitz_editor_web_core", &["blitz_design", "blitz_editor_core", "blitz_file", "serde", "serde_json", "thiserror", "ts-rs"]), // Web の契約。HTTP も非同期の実行時も知らない。ts-rs は機能 typescript のときだけ
     ("blitz_editor_gateway", &["axum", "blitz_editor_web_core", "blitz_file", "serde_json", "thiserror", "tokio", "tower-http"]), // Webゲートウェイ。Webの契約と、HTTPと非同期の実行時と、Webの画面フォルダーを配るtower-httpとパスの型だけを知る。層3も道具も画面も知らない
-    ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "blitz_prefab_editing_core", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ。プレハブのコアは、世界の木のチャンクの部分木を形を持たない木で持つため(`_doc/設計/世界の木の実装の設計.md` の3節)
+    ("blitz_chunk_editing_core", &["blitz_design", "blitz_editor_core", "blitz_math", "blitz_prefab_editing_core", "thiserror"]), // チャンク編集の道具のコア(層5)。blitz_engineを知らずチャンク座標を自分で持つ。プレハブのコアは、シーン構造のチャンクの部分木を形を持たない木で持つため(`_doc/設計/シーン構造の実装の設計.md` の3節)
     (
         "blitz_chunk_editing_export",
         &[
@@ -263,7 +263,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
             "sengen_egui",
             "thiserror",
         ],
-    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、プレハブの「映している形」を読み、プレハブのコマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る。アニメーションのパネルが、アニメーションクリップの中の時刻と層4の時間軸の部品の時刻を直すために、時刻と時間差の型(blitz_timeline)も知る。glTF の取り込みのクレートを、木の一覧のパネルが取り込むときに呼ぶ(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`・`_doc/設計/glTFの画面からの取り込みの実装の設計.md`)
+    ), // モデル編集の道具の画面(層5)。モデル編集のパネルの木を SengenEgui で組み、プレハブの「映している形」を読み、プレハブのコマンドだけを作る。モデルの表示のために、描画の形式への変換(blitz_scene_conversion)とレンダラー(blitz_render)とエンジンの語彙(blitz_engine)を知る。骨の端の丸を画素の位置で作るために、物理画素の実数(blitz_display)も知る。アニメーションのパネルが、アニメーションクリップの中の時刻と層4の時間軸の部品の時刻を直すために、時刻と時間差の型(blitz_timeline)も知る。glTF の取り込みのクレートを、構造のパネルが取り込むときに呼ぶ(参照: `_doc/設計/モデル編集の道具の第1段の実装の設計.md`・`_doc/設計/glTFの画面からの取り込みの実装の設計.md`)
     ("blitz_shader_spirv", &[]),                                                                                            // シェーダーのSPIR-Vのバイト列。依存ゼロで、blitz_renderを知らない
     ("blitz_appearance", &["blitz_engine", "blitz_math", "blitz_render", "thiserror"]),                                     // 見え方の描画入力の組み立て。起動引数もゲームもエディターもeguiも知らない
     ("blitz_display", &["blitz_design", "blitz_render", "blitz_shader_spirv", "winit", "thiserror", "egui", "egui-winit"]), // アプリのウインドウ。見え方もゲームもエディターもsengen_eguiも知らない
@@ -474,7 +474,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
             "blitz_editor_view", // ブラシの設定のパネルを層4の道具のパネルとして差し込む
             "blitz_engine",
             "blitz_math",
-            "blitz_prefab_editing_core", // 選んでいる物に世界の木のゲームオブジェクトの識別子を持つ
+            "blitz_prefab_editing_core", // 選んでいる物にシーン構造のゲームオブジェクトの識別子を持つ
             "blitz_render",
             "blitz_scene_conversion",
             "blitz_terrain_bake",
@@ -487,7 +487,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
         "blitz_editor",
         &[
             "blitz_appearance",
-            "blitz_chunk_editing_core",   // 開いている世界のファイルと編集中のチャンクを層5の型で扱う
+            "blitz_chunk_editing_core",   // 開いているシーンのファイルと編集中のチャンクを層5の型で扱う
             "blitz_chunk_editing_export", // feature 試遊のときだけ入る任意の依存。編集中の世界の書き出しを使う(参照: `_doc/設計/試遊の編集した世界の再生の実装の設計.md` の2節)
             "blitz_chunk_editing_view",
             "blitz_design",

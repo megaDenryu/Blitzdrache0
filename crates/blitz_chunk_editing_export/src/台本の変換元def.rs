@@ -4,7 +4,7 @@
 use blitz_person::{人物の台本, 人物の識別子, 台本, 台本の台詞の行, 台本の場面, 台本の話者};
 use blitz_person_editing_core::{会話の行, 読んだ人物のフォルダー, 進行に照らした人物, 進行に照らした場面};
 
-use crate::世界のファイルの書き出しError;
+use crate::シーンのファイルの書き出しError;
 
 /// @proof 台本の変換元とは、台本へ写す、読んだ人物のフォルダーのことである。読んだ人物のフォルダーの参照だけを借りて持ち、所有しない。
 pub(crate) struct 台本の変換元<'フォルダー> {
@@ -18,20 +18,20 @@ impl<'フォルダー> 台本の変換元<'フォルダー> {
 
     /// @explain @contract 配置のある人物を全員、場面の無い人物も含めて台本へ写す。進行の定義はフォルダーが持つものを使う。
     /// 識別子の実行時の形と、人物の識別子の重なりと、条件の番号が進行の定義の中にあることは、読み込み時と名簿の変換で確認済みなので、失敗は、その前提が破られたときの型付きエラーである。
-    pub(crate) fn try_to台本(&self) -> Result<台本, 世界のファイルの書き出しError> {
+    pub(crate) fn try_to台本(&self) -> Result<台本, シーンのファイルの書き出しError> {
         let 人物ごとの場面 = self
             .フォルダー
             .iter進行に照らした人物()
             .filter(|人物| 人物.配置().is_some())
             .map(|人物| Ok(人物の台本::new(try_to実行時の識別子(人物.定義().識別子())?, to台本の場面list(&人物))))
-            .collect::<Result<Vec<_>, 世界のファイルの書き出しError>>()?;
-        台本::try_new(self.フォルダー.進行の定義().clone(), 人物ごとの場面).map_err(世界のファイルの書き出しError::台本を作れなかった)
+            .collect::<Result<Vec<_>, シーンのファイルの書き出しError>>()?;
+        台本::try_new(self.フォルダー.進行の定義().clone(), 人物ごとの場面).map_err(シーンのファイルの書き出しError::台本を作れなかった)
     }
 }
 
 // @explain 編集側の人物の識別子の文字列から、実行時の識別子を作る。
-fn try_to実行時の識別子(識別子: &blitz_person_editing_core::人物の識別子) -> Result<人物の識別子, 世界のファイルの書き出しError> {
-    人物の識別子::try_new(識別子.文字列().to_owned()).map_err(世界のファイルの書き出しError::台本の人物の識別子を作れなかった)
+fn try_to実行時の識別子(識別子: &blitz_person_editing_core::人物の識別子) -> Result<人物の識別子, シーンのファイルの書き出しError> {
+    人物の識別子::try_new(識別子.文字列().to_owned()).map_err(シーンのファイルの書き出しError::台本の人物の識別子を作れなかった)
 }
 
 fn to台本の場面list(人物: &進行に照らした人物<'_>) -> Vec<台本の場面> {

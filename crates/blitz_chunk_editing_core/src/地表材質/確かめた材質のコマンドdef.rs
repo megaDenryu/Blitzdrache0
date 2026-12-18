@@ -1,4 +1,4 @@
-//! @explain @contract 材質のコマンドを今の世界のファイルで検査を終えた結果。検査するメソッドだけが作り、適用は取り消しの材料を作ってから塗る。
+//! @explain @contract 材質のコマンドを今のシーンのファイルで検査を終えた結果。検査するメソッドだけが作り、適用は取り消しの材料を作ってから塗る。
 
 use blitz_design::{MValueObject, M不変Data};
 
@@ -6,7 +6,7 @@ use super::材質command::材質Command;
 use super::材質の前の重みdef::材質の前の重み;
 use crate::{世界の材質の格子, 世界の高さの格子};
 
-/// @explain 確かめた材質のコマンドとは、材質のコマンドを今の世界のファイルで確かめ終えた結果のことである。
+/// @explain 確かめた材質のコマンドとは、材質のコマンドを今のシーンのファイルで確かめ終えた結果のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 確かめた材質のコマンド(材質Command);
 

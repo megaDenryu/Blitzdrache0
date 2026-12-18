@@ -69,7 +69,7 @@ macro_rules! 記号の表を組む {
     並べ替えのつまみ => ("並べ替えのつまみ", include_str!("../記号の絵/grip-vertical.svg")),
     差し込み先 => ("差し込み先", include_str!("../記号の絵/arrow-up.svg")),
     子の無い行の印 => ("子の無い行", include_str!("../記号の絵/dot.svg")),
-    世界のファイル => ("シーンのファイル", include_str!("../記号の絵/earth.svg")),
+    シーンのファイル => ("シーンのファイル", include_str!("../記号の絵/earth.svg")),
     タイムラインのファイル => ("タイムラインのファイル", include_str!("../記号の絵/film.svg")),
     プレハブのファイル => ("プレハブのファイル", include_str!("../記号の絵/package.svg")),
     骨格のファイル => ("骨格のファイル", include_str!("../記号の絵/bone.svg")),

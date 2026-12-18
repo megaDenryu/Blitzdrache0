@@ -3,9 +3,9 @@
 
 use blitz_editor_core::保存できるファイル;
 
-use super::super::世界のファイルtest準備::{applyコマンド, 原点の範囲, 起伏のあるファイル};
+use super::super::シーンのファイルtest準備::{applyコマンド, 原点の範囲, 起伏のあるファイル};
 use super::super::材質と見下ろし図のtest準備::材質の押し当てを作る;
-use crate::世界のファイル;
+use crate::シーンのファイル;
 use crate::地表材質::{地表材質の層, 材質Command, 材質のストローク};
 
 #[test]
@@ -18,5 +18,5 @@ fn 塗った材質の格子は保存の形へ書いて読み戻すと同じ値�
     let 塗った = applyコマンド(ファイル.clone(), 塗る);
     assert_ne!(塗った.材質の格子(), ファイル.材質の格子(), "塗っても格子が変わっていない");
 
-    assert_eq!(世界のファイル::try_from保存の内容(&塗った.to保存の内容()).unwrap(), 塗った);
+    assert_eq!(シーンのファイル::try_from保存の内容(&塗った.to保存の内容()).unwrap(), 塗った);
 }

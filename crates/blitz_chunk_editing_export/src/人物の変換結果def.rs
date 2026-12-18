@@ -9,7 +9,7 @@ use blitz_engine::声の素材の識別子;
 use blitz_person::{人物の名簿と台本, 台本の台詞の行, 台本の場面, 置いた人物の名簿};
 use blitz_person_editing_core::ファイルごとの読み飛ばした区切り;
 
-use crate::世界のファイルの書き出しError;
+use crate::シーンのファイルの書き出しError;
 use crate::人物の変換元def::人物の変換元;
 use crate::台本の変換元def::台本の変換元;
 
@@ -24,11 +24,11 @@ impl M不変Data for 人物の変換結果 {}
 impl 人物の変換結果 {
     /// @explain @contract 変換元の置く人物を全部変換して、名簿と台本の組を作る。人物を置けなければ全員分の失敗を、名簿か台本か組を作れなければその失敗を返す。
     /// 名簿の識別子が重ならないことは、人物編集クレートが読み込み時に確認済みなので、ここでは確認し直さない。名簿を作れない失敗は、その前提が破られたときの型付きエラーである。
-    pub(crate) fn try_from変換元(変換元: &人物の変換元<'_>) -> Result<Self, 世界のファイルの書き出しError> {
-        let 置いた人物list = 変換元.try_to置いた人物list().map_err(世界のファイルの書き出しError::人物を置けなかった)?;
-        let 名簿 = 置いた人物の名簿::try_from一辺と人物list(変換元.チャンク一辺(), 置いた人物list).map_err(世界のファイルの書き出しError::名簿を作れなかった)?;
+    pub(crate) fn try_from変換元(変換元: &人物の変換元<'_>) -> Result<Self, シーンのファイルの書き出しError> {
+        let 置いた人物list = 変換元.try_to置いた人物list().map_err(シーンのファイルの書き出しError::人物を置けなかった)?;
+        let 名簿 = 置いた人物の名簿::try_from一辺と人物list(変換元.チャンク一辺(), 置いた人物list).map_err(シーンのファイルの書き出しError::名簿を作れなかった)?;
         let 台本 = 台本の変換元::fromフォルダー(変換元.フォルダー()).try_to台本()?;
-        let 名簿と台本 = 人物の名簿と台本::try_new(名簿, 台本).map_err(世界のファイルの書き出しError::名簿と台本の組を作れなかった)?;
+        let 名簿と台本 = 人物の名簿と台本::try_new(名簿, 台本).map_err(シーンのファイルの書き出しError::名簿と台本の組を作れなかった)?;
         Ok(Self {
             名簿と台本,
             読み飛ばした区切りlist: 変換元.読み飛ばした区切りlist().to_vec(),

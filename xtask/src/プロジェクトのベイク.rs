@@ -1,4 +1,4 @@
-//! @explain @contract @coupled `bake-project` コマンド: プロジェクトフォルダー内の世界のファイルと人物のフォルダーを、エディターの再生と同じ書き出しの関数で実行時アセットへベイクする。
+//! @explain @contract @coupled `bake-project` コマンド: プロジェクトフォルダー内のシーンのファイルと人物のフォルダーを、エディターの再生と同じ書き出しの関数で実行時アセットへベイクする。
 //!
 //! ベイクの本体は `blitz_chunk_editing_export` の example `プロジェクトのベイク` にある。xtask は、`compile-assets` と同じく、その example を子プロセスとして起動する。
 //! xtask が、書き出しクレートとその依存クレート(エディターの核・人物定義の核)に依存しないようにするためである。

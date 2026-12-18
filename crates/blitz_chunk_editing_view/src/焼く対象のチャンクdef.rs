@@ -46,7 +46,7 @@ impl M不変Data for 焼く対象のチャンク {}
 impl MValueObject for 焼く対象のチャンク {}
 
 impl 焼く対象のチャンク {
-    /// @contract チャンクの格子点の範囲から作る。世界のファイルの高さは写さない。
+    /// @contract チャンクの格子点の範囲から作る。シーンのファイルの高さは写さない。
     pub fn from範囲(範囲: チャンクの格子点の範囲) -> Self {
         Self { 範囲 }
     }

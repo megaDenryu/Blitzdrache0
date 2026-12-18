@@ -5,7 +5,7 @@
 
 use std::time::Instant;
 
-use blitz_chunk_editing_core::{チャンク編集の変更の範囲, 世界のファイル};
+use blitz_chunk_editing_core::{シーンのファイル, チャンク編集の変更の範囲};
 use blitz_chunk_editing_view::{チャンク編集のパネル, チャンク編集のパネルの変更};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{取り消しとやり直しの変化Kind, 開いている編集ファイル};
@@ -26,7 +26,7 @@ impl MValueObject for 履歴を戻した結果 {}
 
 impl 履歴を戻した結果 {
     /// @explain @contract 開いているファイルの履歴を、履歴の操作どおりに1つ戻す。取り消せる・やり直せる項目が無ければ何も変えず、None を返す。
-    pub(in super::super) fn 履歴を戻す(開いた: &mut 開いている編集ファイル<世界のファイル>, 履歴の操作: 履歴の操作) -> Option<Self> {
+    pub(in super::super) fn 履歴を戻す(開いた: &mut 開いている編集ファイル<シーンのファイル>, 履歴の操作: 履歴の操作) -> Option<Self> {
         let 戻した操作 = 履歴の次の操作::from履歴(開いた, 履歴の操作);
         let 変化 = match 履歴の操作 {
             履歴の操作::取り消す => 開いた.取り消す(),

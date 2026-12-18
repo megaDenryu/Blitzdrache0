@@ -6,23 +6,23 @@ use blitz_editor_core::保存できるファイル;
 use blitz_math::メートル;
 
 use super::保存の形test準備::{保存の形として読む, 見出し};
-use crate::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界のファイル, 世界のファイルのreadError, 世界の区画割り, 世界の高さの格子};
+use crate::{シーンのファイル, シーンのファイルのreadError, チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界の区画割り, 世界の高さの格子};
 
 #[test]
 fn 固定識別値の無い保存の内容はチャンクのファイルでなくバージョンの無い内容はバージョンが無く区画割りが途中までなら足りない() {
-    assert_eq!(保存の形として読む(vec![0; 40]).unwrap_err(), 世界のファイルのreadError::チャンクのファイルではない);
-    assert_eq!(保存の形として読む(b"BLITZCH".to_vec()).unwrap_err(), 世界のファイルのreadError::チャンクのファイルではない);
-    assert_eq!(保存の形として読む(b"BLITZCHK".to_vec()).unwrap_err(), 世界のファイルのreadError::保存の形のバージョンが無い);
+    assert_eq!(保存の形として読む(vec![0; 40]).unwrap_err(), シーンのファイルのreadError::チャンクのファイルではない);
+    assert_eq!(保存の形として読む(b"BLITZCH".to_vec()).unwrap_err(), シーンのファイルのreadError::チャンクのファイルではない);
+    assert_eq!(保存の形として読む(b"BLITZCHK".to_vec()).unwrap_err(), シーンのファイルのreadError::保存の形のバージョンが無い);
     let mut 区画割りの途中まで = 見出し(3);
     区画割りの途中まで.extend([0; 7]);
-    assert_eq!(保存の形として読む(区画割りの途中まで).unwrap_err(), 世界のファイルのreadError::区画割りが足りない);
+    assert_eq!(保存の形として読む(区画割りの途中まで).unwrap_err(), シーンのファイルのreadError::区画割りが足りない);
 }
 
 #[test]
 fn 保存の形は見出しの後ろに区画割りと高さと材質の区画をリトルエンディアンで並べる() {
     let 区画割り = 世界の区画割り::try_new(メートル::new(1.0), 一軸あたりのチャンク数::try_new(1).unwrap(), チャンクあたりの格子解像度::try_new(1).unwrap()).unwrap();
     let 格子 = 世界の高さの格子::try_from高さlist(区画割り, [0.0, 1.0, -2.0, 0.5].map(メートル::new).to_vec()).unwrap();
-    let ファイル = 世界のファイル::from高さの格子(格子);
+    let ファイル = シーンのファイル::from高さの格子(格子);
 
     let mut 期待するバイト列 = 見出し(3);
     // @explain 区画割り: チャンクの1辺1.0・1軸あたり1チャンク・格子解像度1。
@@ -40,5 +40,5 @@ fn 保存の形は見出しの後ろに区画割りと高さと材質の区画�
 
 #[test]
 fn 開発版二のシーンは内容を読まずに断る() {
-    assert!(matches!(保存の形として読む(見出し(2)), Err(世界のファイルのreadError::バージョン不一致(_))));
+    assert!(matches!(保存の形として読む(見出し(2)), Err(シーンのファイルのreadError::バージョン不一致(_))));
 }

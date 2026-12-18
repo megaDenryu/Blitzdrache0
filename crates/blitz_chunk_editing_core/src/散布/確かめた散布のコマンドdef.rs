@@ -1,10 +1,10 @@
-//! @explain @contract 散布のコマンドを今の世界のファイルで検査を終えた結果と、その適用。検査するメソッドだけが作る。
+//! @explain @contract 散布のコマンドを今のシーンのファイルで検査を終えた結果と、その適用。検査するメソッドだけが作る。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{世界の区画割り, 世界の散布の設定, 散布Command, 散布の前の設定, 散布の確認Error};
 
-/// @explain 確かめた散布のコマンドとは、散布のコマンドを今の世界のファイルで確かめ終えた結果のことである。
+/// @explain 確かめた散布のコマンドとは、散布のコマンドを今のシーンのファイルで確かめ終えた結果のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 確かめた散布のコマンド(散布Command);
 
