@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// @proof プレハブの根の区切りとは、プレハブが構造へ見せるただ1つの区切り(根から始まる木全体)を見分ける鍵のことである。
+/// @proof プレハブの根の区切りとは、プレハブが構造のパネルへ見せるただ1つの区切り(根から始まる木全体)を見分ける鍵のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct プレハブの根の区切り;
 
