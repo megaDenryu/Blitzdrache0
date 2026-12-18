@@ -15,7 +15,7 @@ import { 大域永続化イベントを配線する, 起動時に大域ワール
 import { 大域ポインタとキー入力を配線する } from './大域編集ポインタ配線.ts'
 import { 大域永続化サービス } from './大域永続化サービス.ts'
 
-// 1024m四方の大域造成と広域道路を統括する大域編集ツールのツールルート。
+// 1024m四方の大域造成を統括する大域編集ツールのツールルート。
 export class 大域編集ツール extends LV2HtmlComponentBase {
     protected _componentRoot: DivC
     public readonly 編集状態: ワールド編集状態

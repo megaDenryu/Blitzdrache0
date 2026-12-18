@@ -11,7 +11,7 @@ export interface Iスライス仕様パネル配線 {
 
 const 既定世界名 = 'editor_world'
 
-// 129×129の境界頂点共有(1画素重複)と道路クリップ仕様を案内し、ソースアセットへの
+// 129×129の境界頂点共有(1画素重複)の仕様を案内し、ソースアセットへの
 // 書き出しボタンと出力先の世界名入力欄を持つLV2素部品。
 export class スライス仕様パネル extends LV2HtmlComponentBase implements I配線可能<Iスライス仕様パネル配線> {
     protected _componentRoot: DivC

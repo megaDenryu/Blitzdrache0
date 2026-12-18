@@ -29,7 +29,7 @@ class 筆致選択ボタン extends ButtonC {
     }
 }
 
-// これから地形へ当てる筆の種類・半径・強さを選ぶLV2素部品。下パネルの棚へ置く。
+// これから地形へ当てる筆の種類・半径・強さを選ぶLV2素部品。インスペクターへ置く。
 export class 造成パネル extends LV2HtmlComponentBase implements I配線可能<I造成パネル配線> {
     protected _componentRoot: DivC
     private readonly _配線: 配線ポート<I造成パネル配線> = new 配線ポート<I造成パネル配線>('造成パネル')

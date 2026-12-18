@@ -21,7 +21,7 @@ class モード選択ボタン extends ButtonC {
 }
 
 // 編集モードを切り替えるボタンの並び。エディタ領域の上部の固定の行へ置くため横一列にする。
-// モードごとの操作の案内をここへ持たないのは、案内が下パネルの棚の持ち物だからである(判断14)。
+// モードごとの操作の案内は、ここへ持たない。
 export class モード切替パネル extends LV2HtmlComponentBase implements I配線可能<Iモード切替配線> {
     protected _componentRoot: DivC
     private readonly _配線: 配線ポート<Iモード切替配線> = new 配線ポート<Iモード切替配線>('モード切替パネル')
