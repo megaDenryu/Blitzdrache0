@@ -9,8 +9,8 @@
 
 use crate::joint::接合点名;
 
-use super::規則のerror::規則の生成Error;
 use super::空でない候補def::空でない候補;
+use super::規則のerror::規則の生成Error;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum 節の枝 {

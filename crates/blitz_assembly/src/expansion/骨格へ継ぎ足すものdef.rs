@@ -21,8 +21,8 @@ use crate::joint::接合点名;
 
 use super::super::part::部品ID;
 use super::はめ口へ入れるものdef::はめ口の指定;
-use super::規則のerror::規則の生成Error;
 use super::空でない候補def::空でない候補;
+use super::規則のerror::規則の生成Error;
 use super::骨格へ張る床def::骨格へ張る床;
 
 /// 継ぎ足しを1つ実行した結果、連なりをまだ伸ばせるか。**骨格を継いだときだけ伸ばせる。**

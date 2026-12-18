@@ -15,8 +15,8 @@ use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし
 
 use super::super::part::部品ID;
 use super::instruction::{接合の指示, 置いた部品の番号};
-use super::規則のerror::規則の生成Error;
 use super::空でない候補def::空でない候補;
+use super::規則のerror::規則の生成Error;
 use super::飾りの上へ積み足す部品def::飾りの上へ積み足す部品;
 
 /// 壁1枚の外面へ差し込む候補の1つ。`差し込む`は飾りの側の差込口を壁の外面の飾り取付へ包含の様式で噛み合わせる。

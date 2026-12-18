@@ -14,8 +14,8 @@
 use super::super::part::部品ID;
 use super::instruction::{接合の指示, 置いた部品の番号};
 use super::壁の外面の飾りdef::壁の外面の飾りの指定;
-use super::規則のerror::規則の生成Error;
 use super::空でない候補def::空でない候補;
+use super::規則のerror::規則の生成Error;
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 #[derive(Debug, Clone, PartialEq)]
