@@ -39,7 +39,6 @@ struct 描いたチャンク {
     世代: チャンクの展開の世代,
     除くインスタンス: Option<ゲームオブジェクトの識別子>,
     描画束list: Vec<描いた描画束>,
-    全部描けた個体set: BTreeSet<ゲームオブジェクトの識別子>,
 }
 
 // @explain 描いた描画束とは、足している描画束の番号と、形を持つ参照先のファイルと、その描画束の材質が参照する画像の集合の組のことである。
@@ -120,26 +119,20 @@ impl 世界の木の描画束の集まり {
         };
         let mut 描けなかった理由list = Vec::new();
         let mut 描画束list = Vec::new();
-        let mut 描けた群set = BTreeSet::new();
         for (群の鍵, 個体の置き方list) in 形と原点ごとの群に分ける(チャンク, 除く) {
             match self.群を描画束へ揃える(&作り直し, 群の鍵, 個体の置き方list, 管理, 借用) {
-                Ok(Some(描いた)) => {
-                    描けた群set.insert(群の鍵);
-                    描画束list.push(描いた);
-                }
+                Ok(Some(描いた)) => 描画束list.push(描いた),
                 Ok(None) => {}
                 Err(理由) => 描けなかった理由list.push(理由),
             }
         }
         let 今の番号set: HashSet<_> = 描画束list.iter().map(|描いた| 描いた.番号).collect();
         描画束listを外す(前の描画束list.into_iter().filter(|前| !今の番号set.contains(&前.番号)).collect(), 借用);
-        let 全部描けた個体set = calc全部描けた個体set(チャンク, 除く, &描けた群set);
         self.描いたチャンクmap.insert(
             チャンク.座標(),
             描いたチャンク {
                 世代: チャンク.世代(),
                 除くインスタンス: 除く,
-                全部描けた個体set,
                 描画束list,
             },
         );
@@ -242,14 +235,6 @@ fn 形と原点ごとの群に分ける(チャンク: &チャンクの展開, �
         }
     }
     群map
-}
-
-// @explain 全部の形が描けた群に入っている静止した個体の識別子の集合。
-fn calc全部描けた個体set(チャンク: &チャンクの展開, 除く: Option<ゲームオブジェクトの識別子>, 描けた群set: &BTreeSet<(usize, 描画群の原点)>) -> BTreeSet<ゲームオブジェクトの識別子> {
-    iter静止した個体(チャンク, 除く)
-        .filter(|個体| 個体.全部展開できたか() && 個体.個体の置き方().is_some_and(|置き方| 個体.iter形の番号().all(|形| 描けた群set.contains(&(形, 置き方.原点)))))
-        .map(|個体| 個体.識別子())
-        .collect()
 }
 
 // @explain 開いている参照先のプレハブ。開いていなければ None を返す。
