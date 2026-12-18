@@ -450,7 +450,6 @@ cargo build             # 全クレート（blitz_shader_spirv の build.rs が 
 cargo xtask compile-assets  # glTF・画像・高さ格子からtarget/runtime_assets（板の世界）とtarget/terrain_assets（地形世界）へ実行時形式を生成
 cargo xtask watch-assets    # ソース依存を監視し、変更時に実行時アセットを再生成
 cargo xtask bake-project --project <プロジェクトフォルダー> --world <世界のファイル> --out <出力>  # プロジェクトの世界のファイルと人物のフォルダーを、GUI 無しで <出力>/実行時アセット へベイクする(使い方は _doc/設計/人物定義の書き方.md の6節)
-cargo xtask building-prefabs --project <プロジェクトフォルダー> [--上書き]  # 置ける建物と動物の見た目のプレハブを、ゲームと同じ組み立て規則で部品のモデルから組み、<プロジェクトフォルダー>/素材/組んだ建物と動物 へ書く(既にあるアセットの識別子のファイルは飛ばして報告する。使い方は _doc/設計/ネイティブ版エディターの使い方.md の「見た目のプレハブ」)
 cargo xtask check-people --project <フォルダー> [--json]  # 人物のフォルダーと進行の定義を検査し、問題と警告を全部並べる(使い方は _doc/設計/人物定義の書き方.md の6節)
 cargo xtask judge-scenes --project <フォルダー> --chapter <章> --time <時間帯> [--person <ID>] [--json]  # 章と時間帯で、人物ごとに当たる場面と話しかけられるかと、1回目と2回目に出る会話と警告を出す(同じ6節)
 cargo xtask judge-scenes-in-game --asset-root <出力>/実行時アセット --chapter <章> --time <時間帯> [--json]  # ベイクした台本とゲームの町の会話で、人物ごとに当たる場面と1回目・2回目に出る会話を出す(judge-scenes と同じ欄。同じ6節)
