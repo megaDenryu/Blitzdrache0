@@ -10,7 +10,7 @@ use blitz_chunk_editing_view::{ブラシの操作の状態, 地面の上の点, 
 use blitz_editor_view::{画面の文, 道具の名乗り};
 
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;
-use super::世界を編集する道具def::世界を編集する道具;
+use super::シーンを編集する道具def::シーンを編集する道具;
 use super::描く前の道具kind::描く前の道具Kind;
 use super::編集の道具def::編集の道具;
 use super::{描く前に借りるもの, 道具が借りるもの, 道具の操作Result};
@@ -97,7 +97,7 @@ impl 編集の道具 for ブラシの道具 {
     }
 }
 
-impl 世界を編集する道具 for ブラシの道具 {
+impl シーンを編集する道具 for ブラシの道具 {
     /// @explain 描く前に、書き留めた押し当てを今の視線の先へ押し当て、仮の地形と離した後の地面を映し直し、今の道具なら視線の先にブラシの範囲の輪を置く。
     fn try_描く前に揃える(&mut self, 借りるもの: &mut 描く前に借りるもの<'_>, 道具の区分: 描く前の道具Kind) -> Result<(), 地面の表示Error> {
         let 指している点 = if 道具の区分 == 描く前の道具Kind::今の道具 {
