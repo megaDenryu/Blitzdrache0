@@ -1,4 +1,4 @@
-//! ゲームの会話のコマンド(`judge-scenes-in-game`)が受け取る引数の定義。
+//! @explain ゲームの会話のコマンド(`judge-scenes-in-game`)が受け取る引数の定義。
 
 use super::super::argument::引数定義;
 use super::super::argument::省略したときの扱い::受け付けずに聞き直す;

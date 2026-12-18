@@ -1,8 +1,8 @@
-//! 茎の名前。
+//! @explain 茎の名前。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 茎の名前とは、場面の根の茎に付ける名前のことである。後から付ける部品が、付け先の根の茎を名前で指す。
+/// @explain @purpose 茎の名前とは、場面の根の茎に付ける名前のことである。後から付ける部品が、付け先の根の茎を名前で指す。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct 茎の名前 {
     文字列: String,

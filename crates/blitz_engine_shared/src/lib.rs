@@ -1,4 +1,4 @@
-//! エンジンの共有DLL(Rust の dylib)を組むクレート。ソースは依存の再公開だけを持つ。
+//! @explain @purpose @contract @see エンジンの共有DLL(Rust の dylib)を組むクレート。ソースは依存の再公開だけを持つ。
 //!
 //! 開発中のビルドでエディターとゲームのDLLが同じエンジンを共有するためのクレートである。ゲームのクレート(`blitz_game_rules`)の依存の閉包と、エディターとゲームが共に使うもの(`blitz_running_world`・`blitz_display`・`log`・winit・egui)を全部含む。含まないクレートがあると、ゲームのDLLがそのクレートのコピーを自分の中に持ち、同じ型がプロセスに2つできる。
 //! ソースが再公開だけなのは、使わない依存を rustc がリンクせず DLL に入らないためである。依存ごとに `pub use` を1行置いて、リンクを強いる。
@@ -11,7 +11,7 @@ pub use blitz_appearance;
 pub use blitz_audio;
 pub use blitz_collision;
 pub use blitz_component_behavior;
-// blitz_design(設計解釈マーカー)はここで名指さない。conform の設計オントロジーの検査は、マーカーのクレートの再公開も別名での取り込みも認めない。
+// @contract @purpose @coupled blitz_design(設計解釈マーカー)はここで名指さない。conform の設計オントロジーの検査は、マーカーのクレートの再公開も別名での取り込みも認めない。
 // blitz_design は blitz_world_execution などが使うため、名指さなくても DLL へ入る。
 pub use arrayvec;
 pub use ash;

@@ -1,4 +1,4 @@
-//! blitz_fileの往復の回帰テスト。
+//! @explain blitz_fileの往復の回帰テスト。
 
 #[path = "往復/パスの木の読み書き.rs"]
 mod パスの木の読み書き;

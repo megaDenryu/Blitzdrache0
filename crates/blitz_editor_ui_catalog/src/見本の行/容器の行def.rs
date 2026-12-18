@@ -1,4 +1,4 @@
-//! 容器の行: SengenEgui の `容器` の選択肢1つにつき1つの行。
+//! @coupled @explain 容器の行: SengenEgui の `容器` の選択肢1つにつき1つの行。
 //! 選択肢から行への対応は `_` の分岐を持たない `match` で書く。SengenEgui の `容器` へ選択肢が足されると、この `match` が網羅せず、コンパイルが落ちて行の足し忘れを止める。
 
 use blitz_design::{MValueObject, M不変Data};
@@ -36,7 +36,7 @@ impl MValueObject for 容器の行 {}
 }
 
 impl 容器の行 {
-    /// マスの見本のパネルを並べる容器へ、画面の描き手の組の枠の描き手を当てる行か。
+    /// @explain マスの見本のパネルを並べる容器へ、画面の描き手の組の枠の描き手を当てる行か。
     pub(crate) const fn 枠の描き手を当てる行か(self) -> bool {
         match self {
             Self::パネルを並べる => true,

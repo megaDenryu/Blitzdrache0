@@ -1,10 +1,10 @@
-//! 通信で運ぶ、編集ファイルの更新番号の値。層3は番号から版を作るメソッドを出さないため、Web の契約は番号のまま受け、今の版の番号と比べる。
+//! @explain @purpose 通信で運ぶ、編集ファイルの更新番号の値。層3は番号から版を作るメソッドを出さないため、Web の契約は番号のまま受け、今の版の番号と比べる。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::編集ファイルの更新番号;
 use serde::{Deserialize, Serialize};
 
-/// 編集ファイルの更新番号の値とは、ブラウザと Web の契約がやり取りする、編集ファイルの更新番号を表す番号のことである。同じ開いている編集ファイルの中でだけ比べる。
+/// @explain 編集ファイルの更新番号の値とは、ブラウザと Web の契約がやり取りする、編集ファイルの更新番号を表す番号のことである。同じ開いている編集ファイルの中でだけ比べる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(transparent)]

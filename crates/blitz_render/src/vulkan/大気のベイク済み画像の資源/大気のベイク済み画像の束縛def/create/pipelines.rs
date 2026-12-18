@@ -1,4 +1,4 @@
-//! 5本のコンピュートパイプラインの生成と、途中で失敗したときの巻き戻し。担当する工程は「ディスクリプタの
+//! @explain @purpose @rejected 5本のコンピュートパイプラインの生成と、途中で失敗したときの巻き戻し。担当する工程は「ディスクリプタの
 //! レイアウトとシェーダーを受け取り、5本そろったパイプラインを返す」ことである。
 //! 触れるのはパイプラインのハンドルだけであり、ディスクリプタは1つも作らない。
 //!
@@ -11,9 +11,9 @@ use crate::shader_bundle::大気のベイク済み画像のシェーダー;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::大気のベイク済み画像の資源::pipeline::{即時定数の枠, 生成パイプライン};
 
-/// スカイビュー生成が押し込む定数のバイト数。`shaders/atmosphere_skyview.slang`の`SkyViewCondition`(float2つ)と一致させる。
+/// @coupled スカイビュー生成が押し込む定数のバイト数。`shaders/atmosphere_skyview.slang`の`SkyViewCondition`(float2つ)と一致させる。
 const スカイビュー押し込みバイト数: u32 = 8;
-/// 空中遠近生成が押し込む定数のバイト数。`shaders/atmosphere_aerial.slang`の`AerialCondition`(float4が4つ)と一致させる。
+/// @coupled @external 空中遠近生成が押し込む定数のバイト数。`shaders/atmosphere_aerial.slang`の`AerialCondition`(float4が4つ)と一致させる。
 /// Vulkanが保証する即時定数の下限は128バイトであり、この64バイトはその内側にある。
 const 空中遠近押し込みバイト数: u32 = 64;
 

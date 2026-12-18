@@ -1,4 +1,4 @@
-//! 粒子更新パスの宣言(判断29): コンピュートで粒子ストレージバッファを書く。
+//! @explain 粒子更新パスの宣言(判断29): コンピュートで粒子ストレージバッファを書く。
 //! begin/end renderingは無い(コンピュートパス、GPU命令をコマンドバッファへ積むクロージャはバインド+計算の発行のみ)。
 
 use ash::vk;
@@ -16,7 +16,7 @@ pub(super) fn 粒子更新パスを宣言する<'a>(粒子ハンドル: バッ�
         vec![(粒子ハンドル, バッファ用途::コンピュート書き)],
         パス種別::コンピュート,
         move |積み先と取り出し口| {
-            // 宣言(書き:コンピュート書き)が実際の使用と一致することを検査する
+            // @contract @explain 宣言(書き:コンピュート書き)が実際の使用と一致することを検査する
             // (判断28: 宣言=真実。戻り値のvk::Buffer自体はディスクリプタセット経由の
             // 束縛で既に解決済みのため使わない)。
             let _ = 積み先と取り出し口.宣言済みのバッファを参照する(粒子ハンドル);
@@ -26,7 +26,7 @@ pub(super) fn 粒子更新パスを宣言する<'a>(粒子ハンドル: バッ�
             let set一覧 = [粒子入力.ディスクリプタセット];
             let 計算の班数 = 粒子入力.更新スレッド数.div_ceil(64);
 
-            // 安全性: command_bufferは命令を積んでいる途中で、pipeline・ディスクリプタセットは生成済み。
+            // @safety 安全性: command_bufferは命令を積んでいる途中で、pipeline・ディスクリプタセットは生成済み。
             unsafe {
                 device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, 粒子入力.コンピュートパイプライン);
                 device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::COMPUTE, 粒子入力.コンピュートlayout, 0, &set一覧, &[]);

@@ -1,4 +1,4 @@
-//! `judge-scenes-in-game` コマンド: ベイクした実行時アセットの台本を、ゲームの中で話しかけるときと同じ町の会話のメソッドで選び、人物ごとの判定と1回目と2回目に出る会話を GUI なしで出す。
+//! @explain @contract `judge-scenes-in-game` コマンド: ベイクした実行時アセットの台本を、ゲームの中で話しかけるときと同じ町の会話のメソッドで選び、人物ごとの判定と1回目と2回目に出る会話を GUI なしで出す。
 //!
 //! 本体は `blitz_game_rules` の example `ゲームの会話のコマンド` にある。xtask は、`judge-scenes` と同じく、その example を子プロセスとして起動する。
 //! xtask が、ゲームの規則とその依存クレートに依存しないようにするためである。
@@ -10,7 +10,7 @@ use std::process::{Command, ExitCode};
 const ゲームの規則のクレート名: &str = "blitz_game_rules";
 const プログラム名: &str = "ゲームの会話のコマンド";
 
-/// 引数を example へそのまま渡して実行し、終了コードを 0・1・2 へ変換して返す。
+/// @explain 引数を example へそのまま渡して実行し、終了コードを 0・1・2 へ変換して返す。
 pub fn ゲームの会話のコマンドを実行する(引数list: &[String]) -> ExitCode {
     let mut コマンド = Command::new("cargo");
     コマンド.args(["run", "-p", ゲームの規則のクレート名, "--example", プログラム名, "--"]).args(引数list);

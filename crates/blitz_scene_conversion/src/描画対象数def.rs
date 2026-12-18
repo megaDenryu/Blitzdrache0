@@ -1,4 +1,4 @@
-//! 描画対象数: 計測用に生成する描画対象の件数。
+//! @explain 描画対象数: 計測用に生成する描画対象の件数。
 
 use blitz_design::{MValueObject, M不変Data};
 use thiserror::Error;
@@ -12,7 +12,7 @@ pub enum 描画対象数の生成Error {
 impl M不変Data for 描画対象数の生成Error {}
 impl MValueObject for 描画対象数の生成Error {}
 
-/// 計測のために複製する描画対象の件数。1以上である。
+/// @contract 計測のために複製する描画対象の件数。1以上である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 描画対象数(u32);
 
@@ -20,7 +20,7 @@ impl M不変Data for 描画対象数 {}
 impl MValueObject for 描画対象数 {}
 
 impl 描画対象数 {
-    /// 件数を検査して描画対象数を作る。0は拒む。
+    /// @contract 件数を検査して描画対象数を作る。0は拒む。
     pub fn try_new(値: u32) -> Result<Self, 描画対象数の生成Error> {
         if 値 == 0 { Err(描画対象数の生成Error::零件は受けない) } else { Ok(Self(値)) }
     }

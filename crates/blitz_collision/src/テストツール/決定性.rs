@@ -1,4 +1,4 @@
-//! blitz_collisionの決定性の回帰テスト。
+//! @explain blitz_collisionの決定性の回帰テスト。
 
 #[path = "決定性/三角形網への問い合わせ.rs"]
 mod 三角形網への問い合わせ;

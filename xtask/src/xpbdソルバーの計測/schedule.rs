@@ -1,4 +1,4 @@
-//! どの条件をどの順で起動するかを決める工程。受け取るのは実行の指定、返すのは周回の位置を付けた条件の並びである。
+//! @purpose @explain どの条件をどの順で起動するかを決める工程。受け取るのは実行の指定、返すのは周回の位置を付けた条件の並びである。
 //!
 //! グラフごとに方式をラテン方陣の回転(ABC・BCA・CAB)で3周するのは、周回の中の温まりとドリフトが方式に交絡するためである。
 //! 各方式が先頭・2番目・3番目をちょうど1回ずつ取るため、順序の効果が3方式へ等しく配られる。
@@ -7,7 +7,7 @@
 use super::plan::実行の指定;
 use crate::acceptance::{検収Error, 検収の実行名};
 
-/// 比べる並列方式。値はblitz_appの`--xpbd-method`へそのまま渡る語である。
+/// @coupled 比べる並列方式。値はblitz_appの`--xpbd-method`へそのまま渡る語である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum 方式 {
     原子加算,
@@ -29,7 +29,7 @@ impl 方式 {
     }
 }
 
-/// 題材の拘束グラフ。値はblitz_appの`--xpbd-graph`へそのまま渡る語である。
+/// @coupled 題材の拘束グラフ。値はblitz_appの`--xpbd-graph`へそのまま渡る語である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum グラフ {
     規則格子,
@@ -49,7 +49,7 @@ impl グラフ {
     }
 }
 
-/// 測る1条件。方式とグラフの組である。
+/// @proof 測る1条件。方式とグラフの組である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct 実行条件 {
     pub(super) 方式: 方式,
@@ -57,7 +57,7 @@ pub(super) struct 実行条件 {
 }
 
 impl 実行条件 {
-    /// 表と生値に書く条件の名前。方式とグラフの語をハイフンで結ぶ。
+    /// @explain 表と生値に書く条件の名前。方式とグラフの語をハイフンで結ぶ。
     pub(super) fn 名前(&self) -> String {
         format!("{}-{}", self.方式.起動指定の語(), self.グラフ.起動指定の語())
     }
@@ -67,7 +67,7 @@ impl 実行条件 {
     }
 }
 
-/// 回す周回の数。方式の数と同じにするのは、各方式が全部の順序位置をちょうど1回ずつ取るためである。
+/// @purpose @contract 回す周回の数。方式の数と同じにするのは、各方式が全部の順序位置をちょうど1回ずつ取るためである。
 pub(super) const 周回数: usize = 3;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -76,7 +76,7 @@ pub(super) struct 周回の位置 {
     pub(super) 順序位置: usize,
 }
 
-/// 起動する順の並び。周回ごとに、グラフごとの方式の開始位置を1つずらす。
+/// @explain 起動する順の並び。周回ごとに、グラフごとの方式の開始位置を1つずらす。
 pub(super) fn 起動の並び(指定: &実行の指定) -> Vec<(周回の位置, 実行条件)> {
     let mut 並び = Vec::new();
     for 周回番号 in 0..周回数 {

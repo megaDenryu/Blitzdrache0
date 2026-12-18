@@ -1,4 +1,4 @@
-//! 変位を足した頂点の位置を有限な座標で表せない失敗。
+//! @explain 変位を足した頂点の位置を有限な座標で表せない失敗。
 use blitz_design::{MValueObject, M不変Data};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]

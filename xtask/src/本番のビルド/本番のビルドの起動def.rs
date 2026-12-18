@@ -1,4 +1,4 @@
-//! 本番のビルドの起動: 本番のビルドを組む cargo の1回の起動。
+//! @explain @purpose @coupled 本番のビルドの起動: 本番のビルドを組む cargo の1回の起動。
 //!
 //! 標準出力のJSONの知らせを受けるのは、組んだ実行ファイルを cargo の知らせから選び、cargo の設定で出力先が変わっても前の回のファイルを読まないためである。
 //! 知らせの形式は開発中のビルドの起動と同じ `json-render-diagnostics` であり、進み具合と診断は標準エラーに流す。
@@ -25,7 +25,7 @@ impl<'参照> 本番のビルドの起動<'参照> {
         Self { ビルド, 配る指定 }
     }
 
-    /// cargo に本番のビルドを1回組ませ、標準出力(1行に1つのJSON)を返す。cargo が失敗して終わったときは、知らせを読まずに断る。
+    /// @explain cargo に本番のビルドを1回組ませ、標準出力(1行に1つのJSON)を返す。cargo が失敗して終わったときは、知らせを読まずに断る。
     pub(super) fn try_組む(&self) -> Result<Cargoの出力, 本番のビルドの構築Error> {
         let ビルド = self.ビルド;
         let 引数list: Vec<String> = ビルド.リリースのビルドの引数().into_iter().chain(知らせの形式の引数.map(String::from)).collect();

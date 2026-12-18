@@ -1,4 +1,4 @@
-//! シーンのスキン(ジョイントの一覧・スキン頂点属性)の読み書きで返す失敗型。
+//! @explain シーンのスキン(ジョイントの一覧・スキン頂点属性)の読み書きで返す失敗型。
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum スキンの読み書きError {

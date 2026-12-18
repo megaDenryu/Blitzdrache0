@@ -1,4 +1,4 @@
-//! スキン読込: メッシュを持つノードのスキンをトポロジカル順に並べ替えて取り出す(判断42)。
+//! @explain スキン読込: メッシュを持つノードのスキンをトポロジカル順に並べ替えて取り出す(判断42)。
 
 #[path = "skin/ジョイントの順序.rs"]
 mod ジョイントの順序;
@@ -15,14 +15,14 @@ use crate::error::ソースのglTFのreadError;
 
 use super::document::読み込んだGltf;
 
-/// スキン読込で得られるジョイント添字の対応表。JOINTS_0の参照し直し(mesh)と
+/// @coupled スキン読込で得られるジョイント添字の対応表。JOINTS_0の参照し直し(mesh)と
 /// アニメーション対象ノードの解決(animation)の両方から参照する。
 pub(super) struct 関節添字の対応 {
     pub(super) 旧添字から新添字: Vec<usize>,
     pub(super) グローバルノードから新添字: HashMap<usize, usize>,
 }
 
-/// `対象メッシュ添字`を持つノードのスキンを読み込む。スキンが無ければ`None`。
+/// @contract `対象メッシュ添字`を持つノードのスキンを読み込む。スキンが無ければ`None`。
 pub(super) fn try_スキンを取り出す(gltf: &読み込んだGltf, 対象メッシュ添字: usize) -> Result<Option<(スキンデータ, 関節添字の対応)>, ソースのglTFのreadError> {
     let Some(スキン) = メッシュを持つノードのスキン(gltf, 対象メッシュ添字) else {
         return Ok(None);
@@ -53,7 +53,7 @@ pub(super) fn try_スキンを取り出す(gltf: &読み込んだGltf, 対象メ
     )))
 }
 
-/// ノードの静的ローカル姿勢(判断49)。行列指定のノードでも`Transform::decomposed`が
+/// @explain @contract ノードの静的ローカル姿勢(判断49)。行列指定のノードでも`Transform::decomposed`が
 /// TRSへ分解するため、指定方式によらず一様に扱える。回転は正規化して受け入れ、長さが0に近い回転を拒む。
 fn try_バインド時姿勢を読む(ノード: &gltf::Node<'_>) -> Result<静的TRS, ソースのglTFのreadError> {
     let (平行移動, 回転, スケール) = ノード.transform().decomposed();

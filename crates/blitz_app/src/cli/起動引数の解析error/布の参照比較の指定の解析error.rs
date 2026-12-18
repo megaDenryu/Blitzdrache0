@@ -1,4 +1,4 @@
-//! 布の参照比較の指定の引数の解析で返す型付きエラー。
+//! @explain 布の参照比較の指定の引数の解析で返す型付きエラー。
 //! `布のコンプライアンス不正`は、`--cloth-xpbd-reference`と`--cloth-xpbd-reference-below-floor`のどちらだったかを中身が名指しする。
 
 use thiserror::Error;

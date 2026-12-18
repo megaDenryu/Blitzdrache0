@@ -1,4 +1,4 @@
-//! 球の項目: 元の形の層の欄に並べる、球の寸法の項目1つ。
+//! @explain 球の項目: 元の形の層の欄に並べる、球の寸法の項目1つ。
 
 use blitz_design::{MValueObject, M不変Data};
 
@@ -13,7 +13,7 @@ impl M不変Data for 球の項目 {}
 impl MValueObject for 球の項目 {}
 
 impl 球の項目 {
-    /// 欄に並べる順の、3つの項目。
+    /// @explain 欄に並べる順の、3つの項目。
     pub const 全部: [Self; 3] = [Self::半径, Self::経度の分割数, Self::緯度の分割数];
 
     pub fn 名前(&self) -> &'static str {

@@ -1,4 +1,4 @@
-//! スキニングのバッファ、ディスクリプタ、パイプラインを順に生成する。
+//! @explain スキニングのバッファ、ディスクリプタ、パイプラインを順に生成する。
 
 use super::{buffers, descriptor, pipeline, スキニングの資源};
 use crate::error::レンダラーError;

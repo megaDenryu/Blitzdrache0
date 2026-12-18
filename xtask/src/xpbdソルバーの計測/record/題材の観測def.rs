@@ -1,4 +1,4 @@
-//! 題材の観測: 方式の観測のうち、報告の題材の行(XPBD並列方式計測)から採る値。計測した拘束グラフの規模と、準備にかかった時間を持つ。
+//! @explain 題材の観測: 方式の観測のうち、報告の題材の行(XPBD並列方式計測)から採る値。計測した拘束グラフの規模と、準備にかかった時間を持つ。
 
 use crate::acceptance::{報告の行, 検収Error};
 
@@ -12,7 +12,7 @@ pub(in super::super) struct 題材の観測 {
 }
 
 impl 題材の観測 {
-    /// 題材の行(見出し「XPBD並列方式計測」)から読む。
+    /// @explain 題材の行(見出し「XPBD並列方式計測」)から読む。
     pub(in super::super) fn try_parse報告の行(行: &報告の行) -> Result<Self, 検収Error> {
         Ok(Self {
             点の数: 行.try_parse等号で結ばれた語("点の数")?,

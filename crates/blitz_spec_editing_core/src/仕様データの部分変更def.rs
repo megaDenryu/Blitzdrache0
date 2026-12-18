@@ -1,4 +1,4 @@
-//! 仕様データの配列とオブジェクトの一部を書き換え、全件の形を確認してから編集へ渡す。
+//! @explain 仕様データの配列とオブジェクトの一部を書き換え、全件の形を確認してから編集へ渡す。
 
 use serde::Deserialize;
 use serde_json::Value;
@@ -6,7 +6,7 @@ use serde_json::Value;
 use crate::保存の形def::{to仕様シート配列のjson値, try_from保存の形の値};
 use crate::{仕様データ, 仕様データのreadError};
 
-/// 仕様データの部分変更とは、既存の配列またはオブジェクトを指定して行う変更である。
+/// @explain 仕様データの部分変更とは、既存の配列またはオブジェクトを指定して行う変更である。
 /// 経路は配列の位置かオブジェクトのキーを順に並べたもので、空なら仕様シートの配列を指す。
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(tag = "種類", deny_unknown_fields)]
@@ -20,7 +20,7 @@ pub enum 仕様データの部分変更 {
         経路: Vec<位置かキー>,
         キー: String,
     },
-    /// 配列の連続する範囲を差し替える。末尾への追加では消す数を0にする。
+    /// @explain 配列の連続する範囲を差し替える。末尾への追加では消す数を0にする。
     配列を差し替える {
         経路: Vec<位置かキー>,
         開始: usize,
@@ -32,7 +32,7 @@ pub enum 仕様データの部分変更 {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(untagged)]
 pub enum 位置かキー {
-    /// 0から数える配列の位置。
+    /// @explain 0から数える配列の位置。
     位置(usize),
     キー(String),
 }

@@ -1,4 +1,4 @@
-//! メッシュ詳細段1つぶんのglTF宣言を作る工程。受け取るのは詳細段番号と直方体の諸元と詳細段の中身の量、
+//! @explain @purpose メッシュ詳細段1つぶんのglTF宣言を作る工程。受け取るのは詳細段番号と直方体の諸元と詳細段の中身の量、
 //! 返すのはその詳細段のbufferView5件とaccessor5件とmesh1件の宣言文字列である。
 //! 詳細段ごとにbufferViewとaccessorが5件ずつ増え、番号は詳細段番号の5倍から始まる。
 //! この対応をここ1箇所で決めることで、glTFの骨組み側は詳細段の中身の並びを知らずに済む。
@@ -6,7 +6,7 @@
 use super::super::geometry::直方体諸元;
 use super::super::詳細段の中身の量::詳細段の中身の量;
 
-/// 1つの詳細段が使うbufferViewとaccessorの件数。位置・法線・接線・UV・インデックスの5つである。
+/// @explain 1つの詳細段が使うbufferViewとaccessorの件数。位置・法線・接線・UV・インデックスの5つである。
 const 詳細段あたりの区間数: usize = 5;
 
 pub(super) struct 詳細段の区間 {

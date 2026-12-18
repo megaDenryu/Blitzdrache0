@@ -1,4 +1,4 @@
-//! 距離区分の可視化画像から「その画素がどの距離区分を参照したか」と「影の中か」を読み取る工程。
+//! @explain @coupled @purpose 距離区分の可視化画像から「その画素がどの距離区分を参照したか」と「影の中か」を読み取る工程。
 //! 受け取るのは可視化の読み戻し画像、返すのは画素ごとの距離区分と影の地図である。
 //!
 //! 可視化の色は`shaders/cascade_shadow.slang`の`cascadeDebugColor`が出す。距離区分ごとに使うチャンネルの組が違い、
@@ -7,12 +7,12 @@
 
 use crate::acceptance::{画素の番号, 読み戻し画像};
 
-/// 距離区分ごとのチャンネルの組。`cascadeDebugColor`の`bandColor`と一致させる。
+/// @coupled @explain 距離区分ごとのチャンネルの組。`cascadeDebugColor`の`bandColor`と一致させる。
 const 距離区分別のチャンネル: [[bool; 3]; 4] = [[true, false, false], [false, true, false], [false, false, true], [true, true, false]];
-/// 影の外と中の段。`bandColor`へ掛ける1.0と0.25をsRGBで符号化した値である。
+/// @coupled @explain 影の外と中の段。`bandColor`へ掛ける1.0と0.25をsRGBで符号化した値である。
 const 明るい段: u8 = 255;
 const 暗い段: u8 = 137;
-/// 読み取りの許容差。読み戻しの量子化ゆらぎだけを吸収する幅にする。
+/// @explain @purpose 読み取りの許容差。読み戻しの量子化ゆらぎだけを吸収する幅にする。
 const 許容差: u8 = 6;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -45,7 +45,7 @@ impl 距離区分の地図 {
         y * self.幅 + x
     }
 
-    /// 距離区分ごとの「影の判定を受けた画素数」。影の中かどうかを問わず、その距離区分を参照した画素を数える。
+    /// @explain @purpose 距離区分ごとの「影の判定を受けた画素数」。影の中かどうかを問わず、その距離区分を参照した画素を数える。
     /// 影の画素数と別に要るのは、遠い距離区分が受光面を覆っていても自己遮蔽の影がほとんど出ない構図があり、
     /// 「その距離区分が画面に現れているか」と「そこに影があるか」が別の問いだからである。
     pub(super) fn 距離区分別の受光画素数(&self) -> [usize; 4] {
@@ -56,7 +56,7 @@ impl 距離区分の地図 {
         数
     }
 
-    /// 距離区分ごとの「影の中の画素数」。どの距離区分にも影が出ていることをこの数で見る。
+    /// @explain @purpose 距離区分ごとの「影の中の画素数」。どの距離区分にも影が出ていることをこの数で見る。
     pub(super) fn 距離区分別の影画素数(&self) -> [usize; 4] {
         let mut 数 = [0usize; 4];
         for 画素 in self.画素一覧.iter().flatten() {

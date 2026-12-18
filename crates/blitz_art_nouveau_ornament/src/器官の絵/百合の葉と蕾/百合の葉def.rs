@@ -1,4 +1,4 @@
-//! 百合の葉身と平行に走る葉脈。
+//! @explain 百合の葉身と平行に走る葉脈。
 
 use blitz_design::M不変Data;
 
@@ -9,7 +9,7 @@ use crate::植物::{器官の絵, 基準の長さ, 開き};
 use crate::色::{リトグラフの色, 線形グラデーション, 色};
 use crate::補間と乱数::補間;
 
-/// 百合の葉とは、伸びながら反る剣状の葉の絵のことである。
+/// @explain 百合の葉とは、伸びながら反る剣状の葉の絵のことである。
 #[derive(Debug, Clone)]
 pub struct 百合の葉 {
     寸法: 器官の寸法,
@@ -26,7 +26,7 @@ impl 百合の葉 {
         }
     }
 
-    /// 葉身の中央に使う色を指定する。
+    /// @explain 葉身の中央に使う色を指定する。
     #[must_use]
     pub const fn with葉の色(self, 葉の色: 色) -> Self {
         Self { 葉の色, ..self }

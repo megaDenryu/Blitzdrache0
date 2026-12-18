@@ -1,4 +1,4 @@
-//! glTFファイルを開き、glTFとバッファ実体を解決した中間表現を作る。
+//! @contract @explain glTFファイルを開き、glTFとバッファ実体を解決した中間表現を作る。
 //! gltf型はこの構造体の内部にのみ現れ、asset公開APIには出さない。
 
 use std::path::PathBuf;
@@ -9,7 +9,7 @@ use crate::error::{ソースのglTFのparseError, ソースのglTFのreadError, 
 
 use super::buffer::try_readバッファlist;
 
-/// 解析済みのglTFと、解決済みのバッファ実体。ロード処理専用の中間表現。
+/// @coupled @explain 解析済みのglTFと、解決済みのバッファ実体。ロード処理専用の中間表現。
 /// `参照ファイル一覧` は主ファイルと外部バッファファイルのパス(この時点でテクスチャの
 /// 外部ファイルは未確定のため含まない。呼び出し元の`loader::mod`が最終的に合成する)。
 pub(super) struct 読み込んだGltf {
@@ -19,7 +19,7 @@ pub(super) struct 読み込んだGltf {
     pub(super) 参照ファイル一覧: Vec<PathBuf>,
 }
 
-/// .gltf(JSON+外部バッファ)と.glb(バイナリ埋め込み)の両方を読む。
+/// @external @explain @contract .gltf(JSON+外部バッファ)と.glb(バイナリ埋め込み)の両方を読む。
 /// 形式の判別は`gltf::Gltf::from_slice`のマジックバイト判定に委ねる。
 ///
 /// 前提: glTFが `uri` で指すバッファと画像はglTFの決め事に従ってglTFファイルの入っているディレクトリからの相対で読むため、基準ディレクトリにそのディレクトリを持つ。
@@ -41,7 +41,7 @@ pub(super) fn try_gltfを開く(ファイル: &絶対ファイルパス) -> Resu
     })
 }
 
-/// glTFの先頭のメッシュを返す。メッシュが無いglTFと、プリミティブを1つも持たない先頭のメッシュは、焼けないので拒む。
+/// @contract @purpose glTFの先頭のメッシュを返す。メッシュが無いglTFと、プリミティブを1つも持たない先頭のメッシュは、焼けないので拒む。
 /// `読み込んだGltf` 全体でなく `gltf::Document` だけを借りるのは、呼び出し側が借りたメッシュを使ったまま、読み込んだGltfの参照ファイル一覧を取り出せるようにするためである。
 pub(super) fn try_先頭メッシュ(document: &gltf::Document) -> Result<gltf::Mesh<'_>, ソースのglTFのreadError> {
     let 先頭メッシュ = document.meshes().next().ok_or(ソースのglTFのreadError::メッシュなし)?;

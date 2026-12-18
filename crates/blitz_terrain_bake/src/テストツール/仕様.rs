@@ -1,4 +1,4 @@
-//! blitz_terrain_bakeの仕様の回帰テスト。
+//! @explain blitz_terrain_bakeの仕様の回帰テスト。
 
 #[path = "仕様/スカートの深さ.rs"]
 mod スカートの深さ;

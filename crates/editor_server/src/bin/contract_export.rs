@@ -1,4 +1,4 @@
-//! editor_serverの素データ型からTypeScriptの型契約を書き出す開発用コマンド。
+//! @explain @coupled editor_serverの素データ型からTypeScriptの型契約を書き出す開発用コマンド。
 //! 実行(リポジトリルートで): `cargo xtask contract-export`
 //! 書き出す先の名前は `リポジトリの中のパス` の宣言が持つ。
 

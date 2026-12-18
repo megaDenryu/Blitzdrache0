@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「2.3 読み取りが拒むもの」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「2.3 読み取りが拒むもの」
 use super::シーンの識別子と係数test準備::{範囲外の金属度係数のバイト列, 重複した描画対象idのバイト列};
 use crate::{try_実行時形式からシーンを読む, アセットの実行時形式の読み書きError};
 use crate::{シーン内容の読み書きError, 描画対象の読み書きError, 材質の読み書きError};

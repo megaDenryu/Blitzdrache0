@@ -1,4 +1,4 @@
-//! 固定経路を組み立てられない入力の型付き失敗。
+//! @explain 固定経路を組み立てられない入力の型付き失敗。
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 固定経路の生成Error {

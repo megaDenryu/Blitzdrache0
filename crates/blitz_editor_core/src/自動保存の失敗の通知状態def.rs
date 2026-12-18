@@ -1,4 +1,4 @@
-//! 自動保存の失敗を通知できるか。失敗を通知した後は、成功するまで通知を抑止する。
+//! @explain @contract 自動保存の失敗を通知できるか。失敗を通知した後は、成功するまで通知を抑止する。
 use crate::自動保存Error;
 use blitz_design::{MValueObject, M不変Data};
 

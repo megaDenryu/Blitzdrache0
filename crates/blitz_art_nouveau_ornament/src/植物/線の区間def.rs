@@ -1,4 +1,4 @@
-//! 線の区間。
+//! @explain 線の区間。
 
 use blitz_design::{MValueObject, M不変Data};
 
@@ -15,7 +15,7 @@ impl M不変Data for 線の区間 {}
 impl MValueObject for 線の区間 {}
 
 impl 線の区間 {
-    // 線分の始点・終点と太さから作る。作るのは茎の姿だけである。
+    // @explain 線分の始点・終点と太さから作る。作るのは茎の姿だけである。
     pub(super) const fn from始点と終点と太さ(始点: 点, 終点: 点, 太さ: f64) -> Self {
         Self { 始点, 終点, 太さ }
     }
@@ -28,7 +28,7 @@ impl 線の区間 {
         self.終点
     }
 
-    /// 筆の追加の太さを足す前の、線の全体の幅。
+    /// @explain 筆の追加の太さを足す前の、線の全体の幅。
     pub const fn 太さ(&self) -> f64 {
         self.太さ
     }

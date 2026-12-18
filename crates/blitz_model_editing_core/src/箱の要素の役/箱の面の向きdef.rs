@@ -1,8 +1,8 @@
-//! 箱の面の向き: 箱の6つの面が、どの軸のどちら側を向くか。
+//! @explain 箱の面の向き: 箱の6つの面が、どの軸のどちら側を向くか。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 箱の面の向きとは、箱の面が向く、軸の正か負かの6つの向きのことである。外向きの法線がその向きである。
+/// @explain 箱の面の向きとは、箱の面が向く、軸の正か負かの6つの向きのことである。外向きの法線がその向きである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum 箱の面の向き {
     Xの正,

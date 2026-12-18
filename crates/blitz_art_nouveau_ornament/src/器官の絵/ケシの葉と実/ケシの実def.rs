@@ -1,4 +1,4 @@
-//! ケシの実を局所の座標で描く。
+//! @explain ケシの実を局所の座標で描く。
 
 use blitz_design::M不変Data;
 
@@ -12,7 +12,7 @@ use std::f64::consts::TAU;
 
 const 実の熟れ色: 色 = 色::from16進(0xb9a46a);
 
-/// ケシの実とは、冠をかぶった壺の形の実の絵のことである。
+/// @explain ケシの実とは、冠をかぶった壺の形の実の絵のことである。
 #[derive(Debug, Clone)]
 pub struct ケシの実 {
     大きさ: f64,
@@ -21,7 +21,7 @@ pub struct ケシの実 {
 impl M不変Data for ケシの実 {}
 
 impl ケシの実 {
-    /// 基準に対する大きさの割合から絵を作る。
+    /// @explain 基準に対する大きさの割合から絵を作る。
     pub const fn from大きさ(大きさ: f64) -> Self {
         Self { 大きさ }
     }

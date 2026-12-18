@@ -1,4 +1,4 @@
-//! 規約適合検査の違反1件を表す値オブジェクト。
+//! @explain 規約適合検査の違反1件を表す値オブジェクト。
 
 use std::fmt;
 use std::path::PathBuf;

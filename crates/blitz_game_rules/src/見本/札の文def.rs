@@ -1,8 +1,8 @@
-//! 札の文: 見本のコンポーネント `札` の欄の型。目録では文の欄になる。
+//! @explain 札の文: 見本のコンポーネント `札` の欄の型。目録では文の欄になる。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 札の文とは、見本の札に書く文のことである。既定値は空の文である。
+/// @explain 札の文とは、見本の札に書く文のことである。既定値は空の文である。
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct 札の文(String);
 

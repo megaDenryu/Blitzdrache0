@@ -1,4 +1,4 @@
-//! DLLの名前: 取り込みの表に並ぶDLLの名前。ASCIIの文字列だけを受ける。
+//! @contract @external @purpose DLLの名前: 取り込みの表に並ぶDLLの名前。ASCIIの文字列だけを受ける。
 //!
 //! Windows のファイルの名前は大文字と小文字を区別しない。そのため比べる口は、区別しない比べ方だけを持つ。
 
@@ -10,7 +10,7 @@ use super::dllの名前の生成error::DLLの名前の生成Error;
 pub struct DLLの名前(String);
 
 impl DLLの名前 {
-    /// 文字列から作る。ASCIIでない文字があれば、その文字列を持つエラーを返す。
+    /// @contract 文字列から作る。ASCIIでない文字があれば、その文字列を持つエラーを返す。
     pub(super) fn try_from_asciiの文字列(名前: String) -> Result<Self, DLLの名前の生成Error> {
         if 名前.is_ascii() { Ok(Self(名前)) } else { Err(DLLの名前の生成Error::ASCIIでない { 文字列: 名前 }) }
     }

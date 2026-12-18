@@ -1,4 +1,4 @@
-//! vkCmdBlitImageの連鎖による縮小段チェーン生成。各段でTRANSFER_DST→TRANSFER_SRCの
+//! @explain @contract vkCmdBlitImageの連鎖による縮小段チェーン生成。各段でTRANSFER_DST→TRANSFER_SRCの
 //! バリア(`縮小段のバリア`)を積んでからLINEARフィルタでblitし、blit元として使い終えた
 //! レベルはSHADER_READ_ONLY_OPTIMALへ切り替わる(判断20)。
 //!
@@ -32,14 +32,14 @@ fn blitを積む(積み先: GPU命令の積み先<'_>, image: vk::Image, 幅: u3
         .src_offsets([vk::Offset3D::default(), vk::Offset3D { x: 元寸法.0, y: 元寸法.1, z: 1 }])
         .dst_subresource(vk::ImageSubresourceLayers::default().aspect_mask(vk::ImageAspectFlags::COLOR).mip_level(mip).base_array_layer(0).layer_count(1))
         .dst_offsets([vk::Offset3D::default(), vk::Offset3D { x: 先寸法.0, y: 先寸法.1, z: 1 }]);
-    // 安全性: command_bufferは命令を積んでいる途中で、imageはこの直前のバリアでsrc/dstとも
+    // @safety 安全性: command_bufferは命令を積んでいる途中で、imageはこの直前のバリアでsrc/dstとも
     // 適切なレイアウトへ切り替え済み。
     unsafe {
         device.cmd_blit_image(command_buffer, image, vk::ImageLayout::TRANSFER_SRC_OPTIMAL, image, vk::ImageLayout::TRANSFER_DST_OPTIMAL, &[blit], vk::Filter::LINEAR);
     }
 }
 
-/// 段の幅と高さをi32へ変換する(Offset3Dはi32のため)。
+/// @explain 段の幅と高さをi32へ変換する(Offset3Dはi32のため)。
 fn calc寸法(幅: u32, 高さ: u32, mip: u32) -> (i32, i32) {
     let (段の幅, 段の高さ) = calc縮小段の幅と高さ(幅, 高さ, mip);
     let 幅i32 = i32::try_from(段の幅).unwrap_or_else(|_| panic!("縮小段寸法がi32に収まらない: {段の幅}"));

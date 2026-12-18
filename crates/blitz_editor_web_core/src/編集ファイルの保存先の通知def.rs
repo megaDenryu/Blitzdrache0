@@ -1,4 +1,4 @@
-//! 名前を付けて保存で替わった保存先を運ぶ通知。種類が中身の書き換えを答えたときは、版も進む。
+//! @explain 名前を付けて保存で替わった保存先を運ぶ通知。種類が中身の書き換えを答えたときは、版も進む。
 use crate::{プロジェクトフォルダーからの相対パスの表記, 基準と保存の状態};
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

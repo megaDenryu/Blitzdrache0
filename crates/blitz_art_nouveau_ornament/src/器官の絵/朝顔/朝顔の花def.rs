@@ -1,4 +1,4 @@
-//! 朝顔の花の開きと萼。
+//! @explain 朝顔の花の開きと萼。
 
 use blitz_design::M不変Data;
 
@@ -11,7 +11,7 @@ use crate::補間と乱数::補間;
 
 use super::{蕾, 開いた花};
 
-/// 朝顔の花とは、巻いた蕾から漏斗状に開く花の絵のことである。
+/// @explain 朝顔の花とは、巻いた蕾から漏斗状に開く花の絵のことである。
 #[derive(Debug, Clone)]
 pub struct 朝顔の花 {
     大きさ: f64,
@@ -21,12 +21,12 @@ pub struct 朝顔の花 {
 impl M不変Data for 朝顔の花 {}
 
 impl 朝顔の花 {
-    /// 基準の長さに対する大きさから朝顔の花の絵を作る。
+    /// @explain 基準の長さに対する大きさから朝顔の花の絵を作る。
     pub const fn from大きさ(大きさ: f64) -> Self {
         Self { 大きさ, 開きの上限: None }
     }
 
-    /// 満開のときの開きの上限を決めた絵を返す。
+    /// @explain 満開のときの開きの上限を決めた絵を返す。
     #[must_use]
     pub const fn with開きの上限(self, 上限: 開き) -> Self {
         Self { 開きの上限: Some(上限), ..self }

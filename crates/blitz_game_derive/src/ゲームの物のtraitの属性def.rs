@@ -1,4 +1,4 @@
-//! trait の属性に書いた識別子と名前を読み、目録へ宣言を渡す印の型を作る。
+//! @explain trait の属性に書いた識別子と名前を読み、目録へ宣言を渡す印の型を作る。
 
 use proc_macro2::TokenStream;
 use quote::quote;
@@ -60,7 +60,7 @@ pub(crate) fn try_ゲームの物のtraitを展開する(属性: TokenStream, �
     })
 }
 
-// 同じ可視性の型を隣に置くため、trait 本体は Rust に渡し、名前までを読む。
+// @purpose @explain 同じ可視性の型を隣に置くため、trait 本体は Rust に渡し、名前までを読む。
 fn try_parse_traitの見出し(入力: ParseStream) -> syn::Result<(Vec<Attribute>, Visibility, Ident)> {
     let 属性list = 入力.call(Attribute::parse_outer)?;
     let 可視性 = 入力.parse()?;

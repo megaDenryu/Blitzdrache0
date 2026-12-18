@@ -1,4 +1,4 @@
-//! `GET /api/楽曲一覧`: 保存済みの楽曲の名乗りを昇順で返す。1件も無ければ空の一覧を返す。
+//! @explain @contract `GET /api/楽曲一覧`: 保存済みの楽曲の名乗りを昇順で返す。1件も無ければ空の一覧を返す。
 
 use axum::{Json, extract::State, response::IntoResponse, response::Response};
 

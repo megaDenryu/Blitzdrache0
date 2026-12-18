@@ -1,4 +1,4 @@
-//! 1フレームの命令を積む工程・送信・提示。dynamic rendering + synchronization2で行う。
+//! @explain @purpose 1フレームの命令を積む工程・送信・提示。dynamic rendering + synchronization2で行う。
 //! 命令を積むのを頼む側がデバイスとキューとコマンドバッファを運ばずに済むよう、局面はセッション型のメソッドとして開ける
 //! (積み始めは`environment`と`session`、積むのは`record`、閉じて送信し提示するのは`送信と提示`)。
 

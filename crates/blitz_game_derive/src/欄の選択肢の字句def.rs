@@ -1,4 +1,4 @@
-//! 欄の選択肢の字句: 欄の選択肢の derive が enum から読んだ、型の名前と、既定値の選択肢と、選択肢の名前の列。展開する実装のトークン列を生成する。
+//! @explain @external @contract 欄の選択肢の字句: 欄の選択肢の derive が enum から読んだ、型の名前と、既定値の選択肢と、選択肢の名前の列。展開する実装のトークン列を生成する。
 //! 生成する実装は、展開先で feature editor が有効なときだけの、目録のクレートの `目録に書く欄の型` である。値の種類は選択肢、選べる名前は Rust の選択肢の名前である。
 //! 選択肢の名前が重ならないことは Rust の仕様上保証され、空にならないことは識別子の字句から保証される。derive は、中身を持つ選択肢と、既定値が1つでない書き方をエラーにする。
 
@@ -10,7 +10,7 @@ use syn::{Data, DeriveInput, Fields, Ident, LitStr, Variant};
 
 use crate::字句の読み取り::check型引数を持たない;
 
-// 欄の選択肢の字句とは、欄の選択肢の derive を付けた enum の、型の名前と既定値の選択肢の名前と選択肢の名前の列の組のことである。
+// @explain 欄の選択肢の字句とは、欄の選択肢の derive を付けた enum の、型の名前と既定値の選択肢の名前と選択肢の名前の列の組のことである。
 pub(crate) struct 欄の選択肢の字句 {
     型: Ident,
     既定値: LitStr,
@@ -18,7 +18,7 @@ pub(crate) struct 欄の選択肢の字句 {
 }
 
 impl 欄の選択肢の字句 {
-    // derive の入力を読む。enum でないか、型引数を持つか、選択肢が無いか、中身を持つ選択肢があるか、既定値がちょうど1つでなければエラーを返す。
+    // @explain derive の入力を読む。enum でないか、型引数を持つか、選択肢が無いか、中身を持つ選択肢があるか、既定値がちょうど1つでなければエラーを返す。
     pub(crate) fn try_from入力(入力: &DeriveInput) -> syn::Result<Self> {
         check型引数を持たない(入力, "欄の選択肢")?;
         let Data::Enum(中身) = &入力.data else {
@@ -47,7 +47,7 @@ impl 欄の選択肢の字句 {
         })
     }
 
-    // 展開する実装。
+    // @explain 展開する実装。
     pub(crate) fn toトークン列(&self) -> TokenStream {
         let Self { 型, 既定値, 選択肢list } = self;
         quote! {
@@ -61,7 +61,7 @@ impl 欄の選択肢の字句 {
     }
 }
 
-// 選択肢が `#[既定値]` を持つか。中身を持つ書き方ならエラーを返す。
+// @explain 選択肢が `#[既定値]` を持つか。中身を持つ書き方ならエラーを返す。
 fn try_既定値の属性を持つか(選択肢: &Variant) -> syn::Result<bool> {
     let mut 持つか = false;
     for 属性 in 選択肢.attrs.iter().filter(|属性| 属性.path().is_ident("既定値")) {

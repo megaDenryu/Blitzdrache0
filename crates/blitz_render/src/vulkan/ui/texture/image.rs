@@ -1,4 +1,4 @@
-//! 開発用UIテクスチャの画像とメモリの確保。縮小段は持たない(常に1レベル)。
+//! @explain 開発用UIテクスチャの画像とメモリの確保。縮小段は持たない(常に1レベル)。
 
 use ash::vk;
 
@@ -21,13 +21,13 @@ pub(super) fn try_uiテクスチャの画像を生成する(確保係: &GPU資�
         .usage(vk::ImageUsageFlags::TRANSFER_DST | vk::ImageUsageFlags::SAMPLED)
         .sharing_mode(vk::SharingMode::EXCLUSIVE)
         .initial_layout(vk::ImageLayout::UNDEFINED);
-    // 安全性: deviceは生成済みで有効。
+    // @safety 安全性: deviceは生成済みで有効。
     let image = 確保係.try_画像の作り方から画像を確保する(&create_info)?;
 
     let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(image, GPUメモリ用途::テクスチャ画像) {
         Ok(memory) => memory,
         Err(エラー) => {
-            // 安全性: imageはこのスコープの唯一の所有者で、以降使用しない。
+            // @safety 安全性: imageはこのスコープの唯一の所有者で、以降使用しない。
             unsafe { device.destroy_image(image, None) };
             return Err(エラー);
         }

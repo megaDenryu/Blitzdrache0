@@ -1,4 +1,4 @@
-//! `create_graphics_pipelines`の生成結果から粒子描画パイプラインを取り出す。
+//! @explain @purpose `create_graphics_pipelines`の生成結果から粒子描画パイプラインを取り出す。
 //! 失敗時はlayoutの後始末(破棄)まで行う(グラフィックスパイプラインの
 //! 既存`finish`と同じ様式)。
 
@@ -17,7 +17,7 @@ impl 粒子描画パイプライン {
                 Ok(Self { handle, layout })
             }
             Err((_, エラー)) => {
-                // 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
+                // @safety 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
                 unsafe { device.destroy_pipeline_layout(layout, None) };
                 Err(エラー.into())
             }

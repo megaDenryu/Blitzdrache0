@@ -1,4 +1,4 @@
-//! 箱の木を分ける座標軸。
+//! @explain 箱の木を分ける座標軸。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, 位置};

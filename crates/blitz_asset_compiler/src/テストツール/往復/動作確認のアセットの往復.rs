@@ -1,4 +1,4 @@
-//! 生成器→ローダの往復テスト: `cargo xtask gen-source-assets`で生成済みの
+//! @explain @coupled @external 生成器→ローダの往復テスト: `cargo xtask gen-source-assets`で生成済みの
 //! assets/smoke/quad.gltf を実際に読み込み、形状・法線・ベースカラーを検査する。
 //!
 //! 注意: `cargo test`のテストバイナリはパッケージディレクトリを作業ディレクトリとして実行されるため、

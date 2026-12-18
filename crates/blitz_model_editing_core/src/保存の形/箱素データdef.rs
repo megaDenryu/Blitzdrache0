@@ -1,4 +1,4 @@
-//! 箱の寸法の保存の形。長さはメートルの数値、分割数は整数で持つ。
+//! @explain 箱の寸法の保存の形。長さはメートルの数値、分割数は整数で持つ。
 
 use blitz_math::メートル;
 use serde::{Deserialize, Serialize};
@@ -28,7 +28,7 @@ impl 箱素データ {
         }
     }
 
-    // 長さが有限か、分割数が箱の分割数の範囲内か、長さが箱の寸法の範囲内かを確認して、箱の寸法を作る。
+    // @contract @explain 長さが有限か、分割数が箱の分割数の範囲内か、長さが箱の寸法の範囲内かを確認して、箱の寸法を作る。
     pub(super) fn try_into箱の寸法(self) -> Result<箱の寸法, モデルの値の確認Error> {
         let 材料 = 箱の寸法Parameter::default()
             .with幅(メートル::try_new(self.幅)?)

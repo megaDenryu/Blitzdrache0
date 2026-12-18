@@ -1,4 +1,4 @@
-//! 実の陰影、光沢、へた。
+//! @explain 実の陰影、光沢、へた。
 
 use std::f64::consts::TAU;
 

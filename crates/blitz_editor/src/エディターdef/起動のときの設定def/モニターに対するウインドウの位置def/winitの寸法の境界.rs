@@ -1,4 +1,4 @@
-//! winit の寸法の境界: winit が答える物理画素の位置と大きさと表示倍率を SengenEgui の型へ包み、物理画素の位置を winit へ戻す境界。
+//! @explain @contract winit の寸法の境界: winit が答える物理画素の位置と大きさと表示倍率を SengenEgui の型へ包み、物理画素の位置を winit へ戻す境界。
 //! 物理画素の数と表示倍率を、生の数から包むのと生の数へ戻すのは、この境界だけである。
 
 use sengen_egui::{拡大率, 物理画素, 物理画素の位置, 物理画素の大きさ};
@@ -18,7 +18,7 @@ pub(super) fn toウインドウの位置(位置: 物理画素の位置) -> Physi
     PhysicalPosition::new(位置.横.osへ渡す値(), 位置.縦.osへ渡す値()).cast::<i32>()
 }
 
-/// winit が答えた表示倍率を、拡大率へ包む。単精度の正の有限の値に収まらなければ None を返す。
+/// @explain winit が答えた表示倍率を、拡大率へ包む。単精度の正の有限の値に収まらなければ None を返す。
 pub(super) fn to拡大率(倍率: f64) -> Option<拡大率> {
     拡大率::生成する(blitz_math::try_to単精度の無次元量(倍率).ok()?).ok()
 }

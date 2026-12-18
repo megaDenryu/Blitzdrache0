@@ -1,4 +1,4 @@
-//! 律速切り分け計測系コマンドの割り当て。command_catalogの`measurement`分類と同じ範囲
+//! @explain 律速切り分け計測系コマンドの割り当て。command_catalogの`measurement`分類と同じ範囲
 //! (植生の密度・ストリーミング・XPBDの並列方式など条件別の切り分け計測3件)を担当する。
 
 use std::process::ExitCode;

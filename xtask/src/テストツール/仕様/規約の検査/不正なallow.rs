@@ -1,4 +1,4 @@
-//! テストの外でunwrap_used等のlintの緩和を書く形を、検査が違反にすることの仕様。
+//! @contract @see テストの外でunwrap_used等のlintの緩和を書く形を、検査が違反にすることの仕様。
 //! 参照: `.claude/規約/検査とコード健康診断.md` の「機械的強制（変更禁止の設定）」の lint の緩和の禁止(テストモジュールでの局所allowのみ可)
 
 use std::path::Path;

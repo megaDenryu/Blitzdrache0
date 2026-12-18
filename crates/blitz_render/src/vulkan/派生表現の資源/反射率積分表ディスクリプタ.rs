@@ -1,4 +1,4 @@
-//! 反射率積分表の生成コンピュートが束縛するディスクリプタ。binding0が書き込み先の2次元画像だけである。
+//! @purpose @coupled @contract @explain 反射率積分表の生成コンピュートが束縛するディスクリプタ。binding0が書き込み先の2次元画像だけである。
 //!
 //! 派生表現ディスクリプタと別の型にするのは、この表が遠方環境を1テクセルも読まないためである。読まない資源を
 //! レイアウトへ載せると、束縛し忘れても通ってしまう組み合わせが生まれる。
@@ -30,7 +30,7 @@ impl 反射率積分表ディスクリプタ {
         let set一覧 = match layout.try_プールからセットを割り当てる(device, pool, 1) {
             Ok(set一覧) => set一覧,
             Err(エラー) => {
-                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 return Err(レイアウトを片付けて返す(device, &layout, エラー));
             }
@@ -46,13 +46,13 @@ impl 反射率積分表ディスクリプタ {
         self.set.セットのハンドル()
     }
 
-    /// パイプラインレイアウトの宣言へ渡す境界。
+    /// @explain パイプラインレイアウトの宣言へ渡す境界。
     pub(super) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.layout.レイアウトのハンドル()
     }
 
     pub(super) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: poolの破棄がsetの解放を暗黙に行う。poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
+        // @safety 安全性: poolの破棄がsetの解放を暗黙に行う。poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
         unsafe { device.destroy_descriptor_pool(self.pool, None) };
         self.layout.破棄する(device);
     }
@@ -65,7 +65,7 @@ fn try_レイアウトを作る(device: &ash::Device) -> Result<宣言から作�
 fn try_プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let プールサイズ一覧 = 宣言.プールの内訳(1);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&プールサイズ一覧);
-    // 安全性: deviceは生成済みで有効。
+    // @safety 安全性: deviceは生成済みで有効。
     Ok(unsafe { device.create_descriptor_pool(&create_info, None)? })
 }
 

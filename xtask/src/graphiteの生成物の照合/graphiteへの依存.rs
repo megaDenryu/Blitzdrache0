@@ -1,4 +1,4 @@
-//! パッケージの宣言(Cargo.toml)の本文が、graphite へ依存しているかの判定。受け取るのは本文、返すのは真偽である。
+//! @explain @contract @purpose パッケージの宣言(Cargo.toml)の本文が、graphite へ依存しているかの判定。受け取るのは本文、返すのは真偽である。
 //!
 //! 見分ける書き方は次のとおりである。依存の節(`[dependencies]`・`[dev-dependencies]`・`[build-dependencies]`・対象を絞った `[target.<条件>.dependencies]`)の
 //! `graphite = ...` と `graphite.workspace = true` のような点で続けた鍵、`別名 = { package = "graphite", ... }` の別名、
@@ -60,7 +60,7 @@ impl 節Kind {
     }
 }
 
-// インライン表の中の `package = "graphite"` を、空白の入れ方に左右されずに見つける。
+// @explain インライン表の中の `package = "graphite"` を、空白の入れ方に左右されずに見つける。
 fn パッケージ名としてgraphiteを名乗るか(値: &str) -> bool {
     let 空白を除いた値: String = 値.chars().filter(|文字| !文字.is_whitespace()).collect();
     空白を除いた値.contains(&format!("package=\"{依存の名前}\""))

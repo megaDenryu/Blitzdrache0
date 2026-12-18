@@ -1,4 +1,4 @@
-//! 軸ごとの倍率の生成が返す失敗型。
+//! @explain @contract 軸ごとの倍率の生成が返す失敗型。
 //!
 //! 注意: blitz_mathはglamのみに依存する決まりのため thiserror を使わず`std::error::Error`を手動実装する。様式は`方向の生成error.rs`に倣う。
 

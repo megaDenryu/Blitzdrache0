@@ -1,4 +1,4 @@
-//! Vulkan専用メモリ確保の実行時統計。ashの型を公開せず、用途別の現在量を上位層へ渡す。
+//! @purpose @explain Vulkan専用メモリ確保の実行時統計。ashの型を公開せず、用途別の現在量を上位層へ渡す。
 //! 用途の分類そのものは`usage`が持つ。
 
 #[path = "gpuメモリ統計/usage.rs"]
@@ -26,7 +26,7 @@ impl GPUメモリ用途別確保量 {
     }
 }
 
-/// 1レンダラーが所有するVulkan専用メモリ確保のスナップショット。
+/// @explain 1レンダラーが所有するVulkan専用メモリ確保のスナップショット。
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GPUメモリ統計 {
     現在確保数: usize,

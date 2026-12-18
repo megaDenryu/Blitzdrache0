@@ -1,20 +1,20 @@
-//! 捨てた頂点の属性Kind: 取り込みが読まずに捨てる頂点の属性の種類。取り込みが読む頂点の属性は、位置と TEXCOORD_0 だけである。
+//! @explain 捨てた頂点の属性Kind: 取り込みが読まずに捨てる頂点の属性の種類。取り込みが読む頂点の属性は、位置と TEXCOORD_0 だけである。
 
 use blitz_design::{MValueObject, M不変Data};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum 捨てた頂点の属性Kind {
-    /// 法線(NORMAL)。
+    /// @external 法線(NORMAL)。
     法線,
-    /// 接線(TANGENT)。
+    /// @external 接線(TANGENT)。
     接線,
-    /// 頂点の色(COLOR_n)。
+    /// @external 頂点の色(COLOR_n)。
     頂点色,
-    /// 2つ目以降の UV(TEXCOORD_1 以降)。
+    /// @external 2つ目以降の UV(TEXCOORD_1 以降)。
     追加のUV,
-    /// スキンの関節の番号(JOINTS_n)。
+    /// @external スキンの関節の番号(JOINTS_n)。
     関節の番号,
-    /// スキンの関節の重み(WEIGHTS_n)。
+    /// @external スキンの関節の重み(WEIGHTS_n)。
     関節の重み,
 }
 

@@ -1,4 +1,4 @@
-//! 見せる物の名前と見せる欄の名前を作るときに断る理由。
+//! @explain 見せる物の名前と見せる欄の名前を作るときに断る理由。
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 見せる名前の生成Error {

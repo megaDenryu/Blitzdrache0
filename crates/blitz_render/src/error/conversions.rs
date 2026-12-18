@@ -1,4 +1,4 @@
-//! 外部Vulkanエラーと数学境界のエラーを公開エラー型へ閉じ込める変換。
+//! @explain 外部Vulkanエラーと数学境界のエラーを公開エラー型へ閉じ込める変換。
 
 use super::レンダラーError;
 use crate::vulkan失敗コード::Vulkan失敗コード;
@@ -15,7 +15,7 @@ impl From<ash::vk::Result> for レンダラーError {
     }
 }
 
-/// 多段を計算する関数が返す失敗を、層の`多段Error`を経て`レンダラーError`へ変換する。
+/// @explain @purpose 多段を計算する関数が返す失敗を、層の`多段Error`を経て`レンダラーError`へ変換する。
 /// 2段の`#[from]`は連鎖しないため、`?`で直接伝播できるようここで明示する。
 impl From<super::多段の計算Error> for レンダラーError {
     fn from(エラー: super::多段の計算Error) -> Self {
@@ -29,7 +29,7 @@ impl From<blitz_math::大域ワールド位置の変換Error> for レンダラ�
     }
 }
 
-/// 間接照明の層の内側の2つの失敗を、層の型を経て`レンダラーError`へ変換する。
+/// @explain @purpose 間接照明の層の内側の2つの失敗を、層の型を経て`レンダラーError`へ変換する。
 /// 2段の`#[from]`は連鎖しないため、`?`で直接伝播できるようここで明示する。
 impl From<crate::間接照明::間接照明契約Error> for レンダラーError {
     fn from(エラー: crate::間接照明::間接照明契約Error) -> Self {

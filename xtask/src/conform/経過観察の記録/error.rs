@@ -1,4 +1,4 @@
-//! 経過観察の記録の表を読めなかった理由。読めなかった行と表は違反として記録のファイルを指し、検査は止めない。
+//! @explain @contract @purpose @rejected 経過観察の記録の表を読めなかった理由。読めなかった行と表は違反として記録のファイルを指し、検査は止めない。
 //! xtaskは外部のクレートへ依存しないため、thiserrorを使わず手書きのenumと`Display`で書く。
 
 use std::fmt;
@@ -13,7 +13,7 @@ pub enum 記録の行のparseError {
     記録が重なる { 先: String },
 }
 
-/// 見出しの下の表の形が、記録を読める形でない理由。
+/// @explain 見出しの下の表の形が、記録を読める形でない理由。
 #[derive(Debug, PartialEq, Eq)]
 pub enum 記録の表のparseError {
     見出しが無い { 見出し: String },
@@ -23,7 +23,7 @@ pub enum 記録の表のparseError {
 }
 
 impl 記録の表のparseError {
-    /// 違反が指す行。見出しか表そのものが無いときは、指す行が無い。
+    /// @explain @contract 違反が指す行。見出しか表そのものが無いときは、指す行が無い。
     pub const fn 行番号(&self) -> Option<usize> {
         match self {
             Self::見出しが無い { .. } | Self::欄の名前の行が無い { .. } => None,

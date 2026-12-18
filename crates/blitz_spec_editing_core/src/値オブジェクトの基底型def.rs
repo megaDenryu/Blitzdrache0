@@ -1,4 +1,4 @@
-//! 値オブジェクトの基底型: 仕様シートが定義する独自型(値オブジェクト)が土台に取る、組み込みの型の区別。保存の形の `baseType` の欄の4つの文字列と1対1に対応する。
+//! @explain @coupled 値オブジェクトの基底型: 仕様シートが定義する独自型(値オブジェクト)が土台に取る、組み込みの型の区別。保存の形の `baseType` の欄の4つの文字列と1対1に対応する。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

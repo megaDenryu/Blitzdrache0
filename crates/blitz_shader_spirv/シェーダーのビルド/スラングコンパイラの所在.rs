@@ -1,4 +1,4 @@
-//! slangcの所在を所有する。VULKAN_SDK配下を優先し、無ければPATH経由を試す。
+//! @explain @external slangcの所在を所有する。VULKAN_SDK配下を優先し、無ければPATH経由を試す。
 //!
 //! VULKAN_SDK の中の配置先は開発キットの配置が決める名前であり、パスの木で宣言する。PATH 経由はパスでなくコマンドの名前であり、探すのは OS である。
 
@@ -6,11 +6,11 @@ use super::シェーダービルドエラー::シェーダーのビルドError;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
 use std::process::Command;
 
-/// PATH から探させるときのコマンドの名前。
+/// @explain @external PATH から探させるときのコマンドの名前。
 const パス経由のコマンドの名前: &str = "slangc";
 
 blitz_file::パスの木! {
-    /// Vulkan の開発キット(`VULKAN_SDK`)の中で、シェーダーのビルドが使うもの。
+    /// @explain @external Vulkan の開発キット(`VULKAN_SDK`)の中で、シェーダーのビルドが使うもの。
     開発キットのパス {
         実行ファイルディレクトリ: ディレクトリ(開発キットの実行ファイルディレクトリのパス) = "Bin" {
             スラングコンパイラ: ファイル = "slangc.exe",

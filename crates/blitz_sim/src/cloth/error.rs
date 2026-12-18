@@ -1,8 +1,8 @@
-//! 布生成の型付きエラー。
+//! @explain 布生成の型付きエラー。
 
 use thiserror::Error;
 
-/// 布の生成条件の確認・布データ構築で起こりうる失敗。
+/// @explain 布の生成条件の確認・布データ構築で起こりうる失敗。
 #[derive(Debug, Clone, Copy, PartialEq, Error)]
 pub enum 布の生成Error {
     #[error("一辺粒子数は2以上でなければならない(指定値: {指定値})")]

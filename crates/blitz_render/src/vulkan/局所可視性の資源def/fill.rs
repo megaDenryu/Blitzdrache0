@@ -1,4 +1,4 @@
-//! 2枚の画像を1つの符号値で埋め、フレームの境で休むレイアウト(GENERAL)へ移す局面。埋める値は描画設定が答える。
+//! @explain @purpose 2枚の画像を1つの符号値で埋め、フレームの境で休むレイアウト(GENERAL)へ移す局面。埋める値は描画設定が答える。
 //! 呼ばれるのは画像を確保した直後だけであり、生成のときと画面寸法へ追従したときの両方が同じこの工程を通る。
 //!
 //! ぼかし後の画像を埋めることが、パスを1本も積まない実行の退避そのものである。その実行ではこの値が最後まで残り、
@@ -21,7 +21,7 @@ fn 部分範囲() -> vk::ImageSubresourceRange {
     vk::ImageSubresourceRange::default().aspect_mask(vk::ImageAspectFlags::COLOR).base_mip_level(0).level_count(1).base_array_layer(0).layer_count(1)
 }
 
-/// 前提: 2枚とも確保直後でレイアウトはUNDEFINEDであり、GPUはまだどちらも使っていない。
+/// @contract 前提: 2枚とも確保直後でレイアウトはUNDEFINEDであり、GPUはまだどちらも使っていない。
 pub(super) fn try_一定の符号値で埋める(転送環境: &転送実行環境, 画像組: &局所可視度の画像組, 符号値: 局所可視度の符号値) -> Result<(), レンダラーError> {
     let 色 = 消去色へ写す(符号値);
     let 画像一覧 = [画像組.生.画像, 画像組.ぼかし後.画像];
@@ -33,7 +33,7 @@ pub(super) fn try_一定の符号値で埋める(転送環境: &転送実行環�
         汎用レイアウトへ切り替える(積み先, 画像);
     }
     for 画像 in 画像一覧 {
-        // 安全性: command_bufferは積み込み中で、画像は直前のバリアでGENERALへ移っている。
+        // @safety 安全性: command_bufferは積み込み中で、画像は直前のバリアでGENERALへ移っている。
         unsafe {
             device.cmd_clear_color_image(command_buffer, 画像, vk::ImageLayout::GENERAL, &色, &[部分範囲()]);
         }
@@ -41,7 +41,7 @@ pub(super) fn try_一定の符号値で埋める(転送環境: &転送実行環�
     一時.try_送信して完了を待つ()
 }
 
-/// 消去の書き込み先にも記憶画像の書き込みにも使えるGENERALへ移す。以降このレイアウトから二度と動かさない。
+/// @explain @contract 消去の書き込み先にも記憶画像の書き込みにも使えるGENERALへ移す。以降このレイアウトから二度と動かさない。
 fn 汎用レイアウトへ切り替える(積み先: GPU命令の積み先<'_>, 画像: vk::Image) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
@@ -57,11 +57,11 @@ fn 汎用レイアウトへ切り替える(積み先: GPU命令の積み先<'_>,
         .subresource_range(部分範囲());
     let バリア一覧 = [バリア];
     let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&バリア一覧);
-    // 安全性: command_bufferは転送実行環境が命令を積むために開始済みで、画像は生成直後のUNDEFINEDレイアウト。このバリアが唯一の書き手。
+    // @safety 安全性: command_bufferは転送実行環境が命令を積むために開始済みで、画像は生成直後のUNDEFINEDレイアウト。このバリアが唯一の書き手。
     unsafe { device.cmd_pipeline_barrier2(command_buffer, &依存情報) };
 }
 
-/// 符号値が表す8ビット無符号正規化の消去色。4成分すべてへ同じ値を置くのは、意味を持つ第1成分だけを他と違う値にする理由が無いためである。
+/// @explain @purpose 符号値が表す8ビット無符号正規化の消去色。4成分すべてへ同じ値を置くのは、意味を持つ第1成分だけを他と違う値にする理由が無いためである。
 fn 消去色へ写す(符号値: 局所可視度の符号値) -> vk::ClearColorValue {
     let 値 = f32::from(符号値.値()) / f32::from(u8::MAX);
     vk::ClearColorValue { float32: [値, 値, 値, 値] }

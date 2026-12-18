@@ -1,4 +1,4 @@
-//! 空中遠近合成パイプライン: 全画面三角形でシーン色へ霞を混ぜる、深度アタッチメントを持たないグラフィックスパイプライン。
+//! @explain @purpose 空中遠近合成パイプライン: 全画面三角形でシーン色へ霞を混ぜる、深度アタッチメントを持たないグラフィックスパイプライン。
 //! set0はscene系と同じビューとパスのセットから空パス定数とビュー定数を読み、set1で深度とボリュームを参照する。
 //! 画素段の即時定数でそのフレームの最遠距離を受ける。
 //!
@@ -12,7 +12,7 @@ mod create;
 
 use ash::vk;
 
-/// 即時定数のバイト数。`shaders/aerial_composite.slang`の`AerialCompositeCondition`(実数1つ)と一致させる。
+/// @coupled @contract 即時定数のバイト数。`shaders/aerial_composite.slang`の`AerialCompositeCondition`(実数1つ)と一致させる。
 const 即時定数バイト数: u32 = 4;
 
 pub(crate) struct 空中遠近合成パイプライン {
@@ -22,7 +22,7 @@ pub(crate) struct 空中遠近合成パイプライン {
 
 impl 空中遠近合成パイプライン {
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: handle・layoutはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
+        // @safety 安全性: handle・layoutはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
         // device_wait_idle済みであることを呼び出し元が保証する。
         unsafe {
             device.destroy_pipeline(self.handle, None);

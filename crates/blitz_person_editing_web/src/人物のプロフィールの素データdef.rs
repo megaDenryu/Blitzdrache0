@@ -1,4 +1,4 @@
-//! 人物のプロフィールの素データ: 人物定義のプロフィールの通信の形。
+//! @explain 人物のプロフィールの素データ: 人物定義のプロフィールの通信の形。
 
 use blitz_person_editing_core::人物のプロフィール;
 use serde::Serialize;

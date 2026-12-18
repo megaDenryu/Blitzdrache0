@@ -1,4 +1,4 @@
-//! 局所可視性補正の1つの変種の2本のコンピュートパイプラインとそのレイアウト。変種を映し方ごとに並べるのは`映し方ごとのパイプラインdef`である。
+//! @explain @purpose 局所可視性補正の1つの変種の2本のコンピュートパイプラインとそのレイアウト。変種を映し方ごとに並べるのは`映し方ごとのパイプラインdef`である。
 //!
 //! セットレイアウトも即時定数の並びも2本で共有する。遮蔽の標本化とぼかしが同じ射影と同じ寸法を読むためであり、
 //! 片方だけ別の並びにすると、同じ画面を別の射影で解釈した2枚が重なる。
@@ -19,7 +19,7 @@ pub(super) struct 局所可視性のパイプライン {
 }
 
 impl 局所可視性のパイプライン {
-    /// `特殊化定数`は2本の両方へ与える。2本とも同じ変種の値で畳むためである。
+    /// @explain @purpose `特殊化定数`は2本の両方へ与える。2本とも同じ変種の値で畳むためである。
     pub(super) fn try_new(確保係: &GPU資源の確保係<'_>, セットレイアウト: vk::DescriptorSetLayout, シェーダー: &局所可視性のシェーダー, 特殊化定数: &特殊化定数List) -> Result<Self, レンダラーError> {
         let device = 確保係.論理デバイス();
         let レイアウト = try_局所可視性のパイプラインレイアウトを作る(device, セットレイアウト)?;
@@ -28,14 +28,14 @@ impl 局所可視性のパイプライン {
                 遮蔽の標本化, 両側ぼかし, レイアウト
             }),
             Err(エラー) => {
-                // 安全性: レイアウトはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: レイアウトはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_pipeline_layout(レイアウト, None) };
                 Err(エラー)
             }
         }
     }
 
-    /// 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
+    /// @safety 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
     pub(super) fn 破棄する(&self, device: &ash::Device) {
         unsafe {
             device.destroy_pipeline(self.両側ぼかし, None);
@@ -53,7 +53,7 @@ fn try_両方を作る(
     match try_パイプラインを作る(確保係, レイアウト, &シェーダー.両側ぼかし, 特殊化定数) {
         Ok(両側ぼかし) => Ok((遮蔽の標本化, 両側ぼかし)),
         Err(エラー) => {
-            // 安全性: 遮蔽の標本化はこのスコープの唯一の所有者で、以降使用しない。
+            // @safety 安全性: 遮蔽の標本化はこのスコープの唯一の所有者で、以降使用しない。
             unsafe { device.destroy_pipeline(遮蔽の標本化, None) };
             Err(エラー)
         }
@@ -68,6 +68,6 @@ fn try_局所可視性のパイプラインレイアウトを作る(device: &ash
     let セット一覧 = [セットレイアウト];
     let 範囲一覧 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::COMPUTE).offset(0).size(即時定数バイト数)];
     let 生成情報 = vk::PipelineLayoutCreateInfo::default().set_layouts(&セット一覧).push_constant_ranges(&範囲一覧);
-    // 安全性: deviceは生成済みで有効。
+    // @safety 安全性: deviceは生成済みで有効。
     Ok(unsafe { device.create_pipeline_layout(&生成情報, None)? })
 }

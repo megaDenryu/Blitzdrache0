@@ -1,4 +1,4 @@
-//! コンパイラの成果物: cargo の `--message-format json-render-diagnostics` が出す `compiler-artifact` の1件。組んだクレートの名前と、そのクレートが作ったファイルのパスを持つ。
+//! @external @explain @purpose @rejected コンパイラの成果物: cargo の `--message-format json-render-diagnostics` が出す `compiler-artifact` の1件。組んだクレートの名前と、そのクレートが作ったファイルのパスを持つ。
 //!
 //! パスは cargo が実際に作ったファイルを名指す。古いファイルを名前で探さず、この知らせから選ぶのは、前の回の成果物を取り違えないためである。
 
@@ -17,7 +17,7 @@ pub(crate) struct コンパイラの成果物 {
 }
 
 impl コンパイラの成果物 {
-    /// cargo の出力の1行を読んだ値から作る。成果物の知らせでなければ None である。成果物の知らせなのに形が違えば断る。
+    /// @explain @contract cargo の出力の1行を読んだ値から作る。成果物の知らせでなければ None である。成果物の知らせなのに形が違えば断る。
     pub(super) fn try_from知らせ(知らせ: &Value) -> Result<Option<Self>, 外部の道具の呼び出しError> {
         if 知らせ.get("reason").and_then(Value::as_str) != Some(成果物の知らせの種類) {
             return Ok(None);
@@ -26,7 +26,7 @@ impl コンパイラの成果物 {
             道具: Cargoの出力::道具の名前,
             事由: format!("{成果物の知らせの種類}の{事由}"),
         };
-        // 注意: "target" は cargo の JSON の項目名であり、コード健康診断の出力の木ではない。
+        // @external @contract 注意: "target" は cargo の JSON の項目名であり、コード健康診断の出力の木ではない。
         let クレート名 = 知らせ.pointer("/target/name").and_then(Value::as_str).ok_or_else(|| 読めない("組んだクレートの名前が無い"))?;
         let ファイル名list = 知らせ.get("filenames").and_then(Value::as_array).ok_or_else(|| 読めない("filenames が無い"))?;
         let ファイルlist = ファイル名list
@@ -56,12 +56,12 @@ impl コンパイラの成果物 {
     }
 
     pub(super) fn find名前のdll(&self, 名前: &ファイル名) -> Option<&絶対ファイルパス> {
-        // Windows のファイル名は大文字と小文字を区別しないため、区別せずに比べる。
+        // @external Windows のファイル名は大文字と小文字を区別しないため、区別せずに比べる。
         let 探す名前 = 名前.to_string();
         self.ファイルlist.iter().find(|パス| パス.この拡張子を持つか(拡張子::new("dll")) && パス.名前の表記().eq_ignore_ascii_case(&探す名前))
     }
 
-    /// 作ったファイルのうち、デバッグ情報(PDB)。
+    /// @explain 作ったファイルのうち、デバッグ情報(PDB)。
     pub(super) fn iterデバッグ情報(&self) -> impl Iterator<Item = &絶対ファイルパス> {
         self.ファイルlist.iter().filter(|パス| パス.この拡張子を持つか(拡張子::new("pdb")))
     }

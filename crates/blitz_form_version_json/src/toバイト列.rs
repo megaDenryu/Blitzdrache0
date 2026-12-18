@@ -1,4 +1,4 @@
-//! 本体に、読み書きするバージョンの欄を付けて、JSON のバイト列にする手続き。
+//! @explain 本体に、読み書きするバージョンの欄を付けて、JSON のバイト列にする手続き。
 
 use blitz_editor_core::読み書きする保存の形のバージョン;
 use serde::Serialize;

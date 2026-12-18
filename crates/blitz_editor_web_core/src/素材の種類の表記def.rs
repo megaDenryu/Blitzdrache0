@@ -1,17 +1,17 @@
-//! 通信で運ぶ、素材の種類の表記。層3の `素材Kind` を、通信の形(JSON の文字列)へ変換した値である。層3は serde を持たないため、Web の契約が対応する型を持つ。
+//! @explain @purpose 通信で運ぶ、素材の種類の表記。層3の `素材Kind` を、通信の形(JSON の文字列)へ変換した値である。層3は serde を持たないため、Web の契約が対応する型を持つ。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::素材Kind;
 use serde::{Deserialize, Serialize};
 
-/// 素材の種類の表記とは、ブラウザと Web の契約がやり取りする、生の素材の画像・動画・音・モデル・地形・フォントの6つの種類のことである。
+/// @explain 素材の種類の表記とは、ブラウザと Web の契約がやり取りする、生の素材の画像・動画・音・モデル・地形・フォントの6つの種類のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 素材の種類の表記 {
     画像,
     動画,
     音,
-    /// 立体の形の素材。
+    /// @explain 立体の形の素材。
     モデル,
     地形,
     フォント,

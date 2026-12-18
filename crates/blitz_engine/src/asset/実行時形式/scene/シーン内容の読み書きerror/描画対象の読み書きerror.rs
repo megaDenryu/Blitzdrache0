@@ -1,4 +1,4 @@
-//! シーンの描画対象(並び・識別子・形状の判別)の読み書きで返す失敗型。
+//! @explain シーンの描画対象(並び・識別子・形状の判別)の読み書きで返す失敗型。
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 描画対象の読み書きError {

@@ -1,11 +1,11 @@
-//! コマンドカタログ(cargo xtask の一覧)の正本と dispatch の対応表が、同じコマンド名の集合を持つことの契約。
+//! @contract @see コマンドカタログ(cargo xtask の一覧)の正本と dispatch の対応表が、同じコマンド名の集合を持つことの契約。
 //! 参照: `.claude/規約/ツールとドキュメントの配置.md` の「ツールとドキュメントの配置」。ツールの唯一の入口は cargo xtask であり、引数なしで全コマンド一覧を表示する
 
 use std::collections::BTreeSet;
 
 use crate::コマンドui::コマンドカタログ::全件;
 
-/// dispatchの各分類ファイルが持つ`"名前" => Some(...)`という形の match式から、
+/// @explain @coupled dispatchの各分類ファイルが持つ`"名前" => Some(...)`という形の match式から、
 /// コマンド名の集合を取り出す。分類ファイルの数だけ読む対象を持つのは、dispatchが
 /// command_catalogと同じ8分類へ実装を分けているためである。
 fn dispatchのコマンド名一覧() -> BTreeSet<&'static str> {

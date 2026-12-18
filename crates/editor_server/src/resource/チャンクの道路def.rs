@@ -1,4 +1,4 @@
-//! チャンクの道路の型契約。チャンクの編集資源であり、広域道路と違って
+//! @explain チャンクの道路の型契約。チャンクの編集資源であり、広域道路と違って
 //! 散布除外バッファ(この道路の周囲どれだけ植生散布を避けるか)を追加で持つ。
 
 use serde::{Deserialize, Serialize};
@@ -7,7 +7,7 @@ use super::position::位置3次元;
 use super::数値の確認::{check最小件数以上であること, check正の有限数であること, check非負の有限数であること};
 use super::検証error::資源の確認Error;
 
-/// チャンクの道路とは、1チャンク内(またはチャンクをまたぐ道路のうちそのチャンクへ
+/// @proof チャンクの道路とは、1チャンク内(またはチャンクをまたぐ道路のうちそのチャンクへ
 /// クリップされた分)の道路を、制御点列・全幅・散布除外バッファ・細分割数で表す値のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]

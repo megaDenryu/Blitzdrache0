@@ -1,4 +1,4 @@
-//! 奥と手前の花被片の配置と寸法。
+//! @explain 奥と手前の花被片の配置と寸法。
 
 use blitz_design::M不変Data;
 

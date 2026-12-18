@@ -1,4 +1,4 @@
-//! セル添字の往復を守る回帰テスト。
+//! @contract セル添字の往復を守る回帰テスト。
 
 #![allow(clippy::unwrap_used)]
 

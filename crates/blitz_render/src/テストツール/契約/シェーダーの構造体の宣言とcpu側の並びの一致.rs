@@ -1,4 +1,4 @@
-//! シェーダー側の宣言とCPU側のバイト詰めが同じ順であることの検査。slangの原文を読み、
+//! @purpose @coupled @explain シェーダー側の宣言とCPU側のバイト詰めが同じ順であることの検査。slangの原文を読み、
 //! 各フィールドの開始位置と全体のバイト長を各レイアウトの検査が固定した数値と突き合わせる。
 //! 2つのファイルはコメントでしか結ばれておらず、片方だけを直した食い違いは走らせても絵に出ないため、ここが機械的に見る。
 //!
@@ -11,7 +11,7 @@ use crate::vulkan::照明問い合わせ資源::{ヘッダのバイト列, 局�
 const 照明問い合わせの原文: &str = include_str!("../../../../../shaders/lighting_query_records.slang");
 const 局所光の原文: &str = include_str!("../../../../../shaders/local_light_records.slang");
 
-/// 照明問い合わせのレコード1つの宣言と、CPU側のバイト長と欄の開始位置。
+/// @explain 照明問い合わせのレコード1つの宣言と、CPU側のバイト長と欄の開始位置。
 struct 照明問い合わせのレコードの見本 {
     名前: &'static str,
     原文: &'static str,
@@ -26,7 +26,7 @@ const fn 欄(名前: &'static str, 開始位置: usize) -> 欄の開始位置 {
 
 #[rustfmt::skip]
 fn 照明問い合わせのレコードの見本一覧() -> [照明問い合わせのレコードの見本; 3] {
-    // 欄の一覧を'staticの参照にするため、定数の項目の中で組む。
+    // @explain 欄の一覧を'staticの参照にするため、定数の項目の中で組む。
     const 一覧: [照明問い合わせのレコードの見本; 3] = [
         照明問い合わせのレコードの見本 { 名前: "ヘッダ", 原文: 照明問い合わせの原文, 構造体名: "LightingQueryHeader", バイト長: ヘッダのバイト列::バイト長, 欄一覧: &[欄("directionalLightCount", 0), 欄("localLightCount", 4), 欄("lightingEnabled", 8), 欄("constantIndirectFactor", 12), 欄("sunDirection", 16), 欄("clusterGridDivisionsAndProjection", 32), 欄("clusterScreenPixelExtent", 48), 欄("clusterDepthRangeAndNdcToViewScale", 64)] },
         照明問い合わせのレコードの見本 { 名前: "方向光レコード", 原文: 照明問い合わせの原文, 構造体名: "DirectionalLightRecord", バイト長: 方向光のバイト列::バイト長, 欄一覧: &[欄("directionToLightAndIntensity", 0), 欄("color", 16), 欄("visibility", 32)] },

@@ -1,4 +1,4 @@
-//! チャンク寸法と大域位置を格子へ変換するときの失敗。
+//! @explain チャンク寸法と大域位置を格子へ変換するときの失敗。
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum チャンク格子の計算Error {

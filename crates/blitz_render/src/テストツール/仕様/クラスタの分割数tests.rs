@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「8. クラスタ多光源」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「8. クラスタ多光源」
 
 #![allow(clippy::unwrap_used)]
 

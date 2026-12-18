@@ -1,12 +1,10 @@
-//! DLLの名前の生成Error: 文字列から、DLLの名前を作れなかった理由。
+//! @explain DLLの名前の生成Error: 文字列から、DLLの名前を作れなかった理由。
 
 use std::fmt;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DLLの名前の生成Error {
-    ASCIIでない {
-        文字列: String,
-    },
+    ASCIIでない { 文字列: String },
 }
 
 impl fmt::Display for DLLの名前の生成Error {

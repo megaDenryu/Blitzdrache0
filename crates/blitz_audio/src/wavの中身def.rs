@@ -1,4 +1,4 @@
-//! WAVの中身: WAV のバイト列を解析して取り出した、形式と標本のバイト列。WAV から音の波形を作る途中の中間データである(判断3)。
+//! @explain @see WAVの中身: WAV のバイト列を解析して取り出した、形式と標本のバイト列。WAV から音の波形を作る途中の中間データである(判断3)。
 //! RIFF の見出しを読み、本体の塊のうち最初の `fmt ` と最初の `data` を使い、ほかの塊(LIST・fact など)は飛ばす。途中で切れたファイルは断る。
 
 #[path = "wavの中身def/riffの塊def.rs"]
@@ -18,7 +18,7 @@ use crate::{WAVを読めないError, 音の波形};
 
 const RIFFの見出しの長さ: usize = 8;
 
-/// WAVの中身とは、WAV のバイト列から取り出した、受け取る形の形式と、`data` の塊の中身のバイト列の組のことである。
+/// @explain WAVの中身とは、WAV のバイト列から取り出した、受け取る形の形式と、`data` の塊の中身のバイト列の組のことである。
 #[derive(Debug)]
 pub(crate) struct WAVの中身<'a> {
     形式: WAVの形式,
@@ -26,7 +26,7 @@ pub(crate) struct WAVの中身<'a> {
 }
 
 impl<'a> WAVの中身<'a> {
-    /// WAV のバイト列を解析する。受け取る形でなければ、どこがどう違うかを表すエラーを返す。
+    /// @explain @contract WAV のバイト列を解析する。受け取る形でなければ、どこがどう違うかを表すエラーを返す。
     pub(crate) fn try_parseバイト列(バイト列: &'a [u8]) -> Result<Self, WAVを読めないError> {
         let mut 形式 = None;
         let mut 標本のバイト列 = None;
@@ -44,7 +44,7 @@ impl<'a> WAVの中身<'a> {
         })
     }
 
-    /// 標本のバイト列を16ビットの整数の標本列に読み替え、音の波形にする。標本の途中で終わっているか、音の波形の不変条件を破るならエラーを返す。
+    /// @explain @contract 標本のバイト列を16ビットの整数の標本列に読み替え、音の波形にする。標本の途中で終わっているか、音の波形の不変条件を破るならエラーを返す。
     pub(crate) fn try_into音の波形(self) -> Result<音の波形, WAVを読めないError> {
         let (標本バイトの組list, 余り) = self.標本のバイト列.as_chunks::<2>();
         if !余り.is_empty() {
@@ -57,7 +57,7 @@ impl<'a> WAVの中身<'a> {
     }
 }
 
-// RIFF の見出し(名前 `RIFF` と長さの宣言)と形式の種類 `WAVE` を解析し、その後ろの本体を返す。長さの宣言より後ろのバイトは読まない。
+// @explain @contract RIFF の見出し(名前 `RIFF` と長さの宣言)と形式の種類 `WAVE` を解析し、その後ろの本体を返す。長さの宣言より後ろのバイトは読まない。
 fn try_parse_riffの見出し(バイト列: &[u8]) -> Result<&[u8], WAVを読めないError> {
     let 見出し = リトルエンディアンのバイト列::new(バイト列);
     if 見出し.塊の名前(0) != Some(*b"RIFF") {

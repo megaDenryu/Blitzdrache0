@@ -1,10 +1,10 @@
-//! XPBDの並列方式の計測(Issue #35)のGPU境界型。blitz_simが`gpuレイアウト::xpbd`の契約で作ったバイト列と、
+//! @explain @coupled @contract XPBDの並列方式の計測(Issue #35)のGPU境界型。blitz_simが`gpuレイアウト::xpbd`の契約で作ったバイト列と、
 //! 彩色の区間と、方式の別を検証付きで保持する。バイト列のレイアウトは`shaders/xpbd_step.slang`冒頭の表と一致する
 //! (点16バイト・拘束16バイト・隣接の区間4バイト×(点の数+1)・隣接の項目4バイト×(拘束の数×2))。
 
 use thiserror::Error;
 
-/// 比べる3つの並列方式(判断7)。
+/// @explain 比べる3つの並列方式(判断7)。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum XPBD並列方式 {
     原子加算,
@@ -12,7 +12,7 @@ pub enum XPBD並列方式 {
     二段階,
 }
 
-/// 彩色の1色が占める、拘束の並びの中の連続した区間。
+/// @explain 彩色の1色が占める、拘束の並びの中の連続した区間。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct XPBD彩色の区間 {
     pub 開始: u32,
@@ -29,7 +29,7 @@ pub enum XPBD計測素材の生成Error {
     空のグラフ { 点の数: u32, 拘束の数: u32 },
 }
 
-/// 拘束グラフ1つぶんのGPU入力。彩色の区間はグラフ彩色の方式だけが読み、他の方式では空でよい。
+/// @explain @contract 拘束グラフ1つぶんのGPU入力。彩色の区間はグラフ彩色の方式だけが読み、他の方式では空でよい。
 #[derive(Debug, Clone)]
 pub struct XPBD計測素材 {
     pub(crate) 点の状態バイト列: Vec<u8>,

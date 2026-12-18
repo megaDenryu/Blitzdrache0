@@ -1,4 +1,4 @@
-//! blitz_assemblyの仕様の回帰テスト。テストの関数は、説明書 `_doc/設計/エンジンのAPI/blitz_assemblyのAPI.md` の仕様の1文を名前にし、`参照:` で節を指す。
+//! @explain @see blitz_assemblyの仕様の回帰テスト。テストの関数は、説明書 `_doc/設計/エンジンのAPI/blitz_assemblyのAPI.md` の仕様の1文を名前にし、`参照:` で節を指す。
 
 #[path = "仕様/拒まれる見本test準備.rs"]
 mod 拒まれる見本test準備;

@@ -1,21 +1,21 @@
-//! 目標拘束のバッチの1本を指す添字の、GPU境界向けの写し。`blitz_sim::拘束グラフ::目標拘束添字`と同じ値を運ぶが、
+//! @coupled @explain 目標拘束のバッチの1本を指す添字の、GPU境界向けの写し。`blitz_sim::拘束グラフ::目標拘束添字`と同じ値を運ぶが、
 //! blitz_renderはblitz_simに依存しないため型を共有せず、`布の彩色の区間`と同じく値だけを写す(写すのはblitz_appの目標拘束を組む工程である)。
 //! 生値へ落とすのは目標の更新対応のバイト列化(`vulkan::cloth::buffers`の目標拘束のバッファの生成)だけである。
 
 use std::fmt;
 
-/// 目標拘束の添字。列は目標拘束の引数バイト列の拘束の順である。
+/// @explain 目標拘束の添字。列は目標拘束の引数バイト列の拘束の順である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(transparent)]
 pub struct 布の目標拘束添字(u32);
 
 impl 布の目標拘束添字 {
-    /// blitz_simの目標拘束添字の値から写す。
+    /// @explain blitz_simの目標拘束添字の値から写す。
     pub const fn new(値: u32) -> Self {
         Self(値)
     }
 
-    /// GPUのバイト列へ書く境界向けの生値。
+    /// @explain GPUのバイト列へ書く境界向けの生値。
     pub fn 値(self) -> u32 {
         self.0
     }

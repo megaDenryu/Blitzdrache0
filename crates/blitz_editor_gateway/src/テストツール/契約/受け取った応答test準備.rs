@@ -1,4 +1,4 @@
-//! 受け取った応答の準備。手書きの要求が受けた HTTP の応答の状態の番号を読み、続けて本文を JSON として読む。
+//! @explain 受け取った応答の準備。手書きの要求が受けた HTTP の応答の状態の番号を読み、続けて本文を JSON として読む。
 #![allow(clippy::unwrap_used)]
 
 use std::io::{BufRead, BufReader, Read};
@@ -21,7 +21,7 @@ impl 受け取った応答 {
         self.状態の番号
     }
 
-    /// ヘッダーを読み飛ばし、サーバーが接続を閉じるまでの本文を JSON として読む。JSON でない本文は文字列の値に、空の本文は null にする。
+    /// @explain @contract ヘッダーを読み飛ばし、サーバーが接続を閉じるまでの本文を JSON として読む。JSON でない本文は文字列の値に、空の本文は null にする。
     pub(crate) fn into本文のjson(mut self) -> serde_json::Value {
         self.ヘッダーを読み飛ばす();
         let mut 本文 = String::new();

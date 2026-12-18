@@ -1,10 +1,10 @@
-//! 進行の時点: 今の章と今の時間帯の組。
+//! @explain 進行の時点: 今の章と今の時間帯の組。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{時間帯の番号, 章の番号};
 
-/// 進行の時点とは、物語が今どの章のどの時間帯にいるかを、章の番号と時間帯の番号の組で表す値のことである。
+/// @explain 進行の時点とは、物語が今どの章のどの時間帯にいるかを、章の番号と時間帯の番号の組で表す値のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct 進行の時点 {
     章: 章の番号,

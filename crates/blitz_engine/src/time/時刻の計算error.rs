@@ -1,4 +1,4 @@
-//! 時刻の型が拒む入力を表す型付きエラー。
+//! @explain 時刻の型が拒む入力を表す型付きエラー。
 
 use blitz_math::単位変換Error;
 use thiserror::Error;

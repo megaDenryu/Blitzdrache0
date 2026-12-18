@@ -1,4 +1,4 @@
-//! HDR中間画像・メモリ確保・画像ビュー生成の内部実装(depth/create.rsと同じ様式)。
+//! @explain HDR中間画像・メモリ確保・画像ビュー生成の内部実装(depth/create.rsと同じ様式)。
 
 use ash::vk;
 
@@ -14,7 +14,7 @@ impl HDRターゲット {
         let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
             Ok(memory) => memory,
             Err(エラー) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 return Err(エラー);
             }
@@ -22,7 +22,7 @@ impl HDRターゲット {
         let 画像ビュー = match try_画像ビューを作る(確保係, 画像) {
             Ok(view) => view,
             Err(エラー) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 device.メモリを解放する(memory);
                 return Err(エラー);
@@ -45,7 +45,7 @@ fn try_hdr中間画像を作る(確保係: &GPU資源の確保係<'_>, 寸法: v
         .array_layers(1)
         .samples(vk::SampleCountFlags::TYPE_1)
         .tiling(vk::ImageTiling::OPTIMAL)
-        // TRANSFER_SRCを常に付けるのは、圧縮前のHDRの読み戻し(検収用)がこの画像を転送元にするためである。用途の追加は画素の値を1つも変えない。
+        // @purpose @explain TRANSFER_SRCを常に付けるのは、圧縮前のHDRの読み戻し(検収用)がこの画像を転送元にするためである。用途の追加は画素の値を1つも変えない。
         .usage(vk::ImageUsageFlags::COLOR_ATTACHMENT | vk::ImageUsageFlags::SAMPLED | vk::ImageUsageFlags::TRANSFER_SRC)
         .sharing_mode(vk::SharingMode::EXCLUSIVE)
         .initial_layout(vk::ImageLayout::UNDEFINED);

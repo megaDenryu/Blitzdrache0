@@ -1,4 +1,4 @@
-//! 接続元の申告。要求が申告した Host と Origin を集め、接続を通してよいかを検査する。
+//! @explain 接続元の申告。要求が申告した Host と Origin を集め、接続を通してよいかを検査する。
 
 use axum::http::header::{HOST, ORIGIN};
 use axum::http::{HeaderMap, Uri};
@@ -14,7 +14,7 @@ enum ヘッダーの申告 {
 }
 
 impl ヘッダーの申告 {
-    // ヘッダーが複数ある、または文字として読めないときは読めないとする。
+    // @contract ヘッダーが複数ある、または文字として読めないときは読めないとする。
     fn fromヘッダー(ヘッダー一覧: &HeaderMap, 名前: &axum::http::HeaderName) -> Self {
         let mut 値の列 = ヘッダー一覧.get_all(名前).iter();
         match (値の列.next(), 値の列.next()) {
@@ -25,7 +25,7 @@ impl ヘッダーの申告 {
     }
 }
 
-/// 接続元の申告とは、要求が申告した Host と Origin の組のことである。
+/// @proof 接続元の申告とは、要求が申告した Host と Origin の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 接続元の申告 {
     host: ヘッダーの申告,
@@ -33,7 +33,7 @@ pub(crate) struct 接続元の申告 {
 }
 
 impl 接続元の申告 {
-    /// 要求のヘッダーと URI から集める。HTTP/2 のように Host ヘッダーが無い要求は、URI の権限を Host とみなす。
+    /// @external @explain 要求のヘッダーと URI から集める。HTTP/2 のように Host ヘッダーが無い要求は、URI の権限を Host とみなす。
     pub(crate) fn fromヘッダーとuri(ヘッダー一覧: &HeaderMap, uri: &Uri) -> Self {
         let host = match (ヘッダーの申告::fromヘッダー(ヘッダー一覧, &HOST), uri.authority()) {
             (ヘッダーの申告::無し, Some(権限)) => ヘッダーの申告::一つ(権限.as_str().to_string()),
@@ -45,7 +45,7 @@ impl 接続元の申告 {
         }
     }
 
-    /// Host が IP アドレスか localhost であり、Origin があれば Origin のホストと番号が Host と一致するときだけ通す。Origin が無ければ通す。
+    /// @contract Host が IP アドレスか localhost であり、Origin があれば Origin のホストと番号が Host と一致するときだけ通す。Origin が無ければ通す。
     pub(crate) fn try_検査する(&self) -> Result<(), 接続を断る理由> {
         let host表記 = match &self.host {
             ヘッダーの申告::一つ(表記) => 表記,

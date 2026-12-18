@@ -1,4 +1,4 @@
-//! プレハブの内容を、各列の順序を保って書く。
+//! @contract プレハブの内容を、各列の順序を保って書く。
 
 use super::super::scene::bytes::書込先;
 use super::super::scene::要素の書き込み::{try_プリミティブ付きメッシュを書く, try_版5のテクスチャを書く, try_行列を書く};

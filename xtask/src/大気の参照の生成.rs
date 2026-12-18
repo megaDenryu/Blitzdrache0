@@ -1,4 +1,4 @@
-//! Bruneton 2017実装のCPU参照から、大気の物理量の期待値を焼く工程。
+//! @external @see @explain @contract Bruneton 2017実装のCPU参照から、大気の物理量の期待値を焼く工程。
 //! 受け取るのは`precomputed_atmospheric_scattering`の作業コピーのパス、書き出すのは
 //! `crates/blitz_render/data/bruneton_reference.txt`である。
 //!
@@ -33,21 +33,21 @@ use blitz_file::絶対ディレクトリパス;
 use error::大気の期待値の焼き出しError;
 
 blitz_file::パスの木! {
-    /// 大気の参照実装(`precomputed_atmospheric_scattering`)の作業コピーの中で、焼き出しが読むもの。
+    /// @explain 大気の参照実装(`precomputed_atmospheric_scattering`)の作業コピーの中で、焼き出しが読むもの。
     参照実装の作業コピーのパス {
-        /// 大気の数学。
+        /// @explain 大気の数学。
         大気: ディレクトリ(参照実装の大気のパス) = "atmosphere" {
-            /// GLSL の関数。
+            /// @explain GLSL の関数。
             関数: ファイル = "functions.glsl",
-            /// 参照の C++ の実装。
+            /// @explain 参照の C++ の実装。
             参照: ディレクトリ(参照実装の参照のパス) = "reference" {
-                /// GLSL を C++ として取り込む関数。
+                /// @explain GLSL を C++ として取り込む関数。
                 関数: ファイル = "functions.cc",
             },
         },
-        /// 外部の部分モジュール。
+        /// @explain 外部の部分モジュール。
         外部: ディレクトリ(参照実装の外部のパス) = "external" {
-            /// 単位付き数値ライブラリの部分モジュール。
+            /// @explain 単位付き数値ライブラリの部分モジュール。
             単位付き数値: ディレクトリ(単位付き数値の部分モジュールのパス) = "dimensional_types" {
                 数学: ディレクトリ(単位付き数値の数学のパス) = "math" {
                     スカラー: ファイル = "scalar.h",

@@ -1,4 +1,4 @@
-//! 設計オントロジーの構文検査。`blitz_design` のトレイトを実装した型が、コンパイラが強制しない設計規則を守っているかを、
+//! @explain @contract @purpose @external @coupled @see 設計オントロジーの構文検査。`blitz_design` のトレイトを実装した型が、コンパイラが強制しない設計規則を守っているかを、
 //! `crates` 配下の各クレートの `src` の下の全 `.rs` を横断して検査する。受け取るのは無し、返すのは違反一覧か、ソースを読めなかった理由である。
 //!
 //! 検査する規則: `MCommand` は enum である。`MStateMachineReadOnlyInput` は struct である。`MCommandTuple` は struct であり、フィールドの型はどれも `MCommand` を名乗る型である(`命令の組の検査.rs`)。`MResult` を実装する型は enum である(正本 `blitz_design` の `設計解釈マーカー.rs` が持つ完全に修飾した `std::result::Result` への包括の実装だけが定義をたどらない特例)。`M不変Data` またはデータの役割(`MStateMachineCommandInput`・`MCommand`・`MCommandTuple`・`MModelEvent`・`MStateMachineReadOnlyInput`・`MModelState`・`MUninterpretedInput`・`MRawInput`・`MNormalizedInput`・`M観測結果`)と `M共有される不変Data` を実装する型の定義は

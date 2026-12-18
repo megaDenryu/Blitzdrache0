@@ -1,4 +1,4 @@
-//! blitz_mathの法則の回帰テスト。
+//! @contract blitz_mathの法則の回帰テスト。
 
 #[path = "法則/三つの軸を重ねる回転.rs"]
 mod 三つの軸を重ねる回転;

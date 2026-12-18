@@ -1,4 +1,4 @@
-//! 画像の復号: PNG か JPEG のバイト列を解析して、EXIF の向きを反映した行順の画素を作る計算。
+//! @explain @external @purpose @see @contract 画像の復号: PNG か JPEG のバイト列を解析して、EXIF の向きを反映した行順の画素を作る計算。
 //! 根拠(`.claude/規約/コード/分割.md` の切り出しの根拠義務の条5): バイト列を受けて行順の画素を返す1つの計算であり、画像の形の中で外部のクレート `image` を呼ぶのはこのファイルだけである(保存の形の区画の PNG は `保存の形/符号化した区画def.rs` が持つ)。区画に切るのは `画像def.rs` が行う。
 //! 寸法は、復号の前にファイルのヘッダだけを読んで確認する。復号した後に確認すると、20000 四方の PNG を選んだとき、断る前に約 1.6 GB を確保するためである。EXIF の向きは、復号した後に反映する(境目の契約の設計の判断12)。
 
@@ -8,7 +8,7 @@ use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader};
 
 use super::{画像の寸法, 画像の復号Error, 行順の画素};
 
-// バイト列の形式を判定し、ヘッダから読んだ寸法が範囲内か確認してから復号し、EXIF の向きを反映した行順の画素を返す。
+// @explain @contract バイト列の形式を判定し、ヘッダから読んだ寸法が範囲内か確認してから復号し、EXIF の向きを反映した行順の画素を返す。
 // 向きを反映すると幅と高さが入れ替わることがあるが、寸法の上限は幅と高さで同じなので、ヘッダの寸法が上限に収まれば反映後の寸法も収まる。
 pub(super) fn try_parse符号化したバイト列(バイト列: &[u8]) -> Result<行順の画素, 画像の復号Error> {
     let 形式 = try_画像の形式を判定する(バイト列)?;
@@ -23,7 +23,7 @@ pub(super) fn try_parse符号化したバイト列(バイト列: &[u8]) -> Resul
     Ok(行順の画素::from寸法と画素(寸法, 画素.into_raw()))
 }
 
-// バイト列の先頭から形式を判定する。PNG と JPEG のどちらでもなければ断る。
+// @explain バイト列の先頭から形式を判定する。PNG と JPEG のどちらでもなければ断る。
 fn try_画像の形式を判定する(バイト列: &[u8]) -> Result<ImageFormat, 画像の復号Error> {
     let 画像読み込み器 = ImageReader::new(Cursor::new(バイト列)).with_guessed_format().map_err(|理由| 画像の復号Error::復号に失敗した { 理由: 理由.to_string() })?;
     match 画像読み込み器.format() {

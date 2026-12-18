@@ -1,4 +1,4 @@
-//! slangの構造体の宣言から、各フィールドの開始位置と全体のバイト長を読み取る工程。
+//! @explain @contract @external slangの構造体の宣言から、各フィールドの開始位置と全体のバイト長を読み取る工程。
 //! 受け取るのはslangの原文と構造体名、返すのはフィールド名と開始位置の並びとバイト長である。
 //! シェーダー定数・個体レコード・材質レコード・描画定数の各検査がこの1つの読み取りを共有する。
 //!
@@ -46,7 +46,7 @@ pub(crate) fn 読み取る(原文: &str, 構造体名: &str) -> Result<シェー
     Err(シェーダー構造体の読み取りError::宣言が閉じていない { 構造体名: 構造体名.to_string() })
 }
 
-/// 「[column_major] 型 名前[個数];」の1行から、フィールド名と占めるバイト数を求める。
+/// @explain 「[column_major] 型 名前[個数];」の1行から、フィールド名と占めるバイト数を求める。
 fn フィールドを読む(行: &str) -> Result<(String, usize), シェーダー構造体の読み取りError> {
     let 語一覧: Vec<&str> = 行.trim_end_matches(';').split_whitespace().skip_while(|語| *語 == "column_major").collect();
     let [型, 宣言子] = 語一覧.as_slice() else {

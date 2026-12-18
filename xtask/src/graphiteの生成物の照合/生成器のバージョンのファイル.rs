@@ -1,4 +1,4 @@
-//! 入れた生成器の確認とは、Cargo.lock と cargo が入れた道具の記録の2つのファイルの場所を保持し、それを読んで、入れた生成器が Cargo.lock の固定した
+//! @explain @purpose @external @contract 入れた生成器の確認とは、Cargo.lock と cargo が入れた道具の記録の2つのファイルの場所を保持し、それを読んで、入れた生成器が Cargo.lock の固定した
 //! graphite のコミットから作られているかを確かめる係のことである。本文の読み方と比べ方は `xtask/src/graphiteの生成物の照合/生成器のバージョン.rs` が持ち、ここはファイルを読む境界だけを持つ。
 //! cargo フォルダーは環境変数 `CARGO_HOME` を、無ければ利用者のホームの `.cargo` を使う(cargo 自身と同じ決め方である)。環境変数を読むのはここだけである。
 //! 注意: この確かめ方には3つの限界がある。cargo の内部ファイル `.crates.toml` を読むため、cargo がその書式を変えると読めなくなる。
@@ -12,17 +12,17 @@ use super::生成器のバージョン::Graphiteの固定バージョン;
 use crate::リポジトリのパス::リポジトリの中のパス;
 
 blitz_file::パスの木! {
-    /// cargo が入れた道具を置く cargo フォルダーの中身。
+    /// @explain cargo が入れた道具を置く cargo フォルダーの中身。
     Cargoフォルダーのパス {
-        /// cargo が入れた道具の出どころを書き残すファイル。
+        /// @explain cargo が入れた道具の出どころを書き残すファイル。
         入れた道具の記録: ファイル = ".crates.toml",
     }
 }
 
 blitz_file::パスの木! {
-    /// 利用者のホームの中で、cargo が既定フォルダーにするもの。
+    /// @explain 利用者のホームの中で、cargo が既定フォルダーにするもの。
     利用者のホームのパス {
-        /// 環境変数 `CARGO_HOME` が無いときの cargo フォルダー。
+        /// @explain 環境変数 `CARGO_HOME` が無いときの cargo フォルダー。
         cargoフォルダー: ディレクトリ(Cargoフォルダーのパス) = ".cargo",
     }
 }
@@ -49,7 +49,7 @@ impl 入れた生成器の確認 {
         })
     }
 
-    // Cargo.lock の固定のバージョンと、cargo が入れた生成器の記録の出どころを照らす。記録のファイルが無いことは、生成器が1つも入っていないことと同じに扱う。
+    // @explain Cargo.lock の固定のバージョンと、cargo が入れた生成器の記録の出どころを照らす。記録のファイルが無いことは、生成器が1つも入っていないことと同じに扱う。
     pub(super) fn check固定のバージョン(&self) -> Result<(), Graphiteの生成物の照合Error> {
         let 本文 = self.依存のバージョンを固定したファイル.try_read文字列().map_err(|誤り| Graphiteの生成物の照合Error::ファイルを読めなかった {
             パス: self.依存のバージョンを固定したファイル.to_string(),

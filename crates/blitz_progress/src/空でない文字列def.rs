@@ -1,10 +1,10 @@
-//! 空でない文字列: 章の名前と時間帯の名前が共通で持つ、空でも空白だけでもない文字列。
+//! @proof 空でない文字列: 章の名前と時間帯の名前が共通で持つ、空でも空白だけでもない文字列。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::進行の名前の生成Error;
 
-/// 空でない文字列とは、空でも空白(全角を含む Unicode の空白)だけでもない文字列のことである。前後の空白・全角と半角・Unicode の正規化を揃えず、文字どおりに持つ。
+/// @proof @contract 空でない文字列とは、空でも空白(全角を含む Unicode の空白)だけでもない文字列のことである。前後の空白・全角と半角・Unicode の正規化を揃えず、文字どおりに持つ。
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub(crate) struct 空でない文字列 {
     文字列: String,

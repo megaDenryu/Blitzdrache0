@@ -1,4 +1,4 @@
-//! 主慣性の生成が拒む非有限の成分。
+//! @contract 主慣性の生成が拒む非有限の成分。
 
 use blitz_math::キログラム平方メートル;
 use thiserror::Error;

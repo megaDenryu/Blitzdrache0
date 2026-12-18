@@ -1,4 +1,4 @@
-//! 旧クライアントのシート配列と、変更箇所だけを送るオブジェクトを受け付ける。
+//! @explain 旧クライアントのシート配列と、変更箇所だけを送るオブジェクトを受け付ける。
 
 use blitz_spec_editing_core::{仕様データの置き換えCommand, 仕様データの部分変更, 仕様行の差し替え};
 use serde::Deserialize;
@@ -9,14 +9,14 @@ use crate::仕様データの素データ;
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(untagged, deny_unknown_fields)]
 pub enum 仕様編集のコマンド素データ {
-    /// 従来の全体置換。
+    /// @explain 従来の全体置換。
     全体(仕様データの素データ),
-    /// 行を差し替え、自動 ID を振り直す。
+    /// @explain 行を差し替え、自動 ID を振り直す。
     行 {
         #[cfg_attr(feature = "typescript", ts(type = "{ シート位置: number; バリアント位置: number; 開始: number; 削除数: number; 挿入: 仕様バリアント素データ['rows'] }"))]
         行の差し替え: 仕様行の差し替え,
     },
-    /// 個々の変更は列の順に当たり、結果は一度に確定する。
+    /// @contract 個々の変更は列の順に当たり、結果は一度に確定する。
     部分 {
         #[cfg_attr(
             feature = "typescript",

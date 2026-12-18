@@ -1,4 +1,4 @@
-//! 目録を作るとき、trait の識別子と名前が重ならず、型が実装を宣言した trait が目録に載ることを検査する。
+//! @explain @contract 目録を作るとき、trait の識別子と名前が重ならず、型が実装を宣言した trait が目録に載ることを検査する。
 
 use std::collections::BTreeSet;
 

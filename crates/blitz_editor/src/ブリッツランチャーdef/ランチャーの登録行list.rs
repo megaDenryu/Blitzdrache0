@@ -5,12 +5,12 @@ use blitz_design::M不変Data;
 use blitz_editor_core::絶対ディレクトリパス;
 use blitz_editor_view::ブリッツランチャーの画面def::{ランチャーの行の番号, ランチャーの表示行};
 
-/// ランチャーの登録行Listとは、一覧から作った登録行を、最後に開いた時刻の新しい順に並べたもののことである。
+/// @explain ランチャーの登録行Listとは、一覧から作った登録行を、最後に開いた時刻の新しい順に並べたもののことである。
 #[derive(Clone)]
 pub(super) struct ランチャーの登録行List(Vec<ランチャーの登録行>);
 impl M不変Data for ランチャーの登録行List {}
 impl ランチャーの登録行List {
-    /// 一覧の各行のフォルダーと目印を確認して作る。ファイルは読まない。
+    /// @explain 一覧の各行のフォルダーと目印を確認して作る。ファイルは読まない。
     pub(super) fn from一覧(一覧: &ブリッツランチャーのプロジェクトの一覧) -> Self {
         let 行list = 一覧.新しい順の行().into_iter().enumerate().map(|(番号, 行)| ランチャーの登録行::from一覧の行(ランチャーの行の番号::from表示順(番号), 行)).collect();
         Self(行list)

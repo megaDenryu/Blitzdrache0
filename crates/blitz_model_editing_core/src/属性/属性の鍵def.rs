@@ -1,10 +1,10 @@
-//! 属性の鍵: 属性を指す、名前と領域の組。
+//! @explain 属性の鍵: 属性を指す、名前と領域の組。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{属性の名前, 属性の領域};
 
-/// 属性の鍵とは、メッシュが持つ属性1つを指す、属性の名前と属性の領域の組のことである。同じ名前でも領域が違えば別の属性である。
+/// @explain 属性の鍵とは、メッシュが持つ属性1つを指す、属性の名前と属性の領域の組のことである。同じ名前でも領域が違えば別の属性である。
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct 属性の鍵 {
     名前: 属性の名前,

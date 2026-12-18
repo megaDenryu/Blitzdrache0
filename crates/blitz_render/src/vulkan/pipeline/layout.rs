@@ -1,4 +1,4 @@
-//! パイプラインが宣言するディスクリプタセットの列とプッシュ定数の範囲を、1つのVkPipelineLayoutとして所有する資源型。
+//! @purpose @explain @coupled @contract パイプラインが宣言するディスクリプタセットの列とプッシュ定数の範囲を、1つのVkPipelineLayoutとして所有する資源型。
 //! 誰がこのレイアウトを持つかは呼び出し元が決め、ここは確保と破棄の対だけを引き受ける。
 //!
 //! パイプラインの生成から分けるのは、1つのレイアウトを複数のパイプラインが共有するためである。
@@ -18,7 +18,7 @@ impl パイプラインレイアウト {
     pub(crate) fn try_確保する(確保係: &GPU資源の確保係<'_>, ディスクリプタlayout一覧: &[vk::DescriptorSetLayout], プッシュ定数範囲: vk::PushConstantRange) -> Result<Self, レンダラーError> {
         let プッシュ定数範囲一覧 = [プッシュ定数範囲];
         let create_info = vk::PipelineLayoutCreateInfo::default().set_layouts(ディスクリプタlayout一覧).push_constant_ranges(&プッシュ定数範囲一覧);
-        // 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
+        // @safety 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
         Ok(Self(unsafe { 確保係.論理デバイス().create_pipeline_layout(&create_info, None)? }))
     }
 
@@ -26,9 +26,9 @@ impl パイプラインレイアウト {
         self.0
     }
 
-    /// 前提: このレイアウトを参照するパイプラインをすべて破棄した後に呼ぶ。
+    /// @contract 前提: このレイアウトを参照するパイプラインをすべて破棄した後に呼ぶ。
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: レイアウトはSelfが唯一の所有者であり、参照するパイプラインが残っていないことを呼び出し元が保証する。
+        // @safety 安全性: レイアウトはSelfが唯一の所有者であり、参照するパイプラインが残っていないことを呼び出し元が保証する。
         unsafe { device.destroy_pipeline_layout(self.0, None) };
     }
 }

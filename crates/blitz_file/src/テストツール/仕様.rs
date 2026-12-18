@@ -1,4 +1,4 @@
-//! blitz_fileの仕様の回帰テスト。
+//! @explain blitz_fileの仕様の回帰テスト。
 
 #[path = "仕様/パスの木.rs"]
 mod パスの木;

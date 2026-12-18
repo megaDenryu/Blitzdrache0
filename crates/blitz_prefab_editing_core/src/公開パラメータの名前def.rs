@@ -1,4 +1,4 @@
-//! 表示名を読み込むときも利用者が付ける名前の規則を使う。
+//! @coupled 表示名を読み込むときも利用者が付ける名前の規則を使う。
 use blitz_model_editing_core::{利用者が付ける名前, 利用者が付ける名前の生成Error};
 use serde::{Deserialize, Serialize};
 
@@ -6,11 +6,11 @@ use serde::{Deserialize, Serialize};
 #[serde(try_from = "String", into = "String")]
 pub struct 公開パラメータの名前(利用者が付ける名前);
 impl 公開パラメータの名前 {
-    /// 空、制御文字、64文字を超えた名前を断る。
+    /// @contract 空、制御文字、64文字を超えた名前を断る。
     pub fn try_from文字列(文字列: &str) -> Result<Self, 利用者が付ける名前の生成Error> {
         利用者が付ける名前::try_from文字列(文字列).map(Self)
     }
-    /// 画面に表示する文字列。
+    /// @proof 画面に表示する文字列。
     pub fn 文字列(&self) -> &str {
         self.0.文字列()
     }

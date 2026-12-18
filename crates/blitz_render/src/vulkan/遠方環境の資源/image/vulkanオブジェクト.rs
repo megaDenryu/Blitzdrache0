@@ -1,4 +1,4 @@
-//! 遠方環境の立方体画像とそのビューがVulkanのどういう物体かの宣言。受け取るのは一辺とビューの種別、
+//! @explain @purpose @external 遠方環境の立方体画像とそのビューがVulkanのどういう物体かの宣言。受け取るのは一辺とビューの種別、
 //! 返すのは生成した画像またはビューである。生成の順序と失敗したときの巻き戻しは`create`が持つ。
 //!
 //! 用途にSTORAGEとSAMPLEDとTRANSFER_SRCとTRANSFER_DSTを立てるのは、コンピュートが書き、後段のパスがサンプラーで読み、
@@ -11,7 +11,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::大気のベイク済み画像の資源::image::大気のベイク済み画像形式;
 
-/// 立方体互換の旗を立てるのは、同じ画像から立方体ビューを作るためである。旗が無いと立方体ビューの生成が失敗する。
+/// @purpose @external 立方体互換の旗を立てるのは、同じ画像から立方体ビューを作るためである。旗が無いと立方体ビューの生成が失敗する。
 pub(super) fn try_遠方環境の立方体画像を作る(確保係: &GPU資源の確保係<'_>, 面の一辺: u32) -> Result<vk::Image, レンダラーError> {
     let 範囲 = vk::Extent3D {
         width: 面の一辺, height: 面の一辺, depth: 1

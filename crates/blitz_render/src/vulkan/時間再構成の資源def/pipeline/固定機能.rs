@@ -1,4 +1,4 @@
-//! カラー添付を2枚か3枚持つ全画面三角形パイプラインの固定機能ステートとパイプラインレイアウトの構築。
+//! @explain @contract @external カラー添付を2枚か3枚持つ全画面三角形パイプラインの固定機能ステートとパイプラインレイアウトの構築。
 //! 受け取るのはセットレイアウトと2つのシェーダーモジュールと履歴の組の種類、返すのはパイプラインとそのレイアウトの組である。
 //!
 //! 前提: シェーダーモジュールの生存期間は呼び出し元(`pipeline`)が持ち、ここでは受け取ったモジュールを参照するだけで破棄しない。
@@ -17,7 +17,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::全画面パスのパイプライン::全画面パスのパイプライン;
 
 impl 全画面パスのパイプライン {
-    /// 時間再構成が高ダイナミックレンジの中間画像と履歴の書き側の組(色と奥行き・覆いの割合つきの組だけ覆いの割合)へ同時に書くための全画面パスのパイプラインを組み立てる。
+    /// @explain 時間再構成が高ダイナミックレンジの中間画像と履歴の書き側の組(色と奥行き・覆いの割合つきの組だけ覆いの割合)へ同時に書くための全画面パスのパイプラインを組み立てる。
     pub(super) fn try_from履歴の組とシェーダーモジュール(
         device: &ash::Device,
         セットレイアウト: vk::DescriptorSetLayout,
@@ -53,7 +53,7 @@ impl 全画面パスのパイプライン {
             .dynamic_state(&動的state)
             .layout(layout)
             .push_next(&mut rendering情報);
-        // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
+        // @safety 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
         let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
         Self::try_生成結果から取り出す(device, layout, 生成結果)
     }
@@ -63,6 +63,6 @@ fn try_時間再構成のパイプラインレイアウトを作る(device: &ash
     let 範囲一覧 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::FRAGMENT).offset(0).size(即時定数バイト数)];
     let セット一覧 = [セットレイアウト];
     let 生成情報 = vk::PipelineLayoutCreateInfo::default().set_layouts(&セット一覧).push_constant_ranges(&範囲一覧);
-    // 安全性: deviceは生成済みで有効。生成情報は本関数内で構築した値のみを参照する。
+    // @safety 安全性: deviceは生成済みで有効。生成情報は本関数内で構築した値のみを参照する。
     Ok(unsafe { device.create_pipeline_layout(&生成情報, None)? })
 }

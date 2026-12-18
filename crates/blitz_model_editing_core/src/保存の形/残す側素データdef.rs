@@ -1,4 +1,4 @@
-//! 残す側の保存の形。正の側と負の側の名前で持つ。
+//! @explain 残す側の保存の形。正の側と負の側の名前で持つ。
 
 use serde::{Deserialize, Serialize};
 

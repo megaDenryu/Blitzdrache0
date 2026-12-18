@@ -1,4 +1,4 @@
-//! 最終SPIR-Vの中で、名前の付いた配列変数への参照にNonUniformの装飾が付いているかを数える問い合わせ。
+//! @explain @purpose @see @external 最終SPIR-Vの中で、名前の付いた配列変数への参照にNonUniformの装飾が付いているかを数える問い合わせ。
 //! 受け取るのはSPIR-Vのバイト列と変数名、返すのは「その変数への参照が何件あり、そのうち装飾が付いたものが何件か」である。
 //!
 //! 原文の文字列でなく最終SPIR-Vを見るのは、`NonUniformResourceIndex`が上流で落ちても原文からは分からないためである
@@ -24,7 +24,7 @@ pub(in crate::テストツール::契約) fn try_集計する(spirv: &[u8], 変�
         参照件数: 0, 非一様装飾付きの件数: 0
     };
     for 命令 in &命令list {
-        // OpAccessChainの語は[結果の型, 結果id, 基点id, 添字...]の順に並ぶ。
+        // @external OpAccessChainの語は[結果の型, 結果id, 基点id, 添字...]の順に並ぶ。
         if 命令.命令コード != 命令コード_添字連鎖 || 命令.語一覧.len() < 4 || 命令.語一覧[2] != 対象id {
             continue;
         }

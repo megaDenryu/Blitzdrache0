@@ -1,4 +1,4 @@
-//! `GET /api/建物外形カタログ`: いま有効な版付きカタログを返す。格子を保存するたびに組み直された値へ差し替わる。
+//! @explain @coupled `GET /api/建物外形カタログ`: いま有効な版付きカタログを返す。格子を保存するたびに組み直された値へ差し替わる。
 
 use axum::{Json, extract::State, response::IntoResponse, response::Response};
 

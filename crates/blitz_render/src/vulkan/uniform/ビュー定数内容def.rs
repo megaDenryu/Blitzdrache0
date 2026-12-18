@@ -1,4 +1,4 @@
-//! ビュー定数へ書き込む内容。全シーン描画が同じビューで読む小値だけを持つ。
+//! @explain @purpose @contract @coupled @see ビュー定数へ書き込む内容。全シーン描画が同じビューで読む小値だけを持つ。
 //! std140/HLSL cbufferのどちらでも16バイト境界を跨がないよう、行列以外は全フィールドをvec4単位にそろえて
 //! GPU側(shaders/view_uniform.slangのViewUniform)と1対1に対応させる(判断24)。
 //!

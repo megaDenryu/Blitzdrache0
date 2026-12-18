@@ -1,4 +1,4 @@
-//! 世界の木の確認Error: 世界の木Commandを今の世界の木へ適用できない理由。チャンクの部分木の中の理由は、形を持たない木の確認の理由をそのまま持つ。
+//! @explain 世界の木の確認Error: 世界の木Commandを今の世界の木へ適用できない理由。チャンクの部分木の中の理由は、形を持たない木の確認の理由をそのまま持つ。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, 形を持たない木のコマンドの確認Error, 部分木の差し込みError};

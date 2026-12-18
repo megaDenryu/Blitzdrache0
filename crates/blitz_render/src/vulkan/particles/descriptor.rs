@@ -1,4 +1,4 @@
-//! 粒子ディスクリプタ: コンピュートパイプライン・粒子描画パイプラインの両方が
+//! @explain @purpose @see @contract 粒子ディスクリプタ: コンピュートパイプライン・粒子描画パイプラインの両方が
 //! この1レイアウトを共有する(binding0=ビュー定数、binding3=粒子ストレージバッファ)。
 //! レイアウトは全視点で共有し、セットは視点ごとに`粒子の視点ごとのセット`として持つ。セットが結ぶビュー定数が視点ごとのシェーダー定数だからである。
 //! 粒子の更新は1フレームに1回だけ走り、そのフレームで先頭に描く視点のセットを束縛する。更新はビュー定数を読まないため、どの視点のセットでも結果は同じである。
@@ -22,7 +22,7 @@ pub(crate) struct 粒子ディスクリプタ {
     layout: 宣言から作ったセットレイアウト<2>,
 }
 
-/// 1つの視点の、進行中フレームスロットごとの粒子のセットと、それを割り当てたプール。
+/// @explain 1つの視点の、進行中フレームスロットごとの粒子のセットと、それを割り当てたプール。
 pub(crate) struct 粒子の視点ごとのセット {
     pool: vk::DescriptorPool,
     set一覧: [宣言から割り当てたセット<2>; 進行中フレーム数],
@@ -33,13 +33,13 @@ impl 粒子ディスクリプタ {
         Ok(Self { layout: layout::try_生成する(device)? })
     }
 
-    /// 1つの視点のセットを割り当て、粒子バッファとその視点のビュー定数を結ぶ。
+    /// @explain 1つの視点のセットを割り当て、粒子バッファとその視点のビュー定数を結ぶ。
     pub(crate) fn try_視点ごとのセットを作る(&self, device: &ash::Device, 粒子バッファ: vk::Buffer, シェーダー定数: &フレームシェーダー定数) -> Result<粒子の視点ごとのセット, レンダラーError> {
         let pool = pool::try_粒子のディスクリプタプールを生成する(device)?;
         let set一覧 = match self.layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(set一覧) => set一覧,
             Err(エラー) => {
-                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 return Err(エラー);
             }
@@ -54,7 +54,7 @@ impl 粒子ディスクリプタ {
         self.layout.レイアウトのハンドル()
     }
 
-    /// 注意: このレイアウトから割り当てた全視点のセットを先に破棄する。
+    /// @contract 注意: このレイアウトから割り当てた全視点のセットを先に破棄する。
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
         self.layout.破棄する(device);
     }
@@ -66,7 +66,7 @@ impl 粒子の視点ごとのセット {
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: poolの破棄がsetの解放を暗黙に行う。poolはSelfが唯一の所有者であり、
+        // @safety 安全性: poolの破棄がsetの解放を暗黙に行う。poolはSelfが唯一の所有者であり、
         // 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。
         unsafe { device.destroy_descriptor_pool(self.pool, None) };
     }

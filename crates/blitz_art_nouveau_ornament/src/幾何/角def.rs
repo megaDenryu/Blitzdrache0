@@ -6,7 +6,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use super::ずれ;
 
-/// 角とは、ラジアンで表した回転の量か向きのことである。画面の座標(y は下向き)なので、正の角は時計回りに見える。
+/// @proof @external 角とは、ラジアンで表した回転の量か向きのことである。画面の座標(y は下向き)なので、正の角は時計回りに見える。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 角 {
     ラジアン: f64,
@@ -24,7 +24,7 @@ impl 角 {
         self.ラジアン
     }
 
-    /// ずれの向き。JS の `Math.atan2(y, x)` に当たる。
+    /// @explain @external ずれの向き。JS の `Math.atan2(y, x)` に当たる。
     pub fn fromずれの向き(ずれ: ずれ) -> Self {
         Self::fromラジアン(ずれ.y().atan2(ずれ.x()))
     }

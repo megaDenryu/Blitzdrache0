@@ -1,4 +1,4 @@
-//! `editor_web/dist`の静的配信。ビルド前（distが無い）場合は500番で落とすのではなく、
+//! @explain @rejected `editor_web/dist`の静的配信。ビルド前（distが無い）場合は500番で落とすのではなく、
 //! その旨と対処手順を返す専用の応答にする。
 
 use axum::{Router, http::StatusCode, response::IntoResponse};

@@ -1,4 +1,4 @@
-//! ホストのターゲット名: いま動いている rustc の機械のターゲット名(例: x86_64-pc-windows-msvc)。開発中のビルドは `--target` にこれを渡して、ふだんのビルドと成果物を分ける。
+//! @explain @purpose @external @contract ホストのターゲット名: いま動いている rustc の機械のターゲット名(例: x86_64-pc-windows-msvc)。開発中のビルドは `--target` にこれを渡して、ふだんのビルドと成果物を分ける。
 //!
 //! `rustc -vV` の `host:` の行から読む。ターゲット名の文字列を持つのはこの型だけであり、cargo の引数と rustc の問い合わせの2つの境界でだけ文字列へ戻す。
 
@@ -16,7 +16,7 @@ const ホストの行の前置き: &str = "host: ";
 pub(super) struct ホストのターゲット名(String);
 
 impl ホストのターゲット名 {
-    /// `rustc -vV` の `host:` の行から読む。行が無いか、ターゲット名の形でなければ断る。
+    /// @external @contract `rustc -vV` の `host:` の行から読む。行が無いか、ターゲット名の形でなければ断る。
     pub(super) fn try_from_rustcの出力() -> Result<Self, 外部の道具の呼び出しError> {
         let mut 命令 = Command::new("rustc");
         命令.arg("-vV");

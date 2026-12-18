@@ -1,4 +1,4 @@
-//! blitz_terrain_bakeの回帰テスト。
+//! @explain @contract @purpose blitz_terrain_bakeの回帰テスト。
 //!
 //! 変わらない境界として宣言したクレートの中の項目:
 //! - 地形メッシュの組み立て(`terrain::surface::地形メッシュ組み立て`・`try_calc頂点添字`と`terrain::地形の詳細段諸元def::地形の詳細段諸元`): 詳細段をまたいで辺が揃い、共有辺の頂点が一致する。

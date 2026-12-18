@@ -1,4 +1,4 @@
-//! `GET /api/マテリアル台帳`: 保存済みのマテリアル台帳を返す。未保存なら200番でJSONの`null`を返す。
+//! @explain @contract `GET /api/マテリアル台帳`: 保存済みのマテリアル台帳を返す。未保存なら200番でJSONの`null`を返す。
 
 use axum::{Json, extract::State, response::IntoResponse, response::Response};
 

@@ -1,4 +1,4 @@
-//! 透過率ディスクリプタの生成局面。レイアウト・プール・セットの割当と、束縛先を指す内容の書き込みを行う。
+//! @explain @contract 透過率ディスクリプタの生成局面。レイアウト・プール・セットの割当と、束縛先を指す内容の書き込みを行う。
 //! 呼ばれるのは大気のベイク済み画像一式の組み立て時の1回だけであり、以降のフレームはセットを参照するだけである。
 
 use ash::vk;
@@ -27,7 +27,7 @@ impl 透過率ディスクリプタ {
         let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(set一覧) => set一覧,
             Err(エラー) => {
-                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 layout.破棄する(device);
                 return Err(エラー);
@@ -48,11 +48,11 @@ fn try_プールを作る(device: &ash::Device) -> Result<vk::DescriptorPool, �
     let セット数 = ディスクリプタの共通::セット数();
     let プールサイズ一覧 = 宣言.プールの内訳(セット数);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&プールサイズ一覧);
-    // 安全性: deviceは生成済みで有効。
+    // @safety 安全性: deviceは生成済みで有効。
     Ok(unsafe { device.create_descriptor_pool(&create_info, None)? })
 }
 
-/// 注意: ストレージ画像のレイアウトはGENERALである。レンダーグラフの画像用途「コンピュート書き」が同じレイアウトへ切り替えており、
+/// @coupled 注意: ストレージ画像のレイアウトはGENERALである。レンダーグラフの画像用途「コンピュート書き」が同じレイアウトへ切り替えており、
 /// ここの値とバリアの導出先が食い違うと検証層がレイアウト不一致を報告する。
 fn 書き込む(device: &ash::Device, セット: &宣言から割り当てたセット<2>, シェーダー定数: vk::Buffer, 書き込み先: vk::ImageView) {
     セット.書き込み先(device).並びの位置ごとに結ぶ([

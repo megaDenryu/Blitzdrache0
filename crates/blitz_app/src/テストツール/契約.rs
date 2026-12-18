@@ -1,4 +1,4 @@
-//! blitz_appの契約の回帰テスト。
+//! @explain blitz_appの契約の回帰テスト。
 
 #[path = "契約/uiだけの描画の画素の判定.rs"]
 mod uiだけの描画の画素の判定;

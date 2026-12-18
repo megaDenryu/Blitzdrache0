@@ -1,4 +1,4 @@
-//! winitの`WindowEvent`を`入力状態`へ反映する。カーソル座標のf64→f32変換は
+//! @explain @purpose @contract winitの`WindowEvent`を`入力状態`へ反映する。カーソル座標のf64→f32変換は
 //! winitの`PhysicalPosition::cast`（境界向けの安全な変換API）を使い、asキャストを避ける。
 //! OSが知らせるカーソルの横と縦の組を`提示画像の中のカーソルの位置`へ包むのは、この取り込みの境界だけである。
 //! 包むときに、渡された原点(描く範囲の左上の物理画素)を引き、原点から測った位置にする。ドラッグの差分は原点を引く前の位置どうしで取るため、原点が動いても差分は変わらない。
@@ -10,7 +10,7 @@ use winit::keyboard::PhysicalKey;
 use super::{キーの操作, 入力状態};
 use blitz_render::{提示画像の中のカーソルの位置, 提示画像の中の物理画素の位置};
 
-/// PixelDelta(トラックパッド等)を1行相当のホイール量へ換算する係数。
+/// @explain PixelDelta(トラックパッド等)を1行相当のホイール量へ換算する係数。
 const ピクセルあたりの行相当: f32 = 20.0;
 
 pub(super) fn winitイベントを入力状態へ反映する(状態: &mut 入力状態, event: &WindowEvent, 原点: 提示画像の中の物理画素の位置) {
@@ -55,7 +55,7 @@ fn applyホイール(状態: &mut 入力状態, delta: &MouseScrollDelta) {
     }
 }
 
-// 人がキーを操作したときのイベントをキーの操作にし、台本が与えるキーの操作と同じ道で反映する。
+// @explain 人がキーを操作したときのイベントをキーの操作にし、台本が与えるキーの操作と同じ道で反映する。
 fn applyキー入力(状態: &mut 入力状態, event: &KeyEvent) {
     let PhysicalKey::Code(コード) = event.physical_key else {
         return;

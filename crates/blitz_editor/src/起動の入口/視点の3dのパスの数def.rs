@@ -1,10 +1,10 @@
-//! 1フレームで1つの視点の3Dの絵を描くために走らせたパスの数。
+//! @explain 1フレームで1つの視点の3Dの絵を描くために走らせたパスの数。
 
 use std::fmt::{self, Display};
 
 use blitz_design::{M不変Data, M観測結果};
 
-/// 視点の3Dのパスの数とは、1フレームで1つの視点の3Dの絵を描くために走らせたパスの本数のことである。
+/// @explain 視点の3Dのパスの数とは、1フレームで1つの視点の3Dの絵を描くために走らせたパスの本数のことである。
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 視点の3Dのパスの数(u32);

@@ -1,4 +1,4 @@
-//! パターンを増やし・減らし・付け替える5つの操作コマンドの型契約。いずれもパターンを名乗りで指す。
+//! @explain @purpose @see パターンを増やし・減らし・付け替える5つの操作コマンドの型契約。いずれもパターンを名乗りで指す。
 //!
 //! 名乗りで指すのは、パターンを1つ消したときに他の節の指す先を繰り上げ直す手当てを要求しないためである
 //! (参照: `_doc/設計/楽曲エディター.md`「判断8」)。追加は格子を持たない。新しいパターンの格子は、
@@ -13,7 +13,7 @@ use crate::resource::文字列の確認::check文字列が空でないこと;
 use crate::resource::検証error::資源の確認Error;
 use crate::resource::{コード進行参照, パターンID};
 
-/// パターンを追加するとは、打点の無いパターンを1つ新たに作る操作コマンドのことである。
+/// @explain パターンを追加するとは、打点の無いパターンを1つ新たに作る操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct パターンを追加する {
@@ -47,7 +47,7 @@ pub struct パターンの表示名を変える {
     pub 新しい表示名: String,
 }
 
-/// パターンの小節数を変えるとは、名指したパターンの長さ(小節数)を差し替える操作コマンドのことである。
+/// @explain @contract パターンの小節数を変えるとは、名指したパターンの長さ(小節数)を差し替える操作コマンドのことである。
 /// 格子の寸法を小節数に合わせ直す実装はブラウザの編集モデルが持ち、この型は値の範囲と指し先だけを見る。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]

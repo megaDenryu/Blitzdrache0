@@ -1,4 +1,4 @@
-//! 要求の経路のパーセント符号を、ルーターが経路を照合する前に解く axum の層。経路は日本語のまま登録できる。
+//! @external @explain @contract @see 要求の経路のパーセント符号を、ルーターが経路を照合する前に解く axum の層。経路は日本語のまま登録できる。
 //! axum は届いた生の経路で照合し、符号を解かない。ブラウザは日本語の経路を大文字の符号で送り、他の利用者は小文字の符号や符号化しない文字を送るため、照合の前に1か所で揃える。
 //! 経路区切りの符号(`%2F`・`%5C`)は、解くと経路の構造が変わるため 400 で断る。問い合わせの部分は触らない。
 //! 前例: `crates/editor_server/src/経路正規化アプリdef.rs`。
@@ -8,7 +8,7 @@ use axum::http::{StatusCode, Uri, uri::PathAndQuery};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 
-/// 要求の経路の符号を解いて次の処理へ渡す。解けない経路は 400 で断る。
+/// @explain 要求の経路の符号を解いて次の処理へ渡す。解けない経路は 400 で断る。
 pub(crate) async fn 経路の符号を解く(mut 要求: Request, 次: Next) -> Response {
     match try_符号を解いたuri(要求.uri()) {
         Ok(新しいuri) => {

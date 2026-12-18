@@ -1,4 +1,4 @@
-//! blitz_displayの仕様の回帰テスト。
+//! @explain blitz_displayの仕様の回帰テスト。
 
 #[path = "仕様/uiを描いた範囲.rs"]
 mod uiを描いた範囲;

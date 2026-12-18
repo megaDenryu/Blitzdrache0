@@ -1,4 +1,4 @@
-//! 布の参照計算が拒む入力の包み。
+//! @explain 布の参照計算が拒む入力の包み。
 
 use thiserror::Error;
 

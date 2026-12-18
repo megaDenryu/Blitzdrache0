@@ -1,4 +1,4 @@
-//! 回転のラグランジュ乗数の生成で拒む非有限の入力と計算結果。
+//! @contract 回転のラグランジュ乗数の生成で拒む非有限の入力と計算結果。
 
 use blitz_math::単位の量の生成Error;
 use thiserror::Error;

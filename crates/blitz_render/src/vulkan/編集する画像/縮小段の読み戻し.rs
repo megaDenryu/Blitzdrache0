@@ -1,4 +1,4 @@
-//! 検収の口: 編集する画像の1つの縮小段をホストへ読み戻す工程。受け取るのは確保係と転送実行環境と画像とその寸法と縮小段、返すのはその縮小段の全体の行順のRGBA8である。
+//! @explain @contract 検収の口: 編集する画像の1つの縮小段をホストへ読み戻す工程。受け取るのは確保係と転送実行環境と画像とその寸法と縮小段、返すのはその縮小段の全体の行順のRGBA8である。
 //! 呼ばれるのは検収用読み戻しレンダラーからだけであり、本番のフレームの経路は通らない。画像を読み取り用の配置(SHADER_READ_ONLY_OPTIMAL)から転送元へ切り替えて写し、写し終えたら元の配置へ戻す。
 //! 前提: 呼び出し元がGPUの全作業の完了を待っている(区画の転送と縮小段の作り直しを積んだフレームが終わっている)。
 
@@ -12,7 +12,7 @@ use crate::vulkan::gpu命令の積み先::積み込みを開始したコマン�
 use crate::vulkan::transfer::転送実行環境;
 use crate::編集する画像def::{編集する画像の寸法, 編集する画像の縮小段};
 
-/// 縮小段の全体を、受け皿のホスト可視バッファへ写して読む。受け皿は読み終えたら捨てる。
+/// @explain 縮小段の全体を、受け皿のホスト可視バッファへ写して読む。受け皿は読み終えたら捨てる。
 pub(super) fn try_縮小段を読み戻す(
     確保係: &GPU資源の確保係<'_>, 転送環境: &転送実行環境, 画像: vk::Image, 寸法: 編集する画像の寸法, 縮小段: 編集する画像の縮小段
 ) -> Result<Vec<u8>, レンダラーError> {
@@ -46,7 +46,7 @@ fn try_受け皿へ写して読む(
         .image_subresource(vk::ImageSubresourceLayers::default().aspect_mask(vk::ImageAspectFlags::COLOR).mip_level(縮小段.番号()).base_array_layer(0).layer_count(1))
         .image_offset(縮小段の全体.to_vulkanの左上の角())
         .image_extent(縮小段の全体.to_vulkanの寸法());
-    // 安全性: command_bufferは積み込み中で、縮小段は直前のバリアでTRANSFER_SRC_OPTIMALにある。受け皿は縮小段の全体の画素と同じ長さで確保した。
+    // @safety 安全性: command_bufferは積み込み中で、縮小段は直前のバリアでTRANSFER_SRC_OPTIMALにある。受け皿は縮小段の全体の画素と同じ長さで確保した。
     unsafe {
         積み先
             .論理デバイス()

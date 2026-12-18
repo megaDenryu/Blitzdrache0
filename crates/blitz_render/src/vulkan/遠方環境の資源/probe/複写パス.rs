@@ -1,4 +1,4 @@
-//! 遠方環境の立方体画像の全層をホスト可視バッファへ写す転送パスの宣言。担当する工程は「画像ハンドルと1層の範囲と
+//! @explain @purpose @coupled 遠方環境の立方体画像の全層をホスト可視バッファへ写す転送パスの宣言。担当する工程は「画像ハンドルと1層の範囲と
 //! 層数と受けバッファを受け取り、転送種別のパス宣言を返す」ことである。
 //!
 //! 大気のベイク済み画像のコピーと別の宣言にするのは、こちらが層数を1でなく6で写すためである。
@@ -22,7 +22,7 @@ pub(super) fn 遠方環境のコピーパスを作る(画像: graph::画像ハ�
             let 領域 = [vk::BufferImageCopy::default()
                 .image_subresource(vk::ImageSubresourceLayers::default().aspect_mask(vk::ImageAspectFlags::COLOR).mip_level(0).base_array_layer(0).layer_count(層数))
                 .image_extent(一層の範囲)];
-            // 安全性: command_bufferは命令を積んでいる途中、画像はTRANSFER_SRC_OPTIMALへ切り替え済み(用途宣言からグラフが導く)、
+            // @safety 安全性: command_bufferは命令を積んでいる途中、画像はTRANSFER_SRC_OPTIMALへ切り替え済み(用途宣言からグラフが導く)、
             // 受けバッファは全層ぶんのテクセル数の容量で確保済みである。
             unsafe {
                 積み先と取り出し口

@@ -1,4 +1,4 @@
-//! 会話の場面1件の保存の形。会話の行は `["話者", "文"]` の2要素の配列で書く。
+//! @explain @contract 会話の場面1件の保存の形。会話の行は `["話者", "文"]` の2要素の配列で書く。
 
 use serde::{Deserialize, Serialize};
 
@@ -31,7 +31,7 @@ impl 場面素データ {
         }
     }
 
-    // 場面の位置は、場面の配列の中の0から数えた位置であり、失敗した欄の名前に添える。
+    // @explain 場面の位置は、場面の配列の中の0から数えた位置であり、失敗した欄の名前に添える。
     pub(super) fn try_into会話の場面(self, 場面の位置: usize) -> Result<会話の場面, 人物定義のreadError> {
         let 欄の名前 = |欄: &str| format!("場面{}の{欄}", 場面の位置 + 1);
         let mut 場面 = 会話の場面::new(Self::try_行listから会話を作る(self.会話, &欄の名前("会話"))?);
@@ -52,7 +52,7 @@ impl 場面素データ {
         会話.行list().iter().map(|行| 改行なしで書く::new((行.話者().文字列().to_owned(), 行.文().文字列().to_owned()))).collect()
     }
 
-    // 欄は、失敗の欄の名前に使う、会話の欄の名前である。
+    // @explain 欄は、失敗の欄の名前に使う、会話の欄の名前である。
     fn try_行listから会話を作る(行list: Vec<改行なしで書く<(String, String)>>, 欄: &str) -> Result<会話, 人物定義のreadError> {
         let 行list = 行list
             .into_iter()

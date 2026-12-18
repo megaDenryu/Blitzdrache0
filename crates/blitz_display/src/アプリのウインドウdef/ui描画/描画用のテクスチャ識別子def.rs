@@ -1,4 +1,4 @@
-//! egui の画像の区別と描画用 ID の符号化を担う。Managed(0) の判定はこの型の構築時に行い、ミラーとメッシュは同じ識別子を使う。
+//! @explain @contract @coupled egui の画像の区別と描画用 ID の符号化を担う。Managed(0) の判定はこの型の構築時に行い、ミラーとメッシュは同じ識別子を使う。
 //! 符号化した値を4で割った余りは、共有の Managed が0、User が1、倍率別のグリフアトラスが2である。共有の番号は u64::MAX / 4 以下でなければならない。
 
 use blitz_design::{MValueObject, M不変Data};
@@ -14,7 +14,7 @@ enum テクスチャKind {
 impl M不変Data for テクスチャKind {}
 impl MValueObject for テクスチャKind {}
 
-// 描画用のテクスチャ識別子とは、共有する画像か倍率別のグリフアトラスかを区別し、描画用 ID への変換を持つ値である。
+// @explain 描画用のテクスチャ識別子とは、共有する画像か倍率別のグリフアトラスかを区別し、描画用 ID への変換を持つ値である。
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) struct 描画用のテクスチャ識別子 {
     種類: テクスチャKind,

@@ -1,4 +1,4 @@
-//! ディスクリプタを書き込む先。割り当て済みの1つのディスクリプタセットと、そのセットを割り当てた論理デバイスの組である。
+//! @explain @purpose @see @contract ディスクリプタを書き込む先。割り当て済みの1つのディスクリプタセットと、そのセットを割り当てた論理デバイスの組である。
 //!
 //! 2つを組で持つのは、書き込みの工程へ論理デバイスとセットを別々に渡すと、別の役割のセットと組み合わせた呼び出しが
 //! 署名の上で成立してしまうためである。役割ごとのセットは、この組を包んだ自分の型を持ち、自分が持つ束縛番号だけを結ぶ
@@ -20,7 +20,7 @@ pub(super) struct ディスクリプタの書き込み先<'書き込み> {
 }
 
 impl<'書き込み> ディスクリプタの書き込み先<'書き込み> {
-    /// 前提: セットは`device`が配ったプールから割り当て済みであり、書き込みの時点でGPUがそのセットを使用していない。
+    /// @contract 前提: セットは`device`が配ったプールから割り当て済みであり、書き込みの時点でGPUがそのセットを使用していない。
     pub(super) fn new(device: &'書き込み ash::Device, セット: vk::DescriptorSet) -> Self {
         Self { device, セット }
     }
@@ -40,13 +40,13 @@ impl<'書き込み> ディスクリプタの書き込み先<'書き込み> {
         self.画像の並びを結ぶ(番号, vk::DescriptorType::COMBINED_IMAGE_SAMPLER, &情報一覧);
     }
 
-    /// 配列の束縛先へ先頭から順に結ぶ。列が空なら1件も書かず、要素を部分束縛のまま未書込で残す。
+    /// @explain 配列の束縛先へ先頭から順に結ぶ。列が空なら1件も書かず、要素を部分束縛のまま未書込で残す。
     pub(super) fn サンプラー無しの画像の並びを結ぶ(&self, 番号: 束縛番号, ビュー一覧: &[vk::ImageView], レイアウト: vk::ImageLayout) {
         let 情報一覧: Vec<vk::DescriptorImageInfo> = ビュー一覧.iter().map(|ビュー| vk::DescriptorImageInfo::default().image_view(*ビュー).image_layout(レイアウト)).collect();
         self.画像の並びを結ぶ(番号, vk::DescriptorType::SAMPLED_IMAGE, &情報一覧);
     }
 
-    /// サンプラーを伴わない1枚の画像を、指定された種別のまま結ぶ。
+    /// @explain サンプラーを伴わない1枚の画像を、指定された種別のまま結ぶ。
     pub(super) fn 画像1枚を結ぶ(&self, 番号: 束縛番号, 種別: vk::DescriptorType, ビュー: vk::ImageView, レイアウト: vk::ImageLayout) {
         let 情報一覧 = [vk::DescriptorImageInfo::default().image_view(ビュー).image_layout(レイアウト)];
         self.画像の並びを結ぶ(番号, 種別, &情報一覧);
@@ -61,7 +61,7 @@ impl<'書き込み> ディスクリプタの書き込み先<'書き込み> {
     }
 
     fn 書き込みを送る(&self, 書き込み一覧: &[vk::WriteDescriptorSet<'_>]) {
-        // 安全性: セットは割当済みであり、書き込みが指すバッファ・画像ビュー・サンプラーは生成済みで有効である
+        // @safety 安全性: セットは割当済みであり、書き込みが指すバッファ・画像ビュー・サンプラーは生成済みで有効である
         // (生成の責任は各束縛番号を持つモジュールが引数の前提として負う)。
         unsafe { self.device.update_descriptor_sets(書き込み一覧, &[]) };
     }

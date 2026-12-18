@@ -1,4 +1,4 @@
-//! 接続を断る理由。接続の検査が、要求を 403 で断るときに返す文になる。
+//! @purpose 接続を断る理由。接続の検査が、要求を 403 で断るときに返す文になる。
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub(crate) enum 接続を断る理由 {

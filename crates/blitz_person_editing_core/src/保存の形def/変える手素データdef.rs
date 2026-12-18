@@ -1,4 +1,4 @@
-//! 変える手1件の保存の形。
+//! @explain 変える手1件の保存の形。
 
 use serde::{Deserialize, Serialize};
 
@@ -22,7 +22,7 @@ impl 変える手素データ {
         }
     }
 
-    // 手の位置は、変える手の配列の中の0から数えた位置であり、失敗した欄の名前に添える。
+    // @explain 手の位置は、変える手の配列の中の0から数えた位置であり、失敗した欄の名前に添える。
     pub(super) fn try_into変える手(self, 手の位置: usize) -> Result<変える手, 人物定義のreadError> {
         let 欄の名前 = |欄: &str| format!("動機の変える手{}の{欄}", 手の位置 + 1);
         let 種類 = 変える手Kind::find名前が一致する種類(&self.手の名前).ok_or_else(|| {

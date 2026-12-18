@@ -1,8 +1,8 @@
-//! ミー散乱がどれだけ前方へ偏るかを表す1つの数。
+//! @explain ミー散乱がどれだけ前方へ偏るかを表す1つの数。
 
 use crate::atmosphere::大気数学Error;
 
-/// Cornette-Shanks位相関数の非対称係数。0が前後対称、正が前方散乱、負が後方散乱に偏る。
+/// @explain @contract Cornette-Shanks位相関数の非対称係数。0が前後対称、正が前方散乱、負が後方散乱に偏る。
 /// 不変条件: 有限かつ-1より大きく1より小さい。絶対値1では位相関数の分母が0になり値が発散する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 pub struct 位相非対称係数(f32);

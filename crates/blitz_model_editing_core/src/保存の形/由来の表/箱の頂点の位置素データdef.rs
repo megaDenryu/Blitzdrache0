@@ -1,4 +1,4 @@
-//! 箱の頂点の位置の保存の形。x・y・z の軸ごとの既約分数で持つ。
+//! @explain 箱の頂点の位置の保存の形。x・y・z の軸ごとの既約分数で持つ。
 
 use serde::{Deserialize, Serialize};
 

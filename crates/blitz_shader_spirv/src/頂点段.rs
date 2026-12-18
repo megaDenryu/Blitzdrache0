@@ -1,4 +1,4 @@
-//! 頂点段のSPIRVは、ビルド時にコンパイルした静的なバイト列を保持する。
+//! @explain 頂点段のSPIRVは、ビルド時にコンパイルした静的なバイト列を保持する。
 
 #[repr(transparent)]
 pub struct 頂点段のSPIRV {
@@ -6,7 +6,7 @@ pub struct 頂点段のSPIRV {
 }
 
 impl 頂点段のSPIRV {
-    // 注意: バイト列がSPIR-Vの形をしていなければ、静的値の初期化でコンパイルエラーになる。
+    // @contract 注意: バイト列がSPIR-Vの形をしていなければ、静的値の初期化でコンパイルエラーになる。
     pub(crate) const fn from埋め込みバイト列(バイト列: &'static [u8]) -> Self {
         Self {
             バイト列: crate::spirvの形の検査::spirvの形を検査する(バイト列),

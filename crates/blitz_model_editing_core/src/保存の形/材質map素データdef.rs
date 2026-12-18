@@ -1,4 +1,4 @@
-//! 材質Mapの保存の形。材質を識別子の順に並べた列と、次に発行する材質の識別子を持つ。
+//! @explain @see 材質Mapの保存の形。材質を識別子の順に並べた列と、次に発行する材質の識別子を持つ。
 //! 参照: `_doc/設計/モデル編集の道具のテクスチャと材質/境目の契約の設計.md` の判断4。
 
 use std::collections::BTreeMap;
@@ -23,7 +23,7 @@ impl 材質Map素データ {
         }
     }
 
-    // 識別子が重ならず、どれも次に発行する識別子より小さいことを確認して、材質Mapを作る。
+    // @explain @contract 識別子が重ならず、どれも次に発行する識別子より小さいことを確認して、材質Mapを作る。
     pub(super) fn try_into材質map(self) -> Result<材質Map, 材質の値の確認Error> {
         let 次に発行する識別子 = 材質の識別子::from番号(self.次に発行する識別子);
         let mut 材質map = BTreeMap::new();

@@ -1,4 +1,4 @@
-//! 層が所有する名前付きの変位。
+//! @explain 層が所有する名前付きの変位。
 use super::入力へ写した変位list::入力へ写した変位List;
 use super::変位の写し直しdef::変位の写し直し;
 use super::編集時の控え;
@@ -6,7 +6,7 @@ use super::{シェイプキーの名前, シェイプキーの強さ, シェイ�
 use crate::位相つきのメッシュ;
 use blitz_design::{MEntity, M不変Data, M不変Entity};
 
-/// シェイプキーとは、入力の頂点に足す変位とその強さを名前で扱う値のことである。
+/// @explain シェイプキーとは、入力の頂点に足す変位とその強さを名前で扱う値のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct シェイプキー {
     識別子: シェイプキーの識別子,
@@ -27,7 +27,7 @@ impl シェイプキー {
         Self { 識別子, 名前, 強さ, 控え }
     }
 
-    // 層へ入るメッシュの全頂点順に写した変位。保存した強さは掛けない。控えが空なら全部零である。頂点を動かすコマンドが、この列に動かした量を足す(`入力へ写した変位List::try_calc頂点を動かした後の変位list`)。
+    // @explain @contract @coupled 層へ入るメッシュの全頂点順に写した変位。保存した強さは掛けない。控えが空なら全部零である。頂点を動かすコマンドが、この列に動かした量を足す(`入力へ写した変位List::try_calc頂点を動かした後の変位list`)。
     pub(crate) fn calc入力へ写した変位list(&self, 入力: &位相つきのメッシュ) -> 入力へ写した変位List {
         let Some(控え) = self.控え() else {
             return 入力へ写した変位List::zero(入力.頂点list().len());

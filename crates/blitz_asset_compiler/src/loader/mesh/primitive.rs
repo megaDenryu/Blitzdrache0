@@ -1,4 +1,4 @@
-//! 1プリミティブから頂点属性一覧・インデックス一覧を取り出す。NORMAL/TANGENTは
+//! @explain 1プリミティブから頂点属性一覧・インデックス一覧を取り出す。NORMAL/TANGENTは
 //! 欠如することがあるため未確定のまま返す。計算充填はメッシュ全体連結後に
 //! `attribute_resolve`が行う(判断46)。
 
@@ -6,7 +6,7 @@ use crate::error::{ソースのglTFのreadError, ソースのglTFの値の確認
 
 use super::super::document::読み込んだGltf;
 
-/// NORMAL/TANGENTが未確定(欠如の可能性がある)の頂点属性。
+/// @explain NORMAL/TANGENTが未確定(欠如の可能性がある)の頂点属性。
 pub(super) struct 未確定頂点属性 {
     pub(super) 位置: [f32; 3],
     pub(super) 法線: Option<[f32; 3]>,
@@ -19,7 +19,7 @@ pub(super) struct 未確定メッシュデータ {
     pub(super) インデックス一覧: Vec<u32>,
 }
 
-/// UV未指定のプリミティブは(0,0)充填を行う（テクスチャ無しメッシュの正常系）。
+/// @external @explain UV未指定のプリミティブは(0,0)充填を行う（テクスチャ無しメッシュの正常系）。
 /// インデックス未指定のプリミティブは頂点順の連番を充填する
 /// （非インデックス描画というglTF仕様上の正当な意味を素直に翻訳したもの）。
 pub(super) fn try_プリミティブから取り出す(gltf: &読み込んだGltf, プリミティブ: &gltf::Primitive<'_>) -> Result<未確定メッシュデータ, ソースのglTFのreadError> {

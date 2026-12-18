@@ -1,4 +1,4 @@
-//! 派生表現ディスクリプタのバインド番号と型の対応を持つ。レイアウト・プールの容量・セットへの書き込みが
+//! @coupled @contract @purpose @explain 派生表現ディスクリプタのバインド番号と型の対応を持つ。レイアウト・プールの容量・セットへの書き込みが
 //! すべてこの1箇所の対応を読むため、番号と型の食い違いが起こらない。
 //!
 //! 注意: 番号は`shaders/diffuse_irradiance.slang`と`shaders/specular_prefilter.slang`の`vk::binding`と一致させる。
@@ -25,7 +25,7 @@ pub(super) fn try_レイアウトを作る(device: &ash::Device) -> Result<宣�
 pub(super) fn try_プールを作る(device: &ash::Device, セット数: u32) -> Result<vk::DescriptorPool, レンダラーError> {
     let プールサイズ一覧 = 宣言.プールの内訳(セット数);
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&プールサイズ一覧);
-    // 安全性: deviceは生成済みで有効。
+    // @safety 安全性: deviceは生成済みで有効。
     Ok(unsafe { device.create_descriptor_pool(&create_info, None)? })
 }
 

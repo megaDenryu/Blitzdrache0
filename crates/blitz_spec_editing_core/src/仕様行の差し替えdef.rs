@@ -1,4 +1,4 @@
-//! バリアントの行を差し替え、そのバリアントの自動 ID を保存順に振り直す。
+//! @explain バリアントの行を差し替え、そのバリアントの自動 ID を保存順に振り直す。
 
 use std::collections::BTreeMap;
 
@@ -7,7 +7,7 @@ use serde::Deserialize;
 
 use crate::仕様データ;
 
-/// 仕様行の差し替えとは、1つのバリアントの連続した行を消し、その位置へ新しい行を挿入する変更である。
+/// @explain 仕様行の差し替えとは、1つのバリアントの連続した行を消し、その位置へ新しい行を挿入する変更である。
 /// 開始を末尾にし、削除数を0にすれば追記になる。自動 ID は挿入した行も含めて保存順から決まる。
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]

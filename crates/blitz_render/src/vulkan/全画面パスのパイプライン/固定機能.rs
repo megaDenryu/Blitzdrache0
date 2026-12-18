@@ -1,4 +1,4 @@
-//! 全画面三角形パイプラインの固定機能ステート・パイプラインレイアウト・VkPipelineの構築。
+//! @explain @contract @purpose @external 全画面三角形パイプラインの固定機能ステート・パイプラインレイアウト・VkPipelineの構築。
 //! 前提: シェーダーモジュールの生存期間は呼び出し元(`全画面パスのパイプライン`)が持ち、ここではシェーダーの段が借りたモジュールを参照するだけで破棄しない。
 //!
 //! 注意: 深度が一番遠い画素だけへ書くパスは、深度を比べるだけで書かず、比べ方をEQUALにする。全画面三角形はクリップ座標のz=0、w=1、すなわち深度0ちょうどを出すため、
@@ -67,20 +67,20 @@ impl 全画面パスのパイプライン {
             パイプライン作成情報 = パイプライン作成情報.depth_stencil_state(&深度state);
         }
         let パイプライン作成情報 = パイプライン作成情報.push_next(&mut 添付の形式の作成情報);
-        // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
+        // @safety 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
         let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[パイプライン作成情報], None) };
         Self::try_生成結果から取り出す(device, layout, 生成結果)
     }
 }
 
 fn try_パイプラインレイアウトを作る(device: &ash::Device, セットレイアウト一覧: &[vk::DescriptorSetLayout], プッシュ定数バイト数: u32) -> Result<vk::PipelineLayout, レンダラーError> {
-    // プッシュ定数0バイトの範囲は無効のため、使わないパス(光のにじみ抽出)では範囲自体を空にする。
+    // @external プッシュ定数0バイトの範囲は無効のため、使わないパス(光のにじみ抽出)では範囲自体を空にする。
     let プッシュ定数範囲一覧 = if プッシュ定数バイト数 > 0 {
         vec![vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::FRAGMENT).offset(0).size(プッシュ定数バイト数)]
     } else {
         Vec::new()
     };
     let レイアウト作成情報 = vk::PipelineLayoutCreateInfo::default().set_layouts(セットレイアウト一覧).push_constant_ranges(&プッシュ定数範囲一覧);
-    // 安全性: deviceは生成済みで有効。レイアウト作成情報は本関数内で構築した値と、呼び出し元が生きている間だけ借りたセットレイアウトのみを参照する。
+    // @safety 安全性: deviceは生成済みで有効。レイアウト作成情報は本関数内で構築した値と、呼び出し元が生きている間だけ借りたセットレイアウトのみを参照する。
     Ok(unsafe { device.create_pipeline_layout(&レイアウト作成情報, None)? })
 }

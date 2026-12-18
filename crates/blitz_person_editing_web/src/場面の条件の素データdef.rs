@@ -1,4 +1,4 @@
-//! 場面の条件の素データ: 会話の場面の条件(章の範囲と時間帯の List)を、ブラウザと取り交わす通信の形。表示用の素データとコマンドの素データの両方が使う。
+//! @explain 場面の条件の素データ: 会話の場面の条件(章の範囲と時間帯の List)を、ブラウザと取り交わす通信の形。表示用の素データとコマンドの素データの両方が使う。
 
 use blitz_person_editing_core::{場面の条件, 章の範囲};
 use blitz_progress::{時間帯の名前, 章の名前};
@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::人物定義のコマンドの素データの変換error::人物定義のコマンドの素データの変換Error;
 
-/// 場面の条件の素データとは、会話の場面を有効にする、始まりの章と終わりの章(省くと null)と、時間帯の名前の List(空ならどの時間帯でも)のことである。章と時間帯は、進行の定義の名前で書く。
+/// @explain @contract 場面の条件の素データとは、会話の場面を有効にする、始まりの章と終わりの章(省くと null)と、時間帯の名前の List(空ならどの時間帯でも)のことである。章と時間帯は、進行の定義の名前で書く。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 場面の条件の素データ {

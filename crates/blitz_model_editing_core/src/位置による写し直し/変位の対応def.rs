@@ -1,4 +1,4 @@
-//! 入力の頂点に対応する控えの頂点と、変位を混ぜる重み。
+//! @explain 入力の頂点に対応する控えの頂点と、変位を混ぜる重み。
 use super::三角形の重心座標def::三角形の重心座標;
 use super::面の上で混ぜる値;
 use blitz_design::{MValueObject, M不変Data};

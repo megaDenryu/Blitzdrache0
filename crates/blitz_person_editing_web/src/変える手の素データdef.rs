@@ -1,4 +1,4 @@
-//! 変える手の素データ: 動機の変える手1件の通信の形。
+//! @explain 変える手の素データ: 動機の変える手1件の通信の形。
 
 use blitz_person_editing_core::変える手;
 use serde::Serialize;

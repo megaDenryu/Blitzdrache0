@@ -1,7 +1,7 @@
-//! 画像仮想リソースの世代付きハンドル。実体(vk::Image/vk::ImageView)は
+//! @explain @contract 画像仮想リソースの世代付きハンドル。実体(vk::Image/vk::ImageView)は
 //! グラフ実行器の画像レジストリだけが知り、宣言側は添字と世代の組でのみ参照する。
 
-/// グラフに登録された画像を指す不透明な参照。
+/// @explain @contract グラフに登録された画像を指す不透明な参照。
 /// フィールドはprivateで、生成は`new`経由のみ許す（値オブジェクト様式）。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) struct 画像ハンドル {

@@ -1,4 +1,4 @@
-// クレートの依存宣言は、宣言元のファイルと、クレート名と通常の依存を所有する。
+// @explain クレートの依存宣言は、宣言元のファイルと、クレート名と通常の依存を所有する。
 use std::path::{Path, PathBuf};
 
 use super::クレート名def::クレート名;
@@ -37,7 +37,7 @@ impl クレートの依存宣言 {
         &self.依存一覧
     }
 
-    /// 宣言した通常の依存のうち、`optional = true` で feature によって開くものを除いたもの。
+    /// @explain 宣言した通常の依存のうち、`optional = true` で feature によって開くものを除いたもの。
     pub(super) fn iter_featureなしの依存list(&self) -> impl Iterator<Item = &クレート名> {
         self.依存一覧.iter().filter(|依存| !self.featureで開く依存list.contains(依存))
     }

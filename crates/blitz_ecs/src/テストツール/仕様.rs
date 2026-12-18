@@ -1,4 +1,4 @@
-//! blitz_ecsの仕様の回帰テスト。
+//! @purpose blitz_ecsの仕様の回帰テスト。
 
 #[path = "仕様/取り消し.rs"]
 mod 取り消し;

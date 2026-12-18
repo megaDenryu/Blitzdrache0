@@ -1,4 +1,4 @@
-//! 建物外形カタログの材料解決・展開・書き出しで起きる失敗。
+//! @explain 建物外形カタログの材料解決・展開・書き出しで起きる失敗。
 
 #[derive(Debug, thiserror::Error)]
 pub enum 建物外形カタログの構築Error {

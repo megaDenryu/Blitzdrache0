@@ -1,10 +1,10 @@
-//! コンピュート・頂点・画素段のSPIR-Vバイト列を保持する値オブジェクト。
+//! @explain @see コンピュート・頂点・画素段のSPIR-Vバイト列を保持する値オブジェクト。
 //! GPU粒子トイ(M5波2判断29)のパイプライン2本(コンピュート+グラフィックス)を
 //! 生成するための入力。`シェーダー`(scene.slang用)と対になる型。
 
 use thiserror::Error;
 
-/// `粒子シェーダー::try_new` が失敗したときのエラー。
+/// @explain `粒子シェーダー::try_new` が失敗したときのエラー。
 #[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
 pub enum 粒子シェーダーError {
     #[error("粒子シェーダーのSPIR-Vバイト列が空だった")]
@@ -13,7 +13,7 @@ pub enum 粒子シェーダーError {
     非4バイト整列(usize), // SPIR-Vは32bit語単位のバイナリ形式のため、バイト長は4の倍数であるべき。
 }
 
-/// 粒子コンピュートパイプライン1本+粒子描画パイプライン1本ぶんのSPIR-Vを保持する値オブジェクト。
+/// @explain 粒子コンピュートパイプライン1本+粒子描画パイプライン1本ぶんのSPIR-Vを保持する値オブジェクト。
 #[derive(Debug, Clone)]
 pub struct 粒子シェーダー {
     コンピュートspirv: Vec<u8>,
@@ -22,7 +22,7 @@ pub struct 粒子シェーダー {
 }
 
 impl 粒子シェーダー {
-    /// 各バイト列が空でなく4の倍数長であることを検証して生成する。
+    /// @contract 各バイト列が空でなく4の倍数長であることを検証して生成する。
     pub fn try_new(コンピュートspirv: Vec<u8>, 頂点spirv: Vec<u8>, 画素段spirv: Vec<u8>) -> Result<Self, 粒子シェーダーError> {
         for バイト列 in [&コンピュートspirv, &頂点spirv, &画素段spirv] {
             if バイト列.is_empty() {

@@ -1,4 +1,4 @@
-//! テクスチャ: OPTIMALタイリングの画像1枚と、それを指す画像ビューの資源型。
+//! @explain @purpose テクスチャ: OPTIMALタイリングの画像1枚と、それを指す画像ビューの資源型。
 //! 生成の局面は`create`が持ち、そこが縮小段の積み方の2系統(GPUのblitで作る / ファイルの全段を転送する)を選ぶ。
 //!
 //! サンプラーを画像ごとに持たないのは、材質テクスチャ表の全画像を1つの固定サンプラーで読むためである
@@ -38,13 +38,13 @@ impl テクスチャ {
         Self { image, memory, image_view }
     }
 
-    /// 毎フレームの転送パスが書き込み先として名指す画像。
+    /// @explain 毎フレームの転送パスが書き込み先として名指す画像。
     pub(crate) fn 画像のハンドル(&self) -> vk::Image {
         self.image
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
-        // 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
+        // @safety 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
         // device_wait_idle済みであることを呼び出し元が保証する。
         unsafe {
             device.destroy_image_view(self.image_view, None);
@@ -55,7 +55,7 @@ impl テクスチャ {
 }
 
 fn 画像を破棄する(device: &GPUデバイス, image: vk::Image, memory: vk::DeviceMemory) {
-    // 安全性: image・memoryはこのスコープの唯一の所有者で、以降使用しない。
+    // @safety 安全性: image・memoryはこのスコープの唯一の所有者で、以降使用しない。
     unsafe {
         device.destroy_image(image, None);
     }

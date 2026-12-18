@@ -1,4 +1,4 @@
-//! 一覧の入出力と操作の失敗。
+//! @explain 一覧の入出力と操作の失敗。
 
 use blitz_editor_core::{ルートの生成Error, 保存の形のバージョンの確認Error, 読めなかった理由Kind, 読めなかった理由の判定};
 use blitz_form_version_json::JSONのparseError;
@@ -37,7 +37,7 @@ pub(crate) enum 一覧のwriteError {
     パスを文字列にできない(String),
 }
 
-/// 一覧の操作Errorとは、一覧の変更に使う現在の時刻を読めなかった理由のことである。
+/// @explain 一覧の操作Errorとは、一覧の変更に使う現在の時刻を読めなかった理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 一覧の操作Error {
     #[error("現在の時刻を協定世界時の経過秒にできない: {0}")]

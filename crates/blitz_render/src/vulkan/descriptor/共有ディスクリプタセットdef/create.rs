@@ -1,4 +1,4 @@
-//! 共有ディスクリプタセットを確保して内容を結ぶ局面。呼ばれるのはレンダラー生成時の1度だけであり、
+//! @explain @contract 共有ディスクリプタセットを確保して内容を結ぶ局面。呼ばれるのはレンダラー生成時の1度だけであり、
 //! 以降のフレームは参照しかしない。途中で失敗したらプールをその場で破棄する。
 
 use ash::vk;
@@ -16,7 +16,7 @@ impl 共有ディスクリプタセット {
         match try_割り当てて結ぶ(device, pool, レイアウト, シェーダー定数) {
             Ok(ビューとパス一覧) => Ok(Self { pool, ビューとパス一覧 }),
             Err(エラー) => {
-                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 Err(エラー)
             }
@@ -38,11 +38,11 @@ fn try_割り当てて結ぶ(
     Ok(ビューとパス一覧)
 }
 
-/// 定数3本を進行中フレーム数ぶんだけ確保する。
+/// @explain 定数3本を進行中フレーム数ぶんだけ確保する。
 fn try_プールを生成する(device: &ash::Device) -> Result<vk::DescriptorPool, レンダラーError> {
     let フレーム数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
     let プールサイズ一覧 = [vk::DescriptorPoolSize::default().ty(vk::DescriptorType::UNIFORM_BUFFER).descriptor_count(3 * フレーム数)];
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(フレーム数).pool_sizes(&プールサイズ一覧);
-    // 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
+    // @safety 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
     Ok(unsafe { device.create_descriptor_pool(&create_info, None)? })
 }

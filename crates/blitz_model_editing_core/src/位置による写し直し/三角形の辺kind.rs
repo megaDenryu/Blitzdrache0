@@ -1,4 +1,4 @@
-//! 三角形の3辺を、角の順序を保って区別する値。
+//! @explain 三角形の3辺を、角の順序を保って区別する値。
 
 use blitz_design::{MValueObject, M不変Data};
 

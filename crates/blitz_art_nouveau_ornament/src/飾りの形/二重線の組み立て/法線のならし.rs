@@ -6,7 +6,7 @@ use crate::幾何::ずれ;
 const 向きを使える最小の長さ: f64 = 1e-4;
 const 単位にするときの最小の長さ: f64 = 1e-5;
 
-/// 進む向きの右側を向く単位法線を、前後の点と混ぜてならした列。区間のつなぎ目で内の線がとがらないようにするためである。JS の `calcならした法線list(点list)` に当たる。
+/// @explain @purpose 進む向きの右側を向く単位法線を、前後の点と混ぜてならした列。区間のつなぎ目で内の線がとがらないようにするためである。JS の `calcならした法線list(点list)` に当たる。
 pub(super) fn calcならした法線list(点list: &[刻んだ点]) -> Vec<ずれ> {
     let 法線list: Vec<ずれ> = 点list.iter().enumerate().map(|(番号, 点)| calc生の法線(点list, 番号, 点)).collect();
     let 最後の番号 = 法線list.len().saturating_sub(1);

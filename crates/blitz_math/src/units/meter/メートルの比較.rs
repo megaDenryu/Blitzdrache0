@@ -1,4 +1,4 @@
-//! `メートル` の等値と大小の比較のトレイト(`PartialEq`・`PartialOrd`)の実装。
+//! @explain @purpose `メートル` の等値と大小の比較のトレイト(`PartialEq`・`PartialOrd`)の実装。
 //! 注意: `#[inline(always)]` を付けるのは、最適化なしの構築(`opt-level = 0`)でもゼロコストを保つためである。理由の全文は親の meter.rs の冒頭にある。
 
 use std::cmp::Ordering;

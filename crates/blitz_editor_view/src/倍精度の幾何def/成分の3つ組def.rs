@@ -1,9 +1,9 @@
-//! 成分の3つ組: 倍精度の位置・変位・向きが内側に持つ、x・y・zの3つの倍精度の数と、その足し引き・倍・内積・外積の計算。
+//! @explain @contract 成分の3つ組: 倍精度の位置・変位・向きが内側に持つ、x・y・zの3つの倍精度の数と、その足し引き・倍・内積・外積の計算。
 //! 空間の区別と、位置か変位か向きかの区別は外側の3つの型が持つ。この型はその3つの型の中だけで使い、クレートの外へ出さない。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 成分の3つ組とは、x・y・zの3つの倍精度の数の組のことである。
+/// @proof 成分の3つ組とは、x・y・zの3つの倍精度の数の組のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct 成分の3つ組 {
     x: f64,
@@ -51,7 +51,7 @@ impl 成分の3つ組 {
         Self::new(self.y * 右辺.z - self.z * 右辺.y, self.z * 右辺.x - self.x * 右辺.z, self.x * 右辺.y - self.y * 右辺.x)
     }
 
-    // 単精度へ狭めた3つの成分。単精度の範囲を外れるか有限でない成分があれば無い。
+    // @explain 単精度へ狭めた3つの成分。単精度の範囲を外れるか有限でない成分があれば無い。
     pub(super) fn to単精度(self) -> Option<[f32; 3]> {
         let 狭める = |成分: f64| blitz_math::try_to単精度の無次元量(成分).ok();
         Some([狭める(self.x)?, 狭める(self.y)?, 狭める(self.z)?])

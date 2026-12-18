@@ -1,4 +1,4 @@
-//! コンピュートパイプラインの生成。布シミュレーション・大気のベイク済み画像・自動露出・クラスタ割り当て・局所可視性が使い、エントリ名と特殊化定数だけがパスごとに異なる。
+//! @explain @purpose コンピュートパイプラインの生成。布シミュレーション・大気のベイク済み画像・自動露出・クラスタ割り当て・局所可視性が使い、エントリ名と特殊化定数だけがパスごとに異なる。
 //!
 //! シェーダーモジュールの生成と同じ階層へ置くのは、生成に要る材料が論理デバイスとSPIR-Vのバイト列だけであり、
 //! ここで作ったモジュールを呼び出し元へ渡さずその場で破棄できるためである。
@@ -14,7 +14,7 @@ impl GPU資源の確保係<'_> {
         self.try_特殊化定数付きのコンピュートパイプラインを生成する(layout, spirv, エントリ名, &特殊化定数List::default())
     }
 
-    /// `特殊化定数`をシェーダーの段へ与えてコンピュートパイプラインを作る。空の並びなら特殊化の情報を与えない。
+    /// @explain `特殊化定数`をシェーダーの段へ与えてコンピュートパイプラインを作る。空の並びなら特殊化の情報を与えない。
     pub(crate) fn try_特殊化定数付きのコンピュートパイプラインを生成する(
         &self,
         layout: vk::PipelineLayout,
@@ -29,9 +29,9 @@ impl GPU資源の確保係<'_> {
             stage = stage.specialization_info(情報);
         }
         let create_info = vk::ComputePipelineCreateInfo::default().stage(stage).layout(layout);
-        // 安全性: stage・layout・特殊化情報は構築済み・生成済みの値のみを参照し、生成の呼び出しの間生きている。deviceは生成済みで有効。
+        // @safety 安全性: stage・layout・特殊化情報は構築済み・生成済みの値のみを参照し、生成の呼び出しの間生きている。deviceは生成済みで有効。
         let 生成結果 = unsafe { self.device.create_compute_pipelines(vk::PipelineCache::null(), &[create_info], None) };
-        // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
+        // @safety 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
         unsafe { self.device.destroy_shader_module(モジュール, None) };
         match 生成結果 {
             Ok(一覧) => {

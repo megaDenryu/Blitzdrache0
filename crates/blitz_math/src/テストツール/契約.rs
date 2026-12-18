@@ -1,4 +1,4 @@
-//! blitz_mathの契約の回帰テスト。
+//! @contract blitz_mathの契約の回帰テスト。
 
 #[path = "契約/境界の配列の並び.rs"]
 mod 境界の配列の並び;

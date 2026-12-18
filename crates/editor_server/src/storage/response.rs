@@ -1,4 +1,4 @@
-//! `正本ファイルのreadError`・`保存要求Error`のIntoResponse実装。参照: `失敗の応答`。
+//! @explain @coupled `正本ファイルのreadError`・`保存要求Error`のIntoResponse実装。参照: `失敗の応答`。
 
 use axum::{
     http::StatusCode,

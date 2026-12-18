@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「10. UI・重ね描き・シェーダー」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「10. UI・重ね描き・シェーダー」
 
 #![allow(clippy::unwrap_used)]
 

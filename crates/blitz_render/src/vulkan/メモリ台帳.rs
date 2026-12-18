@@ -1,4 +1,4 @@
-//! 1論理デバイス内のVulkan専用メモリ確保を追跡する台帳。
+//! @explain 1論理デバイス内のVulkan専用メモリ確保を追跡する台帳。
 
 use std::collections::HashMap;
 use std::sync::{Mutex, MutexGuard};

@@ -1,4 +1,4 @@
-//! 保存先の入出力Errorが、書き込みと読み込みのどちらで起きたか。
+//! @explain 保存先の入出力Errorが、書き込みと読み込みのどちらで起きたか。
 
 use blitz_design::{MValueObject, M不変Data};
 

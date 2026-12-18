@@ -1,4 +1,4 @@
-//! カメラの表示距離の仕様の回帰テスト。
+//! @explain @see カメラの表示距離の仕様の回帰テスト。
 //! 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
 
 use blitz_math::{メートル, ラジアン};
@@ -6,7 +6,7 @@ use blitz_math::{メートル, ラジアン};
 use super::カメラtest準備::{ゲームの姿勢のカメラを作る, 距離だけを掛ける操作};
 use crate::{カメラ, ピッチの範囲の生成Error, 表示距離の書き換えError};
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
+// @see 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
 #[test]
 fn 生成直後の表示距離は理想距離に等しい() -> Result<(), ピッチの範囲の生成Error> {
     let カメラ = ゲームの姿勢のカメラを作る()?;
@@ -15,7 +15,7 @@ fn 生成直後の表示距離は理想距離に等しい() -> Result<(), ピッ
     Ok(())
 }
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
+// @see 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
 #[test]
 fn 表示距離を縮めると視点だけが注視点へ寄る() -> Result<(), ピッチの範囲の生成Error> {
     let mut カメラ = ゲームの姿勢のカメラを作る()?;
@@ -30,7 +30,7 @@ fn 表示距離を縮めると視点だけが注視点へ寄る() -> Result<(), 
     Ok(())
 }
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
+// @see 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
 #[test]
 fn try_set表示距離は理想距離より長い値を拒む() -> Result<(), ピッチの範囲の生成Error> {
     let mut カメラ = ゲームの姿勢のカメラを作る()?;
@@ -46,7 +46,7 @@ fn try_set表示距離は理想距離より長い値を拒む() -> Result<(), �
     Ok(())
 }
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
+// @see 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
 #[test]
 fn try_set表示距離は最小距離より短い値を拒む() -> Result<(), ピッチの範囲の生成Error> {
     let mut カメラ = ゲームの姿勢のカメラを作る()?;
@@ -61,7 +61,7 @@ fn try_set表示距離は最小距離より短い値を拒む() -> Result<(), �
     Ok(())
 }
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
+// @see 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
 #[test]
 fn カメラの操作意図は表示距離を新しい理想距離へ合わせる() -> Result<(), ピッチの範囲の生成Error> {
     let mut カメラ = ゲームの姿勢のカメラを作る()?;
@@ -73,7 +73,7 @@ fn カメラの操作意図は表示距離を新しい理想距離へ合わせ�
     Ok(())
 }
 
-// 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
+// @see 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「2.2 表示距離」
 #[test]
 fn set姿勢は表示距離を新しい理想距離へ合わせる() -> Result<(), ピッチの範囲の生成Error> {
     let mut カメラ = ゲームの姿勢のカメラを作る()?;

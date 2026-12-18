@@ -1,4 +1,4 @@
-//! Graphite(Rustの型で検査されるグラフの記述言語)のコードを、規約の検査がどう扱うかを1か所に持つ木。
+//! @explain @purpose @see Graphite(Rustの型で検査されるグラフの記述言語)のコードを、規約の検査がどう扱うかを1か所に持つ木。
 //!
 //! Graphiteのコードは2種類ある。1つは利用者が手で書く宣言(`dynamic_graph_schema!`・`static_graph_schema!`・`graph!` と、生成物を取り込む `mod`)であり、
 //! もう1つはGraphiteの生成器が書き出す生成物である。生成物はGraphiteの固定の語彙を展開したものであり、手編集を禁じられているため、

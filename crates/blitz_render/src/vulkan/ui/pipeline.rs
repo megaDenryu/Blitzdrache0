@@ -1,4 +1,4 @@
-//! 開発用UIのグラフィックスパイプライン(判断33)。深度なし・premultiplied alpha
+//! @explain @purpose 開発用UIのグラフィックスパイプライン(判断33)。深度なし・premultiplied alpha
 //! ブレンド・動的ビューポート/シザー。シェーダーモジュールの生成・破棄はここで行い、
 //! 固定機能ステートの組み立ては`assemble`に委ねる(既存パイプライン様式と対にする)。
 
@@ -27,7 +27,7 @@ impl UIパイプライン {
         let 画素段モジュール = match 確保係.try_シェーダーモジュールを生成する(シェーダー.画素段コード()) {
             Ok(モジュール) => モジュール,
             Err(エラー) => {
-                // 安全性: 頂点モジュールはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 頂点モジュールはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_shader_module(頂点モジュール, None) };
                 return Err(エラー);
             }
@@ -35,7 +35,7 @@ impl UIパイプライン {
 
         let 結果 = Self::try_fromシェーダーモジュール(device, カラー形式, ディスクリプタlayout, 頂点モジュール, 画素段モジュール);
 
-        // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
+        // @safety 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
         unsafe {
             device.destroy_shader_module(頂点モジュール, None);
             device.destroy_shader_module(画素段モジュール, None);
@@ -44,7 +44,7 @@ impl UIパイプライン {
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: handle・layoutはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
+        // @safety 安全性: handle・layoutはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
         // device_wait_idle済みであることを呼び出し元が保証する。
         unsafe {
             device.destroy_pipeline(self.handle, None);

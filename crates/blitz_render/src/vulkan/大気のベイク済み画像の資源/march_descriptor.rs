@@ -1,4 +1,4 @@
-//! 経路を刻む生成パスが束縛するディスクリプタ。binding0が大気媒体のシェーダー定数、binding1が読む側の透過率のベイク済み画像、
+//! @explain @purpose @external 経路を刻む生成パスが束縛するディスクリプタ。binding0が大気媒体のシェーダー定数、binding1が読む側の透過率のベイク済み画像、
 //! binding2が読む側の多重散乱のベイク済み画像、binding3が書き込み先である。
 //!
 //! スカイビュー生成と空中遠近生成が同じ型を使う。どちらも「2枚の表を補間で参照しながら経路を刻み、1枚へ書く」という
@@ -29,14 +29,14 @@ pub(super) struct 経路生成ディスクリプタ {
     セット: 経路生成のセット,
 }
 
-/// 1つの書き込み先を結んだ、進行中フレームスロットごとのセットと、それを割り当てたプールと、読む2枚のサンプラー。
+/// @explain 1つの書き込み先を結んだ、進行中フレームスロットごとのセットと、それを割り当てたプールと、読む2枚のサンプラー。
 pub(crate) struct 経路生成のセット {
     pool: vk::DescriptorPool,
     sampler: vk::Sampler,
     set一覧: [宣言から割り当てたセット<4>; 進行中フレーム数],
 }
 
-/// ディスクリプタが結ぶ束縛先。3枚の画像のビューを取り違えないよう名前で受け取る。
+/// @purpose ディスクリプタが結ぶ束縛先。3枚の画像のビューを取り違えないよう名前で受け取る。
 pub(crate) struct 経路生成の束縛先<'a> {
     pub(crate) シェーダー定数一覧: &'a [vk::Buffer; 進行中フレーム数],
     pub(crate) 透過率ビュー: vk::ImageView,
@@ -64,9 +64,9 @@ impl 経路生成のセット {
         self.set一覧[フレーム添字.配列添字()].セットのハンドル()
     }
 
-    /// 注意: セットを割り当てたレイアウトより先に破棄する。
+    /// @contract 注意: セットを割り当てたレイアウトより先に破棄する。
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
+        // @safety 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
         unsafe {
             device.destroy_descriptor_pool(self.pool, None);
             device.destroy_sampler(self.sampler, None);

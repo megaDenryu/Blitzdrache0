@@ -1,4 +1,4 @@
-//! `PUT /api/チャンク/{x}/{z}/材質重み`: そのチャンクの地表材質の重みの生バイト列を保存する。
+//! @explain @contract @rejected @coupled `PUT /api/チャンク/{x}/{z}/材質重み`: そのチャンクの地表材質の重みの生バイト列を保存する。
 //! 寸法はクエリでなく、`try_チャンク格子の頂点数`と突き合わせて検証する(高さ格子と同じ頂点数を使う)。
 
 use axum::{
@@ -23,7 +23,7 @@ pub async fn チャンク材質重みを保存する(State(状態): State<サー
     }
 }
 
-/// 応答は`Response`本体を直接返すと`Result`全体が大きくなる(clippyの
+/// @purpose @external 応答は`Response`本体を直接返すと`Result`全体が大きくなる(clippyの
 /// `result_large_err`が検出する)ため、拒否応答だけ`Box`で包む。
 fn try_検証して保存する(状態: &サーバー状態, 座標: チャンク座標, バイト列: Vec<u8>) -> Result<(), Box<Response>> {
     let 区画割り = try_保存済み区画割りを読む(状態)?;

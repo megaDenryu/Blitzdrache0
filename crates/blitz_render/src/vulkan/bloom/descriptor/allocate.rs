@@ -1,4 +1,4 @@
-//! 段数に応じたプールとセット群を取り出す局面。呼ばれるのはピラミッドを作り直すたびであり、
+//! @explain @purpose 段数に応じたプールとセット群を取り出す局面。呼ばれるのはピラミッドを作り直すたびであり、
 //! レイアウトを作る局面(レンダラー生成時の1度だけ)と呼び出し頻度が違う。
 //!
 //! 宣言ごとに割り当てを分けるのは、1回の割り当てが1つのレイアウトしか受けないためである。
@@ -19,13 +19,13 @@ impl 光のにじみセット群 {
         let pool_size = vk::DescriptorPoolSize::default().ty(vk::DescriptorType::COMBINED_IMAGE_SAMPLER).descriptor_count(to_u32(ディスクリプタ数));
         let pool_size一覧 = [pool_size];
         let pool_info = vk::DescriptorPoolCreateInfo::default().max_sets(to_u32(セット数)).pool_sizes(&pool_size一覧);
-        // 安全性: deviceは生成済みで有効。
+        // @safety 安全性: deviceは生成済みで有効。
         let pool = unsafe { device.create_descriptor_pool(&pool_info, None)? };
 
         match try_段ごとのセットを取り出す(device, pool, 単一読みレイアウト, 二読みレイアウト, 拡大段数) {
             Ok(群) => Ok(群),
             Err(エラー) => {
-                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 Err(エラー)
             }
@@ -33,7 +33,7 @@ impl 光のにじみセット群 {
     }
 }
 
-/// 単一読みを前処理1つと縮小の段数ぶん、二読みを拡大の段数ぶん取り出す。
+/// @explain 単一読みを前処理1つと縮小の段数ぶん、二読みを拡大の段数ぶん取り出す。
 fn try_段ごとのセットを取り出す(
     device: &ash::Device,
     pool: vk::DescriptorPool,

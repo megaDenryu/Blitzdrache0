@@ -1,4 +1,4 @@
-//! 性能計測系コマンドの割り当て。command_catalogの`benchmark`分類と同じ範囲(固定の場面・
+//! @explain 性能計測系コマンドの割り当て。command_catalogの`benchmark`分類と同じ範囲(固定の場面・
 //! 原点移動・地形段差の継ぎ目など全体計測の4件)を担当する。
 
 use std::process::ExitCode;

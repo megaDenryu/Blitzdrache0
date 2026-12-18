@@ -1,4 +1,4 @@
-//! 要求のURIから、経路のパーセント符号を解いた新しいURIを組み立てる工程
+//! @explain @external @see 要求のURIから、経路のパーセント符号を解いた新しいURIを組み立てる工程
 //! （呼び出し連鎖の中の独立した工程。参照: `.claude/規約/コード/分割.md` の「切り出しの根拠義務」第5項。
 //! 入力は元のURI、出力は符号を解いたURIまたは拒否応答）。
 //!
@@ -18,7 +18,7 @@ use crate::失敗の応答::失敗応答を組み立てる;
 
 use super::パーセント符号の復号::try_経路の符号を解く;
 
-/// 応答は`Response`本体を直接返すと`Result`全体が大きくなる（clippyの
+/// @purpose 応答は`Response`本体を直接返すと`Result`全体が大きくなる（clippyの
 /// `result_large_err`が検出する）ため、拒否応答だけ`Box`で包む。
 pub(super) fn try_符号を解いた経路を組み立てる(元の経路: &Uri) -> Result<Uri, Box<Response>> {
     let Some(経路と問い合わせ) = 元の経路.path_and_query() else {

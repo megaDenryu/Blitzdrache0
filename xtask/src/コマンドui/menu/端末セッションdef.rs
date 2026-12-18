@@ -1,4 +1,4 @@
-//! 端末を生モードと代替画面へ切り替えて、メニューの描画とキー入力読み取りを行う操作サービス。
+//! @explain @purpose @external 端末を生モードと代替画面へ切り替えて、メニューの描画とキー入力読み取りを行う操作サービス。
 //! 標準出力への書き込みという依存をこの型自身が保持し、描画とキー読み取りをメソッドとして
 //! 公開する。生モードの解除と代替画面からの復帰は`Drop`で必ず行い、パニックや早期returnでも
 //! 端末を壊れたまま戻さないようにする(blitz_renderのvulkan配下と異なり、xtaskにDrop実装の
@@ -19,9 +19,9 @@ use crate::コマンドui::コマンドカタログ::コマンド項目;
 use super::error::メニューの端末制御Error;
 use super::メニュー表示状態def::メニュー表示状態;
 
-/// 端末の行数が取れなかったときに使う可視行数。極端に小さい端末でも一覧が全く出ない事態を避ける。
+/// @purpose 端末の行数が取れなかったときに使う可視行数。極端に小さい端末でも一覧が全く出ない事態を避ける。
 const 既定の可視行数: usize = 15;
-/// 見出し1行と入力欄1行の分だけ、一覧の描画行数から差し引く。
+/// @explain 見出し1行と入力欄1行の分だけ、一覧の描画行数から差し引く。
 const 見出しと入力欄の行数: usize = 2;
 
 pub(crate) struct 端末セッション {
@@ -31,7 +31,7 @@ pub(crate) struct 端末セッション {
 impl 端末セッション {
     pub(crate) fn try_開始する() -> Result<Self, メニューの端末制御Error> {
         enable_raw_mode()?;
-        // 制御列を流す前に`Self`を構築しておく。以降で失敗しても`Drop`が生モードと画面を戻す。
+        // @purpose @explain 制御列を流す前に`Self`を構築しておく。以降で失敗しても`Drop`が生モードと画面を戻す。
         let mut セッション = Self { 出力先: std::io::stdout() };
         queue!(セッション.出力先, EnterAlternateScreen, Hide)?;
         セッション.出力先.flush()?;
@@ -42,7 +42,7 @@ impl 端末セッション {
         size().map(|(_列数, 行数)| usize::from(行数).saturating_sub(見出しと入力欄の行数).max(1)).unwrap_or(既定の可視行数)
     }
 
-    /// キー入力を1件待つ。crosstermはWindowsで押下と離しの両方の事象を送るため、
+    /// @external @explain キー入力を1件待つ。crosstermはWindowsで押下と離しの両方の事象を送るため、
     /// 押下だけを拾って離しを無視する。
     pub(crate) fn try_キー入力を待つ(&self) -> Result<KeyEvent, メニューの端末制御Error> {
         loop {
@@ -54,7 +54,7 @@ impl 端末セッション {
         }
     }
 
-    /// 全画面消去を挟まず、左上から各行を上書きして描く。全画面消去はWindowsのコンソールで遅く、
+    /// @purpose @external @explain 全画面消去を挟まず、左上から各行を上書きして描く。全画面消去はWindowsのコンソールで遅く、
     /// 消去から描画完了までの空白がちらつきとして見えるため使わない。
     pub(crate) fn try_画面を描く(&mut self, 項目一覧: &[コマンド項目], 状態: &メニュー表示状態, 可視行数: usize) -> Result<(), メニューの端末制御Error> {
         queue!(self.出力先, BeginSynchronizedUpdate, MoveTo(0, 0))?;
@@ -74,7 +74,7 @@ impl 端末セッション {
             )?;
             self.try_行末の残りを消して改行する()?;
         }
-        // 最終行は改行せずに閉じる。最下行での改行は代替画面を1行分スクロールさせるため。
+        // @purpose @explain 最終行は改行せずに閉じる。最下行での改行は代替画面を1行分スクロールさせるため。
         // 行末の残りは続く`FromCursorDown`が画面末尾まで一括で消す。
         write!(self.出力先, "入力中の番号: {}", 状態.入力中の番号())?;
         queue!(self.出力先, Clear(ClearType::FromCursorDown), EndSynchronizedUpdate)?;

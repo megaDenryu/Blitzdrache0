@@ -1,10 +1,10 @@
-//! 時間の単位型。同一次元どうしの加減算・スカラー倍のみ許す。
+//! @contract 時間の単位型。同一次元どうしの加減算・スカラー倍のみ許す。
 
 use std::ops::{Add, Mul, Sub};
 
 use super::単位の量の生成Error;
 
-/// 秒単位の時間。生値の取り出しは境界（GPU・外部API）専用と明示する。
+/// @contract 秒単位の時間。生値の取り出しは境界（GPU・外部API）専用と明示する。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 #[repr(transparent)]
 pub struct 秒(f32);
@@ -15,7 +15,7 @@ impl 秒 {
         Self(値)
     }
 
-    /// 非数と無限大を `単位の量の生成Error::非有限値` で拒む。プログラムの外から来た値と、有限であることを保証できない計算の結果から作るときに使う。
+    /// @contract @explain 非数と無限大を `単位の量の生成Error::非有限値` で拒む。プログラムの外から来た値と、有限であることを保証できない計算の結果から作るときに使う。
     pub fn try_new(値: f32) -> Result<Self, 単位の量の生成Error> {
         if !値.is_finite() {
             return Err(単位の量の生成Error::非有限値 { 値: f64::from(値) });
@@ -23,7 +23,7 @@ impl 秒 {
         Ok(Self(値))
     }
 
-    /// 境界向けの生値取り出し。ドメインAPI内部では使わない。
+    /// @contract 境界向けの生値取り出し。ドメインAPI内部では使わない。
     pub fn 値(&self) -> f32 {
         self.0
     }

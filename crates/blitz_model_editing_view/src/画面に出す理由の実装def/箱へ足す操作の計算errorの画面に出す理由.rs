@@ -1,4 +1,4 @@
-//! 箱へ足す操作の計算Errorの画面に出す理由。欄の値の誤りは、欄の確定Errorの理由を使う。
+//! @explain 箱へ足す操作の計算Errorの画面に出す理由。欄の値の誤りは、欄の確定Errorの理由を使う。
 
 use blitz_editor_view::{画面に出す理由, 画面の文, 画面の案内};
 use blitz_model_editing_core::要素の領域;

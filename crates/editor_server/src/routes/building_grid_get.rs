@@ -1,4 +1,4 @@
-//! `GET /api/建物/{建物定義ID}/格子`: 保存済みの建物の格子を返す。未保存なら200番でJSONの`null`を返す。
+//! @explain @contract `GET /api/建物/{建物定義ID}/格子`: 保存済みの建物の格子を返す。未保存なら200番でJSONの`null`を返す。
 
 use axum::{Json, extract::Path, extract::State, response::IntoResponse, response::Response};
 

@@ -1,4 +1,4 @@
-//! バリア導出結果(画像バリア記述・バッファバリア記述)を実際のVulkan呼び出しへ変換する。
+//! @explain @see @contract バリア導出結果(画像バリア記述・バッファバリア記述)を実際のVulkan呼び出しへ変換する。
 //! バリア発行の呼び出しは、グラフ実行器のこの1箇所に集約する
 //! （参照: `_doc/設計/レンダーグラフ.md`「M5のDoD対応」）。
 
@@ -29,7 +29,7 @@ impl<'a> バリア発行器<'a> {
         }
     }
 
-    // 画像・バッファのバリアを1回の命令で発行する。一覧の容量は同じグラフのパス間で再利用する。
+    // @explain 画像・バッファのバリアを1回の命令で発行する。一覧の容量は同じグラフのパス間で再利用する。
     pub(super) fn バリアを発行する(&mut self, 画像バリア一覧: &[画像バリア記述], バッファバリア一覧: &[バッファバリア記述]) {
         self.vk画像バリア一覧.clear();
         self.vkバッファバリア一覧.clear();
@@ -39,13 +39,13 @@ impl<'a> バリア発行器<'a> {
         self.vk画像バリア一覧.extend(画像バリア一覧.iter().map(|バリア| バリア.to画像メモリバリア(self.画像レジストリ)));
         self.vkバッファバリア一覧.extend(バッファバリア一覧.iter().map(|バリア| バリア.toバッファメモリバリア(self.バッファレジストリ)));
         let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&self.vk画像バリア一覧).buffer_memory_barriers(&self.vkバッファバリア一覧);
-        // 安全性: command_bufferは命令を積んでいる途中で、各画像・バッファはレジストリに登録済みのVulkanリソース。一覧は命令の発行が返るまで有効である。
+        // @safety 安全性: command_bufferは命令を積んでいる途中で、各画像・バッファはレジストリに登録済みのVulkanリソース。一覧は命令の発行が返るまで有効である。
         unsafe { self.積み先.論理デバイス().cmd_pipeline_barrier2(self.積み先.コマンドバッファ(), &依存情報) };
     }
 }
 
 impl 画像バリア記述 {
-    // 生成する記述はハンドルと数値だけを持ち、p_nextも空であるため、入力を借用しない。
+    // @contract 生成する記述はハンドルと数値だけを持ち、p_nextも空であるため、入力を借用しない。
     fn to画像メモリバリア(&self, レジストリ: &画像レジストリ) -> vk::ImageMemoryBarrier2<'static> {
         let 部分範囲 = レジストリ.アスペクト(self.ハンドル).部分範囲();
         vk::ImageMemoryBarrier2::default()

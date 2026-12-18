@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「2. 描画の素材と描画束」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「2. 描画の素材と描画束」
 
 #![allow(clippy::unwrap_used)]
 

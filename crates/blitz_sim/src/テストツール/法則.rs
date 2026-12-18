@@ -1,4 +1,4 @@
-//! blitz_simの法則の回帰テスト。
+//! @explain blitz_simの法則の回帰テスト。
 
 #[path = "法則/ねじり拘束test準備.rs"]
 mod ねじり拘束test準備;

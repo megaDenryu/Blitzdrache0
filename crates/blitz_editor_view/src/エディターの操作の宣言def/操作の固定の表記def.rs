@@ -1,4 +1,4 @@
-//! 操作の固定の表記: 宣言から一度だけ作るショートカットと、固定の文言へショートカットを添えた説明。
+//! @explain 操作の固定の表記: 宣言から一度だけ作るショートカットと、固定の文言へショートカットを添えた説明。
 use crate::{エディターの操作の一覧, エディターの操作の宣言, ショートカットの組, 操作の表示の文言};
 use blitz_design::{MValueObject, M不変Data};
 use std::sync::OnceLock;
@@ -14,7 +14,7 @@ impl M不変Data for 操作の固定の表記 {}
 impl MValueObject for 操作の固定の表記 {}
 impl 操作の固定の表記 {
     pub(crate) fn find宣言の表記(宣言: &エディターの操作の宣言) -> Option<&'static Self> {
-        // 宣言は変わらないため、表示の値も全画面で共有し、一度だけ組み立てる。
+        // @purpose 宣言は変わらないため、表示の値も全画面で共有し、一度だけ組み立てる。
         static 全部の表記: OnceLock<Vec<操作の固定の表記>> = OnceLock::new();
         全部の表記.get_or_init(|| エディターの操作の一覧.iter().map(Self::from宣言).collect()).iter().find(|表記| 表記.宣言に合うか(宣言))
     }

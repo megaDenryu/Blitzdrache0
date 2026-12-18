@@ -1,11 +1,11 @@
-//! 線形グラデーション。
+//! @explain 線形グラデーション。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use super::{色, 配色点List};
 use crate::幾何::点;
 
-/// 線形グラデーションとは、始点から終点へ向かって、配色点の色を順に混ぜていく塗りのことである。Canvas の `createLinearGradient(x0, y0, x1, y1)` に当たる。
+/// @explain @external 線形グラデーションとは、始点から終点へ向かって、配色点の色を順に混ぜていく塗りのことである。Canvas の `createLinearGradient(x0, y0, x1, y1)` に当たる。
 /// 始点と終点の座標は、この塗りで塗るか線を引く操作がその時点で持つ変換の行列で解釈する。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 線形グラデーション {
@@ -24,7 +24,7 @@ impl 線形グラデーション {
         }
     }
 
-    /// 配色点を1つ足したグラデーション。Canvas の `addColorStop(位置, 色)` に当たる。位置は0〜1である。
+    /// @explain @external 配色点を1つ足したグラデーション。Canvas の `addColorStop(位置, 色)` に当たる。位置は0〜1である。
     #[must_use]
     pub fn with配色点(&self, 位置: f64, 色: 色) -> Self {
         Self {
@@ -42,7 +42,7 @@ impl 線形グラデーション {
         self.終点
     }
 
-    /// 位置の昇順に並んだ配色点。
+    /// @explain 位置の昇順に並んだ配色点。
     pub fn 配色点list(&self) -> &配色点List {
         &self.配色点list
     }

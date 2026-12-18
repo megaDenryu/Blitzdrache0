@@ -1,9 +1,9 @@
-//! 依存ごとに許される機能の台帳。担当するのは、どの依存がどの機能を有効にしてよいかの正本を持つことだけである。
+//! @explain @purpose 依存ごとに許される機能の台帳。担当するのは、どの依存がどの機能を有効にしてよいかの正本を持つことだけである。
 //!
 //! 検査の工程から分けているのは、依存や機能を足すときに触るのがこの台帳だけであり、工程の側は触らないためである。
 //! 触れる対象と変わる理由が別であることが分ける根拠である。
 
-/// 台帳の1行。const の表として持つ記録であり、振る舞いを持たないためフィールドをそのまま読ませる。
+/// @explain @purpose 台帳の1行。const の表として持つ記録であり、振る舞いを持たないためフィールドをそのまま読ませる。
 pub(super) struct 機能台帳の項 {
     pub(super) 依存名: &'static str,
     pub(super) 既定機能を使うか: bool,
@@ -18,7 +18,7 @@ impl 機能台帳の項 {
     }
 }
 
-/// 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeとtimeの5件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogとegui-winitとtimeの9件である。
+/// @explain 既定機能を切るのはimageとegui-winitとwinresourceとqrcodeとtimeの5件、機能を明示するのはimageとgltfとserde_jsonとserdeとtokioとtower-httpとlogとegui-winitとtimeの9件である。
 pub(super) const 機能台帳: [機能台帳の項; 39] = [
     機能台帳の項::new("arrayvec", true, &[]),
     機能台帳の項::new("trash", false, &["coinit_apartmentthreaded"]),
@@ -40,7 +40,7 @@ pub(super) const 機能台帳: [機能台帳の項; 39] = [
     機能台帳の項::new("crossterm", true, &[]),
     機能台帳の項::new("ctrlc", true, &[]),
     機能台帳の項::new("win32job", true, &[]),
-    // ゲーム開発用エディター段1で新設。editor_serverのみが依存する
+    // @purpose ゲーム開発用エディター段1で新設。editor_serverのみが依存する
     機能台帳の項::new("serde", true, &["derive"]),
     機能台帳の項::new("axum", true, &[]),
     機能台帳の項::new("tokio", true, &["rt-multi-thread", "macros", "net", "fs", "sync"]),

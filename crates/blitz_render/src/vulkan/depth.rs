@@ -1,4 +1,4 @@
-//! 深度バッファ（D32_SFLOAT、デバイスローカル）。スワップチェーン再構築と連動して
+//! @explain @coupled 深度バッファ（D32_SFLOAT、デバイスローカル）。スワップチェーン再構築と連動して
 //! 作り直す。進行中フレーム2で単一の深度画像を共有するため、毎フレームの命令を積む工程の
 //! 先頭でUNDEFINED→DEPTH_ATTACHMENT_OPTIMALのバリアを積む（`vulkan::frame::barrier`）。
 
@@ -19,7 +19,7 @@ pub(crate) struct 深度バッファ {
 
 impl 深度バッファ {
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
-        // 安全性: 画像・画像ビュー・memoryはSelfが唯一の所有者であり、破棄時点で
+        // @safety 安全性: 画像・画像ビュー・memoryはSelfが唯一の所有者であり、破棄時点で
         // GPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
         unsafe {
             device.destroy_image_view(self.画像ビュー, None);

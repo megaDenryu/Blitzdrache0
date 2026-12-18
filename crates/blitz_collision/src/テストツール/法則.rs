@@ -1,4 +1,4 @@
-//! blitz_collisionの法則の回帰テスト。
+//! @explain blitz_collisionの法則の回帰テスト。
 
 #[path = "法則/三角形と傾いた平面の線分.rs"]
 mod 三角形と傾いた平面の線分;

@@ -1,8 +1,8 @@
-//! 章の表題。章に付ける題名であり、空でもよい。
+//! @explain 章の表題。章に付ける題名であり、空でもよい。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 表題とは、章に付ける題名のことである。空でもよく、機械の確認を求めない(文章の良し悪しは人が決める)。
+/// @explain @contract 表題とは、章に付ける題名のことである。空でもよく、機械の確認を求めない(文章の良し悪しは人が決める)。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 表題 {
     文字列: String,

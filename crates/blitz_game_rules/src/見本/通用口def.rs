@@ -1,4 +1,4 @@
-//! 開閉できる trait を実装するゲームの物の型の見本。
+//! @explain 開閉できる trait を実装するゲームの物の型の見本。
 
 use blitz_design::M不変Data;
 use blitz_game_derive::ゲームの物の型;

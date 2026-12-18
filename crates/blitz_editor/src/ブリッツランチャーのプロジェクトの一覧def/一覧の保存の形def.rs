@@ -1,4 +1,4 @@
-//! 一覧のJSONと、型で持つ登録行との変換。
+//! @explain 一覧のJSONと、型で持つ登録行との変換。
 
 use super::登録したプロジェクトlist::登録したプロジェクトList;
 use super::{一覧のreadError, 一覧のwriteError, 最後に開いた時刻, 登録したプロジェクト};

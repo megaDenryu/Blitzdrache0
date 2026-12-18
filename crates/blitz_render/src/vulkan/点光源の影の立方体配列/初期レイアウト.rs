@@ -1,4 +1,4 @@
-//! 立方体配列を生成直後に一度だけ深度読み取りのレイアウトへ移す局面。呼ばれるのはレンダラー生成時の1回だけである。
+//! @contract @purpose @external @coupled @see @explain 立方体配列を生成直後に一度だけ深度読み取りのレイアウトへ移す局面。呼ばれるのはレンダラー生成時の1回だけである。
 //!
 //! グラフの中では、シーン描画がこの画像を深度読み取りとして宣言するため、完全な描き方の視点を描くフレームは影のパスの有無によらずレンダーグラフが配置を移す
 //! (参照: `crates/blitz_render/src/vulkan/frame/record/フレームのグラフの組み立て/基本画像.rs`の`シーン描画が標本する影の読み`)。
@@ -37,7 +37,7 @@ impl 点光源の影の立方体配列 {
             .subresource_range(部分範囲);
         let 障壁一覧 = [バリア];
         let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&障壁一覧);
-        // 安全性: コマンドバッファは積み込み中であり、画像はbind_image_memory済みで他の誰も使っていない。
+        // @safety 安全性: コマンドバッファは積み込み中であり、画像はbind_image_memory済みで他の誰も使っていない。
         let 積み先 = セッション.積み先();
         unsafe {
             積み先.論理デバイス().cmd_pipeline_barrier2(積み先.コマンドバッファ(), &依存情報);

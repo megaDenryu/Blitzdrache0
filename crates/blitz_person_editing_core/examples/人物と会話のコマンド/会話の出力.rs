@@ -1,9 +1,9 @@
-//! 会話の行と場面の条件の出力。`judge-scenes` と `list-dialogue` が同じ形で出す。
+//! @explain @coupled 会話の行と場面の条件の出力。`judge-scenes` と `list-dialogue` が同じ形で出す。
 
 use blitz_person_editing_core::{人物の識別子, 会話, 場面の条件};
 use serde_json::{Value, json};
 
-/// この関数は、会話の行を、行の番号(1から)・話者・文・台詞の識別子の一覧の JSON にする。
+/// @explain この関数は、会話の行を、行の番号(1から)・話者・文・台詞の識別子の一覧の JSON にする。
 pub(super) fn 会話をjsonにする(対象: &会話, 人物: &人物の識別子) -> Value {
     let 行list: Vec<Value> = 対象
         .行list()
@@ -14,7 +14,7 @@ pub(super) fn 会話をjsonにする(対象: &会話, 人物: &人物の識別�
     Value::from(行list)
 }
 
-/// この関数は、会話の行を、見出しの行と、行ごとの1行に直す。字下げは、見出しの行の頭へ付ける空白であり、行ごとの1行はさらに2字下げる。
+/// @explain この関数は、会話の行を、見出しの行と、行ごとの1行に直す。字下げは、見出しの行の頭へ付ける空白であり、行ごとの1行はさらに2字下げる。
 pub(super) fn 会話の行list(見出し: &str, 対象: &会話, 人物: &人物の識別子, 字下げ: &str) -> Vec<String> {
     let mut 行list = vec![format!("{字下げ}{見出し}({}行)", 対象.行list().len())];
     行list.extend(

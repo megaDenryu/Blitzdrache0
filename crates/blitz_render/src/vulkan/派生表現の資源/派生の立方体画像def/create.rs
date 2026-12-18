@@ -1,4 +1,4 @@
-//! 派生の立方体画像の生成局面。呼ばれるのはレンダラー生成時と検査の組み立て時の1回だけである。
+//! @contract @explain 派生の立方体画像の生成局面。呼ばれるのはレンダラー生成時と検査の組み立て時の1回だけである。
 //! 途中で失敗したら、それまでに作ったハンドルをその場で逆順に片付ける。
 
 use ash::vk;
@@ -16,7 +16,7 @@ impl 派生の立方体画像 {
         let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
             Ok(memory) => memory,
             Err(エラー) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 return Err(エラー);
             }
@@ -31,7 +31,7 @@ impl 派生の立方体画像 {
                 memory,
             }),
             Err(エラー) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 device.メモリを解放する(memory);
                 Err(エラー)
@@ -40,7 +40,7 @@ impl 派生の立方体画像 {
     }
 }
 
-/// 段ごとの配列ビューと全段の立方体ビューを順に作る。途中で失敗したら、それまでに作ったビューを片付ける。
+/// @explain 段ごとの配列ビューと全段の立方体ビューを順に作る。途中で失敗したら、それまでに作ったビューを片付ける。
 fn try_全ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image, 段数: u32) -> Result<(Vec<vk::ImageView>, vk::ImageView), レンダラーError> {
     let 段数の容量 = usize::try_from(段数).unwrap_or_else(|_| panic!("縮小段の数{段数}がusizeに収まらない"));
     let mut 段ごと = Vec::with_capacity(段数の容量);
@@ -58,7 +58,7 @@ fn try_全ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::
 
 fn ビュー一覧を片付けて返す(device: &ash::Device, 一覧: &[vk::ImageView], エラー: レンダラーError) -> レンダラーError {
     for ビュー in 一覧 {
-        // 安全性: ビューはこのスコープの唯一の所有者で、以降使用しない。
+        // @safety 安全性: ビューはこのスコープの唯一の所有者で、以降使用しない。
         unsafe { device.destroy_image_view(*ビュー, None) };
     }
     エラー

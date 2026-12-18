@@ -1,4 +1,4 @@
-//! blitz_engineの法則の回帰テスト。
+//! @purpose blitz_engineの法則の回帰テスト。
 
 #[path = "法則/キャスター距離分布の階級.rs"]
 mod キャスター距離分布の階級;

@@ -1,4 +1,4 @@
-//! スワップチェーン生成前のパラメータ選定: 形式・寸法・画像数・提示モード。
+//! @explain スワップチェーン生成前のパラメータ選定: 形式・寸法・画像数・提示モード。
 
 use ash::vk;
 
@@ -26,7 +26,7 @@ pub(super) fn calc画像数(能力: &vk::SurfaceCapabilitiesKHR) -> u32 {
     if 能力.max_image_count > 0 { 望ましい数.min(能力.max_image_count) } else { 望ましい数 }
 }
 
-/// 提示の方式に合う提示モードを選ぶ。待たずに最新を出す方式は MAILBOX を使い、サーフェスが対応していなければ FIFO にする。
+/// @explain @purpose @external 提示の方式に合う提示モードを選ぶ。待たずに最新を出す方式は MAILBOX を使い、サーフェスが対応していなければ FIFO にする。
 /// すぐ出す方式は IMMEDIATE を使い、無ければ MAILBOX を使う。どちらも無ければ FIFO へ戻さずに失敗を返す。FIFO では垂直同期の待ちがフレームのGPU時間に混ざるためである。
 /// 前提: FIFO はどのサーフェスも対応する(Vulkan の仕様が対応を必須と定める)。
 pub(super) fn try_提示モードを選ぶ(方式: 提示の方式, 対応する提示モード: &[vk::PresentModeKHR]) -> Result<vk::PresentModeKHR, レンダラーError> {

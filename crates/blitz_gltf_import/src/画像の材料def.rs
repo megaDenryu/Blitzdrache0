@@ -1,9 +1,9 @@
-//! 画像の材料: 契約a1 の4。取り込む材質が基本色の画像として使う画像1枚。まだ復号しない。
+//! @explain 画像の材料: 契約a1 の4。取り込む材質が基本色の画像として使う画像1枚。まだ復号しない。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_model_editing_core::画像の名前;
 
-/// 画像の材料とは、画像の名前と、符号化したバイト列(PNG か JPEG。まだ復号しない)の組のことである。
+/// @explain 画像の材料とは、画像の名前と、符号化したバイト列(PNG か JPEG。まだ復号しない)の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct 画像の材料 {
     名前: 画像の名前,

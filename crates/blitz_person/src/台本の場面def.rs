@@ -1,4 +1,4 @@
-//! 台本の場面: 人物定義の会話の場面1つを、進行の定義の番号へ解いて変換したもの。
+//! @explain 台本の場面: 人物定義の会話の場面1つを、進行の定義の番号へ解いて変換したもの。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_progress::進行の条件;
@@ -6,7 +6,7 @@ use blitz_rpg_conversation::会話の場面の判定対象;
 
 use crate::台本の台詞の行;
 
-/// 台本の場面とは、人物定義の会話の場面1つを、進行の定義の番号へ解いて変換したもののことである。
+/// @explain 台本の場面とは、人物定義の会話の場面1つを、進行の定義の番号へ解いて変換したもののことである。
 /// 居場所と様子と2回目の会話は、書いていなければ無い。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 台本の場面 {
@@ -21,7 +21,7 @@ impl M不変Data for 台本の場面 {}
 impl MValueObject for 台本の場面 {}
 
 impl 台本の場面 {
-    /// 進行の条件と会話から作る。居場所・様子・2回目の会話は無い場面になり、`with〜` で置き換える。
+    /// @explain 進行の条件と会話から作る。居場所・様子・2回目の会話は無い場面になり、`with〜` で置き換える。
     pub fn new(進行の条件: 進行の条件, 会話: Vec<台本の台詞の行>) -> Self {
         Self {
             進行の条件,
@@ -49,17 +49,17 @@ impl 台本の場面 {
         }
     }
 
-    /// 居場所。書いていなければ無い。
+    /// @explain 居場所。書いていなければ無い。
     pub fn 居場所(&self) -> Option<&str> {
         self.居場所.as_deref()
     }
 
-    /// 様子。書いていなければ無い。
+    /// @explain 様子。書いていなければ無い。
     pub fn 様子(&self) -> Option<&str> {
         self.様子.as_deref()
     }
 
-    /// 話す順の会話。1回目の会話に続けて、行があるときだけ2回目の会話を返す。人物定義の核の `会話の場面::iter話す順の会話` と同じ規則である。
+    /// @explain @coupled 話す順の会話。1回目の会話に続けて、行があるときだけ2回目の会話を返す。人物定義の核の `会話の場面::iter話す順の会話` と同じ規則である。
     pub fn iter話す順の会話(&self) -> impl Iterator<Item = &[台本の台詞の行]> {
         std::iter::once(self.会話.as_slice()).chain(self.二回目の会話.as_deref().filter(|会話| !会話.is_empty()))
     }

@@ -1,4 +1,4 @@
-//! 粒子ディスクリプタプール: storage buffer 1本 + uniform buffer 1本を
+//! @explain 粒子ディスクリプタプール: storage buffer 1本 + uniform buffer 1本を
 //! 進行中フレームの数だけ確保する。
 
 use ash::vk;
@@ -13,6 +13,6 @@ pub(super) fn try_粒子のディスクリプタプールを生成する(device:
         vk::DescriptorPoolSize::default().ty(vk::DescriptorType::UNIFORM_BUFFER).descriptor_count(セット数),
     ];
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(セット数).pool_sizes(&プールサイズ一覧);
-    // 安全性: deviceは生成済みで有効。
+    // @safety 安全性: deviceは生成済みで有効。
     Ok(unsafe { device.create_descriptor_pool(&create_info, None)? })
 }

@@ -1,8 +1,8 @@
-//! `章List` の中の章の位置。`章List` を定義するモジュール `章list` で、検索で見つかった章の位置と、末尾へ章を挿す位置から作る。位置は `章List` の外へ公開しない。
+//! @explain @contract `章List` の中の章の位置。`章List` を定義するモジュール `章list` で、検索で見つかった章の位置と、末尾へ章を挿す位置から作る。位置は `章List` の外へ公開しない。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 章の位置とは、`章List` の中の章の、先頭から0で数えた位置のことである。
+/// @explain 章の位置とは、`章List` の中の章の、先頭から0で数えた位置のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct 章の位置 {
     添字: usize,

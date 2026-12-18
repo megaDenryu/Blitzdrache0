@@ -1,4 +1,4 @@
-//! アニメーションクリップの読み込み。glTF のサンプラー(STEP・LINEAR・CUBICSPLINE)を読み、秒で書いたキーの列として、エンジンの関数(`アニメーションクリップ::try_from秒で書いたキーの列`)へ渡す。実行用の形へ変換する規則はその関数が持つので、ここには書かない。
+//! @explain @coupled アニメーションクリップの読み込み。glTF のサンプラー(STEP・LINEAR・CUBICSPLINE)を読み、秒で書いたキーの列として、エンジンの関数(`アニメーションクリップ::try_from秒で書いたキーの列`)へ渡す。実行用の形へ変換する規則はその関数が持つので、ここには書かない。
 
 #[path = "animation/keyframe.rs"]
 mod keyframe;

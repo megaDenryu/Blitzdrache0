@@ -1,11 +1,11 @@
-//! 開く・新しく作るの要求が送る、道具の種類と保存先の組。保存先は確認する前の表記であり、要求の受け手が道具の拡張子で検査する。
+//! @explain 開く・新しく作るの要求が送る、道具の種類と保存先の組。保存先は確認する前の表記であり、要求の受け手が道具の拡張子で検査する。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use crate::{プロジェクトフォルダーからの相対パスの表記, 道具の種類の名前};
 
-/// 道具と保存先の指定とは、開く・新しく作るの要求が送る、道具の種類の名前と、プロジェクトフォルダーからの相対パスの表記の組のことである。
+/// @explain 道具と保存先の指定とは、開く・新しく作るの要求が送る、道具の種類の名前と、プロジェクトフォルダーからの相対パスの表記の組のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 道具と保存先の指定 {

@@ -1,4 +1,4 @@
-//! 画像のバイト列の解決器: 画像の符号化したバイト列を、bufferView・data: の URI・外部の参照のどれかから取る。
+//! @explain 画像のバイト列の解決器: 画像の符号化したバイト列を、bufferView・data: の URI・外部の参照のどれかから取る。
 
 use gltf::{Image, image::Source};
 
@@ -14,7 +14,7 @@ impl<'a> 画像のバイト列の解決器<'a> {
         Self { バッファ, 中身map }
     }
 
-    /// 画像の符号化したバイト列を取る。bufferView の区間が buffer の外なら断る。
+    /// @explain 画像の符号化したバイト列を取る。bufferView の区間が buffer の外なら断る。
     pub(crate) fn try_解決する(&self, 画像: &Image, 画像名: &str) -> Result<Vec<u8>, 外部の参照の解決Error> {
         match 画像.source() {
             Source::View { view, .. } => {

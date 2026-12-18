@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 部品の状態とは、乗っている・押している・選ばれている・入力中・使えないの5つの、重なりうる状態のことである。
+/// @explain 部品の状態とは、乗っている・押している・選ばれている・入力中・使えないの5つの、重なりうる状態のことである。
 /// 何も立っていない状態を `Default` で作り、`with〜` で1つずつ立てる。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct 部品の状態 {

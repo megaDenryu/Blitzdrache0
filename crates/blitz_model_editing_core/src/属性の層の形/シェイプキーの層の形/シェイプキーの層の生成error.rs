@@ -1,9 +1,9 @@
-//! シェイプキーの列と次の識別子からシェイプキーの層を作れない理由。
+//! @explain シェイプキーの列と次の識別子からシェイプキーの層を作れない理由。
 use blitz_design::{MValueObject, M不変Data};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum シェイプキーの層の生成Error {
-    /// 層にあるシェイプキーの番号が次の番号以上である。
+    /// @contract 層にあるシェイプキーの番号が次の番号以上である。
     #[error("次に発行する番号がすべてのシェイプキーの番号より大きくなければならない")]
     次の番号を発行できない,
     #[error("同じ層に識別子が重複するシェイプキーがある")]

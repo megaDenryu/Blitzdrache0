@@ -1,4 +1,4 @@
-//! TypeScriptの型契約が最新であることの検査。生成物をリポジトリへコミットする方式は、
+//! @explain @rejected @contract @coupled TypeScriptの型契約が最新であることの検査。生成物をリポジトリへコミットする方式は、
 //! 同じ内容を2箇所へ置く二重台帳を作る。ここで文字列一致を強制し、生成先を手で直す
 //! 抜け道も同時に塞ぐ。参照: GameScriptingTheoryの`editor_server/tests/contract_freshness.rs`
 //! (同じ形の仕掛け)。このテストはファイルを書き換えない。書き換える実装は乖離を隠すため受け入れない。
@@ -6,7 +6,7 @@
 use crate::リポジトリルート;
 use blitz_file::絶対ファイルパス;
 
-// 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「サーバー側(editor_serverクレート、Rust)」
+// @see 参照: `_doc/設計/ゲーム開発用エディター基盤.md`「サーバー側(editor_serverクレート、Rust)」
 #[test]
 fn 型契約ファイルは組み立てた本文と一致する() {
     let ルート = リポジトリルート::解決する();

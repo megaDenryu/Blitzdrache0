@@ -1,4 +1,4 @@
-//! 座標軸の保存の形。x・y・z のどれかを、軸の名前で持つ。
+//! @explain 座標軸の保存の形。x・y・z のどれかを、軸の名前で持つ。
 
 use blitz_editor_core::座標軸;
 use serde::{Deserialize, Serialize};

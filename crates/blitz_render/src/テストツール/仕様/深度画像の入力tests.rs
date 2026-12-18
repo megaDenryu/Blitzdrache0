@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「9. 局所可視性補正・時間再構成・自動露出」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「9. 局所可視性補正・時間再構成・自動露出」
 
 #![allow(clippy::unwrap_used)]
 

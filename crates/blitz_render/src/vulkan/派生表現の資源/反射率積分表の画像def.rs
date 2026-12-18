@@ -1,4 +1,4 @@
-//! 反射率積分表の2次元画像・メモリ・ビューの所有者。生成の手順は`create`が担い、ここは保持と参照と破棄だけを持つ。
+//! @purpose @explain 反射率積分表の2次元画像・メモリ・ビューの所有者。生成の手順は`create`が担い、ここは保持と参照と破棄だけを持つ。
 //!
 //! 立方体の派生画像と別の型にするのは、この表が方向を持たない2次元の画像であり、層も縮小段も持たないためである。
 //! 画素形式も2成分の半精度であり、4成分の立方体画像と別である。
@@ -10,7 +10,7 @@ use ash::vk;
 
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
-/// 反射率積分表の画素形式。第1成分が垂直入射の反射率に掛かる倍率、第2成分が反射率に依らず足す量である。
+/// @explain 反射率積分表の画素形式。第1成分が垂直入射の反射率に掛かる倍率、第2成分が反射率に依らず足す量である。
 pub(in crate::vulkan) const 反射率積分表の画像形式: vk::Format = vk::Format::R16G16_SFLOAT;
 
 pub(in crate::vulkan) struct 反射率積分表の画像 {
@@ -30,9 +30,9 @@ impl 反射率積分表の画像 {
         vk::Extent2D { width: self.横, height: self.縦 }
     }
 
-    /// 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この画像は派生表現一式の1段として呼ばれる(GPU待機済み)。
+    /// @contract @coupled 前提: レンダラー全体の破棄順は renderer/レンダラーdef.rs が持ち、この画像は派生表現一式の1段として呼ばれる(GPU待機済み)。
     pub(in crate::vulkan) fn 破棄する(&self, device: &GPUデバイス) {
-        // 安全性: 画像・ビュー・memoryはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
+        // @safety 安全性: 画像・ビュー・memoryはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
         unsafe {
             device.destroy_image_view(self.ビュー, None);
             device.destroy_image(self.画像, None);

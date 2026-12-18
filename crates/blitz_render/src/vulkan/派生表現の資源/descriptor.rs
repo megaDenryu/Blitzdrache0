@@ -1,4 +1,4 @@
-//! 遠方環境を読んで立方体の派生画像へ書くコンピュートが束縛するディスクリプタ。binding0が読む側の遠方環境の
+//! @purpose @explain 遠方環境を読んで立方体の派生画像へ書くコンピュートが束縛するディスクリプタ。binding0が読む側の遠方環境の
 //! 2次元配列ビュー、binding1が書き込み先の1つの縮小段の2次元配列ビューである。生成の手順は`binding`が担う。
 //!
 //! 書き込み先ごとに1つのセットを持つのは、コンピュートが書き込み先に取れる縮小段が1つだけであり、
@@ -20,7 +20,7 @@ pub(super) struct 派生表現ディスクリプタ {
 }
 
 impl 派生表現ディスクリプタ {
-    /// 書き込み先の一覧を受け取り、その列のままセットを割り当てる。返るセットの列は書き込み先の列と一致する。
+    /// @contract @explain 書き込み先の一覧を受け取り、その列のままセットを割り当てる。返るセットの列は書き込み先の列と一致する。
     pub(super) fn try_new(device: &ash::Device, 遠方環境の配列ビュー: vk::ImageView, 書き込み先一覧: &[vk::ImageView]) -> Result<Self, レンダラーError> {
         let セット数 = u32::try_from(書き込み先一覧.len()).unwrap_or_else(|_| panic!("派生表現の書き込み先の数がu32に収まらない"));
         let layout = binding::try_レイアウトを作る(device)?;
@@ -31,7 +31,7 @@ impl 派生表現ディスクリプタ {
         let set一覧 = match layout.try_プールからセットを割り当てる(device, pool, 書き込み先一覧.len()) {
             Ok(set一覧) => set一覧,
             Err(エラー) => {
-                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 return Err(レイアウトを片付けて返す(device, &layout, エラー));
             }
@@ -49,13 +49,13 @@ impl 派生表現ディスクリプタ {
         set.セットのハンドル()
     }
 
-    /// パイプラインレイアウトの宣言へ渡す境界。
+    /// @explain パイプラインレイアウトの宣言へ渡す境界。
     pub(super) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.layout.レイアウトのハンドル()
     }
 
     pub(super) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: poolの破棄がsetの解放を暗黙に行う。poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
+        // @safety 安全性: poolの破棄がsetの解放を暗黙に行う。poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
         unsafe { device.destroy_descriptor_pool(self.pool, None) };
         self.layout.破棄する(device);
     }

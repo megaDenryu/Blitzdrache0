@@ -1,4 +1,4 @@
-//! `scene-table` の、人物1人ぶんの表の出力。表は、すべての章と時間帯の組について、1組ごとに1行である。
+//! @explain `scene-table` の、人物1人ぶんの表の出力。表は、すべての章と時間帯の組について、1組ごとに1行である。
 
 use blitz_person_editing_core::{場面の警告, 時点ごとの判定, 進行に照らした人物};
 use serde_json::{Value, json};

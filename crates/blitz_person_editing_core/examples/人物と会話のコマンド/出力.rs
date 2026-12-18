@@ -1,4 +1,4 @@
-//! 4つのコマンドが共通で使う、結果の出力の道具。結果は標準出力へ書く。`--json` のときは JSON の値を1つだけ書く。人が読む文と JSON の2択の分岐は、`print結果` の1か所だけにある。
+//! @explain @contract 4つのコマンドが共通で使う、結果の出力の道具。結果は標準出力へ書く。`--json` のときは JSON の値を1つだけ書く。人が読む文と JSON の2択の分岐は、`print結果` の1か所だけにある。
 
 use std::process::ExitCode;
 
@@ -29,7 +29,7 @@ pub(super) fn print結果(結果: &dyn 出力できる結果, 形: 出力の形)
     結果.終了コード()
 }
 
-/// この関数は、成功の結果の JSON が必ず持つ、コマンドの名前と成功の項目だけを入れた欄mapを作る。
+/// @explain @contract この関数は、成功の結果の JSON が必ず持つ、コマンドの名前と成功の項目だけを入れた欄mapを作る。
 pub(super) fn 成功結果の欄map(コマンド: コマンド名) -> Map<String, Value> {
     let mut 欄map = Map::new();
     欄map.insert("コマンド".to_string(), json!(コマンド.文字列()));

@@ -1,4 +1,4 @@
-//! 人物の見出しの素データ: 人物定義の見出しの通信の形。
+//! @explain 人物の見出しの素データ: 人物定義の見出しの通信の形。
 
 use blitz_person_editing_core::人物の見出し;
 use serde::Serialize;

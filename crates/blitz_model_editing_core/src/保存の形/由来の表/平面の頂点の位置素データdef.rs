@@ -1,4 +1,4 @@
-//! 平面の頂点の位置の保存の形。x と z の既約分数で持つ。
+//! @explain 平面の頂点の位置の保存の形。x と z の既約分数で持つ。
 
 use serde::{Deserialize, Serialize};
 

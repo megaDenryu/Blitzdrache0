@@ -1,4 +1,4 @@
-//! マテリアル台帳の型契約。`GET|PUT /api/マテリアル台帳`が読み書きするJSONの正本であり、
+//! @explain @coupled @see マテリアル台帳の型契約。`GET|PUT /api/マテリアル台帳`が読み書きするJSONの正本であり、
 //! マテリアル定義の一覧と、地表材質4層それぞれの参照先(層割当)を1本の直列化単位へ束ねる
 //! (世界単位で1つ。参照: `_doc/設計/ゲーム開発用エディター基盤.md`「判断9」)。
 
@@ -8,7 +8,7 @@ use super::マテリアル定義def::マテリアル定義;
 use super::層割当def::層割当;
 use super::検証error::資源の確認Error;
 
-/// マテリアル台帳とは、エディターが持つマテリアル定義の一覧と、地表材質4層それぞれの
+/// @proof マテリアル台帳とは、エディターが持つマテリアル定義の一覧と、地表材質4層それぞれの
 /// エンジン材質名への割当を束ねた、`マテリアル台帳`のJSON1本ぶんの内容のことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
@@ -31,7 +31,7 @@ impl マテリアル台帳 {
         Ok(())
     }
 
-    /// 一覧の各件を検査しつつ、材質名の重複が無いことを確認して材質名一覧を返す。
+    /// @explain @contract 一覧の各件を検査しつつ、材質名の重複が無いことを確認して材質名一覧を返す。
     fn check登録済み材質名一覧(&self) -> Result<Vec<&str>, 資源の確認Error> {
         let mut 材質名一覧: Vec<&str> = Vec::new();
         for マテリアル in &self.マテリアル一覧 {

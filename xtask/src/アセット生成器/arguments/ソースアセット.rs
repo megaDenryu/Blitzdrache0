@@ -1,4 +1,4 @@
-//! ソース生成だけが使う、種・出力先・世界の広がりの引数列を組み立てる。
+//! @explain ソース生成だけが使う、種・出力先・世界の広がりの引数列を組み立てる。
 
 use blitz_asset_compiler::{ソースルート, マップ生成の乱数の種, 世界の広がり};
 
@@ -8,7 +8,7 @@ use crate::アセット生成器::error::生成器の起動Error;
 
 const 種の選択肢の文字列: &str = "--game-map-seed";
 const ソースルートの選択肢の文字列: &str = "--source-root";
-/// 次の2つの文字列は生成器側の解析境界`crates/blitz_asset_compiler/examples/ソースアセットの生成/生成の引数.rs`にも置く。
+/// @coupled 次の2つの文字列は生成器側の解析境界`crates/blitz_asset_compiler/examples/ソースアセットの生成/生成の引数.rs`にも置く。
 const 東西チャンク数の選択肢の文字列: &str = "--world-east-chunks";
 const 南北チャンク数の選択肢の文字列: &str = "--world-south-chunks";
 

@@ -1,4 +1,4 @@
-//! 差し込み口の条件に使う、開閉できる物の trait の見本。
+//! @explain 差し込み口の条件に使う、開閉できる物の trait の見本。
 
 use blitz_game_derive::ゲームの物のtrait;
 

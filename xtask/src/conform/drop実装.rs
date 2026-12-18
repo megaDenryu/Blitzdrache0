@@ -1,4 +1,4 @@
-//! Drop実装の配置検査: blitz_renderのvulkan配下とrenderer配下でDropトレイト実装を禁止し、
+//! @purpose @contract @external Drop実装の配置検査: blitz_renderのvulkan配下とrenderer配下でDropトレイト実装を禁止し、
 //! `crates/blitz_render/src/renderer/レンダラーdef.rs`だけを例外にする。
 //! Vulkan資源の必要な破棄順序は資源の束をまたいで交錯する(提示資源の深度バッファが持つ専用メモリの解放は
 //! GPU環境のvkDestroyDeviceより前でなければならず、しかもその確認はレンダラー全体の破棄順を持つ
@@ -19,7 +19,7 @@ use super::violation::違反;
 
 const 検査対象接頭辞一覧: [&str; 2] = ["crates/blitz_render/src/vulkan/", "crates/blitz_render/src/renderer/"];
 
-/// 唯一のRAIIオーナーであり、全Vulkan破棄を1箇所で行う設計の本体。ここにあるDrop実装だけが正解である。
+/// @purpose @contract 唯一のRAIIオーナーであり、全Vulkan破棄を1箇所で行う設計の本体。ここにあるDrop実装だけが正解である。
 const 例外ファイル: &str = "crates/blitz_render/src/renderer/レンダラーdef.rs";
 
 pub fn 検査対象パスか(パス: &Path) -> bool {
@@ -27,7 +27,7 @@ pub fn 検査対象パスか(パス: &Path) -> bool {
     表記 != 例外ファイル && 検査対象接頭辞一覧.iter().any(|接頭辞| 表記.starts_with(接頭辞))
 }
 
-/// stdの`Drop`トレイト実装の開始行かを判定する。ライフタイム・ジェネリクス引数付きの`impl<...> Drop for`も対象にする。
+/// @explain stdの`Drop`トレイト実装の開始行かを判定する。ライフタイム・ジェネリクス引数付きの`impl<...> Drop for`も対象にする。
 pub fn 行がドロップ実装か(行: &str) -> bool {
     let 整形 = 行.trim_start();
     整形.starts_with("impl") && 整形.contains("Drop for")

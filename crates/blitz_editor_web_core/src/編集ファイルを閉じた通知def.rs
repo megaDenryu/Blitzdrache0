@@ -1,4 +1,4 @@
-//! 閉じた編集ファイルを識別する通知。
+//! @explain 閉じた編集ファイルを識別する通知。
 use crate::{起動の印, 開いている編集ファイルの識別子の番号};
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

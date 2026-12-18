@@ -1,8 +1,8 @@
-//! 札の番号: 見本のコンポーネント `札` の欄の型。目録では番号の欄になる。
+//! @explain 札の番号: 見本のコンポーネント `札` の欄の型。目録では番号の欄になる。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 札の番号とは、見本の札に書く0から始まる番号のことである。既定値は0である。
+/// @explain 札の番号とは、見本の札に書く0から始まる番号のことである。既定値は0である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct 札の番号(u32);
 

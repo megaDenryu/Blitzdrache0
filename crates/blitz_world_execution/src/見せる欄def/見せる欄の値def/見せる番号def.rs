@@ -1,6 +1,6 @@
-//! 0から始まる番号。
+//! @explain 0から始まる番号。
 
-/// 一覧の中の位置を指す、0から始まる番号。
+/// @explain 一覧の中の位置を指す、0から始まる番号。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct 見せる番号(usize);
 

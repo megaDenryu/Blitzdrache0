@@ -1,8 +1,8 @@
-//! カタログに格納する実行時容量の見積もり情報。
+//! @explain カタログに格納する実行時容量の見積もり情報。
 
 use super::高さ場の標本数def::高さ場の標本数;
 
-/// `個体数`を頂点数と別に数えるのは、個体ごとの配置と描画用変換がRAMとVRAMを占めるためである。
+/// @purpose `個体数`を頂点数と別に数えるのは、個体ごとの配置と描画用変換がRAMとVRAMを占めるためである。
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct アセットメタデータ {
     pub 頂点数: u64,

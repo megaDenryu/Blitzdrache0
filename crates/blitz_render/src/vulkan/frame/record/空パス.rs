@@ -1,4 +1,4 @@
-//! 空パスの宣言: シーンが書いたカラーと深度をLOADし、深度がクリア値のままの画素だけへ全画面三角形で空を描く。
+//! @explain @see 空パスの宣言: シーンが書いたカラーと深度をLOADし、深度がクリア値のままの画素だけへ全画面三角形で空を描く。
 //! 深度は読むだけで書かないため、後続の粒子パスが見る深度はシーンパスの結果のまま変わらない。
 //! パイプライン側の深度比較(EQUAL)が画素の限定を担い、このパスは宣言と発行だけを持つ
 //! (参照: `_doc/設計/空と日照と遠距離シャドウ.md`「空パスの配置」)。
@@ -39,7 +39,7 @@ pub(super) fn 空パスを宣言する<'a>(
                 offset: vk::Offset2D { x: 0, y: 0 },
                 extent: 寸法,
             }];
-            // 安全性: command_bufferは命令を積んでいる途中で、pipelineとディスクリプタセットは互換の組として生成済み。
+            // @safety 安全性: command_bufferは命令を積んでいる途中で、pipelineとディスクリプタセットは互換の組として生成済み。
             // 同期とレイアウト切り替えはグラフ実行器が担う。
             unsafe {
                 device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.pipeline);
@@ -47,18 +47,18 @@ pub(super) fn 空パスを宣言する<'a>(
                 device.cmd_set_scissor(command_buffer, 0, &シザー一覧);
             }
             セットを束縛する(積み先, 入力);
-            // 安全性: 直前にパイプラインとディスクリプタを束縛済みで、頂点は全画面三角形の3頂点である。
+            // @safety 安全性: 直前にパイプラインとディスクリプタを束縛済みで、頂点は全画面三角形の3頂点である。
             unsafe { device.cmd_draw(command_buffer, 3, 1, 0, 0) };
         },
     )
 }
 
-/// set0にシーンのセット、set1にベイク済み画像の標本セットを束縛する。空パイプラインのレイアウトは常にこの2本を持つ。
+/// @explain @contract set0にシーンのセット、set1にベイク済み画像の標本セットを束縛する。空パイプラインのレイアウトは常にこの2本を持つ。
 fn セットを束縛する(積み先: GPU命令の積み先<'_>, 入力: &空描画入力) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let セット一覧 = [入力.ディスクリプタセット, 入力.標本セット];
-    // 安全性: command_bufferは命令を積んでいる途中で、layoutとセットは互換の組として生成済みである。
+    // @safety 安全性: command_bufferは命令を積んでいる途中で、layoutとセットは互換の組として生成済みである。
     unsafe {
         device.cmd_bind_descriptor_sets(command_buffer, vk::PipelineBindPoint::GRAPHICS, 入力.layout, 0, &セット一覧, &[]);
     }

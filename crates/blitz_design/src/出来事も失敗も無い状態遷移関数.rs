@@ -1,4 +1,4 @@
-//! 出来事を出さず失敗もしない状態遷移の3つの役割(`Mコマンドで決まる状態遷移関数`・`M読むだけの入力で決まる状態遷移関数`・`M読むだけの入力とParameterで決まる状態遷移関数`)。
+//! @purpose @explain @see 出来事を出さず失敗もしない状態遷移の3つの役割(`Mコマンドで決まる状態遷移関数`・`M読むだけの入力で決まる状態遷移関数`・`M読むだけの入力とParameterで決まる状態遷移関数`)。
 //!
 //! `M状態遷移関数` の形(規則と状態遷移パラメータを受け、`Result<状態遷移成功結果, 状態遷移失敗結果>` を返す)へ、規則を読まない状態遷移や
 //! 出来事を出さない状態遷移を押し込むと、意味を持たない型(読まない規則・受けないパラメータ・起こりえない出来事)を関数の署名と
@@ -10,7 +10,7 @@
 
 use crate::設計解釈マーカー::{MModelState, MParameter, MStateMachineCommandInput, MStateMachineReadOnlyInput};
 
-/// 次の状態が、今の状態と状態遷移が受け取る命令(`MCommand` か `MCommandTuple`)だけで決まる状態遷移。規則を読まず、出来事を出さず、失敗しない。状態は値で受け取り、コマンドは参照で読む。
+/// @contract 次の状態が、今の状態と状態遷移が受け取る命令(`MCommand` か `MCommandTuple`)だけで決まる状態遷移。規則を読まず、出来事を出さず、失敗しない。状態は値で受け取り、コマンドは参照で読む。
 /// コマンドの位置は `MCommand` も `MCommandTuple` も受け取る(境界は両者の上位の `MStateMachineCommandInput`)。
 #[derive(Clone, Copy)]
 pub struct Mコマンドで決まる状態遷移関数<状態: MModelState, コマンド: MStateMachineCommandInput>(fn(状態, &コマンド) -> 状態);
@@ -25,7 +25,7 @@ impl<状態: MModelState, コマンド: MStateMachineCommandInput> Mコマンド
     }
 }
 
-/// 次の状態が、今の状態と規則だけで決まる状態遷移。コマンドを受けず、出来事を出さず、失敗しない。状態は値で受け取り、規則は参照で読む。
+/// @contract 次の状態が、今の状態と規則だけで決まる状態遷移。コマンドを受けず、出来事を出さず、失敗しない。状態は値で受け取り、規則は参照で読む。
 #[derive(Clone, Copy)]
 pub struct M読むだけの入力で決まる状態遷移関数<状態: MModelState, 規則: MStateMachineReadOnlyInput>(fn(状態, &規則) -> 状態);
 
@@ -39,7 +39,7 @@ impl<状態: MModelState, 規則: MStateMachineReadOnlyInput> M読むだけの�
     }
 }
 
-/// 次の状態が、今の状態と規則と状態遷移パラメータだけで決まる状態遷移。コマンドを受けず、出来事を出さず、失敗しない。状態と状態遷移パラメータは値で受け取り、規則は参照で読む。
+/// @contract 次の状態が、今の状態と規則と状態遷移パラメータだけで決まる状態遷移。コマンドを受けず、出来事を出さず、失敗しない。状態と状態遷移パラメータは値で受け取り、規則は参照で読む。
 #[derive(Clone, Copy)]
 pub struct M読むだけの入力とParameterで決まる状態遷移関数<状態: MModelState, 規則: MStateMachineReadOnlyInput, パラメータ: MParameter>(fn(状態, &規則, パラメータ) -> 状態);
 

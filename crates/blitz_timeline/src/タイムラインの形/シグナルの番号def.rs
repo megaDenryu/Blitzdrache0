@@ -1,8 +1,8 @@
-//! トラックのシグナルの列の中の位置。呼び出しが指すシグナルを、トラックの中から探すために使う。
+//! @explain トラックのシグナルの列の中の位置。呼び出しが指すシグナルを、トラックの中から探すために使う。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// シグナルの番号とは、1つのトラックのシグナルの列の中の、0から数えた位置のことである。
+/// @explain シグナルの番号とは、1つのトラックのシグナルの列の中の、0から数えた位置のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct シグナルの番号(usize);
 

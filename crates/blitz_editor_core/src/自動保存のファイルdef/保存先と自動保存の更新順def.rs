@@ -1,4 +1,4 @@
-//! 復旧の候補で保存先が自動保存より新しいかを表す、更新時刻の比較結果。
+//! @explain 復旧の候補で保存先が自動保存より新しいかを表す、更新時刻の比較結果。
 use blitz_design::{MValueObject, M不変Data};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

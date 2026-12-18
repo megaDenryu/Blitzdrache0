@@ -1,4 +1,4 @@
-//! 切った頂点を入力のどこから作るかを表す。
+//! @purpose @explain 切った頂点を入力のどこから作るかを表す。
 //! 頂点の識別子と属性の引き継ぎは同じ入力要素で決まるため、この型に生成規則をまとめる。
 use super::鏡の面からの距離def::鏡の面からの距離;
 use crate::{
@@ -7,7 +7,7 @@ use crate::{
 use blitz_design::{MEntity, MValueObject, M不変Data};
 use blitz_math::try_to単精度の無次元量;
 
-/// 切った頂点の由来とは、残した入力頂点、または切った辺とその両端に割り当てた正規化済みの割合である。
+/// @proof 切った頂点の由来とは、残した入力頂点、または切った辺とその両端に割り当てた正規化済みの割合である。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum 切った頂点の由来 {
     入力の頂点(頂点の番号),

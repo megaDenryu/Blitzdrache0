@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 拡大の倍率とは、局所の横の向きと縦の向きに掛ける倍率の組のことである。Canvas の `scale(横, 縦)` の2つの引数に当たる。
+/// @proof @external 拡大の倍率とは、局所の横の向きと縦の向きに掛ける倍率の組のことである。Canvas の `scale(横, 縦)` の2つの引数に当たる。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 拡大の倍率 {
     横: f64,
@@ -17,7 +17,7 @@ impl 拡大の倍率 {
         Self { 横, 縦 }
     }
 
-    /// 横と縦に同じ倍率を掛ける拡大の倍率を作る。Canvas の `scale(倍率, 倍率)` に当たる。
+    /// @explain @external 横と縦に同じ倍率を掛ける拡大の倍率を作る。Canvas の `scale(倍率, 倍率)` に当たる。
     pub const fn from一様な倍率(倍率: f64) -> Self {
         Self { 横: 倍率, 縦: 倍率 }
     }

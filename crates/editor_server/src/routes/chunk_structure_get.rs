@@ -1,4 +1,4 @@
-//! `GET /api/チャンク/{x}/{z}/構造`: 保存済みのチャンク構造を返す。未保存なら200番でJSONの`null`を返す。
+//! @explain @contract `GET /api/チャンク/{x}/{z}/構造`: 保存済みのチャンク構造を返す。未保存なら200番でJSONの`null`を返す。
 
 use axum::{Json, extract::Path, extract::State, response::IntoResponse, response::Response};
 

@@ -1,4 +1,4 @@
-//! 入力の台本のparseError: 台本に読めない行があったことを、行番号・行の文字列・書き方の案内で知らせるエラー。
+//! @explain 入力の台本のparseError: 台本に読めない行があったことを、行番号・行の文字列・書き方の案内で知らせるエラー。
 
 use thiserror::Error;
 
@@ -12,7 +12,7 @@ pub(crate) struct 入力の台本のparseError {
 }
 
 impl 入力の台本のparseError {
-    /// 読めなかった行の行番号(1から数える)と、前後の空白を除いた行の文字列から作る。
+    /// @explain 読めなかった行の行番号(1から数える)と、前後の空白を除いた行の文字列から作る。
     pub(super) fn from行番号と行(行番号: usize, 行: &str) -> Self {
         Self { 行番号, 行: 行.to_string() }
     }

@@ -1,4 +1,4 @@
-//! 月桂樹の実を局所の座標で描く。
+//! @explain 月桂樹の実を局所の座標で描く。
 
 use blitz_design::M不変Data;
 
@@ -16,7 +16,7 @@ const 熟れた実: 色 = 色::from16進(0x3a344d);
 const 実の照り: 色 = 色::from16進(0x6b6585);
 const 実の影: 色 = 色::from16進(0x211d2b);
 
-/// 月桂樹の実とは、短い柄で3つ並び紺黒に熟れる実の絵のことである。
+/// @explain 月桂樹の実とは、短い柄で3つ並び紺黒に熟れる実の絵のことである。
 #[derive(Debug, Clone)]
 pub struct 月桂樹の実 {
     大きさ: f64,
@@ -25,7 +25,7 @@ pub struct 月桂樹の実 {
 impl M不変Data for 月桂樹の実 {}
 
 impl 月桂樹の実 {
-    /// 基準に対する大きさの割合から絵を作る。
+    /// @explain 基準に対する大きさの割合から絵を作る。
     pub const fn from大きさ(大きさ: f64) -> Self {
         Self { 大きさ }
     }

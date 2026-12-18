@@ -1,11 +1,11 @@
-//! シャドウマップの比較サンプラー(PCF用)の確保。
+//! @explain シャドウマップの比較サンプラー(PCF用)の確保。
 
 use ash::vk;
 
 use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 
-/// PCF用の比較サンプラー: 深度比較をハードウェアで行い、範囲外(border)は
+/// @explain @external PCF用の比較サンプラー: 深度比較をハードウェアで行い、範囲外(border)は
 /// 「常に比較成立=非シャドウ」として扱う(FLOAT_OPAQUE_WHITE。判断35)。
 pub(super) fn try_比較サンプラーを作る(確保係: &GPU資源の確保係<'_>) -> Result<vk::Sampler, レンダラーError> {
     let create_info = vk::SamplerCreateInfo::default()

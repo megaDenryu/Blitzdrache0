@@ -1,4 +1,4 @@
-//! 建物外形カタログ1冊の内容を、利用前に全件検査する。
+//! @explain @contract 建物外形カタログ1冊の内容を、利用前に全件検査する。
 
 use std::collections::HashSet;
 

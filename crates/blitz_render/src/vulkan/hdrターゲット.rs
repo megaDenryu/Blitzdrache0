@@ -1,4 +1,4 @@
-//! HDR中間画像(R16G16B16A16_SFLOAT、リニア、デバイスローカル。判断38)。
+//! @explain @coupled HDR中間画像(R16G16B16A16_SFLOAT、リニア、デバイスローカル。判断38)。
 //! シーン・粒子パスの描画先で、明るさの圧縮パスがサンプリングして読む。
 //! スワップチェーン再構築と連動して作り直す。
 
@@ -9,7 +9,7 @@ use ash::vk;
 
 use crate::vulkan::gpuデバイス::GPUデバイス;
 
-/// 前提: R16G16B16A16_SFLOATのカラーアタッチメント+サンプリング対応はVulkan仕様の
+/// @contract @external 前提: R16G16B16A16_SFLOATのカラーアタッチメント+サンプリング対応はVulkan仕様の
 /// 必須フォーマットのため、実行時の対応確認は行わない。
 pub(crate) const HDR形式: vk::Format = vk::Format::R16G16B16A16_SFLOAT;
 
@@ -21,7 +21,7 @@ pub(crate) struct HDRターゲット {
 
 impl HDRターゲット {
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
-        // 安全性: 画像・画像ビュー・memoryはSelfが唯一の所有者であり、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
+        // @safety 安全性: 画像・画像ビュー・memoryはSelfが唯一の所有者であり、破棄時点でGPU側の使用がdevice_wait_idle済みであることを呼び出し元が保証する。
         unsafe {
             device.destroy_image_view(self.画像ビュー, None);
             device.destroy_image(self.画像, None);

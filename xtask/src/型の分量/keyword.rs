@@ -1,4 +1,4 @@
-//! 宣言行の先頭に付く可視性・実行様式の修飾子を取り除く。型名とメソッドの判定を
+//! @explain @purpose 宣言行の先頭に付く可視性・実行様式の修飾子を取り除く。型名とメソッドの判定を
 //! 修飾子の有無から独立させるために、行頭の正規化だけをここに閉じている。
 //!
 //! 可視性は`pub(in crate::app)`のように括弧の中へ経路を書けるため、文字列の一覧では数え上げられない。
@@ -16,7 +16,7 @@ pub fn 修飾子を取り除く(行: &str) -> &str {
     }
 }
 
-/// `pub`と、それに続く`(crate)`・`(super)`・`(in crate::app)`のような公開範囲の指定をまとめて剥がす。
+/// @explain `pub`と、それに続く`(crate)`・`(super)`・`(in crate::app)`のような公開範囲の指定をまとめて剥がす。
 fn 可視性を剥がす(残り: &str) -> Option<&str> {
     let 後ろ = 残り.strip_prefix("pub")?;
     let Some(括弧の中) = 後ろ.strip_prefix('(') else {
@@ -30,7 +30,7 @@ fn 実行様式を剥がす(残り: &str) -> Option<&str> {
     実行様式の修飾子一覧.iter().find_map(|修飾子| 残り.strip_prefix(*修飾子).and_then(空白が続くか))
 }
 
-/// 修飾子の文字列で始まるだけの識別子(`publish`・`constant`等)を剥がさないための境界判定。
+/// @purpose 修飾子の文字列で始まるだけの識別子(`publish`・`constant`等)を剥がさないための境界判定。
 fn 空白が続くか(後ろ: &str) -> Option<&str> {
     後ろ.starts_with(char::is_whitespace).then_some(後ろ)
 }

@@ -1,11 +1,11 @@
-//! DLLの操作のエラーで、失敗した操作を文字列で増やさない。
+//! @purpose DLLの操作のエラーで、失敗した操作を文字列で増やさない。
 
 use std::fmt;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ゲームのDLLの操作Kind {
     読み込み,
-    /// 公開名から入口の関数を読む。
+    /// @explain 公開名から入口の関数を読む。
     入口の検索,
     取り外し,
 }

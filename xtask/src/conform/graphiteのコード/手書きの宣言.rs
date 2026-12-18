@@ -1,4 +1,4 @@
-//! 利用者が手で書くGraphiteの宣言の中の、生成先を名指す `generated = "..."` の項を原文から読む工程。
+//! @explain @purpose 利用者が手で書くGraphiteの宣言の中の、生成先を名指す `generated = "..."` の項を原文から読む工程。
 //! 受け取るのは原文、返すのは項が名指す表記と、その項の文字列が在る行番号である。
 //!
 //! Graphiteの宣言とは、`dynamic_graph_schema!`・`static_graph_schema!`・`graph!` の呼び出しと、schema名を名前にした静的グラフのinstanceの呼び出しのことである。
@@ -7,12 +7,12 @@
 
 use super::super::原文の字句解析::{字句の区分, 字句の断片, 字句へ分ける};
 
-/// 原文の中の `generated = "..."` の項が名指す表記の一覧。表記は宣言のファイルのディレクトリからの相対パスである。
+/// @explain 原文の中の `generated = "..."` の項が名指す表記の一覧。表記は宣言のファイルのディレクトリからの相対パスである。
 pub(super) fn 生成先の表記一覧(原文: &str) -> Vec<String> {
     生成先の項の文字列一覧(原文).into_iter().map(|断片| 断片.中身).collect()
 }
 
-/// 原文の中の `generated = "..."` の項の文字列が始まる行番号の一覧。行番号は1始まりである。
+/// @explain 原文の中の `generated = "..."` の項の文字列が始まる行番号の一覧。行番号は1始まりである。
 pub(super) fn 生成先の項の行番号一覧(原文: &str) -> Vec<usize> {
     生成先の項の文字列一覧(原文).into_iter().map(|断片| 断片.開始行).collect()
 }

@@ -1,4 +1,4 @@
-//! 資源表世代1つぶんの束縛先。担当するのは、その世代の材質レコードのストレージバッファと材質のセットを確保し、
+//! @explain @purpose @rejected @contract 資源表世代1つぶんの束縛先。担当するのは、その世代の材質レコードのストレージバッファと材質のセットを確保し、
 //! 退役のときに1組として解放することである。
 //!
 //! ディスクリプタプールを世代ごとに1つ持つのは、世代の退役がプール1つの破棄で完結するためである。プールを世代で共有すると、
@@ -36,7 +36,7 @@ impl 世代束縛資源 {
                 レコードバッファ, pool, 材質のセット
             }),
             Err(エラー) => {
-                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { 環境.論理デバイス().destroy_descriptor_pool(pool, None) };
                 レコードバッファ.破棄する(環境.論理デバイス());
                 Err(エラー)
@@ -48,24 +48,24 @@ impl 世代束縛資源 {
         self.材質のセット.セットのハンドル()
     }
 
-    /// 注意: プールの破棄がセットの解放を暗黙に行う。
+    /// @contract @explain 注意: プールの破棄がセットの解放を暗黙に行う。
     /// 前提: この世代を束縛した全フレームのフェンス通過を呼び出し元が確認してから呼ぶ。
     pub(in crate::vulkan::材質資源表) fn 破棄する(&self, device: &GPUデバイス) {
-        // 安全性: poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用完了を呼び出し元が保証する。
+        // @safety 安全性: poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用完了を呼び出し元が保証する。
         unsafe { device.destroy_descriptor_pool(self.pool, None) };
         self.レコードバッファ.破棄する(device);
     }
 }
 
 fn try_プールを生成する(環境: 材質資源の作業環境<'_>) -> Result<vk::DescriptorPool, レンダラーError> {
-    // 固定サンプラーのbindingも割り当ての対象であるため、書き込まなくてもプールに枠が要る。
+    // @contract @explain 固定サンプラーのbindingも割り当ての対象であるため、書き込まなくてもプールに枠が要る。
     let プールサイズ一覧 = [
         vk::DescriptorPoolSize::default().ty(vk::DescriptorType::STORAGE_BUFFER).descriptor_count(1),
         vk::DescriptorPoolSize::default().ty(vk::DescriptorType::SAMPLED_IMAGE).descriptor_count(環境.セットレイアウト.材質テクスチャ表容量().枚数()),
         vk::DescriptorPoolSize::default().ty(vk::DescriptorType::SAMPLER).descriptor_count(1),
     ];
     let create_info = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&プールサイズ一覧);
-    // 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
+    // @safety 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
     Ok(unsafe { 環境.論理デバイス().create_descriptor_pool(&create_info, None)? })
 }
 

@@ -1,4 +1,4 @@
-//! 場面の条件の章の範囲の保存の形。
+//! @explain 場面の条件の章の範囲の保存の形。
 
 use blitz_progress::章の名前;
 use serde::{Deserialize, Serialize};
@@ -16,7 +16,7 @@ pub(super) struct 章の範囲素データ {
 }
 
 impl 章の範囲素データ {
-    // 両端とも省いた範囲は、章の指定を書かないことと同じなので、素データを作らない。
+    // @explain @contract 両端とも省いた範囲は、章の指定を書かないことと同じなので、素データを作らない。
     pub(super) fn from章の範囲(範囲: &章の範囲) -> Option<Self> {
         if *範囲 == 章の範囲::default() {
             return None;
@@ -27,7 +27,7 @@ impl 章の範囲素データ {
         })
     }
 
-    // 場面の位置は、場面の配列の中の0から数えた位置であり、失敗した欄の名前に添える。
+    // @explain 場面の位置は、場面の配列の中の0から数えた位置であり、失敗した欄の名前に添える。
     pub(super) fn try_into章の範囲(self, 場面の位置: usize) -> Result<章の範囲, 人物定義のreadError> {
         let 欄の名前 = |欄: &str| format!("場面{}の条件の章の{欄}", 場面の位置 + 1);
         let mut 範囲 = 章の範囲::default();

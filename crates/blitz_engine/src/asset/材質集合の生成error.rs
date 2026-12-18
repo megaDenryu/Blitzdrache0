@@ -1,4 +1,4 @@
-//! 材質集合の生成が返す失敗型。
+//! @explain 材質集合の生成が返す失敗型。
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 材質集合の生成Error {

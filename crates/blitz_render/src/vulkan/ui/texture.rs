@@ -1,4 +1,4 @@
-//! 開発用UIテクスチャ1枚(image・view)。縮小段無し(判断33)。読むサンプラーはテクスチャごとに持たず、登録のときに受けた補間に合うものをディスクリプタ資源が結ぶ。
+//! @explain @purpose 開発用UIテクスチャ1枚(image・view)。縮小段無し(判断33)。読むサンプラーはテクスチャごとに持たず、登録のときに受けた補間に合うものをディスクリプタ資源が結ぶ。
 
 #[path = "texture/image.rs"]
 mod image;
@@ -42,13 +42,13 @@ impl UIテクスチャ {
         Ok(Self { image, memory, image_view })
     }
 
-    /// 部分の書き換えの転送が書き込む先として、グラフへ登録する画像を貸す。
+    /// @explain 部分の書き換えの転送が書き込む先として、グラフへ登録する画像を貸す。
     pub(crate) fn 画像(&self) -> vk::Image {
         self.image
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
-        // 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了していることを呼び出し元(進行中フレーム数ぶんの破棄待ちを経た台帳か、GPUの全作業の完了を待った破棄)が保証する。
+        // @safety 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了していることを呼び出し元(進行中フレーム数ぶんの破棄待ちを経た台帳か、GPUの全作業の完了を待った破棄)が保証する。
         unsafe {
             device.destroy_image_view(self.image_view, None);
         }
@@ -57,7 +57,7 @@ impl UIテクスチャ {
 }
 
 fn 画像を破棄する(device: &GPUデバイス, image: vk::Image, memory: vk::DeviceMemory) {
-    // 安全性: image・memoryはこのスコープの唯一の所有者で、以降使用しない。
+    // @safety 安全性: image・memoryはこのスコープの唯一の所有者で、以降使用しない。
     unsafe {
         device.destroy_image(image, None);
     }

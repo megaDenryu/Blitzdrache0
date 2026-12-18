@@ -1,4 +1,4 @@
-//! 縮小段チェーン生成中の各レベルのレイアウト切り替えバリア(synchronization2)。
+//! @explain 縮小段チェーン生成中の各レベルのレイアウト切り替えバリア(synchronization2)。
 
 use ash::vk;
 
@@ -13,11 +13,11 @@ fn 積む(積み先: GPU命令の積み先<'_>, バリア: vk::ImageMemoryBarrie
     let command_buffer = 積み先.コマンドバッファ();
     let バリア一覧 = [バリア];
     let 依存情報 = vk::DependencyInfo::default().image_memory_barriers(&バリア一覧);
-    // 安全性: command_bufferは転送実行環境が命令を積むために開始済みで、imageは生成済み。
+    // @safety 安全性: command_bufferは転送実行環境が命令を積むために開始済みで、imageは生成済み。
     unsafe { device.cmd_pipeline_barrier2(command_buffer, &依存情報) };
 }
 
-/// TRANSFER_DST_OPTIMAL(コピーまたはblitで書き込み済み) → TRANSFER_SRC_OPTIMAL。
+/// @explain @contract @purpose TRANSFER_DST_OPTIMAL(コピーまたはblitで書き込み済み) → TRANSFER_SRC_OPTIMAL。
 /// 次段のblit元にする前に積む。
 ///
 /// 注意: このレベルへの直前の書き込みはmip0ならバッファ→画像コピー(COPY段)、
@@ -39,7 +39,7 @@ pub(super) fn レベルをsrcへ切り替える(積み先: GPU命令の積み先
     積む(積み先, バリア);
 }
 
-/// TRANSFER_SRC_OPTIMAL(blit元として使用済み) → SHADER_READ_ONLY_OPTIMAL。
+/// @explain TRANSFER_SRC_OPTIMAL(blit元として使用済み) → SHADER_READ_ONLY_OPTIMAL。
 pub(super) fn レベルをshader_readへ切り替える(積み先: GPU命令の積み先<'_>, image: vk::Image, レベル: u32) {
     let バリア = vk::ImageMemoryBarrier2::default()
         .src_stage_mask(vk::PipelineStageFlags2::BLIT)
@@ -55,7 +55,7 @@ pub(super) fn レベルをshader_readへ切り替える(積み先: GPU命令の�
     積む(積み先, バリア);
 }
 
-/// 最終縮小段レベル専用: TRANSFER_DST_OPTIMAL(blitの先として使用済み、以降blit元には
+/// @explain @contract 最終縮小段レベル専用: TRANSFER_DST_OPTIMAL(blitの先として使用済み、以降blit元には
 /// ならない) → SHADER_READ_ONLY_OPTIMAL。
 ///
 /// 注意: mip数が1(縮小段無し)ならこのレベルはmip0そのものでCOPY段の書き込み、

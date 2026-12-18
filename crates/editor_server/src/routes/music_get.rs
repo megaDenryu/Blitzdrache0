@@ -1,4 +1,4 @@
-//! `GET /api/楽曲/{楽曲ID}`: 保存済みの楽曲を返す。未保存なら200番でJSONの`null`を返す。
+//! @explain @contract `GET /api/楽曲/{楽曲ID}`: 保存済みの楽曲を返す。未保存なら200番でJSONの`null`を返す。
 
 use axum::{Json, extract::Path, extract::State, http::StatusCode, response::IntoResponse, response::Response};
 
