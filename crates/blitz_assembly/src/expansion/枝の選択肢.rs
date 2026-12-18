@@ -9,8 +9,8 @@
 
 use crate::joint::接合点名;
 
+use super::空でない候補def::空でない候補;
 use super::規則のerror::規則の生成Error;
-use super::選択肢の添字::calc添字;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum 節の枝 {
@@ -21,23 +21,18 @@ pub enum 節の枝 {
 /// 幹の1節ごとに引く候補の集まり。節の数だけこの集まりから1件ずつ選ぶ。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 節ごとの枝の候補 {
-    候補一覧: Vec<節の枝>,
+    候補一覧: 空でない候補<節の枝>,
 }
 
 impl 節ごとの枝の候補 {
     pub fn try_new(候補一覧: Vec<節の枝>) -> Result<Self, 規則の生成Error> {
-        if 候補一覧.is_empty() {
+        let Some(候補一覧) = 空でない候補::from候補の列(候補一覧) else {
             return Err(規則の生成Error::節の枝の候補が空である);
-        }
+        };
         Ok(Self { 候補一覧 })
     }
 
-    /// 0以上1未満の値から候補を1つ選ぶ。候補が空でないことを生成の時点で確認してあるため、必ず1つ選べる。
     pub(super) fn find候補(&self, 零以上一未満: f32) -> &節の枝 {
-        let 添字 = calc添字(零以上一未満, self.候補一覧.len());
-        match self.候補一覧.get(添字) {
-            Some(候補) => 候補,
-            None => panic!("候補が空でないという不変条件に違反した"),
-        }
+        self.候補一覧.find候補(零以上一未満)
     }
 }
