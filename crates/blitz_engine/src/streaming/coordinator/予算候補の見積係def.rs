@@ -6,9 +6,9 @@ use blitz_math::大域ワールド位置;
 
 use crate::streaming::{
     coordinator_error::ストリーミング調停Error, チャンク一辺def::チャンク一辺, チャンク予算候補def::チャンク予算候補, チャンク格子def::チャンク格子, チャンク目録def::チャンク目録, チャンク目録の差し替えerror::チャンク目録の差し替えError,
-    メモリの見積::try_calcチャンクメモリ量の見積, 観測済み読込量def::観測済み読込量,
+    チャンク目録の項目def::チャンク目録の項目, メモリの見積::try_calcチャンクメモリ量の見積, 観測済み読込量def::観測済み読込量,
 };
-use crate::{アセットID, カタログ, チャンク座標};
+use crate::{カタログ, チャンク座標};
 
 pub(super) struct 予算候補の見積係 {
     格子: チャンク格子,
@@ -36,9 +36,10 @@ impl 予算候補の見積係 {
         let 要求一覧 = self.格子.try_calc必要集合(位置, self.先読み半径)?;
         let mut 候補一覧 = Vec::with_capacity(要求一覧.len());
         for 要求 in &要求一覧 {
-            let Some(アセット) = self.目録.アセットを参照する(要求.座標()) else {
+            let Some(目録の項目) = self.目録.項目を参照する(要求.座標()) else {
                 continue;
             };
+            let アセット = 目録の項目.地形();
             let 項目 = カタログ.項目を参照する(アセット).ok_or_else(|| ストリーミング調停Error::カタログ未登録(アセット.clone()))?;
             let 見積 = try_calcチャンクメモリ量の見積(項目.メタデータ())?;
             let メモリ量 = self.観測済み読込量.calc補正した見積(要求.座標(), 見積);
@@ -47,8 +48,8 @@ impl 予算候補の見積係 {
         Ok((中心, 候補一覧))
     }
 
-    pub(super) fn アセットを参照する(&self, 座標: チャンク座標) -> Option<&アセットID> {
-        self.目録.アセットを参照する(座標)
+    pub(super) fn 目録の項目を参照する(&self, 座標: チャンク座標) -> Option<&チャンク目録の項目> {
+        self.目録.項目を参照する(座標)
     }
 
     pub(super) fn チャンクの一辺(&self) -> チャンク一辺 {

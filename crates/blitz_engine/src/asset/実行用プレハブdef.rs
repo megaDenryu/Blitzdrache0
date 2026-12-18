@@ -18,6 +18,9 @@ mod 動く部分木の根def;
 mod 容量のメタデータの計算;
 #[path = "実行用プレハブdef/容量のメタデータの計算error.rs"]
 mod 容量のメタデータの計算error;
+#[cfg(test)]
+#[path = "実行用プレハブdef/容量のメタデータの足場tests.rs"]
+mod 容量のメタデータの足場tests;
 #[path = "実行用プレハブdef/変換の確認.rs"]
 mod 変換の確認;
 #[path = "実行用プレハブdef/根のワールド変換の計算.rs"]

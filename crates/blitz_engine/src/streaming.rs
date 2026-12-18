@@ -34,6 +34,8 @@ mod チャンク目録def;
 mod チャンク目録の差し替えerror;
 #[path = "streaming/チャンク目録の登録error.rs"]
 mod チャンク目録の登録error;
+#[path = "streaming/チャンク目録の項目def.rs"]
+mod チャンク目録の項目def;
 #[path = "streaming/チャンク要求def.rs"]
 mod チャンク要求def;
 #[path = "streaming/チャンク読込設定def.rs"]
@@ -78,6 +80,7 @@ pub use チャンク状態def::チャンク状態;
 pub use チャンク目録def::チャンク目録;
 pub use チャンク目録の差し替えerror::チャンク目録の差し替えError;
 pub use チャンク目録の登録error::チャンク目録の登録Error;
+pub use チャンク目録の項目def::チャンク目録の項目;
 pub use チャンク要求def::チャンク要求;
 pub use チャンク読込設定def::{チャンク読込設定, チャンク読込設定の生成Error};
 pub use チャンク集合差分def::{GPU転送完了結果, チャンク集合差分, 準備完了結果, 解除報告結果};
