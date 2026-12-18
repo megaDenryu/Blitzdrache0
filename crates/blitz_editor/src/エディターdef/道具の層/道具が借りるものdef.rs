@@ -10,9 +10,9 @@ mod 道具が求めた操作の適用;
 use std::time::Instant;
 
 use blitz_chunk_editing_core::{チャンク編集の変更の範囲, 世界のファイル, 世界のファイルCommand};
+use blitz_chunk_editing_view::カーソルが指すもの;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_chunk_editing_view::地面の上の点;
-use blitz_chunk_editing_view::カーソルが指すもの;
 use blitz_editor_core::{編集できるファイル, 開いている編集ファイルの識別子};
 use blitz_editor_view::{エディターの画面, シーンビューの番号, 道具の設定};
 use blitz_model_editing_view::{ゲームオブジェクトの形List, シーンビューで扱う形};

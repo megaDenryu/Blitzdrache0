@@ -20,8 +20,6 @@ mod チャンクのアセットのファイル名;
 mod チャンク目録の本文;
 #[path = "export/出力世界名def.rs"]
 mod 出力世界名def;
-#[path = "export/建物一棟.rs"]
-mod 建物一棟;
 #[path = "export/数値の変換.rs"]
 mod 数値の変換;
 
@@ -30,4 +28,3 @@ pub use destination::世界ソース出力先;
 pub use error::書き出しError;
 pub use result::書き出し結果;
 pub use 出力世界名def::出力世界名;
-pub use 建物一棟::一棟だけの検証世界を書き出すコマンド;

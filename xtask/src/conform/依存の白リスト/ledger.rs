@@ -6,7 +6,6 @@
 //!
 //! 表の行を分断しないため、行末に収まらない採用の経緯はここへ集める。blitz_collision は衝突数学層であり、
 //! 世界もチャンクもアセットもGPUも知らない純粋な数学であることを、ドキュメントでなくこの表で守る
-//! (参照: `_doc/設計/世界の形と衝突基盤.md`)。blitz_assembly は部品の接合と組み立ての層であり、
 //! glTFもファイルシステムも知らない純粋計算である(参照: `_doc/設計/部品カタログと接合点.md`「機械強制の手段」)。
 //! blitz_game はゲームロジック層であり、設計正本が許すのは blitz_engine・blitz_math・blitz_design の3つで、blitz_engine は白リストへ
 //! 実依存になった時点で足す(参照: `_doc/設計/ゲーム制作アーキテクチャ.md`「10項目の到達点」の1項目めと Issue #137)。winit・egui・ashへは依存させない。
@@ -115,7 +114,7 @@ pub(super) const 共有の層: 共有の層の宣言 = 共有の層の宣言::ne
     ],
 );
 
-pub(super) const 白リスト: [(&str, &[&str]); 70] = [
+pub(super) const 白リスト: [(&str, &[&str]); 69] = [
     ("blitz_design", &[]),                            // 共通の設計語彙。依存ゼロの最下層
     ("blitz_design_verification", &["blitz_design"]), // 命題と検証の共通語彙の正本。ドメインもxtaskも知らない
     ("blitz_math", &["glam"]),
@@ -123,7 +122,6 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
     ("blitz_file", &[]),                               // 一時ファイル経由の書き込みの正本。依存ゼロ
     ("blitz_log", &["blitz_file", "log", "time"]),     // 同期ログと時刻の書式の共有の最下層。登録はblitz_editorだけが行う。timeはOSの地域の時差を読むためだけに使う
     ("blitz_engine", &["blitz_audio", "blitz_collision", "blitz_design", "blitz_file", "blitz_math", "blitz_render", "blitz_timeline", "thiserror"]), // blitz_file は実行時アセットのパスを宣言するため。blitz_audio は音の波形の実行時形式のため。blitz_timeline は、アニメーションクリップの時刻の整数の単位(フリック)と区間探しをエディターと共有するため。blitz_design は、実行用のプレハブに設計解釈マーカー(M共有される不変Data)を付けるため
-    ("blitz_assembly", &["blitz_engine", "blitz_math", "thiserror"]),                                                                                 // 部品の接合と組み立ての層。glTFもファイルシステムも知らない
     ("blitz_timeline", &["blitz_design", "blitz_math", "thiserror"]), // タイムラインの形と再生の規則と、整数の時刻のキーの列の区間探し。本番のゲームとエディターが使う。blitz_math は区間内の割合と秒を返すため。serde もエディターも知らない
     ("blitz_progress", &["blitz_design", "thiserror"]),               // 進行の定義(章と時間帯の名前の一覧)と番号で書いた進行の条件。本番のゲームとエディターが使う。serde もエディターもエンジンも会話も知らない
     ("blitz_rpg_conversation", &["blitz_design", "blitz_progress"]),  // 会話の場面の判定と台詞の識別子。本番のゲームとエディターが使う。serde もエディターもエンジンも知らない
@@ -132,7 +130,6 @@ pub(super) const 白リスト: [(&str, &[&str]); 70] = [
     (
         "blitz_asset_compiler",
         &[
-            "blitz_assembly",
             "blitz_audio", // 声を実行時形式へ書くため
             "blitz_file",
             "blitz_collision",

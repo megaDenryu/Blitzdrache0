@@ -5,8 +5,7 @@
 
 use super::super::{区画の一覧, 未是正の自由関数};
 
-const 項目一覧: [未是正の自由関数; 12] = [
-    未是正の自由関数::new("blitz_asset_compiler/src/実行時形式へのコンパイル/world/部品で組む散布の宣言def.rs", "try_指定を1件作る", "部品で組む散布の宣言"),
+const 項目一覧: [未是正の自由関数; 8] = [
     未是正の自由関数::new("blitz_game_host/src/input/confirm.rs", "蓄積からカメラの操作意図を確定する", "入力状態"), // blitz_appからホストの部品のクレートへ、そのまま動いた既存の1件
     未是正の自由関数::new("blitz_game_host/src/input/ingest.rs", "applyカーソル移動", "入力状態"),                   // blitz_appからホストの部品のクレートへ、そのまま動いた既存の1件
     未是正の自由関数::new("blitz_game_host/src/input/ingest.rs", "applyキー入力", "入力状態"),                       // blitz_appからホストの部品のクレートへ、そのまま動いた既存の1件
@@ -14,9 +13,6 @@ const 項目一覧: [未是正の自由関数; 12] = [
     未是正の自由関数::new("blitz_game_host/src/input/ingest.rs", "winitイベントを入力状態へ反映する", "入力状態"),   // blitz_appからホストの部品のクレートへ、そのまま動いた既存の1件
     未是正の自由関数::new("blitz_game_host/src/input/ingest.rs", "apply左ボタン", "入力状態"),                       // blitz_appからホストの部品のクレートへ、そのまま動いた既存の1件
     未是正の自由関数::new("blitz_running_world/src/visibility/フレームごとの選択.rs", "try_一フレーム分を選ぶ", "選択の条件"), // blitz_appから動いている世界のクレートへ、そのまま動いた既存の1件
-    未是正の自由関数::new("editor_server/src/建物の格子の保存係def/error.rs", "状態と種別を判定する", "建物の格子の保存Error"),
-    未是正の自由関数::new("editor_server/src/resource/建物外形カタログdef/validation.rs", "入口方向を利用できるか", "建物外形定義"),
-    未是正の自由関数::new("editor_server/src/resource/建物外形カタログdef/validation.rs", "check定義", "建物外形定義"),
     未是正の自由関数::new("editor_server/src/storage/response.rs", "状態と種別を判定する", "保存要求Error"),
 ];
 

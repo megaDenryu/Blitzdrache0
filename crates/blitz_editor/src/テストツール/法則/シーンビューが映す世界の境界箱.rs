@@ -1,9 +1,7 @@
 //! @purpose @contract シーンビューが映す世界の境界箱の法則の回帰テスト。地面の箱に散布を足した箱が、同じ散布の個体から作った円錐の全部の頂点を含むことを守る。
 #![allow(clippy::unwrap_used)]
 
-use blitz_chunk_editing_core::{
-    チャンク座標, ファイルの中の編集中のチャンク, 世界のファイル, 散布の個体の再計算Kind, 編集中のチャンク
-};
+use blitz_chunk_editing_core::{チャンク座標, ファイルの中の編集中のチャンク, 世界のファイル, 散布の個体の再計算Kind, 編集中のチャンク};
 use blitz_chunk_editing_view::散布の円錐List;
 use blitz_engine::世界の境界箱;
 use blitz_math::{メートル, ワールド, 位置};
@@ -32,7 +30,6 @@ impl 散布がある世界 {
         assert!(散布.散布の個体list().個体の数() > 0, "前提が崩れている: 新しい世界のチャンクに散布の個体が無い");
         Self { ファイル, 編集中, 散布 }
     }
-
 }
 
 // @see 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「3.10 平行投影のシーンビューの操作」

@@ -89,11 +89,6 @@ impl 組み立て中のシーン {
         Ok(())
     }
 
-    /// @explain 建物を展開して焼いた静的物理形状を持たせる。
-    pub(crate) fn set静的物理形状(&mut self, 静的物理形状: チャンクの静的物理形状) {
-        self.静的物理形状 = 静的物理形状;
-    }
-
     pub(crate) fn into組み立てたシーン(self) -> 組み立てたシーン {
         let シーン = シーンデータ::new(self.地面, self.残りの描画対象list, self.参照ファイルlist, None, Vec::new()).静的物理形状を添える(self.静的物理形状);
         組み立てたシーン::fromシーンと置いた個体の数と内訳(シーン, self.置いた個体の数, self.種類ごとの内訳)

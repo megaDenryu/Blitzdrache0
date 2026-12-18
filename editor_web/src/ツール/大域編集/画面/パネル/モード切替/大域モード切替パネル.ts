@@ -10,8 +10,6 @@ export interface I大域モード切替配線 {
 const モード一覧: readonly { readonly モード: 大域編集モード; readonly ラベル: string }[] = [
     { モード: '選択', ラベル: '選択' },
     { モード: '大域造成', ラベル: '大域造成' },
-    { モード: '広域道路作成', ラベル: '広域道路作成' },
-    { モード: '広域道路編集', ラベル: '広域道路編集' },
 ]
 
 class モード選択ボタン extends ButtonC {
@@ -27,8 +25,7 @@ class モード選択ボタン extends ButtonC {
     }
 }
 
-// 4つの大域編集モードを切り替えるボタンの並び。エディタ領域の上部の固定の行へ置くため横一列にする。
-// モードごとの操作の案内をここへ持たないのは、案内が下パネルの棚の持ち物だからである(判断14)。
+// 2つの大域編集モードを切り替えるボタンの並び。エディタ領域の上部の固定の行へ置くため横一列にする。
 export class 大域モード切替パネル extends LV2HtmlComponentBase implements I配線可能<I大域モード切替配線> {
     protected _componentRoot: DivC
     private readonly _配線: 配線ポート<I大域モード切替配線> = new 配線ポート<I大域モード切替配線>('大域モード切替パネル')

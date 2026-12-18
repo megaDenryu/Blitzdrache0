@@ -3,15 +3,13 @@ import type { ワールド編集状態 } from '../編集モデル/index.ts'
 import { 三次元ビュー部品 } from './三次元/三次元ビュー部品.ts'
 import { チャンクぜんたいの操作帯 } from './操作帯/チャンクぜんたいの操作帯.ts'
 import { お知らせの帯 } from './操作帯/お知らせの帯.ts'
-import { ブラシと置くものの棚 } from './下パネル/ブラシと置くものの棚.ts'
 import { インスペクターパネル } from './パネル/インスペクター/インスペクターパネル.ts'
 import { 初期の編集モード } from './パネル/モード切替/モード定義.ts'
 import { 見下ろし図部品 } from './見下ろし図/見下ろし図部品.ts'
 import type { 表示面 } from './操作帯/表示面.ts'
 
 // チャンク編集画面が集約する部品の型契約(部品DTO)。エディタ領域へ置く3つ(操作帯・三次元ビュー・見下ろし図)に
-// 加えて、外殻の別の区画へ渡す2つ(右サイドバーのインスペクター・下パネルのブラシと置くものの棚)も
-// ここが所有する。区画は違っても、寿命と作り方は1つの画面のものだからである。
+// と外殻へ渡すインスペクターの寿命を管理する。
 export class チャンク編集画面部品 {
     private constructor(
         public readonly 操作帯: チャンクぜんたいの操作帯,
@@ -19,7 +17,6 @@ export class チャンク編集画面部品 {
         public readonly 三次元ビュー: 三次元ビュー部品,
         public readonly 見下ろし図: 見下ろし図部品,
         public readonly インスペクター: インスペクターパネル,
-        public readonly 棚: ブラシと置くものの棚,
     ) {}
 
     public static create(編集状態: ワールド編集状態, 対象座標: チャンク座標): チャンク編集画面部品 {
@@ -29,7 +26,6 @@ export class チャンク編集画面部品 {
             new 三次元ビュー部品(編集状態),
             new 見下ろし図部品(),
             new インスペクターパネル(),
-            new ブラシと置くものの棚(初期の編集モード),
         )
     }
 
@@ -46,6 +42,5 @@ export class チャンク編集画面部品 {
         this.三次元ビュー.delete()
         this.見下ろし図.delete()
         this.インスペクター.delete()
-        this.棚.delete()
     }
 }

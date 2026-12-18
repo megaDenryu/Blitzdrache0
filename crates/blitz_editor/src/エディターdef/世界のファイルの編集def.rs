@@ -18,7 +18,6 @@ mod 読むだけの開いている世界のファイルdef;
 #[path = "世界のファイルの編集def/道具が受ける出来事の出どころdef.rs"]
 mod 道具が受ける出来事の出どころdef;
 
-
 use blitz_chunk_editing_core::チャンク座標;
 use blitz_chunk_editing_view::{チャンク編集のパネル, チャンク編集のパネルが求める操作, 地面の上の点};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
@@ -41,8 +40,8 @@ use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューdef::シーンビューのイベント;
 use crate::シーンビューの集まりdef::{シーンビューの集まり, 映す側と世界の有無, 映す側の選び};
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
-use crate::起動の入口::ギズモの取っ手の画素;
 use crate::散布の表示def::散布の表示;
+use crate::起動の入口::ギズモの取っ手の画素;
 pub(super) use 世界のファイルの編集が出来事を受けるときに借りるものdef::世界のファイルの編集が出来事を受けるときに借りるもの;
 pub(super) use 世界のファイルの編集が受けた操作の結果def::世界のファイルの編集が受けた操作Result;
 pub(super) use 世界のファイルの編集が受ける操作def::世界のファイルの編集が受ける操作;

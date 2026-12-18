@@ -1,26 +1,16 @@
 //! @explain @contract 版付きエディターチャンクJSONの最新の形と、版の判別から最新への変換の入口。旧版・欠損・不正値を推測で補わない。
-//! 版の判別は`version_dispatch`が、版ごとの型と最新への変換は`version1`から`version4`が、格子の解決は`格子のソースを解く`が、素材のパスの解決は`エディターチャンクソースのファイルdef`が、建物配置の形と検査は`placement`が、配置識別子の正準化は`配置識別子def`が、散布の群と個体の形と検査は`scatter`が、地表材質の重みの由来は`地表材質の重みのソースdef`が持つ。
+//! 版の判別は`version_dispatch`が、読み書きする型は`version5`が、素材のパスの解決は`エディターチャンクソースのファイルdef`が、配置識別子の正準化は`配置識別子def`が、散布の群と個体の形と検査は`scatter`が、地表材質の重みの由来は`地表材質の重みのソースdef`が持つ。
 
-#[path = "source/placement.rs"]
-mod placement;
 #[path = "source/scatter.rs"]
 mod scatter;
-#[path = "source/version1.rs"]
-mod version1;
-#[path = "source/version2.rs"]
-mod version2;
-#[path = "source/version3.rs"]
-mod version3;
-#[path = "source/version4.rs"]
-mod version4;
+#[path = "source/version5.rs"]
+mod version5;
 #[path = "source/version_dispatch.rs"]
 mod version_dispatch;
 #[path = "source/エディターチャンクソースのファイルdef.rs"]
 mod エディターチャンクソースのファイルdef;
 #[path = "source/地表材質の重みのソースdef.rs"]
 mod 地表材質の重みのソースdef;
-#[path = "source/格子のソースを解く.rs"]
-mod 格子のソースを解く;
 #[path = "source/配置識別子def.rs"]
 mod 配置識別子def;
 
@@ -30,22 +20,17 @@ use blitz_file::絶対ファイルパス;
 
 use self::エディターチャンクソースのファイルdef::エディターチャンクソースのファイル;
 use crate::error::アセットのコンパイルError;
-use crate::実行時形式へのコンパイル::建物定義ID;
-use crate::建物の格子のソース::{建物の格子ソース, 格子由来の建物定義};
 use blitz_terrain_bake::地表材質の重み格子;
-pub(crate) use placement::建物配置ソース;
 pub(crate) use scatter::散布の群ソース;
-pub(crate) use 地表材質の重みのソースdef::地表材質の重みのソース;
+use 地表材質の重みのソースdef::地表材質の重みのソース;
 
 /// @coupled @contract エディターが書き出すチャンクソースの最新の形式版。書き手はeditor_serverの`export/editor_chunk_source.rs`にあり、
 /// 両者の版が食い違うと焼きが必ず「形式版に対応していない」で落ちる。一致は`cargo xtask conform`の定数の組が見る。
-pub(super) const エディターチャンクソースの現在の形式版: u32 = 4;
+pub(super) const エディターチャンクソースの現在の形式版: u32 = 5;
 
 pub(crate) struct エディターチャンクソース {
     高さ格子のファイル: 絶対ファイルパス,
     地表材質の重み: 地表材質の重みのソース,
-    pub(crate) 建物配置一覧: Vec<建物配置ソース>,
-    pub(crate) 建物の格子一覧: Vec<格子由来の建物定義>,
     pub(crate) 散布の群一覧: Vec<散布の群ソース>,
 }
 
@@ -58,28 +43,14 @@ impl エディターチャンクソース {
 
     /// @purpose @explain 版ごとの変換だけが呼ぶ組み立て。検査をここへ集めるため、版の側は欄の構成と変換方法だけを持つ。
     fn try_組み立てる(
-        高さ格子のファイル: 絶対ファイルパス,
-        地表材質の重み: 地表材質の重みのソース,
-        建物配置一覧: Vec<建物配置ソース>,
-        建物の格子ソース一覧: Vec<建物の格子ソース>,
-        散布の群一覧: Vec<散布の群ソース>,
-        ファイル: &エディターチャンクソースのファイル<'_>,
+        高さ格子のファイル: 絶対ファイルパス, 地表材質の重み: 地表材質の重みのソース, 散布の群一覧: Vec<散布の群ソース>, ファイル: &エディターチャンクソースのファイル<'_>
     ) -> Result<Self, アセットのコンパイルError> {
-        placement::check建物配置一覧(&建物配置一覧, ファイル)?;
         scatter::check散布の群一覧(&散布の群一覧, ファイル)?;
-        let 建物の格子一覧 = 格子のソースを解く::try_格子のソース一覧を解く(&建物の格子ソース一覧, ファイル)?;
         Ok(Self {
             高さ格子のファイル,
             地表材質の重み,
-            建物配置一覧,
-            建物の格子一覧,
             散布の群一覧,
         })
-    }
-
-    /// @explain 名指した建物定義IDの格子。持っていなければ宣言の規則から組む建物である。
-    pub(crate) fn 建物の格子を引く(&self, 識別子: &建物定義ID) -> Option<&格子由来の建物定義> {
-        self.建物の格子一覧.iter().find(|定義| 定義.識別子() == 識別子)
     }
 
     pub(crate) fn 高さ格子のファイル(&self) -> &絶対ファイルパス {
@@ -89,7 +60,7 @@ impl エディターチャンクソース {
     /// @explain 増分の鍵が読む、このチャンクが素材として開くファイルの一覧。カタログの依存一覧は生のパスを持つため、その境界でだけ生値へ戻す。
     pub(crate) fn 素材ファイルのパス一覧(&self) -> Vec<PathBuf> {
         let mut 一覧 = vec![self.高さ格子のファイル.外部の道具へ渡すパス().to_path_buf()];
-        一覧.extend(self.地表材質の重み.開くファイルのパス());
+        一覧.push(self.地表材質の重み.開くファイルのパス());
         一覧
     }
 

@@ -7,8 +7,6 @@ use blitz_math::メートル;
 use blitz_terrain_bake::{高さ格子, 高さ格子諸元};
 
 use crate::テストツール::テストディレクトリtest準備::{作り直す, 直下のファイル};
-use crate::実行時形式へのコンパイル::{建物の入口方向, 建物の入口方向の生成Error};
-use crate::建物の格子のソース::建物の入口方向ソース;
 use crate::高さ格子のソース形式::{ヘッダー長, 高さ格子を格納する, 高さ格子ファイルのreadError};
 use crate::高さ格子のファイル;
 
@@ -44,15 +42,11 @@ fn 先頭の高さを入力にした高さ格子ファイルを読む(高さ: f3
 #[rustfmt::skip]
 fn 見本list() -> Vec<物理の量の見本> {
     vec![
-        見本("建物の入口方向::try_with_x", |値| 建物の入口方向::default().try_with_x(値), |エラー| matches!(エラー, 建物の入口方向の生成Error::X成分が非有限 { .. })),
-        見本("建物の入口方向::try_with_z", |値| 建物の入口方向::default().try_with_z(値), |エラー| matches!(エラー, 建物の入口方向の生成Error::Z成分が非有限 { .. })),
-        見本("建物の入口方向ソース::try_with_x", |値| 建物の入口方向ソース::default().try_with_x(値), |エラー| matches!(エラー, 建物の入口方向の生成Error::X成分が非有限 { .. })),
-        見本("建物の入口方向ソース::try_with_z", |値| 建物の入口方向ソース::default().try_with_z(値), |エラー| matches!(エラー, 建物の入口方向の生成Error::Z成分が非有限 { .. })),
         見本("高さ格子ファイルの読み込み の高さ", 先頭の高さを入力にした高さ格子ファイルを読む, |エラー| matches!(エラー, 高さ格子ファイルのreadError::値が不正(_))),
     ]
 }
 
-// @see 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「4.1 高さ格子ファイル」と「5.2 建物の格子ソース」
+// @see 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「4.1 高さ格子ファイル」
 #[test]
 fn 物理の量を作る関数は非有限の値を拒む() {
     let mut 失敗一覧 = Vec::new();

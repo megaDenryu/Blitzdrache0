@@ -4,9 +4,9 @@
 //! 建物・動物・道路の点と重なるときは、選択の道具が、光線の始点からの距離のいちばん近い当たりを選ぶ(説明書「4.2 選択」)。
 //! 参照: `_doc/設計/世界の木の実装の設計.md` の判断7・契約5、`_doc/設計/ネイティブ版エディターの使い方.md`「4.2 選択」。
 
+use blitz_chunk_editing_view::カーソルが指すもの;
 use blitz_chunk_editing_view::チャンク編集のパネルの変更;
 use blitz_chunk_editing_view::光線と形の交差::光線が当たったもの;
-use blitz_chunk_editing_view::カーソルが指すもの;
 use blitz_editor_view::{記号, 道具が働くパネル, 道具の名乗り, 道具の識別子};
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 

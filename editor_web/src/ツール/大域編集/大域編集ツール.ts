@@ -3,7 +3,7 @@ import type { プロジェクト保管庫接続, ソースアセット書き出�
 import { 実サーバー接続 } from '../../境界/通信/index.ts'
 import type { ワールド編集状態 } from '../チャンク編集/編集モデル/index.ts'
 import { 初期大域ワールド状態を生成する } from './初期大域ワールド生成.ts'
-import { 大域編集画面, type 大域の筆と道の棚 } from './画面/index.ts'
+import { 大域編集画面 } from './画面/index.ts'
 import { 色トークンから三次元の配色を作る, type 三次元の色トークン } from '../チャンク編集/画面/三次元/三次元の配色.ts'
 import type { 大域インスペクターパネル } from './画面/パネル/インスペクター/index.ts'
 import { 大域編集状態 } from './大域編集状態.ts'
@@ -47,7 +47,7 @@ export class 大域編集ツール extends LV2HtmlComponentBase {
         this.同期サービス = new 大域編集同期サービス(this.編集状態, this.UI状態, this.画面.部品)
         this.操作サービス = new 大域編集操作サービス(this.編集状態, this.UI状態, this.同期サービス)
 
-        大域パネルイベントを配線する(this.画面.部品, this.UI状態, this.操作サービス, this.同期サービス, this.編集状態)
+        大域パネルイベントを配線する(this.画面.部品, this.UI状態, this.操作サービス)
         大域書き出しイベントを配線する(this.インスペクター.部品.スライス, this.書き出し接続)
         const 永続化解除 = 大域永続化イベントを配線する(this.インスペクター.部品.永続化, this.永続化, this.保管庫, this.編集状態, this.同期サービス)
         const ポインタ解除 = 大域ポインタとキー入力を配線する(this.画面.部品, this.UI状態, this.操作サービス, this.同期サービス, this.編集状態)
@@ -60,11 +60,6 @@ export class 大域編集ツール extends LV2HtmlComponentBase {
         if (初期状態 === undefined) {
             void 起動時に大域ワールドを読み込む(this.インスペクター.部品.永続化, this.永続化, this.編集状態, this.同期サービス)
         }
-    }
-
-    // これから使う筆と道の棚を下パネルへ渡す。外殻はこの口が在るツールでだけ下パネルを開く。
-    public get 下パネル(): 大域の筆と道の棚 {
-        return this.画面.部品.棚
     }
 
     public on前面になった(): void {

@@ -1,5 +1,4 @@
 import type { 造成筆致Kind, 地表材質層, チャンク座標 } from '../../生成/編集資源契約.ts'
-import type { 道路点の在り処 } from './編集モデル/index.ts'
 import type { 差し戻し断片 } from './操作コマンド/index.ts'
 import type { 編集モード, 表示面 } from './画面/index.ts'
 import { 初期の表示面 } from './画面/操作帯/表示面.ts'
@@ -17,11 +16,6 @@ export class チャンク編集状態 {
     public 材質層: 地表材質層 = 地表の材質の筆の初期値.層
     public ペイント半径: number = 地表の材質の筆の初期値.半径メートル
     public ペイント流量: number = 地表の材質の筆の初期値.流量
-    // 描き足す先の道。nullは「次に地形をクリックしたら新しい道を1本始める」ことを表す。
-    public アクティブな道路の添字: number | null = 0
-    public 選択中の道路点: 道路点の在り処 | null = null
-    public つかんでいる道路点: 道路点の在り処 | null = null
-    public 選択中建物識別子: string | null = null
     public readonly 見下ろし図: 見下ろし図の編集状態 = new 見下ろし図の編集状態()
     public readonly 対象チャンク座標: チャンク座標
     public static readonly 履歴スタック上限: number = 50

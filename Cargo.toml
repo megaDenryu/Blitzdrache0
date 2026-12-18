@@ -35,7 +35,6 @@ members = [
     "crates/blitz_collision",
     "crates/blitz_render",
     "crates/blitz_engine",
-    "crates/blitz_assembly",
     "crates/blitz_terrain_bake",
     "crates/blitz_asset_compiler",
     "crates/blitz_sim",

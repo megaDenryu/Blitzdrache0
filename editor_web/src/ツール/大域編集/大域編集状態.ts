@@ -1,5 +1,4 @@
 import type { 造成筆致Kind } from '../../生成/編集資源契約.ts'
-import type { 道路点の在り処 } from '../チャンク編集/編集モデル/index.ts'
 import type { 差し戻し断片 } from '../チャンク編集/操作コマンド/index.ts'
 import { 初期の大域編集モード, type 大域編集モード } from './画面/パネル/モード切替/大域モード定義.ts'
 import { 大域造成の筆の初期値 } from './画面/下パネル/大域の筆の初期値.ts'
@@ -10,10 +9,6 @@ export class 大域編集状態 {
     public 造成筆致種別: 造成筆致Kind = 大域造成の筆の初期値.種別
     public 造成半径: number = 大域造成の筆の初期値.半径メートル
     public 造成強さ: number = 大域造成の筆の初期値.強さ
-    // 描き足す先の道。nullは「次に地形をクリックしたら新しい道を1本始める」ことを表す。
-    public アクティブな道路の添字: number | null = 0
-    public 選択中の道路点: 道路点の在り処 | null = null
-    public つかんでいる道路点: 道路点の在り処 | null = null
     public static readonly 履歴スタック上限: number = 50
     public readonly 取り消し履歴スタック: 差し戻し断片[] = []
 

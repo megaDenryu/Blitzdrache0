@@ -35,10 +35,6 @@ mod 散布の宣言;
 mod 植生の世界の宣言;
 #[path = "world/目視見本の世界の宣言.rs"]
 pub(super) mod 目視見本の世界の宣言;
-#[path = "world/組み立て規則の選択肢.rs"]
-pub(super) mod 組み立て規則の選択肢;
-#[path = "world/部品で組む散布の宣言def.rs"]
-pub(super) mod 部品で組む散布の宣言def;
 
 #[path = "world/対象世界def.rs"]
 mod 対象世界def;

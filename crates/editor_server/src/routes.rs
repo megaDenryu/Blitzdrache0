@@ -1,13 +1,5 @@
 //! @explain ルーターの組み立て。経路とハンドラの対応付けをこの1箇所へ集約する。
 
-#[path = "routes/building_grid_get.rs"]
-mod building_grid_get;
-#[path = "routes/building_grid_put.rs"]
-mod building_grid_put;
-#[path = "routes/building_list_get.rs"]
-mod building_list_get;
-#[path = "routes/building_outline_catalog_get.rs"]
-mod building_outline_catalog_get;
 #[path = "routes/chunk_heightmap_get.rs"]
 mod chunk_heightmap_get;
 #[path = "routes/chunk_heightmap_put.rs"]
@@ -58,9 +50,6 @@ impl 経路正規化アプリ {
         let 静的配信ディレクトリ = 状態.静的配信ディレクトリ().clone();
         let ルーター = Router::new()
             .route("/api/生存確認", get(health_get::生存確認を返す))
-            .route("/api/建物外形カタログ", get(building_outline_catalog_get::建物外形カタログを返す))
-            .route("/api/建物一覧", get(building_list_get::建物一覧を返す))
-            .route("/api/建物/{建物定義ID}/格子", get(building_grid_get::建物の格子を返す).put(building_grid_put::建物の格子を保存する))
             .route("/api/楽曲一覧", get(music_list_get::楽曲一覧を返す))
             .route("/api/楽曲/{楽曲ID}", get(music_get::楽曲を返す).put(music_put::楽曲を保存する))
             .route("/api/プロジェクト情報", get(project_info_get::プロジェクト情報を返す))

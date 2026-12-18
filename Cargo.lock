@@ -618,19 +618,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "blitz_assembly"
-version = "0.1.0"
-dependencies = [
- "blitz_engine",
- "blitz_math",
- "thiserror 2.0.19",
-]
-
-[[package]]
 name = "blitz_asset_compiler"
 version = "0.1.0"
 dependencies = [
- "blitz_assembly",
  "blitz_audio",
  "blitz_collision",
  "blitz_engine",

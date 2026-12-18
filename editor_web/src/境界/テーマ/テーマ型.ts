@@ -52,7 +52,6 @@ export interface エディター配色 {
     readonly 危険ボタン枠線: string
     readonly 危険ボタン文字: string
     readonly 危険ボタンホバー: string
-    // 土工ボタン (造成・道路の切土盛土等)
     readonly 土工ボタン背景: string
     readonly 土工ボタン枠線: string
     readonly 土工ボタン文字: string
@@ -80,17 +79,10 @@ export interface エディターテーマ定義 {
     readonly エディター配色: エディター配色
     readonly 三次元背景色: number
     readonly 大域三次元背景色: number
-    // 3Dビューの地形・植生・道路の材質色(テーマごとの見え方を統一するための色トークン)
     readonly 地形基本色: number
     readonly 植生色: number
-    readonly 道路色: number
     // 大域編集の地形に入れる標高グラデーション(表示専用。低い側から高い側への3段)
     readonly 標高低色: number
     readonly 標高中色: number
     readonly 標高高色: number
-    // 3Dビューの道路点マーカーの色。通常・いま描き足している道の点・選択中・つかんでいる、の4状態を描き分ける
-    readonly 道路点通常色: number
-    readonly 道路点アクティブ道色: number
-    readonly 道路点選択色: number
-    readonly 道路点つかんでいる色: number
 }

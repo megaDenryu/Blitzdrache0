@@ -2,7 +2,6 @@
 
 use blitz_chunk_editing_core::チャンク座標;
 
-
 // @explain チャンクを切り替えるが選ぶチャンク。新しい世界の (0, 0) の東隣である。
 pub(in super::super) fn 切り替え先のチャンク() -> チャンク座標 {
     チャンク座標::原点().with東西の番号(1)

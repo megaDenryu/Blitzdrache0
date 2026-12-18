@@ -116,7 +116,7 @@ use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の上の�
 use blitz_display::アプリのウインドウdef::{accesskit_winit, アプリのウインドウ, 再描画の要求, 出来事が来たウインドウ};
 use blitz_editor_core::{エディターの利用者ごとの設定のパス, プロジェクトの名前, 種類の登録簿とプロジェクトフォルダー, 開いているファイルの管理};
 use blitz_editor_view::{
-    Web画面の表示, エディターの画面, シーンビューの番号, パネルの操作, パネルの種類, ファイルの操作, ファイルの操作Result, ファイルの選び方, 入口を添えた操作, 利用者の操作の入口, 画面から求めた操作, 画面の文, 道具の識別子,
+    Web画面の表示, エディターの画面, シーンビューの番号, パネルの操作, パネルの種類, ファイルの操作, ファイルの操作Result, ファイルの選び方, 入口を添えた操作, 利用者の操作の入口, 画面から求めた操作, 画面の文, 道具の識別子
 };
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;

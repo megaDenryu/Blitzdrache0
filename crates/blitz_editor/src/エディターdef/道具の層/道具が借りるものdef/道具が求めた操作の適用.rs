@@ -17,7 +17,7 @@ use blitz_math::大域ワールド位置;
 use blitz_model_editing_view::置くプレハブのインスタンス;
 
 use super::super::super::パネルの層::{シーンビューの番号, パネルの番号};
-use super::super::{道具の操作Result};
+use super::super::道具の操作Result;
 use super::道具が借りるもの;
 use crate::ファイルの変更の種類def::ファイルの変更Kind;
 

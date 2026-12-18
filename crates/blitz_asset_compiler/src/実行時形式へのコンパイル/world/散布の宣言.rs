@@ -12,7 +12,7 @@ use super::対象世界;
 impl 対象世界 {
     pub(in crate::実行時形式へのコンパイル) fn 散布の宣言一覧(self) -> &'static [原型と置き方の宣言] {
         match self {
-            Self::板の世界 | Self::地形の世界 | Self::エディターの世界 | Self::建物一棟の検証世界 | Self::植生の世界 | Self::目視見本の世界 | Self::ブロック圧縮の対照世界 | Self::夜の多光源の世界 | Self::屋内の多光源の世界 => {
+            Self::板の世界 | Self::地形の世界 | Self::エディターの世界 | Self::植生の世界 | Self::目視見本の世界 | Self::ブロック圧縮の対照世界 | Self::夜の多光源の世界 | Self::屋内の多光源の世界 => {
                 &[]
             }
         }
