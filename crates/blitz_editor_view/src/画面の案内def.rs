@@ -5,7 +5,7 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::画面の文;
 
 /// 画面の案内とは、何が起きたかに続ける理由の文と、利用者が次に打てる手の組のことである。
-/// ログの文を受ける口も、ログの文を返す Display も持たない。
+/// ログの文を受ける関数も、ログの文を返す Display も持たない。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct 画面の案内 {
     理由の文: 画面の文,
