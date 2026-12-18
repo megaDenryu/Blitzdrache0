@@ -1,4 +1,3 @@
-
 use blitz_chunk_editing_core::{見下ろし図::等高線の番号, 選んでいる配置情報};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::道具の識別子;

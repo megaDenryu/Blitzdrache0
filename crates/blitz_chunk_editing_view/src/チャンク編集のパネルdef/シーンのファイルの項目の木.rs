@@ -5,8 +5,8 @@ use blitz_editor_view::木の一覧が映すもの;
 use sengen_egui::ノード;
 
 use super::地形の道具def::地形の道具;
-use super::地形の道具の区画の材料def::地形の道具の区画の材料;
 use super::地形の道具の区画の木::地形の道具の区画を組む;
+use super::地形の道具の区画の材料def::地形の道具の区画の材料;
 use super::選んでいる世界の物def::選んでいる世界の物;
 use super::選択対象パネルdef::選択対象パネル;
 use crate::チャンク編集のパネルの変更;
