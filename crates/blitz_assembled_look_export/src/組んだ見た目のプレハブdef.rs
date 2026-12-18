@@ -1,6 +1,6 @@
 //! @explain 組んだ見た目のプレハブ: 書き出しが組んだ、見た目のプレハブ1つと、その持ち主・見分ける名前・形から測った外接箱・置いた部品の数。
 
-use blitz_chunk_editing_core::見た目の書き出し先;
+use crate::見た目の書き出し先def::見た目の書き出し先;
 use blitz_editor_core::{プロジェクトフォルダーからの相対パス, プロジェクトフォルダーからの相対パスの生成Error};
 use blitz_math::{ローカル, 変換};
 use blitz_prefab_editing_core::プレハブ;

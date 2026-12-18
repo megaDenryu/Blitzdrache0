@@ -12,10 +12,6 @@
 
 #![forbid(unsafe_code)]
 
-#[path = "配布する見た目の一式def.rs"]
-mod 配布する見た目の一式def;
-pub use 配布する見た目の一式def::{見た目の書き出し先, 配布する見た目のreadError, 配布する見た目の一式};
-
 #[path = "押し当ての番号def.rs"]
 mod 押し当ての番号def;
 

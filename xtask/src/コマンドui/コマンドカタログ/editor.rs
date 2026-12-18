@@ -67,10 +67,6 @@ pub(super) const 一覧: &[コマンド項目] = &[
         "  editor-browser  editor_browser(Webの画面)のサブモジュールとnpmの依存を揃え、npm run buildでビルドし、ビルド結果を開発用の実行ファイルの隣のWebの画面のフォルダー(いまのビルドが使っている出力の木のdebug/editor_browserと、releaseが在ればrelease/editor_browser)へ、前の中身を消してからコピーする。エディターはこのフォルダーの画面をブラウザへ配る。引数は取らない。Node.jsとnpmとgitを使う",
     ),
     コマンド項目::new(
-        "建物と動物の見た目の配布データを開発用の実行ファイルの隣へ組む",
-        "  editor-looks  ブリッツランチャーが新しく作るプロジェクトへ写す建物と動物の見た目の配布データ(editor_looks.blitzpack)を、blitz_assembled_look_export の example 見た目の配布データをcargoで起動して組み、開発用の実行ファイルの隣(いまのビルドが使っている出力の木のdebugと、releaseが在ればrelease)へ置く。cargo run などで組んだ開発用のエディターで「新しく作る」を使う前に1回走らせる。インストーラーと試遊のビルドは同じものを自分で組むので要らない。引数は取らない",
-    ),
-    コマンド項目::new(
         "試遊のビルド",
         "  playtest-build  エディター(feature 試遊)・エンジンの共有DLL・ゲームのDLL(feature は blitz_game_rules_dll/editor)を、ホストのターゲット名を --target に付け RUSTFLAGS に -C prefer-dynamic -C panic=unwind を渡した1回の cargo の起動で組み、cargo の出力からエディターの実行ファイル・共有DLL・ゲームのDLLを選び、取り込みの表(エディターとゲームのDLLが共有DLLを、3つが同じ標準ライブラリのDLLを取り込むこと)を確認し、共有DLLの公開名の数と上限に対する割合を出し(閾値を超えたら警告)、開発中のビルドフォルダーへ内容の変わったものだけコピーし、ビルドの記録を書く。RUSTFLAGS・CARGO_ENCODED_RUSTFLAGS・CARGO_BUILD_RUSTFLAGS が環境に残っていれば、外すよう表示して中断する。CARGO_TARGET_DIR は、出力先がリポジトリの既定の出力の木(<リポジトリ>/target)と異なる場合だけ中断し、同じ場所を指すなら通す。フォルダーのエディターが動いていて書けないときは、閉じるよう表示して失敗で終わる。引数は取らない",
     ),

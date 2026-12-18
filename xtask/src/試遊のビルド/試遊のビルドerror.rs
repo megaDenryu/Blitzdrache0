@@ -10,14 +10,11 @@ use super::外部の道具の呼び出しerror::外部の道具の呼び出しEr
 
 #[derive(Debug)]
 pub(crate) enum 試遊のビルドError {
-    環境変数が残っている {
-        名前list: Vec<&'static str>,
-    },
+    環境変数が残っている { 名前list: Vec<&'static str> },
     外部の道具(外部の道具の呼び出しError),
     取り込み(取り込みの確認Error),
     フォルダーへの配置(フォルダーへの配置Error),
     材料のソースルートの書き込み失敗(blitz_dev_build_record::材料のソースルートのwriteError),
-    見た目の一式を作れなかった(crate::見た目の配布データの組み立て::見た目の配布データの組み立てError),
 }
 
 impl std::error::Error for 試遊のビルドError {}
@@ -36,7 +33,6 @@ impl fmt::Display for 試遊のビルドError {
             Self::取り込み(理由) => write!(書き手, "{理由}"),
             Self::フォルダーへの配置(理由) => write!(書き手, "{理由}"),
             Self::材料のソースルートの書き込み失敗(理由) => write!(書き手, "{理由}。リポジトリのルートで cargo xtask playtest-build を走らせ直す"),
-            Self::見た目の一式を作れなかった(理由) => write!(書き手, "建物と動物の見た目の配布データを作れなかった: {理由}"),
         }
     }
 }

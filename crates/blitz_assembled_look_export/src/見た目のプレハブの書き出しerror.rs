@@ -8,8 +8,6 @@ use blitz_file::絶対ファイルパス;
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 見た目のプレハブの書き出しError {
     /// @explain 配布用の組として読み戻せない。
-    #[error("見た目の配布データを組めなかった: {0}")]
-    一式がそろわない(String),
     #[error("プロジェクトフォルダーの下をたどれなかった: {理由}")]
     プロジェクトフォルダーをたどれない {
         /// @external OS が返した失敗の説明。

@@ -11,7 +11,6 @@ use crate::エディターのシーンビュー4つのgpu時間の計測;
 use crate::エディターの画面の自動テスト;
 use crate::契約の書き出し;
 use crate::建物を焼く;
-use crate::見た目の配布データの組み立て;
 use crate::試遊のビルド;
 
 pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数一覧: &[String]) -> Option<ExitCode> {
@@ -25,7 +24,6 @@ pub(super) fn エディターコマンドを割り当てる(名前: &str, 引数
         "editor-four-views-gpu-time" => Some(エディターのシーンビュー4つのgpu時間の計測::エディターのシーンビュー4つのgpu時間を計測する(引数一覧)),
         "editor-web-check" => Some(エディターのweb確認::エディターのwebを確認する(引数一覧)),
         "editor-browser" => Some(webの画面のコピー::webの画面をビルドしてコピーする()),
-        "editor-looks" => Some(見た目の配布データの組み立て::開発用の実行ファイルの隣へ配布データを組む()),
         "playtest-build" => Some(試遊のビルド::試遊のビルドを走らせる()),
         "ui-catalog" => Some(crate::uiのカタログの起動::uiのカタログを起動する(引数一覧)),
         _ => None,

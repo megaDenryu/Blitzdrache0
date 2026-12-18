@@ -10,17 +10,13 @@ use super::ランチャーの連絡先def::ランチャーの連絡先;
 use crate::エディターのウインドウdef::エディターの停止Error;
 use crate::エディターの起動エラーdef::エディターの起動Error;
 use crate::前に出す頼みの通信::前に出す頼みの待ち受けdef::前に出す頼みの待ち受け;
-use crate::実行ファイルのフォルダーのパスの宣言::実行ファイルのフォルダーのパス;
-use blitz_editor_core::{エディターの利用者ごとの設定のパス, ルートの生成Error};
+use blitz_editor_core::エディターの利用者ごとの設定のパス;
 use blitz_editor_view::ファイルの選び方;
 use std::sync::Arc;
 use winit::event_loop::{ControlFlow, EventLoop};
 
 pub(super) fn try_動かして閉じられるまで待つ(
-    ロック: ランチャーの排他ロック,
-    保存先: エディターの利用者ごとの設定のパス,
-    選び方: ファイルの選び方,
-    実行ファイルのフォルダー: Result<実行ファイルのフォルダーのパス, ルートの生成Error>,
+    ロック: ランチャーの排他ロック, 保存先: エディターの利用者ごとの設定のパス, 選び方: ファイルの選び方
 ) -> Result<(), エディターの停止Error> {
     if let Err(失敗) = ロック.try_前の起動が残した連絡先を消す() {
         log::warn!("[blitz_launcher] 前のランチャーが残した連絡先のファイルを消せなかった。この後、新しい連絡先で書き換える: {失敗}");
@@ -30,7 +26,7 @@ pub(super) fn try_動かして閉じられるまで待つ(
     let 届け先 = Arc::new(ランチャーのイベントループの届け先::from出来事の送り手(イベントループ.create_proxy()));
     let 待ち受け = 前に出す頼みの待ち受け::try_始める(None, 届け先.clone()).map_err(ランチャーError::from)?;
     let _連絡先のファイル = ロック.try_write連絡先(&ランチャーの連絡先::from前に出す頼みのポート(待ち受け.ポート())).map_err(ランチャーError::from)?;
-    let mut 受け手 = ランチャーの受け手::from保存先と選び方と届け先(保存先, 選び方, 届け先, 実行ファイルのフォルダー);
+    let mut 受け手 = ランチャーの受け手::from保存先と選び方と届け先(保存先, 選び方, 届け先);
     イベントループ.run_app(&mut 受け手).map_err(エディターの起動Error::from)?;
     受け手.try_into結果()?;
     Ok(())
