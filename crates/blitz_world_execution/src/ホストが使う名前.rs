@@ -35,4 +35,3 @@ pub use crate::見せる名前の生成error::見せる名前の生成Error;
 pub use crate::見せる欄def::{見せる欄, 見せる欄の値, 見せる欄の名前, 見せる欄の指し先, 見せる欄の書き換えの可否Kind, 見せる番号, 見せる選択肢, 見せる選択肢の生成Error};
 pub use crate::見せる欄への書き込みcommand::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
 pub use crate::見せる物def::{見せる物, 見せる物List, 見せる物Listの生成Error, 見せる物の名前, 見せる物の生成Error};
-pub use crate::遊べる世界kind::遊べる世界Kind;
