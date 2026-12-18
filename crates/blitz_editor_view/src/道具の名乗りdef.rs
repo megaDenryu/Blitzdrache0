@@ -30,21 +30,32 @@ impl 道具が働くパネル {
     }
 }
 
+/// @explain @contract 道具の選び方とは、利用者がその道具の編集モードへ、ツールバーのモードのボタン・「道具」のメニューの行・数字キーで移れるか、道具の画面のほかの部品からだけ移れるかの区別のことである。数字キーの番号は、前者の道具だけを登録した順に数える(`道具の名乗りList::番号の名乗り`)。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum 道具の選び方 {
+    モードのボタンと数字キーで選ぶ,
+    ほかの部品から選ぶ,
+}
+
+impl M不変Data for 道具の選び方 {}
+impl MValueObject for 道具の選び方 {}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 道具の名乗り {
     識別子: 道具の識別子,
     働くパネル: 道具が働くパネル,
     左ボタンの案内: &'static str,
     記号: 記号,
+    選び方: 道具の選び方,
 }
 
 impl M不変Data for 道具の名乗り {}
 impl MValueObject for 道具の名乗り {}
 
 impl 道具の名乗り {
-    pub const fn new(識別子: 道具の識別子, 働くパネル: 道具が働くパネル, 左ボタンの案内: &'static str, 記号: 記号) -> Self {
+    pub const fn new(識別子: 道具の識別子, 働くパネル: 道具が働くパネル, 左ボタンの案内: &'static str, 記号: 記号, 選び方: 道具の選び方) -> Self {
         Self {
-            識別子, 働くパネル, 左ボタンの案内, 記号
+            識別子, 働くパネル, 左ボタンの案内, 記号, 選び方
         }
     }
 
@@ -63,5 +74,13 @@ impl 道具の名乗り {
     /// @explain ツールバーのモードのボタンに出す記号。
     pub fn 記号(&self) -> 記号 {
         self.記号
+    }
+
+    /// @explain ツールバーのモードのボタン・「道具」のメニューの行・数字キーを持つか。
+    pub fn 数字キーを持つか(&self) -> bool {
+        match self.選び方 {
+            道具の選び方::モードのボタンと数字キーで選ぶ => true,
+            道具の選び方::ほかの部品から選ぶ => false,
+        }
     }
 }
