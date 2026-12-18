@@ -1,4 +1,4 @@
-//! @explain 世界の選択と建物の移動、およびブラシによる地面の編集と表示を受け持つ。
+//! @explain 世界の選択、およびブラシによる地面の編集と表示を受け持つ。
 
 use blitz_chunk_editing_core::ファイルの中の編集中のチャンク;
 use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};

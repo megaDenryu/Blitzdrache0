@@ -7,7 +7,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::{取り消しとやり直しの項目, 開いている編集ファイル};
 use blitz_editor_view::{お知らせの文, 履歴の操作, 画面の文};
 
-/// @explain @contract 履歴の次の操作とは、履歴で次に取り消すか次にやり直す操作の名前と、その操作をしたチャンクの組のことである。チャンクに属さない資源(動物)の操作はチャンクを持たない。
+/// @explain @contract 履歴の次の操作とは、履歴で次に取り消すか次にやり直す操作の名前と、その操作をしたチャンクの組のことである。チャンクに属さない操作はチャンクを持たない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 履歴の次の操作 {
     名前: 操作の名前,

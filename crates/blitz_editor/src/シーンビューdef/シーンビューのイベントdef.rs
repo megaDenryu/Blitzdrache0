@@ -119,7 +119,7 @@ impl<'出来事> シーンビューのイベント<'出来事> {
         }
     }
 
-    /// @explain Esc キーの押し下げか。ブラシの中止と道路の点のドラッグの中止が読む。
+    /// @explain Esc キーの押し下げか。ブラシの中止が読む。
     pub(crate) fn エスケープキーの押し下げか(&self) -> bool {
         matches!(self, Self::キー(キー) if キー.state == ElementState::Pressed && キー.logical_key == Key::Named(NamedKey::Escape))
     }
