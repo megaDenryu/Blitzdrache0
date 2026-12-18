@@ -4,6 +4,7 @@
 //! 参照: `_doc/設計/エディターの再生中の人物の反映の実装の設計.md` の判断D6・D7。
 
 use blitz_chunk_editing_core::世界のファイル;
+use blitz_engine::実行時アセットのパス;
 use blitz_prefab_editing_core::読んだプレハブ;
 use blitz_running_world::動いている世界;
 
@@ -40,6 +41,11 @@ impl 再ベイクの材料 {
             プレハブ,
             最初に反映済みの生成台帳,
         }
+    }
+
+    /// @explain 書き出して焼いた実行時アセットフォルダー(書き出しが再生が読む出力先として持つ)。遊ぶ世界はこのフォルダーから決まる。
+    pub(in crate::再生の層の実装def) fn 実行時アセット(&self) -> &実行時アセットのパス {
+        self.書き出し.再生が読む出力先()
     }
 
     /// @explain 最初にベイクしたときに読んだプレハブが、1つでもあるか。

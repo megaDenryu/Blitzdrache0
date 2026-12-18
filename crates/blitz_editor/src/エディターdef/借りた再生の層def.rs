@@ -14,7 +14,7 @@ use crate::エディターの描画エラーdef::エディターの描画Error;
 use crate::シーンビューの集まりdef::この描画の描く対象;
 use crate::再描画の予定def::視点が求める描画;
 use crate::再生の層def::{
-    ゲームの1フレームの描画報告, 再生の層, 再生の層が借りるもの, 再生を始める前の手順に貸した再生の層, 再生を始める準備, 出来事の振り分けResult, 遊ぶ世界の生成Error
+    ゲームの1フレームの描画報告, 再生の層, 再生の層が借りるもの, 再生を始める前の手順に貸した再生の層, 出来事の振り分けResult, 遊ぶ世界の生成Error
 };
 use crate::起動の入口::{この描画の描き方, メインのウインドウへのキーの操作};
 
@@ -68,8 +68,8 @@ impl<'借用> 借りた再生の層<'借用> {
         Ok(報告)
     }
 
-    pub(super) fn try_遊ぶ世界を作る(&mut self, 準備: 再生を始める準備, 今: Instant) -> Result<(), 遊ぶ世界の生成Error> {
-        self.再生.try_遊ぶ世界を作る(準備, &mut self.借りるもの, 今)
+    pub(super) fn try_遊ぶ世界を作る(&mut self, 今: Instant) -> Result<(), 遊ぶ世界の生成Error> {
+        self.再生.try_遊ぶ世界を作る(&mut self.借りるもの, 今)
     }
 
     pub(super) fn 手放す前に止める(&mut self) {
