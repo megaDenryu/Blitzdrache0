@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// @explain 検査した件数とは、検査が見た項目(格子点・道路点など、数え方は道具が決める)の件数のことである。
+/// @explain 検査した件数とは、検査が見た項目(格子点など、数え方は道具が決める)の件数のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct 検査した件数 {
     件数: usize,

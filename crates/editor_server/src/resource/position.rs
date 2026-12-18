@@ -1,5 +1,4 @@
-//! @explain @coupled 位置3次元の型契約。広域道路・チャンクの道路・建物の配置が制御点や設置位置として使う、
-//! ワールド座標系のメートル単位の点である。TypeScript側の型契約はts-rsでこの定義から生成する。
+//! @explain @coupled 位置3次元の型契約。ワールド座標系のメートル単位の点である。TypeScript側の型契約はts-rsでこの定義から生成する。
 
 use serde::{Deserialize, Serialize};
 
