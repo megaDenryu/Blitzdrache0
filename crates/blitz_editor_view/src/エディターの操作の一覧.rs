@@ -18,7 +18,6 @@ use 押せる条件::{
 
 const CTRL: Modifiers = Modifiers::COMMAND;
 const CTRLとSHIFT: Modifiers = Modifiers::COMMAND.plus(Modifiers::SHIFT);
-const SHIFT: Modifiers = Modifiers::SHIFT;
 const 修飾キー無し: Modifiers = Modifiers::NONE;
 pub(crate) const 視点の向きのサブメニューの名前: &str = "視点の向き";
 pub(crate) const パネルのサブメニューの名前: &str = "パネル";
