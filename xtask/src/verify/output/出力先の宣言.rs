@@ -87,7 +87,6 @@ blitz_file::パスの木! {
         エディター世界の実行時形式: ディレクトリ(エディター世界の実行時形式のパス) = "editor_world_assets" {},
         /// @explain `material-reload-draw` の絵と報告。
         材質の差し替えの描画の検収: ディレクトリ(材質の差し替えの描画の検収のパス) = "material_reload_draw" {},
-        /// @explain `bake-building` が焼く実行時形式。
         /// @explain `origin-invariance` の絵と報告。
         原点移動の不変性の検収: ディレクトリ(原点移動の不変性の検収のパス) = "origin_invariance" {},
         /// @explain `ow4-bench` の報告。

@@ -5,11 +5,7 @@
 assets/samples/
 opencode.json
 
-# 建物1棟だけの検証世界のソース。cargo xtask bake-buildingが実行のたびに書き直す使い捨てであり、
-# 中身は名指した建物によって変わるためコミットしない
-assets/one_building_world/
-
-# glTFの文書がuriで指す共有バッファ。cargo xtask gen-source-assetsとcargo xtask gen-game-mapが書き出す生成物であり、
+# glTFの文書がuriで指す共有バッファ。cargo xtask gen-source-assetsが書き出す生成物であり、
 # 欠けていればcargo xtask supply-source-assetsの工程が生成して揃える(参照: README「アセットの保管(Git LFS)とclone」)
 assets/**/*.bin
 
