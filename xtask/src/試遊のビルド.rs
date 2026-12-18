@@ -1,4 +1,4 @@
-//! @explain @contract @coupled @see `playtest-build` コマンド: 本体のエディターと開発用のエディター・エンジンの共有DLL・ゲームのDLLを同じ指定の1回の cargo 呼び出しで組み、取り込みの表を確認し、開発中のビルドフォルダーへ並べ、ビルドの記録を書き、試遊の再生で遊ぶ場所巡りの世界の実行時形式をベイクする。
+//! @explain @contract @coupled @see `playtest-build` コマンド: 本体のエディターと開発用のエディター・エンジンの共有DLL・ゲームのDLLを同じ指定の1回の cargo 呼び出しで組み、取り込みの表を確認し、開発中のビルドフォルダーへ並べ、ビルドの記録を書く。
 //!
 //! 流れは `試遊のビルドの工程` が持つ。環境変数 `RUSTFLAGS`・`CARGO_ENCODED_RUSTFLAGS`・`CARGO_BUILD_RUSTFLAGS` が残っていれば、外すよう表示して中断する。`CARGO_TARGET_DIR` は、出力先がリポジトリの既定の出力の木と異なる場合だけ中断する(同じ場所を指すなら通す)。
 //! 成功の行は `[xtask] playtest-build成功`、失敗の行は `[xtask] playtest-build失敗: <理由>` である(健康診断の入口がログの末尾で照らす)。
