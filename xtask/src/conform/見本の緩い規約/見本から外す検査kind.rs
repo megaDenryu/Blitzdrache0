@@ -14,14 +14,16 @@ pub(crate) enum 見本から外す検査Kind {
 
 impl 見本から外す検査Kind {
     /// @explain `cargo xtask conform` が1回の表示で名前を挙げる検査。設計関係の抽出は別の入口が自分で表示する。
-    pub(crate) const conformの検査list: [Self; 6] = [
-        Self::行数の計測,
-        Self::宣言の間のコメント行,
-        Self::個体群の基盤の抽象名,
-        Self::パスの組み立て,
-        Self::型の分量の観測,
-        Self::設計オントロジーの規約検査,
-    ];
+    pub(crate) fn conformの検査list() -> &'static [Self] {
+        &[
+            Self::行数の計測,
+            Self::宣言の間のコメント行,
+            Self::個体群の基盤の抽象名,
+            Self::パスの組み立て,
+            Self::型の分量の観測,
+            Self::設計オントロジーの規約検査,
+        ]
+    }
 
     pub(crate) fn 表示名(self) -> &'static str {
         match self {
