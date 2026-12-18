@@ -25,7 +25,7 @@
 | C5 | コア: モデルのコマンド・モデルの編集ファイル・層ごとの計算・層の中身・層の積み重ねの形 | 26 | 1299 |
 | V1 | 画面: blitz_model_editing_view の前半(lib.rs〜映しているファイルdef) | 37 | 2071 |
 | V2 | 画面の後半と、ほかのクレート(blitz_editor_view・blitz_render・blitz_chunk_editing_view・blitz_timeline_editing_view) | 37 | 2223 |
-| E1a | 層6: blitz_editor のエディターdef の道具の層・パネルの層・世界のファイルの編集def | 26 | 2621 |
+| E1a | 層6: blitz_editor のエディターdef の道具の層・パネルの層・シーンのファイルの編集def | 26 | 2621 |
 | E1b | 層6: blitz_editor の残り | 20 | 2143 |
 
 ## 流れと単位
