@@ -4,7 +4,7 @@
 //! 表記は、`crates/` の下のクレートのディレクトリ名と、`xtask` である。
 
 /// @explain クレートの表記と、そのクレートの回帰テストディレクトリの外にある足場テストでないテストの関数の件数。
-const 台帳: [(&str, usize); 16] = [
+const 台帳: [(&str, usize); 15] = [
     ("blitz_app", 9), // input/ の3件を blitz_game_host へ移したぶん減った
     ("blitz_appearance", 6),
     ("blitz_asset_compiler", 5),

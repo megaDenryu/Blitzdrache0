@@ -22,8 +22,6 @@ mod プレイヤーを見せる;
 mod 人物のいる世界を歩くdef;
 #[path = "再生の選択肢def.rs"]
 mod 再生の選択肢def;
-#[path = "歩くだけdef.rs"]
-mod 歩くだけdef;
 #[cfg(feature = "editor")]
 #[path = "目録に載せる型list.rs"]
 mod 目録に載せる型list;
@@ -37,9 +35,9 @@ mod 読込時の向き;
 
 pub use 人物のいる世界を歩くdef::{人物のいる世界を歩く, 決定Command, 町の会話, 開いている会話の様子};
 pub use 再生の選択肢def::再生の選択肢;
-pub use 歩くだけdef::歩くだけ;
 #[cfg(feature = "editor")]
 pub use 目録に載せる型list::目録に載せる型list;
+pub use 見本::歩くだけ;
 
 #[cfg(test)]
 #[path = "テストツール.rs"]

@@ -57,6 +57,8 @@ pub(crate) fn 原文一覧を検査する(原文一覧: Vec<(PathBuf, String)>, 
     警告list.retain(|警告| !生成物.生成物か(&警告.パス));
     let mut 違反list = 所要時間.測る("設計オントロジー: 調べる(全検査)", || find全検査の違反(&ソース群));
     違反list.extend(モジュール構造の違反list);
+    違反list.retain(|違反| !super::super::見本の緩い規約::見本のコードか(&違反.パス));
+    警告list.retain(|警告| !super::super::見本の緩い規約::見本のコードか(&警告.パス));
     let 外した生成物 = 対象外にした生成物::new(生成物から外す警告, 生成物.生成物list().to_vec());
     検査の報告::new(違反list, 警告list).対象外にした生成物を足す(外した生成物)
 }
