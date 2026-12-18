@@ -2,7 +2,6 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import {
     世界の編集領域,
-    建物の編集領域,
     楽曲の編集領域,
     編集領域の名乗り,
     編集領域の名乗り一覧,
@@ -10,16 +9,16 @@ import {
 } from './編集領域の名乗り.ts'
 
 describe('編集領域の登録', () => {
-    it('世界・建物・楽曲の3つが登録されていること', () => {
+    it('世界と楽曲の2つが登録されていること', () => {
         assert.deepStrictEqual(
             編集領域の名乗り一覧.map((名乗り) => 名乗り.表示名),
-            ['世界', '建物', '楽曲'],
+            ['世界', '楽曲'],
         )
     })
 
-    it('3つの識別子が互いに異なること', () => {
+    it('2つの識別子が互いに異なること', () => {
         const 識別子一覧 = 編集領域の名乗り一覧.map((名乗り) => String(名乗り.識別子))
-        assert.strictEqual(new Set(識別子一覧).size, 3)
+        assert.strictEqual(new Set(識別子一覧).size, 2)
     })
 
     it('どの領域もアイコンの文字を1つ持つこと', () => {
@@ -33,8 +32,7 @@ describe('編集領域の登録', () => {
         assert.strictEqual(編集領域の名乗り一覧[0], 世界の編集領域)
     })
 
-    it('建物と楽曲が世界とは別の領域であること', () => {
-        assert.notStrictEqual(建物の編集領域.識別子, 世界の編集領域.識別子)
+    it('楽曲が世界とは別の領域であること', () => {
         assert.notStrictEqual(楽曲の編集領域.識別子, 世界の編集領域.識別子)
     })
 

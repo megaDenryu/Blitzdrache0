@@ -1,20 +1,15 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { 建物定義IDを生成する, 楽曲IDを生成する } from '../../境界/index.ts'
+import { 楽曲IDを生成する } from '../../境界/index.ts'
 import { タブ識別子 } from '../タブ識別子.ts'
 import { タブ識別子から編集領域を判定する } from './タブ識別子から編集領域を見分ける.ts'
-import { 世界の編集領域, 建物の編集領域, 楽曲の編集領域 } from './編集領域の名乗り.ts'
+import { 世界の編集領域, 楽曲の編集領域 } from './編集領域の名乗り.ts'
 
 describe('タブがどの編集領域に属するかの見分け', () => {
     it('大域世界・チャンク・マテリアルのタブが世界の領域に属すること', () => {
         assert.strictEqual(タブ識別子から編集領域を判定する(タブ識別子.大域世界()), 世界の編集領域)
         assert.strictEqual(タブ識別子から編集領域を判定する(タブ識別子.マテリアル()), 世界の編集領域)
         assert.strictEqual(タブ識別子から編集領域を判定する(タブ識別子.fromチャンク座標({ x: 1, z: 2 })), 世界の編集領域)
-    })
-
-    it('建物のタブが建物の領域に属すること', () => {
-        const タブ = タブ識別子.from建物定義ID(建物定義IDを生成する('grid_building_1'))
-        assert.strictEqual(タブ識別子から編集領域を判定する(タブ), 建物の編集領域)
     })
 
     it('楽曲のタブが楽曲の領域に属すること', () => {
@@ -27,6 +22,6 @@ describe('タブがどの編集領域に属するかの見分け', () => {
     })
 
     it('見覚えのない文字列のタブはどの編集領域にも属さないこと', () => {
-        assert.strictEqual(タブ識別子から編集領域を判定する(タブ識別子.from文字列('unknown_tab')), null)
+        assert.strictEqual(タブ識別子から編集領域を判定する(タブ識別子.from文字列('建物_grid_building_1')), null)
     })
 })

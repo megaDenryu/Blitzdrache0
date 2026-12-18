@@ -12,8 +12,8 @@
 #[path = "登録した道具list/編集の道具list.rs"]
 mod 編集の道具list;
 
-use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 世界のファイル, 選んでいる配置情報のTransform};
-use blitz_chunk_editing_view::{チャンク編集のパネル, 動かしている建物, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
+use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, 世界のファイル};
+use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
 use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_view::{エディターの画面, 画像を塗る操作, 道具の名乗りList};
 use blitz_model_editing_view::{世界の木の展開, 動かしている世界のインスタンス};
@@ -102,7 +102,7 @@ impl 登録した道具List {
     /// @explain Esc で、押し下げを受けた道具のドラッグを取りやめる。絵が変わるなら真を返す。
     pub(in super::super) fn ドラッグを取りやめる(&mut self, 借りるもの: &mut 道具が借りるもの<'_>) -> bool {
         if self.ギズモ.ドラッグの途中か() {
-            return self.ギズモ.ドラッグを取りやめる(借りるもの);
+            return self.ギズモ.ドラッグを取りやめる();
         }
         self.道具list.ドラッグを取りやめる(借りるもの)
     }
@@ -162,21 +162,9 @@ impl 登録した道具List {
         self.ギズモ.動かしている世界のインスタンス()
     }
 
-    /// @explain @contract @coupled ギズモか左ボタンのドラッグで動かしている配置情報(建物か動物)の識別子と、動かした今の Transform。ギズモの仮の Transform を、左ボタンで動かしている建物より先に使う(配置情報の表示の組の描く仮の物と同じ順)。置いた建物と動物を映す流れが読む。どちらも無ければ無い。
-    pub(in super::super) fn 動かしている配置情報のtransform(&self, 映している: Option<ファイルの中の編集中のチャンク<'_>>) -> Option<選んでいる配置情報のTransform> {
-        self.ギズモ.配置情報の仮のtransform().or_else(|| {
-            let 建物 = self.動かしている建物(映している?)?;
-            Some(選んでいる配置情報のTransform::建物(建物.識別子().clone(), 建物.動かした先()))
-        })
-    }
-
     /// @explain 開発用の起動が行わせる操作として、今の編集モードの道具に、決まった地面の点の列で押して離させる。
     pub(in super::super) fn 今の道具で決まった点listを押して離す(&mut self, 点list: &[Option<地面の上の点>], 借りるもの: &mut 道具が借りるもの<'_>) -> 道具の操作Result {
         self.道具list.今の道具で決まった点listを押して離す(点list, 借りるもの)
-    }
-
-    pub(in super::super) fn 動かしている建物(&self, 映している: ファイルの中の編集中のチャンク<'_>) -> Option<動かしている建物> {
-        self.道具list.動かしている建物(映している)
     }
 
     /// @explain 選んでいるものを持つ道具に、選んでいるものを消させる。何も選んでいなければ何もしない。

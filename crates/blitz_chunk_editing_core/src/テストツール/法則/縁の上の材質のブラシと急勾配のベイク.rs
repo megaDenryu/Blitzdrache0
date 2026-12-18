@@ -3,7 +3,7 @@
 #![allow(clippy::unwrap_used)]
 
 use super::super::世界のファイルtest準備::{ファイルを開く, 二かける二の区画割り, 二かける二の範囲};
-use super::super::材質と見下ろし図と道路のtest準備::材質の押し当てを作る;
+use super::super::材質と見下ろし図のtest準備::材質の押し当てを作る;
 use crate::地表材質::{ドラッグ中の仮の材質, 地表材質の層, 材質Command};
 use crate::{チャンクの格子点の範囲, 世界のファイル, 世界の高さの格子, 書き換えた資源Kind};
 

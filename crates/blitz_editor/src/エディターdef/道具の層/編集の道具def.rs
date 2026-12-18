@@ -4,7 +4,7 @@
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断21」。
 
 use blitz_chunk_editing_view::光線と形の交差::光線が当たったもの;
-use blitz_chunk_editing_view::道路の編集::カーソルが指すもの;
+use blitz_chunk_editing_view::カーソルが指すもの;
 use blitz_editor_view::{画像を塗る位置, 道具の名乗り};
 
 use super::super::ファイルに揃える表示def::ファイルに揃える表示;

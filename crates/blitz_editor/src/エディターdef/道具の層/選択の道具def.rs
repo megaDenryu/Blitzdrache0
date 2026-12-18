@@ -24,7 +24,7 @@ pub(super) struct 選択の道具;
 impl 選択の道具 {
     /// @explain 押したシーンビューのカーソルが指すものについて、登録した全部の道具に当たりを問い合わせ、光線の始点にいちばん近い当たりを答えた道具の一覧の中の位置を探す。カーソルが何も指していないか、どの道具も当たらなければ None を返す。
     pub(super) fn findいちばん手前の当たりを答えた道具<'道具>(道具list: impl Iterator<Item = (usize, &'道具 mut (dyn 編集の道具 + 'static))>, 借りるもの: &mut 道具が借りるもの<'_>) -> Option<usize> {
-        let 指すもの = 借りるもの.道路のカーソルが指すもの(false)?;
+        let 指すもの = 借りるもの.カーソルの当たりを調べる材料(false)?;
         let 当たりlist = 道具list.filter_map(|(位置, 道具)| Some((位置, 道具.当たりを問い合わせる(&指すもの, 借りるもの)?))).collect();
         findいちばん手前の当たりの道具(当たりlist)
     }

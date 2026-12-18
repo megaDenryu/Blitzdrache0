@@ -1,9 +1,8 @@
 import type { DivC, HtmlComponentBase } from 'sengen-ui'
 import type { 外殻レイアウト } from 'VscodeShellLayout'
-import type { プロジェクト保管庫接続, チャンク座標, 建物の格子接続, 建物定義ID, 楽曲接続, 楽曲ID } from '../../境界/通信/index.ts'
+import type { プロジェクト保管庫接続, チャンク座標, 楽曲接続, 楽曲ID } from '../../境界/通信/index.ts'
 import { 大域世界表示名, チャンク表示名を生成する } from '../../境界/index.ts'
 import { チャンク編集ツール } from '../../ツール/チャンク編集/index.ts'
-import { 建物編集ツール } from '../../ツール/建物編集/index.ts'
 import { 楽曲編集ツール } from '../../ツール/楽曲編集/index.ts'
 import { 大域編集ツール } from '../../ツール/大域編集/index.ts'
 import { マテリアル台帳ツール } from '../../ツール/マテリアル/index.ts'
@@ -27,7 +26,7 @@ export class タブ開閉サービス {
         private readonly _登録簿: 編集領域登録簿,
         private readonly _インスペクタースロット: DivC,
         private readonly _下パネルの差し替え: 下パネルの差し替え係,
-        private readonly _保管庫: プロジェクト保管庫接続 & 建物の格子接続 & 楽曲接続,
+        private readonly _保管庫: プロジェクト保管庫接続 & 楽曲接続,
         private readonly _テーマ管理: テーマ管理サービス,
     ) {}
 
@@ -45,12 +44,6 @@ export class タブ開閉サービス {
             ツール.テーマを適用する(this._テーマ管理.現在テーマを取得する())
             return ツール
         })
-    }
-
-    // 建物1件の格子を編集するタブを開く。
-    public 建物を開く(建物定義ID: 建物定義ID, 表示名: string): void {
-        const 文字列 = タブ識別子.from建物定義ID(建物定義ID).文字列()
-        this.タブを開くか選ぶ(文字列, 表示名, () => this.建物編集ツールを作る(建物定義ID, 表示名, 文字列))
     }
 
     // 楽曲1件の編集タブを開く。
@@ -91,13 +84,6 @@ export class タブ開閉サービス {
     // 楽曲の表示名は中央の欄で書き換えられるため、作ったツールの表示名の知らせをタブの見出しへ結んでおく。
     private 楽曲編集ツールを作る(楽曲ID: 楽曲ID, 表示名: string, 文字列: string): 楽曲編集ツール {
         const ツール = new 楽曲編集ツール(楽曲ID, 表示名, this._保管庫)
-        ツール.表示名の知らせの口.配線する(new タブ見出しを文書の表示名へ追随させる(this._シェル, 文字列))
-        return ツール
-    }
-
-    // 建物の表示名も楽曲と同じく中央の欄で書き換えられるため、同じ届け先へ結ぶ。
-    private 建物編集ツールを作る(建物定義ID: 建物定義ID, 表示名: string, 文字列: string): 建物編集ツール {
-        const ツール = new 建物編集ツール(建物定義ID, 表示名, this._保管庫)
         ツール.表示名の知らせの口.配線する(new タブ見出しを文書の表示名へ追随させる(this._シェル, 文字列))
         return ツール
     }

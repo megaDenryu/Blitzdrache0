@@ -68,8 +68,7 @@ impl<'ファイル> ファイルからの識別子の区画の探索<'ファイ�
                 let 参照先 = self.try_parse世界の木の区画の参照先(&見出し, 内容の長さ)?;
                 self.参照先.extend(参照先);
             }
-            Some(区画Kind::高さ | 区画Kind::材質 | 区画Kind::道路 | 区画Kind::建物 | 区画Kind::散布 | 区画Kind::見下ろし図の下書き | 区画Kind::泥の被覆 | 区画Kind::動物 | 区画Kind::世界の木の次に発行する識別子) | None =>
-            {
+            Some(区画Kind::高さ | 区画Kind::材質 | 区画Kind::散布 | 区画Kind::見下ろし図の下書き | 区画Kind::世界の木の次に発行する識別子) | None => {
                 self.ファイル.seek(SeekFrom::Current(i64::from(見出し.内容の長さ()))).map_err(|失敗| 世界のファイルの識別子のreadError::from入出力の失敗(&失敗))?;
             }
         }

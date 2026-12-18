@@ -11,8 +11,6 @@ use crate::編集モードの番号;
 /// @explain 道具へ渡す操作とは、利用者が求めた、道具の画面が受けて自分の選択や表示を変える操作のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 道具へ渡す操作 {
-    /// @explain R。選んでいる建物の向きを90度回す。
-    建物を回す,
     /// @explain 数字キー1〜9。登録した道具の一覧の番号の道具を、編集モードに選ぶ。
     編集モードを選ぶ(編集モードの番号),
     /// @explain [。ブラシの半径を小さくする。
@@ -29,7 +27,7 @@ impl 道具へ渡す操作 {
     pub(crate) fn 押し続けると繰り返すか(&self) -> bool {
         match self {
             Self::ブラシの半径を小さくする | Self::ブラシの半径を大きくする => true,
-            Self::建物を回す | Self::編集モードを選ぶ(_) => false,
+            Self::編集モードを選ぶ(_) => false,
         }
     }
 }

@@ -1,9 +1,8 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import type { チャンク座標, 建物定義ID, 楽曲ID } from '../../境界/通信/index.ts'
-import { 建物定義IDを生成する, 楽曲IDを生成する } from '../../境界/index.ts'
+import type { チャンク座標, 楽曲ID } from '../../境界/通信/index.ts'
+import { 楽曲IDを生成する } from '../../境界/index.ts'
 import type { I世界エクスプローラー配線 } from './世界エクスプローラー.ts'
-import type { I建物エクスプローラー配線 } from './建物エクスプローラー.ts'
 import type { I楽曲エクスプローラー配線 } from './楽曲エクスプローラー.ts'
 
 describe('編集領域ごとのエクスプローラー配線ポートの結合テスト', () => {
@@ -27,23 +26,6 @@ describe('編集領域ごとのエクスプローラー配線ポートの結合�
         assert.strictEqual(開いたチャンク座標.length, 1)
         assert.strictEqual(開いたチャンク座標[0]?.x, 1)
         assert.strictEqual(開いたチャンク座標[0]?.z, 2)
-    })
-
-    it('建物の配線が建物を開く要求と建物を作る要求を受け取ること', () => {
-        let 建物作った = false
-        const 開いた建物: { 建物定義ID: 建物定義ID; 表示名: string }[] = []
-
-        const 配線: I建物エクスプローラー配線 = {
-            on建物を開く: (建物定義ID, 表示名) => { 開いた建物.push({ 建物定義ID, 表示名 }) },
-            on建物を作る: () => { 建物作った = true },
-        }
-
-        配線.on建物を開く(建物定義IDを生成する('b-1'), '建物1')
-        配線.on建物を作る()
-
-        assert.strictEqual(開いた建物.length, 1)
-        assert.strictEqual(開いた建物[0]?.建物定義ID, 建物定義IDを生成する('b-1'))
-        assert.strictEqual(建物作った, true)
     })
 
     it('楽曲の配線が楽曲を開く要求と楽曲を作る要求を受け取ること', () => {

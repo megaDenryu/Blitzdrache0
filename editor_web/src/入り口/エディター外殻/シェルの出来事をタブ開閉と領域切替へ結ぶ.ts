@@ -2,7 +2,6 @@ import type { 外殻レイアウト } from 'VscodeShellLayout'
 import { タブ識別子 } from '../タブ識別子.ts'
 import { 編集領域IDを生成する, type 編集領域切替サービス, type 編集領域登録簿 } from '../編集領域/index.ts'
 import { 使い方アクティビティID } from './シェルを構築する.ts'
-import type { 建物の一覧サービス } from './建物の一覧サービス.ts'
 import type { 楽曲の一覧サービス } from './楽曲の一覧サービス.ts'
 import type { タブ開閉サービス } from './タブ開閉サービス.ts'
 
@@ -14,14 +13,12 @@ export function シェルの出来事をタブ開閉と領域切替へ結ぶ(
     登録簿: 編集領域登録簿,
     タブ開閉: タブ開閉サービス,
     領域切替: 編集領域切替サービス,
-    建物の一覧: 建物の一覧サービス,
     楽曲の一覧: 楽曲の一覧サービス,
 ): void {
     シェル.onタブイベント({
         onタブ選択: (id) => {
             タブ開閉.onタブ選択(id)
             領域切替.前面になったタブを覚える(タブ識別子.from文字列(id))
-            void 建物の一覧.読み直す()
             void 楽曲の一覧.読み直す()
         },
         onタブ閉じる: (id) => {

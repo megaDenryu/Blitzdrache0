@@ -86,8 +86,8 @@ pub(crate) mod 空中遠近キーtest準備;
 pub(crate) mod 自動露出test準備;
 #[path = "テストツール/誤差の最大test準備.rs"]
 pub(crate) mod 誤差の最大test準備;
-#[path = "テストツール/読込済みの建物への掃引test準備.rs"]
-pub(crate) mod 読込済みの建物への掃引test準備;
+#[path = "テストツール/読込済みの固定物への掃引test準備.rs"]
+pub(crate) mod 読込済みの固定物への掃引test準備;
 #[path = "テストツール/輝度の重み付けtest準備.rs"]
 pub(crate) mod 輝度の重み付けtest準備;
 #[path = "テストツール/近傍の色の範囲test準備.rs"]

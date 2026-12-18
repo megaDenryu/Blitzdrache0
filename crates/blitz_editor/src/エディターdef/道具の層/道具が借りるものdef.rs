@@ -12,7 +12,7 @@ use std::time::Instant;
 use blitz_chunk_editing_core::{チャンク編集の変更の範囲, 世界のファイル, 世界のファイルCommand};
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_chunk_editing_view::地面の上の点;
-use blitz_chunk_editing_view::道路の編集::カーソルが指すもの;
+use blitz_chunk_editing_view::カーソルが指すもの;
 use blitz_editor_core::{編集できるファイル, 開いている編集ファイルの識別子};
 use blitz_editor_view::{エディターの画面, シーンビューの番号, 道具の設定};
 use blitz_model_editing_view::{ゲームオブジェクトの形List, シーンビューで扱う形};
@@ -94,9 +94,9 @@ impl 道具が借りるもの<'_> {
         self.シーンビュー.地面を指すシーンビュー(self.操作先?)
     }
 
-    /// @explain @coupled 操作先のシーンビューで、直前のカーソルが指すものを返す(道路のクリックと建物の選択が読む)。カーソルが欄の外なら、`欄の外も指すか` が真のときだけ作る。
-    pub(in super::super) fn 道路のカーソルが指すもの(&self, 欄の外も指すか: bool) -> Option<カーソルが指すもの> {
-        self.操作先のシーンビュー()?.道路のカーソルが指すもの(欄の外も指すか)
+    /// @explain @coupled 操作先のシーンビューで、直前のカーソルが指すものを返す(選択の道具が読む)。カーソルが欄の外なら、`欄の外も指すか` が真のときだけ作る。
+    pub(in super::super) fn カーソルの当たりを調べる材料(&self, 欄の外も指すか: bool) -> Option<カーソルが指すもの> {
+        self.操作先のシーンビュー()?.カーソルの当たりを調べる材料(欄の外も指すか)
     }
 
     /// @explain 読み取りだけの部品の組(扱う形・ブラシの設定・カーソルを通る光線・選んでいる形の境界箱を読む)。

@@ -25,7 +25,6 @@ impl 変換したチャンク {
         let 素材のファイル = ソースのパス.try_toチャンクの素材のファイル(座標).map_err(チャンクの変換Error::ファイル名を作れない)?;
         let チャンクのソース = 素材のファイル
             .to書き出す形式版4のチャンク()
-            .with建物配置list(変換元.try_to建物配置list()?)
             .with散布の群list(変換元.try_to散布の群list()?)
             .try_to整形済みjson()
             .map_err(チャンクの変換Error::チャンクのJSONを作れない)?;

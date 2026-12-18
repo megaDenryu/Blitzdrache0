@@ -1,7 +1,7 @@
 //! @explain 世界の選択と建物の移動、およびブラシによる地面の編集と表示を受け持つ。
 
 use blitz_chunk_editing_core::ファイルの中の編集中のチャンク;
-use blitz_chunk_editing_view::{チャンク編集のパネル, 動かしている建物, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
+use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
 use blitz_model_editing_view::世界の木の展開;
 
 use super::描く前の道具kind::描く前の道具Kind;
@@ -35,8 +35,4 @@ pub(super) trait 世界を編集する道具: 編集の道具 {
         道具の操作Result::表示は変わらない
     }
 
-    /// @explain @purpose ドラッグで動かしている建物と、動かした先の箱を返す。重ね描きで、その建物をファイル上の位置ではなく動かした先の箱の位置に描くために参照する。動かしていなければ None を返す。
-    fn 動かしている建物(&self, _映している: ファイルの中の編集中のチャンク<'_>) -> Option<動かしている建物> {
-        None
-    }
 }
