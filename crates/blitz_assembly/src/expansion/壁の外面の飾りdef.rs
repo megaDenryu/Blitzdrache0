@@ -16,7 +16,7 @@ use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし
 use super::super::part::部品ID;
 use super::instruction::{接合の指示, 置いた部品の番号};
 use super::規則のerror::規則の生成Error;
-use super::選択肢の添字::calc添字;
+use super::空でない候補def::空でない候補;
 use super::飾りの上へ積み足す部品def::飾りの上へ積み足す部品;
 
 /// 壁1枚の外面へ差し込む候補の1つ。`差し込む`は飾りの側の差込口を壁の外面の飾り取付へ包含の様式で噛み合わせる。
@@ -63,14 +63,14 @@ impl 壁の外面の飾り {
 #[derive(Debug, Clone, PartialEq)]
 pub struct 壁の外面の飾りの指定 {
     飾り取付: 接合点名,
-    候補一覧: Vec<壁の外面の飾り>,
+    候補一覧: 空でない候補<壁の外面の飾り>,
 }
 
 impl 壁の外面の飾りの指定 {
     pub fn try_new(飾り取付: 接合点名, 候補一覧: Vec<壁の外面の飾り>) -> Result<Self, 規則の生成Error> {
-        if 候補一覧.is_empty() {
+        let Some(候補一覧) = 空でない候補::from候補の列(候補一覧) else {
             return Err(規則の生成Error::壁の外面の飾りの候補が空である { 飾り取付の名前: 飾り取付 });
-        }
+        };
         Ok(Self { 飾り取付, 候補一覧 })
     }
 
@@ -78,12 +78,7 @@ impl 壁の外面の飾りの指定 {
         &self.飾り取付
     }
 
-    /// 0以上1未満の値から候補を1つ選ぶ。候補が空でないことを生成の時点で確認してあるため、必ず1つ選べる。
     pub(super) fn find候補(&self, 零以上一未満: f32) -> &壁の外面の飾り {
-        let 添字 = calc添字(零以上一未満, self.候補一覧.len());
-        match self.候補一覧.get(添字) {
-            Some(候補) => 候補,
-            None => panic!("候補が空でないという不変条件に違反した"),
-        }
+        self.候補一覧.find候補(零以上一未満)
     }
 }

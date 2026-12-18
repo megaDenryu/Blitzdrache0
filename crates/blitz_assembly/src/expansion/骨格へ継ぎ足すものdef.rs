@@ -22,7 +22,7 @@ use crate::joint::接合点名;
 use super::super::part::部品ID;
 use super::はめ口へ入れるものdef::はめ口の指定;
 use super::規則のerror::規則の生成Error;
-use super::選択肢の添字::calc添字;
+use super::空でない候補def::空でない候補;
 use super::骨格へ張る床def::骨格へ張る床;
 
 /// 継ぎ足しを1つ実行した結果、連なりをまだ伸ばせるか。**骨格を継いだときだけ伸ばせる。**
@@ -52,16 +52,16 @@ pub enum 骨格へ継ぎ足すもの {
 #[derive(Debug, Clone, PartialEq)]
 pub struct 継ぎ足しの指定 {
     直前の骨格の接合点: 接合点名,
-    候補一覧: Vec<骨格へ継ぎ足すもの>,
+    候補一覧: 空でない候補<骨格へ継ぎ足すもの>,
 }
 
 impl 継ぎ足しの指定 {
     pub fn try_new(直前の骨格の接合点: 接合点名, 候補一覧: Vec<骨格へ継ぎ足すもの>) -> Result<Self, 規則の生成Error> {
-        if 候補一覧.is_empty() {
+        let Some(候補一覧) = 空でない候補::from候補の列(候補一覧) else {
             return Err(規則の生成Error::継ぎ足しの候補が空である {
                 直前の骨格の接合点の名前: 直前の骨格の接合点
             });
-        }
+        };
         Ok(Self { 直前の骨格の接合点, 候補一覧 })
     }
 
@@ -69,12 +69,7 @@ impl 継ぎ足しの指定 {
         &self.直前の骨格の接合点
     }
 
-    /// 0以上1未満の値から候補を1つ選ぶ。候補が空でないことを生成の時点で確認してあるため、必ず1つ選べる。
     pub(super) fn find候補(&self, 零以上一未満: f32) -> &骨格へ継ぎ足すもの {
-        let 添字 = calc添字(零以上一未満, self.候補一覧.len());
-        match self.候補一覧.get(添字) {
-            Some(候補) => 候補,
-            None => panic!("候補が空でないという不変条件に違反した"),
-        }
+        self.候補一覧.find候補(零以上一未満)
     }
 }

@@ -35,14 +35,14 @@ mod 木の部品;
 mod 枝の選択肢;
 #[path = "expansion/生成の種def.rs"]
 mod 生成の種def;
+#[path = "expansion/空でない候補def.rs"]
+mod 空でない候補def;
 #[path = "expansion/置いた部品def.rs"]
 mod 置いた部品def;
 #[path = "expansion/置かれた骨格の仕上げ係def.rs"]
 mod 置かれた骨格の仕上げ係def;
 #[path = "expansion/規則のerror.rs"]
 mod 規則のerror;
-#[path = "expansion/選択肢の添字.rs"]
-mod 選択肢の添字;
 #[path = "expansion/部品ごとの配置def.rs"]
 mod 部品ごとの配置def;
 #[path = "expansion/部品ごとの配置の集約def.rs"]

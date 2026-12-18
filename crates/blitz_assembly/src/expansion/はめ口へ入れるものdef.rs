@@ -15,7 +15,7 @@ use super::super::part::部品ID;
 use super::instruction::{接合の指示, 置いた部品の番号};
 use super::壁の外面の飾りdef::壁の外面の飾りの指定;
 use super::規則のerror::規則の生成Error;
-use super::選択肢の添字::calc添字;
+use super::空でない候補def::空でない候補;
 use crate::joint::{接合点名, 接合面上の位置, 法線方向のずらし};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -58,14 +58,14 @@ impl はめ口へ入れるもの {
 #[derive(Debug, Clone, PartialEq)]
 pub struct はめ口の指定 {
     はめ口: 接合点名,
-    候補一覧: Vec<はめ口へ入れるもの>,
+    候補一覧: 空でない候補<はめ口へ入れるもの>,
 }
 
 impl はめ口の指定 {
     pub fn try_new(はめ口: 接合点名, 候補一覧: Vec<はめ口へ入れるもの>) -> Result<Self, 規則の生成Error> {
-        if 候補一覧.is_empty() {
+        let Some(候補一覧) = 空でない候補::from候補の列(候補一覧) else {
             return Err(規則の生成Error::はめ口の候補が空である { はめ口の名前: はめ口 });
-        }
+        };
         Ok(Self { はめ口, 候補一覧 })
     }
 
@@ -73,12 +73,7 @@ impl はめ口の指定 {
         &self.はめ口
     }
 
-    /// 0以上1未満の値から候補を1つ選ぶ。候補が空でないことを生成の時点で確認してあるため、必ず1つ選べる。
     pub(super) fn find候補(&self, 零以上一未満: f32) -> &はめ口へ入れるもの {
-        let 添字 = calc添字(零以上一未満, self.候補一覧.len());
-        match self.候補一覧.get(添字) {
-            Some(候補) => 候補,
-            None => panic!("候補が空でないという不変条件に違反した"),
-        }
+        self.候補一覧.find候補(零以上一未満)
     }
 }
