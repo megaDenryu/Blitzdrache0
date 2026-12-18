@@ -5,6 +5,7 @@
 *.png filter=lfs diff=lfs merge=lfs -text
 *.spv binary
 *.heightgrid filter=lfs diff=lfs merge=lfs -text
+*.surfaceweights filter=lfs diff=lfs merge=lfs -text
 *.f32raw filter=lfs diff=lfs merge=lfs -text
 *.glb filter=lfs diff=lfs merge=lfs -text
 *.svg filter=lfs diff=lfs merge=lfs -text

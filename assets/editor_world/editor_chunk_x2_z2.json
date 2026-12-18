@@ -1,5 +1,6 @@
 {
-  "形式版": 1,
+  "形式版": 5,
   "高さ格子": "editor_terrain_x2_z2.heightgrid",
-  "建物配置一覧": []
+  "地表材質の重み格子": "editor_terrain_x2_z2.surfaceweights",
+  "散布の群一覧": []
 }
