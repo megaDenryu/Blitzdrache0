@@ -8,7 +8,7 @@ use blitz_design::{MValueObject, M不変Data};
 use crate::ファイルを映すパネルの識別子;
 
 /// @explain @contract 木の一覧が映すものとは、ドックの木の一覧が、世界のファイルの木の持ち主を描くか、映しているプレハブの木の持ち主を描くか、何も映さないかの区別のことである。世界とプレハブは、描く持ち主の識別子を持つ。既定は、何も映さない。
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
 pub enum 木の一覧が映すもの {
     /// @explain 世界のファイルの木の持ち主。持ち主の木の下へ配置情報の区画を並べる。
     世界(ファイルを映すパネルの識別子),
