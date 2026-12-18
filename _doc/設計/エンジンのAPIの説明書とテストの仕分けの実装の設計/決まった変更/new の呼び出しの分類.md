@@ -112,7 +112,7 @@
 
 | ファイル:行 | 型 | 引数 | 理由 |
 |---|---|---|---|
-| `blitz_chunk_editing_core/src/世界/世界の高さの格子def.rs:137` | 大域メートル | `合計.値() / f64::from(件数)` | その場で非有限になりうる計算: 変数での割り算 |
+| `blitz_chunk_editing_core/src/シーン/世界の高さの格子def.rs:137` | 大域メートル | `合計.値() / f64::from(件数)` | その場で非有限になりうる計算: 変数での割り算 |
 | `blitz_chunk_editing_core/src/保存の形def/保存の形の読み取りdef.rs:42` | メートル | `f32::from_le_bytes(self.読み進め.固定長のバイト列を切り出す().ok_or(足りない)?)` | ファイルまたはバイト列から読んだ値 |
 | `blitz_chunk_editing_core/src/保存の形def/動物の区画の内容def.rs:48` | 大域メートル | `f64::from_le_bytes(バイト列)` | ファイルまたはバイト列から読んだ値 |
 | `blitz_chunk_editing_core/src/保存の形def/区画の内容def.rs:47` | メートル | `f32::from_le_bytes(*四バイト)` | ファイルまたはバイト列から読んだ値 |
