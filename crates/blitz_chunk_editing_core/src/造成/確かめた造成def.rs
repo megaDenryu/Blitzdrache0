@@ -1,10 +1,10 @@
-//! @explain @contract 造成Commandを今の世界のファイルで検査を終えた結果。検査するメソッドだけが作り、適用は取り消しの材料を作ってから押し当てる。
+//! @explain @contract 造成Commandを今のシーンのファイルで検査を終えた結果。検査するメソッドだけが作り、適用は取り消しの材料を作ってから押し当てる。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::{世界の高さの格子, 格子点の矩形, 造成Command, 造成の前の高さ};
 
-/// @explain 確かめた造成とは、造成Commandを今の世界のファイルで確かめ終えた結果のことである。
+/// @explain 確かめた造成とは、造成Commandを今のシーンのファイルで確かめ終えた結果のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 確かめた造成(造成Command);
 

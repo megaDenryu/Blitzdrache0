@@ -1,10 +1,10 @@
-//! @explain @coupled チャンクの区画の読み進め: チャンク1つにつき1つ書く区画(散布・見下ろし図の下書き・世界の木)の内容を、先頭のチャンク座標から順に読む値。
+//! @explain @coupled チャンクの区画の読み進め: チャンク1つにつき1つ書く区画(散布・見下ろし図の下書き・シーン構造)の内容を、先頭のチャンク座標から順に読む値。
 //! 内容の途中で足りなくなったときと、読み終えた後に余りがあるときの読めない理由を、区画の種類の番号を入れて1か所で作る。
 //! 書く側は、先頭のチャンク座標と件数の並べ方をこのファイルの関数で揃える。
 
 use blitz_math::メートル;
 
-use super::世界のファイルのreadError;
+use super::シーンのファイルのreadError;
 use super::保存の内容の読み進めdef::保存の内容の読み進め;
 use super::区画kind::区画Kind;
 use crate::{チャンクの格子点の範囲, チャンク座標, 世界の区画割り};
@@ -26,33 +26,33 @@ impl<'内容> チャンクの区画の読み進め<'内容> {
     }
 
     // @explain 先頭の N バイトを読む。足りなければ、区画の内容が足りない理由を返す。
-    pub(super) fn try_固定長のバイト列を切り出す<const N: usize>(&mut self) -> Result<[u8; N], 世界のファイルのreadError> {
-        self.読み進め.固定長のバイト列を切り出す::<N>().ok_or(世界のファイルのreadError::区画の内容が足りない {
+    pub(super) fn try_固定長のバイト列を切り出す<const N: usize>(&mut self) -> Result<[u8; N], シーンのファイルのreadError> {
+        self.読み進め.固定長のバイト列を切り出す::<N>().ok_or(シーンのファイルのreadError::区画の内容が足りない {
             区画の種類の番号: self.種類.番号()
         })
     }
 
     // @explain 件数(u32)を読む。
-    pub(super) fn try_parse件数の4バイト(&mut self) -> Result<u32, 世界のファイルのreadError> {
+    pub(super) fn try_parse件数の4バイト(&mut self) -> Result<u32, シーンのファイルのreadError> {
         Ok(u32::from_le_bytes(self.try_固定長のバイト列を切り出す()?))
     }
 
     // @explain 単精度の値を読む。
-    pub(super) fn try_parse単精度の4バイト(&mut self) -> Result<f32, 世界のファイルのreadError> {
+    pub(super) fn try_parse単精度の4バイト(&mut self) -> Result<f32, シーンのファイルのreadError> {
         Ok(f32::from_le_bytes(self.try_固定長のバイト列を切り出す()?))
     }
 
     // @explain 単精度の値を読み、メートルにする。有限でなければ、単位の量が不正な理由を返す。
-    pub(super) fn try_parseメートルの4バイト(&mut self) -> Result<メートル, 世界のファイルのreadError> {
+    pub(super) fn try_parseメートルの4バイト(&mut self) -> Result<メートル, シーンのファイルのreadError> {
         Ok(メートル::try_new(self.try_parse単精度の4バイト()?)?)
     }
 
     // @explain 先頭のチャンク座標を読み、区画割りの範囲にする。区画割りの外の座標は読めない理由を返す。
-    pub(super) fn try_parseチャンク座標の8バイト(&mut self, 区画割り: 世界の区画割り) -> Result<チャンクの格子点の範囲, 世界のファイルのreadError> {
+    pub(super) fn try_parseチャンク座標の8バイト(&mut self, 区画割り: 世界の区画割り) -> Result<チャンクの格子点の範囲, シーンのファイルのreadError> {
         let 東西の番号 = i32::from_le_bytes(self.try_固定長のバイト列を切り出す()?);
         let 南北の番号 = i32::from_le_bytes(self.try_固定長のバイト列を切り出す()?);
         let 座標 = チャンク座標::原点().with東西の番号(東西の番号).with南北の番号(南北の番号);
-        区画割り.チャンクの格子点の範囲(座標).ok_or(世界のファイルのreadError::区画のチャンク座標が世界の外 {
+        区画割り.チャンクの格子点の範囲(座標).ok_or(シーンのファイルのreadError::区画のチャンク座標が世界の外 {
             区画の種類の番号: self.種類.番号(),
             東西の番号,
             南北の番号,
@@ -65,11 +65,11 @@ impl<'内容> チャンクの区画の読み進め<'内容> {
     }
 
     // @explain 内容を全部読み終えたことを確認する。余りがあれば、読んだ長さを期待する長さとして、長さが合わない理由を返す。
-    pub(super) fn check読み終えたこと(&self) -> Result<(), 世界のファイルのreadError> {
+    pub(super) fn check読み終えたこと(&self) -> Result<(), シーンのファイルのreadError> {
         if self.読み進め.読み終えたか() {
             return Ok(());
         }
-        Err(世界のファイルのreadError::区画の内容の長さが合わない {
+        Err(シーンのファイルのreadError::区画の内容の長さが合わない {
             区画の種類の番号: self.種類.番号(),
             内容の長さ: self.内容の長さ,
             期待する長さ: self.内容の長さ - self.読み進め.残りの長さ(),

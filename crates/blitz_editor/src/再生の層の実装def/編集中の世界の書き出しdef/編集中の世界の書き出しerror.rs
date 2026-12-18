@@ -5,7 +5,7 @@ mod 画面に出す理由の実装;
 
 use std::fmt::Display;
 
-use blitz_chunk_editing_export::世界のファイルの書き出しError;
+use blitz_chunk_editing_export::シーンのファイルの書き出しError;
 use blitz_dev_build_record::材料のソースルートのreadError;
 use blitz_editor_core::ルートの生成Error;
 use blitz_person_editing_core::{人物のフォルダーのreadError, 声のフォルダーのreadError};
@@ -30,7 +30,7 @@ pub(in crate::再生の層の実装def) enum 編集中の世界の書き出しEr
     声のフォルダーを読めなかった(声のフォルダーのreadError),
     /// @explain 書き出しのコマンドがエラーを返した。人物を置けなかったことも、ここに入る。
     #[error(transparent)]
-    書き出しのコマンドが失敗した(#[from] 世界のファイルの書き出しError),
+    書き出しのコマンドが失敗した(#[from] シーンのファイルの書き出しError),
     #[error(transparent)]
     再ベイク先からコピーできなかった(#[from] コピーError),
 }

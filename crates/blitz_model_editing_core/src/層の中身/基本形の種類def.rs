@@ -4,7 +4,7 @@ use blitz_design::{MValueObject, M不変Data};
 
 use crate::{元の形の層, 円柱の寸法, 平面の寸法, 球の寸法, 箱の寸法};
 
-/// @explain @purpose 基本形の種類とは、元の形の層に置ける基本形(箱・円柱・球・平面)の種類のことである。画面の木の一覧は、この種類を並べて「足す」のメニューの項目を作る。
+/// @explain @purpose 基本形の種類とは、元の形の層に置ける基本形(箱・円柱・球・平面)の種類のことである。画面の構造は、この種類を並べて「足す」のメニューの項目を作る。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum 基本形の種類 {
     箱,

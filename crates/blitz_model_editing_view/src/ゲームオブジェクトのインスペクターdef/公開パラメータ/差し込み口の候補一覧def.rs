@@ -15,7 +15,7 @@ use super::公開パラメータの値の操作def::公開パラメータの値�
 use super::差し込み口の候補def::差し込み口の候補;
 use super::差し込み口の候補list::差し込み口の候補List;
 use crate::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;
-use crate::木の一覧に映す種類def::木の一覧に映す種類;
+use crate::構造に映す種類def::構造に映す種類;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(in super::super) struct 差し込み口の候補一覧 {
@@ -28,7 +28,7 @@ impl M不変Data for 差し込み口の候補一覧 {}
 impl MValueObject for 差し込み口の候補一覧 {}
 
 impl 差し込み口の候補一覧 {
-    pub(super) fn from対象と条件と映しているファイルと管理<種類: 木の一覧に映す種類>(
+    pub(super) fn from対象と条件と映しているファイルと管理<種類: 構造に映す種類>(
         対象: インスタンスの公開パラメータの対象,
         条件: Option<ゲームの物のtraitの不変の識別子>,
         ファイル: &映している木を持つ編集ファイル<'_, 種類>,

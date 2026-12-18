@@ -13,7 +13,7 @@ use super::テクスチャを塗る道具def::テクスチャを塗る道具;
 use super::ブラシの道具def::ブラシの道具;
 use super::モデルの道具def::{モデルの道具, モデルの道具が選ぶもの};
 use super::モデルの骨格の道具def::モデルの骨格の道具;
-use super::世界の木の道具def::世界の木の道具;
+use super::シーン構造の道具def::シーン構造の道具;
 use super::登録した道具List;
 use super::種類で分けた編集の道具def::種類で分けた編集の道具::{モデル, 世界};
 use super::見下ろし図の道具def::見下ろし図の道具;
@@ -37,6 +37,6 @@ pub(in super::super) fn チャンク編集の道具を登録する() -> 登録�
         モデル(Box::new(モデルの道具::from選ぶもの(モデルの道具が選ぶもの::シェイプキーの頂点))),
         モデル(Box::new(テクスチャを塗る道具::default())),
         モデル(Box::new(ゲームオブジェクトの道具::default())),
-        世界(Box::new(世界の木の道具::default())),
+        世界(Box::new(シーン構造の道具::default())),
     ])
 }

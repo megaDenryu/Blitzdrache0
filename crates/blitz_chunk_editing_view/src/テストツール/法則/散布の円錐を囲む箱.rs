@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use blitz_chunk_editing_core::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界のファイル, 世界の区画割り, 世界の高さの格子, 散布の個体List, 編集中のチャンク};
+use blitz_chunk_editing_core::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, シーンのファイル, 世界の区画割り, 世界の高さの格子, 散布の個体List, 編集中のチャンク};
 use blitz_engine::世界の境界箱;
 use blitz_math::{メートル, ワールド, 位置};
 
@@ -27,7 +27,7 @@ fn 円錐と個体(勾配: f32) -> (散布の円錐List, 散布の個体List) {
     let 一辺 = 区画割り.世界の一辺の格子点の数();
     let 間隔 = 区画割り.チャンクの一辺().値() / f32::from(区画割り.チャンクあたりの格子解像度().升目の数());
     let 高さlist = (0..区画割り.世界の格子点の総数()).map(|添字| メートル::new(f32::from(u16::try_from(添字 % 一辺).unwrap()) * 間隔 * 勾配)).collect();
-    let ファイル = 世界のファイル::from高さの格子(世界の高さの格子::try_from高さlist(区画割り, 高さlist).unwrap());
+    let ファイル = シーンのファイル::from高さの格子(世界の高さの格子::try_from高さlist(区画割り, 高さlist).unwrap());
     let 範囲 = 編集中のチャンク::ファイルを開いた直後の編集中のチャンク(&ファイル).範囲();
     let 個体 = 散布の個体List::try_from範囲のチャンク(&ファイル, &範囲).unwrap();
     (散布の円錐List::from範囲と高さ格子と散布の個体(&範囲, ファイル.高さの格子(), &個体), 個体)

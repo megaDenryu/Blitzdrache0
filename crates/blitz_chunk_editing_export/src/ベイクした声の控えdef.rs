@@ -13,7 +13,7 @@ use blitz_file::ファイルの大きさと最終更新時刻;
 use blitz_person::台本の台詞の行;
 use blitz_person_editing_core::読んだ声のフォルダー;
 
-use crate::{ベイクした声の数, 世界のファイルの書き出しError, 書き出した世界};
+use crate::{ベイクした声の数, シーンのファイルの書き出しError, 書き出した世界};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(crate) struct ベイクした声の控え {
@@ -40,7 +40,7 @@ impl 今回ベイクする声 {
 
 impl ベイクした声の控え {
     // @explain @contract 書き出しとベイクの結果を反映する。成功したら、その回の声に置き換えた控えにする。失敗したら、出力先が消えたかもしれないときだけ空にし、ほかは保つ。結果の書き出した世界か失敗を、そのまま返す。
-    pub(crate) fn apply書き出しの結果(&mut self, 結果: Result<(書き出した世界, Self), 世界のファイルの書き出しError>) -> Result<書き出した世界, 世界のファイルの書き出しError> {
+    pub(crate) fn apply書き出しの結果(&mut self, 結果: Result<(書き出した世界, Self), シーンのファイルの書き出しError>) -> Result<書き出した世界, シーンのファイルの書き出しError> {
         match 結果 {
             Ok((書き出した世界, 成功したときの控え)) => {
                 *self = 成功したときの控え;
@@ -58,7 +58,7 @@ impl ベイクした声の控え {
     // @explain @contract 台本で使う声ごとに、持ち越すか、波形を読んでベイクするかを決める。声のファイルが無い声は、どちらにもしない。台本で使う声map は声の素材の識別子の昇順なので、素材list も昇順で重ならない。
     pub(crate) fn try_今回ベイクする声を選ぶ(
         &self, 台本で使う声map: &BTreeMap<声の素材の識別子, &台本の台詞の行>, 声: &読んだ声のフォルダー
-    ) -> Result<今回ベイクする声, 世界のファイルの書き出しError> {
+    ) -> Result<今回ベイクする声, シーンのファイルの書き出しError> {
         let mut 素材list = Vec::new();
         let mut 成功したときの控え = Self::default();
         let mut 読んでベイクした件数 = 0;
@@ -73,7 +73,7 @@ impl ベイクした声の控え {
                 素材list.push(ベイクする声の素材::前回のベイクから持ち越す(*識別子));
                 持ち越した件数 += 1;
             } else {
-                let 波形 = 声のファイル.try_read音の波形().map_err(世界のファイルの書き出しError::声を読めなかった)?;
+                let 波形 = 声のファイル.try_read音の波形().map_err(シーンのファイルの書き出しError::声を読めなかった)?;
                 素材list.push(ベイクする声の素材::from識別子と波形(*識別子, 波形));
                 読んでベイクした件数 += 1;
             }

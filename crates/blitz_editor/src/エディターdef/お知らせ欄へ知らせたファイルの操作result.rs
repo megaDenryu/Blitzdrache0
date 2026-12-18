@@ -5,14 +5,14 @@
 use blitz_editor_view::{エディターの画面, ファイルの操作Result};
 use std::time::Instant;
 
-use blitz_chunk_editing_core::世界のファイルのreadError;
+use blitz_chunk_editing_core::シーンのファイルのreadError;
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_core::開いている編集ファイルの識別子;
 
 /// @explain @purpose お知らせ欄へ知らせたファイルの操作Resultとは、ファイルの操作Resultと、その操作を行う途中と結果をお知らせ欄へ出したらお知らせ欄が変わったかの組のことである。層4のファイルの操作Result(`ファイルの操作Result`)が複製できないため `M不変Data` を名乗れず、struct であるため `MResult`(列挙だけが名乗る)も名乗れない。そのため設計解釈マーカーを付けない。
 #[derive(Debug)]
 pub(in crate::エディターdef) struct お知らせ欄へ知らせたファイルの操作Result {
-    結果: ファイルの操作Result<世界のファイルのreadError>,
+    結果: ファイルの操作Result<シーンのファイルのreadError>,
     お知らせ欄が変わったか: bool,
     作ったか開いたファイル: Option<開いている編集ファイルの識別子>, // 置き換えて作ったか開いたとき、足した新しいファイル。編集中のタブにする
 }
@@ -20,7 +20,7 @@ pub(in crate::エディターdef) struct お知らせ欄へ知らせたファイ
 impl お知らせ欄へ知らせたファイルの操作Result {
     /// @explain 操作の結果を画面のお知らせ欄へ出し、結果と、お知らせ欄が変わったかの組を作る。操作の途中でお知らせ欄へ出していたなら、先に知らせたかを真で渡す。
     pub(in crate::エディターdef) fn from結果をお知らせ欄へ出して(
-        結果: ファイルの操作Result<世界のファイルのreadError>,
+        結果: ファイルの操作Result<シーンのファイルのreadError>,
         先に知らせたか: bool,
         作ったか開いたファイル: Option<開いている編集ファイルの識別子>,
         画面: &mut エディターの画面<チャンク編集のパネル>,
@@ -34,11 +34,11 @@ impl お知らせ欄へ知らせたファイルの操作Result {
         }
     }
 
-    pub(in crate::エディターdef) fn 結果(&self) -> &ファイルの操作Result<世界のファイルのreadError> {
+    pub(in crate::エディターdef) fn 結果(&self) -> &ファイルの操作Result<シーンのファイルのreadError> {
         &self.結果
     }
 
-    pub(in crate::エディターdef) fn into結果(self) -> ファイルの操作Result<世界のファイルのreadError> {
+    pub(in crate::エディターdef) fn into結果(self) -> ファイルの操作Result<シーンのファイルのreadError> {
         self.結果
     }
 

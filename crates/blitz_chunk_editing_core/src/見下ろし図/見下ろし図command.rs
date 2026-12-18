@@ -8,7 +8,7 @@ use blitz_design::{MCommand, MStateMachineCommandInput, M不変Data};
 use crate::チャンクの格子点の範囲;
 use crate::見下ろし図::{等高線, 等高線の番号, 等高線の間隔, 粗マスの一辺, 粗マスの塗り};
 
-/// @explain 見下ろし図Commandとは、世界のファイルの、1つのチャンクの見下ろし図の下書きか正本を変える1回の操作のことである。
+/// @explain 見下ろし図Commandとは、シーンのファイルの、1つのチャンクの見下ろし図の下書きか正本を変える1回の操作のことである。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 見下ろし図Command {
     /// @explain 下書きの等高線の一覧の末尾へ等高線を1本足す。

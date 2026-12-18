@@ -1,6 +1,6 @@
 //! @explain @coupled @see 一時の描画束の列: 展開した形・予告・動かす個体に共通の出し入れ。
 //! 形の番号と配置は置き場所が決める。描画束と画像の対応はここだけで保つ。
-//! 参照: `_doc/設計/世界の木の実装の設計.md` の判断10。
+//! 参照: `_doc/設計/シーン構造の実装の設計.md` の判断10。
 
 use std::collections::{BTreeMap, HashMap};
 use std::hash::Hash;

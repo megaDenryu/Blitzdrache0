@@ -1,0 +1,33 @@
+//! @explain シーンのファイルから、アセットの識別子の区画だけを読めない理由。開いたファイルから読む入出力の失敗と、ファイルの形がシーンのファイルの保存の形に合わない失敗を分ける。
+
+use blitz_design::{MValueObject, M不変Data};
+use blitz_editor_core::先頭データのアセットの識別子Error;
+
+use super::シーンのファイルのreadError;
+
+/// @proof シーンのファイルの識別子のreadErrorとは、開いたシーンのファイルから、アセットの識別子の区画を読めない理由のことである。
+#[derive(Debug, Clone, PartialEq, thiserror::Error)]
+pub enum シーンのファイルの識別子のreadError {
+    /// @explain 開いたファイルの大きさを調べるか、読み進めるときの入出力の失敗。
+    #[error("ファイルを読めない: {説明}")]
+    ファイルを読めない { 説明: String },
+    #[error("{0}")]
+    形が合わない(シーンのファイルのreadError),
+}
+
+impl M不変Data for シーンのファイルの識別子のreadError {}
+impl MValueObject for シーンのファイルの識別子のreadError {}
+
+impl シーンのファイルの識別子のreadError {
+    pub(super) fn from入出力の失敗(失敗: &std::io::Error) -> Self {
+        Self::ファイルを読めない { 説明: 失敗.to_string() }
+    }
+
+    // @explain @coupled 層3の約束が受け取る、先頭データのアセットの識別子Errorにする。入出力の失敗は読めない理由に、形が合わない失敗は解析できない理由にする。
+    pub(crate) fn to先頭データのアセットの識別子error(&self) -> 先頭データのアセットの識別子Error {
+        match self {
+            Self::ファイルを読めない { 説明 } => 先頭データのアセットの識別子Error::ファイルを読めない { 説明: 説明.clone() },
+            Self::形が合わない(理由) => 先頭データのアセットの識別子Error::先頭データを解析できない { 説明: 理由.to_string() },
+        }
+    }
+}

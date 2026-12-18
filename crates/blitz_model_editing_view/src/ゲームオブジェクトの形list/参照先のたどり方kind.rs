@@ -21,7 +21,7 @@ impl M不変Data for 参照先のたどり方Kind {}
 impl MValueObject for 参照先のたどり方Kind {}
 
 impl 参照先のたどり方Kind {
-    /// @explain @coupled 出現の止まった理由を、画面のいちばん外側のインスタンスのたどり方へ写す。プレハブの側の展開と世界の木の展開が同じ写し方を使う。
+    /// @explain @coupled 出現の止まった理由を、画面のいちばん外側のインスタンスのたどり方へ写す。プレハブの側の展開とシーン構造の展開が同じ写し方を使う。
     pub(crate) fn from出現の止まった理由(理由: 出現の止まった理由Kind) -> Self {
         match 理由 {
             出現の止まった理由Kind::道の上にある参照先 => Self::閉路で止めた,

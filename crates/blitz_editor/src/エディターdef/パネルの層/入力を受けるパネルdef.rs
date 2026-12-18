@@ -6,7 +6,7 @@
 #[path = "入力を受けるパネルdef/シーンビューの入力を受けるパネル.rs"]
 mod シーンビューの入力を受けるパネル;
 
-use blitz_chunk_editing_core::{世界のファイル, 編集中のチャンク};
+use blitz_chunk_editing_core::{シーンのファイル, 編集中のチャンク};
 use blitz_chunk_editing_view::見下ろし図の編集::見下ろし図のパネルの変更;
 use blitz_chunk_editing_view::{チャンク編集のパネル, チャンク編集のパネルの変更, 選んだものへ寄せる先};
 use blitz_editor_view::{エディターの画面, シーンビューの番号, 視点の向き};
@@ -28,7 +28,7 @@ pub(in super::super) trait 入力を受けるパネル {
     fn 左ボタンのドラッグを取りやめる(&mut self) -> bool;
 
     /// @explain @contract 選んでいるものへ寄せる(F)。寄せる先が無ければ編集中のチャンクの全体へ寄せる。ファイルを開いていなければ動かさない。
-    fn 選んだものへ寄せる(&mut self, 寄せる先: Option<選んだものへ寄せる先>, ファイル: Option<&世界のファイル>);
+    fn 選んだものへ寄せる(&mut self, 寄せる先: Option<選んだものへ寄せる先>, ファイル: Option<&シーンのファイル>);
 
     /// @explain 視点の向きを切り替える。切り替えたら真を返す。向きを持たないパネルは何もしない。
     fn 視点の向きを切り替える(&mut self, 向き: 視点の向き) -> bool;
@@ -72,7 +72,7 @@ impl 入力を受けるパネル for 見下ろし図の入力を受けるパネ�
     }
 
     /// @explain @see 選んでいるものの位置を図の中央へ移す。寄せる先が無ければ、チャンクの全体を収め直す(説明書「3.8 見下ろし図の視点」)。
-    fn 選んだものへ寄せる(&mut self, 寄せる先: Option<選んだものへ寄せる先>, ファイル: Option<&世界のファイル>) {
+    fn 選んだものへ寄せる(&mut self, 寄せる先: Option<選んだものへ寄せる先>, ファイル: Option<&シーンのファイル>) {
         if ファイル.is_none() {
             return;
         }
