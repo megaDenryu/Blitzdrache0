@@ -15,13 +15,13 @@
 mod キツネのプレイヤー;
 #[path = "ゲームの操作意図def.rs"]
 mod ゲームの操作意図def;
+#[path = "プレイヤーの歩き方def.rs"]
+mod プレイヤーの歩き方def;
 #[cfg(feature = "editor")]
 #[path = "プレイヤーを見せる.rs"]
 mod プレイヤーを見せる;
 #[path = "人物のいる世界を歩くdef.rs"]
 mod 人物のいる世界を歩くdef;
-#[path = "プレイヤーの歩き方def.rs"]
-mod プレイヤーの歩き方def;
 #[path = "再生の選択肢def.rs"]
 mod 再生の選択肢def;
 #[cfg(feature = "editor")]

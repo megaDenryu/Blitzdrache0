@@ -94,9 +94,7 @@ impl パネルの種類 {
     pub fn 再生を持つときだけ出すか(self) -> bool {
         match self {
             Self::ゲームビュー => true,
-            Self::シーンビュー | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
-                false
-            }
+            Self::シーンビュー | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => false,
         }
     }
 
@@ -104,9 +102,7 @@ impl パネルの種類 {
     pub fn 開くときの既定の隣(self, 名乗りlist: &ファイルを映すパネルの名乗りList) -> Option<パネルの番号> {
         match self {
             Self::ファイルを映すパネル(識別子) => 名乗りlist.既定の隣(識別子),
-            Self::シーンビュー | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::エクスプローラー => {
-                None
-            }
+            Self::シーンビュー | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::エクスプローラー => None,
         }
     }
 

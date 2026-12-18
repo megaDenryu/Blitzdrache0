@@ -12,8 +12,8 @@ use super::super::graphiteのコード::{Graphiteの生成物の振り分け, �
 use super::super::report::検査の報告;
 use super::super::原文の字句解析::コードだけの行一覧;
 use super::super::工程の時間の計測::工程の所要時間の集計;
-use super::super::走査した原文の一覧::走査した原文List;
 use super::super::見本の緩い規約::見本から外す検査Kind;
+use super::super::走査した原文の一覧::走査した原文List;
 use super::マーカーの実装の配置::find定義のファイルの外にある実装の警告;
 use super::モジュール構造の表明::モジュール構造の一致検査;
 use super::検査のlist::find全検査の違反;

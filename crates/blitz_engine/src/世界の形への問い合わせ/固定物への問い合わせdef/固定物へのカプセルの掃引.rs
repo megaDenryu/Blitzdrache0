@@ -9,8 +9,8 @@ use blitz_math::{メートル, ワールド, 変位, 大域ワールド位置};
 
 use super::super::error::世界の形への問い合わせError;
 use super::super::カプセルと固定物の接触def::カプセルと固定物の接触;
-use super::super::局所座標系フレーム::{calc大域位置, try_calcチャンクの局所座標の位置, try_calc世界の方向, try_calc局所座標の変位};
 use super::super::固定物の子形状の所在def::固定物の子形状の所在;
+use super::super::局所座標系フレーム::{calc大域位置, try_calcチャンクの局所座標の位置, try_calc世界の方向, try_calc局所座標の変位};
 use super::固定物への問い合わせ;
 use crate::世界への問い合わせ::世界問い合わせ結果;
 use crate::静的物理形状::index::静的な子形状の候補;

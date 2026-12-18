@@ -24,8 +24,8 @@ use super::一ファイルの検査結果def::一ファイルの検査結果;
 use super::宣言の間のコメント行::説明の注釈の行数の検査;
 use super::工程の時間の計測::工程の所要時間の集計;
 use super::検査対象の絞りdef::検査対象の絞り;
-use super::走査した原文の一覧::走査した原文List;
 use super::見本の緩い規約::見本から外す検査Kind;
+use super::走査した原文の一覧::走査した原文List;
 use super::{
     drop実装, ecsの抽象名, two_tier_fold_boundary, テストのディレクトリのレイアウト, ドキュメントの参照, モジュールの取り込みの境界, 不正なallow, 剛体の生の3つ組, 宣言の間のコメント行, 禁止文字列, 行数
 };

@@ -1,13 +1,10 @@
-
 use blitz_chunk_editing_core::チャンク座標;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{操作の対象, 道具の識別子};
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
 use crate::見下ろし図の編集::見下ろし図のパネルの変更;
-use crate::{
-    チャンク編集のパネル, チャンク編集のパネルが求める操作, ブラシの設定の変更, 散布のパネルの変更, 材質のブラシの設定の変更
-};
+use crate::{チャンク編集のパネル, チャンク編集のパネルが求める操作, ブラシの設定の変更, 散布のパネルの変更, 材質のブラシの設定の変更};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum チャンク編集のパネルの変更 {

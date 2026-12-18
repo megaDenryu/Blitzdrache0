@@ -12,8 +12,8 @@ use blitz_collision::任意姿勢の直方体への詳細判定::{直方体の�
 use blitz_math::大域ワールド位置;
 
 use super::super::error::世界の形への問い合わせError;
-use super::super::局所座標系フレーム::{calc大域位置, try_calcチャンクの局所座標の位置, try_calc世界の方向};
 use super::super::固定物の子形状の所在def::固定物の子形状の所在;
+use super::super::局所座標系フレーム::{calc大域位置, try_calcチャンクの局所座標の位置, try_calc世界の方向};
 use super::super::線分と固定物の当たりdef::線分と固定物の当たり;
 use super::固定物への問い合わせ;
 use crate::世界への問い合わせ::世界問い合わせ結果;

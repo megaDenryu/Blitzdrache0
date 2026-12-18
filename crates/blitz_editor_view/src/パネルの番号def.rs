@@ -40,9 +40,7 @@ impl パネルの番号 {
     pub fn 操作中のパネルになれるか(self) -> bool {
         match self {
             Self::シーンビュー(_) | Self::見下ろし図 => true,
-            Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
-                false
-            }
+            Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::ファイルを映すパネル(_) | Self::エクスプローラー => false,
         }
     }
 
@@ -50,9 +48,7 @@ impl パネルの番号 {
     pub fn シーンビューの番号(self) -> Option<シーンビューの番号> {
         match self {
             Self::シーンビュー(番号) => Some(番号),
-            Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
-                None
-            }
+            Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::ファイルを映すパネル(_) | Self::エクスプローラー => None,
         }
     }
 
@@ -60,9 +56,7 @@ impl パネルの番号 {
     pub fn intoファイルを映すパネルの識別子(self) -> Option<ファイルを映すパネルの識別子> {
         match self {
             Self::ファイルを映すパネル(識別子) => Some(識別子),
-            Self::シーンビュー(_) | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::エクスプローラー => {
-                None
-            }
+            Self::シーンビュー(_) | Self::見下ろし図 | Self::インスペクター | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ゲームビュー | Self::エクスプローラー => None,
         }
     }
 
@@ -83,9 +77,7 @@ impl パネルの番号 {
     pub fn 再生中の中身を出すか(self, 再生の操作の表示: &再生の操作の表示) -> bool {
         match self {
             Self::インスペクター | Self::ゲームビュー => 再生の操作の表示.再生中か(),
-            Self::シーンビュー(_) | Self::見下ろし図 | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => {
-                false
-            }
+            Self::シーンビュー(_) | Self::見下ろし図 | Self::編集対象の設定 | Self::木の一覧 | Self::Webの画面 | Self::ファイルを映すパネル(_) | Self::エクスプローラー => false,
         }
     }
 

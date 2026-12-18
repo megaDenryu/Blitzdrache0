@@ -12,6 +12,8 @@ mod テストツール;
 mod エンジンのチャンクの値へ写す;
 #[path = "カーソルが指すものdef.rs"]
 mod カーソルが指すものdef;
+#[path = "コマンドにするためのparameter.rs"]
+mod コマンドにするためのparameter;
 #[path = "シーンビューの投影def.rs"]
 mod シーンビューの投影def;
 #[path = "チャンク編集のパネルdef.rs"]
@@ -50,16 +52,14 @@ mod 世界の木へ置く位置の計算error;
 mod 使っているブラシdef;
 #[path = "光線と形の交差.rs"]
 pub mod 光線と形の交差;
-#[path = "コマンドにするためのparameter.rs"]
-mod コマンドにするためのparameter;
-#[path = "散布の編集.rs"]
-mod 散布の編集;
 #[path = "地形の表示def.rs"]
 mod 地形の表示def;
 #[path = "地面の三角形def.rs"]
 mod 地面の三角形def;
 #[path = "地面の上の点def.rs"]
 mod 地面の上の点def;
+#[path = "散布の編集.rs"]
+mod 散布の編集;
 #[path = "映している地面の三角形def.rs"]
 mod 映している地面の三角形def;
 #[path = "映し直すチャンクdef.rs"]
@@ -91,6 +91,7 @@ use blitz_editor_view::{シーンビューの中の画素の位置, 世界の点
 
 pub use エンジンのチャンクの値へ写す::{toエンジンのチャンク一辺, toエンジンのチャンク座標};
 pub use カーソルが指すものdef::カーソルが指すもの;
+pub use コマンドにするためのparameter::{コマンドにするためのParameter, 視野の中心が指す地面};
 pub use シーンビューの投影def::シーンビューの投影;
 pub use チャンク編集のパネルdef::{チャンク編集のパネル, 選んでいる世界の物, 選択対象パネル};
 pub use チャンク編集のパネルが求める操作def::チャンク編集のパネルが求める操作;
@@ -109,11 +110,10 @@ pub use 世界の木のゲームオブジェクトへの操作def::世界の木�
 pub use 世界の木へ置くインスタンスdef::{世界の木へ置くインスタンス, 世界の木へ置く位置の決め方};
 pub use 世界の木へ置く位置の計算error::世界の木へ置く位置の計算Error;
 pub use 使っているブラシdef::使っているブラシ;
-pub use コマンドにするためのparameter::{コマンドにするためのParameter, 視野の中心が指す地面};
-pub use 散布の編集::*;
 pub use 地形の表示def::地形の表示;
 pub use 地面の三角形def::地面の三角形;
 pub use 地面の上の点def::地面の上の点;
+pub use 散布の編集::*;
 pub use 映している地面の三角形def::映している地面の三角形;
 pub use 映し直すチャンクdef::映し直すチャンク;
 pub use 映すチャンクの集まりdef::映すチャンクの集まり;

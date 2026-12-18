@@ -13,7 +13,9 @@ pub(crate) struct 見本の区画 {
     リポジトリのルートからの相対: &'static str,
 }
 
-pub(crate) const ゲームのルールの見本の区画: 見本の区画 = 見本の区画 { リポジトリのルートからの相対: "crates/blitz_game_rules/src/見本" };
+pub(crate) const ゲームのルールの見本の区画: 見本の区画 = 見本の区画 {
+    リポジトリのルートからの相対: "crates/blitz_game_rules/src/見本",
+};
 
 impl 見本の区画 {
     /// @purpose 見本を外す検査は、自分がどの種類かを名乗って問う。外すかは種類が答え(`見本から外す検査Kind::見本を外すか`)、表示の一覧も同じ答えから作る。

@@ -7,7 +7,7 @@
 use blitz_chunk_editing_view::カーソルが指すもの;
 use blitz_chunk_editing_view::チャンク編集のパネルの変更;
 use blitz_chunk_editing_view::光線と形の交差::光線が当たったもの;
-use blitz_editor_view::{記号, 道具が働くパネル, 道具の名乗り, 道具の選び方, 道具の識別子};
+use blitz_editor_view::{記号, 道具が働くパネル, 道具の名乗り, 道具の識別子, 道具の選び方};
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
 use super::世界を編集する道具def::世界を編集する道具;

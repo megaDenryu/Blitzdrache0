@@ -12,7 +12,7 @@ use blitz_engine::高さ場::高さ場の読み取り器;
 use blitz_game::{プレイヤーの位置と向き, 移動の観測結果, 移動状態, 胴体の移動, 胴体の移動Commands};
 use blitz_math::大域ワールド位置;
 use blitz_world_execution::ゲームが使う名前::{
-    ゲームへの刻み入力, 世界の形を尋ねる口の実装Error, 刻み境界で確定したプレイヤー, 地面の高さ, 見せる欄への書き込みCommand, 見せる欄への書き込みError, 見せる物List,
+    ゲームへの刻み入力, 世界の形を尋ねる口の実装Error, 刻み境界で確定したプレイヤー, 地面の高さ, 見せる欄への書き込みCommand, 見せる欄への書き込みError, 見せる物List
 };
 
 use self::プレイヤーの歩き方の状態def::プレイヤーの歩き方の状態;

@@ -10,8 +10,8 @@ use blitz_engine::チャンク座標;
 use blitz_render::描画束ID;
 use std::collections::BTreeMap;
 
-use blitz_editor_draw_bundle::描画束の番号の割り当て;
 use crate::世界の木の展開def::参照先の形の鍵;
+use blitz_editor_draw_bundle::描画束の番号の割り当て;
 
 /// @explain 世界の木の描画束の番号の控えとは、割り当てたチャンクと参照先の形の鍵の組と描画束の番号の列と、ギズモで動かしているインスタンスの形の順番ごとに割り当てた番号の列と、次に割り当てる描画束の通し番号(使い切ったら無い)の組のことである。割り当てるたびに書き換わるため、設計解釈マーカーを付けない。既定の値は、世界の木の範囲で何も割り当てていない値である。
 pub(super) struct 世界の木の描画束の番号の控え {

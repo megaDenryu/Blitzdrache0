@@ -35,9 +35,7 @@ impl MParameter for コマンドにするためのParameter {}
 
 impl コマンドにするためのParameter {
     pub fn new(編集中: 編集中のチャンク, 視野の中心: 視野の中心が指す地面) -> Self {
-        Self {
-            編集中, 視野の中心
-        }
+        Self { 編集中, 視野の中心 }
     }
 
     pub fn 編集中(&self) -> 編集中のチャンク {
@@ -47,5 +45,4 @@ impl コマンドにするためのParameter {
     pub fn 視野の中心(&self) -> 視野の中心が指す地面 {
         self.視野の中心
     }
-
 }
