@@ -1,4 +1,4 @@
-//! `GET /api/大域世界/高さ格子`: マザーハイトマップの生バイト列(f32・行優先)を
+//! @explain @contract @external `GET /api/大域世界/高さ格子`: マザーハイトマップの生バイト列(f32・行優先)を
 //! application/octet-streamで返す。未保存なら204番(本文なし)を返す。
 
 use axum::{

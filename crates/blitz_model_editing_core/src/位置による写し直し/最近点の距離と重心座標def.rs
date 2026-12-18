@@ -1,4 +1,4 @@
-//! 三角形の最近点までの距離の2乗と、その点の重心座標。
+//! @explain 三角形の最近点までの距離の2乗と、その点の重心座標。
 
 use blitz_design::{MValueObject, M不変Data};
 

@@ -1,4 +1,4 @@
-//! `check-people`・`judge-scenes`・`scene-table`・`list-dialogue` コマンド: プロジェクトフォルダーの人物のフォルダーと進行の定義を、GUI なしで検査し、場面を判定し、章と時間帯ごとの場面の表を出し、台詞の識別子を一覧する。
+//! @explain @coupled @contract `check-people`・`judge-scenes`・`scene-table`・`list-dialogue` コマンド: プロジェクトフォルダーの人物のフォルダーと進行の定義を、GUI なしで検査し、場面を判定し、章と時間帯ごとの場面の表を出し、台詞の識別子を一覧する。
 //!
 //! 本体は `blitz_person_editing_core` の example `人物と会話のコマンド` にある。xtask は、`bake-project` と同じく、その example を子プロセスとして起動する。
 //! xtask が、人物定義の核とその依存クレートに依存しないようにするためである。
@@ -10,7 +10,7 @@ use std::process::{Command, ExitCode};
 const 人物定義の核のクレート名: &str = "blitz_person_editing_core";
 const プログラム名: &str = "人物と会話のコマンド";
 
-/// この関数は、コマンド名(`check-people` など)と引数を、example へそのまま渡して実行し、終了コードを 0・1・2 へ写す。
+/// @explain @contract この関数は、コマンド名(`check-people` など)と引数を、example へそのまま渡して実行し、終了コードを 0・1・2 へ写す。
 pub fn 人物と会話のコマンドを実行する(コマンド名: &str, 引数list: &[String]) -> ExitCode {
     let mut コマンド = Command::new("cargo");
     コマンド.args(["run", "-p", 人物定義の核のクレート名, "--example", プログラム名, "--", コマンド名]).args(引数list);

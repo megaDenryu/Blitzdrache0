@@ -1,4 +1,4 @@
-//! 基準と新しい保存先を運ぶ要求。
+//! @explain 基準と新しい保存先を運ぶ要求。
 use crate::{プロジェクトフォルダーからの相対パスの表記, 基準};
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

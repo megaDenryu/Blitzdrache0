@@ -15,7 +15,7 @@ impl M不変Data for 再描画の要求 {}
 impl MValueObject for 再描画の要求 {}
 
 impl 再描画の要求 {
-    // eguiは要求なしをDuration::MAX、直ちにをゼロで表す。この2つの特別な値を、この境界で選択肢へ写す。
+    // @external @explain eguiは要求なしをDuration::MAX、直ちにをゼロで表す。この2つの特別な値を、この境界で選択肢へ写す。
     pub(in crate::アプリのウインドウdef) fn from_eguiの待ち時間(待ち時間: Duration) -> Self {
         match 有限の待ち時間::try_new(待ち時間) {
             Ok(有限) => Self::待つ(有限),
@@ -24,7 +24,7 @@ impl 再描画の要求 {
         }
     }
 
-    /// 2つの要求のうち早い方の要求を返し、片方が `要求なし` なら他方をそのまま返す。
+    /// @explain 2つの要求のうち早い方の要求を返し、片方が `要求なし` なら他方をそのまま返す。
     #[must_use]
     pub fn 早い方を選ぶ(self, 他方: Self) -> Self {
         match (self, 他方) {

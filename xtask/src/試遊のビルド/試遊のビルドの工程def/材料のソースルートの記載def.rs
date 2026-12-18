@@ -1,4 +1,4 @@
-//! 材料のソースルートの絶対パスを、開発中のビルドフォルダーのファイルへ記す境界。ファイルの形と書き方は `blitz_dev_build_record` が持つ。
+//! @explain @coupled 材料のソースルートの絶対パスを、開発中のビルドフォルダーのファイルへ記す境界。ファイルの形と書き方は `blitz_dev_build_record` が持つ。
 
 use blitz_dev_build_record::材料のソースルートのファイル;
 use blitz_file::絶対ディレクトリパス;

@@ -1,4 +1,4 @@
-// winit のトレイト実装を分離する。UIだけを描くウインドウ1つの出来事を受け、描くときに、描き方に従って状態を進めて画面を描かせる。
+// @explain winit のトレイト実装を分離する。UIだけを描くウインドウ1つの出来事を受け、描くときに、描き方に従って状態を進めて画面を描かせる。
 use std::time::Instant;
 
 use winit::{application::ApplicationHandler, event::WindowEvent, event_loop::ActiveEventLoop, window::WindowId};

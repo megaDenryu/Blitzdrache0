@@ -1,4 +1,4 @@
-//! モデルのUVCommand: UV の層の UV を変える1回の操作。確認は UV の層の編集先が行い、断る理由は `UVのコマンドの確認Error` にある。
+//! @explain モデルのUVCommand: UV の層の UV を変える1回の操作。確認は UV の層の編集先が行い、断る理由は `UVのコマンドの確認Error` にある。
 //! UV のコマンドを足すときは、ここへ選択肢と操作の名前を1つずつ足し、UV の層の編集先の振り分けへ確認を1つ足す。`形Command` と `モデル全体の値Command` の選択肢は変えない。
 
 use std::collections::BTreeSet;
@@ -9,15 +9,15 @@ use crate::{UVの移動量, 層の識別子, 面の角の識別子};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum モデルのUVCommand {
-    /// UV の層の今の結果の全部の面の角へ、箱の6方向への投影で UV を付け直す。
+    /// @explain UV の層の今の結果の全部の面の角へ、箱の6方向への投影で UV を付け直す。
     UVを投影する {
         層: 層の識別子,
     },
-    /// UV の層の今の結果の、選んだ面の角の UV を、同じ移動量だけ動かす。
+    /// @explain UV の層の今の結果の、選んだ面の角の UV を、同じ移動量だけ動かす。
     UVを動かす {
         層: 層の識別子,
         面の角set: BTreeSet<面の角の識別子>,
-        /// 動かす量。零でない。
+        /// @contract 動かす量。零でない。
         移動量: UVの移動量,
     },
 }
@@ -33,7 +33,7 @@ impl モデルのUVCommand {
         }
     }
 
-    /// 取り消しとやり直しのメニューに出す操作の名前。
+    /// @purpose 取り消しとやり直しのメニューに出す操作の名前。
     pub fn 操作の名前(&self) -> &'static str {
         match self {
             Self::UVを投影する { .. } => "UV を投影する",

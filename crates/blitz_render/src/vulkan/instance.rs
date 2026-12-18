@@ -1,11 +1,11 @@
-//! Vulkanインスタンス生成。デバッグビルドではvalidation layerと同期検証を有効化する。
+//! @explain Vulkanインスタンス生成。デバッグビルドではvalidation layerと同期検証を有効化する。
 
 use ash::vk;
 use raw_window_handle::RawDisplayHandle;
 
 use crate::error::レンダラーError;
 
-/// Vulkanインスタンスを生成する。
+/// @explain Vulkanインスタンスを生成する。
 ///
 /// `デバッグ有効か` が真のとき、`VK_LAYER_KHRONOS_validation` を有効化し、
 /// `VkValidationFeaturesEXT` でSYNCHRONIZATION_VALIDATIONを追加で有効にする。
@@ -28,7 +28,7 @@ pub(in crate::vulkan) fn try_生成する(entry: &ash::Entry, 表示ハンドル
         create_info = create_info.enabled_layer_names(&層一覧).push_next(&mut 検証機能情報);
     }
 
-    // 安全性: create_info は関数内で構築した値を指すのみで、entryが正しくロードされて
+    // @safety 安全性: create_info は関数内で構築した値を指すのみで、entryが正しくロードされて
     // いることは呼び出し元(レンダラー生成)が保証する。
     let instance = unsafe { entry.create_instance(&create_info, None)? };
     Ok(instance)

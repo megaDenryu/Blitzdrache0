@@ -1,9 +1,9 @@
-//! 編集する画像の中の位置。画像の左上の角から右と下へ数えた画素の数であり、区画の左上の角を指す。
+//! @explain @rejected 編集する画像の中の位置。画像の左上の角から右と下へ数えた画素の数であり、区画の左上の角を指す。
 //! 横と縦は同じ型の値が並ぶため、位置の引数のコンストラクタにせず、既定の値(左上の角)から`with横`と`with縦`で置き換えて作る。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 画像の左上の角から右と下へ数えた画素の位置。
+/// @explain 画像の左上の角から右と下へ数えた画素の位置。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub struct 編集する画像の中の位置 {
     横: u32,

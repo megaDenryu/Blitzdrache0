@@ -1,4 +1,4 @@
-//! スワップチェーンとその画像・画像ビューをまとめて保持する内部構造体。
+//! @explain スワップチェーンとその画像・画像ビューをまとめて保持する内部構造体。
 
 #[path = "swapchain/create.rs"]
 mod create;
@@ -27,7 +27,7 @@ impl スワップチェーン {
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device, swapchain_loader: &ash::khr::swapchain::Device) {
-        // 安全性: 画像ビュー・スワップチェーンはSelfが唯一の所有者であり、
+        // @safety 安全性: 画像ビュー・スワップチェーンはSelfが唯一の所有者であり、
         // 破棄時点でこのスワップチェーンを使った送信と提示がGPUで終わっていることを呼び出し元が保証する(全作業の完了待ちか、破棄待ちの列の提示の回数による)。
         unsafe {
             for ビュー in &self.画像ビュー一覧 {

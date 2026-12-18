@@ -1,4 +1,4 @@
-//! ルーターの組み立て。経路とハンドラの対応付けをこの1箇所へ集約する。
+//! @explain ルーターの組み立て。経路とハンドラの対応付けをこの1箇所へ集約する。
 
 #[path = "routes/building_grid_get.rs"]
 mod building_grid_get;

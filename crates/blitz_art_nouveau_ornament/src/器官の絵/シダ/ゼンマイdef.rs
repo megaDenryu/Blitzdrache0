@@ -1,4 +1,4 @@
-//! ゼンマイを局所の座標で描く。
+//! @explain ゼンマイを局所の座標で描く。
 
 use blitz_design::M不変Data;
 
@@ -11,7 +11,7 @@ use crate::色::リトグラフの色;
 use crate::補間と乱数::{行き過ぎの量, 補間};
 use std::f64::consts::PI;
 
-/// ゼンマイとは、渦の内側に小葉を伴うシダの芽の絵のことである。
+/// @explain ゼンマイとは、渦の内側に小葉を伴うシダの芽の絵のことである。
 #[derive(Debug, Clone)]
 pub struct ゼンマイ {
     半径: f64,
@@ -21,7 +21,7 @@ pub struct ゼンマイ {
 impl M不変Data for ゼンマイ {}
 
 impl ゼンマイ {
-    /// 基準に対する最大の半径の割合と巻く向きから絵を作る。
+    /// @explain 基準に対する最大の半径の割合と巻く向きから絵を作る。
     pub const fn from半径と巻く向き(半径: f64, 巻く向き: 左右) -> Self {
         Self { 半径, 巻く向き }
     }

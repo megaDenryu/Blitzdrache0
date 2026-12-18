@@ -1,4 +1,4 @@
-//! チャンネルの生成時に返すエラー型。どのキーで不変条件に違反したかを、キーの列の中の添字で示す。どのジョイントのどの成分かは、外側のアニメーションクリップの生成Errorが持つ。
+//! @explain チャンネルの生成時に返すエラー型。どのキーで不変条件に違反したかを、キーの列の中の添字で示す。どのジョイントのどの成分かは、外側のアニメーションクリップの生成Errorが持つ。
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum チャンネルの生成Error {
@@ -19,7 +19,7 @@ pub enum チャンネルの生成Error {
 }
 
 impl チャンネルの生成Error {
-    // 不変条件に違反したキーの、キーの列の中の添字。キーが1つも無いときは None。
+    // @explain 不変条件に違反したキーの、キーの列の中の添字。キーが1つも無いときは None。
     pub(crate) fn キー添字(&self) -> Option<usize> {
         match self {
             Self::キーが無い => None,

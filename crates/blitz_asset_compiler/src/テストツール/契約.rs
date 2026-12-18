@@ -1,4 +1,4 @@
-//! blitz_asset_compilerの契約の回帰テスト。
+//! @explain blitz_asset_compilerの契約の回帰テスト。
 
 #[path = "契約/bc1の全段のバイト数.rs"]
 mod bc1の全段のバイト数;

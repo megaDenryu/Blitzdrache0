@@ -1,10 +1,10 @@
-//! 確認の失敗: `editor-web-check` が合格できなかった理由。
+//! @explain 確認の失敗: `editor-web-check` が合格できなかった理由。
 
 use std::fmt;
 use std::io;
 use std::process::ExitStatus;
 
-/// 確認の失敗とは、`editor-web-check` が、プロジェクトフォルダーを用意できなかったか、エディターを組めなかったか起こせなかったか、HTTP の読み書きが想定と違ったか、エディターが正しく終わらなかったことである。
+/// @explain 確認の失敗とは、`editor-web-check` が、プロジェクトフォルダーを用意できなかったか、エディターを組めなかったか起こせなかったか、HTTP の読み書きが想定と違ったか、エディターが正しく終わらなかったことである。
 #[derive(Debug)]
 pub(super) enum 確認の失敗 {
     プロジェクトフォルダーを空にできない(io::Error),

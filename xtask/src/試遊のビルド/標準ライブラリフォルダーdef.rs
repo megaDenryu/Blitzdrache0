@@ -1,4 +1,4 @@
-//! 標準ライブラリフォルダー: 開発中のビルドを組んだ toolchain の、ターゲットの標準ライブラリが並ぶディレクトリ。
+//! @explain @external @purpose @contract 標準ライブラリフォルダー: 開発中のビルドを組んだ toolchain の、ターゲットの標準ライブラリが並ぶディレクトリ。
 //!
 //! `rustc --print target-libdir --target <ターゲット名>` が答える。開発中のビルドの実行ファイルとDLLは、このフォルダーの標準ライブラリのDLLを取り込む。
 //! フォルダーから取り出すのは、取り込みの表に出た名前のDLLである。名前で選ぶのは、古いDLLや別の版のDLLを取り違えないためである。
@@ -18,7 +18,7 @@ const 道具の名前: &str = "rustc --print target-libdir";
 pub(super) struct 標準ライブラリフォルダー(絶対ディレクトリパス);
 
 impl 標準ライブラリフォルダー {
-    /// ホストのターゲット名のターゲットの標準ライブラリフォルダーを rustc に尋ねる。
+    /// @explain @external ホストのターゲット名のターゲットの標準ライブラリフォルダーを rustc に尋ねる。
     pub(super) fn try_fromホスト(ホスト: &ホストのターゲット名) -> Result<Self, 外部の道具の呼び出しError> {
         let mut 命令 = Command::new("rustc");
         命令.args(["--print", "target-libdir", "--target"]).arg(ホスト);
@@ -27,7 +27,7 @@ impl 標準ライブラリフォルダー {
         Ok(Self(フォルダー))
     }
 
-    /// 取り込みの表に出た名前の標準ライブラリのDLL。フォルダーに無ければ断る。
+    /// @explain @contract 取り込みの表に出た名前の標準ライブラリのDLL。フォルダーに無ければ断る。
     pub(super) fn try_find名前のdll(&self, 名前: &DLLの名前) -> Result<絶対ファイルパス, フォルダーへの配置Error> {
         let ファイルの名前 = ファイル名::try_new(名前.to_string()).map_err(|理由| フォルダーへの配置Error::DLLの名前をファイル名にできない { 名前: 名前.clone(), 理由 })?;
         let dll = self.0.相対ファイルパスを繋ぐ(&相対ディレクトリパス::根().ファイル(ファイルの名前));

@@ -1,4 +1,4 @@
-//! 座標軸に沿った箱: ローカルの位置を囲む、座標軸に沿った直方体。位置が1つも無いときは箱を持たない。
+//! @explain 座標軸に沿った箱: ローカルの位置を囲む、座標軸に沿った直方体。位置が1つも無いときは箱を持たない。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, ローカル, 位置};
@@ -16,7 +16,7 @@ impl M不変Data for 座標軸に沿った箱 {}
 impl MValueObject for 座標軸に沿った箱 {}
 
 impl 座標軸に沿った箱 {
-    // 最初の位置と、残りの位置の全部を囲む箱。位置が1つ以上あることを引数で示すので、箱を持たない場合が無い。
+    // @explain @purpose 最初の位置と、残りの位置の全部を囲む箱。位置が1つ以上あることを引数で示すので、箱を持たない場合が無い。
     pub(super) fn from最初の位置と残り(最初の位置: 位置<ローカル>, 残りの位置list: impl IntoIterator<Item = 位置<ローカル>>) -> Self {
         let mut 最小 = 最初の位置;
         let mut 最大 = 最初の位置;
@@ -27,14 +27,14 @@ impl 座標軸に沿った箱 {
         Self { 最小, 最大 }
     }
 
-    // 位置の列を囲む箱。位置が1つも無ければ箱を持たない。
+    // @explain 位置の列を囲む箱。位置が1つも無ければ箱を持たない。
     pub(super) fn from位置list(位置list: impl IntoIterator<Item = 位置<ローカル>>) -> Option<Self> {
         let mut 位置list = 位置list.into_iter();
         let 最初の位置 = 位置list.next()?;
         Some(Self::from最初の位置と残り(最初の位置, 位置list))
     }
 
-    // 2つの箱の両方を囲む箱。
+    // @explain 2つの箱の両方を囲む箱。
     pub(super) fn 囲む(self, 他: Self) -> Self {
         Self {
             最小: calc成分ごとに小さい位置(self.最小, 他.最小),

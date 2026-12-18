@@ -1,4 +1,4 @@
-//! 新しいプロジェクトを書けなかった理由。
+//! @explain 新しいプロジェクトを書けなかった理由。
 
 use super::雛形のwrite_error::雛形のwriteError;
 use crate::プロジェクトの目印def::目印のwriteError;

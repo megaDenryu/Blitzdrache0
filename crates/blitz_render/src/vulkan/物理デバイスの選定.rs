@@ -1,4 +1,4 @@
-//! 物理デバイスとキューファミリの選定。全候補を列挙し、基礎要件を満たすものを選定候補へ写して選ぶ規則へ渡す。
+//! @explain 物理デバイスとキューファミリの選定。全候補を列挙し、基礎要件を満たすものを選定候補へ写して選ぶ規則へ渡す。
 //! 基礎要件の判定は`基本の要件`、候補の材料は`candidate`、選ぶ規則は`choose`が持つ。
 
 #[path = "物理デバイスの選定/candidate.rs"]
@@ -15,11 +15,11 @@ use crate::gpuの名前def::GPUの名前;
 use crate::vulkan::ディスクリプタ索引機能;
 use candidate::選定候補;
 
-/// 基礎要件(グラフィックス描画とサーフェス提示、dynamicRendering・synchronization2・shaderDrawParameters)と
+/// @explain @contract 基礎要件(グラフィックス描画とサーフェス提示、dynamicRendering・synchronization2・shaderDrawParameters)と
 /// ディスクリプタ索引の最低機能要件とテクスチャのブロック圧縮と立方体の配列画像への対応をすべて満たす物理デバイスを選ぶ。
 /// 満たす候補の中ではdiscrete GPUを優先する。
 pub(in crate::vulkan) fn try_物理デバイスとキューファミリを選定する(instance: &ash::Instance, surface_loader: &ash::khr::surface::Instance, surface: vk::SurfaceKHR) -> Result<(vk::PhysicalDevice, u32), レンダラーError> {
-    // 安全性: instanceは生成済みで、この呼び出しの間有効であることを呼び出し元が保証する。
+    // @safety 安全性: instanceは生成済みで、この呼び出しの間有効であることを呼び出し元が保証する。
     let 一覧 = unsafe { instance.enumerate_physical_devices()? };
 
     let mut 適合一覧: Vec<(vk::PhysicalDevice, u32)> = Vec::new();
@@ -42,7 +42,7 @@ pub(in crate::vulkan) fn try_物理デバイスとキューファミリを選定
 
 impl 選定候補 {
     fn from物理デバイス(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice, 添字: usize) -> Self {
-        // 安全性: instance・物理デバイスは生成・列挙済みで有効。
+        // @safety 安全性: instance・物理デバイスは生成・列挙済みで有効。
         let 性質 = unsafe { instance.get_physical_device_properties(物理デバイス) };
         let 機材名 = GPUの名前::from物理デバイスの性質(&性質).to_string();
         let discreteか = 性質.device_type == vk::PhysicalDeviceType::DISCRETE_GPU;
@@ -57,35 +57,35 @@ impl 選定候補 {
     }
 }
 
-/// 物理デバイスが`textureCompressionBC`(BC1からBC7までのブロック圧縮形式の族)に対応するか。
+/// @explain @external @rejected @purpose @see @coupled @contract 物理デバイスが`textureCompressionBC`(BC1からBC7までのブロック圧縮形式の族)に対応するか。
 /// 非対応の機材へ非圧縮の版を焼き直す選択肢も、実行時にCPUで展開する選択肢も持たないため、対応しない機材は候補から外す
 /// (参照: `_doc/設計/テクスチャのブロック圧縮と縮小段生成.md`「判断e」)。
 ///
 /// 注意: 採取と有効化は別の場所にある。同じ機能を`crates/blitz_render/src/vulkan/device.rs`が論理デバイスの生成で立てる。
 /// 片方だけを増減させると、選定を通った機材で有効化していない形式の画像を作ることになる。
 fn 物理デバイスがテクスチャのブロック圧縮に対応するか(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice) -> bool {
-    // 安全性: instance・物理デバイスは列挙済みで有効。
+    // @safety 安全性: instance・物理デバイスは列挙済みで有効。
     let 機能 = unsafe { instance.get_physical_device_features(物理デバイス) };
     機能.texture_compression_bc == vk::TRUE
 }
 
-/// 物理デバイスが`imageCubeArray`(立方体の面を配列として持つ画像ビュー)に対応するか。
+/// @explain @rejected @purpose @see @coupled 物理デバイスが`imageCubeArray`(立方体の面を配列として持つ画像ビュー)に対応するか。
 /// 点光源の影が1枚の立方体配列を標本する形に固まっており、面ごとの2D配列として引き直す選択肢を持たないため、
 /// 対応しない機材は候補から外す(参照: `_doc/設計/クラスタ多光源と点光源の影.md`「判断l」)。
 ///
 /// 注意: 採取と有効化は別の場所にある。同じ機能を`crates/blitz_render/src/vulkan/device.rs`が論理デバイスの生成で立てる。
 /// 片方だけを増減させると、選定を通った機材で有効化していない機能に依存したビューを作ることになる。
 fn 物理デバイスが立方体の配列画像に対応するか(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice) -> bool {
-    // 安全性: instance・物理デバイスは列挙済みで有効。
+    // @safety 安全性: instance・物理デバイスは列挙済みで有効。
     let 機能 = unsafe { instance.get_physical_device_features(物理デバイス) };
     機能.image_cube_array == vk::TRUE
 }
 
-/// 物理デバイスが`largePoints`(1.0を超えるSV_PointSize出力)に対応するか。
+/// @explain @purpose @contract 物理デバイスが`largePoints`(1.0を超えるSV_PointSize出力)に対応するか。
 /// 粒子描画のPointSize指定(判断29)が効くかどうかを左右するのみで、
 /// 未対応でも点は既定サイズで描かれ続けるため物理デバイス選定条件には含めない。
 pub(in crate::vulkan) fn 大きな点描画に対応するか(instance: &ash::Instance, 物理デバイス: vk::PhysicalDevice) -> bool {
-    // 安全性: instance・物理デバイスは列挙済みで有効。
+    // @safety 安全性: instance・物理デバイスは列挙済みで有効。
     let 機能 = unsafe { instance.get_physical_device_features(物理デバイス) };
     機能.large_points == vk::TRUE
 }

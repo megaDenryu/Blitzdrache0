@@ -1,4 +1,4 @@
-//! 遠景メッシュの入力・算術・格納の失敗。
+//! @explain 遠景メッシュの入力・算術・格納の失敗。
 
 #[derive(Debug, thiserror::Error)]
 pub enum 遠景のコンパイルError {

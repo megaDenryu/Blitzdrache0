@@ -48,7 +48,7 @@ impl 起動ごとのログのファイル {
             return Err(std::io::Error::other("ログの追記でファイルの上限を超える").into());
         }
         let 結果 = ログの1件.try_writeファイル(&mut ファイル);
-        // 一部だけ書いて失敗した場合も、次の試行で実際の容量を数える。
+        // @purpose 一部だけ書いて失敗した場合も、次の試行で実際の容量を数える。
         self.書いたバイト数 = ファイル.metadata()?.len();
         結果.map_err(Into::into)
     }

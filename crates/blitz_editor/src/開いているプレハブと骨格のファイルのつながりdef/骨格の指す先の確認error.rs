@@ -1,9 +1,9 @@
-//! 骨格を新しく作る前に、プレハブがそれを指せるか確かめたときの誤り。
+//! @explain 骨格を新しく作る前に、プレハブがそれを指せるか確かめたときの誤り。
 
 use blitz_editor_view::{画面に出す理由, 画面の案内};
 use blitz_prefab_editing_core::プレハブのコマンドの確認Error;
 
-/// 骨格の指す先の確認Errorとは、指す側のプレハブが無いか、その操作を断った理由のことである。
+/// @explain 骨格の指す先の確認Errorとは、指す側のプレハブが無いか、その操作を断った理由のことである。
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum 骨格の指す先の確認Error {
     #[error("骨格のファイルを指させるプレハブが開いていない")]

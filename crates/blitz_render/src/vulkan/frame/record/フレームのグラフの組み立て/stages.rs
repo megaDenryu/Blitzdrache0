@@ -1,4 +1,4 @@
-//! 高水準なフレームの処理位置をレンダーグラフの具体的なパスへ展開する。
+//! @explain 高水準なフレームの処理位置をレンダーグラフの具体的なパスへ展開する。
 
 #[path = "stages/depth_prepass_stage.rs"]
 mod depth_prepass_stage;

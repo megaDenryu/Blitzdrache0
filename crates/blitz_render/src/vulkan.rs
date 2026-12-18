@@ -1,4 +1,4 @@
-//! Vulkan(ash) の unsafe をこの階層の実装内部に封じ込める内部モジュール群。
+//! @explain @purpose @see Vulkan(ash) の unsafe をこの階層の実装内部に封じ込める内部モジュール群。
 //! ここに置く型・関数はすべて `pub(crate)`。上位公開APIは親クレートの各ファイルが担う。
 //!
 //! 参照: `.claude/規約/コード/型と誤り.md` の「unsafe の規律」

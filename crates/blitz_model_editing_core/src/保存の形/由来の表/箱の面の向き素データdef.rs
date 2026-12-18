@@ -1,4 +1,4 @@
-//! 箱の面の向きの保存の形。6つの向きの名前で持つ。
+//! @explain 箱の面の向きの保存の形。6つの向きの名前で持つ。
 
 use serde::{Deserialize, Serialize};
 

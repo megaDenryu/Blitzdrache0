@@ -1,4 +1,4 @@
-//! 木の一覧のパネルが、glTF ファイルの取り込みを断る理由。
+//! @explain 木の一覧のパネルが、glTF ファイルの取り込みを断る理由。
 
 use blitz_editor_view::外部の参照の読み込みError;
 use blitz_gltf_import::{シーンの取り込みError, 取り込みのコマンドの生成Error};
@@ -7,7 +7,7 @@ use blitz_gltf_import::{シーンの取り込みError, 取り込みのコマン�
 pub enum 選んだglTFファイルの取り込みError {
     #[error("glTF を取り込む要求がありません。")]
     取り込みの求めが無い,
-    /// 指したプレハブを開いているファイルの管理で見つけられない。
+    /// @explain 指したプレハブを開いているファイルの管理で見つけられない。
     #[error("取り込み先のプレハブを開いていません。")]
     対象のプレハブが無い,
     #[error(transparent)]

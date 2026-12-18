@@ -1,4 +1,4 @@
-//! set2(材質のセット)のレイアウトと束縛番号。触れるのは材質レコードのストレージバッファ(binding0)・
+//! @explain @coupled @purpose @see @contract set2(材質のセット)のレイアウトと束縛番号。触れるのは材質レコードのストレージバッファ(binding0)・
 //! 材質テクスチャ表(binding1)・表を読む固定サンプラー(binding2)だけである。
 //! 番号の正本は`shaders/material_record.slang`と`shaders/scene.slang`の宣言である。
 //!
@@ -52,6 +52,6 @@ pub(super) fn try_レイアウトを生成する(device: &ash::Device, 容量: �
     let 束縛フラグ一覧 = [vk::DescriptorBindingFlags::empty(), vk::DescriptorBindingFlags::PARTIALLY_BOUND, vk::DescriptorBindingFlags::empty()];
     let mut フラグ情報 = vk::DescriptorSetLayoutBindingFlagsCreateInfo::default().binding_flags(&束縛フラグ一覧);
     let create_info = vk::DescriptorSetLayoutCreateInfo::default().bindings(&束縛一覧).push_next(&mut フラグ情報);
-    // 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
+    // @safety 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
     Ok(unsafe { device.create_descriptor_set_layout(&create_info, None)? })
 }

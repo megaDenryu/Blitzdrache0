@@ -1,4 +1,4 @@
-//! 穂の上の粒の配置と、粒と芒の絵。
+//! @explain 穂の上の粒の配置と、粒と芒の絵。
 
 use blitz_design::M不変Data;
 

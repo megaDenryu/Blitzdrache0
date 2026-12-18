@@ -1,4 +1,4 @@
-//! 行数の数え方が、コードの行だけを数え、利用者が手で書くGraphiteのマクロの本体の行を数えから除いて、除いた行数を計測に添えることの仕様。
+//! @contract @see 行数の数え方が、コードの行だけを数え、利用者が手で書くGraphiteのマクロの本体の行を数えから除いて、除いた行数を計測に添えることの仕様。
 //! 参照: `.claude/規約/コード/分割.md` の「ファイル・関数の分割」のGraphiteのマクロの本体の扱い、`~/.claude/規約/コード/分割とコメント.md` の「1ファイル100行の原則と分割の質」の条2
 
 use std::path::Path;
@@ -6,7 +6,7 @@ use std::path::Path;
 use crate::conform::行数::{行数を数える, 行数を計測する};
 use crate::conform::行数の経過観察::行数の閾値;
 
-/// マクロの外に `外の行数` 行、schemaの本体に `本体の行数` 行のコードを持つRustの原文。開きと閉じの区切り記号の行はマクロの外に数える。
+/// @explain マクロの外に `外の行数` 行、schemaの本体に `本体の行数` 行のコードを持つRustの原文。開きと閉じの区切り記号の行はマクロの外に数える。
 fn graphiteの宣言を含む原文(外の行数: usize, 本体の行数: usize) -> String {
     let mut 原文 = String::from("graphite::dynamic_graph_schema! {\n");
     原文.push_str(&"    node 地点;\n".repeat(本体の行数));

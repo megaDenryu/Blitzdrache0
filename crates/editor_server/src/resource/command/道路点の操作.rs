@@ -1,4 +1,4 @@
-//! 道路の点を追加・挿入・移動・削除する4つの操作コマンドの型契約。いずれも`道路対象`で
+//! @explain 道路の点を追加・挿入・移動・削除する4つの操作コマンドの型契約。いずれも`道路対象`で
 //! どの道路一覧の何本目へ作用するかを指す。
 
 use serde::{Deserialize, Serialize};
@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use super::道路対象def::道路対象;
 use crate::resource::position::位置3次元;
 
-/// 道路点を追加するとは、対象の道路の制御点列の末尾へ1点を追加する操作コマンドのことである。
+/// @explain 道路点を追加するとは、対象の道路の制御点列の末尾へ1点を追加する操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 道路点を追加する {
@@ -14,7 +14,7 @@ pub struct 道路点を追加する {
     pub 位置: 位置3次元,
 }
 
-/// 道路点を挿入するとは、対象の道路の制御点列の指定した添字の位置へ1点を割り込ませる操作コマンドの
+/// @explain 道路点を挿入するとは、対象の道路の制御点列の指定した添字の位置へ1点を割り込ませる操作コマンドの
 /// ことである。既にその添字に居た点と、それより後ろの点は1つずつ後ろへずれる。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]

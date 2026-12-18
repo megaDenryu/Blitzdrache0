@@ -1,4 +1,4 @@
-//! blitz_simの契約の回帰テスト。
+//! @explain blitz_simの契約の回帰テスト。
 
 #[path = "契約/介入のバイト列.rs"]
 mod 介入のバイト列;

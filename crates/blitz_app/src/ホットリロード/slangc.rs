@@ -1,4 +1,4 @@
-//! 実行時のslangc発見。`blitz_shader_spirv`のビルドスクリプトと同じ探し方だが、ビルドスクリプトと実行バイナリは
+//! @explain @coupled 実行時のslangc発見。`blitz_shader_spirv`のビルドスクリプトと同じ探し方だが、ビルドスクリプトと実行バイナリは
 //! 別のコンパイル単位のためコードは共有できず、ここに同等のロジックを持つ。
 //!
 //! Vulkan SDK の中のslangcの名前はパスの木で宣言し、ルートの Vulkan SDK のディレクトリは環境変数 `VULKAN_SDK` から作る。
@@ -14,7 +14,7 @@ const 開発キットを教える環境変数: &str = "VULKAN_SDK";
 const パスから探すコマンド名: &str = "slangc";
 
 blitz_file::パスの木! {
-    /// Vulkan SDK のディレクトリの中の、シェーダーのコンパイラ。
+    /// @explain Vulkan SDK のディレクトリの中の、シェーダーのコンパイラ。
     Vulkanの開発キットのパス {
         実行ファイル: ディレクトリ(開発キットの実行ファイルのパス) = "Bin" {
             スラングのコンパイラ: ファイル = "slangc.exe",

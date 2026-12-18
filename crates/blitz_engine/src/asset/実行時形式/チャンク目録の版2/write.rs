@@ -1,4 +1,4 @@
-//! 一辺と項目を決定的な座標順で版2のチャンク目録へ書く。
+//! @explain 一辺と項目を決定的な座標順で版2のチャンク目録へ書く。
 
 use super::super::scene::bytes::書込先;
 use crate::asset::実行時形式::バイト列の読み書きError;

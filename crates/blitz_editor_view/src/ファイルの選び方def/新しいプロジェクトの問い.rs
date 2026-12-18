@@ -1,11 +1,11 @@
-// フォルダーと選び方から、目印を新しく作る承認だけを返す工程。ファイルの入出力は層6が行う。
+// @explain フォルダーと選び方から、目印を新しく作る承認だけを返す工程。ファイルの入出力は層6が行う。
 use super::ファイルの選び方;
 use crate::画面の文;
 use blitz_editor_core::絶対ディレクトリパス;
 use rfd::{MessageButtons, MessageDialog, MessageDialogResult, MessageLevel};
 
 impl ファイルの選び方 {
-    /// 目印の無いフォルダーを新しいプロジェクトにするか、はい・いいえで聞く。閉じた場合も承認しない。
+    /// @explain 目印の無いフォルダーを新しいプロジェクトにするか、はい・いいえで聞く。閉じた場合も承認しない。
     pub fn 新しいプロジェクトにするか聞く(&self, フォルダー: &絶対ディレクトリパス) -> bool {
         match self {
             Self::OS標準の画面で選ぶ => matches!(

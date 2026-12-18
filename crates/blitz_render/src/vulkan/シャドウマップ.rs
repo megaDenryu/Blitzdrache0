@@ -1,4 +1,4 @@
-//! 方向光の多段シャドウマップ(判断35・OW5第5段): 生成時に決めた一辺の層を距離区分数ぶん重ねた
+//! @explain @purpose @contract @see 方向光の多段シャドウマップ(判断35・OW5第5段): 生成時に決めた一辺の層を距離区分数ぶん重ねた
 //! D32_SFLOATの2D配列画像。DEPTH_STENCIL_ATTACHMENT | SAMPLED、デバイスローカル。
 //! スワップチェーン再構築とは独立(ウインドウ寸法に依らない)のため、生成時に一度だけ確保しリサイズ時に作り直さない。
 //! `一辺`は生成時の`影の一辺解像度`が決め、以後この型が唯一の保持者になる。グラフの登録寸法・ビューポート・
@@ -21,7 +21,7 @@ use crate::vulkan::gpuデバイス::GPUデバイス;
 
 pub(crate) const シャドウマップ形式: vk::Format = vk::Format::D32_SFLOAT;
 
-/// 配列画像の層数。距離区分1つにつき1層である。
+/// @explain 配列画像の層数。距離区分1つにつき1層である。
 pub(crate) fn シャドウマップ層数() -> u32 {
     u32::try_from(距離区分数).unwrap_or_else(|_| panic!("距離区分数がu32に収まらない: {距離区分数}"))
 }
@@ -41,7 +41,7 @@ impl シャドウマップ {
     }
 
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
-        // 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
+        // @safety 安全性: 各ハンドルはSelfが唯一の所有者であり、破棄時点でGPU側の使用が
         // device_wait_idle済みであることを呼び出し元が保証する。
         unsafe {
             device.destroy_sampler(self.sampler, None);

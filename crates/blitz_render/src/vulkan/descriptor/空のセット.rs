@@ -1,4 +1,4 @@
-//! 資源を1つも持たないディスクリプタセットレイアウト。担当するのは、scene系のセット番号の契約を守りながら
+//! @explain @purpose @external @rejected @see 資源を1つも持たないディスクリプタセットレイアウト。担当するのは、scene系のセット番号の契約を守りながら
 //! 「そのパイプラインはこの役割を読まない」ことを表すことである。
 //!
 //! Vulkanのパイプラインレイアウトはセット番号0から連続した並びで宣言するため、set0とset3だけを読む布の描画は
@@ -12,6 +12,6 @@ use crate::error::レンダラーError;
 
 pub(super) fn try_レイアウトを生成する(device: &ash::Device) -> Result<vk::DescriptorSetLayout, レンダラーError> {
     let create_info = vk::DescriptorSetLayoutCreateInfo::default();
-    // 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
+    // @safety 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
     Ok(unsafe { device.create_descriptor_set_layout(&create_info, None)? })
 }

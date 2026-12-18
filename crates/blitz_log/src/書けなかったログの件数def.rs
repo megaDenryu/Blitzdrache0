@@ -19,7 +19,7 @@ impl 書けなかったログの件数 {
     }
 
     fn 加算する(&self, 件数: u64) {
-        // 上限に達しても0へ戻らないよう、加算と復元を同じ飽和演算にする。
+        // @purpose 上限に達しても0へ戻らないよう、加算と復元を同じ飽和演算にする。
         let _ = self.0.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |現在| Some(現在.saturating_add(件数)));
     }
 }

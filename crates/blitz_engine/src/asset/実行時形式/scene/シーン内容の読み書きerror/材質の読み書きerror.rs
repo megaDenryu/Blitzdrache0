@@ -1,4 +1,4 @@
-//! シーンの材質(種別・係数)の読み書きで返す失敗型。
+//! @explain シーンの材質(種別・係数)の読み書きで返す失敗型。
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum 材質の読み書きError {

@@ -1,10 +1,10 @@
-//! 有限の実数の生成Error: コンポーネントの欄の長さかコンポーネントの欄の角度にする数が、非数(NaN)か無限大であること。
+//! @explain 有限の実数の生成Error: コンポーネントの欄の長さかコンポーネントの欄の角度にする数が、非数(NaN)か無限大であること。
 
 use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 有限の実数の生成Errorとは、コンポーネントの欄の長さかコンポーネントの欄の角度にする数が、非数(NaN)か無限大であることである。
+/// @explain 有限の実数の生成Errorとは、コンポーネントの欄の長さかコンポーネントの欄の角度にする数が、非数(NaN)か無限大であることである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 有限の実数の生成Error {
     有限でない実数: f64,
@@ -14,12 +14,12 @@ impl M不変Data for 有限の実数の生成Error {}
 impl MValueObject for 有限の実数の生成Error {}
 
 impl 有限の実数の生成Error {
-    // エラーの原因となった値から作る。
+    // @explain エラーの原因となった値から作る。
     pub(crate) fn from有限でない実数(有限でない実数: f64) -> Self {
         Self { 有限でない実数 }
     }
 
-    /// エラーの原因となった有限でない実数。
+    /// @explain エラーの原因となった有限でない実数。
     pub fn 有限でない実数(&self) -> f64 {
         self.有限でない実数
     }

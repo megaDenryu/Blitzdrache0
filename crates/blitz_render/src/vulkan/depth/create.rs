@@ -1,4 +1,4 @@
-//! 深度画像・メモリ確保・画像ビュー生成の内部実装。
+//! @explain 深度画像・メモリ確保・画像ビュー生成の内部実装。
 
 use ash::vk;
 
@@ -14,7 +14,7 @@ impl 深度バッファ {
         let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
             Ok(memory) => memory,
             Err(エラー) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 return Err(エラー);
             }
@@ -22,7 +22,7 @@ impl 深度バッファ {
         let 画像ビュー = match try_画像ビューを作る(確保係, 画像) {
             Ok(view) => view,
             Err(エラー) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 device.メモリを解放する(memory);
                 return Err(エラー);
@@ -45,7 +45,7 @@ fn try_深度画像を作る(確保係: &GPU資源の確保係<'_>, 寸法: vk::
         .array_layers(1)
         .samples(vk::SampleCountFlags::TYPE_1)
         .tiling(vk::ImageTiling::OPTIMAL)
-        // SAMPLEDを足すのは空中遠近合成が深度を画素段で参照するためである(参照: `vulkan/frame/record/空中遠近合成パス.rs`)。
+        // @purpose @coupled @see SAMPLEDを足すのは空中遠近合成が深度を画素段で参照するためである(参照: `vulkan/frame/record/空中遠近合成パス.rs`)。
         // TRANSFER_SRCを足すのは、深度プリパスの三条件で最終深度をホストへ読み戻して突き合わせるためである(参照: `vulkan::readback::読み戻し対象`)。
         // TRANSFER_DSTを足すのは、局所可視性補正の検収がCPU正本の焼いた合成深度をこの画像へ書き戻すためである(参照: `vulkan::合成深度の注入`)。
         .usage(vk::ImageUsageFlags::DEPTH_STENCIL_ATTACHMENT | vk::ImageUsageFlags::SAMPLED | vk::ImageUsageFlags::TRANSFER_SRC | vk::ImageUsageFlags::TRANSFER_DST)

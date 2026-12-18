@@ -1,4 +1,4 @@
-//! 部分木のtakeError: 形を持たない木から部分木を取り出せない理由。
+//! @proof 部分木のtakeError: 形を持たない木から部分木を取り出せない理由。
 
 use blitz_design::{MValueObject, M不変Data};
 

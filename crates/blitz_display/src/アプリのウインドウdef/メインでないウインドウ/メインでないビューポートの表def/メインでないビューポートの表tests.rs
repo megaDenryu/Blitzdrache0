@@ -1,4 +1,4 @@
-//! 描かれなかったビューポートは、OS のウインドウを開いていなければ、外した識別子として返らないことをテストする。
+//! @explain @see 描かれなかったビューポートは、OS のウインドウを開いていなければ、外した識別子として返らないことをテストする。
 //! 参照: `_doc/設計/レンダラーとアプリのウインドウのAPI.md`「アプリのウインドウ」。
 
 use super::メインでないビューポートの表;
@@ -7,7 +7,7 @@ fn 識別子(名前: &str) -> egui::ViewportId {
     egui::ViewportId::from_hash_of(名前)
 }
 
-// 描く役が、メインのウインドウの画面が開いたビューポートとして呼ばれたときと同じ組で表へ入力を求める。
+// @explain 描く役が、メインのウインドウの画面が開いたビューポートとして呼ばれたときと同じ組で表へ入力を求める。
 fn 描く役が呼ばれる(表: &mut メインでないビューポートの表, 本体: &egui::Context, 名前: &str, 設定: egui::ViewportBuilder) -> egui::RawInput {
     表.入れ子の実行の入力を作る(本体, egui::ViewportIdPair::from_self_and_parent(識別子(名前), egui::ViewportId::ROOT), 設定)
 }

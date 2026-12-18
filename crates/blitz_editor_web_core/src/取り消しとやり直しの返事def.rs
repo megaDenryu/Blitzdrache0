@@ -1,18 +1,18 @@
-//! 取り消しとやり直しの返事。取り消せる(やり直せる)項目が無いことは失敗でなく、何も変えなかったという返事である。
+//! @explain @contract 取り消しとやり直しの返事。取り消せる(やり直せる)項目が無いことは失敗でなく、何も変えなかったという返事である。
 
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};
 
 use crate::基準と保存の状態;
 
-/// 取り消しとやり直しの返事とは、取り消しかやり直しを1回行えたか、行える項目が無かったかと、その後の基準と保存の状態のことである。
+/// @explain 取り消しとやり直しの返事とは、取り消しかやり直しを1回行えたか、行える項目が無かったかと、その後の基準と保存の状態のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 #[serde(tag = "結果")]
 pub enum 取り消しとやり直しの返事 {
-    /// 1回行い、版が1つ進んだ。
+    /// @explain 1回行い、版が1つ進んだ。
     済んだ(基準と保存の状態),
-    /// 行える項目が無く、何も変えなかった。
+    /// @explain 行える項目が無く、何も変えなかった。
     項目が無い(基準と保存の状態),
 }
 

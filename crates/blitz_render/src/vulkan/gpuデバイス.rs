@@ -1,4 +1,4 @@
-//! ash論理デバイスと、そのデバイスに属する専用メモリ台帳を同じ所有境界に置く。
+//! @explain ash論理デバイスと、そのデバイスに属する専用メモリ台帳を同じ所有境界に置く。
 
 use std::ops::Deref;
 
@@ -26,7 +26,7 @@ impl GPUデバイス {
 
     pub(crate) fn メモリを解放する(&self, memory: vk::DeviceMemory) {
         self.メモリ台帳.解放を記録する(memory);
-        // 安全性: 台帳がmemoryをこのdeviceで確保した未解放ハンドルとして検証した。資源の破棄とGPU使用完了は各所有者が保証する。
+        // @safety 安全性: 台帳がmemoryをこのdeviceで確保した未解放ハンドルとして検証した。資源の破棄とGPU使用完了は各所有者が保証する。
         unsafe { self.handle.free_memory(memory, None) };
     }
 

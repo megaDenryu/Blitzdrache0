@@ -1,4 +1,4 @@
-//! ビルド時に埋め込まれたxpbdの並列方式の計測のシェーダー。バイト列は`blitz_shader_spirv::xpbdの並列方式の計測`が持つ。
+//! @explain ビルド時に埋め込まれたxpbdの並列方式の計測のシェーダー。バイト列は`blitz_shader_spirv::xpbdの並列方式の計測`が持つ。
 
 use blitz_render::xpbdソルバーの計測::XPBDシェーダー;
 use blitz_shader_spirv::xpbdの並列方式の計測;

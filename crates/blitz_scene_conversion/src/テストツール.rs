@@ -1,4 +1,4 @@
-//! blitz_scene_conversionの回帰テスト。
+//! @explain blitz_scene_conversionの回帰テスト。
 
 #[path = "テストツール/仕様.rs"]
 mod 仕様;

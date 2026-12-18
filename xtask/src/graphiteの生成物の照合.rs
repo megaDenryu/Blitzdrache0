@@ -1,4 +1,4 @@
-//! `cargo xtask graphite-check` の入口。Graphiteの宣言を持つパッケージごとに `cargo graphite generate --check` を走らせ、
+//! @explain @purpose @external @see `cargo xtask graphite-check` の入口。Graphiteの宣言を持つパッケージごとに `cargo graphite generate --check` を走らせ、
 //! 生成物の本文が宣言から生成し直した結果と一致すること(手編集されていないこと)と、宣言の消えた生成物が残っていないことを確かめる(Issue #187)。
 //! `cargo xtask conform` は生成物を見出しで見分けて検査から外すだけであり、本文の一致は確かめない。その穴をこの段が埋める。
 //!
@@ -45,7 +45,7 @@ pub fn 生成物を宣言から生成し直した結果と照合する() -> Exit
     }
 }
 
-/// Graphiteの宣言を持つパッケージを探し、生成器で照合する係。リポジトリの中の木と、入れた生成器のバージョンの確かめを保持する。
+/// @explain Graphiteの宣言を持つパッケージを探し、生成器で照合する係。リポジトリの中の木と、入れた生成器のバージョンの確かめを保持する。
 struct Graphiteの生成物の照合 {
     リポジトリ: リポジトリの中のパス,
     入れた生成器: 入れた生成器の確認,
@@ -83,7 +83,7 @@ impl Graphiteの生成物の照合 {
         Ok(())
     }
 
-    // パッケージフォルダーで生成器の照合を1回走らせる。
+    // @explain パッケージフォルダーで生成器の照合を1回走らせる。
     fn checkパッケージ1つ(&self, パッケージ: &絶対ディレクトリパス) -> Result<(), Graphiteの生成物の照合Error> {
         println!("[xtask] graphite-check: {パッケージ} で cargo graphite generate --check を実行");
         let 終了状態 = Command::new("cargo")

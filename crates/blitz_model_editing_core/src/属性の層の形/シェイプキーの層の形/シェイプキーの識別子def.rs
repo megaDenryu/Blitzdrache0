@@ -1,7 +1,7 @@
-//! シェイプキーの層が発行する番号。
+//! @explain シェイプキーの層が発行する番号。
 use blitz_design::{MEntityIdentifier, MValueObject, M不変Data};
 
-/// シェイプキーの識別子とは、同じ層の中で1つのシェイプキーを指し続ける番号のことである。
+/// @explain シェイプキーの識別子とは、同じ層の中で1つのシェイプキーを指し続ける番号のことである。
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct シェイプキーの識別子(u32);
 impl M不変Data for シェイプキーの識別子 {}

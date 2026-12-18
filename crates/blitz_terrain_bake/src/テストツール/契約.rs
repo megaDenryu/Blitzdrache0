@@ -1,4 +1,4 @@
-//! blitz_terrain_bakeの契約の回帰テスト。
+//! @explain blitz_terrain_bakeの契約の回帰テスト。
 
 #[path = "契約/重みのテクスチャの南北と列の向き.rs"]
 mod 重みのテクスチャの南北と列の向き;

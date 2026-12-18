@@ -1,4 +1,4 @@
-//! 場面の警告の出力。`check-people`・`judge-scenes`・`scene-table` が同じ形で出す。
+//! @explain @coupled 場面の警告の出力。`check-people`・`judge-scenes`・`scene-table` が同じ形で出す。
 
 use blitz_person_editing_core::{場面の番号, 場面の警告};
 use serde_json::{Map, Value, json};
@@ -11,7 +11,7 @@ fn 警告の種類(警告: &場面の警告<'_>) -> &'static str {
     }
 }
 
-/// この関数は、警告1件を JSON にする。種類と表示の文はすべての警告に持たせ、人物の識別子と、警告の種類に応じた情報(場面の番号・代わりに選ばれる場面・時点)を欄として足す。
+/// @explain この関数は、警告1件を JSON にする。種類と表示の文はすべての警告に持たせ、人物の識別子と、警告の種類に応じた情報(場面の番号・代わりに選ばれる場面・時点)を欄として足す。
 pub(super) fn 警告をjsonにする(警告: &場面の警告<'_>) -> Value {
     let mut 欄map = Map::new();
     欄map.insert("種類".to_string(), json!(警告の種類(警告)));
@@ -41,7 +41,7 @@ pub(super) fn 警告listをjsonにする(警告list: &[場面の警告<'_>]) -> 
     Value::from(警告list.iter().map(警告をjsonにする).collect::<Vec<_>>())
 }
 
-/// この関数は、警告のListを、件数の行と1件ずつの行にする。字下げは、行の先頭へ付ける空白である。
+/// @explain この関数は、警告のListを、件数の行と1件ずつの行にする。字下げは、行の先頭へ付ける空白である。
 pub(super) fn 警告listを行listにする(警告list: &[場面の警告<'_>], 字下げ: &str) -> Vec<String> {
     let mut 行list = vec![format!("{字下げ}警告: {}件", 警告list.len())];
     行list.extend(警告list.iter().map(|警告| format!("{字下げ}  - {警告}")));

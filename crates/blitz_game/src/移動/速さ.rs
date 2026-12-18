@@ -1,4 +1,4 @@
-//! 速さの規則: 歩く・走る・空中で操作が変えられる水平の速さと、向きを変える速さの定数。
+//! @explain @see 速さの規則: 歩く・走る・空中で操作が変えられる水平の速さと、向きを変える速さの定数。
 //! 参照: `_doc/設計/キャラクターの移動とカメラ.md`「判断6」
 
 use blitz_design::{MStateMachineReadOnlyInput, M不変Data};
@@ -21,7 +21,7 @@ impl M不変Data for 速さの規則 {}
 impl MStateMachineReadOnlyInput for 速さの規則 {}
 
 impl Default for 速さの規則 {
-    /// 初版の値の規則。
+    /// @explain 初版の値の規則。
     fn default() -> Self {
         Self {
             歩く速さ: メートル毎秒::new(初版の歩く速さメートル毎秒),
@@ -33,7 +33,7 @@ impl Default for 速さの規則 {
 }
 
 impl 速さの規則 {
-    /// 接地中の水平の速さ。走りたい刻みは走る速さ、そうでなければ歩く速さである。
+    /// @explain 接地中の水平の速さ。走りたい刻みは走る速さ、そうでなければ歩く速さである。
     pub fn 接地中の速さ(&self, 走りたいか: bool) -> メートル毎秒 {
         if 走りたいか { self.走る速さ } else { self.歩く速さ }
     }

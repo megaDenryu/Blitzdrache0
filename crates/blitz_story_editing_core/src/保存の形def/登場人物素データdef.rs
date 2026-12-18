@@ -1,10 +1,10 @@
-//! 保存の形の登場人物1人分。
+//! @explain 保存の形の登場人物1人分。
 
 use serde::{Deserialize, Serialize};
 
 use crate::{物語帳の確認Error, 登場人物, 登場人物名, 登場人物識別子};
 
-// 欄の名前と並び順は移植元の保存の形と同じである。変えると移植元のデータを読めなくなる。
+// @coupled 欄の名前と並び順は移植元の保存の形と同じである。変えると移植元のデータを読めなくなる。
 #[derive(Serialize, Deserialize)]
 pub(super) struct 登場人物素データ {
     識別子: String,

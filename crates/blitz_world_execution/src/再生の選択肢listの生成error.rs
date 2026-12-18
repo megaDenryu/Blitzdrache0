@@ -1,4 +1,4 @@
-//! Listの構築時に検査する、空と名前の重複のエラー。
+//! @explain Listの構築時に検査する、空と名前の重複のエラー。
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 再生の選択肢Listの生成Error {

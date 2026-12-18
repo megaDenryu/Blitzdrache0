@@ -1,4 +1,4 @@
-//! 百合の花の喉の影。
+//! @explain 百合の花の喉の影。
 
 use std::f64::consts::TAU;
 

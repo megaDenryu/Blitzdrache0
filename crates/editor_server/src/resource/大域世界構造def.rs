@@ -1,4 +1,4 @@
-//! 大域世界構造の型契約。`GET|PUT /api/大域世界/構造`が読み書きするJSONの正本であり、
+//! @explain @coupled 大域世界構造の型契約。`GET|PUT /api/大域世界/構造`が読み書きするJSONの正本であり、
 //! 区画割りと広域道路一覧を1つの直列化単位へ束ねる(高さ格子は別口のバイナリ資源)。
 
 use serde::{Deserialize, Serialize};
@@ -7,7 +7,7 @@ use super::世界の区画割りdef::世界の区画割り;
 use super::広域道路def::広域道路;
 use super::検証error::資源の確認Error;
 
-/// 大域世界構造とは、大域世界の区画割りと広域道路一覧をまとめた、`大域世界/構造`の
+/// @proof @purpose 大域世界構造とは、大域世界の区画割りと広域道路一覧をまとめた、`大域世界/構造`の
 /// JSON1本ぶんの内容のことである。幹線は分岐するため、広域道路は
 /// 何本でも置ける一覧で持つ(1本も無い状態は空の列で表す)。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

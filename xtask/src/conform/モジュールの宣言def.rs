@@ -1,11 +1,11 @@
-//! モジュールの宣言: `mod 名前;` の1行が、どのファイルを、`#[cfg(test)]` つきで取り込むかを原文から読む値。
+//! @explain @contract モジュールの宣言: `mod 名前;` の1行が、どのファイルを、`#[cfg(test)]` つきで取り込むかを原文から読む値。
 //! 読むのは、このリポジトリが使う `#[path = "…"]` つきの `mod 名前;` と、パスの指定を持たない `mod 名前;` の2つである。インラインの `mod 名前 { … }` は取り込みとして数えない。
 
 use std::path::{Component, Path, PathBuf};
 
 const テストの側の属性: &str = "#[cfg(test)]";
 
-/// モジュールの宣言とは、`mod 名前;` の1行が、どのファイルを、`#[cfg(test)]` つきで取り込むかのことである。
+/// @explain モジュールの宣言とは、`mod 名前;` の1行が、どのファイルを、`#[cfg(test)]` つきで取り込むかのことである。
 pub(super) struct モジュールの宣言 {
     pub(super) 宣言した側: PathBuf,
     pub(super) 取り込む先: PathBuf,
@@ -13,7 +13,7 @@ pub(super) struct モジュールの宣言 {
 }
 
 impl モジュールの宣言 {
-    /// 原文の `mod 名前;` を全部読む。属性は、直後の宣言1つだけに掛かる。
+    /// @contract @explain 原文の `mod 名前;` を全部読む。属性は、直後の宣言1つだけに掛かる。
     pub(super) fn 原文から読む(宣言した側: &Path, 原文: &str) -> Vec<Self> {
         let mut 一覧 = Vec::new();
         let mut テストの側か = false;
@@ -55,7 +55,7 @@ fn パスの属性の値(行: &str) -> Option<&str> {
     値の側.split_once('"').map(|(値, _)| 値)
 }
 
-/// `mod 名前;` の名前。可視性の修飾(`pub`・`pub(crate)`・`pub(super)`)は読み飛ばす。
+/// @explain `mod 名前;` の名前。可視性の修飾(`pub`・`pub(crate)`・`pub(super)`)は読み飛ばす。
 fn モジュールの名前(行: &str) -> Option<&str> {
     let 可視性の後 = match 行.strip_prefix("pub") {
         Some(後) => match 後.strip_prefix('(') {
@@ -67,7 +67,7 @@ fn モジュールの名前(行: &str) -> Option<&str> {
     可視性の後.trim_start().strip_prefix("mod ")?.trim().strip_suffix(';')
 }
 
-/// 宣言が取り込むファイルの表記。パスの指定は宣言したファイルのディレクトリからの相対であり、指定が無ければ、`lib.rs`・`main.rs`・`mod.rs` は同じディレクトリの `名前.rs` を、それ以外は自分の名前のディレクトリの下の `名前.rs` を取り込む。
+/// @external @explain 宣言が取り込むファイルの表記。パスの指定は宣言したファイルのディレクトリからの相対であり、指定が無ければ、`lib.rs`・`main.rs`・`mod.rs` は同じディレクトリの `名前.rs` を、それ以外は自分の名前のディレクトリの下の `名前.rs` を取り込む。
 fn 取り込む先(宣言した側: &Path, 名前: &str, パスの指定: Option<&str>) -> PathBuf {
     let 親ディレクトリ = 宣言した側.parent().unwrap_or(Path::new(""));
     match (パスの指定, 宣言した側.file_name().and_then(|ファイル名| ファイル名.to_str())) {
@@ -77,7 +77,7 @@ fn 取り込む先(宣言した側: &Path, 名前: &str, パスの指定: Option
     }
 }
 
-/// `..` と `.` を字句の上で畳む。ファイルシステムは見ない。
+/// @explain `..` と `.` を字句の上で畳む。ファイルシステムは見ない。
 fn 字句で正規化する(パス: &Path) -> PathBuf {
     let mut 結果 = PathBuf::new();
     for 部品 in パス.components() {

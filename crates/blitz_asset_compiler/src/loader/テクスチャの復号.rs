@@ -1,4 +1,4 @@
-//! gltf::Textureから画像バイト列を読み取りRGBA8へデコードする共通処理。
+//! @explain gltf::Textureから画像バイト列を読み取りRGBA8へデコードする共通処理。
 //! ベースカラー・metallicRoughness・法線マップの3種のテクスチャ抽出がこの
 //! 1関数を共有する（判断23）。
 
@@ -12,7 +12,7 @@ use crate::error::ソースのglTFのreadError;
 use super::document::読み込んだGltf;
 use super::file::try_外部ファイルを読む;
 
-/// 戻り値の2番目は、外部画像ファイルを読んだ場合のそのパス(参照ファイル一覧用)。
+/// @contract 戻り値の2番目は、外部画像ファイルを読んだ場合のそのパス(参照ファイル一覧用)。
 pub(super) fn try_デコードする(gltf: &読み込んだGltf, テクスチャ: &gltf::Texture<'_>) -> Result<(テクスチャデータ, Option<PathBuf>), ソースのglTFのreadError> {
     let 画像 = テクスチャ.source();
     let (バイト列, 参照パス) = try_画像バイト列を取り出す(gltf, &画像)?;

@@ -1,4 +1,4 @@
-//! 版2のチャンク目録から一辺と項目を検査して復元する。
+//! @explain 版2のチャンク目録から一辺と項目を検査して復元する。
 
 use super::super::scene::bytes::読取位置;
 use super::super::チャンク目録の実行時形式の読み書きerror::チャンク目録の実行時形式の読み書きError;
@@ -7,7 +7,7 @@ use crate::asset::実行時形式::{アセットの実行時形式の読み書�
 use crate::streaming::{チャンク一辺, チャンク目録};
 use crate::チャンク座標;
 
-/// 座標のu64表現8バイトと、アセットIDの長さ4バイト。
+/// @explain 座標のu64表現8バイトと、アセットIDの長さ4バイト。
 const 項目最小長: usize = 12;
 
 pub(super) fn try_チャンク目録内容を読む(内容: &[u8]) -> Result<チャンク目録, アセットの実行時形式の読み書きError> {

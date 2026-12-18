@@ -1,4 +1,4 @@
-//! 深度プリパスの固定機能ステートとVkPipelineの生成。色を持たず、画素段も持たない。
+//! @coupled @contract @purpose @see 深度プリパスの固定機能ステートとVkPipelineの生成。色を持たず、画素段も持たない。
 //!
 //! 注意: ここの固定機能は色パス(`グラフィックスパイプライン`)と1つ残らず同じでなければならない。頂点入力の宣言・トポロジ・
 //! ビューポートとシザーの動的宣言・ラスタライズ(塗り方・カリング・線幅・深度バイアス無し・深度クランプ無し)・標本数の
@@ -50,7 +50,7 @@ pub(super) fn try_深度プリパスの固定機能を組み立てる(
         .layout(layout)
         .push_next(&mut rendering情報);
 
-    // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
+    // @safety 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
     finish::try_パイプラインを取り出す(生成結果)
 }

@@ -1,15 +1,15 @@
-//! 大気を載せた球の形。視線と大気上端・地表の交差はこの2つの半径だけで決まる。
+//! @explain 大気を載せた球の形。視線と大気上端・地表の交差はこの2つの半径だけで決まる。
 
 use blitz_math::メートル;
 
 use crate::sky::天空状態の計算Error;
 
-/// 惑星中心から地表までの距離が6360km、大気上端までが6460kmという地球の値。
+/// @external 惑星中心から地表までの距離が6360km、大気上端までが6460kmという地球の値。
 /// 参照: Sebastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (EGSR 2020)の地球パラメータ。
 const 地球の下端半径のメートル: f32 = 6_360_000.0;
 const 地球の上端半径のメートル: f32 = 6_460_000.0;
 
-/// 惑星中心から測った地表と大気上端の半径。
+/// @contract @explain 惑星中心から測った地表と大気上端の半径。
 /// 不変条件: どちらも有限かつ正であり、下端半径は上端半径より小さい。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 惑星形状 {

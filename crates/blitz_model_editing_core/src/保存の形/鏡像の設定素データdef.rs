@@ -1,4 +1,4 @@
-//! 鏡像の設定の保存の形。鏡像の層の単独の操作と、押し出しの控えが持つ鏡の面が、同じ形で書く。
+//! @explain @coupled 鏡像の設定の保存の形。鏡像の層の単独の操作と、押し出しの控えが持つ鏡の面が、同じ形で書く。
 
 use blitz_math::メートル;
 use serde::{Deserialize, Serialize};
@@ -28,7 +28,7 @@ impl 鏡像の設定素データ {
         }
     }
 
-    // 面の位置と許容の幅が有限か、鏡像の設定の範囲内かを確認して、鏡像の設定を作る。
+    // @contract @explain 面の位置と許容の幅が有限か、鏡像の設定の範囲内かを確認して、鏡像の設定を作る。
     pub(super) fn try_to鏡像の設定(&self) -> Result<鏡像の設定, モデルの値の確認Error> {
         let 材料 = 鏡像の設定Parameter::default()
             .with軸(self.軸.to座標軸())

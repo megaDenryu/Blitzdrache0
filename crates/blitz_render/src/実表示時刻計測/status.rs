@@ -1,6 +1,6 @@
-//! 実表示時刻計測の対応状況。非対応の理由を型で区別し、無言の計測省略を防ぐ。
+//! @explain @purpose 実表示時刻計測の対応状況。非対応の理由を型で区別し、無言の計測省略を防ぐ。
 
-/// 物理デバイスが実表示時刻の計測(VK_KHR_present_id + VK_KHR_present_wait)に対応しているか。
+/// @explain @external 物理デバイスが実表示時刻の計測(VK_KHR_present_id + VK_KHR_present_wait)に対応しているか。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 実表示計測状況 {
     要求していない, // レンダラー生成時に計測を要求しなかったため、拡張を有効化していない(既定条件)
@@ -10,7 +10,7 @@ pub enum 実表示計測状況 {
 }
 
 impl 実表示計測状況 {
-    /// 報告文へそのまま載せる説明。
+    /// @explain 報告文へそのまま載せる説明。
     pub fn 名称(self) -> &'static str {
         match self {
             Self::要求していない => "無効(起動時に計測を要求しなかったため拡張を有効化していない)",

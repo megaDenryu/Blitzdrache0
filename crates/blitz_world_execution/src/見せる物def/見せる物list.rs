@@ -1,4 +1,4 @@
-//! ゲームが答えた順を保ち、名前が重ならない見せる物の一覧。
+//! @explain @contract ゲームが答えた順を保ち、名前が重ならない見せる物の一覧。
 
 use std::collections::BTreeSet;
 
@@ -6,7 +6,7 @@ use super::{見せる物, 見せる物Listの生成Error, 見せる物の名前}
 use crate::見せる欄def::{見せる欄, 見せる欄の書き換えの可否Kind};
 use crate::見せる欄への書き込みcommand::{見せる欄への書き込みCommand, 見せる欄への書き込みError};
 
-/// 名前が重ならない見せる物の一覧。ゲームが1回に答える。空でもよい。
+/// @contract 名前が重ならない見せる物の一覧。ゲームが1回に答える。空でもよい。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 見せる物List {
     物list: Vec<見せる物>,
@@ -20,7 +20,7 @@ impl 見せる物List {
         Self { 物list: Vec::new() }
     }
 
-    /// 物の名前の重複を断り、入力の順序を保つ一覧を作る。
+    /// @contract 物の名前の重複を断り、入力の順序を保つ一覧を作る。
     pub fn try_from物list(物list: Vec<見せる物>) -> Result<Self, 見せる物Listの生成Error> {
         let mut 名前set = BTreeSet::new();
         for 物 in &物list {
@@ -31,7 +31,7 @@ impl 見せる物List {
         Ok(Self { 物list })
     }
 
-    /// ゲームが答えた順に見せる物を貸す。
+    /// @explain ゲームが答えた順に見せる物を貸す。
     pub fn 物list(&self) -> &[見せる物] {
         &self.物list
     }
@@ -40,12 +40,12 @@ impl 見せる物List {
         self.物list.iter().find(|物| 物.名前() == 物の名前)
     }
 
-    /// ゲームが最初に答えた見せる物を貸す。一覧が空なら `None` を返す。
+    /// @explain ゲームが最初に答えた見せる物を貸す。一覧が空なら `None` を返す。
     pub fn 先頭の物(&self) -> Option<&見せる物> {
         self.物list.first()
     }
 
-    /// 命令が指す物・欄が一覧にあり、欄が書き換えられ、命令の値が欄の値と同じ種類であることを確認し、書き込み先の欄を貸す。
+    /// @explain @contract 命令が指す物・欄が一覧にあり、欄が書き換えられ、命令の値が欄の値と同じ種類であることを確認し、書き込み先の欄を貸す。
     /// 確認する順は、物・欄・書き換えの可否・値の種類である。値の範囲はゲームだけが知るため、ここでは確認しない。
     pub fn try_find書き込み先の欄(&self, 命令: &見せる欄への書き込みCommand) -> Result<&見せる欄, 見せる欄への書き込みError> {
         let 物 = self.find物(命令.指し先().物の名前()).ok_or_else(|| 命令.to物が無いerror())?;

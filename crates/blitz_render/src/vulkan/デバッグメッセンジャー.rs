@@ -1,4 +1,4 @@
-//! debug utilsメッセンジャー。検証層のエラー・警告を検証カウンタへ集計し、
+//! @explain debug utilsメッセンジャー。検証層のエラー・警告を検証カウンタへ集計し、
 //! メッセージ全文をstderrへ出力する。
 
 use std::ffi::c_void;
@@ -10,7 +10,7 @@ use ash::vk;
 use crate::error::レンダラーError;
 use crate::検証カウンタdef::検証カウンタ;
 
-/// 生成済みのdebug utilsメッセンジャー。破棄まで内部でカウンタのArcを保持する。
+/// @explain 生成済みのdebug utilsメッセンジャー。破棄まで内部でカウンタのArcを保持する。
 pub(crate) struct デバッグメッセンジャー {
     loader: ash::ext::debug_utils::Instance,
     handle: vk::DebugUtilsMessengerEXT,
@@ -28,7 +28,7 @@ impl デバッグメッセンジャー {
             .pfn_user_callback(Some(コールバック))
             .user_data(Arc::as_ptr(&カウンタ保持).cast_mut().cast::<c_void>());
 
-        // 安全性: create_infoのuser_dataはカウンタ保持（このArc）が指す実体のポインタで、
+        // @safety 安全性: create_infoのuser_dataはカウンタ保持（このArc）が指す実体のポインタで、
         // このArcはSelfのフィールドとして破棄処理まで生存する。ここで渡す関数ポインタは
         // extern "system" fnであり、Vulkanローダーが要求するABIに一致する。
         let handle = unsafe { loader.create_debug_utils_messenger(&create_info, None)? };
@@ -39,14 +39,14 @@ impl デバッグメッセンジャー {
     }
 
     pub(crate) fn 破棄する(&self) {
-        // 安全性: handleはSelfが生成した唯一の所有者であり、この呼び出しが
+        // @safety 安全性: handleはSelfが生成した唯一の所有者であり、この呼び出しが
         // インスタンス破棄より必ず先に行われることをレンダラーの破棄順序が保証する。
         unsafe { self.loader.destroy_debug_utils_messenger(self.handle, None) };
     }
 }
 
 unsafe extern "system" fn コールバック(_severity: vk::DebugUtilsMessageSeverityFlagsEXT, _types: vk::DebugUtilsMessageTypeFlagsEXT, data: *const vk::DebugUtilsMessengerCallbackDataEXT<'_>, user_data: *mut c_void) -> vk::Bool32 {
-    // 安全性: dataとuser_dataはVulkanローダーが本コールバックの契約どおりに渡す。
+    // @safety 安全性: dataとuser_dataはVulkanローダーが本コールバックの契約どおりに渡す。
     // user_dataは生成時にArc<AtomicU64>の生ポインタを渡しており、
     // メッセンジャー破棄まで指す先が生存することは呼び出し元が保証する。
     unsafe {

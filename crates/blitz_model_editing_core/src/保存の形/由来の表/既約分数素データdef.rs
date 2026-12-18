@@ -1,4 +1,4 @@
-//! 既約分数の保存の形。約分した分子と分母を、整数で持つ。
+//! @explain 既約分数の保存の形。約分した分子と分母を、整数で持つ。
 
 use std::num::NonZeroU8;
 
@@ -19,7 +19,7 @@ impl 既約分数素データ {
         }
     }
 
-    // 分母が0でないか、分子が分母以下かを確認して、既約分数を作る。
+    // @contract @explain 分母が0でないか、分子が分母以下かを確認して、既約分数を作る。
     pub(crate) fn try_into既約分数(self) -> Result<既約分数, モデルの値の確認Error> {
         let 分母 = NonZeroU8::new(self.分母).ok_or(モデルの値の確認Error::既約分数の分母が0である)?;
         Ok(既約分数::try_from分子と分母(self.分子, 分母)?)

@@ -1,4 +1,4 @@
-//! 第三者のライセンス表示(THIRD-PARTY-NOTICES.html)を cargo-about で作る。対象は配る実行ファイル(エディターの実行ファイルのクレート)の依存である。
+//! @explain @see 第三者のライセンス表示(THIRD-PARTY-NOTICES.html)を cargo-about で作る。対象は配る実行ファイル(エディターの実行ファイルのクレート)の依存である。
 //! 設定と雛形は `installer/notices/` にある。この型は cargo-about の起動だけを持ち、出力から成否を判断するのは作ったライセンス表示の型である。
 //! 参照: megaDenryu/ClipViewer の xtask/src/installer/notices.rs(同じ形に、ワークスペースのクレートを除く照合を足した)。
 
@@ -14,13 +14,13 @@ use super::ワークスペースのクレート名の一覧def::ワークスペ�
 use super::作ったライセンス表示def::作ったライセンス表示;
 use crate::リポジトリのパス::ライセンス表示の設定のパス;
 
-/// ライセンス表示の作り手とは、使えることを確かめた cargo-about と、その設定と雛形フォルダーの組のことである。
+/// @proof ライセンス表示の作り手とは、使えることを確かめた cargo-about と、その設定と雛形フォルダーの組のことである。
 pub(super) struct ライセンス表示の作り手 {
     設定フォルダー: ライセンス表示の設定のパス,
 }
 
 impl ライセンス表示の作り手 {
-    /// cargo-about が使えるかを確かめる。インストーラーの組み立ては長い release のビルドの前にこれを呼び、無いと分かっている状態で待たせない。
+    /// @purpose cargo-about が使えるかを確かめる。インストーラーの組み立ては長い release のビルドの前にこれを呼び、無いと分かっている状態で待たせない。
     pub(super) fn try_find(ルート: &リポジトリルート) -> Result<Self, インストーラーの組み立てError> {
         let 使えるか = ルート.リポジトリルートで起動するcargoのコマンド().args(["about", "--version"]).output().is_ok_and(|結果| 結果.status.success());
         if !使えるか {
@@ -31,7 +31,7 @@ impl ライセンス表示の作り手 {
         })
     }
 
-    /// クレートの依存の第三者のライセンス表示を、リポジトリルートで cargo-about を起動して出力先へ作る。
+    /// @explain クレートの依存の第三者のライセンス表示を、リポジトリルートで cargo-about を起動して出力先へ作る。
     pub(super) fn try_作る(
         &self,
         ルート: &リポジトリルート,

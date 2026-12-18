@@ -1,4 +1,4 @@
-//! アイリスの花を局所の座標で描く。
+//! @explain アイリスの花を局所の座標で描く。
 
 use blitz_design::M不変Data;
 
@@ -10,7 +10,7 @@ use crate::植物::{器官の絵, 基準の長さ, 開き};
 use crate::色::リトグラフの色;
 use crate::補間と乱数::補間;
 
-/// アイリスの花とは、ねじれた蕾から6枚の花弁に開く花の絵のことである。
+/// @explain アイリスの花とは、ねじれた蕾から6枚の花弁に開く花の絵のことである。
 #[derive(Debug, Clone)]
 pub struct アイリスの花 {
     大きさ: f64,
@@ -20,12 +20,12 @@ pub struct アイリスの花 {
 impl M不変Data for アイリスの花 {}
 
 impl アイリスの花 {
-    /// 基準に対する大きさの割合から絵を作る。
+    /// @explain 基準に対する大きさの割合から絵を作る。
     pub const fn from大きさ(大きさ: f64) -> Self {
         Self { 大きさ, 開きの上限: None }
     }
 
-    /// 満開のときの開きの上限を決めた絵を返す。
+    /// @explain 満開のときの開きの上限を決めた絵を返す。
     #[must_use]
     pub const fn with開きの上限(self, 開きの上限: 開き) -> Self {
         Self {

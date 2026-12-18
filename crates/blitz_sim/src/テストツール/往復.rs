@@ -1,4 +1,4 @@
-//! blitz_simの往復の回帰テスト。
+//! @explain blitz_simの往復の回帰テスト。
 
 #[path = "往復/剛体のgpuバッファの読み戻し.rs"]
 mod 剛体のgpuバッファの読み戻し;

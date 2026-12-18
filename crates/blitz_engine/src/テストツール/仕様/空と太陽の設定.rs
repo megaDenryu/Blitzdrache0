@@ -1,4 +1,4 @@
-//! 空と太陽の設定の部品の仕様の回帰テスト。
+//! @purpose @see 空と太陽の設定の部品の仕様の回帰テスト。
 //! 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_描画の準備.md`「4.2 空と太陽の設定の部品」
 
 #![allow(clippy::unwrap_used)]

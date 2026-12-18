@@ -1,4 +1,4 @@
-//! 実の房を局所の座標で描く。
+//! @explain 実の房を局所の座標で描く。
 
 use blitz_design::M不変Data;
 
@@ -10,7 +10,7 @@ use crate::植物::{器官の絵, 基準の長さ, 開き};
 use crate::色::リトグラフの色;
 use crate::補間と乱数::補間;
 
-/// 実の房とは、枝に赤い実が並ぶ房の絵のことである。
+/// @explain 実の房とは、枝に赤い実が並ぶ房の絵のことである。
 #[derive(Debug, Clone)]
 pub struct 実の房 {
     実list: Vec<円>,
@@ -19,7 +19,7 @@ pub struct 実の房 {
 impl M不変Data for 実の房 {}
 
 impl 実の房 {
-    /// 房の付け根からの位置と半径を基準の長さに対する割合で指定した円の列から絵を作る。
+    /// @explain 房の付け根からの位置と半径を基準の長さに対する割合で指定した円の列から絵を作る。
     pub const fn from実list(実list: Vec<円>) -> Self {
         Self { 実list }
     }

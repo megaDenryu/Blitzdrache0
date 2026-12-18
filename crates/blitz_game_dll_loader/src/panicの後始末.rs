@@ -1,4 +1,4 @@
-//! panic の本文を所有する文字列へ写し、payload 自身の破棄の panic も DLL が残っている間に捕まえる。
+//! @explain panic の本文を所有する文字列へ写し、payload 自身の破棄の panic も DLL が残っている間に捕まえる。
 
 use crate::dllの持ち主def::DLLの持ち主;
 use crate::{dllの操作, ゲームのDLLの操作Error};

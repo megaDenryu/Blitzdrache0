@@ -1,4 +1,4 @@
-//! `PUT /api/建物/{建物定義ID}/格子`: 受け取った格子を解いて建物外形カタログを組み直し、
+//! @explain @contract @purpose @coupled `PUT /api/建物/{建物定義ID}/格子`: 受け取った格子を解いて建物外形カタログを組み直し、
 //! 通ったときだけ正本を書き換える。落ちたときは正本も現在のカタログも動かさない。
 //!
 //! 経路の識別子と本文が名乗る識別子の一致を課すのは、保存先ディレクトリ名とファイルの名乗りが
@@ -16,7 +16,7 @@ pub async fn 建物の格子を保存する(State(状態): State<サーバー状
     }
 }
 
-/// 応答は`Response`本体を直接返すと`Result`全体が大きくなるため、拒否応答だけ`Box`で包む
+/// @purpose @external @coupled 応答は`Response`本体を直接返すと`Result`全体が大きくなるため、拒否応答だけ`Box`で包む
 /// (`source_asset_export_post`と同じ規律)。
 fn try_検査して保存する(状態: &サーバー状態, 識別子の文字列: &str, 本文: &[u8]) -> Result<(), Box<Response>> {
     let 格子: 建物の格子 = serde_json::from_slice(本文).map_err(to拒否応答)?;

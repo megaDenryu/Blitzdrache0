@@ -1,4 +1,4 @@
-//! 塗った材質の格子は、保存の形へ書いて読み戻すと同じ値になる。
+//! @contract 塗った材質の格子は、保存の形へ書いて読み戻すと同じ値になる。
 #![allow(clippy::unwrap_used)]
 
 use blitz_editor_core::保存できるファイル;

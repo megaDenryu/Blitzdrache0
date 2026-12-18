@@ -1,4 +1,4 @@
-// クレート名は、パッケージ宣言と依存宣言が名指すクレートの識別子である。
+// @explain クレート名は、パッケージ宣言と依存宣言が名指すクレートの識別子である。
 use std::fmt;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]

@@ -1,11 +1,11 @@
-//! 放射グラデーション。
+//! @explain 放射グラデーション。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use super::{色, 配色点List};
 use crate::幾何::円;
 
-/// 放射グラデーションとは、始めの円から終わりの円へ広がる円の列に沿って、配色点の色を順に混ぜていく塗りのことである。Canvas の `createRadialGradient(x0, y0, r0, x1, y1, r1)` に当たる。
+/// @explain @external 放射グラデーションとは、始めの円から終わりの円へ広がる円の列に沿って、配色点の色を順に混ぜていく塗りのことである。Canvas の `createRadialGradient(x0, y0, r0, x1, y1, r1)` に当たる。
 /// 2つの円の座標と半径は、この塗りで塗るか線を引く操作がその時点で持つ変換の行列で解釈する。
 #[derive(Debug, Clone, PartialEq)]
 pub struct 放射グラデーション {
@@ -26,7 +26,7 @@ impl 放射グラデーション {
         }
     }
 
-    /// 配色点を1つ足したグラデーション。Canvas の `addColorStop(位置, 色)` に当たる。位置は0〜1である。
+    /// @explain @external 配色点を1つ足したグラデーション。Canvas の `addColorStop(位置, 色)` に当たる。位置は0〜1である。
     #[must_use]
     pub fn with配色点(&self, 位置: f64, 色: 色) -> Self {
         Self {
@@ -44,7 +44,7 @@ impl 放射グラデーション {
         self.終わりの円
     }
 
-    /// 位置の昇順に並んだ配色点。
+    /// @explain 位置の昇順に並んだ配色点。
     pub fn 配色点list(&self) -> &配色点List {
         &self.配色点list
     }

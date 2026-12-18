@@ -1,4 +1,4 @@
-//! 型の属性に並ぶ trait のパスを読み、実装の検査と、対応する印から目録へ識別子を渡す式を作る。
+//! @explain @contract 型の属性に並ぶ trait のパスを読み、実装の検査と、対応する印から目録へ識別子を渡す式を作る。
 
 use proc_macro2::TokenStream;
 use quote::{quote, quote_spanned};

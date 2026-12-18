@@ -1,4 +1,4 @@
-// URLとフォルダーを同じOSの命令へ渡す境界。シェルを通さず、起動したプロセスの終了を待たない。
+// @explain @contract URLとフォルダーを同じOSの命令へ渡す境界。シェルを通さず、起動したプロセスの終了を待たない。
 use std::ffi::OsStr;
 use std::process::Command;
 

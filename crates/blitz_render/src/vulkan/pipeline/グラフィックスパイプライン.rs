@@ -1,4 +1,4 @@
-//! 固定機能ステートの組み立てとVkPipelineの生成。頂点入力・TRIANGLE_LIST・深度テスト・
+//! @explain @see 固定機能ステートの組み立てとVkPipelineの生成。頂点入力・TRIANGLE_LIST・深度テスト・
 //! dynamic rendering・動的ビューポート/シザー。頂点入力記述は`頂点入力`、生成結果の取り出しは`finish`に委ねる。
 //! パイプラインレイアウトは呼び出し元が所有するものを借りる(参照: `vulkan::pipeline::layout`)。
 
@@ -16,7 +16,7 @@ use crate::error::レンダラーError;
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
 const 画素段エントリ名: &std::ffi::CStr = c"fragmentMain";
 
-/// 頂点属性の宣言セット。布は接線を消費しないため3属性版を使う(判断54)。
+/// @explain @purpose 頂点属性の宣言セット。布は接線を消費しないため3属性版を使う(判断54)。
 #[derive(Clone, Copy)]
 pub(crate) enum 頂点属性選択 {
     全属性,
@@ -44,7 +44,7 @@ pub(super) fn try_色パスの固定機能を組み立てる(
     let ビューポートstate = vk::PipelineViewportStateCreateInfo::default().viewport_count(1).scissor_count(1);
     let ラスタライズstate = vk::PipelineRasterizationStateCreateInfo::default().polygon_mode(vk::PolygonMode::FILL).cull_mode(vk::CullModeFlags::NONE).line_width(1.0);
     let マルチサンプルstate = vk::PipelineMultisampleStateCreateInfo::default().rasterization_samples(描画先.標本数());
-    // 完全な描き方の第2の添付は動きベクトルである。時間再構成方式に依らず常に2枚を宣言するのは、方式でパイプラインの形を変えないためである(判断e)。
+    // @explain @purpose @contract @external 完全な描き方の第2の添付は動きベクトルである。時間再構成方式に依らず常に2枚を宣言するのは、方式でパイプラインの形を変えないためである(判断e)。
     // 簡単な描き方は色の1枚だけを宣言する。添付の枚数と混合状態の数は、描画先の色の添付の形式の並びから揃えて決める。
     // 注意: 2枚の混合状態は同一でなければならない。independentBlend機能を有効にしていないためである。動きベクトルは2成分の形式であり、
     // 書き込みマスクの残り2成分は存在しないので無視される。今は全描画がブレンド無効だから成立している形であり、
@@ -71,7 +71,7 @@ pub(super) fn try_色パスの固定機能を組み立てる(
         .layout(layout)
         .push_next(&mut rendering情報);
 
-    // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
+    // @safety 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
 
     finish::try_パイプラインを取り出す(生成結果)

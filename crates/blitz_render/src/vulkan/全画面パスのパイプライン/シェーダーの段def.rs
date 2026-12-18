@@ -1,4 +1,4 @@
-//! 全画面パスのシェーダーの段とは、全画面パスのパイプラインの頂点段と画素段へ与える、2つのシェーダーモジュール・画素段の入口の名前・特殊化定数の組のことである。
+//! @explain @purpose @external 全画面パスのシェーダーの段とは、全画面パスのパイプラインの頂点段と画素段へ与える、2つのシェーダーモジュール・画素段の入口の名前・特殊化定数の組のことである。
 //! 3つを1つの型にするのは、どれも段の作成情報(VkPipelineShaderStageCreateInfo)へ入る値であり、段の作成情報を組み立てる1か所だけが一緒に読むためである。
 //! 特殊化定数は頂点段と画素段の両方へ与える。Vulkan はその段のモジュールが宣言していない番号を読み飛ばすため、番号をどちらの段が宣言しているかを呼び出し側が知らなくてよい。
 
@@ -25,7 +25,7 @@ impl<'a> 全画面パスのシェーダーの段<'a> {
         }
     }
 
-    /// GPU境界: 頂点段と画素段の作成情報の並び。段の作成情報は段が持つ特殊化の情報を借りるため、戻りはこの段より長く生きない。
+    /// @explain @contract GPU境界: 頂点段と画素段の作成情報の並び。段の作成情報は段が持つ特殊化の情報を借りるため、戻りはこの段より長く生きない。
     pub(super) fn to_vulkanの段の並び(&self) -> [vk::PipelineShaderStageCreateInfo<'_>; 2] {
         let mut 頂点 = vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::VERTEX).module(self.モジュール.頂点()).name(頂点エントリ名);
         let mut 画素段 = vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::FRAGMENT).module(self.モジュール.画素段()).name(self.画素段エントリ名);

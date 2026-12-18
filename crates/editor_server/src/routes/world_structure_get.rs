@@ -1,4 +1,4 @@
-//! `GET /api/大域世界/構造`: 保存済みの大域世界構造を返す。未保存なら200番でJSONの`null`を返す。
+//! @explain @contract `GET /api/大域世界/構造`: 保存済みの大域世界構造を返す。未保存なら200番でJSONの`null`を返す。
 
 use axum::{Json, extract::State, response::IntoResponse, response::Response};
 

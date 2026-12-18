@@ -1,4 +1,4 @@
-//! JSONの書き方: 保存の形のバージョンを付けて書くときの、JSON の整え方の選択肢。
+//! @explain JSONの書き方: 保存の形のバージョンを付けて書くときの、JSON の整え方の選択肢。
 
 use blitz_design::{MValueObject, M不変Data};
 

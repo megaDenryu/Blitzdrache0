@@ -1,4 +1,4 @@
-//! ドラッグの始めに決める対象と、その対象を描く仮の移動。
+//! @explain ドラッグの始めに決める対象と、その対象を描く仮の移動。
 use blitz_model_editing_core::{UVの移動量, 面の角の番号, 面の角の識別子};
 use std::collections::BTreeSet;
 
@@ -31,7 +31,7 @@ impl 動かす面の角 {
     }
 }
 
-/// 押したときに決めた面の角を、現在の移動量で描くための借用。
+/// @explain 押したときに決めた面の角を、現在の移動量で描くための借用。
 #[derive(Clone, Copy)]
 pub(super) struct UVの仮の移動<'途中> {
     面の角: &'途中 動かす面の角,

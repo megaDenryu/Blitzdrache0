@@ -1,11 +1,11 @@
-//! 会話の行の表示用の素データ: 会話の行1つの通信の形。話者と文と、声の有無を持つ。
+//! @explain 会話の行の表示用の素データ: 会話の行1つの通信の形。話者と文と、声の有無を持つ。
 
 use blitz_person_editing_core::{会話の行, 声の有無Kind};
 use serde::Serialize;
 
 use crate::声の有無の素データkind::声の有無の素データKind;
 
-/// 会話の行の表示用の素データとは、ブラウザへ送る、会話の行1つの話者の名前と台詞の文と、その行の声のファイルの有無のことである。
+/// @explain 会話の行の表示用の素データとは、ブラウザへ送る、会話の行1つの話者の名前と台詞の文と、その行の声のファイルの有無のことである。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 会話の行の表示用の素データ {

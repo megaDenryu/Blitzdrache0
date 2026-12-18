@@ -1,4 +1,4 @@
-//! インストーラーの組み立て(cargo xtask installer)が Inno Setup へ渡す版の取り決めを確かめる。
+//! @contract @external @see インストーラーの組み立て(cargo xtask installer)が Inno Setup へ渡す版の取り決めを確かめる。
 //! 参照: `_doc/設計/ネイティブ版エディター基盤.md`「判断9」。インストーラーの版はワークスペースの版(Cargo.toml)から取る
 
 use crate::インストーラーの組み立て::エディターのバージョンdef::エディターのバージョン;

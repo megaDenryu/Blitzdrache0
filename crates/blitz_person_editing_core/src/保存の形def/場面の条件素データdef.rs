@@ -1,4 +1,4 @@
-//! 会話の場面の条件の保存の形。
+//! @explain 会話の場面の条件の保存の形。
 
 use blitz_progress::時間帯の名前;
 use serde::{Deserialize, Serialize};
@@ -16,7 +16,7 @@ pub(super) struct 場面の条件素データ {
 }
 
 impl 場面の条件素データ {
-    // どの進行にも合う条件は、欄を1つも持たない素データになり、`{}` と書かれる。
+    // @explain どの進行にも合う条件は、欄を1つも持たない素データになり、`{}` と書かれる。
     pub(super) fn from場面の条件(条件: &場面の条件) -> Self {
         let 時間帯list = (!条件.時間帯list().is_empty()).then(|| 改行なしで書く::new(条件.時間帯list().iter().map(|時間帯| 時間帯.文字列().to_owned()).collect::<Vec<String>>()));
         Self {
@@ -25,7 +25,7 @@ impl 場面の条件素データ {
         }
     }
 
-    // 場面の位置は、場面の配列の中の0から数えた位置であり、失敗した欄の名前に添える。
+    // @explain 場面の位置は、場面の配列の中の0から数えた位置であり、失敗した欄の名前に添える。
     pub(super) fn try_into場面の条件(self, 場面の位置: usize) -> Result<場面の条件, 人物定義のreadError> {
         let 欄の名前 = format!("場面{}の条件の時間帯", 場面の位置 + 1);
         let 章 = match self.章 {

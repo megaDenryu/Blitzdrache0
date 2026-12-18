@@ -1,4 +1,4 @@
-//! 多重散乱生成パスが束縛するディスクリプタ。binding0が大気媒体のシェーダー定数、binding1が読む側の透過率のベイク済み画像、
+//! @explain @purpose 多重散乱生成パスが束縛するディスクリプタ。binding0が大気媒体のシェーダー定数、binding1が読む側の透過率のベイク済み画像、
 //! binding2が書き込み先の多重散乱のベイク済み画像である。
 //! 透過率のベイク済み画像をストレージ画像でなくサンプラー付きで読むのは、経路の標本点ごとに任意のUVを参照し、
 //! テクセルの間を補間する必要があるためである(CPU正本の透過率表も同じ双一次補間を行う)。
@@ -21,7 +21,7 @@ pub(super) struct 多重散乱ディスクリプタ {
     set一覧: [宣言から割り当てたセット<3>; 進行中フレーム数],
 }
 
-/// ディスクリプタが結ぶ束縛先。透過率のベイク済み画像と多重散乱のベイク済み画像のビューを取り違えないよう名前で受け取る。
+/// @purpose ディスクリプタが結ぶ束縛先。透過率のベイク済み画像と多重散乱のベイク済み画像のビューを取り違えないよう名前で受け取る。
 pub(super) struct 多重散乱の束縛先<'a> {
     pub(super) シェーダー定数一覧: &'a [vk::Buffer; 進行中フレーム数],
     pub(super) 透過率ビュー: vk::ImageView,
@@ -38,7 +38,7 @@ impl 多重散乱ディスクリプタ {
     }
 
     pub(super) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・layout・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
+        // @safety 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・layout・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
         unsafe {
             device.destroy_descriptor_pool(self.pool, None);
             device.destroy_sampler(self.sampler, None);

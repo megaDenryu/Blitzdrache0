@@ -1,4 +1,4 @@
-//! 次の描画の時期: UIを描くウインドウが、イベントループが眠る前に答える、次に描くのはいつかの区別。
+//! @explain 次の描画の時期: UIを描くウインドウが、イベントループが眠る前に答える、次に描くのはいつかの区別。
 
 use std::time::Instant;
 
@@ -9,7 +9,7 @@ use winit::event_loop::ControlFlow;
 pub enum 次の描画の時期Result {
     直ちに,
     時刻まで待つ(Instant),
-    /// 描く理由が無いので、出来事を待つ。
+    /// @explain 描く理由が無いので、出来事を待つ。
     予定なし,
 }
 
@@ -18,7 +18,7 @@ impl MValueObject for 次の描画の時期Result {}
 impl MResult for 次の描画の時期Result {}
 
 impl 次の描画の時期Result {
-    /// 描く時刻から作る。時刻が無ければ予定なし。時刻が今以前なら直ちに、今より後ならその時刻まで待つ。
+    /// @explain 描く時刻から作る。時刻が無ければ予定なし。時刻が今以前なら直ちに、今より後ならその時刻まで待つ。
     pub fn from描く時刻(時刻: Option<Instant>, 今: Instant) -> Self {
         match 時刻 {
             Some(描く時刻) if 描く時刻 <= 今 => Self::直ちに,
@@ -27,7 +27,7 @@ impl 次の描画の時期Result {
         }
     }
 
-    /// 2つの時期のうち早い方。直ちにが最も早く、時刻まで待つは早い時刻の方が早く、予定なしは他方の時期を妨げない。
+    /// @explain 2つの時期のうち早い方。直ちにが最も早く、時刻まで待つは早い時刻の方が早く、予定なしは他方の時期を妨げない。
     #[must_use]
     pub fn 早い方を選ぶ(self, ほか: Self) -> Self {
         match (self, ほか) {
@@ -42,7 +42,7 @@ impl 次の描画の時期Result {
         matches!(self, Self::直ちに)
     }
 
-    /// イベントループが眠るときの流れの指定。時刻まで待つならその時刻まで眠り、直ちに描くときと描く理由が無いときは出来事を待つ。
+    /// @explain イベントループが眠るときの流れの指定。時刻まで待つならその時刻まで眠り、直ちに描くときと描く理由が無いときは出来事を待つ。
     pub fn toイベントループの流れ(&self) -> ControlFlow {
         match self {
             Self::直ちに | Self::予定なし => ControlFlow::Wait,

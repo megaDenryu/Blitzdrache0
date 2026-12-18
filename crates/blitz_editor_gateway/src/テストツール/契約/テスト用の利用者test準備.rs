@@ -1,4 +1,4 @@
-//! テスト用の利用者の準備。ブラウザの代わりに、Origin を付けずに Host だけを付けた要求で、ゲートウェイの入口を JSON で読み書きし、変更の通知の WebSocket へつなぐ。
+//! @explain テスト用の利用者の準備。ブラウザの代わりに、Origin を付けずに Host だけを付けた要求で、ゲートウェイの入口を JSON で読み書きし、変更の通知の WebSocket へつなぐ。
 #![allow(clippy::unwrap_used)]
 
 use std::net::SocketAddr;
@@ -29,17 +29,17 @@ impl テスト用の利用者 {
         Self { 接続先 }
     }
 
-    /// GET の入口を読む。
+    /// @explain GET の入口を読む。
     pub(crate) fn 読む(&self, 経路: &str) -> 本文をjsonで読んだ応答 {
         self.送る(self.要求(要求の種類::ふつうの要求, 経路))
     }
 
-    /// POST の入口へ JSON の本文を送る。
+    /// @explain POST の入口へ JSON の本文を送る。
     pub(crate) fn 書く(&self, 経路: &str, 本文: &serde_json::Value) -> 本文をjsonで読んだ応答 {
         self.本文の文字列を書く(経路, &本文.to_string())
     }
 
-    /// POST の入口へ、本文の文字列をそのまま送る。JSON として読めない本文を送るときに使う。
+    /// @explain POST の入口へ、本文の文字列をそのまま送る。JSON として読めない本文を送るときに使う。
     pub(crate) fn 本文の文字列を書く(&self, 経路: &str, 本文: &str) -> 本文をjsonで読んだ応答 {
         self.送る(self.要求(要求の種類::ふつうの要求, 経路).with方法(要求の方法::Post).with本文(Some(本文.to_string())))
     }

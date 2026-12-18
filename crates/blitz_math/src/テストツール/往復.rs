@@ -1,4 +1,4 @@
-//! blitz_mathの往復の回帰テスト。
+//! @contract blitz_mathの往復の回帰テスト。
 
 #[path = "往復/二段の位置と位置.rs"]
 mod 二段の位置と位置;

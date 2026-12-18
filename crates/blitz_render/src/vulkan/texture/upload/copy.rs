@@ -1,4 +1,4 @@
-//! bufferからimageへのコピー領域の組み立てと発行。担当する工程は「ステージングバッファの中身をどの段のどの範囲へ写すかを
+//! @explain @external @purpose bufferからimageへのコピー領域の組み立てと発行。担当する工程は「ステージングバッファの中身をどの段のどの範囲へ写すかを
 //! 決めて1回のコピーコマンドとして積む」ことであり、受け取るのは積み先のコマンドバッファと画像と素材、返すものは無い。
 //!
 //! 注意: 圧縮形式のコピー領域は、Vulkanが定める2つの規則を守る必要がある。1つは、コピーする範囲の寸法がブロックの一辺の
@@ -18,14 +18,14 @@ pub(super) fn 原寸の段を画像へコピーする(積み先: GPU命令の積
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
     let 領域 = toコピー領域(0, 0, 幅, 高さ);
-    // 安全性: command_bufferは積み込み中。imageはTRANSFER_DST_OPTIMALへ切り替え済み。
+    // @safety 安全性: command_bufferは積み込み中。imageはTRANSFER_DST_OPTIMALへ切り替え済み。
     // ステージングバッファは呼び出し元が原寸の画素列と同じ長さで確保・書き込み済み。
     unsafe {
         device.cmd_copy_buffer_to_image(command_buffer, ステージングバッファ, image, vk::ImageLayout::TRANSFER_DST_OPTIMAL, &[領域]);
     }
 }
 
-/// 素材が運ぶ全段を、段0から順に並べたステージングバッファの中身から1回のコマンドで写す。
+/// @explain 素材が運ぶ全段を、段0から順に並べたステージングバッファの中身から1回のコマンドで写す。
 pub(super) fn 全段を画像へコピーする(積み先: GPU命令の積み先<'_>, ステージングバッファ: vk::Buffer, image: vk::Image, 素材: &テクスチャ素材) {
     let device = 積み先.論理デバイス();
     let command_buffer = 積み先.コマンドバッファ();
@@ -38,14 +38,14 @@ pub(super) fn 全段を画像へコピーする(積み先: GPU命令の積み先
         let 段のバイト数 = vk::DeviceSize::try_from(バイト列.len()).unwrap_or_else(|_| panic!("縮小段{段番号}のバイト数が64ビットに収まらない"));
         開始位置 += 段のバイト数;
     }
-    // 安全性: command_bufferは積み込み中。imageは全レベルがTRANSFER_DST_OPTIMALへ切り替え済み。
+    // @safety 安全性: command_bufferは積み込み中。imageは全レベルがTRANSFER_DST_OPTIMALへ切り替え済み。
     // 領域一覧の開始位置と長さの総和は、呼び出し元が同じ段の列から確保・書き込んだステージングバッファの容量に一致する。
     unsafe {
         device.cmd_copy_buffer_to_image(command_buffer, ステージングバッファ, image, vk::ImageLayout::TRANSFER_DST_OPTIMAL, &領域一覧);
     }
 }
 
-/// バッファ内の並びに隙間を作らないため、行の長さと高さを0にして「範囲の寸法どおりに詰まっている」ことを表す。
+/// @explain @purpose バッファ内の並びに隙間を作らないため、行の長さと高さを0にして「範囲の寸法どおりに詰まっている」ことを表す。
 fn toコピー領域(開始位置: vk::DeviceSize, 段番号: u32, 段の幅: u32, 段の高さ: u32) -> vk::BufferImageCopy {
     vk::BufferImageCopy::default()
         .buffer_offset(開始位置)

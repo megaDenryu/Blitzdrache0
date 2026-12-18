@@ -1,4 +1,4 @@
-//! 重ね描きの線と三角形の2本のグラフィックスパイプラインと、2本が共有するパイプラインレイアウト。
+//! @explain 重ね描きの線と三角形の2本のグラフィックスパイプラインと、2本が共有するパイプラインレイアウト。
 //! 2本は描き方(線か三角形か)だけが違い、シェーダー・頂点形式・プッシュ定数・ディスクリプタは同じである。
 //! 深度の比較は画素段が行うため、深度の添付を持たず、深度の検査もしない。色は透過で重ね、不透明度255で下の絵を完全に覆う。
 //! 呼ばれるのはレンダラー生成時の1回だけであり、途中で失敗したら作ったものをその場で片付ける。1本ぶんの固定機能の組み立ては`固定機能の組み立て`にある。
@@ -26,7 +26,7 @@ impl 重ね描きのパイプライン {
         let 頂点モジュール = match 確保係.try_シェーダーモジュールを生成する(シェーダー.頂点コード()) {
             Ok(値) => 値,
             Err(エラー) => {
-                // 安全性: layoutはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: layoutはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_pipeline_layout(layout, None) };
                 return Err(エラー);
             }
@@ -34,7 +34,7 @@ impl 重ね描きのパイプライン {
         let 画素段モジュール = match 確保係.try_シェーダーモジュールを生成する(シェーダー.画素段コード()) {
             Ok(値) => 値,
             Err(エラー) => {
-                // 安全性: 頂点モジュールとlayoutはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 頂点モジュールとlayoutはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe {
                     device.destroy_shader_module(頂点モジュール, None);
                     device.destroy_pipeline_layout(layout, None);
@@ -44,7 +44,7 @@ impl 重ね描きのパイプライン {
         };
         let モジュール = [頂点モジュール, 画素段モジュール];
         let 結果 = try_パイプラインの組を作る(device, 色形式, layout, モジュール);
-        // 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
+        // @safety 安全性: モジュールはパイプライン生成呼び出しの間だけ必要で、生成後は破棄してよい。
         unsafe {
             device.destroy_shader_module(頂点モジュール, None);
             device.destroy_shader_module(画素段モジュール, None);
@@ -52,16 +52,16 @@ impl 重ね描きのパイプライン {
         match 結果 {
             Ok([線, 三角形]) => Ok(Self { 線, 三角形, layout }),
             Err(エラー) => {
-                // 安全性: パイプラインの生成に失敗したため、layoutを参照するパイプラインは存在しない。
+                // @safety 安全性: パイプラインの生成に失敗したため、layoutを参照するパイプラインは存在しない。
                 unsafe { device.destroy_pipeline_layout(layout, None) };
                 Err(エラー)
             }
         }
     }
 
-    /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。
+    /// @contract 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。
     pub(super) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: 3つのハンドルはSelfが唯一の所有者であり、GPU側の使用は完了している。
+        // @safety 安全性: 3つのハンドルはSelfが唯一の所有者であり、GPU側の使用は完了している。
         unsafe {
             device.destroy_pipeline(self.線, None);
             device.destroy_pipeline(self.三角形, None);
@@ -75,17 +75,17 @@ fn try_レイアウトを作る(device: &ash::Device, 深度のレイアウト: 
     let 範囲一覧 = [vk::PushConstantRange::default().stage_flags(vk::ShaderStageFlags::VERTEX | vk::ShaderStageFlags::FRAGMENT).offset(0).size(バイト長)];
     let セットのレイアウト一覧 = [深度のレイアウト];
     let 情報 = vk::PipelineLayoutCreateInfo::default().set_layouts(&セットのレイアウト一覧).push_constant_ranges(&範囲一覧);
-    // 安全性: deviceは生成済みで有効。情報は本関数内で構築した値のみを参照する。
+    // @safety 安全性: deviceは生成済みで有効。情報は本関数内で構築した値のみを参照する。
     Ok(unsafe { device.create_pipeline_layout(&情報, None)? })
 }
 
-/// 線と三角形の順に2本を作る。どちらかが失敗したら、作れた方を片付けてからエラーを返す。
+/// @explain @contract 線と三角形の順に2本を作る。どちらかが失敗したら、作れた方を片付けてからエラーを返す。
 fn try_パイプラインの組を作る(device: &ash::Device, 色形式: vk::Format, layout: vk::PipelineLayout, モジュール: [vk::ShaderModule; 2]) -> Result<[vk::Pipeline; 2], レンダラーError> {
     let 線 = 固定機能の組み立て::try_描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::LINE_LIST)?;
     match 固定機能の組み立て::try_描き方を決めて作る(device, 色形式, layout, モジュール, vk::PrimitiveTopology::TRIANGLE_LIST) {
         Ok(三角形) => Ok([線, 三角形]),
         Err(エラー) => {
-            // 安全性: 線のパイプラインはこのスコープの唯一の所有者で、以降使用しない。
+            // @safety 安全性: 線のパイプラインはこのスコープの唯一の所有者で、以降使用しない。
             unsafe { device.destroy_pipeline(線, None) };
             Err(エラー)
         }

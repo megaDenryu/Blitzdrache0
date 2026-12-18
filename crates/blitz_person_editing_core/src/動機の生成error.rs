@@ -1,4 +1,4 @@
-//! 動機を作れなかったときの失敗。
+//! @explain 動機を作れなかったときの失敗。
 
 use blitz_design::{MValueObject, M不変Data};
 

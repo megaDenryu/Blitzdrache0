@@ -1,4 +1,4 @@
-//! PE(Portable Executable。Windows の実行ファイルと DLL の形式)の公開表と取り込みの表の読み取り。
+//! @explain @contract @purpose @see @external PE(Portable Executable。Windows の実行ファイルと DLL の形式)の公開表と取り込みの表の読み取り。
 //! 受け取るのはファイルのバイト列、返すのは公開表の名前の数と公開のアドレスの数、通常の取り込みの表に出る DLL の名前の並びである。
 //!
 //! std だけで読む。範囲の外を指す値・途中で切れた表・対応しない形(32ビットなど)は、合格にせず型付きエラーで返す。

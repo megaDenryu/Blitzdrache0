@@ -1,4 +1,4 @@
-//! 手書きの HTTP の利用者: 標準ライブラリの TcpStream へ HTTP の要求(Host を付けた GET と POST・JSON の本文)を手で書いて送り、状態の番号と本文を読む。
+//! @explain @external 手書きの HTTP の利用者: 標準ライブラリの TcpStream へ HTTP の要求(Host を付けた GET と POST・JSON の本文)を手で書いて送り、状態の番号と本文を読む。
 //! 要求ごとに接続を作り、`Connection: close` で応答の終わりまで読む。経路の日本語は大文字のパーセント符号にする(ブラウザと同じ)。
 
 use std::io::{self, Read, Write};
@@ -7,10 +7,10 @@ use std::time::Duration;
 
 use super::確認の失敗def::確認の失敗;
 
-/// 応答を待つ上限。エディターは画面なしで要求を数ミリ秒で返すため、これを超えたら止まっているとみなす。
+/// @purpose 応答を待つ上限。エディターは画面なしで要求を数ミリ秒で返すため、これを超えたら止まっているとみなす。
 const 応答を待つ時間: Duration = Duration::from_secs(10);
 
-/// 受け取った応答とは、HTTP の応答の状態の番号と本文のことである。
+/// @explain 受け取った応答とは、HTTP の応答の状態の番号と本文のことである。
 pub(super) struct 受け取った応答 {
     状態の番号: u16,
     本文: String,
@@ -21,12 +21,12 @@ impl 受け取った応答 {
         &self.本文
     }
 
-    /// 状態の番号が 200 なら応答をそのまま返し、そうでなければ何をしたかと本文を添えて失敗にする。
+    /// @explain 状態の番号が 200 なら応答をそのまま返し、そうでなければ何をしたかと本文を添えて失敗にする。
     pub(super) fn check成功(self, 何をしたか: &str) -> Result<Self, 確認の失敗> {
         self.check状態の番号(200, 何をしたか)
     }
 
-    /// 状態の番号が期待どおりなら応答をそのまま返し、そうでなければ何をしたかと本文を添えて失敗にする。断られることを確かめる筋書きが使う。
+    /// @explain 状態の番号が期待どおりなら応答をそのまま返し、そうでなければ何をしたかと本文を添えて失敗にする。断られることを確かめる筋書きが使う。
     pub(super) fn check状態の番号(self, 期待: u16, 何をしたか: &str) -> Result<Self, 確認の失敗> {
         if self.状態の番号 == 期待 {
             return Ok(self);
@@ -34,7 +34,7 @@ impl 受け取った応答 {
         Err(確認の失敗::応答が想定と違う(format!("{何をしたか}が状態の番号 {} を返した(期待は {期待}。本文: {})", self.状態の番号, self.本文)))
     }
 
-    /// 本文に断片が含まれることを確かめる。含まれなければ、確かめたことと本文を添えて失敗にする。
+    /// @explain 本文に断片が含まれることを確かめる。含まれなければ、確かめたことと本文を添えて失敗にする。
     pub(super) fn check本文に含まれる(&self, 断片: &str, 確かめたこと: &str) -> Result<(), 確認の失敗> {
         if self.本文.contains(断片) {
             return Ok(());
@@ -43,7 +43,7 @@ impl 受け取った応答 {
     }
 }
 
-/// 手書きの HTTP の利用者とは、1つの接続先へ要求を送る利用者のことである。
+/// @explain 手書きの HTTP の利用者とは、1つの接続先へ要求を送る利用者のことである。
 pub(super) struct 手書きのhttpの送り手 {
     接続先: SocketAddr,
 }
@@ -53,12 +53,12 @@ impl 手書きのhttpの送り手 {
         Self { 接続先 }
     }
 
-    /// GET で経路を読む。
+    /// @explain GET で経路を読む。
     pub(super) fn try_読む(&self, 経路: &str) -> io::Result<受け取った応答> {
         self.try_送る("GET", 経路, None)
     }
 
-    /// POST で JSON の本文を書く。
+    /// @explain POST で JSON の本文を書く。
     pub(super) fn try_書く(&self, 経路: &str, 本文: &str) -> io::Result<受け取った応答> {
         self.try_送る("POST", 経路, Some(本文))
     }
@@ -71,7 +71,7 @@ impl 手書きのhttpの送り手 {
             行list.push("Content-Type: application/json".to_string());
             行list.push(format!("Content-Length: {}", 本文.len()));
         }
-        // ヘッダーの後の空の行で区切り、本文を続ける。HTTP の行の区切りは CR と LF の2バイトである。
+        // @external @explain ヘッダーの後の空の行で区切り、本文を続ける。HTTP の行の区切りは CR と LF の2バイトである。
         let mut 文面: String = 行list.into_iter().map(|行| 行 + "\r\n").collect();
         文面.push_str("\r\n");
         文面.push_str(本文.unwrap_or(""));
@@ -82,7 +82,7 @@ impl 手書きのhttpの送り手 {
     }
 }
 
-// 状態行の2つ目の語を状態の番号とし、ヘッダーの後の空の行より後ろを本文とする。
+// @explain 状態行の2つ目の語を状態の番号とし、ヘッダーの後の空の行より後ろを本文とする。
 fn 読み取った応答(文面: &str) -> io::Result<受け取った応答> {
     let 壊れている = || io::Error::new(io::ErrorKind::InvalidData, format!("HTTP の応答として読めない: {文面}"));
     let (ヘッダー, 本文) = 文面.split_once("\r\n\r\n").ok_or_else(壊れている)?;
@@ -90,7 +90,7 @@ fn 読み取った応答(文面: &str) -> io::Result<受け取った応答> {
     Ok(受け取った応答 { 状態の番号, 本文: 本文.to_string() })
 }
 
-// 経路の ASCII でないバイトを、大文字のパーセント符号にする。ASCII の文字はそのまま書く。
+// @explain 経路の ASCII でないバイトを、大文字のパーセント符号にする。ASCII の文字はそのまま書く。
 fn 符号化した経路(経路: &str) -> String {
     経路.bytes().map(|バイト| if バイト.is_ascii() { char::from(バイト).to_string() } else { format!("%{バイト:02X}") }).collect()
 }

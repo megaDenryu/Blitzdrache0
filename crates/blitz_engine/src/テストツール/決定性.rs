@@ -1,4 +1,4 @@
-//! blitz_engineの決定性の回帰テスト。
+//! @purpose blitz_engineの決定性の回帰テスト。
 
 #[path = "決定性/ストリーミングの固定経路.rs"]
 mod ストリーミングの固定経路;

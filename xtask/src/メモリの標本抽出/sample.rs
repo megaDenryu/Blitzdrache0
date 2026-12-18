@@ -1,4 +1,4 @@
-//! PowerShellのプロセス情報とGPU Process Memoryカウンターを1標本へ変換する。
+//! @external @explain PowerShellのプロセス情報とGPU Process Memoryカウンターを1標本へ変換する。
 
 use std::process::Command;
 use std::time::Duration;
@@ -45,7 +45,7 @@ impl メモリ標本 {
     }
 }
 
-/// 実行中に観測した最大値。呼出し側が表へ載せるのはこの3つだけであり、標本の列そのものは渡さない。
+/// @contract 実行中に観測した最大値。呼出し側が表へ載せるのはこの3つだけであり、標本の列そのものは渡さない。
 #[derive(Clone, Copy)]
 pub(crate) struct メモリ最大 {
     pub(crate) ワーキングセットのメビバイト数: f64,

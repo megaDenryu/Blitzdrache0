@@ -1,4 +1,4 @@
-//! 高さ場の高さlistで、格子点を指す番号。
+//! @explain 高さ場の高さlistで、格子点を指す番号。
 use blitz_design::{MValueObject, M不変Data};
 
 #[derive(Debug, Clone, Copy, PartialEq)]

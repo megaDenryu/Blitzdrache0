@@ -1,4 +1,4 @@
-//! `PUT /api/マテリアル台帳`: 受け取ったJSONを検証して保存する。
+//! @explain @purpose @external @coupled `PUT /api/マテリアル台帳`: 受け取ったJSONを検証して保存する。
 //! `Bytes`で受けて手動でJSON解釈するのは、axumの`Json`抽出子が返す拒否応答の形を
 //! `{種別, 説明}`へ揃えるため(手本: `world_structure_put`)。
 

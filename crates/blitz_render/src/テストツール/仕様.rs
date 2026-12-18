@@ -1,4 +1,4 @@
-//! blitz_render の仕様の回帰テスト。
+//! @explain blitz_render の仕様の回帰テスト。
 
 #[path = "仕様/点光源の宣言test準備.rs"]
 mod 点光源の宣言test準備;

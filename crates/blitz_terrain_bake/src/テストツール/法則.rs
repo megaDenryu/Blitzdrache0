@@ -1,4 +1,4 @@
-//! blitz_terrain_bakeの法則の回帰テスト。
+//! @explain blitz_terrain_bakeの法則の回帰テスト。
 
 #[path = "法則/スカートの複製.rs"]
 mod スカートの複製;

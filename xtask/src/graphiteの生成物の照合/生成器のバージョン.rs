@@ -1,4 +1,4 @@
-//! Graphiteの生成器(`cargo-graphite`)の版を、Cargo.lock が固定した graphite の版へ結び付ける確かめ。
+//! @explain @purpose @external Graphiteの生成器(`cargo-graphite`)の版を、Cargo.lock が固定した graphite の版へ結び付ける確かめ。
 //! 受け取るのは Cargo.lock の本文と、cargo が入れた道具を記録するファイル(`<cargoフォルダー>/.crates.toml`)の本文、返すのは一致か食い違いである。
 //!
 //! 生成器は自分の版を答える口(`--version` のような引数)を持たないため、生成器そのものには尋ねない。代わりに、`cargo install` が
@@ -8,7 +8,7 @@
 
 const 生成器のリポジトリ: &str = "https://github.com/megaDenryu/Graphite";
 
-/// Cargo.lock が固定した graphite のコミット(40桁の16進)。
+/// @explain Cargo.lock が固定した graphite のコミット(40桁の16進)。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Graphiteの固定バージョン(String);
 
@@ -20,7 +20,7 @@ pub(crate) enum 生成器のバージョンの食い違い {
 }
 
 impl Graphiteの固定バージョン {
-    /// Cargo.lock の本文から、名前が graphite の包みの `source` の `#` の後ろのコミットを読む。git から取っていなければ無しである。
+    /// @explain Cargo.lock の本文から、名前が graphite の包みの `source` の `#` の後ろのコミットを読む。git から取っていなければ無しである。
     pub(crate) fn 依存のバージョンを固定したファイルの本文から読む(本文: &str) -> Option<Self> {
         let mut graphiteの包みか = false;
         for 行 in 本文.lines().map(str::trim) {
@@ -35,12 +35,12 @@ impl Graphiteの固定バージョン {
         None
     }
 
-    /// この版の生成器を入れる(入れ直す)コマンド。同じ名前の道具が別の出どころで入っていても置き換えるため `--force` を付ける。
+    /// @purpose この版の生成器を入れる(入れ直す)コマンド。同じ名前の道具が別の出どころで入っていても置き換えるため `--force` を付ける。
     pub(crate) fn 生成器を入れるコマンド(&self) -> String {
         format!("cargo install --git {生成器のリポジトリ} --rev {} graphite-cli --force", self.コミット())
     }
 
-    /// 入れた道具の記録の本文から graphite-cli の出どころを探し、そのコミットがこの版と一致するかを確かめる。
+    /// @explain 入れた道具の記録の本文から graphite-cli の出どころを探し、そのコミットがこの版と一致するかを確かめる。
     pub(crate) fn check入れた生成器(&self, 記録の本文: &str) -> Result<(), 生成器のバージョンの食い違い> {
         let Some(出どころ) = 記録の本文.lines().find_map(graphite_cliの出どころ) else {
             return Err(生成器のバージョンの食い違い::記録に生成器が無い);
@@ -61,7 +61,7 @@ impl Graphiteの固定バージョン {
     }
 }
 
-// 記録の1行 `"graphite-cli 0.1.0 (<出どころ>)" = [...]` から、括弧の中の出どころを取り出す。
+// @external 記録の1行 `"graphite-cli 0.1.0 (<出どころ>)" = [...]` から、括弧の中の出どころを取り出す。
 fn graphite_cliの出どころ(行: &str) -> Option<&str> {
     let 残り = 行.trim().strip_prefix("\"graphite-cli ")?;
     let 開き = 残り.find('(')?;
@@ -69,7 +69,7 @@ fn graphite_cliの出どころ(行: &str) -> Option<&str> {
     残り.get(開き + 1..閉じ)
 }
 
-// `git+<リポジトリ>...#<コミット>` の形の出どころから、コミットを取り出す。git 以外の出どころは無しである。
+// @explain `git+<リポジトリ>...#<コミット>` の形の出どころから、コミットを取り出す。git 以外の出どころは無しである。
 fn git由来のコミット(出どころ: &str) -> Option<&str> {
     出どころ.strip_prefix("git+")?.rsplit_once('#').map(|(_, コミット)| コミット)
 }

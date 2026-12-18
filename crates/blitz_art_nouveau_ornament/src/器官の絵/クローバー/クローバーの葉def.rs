@@ -1,4 +1,4 @@
-//! クローバーの葉を局所の座標で描く。
+//! @explain クローバーの葉を局所の座標で描く。
 
 use blitz_design::M不変Data;
 
@@ -10,7 +10,7 @@ use crate::色::{リトグラフの色, 放射グラデーション, 色};
 use crate::補間と乱数::{行き過ぎの量, 補間};
 use std::f64::consts::TAU;
 
-/// クローバーの葉とは、ハート形の小葉が3枚並ぶ葉の絵のことである。
+/// @explain クローバーの葉とは、ハート形の小葉が3枚並ぶ葉の絵のことである。
 #[derive(Debug, Clone)]
 pub struct クローバーの葉 {
     大きさ: f64,
@@ -20,12 +20,12 @@ pub struct クローバーの葉 {
 impl M不変Data for クローバーの葉 {}
 
 impl クローバーの葉 {
-    /// 基準に対する大きさの割合から絵を作る。
+    /// @explain 基準に対する大きさの割合から絵を作る。
     pub const fn from大きさ(大きさ: f64) -> Self {
         Self { 大きさ, 色の順のずれ: 0 }
     }
 
-    /// 小葉へ配る色の順を指定の数だけずらした絵を返す。
+    /// @explain 小葉へ配る色の順を指定の数だけずらした絵を返す。
     #[must_use]
     pub const fn with色の順のずれ(self, 色の順のずれ: u32) -> Self {
         Self { 色の順のずれ, ..self }

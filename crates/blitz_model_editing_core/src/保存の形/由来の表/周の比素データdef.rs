@@ -1,4 +1,4 @@
-//! 周の比の保存の形。一周を1とした既約分数で持つ。
+//! @explain 周の比の保存の形。一周を1とした既約分数で持つ。
 
 use serde::{Deserialize, Serialize};
 
@@ -17,7 +17,7 @@ impl 周の比素データ {
         }
     }
 
-    // 1は0と同じ場所なので、値が1のものは周の比として断る。
+    // @contract @explain 1は0と同じ場所なので、値が1のものは周の比として断る。
     pub(crate) fn try_into周の比(self) -> Result<周の比, モデルの値の確認Error> {
         let 分数 = self.比.try_into既約分数()?;
         if 分数 == 既約分数::値1 {

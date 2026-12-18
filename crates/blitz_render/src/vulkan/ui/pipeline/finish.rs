@@ -1,4 +1,4 @@
-//! `create_graphics_pipelines`の生成結果からUIパイプラインを取り出す。
+//! @explain `create_graphics_pipelines`の生成結果からUIパイプラインを取り出す。
 //! 失敗時はlayoutの後始末(破棄)まで行う。
 
 use ash::vk;
@@ -16,7 +16,7 @@ impl UIパイプライン {
                 Ok(Self { handle, layout })
             }
             Err((_, エラー)) => {
-                // 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
+                // @safety 安全性: パイプライン生成に失敗したため、layoutを参照するパイプラインは存在しない。
                 unsafe { device.destroy_pipeline_layout(layout, None) };
                 Err(エラー.into())
             }

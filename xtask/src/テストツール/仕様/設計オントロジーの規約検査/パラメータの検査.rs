@@ -1,11 +1,11 @@
-//! 必須入力の組(`MParameter`)の仕様は、任意の値(`Option<`)を持たず、コマンドだけを並べた構造体が名乗らないことを守る。
+//! @contract @see 必須入力の組(`MParameter`)の仕様は、任意の値(`Option<`)を持たず、コマンドだけを並べた構造体が名乗らないことを守る。
 //! 参照: `_doc/設計/設計オントロジー.md`「2.6.1 機械検証の範囲」
 
 use super::設計オントロジーの規約検査test準備::{ソース, 違反の説明一覧};
 
 const コマンド2つの定義: &str = "#[derive(Clone)]\npub enum 経路の命令 {\n    命令が無い,\n}\nimpl M不変Data for 経路の命令 {}\nimpl MStateMachineCommandInput for 経路の命令 {}\nimpl MCommand for 経路の命令 {}\n#[derive(Clone)]\npub enum 旅行者の意図 {\n    静止,\n}\nimpl M不変Data for 旅行者の意図 {}\nimpl MStateMachineCommandInput for 旅行者の意図 {}\nimpl MCommand for 旅行者の意図 {}\n";
 
-// 反証: この検査が無いと、2026-09-28 に起きた取り違え(コマンドだけを並べた構造体が MParameter を名乗る)がそのまま通る。
+// @purpose 反証: この検査が無いと、2026-09-28 に起きた取り違え(コマンドだけを並べた構造体が MParameter を名乗る)がそのまま通る。
 #[test]
 fn コマンドだけを並べた構造体は必須入力の組を名乗れない() {
     let 定義 = "#[derive(Clone)]\npub struct 更新への入力 {\n    開閉の命令: 経路の命令,\n    旅行者の意図: 旅行者の意図,\n}\n";

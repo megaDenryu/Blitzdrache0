@@ -1,4 +1,4 @@
-//! 建物外形カタログのHTTP契約。版付きJSONの読み込みと検証は子モジュールへ閉じる。
+//! @explain 建物外形カタログのHTTP契約。版付きJSONの読み込みと検証は子モジュールへ閉じる。
 
 #[path = "建物外形カタログdef/loading.rs"]
 mod loading;

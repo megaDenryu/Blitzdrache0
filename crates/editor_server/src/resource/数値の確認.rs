@@ -1,4 +1,4 @@
-//! 編集資源の各`check()`が使う、数値の不変条件を確認する純粋関数群。
+//! @explain @contract @purpose @see 編集資源の各`check()`が使う、数値の不変条件を確認する純粋関数群。
 //! 依存も副作用も持たないため自由関数として置く(CLAUDE.md「自由関数の許容2条件」(a))。
 
 use super::検証error::資源の確認Error;
@@ -35,7 +35,7 @@ pub(super) fn check整数が範囲内であること(フィールド名: &'stati
     }
 }
 
-/// 非数(NaN)は最小との比較も最大との比較も成り立たないため、この検査が拒む。
+/// @external @contract @purpose 非数(NaN)は最小との比較も最大との比較も成り立たないため、この検査が拒む。
 pub(super) fn check小数が範囲内であること(フィールド名: &'static str, 値: f64, 最小: f64, 最大: f64) -> Result<(), 資源の確認Error> {
     if 値 >= 最小 && 値 <= 最大 {
         Ok(())

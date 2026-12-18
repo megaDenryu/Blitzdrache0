@@ -1,4 +1,4 @@
-//! 目録のファイルのJSONのparseError: 目録のファイルの中身を、JSON として、または目録のファイルの形として読めなかったときの、行と列と理由の文字列。
+//! @explain @purpose 目録のファイルのJSONのparseError: 目録のファイルの中身を、JSON として、または目録のファイルの形として読めなかったときの、行と列と理由の文字列。
 //! `serde_json::Error` は複製も比較もできないので、必要な情報だけをこの型へコピーして持つ。読めなかった理由を層6が目録の状態として持ち、層4のパネルの約束の関連型(`Clone + PartialEq` を求める)で届けるためである(契約B5)。
 
 use std::fmt;
@@ -16,12 +16,12 @@ impl M不変Data for 目録のファイルのJSONのparseError {}
 impl MValueObject for 目録のファイルのJSONのparseError {}
 
 impl 目録のファイルのJSONのparseError {
-    /// 読めなかった行。1から数え、位置が分からなければ0である。
+    /// @contract 読めなかった行。1から数え、位置が分からなければ0である。
     pub fn 行(&self) -> usize {
         self.行
     }
 
-    /// 読めなかった列。1から数え、位置が分からなければ0である。
+    /// @contract 読めなかった列。1から数え、位置が分からなければ0である。
     pub fn 列(&self) -> usize {
         self.列
     }

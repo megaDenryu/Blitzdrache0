@@ -1,4 +1,4 @@
-//! 停止を受ける見本を1つ動かし、停止しなかったときと停止の文が期待する文を含まないときに、名前付きの失敗の文を返す、仕様のテストの準備。
+//! @explain 停止を受ける見本を1つ動かし、停止しなかったときと停止の文が期待する文を含まないときに、名前付きの失敗の文を返す、仕様のテストの準備。
 
 pub(crate) fn 停止の見本(名前: &str, 期待する文: &str, 操作: impl FnOnce()) -> Option<String> {
     let Err(エラー) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(操作)) else {

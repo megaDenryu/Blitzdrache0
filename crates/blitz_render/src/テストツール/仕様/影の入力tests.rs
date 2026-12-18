@@ -1,11 +1,11 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「6. 光・影の多段・点光源の影」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「6. 光・影の多段・点光源の影」
 
 #![allow(clippy::unwrap_used)]
 
 use crate::{ライティング入力Error, 影入力, 影正射影範囲};
 use blitz_math::{メートル, 大域メートル, 大域ワールド位置};
 
-// 期待は結果だけを見る純粋な判定であり、生成の操作はテストのループが行う。
+// @explain 期待は結果だけを見る純粋な判定であり、生成の操作はテストのループが行う。
 struct 影の入力の見本 {
     名前: &'static str,
     横: f64,

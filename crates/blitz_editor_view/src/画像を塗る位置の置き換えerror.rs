@@ -1,8 +1,8 @@
-//! 画像を塗る位置の置き換えError: 画像を塗る位置の横か縦を置き換えられなかった理由。
+//! @explain 画像を塗る位置の置き換えError: 画像を塗る位置の横か縦を置き換えられなかった理由。
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 画像を塗る位置の置き換えErrorとは、画像を塗る位置の横か縦へ渡した値が有限値でなかったために置き換えられなかった理由のことである。
+/// @explain 画像を塗る位置の置き換えErrorとは、画像を塗る位置の横か縦へ渡した値が有限値でなかったために置き換えられなかった理由のことである。
 #[derive(Debug, Clone, Copy, PartialEq, thiserror::Error)]
 pub enum 画像を塗る位置の置き換えError {
     #[error("画像を塗る位置の横 {横} が有限値でない")]

@@ -1,4 +1,4 @@
-//! 個体変換をシェーダーのInstanceTransformと一致する112バイトへ変換する。
+//! @explain @contract @coupled 個体変換をシェーダーのInstanceTransformと一致する112バイトへ変換する。
 //! この112バイトが個体レコードの唯一の正本であり、他の構造の一部として同じ順を書く経路は無い。
 
 use super::content::個体変換内容;

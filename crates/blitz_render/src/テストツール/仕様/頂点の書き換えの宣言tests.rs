@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「3. 頂点と地表の重みを替える」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「3. 頂点と地表の重みを替える」
 
 #![allow(clippy::unwrap_used)]
 

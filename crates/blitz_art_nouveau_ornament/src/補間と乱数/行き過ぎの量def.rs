@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 行き過ぎの量とは、行き過ぎて戻る補間が1をどれだけ行き過ぎるかを決める数のことである。JS の `calc行き過ぎて戻る補間` の2つ目の引数に当たり、既定は JS と同じ1.25である。
+/// @explain @external 行き過ぎの量とは、行き過ぎて戻る補間が1をどれだけ行き過ぎるかを決める数のことである。JS の `calc行き過ぎて戻る補間` の2つ目の引数に当たり、既定は JS と同じ1.25である。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 行き過ぎの量 {
     値: f64,
@@ -22,7 +22,7 @@ impl 行き過ぎの量 {
 }
 
 impl Default for 行き過ぎの量 {
-    /// JS の `calc行き過ぎて戻る補間` の既定の1.25。
+    /// @external JS の `calc行き過ぎて戻る補間` の既定の1.25。
     fn default() -> Self {
         Self::from値(1.25)
     }

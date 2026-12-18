@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「5. 寸法・描く場所・カーソル」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「5. 寸法・描く場所・カーソル」
 
 #![allow(clippy::unwrap_used)]
 

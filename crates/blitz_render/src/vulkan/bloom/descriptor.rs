@@ -1,4 +1,4 @@
-//! 光のにじみ用ディスクリプタ: 単一読み(binding0のみ)と二読み(binding0+1)の2つの束縛の宣言と、
+//! @explain @purpose 光のにじみ用ディスクリプタ: 単一読み(binding0のみ)と二読み(binding0+1)の2つの束縛の宣言と、
 //! その宣言から作る2つのレイアウトである。段数に応じたプールとセット群の割り当ては`allocate`にある。
 //! 分けるのは、レイアウトがウインドウ寸法に依存せず1度だけ作られるのに対し、セット群がピラミッドの作り直しごとに
 //! 取り直されるためであり、呼ばれる時点と回数が違う。
@@ -14,10 +14,10 @@ use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, �
 const 標本器つき: vk::DescriptorType = vk::DescriptorType::COMBINED_IMAGE_SAMPLER;
 const 画素段: vk::ShaderStageFlags = vk::ShaderStageFlags::FRAGMENT;
 
-/// 読み元1枚のセットの宣言。前処理と縮小が使う。
+/// @explain 読み元1枚のセットの宣言。前処理と縮小が使う。
 pub(super) const 単一読みの宣言: 宣言した束縛List<1> = 宣言した束縛List::new([(束縛番号::new(0), 標本器つき, 画素段)]);
 
-/// 読み元2枚のセットの宣言。拡大が1段小さい結果と同じ段の縮小結果を混ぜるために使う。
+/// @explain 読み元2枚のセットの宣言。拡大が1段小さい結果と同じ段の縮小結果を混ぜるために使う。
 pub(super) const 二読みの宣言: 宣言した束縛List<2> = 宣言した束縛List::new([(束縛番号::new(0), 標本器つき, 画素段), (束縛番号::new(1), 標本器つき, 画素段)]);
 
 pub(crate) struct 光のにじみセット群 {
@@ -39,7 +39,7 @@ impl 光のにじみセット群 {
         }
     }
 
-    /// フレームの命令を積む工程が束縛するセットのハンドル。前処理・縮小の列・拡大の列の順で返る。
+    /// @explain フレームの命令を積む工程が束縛するセットのハンドル。前処理・縮小の列・拡大の列の順で返る。
     pub(crate) fn 束縛するセットのハンドル(&self) -> (vk::DescriptorSet, Vec<vk::DescriptorSet>, Vec<vk::DescriptorSet>) {
         (
             self.前処理セット.セットのハンドル(),
@@ -48,14 +48,14 @@ impl 光のにじみセット群 {
         )
     }
 
-    /// 前提: 呼び出し元はGPU側の使用完了を保証する。プールの破棄がセットの解放を暗黙に行う。
+    /// @contract @external 前提: 呼び出し元はGPU側の使用完了を保証する。プールの破棄がセットの解放を暗黙に行う。
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: プールはSelfが唯一の所有者である。
+        // @safety 安全性: プールはSelfが唯一の所有者である。
         unsafe { device.destroy_descriptor_pool(self.プール, None) };
     }
 }
 
-/// 単一読み(前処理・縮小用)と二読み(拡大用)のレイアウトを作る。失敗時は前者を片付ける。
+/// @explain 単一読み(前処理・縮小用)と二読み(拡大用)のレイアウトを作る。失敗時は前者を片付ける。
 pub(super) fn try_レイアウト2種を作る(device: &ash::Device) -> Result<(宣言から作ったセットレイアウト<1>, 宣言から作ったセットレイアウト<2>), レンダラーError> {
     let 単一読み = 単一読みの宣言.try_セットレイアウトを確保する(device)?;
     match 二読みの宣言.try_セットレイアウトを確保する(device) {

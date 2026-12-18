@@ -1,4 +1,4 @@
-//! 控えた面から離れた位置と、面が無いときの値の選び方。
+//! @explain 控えた面から離れた位置と、面が無いときの値の選び方。
 
 use blitz_design::M不変Data;
 use blitz_math::{ローカル, 位置};
@@ -31,7 +31,7 @@ impl<値: Clone> 範囲の外の扱い<値> {
     pub(super) fn calc許容距離の2乗(&self, 控えた位置list: impl Iterator<Item = 位置<ローカル>>) -> Option<距離の2乗> {
         match self {
             Self::控えの範囲から遠ければ既定の値 { .. } => {
-                // 許容距離は張り直した面でなく、控えた全頂点を囲む箱から決める。
+                // @contract @purpose 許容距離は張り直した面でなく、控えた全頂点を囲む箱から決める。
                 let 元の範囲 = 座標軸に沿った箱::from位置list(控えた位置list);
                 Some(元の範囲.map_or_else(距離の2乗::zero, |範囲| 範囲.calc対角線の距離の2乗().calc比で伸ばした距離の2乗(許容距離の比)))
             }

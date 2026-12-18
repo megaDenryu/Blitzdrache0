@@ -1,4 +1,4 @@
-//! ミュシャ風の装飾の核(クレート名は裁定待ちの語)。
+//! @explain @purpose @contract @coupled @see ミュシャ風の装飾の核(クレート名は裁定待ちの語)。
 //!
 //! Google ドライブの最終モック(JavaScript と Canvas)の植物と二重線の輪郭を移したクレートであり、egui を知らない。植物の核・器官の絵・飾りの形は、Canvas の `ctx` の代わりに描く操作の列へ書く。
 //! 描く操作の列から egui の図形を作るのは `blitz_art_nouveau_ornament_egui` である。ここを JS と1対1で照らせる形に保ち、Canvas の再現の判断を egui の側の1か所に閉じるためである。

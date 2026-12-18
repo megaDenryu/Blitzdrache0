@@ -1,4 +1,4 @@
-//! 派生の立方体画像とそのビューがVulkanのどういう物体かの宣言。受け取るのは一辺と段数とビューの指定、
+//! @purpose @see @explain 派生の立方体画像とそのビューがVulkanのどういう物体かの宣言。受け取るのは一辺と段数とビューの指定、
 //! 返すのは生成した画像またはビューである。生成の順序と失敗したときの巻き戻しは`create`が持つ。
 //!
 //! 用途にSTORAGEとSAMPLEDとTRANSFER_SRCとTRANSFER_DSTを立てるのは、コンピュートが書き、後段のパスが
@@ -11,7 +11,7 @@ use crate::error::レンダラーError;
 use crate::vulkan::allocator::GPU資源の確保係;
 use crate::vulkan::大気のベイク済み画像の資源::image::大気のベイク済み画像形式;
 
-/// 立方体互換の旗を立てるのは、同じ画像から立方体ビューを作るためである。旗が無いと立方体ビューの生成が失敗する。
+/// @external @purpose 立方体互換の旗を立てるのは、同じ画像から立方体ビューを作るためである。旗が無いと立方体ビューの生成が失敗する。
 pub(super) fn try_画像を作る(確保係: &GPU資源の確保係<'_>, 最詳細段の一辺: u32, 段数: u32) -> Result<vk::Image, レンダラーError> {
     let 範囲 = vk::Extent3D {
         width: 最詳細段の一辺,
@@ -33,12 +33,12 @@ pub(super) fn try_画像を作る(確保係: &GPU資源の確保係<'_>, 最詳�
     確保係.try_画像の作り方から画像を確保する(&create_info)
 }
 
-/// 1つの縮小段だけを指す2次元配列ビュー。コンピュートが書き込み先に取る。
+/// @explain 1つの縮小段だけを指す2次元配列ビュー。コンピュートが書き込み先に取る。
 pub(super) fn try_段の配列ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image, 段: u32) -> Result<vk::ImageView, レンダラーError> {
     try_ビューを作る(確保係, 画像, vk::ImageViewType::TYPE_2D_ARRAY, 段, 1)
 }
 
-/// 全段を含む立方体ビュー。消費側が向きと粗さで参照する。
+/// @explain 全段を含む立方体ビュー。消費側が向きと粗さで参照する。
 pub(super) fn try_立方体ビューを作る(確保係: &GPU資源の確保係<'_>, 画像: vk::Image, 段数: u32) -> Result<vk::ImageView, レンダラーError> {
     try_ビューを作る(確保係, 画像, vk::ImageViewType::CUBE, 0, 段数)
 }

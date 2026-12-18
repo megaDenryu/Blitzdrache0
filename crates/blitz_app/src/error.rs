@@ -1,4 +1,4 @@
-//! blitz_app(起動バイナリ)の型付きエラー。
+//! @explain blitz_app(起動バイナリ)の型付きエラー。
 
 use thiserror::Error;
 
@@ -15,7 +15,7 @@ mod 局所可視性エラーからの変換;
 #[path = "error/平行投影の完全な描き方の判定失敗の作り方.rs"]
 mod 平行投影の完全な描き方の判定失敗の作り方;
 
-// 起動から実行までで起こりうる失敗を表す。
+// @explain 起動から実行までで起こりうる失敗を表す。
 #[derive(Debug, Error)]
 pub(crate) enum 起動Error {
     #[error(transparent)]

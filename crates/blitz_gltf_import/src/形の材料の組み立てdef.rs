@@ -1,4 +1,4 @@
-//! 形の材料の組み立て: 形の下書き(名前と仕上がったメッシュ)に、材質の材料の番号と、v を反転した面の角の UV と、位置の型を付けて、形の材料にする。
+//! @explain 形の材料の組み立て: 形の下書き(名前と仕上がったメッシュ)に、材質の材料の番号と、v を反転した面の角の UV と、位置の型を付けて、形の材料にする。
 
 use std::collections::HashMap;
 
@@ -9,7 +9,7 @@ use gltf::Material;
 
 use crate::{シーンの取り込みError, メッシュのreadError, 三角形, 仕上がったメッシュ, 形の材料, 材質と画像の収集器, 材質の材料, 材質の材料の番号, 画像の材料, 知らせの収集器};
 
-/// 形の材料の組み立てとは、glTF の材質の列と、材質と画像の収集器を持ち、形の下書きを形の材料にする可変の作業用の値のことである。形を組み立てる順に、材質は初めて使われた順に集まる。
+/// @explain 形の材料の組み立てとは、glTF の材質の列と、材質と画像の収集器を持ち、形の下書きを形の材料にする可変の作業用の値のことである。形を組み立てる順に、材質は初めて使われた順に集まる。
 pub(crate) struct 形の材料の組み立て<'a> {
     材質list: Vec<Material<'a>>,
     収集器: 材質と画像の収集器<'a>,
@@ -20,7 +20,7 @@ impl<'a> 形の材料の組み立て<'a> {
         Self { 材質list, 収集器 }
     }
 
-    /// 形の下書きを形の材料にする。面の材質は、初めて使われた順に材質の材料にする。
+    /// @explain 形の下書きを形の材料にする。面の材質は、初めて使われた順に材質の材料にする。
     pub(crate) fn try_組み立てる(&mut self, 名前: 形の名前, メッシュ: &仕上がったメッシュ, 収集器: &mut 知らせの収集器) -> Result<形の材料, シーンの取り込みError> {
         let 位置list = メッシュ
             .位置list()
@@ -36,7 +36,7 @@ impl<'a> 形の材料の組み立て<'a> {
         Ok(形の材料::from材料(名前, 位置list, 面list, 角のuvlist, 面の材質list))
     }
 
-    // 面ごとの glTF の材質の番号を、材質の材料の番号にする。割り当てた面が1つも無ければ None を返す。
+    // @explain 面ごとの glTF の材質の番号を、材質の材料の番号にする。割り当てた面が1つも無ければ None を返す。
     fn try_面の材質を割り当てる(&mut self, 面の材質list: &[Option<usize>], 収集器: &mut 知らせの収集器) -> Result<Option<Vec<Option<材質の材料の番号>>>, シーンの取り込みError> {
         let mut 割り当てmap: HashMap<usize, Option<材質の材料の番号>> = HashMap::new();
         let mut 割り当てlist = Vec::with_capacity(面の材質list.len());
@@ -65,7 +65,7 @@ impl<'a> 形の材料の組み立て<'a> {
     }
 }
 
-// 面の角ごとの UV を、v を 1 − v にして、面の角の UV の列にする。UV が1つも置かれていなければ None を返す。
+// @explain 面の角ごとの UV を、v を 1 − v にして、面の角の UV の列にする。UV が1つも置かれていなければ None を返す。
 fn 角のuvlistを作る(角のuvlist: &[[Option<[f32; 2]>; 3]]) -> Option<Vec<面の角のUV>> {
     if 角のuvlist.iter().flatten().all(Option::is_none) {
         return None;

@@ -1,9 +1,9 @@
-//! キーの名前: 台本に書くキーの名前と、winit のキーの対応。名前は winit の `KeyCode` の名前と同じにし、ゲームとカメラが読むキーだけを受け付ける。
+//! @explain @coupled @contract キーの名前: 台本に書くキーの名前と、winit のキーの対応。名前は winit の `KeyCode` の名前と同じにし、ゲームとカメラが読むキーだけを受け付ける。
 //! 受け付けるキーの一覧は、親のファイルの `台本の書き方` と同じである。キーを足すときは、両方を合わせて書き換える。KeyW・KeyA・KeyS・KeyD・KeyQ・KeyE はカメラ操作のキーであり、`--frames` を付けた起動ではカメラの操作が固定姿勢になるため、与えてもカメラは動かない。
 
 use winit::keyboard::KeyCode;
 
-/// 台本に書いたキーの名前に対応する winit のキーを探す。受け付けないキーの名前なら `None` を返す。
+/// @explain 台本に書いたキーの名前に対応する winit のキーを探す。受け付けないキーの名前なら `None` を返す。
 pub(super) fn findキー(名前: &str) -> Option<KeyCode> {
     let キー = match 名前 {
         "Enter" => KeyCode::Enter,

@@ -1,4 +1,4 @@
-//! 変換済みのチャンクのソースと、コンパイラが読む目録を書く。
+//! @explain 変換済みのチャンクのソースと、コンパイラが読む目録を書く。
 
 use blitz_asset_compiler::{チャンク目録ソース, 世界のソースのパス};
 use blitz_chunk_editing_core::世界の区画割り;

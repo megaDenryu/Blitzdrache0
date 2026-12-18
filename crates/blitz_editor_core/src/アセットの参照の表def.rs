@@ -4,7 +4,7 @@ use blitz_design::M共有される不変Data;
 
 use crate::アセットの識別子;
 
-/// アセットの参照の表とは、アセットの識別子から、そのファイルが内部で参照するアセットの識別子への対応のことである。木のコマンドの値と足せるプレハブの一覧が `Arc` で1つの実体を共有して読むため、`M不変Data` でなく `M共有される不変Data` を名乗る(`MValueObject` は `M不変Data` を上位トレイトに持つので名乗れない)。
+/// @explain @purpose アセットの参照の表とは、アセットの識別子から、そのファイルが内部で参照するアセットの識別子への対応のことである。木のコマンドの値と足せるプレハブの一覧が `Arc` で1つの実体を共有して読むため、`M不変Data` でなく `M共有される不変Data` を名乗る(`MValueObject` は `M不変Data` を上位トレイトに持つので名乗れない)。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct アセットの参照の表 {
     参照先map: BTreeMap<アセットの識別子, BTreeSet<アセットの識別子>>,

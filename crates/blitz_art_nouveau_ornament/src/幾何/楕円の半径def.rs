@@ -2,7 +2,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 楕円の半径とは、楕円を回す前の横の半径と縦の半径の組のことである。Canvas の `ellipse` の `radiusX` と `radiusY` に当たる。
+/// @proof @external 楕円の半径とは、楕円を回す前の横の半径と縦の半径の組のことである。Canvas の `ellipse` の `radiusX` と `radiusY` に当たる。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 楕円の半径 {
     横: f64,
@@ -21,12 +21,12 @@ impl 楕円の半径 {
         Self { 横: 半径, 縦: 半径 }
     }
 
-    /// 回す前の横の半径。
+    /// @explain 回す前の横の半径。
     pub const fn 横(&self) -> f64 {
         self.横
     }
 
-    /// 回す前の縦の半径。
+    /// @explain 回す前の縦の半径。
     pub const fn 縦(&self) -> f64 {
         self.縦
     }

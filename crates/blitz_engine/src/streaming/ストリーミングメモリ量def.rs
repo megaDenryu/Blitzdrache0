@@ -1,4 +1,4 @@
-//! ストリーミング対象が消費するRAM・VRAMのバイト量。
+//! @explain ストリーミング対象が消費するRAM・VRAMのバイト量。
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct ストリーミングメモリ量 {
@@ -18,7 +18,7 @@ impl ストリーミングメモリ量 {
         })
     }
 
-    /// RAMとVRAMのどちらかが上限を超えているか。上限との比較規則をこの1箇所だけが定める。
+    /// @explain @contract RAMとVRAMのどちらかが上限を超えているか。上限との比較規則をこの1箇所だけが定める。
     pub(super) fn いずれかが上限を超えるか(self, 上限: Self) -> bool {
         self.ramバイト数 > 上限.ramバイト数 || self.vramバイト数 > 上限.vramバイト数
     }

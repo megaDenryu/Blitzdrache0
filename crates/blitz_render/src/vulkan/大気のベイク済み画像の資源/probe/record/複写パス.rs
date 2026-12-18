@@ -1,4 +1,4 @@
-//! ベイク済み画像1枚をホスト可視バッファへ写す転送パスの宣言。担当する工程は「画像ハンドルと寸法と受けバッファを受け取り、
+//! @explain @purpose ベイク済み画像1枚をホスト可視バッファへ写す転送パスの宣言。担当する工程は「画像ハンドルと寸法と受けバッファを受け取り、
 //! 転送種別のパス宣言を返す」ことである。
 //!
 //! 生バリアでなくパス宣言にするのは、生成の完了とコピーの間の同期をグラフの導出に任せるためである。
@@ -14,7 +14,7 @@ pub(super) fn コピーパスを作る(名前: &'static str, 画像: graph::画�
         let 領域 = [vk::BufferImageCopy::default()
             .image_subresource(vk::ImageSubresourceLayers::default().aspect_mask(vk::ImageAspectFlags::COLOR).mip_level(0).base_array_layer(0).layer_count(1))
             .image_extent(範囲)];
-        // 安全性: command_bufferは命令を積んでいる途中、画像はTRANSFER_SRC_OPTIMALへ切り替え済み(用途宣言からグラフが導く)、
+        // @safety 安全性: command_bufferは命令を積んでいる途中、画像はTRANSFER_SRC_OPTIMALへ切り替え済み(用途宣言からグラフが導く)、
         // 受けバッファはテクセル数ぶんの容量で確保済みである。
         unsafe {
             積み先と取り出し口

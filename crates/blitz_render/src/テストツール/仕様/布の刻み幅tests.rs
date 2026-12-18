@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「4. スキン・布・粒子」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「4. スキン・布・粒子」
 
 #![allow(clippy::unwrap_used)]
 

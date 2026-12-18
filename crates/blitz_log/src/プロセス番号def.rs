@@ -1,9 +1,9 @@
-/// OSが起動ごとに割り当てる0以外の番号。
+/// @external OSが起動ごとに割り当てる0以外の番号。
 #[derive(Clone, Copy)]
 pub struct プロセス番号(u32);
 
 impl プロセス番号 {
-    /// OSの値を受け取る。0はOSのプロセス番号の契約に反する。
+    /// @contract OSの値を受け取る。0はOSのプロセス番号の契約に反する。
     pub fn from_osの値(値: u32) -> Self {
         assert!(値 != 0, "OSが返すプロセス番号は0ではない");
         Self(値)

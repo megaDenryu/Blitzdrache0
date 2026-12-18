@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「5.2 高さと面の問い合わせ」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「5.2 高さと面の問い合わせ」
 #![allow(clippy::unwrap_used)]
 use crate::テストの一時ファイルのパスの宣言::テストの一時ファイルのパス;
 use crate::テストツール::高さ場の問い合わせtest準備::calc検査用の高さ場;

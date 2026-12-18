@@ -1,4 +1,4 @@
-//! `scene-table`: 人物ごとに、すべての章と時間帯の組について、判定と合ったすべての場面の番号と、判定が選んだ場面の居場所と様子と、警告を出す。
+//! @explain `scene-table`: 人物ごとに、すべての章と時間帯の組について、判定と合ったすべての場面の番号と、判定が選んだ場面の居場所と様子と、警告を出す。
 
 use blitz_person_editing_core::{人物の識別子, 場面の警告, 読んだ人物のフォルダー};
 use serde_json::Value;
@@ -14,7 +14,7 @@ pub(super) struct 場面の表の結果<'フォルダー> {
 }
 
 impl<'フォルダー> 場面の表の結果<'フォルダー> {
-    /// 指定の人物がフォルダーに無いときは、理由の文を返す。
+    /// @explain 指定の人物がフォルダーに無いときは、理由の文を返す。
     pub(super) fn try_new(フォルダー: &'フォルダー 読んだ人物のフォルダー, 指定: Option<&人物の識別子>) -> Result<Self, String> {
         let 人物の表list = try_人物を選ぶ(フォルダー, 指定)?.into_iter().map(人物の表::from人物).collect();
         Ok(Self { 人物の表list })

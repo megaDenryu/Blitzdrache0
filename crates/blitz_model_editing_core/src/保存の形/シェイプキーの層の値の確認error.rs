@@ -1,10 +1,10 @@
-//! 保存の形から、シェイプキーの層の値を読み込めない理由。
+//! @explain 保存の形から、シェイプキーの層の値を読み込めない理由。
 
 use blitz_design::{MValueObject, M不変Data};
 
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum シェイプキーの層の値の確認Error {
-    /// シェイプキーの列と次の番号から層を作れない。
+    /// @explain シェイプキーの列と次の番号から層を作れない。
     #[error(transparent)]
     シェイプキーの層が使えない(#[from] crate::シェイプキーの層の生成Error),
     #[error("シェイプキーの層の控えた形が使えない: {0}")]

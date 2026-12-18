@@ -1,4 +1,4 @@
-//! 使うデータ: 取り込むシーンが使うメッシュ・buffer・画像の番号。外部の参照の一覧と、buffer の解決の対象を決める。
+//! @explain 使うデータ: 取り込むシーンが使うメッシュ・buffer・画像の番号。外部の参照の一覧と、buffer の解決の対象を決める。
 
 use std::collections::BTreeSet;
 
@@ -6,7 +6,7 @@ use gltf::{Accessor, Document, Primitive, Semantic, image::Source};
 
 use crate::{三角形を作れる形式か, 取り込む基本色の画像, 読んだノード};
 
-/// 使うデータとは、取り込むシーンのノードが指すメッシュから、取り込む(三角形の)プリミティブが読む accessor の buffer と、取り込む材質が使う基本色の画像と、その画像が bufferView で指す buffer を集めたもののことである。
+/// @explain 使うデータとは、取り込むシーンのノードが指すメッシュから、取り込む(三角形の)プリミティブが読む accessor の buffer と、取り込む材質が使う基本色の画像と、その画像が bufferView で指す buffer を集めたもののことである。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(crate) struct 使うデータ {
     bufferの番号set: BTreeSet<usize>,

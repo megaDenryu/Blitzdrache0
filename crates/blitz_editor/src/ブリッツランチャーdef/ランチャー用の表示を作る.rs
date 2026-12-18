@@ -1,4 +1,4 @@
-// テーマと日本語フォントを備えたUI専用の表示を作る工程。UIだけを描くアプリのウインドウは共有の層が作り、ここはウインドウの題名とアイコンとテーマとフォントだけを決める。
+// @explain @coupled テーマと日本語フォントを備えたUI専用の表示を作る工程。UIだけを描くアプリのウインドウは共有の層が作り、ここはウインドウの題名とアイコンとテーマとフォントだけを決める。
 use super::ランチャーerror::ランチャーError;
 use blitz_display::アプリのウインドウdef::UIだけを描くアプリのウインドウ;
 use winit::{event_loop::ActiveEventLoop, window::Window};

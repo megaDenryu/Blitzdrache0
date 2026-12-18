@@ -1,4 +1,4 @@
-//! glTF読込の入口。gltf/image型はこのクレートの公開APIに出さない。
+//! @explain glTF読込の入口。gltf/image型はこのクレートの公開APIに出さない。
 
 #[path = "loader/animation.rs"]
 mod animation;

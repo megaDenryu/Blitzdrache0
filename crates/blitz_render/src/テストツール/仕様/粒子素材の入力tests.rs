@@ -1,10 +1,10 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「4. スキン・布・粒子」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「4. スキン・布・粒子」
 
 #![allow(clippy::unwrap_used)]
 
 use crate::{粒子素材, 粒子素材の生成Error};
 
-// 期待は結果だけを見る純粋な判定であり、生成の操作はテストのループが行う。
+// @explain 期待は結果だけを見る純粋な判定であり、生成の操作はテストのループが行う。
 struct 粒子素材の見本 {
     名前: &'static str,
     バイト数: usize,

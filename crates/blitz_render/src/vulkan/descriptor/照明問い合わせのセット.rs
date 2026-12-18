@@ -1,4 +1,4 @@
-//! set3(照明問い合わせのセット)のレイアウトと、そこへ資源を結ぶ操作の入口。触れるのはシャドウマップの比較サンプラー(binding0)・
+//! @explain @purpose @see @coupled @contract set3(照明問い合わせのセット)のレイアウトと、そこへ資源を結ぶ操作の入口。触れるのはシャドウマップの比較サンプラー(binding0)・
 //! ヘッダの定数バッファ(binding1)・方向光レコード列(binding2)・局所光レコード列(binding3)の4つと、両方の契約が持つ
 //! 局所可視度の画像(binding7、`局所可視度の束縛def`が担う)とクラスタ格子の2本(binding8と9、`クラスタ格子の束縛`が担う)と
 //! 点光源の影の立方体配列(binding10、`点光源の影の束縛def`が担う)、
@@ -41,7 +41,7 @@ pub(crate) const ヘッダの束縛番号: 束縛番号 = 束縛番号::new(1);
 pub(crate) const 方向光列の束縛番号: 束縛番号 = 束縛番号::new(2);
 pub(crate) const 局所光列の束縛番号: 束縛番号 = 束縛番号::new(3);
 
-/// 束縛レイアウトの選択肢ごとに宣言する束縛の列を変える。定数近似の選択肢へ未使用のダミー束縛を強制しない。
+/// @explain @purpose 束縛レイアウトの選択肢ごとに宣言する束縛の列を変える。定数近似の選択肢へ未使用のダミー束縛を強制しない。
 pub(super) fn try_レイアウトを生成する(device: &ash::Device, 束縛レイアウト: 照明束縛レイアウト) -> Result<vk::DescriptorSetLayout, レンダラーError> {
     let mut 束縛一覧 = vec![
         画素段の束縛(シャドウマップの束縛番号, vk::DescriptorType::COMBINED_IMAGE_SAMPLER),
@@ -56,7 +56,7 @@ pub(super) fn try_レイアウトを生成する(device: &ash::Device, 束縛レ
     束縛一覧.extend(クラスタ格子の束縛::束縛一覧());
     束縛一覧.push(点光源の影の束縛def::点光源の影の束縛());
     let create_info = vk::DescriptorSetLayoutCreateInfo::default().bindings(&束縛一覧);
-    // 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
+    // @safety 安全性: deviceは生成済みで有効。create_infoは本関数内で構築した値のみを参照する。
     Ok(unsafe { device.create_descriptor_set_layout(&create_info, None)? })
 }
 

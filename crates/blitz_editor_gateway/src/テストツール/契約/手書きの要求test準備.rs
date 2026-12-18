@@ -1,4 +1,4 @@
-//! 手書きの要求の準備。Host と Origin を自由に付けるため、標準ライブラリの TcpStream へ HTTP の要求(方法・経路・ヘッダー・JSON の本文)を手で書いて送る。応答は `受け取った応答` が読む。
+//! @explain @purpose 手書きの要求の準備。Host と Origin を自由に付けるため、標準ライブラリの TcpStream へ HTTP の要求(方法・経路・ヘッダー・JSON の本文)を手で書いて送る。応答は `受け取った応答` が読む。
 #![allow(clippy::unwrap_used)]
 
 use std::io::{BufReader, Write};
@@ -13,14 +13,14 @@ pub(crate) enum 要求の方法 {
     Post,
 }
 
-/// 手書きの要求の種類。接続の扱いのヘッダーを決める。
+/// @explain 手書きの要求の種類。接続の扱いのヘッダーを決める。
 #[derive(Clone, Copy)]
 pub(crate) enum 要求の種類 {
     ふつうの要求,
     WebSocketの接続,
 }
 
-/// 手書きの要求。方法(既定は GET)・経路・種類・本文・Host・Origin を持ち、ヘッダーは付けるものだけを書く。経路は日本語のまま渡してよい。
+/// @explain 手書きの要求。方法(既定は GET)・経路・種類・本文・Host・Origin を持ち、ヘッダーは付けるものだけを書く。経路は日本語のまま渡してよい。
 pub(crate) struct 手書きの要求 {
     方法: 要求の方法,
     種類: 要求の種類,
@@ -86,14 +86,14 @@ impl 手書きの要求 {
             行list.push("Content-Type: application/json".to_string());
             行list.push(format!("Content-Length: {}", 本文.len()));
         }
-        // ヘッダーの後の空の行で区切り、本文を続ける。HTTP の行の区切りは CR と LF の2バイトである。
+        // @explain @external ヘッダーの後の空の行で区切り、本文を続ける。HTTP の行の区切りは CR と LF の2バイトである。
         let mut 文面: String = 行list.into_iter().map(|行| 行 + "\r\n").collect();
         文面.push_str("\r\n");
         文面.push_str(self.本文.as_deref().unwrap_or(""));
         文面
     }
 
-    /// 接続先へ送り、状態行まで読んだ応答を返す。
+    /// @explain 接続先へ送り、状態行まで読んだ応答を返す。
     pub(crate) fn 送る(&self, 接続先: SocketAddr) -> 受け取った応答 {
         let mut 接続 = TcpStream::connect(接続先).unwrap();
         接続.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
@@ -102,7 +102,7 @@ impl 手書きの要求 {
     }
 }
 
-// 経路の ASCII でないバイトを、ブラウザと同じく大文字のパーセント符号にする。ASCII の文字(符号化済みの `%` を含む)はそのまま書く。
+// @explain @external 経路の ASCII でないバイトを、ブラウザと同じく大文字のパーセント符号にする。ASCII の文字(符号化済みの `%` を含む)はそのまま書く。
 fn 符号化した経路(経路: &str) -> String {
     経路.bytes().map(|バイト| if バイト.is_ascii() { char::from(バイト).to_string() } else { format!("%{バイト:02X}") }).collect()
 }

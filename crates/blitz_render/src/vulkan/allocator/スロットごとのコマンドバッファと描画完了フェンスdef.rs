@@ -1,4 +1,4 @@
-//! フレームの命令を積む工程に使うコマンドプールと、進行中フレーム数ぶんのプライマリコマンドバッファと、それぞれのスロットの描画完了フェンス(`フレーム同期`)。
+//! @purpose @explain @contract @see フレームの命令を積む工程に使うコマンドプールと、進行中フレーム数ぶんのプライマリコマンドバッファと、それぞれのスロットの描画完了フェンス(`フレーム同期`)。
 //! プールとバッファ列を1つの資源型にするのは、バッファがプールの破棄で暗黙に解放されるため、
 //! 2つを別々に持ち回るとバッファだけが生き残った参照を作れてしまうためである。
 //! フレーム同期も同じ型に持つのは、フェンスが同じスロットのコマンドバッファの描画の完了を表し、同じ寿命で作って消すためである。
@@ -22,7 +22,7 @@ pub(crate) struct スロットごとのコマンドバッファと描画完了�
 }
 
 impl スロットごとのコマンドバッファと描画完了フェンス {
-    /// コマンドプールを作り、進行中フレーム数ぶんのコマンドバッファとフレーム同期をそろえる。
+    /// @explain コマンドプールを作り、進行中フレーム数ぶんのコマンドバッファとフレーム同期をそろえる。
     /// 割り当てかフレーム同期の作成に失敗したら、作ったプールを破棄してからエラーを返す。割り当てたコマンドバッファはプールの破棄で解放される。
     pub(crate) fn try_確保する(確保係: &GPU資源の確保係<'_>, キューファミリ添字: u32) -> Result<Self, レンダラーError> {
         let command_pool = 確保係.try_コマンドプールを生成する(キューファミリ添字)?;
@@ -35,7 +35,7 @@ impl スロットごとのコマンドバッファと描画完了フェンス {
                 フレーム同期,
             }),
             Err(エラー) => {
-                // 安全性: command_poolは直前に生成したばかりで、まだどこにも渡していないためGPUは使用していない。割り当てたバッファはプールの破棄で解放される。
+                // @safety 安全性: command_poolは直前に生成したばかりで、まだどこにも渡していないためGPUは使用していない。割り当てたバッファはプールの破棄で解放される。
                 unsafe { device.destroy_command_pool(command_pool, None) };
                 Err(エラー)
             }
@@ -50,11 +50,11 @@ impl スロットごとのコマンドバッファと描画完了フェンス {
         &self.フレーム同期
     }
 
-    /// 注意: コマンドバッファはコマンドプールの破棄で暗黙に解放されるため、個別のfree_command_buffersは不要。
+    /// @contract @external 注意: コマンドバッファはコマンドプールの破棄で暗黙に解放されるため、個別のfree_command_buffersは不要。
     /// 前提: 呼び出し元はGPU側の使用完了を保証している。
     pub(crate) fn 破棄する(&self, device: &GPUデバイス) {
         self.フレーム同期.破棄する(device);
-        // 安全性: command_poolはSelfが唯一の所有者で、破棄時点でGPU側の使用完了を呼び出し元が保証する。
+        // @safety 安全性: command_poolはSelfが唯一の所有者で、破棄時点でGPU側の使用完了を呼び出し元が保証する。
         unsafe { device.destroy_command_pool(self.command_pool, None) };
     }
 }
@@ -62,10 +62,10 @@ impl スロットごとのコマンドバッファと描画完了フェンス {
 fn try_進行中フレーム数ぶんのコマンドバッファを割り当てる(device: &GPUデバイス, command_pool: vk::CommandPool) -> Result<[vk::CommandBuffer; 進行中フレーム数], レンダラーError> {
     let 割り当て数 = u32::try_from(進行中フレーム数).unwrap_or_else(|_| panic!("進行中フレーム数がu32に収まらない"));
     let 割り当て情報 = vk::CommandBufferAllocateInfo::default().command_pool(command_pool).level(vk::CommandBufferLevel::PRIMARY).command_buffer_count(割り当て数);
-    // 安全性: command_poolは直前に生成済みで、このスコープの唯一の所有者は組み立て中の資源型である。
+    // @safety 安全性: command_poolは直前に生成済みで、このスコープの唯一の所有者は組み立て中の資源型である。
     let command_buffer一覧 = unsafe { device.allocate_command_buffers(&割り当て情報)? };
     let Ok(command_buffer一覧): Result<[vk::CommandBuffer; 進行中フレーム数], _> = command_buffer一覧.try_into() else {
-        // command_buffer_count(進行中フレーム数)を要求してVulkanが成功を返したのに
+        // @explain @external command_buffer_count(進行中フレーム数)を要求してVulkanが成功を返したのに
         // 要求数ぴったりで得られないのは、Vulkan実装がその契約を破っている状態であり回復不能。
         panic!("allocate_command_buffersが進行中フレーム数ぴったりのコマンドバッファを返さなかった");
     };

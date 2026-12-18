@@ -1,4 +1,4 @@
-//! 1つの計測コンピュートパスをレンダーグラフへ登録する。彩色の方式だけがプッシュ定数(色の区間)を伴う。
+//! @explain @coupled 1つの計測コンピュートパスをレンダーグラフへ登録する。彩色の方式だけがプッシュ定数(色の区間)を伴う。
 //! 班のスレッド数は`shaders/xpbd_step.slang`等の`numthreads`と同じ値であり、`cargo xtask conform`が突き合わせる。
 
 use ash::vk;
@@ -7,14 +7,14 @@ use crate::vulkan::graph::{グラフ, バッファハンドル, バッファ用�
 
 const 班のスレッド数: u32 = 64;
 
-/// 1回の計算の発行の束縛。パイプラインごとに変わるのはパイプラインとスレッド数だけである。
+/// @explain 1回の計算の発行の束縛。パイプラインごとに変わるのはパイプラインとスレッド数だけである。
 #[derive(Clone, Copy)]
 pub(super) struct 発行の束縛 {
     pub(super) レイアウト: vk::PipelineLayout,
     pub(super) セット: vk::DescriptorSet,
 }
 
-/// 1本のパスの発行の指定。読み書きの宣言はバリアの導出だけが読む。
+/// @explain 1本のパスの発行の指定。読み書きの宣言はバリアの導出だけが読む。
 pub(super) struct 発行の指定 {
     pub(super) 名前: &'static str,
     pub(super) 読み: Vec<(バッファハンドル, バッファ用途)>,
@@ -32,7 +32,7 @@ pub(super) fn 積む<'a>(グラフ: &mut グラフ<'a>, 束縛: 発行の束縛,
     グラフ.パスを積む(パス宣言::new(指定.名前, Vec::new(), Vec::new(), 指定.読み, 指定.書き, パス種別::コンピュート, move |積み先と取り出し口| {
         let device = 積み先と取り出し口.積み先().論理デバイス();
         let command_buffer = 積み先と取り出し口.積み先().コマンドバッファ();
-        // 安全性: command_bufferは命令を積んでいる途中で、パイプライン・レイアウト・ディスクリプタセットは生成済み。
+        // @safety 安全性: command_bufferは命令を積んでいる途中で、パイプライン・レイアウト・ディスクリプタセットは生成済み。
         // プッシュ定数の8バイトはパイプラインレイアウトが宣言した範囲そのものである。
         unsafe {
             device.cmd_bind_pipeline(command_buffer, vk::PipelineBindPoint::COMPUTE, パイプライン);

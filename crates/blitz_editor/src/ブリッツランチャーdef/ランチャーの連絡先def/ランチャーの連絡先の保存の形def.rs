@@ -1,4 +1,4 @@
-//! ランチャーの連絡先のJSONと、連絡先の型との変換。
+//! @explain ランチャーの連絡先のJSONと、連絡先の型との変換。
 
 use blitz_editor_core::{リリースバージョンの番号, 読み書きする保存の形のバージョン, 開発バージョンの番号};
 use blitz_editor_gateway::ポート番号;
@@ -20,7 +20,7 @@ pub(super) struct ランチャーの連絡先の保存の形 {
 }
 
 impl ランチャーの連絡先の保存の形 {
-    /// 保存した内容から読む。保存の形のバージョンを先に確認し、読み書きするバージョンと違えば残りを読まない。
+    /// @explain 保存した内容から読む。保存の形のバージョンを先に確認し、読み書きするバージョンと違えば残りを読まない。
     pub(super) fn try_from_jsonバイト列(jsonバイト列: &[u8]) -> Result<Self, ランチャーの連絡先のreadError> {
         blitz_form_version_json::try_parse_jsonバイト列(読み書きするバージョン, jsonバイト列)
     }

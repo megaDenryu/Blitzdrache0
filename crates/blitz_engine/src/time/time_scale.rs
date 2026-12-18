@@ -1,8 +1,8 @@
-//! ゲーム時計が実時間を世界時間へ写す倍率。
+//! @explain ゲーム時計が実時間を世界時間へ写す倍率。
 
 use super::時刻の計算Error;
 
-/// 実時間1秒あたり世界時間が何秒進むかの倍率。0は進まないことを表し、負の倍率は認めない。
+/// @explain @contract 実時間1秒あたり世界時間が何秒進むかの倍率。0は進まないことを表し、負の倍率は認めない。
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 pub struct 時間倍率(f64);
 

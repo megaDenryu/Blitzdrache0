@@ -1,16 +1,16 @@
-//! 確保を抑えたList: 要素が上限の数までなら配列に持ち、超えたら溢れたListに持つ列。属性やメッシュを作るたびに、要素の数だけ確保と解放をしないために使う。
+//! @explain @purpose 確保を抑えたList: 要素が上限の数までなら配列に持ち、超えたら溢れたListに持つ列。属性やメッシュを作るたびに、要素の数だけ確保と解放をしないために使う。
 //! 要素が上限を超えたときの格納先(`Vec` か、`Arc` で共有した列か)と配列の空きを埋める要素は、使う側が `溢れたList` を実装して決める。
 
 use std::fmt::Debug;
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 溢れたListとは、確保を抑えたListが、上限の数を超える要素を受け取ったときに、全部の要素を移して持つ格納先の型のことである。`Vec` にするか、`Arc` で共有した列にするかを、使う側が決める。
+/// @explain 溢れたListとは、確保を抑えたListが、上限の数を超える要素を受け取ったときに、全部の要素を移して持つ格納先の型のことである。`Vec` にするか、`Arc` で共有した列にするかを、使う側が決める。
 pub(crate) trait 溢れたList: Clone + Debug {
-    /// 列の要素。配列に並べて複製するので `Copy` である。
+    /// @contract 列の要素。配列に並べて複製するので `Copy` である。
     type 要素: Copy + PartialEq + Debug;
 
-    /// 配列の空きを埋める要素。空きは読まれないので、どの値でもよい。
+    /// @contract 配列の空きを埋める要素。空きは読まれないので、どの値でもよい。
     fn 空きを埋める要素() -> Self::要素;
 
     fn from要素list(要素list: Vec<Self::要素>) -> Self;
@@ -18,7 +18,7 @@ pub(crate) trait 溢れたList: Clone + Debug {
     fn 要素list(&self) -> &[Self::要素];
 }
 
-/// 確保を抑えたListとは、要素を順に並べた列であり、要素が `上限` 個までなら配列に持ち、超えたら溢れたListに持つもののことである。
+/// @explain @contract 確保を抑えたListとは、要素を順に並べた列であり、要素が `上限` 個までなら配列に持ち、超えたら溢れたListに持つもののことである。
 /// どちらの持ち方でも、読む側には同じ列(スライス)として見える。持ち方は要素の数だけで決まり、同じ列は同じ持ち方になる。
 #[derive(Debug, Clone)]
 pub(crate) enum 確保を抑えたList<列: 溢れたList, const 上限: usize> {
@@ -36,7 +36,7 @@ impl<列: 溢れたList, const 上限: usize> PartialEq for 確保を抑えたLi
 }
 
 impl<列: 溢れたList, const 上限: usize> FromIterator<列::要素> for 確保を抑えたList<列, 上限> {
-    // 要素を順に受け取り、上限までは配列に格納し、上限を超える要素を受け取ったらすべてを `Vec` へ移して溢れたListに持つ。
+    // @explain 要素を順に受け取り、上限までは配列に格納し、上限を超える要素を受け取ったらすべてを `Vec` へ移して溢れたListに持つ。
     fn from_iter<I: IntoIterator<Item = 列::要素>>(要素iter: I) -> Self {
         let mut 要素list = [列::空きを埋める要素(); 上限];
         let mut 要素数 = 0;

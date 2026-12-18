@@ -1,4 +1,4 @@
-//! 容れ物のreadErrorの画面に出す理由。バージョンの不一致は保存の形のバージョンの確認Errorの理由をそのまま使い、識別値とバイト数は `Display` の文(詳しい内容)に残す。
+//! @explain @contract 容れ物のreadErrorの画面に出す理由。バージョンの不一致は保存の形のバージョンの確認Errorの理由をそのまま使い、識別値とバイト数は `Display` の文(詳しい内容)に残す。
 
 use crate::{画面に出す理由, 画面の案内};
 use blitz_editor_core::容れ物のreadError;

@@ -1,9 +1,9 @@
-//! 変える手の素データKind: 動機の変える手の種類を、ブラウザと取り交わす通信の形。表示用の素データとコマンドの素データの両方が使う。
+//! @explain 変える手の素データKind: 動機の変える手の種類を、ブラウザと取り交わす通信の形。表示用の素データとコマンドの素データの両方が使う。
 
 use blitz_person_editing_core::変える手Kind;
 use serde::{Deserialize, Serialize};
 
-/// 変える手の素データKindとは、動機の変える手の3つの種類を、ブラウザと取り交わす通信の形のことである。値の文字はファイルに書く手の名前と同じである。
+/// @explain @coupled 変える手の素データKindとは、動機の変える手の3つの種類を、ブラウザと取り交わす通信の形のことである。値の文字はファイルに書く手の名前と同じである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 変える手の素データKind {

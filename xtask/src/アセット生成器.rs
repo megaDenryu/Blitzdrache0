@@ -1,4 +1,4 @@
-//! アセット生成器の起こし方の共通語彙: xtaskの入口が`blitz_asset_compiler`のexampleを起こすときに使う型の集まり。
+//! @purpose アセット生成器の起こし方の共通語彙: xtaskの入口が`blitz_asset_compiler`のexampleを起こすときに使う型の集まり。
 //!
 //! 層と依存の向きを先に決める。ここは入口を1つも知らず、入口の側だけがここを知る。
 //! 入口ごとに`Command::new("cargo")`から書き起こすと、example名の文字列と「起動に失敗」「終了コードで失敗」の文面が

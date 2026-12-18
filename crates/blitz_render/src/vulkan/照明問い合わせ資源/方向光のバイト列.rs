@@ -1,4 +1,4 @@
-//! 方向光レコードをバイト列へ組み立てる工程。受け取るのはレコード内容、返すのは
+//! @explain @contract @coupled 方向光レコードをバイト列へ組み立てる工程。受け取るのはレコード内容、返すのは
 //! shaders/lighting_query.slangのDirectionalLightRecordと同じ順のバイト列である。
 //!
 //! 注意: 列はシェーダー側の宣言順と完全に一致させること。ここを崩すと値化けとして現れる。
@@ -7,12 +7,12 @@ use super::方向光レコード内容def::方向光レコード内容;
 use crate::vulkan::uniform::バイト列の書き込み::{uvec4を書き込む, vec4を書き込む, ベクトル3をvec4化};
 use crate::フレーム照明入力::直接光の可視性;
 
-/// バイト長: float4が2個(32) + uint4が1個(16) = 48。
+/// @explain バイト長: float4が2個(32) + uint4が1個(16) = 48。
 pub(crate) const バイト長: usize = 48;
 
-/// 可視性の種別の生値。shaders/lighting_query.slangのdirectionalVisibilityNoneと同じ値である。
+/// @coupled 可視性の種別の生値。shaders/lighting_query.slangのdirectionalVisibilityNoneと同じ値である。
 const 影なしの種別: u32 = 0;
-/// 可視性の種別の生値。shaders/lighting_query.slangのdirectionalVisibilityCascadedShadowと同じ値である。
+/// @coupled 可視性の種別の生値。shaders/lighting_query.slangのdirectionalVisibilityCascadedShadowと同じ値である。
 const 多段影の種別: u32 = 1;
 
 pub(crate) fn to方向光レコード内容のバイト列(内容: &方向光レコード内容) -> [u8; バイト長] {
@@ -24,7 +24,7 @@ pub(crate) fn to方向光レコード内容のバイト列(内容: &方向光レ
     バイト列
 }
 
-/// 「影なし」は添字の番兵でなく種別そのもので表す。影なしの選択肢では資源添字を書かない。
+/// @rejected @explain @contract 「影なし」は添字の番兵でなく種別そのもので表す。影なしの選択肢では資源添字を書かない。
 fn to可視性のuvec4(可視性: 直接光の可視性) -> [u32; 4] {
     match 可視性 {
         直接光の可視性::影なし => [影なしの種別, 0, 0, 0],

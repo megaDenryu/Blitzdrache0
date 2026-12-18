@@ -1,4 +1,4 @@
-//! 最上位の区切りの List: 人物定義の最上位のオブジェクトを、区切りの名前と書かれた文字の組の List として、ファイルに書かれた順のまま読む。
+//! @explain @contract 最上位の区切りの List: 人物定義の最上位のオブジェクトを、区切りの名前と書かれた文字の組の List として、ファイルに書かれた順のまま読む。
 //!
 //! 順を保つのは、区切りを書かれた順のまま書き戻すためである。JSON の対応表(`serde_json::Map`)はキーの順に並べ替えるので使わない。値は読み解かず、書かれた文字のまま持つ。知らない区切りは、この文字を保存でそのまま書き戻す。
 
@@ -8,7 +8,7 @@ use serde::Deserialize;
 use serde::de::{Deserializer, MapAccess, Visitor};
 use serde_json::value::RawValue;
 
-// 組のキーの前の書き方。新しい形式なので受け入れない。
+// @contract 組のキーの前の書き方。新しい形式なので受け入れない。
 const 前の書き方の組のキー: &str = "版";
 
 pub(super) struct 最上位の区切りList(pub(super) Vec<(String, Box<RawValue>)>);

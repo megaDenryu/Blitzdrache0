@@ -1,4 +1,4 @@
-//! blitz_engineの契約の回帰テスト。
+//! @purpose blitz_engineの契約の回帰テスト。
 
 #[path = "契約/チャンク座標の番号.rs"]
 mod チャンク座標の番号;

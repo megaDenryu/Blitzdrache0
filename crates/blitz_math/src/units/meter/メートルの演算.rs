@@ -1,4 +1,4 @@
-//! `メートル` の演算子のトレイト(`Add`・`Sub`・`Mul<f32>`・`Div`・`Div<秒>`)の実装。
+//! @explain @purpose `メートル` の演算子のトレイト(`Add`・`Sub`・`Mul<f32>`・`Div`・`Div<秒>`)の実装。
 //! 注意: `#[inline(always)]` を付けるのは、最適化なしの構築(`opt-level = 0`)でもゼロコストを保つためである。理由の全文は親の meter.rs の冒頭にある。
 
 use std::ops::{Add, Div, Mul, Sub};
@@ -31,7 +31,7 @@ impl Mul<f32> for メートル {
     }
 }
 
-/// 同じ次元どうしの比。無次元量になる。
+/// @explain 同じ次元どうしの比。無次元量になる。
 impl Div for メートル {
     type Output = f32;
     #[inline(always)]
@@ -40,7 +40,7 @@ impl Div for メートル {
     }
 }
 
-/// 次元の合成: 距離 ÷ 時間 = 速度。
+/// @explain 次元の合成: 距離 ÷ 時間 = 速度。
 impl Div<秒> for メートル {
     type Output = メートル毎秒;
     #[inline(always)]

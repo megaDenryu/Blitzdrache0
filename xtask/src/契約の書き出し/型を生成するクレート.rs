@@ -1,4 +1,4 @@
-//! 型を生成するクレートの一覧と、1つのクレートの実行ファイルを走らせて TypeScript の本文を受け取る係。`contract-export` と `browser-contract-export` が同じ一覧と同じ走らせ方を使う。
+//! @explain @coupled @see 型を生成するクレートの一覧と、1つのクレートの実行ファイルを走らせて TypeScript の本文を受け取る係。`contract-export` と `browser-contract-export` が同じ一覧と同じ走らせ方を使う。
 //!
 //! 型を生成するクレートは、リポジトリの配置場所を知らず、本文を標準出力へ出すだけである。ファイルの配置先(`editor_browser/src/生成/`)はリポジトリの中のパスの宣言が持つ。
 //! 道具のクレートを足すときは、この一覧へ1行足す。足し忘れると生成物のファイルが無く、ブラウザのページの取り込みが型検査で落ちる。生成物はコミットしないため、ブラウザの型を使う手順の前に毎回書き直す。
@@ -11,7 +11,7 @@ use blitz_file::{名前の生成Error, 絶対ディレクトリパス, 絶対フ
 
 use crate::リポジトリのパス::リポジトリの中のパス;
 
-/// 生成物の名前とは、生成した型のファイルの名前から拡張子 `.ts` を除いた部分のことである。
+/// @explain 生成物の名前とは、生成した型のファイルの名前から拡張子 `.ts` を除いた部分のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct 生成物の名前(&'static str);
 
@@ -21,14 +21,14 @@ impl fmt::Display for 生成物の名前 {
     }
 }
 
-/// 型を生成するクレートとは、機能 `typescript` の実行ファイルで、ブラウザが使う型の TypeScript の本文を標準出力へ出すクレートのことである。
+/// @explain 型を生成するクレートとは、機能 `typescript` の実行ファイルで、ブラウザが使う型の TypeScript の本文を標準出力へ出すクレートのことである。
 pub(crate) struct 型を生成するクレート {
     クレートの名前: &'static str,
     実行ファイルの名前: &'static str,
     生成物の名前: 生成物の名前,
 }
 
-/// 型を生成するクレートの一覧。生成物の名前は互いに重ならない。クレートを足すときは、`verify/コード健康診断の段def.rs` の `型を生成する機能` にもそのクレートの機能 `typescript` を足す(足さないと clippy と test がそのクレートの derive と bin を見ない)。
+/// @coupled @contract 型を生成するクレートの一覧。生成物の名前は互いに重ならない。クレートを足すときは、`verify/コード健康診断の段def.rs` の `型を生成する機能` にもそのクレートの機能 `typescript` を足す(足さないと clippy と test がそのクレートの derive と bin を見ない)。
 pub(crate) const 型を生成するクレートの一覧: [型を生成するクレート; 4] = [
     型を生成するクレート {
         クレートの名前: "blitz_editor_web_core",
@@ -53,12 +53,12 @@ pub(crate) const 型を生成するクレートの一覧: [型を生成するク
 ];
 
 impl 型を生成するクレート {
-    /// クレートの名前。進み具合と失敗の表示に使う。
+    /// @explain クレートの名前。進み具合と失敗の表示に使う。
     pub(crate) fn クレートの名前(&self) -> &'static str {
         self.クレートの名前
     }
 
-    /// このクレートの生成した型のファイルの、リポジトリの中の配置先。
+    /// @explain このクレートの生成した型のファイルの、リポジトリの中の配置先。
     pub(crate) fn try_生成物のパス(&self, リポジトリ: &リポジトリの中のパス) -> Result<絶対ファイルパス, 型の本文の生成Error> {
         リポジトリ
             .ブラウザのパッケージ()
@@ -68,7 +68,7 @@ impl 型を生成するクレート {
             .map_err(型の本文の生成Error::生成物の名前が規則を破る)
     }
 
-    /// リポジトリの根で `cargo run -p <クレート> --features typescript --bin <実行ファイル>` を走らせ、標準出力を本文として受け取る。cargo の進み具合と警告は標準エラー出力へそのまま流す。
+    /// @explain リポジトリの根で `cargo run -p <クレート> --features typescript --bin <実行ファイル>` を走らせ、標準出力を本文として受け取る。cargo の進み具合と警告は標準エラー出力へそのまま流す。
     pub(crate) fn try_本文を出させる(&self, リポジトリのルート: &絶対ディレクトリパス) -> Result<String, 型の本文の生成Error> {
         let 出力 = Command::new("cargo")
             .args(["run", "-p", self.クレートの名前, "--features", "typescript", "--bin", self.実行ファイルの名前])
@@ -88,7 +88,7 @@ impl 型を生成するクレート {
     }
 }
 
-/// 型の本文の生成Errorとは、型を生成するクレートから TypeScript の本文を受け取れない理由のことである。
+/// @explain 型の本文の生成Errorとは、型を生成するクレートから TypeScript の本文を受け取れない理由のことである。
 #[derive(Debug)]
 pub(crate) enum 型の本文の生成Error {
     起動できなかった { クレート: &'static str, 原因: std::io::Error },

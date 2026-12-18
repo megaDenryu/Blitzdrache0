@@ -1,18 +1,18 @@
-//! 台詞の識別子の parseError: 16桁の16進数の文字列を台詞の識別子として読めなかった失敗。
+//! @explain 台詞の識別子の parseError: 16桁の16進数の文字列を台詞の識別子として読めなかった失敗。
 
 use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// 台詞の識別子のparseErrorとは、文字列が、16桁の小文字の16進数でなかった失敗のことである。大文字の16進数も断る。
+/// @explain 台詞の識別子のparseErrorとは、文字列が、16桁の小文字の16進数でなかった失敗のことである。大文字の16進数も断る。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum 台詞の識別子のparseError {
     桁数が違う {
         桁数: usize,
     },
-    /// 0から9とaからfの小文字のどれでもない文字があった。
+    /// @explain 0から9とaからfの小文字のどれでもない文字があった。
     小文字の16進数でない文字 {
-        /// 最初に見つかった、その文字。
+        /// @explain 最初に見つかった、その文字。
         文字: char,
     },
 }

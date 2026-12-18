@@ -1,4 +1,4 @@
-//! 介入(intervention。判断53): プレイヤーイベントをシミュレーションへ流し込む型付きの値。
+//! @explain @see 介入(intervention。判断53): プレイヤーイベントをシミュレーションへ流し込む型付きの値。
 //! 参照: `_doc/設計/シミュレーション層.md`「介入モデル」。
 
 #[path = "intervention/encode.rs"]

@@ -1,4 +1,4 @@
-//! 材質テクスチャ表を添字で参照する全部へ、最終SPIR-Vの中で非一様の装飾が付いていることを検査する。
+//! @explain @purpose @see 材質テクスチャ表を添字で参照する全部へ、最終SPIR-Vの中で非一様の装飾が付いていることを検査する。
 //! 参照: `_doc/設計/GPU資源束縛の分離と索引化.md`「段階導入」の段4bの検収ゲート(i)
 //!
 //! 原文の`NonUniformResourceIndex`は上流の最適化や書き換えで落ちうるため、埋め込み済みのSPIR-Vそのものを見る。
@@ -9,7 +9,7 @@ use blitz_shader_spirv::シーン描画;
 
 use super::シェーダーの装飾test準備::材質テクスチャ表の非一様な参照の集計::try_集計する;
 
-// 材質テクスチャ表の変数名。`shaders/scene_surface.slang`の宣言が正本である。
+// @coupled 材質テクスチャ表の変数名。`shaders/scene_surface.slang`の宣言が正本である。
 const 材質テクスチャ表の変数名: &str = "materialTextures";
 
 #[test]
@@ -21,7 +21,7 @@ fn 材質テクスチャ表への参照はすべて非一様な添字として�
     assert!(失敗.is_empty(), "{}", 失敗.join("\n"));
 }
 
-// 1つの見本の全参照へ装飾が付くかを検査する。違えば、見本の名前を付けた失敗の文を返す。
+// @explain 1つの見本の全参照へ装飾が付くかを検査する。違えば、見本の名前を付けた失敗の文を返す。
 fn 見本を検査する(名前: &str, spirv: &blitz_shader_spirv::画素段のSPIRV) -> Option<String> {
     let 集計 = match try_集計する(spirv.バイト列(), 材質テクスチャ表の変数名) {
         Ok(集計) => 集計,

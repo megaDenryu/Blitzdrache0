@@ -1,4 +1,4 @@
-//! 暫定の配置ファイルの保存の形の全体。
+//! @explain 暫定の配置ファイルの保存の形の全体。
 
 use serde::Deserialize;
 use serde::de::IgnoredAny;

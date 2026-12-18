@@ -1,4 +1,4 @@
-//! 保存先の書き換えErrorの画面に出す理由。
+//! @explain 保存先の書き換えErrorの画面に出す理由。
 
 use crate::{画面に出す理由, 画面の案内};
 use blitz_editor_core::保存先の書き換えError;

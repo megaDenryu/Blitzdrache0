@@ -1,4 +1,4 @@
-//! glTF読込と画像デコードの型付きエラー。
+//! @explain glTF読込と画像デコードの型付きエラー。
 mod scatter;
 #[path = "error/ソースのgltfのparse_error.rs"]
 mod ソースのgltfのparse_error;

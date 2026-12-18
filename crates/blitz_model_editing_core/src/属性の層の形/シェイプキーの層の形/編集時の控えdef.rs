@@ -1,4 +1,4 @@
-//! シェイプキーが編集時に控えた形と、その頂点順の変位。
+//! @explain シェイプキーが編集時に控えた形と、その頂点順の変位。
 use super::super::控えた形;
 use super::シェイプキーの変位list::シェイプキーの変位List;
 use blitz_design::{MValueObject, M不変Data};
@@ -26,7 +26,7 @@ impl 編集時の控え {
             変位list: Arc::new(シェイプキーの変位List::from変位list(変位list)),
         })
     }
-    // 控えた形だけを差し替えた控え。変位の列は共有する。頂点の数が同じという前提を型が確認しないため、使い手は、識別子の実体だけを揃える計算(`シェイプキーの控えの識別子を揃える計算.rs`)に限る。
+    // @contract @explain 控えた形だけを差し替えた控え。変位の列は共有する。頂点の数が同じという前提を型が確認しないため、使い手は、識別子の実体だけを揃える計算(`シェイプキーの控えの識別子を揃える計算.rs`)に限る。
     #[must_use]
     pub(super) fn with形(&self, 形: Arc<控えた形>) -> Self {
         Self { 形, 変位list: Arc::clone(&self.変位list) }

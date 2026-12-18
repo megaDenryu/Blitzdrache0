@@ -1,4 +1,4 @@
-//! エディターの連絡先のJSONと、連絡先の型との変換。
+//! @explain エディターの連絡先のJSONと、連絡先の型との変換。
 
 use blitz_editor_core::{プロジェクトの識別子, リリースバージョンの番号, 読み書きする保存の形のバージョン, 開発バージョンの番号};
 use blitz_editor_gateway::ポート番号;
@@ -8,11 +8,11 @@ use super::連絡先のread_error::連絡先のreadError;
 use crate::連絡先のファイルdef::プロセスの番号の欄;
 use blitz_form_version_json::JSONの書き方;
 
-/// エディターの連絡先が読み書きする保存の形のバージョン。
+/// @contract エディターの連絡先が読み書きする保存の形のバージョン。
 pub(super) const 読み書きするバージョン: 読み書きする保存の形のバージョン =
     読み書きする保存の形のバージョン::fromリリースバージョンと開発バージョン(リリースバージョンの番号::from番号(0), 開発バージョンの番号::from番号(2));
 
-/// 連絡先の保存の形とは、識別子とプロセスの番号と前に出す頼みのポートを持つ、連絡先のJSONの形のことである。
+/// @explain 連絡先の保存の形とは、識別子とプロセスの番号と前に出す頼みのポートを持つ、連絡先のJSONの形のことである。
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct 連絡先の保存の形 {
     #[serde(rename = "識別子")]
@@ -24,7 +24,7 @@ pub(super) struct 連絡先の保存の形 {
 }
 
 impl 連絡先の保存の形 {
-    /// 保存した内容から読む。保存の形のバージョンを先に確認し、読み書きするバージョンと違えば残りを読まない。
+    /// @explain 保存した内容から読む。保存の形のバージョンを先に確認し、読み書きするバージョンと違えば残りを読まない。
     pub(super) fn try_from_jsonバイト列(jsonバイト列: &[u8]) -> Result<Self, 連絡先のreadError> {
         blitz_form_version_json::try_parse_jsonバイト列(読み書きするバージョン, jsonバイト列)
     }

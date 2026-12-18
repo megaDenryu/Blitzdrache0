@@ -1,10 +1,10 @@
-//! この解析は白リストと同じ読み取りを使い、読み取りが対応しない依存宣言を明示的な失敗にする。
+//! @explain @contract この解析は白リストと同じ読み取りを使い、読み取りが対応しない依存宣言を明示的な失敗にする。
 //! TOML全体の構文検証は行わない。名前は二重引用符、依存は1行の文字列かインラインテーブルに限る。
 //! インラインテーブルの `optional = true` は、feature で開く依存として別に集める(`[dependencies.x]` の表の形は今の解析と同じく読まない)。
 
 use super::super::cargo設定ファイルの解析::{クレート名を取り出す, 依存名一覧を取り出す, 依存節の見出しか};
 
-/// パッケージ名と、宣言した依存の名前と、そのうち `optional = true` の依存の名前を返す。
+/// @explain パッケージ名と、宣言した依存の名前と、そのうち `optional = true` の依存の名前を返す。
 pub(super) fn try_名前と依存を取り出す(内容: &str) -> Result<(String, Vec<String>, Vec<String>), String> {
     let mut 依存節か = false;
     let mut パッケージ節か = false;
@@ -54,7 +54,7 @@ fn 名前として読めるか(名前: &str) -> bool {
     !名前.is_empty() && 名前.chars().all(|文字| 文字.is_ascii_alphanumeric() || matches!(文字, '_' | '-'))
 }
 
-/// インラインテーブルの項目に `optional = true` があるか。
+/// @explain インラインテーブルの項目に `optional = true` があるか。
 fn 任意の依存か(値: &str) -> bool {
     let Some(項目一覧) = 値.strip_prefix('{').and_then(|値| 値.strip_suffix('}')) else { return false };
     項目一覧.split(',').filter_map(|項目| 項目.split_once('=')).any(|(キー, 値)| キー.trim() == "optional" && 値.trim() == "true")
@@ -69,7 +69,7 @@ fn 依存の値として読めるか(値: &str) -> bool {
         return true;
     }
     let Some(項目一覧) = 値.strip_prefix('{').and_then(|値| 値.strip_suffix('}')) else { return false };
-    // 別名の依存はキーから実際のクレート名を読めないため、通過させない。
+    // @contract 別名の依存はキーから実際のクレート名を読めないため、通過させない。
     !項目一覧.trim().is_empty()
         && 項目一覧.contains('=')
         && 項目一覧.split(',').all(|項目| !項目.trim().starts_with("package"))

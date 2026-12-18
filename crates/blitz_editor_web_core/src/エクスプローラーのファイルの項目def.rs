@@ -1,4 +1,4 @@
-//! エクスプローラーのファイルの項目。位置と、種類と、自動保存の有無の組。
+//! @explain エクスプローラーのファイルの項目。位置と、種類と、自動保存の有無の組。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::プロジェクトの中身のファイル;

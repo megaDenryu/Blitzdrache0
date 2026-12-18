@@ -1,4 +1,4 @@
-//! 形式版1の内容を、関節の列・クリップの列の順に書く。
+//! @explain 形式版1の内容を、関節の列・クリップの列の順に書く。
 
 use super::super::scene::bytes::書込先;
 use super::super::scene::要素の書き込み::{try_クリップを書く, try_ジョイントを書く};

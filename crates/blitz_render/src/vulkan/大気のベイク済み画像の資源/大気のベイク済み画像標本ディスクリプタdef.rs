@@ -1,4 +1,4 @@
-//! 空パスの大気のベイク済み画像方式が束縛するディスクリプタ。binding0が大気媒体のシェーダー定数、binding1が透過率のベイク済み画像、
+//! @explain @purpose @see 空パスの大気のベイク済み画像方式が束縛するディスクリプタ。binding0が大気媒体のシェーダー定数、binding1が透過率のベイク済み画像、
 //! binding2がスカイビューのベイク済み画像である。生成パス側の3つのディスクリプタと別に持つのは、段が画素段であり、
 //! 束縛するのが「参照する2枚」だけだからである。
 //!
@@ -24,7 +24,7 @@ pub(crate) struct 大気のベイク済み画像標本ディスクリプタ {
     set一覧: [宣言から割り当てたセット<3>; 進行中フレーム数],
 }
 
-/// ディスクリプタが結ぶ束縛先。2枚の画像のビューを取り違えないよう名前で受け取る。
+/// @purpose ディスクリプタが結ぶ束縛先。2枚の画像のビューを取り違えないよう名前で受け取る。
 pub(crate) struct 大気のベイク済み画像標本の束縛先 {
     pub(crate) シェーダー定数一覧: [vk::Buffer; 進行中フレーム数],
     pub(crate) 透過率ビュー: vk::ImageView,
@@ -41,7 +41,7 @@ impl 大気のベイク済み画像標本ディスクリプタ {
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・layout・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
+        // @safety 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・layout・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
         unsafe {
             device.destroy_descriptor_pool(self.pool, None);
             device.destroy_sampler(self.sampler, None);

@@ -1,4 +1,4 @@
-//! 基準と未保存の変更の扱いを運ぶ要求。
+//! @purpose 基準と未保存の変更の扱いを運ぶ要求。
 use crate::{基準, 未保存の変更の扱い};
 use blitz_design::{MValueObject, M不変Data};
 use serde::{Deserialize, Serialize};

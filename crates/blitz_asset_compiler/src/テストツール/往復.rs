@@ -1,4 +1,4 @@
-//! blitz_asset_compilerの往復の回帰テスト。
+//! @explain blitz_asset_compilerの往復の回帰テスト。
 
 #[path = "往復/エディターチャンクソースの建物配置の読み取り.rs"]
 mod エディターチャンクソースの建物配置の読み取り;

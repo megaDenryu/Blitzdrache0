@@ -1,9 +1,9 @@
-//! ジョイントのトポロジカル順序を求める: 親の添字が子の添字より必ず小さくなるよう
+//! @contract ジョイントのトポロジカル順序を求める: 親の添字が子の添字より必ず小さくなるよう
 //! 並べ替える(判断42の不変条件)。
 
 use std::collections::HashMap;
 
-/// 旧添字(スキンの`joints()`が返す順序)⇔新添字(トポロジカル順)の対応。
+/// @explain 旧添字(スキンの`joints()`が返す順序)⇔新添字(トポロジカル順)の対応。
 /// `旧親添字一覧[旧添字]`はその添字の親を旧添字空間で表したもの。
 pub(super) struct 並べ替え {
     pub(super) 旧から新: Vec<usize>,
@@ -11,7 +11,7 @@ pub(super) struct 並べ替え {
     pub(super) 旧親添字一覧: Vec<Option<usize>>,
 }
 
-/// 各ノードの親ノードのグローバル添字を参照する表(ルートノードは含まれない)。
+/// @explain 各ノードの親ノードのグローバル添字を参照する表(ルートノードは含まれない)。
 pub(super) fn 親ノード添字表を作る(gltf: &gltf::Document) -> HashMap<usize, usize> {
     let mut 表 = HashMap::new();
     for ノード in gltf.nodes() {
@@ -22,7 +22,7 @@ pub(super) fn 親ノード添字表を作る(gltf: &gltf::Document) -> HashMap<u
     表
 }
 
-/// `旧グローバル一覧[旧添字]`が各ジョイントのグローバルノード添字。
+/// @explain `旧グローバル一覧[旧添字]`が各ジョイントのグローバルノード添字。
 pub(super) fn calcトポロジカル順(旧グローバル一覧: &[usize], 親ノード添字表: &HashMap<usize, usize>) -> 並べ替え {
     let グローバルから旧添字: HashMap<usize, usize> = 旧グローバル一覧.iter().enumerate().map(|(旧添字, &グローバル)| (グローバル, 旧添字)).collect();
 
@@ -43,7 +43,7 @@ pub(super) fn calcトポロジカル順(旧グローバル一覧: &[usize], 親�
     }
 }
 
-/// 親が先に確定するよう再帰的に位置を割り当てる。
+/// @explain 親が先に確定するよう再帰的に位置を割り当てる。
 fn 位置を確定する(旧添字: usize, 旧親添字一覧: &[Option<usize>], 旧から新: &mut Vec<usize>, 新から旧: &mut Vec<usize>) {
     if 旧から新[旧添字] != usize::MAX {
         return;

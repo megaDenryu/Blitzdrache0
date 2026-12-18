@@ -1,4 +1,4 @@
-//! 新しいプロジェクトの雛形を書けなかった理由。
+//! @explain 新しいプロジェクトの雛形を書けなかった理由。
 
 use super::見た目の配布データのread_error::見た目の配布データのreadError;
 use blitz_editor_core::プロジェクトフォルダーからの相対パス;

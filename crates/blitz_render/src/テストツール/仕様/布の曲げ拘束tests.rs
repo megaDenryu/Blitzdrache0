@@ -1,11 +1,11 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「4. スキン・布・粒子」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「4. スキン・布・粒子」
 
 #![allow(clippy::unwrap_used)]
 
 use super::布素材test準備::*;
 use crate::布素材def::*;
 
-// 期待は結果だけを見る純粋な判定であり、生成の操作はテストのループが行う。
+// @explain 期待は結果だけを見る純粋な判定であり、生成の操作はテストのループが行う。
 struct 曲げ拘束の見本 {
     名前: &'static str,
     材料: 布素材の材料,

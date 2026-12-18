@@ -1,4 +1,4 @@
-//! 遠方環境の生成パスが束縛するディスクリプタ。binding0が大気媒体のシェーダー定数、binding1が読む側の
+//! @explain @purpose 遠方環境の生成パスが束縛するディスクリプタ。binding0が大気媒体のシェーダー定数、binding1が読む側の
 //! 遠方環境用スカイビュー画像、binding2が書き込み先の立方体画像の2次元配列ビューである。
 //!
 //! 読むのが空背景と同じ連続なスカイビューでなく遠方環境用の1枚なのは、焼く入力を代表天頂余弦へ正規化しないと、
@@ -27,7 +27,7 @@ pub(super) struct 遠方環境ディスクリプタ {
     set一覧: [宣言から割り当てたセット<3>; 進行中フレーム数],
 }
 
-/// ディスクリプタが結ぶ束縛先。2枚の画像のビューを取り違えないよう名前で受け取る。
+/// @explain @purpose ディスクリプタが結ぶ束縛先。2枚の画像のビューを取り違えないよう名前で受け取る。
 pub(super) struct 遠方環境の束縛先<'a> {
     pub(super) シェーダー定数一覧: &'a [vk::Buffer; 進行中フレーム数],
     pub(super) 遠方環境用スカイビュービュー: vk::ImageView,
@@ -39,13 +39,13 @@ impl 遠方環境ディスクリプタ {
         self.set一覧[フレーム添字.配列添字()].セットのハンドル()
     }
 
-    /// パイプラインレイアウトの宣言へ渡す境界。
+    /// @explain パイプラインレイアウトの宣言へ渡す境界。
     pub(super) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.layout.レイアウトのハンドル()
     }
 
     pub(super) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・layout・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
+        // @safety 安全性: poolの破棄がsetの解放を暗黙に行う。sampler・layout・poolはSelfが唯一の所有者であり、破棄時点でGPU側の使用が完了している。
         unsafe {
             device.destroy_descriptor_pool(self.pool, None);
             device.destroy_sampler(self.sampler, None);

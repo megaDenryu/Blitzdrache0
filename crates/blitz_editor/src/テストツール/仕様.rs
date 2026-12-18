@@ -1,4 +1,4 @@
-//! blitz_editor が守る仕様の文の回帰テスト。ファイルは守る対象ごとに分け、関数名が仕様の1文であり、直前の `参照:` が元の説明書の節である。
+//! @explain @purpose blitz_editor が守る仕様の文の回帰テスト。ファイルは守る対象ごとに分け、関数名が仕様の1文であり、直前の `参照:` が元の説明書の節である。
 
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 #[path = "仕様/ギズモ.rs"]

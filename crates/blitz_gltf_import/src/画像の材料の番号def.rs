@@ -1,4 +1,4 @@
-//! 画像の材料の番号: 画像の材料の列の中の添字のことである。
+//! @explain 画像の材料の番号: 画像の材料の列の中の添字のことである。
 
 use blitz_design::{MValueObject, M不変Data};
 

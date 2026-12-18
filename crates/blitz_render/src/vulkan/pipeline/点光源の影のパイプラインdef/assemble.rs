@@ -1,4 +1,4 @@
-//! 点光源の影のパイプラインの固定機能ステートとVkPipelineの生成。深度のみ(カラーアタッチメント無し)・
+//! @purpose @explain @see 点光源の影のパイプラインの固定機能ステートとVkPipelineの生成。深度のみ(カラーアタッチメント無し)・
 //! 動的ビューポート/シザー・カリング無し・ラスタライザの深度の偏り無しである。
 //!
 //! 注意: カリングをNONEにするのは、面の直交基底が右手系でなく変換の行列式が負であり、三角形の巻き方が
@@ -58,7 +58,7 @@ pub(super) fn try_点光源の影の固定機能を組み立てる(
         .layout(layout)
         .push_next(&mut rendering情報);
 
-    // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
+    // @safety 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
     try_パイプラインを取り出す(生成結果)
 }

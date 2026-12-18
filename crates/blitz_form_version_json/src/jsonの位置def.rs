@@ -1,4 +1,4 @@
-//! JSONの位置: 読めなかった JSON の中での、行と文字の位置。
+//! @explain @external JSONの位置: 読めなかった JSON の中での、行と文字の位置。
 //!
 //! serde_json が数える列は、その行の先頭からのバイト数である。利用者がエディターで数えるのは文字数なので、読めなかった入力のバイト列から文字数へ数え直す。
 
@@ -6,7 +6,7 @@ use std::fmt;
 
 use blitz_design::{MValueObject, M不変Data};
 
-/// JSONの位置とは、読めなかった JSON の中での行と、その行の先頭から何文字目かのことである。どちらも1から数え、文字は Unicode の文字である。
+/// @explain @contract JSONの位置とは、読めなかった JSON の中での行と、その行の先頭から何文字目かのことである。どちらも1から数え、文字は Unicode の文字である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct JSONの位置 {
     行: usize,
@@ -17,7 +17,7 @@ impl M不変Data for JSONの位置 {}
 impl MValueObject for JSONの位置 {}
 
 impl JSONの位置 {
-    /// serde_json が返したエラーの行と列、および読もうとした入力のバイト列から、利用者が数える位置を計算する。エラーが位置を持たないとき(JSON の値から読んだときなど)は `None` を返す。
+    /// @explain serde_json が返したエラーの行と列、および読もうとした入力のバイト列から、利用者が数える位置を計算する。エラーが位置を持たないとき(JSON の値から読んだときなど)は `None` を返す。
     pub(crate) fn from理由と入力(理由: &serde_json::Error, 入力: &[u8]) -> Option<Self> {
         let 行 = 理由.line();
         if 行 == 0 {
@@ -29,7 +29,7 @@ impl JSONの位置 {
         for 断片 in 行のバイト列.utf8_chunks() {
             let 正しい文字列 = 断片.valid();
             if 残り <= 正しい文字列.len() {
-                // UTF-8 の1文字の途中で列の位置が終わるなら、その文字の手前までを数える。
+                // @explain UTF-8 の1文字の途中で列の位置が終わるなら、その文字の手前までを数える。
                 let 境目 = 正しい文字列.floor_char_boundary(残り);
                 文字目 += 正しい文字列[..境目].chars().count();
                 break;

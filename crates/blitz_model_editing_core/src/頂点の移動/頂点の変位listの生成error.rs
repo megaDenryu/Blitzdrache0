@@ -1,10 +1,10 @@
-//! 頂点の変位Listの生成Error: 渡した頂点と変位の組の列が、頂点の変位Listとして使えない理由。
+//! @explain 頂点の変位Listの生成Error: 渡した頂点と変位の組の列が、頂点の変位Listとして使えない理由。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::頂点の識別子;
 
-/// 頂点の変位Listの生成Errorとは、渡した頂点と変位の組の列が、頂点の変位Listとして使えない理由のことである。同じ頂点を2回動かさず、変位は有限である。
+/// @explain @contract 頂点の変位Listの生成Errorとは、渡した頂点と変位の組の列が、頂点の変位Listとして使えない理由のことである。同じ頂点を2回動かさず、変位は有限である。
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum 頂点の変位Listの生成Error {
     #[error("同じ頂点を2回動かしている: {頂点:?}")]

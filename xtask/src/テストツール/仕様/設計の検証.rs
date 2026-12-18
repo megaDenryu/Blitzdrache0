@@ -1,4 +1,4 @@
-//! 設計の検証(`cargo xtask design-verify`)の設計関係の抽出と構造の法則が守る仕様の1文のテスト。
+//! @explain 設計の検証(`cargo xtask design-verify`)の設計関係の抽出と構造の法則が守る仕様の1文のテスト。
 
 #[path = "設計の検証/存在理由の公理の容器と射影.rs"]
 mod 存在理由の公理の容器と射影;

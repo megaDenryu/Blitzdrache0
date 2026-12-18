@@ -1,4 +1,4 @@
-//! 重ね描きのパイプライン1本の固定機能の組み立てと生成。受け取るのは色の形式・パイプラインレイアウト・2つのシェーダーモジュール・描き方(線か三角形か)、
+//! @explain @coupled 重ね描きのパイプライン1本の固定機能の組み立てと生成。受け取るのは色の形式・パイプラインレイアウト・2つのシェーダーモジュール・描き方(線か三角形か)、
 //! 返すのは生成したパイプラインである。頂点形式は`重ね描きの頂点List`の16バイト(位置の実数3つと色の8ビット4つ)に合わせる。
 
 use ash::vk;
@@ -44,7 +44,7 @@ pub(super) fn try_描き方を決めて作る(device: &ash::Device, 色形式: v
         .dynamic_state(&動的)
         .layout(layout)
         .push_next(&mut rendering情報);
-    // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceとlayoutとモジュールは生成済みで有効。
+    // @safety 安全性: 各stateは本関数内で構築した値のみを参照し、deviceとlayoutとモジュールは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[作り方], None) };
     match 生成結果 {
         Ok(一覧) => match 一覧.first() {

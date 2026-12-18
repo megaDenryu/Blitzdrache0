@@ -1,4 +1,4 @@
-//! Library の最後の持ち主が取り外す。後始末が失敗した DLL は共有の参照を漏らして残す。
+//! @explain Library の最後の持ち主が取り外す。後始末が失敗した DLL は共有の参照を漏らして残す。
 
 use crate::dllに属する値def::DLLに属する値;
 use crate::ゲームのdllの操作kind::ゲームのDLLの操作Kind;
@@ -33,7 +33,7 @@ impl DLLの持ち主 {
             操作: ゲームのDLLの操作Kind::読み込み,
             理由: 理由.to_string(),
         })?;
-        // 照合済みの手は Library::new が返った後に離す。以後の寿命は持ち主が保つ。
+        // @contract 照合済みの手は Library::new が返った後に離す。以後の寿命は持ち主が保つ。
         Ok(Arc::new(Self { ライブラリ: Some(ライブラリ) }))
     }
 
@@ -79,7 +79,7 @@ impl DLLの持ち主 {
 
 impl Drop for DLLの持ち主 {
     fn drop(&mut self) {
-        // Drop では返せない失敗もプロセスの状態へ残し、次の読み込みと明示的な取り外しで報告する。
+        // @explain Drop では返せない失敗もプロセスの状態へ残し、次の読み込みと明示的な取り外しで報告する。
         let _ = self.try_ライブラリを外す();
     }
 }

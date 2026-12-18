@@ -1,8 +1,8 @@
-//! ピッチの範囲: カメラの見下ろす角を収める、空でない閉区間。
+//! @explain ピッチの範囲: カメラの見下ろす角を収める、空でない閉区間。
 use blitz_math::ラジアン;
 use std::ops::RangeInclusive;
 
-/// ピッチの範囲とは、下限が上限以下であり、両端が有限である、カメラのピッチの閉区間のことである。
+/// @explain ピッチの範囲とは、下限が上限以下であり、両端が有限である、カメラのピッチの閉区間のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ピッチの範囲 {
     下限: ラジアン,
@@ -10,7 +10,7 @@ pub struct ピッチの範囲 {
 }
 
 impl ピッチの範囲 {
-    /// 空の範囲と無限大の端を拒み、両端を含む範囲を作る。非数の端は空の範囲として拒む。
+    /// @contract @explain 空の範囲と無限大の端を拒み、両端を含む範囲を作る。非数の端は空の範囲として拒む。
     pub fn try_new(範囲: RangeInclusive<ラジアン>) -> Result<Self, super::ピッチの範囲の生成Error> {
         if 範囲.is_empty() {
             return Err(super::ピッチの範囲の生成Error::空の範囲);

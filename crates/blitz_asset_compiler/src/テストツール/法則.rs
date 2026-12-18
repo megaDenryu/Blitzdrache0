@@ -1,4 +1,4 @@
-//! blitz_asset_compilerの法則の回帰テスト。
+//! @purpose blitz_asset_compilerの法則の回帰テスト。
 
 #[path = "法則/bc1の符号化の往復の誤差.rs"]
 mod bc1の符号化の往復の誤差;

@@ -1,10 +1,10 @@
-//! 塗りの色。
+//! @explain 塗りの色。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use super::{放射グラデーション, 線形グラデーション, 色};
 
-/// 塗りの色とは、塗るときと線を引くときに使う色かグラデーションのことである。Canvas の `fillStyle` と `strokeStyle` に入れる値に当たる。
+/// @explain 塗りの色とは、塗るときと線を引くときに使う色かグラデーションのことである。Canvas の `fillStyle` と `strokeStyle` に入れる値に当たる。
 #[derive(Debug, Clone, PartialEq)]
 pub enum 塗りの色 {
     単色(色),
@@ -16,7 +16,7 @@ impl M不変Data for 塗りの色 {}
 impl MValueObject for 塗りの色 {}
 
 impl Default for 塗りの色 {
-    /// Canvas の `fillStyle` と `strokeStyle` の既定と同じ、不透明な黒。
+    /// @external Canvas の `fillStyle` と `strokeStyle` の既定と同じ、不透明な黒。
     fn default() -> Self {
         Self::単色(色::from16進(0x000000))
     }

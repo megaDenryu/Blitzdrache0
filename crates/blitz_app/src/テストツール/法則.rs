@@ -1,4 +1,4 @@
-//! blitz_appの法則の回帰テスト。
+//! @explain blitz_appの法則の回帰テスト。
 #[path = "法則/sha256の指紋.rs"]
 mod sha256の指紋;
 #[path = "法則/立方体画像の稜線と隣接.rs"]

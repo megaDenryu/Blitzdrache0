@@ -6,7 +6,7 @@ use super::{凸の切り抜き, 塗る操作, 変換の行列, 拡大の倍率, 
 use crate::幾何::{ずれ, 角};
 use crate::色::塗りの色;
 
-/// 描く状態とは、Canvas の `save()` と `restore()` が積んで戻す値の組(変換の行列・塗りの色・線の色・線の形・不透明度・切り抜き)のことである。
+/// @proof @external @explain 描く状態とは、Canvas の `save()` と `restore()` が積んで戻す値の組(変換の行列・塗りの色・線の色・線の形・不透明度・切り抜き)のことである。
 /// 塗る操作と線を引く操作は、その時点のこの値をコピーして持つ。設定のたびに書き換えるので、設計解釈マーカーを付けない。
 #[derive(Debug, Clone)]
 pub(super) struct 描く状態 {
@@ -19,7 +19,7 @@ pub(super) struct 描く状態 {
 }
 
 impl Default for 描く状態 {
-    /// Canvas の既定と同じ、単位行列・黒の塗りと線・太さ1の平らな線・不透明・切り抜き無し。
+    /// @explain @external Canvas の既定と同じ、単位行列・黒の塗りと線・太さ1の平らな線・不透明・切り抜き無し。
     fn default() -> Self {
         Self {
             行列: 変換の行列::default(),
@@ -73,7 +73,7 @@ impl 描く状態 {
         self.不透明度
     }
 
-    // Canvas と同じく、0〜1の外か非数の不透明度は無視して今の不透明度のままにする。
+    // @contract @external Canvas と同じく、0〜1の外か非数の不透明度は無視して今の不透明度のままにする。
     pub(super) fn set不透明度(&mut self, 不透明度: f64) {
         if (0.0..=1.0).contains(&不透明度) {
             self.不透明度 = 不透明度;

@@ -1,16 +1,16 @@
-// 依存をblitz_fileとlogだけに保つため、DisplayとErrorを手書きにする。
+// @purpose 依存をblitz_fileとlogだけに保つため、DisplayとErrorを手書きにする。
 #[derive(Debug)]
 pub enum ログのwriteError {
-    /// OSの状態保存先が分からない。
+    /// @explain OSの状態保存先が分からない。
     保存先(blitz_file::ルートの生成Error),
-    /// 起動の種類は、ログを始める前に1度だけ指定する。
+    /// @contract 起動の種類は、ログを始める前に1度だけ指定する。
     起動の種類を再設定した,
-    /// ファイル名がパスの規則を満たさない。
+    /// @explain ファイル名がパスの規則を満たさない。
     名前(blitz_file::名前の生成Error),
-    /// 時計が1970年より前を指している。
+    /// @explain 時計が1970年より前を指している。
     時計(std::time::SystemTimeError),
     入出力(std::io::Error),
-    /// 衝突を避けるための連番を使い切った。
+    /// @explain 衝突を避けるための連番を使い切った。
     名前の連番を使い切った,
 }
 

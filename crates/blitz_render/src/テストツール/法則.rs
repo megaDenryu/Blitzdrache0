@@ -1,4 +1,4 @@
-//! blitz_render の法則の回帰テスト。
+//! @purpose blitz_render の法則の回帰テスト。
 #[path = "法則/クラスタ写像.rs"]
 mod クラスタ写像;
 #[path = "法則/シーンを描く矩形が提示画像に収まるか.rs"]

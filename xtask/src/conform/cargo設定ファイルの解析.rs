@@ -1,9 +1,9 @@
-//! Cargo.tomlの最小パース。xtaskは外部依存ゼロを保つため、tomlクレートを使わず
+//! @explain @purpose Cargo.tomlの最小パース。xtaskは外部依存ゼロを保つため、tomlクレートを使わず
 //! [package]のnameと[dependencies]節のキー一覧だけを行単位で読み取る。
 //!
 //! ファイル名の文字列の正本もここが持つ。読む側が各自で綴ると、文字列が2つ以上のファイルへ散る。
 
-/// パッケージの宣言が書かれているファイルの名前。クレートごとの宣言も、ワークスペースの宣言も同じ名前である。
+/// @explain パッケージの宣言が書かれているファイルの名前。クレートごとの宣言も、ワークスペースの宣言も同じ名前である。
 pub const パッケージ宣言のファイル名: &str = "Cargo.toml";
 
 pub fn クレート名を取り出す(内容: &str) -> Option<String> {
@@ -25,12 +25,12 @@ pub fn クレート名を取り出す(内容: &str) -> Option<String> {
     None
 }
 
-/// 対象を絞った依存節の見出しの前後の文字列。`[target.'cfg(windows)'.dependencies]`のように、
+/// @explain @contract 対象を絞った依存節の見出しの前後の文字列。`[target.'cfg(windows)'.dependencies]`のように、
 /// 間に対象の条件が挟まる。この形を読み落とすと、対象を絞って書いた依存が白リストの検査を素通りする。
 const 対象を絞った依存節の見出しの始まり: &str = "[target.";
 const 対象を絞った依存節の見出しの終わり: &str = ".dependencies]";
 
-/// 依存節かどうかを見出しの行から判定する。対象を絞らない`[dependencies]`と、対象を絞った依存節の両方を数える。
+/// @explain @purpose 依存節かどうかを見出しの行から判定する。対象を絞らない`[dependencies]`と、対象を絞った依存節の両方を数える。
 /// 開発用の依存(`[dev-dependencies]`)と組み立て用の依存(`[build-dependencies]`)は成果物へ入らないため数えない。
 pub(super) fn 依存節の見出しか(行: &str) -> bool {
     行 == "[dependencies]" || (行.starts_with(対象を絞った依存節の見出しの始まり) && 行.ends_with(対象を絞った依存節の見出しの終わり))

@@ -1,4 +1,4 @@
-//! 頂点の移動の控えの保存の形。控えた頂点の列と、控えた面の列で持つ。
+//! @explain 頂点の移動の控えの保存の形。控えた頂点の列と、控えた面の列で持つ。
 
 use serde::{Deserialize, Serialize};
 
@@ -19,7 +19,7 @@ impl 頂点の移動の控え素データ {
         }
     }
 
-    // 頂点の識別子と面の識別子に重複がないか、面の角が控えた頂点に含まれるかを、控えを作る関数で確認して、頂点の移動の控えを作る。
+    // @contract @explain 頂点の識別子と面の識別子に重複がないか、面の角が控えた頂点に含まれるかを、控えを作る関数で確認して、頂点の移動の控えを作る。
     pub(super) fn try_to頂点の移動の控え(&self, 表: &読んだ由来の表) -> Result<頂点の移動の控え, モデルの値の確認Error> {
         let 頂点list = self.頂点list.iter().map(|頂点| 頂点.try_to控えた頂点(表)).collect::<Result<Vec<_>, _>>()?;
         let 面list = self.面list.iter().map(|面| 面.try_to控えた面(表)).collect::<Result<Vec<_>, _>>()?;

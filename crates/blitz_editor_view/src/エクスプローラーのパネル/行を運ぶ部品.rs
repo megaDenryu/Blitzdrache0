@@ -1,4 +1,4 @@
-//! プレハブは従来のままシーンや構造へも運べる。ほかの行には専用の型を使い、関係のないドラッグは受け取らない。
+//! @contract @purpose プレハブは従来のままシーンや構造へも運べる。ほかの行には専用の型を使い、関係のないドラッグは受け取らない。
 
 use crate::{エクスプローラーから運ばれるプレハブ, エクスプローラーのパネルの変更, エクスプローラーの中身};
 use blitz_editor_core::プロジェクトの置き先;
@@ -9,7 +9,7 @@ use std::collections::BTreeMap;
 #[derive(Clone)]
 struct 運んでいる行(String);
 
-// ドラッグだけを受ける領域を選択ボタンの上に重ねるとクリックを奪ってしまう。
+// @rejected @explain ドラッグだけを受ける領域を選択ボタンの上に重ねるとクリックを奪ってしまう。
 // 押した描画だけ名前の矩形を記録し、本当に押されたボタンがドラッグに変わったときに運び始める。
 #[derive(Clone, Default)]
 pub(super) struct 行の運搬 {
@@ -36,7 +36,7 @@ impl 行の運搬 {
     pub(super) fn 入力を受ける(&mut self, 画面: &Context, 中身: &エクスプローラーの中身) {
         let (押した, 運ぶ, 放した) = 画面.input(|入力| (入力.pointer.primary_pressed(), 入力.pointer.is_decidedly_dragging(), !入力.pointer.primary_down()));
         if 押した {
-            // 別のパネルで押したときに、プロジェクトの全項目の記録を作らない。
+            // @purpose @contract 別のパネルで押したときに、プロジェクトの全項目の記録を作らない。
             self.押したボタン = 押したボタン(画面).filter(|(_, 矩形)| self.木の範囲.矩形().is_some_and(|木| 木.eguiへ渡す値().contains(矩形.center())));
             self.候補 = None;
             if self.押したボタン.is_some() {
@@ -66,7 +66,7 @@ impl 行の運搬 {
     }
 }
 
-// 重なった別のパネルを押したときに背後の行を運ばないよう、位置だけでなく反応も見る。
+// @purpose @contract 重なった別のパネルを押したときに背後の行を運ばないよう、位置だけでなく反応も見る。
 fn 押したボタン(画面: &Context) -> Option<(Id, Rect)> {
     let 重なる = 画面.interaction_snapshot(|入力| 入力.contains_pointer.clone());
     重なる.into_iter().find_map(|識別子| {

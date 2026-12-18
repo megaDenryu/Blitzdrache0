@@ -1,10 +1,10 @@
-//! 円。
+//! @explain 円。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use super::点;
 
-/// 円とは、中心の点と半径の組のことである。放射グラデーションの始めと終わりの円に使う。
+/// @proof @purpose 円とは、中心の点と半径の組のことである。放射グラデーションの始めと終わりの円に使う。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct 円 {
     中心: 点,

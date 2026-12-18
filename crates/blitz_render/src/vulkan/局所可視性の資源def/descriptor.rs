@@ -1,4 +1,4 @@
-//! 局所可視性補正の2つのコンピュートが読み書きする3つの資源を束ねたセットレイアウトと、その1つのセット。
+//! @explain @purpose 局所可視性補正の2つのコンピュートが読み書きする3つの資源を束ねたセットレイアウトと、その1つのセット。
 //!
 //! 遮蔽の標本化とぼかしで1つのセットを共有するのは、どちらがどれを触るかを宣言するのがレンダーグラフのパス宣言だからである。
 //! セットを2つへ分けると同じ事実が2箇所に住み、片方だけを直した食い違いが同期の欠陥として絵にだけ現れる。
@@ -12,7 +12,7 @@ use crate::vulkan::descriptor::{宣言から作ったセットレイアウト, �
 const 記憶画像: vk::DescriptorType = vk::DescriptorType::STORAGE_IMAGE;
 const 計算段: vk::ShaderStageFlags = vk::ShaderStageFlags::COMPUTE;
 
-/// 束縛の列。深度画像・生の可視度・ぼかし後の可視度の順である。
+/// @explain 束縛の列。深度画像・生の可視度・ぼかし後の可視度の順である。
 pub(super) const 束縛の宣言: 宣言した束縛List<3> = 宣言した束縛List::new([(束縛番号::new(0), vk::DescriptorType::SAMPLED_IMAGE, 計算段), (束縛番号::new(1), 記憶画像, 計算段), (束縛番号::new(2), 記憶画像, 計算段)]);
 
 pub(crate) struct 局所可視性のディスクリプタ {
@@ -33,13 +33,13 @@ impl 局所可視性のディスクリプタ {
         }
     }
 
-    /// パイプラインへの束縛へ渡す境界。
+    /// @explain パイプラインへの束縛へ渡す境界。
     pub(crate) fn セットのハンドル(&self) -> vk::DescriptorSet {
         self.セット.セットのハンドル()
     }
 
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
-        // 安全性: プールはSelfが唯一の所有者であり、その破棄がセットの解放を暗黙に行う。
+        // @safety 安全性: プールはSelfが唯一の所有者であり、その破棄がセットの解放を暗黙に行う。
         unsafe { device.destroy_descriptor_pool(self.pool, None) };
         self.レイアウト.破棄する(device);
     }
@@ -52,7 +52,7 @@ fn try_局所可視性のセットレイアウトを作る(device: &ash::Device)
 fn try_プールから割り当てる(device: &ash::Device, レイアウト: &宣言から作ったセットレイアウト<3>) -> Result<(vk::DescriptorPool, 宣言から割り当てたセット<3>), レンダラーError> {
     let 大きさ一覧 = 束縛の宣言.プールの内訳(1);
     let プール情報 = vk::DescriptorPoolCreateInfo::default().max_sets(1).pool_sizes(&大きさ一覧);
-    // 安全性: deviceは生成済みで有効。
+    // @safety 安全性: deviceは生成済みで有効。
     let pool = unsafe { device.create_descriptor_pool(&プール情報, None)? };
     match レイアウト.try_プールからセットを割り当てる(device, pool, 1) {
         Ok(一覧) => match 一覧.into_iter().next() {
@@ -60,7 +60,7 @@ fn try_プールから割り当てる(device: &ash::Device, レイアウト: &�
             None => panic!("要求した1つのセットが返らなかった"),
         },
         Err(エラー) => {
-            // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+            // @safety 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
             unsafe { device.destroy_descriptor_pool(pool, None) };
             Err(エラー)
         }

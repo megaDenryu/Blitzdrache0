@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「2.3 読み取りが拒むもの」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md`「2.3 読み取りが拒むもの」
 use super::シーンの拒否test準備::{calc失敗一覧, 値の組み合わせの見本一覧, 共通の先頭の見本一覧, 小数と件数の見本一覧};
 
 #[test]

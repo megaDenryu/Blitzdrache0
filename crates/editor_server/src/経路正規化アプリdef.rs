@@ -1,4 +1,4 @@
-//! 経路のパーセント符号を解いてから内側のルーターへ渡す、編集サーバー全体のHTTP境界。
+//! @explain @purpose @contract @see @external 経路のパーセント符号を解いてから内側のルーターへ渡す、編集サーバー全体のHTTP境界。
 //!
 //! `axum::Router::layer`は経路合わせの後で個々の一致した経路（`Route`）へ被さる仕組みであり、
 //! 経路合わせそのものより前へ処理を挟めない。そのため経路合わせより外側にこの型自身を
@@ -28,7 +28,7 @@ use tower::Service;
 
 use 経路の正規化::try_符号を解いた経路を組み立てる;
 
-/// 経路正規化アプリとは、要求の経路のパーセント符号を解いてから内側のルーターへ渡す、
+/// @explain 経路正規化アプリとは、要求の経路のパーセント符号を解いてから内側のルーターへ渡す、
 /// 編集サーバーが`axum::serve`へ渡す最上位のHTTPサービスのことである。
 #[derive(Clone)]
 pub struct 経路正規化アプリ {
@@ -64,7 +64,7 @@ impl Service<Request> for 経路正規化アプリ {
     }
 }
 
-/// `axum::serve`は接続ごとに`Service<IncomingStream>`を1回呼び、その戻り値を要求ごとの
+/// @external @explain `axum::serve`は接続ごとに`Service<IncomingStream>`を1回呼び、その戻り値を要求ごとの
 /// `Service<Request>`として使う。`axum::Router`自身がこの橋渡しを実装しているのに合わせ、
 /// 同じ形（自身を複製して返すだけ）をこの型にも実装する。
 impl<L> Service<axum::serve::IncomingStream<'_, L>> for 経路正規化アプリ

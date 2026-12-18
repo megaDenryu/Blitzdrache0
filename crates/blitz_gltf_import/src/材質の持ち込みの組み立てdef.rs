@@ -1,4 +1,4 @@
-//! 材質の持ち込みの組み立て: 材質の材料の列を、持ち込む材質の列にする。基本色の画像の番号は、同じコマンドが足す画像の識別子にする。
+//! @explain @contract 材質の持ち込みの組み立て: 材質の材料の列を、持ち込む材質の列にする。基本色の画像の番号は、同じコマンドが足す画像の識別子にする。
 
 use blitz_model_editing_core::材質;
 use blitz_prefab_editing_core::持ち込む材質;
@@ -15,7 +15,7 @@ impl<'a> 材質の持ち込みの組み立て<'a> {
         Self { 材質list, 起点 }
     }
 
-    /// 持ち込む材質の列を作る。識別子は、起点から材料の列の順に連番で当てる。
+    /// @explain @contract 持ち込む材質の列を作る。識別子は、起点から材料の列の順に連番で当てる。
     pub(crate) fn try_組み立てる(&self) -> Result<Vec<持ち込む材質>, 取り込みのコマンドの生成Error> {
         self.材質list.iter().enumerate().map(|(添字, 材料)| self.try_持ち込む材質にする(添字, 材料)).collect()
     }

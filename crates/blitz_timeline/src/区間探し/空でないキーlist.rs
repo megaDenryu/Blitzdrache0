@@ -1,4 +1,4 @@
-//! 空でないキーList。1つ以上のキーを並べた列であり、区間探しが受け取る。空の列を渡す呼び方を型の上で作れないようにする。
+//! @explain @purpose @contract 空でないキーList。1つ以上のキーを並べた列であり、区間探しが受け取る。空の列を渡す呼び方を型の上で作れないようにする。
 //! 並び順の規則(時刻が昇順で、重複しないこと)は、呼び手が守る不変条件であり、この型は検査しない。
 
 use blitz_design::{MValueObject, M不変Data};
@@ -12,7 +12,7 @@ impl<キー: Clone> M不変Data for 空でないキーList<キー> {}
 impl<キー: Clone + PartialEq> MValueObject for 空でないキーList<キー> {}
 
 impl<キー> 空でないキーList<キー> {
-    /// キーの列から作る。空なら断る。
+    /// @explain @contract キーの列から作る。空なら断る。
     pub fn try_fromキーlist(キーlist: Vec<キー>) -> Result<Self, 空でないキーListの生成Error> {
         if キーlist.is_empty() {
             return Err(空でないキーListの生成Error::空である);
@@ -20,12 +20,12 @@ impl<キー> 空でないキーList<キー> {
         Ok(Self { キーlist })
     }
 
-    /// 並べた順のキー。1つ以上ある。
+    /// @explain @contract 並べた順のキー。1つ以上ある。
     pub fn キーlist(&self) -> &[キー] {
         &self.キーlist
     }
 
-    // 先頭のキーと、残りのキー。区間探しが、空の場合の分岐を持たずに先頭を読むために使う。
+    // @explain @purpose 先頭のキーと、残りのキー。区間探しが、空の場合の分岐を持たずに先頭を読むために使う。
     pub(super) fn 先頭と残り(&self) -> (&キー, &[キー]) {
         match self.キーlist.split_first() {
             Some(先頭と残り) => 先頭と残り,

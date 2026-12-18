@@ -1,16 +1,16 @@
-//! 木の行を最後に押したときだけ、シーンや構造の Delete・F2 より先にキーを受け取る。
+//! @explain @contract 木の行を最後に押したときだけ、シーンや構造の Delete・F2 より先にキーを受け取る。
 
 use super::super::行を運ぶ部品::行の運搬;
 use super::{エクスプローラーのパネルの変更, エクスプローラーのパネルの状態, エクスプローラーの表示};
 use crate::エクスプローラーから運ばれるプレハブ;
 use egui::{Context, Key, Modifiers};
 
-/// 木の入力の受け付けとは、この描画でエクスプローラーの木が利用者の入力をどこまで受けるかのことである。
+/// @proof 木の入力の受け付けとは、この描画でエクスプローラーの木が利用者の入力をどこまで受けるかのことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum 木の入力の受け付け {
-    /// パネルが見えないか、再生中で編集できない。木での作業もやめる。
+    /// @contract パネルが見えないか、再生中で編集できない。木での作業もやめる。
     受けない,
-    /// 文字の入力やほかの画面が開いている。行を押すことだけを受け、キーとドラッグは受けない。
+    /// @contract 文字の入力やほかの画面が開いている。行を押すことだけを受け、キーとドラッグは受けない。
     押すだけ受ける,
     全部受ける,
 }
@@ -60,11 +60,11 @@ impl エクスプローラーのパネルの状態 {
         }
         if 放した {
             self.入力.続きのクリックか = std::mem::take(&mut self.入力.直前に名前を押したか);
-            // ほかの行を押してからすぐ二度押すと、画面全体では三度押しになる。名前どうしの間隔で決める。
+            // @external @purpose ほかの行を押してからすぐ二度押すと、画面全体では三度押しになる。名前どうしの間隔で決める。
             let 間隔 = 画面.options(|設定| 設定.input_options.max_double_click_delay);
             self.入力.ダブルクリックか = self.入力.最後に放した時刻.replace(時刻).is_some_and(|前| 時刻 - 前 < 間隔);
         }
-        // 押して放した両方が一描画に届くと、欄の側では既に Escape を放している。
+        // @external 押して放した両方が一描画に届くと、欄の側では既に Escape を放している。
         self.入力.取り消したか = 画面.input(|入力| 入力.key_pressed(Key::Escape));
         if !ほかで入力中か && !egui::Popup::is_any_open(画面) {
             self.木のキーを受ける(画面);
@@ -73,7 +73,7 @@ impl エクスプローラーのパネルの状態 {
 
     fn 木のキーを受ける(&mut self, 画面: &Context) {
         if matches!(self.作業, Some(super::行の作業::消すか確かめる(_))) {
-            // 確かめているあいだのキーは、シーンや構造の近道キーへ通さずに捨てる。
+            // @contract @explain 確かめているあいだのキーは、シーンや構造の近道キーへ通さずに捨てる。
             let [やめる, ..] = 画面.input_mut(|入力| [Key::Escape, Key::F2, Key::Delete, Key::Enter].map(|キー| 入力.consume_key(Modifiers::NONE, キー)));
             if やめる {
                 self.作業 = None;
@@ -83,7 +83,7 @@ impl エクスプローラーのパネルの状態 {
         if !self.入力.キーを受けるか || self.作業.is_some() {
             return;
         }
-        // 同時に押したキーの残りが、シーンで選んでいる物にまで効かないようにする。
+        // @purpose @contract 同時に押したキーの残りが、シーンで選んでいる物にまで効かないようにする。
         let [改名, 削除, 開く] = 画面.input_mut(|入力| [Key::F2, Key::Delete, Key::Enter].map(|キー| 入力.consume_key(Modifiers::NONE, キー)));
         if self.入力.取り消したか {
             return;

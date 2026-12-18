@@ -1,4 +1,4 @@
-//! blitz_asset_compilerの決定性の回帰テスト。
+//! @purpose blitz_asset_compilerの決定性の回帰テスト。
 
 #[path = "決定性/bc1の符号化の決定性.rs"]
 mod bc1の符号化の決定性;

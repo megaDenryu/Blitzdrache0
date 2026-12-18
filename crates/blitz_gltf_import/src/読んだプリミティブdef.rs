@@ -1,4 +1,4 @@
-//! 読んだプリミティブ: glTF のメッシュのプリミティブ1つから読んだ、頂点の位置・三角形・TEXCOORD_0。継ぎ目をまとめる前の、glTF の頂点の番号のままの値である。
+//! @explain 読んだプリミティブ: glTF のメッシュのプリミティブ1つから読んだ、頂点の位置・三角形・TEXCOORD_0。継ぎ目をまとめる前の、glTF の頂点の番号のままの値である。
 
 use blitz_design::{MValueObject, M不変Data};
 use gltf::{
@@ -9,7 +9,7 @@ use gltf::{
 use crate::三角形の並べ方::並べる;
 use crate::{メッシュのreadError, 解決したバッファ};
 
-/// 読んだプリミティブとは、三角形のプリミティブ1つの、位置(f32 の3成分で有限)・三角形の索引の組・TEXCOORD_0(有れば。位置と同じ数で有限)のことである。索引は、頂点の数より小さいことを確認してある。
+/// @explain @contract 読んだプリミティブとは、三角形のプリミティブ1つの、位置(f32 の3成分で有限)・三角形の索引の組・TEXCOORD_0(有れば。位置と同じ数で有限)のことである。索引は、頂点の数より小さいことを確認してある。
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct 読んだプリミティブ {
     位置list: Vec<[f32; 3]>,
@@ -21,7 +21,7 @@ impl M不変Data for 読んだプリミティブ {}
 impl MValueObject for 読んだプリミティブ {}
 
 impl 読んだプリミティブ {
-    /// プリミティブの位置・索引・TEXCOORD_0 を読む。読めなければ、メッシュの名前を添えて断る。
+    /// @explain プリミティブの位置・索引・TEXCOORD_0 を読む。読めなければ、メッシュの名前を添えて断る。
     pub(crate) fn try_read(プリミティブ: &Primitive, バッファ: &解決したバッファ, メッシュ名: &str) -> Result<Self, メッシュのreadError> {
         let 名前 = || メッシュ名.to_owned();
         let 位置を読めない = || メッシュのreadError::位置を読めない { メッシュ名: 名前() };
@@ -65,28 +65,28 @@ impl 読んだプリミティブ {
         Ok(Self { 位置list, 三角形list, uvlist })
     }
 
-    /// glTF の頂点の位置の列。
+    /// @explain glTF の頂点の位置の列。
     pub(crate) fn 位置list(&self) -> &[[f32; 3]] {
         &self.位置list
     }
 
-    /// glTF の頂点の番号で書いた三角形の列。
+    /// @explain glTF の頂点の番号で書いた三角形の列。
     pub(crate) fn 三角形list(&self) -> &[[u32; 3]] {
         &self.三角形list
     }
 
-    /// glTF の頂点ごとの TEXCOORD_0。無ければ None を返す。v は glTF のまま(画像の左上が原点で下へ増える)である。
+    /// @external glTF の頂点ごとの TEXCOORD_0。無ければ None を返す。v は glTF のまま(画像の左上が原点で下へ増える)である。
     pub(crate) fn uvlist(&self) -> Option<&[[f32; 2]]> {
         self.uvlist.as_deref()
     }
 }
 
-// 索引として読める accessor(スカラーの符号なし整数)か。`gltf` の読み手は、これ以外の型を読むと panic するため、先に確認する。
+// @external 索引として読める accessor(スカラーの符号なし整数)か。`gltf` の読み手は、これ以外の型を読むと panic するため、先に確認する。
 fn 索引のaccessorか(accessor: &Accessor) -> bool {
     accessor.dimensions() == Dimensions::Scalar && matches!(accessor.data_type(), DataType::U8 | DataType::U16 | DataType::U32)
 }
 
-// TEXCOORD_0 として読める accessor(2成分で、f32 か正規化した符号なし整数)か。`gltf` の読み手は、これ以外の型を読むと panic するため、先に確認する。
+// @external TEXCOORD_0 として読める accessor(2成分で、f32 か正規化した符号なし整数)か。`gltf` の読み手は、これ以外の型を読むと panic するため、先に確認する。
 fn uvのaccessorか(accessor: &Accessor) -> bool {
     accessor.dimensions() == Dimensions::Vec2 && matches!(accessor.data_type(), DataType::F32 | DataType::U8 | DataType::U16)
 }

@@ -1,4 +1,4 @@
-//! 映す範囲の縦の長さを作れない理由。
+//! @explain 映す範囲の縦の長さを作れない理由。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::メートル;

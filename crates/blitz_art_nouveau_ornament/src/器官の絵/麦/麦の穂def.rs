@@ -1,4 +1,4 @@
-//! 麦の穂の芒・軸・粒を描く順。
+//! @explain 麦の穂の芒・軸・粒を描く順。
 
 use blitz_design::M不変Data;
 
@@ -12,7 +12,7 @@ use super::粒def;
 
 const 芒の色: 色 = 色::from赤緑青(78, 60, 36).with不透明度(0.75);
 
-/// 麦の穂とは、軸に粒を左右交互に並べて芒を伸ばす穂の絵のことである。
+/// @explain 麦の穂とは、軸に粒を左右交互に並べて芒を伸ばす穂の絵のことである。
 #[derive(Debug, Clone)]
 pub struct 麦の穂 {
     大きさ: f64,
@@ -21,7 +21,7 @@ pub struct 麦の穂 {
 impl M不変Data for 麦の穂 {}
 
 impl 麦の穂 {
-    /// 基準の長さに対する大きさから麦の穂の絵を作る。
+    /// @explain 基準の長さに対する大きさから麦の穂の絵を作る。
     pub const fn from大きさ(大きさ: f64) -> Self {
         Self { 大きさ }
     }

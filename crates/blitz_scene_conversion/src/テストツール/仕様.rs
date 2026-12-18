@@ -1,4 +1,4 @@
-//! blitz_scene_conversionの仕様の回帰テスト。
+//! @explain blitz_scene_conversionの仕様の回帰テスト。
 
 #[path = "仕様/基準原点.rs"]
 mod 基準原点;

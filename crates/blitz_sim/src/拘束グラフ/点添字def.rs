@@ -1,6 +1,6 @@
-//! 拘束グラフの点自由度を指す添字。u32のまま配ると拘束の添字と取り違えても型が通るため、別の型で包む。
+//! @purpose 拘束グラフの点自由度を指す添字。u32のまま配ると拘束の添字と取り違えても型が通るため、別の型で包む。
 
-/// 点自由度の添字。並びは`拘束グラフ`の点一覧の順である。
+/// @contract 点自由度の添字。並びは`拘束グラフ`の点一覧の順である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(transparent)]
 pub struct 点添字(u32);
@@ -10,7 +10,7 @@ impl 点添字 {
         Self(値)
     }
 
-    /// GPUのバイト列へ書く境界向けの生値。
+    /// @explain GPUのバイト列へ書く境界向けの生値。
     pub fn 値(&self) -> u32 {
         self.0
     }

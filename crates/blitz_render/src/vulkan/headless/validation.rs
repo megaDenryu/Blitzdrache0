@@ -1,4 +1,4 @@
-//! ウインドウなし実行GPU環境の検証層。担当する工程は「層と拡張が機材にあるかを調べ、あればそれらを有効にした
+//! @explain @purpose @rejected @contract ウインドウなし実行GPU環境の検証層。担当する工程は「層と拡張が機材にあるかを調べ、あればそれらを有効にした
 //! インスタンスとdebug utilsメッセンジャーを作る」ことである。受け取るのはVulkanローダーと検証カウンタ、
 //! 返すのはインスタンス・メッセンジャー・層の在否である。
 //!
@@ -14,7 +14,7 @@ use crate::検証カウンタdef::{検証カウンタ, 検証層の状況};
 
 const 検証層名: &std::ffi::CStr = c"VK_LAYER_KHRONOS_validation";
 
-/// 生成済みのインスタンスと、そこへ結び付けたメッセンジャー。破棄はメッセンジャーが先である。
+/// @contract 生成済みのインスタンスと、そこへ結び付けたメッセンジャー。破棄はメッセンジャーが先である。
 pub(super) struct 検証つきインスタンス {
     pub(super) instance: ash::Instance,
     pub(super) メッセンジャー: Option<デバッグメッセンジャー>,
@@ -30,7 +30,7 @@ impl 検証つきインスタンス {
             検証層の状況::有効 => match デバッグメッセンジャー::try_new(entry, &instance, カウンタ) {
                 Ok(メッセンジャー) => Some(メッセンジャー),
                 Err(エラー) => {
-                    // 安全性: instanceはこのスコープの唯一の所有者で、以降使用しない。
+                    // @safety 安全性: instanceはこのスコープの唯一の所有者で、以降使用しない。
                     unsafe { instance.destroy_instance(None) };
                     return Err(エラー);
                 }
@@ -39,20 +39,20 @@ impl 検証つきインスタンス {
         Ok(Self { instance, メッセンジャー, 状況 })
     }
 
-    /// 注意: メッセンジャーをインスタンスより先に破棄する(メッセンジャーがインスタンスの子オブジェクトであるため)。
+    /// @contract 注意: メッセンジャーをインスタンスより先に破棄する(メッセンジャーがインスタンスの子オブジェクトであるため)。
     pub(super) fn 破棄する(&self) {
         if let Some(メッセンジャー) = &self.メッセンジャー {
             メッセンジャー.破棄する();
         }
-        // 安全性: instanceはSelfが唯一の所有者であり、破棄時点で子オブジェクトはすべて片付いている。
+        // @safety 安全性: instanceはSelfが唯一の所有者であり、破棄時点で子オブジェクトはすべて片付いている。
         unsafe { self.instance.destroy_instance(None) };
     }
 }
 
-/// 層そのものと、層が提供するdebug utils拡張の両方がそろっているかを調べる。
+/// @explain @purpose @external 層そのものと、層が提供するdebug utils拡張の両方がそろっているかを調べる。
 /// 拡張を層一覧とは別に調べるのは、層があっても拡張を出さない構成では`vkCreateInstance`が失敗するためである。
 fn try_層と拡張の有無を調べる(entry: &ash::Entry) -> Result<検証層の状況, レンダラーError> {
-    // 安全性: entryは読み込み済みで有効。
+    // @safety 安全性: entryは読み込み済みで有効。
     let 層一覧 = unsafe { entry.enumerate_instance_layer_properties()? };
     let 層があるか = 層一覧.iter().any(|層| 層.layer_name_as_c_str().is_ok_and(|名前| 名前 == 検証層名));
     if !層があるか {
@@ -65,12 +65,12 @@ fn try_層と拡張の有無を調べる(entry: &ash::Entry) -> Result<検証層
 }
 
 fn try_拡張があるか(entry: &ash::Entry, 層名: Option<&std::ffi::CStr>) -> Result<bool, レンダラーError> {
-    // 安全性: entryは読み込み済みで有効。層名はこのスコープの静的文字列を指す。
+    // @safety 安全性: entryは読み込み済みで有効。層名はこのスコープの静的文字列を指す。
     let 一覧 = unsafe { entry.enumerate_instance_extension_properties(層名)? };
     Ok(一覧.iter().any(|拡張| 拡張.extension_name_as_c_str().is_ok_and(|名前| 名前 == ash::ext::debug_utils::NAME)))
 }
 
-/// 層を有効にできるときだけ、層名とdebug utils拡張と同期検証を要求する。
+/// @explain @purpose @contract 層を有効にできるときだけ、層名とdebug utils拡張と同期検証を要求する。
 /// 同期検証を足すのは、この検査がレンダーグラフのバリア導出そのものを確認する経路だからである。
 fn try_インスタンスを作る(entry: &ash::Entry, 状況: 検証層の状況) -> Result<ash::Instance, レンダラーError> {
     let アプリ情報 = vk::ApplicationInfo::default().api_version(vk::make_api_version(0, 1, 3, 0));
@@ -82,6 +82,6 @@ fn try_インスタンスを作る(entry: &ash::Entry, 状況: 検証層の状�
     if 状況 == 検証層の状況::有効 {
         生成情報 = 生成情報.enabled_layer_names(&層一覧).enabled_extension_names(&拡張一覧).push_next(&mut 検証機能情報);
     }
-    // 安全性: 生成情報はこのスコープの値と静的文字列だけを参照する。
+    // @safety 安全性: 生成情報はこのスコープの値と静的文字列だけを参照する。
     Ok(unsafe { entry.create_instance(&生成情報, None)? })
 }

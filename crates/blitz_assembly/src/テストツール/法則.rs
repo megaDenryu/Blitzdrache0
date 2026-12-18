@@ -1,4 +1,4 @@
-//! blitz_assemblyの法則の回帰テスト。
+//! @purpose blitz_assemblyの法則の回帰テスト。
 
 #[path = "法則/包含の境界.rs"]
 mod 包含の境界;

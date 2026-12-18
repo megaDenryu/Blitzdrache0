@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「建物の格子ソース」
+//! @explain @contract @purpose @see 参照: `_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md`「建物の格子ソース」
 //!
 //! 変換できない宣言が保存の検査で拒まれることの反証。到達不能・継いだ面へ壁・浮いた階・升目が空の4件を見る。
 //!

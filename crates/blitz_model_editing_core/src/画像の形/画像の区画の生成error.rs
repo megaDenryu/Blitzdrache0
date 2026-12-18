@@ -1,4 +1,4 @@
-//! 画像の区画の生成Error: 渡した寸法と画素の列で、画像の区画を作れない理由。
+//! @explain 画像の区画の生成Error: 渡した寸法と画素の列で、画像の区画を作れない理由。
 
 use blitz_design::{MValueObject, M不変Data};
 

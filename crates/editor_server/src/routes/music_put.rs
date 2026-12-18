@@ -1,4 +1,4 @@
-//! `PUT /api/楽曲/{楽曲ID}`: 受け取ったJSONを検証して保存する。
+//! @explain @contract @purpose @rejected @see @external `PUT /api/楽曲/{楽曲ID}`: 受け取ったJSONを検証して保存する。
 //!
 //! 経路の楽曲IDと本文が名乗る楽曲IDの一致を課すのは、保存先のファイル名と正本の中の名乗りが食い違う
 //! 保存物を作らないためである。食い違いは以後の読みが拒むため、書ける形にしてはならない
@@ -17,7 +17,7 @@ pub async fn 楽曲を保存する(State(状態): State<サーバー状態>, Pat
     }
 }
 
-/// 拒否応答だけを`Box`で包むのは、`Response`本体を直接返すと`Result`全体が大きくなるためである
+/// @purpose @external @coupled 拒否応答だけを`Box`で包むのは、`Response`本体を直接返すと`Result`全体が大きくなるためである
 /// (`building_grid_put`と同じ規律)。
 fn try_検証して保存する(状態: &サーバー状態, 名乗りの文字列: &str, 本文: &[u8]) -> Result<(), Box<Response>> {
     let データ: 楽曲 = serde_json::from_slice(本文).map_err(|エラー| Box::new(失敗応答を組み立てる(StatusCode::BAD_REQUEST, "JSON解析エラー", エラー.to_string())))?;

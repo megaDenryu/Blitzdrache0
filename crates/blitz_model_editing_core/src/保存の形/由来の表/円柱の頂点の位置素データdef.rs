@@ -1,4 +1,4 @@
-//! 円柱の頂点の位置の保存の形。周の比と高さの比で持つ。
+//! @explain 円柱の頂点の位置の保存の形。周の比と高さの比で持つ。
 
 use serde::{Deserialize, Serialize};
 

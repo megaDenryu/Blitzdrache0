@@ -1,4 +1,4 @@
-//! ブラウザ側のビルドError: ブラウザ側を取り揃えてビルドできなかった理由。開発用のコマンド(`editor-browser`)とインストーラーの組み立てが受ける。
+//! @explain @coupled ブラウザ側のビルドError: ブラウザ側を取り揃えてビルドできなかった理由。開発用のコマンド(`editor-browser`)とインストーラーの組み立てが受ける。
 
 use std::fmt;
 use std::process::ExitStatus;
@@ -7,7 +7,7 @@ use blitz_file::絶対ディレクトリパス;
 
 use super::ブラウザ側の取り揃えError;
 
-/// ブラウザ側のビルドErrorとは、材料を揃えられなかったか、ブラウザ側の型を書き出せなかったか、`npm run build` を起動できなかったか失敗したか、成功したのにビルド結果が無かったことである。
+/// @explain ブラウザ側のビルドErrorとは、材料を揃えられなかったか、ブラウザ側の型を書き出せなかったか、`npm run build` を起動できなかったか失敗したか、成功したのにビルド結果が無かったことである。
 #[derive(Debug)]
 pub(crate) enum ブラウザ側のビルドError {
     取り揃えられなかった(ブラウザ側の取り揃えError),

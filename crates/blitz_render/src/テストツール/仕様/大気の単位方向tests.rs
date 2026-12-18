@@ -1,4 +1,4 @@
-//! 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「7. 大気・遠方環境・間接照明」
+//! @see 参照: `_doc/設計/エンジンのAPI/blitz_renderのAPI.md`「7. 大気・遠方環境・間接照明」
 
 #![allow(clippy::unwrap_used)]
 

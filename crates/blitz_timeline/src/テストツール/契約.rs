@@ -1,4 +1,4 @@
-//! blitz_timeline の契約の回帰テスト。
+//! @explain blitz_timeline の契約の回帰テスト。
 
 #[path = "契約/呼ばれた順の記録test準備.rs"]
 mod 呼ばれた順の記録test準備;

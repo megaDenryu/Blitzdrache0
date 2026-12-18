@@ -1,17 +1,17 @@
-//! 切り落とした面の外周のうち、入力の向きに続けてたどれる部分。
+//! @proof 切り落とした面の外周のうち、入力の向きに続けてたどれる部分。
 use super::切った後の頂点番号def::切った後の頂点番号;
 
 use crate::{メッシュの面, 位相つきのメッシュ, 元の要素, 要素の生成操作, 面の役, 面の由来, 面の識別子};
 use blitz_design::{MEntity, MValueObject, M不変Data};
 
-/// 入力面の角の順とは、面を構成する入力頂点を角の並び順で指す添字である。
+/// @proof 入力面の角の順とは、面を構成する入力頂点を角の並び順で指す添字である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) struct 入力面の角の順(pub(super) usize);
 
 impl M不変Data for 入力面の角の順 {}
 impl MValueObject for 入力面の角の順 {}
 
-/// 残る外周とは、切った後に1つの輪を組むための頂点の列と、そこに含まれる最初の入力角の順である。
+/// @proof 残る外周とは、切った後に1つの輪を組むための頂点の列と、そこに含まれる最初の入力角の順である。
 pub(super) struct 残る外周 {
     pub(super) 最初の角: 入力面の角の順,
     pub(super) 頂点list: Vec<切った後の頂点番号>,

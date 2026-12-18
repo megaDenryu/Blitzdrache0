@@ -1,4 +1,4 @@
-//! `頂点`のメモリレイアウトに対応するバインド記述・属性記述の組み立て。
+//! @explain `頂点`のメモリレイアウトに対応するバインド記述・属性記述の組み立て。
 
 use ash::vk;
 
@@ -20,7 +20,7 @@ pub(super) fn 記述する() -> (vk::VertexInputBindingDescription, [vk::VertexI
     (バインド記述, 属性記述一覧)
 }
 
-/// 布描画用: 同じ48バイトレイアウトから位置・法線・テクスチャ座標の3属性だけを宣言する(判断54)。
+/// @explain @purpose 布描画用: 同じ48バイトレイアウトから位置・法線・テクスチャ座標の3属性だけを宣言する(判断54)。
 /// 布シェーダーは接線を消費しないため、宣言すると未消費属性の検証層の警告になる。
 pub(super) fn 布用記述する() -> (vk::VertexInputBindingDescription, Vec<vk::VertexInputAttributeDescription>) {
     let (バインド記述, 全属性) = 記述する();

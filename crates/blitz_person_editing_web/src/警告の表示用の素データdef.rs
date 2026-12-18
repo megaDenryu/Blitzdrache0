@@ -1,11 +1,11 @@
-//! 警告の表示用の素データ: 場面の警告1件の通信の形。
+//! @explain 警告の表示用の素データ: 場面の警告1件の通信の形。
 
 use blitz_person_editing_core::場面の警告;
 use serde::Serialize;
 
 use crate::警告の種類の素データkind::警告の種類の素データKind;
 
-/// 警告の表示用の素データとは、ブラウザへ送る、場面の警告1件の種類と、読んで分かる文と、警告が指す場面の番号(場面を指さない警告は null)のことである。
+/// @explain @contract 警告の表示用の素データとは、ブラウザへ送る、場面の警告1件の種類と、読んで分かる文と、警告が指す場面の番号(場面を指さない警告は null)のことである。
 /// 場面の番号は、人物定義の場面の List での0からの位置であり、コマンドの番号と同じ数え方である。文の中の場面の番号は1から数える。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]

@@ -1,4 +1,4 @@
-//! 標準ライブラリ(`std::io::Error`)と `serde_json` の誤りの型の読み替え。入出力の失敗の種類(`io::ErrorKind`)から、理由と次にすることを選ぶ。
+//! @explain @external 標準ライブラリ(`std::io::Error`)と `serde_json` の誤りの型の読み替え。入出力の失敗の種類(`io::ErrorKind`)から、理由と次にすることを選ぶ。
 //!
 //! この2つの型は、読み書きの向きも保存先も持たないので、文は向きに触れない。どの失敗が起きたかは、呼び出す所が起きたことの文に書く。OS と `serde_json` の文は、詳しい内容(ログとコピー)に残る。
 
@@ -10,7 +10,7 @@ use super::エディターの案内の持ち主;
 
 impl 画面に出す理由<エディターの案内の持ち主> for std::io::Error {
     fn 画面への案内(&self) -> 画面の案内 {
-        // io::ErrorKind は網羅を型で保証できない外部の列挙なので、残りは `_` で受ける。
+        // @external io::ErrorKind は網羅を型で保証できない外部の列挙なので、残りは `_` で受ける。
         let (理由, 次にすること) = match self.kind() {
             ErrorKind::PermissionDenied => (
                 画面の文::from定数("ファイルかフォルダーの権限が足りません。"),

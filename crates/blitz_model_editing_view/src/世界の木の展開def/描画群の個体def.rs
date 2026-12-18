@@ -1,4 +1,4 @@
-//! 描画群の個体: チャンクからの移動を、束の基準原点と個体の短い移動の和で表す。
+//! @explain @see 描画群の個体: チャンクからの移動を、束の基準原点と個体の短い移動の和で表す。
 //! 参照: `_doc/設計/世界の木の実装の設計.md` の判断10。
 
 use blitz_design::{MValueObject, M不変Data};
@@ -6,7 +6,7 @@ use blitz_engine::{チャンクの基準原点からの許容メートル, 個�
 use blitz_math::{メートル, 位置, 大域ワールド位置};
 use blitz_prefab_editing_core::ローカル変換;
 
-/// 描画群の原点とは、同じチャンクの中で形をまとめて描ける範囲の基準点のことである。
+/// @proof @explain @purpose 描画群の原点とは、同じチャンクの中で形をまとめて描ける範囲の基準点のことである。
 /// 3軸の有限な値をビットで持って束を引く。原点を分けるのは描画だけで、保存や当たりの座標は変えない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) struct 描画群の原点([u32; 3]);
@@ -34,7 +34,7 @@ impl 描画群の個体 {
     pub(super) fn findローカル変換から(変換: &ローカル変換) -> Option<Self> {
         let 移動 = 変換.位置().境界用xyz配列();
         let 一辺 = チャンクの基準原点からの許容メートル;
-        // 端や負の高さも含めて各軸の差を許容以内に収める。すでに収まる位置は従来と同じ原点を使う。
+        // @explain @contract 端や負の高さも含めて各軸の差を許容以内に収める。すでに収まる位置は従来と同じ原点を使う。
         let 原点 = 移動.map(|値| if 値.abs() <= 一辺 { 0.0 } else { (値 / 一辺).trunc() * 一辺 });
         let 差 = std::array::from_fn(|軸| 移動[軸] - 原点[軸]);
         Some(Self {

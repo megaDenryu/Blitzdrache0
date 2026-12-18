@@ -1,4 +1,4 @@
-//! エディターでの使用状況の判定Errorの画面に出す理由。OS の説明は `Display` の文(詳しい内容)に残す。
+//! @explain @contract エディターでの使用状況の判定Errorの画面に出す理由。OS の説明は `Display` の文(詳しい内容)に残す。
 
 use crate::{画面に出す理由, 画面の案内};
 use blitz_editor_core::エディターでの使用状況の判定Error;

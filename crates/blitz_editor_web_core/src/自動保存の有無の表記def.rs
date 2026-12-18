@@ -1,15 +1,15 @@
-//! 通信で運ぶ、自動保存の有無の表記。層3の `自動保存の有無` を、通信の形(JSON の文字列)へ変換した値である。層3は serde を持たないため、Web の契約が対応する型を持つ。
+//! @explain @purpose 通信で運ぶ、自動保存の有無の表記。層3の `自動保存の有無` を、通信の形(JSON の文字列)へ変換した値である。層3は serde を持たないため、Web の契約が対応する型を持つ。
 
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::自動保存の有無;
 use serde::{Deserialize, Serialize};
 
-/// 自動保存の有無の表記とは、ブラウザと Web の契約がやり取りする、ファイルの項目に復旧の候補になる自動保存のファイルがあるかの、無い・ある・元のファイルが無いの3つの場合のことである。
+/// @explain 自動保存の有無の表記とは、ブラウザと Web の契約がやり取りする、ファイルの項目に復旧の候補になる自動保存のファイルがあるかの、無い・ある・元のファイルが無いの3つの場合のことである。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum 自動保存の有無の表記 {
     無い,
-    /// 元のファイルがあり、復旧の候補になる自動保存のファイルもある。
+    /// @explain 元のファイルがあり、復旧の候補になる自動保存のファイルもある。
     ある,
     元のファイルが無い,
 }

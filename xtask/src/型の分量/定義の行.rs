@@ -1,4 +1,4 @@
-//! struct・enumの定義開始行から、宣言の種別と型名を読み取る。
+//! @explain struct・enumの定義開始行から、宣言の種別と型名を読み取る。
 
 use super::keyword::修飾子を取り除く;
 use super::本体kind::本体Kind;

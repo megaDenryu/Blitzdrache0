@@ -1,4 +1,4 @@
-//! シャドウパイプラインの固定機能ステートとVkPipelineの生成。深度のみ
+//! @explain シャドウパイプラインの固定機能ステートとVkPipelineの生成。深度のみ
 //! (カラーアタッチメント無し)・depth bias固定機能・動的ビューポート/シザー。
 
 use ash::vk;
@@ -10,7 +10,7 @@ use crate::error::レンダラーError;
 const 頂点エントリ名: &std::ffi::CStr = c"vertexMain";
 const 画素段エントリ名: &std::ffi::CStr = c"fragmentMain";
 
-/// depth bias固定機能値(判断35)。シーンの規模(半径数m)に対する経験的な初期値で、
+/// @purpose @external depth bias固定機能値(判断35)。シーンの規模(半径数m)に対する経験的な初期値で、
 /// Sascha Willemsのシャドウマップ実装例と同程度の桁を採用する。
 const 深度バイアス定数項: f32 = 1.25;
 const 深度バイアス傾き項: f32 = 1.75;
@@ -33,7 +33,7 @@ pub(super) fn try_シャドウの固定機能を組み立てる(
     let 頂点入力state = vk::PipelineVertexInputStateCreateInfo::default().vertex_binding_descriptions(&バインド記述一覧).vertex_attribute_descriptions(&属性記述一覧);
     let 入力アセンブリstate = vk::PipelineInputAssemblyStateCreateInfo::default().topology(vk::PrimitiveTopology::TRIANGLE_LIST);
     let ビューポートstate = vk::PipelineViewportStateCreateInfo::default().viewport_count(1).scissor_count(1);
-    // 注意: カリングはNONEにする。シャドウ検証アセットの遮蔽quadは片面ポリゴンのため、
+    // @purpose @explain 注意: カリングはNONEにする。シャドウ検証アセットの遮蔽quadは片面ポリゴンのため、
     // 表面カリング(判断35の「してよい」選択肢)を使うと光源から見える面が消え、
     // 影が生成できなくなる。depth biasのみで自己遮蔽を抑える。
     let ラスタライズstate = vk::PipelineRasterizationStateCreateInfo::default()
@@ -50,7 +50,7 @@ pub(super) fn try_シャドウの固定機能を組み立てる(
     let 動的state一覧 = [vk::DynamicState::VIEWPORT, vk::DynamicState::SCISSOR];
     let 動的state = vk::PipelineDynamicStateCreateInfo::default().dynamic_states(&動的state一覧);
 
-    // 注意: レイアウトは呼び出し元が所有する。シーン描画と同じビューとパスのセットとジオメトリのセットを宣言したレイアウトであることが、
+    // @contract @coupled 注意: レイアウトは呼び出し元が所有する。シーン描画と同じビューとパスのセットとジオメトリのセットを宣言したレイアウトであることが、
     // シーンパスで束縛したセットをシャドウパスがそのまま束縛できる根拠である。
     let mut rendering情報 = vk::PipelineRenderingCreateInfo::default().depth_attachment_format(深度形式);
 
@@ -67,7 +67,7 @@ pub(super) fn try_シャドウの固定機能を組み立てる(
         .layout(layout)
         .push_next(&mut rendering情報);
 
-    // 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
+    // @safety 安全性: 各stateは本関数内で構築した値のみを参照し、deviceは生成済みで有効。
     let 生成結果 = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[create_info], None) };
 
     try_パイプラインを取り出す(生成結果)

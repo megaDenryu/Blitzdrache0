@@ -1,4 +1,4 @@
-//! グラフィックスパスのdynamic rendering開始/終了。アタッチメント記述は
+//! @explain @contract グラフィックスパスのdynamic rendering開始/終了。アタッチメント記述は
 //! パス種別の宣言(カラー・深度・クリア指定)から実行器が組み立てる
 //! （判断28: begin/end renderingは実行器の責務、クロージャはバインド+ドローのみ）。
 
@@ -11,7 +11,7 @@ use super::クリア指定def::クリア指定;
 use crate::vulkan::gpu命令の積み先::GPU命令の積み先;
 
 pub(super) fn 動的レンダリングを開始する(積み先: GPU命令の積み先<'_>, レジストリ: &画像レジストリ, カラー: カラー添付列, 深度: Option<深度アタッチメント>, クリア指定: &クリア指定) {
-    // 注意: render_areaはこのパスのアタッチメント自身の寸法から導出する。スワップチェーン寸法を
+    // @contract @rejected @external 注意: render_areaはこのパスのアタッチメント自身の寸法から導出する。スワップチェーン寸法を
     // 使い回すと、寸法の異なるアタッチメント(2048x2048のシャドウマップ等)への描画がその範囲へ
     // クリップされ、範囲外がクリアもされない未定義領域になる(M6で全面影バグとして実際に踏んだ。
     // 検証層はrender_areaの縮小を検出しない)。
@@ -20,7 +20,7 @@ pub(super) fn 動的レンダリングを開始する(積み先: GPU命令の積
     let (カラーのロード操作, 深度のロード操作, カラークリア値) = クリア指定からロード操作とクリア値を導出する(クリア指定);
     let カラーアタッチメント一覧 = カラー.記述を並べる(レジストリ, カラーのロード操作, カラークリア値);
 
-    // 注意: 深度のstore_opは常にSTOREにする。DONT_CAREにするとパス終了時に内容が未定義になり、
+    // @contract @rejected @external 注意: 深度のstore_opは常にSTOREにする。DONT_CAREにするとパス終了時に内容が未定義になり、
     // 後段が深度をLOADするパス(粒子)やサンプリングするパス(シャドウマップを読むシーン)が
     // 未定義の値を読む(検証層は検出しない。M6で全面影バグとして実際に踏んだ)。
     // 誰も後で読まない深度のDONT_CARE化は、グラフの後続用途から導出できるようになった時点で行う。
@@ -47,12 +47,12 @@ pub(super) fn 動的レンダリングを開始する(積み先: GPU命令の積
         rendering_info = rendering_info.depth_attachment(深度アタッチメント);
     }
 
-    // 安全性: command_bufferは命令を積んでいる途中で、各画像は直前のバリア発行でOPTIMALレイアウトへ
+    // @safety 安全性: command_bufferは命令を積んでいる途中で、各画像は直前のバリア発行でOPTIMALレイアウトへ
     // 切り替え済み。
     unsafe { 積み先.論理デバイス().cmd_begin_rendering(積み先.コマンドバッファ(), &rendering_info) };
 }
 
-/// 返すのはカラーのloadOp・深度のloadOp・カラーのクリア値の3つである。
+/// @explain 返すのはカラーのloadOp・深度のloadOp・カラーのクリア値の3つである。
 fn クリア指定からロード操作とクリア値を導出する(クリア指定: &クリア指定) -> (vk::AttachmentLoadOp, vk::AttachmentLoadOp, vk::ClearValue) {
     let 色の値 = |カラー: &crate::クリアカラーdef::クリアカラー| vk::ClearValue {
         color: vk::ClearColorValue { float32: カラー.rgba配列() },
@@ -65,6 +65,6 @@ fn クリア指定からロード操作とクリア値を導出する(クリア�
 }
 
 pub(super) fn 動的レンダリングを終了する(積み先: GPU命令の積み先<'_>) {
-    // 安全性: 対応する動的レンダリングを開始する呼び出しで命令を積んでいる途中のrenderingを閉じる。
+    // @safety 安全性: 対応する動的レンダリングを開始する呼び出しで命令を積んでいる途中のrenderingを閉じる。
     unsafe { 積み先.論理デバイス().cmd_end_rendering(積み先.コマンドバッファ()) };
 }

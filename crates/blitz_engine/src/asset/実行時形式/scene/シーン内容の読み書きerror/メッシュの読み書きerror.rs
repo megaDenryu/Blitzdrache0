@@ -1,4 +1,4 @@
-//! シーンのメッシュ(頂点・インデックス)の読み書きで返す失敗型。
+//! @explain シーンのメッシュ(頂点・インデックス)の読み書きで返す失敗型。
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum メッシュの読み書きError {

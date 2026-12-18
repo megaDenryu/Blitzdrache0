@@ -1,4 +1,4 @@
-//! 建物を配置・移動・削除する3つの操作コマンドの型契約。いずれも対象チャンクを
+//! @explain 建物を配置・移動・削除する3つの操作コマンドの型契約。いずれも対象チャンクを
 //! `チャンク座標`で指す。
 
 use serde::{Deserialize, Serialize};
@@ -14,7 +14,7 @@ pub struct 建物を配置する {
     pub 建物: 建物の配置,
 }
 
-/// 建物を移動するとは、対象チャンクの既存の建物1件の位置と向きを差し替える操作コマンドのことである。
+/// @explain 建物を移動するとは、対象チャンクの既存の建物1件の位置と向きを差し替える操作コマンドのことである。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub struct 建物を移動する {

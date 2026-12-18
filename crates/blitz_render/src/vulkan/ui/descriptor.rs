@@ -1,4 +1,4 @@
-//! UIテクスチャを読むディスクリプタセットのレイアウトと、そのセットを配るプールのlistと、セットへ結ぶ補間ごとのサンプラーを所有する資源型。
+//! @explain @purpose @coupled UIテクスチャを読むディスクリプタセットのレイアウトと、そのセットを配るプールのlistと、セットへ結ぶ補間ごとのサンプラーを所有する資源型。
 //! レイアウトの宣言はbinding0=combined image sampler(FRAGMENT)の1本だけである。
 //!
 //! 3つを1つの型にするのは、プールがこのレイアウトのセットだけを配り、サンプラーがこのセットへだけ結ばれるためであり、寿命も所有者も同じだからである。
@@ -30,7 +30,7 @@ use 補間ごとのサンプラーdef::補間ごとのサンプラー;
 
 pub(crate) use 割り当てたuiテクスチャのセットdef::割り当てたUIテクスチャのセット;
 
-/// 束縛の列。UIテクスチャ1枚を読むcombined image samplerが1本だけである。
+/// @explain 束縛の列。UIテクスチャ1枚を読むcombined image samplerが1本だけである。
 pub(super) const 束縛の宣言: 宣言した束縛List<1> = 宣言した束縛List::new([(束縛番号::new(0), vk::DescriptorType::COMBINED_IMAGE_SAMPLER, vk::ShaderStageFlags::FRAGMENT)]);
 
 pub(crate) struct UIテクスチャのディスクリプタ資源 {
@@ -54,12 +54,12 @@ impl UIテクスチャのディスクリプタ資源 {
         }
     }
 
-    /// UIパイプラインの宣言へ渡す境界。
+    /// @explain UIパイプラインの宣言へ渡す境界。
     pub(crate) fn レイアウトのハンドル(&self) -> vk::DescriptorSetLayout {
         self.layout.レイアウトのハンドル()
     }
 
-    /// 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。
+    /// @contract 前提: 破棄時点でGPU側の使用が完了していることを呼び出し元が保証する。
     /// 注意: プールの破棄が残存セットの解放を暗黙に行う。
     pub(crate) fn 破棄する(&self, device: &ash::Device) {
         for プール in &self.プールlist {

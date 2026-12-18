@@ -1,4 +1,4 @@
-//! 版4のカタログ。世界の由来と高さ場の標本数を持つ最新版。
+//! @explain 版4のカタログ。世界の由来と高さ場の標本数を持つ最新版。
 
 use crate::asset::実行時形式::カタログ内容の読み書きError;
 use std::collections::HashSet;

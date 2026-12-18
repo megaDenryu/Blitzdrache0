@@ -1,10 +1,10 @@
-//! 会話: 場面で人物と相手(プレイヤーなど)が交わす、会話の行の List。
+//! @explain 会話: 場面で人物と相手(プレイヤーなど)が交わす、会話の行の List。
 
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::会話の行;
 
-/// 会話とは、会話の行を書いた順に並べた値のことである。行が0件の会話は、様子だけを見せて話しかけられない場面を表す。
+/// @explain 会話とは、会話の行を書いた順に並べた値のことである。行が0件の会話は、様子だけを見せて話しかけられない場面を表す。
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct 会話 {
     行list: Vec<会話の行>,
@@ -18,7 +18,7 @@ impl 会話 {
         Self { 行list }
     }
 
-    /// 会話の行の List。書いた順である。
+    /// @explain 会話の行の List。書いた順である。
     pub fn 行list(&self) -> &[会話の行] {
         &self.行list
     }

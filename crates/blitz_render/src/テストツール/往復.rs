@@ -1,4 +1,4 @@
-//! blitz_render の往復の回帰テスト。
+//! @purpose blitz_render の往復の回帰テスト。
 #[path = "往復/セルの錐台と画素の写像.rs"]
 mod セルの錐台と画素の写像;
 #[path = "往復/セル添字.rs"]

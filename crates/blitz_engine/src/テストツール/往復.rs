@@ -1,4 +1,4 @@
-//! blitz_engineの往復の回帰テスト。
+//! @purpose blitz_engineの往復の回帰テスト。
 
 #[path = "往復/カタログの読み取りが拒むもの.rs"]
 mod カタログの読み取りが拒むもの;

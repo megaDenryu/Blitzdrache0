@@ -1,4 +1,4 @@
-//! RPG の会話の保存の形。
+//! @explain RPG の会話の保存の形。
 
 use blitz_editor_core::{リリースバージョンの番号, 読み書きする保存の形のバージョン, 開発バージョンの番号};
 use serde::de::IgnoredAny;
@@ -24,7 +24,7 @@ impl 区切りの素データ for RPGの会話素データ {
 }
 
 impl RPGの会話素データ {
-    // 場面が0件でも、場面は空の配列で書く。区切りを書くかは、書かれた区切りListが決める。
+    // @contract 場面が0件でも、場面は空の配列で書く。区切りを書くかは、書かれた区切りListが決める。
     pub(super) fn from人物のrpgの会話(会話: &人物のRPGの会話) -> Self {
         Self {
             _読み捨てるリリースバージョン: None,

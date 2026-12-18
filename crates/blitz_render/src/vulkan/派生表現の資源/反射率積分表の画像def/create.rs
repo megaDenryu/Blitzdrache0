@@ -1,4 +1,4 @@
-//! 反射率積分表の画像の生成局面。呼ばれるのはレンダラー生成時と検査の組み立て時の1回だけであり、
+//! @contract @explain 反射率積分表の画像の生成局面。呼ばれるのはレンダラー生成時と検査の組み立て時の1回だけであり、
 //! 表は大気にも時刻にも依らないため以降1度も焼き直さない。
 //! 途中で失敗したら、それまでに作ったハンドルをその場で逆順に片付ける。
 
@@ -16,7 +16,7 @@ impl 反射率積分表の画像 {
         let memory = match 確保係.try_画像へデバイスローカルメモリを結び付ける(画像, GPUメモリ用途::描画画像) {
             Ok(memory) => memory,
             Err(エラー) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 return Err(エラー);
             }
@@ -24,7 +24,7 @@ impl 反射率積分表の画像 {
         match try_ビューを作る(確保係, 画像) {
             Ok(ビュー) => Ok(Self { 画像, ビュー, 横, 縦, memory }),
             Err(エラー) => {
-                // 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: 画像はこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_image(画像, None) };
                 device.メモリを解放する(memory);
                 Err(エラー)
@@ -33,7 +33,7 @@ impl 反射率積分表の画像 {
     }
 }
 
-/// 用途にSTORAGEとSAMPLEDとTRANSFER_SRCとTRANSFER_DSTを立てるのは、コンピュートが書き、標準PBRがサンプラーで読み、
+/// @purpose @explain 用途にSTORAGEとSAMPLEDとTRANSFER_SRCとTRANSFER_DSTを立てるのは、コンピュートが書き、標準PBRがサンプラーで読み、
 /// 検査が読み戻し、検収が解析入力を転送で書き込むためである。
 fn try_画像を作る(確保係: &GPU資源の確保係<'_>, 横: u32, 縦: u32) -> Result<vk::Image, レンダラーError> {
     let create_info = vk::ImageCreateInfo::default()

@@ -1,4 +1,4 @@
-//! ts-rsで、editor_serverの素データ型からTypeScriptの型契約の本文を組み立てる。ここでは文字列を作るだけで、
+//! @explain @purpose @external ts-rsで、editor_serverの素データ型からTypeScriptの型契約の本文を組み立てる。ここでは文字列を作るだけで、
 //! ファイルへは触れない。組み立てた結果を、書き出す側(`bin/contract_export.rs`)と検査する側(鮮度検査テスト)の
 //! 両方が呼ぶ。
 //!
@@ -17,7 +17,7 @@ use ts_rs::{Config, TS};
 pub use 編集資源契約::編集資源契約の本文を組み立てる;
 
 const 手書き禁止の注記: &str = "// このファイルはts-rsによる生成物である。手で編集しない。\n\
-// 生成し直す手順（リポジトリルートで実行する）:\n\
+// @explain 生成し直す手順（リポジトリルートで実行する）:\n\
 //   cargo xtask contract-export\n";
 
 pub fn 契約ファイルの本文を組み立てる() -> String {

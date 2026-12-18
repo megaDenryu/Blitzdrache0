@@ -1,8 +1,8 @@
-//! 切った形の頂点を、組み立てた順で指す番号。
+//! @proof 切った形の頂点を、組み立てた順で指す番号。
 use super::鏡の面で切った頂点def::鏡の面で切った頂点;
 use blitz_design::{MValueObject, M不変Data};
 
-/// 切った後の頂点番号とは、入力頂点と辺の切り口を並べた列に頂点を足したときの添字である。
+/// @proof 切った後の頂点番号とは、入力頂点と辺の切り口を並べた列に頂点を足したときの添字である。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct 切った後の頂点番号(usize);
 

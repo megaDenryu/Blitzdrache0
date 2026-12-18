@@ -1,4 +1,4 @@
-//! 控えた形の頂点の保存の形。識別子を由来の表の番号で、位置を3成分で持つ。
+//! @explain 控えた形の頂点の保存の形。識別子を由来の表の番号で、位置を3成分で持つ。
 
 use blitz_design::MEntity;
 use serde::{Deserialize, Serialize};

@@ -1,4 +1,4 @@
-//! 大気のベイク済み画像標本ディスクリプタの生成局面。サンプラー・レイアウト・プール・セットを順に作り、束縛先を書き込む。
+//! @explain @contract 大気のベイク済み画像標本ディスクリプタの生成局面。サンプラー・レイアウト・プール・セットを順に作り、束縛先を書き込む。
 //! 呼ばれるのは空パイプラインを組み立てる直前の1回だけであり、以降のフレームはセットを参照するだけである。
 //! 途中で失敗したら、それまでに作ったハンドルをその場で逆順に片付ける。
 
@@ -27,7 +27,7 @@ impl 大気のベイク済み画像標本ディスクリプタ {
         let set一覧 = match layout.try_進行中フレームスロットごとのセットを割り当てる(device, pool) {
             Ok(set一覧) => set一覧,
             Err(エラー) => {
-                // 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
+                // @safety 安全性: poolはこのスコープの唯一の所有者で、以降使用しない。
                 unsafe { device.destroy_descriptor_pool(pool, None) };
                 layout.破棄する(device);
                 return Err(サンプラーを片付けて返す(device, sampler, エラー));
@@ -41,7 +41,7 @@ impl 大気のベイク済み画像標本ディスクリプタ {
 }
 
 fn サンプラーを片付けて返す(device: &ash::Device, sampler: vk::Sampler, エラー: レンダラーError) -> レンダラーError {
-    // 安全性: samplerはこのスコープの唯一の所有者で、以降使用しない。
+    // @safety 安全性: samplerはこのスコープの唯一の所有者で、以降使用しない。
     unsafe { device.destroy_sampler(sampler, None) };
     エラー
 }
