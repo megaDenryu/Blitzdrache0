@@ -19,8 +19,8 @@ impl 散布の表示内容 {
         Self::default()
     }
 
-    #[must_use]
-    pub fn with散布(self, 設定: 散布の設定, 本数: usize) -> Self {
+    /// @explain ファイルを開いているときの表示内容。編集中のチャンクの散布の設定と散布の個体の本数を持つ。
+    pub fn 開いている(設定: 散布の設定, 本数: usize) -> Self {
         Self {
             散布の設定: Some(設定),
             散布の本数: 本数,

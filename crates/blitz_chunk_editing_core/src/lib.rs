@@ -59,6 +59,8 @@ mod 押し当てた場所def;
 pub mod 散布の位置の計算;
 #[path = "書き換えた資源kind.rs"]
 mod 書き換えた資源kind;
+#[path = "チャンクの区画の資源kind.rs"]
+mod チャンクの区画の資源kind;
 #[path = "高さのビット列def.rs"]
 mod 高さのビット列def;
 #[path = "高さ場def.rs"]
@@ -95,6 +97,7 @@ pub use 押し当てた場所def::押し当てた場所;
 pub use 押し当ての番号def::押し当ての番号;
 pub use 散布::*;
 pub use 書き換えた資源kind::書き換えた資源Kind;
+pub use チャンクの区画の資源kind::チャンクの区画の資源Kind;
 pub use 造成::*;
 pub use 造成のストロークdef::{造成のストローク, 造成のストロークの生成Error};
 pub use 造成の押し当てdef::造成の押し当て;
