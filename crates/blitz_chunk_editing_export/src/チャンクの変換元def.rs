@@ -9,7 +9,7 @@ mod 散布の群の変換;
 mod 格子の変換;
 
 use blitz_asset_compiler::チャンク座標;
-use blitz_chunk_editing_core::{チャンクの格子点の範囲, シーンのファイル};
+use blitz_chunk_editing_core::{シーンのファイル, チャンクの格子点の範囲};
 
 /// @proof チャンクの変換元とは、シーンのファイルと、そのファイルの区画割りの中のチャンク1件の格子点の範囲の組のことである。
 pub(crate) struct チャンクの変換元<'ファイル> {

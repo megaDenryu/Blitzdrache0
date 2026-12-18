@@ -13,7 +13,7 @@
 #[path = "ブラシの操作の状態def/次の描画の前の映し直しdef.rs"]
 mod 次の描画の前の映し直しdef;
 
-use blitz_chunk_editing_core::{ブラシのドラッグの確定Error, シーンのファイル, シーンのファイルCommand, 編集中のチャンク};
+use blitz_chunk_editing_core::{シーンのファイル, シーンのファイルCommand, ブラシのドラッグの確定Error, 編集中のチャンク};
 use blitz_editor_core::開いている編集ファイル;
 use blitz_editor_draw_bundle::描画束の借用;
 

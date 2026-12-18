@@ -5,7 +5,7 @@
 use blitz_prefab_editing_core::{木の操作の求め, 木を持つファイルの種類};
 
 use super::シーンのファイルの種類;
-use crate::{チャンク座標, シーンのファイル, シーンのファイルCommand, シーン構造の求めの変換Error};
+use crate::{シーンのファイル, シーンのファイルCommand, シーン構造の求めの変換Error, チャンク座標};
 
 impl 木を持つファイルの種類 for シーンのファイルの種類 {
     type 求めの変換Error = シーン構造の求めの変換Error;

@@ -1,6 +1,6 @@
 //! @explain `blitz_chunk_editing_view` の誤りの型の読み替え。チャンク編集のパネルが求めた操作をシーンのファイルのコマンドにできない理由を、利用者が次にする手を決められる文にする。細かい違いは詳しい内容(ログとコピー)に残す。
 
-use blitz_chunk_editing_view::{チャンク編集のパネルが求める操作の変換Error, シーン構造へ置く位置の計算Error};
+use blitz_chunk_editing_view::{シーン構造へ置く位置の計算Error, チャンク編集のパネルが求める操作の変換Error};
 use blitz_editor_view::{画面に出す理由, 画面の案内};
 
 use super::エディターの案内の持ち主;

@@ -9,9 +9,9 @@ use blitz_editor_view::ファイルの操作Result;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
 
 use super::お知らせ欄へ知らせたファイルの操作result::お知らせ欄へ知らせたファイルの操作Result;
+use super::シーンのファイルの編集def::シーンのファイルの編集が受けた操作Result;
 use super::パネルの層::パネルの層で行った操作Result;
 use super::ファイルのタブの持ち主def::ファイルのタブで行ったResult;
-use super::シーンのファイルの編集def::シーンのファイルの編集が受けた操作Result;
 use super::保存先を聞く窓口def::保存先を聞いて行ったResult;
 use super::画面から求めた操作を行った結果def::画面から求めた操作を行った結果;
 use super::画面だけで行った操作の結果def::画面だけで行った操作Result;

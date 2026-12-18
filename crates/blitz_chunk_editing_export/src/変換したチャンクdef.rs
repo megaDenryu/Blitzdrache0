@@ -3,9 +3,9 @@
 
 use blitz_asset_compiler::{チャンクの素材のファイル, チャンク座標, チャンク目録ソース項目, 世界のソースのパス};
 
+use crate::シーンのファイルの書き出しError;
 use crate::チャンクの変換Error;
 use crate::チャンクの変換元def::チャンクの変換元;
-use crate::シーンのファイルの書き出しError;
 
 pub(crate) struct 変換したチャンク {
     素材のファイル: チャンクの素材のファイル,

@@ -8,9 +8,9 @@ use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, 種類�
 
 use super::インスタンスのメニューの操作def::インスタンスのメニューの操作;
 use super::プレハブの一覧の押下def::プレハブの一覧の押下;
+use super::木の並べ替えの操作def::木の並べ替えの操作;
 use super::構造の押下def::構造の押下;
 use super::構造の行の鍵def::構造の行の鍵;
-use super::木の並べ替えの操作def::木の並べ替えの操作;
 use super::足す基準def::足す基準;
 use super::{構造に映す種類, 構造のパネル};
 use crate::映している木を持つ編集ファイルdef::映している木を持つ編集ファイル;

@@ -6,8 +6,8 @@
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::{ファイルの操作, 再生の操作, 画面から求めた操作, 画面だけで行う操作, 選んでいるものの操作};
 
-use super::パネルの層::パネルの層が受ける操作;
 use super::シーンのファイルの編集def::シーンのファイルの編集が受ける操作;
+use super::パネルの層::パネルの層が受ける操作;
 use super::保存先を聞く窓口def::保存先を聞く目的;
 use super::編集中のタブのファイルが受ける操作def::編集中のタブのファイルが受ける操作;
 

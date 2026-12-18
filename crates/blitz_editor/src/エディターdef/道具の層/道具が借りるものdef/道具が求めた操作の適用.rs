@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use blitz_chunk_editing_core::チャンク中心から測った水平の位置;
 use blitz_chunk_editing_view::{
-    コマンドにするためのParameter, チャンク編集のパネルが求める操作, チャンク編集のパネルの変更, シーン構造へ置くインスタンス, シーン構造へ置く位置の決め方, 視野の中心が指す地面
+    コマンドにするためのParameter, シーン構造へ置くインスタンス, シーン構造へ置く位置の決め方, チャンク編集のパネルが求める操作, チャンク編集のパネルの変更, 視野の中心が指す地面
 };
 use blitz_display::アプリのウインドウdef::物理画素の実数;
 use blitz_editor_view::画面の文;

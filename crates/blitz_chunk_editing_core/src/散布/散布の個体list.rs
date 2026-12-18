@@ -4,7 +4,7 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use crate::散布の位置の計算::散布の位置の計算Error;
-use crate::{チャンクの北西の角から測った水平の位置, チャンクの格子点の範囲, シーンのファイル};
+use crate::{シーンのファイル, チャンクの北西の角から測った水平の位置, チャンクの格子点の範囲};
 
 /// @explain @contract 散布の個体Listとは、1つのチャンクの散布の個体の、チャンクの北西の角から測った水平の位置listのことである。個数は1500個以下であり、どの位置もチャンクの内側にある。
 #[derive(Debug, Clone, PartialEq)]

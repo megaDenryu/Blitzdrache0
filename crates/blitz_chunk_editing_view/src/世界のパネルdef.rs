@@ -6,7 +6,7 @@
 //! 格子は北を上にし、南北の番号の昇順に上から行を並べ、行の中は東西の番号の昇順に左から並べる。地図の向きと同じにするためである。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「4.11 編集するチャンクを替える」。
 
-use blitz_chunk_editing_core::{チャンク座標, シーンのファイル, 編集中のチャンク};
+use blitz_chunk_editing_core::{シーンのファイル, チャンク座標, 編集中のチャンク};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::編集対象の見出し;
 use sengen_egui::{ノード, 付け足せる, 子, 文字表示, 横並び, 縦積み, 選択ボタン};

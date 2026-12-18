@@ -3,7 +3,7 @@
 //! ブラシが書き留めるのは高さと材質だけであり、ほかの資源へ戻す書き留めは作られない。
 //! ブラシの操作の状態から分けるのは、書き留める側(押す・押し当てる・離す・中止する)と行う側(描く前)が、この2つのフィールドだけを触り、ブラシのドラッグとシフトキーの状態に触れないためである。
 
-use blitz_chunk_editing_core::{チャンク編集の変更の範囲, シーンのファイル, 書き換えた資源Kind};
+use blitz_chunk_editing_core::{シーンのファイル, チャンク編集の変更の範囲, 書き換えた資源Kind};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_draw_bundle::描画束の借用;
 

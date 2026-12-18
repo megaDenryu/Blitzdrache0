@@ -10,8 +10,8 @@ use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_view::{エディターの画面, シーンビューへ落としたプレハブ, パネルの番号, 画面の文};
 use blitz_model_editing_view::置くプレハブのインスタンス;
 
-use super::super::パネルの層::{パネルの集まり, プレハブの根の子の末尾へ置く};
 use super::super::シーンのファイルの編集def::{シーンのファイルの編集, シーンのファイルの編集が出来事を受けるときに借りるもの};
+use super::super::パネルの層::{パネルの集まり, プレハブの根の子の末尾へ置く};
 use super::super::編集中のタブのファイルの持ち主def::編集中のタブのファイルの持ち主;
 use super::super::置く点def::{置く先の空間, 置く点};
 use super::落としたプレハブを置いたresult::落としたプレハブを置いたResult;

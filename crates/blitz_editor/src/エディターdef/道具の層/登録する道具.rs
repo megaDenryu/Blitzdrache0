@@ -9,11 +9,11 @@ use blitz_model_editing_core::要素の領域;
 
 use super::ウェイトを塗る道具def::ウェイトを塗る道具;
 use super::ゲームオブジェクトの道具def::ゲームオブジェクトの道具;
+use super::シーン構造の道具def::シーン構造の道具;
 use super::テクスチャを塗る道具def::テクスチャを塗る道具;
 use super::ブラシの道具def::ブラシの道具;
 use super::モデルの道具def::{モデルの道具, モデルの道具が選ぶもの};
 use super::モデルの骨格の道具def::モデルの骨格の道具;
-use super::シーン構造の道具def::シーン構造の道具;
 use super::登録した道具List;
 use super::種類で分けた編集の道具def::種類で分けた編集の道具::{モデル, 世界};
 use super::見下ろし図の道具def::見下ろし図の道具;

@@ -1,7 +1,7 @@
 //! @explain `blitz_chunk_editing_core` の誤りの型の読み替え。シーンのファイルのコマンドを作れないか、今のシーンへ当てられない理由を、利用者が次にする手を決められる文にする。細かい違いは詳しい内容(ログとコピー)に残す。
 
 use blitz_chunk_editing_core::シーン構造の求めの変換Error;
-use blitz_chunk_editing_core::{ブラシのドラッグの確定Error, シーンのファイルのreadError, シーンのファイルのコマンドの確認Error};
+use blitz_chunk_editing_core::{シーンのファイルのreadError, シーンのファイルのコマンドの確認Error, ブラシのドラッグの確定Error};
 use blitz_editor_view::{画面に出す理由, 画面の案内};
 
 use super::エディターの案内の持ち主;

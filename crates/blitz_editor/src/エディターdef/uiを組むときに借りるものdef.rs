@@ -13,8 +13,8 @@ use blitz_editor_view::{エディターの画面, 操作の表示に使う値, �
 use blitz_model_editing_view::シーンビューの見せ方;
 
 use super::uiを組んだ結果def::UIを組んだ結果;
-use super::パネルの層::{パネルの集まり, 削除できるもの};
 use super::シーンのファイルの編集def::シーンのファイルの編集;
+use super::パネルの層::{パネルの集まり, 削除できるもの};
 use super::編集モードの調整def::find形の編集の相手;
 use super::編集中のタブのファイルの持ち主def::編集中のタブのファイルの持ち主;
 use super::道具の層::{ギズモの線を置くときに借りるもの, 選んだゲームオブジェクトへの操作, 選んだゲームオブジェクトへの操作Kind};

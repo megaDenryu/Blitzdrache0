@@ -1,7 +1,7 @@
 //! @purpose @contract シーンビューが映す世界の境界箱の法則の回帰テスト。地面の箱に散布を足した箱が、同じ散布の個体から作った円錐の全部の頂点を含むことを守る。
 #![allow(clippy::unwrap_used)]
 
-use blitz_chunk_editing_core::{チャンク座標, ファイルの中の編集中のチャンク, シーンのファイル, 散布の個体の再計算Kind, 編集中のチャンク};
+use blitz_chunk_editing_core::{シーンのファイル, チャンク座標, ファイルの中の編集中のチャンク, 散布の個体の再計算Kind, 編集中のチャンク};
 use blitz_chunk_editing_view::散布の円錐List;
 use blitz_engine::世界の境界箱;
 use blitz_math::{メートル, ワールド, 位置};

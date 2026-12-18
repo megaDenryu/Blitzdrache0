@@ -1,7 +1,7 @@
 //! @contract @explain 頂点だけの再ベイクは、材質と変換まで通した全部の焼きと同じ頂点と三角形になる。焼きの結果の頂点(`焼いた地面` の詳細段ごとの頂点list)を境界にして比べる。
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use blitz_chunk_editing_core::{チャンク座標, シーンのファイル, 世界の高さの格子};
+use blitz_chunk_editing_core::{シーンのファイル, チャンク座標, 世界の高さの格子};
 use blitz_math::メートル;
 
 use crate::{焼き直した地面の頂点, 焼く対象のチャンク};

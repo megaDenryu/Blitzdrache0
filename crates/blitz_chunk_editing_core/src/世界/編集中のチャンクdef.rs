@@ -4,7 +4,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::{チャンクの格子点の範囲, チャンク座標, シーンのファイル};
+use crate::{シーンのファイル, チャンクの格子点の範囲, チャンク座標};
 
 /// @explain 編集中のチャンクとは、シーンのファイルのうち、構造の資源を編集する対象と見下ろし図に出す対象になっているチャンクの格子点の範囲のことである。
 #[derive(Debug, Clone, Copy, PartialEq)]

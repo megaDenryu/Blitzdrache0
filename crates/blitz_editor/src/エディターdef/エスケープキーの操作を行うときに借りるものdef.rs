@@ -9,8 +9,8 @@ use blitz_chunk_editing_view::{チャンク編集のパネル, チャンク編�
 use blitz_editor_view::エディターの画面;
 
 use super::エスケープキーで行うことdef::{エスケープキーで行うこと, エスケープキーを受けたときの状態};
-use super::パネルの層::パネルの集まり;
 use super::シーンのファイルの編集def::{シーンのファイルの編集, シーンのファイルの編集が出来事を受けるときに借りるもの};
+use super::パネルの層::パネルの集まり;
 use super::世界の選択を外す;
 use super::答え待ちの問いの持ち主def::答え待ちの問いの持ち主;
 use super::道具の層::道具の操作Result;

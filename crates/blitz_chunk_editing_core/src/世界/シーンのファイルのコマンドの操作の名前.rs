@@ -7,7 +7,7 @@
 
 use crate::地表材質::材質Command;
 use crate::見下ろし図::見下ろし図Command;
-use crate::{チャンク座標, シーンのファイルCommand, 操作の名前, 散布Command};
+use crate::{シーンのファイルCommand, チャンク座標, 操作の名前, 散布Command};
 
 impl シーンのファイルCommand {
     /// @explain 利用者へ見せる操作の名前。

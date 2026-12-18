@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use blitz_chunk_editing_core::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, シーンのファイル, 世界の区画割り, 世界の高さの格子, 散布の個体List, 編集中のチャンク};
+use blitz_chunk_editing_core::{シーンのファイル, チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界の区画割り, 世界の高さの格子, 散布の個体List, 編集中のチャンク};
 use blitz_engine::世界の境界箱;
 use blitz_math::{メートル, ワールド, 位置};
 

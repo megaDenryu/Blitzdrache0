@@ -9,12 +9,12 @@ use std::collections::BTreeSet;
 use blitz_editor_core::アセットの識別子;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, ノード列のバイト列, 形を持たない木};
 
-use super::チャンクの区画の読み進めdef::{チャンクの区画の内容を書き始める, チャンクの区画の読み進め};
 use super::シーンのファイルのreadError;
 use super::シーン構造の区画のreadError;
 use super::シーン構造の次に発行する識別子の区画の内容def::toシーン構造の次に発行する識別子の区画の内容のバイト列;
+use super::チャンクの区画の読み進めdef::{チャンクの区画の内容を書き始める, チャンクの区画の読み進め};
 use super::区画kind::区画Kind;
-use crate::{チャンクのゲームオブジェクト, チャンクの格子点の範囲, チャンク座標, 世界の区画割り, シーン構造, シーン構造の生成Error};
+use crate::{シーン構造, シーン構造の生成Error, チャンクのゲームオブジェクト, チャンクの格子点の範囲, チャンク座標, 世界の区画割り};
 
 // @explain シーン構造の区画の内容を読み、範囲と部分木のノードの列のバイト列にする。
 pub(super) fn try_parseシーン構造の区画の内容(区画割り: 世界の区画割り, 内容: &[u8]) -> Result<(チャンクの格子点の範囲, ノード列のバイト列), シーンのファイルのreadError> {

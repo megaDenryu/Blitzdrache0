@@ -10,7 +10,7 @@ mod パネルへ渡す見下ろし図の表示内容def;
 
 use std::sync::Arc;
 
-use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, シーンのファイル, 編集中のチャンク};
+use blitz_chunk_editing_core::{シーンのファイル, ファイルの中の編集中のチャンク, 編集中のチャンク};
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_chunk_editing_view::見下ろし図の編集::{見下ろし図の下地の画素, 見下ろし図の表示内容};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;

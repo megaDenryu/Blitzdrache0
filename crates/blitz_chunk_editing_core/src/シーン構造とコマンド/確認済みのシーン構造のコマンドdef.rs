@@ -11,7 +11,7 @@ mod 境を越えた移し替えdef;
 use blitz_design::M不変Data;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, 形を持たない木, 形を持たない木の書き換え};
 
-use crate::{チャンク座標, シーン構造, シーン構造Command, シーン構造の取り消しの材料, シーン構造の確認Error};
+use crate::{シーン構造, シーン構造Command, シーン構造の取り消しの材料, シーン構造の確認Error, チャンク座標};
 use コマンドを適用する部分木def::コマンドを適用する部分木;
 use 境を越えた移し替えdef::境を越えた移し替え;
 

@@ -16,6 +16,10 @@ mod テストツール;
 mod into異常停止のメッセージ;
 #[path = "エンジン材質名による層割当.rs"]
 mod エンジン材質名による層割当;
+#[path = "シーンのファイルの書き出しerror.rs"]
+mod シーンのファイルの書き出しerror;
+#[path = "シーンのファイルの書き出しコマンドdef.rs"]
+mod シーンのファイルの書き出しコマンドdef;
 #[path = "チャンクの変換error.rs"]
 mod チャンクの変換error;
 #[path = "チャンクの変換元def.rs"]
@@ -28,10 +32,6 @@ mod プロジェクトのプレハブを組む;
 mod ベイクした声の控えdef;
 #[path = "ベイクした声の数def.rs"]
 mod ベイクした声の数def;
-#[path = "シーンのファイルの書き出しerror.rs"]
-mod シーンのファイルの書き出しerror;
-#[path = "シーンのファイルの書き出しコマンドdef.rs"]
-mod シーンのファイルの書き出しコマンドdef;
 #[path = "人物の変換error.rs"]
 mod 人物の変換error;
 #[path = "人物の変換元def.rs"]
@@ -60,11 +60,11 @@ mod 置けなかった人物def;
 mod 置けなかった人物list;
 
 pub use blitz_asset_compiler::{ソースルート, 世界のソースのパス};
+pub use シーンのファイルの書き出しerror::シーンのファイルの書き出しError;
+pub use シーンのファイルの書き出しコマンドdef::シーンのファイルの書き出しCommand;
 pub use チャンクの変換error::チャンクの変換Error;
 pub use プレハブのベイク結果def::{プレハブのベイクの知らせ, プレハブのベイク結果, 読めなかったか断られたプレハブ};
 pub use ベイクした声の数def::ベイクした声の数;
-pub use シーンのファイルの書き出しerror::シーンのファイルの書き出しError;
-pub use シーンのファイルの書き出しコマンドdef::シーンのファイルの書き出しCommand;
 pub use 人物の変換error::人物の変換Error;
 pub(crate) use 実行時のチャンク内座標の生成error::実行時のチャンク内座標の生成Error;
 pub use 書き出した世界def::書き出した世界;

@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use blitz_chunk_editing_core::{チャンクあたりの格子解像度, 一軸あたりのチャンク数, シーンのファイル, 世界の区画割り, シーン構造Command, 大域の置き方};
+use blitz_chunk_editing_core::{シーンのファイル, シーン構造Command, チャンクあたりの格子解像度, 一軸あたりのチャンク数, 世界の区画割り, 大域の置き方};
 use blitz_chunk_editing_view::シーンビューの投影;
 use blitz_display::アプリのウインドウdef::論理画素あたりの物理画素数;
 use blitz_editor_core::{アセットの参照の表, 保存先, 履歴の上限の件数, 座標軸, 絶対ディレクトリパス, 開いている編集ファイル, 開いている編集ファイルの識別子の発行元};

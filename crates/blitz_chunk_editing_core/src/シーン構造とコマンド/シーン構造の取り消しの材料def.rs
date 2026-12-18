@@ -5,7 +5,7 @@
 use blitz_design::M不変Data;
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, ローカル変換, 兄弟の中の添字, 形を持たない木の書き換え};
 
-use crate::{チャンク座標, チャンク編集の変更の範囲, シーン構造};
+use crate::{シーン構造, チャンク座標, チャンク編集の変更の範囲};
 
 /// @proof @contract シーン構造の取り消しの材料とは、シーン構造Command1つの適用を元へ戻すために適用のときに作る値のことである。中身は見せない。
 #[derive(Debug, Clone)]

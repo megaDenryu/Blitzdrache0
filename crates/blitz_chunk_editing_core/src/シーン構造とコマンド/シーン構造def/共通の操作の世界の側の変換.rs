@@ -7,7 +7,7 @@
 use blitz_prefab_editing_core::{ゲームオブジェクトの識別子, 木の中の親, 木の共通の操作};
 
 use super::シーン構造;
-use crate::{チャンク座標, シーン構造Command, シーン構造の求めの変換Error, 大域の置き方};
+use crate::{シーン構造Command, シーン構造の求めの変換Error, チャンク座標, 大域の置き方};
 
 impl シーン構造 {
     // @explain 共通の操作を、シーン構造Commandにする。インスタンスを置く求めの子の列の中の位置は使わず、置く位置が入るチャンクの子の末尾へ置く。

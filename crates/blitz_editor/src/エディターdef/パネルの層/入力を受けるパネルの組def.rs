@@ -6,7 +6,7 @@
 //! 借りた値を書き換えるため、設計解釈マーカーを付けない。
 //! 参照: `_doc/設計/ネイティブ版エディターの使い方.md`「2.10 操作中のパネル」「3.3 選んだものへ寄せる」「3.4 視点の向きのボタン」「3.5 地面に沿わせる」。
 
-use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, シーンのファイル};
+use blitz_chunk_editing_core::{シーンのファイル, ファイルの中の編集中のチャンク};
 use blitz_chunk_editing_view::チャンク編集のパネル;
 use blitz_editor_view::{エディターの画面, 視点の操作, 道具の設定};
 use winit::event::{ElementState, MouseButton, WindowEvent};

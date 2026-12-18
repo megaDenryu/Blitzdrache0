@@ -9,12 +9,6 @@
 
 #[path = "保存の形def/アセットの識別子の区画の内容def.rs"]
 mod アセットの識別子の区画の内容def;
-#[path = "保存の形def/チャンクごとの区画の順序def.rs"]
-mod チャンクごとの区画の順序def;
-#[path = "保存の形def/チャンクの区画の読み進めdef.rs"]
-mod チャンクの区画の読み進めdef;
-#[path = "保存の形def/ファイルからの識別子の区画の探索def.rs"]
-mod ファイルからの識別子の区画の探索def;
 #[path = "保存の形def/シーンのファイルのread_error.rs"]
 mod シーンのファイルのread_error;
 #[path = "保存の形def/シーンのファイルのビルダーdef.rs"]
@@ -27,6 +21,12 @@ mod シーン構造の区画のread_error;
 mod シーン構造の区画の内容def;
 #[path = "保存の形def/シーン構造の次に発行する識別子の区画の内容def.rs"]
 mod シーン構造の次に発行する識別子の区画の内容def;
+#[path = "保存の形def/チャンクごとの区画の順序def.rs"]
+mod チャンクごとの区画の順序def;
+#[path = "保存の形def/チャンクの区画の読み進めdef.rs"]
+mod チャンクの区画の読み進めdef;
+#[path = "保存の形def/ファイルからの識別子の区画の探索def.rs"]
+mod ファイルからの識別子の区画の探索def;
 #[path = "保存の形def/保存の内容の読み進めdef.rs"]
 mod 保存の内容の読み進めdef;
 #[path = "保存の形def/保存の形の読み取りdef.rs"]
@@ -61,10 +61,10 @@ use 区画kind::区画Kind;
 use 区画の内容def::区画の内容;
 use 見出しの読み書きするバージョンdef::見出しへ書くバージョン;
 
-pub(crate) use ファイルからの識別子の区画の探索def::ファイルからの識別子の区画の探索;
 pub use シーンのファイルのread_error::シーンのファイルのreadError;
 pub(crate) use シーンのファイルの識別子のread_error::シーンのファイルの識別子のreadError;
 pub use シーン構造の区画のread_error::シーン構造の区画のreadError;
+pub(crate) use ファイルからの識別子の区画の探索def::ファイルからの識別子の区画の探索;
 pub(crate) use 保存の形の読み取りdef::保存の形の読み取り;
 pub use 見下ろし図の下書きの区画のread_error::見下ろし図の下書きの区画のreadError;
 

@@ -17,12 +17,12 @@ use super::インスタンスのメニューの操作def::インスタンスの�
 use super::名前の欄の木::{名前の部品を組む, 名前を変えるメニューの項目を組む};
 use super::型の範囲の括弧def::型の範囲の括弧;
 use super::木のドロップ先def::木のドロップ先;
+use super::木の並べ替えの操作def::木の並べ替えの操作;
 use super::構造に並べる行def::区切りの行;
 use super::構造に映す種類;
 use super::構造のパネルの変更def::構造のパネルの変更;
 use super::構造の行def::構造の行;
 use super::構造の行の鍵def::構造の行の鍵;
-use super::木の並べ替えの操作def::木の並べ替えの操作;
 use super::行の開閉def::行の開閉;
 use super::足すメニューの項目の木::{足すメニューに出すもの, 足す項目のボタンlistを組む};
 use super::足す基準def::足す基準;

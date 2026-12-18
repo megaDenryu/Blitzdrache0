@@ -8,8 +8,8 @@ use blitz_editor_core::{開いているファイルの管理, 開いている編
 use blitz_editor_view::エディターの画面;
 use blitz_prefab_editing_core::プレハブ;
 
-use super::パネルの層::パネルの集まり;
 use super::シーンのファイルの編集def::{シーンのファイルの編集, 読むだけの開いているシーンのファイル};
+use super::パネルの層::パネルの集まり;
 use super::編集中のタブのファイルの持ち主def::編集中のタブのファイルの持ち主;
 use crate::起動の入口::{ファイルと題名の状態, 状態の行, 編集の状態の観測};
 use crate::開いているファイルの管理と参照先の控えdef::開いているファイルの管理と参照先の控え;

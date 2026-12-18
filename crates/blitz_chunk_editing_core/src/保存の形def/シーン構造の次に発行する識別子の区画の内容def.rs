@@ -4,8 +4,8 @@
 
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
-use super::チャンクの区画の読み進めdef::チャンクの区画の読み進め;
 use super::シーンのファイルのreadError;
+use super::チャンクの区画の読み進めdef::チャンクの区画の読み進め;
 use super::区画kind::区画Kind;
 
 // @explain シーン構造の次に発行する識別子の区画の内容を読む。長さが4バイトでなければ、読めない理由を返す。

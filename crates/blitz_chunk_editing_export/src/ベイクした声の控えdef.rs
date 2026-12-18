@@ -13,7 +13,7 @@ use blitz_file::ファイルの大きさと最終更新時刻;
 use blitz_person::台本の台詞の行;
 use blitz_person_editing_core::読んだ声のフォルダー;
 
-use crate::{ベイクした声の数, シーンのファイルの書き出しError, 書き出した世界};
+use crate::{シーンのファイルの書き出しError, ベイクした声の数, 書き出した世界};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(crate) struct ベイクした声の控え {

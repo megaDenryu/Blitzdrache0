@@ -12,7 +12,7 @@
 #[path = "登録した道具list/編集の道具list.rs"]
 mod 編集の道具list;
 
-use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, シーンのファイル};
+use blitz_chunk_editing_core::{シーンのファイル, ファイルの中の編集中のチャンク};
 use blitz_chunk_editing_view::{チャンク編集のパネル, 地面の上の点, 地面の表示Error, 選んだものへ寄せる先};
 use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_view::{エディターの画面, 画像を塗る操作, 道具の名乗りList};

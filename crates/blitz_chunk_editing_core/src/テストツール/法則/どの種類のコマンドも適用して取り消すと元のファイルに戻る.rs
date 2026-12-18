@@ -9,7 +9,7 @@ use super::super::材質と見下ろし図のtest準備::{材質の押し当て�
 use crate::地表材質::{地表材質の層, 材質Command, 材質のストローク};
 use crate::散布の位置の計算::散布の最小間隔;
 use crate::見下ろし図::見下ろし図Command;
-use crate::{チャンク座標, シーンのファイル, シーンのファイルCommand, 散布Command};
+use crate::{シーンのファイル, シーンのファイルCommand, チャンク座標, 散布Command};
 
 struct コマンドの種類の見本 {
     名前: &'static str,

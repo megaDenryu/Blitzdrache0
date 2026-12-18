@@ -6,7 +6,7 @@
 
 use std::time::Instant;
 
-use blitz_chunk_editing_core::{ファイルの中の編集中のチャンク, シーンのファイル};
+use blitz_chunk_editing_core::{シーンのファイル, ファイルの中の編集中のチャンク};
 use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_view::シーンビューの番号;
 use blitz_engine::世界の境界箱;

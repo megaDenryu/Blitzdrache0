@@ -21,8 +21,8 @@ use blitz_render::{レンダラー, レンダラーError};
 use sengen_egui::{ウインドウの識別子, 差し替えられるテクスチャ, 画素の並び, 縦横の論理画素};
 use winit::event::WindowEvent;
 
-use super::super::ファイルの作業を答える::find開いているファイルの作業;
 use super::super::シーンのファイルの編集def::読むだけの開いているシーンのファイル;
+use super::super::ファイルの作業を答える::find開いているファイルの作業;
 use super::super::並べ方へ揃えるときに借りるものdef::並べ方へ揃えるときに借りるもの;
 use super::super::道具の層::{ドラッグで仮に当てた値, 視点を整えた後に借りるもの};
 use super::操作中のパネルの計算;

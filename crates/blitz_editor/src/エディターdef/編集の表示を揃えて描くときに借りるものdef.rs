@@ -13,11 +13,11 @@ use blitz_display::アプリのウインドウdef::アプリのウインドウ;
 use blitz_editor_core::開いているファイルの管理;
 use blitz_editor_view::{エディターの画面, シーンビューの番号, 画面の文};
 
+use super::シーンのファイルの編集def::{シーンのファイルの編集, 読むだけの開いているシーンのファイル};
+use super::シーン構造を映す流れ;
 use super::パネルの層::パネルの集まり;
 use super::ファイルに揃える表示def::{表示を揃える理由, 表示同期先};
 use super::モデルを映す流れ;
-use super::シーンのファイルの編集def::{シーンのファイルの編集, 読むだけの開いているシーンのファイル};
-use super::シーン構造を映す流れ;
 use super::地面を映す前の完了待ちの累計def::地面を映す前の完了待ちの累計;
 use crate::お知らせ欄への命令def::お知らせ欄への命令;
 use crate::エディターの動作の種類def::Iエディターの動作;

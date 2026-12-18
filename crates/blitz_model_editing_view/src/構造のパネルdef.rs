@@ -49,6 +49,8 @@ mod 括弧を付けて行を組む;
 mod 映しているファイルの見出しdef;
 #[path = "構造のパネルdef/木のドロップ先def.rs"]
 mod 木のドロップ先def;
+#[path = "構造のパネルdef/木の並べ替えの操作def.rs"]
+mod 木の並べ替えの操作def;
 #[path = "構造のパネルdef/構造に並べる行def.rs"]
 mod 構造に並べる行def;
 #[path = "構造のパネルdef/構造のパネルの名乗り.rs"]
@@ -67,8 +69,6 @@ mod 構造の行def;
 mod 構造の行の木;
 #[path = "構造のパネルdef/構造の行の鍵def.rs"]
 mod 構造の行の鍵def;
-#[path = "構造のパネルdef/木の並べ替えの操作def.rs"]
-mod 木の並べ替えの操作def;
 #[path = "構造のパネルdef/組んだgltfの取り込みdef.rs"]
 mod 組んだgltfの取り込みdef;
 #[path = "構造のパネルdef/行の開閉def.rs"]

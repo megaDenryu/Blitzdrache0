@@ -23,8 +23,8 @@ use super::super::送った画像map::送った画像Map;
 use super::super::{モデルの表示Error, 面の三角形分割};
 use super::シーン構造の描画error::シーン構造の描画Error;
 use crate::シーンビューで扱う形def::扱う形の材質と画像;
-use crate::モデルの配置def::モデルの配置;
 use crate::シーン構造の展開def::焼く参照先の形;
+use crate::モデルの配置def::モデルの配置;
 use crate::見せる位置つきのメッシュdef::見せる位置つきのメッシュ;
 
 /// @contract 束の描画対象は、ベイクした形1つのインスタンス群だけである。

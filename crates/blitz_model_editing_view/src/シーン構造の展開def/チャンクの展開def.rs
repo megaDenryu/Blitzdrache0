@@ -10,8 +10,8 @@ use blitz_engine::チャンク座標;
 use blitz_math::{ワールド, 位置};
 use blitz_prefab_editing_core::{プレハブ, 参照先のプレハブの表};
 
-use super::チャンクの展開を作った元def::チャンクの展開を作った元;
 use super::シーンのインスタンスの展開def::シーンのインスタンスの展開;
+use super::チャンクの展開を作った元def::チャンクの展開を作った元;
 use super::描画するプレハブの版map::描画するプレハブの版Map;
 use super::焼く参照先の形def::焼く参照先の形;
 use チャンクの展開の組み立てdef::チャンクの展開の組み立て;

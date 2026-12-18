@@ -14,6 +14,8 @@ mod ギズモの線を置くときに借りるものdef;
 pub(crate) mod ギズモの道具def;
 #[path = "道具の層/ゲームオブジェクトの道具def.rs"]
 mod ゲームオブジェクトの道具def;
+#[path = "道具の層/シーン構造の道具def.rs"]
+mod シーン構造の道具def;
 #[path = "道具の層/テクスチャを塗る道具def.rs"]
 mod テクスチャを塗る道具def;
 #[path = "道具の層/ドラッグで仮に当てた値def.rs"]
@@ -30,8 +32,6 @@ mod モデルの道具def;
 mod モデルの骨格の道具def;
 #[path = "道具の層/モデルを編集する道具def.rs"]
 mod モデルを編集する道具def;
-#[path = "道具の層/シーン構造の道具def.rs"]
-mod シーン構造の道具def;
 #[path = "道具の層/世界を編集する道具def.rs"]
 mod 世界を編集する道具def;
 #[path = "道具の層/再生を止める依頼を作る.rs"]
