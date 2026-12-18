@@ -15,6 +15,7 @@ blitz_editor = { path = "../blitz_editor" }
 blitz_editor_core = { path = "../blitz_editor_core" }
 blitz_editor_view = { path = "../blitz_editor_view" }
 blitz_engine = { path = "../blitz_engine" }
+blitz_engine_shared = { path = "../blitz_engine_shared", optional = true }
 blitz_log = { path = "../blitz_log" }
 blitz_math = { path = "../blitz_math" }
 blitz_render = { path = "../blitz_render" }
@@ -22,6 +23,6 @@ image = { workspace = true }
 thiserror = { workspace = true }
 winit = { workspace = true }
 
-# 試遊: feature `試遊` のときだけ、本体のエディターの feature `試遊` を開き、再生の台本(`--play-script`)で再生を始めて止められるようにする。`cargo xtask playtest-build` がこの feature を付けて、本体のエディターと同じ1回の cargo の起動で組む。
+# 試遊: feature `試遊` のときだけ、本体のエディターの feature `試遊` を開き、エンジンの共有DLLへのリンクも開き、再生の台本(`--play-script`)で再生を始めて止められるようにする。`cargo xtask playtest-build` がこの feature を付けて、本体のエディターと同じ1回の cargo の起動で組む。
 [features]
-"試遊" = ["blitz_editor/試遊"]
+"試遊" = ["blitz_editor/試遊", "dep:blitz_engine_shared"]

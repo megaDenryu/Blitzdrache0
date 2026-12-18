@@ -437,6 +437,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 71] = [
             "blitz_editor_core",
             "blitz_editor_view",
             "blitz_engine",
+            "blitz_engine_shared", // feature 試遊のときだけ入る任意の依存。ゲームのDLLと同じエンジンの共有DLLを読み込む側のリンクに使う(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
             "blitz_log",
             "blitz_math",
             "blitz_render",

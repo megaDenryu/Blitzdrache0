@@ -858,6 +858,7 @@ dependencies = [
  "blitz_editor_core",
  "blitz_editor_view",
  "blitz_engine",
+ "blitz_engine_shared",
  "blitz_log",
  "blitz_math",
  "blitz_render",

@@ -59,5 +59,3 @@ mod 見せる欄def;
 mod 見せる欄への書き込みcommand;
 #[path = "見せる物def.rs"]
 mod 見せる物def;
-#[path = "遊べる世界kind.rs"]
-mod 遊べる世界kind;

@@ -18,8 +18,6 @@ pub(super) const 両視錐台外の群の検収世界のシーン名: &str = "in
 pub(super) const 地形の起点世界のシーン名: &str = "terrain_origin";
 /// @see 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/目視見本の世界.rs`
 pub(super) const 地形の目視見本世界のシーン名: &str = "terrain_visual";
-/// @see 参照: `crates/blitz_asset_compiler/src/実行時形式へのコンパイル/world/場所巡りの世界の宣言.rs`
-pub(super) const 地形の場所巡り世界のシーン名: &str = "terrain_fox_tour";
 pub(super) const 地形のエディター世界のシーン名: &str = "terrain_editor_world";
 /// @purpose @see 局所光の件数の上書きを読む2つの世界の一方。失敗の文面が`--scene`へ渡すべき値をそのまま出すため公開する。
 /// 参照: `crates/blitz_asset_compiler/examples/ソースアセットの生成/夜の多光源の検収世界.rs`
