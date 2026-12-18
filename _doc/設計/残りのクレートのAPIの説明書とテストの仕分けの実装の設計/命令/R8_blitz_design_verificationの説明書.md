@@ -12,7 +12,7 @@
 
 1. `CLAUDE.md`
 2. `.claude/規約/テストの方針.md` の節「テストの方針」
-3. 手本の説明書: `_doc/設計/エンジンのAPI/blitz_assemblyのAPI.md` と `_doc/設計/エンジンのAPI/blitz_mathのAPI.md`(形と粒度だけを見る)
+3. 手本の説明書: blitz_assemblyのAPI.md(消した文書) と `_doc/設計/エンジンのAPI/blitz_mathのAPI.md`(形と粒度だけを見る)
 4. 設計正本: `_doc/設計/設計オントロジー.md` の第6節から第10節(このクレートの概念の定義はここにある)
 5. `crates/blitz_design_verification/src/` の下のコード。外へ公開した API は `lib.rs` の `pub use` の列である
 6. 使い手が何を使っているかを確かめるために、`xtask/src/` と `crates/blitz_esca/src/` の中の `blitz_design_verification::` を `grep` で引いた箇所。使い手は、設計関係グラフを抽出して構造の法則を検証する `cargo xtask design-verify` と、実物の状態遷移を有限全数で検証する blitz_esca のテストである

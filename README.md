@@ -18,11 +18,10 @@ ash（unsafe は blitz_render の実装内部に封じ込め）
 
 glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz_engine
 高さ格子・地表材質の重み格子 → blitz_asset_compiler（blitz_terrain_bake で地面を焼く） → アセット実行時形式
-部品のglTF → blitz_asset_compiler（接合点の読み） → blitz_assembly（カタログと組み立て） → 配置列
 ```
 
 層 = クレートとして分割し、依存方向を Cargo でコンパイル時に強制する。
-`blitz_render` 以外の全クレート（`blitz_app` / `blitz_app_dev` / `blitz_appearance` / `blitz_art_nouveau_ornament` / `blitz_art_nouveau_ornament_egui` / `blitz_assembly` / `blitz_asset_compiler` / `blitz_audio` / `blitz_audio_output` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_dev_build_record` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_dev` / `blitz_editor_ui_catalog` / `blitz_editor_view` / `blitz_engine` / `blitz_engine_shared` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_game_host` / `blitz_game_rules` / `blitz_math` / `blitz_running_world` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake` / `blitz_world_execution`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。例外は試遊のための2か所だけである。読み込み器 `blitz_game_dll_loader` は、クレートの根が `#![deny(unsafe_code)]` で、`dllの操作.rs` の1つのモジュールだけが unsafe を許す。ゲームのDLLのクレート `blitz_game_rules_dll` も、根が `#![deny(unsafe_code)]` で、入口の関数1つだけが unsafe を許す。
+`blitz_render` 以外の全クレート（`blitz_app` / `blitz_app_dev` / `blitz_appearance` / `blitz_art_nouveau_ornament` / `blitz_art_nouveau_ornament_egui` / `blitz_asset_compiler` / `blitz_audio` / `blitz_audio_output` / `blitz_chunk_editing_core` / `blitz_chunk_editing_view` / `blitz_collision` / `blitz_design` / `blitz_dev_build_record` / `blitz_display` / `blitz_ecs` / `blitz_editor` / `blitz_editor_core` / `blitz_editor_dev` / `blitz_editor_ui_catalog` / `blitz_editor_view` / `blitz_engine` / `blitz_engine_shared` / `blitz_esca` / `blitz_file` / `blitz_game` / `blitz_game_host` / `blitz_game_rules` / `blitz_math` / `blitz_running_world` / `blitz_scene_conversion` / `blitz_shader_spirv` / `blitz_sim` / `blitz_terrain_bake` / `blitz_world_execution`）は `#![forbid(unsafe_code)]` を宣言しており、unsafe が blitz_render の外に書かれることも機械的に禁止される。例外は試遊のための2か所だけである。読み込み器 `blitz_game_dll_loader` は、クレートの根が `#![deny(unsafe_code)]` で、`dllの操作.rs` の1つのモジュールだけが unsafe を許す。ゲームのDLLのクレート `blitz_game_rules_dll` も、根が `#![deny(unsafe_code)]` で、入口の関数1つだけが unsafe を許す。
 
 | クレート | 役割 | 制約 |
 |---|---|---|
@@ -266,7 +265,7 @@ glTF・画像 → blitz_asset_compiler → アセット実行時形式 → blitz
 - 何か: Rustのデータ構造をJSON等へ直列化・逆直列化する事実上の標準ライブラリ一式
 - メリット: 型からの導出（derive）で直列化コードを書かずに済む。ts-rsがserdeの型情報を読んでTypeScript契約を生成するため、この2つは不可分
 - デメリット: derive proc-macroのぶんコンパイル時間へ寄与する
-- 採用理由: `プロジェクト保管庫`（段2）とts-rs契約生成の両方がserdeの型情報を前提にする。第3段階ではblitz_asset_compilerが建物定義の正本から版付きの建物外形カタログを生成するため、同じ直列化契約を使う。ネイティブ版エディターは、パネルの並べ方(SengenEgui の `パネルの並べ方` が serde で書ける)とシーンビューごとのカメラの向きと距離を、利用者ごとの設定のファイル(JSON)へ保存して読み戻す。JSONの利用はオフラインの生成と編集サーバーの境界と、エディターの起動と終了のときの設定のファイルに閉じ、実行時の描画経路へ持ち込まない
+- 採用理由: `プロジェクト保管庫`（段2）とts-rs契約生成の両方がserdeの型情報を前提にする。ネイティブ版エディターは、パネルの並べ方(SengenEgui の `パネルの並べ方` が serde で書ける)とシーンビューごとのカメラの向きと距離を、利用者ごとの設定のファイル(JSON)へ保存して読み戻す。JSONの利用はオフラインの生成と編集サーバーの境界と、エディターの起動と終了のときの設定のファイルに閉じ、実行時の描画経路へ持ち込まない
 - 再構築判定: (a) 定型コード生成。超える対象が無く、価値は記述コストの削減のみ
 - 差し替えコスト: 低。利用箇所は`editor_server`の編集資源境界と`blitz_asset_compiler`の生成カタログ境界と、`blitz_editor`の利用者ごとの設定の保存の形(`エディターの利用者ごとの設定def/設定の保存の形def.rs`)に閉じている
 - 制約: `editor_server`と`blitz_asset_compiler`と、ネイティブ版エディターの`blitz_editor`(serde・serde_json)と`blitz_editor_view`(serde。パネルの番号を並べ方と一緒に保存するため)だけが依存する
@@ -707,7 +706,6 @@ git-lfs-rclone-storage doctor   # 全項目が [OK] になれば導入は完了�
 - [blitz_engineのAPI_世界](_doc/設計/エンジンのAPI/blitz_engineのAPI_世界.md) — `blitz_engine` のうち、実行時アセットの形式・チャンクのストリーミング・世界への問い合わせ・静的物理形状・高さ場・詳細段の選択の、公開の API の振る舞いの約束(インターフェースの文書。草案で、オーナー未承認)
 - [blitz_asset_compilerのAPI](_doc/設計/エンジンのAPI/blitz_asset_compilerのAPI.md) — アセットコンパイラ `blitz_asset_compiler` を使う xtask とエディターのサーバーから見た、公開の API の振る舞いの約束(インターフェースの文書。草案で、オーナー未承認)。焼く順序と生成台帳・出力ルートの清掃・壊れたソースの断り方を定める
 - [blitz_renderのAPI](_doc/設計/エンジンのAPI/blitz_renderのAPI.md) — 描画のクレート `blitz_render` を使うアプリから見た、公開の API の振る舞いの約束(インターフェースの文書。草案で、オーナー未承認)
-- [blitz_assemblyのAPI](_doc/設計/エンジンのAPI/blitz_assemblyのAPI.md) — 部品の組み立てのクレート `blitz_assembly` を使う側から見た、公開の API の振る舞いの約束(インターフェースの文書。草案で、オーナー未承認)
 - [blitz_appのAPI](_doc/設計/エンジンのAPI/blitz_appのAPI.md) — アプリのクレート `blitz_app` の起動引数・時間進行・入力の確定・報告など、起動する人と xtask から見た振る舞いの約束(インターフェースの文書。草案で、オーナー未承認)
 - [blitz_design_verificationのAPI](_doc/設計/エンジンのAPI/blitz_design_verificationのAPI.md) — 設計の命題と検証のクレート `blitz_design_verification` を使う `cargo xtask design-verify` と blitz_esca のテストから見た、命題の三値の評価・設計関係グラフの構造の検証・宣言からの導出・有限全数の探索・ルールの振る舞いの約束(インターフェースの文書。草案で、オーナー未承認)
 - [blitz_appearanceのAPI](_doc/設計/エンジンのAPI/blitz_appearanceのAPI.md) — 見え方の描画入力の組み立てのクレート `blitz_appearance` を使うゲームとエディターから見た、公開の API の振る舞いの約束(インターフェースの文書。草案で、オーナー未承認)。見え方の方式の組・天空の見え方・1描画のセッションの閉じ方と停止する誤り・既定の見え方・視点の履歴を定める
