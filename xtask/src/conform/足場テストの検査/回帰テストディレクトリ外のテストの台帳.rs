@@ -7,7 +7,7 @@
 const 台帳: [(&str, usize); 15] = [
     ("blitz_app", 9), // input/ の3件を blitz_game_host へ移したぶん減った
     ("blitz_appearance", 6),
-    ("blitz_asset_compiler", 5),
+    ("blitz_asset_compiler", 1),
     ("blitz_collision", 5),
     ("blitz_design_verification", 1),
     ("blitz_display", 2),
