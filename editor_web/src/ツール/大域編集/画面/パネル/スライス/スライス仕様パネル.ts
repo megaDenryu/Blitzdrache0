@@ -73,7 +73,6 @@ export class スライス仕様パネル extends LV2HtmlComponentBase implements
                 ]),
                 div({ class: 説明リスト }).childs([
                     p({ text: '・ 境界の頂点を隣と共有(1画素重複)して出力。' }),
-                    p({ text: '・ 道路スプラインを各チャンクの外接範囲で自動クリップ。' }),
                 ]),
                 div({ class: 書き出し行 }).childs([this._世界名入力, this._書き出しボタン]),
                 this._状態表示コンテナ,
