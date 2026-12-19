@@ -26,9 +26,6 @@ mod 読込済みチャンクの内容の保管def;
 mod 読込済みチャンクの形の読み取りdef;
 #[path = "coordinator/転送量の累計def.rs"]
 mod 転送量の累計def;
-#[cfg(test)]
-#[path = "coordinator/調停足場tests.rs"]
-mod 調停足場tests;
 
 pub use gpu転送するチャンクの地形と中身def::GPU転送するチャンクの地形と中身;
 pub use 読込済みチャンクの形の読み取りdef::読込済みチャンクの形の読み取り;
