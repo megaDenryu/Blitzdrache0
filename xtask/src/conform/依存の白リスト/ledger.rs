@@ -392,6 +392,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
             "thiserror",
             "egui",
             "egui-winit", // アプリは直接使わないが、共有の層のblitz_displayの行を包むために要る
+            "log", // 共有の層の行を包むため
         ],
     ),
     (
