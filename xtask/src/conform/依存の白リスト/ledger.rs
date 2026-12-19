@@ -287,12 +287,10 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
             "blitz_game_derive",
             "blitz_math",
             "blitz_person",
-            "blitz_progress",
             "blitz_render",
-            "blitz_rpg_conversation",
             "blitz_world_execution",
         ],
-    ), // blitz_progress と blitz_rpg_conversation は、町の会話が今の時点を持ち、台本の場面を判定して会話を選ぶために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の3節)。2つのゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
+    ), // 見本のゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
     ("blitz_game_catalog_export", &["blitz_editor_core", "blitz_file", "blitz_game_catalog", "blitz_game_rules"]), // 目録を書き出すライブラリとエンジンの見本の実行ファイル。blitz_game_rules は見本の実行ファイルのために feature editor のときだけ持つ任意の依存
     (
         "blitz_engine_shared",
@@ -329,7 +327,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
             "thiserror",
             "winit",
         ],
-    ), // エンジンの共有DLL。blitz_progress と blitz_rpg_conversation は、ゲームへ渡す人物の名簿の中身の型のコードを共有のDLLに置くために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の14.1の5)。ソースは依存の再公開だけで、エディターとゲームのDLLが同じエンジンを共有する。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)。blitz_audio はエンジンの依存を包むため
+    ), // エンジンの共有DLL。blitz_person・blitz_progress・blitz_rpg_conversation は、エンジンの見本と外のゲームのクレートの依存(人物の名簿・進行・会話)を包み、ゲームへ渡す人物の名簿の中身の型のコードを共有のDLLに置くために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の14.1の5)。ソースは依存の再公開だけで、エディターとゲームのDLLが同じエンジンを共有する。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)。blitz_audio はエンジンの依存を包むため
     ("blitz_dev_build_record", &["blitz_file"]), // 開発中のビルドの記録の形と内容の識別値の計算。xtask と読み込み器が依存する。ゲーム・エンジン・エディターを知らない(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節「ビルドの記録のクレート」)
     ("blitz_game_dll_loader", &["blitz_world_execution", "blitz_dev_build_record", "blitz_file", "libloading", "thiserror"]), // ゲームのDLLの読み込み器。開発中のエディターだけが依存する(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
     ("blitz_game_rules_dll", &["blitz_engine_shared", "blitz_game_rules"]), // ゲームの規則の実装をDLLとして組む。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
