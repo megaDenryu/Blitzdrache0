@@ -1,4 +1,4 @@
-// 自動露出のヒストグラム集計。光のにじみを加える前のHDR中間画像を1画素ずつ読み、ビンと2つの枠へ数え上げる。
+// 自動露出のヒストグラム集計。光のにじみを加える前の高ダイナミックレンジ中間画像を1画素ずつ読み、ビンと2つの枠へ数え上げる。
 // 注意: 集計の定義の正本は`crates/blitz_engine/src/自動露出/aggregation.rs`にあり、ここはそのコピーである。
 // アルファは覆いの割合であり、覆いの割合が下限以下の画素(どの色のパスも書かず背景の色が見える画素)はどの枠にも数えない。
 // 規則の正本は`crates/blitz_engine/src/自動露出/aggregation.rs`の`覆いのある画素列から集計する`である。空を描く視点では全画素の覆いの割合が1であり、数える画素は変わらない。
@@ -11,7 +11,7 @@ import auto_exposure_scale;
 [[vk::binding(1, 0)]] StructuredBuffer<float> binBoundaries;
 [[vk::binding(2, 0)]] RWStructuredBuffer<uint> histogram;
 
-// 集計するHDR中間画像の寸法。画像から取ることもできるが、消去パスと同じ寸法を1つの値で配るために即時定数で渡す。
+// 集計する高ダイナミックレンジ中間画像の寸法。画像から取ることもできるが、消去パスと同じ寸法を1つの値で配るために即時定数で渡す。
 struct HistogramExtent
 {
     uint width;

@@ -1,4 +1,4 @@
-// PBR関数群: GGX分布・幾何項(Smith)・フレネル(Schlick)・法線マップ適用・
+// 物理ベース描画関数群: GGX分布・幾何項(Smith)・フレネル(Schlick)・法線マップ適用・
 // Cook-TorranceのGGX鏡面反射+Lambert拡散のシェーディング(判断25〜26)。
 // scene.slangから`import pbr;`で使う。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。

@@ -11,7 +11,7 @@ static const uint localVisibilityPerspectiveProjection = 0;
 static const uint localVisibilityOrthographicProjection = 1;
 
 // 映し方は、パイプラインを作るときに特殊化定数で受ける。変種ごとに分かれ道が畳まれ、発行のたびに分岐を評価しない。
-// 定数の番号はCPU側の`crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs`の`映し方の特殊化定数の番号`と同じであり、一致はその子の試験が突き合わせる。
+// 定数の番号はCPU側の`crates/blitz_render/src/vulkan/シェーダーへ渡す映し方の番号def.rs`の`映し方の特殊化定数の番号`と同じであり、一致はその子のテストが突き合わせる。
 [vk::constant_id(0)]
 const uint localVisibilityProjectionKind = localVisibilityPerspectiveProjection;
 

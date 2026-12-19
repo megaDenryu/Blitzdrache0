@@ -1,5 +1,5 @@
 // クラスタ格子の写像の算術。束縛先を1つも読まず、受け取るのは写像のパラメータと画素または添字だけである。
-// 画素段(セルを引く向き)と選別のコンピュート(セルの錐台と直方体を作る向き)の両方がこの1つを取り込む。
+// 画素段(セルを検索する向き)と選別のコンピュート(セルの錐台と直方体を作る向き)の両方がこの1つを取り込む。
 // 注意: この式は`crates/blitz_render/src/クラスタ多光源/`のコピーである。正本はRust側にあり、
 // 単精度で組んだ同じ式との食い違いを`crates/blitz_render/src/テストツール/契約/単精度のコピーの一致.rs`が測っている。
 // 注意: シェーダー内識別子はASCII(CLAUDE.md「命名」)。
@@ -58,7 +58,7 @@ float clusterOrthographicSliceBoundViewDepth(uint boundNumber, float nearDepth, 
     return nearDepth + (farDepth - nearDepth) * (float(boundNumber) / float(divisions));
 }
 
-// 映し方の番号に従って、奥行きが属する薄切りの添字を選ぶ。画素段がセルを引く向きはこの1つを通る。
+// 映し方の番号に従って、奥行きが属する薄切りの添字を選ぶ。画素段がセルを検索する向きはこの1つを通る。
 uint clusterDepthSliceForProjection(uint projection, float viewDepth, float nearDepth, float farDepth, uint divisions)
 {
     if (projection == clusterOrthographicProjection)
