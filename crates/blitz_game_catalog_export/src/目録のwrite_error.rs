@@ -19,7 +19,7 @@ pub(crate) enum 目録のwriteError {
 impl fmt::Display for 目録のwriteError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::引数の数が合わない => write!(f, "引数にプロジェクトフォルダーを1つ指定する。実行方法: cargo run -p blitz_game_catalog_export --features editor -- <プロジェクトフォルダー>"),
+            Self::引数の数が合わない => write!(f, "引数にプロジェクトフォルダーを1つ指定する。実行方法: 目録を書き出す実行ファイルへ、プロジェクトフォルダーを引数に1つ渡して走らせる"),
             Self::プロジェクトフォルダーを絶対パスにできない(理由) => write!(f, "プロジェクトフォルダーのパスを絶対パスにできない: {理由}"),
             Self::プロジェクトフォルダーが無い(フォルダー) => write!(f, "プロジェクトフォルダー {フォルダー} が無い"),
             Self::目録を作れない(理由) => write!(f, "{理由}"),

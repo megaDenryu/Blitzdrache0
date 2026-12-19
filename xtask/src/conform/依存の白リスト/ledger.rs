@@ -84,7 +84,7 @@
 //! blitz_component_behavior はコンポーネントの基本的な振る舞い(trait)と不変の識別子だけを持つクレートであり、配布するゲームに入るので、設計解釈マーカーのための blitz_design(依存ゼロ)のほかには依存しない。
 //! blitz_game_catalog はゲームの物とコンポーネントの目録の型と目録のファイルの読み書きのクレートであり、serde と serde_json と、設計解釈マーカーのための blitz_design と、目録のファイルのパスを宣言するための blitz_file(どちらも依存ゼロ)だけを知り、エンジンにもエディターにも依存しない。ゲームのクレートは feature editor のときだけ、プレハブのコアと層5の画面と層6は常に使う(参照: `_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md` の「持ち主と依存の向き」)。
 //! blitz_game_derive はゲームの物の型・ゲームのコンポーネント・欄の選択肢の derive を書く手続きマクロのクレートであり、syn・quote・proc-macro2 だけを知る。書く実装が名指す振る舞いのクレートと目録のクレートには依存せず、展開先がそれらに依存する(参照: README「利用ライブラリ」syn + quote + proc-macro2 の採用審査)。
-//! blitz_game_catalog_export は目録を書き出す実行ファイルであり、ゲームのクレートと目録のクレートと、引数のプロジェクトフォルダーを絶対パスにする blitz_file と、プロジェクトフォルダーの直下の項目の表から作業フォルダー(`.blitz/`)のディレクトリを組む blitz_editor_core だけを知る。この実行ファイルはエディターのプロジェクトフォルダーへ書く道具なので、エディターのプロジェクトフォルダーの決まりを知ってよい。目録のクレートと blitz_editor_core は自分の feature editor のときだけ持つ。
+//! blitz_game_catalog_export は、渡された目録に載せる型の一覧を目録にして書き出すライブラリと、エンジンの見本の実行ファイルであり、目録のクレートと、引数のプロジェクトフォルダーを絶対パスにする blitz_file と、プロジェクトフォルダーの直下の項目の表から作業フォルダー(`.blitz/`)のディレクトリを組む blitz_editor_core を常に知る。ライブラリはゲームのクレートを知らず、外のゲームの実行ファイルからも使われる。エンジンの見本の実行ファイルだけが、見本の一覧を渡すためにゲームのクレート(blitz_game_rules)を知り、これは自分の feature editor のときだけ持つ任意の依存である。この道具はエディターのプロジェクトフォルダーへ書くので、エディターのプロジェクトフォルダーの決まりを知ってよい。
 //! blitz_game_rules の blitz_component_behavior と blitz_game_derive は見本のゲームの物の型とゲームのコンポーネントの derive のため、blitz_game_catalog は feature editor のときだけ持つ任意の依存である。blitz_engine_shared の3つは、`cargo xtask playtest-build` が組む前に行う共有DLLの依存の包含の確認が、ゲームのクレートの依存(任意の依存を含む)を包むことを求めるためである。
 //! blitz_person は実行時の人物の名簿であり、配布するゲームに入る。エディターの核も serde も知らない。
 //! blitz_person_editing_core は人物定義の核(層5)であり、エンジンも描画もゲームも実行時の形も知らない。
@@ -293,7 +293,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
             "blitz_world_execution",
         ],
     ), // blitz_progress と blitz_rpg_conversation は、町の会話が今の時点を持ち、台本の場面を判定して会話を選ぶために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の3節)。2つのゲームの規則の実装と derive の見本。設計解釈マーカーのためにblitz_designを許す。blitz_game_catalog は feature editor のときだけ。winit・egui・blitz_display・blitz_appを知らない
-    ("blitz_game_catalog_export", &["blitz_editor_core", "blitz_file", "blitz_game_catalog", "blitz_game_rules"]), // 目録を書き出す実行ファイル。blitz_game_catalog と blitz_editor_core は feature editor のときだけ
+    ("blitz_game_catalog_export", &["blitz_editor_core", "blitz_file", "blitz_game_catalog", "blitz_game_rules"]), // 目録を書き出すライブラリとエンジンの見本の実行ファイル。blitz_game_rules は見本の実行ファイルのために feature editor のときだけ持つ任意の依存
     (
         "blitz_engine_shared",
         &[
