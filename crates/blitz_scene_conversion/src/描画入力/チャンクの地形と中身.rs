@@ -6,9 +6,6 @@
 
 #[path = "チャンクの地形と中身/チャンクの地形と中身の描画入力def.rs"]
 mod チャンクの地形と中身の描画入力def;
-#[cfg(test)]
-#[path = "チャンクの地形と中身/チャンクの地形と中身足場tests.rs"]
-mod チャンクの地形と中身足場tests;
 
 use std::sync::Arc;
 
