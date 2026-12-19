@@ -2,14 +2,14 @@
 //! @contract 世界の側の選びは、層5の `選択対象パネル` の選んでいる物をそのまま包む。ゲームオブジェクトの選びは世界の選びとは別に持たれるため、映す側を替えても、替える前の側の選びは残る。
 //! @see `_doc/設計/シーン構造の実装の設計.md` の判断7と判断13。
 
-use blitz_chunk_editing_view::選んでいる世界の物;
+use blitz_chunk_editing_view::選んでいるシーンの物;
 use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_core::開いている編集ファイルの識別子;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) enum 映す側の選び {
-    世界(Option<選んでいる世界の物>),
+    シーン(Option<選んでいるシーンの物>),
     映しているプレハブ {
         ファイル: 開いている編集ファイルの識別子,
         選んでいるゲームオブジェクト: Option<ゲームオブジェクトの識別子>,

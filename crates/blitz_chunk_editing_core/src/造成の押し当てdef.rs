@@ -1,6 +1,6 @@
 //! @explain 半径と押し当てた場所を共通に持ち、種類ごとの計算と安全な高さの見積もりを行う。押し当てた場所は、押したときの範囲のチャンクの中心から測る。
+use crate::シーン::世界の格子点;
 use crate::ブラシの減衰def::ブラシの減衰;
-use crate::世界::世界の格子点;
 use crate::{チャンクの格子点の範囲, ブラシの半径, 押し当てた場所, 造成の種類};
 use blitz_design::{MValueObject, M不変Data};
 use blitz_math::{メートル, 大域メートル};

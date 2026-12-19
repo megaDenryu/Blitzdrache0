@@ -8,7 +8,7 @@ use blitz_design::{MValueObject, M不変Data};
 use blitz_editor_view::道具の識別子;
 use blitz_prefab_editing_core::ゲームオブジェクトの識別子;
 
-use super::選んでいる世界の物def::選んでいる世界の物;
+use super::選んでいるシーンの物def::選んでいるシーンの物;
 use crate::散布のパネル;
 use crate::見下ろし図の編集::見下ろし図のパネル;
 
@@ -49,12 +49,12 @@ impl 選択対象パネル {
         self.選んでいる道具().is_some()
     }
 
-    pub fn 選んでいる物(&self) -> Option<選んでいる世界の物> {
+    pub fn 選んでいる物(&self) -> Option<選んでいるシーンの物> {
         self.見下ろし図
             .選んでいる線()
-            .map(選んでいる世界の物::等高線の線)
-            .or_else(|| self.シーン構造のゲームオブジェクト.map(選んでいる世界の物::シーン構造のゲームオブジェクト))
-            .or_else(|| self.シーンのファイルを選んでいるか.then_some(選んでいる世界の物::シーンのファイル))
+            .map(選んでいるシーンの物::等高線の線)
+            .or_else(|| self.シーン構造のゲームオブジェクト.map(選んでいるシーンの物::シーン構造のゲームオブジェクト))
+            .or_else(|| self.シーンのファイルを選んでいるか.then_some(選んでいるシーンの物::シーンのファイル))
     }
 
     pub fn 選んでいる道具(&self) -> Option<道具の識別子> {

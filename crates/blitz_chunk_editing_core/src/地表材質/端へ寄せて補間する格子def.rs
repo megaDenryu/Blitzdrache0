@@ -3,7 +3,7 @@
 
 use blitz_design::{MValueObject, M不変Data};
 
-use crate::世界::to実数;
+use crate::シーン::to実数;
 use crate::実数の切り捨ての計算::calc切り捨てた整数;
 
 // @explain 実数の格子位置とは、格子の北西の格子点から東と南へ、格子間隔を1として数えた実数の位置のことである。

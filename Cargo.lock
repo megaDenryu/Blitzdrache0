@@ -1295,6 +1295,7 @@ dependencies = [
  "blitz_scene_conversion",
  "blitz_sim",
  "blitz_world_execution",
+ "log",
  "thiserror 2.0.19",
 ]
 

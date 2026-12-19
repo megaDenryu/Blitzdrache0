@@ -1,13 +1,17 @@
-//! @explain ワーカーが返すシーン、読込量、所要時間と型付き失敗。
+//! @explain ワーカーが返す地形のシーンと中身、読込量、所要時間と型付き失敗。
 
 use std::time::Duration;
 
 use crate::streaming::リセット世代def::リセット世代;
 use crate::{シーンデータ, チャンク座標, 実行時シーンのreadError};
 
+use super::チャンクの中身の読込Result;
+
+/// @contract 読込量は地形と読めた中身の2つのファイルの長さの和である。
 #[derive(Debug)]
 pub struct チャンク読込成果 {
-    pub シーン: シーンデータ,
+    pub 地形: シーンデータ,
+    pub 中身: チャンクの中身の読込Result,
     pub 読込バイト数: usize,
     pub 所要時間: Duration,
 }
@@ -33,6 +37,7 @@ impl チャンク読込完了 {
         self.世代
     }
 
+    /// @contract 地形を読めなかったときだけ失敗を返す。中身を読めなかったことは成果の`中身`が運ぶ。
     pub fn try_結果(self) -> Result<チャンク読込成果, 実行時シーンのreadError> {
         self.結果
     }

@@ -28,12 +28,12 @@ pub(super) struct ベイクの指定 {
 }
 
 pub(super) fn try_parse引数(引数list: &[String]) -> Result<ベイクの指定, String> {
-    let (mut プロジェクト, mut 世界, mut 出力, mut 材料) = (None, None, None, None);
+    let (mut プロジェクト, mut シーン, mut 出力, mut 材料) = (None, None, None, None);
     let mut 残りの引数 = 引数list.iter();
     while let Some(引数名) = 残りの引数.next() {
         let 格納先 = match 引数名.as_str() {
             "--project" => &mut プロジェクト,
-            "--world" => &mut 世界,
+            "--world" => &mut シーン,
             "--out" => &mut 出力,
             "--assets" => &mut 材料,
             _ => return Err(format!("不明な引数: {引数名}")),
@@ -47,7 +47,7 @@ pub(super) fn try_parse引数(引数list: &[String]) -> Result<ベイクの指�
     let try_to絶対ディレクトリパス = |値: String| 絶対ディレクトリパス::try_from起動引数(値).map_err(|エラー| エラー.to_string());
     Ok(ベイクの指定 {
         プロジェクト: try_to絶対ディレクトリパス(必須の引数を取得する(プロジェクト, "--project")?)?,
-        シーンのファイル: 絶対ファイルパス::try_from起動引数(必須の引数を取得する(世界, "--world")?).map_err(|エラー| エラー.to_string())?,
+        シーンのファイル: 絶対ファイルパス::try_from起動引数(必須の引数を取得する(シーン, "--world")?).map_err(|エラー| エラー.to_string())?,
         出力: ベイクの出力のパス::ルートから組み立てる(try_to絶対ディレクトリパス(必須の引数を取得する(出力, "--out")?)?),
         材料のソースルート: ソースルート::ルートから組み立てる(try_to絶対ディレクトリパス(必須の引数を取得する(材料, "--assets")?)?),
     })

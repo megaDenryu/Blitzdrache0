@@ -9,9 +9,6 @@ use blitz_engine_shared as _;
 
 #[path = "シーンビュー4つのgpu時間の計測def.rs"]
 mod シーンビュー4つのgpu時間の計測def;
-#[cfg(test)]
-#[path = "テストツール.rs"]
-mod テストツール;
 #[path = "再生の台本def.rs"]
 mod 再生の台本def;
 #[path = "描く回数def.rs"]
