@@ -3,8 +3,8 @@
 mod error;
 mod result;
 mod worker;
-#[path = "loader/読んだチャンクの中身def.rs"]
-mod 読んだチャンクの中身def;
+#[path = "loader/チャンクの中身の読込result.rs"]
+mod チャンクの中身の読込result;
 
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
@@ -14,7 +14,7 @@ use std::thread::JoinHandle;
 pub use error::チャンクのreadError;
 pub use result::{チャンク読込完了, チャンク読込成果};
 use worker::読込ジョブ;
-pub use 読んだチャンクの中身def::読んだチャンクの中身;
+pub use チャンクの中身の読込result::チャンクの中身の読込Result;
 
 use super::チャンクの中身のファイルdef::チャンクの中身のファイル;
 use super::チャンク目録の項目def::チャンク目録の項目;

@@ -14,14 +14,6 @@ impl GPU転送するチャンクの地形と中身 {
         Self { 地形, 中身 }
     }
 
-    pub fn 地形(&self) -> &シーンデータ {
-        &self.地形
-    }
-
-    pub fn 中身(&self) -> Option<&実行用プレハブ> {
-        self.中身.as_ref()
-    }
-
     /// @purpose 地形と中身を所有ごと分けて返す。中身を描画束へ変換する側が、中身をコピーせずに共有の所有へ移すために使う。
     pub fn into地形と中身(self) -> (シーンデータ, Option<実行用プレハブ>) {
         (self.地形, self.中身)

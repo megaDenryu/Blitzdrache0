@@ -5,13 +5,13 @@ use std::time::Duration;
 use crate::streaming::リセット世代def::リセット世代;
 use crate::{シーンデータ, チャンク座標, 実行時シーンのreadError};
 
-use super::読んだチャンクの中身;
+use super::チャンクの中身の読込Result;
 
 /// @contract 読込量は地形と読めた中身の2つのファイルの長さの和である。
 #[derive(Debug)]
 pub struct チャンク読込成果 {
     pub 地形: シーンデータ,
-    pub 中身: 読んだチャンクの中身,
+    pub 中身: チャンクの中身の読込Result,
     pub 読込バイト数: usize,
     pub 所要時間: Duration,
 }

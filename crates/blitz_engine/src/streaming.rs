@@ -72,7 +72,7 @@ pub use coordinator_error::ストリーミング調停Error;
 pub use coordinator_progress::ストリーミング進行;
 pub use coordinator_settings::ストリーミング調停設定;
 pub use error::チャンク格子の計算Error;
-pub use loader::{チャンクのreadError, チャンク読込器, チャンク読込完了, チャンク読込成果, 読んだチャンクの中身};
+pub use loader::{チャンクのreadError, チャンク読込器, チャンク読込完了, チャンク読込成果, チャンクの中身の読込Result};
 pub use ストリーミングメモリ量def::ストリーミングメモリ量;
 pub use ストリーミング予算def::{ストリーミング予算, ストリーミング予算の確認Error};
 pub use ストリーミング予算結果def::{ストリーミング予算結果, 予算判定};
