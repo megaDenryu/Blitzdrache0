@@ -36,6 +36,8 @@ mod イベントループの終わり方result;
 mod ウインドウのある起動def;
 #[path = "エディターdef.rs"]
 mod エディターdef;
+#[path = "エンジンのバージョンdef.rs"]
+mod エンジンのバージョンdef;
 #[path = "エディターのイベントループへ送る出来事def.rs"]
 mod エディターのイベントループへ送る出来事def;
 #[path = "エディターのウインドウdef.rs"]
