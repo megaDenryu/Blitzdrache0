@@ -7,7 +7,7 @@
 #   3. ラベル「日本語修正: レビュー済み」が付いている(duet が事実の確認・cargo check --workspace・
 #      ブラウザ側の型検査と lint を通した後に付ける)
 #   4. 書き換えの記録の CSV を変えている(スキル japanese-rename-flow の手順8)
-#   5. 変えたファイルが .rs・.ts・.md・.csv だけで、決まった場所(下の「触ってはいけない場所」)を触っていない
+#   5. 変えたファイルが .rs・.ts・.slang・.md・.csv だけで、決まった場所(下の「触ってはいけない場所」)を触っていない
 #   6. 変えたファイルが 150 以下、足した行と消した行の合計が 6000 以下である
 #
 # 止め方: このファイルを消すか、PR から上のラベルを外す。
@@ -70,7 +70,7 @@ jobs:
               case "$p" in
                 .github/*|.claude/*|*/build.rs|build.rs|Cargo.toml|*/Cargo.toml|Cargo.lock|rust-toolchain*|*/package.json|*/package-lock.json|.gitmodules|*/submodules/*)
                   fail "触ってはいけない場所を変えている: $p" ;;
-                *.rs|*.ts|*.md|*.csv) ;;
+                *.rs|*.ts|*.slang|*.md|*.csv) ;;
                 *) fail "対象外の種類のファイルを変えている: $p" ;;
               esac
             done
