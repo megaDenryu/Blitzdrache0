@@ -583,6 +583,7 @@ dependencies = [
  "blitz_design",
  "blitz_file",
  "blitz_game",
+ "blitz_game_rules",
  "blitz_running_world",
  "blitz_world_execution",
  "egui",
