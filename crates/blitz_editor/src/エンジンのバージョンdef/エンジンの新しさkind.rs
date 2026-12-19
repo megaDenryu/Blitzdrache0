@@ -9,7 +9,7 @@ use blitz_design::{MValueObject, M不変Data};
 pub(crate) enum エンジンの新しさKind {
     最新,
     最新でない { 最新の番号: エンジンのバージョンの番号 }, // @contract 最新の祖先であり、進めるには追従の直しが要る
-    mainにない, // @contract 最新の祖先でないコミットを指す(手元だけのコミットや、別のブランチのコミット)
+    最新の祖先でない, // @contract 最新の祖先でないコミットを指す(手元だけのコミットや、別のブランチのコミット)
 }
 impl M不変Data for エンジンの新しさKind {}
 impl MValueObject for エンジンの新しさKind {}
@@ -23,7 +23,7 @@ impl エンジンの新しさKind {
         } else if 最新の祖先か {
             Self::最新でない { 最新の番号: 最新のバージョン.番号() }
         } else {
-            Self::mainにない
+            Self::最新の祖先でない
         }
     }
     /// @explain 追従の直しの警告を出すか。

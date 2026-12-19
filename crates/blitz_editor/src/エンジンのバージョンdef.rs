@@ -1,6 +1,7 @@
 //! @purpose @contract @see エンジンのバージョン: プロジェクトが `engine/` のサブモジュールで指すエンジンのコミットと、そのコミットまでの main の first-parent のコミットの数で表した番号の組。
 //! 指定の正本は git のサブモジュールの指す先(gitlink)だけであり、目印にも別の番号にも写さない。番号は保存せず、読むたびに git から出す。
 //! 参照: `_doc/設計/プロジェクトとエンジンのバージョンの設計.md`。
+//! @contract 再公開は、使う所がある型だけに置く(使われない再公開は unused_imports の警告になる)。読んだ結果の型と確かめ方の区分は、使い始める単位が再公開を足す。
 #[path = "エンジンのバージョンdef/gitのコマンドdef.rs"]
 mod gitのコマンドdef;
 #[path = "エンジンのバージョンdef/エンジンのコミットdef.rs"]
@@ -16,12 +17,11 @@ mod 最新のエンジンdef;
 
 use blitz_design::{MValueObject, M不変Data};
 
-pub(crate) use gitのコマンドdef::{gitのコマンド, gitの標準出力のreadError};
+pub(crate) use gitのコマンドdef::{Gitのコマンド, Gitの標準出力のreadError};
 pub(crate) use エンジンのコミットdef::{エンジンのコミット, エンジンのコミットの生成Error};
 pub(crate) use エンジンのバージョンのread_error::エンジンのバージョンのreadError;
-pub(crate) use エンジンのバージョンを読んだ結果def::{エンジンのバージョンを読んだ結果, 取り出したエンジンKind, 最新を取りに行くかKind};
 pub(crate) use エンジンの新しさkind::エンジンの新しさKind;
-pub(crate) use 最新のエンジンdef::{最新のエンジン, 最新の確かめ方Kind};
+pub(crate) use 最新のエンジンdef::最新のエンジン;
 
 /// @explain エンジンのバージョンの番号とは、エンジンのコミットから main の first-parent をたどったコミットの数(`git rev-list --count --first-parent <コミット>`)のことである。大きいほど新しい。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

@@ -2,9 +2,9 @@
 //! 読む工程の本体(`try_read`)は U1 が書く。git の呼び方は `_doc/設計/プロジェクトとエンジンのバージョンの設計.md` の「git から読む手順」にある。
 
 use super::{
-    gitのコマンド, エンジンのバージョン, エンジンのバージョンのreadError, エンジンの新しさKind, 最新のエンジン
+    Gitのコマンド, エンジンのバージョン, エンジンのバージョンのreadError, エンジンの新しさKind, 最新のエンジン
 };
-use blitz_design::{MResult, MValueObject, M不変Data};
+use blitz_design::{MValueObject, M不変Data};
 
 /// @explain 最新を取りに行くかKindとは、読む前に `engine/` で `git fetch` を打つかの区別のことである。ランチャーが背景のスレッドで読むときは取りに行き、エディターが開いたときの1行では取りに行かない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -33,11 +33,11 @@ pub(crate) struct エンジンのバージョンを読んだ結果 {
     新しさ: エンジンの新しさKind,
 }
 impl M不変Data for エンジンのバージョンを読んだ結果 {}
-impl MResult for エンジンのバージョンを読んだ結果 {}
+impl MValueObject for エンジンのバージョンを読んだ結果 {}
 
 impl エンジンのバージョンを読んだ結果 {
     /// @contract プロジェクトのルートの git と、その下の `engine/` の git を呼んで読む。終わるまで待つので、イベントループのスレッドから呼ばない。
-    pub(crate) fn try_read(プロジェクトのルート: &gitのコマンド, 取りに行くか: 最新を取りに行くかKind) -> Result<Self, エンジンのバージョンのreadError> {
+    pub(crate) fn try_read(プロジェクトのルート: &Gitのコマンド, 取りに行くか: 最新を取りに行くかKind) -> Result<Self, エンジンのバージョンのreadError> {
         let _ = (プロジェクトのルート, 取りに行くか);
         todo!("U1 が書く: 設計の文書の「git から読む手順」のとおりに読み、エンジンの新しさKind::最新と比べて判定する で新しさを決める")
     }
