@@ -49,7 +49,7 @@ pub(super) const 一覧: &[コマンド項目] = &[
     ),
     コマンド項目::new(
         "試遊のビルド",
-        "  playtest-build  エディター(feature 試遊)・エンジンの共有DLL・ゲームのDLL(feature は blitz_game_rules_dll/editor)を、ホストのターゲット名を --target に付け RUSTFLAGS に -C prefer-dynamic -C panic=unwind を渡した1回の cargo の起動で組み、cargo の出力からエディターの実行ファイル・共有DLL・ゲームのDLLを選び、取り込みの表(エディターとゲームのDLLが共有DLLを、3つが同じ標準ライブラリのDLLを取り込むこと)を確認し、共有DLLの公開名の数と上限に対する割合を出し(閾値を超えたら警告)、開発中のビルドフォルダーへ内容の変わったものだけコピーし、ビルドの記録を書く。RUSTFLAGS・CARGO_ENCODED_RUSTFLAGS・CARGO_BUILD_RUSTFLAGS が環境に残っていれば、外すよう表示して中断する。CARGO_TARGET_DIR は、出力先がリポジトリの既定の出力の木(<リポジトリ>/target)と異なる場合だけ中断し、同じ場所を指すなら通す。フォルダーのエディターが動いていて書けないときは、閉じるよう表示して失敗で終わる。引数は取らない",
+        "  playtest-build  組むワークスペースのルートの Cargo.toml の [workspace.metadata.\"試遊のビルド\"] の宣言(エディター・開発用のエディターのパッケージと実行ファイル・ゲームのDLLのパッケージ)から組む対象を読み、共有DLLの依存の包含(ゲームのクレートの通常の依存が共有DLLのクレートの依存に含まれること)を組む前に確かめ、エディター(feature 試遊)・開発用のエディター・エンジンの共有DLL・ゲームのDLL(feature は <ゲームのDLLのパッケージ>/editor)を、ホストのターゲット名を --target に付け RUSTFLAGS に -C prefer-dynamic -C panic=unwind を渡した1回の cargo の起動で組み、cargo の出力から実行ファイル・共有DLL・ゲームのDLLを選び、取り込みの表(エディターとゲームのDLLが共有DLLを、3つが同じ標準ライブラリのDLLを取り込むこと)を確認し、共有DLLの公開名の数と上限に対する割合を出し(閾値を超えたら警告)、開発中のビルドフォルダー(組むワークスペースの出力の木 target_directory の下)へ内容の変わったものだけコピーし、ビルドの記録を書く。組んだワークスペースのルートと出力の木を1行ずつ出す。RUSTFLAGS・CARGO_ENCODED_RUSTFLAGS・CARGO_BUILD_RUSTFLAGS が環境に残っていれば、外すよう表示して中断する。フォルダーのエディターが動いていて書けないときは、閉じるよう表示して失敗で終わる。引数 --workspace <パス> が組むワークスペースのルート(相対パスは起動した作業フォルダーから解く)で、省くとエンジン自身のワークスペースを組む",
     ),
     コマンド項目::new(
         "UIのカタログの起動",

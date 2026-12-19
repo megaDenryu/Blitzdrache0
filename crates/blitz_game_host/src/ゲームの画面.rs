@@ -27,6 +27,8 @@ pub fn renderゲームの画面(ctx: &egui::Context, 範囲: egui::Rect, 表示�
         // @external @explain @purpose 置き位置の基準と範囲の外の切り取りは、egui が `constrain_to` の範囲で決める。範囲が画面全体なら、constrain_to を呼ばない既定と同じ絵になる。
         // 板は入力を受けない。エディターのゲームビューの上で、板の下のドラッグとクリックがゲームビューへ届くようにするためである。
         egui::Area::new(egui::Id::new(板.名前().as文字列())).constrain_to(範囲).anchor(基準, ずらし量).interactable(false).show(ctx, |ui| {
+            // @external @purpose egui は選べる文字の行を、押す・ドラッグするを感じ取る部品として当たり判定へ載せ、`interactable(false)` の範囲の中でも載せる。載ると、板の文字の上のポインタは板の下の欄を指さなくなり、エディターのゲームビューが文字の上のクリックを受け取れない。行を選べない文字にして、板が入力を受けないようにする。
+            ui.style_mut().interaction.selectable_labels = false;
             // @purpose 地面の明るさは時刻と自動露出で動くため、板の背景を置かないと読める時刻と読めない時刻ができる。
             egui::Frame::NONE.fill(板の背景の色).inner_margin(板の内側の余白).corner_radius(板の角の丸み).show(ui, |ui| render板の中身(ui, 範囲, 板));
         });

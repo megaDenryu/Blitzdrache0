@@ -19,17 +19,8 @@ blitz_engine = { path = "../blitz_engine" }
 blitz_math = { path = "../blitz_math" }
 # 置いた人物の名簿と台本の型。ゲームの規則の、名簿と台本の組を受け取る口の署名に出る。
 blitz_person = { path = "../blitz_person" }
-# 進行の定義と会話の判定の規則。町の会話が、今の時点を持ち、台本の場面を判定して会話を選ぶために使う。
-blitz_progress = { path = "../blitz_progress" }
-blitz_rpg_conversation = { path = "../blitz_rpg_conversation" }
 blitz_render = { path = "../blitz_render" }
 
 # 再生中のインスペクターへ見せる処理と、目録へ書く実装。開発中のビルド(ゲームのDLL)と目録を書き出す実行ファイルだけが付け、配布するゲームのビルドは付けない。
 [features]
 editor = ["dep:blitz_game_catalog"]
-
-# blitz_file は、完了条件のテストが一時ディレクトリへ名簿とカタログのファイルを作るためと、example `ゲームの会話のコマンド` が引数のパスを絶対パスにするため。serde_json は、同じ example が結果を JSON で出すため。
-[dev-dependencies]
-blitz_file = { path = "../blitz_file" }
-blitz_world_execution = { path = "../blitz_world_execution", features = ["test準備"] }
-serde_json = { workspace = true }

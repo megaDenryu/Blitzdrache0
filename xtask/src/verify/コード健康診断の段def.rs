@@ -14,7 +14,7 @@ use crate::リポジトリのパス::{リポジトリのルート, リポジト�
 const 書式の確認の引数: &[&str] = &["fmt", "--all", "--check"];
 /// @purpose 型を生成するクレートの機能 `typescript`。入れないと `cfg_attr` の中の derive と型の本文を出す実行ファイルを静的解析とテストが見ない。
 const 型を生成する機能: &str = "editor_server/typescript,blitz_editor_web_core/typescript,blitz_story_editing_web/typescript,blitz_spec_editing_web/typescript,blitz_person_editing_web/typescript";
-/// @purpose @explain エディターの機能 `試遊`(共有DLLと読み込み器への依存を開く)と、ゲームのDLLの機能 `editor`(エディターの画面へ状態を見せる処理)。静的解析の2段にだけ足して、機能の下のコードも見る。テストの段に足すと、テストのたびに共有DLLを組む。
+/// @purpose @explain @coupled エディターの機能 `試遊`(共有DLLと読み込み器への依存を開く)と、ゲームのDLLの機能 `editor`(エディターの画面へ状態を見せる処理)。静的解析の2段にだけ足して、機能の下のコードも見る。テストの段に足すと、テストのたびに共有DLLを組む。 正本は、ルートの `Cargo.toml` の `[workspace.metadata."試遊のビルド"]` の宣言である。`cargo xtask playtest-build` は宣言から組むパッケージを読み、この定数は宣言のエディターとゲームのDLLのパッケージ名を写している。宣言を変えたらこの定数を合わせる(合わせ忘れると clippy が「パッケージが無い」で落ちて知らせる)。
 const 試遊の機能: &str = "blitz_editor/試遊,blitz_game_rules_dll/editor";
 /// @purpose @external 目録を書き出す実行ファイルの機能 `editor`。付けないと実行ファイルを組まない(`required-features`)ので、静的解析の2段にだけ足して中身を見る。
 const 目録の書き出しの機能: &str = "blitz_game_catalog_export/editor";

@@ -30,5 +30,5 @@ fn main() -> ExitCode {
         Some(台本) => 道具.with入力の台本(Box::new(台本)),
         None => 道具,
     };
-    blitz_app::起動引数に従って実行して終了コードを返す(&残りの引数list, 道具)
+    blitz_app::起動引数に従って実行して終了コードを返す(&残りの引数list, blitz_game_rules::ゲームの入口(), 道具)
 }

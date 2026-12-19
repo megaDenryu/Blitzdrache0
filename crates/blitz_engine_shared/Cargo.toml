@@ -12,13 +12,13 @@ doctest = false
 [lints]
 workspace = true
 
-# エンジンの共有DLL。ゲームのクレート(blitz_game_rules)の依存の閉包と、エディターとゲームが共に使うものを全部含む。
+# エンジンの共有DLL。エンジンの見本のゲームのクレート(blitz_game_rules)と外のゲームのクレートの依存の閉包と、エディターとゲームが共に使うものを全部含む。blitz_person はエンジンの見本と外のゲームのクレートの依存を、blitz_progress と blitz_rpg_conversation は外のゲームのクレートの依存を包むために持つ。
 # 参照: _doc/設計/試遊のDLLの実装の設計.md の2節
 [dependencies]
 blitz_appearance = { path = "../blitz_appearance" }
 blitz_audio = { path = "../blitz_audio" }
 blitz_collision = { path = "../blitz_collision" }
-# 振る舞いのクレートと手続きマクロのクレートと目録のクレートは、ゲームのクレートの依存を包むため(共有DLLの依存の包含の検査は、ゲームのクレートの optional な依存も数える)。
+# 振る舞いのクレートと手続きマクロのクレートと目録のクレートは、ゲームのクレートの依存を包むため(共有DLLの依存の包含の確認(`cargo xtask playtest-build` が組む前に行う)は、ゲームのクレートの optional な依存も数える)。
 # 振る舞いのクレートと目録のクレートは src/lib.rs の pub use で DLL にリンクする。目録のクレートを optional にしないのは、ゲームのDLLは feature editor でいつも目録のクレートを使い、共有DLLが目録のクレートを含むかを起動によって変えないためである。
 # 手続きマクロのクレートはコンパイラが組むときに読み込むだけで、DLL にリンクされないので、pub use を置かない。
 blitz_component_behavior = { path = "../blitz_component_behavior" }
