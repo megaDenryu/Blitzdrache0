@@ -7,7 +7,7 @@ use blitz_world_execution::ホストが使う名前::{
 use crate::{人物のいる世界を歩く, 歩くだけ};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum 再生の選択肢 {
+pub(crate) enum 再生の選択肢 {
     /// @explain 移動と接地だけを回すゲーム。
     歩くだけ,
     /// @explain 歩くだけの移動に加えて、名簿の人物を名前付きの個体として地表に立たせるゲーム。

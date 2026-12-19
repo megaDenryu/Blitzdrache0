@@ -1,11 +1,13 @@
 //! @explain @contract 共有の入口の契約をゲームの具体の列挙へつなぐ。入口自身は状態を持たず、初期化も行わない。
+//! @see 配るゲームの実行ファイル(`blitz_app`)とゲームのDLL(`blitz_game_rules_dll`)が、この入口を `Box<dyn ゲームのDLLの入口>` で受け取る。
 
-use blitz_engine_shared::blitz_world_execution::ホストが使う名前::{
+use blitz_world_execution::ホストが使う名前::{
     ゲームのDLLの入口, ゲーム操作の適用の方式, 世界実行の入口, 再生の選択肢List, 再生の選択肢の名前, 再生の選択肢の検索Error, 動く個体の描画先
 };
-use blitz_game_rules::再生の選択肢;
 
-pub(crate) struct 再生の入口;
+use crate::再生の選択肢;
+
+struct 再生の入口;
 
 impl ゲームのDLLの入口 for 再生の入口 {
     fn 再生の選択肢list(&self) -> 再生の選択肢List {
@@ -17,4 +19,9 @@ impl ゲームのDLLの入口 for 再生の入口 {
     ) -> Result<Box<dyn 世界実行の入口>, 再生の選択肢の検索Error> {
         Ok(再生の選択肢::try_from再生の選択肢の名前(選択肢)?.into世界実行(操作の適用の方式, プレイヤーの描画先))
     }
+}
+
+/// @explain このゲームのクレートが遊ばせるゲームの選択肢と世界実行の作り方を、共有の入口の型で渡す。
+pub fn ゲームの入口() -> Box<dyn ゲームのDLLの入口> {
+    Box::new(再生の入口)
 }

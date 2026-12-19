@@ -5,14 +5,18 @@ use std::process::ExitCode;
 
 use blitz_file::絶対ファイルパス;
 use blitz_render::クリアカラー;
+use blitz_world_execution::ホストが使う名前::ゲームのDLLの入口;
 use winit::event_loop::{ControlFlow, EventLoop};
 
-use crate::app::{アプリ, イベントループの終わり方Kind};
+use crate::app::{アプリ, イベントループの終わり方Kind, 遊ぶゲームに応じて選んだ世界実行と中心の既定の取り方};
 use crate::cli::{self, 終わり方による合否};
 use crate::error::起動Error;
 use crate::開発の道具def::開発の道具;
 
-pub(super) fn try_ゲームを実行する(起動設定: cli::起動設定, 開発の道具: 開発の道具) -> Result<ExitCode, 起動Error> {
+pub(super) fn try_ゲームを実行する(起動設定: cli::起動設定, ゲーム: Box<dyn ゲームのDLLの入口>, 開発の道具: 開発の道具) -> Result<ExitCode, 起動Error> {
+    // @contract @purpose 世界実行は、ウインドウを作るイベントループを作る前に、`--game`の名前からここで1回作る。ゲームの入口はこの組み立てで消費して捨て、アプリには作った世界実行だけを渡す。
+    let 選んだ世界実行 = 遊ぶゲームに応じて選んだ世界実行と中心の既定の取り方::try_from遊ぶゲーム(&起動設定.遊ぶゲーム, 起動設定.モード, ゲーム)?;
+
     // @explain 既定のクリアカラーは落ち着いた濃紺である。検収の探り色が指定された実行だけ、背景をその線形RGBの色で塗りつぶす。
     let クリアカラー = match 起動設定.読み戻し検収.自動露出の探り色 {
         Some([赤, 緑, 青]) => クリアカラー::try_new(赤, 緑, 青, 1.0)?,
@@ -24,7 +28,7 @@ pub(super) fn try_ゲームを実行する(起動設定: cli::起動設定, 開�
 
     // @purpose @explain 起動設定はアプリへ渡して消費するため、描き終える前に終わったときの合否を決める材料の起動モードを先にコピーしておく。
     let モード = 起動設定.モード;
-    let mut アプリ = アプリ::try_new(起動設定, クリアカラー, 開発の道具)?;
+    let mut アプリ = アプリ::try_new(起動設定, クリアカラー, 開発の道具, 選んだ世界実行)?;
     let 実行の結果 = イベントループ.run_app(&mut アプリ);
     // @contract @explain スモークが書き換えたファイルは、イベントループが終わった直後に1回だけ戻す。戻すときのエラーは標準エラーへ出し、イベントループの実行のエラーがあればそのエラーを返す。
     let 戻しの結果 = アプリ.try_書き換えを戻す();

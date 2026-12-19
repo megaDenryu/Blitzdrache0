@@ -7,13 +7,14 @@ version.workspace = true
 workspace = true
 
 # 開発用の実行ファイル(実行ファイルだけのクレート)。本体 blitz_app の入口へ開発用の画面を差し込んで起動する。本体はこのクレートを知らない。
-# 依存は blitz_app と、開発用の画面が描く値の型を持つクレートと、入力の台本のファイルを読むためのクレートだけにする。
+# 依存は blitz_app と、開発用の画面が描く値の型を持つクレートと、入力の台本のファイルを読むためのクレートと、遊ばせる見本のゲームの入口を持つ blitz_game_rules だけにする。
 [dependencies]
 blitz_app = { path = "../blitz_app" }
 blitz_appearance = { path = "../blitz_appearance" }
 blitz_design = { path = "../blitz_design" }
 blitz_file = { path = "../blitz_file" }
 blitz_game = { path = "../blitz_game" }
+blitz_game_rules = { path = "../blitz_game_rules" }
 blitz_running_world = { path = "../blitz_running_world" }
 blitz_world_execution = { path = "../blitz_world_execution" }
 winit = { workspace = true }

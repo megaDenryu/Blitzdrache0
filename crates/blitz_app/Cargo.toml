@@ -6,10 +6,21 @@ version.workspace = true
 [lints]
 workspace = true
 
+# 本番のゲームの実行ファイル(src/main.rs)は、エンジン自身の見本のゲーム(blitz_game_rules)の入口を渡して本体の入口を呼ぶ。そのため blitz_game_rules は、既定で開く feature `見本のゲーム` の任意の依存にし、実行ファイルは feature `見本のゲーム` を要る。
+# エンジンの外のゲームは `default-features = false` で依存し、自分のゲームの入口を渡す。見本のクレートが外のゲームの依存の木に入らない。ライブラリのソースは feature を見ない。
+[[bin]]
+name = "blitz_app"
+path = "src/main.rs"
+required-features = ["見本のゲーム"]
+
+[features]
+default = ["見本のゲーム"]
+"見本のゲーム" = ["dep:blitz_game_rules"]
+
 [dependencies]
 blitz_world_execution = { path = "../blitz_world_execution" }
 blitz_running_world = { path = "../blitz_running_world" }
-blitz_game_rules = { path = "../blitz_game_rules" }
+blitz_game_rules = { path = "../blitz_game_rules", optional = true }
 blitz_appearance = { path = "../blitz_appearance" }
 blitz_design = { path = "../blitz_design" }
 blitz_file = { path = "../blitz_file" }
@@ -25,6 +36,8 @@ winit = { workspace = true }
 thiserror = { workspace = true }
 egui = { workspace = true }
 
+# blitz_game_rules は、テストが見本のゲーム(歩くだけ)から世界実行を組むため。
 [dev-dependencies]
+blitz_game_rules = { path = "../blitz_game_rules" }
 blitz_game_host = { path = "../blitz_game_host", features = ["test準備"] }
 blitz_world_execution = { path = "../blitz_world_execution", features = ["test準備"] }
