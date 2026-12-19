@@ -4,8 +4,8 @@
 mod read;
 #[path = "チャンク目録の版3/write.rs"]
 mod write;
-#[path = "チャンク目録の版3/中身の有無.rs"]
-mod 中身の有無;
+#[path = "チャンク目録の版3/中身の有無def.rs"]
+mod 中身の有無def;
 
 use super::{try_実行時アセットを格納する, try_実行時アセットを開く, アセットの実行時形式の読み書きError, アセット形式のバージョン, 実行時アセットKind};
 use crate::asset::実行時形式::共通ヘッダーの読み書きError;

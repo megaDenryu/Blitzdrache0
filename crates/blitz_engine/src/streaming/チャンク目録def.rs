@@ -5,7 +5,7 @@
 use std::collections::BTreeMap;
 
 use super::{チャンク一辺def::チャンク一辺, チャンク目録の登録error::チャンク目録の登録Error, チャンク目録の項目def::チャンク目録の項目};
-use crate::チャンク座標;
+use crate::{アセットID, チャンク座標};
 
 #[derive(Debug)]
 pub struct チャンク目録 {
@@ -30,6 +30,13 @@ impl チャンク目録 {
             return Err(チャンク目録の登録Error::座標重複(チャンク));
         }
         self.登録map.insert(チャンク, 項目);
+        Ok(())
+    }
+
+    /// @purpose 中身だけの項目は作れない約束を守るため、地形の項目がある座標にだけ中身のアセットIDを入れ、地形の項目が無い座標は目録を変えずに断る。
+    pub fn try_中身を入れる(&mut self, チャンク: チャンク座標, 中身: アセットID) -> Result<(), チャンク目録の登録Error> {
+        let 項目 = self.登録map.remove(&チャンク).ok_or(チャンク目録の登録Error::地形の無い座標への中身(チャンク))?;
+        self.登録map.insert(チャンク, 項目.with中身(中身));
         Ok(())
     }
 
