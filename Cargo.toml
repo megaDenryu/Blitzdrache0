@@ -76,6 +76,16 @@ members = [
 edition = "2024"
 version = "0.1.0"
 
+# `cargo xtask playtest-build` が組むパッケージと実行ファイルの名前の宣言。xtask はこの5つの鍵から組む対象を読み、エンジン自身の見本と、エンジンの外のゲームのワークスペースを同じ道で組む。
+# 開発用のエディターとエディターは同じパッケージの2つの実行ファイルでもよい。鍵が欠けているか、名前がワークスペースに無いと、cargo を組む前に失敗で終わる。
+# 参照: `_doc/設計/外のゲームを受け入れる口の実装の設計.md` の「単位の境目の契約」
+[workspace.metadata."試遊のビルド"]
+"エディターのパッケージ" = "blitz_editor"
+"エディターの実行ファイル" = "blitz_editor"
+"開発用のエディターのパッケージ" = "blitz_editor_dev"
+"開発用のエディターの実行ファイル" = "blitz_editor_dev"
+"ゲームのDLLのパッケージ" = "blitz_game_rules_dll"
+
 # 参照: `.claude/規約/検査とコード健康診断.md` の「機械的強制（変更禁止の設定）」。緩和する変更は禁止（テストモジュールでの局所allowのみ可）
 [workspace.lints.clippy]
 unwrap_used = "deny"

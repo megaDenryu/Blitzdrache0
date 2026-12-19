@@ -77,8 +77,6 @@ pub(crate) mod 不正なallow;
 pub(crate) mod 依存の白リスト;
 #[path = "conform/健康診断の判定def.rs"]
 pub(crate) mod 健康診断の判定def;
-#[path = "conform/共有dllの依存の包含の検査.rs"]
-mod 共有dllの依存の包含の検査;
 #[path = "conform/判定の閾値def.rs"]
 pub(crate) mod 判定の閾値def;
 #[path = "conform/判定付きの数def.rs"]

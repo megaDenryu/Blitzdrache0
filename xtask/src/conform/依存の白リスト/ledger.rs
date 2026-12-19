@@ -85,7 +85,7 @@
 //! blitz_game_catalog はゲームの物とコンポーネントの目録の型と目録のファイルの読み書きのクレートであり、serde と serde_json と、設計解釈マーカーのための blitz_design と、目録のファイルのパスを宣言するための blitz_file(どちらも依存ゼロ)だけを知り、エンジンにもエディターにも依存しない。ゲームのクレートは feature editor のときだけ、プレハブのコアと層5の画面と層6は常に使う(参照: `_doc/設計/パーツとゲームの物の木の実装/任務Bの作戦と境目の契約.md` の「持ち主と依存の向き」)。
 //! blitz_game_derive はゲームの物の型・ゲームのコンポーネント・欄の選択肢の derive を書く手続きマクロのクレートであり、syn・quote・proc-macro2 だけを知る。書く実装が名指す振る舞いのクレートと目録のクレートには依存せず、展開先がそれらに依存する(参照: README「利用ライブラリ」syn + quote + proc-macro2 の採用審査)。
 //! blitz_game_catalog_export は目録を書き出す実行ファイルであり、ゲームのクレートと目録のクレートと、引数のプロジェクトフォルダーを絶対パスにする blitz_file と、プロジェクトフォルダーの直下の項目の表から作業フォルダー(`.blitz/`)のディレクトリを組む blitz_editor_core だけを知る。この実行ファイルはエディターのプロジェクトフォルダーへ書く道具なので、エディターのプロジェクトフォルダーの決まりを知ってよい。目録のクレートと blitz_editor_core は自分の feature editor のときだけ持つ。
-//! blitz_game_rules の blitz_component_behavior と blitz_game_derive は見本のゲームの物の型とゲームのコンポーネントの derive のため、blitz_game_catalog は feature editor のときだけ持つ任意の依存である。blitz_engine_shared の3つは、共有DLLの依存の包含の検査がゲームのクレートの依存(任意の依存を含む)を包むことを求めるためである。
+//! blitz_game_rules の blitz_component_behavior と blitz_game_derive は見本のゲームの物の型とゲームのコンポーネントの derive のため、blitz_game_catalog は feature editor のときだけ持つ任意の依存である。blitz_engine_shared の3つは、`cargo xtask playtest-build` が組む前に行う共有DLLの依存の包含の確認が、ゲームのクレートの依存(任意の依存を含む)を包むことを求めるためである。
 //! blitz_person は実行時の人物の名簿であり、配布するゲームに入る。エディターの核も serde も知らない。
 //! blitz_person_editing_core は人物定義の核(層5)であり、エンジンも描画もゲームも実行時の形も知らない。
 //! blitz_progress は章と時間帯の名前の一覧(進行の定義)と、名前から番号を特定する規則と、番号で書いた進行の条件の判定を持ち、配布するゲームとエディターの両方が使う。設計解釈マーカーのための blitz_design と thiserror だけを知り、serde・エディターの核・エンジン・会話を知らない。
@@ -379,7 +379,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
             "blitz_engine",
             "blitz_game",
             "blitz_game_host",  // ホストの部品。winit の出来事の確定とゲーム画面の板の描画を共有の層から使う
-            "blitz_game_rules", // 具体のゲームの規則の実装。ゲームの選択のmatchが組む
+            "blitz_game_rules", // 見本のゲームの規則の実装。feature 見本のゲーム の任意の依存であり、main.rs が見本のゲームの入口を blitz_app の起動の入口へ渡す。外のゲームは feature を開かない
             "blitz_math",
             "blitz_render",
             "blitz_running_world", // 動いている世界。ホストがウインドウの側から1描画ずつ進める
@@ -403,6 +403,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
             "blitz_design",          // 設計解釈マーカー。入力の台本の値の型に付ける
             "blitz_file",            // 絶対ファイルパス。`--input-script` の台本のファイルを読む
             "blitz_game",            // 移動状態と遮蔽の判定。移動とカメラの計器の面が並べる
+            "blitz_game_rules",      // 見本のゲームの規則の実装。main.rs が見本のゲームの入口を blitz_app の起動の入口へ渡す
             "blitz_running_world",   // アニメーションのブレンド係数と描画機会の番号。ブレンドのスライダーが動かし、入力の台本が描画機会と比べる
             "blitz_world_execution", // 移動とカメラの計器の型。開発用の画面が値を並べる
             "egui",

@@ -18,7 +18,7 @@ workspace = true
 blitz_appearance = { path = "../blitz_appearance" }
 blitz_audio = { path = "../blitz_audio" }
 blitz_collision = { path = "../blitz_collision" }
-# 振る舞いのクレートと手続きマクロのクレートと目録のクレートは、ゲームのクレートの依存を包むため(共有DLLの依存の包含の検査は、ゲームのクレートの optional な依存も数える)。
+# 振る舞いのクレートと手続きマクロのクレートと目録のクレートは、ゲームのクレートの依存を包むため(共有DLLの依存の包含の確認(`cargo xtask playtest-build` が組む前に行う)は、ゲームのクレートの optional な依存も数える)。
 # 振る舞いのクレートと目録のクレートは src/lib.rs の pub use で DLL にリンクする。目録のクレートを optional にしないのは、ゲームのDLLは feature editor でいつも目録のクレートを使い、共有DLLが目録のクレートを含むかを起動によって変えないためである。
 # 手続きマクロのクレートはコンパイラが組むときに読み込むだけで、DLL にリンクされないので、pub use を置かない。
 blitz_component_behavior = { path = "../blitz_component_behavior" }

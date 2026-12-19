@@ -18,7 +18,7 @@ version.workspace = true
 # 外部依存はcrosstermとctrlcとwin32jobとserde_jsonの4つだけである。crosstermは`cargo xtask menu`の端末の生モード制御と
 # キー入力読み取りに、ctrlcは`cargo xtask editor`のCtrl+C捕捉に、win32jobは`cargo xtask editor`が強制終了された
 # ときの子孫の道連れにのみ使う(参照: README「利用ライブラリ」crossterm・ctrlc・win32job の採用審査)。
-# serde_jsonは`cargo xtask playtest-build`が読むcargoのJSONの出力の解析と、`cargo xtask conform`が工程ごとの所要時間を1行ずつ書き足す履歴(`conform の時間.jsonl`)の書き出しにのみ使い、`Value`で受けて導出マクロは使わない
+# serde_jsonは`cargo xtask playtest-build`が読むcargoのJSONの出力(`cargo build`の知らせと`cargo metadata`)の解析と、`cargo xtask conform`が工程ごとの所要時間を1行ずつ書き足す履歴(`conform の時間.jsonl`)の書き出しにのみ使い、`Value`で受けて導出マクロは使わない
 # (参照: README「利用ライブラリ」serde_json の採用審査)。
 [dependencies]
 blitz_asset_compiler = { path = "../crates/blitz_asset_compiler" }
