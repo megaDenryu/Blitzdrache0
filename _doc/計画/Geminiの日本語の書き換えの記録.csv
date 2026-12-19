@@ -10948,6 +10948,7 @@ editor_browser/src/シェル/ファイルタブバー/タブの見出し.ts,8848
 editor_browser/src/シェル/ファイルタブバー/ファイルタブバー.ts,69d566dd9feeca38229b5c06ae5b7c995edd404c,2026-12-19
 editor_browser/src/シェル/プロジェクト名の表示/style.css.ts,42d09fc824a894d95ef4ba5442fc98ec7328682d,2026-12-19
 editor_browser/src/シェル/プロジェクト名の表示/プロジェクト名の表示.ts,7255d1c2f33df6791033c037d34d160488585f9c,2026-12-19
+editor_browser/src/シェル/モデル/シェルのモデル.ts,d24dce8d0993f2cfffc9892d1c399b1da53fb079,2026-12-19
 editor_browser/src/シェル/モデル/シェルの接続の状態.ts,a5a63e5a964112faad68fd2bc027d18a3c47e292,2026-12-19
 editor_browser/src/シェル/モデル/ファイルタブ.ts,6e968422faa85d4fc3764f4206badd7f02eae6ee,2026-12-19
 editor_browser/src/シェル/モデル/ファイルタブの表示.ts,1d2094624421247d1414d9a0a12fc49f215273f4,2026-12-19
@@ -10971,6 +10972,7 @@ editor_browser/src/シェル/モデル/プロジェクトの木/行の内容の�
 editor_browser/src/シェル/モデル/プロジェクトの木/選んでいる行.ts,e079eb7106f86649e996369ae28cc3a0e09cd959,2026-12-19
 editor_browser/src/シェル/モデル/プロジェクトの木/開き方.ts,53b51269ba3e48cf5f7624b81aa46612e1d7c207,2026-12-19
 editor_browser/src/シェル/モデル/プロジェクトの木/開く要求.ts,ccba5b1f4626a56fd19f2308b940598d43072ea7,2026-12-19
+editor_browser/src/シェル/モデル/ページのプロジェクトの控え.ts,6ee8d9538033889d31e962ad7525ca38ff17d4b6,2026-12-19
 editor_browser/src/シェル/モデル/ページの映しの控え.ts,5f60e9fd9ca3f6a94c78117e987854be759b32f8,2026-12-19
 editor_browser/src/シェル/モデル/保存の断りの控え.ts,911c3906624a15dd7464f2d30ca00477f1da010b,2026-12-19
 editor_browser/src/シェル/モデル/取り直しの進み.ts,aa834c4634b23a6bc24167b61c1a47fb03fa2edd,2026-12-19
@@ -10997,6 +10999,7 @@ editor_browser/src/シェル/画面/ファイル名の表示.ts,645ff537ced4392b
 editor_browser/src/シェル/画面/ページの題名.ts,db6ecf6843b4bfb2eee45064fa7871ebfa0a7d9b,2026-12-19
 editor_browser/src/シェル/画面/広い画面の組み立て.ts,cbcc8f66033db1a8d8ab9593c98a3297fa1eb9ac,2026-12-19
 editor_browser/src/シェル/画面/狭い画面の組み立て.ts,702cb08d637f2fb8cdea0ae803d3b4945f17c3ff,2026-12-19
+editor_browser/src/シェル/登録簿/道具のページの登録簿.ts,6b50969740fefec738aa7b1825f1030b5635c37e,2026-12-19
 editor_browser/src/シェル/起動/シェルを起動する.ts,5cc3376e5dcd62834ebb907358c1196f07a1bb73,2026-12-19
 editor_browser/src/シェル/道具のページの契約/index.ts,06ee7ad6141c302f0663c3fbf1b840568c7bcb86,2026-12-19
 editor_browser/src/シェル/道具のページの契約/共通の見た目.css.ts,26f084f2a44f2d84675ae9e6a15f81006749927e,2026-12-19
@@ -11184,6 +11187,7 @@ editor_browser/src/道具のページ/仕様編集/広い画面の配置.ts,a245
 editor_browser/src/道具のページ/仕様編集/操作/コピーが同じときだけ当てる.ts,9c18b4f38846283a7c6e4e389d9ab79f80946e5f,2026-12-19
 editor_browser/src/道具のページ/仕様編集/操作/シート識別子を発行する.ts,99e2c9273102f71614882d06d48a802340d191ba,2026-12-19
 editor_browser/src/道具のページ/仕様編集/操作/バリアントの位置.ts,67e0fc86542d05b60c995a93394c616d0b3e08cd,2026-12-19
+editor_browser/src/道具のページ/仕様編集/操作/仕様編集の操作係.ts,6bb694bd9ff239625fb1915905ee50a632a10a60,2026-12-19
 editor_browser/src/道具のページ/仕様編集/操作/定義の操作係.ts,c91f6798e09057e169e99a0ab0728c3cf60427b7,2026-12-19
 editor_browser/src/道具のページ/仕様編集/操作/対象のコピー.ts,29b1ff60b7ca9c3e6551bb92860bfaefba920fe1,2026-12-19
 editor_browser/src/道具のページ/仕様編集/文字の欄/style.css.ts,0e4663b365110a10483e391f10c44a223e1a5e68,2026-12-19
@@ -11376,6 +11380,7 @@ editor_web/src/ツール/チャンク編集/操作コマンド/編集コマン�
 editor_web/src/ツール/チャンク編集/操作コマンド/見下ろし図の下書き編集の適用.ts,64a0507f0544393d948bdd5b12e80f8efcf723af,2026-12-19
 editor_web/src/ツール/チャンク編集/操作コマンド/見下ろし図の差し戻しの適用.ts,1f5cb8963006dc07c5473bb8eef19c28ec540352,2026-12-19
 editor_web/src/ツール/チャンク編集/操作コマンド/見下ろし図の生成と逆導出の適用.ts,b3af84127aecd1bf60892bede0a337b42f46b9ec,2026-12-19
+editor_web/src/ツール/チャンク編集/操作コマンド/見下ろし図の試験の下ごしらえ.ts,532a613960c4111c55ea3a76ed60b76a0b31c4c2,2026-12-19
 editor_web/src/ツール/チャンク編集/操作コマンド/見下ろし図コマンド差し戻し.test.ts,6d0ef8456cd5d3be6d62e60f2d1de69dfc5aae21,2026-12-19
 editor_web/src/ツール/チャンク編集/操作コマンド/見下ろし図コマンド決定性.test.ts,80387dad695a39faa4abe17496d504da27217e34,2026-12-19
 editor_web/src/ツール/チャンク編集/操作コマンド/見下ろし図コマンド適用.ts,3f8b5e402c0411e1c32db442a59acd9a4700fdcc,2026-12-19
