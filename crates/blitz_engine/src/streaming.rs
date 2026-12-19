@@ -50,6 +50,8 @@ mod チャンク集合差分def;
 mod メモリの見積;
 #[path = "streaming/リセット世代def.rs"]
 mod リセット世代def;
+#[path = "streaming/中身を読めなかったチャンクdef.rs"]
+mod 中身を読めなかったチャンクdef;
 #[path = "streaming/固定経路def.rs"]
 mod 固定経路def;
 #[path = "streaming/固定経路の生成error.rs"]
@@ -65,7 +67,7 @@ mod 退避優位計数def;
 #[path = "streaming/退避結果def.rs"]
 mod 退避結果def;
 
-pub use coordinator::{ストリーミング調停, 読込済みチャンクの形の読み取り};
+pub use coordinator::{GPU転送するチャンクの地形と中身, ストリーミング調停, 読込済みチャンクの形の読み取り};
 pub use coordinator_error::ストリーミング調停Error;
 pub use coordinator_progress::ストリーミング進行;
 pub use coordinator_settings::ストリーミング調停設定;
@@ -91,6 +93,7 @@ pub use チャンク読込設定def::{チャンク読込設定, チャンク読�
 pub use チャンク集合差分def::{GPU転送完了結果, チャンク集合差分, 準備完了結果, 解除報告結果};
 pub use メモリの見積::{try_calcチャンクメモリ量の見積, ストリーミング見積の計算Error};
 pub use リセット世代def::リセット世代;
+pub use 中身を読めなかったチャンクdef::中身を読めなかったチャンク;
 pub use 固定経路def::固定経路;
 pub use 固定経路の生成error::固定経路の生成Error;
 pub use 実行時チャンク目録のread_error::実行時チャンク目録のreadError;

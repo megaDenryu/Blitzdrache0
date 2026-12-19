@@ -20,14 +20,15 @@ impl ストリーミング配線 {
         &mut self, レンダラー: 出どころを名指したレンダラー<'_>, 台帳: &mut 描画束の台帳, 座標: チャンク座標, 大域ずらし量: 大域ワールド位置
     ) -> Result<(), 動いている世界Error> {
         let 束id = try_チャンクの束idを作る(座標)?;
-        let Some(シーン) = self.調停.try_take_gpu転送するシーンデータ(座標)? else {
+        let Some(地形と中身) = self.調停.try_take_gpu転送するチャンクの地形と中身(座標)? else {
             return Err(動いている世界Error::ストリーミング準備済みデータ不在(座標));
         };
+        let シーン = 地形と中身.地形();
         let 描画入力 = {
             let 材料 = 台帳.toシーンを写す材料(大域ずらし量, Some(self.チャンク一辺));
-            blitz_scene_conversion::try_to束の描画入力(&シーン, blitz_scene_conversion::描画対象の並べ方::そのまま読む(), 座標, 材料)?
+            blitz_scene_conversion::try_to束の描画入力(シーン, blitz_scene_conversion::描画対象の並べ方::そのまま読む(), 座標, 材料)?
         };
-        描画束の出し入れ::new(レンダラー, 台帳).try_描画束を追加する(束id, 描画入力, &シーン)?;
+        描画束の出し入れ::new(レンダラー, 台帳).try_描画束を追加する(束id, 描画入力, シーン)?;
         self.調停.try_gpu転送の完了を報告する(座標)?;
         Ok(())
     }
