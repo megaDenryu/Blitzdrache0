@@ -12,7 +12,7 @@ doctest = false
 [lints]
 workspace = true
 
-# エンジンの共有DLL。エンジンの見本のゲームのクレート(blitz_game_rules)と外のゲームのクレートの依存の閉包と、エディターとゲームが共に使うものを全部含む。人物・進行・会話のクレートは、外のゲームのクレートの依存を包むために持つ。
+# エンジンの共有DLL。エンジンの見本のゲームのクレート(blitz_game_rules)と外のゲームのクレートの依存の閉包と、エディターとゲームが共に使うものを全部含む。blitz_person はエンジンの見本と外のゲームのクレートの依存を、blitz_progress と blitz_rpg_conversation は外のゲームのクレートの依存を包むために持つ。
 # 参照: _doc/設計/試遊のDLLの実装の設計.md の2節
 [dependencies]
 blitz_appearance = { path = "../blitz_appearance" }

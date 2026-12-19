@@ -327,7 +327,7 @@ pub(super) const 白リスト: [(&str, &[&str]); 69] = [
             "thiserror",
             "winit",
         ],
-    ), // エンジンの共有DLL。blitz_person・blitz_progress・blitz_rpg_conversation は、エンジンの見本と外のゲームのクレートの依存(人物の名簿・進行・会話)を包み、ゲームへ渡す人物の名簿の中身の型のコードを共有のDLLに置くために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の14.1の5)。ソースは依存の再公開だけで、エディターとゲームのDLLが同じエンジンを共有する。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)。blitz_audio はエンジンの依存を包むため
+    ), // エンジンの共有DLL。blitz_person はエンジンの見本と外のゲームのクレートの依存を、blitz_progress と blitz_rpg_conversation は外のゲームのクレートの依存を包み、ゲームへ渡す人物の名簿の中身の型のコードを共有のDLLに置くために知る(参照: `_doc/設計/会話の台本の実行時の形とベイクの実装の設計.md` の14.1の5)。ソースは依存の再公開だけで、エディターとゲームのDLLが同じエンジンを共有する。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)。blitz_audio はエンジンの依存を包むため
     ("blitz_dev_build_record", &["blitz_file"]), // 開発中のビルドの記録の形と内容の識別値の計算。xtask と読み込み器が依存する。ゲーム・エンジン・エディターを知らない(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節「ビルドの記録のクレート」)
     ("blitz_game_dll_loader", &["blitz_world_execution", "blitz_dev_build_record", "blitz_file", "libloading", "thiserror"]), // ゲームのDLLの読み込み器。開発中のエディターだけが依存する(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
     ("blitz_game_rules_dll", &["blitz_engine_shared", "blitz_game_rules"]), // ゲームの規則の実装をDLLとして組む。開発中のビルドだけに入る(参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節)
