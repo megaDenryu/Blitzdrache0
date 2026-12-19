@@ -15,8 +15,7 @@ impl M不変Data for チャンクの中身のベイク結果 {}
 impl チャンクの中身のベイク結果 {
     pub(crate) fn from知らせと組めなかったチャンク(知らせlist: Vec<チャンクの中身の知らせ>, 組めなかったチャンクの中身list: Vec<組めなかったチャンクの中身>) -> Self {
         Self {
-            知らせlist,
-            組めなかったチャンクの中身list,
+            知らせlist, 組めなかったチャンクの中身list
         }
     }
 

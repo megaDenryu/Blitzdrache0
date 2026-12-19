@@ -8,8 +8,8 @@
 use blitz_design::{MValueObject, M不変Data};
 
 use super::端へ寄せて補間する格子def::{実数の格子位置, 端へ寄せて補間する格子};
-use crate::ブラウザ版と同じ数値計算::ブラウザ版と同じ平方和の平方根;
 use crate::シーン::{to実数, 世界の格子点};
+use crate::ブラウザ版と同じ数値計算::ブラウザ版と同じ平方和の平方根;
 use crate::世界の高さの格子;
 
 // @explain 法線の中心差分で、格子点から東西と南北へずらす長さ(メートル)。

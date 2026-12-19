@@ -29,18 +29,18 @@ mod チャンクの変換error;
 mod チャンクの変換元def;
 #[path = "プレハブのベイク結果def.rs"]
 mod プレハブのベイク結果def;
-#[path = "プロジェクトの参照先def.rs"]
-mod プロジェクトの参照先def;
 #[path = "プロジェクトのプレハブを組む.rs"]
 mod プロジェクトのプレハブを組む;
-#[path = "ベイクの知らせdef.rs"]
-mod ベイクの知らせdef;
-#[path = "ベイクの知らせlist.rs"]
-mod ベイクの知らせlist;
+#[path = "プロジェクトの参照先def.rs"]
+mod プロジェクトの参照先def;
 #[path = "ベイクした声の控えdef.rs"]
 mod ベイクした声の控えdef;
 #[path = "ベイクした声の数def.rs"]
 mod ベイクした声の数def;
+#[path = "ベイクの知らせdef.rs"]
+mod ベイクの知らせdef;
+#[path = "ベイクの知らせlist.rs"]
+mod ベイクの知らせlist;
 #[path = "人物の変換error.rs"]
 mod 人物の変換error;
 #[path = "人物の変換元def.rs"]
@@ -61,12 +61,12 @@ mod 実行時のチャンク内座標の生成error;
 mod 書き出した世界def;
 #[path = "書き出しの所要時間観測結果def.rs"]
 mod 書き出しの所要時間観測結果def;
+#[path = "組めなかったチャンクの中身def.rs"]
+mod 組めなかったチャンクの中身def;
 #[path = "組んだチャンクの中身def.rs"]
 mod 組んだチャンクの中身def;
 #[path = "組んだプレハブdef.rs"]
 mod 組んだプレハブdef;
-#[path = "組めなかったチャンクの中身def.rs"]
-mod 組めなかったチャンクの中身def;
 #[path = "置けなかった人物def.rs"]
 mod 置けなかった人物def;
 #[path = "置けなかった人物list.rs"]

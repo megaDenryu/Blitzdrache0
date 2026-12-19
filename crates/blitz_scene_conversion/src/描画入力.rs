@@ -31,9 +31,9 @@ use blitz_engine::{シーンデータ, チャンク座標, 材質スロットID}
 use blitz_render::{レンダラーError, 動く個体の宣言, 描画シーン素材, 描画対象の添字, 編集する画像の識別子};
 
 pub use error::描画入力の変換Error;
-pub use 束の境界箱の計算::calcシーンを囲む箱;
 pub use チャンクの地形と中身::{try_toチャンクの地形と中身の描画入力, チャンクの中身の変換Result, チャンクの地形と中身の描画入力};
 pub use 出したコピー::{check実行用プレハブの材質, try_to出したコピーの描画入力, 出したコピーの個体の描画先, 出したコピーの描画入力, 出したコピーの描画束, 根ごとの描画先List};
+pub use 束の境界箱の計算::calcシーンを囲む箱;
 
 use super::convert;
 use super::シーンを描画入力へ写す材料def::シーンを描画入力へ写す材料;

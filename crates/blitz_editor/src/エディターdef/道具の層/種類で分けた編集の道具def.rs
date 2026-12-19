@@ -3,8 +3,8 @@
 use blitz_chunk_editing_view::地面の表示Error;
 
 use super::super::編集中のタブのファイルdef::編集中のタブにするもの;
-use super::モデルを編集する道具def::モデルを編集する道具;
 use super::シーンを編集する道具def::シーンを編集する道具;
+use super::モデルを編集する道具def::モデルを編集する道具;
 use super::描く前の道具kind::描く前の道具Kind;
 use super::編集の道具def::編集の道具;
 use super::骨の線を画面へ置く::骨の線を画面へ置く;

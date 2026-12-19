@@ -19,7 +19,7 @@ pub(super) struct 読込ジョブ {
     pub(super) チャンク: チャンク座標,
     pub(super) 地形: 実行時シーンのファイル,
     pub(super) 中身: Option<チャンクの中身のファイル>, // 目録の項目が中身を持たなければ無い
-    pub(super) 世代: リセット世代,                    // 投入した時点のリセット世代
+    pub(super) 世代: リセット世代,                     // 投入した時点のリセット世代
 }
 
 pub(super) fn try_起動する(設定: チャンク読込設定) -> Result<チャンク読込器, チャンクのreadError> {

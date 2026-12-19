@@ -15,7 +15,7 @@ use super::ブラシの道具def::ブラシの道具;
 use super::モデルの道具def::{モデルの道具, モデルの道具が選ぶもの};
 use super::モデルの骨格の道具def::モデルの骨格の道具;
 use super::登録した道具List;
-use super::種類で分けた編集の道具def::種類で分けた編集の道具::{モデル, シーン};
+use super::種類で分けた編集の道具def::種類で分けた編集の道具::{シーン, モデル};
 use super::見下ろし図の道具def::見下ろし図の道具;
 use super::試しの姿勢の道具def::試しの姿勢の道具;
 use super::選択の道具def::選択の道具;

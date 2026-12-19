@@ -14,14 +14,14 @@ mod ストリーミング予算def;
 mod ストリーミング予算結果def;
 #[path = "streaming/ストリーミング転送量def.rs"]
 mod ストリーミング転送量def;
-#[path = "streaming/チャンク一辺def.rs"]
-mod チャンク一辺def;
-#[path = "streaming/チャンク一辺の表示.rs"]
-mod チャンク一辺の表示;
 #[path = "streaming/チャンクの中身のread_error.rs"]
 mod チャンクの中身のread_error;
 #[path = "streaming/チャンクの中身のファイルdef.rs"]
 mod チャンクの中身のファイルdef;
+#[path = "streaming/チャンク一辺def.rs"]
+mod チャンク一辺def;
+#[path = "streaming/チャンク一辺の表示.rs"]
+mod チャンク一辺の表示;
 #[path = "streaming/チャンク予算候補def.rs"]
 mod チャンク予算候補def;
 #[path = "streaming/チャンク台帳def.rs"]
@@ -72,7 +72,7 @@ pub use coordinator_error::ストリーミング調停Error;
 pub use coordinator_progress::ストリーミング進行;
 pub use coordinator_settings::ストリーミング調停設定;
 pub use error::チャンク格子の計算Error;
-pub use loader::{チャンクのreadError, チャンク読込器, チャンク読込完了, チャンク読込成果, チャンクの中身の読込Result};
+pub use loader::{チャンクのreadError, チャンクの中身の読込Result, チャンク読込器, チャンク読込完了, チャンク読込成果};
 pub use ストリーミングメモリ量def::ストリーミングメモリ量;
 pub use ストリーミング予算def::{ストリーミング予算, ストリーミング予算の確認Error};
 pub use ストリーミング予算結果def::{ストリーミング予算結果, 予算判定};

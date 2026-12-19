@@ -68,12 +68,12 @@ mod 高さ場def;
 #[path = "高さ場の格子の寸法def.rs"]
 mod 高さ場の格子の寸法def;
 
+#[path = "シーン.rs"]
+mod シーン;
 #[path = "シーン構造とコマンド.rs"]
 mod シーン構造とコマンド;
 #[path = "ブラウザ版と同じ数値計算.rs"]
 mod ブラウザ版と同じ数値計算;
-#[path = "シーン.rs"]
-mod シーン;
 #[path = "地表材質.rs"]
 pub mod 地表材質;
 #[path = "散布.rs"]
@@ -83,6 +83,7 @@ pub mod 見下ろし図;
 #[path = "造成.rs"]
 mod 造成;
 
+pub use シーン::*;
 pub use シーン構造とコマンド::*;
 pub use チャンクの北西の角から測った水平の位置def::チャンクの北西の角から測った水平の位置;
 pub use チャンクの区画の資源kind::チャンクの区画の資源Kind;
@@ -92,7 +93,6 @@ pub use チャンク編集の変更の範囲def::チャンク編集の変更の�
 pub use ドラッグ中の仮の地形def::{ドラッグ中の仮の地形, ブラシのドラッグの確定Error};
 pub use ブラシの半径def::{ブラシの半径, ブラシの半径の生成Error};
 pub use ブラシの半径を変える向きdef::ブラシの半径を変える向き;
-pub use シーン::*;
 pub use 保存の形def::{シーンのファイルのreadError, シーン構造の区画のreadError, 見下ろし図の下書きの区画のreadError};
 pub use 押し当てた場所def::押し当てた場所;
 pub use 押し当ての番号def::押し当ての番号;
