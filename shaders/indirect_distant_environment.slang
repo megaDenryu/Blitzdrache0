@@ -46,7 +46,7 @@ float2 distantEnvironmentReflectanceIntegral(float nDotV, float roughness)
     return reflectanceIntegralTexture.Sample(reflectanceIntegralSampler, float2(nDotV, roughness)).rg;
 }
 
-// 標準PBRの表面が受け取る間接光の色。拡散と鏡面を足した値を返す。
+// 標準の物理ベース描画の表面が受け取る間接光の色。拡散と鏡面を足した値を返す。
 // 法線と視線の向きはワールドであり、太陽方向もワールドである。
 // 局所可視度は拡散の項だけへ掛かる。鏡面は反射方向の細い立体角を見るため、半球全体の塞がり具合を掛ける根拠が無い。
 float3 distantEnvironmentIndirect(

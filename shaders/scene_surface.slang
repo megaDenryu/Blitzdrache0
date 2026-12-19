@@ -21,7 +21,7 @@ static const uint materialTextureTableCapacity = 256;
 [[vk::binding(1, 2)]] Texture2D materialTextures[materialTextureTableCapacity];
 [[vk::binding(2, 2)]] SamplerState materialSampler;
 
-// テクスチャを持たない役割のスロットも実在する正準フォールバックの画像を指すため、特徴ビットで分岐せず常に標本する。
+// テクスチャを持たない役割のスロットも実在する正準の代替画像を指すため、特徴ビットで分岐せず常に標本する。
 float4 sampleMaterialTexture(uint slot, float2 uv)
 {
     return materialTextures[NonUniformResourceIndex(slot)].Sample(materialSampler, uv);
