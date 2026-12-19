@@ -22,7 +22,7 @@ impl 組んだ成果物 {
     /// @explain cargo の出力(1行に1つのJSONの知らせ)から、宣言が名指す4つの成果物を選ぶ。
     pub(super) fn try_from_cargoの出力(出力: &Cargoの出力, 宣言: &試遊のビルドの宣言) -> Result<Self, 外部の道具の呼び出しError> {
         let (エディターの実行ファイルの名前, 開発用のエディターの実行ファイルの名前) = (宣言.エディターの実行ファイル(), 宣言.開発用のエディターの実行ファイル());
-        let (共有dllの名前, ゲームのdllの名前) = (const { ファイル名::new(共有DLLのファイル名) }, 宣言.ゲームのDLLのファイル名());
+        let (共有dllの名前, ゲームのdllの名前) = (const { ファイル名::new(共有DLLのファイル名) }, 宣言.ゲームのdllのファイル名());
         let (mut エディター, mut 開発用のエディター, mut 共有dll, mut ゲームのdll, mut デバッグ情報list) = (None, None, None, None, Vec::new());
         for 成果物 in 出力.try_to成果物list()? {
             if let Some(実行ファイル) = 成果物.実行ファイル().filter(|_| 成果物.クレート名() == エディターの実行ファイルの名前) {

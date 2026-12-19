@@ -15,7 +15,7 @@ use 材料のソースルートの記載def::材料のソースルートの記�
 use super::ビルドの環境def::ビルドの環境;
 use super::ホストのターゲット名def::ホストのターゲット名;
 use super::公開名の数の報告def::公開名の数の報告;
-use super::共有DLLの依存の包含def::共有DLLの依存の包含;
+use super::共有dllの依存の包含def::共有DLLの依存の包含;
 use super::取り込みの確認def::確認済みの取り込み;
 use super::標準ライブラリフォルダーdef::標準ライブラリフォルダー;
 use super::組んだ成果物def::組んだ成果物;

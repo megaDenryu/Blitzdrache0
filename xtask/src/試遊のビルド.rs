@@ -7,10 +7,10 @@
 
 #[path = "試遊のビルド/cargoのメタデータdef.rs"]
 mod cargoのメタデータdef;
-#[path = "試遊のビルド/共有DLLの依存の包含def.rs"]
-mod 共有DLLの依存の包含def;
-#[path = "試遊のビルド/共有DLLの依存の包含の確認error.rs"]
-mod 共有DLLの依存の包含の確認error;
+#[path = "試遊のビルド/共有dllの依存の包含def.rs"]
+mod 共有dllの依存の包含def;
+#[path = "試遊のビルド/共有dllの依存の包含の確認error.rs"]
+mod 共有dllの依存の包含の確認error;
 #[path = "試遊のビルド/解決したパッケージdef.rs"]
 mod 解決したパッケージdef;
 #[path = "試遊のビルド/組むワークスペースdef.rs"]

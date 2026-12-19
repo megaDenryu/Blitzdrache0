@@ -5,7 +5,7 @@
 //! 共有DLLのクレートか、ゲームのクレートが解決した依存に無いときは、含まれているかを判定できないため、黙って通さず失敗で終わる。
 //! 参照: `_doc/設計/試遊のDLLの実装の設計.md` の2節の依存の向きの決まりの1つ目、`_doc/設計/外のゲームを受け入れる口の実装の設計.md` の「A と B の境目の契約」の5。
 
-use super::共有DLLの依存の包含の確認error::共有DLLの依存の包含の確認Error;
+use super::共有dllの依存の包含の確認error::共有DLLの依存の包含の確認Error;
 use super::組むワークスペースdef::組むワークスペース;
 use crate::開発中のビルドだけのクレート名::共有DLLのクレート名;
 
@@ -22,12 +22,12 @@ impl<'参照> 共有DLLの依存の包含<'参照> {
     pub(super) fn check包含されていること(&self) -> Result<(), 共有DLLの依存の包含の確認Error> {
         let パッケージlist = self.ワークスペース.パッケージlist();
         let 共有 = パッケージlist.find名前のパッケージ(共有DLLのクレート名).ok_or(共有DLLの依存の包含の確認Error::共有DLLのクレートが無い { 名前: 共有DLLのクレート名 })?;
-        let ゲームのDLLのパッケージ = self.ワークスペース.宣言().ゲームのDLLのパッケージ();
-        let ゲームのDLL = パッケージlist
-            .find名前のパッケージ(ゲームのDLLのパッケージ)
-            .ok_or_else(|| 共有DLLの依存の包含の確認Error::ゲームのDLLのパッケージが無い { 名前: ゲームのDLLのパッケージ.to_string() })?;
+        let ゲームのdllのパッケージ = self.ワークスペース.宣言().ゲームのdllのパッケージ();
+        let ゲームのdll = パッケージlist
+            .find名前のパッケージ(ゲームのdllのパッケージ)
+            .ok_or_else(|| 共有DLLの依存の包含の確認Error::ゲームのDLLのパッケージが無い { 名前: ゲームのdllのパッケージ.to_string() })?;
         let mut 含まれない組list = Vec::new();
-        for ゲームのクレートの識別 in ゲームのDLL.通常の依存list().iter().filter(|依存| 依存.名前() != 共有DLLのクレート名) {
+        for ゲームのクレートの識別 in ゲームのdll.通常の依存list().iter().filter(|依存| 依存.名前() != 共有DLLのクレート名) {
             let ゲームのクレート = パッケージlist
                 .find識別のパッケージ(ゲームのクレートの識別)
                 .ok_or_else(|| 共有DLLの依存の包含の確認Error::ゲームのクレートが無い { 識別: ゲームのクレートの識別.clone() })?;
@@ -38,7 +38,7 @@ impl<'参照> 共有DLLの依存の包含<'参照> {
         if 含まれない組list.is_empty() {
             Ok(())
         } else {
-            Err(共有DLLの依存の包含の確認Error::含まれない依存 { 共有DLLのクレート: 共有DLLのクレート名, 組list: 含まれない組list })
+            Err(共有DLLの依存の包含の確認Error::含まれない依存 { 共有dllのクレート: 共有DLLのクレート名, 組list: 含まれない組list })
         }
     }
 }

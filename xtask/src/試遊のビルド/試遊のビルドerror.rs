@@ -7,7 +7,7 @@ use std::fmt;
 use blitz_file::ルートの生成Error;
 
 use super::フォルダーへの配置error::フォルダーへの配置Error;
-use super::共有DLLの依存の包含の確認error::共有DLLの依存の包含の確認Error;
+use super::共有dllの依存の包含の確認error::共有DLLの依存の包含の確認Error;
 use super::取り込みの確認error::取り込みの確認Error;
 use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 use super::試遊のビルドの宣言のread_error::試遊のビルドの宣言のreadError;
