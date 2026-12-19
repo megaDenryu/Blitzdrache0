@@ -29,11 +29,11 @@ impl<'参照> 共有DLLの依存の包含<'参照> {
         let ゲームのdll = パッケージlist
             .find名前のパッケージ(ゲームのdllのパッケージ)
             .ok_or_else(|| 共有DLLの依存の包含の確認Error::ゲームのDLLのパッケージが無い { 名前: ゲームのdllのパッケージ.to_string() })?;
-        let mut 照らしたゲームのクレートSet = BTreeSet::new();
+        let mut 照らしたゲームのクレートset = BTreeSet::new();
         let mut 含まれない組list = Vec::new();
         let mut 照らす待ちlist = vec![ゲームのdll.識別().clone()];
         while let Some(ゲームのクレートの識別) = 照らす待ちlist.pop() {
-            if !照らしたゲームのクレートSet.insert(ゲームのクレートの識別.clone()) {
+            if !照らしたゲームのクレートset.insert(ゲームのクレートの識別.clone()) {
                 continue;
             }
             let ゲームのクレート = パッケージlist
@@ -51,10 +51,10 @@ impl<'参照> 共有DLLの依存の包含<'参照> {
         if !含まれない組list.is_empty() {
             return Err(共有DLLの依存の包含の確認Error::含まれない依存 { 共有dllのクレート: 共有DLLのクレート名, 組list: 含まれない組list });
         }
-        if 照らしたゲームのクレートSet.len() < 2 {
+        if 照らしたゲームのクレートset.len() < 2 {
             return Err(共有DLLの依存の包含の確認Error::照らすゲームのクレートが無い { ゲームのdllのパッケージ: ゲームのdllのパッケージ.to_string() });
         }
-        println!("[xtask] 共有DLLの依存の包含: ゲームのクレート{}個の依存が共有DLLの依存に含まれることを確かめた", 照らしたゲームのクレートSet.len());
+        println!("[xtask] 共有DLLの依存の包含: ゲームのクレート{}個の依存が共有DLLの依存に含まれることを確かめた", 照らしたゲームのクレートset.len());
         Ok(())
     }
 }
