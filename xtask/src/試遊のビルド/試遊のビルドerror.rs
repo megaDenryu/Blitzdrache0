@@ -30,14 +30,14 @@ impl std::error::Error for 試遊のビルドError {}
 impl fmt::Display for 試遊のビルドError {
     fn fmt(&self, 書き手: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::引数を読めない { 引数list } => write!(書き手, "引数 {} を読めない。引数は、組むワークスペースのルートを指す `--workspace <パス>` だけである(省くとエンジン自身のワークスペースを組む)", 引数list.join(" ")),
+            Self::引数を読めない { 引数list } => write!(
+                書き手,
+                "引数 {} を読めない。引数は、組むワークスペースのルートを指す `--workspace <パス>` だけである(省くとエンジン自身のワークスペースを組む)",
+                引数list.join(" ")
+            ),
             Self::組むワークスペースのパスを決められない { 指定, 理由 } => write!(書き手, "--workspace {指定} を絶対パスにできない: {理由}"),
             Self::環境変数が残っている { 名前list } => {
-                write!(
-                    書き手,
-                    "環境変数 {} が残っている。開発中のビルドでは rustc の指定を内部で決めるため、外してからもう一度実行する",
-                    名前list.join("・")
-                )
+                write!(書き手, "環境変数 {} が残っている。開発中のビルドでは rustc の指定を内部で決めるため、外してからもう一度実行する", 名前list.join("・"))
             }
             Self::宣言(理由) => write!(書き手, "{理由}"),
             Self::共有DLLの依存の包含(理由) => write!(書き手, "{理由}"),

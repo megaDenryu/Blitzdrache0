@@ -5,9 +5,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use serde_json::Value;
 
 use super::cargoのメタデータdef::Cargoのメタデータ;
+use super::ワークスペースのパッケージdef::ワークスペースのパッケージ;
 use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 use super::解決したパッケージdef::解決したパッケージ;
-use super::ワークスペースのパッケージdef::ワークスペースのパッケージ;
 
 pub(super) struct ワークスペースのパッケージList(Vec<ワークスペースのパッケージ>);
 
@@ -54,9 +54,9 @@ impl ワークスペースのパッケージList {
 
     fn try_読む実行ファイルの名前list(値: &Value) -> Result<Vec<String>, 外部の道具の呼び出しError> {
         let ターゲットlist = 値.get("targets").and_then(Value::as_array).ok_or_else(|| Cargoのメタデータ::読めない("packages の項目に targets の配列が無い"))?;
-        let 実行ファイルのターゲット = ターゲットlist.iter().filter(|ターゲット| {
-            ターゲット.get("kind").and_then(Value::as_array).is_some_and(|種類list| 種類list.iter().any(|種類| 種類.as_str() == Some("bin")))
-        });
+        let 実行ファイルのターゲット = ターゲットlist
+            .iter()
+            .filter(|ターゲット| ターゲット.get("kind").and_then(Value::as_array).is_some_and(|種類list| 種類list.iter().any(|種類| 種類.as_str() == Some("bin"))));
         実行ファイルのターゲット.map(|ターゲット| Self::try_文字列の項目(ターゲット, "name").map(str::to_string)).collect()
     }
 

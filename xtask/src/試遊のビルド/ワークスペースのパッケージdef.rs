@@ -13,7 +13,12 @@ pub(super) struct ワークスペースのパッケージ {
 
 impl ワークスペースのパッケージ {
     pub(super) fn new(識別: 解決したパッケージ, メンバーか: bool, 実行ファイルの名前list: Vec<String>, 通常の依存list: Vec<解決したパッケージ>) -> Self {
-        Self { 識別, メンバーか, 実行ファイルの名前list, 通常の依存list }
+        Self {
+            識別,
+            メンバーか,
+            実行ファイルの名前list,
+            通常の依存list,
+        }
     }
 
     pub(super) fn 識別(&self) -> &解決したパッケージ {

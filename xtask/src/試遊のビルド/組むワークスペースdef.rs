@@ -5,11 +5,11 @@
 use blitz_file::絶対ディレクトリパス;
 
 use super::cargoのメタデータdef::Cargoのメタデータ;
+use super::ワークスペースのパッケージlist::ワークスペースのパッケージList;
 use super::外部の道具の呼び出しerror::外部の道具の呼び出しError;
 use super::組むワークスペースのルートdef::組むワークスペースのルート;
 use super::試遊のビルドerror::試遊のビルドError;
 use super::試遊のビルドの宣言def::試遊のビルドの宣言;
-use super::ワークスペースのパッケージlist::ワークスペースのパッケージList;
 
 pub(super) struct 組むワークスペース {
     ルート: 絶対ディレクトリパス,
@@ -35,8 +35,7 @@ impl 組むワークスペース {
 
     fn try_パスを読む(メタデータ: &Cargoのメタデータ, ポインタ: &str) -> Result<絶対ディレクトリパス, 外部の道具の呼び出しError> {
         絶対ディレクトリパス::try_from起動引数(メタデータ.try_文字列(ポインタ)?).map_err(|理由| 外部の道具の呼び出しError::出力のパスを決められなかった {
-            道具: Cargoのメタデータ::道具の名前,
-            理由,
+            道具: Cargoのメタデータ::道具の名前, 理由
         })
     }
 

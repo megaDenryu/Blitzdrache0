@@ -40,7 +40,8 @@ impl<'参照> 開発中のビルドの起動<'参照> {
     pub(super) fn try_組む(&self) -> Result<Cargoの出力, 外部の道具の呼び出しError> {
         let 引数list = self.パッケージごとの引数list();
         let mut 命令 = Command::new("cargo");
-        命令.current_dir(self.ルート.ディレクトリ().外部の道具へ渡すパス())
+        命令
+            .current_dir(self.ルート.ディレクトリ().外部の道具へ渡すパス())
             .args(["build", "--target"])
             .arg(self.ホスト)
             .args(&引数list)
@@ -69,7 +70,9 @@ impl<'参照> 開発中のビルドの起動<'参照> {
         パッケージごとの機能list
             .into_iter()
             .flat_map(|(パッケージ, 機能list)| {
-                ["-p".to_string(), パッケージ.to_string()].into_iter().chain(機能list.into_iter().flat_map(move |機能| ["--features".to_string(), format!("{パッケージ}/{機能}")]))
+                ["-p".to_string(), パッケージ.to_string()]
+                    .into_iter()
+                    .chain(機能list.into_iter().flat_map(move |機能| ["--features".to_string(), format!("{パッケージ}/{機能}")]))
             })
             .collect()
     }

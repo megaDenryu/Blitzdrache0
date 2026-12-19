@@ -21,7 +21,8 @@ impl Cargoのメタデータ {
     /// @explain @external 組むワークスペースのルートを作業フォルダーにして、`cargo metadata` を1回走らせる。子の `cargo build` と同じ作業フォルダーと環境で走らせるのは、相対の `CARGO_TARGET_DIR` を2つが同じ場所へ解くためである。
     pub(super) fn try_問い合わせる(ルート: &組むワークスペースのルート) -> Result<Self, 外部の道具の呼び出しError> {
         let mut 命令 = Command::new("cargo");
-        命令.current_dir(ルート.ディレクトリ().外部の道具へ渡すパス())
+        命令
+            .current_dir(ルート.ディレクトリ().外部の道具へ渡すパス())
             .args(["metadata", "--format-version", "1", "--all-features", "--manifest-path"])
             .arg(ルート.cargoの設定ファイル().外部の道具へ渡すパス());
         println!("> cargo metadata --format-version 1 --all-features --manifest-path {}", ルート.cargoの設定ファイル());

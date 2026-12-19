@@ -5,7 +5,7 @@ use std::ffi::OsString;
 
 use blitz_editor_core::プロジェクトフォルダー;
 use blitz_file::{絶対ディレクトリパス, 絶対ファイルパス};
-use blitz_game_catalog::{目録のファイルのパス, 目録に載せる型List};
+use blitz_game_catalog::{目録に載せる型List, 目録のファイルのパス};
 
 use crate::目録のwrite_error::目録のwriteError;
 

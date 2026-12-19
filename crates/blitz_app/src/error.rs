@@ -45,7 +45,10 @@ pub(crate) enum 起動Error {
     #[error("{0}")]
     起動引数不正(#[from] crate::cli::起動引数の解析Error),
     #[error("--game引数が不正だった: {理由}。選べるのは{選べる名前}である")]
-    遊ぶゲームが一覧に無い { 理由: blitz_world_execution::ホストが使う名前::再生の選択肢の検索Error, 選べる名前: String },
+    遊ぶゲームが一覧に無い {
+        理由: blitz_world_execution::ホストが使う名前::再生の選択肢の検索Error,
+        選べる名前: String,
+    },
     #[error("--local-light-countの指定を読まない世界である: {0}")]
     局所光の件数の上書きを読まない世界(String),
     #[error("チャンク目録の読込に失敗した: {0}(`cargo xtask compile-assets`で生成できる)")]

@@ -7,24 +7,6 @@
 
 #[path = "試遊のビルド/cargoのメタデータdef.rs"]
 mod cargoのメタデータdef;
-#[path = "試遊のビルド/共有dllの依存の包含def.rs"]
-mod 共有dllの依存の包含def;
-#[path = "試遊のビルド/共有dllの依存の包含の確認error.rs"]
-mod 共有dllの依存の包含の確認error;
-#[path = "試遊のビルド/解決したパッケージdef.rs"]
-mod 解決したパッケージdef;
-#[path = "試遊のビルド/組むワークスペースdef.rs"]
-mod 組むワークスペースdef;
-#[path = "試遊のビルド/組むワークスペースのルートdef.rs"]
-mod 組むワークスペースのルートdef;
-#[path = "試遊のビルド/試遊のビルドの宣言def.rs"]
-mod 試遊のビルドの宣言def;
-#[path = "試遊のビルド/試遊のビルドの宣言のread_error.rs"]
-mod 試遊のビルドの宣言のread_error;
-#[path = "試遊のビルド/ワークスペースのパッケージdef.rs"]
-mod ワークスペースのパッケージdef;
-#[path = "試遊のビルド/ワークスペースのパッケージlist.rs"]
-mod ワークスペースのパッケージlist;
 #[path = "試遊のビルド/cargoの出力def.rs"]
 mod cargoの出力def;
 #[path = "試遊のビルド/peの表を読み取った成果物def.rs"]
@@ -39,8 +21,16 @@ mod フォルダーに置いたファイルdef;
 mod フォルダーへの配置error;
 #[path = "試遊のビルド/ホストのターゲット名def.rs"]
 mod ホストのターゲット名def;
+#[path = "試遊のビルド/ワークスペースのパッケージdef.rs"]
+mod ワークスペースのパッケージdef;
+#[path = "試遊のビルド/ワークスペースのパッケージlist.rs"]
+mod ワークスペースのパッケージlist;
 #[path = "試遊のビルド/公開名の数の報告def.rs"]
 mod 公開名の数の報告def;
+#[path = "試遊のビルド/共有dllの依存の包含def.rs"]
+mod 共有dllの依存の包含def;
+#[path = "試遊のビルド/共有dllの依存の包含の確認error.rs"]
+mod 共有dllの依存の包含の確認error;
 #[path = "試遊のビルド/取り込みの確認def.rs"]
 mod 取り込みの確認def;
 #[path = "試遊のビルド/取り込みの確認error.rs"]
@@ -51,10 +41,20 @@ mod 外部の道具の呼び出しdef;
 mod 外部の道具の呼び出しerror;
 #[path = "試遊のビルド/標準ライブラリフォルダーdef.rs"]
 mod 標準ライブラリフォルダーdef;
+#[path = "試遊のビルド/組むワークスペースdef.rs"]
+mod 組むワークスペースdef;
+#[path = "試遊のビルド/組むワークスペースのルートdef.rs"]
+mod 組むワークスペースのルートdef;
 #[path = "試遊のビルド/組んだ成果物def.rs"]
 mod 組んだ成果物def;
+#[path = "試遊のビルド/解決したパッケージdef.rs"]
+mod 解決したパッケージdef;
 #[path = "試遊のビルド/試遊のビルドerror.rs"]
 mod 試遊のビルドerror;
+#[path = "試遊のビルド/試遊のビルドの宣言def.rs"]
+mod 試遊のビルドの宣言def;
+#[path = "試遊のビルド/試遊のビルドの宣言のread_error.rs"]
+mod 試遊のビルドの宣言のread_error;
 #[path = "試遊のビルド/試遊のビルドの工程def.rs"]
 mod 試遊のビルドの工程def;
 #[path = "試遊のビルド/配置済みフォルダーdef.rs"]
