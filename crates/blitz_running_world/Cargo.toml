@@ -16,4 +16,5 @@ blitz_render = { path = "../blitz_render" }
 blitz_scene_conversion = { path = "../blitz_scene_conversion" }
 blitz_sim = { path = "../blitz_sim" }
 blitz_world_execution = { path = "../blitz_world_execution" }
+log = { workspace = true }
 thiserror = { workspace = true }
