@@ -41,7 +41,7 @@ export function 高さの文字を描く(キャンバスの描画先: CanvasRend
 }
 
 // 文が最大幅画素に収まるかを判定する。粗マスの高さの数字は、ズームが小さく粗マスの描画幅が狭いときに
-// 文字だけが升からはみ出して読みにくくなるため、描く前にここで確かめる。
+// 文字だけが升からはみ出して読みにくくなるため、描く前にここで判定する。
 export function 高さの文字が収まるか(キャンバスの描画先: CanvasRenderingContext2D, 文: string, 最大幅画素: number): boolean {
     キャンバスの描画先.font = 高さの文字のフォント
     return キャンバスの描画先.measureText(文).width <= 最大幅画素

@@ -5,7 +5,7 @@ export interface I下パネルを開閉できる外殻 {
     パネル利用可能を設定する(利用可能: boolean): void
 }
 
-// 下パネルの中身を差し替える置き場。DivCが満たす。
+// 下パネルの中身を差し替える配置先。DivCが満たす。
 export interface I下パネルのスロット {
     clearChildren(): void
     child(部品: HtmlComponentBase): void
