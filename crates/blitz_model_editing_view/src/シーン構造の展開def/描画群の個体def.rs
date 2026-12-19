@@ -1,4 +1,4 @@
-//! @explain @see 描画群の個体: チャンクからの移動を、束の基準原点と個体の短い移動の和で表す。
+//! @explain @see 描画群の個体: チャンクからの移動を、描画束の基準原点と個体の短い移動の和で表す。
 //! 参照: `_doc/設計/シーン構造の実装の設計.md` の判断10。
 
 use blitz_design::{MValueObject, M不変Data};
@@ -7,7 +7,7 @@ use blitz_math::{メートル, 位置, 大域ワールド位置};
 use blitz_prefab_editing_core::ローカル変換;
 
 /// @proof @explain @purpose 描画群の原点とは、同じチャンクの中で形をまとめて描ける範囲の基準点のことである。
-/// 3軸の有限な値をビットで持って束を引く。原点を分けるのは描画だけで、保存や当たりの座標は変えない。
+/// 3軸の有限な値をビットで持って描画束を検索する。原点を分けるのは描画だけで、保存や当たりの座標は変えない。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) struct 描画群の原点([u32; 3]);
 
